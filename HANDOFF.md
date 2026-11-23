@@ -11,6 +11,11 @@
 - Kept on purpose: route `#/compliance-policies` and code names; "Deployment Policy" (different thing); the sample
   audit name "Firewall Policy Review (quarterly)".
 
+- **Later the same day (published):** Endpoints listing quick filters = Compliance Result · OS Name; its column
+  selection holds exactly Zeni's 12 extra columns (Compliance Score / Scan Status / Last Scan removed; Scan Status attr
+  hidden, Last Scan attr removed). View-rule-results sidebar: new **Manual** card after Failed, five cards share the
+  width (`StatsCardsRow fit`); rule rows lost the Pass/Fail pill, icons moved to the right edge.
+
 ## Open
 - Create Audit form still says **Policy Details / Policy Name** — Zeni's verbatim guide copy uses those words.
   Asked Zeni whether to rename form + guide together; no answer yet.

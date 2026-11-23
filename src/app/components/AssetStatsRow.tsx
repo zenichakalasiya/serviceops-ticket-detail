@@ -54,9 +54,12 @@ export function StatsCardsRow({
   activeLabel,
   onCardClick,
   wrap,
+  fit,
 }: {
   /** Cards that do not fit go to a second row instead of scrolling (a narrow side panel). */
   wrap?: boolean;
+  /** Every card takes an equal share of the row and may shrink below 196px, so all fit on one line. */
+  fit?: boolean;
   cards: StatCard[];
   rules: FilterRule[];
   onApplyFilter: (rules: FilterRule[]) => void;
@@ -121,7 +124,7 @@ export function StatsCardsRow({
                   activate(c, on);
                 }
               }}
-              className={`flex ${c.wide ? 'flex-[1.6_0_300px]' : 'flex-[1_0_196px]'} items-center justify-between gap-3 rounded-lg border px-4 py-3 transition-all ${
+              className={`flex ${fit ? 'min-w-0 flex-[1_1_0]' : c.wide ? 'flex-[1.6_0_300px]' : 'flex-[1_0_196px]'} items-center justify-between gap-3 rounded-lg border px-4 py-3 transition-all ${
                 on
                   ? 'border-[#3D8BD0] bg-[#F5FAFF] shadow-[0_1px_3px_rgba(61,139,208,0.15)]'
                   : 'border-[#E5E7EB] bg-white'

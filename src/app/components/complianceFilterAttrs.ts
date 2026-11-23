@@ -169,14 +169,14 @@ export const VIZ_RESOURCE_FILTER_ATTRS: Attr[] = [
   { key: 'x_office', label: 'Remote Office', icon: Layers, type: 'text' },
   /* No column — kept hidden only so a dashboard posture link draws a readable chip. */
   { key: 'x_posture', label: 'Posture', icon: CircleDot, type: 'select', options: POSTURE_OPTIONS, hidden: true },
-  { key: 'x_scanStatus', label: 'Scan Status', icon: CircleDot, type: 'select', options: SCAN_STATUS_OPTIONS },
-  { key: 'x_lastExecution', label: 'Last Scan', icon: CalendarDays, type: 'date' },
+  /* No column (Zeni's column list, 23 Nov 2026) — hidden, kept only so the Not Reached card and view draw a readable chip. */
+  { key: 'x_scanStatus', label: 'Scan Status', icon: CircleDot, type: 'select', options: SCAN_STATUS_OPTIONS, hidden: true },
   { key: 'x_scoreBand', label: 'Compliance Score', icon: Gauge, type: 'select', options: AUDIT_SCORE_OPTIONS, hidden: true },
 ];
-/* Endpoints: Compliance Result and Compliance Score bands (Zeni, 18 Nov 2026). Scan Status stays under Filters. */
+/* Endpoints: Compliance Result + OS Name (Zeni, 23 Nov 2026). OS Name is added by ComplianceEndpointsPage,
+   because its options are read off the rows. Scan Status stays under Filters. */
 export const VIZ_RESOURCE_QUICK_FILTERS: QuickFilterDef[] = [
   { field: 'x_cpResult', icon: ShieldCheck, tip: 'Filter by compliance result', title: 'Compliance Result is', width: 220, row: 'dot', options: POLICY_RESULT_OPTIONS },
-  { field: 'x_scoreBand', icon: Gauge, tip: 'Filter by compliance score', title: 'Compliance Score is', width: 210, row: 'dot', options: AUDIT_SCORE_OPTIONS },
 ];
 export const VIZ_RESOURCE_VIEWS: TicketView[] = [
   { name: 'All Endpoints', rules: [] },

@@ -5,6 +5,7 @@
  * Explorer › Resources tab. */
 import { ComplianceVersionMenu } from './ComplianceVersionMenu';
 import { useMemo, useState } from 'react';
+import { Layers } from 'lucide-react';
 import { useOpenComplianceEndpoint } from './ComplianceEndpointDrawer';
 import { AssetRegisterPage } from './AssetRegisterPage';
 import { usePolicies } from './compliancePolicyData';
@@ -30,6 +31,15 @@ const buildCards = (rows: Ticket[]): StatCard[] => {
 export function ComplianceEndpointsPage({ onNavigate }: { onNavigate?: (page: string) => void }) {
   const policies = usePolicies();
   const rows = useMemo(() => vizSnapshot(policies).endpoints.map(endpointRow), [policies]);
+  /* Quick filters: Compliance Result · OS Name (Zeni, 23 Nov 2026). OS Name's options are the names the
+     fleet actually carries, so the picker never offers a dead option — and the attr becomes a select with
+     the same list so a chip and the Filters picker agree. */
+  const osNames = useMemo(() => [...new Set(rows.map((r) => String((r as any).x_osName ?? '')).filter(Boolean))].sort().map((label) => ({ label })), [rows]);
+  const attrs = useMemo(() => VIZ_RESOURCE_FILTER_ATTRS.map((a) => (a.key === 'x_osName' ? { ...a, type: 'select' as const, options: osNames } : a)), [osNames]);
+  const quick = useMemo(() => [
+    VIZ_RESOURCE_QUICK_FILTERS[0],
+    { field: 'x_osName', icon: Layers, tip: 'Filter by OS name', title: 'OS Name is', width: 260, row: 'plain' as const, options: osNames },
+  ], [osNames]);
   const openEndpoint = useOpenComplianceEndpoint();
   /* A Dashboard click lands here already filtered (read once). */
   const [drill] = useState(() => takeComplianceDrill('compliance-endpoints'));
@@ -48,8 +58,8 @@ export function ComplianceEndpointsPage({ onNavigate }: { onNavigate?: (page: st
         footerNoun="endpoints"
         rows={rows}
         recordOf={() => null}
-        filterAttrs={VIZ_RESOURCE_FILTER_ATTRS}
-        quickFilters={VIZ_RESOURCE_QUICK_FILTERS}
+        filterAttrs={attrs}
+        quickFilters={quick}
         layouts={['list-kpi', 'list']}
         buildCards={buildCards}
         searchFields={['x_ip', 'x_osVersion', 'x_office', 'x_policyNames']}

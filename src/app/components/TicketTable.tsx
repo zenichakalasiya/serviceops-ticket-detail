@@ -2343,10 +2343,8 @@ export function TicketTable({
       { key: 'x_profile', label: 'Profile', w: 80 },
       { key: 'x_assessment', label: 'Assessment', w: 120 },
     ],
+    /* Exactly Zeni's list (23 Nov 2026) — no Compliance Score / Scan Status / Last Scan. */
     'cviz-resource': [
-      { key: 'x_cpScore', label: 'Compliance Score', w: 150 },
-      { key: 'x_scanStatus', label: 'Scan Status', w: 120 },
-      { key: 'x_lastExecution', label: 'Last Scan', w: 170 },
       { key: 'x_arch', label: 'Architecture', w: 120 },
       { key: 'x_servicePack', label: 'Service Pack', w: 120 },
       { key: 'x_assetId', label: 'Asset ID', w: 110 },
@@ -2366,7 +2364,7 @@ export function TicketTable({
   // The stored value is the ordered VISIBLE set — removing a column persists too.
   /* A listing whose DEFAULT columns changed bumps its key here, or a browser holding the old saved
      set never shows the new columns (Compliance Policy, 15 Nov 2026: Enable + Compliance Result). */
-  const COL_KEY_VERSION: Record<string, string> = { 'compliance-policy': 'V6', 'cviz-rule': 'V3', 'cviz-resource': 'V3' };
+  const COL_KEY_VERSION: Record<string, string> = { 'compliance-policy': 'V6', 'cviz-rule': 'V3', 'cviz-resource': 'V4' };
   const COL_ORDER_KEY = moduleCols ? `${moduleCols}ListColumns${COL_KEY_VERSION[moduleCols] ?? 'V2'}` : 'ticketListColumnsV2';
   const [colOrder, setColOrder] = useState<string[]>(() => {
     try {

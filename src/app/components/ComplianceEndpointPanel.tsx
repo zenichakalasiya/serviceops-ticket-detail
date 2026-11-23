@@ -428,10 +428,12 @@ export function ComplianceEndpointPanel({ endpointId, ruleId, policyId, onClose,
           const ok = mine.filter((f) => f.passed).length;
           const got = mine.length > 0;
           const fresh = mine.filter((f) => f.prevPassed === true && !f.passed).length;
+          const manual = mine.filter((f) => ruleById(f.ruleId)?.assessment === 'Manual').length;
           return (
             <div className="flex-1 overflow-y-auto pb-5">
               <div className="-ml-1 mr-1 pt-4">
                 <StatsCardsRow
+                  fit
                   rules={[]}
                   onApplyFilter={() => {}}
                   cards={[
@@ -439,6 +441,8 @@ export function ComplianceEndpointPanel({ endpointId, ruleId, policyId, onClose,
                     { label: 'Compliance', value: got ? `${Math.round((ok / mine.length) * 100)}%` : '—', sub: got ? `${ok} of ${mine.length} rules pass` : 'not scanned', valueColor: got ? scoreColor(Math.round((ok / mine.length) * 100)) : DIM, static: true },
                     { label: 'Passed', value: got ? ok : '—', sub: 'rules', valueColor: got ? '#15803D' : DIM },
                     { label: 'Failed', value: got ? mine.length - ok : '—', sub: 'rules', valueColor: got && mine.length - ok ? '#DC2626' : DIM },
+                    /* Manual rules — checked by a person, not the agent (Zeni, 23 Nov 2026). */
+                    { label: 'Manual', value: got ? manual : '—', sub: 'rules', valueColor: got && manual ? '#364658' : DIM },
                     { label: 'Error', value: got ? fresh : '—', sub: 'rules', valueColor: got && fresh ? '#B45309' : DIM },
                   ]}
                 />
@@ -699,7 +703,9 @@ export function RuleGroupTree({ benchmark, resultOf = () => null, right, onRule,
         <span className="text-[13px] font-semibold text-[#364658]">{title}</span>
         {/* Centred over the rows' Previous → Recent icons (Zeni, 17 Nov 2026): that column's middle sits
             116px from the edge (16 row padding + 56 result pill + 12 gap + half of the 64px icon box). */}
-        {note && <span className="pointer-events-none absolute right-[30px] w-[160px] text-center text-[11px] text-[#7B8FA5]">{note}</span>}
+        {/* The rows' icons now sit at their right edge (no result pill, 23 Nov 2026), so the note sits right too,
+            just clear of the expand / collapse button. */}
+        {note && <span className="pointer-events-none absolute right-[44px] whitespace-nowrap text-right text-[11px] text-[#7B8FA5]">{note}</span>}
         {/* Expand / collapse every group — an icon only (Zeni, 17 Nov 2026). */}
         {!narrowing && allKeys.length > 0 && (
           <Tooltip delayDuration={0}>
@@ -768,7 +774,9 @@ export function ComplianceBreakdown({ benchmark, findings, onRule, query, severi
       right={(id) => {
         const f = byRule.get(id);
         return (
-          <span className="flex flex-shrink-0 items-center gap-3">
+          /* No Pass/Fail pill (Zeni, 23 Nov 2026) — the tooltip already says it; the Previous → Recent
+             icons take the pill's place at the row's right edge. */
+          <span className="flex flex-shrink-0 items-center">
             <Tooltip delayDuration={0}>
               <TooltipTrigger asChild>
                 <span className="flex w-[64px] items-center justify-end gap-1.5">
@@ -782,7 +790,6 @@ export function ComplianceBreakdown({ benchmark, findings, onRule, query, severi
                 <ScanChangeTip prev={f ? f.prevPassed : null} last={f ? f.passed : null} prevAt={prevScan} lastAt={lastScan} />
               </TooltipContent>
             </Tooltip>
-            <span className="w-[56px] text-right"><ResultPill passed={f ? f.passed : null} /></span>
           </span>
         );
       }}
