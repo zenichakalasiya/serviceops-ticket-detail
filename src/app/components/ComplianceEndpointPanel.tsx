@@ -15,9 +15,9 @@
  *
  * Every number is the same findings the rest of the module counts (findingsOf), so this panel,
  * the policy's tabs and the endpoint page always agree. */
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { toast } from 'sonner';
-import { AlertCircle, ArrowLeft, CheckCircle2, ChevronRight, ChevronsDownUp, ChevronsUpDown, Circle, Download, ExternalLink, Eye, EyeOff, Lock, MinusCircle, Monitor, X, XCircle } from 'lucide-react';
+import { AlertCircle, ArrowLeft, ArrowRight, Search, CheckCircle2, ChevronRight, ChevronsDownUp, ChevronsUpDown, Circle, Download, ExternalLink, Eye, EyeOff, Lock, MinusCircle, Monitor, X, XCircle } from 'lucide-react';
 import { Tooltip, TooltipContent, TooltipTrigger } from './ui/tooltip';
 import { StatsCardsRow } from './AssetStatsRow';
 import { ckpi, RuleDetailBody, RuleFactsRow, SeverityPill } from './ComplianceShared';
@@ -334,6 +334,9 @@ export function ComplianceEndpointPanel({ endpointId, ruleId, policyId, onClose,
   const exceptions = useExceptions();
   /** Search over the breakdown's rules (number, name, group name). */
   const [bdQ, setBdQ] = useState('');
+  /* Search is an icon until clicked; the expand / collapse button sits beside Export (Zeni, 23 Nov 2026). */
+  const [bdSearchOpen, setBdSearchOpen] = useState(false);
+  const [bdExp, setBdExp] = useState<TreeExpand | null>(null);
   /** View rule results: the severity whose rules come first (clicked in Failed Rules by Severity). */
   const [bdSev, setBdSev] = useState<Severity | null>(null);
 
@@ -452,7 +455,8 @@ export function ComplianceEndpointPanel({ endpointId, ruleId, policyId, onClose,
                   <>
                     {/* Failed Rules by Severity, one quiet line on the left (Zeni, 12 Nov 2026); a smaller search on the right. */}
                     <div className="flex items-center gap-3 pt-2">
-                      <div className="flex min-w-0 flex-1 flex-wrap items-center gap-x-px gap-y-1">
+                      {/* ONE line, never wraps (Zeni, 23 Nov 2026): the search box gives way instead — see below. */}
+                      <div className="flex flex-shrink-0 flex-nowrap items-center gap-x-px">
                         <span className="mr-2 text-[13px] font-semibold text-[#364658]">Failed Rules by Severity</span>
                         {(['Critical', 'High', 'Medium', 'Low'] as const).map((sv) => {
                           const n = mine.filter((f) => !f.passed && ruleById(f.ruleId)?.severity === sv).length;
@@ -467,12 +471,39 @@ export function ComplianceEndpointPanel({ endpointId, ruleId, policyId, onClose,
                           );
                         })}
                       </div>
-                      <TabListToolbar className="w-[240px] flex-shrink-0" search={bdQ} onSearch={setBdQ} groups={[]} value={{}} onChange={() => {}} placeholder="Search rules..." />
+                      {bdSearchOpen || bdQ ? (
+                        <label className="ml-auto flex h-8 w-[220px] min-w-[140px] flex-shrink animate-[srch-open_160ms_ease-out] items-center gap-2 rounded border border-[#3D8BD0] bg-white px-2.5 ring-2 ring-[#3D8BD0]/15">
+                          <Search size={15} className="flex-shrink-0 text-[#7B8FA5]" />
+                          <input autoFocus value={bdQ} onChange={(e) => setBdQ(e.target.value)} onBlur={() => { if (!bdQ.trim()) setBdSearchOpen(false); }}
+                            onKeyDown={(e) => { if (e.key === 'Escape') { setBdQ(''); setBdSearchOpen(false); } }}
+                            placeholder="Search rules..." className="min-w-0 flex-1 bg-transparent text-[13px] text-[#364658] placeholder:text-[#9CA3AF] focus:outline-none" />
+                          {bdQ && <button type="button" aria-label="Clear search" onMouseDown={(e) => e.preventDefault()} onClick={() => { setBdQ(''); setBdSearchOpen(false); }} className="flex-shrink-0 text-[#9CA3AF] hover:text-[#364658]"><X size={14} /></button>}
+                        </label>
+                      ) : (
+                        <Tooltip delayDuration={0}>
+                          <TooltipTrigger asChild>
+                            <button type="button" aria-label="Search rules" onClick={() => setBdSearchOpen(true)}
+                              className="ml-auto flex size-8 flex-shrink-0 items-center justify-center rounded border border-[#DFE5ED] bg-white text-[#64748B] transition-colors hover:border-[#3D8BD0] hover:text-[#3D8BD0]"><Search size={15} /></button>
+                          </TooltipTrigger>
+                          <TooltipContent>Search rules</TooltipContent>
+                        </Tooltip>
+                      )}
+                      {bdExp?.can && (
+                        <Tooltip delayDuration={0}>
+                          <TooltipTrigger asChild>
+                            <button type="button" aria-label={bdExp.allOpen ? 'Collapse all' : 'Expand all'} onClick={bdExp.toggle}
+                              className="flex size-8 flex-shrink-0 items-center justify-center rounded border border-[#DFE5ED] bg-white text-[#64748B] transition-colors hover:border-[#3D8BD0] hover:text-[#3D8BD0]">
+                              {bdExp.allOpen ? <ChevronsDownUp size={15} /> : <ChevronsUpDown size={15} />}
+                            </button>
+                          </TooltipTrigger>
+                          <TooltipContent>{bdExp.allOpen ? 'Collapse all' : 'Expand all'}</TooltipContent>
+                        </Tooltip>
+                      )}
                       <ExportResultButton ep={ep} policy={policy} benchmark={benchmark} mine={mine} />
                     </div>
                     {ruleTreeCount(benchmark, bdSev ? (id) => mine.some((f) => f.ruleId === id && !f.passed && ruleById(id)?.severity === bdSev) : undefined, bdQ) === 0
                       ? <NoMatch what="rules" onClear={() => { setBdQ(''); setBdSev(null); }} />
-                      : <ComplianceBreakdown benchmark={benchmark} findings={mine} query={bdQ} severity={bdSev} lastScan={policy.lastScan?.at} prevScan={runHistory(policy).filter((r) => r.status === 'Completed')[1]?.at} onRule={(rid) => push({ kind: 'result', endpointId: ep.id, ruleId: rid })} />}
+                      : <ComplianceBreakdown benchmark={benchmark} findings={mine} query={bdQ} severity={bdSev} onExpandState={setBdExp} lastScan={policy.lastScan?.at} prevScan={runHistory(policy).filter((r) => r.status === 'Completed')[1]?.at} onRule={(rid) => push({ kind: 'result', endpointId: ep.id, ruleId: rid })} />}
                   </>
                 ) : (
                   <div className="rounded-lg border border-dashed border-[#DFE5ED] px-4 py-10 text-center text-[13px] text-[#7B8FA5]">
@@ -565,7 +596,11 @@ export function ruleTreeCount(benchmark: Benchmark, show: ((id: string) => boole
   return n;
 }
 
-export function RuleGroupTree({ benchmark, resultOf = () => null, right, onRule, title = 'Rules', note, show, plain = false, query = '', linkRows = true, scoreHeads = false, sortSeverity = null }: {
+export type TreeExpand = { allOpen: boolean; can: boolean; toggle: () => void };
+export function RuleGroupTree({ benchmark, resultOf = () => null, right, onRule, title = 'Rules', note, show, plain = false, query = '', linkRows = true, scoreHeads = false, sortSeverity = null, onExpandState }: {
+  /** Given → the expand / collapse-all button is NOT drawn in the header; the host draws it (View rule
+      results puts it beside Export, Zeni 23 Nov 2026) from the state reported here. */
+  onExpandState?: (s: TreeExpand) => void;
   /** Rules of this severity come first in each group, the rest follow by severity (View rule results). */
   sortSeverity?: Severity | null;
   benchmark: Benchmark;
@@ -627,6 +662,10 @@ export function RuleGroupTree({ benchmark, resultOf = () => null, right, onRule,
   /* Expand or collapse every group at once (Zeni, 17 Nov 2026). */
   const allKeys = tree.flatMap((g) => [g.key, ...g.children.map((s) => s.key)]);
   const allOpen = allKeys.length > 0 && allKeys.every((k) => open.has(k));
+  const canExpand = !narrowing && allKeys.length > 0;
+  const toggleAllRef = useRef(() => {});
+  toggleAllRef.current = () => setOpen(allOpen ? new Set() : new Set(allKeys));
+  useEffect(() => { onExpandState?.({ allOpen, can: canExpand, toggle: () => toggleAllRef.current() }); }, [allOpen, canExpand]);
 
   const head = (key: string, number: string, name: string, rules: NumberedRule[], depth: 0 | 1) => {
     const { ok, total } = tally(rules);
@@ -704,7 +743,7 @@ export function RuleGroupTree({ benchmark, resultOf = () => null, right, onRule,
       <header className={`relative flex min-h-[41px] items-center gap-3 border-b border-[#E5E7EB] bg-[#F9FAFB] py-1.5 pl-4 ${note ? 'pr-4' : 'pr-2'}`}>
         <span className="flex-1 text-[13px] font-semibold text-[#364658]">{title}</span>
         {/* Expand / collapse every group — an icon only (Zeni, 17 Nov 2026). */}
-        {!narrowing && allKeys.length > 0 && (
+        {!onExpandState && canExpand && (
           <Tooltip delayDuration={0}>
             <TooltipTrigger asChild>
               <button type="button" aria-label={allOpen ? 'Collapse all' : 'Expand all'} onClick={() => setOpen(allOpen ? new Set() : new Set(allKeys))}
@@ -747,16 +786,17 @@ export function RuleGroupTree({ benchmark, resultOf = () => null, right, onRule,
  *  widths, so the previous icon stands centred under "Previous" and the recent one under "Recent scan". */
 function ScanCols({ prev, arrow, recent }: { prev: React.ReactNode; arrow: React.ReactNode; recent: React.ReactNode }) {
   return (
-    <span className="flex w-[132px] flex-shrink-0 items-center">
+    <span className="flex w-[140px] flex-shrink-0 items-center">
       <span className="flex w-[50px] justify-center">{prev}</span>
-      <span className="flex w-[14px] justify-center">{arrow}</span>
+      <span className="flex w-[22px] justify-center">{arrow}</span>
       <span className="flex flex-1 justify-center">{recent}</span>
     </span>
   );
 }
 
 /** One endpoint's results as the tree — Previous → Recent scan on each rule. */
-export function ComplianceBreakdown({ benchmark, findings, onRule, query, severity, lastScan, prevScan }: {
+export function ComplianceBreakdown({ benchmark, findings, onRule, query, severity, lastScan, prevScan, onExpandState }: {
+  onExpandState?: (s: TreeExpand) => void;
   benchmark: Benchmark;
   /** When the recent and previous scans ran — named in each row's tooltip. */
   lastScan?: string;
@@ -774,7 +814,8 @@ export function ComplianceBreakdown({ benchmark, findings, onRule, query, severi
     <RuleGroupTree
       benchmark={benchmark}
       title="Compliance Breakdown"
-      note={<ScanCols prev="Previous" arrow="→" recent="Recent scan" />}
+      note={<ScanCols prev="Previous" arrow={<ArrowRight size={14} strokeWidth={1.75} />} recent="Recent scan" />}
+      onExpandState={onExpandState}
       query={query}
       onRule={onRule}
       linkRows
@@ -793,7 +834,7 @@ export function ComplianceBreakdown({ benchmark, findings, onRule, query, severi
                   <ScanCols
                     /* A first scan has nothing before it: the dashed circle says so. */
                     prev={f && f.prevPassed === null ? <FirstScanIcon /> : <ResultIcon passed={f?.prevPassed ?? null} />}
-                    arrow={<span className="text-[11px] text-[#B6C0CC]">→</span>}
+                    arrow={<ArrowRight size={14} strokeWidth={1.75} className="text-[#B6C0CC]" />}
                     recent={<ResultIcon passed={f ? f.passed : null} />}
                   />
                 </span>

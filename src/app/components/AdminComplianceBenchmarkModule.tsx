@@ -57,7 +57,7 @@ const DEFAULT_READ_ONLY = 'A Predefined benchmark is read only — clone it to m
 const originLabel = (o: Benchmark['origin']) => (o === 'Default' ? 'Predefined' : 'Custom');
 const deleteReason = (b: Benchmark, used: number) =>
   b.origin === 'Default' ? 'A Predefined benchmark cannot be deleted'
-    : used ? `Used by ${used} compliance polic${used > 1 ? 'ies' : 'y'} — remove it from them first` : undefined;
+    : used ? `Used by ${used} audit${used > 1 ? 's' : ''} — remove it from them first` : undefined;
 
 /** How many compliance policies run each benchmark — read live from the policy store, so the
  *  admin side and the technician side count the same thing. */
@@ -256,7 +256,7 @@ function BenchmarkList({ benchmarks, onOpen, onCreate, onEdit, onClone, onDelete
           <ComplianceVersionMenu />
         </div>
         <p className="mt-1 text-[13px] leading-[1.6] text-[#7B8FA5]">
-          Named sets of rules for one OS version, assessed by compliance policies.{' '}
+          Named sets of rules for one OS version, assessed by compliance audits.{' '}
           <button type="button" onClick={() => toast.success('Opening the docs')} className="inline-flex items-center gap-1 text-[13px] font-medium text-[#3D8BD0] hover:underline">
             View Docs <ExternalLink size={12} />
           </button>
@@ -882,12 +882,12 @@ function GroupExplorer({ groups, setGroups, rootName, naming, setNaming, expande
           onDrop={(e) => e.preventDefault()}
         >
           {dropAt?.id === g.id && <span className={`pointer-events-none absolute inset-x-0 z-10 h-0.5 bg-[#3D8BD0] ${dropAt.after ? 'bottom-0' : 'top-0'}`} />}
-          {/* Zeni, 23 Nov 2026: 1px more between the arrow and the number, 1.5px more between the grip and the
-              arrow. The NUMBER stays where it was (still in line with its sibling rules): the arrow moves 1px
-              left and the grip 2.5px left. */}
-          {depth > 0 && grip(g, `!w-3 ml-[27.5px] -mr-[19.5px] ${isSel(s) ? '' : 'invisible group-hover/ex:visible'}`)}
+          {/* Zeni, 23 Nov 2026: a VISIBLE gap (~4px) between the arrow and the number and between the grip and
+              the arrow — 1px read as touching. The NUMBER stays where it was (in line with its sibling rules):
+              the arrow moves 4px left and the grip 7.5px left. */}
+          {depth > 0 && grip(g, `!w-3 ml-[22.5px] -mr-[14.5px] ${isSel(s) ? '' : 'invisible group-hover/ex:visible'}`)}
           {/* A sub-group's arrow sits in the column of its sibling rules' severity bars. */}
-          <span className={depth ? "-mr-[10px] ml-[10px] flex" : "-ml-px -mr-[10px] flex"}>{chevron(open, () => toggle(g.id), g.ruleIds.length > 0 || kids.length > 0)}</span>
+          <span className={depth ? "-mr-[7px] ml-[7px] flex" : "-ml-[4px] -mr-[7px] flex"}>{chevron(open, () => toggle(g.id), g.ruleIds.length > 0 || kids.length > 0)}</span>
           <Tooltip>
             <TooltipTrigger asChild><span className={`flex-shrink-0 cursor-default text-[13px] tabular-nums text-[#364658] ${depth ? 'font-semibold' : 'font-bold'}`}>{num}</span></TooltipTrigger>
             <TooltipContent>Level {depth + 1} of {MAX_GROUP_DEPTH}</TooltipContent>
@@ -1112,7 +1112,6 @@ function BenchmarkDrawer({ benchmark, benchmarks, onClose, onEdit, onClone, onDe
   const [open, setOpen] = useState<Set<string>>(firstOpen);
   useEffect(() => { setOpen(firstOpen()); }, [benchmark.id]); // eslint-disable-line react-hooks/exhaustive-deps
   const [ruleId, setRuleId] = useState<string | null>(null);
-  const [menu, setMenu] = useState(false);
   const total = benchmarkRuleIds(benchmark).length;
   const isDefault = benchmark.origin === 'Default';
   const openRule = ruleId ? ruleById(ruleId) : undefined;
@@ -1120,10 +1119,10 @@ function BenchmarkDrawer({ benchmark, benchmarks, onClose, onEdit, onClone, onDe
   const toggle = (id: string) => setOpen((s) => { const n = new Set(s); n.has(id) ? n.delete(id) : n.add(id); return n; });
 
   useEffect(() => {
-    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape' && !ruleId && !menu) onClose(); };
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape' && !ruleId) onClose(); };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [ruleId, menu, onClose]);
+  }, [ruleId, onClose]);
 
   return (
     <>
@@ -1160,7 +1159,7 @@ function BenchmarkDrawer({ benchmark, benchmarks, onClose, onEdit, onClone, onDe
               </TooltipTrigger>
               <TooltipContent className="text-wrap max-w-[260px]">{isDefault ? DEFAULT_READ_ONLY : 'Edit'}</TooltipContent>
             </Tooltip>
-            {/* Edit · Clone · Download on the header (Zeni, 2 Nov 2026); Delete stays under the ⋮. */}
+            {/* Edit · Clone · Download on the header (Zeni, 2 Nov 2026); Delete beside them (23 Nov 2026). */}
             <Tooltip>
               <TooltipTrigger asChild><button type="button" onClick={onClone} aria-label="Clone benchmark" className={boxedBtn}><Copy size={16} /></button></TooltipTrigger>
               <TooltipContent>Clone</TooltipContent>
@@ -1177,24 +1176,18 @@ function BenchmarkDrawer({ benchmark, benchmarks, onClose, onEdit, onClone, onDe
               });
               toast.success(`${benchmark.id} downloaded as ${format}`);
             }} />
-            <div className="relative">
-              <button type="button" onClick={() => setMenu((v) => !v)} aria-label="More actions" className={boxedBtn}><MoreVertical size={16} /></button>
-              {menu && (
-                <>
-                  <div className="fixed inset-0 z-40" onClick={() => setMenu(false)} />
-                  <div className="absolute right-0 top-full z-50 mt-1 w-[200px] rounded-lg border border-[#e5e7eb] bg-white py-1 shadow-lg">
-                    <Tooltip>
-                      <TooltipTrigger asChild>
-                        <span className="block">
-                          <button type="button" disabled={!!deleteReason(benchmark, usedBy)} onClick={() => { setMenu(false); onDelete(); }} className="flex w-full items-center gap-2.5 px-3 py-2 text-left text-[13px] text-[#DC2626] hover:bg-[#FEF2F2] disabled:cursor-not-allowed disabled:text-[#9CA3AF] disabled:hover:bg-transparent"><Trash2 size={15} /> Delete</button>
-                        </span>
-                      </TooltipTrigger>
-                      {deleteReason(benchmark, usedBy) && <TooltipContent side="left" className="text-wrap max-w-[260px]">{deleteReason(benchmark, usedBy)}</TooltipContent>}
-                    </Tooltip>
-                  </div>
-                </>
-              )}
-            </div>
+            {/* Delete upfront, no ⋮ (Zeni, 23 Nov 2026) — one click. Disabled with its reason on hover when the
+                benchmark is predefined or an audit uses it; the reason is on the wrapping span because a disabled
+                button swallows pointer events. */}
+            <Tooltip delayDuration={0}>
+              <TooltipTrigger asChild>
+                <span className="inline-flex">
+                  <button type="button" disabled={!!deleteReason(benchmark, usedBy)} onClick={onDelete} aria-label="Delete benchmark"
+                    className={`${boxedBtn} !text-[#DC2626] hover:!border-[#FCA5A5] hover:!bg-[#FEF2F2] disabled:pointer-events-none disabled:!text-[#94A3B8]`}><Trash2 size={16} /></button>
+                </span>
+              </TooltipTrigger>
+              <TooltipContent side="bottom" className="text-wrap max-w-[260px]">{deleteReason(benchmark, usedBy) || 'Delete'}</TooltipContent>
+            </Tooltip>
             <button type="button" onClick={onClose} aria-label="Close" className="ml-1 flex size-8 items-center justify-center rounded text-[#64748B] transition-colors hover:bg-[#F3F4F6]"><X size={18} /></button>
           </div>
         </div>

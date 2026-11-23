@@ -19,6 +19,11 @@
 - **Last pass (published):** rule-results icons centred under "Previous" / "Recent scan" (`ScanCols`, measured
   equal centres); admin rule-group grip/arrow/number gaps +1.5 / +1px; Compliance Audit Tiles view redesigned.
 
+- **Final pass (published via /tatago):** wider ArrowRight between the scan circles; search is an icon that opens
+  into the free space (severity line never wraps — checked at 1366 and 1600px); expand/collapse moved beside Export;
+  admin rule-group gaps now visibly ~4px (number unmoved); admin benchmark Delete upfront as a red icon with
+  disabled reasons ("Used by N audits"). Fixed on the way: a leftover `menu` reference that blanked the drawer.
+
 ## Open
 - Create Audit form still says **Policy Details / Policy Name** — Zeni's verbatim guide copy uses those words.
   Asked Zeni whether to rename form + guide together; no answer yet.

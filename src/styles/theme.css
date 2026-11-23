@@ -922,3 +922,7 @@ td.cell-wrap .truncate, td.cell-wrap.truncate > span, td.cell-wrap .cell-clamp {
 }
 /* ...reserved on the CELL (a table cell's height is its minimum), so a short name stays centred like the rest of the row. */
 td.cell-wrap { height: calc(var(--clamp, 2) * 20px + 24px); }
+
+/* Compliance › View rule results: the search box opens from its icon (Zeni, 23 Nov 2026). */
+@keyframes srch-open { from { opacity: 0; max-width: 32px; } to { opacity: 1; max-width: 220px; } }
+@media (prefers-reduced-motion: reduce) { @keyframes srch-open { from { opacity: 1; } to { opacity: 1; } } }
