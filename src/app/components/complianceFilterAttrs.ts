@@ -18,7 +18,7 @@ export function takeComplianceDrill(page: string): DrillRules | undefined {
   return r;
 }
 
-export const ARCHIVED_POLICY_VIEW = 'Archived Policies';
+export const ARCHIVED_POLICY_VIEW = 'Archived Audits';
 
 /* Status = where the scan RUN stands; Compliance Result = whether it passed (Zeni, 12 Nov 2026). */
 export const POLICY_STATUS_OPTIONS = [
@@ -73,7 +73,7 @@ const RULE_SCORE_OPTIONS = bandOptions('Not checked');
 
 export const POLICY_FILTER_ATTRS: Attr[] = [
   { key: 'id', label: 'ID', icon: Hash, type: 'text' },
-  { key: 'subject', label: 'Policy Name', icon: AlignLeft, type: 'text' },
+  { key: 'subject', label: 'Audit Name', icon: AlignLeft, type: 'text' },
   { key: 'x_platform', label: 'OS Platform', icon: Layers, type: 'select', options: BENCHMARK_PLATFORM_OPTIONS },
   { key: 'x_benchmark', label: 'Benchmark', icon: ShieldCheck, type: 'text' },
   { key: 'status', label: 'Status', icon: CircleDot, type: 'select', options: POLICY_STATUS_OPTIONS },
@@ -101,12 +101,12 @@ export const POLICY_QUICK_FILTERS: QuickFilterDef[] = [
 /* Zeni, 12 Nov 2026: All · In Progress (pending) · Draft · Cancelled · Archived · Non-Compliant. */
 export const POLICY_VIEWS: TicketView[] = [
   { name: 'All Compliance Audits', rules: [] },
-  { name: 'In Progress Policies', rules: [{ field: 'status', condition: 'is', values: ['In Progress'] }] },
-  { name: 'Draft Policies', rules: [{ field: 'status', condition: 'is', values: ['Draft'] }] },
-  { name: 'Cancelled Policies', rules: [{ field: 'status', condition: 'is', values: ['Cancelled'] }] },
+  { name: 'In Progress Audits', rules: [{ field: 'status', condition: 'is', values: ['In Progress'] }] },
+  { name: 'Draft Audits', rules: [{ field: 'status', condition: 'is', values: ['Draft'] }] },
+  { name: 'Cancelled Audits', rules: [{ field: 'status', condition: 'is', values: ['Cancelled'] }] },
   /* Archived policies are in THIS view only — CompliancePoliciesListingPage's viewScope keeps them out of the rest. */
   { name: ARCHIVED_POLICY_VIEW, rules: [] },
-  { name: 'Non-Compliant Policies', rules: [{ field: 'x_cpResult', condition: 'is', values: ['Non-Compliant'] }] },
+  { name: 'Non-Compliant Audits', rules: [{ field: 'x_cpResult', condition: 'is', values: ['Non-Compliant'] }] },
 ];
 
 /* ── The technician's Benchmark and Endpoints pages — read-only registers over the same

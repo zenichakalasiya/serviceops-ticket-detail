@@ -2051,7 +2051,7 @@ export function TicketTable({
            Cancelled); Compliance Result = Compliant / Non-Compliant from the last scan. */
         /* Zeni, 17 Nov 2026: ID · Policy Name · Status · Compliance Score · Last Scan Date · Enable · Actions.
            Everything else is in column selection (MODULE_EXTRA_COLS). */
-        { key: 'subject', label: 'Policy Name', flex: true, w: 220, maxW: 360 },
+        { key: 'subject', label: 'Audit Name', flex: true, w: 220, maxW: 360 },
         { key: 'status', label: 'Status', w: 140 },
         { key: 'x_cpScore', label: 'Compliance Score', w: 185 },
         /* Beside the score (Zeni, 19 Nov 2026). */
@@ -2068,7 +2068,7 @@ export function TicketTable({
         { key: 'x_type', label: 'OS Type', w: 100 },
         { key: 'x_osVersion', label: 'OS Version', w: 170 },
         { key: 'x_rules', label: 'Rules', w: 80 },
-        { key: 'x_policies', label: 'Policies', w: 90 },
+        { key: 'x_policies', label: 'Audits', w: 90 },
         { key: 'x_endpoints', label: 'Endpoints', w: 100 },
     ],
     /* A benchmark's rules — every rule some policy checks, scored across the endpoints it ran on. */
@@ -2096,7 +2096,7 @@ export function TicketTable({
         { key: 'x_ip', label: 'IP Address', w: 130 },
         { key: 'x_osName', label: 'OS Name', w: 220 },
         { key: 'x_osVersion', label: 'OS Version', w: 170 },
-        { key: 'x_policies', label: 'Policies', w: 85 },
+        { key: 'x_policies', label: 'Audits', w: 85 },
         { key: 'x_cpResult', label: 'Compliance Result', w: 170 },
         { key: 'x_office', label: 'Remote Office', w: 160 },
     ],
@@ -2741,7 +2741,7 @@ export function TicketTable({
                       </button>
                     </span>
                   </TooltipTrigger>
-                  <TooltipContent>{busy ? 'Scanning…' : archived ? 'Unarchive the policy to scan it' : off ? 'Enable the policy to scan it' : 'Scan Now'}</TooltipContent>
+                  <TooltipContent>{busy ? 'Scanning…' : archived ? 'Unarchive the audit to scan it' : off ? 'Enable the audit to scan it' : 'Scan Now'}</TooltipContent>
                 </Tooltip>
               );
             })()}
@@ -2764,7 +2764,7 @@ export function TicketTable({
                   </TooltipTrigger>
                   <TooltipContent className="text-wrap">
                     {!on ? 'Not scheduled — set a schedule'
-                      : <>{(ticket as any).x_schedule}{off ? ' · policy disabled' : next ? <><br />Next scan: {next.toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })}</> : null}</>}
+                      : <>{(ticket as any).x_schedule}{off ? ' · audit disabled' : next ? <><br />Next scan: {next.toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })}</> : null}</>}
                   </TooltipContent>
                 </Tooltip>
               );

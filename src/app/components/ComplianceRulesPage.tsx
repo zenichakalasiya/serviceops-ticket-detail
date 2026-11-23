@@ -79,7 +79,7 @@ const buildCards = (rows: Ticket[]): StatCard[] => {
     { label: 'Rules', value: rows.length, sub: 'in the catalogue' },
     { label: 'Checked', value: checked.length, sub: 'run on at least one endpoint' },
     { label: 'Failing', value: failing.length, sub: 'fail on at least one endpoint', valueColor: failing.length ? '#B42318' : undefined, filter: [{ field: 'x_result', condition: 'is', values: ['Failing'] }] },
-    { label: 'Not Checked', value: rows.length - checked.length, sub: 'no policy runs them', filter: [{ field: 'x_result', condition: 'is', values: ['Not checked'] }] },
+    { label: 'Not Checked', value: rows.length - checked.length, sub: 'no audit runs them', filter: [{ field: 'x_result', condition: 'is', values: ['Not checked'] }] },
   ];
 };
 
@@ -89,7 +89,7 @@ const RULE_EP_FIELDS: ColumnField<RuleEndpointResult>[] = [
   { label: 'OS Type', get: (r) => r.endpoint.type },
   { label: 'IP Address', get: (r) => r.endpoint.ip },
   { label: 'Remote Office', get: (r) => r.endpoint.office },
-  { label: 'Policies', get: (r) => r.policies.map((p) => p.name) },
+  { label: 'Audits', get: (r) => r.policies.map((p) => p.name) },
   { label: 'Result', get: (r) => r.result },
 ];
 
@@ -125,7 +125,7 @@ function RuleEndpointsTab({ results, onOpened }: { results: RuleEndpointResult[]
       </div>
       <div className="overflow-x-auto"><table className="w-full min-w-[860px] table-fixed">
         <colgroup><col className="w-[30%]" /><col className="w-[11%]" /><col className="w-[14%]" /><col className="w-[18%]" /><col /><col className="w-[110px]" /></colgroup>
-        <thead><tr className="border-b border-[#e5e7eb]">{['Endpoint', 'OS Type', 'IP Address', 'Remote Office', 'Policies', 'Result'].map((h) => <th key={h} className={th}>{h}</th>)}</tr></thead>
+        <thead><tr className="border-b border-[#e5e7eb]">{['Endpoint', 'OS Type', 'IP Address', 'Remote Office', 'Audits', 'Result'].map((h) => <th key={h} className={th}>{h}</th>)}</tr></thead>
         <tbody className="divide-y divide-[#e5e7eb]">
           {shown.map((r) => (
             <tr key={r.endpoint.id} onClick={() => openEndpoint(r.endpoint.id)} className="group/row cursor-pointer transition-colors hover:bg-[#f9fafb]">

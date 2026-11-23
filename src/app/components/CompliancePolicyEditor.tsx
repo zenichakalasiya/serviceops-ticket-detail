@@ -170,7 +170,7 @@ export function ScheduleFields({ value, onChange, half }: { value: PolicySchedul
             weekday: value.weekday ?? 1, // Monday — the first day the product lists
             monthday: value.monthday ?? 1,
           })}
-          title={f !== 'none' ? 'Turn off the schedule' : 'Schedule this policy'}
+          title={f !== 'none' ? 'Turn off the schedule' : 'Schedule this audit'}
         />
       </label>
       {/* No line under the switch when it is off (Zeni, 15 Nov 2026). The fields and their options are the
@@ -448,7 +448,7 @@ function CompliancePolicyForm({ mode, sourceId, onClose }: { mode: 'create' | 'e
     return () => window.removeEventListener('keydown', onKey);
   });
 
-  const title = mode === 'edit' ? 'Edit Compliance Policy' : mode === 'clone' ? 'Clone Compliance Policy' : 'Create Audit';
+  const title = mode === 'edit' ? 'Edit Audit' : mode === 'clone' ? 'Clone Audit' : 'Create Audit';
   const pickReason = !benchmark ? 'Choose a benchmark first — only endpoints it is written for can be assessed' : pool.length === 0 ? `No endpoint runs ${benchmark.osVersion} yet` : undefined;
   /** Publish ▾ Save as Draft — one primary CTA with a dropdown (Zeni, 12 Nov 2026). Editing an
    *  audit reads Update ▾ Save as Draft (Zeni, 17 Nov 2026). */

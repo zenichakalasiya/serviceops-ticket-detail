@@ -287,7 +287,7 @@ function ExportResultButton({ ep, policy, benchmark, mine }: { ep: ComplianceEnd
           name: `${fileSafe(ep.id)}-${fileSafe(policy.id)}-assessment`,
           title: `Assessment result — ${ep.hostName}`,
           head: [
-            ['Endpoint', `${ep.id} · ${ep.hostName}`], ['IP Address', ep.ip], ['Policy', `${policy.id} · ${policy.name}`],
+            ['Endpoint', `${ep.id} · ${ep.hostName}`], ['IP Address', ep.ip], ['Audit', `${policy.id} · ${policy.name}`],
             ['Benchmark', benchmark.name], ['Last Scan', policy.lastScan ? fmtStamp(policy.lastScan.at) : '—'],
             ['Result', `${pass} passed · ${mine.length - pass} failed`],
           ],
@@ -368,7 +368,7 @@ export function ComplianceEndpointPanel({ endpointId, ruleId, policyId, onClose,
                 <>
                   <h3 className="flex min-w-0 items-center gap-2 text-[16px] font-semibold leading-6 text-[#364658]">
                     {onOpenPolicy ? (
-                      <button type="button" onClick={() => { onClose(); onOpenPolicy(policy.id); }} title="Open policy" className="rounded bg-[#e8f4fd] px-2 py-0.5 text-[12px] font-semibold text-[#3D8BD0] hover:underline">{policy.id}</button>
+                      <button type="button" onClick={() => { onClose(); onOpenPolicy(policy.id); }} title="Open audit" className="rounded bg-[#e8f4fd] px-2 py-0.5 text-[12px] font-semibold text-[#3D8BD0] hover:underline">{policy.id}</button>
                     ) : (
                       <span className="rounded bg-[#e8f4fd] px-2 py-0.5 text-[12px] font-semibold text-[#3D8BD0]">{policy.id}</span>
                     )}
@@ -472,7 +472,7 @@ export function ComplianceEndpointPanel({ endpointId, ruleId, policyId, onClose,
                   </>
                 ) : (
                   <div className="rounded-lg border border-dashed border-[#DFE5ED] px-4 py-10 text-center text-[13px] text-[#7B8FA5]">
-                    {policy.lastScan ? 'The agent was offline on the last scan — this endpoint has no results.' : 'This policy has not been scanned yet.'}
+                    {policy.lastScan ? 'The agent was offline on the last scan — this endpoint has no results.' : 'This audit has not been scanned yet.'}
                   </div>
                 )}
               </div>
@@ -864,7 +864,7 @@ function RuleView({ rule, endpoints, findings, scanned, onEndpoint }: {
           </div>
           <div className="mt-4 overflow-hidden rounded-lg border border-[#E5E7EB]">
             <header className="border-b border-[#E5E7EB] bg-[#F9FAFB] px-4 py-2.5 text-[13px] font-semibold text-[#364658]">Endpoints</header>
-            <div className="px-1">{scanned ? table : <p className="py-8 text-center text-[13px] text-[#9CA3AF]">This policy has not been scanned yet.</p>}</div>
+            <div className="px-1">{scanned ? table : <p className="py-8 text-center text-[13px] text-[#9CA3AF]">This audit has not been scanned yet.</p>}</div>
           </div>
           </>
         }
@@ -980,7 +980,7 @@ function ExceptionForm({ policy, endpoint, rule, onCancel, onDone }: {
       <div className="min-h-0 flex-1 overflow-y-auto px-5 py-4">
         <h4 className="text-[14px] font-semibold text-[#364658]">Request exception</h4>
         <div className="mt-3 grid grid-cols-3 gap-x-6 gap-y-3 rounded-lg bg-[#F9FAFB] p-4">
-          {read('Policy', <span className="flex items-center gap-1.5"><span className="rounded bg-[#e8f4fd] px-1.5 py-0.5 text-[11px] font-medium text-[#3D8BD0]">{policy.id}</span><span className="truncate">{policy.name}</span></span>)}
+          {read('Audit', <span className="flex items-center gap-1.5"><span className="rounded bg-[#e8f4fd] px-1.5 py-0.5 text-[11px] font-medium text-[#3D8BD0]">{policy.id}</span><span className="truncate">{policy.name}</span></span>)}
           {read('Endpoint', <span className="flex items-center gap-1.5"><span className="rounded bg-[#e8f4fd] px-1.5 py-0.5 text-[11px] font-medium text-[#3D8BD0]">{endpoint.id}</span>{endpoint.hostName}</span>)}
           {read('Rule', <span className="line-clamp-2">{rule.name}</span>)}
         </div>

@@ -137,7 +137,7 @@ export function RuleResults({ ruleId, policies, onOpenEndpoint }: {
     .sort((a, b) => Number(a.f.passed) - Number(b.f.passed));
   const fail = rows.filter((x) => !x.f.passed).length;
   if (!rows.length) {
-    return <p className="rounded-lg border border-dashed border-[#DFE5ED] px-4 py-8 text-center text-[13px] text-[#7B8FA5]">No policy has checked this rule yet.</p>;
+    return <p className="rounded-lg border border-dashed border-[#DFE5ED] px-4 py-8 text-center text-[13px] text-[#7B8FA5]">No audit has checked this rule yet.</p>;
   }
   return (
     <div>
@@ -146,7 +146,7 @@ export function RuleResults({ ruleId, policies, onOpenEndpoint }: {
       </p>
       <table className="w-full table-fixed text-left">
         <thead className="border-b border-[#e5e7eb]">
-          <tr>{['Endpoint', 'Host Name', 'Policy', 'Result'].map((h) => <th key={h} className="px-3 py-2 text-[12px] font-semibold text-[#364658]">{h}</th>)}</tr>
+          <tr>{['Endpoint', 'Host Name', 'Audit', 'Result'].map((h) => <th key={h} className="px-3 py-2 text-[12px] font-semibold text-[#364658]">{h}</th>)}</tr>
         </thead>
         <tbody className="divide-y divide-[#e5e7eb]">
           {rows.map(({ f, p }) => (

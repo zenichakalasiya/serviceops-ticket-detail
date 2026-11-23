@@ -30,7 +30,7 @@ import { SEVERITY_COLOR } from './complianceVizData';
  * Policies (status count cards over the list; a row opens the Policy page). */
 
 type Tab = 'rules' | 'endpoints' | 'policies';
-const TABS: [Tab, string][] = [['rules', 'Rules'], ['endpoints', 'Endpoints'], ['policies', 'Policies']];
+const TABS: [Tab, string][] = [['rules', 'Rules'], ['endpoints', 'Endpoints'], ['policies', 'Audits']];
 const POLICY_STATUSES = ['Compliant', 'Non-Compliant', 'Scanning', 'Not Scanned'] as const;
 const OUTCOME_TONE: Record<EndpointOutcome, { bg: string; text: string }> = {
   Compliant: { bg: '#ECFDF3', text: '#15803D' },
@@ -149,7 +149,7 @@ export function ComplianceBenchmarkDrawer({
   const epGroups = [
     { key: 'result', label: 'Result', options: (['Compliant', 'Non-Compliant', 'Not Scanned'] as EndpointOutcome[]).map((o) => ({ value: o, dot: OUTCOME_TONE[o].text })) },
     { key: 'office', label: 'Office', options: optionsFrom(endpoints.map((e) => e.endpoint.office)) },
-    { key: 'policy', label: 'Policy', options: optionsFrom(mine.map((p) => p.name)) },
+    { key: 'policy', label: 'Audit', options: optionsFrom(mine.map((p) => p.name)) },
   ];
   const shownEndpoints = endpoints.filter((e) => matchesSearch(epQ, [e.endpoint.id, e.endpoint.hostName, e.endpoint.ip]) &&
     matchesFilter(epF, (k) => (k === 'result' ? e.outcome : k === 'office' ? e.endpoint.office : e.policyNames)));
@@ -237,13 +237,13 @@ export function ComplianceBenchmarkDrawer({
               {tab === 'endpoints' && (
                 <div className="px-6 py-4">
                   {endpoints.length === 0 ? (
-                    <p className="py-10 text-center text-[13px] text-[#9CA3AF]">No policy using this benchmark checks any endpoint.</p>
+                    <p className="py-10 text-center text-[13px] text-[#9CA3AF]">No audit using this benchmark checks any endpoint.</p>
                   ) : (
                     <>
                     <TabListToolbar search={epQ} onSearch={setEpQ} groups={epGroups} value={epF} onChange={setEpF} />
                     <div className="overflow-x-auto"><table className="w-full min-w-[760px] table-fixed">
                       <colgroup><col className="w-[34%]" /><col className="w-[16%]" /><col className="w-[20%]" /><col className="w-[16%]" /><col /></colgroup>
-                      <thead><tr className="border-b border-[#e5e7eb]">{['Endpoint', 'IP Address', 'Remote Office', 'Result', 'Policies'].map((h) => <th key={h} className={th}>{h}</th>)}</tr></thead>
+                      <thead><tr className="border-b border-[#e5e7eb]">{['Endpoint', 'IP Address', 'Remote Office', 'Result', 'Audits'].map((h) => <th key={h} className={th}>{h}</th>)}</tr></thead>
                       <tbody className="divide-y divide-[#e5e7eb]">
                         {shownEndpoints.map((e) => {
                           return (
@@ -267,7 +267,7 @@ export function ComplianceBenchmarkDrawer({
               {tab === 'policies' && (
                 <div className="pb-6 pt-4">
                   {mine.length === 0 ? (
-                    <p className="py-10 text-center text-[13px] text-[#9CA3AF]">No policy runs this benchmark yet.</p>
+                    <p className="py-10 text-center text-[13px] text-[#9CA3AF]">No audit runs this benchmark yet.</p>
                   ) : (
                     <>
                       <StatsCardsRow
@@ -277,14 +277,14 @@ export function ComplianceBenchmarkDrawer({
                         onCardClick={(c) => setPolF(cardToggle(polF, 'status', c.label))}
                         cards={POLICY_STATUSES.map((s) => {
                           const n = mine.filter((p) => statusOf(p) === s).length;
-                          return { label: s, value: n, sub: `polic${n === 1 ? 'y' : 'ies'}`, valueColor: n ? statusColor(s) : DIM, hint: `Show only ${s} policies` };
+                          return { label: s, value: n, sub: `audit${n === 1 ? '' : 's'}`, valueColor: n ? statusColor(s) : DIM, hint: `Show only ${s} audits` };
                         })}
                       />
                       <div className="px-6">
                         <TabListToolbar search={polQ} onSearch={setPolQ} groups={polGroups} value={polF} onChange={setPolF} />
                         <div className="overflow-x-auto"><table className="w-full min-w-[720px] table-fixed">
                           <colgroup><col /><col className="w-[170px]" /><col className="w-[110px]" /><col className="w-[190px]" /></colgroup>
-                          <thead><tr className="border-b border-[#e5e7eb]">{['Policy', 'Status', 'Endpoints', 'Last Scan'].map((h) => <th key={h} className={th}>{h}</th>)}</tr></thead>
+                          <thead><tr className="border-b border-[#e5e7eb]">{['Audit', 'Status', 'Endpoints', 'Last Scan'].map((h) => <th key={h} className={th}>{h}</th>)}</tr></thead>
                           <tbody className="divide-y divide-[#e5e7eb]">
                             {shownPolicies.map((p) => {
                               const st = statusOf(p);
@@ -299,7 +299,7 @@ export function ComplianceBenchmarkDrawer({
                             })}
                           </tbody>
                         </table></div>
-                        {shownPolicies.length === 0 && <NoMatch what="policies" onClear={() => { setPolQ(''); setPolF({}); }} />}
+                        {shownPolicies.length === 0 && <NoMatch what="audits" onClear={() => { setPolQ(''); setPolF({}); }} />}
                       </div>
                     </>
                   )}

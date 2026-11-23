@@ -191,7 +191,7 @@ export function DrawerStackProvider({ children, activePage }: { children: ReactN
     // A record opened from BOM is addressed by its CI id, so the tab agrees with the header and
     // with the listing it was opened from. Selection and closing still key off the real id.
     displayId: s.data?.bomMode ? s.id.replace(/^EP-/, 'CI-')
-      // An endpoint opened within a policy ("EP-512@CP-101") reads as the pair.
+      // An endpoint opened within a policy ("EP-512@CA-101") reads as the pair.
       : s.module === 'compliance-endpoints' && s.id.includes('@') ? s.id.replace('@', ' · ') : undefined,
     subject: s.subject,
     ...tabMeta(s.data),

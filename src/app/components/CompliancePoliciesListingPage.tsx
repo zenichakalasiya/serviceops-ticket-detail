@@ -78,21 +78,21 @@ const buildCards = (rows: Ticket[]): StatCard[] => {
   const never = rows.filter((t) => t.status === ('Draft' as Ticket['status']));
   return [
     {
-      label: 'Active Policies', value: on.length, sub: `${rows.length - on.length} disabled`,
+      label: 'Active Audits', value: on.length, sub: `${rows.length - on.length} disabled`,
       valueColor: on.length ? '#15803D' : undefined,
       filter: [{ field: 'x_enabled', condition: 'is', values: ['Enabled'] }],
     },
     {
-      label: 'Average Compliance', value: avg === null ? '—' : `${avg}%`, sub: `across ${scored.length} scanned polic${scored.length === 1 ? 'y' : 'ies'}`,
+      label: 'Average Compliance', value: avg === null ? '—' : `${avg}%`, sub: `across ${scored.length} scanned audit${scored.length === 1 ? 'y' : 'ies'}`,
       valueColor: avg === null ? undefined : avg >= 90 ? '#15803D' : avg >= 70 ? '#B45309' : '#DC2626',
     },
     {
-      label: 'Non-Compliant Endpoints', value: failingEndpoints, sub: `in ${failingPolicies.length} polic${failingPolicies.length === 1 ? 'y' : 'ies'}`,
+      label: 'Non-Compliant Endpoints', value: failingEndpoints, sub: `in ${failingPolicies.length} audit${failingPolicies.length === 1 ? 'y' : 'ies'}`,
       valueColor: failingEndpoints ? '#DC2626' : undefined,
       filter: [{ field: 'x_cpResult', condition: 'is', values: ['Non-Compliant'] }],
     },
     {
-      label: 'Draft Policies', value: never.length, sub: 'saved as draft or never scanned',
+      label: 'Draft Audits', value: never.length, sub: 'saved as draft or never scanned',
       valueColor: never.length ? '#64748B' : undefined,
       filter: [{ field: 'status', condition: 'is', values: ['Draft'] }],
     },
@@ -173,11 +173,11 @@ export function CompliancePoliciesListingPage({ onNavigate }: { onNavigate?: (pa
         stackModule="compliance-policies"
         initialFilters={drill}
         viewsStore="compliance"
-        noun="policy"
+        noun="audit"
         moduleCols="compliance-policy"
         defaultViewName="All Compliance Audits"
         viewScope={(view, all) => all.filter((t) => !!(t as any).x_archived === (view === ARCHIVED_POLICY_VIEW))}
-        footerNoun="policies"
+        footerNoun="audits"
         rows={rows}
         recordOf={(id) => getPolicy(id)}
         filterAttrs={POLICY_FILTER_ATTRS}
@@ -191,7 +191,7 @@ export function CompliancePoliciesListingPage({ onNavigate }: { onNavigate?: (pa
               {tiles.map((t) => <PolicyTile key={t.id} row={t} onOpen={() => openRow(t)} />)}
             </div>
           ) : (
-            <div className="px-6 py-16 text-center text-[13px] text-[#9CA3AF]">No policy matches this search and filter.</div>
+            <div className="px-6 py-16 text-center text-[13px] text-[#9CA3AF]">No audit matches this search and filter.</div>
           )
         )}
         searchFields={['x_benchmark', 'x_platform', 'x_createdBy', 'x_updatedBy']}
@@ -200,15 +200,15 @@ export function CompliancePoliciesListingPage({ onNavigate }: { onNavigate?: (pa
         moreActions={[]}
         /* Bulk actions (Zeni, 12 Nov 2026): Enable · Disable · Cancel Policy · Archive. */
         bulkActions={[
-          { label: 'Enable', icon: <Power size={13} />, onClick: (ids) => { ids.forEach((id) => policyStore.toggle(id, true)); toast.success(`${ids.length} polic${ids.length === 1 ? 'y' : 'ies'} enabled`); } },
-          { label: 'Disable', icon: <PowerOff size={13} />, onClick: (ids) => { ids.forEach((id) => policyStore.toggle(id, false)); toast.success(`${ids.length} polic${ids.length === 1 ? 'y' : 'ies'} disabled`); } },
-          { label: 'Cancel Policy', icon: <CircleStop size={13} />, onClick: (ids) => {
+          { label: 'Enable', icon: <Power size={13} />, onClick: (ids) => { ids.forEach((id) => policyStore.toggle(id, true)); toast.success(`${ids.length} audit${ids.length === 1 ? '' : 's'} enabled`); } },
+          { label: 'Disable', icon: <PowerOff size={13} />, onClick: (ids) => { ids.forEach((id) => policyStore.toggle(id, false)); toast.success(`${ids.length} audit${ids.length === 1 ? '' : 's'} disabled`); } },
+          { label: 'Cancel Audit', icon: <CircleStop size={13} />, onClick: (ids) => {
             const running = ids.filter((id) => getPolicy(id)?.scanning);
             running.forEach((id) => policyStore.cancel(id));
-            if (running.length) toast.success(`Scan cancelled on ${running.length} polic${running.length === 1 ? 'y' : 'ies'}`);
-            else toast('None of the selected policies is scanning — there is nothing to cancel');
+            if (running.length) toast.success(`Scan cancelled on ${running.length} audit${running.length === 1 ? '' : 's'}`);
+            else toast('None of the selected audits is scanning — there is nothing to cancel');
           } },
-          { label: 'Archive', icon: <Archive size={13} />, danger: true, onClick: (ids) => { ids.forEach((id) => policyStore.archive(id)); toast.success(`${ids.length} polic${ids.length === 1 ? 'y' : 'ies'} archived`); } },
+          { label: 'Archive', icon: <Archive size={13} />, danger: true, onClick: (ids) => { ids.forEach((id) => policyStore.archive(id)); toast.success(`${ids.length} audit${ids.length === 1 ? '' : 's'} archived`); } },
         ]}
         primaryAction={{ label: 'Create Audit', onClick: () => openPolicyEditor({ mode: 'create' }) }}
         primaryActionInTitle

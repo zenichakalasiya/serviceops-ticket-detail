@@ -227,11 +227,11 @@ export function CompliancePolicyDrawer({
     }] : []),
     ...(p.updatedAt !== p.createdAt ? [{
       id: 'upd', timestamp: p.updatedAt.replace('T', ' ') + ':00', user: p.createdBy, userInitials: initials(p.createdBy), userColor: '#F59E0B',
-      action: 'Policy Updated', details: `Schedule: ${scheduleLabel(p.schedule)}`, changes: [],
+      action: 'Audit Updated', details: `Schedule: ${scheduleLabel(p.schedule)}`, changes: [],
     }] : []),
     {
       id: 'new', timestamp: p.createdAt.replace('T', ' ') + ':00', user: p.createdBy, userInitials: initials(p.createdBy), userColor: '#8B5CF6',
-      action: 'Policy Created', details: `Benchmark ${benchmark?.name ?? '—'} · ${results.length} endpoints`, changes: [],
+      action: 'Audit Created', details: `Benchmark ${benchmark?.name ?? '—'} · ${results.length} endpoints`, changes: [],
     },
   ].sort((a, b) => b.timestamp.localeCompare(a.timestamp));
 
@@ -263,10 +263,10 @@ export function CompliancePolicyDrawer({
             <HeaderKpiRow items={kpis} gap="mt-[3px]" />
           </div>
           <div className="-my-[2.5px] flex flex-shrink-0 items-center gap-2">
-            <HeaderCopyButton variant="link" value={`/compliance-policies?open=${p.id}`} label="Copy Policy URL" />
+            <HeaderCopyButton variant="link" value={`/compliance-policies?open=${p.id}`} label="Copy Audit URL" />
             <Tooltip>
               <TooltipTrigger asChild>
-                <button type="button" onClick={() => openPolicyEditor({ mode: 'edit', id: p.id })} aria-label="Edit policy" className={boxedBtn}><Pencil size={16} /></button>
+                <button type="button" onClick={() => openPolicyEditor({ mode: 'edit', id: p.id })} aria-label="Edit audit" className={boxedBtn}><Pencil size={16} /></button>
               </TooltipTrigger>
               <TooltipContent>Edit</TooltipContent>
             </Tooltip>
@@ -281,7 +281,7 @@ export function CompliancePolicyDrawer({
                   >{p.scanning ? <Loader2 size={14} className="animate-spin" /> : <Play size={14} />}{p.scanning ? 'Scanning…' : 'Scan Now'}</button>
                 </span>
               </TooltipTrigger>
-              {(p.archived || !p.enabled) && <TooltipContent>{p.archived ? 'Unarchive the policy to scan it' : 'Enable the policy to scan it'}</TooltipContent>}
+              {(p.archived || !p.enabled) && <TooltipContent>{p.archived ? 'Unarchive the audit to scan it' : 'Enable the audit to scan it'}</TooltipContent>}
             </Tooltip>
             <div className="relative">
               <button type="button" onClick={() => setMenu((v) => !v)} aria-label="More actions" className={boxedBtn}><MoreVertical size={16} /></button>
@@ -405,7 +405,7 @@ export function CompliancePolicyDrawer({
                     {allRuns.length > 0 && runs.length === 0 ? (
                       <NoMatch what="runs" onClear={() => { setRunQ(''); setRunF({}); setRunFrom(''); setRunTo(''); }} />
                     ) : runs.length === 0 ? (
-                      <p className="py-10 text-center text-[13px] text-[#9CA3AF]">This policy has not run yet. Press Run Now, or wait for its schedule.</p>
+                      <p className="py-10 text-center text-[13px] text-[#9CA3AF]">This audit has not run yet. Press Run Now, or wait for its schedule.</p>
                     ) : (
                       <div className="overflow-x-auto"><table className="w-full min-w-[1060px] table-fixed">
                         <colgroup><col className="w-[130px]" /><col className="w-[190px]" /><col /><col className="w-[110px]" /><col className="w-[130px]" /><col className="w-[130px]" /><col className="w-[130px]" /></colgroup>
@@ -452,7 +452,7 @@ export function CompliancePolicyDrawer({
                 </dl>
               </div>
               <div className="overflow-hidden rounded-lg border border-[#e5e7eb]">
-                <div className="border-b border-[#e5e7eb] px-4 py-3 text-[14px] font-semibold text-[#364658]">Policy Fields</div>
+                <div className="border-b border-[#e5e7eb] px-4 py-3 text-[14px] font-semibold text-[#364658]">Audit Fields</div>
                 <dl className="space-y-3.5 px-4 py-4">
                   {fields.map(([label, value]) => (
                     <div key={label}>
@@ -486,7 +486,7 @@ export function CompliancePolicyDrawer({
         <div className="fixed inset-0 z-[10050] flex items-center justify-center bg-black/30" onMouseDown={() => setConfirmDelete(false)}>
           <div className="w-[420px] rounded-lg bg-white p-5 shadow-xl" onMouseDown={(e) => e.stopPropagation()}>
             <h3 className="text-[15px] font-semibold text-[#364658]">Archive “{p.name}”?</h3>
-            <p className="mt-1.5 text-[13px] leading-[1.6] text-[#64748B]">It stops running and moves to the Archived Policies view. Its scan results stay, and you can unarchive it from there.</p>
+            <p className="mt-1.5 text-[13px] leading-[1.6] text-[#64748B]">It stops running and moves to the Archived Audits view. Its scan results stay, and you can unarchive it from there.</p>
             <div className="mt-5 flex justify-end gap-2">
               <button type="button" onClick={() => setConfirmDelete(false)} className="h-9 rounded border border-[#DFE5ED] bg-white px-4 text-[13px] font-medium text-[#364658] hover:bg-[#F9FAFB]">Cancel</button>
               <button type="button" onClick={() => { setConfirmDelete(false); policyStore.archive(p.id); toast.success(`“${p.name}” archived`); }} className="h-9 rounded bg-[#3D8BD0] px-4 text-[13px] font-medium text-white hover:bg-[#3478B5]">Archive policy</button>

@@ -37,7 +37,7 @@ import type { FilterValue } from './ComplianceTabFilter';
  * Policy page's Endpoints tab only.
  * A Policies row opens a side drawer: that policy's rule groups with this endpoint's Pass/Fail.
  *
- * Opened FROM A POLICY (id "EP-512@CP-101") it is the endpoint × that policy page: everything
+ * Opened FROM A POLICY (id "EP-512@CA-101") it is the endpoint × that policy page: everything
  * reads one policy, the Policies tab drops out, it lands on Rules, and the header links to the
  * endpoint's own page and to the policy.
  * Compliance-only endpoints (network devices, servers not in the Endpoints module) get the same
@@ -159,7 +159,7 @@ export function ComplianceEndpointDrawer({
 }) {
   const policies = usePolicies();
   const exceptions = useExceptions();
-  /* "EP-512@CP-101" = this endpoint within one policy. */
+  /* "EP-512@CA-101" = this endpoint within one policy. */
   const [epId, lockPolicy] = activeAssetId.split('@');
   const ep = complianceEndpoint(epId);
   const { open: openInStack } = useDrawerStack();
@@ -224,7 +224,7 @@ export function ComplianceEndpointDrawer({
     ...(ep.real ? [ckpi('agent', 'Agent', ep.agentOnline ? 'Online' : 'Offline', { dot: ep.agentOnline ? '#22C55E' : '#F59E0B', tip: ep.agentOnline ? 'Agent online' : 'Agent offline — scans cannot reach it' })] : []),
     ckpi('failed', 'Failed Rules', reached ? failedRules : '—', { color: !reached ? '#94A3B8' : failedRules ? '#DC2626' : '#15803D', tip: 'Rules failing on the last scan' }),
     ckpi('new', 'New Failures', reached ? fresh : '—', { color: !reached ? '#94A3B8' : fresh ? '#B45309' : '#364658', tip: 'Passed on the previous scan, fail now' }),
-    ckpi('policies', 'Policies', mine.length, { color: '#3D8BD0', tip: mine.map((m) => m.policy.name).join(', ') || 'No policy assesses it' }),
+    ckpi('policies', 'Audits', mine.length, { color: '#3D8BD0', tip: mine.map((m) => m.policy.name).join(', ') || 'No audit assesses it' }),
     ckpi('last', 'Last Scan', fmtStamp(lastScan), { tip: 'The newest scan that reached it' }),
   ];
 
@@ -249,7 +249,7 @@ export function ComplianceEndpointDrawer({
     })),
     ...mine.map((m, i) => ({
       id: `p${i}`, timestamp: m.policy.createdAt.replace('T', ' ') + ':00', user: m.policy.createdBy, userInitials: m.policy.createdBy.split(' ').map((s) => s[0]).join('').slice(0, 2).toUpperCase(), userColor: '#8B5CF6',
-      action: 'Added to Policy', details: `Assessed by ${m.policy.name}`, changes: [],
+      action: 'Added to Audit', details: `Assessed by ${m.policy.name}`, changes: [],
     })),
   ].sort((a, b) => b.timestamp.localeCompare(a.timestamp));
 
@@ -325,7 +325,7 @@ export function ComplianceEndpointDrawer({
                       onCardClick={(c) => setPolF(cardToggle(polF, 'result', c.label))}
                       cards={(['Compliant', 'Non-Compliant', 'Not Scanned'] as EndpointOutcome[]).map((o) => {
                         const n = mine.filter((m) => m.result.outcome === o).length;
-                        return { label: o, value: n, sub: `polic${n === 1 ? 'y' : 'ies'}`, valueColor: n ? OUTCOME_TONE[o].text : '#94A3B8', hint: `Show only ${o} policies` };
+                        return { label: o, value: n, sub: `audit${n === 1 ? '' : 's'}`, valueColor: n ? OUTCOME_TONE[o].text : '#94A3B8', hint: `Show only ${o} audits` };
                       })}
                     />
                   )}
@@ -333,7 +333,7 @@ export function ComplianceEndpointDrawer({
                   {mine.length > 0 && <TabListToolbar search={polQ} onSearch={setPolQ} groups={[]} value={polF} onChange={setPolF} />}
                   <div className="overflow-x-auto"><table className="w-full min-w-[760px] table-fixed">
                     <colgroup><col /><col className="w-[30%]" /><col className="w-[150px]" /><col className="w-[150px]" /><col className="w-[190px]" /></colgroup>
-                    <thead><tr className="border-b border-[#e5e7eb]">{['Policy', 'Benchmark', 'Compliance Score', 'Result', 'Last Scan'].map((h) => <th key={h} className={th}>{h}</th>)}</tr></thead>
+                    <thead><tr className="border-b border-[#e5e7eb]">{['Audit', 'Benchmark', 'Compliance Score', 'Result', 'Last Scan'].map((h) => <th key={h} className={th}>{h}</th>)}</tr></thead>
                     <tbody className="divide-y divide-[#e5e7eb]">
                       {shownMine.map(({ policy, result }) => (
                         <tr key={policy.id} onClick={() => setPolicyDrawer(policy.id)} className="group/row cursor-pointer transition-colors hover:bg-[#f9fafb]">
@@ -347,8 +347,8 @@ export function ComplianceEndpointDrawer({
                       ))}
                     </tbody>
                   </table></div>
-                  {mine.length === 0 && <p className="py-10 text-center text-[13px] text-[#9CA3AF]">No policy assesses this endpoint.</p>}
-                  {mine.length > 0 && shownMine.length === 0 && <NoMatch what="policies" onClear={() => { setPolQ(''); setPolF({}); }} />}
+                  {mine.length === 0 && <p className="py-10 text-center text-[13px] text-[#9CA3AF]">No audit assesses this endpoint.</p>}
+                  {mine.length > 0 && shownMine.length === 0 && <NoMatch what="audits" onClear={() => { setPolQ(''); setPolF({}); }} />}
                   </div>
                 </div>
               )}

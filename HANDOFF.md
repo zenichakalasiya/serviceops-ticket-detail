@@ -1,3 +1,23 @@
+# Handoff — 2026-11-23: Compliance — CP → CA ids, "policy" → "audit" in every visible label
+
+> Sessions share this file. This top part is the newest; older notes follow.
+
+- **Audit ids are `CA-###`** (seeds CA-101…CA-115, new ones `CA-${n}`), in `compliancePolicyData.ts`.
+- **Every user-visible "policy" on the technician side reads "audit"**: listing column **Audit Name**, KPI cards
+  (Active / Draft Audits), views (In Progress / Draft / Cancelled / Non-Compliant / Archived Audits), bulk
+  **Cancel Audit**, toasts, detail page (Audit Properties, **Audit Fields**, Copy Audit URL, audit trail entries,
+  empty texts), Edit/Clone page titles, endpoint page (Audits KPI, Compliance tab column Audit), endpoints listing
+  column Audits, rules page + rule panel, benchmark detail tab Audits. Checked in the browser: no "policy" text left.
+- Kept on purpose: route `#/compliance-policies` and code names; "Deployment Policy" (different thing); the sample
+  audit name "Firewall Policy Review (quarterly)".
+
+## Open
+- Create Audit form still says **Policy Details / Policy Name** — Zeni's verbatim guide copy uses those words.
+  Asked Zeni whether to rename form + guide together; no answer yet.
+- Compliance v2 vs a new version for this — not asked/decided; published onto main (v2).
+
+---
+
 # Handoff — 2026-11-20: Compliance score filters moved from quick filters to Filters
 
 > Sessions share this file. This top part is the newest; older notes follow.
