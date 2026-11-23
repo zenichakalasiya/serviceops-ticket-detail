@@ -882,9 +882,12 @@ function GroupExplorer({ groups, setGroups, rootName, naming, setNaming, expande
           onDrop={(e) => e.preventDefault()}
         >
           {dropAt?.id === g.id && <span className={`pointer-events-none absolute inset-x-0 z-10 h-0.5 bg-[#3D8BD0] ${dropAt.after ? 'bottom-0' : 'top-0'}`} />}
-          {depth > 0 && grip(g, `!w-3 ml-[30px] -mr-[22px] ${isSel(s) ? '' : 'invisible group-hover/ex:visible'}`)}
+          {/* Zeni, 23 Nov 2026: 1px more between the arrow and the number, 1.5px more between the grip and the
+              arrow. The NUMBER stays where it was (still in line with its sibling rules): the arrow moves 1px
+              left and the grip 2.5px left. */}
+          {depth > 0 && grip(g, `!w-3 ml-[27.5px] -mr-[19.5px] ${isSel(s) ? '' : 'invisible group-hover/ex:visible'}`)}
           {/* A sub-group's arrow sits in the column of its sibling rules' severity bars. */}
-          <span className={depth ? "-mr-[11px] ml-[11px] flex" : "-mr-[11px] flex"}>{chevron(open, () => toggle(g.id), g.ruleIds.length > 0 || kids.length > 0)}</span>
+          <span className={depth ? "-mr-[10px] ml-[10px] flex" : "-ml-px -mr-[10px] flex"}>{chevron(open, () => toggle(g.id), g.ruleIds.length > 0 || kids.length > 0)}</span>
           <Tooltip>
             <TooltipTrigger asChild><span className={`flex-shrink-0 cursor-default text-[13px] tabular-nums text-[#364658] ${depth ? 'font-semibold' : 'font-bold'}`}>{num}</span></TooltipTrigger>
             <TooltipContent>Level {depth + 1} of {MAX_GROUP_DEPTH}</TooltipContent>

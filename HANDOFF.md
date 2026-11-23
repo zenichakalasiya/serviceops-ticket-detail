@@ -16,6 +16,9 @@
   hidden, Last Scan attr removed). View-rule-results sidebar: new **Manual** card after Failed, five cards share the
   width (`StatsCardsRow fit`); rule rows lost the Pass/Fail pill, icons moved to the right edge.
 
+- **Last pass (published):** rule-results icons centred under "Previous" / "Recent scan" (`ScanCols`, measured
+  equal centres); admin rule-group grip/arrow/number gaps +1.5 / +1px; Compliance Audit Tiles view redesigned.
+
 ## Open
 - Create Audit form still says **Policy Details / Policy Name** — Zeni's verbatim guide copy uses those words.
   Asked Zeni whether to rename form + guide together; no answer yet.

@@ -585,7 +585,7 @@ export function RuleGroupTree({ benchmark, resultOf = () => null, right, onRule,
   scoreHeads?: boolean;
   title?: string;
   /** A short line at the right of the header (e.g. "Previous → Recent scan"). */
-  note?: string;
+  note?: React.ReactNode;
   /** Narrows the tree (a count card's filter): rules it rejects are hidden, and so is any
       group or sub-group left with none. */
   show?: (ruleId: string) => boolean;
@@ -699,13 +699,10 @@ export function RuleGroupTree({ benchmark, resultOf = () => null, right, onRule,
 
   return (
     <section className="overflow-hidden rounded-lg border border-[#E5E7EB]">
-      <header className="relative flex min-h-[41px] items-center justify-between gap-3 border-b border-[#E5E7EB] bg-[#F9FAFB] py-1.5 pl-4 pr-2">
-        <span className="text-[13px] font-semibold text-[#364658]">{title}</span>
-        {/* Centred over the rows' Previous → Recent icons (Zeni, 17 Nov 2026): that column's middle sits
-            116px from the edge (16 row padding + 56 result pill + 12 gap + half of the 64px icon box). */}
-        {/* The rows' icons now sit at their right edge (no result pill, 23 Nov 2026), so the note sits right too,
-            just clear of the expand / collapse button. */}
-        {note && <span className="pointer-events-none absolute right-[44px] whitespace-nowrap text-right text-[11px] text-[#7B8FA5]">{note}</span>}
+      {/* With a note the header ends at the rows' 16px padding, so the note's columns stand exactly over the
+          rows' Previous → Recent icons (ScanCols, Zeni 23 Nov 2026); the expand button sits to its left. */}
+      <header className={`relative flex min-h-[41px] items-center gap-3 border-b border-[#E5E7EB] bg-[#F9FAFB] py-1.5 pl-4 ${note ? 'pr-4' : 'pr-2'}`}>
+        <span className="flex-1 text-[13px] font-semibold text-[#364658]">{title}</span>
         {/* Expand / collapse every group — an icon only (Zeni, 17 Nov 2026). */}
         {!narrowing && allKeys.length > 0 && (
           <Tooltip delayDuration={0}>
@@ -718,6 +715,7 @@ export function RuleGroupTree({ benchmark, resultOf = () => null, right, onRule,
             <TooltipContent>{allOpen ? 'Collapse all' : 'Expand all'}</TooltipContent>
           </Tooltip>
         )}
+        {note && <span className="pointer-events-none whitespace-nowrap text-[11px] text-[#7B8FA5]">{note}</span>}
       </header>
       {tree.map((g) => {
         const gHit = !!q && hits(q, g.number, g.name);
@@ -745,6 +743,18 @@ export function RuleGroupTree({ benchmark, resultOf = () => null, right, onRule,
   );
 }
 
+/** The Previous · → · Recent scan columns. The header's words and each row's icons use these SAME
+ *  widths, so the previous icon stands centred under "Previous" and the recent one under "Recent scan". */
+function ScanCols({ prev, arrow, recent }: { prev: React.ReactNode; arrow: React.ReactNode; recent: React.ReactNode }) {
+  return (
+    <span className="flex w-[132px] flex-shrink-0 items-center">
+      <span className="flex w-[50px] justify-center">{prev}</span>
+      <span className="flex w-[14px] justify-center">{arrow}</span>
+      <span className="flex flex-1 justify-center">{recent}</span>
+    </span>
+  );
+}
+
 /** One endpoint's results as the tree — Previous → Recent scan on each rule. */
 export function ComplianceBreakdown({ benchmark, findings, onRule, query, severity, lastScan, prevScan }: {
   benchmark: Benchmark;
@@ -764,7 +774,7 @@ export function ComplianceBreakdown({ benchmark, findings, onRule, query, severi
     <RuleGroupTree
       benchmark={benchmark}
       title="Compliance Breakdown"
-      note="Previous → Recent scan"
+      note={<ScanCols prev="Previous" arrow="→" recent="Recent scan" />}
       query={query}
       onRule={onRule}
       linkRows
@@ -779,11 +789,13 @@ export function ComplianceBreakdown({ benchmark, findings, onRule, query, severi
           <span className="flex flex-shrink-0 items-center">
             <Tooltip delayDuration={0}>
               <TooltipTrigger asChild>
-                <span className="flex w-[64px] items-center justify-end gap-1.5">
-                  {/* A first scan has nothing before it: the dashed circle says so. */}
-                  {f && f.prevPassed === null ? <FirstScanIcon /> : <ResultIcon passed={f?.prevPassed ?? null} />}
-                  <span className="text-[11px] text-[#B6C0CC]">→</span>
-                  <ResultIcon passed={f ? f.passed : null} />
+                <span className="flex">
+                  <ScanCols
+                    /* A first scan has nothing before it: the dashed circle says so. */
+                    prev={f && f.prevPassed === null ? <FirstScanIcon /> : <ResultIcon passed={f?.prevPassed ?? null} />}
+                    arrow={<span className="text-[11px] text-[#B6C0CC]">→</span>}
+                    recent={<ResultIcon passed={f ? f.passed : null} />}
+                  />
                 </span>
               </TooltipTrigger>
               <TooltipContent side="left" className="w-[260px] text-wrap">
