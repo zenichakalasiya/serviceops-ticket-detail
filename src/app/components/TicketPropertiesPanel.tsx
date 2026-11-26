@@ -48,6 +48,7 @@ interface TicketPropertiesPanelProps {
   /** Deployment Type value shown in the patch-deployment fields card. */
   deploymentType?: string;
   deploymentStatus?: string;
+  patchFieldValues?: Record<string, string>;
   /** Pinned above the panel content, in line with the drawer tabs (e.g. the paused-deployment band). */
   topSlot?: React.ReactNode;
   /** Shown under the Properties search, inside the pinned header (e.g. the paused-deployment banner). */
@@ -367,6 +368,7 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
     patchDeployMode = false,
     deploymentType,
     deploymentStatus,
+    patchFieldValues,
     topSlot,
     belowSearchSlot,
     endpointMode = false,
@@ -1854,6 +1856,7 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
           patchDeployMode={patchDeployMode}
           deploymentType={deploymentType}
           deploymentStatus={deploymentStatus}
+          patchFieldValues={patchFieldValues}
           endpointMode={endpointMode}
           cveMode={cveMode}
           assetState={assetState}

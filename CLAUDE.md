@@ -3408,3 +3408,303 @@ The **Builder** pill beside the logo (every admin form page; `formStudioUi.ts`, 
   - **Admin benchmark detail header:** Link · Edit · Clone · Download · **Delete** (red icon, upfront — no ⋮); disabled with its reason on hover (predefined / "Used by N audits").
   - **Compliance Audit Tiles view (`PolicyTile`, redesigned 23 Nov 2026):** ID + run status · result tag (Compliant / Non-Compliant / Not assessed) → name (one line) → benchmark → OS platform · version → three metrics Compliance Score · Endpoints · Failed Checks → "Last scan …". No chips, no posture words.
   - **Admin benchmark rule-group rows:** grip→arrow and arrow→number gaps widened to a visible ~4px each (1px read as touching) by moving the grip and arrow LEFT — the number stays in line with its rules.
+
+## Vulnerability (New) — the reworked module, beside the current one (24 Nov 2026, Zeni)
+The current Vulnerability module (sidebar shield: Vulnerabilities · Detected CVEs · Endpoint) is UNTOUCHED. A second
+shield directly under it (blue dot, flyout headed "Vulnerability · New") is the rework, built from the reference build
+at `http://10.20.40.92:8088` (key in `scripts/build-vm-data.mjs`) with OUR components. Code: `src/app/components/vm/`.
+- **Pages:** `#/vm-dashboard` · `#/vm-endpoints` · `#/vm-cves` · `#/vm-vulnerabilities`. Drawer modules
+  `vm-endpoints` / `vm-cves` / `vm-vulnerabilities` (lazyDrawers + DrawerStack). No technician record links.
+- **Data = the WHOLE reference scan, so every KPI equals the link's (Zeni, 24 Nov 2026).** Two generated files:
+  `vm/vmData.json` (the DETAILED cut: up to 150 findings per endpoint with descriptions, exploits, KB data) and
+  `vm/vmIndex.json` (the REST, lean: all 18,732 CVEs, all 727 fix actions, every other finding — 48,012 in all — and
+  the reference's own per-endpoint totals). Both come from `node scripts/build-vm-data.mjs <refDir> <outFile> [index]`
+  over saved API dumps; `index` rebuilds only vmIndex.json with no calls to the reference server. `vmData.ts` merges
+  them; counts a record carries (endpoint totals, a CVE's impacted endpoints / fix available / exploit count, a fix
+  action's priority, CVE lists and endpoint count) are the REFERENCE's own values, not re-derived. A CVE outside the
+  detailed cut opens with no description / CWE / vector. ⚠️ `vmFilterAttrs.ts` must never import `vmData`
+  (TicketTable reads it; the data chunk is ~7 MB raw / ~1.1 MB gzip, lazy — only the vm pages load it).
+- **Priority reads as the code alone — P0…P4** (Zeni, 24 Nov 2026) in every Priority column, pill and filter of the
+  module (`x_prio` holds 'P1'; `VM_PRIO_OPTIONS` carries the meaning as `hint`, shown on hover). The dashboard tiles and
+  the endpoint page's priority cards still spell the name out.
+- **Three records:** Endpoint (`EP-n`) · Detected CVE · Vulnerability = one FIX ACTION (KB update, upgrade, or "no fix
+  yet"). Fix actions get PATCH ids `PCH-4501…` (Zeni, 24 Nov 2026 — not VUL-) (the reference used "Upgrade" / "No fix" as the id); the reference key
+  is `VmFix.key`. Priority is P0 Zero-day · P1 Exploited · P2 Likely exploited · P3 Serious · P4 Other.
+- **Listings** = the shared `AssetRegisterPage` (`VmListingPages.tsx`), `moduleCols` / view stores `vm-endpoint`,
+  `vm-cve`, `vm-fix` (columns + the `x_prio` cell in TicketTable; views in `vmFilterAttrs.ts`), layout List & KPI only.
+- **Detail pages** share `VmDetailShell` (VmShared.tsx — the Compliance drawer's frame): Endpoint = Vulnerabilities ·
+  Affected Software · Patches · Zero-days (when any) · Summary; CVE = Overview · Patches · Endpoints (+ Remediation in
+  the properties panel); Vulnerability = Endpoints · CVEs · Superseded (KB only).
+- ⚠️ **Zeni's rule for the Endpoint page's lists:** the Actions-column CTA opens the side panel (**View details** on
+  Vulnerabilities, **View vulnerabilities** on Affected Software — the Compliance "View rule results" button); a blue
+  ID (CVE, PCH, EP) is a LINK that opens that record's own page as a drawer tab. The reference opened the panel from
+  the CVE id itself.
+- **Side panels carry the detail page's KPI strip** (`VmSidePanel kpis`, Zeni 24 Nov 2026): title = ID pill + name, then
+  labelled chips (Priority, Exploited, Severity, CVSS, EPSS, Known Exploits, Fix Available, First Found, Endpoint) — no
+  bare priority pill, no prose subtext. `Card count` puts a count right beside the card title, not at the far right.
+  Header colours: red = act on it, orange = watch, green = zero; Total Vulnerabilities takes its highest priority's colour.
+- **Endpoint › Affected Software:** highest-priority KPI cards (click to filter) + Type quick-filter pills; no Filter pill.
+- **CVE › Overview order:** verdict banner for its priority (with View patches / Manual fix steps) + four exposure tiles
+  (Impacted Endpoints · Patch Available On → Patches tab · No Fix Yet On → Endpoints tab filtered · Exposed For) → four
+  risk-signal tiles → "How to fix it" (top 3 patches) → Known exploits → Description, Timeline + EPSS, CVSS, CWE, advisories.
+- **Re-synced to the link's UPDATED build (25 Nov 2026, Zeni) — supersedes the tab lists and the vm-fix listing above.**
+  The link's data is unchanged; its screens changed. Ours now:
+  - **Vulnerabilities** = the CURRENT module's "Detected Vulnerability Patches" design. Rows = `VM_PATCHES` (the link's
+    `listedPatch`: not no_fix / configure / upgrade → 9 rows). Columns ID · Title · Severity (`fixSeverity` from max
+    CVSS) · Exploited CVEs · Non Exploited CVEs (both COUNTS, Zeni) · Patch Category · CVSS 3.1 Score · Release Date
+    (`fixReleased`) · Impacted Endpoints. KPIs = the link's: Patches · Urgent · Fix Exploited CVEs · Microsoft Updates ·
+    Software Upgrades. ⚠️ Its DETAIL PAGE IS THE PRODUCT'S `VulnerabilityDrawer` (DrawerStack `vm-vulnerabilities`,
+    record = `fixToPatchShape` carrying `vmFixId`); with `vmFixId` that page relabels its Vulnerabilities tab **CVEs** and
+    draws `vm/VmFixTabs.tsx` (lazy) in the CVEs and Endpoint tabs — CVEs = search + pills All / Exploited (CISA KEV) / With
+    known exploits. Overview, Deployment, Superseded, Audit Trail and the Patch Fields panel are that page's own sample
+    data. `VmFixDrawer.tsx` is deleted. Upgrade / no-fix actions (not listed) still open the same page from a Patches tab.
+  - **Detected CVEs** KPIs = Active CVEs (zero-days apart) · Zero-days · Exploited in the Wild (`isExploitedWild`) · Known
+    Exploits · No Fix Yet. Detail tabs: Overview (with Risk indicators back) · Patches · **Affected Assets** (Group by
+    Endpoint | Software) · **Remediation** (patch deployments empty state, manual fix, until patched) · Audit Trail.
+  - **Endpoints** columns = the link's 13. Detail tabs: **Overview** (the Patch module's endpoint Overview: three gauges,
+    OS Lifecycle, System Overview, on real numbers) · Vulnerabilities (pill switch Vulnerabilities | Affected Software) ·
+    Patches · Deployment (`EndpointDeploymentTab`, Patch sample data) · Audit Trail. Zero-days and Summary tabs are gone.
+  - Dashboard's last card = Patches (9, "updates to deploy").
+- **Remediation = a patch deployment (25 Nov 2026, Zeni).** `vm/VmRemediation.tsx` + `vm/vmDeployStore.ts` (globalThis +
+  localStorage `vmDeployments`, ids `PDR-2001…`; ⚠️ the store must not import vmData — VulnerabilityDrawer reads it).
+  `FixAction` is the LAST column ("Fixes") of every patch row — endpoint › Patches, CVE › Patches, CVE › Affected Assets
+  (by endpoint), Vulnerability › Endpoint: **Fix it** (kb / restart → Create Patch Deployment side panel: name, install
+  after, expiry, Install | Uninstall, patches, target endpoints, policy, notify, reboot, retries; Publish / Save as Draft),
+  **Manual Patch** (upgrade → steps side panel) or **No fix yet**. Where a row already has a CTA, FixAction goes second.
+  `<VmFixHost />` must be rendered once on every surface that shows a FixAction. `RemediationList` (one row per deployment
+  + endpoint, search, remove) with the drawn empty state `RemediationArt` is CVE › Remediation, Endpoint › Deployment and
+  Vulnerability › Deployment. Nothing is sent to an endpoint.
+- **The product's VulnerabilityDrawer shows real values ONLY for our records:** `vmOverview` (three gauges: CVEs,
+  Endpoints, Deployments; the Affected Products / Files cards are left out) and `vmFields` → the new optional
+  `patchFieldValues` prop (TicketPropertiesPanel → TicketFieldsAccordion → AssetFields). The current module is unchanged.
+- **Detected CVEs opens on a DASHBOARD, in three options (25 Nov 2026, Zeni — awaiting her pick).** `VmCvesPage` has a
+  Dashboard | List pill beside the title (dashboard first; a drill from elsewhere lands on List). **V1 | V2 | V3 pill
+  beside the logo** on `#/vm-cves` (`vm/vmCveUi.ts`, `VmCveUiSwitch` in Header, localStorage `vmCveUi`, opens on V1);
+  the dashboards are `vm/VmCveDashboard.tsx`: **V1 Overview** (CVEs to look at first + endpoints most at risk),
+  **V2 Risk matrix** (priority × fix, EPSS × fix), **V3 Funnel + playbook** (nested funnel + patches ranked by exploited
+  CVEs cleared, with Fix it). Every number calls `onDrill(rules)` → the List, filtered. Persona: senior security manager
+  deciding by priority, zero-day, fix availability, EPSS. Competitor looked at: ManageEngine Endpoint Central.
+  - ⚠️ **NO "next action" anywhere** — not as lanes, chips, a column, a filter or a view (Zeni rejected it twice,
+    25 Nov 2026). Do not bring it back.
+  - **Split KPI cards** (`cveCards` + `SplitKpi` in VmListingPages, ManageEngine's card shape) on BOTH the dashboard and
+    the List: a total plus clickable blocks — Detected CVEs by Priority (P0…P4) · Exploited in the Wild by Time Public
+    (>90d / 60–90d / 30–60d / <30d, `pubAge`) · Zero-days (No fix yet / Patch arrived) · No Fix Yet by Priority (P0–P2 /
+    P3 / P4) · Likely Exploited EPSS 10%+ (four bands). A block calls `toList(rules)`, which remounts the register with
+    `initialFilters`; the List passes `buildCards={() => cards}` so the blocks always count the FULL set, not the
+    filtered rows. Quick filters = Priority · Fix Available · EPSS (`x_epssBand`) · Severity.
+  - **KPI strip looks — FINAL SET A · B · D (Zeni, 25 Nov 2026):** pill **KPI A | B | D** beside the logo (`VM_KPI_UIS` /
+    `useVmKpiUi` in vmCveUi.ts, localStorage `vmCveKpiUi`, opens on B). A = Blocks · B = Split bar + legend · D = Ring +
+    legend. ⚠️ **C (bar rows) and E (one strip) are REJECTED** — still built (`VM_KPI_REJECTED`), not offered, and a
+    stored 'c' / 'e' falls back to B. Data is `cveGroups(rows)`; `KpiBody` / `KpiStrip` only change the drawing.
+  - ⚠️ **The risk funnel is REMOVED from V3 (Zeni, 25 Nov 2026): its layers repeat the KPI cards above it.** V3 now
+    shows only "How the exploited CVEs get fixed"; the Funnel F1–F3 pill is off (`{false && …}` in Header and in
+    `Funnel`), the widget code stays built. The next bullet describes what was removed.
+  - **V3 = Funnel + fix path.** The funnel has three drawings on a third pill, shown only on V3: **Funnel F1 | F2 | F3**
+    (`VM_FUNNEL_UIS`, localStorage `vmCveFunnelUi`) — F1 centred narrowing bars · F2 Ladder (a row per layer with a
+    fixable / no-fix bar) · F3 Pipeline (steps left to right, "% of the step before"; full width). Beside it,
+    **"How the exploited CVEs get fixed"** = three counts by `cveFixPath` (Deployable update · Manual patch · No fix
+    yet, hidden attr `x_fixPath`). ⚠️ It REPLACED "Recommended next steps" (five ranked patches): Zeni found it too
+    much text and asked how the backend would rank a top five — a count per fix kind needs no ranking. Do not bring a
+    ranked list back.
+  - **Fix-arrived strip** = ONE sentence ("A patch has arrived for N CVEs that had no fix, and M of them were zero-day
+    CVEs"); hovering the zero-day part lists their IDs (instant Radix tooltip). No CVE chips under it.
+  - **Zero-day tag** in the List before the title: opt-in `x_nameTag` / `x_nameTagTip` on a row (TicketTable subject cell).
+  - ⚠️ `fixArrival(c)` (`x_newFix` / `x_fixArrived` / `x_wasZd`) is SAMPLE LOGIC: the link has no "fix published on" date,
+    so which fixes are new and when is derived from the CVE id. `wasZeroDay` is real (the link's N-day flags).
+  - ⚠️ `VM_EPSS_OPTIONS` in vmFilterAttrs repeats vmData's `EPSS_BANDS` labels by hand (that file cannot import vmData).
+  - AssetRegisterPage's `banner` now also shows in the `list-kpi` layout (it was `list` only).
+- **CVE detail page — Zeni's layout (25 Nov 2026), supersedes the earlier "CVE › Overview order" bullet.**
+  **Right panel**, top to bottom: **How to fix it** (one guidance line, then numbered rows: 1 Fix with a patch — "N patches
+  fix M endpoints" + View patches → Patches tab; 2 Fix by hand / Reduce the risk until patched — "N steps" + View steps →
+  the steps side panel) · **Description** (3 lines, View more / View less) · **Timeline** — all open — then **Key
+  Information** and **Affected Software**, COLLAPSED (`PropCard defaultOpen={false}`).
+  **Overview**, top to bottom: (1) a ONE-LINE verdict — light red ONLY for a zero-day / P0, plain white otherwise, NO
+  buttons in it — over the four "in our organisation" tiles (Impacted Endpoints · Patch Available On · No Fix Yet On ·
+  Exposed For); (2) **Risk indicators**; (3) **Patches** donut by severity + **Endpoints** card (count + first three +
+  "+N more"), the current module's Overview pair; (4) **Risk scores** = EPSS + CVSS side by side; (5) **References** =
+  CWE + Advisory details, both in the Card container. ⚠️ The four signal tiles (Exploited in the Wild / EPSS / CVSS /
+  Public Exploits) are GONE — they repeated the header strip. "How to fix it", Description and Timeline are NOT in the
+  main column any more.
+  **Risk indicators have three layouts awaiting her pick** — a small **R1 | R2 | R3** pill on the section's own heading
+  (the detail page covers the product header; localStorage `vmRiskUi`, opens on R1): R1 small cards in one row · R2 chips
+  in one line · R3 stacked full-width rows. A CVE carries one, two or all three (exploited · ransomware · known exploits).
+- **CVE detail, polish pass (25 Nov 2026, later — refines the bullet above).** **How to fix it** is the panel's ONE
+  highlighted card (`PropCard accent` + wrench `titleIcon`): two steps divided by a hairline, each = filled number ·
+  title · one short meta line ("13 patches · 6 endpoints") · its own button UNDER the text (the buttons beside the text
+  read as congested). Timeline dates are left-aligned under the card title. **Risk indicators: R1 | R3 only — R2 (chips)
+  is REJECTED**, still built. Overview sections are separated by a rule + heading: In our organisation · Risk indicators ·
+  Patches and affected endpoints · Risk scores · References. **Overview density pill Focused | Detailed** (top right of
+  the Overview, localStorage `vmCveOverviewUi`, opens on Focused): Focused folds Risk scores and References into
+  one-line rows with a summary ("EPSS 99.9% · CVSS 9.8 Critical") and Show / Hide; Detailed shows both open. **EPSS card:**
+  band tag beside the title (`Card titleExtra`), "Highest in 30 days" on the right, axis labels on the card's left edge,
+  chart 112px. **CVSS card:** an "In plain words" line built from the vector. Both are `Card fill` in an
+  `items-stretch` grid so they are the same height.
+- **CVE Overview — DETAILED IS FINAL, no density switch (Zeni, 25 Nov 2026, last word).** Focused (scores / references
+  folded into rows) is REJECTED: it put the EPSS and CVSS cards inside a third card. `ovUi` is a constant in
+  VmCveDrawer; the Focused branch of `section` stays built. Every Overview section = heading (`mb-3`) over its content,
+  with a rule above all but the first: In our organisation · Risk indicators · Patches and affected endpoints · Risk
+  scores · References. How to fix it: the numbers sit to the RIGHT of each step's title. CVSS metrics are a 3-column grid
+  (3 · 3 · 2); the "In plain words" line was removed on request.
+- **CVE › Affected Assets filters (25 Nov 2026, Zeni): no "All" filter pill.** Priority and Fix are single-select sub-tab
+  chips with counts (`SubTabChips`; a chip's count = the rows you get by picking it, via `chipBase`), OS Name is an icon
+  quick filter in the listing's shape (`IconQuickFilter`: icon → list → removable chip), beside `TabSearch`. All three are
+  in VmShared.tsx for the other detail tabs. State is still `flt` ({priority, fix, os}), so the Overview's "No Fix Yet On"
+  tile still lands with the chip selected.
+- **Fix it opens the PATCH module's Create Patch Deployment page (Zeni, 26 Nov 2026) — supersedes the "Fix it → our own
+  Create Patch Deployment side panel" above.** `fixWithDeployment(fix, endpointId)` (VmRemediation) goes to
+  `#/patch-deployments` and calls `openCreatePage` with a `preset` (name, category Patch, Install, the patch, the endpoints
+  that need it). The patch and endpoints are this module's records, so they travel as **`CreateTarget.extra`** rows in
+  the form's own row shape (ModuleCreatePage merges them into `patchPool` / `endpointPool`); **`CreateTarget.onSaved`**
+  then notes the saved run in vmDeployStore so the Remediation / Deployment tabs still list it. ⚠️ The create page closes
+  on a hash change, so it is opened ~60ms AFTER the hash is set. `DeployPanel` stays built, unreached. Manual Patch still
+  opens its steps side panel. **Affected Assets toolbar:** no summary line; Priority + Fix chips share ONE row with Group
+  by (right); chip label and count are both 13px, `leading-none`, so they sit on one line.
+- **Endpoints opens on a DASHBOARD, in three options (26 Nov 2026, Zeni — awaiting her pick).** `VmEndpointsPage` has the
+  same Dashboard | List pill as Detected CVEs; **V1 | V2 | V3 beside the logo** on `#/vm-endpoints` (`VM_EP_UIS` /
+  `useVmEpUi` in vmCveUi.ts, localStorage `vmEndpointUi`, opens on V1; `VmEpUiSwitch` in Header). `vm/VmEndpointDashboard.tsx`
+  uses ONLY the listing's own data: V1 Priority list (ranked table with bars + By OS platform + Scan freshness) · V2 Charts
+  (exploited / high-risk / fixes per endpoint, OS vs software, platform, freshness) · V3 Risk board (endpoint cards in
+  Critical / High / Watch / Low). One ranking everywhere: exploited, then zero-days, then high-risk. ⚠️ The risk bands
+  (`bandOf`: Critical = a zero-day or 10+ exploited; High = any exploited; Watch = high-risk only; Low = none) are OUR rule,
+  not the reference's — awaiting Zeni. KPI cards open the List filtered; an endpoint opens its page.
+  **Listing columns** (key V4): ID · Host Name · IP · OS Name · **Exploited CVEs · High-Risk CVEs · Fixes Available** · Total ·
+  OS · Software Vulnerabilities · OS Version · Architecture · Last Scan. "Urgent (P0–P2)" reads **High-Risk CVEs** on the
+  Endpoints listing, its cards and views (other pages still say Urgent until Zeni confirms the name). Total is tinted
+  5,000+ red / 2,000+ amber / else grey (our thresholds); Fixes Available is green; OS and Software both wear the grey chip.
+- **Patch Availability / Deploy Patch (26 Nov 2026, Zeni).** The Detected CVEs listing's "Fix Available" column, filter and
+  quick filter read **Patch Availability**; so does the last (action) column of every patch table in the module (was
+  "Fixes"). Its three values: **Deploy Patch** (was "Fix it") · **Manual Patch** · **No fix yet**. **Bulk deploy:** CVE ›
+  Patches has checkboxes (only deployable patches can be ticked; header box = all) and ONE **Deploy Patch(es) (N)** CTA at
+  the top right → `deployPatches(fixes, endpointId?, label?)` opens ONE Create Patch Deployment with every ticked patch and
+  the union of their endpoints. **Remediation / Deployment tabs = the product's `PatchInstallationTab`** (search, status
+  filter, Card | List, View Configuration — the current module's CVE Remediation UI), fed by `RemediationList`, one card per
+  deployment + endpoint; our old table (deployment name, remove) is gone. The CVE Remediation tab no longer shows Manual fix /
+  Until it is patched — those are under How to fix it › View steps.
+- **Card | List endpoint view (26 Nov 2026, Zeni) — the product's Endpoint tab (upstream PatchComputersTab's card).**
+  `ViewToggle` + `EndpointCard` / `endpointCardGrid` in VmShared (OsBadge logo · ID pill · host-name link · label/value grid ·
+  action at the foot; wrap in a `@container`). Cards FIRST, 12 per page, on CVE › Affected Assets (Group by Endpoint only;
+  the toggle sits right of the OS quick filter) and on the Vulnerability (patch) page › Endpoint tab (`VmFixEndpointsTab`,
+  which also gained search + the OS Name quick filter). The patch page already has the upstream's six tabs (Overview ·
+  CVEs [= its Vulnerabilities] · Endpoint · Deployment · Superseded · Audit Trail). NOT copied from upstream's Endpoint tab:
+  the Missing / Installed / Ignored bucket pills, the Remote office dropdown, checkboxes + Take Action — our scan data has
+  no installed / ignored endpoints or offices. Awaiting Zeni. Upstream was fetched to `upstream/main` f8e6271 (not merged).
+- **Patch Availability has FOUR values (Zeni's rule, 26 Nov 2026):** **Deploy Patch** = a patch exists and is in our Patches
+  list · **Manual Patch** = a patch exists but is not in our list · **Manual Workload** = no patch exists, a mitigation does
+  (amber button → side panel listing the CVE's mitigations) · **No fix yet** = no patch, no mitigation. In our data:
+  `fixActionOf` 'fix' / 'manual', else `c.mitigations.length` ? Manual Workload : No fix yet. `FixAction` shows Manual Workload
+  only when the caller passes `onWorkload` — so far ONLY the CVE page's Affected Assets does (it knows the CVE); the
+  Endpoint and Vulnerability pages still read "No fix yet" there. Open with Zeni: "Workload" may be meant as "Workaround".
+- **CVE › Affected Assets toolbar (26 Nov 2026, final shape):** row 1 = `ViewPills` **Endpoints N · Software N** (replaced the
+  Group by track); row 2 = small search (`TabSearch compact`, 260px) + three `IconQuickFilter`s — Priority (Flag), Patch
+  Availability (ShieldCheck, the four values above), OS Name (Monitor) — and the Card | List toggle at the right. No
+  sub-tab chips. Card: priority pill beside the host name, the action at the top right, no footer.
+- **"Manual Workaround" is the name (Zeni confirmed, 26 Nov 2026 — it replaces every "Manual Workload" above), and it is on
+  EVERY patch table.** `FixAction` works it out itself for a no-fix action covering many CVEs: `fixWorkarounds(fix)` = its CVEs
+  that carry a mitigation (cached); any → amber **Manual Workaround** → `openVmFix({kind:'workaround'})` → `WorkaroundPanel`
+  in `VmFixHost` (the mitigations CVE by CVE, first 25). The CVE page still passes `onWorkload` (one CVE, its own panel).
+  `patchAvailability(fix)` returns the value as words. The Overview tile reads **No Patch Yet On**. **CVE Overview has NO
+  dividers between sections** — `space-y-8` only. **How to fix it:** the count is a small blue tag beside each step's name
+  ("Fix with a patch [13]", "Fix by hand [6]"); the right side keeps only the endpoints ("6 endpoints", "1 endpoint with no patch").
+- **CVE › Affected Assets is TWO LEVELS (26 Nov 2026, Zeni — supersedes the one-row-per-installation lists above).**
+  **Endpoints pill:** one row per ENDPOINT (`epRows`): ID (the only link to the endpoint page) · Host Name · IP · OS Name ·
+  **Affected Software** (a NUMBER only) · Priority (its highest) · First Found. A row click opens its software underneath
+  (`softwareTable`): Software · Type · Installed Version · Fixed In · First Found · **Patch Availability** (the action button).
+  Card view = one card per endpoint with **View software ›** (side panel, same table) and its availability tags.
+  **Software pill:** Type chips upfront (`typeF`); one row per software (`swRows`): Software · Type · **Versions Count** (a
+  number) · **Patch Availability** (ONE colour tag — the first of Deploy Patch › Manual Patch › Manual Workaround › No fix yet
+  found on its installations) · Priority · Endpoints. A row opens its endpoints: ID · Host Name · IP · Installed · Fixed In ·
+  First Found · Patch Availability (button). When the software is Deploy Patch its endpoints have checkboxes and ONE
+  **Deploy Patch (N)** button (`deployPatches(fixes, endpointIds[])` — it now takes an id array); otherwise both are disabled
+  with the reason. **Fixed In** shows the version only; the KB is an instant tooltip ("Delivered by KB…", dotted underline).
+  Filters act on installations, then rows are grouped. Built from Zeni's description and screenshots of the link.
+- **Affected Assets lists: NO expanding rows — the second level opens in a SIDE DRAWER (26 Nov 2026, Zeni; supersedes the
+  "row click opens it underneath" part above).** Three list options awaiting her pick, on an **L1 | L2 | L3** pill in the
+  tab's toolbar (localStorage `vmAssetListUi`, opens on L1; lists only — the endpoint CARD view is final): **L1** a View
+  software / View endpoints button in a last Actions column · **L2** the count itself is the link ("8 ›") · **L3** the whole
+  row opens it (arrow at its end) and the drawer has Previous / Next (`stepper`). Drawers: "Affected software" (`epSoft`,
+  1000px) and "Affected endpoints" (`swOpen`, 1040px, the software's availability tag in the title, checkboxes + bulk Deploy
+  Patch only when deployable). ⚠️ A drawer's listing is PLAIN — standard `th` / `td` rows, no bordered box — in a `px-1`
+  wrapper so the first column's text sits on the header's own 20px edge. Bulk Deploy Patch is not shown at all for a
+  Manual Patch / Manual Workaround / No fix yet software. On the endpoint card the Patch Availability field spans the
+  card's width (`EndpointCard wide`). `exp` state is left unused.
+- **Detected CVEs KPI cards, 26 Nov 2026 (Zeni):** the first card reads **Distinct CVEs by Priority**. KPI looks are now
+  **A | B | B1 | D** — **B1** = B's split bar with NO legend under it; a slice shows its name + count in an instant tooltip and
+  still filters on click. **Zero-days has NO split** (`blocks: []` + `note`): every look draws it as the number and one line
+  ("Exploited in the wild, with no patch yet"); the old No fix yet / Patch arrived blocks are gone (patch arrivals stay in the
+  green sentence strip). CVE detail: Affected Assets opens on LIST; the "In our organisation" banner + four tiles show for a
+  zero-day (P0) ONLY; How to fix it uses plain "1." / "2." and two outlined buttons; Type is a fourth icon quick filter in
+  the Software view.
+- **CVE › Risk scores cards, 26 Nov 2026 (Zeni):** the scores sit in tinted TILES (`SCORE_TILE`, 88px, VmCveParts). EPSS score
+  and "Highest in 30 days" are coloured by `epssTone`: above 90% red · above 50% orange · above 10% yellow · else green.
+  The CVSS score is a 34px number in a tile tinted by severity (Critical / High red, Medium amber, Low green — our rule).
+  32px between the tiles and the 30-day trend / the metric grid; chart 156px; both cards equal height.
+- **CVE right panel: "How to fix it" is now "Remediation" (26 Nov 2026, Zeni — supersedes the two numbered steps).**
+  The card shows only the sections this CVE supports, by the four Patch Availability values (`rem(v)` in VmCveDrawer):
+  **Patch Availability** = Deploy Patch N patches · Manual Patch N patches (with endpoints) + **View patches** → Patches
+  tab, DISABLED while on that tab · **Manual Workaround** = "N software on M endpoints" + **View software** → Affected
+  Assets › Software filtered to Manual Workaround (disabled when already there); the software row's tag has **View steps**
+  → the mitigation panel (the steps belong to the SOFTWARE, same on every endpoint that has it) · **No fix yet** = one
+  line + **View steps** → the COMMON no-fix steps (`handSteps`, our wording). ⚠️ Patch + manual-fix steps in one card was
+  the wrong concept; "Mitigate until patched" (mitigations on a CVE that has a patch) is gone. EPSS score tiles are half / half.
+- **Later the same day (Zeni) — corrects the bullet above:** the card is named **How to fix it** again (same content).
+  A CVE whose software all has a patch but carries a vendor mitigation ALSO shows a Manual Workaround section
+  ("The vendor also gives N mitigation steps…" + View steps). The software list's Manual Workaround tag IS the button
+  (arrow inside the tag, no "View steps" words). **Risk indicators moved to the right panel** (`RiskIndicators panel`: one
+  outlined PropCard, one indicator per row, max three) in the Description card's place, and **Description moved to the
+  Overview** (second section, 3-line clamp). EPSS tiles: score tile wide, "Highest in 30 days" small and right-aligned.
+- **26 Nov 2026 (Zeni), three more:** (1) the CVE page ALWAYS has a **Patches** tab; with no patch it shows a drawn empty
+  state ("No patches available" + one line). (2) KPI look **B2** (pill A | B | B1 | B2 | D, shown on dashboard options
+  V1–V3; V4 is fixed to B1): B, with the No Fix Yet card drawn as **Fixes Available** — "14,832 of 18,732", a green
+  progress bar, "have a fix" / "3,900 with no fix" (both ends filter the list; `Group.fix`). (3) The bar legend under
+  B / B2 is a GRID of max-content columns (3 columns for five slices, else 2): name left, count right-aligned per column.
+- **CVE Overview (26 Nov 2026, Zeni):** the "Patches and affected endpoints" section (Patches donut + Endpoints card) is
+  REMOVED. Description is one plain outlined box (title inside, 2-line clamp, View more ⌄), as on the ticket details page.
+  Overview order: In our organisation (zero-day only) · Description · Risk scores · References.
+- **CVE Overview, zero-day banner (26 Nov 2026, Zeni) — supersedes "In our organisation":** a P0 / zero-day CVE shows ONE
+  thin red banner above the Description: P0 pill · "Zero-day:" · one supporting line · the CISA due date. No section
+  heading, no "Act now", and the four tiles (Impacted Endpoints, Patch Available On, No Patch Yet On, Exposed For) are GONE.
+  ⚠️ Tailwind v4 `space-y` puts margin-BOTTOM on children, so the banner's 12px gap is `!mb-3`.
+- **Endpoint detail page (VmEndpointDrawer), 26 Nov 2026 (Zeni) — supersedes its priority-card rows and Type pills.**
+  **Overview:** the first card is two number tiles (Vulnerabilities · Affected Software, each opens that view), no donut;
+  OS Lifecycle sits under the three cards (`OsLifecycleCard` draws nothing for an OS it has no dates for — macOS, Ubuntu).
+  **Vulnerabilities tab:** `ViewPills` Vulnerabilities N · Affected Software N → four KPI cards (`kpiCards`): Total · P0 ·
+  P1 · **Fix Available** (`FixProgress`, the CVE listing's B2 fix card); a card filters the list, P0 / P1 are `static`
+  (not clickable) at 0 → `TabSearch compact` + `IconQuickFilter`s Priority · Fix (+ Type in the software view; software
+  "Fix" = any of its findings has one). **Affected Software › View vulnerabilities** side panel: its list (`SoftwareVulns`)
+  has `ColumnFilterSearch` (search every column, or filter by CVE ID / Priority / Installed Version / Fixed In / Fix / KEV).
+- ⚠️ **How to fix it › Manual Workaround shows ONLY when some software has NO patch (Zeni, 26 Nov 2026, final).** A CVE
+  whose software all has a patch shows Patch Availability alone, even if the vendor lists mitigations — the
+  "vendor also gives N mitigation steps" section was REMOVED. Do not bring it back. The section always ends in View software.
+- **Endpoint page, later 26 Nov 2026 (Zeni):** the view pills carry NO counts (`ViewPills` option `n` is optional). In
+  the **Affected Software** view the 4th KPI is **By Type** (`TypeKpi`, a `wide` card — `StatsCardsRow fit` now gives a
+  `wide` card a 1.7 share), in three drawings awaiting her pick on a T1 | T2 | T3 pill in the card (localStorage
+  `vmSwTypeKpiUi`): T1 split bar + two-column legend · T2 two-column list · T3 count tiles; a type filters the list.
+  The Vulnerabilities view keeps Fix Available. **Overview › Vulnerabilities Over Time** (`VulnTrend`, above OS
+  Lifecycle): one line per series — All + the five priority names — toggled by the checkboxes on the right (opens on
+  All, Zero-day, Exploited). ⚠️ REAL data but cumulative: each day = findings first found by that day (the scan has
+  first-found dates, no daily history), so lines never fall; an endpoint with no first-found dates shows one step on its
+  scan day. `osLifecycle.ts` gained macOS 27 (release date ASSUMED, no end announced) and Ubuntu 26.04 LTS.
+- **Endpoint page, 26 Nov 2026 (latest — corrects the bullet above):** **By Type = count tiles, FINAL** (was T3; the
+  T1 | T2 | T3 switch, the split bar and the list are deleted); tiles wrap (`auto-fit, minmax(84px, 1fr)`) and never cut
+  a name. **Vulnerabilities Over Time** was redrawn — Zeni found the first version cartoonish: muted colours
+  (`TREND_SERIES`), 1.5px lines, dashed hairline grid, a white tooltip; it opens on **All only**; series = All · the five
+  priority names · Exploited (KEV) · Known exploits · Fix available; data stays REAL (no sample history). Three drawings
+  awaiting her pick on a **G1 | G2 | G3** pill in the card header (localStorage `vmTrendUi`): G1 smooth lines · G2
+  stepped lines · G3 ticked priorities as stacked soft areas.
+- **Vulnerabilities Over Time, 26 Nov 2026 (latest):** the card has the DASHBOARD widget's own date filter
+  (`TimeRangePopover` + `windowFor` from `dashboard/`, opens on Last 30 days; findings first found before the range are
+  the starting value). ⚠️ That popover is portalled to `.dash-portal-host` (z 9500), which sits UNDER a detail drawer —
+  `VulnTrend` lifts the host's z-index while its picker is open. Options are now **G1…G7** (awaiting Zeni's pick): G4
+  line with dots (ManageEngine's shape) · G5 one slim chart per ticked series, each on its own scale · G6 daily-new bars
+  (ticked priorities stacked) · G7 heatmap of new per day. G6 / G7 show DAILY new counts, G1–G5 running totals.
+- **Vulnerabilities Over Time — Grafana-style options (26 Nov 2026, from Zeni's reference image), in our LIGHT theme
+  and soft colours:** G8 stat tiles (a big number over its own sparkline, one per ticked series) · G9 mirror (found with
+  a fix ABOVE the axis, no fix BELOW; a fixed pair that ignores the checkboxes) · G4 gained a soft fill under every line.
+  The switch is G1…G9 until she picks.
+- ⚠️ **Vulnerabilities Over Time is ONE COMMON GRAPH (Zeni, 26 Nov 2026) — supersedes the per-value charts above.**
+  Every option but G9 draws all the ticked values inside one shared plot; a ticked value adds its line or bar to it.
+  The separate small charts (G5 rows, G7 heatmap, G8 tiles) were REMOVED: G5 = each line on its own scale (% of its
+  total) · G7 = new-per-day bars side by side · G8 = big numbers in a strip over the chart. G4 (and G8) fill each line's
+  area with a top-down gradient (strongest under the line). Do not bring back one-chart-per-value layouts.
+- Not built from the reference: Scan Now, running a fix on the local computer (the link is view-only), History tab, Central server page.
+- Open with Zeni: "redirect to the listing page of that ID" was read as "open that record's page";   sidebar name/placement; whether this becomes a module version (NOT added to versions.json).

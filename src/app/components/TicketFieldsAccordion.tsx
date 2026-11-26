@@ -25,6 +25,7 @@ interface TicketFieldsAccordionProps {
   /** Deployment Type value shown in the patch-deployment fields card. */
   deploymentType?: string;
   deploymentStatus?: string;
+  patchFieldValues?: Record<string, string>;
   endpointMode?: boolean;
   cveMode?: boolean;
   ticketFieldsExpanded: boolean;
@@ -224,6 +225,7 @@ export function TicketFieldsAccordion(props: TicketFieldsAccordionProps) {
     patchDeployMode = false,
     deploymentType,
     deploymentStatus,
+    patchFieldValues,
     endpointMode = false,
     cveMode = false,
     ticketFieldsExpanded,
@@ -501,6 +503,7 @@ export function TicketFieldsAccordion(props: TicketFieldsAccordionProps) {
           patchDeployMode={patchDeployMode}
           deploymentType={deploymentType}
           deploymentStatus={deploymentStatus}
+          patchFieldValues={patchFieldValues}
           endpointMode={endpointMode}
           cveMode={cveMode}
           footer={systemFieldsSection}

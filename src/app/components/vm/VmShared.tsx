@@ -1,0 +1,449 @@
+/* Vulnerability (New) — the pieces every screen of the module shares: priority / severity marks,
+ * the detail-page shell (the product's drawer: open-item tabs, header with ID pill + KPI strip,
+ * underline tabs, a Properties panel of collapsible cards), the side-panel shell, and the tab
+ * toolbar + table chrome the detail tabs draw their lists with.
+ *
+ * Nothing here is new design: the shell is the Compliance detail page's, the side panel is the
+ * "View rule results" panel's, the toolbar is ComplianceTabFilter. */
+import { useEffect, useRef, useState } from 'react';
+import { ArrowLeft, Check, ChevronDown, FileText, LayoutGrid, List as ListIcon, Search, X } from 'lucide-react';
+import { OsBadge } from '../OsBadge';
+import type { LucideIcon } from 'lucide-react';
+import { Tooltip, TooltipContent, TooltipTrigger } from '../ui/tooltip';
+import { DrawerTabStrip } from '../DrawerTabStrip';
+import { MinimizedDrawerRail } from '../MinimizedDrawerRail';
+import { HeaderIdPill } from '../HeaderIdPill';
+import { HeaderKpiRow } from '../HeaderKpiRow';
+import type { HeaderKpiItem } from '../HeaderKpiRow';
+import { PRIO_COLOR, PRIO_NAME, PRIO_TONE, SEVERITY_COLOR, sevLabel } from './vmData';
+import type { Prio } from './vmData';
+
+/* ── marks ─────────────────────────────────────────────────────────────────── */
+export function PrioPill({ p, short }: { p: Prio; short?: boolean }) {
+  const t = PRIO_TONE[p];
+  return (
+    <span className="inline-flex items-center whitespace-nowrap rounded-sm px-1.5 py-0.5 text-[12px] font-medium" style={{ backgroundColor: t.bg, color: t.text }} title={`${p} · ${PRIO_NAME[p]}`}>
+      {p}
+    </span>
+  );
+}
+export function PrioDot({ p }: { p: Prio }) {
+  return (
+    <span className="inline-flex min-w-0 items-center gap-2" title={`${p} · ${PRIO_NAME[p]}`}>
+      <span className="size-2 flex-shrink-0 rounded-full" style={{ backgroundColor: PRIO_COLOR[p] }} />
+      <span className="truncate text-[13px] text-[#4A5568]">{p}</span>
+    </span>
+  );
+}
+export function SevDot({ s }: { s: string }) {
+  const l = sevLabel(s);
+  if (!l) return <span className="text-[13px] text-[#B6C0CC]">—</span>;
+  return (
+    <span className="inline-flex items-center gap-2">
+      <span className="size-2 flex-shrink-0 rounded-full" style={{ backgroundColor: SEVERITY_COLOR[l] ?? '#94A3B8' }} />
+      <span className="text-[13px] text-[#4A5568]">{l}</span>
+    </span>
+  );
+}
+export const cvssColor = (n: number) => (n >= 9 ? '#B42318' : n >= 7 ? '#DC2626' : n >= 4 ? '#B45309' : n > 0 ? '#15803D' : '#94A3B8');
+export function Cvss({ n }: { n: number }) {
+  return <span className="text-[13px] font-semibold tabular-nums" style={{ color: cvssColor(n) }}>{n > 0 ? n.toFixed(1) : '—'}</span>;
+}
+/** A small tag beside an id ("KEV", "Zero-day"). */
+export function Tag({ children, tone = 'red', title }: { children: React.ReactNode; tone?: 'red' | 'dark' | 'grey' | 'green' | 'amber'; title?: string }) {
+  const cls = { red: 'bg-[#FEF3F2] text-[#B42318]', dark: 'bg-[#FEE4E2] text-[#912018]', grey: 'bg-[#F1F5F9] text-[#64748B]', green: 'bg-[#ECFDF3] text-[#15803D]', amber: 'bg-[#FFFAEB] text-[#B54708]' }[tone];
+  return <span title={title} className={`inline-flex flex-shrink-0 items-center rounded-sm px-1.5 py-0.5 text-[11px] font-medium ${cls}`}>{children}</span>;
+}
+/** The blue ID pill. With `onClick` it is a link to that record's own page. */
+export function IdLink({ id, onClick, title }: { id: string; onClick?: () => void; title?: string }) {
+  const cls = 'flex-shrink-0 whitespace-nowrap rounded bg-[#e8f4fd] px-1.5 py-0.5 text-[12px] font-medium text-[#3D8BD0]';
+  if (!onClick) return <span className={cls}>{id}</span>;
+  return <button type="button" title={title ?? `Open ${id}`} onClick={(e) => { e.stopPropagation(); onClick(); }} className={`${cls} transition-colors hover:bg-[#d0e8f9] hover:underline`}>{id}</button>;
+}
+/** The row CTA — the same outlined button as Compliance's "View rule results". */
+export function RowCta({ children, onClick }: { children: React.ReactNode; onClick: () => void }) {
+  return (
+    <button type="button" onClick={(e) => { e.stopPropagation(); onClick(); }} className="inline-flex h-7 items-center gap-1.5 whitespace-nowrap rounded border border-[#DFE5ED] bg-white px-2.5 text-[12px] font-medium text-[#364658] transition-colors hover:border-[#3D8BD0] hover:text-[#3D8BD0]">
+      {children}
+    </button>
+  );
+}
+export const th = 'px-4 py-2.5 text-left text-[12px] font-semibold tracking-wider text-[#364658] whitespace-nowrap';
+export const td = 'px-4 py-3 text-[13px] text-[#364658]';
+export const tdMuted = 'px-4 py-3 text-[13px] text-[#64748B]';
+/* Versions, ranges and identifiers: Inter like everything else, with even-width digits. */
+export const mono = 'tabular-nums';
+
+/** A header KPI chip (label + value), the Compliance header's own shape. */
+export function kpi(key: string, label: string, value: React.ReactNode, tip?: string, color?: string): HeaderKpiItem {
+  const text = typeof value === 'string' || typeof value === 'number' ? String(value) : '';
+  return {
+    key, tip: tip ?? `${label}: ${text}`,
+    node: (
+      <span className="inline-flex items-center gap-1.5" title={tip}>
+        <span className="text-[12px] text-[#7B8FA5]">{label}</span>
+        <span className="inline-flex items-center gap-1 text-[13px] font-medium" style={{ color: color ?? '#364658' }}>{value}</span>
+      </span>
+    ),
+  };
+}
+
+/* ── detail page shell ─────────────────────────────────────────────────────── */
+export interface StackProps {
+  activeAssetId: string;
+  stackTabs?: { id: string; subject?: string }[];
+  onCloseTab?: (id: string) => void;
+  onTabChange?: (id: string) => void;
+  onClose: () => void;
+  stackWidth?: number;
+  onStackWidthChange?: (w: number) => void;
+  stackMinimized?: boolean;
+  onStackMinimizedChange?: (m: boolean) => void;
+  stackActiveTab?: string;
+  onStackActiveTabChange?: (t: string) => void;
+}
+export interface ShellTab { id: string; label: string; count?: number }
+
+/** The active content tab, remembered per open record by the drawer host. */
+export function useShellTab<T extends string>(stack: StackProps, tabs: ShellTab[], initial: T): [T, (t: T) => void] {
+  const [local, setLocal] = useState<T>(initial);
+  const wanted = stack.stackActiveTab && tabs.some((t) => t.id === stack.stackActiveTab) ? (stack.stackActiveTab as T) : local;
+  const tab = tabs.some((t) => t.id === wanted) ? wanted : (tabs[0]?.id as T);
+  return [tab, (t: T) => { setLocal(t); stack.onStackActiveTabChange?.(t); }];
+}
+
+export function VmDetailShell({
+  stack, idLabel, title, kpis, actions, tabs, tab, onTab, children, panelTitle, panel, overlay,
+}: {
+  stack: StackProps;
+  idLabel: string;
+  title: string;
+  kpis: HeaderKpiItem[];
+  actions?: React.ReactNode;
+  tabs: ShellTab[];
+  tab: string;
+  onTab: (id: string) => void;
+  children: React.ReactNode;
+  panelTitle: string;
+  panel: React.ReactNode;
+  /** Side panels opened from this page — rendered outside the drawer so they sit over it. */
+  overlay?: React.ReactNode;
+}) {
+  const { activeAssetId, stackTabs, onCloseTab, onTabChange, onClose, stackWidth, onStackWidthChange, stackMinimized, onStackMinimizedChange } = stack;
+  const [widthLocal, setWidthLocal] = useState(stackWidth ?? 99999);
+  const full = (stackWidth ?? widthLocal) > 1080;
+  const toggleFull = () => { const w = full ? 1080 : 99999; setWidthLocal(w); onStackWidthChange?.(w); };
+  const items = stackTabs ?? [{ id: activeAssetId, subject: title }];
+  if (stackMinimized) {
+    return <MinimizedDrawerRail items={items} activeId={activeAssetId} onSelect={(id) => { onTabChange?.(id); onStackMinimizedChange?.(false); }} onRestore={() => onStackMinimizedChange?.(false)} />;
+  }
+  return (
+    <>
+      <div className={`fixed right-0 top-0 z-50 flex h-screen flex-col bg-white shadow-2xl ${full ? '' : 'border-l border-[#e5e7eb]'}`} style={{ width: full ? '100vw' : 1080 }} data-drawer>
+        <div className="flex items-center border-b border-[#e5e7eb] bg-[#f9fafb]">
+          <DrawerTabStrip items={items} activeId={activeAssetId} onSelect={(id) => onTabChange?.(id)} onClose={(id) => onCloseTab?.(id)} />
+          <button onClick={() => onStackMinimizedChange?.(true)} className="border-l border-[#e5e7eb] p-2 hover:bg-[#e5e7eb]" title="Minimize">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 12h14" stroke="#364658" strokeWidth="2" strokeLinecap="round" /></svg>
+          </button>
+          <button onClick={toggleFull} className="p-2 hover:bg-[#e5e7eb]" title={full ? 'Switch to small view' : 'Switch to full view'}>
+            {full ? (
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><rect x="4" y="8" width="12" height="12" rx="1.5" stroke="#364658" strokeWidth="2" /><path d="M8 8V6.5A1.5 1.5 0 0 1 9.5 5H18A1.5 1.5 0 0 1 19.5 6.5V15A1.5 1.5 0 0 1 18 16.5H16" stroke="#364658" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
+            ) : (
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><rect x="5" y="5" width="14" height="14" rx="1.5" stroke="#364658" strokeWidth="2" /></svg>
+            )}
+          </button>
+          <button onClick={onClose} className="p-2 hover:bg-[#e5e7eb]" title="Close"><X size={18} className="text-[#364658]" /></button>
+        </div>
+
+        <div className="flex flex-shrink-0 items-start justify-between gap-4 border-b border-[#e5e7eb] bg-white px-6 py-4">
+          <div className="min-w-0 flex-1">
+            <h1 className="flex min-w-0 items-center gap-2 text-[18px] font-semibold text-[#364658]">
+              <HeaderIdPill id={idLabel} />
+              <span className="truncate" title={title}>{title}</span>
+            </h1>
+            <HeaderKpiRow items={kpis} gap="mt-[3px]" />
+          </div>
+          {actions && <div className="-my-[2.5px] flex flex-shrink-0 items-center gap-2">{actions}</div>}
+        </div>
+
+        <div className="flex min-h-0 flex-1">
+          <div className="flex min-w-0 flex-1 flex-col">
+            <div className="flex flex-shrink-0 gap-2.5 overflow-x-clip border-b border-[#e5e7eb] px-6">
+              {tabs.map((t) => (
+                <button
+                  key={t.id}
+                  type="button"
+                  onClick={() => onTab(t.id)}
+                  className={`-mb-px whitespace-nowrap border-b-2 px-2 py-3 text-[14px] font-medium transition-colors ${tab === t.id ? 'border-[#3D8BD0] text-[#3D8BD0]' : 'border-transparent text-[#6b7280] hover:border-[#CBD5E1] hover:bg-[#F5F7FA]'}`}
+                >
+                  {t.label}
+                  {t.count !== undefined && <span className="ml-1.5 rounded-full bg-[#EBF5FF] px-1.5 text-[11px] font-semibold text-[#3D8BD0]">{t.count.toLocaleString()}</span>}
+                </button>
+              ))}
+            </div>
+            <div className="@container min-h-0 flex-1 overflow-y-auto">{children}</div>
+          </div>
+          <aside className="flex w-[380px] flex-shrink-0 flex-col border-l border-[#e5e7eb] bg-white">
+            <div className="flex-shrink-0 border-b border-[#e5e7eb] px-4 py-3 text-[16px] font-semibold text-[#364658]">{panelTitle}</div>
+            <div className="min-h-0 flex-1 space-y-3 overflow-y-auto p-4">{panel}</div>
+          </aside>
+        </div>
+      </div>
+      {overlay}
+    </>
+  );
+}
+
+/** A collapsible card of the Properties panel: label over value rows. Empty values are left out. */
+export function PropCard({ title, rows, children, icon = true, defaultOpen = true, accent, titleIcon }: { title: string; rows?: [string, React.ReactNode][]; children?: React.ReactNode; icon?: boolean; /** false = starts collapsed. */ defaultOpen?: boolean; /** The one card of the panel that asks for action: blue edge and a tinted header. */ accent?: boolean; titleIcon?: React.ReactNode }) {
+  const [open, setOpen] = useState(defaultOpen);
+  const shown = (rows ?? []).filter(([, v]) => v !== '' && v !== null && v !== undefined);
+  if (!shown.length && !children) return null;
+  return (
+    <div className={`overflow-hidden rounded-lg border ${accent ? 'border-[#9CC8EE] shadow-[0_1px_4px_rgba(61,139,208,0.14)]' : 'border-[#e5e7eb]'}`}>
+      <button type="button" onClick={() => setOpen((o) => !o)} className={`flex w-full items-center justify-between px-4 py-3 text-left ${accent ? 'bg-[#F0F7FE]' : ''}`}>
+        <span className="flex items-center gap-2 text-[14px] font-semibold text-[#364658]">{titleIcon ?? (icon && <FileText size={15} className="text-[#7B8FA5]" />)}{title}</span>
+        <ChevronDown size={16} className={`text-[#7B8FA5] transition-transform ${open ? 'rotate-180' : ''}`} />
+      </button>
+      {open && (
+        <div className="border-t border-[#e5e7eb] px-4 py-4">
+          {shown.length > 0 && (
+            <dl className="space-y-3.5">
+              {shown.map(([label, value]) => (
+                <div key={label}>
+                  <dt className="text-[12px] text-[#64748B]">{label}</dt>
+                  <dd className="mt-0.5 break-words text-[13px] leading-[1.55] text-[#364658]">{value}</dd>
+                </div>
+              ))}
+            </dl>
+          )}
+          {children}
+        </div>
+      )}
+    </div>
+  );
+}
+
+/** A titled card in a tab's body. */
+export function Card({ title, sub, count, right, children, flush, titleExtra, fill }: { title: string; sub?: string; /** Shown right beside the title. */ count?: number; right?: React.ReactNode; children: React.ReactNode; flush?: boolean; /** A tag beside the title. */ titleExtra?: React.ReactNode; /** Stretch to the row's height (two cards side by side). */ fill?: boolean }) {
+  return (
+    <section className={`overflow-hidden rounded-lg border border-[#e5e7eb] bg-white ${fill ? 'flex h-full flex-col' : ''}`}>
+      <div className="flex items-center justify-between gap-3 border-b border-[#e5e7eb] px-4 py-3">
+        <h3 className="flex items-center gap-2 text-[14px] font-semibold text-[#364658]">{title}{count !== undefined && <span className="rounded-full bg-[#EBF5FF] px-1.5 text-[11px] font-semibold leading-[18px] text-[#3D8BD0]">{count.toLocaleString()}</span>}{titleExtra}{sub && <span className="text-[12px] font-normal text-[#7B8FA5]">{sub}</span>}</h3>
+        {right && <span className="text-[12px] text-[#7B8FA5]">{right}</span>}
+      </div>
+      <div className={`${flush ? '' : 'p-4'} ${fill ? 'min-h-0 flex-1' : ''}`}>{children}</div>
+    </section>
+  );
+}
+
+/* ── side panel shell — the "View rule results" panel's frame ──────────────── */
+export function VmSidePanel({ title, sub, kpis, onClose, onBack, width = 920, children }: {
+  title: React.ReactNode; sub?: React.ReactNode;
+  /** The detail page's own strip (label · value chips) under the title — what matters, at a glance. */
+  kpis?: HeaderKpiItem[];
+  onClose: () => void; onBack?: () => void; width?: number; children: React.ReactNode;
+}) {
+  return (
+    <div className="fixed inset-0 z-[10000] flex justify-end bg-black/50" onClick={onClose}>
+      <div className="flex h-full max-w-[95vw] flex-col bg-white shadow-xl" style={{ width }} onClick={(e) => e.stopPropagation()}>
+        <div className="flex flex-shrink-0 items-start justify-between gap-3 border-b border-[#DFE5ED] px-5 py-3">
+          <div className="flex min-w-0 flex-1 items-start gap-2">
+            {onBack && <button type="button" onClick={onBack} aria-label="Back" title="Back" className="-mt-1 flex size-8 flex-shrink-0 items-center justify-center rounded text-[#7B8FA5] transition-colors hover:bg-[#F3F4F6] hover:text-[#364658]"><ArrowLeft size={18} /></button>}
+            <div className="min-w-0 flex-1">
+              <h3 className="flex min-w-0 items-center gap-2 text-[16px] font-semibold leading-6 text-[#364658]">{title}</h3>
+              {sub && <div className="mt-0.5 text-[12px] text-[#7B8FA5]">{sub}</div>}
+              {kpis && <HeaderKpiRow items={kpis} gap="mt-1.5" wrap />}
+            </div>
+          </div>
+          <button type="button" onClick={onClose} aria-label="Close" className="-mt-1 flex size-8 flex-shrink-0 items-center justify-center rounded text-[#7B8FA5] transition-colors hover:bg-[#F3F4F6] hover:text-[#364658]"><X size={18} /></button>
+        </div>
+        <div className="min-h-0 flex-1 overflow-y-auto">{children}</div>
+      </div>
+    </div>
+  );
+}
+
+/** Label / value rows of a side panel — the Hardware tab's metadata grid, two per row. */
+export function FactGrid({ rows }: { rows: [string, React.ReactNode][] }) {
+  const shown = rows.filter(([, v]) => v !== '' && v !== null && v !== undefined);
+  return (
+    <dl className="grid grid-cols-2 gap-x-6 gap-y-4 rounded-lg bg-[#F9FAFB] p-4">
+      {shown.map(([k, v]) => (
+        <div key={k} className="min-w-0">
+          <dt className="text-[12px] text-[#64748B]">{k}</dt>
+          <dd className="mt-0.5 break-words text-[13px] font-medium leading-[1.5] text-[#364658]">{v}</dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+export function Empty({ children }: { children: React.ReactNode }) {
+  return <p className="py-10 text-center text-[13px] text-[#9CA3AF]">{children}</p>;
+}
+export const extLink = 'text-[#3D8BD0] hover:underline';
+
+/* ── A detail tab's own filter controls (Zeni, 25 Nov 2026) ───────────────────
+   Sub-tab chips for the few values people switch between all the time, and an icon quick filter
+   (the listing's own shape) for a longer list. They replace the "All" filter pill. */
+export type ChipOpt = { value: string; label: string; n: number; dot?: string };
+/** One row of single-select chips. '' is "All" and is always first. */
+export function SubTabChips({ label, value, onChange, options }: { label?: string; value: string; onChange: (v: string) => void; options: ChipOpt[] }) {
+  return (
+    <div className="flex flex-wrap items-center gap-2">
+      {label && <span className="text-[12px] text-[#7B8FA5]">{label}</span>}
+      {options.map((o) => {
+        const on = value === o.value;
+        return (
+          <button key={o.value || 'all'} type="button" aria-pressed={on} onClick={() => onChange(o.value)}
+            className={`inline-flex h-8 items-center gap-1.5 whitespace-nowrap rounded border px-3 text-[13px] font-medium transition-colors ${on ? 'border-[#3D8BD0] bg-[#EBF5FF] text-[#3D8BD0]' : 'border-[#DFE5ED] bg-white text-[#364658] hover:border-[#3D8BD0] hover:text-[#3D8BD0]'}`}>
+            {o.dot && <span className="size-2 flex-shrink-0 rounded-full" style={{ backgroundColor: o.dot }} />}
+            <span className="leading-none">{o.label}</span><span className={`text-[13px] font-normal leading-none tabular-nums ${on ? 'text-[#3D8BD0]' : 'text-[#7B8FA5]'}`}>{o.n.toLocaleString()}</span>
+          </button>
+        );
+      })}
+    </div>
+  );
+}
+/** The listing's quick filter: an icon button that opens a list; a pick becomes a removable chip. */
+export function IconQuickFilter({ icon: Icon, label, options, value, onChange, align = 'right' }: { icon: LucideIcon; label: string; options: { value: string; n?: number; dot?: string }[]; value: string[]; onChange: (v: string[]) => void; /** Which edge of the button the list hangs from. */ align?: 'left' | 'right' }) {
+  const [open, setOpen] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!open) return;
+    const down = (ev: MouseEvent) => { if (!ref.current?.contains(ev.target as Node)) setOpen(false); };
+    const key = (ev: KeyboardEvent) => { if (ev.key === 'Escape') setOpen(false); };
+    document.addEventListener('mousedown', down); document.addEventListener('keydown', key);
+    return () => { document.removeEventListener('mousedown', down); document.removeEventListener('keydown', key); };
+  }, [open]);
+  const toggle = (v: string) => onChange(value.includes(v) ? value.filter((x) => x !== v) : [...value, v]);
+  const active = value.length > 0;
+  return (
+    <div ref={ref} className="relative flex-shrink-0">
+      {active ? (
+        <span className="inline-flex h-8 max-w-[280px] items-center gap-1.5 rounded border border-[#3D8BD0] bg-[#EBF5FF] pl-2.5 pr-1 text-[13px] text-[#3D8BD0]">
+          <button type="button" onClick={() => setOpen((o) => !o)} className="flex min-w-0 items-center gap-1.5 text-[13px]" title={value.join(', ')}>
+            <Icon size={14} className="flex-shrink-0" /><span className="flex-shrink-0 text-[#64748B]">{label}:</span>
+            <span className="truncate font-medium">{value[0]}{value.length > 1 ? ` +${value.length - 1}` : ''}</span>
+          </button>
+          <button type="button" aria-label={`Clear ${label}`} onClick={() => { onChange([]); setOpen(false); }} className="flex size-5 flex-shrink-0 items-center justify-center rounded hover:bg-[#D6E9FB]"><X size={13} /></button>
+        </span>
+      ) : (
+        <Tooltip delayDuration={200}>
+          <TooltipTrigger asChild>
+            <button type="button" aria-label={label} onClick={() => setOpen((o) => !o)}
+              className={`inline-flex size-8 items-center justify-center rounded border bg-white transition-colors ${open ? 'border-[#3D8BD0] bg-[#EBF5FF] text-[#3D8BD0]' : 'border-[#DFE5ED] text-[#64748B] hover:bg-[#F5F7FA] hover:text-[#364658]'}`}>
+              <Icon size={15} />
+            </button>
+          </TooltipTrigger>
+          <TooltipContent>{label}</TooltipContent>
+        </Tooltip>
+      )}
+      {open && (
+        <div className={`absolute ${align === 'left' ? 'left-0' : 'right-0'} top-full z-50 mt-1 w-[240px] rounded-lg border border-[#DFE5ED] bg-white py-1.5 shadow-xl`}>
+          <div className="px-3 pb-1 pt-0.5 text-[11px] font-semibold uppercase tracking-wide text-[#7B8FA5]">{label}</div>
+          <div className="max-h-[260px] overflow-y-auto">
+            {options.map((o) => {
+              const on = value.includes(o.value);
+              return (
+                <button key={o.value} type="button" onClick={() => toggle(o.value)} className={`flex w-full items-center gap-2 px-3 py-1.5 text-left text-[13px] transition-colors ${on ? 'bg-[#F8FAFC] font-medium text-[#364658]' : 'text-[#364658] hover:bg-[#F9FAFB]'}`}>
+                  {o.dot && <span className="size-2 flex-shrink-0 rounded-full" style={{ backgroundColor: o.dot }} />}
+                  <span className="min-w-0 flex-1 truncate">{o.value}</span>
+                  {o.n !== undefined && <span className="text-[12px] tabular-nums text-[#7B8FA5]">{o.n}</span>}
+                  <Check size={14} className={on ? 'text-[#3D8BD0]' : 'invisible'} />
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+/** The detail-tab search box on its own (no filter pill beside it). */
+export function TabSearch({ value, onChange, placeholder, compact }: { value: string; onChange: (v: string) => void; placeholder: string; /** The listing's small search: 260px, magnifier on the left. */ compact?: boolean }) {
+  if (compact) {
+    return (
+      <div className="relative w-[260px] flex-shrink-0">
+        <Search className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[#9ca3af]" size={15} />
+        <input type="text" value={value} onChange={(ev) => onChange(ev.target.value)} placeholder={placeholder} title={placeholder}
+          className="h-8 w-full rounded border border-[#d1d5db] bg-white pl-9 pr-8 text-[13px] text-[#364658] placeholder:text-[#9ca3af] focus:border-[#3D8BD0] focus:outline-none focus:ring-1 focus:ring-[#3D8BD0]" />
+        {value && <button type="button" aria-label="Clear search" onClick={() => onChange('')} className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#9ca3af] hover:text-[#364658]"><X size={15} /></button>}
+      </div>
+    );
+  }
+  return (
+    <div className="relative min-w-[200px] flex-1">
+      <input type="text" value={value} onChange={(ev) => onChange(ev.target.value)} placeholder={placeholder}
+        className="h-8 w-full rounded border border-[#d1d5db] bg-white pl-3 pr-10 text-[13px] text-[#364658] placeholder:text-[#9ca3af] focus:border-[#3D8BD0] focus:outline-none focus:ring-1 focus:ring-[#3D8BD0]" />
+      {value
+        ? <button type="button" aria-label="Clear search" onClick={() => onChange('')} className="absolute right-3 top-1/2 -translate-y-1/2 text-[#9ca3af] hover:text-[#364658]"><X size={16} /></button>
+        : <Search className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-[#9ca3af]" size={16} />}
+    </div>
+  );
+}
+
+/* ── Card | List, and the endpoint card (the product's Endpoint tab: PatchComputersTab) ── */
+export type ListView = 'card' | 'list';
+export function ViewToggle({ value, onChange }: { value: ListView; onChange: (v: ListView) => void }) {
+  return (
+    <div className="flex flex-shrink-0 overflow-hidden rounded border border-[#DFE5ED]">
+      {([{ key: 'card' as const, icon: <LayoutGrid size={15} />, tip: 'Card view' }, { key: 'list' as const, icon: <ListIcon size={15} />, tip: 'List view' }]).map((v, i) => (
+        <Tooltip key={v.key}>
+          <TooltipTrigger asChild>
+            <button type="button" aria-label={v.tip} aria-pressed={value === v.key} onClick={() => onChange(v.key)}
+              className={`flex h-8 w-9 items-center justify-center transition-colors ${i > 0 ? 'border-l border-[#DFE5ED]' : ''} ${value === v.key ? 'bg-[#EBF5FF] text-[#3D8BD0]' : 'bg-white text-[#364658] hover:bg-[#F3F4F6]'}`}>{v.icon}</button>
+          </TooltipTrigger>
+          <TooltipContent>{v.tip}</TooltipContent>
+        </Tooltip>
+      ))}
+    </div>
+  );
+}
+/** One endpoint as a card: OS badge · ID pill · host name (a link), a label / value grid, and an
+ *  optional action at the foot. Wrap the cards in `endpointCardGrid`. */
+export const endpointCardGrid = 'grid grid-cols-1 gap-4 @2xl:grid-cols-2 @4xl:grid-cols-3';
+export function EndpointCard({ id, name, osName, onOpen, fields, action, top, nameExtra, wide }: {
+  id: string; name: string; osName: string; onOpen: () => void; fields: [string, React.ReactNode][]; action?: React.ReactNode; top?: React.ReactNode; /** Labels whose field takes the card's full width (e.g. a row of tags). */ wide?: string[]; /** Sits right beside the host name (e.g. the priority). */ nameExtra?: React.ReactNode;
+}) {
+  return (
+    <div className="flex flex-col rounded-xl border border-[#E5E7EB] bg-white p-4 transition-all hover:border-[#3D8BD0] hover:shadow-sm">
+      <div className="flex items-start gap-3">
+        <OsBadge osName={osName} dotColor="#EAB308" size="lg" />
+        <div className="min-w-0 flex-1">
+          <span className="inline-block whitespace-nowrap rounded bg-[#e8f4fd] px-1.5 py-0.5 text-[11px] font-semibold text-[#3D8BD0]">{id}</span>
+          <div className="mt-1 flex min-w-0 items-center gap-2">
+            <button type="button" onClick={onOpen} title="Open endpoint details" className="min-w-0 truncate text-left text-[13px] font-semibold text-[#3D8BD0] hover:underline">{name}</button>
+            {nameExtra && <span className="flex-shrink-0">{nameExtra}</span>}
+          </div>
+        </div>
+        {top && <div className="flex-shrink-0">{top}</div>}
+      </div>
+      <div className="mt-3 grid flex-1 grid-cols-2 content-start gap-x-3 gap-y-2 border-t border-[#F0F2F5] pt-3">
+        {fields.map(([k, v]) => (
+          <div key={k} className={`min-w-0 ${wide?.includes(k) ? 'col-span-2' : ''}`}><div className="text-[11px] text-[#9CA3AF]">{k}</div><div className={`text-[12px] text-[#364658] ${wide?.includes(k) ? 'mt-0.5' : 'truncate'}`}>{v}</div></div>
+        ))}
+      </div>
+      {action && <div className="mt-3 flex justify-end border-t border-[#F0F2F5] pt-3">{action}</div>}
+    </div>
+  );
+}
+
+/** The view pills over a detail tab ("Endpoints 6 · Software 15"): the chosen one is outlined in
+ *  blue with a filled count; the rest are white with a grey count. One is always chosen. */
+export function ViewPills<T extends string>({ value, onChange, options }: { value: T; onChange: (v: T) => void; options: { value: T; label: string; /** Leave out for a pill with no count. */ n?: number }[] }) {
+  return (
+    <div className="flex flex-wrap items-center gap-2">
+      {options.map((o) => {
+        const on = value === o.value;
+        return (
+          <button key={o.value} type="button" aria-pressed={on} onClick={() => onChange(o.value)}
+            className={`inline-flex h-8 items-center gap-1.5 whitespace-nowrap rounded border px-3 text-[13px] font-medium transition-colors ${on ? 'border-[#3D8BD0] bg-[#EBF5FF] text-[#3D8BD0]' : 'border-[#DFE5ED] bg-white text-[#364658] hover:border-[#3D8BD0] hover:text-[#3D8BD0]'}`}>
+            <span className="leading-none">{o.label}</span>
+            <span className={`inline-flex h-[18px] min-w-[18px] items-center justify-center rounded-full px-1 text-[11px] font-semibold leading-none tabular-nums ${on ? 'bg-[#3D8BD0] text-white' : 'bg-[#EEF2F6] text-[#64748B]'} ${o.n === undefined ? '!hidden' : ''}`}>{(o.n ?? 0).toLocaleString()}</span>
+          </button>
+        );
+      })}
+    </div>
+  );
+}

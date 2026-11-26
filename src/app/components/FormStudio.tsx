@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { toast } from 'sonner';
 import {
-  AlignLeft, ArrowDown, ArrowUp, Banknote, BookOpen, Calendar, Check, ChevronRight, CircleHelp, Columns2, Copy, Download, RectangleHorizontal, Upload, CheckSquare, ChevronDown, ChevronUp, CircleDot, GripVertical, Hash, Heading,
+  AlignLeft, ArrowDown, ArrowUp, Banknote, BookOpen, Calendar, Check, ChevronRight, CircleHelp, Columns2, Copy, Download, RectangleHorizontal, Upload, CheckSquare, ChevronDown, ExternalLink, ChevronUp, CircleDot, GripVertical, Hash, Heading,
   Bold, Braces, CloudUpload, Italic, Link as LinkGlyph, List as ListGlyph, RefreshCw, Underline, type LucideIcon,
   Globe, Info, ListChecks, Lock, MousePointerClick, Network, Paperclip, PenLine, Pencil, Plug, Plus, Search, SquareDashed, SquareTerminal, Trash2, Type, User, X,
 } from 'lucide-react';
@@ -580,6 +580,17 @@ export function FormStudio({ title, noun, fields, onFields, rulesUsing, toolbarS
       ) : <button type="button" title="Remove" aria-label="Remove" className={iconBtn + ' hover:!bg-[#FEF2F2] hover:!text-[#DC2626]'} onClick={remove}><Trash2 size={15} /></button>}
     </div>
   );
+  /** What this kind of field is, and why you would configure it — under the field's name in Settings (Zeni, 23 Nov 2026). */
+  const aboutField = (kind: FieldKind) => {
+    const h = typeHelp(kind);
+    return (
+      <div className="rounded-md bg-[#F6F8FA] px-3 py-2.5">
+        <p className="text-[12px] leading-[1.5] text-[#364658]">{h.what}</p>
+        <p className="mt-1.5 text-[12px] leading-[1.5] text-[#64748B]"><span className="font-medium text-[#364658]">Why configure it: </span>{h.how}</p>
+        <p className="mt-1.5 text-[11.5px] leading-[1.5] text-[#7B8FA5]">Example: {h.example}</p>
+      </div>
+    );
+  };
   const fieldSettingsNeo = (f: FormField) => {
     const used = rulesUsing?.(f.id) ?? 0;
     const view = f.requesterView !== false;
@@ -594,6 +605,7 @@ export function FormStudio({ title, noun, fields, onFields, rulesUsing, toolbarS
     return (
       <div className="flex flex-col gap-4">
         {settingsHead(f, kindLabel(f.kind), () => removeField(f.id))}
+        {aboutField(f.kind)}
         <div><Lbl htmlFor="nf-l">{isLabel ? 'Heading' : 'Name'}</Lbl><input id="nf-l" className={inputCls + ' !rounded'} value={f.label} onChange={(e) => patch(f.id, { label: e.target.value })} /></div>
         {isLabel && <div><Lbl htmlFor="nf-tx">Text shown on the form</Lbl><textarea id="nf-tx" rows={3} className={inputCls + ' !h-auto !rounded py-2'} value={f.helpText ?? ''} onChange={(e) => patch(f.id, { helpText: e.target.value })} /></div>}
         {f.kind === 'attachment' ? txt('buttonText', 'Button Text', 'Attach Files') : TEXTUAL.includes(f.kind) && f.kind !== 'user' && txt('placeholder', 'Hint Text', 'Shown inside the empty field')}
@@ -647,6 +659,7 @@ export function FormStudio({ title, noun, fields, onFields, rulesUsing, toolbarS
     return (
       <div className="flex flex-col gap-4">
         {settingsHead(s, 'Section', () => removeSection(s.id))}
+        {aboutField('section')}
         <div><Lbl htmlFor="ns-t">Title</Lbl><input id="ns-t" className={inputCls + ' !rounded'} value={s.label} onChange={(e) => patch(s.id, { label: e.target.value })} /></div>
         <div><Lbl htmlFor="ns-d">Description</Lbl><input id="ns-d" className={inputCls + ' !rounded'} value={s.helpText ?? ''} placeholder="Shown under the title" onChange={(e) => patch(s.id, { helpText: e.target.value })} /></div>
         <div><Lbl>Columns</Lbl><RuleSelect className="!rounded" value={[String(s.cols ?? 2)]} options={[{ value: '1', label: '1 column' }, { value: '2', label: '2 columns' }, { value: '3', label: '3 columns' }]} onChange={(v) => v[0] && patch(s.id, { cols: Number(v[0]) as 1 | 2 | 3 })} /></div>
@@ -1047,7 +1060,6 @@ export function FormStudio({ title, noun, fields, onFields, rulesUsing, toolbarS
 
       {mode === 'preview' ? preview : v3 ? (
         <div className="relative flex min-h-0 flex-1">
-          {helpFloat}
           <div className="min-h-0 min-w-0 flex-1 overflow-y-auto bg-white" onClick={(e) => { if (!(e.target as HTMLElement).closest('[data-pick]')) select({ kind: 'form' }); }}>
             {/* 4px + a field's own 12px = the page heading's 16px edge. */}
             <div className="mx-auto max-w-[1040px] pb-16 pl-1 pr-4 pt-3">
@@ -1061,11 +1073,12 @@ export function FormStudio({ title, noun, fields, onFields, rulesUsing, toolbarS
           </div>
           <aside className="flex w-[380px] flex-shrink-0 flex-col border-l border-[#DFE5ED] bg-white">
             <>
-            <div className="flex-shrink-0 border-b border-[#EEF2F6] p-3">
-              <div className="pill-track w-full" role="group" aria-label="Panel">
+            <div className="flex flex-shrink-0 items-center gap-2 border-b border-[#EEF2F6] p-3">
+              <div className="pill-track min-w-0 flex-1" role="group" aria-label="Panel">
                 <button type="button" aria-pressed={tab === 'fields'} onClick={() => setTab('fields')}>Custom fields</button>
                 <Tooltip delayDuration={0}><TooltipTrigger asChild><button type="button" aria-pressed={tab !== 'fields' && !noPick} aria-disabled={noPick} onClick={() => { if (!noPick) setTab('settings'); }} className={noPick ? '!cursor-not-allowed opacity-50' : ''}>Field settings</button></TooltipTrigger>{noPick && <TooltipContent side="bottom" className="text-wrap">Select a field on the form to edit its settings.</TooltipContent>}</Tooltip>
               </div>
+              <Tooltip delayDuration={0}><TooltipTrigger asChild><button type="button" onClick={() => toast('Docs open in the product')} className="inline-flex h-8 flex-shrink-0 items-center gap-1 rounded px-1.5 text-[12px] font-medium text-[#3D8BD0] transition-colors hover:bg-[#F3F8FD]">Docs <ExternalLink size={12} /></button></TooltipTrigger><TooltipContent side="bottom">Open the form builder docs</TooltipContent></Tooltip>
             </div>
             {tab === 'fields' ? paletteV3() : (
               <div className="min-h-0 flex-1 overflow-y-auto p-4">
@@ -1084,7 +1097,6 @@ export function FormStudio({ title, noun, fields, onFields, rulesUsing, toolbarS
         </div>
       ) : (
         <div className="relative flex min-h-0 flex-1">
-          {helpFloat}
           <div className="min-h-0 min-w-0 flex-1 overflow-y-auto bg-white" onClick={(e) => { if (e.target === e.currentTarget) select({ kind: 'form' }); }}>
             <div className={'mx-auto flex max-w-[1040px] flex-col ' + (v2 ? 'gap-4 pb-16 pl-1 pr-4 pt-3' : 'gap-6 px-4 pb-16 pt-4')} onClick={(e) => { if (e.target === e.currentTarget) select({ kind: 'form' }); }}>
               {groups.length ? groups.map((g, gi) => (v2 ? canvasV3(g) /* V4 draws its form exactly as V2 does — plain fields, no outlines (Zeni, 19 Nov 2026) */ : canvasV1(g, gi))) : empty}
@@ -1094,11 +1106,12 @@ export function FormStudio({ title, noun, fields, onFields, rulesUsing, toolbarS
           <aside className={'flex flex-shrink-0 flex-col border-l border-[#DFE5ED] bg-white ' + (v2 ? 'w-[300px]' : 'w-[380px]')}>
             <>
             {v2 && (
-              <div className="flex-shrink-0 px-3 pt-3">
-                <div className="pill-track w-full" role="group" aria-label="Panel">
+              <div className="flex flex-shrink-0 items-center gap-2 px-3 pt-3">
+                <div className="pill-track min-w-0 flex-1" role="group" aria-label="Panel">
                   <button type="button" aria-pressed={tab === 'fields'} onClick={() => setTab('fields')}>Fields</button>
                   <Tooltip delayDuration={0}><TooltipTrigger asChild><button type="button" aria-pressed={tab !== 'fields' && !noPick} aria-disabled={noPick} onClick={() => { if (!noPick) setTab('settings'); }} className={noPick ? '!cursor-not-allowed opacity-50' : ''}>Settings</button></TooltipTrigger>{noPick && <TooltipContent side="bottom" className="text-wrap">Select a field on the form to edit its settings.</TooltipContent>}</Tooltip>
                 </div>
+                <Tooltip delayDuration={0}><TooltipTrigger asChild><button type="button" onClick={() => toast('Docs open in the product')} className="inline-flex h-8 flex-shrink-0 items-center gap-1 rounded px-1.5 text-[12px] font-medium text-[#3D8BD0] transition-colors hover:bg-[#F3F8FD]">Docs <ExternalLink size={12} /></button></TooltipTrigger><TooltipContent side="bottom">Open the form builder docs</TooltipContent></Tooltip>
               </div>
             )}
             <div className={'min-h-0 flex-1 overflow-y-auto ' + (v2 && tab === 'fields' ? '' : 'p-4')}>

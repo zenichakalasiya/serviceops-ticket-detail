@@ -563,7 +563,7 @@ export function AssetRegisterPage({
                 {/* A module's own note about WHAT is being listed — Knowledge's folder
                     permissions. It sits under the toolbar and scrolls with the rows, so it
                     informs the list without standing between the reader and it. */}
-                {banner && !drillFrom && view === 'list' && banner}
+                {banner && !drillFrom && (view === 'list' || view === 'list-kpi') && banner}
                 {view === 'dashboard' && buildDashboard ? (
                   (() => {
                     /* Deliberately the UNFILTERED set: the dashboard narrows itself

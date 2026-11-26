@@ -64,3 +64,6 @@ ds-types/
 # Module versions: CI worktree of the versions-builds branch
 .vb/
 dist-compare/
+
+# holds the access key for the internal reference server: never commit
+scripts/build-vm-data.mjs

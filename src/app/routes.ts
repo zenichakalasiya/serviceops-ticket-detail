@@ -19,6 +19,8 @@ export type Page =
   | 'cmdb'
   | 'patches' | 'patch-deployments' | 'endpoints'
   | 'vulnerabilities' | 'detected-cves'
+  // Vulnerability (New): the reworked module, kept beside the current one (Nov 2026).
+  | 'vm-dashboard' | 'vm-endpoints' | 'vm-cves' | 'vm-vulnerabilities'
   | 'bom'
   // Brought in from the upstream prototype (Oct 2026 sync).
   | 'software-meter' | 'projects' | 'my-approvals' | 'automatic-patch-tests' | 'automatic-patch-deployments' | 'package-deployments' | 'registry-deployments' | 'knowledge' | 'tasks' | 'reports' | 'my-team' | 'icons' | 'views-lab'
@@ -42,6 +44,7 @@ const PAGES: readonly Page[] = [
   'cmdb',
   'patches', 'patch-deployments', 'endpoints',
   'vulnerabilities', 'detected-cves',
+  'vm-dashboard', 'vm-endpoints', 'vm-cves', 'vm-vulnerabilities',
   'bom',
   'software-meter', 'projects', 'my-approvals', 'automatic-patch-tests', 'automatic-patch-deployments', 'package-deployments', 'registry-deployments', 'knowledge', 'tasks', 'reports', 'my-team', 'icons', 'views-lab',
   'compliance-dashboard', 'compliance-rules', 'compliance-benchmarks', 'compliance-policies', 'compliance-endpoints',
@@ -177,6 +180,10 @@ const PAGE_TITLES: Record<Page, string> = {
   endpoints: 'Endpoints',
   vulnerabilities: 'Vulnerabilities',
   'detected-cves': 'Detected CVEs',
+  'vm-dashboard': 'Vulnerability Dashboard',
+  'vm-endpoints': 'Vulnerability Endpoints',
+  'vm-cves': 'Detected CVEs (New)',
+  'vm-vulnerabilities': 'Vulnerabilities (New)',
   bom: 'BOM Inventory',
   'software-meter': 'Software Meter',
   'projects': 'Projects',

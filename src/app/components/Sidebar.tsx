@@ -123,6 +123,42 @@ function VulnerabilityNavItem({ activePage, onNavigate }: { activePage?: string;
   );
 }
 
+/* Vulnerability (New) — the reworked module (Dashboard · Endpoints · Detected CVEs · Vulnerabilities),
+   kept as its own icon directly under the current Vulnerability one so the two can be compared.
+   The small blue dot on the icon is what tells the two shields apart at a glance. */
+const VM_NEW_ITEMS: { icon: React.ReactNode; label: string; page: string }[] = [
+  { icon: <LayoutDashboard size={16} />, label: 'Dashboard', page: 'vm-dashboard' },
+  { icon: <Monitor size={16} />, label: 'Endpoints', page: 'vm-endpoints' },
+  { icon: <IconVulnerability size={16} />, label: 'Detected CVEs', page: 'vm-cves' },
+  { icon: <IconPatch size={16} />, label: 'Vulnerabilities', page: 'vm-vulnerabilities' },
+];
+function VulnerabilityNewNavItem({ activePage, onNavigate }: { activePage?: string; onNavigate?: (page: string) => void }) {
+  const sectionActive = VM_NEW_ITEMS.some((i) => i.page === activePage);
+  return (
+    <div className="relative group">
+      <NavItem icon={<span className="relative inline-flex"><IconVulnerability size={20} /><span className={`absolute -right-1 -top-1 size-[7px] rounded-full ring-2 ${sectionActive ? 'bg-white ring-[#3D8BD0]' : 'bg-[#3D8BD0] ring-[#f9fafb]'}`} /></span>} active={sectionActive} title="Vulnerability (New)" disableTooltip />
+      <div className="absolute left-full top-0 z-[9999] hidden group-hover:block pl-2">
+        <div className="app-menu w-[210px] bg-white rounded-lg shadow-lg border border-[#DFE5ED] py-1">
+          <div className="flex items-center gap-2 px-3 pb-1.5 pt-1 text-[11px] font-semibold uppercase tracking-wider text-[#7B8FA5]">Vulnerability<span className="rounded-sm bg-[#EBF5FF] px-1.5 py-px text-[10px] font-semibold normal-case tracking-normal text-[#3D8BD0]">New</span></div>
+          {VM_NEW_ITEMS.map((item) => {
+            const isActive = item.page === activePage;
+            return (
+              <button
+                key={item.label}
+                onClick={() => onNavigate?.(item.page)}
+                className={`w-full px-3 py-2 text-[13px] text-left transition-colors flex items-center gap-2.5 whitespace-nowrap ${isActive ? 'bg-[#3D8BD0] text-white' : 'hover:bg-[#F5F7FA] text-[#364658]'}`}
+              >
+                <span className={`flex-shrink-0 ${isActive ? 'text-white' : 'text-[#6B7280]'}`}>{item.icon}</span>
+                <span>{item.label}</span>
+              </button>
+            );
+          })}
+        </div>
+      </div>
+    </div>
+  );
+}
+
 // Patch sub-modules surfaced in the hover flyout. Patches + Patch Deployment navigate; the
 // rest are prototype placeholders (no navigation yet).
 const PATCH_ITEMS: { icon: React.ReactNode; label: string; page?: string }[] = [
@@ -330,6 +366,7 @@ export function Sidebar({ activePage, onNavigate }: SidebarProps) {
           onClick={() => onNavigate?.('cmdb')}
         />
         <VulnerabilityNavItem activePage={activePage} onNavigate={onNavigate} />
+        <VulnerabilityNewNavItem activePage={activePage} onNavigate={onNavigate} />
         {/* BOM — sits directly under Vulnerability; opens the BOM Inventory listing of the fleet. */}
         <NavItem
           icon={<IconBom size={20} />}

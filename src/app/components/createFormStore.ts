@@ -22,6 +22,11 @@ export interface CreateTarget {
   idOf?: (n: number) => string;
   /** Where that listing's counter starts. */
   seqStart?: number;
+  /** Records the caller brings with it, shown beside the form's own pools — e.g. the patch and the
+   *  endpoints a vulnerability's "Fix it" opens Create Patch Deployment with. Same row shape as the pool. */
+  extra?: { patches?: Record<string, string>[]; endpoints?: Record<string, string>[] };
+  /** Called once the record is saved (Publish or Save as Draft). */
+  onSaved?: (rec: CreatedRecord) => void;
 }
 
 /** One record created this session. `values` holds the form's own keys (see createFormSpecs). */

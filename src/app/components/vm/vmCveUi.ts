@@ -1,0 +1,143 @@
+import { useEffect, useState } from 'react';
+
+/**
+ * Vulnerability (New) › Detected CVEs — the landing DASHBOARD has three options to compare
+ * (Zeni, 25 Nov 2026), picked from the V1 | V2 | V3 pill beside the logo while on #/vm-cves
+ * (`VmCveUiSwitch` in Header). Each answers "what do I do next?" with a different logic:
+ *   V1 = Overview            the CVEs and the endpoints to look at first.
+ *   V2 = Risk matrix         priority × fix availability, and EPSS × fix availability.
+ *   V3 = Fix path            how the exploited CVEs get fixed (the risk funnel was removed: it repeated the KPI cards).
+ *   V4 = Final               ⚠️ FINAL (Zeni, 26 Nov 2026): B1 KPI strip, the fix-arrived banner, then six equal
+ *                            cards, two per row — Priority × fix, EPSS × fix, no fix yet (all, scrolls), fix path,
+ *                            CVEs to look at first and endpoints most at risk (both scroll both ways). No footer note.
+ *                            V1–V3 are kept as they were.
+ * Opens on V4; the choice is remembered in this browser (new key, so an old V1–V3 pick doesn't hide the final).
+ * The listing behind them is the same.
+ */
+export type VmCveUi = 'v1' | 'v2' | 'v3' | 'v4';
+export const VM_CVE_UIS: { id: VmCveUi; name: string; tip: string }[] = [
+  { id: 'v1', name: 'Overview', tip: 'The CVEs and the endpoints to look at first' },
+  { id: 'v2', name: 'Risk matrix', tip: 'Priority and EPSS against fix availability' },
+  { id: 'v3', name: 'Fix path', tip: 'How the exploited CVEs get fixed' },
+  { id: 'v4', name: 'Final', tip: 'The final dashboard: B1 KPIs, then six equal cards' },
+];
+const KEY = 'vmCveUi2';
+const EVENT = 'vm-cve-ui';
+
+export function readVmCveUi(): VmCveUi {
+  try { const v = localStorage.getItem(KEY); return v === 'v1' || v === 'v2' || v === 'v3' ? v : 'v4'; } catch { return 'v4'; }
+}
+export function setVmCveUi(v: VmCveUi) {
+  try { localStorage.setItem(KEY, v); } catch { /* private mode */ }
+  window.dispatchEvent(new Event(EVENT));
+}
+export function useVmCveUi(): VmCveUi {
+  const [v, setV] = useState(readVmCveUi);
+  useEffect(() => {
+    const on = () => setV(readVmCveUi());
+    window.addEventListener(EVENT, on);
+    return () => window.removeEventListener(EVENT, on);
+  }, []);
+  return v;
+}
+
+/**
+ * The KPI strip's LOOK — five treatments of the same five cards (Zeni, 25 Nov 2026: the blocks read
+ * as ManageEngine's, so PMG gets options). Same data, same click-to-filter; only the drawing changes.
+ * Picked from the "KPI" pill beside the logo on #/vm-cves. Opens on B.
+ * ⚠️ FINAL SET (Zeni, 25 Nov 2026): A, B and D. C (bar rows) and E (one strip) are REJECTED — they stay
+ * built (`VM_KPI_REJECTED`) but are not offered, and a stored 'c' / 'e' falls back to B.
+ */
+export type VmKpiUi = 'a' | 'b' | 'b1' | 'b2' | 'c' | 'd' | 'e';
+export const VM_KPI_UIS: { id: VmKpiUi; name: string; tip: string }[] = [
+  { id: 'a', name: 'Blocks', tip: 'A total over a row of count blocks' },
+  { id: 'b', name: 'Split bar', tip: 'A total over one proportional bar, with a legend' },
+  /* B1 (Zeni, 26 Nov 2026): B without the counts underneath — the bar alone; a slice names itself and its count on hover. */
+  { id: 'b1', name: 'Split bar, no legend', tip: 'A total over one bar; hover a slice for its name and count' },
+  /* B2 (Zeni, 26 Nov 2026): B, with the fix card drawn as progress — "N of M have a fix", a bar, and how many have none. */
+  { id: 'b2', name: 'Split bar + fix progress', tip: 'B, with the fix card as one progress bar: how many CVEs have a fix and how many have none' },
+  { id: 'd', name: 'Ring', tip: 'A ring chart beside its legend' },
+];
+export const VM_KPI_REJECTED: VmKpiUi[] = ['c', 'e'];
+const KPI_KEY = 'vmCveKpiUi';
+const KPI_EVENT = 'vm-cve-kpi-ui';
+export function readVmKpiUi(): VmKpiUi {
+  try { const v = localStorage.getItem(KPI_KEY); return v === 'a' || v === 'd' || v === 'b1' || v === 'b2' ? v : 'b'; } catch { return 'b'; }
+}
+export function setVmKpiUi(v: VmKpiUi) {
+  try { localStorage.setItem(KPI_KEY, v); } catch { /* private mode */ }
+  window.dispatchEvent(new Event(KPI_EVENT));
+}
+export function useVmKpiUi(): VmKpiUi {
+  const [v, setV] = useState(readVmKpiUi);
+  useEffect(() => {
+    const on = () => setV(readVmKpiUi());
+    window.addEventListener(KPI_EVENT, on);
+    return () => window.removeEventListener(KPI_EVENT, on);
+  }, []);
+  return v;
+}
+
+/**
+ * V3's funnel widget, in three drawings to compare (Zeni, 25 Nov 2026). Same five layers, each still a
+ * door into the list. Picked from the "Funnel" pill beside the logo, shown only while the dashboard is V3.
+ *   F1 = Funnel     centred bars that narrow, one per layer.
+ *   F2 = Ladder     one row per layer: its name, a fixable / no-fix bar, its count.
+ *   F3 = Pipeline   the layers left to right as steps, each saying what share of the one before it remains.
+ */
+export type VmFunnelUi = 'f1' | 'f2' | 'f3';
+export const VM_FUNNEL_UIS: { id: VmFunnelUi; name: string; tip: string }[] = [
+  { id: 'f1', name: 'Funnel', tip: 'Centred bars that narrow' },
+  { id: 'f2', name: 'Ladder', tip: 'One row per layer, split into fixable and no fix' },
+  { id: 'f3', name: 'Pipeline', tip: 'Steps left to right, each a share of the one before' },
+];
+const FUNNEL_KEY = 'vmCveFunnelUi';
+const FUNNEL_EVENT = 'vm-cve-funnel-ui';
+export function readVmFunnelUi(): VmFunnelUi {
+  try { const v = localStorage.getItem(FUNNEL_KEY); return v === 'f2' || v === 'f3' ? v : 'f1'; } catch { return 'f1'; }
+}
+export function setVmFunnelUi(v: VmFunnelUi) {
+  try { localStorage.setItem(FUNNEL_KEY, v); } catch { /* private mode */ }
+  window.dispatchEvent(new Event(FUNNEL_EVENT));
+}
+export function useVmFunnelUi(): VmFunnelUi {
+  const [v, setV] = useState(readVmFunnelUi);
+  useEffect(() => {
+    const on = () => setV(readVmFunnelUi());
+    window.addEventListener(FUNNEL_EVENT, on);
+    return () => window.removeEventListener(FUNNEL_EVENT, on);
+  }, []);
+  return v;
+}
+
+/**
+ * Vulnerability (New) › Endpoints — its landing DASHBOARD also has three options (Zeni, 26 Nov 2026),
+ * on a V1 | V2 | V3 pill beside the logo while on #/vm-endpoints. Same listing data in each:
+ *   V1 = Priority list   one ranked table, numbers drawn as bars.
+ *   V2 = Charts          one chart per question.
+ *   V3 = Risk board      endpoint cards in four risk columns.
+ */
+export type VmEpUi = 'v1' | 'v2' | 'v3';
+export const VM_EP_UIS: { id: VmEpUi; name: string; tip: string }[] = [
+  { id: 'v1', name: 'Priority list', tip: 'One ranked table of the endpoints to act on first' },
+  { id: 'v2', name: 'Charts', tip: 'One chart per question: exploited, high-risk, fixes, OS vs software' },
+  { id: 'v3', name: 'Risk board', tip: 'Endpoint cards sorted into Critical, High, Watch and Low' },
+];
+const EP_KEY = 'vmEndpointUi';
+const EP_EVENT = 'vm-endpoint-ui';
+export function readVmEpUi(): VmEpUi {
+  try { const v = localStorage.getItem(EP_KEY); return v === 'v2' || v === 'v3' ? v : 'v1'; } catch { return 'v1'; }
+}
+export function setVmEpUi(v: VmEpUi) {
+  try { localStorage.setItem(EP_KEY, v); } catch { /* private mode */ }
+  window.dispatchEvent(new Event(EP_EVENT));
+}
+export function useVmEpUi(): VmEpUi {
+  const [v, setV] = useState(readVmEpUi);
+  useEffect(() => {
+    const on = () => setV(readVmEpUi());
+    window.addEventListener(EP_EVENT, on);
+    return () => window.removeEventListener(EP_EVENT, on);
+  }, []);
+  return v;
+}

@@ -43,6 +43,10 @@ const IconGalleryPage = page(() => import('./components/IconGalleryPage'), 'Icon
 const ViewsLabListPage = page(() => import('./components/ViewsLabListPage'), 'ViewsLabListPage');
 const ChangeListingPage = page(() => import('./components/ChangeListingPage'), 'ChangeListingPage');
 const EndpointsListingPage = page(() => import('./components/EndpointsListingPage'), 'EndpointsListingPage');
+const VmDashboardPage = page(() => import('./components/vm/VmDashboardPage'), 'VmDashboardPage');
+const VmEndpointsPage = page(() => import('./components/vm/VmListingPages'), 'VmEndpointsPage');
+const VmCvesPage = page(() => import('./components/vm/VmListingPages'), 'VmCvesPage');
+const VmVulnerabilitiesPage = page(() => import('./components/vm/VmListingPages'), 'VmVulnerabilitiesPage');
 const VulnerabilitiesListingPage = page(() => import('./components/VulnerabilitiesListingPage'), 'VulnerabilitiesListingPage');
 const DetectedCvesListingPage = page(() => import('./components/DetectedCvesListingPage'), 'DetectedCvesListingPage');
 const BomInventoryListPage = page(() => import('./components/BomInventoryListPage'), 'BomInventoryListPage');
@@ -160,6 +164,10 @@ export default function App() {
       {activePage === 'icons' && <IconGalleryPage onNavigate={navigate} />}
       {activePage === 'endpoints' && <EndpointsListingPage onNavigate={navigate} />}
       {activePage === 'vulnerabilities' && <VulnerabilitiesListingPage onNavigate={navigate} />}
+      {activePage === 'vm-dashboard' && <VmDashboardPage onNavigate={navigate} />}
+      {activePage === 'vm-endpoints' && <VmEndpointsPage onNavigate={navigate} />}
+      {activePage === 'vm-cves' && <VmCvesPage onNavigate={navigate} />}
+      {activePage === 'vm-vulnerabilities' && <VmVulnerabilitiesPage onNavigate={navigate} />}
       {activePage === 'detected-cves' && <DetectedCvesListingPage onNavigate={navigate} />}
       {activePage === 'portal' && <RequesterPortalPage onBack={() => window.history.length > 1 ? window.history.back() : navigate('request')} />}
       {activePage === 'bom' && <BomInventoryListPage onNavigate={navigate} />}

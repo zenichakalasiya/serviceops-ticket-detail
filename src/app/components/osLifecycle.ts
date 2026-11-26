@@ -124,6 +124,9 @@ export const osLifecycleOf = (osName?: string | null, build?: string | null): Os
       '14': { vendor: 'Apple', family: 'macOS', release: '14 Sonoma', released: d('2023-09-26'), activeEnd: d('2024-09-16'), securityEnd: d('2026-09-15'), extendedLabel: 'End of security updates' },
       '15': { vendor: 'Apple', family: 'macOS', release: '15 Sequoia', released: d('2024-09-16'), activeEnd: null, securityEnd: null, extendedLabel: 'End of security updates' },
       '26': { vendor: 'Apple', family: 'macOS', release: '26 Tahoe', released: d('2025-09-15'), activeEnd: null, securityEnd: null, extendedLabel: 'End of security updates' },
+      /* ⚠️ ASSUMED (26 Nov 2026): the Vulnerability (New) scan reports "macOS 27.x". The release day follows Apple's
+         mid-September pattern; like every current macOS it has no announced end. */
+      '27': { vendor: 'Apple', family: 'macOS', release: '27', released: d('2026-09-14'), activeEnd: null, securityEnd: null, extendedLabel: 'End of security updates' },
     };
     return MAC[mac[1]] ?? null;
   }
@@ -134,6 +137,8 @@ export const osLifecycleOf = (osName?: string | null, build?: string | null): Os
     const UBUNTU: Record<string, Entry> = {
       '22.04': { vendor: 'Canonical', family: 'Ubuntu Linux', release: '22.04 LTS', released: d('2022-04-21'), activeEnd: d('2027-04-01'), securityEnd: d('2032-04-01'), extendedLabel: 'End of ESM' },
       '24.04': { vendor: 'Canonical', family: 'Ubuntu Linux', release: '24.04 LTS', released: d('2024-04-25'), activeEnd: d('2029-04-01'), securityEnd: d('2034-04-01'), extendedLabel: 'End of ESM' },
+      /* Canonical's LTS pattern: 5 years of standard support, then 5 of ESM. */
+      '26.04': { vendor: 'Canonical', family: 'Ubuntu Linux', release: '26.04 LTS', released: d('2026-04-23'), activeEnd: d('2031-04-01'), securityEnd: d('2036-04-01'), extendedLabel: 'End of ESM' },
     };
     return (v && UBUNTU[v]) ?? null;
   }

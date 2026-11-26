@@ -1,0 +1,650 @@
+/* Vulnerability (New) › Detected CVE — the CVE's detail page, a tab in the shared drawer.
+ * Tabs: Overview (compact verdict + the four "in our organisation" tiles, risk indicators, Patches and
+ * Endpoints upfront, then Risk scores [EPSS + CVSS] and References [CWE + advisories]) ·
+ * Patches (the fix actions that resolve it, when there are any) · Endpoints (where it was found).
+ * Right panel (Zeni, 25 Nov 2026): How to fix it · Description (3 lines, View more) · Timeline, all open,
+ * then Key Information and Affected Software, collapsed. */
+import { Fragment, useEffect, useMemo, useState } from 'react';
+import { Tooltip, TooltipContent, TooltipTrigger } from '../ui/tooltip';
+import { HeaderCopyButton } from '../HeaderCopyButton';
+import { Paginated } from '../Paginated';
+import { matchesFilter, matchesSearch, NoMatch } from '../ComplianceTabFilter';
+import type { FilterValue } from '../ComplianceTabFilter';
+import { Card, Cvss, Empty, EndpointCard, endpointCardGrid, IconQuickFilter, IdLink, kpi, TabSearch, ViewPills, ViewToggle, mono, PrioDot, PrioPill, PropCard, RowCta, td, tdMuted, th, useShellTab, VmDetailShell, VmSidePanel } from './VmShared';
+import type { ShellTab, StackProps } from './VmShared';
+import { AdvisoryCards, CveTimeline, CvssCard, CweCard, EpssCard, RiskIndicators, useVmOpen } from './VmCveParts';
+import { AuditTrailsTabContent } from '../AuditTrailsTabContent';
+import type { AuditEntry } from '../AuditTrailsTabContent';
+import { Ban, Info, ChevronDown, ChevronRight, Eye, Flag, Layers, Monitor, Package, ShieldAlert, ShieldCheck, Wrench } from 'lucide-react';
+import { deployPatches, FixAction, fixActionOf, RemediationList, VmFixHost } from './VmRemediation';
+import { useVmDeployments } from './vmDeployStore';
+import { cveTitle, FIX_CATEGORY, fixSeverity, fmtDay, fmtPct, fmtStamp, isZeroDay, PRIO_COLOR, PRIO_NAME, PRIO_ORDER, PRIO_TONE, prioLabel, PRIOS, sevLabel, toDate, auditStamp, VM_DATA_UPDATED, VM_ENDPOINTS, VM_NOW, vmCve, vmEndpoint, vmFixByKey, vmSoftware } from './vmData';
+import type { Prio, VmFinding, VmFix } from './vmData';
+
+/* 'endpoints' is the Affected Assets tab (the reference's name for it). */
+type Tab = 'overview' | 'patches' | 'endpoints' | 'remediation' | 'audit';
+
+export function VmCveDrawer(stack: StackProps) {
+  const c = vmCve(stack.activeAssetId);
+  const open = useVmOpen();
+  const deployments = useVmDeployments();
+  /* The fix actions that resolve it, across the endpoints it is on; a hit with none (or only a
+     "no fix yet" action) has no vendor fix on that endpoint. */
+  const { patches, without, patchEps, manualEps } = useMemo(() => {
+    const map = new Map<string, { fix: VmFix; eps: Set<string>; fixed: Set<string>; prio: Prio }>();
+    const without = [] as NonNullable<typeof c>['hits'];
+    for (const h of c?.hits ?? []) {
+      const fix = vmFixByKey(h.fixKey);
+      if (!fix || fix.kind === 'no_fix') { without.push(h); continue; }
+      const p = map.get(fix.id) ?? { fix, eps: new Set<string>(), fixed: new Set<string>(), prio: h.priority };
+      p.eps.add(h.endpointId); if (h.fixedVersion) p.fixed.add(h.fixedVersion);
+      if (PRIO_ORDER[h.priority] < PRIO_ORDER[p.prio]) p.prio = h.priority;
+      map.set(fix.id, p);
+    }
+    const patches = [...map.values()].sort((a, b) => PRIO_ORDER[a.prio] - PRIO_ORDER[b.prio] || b.eps.size - a.eps.size);
+    return { patches, without, patchEps: new Set(patches.flatMap((p) => [...p.eps])), manualEps: new Set(without.map((h) => h.endpointId)) };
+  }, [c]);
+  const tabs: ShellTab[] = [
+    { id: 'overview', label: 'Overview' },
+    { id: 'patches', label: 'Patches', count: patches.length },
+    { id: 'endpoints', label: 'Affected Assets', count: c?.endpoints ?? 0 },
+    { id: 'remediation', label: 'Remediation', count: c ? deployments.filter((d) => d.patches.some((p) => c.hits.some((h) => vmFixByKey(h.fixKey)?.id === p))).reduce((n, d) => n + d.eps.length, 0) : 0 },
+    { id: 'audit', label: 'Audit Trail' },
+  ];
+  const [tab, setTab] = useShellTab<Tab>(stack, tabs, 'overview');
+  const [q, setQ] = useState(''); const [flt, setFlt] = useState<FilterValue>({});
+  const [steps, setSteps] = useState(false);
+  /* Manual Workaround: the side panel with this CVE's mitigations. */
+  const [workload, setWorkload] = useState(false);
+  const [by, setBy] = useState<'endpoint' | 'software'>('endpoint');
+  const [descOpen, setDescOpen] = useState(false);
+  /* Patches tab: the deployable patches ticked for ONE deployment (bulk Deploy Patch). */
+  const [picked, setPicked] = useState<string[]>([]);
+  /* Affected Assets (by endpoint): Card | List, cards first — the product's Endpoint tab. */
+  const [epView, setEpView] = useState<'card' | 'list'>('list');
+  /* Affected Assets is two levels: a row opens the level under it (an endpoint's software, a
+     software's endpoints). `exp` = the open rows, `typeF` = the Software view's Type filter,
+     `sel` = endpoints ticked under a deployable software, `epSoft` = the endpoint whose
+     software a card opened in the side panel. */
+  const [exp, setExp] = useState<string[]>([]);
+  const [typeF, setTypeF] = useState<string[]>([]);
+  const [sel, setSel] = useState<string[]>([]);
+  const [epSoft, setEpSoft] = useState<string | null>(null);
+  /* The Software view's second level: the software whose endpoints are open in the side drawer. */
+  const [swOpen, setSwOpen] = useState<string | null>(null);
+  /* How a LIST row opens its second level — three options to compare (Zeni, 26 Nov 2026), on the
+     L1 | L2 | L3 pill in the tab's toolbar (the detail page covers the product header):
+       L1 = Button      a "View software" / "View endpoints" button in a last Actions column.
+       L2 = Count link  the count itself is the link ("8 ›").
+       L3 = Whole row   the row opens it (an arrow at its end); the drawer steps Previous / Next. */
+  const [asUi, setAsUi] = useState<'l1' | 'l2' | 'l3'>(() => { try { const v = localStorage.getItem('vmAssetListUi'); return v === 'l2' || v === 'l3' ? v : 'l1'; } catch { return 'l1'; } });
+  const pickAsUi = (v: 'l1' | 'l2' | 'l3') => { setAsUi(v); try { localStorage.setItem('vmAssetListUi', v); } catch { /* private mode */ } };
+  /* Overview density: Focused folds the two reference sections (scores, references) into one-line
+     rows; Detailed shows everything open. A choice to compare (Zeni, 25 Nov 2026); opens on Focused. */
+  /* ⚠️ DETAILED IS FINAL (Zeni, 25 Nov 2026) — Focused put the two score cards inside a third card,
+     which she did not want. The Focused branch of `section` stays built; there is no switch. */
+  const ovUi = 'detailed' as 'focused' | 'detailed';
+  const [fold, setFold] = useState<{ scores: boolean; refs: boolean }>({ scores: false, refs: false });
+  useEffect(() => { setQ(''); setFlt({}); setSteps(false); setWorkload(false); setExp([]); setTypeF([]); setSel([]); setEpSoft(null); setSwOpen(null); setDescOpen(false); setPicked([]); setFold({ scores: false, refs: false }); }, [stack.activeAssetId]);
+  if (!c) return null;
+
+  const fixWord = !c.hits.length || !patches.length ? 'No' : without.length ? 'Partly' : 'Yes';
+  const xs = c.exploits ?? [];
+  const nEp = (n: number) => `${n} endpoint${n === 1 ? '' : 's'}`;
+  const manual: React.ReactNode[] = [];
+  if (without.length) {
+    const why = new Map<string, Set<string>>();
+    for (const h of without) { const t = vmFixByKey(h.fixKey)?.title ?? 'No fix published yet'; why.set(t, (why.get(t) ?? new Set()).add(h.endpointId)); }
+    for (const [t, eps] of why) manual.push(<>{t}{c.endpoints > 1 && <span className="text-[#7B8FA5]"> ({nEp(eps.size)})</span>}</>);
+    for (const m of c.mitigations ?? []) manual.push(<><b className="font-semibold">Mitigation:</b> {m}</>);
+    manual.push('Reduce exposure until a fix exists: block network access to the affected software, or turn off the affected feature.');
+    manual.push("Remove the software where it isn't needed.");
+    manual.push('Rescan after the vendor publishes a fix: the vulnerability data updates daily.');
+  }
+  const until = !without.length ? (c.mitigations ?? []) : [];
+
+  const hitFix = (h: VmFinding) => { const fx = vmFixByKey(h.fixKey); return fx && fx.kind !== 'no_fix' ? 'Patch available' : 'No fix yet'; };
+  /* The row's Patch Availability value — also the filter's values (see FixAction for the four). */
+  const mitigations = c.mitigations ?? [];
+  const hitAvail = (h: VmFinding) => { const k = fixActionOf(vmFixByKey(h.fixKey)); return k === 'fix' ? 'Deploy Patch' : k === 'manual' ? 'Manual Patch' : mitigations.length ? 'Manual Workaround' : 'No fix yet'; };
+  const AVAIL: Record<string, string> = { 'Deploy Patch': '#16A34A', 'Manual Patch': '#3D8BD0', 'Manual Workaround': '#D97706', 'No fix yet': '#DC2626' };
+  const availAction = (h: VmFinding) => <FixAction fix={vmFixByKey(h.fixKey)} endpointId={h.endpointId} picked={sel.includes(h.id)} after={() => setTab('remediation')} onWorkload={mitigations.length ? () => setWorkload(true) : undefined} />;
+  const hits = c.hits.filter((h) => {
+    const ep = vmEndpoint(h.endpointId)!;
+    return matchesSearch(q, [ep.id, ep.name, ep.ip, h.component]) && matchesFilter(flt, (k) => (k === 'priority' ? h.priority : k === 'fix' ? hitAvail(h) : ep.osName));
+  });
+  /* A chip's count = what you would get by picking it: every other filter and the search applied, its own not. */
+  const chipBase = (own: 'priority' | 'fix') => c.hits.filter((h) => {
+    const ep = vmEndpoint(h.endpointId)!;
+    return matchesSearch(q, [ep.id, ep.name, ep.ip, h.component]) && matchesFilter({ ...flt, [own]: [] }, (k) => (k === 'priority' ? h.priority : k === 'fix' ? hitAvail(h) : ep.osName));
+  });
+  /* ── Affected Assets, both ways ── */
+  const typeOf = (h: VmFinding) => vmSoftware(h.softwareId)?.type ?? 'Application';
+  const AV_TONE: Record<string, [string, string]> = { 'Deploy Patch': ['#ECFDF3', '#067647'], 'Manual Patch': ['#EBF5FF', '#2E6BA4'], 'Manual Workaround': ['#FFFAEB', '#B54708'], 'No fix yet': ['#FEF3F2', '#B42318'] };
+  const availTag = (v: string) => <span className="inline-flex whitespace-nowrap rounded-sm px-1.5 py-0.5 text-[12px] font-medium" style={{ backgroundColor: AV_TONE[v][0], color: AV_TONE[v][1] }}>{v}</span>;
+  const topOf = (xs: VmFinding[]) => xs.reduce((p, x) => (PRIO_ORDER[x.priority] < PRIO_ORDER[p] ? x.priority : p), 'P4' as Prio);
+  const firstOf = (xs: VmFinding[]) => xs.map((x) => x.firstSeen).filter(Boolean).sort()[0];
+  /* one row per endpoint, with the software it carries this CVE in */
+  const epRows = (() => {
+    const m = new Map<string, VmFinding[]>();
+    for (const h of hits) { const g = m.get(h.endpointId); if (g) g.push(h); else m.set(h.endpointId, [h]); }
+    return [...m].map(([id, xs]) => ({ ep: vmEndpoint(id)!, xs, top: topOf(xs), first: firstOf(xs) })).sort((a, b) => PRIO_ORDER[a.top] - PRIO_ORDER[b.top] || b.xs.length - a.xs.length || a.ep.name.localeCompare(b.ep.name));
+  })();
+  /* one row per software, with the endpoints it is on. Its Patch Availability is ONE value. */
+  const swTypes = [...new Set(hits.map(typeOf))].sort();
+  const swRows = (() => {
+    const m = new Map<string, VmFinding[]>();
+    for (const h of hits) { if (typeF.length && !typeF.includes(typeOf(h))) continue; const g = m.get(h.component); if (g) g.push(h); else m.set(h.component, [h]); }
+    return [...m].map(([name, xs]) => ({
+      name, xs, type: typeOf(xs[0]), versions: new Set(xs.map((x) => x.version).filter(Boolean)).size,
+      avail: Object.keys(AVAIL).find((v) => xs.some((x) => hitAvail(x) === v)) ?? 'No fix yet', top: topOf(xs), eps: new Set(xs.map((x) => x.endpointId)).size,
+    })).sort((a, b) => PRIO_ORDER[a.top] - PRIO_ORDER[b.top] || b.eps - a.eps || a.name.localeCompare(b.name));
+  })();
+  const toggleExp = (k: string) => setExp((x) => (x.includes(k) ? x.filter((y) => y !== k) : [...x, k]));
+  /* Fixed In shows the version; the KB that carries it is on hover. */
+  const fixedIn = (h: VmFinding) => {
+    const v = h.fixedVersion || '';
+    if (!v && !h.fixKb) return <span className="text-[#94A3B8]">—</span>;
+    if (!v || !h.fixKb) return <span className={mono}>{v || h.fixKb}</span>;
+    return (
+      <Tooltip delayDuration={0}>
+        <TooltipTrigger asChild><span tabIndex={0} className={`cursor-help underline decoration-dotted underline-offset-[3px] ${mono}`}>{v}</span></TooltipTrigger>
+        <TooltipContent>Delivered by {h.fixKb}</TooltipContent>
+      </Tooltip>
+    );
+  };
+  const subTh = 'px-4 py-2 text-left text-[11px] font-semibold uppercase tracking-wide text-[#7B8FA5] whitespace-nowrap';
+  const chevron = (on: boolean) => <ChevronRight size={15} className={`flex-shrink-0 text-[#7B8FA5] transition-transform ${on ? 'rotate-90' : ''}`} />;
+  /* level 2 under an endpoint: the software it carries this CVE in */
+  const softwareTable = (xs: VmFinding[]) => (
+    <table className="w-full min-w-[860px] table-fixed">
+      <colgroup><col /><col className="w-[140px]" /><col className="w-[150px]" /><col className="w-[140px]" /><col className="w-[120px]" /><col className="w-[180px]" /></colgroup>
+      <thead><tr className="border-b border-[#e5e7eb]">{['Software', 'Type', 'Installed Version', 'Fixed In', 'First Found', 'Patch Availability'].map((x) => <th key={x} className={th}>{x}</th>)}</tr></thead>
+      <tbody className="divide-y divide-[#e5e7eb]">
+        {xs.map((h) => (
+          <tr key={h.id} className="transition-colors hover:bg-[#f9fafb]">
+            <td className={`${td} truncate font-medium`} title={h.component}>{h.component}</td>
+            <td className={`${tdMuted} truncate`} title={typeOf(h)}>{typeOf(h)}</td>
+            <td className={`${tdMuted} truncate ${mono}`} title={h.version}>{h.version || '—'}</td>
+            <td className={`${tdMuted} truncate`}>{fixedIn(h)}</td>
+            <td className={`${tdMuted} whitespace-nowrap`}>{fmtDay(h.firstSeen)}</td>
+            <td className="px-4 py-2">{availAction(h)}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  );
+  /* how a list row offers its second level, per option */
+  const countCell = (n: number, onOpen: () => void, tip: string) => (asUi === 'l2'
+    ? <button type="button" title={tip} onClick={(ev) => { ev.stopPropagation(); onOpen(); }} className="inline-flex h-6 items-center gap-0.5 rounded bg-[#EBF5FF] pl-2 pr-1 text-[12px] font-semibold tabular-nums text-[#3D8BD0] transition-colors hover:bg-[#D6E9FB]">{n}<ChevronRight size={13} /></button>
+    : <span className="tabular-nums">{n}</span>);
+  const lastHead = asUi === 'l1' ? ['Actions'] : asUi === 'l3' ? [''] : [];
+  const lastCol = asUi === 'l1' ? <col className="w-[160px]" /> : asUi === 'l3' ? <col className="w-[44px]" /> : null;
+  const lastCell = (label: string, onOpen: () => void) => (asUi === 'l1'
+    ? <td className="px-4 py-2"><RowCta onClick={onOpen}><Eye size={13} />{label}</RowCta></td>
+    : asUi === 'l3' ? <td className="py-3 pr-4 text-right"><ChevronRight size={16} className="inline text-[#94A3B8]" /></td> : null);
+  /* the drawer's Previous / Next (L3): step through the rows without closing it */
+  const stepper = (i: number, n: number, go: (d: number) => void) => asUi === 'l3' && n > 1 && (
+    <div className="flex items-center gap-1 border-b border-[#EEF2F6] px-5 py-2 text-[12px] text-[#64748B]">
+      <span className="tabular-nums">{i + 1} of {n}</span>
+      <button type="button" aria-label="Previous" title="Previous" disabled={i <= 0} onClick={() => go(-1)} className="ml-auto flex size-7 items-center justify-center rounded border border-[#DFE5ED] text-[#364658] transition-colors hover:bg-[#F3F4F6] disabled:cursor-not-allowed disabled:opacity-40"><ChevronRight size={14} className="rotate-180" /></button>
+      <button type="button" aria-label="Next" title="Next" disabled={i >= n - 1} onClick={() => go(1)} className="flex size-7 items-center justify-center rounded border border-[#DFE5ED] text-[#364658] transition-colors hover:bg-[#F3F4F6] disabled:cursor-not-allowed disabled:opacity-40"><ChevronRight size={14} /></button>
+    </div>
+  );
+  /* Affected Assets, grouped by software: each program once, with the endpoints it is on. */
+  const progRows = (() => {
+    const m = new Map<string, VmFinding[]>();
+    for (const h of hits) { const g = m.get(h.component); if (g) g.push(h); else m.set(h.component, [h]); }
+    return [...m].map(([name, xs]) => ({
+      name, type: vmSoftware(xs[0].softwareId)?.type ?? 'Application',
+      versions: [...new Set(xs.map((x) => x.version).filter(Boolean))],
+      fixed: [...new Set(xs.filter((x) => hitFix(x) === 'Patch available').map((x) => x.fixedVersion || x.fixKb || vmFixByKey(x.fixKey)?.id || '').filter(Boolean))],
+      noFix: xs.some((x) => hitFix(x) === 'No fix yet'),
+      eps: new Set(xs.map((x) => x.endpointId)).size,
+      top: xs.reduce((p, x) => (PRIO_ORDER[x.priority] < PRIO_ORDER[p] ? x.priority : p), 'P4' as Prio),
+    })).sort((a, b) => PRIO_ORDER[a.top] - PRIO_ORDER[b.top] || b.eps - a.eps || a.name.localeCompare(b.name));
+  })();
+  const programs = new Set(c.hits.map((h) => h.component)).size;
+  /* Every fix action that resolves it somewhere — the deployments carrying one of them are its remediation. */
+  const fixIds = new Set(c.hits.map((h) => vmFixByKey(h.fixKey)?.id).filter(Boolean) as string[]);
+  const remCount = deployments.filter((d) => d.patches.some((p) => fixIds.has(p))).reduce((n, d) => n + d.eps.length, 0);
+  const audit: AuditEntry[] = [
+    { id: 'u', timestamp: auditStamp(VM_DATA_UPDATED), user: 'System', userInitials: 'SY', userColor: '#64748B', action: 'Vulnerability Data Updated', details: `Scores refreshed from NVD, CISA KEV and FIRST EPSS. EPSS is ${fmtPct(c.epss)}.`, changes: [] },
+    ...(c.kevAdded ? [{ id: 'k', timestamp: auditStamp(c.kevAdded), user: 'System', userInitials: 'SY', userColor: '#64748B', action: 'Listed as Exploited', details: "Added to CISA's Known Exploited Vulnerabilities catalog.", changes: [{ field: 'Exploited (KEV)', oldValue: 'No', newValue: 'Yes' }] }] : []),
+    { id: 'p', timestamp: auditStamp(c.firstFound), user: 'System', userInitials: 'SY', userColor: '#64748B', action: 'Priority Assigned', details: `Priority set from exploitation, EPSS and CVSS.`, changes: [{ field: 'Priority', oldValue: '—', newValue: prioLabel(c.priority) }] },
+    { id: 'd', timestamp: auditStamp(c.firstFound), user: 'System', userInitials: 'SY', userColor: '#64748B', action: 'CVE Detected', details: `First found by a vulnerability scan. It is on ${nEp(c.endpoints)} today.`, changes: [] },
+  ];
+  /* Overview: the verdict for this priority, and the numbers that say how exposed we are. */
+  const sev = sevLabel(c.severity);
+  const VERDICT: Record<Prio, [string, string]> = {
+    P0: ['Act now: zero-day', patches.length
+      ? `It is being exploited in the wild, and ${nEp(manualEps.size)} ${manualEps.size === 1 ? 'has' : 'have'} no vendor fix yet.`
+      : 'It is being exploited in the wild and no vendor fix exists yet.'],
+    P1: ['Patch immediately', 'It is being exploited in the wild. Attackers are using this vulnerability today.'],
+    P2: ['Patch in this cycle', `It is likely to be exploited: EPSS gives it a ${fmtPct(c.epss)} chance in the next 30 days.`],
+    P3: ['Schedule the patch', `It is serious (CVSS ${c.cvss ? c.cvss.toFixed(1) : '—'}), with no sign of exploitation yet.`],
+    P4: ['Fix with routine updates', 'Lower severity, or not applicable in this environment.'],
+  };
+  const tone = PRIO_TONE[c.priority];
+  const dueDate = toDate(c.kevDue);
+  const overdue = dueDate ? Math.floor((VM_NOW.getTime() - dueDate.getTime()) / 864e5) : 0;
+  const exposedDays = toDate(c.firstFound) ? Math.max(0, Math.floor((VM_NOW.getTime() - toDate(c.firstFound)!.getTime()) / 864e5)) : null;
+  const xpN = Math.max(xs.length, c.exploitCount);
+  const av = ({ N: 'Network', A: 'Adjacent network', L: 'Local', P: 'Physical' } as Record<string, string>)[(c.vector.match(/AV:(\w)/) ?? [])[1] ?? ''];
+  /* `fix` = "the endpoints with no patch": whichever of Manual Workaround / No fix yet this CVE has. */
+  const goEndpoints = (fix?: string) => { setQ(''); setFlt(fix ? { fix: ['Manual Workaround', 'No fix yet'].filter((v) => c.hits.some((h) => hitAvail(h) === v)) } : {}); setTab('endpoints'); };
+  const tile = 'rounded-lg border border-[#e5e7eb] bg-white px-4 py-3 text-left';
+  const tileBtn = `${tile} transition-shadow hover:border-[#CBD5E1] hover:shadow-sm`;
+  const tLabel = 'text-[12px] text-[#64748B]';
+  const tValue = 'mt-1 text-[22px] font-semibold leading-7 tabular-nums';
+  const tSub = 'mt-0.5 text-[12px] text-[#7B8FA5]';
+  const kpis = [
+    kpi('prio', 'Priority', <PrioPill p={c.priority} />, prioLabel(c.priority)),
+    kpi('sev', 'Severity', sevLabel(c.severity) || '—', undefined, sevLabel(c.severity) === 'Critical' || sevLabel(c.severity) === 'High' ? '#B42318' : undefined),
+    kpi('cvss', 'CVSS 3.1 Score', <Cvss n={c.cvss} />, `CVSS 3.1 Score: ${c.cvss || '—'}`),
+    kpi('epss', 'EPSS Score', fmtPct(c.epss), 'Probability of exploitation in the next 30 days (FIRST EPSS)'),
+    kpi('kev', 'Exploited (KEV)', c.kev ? 'Yes' : 'No', "Listed in CISA's Known Exploited Vulnerabilities catalog", c.kev ? '#B42318' : '#64748B'),
+    kpi('fix', 'Fix Available', fixWord, 'Whether a fix exists on the endpoints it was found on', fixWord === 'Yes' ? '#15803D' : '#B42318'),
+    kpi('xp', 'Known Exploits', Math.max(xs.length, c.exploitCount), 'Metasploit modules and Exploit-DB entries'),
+    kpi('eps', 'Impacted Endpoints', c.endpoints),
+    kpi('type', 'Vulnerability Type', c.type),
+  ];
+  const stepList = (n: number) => (
+    <ol className="list-decimal space-y-2 pl-4 text-[13px] leading-[1.5] text-[#364658]">{manual.slice(0, n).map((s, i) => <li key={i}>{s}</li>)}</ol>
+  );
+  /* What "manual steps" holds: the manual fix where no vendor fix exists, else the interim mitigations. */
+  /* The common steps for a CVE with NO fix (no patch, no mitigation) — the same for every such CVE. */
+  const handSteps: React.ReactNode[] = [
+    'Limit who can reach it: block network access to the affected software, or isolate the endpoint.',
+    'Turn off the affected feature or service where the work allows it.',
+    "Remove the software where it isn't needed.",
+    'Watch these endpoints more closely: review their logs and alerts for signs of exploitation.',
+    'Rescan after the vendor publishes a fix: the vulnerability data updates daily.',
+  ];
+  /* Remediation card (Zeni, 26 Nov 2026): what this CVE supports, by the four Patch Availability values.
+     Deploy Patch + Manual Patch are PATCHES (Patches tab); Manual Workaround is a mitigation that belongs
+     to the SOFTWARE (every endpoint with that software has the same steps); No fix yet has neither. */
+  const rem = (v: string) => { const hs = c.hits.filter((h) => hitAvail(h) === v); return { eps: new Set(hs.map((h) => h.endpointId)).size, sw: new Set(hs.map((h) => h.component)).size, patches: new Set(hs.map((h) => vmFixByKey(h.fixKey)?.id)).size }; };
+  const rDeploy = rem('Deploy Patch'), rManual = rem('Manual Patch'), rWork = rem('Manual Workaround'), rNone = rem('No fix yet');
+  const goSoftware = (v: string) => { setQ(''); setTypeF([]); setFlt({ fix: [v] }); setBy('software'); setTab('endpoints'); };
+  const onSoftware = (v: string) => tab === 'endpoints' && by === 'software' && (flt.fix ?? []).length === 1 && flt.fix![0] === v;
+  const remBtn = 'mt-2.5 inline-flex h-8 items-center gap-1 rounded border border-[#DFE5ED] bg-white px-3 text-[13px] font-medium text-[#364658] transition-colors hover:border-[#3D8BD0] hover:text-[#3D8BD0] disabled:cursor-not-allowed disabled:border-[#E5E7EB] disabled:bg-[#F9FAFB] disabled:text-[#98A2B3]';
+  const remHead = 'flex items-center gap-1.5 text-[13px] font-semibold leading-5 text-[#364658]';
+  const remRow = 'flex items-center justify-between gap-3 text-[12.5px] text-[#64748B]';
+  const zeroDay = isZeroDay(c) || c.priority === 'P0';
+  const sevOf = (n: number) => fixSeverity(n);
+  const SEV_C: Record<string, string> = { Critical: '#EF4444', Important: '#F59E0B', Moderate: '#EAB308', Low: '#22C55E', Unspecified: '#94A3B8' };
+  const patchSev = ['Critical', 'Important', 'Moderate', 'Low', 'Unspecified'].map((s) => ({ label: s, value: patches.filter((p) => sevOf(p.fix.maxCvss) === s).length, color: SEV_C[s] })).filter((s) => s.value);
+  const epList = [...new Map(c.hits.map((h) => [h.endpointId, h])).values()];
+  const descText = c.desc || `${c.title ? `${c.title}. ` : ''}No description available.`;
+  const linkBtn = 'text-[12px] font-medium text-[#3D8BD0] hover:underline';
+  const stepNo = 'w-3.5 flex-shrink-0 text-[13px] font-semibold leading-5 tabular-nums text-[#7B8FA5]';
+  const secH = 'text-[14px] font-semibold text-[#364658]';
+  const countTag = 'inline-flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-[#EBF5FF] px-1.5 text-[11px] font-semibold leading-none tabular-nums text-[#3D8BD0]';
+  /* One Overview section. Detailed: a heading over its content. Focused: a one-line row that
+     says what is inside and opens on a click. */
+  const section = (key: 'scores' | 'refs', title: string, hint: string, summary: React.ReactNode, body: React.ReactNode) => {
+    if (ovUi === 'detailed') return <div><h3 className={`${secH} mb-3 flex items-center gap-1.5`}>{title}<Tooltip delayDuration={0}><TooltipTrigger asChild><button type="button" aria-label={`About ${title}`} className="inline-flex text-[#94A3B8] hover:text-[#3D8BD0]"><Info size={14} /></button></TooltipTrigger><TooltipContent side="top" className="max-w-[300px] text-wrap">{hint}</TooltipContent></Tooltip></h3>{body}</div>;
+    const openNow = fold[key];
+    return (
+      <div className="rounded-lg border border-[#e5e7eb] bg-white">
+        <button type="button" aria-expanded={openNow} onClick={() => setFold((f) => ({ ...f, [key]: !f[key] }))} className="flex w-full items-center gap-3 px-4 py-3 text-left">
+          <span className={secH}>{title}</span>
+          <span className="min-w-0 flex-1 truncate text-[12.5px] text-[#64748B]">{summary}</span>
+          <span className="flex-shrink-0 text-[12px] font-medium text-[#3D8BD0]">{openNow ? 'Hide' : 'Show'}</span>
+          <ChevronDown size={16} className={`flex-shrink-0 text-[#7B8FA5] transition-transform ${openNow ? 'rotate-180' : ''}`} />
+        </button>
+        {openNow && <div className="border-t border-[#e5e7eb] p-4">{body}</div>}
+      </div>
+    );
+  };
+
+  return (
+    <VmDetailShell
+      stack={stack} idLabel={c.id} title={cveTitle(c)} kpis={kpis} tabs={tabs} tab={tab} onTab={(t) => setTab(t as Tab)}
+      actions={<HeaderCopyButton variant="link" value={`/vm-cves?open=${c.id}`} label="Copy CVE URL" />}
+      panelTitle="CVE Properties"
+      panel={<>
+        {c.hits.length > 0 && (
+          <PropCard title="How to fix it" accent titleIcon={<Wrench size={15} className="text-[#3D8BD0]" />}>
+            <div className="divide-y divide-[#E8EEF4] [&>div]:py-3.5 [&>div:first-child]:pt-0 [&>div:last-child]:pb-0">
+              {(rDeploy.patches > 0 || rManual.patches > 0) && (
+                <div>
+                  <div className={remHead}><ShieldCheck size={14} className="text-[#16A34A]" />Patch Availability</div>
+                  <div className="mt-2 space-y-1.5">
+                    {rDeploy.patches > 0 && <div className={remRow}><span className="flex items-center gap-1.5">{availTag('Deploy Patch')}<b className="font-semibold tabular-nums text-[#364658]">{rDeploy.patches}</b> patch{rDeploy.patches === 1 ? '' : 'es'}</span><span>{nEp(rDeploy.eps)}</span></div>}
+                    {rManual.patches > 0 && <div className={remRow}><span className="flex items-center gap-1.5">{availTag('Manual Patch')}<b className="font-semibold tabular-nums text-[#364658]">{rManual.patches}</b> patch{rManual.patches === 1 ? '' : 'es'}</span><span>{nEp(rManual.eps)}</span></div>}
+                  </div>
+                  <Tooltip delayDuration={0}><TooltipTrigger asChild><span className="inline-block">
+                    <button type="button" disabled={tab === 'patches'} onClick={() => setTab('patches')} className={remBtn}>View patches<ChevronRight size={14} /></button>
+                  </span></TooltipTrigger>{tab === 'patches' && <TooltipContent side="bottom">You are on the Patches tab</TooltipContent>}</Tooltip>
+                </div>
+              )}
+              {rWork.eps > 0 && (
+                <div>
+                  <div className={remHead}><ShieldAlert size={14} className="text-[#D97706]" />Manual Workaround</div>
+                  <p className="mt-1.5 text-[12.5px] leading-[1.5] text-[#64748B]">No patch exists for <b className="font-semibold text-[#364658]">{rWork.sw}</b> software on {nEp(rWork.eps)}. The mitigation steps belong to the software, so they are the same on every endpoint that has it.</p>
+                  <Tooltip delayDuration={0}><TooltipTrigger asChild><span className="inline-block">
+                    <button type="button" disabled={onSoftware('Manual Workaround')} onClick={() => goSoftware('Manual Workaround')} className={remBtn}>View software<ChevronRight size={14} /></button>
+                  </span></TooltipTrigger>{onSoftware('Manual Workaround') && <TooltipContent side="bottom">You are on this software list</TooltipContent>}</Tooltip>
+                </div>
+              )}
+              {/* ⚠️ Manual Workaround shows ONLY when some software has no patch (Zeni, 26 Nov 2026): a CVE whose
+                     software all has a patch never shows mitigation steps, even if the vendor lists some. */}
+              {rNone.eps > 0 && (
+                <div>
+                  <div className={remHead}><Ban size={14} className="text-[#DC2626]" />No fix yet</div>
+                  <p className="mt-1.5 text-[12.5px] leading-[1.5] text-[#64748B]">This vulnerability has no fix on {nEp(rNone.eps)}: no patch and no mitigation. Follow the common steps to lower the risk.</p>
+                  <button type="button" onClick={() => setSteps(true)} className={remBtn}>View steps<ChevronRight size={14} /></button>
+                </div>
+              )}
+            </div>
+          </PropCard>
+        )}
+        <RiskIndicators c={c} panel />
+        <CveTimeline c={c} seen={{ at: c.firstFound, title: 'First found on an endpoint' }} />
+        <PropCard title="Key Information" defaultOpen={false} rows={[
+          ['Published Date', fmtDay(c.published)],
+          ['First Found', fmtStamp(c.firstFound)],
+          ['Listed by CISA as Exploited', c.kevAdded ? fmtDay(c.kevAdded) : ''],
+          ['Exploit Published', xs.find((x) => x.date) ? fmtDay(xs.find((x) => x.date)!.date) : ''],
+          ['Impact', c.impact ?? ''],
+          ['Zero-day', isZeroDay(c) ? 'Yes: exploited, no fix available' : ''],
+          ['Matched By', c.sources.join(', ')],
+          ['Other IDs', (c.aliases ?? []).join(', ')],
+        ]} />
+        <PropCard title="Affected Software" icon={false} defaultOpen={false}>
+          <div className="flex flex-wrap gap-1.5">
+            {c.software.map((s) => <span key={s} className="rounded bg-[#F1F5F9] px-2 py-0.5 text-[12px] text-[#364658]">{s}</span>)}
+            {c.softwareCount > c.software.length && <span className="px-1 py-0.5 text-[12px] text-[#7B8FA5]">+{c.softwareCount - c.software.length} more</span>}
+          </div>
+        </PropCard>
+      </>}
+      overlay={<>
+        {epSoft && (() => {
+          const i = epRows.findIndex((x) => x.ep.id === epSoft);
+          const r = i >= 0 ? epRows[i] : (() => { const xs = c.hits.filter((h) => h.endpointId === epSoft); return { ep: vmEndpoint(epSoft)!, xs, top: topOf(xs), first: firstOf(xs) }; })();
+          return (
+            <VmSidePanel width={1000} title={<>Affected software<IdLink id={r.ep.id} onClick={() => { setEpSoft(null); open.endpoint(r.ep.id); }} title="Open endpoint details" /></>} sub={`${r.ep.name} · ${r.xs.length} software with ${c.id}`} onClose={() => setEpSoft(null)}>
+              {i >= 0 && stepper(i, epRows.length, (d) => setEpSoft(epRows[i + d].ep.id))}
+              <div className="overflow-x-auto px-1 pb-5">{softwareTable(r.xs)}</div>
+            </VmSidePanel>
+          );
+        })()}
+        {swOpen && (() => {
+          const i = swRows.findIndex((x) => x.name === swOpen);
+          if (i < 0) return null;
+          const r = swRows[i];
+          const can = r.avail === 'Deploy Patch' ? r.xs.filter((x) => hitAvail(x) === 'Deploy Patch') : [];
+          const picked = can.filter((x) => sel.includes(x.id));
+          const allOn = can.length > 0 && picked.length === can.length;
+          const box = 'size-4 cursor-pointer rounded border-[#CBD5E1] accent-[#3D8BD0] disabled:cursor-not-allowed disabled:opacity-40';
+          return (
+            <VmSidePanel width={1040} title={<>Affected endpoints<span className="ml-1">{availTag(r.avail)}</span></>} sub={`${r.name} · ${r.eps} endpoint${r.eps === 1 ? '' : 's'} with ${c.id}`} onClose={() => setSwOpen(null)}>
+              {stepper(i, swRows.length, (d) => setSwOpen(swRows[i + d].name))}
+              {can.length > 0 && (
+                <div className="flex min-h-[48px] items-center gap-3 px-5 py-2">
+                  <span className="text-[13px] text-[#7B8FA5]">{picked.length ? <><b className="font-semibold text-[#364658]">{picked.length}</b> of {can.length} selected</> : 'Tick endpoints to deploy the patch to them together.'}</span>
+                  {picked.length > 0 && <button type="button" onClick={() => setSel((x) => x.filter((id) => !can.some((y) => y.id === id)))} className="text-[12px] font-medium text-[#3D8BD0] hover:underline">Clear</button>}
+                  <button type="button" disabled={!picked.length} title={picked.length ? 'Create one patch deployment for the selected endpoints' : 'Tick one or more endpoints first'}
+                    onClick={() => deployPatches([...new Map(picked.map((x) => [x.fixKey, vmFixByKey(x.fixKey)!])).values()], picked.map((x) => x.endpointId), `${c.id} · ${r.name}`)}
+                    className="ml-auto inline-flex h-8 items-center gap-1.5 rounded bg-[#3D8BD0] px-3 text-[13px] font-medium text-white transition-colors hover:bg-[#3478B5] disabled:cursor-not-allowed disabled:bg-[#E2E8F0] disabled:text-[#94A3B8]">
+                    <Wrench size={14} />Deploy Patch{picked.length ? ` (${picked.length})` : ''}
+                  </button>
+                </div>
+              )}
+              <div className="overflow-x-auto px-1 pb-5"><table className="w-full min-w-[920px] table-fixed">
+                <colgroup><col className="w-[44px]" /><col className="w-[90px]" /><col /><col className="w-[140px]" /><col className="w-[130px]" /><col className="w-[130px]" /><col className="w-[120px]" /><col className="w-[180px]" /></colgroup>
+                <thead><tr className="border-b border-[#e5e7eb]">
+                  <th className="px-4 py-2.5 text-left"><input type="checkbox" aria-label="Select every endpoint" className={box} disabled={!can.length} checked={allOn} ref={(el) => { if (el) el.indeterminate = picked.length > 0 && !allOn; }} onChange={() => setSel((x) => (allOn ? x.filter((id) => !can.some((y) => y.id === id)) : [...new Set([...x, ...can.map((y) => y.id)])]))} /></th>
+                  {['ID', 'Host Name', 'IP Address', 'Installed', 'Fixed In', 'First Found', 'Patch Availability'].map((x) => <th key={x} className={th}>{x}</th>)}
+                </tr></thead>
+                <tbody className="divide-y divide-[#e5e7eb]">
+                  {r.xs.map((h) => { const ep = vmEndpoint(h.endpointId)!, ok = can.includes(h); return (
+                    <tr key={h.id} className="transition-colors hover:bg-[#f9fafb]">
+                      <td className="px-4 py-3"><input type="checkbox" aria-label={`Select ${ep.id}`} className={box} disabled={!ok} title={ok ? undefined : 'Only an endpoint with a deployable patch can be selected'} checked={sel.includes(h.id)} onChange={() => setSel((x) => (x.includes(h.id) ? x.filter((y) => y !== h.id) : [...x, h.id]))} /></td>
+                      <td className="px-4 py-3"><IdLink id={ep.id} onClick={() => { setSwOpen(null); open.endpoint(ep.id); }} title="Open endpoint details" /></td>
+                      <td className={td}><span className="block truncate font-medium" title={ep.name}>{ep.name}</span><span className="block truncate text-[12px] text-[#7B8FA5]" title={ep.osName}>{ep.osName}</span></td>
+                      <td className={`${tdMuted} tabular-nums`}>{ep.ip || '—'}</td>
+                      <td className={`${tdMuted} truncate ${mono}`} title={h.version}>{h.version || '—'}</td>
+                      <td className={`${tdMuted} truncate`}>{fixedIn(h)}</td>
+                      <td className={`${tdMuted} whitespace-nowrap`}>{fmtDay(h.firstSeen)}</td>
+                      <td className="px-4 py-2">{availAction(h)}</td>
+                    </tr>
+                  ); })}
+                </tbody>
+              </table></div>
+            </VmSidePanel>
+          );
+        })()}
+        {workload && (
+          <VmSidePanel width={620} title={<>Manual Workaround<IdLink id={c.id} /></>} sub={rWork.eps > 0 ? 'No patch exists yet. Apply this mitigation to lower the risk until one is published.' : 'Apply this mitigation to lower the risk until the patch is deployed.'} onClose={() => setWorkload(false)}>
+            <div className="p-5">
+              <h3 className="mb-2 text-[14px] font-semibold text-[#364658]">Mitigation <span className="ml-1 text-[12px] font-normal text-[#7B8FA5]">{mitigations.length} step{mitigations.length === 1 ? '' : 's'} from the vendor</span></h3>
+              <ol className="list-decimal space-y-2.5 pl-4 text-[13px] leading-[1.55] text-[#364658]">{mitigations.map((m, k) => <li key={k}>{m}</li>)}</ol>
+            </div>
+          </VmSidePanel>
+        )}
+        {steps && (
+          <VmSidePanel width={620} title={<>No fix yet<IdLink id={c.id} /></>} sub={`Common steps for ${nEp(rNone.eps)} with no patch and no mitigation`} onClose={() => setSteps(false)}>
+            <div className="p-5"><ol className="list-decimal space-y-2 pl-4 text-[13px] leading-[1.5] text-[#364658]">{handSteps.map((s, i) => <li key={i}>{s}</li>)}</ol></div>
+          </VmSidePanel>
+        )}
+        <VmFixHost />
+      </>}
+    >
+      {tab === 'overview' && (
+        <div className="space-y-8 px-6 pb-6 pt-4">
+          {/* ⚠️ Zero-day (P0) ONLY: ONE thin banner above the Description that says it is a zero-day (Zeni, 26 Nov 2026).
+                 No heading, no "Act now", and the four tiles (Impacted Endpoints, Patch Available On, No Patch Yet On,
+                 Exposed For) are gone. */}
+          {zeroDay && (
+            <div className="!mb-3 flex flex-wrap items-center gap-x-3 gap-y-1 rounded-lg border border-[#FECDCA] bg-[#FEF3F2] px-4 py-2">
+              <PrioPill p={c.priority} />
+              <span className="text-[13px] font-semibold text-[#B42318]">Zero-day:</span>
+              <span className="min-w-0 flex-1 text-[13px] text-[#64748B]">{VERDICT[c.priority][1]}</span>
+              {dueDate && <span className="flex-shrink-0 text-[12px] font-medium text-[#B42318]">CISA due {fmtDay(c.kevDue)}{overdue > 0 ? ` · overdue by ${overdue} day${overdue === 1 ? '' : 's'}` : ''}</span>}
+            </div>
+          )}
+
+          {/* Description: one plain outlined box, as on the ticket details page (Zeni, 26 Nov 2026) */}
+          <div className="rounded-lg border border-[#e5e7eb] bg-white px-5 py-4">
+            <h3 className={`${secH} mb-2`}>Description</h3>
+            <p className={`whitespace-pre-line text-[13px] leading-[1.6] ${c.desc ? 'text-[#364658]' : 'text-[#7B8FA5]'} ${descOpen ? '' : 'line-clamp-2'}`}>{descText}</p>
+            {descText.length > 220 && <button type="button" onClick={() => setDescOpen((o) => !o)} className="mt-1.5 inline-flex items-center gap-1 text-[13px] font-medium text-[#3D8BD0] hover:underline">{descOpen ? 'View less' : 'View more'}<ChevronDown size={14} className={descOpen ? 'rotate-180' : ''} /></button>}
+            {c.desc && descOpen && <div className="mt-2 text-[11px] text-[#94A3B8]">Source: {c.descSource || 'CVE.org'}</div>}
+          </div>
+
+          {/* 4 · the two scores the priority is built from */}
+          {section('scores', 'Risk scores', 'EPSS is the chance it gets exploited; CVSS is how bad it is if it does',
+            <>EPSS <b className="font-semibold" style={{ color: c.epss >= 0.1 ? '#B42318' : '#364658' }}>{fmtPct(c.epss)}</b> · CVSS <b className="font-semibold" style={{ color: sev === 'Critical' || sev === 'High' ? '#B42318' : '#364658' }}>{c.cvss ? c.cvss.toFixed(1) : '—'}{sev ? ` ${sev}` : ''}</b></>,
+            <div className="grid grid-cols-1 items-stretch gap-4 @5xl:grid-cols-2"><EpssCard c={c} /><CvssCard c={c} /></div>)}
+
+          {/* 5 · supporting references */}
+          {section('refs', 'References', 'Weakness type and the advisories behind this CVE',
+            <>{c.cwes?.length ? `${c.cwes.length} CWE${c.cwes.length === 1 ? '' : 's'}` : 'No CWE'} · advisories from {[c.kev && 'CISA', c.sources.includes('Microsoft') && 'Microsoft', 'NVD', 'CVE.org'].filter(Boolean).join(', ')}</>,
+            <div className="grid grid-cols-1 items-stretch gap-4 @5xl:grid-cols-2"><CweCard c={c} /><AdvisoryCards c={c} /></div>)}
+        </div>
+      )}
+
+      {tab === 'patches' && !patches.length && (
+        <div className="flex flex-col items-center px-6 py-16 text-center">
+          {/* a patch box with nothing in it */}
+          <svg width="168" height="112" viewBox="0 0 168 112" fill="none" aria-hidden="true">
+            <ellipse cx="84" cy="100" rx="64" ry="6" fill="#F1F5F9" />
+            <rect x="44" y="26" width="80" height="60" rx="7" fill="#fff" stroke="#CBD5E1" strokeWidth="1.5" strokeDasharray="5 4" />
+            <path d="M44 42h80" stroke="#E2E8F0" strokeWidth="1.5" />
+            <circle cx="54" cy="34" r="2" fill="#CBD5E1" /><rect x="60" y="32.5" width="26" height="3" rx="1.5" fill="#E2E8F0" />
+            <rect x="56" y="54" width="38" height="4" rx="2" fill="#EEF2F6" /><rect x="56" y="64" width="26" height="4" rx="2" fill="#F1F5F9" />
+            <circle cx="122" cy="80" r="15" fill="#fff" stroke="#94A3B8" strokeWidth="1.5" />
+            <path d="M112 90l20-20" stroke="#94A3B8" strokeWidth="1.5" strokeLinecap="round" />
+          </svg>
+          <div className="mt-4 text-[15px] font-semibold text-[#364658]">No patches available</div>
+          <p className="mt-1 max-w-[440px] text-[13px] leading-[1.5] text-[#7B8FA5]">No patch has been published for this CVE yet.</p>
+        </div>
+      )}
+      {tab === 'patches' && patches.length > 0 && (() => {
+        /* Only a deployable update can go into a deployment; a manual patch or "no fix yet" cannot be ticked. */
+        const can = patches.filter((p) => fixActionOf(p.fix) === 'fix');
+        const sel = can.filter((p) => picked.includes(p.fix.id));
+        const allOn = can.length > 0 && sel.length === can.length;
+        const toggle = (id: string) => setPicked((x) => (x.includes(id) ? x.filter((y) => y !== id) : [...x, id]));
+        const box = 'size-4 cursor-pointer rounded border-[#CBD5E1] accent-[#3D8BD0] disabled:cursor-not-allowed disabled:opacity-40';
+        return (
+          <div className="px-6 pb-6 pt-4">
+            <div className="mb-3 flex min-h-8 flex-wrap items-center gap-3">
+              <p className="text-[13px] text-[#7B8FA5]">{sel.length ? <><b className="font-semibold text-[#364658]">{sel.length}</b> of {can.length} deployable patch{can.length === 1 ? '' : 'es'} selected</> : 'Updates and upgrades that fix this CVE. Tick patches to deploy them together.'}</p>
+              {sel.length > 0 && <button type="button" onClick={() => setPicked([])} className="text-[12px] font-medium text-[#3D8BD0] hover:underline">Clear</button>}
+              <button type="button" disabled={!sel.length} title={sel.length ? 'Create one patch deployment for the selected patches' : can.length ? 'Tick one or more patches first' : 'No patch here can be deployed'}
+                onClick={() => deployPatches(sel.map((p) => p.fix), undefined, c.id)}
+                className="ml-auto inline-flex h-8 items-center gap-1.5 rounded bg-[#3D8BD0] px-3 text-[13px] font-medium text-white transition-colors hover:bg-[#3478B5] disabled:cursor-not-allowed disabled:bg-[#E2E8F0] disabled:text-[#94A3B8]">
+                <Wrench size={14} />Deploy Patch{sel.length > 1 ? `es (${sel.length})` : sel.length === 1 ? ' (1)' : ''}
+              </button>
+            </div>
+            <div className="overflow-x-auto"><table className="w-full min-w-[1040px] table-fixed">
+              <colgroup><col className="w-[44px]" /><col className="w-[110px]" /><col /><col className="w-[170px]" /><col className="w-[100px]" /><col className="w-[150px]" /><col className="w-[110px]" /><col className="w-[170px]" /></colgroup>
+              <thead><tr className="border-b border-[#e5e7eb]">
+                <th className="px-4 py-2.5"><input type="checkbox" aria-label="Select every deployable patch" className={box} disabled={!can.length} checked={allOn} ref={(el) => { if (el) el.indeterminate = sel.length > 0 && !allOn; }} onChange={() => setPicked(allOn ? [] : can.map((p) => p.fix.id))} /></th>
+                {['ID', 'Name', 'Category', 'Priority', 'Fixed In', 'Endpoints', 'Patch Availability'].map((h) => <th key={h} className={th}>{h}</th>)}
+              </tr></thead>
+              <tbody className="divide-y divide-[#e5e7eb]">
+                {patches.map((p) => { const ok = fixActionOf(p.fix) === 'fix', on = picked.includes(p.fix.id); return (
+                  <tr key={p.fix.id} onClick={() => open.fix(p.fix.id)} className={`cursor-pointer transition-colors ${on ? 'bg-[#F5FAFF]' : 'hover:bg-[#f9fafb]'}`}>
+                    <td className="px-4 py-3" onClick={(ev) => ev.stopPropagation()}><input type="checkbox" aria-label={`Select ${p.fix.id}`} className={box} disabled={!ok} title={ok ? undefined : 'Only a deployable patch can be selected'} checked={on} onChange={() => toggle(p.fix.id)} /></td>
+                    <td className="px-4 py-3"><IdLink id={p.fix.id} onClick={() => open.fix(p.fix.id)} title="Open this patch" /></td>
+                    <td className={`${td} truncate`} title={p.fix.title}>{p.fix.title}</td>
+                    <td className={tdMuted}>{FIX_CATEGORY[p.fix.kind]}</td>
+                    <td className="px-4 py-3"><PrioDot p={p.prio} /></td>
+                    <td className={`${tdMuted} truncate ${mono}`} title={[...p.fixed].join(', ')}>{[...p.fixed].join(', ') || (p.fix.kind === 'kb' ? p.fix.key : '—')}</td>
+                    <td className={`${td} tabular-nums`}>{p.eps.size}</td>
+                    <td className="px-4 py-2"><FixAction fix={p.fix} picked={on} after={() => setTab('remediation')} /></td>
+                  </tr>
+                ); })}
+              </tbody>
+            </table></div>
+          </div>
+        );
+      })()}
+
+      {tab === 'endpoints' && (
+        <div className="px-6 pb-6 pt-4">
+          {/* ONE toolbar row, like the main listing (Zeni, 26 Nov 2026): a small search, then Priority,
+              Patch Availability and OS Name as icon quick filters; Group by and Card | List on the right. */}
+          <div className="mb-3"><ViewPills value={by} onChange={setBy} options={[{ value: 'endpoint', label: 'Endpoints', n: c.endpoints }, { value: 'software', label: 'Software', n: programs }]} /></div>
+          <div className="mb-3 flex flex-wrap items-center gap-2">
+            <TabSearch compact value={q} onChange={setQ} placeholder="Search host, IP or software" />
+            <IconQuickFilter align="left" icon={Flag} label="Priority" value={flt.priority ?? []} onChange={(v) => setFlt({ ...flt, priority: v })}
+              options={PRIOS.filter((p) => c.hits.some((h) => h.priority === p)).map((p) => ({ value: p as string, n: chipBase('priority').filter((h) => h.priority === p).length, dot: PRIO_COLOR[p] }))} />
+            <IconQuickFilter align="left" icon={ShieldCheck} label="Patch Availability" value={flt.fix ?? []} onChange={(v) => setFlt({ ...flt, fix: v })}
+              options={Object.keys(AVAIL).filter((v) => c.hits.some((h) => hitAvail(h) === v)).map((v) => ({ value: v, n: chipBase('fix').filter((h) => hitAvail(h) === v).length, dot: AVAIL[v] }))} />
+            <IconQuickFilter align="left" icon={Monitor} label="OS Name" value={flt.os ?? []} onChange={(v) => setFlt({ ...flt, os: v })}
+              options={[...new Set(c.hits.map((h) => vmEndpoint(h.endpointId)!.osName))].sort().map((v) => ({ value: v, n: c.hits.filter((h) => vmEndpoint(h.endpointId)!.osName === v).length }))} />
+            {/* Software view: Type is a quick filter too, the same icon + list as the others (Zeni, 26 Nov 2026). */}
+            {by === 'software' && swTypes.length > 0 && (
+              <IconQuickFilter align="left" icon={Layers} label="Type" value={typeF} onChange={setTypeF}
+                options={swTypes.map((t) => ({ value: t, n: new Set(hits.filter((h) => typeOf(h) === t).map((h) => h.component)).size }))} />
+            )}
+            <div className="ml-auto flex items-center gap-2">
+              {(by === 'software' || epView === 'list') && (
+                <div className="pill-track w-fit" title="List options: how a row opens its second level">
+                  {([['l1', 'Button in an Actions column'], ['l2', 'The count is the link'], ['l3', 'The whole row opens it']] as const).map(([v, tip]) => <button key={v} type="button" title={tip} aria-pressed={asUi === v} onClick={() => pickAsUi(v)}>{v.toUpperCase()}</button>)}
+                </div>
+              )}
+              {by === 'endpoint' && <ViewToggle value={epView} onChange={setEpView} />}
+            </div>
+          </div>
+          {/* ── Software › its endpoints (they open in the side drawer) ── */}
+          {by === 'software' && (
+            <Paginated rows={swRows} perPage={25}>
+              {(page) => (
+                <div className="overflow-x-auto"><table className="w-full min-w-[940px] table-fixed">
+                  <colgroup><col /><col className="w-[160px]" /><col className="w-[140px]" /><col className="w-[180px]" /><col className="w-[100px]" /><col className="w-[110px]" />{lastCol}</colgroup>
+                  <thead><tr className="border-b border-[#e5e7eb]">{['Software', 'Type', 'Versions Count', 'Patch Availability', 'Priority', 'Endpoints', ...lastHead].map((h, i) => <th key={i} className={th}>{h}</th>)}</tr></thead>
+                  <tbody className="divide-y divide-[#e5e7eb]">
+                    {page.map((r) => { const go = () => setSwOpen(r.name); return (
+                      <tr key={r.name} onClick={asUi === 'l3' ? go : undefined} className={`transition-colors hover:bg-[#f9fafb] ${asUi === 'l3' ? 'cursor-pointer' : ''}`}>
+                        <td className={`${td} truncate font-medium`} title={r.name}>{r.name}</td>
+                        <td className={`${tdMuted} truncate`}>{r.type}</td>
+                        <td className={`${td} tabular-nums`}>{r.versions || '—'}</td>
+                        <td className="px-4 py-3">{r.avail === 'Manual Workaround'
+                          ? <button type="button" title="View the mitigation steps" onClick={(ev) => { ev.stopPropagation(); setWorkload(true); }} className="inline-flex items-center gap-0.5 whitespace-nowrap rounded-sm py-0.5 pl-1.5 pr-1 text-[12px] font-medium transition-shadow hover:shadow-[0_0_0_1px_#F79009]" style={{ backgroundColor: AV_TONE[r.avail][0], color: AV_TONE[r.avail][1] }}>{r.avail}<ChevronRight size={13} /></button>
+                          : availTag(r.avail)}</td>
+                        <td className="px-4 py-3"><PrioDot p={r.top} /></td>
+                        <td className={td}>{countCell(r.eps, go, 'Show the endpoints with this software')}</td>
+                        {lastCell('View endpoints', go)}
+                      </tr>
+                    ); })}
+                  </tbody>
+                </table></div>
+              )}
+            </Paginated>
+          )}
+
+          {/* ── Endpoints › their software: cards (the software opens in a side panel) ── */}
+          {by === 'endpoint' && epView === 'card' && (
+            <div className="@container">
+              <Paginated rows={epRows} perPage={12}>
+                {(page) => (
+                  <div className={endpointCardGrid}>
+                    {page.map(({ ep, xs, top, first }) => (
+                      <EndpointCard key={ep.id} id={ep.id} name={ep.name} osName={ep.osName} onOpen={() => open.endpoint(ep.id)} wide={['Patch Availability']}
+                        nameExtra={<PrioPill p={top} />}
+                        top={<button type="button" onClick={() => setEpSoft(ep.id)} title="Show the software this CVE was found in" className="inline-flex h-7 items-center gap-1 whitespace-nowrap rounded border border-[#DFE5ED] bg-white px-2.5 text-[12px] font-medium text-[#364658] transition-colors hover:border-[#3D8BD0] hover:text-[#3D8BD0]">View software<ChevronRight size={13} /></button>}
+                        fields={[
+                          ['IP Address', ep.ip || '—'], ['OS Name', <span key="o" title={ep.osName}>{ep.osName}</span>],
+                          ['Affected Software', <b key="n" className="font-semibold tabular-nums">{xs.length}</b>], ['First Found', fmtDay(first)],
+                          ['Patch Availability', <span key="a" className="flex flex-wrap gap-1">{Object.keys(AVAIL).filter((v) => xs.some((x) => hitAvail(x) === v)).map((v) => <span key={v}>{availTag(v)}</span>)}</span>],
+                        ]} />
+                    ))}
+                  </div>
+                )}
+              </Paginated>
+            </div>
+          )}
+
+          {/* ── Endpoints › their software: list (the software opens in the side drawer) ── */}
+          {by === 'endpoint' && epView === 'list' && (
+            <Paginated rows={epRows} perPage={25}>
+              {(page) => (
+                <div className="overflow-x-auto"><table className="w-full min-w-[980px] table-fixed">
+                  <colgroup><col className="w-[90px]" /><col /><col className="w-[140px]" /><col className="w-[230px]" /><col className="w-[160px]" /><col className="w-[100px]" /><col className="w-[130px]" />{lastCol}</colgroup>
+                  <thead><tr className="border-b border-[#e5e7eb]">{['ID', 'Host Name', 'IP Address', 'OS Name', 'Affected Software', 'Priority', 'First Found', ...lastHead].map((h, i) => <th key={i} className={th}>{h}</th>)}</tr></thead>
+                  <tbody className="divide-y divide-[#e5e7eb]">
+                    {page.map(({ ep, xs, top, first }) => { const go = () => setEpSoft(ep.id); return (
+                      <tr key={ep.id} onClick={asUi === 'l3' ? go : undefined} className={`transition-colors hover:bg-[#f9fafb] ${asUi === 'l3' ? 'cursor-pointer' : ''}`}>
+                        <td className="px-4 py-3" onClick={(ev) => ev.stopPropagation()}><IdLink id={ep.id} onClick={() => open.endpoint(ep.id)} title="Open endpoint details" /></td>
+                        <td className={`${td} truncate font-medium`} title={ep.name}>{ep.name}</td>
+                        <td className={`${tdMuted} tabular-nums`}>{ep.ip || '—'}</td>
+                        <td className={`${tdMuted} truncate`} title={ep.osName}>{ep.osName}</td>
+                        <td className={td}>{countCell(xs.length, go, 'Show the software this CVE was found in')}</td>
+                        <td className="px-4 py-3"><PrioDot p={top} /></td>
+                        <td className={`${tdMuted} whitespace-nowrap`}>{fmtDay(first)}</td>
+                        {lastCell('View software', go)}
+                      </tr>
+                    ); })}
+                  </tbody>
+                </table></div>
+              )}
+            </Paginated>
+          )}
+          {(by === 'endpoint' ? epRows.length : swRows.length) === 0 && <NoMatch what={by === 'endpoint' ? 'endpoints' : 'software'} onClear={() => { setQ(''); setFlt({}); setTypeF([]); }} />}
+        </div>
+      )}
+
+      {/* Remediation = the patch deployments for this CVE, in the product's card | list tab. The manual
+          steps are NOT here any more (Zeni, 26 Nov 2026): they are under How to fix it › View steps. */}
+      {tab === 'remediation' && (
+        <div className="px-6 pb-6 pt-4">
+          <RemediationList
+            keep={(d) => d.patches.some((p) => fixIds.has(p))}
+            emptyTitle={patches.length > 0 ? 'No patch deployments for this CVE yet' : 'No patch to deploy yet'}
+            emptyText={patches.length > 0 ? 'Press Deploy Patch on one of its patches, or on an endpoint in Affected Assets, to create a deployment. It will be listed here.' : 'No vendor patch resolves this CVE yet. See How to fix it in the panel on the right.'}
+            emptyAction={patches.length > 0 ? <button type="button" onClick={() => setTab('patches')} className="inline-flex h-8 items-center rounded bg-[#3D8BD0] px-3 text-[13px] font-medium text-white transition-colors hover:bg-[#3478B5]">View {patches.length} patch{patches.length === 1 ? '' : 'es'}</button> : undefined}
+          />
+        </div>
+      )}
+
+      {tab === 'audit' && <AuditTrailsTabContent entries={audit} />}
+    </VmDetailShell>
+  );
+}

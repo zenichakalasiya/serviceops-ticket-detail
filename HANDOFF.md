@@ -1,6 +1,57 @@
-# Handoff — 2026-11-23: Compliance — CP → CA ids, "policy" → "audit" in every visible label
+# Handoff — 2026-11-26 19:10: Vulnerability (New) — CVE and Endpoint detail pages, KPI looks, trend chart
 
 > Sessions share this file. This top part is the newest; older notes follow.
+
+## Read first
+CLAUDE.md › **"Vulnerability (New)"** section — every decision below has its own dated bullet there, newest last.
+Code is all in `src/app/components/vm/`. Standing rules: ask Zeni before making a module version; never bring
+"next action" back; never a ranked "top 5" list; copy her reference images exactly.
+
+## What we worked on this session
+The new Vulnerability module's **CVE detail page**, **Endpoint detail page** and the **Detected CVEs KPI cards**,
+in many small rounds of Zeni's feedback.
+
+## Completed
+- **CVE page, right panel:** "How to fix it" card shows only what the CVE supports — Patch Availability (Deploy Patch /
+  Manual Patch counts, View patches, disabled on the Patches tab) · Manual Workaround (ONLY when some software has no
+  patch; View software) · No fix yet (View steps, common steps). Risk indicators moved here (one card, one per row).
+- **CVE page, Overview:** thin zero-day banner (P0 only, no tiles) · Description in a plain outlined box · Risk scores
+  (EPSS tiles coloured by band, CVSS tile coloured by severity, equal heights) · References. Section one-liners are in
+  an info icon. "Patches and affected endpoints" section removed.
+- **CVE page:** Patches tab always shows (drawn empty state with no patch). Advisory tiles show Published dates.
+- **Detected CVEs KPI looks:** A | B | B1 | B2 | D. B2 = "Fixes Available" progress card. B / B2 legend is an aligned grid.
+- **Endpoint page:** Overview first card = two numbers; **Vulnerabilities Over Time** chart with the Dashboard's date
+  filter; OS Lifecycle now also for macOS 27 and Ubuntu 26.04. Vulnerabilities tab = view pills (no counts), four KPI
+  cards (Total · P0 · P1 · Fix Available / By Type tiles), small search + icon quick filters; the software side panel
+  has column-filter search.
+
+## In progress
+- **Vulnerabilities Over Time** (`VulnTrend` in `vm/VmEndpointDrawer.tsx`) has NINE options on a G1…G9 pill, awaiting
+  Zeni's pick. Once she picks, delete the rest and the pill.
+- Affected Assets list options L1 | L2 | L3 (`vm/VmCveDrawer.tsx`) — still awaiting her pick.
+
+## Next steps
+- Get Zeni's pick for the chart options (G1…G9) and remove the others.
+- Her open answers: the common no-fix steps wording; CISA due date on the zero-day banner; whether "Exposed For" is
+  needed anywhere; hide the minute / hour ranges in the chart's date filter; G9's fixed pair.
+- Older open items (see CLAUDE.md): L1/L2/L3, Endpoints dashboard V1/V2/V3, High-Risk CVEs naming, risk-band rules.
+
+## Decisions made
+- Manual Workaround shows only when a software has no patch — never for a fully patched CVE (Zeni rejected it).
+- The trend chart is ONE common graph: every ticked value is drawn inside one plot, no chart per value.
+- Chart data stays REAL (first-found dates only), so lines never fall — no sample history.
+- By Type KPI = count tiles (final). Soft colours on the chart (first version "looked like a cartoon").
+
+## Gotchas & notes
+- Detected CVEs opens on dashboard option **V4 (Final)**, which hides the KPI pill and forces B1 — pick V1–V3 to see B2.
+- The Dashboard's `TimeRangePopover` is portalled under a detail drawer; `VulnTrend` lifts `.dash-portal-host` while open.
+- Tailwind v4 `space-y` puts margin-BOTTOM on children — override a gap with `!mb-*`, not a negative top margin.
+- `OsLifecycleCard`'s macOS 27 release date is assumed.
+- Scratch patch / check scripts live in the session scratchpad (not in the repo).
+
+---
+
+# Handoff — 2026-11-23: Compliance — CP → CA ids, "policy" → "audit" in every visible label
 
 - **Audit ids are `CA-###`** (seeds CA-101…CA-115, new ones `CA-${n}`), in `compliancePolicyData.ts`.
 - **Every user-visible "policy" on the technician side reads "audit"**: listing column **Audit Name**, KPI cards

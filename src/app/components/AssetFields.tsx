@@ -370,6 +370,8 @@ interface AssetFieldsProps {
   /** Patch DEPLOYMENT page: 'Patch' | 'OS Upgrade' for the Deployment Type field. */
   deploymentType?: string;
   deploymentStatus?: string;
+  /** Patch page only: real values for the read-only Patch Fields, by label (Vulnerability (New)). Unset = the sample values. */
+  patchFieldValues?: Record<string, string>;
   // ENDPOINT page: endpoint-inventory fields (host/OS/agent/scan info) instead of the patch catalog's.
   endpointMode?: boolean;
   // DETECTED CVE page: CVE-metadata fields.
@@ -381,7 +383,7 @@ interface AssetFieldsProps {
   footer?: React.ReactNode;
 }
 
-export function AssetFields({ state, pinnedFields, togglePinField, propertiesSearchQuery, softwareMode = false, nonItMode = false, licenseMode = false, contractMode = false, purchaseMode = false, patchMode = false, patchDeployMode = false, deploymentType, deploymentStatus, endpointMode = false, cveMode = false, cmdbMode = false, footer }: AssetFieldsProps) {
+export function AssetFields({ patchFieldValues, state, pinnedFields, togglePinField, propertiesSearchQuery, softwareMode = false, nonItMode = false, licenseMode = false, contractMode = false, purchaseMode = false, patchMode = false, patchDeployMode = false, deploymentType, deploymentStatus, endpointMode = false, cveMode = false, cmdbMode = false, footer }: AssetFieldsProps) {
   const { assetType, setAssetType, status, setStatus, impact, setImpact, managedByGroup, setManagedByGroup, managedBy, setManagedBy, ci } = state;
   const softwareType = state.softwareType ?? '';
   const setSoftwareType = state.setSoftwareType ?? (() => {});
@@ -672,7 +674,10 @@ export function AssetFields({ state, pinnedFields, togglePinField, propertiesSea
       { label: 'Last Updated Date', value: 'Mon, Jul 27, 2026 11:26 AM' },
     ];
 
-    const fields = patchDeployMode ? PATCH_DEPLOYMENT_FIELDS : endpointMode ? ENDPOINT_FIELDS : cveMode ? CVE_FIELDS : PATCH_FIELDS;
+    const baseFields = patchDeployMode ? PATCH_DEPLOYMENT_FIELDS : endpointMode ? ENDPOINT_FIELDS : cveMode ? CVE_FIELDS : PATCH_FIELDS;
+    const fields = patchFieldValues && baseFields === PATCH_FIELDS
+      ? baseFields.map((f) => (f.label in patchFieldValues ? { ...f, value: patchFieldValues[f.label], sub: undefined } : f))
+      : baseFields;
 
     const roRow = (f: PatchField) => {
       const empty = !f.value || f.value === '---';

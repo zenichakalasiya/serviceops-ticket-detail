@@ -36,12 +36,15 @@ import { ProjectStackDrawer } from './lazyDrawers';
 import { mockProjects } from './ProjectsListPage';
 import { CompliancePolicyDrawer } from './lazyDrawers';
 import { ComplianceEndpointDrawer } from './lazyDrawers';
+import { VmCveDrawer, VmEndpointDrawer } from './lazyDrawers';
 import { ComplianceBenchmarkDrawer } from './lazyDrawers';
 
 export type StackModule =
   | 'request' | 'request-v2' | 'problem' | 'change' | 'release'
   | 'hardware-assets' | 'software-assets' | 'non-it-assets' | 'consumable-assets'
   | 'software-licenses' | 'contracts' | 'purchases' | 'cmdb' | 'patches' | 'patch-deployments' | 'endpoints' | 'vulnerabilities' | 'detected-cves' | 'package-deployments' | 'registry-deployments' | 'knowledge' | 'tasks' | 'report' | 'projects' | 'compliance-policies' | 'compliance-endpoints' | 'compliance-benchmarks'
+  /* Vulnerability (New) — its three detail pages. */
+  | 'vm-endpoints' | 'vm-cves' | 'vm-vulnerabilities'
   /* Not a module of its own — an approval opens the record it points at, through
      the approvals' own detail page (`ApprovalDrawer`) so it can diverge. */
   | 'approval';
@@ -244,6 +247,11 @@ export function DrawerStackProvider({ children, activePage }: { children: ReactN
       // lands it on Rules for the policy it was opened from.
       // Compliance Benchmark detail page — reads the benchmark and the policies using it live.
       case 'compliance-benchmarks': drawer = <ComplianceBenchmarkDrawer activeAssetId={active.id} {...shared} />; break;
+      // Vulnerability (New): each page reads its record from the module's data by id.
+      case 'vm-endpoints': drawer = <VmEndpointDrawer activeAssetId={active.id} {...shared} />; break;
+      case 'vm-cves': drawer = <VmCveDrawer activeAssetId={active.id} {...shared} />; break;
+      /* The new module's patches open the product's own Vulnerability page (record = fixToPatchShape). */
+      case 'vm-vulnerabilities': drawer = <VulnerabilityDrawer openAssets={[active.data]} activeAssetId={active.id} {...shared} />; break;
       case 'compliance-endpoints': drawer = <ComplianceEndpointDrawer activeAssetId={active.id} data={active.data} {...shared} />; break;
       case 'knowledge': drawer = <KnowledgeDrawer openAssets={[active.data]} activeAssetId={active.id} {...shared} />; break;
       case 'report': drawer = <ReportDrawer openAssets={[active.data]} activeAssetId={active.id} {...shared} />; break;

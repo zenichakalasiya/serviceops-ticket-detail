@@ -20,6 +20,7 @@ import { TEAM_FILTER_ATTRS, TEAM_STATUS_OPTIONS } from './teamFilterAttrs';
 import { PROJECT_FILTER_ATTRS, PROJECT_STATUS_OPTIONS } from './projectFilterAttrs';
 import { DEPLOY_STATUS_OPTIONS, PATCH_DEPLOY_FILTER_ATTRS, PATCH_FILTER_ATTRS } from './patchFilterAttrs';
 import { PACKAGE_DEPLOY_FILTER_ATTRS, REGISTRY_DEPLOY_FILTER_ATTRS } from './packageFilterAttrs';
+import { VM_CVE_FILTER_ATTRS, VM_ENDPOINT_FILTER_ATTRS, VM_FIX_FILTER_ATTRS, VM_PRIO_OPTIONS } from './vm/vmFilterAttrs';
 import { POLICY_FILTER_ATTRS, POLICY_RESULT_OPTIONS, POLICY_STATUS_OPTIONS, POSTURE_OPTIONS, SCAN_STATUS_OPTIONS, VIZ_BENCHMARK_FILTER_ATTRS, VIZ_RESOURCE_FILTER_ATTRS, VIZ_RULE_FILTER_ATTRS } from './complianceFilterAttrs';
 import { APT_FILTER_ATTRS } from './automaticPatchTests';
 import { fmtGridDate, fmtGridDateTime } from './dateFormat';
@@ -656,7 +657,7 @@ export const consumableTypeIcon = (t?: string) =>
 const COUNT_CHIP_COLS = new Set([
   'x_availableQty', 'x_purchaseCount', 'x_allocationCount', 'x_installationCount', 'x_openRequests',
   /* The endpoint fleet's scan results — figures, so they wear the product's count chip. */
-  'x_osVulns', 'x_softwareVulns', 'x_vulnCount',
+  'x_osVulns', 'x_softwareVulns', 'x_vulnCount', 'x_swVulns',
 ]);
 /* Columns whose value is a RATIO rather than a single number ("8/15"). They wear the same
    chip; they just cannot go through COUNT_CHIP_COLS, which casts its value to a Number. */
@@ -701,6 +702,8 @@ const DATE_ONLY_COLS = new Set([
   /* The procurement registers' own day-fields — a licence expiry or a required-by date has
      no meaningful time of day, so printing one would imply a precision it does not have. */
   'x_expiryDate', 'x_requiredBy',
+  /* Vulnerability (New): a CVE's publication day and the day it was first found. */
+  'x_pubDate', 'x_firstFound', 'x_fixArrived',
 ]);
 const fmtDayOnly = fmtGridDate;
 /* The chip itself — one class for every figure in the grid (counts AND money), so the
@@ -1636,7 +1639,7 @@ interface TicketTableProps {
       'asset' renders the Hardware Assets columns (Asset Type · Status · Host Name ·
       IP · Used By · Managed By Group · Managed By · Serial). Each module gets its
       own storage key, so request column prefs stay intact. */
-  moduleCols?: 'change' | 'release' | 'asset' | 'software' | 'meter' | 'cmdb' | 'knowledge' | 'report' | 'task' | 'team' | 'project' | 'vuln' | 'cve' | 'endpoint' | 'patch' | 'patch-deployment' | 'package-deployment' | 'registry-deployment' | 'compliance-policy' | 'cviz-benchmark' | 'cviz-rule' | 'cviz-resource' | 'apt' | 'apd' | 'nonit' | 'consumable' | 'license' | 'contract' | 'purchase' | 'approval';
+  moduleCols?: 'change' | 'release' | 'asset' | 'software' | 'meter' | 'cmdb' | 'knowledge' | 'report' | 'task' | 'team' | 'project' | 'vuln' | 'cve' | 'endpoint' | 'patch' | 'patch-deployment' | 'package-deployment' | 'registry-deployment' | 'compliance-policy' | 'cviz-benchmark' | 'cviz-rule' | 'cviz-resource' | 'vm-endpoint' | 'vm-cve' | 'vm-fix' | 'apt' | 'apd' | 'nonit' | 'consumable' | 'license' | 'contract' | 'purchase' | 'approval';
   /** Per-row actions — the Approvals grid's decisions, and the Reports grid's Action
       column. The module decides what each one does. */
   onRowAction?: (ticket: Ticket, action: RowAction) => void;
@@ -2100,6 +2103,50 @@ export function TicketTable({
         { key: 'x_cpResult', label: 'Compliance Result', w: 170 },
         { key: 'x_office', label: 'Remote Office', w: 160 },
     ],
+    /* Vulnerability (New) — the reference build's three lists, column for column. */
+    'vm-endpoint': [
+        { key: 'id', label: 'ID', w: 90 },
+        { key: 'subject', label: 'Host Name', flex: true, w: 200, maxW: 300 },
+        { key: 'x_ip', label: 'IP Address', w: 130 },
+        { key: 'x_osName', label: 'OS Name', flex: true, w: 220, maxW: 340 },
+        /* What decides the order of work comes first (Zeni, 26 Nov 2026): exploited, high-risk, fixes. */
+        { key: 'x_kevCount', label: 'Exploited CVEs', w: 140 },
+        { key: 'x_urgent', label: 'High-Risk CVEs', w: 140 },
+        { key: 'x_fixes', label: 'Fixes Available', w: 140 },
+        { key: 'x_total', label: 'Total Vulnerabilities', w: 170 },
+        { key: 'x_osVulns', label: 'OS Vulnerabilities', w: 160 },
+        { key: 'x_swVulns', label: 'Software Vulnerabilities', w: 190 },
+        { key: 'x_osVersion', label: 'OS Version', w: 150 },
+        { key: 'x_arch', label: 'Architecture', w: 120 },
+        { key: 'x_scanDate', label: 'Last Scan', w: 180 },
+    ],
+    'vm-cve': [
+        { key: 'id', label: 'CVE ID', w: 160 },
+        { key: 'subject', label: 'Title', flex: true, w: 230, maxW: 460 },
+        { key: 'x_prio', label: 'Priority', w: 100 },
+        { key: 'x_severity', label: 'Severity', w: 100 },
+        { key: 'x_cvss', label: 'CVSS 3.1 Score', w: 125 },
+        { key: 'x_epss', label: 'EPSS', w: 80 },
+        { key: 'x_exploit', label: 'Exploited (KEV)', w: 130 },
+        { key: 'x_impacted', label: 'Impacted Endpoints', w: 155 },
+        { key: 'x_patchAvail', label: 'Patch Availability', w: 150 },
+        { key: 'x_vulnType', label: 'Vulnerability Type', w: 160 },
+        { key: 'x_pubDate', label: 'Published Date', w: 130 },
+        { key: 'x_firstFound', label: 'First Found', w: 130 },
+    ],
+    /* The current Vulnerability module's "Detected Vulnerability Patches" columns; the two CVE
+       columns are COUNTS here, not chip lists (Zeni, 25 Nov 2026). */
+    'vm-fix': [
+        { key: 'id', label: 'ID', w: 104 },
+        { key: 'subject', label: 'Title', flex: true, w: 300, maxW: 520 },
+        { key: 'x_severity', label: 'Severity', w: 130 },
+        { key: 'x_kevCount', label: 'Exploited CVEs', w: 150 },
+        { key: 'x_otherCount', label: 'Non Exploited CVEs', w: 170 },
+        { key: 'x_category', label: 'Patch Category', w: 170 },
+        { key: 'x_cvss', label: 'CVSS 3.1 Score', w: 150 },
+        { key: 'x_pubDate', label: 'Release Date', w: 150 },
+        { key: 'x_impacted', label: 'Impacted Endpoints', w: 170 },
+    ],
     /* Automatic Patch Tests — the module's own columns. The three counts can be unknown on a
        schedule nobody has built out, so they go through NULLABLE_COUNT_COLS and print a dash
        rather than a 0 that would claim "no tests". */
@@ -2317,7 +2364,7 @@ export function TicketTable({
       ];
   /* Asset grids offer their own attributes as optional columns; every other module keeps
      the request extras. */
-  const MODULE_ATTRS = moduleCols === 'asset' ? HARDWARE_FILTER_ATTRS : moduleCols === 'software' ? SOFTWARE_FILTER_ATTRS : moduleCols === 'nonit' ? NONIT_FILTER_ATTRS : moduleCols === 'consumable' ? CONSUMABLE_FILTER_ATTRS : moduleCols === 'license' ? LICENSE_FILTER_ATTRS : moduleCols === 'contract' ? CONTRACT_FILTER_ATTRS : moduleCols === 'purchase' ? PURCHASE_FILTER_ATTRS : moduleCols === 'meter' ? METER_FILTER_ATTRS : moduleCols === 'cmdb' ? CMDB_FILTER_ATTRS : moduleCols === 'knowledge' ? KNOWLEDGE_FILTER_ATTRS : moduleCols === 'report' ? REPORT_FILTER_ATTRS : moduleCols === 'task' ? TASK_FILTER_ATTRS : moduleCols === 'team' ? TEAM_FILTER_ATTRS : moduleCols === 'project' ? PROJECT_FILTER_ATTRS : moduleCols === 'vuln' ? VULN_FILTER_ATTRS : moduleCols === 'cve' ? CVE_FILTER_ATTRS : moduleCols === 'endpoint' ? ENDPOINT_FILTER_ATTRS : moduleCols === 'patch' ? PATCH_FILTER_ATTRS : moduleCols === 'patch-deployment' ? PATCH_DEPLOY_FILTER_ATTRS : moduleCols === 'package-deployment' ? PACKAGE_DEPLOY_FILTER_ATTRS : moduleCols === 'registry-deployment' ? REGISTRY_DEPLOY_FILTER_ATTRS : moduleCols === 'compliance-policy' ? POLICY_FILTER_ATTRS : moduleCols === 'cviz-benchmark' ? VIZ_BENCHMARK_FILTER_ATTRS : moduleCols === 'cviz-rule' ? VIZ_RULE_FILTER_ATTRS : moduleCols === 'cviz-resource' ? VIZ_RESOURCE_FILTER_ATTRS : moduleCols === 'apt' ? APT_FILTER_ATTRS : null;
+  const MODULE_ATTRS = moduleCols === 'asset' ? HARDWARE_FILTER_ATTRS : moduleCols === 'software' ? SOFTWARE_FILTER_ATTRS : moduleCols === 'nonit' ? NONIT_FILTER_ATTRS : moduleCols === 'consumable' ? CONSUMABLE_FILTER_ATTRS : moduleCols === 'license' ? LICENSE_FILTER_ATTRS : moduleCols === 'contract' ? CONTRACT_FILTER_ATTRS : moduleCols === 'purchase' ? PURCHASE_FILTER_ATTRS : moduleCols === 'meter' ? METER_FILTER_ATTRS : moduleCols === 'cmdb' ? CMDB_FILTER_ATTRS : moduleCols === 'knowledge' ? KNOWLEDGE_FILTER_ATTRS : moduleCols === 'report' ? REPORT_FILTER_ATTRS : moduleCols === 'task' ? TASK_FILTER_ATTRS : moduleCols === 'team' ? TEAM_FILTER_ATTRS : moduleCols === 'project' ? PROJECT_FILTER_ATTRS : moduleCols === 'vuln' ? VULN_FILTER_ATTRS : moduleCols === 'cve' ? CVE_FILTER_ATTRS : moduleCols === 'endpoint' ? ENDPOINT_FILTER_ATTRS : moduleCols === 'patch' ? PATCH_FILTER_ATTRS : moduleCols === 'patch-deployment' ? PATCH_DEPLOY_FILTER_ATTRS : moduleCols === 'package-deployment' ? PACKAGE_DEPLOY_FILTER_ATTRS : moduleCols === 'registry-deployment' ? REGISTRY_DEPLOY_FILTER_ATTRS : moduleCols === 'compliance-policy' ? POLICY_FILTER_ATTRS : moduleCols === 'cviz-benchmark' ? VIZ_BENCHMARK_FILTER_ATTRS : moduleCols === 'cviz-rule' ? VIZ_RULE_FILTER_ATTRS : moduleCols === 'cviz-resource' ? VIZ_RESOURCE_FILTER_ATTRS : moduleCols === 'apt' ? APT_FILTER_ATTRS : moduleCols === 'vm-endpoint' ? VM_ENDPOINT_FILTER_ATTRS : moduleCols === 'vm-cve' ? VM_CVE_FILTER_ATTRS : moduleCols === 'vm-fix' ? VM_FIX_FILTER_ATTRS : null;
   /* Managed By Group's menu, where the module's catalogue names its own teams. */
   const moduleGroupOptions: CellOption[] | null =
     MODULE_ATTRS?.find((a) => a.key === 'managedByGroup')?.options?.map((o) => ({ label: o.label })) ?? null;
@@ -2338,6 +2385,20 @@ export function TicketTable({
       { key: 'x_createdBy', label: 'Created By', w: 170 },
       { key: 'x_updatedAt', label: 'Updated Date', w: 180 },
       { key: 'x_updatedBy', label: 'Updated By', w: 170 },
+    ],
+    'vm-endpoint': [
+      { key: 'x_zeroDays', label: 'Zero-days', w: 110 },
+      { key: 'x_exploitCount', label: 'Known Exploits', w: 130 },
+    ],
+    'vm-cve': [
+      { key: 'x_fixArrived', label: 'Fix Arrived On', w: 140 },
+      { key: 'x_software', label: 'Affected Software', flex: true, w: 240, maxW: 360 },
+    ],
+    'vm-fix': [
+      { key: 'x_prio', label: 'Priority', w: 100 },
+      { key: 'x_totalCves', label: 'Total CVEs', w: 110 },
+      { key: 'x_software', label: 'Software', flex: true, w: 220, maxW: 320 },
+      { key: 'x_kb', label: 'KB Number', w: 120 },
     ],
     'cviz-rule': [
       { key: 'x_profile', label: 'Profile', w: 80 },
@@ -2364,7 +2425,7 @@ export function TicketTable({
   // The stored value is the ordered VISIBLE set — removing a column persists too.
   /* A listing whose DEFAULT columns changed bumps its key here, or a browser holding the old saved
      set never shows the new columns (Compliance Policy, 15 Nov 2026: Enable + Compliance Result). */
-  const COL_KEY_VERSION: Record<string, string> = { 'compliance-policy': 'V6', 'cviz-rule': 'V3', 'cviz-resource': 'V4' };
+  const COL_KEY_VERSION: Record<string, string> = { 'compliance-policy': 'V6', 'cviz-rule': 'V3', 'cviz-resource': 'V4', 'vm-endpoint': 'V4', 'vm-cve': 'V6', 'vm-fix': 'V4' };
   const COL_ORDER_KEY = moduleCols ? `${moduleCols}ListColumns${COL_KEY_VERSION[moduleCols] ?? 'V2'}` : 'ticketListColumnsV2';
   const [colOrder, setColOrder] = useState<string[]>(() => {
     try {
@@ -3329,6 +3390,44 @@ export function TicketTable({
         </td>
       );
     }
+    /* Vulnerability (New): the P0–P4 priority, a dot in the tier's colour, and the two counts
+       that should stop a reader — urgent and exploited — in red once they are above zero. */
+    if (key === 'x_prio') {
+      const v = String((ticket as any).x_prio ?? '');
+      return (
+        <td className="overflow-hidden px-4 py-3 whitespace-nowrap">
+          <span className="flex min-w-0 items-center gap-2" title={VM_PRIO_OPTIONS.find((o) => o.label === v)?.hint}>
+            <span className="size-2 flex-shrink-0 rounded-full" style={{ backgroundColor: VM_PRIO_OPTIONS.find((o) => o.label === v)?.color ?? '#94A3B8' }} />
+            <span className="truncate text-[12px] text-[#4A5568]">{v || '—'}</span>
+          </span>
+        </td>
+      );
+    }
+    /* Vulnerability (New) › Endpoints: the total is tinted by how heavy the endpoint is
+       (5,000+ red, 2,000+ amber); fixes available is green, because it is work that can start. */
+    if (moduleCols === 'vm-endpoint' && (key === 'x_total' || key === 'x_fixes')) {
+      const n = Number((ticket as any)[key] ?? 0);
+      const tone = key === 'x_fixes'
+        ? (n > 0 ? { bg: '#ECFDF3', fg: '#067647', tip: 'Fix actions ready for this endpoint' } : null)
+        : n >= 5000 ? { bg: '#FEF3F2', fg: '#B42318', tip: 'Very high: 5,000 or more' } : n >= 2000 ? { bg: '#FFFAEB', fg: '#B54708', tip: 'High: 2,000 to 4,999' } : { bg: '#F1F5F9', fg: '#364658', tip: 'Under 2,000' };
+      return (
+        <td className="overflow-hidden px-4 py-3 whitespace-nowrap">
+          {tone
+            ? <span title={tone.tip} className="inline-flex min-w-[32px] items-center justify-center rounded-sm px-1.5 py-0.5 text-[12px] font-medium tabular-nums" style={{ backgroundColor: tone.bg, color: tone.fg }}>{n.toLocaleString()}</span>
+            : <span className="text-[12px] tabular-nums text-[#94A3B8]">0</span>}
+        </td>
+      );
+    }
+    if ((key === 'x_urgent' || key === 'x_kevCount') && (moduleCols === 'vm-endpoint' || moduleCols === 'vm-fix')) {
+      const n = Number((ticket as any)[key] ?? 0);
+      return (
+        <td className="overflow-hidden px-4 py-3 whitespace-nowrap">
+          {n > 0
+            ? <span className="inline-flex min-w-[32px] items-center justify-center rounded-sm bg-[#FEF3F2] px-1.5 py-0.5 text-[12px] font-medium tabular-nums text-[#B42318]">{n}</span>
+            : <span className="text-[12px] tabular-nums text-[#94A3B8]">0</span>}
+        </td>
+      );
+    }
     if (key === 'x_severity') {
       const v = String((ticket as any).x_severity ?? '');
       return (
@@ -3641,6 +3740,10 @@ export function TicketTable({
                       </TooltipTrigger>
                       <TooltipContent>{(ticket as any).x_agentHealth ?? 'Agent health'}</TooltipContent>
                     </Tooltip>
+                  )}
+                  {/* An opt-in tag before the name — Detected CVEs marks a zero-day here. */}
+                  {(ticket as any).x_nameTag && (
+                    <span title={(ticket as any).x_nameTagTip} className="flex-shrink-0 rounded-sm bg-[#FEE4E2] px-1.5 py-px text-[10px] font-semibold text-[#912018]">{(ticket as any).x_nameTag}</span>
                   )}
                   {/* Unread rows read bold, Gmail-style. */}
                   <span className={`min-w-0 flex-1 truncate decoration-[#94A3B8] decoration-dotted underline-offset-[3px] group-hover:underline ${ticket.unread ? 'font-semibold text-[#1E293B]' : 'font-medium'}`}>{ticket.subject}</span>

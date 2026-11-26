@@ -46,6 +46,8 @@ export const DetectedCveDrawer = lazyNamed<any>(() => import('./DetectedCveDrawe
 export const ApprovalDrawer = lazyNamed<any>(() => import('./ApprovalDrawer'), 'ApprovalDrawer');
 export const TaskDrawer = lazyNamed<any>(() => import('./TaskDrawer'), 'TaskDrawer');
 export const CompliancePolicyDrawer = lazyNamed<any>(() => import('./CompliancePolicyDrawer'), 'CompliancePolicyDrawer');
+export const VmEndpointDrawer = lazyNamed<any>(() => import('./vm/VmEndpointDrawer'), 'VmEndpointDrawer');
+export const VmCveDrawer = lazyNamed<any>(() => import('./vm/VmCveDrawer'), 'VmCveDrawer');
 export const ComplianceEndpointDrawer = lazyNamed<any>(() => import('./ComplianceEndpointDrawer'), 'ComplianceEndpointDrawer');
 export const ComplianceBenchmarkDrawer = lazyNamed<any>(() => import('./ComplianceBenchmarkDrawer'), 'ComplianceBenchmarkDrawer');
 

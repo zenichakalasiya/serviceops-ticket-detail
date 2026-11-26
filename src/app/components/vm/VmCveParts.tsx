@@ -1,0 +1,373 @@
+/* Vulnerability (New) — what a CVE is made of, drawn once: risk indicators, the dated timeline,
+ * the EPSS card with its 30-day trend, the CVSS 3.1 breakdown, weaknesses (CWE), advisories and
+ * known exploits. The CVE detail page and the endpoint's "View details" side panel both read
+ * these, so a CVE says the same thing wherever it is opened. */
+import { useState } from 'react';
+import { AlertTriangle, Bug, ChevronDown, ExternalLink, Info, Skull } from 'lucide-react';
+import { Tooltip, TooltipContent, TooltipTrigger } from '../ui/tooltip';
+import { Card, Empty, extLink, PropCard } from './VmShared';
+import { fmtDay, fmtPct, sevLabel, toDate, VM_DATA_UPDATED } from './vmData';
+import type { VmCve, VmExploit } from './vmData';
+import { useDrawerStack } from '../DrawerStack';
+import { vmCve, vmEndpoint, vmFix, cveTitle, fixToPatchShape } from './vmData';
+
+/** One way to open any record of the module — as a tab in the shared drawer. */
+export function useVmOpen() {
+  const { open } = useDrawerStack();
+  return {
+    endpoint: (id: string) => { const e = vmEndpoint(id); if (e) open('vm-endpoints', e.id, e.name, undefined); },
+    cve: (id: string) => { const c = vmCve(id); if (c) open('vm-cves', c.id, cveTitle(c), undefined); },
+    fix: (id: string) => { const f = vmFix(id); if (f) open('vm-vulnerabilities', f.id, f.title, fixToPatchShape(f)); },
+  };
+}
+
+const srcName = (x: VmExploit) => (x.source === 'metasploit' ? 'Metasploit' : 'Exploit-DB');
+const exploitUrl = (x: VmExploit) => (x.source === 'metasploit'
+  ? `https://www.rapid7.com/db/modules/${x.id.split('/').map(encodeURIComponent).join('/')}/`
+  : `https://www.exploit-db.com/exploits/${encodeURIComponent(x.id)}`);
+
+/* ── Risk indicators ─────────────────────────────────────────────────────────
+   Up to three facts — actively exploited, used in ransomware, known exploits — and a CVE can carry
+   one, two or all of them. Three layouts to compare (Zeni, 25 Nov 2026), picked from the small
+   R1 | R2 | R3 pill on the section's own heading (the detail page covers the product header):
+     R1 = Cards    small cards in one row; a missing indicator simply leaves its slot empty.
+     R2 = Chips    one slim line of chips.
+     R3 = Stacked  one full-width row each (the first version). */
+type RiskUi = 'r1' | 'r2' | 'r3';
+/* R2 (chips) was REJECTED (Zeni, 25 Nov 2026): it stays built but is not offered. */
+const RISK_UIS: { id: RiskUi; name: string }[] = [{ id: 'r1', name: 'Cards in one row' }, { id: 'r3', name: 'Stacked rows' }];
+/* ⚠️ R1 (cards in one row) is FINAL (Zeni, 26 Nov 2026): the R1 | R3 switch is off and a stored
+   'r3' is ignored. R2 and R3 stay built. */
+const readRiskUi = (): RiskUi => 'r1';
+export function RiskIndicators({ c, panel }: { c: VmCve; /** the right panel's shape: one outlined card, one indicator per row (Zeni, 26 Nov 2026) */ panel?: boolean }) {
+  const [open, setOpen] = useState(false);
+  const [ui, setUi] = useState<RiskUi>(readRiskUi);
+  const pick = (v: RiskUi) => { setUi(v); try { localStorage.setItem('vmRiskUi', v); } catch { /* private mode */ } };
+  const exploited = c.kev || c.vendorExploited || c.zeroDay === 'exploited_before_patch' || c.zeroDay === 'active_no_fix';
+  const xs = c.exploits ?? [];
+  const xpN = Math.max(xs.length, c.exploitCount ?? 0);
+  if (!exploited && !c.ransom && !xpN) return null;
+  type Item = { key: string; icon: React.ReactNode; title: string; sub: string; n?: number; bd: string; bg: string; chip: string; fg: string; expand?: boolean };
+  const items: Item[] = [
+    ...(exploited ? [{ key: 'ex', icon: <AlertTriangle size={15} />, title: 'Actively exploited', sub: c.kev ? `CISA KEV${c.kevAdded ? ` · listed ${fmtDay(c.kevAdded)}` : ''}` : 'Reported by Microsoft', bd: '#FECDCA', bg: '#FEF3F2', chip: '#FEE4E2', fg: '#D92D20' }] : []),
+    ...(c.ransom ? [{ key: 'rw', icon: <Skull size={15} />, title: 'Used in ransomware campaigns', sub: 'CISA KEV', bd: '#FEDF89', bg: '#FFFAEB', chip: '#FEF0C7', fg: '#DC6803' }] : []),
+    ...(xpN ? [{ key: 'xp', icon: <Bug size={15} />, title: 'Known exploits', n: xpN, sub: 'Metasploit, Exploit-DB', bd: '#D9D6FE', bg: '#F4F3FF', chip: '#EBE9FE', fg: '#6938EF', expand: xs.length > 0 }] : []),
+  ];
+  const list = open && xs.length > 0 && <div className="mt-2 rounded-lg border border-[#D9D6FE] bg-[#F4F3FF] px-4 py-3"><ExploitList xs={xs} /></div>;
+  const chev = <ChevronDown size={15} className={`flex-shrink-0 text-[#7B8FA5] transition-transform ${open ? 'rotate-180' : ''}`} />;
+  const ic = 'flex size-7 flex-shrink-0 items-center justify-center rounded';
+  if (panel) return (
+    <PropCard title="Risk indicators">
+      <div className="space-y-2">
+        {items.map((it) => {
+          const body = (
+            <>
+              <span className={ic} style={{ backgroundColor: it.chip, color: it.fg }}>{it.icon}</span>
+              <span className="min-w-0 flex-1">
+                <span className="flex items-center gap-1.5 text-[13px] font-medium text-[#364658]">{it.title}{it.n !== undefined && <span className="rounded-full px-1.5 text-[11px] font-semibold" style={{ backgroundColor: it.chip, color: it.fg }}>{it.n}</span>}</span>
+                <span className="block text-[12px] text-[#64748B]">{it.sub}</span>
+              </span>
+              {it.expand && chev}
+            </>
+          );
+          const cls = 'flex w-full items-center gap-3 rounded-lg border px-3 py-2.5 text-left';
+          return it.expand
+            ? <button key={it.key} type="button" aria-expanded={open} onClick={() => setOpen((o) => !o)} className={cls} style={{ borderColor: it.bd, backgroundColor: it.bg }}>{body}</button>
+            : <div key={it.key} className={cls} style={{ borderColor: it.bd, backgroundColor: it.bg }}>{body}</div>;
+        })}
+        {open && xs.length > 0 && <div className="rounded-lg border border-[#D9D6FE] bg-[#F4F3FF] px-3 py-3"><ExploitList xs={xs} /></div>}
+      </div>
+    </PropCard>
+  );
+  return (
+    <div>
+      <div className="mb-3 flex items-center justify-between gap-3">
+        <h3 className="text-[14px] font-semibold text-[#364658]">Risk indicators</h3>
+        {false && (
+          <div className="pill-track w-fit" title="Layout options for this section">
+            {RISK_UIS.map((u) => <button key={u.id} type="button" title={u.name} aria-pressed={ui === u.id} onClick={() => pick(u.id)}>{u.id.toUpperCase()}</button>)}
+          </div>
+        )}
+      </div>
+
+      {ui === 'r1' && (
+        <>
+          <div className="grid grid-cols-1 gap-3 @3xl:grid-cols-3">
+            {items.map((it) => {
+              const body = (
+                <>
+                  <span className={ic} style={{ backgroundColor: it.chip, color: it.fg }}>{it.icon}</span>
+                  <span className="min-w-0 flex-1">
+                    <span className="flex items-center gap-1.5 text-[13px] font-medium text-[#364658]"><span className="truncate">{it.title}</span>{it.n !== undefined && <span className="rounded-full px-1.5 text-[11px] font-semibold" style={{ backgroundColor: it.chip, color: it.fg }}>{it.n}</span>}</span>
+                    <span className="block truncate text-[12px] text-[#64748B]">{it.sub}</span>
+                  </span>
+                  {it.expand && chev}
+                </>
+              );
+              const cls = 'flex items-center gap-3 rounded-lg border px-3 py-2.5 text-left';
+              return it.expand
+                ? <button key={it.key} type="button" onClick={() => setOpen((o) => !o)} className={cls} style={{ borderColor: it.bd, backgroundColor: it.bg }}>{body}</button>
+                : <div key={it.key} className={cls} style={{ borderColor: it.bd, backgroundColor: it.bg }}>{body}</div>;
+            })}
+          </div>
+          {list}
+        </>
+      )}
+
+      {ui === 'r2' && (
+        <>
+          <div className="flex flex-wrap items-center gap-2 rounded-lg border border-[#e5e7eb] bg-white px-3 py-2.5">
+            {items.map((it) => {
+              const body = <><span style={{ color: it.fg }}>{it.icon}</span>{it.title}{it.n !== undefined && <b className="font-semibold">{it.n}</b>}<span className="font-normal text-[#64748B]">· {it.sub}</span>{it.expand && chev}</>;
+              const cls = 'inline-flex h-8 items-center gap-1.5 whitespace-nowrap rounded-full border px-3 text-[12.5px] font-medium text-[#364658]';
+              return it.expand
+                ? <button key={it.key} type="button" onClick={() => setOpen((o) => !o)} className={cls} style={{ borderColor: it.bd, backgroundColor: it.bg }}>{body}</button>
+                : <span key={it.key} className={cls} style={{ borderColor: it.bd, backgroundColor: it.bg }}>{body}</span>;
+            })}
+          </div>
+          {list}
+        </>
+      )}
+
+      {ui === 'r3' && (
+        <div className="space-y-2">
+          {items.map((it) => (
+            <div key={it.key} className="rounded-lg border" style={{ borderColor: it.bd, backgroundColor: it.bg }}>
+              <button type="button" disabled={!it.expand} onClick={() => setOpen((o) => !o)} className="flex w-full items-center gap-3 px-4 py-3 text-left text-[13px] font-medium text-[#364658] disabled:cursor-default">
+                <span className={ic} style={{ backgroundColor: it.chip, color: it.fg }}>{it.icon}</span>
+                {it.title}
+                {it.n !== undefined && <span className="rounded-full px-1.5 text-[11px] font-semibold" style={{ backgroundColor: it.chip, color: it.fg }}>{it.n}</span>}
+                <span className="text-[12px] font-normal text-[#64748B]">{it.sub}</span>
+                {it.expand && <span className="ml-auto">{chev}</span>}
+              </button>
+              {it.expand && open && <div className="border-t px-4 py-3" style={{ borderColor: it.bd }}><ExploitList xs={xs} /></div>}
+            </div>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+export function ExploitList({ xs }: { xs: VmExploit[] }) {
+  return (
+    <ul className="space-y-2">
+      {xs.map((x) => (
+        <li key={x.source + x.id} className="text-[13px]">
+          <a href={exploitUrl(x)} target="_blank" rel="noopener noreferrer" className={`${extLink} inline-flex items-center gap-1`}>{x.title}<ExternalLink size={12} /></a>
+          <div className="text-[12px] text-[#7B8FA5]">{[srcName(x) + (x.source === 'exploit-db' ? ` ${x.id}` : ''), x.kind, x.date ? fmtDay(x.date) : '', x.verified ? 'verified' : ''].filter(Boolean).join(' · ')}</div>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/* ── Timeline: the CVE's dated events, oldest first ────────────────────────── */
+export function CveTimeline({ c, seen }: { c: VmCve; seen?: { at?: string; title: string } }) {
+  const ev: { t: Date; o: number; tone: 'bad' | 'base' | 'here'; title: string; text: string }[] = [];
+  const x0 = (c.exploits ?? []).filter((x) => x.date).sort((a, b) => a.date.localeCompare(b.date))[0];
+  const d = (s?: string) => toDate(s);
+  if (x0 && d(x0.date)) ev.push({ t: d(x0.date)!, o: 0, tone: 'bad', title: 'Exploit published', text: `Earliest known exploit: ${x0.title} (${srcName(x0)}).` });
+  if (d(c.published)) ev.push({ t: d(c.published)!, o: 1, tone: 'base', title: 'Vulnerability published', text: 'The CVE was published (NVD).' });
+  if (d(c.kevAdded)) ev.push({ t: d(c.kevAdded)!, o: 2, tone: 'bad', title: 'Listed as exploited in the wild', text: "Added to CISA's Known Exploited Vulnerabilities catalog." });
+  if (d(c.kevDue)) ev.push({ t: d(c.kevDue)!, o: 2, tone: 'bad', title: 'CISA KEV due date', text: "CISA's remediation deadline for US federal agencies." });
+  if (seen && d(seen.at)) {
+    const days = d(c.published) ? Math.round((d(seen.at)!.getTime() - d(c.published)!.getTime()) / 864e5) : 0;
+    ev.push({ t: d(seen.at)!, o: 3, tone: 'here', title: seen.title, text: days > 0 ? `${days.toLocaleString()} day${days === 1 ? '' : 's'} after it was published.` : 'Its earliest scan on record.' });
+  }
+  ev.sort((a, b) => a.t.getTime() - b.t.getTime() || a.o - b.o);
+  const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  return (
+    <Card title="Timeline">
+      {!ev.length ? <Empty>No dated events.</Empty> : (
+        <div>
+          {ev.map((e, i) => (
+            <div key={i} className="flex gap-3">
+              <div className="w-[52px] flex-shrink-0 pt-0.5 text-left">
+                <div className="text-[13px] font-semibold text-[#364658]">{MON[e.t.getMonth()]} {String(e.t.getDate()).padStart(2, '0')}</div>
+                <div className="text-[11px] text-[#7B8FA5]">{e.t.getFullYear()}</div>
+              </div>
+              <div className="flex w-3 flex-shrink-0 flex-col items-center">
+                <span className={`mt-1.5 size-2.5 flex-shrink-0 rounded-full ${e.tone === 'bad' ? 'bg-[#EF4444]' : e.tone === 'here' ? 'bg-[#3D8BD0]' : 'border-2 border-[#64748B] bg-white'}`} />
+                {i < ev.length - 1 && <span className="w-px flex-1 bg-[#E5E7EB]" />}
+              </div>
+              <div className={`min-w-0 flex-1 ${i < ev.length - 1 ? 'pb-5' : ''}`}>
+                <div className="text-[13px] font-semibold text-[#364658]">{e.title}</div>
+                <div className="mt-0.5 text-[12px] text-[#64748B]">{e.text}</div>
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
+    </Card>
+  );
+}
+
+/* ── EPSS: today's probability, the 30-day high and the trend ──────────────── */
+const pc = (x: number) => `${(x * 100).toFixed(x < 0.0001 ? 3 : x < 0.1 ? 2 : 1).replace(/\.?0+$/, '')}%`;
+const shortDay = (s: string) => { const d = toDate(s); return d ? `${['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][d.getMonth()]} ${d.getDate()}` : s; };
+const EPSS_INFO = 'EPSS estimates the chance of exploitation attempts being observed in the next 30 days. It is published daily by FIRST.';
+/* The score's colour (Zeni, 26 Nov 2026): above 90% red, above 50% orange, above 10% yellow, else green. */
+const epssTone = (x: number) => (x > 0.9 ? { bg: '#FEF3F2', fg: '#B42318' } : x > 0.5 ? { bg: '#FFF4ED', fg: '#C4320A' } : x > 0.1 ? { bg: '#FEFBE8', fg: '#A15C07' } : { bg: '#ECFDF3', fg: '#15803D' });
+const SCORE_TILE = 'flex min-h-[88px] flex-col justify-center rounded-lg px-4 py-3';
+export function EpssCard({ c }: { c: VmCve }) {
+  const series = c.epssSeries ?? [];
+  const last = series[series.length - 1];
+  const score = last ? last[1] : c.epss;
+  const [hover, setHover] = useState<number | null>(null);
+  if (!score && !series.length) return <Card fill title="EPSS Score"><Empty>FIRST has not scored this CVE yet.</Empty></Card>;
+  const peak = series.length ? series.reduce((a, p) => (p[1] > a[1] ? p : a)) : null;
+  const W = 600, H = 140;
+  let chart: React.ReactNode = null;
+  if (series.length >= 2) {
+    const vals = series.map((p) => p[1]);
+    const max = Math.max(...vals), min = Math.min(...vals);
+    const top = Math.min(1, max === min ? max * 1.5 || 0.01 : max + (max - min) * 0.25), bot = max === min ? 0 : Math.max(0, min - (max - min) * 0.25);
+    const x = (i: number) => (i / (series.length - 1)) * W, y = (v: number) => H - ((v - bot) / (top - bot)) * H;
+    const line = series.map((p, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)},${y(p[1]).toFixed(1)}`).join('');
+    const diff = last[1] - series[0][1];
+    const at = hover ?? series.length - 1;
+    chart = (
+      <div className="mt-8">
+        <div className="mb-4 flex items-baseline justify-between text-[12px]">
+          <span className="font-semibold text-[#364658]">30-day trend</span>
+          <span className={Math.abs(diff) < 0.00005 ? 'text-[#7B8FA5]' : diff > 0 ? 'text-[#B42318]' : 'text-[#15803D]'}>
+            {Math.abs(diff) < 0.00005 ? 'unchanged' : `${diff > 0 ? '▲ up' : '▼ down'} ${(Math.abs(diff) * 100).toFixed(2)} points`} since {shortDay(series[0][0])}
+          </span>
+        </div>
+        <div className="relative ml-11 h-[156px] border-b border-[#E5E7EB]"
+          onMouseMove={(e) => { const r = e.currentTarget.getBoundingClientRect(); setHover(Math.max(0, Math.min(series.length - 1, Math.round(((e.clientX - r.left) / r.width) * (series.length - 1))))); }}
+          onMouseLeave={() => setHover(null)}>
+          <span className="absolute -left-11 top-0 w-9 -translate-y-1/2 text-left text-[10px] text-[#94A3B8]">{pc(top)}</span>
+          <span className="absolute -left-11 top-full w-9 -translate-y-1/2 text-left text-[10px] text-[#94A3B8]">{pc(bot)}</span>
+          <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" className="absolute inset-0 size-full overflow-visible" aria-hidden="true">
+            <line x1="0" x2={W} y1={H / 2} y2={H / 2} stroke="#E5E7EB" strokeDasharray="3 3" vectorEffect="non-scaling-stroke" />
+            <path d={`${line}L${W},${H}L0,${H}Z`} fill="#3D8BD0" opacity="0.1" />
+            <path d={line} fill="none" stroke="#3D8BD0" strokeWidth="2" vectorEffect="non-scaling-stroke" strokeLinejoin="round" />
+          </svg>
+          {hover !== null && <span className="pointer-events-none absolute inset-y-0 w-px bg-[#CBD5E1]" style={{ left: `${(at / (series.length - 1)) * 100}%` }} />}
+          <span className="pointer-events-none absolute size-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#3D8BD0] ring-2 ring-white" style={{ left: `${(at / (series.length - 1)) * 100}%`, top: `${(y(series[at][1]) / H) * 100}%` }} />
+          {hover !== null && (
+            <span className="pointer-events-none absolute bottom-full z-10 mb-1.5 -translate-x-1/2 whitespace-nowrap rounded bg-[#111827] px-2 py-1 text-[11px] text-white" style={{ left: `${(at / (series.length - 1)) * 100}%` }}>
+              <b>{pc(series[at][1])}</b> · {shortDay(series[at][0])}
+            </span>
+          )}
+        </div>
+        <div className="ml-11 mt-1 flex justify-between text-[10px] text-[#94A3B8]"><span>{shortDay(series[0][0])}</span><span>{shortDay(last[0])}</span></div>
+      </div>
+    );
+  }
+  return (
+    <Card fill title="EPSS Score" right={`FIRST · ${fmtDay(last ? last[0] : VM_DATA_UPDATED)}`}
+      /* The likelihood tag is gone and the footnote moved into this info icon (Zeni, 26 Nov 2026). */
+      titleExtra={<Tooltip delayDuration={0}><TooltipTrigger asChild><button type="button" aria-label="What EPSS is" className="inline-flex text-[#94A3B8] hover:text-[#3D8BD0]"><Info size={14} /></button></TooltipTrigger><TooltipContent side="top" className="max-w-[300px] text-wrap">{EPSS_INFO}</TooltipContent></Tooltip>}>
+      <div className="flex items-stretch gap-3">
+        <div className={`${SCORE_TILE} min-w-0 flex-1`} style={{ backgroundColor: epssTone(score).bg }}>
+          <div className="text-[34px] font-semibold leading-10 tabular-nums" style={{ color: epssTone(score).fg }}>{pc(score)}</div>
+          <div className="mt-0.5 text-[12px] text-[#64748B]">chance of exploitation in the next 30 days</div>
+        </div>
+        {peak && (
+          <div className={`${SCORE_TILE} flex-shrink-0 text-right`} style={{ backgroundColor: epssTone(peak[1]).bg }}>
+            <div className="text-[12px] text-[#64748B]">Highest in 30 days</div>
+            <div className="text-[18px] font-semibold leading-6 tabular-nums" style={{ color: epssTone(peak[1]).fg }}>{pc(peak[1])}</div>
+            <div className="text-[12px] text-[#64748B]">{shortDay(peak[0])}</div>
+          </div>
+        )}
+      </div>
+      {chart}
+    </Card>
+  );
+}
+
+/* ── CVSS 3.1: the base score and its vector, metric by metric ─────────────── */
+const CVSS_M: [string, string, Record<string, string>][] = [
+  ['AV', 'Attack Vector', { N: 'Network', A: 'Adjacent', L: 'Local', P: 'Physical' }], ['AC', 'Attack Complexity', { L: 'Low', H: 'High' }],
+  ['PR', 'Privileges Required', { N: 'None', L: 'Low', H: 'High' }], ['UI', 'User Interaction', { N: 'None', R: 'Required' }],
+  ['S', 'Scope', { U: 'Unchanged', C: 'Changed' }], ['C', 'Confidentiality', { N: 'None', L: 'Low', H: 'High' }],
+  ['I', 'Integrity', { N: 'None', L: 'Low', H: 'High' }], ['A', 'Availability', { N: 'None', L: 'Low', H: 'High' }],
+];
+export function CvssCard({ c }: { c: VmCve }) {
+  const v: Record<string, string> = {};
+  for (const p of c.vector.split('/')) { const [k, x] = p.split(':'); if (x) v[k] = x; }
+  const worst = (k: string, x: string) => (['C', 'I', 'A'].includes(k) ? x === 'H' : k === 'S' ? x === 'C' : k === 'AC' ? x === 'L' : x === 'N');
+  const sev = sevLabel(c.severity);
+  /* Critical red · High orange · Medium yellow · Low green (Zeni, 26 Nov 2026) — the EPSS tiles' four tones. */
+  const tone = sev === 'Critical' ? { bg: '#FEF3F2', fg: '#B42318' } : sev === 'High' ? { bg: '#FFF4ED', fg: '#C4320A' } : sev === 'Medium' ? { bg: '#FEFBE8', fg: '#A15C07' } : { bg: '#ECFDF3', fg: '#15803D' };
+  /* The vector in one sentence, for a reader who does not decode AV:N/AC:L. */
+  const say = v.AV ? [
+    ({ N: 'Reachable over the network', A: 'Reachable from the adjacent network', L: 'Needs local access', P: 'Needs physical access' } as Record<string, string>)[v.AV],
+    v.AC === 'L' ? 'easy to exploit' : 'hard to exploit',
+    v.PR === 'N' ? 'no login needed' : v.PR === 'L' ? 'needs a low-privilege login' : 'needs an admin login',
+    v.UI === 'N' ? 'no user action needed' : 'a user must take an action',
+  ].filter(Boolean).join(', ') + '.' : '';
+  return (
+    <Card fill title="CVSS 3.1">
+      <div className="flex h-full flex-col">
+      <div className={`${SCORE_TILE} !flex-row !justify-start items-center gap-4`} style={{ backgroundColor: c.cvss ? tone.bg : '#F9FAFB' }}>
+        <div className="text-[34px] font-semibold leading-10 tabular-nums" style={{ color: c.cvss ? tone.fg : '#7B8FA5' }}>{c.cvss ? c.cvss.toFixed(1) : '—'}</div>
+        <div className="min-w-0">
+          {c.cvss ? <span className="inline-flex rounded-sm bg-white px-2 py-0.5 text-[12px] font-semibold" style={{ color: tone.fg }}>{sev}</span> : <span className="text-[13px] text-[#7B8FA5]">Not scored</span>}
+          {c.vector && <div className="mt-1 break-all text-[11px] text-[#64748B]">{c.vector}</div>}
+        </div>
+      </div>
+      {Object.keys(v).length > 1 && (
+        <div className="mt-8 grid flex-1 auto-rows-fr grid-cols-3 gap-3">
+          {CVSS_M.filter(([k]) => v[k]).map(([k, name, vals]) => (
+            <div key={k} className="flex flex-col justify-center rounded bg-[#F9FAFB] px-3 py-2">
+              <div className="text-[11px] text-[#64748B]">{name}</div>
+              <div className={`text-[13px] font-medium ${worst(k, v[k]) ? 'text-[#B42318]' : 'text-[#364658]'}`}>{vals[v[k]] ?? v[k]}</div>
+            </div>
+          ))}
+        </div>
+      )}
+      </div>
+    </Card>
+  );
+}
+
+export function CweCard({ c }: { c: VmCve }) {
+  return (
+    <Card fill title="CWE information" count={c.cwes?.length || undefined}>
+      {!c.cwes?.length ? <span className="text-[13px] text-[#7B8FA5]">No weakness (CWE) is assigned to this CVE.</span> : (
+        <div className="grid grid-cols-1 gap-3">
+          {c.cwes.map((w) => (
+            <div key={w.id} className="rounded bg-[#F9FAFB] px-3 py-2.5">
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-[13px] font-semibold text-[#364658]">{w.id}</span>
+                <a className={`flex flex-shrink-0 items-center gap-1 text-[12px] ${extLink}`} href={`https://cwe.mitre.org/data/definitions/${w.id.replace('CWE-', '')}.html`} target="_blank" rel="noopener noreferrer">Reference<ExternalLink size={11} /></a>
+              </div>
+              <div className="mt-1.5 flex items-baseline justify-between gap-3">
+                <span className="min-w-0 truncate text-[13px] text-[#364658]" title={w.name}>{w.name || w.id}</span>
+                <span className="flex-shrink-0 text-[11px] text-[#7B8FA5]">{w.source}</span>
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
+    </Card>
+  );
+}
+
+export function AdvisoryCards({ c }: { c: VmCve }) {
+  const cards: { name: string; url: string; kv: [string, string, boolean?][] }[] = [];
+  if (c.kev) cards.push({ name: 'CISA-US', url: `https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=${c.id}`, kv: [['Added Date', fmtDay(c.kevAdded)], ['Due Date', fmtDay(c.kevDue), true]] });
+  if (c.sources.includes('Microsoft')) cards.push({ name: 'Microsoft (MSRC)', url: `https://msrc.microsoft.com/update-guide/vulnerability/${c.id}`, kv: [['Published', fmtDay(c.published)]] });
+  cards.push({ name: 'NVD', url: `https://nvd.nist.gov/vuln/detail/${c.id}`, kv: [['Published', fmtDay(c.published)], ['CVSS', c.cvss ? c.cvss.toFixed(1) : '']] });
+  cards.push({ name: 'CVE.org', url: `https://www.cve.org/CVERecord?id=${c.id}`, kv: [['Published', fmtDay(c.published)]] });
+  return (
+    <Card fill title="Advisory details" count={cards.length}>
+      <div className="grid grid-cols-2 gap-3">
+        {cards.map((a) => (
+          <div key={a.name} className="rounded bg-[#F9FAFB] px-3 py-2.5">
+            <div className="flex items-center justify-between gap-2 text-[13px] font-semibold text-[#364658]">{a.name}<a href={a.url} target="_blank" rel="noopener noreferrer" className={`${extLink} inline-flex items-center gap-1 text-[12px] font-normal`}>Reference<ExternalLink size={11} /></a></div>
+            <div className="mt-2 flex flex-wrap gap-x-5 gap-y-1">
+              {a.kv.filter((k) => k[1] && k[1] !== '—').map(([k, val, due]) => (
+                <span key={k} className="text-[11px] text-[#64748B]">{k}<b className={`mt-0.5 block text-[12px] font-medium ${due ? 'text-[#B42318]' : 'text-[#364658]'}`}>{val}</b></span>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+    </Card>
+  );
+}
+export const epssText = (c: VmCve) => (c.epss ? `${fmtPct(c.epss)} chance of exploitation in 30 days` : '');

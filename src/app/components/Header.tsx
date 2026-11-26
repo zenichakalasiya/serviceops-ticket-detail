@@ -14,6 +14,7 @@ import { setRelease, useFormRuleRelease } from './formRuleRelease';
 import { setComplianceRuleUi, useComplianceRuleUi } from './complianceRuleUi';
 import { setLifecycleSyncUi, useLifecycleSyncUi } from './lifecycleSyncUi';
 import { setUncheckedRuleUi, useUncheckedRuleUi } from './complianceUncheckedRuleUi';
+import { setVmCveUi, setVmEpUi, setVmFunnelUi, setVmKpiUi, useVmCveUi, useVmEpUi, useVmFunnelUi, useVmKpiUi, VM_CVE_UIS, VM_EP_UIS, VM_FUNNEL_UIS, VM_KPI_UIS } from './vm/vmCveUi';
 import { BUILDERS, setFormStudioUi, useFormStudioUi } from './formStudioUi';
 import { formModuleBySlug } from './formStudioData';
 import { DEPLOY_POLICY_UI_TIPS, setDeployPolicyUi, useDeployPolicyUi } from './deploymentPolicyUi';
@@ -265,6 +266,62 @@ function ComplianceUncheckedRuleSwitch() {
   );
 }
 
+/** V1 / V2 / V3 of the Endpoints dashboard (Zeni, 26 Nov 2026) — see vm/vmCveUi.ts. */
+function VmEpUiSwitch() {
+  const [hash, setHash] = useState(() => location.hash);
+  const v = useVmEpUi();
+  useEffect(() => {
+    const on = () => setHash(location.hash);
+    window.addEventListener('hashchange', on);
+    return () => window.removeEventListener('hashchange', on);
+  }, []);
+  if (!hash.startsWith('#/vm-endpoints')) return null;
+  return (
+    <div className="flex items-center gap-2">
+      <span className="text-[11px] font-medium text-[#7B8FA5]">Dashboard</span>
+      <div className="pill-track" title="Endpoints dashboard options">
+        {VM_EP_UIS.map((u) => <button key={u.id} type="button" title={`${u.name}: ${u.tip}`} aria-pressed={v === u.id} onClick={() => setVmEpUi(u.id)}>{u.id.toUpperCase()}</button>)}
+      </div>
+    </div>
+  );
+}
+
+/** V1 / V2 / V3 of the Detected CVEs dashboard (Zeni, 25 Nov 2026) — see vm/vmCveUi.ts. */
+function VmCveUiSwitch() {
+  const [hash, setHash] = useState(() => location.hash);
+  const v = useVmCveUi();
+  useEffect(() => {
+    const on = () => setHash(location.hash);
+    window.addEventListener('hashchange', on);
+    return () => window.removeEventListener('hashchange', on);
+  }, []);
+  const k = useVmKpiUi();
+  const fn = useVmFunnelUi();
+  if (!hash.startsWith('#/vm-cves')) return null;
+  const cap = 'text-[11px] font-medium text-[#7B8FA5]';
+  return (
+    <div className="flex items-center gap-2">
+      <span className={cap}>Dashboard</span>
+      <div className="pill-track" title="Detected CVEs dashboard options">
+        {VM_CVE_UIS.map((u) => <button key={u.id} type="button" title={`${u.name}: ${u.tip}`} aria-pressed={v === u.id} onClick={() => setVmCveUi(u.id)}>{u.id.toUpperCase()}</button>)}
+      </div>
+      {v !== 'v4' && (<>{/* V4 (Final) is fixed to the B1 KPI look */}
+      <span className={`${cap} ml-1`}>KPI</span>
+      <div className="pill-track" title="KPI strip looks">
+        {VM_KPI_UIS.map((u) => <button key={u.id} type="button" title={`${u.name}: ${u.tip}`} aria-pressed={k === u.id} onClick={() => setVmKpiUi(u.id)}>{u.id.toUpperCase()}</button>)}
+      </div></>)}
+      {false && v === 'v3' && (
+        <>
+          <span className={`${cap} ml-1`}>Funnel</span>
+          <div className="pill-track" title="Funnel widget looks">
+            {VM_FUNNEL_UIS.map((u) => <button key={u.id} type="button" title={`${u.name}: ${u.tip}`} aria-pressed={fn === u.id} onClick={() => setVmFunnelUi(u.id)}>{u.id.toUpperCase()}</button>)}
+          </div>
+        </>
+      )}
+    </div>
+  );
+}
+
 /** V1 / V2 / V3 of the Create Deployment Policy page (Zeni, 18 Nov 2026) — see deploymentPolicyUi.ts. */
 function DeployPolicyUiSwitch() {
   const [hash, setHash] = useState(() => location.hash);
@@ -321,6 +378,8 @@ export function Header({ selectedCount, onOpenAdmin }: HeaderProps) {
         {/* Hidden: V2 is the only rule-group builder (29 Oct 2026). */}
         {false && <ComplianceRuleUiSwitch />}
         <ComplianceUncheckedRuleSwitch />
+        <VmCveUiSwitch />
+        <VmEpUiSwitch />
         <DeployPolicyUiSwitch />
         <LifecycleSyncUiSwitch />
       </div>

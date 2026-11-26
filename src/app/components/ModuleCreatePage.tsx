@@ -283,6 +283,9 @@ export function ModuleCreatePage({ spec, target, onClose, embedded }: { spec: Mo
   const [v, setV] = useState<Values>(() => initialValues(spec, target.preset));
   const [tried, setTried] = useState<null | 'primary' | 'secondary'>(null);
   const [picker, setPicker] = useState<null | string>(null);
+  /* The form's own pools, led by any records the caller brought (createFormStore `extra`). */
+  const patchPool = useMemo(() => { const x = (target.extra?.patches ?? []) as PatchRow[]; const ids = new Set(x.map((r) => r.id)); return [...x, ...PATCHES_185.filter((r) => !ids.has(r.id))]; }, [target.extra]);
+  const endpointPool = useMemo(() => { const x = (target.extra?.endpoints ?? []) as EndpointRow[]; const ids = new Set(x.map((r) => r.id)); return [...x, ...ENDPOINTS_185.filter((r) => !ids.has(r.id))]; }, [target.extra]);
   /* Link Assets shows one asset kind at a time, like the product's Asset Type choice. */
   const [linkKind, setLinkKind] = useState<AssetKind>('Hardware');
   /* V2 / V3 show the form one STEP at a time (createFormUi.ts); V1 and the comparison page do not. */
@@ -398,6 +401,7 @@ export function ModuleCreatePage({ spec, target, onClose, embedded }: { spec: Mo
     const name = String(v[spec.nameKey] ?? '').trim();
     const verb = via === 'secondary' ? 'saved as draft' : spec.cta === 'Publish' ? 'published' : 'created';
     toast.success(`${rec.id} ${verb} — “${name}”`);
+    target.onSaved?.(rec);
     onClose();
   };
 
@@ -554,8 +558,8 @@ export function ModuleCreatePage({ spec, target, onClose, embedded }: { spec: Mo
       }
       case 'targets': {
         const offices = arr('offices');
-        const eps = ENDPOINTS_185.filter((c) => arr('endpoints').includes(c.id));
-        const resolved = new Set([...ENDPOINTS_185.filter((c) => offices.includes(c.office)).map((c) => c.id), ...eps.map((c) => c.id)]);
+        const eps = endpointPool.filter((c) => arr('endpoints').includes(c.id));
+        const resolved = new Set([...endpointPool.filter((c) => offices.includes(c.office)).map((c) => c.id), ...eps.map((c) => c.id)]);
         return (
           <div className="space-y-4">
             <TargetBox title="Remote Offices" required={req} count={offices.length} addLabel="Add Remote Office" onAdd={() => setPicker('offices')} invalid={invalid} emptyArt={<EmptyOfficesArt />} emptyText="No remote offices yet — every endpoint in an office you add is targeted, including machines that join it later.">
@@ -589,7 +593,7 @@ export function ModuleCreatePage({ spec, target, onClose, embedded }: { spec: Mo
             </TargetBox>
           );
         }
-        const ps = PATCHES_185.filter((p) => arr('patches').includes(p.id));
+        const ps = patchPool.filter((p) => arr('patches').includes(p.id));
         return (
           <TargetBox title="Patches" required count={ps.length} addLabel="Add Patches" onAdd={() => setPicker('patches')} invalid={invalid} emptyArt={<EmptyPatchesArt />} emptyText="No patches yet — add the approved patches this run should install.">
             <RecordTable cols={PATCH_COLS} rows={ps} onRemove={(id) => remove('patches', id)} />
@@ -720,9 +724,9 @@ export function ModuleCreatePage({ spec, target, onClose, embedded }: { spec: Mo
         columns={toPicker(CI_COLS)} onClose={close} onApply={pickTo('cis')} />
       <PickerDrawer isOpen={picker === 'offices'} title="Add Remote Office" subtitle="Every endpoint in an office is targeted, including machines that join it later." rows={OFFICES_185} selected={arr('offices')} searchOf={(o) => o.id}
         columns={toPicker(OFFICE_PICK_COLS)} onClose={close} onApply={pickTo('offices')} />
-      <PickerDrawer isOpen={picker === 'endpoints'} title="Add Endpoints" subtitle="Single machines, on top of any offices you picked." rows={ENDPOINTS_185} selected={arr('endpoints')} searchOf={(c) => `${c.id} ${c.hostName} ${c.ipAddress} ${c.osName} ${c.office}`}
+      <PickerDrawer isOpen={picker === 'endpoints'} title="Add Endpoints" subtitle="Single machines, on top of any offices you picked." rows={endpointPool} selected={arr('endpoints')} searchOf={(c) => `${c.id} ${c.hostName} ${c.ipAddress} ${c.osName} ${c.office}`}
         columns={toPicker(EP_COLS)} onClose={close} onApply={pickTo('endpoints')} />
-      <PickerDrawer isOpen={picker === 'patches'} title="Add Patches" subtitle="Only approved patches can be deployed." rows={PATCHES_185} selected={arr('patches')} searchOf={(p) => `${p.id} ${p.name} ${p.severity} ${patchKb(p)}`}
+      <PickerDrawer isOpen={picker === 'patches'} title="Add Patches" subtitle="Only approved patches can be deployed." rows={patchPool} selected={arr('patches')} searchOf={(p) => `${p.id} ${p.name} ${p.severity} ${patchKb(p)}`}
         columns={toPicker(PATCH_COLS)} onClose={close} onApply={pickTo('patches')} />
       <PickerDrawer isOpen={picker === 'osImage'} single title="Choose OS Upgrade Patch" subtitle="One image per run. Only images whose ISO has finished uploading can be deployed." rows={OS_IMAGES.filter((i) => i.status === 'Uploaded')} selected={arr('osImage')} searchOf={(i) => `${i.id} ${i.title} ${i.platform}`}
         columns={[{ header: 'OS Image', cell: (i) => <span className="flex items-center gap-2">{pill(i.id)}<span className="block max-w-[420px] truncate text-[13px] font-medium" title={i.title}>{i.title}</span></span> }, { header: 'Platform', cell: (i) => i.platform }, { header: 'Size', cell: (i) => i.size }]}
