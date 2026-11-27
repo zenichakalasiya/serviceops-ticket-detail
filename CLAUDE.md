@@ -3706,10 +3706,10 @@ at `http://10.20.40.92:8088` (key in `scripts/build-vm-data.mjs`) with OUR compo
   The separate small charts (G5 rows, G7 heatmap, G8 tiles) were REMOVED: G5 = each line on its own scale (% of its
   total) · G7 = new-per-day bars side by side · G8 = big numbers in a strip over the chart. G4 (and G8) fill each line's
   area with a top-down gradient (strongest under the line). Do not bring back one-chart-per-value layouts.
-- **CVE › EPSS card (26 Nov 2026, after the publish — LOCAL only until Zeni says push):** no "FIRST · date" on the
+- **CVE › EPSS card (26 Nov 2026):** no "FIRST · date" on the
   card's right, and NO "Highest in 30 days" tile. The highest point is a dot ON the trend line (in its EPSS band
   colour) with a small "Highest 99.9% · Nov 21" label; the label hides while hovering the chart. The score tile is full width.
-- **Vulnerability (New), 27 Nov 2026 (Zeni) — LOCAL only until she says push.**
+- **Vulnerability (New), 27 Nov 2026 (Zeni).**
   - **Priority cell:** P0 and P1 are a tinted box (like a count), P2–P4 keep the dot — `PrioDot` (VmShared) and the
     `x_prio` cell (TicketTable). Severity keeps its dots.
   - **Endpoints listing:** only Exploited CVEs and High-Risk CVEs are highlighted; Fixes / Total / OS / Software counts
@@ -3729,7 +3729,7 @@ at `http://10.20.40.92:8088` (key in `scripts/build-vm-data.mjs`) with OUR compo
   - **CVSS card steps through versions** with arrows beside the title (first = right arrow only, last = left only).
     ⚠️ SAMPLE: the scan has 3.1 only; 4.0 (CVEs from 2023) and 2.0 (before 2016) are DERIVED in `cvssVersions`.
   - Endpoint page header no longer shows "Urgent (P0–P2)".
-- **Vulnerability (New), 27 Nov 2026, later (LOCAL only):**
+- **Vulnerability (New), 27 Nov 2026, later:**
   - **How to fix it has three looks awaiting Zeni's pick** — H1 | H2 | H3 pill in the card (localStorage
     `vmHowToFixUi`): H1 = the sections (current) · H2 = one clickable card per kind (tag · count · one line) · H3 =
     count tiles (the two patch kinds side by side, workaround / no fix wide). Items come from `fixItems`; Deploy Patch /
@@ -3743,25 +3743,71 @@ at `http://10.20.40.92:8088` (key in `scripts/build-vm-data.mjs`) with OUR compo
   - **Detected CVEs listing:** Exploited (KEV) and Patch Availability are plain grey text; the CVSS score uses the
     detail page's four tones (`cvssColor`: Critical red · High orange · Medium yellow · Low green) across `vm-*` lists.
   - The zero-day banner no longer shows the CISA due date.
-- **Detected CVEs KPI looks, 27 Nov 2026 (LOCAL only) — corrects the B1 / B2 notes above:** B, B1 and B2 all draw the
+- **Detected CVEs KPI looks, 27 Nov 2026 — corrects the B1 / B2 notes above:** B, B1 and B2 all draw the
   same RAIL (one rounded bar cut into slices; B1 used to draw separate pills). The "Fixes Available" progress card is
   GONE from B2 — the fourth card is "No Fix Yet, by Priority" in every look. **B2 = the rail + ONLY the critical slices
   written under it** as words and a number, no dots (`Group.crit`): P0 · P1 | >90 days · 30–90 days | P0–P2 |
   EPSS 50%+; each is a button that filters the list.
-- **Detected CVEs KPIs, 27 Nov 2026 (latest, LOCAL only) — supersedes the bullet above on the fourth card:** the fourth
+- **Detected CVEs KPIs, 27 Nov 2026 (latest) — supersedes the bullet above on the fourth card:** the fourth
   card is **Fixes Available** in EVERY look ("14,832 of 18,732", green progress bar, "have a fix" / "3,900 with no fix",
   `Group.fix`); "No Fix Yet, by Priority" is gone. The critical numbers have three drawings awaiting Zeni's pick —
   pill A | B | B1 | B2 | B3 | B4 | D: **B2** plain words under the rail · **B3** tinted count chips under the rail ·
   **B4** large figures beside the total, over the rail. The How to fix it H1 | H2 | H3 switch sits beside the
   "CVE Properties" panel title (`VmDetailShell panelExtra`).
-- **Detected CVEs KPIs, alignment + B5 / B6 (27 Nov 2026, LOCAL only):** every card is title → number row → rail row
+- **Detected CVEs KPIs, alignment + B5 / B6 (27 Nov 2026):** every card is title → number row → rail row
   → what is under it, on the SAME lines across the strip (`numRow` in `KpiBody`, one fixed height per look; the card
   pins its content to the top via the new opt-in `StatCard.top`). Zero-days shows its number at the same size and its
   one line where the others have the rail. Pill is A | B | B1…B6 | D: **B5** = B4's figures as small FILLED tiles ·
   **B6** = the same as small OUTLINED boxes. How to fix it gained **H4** = H2's cards with no outline, a soft grey fill.
-- **KPI polish, 27 Nov 2026 (LOCAL only):** B2's critical names carry a dot in the slice's own colour (`crit.dot`).
+- **KPI polish, 27 Nov 2026:** B2's critical names carry a dot in the slice's own colour (`crit.dot`).
   In B4 / B5 / B6 the number row is a fixed 44px with 6px of air under the title, and EVERY card ends at its rail, so
   the bottom padding equals the top: the Fixes Available card shows "with no fix" as the figure beside its total
   (`figs`) and drops its legend row there; Zero-days' line takes the rail's exact height. H4's fill is lighter (#F9FAFC).
+- **Endpoint Overview, 27 Nov 2026:** the Patches and Deployments widgets are the OLD module's —
+  the shared `BarListKpiCard` (Patches = Deployable · Manual, the two kinds the Patches tab lists) and `ColumnKpiCard`
+  (Deployments = Success · Failed · In Progress · Others) from `OverviewKpiCards.tsx`, on our data. **OS Lifecycle is
+  REMOVED from this Overview.** The Vulnerabilities widget (`VulnWidget`) has four drawings awaiting Zeni's pick on a
+  W1 | W2 | W3 | W4 pill in its header (localStorage `vmVulnWidgetUi`): W1 donut by priority · W2 total + rail +
+  priority grid · W3 bar list by priority · W4 columns by priority; each ends "across N affected software ›" and a
+  priority opens the Vulnerabilities tab filtered to it. **Vulnerabilities Over Time: G4 is FINAL** — the G1…G9 pill
+  is gone (`ui` is a constant); the other drawings stay built.
+- **27 Nov 2026, later:** **How to fix it = H4, FINAL** (filled cards; the H1–H4 switch is gone, H1–H3
+  built). **Properties panel = the TICKET page's** on the CVE and Endpoint pages (`PanelBody` + `PropCard` in VmShared):
+  15px title, a "Search fields…" box under it (filters every card's fields; a card with no match hides), cards with a
+  #DFE5ED border, 13px title with a dark icon, no rule under the header, fields label-left (130px) / value-right 16px
+  apart. Timeline and CWE information use the same card in the panel (`inPanel`). **Detected CVEs › Impacted
+  Endpoints is clickable** (opens the CVE on Affected Assets via `openOnTab`) in three looks awaiting Zeni's pick —
+  "Endpoints col" E1 | E2 | E3 pill beside the logo (`useVmEpColUi`): E1 tag + arrow on row hover · E2 plain number
+  that turns into a link on row hover · E3 tag fills solid blue on row hover. **Endpoint › Vulnerabilities:** the four
+  KPI cards are one height — Fix Available's "have a fix / with no fix" moved into an info icon; By Type tiles are one
+  row that scrolls sideways (fixed 84px tiles); the grids' view action is an outlined eye icon (`RowIcon`).
+- **27 Nov 2026, last:** How to fix it is a PLAIN card — `PropCard accent` now only puts the icon in a
+  light-blue tile (no blue border / band). The Overview chart's one-liner sits in an info icon beside "Vulnerabilities
+  Over Time". The Overview **Vulnerabilities widget shows the TWO numbers only** (vulnerabilities, affected software —
+  no priorities); three drawings on its W1 | W2 | W3 pill (localStorage `vmVulnWidgetUi2`): W1 two figures with a
+  hairline · W2 figures over 30-day lines (first found by day) · W3 affected software as a ring out of all software
+  found, vulnerabilities beside it.
+- **27 Nov 2026, evening:** CVE Timeline dates read DAY MONTH ("16 Oct") over the year. **Endpoint ›
+  Affected Software › View vulnerabilities side panel** has two versions on an S1 | S2 pill in its title (localStorage
+  `vmSwPanelUi`): **S1** = tabs Overview (best fix · metadata · other endpoints) · Vulnerabilities · Fixes; **S2** = four
+  KPIs (Vulnerabilities, Fixes, Highest CVSS, Highest EPSS) — each opens an INNER page with a breadcrumb back
+  (CVSS / EPSS open the list sorted by that score, the top row highlighted) — then **`SwFlow`**, a many-to-many flow
+  of this software's vulnerabilities by priority into how they get fixed (one priority can split into several fix
+  kinds; any band, priority or fix opens that list), the single fix that clears the most ("One fix clears 4 of 6",
+  with its Patch Availability action), "Also on other endpoints" (same software name), and the metadata. S2's header
+  strip drops the numbers its KPIs show.
+- **27 Nov 2026, night — supersedes the W1–W3 and S2 notes above.** Overview **Vulnerabilities widget**
+  = ONE picture of both counts: the parts are the affected software, each sized by its vulnerabilities (top 5–6 + "N
+  other software"), on a W1 | W2 | W3 pill (localStorage `vmVulnWidgetUi3`): W1 donut (total in the centre, legend) ·
+  W2 bars · W3 treemap; the total opens Vulnerabilities, "N software" Affected Software, a part that software's panel.
+  **Affected Software KPIs** are four EQUAL cards; By Type tiles share the card's width when there are ≤4 types; more show
+  THREE at a time with a › / ‹ arrow to the next / previous three (no scroll, no scrollbar room, so top and bottom
+  padding match); each tile shows its full name in an instant tooltip. **Software panel:** the breadcrumb IS the panel
+  title — `EP-2 › <software>` → `EP-2 › <software> › Vulnerabilities` (S2 inner page) → `… › CVE-…` (a row's View
+  details, the 3rd layer, same 980px width); EP-2 closes the panel, the software crumb returns to its page, Vulnerabilities
+  to the list (tab / inner page kept). Lists are PLAIN grids (no card); Fixes is a grid too (ID · Fix · Priority · CVEs ·
+  Patch Availability). **S2 = KPIs + Software details only** (the flow, best fix and other endpoints were removed; `SwFlow`
+  stays built). **Impacted Endpoints (E1–E3)**: the tag is a 24px square-ish chip that never widens; the hover arrow sits
+  outside it (absolute).
 - Not built from the reference: Scan Now, running a fix on the local computer (the link is view-only), History tab, Central server page.
 - Open with Zeni: "redirect to the listing page of that ID" was read as "open that record's page";   sidebar name/placement; whether this becomes a module version (NOT added to versions.json).

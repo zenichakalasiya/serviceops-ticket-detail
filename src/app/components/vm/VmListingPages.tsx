@@ -6,6 +6,7 @@
  * Columns and KPI cards follow the reference build one for one. */
 import { useMemo, useState } from 'react';
 import { AssetRegisterPage } from '../AssetRegisterPage';
+import { openOnTab } from './VmShared';
 import type { StatCard } from '../AssetStatsRow';
 import type { Ticket } from '../TicketListPage';
 import { useVmOpen } from './VmCveParts';
@@ -445,6 +446,7 @@ export function VmCvesPage({ onNavigate }: { onNavigate?: (page: string) => void
       layouts={['list-kpi']} buildCards={() => cards} titleExtra={switcher}
       searchFields={['x_software', 'x_prio', 'x_severity']}
       hideSelection moreActions={[]} onOpenRow={(t) => open.cve(t.id)} onNavigate={onNavigate}
+      onRowAction={(t, a) => { if (a === 'impacted-endpoints') { openOnTab(t.id, 'endpoints'); open.cve(t.id); } }}
     />
   );
 }

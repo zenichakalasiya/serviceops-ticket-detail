@@ -6,7 +6,8 @@
  * Nothing here is new design: the shell is the Compliance detail page's, the side panel is the
  * "View rule results" panel's, the toolbar is ComplianceTabFilter. */
 import { useEffect, useRef, useState } from 'react';
-import { ArrowLeft, Check, ChevronDown, FileText, LayoutGrid, List as ListIcon, Search, X } from 'lucide-react';
+import { createContext, useContext } from 'react';
+import { ArrowLeft, Check, ChevronDown, Eye, FileText, LayoutGrid, List as ListIcon, Search, X } from 'lucide-react';
 import { OsBadge } from '../OsBadge';
 import type { LucideIcon } from 'lucide-react';
 import { Tooltip, TooltipContent, TooltipTrigger } from '../ui/tooltip';
@@ -65,6 +66,17 @@ export function IdLink({ id, onClick, title }: { id: string; onClick?: () => voi
   return <button type="button" title={title ?? `Open ${id}`} onClick={(e) => { e.stopPropagation(); onClick(); }} className={`${cls} transition-colors hover:bg-[#d0e8f9] hover:underline`}>{id}</button>;
 }
 /** The row CTA — the same outlined button as Compliance's "View rule results". */
+/** A row's view action as an outlined ICON only (Zeni, 27 Nov 2026); the words ride in the tooltip. */
+export function RowIcon({ label, onClick }: { label: string; onClick: () => void }) {
+  return (
+    <Tooltip delayDuration={0}>
+      <TooltipTrigger asChild>
+        <button type="button" aria-label={label} onClick={(ev) => { ev.stopPropagation(); onClick(); }} className="inline-flex size-7 items-center justify-center rounded border border-[#DFE5ED] bg-white text-[#64748B] transition-colors hover:border-[#3D8BD0] hover:text-[#3D8BD0]"><Eye size={14} /></button>
+      </TooltipTrigger>
+      <TooltipContent side="left">{label}</TooltipContent>
+    </Tooltip>
+  );
+}
 export function RowCta({ children, onClick }: { children: React.ReactNode; onClick: () => void }) {
   return (
     <button type="button" onClick={(e) => { e.stopPropagation(); onClick(); }} className="inline-flex h-7 items-center gap-1.5 whitespace-nowrap rounded border border-[#DFE5ED] bg-white px-2.5 text-[12px] font-medium text-[#364658] transition-colors hover:border-[#3D8BD0] hover:text-[#3D8BD0]">
@@ -109,8 +121,15 @@ export interface StackProps {
 export interface ShellTab { id: string; label: string; count?: number }
 
 /** The active content tab, remembered per open record by the drawer host. */
+/** "Open this record on that tab": a listing sets it just before it opens the record (Impacted Endpoints → Affected Assets). */
+const PENDING_TAB = new Map<string, string>();
+export const openOnTab = (id: string, tab: string) => PENDING_TAB.set(id, tab);
 export function useShellTab<T extends string>(stack: StackProps, tabs: ShellTab[], initial: T): [T, (t: T) => void] {
   const [local, setLocal] = useState<T>(initial);
+  useEffect(() => {
+    const id = stack.activeAssetId ?? '', want = PENDING_TAB.get(id);
+    if (want) { PENDING_TAB.delete(id); setLocal(want as T); stack.onStackActiveTabChange?.(want); }
+  }, [stack.activeAssetId]);
   const wanted = stack.stackActiveTab && tabs.some((t) => t.id === stack.stackActiveTab) ? (stack.stackActiveTab as T) : local;
   const tab = tabs.some((t) => t.id === wanted) ? wanted : (tabs[0]?.id as T);
   return [tab, (t: T) => { setLocal(t); stack.onStackActiveTabChange?.(t); }];
@@ -190,8 +209,7 @@ export function VmDetailShell({
             <div className="@container min-h-0 flex-1 overflow-y-auto">{children}</div>
           </div>
           <aside className="flex w-[380px] flex-shrink-0 flex-col border-l border-[#e5e7eb] bg-white">
-            <div className="flex flex-shrink-0 items-center justify-between gap-3 border-b border-[#e5e7eb] px-4 py-3 text-[16px] font-semibold text-[#364658]">{panelTitle}{panelExtra}</div>
-            <div className="min-h-0 flex-1 space-y-3 overflow-y-auto p-4">{panel}</div>
+            <PanelBody title={panelTitle} extra={panelExtra}>{panel}</PanelBody>
           </aside>
         </div>
       </div>
@@ -201,34 +219,64 @@ export function VmDetailShell({
 }
 
 /** A collapsible card of the Properties panel: label over value rows. Empty values are left out. */
-export function PropCard({ title, rows, children, icon = true, defaultOpen = true, accent, titleIcon }: { title: string; rows?: [string, React.ReactNode][]; children?: React.ReactNode; icon?: boolean; /** false = starts collapsed. */ defaultOpen?: boolean; /** The one card of the panel that asks for action: blue edge and a tinted header. */ accent?: boolean; titleIcon?: React.ReactNode }) {
-  const [open, setOpen] = useState(defaultOpen);
-  const shown = (rows ?? []).filter(([, v]) => v !== '' && v !== null && v !== undefined);
-  if (!shown.length && !children) return null;
+/* ── The properties panel — the TICKET page's (Zeni, 27 Nov 2026): the title, a "Search fields…" box under
+   it, then the cards, 12px apart. A card is a light-bordered box: an icon + a 13px title over its content,
+   no rule under the header; fields read label-left / value-right with a fixed gap between rows.
+   The search filters the fields of every card (a card with no match hides). */
+const PanelQuery = createContext('');
+function PanelBody({ title, extra, children }: { title: string; extra?: React.ReactNode; children: React.ReactNode }) {
+  const [q, setQ] = useState('');
   return (
-    <div className={`overflow-hidden rounded-lg border ${accent ? 'border-[#9CC8EE] shadow-[0_1px_4px_rgba(61,139,208,0.14)]' : 'border-[#e5e7eb]'}`}>
-      <button type="button" onClick={() => setOpen((o) => !o)} className={`flex w-full items-center justify-between px-4 py-3 text-left ${accent ? 'bg-[#F0F7FE]' : ''}`}>
-        <span className="flex items-center gap-2 text-[14px] font-semibold text-[#364658]">{titleIcon ?? (icon && <FileText size={15} className="text-[#7B8FA5]" />)}{title}</span>
-        <ChevronDown size={16} className={`text-[#7B8FA5] transition-transform ${open ? 'rotate-180' : ''}`} />
+    <div className="min-h-0 flex-1 overflow-y-auto px-4 pb-8">
+      <div className="sticky top-0 z-[5] bg-white pb-3 pt-3">
+        <div className="mb-1.5 flex items-center justify-between gap-3"><h2 className="text-[15px] font-semibold text-[#364658]">{title}</h2>{extra}</div>
+        <div className="flex items-center gap-2 rounded border border-[#DFE5ED] px-2 py-1.5 focus-within:border-[#3D8BD0]">
+          <Search size={16} className="flex-shrink-0 text-[#7B8FA5]" />
+          <input type="text" value={q} onChange={(ev) => setQ(ev.target.value)} placeholder="Search fields..." className="min-w-0 flex-1 bg-transparent text-[13px] text-[#364658] outline-none placeholder:text-[#7B8FA5]" />
+          {q && <button type="button" aria-label="Clear search" onClick={() => setQ('')} className="text-[#7B8FA5] hover:text-[#364658]"><X size={14} /></button>}
+        </div>
+      </div>
+      <PanelQuery.Provider value={q.trim().toLowerCase()}><div className="space-y-3">{children}</div></PanelQuery.Provider>
+    </div>
+  );
+}
+const textOf = (v: React.ReactNode): string => (typeof v === 'string' || typeof v === 'number' ? String(v) : Array.isArray(v) ? v.map(textOf).join(' ') : v && typeof v === 'object' && 'props' in (v as any) ? textOf((v as any).props.children) : '');
+export function PropCard({ title, rows, children, icon = true, defaultOpen = true, accent, titleIcon }: { title: string; rows?: [string, React.ReactNode][]; children?: React.ReactNode; icon?: boolean; /** false = starts collapsed. */ defaultOpen?: boolean; /** Highlight this card (the one to act on): its icon sits in a light-blue tile — the card itself stays plain. */ accent?: boolean; /** Replaces the default icon. */ titleIcon?: React.ReactNode }) {
+  const [open, setOpen] = useState(defaultOpen);
+  const q = useContext(PanelQuery);
+  const all = (rows ?? []).filter(([, v]) => v !== '' && v !== null && v !== undefined);
+  const titleHit = !!q && title.toLowerCase().includes(q);
+  const shown = q && !titleHit ? all.filter(([l, v]) => l.toLowerCase().includes(q) || textOf(v).toLowerCase().includes(q)) : all;
+  if (!all.length && !children) return null;
+  if (q && !titleHit && !shown.length) return null;
+  const isOpen = open || !!q;
+  return (
+    <div className="rounded-lg border border-[#DFE5ED]">
+      <button type="button" onClick={() => setOpen((o) => !o)} className="flex w-full items-center justify-between rounded-lg p-4 text-left transition-colors hover:bg-gray-50/50">
+        <span className="flex items-center gap-2 text-[13px] font-semibold text-[#364658]">{accent
+          ? <span className="flex size-7 flex-shrink-0 items-center justify-center rounded bg-[#EBF5FF] text-[#3D8BD0]">{titleIcon}</span>
+          : titleIcon ?? (icon && <FileText size={16} className="text-[#364658]" />)}{title}</span>
+        <ChevronDown size={16} className={`text-[#7B8FA5] transition-transform ${isOpen ? 'rotate-180' : ''}`} />
       </button>
-      {open && (
-        <div className="border-t border-[#e5e7eb] px-4 py-4">
+      {isOpen && (
+        <div className="px-4 pb-4">
           {shown.length > 0 && (
-            <dl className="space-y-3.5">
+            <dl className="space-y-4">
               {shown.map(([label, value]) => (
-                <div key={label}>
-                  <dt className="text-[12px] text-[#64748B]">{label}</dt>
-                  <dd className="mt-0.5 break-words text-[13px] leading-[1.55] text-[#364658]">{value}</dd>
+                <div key={label} className="grid grid-cols-[130px_1fr] items-start gap-3">
+                  <dt className="pt-px text-[13px] text-[#64748B]">{label}</dt>
+                  <dd className="min-w-0 break-words text-[13px] leading-[1.5] text-[#364658]">{value}</dd>
                 </div>
               ))}
             </dl>
           )}
-          {children}
+          {(!q || titleHit) && children}
         </div>
       )}
     </div>
   );
 }
+
 
 /** A titled card in a tab's body. */
 export function Card({ title, sub, count, right, children, flush, titleExtra, fill }: { title: string; sub?: string; /** Shown right beside the title. */ count?: number; right?: React.ReactNode; children: React.ReactNode; flush?: boolean; /** A tag beside the title. */ titleExtra?: React.ReactNode; /** Stretch to the row's height (two cards side by side). */ fill?: boolean }) {

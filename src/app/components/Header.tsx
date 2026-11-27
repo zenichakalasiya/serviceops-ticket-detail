@@ -14,7 +14,7 @@ import { setRelease, useFormRuleRelease } from './formRuleRelease';
 import { setComplianceRuleUi, useComplianceRuleUi } from './complianceRuleUi';
 import { setLifecycleSyncUi, useLifecycleSyncUi } from './lifecycleSyncUi';
 import { setUncheckedRuleUi, useUncheckedRuleUi } from './complianceUncheckedRuleUi';
-import { setVmCveUi, setVmEpUi, setVmFunnelUi, setVmKpiUi, useVmCveUi, useVmEpUi, useVmFunnelUi, useVmKpiUi, VM_CVE_UIS, VM_EP_UIS, VM_FUNNEL_UIS, VM_KPI_UIS } from './vm/vmCveUi';
+import { setVmCveUi, setVmEpColUi, setVmEpUi, setVmFunnelUi, setVmKpiUi, useVmCveUi, useVmEpColUi, useVmEpUi, useVmFunnelUi, useVmKpiUi, VM_CVE_UIS, VM_EPCOL_UIS, VM_EP_UIS, VM_FUNNEL_UIS, VM_KPI_UIS } from './vm/vmCveUi';
 import { BUILDERS, setFormStudioUi, useFormStudioUi } from './formStudioUi';
 import { formModuleBySlug } from './formStudioData';
 import { DEPLOY_POLICY_UI_TIPS, setDeployPolicyUi, useDeployPolicyUi } from './deploymentPolicyUi';
@@ -297,6 +297,7 @@ function VmCveUiSwitch() {
   }, []);
   const k = useVmKpiUi();
   const fn = useVmFunnelUi();
+  const ec = useVmEpColUi();
   if (!hash.startsWith('#/vm-cves')) return null;
   const cap = 'text-[11px] font-medium text-[#7B8FA5]';
   return (
@@ -310,6 +311,10 @@ function VmCveUiSwitch() {
       <div className="pill-track" title="KPI strip looks">
         {VM_KPI_UIS.map((u) => <button key={u.id} type="button" title={`${u.name}: ${u.tip}`} aria-pressed={k === u.id} onClick={() => setVmKpiUi(u.id)}>{u.id.toUpperCase()}</button>)}
       </div></>)}
+      <span className={`${cap} ml-1`}>Endpoints col</span>
+      <div className="pill-track" title="Impacted Endpoints column: how the count reads as clickable">
+        {VM_EPCOL_UIS.map((u) => <button key={u.id} type="button" title={u.name} aria-pressed={ec === u.id} onClick={() => setVmEpColUi(u.id)}>{u.id.toUpperCase()}</button>)}
+      </div>
       {false && v === 'v3' && (
         <>
           <span className={`${cap} ml-1`}>Funnel</span>

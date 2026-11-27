@@ -21,6 +21,7 @@ import { PROJECT_FILTER_ATTRS, PROJECT_STATUS_OPTIONS } from './projectFilterAtt
 import { DEPLOY_STATUS_OPTIONS, PATCH_DEPLOY_FILTER_ATTRS, PATCH_FILTER_ATTRS } from './patchFilterAttrs';
 import { PACKAGE_DEPLOY_FILTER_ATTRS, REGISTRY_DEPLOY_FILTER_ATTRS } from './packageFilterAttrs';
 import { VM_CVE_FILTER_ATTRS, VM_ENDPOINT_FILTER_ATTRS, VM_FIX_FILTER_ATTRS, VM_PRIO_OPTIONS } from './vm/vmFilterAttrs';
+import { useVmEpColUi } from './vm/vmCveUi';
 import { POLICY_FILTER_ATTRS, POLICY_RESULT_OPTIONS, POLICY_STATUS_OPTIONS, POSTURE_OPTIONS, SCAN_STATUS_OPTIONS, VIZ_BENCHMARK_FILTER_ATTRS, VIZ_RESOURCE_FILTER_ATTRS, VIZ_RULE_FILTER_ATTRS } from './complianceFilterAttrs';
 import { APT_FILTER_ATTRS } from './automaticPatchTests';
 import { fmtGridDate, fmtGridDateTime } from './dateFormat';
@@ -2364,6 +2365,8 @@ export function TicketTable({
       ];
   /* Asset grids offer their own attributes as optional columns; every other module keeps
      the request extras. */
+  /* Vulnerability (New) › Detected CVEs: the Impacted Endpoints look (E1 | E2 | E3) re-renders the grid when picked. */
+  const vmEpColUi = useVmEpColUi();
   const MODULE_ATTRS = moduleCols === 'asset' ? HARDWARE_FILTER_ATTRS : moduleCols === 'software' ? SOFTWARE_FILTER_ATTRS : moduleCols === 'nonit' ? NONIT_FILTER_ATTRS : moduleCols === 'consumable' ? CONSUMABLE_FILTER_ATTRS : moduleCols === 'license' ? LICENSE_FILTER_ATTRS : moduleCols === 'contract' ? CONTRACT_FILTER_ATTRS : moduleCols === 'purchase' ? PURCHASE_FILTER_ATTRS : moduleCols === 'meter' ? METER_FILTER_ATTRS : moduleCols === 'cmdb' ? CMDB_FILTER_ATTRS : moduleCols === 'knowledge' ? KNOWLEDGE_FILTER_ATTRS : moduleCols === 'report' ? REPORT_FILTER_ATTRS : moduleCols === 'task' ? TASK_FILTER_ATTRS : moduleCols === 'team' ? TEAM_FILTER_ATTRS : moduleCols === 'project' ? PROJECT_FILTER_ATTRS : moduleCols === 'vuln' ? VULN_FILTER_ATTRS : moduleCols === 'cve' ? CVE_FILTER_ATTRS : moduleCols === 'endpoint' ? ENDPOINT_FILTER_ATTRS : moduleCols === 'patch' ? PATCH_FILTER_ATTRS : moduleCols === 'patch-deployment' ? PATCH_DEPLOY_FILTER_ATTRS : moduleCols === 'package-deployment' ? PACKAGE_DEPLOY_FILTER_ATTRS : moduleCols === 'registry-deployment' ? REGISTRY_DEPLOY_FILTER_ATTRS : moduleCols === 'compliance-policy' ? POLICY_FILTER_ATTRS : moduleCols === 'cviz-benchmark' ? VIZ_BENCHMARK_FILTER_ATTRS : moduleCols === 'cviz-rule' ? VIZ_RULE_FILTER_ATTRS : moduleCols === 'cviz-resource' ? VIZ_RESOURCE_FILTER_ATTRS : moduleCols === 'apt' ? APT_FILTER_ATTRS : moduleCols === 'vm-endpoint' ? VM_ENDPOINT_FILTER_ATTRS : moduleCols === 'vm-cve' ? VM_CVE_FILTER_ATTRS : moduleCols === 'vm-fix' ? VM_FIX_FILTER_ATTRS : null;
   /* Managed By Group's menu, where the module's catalogue names its own teams. */
   const moduleGroupOptions: CellOption[] | null =
@@ -3349,6 +3352,26 @@ export function TicketTable({
        and clickable for the same reason: the number is the start of a question ("which
        machines?") that the row cannot answer, so it opens the list instead of just stating
        a figure. Zero is not a pill — there is nothing to open. */
+    /* Vulnerability (New) › Detected CVEs: the count opens the CVE on its Affected Assets tab. Three drawings
+       (vmCveUi VM_EPCOL_UIS), each says "clickable" when the ROW is hovered (the row carries `group`). */
+    if (key === 'x_impacted' && onRowAction && moduleCols === 'vm-cve') {
+      const n = Number((ticket as any).x_impacted ?? 0);
+      const ui = vmEpColUi;
+      /* the number never moves: the arrow is placed OUTSIDE the tag (absolute), so nothing widens on hover */
+      const arrow = <ChevronRight size={14} className="pointer-events-none absolute left-full top-1/2 ml-1 -translate-y-1/2 text-[#3D8BD0] opacity-0 transition-opacity duration-150 group-hover:opacity-100" />;
+      const cls = ui === 'e2'
+        ? 'relative inline-flex h-6 items-center text-[12px] tabular-nums text-[#4A5568] transition-colors group-hover:text-[#3D8BD0] group-hover:underline group-hover:underline-offset-2'
+        : ui === 'e3'
+          ? 'relative inline-flex h-6 min-w-6 items-center justify-center rounded bg-[#E8F4FD] px-1.5 text-[12px] font-medium tabular-nums text-[#3D8BD0] transition-colors group-hover:bg-[#3D8BD0] group-hover:text-white'
+          : 'relative inline-flex h-6 min-w-6 items-center justify-center rounded bg-[#E8F4FD] px-1.5 text-[12px] font-medium tabular-nums text-[#3D8BD0] transition-colors hover:bg-[#D3E9FA]';
+      return (
+        <td className="overflow-hidden px-4 py-3 whitespace-nowrap">
+          {n > 0
+            ? <button type="button" onClick={(ev) => { ev.stopPropagation(); onRowAction(ticket, 'impacted-endpoints'); }} title={`View the ${n} impacted endpoint${n === 1 ? '' : 's'}`} className={cls}>{n.toLocaleString()}{arrow}</button>
+            : <span className="text-[12px] text-[#B6C0CC]">—</span>}
+        </td>
+      );
+    }
     if (key === 'x_impacted' && onRowAction) {
       const n = Number((ticket as any).x_impacted ?? 0);
       return (

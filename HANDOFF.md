@@ -1,3 +1,51 @@
+# Handoff — 2026-11-27 19:11: Vulnerability (New) — Endpoint widgets, software panel, ticket-style properties panel
+
+> Sessions share this file. This top part is the newest; older notes follow.
+
+## Read first
+CLAUDE.md › "Vulnerability (New)" — the dated 27 Nov 2026 bullets at the end of that section ("later", "last",
+"evening", "night") describe everything below. ⚠️ Another session is merging ronak-patel detail-page changes into
+this same working tree (~100 shared files). Those are NOT this session's and were NOT published with it.
+
+## What we worked on this session
+The Vulnerability (New) module: CVE detail page right panel, Endpoint detail page (Overview widgets, Vulnerabilities
+tab KPIs, the Affected Software side panel), and the Detected CVEs listing's Impacted Endpoints column.
+
+## Completed (published)
+- **How to fix it = H4 final**, a plain card with the wrench in a light-blue tile.
+- **Properties panels (CVE + Endpoint) = the ticket page's**: 'Search fields…' box, bordered cards; Timeline and CWE
+  in the same card; Timeline dates read day month over the year.
+- **Detected CVEs › Impacted Endpoints is clickable** (opens the CVE on Affected Assets): E1 | E2 | E3 looks beside the
+  logo; the tag is a 24px square chip, the hover arrow sits outside it so the number never moves.
+- **Endpoint Overview**: Patches + Deployments = the old module's widgets on our data; OS Lifecycle removed; trend chart
+  G4 final, its one-liner in an info icon; **Vulnerabilities widget = one picture of both counts** (parts = affected
+  software sized by vulnerabilities): W1 donut · W2 bars · W3 treemap.
+- **Endpoint › Vulnerabilities**: four equal KPI cards; Fix Available's split in an info icon; By Type shows three tiles
+  at a time with › / ‹ arrows (≤4 types fill the card), full name on hover; outlined eye icon for row actions.
+- **Software side panel** (Affected Software › view): S1 tabs (Overview · Vulnerabilities · Fixes) | S2 KPIs + Software
+  details; breadcrumb IN THE TITLE (EP-2 › software › Vulnerabilities › CVE, the CVE as a 3rd layer); plain grids.
+
+## In progress
+Nothing mid-flight.
+
+## Next steps
+- Get Zeni's picks: Vulnerabilities widget (W1–W3), software panel (S1 | S2), Impacted Endpoints (E1–E3),
+  KPI look (B2–B6), Affected Assets list (L1–L3); then delete the losing options and their switches.
+- Confirm whether 'Also on other endpoints' (S1 Overview) should match the same version only (it matches by name).
+
+## Decisions made
+- The software panel's breadcrumb lives in the panel title, root = endpoint ID (Zeni's answer).
+- S2 keeps only KPIs + metadata; the priority → fix flow (`SwFlow`) was removed from the page but stays built.
+- The 'Highest' tag on a sorted list was dropped: the row's yellow highlight marks it.
+
+## Gotchas & notes
+- `VmSidePanel` defaults to 920px; the software panel and its CVE layer pass 980 so the panel does not jump.
+- The software panel's tab / inner page reset only when the BASE software changes (`stack[0]`), so opening a CVE over
+  it and coming back keeps your place.
+- `scripts/build-vm-data.mjs` holds the reference server's key — it stays in .gitignore, never push it.
+
+---
+
 # Handoff — 2026-11-27 15:28: Vulnerability (New) — patches split, KPI critical numbers, How to fix it looks
 
 > Sessions share this file. This top part is the newest; older notes follow.

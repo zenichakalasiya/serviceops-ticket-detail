@@ -48,6 +48,21 @@ export function useVmCveUi(): VmCveUi {
  * ⚠️ FINAL SET (Zeni, 25 Nov 2026): A, B and D. C (bar rows) and E (one strip) are REJECTED — they stay
  * built (`VM_KPI_REJECTED`) but are not offered, and a stored 'c' / 'e' falls back to B.
  */
+/** Detected CVEs listing › Impacted Endpoints: three ways to say the count is clickable (Zeni, 27 Nov 2026).
+ *  E1 = tag + arrow    the blue count tag; hovering the ROW slides a right arrow into the tag
+ *  E2 = link on hover  a plain number that turns into a blue underlined link with an arrow on row hover
+ *  E3 = fill on hover  the light tag fills solid blue (white text, arrow) on row hover */
+export type VmEpColUi = 'e1' | 'e2' | 'e3';
+export const VM_EPCOL_UIS: { id: VmEpColUi; name: string }[] = [{ id: 'e1', name: 'Tag + arrow on hover' }, { id: 'e2', name: 'Link on hover' }, { id: 'e3', name: 'Tag fills on hover' }];
+const EPCOL_KEY = 'vmEpColUi', EPCOL_EVENT = 'vm-epcol-ui';
+export const readVmEpColUi = (): VmEpColUi => { try { const v = localStorage.getItem(EPCOL_KEY); return v === 'e2' || v === 'e3' ? v : 'e1'; } catch { return 'e1'; } };
+export function setVmEpColUi(v: VmEpColUi) { try { localStorage.setItem(EPCOL_KEY, v); } catch { /* private mode */ } window.dispatchEvent(new Event(EPCOL_EVENT)); }
+export function useVmEpColUi(): VmEpColUi {
+  const [v, setV] = useState(readVmEpColUi);
+  useEffect(() => { const on = () => setV(readVmEpColUi()); window.addEventListener(EPCOL_EVENT, on); return () => window.removeEventListener(EPCOL_EVENT, on); }, []);
+  return v;
+}
+
 export type VmKpiUi = 'a' | 'b' | 'b1' | 'b2' | 'b3' | 'b4' | 'b5' | 'b6' | 'c' | 'd' | 'e';
 export const VM_KPI_UIS: { id: VmKpiUi; name: string; tip: string }[] = [
   { id: 'a', name: 'Blocks', tip: 'A total over a row of count blocks' },

@@ -67,8 +67,8 @@ export function VmCveDrawer(stack: StackProps) {
        H2 = Cards     one clickable card per kind: its tag, its count, one supporting line.
        H3 = Tiles     the two patch kinds as count tiles side by side; workaround / no fix as one wide tile.
        H4 = Filled    H2's cards with NO outline: a soft grey fill only, and the tag on white. */
-  const [fixUi, setFixUi] = useState<'h1' | 'h2' | 'h3' | 'h4'>(() => { try { const v = localStorage.getItem('vmHowToFixUi'); return v === 'h2' || v === 'h3' || v === 'h4' ? v : 'h1'; } catch { return 'h1'; } });
-  const pickFixUi = (v: 'h1' | 'h2' | 'h3' | 'h4') => { setFixUi(v); try { localStorage.setItem('vmHowToFixUi', v); } catch { /* private mode */ } };
+  /* ⚠️ H4 (filled cards) is FINAL (Zeni, 27 Nov 2026): the switch beside the panel title is gone. H1–H3 stay built. */
+  const fixUi = 'h4' as 'h1' | 'h2' | 'h3' | 'h4';
   /* Affected Assets (by endpoint): Card | List, cards first — the product's Endpoint tab. */
   const [epView, setEpView] = useState<'card' | 'list'>('list');
   /* Affected Assets is two levels: a row opens the level under it (an endpoint's software, a
@@ -322,14 +322,9 @@ export function VmCveDrawer(stack: StackProps) {
       actions={<HeaderCopyButton linkIcon variant="link" value={`/vm-cves?open=${c.id}`} label="Copy CVE URL" />}
       panelTitle="CVE Properties"
       /* the How to fix it card's three looks, switched from beside the panel title (Zeni, 27 Nov 2026) */
-      panelExtra={c.hits.length > 0 && (
-        <div className="pill-track w-fit font-normal" title="How to fix it: layout options">
-          {([['h1', 'Sections'], ['h2', 'Cards'], ['h3', 'Tiles'], ['h4', 'Filled cards']] as const).map(([v, name]) => <button key={v} type="button" title={`How to fix it: ${name}`} aria-pressed={fixUi === v} onClick={() => pickFixUi(v)}>{v.toUpperCase()}</button>)}
-        </div>
-      )}
       panel={<>
         {c.hits.length > 0 && (
-          <PropCard title="How to fix it" accent titleIcon={<Wrench size={15} className="text-[#3D8BD0]" />}>
+          <PropCard title="How to fix it" accent titleIcon={<Wrench size={15} />}>
             {(fixUi === 'h2' || fixUi === 'h4') && (
               <div className="space-y-2">
                 {fixItems.map((it) => (
@@ -389,8 +384,8 @@ export function VmCveDrawer(stack: StackProps) {
             </div>}
           </PropCard>
         )}
-        <CveTimeline c={c} seen={{ at: c.firstFound, title: 'First found on an endpoint' }} />
-        <CweCard c={c} />
+        <CveTimeline inPanel c={c} seen={{ at: c.firstFound, title: 'First found on an endpoint' }} />
+        <CweCard inPanel c={c} />
         <PropCard title="Key Information" defaultOpen={false} rows={[
           ['Published Date', fmtDay(c.published)],
           ['First Found', fmtStamp(c.firstFound)],

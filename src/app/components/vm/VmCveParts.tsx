@@ -3,7 +3,7 @@
  * known exploits. The CVE detail page and the endpoint's "View details" side panel both read
  * these, so a CVE says the same thing wherever it is opened. */
 import { useEffect, useMemo, useState } from 'react';
-import { AlertTriangle, Bug, ChevronDown, ChevronLeft, ChevronRight, ExternalLink, Info, Skull } from 'lucide-react';
+import { AlertTriangle, Bug, CalendarClock, ChevronDown, ChevronLeft, ChevronRight, ExternalLink, Info, ShieldAlert, Skull } from 'lucide-react';
 import { Tooltip, TooltipContent, TooltipTrigger } from '../ui/tooltip';
 import { Card, Empty, extLink, PropCard } from './VmShared';
 import { fmtDay, fmtPct, sevLabel, toDate, VM_DATA_UPDATED } from './vmData';
@@ -163,7 +163,8 @@ export function ExploitList({ xs }: { xs: VmExploit[] }) {
 }
 
 /* ── Timeline: the CVE's dated events, oldest first ────────────────────────── */
-export function CveTimeline({ c, seen }: { c: VmCve; seen?: { at?: string; title: string } }) {
+export function CveTimeline({ c, seen, inPanel }: { c: VmCve; seen?: { at?: string; title: string }; /** in a properties panel: the panel's own card */ inPanel?: boolean }) {
+  const Box = inPanel ? ({ children }: { children: React.ReactNode }) => <PropCard title="Timeline" titleIcon={<CalendarClock size={16} className="text-[#364658]" />}>{children}</PropCard> : ({ children }: { children: React.ReactNode }) => <Card title="Timeline">{children}</Card>;
   const ev: { t: Date; o: number; tone: 'bad' | 'base' | 'here'; title: string; text: string }[] = [];
   const x0 = (c.exploits ?? []).filter((x) => x.date).sort((a, b) => a.date.localeCompare(b.date))[0];
   const d = (s?: string) => toDate(s);
@@ -179,13 +180,13 @@ export function CveTimeline({ c, seen }: { c: VmCve; seen?: { at?: string; title
   ev.sort((a, b) => b.t.getTime() - a.t.getTime() || b.o - a.o);
   const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   return (
-    <Card title="Timeline">
+    <Box>
       {!ev.length ? <Empty>No dated events.</Empty> : (
         <div>
           {ev.map((e, i) => (
             <div key={i} className="flex gap-3">
               <div className="w-[52px] flex-shrink-0 pt-0.5 text-left">
-                <div className="text-[13px] font-semibold text-[#364658]">{MON[e.t.getMonth()]} {String(e.t.getDate()).padStart(2, '0')}</div>
+                <div className="text-[13px] font-semibold text-[#364658]">{String(e.t.getDate()).padStart(2, '0')} {MON[e.t.getMonth()]}</div>
                 <div className="text-[11px] text-[#7B8FA5]">{e.t.getFullYear()}</div>
               </div>
               <div className="flex w-3 flex-shrink-0 flex-col items-center">
@@ -200,7 +201,7 @@ export function CveTimeline({ c, seen }: { c: VmCve; seen?: { at?: string; title
           ))}
         </div>
       )}
-    </Card>
+    </Box>
   );
 }
 
@@ -362,9 +363,10 @@ export function CvssCard({ c }: { c: VmCve }) {
   );
 }
 
-export function CweCard({ c, fill = false }: { c: VmCve; /** Stretch to a grid row's height (only inside a row of cards; in the right panel it hugs its content). */ fill?: boolean }) {
+export function CweCard({ c, fill = false, inPanel }: { c: VmCve; /** Stretch to a grid row's height (only inside a row of cards; in the right panel it hugs its content). */ fill?: boolean; /** in a properties panel: the panel's own card */ inPanel?: boolean }) {
+  const Box = inPanel ? ({ children }: { children: React.ReactNode }) => <PropCard title="CWE information" titleIcon={<ShieldAlert size={16} className="text-[#364658]" />}>{children}</PropCard> : ({ children }: { children: React.ReactNode }) => <Card fill={fill} title="CWE information" count={c.cwes?.length || undefined}>{children}</Card>;
   return (
-    <Card fill={fill} title="CWE information" count={c.cwes?.length || undefined}>
+    <Box>
       {!c.cwes?.length ? <span className="text-[13px] text-[#7B8FA5]">No weakness (CWE) is assigned to this CVE.</span> : (
         <div className="grid grid-cols-1 gap-3">
           {c.cwes.map((w) => (
@@ -381,7 +383,7 @@ export function CweCard({ c, fill = false }: { c: VmCve; /** Stretch to a grid r
           ))}
         </div>
       )}
-    </Card>
+    </Box>
   );
 }
 
