@@ -48,21 +48,27 @@ export function useVmCveUi(): VmCveUi {
  * ⚠️ FINAL SET (Zeni, 25 Nov 2026): A, B and D. C (bar rows) and E (one strip) are REJECTED — they stay
  * built (`VM_KPI_REJECTED`) but are not offered, and a stored 'c' / 'e' falls back to B.
  */
-export type VmKpiUi = 'a' | 'b' | 'b1' | 'b2' | 'c' | 'd' | 'e';
+export type VmKpiUi = 'a' | 'b' | 'b1' | 'b2' | 'b3' | 'b4' | 'b5' | 'b6' | 'c' | 'd' | 'e';
 export const VM_KPI_UIS: { id: VmKpiUi; name: string; tip: string }[] = [
   { id: 'a', name: 'Blocks', tip: 'A total over a row of count blocks' },
   { id: 'b', name: 'Split bar', tip: 'A total over one proportional bar, with a legend' },
   /* B1 (Zeni, 26 Nov 2026): B without the counts underneath — the bar alone; a slice names itself and its count on hover. */
   { id: 'b1', name: 'Split bar, no legend', tip: 'A total over one bar; hover a slice for its name and count' },
   /* B2 (Zeni, 26 Nov 2026): B, with the fix card drawn as progress — "N of M have a fix", a bar, and how many have none. */
-  { id: 'b2', name: 'Split bar + fix progress', tip: 'B, with the fix card as one progress bar: how many CVEs have a fix and how many have none' },
+  { id: 'b2', name: 'Split bar + critical numbers', tip: 'A total over one bar, with only the critical slices written under it (P0 and P1, public over 90 days, EPSS 50%+)' },
+  /* B3 / B4 (Zeni, 27 Nov 2026): B2's critical numbers in two other drawings. */
+  { id: 'b3', name: 'Split bar + critical chips', tip: 'The bar, with the critical slices as tinted count chips under it' },
+  { id: 'b4', name: 'Split bar + critical figures', tip: 'The critical slices as figures beside the total, over the bar' },
+  /* B5 / B6 (Zeni, 27 Nov 2026): B4's figures as tiles. */
+  { id: 'b5', name: 'Split bar + critical tiles', tip: 'The critical slices as small filled tiles beside the total, over the bar' },
+  { id: 'b6', name: 'Split bar + critical boxes', tip: 'The critical slices as small outlined boxes beside the total, over the bar' },
   { id: 'd', name: 'Ring', tip: 'A ring chart beside its legend' },
 ];
 export const VM_KPI_REJECTED: VmKpiUi[] = ['c', 'e'];
 const KPI_KEY = 'vmCveKpiUi';
 const KPI_EVENT = 'vm-cve-kpi-ui';
 export function readVmKpiUi(): VmKpiUi {
-  try { const v = localStorage.getItem(KPI_KEY); return v === 'a' || v === 'd' || v === 'b1' || v === 'b2' ? v : 'b'; } catch { return 'b'; }
+  try { const v = localStorage.getItem(KPI_KEY); return v === 'a' || v === 'd' || v === 'b1' || v === 'b2' || v === 'b3' || v === 'b4' || v === 'b5' || v === 'b6' ? v : 'b'; } catch { return 'b'; }
 }
 export function setVmKpiUi(v: VmKpiUi) {
   try { localStorage.setItem(KPI_KEY, v); } catch { /* private mode */ }

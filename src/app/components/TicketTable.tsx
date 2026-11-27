@@ -3270,6 +3270,11 @@ export function TicketTable({
        cell uses, so numbers and people chips belong to one visual language. Fixed width
        and tabular figures keep the digits aligned down the column. A null count stays a
        plain dash: a chip wrapped around "—" is noise, not data. */
+    /* Vulnerability (New) › Endpoints: only Exploited CVEs and High-Risk CVEs are highlighted. Every other
+       count is a plain grey number — no chip behind it (Zeni, 27 Nov 2026). */
+    if (moduleCols === 'vm-endpoint' && (key === 'x_total' || key === 'x_fixes' || key === 'x_osVulns' || key === 'x_swVulns')) {
+      return <td className="overflow-hidden px-4 py-3 whitespace-nowrap"><span className="text-[12px] tabular-nums text-[#4A5568]">{Number((ticket as any)[key] ?? 0).toLocaleString()}</span></td>;
+    }
     if (COUNT_CHIP_COLS.has(key)) {
       /* A missing count IS zero here — a free licence has no purchased seats, which is
          0, not unknown. Showing a dash made the column read as incomplete data and
@@ -3396,25 +3401,15 @@ export function TicketTable({
       const v = String((ticket as any).x_prio ?? '');
       return (
         <td className="overflow-hidden px-4 py-3 whitespace-nowrap">
-          <span className="flex min-w-0 items-center gap-2" title={VM_PRIO_OPTIONS.find((o) => o.label === v)?.hint}>
-            <span className="size-2 flex-shrink-0 rounded-full" style={{ backgroundColor: VM_PRIO_OPTIONS.find((o) => o.label === v)?.color ?? '#94A3B8' }} />
-            <span className="truncate text-[12px] text-[#4A5568]">{v || '—'}</span>
-          </span>
-        </td>
-      );
-    }
-    /* Vulnerability (New) › Endpoints: the total is tinted by how heavy the endpoint is
-       (5,000+ red, 2,000+ amber); fixes available is green, because it is work that can start. */
-    if (moduleCols === 'vm-endpoint' && (key === 'x_total' || key === 'x_fixes')) {
-      const n = Number((ticket as any)[key] ?? 0);
-      const tone = key === 'x_fixes'
-        ? (n > 0 ? { bg: '#ECFDF3', fg: '#067647', tip: 'Fix actions ready for this endpoint' } : null)
-        : n >= 5000 ? { bg: '#FEF3F2', fg: '#B42318', tip: 'Very high: 5,000 or more' } : n >= 2000 ? { bg: '#FFFAEB', fg: '#B54708', tip: 'High: 2,000 to 4,999' } : { bg: '#F1F5F9', fg: '#364658', tip: 'Under 2,000' };
-      return (
-        <td className="overflow-hidden px-4 py-3 whitespace-nowrap">
-          {tone
-            ? <span title={tone.tip} className="inline-flex min-w-[32px] items-center justify-center rounded-sm px-1.5 py-0.5 text-[12px] font-medium tabular-nums" style={{ backgroundColor: tone.bg, color: tone.fg }}>{n.toLocaleString()}</span>
-            : <span className="text-[12px] tabular-nums text-[#94A3B8]">0</span>}
+          {/* P0 and P1 read as a tinted box, like a count; P2–P4 keep the dot (Zeni, 27 Nov 2026). */}
+          {v === 'P0' || v === 'P1'
+            ? <span title={VM_PRIO_OPTIONS.find((o) => o.label === v)?.hint} className="inline-flex min-w-[32px] items-center justify-center rounded-sm px-1.5 py-0.5 text-[12px] font-medium" style={v === 'P0' ? { backgroundColor: '#FEE4E2', color: '#912018' } : { backgroundColor: '#FEF3F2', color: '#B42318' }}>{v}</span>
+            : (
+              <span className="flex min-w-0 items-center gap-2" title={VM_PRIO_OPTIONS.find((o) => o.label === v)?.hint}>
+                <span className="size-2 flex-shrink-0 rounded-full" style={{ backgroundColor: VM_PRIO_OPTIONS.find((o) => o.label === v)?.color ?? '#94A3B8' }} />
+                <span className="truncate text-[12px] text-[#4A5568]">{v || '—'}</span>
+              </span>
+            )}
         </td>
       );
     }
@@ -3447,7 +3442,10 @@ export function TicketTable({
        unless they already know the CVSS ladder. */
     if (key === 'x_cvss') {
       const n = Number((ticket as any).x_cvss ?? 0);
-      const col = n >= 9 ? '#B42318' : n >= 7 ? '#DC2626' : n >= 4 ? '#B45309' : n > 0 ? '#15803D' : '#94A3B8';
+      /* Vulnerability (New): the detail page's four tones — Critical red, High orange, Medium yellow, Low green. */
+      const col = String(moduleCols ?? '').startsWith('vm-')
+        ? (n >= 9 ? '#B42318' : n >= 7 ? '#C4320A' : n >= 4 ? '#A15C07' : n > 0 ? '#15803D' : '#94A3B8')
+        : n >= 9 ? '#B42318' : n >= 7 ? '#DC2626' : n >= 4 ? '#B45309' : n > 0 ? '#15803D' : '#94A3B8';
       return (
         <td className="overflow-hidden px-4 py-3 whitespace-nowrap">
           <span className="text-[12px] font-semibold tabular-nums" style={{ color: col }}>
@@ -3488,6 +3486,25 @@ export function TicketTable({
                  eye down a column of 30 rows. */
               <span className="text-[12px] text-[#64748B]">{v || '—'}</span>
             )}
+          </td>
+        );
+      }
+      /* Vulnerability (New) › Detected CVEs: both yes / no columns are plain grey text (Zeni, 27 Nov 2026). A CVE
+         whose patch has just arrived wears a "Latest" tag beside its Yes; hovering it says when the patch arrived
+         and how long the tag stays. */
+      if (moduleCols === 'vm-cve' && (key === 'x_exploit' || key === 'x_patchAvail')) {
+        const tip = key === 'x_patchAvail' ? String((ticket as any).x_latestTip ?? '') : '';
+        return (
+          <td className="overflow-hidden px-4 py-3 whitespace-nowrap">
+            <span className="inline-flex items-center gap-1.5">
+              <span className="text-[12px] text-[#64748B]">{v || '—'}</span>
+              {tip && (
+                <Tooltip delayDuration={0}>
+                  <TooltipTrigger asChild><span tabIndex={0} className="cursor-help rounded-sm bg-[#ECFDF3] px-1.5 py-px text-[10px] font-semibold text-[#067647]">Latest</span></TooltipTrigger>
+                  <TooltipContent side="top" className="max-w-[280px] text-wrap">{tip}</TooltipContent>
+                </Tooltip>
+              )}
+            </span>
           </td>
         );
       }

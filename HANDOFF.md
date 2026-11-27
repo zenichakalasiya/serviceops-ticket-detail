@@ -1,3 +1,54 @@
+# Handoff — 2026-11-27 15:28: Vulnerability (New) — patches split, KPI critical numbers, How to fix it looks
+
+> Sessions share this file. This top part is the newest; older notes follow.
+
+## Read first
+CLAUDE.md › "Vulnerability (New)" — the dated 27 Nov 2026 bullets at the end of that section cover everything below.
+⚠️ Another session was merging upstream (ronak-patel) detail-page changes into this same working tree on 27 Nov
+(~40 shared files: TicketPropertiesPanel, TicketDrawer, Patch drawers, HeaderCopyButton…). Those are NOT this session's.
+
+## What we worked on this session
+The Vulnerability (New) module after the 26 Nov publish: CVE detail page, Endpoint detail page, Detected CVEs KPIs
+and listing, the dashboard's patch-arrival strip.
+
+## Completed (local; see "In progress" for what is published)
+- Priority cell: P0 / P1 as a tinted box, P2–P4 dot. Endpoints listing: only Exploited / High-Risk highlighted, other
+  counts plain grey, default order Exploited then High-Risk high→low.
+- **Patches tab (CVE + Endpoint pages) = Deployable Patches | Manual Patches** (manual have NO ID), drawn empty states,
+  bulk Deploy Patch on the endpoint page too. Every grid tab has an export icon (`GridExport`).
+- CVE page: CVSS card steps through versions (4.0 / 2.0 are SAMPLE, derived); Risk indicators back on the Overview in
+  CWE's place, CWE under the Timeline (no forced height), Timeline latest first; EPSS: no "FIRST · date", no Highest tile,
+  peak marked on the line; zero-day banner without the due date.
+- How to fix it: **H1 | H2 | H3 | H4** switch beside the "CVE Properties" title (H4 = filled cards, light fill).
+- Detected CVEs listing: CVSS in the four detail-page tones, Exploited / Patch Availability plain grey, **"Latest" tag**
+  on a just-arrived patch (hover: arrival date + days left, 7-day rule). Dashboard strip: this week's sentence + four
+  weekly bars (zero-days as the dark cap).
+- KPIs: all looks use ONE rail; 4th card = **Fixes Available** in every look; critical numbers in **B2** (words + dots) ·
+  **B3** (chips) · **B4** (figures) · **B5** (filled tiles) · **B6** (outlined boxes); titles / numbers / rails aligned
+  across the strip (`StatCard.top`), B4–B6 end at the rail.
+- Endpoint page: date filter = the product's DateField (calendar + time) in the Audit Trail filter's container; header
+  without "Urgent (P0–P2)".
+
+## In progress
+- Awaiting Zeni's picks: KPI look (B2…B6), How to fix it (H1…H4), trend chart (G1…G9), Affected Assets list (L1…L3).
+- Publishing: see the publish note at the end of this session (the shared tree had another session's edits).
+
+## Next steps
+- Get the picks above and delete the losing options and their switches.
+- Confirm: CVSS 4.0 / 2.0 sample scores; "Latest" tag length (7 days); whether "no fix yet" should also leave the
+  Endpoint Overview's Patches ring; export on Remediation / Deployment tabs.
+
+## Decisions made
+- A manual patch has no ID — the row starts from its name (Zeni).
+- "No fix yet" actions are not patches: they left the Endpoint Patches tab.
+- Patch-arrival dates remain SAMPLE (`fixArrival`): the scan has no "patch published on" date.
+
+## Gotchas & notes
+- `ColumnFilterSearch`, `DateField`, `ExportButton` are the shared pieces reused here — do not fork them.
+- Test scripts: playwright-core from the npx cache (see CLAUDE.md); KPI pill only shows on dashboard options V1–V3.
+
+---
+
 # Handoff — 2026-11-26 19:10: Vulnerability (New) — CVE and Endpoint detail pages, KPI looks, trend chart
 
 > Sessions share this file. This top part is the newest; older notes follow.

@@ -42,6 +42,9 @@ export type StatCard = {
   body?: React.ReactNode;
   /** A wider card (flex basis 300px) for a breakdown body. */
   wide?: boolean;
+  /** Pin the content to the card's top instead of centring it: a row of breakdown cards then lines up
+   *  title with title, number with number (Vulnerability (New) › Detected CVEs). */
+  top?: boolean;
 };
 
 /* The strip renderer, extracted so every module's listing builds its OWN card set
@@ -130,7 +133,7 @@ export function StatsCardsRow({
                   : 'border-[#E5E7EB] bg-white'
               } ${clickable(c) ? 'cursor-pointer hover:border-[#C9D4E0] hover:shadow-sm' : ''}`}
             >
-              <div className={c.body ? 'min-w-0 flex-1' : undefined}>
+              <div className={c.body ? `min-w-0 flex-1 ${c.top ? 'self-start' : ''}` : undefined}>
                 <div className={label}>{c.label}</div>
                 {c.body ?? (
                   <>

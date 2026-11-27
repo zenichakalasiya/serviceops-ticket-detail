@@ -3706,5 +3706,62 @@ at `http://10.20.40.92:8088` (key in `scripts/build-vm-data.mjs`) with OUR compo
   The separate small charts (G5 rows, G7 heatmap, G8 tiles) were REMOVED: G5 = each line on its own scale (% of its
   total) · G7 = new-per-day bars side by side · G8 = big numbers in a strip over the chart. G4 (and G8) fill each line's
   area with a top-down gradient (strongest under the line). Do not bring back one-chart-per-value layouts.
+- **CVE › EPSS card (26 Nov 2026, after the publish — LOCAL only until Zeni says push):** no "FIRST · date" on the
+  card's right, and NO "Highest in 30 days" tile. The highest point is a dot ON the trend line (in its EPSS band
+  colour) with a small "Highest 99.9% · Nov 21" label; the label hides while hovering the chart. The score tile is full width.
+- **Vulnerability (New), 27 Nov 2026 (Zeni) — LOCAL only until she says push.**
+  - **Priority cell:** P0 and P1 are a tinted box (like a count), P2–P4 keep the dot — `PrioDot` (VmShared) and the
+    `x_prio` cell (TicketTable). Severity keeps its dots.
+  - **Endpoints listing:** only Exploited CVEs and High-Risk CVEs are highlighted; Fixes / Total / OS / Software counts
+    are plain grey numbers (no chip). Default order = Exploited high→low, then High-Risk high→low (`endpointRows`).
+  - **Patches tab (CVE page AND Endpoint page) = two sub-tabs:** **Deployable Patches** (ID, checkbox, one Deploy
+    Patch for the ticked ones) | **Manual Patches** (NO ID — a manual patch has none; the row starts from its name, no
+    checkbox, not clickable). Each has a drawn empty state (`PatchEmpty`). On the Endpoint page a "no fix yet" action is
+    NOT a patch and left the tab (it is under Vulnerabilities › Fix: No fix yet), so the tab count dropped.
+  - **Every grid tab has an export icon** at the toolbar's right (`GridExport` in VmShared = the Audit Trail download
+    popup, PDF | CSV): CVE Patches + Affected Assets, Endpoint Vulnerabilities / Affected Software / Patches. NOT on the
+    Remediation / Deployment tabs (the product's `PatchInstallationTab`).
+  - **From / To uses the product's `DateField`** (calendar + time popup) in the Audit Trail filter's container: the
+    trend chart's `TrendRange` replaced the dashboard's TimeRangePopover; quick ranges are day-or-longer only.
+  - **CVE Overview:** Risk indicators is back, as a card in CWE's old place (section "Risk indicators and advisories";
+    Known exploits expands its links); CWE information is under the Timeline in the right panel; Timeline is LATEST
+    first. EPSS: more room between the trend row and the peak label.
+  - **CVSS card steps through versions** with arrows beside the title (first = right arrow only, last = left only).
+    ⚠️ SAMPLE: the scan has 3.1 only; 4.0 (CVEs from 2023) and 2.0 (before 2016) are DERIVED in `cvssVersions`.
+  - Endpoint page header no longer shows "Urgent (P0–P2)".
+- **Vulnerability (New), 27 Nov 2026, later (LOCAL only):**
+  - **How to fix it has three looks awaiting Zeni's pick** — H1 | H2 | H3 pill in the card (localStorage
+    `vmHowToFixUi`): H1 = the sections (current) · H2 = one clickable card per kind (tag · count · one line) · H3 =
+    count tiles (the two patch kinds side by side, workaround / no fix wide). Items come from `fixItems`; Deploy Patch /
+    Manual Patch open the Patches tab on THAT sub-tab, Manual Workaround opens the software list.
+  - **"Latest" tag:** a CVE whose patch arrived in the last `LATEST_TAG_DAYS` (7) days wears a green Latest tag beside
+    "Yes" in Patch Availability; hovering it says when the patch arrived and how many days the tag has left
+    (`x_latestTip`). `x_newFix` now means exactly that. ⚠️ Arrival dates are still SAMPLE (`fixArrival`, now 0–27 days).
+  - **Dashboard strip:** the green sentence is about THIS WEEK, and carries four weekly bars (3 wks ago → this wk):
+    green = CVEs that went from no fix to patch available, dark cap = the zero-days among them; a bar opens the list
+    for that week (hidden attr `x_fixWeek`).
+  - **Detected CVEs listing:** Exploited (KEV) and Patch Availability are plain grey text; the CVSS score uses the
+    detail page's four tones (`cvssColor`: Critical red · High orange · Medium yellow · Low green) across `vm-*` lists.
+  - The zero-day banner no longer shows the CISA due date.
+- **Detected CVEs KPI looks, 27 Nov 2026 (LOCAL only) — corrects the B1 / B2 notes above:** B, B1 and B2 all draw the
+  same RAIL (one rounded bar cut into slices; B1 used to draw separate pills). The "Fixes Available" progress card is
+  GONE from B2 — the fourth card is "No Fix Yet, by Priority" in every look. **B2 = the rail + ONLY the critical slices
+  written under it** as words and a number, no dots (`Group.crit`): P0 · P1 | >90 days · 30–90 days | P0–P2 |
+  EPSS 50%+; each is a button that filters the list.
+- **Detected CVEs KPIs, 27 Nov 2026 (latest, LOCAL only) — supersedes the bullet above on the fourth card:** the fourth
+  card is **Fixes Available** in EVERY look ("14,832 of 18,732", green progress bar, "have a fix" / "3,900 with no fix",
+  `Group.fix`); "No Fix Yet, by Priority" is gone. The critical numbers have three drawings awaiting Zeni's pick —
+  pill A | B | B1 | B2 | B3 | B4 | D: **B2** plain words under the rail · **B3** tinted count chips under the rail ·
+  **B4** large figures beside the total, over the rail. The How to fix it H1 | H2 | H3 switch sits beside the
+  "CVE Properties" panel title (`VmDetailShell panelExtra`).
+- **Detected CVEs KPIs, alignment + B5 / B6 (27 Nov 2026, LOCAL only):** every card is title → number row → rail row
+  → what is under it, on the SAME lines across the strip (`numRow` in `KpiBody`, one fixed height per look; the card
+  pins its content to the top via the new opt-in `StatCard.top`). Zero-days shows its number at the same size and its
+  one line where the others have the rail. Pill is A | B | B1…B6 | D: **B5** = B4's figures as small FILLED tiles ·
+  **B6** = the same as small OUTLINED boxes. How to fix it gained **H4** = H2's cards with no outline, a soft grey fill.
+- **KPI polish, 27 Nov 2026 (LOCAL only):** B2's critical names carry a dot in the slice's own colour (`crit.dot`).
+  In B4 / B5 / B6 the number row is a fixed 44px with 6px of air under the title, and EVERY card ends at its rail, so
+  the bottom padding equals the top: the Fixes Available card shows "with no fix" as the figure beside its total
+  (`figs`) and drops its legend row there; Zero-days' line takes the rail's exact height. H4's fill is lighter (#F9FAFC).
 - Not built from the reference: Scan Now, running a fix on the local computer (the link is view-only), History tab, Central server page.
 - Open with Zeni: "redirect to the listing page of that ID" was read as "open that record's page";   sidebar name/placement; whether this becomes a module version (NOT added to versions.json).

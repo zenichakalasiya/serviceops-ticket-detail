@@ -18,7 +18,7 @@ import { useVmCveUi, useVmEpUi, useVmFunnelUi, useVmKpiUi, VM_CVE_UIS, VM_EP_UIS
 import { VmEndpointDashboard } from './VmEndpointDashboard';
 import type { VmKpiUi } from './vmCveUi';
 import {
-  cveFixPath, cveTitle, EPSS_BANDS, epssBand, fixArrival, FIX_CATEGORY, PRIO_COLOR, PRIO_TONE, PRIOS, PUB_AGE_BANDS, pubAge, fixKb, fixReleased, fixSeverity, fmtPct, isExploitedWild, isZeroDay, sevLabel, toDate, VM_CVES, VM_ENDPOINTS, VM_NOW, VM_PATCHES,
+  cveFixPath, cveTitle, EPSS_BANDS, epssBand, fixArrival, fixWeek, fmtDay, LATEST_TAG_DAYS, FIX_CATEGORY, PRIO_COLOR, PRIO_TONE, PRIOS, PUB_AGE_BANDS, pubAge, fixKb, fixReleased, fixSeverity, fmtPct, isExploitedWild, isZeroDay, sevLabel, toDate, VM_CVES, VM_ENDPOINTS, VM_NOW, VM_PATCHES,
 } from './vmData';
 import {
   takeVmDrill, VM_CVE_FILTER_ATTRS, VM_CVE_QUICK_FILTERS, VM_ENDPOINT_FILTER_ATTRS, VM_ENDPOINT_QUICK_FILTERS, VM_FIX_FILTER_ATTRS, VM_FIX_QUICK_FILTERS,
@@ -38,7 +38,8 @@ const OS_LABEL: Record<string, string> = { windows: 'Windows', linux: 'Linux', d
 const cvssBand = (n: number) => (n >= 9 ? 'Critical (9.0+)' : n >= 7 ? 'High (7.0–8.9)' : n >= 4 ? 'Medium (4.0–6.9)' : n > 0 ? 'Low (0.1–3.9)' : 'Not scored');
 
 /* ── Endpoints ─────────────────────────────────────────────────────────────── */
-const endpointRows = (): Ticket[] => VM_ENDPOINTS.map((e) => {
+/* Default order (Zeni, 27 Nov 2026): Exploited CVEs high to low, then High-Risk CVEs high to low. */
+const endpointRows = (): Ticket[] => [...VM_ENDPOINTS].sort((a, b) => b.kev - a.kev || b.urgent - a.urgent || b.total - a.total).map((e) => {
   const scanned = toDate(e.scannedAt);
   return row(e.id, e.name, scanned, {
     x_ip: e.ip || '—', x_os: OS_LABEL[e.os] ?? e.os, x_osName: e.osName, x_arch: e.arch, x_osVersion: e.osVersion,
@@ -104,14 +105,16 @@ export function VmEndpointsPage({ onNavigate }: { onNavigate?: (page: string) =>
 
 /* ── Detected CVEs ─────────────────────────────────────────────────────────── */
 const cveRows = (): Ticket[] => VM_CVES.map((c) => {
-  const published = toDate(c.published);
+  const published = toDate(c.published), fa = fixArrival(c);
   return row(c.id, cveTitle(c), published, {
     x_prio: c.priority, x_severity: sevLabel(c.severity), x_cvss: c.cvss, x_epss: fmtPct(c.epss),
     x_exploit: yn(c.kev), x_impacted: c.endpoints, x_patchAvail: yn(c.fixAvailable), x_vulnType: c.type,
     x_pubDate: published, x_firstFound: toDate(c.firstFound), x_software: c.software.join(', '),
     x_urgentYN: yn(['P0', 'P1', 'P2'].includes(c.priority)), x_hasExploits: yn(c.exploitCount), x_zd: yn(isZeroDay(c)),
     x_detections: c.endpoints, x_wild: yn(isExploitedWild(c)),
-    x_epssBand: epssBand(c.epss), x_newFix: yn(fixArrival(c)), x_fixArrived: fixArrival(c)?.date ?? null, x_wasZd: yn(fixArrival(c)?.wasZeroDay), x_pubAge: pubAge(c), x_fixPath: cveFixPath(c),
+    x_epssBand: epssBand(c.epss), /* "Latest": its patch arrived in the last LATEST_TAG_DAYS days — the tag on Patch Availability, and what "Fix Just Arrived" filters. */
+    x_newFix: yn(fa && fa.daysAgo < LATEST_TAG_DAYS), x_fixArrived: fa?.date ?? null, x_wasZd: yn(fa?.wasZeroDay), x_fixWeek: fa ? fixWeek(fa.daysAgo) : '',
+    x_latestTip: fa && fa.daysAgo < LATEST_TAG_DAYS ? `Patch arrived on ${fmtDay(fa.date.toISOString())}${fa.wasZeroDay ? ' (it was a zero-day)' : ''}. This tag stays for ${LATEST_TAG_DAYS} days: ${LATEST_TAG_DAYS - fa.daysAgo} more day${LATEST_TAG_DAYS - fa.daysAgo === 1 ? '' : 's'}.` : '', x_pubAge: pubAge(c), x_fixPath: cveFixPath(c),
     ...(isZeroDay(c) ? { x_nameTag: 'Zero-day', x_nameTagTip: 'Exploited in the wild, and no fix exists yet' } : {}),
   });
 });
@@ -122,7 +125,8 @@ const cveRows = (): Ticket[] => VM_CVES.map((c) => {
 type Pick = (rules: Rule[]) => void;
 /** One slice of a card: `bg`/`fg` tint a count block, `c` is its solid colour in a bar or ring. */
 type Block = { label: string; n: number; bg: string; fg: string; c: string; rules: Rule[]; tip?: string };
-type Group = { label: string; value: number; color?: string; blocks: Block[]; filter?: Rule[]; hint: string; /** A card with no slices says this under its number. */ note?: string; /** Look B2 draws this card as progress: `done` of `all` have a fix. */ fix?: { done: number; all: number; label: string; doneRules: Rule[] } };
+type Group = { label: string; value: number; color?: string; blocks: Block[]; filter?: Rule[]; hint: string; /** A card with no slices says this under its number. */ note?: string; /** Look B2 draws this card as progress: `done` of `all` have a fix. */ fix?: { done: number; all: number; label: string; doneRules: Rule[] };
+  /** Look B2: the only slices written under the rail — the critical ones, as words and a number. */ crit?: { label: string; n: number; rules: Rule[]; tip?: string; /** chip tint and figure colour (B3 / B4) */ bg?: string; fg?: string; /** the slice's own colour, as a dot before its name (B2) */ dot?: string }[] };
 
 /* The five looks of ONE card (vmCveUi VM_KPI_UIS). Every slice is a button in all of them. */
 const stop = { onKeyDown: (e: React.KeyboardEvent) => e.stopPropagation() };
@@ -147,8 +151,20 @@ function KpiBody({ g, look, onPick }: { g: Group; look: VmKpiUi; onPick: Pick })
       ))}
     </div>
   );
-  /* A card with nothing to divide (Zero-days): the number, large, and one plain line — the same
-     height as its neighbours, in every look. */
+  /* ALIGNMENT (Zeni, 27 Nov 2026): every card is title → number row → rail row → what is under it, on the
+     same lines across the strip. The number row is one fixed height per look (taller where figures sit
+     beside the total), and the card pins its content to the top (`StatCard.top`). */
+  const beside = look === 'b4' || look === 'b5' || look === 'b6';
+  const numRow = (left: React.ReactNode, right?: React.ReactNode) => <div className={`flex items-end justify-between gap-3 ${beside ? 'mt-1.5 h-[44px]' : ''}`}>{left}{right}</div>;
+  /* A card with nothing to divide (Zero-days): the number, and one plain line where the others have their rail. */
+  if (!g.blocks.length && look !== 'd') {
+    return (
+      <>
+        {numRow(total(g))}
+        {g.note && <div className={`mt-2.5 flex items-center gap-1.5 whitespace-nowrap text-[11.5px] leading-[1.3] text-[#64748B] ${beside ? 'h-2.5' : 'min-h-2.5'}`}><span className="size-2 flex-shrink-0 rounded-full" style={{ backgroundColor: g.value ? (g.color ?? '#94A3B8') : '#CBD5E1' }} />{g.note}</div>}
+      </>
+    );
+  }
   if (!g.blocks.length) {
     return (
       <div className={look === 'd' ? 'mt-2 flex min-h-[108px] flex-col justify-center' : ''}>
@@ -157,23 +173,95 @@ function KpiBody({ g, look, onPick }: { g: Group; look: VmKpiUi; onPick: Pick })
       </div>
     );
   }
-  /* B2's fix card: "N of M have a fix", one progress bar, and how many have none. Both ends are doors. */
-  if (look === 'b2' && g.fix) {
+  /* The rail: ONE rounded bar cut into slices (B, B1 and B2 all draw it — Zeni, 27 Nov 2026: B1 used
+     to draw separate rounded pills). */
+  const rail = (tips: boolean) => (
+    <div className="mt-2.5 flex h-2.5 gap-px overflow-hidden rounded-full bg-[#EEF2F6]">
+      {g.blocks.filter((b) => b.n).map((b) => tips ? (
+        <Tooltip key={b.label} delayDuration={0}>
+          <TooltipTrigger asChild>
+            <button type="button" aria-label={`${b.label}: ${b.n.toLocaleString()}`} onClick={pick(b)} {...stop} style={{ flex: share(b, g.blocks), backgroundColor: b.c }} className="h-full min-w-[6px] transition-opacity hover:opacity-75" />
+          </TooltipTrigger>
+          <TooltipContent side="bottom"><span className="flex items-center gap-1.5"><span className="size-2 rounded-full" style={{ backgroundColor: b.c }} /><b className="font-semibold">{b.label}</b><span className="tabular-nums">{b.n.toLocaleString()}</span></span></TooltipContent>
+        </Tooltip>
+      ) : <button key={b.label} type="button" title={`${b.label}: ${b.n.toLocaleString()}`} onClick={pick(b)} {...stop} style={{ flex: share(b, g.blocks), backgroundColor: b.c }} className="h-full min-w-[6px] transition-opacity hover:opacity-75" />)}
+    </div>
+  );
+  /* The fourth card in EVERY look (Zeni, 27 Nov 2026): how many CVEs have a fix out of the total, one
+     progress bar, and how many have none. It replaced "No Fix Yet, by Priority". Both ends are doors. */
+  type Fig = { label: string; n: number; rules: Rule[]; tip?: string; bg?: string; fg?: string; dot?: string };
+  const figBtn = (k: Fig, cls: string, body: React.ReactNode, style?: React.CSSProperties) => (
+    <button key={k.label} type="button" disabled={!k.n} title={k.tip ?? `Show these ${k.n.toLocaleString()} CVEs`} onClick={(ev) => { ev.stopPropagation(); onPick(k.rules); }} {...stop} className={`group ${cls} disabled:cursor-default disabled:opacity-60`} style={style}>{body}</button>
+  );
+  /* B4 = bare figures split by a hairline · B5 = filled tiles · B6 = outlined boxes */
+  const figs = (list: Fig[]) => {
+    const cls = look === 'b4' ? 'px-3 text-right first:pl-0 last:pr-0'
+      : `min-w-[58px] rounded-md px-2.5 py-1 text-center transition-shadow enabled:hover:shadow-[0_0_0_1.5px_#3D8BD0] ${look === 'b6' ? 'border border-[#E2E8F0] bg-white' : ''}`;
+    return (
+      <div className={`flex items-end ${look === 'b4' ? 'divide-x divide-[#E5E7EB]' : 'gap-1.5'}`}>
+        {list.map((k) => figBtn(k, cls, <><b className="block text-[15px] font-semibold leading-5 tabular-nums" style={{ color: k.fg ?? '#1E293B' }}>{k.n.toLocaleString()}</b><span className="block whitespace-nowrap text-[10.5px] leading-[14px] text-[#64748B] group-enabled:group-hover:text-[#3D8BD0]">{k.label}</span></>, look === 'b5' ? { backgroundColor: k.bg ?? '#F1F5F9' } : undefined))}
+      </div>
+    );
+  };
+  if (g.fix) {
     const f = g.fix, none = f.all - f.done;
     return (
       <>
-        <div className="mt-1 flex items-baseline gap-1.5">
-          <span className="text-[22px] font-semibold leading-7 tabular-nums text-[#1E293B]">{f.done.toLocaleString()}</span>
-          <span className="text-[12.5px] tabular-nums text-[#7B8FA5]">of {f.all.toLocaleString()}</span>
+        {numRow(
+          <div className="mt-1 flex items-baseline gap-1.5">
+            <span className="text-[22px] font-semibold leading-7 tabular-nums text-[#1E293B]">{f.done.toLocaleString()}</span>
+            <span className="text-[12.5px] tabular-nums text-[#7B8FA5]">of {f.all.toLocaleString()}</span>
+          </div>,
+          /* B4–B6: "with no fix" is the figure beside the total, so the card ends at its bar like the others */
+          beside ? figs([{ label: 'with no fix', n: none, rules: g.filter ?? [], tip: `Show the ${none.toLocaleString()} CVEs with no fix`, bg: '#FFFAEB', fg: '#B45309' }]) : undefined,
+        )}
+        <div className="mt-2.5 flex h-2.5 overflow-hidden rounded-full bg-[#E5E7EB]">
+          <button type="button" title={`Show the ${f.done.toLocaleString()} CVEs with a fix`} onClick={(ev) => { ev.stopPropagation(); onPick(f.doneRules); }} {...stop} style={{ width: `${f.all ? (f.done / f.all) * 100 : 0}%` }} className="h-full rounded-full bg-[#16A34A] transition-opacity hover:opacity-80" />
+          <button type="button" title={`Show the ${none.toLocaleString()} CVEs with no fix`} onClick={(ev) => { ev.stopPropagation(); onPick(g.filter ?? []); }} {...stop} className="h-full flex-1 transition-colors hover:bg-[#CBD5E1]" />
         </div>
-        <div className="mt-2 flex h-2.5 overflow-hidden rounded-full bg-[#E5E7EB]">
-          <button type="button" title={`Show the ${f.done.toLocaleString()} CVEs with a fix`} onClick={(e) => { e.stopPropagation(); onPick(f.doneRules); }} {...stop} style={{ width: `${f.all ? (f.done / f.all) * 100 : 0}%` }} className="h-full rounded-full bg-[#16A34A] transition-opacity hover:opacity-80" />
-          <button type="button" title={`Show the ${none.toLocaleString()} CVEs with no fix`} onClick={(e) => { e.stopPropagation(); onPick(g.filter ?? []); }} {...stop} className="h-full flex-1 transition-colors hover:bg-[#CBD5E1]" />
+        {!beside && <div className="mt-2.5 flex items-center justify-between gap-3">
+          <button type="button" onClick={(ev) => { ev.stopPropagation(); onPick(f.doneRules); }} {...stop} className="group flex items-center gap-1.5 text-[12px]"><span className="size-2 rounded-full bg-[#16A34A]" /><span className="text-[#64748B] group-hover:text-[#3D8BD0] group-hover:underline">{f.label}</span></button>
+          <button type="button" disabled={!none} onClick={(ev) => { ev.stopPropagation(); onPick(g.filter ?? []); }} {...stop} className="group flex items-baseline gap-1.5 text-[12px] disabled:cursor-default"><b className="text-[13px] font-semibold tabular-nums text-[#B45309]">{none.toLocaleString()}</b><span className="text-[#64748B] group-enabled:group-hover:text-[#3D8BD0] group-enabled:group-hover:underline">with no fix</span></button>
+        </div>}
+      </>
+    );
+  }
+  /* B2 · B3 · B4 (Zeni, 27 Nov 2026): the rail as it is, and ONLY the critical slices with their number —
+     three drawings of the same figures. A hover on the rail still names every slice.
+       B2 = words      "P0 5   P1 97" under the rail, plain text
+       B3 = chips      the same as tinted count chips under the rail
+       B4 = figures    large figures beside the total, each over its name; the rail under both
+       B5 = tiles      B4's figures as small FILLED tiles (the slice's own tint)
+       B6 = boxes      B4's figures as small OUTLINED boxes */
+  const crit = g.crit ?? [];
+  const critBtn = figBtn;
+  if (look === 'b2') {
+    return (
+      <>
+        {total(g)}
+        {rail(true)}
+        <div className="mt-2.5 flex flex-wrap gap-x-5 gap-y-1">
+          {crit.map((k) => critBtn(k, 'flex items-center gap-1.5 whitespace-nowrap text-[12px]', <><span className="size-2 flex-shrink-0 rounded-full" style={{ backgroundColor: k.dot ?? k.fg ?? '#94A3B8' }} /><span className="text-[#64748B] group-enabled:group-hover:text-[#3D8BD0] group-enabled:group-hover:underline">{k.label}</span><b className="text-[13px] font-semibold tabular-nums text-[#1E293B]">{k.n.toLocaleString()}</b></>))}
         </div>
-        <div className="mt-2.5 flex items-center justify-between gap-3 text-[11.5px]">
-          <button type="button" onClick={(e) => { e.stopPropagation(); onPick(f.doneRules); }} {...stop} className="group flex items-center gap-1.5 text-[11.5px]"><span className="size-2 rounded-full bg-[#16A34A]" /><span className="text-[#64748B] group-hover:text-[#3D8BD0] group-hover:underline">{f.label}</span></button>
-          <button type="button" disabled={!none} onClick={(e) => { e.stopPropagation(); onPick(g.filter ?? []); }} {...stop} className="group flex items-center gap-1.5 text-[11.5px] disabled:cursor-default"><b className="font-semibold tabular-nums text-[#B45309]">{none.toLocaleString()}</b><span className="text-[#64748B] group-enabled:group-hover:text-[#3D8BD0] group-enabled:group-hover:underline">with no fix</span></button>
+      </>
+    );
+  }
+  if (look === 'b3') {
+    return (
+      <>
+        {total(g)}
+        {rail(true)}
+        <div className="mt-2.5 flex flex-wrap gap-1.5">
+          {crit.map((k) => critBtn(k, 'inline-flex h-6 items-center gap-1.5 whitespace-nowrap rounded-sm px-2 text-[11.5px] font-medium transition-shadow enabled:hover:shadow-[0_0_0_1.5px_#3D8BD0]', <>{k.label}<b className="text-[12.5px] font-semibold tabular-nums">{k.n.toLocaleString()}</b></>, { backgroundColor: k.bg ?? '#F1F5F9', color: k.fg ?? '#364658' }))}
         </div>
+      </>
+    );
+  }
+  if (beside) {
+    return (
+      <>
+        {numRow(total(g), figs(crit))}
+        {rail(true)}
       </>
     );
   }
@@ -181,26 +269,15 @@ function KpiBody({ g, look, onPick }: { g: Group; look: VmKpiUi; onPick: Pick })
     return (
       <>
         {total(g)}
-        <div className="mt-3 flex h-3 gap-0.5">
-          {g.blocks.filter((b) => b.n).map((b) => (
-            <Tooltip key={b.label} delayDuration={0}>
-              <TooltipTrigger asChild>
-                <button type="button" aria-label={`${b.label}: ${b.n.toLocaleString()}`} onClick={pick(b)} {...stop} style={{ flex: share(b, g.blocks), backgroundColor: b.c }} className="h-full min-w-[8px] rounded-sm transition-transform hover:scale-y-[1.35]" />
-              </TooltipTrigger>
-              <TooltipContent side="bottom"><span className="flex items-center gap-1.5"><span className="size-2 rounded-full" style={{ backgroundColor: b.c }} /><b className="font-semibold">{b.label}</b><span className="tabular-nums">{b.n.toLocaleString()}</span></span></TooltipContent>
-            </Tooltip>
-          ))}
-        </div>
+        {rail(true)}
       </>
     );
   }
-  if (look === 'b' || look === 'b2') {
+  if (look === 'b') {
     return (
       <>
         {total(g)}
-        <div className="mt-2 flex h-2.5 gap-px overflow-hidden rounded-full bg-[#EEF2F6]">
-          {g.blocks.filter((b) => b.n).map((b) => <button key={b.label} type="button" title={`${b.label}: ${b.n.toLocaleString()}`} onClick={pick(b)} {...stop} style={{ flex: share(b, g.blocks), backgroundColor: b.c }} className="h-full min-w-[6px] transition-opacity hover:opacity-75" />)}
-        </div>
+        {rail(false)}
         {legend()}
       </>
     );
@@ -289,8 +366,13 @@ const cveGroups = (rows: Ticket[]): Group[] => {
   const RED = [['#F4A6A0', '#7A271A', '#B42318'], ['#F8C4BF', '#912018', '#E0584C'], ['#FBDAD7', '#B42318', '#F0948B'], ['#FEECEA', '#B42318', '#F8C4BF']];
   return [
     { label: 'Distinct CVEs by Priority', value: rows.length, hint: 'Show every detected CVE',
+      crit: (['P0', 'P1'] as const).map((p) => ({ label: p, n: of((t) => has(t, 'x_prio', p)), rules: [r1('x_prio', p)], bg: PRIO_TONE[p].bg, fg: PRIO_TONE[p].text, dot: PRIO_COLOR[p] })),
       blocks: PRIOS.map((p) => ({ label: p, n: of((t) => has(t, 'x_prio', p)), bg: PRIO_TONE[p].bg, fg: PRIO_TONE[p].text, c: PRIO_COLOR[p], rules: [r1('x_prio', p)] })) },
     { label: 'Exploited in the Wild, by Time Public', value: wild.length, color: wild.length ? '#DC2626' : undefined, hint: 'Show the CVEs being exploited', filter: [r1('x_wild', 'Yes')],
+      crit: [
+        { label: '>90 days', n: wild.filter((t) => has(t, 'x_pubAge', PUB_AGE_BANDS[0])).length, rules: [r1('x_wild', 'Yes'), r1('x_pubAge', PUB_AGE_BANDS[0])], tip: 'Exploited, and public for more than 90 days', bg: '#FEE4E2', fg: '#912018', dot: RED[0][2] },
+        { label: '30–90 days', n: wild.filter((t) => has(t, 'x_pubAge', PUB_AGE_BANDS[1]) || has(t, 'x_pubAge', PUB_AGE_BANDS[2])).length, rules: [r1('x_wild', 'Yes'), r1('x_pubAge', PUB_AGE_BANDS[1], PUB_AGE_BANDS[2])], tip: 'Exploited, and public for 30 to 90 days', bg: '#FEF3F2', fg: '#B42318', dot: RED[1][2] },
+      ],
       blocks: PUB_AGE_BANDS.map((b, i) => ({ label: ['>90d', '60–90d', '30–60d', '<30d'][i], n: wild.filter((t) => has(t, 'x_pubAge', b)).length, bg: RED[i][0], fg: RED[i][1], c: RED[i][2], rules: [r1('x_wild', 'Yes'), r1('x_pubAge', b)], tip: `Exploited, and public for ${b.toLowerCase()}` })) },
     { label: 'Zero-days', value: zd, color: zd ? '#DC2626' : undefined, hint: 'Show the zero-days', filter: [r1('x_zd', 'Yes')],
       /* ⚠️ No split (Zeni, 26 Nov 2026): a zero-day is one count. The card shows the number and one line. */
@@ -303,6 +385,7 @@ const cveGroups = (rows: Ticket[]): Group[] => {
         { label: 'P4', n: noFix.filter((t) => has(t, 'x_prio', 'P4')).length, bg: PRIO_TONE.P4.bg, fg: PRIO_TONE.P4.text, c: PRIO_COLOR.P4, rules: [r1('x_patchAvail', 'No'), r1('x_prio', 'P4')] },
       ] },
     { label: 'Likely Exploited (EPSS 10%+)', value: likely, color: likely ? '#C4320A' : undefined, hint: 'Show the CVEs with an EPSS score of 10% or more', filter: [r1('x_epssBand', EPSS_BANDS[0].label, EPSS_BANDS[1].label)],
+      crit: [{ label: 'EPSS 50%+', n: band(EPSS_BANDS[0].label), rules: [r1('x_epssBand', EPSS_BANDS[0].label)], tip: 'EPSS score of 50% or more', bg: '#FEE4E2', fg: '#912018', dot: '#B42318' }],
       blocks: EPSS_BANDS.map((b, i) => ({ label: ['50%+', '10–50%', '1–10%', '<1%'][i], n: band(b.label), bg: ['#F8C4BF', '#FBDAD7', '#FFEAD5', '#F2F4F7'][i], fg: ['#912018', '#B42318', '#C4320A', '#475467'][i], c: ['#B42318', '#EF6820', '#F5B041', '#CBD5E1'][i], rules: [r1('x_epssBand', b.label)], tip: `EPSS: ${b.label.toLowerCase()}` })) },
   ];
 };
@@ -312,7 +395,8 @@ const cveGroups = (rows: Ticket[]): Group[] => {
 const cveCards = (rows: Ticket[], onPick: Pick, look: VmKpiUi): StatCard[] => {
   const groups = cveGroups(rows);
   if (look === 'e') return [{ label: 'Detected vulnerabilities at a glance', value: '', sub: '', static: true, body: <KpiStrip groups={groups} onPick={onPick} /> }];
-  return groups.map((g) => ({ label: look === 'b2' && g.fix ? 'Fixes Available' : g.label, value: g.value, sub: '', hint: g.hint, filter: g.filter, body: <KpiBody g={g} look={look} onPick={onPick} /> }));
+  return groups.map((g) => ({ label: g.fix ? 'Fixes Available' : g.label, value: g.value, sub: '', hint: g.hint, filter: g.filter, top: look !== 'd' && look !== 'a', body: <KpiBody g={g} look={look} onPick={onPick} /> }));
+
 };
 
 /* Detected CVEs opens on its LIST (Zeni, 26 Nov 2026; it opened on the DASHBOARD from 25 Nov): the manager sees what needs doing

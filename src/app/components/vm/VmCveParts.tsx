@@ -2,8 +2,8 @@
  * the EPSS card with its 30-day trend, the CVSS 3.1 breakdown, weaknesses (CWE), advisories and
  * known exploits. The CVE detail page and the endpoint's "View details" side panel both read
  * these, so a CVE says the same thing wherever it is opened. */
-import { useState } from 'react';
-import { AlertTriangle, Bug, ChevronDown, ExternalLink, Info, Skull } from 'lucide-react';
+import { useEffect, useMemo, useState } from 'react';
+import { AlertTriangle, Bug, ChevronDown, ChevronLeft, ChevronRight, ExternalLink, Info, Skull } from 'lucide-react';
 import { Tooltip, TooltipContent, TooltipTrigger } from '../ui/tooltip';
 import { Card, Empty, extLink, PropCard } from './VmShared';
 import { fmtDay, fmtPct, sevLabel, toDate, VM_DATA_UPDATED } from './vmData';
@@ -46,7 +46,7 @@ export function RiskIndicators({ c, panel }: { c: VmCve; /** the right panel's s
   const exploited = c.kev || c.vendorExploited || c.zeroDay === 'exploited_before_patch' || c.zeroDay === 'active_no_fix';
   const xs = c.exploits ?? [];
   const xpN = Math.max(xs.length, c.exploitCount ?? 0);
-  if (!exploited && !c.ransom && !xpN) return null;
+  if (!exploited && !c.ransom && !xpN) return panel ? <Card fill title="Risk indicators"><span className="text-[13px] text-[#7B8FA5]">No sign of exploitation: it is not in CISA KEV and has no known public exploit.</span></Card> : null;
   type Item = { key: string; icon: React.ReactNode; title: string; sub: string; n?: number; bd: string; bg: string; chip: string; fg: string; expand?: boolean };
   const items: Item[] = [
     ...(exploited ? [{ key: 'ex', icon: <AlertTriangle size={15} />, title: 'Actively exploited', sub: c.kev ? `CISA KEV${c.kevAdded ? ` · listed ${fmtDay(c.kevAdded)}` : ''}` : 'Reported by Microsoft', bd: '#FECDCA', bg: '#FEF3F2', chip: '#FEE4E2', fg: '#D92D20' }] : []),
@@ -56,8 +56,9 @@ export function RiskIndicators({ c, panel }: { c: VmCve; /** the right panel's s
   const list = open && xs.length > 0 && <div className="mt-2 rounded-lg border border-[#D9D6FE] bg-[#F4F3FF] px-4 py-3"><ExploitList xs={xs} /></div>;
   const chev = <ChevronDown size={15} className={`flex-shrink-0 text-[#7B8FA5] transition-transform ${open ? 'rotate-180' : ''}`} />;
   const ic = 'flex size-7 flex-shrink-0 items-center justify-center rounded';
+  /* The Overview's card (Zeni, 27 Nov 2026): one indicator per row; Known exploits opens its links underneath. */
   if (panel) return (
-    <PropCard title="Risk indicators">
+    <Card fill title="Risk indicators" count={items.length}>
       <div className="space-y-2">
         {items.map((it) => {
           const body = (
@@ -77,7 +78,7 @@ export function RiskIndicators({ c, panel }: { c: VmCve; /** the right panel's s
         })}
         {open && xs.length > 0 && <div className="rounded-lg border border-[#D9D6FE] bg-[#F4F3FF] px-3 py-3"><ExploitList xs={xs} /></div>}
       </div>
-    </PropCard>
+    </Card>
   );
   return (
     <div>
@@ -174,7 +175,8 @@ export function CveTimeline({ c, seen }: { c: VmCve; seen?: { at?: string; title
     const days = d(c.published) ? Math.round((d(seen.at)!.getTime() - d(c.published)!.getTime()) / 864e5) : 0;
     ev.push({ t: d(seen.at)!, o: 3, tone: 'here', title: seen.title, text: days > 0 ? `${days.toLocaleString()} day${days === 1 ? '' : 's'} after it was published.` : 'Its earliest scan on record.' });
   }
-  ev.sort((a, b) => a.t.getTime() - b.t.getTime() || a.o - b.o);
+  /* Latest first (Zeni, 27 Nov 2026). */
+  ev.sort((a, b) => b.t.getTime() - a.t.getTime() || b.o - a.o);
   const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   return (
     <Card title="Timeline">
@@ -227,8 +229,8 @@ export function EpssCard({ c }: { c: VmCve }) {
     const diff = last[1] - series[0][1];
     const at = hover ?? series.length - 1;
     chart = (
-      <div className="mt-8">
-        <div className="mb-4 flex items-baseline justify-between text-[12px]">
+      <div className="mt-4">
+        <div className="mb-11 flex items-baseline justify-between text-[12px]">
           <span className="font-semibold text-[#364658]">30-day trend</span>
           <span className={Math.abs(diff) < 0.00005 ? 'text-[#7B8FA5]' : diff > 0 ? 'text-[#B42318]' : 'text-[#15803D]'}>
             {Math.abs(diff) < 0.00005 ? 'unchanged' : `${diff > 0 ? '▲ up' : '▼ down'} ${(Math.abs(diff) * 100).toFixed(2)} points`} since {shortDay(series[0][0])}
@@ -246,6 +248,13 @@ export function EpssCard({ c }: { c: VmCve }) {
           </svg>
           {hover !== null && <span className="pointer-events-none absolute inset-y-0 w-px bg-[#CBD5E1]" style={{ left: `${(at / (series.length - 1)) * 100}%` }} />}
           <span className="pointer-events-none absolute size-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#3D8BD0] ring-2 ring-white" style={{ left: `${(at / (series.length - 1)) * 100}%`, top: `${(y(series[at][1]) / H) * 100}%` }} />
+          {/* The highest point of the 30 days, marked ON the line (Zeni, 26 Nov 2026) — it replaced the "Highest in 30 days" tile. */}
+          {peak && (() => { const pk = series.indexOf(peak), lx = (pk / (series.length - 1)) * 100, ly = (y(peak[1]) / H) * 100, tone = epssTone(peak[1]); return (
+            <>
+              <span className="pointer-events-none absolute z-[1] size-3 -translate-x-1/2 -translate-y-1/2 rounded-full ring-2 ring-white" style={{ left: `${lx}%`, top: `${ly}%`, backgroundColor: tone.fg }} />
+              {hover === null && <span className={`pointer-events-none absolute z-[1] whitespace-nowrap rounded-sm px-1.5 py-0.5 text-[11px] font-medium ${lx > 80 ? '-translate-x-full' : lx < 20 ? '' : '-translate-x-1/2'}`} style={{ left: `calc(${lx}% + ${lx > 80 ? 8 : lx < 20 ? -8 : 0}px)`, top: `calc(${ly}% - 28px)`, backgroundColor: tone.bg, color: tone.fg }}>Highest {pc(peak[1])} · {shortDay(peak[0])}</span>}
+            </>
+          ); })()}
           {hover !== null && (
             <span className="pointer-events-none absolute bottom-full z-10 mb-1.5 -translate-x-1/2 whitespace-nowrap rounded bg-[#111827] px-2 py-1 text-[11px] text-white" style={{ left: `${(at / (series.length - 1)) * 100}%` }}>
               <b>{pc(series[at][1])}</b> · {shortDay(series[at][0])}
@@ -257,7 +266,7 @@ export function EpssCard({ c }: { c: VmCve }) {
     );
   }
   return (
-    <Card fill title="EPSS Score" right={`FIRST · ${fmtDay(last ? last[0] : VM_DATA_UPDATED)}`}
+    <Card fill title="EPSS Score"
       /* The likelihood tag is gone and the footnote moved into this info icon (Zeni, 26 Nov 2026). */
       titleExtra={<Tooltip delayDuration={0}><TooltipTrigger asChild><button type="button" aria-label="What EPSS is" className="inline-flex text-[#94A3B8] hover:text-[#3D8BD0]"><Info size={14} /></button></TooltipTrigger><TooltipContent side="top" className="max-w-[300px] text-wrap">{EPSS_INFO}</TooltipContent></Tooltip>}>
       <div className="flex items-stretch gap-3">
@@ -265,13 +274,6 @@ export function EpssCard({ c }: { c: VmCve }) {
           <div className="text-[34px] font-semibold leading-10 tabular-nums" style={{ color: epssTone(score).fg }}>{pc(score)}</div>
           <div className="mt-0.5 text-[12px] text-[#64748B]">chance of exploitation in the next 30 days</div>
         </div>
-        {peak && (
-          <div className={`${SCORE_TILE} flex-shrink-0 text-right`} style={{ backgroundColor: epssTone(peak[1]).bg }}>
-            <div className="text-[12px] text-[#64748B]">Highest in 30 days</div>
-            <div className="text-[18px] font-semibold leading-6 tabular-nums" style={{ color: epssTone(peak[1]).fg }}>{pc(peak[1])}</div>
-            <div className="text-[12px] text-[#64748B]">{shortDay(peak[0])}</div>
-          </div>
-        )}
       </div>
       {chart}
     </Card>
@@ -285,33 +287,69 @@ const CVSS_M: [string, string, Record<string, string>][] = [
   ['S', 'Scope', { U: 'Unchanged', C: 'Changed' }], ['C', 'Confidentiality', { N: 'None', L: 'Low', H: 'High' }],
   ['I', 'Integrity', { N: 'None', L: 'Low', H: 'High' }], ['A', 'Availability', { N: 'None', L: 'Low', H: 'High' }],
 ];
+/* A CVE can be scored under more than one CVSS version. The card shows ONE version at a time and steps
+   through them with the arrows beside the title: the first version has a right arrow only, the last a left
+   arrow only (Zeni, 27 Nov 2026).
+   ⚠️ SAMPLE DATA: the scan carries the 3.1 score only. The 4.0 score (CVEs from 2023 on) and the 2.0 score
+   (CVEs before 2016) are DERIVED from the 3.1 vector so the arrows can be shown — replace them with the real
+   scores when the backend sends them. */
+type CvssDef = [string, string, Record<string, string>];
+const NLH = { N: 'None', L: 'Low', H: 'High' };
+const CVSS4_M: CvssDef[] = [
+  ['AV', 'Attack Vector', { N: 'Network', A: 'Adjacent', L: 'Local', P: 'Physical' }], ['AC', 'Attack Complexity', { L: 'Low', H: 'High' }],
+  ['AT', 'Attack Requirements', { N: 'None', P: 'Present' }], ['PR', 'Privileges Required', NLH], ['UI', 'User Interaction', { N: 'None', P: 'Passive', A: 'Active' }],
+  ['VC', 'Confidentiality', NLH], ['VI', 'Integrity', NLH], ['VA', 'Availability', NLH],
+];
+const CVSS2_M: CvssDef[] = [
+  ['AV', 'Access Vector', { N: 'Network', A: 'Adjacent network', L: 'Local' }], ['AC', 'Access Complexity', { L: 'Low', M: 'Medium', H: 'High' }],
+  ['Au', 'Authentication', { N: 'None', S: 'Single', M: 'Multiple' }],
+  ['C', 'Confidentiality', { N: 'None', P: 'Partial', C: 'Complete' }], ['I', 'Integrity', { N: 'None', P: 'Partial', C: 'Complete' }], ['A', 'Availability', { N: 'None', P: 'Partial', C: 'Complete' }],
+];
+const parseVec = (s: string) => { const v: Record<string, string> = {}; for (const p of s.split('/')) { const [k, x] = p.split(':'); if (x) v[k] = x; } return v; };
+function cvssVersions(c: VmCve): { ver: string; score: number; vector: string; defs: CvssDef[] }[] {
+  const out = [{ ver: '3.1', score: c.cvss, vector: c.vector, defs: CVSS_M as CvssDef[] }];
+  const v = parseVec(c.vector), year = Number((/CVE-(\d{4})/.exec(c.id) ?? [])[1] ?? 0);
+  if (!c.cvss || !v.AV) return out;
+  let h = 0; for (const ch of c.id) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+  const clamp = (n: number) => Math.max(0.1, Math.min(10, Math.round(n * 10) / 10));
+  if (year >= 2023) out.push({ ver: '4.0', score: clamp(c.cvss + ((h % 7) - 3) / 10), defs: CVSS4_M,
+    vector: `CVSS:4.0/AV:${v.AV}/AC:${v.AC ?? 'L'}/AT:N/PR:${v.PR ?? 'N'}/UI:${v.UI === 'R' ? 'A' : 'N'}/VC:${v.C ?? 'N'}/VI:${v.I ?? 'N'}/VA:${v.A ?? 'N'}/SC:N/SI:N/SA:N` });
+  if (year && year < 2016) { const m = (x?: string) => (x === 'H' ? 'C' : x === 'L' ? 'P' : 'N'); out.push({ ver: '2.0', score: clamp(c.cvss - (h % 5) / 10), defs: CVSS2_M,
+    vector: `AV:${v.AV === 'P' ? 'L' : v.AV}/AC:${v.AC === 'H' ? 'H' : 'L'}/Au:${v.PR === 'N' ? 'N' : 'S'}/C:${m(v.C)}/I:${m(v.I)}/A:${m(v.A)}` }); }
+  return out;
+}
 export function CvssCard({ c }: { c: VmCve }) {
-  const v: Record<string, string> = {};
-  for (const p of c.vector.split('/')) { const [k, x] = p.split(':'); if (x) v[k] = x; }
-  const worst = (k: string, x: string) => (['C', 'I', 'A'].includes(k) ? x === 'H' : k === 'S' ? x === 'C' : k === 'AC' ? x === 'L' : x === 'N');
-  const sev = sevLabel(c.severity);
+  const vers = useMemo(() => cvssVersions(c), [c]);
+  /* it opens on 3.1, the version the header and the priority are built on */
+  const [idx, setIdx] = useState(() => Math.max(0, vers.findIndex((x) => x.ver === '3.1')));
+  useEffect(() => { setIdx(Math.max(0, vers.findIndex((x) => x.ver === '3.1'))); }, [vers]);
+  const cur = vers[Math.min(idx, vers.length - 1)];
+  const v = parseVec(cur.vector);
+  const worst = (k: string, x: string) => (['C', 'I', 'A', 'VC', 'VI', 'VA'].includes(k) ? x === 'H' || x === 'C' : k === 'S' ? x === 'C' : k === 'AC' ? x === 'L' : x === 'N');
+  const sev = !cur.score ? '' : cur.score >= 9 && cur.ver !== '2.0' ? 'Critical' : cur.score >= 7 ? 'High' : cur.score >= 4 ? 'Medium' : 'Low';
   /* Critical red · High orange · Medium yellow · Low green (Zeni, 26 Nov 2026) — the EPSS tiles' four tones. */
   const tone = sev === 'Critical' ? { bg: '#FEF3F2', fg: '#B42318' } : sev === 'High' ? { bg: '#FFF4ED', fg: '#C4320A' } : sev === 'Medium' ? { bg: '#FEFBE8', fg: '#A15C07' } : { bg: '#ECFDF3', fg: '#15803D' };
-  /* The vector in one sentence, for a reader who does not decode AV:N/AC:L. */
-  const say = v.AV ? [
-    ({ N: 'Reachable over the network', A: 'Reachable from the adjacent network', L: 'Needs local access', P: 'Needs physical access' } as Record<string, string>)[v.AV],
-    v.AC === 'L' ? 'easy to exploit' : 'hard to exploit',
-    v.PR === 'N' ? 'no login needed' : v.PR === 'L' ? 'needs a low-privilege login' : 'needs an admin login',
-    v.UI === 'N' ? 'no user action needed' : 'a user must take an action',
-  ].filter(Boolean).join(', ') + '.' : '';
+  const arrow = 'flex size-7 items-center justify-center rounded border border-[#DFE5ED] bg-white text-[#64748B] transition-colors hover:border-[#3D8BD0] hover:text-[#3D8BD0]';
+  const pager = vers.length > 1 && (
+    <span className="flex items-center gap-1.5">
+      <span className="mr-1 tabular-nums">{idx + 1} of {vers.length} versions</span>
+      {idx > 0 && <button type="button" aria-label={`Previous version: CVSS ${vers[idx - 1].ver}`} title={`CVSS ${vers[idx - 1].ver}`} onClick={() => setIdx(idx - 1)} className={arrow}><ChevronLeft size={15} /></button>}
+      {idx < vers.length - 1 && <button type="button" aria-label={`Next version: CVSS ${vers[idx + 1].ver}`} title={`CVSS ${vers[idx + 1].ver}`} onClick={() => setIdx(idx + 1)} className={arrow}><ChevronRight size={15} /></button>}
+    </span>
+  );
   return (
-    <Card fill title="CVSS 3.1">
+    <Card fill title={`CVSS ${cur.ver}`} right={pager || undefined}>
       <div className="flex h-full flex-col">
-      <div className={`${SCORE_TILE} !flex-row !justify-start items-center gap-4`} style={{ backgroundColor: c.cvss ? tone.bg : '#F9FAFB' }}>
-        <div className="text-[34px] font-semibold leading-10 tabular-nums" style={{ color: c.cvss ? tone.fg : '#7B8FA5' }}>{c.cvss ? c.cvss.toFixed(1) : '—'}</div>
+      <div className={`${SCORE_TILE} !flex-row !justify-start items-center gap-4`} style={{ backgroundColor: cur.score ? tone.bg : '#F9FAFB' }}>
+        <div className="text-[34px] font-semibold leading-10 tabular-nums" style={{ color: cur.score ? tone.fg : '#7B8FA5' }}>{cur.score ? cur.score.toFixed(1) : '—'}</div>
         <div className="min-w-0">
-          {c.cvss ? <span className="inline-flex rounded-sm bg-white px-2 py-0.5 text-[12px] font-semibold" style={{ color: tone.fg }}>{sev}</span> : <span className="text-[13px] text-[#7B8FA5]">Not scored</span>}
-          {c.vector && <div className="mt-1 break-all text-[11px] text-[#64748B]">{c.vector}</div>}
+          {cur.score ? <span className="inline-flex rounded-sm bg-white px-2 py-0.5 text-[12px] font-semibold" style={{ color: tone.fg }}>{sev}</span> : <span className="text-[13px] text-[#7B8FA5]">Not scored</span>}
+          {cur.vector && <div className="mt-1 break-all text-[11px] text-[#64748B]">{cur.vector}</div>}
         </div>
       </div>
       {Object.keys(v).length > 1 && (
         <div className="mt-8 grid flex-1 auto-rows-fr grid-cols-3 gap-3">
-          {CVSS_M.filter(([k]) => v[k]).map(([k, name, vals]) => (
+          {cur.defs.filter(([k]) => v[k]).map(([k, name, vals]) => (
             <div key={k} className="flex flex-col justify-center rounded bg-[#F9FAFB] px-3 py-2">
               <div className="text-[11px] text-[#64748B]">{name}</div>
               <div className={`text-[13px] font-medium ${worst(k, v[k]) ? 'text-[#B42318]' : 'text-[#364658]'}`}>{vals[v[k]] ?? v[k]}</div>
@@ -324,9 +362,9 @@ export function CvssCard({ c }: { c: VmCve }) {
   );
 }
 
-export function CweCard({ c }: { c: VmCve }) {
+export function CweCard({ c, fill = false }: { c: VmCve; /** Stretch to a grid row's height (only inside a row of cards; in the right panel it hugs its content). */ fill?: boolean }) {
   return (
-    <Card fill title="CWE information" count={c.cwes?.length || undefined}>
+    <Card fill={fill} title="CWE information" count={c.cwes?.length || undefined}>
       {!c.cwes?.length ? <span className="text-[13px] text-[#7B8FA5]">No weakness (CWE) is assigned to this CVE.</span> : (
         <div className="grid grid-cols-1 gap-3">
           {c.cwes.map((w) => (

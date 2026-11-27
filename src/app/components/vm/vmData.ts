@@ -282,9 +282,14 @@ export const fixArrival = (c: VmCve): { daysAgo: number; date: Date; wasZeroDay:
   if (!c.fixAvailable || !(wasZeroDay || c.priority === 'P2')) return null;
   let h = 0; for (const ch of c.id) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
   if (h % 5 !== 0) return null;
-  const daysAgo = (h >>> 3) % 14;
+  const daysAgo = (h >>> 3) % 28;
   return { daysAgo, date: new Date(VM_NOW.getTime() - daysAgo * 864e5), wasZeroDay };
 };
+/** How long a CVE wears its "Latest" tag after its patch arrives (our rule — sample, like the arrival dates). */
+export const LATEST_TAG_DAYS = 7;
+/** The week a patch arrived in, counted back from today — the dashboard's four weekly bars. */
+export const FIX_WEEKS = ['This week', 'Last week', '2 weeks ago', '3 weeks ago'];
+export const fixWeek = (daysAgo: number) => FIX_WEEKS[Math.min(3, Math.floor(daysAgo / 7))];
 
 /** A patch's severity in the product's words, from the highest CVSS score among its CVEs. */
 export const fixSeverity = (n: number) => (n >= 9 ? 'Critical' : n >= 7 ? 'Important' : n >= 4 ? 'Moderate' : n > 0 ? 'Low' : 'Unspecified');

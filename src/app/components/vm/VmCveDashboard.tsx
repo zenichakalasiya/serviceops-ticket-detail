@@ -17,7 +17,7 @@ import { IdLink, PrioPill, Tag } from './VmShared';
 import { useVmOpen } from './VmCveParts';
 import { FixAction, fixActionOf, VmFixHost } from './VmRemediation';
 import {
-  cveFixPath, cveTitle, EPSS_BANDS, epssBand, FIX_PATHS, fixArrival, fmtPct, isExploitedWild, isZeroDay, PRIO_COLOR, PRIO_HINT, PRIO_NAME, PRIO_ORDER, PRIOS,
+  cveFixPath, cveTitle, EPSS_BANDS, epssBand, FIX_PATHS, FIX_WEEKS, fixArrival, fixWeek, LATEST_TAG_DAYS, fmtPct, isExploitedWild, isZeroDay, PRIO_COLOR, PRIO_HINT, PRIO_NAME, PRIO_ORDER, PRIOS,
   VM_CVES, VM_ENDPOINTS, VM_FIXES,
 } from './vmData';
 import type { FixPath, Prio, VmCve } from './vmData';
@@ -35,14 +35,19 @@ const byRisk = (a: VmCve, b: VmCve) => PRIO_ORDER[a.priority] - PRIO_ORDER[b.pri
 
 /* ── shared: the fixes that just arrived — ONE sentence (Zeni, 25 Nov 2026) ─── */
 function FixArrived({ onDrill }: { onDrill: (r: Rule[]) => void }) {
-  const rows = useMemo(() => VM_CVES.map((c) => ({ c, a: fixArrival(c) })).filter((r) => r.a), []);
-  if (!rows.length) return null;
+  const all = useMemo(() => VM_CVES.map((c) => ({ c, a: fixArrival(c) })).filter((r) => r.a), []);
+  /* the sentence is about THIS week — the CVEs still wearing their "Latest" tag in the list */
+  const rows = all.filter((r) => r.a!.daysAgo < LATEST_TAG_DAYS);
+  if (!all.length) return null;
   const zd = rows.filter((r) => r.a!.wasZeroDay).map((r) => r.c.id);
+  /* Week by week: how many CVEs went from "no fix" to "patch available", and how many of those were zero-days. */
+  const weeks = FIX_WEEKS.map((w) => { const xs = all.filter((r) => fixWeek(r.a!.daysAgo) === w); return { w, n: xs.length, zd: xs.filter((r) => r.a!.wasZeroDay).length }; }).reverse();
+  const top = Math.max(1, ...weeks.map((w) => w.n));
   return (
     <section className="mx-6 mb-4 flex flex-wrap items-center gap-x-3 gap-y-2 rounded-lg border border-[#ABEFC6] bg-[#F6FEF9] px-4 py-3">
       <span className="flex size-8 flex-shrink-0 items-center justify-center rounded bg-[#DCFAE6] text-[#079455]"><BellRing size={16} /></span>
       <p className="min-w-0 flex-1 text-[14px] leading-[1.5] text-[#364658]">
-        A patch has arrived for <b className="font-semibold">{n(rows.length)} CVEs</b> that had no fix
+        This week a patch arrived for <b className="font-semibold">{n(rows.length)} CVE{rows.length === 1 ? '' : 's'}</b> that had no fix
         {zd.length > 0 && (
           <>, and{' '}
             <Tooltip delayDuration={0}>
@@ -55,6 +60,24 @@ function FixArrived({ onDrill }: { onDrill: (r: Rule[]) => void }) {
           </>
         )}. Replace the mitigation with the patch.
       </p>
+      {/* the four weekly bars: green = patches that arrived, the dark cap = the zero-days among them */}
+      <div className="flex flex-shrink-0 items-end gap-2 border-l border-[#D1FADF] pl-4" aria-label="Patches arrived per week">
+        {weeks.map((w) => (
+          <Tooltip key={w.w} delayDuration={0}>
+            <TooltipTrigger asChild>
+              <button type="button" disabled={!w.n} onClick={() => onDrill([is('x_fixWeek', w.w)])} className="group flex w-[54px] flex-col items-center gap-1 disabled:cursor-default">
+                <span className="text-[11px] font-semibold tabular-nums text-[#364658]">{w.n}</span>
+                <span className="flex h-9 w-7 flex-col justify-end overflow-hidden rounded-sm bg-[#E3F5EA]">
+                  <i className="block w-full bg-[#912018]" style={{ height: `${(w.zd / top) * 100}%` }} />
+                  <i className="block w-full bg-[#32B77B] transition-opacity group-enabled:group-hover:opacity-80" style={{ height: `${((w.n - w.zd) / top) * 100}%` }} />
+                </span>
+                <span className="whitespace-nowrap text-[10px] text-[#64748B]">{w.w === 'This week' ? 'This wk' : w.w === 'Last week' ? 'Last wk' : w.w.replace(' weeks ago', ' wks ago')}</span>
+              </button>
+            </TooltipTrigger>
+            <TooltipContent side="bottom">{w.w}: <b className="font-semibold">{w.n}</b> CVE{w.n === 1 ? '' : 's'} got a patch{w.zd ? `, ${w.zd} of them zero-day` : ''}</TooltipContent>
+          </Tooltip>
+        ))}
+      </div>
       <button type="button" onClick={() => onDrill([is('x_newFix', 'Yes')])} className="inline-flex h-8 flex-shrink-0 items-center gap-1 rounded bg-[#079455] px-3 text-[13px] font-medium text-white transition-colors hover:bg-[#067647]">Review and patch<ChevronRight size={14} /></button>
     </section>
   );

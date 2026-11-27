@@ -79,6 +79,7 @@ export const VM_CVE_FILTER_ATTRS: Attr[] = [
   { key: 'x_pubDate', label: 'Published Date', icon: CalendarDays, type: 'date' },
   { key: 'x_firstFound', label: 'First Found', icon: CalendarDays, type: 'date' },
   hidden('x_urgentYN', 'Urgent (P0–P2)'), hidden('x_hasExploits', 'Has Known Exploits'), hidden('x_zd', 'Zero-day'), hidden('x_wild', 'Exploited in the Wild'), hidden('x_wasZd', 'Was a Zero-day'),
+  { key: 'x_fixWeek', label: 'Patch Arrived', icon: ShieldCheck, type: 'select', hidden: true, options: o(['This week', 'Last week', '2 weeks ago', '3 weeks ago']) },
   { key: 'x_fixPath', label: 'Fixed By', icon: Wrench, type: 'select', hidden: true, options: o(['Deployable update', 'Manual patch', 'No fix yet']) },
   { key: 'x_pubAge', label: 'Public For', icon: CalendarDays, type: 'select', hidden: true, options: o(['Over 90 days', '60 to 90 days', '30 to 60 days', 'Under 30 days', 'Unknown']) },
 ];

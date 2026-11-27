@@ -10,7 +10,7 @@ import { HeaderCopyButton } from '../HeaderCopyButton';
 import { Paginated } from '../Paginated';
 import { matchesFilter, matchesSearch, NoMatch } from '../ComplianceTabFilter';
 import type { FilterValue } from '../ComplianceTabFilter';
-import { Card, Cvss, Empty, EndpointCard, endpointCardGrid, IconQuickFilter, IdLink, kpi, TabSearch, ViewPills, ViewToggle, mono, PrioDot, PrioPill, PropCard, RowCta, td, tdMuted, th, useShellTab, VmDetailShell, VmSidePanel } from './VmShared';
+import { GridExport, PatchEmpty, Card, Cvss, Empty, EndpointCard, endpointCardGrid, IconQuickFilter, IdLink, kpi, TabSearch, ViewPills, ViewToggle, mono, PrioDot, PrioPill, PropCard, RowCta, td, tdMuted, th, useShellTab, VmDetailShell, VmSidePanel } from './VmShared';
 import type { ShellTab, StackProps } from './VmShared';
 import { AdvisoryCards, CveTimeline, CvssCard, CweCard, EpssCard, RiskIndicators, useVmOpen } from './VmCveParts';
 import { AuditTrailsTabContent } from '../AuditTrailsTabContent';
@@ -60,6 +60,15 @@ export function VmCveDrawer(stack: StackProps) {
   const [descOpen, setDescOpen] = useState(false);
   /* Patches tab: the deployable patches ticked for ONE deployment (bulk Deploy Patch). */
   const [picked, setPicked] = useState<string[]>([]);
+  /* Patches tab: Deployable patches | Manual patches (Zeni, 27 Nov 2026). */
+  const [pSub, setPSub] = useState<'deploy' | 'manual'>('deploy');
+  /* How to fix it — three looks to compare (Zeni, 27 Nov 2026), on the H1 | H2 | H3 pill in the card:
+       H1 = Sections  the current one: a heading, its rows, a button under them.
+       H2 = Cards     one clickable card per kind: its tag, its count, one supporting line.
+       H3 = Tiles     the two patch kinds as count tiles side by side; workaround / no fix as one wide tile.
+       H4 = Filled    H2's cards with NO outline: a soft grey fill only, and the tag on white. */
+  const [fixUi, setFixUi] = useState<'h1' | 'h2' | 'h3' | 'h4'>(() => { try { const v = localStorage.getItem('vmHowToFixUi'); return v === 'h2' || v === 'h3' || v === 'h4' ? v : 'h1'; } catch { return 'h1'; } });
+  const pickFixUi = (v: 'h1' | 'h2' | 'h3' | 'h4') => { setFixUi(v); try { localStorage.setItem('vmHowToFixUi', v); } catch { /* private mode */ } };
   /* Affected Assets (by endpoint): Card | List, cards first — the product's Endpoint tab. */
   const [epView, setEpView] = useState<'card' | 'list'>('list');
   /* Affected Assets is two levels: a row opens the level under it (an endpoint's software, a
@@ -271,6 +280,14 @@ export function VmCveDrawer(stack: StackProps) {
   const remBtn = 'mt-2.5 inline-flex h-8 items-center gap-1 rounded border border-[#DFE5ED] bg-white px-3 text-[13px] font-medium text-[#364658] transition-colors hover:border-[#3D8BD0] hover:text-[#3D8BD0] disabled:cursor-not-allowed disabled:border-[#E5E7EB] disabled:bg-[#F9FAFB] disabled:text-[#98A2B3]';
   const remHead = 'flex items-center gap-1.5 text-[13px] font-semibold leading-5 text-[#364658]';
   const remRow = 'flex items-center justify-between gap-3 text-[12.5px] text-[#64748B]';
+  /* H2 / H3: what each kind of fix is, as one clickable item — the tag, the count, one line, where it opens. */
+  const goPatches = (sub: 'deploy' | 'manual') => { setPSub(sub); setTab('patches'); };
+  const fixItems = [
+    ...(rDeploy.patches ? [{ key: 'Deploy Patch', n: rDeploy.patches, unit: `patch${rDeploy.patches === 1 ? '' : 'es'}`, line: `Ready to deploy on ${nEp(rDeploy.eps)}`, go: () => goPatches('deploy') }] : []),
+    ...(rManual.patches ? [{ key: 'Manual Patch', n: rManual.patches, unit: `patch${rManual.patches === 1 ? '' : 'es'}`, line: `Applied by hand on ${nEp(rManual.eps)}`, go: () => goPatches('manual') }] : []),
+    ...(rWork.eps ? [{ key: 'Manual Workaround', n: rWork.sw, unit: 'software', line: `No patch yet. Mitigation steps for ${nEp(rWork.eps)}`, go: () => goSoftware('Manual Workaround'), wide: true }] : []),
+    ...(rNone.eps ? [{ key: 'No fix yet', n: rNone.eps, unit: `endpoint${rNone.eps === 1 ? '' : 's'}`, line: 'No patch and no mitigation. Open the common steps', go: () => setSteps(true), wide: true }] : []),
+  ] as { key: string; n: number; unit: string; line: string; go: () => void; wide?: boolean }[];
   const zeroDay = isZeroDay(c) || c.priority === 'P0';
   const sevOf = (n: number) => fixSeverity(n);
   const SEV_C: Record<string, string> = { Critical: '#EF4444', Important: '#F59E0B', Moderate: '#EAB308', Low: '#22C55E', Unspecified: '#94A3B8' };
@@ -302,12 +319,43 @@ export function VmCveDrawer(stack: StackProps) {
   return (
     <VmDetailShell
       stack={stack} idLabel={c.id} title={cveTitle(c)} kpis={kpis} tabs={tabs} tab={tab} onTab={(t) => setTab(t as Tab)}
-      actions={<HeaderCopyButton variant="link" value={`/vm-cves?open=${c.id}`} label="Copy CVE URL" />}
+      actions={<HeaderCopyButton linkIcon variant="link" value={`/vm-cves?open=${c.id}`} label="Copy CVE URL" />}
       panelTitle="CVE Properties"
+      /* the How to fix it card's three looks, switched from beside the panel title (Zeni, 27 Nov 2026) */
+      panelExtra={c.hits.length > 0 && (
+        <div className="pill-track w-fit font-normal" title="How to fix it: layout options">
+          {([['h1', 'Sections'], ['h2', 'Cards'], ['h3', 'Tiles'], ['h4', 'Filled cards']] as const).map(([v, name]) => <button key={v} type="button" title={`How to fix it: ${name}`} aria-pressed={fixUi === v} onClick={() => pickFixUi(v)}>{v.toUpperCase()}</button>)}
+        </div>
+      )}
       panel={<>
         {c.hits.length > 0 && (
           <PropCard title="How to fix it" accent titleIcon={<Wrench size={15} className="text-[#3D8BD0]" />}>
-            <div className="divide-y divide-[#E8EEF4] [&>div]:py-3.5 [&>div:first-child]:pt-0 [&>div:last-child]:pb-0">
+            {(fixUi === 'h2' || fixUi === 'h4') && (
+              <div className="space-y-2">
+                {fixItems.map((it) => (
+                  <button key={it.key} type="button" onClick={it.go} className={`group block w-full rounded-lg px-3 py-2.5 text-left transition-colors ${fixUi === 'h4' ? 'bg-[#F9FAFC] hover:bg-[#F1F5F9]' : 'border border-[#E5E7EB] bg-white hover:border-[#3D8BD0] hover:bg-[#F8FBFE]'}`}>
+                    <span className="flex items-center gap-2">
+                      {availTag(it.key)}
+                      <span className="ml-auto flex items-baseline gap-1"><b className="text-[16px] font-semibold leading-5 tabular-nums text-[#1E293B]">{it.n}</b><span className="text-[12px] text-[#64748B]">{it.unit}</span></span>
+                      <ChevronRight size={15} className="flex-shrink-0 text-[#94A3B8] group-hover:text-[#3D8BD0]" />
+                    </span>
+                    <span className="mt-1.5 block text-[12.5px] leading-[1.45] text-[#64748B]">{it.line}</span>
+                  </button>
+                ))}
+              </div>
+            )}
+            {fixUi === 'h3' && (
+              <div className="grid grid-cols-2 gap-2">
+                {fixItems.map((it, i) => { const alone = !it.wide && fixItems.filter((x) => !x.wide).length === 1; return (
+                  <button key={it.key} type="button" onClick={it.go} title={it.line} className={`group flex flex-col rounded-lg px-3 py-2.5 text-left transition-shadow hover:shadow-[0_0_0_1.5px_#3D8BD0] ${it.wide || alone ? 'col-span-2' : ''}`} style={{ backgroundColor: AV_TONE[it.key][0] }}>
+                    <span className="flex items-baseline gap-1.5"><b className="text-[22px] font-semibold leading-7 tabular-nums" style={{ color: AV_TONE[it.key][1] }}>{it.n}</b><span className="text-[12px] text-[#64748B]">{it.unit}</span><ChevronRight size={14} className="ml-auto self-center text-[#94A3B8] group-hover:text-[#3D8BD0]" /></span>
+                    <span className="mt-0.5 text-[12.5px] font-semibold" style={{ color: AV_TONE[it.key][1] }}>{it.key}</span>
+                    <span className="mt-0.5 text-[11.5px] leading-[1.4] text-[#64748B]">{it.line}</span>
+                  </button>
+                ); })}
+              </div>
+            )}
+            {fixUi === 'h1' && <div className="divide-y divide-[#E8EEF4] [&>div]:py-3.5 [&>div:first-child]:pt-0 [&>div:last-child]:pb-0">
               {(rDeploy.patches > 0 || rManual.patches > 0) && (
                 <div>
                   <div className={remHead}><ShieldCheck size={14} className="text-[#16A34A]" />Patch Availability</div>
@@ -338,11 +386,11 @@ export function VmCveDrawer(stack: StackProps) {
                   <button type="button" onClick={() => setSteps(true)} className={remBtn}>View steps<ChevronRight size={14} /></button>
                 </div>
               )}
-            </div>
+            </div>}
           </PropCard>
         )}
-        <RiskIndicators c={c} panel />
         <CveTimeline c={c} seen={{ at: c.firstFound, title: 'First found on an endpoint' }} />
+        <CweCard c={c} />
         <PropCard title="Key Information" defaultOpen={false} rows={[
           ['Published Date', fmtDay(c.published)],
           ['First Found', fmtStamp(c.firstFound)],
@@ -443,7 +491,6 @@ export function VmCveDrawer(stack: StackProps) {
               <PrioPill p={c.priority} />
               <span className="text-[13px] font-semibold text-[#B42318]">Zero-day:</span>
               <span className="min-w-0 flex-1 text-[13px] text-[#64748B]">{VERDICT[c.priority][1]}</span>
-              {dueDate && <span className="flex-shrink-0 text-[12px] font-medium text-[#B42318]">CISA due {fmtDay(c.kevDue)}{overdue > 0 ? ` · overdue by ${overdue} day${overdue === 1 ? '' : 's'}` : ''}</span>}
             </div>
           )}
 
@@ -461,9 +508,9 @@ export function VmCveDrawer(stack: StackProps) {
             <div className="grid grid-cols-1 items-stretch gap-4 @5xl:grid-cols-2"><EpssCard c={c} /><CvssCard c={c} /></div>)}
 
           {/* 5 · supporting references */}
-          {section('refs', 'References', 'Weakness type and the advisories behind this CVE',
+          {section('refs', 'Risk indicators and advisories', 'Signs that this CVE is being exploited, and the advisories published for it',
             <>{c.cwes?.length ? `${c.cwes.length} CWE${c.cwes.length === 1 ? '' : 's'}` : 'No CWE'} · advisories from {[c.kev && 'CISA', c.sources.includes('Microsoft') && 'Microsoft', 'NVD', 'CVE.org'].filter(Boolean).join(', ')}</>,
-            <div className="grid grid-cols-1 items-stretch gap-4 @5xl:grid-cols-2"><CweCard c={c} /><AdvisoryCards c={c} /></div>)}
+            <div className="grid grid-cols-1 items-stretch gap-4 @5xl:grid-cols-2"><RiskIndicators c={c} panel /><AdvisoryCards c={c} /></div>)}
         </div>
       )}
 
@@ -483,45 +530,85 @@ export function VmCveDrawer(stack: StackProps) {
           <p className="mt-1 max-w-[440px] text-[13px] leading-[1.5] text-[#7B8FA5]">No patch has been published for this CVE yet.</p>
         </div>
       )}
+      {/* ── Patches: two kinds, in two sub-tabs (Zeni, 27 Nov 2026) ──
+            Deployable patches  are in our Patches list: they have an ID, can be ticked and deployed together.
+            Manual patches      are applied by hand: NO ID — the row starts from its name — and no checkbox. */}
       {tab === 'patches' && patches.length > 0 && (() => {
-        /* Only a deployable update can go into a deployment; a manual patch or "no fix yet" cannot be ticked. */
         const can = patches.filter((p) => fixActionOf(p.fix) === 'fix');
+        const manualRows = patches.filter((p) => fixActionOf(p.fix) !== 'fix');
         const sel = can.filter((p) => picked.includes(p.fix.id));
         const allOn = can.length > 0 && sel.length === can.length;
         const toggle = (id: string) => setPicked((x) => (x.includes(id) ? x.filter((y) => y !== id) : [...x, id]));
         const box = 'size-4 cursor-pointer rounded border-[#CBD5E1] accent-[#3D8BD0] disabled:cursor-not-allowed disabled:opacity-40';
+        const fixedIn = (p: (typeof patches)[number]) => [...p.fixed].join(', ') || (p.fix.kind === 'kb' ? p.fix.key : '');
+        const list = pSub === 'deploy' ? can : manualRows;
         return (
           <div className="px-6 pb-6 pt-4">
             <div className="mb-3 flex min-h-8 flex-wrap items-center gap-3">
-              <p className="text-[13px] text-[#7B8FA5]">{sel.length ? <><b className="font-semibold text-[#364658]">{sel.length}</b> of {can.length} deployable patch{can.length === 1 ? '' : 'es'} selected</> : 'Updates and upgrades that fix this CVE. Tick patches to deploy them together.'}</p>
-              {sel.length > 0 && <button type="button" onClick={() => setPicked([])} className="text-[12px] font-medium text-[#3D8BD0] hover:underline">Clear</button>}
-              <button type="button" disabled={!sel.length} title={sel.length ? 'Create one patch deployment for the selected patches' : can.length ? 'Tick one or more patches first' : 'No patch here can be deployed'}
-                onClick={() => deployPatches(sel.map((p) => p.fix), undefined, c.id)}
-                className="ml-auto inline-flex h-8 items-center gap-1.5 rounded bg-[#3D8BD0] px-3 text-[13px] font-medium text-white transition-colors hover:bg-[#3478B5] disabled:cursor-not-allowed disabled:bg-[#E2E8F0] disabled:text-[#94A3B8]">
-                <Wrench size={14} />Deploy Patch{sel.length > 1 ? `es (${sel.length})` : sel.length === 1 ? ' (1)' : ''}
-              </button>
+              <ViewPills value={pSub} onChange={setPSub} options={[{ value: 'deploy', label: 'Deployable Patches', n: can.length }, { value: 'manual', label: 'Manual Patches', n: manualRows.length }]} />
+              <div className="ml-auto flex items-center gap-2">
+                {pSub === 'deploy' && can.length > 0 && (
+                  <>
+                    {sel.length > 0 && <span className="text-[12.5px] text-[#64748B]"><b className="font-semibold text-[#364658]">{sel.length}</b> of {can.length} selected <button type="button" onClick={() => setPicked([])} className="ml-1 text-[12px] font-medium text-[#3D8BD0] hover:underline">Clear</button></span>}
+                    <button type="button" disabled={!sel.length} title={sel.length ? 'Create one patch deployment for the selected patches' : 'Tick one or more patches first'}
+                      onClick={() => deployPatches(sel.map((p) => p.fix), undefined, c.id)}
+                      className="inline-flex h-8 items-center gap-1.5 rounded bg-[#3D8BD0] px-3 text-[13px] font-medium text-white transition-colors hover:bg-[#3478B5] disabled:cursor-not-allowed disabled:bg-[#E2E8F0] disabled:text-[#94A3B8]">
+                      <Wrench size={14} />Deploy Patch{sel.length > 1 ? `es (${sel.length})` : sel.length === 1 ? ' (1)' : ''}
+                    </button>
+                  </>
+                )}
+                {list.length > 0 && (
+                  <GridExport name={`${c.id}-${pSub === 'deploy' ? 'deployable' : 'manual'}-patches`} title={`${pSub === 'deploy' ? 'Deployable' : 'Manual'} patches for ${c.id}`} meta={[['CVE', c.id], ['Title', cveTitle(c)]]}
+                    columns={[...(pSub === 'deploy' ? ['ID'] : []), 'Name', 'Category', 'Priority', 'Fixed In', 'Endpoints', 'Patch Availability']}
+                    rows={() => list.map((p) => [...(pSub === 'deploy' ? [p.fix.id] : []), p.fix.title, FIX_CATEGORY[p.fix.kind], p.prio, fixedIn(p), p.eps.size, pSub === 'deploy' ? 'Deploy Patch' : 'Manual Patch'])} />
+                )}
+              </div>
             </div>
-            <div className="overflow-x-auto"><table className="w-full min-w-[1040px] table-fixed">
-              <colgroup><col className="w-[44px]" /><col className="w-[110px]" /><col /><col className="w-[170px]" /><col className="w-[100px]" /><col className="w-[150px]" /><col className="w-[110px]" /><col className="w-[170px]" /></colgroup>
-              <thead><tr className="border-b border-[#e5e7eb]">
-                <th className="px-4 py-2.5"><input type="checkbox" aria-label="Select every deployable patch" className={box} disabled={!can.length} checked={allOn} ref={(el) => { if (el) el.indeterminate = sel.length > 0 && !allOn; }} onChange={() => setPicked(allOn ? [] : can.map((p) => p.fix.id))} /></th>
-                {['ID', 'Name', 'Category', 'Priority', 'Fixed In', 'Endpoints', 'Patch Availability'].map((h) => <th key={h} className={th}>{h}</th>)}
-              </tr></thead>
-              <tbody className="divide-y divide-[#e5e7eb]">
-                {patches.map((p) => { const ok = fixActionOf(p.fix) === 'fix', on = picked.includes(p.fix.id); return (
-                  <tr key={p.fix.id} onClick={() => open.fix(p.fix.id)} className={`cursor-pointer transition-colors ${on ? 'bg-[#F5FAFF]' : 'hover:bg-[#f9fafb]'}`}>
-                    <td className="px-4 py-3" onClick={(ev) => ev.stopPropagation()}><input type="checkbox" aria-label={`Select ${p.fix.id}`} className={box} disabled={!ok} title={ok ? undefined : 'Only a deployable patch can be selected'} checked={on} onChange={() => toggle(p.fix.id)} /></td>
-                    <td className="px-4 py-3"><IdLink id={p.fix.id} onClick={() => open.fix(p.fix.id)} title="Open this patch" /></td>
-                    <td className={`${td} truncate`} title={p.fix.title}>{p.fix.title}</td>
-                    <td className={tdMuted}>{FIX_CATEGORY[p.fix.kind]}</td>
-                    <td className="px-4 py-3"><PrioDot p={p.prio} /></td>
-                    <td className={`${tdMuted} truncate ${mono}`} title={[...p.fixed].join(', ')}>{[...p.fixed].join(', ') || (p.fix.kind === 'kb' ? p.fix.key : '—')}</td>
-                    <td className={`${td} tabular-nums`}>{p.eps.size}</td>
-                    <td className="px-4 py-2"><FixAction fix={p.fix} picked={on} after={() => setTab('remediation')} /></td>
-                  </tr>
-                ); })}
-              </tbody>
-            </table></div>
+            {pSub === 'deploy' && (can.length === 0
+              ? <PatchEmpty title="No deployable patches" text={`None of this CVE's patches is in our Patches list yet, so there is nothing to deploy from here. ${manualRows.length ? 'See Manual Patches for the ones applied by hand.' : ''}`} />
+              : (
+                <div className="overflow-x-auto"><table className="w-full min-w-[1040px] table-fixed">
+                  <colgroup><col className="w-[44px]" /><col className="w-[110px]" /><col /><col className="w-[170px]" /><col className="w-[100px]" /><col className="w-[150px]" /><col className="w-[110px]" /><col className="w-[170px]" /></colgroup>
+                  <thead><tr className="border-b border-[#e5e7eb]">
+                    <th className="px-4 py-2.5"><input type="checkbox" aria-label="Select every deployable patch" className={box} checked={allOn} ref={(el) => { if (el) el.indeterminate = sel.length > 0 && !allOn; }} onChange={() => setPicked(allOn ? [] : can.map((p) => p.fix.id))} /></th>
+                    {['ID', 'Name', 'Category', 'Priority', 'Fixed In', 'Endpoints', 'Patch Availability'].map((h) => <th key={h} className={th}>{h}</th>)}
+                  </tr></thead>
+                  <tbody className="divide-y divide-[#e5e7eb]">
+                    {can.map((p) => { const on = picked.includes(p.fix.id); return (
+                      <tr key={p.fix.id} onClick={() => open.fix(p.fix.id)} className={`cursor-pointer transition-colors ${on ? 'bg-[#F5FAFF]' : 'hover:bg-[#f9fafb]'}`}>
+                        <td className="px-4 py-3" onClick={(ev) => ev.stopPropagation()}><input type="checkbox" aria-label={`Select ${p.fix.id}`} className={box} checked={on} onChange={() => toggle(p.fix.id)} /></td>
+                        <td className="px-4 py-3"><IdLink id={p.fix.id} onClick={() => open.fix(p.fix.id)} title="Open this patch" /></td>
+                        <td className={`${td} truncate`} title={p.fix.title}>{p.fix.title}</td>
+                        <td className={tdMuted}>{FIX_CATEGORY[p.fix.kind]}</td>
+                        <td className="px-4 py-3"><PrioDot p={p.prio} /></td>
+                        <td className={`${tdMuted} truncate ${mono}`} title={fixedIn(p)}>{fixedIn(p) || '—'}</td>
+                        <td className={`${td} tabular-nums`}>{p.eps.size}</td>
+                        <td className="px-4 py-2"><FixAction fix={p.fix} picked={on} after={() => setTab('remediation')} /></td>
+                      </tr>
+                    ); })}
+                  </tbody>
+                </table></div>
+              ))}
+            {pSub === 'manual' && (manualRows.length === 0
+              ? <PatchEmpty title="No manual patches" text="Every patch for this CVE can be deployed from here. Nothing has to be applied by hand." />
+              : (
+                <div className="overflow-x-auto"><table className="w-full min-w-[940px] table-fixed">
+                  <colgroup><col /><col className="w-[190px]" /><col className="w-[110px]" /><col className="w-[160px]" /><col className="w-[110px]" /><col className="w-[170px]" /></colgroup>
+                  <thead><tr className="border-b border-[#e5e7eb]">{['Name', 'Category', 'Priority', 'Fixed In', 'Endpoints', 'Patch Availability'].map((h) => <th key={h} className={th}>{h}</th>)}</tr></thead>
+                  <tbody className="divide-y divide-[#e5e7eb]">
+                    {manualRows.map((p) => (
+                      <tr key={p.fix.id} className="transition-colors hover:bg-[#f9fafb]">
+                        <td className={`${td} truncate font-medium`} title={p.fix.title}>{p.fix.title}</td>
+                        <td className={tdMuted}>{FIX_CATEGORY[p.fix.kind]}</td>
+                        <td className="px-4 py-3"><PrioDot p={p.prio} /></td>
+                        <td className={`${tdMuted} truncate ${mono}`} title={fixedIn(p)}>{fixedIn(p) || '—'}</td>
+                        <td className={`${td} tabular-nums`}>{p.eps.size}</td>
+                        <td className="px-4 py-2"><FixAction fix={p.fix} after={() => setTab('remediation')} /></td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table></div>
+              ))}
           </div>
         );
       })()}
@@ -551,6 +638,11 @@ export function VmCveDrawer(stack: StackProps) {
                 </div>
               )}
               {by === 'endpoint' && <ViewToggle value={epView} onChange={setEpView} />}
+              {by === 'endpoint'
+                ? <GridExport name={`${c.id}-affected-endpoints`} title={`Endpoints affected by ${c.id}`} meta={[['CVE', c.id], ['Title', cveTitle(c)]]} columns={['ID', 'Host Name', 'IP Address', 'OS Name', 'Affected Software', 'Priority', 'First Found']}
+                    rows={() => epRows.map((r) => [r.ep.id, r.ep.name, r.ep.ip, r.ep.osName, new Set(r.xs.map((x) => x.component)).size, r.top, fmtDay(r.first)])} />
+                : <GridExport name={`${c.id}-affected-software`} title={`Software affected by ${c.id}`} meta={[['CVE', c.id], ['Title', cveTitle(c)]]} columns={['Software', 'Type', 'Versions Count', 'Patch Availability', 'Priority', 'Endpoints']}
+                    rows={() => swRows.map((r) => [r.name, r.type, r.versions, r.avail, r.top, r.eps])} />}
             </div>
           </div>
           {/* ── Software › its endpoints (they open in the side drawer) ── */}

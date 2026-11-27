@@ -16,6 +16,7 @@ import { HeaderIdPill } from '../HeaderIdPill';
 import { HeaderKpiRow } from '../HeaderKpiRow';
 import type { HeaderKpiItem } from '../HeaderKpiRow';
 import { PRIO_COLOR, PRIO_NAME, PRIO_TONE, SEVERITY_COLOR, sevLabel } from './vmData';
+import { ExportButton, exportTable } from '../ComplianceEndpointPanel';
 import type { Prio } from './vmData';
 
 /* ── marks ─────────────────────────────────────────────────────────────────── */
@@ -28,6 +29,8 @@ export function PrioPill({ p, short }: { p: Prio; short?: boolean }) {
   );
 }
 export function PrioDot({ p }: { p: Prio }) {
+  /* P0 and P1 read as a tinted box, like a count; P2–P4 keep the dot (Zeni, 27 Nov 2026). */
+  if (p === 'P0' || p === 'P1') return <span className="inline-flex min-w-[32px] items-center justify-center whitespace-nowrap rounded-sm px-1.5 py-0.5 text-[12px] font-medium" style={{ backgroundColor: PRIO_TONE[p].bg, color: PRIO_TONE[p].text }} title={`${p} · ${PRIO_NAME[p]}`}>{p}</span>;
   return (
     <span className="inline-flex min-w-0 items-center gap-2" title={`${p} · ${PRIO_NAME[p]}`}>
       <span className="size-2 flex-shrink-0 rounded-full" style={{ backgroundColor: PRIO_COLOR[p] }} />
@@ -45,7 +48,8 @@ export function SevDot({ s }: { s: string }) {
     </span>
   );
 }
-export const cvssColor = (n: number) => (n >= 9 ? '#B42318' : n >= 7 ? '#DC2626' : n >= 4 ? '#B45309' : n > 0 ? '#15803D' : '#94A3B8');
+/* The CVSS card's four tones: Critical red · High orange · Medium yellow · Low green. */
+export const cvssColor = (n: number) => (n >= 9 ? '#B42318' : n >= 7 ? '#C4320A' : n >= 4 ? '#A15C07' : n > 0 ? '#15803D' : '#94A3B8');
 export function Cvss({ n }: { n: number }) {
   return <span className="text-[13px] font-semibold tabular-nums" style={{ color: cvssColor(n) }}>{n > 0 ? n.toFixed(1) : '—'}</span>;
 }
@@ -113,7 +117,7 @@ export function useShellTab<T extends string>(stack: StackProps, tabs: ShellTab[
 }
 
 export function VmDetailShell({
-  stack, idLabel, title, kpis, actions, tabs, tab, onTab, children, panelTitle, panel, overlay,
+  stack, idLabel, title, kpis, actions, tabs, tab, onTab, children, panelTitle, panelExtra, panel, overlay,
 }: {
   stack: StackProps;
   idLabel: string;
@@ -125,6 +129,8 @@ export function VmDetailShell({
   onTab: (id: string) => void;
   children: React.ReactNode;
   panelTitle: string;
+  /** Something beside the panel's title, at its right (a layout switch). */
+  panelExtra?: React.ReactNode;
   panel: React.ReactNode;
   /** Side panels opened from this page — rendered outside the drawer so they sit over it. */
   overlay?: React.ReactNode;
@@ -184,7 +190,7 @@ export function VmDetailShell({
             <div className="@container min-h-0 flex-1 overflow-y-auto">{children}</div>
           </div>
           <aside className="flex w-[380px] flex-shrink-0 flex-col border-l border-[#e5e7eb] bg-white">
-            <div className="flex-shrink-0 border-b border-[#e5e7eb] px-4 py-3 text-[16px] font-semibold text-[#364658]">{panelTitle}</div>
+            <div className="flex flex-shrink-0 items-center justify-between gap-3 border-b border-[#e5e7eb] px-4 py-3 text-[16px] font-semibold text-[#364658]">{panelTitle}{panelExtra}</div>
             <div className="min-h-0 flex-1 space-y-3 overflow-y-auto p-4">{panel}</div>
           </aside>
         </div>
@@ -444,6 +450,36 @@ export function ViewPills<T extends string>({ value, onChange, options }: { valu
           </button>
         );
       })}
+    </div>
+  );
+}
+
+/* ── A detail tab's grid exports from one icon — the Audit Trail's Download popup (format, optional
+   password) — placed at the right of the tab's toolbar (Zeni, 27 Nov 2026). `rows` is read when the
+   file is built, so it exports what the tab is showing: search and filters applied, every page. */
+export function GridExport({ name, title, columns, rows, meta = [] }: { name: string; title: string; columns: string[]; rows: () => (string | number | undefined | null)[][]; meta?: string[][] }) {
+  return (
+    <ExportButton title="Export this list" formats={['PDF', 'CSV']}
+      iconClass="flex size-8 items-center justify-center rounded border border-[#DFE5ED] bg-white text-[#7B8FA5] transition-colors hover:bg-[#F5F7FA] hover:text-[#364658]"
+      onExport={(format) => exportTable({ format, name: name.replace(/[^\w.-]+/g, '-'), title, head: meta, columns, rows: rows().map((r) => r.map((v) => (v === undefined || v === null || v === '' ? '—' : String(v)))) })} />
+  );
+}
+
+/** The drawn empty state of a patch list: a patch box with nothing in it, a title and one line. */
+export function PatchEmpty({ title, text }: { title: string; text: string }) {
+  return (
+    <div className="flex flex-col items-center px-6 py-14 text-center">
+      <svg width="168" height="112" viewBox="0 0 168 112" fill="none" aria-hidden="true">
+        <ellipse cx="84" cy="100" rx="64" ry="6" fill="#F1F5F9" />
+        <rect x="44" y="26" width="80" height="60" rx="7" fill="#fff" stroke="#CBD5E1" strokeWidth="1.5" strokeDasharray="5 4" />
+        <path d="M44 42h80" stroke="#E2E8F0" strokeWidth="1.5" />
+        <circle cx="54" cy="34" r="2" fill="#CBD5E1" /><rect x="60" y="32.5" width="26" height="3" rx="1.5" fill="#E2E8F0" />
+        <rect x="56" y="54" width="38" height="4" rx="2" fill="#EEF2F6" /><rect x="56" y="64" width="26" height="4" rx="2" fill="#F1F5F9" />
+        <circle cx="122" cy="80" r="15" fill="#fff" stroke="#94A3B8" strokeWidth="1.5" />
+        <path d="M112 90l20-20" stroke="#94A3B8" strokeWidth="1.5" strokeLinecap="round" />
+      </svg>
+      <div className="mt-4 text-[15px] font-semibold text-[#364658]">{title}</div>
+      <p className="mt-1 max-w-[460px] text-[13px] leading-[1.5] text-[#7B8FA5]">{text}</p>
     </div>
   );
 }
