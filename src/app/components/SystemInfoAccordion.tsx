@@ -34,17 +34,17 @@ export function SystemInfoAccordion({
   const open = expanded || !!searchQuery.trim();
 
   return (
-    <div className="rounded-lg border border-[#DFE5ED] bg-white">
+    <div className="rounded-lg border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)]">
       {/* Pins under the panel's sticky search header, like the other accordions. */}
-      <div className="sticky z-40 rounded-t-lg bg-white" style={{ top: 'var(--panel-header-h, 86px)' }}>
+      <div className="sticky z-40 rounded-t-lg bg-[color:var(--page-background-color,#fff)]" style={{ top: 'var(--panel-header-h, 86px)' }}>
         <button
           onClick={() => setExpanded(!expanded)}
-          className="flex w-full items-center gap-2 rounded-lg p-4 text-left transition-colors hover:bg-[#F9FAFB]"
+          className="flex w-full items-center gap-2 rounded-lg p-4 text-left transition-colors hover:bg-[color:var(--detail-surface,#F9FAFB)]"
         >
-          <Info size={16} className="flex-shrink-0 text-[#4A5568]" />
-          <span className="text-[13px] font-semibold text-[#364658]">System Information</span>
+          <Info size={16} className="flex-shrink-0 text-[color:var(--detail-text-secondary,#4A5568)]" />
+          <span className="text-[13px] font-semibold text-[color:var(--detail-text,#364658)]">System Information</span>
           <span className="ml-auto flex-shrink-0">
-            {open ? <ChevronUp size={16} className="text-[#7B8FA5]" /> : <ChevronDown size={16} className="text-[#7B8FA5]" />}
+            {open ? <ChevronUp size={16} className="text-[color:var(--detail-text-muted,#7B8FA5)]" /> : <ChevronDown size={16} className="text-[color:var(--detail-text-muted,#7B8FA5)]" />}
           </span>
         </button>
       </div>

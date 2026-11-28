@@ -101,3 +101,8 @@
 .dash-root .input { border-radius: 4px; border-color: #dfe5ed; height: 32px; }
 .dash-root textarea.input { height: auto; }
 .dash-root .input:focus { border-color: #3d8bd0; box-shadow: 0 0 0 1px #3d8bd0; }
+
+/* The AI insights popup floats under its button. `.dash-root .aic` (the shared AI card shell) sets
+   position: relative with more weight than the popup's own rule, which put the popup back in the
+   header's flow and stretched the header. */
+.dash-root .dc-AiInsightChip .ai-pop { position: absolute; }

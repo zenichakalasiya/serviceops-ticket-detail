@@ -32,8 +32,8 @@ export function SummaryStaleNotice({
       {stale && !regenerating && (
         <span className="inline-flex items-center gap-1.5 text-[11px] font-medium">
           <span className="relative flex size-1.5 flex-shrink-0">
-            <span className="absolute inline-flex size-full animate-ping rounded-full bg-[#8B5CF6] opacity-75" />
-            <span className="relative inline-flex size-1.5 rounded-full bg-[#8B5CF6]" />
+            <span className="absolute inline-flex size-full animate-ping rounded-full bg-[color:var(--purple-60-fill,#8B5CF6)] opacity-75" />
+            <span className="relative inline-flex size-1.5 rounded-full bg-[color:var(--purple-60-fill,#8B5CF6)]" />
           </span>
           <span
             className="whitespace-nowrap bg-clip-text text-transparent"
@@ -48,11 +48,11 @@ export function SummaryStaleNotice({
           <button
             onClick={handle}
             disabled={regenerating}
-            className="rounded p-1 transition-colors hover:bg-[#E5E7EB] disabled:opacity-60"
+            className="rounded p-1 transition-colors hover:bg-[color:var(--neutral-lighter,#E5E7EB)] disabled:opacity-60"
           >
             <RefreshCw
               size={14}
-              className={`transition-colors ${regenerating ? 'animate-spin text-[#8B5CF6]' : stale ? 'text-[#8B5CF6]' : 'text-[#7B8FA5]'}`}
+              className={`transition-colors ${regenerating ? 'animate-spin text-[color:var(--purple-60,#8B5CF6)]' : stale ? 'text-[color:var(--purple-60,#8B5CF6)]' : 'text-[color:var(--detail-text-muted,#7B8FA5)]'}`}
             />
           </button>
         </TooltipTrigger>

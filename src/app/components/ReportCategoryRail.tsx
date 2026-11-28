@@ -58,12 +58,12 @@ export function ReportCategoryRail({
         <TooltipTrigger asChild>
           <button
             onClick={() => { setCollapsed(false); onExpand?.(); }}
-            className="group/strip flex w-[48px] flex-shrink-0 flex-col items-center border-r border-[#E5E7EB] bg-white py-3 text-left transition-colors hover:bg-[#F7F9FC]"
+            className="group/strip flex w-[48px] flex-shrink-0 flex-col items-center border-r border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)] py-3 text-left transition-colors hover:bg-[color:var(--detail-surface,#F7F9FC)]"
           >
-            <span className="inline-flex h-8 w-8 flex-shrink-0 items-center justify-center rounded border border-[#DFE5ED] bg-white text-[#6b7280] transition-colors group-hover/strip:border-[#3D8BD0] group-hover/strip:bg-[#EBF5FF] group-hover/strip:text-[#3D8BD0]">
+            <span className="inline-flex h-8 w-8 flex-shrink-0 items-center justify-center rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text-secondary,#6b7280)] transition-colors group-hover/strip:border-[color:var(--detail-accent,#3D8BD0)] group-hover/strip:bg-[color:var(--detail-pill-bg,#EBF5FF)] group-hover/strip:text-[color:var(--detail-accent,#3D8BD0)]">
               <PanelLeftOpen size={16} />
             </span>
-            <span className="mt-3 text-[11px] font-semibold uppercase tracking-wide text-[#7B8FA5] [writing-mode:vertical-rl]">
+            <span className="mt-3 text-[11px] font-semibold uppercase tracking-wide text-[color:var(--detail-text-muted,#7B8FA5)] [writing-mode:vertical-rl]">
               {categories.find((c) => c.id === active)?.label ?? 'Categories'}
             </span>
           </button>
@@ -76,15 +76,15 @@ export function ReportCategoryRail({
   return (
     /* The same 344px the CMDB and Knowledge rails use — three navigators in the same slot
        should not shift the grid's left edge as you move between modules. */
-    <div className="flex w-[344px] flex-shrink-0 flex-col border-r border-[#E5E7EB] bg-white">
+    <div className="flex w-[344px] flex-shrink-0 flex-col border-r border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)]">
       {/* Built to the same recipe as the grid's title row, so the two sit on one line. */}
       <div className="flex items-center gap-2 px-4 py-3">
-        <h2 className="min-w-0 flex-1 truncate text-[17px] font-semibold text-[#1E293B]">Reports</h2>
+        <h2 className="min-w-0 flex-1 truncate text-[17px] font-semibold text-[color:var(--page-text-color,#1E293B)]">Reports</h2>
         <Tooltip>
           <TooltipTrigger asChild>
             <button
               onClick={() => setCollapsed(true)}
-              className="inline-flex h-8 w-8 flex-shrink-0 items-center justify-center rounded border border-[#DFE5ED] bg-white text-[#6b7280] transition-colors hover:bg-[#F5F7FA] hover:text-[#364658]"
+              className="inline-flex h-8 w-8 flex-shrink-0 items-center justify-center rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text-secondary,#6b7280)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)] hover:text-[color:var(--detail-text,#364658)]"
             >
               <PanelLeftClose size={16} />
             </button>
@@ -95,17 +95,17 @@ export function ReportCategoryRail({
 
       <div className="px-4 pb-2">
         <div className="relative">
-          <Search size={14} className="pointer-events-none absolute left-2.5 top-1/2 -translate-y-1/2 text-[#9CA3AF]" />
+          <Search size={14} className="pointer-events-none absolute left-2.5 top-1/2 -translate-y-1/2 text-[color:var(--detail-text-faint,#9CA3AF)]" />
           <input
             value={q}
             onChange={(e) => setQ(e.target.value)}
             placeholder="Search categories"
-            className="h-8 w-full rounded border border-[#DFE5ED] bg-white pl-8 pr-7 text-[13px] text-[#364658] outline-none transition-colors placeholder:text-[#9CA3AF] focus:border-[#3D8BD0]"
+            className="h-8 w-full rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] pl-8 pr-7 text-[13px] text-[color:var(--detail-text,#364658)] outline-none transition-colors placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:border-[color:var(--detail-accent,#3D8BD0)]"
           />
           {q && (
             <button
               onClick={() => setQ('')}
-              className="absolute right-1.5 top-1/2 flex size-5 -translate-y-1/2 items-center justify-center rounded text-[#9CA3AF] transition-colors hover:bg-[#F3F4F6] hover:text-[#364658]"
+              className="absolute right-1.5 top-1/2 flex size-5 -translate-y-1/2 items-center justify-center rounded text-[color:var(--detail-text-faint,#9CA3AF)] transition-colors hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)] hover:text-[color:var(--detail-text,#364658)]"
             >
               <X size={13} />
             </button>
@@ -117,16 +117,16 @@ export function ReportCategoryRail({
         {shown.map((c) => {
           const on = active === c.id;
           return (
-            <div key={c.id} className={`${SHELL} ${c.child ? 'ml-5' : ''} ${on ? 'bg-[#EBF5FF]' : 'hover:bg-[#F5F7FA]'}`}>
-              <button onClick={() => onSelect(c.id)} className={`${LABEL} ${on ? 'font-medium text-[#3D8BD0]' : 'text-[#364658]'}`}>
-                <span className={`flex-shrink-0 ${on ? 'text-[#3D8BD0]' : 'text-[#7B8FA5]'}`}>{c.icon}</span>
+            <div key={c.id} className={`${SHELL} ${c.child ? 'ml-5' : ''} ${on ? 'bg-[color:var(--detail-pill-bg,#EBF5FF)]' : 'hover:bg-[color:var(--detail-surface,#F5F7FA)]'}`}>
+              <button onClick={() => onSelect(c.id)} className={`${LABEL} ${on ? 'font-medium text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text,#364658)]'}`}>
+                <span className={`flex-shrink-0 ${on ? 'text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text-muted,#7B8FA5)]'}`}>{c.icon}</span>
                 <span className="truncate">{c.label}</span>
               </button>
             </div>
           );
         })}
         {query && !shown.length && (
-          <div className="px-3 py-6 text-center text-[12px] text-[#94A3B8]">No category matches “{q}”.</div>
+          <div className="px-3 py-6 text-center text-[12px] text-[color:var(--detail-text-faint,#94A3B8)]">No category matches “{q}”.</div>
         )}
       </div>
     </div>

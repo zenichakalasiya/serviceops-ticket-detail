@@ -36,10 +36,10 @@ function RuleNotRunArt() {
       <rect x="92" y="36" width="44" height="28" rx="2" fill="#F8FAFC" stroke="#CBD5E1" strokeWidth="1" strokeDasharray="3 2.5" />
       <path d="M106 77 H122 M114 70 V77" stroke="#CBD5E1" strokeWidth="1.75" strokeLinecap="round" />
       {/* a dotted path from the rule to the endpoint — the run that has not happened */}
-      <path d="M70 52 C 78 52, 80 50, 88 50" stroke="#9DC3E8" strokeWidth="1.5" strokeDasharray="2 3" strokeLinecap="round" />
+      <path d="M70 52 C 78 52, 80 50, 88 50" stroke="var(--blue-20,#9DC3E8)" strokeWidth="1.5" strokeDasharray="2 3" strokeLinecap="round" />
       {/* the rule sheet, in front */}
       <rect x="26" y="24" width="48" height="62" rx="5" fill="#FFFFFF" stroke="#CBD5E1" strokeWidth="1.25" />
-      <rect x="33" y="33" width="3" height="10" rx="1.5" fill="#F59E0B" />
+      <rect x="33" y="33" width="3" height="10" rx="1.5" fill="var(--yellow-60,#F59E0B)" />
       <rect x="40" y="34" width="26" height="3" rx="1.5" fill="#CBD5E1" />
       <rect x="40" y="40" width="18" height="2.5" rx="1.25" fill="#E2E8F0" />
       {[52, 60, 68].map((y) => (
@@ -49,8 +49,8 @@ function RuleNotRunArt() {
         </g>
       ))}
       {/* the clock: waiting for its first scan */}
-      <circle cx="70" cy="82" r="12" fill="#FFFFFF" stroke="#3D8BD0" strokeWidth="2" />
-      <path d="M70 76 V82 L74 85" stroke="#3D8BD0" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+      <circle cx="70" cy="82" r="12" fill="#FFFFFF" stroke="var(--blue-50,#3D8BD0)" strokeWidth="2" />
+      <path d="M70 76 V82 L74 85" stroke="var(--blue-50,#3D8BD0)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );
 }
@@ -60,16 +60,16 @@ function RuleNotRunEmpty() {
   return (
     <div className="flex flex-col items-center px-6 py-14 text-center">
       <RuleNotRunArt />
-      <p className="mt-4 text-[14px] font-semibold text-[#364658]">Not run on any endpoint yet</p>
-      <p className="mt-1 max-w-[560px] text-[13px] leading-[1.6] text-[#7B8FA5]">Results appear here once a compliance audit that includes this rule scans its endpoints.</p>
+      <p className="mt-4 text-[14px] font-semibold text-[color:var(--detail-text,#364658)]">Not run on any endpoint yet</p>
+      <p className="mt-1 max-w-[560px] text-[13px] leading-[1.6] text-[color:var(--detail-text-muted,#7B8FA5)]">Results appear here once a compliance audit that includes this rule scans its endpoints.</p>
     </div>
   );
 }
 
 const DIM = '#94A3B8';
-const th = 'px-4 py-2.5 text-left text-[12px] font-semibold tracking-wider text-[#364658]';
-const RESULT_OPTIONS = [{ label: 'Fail', color: '#EF4444' }, { label: 'Pass', color: '#22C55E' }, { label: 'Not Scanned', color: '#94A3B8' }];
-const IdPill = ({ id }: { id: string }) => <span className="flex-shrink-0 rounded bg-[#e8f4fd] px-1.5 py-0.5 text-[11px] font-medium text-[#3D8BD0]">{id}</span>;
+const th = 'px-4 py-2.5 text-left text-[12px] font-semibold tracking-wider text-[color:var(--detail-text,#364658)]';
+const RESULT_OPTIONS = [{ label: 'Fail', color: 'var(--red-60,#EF4444)' }, { label: 'Pass', color: 'var(--green-50,#22C55E)' }, { label: 'Not Scanned', color: '#94A3B8' }];
+const IdPill = ({ id }: { id: string }) => <span className="flex-shrink-0 rounded bg-[color:var(--detail-pill-bg,#e8f4fd)] px-1.5 py-0.5 text-[11px] font-medium text-[color:var(--detail-accent,#3D8BD0)]">{id}</span>;
 
 /* The catalogue at a glance. */
 const buildCards = (rows: Ticket[]): StatCard[] => {
@@ -78,7 +78,7 @@ const buildCards = (rows: Ticket[]): StatCard[] => {
   return [
     { label: 'Rules', value: rows.length, sub: 'in the catalogue' },
     { label: 'Checked', value: checked.length, sub: 'run on at least one endpoint' },
-    { label: 'Failing', value: failing.length, sub: 'fail on at least one endpoint', valueColor: failing.length ? '#B42318' : undefined, filter: [{ field: 'x_result', condition: 'is', values: ['Failing'] }] },
+    { label: 'Failing', value: failing.length, sub: 'fail on at least one endpoint', valueColor: failing.length ? 'var(--detail-tag-danger-text,#B42318)' : undefined, filter: [{ field: 'x_result', condition: 'is', values: ['Failing'] }] },
     { label: 'Not Checked', value: rows.length - checked.length, sub: 'no audit runs them', filter: [{ field: 'x_result', condition: 'is', values: ['Not checked'] }] },
   ];
 };
@@ -109,9 +109,9 @@ function RuleEndpointsTab({ results, onOpened }: { results: RuleEndpointResult[]
   const score = ruleScore(results);
   const cards: StatCard[] = [
     /* The score's subtext says what it is made of — passed out of scanned (Zeni, 19 Nov 2026) — so its value sits level with the other three cards'. */
-    { label: 'Rule Score', value: score === null ? '—' : `${score}%`, sub: score === null ? 'no endpoint scanned yet' : `${n('Pass')} of ${n('Pass') + n('Fail')} scanned pass`, static: true, valueColor: score === null ? DIM : score >= 85 ? '#15803D' : score >= 60 ? '#B45309' : '#B42318' },
-    { label: 'Pass', value: n('Pass'), sub: 'endpoints', valueColor: n('Pass') ? '#15803D' : DIM, hint: 'Show only endpoints that pass' },
-    { label: 'Fail', value: n('Fail'), sub: 'endpoints', valueColor: n('Fail') ? '#B42318' : DIM, hint: 'Show only endpoints that fail' },
+    { label: 'Rule Score', value: score === null ? '—' : `${score}%`, sub: score === null ? 'no endpoint scanned yet' : `${n('Pass')} of ${n('Pass') + n('Fail')} scanned pass`, static: true, valueColor: score === null ? DIM : score >= 85 ? 'var(--green-70,#15803D)' : score >= 60 ? 'var(--orange-80,#B45309)' : 'var(--detail-tag-danger-text,#B42318)' },
+    { label: 'Pass', value: n('Pass'), sub: 'endpoints', valueColor: n('Pass') ? 'var(--green-70,#15803D)' : DIM, hint: 'Show only endpoints that pass' },
+    { label: 'Fail', value: n('Fail'), sub: 'endpoints', valueColor: n('Fail') ? 'var(--detail-tag-danger-text,#B42318)' : DIM, hint: 'Show only endpoints that fail' },
     { label: 'Not Scanned', value: n('Not Scanned'), sub: 'endpoints', valueColor: DIM, hint: 'Show only endpoints not scanned yet' },
   ];
 
@@ -125,23 +125,23 @@ function RuleEndpointsTab({ results, onOpened }: { results: RuleEndpointResult[]
       </div>
       <div className="overflow-x-auto"><table className="w-full min-w-[860px] table-fixed">
         <colgroup><col className="w-[30%]" /><col className="w-[11%]" /><col className="w-[14%]" /><col className="w-[18%]" /><col /><col className="w-[110px]" /></colgroup>
-        <thead><tr className="border-b border-[#e5e7eb]">{['Endpoint', 'OS Type', 'IP Address', 'Remote Office', 'Audits', 'Result'].map((h) => <th key={h} className={th}>{h}</th>)}</tr></thead>
-        <tbody className="divide-y divide-[#e5e7eb]">
+        <thead><tr className="border-b border-[color:var(--detail-border,#e5e7eb)]">{['Endpoint', 'OS Type', 'IP Address', 'Remote Office', 'Audits', 'Result'].map((h) => <th key={h} className={th}>{h}</th>)}</tr></thead>
+        <tbody className="divide-y divide-[color:var(--detail-border,#e5e7eb)]">
           {shown.map((r) => (
-            <tr key={r.endpoint.id} onClick={() => openEndpoint(r.endpoint.id)} className="group/row cursor-pointer transition-colors hover:bg-[#f9fafb]">
+            <tr key={r.endpoint.id} onClick={() => openEndpoint(r.endpoint.id)} className="group/row cursor-pointer transition-colors hover:bg-[color:var(--detail-surface,#f9fafb)]">
               <td className="px-4 py-3">
-                <span className="flex min-w-0 items-center gap-2"><IdPill id={r.endpoint.id} /><span className="truncate text-[13px] text-[#364658] group-hover/row:text-[#3D8BD0]">{r.endpoint.hostName}</span></span>
+                <span className="flex min-w-0 items-center gap-2"><IdPill id={r.endpoint.id} /><span className="truncate text-[13px] text-[color:var(--detail-text,#364658)] group-hover/row:text-[color:var(--detail-accent,#3D8BD0)]">{r.endpoint.hostName}</span></span>
               </td>
-              <td className="px-4 py-3 text-[13px] text-[#64748B]">{r.endpoint.type}</td>
-              <td className="px-4 py-3 text-[13px] tabular-nums text-[#64748B]">{r.endpoint.ip}</td>
-              <td className="px-4 py-3"><span className="block truncate text-[13px] text-[#64748B]">{r.endpoint.office}</span></td>
-              <td className="px-4 py-3"><span className="block text-[13px] tabular-nums text-[#64748B]" title={r.policies.map((p) => p.name).join(', ')}>{r.policies.length}</span></td>
+              <td className="px-4 py-3 text-[13px] text-[color:var(--detail-text-secondary,#64748B)]">{r.endpoint.type}</td>
+              <td className="px-4 py-3 text-[13px] tabular-nums text-[color:var(--detail-text-secondary,#64748B)]">{r.endpoint.ip}</td>
+              <td className="px-4 py-3"><span className="block truncate text-[13px] text-[color:var(--detail-text-secondary,#64748B)]">{r.endpoint.office}</span></td>
+              <td className="px-4 py-3"><span className="block text-[13px] tabular-nums text-[color:var(--detail-text-secondary,#64748B)]" title={r.policies.map((p) => p.name).join(', ')}>{r.policies.length}</span></td>
               <td className="px-4 py-3"><ResultPill passed={r.result === 'Not Scanned' ? null : r.result === 'Pass'} /></td>
             </tr>
           ))}
         </tbody>
       </table></div>
-      {!shown.length && <p className="py-10 text-center text-[13px] text-[#9CA3AF]">No endpoint matches these filters.</p>}
+      {!shown.length && <p className="py-10 text-center text-[13px] text-[color:var(--detail-text-faint,#9CA3AF)]">No endpoint matches these filters.</p>}
     </div>
   );
 }

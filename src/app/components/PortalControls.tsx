@@ -21,7 +21,7 @@ import {
 /* ── shared chrome ───────────────────────────────────────────────────────── */
 
 export const inputCls =
-  'h-9 w-full rounded border border-[#d1d5db] bg-white px-3 text-[13px] text-[#364658] placeholder:text-[#9ca3af] focus:border-[#3D8BD0] focus:outline-none focus:ring-1 focus:ring-[#3D8BD0]';
+  'h-9 w-full rounded border border-[color:var(--detail-border,#d1d5db)] bg-[color:var(--page-background-color,#fff)] px-3 text-[13px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9ca3af)] focus:border-[color:var(--detail-accent,#3D8BD0)] focus:outline-none focus:ring-1 focus:ring-[color:var(--detail-accent,#3D8BD0)]';
 
 export function Field({ label, help, info, children, action, divider, tight }: {
   label?: string; help?: string; children: ReactNode; action?: ReactNode;
@@ -41,18 +41,18 @@ export function Field({ label, help, info, children, action, divider, tight }: {
      present and practically invisible on white — two stacked icon rows still read as one control
      with eight buttons, which is the exact thing the rule exists to prevent. */
   return (
-    <div className={divider ? 'mt-5 border-t border-[#E5E7EB] pt-5' : `${tight ? 'mt-1.5' : 'mt-4'} first:mt-0`}>
+    <div className={divider ? 'mt-5 border-t border-[color:var(--detail-border,#E5E7EB)] pt-5' : `${tight ? 'mt-1.5' : 'mt-4'} first:mt-0`}>
       {label && (
         <div className="mb-1 flex items-center justify-between gap-2">
-          <span className="flex min-w-0 items-center gap-1 text-[12px] font-normal text-[#7B8FA5]">
+          <span className="flex min-w-0 items-center gap-1 text-[12px] font-normal text-[color:var(--detail-text-muted,#7B8FA5)]">
             {label}
-            {info && <Info size={12} className="flex-shrink-0 cursor-help text-[#9CA3AF]" title={info} />}
+            {info && <Info size={12} className="flex-shrink-0 cursor-help text-[color:var(--detail-text-faint,#9CA3AF)]" title={info} />}
           </span>
           {action}
         </div>
       )}
       {children}
-      {help && <p className="mt-1.5 text-[11px] leading-[1.5] text-[#9CA3AF]">{help}</p>}
+      {help && <p className="mt-1.5 text-[11px] leading-[1.5] text-[color:var(--detail-text-faint,#9CA3AF)]">{help}</p>}
     </div>
   );
 }
@@ -92,16 +92,16 @@ export function Group({ title, open, onToggle, badge, children, bodyClass = '' }
      `-mx-4` bleeds the row to the panel's edge; a hover that stops short of the edge reads as a
      floating strip rather than a row. */
   return (
-    <div className="-mx-4 border-b border-[#E5E7EB] last:border-b-0">
+    <div className="-mx-4 border-b border-[color:var(--detail-border,#E5E7EB)] last:border-b-0">
       <button
         onClick={onToggle}
         data-acc=""
         aria-expanded={open}
-        className="flex w-full items-center gap-3 px-4 py-2.5 text-left transition-colors hover:bg-[#F9FAFB]"
+        className="flex w-full items-center gap-3 px-4 py-2.5 text-left transition-colors hover:bg-[color:var(--detail-surface,#F9FAFB)]"
       >
-        <span className="text-[13px] font-medium text-[#364658]">{title}</span>
+        <span className="text-[13px] font-medium text-[color:var(--detail-text,#364658)]">{title}</span>
         {badge}
-        <ChevronDown size={15} className={`ml-auto flex-shrink-0 text-[#9CA3AF] transition-transform ${open ? '' : '-rotate-90'}`} />
+        <ChevronDown size={15} className={`ml-auto flex-shrink-0 text-[color:var(--detail-text-faint,#9CA3AF)] transition-transform ${open ? '' : '-rotate-90'}`} />
       </button>
       {/* ⚠️ NO `pt-1`. The header row already ends with its own hairline and its own padding, so a
           fourth pixel of top padding here bought nothing and pushed the first row away from the
@@ -148,11 +148,11 @@ export function useFirstAccordionOpen(root: RefObject<HTMLElement | null>, key: 
 /* ── Badge (spec §3) ─────────────────────────────────────────────────────── */
 
 const BADGE_TONE: Record<string, string> = {
-  Placed: 'bg-[#ECFDF3] text-[#22A06B]',
-  Locked: 'bg-[#FEF3F2] text-[#D92D20]',
-  Hidden: 'bg-[#F1F5F9] text-[#64748B]',
-  Inherited: 'bg-[#F1F5F9] text-[#64748B]',
-  Overridden: 'bg-[#EBF5FF] text-[#3D8BD0]',
+  Placed: 'bg-[color:var(--detail-tag-success-bg,#ECFDF3)] text-[#22A06B]',
+  Locked: 'bg-[color:var(--detail-tag-danger-bg,#FEF3F2)] text-[color:var(--detail-tag-danger-text,#D92D20)]',
+  Hidden: 'bg-[color:var(--detail-segment-active-bg,#F1F5F9)] text-[color:var(--detail-text-secondary,#64748B)]',
+  Inherited: 'bg-[color:var(--detail-segment-active-bg,#F1F5F9)] text-[color:var(--detail-text-secondary,#64748B)]',
+  Overridden: 'bg-[color:var(--detail-pill-bg,#EBF5FF)] text-[color:var(--detail-accent,#3D8BD0)]',
 };
 
 export const Badge = ({ children }: { children: string }) => (
@@ -168,14 +168,14 @@ export function Note({ tone = 'info', children, action }: {
 }) {
   const warn = tone === 'warn';
   return (
-    <div className={`mt-3 flex gap-2 rounded p-2.5 ${warn ? 'bg-[#FFFBEB]' : 'bg-[#F7F9FC]'}`}>
-      <span className={`mt-[1px] flex-shrink-0 ${warn ? 'text-[#B54708]' : 'text-[#7B8FA5]'}`}>
+    <div className={`mt-3 flex gap-2 rounded p-2.5 ${warn ? 'bg-[color:var(--detail-tag-warning-bg,#FFFBEB)]' : 'bg-[color:var(--detail-surface,#F7F9FC)]'}`}>
+      <span className={`mt-[1px] flex-shrink-0 ${warn ? 'text-[color:var(--detail-tag-warning-text,#B54708)]' : 'text-[color:var(--detail-text-muted,#7B8FA5)]'}`}>
         {warn ? <TriangleAlert size={13} /> : <Info size={13} />}
       </span>
-      <span className="min-w-0 text-[11px] leading-[1.55] text-[#5B7A99]">
+      <span className="min-w-0 text-[11px] leading-[1.55] text-[color:var(--detail-accent,#5B7A99)]">
         {children}
         {action && (
-          <button onClick={action.onClick} className="ml-1 text-[11px] font-medium text-[#3D8BD0] hover:underline">
+          <button onClick={action.onClick} className="ml-1 text-[11px] font-medium text-[color:var(--page-link-color,#3D8BD0)] hover:underline">
             {action.label}
           </button>
         )}
@@ -287,25 +287,25 @@ function BlockFormat({ onPick, wide }: { onPick: (tag: string) => void; wide?: b
       <button
         onMouseDown={(e) => e.preventDefault()}
         onClick={() => setOpen((o) => !o)}
-        className={`flex h-7 items-center gap-1 rounded px-2 text-[12px] font-medium text-[#364658] transition-colors hover:bg-[#F1F5F9] ${wide ? 'w-full justify-between' : ''}`}
+        className={`flex h-7 items-center gap-1 rounded px-2 text-[12px] font-medium text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--detail-segment-active-bg,#F1F5F9)] ${wide ? 'w-full justify-between' : ''}`}
       >
         {current}
-        <ChevronDown size={13} className="text-[#9CA3AF]" />
+        <ChevronDown size={13} className="text-[color:var(--detail-text-faint,#9CA3AF)]" />
       </button>
       {open && (
-        <div className={`absolute left-0 top-full z-50 mt-1 rounded-lg border border-[#E5E7EB] bg-white py-1 shadow-[0_12px_24px_-6px_rgba(16,24,40,0.18)] ${wide ? 'w-full' : 'w-[210px]'}`}>
+        <div className={`absolute left-0 top-full z-50 mt-1 rounded-lg border border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--dropdown-background,#fff)] py-1 shadow-[0_12px_24px_-6px_rgba(16,24,40,0.18)] ${wide ? 'w-full' : 'w-[210px]'}`}>
           {BLOCKS.map((b) => (
             <button
               key={b.tag}
               onMouseDown={(e) => e.preventDefault()}
               onClick={() => { onPick(b.tag); setOpen(false); }}
               className={`flex w-full items-center justify-between gap-3 px-3 py-1.5 text-left transition-colors ${
-                current === b.label ? 'bg-[#EBF5FF]' : 'hover:bg-[#F5F7FA]'
+                current === b.label ? 'bg-[color:var(--detail-pill-bg,#EBF5FF)]' : 'hover:bg-[color:var(--detail-surface,#F5F7FA)]'
               }`}
             >
               {/* Each row is SET in the style it applies — the preview is the label. */}
-              <span className={`${b.cls} truncate text-[#364658]`}>{b.label}</span>
-              <span className="flex-shrink-0 rounded bg-[#F1F5F9] px-1.5 py-0.5 text-[10px] font-medium text-[#7B8FA5]">{b.keys}</span>
+              <span className={`${b.cls} truncate text-[color:var(--detail-text,#364658)]`}>{b.label}</span>
+              <span className="flex-shrink-0 rounded bg-[color:var(--detail-segment-active-bg,#F1F5F9)] px-1.5 py-0.5 text-[10px] font-medium text-[color:var(--detail-text-muted,#7B8FA5)]">{b.keys}</span>
             </button>
           ))}
         </div>
@@ -344,8 +344,8 @@ export function RichText({ value, onChange, placeholder }: {
     return () => document.removeEventListener('selectionchange', on);
   }, []);
 
-  const btn = 'flex size-7 items-center justify-center rounded text-[#64748B] transition-colors hover:bg-[#F1F5F9] hover:text-[#364658]';
-  const btnOn = 'flex size-7 items-center justify-center rounded bg-[#EBF5FF] text-[#3D8BD0]';
+  const btn = 'flex size-7 items-center justify-center rounded text-[color:var(--detail-text-secondary,#64748B)] transition-colors hover:bg-[color:var(--detail-segment-active-bg,#F1F5F9)] hover:text-[color:var(--detail-text,#364658)]';
+  const btnOn = 'flex size-7 items-center justify-center rounded bg-[color:var(--detail-pill-bg,#EBF5FF)] text-[color:var(--detail-accent,#3D8BD0)]';
   const tool = (c: string) => (active(c) ? btnOn : btn);
 
   /* The rail's contents, in the order the eye should meet them.
@@ -377,12 +377,12 @@ export function RichText({ value, onChange, placeholder }: {
   ];
 
   return (
-    <div className="rounded border border-[#d1d5db] focus-within:border-[#3D8BD0] focus-within:ring-1 focus-within:ring-[#3D8BD0]">
+    <div className="rounded border border-[color:var(--detail-border,#d1d5db)] focus-within:border-[color:var(--detail-accent,#3D8BD0)] focus-within:ring-1 focus-within:ring-[color:var(--detail-accent,#3D8BD0)]">
       {/* ── Font style, full width, on top ──────────────────────────────────────
           It is the only control here that changes what a line IS rather than how it looks, and the
           only one that needs to show its current value in words — so it gets the width to say
           "Heading 2" and a row of its own, instead of competing for space with sixteen glyphs. */}
-      <div className="border-b border-[#F0F2F5] px-1.5 py-1">
+      <div className="border-b border-[color:var(--detail-border-soft,#F0F2F5)] px-1.5 py-1">
         <BlockFormat onPick={(tag) => cmd('formatBlock', tag)} wide />
       </div>
 
@@ -403,11 +403,11 @@ export function RichText({ value, onChange, placeholder }: {
           onFocus={() => setFocused(true)}
           onBlur={() => { setFocused(false); onChange(ref.current?.innerHTML ?? ''); }}
           onInput={() => onChange(ref.current?.innerHTML ?? '')}
-          className="min-h-[200px] flex-1 overflow-y-auto px-3 py-2 text-[13px] leading-[1.6] text-[#364658] focus:outline-none empty:before:text-[#9ca3af] empty:before:content-[attr(data-placeholder)]"
+          className="min-h-[200px] flex-1 overflow-y-auto px-3 py-2 text-[13px] leading-[1.6] text-[color:var(--detail-text,#364658)] focus:outline-none empty:before:text-[color:var(--detail-text-faint,#9ca3af)] empty:before:content-[attr(data-placeholder)]"
         />
-        <div className="flex max-h-[200px] w-[38px] flex-shrink-0 flex-col items-center gap-0.5 overflow-y-auto border-l border-[#F0F2F5] py-1">
+        <div className="flex max-h-[200px] w-[38px] flex-shrink-0 flex-col items-center gap-0.5 overflow-y-auto border-l border-[color:var(--detail-border-soft,#F0F2F5)] py-1">
           {RAIL.map((r, i) => ('sep' in r ? (
-            <span key={`s${i}`} className="my-1 h-px w-4 flex-shrink-0 bg-[#E5E7EB]" />
+            <span key={`s${i}`} className="my-1 h-px w-4 flex-shrink-0 bg-[color:var(--neutral-lighter,#E5E7EB)]" />
           ) : (
             <button
               key={r.title}
@@ -441,7 +441,7 @@ export function NumberField({ value, onChange, min = 0, max = 999, unit }: {
         onChange={(e) => onChange(Math.max(min, Math.min(max, Number(e.target.value) || min)))}
         className={`${inputCls} ${unit ? 'pr-10' : ''} [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none`}
       />
-      {unit && <span className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-[12px] text-[#9CA3AF]">{unit}</span>}
+      {unit && <span className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-[12px] text-[color:var(--detail-text-faint,#9CA3AF)]">{unit}</span>}
     </div>
   );
 }
@@ -473,7 +473,7 @@ export function StepRail({ value, options, onChange }: {
         step={1}
         value={i}
         onChange={(e) => onChange(options[Number(e.target.value)].value)}
-        className="w-full accent-[#3D8BD0]"
+        className="w-full accent-[color:var(--detail-accent,#3D8BD0)]"
       />
       {/* ⚠️ The ends are pulled INSIDE the track. A range thumb's centre travels from half a
           thumb-width in to half a thumb-width from the end, so labels spread edge to edge sit
@@ -492,7 +492,7 @@ export function StepRail({ value, options, onChange }: {
                the first and last of a scale to sit anyway. */
             style={{ left: `${(k / (n - 1)) * 100}%`, transform: `translateX(-${k === 0 ? 0 : k === n - 1 ? 100 : 50}%)` }}
             className={`absolute top-0 whitespace-nowrap text-center text-[11px] leading-4 transition-colors ${
-              k === i ? 'font-semibold text-[#3D8BD0]' : 'text-[#9CA3AF] hover:text-[#64748B]'
+              k === i ? 'font-semibold text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text-faint,#9CA3AF)] hover:text-[color:var(--detail-text-secondary,#64748B)]'
             }`}
           >{o.label}</button>
         ))}
@@ -514,9 +514,9 @@ export function SliderRow({ value, onChange, min = 0, max = 100, step = 1, unit 
           max={max}
           value={value}
           onChange={(e) => onChange(Math.max(min, Math.min(max, Number(e.target.value) || 0)))}
-          className="h-8 w-full rounded border border-[#d1d5db] pl-2 pr-6 text-[12px] text-[#364658] focus:border-[#3D8BD0] focus:outline-none [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none"
+          className="h-8 w-full rounded border border-[color:var(--detail-border,#d1d5db)] pl-2 pr-6 text-[12px] text-[color:var(--detail-text,#364658)] focus:border-[color:var(--detail-accent,#3D8BD0)] focus:outline-none [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none"
         />
-        <span className="pointer-events-none absolute right-1.5 top-1/2 -translate-y-1/2 text-[10px] text-[#9CA3AF]">{unit}</span>
+        <span className="pointer-events-none absolute right-1.5 top-1/2 -translate-y-1/2 text-[10px] text-[color:var(--detail-text-faint,#9CA3AF)]">{unit}</span>
       </div>
     </div>
   );
@@ -563,7 +563,7 @@ export function LogoPair({ light, dark, onChange, suggested }: {
         />
       </div>
       {!on && !dark && (
-        <p className="mt-1.5 text-[11px] leading-[1.55] text-[#7B8FA5]">
+        <p className="mt-1.5 text-[11px] leading-[1.55] text-[color:var(--detail-text-muted,#7B8FA5)]">
           Empty — the light logo is used on the dark theme too. Add one here if it does not read
           against a dark bar.
         </p>
@@ -598,7 +598,7 @@ export function Segmented<T extends string | number | boolean>({ value, options,
               onClick={() => onChange(o.value)}
               title={o.title ?? o.label}
               className={`flex min-w-0 flex-1 items-center justify-center gap-1.5 rounded py-1.5 text-[12px] font-medium transition-colors ${
-                on ? 'bg-white text-[#364658] shadow-[0_1px_2px_rgba(16,24,40,0.06)]' : 'text-[#7B8FA5] hover:text-[#364658]'
+                on ? 'bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text,#364658)] shadow-[0_1px_2px_rgba(16,24,40,0.06)]' : 'text-[color:var(--detail-text-muted,#7B8FA5)] hover:text-[color:var(--detail-text,#364658)]'
               }`}
             >{o.icon}<span className="truncate">{o.label}</span></button>
           );
@@ -616,7 +616,7 @@ export function Segmented<T extends string | number | boolean>({ value, options,
             onClick={() => onChange(o.value)}
             title={o.title ?? o.label}
             className={`flex h-8 flex-1 items-center justify-center gap-1.5 rounded border px-2 text-[12px] font-medium transition-colors ${
-              on ? 'border-[#3D8BD0] bg-[#EBF5FF] text-[#3D8BD0]' : 'border-[#DFE5ED] bg-white text-[#64748B] hover:bg-[#F5F7FA]'
+              on ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--detail-pill-bg,#EBF5FF)] text-[color:var(--detail-accent,#3D8BD0)]' : 'border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text-secondary,#64748B)] hover:bg-[color:var(--detail-surface,#F5F7FA)]'
             }`}
           >{o.icon}{o.label && <span className="truncate">{o.label}</span>}</button>
         );
@@ -659,20 +659,20 @@ export function ToggleRow({ label, on, onChange, help, locked, lockNote }: {
   return (
     <div className="mt-5 first:mt-0">
       <label className={`flex items-center justify-between gap-3 ${locked ? 'cursor-default' : 'cursor-pointer'}`}>
-        <span className="text-[13px] text-[#364658]">{label}</span>
+        <span className="text-[13px] text-[color:var(--detail-text,#364658)]">{label}</span>
         <button
           role="switch"
           aria-checked={on}
           disabled={locked}
           onClick={() => !locked && onChange(!on)}
           className={`relative h-[18px] w-[32px] flex-shrink-0 rounded-full transition-colors ${
-            on ? 'bg-[#3D8BD0]' : 'bg-[#D1D5DB]'
+            on ? 'bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)]' : 'bg-[color:var(--border-color-hover,#D1D5DB)]'
           } ${locked ? 'cursor-not-allowed opacity-60' : ''}`}
         >
-          <span className={`absolute top-[2px] size-[14px] rounded-full bg-white transition-all ${on ? 'left-[16px]' : 'left-[2px]'}`} />
+          <span className={`absolute top-[2px] size-[14px] rounded-full bg-[color:var(--page-background-color,#fff)] transition-all ${on ? 'left-[16px]' : 'left-[2px]'}`} />
         </button>
       </label>
-      {(help || lockNote) && <p className="mt-1 pr-11 text-[11px] leading-[1.5] text-[#9CA3AF]">{lockNote ?? help}</p>}
+      {(help || lockNote) && <p className="mt-1 pr-11 text-[11px] leading-[1.5] text-[color:var(--detail-text-faint,#9CA3AF)]">{lockNote ?? help}</p>}
     </div>
   );
 }
@@ -710,18 +710,18 @@ export function MultiSelect<T extends string>({ value, options, onChange, placeh
     <div ref={ref} className="relative">
       <button
         onClick={() => setOpen((o) => !o)}
-        className={`flex h-9 w-full items-center gap-2 rounded border bg-white px-2.5 text-left transition-colors ${
-          open ? 'border-[#3D8BD0] ring-1 ring-[#3D8BD0]' : 'border-[#d1d5db] hover:border-[#3D8BD0]'
+        className={`flex h-9 w-full items-center gap-2 rounded border bg-[color:var(--page-background-color,#fff)] px-2.5 text-left transition-colors ${
+          open ? 'border-[color:var(--detail-accent,#3D8BD0)] ring-1 ring-[color:var(--detail-accent,#3D8BD0)]' : 'border-[color:var(--detail-border,#d1d5db)] hover:border-[color:var(--detail-accent,#3D8BD0)]'
         }`}
       >
-        <span className={`min-w-0 flex-1 truncate text-[13px] ${value.length ? 'text-[#364658]' : 'text-[#9ca3af]'}`}>{label}</span>
-        <ChevronDown size={14} className={`flex-shrink-0 text-[#9CA3AF] transition-transform ${open ? 'rotate-180' : ''}`} />
+        <span className={`min-w-0 flex-1 truncate text-[13px] ${value.length ? 'text-[color:var(--detail-text,#364658)]' : 'text-[color:var(--detail-text-faint,#9ca3af)]'}`}>{label}</span>
+        <ChevronDown size={14} className={`flex-shrink-0 text-[color:var(--detail-text-faint,#9CA3AF)] transition-transform ${open ? 'rotate-180' : ''}`} />
       </button>
       {open && (
-        <div className="absolute left-0 right-0 top-[calc(100%+4px)] z-[71] rounded-lg border border-[#E5E7EB] bg-white py-1 shadow-[0_12px_24px_-6px_rgba(16,24,40,0.18)]">
+        <div className="absolute left-0 right-0 top-[calc(100%+4px)] z-[71] rounded-lg border border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--dropdown-background,#fff)] py-1 shadow-[0_12px_24px_-6px_rgba(16,24,40,0.18)]">
           <button
             onClick={() => onChange(all ? [] : [...options])}
-            className="flex w-full items-center gap-2 border-b border-[#F0F2F5] px-3 py-1.5 text-left text-[12px] font-medium text-[#3D8BD0] transition-colors hover:bg-[#F5F9FD]"
+            className="flex w-full items-center gap-2 border-b border-[color:var(--detail-border-soft,#F0F2F5)] px-3 py-1.5 text-left text-[12px] font-medium text-[color:var(--page-link-color,#3D8BD0)] transition-colors hover:bg-[color:var(--detail-surface,#F5F9FD)]"
           >{all ? 'Clear all' : 'Select all'}</button>
           {options.map((o) => {
             const on = value.includes(o);
@@ -729,13 +729,13 @@ export function MultiSelect<T extends string>({ value, options, onChange, placeh
               <button
                 key={o}
                 onClick={() => onChange(on ? value.filter((x) => x !== o) : [...value, o])}
-                className="flex w-full items-center gap-2 px-3 py-1.5 text-left transition-colors hover:bg-[#F5F9FD]"
+                className="flex w-full items-center gap-2 px-3 py-1.5 text-left transition-colors hover:bg-[color:var(--detail-surface,#F5F9FD)]"
               >
                 {/* A real checkbox shape: the one control everyone already reads as "many of these". */}
                 <span className={`flex size-4 flex-shrink-0 items-center justify-center rounded-[3px] border ${
-                  on ? 'border-[#3D8BD0] bg-[#3D8BD0] text-white' : 'border-[#CBD5E1] bg-white'
+                  on ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] text-[color:var(--on-fill,#fff)]' : 'border-[color:var(--detail-border,#CBD5E1)] bg-[color:var(--page-background-color,#fff)]'
                 }`}>{on && <Check size={11} strokeWidth={3} />}</span>
-                <span className="min-w-0 flex-1 truncate text-[13px] text-[#364658]">{o}</span>
+                <span className="min-w-0 flex-1 truncate text-[13px] text-[color:var(--detail-text,#364658)]">{o}</span>
               </button>
             );
           })}
@@ -757,7 +757,7 @@ export function Chips<T extends string>({ value, options, onChange }: {
             key={o}
             onClick={() => onChange(on ? value.filter((x) => x !== o) : [...value, o])}
             className={`h-7 rounded px-2.5 text-[12px] font-medium transition-colors ${
-              on ? 'bg-[#3D8BD0] text-white' : 'border border-[#DFE5ED] bg-white text-[#64748B] hover:bg-[#F5F7FA]'
+              on ? 'bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] text-[color:var(--on-fill,#fff)]' : 'border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text-secondary,#64748B)] hover:bg-[color:var(--detail-surface,#F5F7FA)]'
             }`}
           >{o}</button>
         );
@@ -777,11 +777,11 @@ export function ChipEditor({ value, onChange, placeholder = 'Add an option' }: {
     setDraft('');
   };
   return (
-    <div className="flex flex-wrap items-center gap-1.5 rounded border border-[#d1d5db] p-1.5">
+    <div className="flex flex-wrap items-center gap-1.5 rounded border border-[color:var(--detail-border,#d1d5db)] p-1.5">
       {value.map((c) => (
-        <span key={c} className="flex items-center gap-1 rounded-sm bg-[#F1F5F9] px-1.5 py-0.5 text-[12px] text-[#364658]">
+        <span key={c} className="flex items-center gap-1 rounded-sm bg-[color:var(--detail-segment-active-bg,#F1F5F9)] px-1.5 py-0.5 text-[12px] text-[color:var(--detail-text,#364658)]">
           {c}
-          <button onClick={() => onChange(value.filter((x) => x !== c))} className="text-[#9CA3AF] hover:text-[#EF4444]">
+          <button onClick={() => onChange(value.filter((x) => x !== c))} className="text-[color:var(--detail-text-faint,#9CA3AF)] hover:text-[#EF4444]">
             <X size={11} />
           </button>
         </span>
@@ -792,7 +792,7 @@ export function ChipEditor({ value, onChange, placeholder = 'Add an option' }: {
         onChange={(e) => setDraft(e.target.value)}
         onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ',') { e.preventDefault(); commit(); } }}
         onBlur={commit}
-        className="min-w-[90px] flex-1 bg-transparent px-1 text-[12px] text-[#364658] placeholder:text-[#9ca3af] focus:outline-none"
+        className="min-w-[90px] flex-1 bg-transparent px-1 text-[12px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9ca3af)] focus:outline-none"
       />
     </div>
   );
@@ -816,7 +816,7 @@ export function GridPicker({ rows, cols, onChange, max = 10 }: {
     <div>
       <div
         onMouseLeave={() => setHover(null)}
-        className="inline-flex flex-col gap-[3px] rounded border border-[#E5E7EB] bg-white p-2"
+        className="inline-flex flex-col gap-[3px] rounded border border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)] p-2"
       >
         {Array.from({ length: max }).map((_, ri) => (
           <span key={ri} className="flex gap-[3px]">
@@ -828,7 +828,7 @@ export function GridPicker({ rows, cols, onChange, max = 10 }: {
                   onMouseEnter={() => setHover({ r: ri + 1, c: ci + 1 })}
                   onClick={() => onChange(ri + 1, ci + 1)}
                   className={`size-[14px] rounded-[2px] border transition-colors ${
-                    on ? 'border-[#3D8BD0] bg-[#3D8BD0]' : 'border-[#DFE5ED] bg-white'
+                    on ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)]' : 'border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)]'
                   }`}
                 />
               );
@@ -836,9 +836,9 @@ export function GridPicker({ rows, cols, onChange, max = 10 }: {
           </span>
         ))}
       </div>
-      <div className="mt-1.5 text-[12px] font-medium text-[#364658]">{r} × {c}</div>
+      <div className="mt-1.5 text-[12px] font-medium text-[color:var(--detail-text,#364658)]">{r} × {c}</div>
       {(r < rows || c < cols) && (
-        <p className="mt-1 text-[11px] leading-[1.5] text-[#B54708]">
+        <p className="mt-1 text-[11px] leading-[1.5] text-[color:var(--detail-tag-warning-text,#B54708)]">
           Smaller than it is now — anything typed outside {r} × {c} is discarded.
         </p>
       )}
@@ -919,16 +919,16 @@ export function VideoSource({ value, onChange }: { value?: string; onChange: (v:
   if (value) {
     const isFile = value.startsWith('data:');
     return (
-      <div className="rounded-lg border border-[#E5E7EB] bg-white p-2.5">
+      <div className="rounded-lg border border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)] p-2.5">
         {/* ⚠️ The real frame, muted and without controls. It is a confirmation that the right video
             landed, not a player — you are choosing a file, not watching it. */}
         <div className="flex items-center gap-2.5">
-          <span className="flex size-11 flex-shrink-0 items-center justify-center rounded bg-[#F1F5F9] text-[#3D8BD0]">
+          <span className="flex size-11 flex-shrink-0 items-center justify-center rounded bg-[color:var(--detail-segment-active-bg,#F1F5F9)] text-[color:var(--detail-accent,#3D8BD0)]">
             <PlayCircle size={20} />
           </span>
           <span className="min-w-0 flex-1">
-            <span className="block text-[13px] font-medium text-[#364658]">{isFile ? 'Uploaded video' : 'Video link'}</span>
-            <span className="block truncate text-[11px] text-[#9CA3AF]">{isFile ? 'Stored with this page' : value}</span>
+            <span className="block text-[13px] font-medium text-[color:var(--detail-text,#364658)]">{isFile ? 'Uploaded video' : 'Video link'}</span>
+            <span className="block truncate text-[11px] text-[color:var(--detail-text-faint,#9CA3AF)]">{isFile ? 'Stored with this page' : value}</span>
           </span>
         </div>
         {/* ⚠️ "Replace", not "Remove". A video slot that has one is a slot that wants one — swapping
@@ -936,25 +936,25 @@ export function VideoSource({ value, onChange }: { value?: string; onChange: (v:
         <button
           type="button"
           onClick={() => { setDraft(isFile ? '' : value); setLinking(false); onChange(''); }}
-          className="mt-2.5 w-full rounded border border-[#DFE5ED] py-1.5 text-[12px] font-medium text-[#364658] transition-colors hover:border-[#3D8BD0] hover:text-[#3D8BD0]"
+          className="mt-2.5 w-full rounded border border-[color:var(--detail-border,#DFE5ED)] py-1.5 text-[12px] font-medium text-[color:var(--detail-text,#364658)] transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)] hover:text-[color:var(--detail-accent,#3D8BD0)]"
         >Replace video</button>
       </div>
     );
   }
 
   return (
-    <div className="rounded-lg border border-dashed border-[#D9E0EA] bg-white px-4 py-5 text-center">
-      <span className="mx-auto flex size-10 items-center justify-center rounded-full bg-[#F1F5F9] text-[#C3CBD6]">
+    <div className="rounded-lg border border-dashed border-[color:var(--detail-border,#D9E0EA)] bg-[color:var(--page-background-color,#fff)] px-4 py-5 text-center">
+      <span className="mx-auto flex size-10 items-center justify-center rounded-full bg-[color:var(--detail-segment-active-bg,#F1F5F9)] text-[color:var(--input-placeholder-color,#C3CBD6)]">
         <PlayCircle size={22} />
       </span>
-      <p className="mt-2.5 text-[13px] text-[#364658]">No video yet</p>
+      <p className="mt-2.5 text-[13px] text-[color:var(--detail-text,#364658)]">No video yet</p>
       <button
         type="button"
         onClick={() => file.current?.click()}
-        className="mt-3 rounded border border-[#DFE5ED] px-3 py-1.5 text-[12px] font-medium text-[#364658] transition-colors hover:border-[#3D8BD0] hover:text-[#3D8BD0]"
+        className="mt-3 rounded border border-[color:var(--detail-border,#DFE5ED)] px-3 py-1.5 text-[12px] font-medium text-[color:var(--detail-text,#364658)] transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)] hover:text-[color:var(--detail-accent,#3D8BD0)]"
       >Upload video</button>
-      <p className="mt-2 text-[11px] text-[#9CA3AF]">Upload an MP4 video up to {VIDEO_MAX_MB} MB.</p>
-      {error && <p className="mt-1 text-[11px] text-[#DC2626]">{error}</p>}
+      <p className="mt-2 text-[11px] text-[color:var(--detail-text-faint,#9CA3AF)]">Upload an MP4 video up to {VIDEO_MAX_MB} MB.</p>
+      {error && <p className="mt-1 text-[11px] text-[color:var(--detail-tag-danger-text,#DC2626)]">{error}</p>}
       <input ref={file} type="file" accept="video/mp4" className="hidden" onChange={(e) => { take(e.target.files?.[0]); e.target.value = ''; }} />
     </div>
   );
@@ -1023,42 +1023,42 @@ export function ImageUploadZone({
           e.preventDefault(); e.stopPropagation(); setOver(false);
           take(e.dataTransfer.files?.[0]);
         }}
-        className={`flex w-full flex-col items-center justify-center rounded-[8px] border border-dashed transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#3D8BD0] focus-visible:ring-offset-1 ${z.pad} ${z.min} ${
-          disabled ? 'cursor-not-allowed border-[#D9E0EA] bg-white opacity-50'
-            : over ? 'border-[#3D8BD0] bg-[#EBF5FF]'
-              : err ? 'border-[#EF4444] bg-white'
-                : 'group border-[#D9E0EA] bg-white hover:border-[#3D8BD0]'
+        className={`flex w-full flex-col items-center justify-center rounded-[8px] border border-dashed transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--detail-accent,#3D8BD0)] focus-visible:ring-offset-1 ${z.pad} ${z.min} ${
+          disabled ? 'cursor-not-allowed border-[color:var(--detail-border,#D9E0EA)] bg-[color:var(--page-background-color,#fff)] opacity-50'
+            : over ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--detail-pill-bg,#EBF5FF)]'
+              : err ? 'border-[#EF4444] bg-[color:var(--page-background-color,#fff)]'
+                : 'group border-[color:var(--detail-border,#D9E0EA)] bg-[color:var(--page-background-color,#fff)] hover:border-[color:var(--detail-accent,#3D8BD0)]'
         }`}
       >
         {/* ⚠️ TWO layers, not one glyph — an outlined file with a filled badge straddling its lower
             body. One upload arrow reads as a toolbar button; the lockup reads as a place a file
             goes, which is what tells you the whole box is the target rather than the icon. */}
         <span className="relative inline-flex">
-          <File size={z.file} strokeWidth={1.5} className="text-[#D0D5DD]" />
+          <File size={z.file} strokeWidth={1.5} className="text-[color:var(--input-placeholder-color,#D0D5DD)]" />
           <span
-            className={`absolute left-1/2 top-[62%] flex ${z.badge} -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full ring-2 ring-white transition-colors ${
-              over ? 'bg-[#2d6ca0]' : 'bg-[#3D8BD0] group-hover:bg-[#2d6ca0]'
+            className={`absolute left-1/2 top-[62%] flex ${z.badge} -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full ring-2 ring-[color:var(--page-background-color,#fff)] transition-colors ${
+              over ? 'bg-[color:var(--primary-button-bg,#2d6ca0)] [--on-fill:var(--primary-button-text,#fff)]' : 'bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] group-hover:bg-[color:var(--primary-button-hover-bg,#2d6ca0)] group-hover:[--on-fill:var(--primary-button-text,#fff)]'
             }`}
           >
-            <UploadCloud size={z.glyph} strokeWidth={2} className="text-white" />
+            <UploadCloud size={z.glyph} strokeWidth={2} className="text-[color:var(--on-fill,#fff)]" />
           </span>
         </span>
 
         {/* ⚠️ The underline is the whole signal. Colouring "Click to upload" blue as well would
             over-signal a link inside a box that is already entirely clickable. */}
-        <span className={`${z.gap1} ${z.l1} text-[#364658]`}>
+        <span className={`${z.gap1} ${z.l1} text-[color:var(--detail-text,#364658)]`}>
           <span className="font-medium underline">Click to upload</span> or drag and drop
         </span>
         <span
           id={hintId}
           role={err ? 'status' : undefined}
           aria-live={err ? 'polite' : undefined}
-          className={`${z.gap2} ${z.l2} ${err ? 'font-medium text-[#B42318]' : 'text-[#9CA3AF]'}`}
+          className={`${z.gap2} ${z.l2} ${err ? 'font-medium text-[color:var(--detail-tag-danger-text,#B42318)]' : 'text-[color:var(--detail-text-faint,#9CA3AF)]'}`}
         >{err ?? uploadHint(accept, maxMB, multiple, maxFiles)}</span>
         {/* ⚠️ Suppressed while an ERROR is showing. The reason a file was rejected is the only thing
             worth reading at that moment, and advice underneath it competes for the same glance. */}
         {suggested && !err && (
-          <span className={`${z.gap2} ${z.l2} font-medium text-[#7B8FA5]`}>Suggested {suggested} px</span>
+          <span className={`${z.gap2} ${z.l2} font-medium text-[color:var(--detail-text-muted,#7B8FA5)]`}>Suggested {suggested} px</span>
         )}
       </button>
       <input
@@ -1111,13 +1111,13 @@ export function InlineImageField({ value, onChange, label, accept = 'image/*', m
         onDragLeave={() => setOver(false)}
         onDrop={(e) => { e.preventDefault(); e.stopPropagation(); setOver(false); take(e.dataTransfer.files?.[0]); }}
         className={`flex items-center gap-2.5 rounded border p-2 transition-colors ${
-          over ? 'border-[#3D8BD0] bg-[#EAF3FB]' : value ? 'border-[#E5E7EB] bg-white' : 'border-dashed border-[#d1d5db] bg-white'
+          over ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--detail-pill-bg,#EAF3FB)]' : value ? 'border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)]' : 'border-dashed border-[color:var(--detail-border,#d1d5db)] bg-[color:var(--page-background-color,#fff)]'
         }`}
       >
         {/* The picture itself, on a chequerboard — the slot is being CHECKED, not confirmed. */}
         <span
           aria-hidden
-          className="flex size-[44px] flex-shrink-0 items-center justify-center rounded bg-contain bg-center bg-no-repeat text-[#9CA3AF]"
+          className="flex size-[44px] flex-shrink-0 items-center justify-center rounded bg-contain bg-center bg-no-repeat text-[color:var(--detail-text-faint,#9CA3AF)]"
           style={value
             ? { backgroundImage: `url(${value}), ${CHECKER}`, backgroundSize: 'contain, 8px 8px' }
             : { background: '#F1F5F9' }}
@@ -1127,9 +1127,9 @@ export function InlineImageField({ value, onChange, label, accept = 'image/*', m
             type="button"
             aria-label={label}
             onClick={() => ref.current?.click()}
-            className="text-[13px] font-medium text-[#3D8BD0] hover:underline"
+            className="text-[13px] font-medium text-[color:var(--page-link-color,#3D8BD0)] hover:underline"
           >{value ? 'Replace image' : 'Upload image'}</button>
-          <span className="mt-0.5 text-[11px] leading-[15px] text-[#9CA3AF]">
+          <span className="mt-0.5 text-[11px] leading-[15px] text-[color:var(--detail-text-faint,#9CA3AF)]">
             {value ? 'or drop a new one here' : `Drop one here · PNG, JPG or WebP · max ${maxMB}MB`}
           </span>
         </div>
@@ -1138,7 +1138,7 @@ export function InlineImageField({ value, onChange, label, accept = 'image/*', m
             type="button"
             title="Remove this image"
             onClick={() => onChange(undefined)}
-            className="flex size-6 flex-shrink-0 items-center justify-center rounded text-[#9CA3AF] transition-colors hover:bg-[#F3F4F6] hover:text-[#EF4444]"
+            className="flex size-6 flex-shrink-0 items-center justify-center rounded text-[color:var(--detail-text-faint,#9CA3AF)] transition-colors hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)] hover:text-[#EF4444]"
           ><X size={13} /></button>
         )}
       </div>
@@ -1177,7 +1177,7 @@ export function UploadZone({ value, onChange, accept = 'image/*', label, gallery
 
   if (value) {
     return (
-      <div className="rounded border border-[#E5E7EB] p-2">
+      <div className="rounded border border-[color:var(--detail-border,#E5E7EB)] p-2">
         {/* ⚠️ A REAL preview, on a chequerboard. A 40px thumbnail told you an image existed without
             showing you which one, and a logo is exactly the kind of asset you are checking rather
             than confirming — the chequer is there because most of them are transparent PNGs that
@@ -1194,12 +1194,12 @@ export function UploadZone({ value, onChange, accept = 'image/*', label, gallery
             <button
               ref={chooseRef}
               onClick={() => gallery(chooseRef.current!.getBoundingClientRect(), () => ref.current?.click())}
-              className="inline-flex h-8 flex-1 items-center justify-center gap-1.5 rounded border border-[#DFE5ED] bg-white text-[12px] font-medium text-[#364658] transition-colors hover:border-[#3D8BD0] hover:text-[#3D8BD0]"
+              className="inline-flex h-8 flex-1 items-center justify-center gap-1.5 rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] text-[12px] font-medium text-[color:var(--detail-text,#364658)] transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)] hover:text-[color:var(--detail-accent,#3D8BD0)]"
             ><Images size={13} /> Choose</button>
           )}
           <button
             onClick={() => ref.current?.click()}
-            className="inline-flex h-8 flex-1 items-center justify-center gap-1.5 rounded border border-[#DFE5ED] bg-white text-[12px] font-medium text-[#364658] transition-colors hover:border-[#3D8BD0] hover:text-[#3D8BD0]"
+            className="inline-flex h-8 flex-1 items-center justify-center gap-1.5 rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] text-[12px] font-medium text-[color:var(--detail-text,#364658)] transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)] hover:text-[color:var(--detail-accent,#3D8BD0)]"
           ><Upload size={13} /> {noun ? `Replace ${noun}` : 'Replace'}</button>
           {/* ⚠️ No Remove. Every one of these slots is filled because something has to be there — a
               logo, a banner, an icon — so swapping is the whole job and a destructive button sat
@@ -1218,7 +1218,7 @@ export function UploadZone({ value, onChange, accept = 'image/*', label, gallery
         <button
           ref={chooseRef}
           onClick={() => gallery(chooseRef.current!.getBoundingClientRect(), () => ref.current?.click())}
-          className="mb-2 inline-flex h-8 w-full items-center justify-center gap-1.5 rounded border border-[#DFE5ED] bg-white text-[12px] font-medium text-[#364658] transition-colors hover:border-[#3D8BD0] hover:text-[#3D8BD0]"
+          className="mb-2 inline-flex h-8 w-full items-center justify-center gap-1.5 rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] text-[12px] font-medium text-[color:var(--detail-text,#364658)] transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)] hover:text-[color:var(--detail-accent,#3D8BD0)]"
         ><Images size={13} /> Choose a ready-made banner</button>
       )}
       {/* ⚠️ The ONE zone. This used to be its own dashed box with its own icon and its own

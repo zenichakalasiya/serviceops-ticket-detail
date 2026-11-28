@@ -52,7 +52,7 @@ export function PortalThumb() {
     return () => ro.disconnect();
   }, []);
   return (
-    <span ref={box} className="relative block size-full overflow-hidden bg-white">
+    <span ref={box} className="relative block size-full overflow-hidden bg-[color:var(--page-background-color,#fff)]">
       <span
         aria-hidden
         className="pointer-events-none absolute left-0 top-0 block origin-top-left select-none"
@@ -90,10 +90,10 @@ export interface PortalDetails {
 const COMPANIES = ['Acme Corporation', 'Acme EMEA', 'Acme Manufacturing', 'Northwind Logistics'];
 const IDPS = ['None — use ServiceOps login', 'Azure AD', 'Okta', 'Google Workspace', 'SAML 2.0'];
 
-const label = 'mb-1 block text-[13px] text-[#7B8FA5]';
-const input = 'h-9 w-full rounded border border-[#d1d5db] px-2.5 text-[13px] text-[#364658] outline-none transition-colors focus:border-[#3D8BD0]';
+const label = 'mb-1 block text-[13px] text-[color:var(--detail-text-muted,#7B8FA5)]';
+const input = 'h-9 w-full rounded border border-[color:var(--detail-border,#d1d5db)] px-2.5 text-[13px] text-[color:var(--detail-text,#364658)] outline-none transition-colors focus:border-[color:var(--detail-accent,#3D8BD0)]';
 
-const Req = () => <span className="text-[#EF4444]"> *</span>;
+const Req = () => <span className="text-[color:var(--red-60,#EF4444)]"> *</span>;
 
 /** The five things a portal is, asked once and reused by Create and by Edit details. */
 export function PortalDetailsFields({ value, onChange, stacked }: {
@@ -139,9 +139,9 @@ export function PortalDetailsFields({ value, onChange, stacked }: {
             role="switch"
             aria-checked={value.ssoOnly}
             onClick={() => set('ssoOnly', !value.ssoOnly)}
-            className={`relative mt-1 inline-flex h-[18px] w-[34px] items-center rounded-full transition-colors ${value.ssoOnly ? 'bg-[#3D8BD0]' : 'bg-[#CBD5E1]'}`}
+            className={`relative mt-1 inline-flex h-[18px] w-[34px] items-center rounded-full transition-colors ${value.ssoOnly ? 'bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)]' : 'bg-[color:var(--border-color-hover,#CBD5E1)]'}`}
           >
-            <span className={`inline-block size-[14px] rounded-full bg-white transition-transform ${value.ssoOnly ? 'translate-x-[18px]' : 'translate-x-[2px]'}`} />
+            <span className={`inline-block size-[14px] rounded-full bg-[color:var(--page-background-color,#fff)] transition-transform ${value.ssoOnly ? 'translate-x-[18px]' : 'translate-x-[2px]'}`} />
           </button>
         </div>
       )}
@@ -183,27 +183,27 @@ export function EditPortalDetailsModal({ title, subtitle, initial, onClose, onSa
        ⚠️ It no longer shares the create dialog's width. That rule held while both were centred
        dialogs asking the same five questions; a side panel is a different container, and the
        questions — `PortalDetailsFields`, one component — are still the same in both. */
-    <div className="fixed inset-0 z-[10000] flex justify-end bg-[#0F172A]/40" onMouseDown={onClose}>
+    <div className="fixed inset-0 z-[10000] flex justify-end bg-[color:var(--tooltip-background-color,#0F172A)]/40" onMouseDown={onClose}>
       <div
-        className="flex h-full w-[560px] max-w-[92vw] flex-col bg-white shadow-[0_0_40px_rgba(16,24,40,0.18)]"
+        className="flex h-full w-[560px] max-w-[92vw] flex-col bg-[color:var(--page-background-color,#fff)] shadow-[0_0_40px_rgba(16,24,40,0.18)]"
         onMouseDown={(e) => e.stopPropagation()}
       >
-        <div className="flex flex-shrink-0 items-start gap-3 border-b border-[#E5E7EB] px-5 py-3.5">
+        <div className="flex flex-shrink-0 items-start gap-3 border-b border-[color:var(--detail-border,#E5E7EB)] px-5 py-3.5">
           <div className="min-w-0 flex-1">
-            <h2 className="text-[15px] font-semibold text-[#364658]">{title}</h2>
-            {subtitle && <p className="mt-0.5 truncate text-[12px] text-[#7B8FA5]">{subtitle}</p>}
+            <h2 className="text-[15px] font-semibold text-[color:var(--detail-text,#364658)]">{title}</h2>
+            {subtitle && <p className="mt-0.5 truncate text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">{subtitle}</p>}
           </div>
-          <button onClick={onClose} aria-label="Close" className="flex size-8 items-center justify-center rounded text-[#64748B] transition-colors hover:bg-[#F3F4F6]"><X size={16} /></button>
+          <button onClick={onClose} aria-label="Close" className="flex size-8 items-center justify-center rounded text-[color:var(--detail-text-secondary,#64748B)] transition-colors hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)]"><X size={16} /></button>
         </div>
         <div className="min-h-0 flex-1 overflow-y-auto px-5 py-5"><PortalDetailsFields value={d} onChange={setD} stacked /></div>
-        <div className="flex flex-shrink-0 justify-end gap-2 border-t border-[#E5E7EB] px-5 py-3">
-          <button onClick={onClose} className="inline-flex h-9 items-center rounded border border-[#DFE5ED] bg-white px-4 text-[13px] font-medium text-[#364658] transition-colors hover:bg-[#F5F7FA]">Cancel</button>
+        <div className="flex flex-shrink-0 justify-end gap-2 border-t border-[color:var(--detail-border,#E5E7EB)] px-5 py-3">
+          <button onClick={onClose} className="inline-flex h-9 items-center rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-4 text-[13px] font-medium text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]">Cancel</button>
           <button
             onClick={() => ready && onSave(d)}
             disabled={!ready}
             title={ready ? undefined : 'Name, Company and URL are required'}
-            className={`inline-flex h-9 items-center rounded px-4 text-[13px] font-medium text-white transition-colors ${
-              ready ? 'bg-[#3D8BD0] hover:bg-[#2d6ca0]' : 'cursor-not-allowed bg-[#B6C2D5]'
+            className={`inline-flex h-9 items-center rounded px-4 text-[13px] font-medium text-[color:var(--on-fill,#fff)] transition-colors ${
+              ready ? 'bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] hover:bg-[color:var(--primary-button-hover-bg,#2d6ca0)] hover:[--on-fill:var(--primary-button-text,#fff)]' : 'cursor-not-allowed bg-[color:var(--border-color-hover,#B6C2D5)]'
             }`}
           >Save</button>
         </div>
@@ -226,7 +226,7 @@ function Steps({ step, canGoBack, onBack }: { step: 1 | 2; canGoBack: boolean; o
      ⚠️ The band's fill went with the circles. A tinted strip under the title made the steps read as
      a toolbar belonging to the dialog rather than as a position within it. */
   return (
-    <div className="flex flex-shrink-0 items-center gap-1.5 border-b border-[#E5E7EB] bg-white px-5 py-2.5">
+    <div className="flex flex-shrink-0 items-center gap-1.5 border-b border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)] px-5 py-2.5">
       {rows.map((r, i) => {
         const on = step === r.n;
         /* ⚠️ Step 1 stays clickable from step 2 — the details are editable until you leave, and a
@@ -239,12 +239,12 @@ function Steps({ step, canGoBack, onBack }: { step: 1 | 2; canGoBack: boolean; o
               onClick={clickable ? onBack : undefined}
               disabled={!clickable}
               className={`rounded px-1.5 py-0.5 text-[13px] transition-colors ${
-                on ? 'font-semibold text-[#3D8BD0]'
-                  : clickable ? 'cursor-pointer text-[#7B8FA5] hover:bg-[#F5F7FA] hover:text-[#364658]'
-                    : 'cursor-default text-[#C3CBD6]'
+                on ? 'font-semibold text-[color:var(--detail-accent,#3D8BD0)]'
+                  : clickable ? 'cursor-pointer text-[color:var(--detail-text-muted,#7B8FA5)] hover:bg-[color:var(--detail-surface,#F5F7FA)] hover:text-[color:var(--detail-text,#364658)]'
+                    : 'cursor-default text-[color:var(--input-placeholder-color,#C3CBD6)]'
               }`}
             >{r.title}</button>
-            {i === 0 && <ChevronRight size={13} className="flex-shrink-0 text-[#C3CBD6]" />}
+            {i === 0 && <ChevronRight size={13} className="flex-shrink-0 text-[color:var(--input-placeholder-color,#C3CBD6)]" />}
           </div>
         );
       })}
@@ -274,7 +274,7 @@ function Steps({ step, canGoBack, onBack }: { step: 1 | 2; canGoBack: boolean; o
 function IndustryTags({ ids }: { ids: string[] }) {
   if (!ids.length) return null;
   const rest = ids.slice(2);
-  const chip = 'inline-flex flex-shrink-0 items-center rounded-md bg-[#F1F5F9] px-1.5 py-0.5 text-[11px] font-medium text-[#64748B]';
+  const chip = 'inline-flex flex-shrink-0 items-center rounded-md bg-[color:var(--detail-segment-active-bg,#F1F5F9)] px-1.5 py-0.5 text-[11px] font-medium text-[color:var(--detail-text-secondary,#64748B)]';
   /* ⚠️ `delayDuration={0}` — INSTANT, against the product's 700ms default. That default is right for
      a tooltip that repeats a label you can already read: waiting is what stops it flashing at
      everything the pointer crosses. This one is the opposite — the chip says "+2" and NOTHING else
@@ -328,29 +328,29 @@ function TemplateCard({ art, name, meta, badge, industries = [], onPreview, onUs
 }) {
   /* Hover is QUIET: the border darkens one step and a light scrim carries the two actions — no lift, no shadow, no zoom. */
   return (
-    <div className="group/tpl flex flex-col overflow-hidden rounded-xl border border-[#E5E7EB] bg-white transition-colors duration-150 hover:border-[#CBD5E1] focus-within:border-[#CBD5E1]">
+    <div className="group/tpl flex flex-col overflow-hidden rounded-xl border border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)] transition-colors duration-150 hover:border-[color:var(--detail-border,#CBD5E1)] focus-within:border-[color:var(--detail-border,#CBD5E1)]">
       <div className="relative h-[220px] w-full flex-shrink-0 overflow-hidden bg-[linear-gradient(180deg,#F7F9FC_0%,#EEF2F7_100%)] p-4">
         <div className="size-full">{art}</div>
         {badge && (
-          <span className="absolute left-3 top-3 rounded-md bg-white/95 px-2 py-0.5 text-[10.5px] font-semibold tracking-wide text-[#3D8BD0] shadow-[0_1px_2px_rgba(16,24,40,0.08)]">{badge}</span>
+          <span className="absolute left-3 top-3 rounded-md bg-[color:var(--page-background-color,#fff)]/95 px-2 py-0.5 text-[10.5px] font-semibold tracking-wide text-[color:var(--detail-accent,#3D8BD0)] shadow-[0_1px_2px_rgba(16,24,40,0.08)]">{badge}</span>
         )}
         {/* ⚠️ NO category on the tile. It said "IT Support" on every template in the gallery — a
             label that never varies is not information, it is a word you learn to stop reading — and
             with the filter above the grid now asking about INDUSTRY, a category stamped on the
             picture answers a question nobody is being asked. The value is still on the record. */}
-        <div className="absolute inset-0 flex items-center justify-center gap-2 bg-[#0F172A]/[0.12] opacity-0 transition-opacity duration-150 group-hover/tpl:opacity-100 group-focus-within/tpl:opacity-100">
+        <div className="absolute inset-0 flex items-center justify-center gap-2 bg-[color:var(--tooltip-background-color,#0F172A)]/[0.12] opacity-0 transition-opacity duration-150 group-hover/tpl:opacity-100 group-focus-within/tpl:opacity-100">
           <button
             onClick={onPreview}
-            className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[#DFE5ED] bg-white px-3.5 text-[13px] font-medium text-[#1E293B] transition-colors hover:bg-[#F5F7FA]"
+            className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-3.5 text-[13px] font-medium text-[color:var(--page-text-color,#1E293B)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]"
           ><Eye size={15} /> Preview</button>
           <button
             onClick={onUse}
-            className="inline-flex h-9 items-center rounded-lg bg-[#3D8BD0] px-3.5 text-[13px] font-medium text-white transition-colors hover:bg-[#2F77B8]"
+            className="inline-flex h-9 items-center rounded-lg bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] px-3.5 text-[13px] font-medium text-[color:var(--on-fill,#fff)] transition-colors hover:bg-[color:var(--primary-button-hover-bg,#2F77B8)] hover:[--on-fill:var(--primary-button-text,#fff)]"
           >Use template</button>
         </div>
       </div>
-      <div className="flex items-center gap-2 border-t border-[#F0F2F5] px-4 py-3">
-        <span className="min-w-0 flex-1 truncate text-[14px] font-semibold text-[#1E293B]">{name}</span>
+      <div className="flex items-center gap-2 border-t border-[color:var(--detail-border-soft,#F0F2F5)] px-4 py-3">
+        <span className="min-w-0 flex-1 truncate text-[14px] font-semibold text-[color:var(--page-text-color,#1E293B)]">{name}</span>
         <IndustryTags ids={industries} />
       </div>
     </div>
@@ -398,13 +398,13 @@ export function CreateSupportPortalModal({ onClose, onSaveDetails, onScratch, on
   const templates = VISIBLE_TEMPLATES();
 
   return createPortal(
-    <div hidden={hidden} className="fixed inset-0 z-[10000] flex items-center justify-center bg-[#0F172A]/40 p-6">
+    <div hidden={hidden} className="fixed inset-0 z-[10000] flex items-center justify-center bg-[color:var(--tooltip-background-color,#0F172A)]/40 p-6">
       {/* ⚠️ ONE size for both steps: 1240×980 (height reduced 60px), shrinking to fit a smaller screen,
           so the dialog never changes size between step 1 and step 2. */}
-      <div className={`flex h-[min(980px,calc(100vh-108px))] w-[min(1240px,calc(100vw-48px))] flex-col overflow-hidden rounded-xl bg-white shadow-[0_24px_48px_-12px_rgba(16,24,40,0.25)]`}>
-        <div className="flex flex-shrink-0 items-center gap-3 border-b border-[#E5E7EB] px-5 py-3.5">
-          <h2 className="flex-1 text-[16px] font-semibold text-[#364658]">Create Support Portal</h2>
-          <button onClick={onClose} className="flex size-8 items-center justify-center rounded text-[#64748B] transition-colors hover:bg-[#F3F4F6]"><X size={18} /></button>
+      <div className={`flex h-[min(980px,calc(100vh-108px))] w-[min(1240px,calc(100vw-48px))] flex-col overflow-hidden rounded-xl bg-[color:var(--page-background-color,#fff)] shadow-[0_24px_48px_-12px_rgba(16,24,40,0.25)]`}>
+        <div className="flex flex-shrink-0 items-center gap-3 border-b border-[color:var(--detail-border,#E5E7EB)] px-5 py-3.5">
+          <h2 className="flex-1 text-[16px] font-semibold text-[color:var(--detail-text,#364658)]">Create Support Portal</h2>
+          <button onClick={onClose} className="flex size-8 items-center justify-center rounded text-[color:var(--detail-text-secondary,#64748B)] transition-colors hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)]"><X size={18} /></button>
         </div>
 
         <Steps step={step} canGoBack={saved} onBack={() => setStep(1)} />
@@ -415,8 +415,8 @@ export function CreateSupportPortalModal({ onClose, onSaveDetails, onScratch, on
               <PortalDetailsFields value={d} onChange={setD} />
             </div>
 
-            <div className="flex flex-shrink-0 justify-end gap-2 border-t border-[#E5E7EB] px-5 py-3">
-              <button onClick={onClose} className="inline-flex h-9 items-center rounded border border-[#DFE5ED] bg-white px-4 text-[13px] font-medium text-[#364658] transition-colors hover:bg-[#F5F7FA]">Cancel</button>
+            <div className="flex flex-shrink-0 justify-end gap-2 border-t border-[color:var(--detail-border,#E5E7EB)] px-5 py-3">
+              <button onClick={onClose} className="inline-flex h-9 items-center rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-4 text-[13px] font-medium text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]">Cancel</button>
               {/* ⚠️ The label CHANGES once the portal exists. The first Save creates a Draft; every
                   later one edits that same record — so a button still reading "Save" would be doing
                   something different from what it says, and the old behaviour (a second Save made a
@@ -425,8 +425,8 @@ export function CreateSupportPortalModal({ onClose, onSaveDetails, onScratch, on
                 onClick={save}
                 disabled={!ready}
                 title={ready ? undefined : 'Name, Company and URL are required'}
-                className={`inline-flex h-9 items-center rounded px-4 text-[13px] font-medium text-white transition-colors ${
-                  ready ? 'bg-[#3D8BD0] hover:bg-[#2d6ca0]' : 'cursor-not-allowed bg-[#B6C2D5]'
+                className={`inline-flex h-9 items-center rounded px-4 text-[13px] font-medium text-[color:var(--on-fill,#fff)] transition-colors ${
+                  ready ? 'bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] hover:bg-[color:var(--primary-button-hover-bg,#2d6ca0)] hover:[--on-fill:var(--primary-button-text,#fff)]' : 'cursor-not-allowed bg-[color:var(--border-color-hover,#B6C2D5)]'
                 }`}
               >{saved ? 'Save changes' : 'Save'}</button>
             </div>
@@ -445,21 +445,21 @@ export function CreateSupportPortalModal({ onClose, onSaveDetails, onScratch, on
                   ⚠️ Both halves carry a SECTION HEADING now. Without them the wide card at the top
                   read as a banner about the grid under it rather than as a choice beside it —
                   naming the two makes them two answers to one question. */}
-              <h3 className="text-[15px] font-semibold text-[#364658]">Create your own portal</h3>
+              <h3 className="text-[15px] font-semibold text-[color:var(--detail-text,#364658)]">Create your own portal</h3>
               <button
                 onClick={onScratch}
-                className="mt-3 flex w-full items-center gap-3.5 rounded-lg border border-[#E5E7EB] bg-white p-4 text-left transition-all hover:border-[#3D8BD0] hover:shadow-[0_4px_12px_rgba(16,24,40,0.06)]"
+                className="mt-3 flex w-full items-center gap-3.5 rounded-lg border border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)] p-4 text-left transition-all hover:border-[color:var(--detail-accent,#3D8BD0)] hover:shadow-[0_4px_12px_rgba(16,24,40,0.06)]"
               >
-                <span className="flex size-11 flex-shrink-0 items-center justify-center rounded-lg bg-[#EBF5FF] text-[#3D8BD0]"><PenLine size={20} /></span>
+                <span className="flex size-11 flex-shrink-0 items-center justify-center rounded-lg bg-[color:var(--detail-pill-bg,#EBF5FF)] text-[color:var(--detail-accent,#3D8BD0)]"><PenLine size={20} /></span>
                 <span className="min-w-0 flex-1">
-                  <span className="block text-[14px] font-semibold text-[#364658]">Start from scratch</span>
-                  <span className="mt-0.5 block text-[12.5px] leading-[1.5] text-[#7B8FA5]">Begin with a blank page and choose your own blocks</span>
+                  <span className="block text-[14px] font-semibold text-[color:var(--detail-text,#364658)]">Start from scratch</span>
+                  <span className="mt-0.5 block text-[12.5px] leading-[1.5] text-[color:var(--detail-text-muted,#7B8FA5)]">Begin with a blank page and choose your own blocks</span>
                 </span>
-                <ChevronRight size={18} className="flex-shrink-0 text-[#C3CBD6]" />
+                <ChevronRight size={18} className="flex-shrink-0 text-[color:var(--input-placeholder-color,#C3CBD6)]" />
               </button>
 
               <div className="mt-6 flex items-center gap-3">
-                <h3 className="text-[15px] font-semibold text-[#364658]">Start from a template</h3>
+                <h3 className="text-[15px] font-semibold text-[color:var(--detail-text,#364658)]">Start from a template</h3>
                               </div>
 
               <div className="mt-4 grid grid-cols-2 gap-4 min-[1000px]:grid-cols-3">
@@ -498,10 +498,10 @@ export function CreateSupportPortalModal({ onClose, onSaveDetails, onScratch, on
                 opposite it — every tile on the screen IS the action — so a right-aligned pair would
                 leave a button with nothing to be beside. The breadcrumb above can also go back; this
                 is the one that is where a dialog's controls are looked for. */}
-            <div className="flex flex-shrink-0 items-center border-t border-[#E5E7EB] px-6 py-3">
+            <div className="flex flex-shrink-0 items-center border-t border-[color:var(--detail-border,#E5E7EB)] px-6 py-3">
               <button
                 onClick={() => setStep(1)}
-                className="inline-flex h-9 items-center gap-1.5 rounded border border-[#DFE5ED] bg-white px-3.5 text-[13px] font-medium text-[#364658] transition-colors hover:bg-[#F5F7FA]"
+                className="inline-flex h-9 items-center gap-1.5 rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-3.5 text-[13px] font-medium text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]"
               ><ArrowLeft size={15} /> Back</button>
             </div>
           </>

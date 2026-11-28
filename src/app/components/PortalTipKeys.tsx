@@ -22,7 +22,7 @@ export function TipKeys({ label, keys }: { label: string; keys: string[] }) {
       {label}
       <span className="flex items-center gap-1">
         {keys.map((x, i) => (
-          <kbd key={i} className="inline-flex h-[16px] min-w-[16px] items-center justify-center rounded-[3px] bg-white/[0.16] px-[3px] font-sans text-[10px] font-medium leading-none text-white/90">
+          <kbd key={i} className="inline-flex h-[16px] min-w-[16px] items-center justify-center rounded-[3px] bg-[color:var(--page-background-color,#fff)]/[0.16] px-[3px] font-sans text-[10px] font-medium leading-none text-[color:var(--on-fill,#fff)]/90">
             {x}
           </kbd>
         ))}

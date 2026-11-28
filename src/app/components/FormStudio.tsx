@@ -47,7 +47,7 @@ const KIND_ICON: Record<FieldKind, React.ReactNode> = {
 
 /* ── V4's field tiles: one small drawing per field type — the control it adds, as a wireframe. 72 × 44, drawn 1:1:
  * every outline is a 1-unit stroke on a half-unit edge (so it lands on whole pixels), every drawing is centred on (36, 22). ── */
-const A = { line: '#A3AFBF', soft: '#D5DCE6', fill: '#F1F5F9', blue: '#3D8BD0', tint: '#DCEBFA' };
+const A = { line: '#A3AFBF', soft: '#D5DCE6', fill: '#F1F5F9', blue: 'var(--detail-accent,#3D8BD0)', tint: '#DCEBFA' };
 const box = (x: number, y: number, w: number, h: number, extra: React.SVGProps<SVGRectElement> = {}) => <rect x={x} y={y} width={w} height={h} rx={3} fill="#fff" stroke={A.line} strokeWidth={1} {...extra} />;
 const bar = (x: number, y: number, w: number, c = A.soft, h = 2) => <rect x={x} y={y} width={w} height={h} rx={h / 2} fill={c} />;
 const ln = (d: string, c: string = A.line, extra: React.SVGProps<SVGPathElement> = {}) => <path d={d} fill="none" stroke={c} strokeWidth={1} strokeLinecap="round" strokeLinejoin="round" {...extra} />;
@@ -126,10 +126,10 @@ function parseTree(text: string): OptionNode[] {
   return root;
 }
 /* ── Small shared bits ── */
-const btn2 = 'h-8 rounded border border-[#DFE5ED] bg-white px-3 text-[12px] font-medium text-[#364658] transition-colors hover:bg-[#F9FAFB] disabled:cursor-not-allowed disabled:opacity-50';
-const btn1 = 'h-8 rounded bg-[#3D8BD0] px-3 text-[12px] font-medium text-white transition-colors hover:bg-[#3478B5]';
-const Lbl = ({ children, htmlFor }: { children: React.ReactNode; htmlFor?: string }) => <label htmlFor={htmlFor} className="mb-1.5 block text-[12px] text-[#7B8FA5]">{children}</label>;
-const Help = ({ children }: { children: React.ReactNode }) => <p className="mt-1 text-[12px] leading-[1.45] text-[#7B8FA5]">{children}</p>;
+const btn2 = 'h-8 rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-3 text-[12px] font-medium text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F9FAFB)] disabled:cursor-not-allowed disabled:opacity-50';
+const btn1 = 'h-8 rounded bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] px-3 text-[12px] font-medium text-[color:var(--on-fill,#fff)] transition-colors hover:bg-[color:var(--primary-button-hover-bg,#3478B5)] hover:[--on-fill:var(--primary-button-text,#fff)]';
+const Lbl = ({ children, htmlFor }: { children: React.ReactNode; htmlFor?: string }) => <label htmlFor={htmlFor} className="mb-1.5 block text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">{children}</label>;
+const Help = ({ children }: { children: React.ReactNode }) => <p className="mt-1 text-[12px] leading-[1.45] text-[color:var(--detail-text-muted,#7B8FA5)]">{children}</p>;
 function Pills<T extends string>({ value, options, onChange, label }: { value: T; options: [T, string][]; onChange: (v: T) => void; label: string }) {
   return (
     <div className="pill-track w-full" role="group" aria-label={label}>
@@ -138,20 +138,20 @@ function Pills<T extends string>({ value, options, onChange, label }: { value: T
   );
 }
 const Chip = ({ children, tone = 'grey' }: { children: React.ReactNode; tone?: 'grey' | 'amber' | 'blue' }) => (
-  <span className={'whitespace-nowrap rounded-full px-2 py-px text-[11px] font-medium ' + (tone === 'amber' ? 'bg-[#FFF7E6] text-[#B45309]' : tone === 'blue' ? 'bg-[#EBF5FF] text-[#2F6FAE]' : 'bg-[#EEF2F6] text-[#475569]')}>{children}</span>
+  <span className={'whitespace-nowrap rounded-full px-2 py-px text-[11px] font-medium ' + (tone === 'amber' ? 'bg-[color:var(--detail-tag-warning-bg,#FFF7E6)] text-[color:var(--detail-tag-warning-text,#B45309)]' : tone === 'blue' ? 'bg-[color:var(--detail-pill-bg,#EBF5FF)] text-[color:var(--detail-accent,#2F6FAE)]' : 'bg-[color:var(--detail-segment-active-bg,#EEF2F6)] text-[color:var(--detail-text-secondary,#475569)]')}>{children}</span>
 );
 
 /** One labelled CHECKBOX (Zeni, 16 Nov 2026 — they were switches): the box on the left, its name and one line beside it. */
 function SwitchRow({ label, hint, on, onChange }: { label: string; hint?: string; on: boolean; onChange: (v: boolean) => void }) {
   return (
     <button type="button" role="checkbox" aria-checked={on} onClick={() => onChange(!on)} className="group/cb flex w-full items-start gap-2.5 text-left">
-      <span className={'mt-[2px] flex size-4 flex-shrink-0 items-center justify-center rounded-[4px] border transition-colors ' + (on ? 'border-[#3D8BD0] bg-[#3D8BD0] text-white' : 'border-[#B8C4D2] bg-white group-hover/cb:border-[#3D8BD0]')}>{on && <Check size={12} strokeWidth={3} />}</span>
-      <span className="min-w-0 text-[13px] text-[#364658]">{label}{hint && <span className="block text-[11.5px] leading-[1.4] text-[#7B8FA5]">{hint}</span>}</span>
+      <span className={'mt-[2px] flex size-4 flex-shrink-0 items-center justify-center rounded-[4px] border transition-colors ' + (on ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] text-[color:var(--on-fill,#fff)]' : 'border-[color:var(--border-color-hover,#B8C4D2)] bg-[color:var(--page-background-color,#fff)] group-hover/cb:border-[color:var(--detail-accent,#3D8BD0)]')}>{on && <Check size={12} strokeWidth={3} />}</span>
+      <span className="min-w-0 text-[13px] text-[color:var(--detail-text,#364658)]">{label}{hint && <span className="block text-[11.5px] leading-[1.4] text-[color:var(--detail-text-muted,#7B8FA5)]">{hint}</span>}</span>
     </button>
   );
 }
-const GroupTitle = ({ children }: { children: React.ReactNode }) => <div className="border-t border-[#EEF2F6] pt-4 text-[12px] font-semibold text-[#1D2A3E]">{children}</div>;
-const iconBtn = 'flex size-7 flex-shrink-0 items-center justify-center rounded text-[#64748B] transition-colors hover:bg-[#F1F5F9] hover:text-[#1D2A3E] disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent';
+const GroupTitle = ({ children }: { children: React.ReactNode }) => <div className="border-t border-[color:var(--detail-border-soft,#EEF2F6)] pt-4 text-[12px] font-semibold text-[color:var(--page-text-color,#1D2A3E)]">{children}</div>;
+const iconBtn = 'flex size-7 flex-shrink-0 items-center justify-center rounded text-[color:var(--detail-text-secondary,#64748B)] transition-colors hover:bg-[color:var(--detail-segment-active-bg,#F1F5F9)] hover:text-[color:var(--page-text-color,#1D2A3E)] disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent';
 
 /* ── Options (as on the product's Edit panel): one row per option — drag to reorder, type to rename, x to
    delete — Add under the list, Import / Export a file. A Dependent field's options NEST: + on a row adds a child. ── */
@@ -204,32 +204,32 @@ function OptionsEditor({ tree, nested, onChange, fileName }: { tree: OptionNode[
           onDragOver={(e) => { if (drag && drag !== x.id) { e.preventDefault(); setOver(x.id); } }} onDragLeave={() => setOver((o) => (o === x.id ? null : o))}
           onDrop={(e) => { e.preventDefault(); if (drag) onChange(moveSibling(tree, drag, x.id)); setDrag(null); setOver(null); }} onDragEnd={() => { setDrag(null); setOver(null); }}
           style={{ marginLeft: depth * 14 }}
-          className={'group/o flex h-8 items-center gap-0.5 rounded bg-[#F4F6FA] pr-0.5 ' + (over === x.id ? 'shadow-[inset_0_2px_0_#3D8BD0] ' : '') + (drag === x.id ? 'opacity-40' : '')}>
-          <span title="Drag to change the order" onMouseDown={() => setDrag(x.id)} onMouseUp={() => setDrag(null)} className="flex h-8 w-5 flex-shrink-0 cursor-grab items-center justify-center text-[#B0BAC7] hover:text-[#64748B] active:cursor-grabbing"><GripVertical size={13} /></span>
+          className={'group/o flex h-8 items-center gap-0.5 rounded bg-[color:var(--detail-surface,#F4F6FA)] pr-0.5 ' + (over === x.id ? 'shadow-[inset_0_2px_0_var(--detail-accent,#3D8BD0)] ' : '') + (drag === x.id ? 'opacity-40' : '')}>
+          <span title="Drag to change the order" onMouseDown={() => setDrag(x.id)} onMouseUp={() => setDrag(null)} className="flex h-8 w-5 flex-shrink-0 cursor-grab items-center justify-center text-[color:var(--input-placeholder-color,#B0BAC7)] hover:text-[color:var(--detail-text-secondary,#64748B)] active:cursor-grabbing"><GripVertical size={13} /></span>
           {nested && (x.children.length > 0
-            ? <button type="button" aria-label={open ? 'Fold' : 'Unfold'} aria-expanded={open} onClick={() => setShut((v) => (open ? [...v, x.id] : v.filter((i) => i !== x.id)))} className="flex size-5 flex-shrink-0 items-center justify-center rounded text-[#64748B] hover:bg-white">{open ? <ChevronDown size={13} /> : <ChevronRight size={13} />}</button>
+            ? <button type="button" aria-label={open ? 'Fold' : 'Unfold'} aria-expanded={open} onClick={() => setShut((v) => (open ? [...v, x.id] : v.filter((i) => i !== x.id)))} className="flex size-5 flex-shrink-0 items-center justify-center rounded text-[color:var(--detail-text-secondary,#64748B)] hover:bg-[color:var(--page-background-color,#fff)]">{open ? <ChevronDown size={13} /> : <ChevronRight size={13} />}</button>
             : <span className="w-5 flex-shrink-0" />)}
           <input value={x.label} autoFocus={fresh === x.id} placeholder="Option" aria-label="Option name" onChange={(e) => onChange(mapTree(tree, x.id, (v) => ({ ...v, label: e.target.value })))}
             onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); add(); } }}
-            className="h-7 min-w-0 flex-1 rounded border border-transparent bg-transparent px-1.5 text-[13px] text-[#364658] placeholder:text-[#B0BAC7] hover:border-[#DFE5ED] focus:border-[#3D8BD0] focus:bg-white focus:outline-none" />
-          {nested && <button type="button" title="Add an option under this one" aria-label="Add an option under this one" onClick={() => add(x.id)} className="flex size-6 flex-shrink-0 items-center justify-center rounded text-[#64748B] opacity-0 transition-opacity hover:bg-white hover:text-[#3D8BD0] group-hover/o:opacity-100 focus:opacity-100"><Plus size={14} /></button>}
-          <button type="button" title="Delete" aria-label="Delete option" onClick={() => onChange(mapTree(tree, x.id, () => null))} className="flex size-6 flex-shrink-0 items-center justify-center rounded text-[#64748B] opacity-0 transition-opacity hover:bg-white hover:text-[#DC2626] group-hover/o:opacity-100 focus:opacity-100"><X size={14} /></button>
+            className="h-7 min-w-0 flex-1 rounded border border-transparent bg-transparent px-1.5 text-[13px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--input-placeholder-color,#B0BAC7)] hover:border-[color:var(--detail-border,#DFE5ED)] focus:border-[color:var(--detail-accent,#3D8BD0)] focus:bg-[color:var(--page-background-color,#fff)] focus:outline-none" />
+          {nested && <button type="button" title="Add an option under this one" aria-label="Add an option under this one" onClick={() => add(x.id)} className="flex size-6 flex-shrink-0 items-center justify-center rounded text-[color:var(--detail-text-secondary,#64748B)] opacity-0 transition-opacity hover:bg-[color:var(--page-background-color,#fff)] hover:text-[color:var(--detail-accent,#3D8BD0)] group-hover/o:opacity-100 focus:opacity-100"><Plus size={14} /></button>}
+          <button type="button" title="Delete" aria-label="Delete option" onClick={() => onChange(mapTree(tree, x.id, () => null))} className="flex size-6 flex-shrink-0 items-center justify-center rounded text-[color:var(--detail-text-secondary,#64748B)] opacity-0 transition-opacity hover:bg-[color:var(--page-background-color,#fff)] hover:text-[color:var(--detail-tag-danger-text,#DC2626)] group-hover/o:opacity-100 focus:opacity-100"><X size={14} /></button>
         </div>
         {nested && open && x.children.length > 0 && <div className="mt-1 flex flex-col gap-1">{x.children.map((c) => row(c, depth + 1))}</div>}
       </div>
     );
   };
-  const link = 'inline-flex items-center gap-1 text-[12px] font-medium text-[#3D8BD0] hover:underline disabled:cursor-not-allowed disabled:text-[#B0BAC7] disabled:no-underline';
+  const link = 'inline-flex items-center gap-1 text-[12px] font-medium text-[color:var(--page-link-color,#3D8BD0)] hover:underline disabled:cursor-not-allowed disabled:text-[color:var(--input-placeholder-color,#B0BAC7)] disabled:no-underline';
   return (
     <div>
       <div className="mb-1.5 flex items-center gap-3">
-        <span className="flex-1 text-[12px] text-[#7B8FA5]">Options</span>
+        <span className="flex-1 text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">Options</span>
         <button type="button" className={link} onClick={() => fileRef.current?.click()}><Upload size={13} />Import</button>
         <button type="button" className={link} disabled={!tree.length} onClick={exportFile}><Download size={13} />Export</button>
         <input ref={fileRef} type="file" accept=".csv,.txt" className="hidden" onChange={(e) => { const file = e.target.files?.[0]; if (file) importFile(file); e.target.value = ''; }} />
       </div>
       <div className="flex flex-col gap-1">{tree.map((x) => row(x, 0))}</div>
-      {!tree.length && <p className="rounded border border-dashed border-[#DFE5ED] px-3 py-2.5 text-[12px] text-[#94A3B8]">No options yet. Add one, or import a file.</p>}
+      {!tree.length && <p className="rounded border border-dashed border-[color:var(--detail-border,#DFE5ED)] px-3 py-2.5 text-[12px] text-[color:var(--detail-text-faint,#94A3B8)]">No options yet. Add one, or import a file.</p>}
       <button type="button" className={link + ' mt-2'} onClick={() => add()}><Plus size={13} />Add</button>
       <Help>{nested ? 'Drag to reorder. Use + on an option to add the options under it. A file has one path per line, for example Hardware > Laptop.' : 'Drag to reorder. A file has one option per line.'}</Help>
     </div>
@@ -239,7 +239,7 @@ function OptionsEditor({ tree, nested, onChange, fileName }: { tree: OptionNode[
 /** An empty section, drawn SMALL and grey (the blue, centred picture is "Add a section" — the two must not look alike):
  *  one field being dropped into an open slot. `big` is the whole-form empty state. */
 function EmptySectionArt({ lit, big }: { lit?: boolean; big?: boolean }) {
-  const c = lit ? '#3D8BD0' : '#B8C4D2';
+  const c = lit ? 'var(--detail-accent,#3D8BD0)' : '#B8C4D2';
   return (
     <svg width={big ? 96 : 56} height={big ? 62 : 36} viewBox="0 0 56 36" fill="none" aria-hidden="true" className="flex-shrink-0">
       {/* the slot waiting for it */}
@@ -263,12 +263,12 @@ function SectionGlyph() {
       <rect x="10" y="12" width="47" height="9" rx="3" fill="#fff" stroke="#E2E8F0" />
       <rect x="63" y="12" width="47" height="9" rx="3" fill="#fff" stroke="#E2E8F0" />
       {/* the new section */}
-      <rect x="1" y="28" width="118" height="35" rx="7" fill="#F5FAFF" stroke="#3D8BD0" strokeDasharray="4 3" />
-      <rect x="10" y="35" width="30" height="5" rx="2.5" fill="#3D8BD0" />
+      <rect x="1" y="28" width="118" height="35" rx="7" fill="#F5FAFF" stroke="var(--blue-50,#3D8BD0)" strokeDasharray="4 3" />
+      <rect x="10" y="35" width="30" height="5" rx="2.5" fill="var(--blue-50,#3D8BD0)" />
       <path d="M46 37.5h46" stroke="#BFDBF3" strokeWidth="1.5" strokeLinecap="round" />
       <rect x="10" y="46" width="38" height="9" rx="3" fill="#fff" stroke="#BFDBF3" />
       <rect x="54" y="46" width="38" height="9" rx="3" fill="#fff" stroke="#BFDBF3" />
-      <circle cx="106" cy="45.5" r="8" fill="#3D8BD0" />
+      <circle cx="106" cy="45.5" r="8" fill="var(--blue-50,#3D8BD0)" />
       <path d="M106 41.5v8M102 45.5h8" stroke="#fff" strokeWidth="1.8" strokeLinecap="round" />
     </svg>
   );
@@ -276,10 +276,10 @@ function SectionGlyph() {
 /** The attachment field — the upload box the BOM ingest form uses. */
 function AttachBox({ f, small }: { f: FormField; small?: boolean }) {
   return (
-    <span className={'flex flex-col items-center justify-center rounded-lg border border-dashed border-[#CBD5E1] bg-white px-4 text-center ' + (small ? 'py-4' : 'py-6')}>
-      <Upload size={20} className="mb-1.5 text-[#7B8FA5]" />
-      <span className="text-[13px] font-medium text-[#364658]">Drop files here, or click to choose</span>
-      <span className="mt-0.5 text-[12px] text-[#7B8FA5]">{f.buttonText || 'Attach Files'} · you can add more than one</span>
+    <span className={'flex flex-col items-center justify-center rounded-lg border border-dashed border-[color:var(--detail-border,#CBD5E1)] bg-[color:var(--page-background-color,#fff)] px-4 text-center ' + (small ? 'py-4' : 'py-6')}>
+      <Upload size={20} className="mb-1.5 text-[color:var(--detail-text-muted,#7B8FA5)]" />
+      <span className="text-[13px] font-medium text-[color:var(--detail-text,#364658)]">Drop files here, or click to choose</span>
+      <span className="mt-0.5 text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">{f.buttonText || 'Attach Files'} · you can add more than one</span>
     </span>
   );
 }
@@ -311,46 +311,46 @@ function AddMenu({ onPick, onClose, query, onQuery, below, typed, grouped }: {
     const shown = groupedKinds(query);
     const first = shown[0]?.kinds[0];
     return (
-      <div ref={ref} data-rule-menu className={'absolute z-30 w-[430px] rounded-lg border border-[#DFE5ED] bg-white shadow-lg ' + (below ? 'left-0 top-[calc(100%+6px)]' : 'left-1/2 top-5 -translate-x-1/2')}>
-        {typed ? <p className="px-3.5 pb-1 pt-2.5 text-[11.5px] text-[#94A3B8]">Keep typing to filter · Enter adds the first</p> : <div className="relative p-2 pb-1">
-          <Search size={14} className="pointer-events-none absolute left-[18px] top-[calc(50%+2px)] -translate-y-1/2 text-[#94A3B8]" />
+      <div ref={ref} data-rule-menu className={'absolute z-30 w-[430px] rounded-lg border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--dropdown-background,#fff)] shadow-lg ' + (below ? 'left-0 top-[calc(100%+6px)]' : 'left-1/2 top-5 -translate-x-1/2')}>
+        {typed ? <p className="px-3.5 pb-1 pt-2.5 text-[11.5px] text-[color:var(--detail-text-faint,#94A3B8)]">Keep typing to filter · Enter adds the first</p> : <div className="relative p-2 pb-1">
+          <Search size={14} className="pointer-events-none absolute left-[18px] top-[calc(50%+2px)] -translate-y-1/2 text-[color:var(--detail-text-faint,#94A3B8)]" />
           <input autoFocus value={query} onChange={(e) => onQuery(e.target.value)} onKeyDown={(e) => { if (e.key === 'Enter' && first) onPick(first); }}
             placeholder="Search fields" aria-label="Search fields" className={inputCls + ' !rounded pl-8'} />
         </div>}
         <div className="max-h-[300px] overflow-y-auto px-2 pb-2">
           {shown.map((grp) => (
             <div key={grp.title} className="mt-4 first:mt-0">
-              <div className="px-1.5 pb-1.5 pt-2.5 text-[11px] font-semibold uppercase tracking-wider text-[#7B8FA5]">{grp.title}</div>
+              <div className="px-1.5 pb-1.5 pt-2.5 text-[11px] font-semibold uppercase tracking-wider text-[color:var(--detail-text-muted,#7B8FA5)]">{grp.title}</div>
               <div className="grid grid-cols-2 gap-x-1 gap-y-0.5">
                 {grp.kinds.map((k) => (
-                  <button key={k} type="button" onClick={() => onPick(k)} className="group/a flex h-8 min-w-0 items-center gap-2 rounded px-1.5 text-left transition-colors hover:bg-[#F1F5F9]">
-                    <span className="grid size-6 flex-shrink-0 place-items-center rounded bg-[#F1F5F9] text-[#475569] transition-colors group-hover/a:bg-[#EBF5FF] group-hover/a:text-[#3D8BD0]">{KIND_ICON[k]}</span>
-                    <span className="min-w-0 flex-1 truncate text-[13px] text-[#1D2A3E]">{kindLabel(k)}</span>
+                  <button key={k} type="button" onClick={() => onPick(k)} className="group/a flex h-8 min-w-0 items-center gap-2 rounded px-1.5 text-left transition-colors hover:bg-[color:var(--detail-segment-active-bg,#F1F5F9)]">
+                    <span className="grid size-6 flex-shrink-0 place-items-center rounded bg-[color:var(--detail-segment-active-bg,#F1F5F9)] text-[color:var(--detail-text-secondary,#475569)] transition-colors group-hover/a:bg-[color:var(--detail-pill-bg,#EBF5FF)] group-hover/a:text-[color:var(--detail-accent,#3D8BD0)]">{KIND_ICON[k]}</span>
+                    <span className="min-w-0 flex-1 truncate text-[13px] text-[color:var(--page-text-color,#1D2A3E)]">{kindLabel(k)}</span>
                   </button>
                 ))}
               </div>
             </div>
           ))}
-          {!shown.length && <p className="px-2 py-4 text-center text-[12px] text-[#7B8FA5]">No field matches “{query}”.</p>}
+          {!shown.length && <p className="px-2 py-4 text-center text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">No field matches “{query}”.</p>}
         </div>
       </div>
     );
   }
   return (
-    <div ref={ref} data-rule-menu className={'absolute z-30 w-[340px] rounded-lg border border-[#DFE5ED] bg-white p-2 shadow-lg ' + (below ? 'left-0 top-[calc(100%+6px)]' : 'left-1/2 top-5 -translate-x-1/2')}>
-      {typed ? <p className="px-2 pb-1 text-[11.5px] text-[#94A3B8]">Keep typing to filter · Enter adds the first</p> : <div className="relative mb-1">
-        <Search size={14} className="pointer-events-none absolute left-2.5 top-1/2 -translate-y-1/2 text-[#94A3B8]" />
+    <div ref={ref} data-rule-menu className={'absolute z-30 w-[340px] rounded-lg border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--dropdown-background,#fff)] p-2 shadow-lg ' + (below ? 'left-0 top-[calc(100%+6px)]' : 'left-1/2 top-5 -translate-x-1/2')}>
+      {typed ? <p className="px-2 pb-1 text-[11.5px] text-[color:var(--detail-text-faint,#94A3B8)]">Keep typing to filter · Enter adds the first</p> : <div className="relative mb-1">
+        <Search size={14} className="pointer-events-none absolute left-2.5 top-1/2 -translate-y-1/2 text-[color:var(--detail-text-faint,#94A3B8)]" />
         <input autoFocus value={query} onChange={(e) => onQuery(e.target.value)} onKeyDown={(e) => { if (e.key === 'Enter' && list[0]) onPick(list[0].kind); }}
           placeholder="Search field types…" aria-label="Field type" className={inputCls + ' !rounded pl-8'} />
       </div>}
       <div className="max-h-[300px] overflow-y-auto">
         {list.map((t) => (
-          <button key={t.kind} type="button" onClick={() => onPick(t.kind)} className="flex w-full flex-col rounded px-2 py-1.5 text-left hover:bg-[#F1F5F9]">
-            <span className="text-[13px] font-medium text-[#1D2A3E]">{kindLabel(t.kind)}</span>
-            <span className="text-[11.5px] text-[#7B8FA5]">{t.desc}</span>
+          <button key={t.kind} type="button" onClick={() => onPick(t.kind)} className="flex w-full flex-col rounded px-2 py-1.5 text-left hover:bg-[color:var(--detail-segment-active-bg,#F1F5F9)]">
+            <span className="text-[13px] font-medium text-[color:var(--page-text-color,#1D2A3E)]">{kindLabel(t.kind)}</span>
+            <span className="text-[11.5px] text-[color:var(--detail-text-muted,#7B8FA5)]">{t.desc}</span>
           </button>
         ))}
-        {!list.length && <p className="px-2 py-3 text-[12px] text-[#7B8FA5]">No field type matches “{query}”.</p>}
+        {!list.length && <p className="px-2 py-3 text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">No field type matches “{query}”.</p>}
       </div>
     </div>
   );
@@ -358,12 +358,12 @@ function AddMenu({ onPick, onClose, query, onQuery, below, typed, grouped }: {
 
 /** A field as it will look, small: the control's empty shape. */
 function FieldFace({ f }: { f: FormField }) {
-  if (f.kind === 'label') return <span className="text-[12.5px] text-[#475569]">{f.helpText || f.label}</span>;
-  if (f.kind === 'checkbox') return <span className="flex flex-wrap gap-x-4 gap-y-1">{(optionsOf(f).filter((o) => o.trim()).length ? optionsOf(f).filter((o) => o.trim()) : [f.placeholder || 'Yes / No']).slice(0, 5).map((o) => <span key={o} className="flex items-center gap-2 text-[12px] text-[#7B8FA5]"><span className="size-3.5 rounded-[3px] border border-[#CBD5E1]" />{o}</span>)}</span>;
+  if (f.kind === 'label') return <span className="text-[12.5px] text-[color:var(--detail-text-secondary,#475569)]">{f.helpText || f.label}</span>;
+  if (f.kind === 'checkbox') return <span className="flex flex-wrap gap-x-4 gap-y-1">{(optionsOf(f).filter((o) => o.trim()).length ? optionsOf(f).filter((o) => o.trim()) : [f.placeholder || 'Yes / No']).slice(0, 5).map((o) => <span key={o} className="flex items-center gap-2 text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]"><span className="size-3.5 rounded-[3px] border border-[color:var(--detail-border,#CBD5E1)]" />{o}</span>)}</span>;
   if (f.kind === 'radio' || (f.kind === 'dependent' && optionsOf(f).length)) return <span className="flex flex-wrap gap-1">{optionsOf(f).slice(0, 4).map((o) => <Chip key={o}>{o}</Chip>)}{optionsOf(f).length > 4 && <Chip>+{optionsOf(f).length - 4}</Chip>}</span>;
   if (f.kind === 'attachment') return <AttachBox f={f} small />;
   const tall = f.kind === 'textarea' || f.kind === 'richtext';
-  return <span className={'flex rounded border border-[#E5E9F0] bg-[#F8FAFC] px-2.5 text-[11.5px] text-[#94A3B8] ' + (tall ? 'h-12 items-start pt-1.5' : 'h-8 items-center')}>{f.placeholder || (WITH_OPTIONS.includes(f.kind) || LISTED.includes(f.kind) ? 'Select' : '')}</span>;
+  return <span className={'flex rounded border border-[color:var(--detail-border,#E5E9F0)] bg-[color:var(--detail-surface,#F8FAFC)] px-2.5 text-[11.5px] text-[color:var(--detail-text-faint,#94A3B8)] ' + (tall ? 'h-12 items-start pt-1.5' : 'h-8 items-center')}>{f.placeholder || (WITH_OPTIONS.includes(f.kind) || LISTED.includes(f.kind) ? 'Select' : '')}</span>;
 }
 
 export interface FormStudioProps {
@@ -475,7 +475,7 @@ export function FormStudio({ title, noun, fields, onFields, rulesUsing, toolbarS
         onDragOver: (e: React.DragEvent) => { if (!isSec(e)) return; e.preventDefault(); const r = e.currentTarget.getBoundingClientRect(); const after = !g.sec || e.clientY > r.top + r.height / 2; if (secDrop?.gi !== gi || secDrop.after !== after) setSecDrop({ gi, after }); },
         onDrop: (e: React.DragEvent) => { const id = e.dataTransfer.getData('text/form-section'); if (!id) return; e.preventDefault(); e.stopPropagation(); moveSectionTo(id, gi, secDrop?.gi === gi ? secDrop.after : true); setSecDrop(null); },
       },
-      line: secDrop?.gi === gi ? <span className={'pointer-events-none absolute inset-x-0 z-10 h-[3px] rounded-full bg-[#3D8BD0] ' + (secDrop.after ? '-bottom-3' : '-top-3')} /> : null,
+      line: secDrop?.gi === gi ? <span className={'pointer-events-none absolute inset-x-0 z-10 h-[3px] rounded-full bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] ' + (secDrop.after ? '-bottom-3' : '-top-3')} /> : null,
     };
   };
   const moveTo = (id: string, secId: string) => {
@@ -493,12 +493,12 @@ export function FormStudio({ title, noun, fields, onFields, rulesUsing, toolbarS
   };
   /** Drag · half / full width · copy · remove — shown at a field's top right on hover or when it is selected. */
   const fieldActions = (f: FormField, on: boolean) => (
-    <span data-pick className={'absolute right-1.5 top-1.5 z-10 flex items-center rounded-md bg-white/95 transition-opacity ' + (on ? 'opacity-100' : 'opacity-0 group-hover/fw:opacity-100 group-focus-within/fw:opacity-100')}>
+    <span data-pick className={'absolute right-1.5 top-1.5 z-10 flex items-center rounded-md bg-[color:var(--page-background-color,#fff)]/95 transition-opacity ' + (on ? 'opacity-100' : 'opacity-0 group-hover/fw:opacity-100 group-focus-within/fw:opacity-100')}>
       <span draggable title="Drag to move" aria-label="Drag to move" onDragStart={(e) => { e.dataTransfer.setData('text/form-field', f.id); e.dataTransfer.effectAllowed = 'move'; }} onDragEnd={() => setDropAt(null)}
         className={iconBtn + ' !size-6 cursor-grab active:cursor-grabbing'}><GripVertical size={14} /></span>
       <button type="button" title={f.width === 'full' ? 'Make it half width' : 'Make it full width'} aria-label={f.width === 'full' ? 'Make it half width' : 'Make it full width'} className={iconBtn + ' !size-6'} onClick={() => patch(f.id, { width: f.width === 'full' ? 'half' : 'full' })}>{f.width === 'full' ? <Columns2 size={14} /> : <RectangleHorizontal size={14} />}</button>
       <button type="button" title="Copy" aria-label="Copy" className={iconBtn + ' !size-6'} onClick={() => duplicateField(f)}><Copy size={13} /></button>
-      <span title={f.system ? 'A product field can be hidden, not removed' : 'Remove'}><button type="button" aria-label="Remove" disabled={f.system} className={iconBtn + ' !size-6 hover:!bg-[#FEF2F2] hover:!text-[#DC2626]'} onClick={() => removeField(f.id)}><X size={14} /></button></span>
+      <span title={f.system ? 'A product field can be hidden, not removed' : 'Remove'}><button type="button" aria-label="Remove" disabled={f.system} className={iconBtn + ' !size-6 hover:!bg-[color:var(--detail-tag-danger-bg,#FEF2F2)] hover:!text-[color:var(--detail-tag-danger-text,#DC2626)]'} onClick={() => removeField(f.id)}><X size={14} /></button></span>
     </span>
   );
   const removeField = (id: string) => { onFields(fields.filter((f) => f.id !== id)); select({ kind: 'form' }); };
@@ -545,24 +545,24 @@ export function FormStudio({ title, noun, fields, onFields, rulesUsing, toolbarS
   function guideBody() {
     return (
       <div className="flex flex-col gap-4">
-        <div className="rounded-lg bg-[#F4F6FA] p-3">
-          <div className="mb-2 flex items-center gap-2 text-[13px] font-semibold text-[#1D2A3E]"><BookOpen size={14} className="text-[#3D8BD0]" />How to build a custom form</div>
+        <div className="rounded-lg bg-[color:var(--detail-surface,#F4F6FA)] p-3">
+          <div className="mb-2 flex items-center gap-2 text-[13px] font-semibold text-[color:var(--page-text-color,#1D2A3E)]"><BookOpen size={14} className="text-[color:var(--detail-accent,#3D8BD0)]" />How to build a custom form</div>
           <ol className="flex flex-col gap-2.5">
             {BUILD_GUIDE.map((s, i) => (
               <li key={s.title} className="flex gap-2.5">
-                <span className="flex size-5 flex-shrink-0 items-center justify-center rounded-full bg-white text-[11px] font-semibold text-[#475569] ring-1 ring-[#DFE5ED]">{i + 1}</span>
-                <span className="min-w-0"><span className="block text-[12.5px] font-medium text-[#1D2A3E]">{s.title}</span><span className="block text-[12px] leading-[1.5] text-[#64748B]">{s.text}</span></span>
+                <span className="flex size-5 flex-shrink-0 items-center justify-center rounded-full bg-[color:var(--page-background-color,#fff)] text-[11px] font-semibold text-[color:var(--detail-text-secondary,#475569)] ring-1 ring-[color:var(--detail-border,#DFE5ED)]">{i + 1}</span>
+                <span className="min-w-0"><span className="block text-[12.5px] font-medium text-[color:var(--page-text-color,#1D2A3E)]">{s.title}</span><span className="block text-[12px] leading-[1.5] text-[color:var(--detail-text-secondary,#64748B)]">{s.text}</span></span>
               </li>
             ))}
           </ol>
         </div>
         <div>
-          <div className="mb-2 text-[13px] font-semibold text-[#1D2A3E]">Field types</div>
+          <div className="mb-2 text-[13px] font-semibold text-[color:var(--page-text-color,#1D2A3E)]">Field types</div>
           <div className="flex flex-col gap-1.5">
             {TYPE_HELP.filter((t) => ADDABLE_KINDS.includes(t.kind)).map((t) => (
-              <div key={t.kind} className="rounded-lg border border-[#EEF2F6] px-3 py-2">
-                <div className="flex items-baseline gap-2"><span className="text-[12.5px] font-medium text-[#1D2A3E]">{kindLabel(t.kind)}</span><span className="text-[11.5px] text-[#94A3B8]">{t.desc}</span></div>
-                <p className="mt-0.5 text-[12px] leading-[1.5] text-[#64748B]">{t.how}</p>
+              <div key={t.kind} className="rounded-lg border border-[color:var(--detail-border-soft,#EEF2F6)] px-3 py-2">
+                <div className="flex items-baseline gap-2"><span className="text-[12.5px] font-medium text-[color:var(--page-text-color,#1D2A3E)]">{kindLabel(t.kind)}</span><span className="text-[11.5px] text-[color:var(--detail-text-faint,#94A3B8)]">{t.desc}</span></div>
+                <p className="mt-0.5 text-[12px] leading-[1.5] text-[color:var(--detail-text-secondary,#64748B)]">{t.how}</p>
               </div>
             ))}
           </div>
@@ -573,21 +573,21 @@ export function FormStudio({ title, noun, fields, onFields, rulesUsing, toolbarS
 
   const settingsHead = (f: FormField, caption: string, remove: () => void) => (
     <div className="flex items-center gap-2.5">
-      <span className="grid size-8 flex-shrink-0 place-items-center rounded-md bg-[#F1F5F9] text-[#475569]">{KIND_ICON[f.kind]}</span>
-      <div className="min-w-0 flex-1"><div className="truncate text-[14px] font-semibold text-[#1D2A3E]">{f.label || 'Untitled'}</div><div className="text-[12px] text-[#7B8FA5]">{caption}</div></div>
+      <span className="grid size-8 flex-shrink-0 place-items-center rounded-md bg-[color:var(--detail-segment-active-bg,#F1F5F9)] text-[color:var(--detail-text-secondary,#475569)]">{KIND_ICON[f.kind]}</span>
+      <div className="min-w-0 flex-1"><div className="truncate text-[14px] font-semibold text-[color:var(--page-text-color,#1D2A3E)]">{f.label || 'Untitled'}</div><div className="text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">{caption}</div></div>
       {f.system ? (
         <Tooltip><TooltipTrigger asChild><span><button type="button" disabled aria-label="Remove field" className={iconBtn}><Trash2 size={15} /></button></span></TooltipTrigger><TooltipContent side="left">A product field can be hidden, not removed.</TooltipContent></Tooltip>
-      ) : <button type="button" title="Remove" aria-label="Remove" className={iconBtn + ' hover:!bg-[#FEF2F2] hover:!text-[#DC2626]'} onClick={remove}><Trash2 size={15} /></button>}
+      ) : <button type="button" title="Remove" aria-label="Remove" className={iconBtn + ' hover:!bg-[color:var(--detail-tag-danger-bg,#FEF2F2)] hover:!text-[color:var(--detail-tag-danger-text,#DC2626)]'} onClick={remove}><Trash2 size={15} /></button>}
     </div>
   );
   /** What this kind of field is, and why you would configure it — under the field's name in Settings (Zeni, 23 Nov 2026). */
   const aboutField = (kind: FieldKind) => {
     const h = typeHelp(kind);
     return (
-      <div className="rounded-md bg-[#F6F8FA] px-3 py-2.5">
-        <p className="text-[12px] leading-[1.5] text-[#364658]">{h.what}</p>
-        <p className="mt-1.5 text-[12px] leading-[1.5] text-[#64748B]"><span className="font-medium text-[#364658]">Why configure it: </span>{h.how}</p>
-        <p className="mt-1.5 text-[11.5px] leading-[1.5] text-[#7B8FA5]">Example: {h.example}</p>
+      <div className="rounded-md bg-[color:var(--detail-surface,#F6F8FA)] px-3 py-2.5">
+        <p className="text-[12px] leading-[1.5] text-[color:var(--detail-text,#364658)]">{h.what}</p>
+        <p className="mt-1.5 text-[12px] leading-[1.5] text-[color:var(--detail-text-secondary,#64748B)]"><span className="font-medium text-[color:var(--detail-text,#364658)]">Why configure it: </span>{h.how}</p>
+        <p className="mt-1.5 text-[11.5px] leading-[1.5] text-[color:var(--detail-text-muted,#7B8FA5)]">Example: {h.example}</p>
       </div>
     );
   };
@@ -624,7 +624,7 @@ export function FormStudio({ title, noun, fields, onFields, rulesUsing, toolbarS
             <SwitchRow label="Display Entire Hierarchy in Report" hint="Reports show the full path, for example Hardware › Laptop." on={!!f.fullHierarchy} onChange={(v) => patch(f.id, { fullHierarchy: v })} />
           </>
         )}
-        {(f.kind === 'api' || f.kind === 'dynamic') && <p className="text-[12px] leading-[1.5] text-[#7B8FA5]">{f.kind === 'api' ? 'The list is filled from an API. The API is set up in the product.' : 'The list is filled by a script. The script is set up in the product.'}</p>}
+        {(f.kind === 'api' || f.kind === 'dynamic') && <p className="text-[12px] leading-[1.5] text-[color:var(--detail-text-muted,#7B8FA5)]">{f.kind === 'api' ? 'The list is filled from an API. The API is set up in the product.' : 'The list is filled by a script. The script is set up in the product.'}</p>}
         {custom && isText && <div className="grid grid-cols-2 gap-3">{txt('min', 'Minimum Characters', '0')}{txt('max', 'Maximum Characters', 'No limit')}</div>}
         {custom && isNum && <>
           <div className="grid grid-cols-2 gap-3">{txt('min', 'Minimum Value', 'No limit')}{txt('max', 'Maximum Value', 'No limit')}</div>
@@ -648,7 +648,7 @@ export function FormStudio({ title, noun, fields, onFields, rulesUsing, toolbarS
           </>}
         </>}
         <SwitchRow label="Use the full row" hint="Off: the field takes one column of its section." on={f.width === 'full'} onChange={(v) => patch(f.id, { width: v ? 'full' : 'half' })} />
-        {used > 0 && <p className="text-[12px] text-[#7B8FA5]">Used in {used} form rule{used === 1 ? '' : 's'}.</p>}
+        {used > 0 && <p className="text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">Used in {used} form rule{used === 1 ? '' : 's'}.</p>}
       </div>
     );
   };
@@ -666,41 +666,41 @@ export function FormStudio({ title, noun, fields, onFields, rulesUsing, toolbarS
         {/* As on the product's Edit Section panel (.185, 17 Nov 2026): Requester › View, applying to every field in the section. */}
         <GroupTitle>Requester</GroupTitle>
         <SwitchRow label="View" hint="Off: requesters do not see this section." on={!s.techOnly} onChange={(v) => patch(s.id, { techOnly: !v })} />
-        <p className="text-[12px] text-[#7B8FA5]">This applies to all fields of this section.</p>
+        <p className="text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">This applies to all fields of this section.</p>
       </div>
     );
   };
   const nothingSelected = (
     <div className="flex flex-col items-center gap-2 px-2 py-12 text-center">
-      <span className="grid size-10 place-items-center rounded-full bg-[#F1F5F9] text-[#64748B]"><MousePointerClick size={18} /></span>
-      <p className="text-[13px] font-medium text-[#1D2A3E]">Nothing selected</p>
-      <p className="text-[12px] leading-[1.5] text-[#7B8FA5]">Click a field or a section on the form to change its settings here.</p>
+      <span className="grid size-10 place-items-center rounded-full bg-[color:var(--detail-segment-active-bg,#F1F5F9)] text-[color:var(--detail-text-secondary,#64748B)]"><MousePointerClick size={18} /></span>
+      <p className="text-[13px] font-medium text-[color:var(--page-text-color,#1D2A3E)]">Nothing selected</p>
+      <p className="text-[12px] leading-[1.5] text-[color:var(--detail-text-muted,#7B8FA5)]">Click a field or a section on the form to change its settings here.</p>
     </div>
   );
   const settings = selected?.kind === 'section' ? sectionSettingsNeo(selected) : selected ? fieldSettingsNeo(selected) : nothingSelected;
   /* Help (Zeni, 16 Nov 2026): a small button at the form's bottom right opens a compact card of SHORT POINTS —
      about the selected field first, then how to build a form. The right panel stays for fields and settings. */
   const points = (items: string[]) => (
-    <ul className="mt-1.5 flex flex-col gap-1">{items.map((t) => <li key={t} className="flex gap-2 text-[12px] leading-[1.5] text-[#475569]"><span className="mt-[7px] size-1 flex-shrink-0 rounded-full bg-[#3D8BD0]" />{t}</li>)}</ul>
+    <ul className="mt-1.5 flex flex-col gap-1">{items.map((t) => <li key={t} className="flex gap-2 text-[12px] leading-[1.5] text-[color:var(--detail-text-secondary,#475569)]"><span className="mt-[7px] size-1 flex-shrink-0 rounded-full bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)]" />{t}</li>)}</ul>
   );
   const sentences = (t: string) => t.split(/(?<=\.)\s+/).map((x) => x.trim()).filter(Boolean);
   const helpFloat = (
     <div className="pointer-events-none absolute bottom-4 right-[396px] z-30 flex flex-col items-end gap-2">
       {guide && (
-        <div role="dialog" aria-label="Help" className="pointer-events-auto flex max-h-[min(460px,calc(100vh-260px))] w-[300px] flex-col rounded-xl border border-[#DFE5ED] bg-white shadow-[0_8px_28px_rgba(15,23,42,0.14)]">
-          <div className="flex flex-shrink-0 items-center gap-2 border-b border-[#EEF2F6] py-1.5 pl-3.5 pr-1.5">
-            <CircleHelp size={15} className="text-[#3D8BD0]" /><span className="flex-1 text-[13px] font-semibold text-[#1D2A3E]">Help</span>
-            <button type="button" aria-label="Close help" onClick={() => setGuide(false)} className="flex size-8 items-center justify-center rounded transition-colors hover:bg-[#F3F4F6]"><X size={15} /></button>
+        <div role="dialog" aria-label="Help" className="pointer-events-auto flex max-h-[min(460px,calc(100vh-260px))] w-[300px] flex-col rounded-xl border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] shadow-[0_8px_28px_rgba(15,23,42,0.14)]">
+          <div className="flex flex-shrink-0 items-center gap-2 border-b border-[color:var(--detail-border-soft,#EEF2F6)] py-1.5 pl-3.5 pr-1.5">
+            <CircleHelp size={15} className="text-[color:var(--detail-accent,#3D8BD0)]" /><span className="flex-1 text-[13px] font-semibold text-[color:var(--page-text-color,#1D2A3E)]">Help</span>
+            <button type="button" aria-label="Close help" onClick={() => setGuide(false)} className="flex size-8 items-center justify-center rounded transition-colors hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)]"><X size={15} /></button>
           </div>
           <div className="flex min-h-0 flex-col gap-3.5 overflow-y-auto p-3.5">
             {selected && (() => { const h = typeHelp(selected.kind); return (
               <div>
-                <div className="flex items-center gap-2 text-[12.5px] font-semibold text-[#1D2A3E]"><span className="grid size-6 place-items-center rounded bg-[#F1F5F9] text-[#475569]">{KIND_ICON[selected.kind]}</span>{kindLabel(selected.kind)}</div>
+                <div className="flex items-center gap-2 text-[12.5px] font-semibold text-[color:var(--page-text-color,#1D2A3E)]"><span className="grid size-6 place-items-center rounded bg-[color:var(--detail-segment-active-bg,#F1F5F9)] text-[color:var(--detail-text-secondary,#475569)]">{KIND_ICON[selected.kind]}</span>{kindLabel(selected.kind)}</div>
                 {points([...sentences(h.what), ...sentences(h.how), 'Example: ' + h.example])}
               </div>
             ); })()}
-            <div className={selected ? 'border-t border-[#EEF2F6] pt-3' : ''}>
-              <div className="text-[12.5px] font-semibold text-[#1D2A3E]">Build a form</div>
+            <div className={selected ? 'border-t border-[color:var(--detail-border-soft,#EEF2F6)] pt-3' : ''}>
+              <div className="text-[12.5px] font-semibold text-[color:var(--page-text-color,#1D2A3E)]">Build a form</div>
               {points([
                 'Group fields under sections.',
                 'Add a field: drag it from the list, or click it.',
@@ -714,8 +714,8 @@ export function FormStudio({ title, noun, fields, onFields, rulesUsing, toolbarS
         </div>
       )}
       <button type="button" aria-expanded={guide} onClick={() => setGuide(!guide)}
-        className={'pointer-events-auto inline-flex h-8 items-center gap-1.5 rounded-full border px-3 text-[12px] font-medium shadow-[0_2px_8px_rgba(15,23,42,0.10)] transition-colors ' + (guide ? 'border-[#3D8BD0] bg-[#EBF5FF] text-[#2F6FAE]' : 'border-[#DFE5ED] bg-white text-[#364658] hover:bg-[#F9FAFB]')}>
-        <CircleHelp size={14} className="text-[#3D8BD0]" />Help
+        className={'pointer-events-auto inline-flex h-8 items-center gap-1.5 rounded-full border px-3 text-[12px] font-medium shadow-[0_2px_8px_rgba(15,23,42,0.10)] transition-colors ' + (guide ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--detail-pill-bg,#EBF5FF)] text-[color:var(--detail-accent,#2F6FAE)]' : 'border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text,#364658)] hover:bg-[color:var(--detail-surface,#F9FAFB)]')}>
+        <CircleHelp size={14} className="text-[color:var(--detail-accent,#3D8BD0)]" />Help
       </button>
     </div>
   );
@@ -727,15 +727,15 @@ export function FormStudio({ title, noun, fields, onFields, rulesUsing, toolbarS
     return (
       <div className="group/sec flex items-center gap-2">
         <button type="button" aria-pressed={on} onClick={() => select({ kind: 'section', id: g.sec!.id })} className="flex min-w-0 items-center gap-2 text-left">
-          <span className={'truncate text-[14px] font-semibold ' + (on ? 'text-[#2F6FAE]' : 'text-[#1D2A3E]')}>{g.sec.label}</span>
+          <span className={'truncate text-[14px] font-semibold ' + (on ? 'text-[color:var(--detail-accent,#2F6FAE)]' : 'text-[color:var(--page-text-color,#1D2A3E)]')}>{g.sec.label}</span>
           {g.sec.techOnly && <Chip tone="amber">Technicians only</Chip>}
           {g.sec.showWhen && <Chip tone="blue">Shown when {fields.find((x) => x.id === g.sec!.showWhen!.fieldId)?.label ?? '…'} is {g.sec.showWhen.value || '…'}</Chip>}
         </button>
-        <span className="h-px min-w-4 flex-1 bg-[#EEF2F6]" />
+        <span className="h-px min-w-4 flex-1 bg-[color:var(--detail-segment-active-bg,#EEF2F6)]" />
         <span className={'flex items-center transition-opacity ' + (on ? 'opacity-100' : 'opacity-0 group-hover/sec:opacity-100 group-focus-within/sec:opacity-100')}>
           <span draggable title="Drag to move this section" aria-label="Drag to move this section" className={iconBtn + ' cursor-grab active:cursor-grabbing'} onDragStart={(e) => { e.dataTransfer.setData('text/form-section', g.sec!.id); e.dataTransfer.effectAllowed = 'move'; const box = e.currentTarget.closest('[data-sec]'); if (box) e.dataTransfer.setDragImage(box, 24, 16); }} onDragEnd={() => setSecDrop(null)}><GripVertical size={14} /></span>
           <button type="button" title="Section settings" aria-label="Section settings" className={iconBtn} onClick={() => select({ kind: 'section', id: g.sec!.id })}><Pencil size={14} /></button>
-          <button type="button" title="Remove section, keep its fields" aria-label="Remove section" className={iconBtn + ' hover:!bg-[#FEF2F2] hover:!text-[#DC2626]'} onClick={() => removeSection(g.sec!.id)}><Trash2 size={14} /></button>
+          <button type="button" title="Remove section, keep its fields" aria-label="Remove section" className={iconBtn + ' hover:!bg-[color:var(--detail-tag-danger-bg,#FEF2F2)] hover:!text-[color:var(--detail-tag-danger-text,#DC2626)]'} onClick={() => removeSection(g.sec!.id)}><Trash2 size={14} /></button>
         </span>
       </div>
     );
@@ -748,16 +748,16 @@ export function FormStudio({ title, noun, fields, onFields, rulesUsing, toolbarS
       <div key={f.id} style={{ gridColumn: `span ${f.width === 'full' ? cols : 1}` }} className="group/fw relative min-w-0"
         onDragOver={(e) => { const r = e.currentTarget.getBoundingClientRect(); dragOver(e.clientY < r.top + r.height / 2 ? i : i + 1)(e); }}
         onDrop={(e) => dropTo(dropAt ?? i, e)}>
-        {dropAt === i && <span className="absolute -top-[5px] left-0 right-0 h-[3px] rounded-full bg-[#3D8BD0]" />}
-        {dropAt === i + 1 && <span className="absolute -bottom-[5px] left-0 right-0 h-[3px] rounded-full bg-[#3D8BD0]" />}
+        {dropAt === i && <span className="absolute -top-[5px] left-0 right-0 h-[3px] rounded-full bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)]" />}
+        {dropAt === i + 1 && <span className="absolute -bottom-[5px] left-0 right-0 h-[3px] rounded-full bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)]" />}
         {fieldActions(f, on)}
         <button type="button" onClick={() => select({ kind: 'field', id: f.id })} draggable
           onDragStart={(e) => { e.dataTransfer.setData('text/form-field', f.id); e.dataTransfer.effectAllowed = 'move'; }}
           onDragEnd={() => setDropAt(null)}
-          className={'group flex w-full flex-col gap-1.5 rounded-lg border px-3 py-2.5 text-left transition-colors ' + (on ? 'border-[#3D8BD0] ring-2 ring-[#EBF5FF]' : 'border-[#DFE5ED] hover:border-[#94A3B8]') + (reqModeOf(f) === 'hidden' ? ' bg-[#FAFBFC]' : ' bg-white')}>
+          className={'group flex w-full flex-col gap-1.5 rounded-lg border px-3 py-2.5 text-left transition-colors ' + (on ? 'border-[color:var(--detail-accent,#3D8BD0)] ring-2 ring-[color:var(--detail-border-soft,#EBF5FF)]' : 'border-[color:var(--detail-border,#DFE5ED)] hover:border-[color:var(--border-color-hover,#94A3B8)]') + (reqModeOf(f) === 'hidden' ? ' bg-[color:var(--detail-surface,#FAFBFC)]' : ' bg-[color:var(--page-background-color,#fff)]')}>
           <span className="flex items-center gap-1.5">
-            <span className="min-w-0 truncate text-[13px] font-medium text-[#1D2A3E]">{f.label}</span>
-            {f.kind !== 'label' && (f.required || reqModeOf(f) === 'required') && <span className="text-[#F25C4E]">*</span>}
+            <span className="min-w-0 truncate text-[13px] font-medium text-[color:var(--page-text-color,#1D2A3E)]">{f.label}</span>
+            {f.kind !== 'label' && (f.required || reqModeOf(f) === 'required') && <span className="text-[color:var(--red-50,#F25C4E)]">*</span>}
           </span>
           <FieldFace f={f} />
         </button>
@@ -768,11 +768,11 @@ export function FormStudio({ title, noun, fields, onFields, rulesUsing, toolbarS
   /** A section with nothing in it: the picture says what goes here, and the whole block takes a dropped field. */
   const emptySection = (g: Group, extra?: React.ReactNode) => (
     <div data-pick onDragOver={dragOver(g.end)} onDragLeave={() => setDropAt(null)} onDrop={(e) => dropTo(g.end, e)}
-      className={'flex items-center gap-3 rounded-lg px-3 py-2.5 transition-colors ' + (dropAt === g.end ? 'bg-[#EBF5FF]' : 'bg-[#F7F9FC]')}>
+      className={'flex items-center gap-3 rounded-lg px-3 py-2.5 transition-colors ' + (dropAt === g.end ? 'bg-[color:var(--detail-pill-bg,#EBF5FF)]' : 'bg-[color:var(--detail-surface,#F7F9FC)]')}>
       <EmptySectionArt lit={dropAt === g.end} />
       <div className="min-w-0 flex-1">
-        <div className="text-[12.5px] font-medium text-[#364658]">{dropAt === g.end ? 'Drop it here' : 'No fields in this section yet'}</div>
-        <p className="text-[12px] leading-[1.5] text-[#7B8FA5]">Drag a field in from the list, or click a field in the list to add it here.</p>
+        <div className="text-[12.5px] font-medium text-[color:var(--detail-text,#364658)]">{dropAt === g.end ? 'Drop it here' : 'No fields in this section yet'}</div>
+        <p className="text-[12px] leading-[1.5] text-[color:var(--detail-text-muted,#7B8FA5)]">Drag a field in from the list, or click a field in the list to add it here.</p>
         {extra && <div className="mt-2">{extra}</div>}
       </div>
     </div>
@@ -780,15 +780,15 @@ export function FormStudio({ title, noun, fields, onFields, rulesUsing, toolbarS
   /** "Drop a field here": the outline of a field that is not there yet. */
   const dropSlot = (at: number) => (
     <div onDragOver={dragOver(at)} onDragLeave={() => setDropAt(null)} onDrop={(e) => dropTo(at, e)}
-      className={'flex flex-col gap-1.5 rounded-lg border border-dashed px-3 py-2.5 transition-colors ' + (dropAt === at ? 'border-[#3D8BD0] bg-[#F5FAFF]' : 'border-[#DFE5ED]')}>
-      <span className={'h-2 w-20 rounded-full ' + (dropAt === at ? 'bg-[#BFDBF3]' : 'bg-[#E8EDF3]')} />
-      <span className={'flex h-8 items-center rounded border border-dashed px-2.5 text-[12px] ' + (dropAt === at ? 'border-[#93C5EE] text-[#2F6FAE]' : 'border-[#DFE5ED] text-[#94A3B8]')}>{dropAt === at ? 'Drop it here' : 'Drop a field here'}</span>
+      className={'flex flex-col gap-1.5 rounded-lg border border-dashed px-3 py-2.5 transition-colors ' + (dropAt === at ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--detail-surface,#F5FAFF)]' : 'border-[color:var(--detail-border,#DFE5ED)]')}>
+      <span className={'h-2 w-20 rounded-full ' + (dropAt === at ? 'bg-[color:var(--border-color-hover,#BFDBF3)]' : 'bg-[color:var(--detail-segment-active-bg,#E8EDF3)]')} />
+      <span className={'flex h-8 items-center rounded border border-dashed px-2.5 text-[12px] ' + (dropAt === at ? 'border-[color:var(--detail-accent,#93C5EE)] text-[color:var(--detail-accent,#2F6FAE)]' : 'border-[color:var(--detail-border,#DFE5ED)] text-[color:var(--detail-text-faint,#94A3B8)]')}>{dropAt === at ? 'Drop it here' : 'Drop a field here'}</span>
     </div>
   );
   const addSectionCard = (cls = '') => (
-    <button type="button" data-pick onClick={addSection} className={'flex flex-col items-center gap-2 rounded-lg border border-dashed border-[#CBD5E1] px-4 py-4 text-center transition-colors hover:border-[#3D8BD0] hover:bg-[#F8FBFF] ' + cls}>
+    <button type="button" data-pick onClick={addSection} className={'flex flex-col items-center gap-2 rounded-lg border border-dashed border-[color:var(--detail-border,#CBD5E1)] px-4 py-4 text-center transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)] hover:bg-[color:var(--detail-surface,#F8FBFF)] ' + cls}>
       <SectionGlyph />
-      <span><span className="block text-[13px] font-medium text-[#3D8BD0]">Add a section</span><span className="mt-0.5 block text-[12px] text-[#7B8FA5]">A heading with its own fields, columns and visibility.</span></span>
+      <span><span className="block text-[13px] font-medium text-[color:var(--detail-accent,#3D8BD0)]">Add a section</span><span className="mt-0.5 block text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">A heading with its own fields, columns and visibility.</span></span>
     </button>
   );
 
@@ -801,7 +801,7 @@ export function FormStudio({ title, noun, fields, onFields, rulesUsing, toolbarS
     return (
       <section key={g.sec?.id ?? 'lead'} data-sec={g.sec?.id} className="relative flex flex-col gap-2" {...secDnd(g).props}>{secDnd(g).line}
         {sectionHead(g, false, !!on)}
-        {g.sec?.helpText && <p className="-mt-1.5 text-[12px] text-[#7B8FA5]">{g.sec.helpText}</p>}
+        {g.sec?.helpText && <p className="-mt-1.5 text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">{g.sec.helpText}</p>}
         <div className="flex flex-col">
           {rows.map((r) => {
             idx += r.items.length; const after = idx; const key = `${gi}:${after}`;
@@ -809,9 +809,9 @@ export function FormStudio({ title, noun, fields, onFields, rulesUsing, toolbarS
               <div key={key}>
                 <div className="grid gap-2" style={{ gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))` }}>{r.items.map((f) => fieldCard(f, cols, false))}</div>
                 <div className={'group/plus relative grid h-4 place-items-center ' + (menu === key ? 'z-30' : '')}>
-                  <span className={'absolute inset-x-0 top-1/2 h-px bg-[#CBD5E1] transition-opacity ' + (menu === key ? 'opacity-100' : 'opacity-0 group-hover/plus:opacity-100')} />
+                  <span className={'absolute inset-x-0 top-1/2 h-px bg-[color:var(--border-color-hover,#CBD5E1)] transition-opacity ' + (menu === key ? 'opacity-100' : 'opacity-0 group-hover/plus:opacity-100')} />
                   <button type="button" aria-label="Add a field here" onClick={() => { setMenu(key); setQ(''); }}
-                    className={'relative z-[1] grid size-[22px] place-items-center rounded-full border border-[#CBD5E1] bg-white text-[#3D8BD0] transition-opacity ' + (menu === key ? 'opacity-100' : 'opacity-0 group-hover/plus:opacity-100 focus:opacity-100')}><Plus size={13} /></button>
+                    className={'relative z-[1] grid size-[22px] place-items-center rounded-full border border-[color:var(--detail-border,#CBD5E1)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-accent,#3D8BD0)] transition-opacity ' + (menu === key ? 'opacity-100' : 'opacity-0 group-hover/plus:opacity-100 focus:opacity-100')}><Plus size={13} /></button>
                   {menu === key && <AddMenu grouped={ui === 'v3'} query={q} onQuery={setQ} onClose={() => setMenu(null)} onPick={(k) => addAt(after, k)} />}
                 </div>
               </div>
@@ -819,7 +819,7 @@ export function FormStudio({ title, noun, fields, onFields, rulesUsing, toolbarS
           })}
           <div className="relative">
             {g.items.length === 0 ? emptySection(g, <button type="button" onClick={() => { setMenu(`${gi}:end`); setQ(''); }} className={btn2}>+ Add a field</button>) :
-            <button type="button" onClick={() => { setMenu(`${gi}:end`); setQ(''); }} className="w-full rounded-lg border border-dashed border-[#CBD5E1] py-2 text-[12.5px] font-medium text-[#3D8BD0] transition-colors hover:border-[#3D8BD0] hover:bg-[#F8FBFF]">
+            <button type="button" onClick={() => { setMenu(`${gi}:end`); setQ(''); }} className="w-full rounded-lg border border-dashed border-[color:var(--detail-border,#CBD5E1)] py-2 text-[12.5px] font-medium text-[color:var(--detail-accent,#3D8BD0)] transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)] hover:bg-[color:var(--detail-surface,#F8FBFF)]">
               + Add a field{g.sec ? ` to ${g.sec.label}` : ''}
             </button>}
             {menu === `${gi}:end` && <AddMenu below grouped={ui === 'v3'} query={q} onQuery={setQ} onClose={() => setMenu(null)} onPick={(k) => addAt(g.end, k)} />}
@@ -836,7 +836,7 @@ export function FormStudio({ title, noun, fields, onFields, rulesUsing, toolbarS
     return (
       <section key={g.sec?.id ?? 'lead'} data-sec={g.sec?.id} className="relative flex flex-col gap-3" {...secDnd(g).props}>{secDnd(g).line}
         {sectionHead(g, true, !!on)}
-        {g.sec?.helpText && <p className="-mt-2.5 text-[12px] text-[#7B8FA5]">{g.sec.helpText}</p>}
+        {g.sec?.helpText && <p className="-mt-2.5 text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">{g.sec.helpText}</p>}
         {g.items.length > 0 && <div className="grid gap-3" style={{ gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))` }}>{g.items.map((f) => fieldCard(f, cols, true))}</div>}
         {/* No "Type / to add a field" box and no drop slot (Zeni, 19 Nov 2026): fields come from the panel, by click or drag. */}
         {g.items.length === 0 && emptySection(g)}
@@ -854,17 +854,17 @@ export function FormStudio({ title, noun, fields, onFields, rulesUsing, toolbarS
       <div key={f.id} style={{ gridColumn: `span ${f.width === 'full' ? cols : 1}` }} className="group/fw relative min-w-0"
         onDragOver={(e) => { const r = e.currentTarget.getBoundingClientRect(); dragOver(e.clientY < r.top + r.height / 2 ? i : i + 1)(e); }}
         onDrop={(e) => dropTo(dropAt ?? i, e)}>
-        {dropAt === i && <span className="absolute -top-[3px] left-2 right-2 z-10 h-[3px] rounded-full bg-[#3D8BD0]" />}
-        {dropAt === i + 1 && <span className="absolute -bottom-[3px] left-2 right-2 z-10 h-[3px] rounded-full bg-[#3D8BD0]" />}
+        {dropAt === i && <span className="absolute -top-[3px] left-2 right-2 z-10 h-[3px] rounded-full bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)]" />}
+        {dropAt === i + 1 && <span className="absolute -bottom-[3px] left-2 right-2 z-10 h-[3px] rounded-full bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)]" />}
         {(!focusing || on) && fieldActions(f, on)}
         <button type="button" data-pick data-field={f.id} aria-pressed={on} onClick={() => select(on ? { kind: 'form' } : { kind: 'field', id: f.id })} draggable
           onDragStart={(e) => { e.dataTransfer.setData('text/form-field', f.id); e.dataTransfer.effectAllowed = 'move'; }} onDragEnd={() => setDropAt(null)}
           className={'group/f flex w-full flex-col gap-1.5 rounded-lg border px-3 py-2.5 text-left transition-all duration-150 '
-            + (on ? 'border-[#3D8BD0] bg-white shadow-[0_0_0_3px_#EBF5FF]' : 'border-transparent hover:border-[#DFE5ED] hover:bg-[#FAFBFC]')
+            + (on ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--page-background-color,#fff)] shadow-[0_0_0_3px_#EBF5FF]' : 'border-transparent hover:border-[color:var(--detail-border,#DFE5ED)] hover:bg-[color:var(--detail-surface,#FAFBFC)]')
             + (focusing && !on ? ' opacity-40 hover:opacity-100' : '')}>
           <span className="flex h-[18px] items-center gap-1.5">
-            <span className={'min-w-0 truncate text-[12px] ' + (on ? 'font-medium text-[#1D2A3E]' : 'text-[#64748B]')}>{f.label}</span>
-            {f.kind !== 'label' && (f.required || reqModeOf(f) === 'required') && <span className="text-[12px] text-[#F25C4E]">*</span>}
+            <span className={'min-w-0 truncate text-[12px] ' + (on ? 'font-medium text-[color:var(--page-text-color,#1D2A3E)]' : 'text-[color:var(--detail-text-secondary,#64748B)]')}>{f.label}</span>
+            {f.kind !== 'label' && (f.required || reqModeOf(f) === 'required') && <span className="text-[12px] text-[color:var(--red-50,#F25C4E)]">*</span>}
           </span>
           <FieldFace f={f} />
         </button>
@@ -880,22 +880,22 @@ export function FormStudio({ title, noun, fields, onFields, rulesUsing, toolbarS
           const gi = groups.findIndex((x) => x.sec?.id === g.sec!.id);
           return (
             <div data-pick className={'group/sec flex items-center gap-1 rounded-lg border pr-1.5 transition-all duration-150 '
-              + (on ? 'border-[#3D8BD0] bg-white shadow-[0_0_0_3px_#EBF5FF]' : 'border-transparent hover:border-[#DFE5ED] hover:bg-[#FAFBFC]') + (focusing ? ' opacity-40 hover:opacity-100' : '')}>
+              + (on ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--page-background-color,#fff)] shadow-[0_0_0_3px_#EBF5FF]' : 'border-transparent hover:border-[color:var(--detail-border,#DFE5ED)] hover:bg-[color:var(--detail-surface,#FAFBFC)]') + (focusing ? ' opacity-40 hover:opacity-100' : '')}>
               <button type="button" aria-pressed={!!on} onClick={() => select(on ? { kind: 'form' } : { kind: 'section', id: g.sec!.id })} className="flex min-w-0 flex-1 items-center gap-2 py-1.5 pl-3 text-left">
-                <span className="truncate text-[14px] font-semibold text-[#1D2A3E]">{g.sec.label}</span>
+                <span className="truncate text-[14px] font-semibold text-[color:var(--page-text-color,#1D2A3E)]">{g.sec.label}</span>
                 {g.sec.techOnly && <Chip tone="amber">Technicians only</Chip>}
                 {g.sec.showWhen && <Chip tone="blue">Shown when {fields.find((x) => x.id === g.sec!.showWhen!.fieldId)?.label ?? '…'} is {g.sec.showWhen.value || '…'}</Chip>}
-                <span className="h-px min-w-4 flex-1 bg-[#EEF2F6]" />
+                <span className="h-px min-w-4 flex-1 bg-[color:var(--detail-segment-active-bg,#EEF2F6)]" />
               </button>
               <span className={'flex items-center transition-opacity ' + (on ? 'opacity-100' : 'opacity-0 group-hover/sec:opacity-100 group-focus-within/sec:opacity-100')}>
                 <span draggable title="Drag to move this section" aria-label="Drag to move this section" className={iconBtn + ' cursor-grab active:cursor-grabbing'} onDragStart={(e) => { e.dataTransfer.setData('text/form-section', g.sec!.id); e.dataTransfer.effectAllowed = 'move'; const box = e.currentTarget.closest('[data-sec]'); if (box) e.dataTransfer.setDragImage(box, 24, 16); }} onDragEnd={() => setSecDrop(null)}><GripVertical size={14} /></span>
                 <button type="button" title="Section settings" aria-label="Section settings" className={iconBtn} onClick={() => select({ kind: 'section', id: g.sec!.id })}><Pencil size={14} /></button>
-                <button type="button" title="Remove section, keep its fields" aria-label="Remove section" className={iconBtn + ' hover:!bg-[#FEF2F2] hover:!text-[#DC2626]'} onClick={() => removeSection(g.sec!.id)}><Trash2 size={14} /></button>
+                <button type="button" title="Remove section, keep its fields" aria-label="Remove section" className={iconBtn + ' hover:!bg-[color:var(--detail-tag-danger-bg,#FEF2F2)] hover:!text-[color:var(--detail-tag-danger-text,#DC2626)]'} onClick={() => removeSection(g.sec!.id)}><Trash2 size={14} /></button>
               </span>
             </div>
           );
         })()}
-        {g.sec?.helpText && <p className={'-mt-2 mb-1 px-3 text-[12px] text-[#7B8FA5] ' + (focusing ? 'opacity-40' : '')}>{g.sec.helpText}</p>}
+        {g.sec?.helpText && <p className={'-mt-2 mb-1 px-3 text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)] ' + (focusing ? 'opacity-40' : '')}>{g.sec.helpText}</p>}
         {g.items.length > 0
           ? <div className="grid gap-x-2 gap-y-1" style={{ gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))` }}>{g.items.map((f) => fieldV3(f, cols))}</div>
           : <div className="mx-3 mt-1">{emptySection(g)}</div>}
@@ -914,24 +914,24 @@ export function FormStudio({ title, noun, fields, onFields, rulesUsing, toolbarS
     return (
       <div className="flex min-h-0 flex-1 flex-col">
         <div className="relative flex-shrink-0 px-3 pt-3">
-          <Search size={14} className="pointer-events-none absolute left-[22px] top-[calc(50%+6px)] -translate-y-1/2 text-[#94A3B8]" />
+          <Search size={14} className="pointer-events-none absolute left-[22px] top-[calc(50%+6px)] -translate-y-1/2 text-[color:var(--detail-text-faint,#94A3B8)]" />
           <input value={pq} onChange={(e) => setPq(e.target.value)} placeholder="Search fields" aria-label="Search custom fields" className={inputCls + ' !rounded pl-8'} />
-          {pq && <button type="button" aria-label="Clear search" onClick={() => setPq('')} className="absolute right-[18px] top-[calc(50%+6px)] grid size-6 -translate-y-1/2 place-items-center rounded text-[#94A3B8] hover:bg-[#F1F5F9]"><X size={13} /></button>}
+          {pq && <button type="button" aria-label="Clear search" onClick={() => setPq('')} className="absolute right-[18px] top-[calc(50%+6px)] grid size-6 -translate-y-1/2 place-items-center rounded text-[color:var(--detail-text-faint,#94A3B8)] hover:bg-[color:var(--detail-segment-active-bg,#F1F5F9)]"><X size={13} /></button>}
         </div>
         <div className="min-h-0 flex-1 overflow-y-auto px-3 pb-3">
           {shown.map((grp) => (
             <div key={grp.title}>
-              <div className="px-1 pb-1.5 pt-4 text-[11px] font-semibold uppercase tracking-wider text-[#7B8FA5]">{grp.title}</div>
+              <div className="px-1 pb-1.5 pt-4 text-[11px] font-semibold uppercase tracking-wider text-[color:var(--detail-text-muted,#7B8FA5)]">{grp.title}</div>
               <div className="flex flex-col gap-0.5">
                 {grp.kinds.map((k) => (
                   <Tooltip key={k}>
                     <TooltipTrigger asChild>
                       <button type="button" draggable onDragStart={(e) => { e.dataTransfer.setData('text/form-kind', k); e.dataTransfer.effectAllowed = 'copy'; }} onDragEnd={() => setDropAt(null)}
                         onClick={() => addFromPalette(k)}
-                        className="group/p flex h-10 w-full cursor-grab items-center gap-2.5 rounded-lg border border-transparent px-2 text-left transition-colors hover:border-[#DFE5ED] hover:bg-[#F8FAFC] active:cursor-grabbing">
-                        <span className="grid size-7 flex-shrink-0 place-items-center rounded-md bg-[#F1F5F9] text-[#475569] transition-colors group-hover/p:bg-[#EBF5FF] group-hover/p:text-[#3D8BD0]">{KIND_ICON[k]}</span>
-                        <span className="min-w-0 flex-1 truncate text-[13px] text-[#1D2A3E]">{kindLabel(k)}</span>
-                        <span className="grid size-6 flex-shrink-0 place-items-center rounded bg-[#F1F5F9] text-[#3D8BD0] opacity-0 transition-opacity group-hover/p:opacity-100"><Plus size={14} /></span>
+                        className="group/p flex h-10 w-full cursor-grab items-center gap-2.5 rounded-lg border border-transparent px-2 text-left transition-colors hover:border-[color:var(--detail-border,#DFE5ED)] hover:bg-[color:var(--detail-surface,#F8FAFC)] active:cursor-grabbing">
+                        <span className="grid size-7 flex-shrink-0 place-items-center rounded-md bg-[color:var(--detail-segment-active-bg,#F1F5F9)] text-[color:var(--detail-text-secondary,#475569)] transition-colors group-hover/p:bg-[color:var(--detail-pill-bg,#EBF5FF)] group-hover/p:text-[color:var(--detail-accent,#3D8BD0)]">{KIND_ICON[k]}</span>
+                        <span className="min-w-0 flex-1 truncate text-[13px] text-[color:var(--page-text-color,#1D2A3E)]">{kindLabel(k)}</span>
+                        <span className="grid size-6 flex-shrink-0 place-items-center rounded bg-[color:var(--detail-segment-active-bg,#F1F5F9)] text-[color:var(--detail-accent,#3D8BD0)] opacity-0 transition-opacity group-hover/p:opacity-100"><Plus size={14} /></span>
                       </button>
                     </TooltipTrigger>
                     <TooltipContent side="left" className="text-wrap">{typeHelp(k).desc}</TooltipContent>
@@ -940,18 +940,18 @@ export function FormStudio({ title, noun, fields, onFields, rulesUsing, toolbarS
               </div>
             </div>
           ))}
-          {!shown.length && <p className="px-1 py-6 text-center text-[12.5px] text-[#7B8FA5]">No field matches “{pq}”.</p>}
+          {!shown.length && <p className="px-1 py-6 text-center text-[12.5px] text-[color:var(--detail-text-muted,#7B8FA5)]">No field matches “{pq}”.</p>}
         </div>
-        <p className="flex-shrink-0 border-t border-[#EEF2F6] px-4 py-2.5 text-[11.5px] leading-[1.45] text-[#94A3B8]">Drag a field onto the form, or click it to add it {sel.kind === 'field' ? 'after the selected field' : 'to the last section'}.</p>
+        <p className="flex-shrink-0 border-t border-[color:var(--detail-border-soft,#EEF2F6)] px-4 py-2.5 text-[11.5px] leading-[1.45] text-[color:var(--detail-text-faint,#94A3B8)]">Drag a field onto the form, or click it to add it {sel.kind === 'field' ? 'after the selected field' : 'to the last section'}.</p>
       </div>
     );
   };
 
   const empty = (
-    <div className="flex flex-col items-center gap-3 rounded-xl border border-dashed border-[#CBD5E1] bg-white px-6 py-12 text-center">
+    <div className="flex flex-col items-center gap-3 rounded-xl border border-dashed border-[color:var(--detail-border,#CBD5E1)] bg-[color:var(--page-background-color,#fff)] px-6 py-12 text-center">
       <EmptySectionArt big />
-      <div className="text-[14px] font-semibold text-[#1D2A3E]">This form has no fields yet</div>
-      <p className="max-w-[420px] text-[12.5px] text-[#64748B]">Custom fields appear on every {noun} beside the product’s own fields. Start with a section, then add the fields that belong in it.</p>
+      <div className="text-[14px] font-semibold text-[color:var(--page-text-color,#1D2A3E)]">This form has no fields yet</div>
+      <p className="max-w-[420px] text-[12.5px] text-[color:var(--detail-text-secondary,#64748B)]">Custom fields appear on every {noun} beside the product’s own fields. Start with a section, then add the fields that belong in it.</p>
       <div className="flex gap-2"><button type="button" className={btn1} onClick={addSection}>+ Add a section</button>
         <div className="relative"><button type="button" className={btn2} onClick={() => { setMenu('empty'); setQ(''); }}>+ Add a field</button>
           {menu === 'empty' && <AddMenu below grouped={ui === 'v3'} query={q} onQuery={setQ} onClose={() => setMenu(null)} onPick={(k) => addAt(0, k)} />}</div>
@@ -978,9 +978,9 @@ export function FormStudio({ title, noun, fields, onFields, rulesUsing, toolbarS
         const o = f.kind === 'user' ? PEOPLE.map((p) => p.name) : optionsOf(f);
         return <RuleSelect className="!rounded" disabled={ro} multi={f.kind === 'multiselect'} value={val ? [val] : []} options={o.map((x) => ({ value: x, label: x }))} onChange={(v) => set(v[0] ?? '')} />;
       }
-      case 'radio': return <div className="flex flex-wrap gap-3">{optionsOf(f).map((o) => <label key={o} className="flex items-center gap-1.5 text-[12.5px] text-[#364658]"><input type="radio" disabled={ro} name={f.id} checked={val === o} onChange={() => set(o)} />{o}</label>)}</div>;
-      case 'checkbox': if (optionsOf(f).filter((o) => o.trim()).length) return <div className="flex flex-wrap gap-x-4 gap-y-1.5">{optionsOf(f).filter((o) => o.trim()).map((o) => <label key={o} className="flex items-center gap-1.5 text-[12.5px] text-[#364658]"><input type="checkbox" disabled={ro} />{o}</label>)}</div>;
-        return <label className="flex items-center gap-2 text-[12.5px] text-[#364658]"><input type="checkbox" disabled={ro} checked={val === 'Checked'} onChange={(e) => set(e.target.checked ? 'Checked' : '')} />{f.placeholder || 'Yes'}</label>;
+      case 'radio': return <div className="flex flex-wrap gap-3">{optionsOf(f).map((o) => <label key={o} className="flex items-center gap-1.5 text-[12.5px] text-[color:var(--detail-text,#364658)]"><input type="radio" disabled={ro} name={f.id} checked={val === o} onChange={() => set(o)} />{o}</label>)}</div>;
+      case 'checkbox': if (optionsOf(f).filter((o) => o.trim()).length) return <div className="flex flex-wrap gap-x-4 gap-y-1.5">{optionsOf(f).filter((o) => o.trim()).map((o) => <label key={o} className="flex items-center gap-1.5 text-[12.5px] text-[color:var(--detail-text,#364658)]"><input type="checkbox" disabled={ro} />{o}</label>)}</div>;
+        return <label className="flex items-center gap-2 text-[12.5px] text-[color:var(--detail-text,#364658)]"><input type="checkbox" disabled={ro} checked={val === 'Checked'} onChange={(e) => set(e.target.checked ? 'Checked' : '')} />{f.placeholder || 'Yes'}</label>;
       case 'attachment': return <AttachBox f={f} />;
       case 'date': return <input type="datetime-local" disabled={ro} className={inputCls + ' !rounded'} />;
       case 'number': case 'currency': return <input type="number" disabled={ro} placeholder={f.placeholder} className={inputCls + ' !rounded'} />;
@@ -991,23 +991,23 @@ export function FormStudio({ title, noun, fields, onFields, rulesUsing, toolbarS
   const condNow = sections.filter((s) => s.showWhen && !(isReq && s.techOnly)).map((s) => `${s.label} — when ${fields.find((x) => x.id === s.showWhen!.fieldId)?.label ?? '…'} is ${s.showWhen!.value || '…'}`);
   const preview = (
     <div className="flex min-h-0 flex-1">
-      <div className="min-h-0 min-w-0 flex-1 overflow-y-auto bg-[#F7F9FC] p-6">
-        <div className="mx-auto flex max-w-[820px] flex-col gap-5 rounded-xl border border-[#DFE5ED] bg-white p-6">
-          <div className="text-[16px] font-semibold text-[#1D2A3E]">{isReq ? `New ${noun}` : title}</div>
+      <div className="min-h-0 min-w-0 flex-1 overflow-y-auto bg-[color:var(--detail-surface,#F7F9FC)] p-6">
+        <div className="mx-auto flex max-w-[820px] flex-col gap-5 rounded-xl border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] p-6">
+          <div className="text-[16px] font-semibold text-[color:var(--page-text-color,#1D2A3E)]">{isReq ? `New ${noun}` : title}</div>
           {groups.filter(secVisible).map((g) => {
             const items = g.items.filter((f) => !isReq || reqModeOf(f) !== 'hidden');
             if (!items.length) return null;
             const cols = colsOf(g);
             return (
               <div key={g.sec?.id ?? 'lead'} className="flex flex-col gap-3">
-                {g.sec && <div><div className="text-[14px] font-semibold text-[#1D2A3E]">{g.sec.label}</div>{g.sec.helpText && <div className="text-[12px] text-[#7B8FA5]">{g.sec.helpText}</div>}</div>}
+                {g.sec && <div><div className="text-[14px] font-semibold text-[color:var(--page-text-color,#1D2A3E)]">{g.sec.label}</div>{g.sec.helpText && <div className="text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">{g.sec.helpText}</div>}</div>}
                 <div className="grid gap-x-3 gap-y-4" style={{ gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))` }}>
                   {items.map((f) => (
                     <div key={f.id} style={{ gridColumn: `span ${f.width === 'full' ? cols : 1}` }} className="min-w-0">
-                      {f.kind === 'label' ? <p className="text-[12.5px] text-[#475569]"><span className="font-semibold text-[#1D2A3E]">{f.label}</span> {f.helpText}</p> : <>
-                        <label className="mb-1.5 block text-[12px] text-[#7B8FA5]">{f.label}{(isReq ? reqModeOf(f) === 'required' : f.required) && <span className="text-[#F25C4E]"> *</span>}</label>
+                      {f.kind === 'label' ? <p className="text-[12.5px] text-[color:var(--detail-text-secondary,#475569)]"><span className="font-semibold text-[color:var(--page-text-color,#1D2A3E)]">{f.label}</span> {f.helpText}</p> : <>
+                        <label className="mb-1.5 block text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">{f.label}{(isReq ? reqModeOf(f) === 'required' : f.required) && <span className="text-[color:var(--red-50,#F25C4E)]"> *</span>}</label>
                         {control(f)}
-                        {f.helpText && <p className="mt-1 text-[11.5px] text-[#94A3B8]">{f.helpText}</p>}
+                        {f.helpText && <p className="mt-1 text-[11.5px] text-[color:var(--detail-text-faint,#94A3B8)]">{f.helpText}</p>}
                       </>}
                     </div>
                   ))}
@@ -1018,14 +1018,14 @@ export function FormStudio({ title, noun, fields, onFields, rulesUsing, toolbarS
           <div><button type="button" className={btn1} onClick={() => toast('Preview only — nothing is submitted')}>{isReq ? `Submit ${noun}` : 'Save'}</button></div>
         </div>
       </div>
-      <aside className="flex w-[360px] flex-shrink-0 flex-col gap-3 overflow-y-auto border-l border-[#DFE5ED] bg-white p-4">
-        <div className="text-[11px] font-semibold uppercase tracking-wider text-[#7B8FA5]">Preview checks</div>
+      <aside className="flex w-[360px] flex-shrink-0 flex-col gap-3 overflow-y-auto border-l border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] p-4">
+        <div className="text-[11px] font-semibold uppercase tracking-wider text-[color:var(--detail-text-muted,#7B8FA5)]">Preview checks</div>
         {[[isReq ? 'Requester on the portal' : 'The whole form', isReq ? 'Technician-only sections and hidden fields are left out. * must be filled to submit. Read-only fields are greyed.' : 'Every section and field is shown. * must be filled before the record can be saved.'],
           ...(isReq ? [['Not shown to this role', hiddenNow.length ? hiddenNow.join(' · ') : 'Nothing — this role sees every field.']] : []),
           ['Appears on an answer', condNow.length ? condNow.join(' · ') : 'No conditional sections.']].map(([t, d]) => (
-          <div key={t} className="rounded-lg bg-[#F4F6FA] p-3"><div className="text-[12.5px] font-semibold text-[#1D2A3E]">{t}</div><p className="mt-1 text-[12px] leading-[1.5] text-[#64748B]">{d}</p></div>
+          <div key={t} className="rounded-lg bg-[color:var(--detail-surface,#F4F6FA)] p-3"><div className="text-[12.5px] font-semibold text-[color:var(--page-text-color,#1D2A3E)]">{t}</div><p className="mt-1 text-[12px] leading-[1.5] text-[color:var(--detail-text-secondary,#64748B)]">{d}</p></div>
         ))}
-        <p className="text-[12px] text-[#7B8FA5]">Answer the fields to test the conditions. Nothing you type here is saved.</p>
+        <p className="text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">Answer the fields to test the conditions. Nothing you type here is saved.</p>
       </aside>
     </div>
   );
@@ -1055,12 +1055,12 @@ export function FormStudio({ title, noun, fields, onFields, rulesUsing, toolbarS
         );
         /* The new builder hands its controls to the page heading; the others keep their own bar. */
         if (toolbarSlot) return createPortal(<div className="flex items-center gap-3">{controls}</div>, toolbarSlot);
-        return <div className="flex flex-shrink-0 items-center gap-3 border-b border-[#EEF2F6] px-4 py-2.5">{controls}</div>;
+        return <div className="flex flex-shrink-0 items-center gap-3 border-b border-[color:var(--detail-border-soft,#EEF2F6)] px-4 py-2.5">{controls}</div>;
       })()}
 
       {mode === 'preview' ? preview : v3 ? (
         <div className="relative flex min-h-0 flex-1">
-          <div className="min-h-0 min-w-0 flex-1 overflow-y-auto bg-white" onClick={(e) => { if (!(e.target as HTMLElement).closest('[data-pick]')) select({ kind: 'form' }); }}>
+          <div className="min-h-0 min-w-0 flex-1 overflow-y-auto bg-[color:var(--page-background-color,#fff)]" onClick={(e) => { if (!(e.target as HTMLElement).closest('[data-pick]')) select({ kind: 'form' }); }}>
             {/* 4px + a field's own 12px = the page heading's 16px edge. */}
             <div className="mx-auto max-w-[1040px] pb-16 pl-1 pr-4 pt-3">
               {groups.length ? (
@@ -1071,23 +1071,23 @@ export function FormStudio({ title, noun, fields, onFields, rulesUsing, toolbarS
               ) : empty}
             </div>
           </div>
-          <aside className="flex w-[380px] flex-shrink-0 flex-col border-l border-[#DFE5ED] bg-white">
+          <aside className="flex w-[380px] flex-shrink-0 flex-col border-l border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)]">
             <>
-            <div className="flex flex-shrink-0 items-center gap-2 border-b border-[#EEF2F6] p-3">
+            <div className="flex flex-shrink-0 items-center gap-2 border-b border-[color:var(--detail-border-soft,#EEF2F6)] p-3">
               <div className="pill-track min-w-0 flex-1" role="group" aria-label="Panel">
                 <button type="button" aria-pressed={tab === 'fields'} onClick={() => setTab('fields')}>Custom fields</button>
                 <Tooltip delayDuration={0}><TooltipTrigger asChild><button type="button" aria-pressed={tab !== 'fields' && !noPick} aria-disabled={noPick} onClick={() => { if (!noPick) setTab('settings'); }} className={noPick ? '!cursor-not-allowed opacity-50' : ''}>Field settings</button></TooltipTrigger>{noPick && <TooltipContent side="bottom" className="text-wrap">Select a field on the form to edit its settings.</TooltipContent>}</Tooltip>
               </div>
-              <Tooltip delayDuration={0}><TooltipTrigger asChild><button type="button" onClick={() => toast('Docs open in the product')} className="inline-flex h-8 flex-shrink-0 items-center gap-1 rounded px-1.5 text-[12px] font-medium text-[#3D8BD0] transition-colors hover:bg-[#F3F8FD]">Docs <ExternalLink size={12} /></button></TooltipTrigger><TooltipContent side="bottom">Open the form builder docs</TooltipContent></Tooltip>
+              <Tooltip delayDuration={0}><TooltipTrigger asChild><button type="button" onClick={() => toast('Docs open in the product')} className="inline-flex h-8 flex-shrink-0 items-center gap-1 rounded px-1.5 text-[12px] font-medium text-[color:var(--page-link-color,#3D8BD0)] transition-colors hover:bg-[color:var(--detail-surface,#F3F8FD)]">Docs <ExternalLink size={12} /></button></TooltipTrigger><TooltipContent side="bottom">Open the form builder docs</TooltipContent></Tooltip>
             </div>
             {tab === 'fields' ? paletteV3() : (
               <div className="min-h-0 flex-1 overflow-y-auto p-4">
                 {sel.kind === 'form' ? (
                   <div className="flex flex-col items-center gap-2 px-2 py-12 text-center">
-                    <span className="grid size-10 place-items-center rounded-full bg-[#F1F5F9] text-[#64748B]"><MousePointerClick size={18} /></span>
-                    <p className="text-[13px] font-medium text-[#1D2A3E]">No field selected</p>
-                    <p className="text-[12px] leading-[1.5] text-[#7B8FA5]">Click a field on the form to see and change its settings here.</p>
-                    <button type="button" onClick={() => setTab('fields')} className="mt-1 text-[12px] font-medium text-[#3D8BD0] hover:underline">Browse custom fields</button>
+                    <span className="grid size-10 place-items-center rounded-full bg-[color:var(--detail-segment-active-bg,#F1F5F9)] text-[color:var(--detail-text-secondary,#64748B)]"><MousePointerClick size={18} /></span>
+                    <p className="text-[13px] font-medium text-[color:var(--page-text-color,#1D2A3E)]">No field selected</p>
+                    <p className="text-[12px] leading-[1.5] text-[color:var(--detail-text-muted,#7B8FA5)]">Click a field on the form to see and change its settings here.</p>
+                    <button type="button" onClick={() => setTab('fields')} className="mt-1 text-[12px] font-medium text-[color:var(--page-link-color,#3D8BD0)] hover:underline">Browse custom fields</button>
                   </div>
                 ) : settings}
               </div>
@@ -1097,13 +1097,13 @@ export function FormStudio({ title, noun, fields, onFields, rulesUsing, toolbarS
         </div>
       ) : (
         <div className="relative flex min-h-0 flex-1">
-          <div className="min-h-0 min-w-0 flex-1 overflow-y-auto bg-white" onClick={(e) => { if (e.target === e.currentTarget) select({ kind: 'form' }); }}>
+          <div className="min-h-0 min-w-0 flex-1 overflow-y-auto bg-[color:var(--page-background-color,#fff)]" onClick={(e) => { if (e.target === e.currentTarget) select({ kind: 'form' }); }}>
             <div className={'mx-auto flex max-w-[1040px] flex-col ' + (v2 ? 'gap-4 pb-16 pl-1 pr-4 pt-3' : 'gap-6 px-4 pb-16 pt-4')} onClick={(e) => { if (e.target === e.currentTarget) select({ kind: 'form' }); }}>
               {groups.length ? groups.map((g, gi) => (v2 ? canvasV3(g) /* V4 draws its form exactly as V2 does — plain fields, no outlines (Zeni, 19 Nov 2026) */ : canvasV1(g, gi))) : empty}
               {groups.length > 0 && addSectionCard()}
             </div>
           </div>
-          <aside className={'flex flex-shrink-0 flex-col border-l border-[#DFE5ED] bg-white ' + (v2 ? 'w-[300px]' : 'w-[380px]')}>
+          <aside className={'flex flex-shrink-0 flex-col border-l border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] ' + (v2 ? 'w-[300px]' : 'w-[380px]')}>
             <>
             {v2 && (
               <div className="flex flex-shrink-0 items-center gap-2 px-3 pt-3">
@@ -1111,7 +1111,7 @@ export function FormStudio({ title, noun, fields, onFields, rulesUsing, toolbarS
                   <button type="button" aria-pressed={tab === 'fields'} onClick={() => setTab('fields')}>Fields</button>
                   <Tooltip delayDuration={0}><TooltipTrigger asChild><button type="button" aria-pressed={tab !== 'fields' && !noPick} aria-disabled={noPick} onClick={() => { if (!noPick) setTab('settings'); }} className={noPick ? '!cursor-not-allowed opacity-50' : ''}>Settings</button></TooltipTrigger>{noPick && <TooltipContent side="bottom" className="text-wrap">Select a field on the form to edit its settings.</TooltipContent>}</Tooltip>
                 </div>
-                <Tooltip delayDuration={0}><TooltipTrigger asChild><button type="button" onClick={() => toast('Docs open in the product')} className="inline-flex h-8 flex-shrink-0 items-center gap-1 rounded px-1.5 text-[12px] font-medium text-[#3D8BD0] transition-colors hover:bg-[#F3F8FD]">Docs <ExternalLink size={12} /></button></TooltipTrigger><TooltipContent side="bottom">Open the form builder docs</TooltipContent></Tooltip>
+                <Tooltip delayDuration={0}><TooltipTrigger asChild><button type="button" onClick={() => toast('Docs open in the product')} className="inline-flex h-8 flex-shrink-0 items-center gap-1 rounded px-1.5 text-[12px] font-medium text-[color:var(--page-link-color,#3D8BD0)] transition-colors hover:bg-[color:var(--detail-surface,#F3F8FD)]">Docs <ExternalLink size={12} /></button></TooltipTrigger><TooltipContent side="bottom">Open the form builder docs</TooltipContent></Tooltip>
               </div>
             )}
             <div className={'min-h-0 flex-1 overflow-y-auto ' + (v2 && tab === 'fields' ? '' : 'p-4')}>
@@ -1123,36 +1123,36 @@ export function FormStudio({ title, noun, fields, onFields, rulesUsing, toolbarS
                 <div className="flex flex-col">
                   <div className="px-3 pb-3 pt-3">
                     <div className="relative">
-                      <Search size={14} className="pointer-events-none absolute left-2.5 top-1/2 -translate-y-1/2 text-[#94A3B8]" />
+                      <Search size={14} className="pointer-events-none absolute left-2.5 top-1/2 -translate-y-1/2 text-[color:var(--detail-text-faint,#94A3B8)]" />
                       <input value={pq} onChange={(e) => setPq(e.target.value)} placeholder="Search fields" aria-label="Search fields" className={inputCls + ' !rounded pl-8'} />
-                      {pq && <button type="button" aria-label="Clear search" onClick={() => setPq('')} className="absolute right-1.5 top-1/2 grid size-6 -translate-y-1/2 place-items-center rounded text-[#94A3B8] hover:bg-[#F1F5F9]"><X size={13} /></button>}
+                      {pq && <button type="button" aria-label="Clear search" onClick={() => setPq('')} className="absolute right-1.5 top-1/2 grid size-6 -translate-y-1/2 place-items-center rounded text-[color:var(--detail-text-faint,#94A3B8)] hover:bg-[color:var(--detail-segment-active-bg,#F1F5F9)]"><X size={13} /></button>}
                     </div>
-                    <p className="mt-2 px-0.5 text-[11.5px] leading-[1.45] text-[#94A3B8]">Drag a field onto the form, or click it to add it {sel.kind === 'field' ? 'after the selected field' : 'to the last section'}.</p>
+                    <p className="mt-2 px-0.5 text-[11.5px] leading-[1.45] text-[color:var(--detail-text-faint,#94A3B8)]">Drag a field onto the form, or click it to add it {sel.kind === 'field' ? 'after the selected field' : 'to the last section'}.</p>
                   </div>
                   {shown.map((grp) => (
                     <div key={grp.title}>
-                      <div className="border-y border-[#E8ECF1] bg-[#F6F8FA] px-3.5 py-1.5 text-[12px] font-semibold text-[#364658]">{grp.title}</div>
+                      <div className="border-y border-[color:var(--detail-border,#E8ECF1)] bg-[color:var(--detail-surface,#F6F8FA)] px-3.5 py-1.5 text-[12px] font-semibold text-[color:var(--detail-text,#364658)]">{grp.title}</div>
                       {/* 1px gaps over a grey ground draw the hairlines; an odd count gets a blank cell so the last row stays white. */}
-                      <div className="grid grid-cols-2 gap-px bg-[#E8ECF1]">
+                      <div className="grid grid-cols-2 gap-px bg-[color:var(--detail-segment-active-bg,#E8ECF1)]">
                         {grp.kinds.map((k) => (
                           <Tooltip key={k}>
                             <TooltipTrigger asChild>
                               <button type="button" draggable onDragStart={(e) => { e.dataTransfer.setData('text/form-kind', k); e.dataTransfer.effectAllowed = 'copy'; }} onDragEnd={() => setDropAt(null)}
                                 onClick={() => addFromPalette(k)}
-                                className="group/t flex h-[92px] cursor-grab flex-col items-center justify-start gap-1 bg-white px-2 pt-3 text-center transition-colors hover:bg-[#F3F8FD] active:cursor-grabbing">
+                                className="group/t flex h-[92px] cursor-grab flex-col items-center justify-start gap-1 bg-[color:var(--page-background-color,#fff)] px-2 pt-3 text-center transition-colors hover:bg-[color:var(--detail-surface,#F3F8FD)] active:cursor-grabbing">
                                 <KindArt kind={k} />
-                                <span className="line-clamp-2 w-full text-[12px] leading-[1.3] text-[#1D2A3E] transition-colors group-hover/t:text-[#3D8BD0]">{kindLabel(k)}</span>
+                                <span className="line-clamp-2 w-full text-[12px] leading-[1.3] text-[color:var(--page-text-color,#1D2A3E)] transition-colors group-hover/t:text-[color:var(--detail-accent,#3D8BD0)]">{kindLabel(k)}</span>
                               </button>
                             </TooltipTrigger>
                             <TooltipContent side="left" className="text-wrap">{typeHelp(k).desc}</TooltipContent>
                           </Tooltip>
                         ))}
-                        {grp.kinds.length % 2 === 1 && <span aria-hidden className="bg-white" />}
+                        {grp.kinds.length % 2 === 1 && <span aria-hidden className="bg-[color:var(--page-background-color,#fff)]" />}
                       </div>
                     </div>
                   ))}
-                  {shown.length > 0 && <div className="border-t border-[#E8ECF1]" />}
-                  {!shown.length && <p className="px-1 py-6 text-center text-[12.5px] text-[#7B8FA5]">No field matches “{pq}”.</p>}
+                  {shown.length > 0 && <div className="border-t border-[color:var(--detail-border,#E8ECF1)]" />}
+                  {!shown.length && <p className="px-1 py-6 text-center text-[12.5px] text-[color:var(--detail-text-muted,#7B8FA5)]">No field matches “{pq}”.</p>}
                 </div>
                 );
               })() : settings}
@@ -1163,15 +1163,15 @@ export function FormStudio({ title, noun, fields, onFields, rulesUsing, toolbarS
       )}
 
       {publishOpen && (
-        <div className="fixed inset-0 z-[10000] flex items-center justify-center bg-[#0F172A]/40" onClick={() => setPublishOpen(false)}>
-          <div className="w-[480px] rounded-xl bg-white p-5 shadow-2xl" onClick={(e) => e.stopPropagation()} role="dialog" aria-label={`Publish ${title}`}>
-            <div className="flex items-center"><h2 className="flex-1 text-[16px] font-semibold text-[#1D2A3E]">Publish {title}</h2>
-              <button type="button" aria-label="Close" onClick={() => setPublishOpen(false)} className="flex size-8 items-center justify-center rounded transition-colors hover:bg-[#F3F4F6]"><X size={16} /></button></div>
+        <div className="fixed inset-0 z-[10000] flex items-center justify-center bg-[color:var(--tooltip-background-color,#0F172A)]/40" onClick={() => setPublishOpen(false)}>
+          <div className="w-[480px] rounded-xl bg-[color:var(--page-background-color,#fff)] p-5 shadow-2xl" onClick={(e) => e.stopPropagation()} role="dialog" aria-label={`Publish ${title}`}>
+            <div className="flex items-center"><h2 className="flex-1 text-[16px] font-semibold text-[color:var(--page-text-color,#1D2A3E)]">Publish {title}</h2>
+              <button type="button" aria-label="Close" onClick={() => setPublishOpen(false)} className="flex size-8 items-center justify-center rounded transition-colors hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)]"><X size={16} /></button></div>
             <div className="mt-4 grid grid-cols-2 gap-2">
-              {stats.map((s) => <div key={s.label} className="rounded-lg border border-[#EEF2F6] px-3 py-2"><div className="text-[20px] font-semibold tabular-nums text-[#1D2A3E]">{s.v}</div><div className="text-[12px] text-[#7B8FA5]">{s.label}</div></div>)}
+              {stats.map((s) => <div key={s.label} className="rounded-lg border border-[color:var(--detail-border-soft,#EEF2F6)] px-3 py-2"><div className="text-[20px] font-semibold tabular-nums text-[color:var(--page-text-color,#1D2A3E)]">{s.v}</div><div className="text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">{s.label}</div></div>)}
             </div>
             <div className="mt-4"><Lbl htmlFor="pb-n">What changed (optional)</Lbl><input id="pb-n" className={inputCls + ' !rounded'} value={note} onChange={(e) => setNote(e.target.value)} placeholder="e.g. Added Laptop model; Asset tag now required" /></div>
-            <p className="mt-3 text-[12px] text-[#7B8FA5]">The new version applies to every new {noun} at once. The previous version stays in History.</p>
+            <p className="mt-3 text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">The new version applies to every new {noun} at once. The previous version stays in History.</p>
             <div className="mt-4 flex justify-end gap-2">
               <button type="button" className={btn2} onClick={() => { setPublishOpen(false); setMode('preview'); }}>Preview once more</button>
               <button type="button" className={btn1} onClick={() => { setPublished({ version: published.version + 1, snap: JSON.stringify(fields) }); setPublishOpen(false); setNote(''); toast.success(`${title} published — version ${published.version + 1}`); }}>Publish version {published.version + 1}</button>

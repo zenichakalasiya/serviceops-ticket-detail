@@ -887,7 +887,7 @@ body[data-portal-dragging] [data-portal-toolbar] { pointer-events: none; opacity
 .ai-animated-border {
   border: 1px solid transparent;
   background:
-    linear-gradient(#fff, #fff) padding-box,
+    linear-gradient(var(--page-background-color, #fff), var(--page-background-color, #fff)) padding-box,
     conic-gradient(from var(--ai-border-angle), #4CB1FE, #731EFB, #F911E3, #4CB1FE) border-box;
   animation: ai-border-spin 4s linear infinite;
 }
@@ -926,3 +926,462 @@ td.cell-wrap { height: calc(var(--clamp, 2) * 20px + 24px); }
 /* Compliance › View rule results: the search box opens from its icon (Zeni, 23 Nov 2026). */
 @keyframes srch-open { from { opacity: 0; max-width: 32px; } to { opacity: 1; max-width: 220px; } }
 @media (prefers-reduced-motion: reduce) { @keyframes srch-open { from { opacity: 1; } to { opacity: 1; } } }
+
+/* ============================================================================================
+   NEW PALETTE (monochrome) — variable names are the dev's own (variable.less).
+   Scoped to html[data-palette='mono'], which App sets only on the screens already re-themed
+   (the Request module, for now). Every use in the code is var(--name, <old colour>), so a screen
+   outside the scope paints exactly what it painted before.
+   Light values first; the dark block below mirrors variable.less [data-theme='dark-theme'].
+   ============================================================================================ */
+html[data-palette='mono'] {
+  /* master (variable.less) */
+  --primary: #07101f;
+  --primary-alt: #1d2a3e;
+  --neutral-darker: #172336;
+  --neutral-dark: #2b394f;
+  --neutral-regular: #7186a8;
+  --neutral-light: #6a7fa0;
+  --neutral-lightest: #ecf1f9;
+  --neutral-lighter: #e3e8f2;
+  --page-background-color: #fff;
+  --page-text-color: #1d2a3e;
+  --input-placeholder-color: rgba(43, 57, 79, 0.5);
+  --secondary-text-color: #7b8fa5;
+  --border-color: #e3e8f2;
+  --dropdown-background: #fff;
+  --dropdown-hover-background: #ecf1f9;
+  --tooltip-background-color: #172336;
+  --tooltip-text-color: #fff;
+  --primary-button-bg: #07101f;
+  --primary-button-text: #fff;
+  --primary-button-hover-bg: rgba(7, 16, 31, 0.7);
+  --secondary-red-light: #f17a73;
+  --page-link-color: #006dfa;
+  /* list + detail pages (variable 3.less), values matched to the Figma palette */
+  --detail-text: #2b394f;
+  --detail-text-secondary: #516381;
+  --detail-text-muted: #6a7fa0;
+  --detail-text-faint: #8e9fbc;
+  --detail-accent: var(--primary);
+  --detail-border: #e3e8f2;
+  --detail-border-soft: #ecf1f9;
+  --border-color-hover: #cad3e2;
+  --detail-surface: #f6f9fc;
+  --detail-segment-active-bg: #ecf1f9;
+  --detail-pill-bg: #ecf1f9;
+  --detail-pill-text: var(--primary);
+  --detail-tag-danger-bg: #fdecea;
+  --detail-tag-danger-text: #c0392b;
+  --detail-tag-success-bg: #e8f7f1;
+  --detail-tag-success-text: #0e8a63;
+  --detail-tag-warning-bg: #fef6e7;
+  --detail-tag-warning-text: #b4690e;
+  /* shadcn tokens follow the palette too */
+  --background: var(--page-background-color);
+  --foreground: var(--page-text-color);
+  color-scheme: light;
+}
+html[data-palette='mono'][data-theme='dark-theme'] {
+  --primary: #e3e8f2;
+  --primary-alt: #cad3e2;
+  --neutral-darker: #172336;
+  --neutral-dark: #172336;
+  --neutral-regular: #6a7fa0;
+  --neutral-light: #8e9fbc;
+  --neutral-lightest: #172336;
+  --neutral-lighter: #1d2a3e;
+  --page-background-color: #07101f;
+  --page-text-color: #cad3e2;
+  --input-placeholder-color: rgba(202, 211, 226, 0.5);
+  --border-color: #1d2a3e;
+  --dropdown-background: #1d2a3e;
+  --dropdown-hover-background: #2b394f;
+  --tooltip-background-color: rgba(43, 57, 79, 0.9);
+  --tooltip-text-color: #cad3e2;
+  --primary-button-bg: #fff;
+  --primary-button-text: #07101f;
+  --primary-button-hover-bg: rgba(255, 255, 255, 0.7);
+  --page-link-color: #008cff;
+  --detail-text: #cad3e2;
+  --detail-text-secondary: #8e9fbc;
+  --detail-text-muted: #8e9fbc;
+  --detail-text-faint: #6a7fa0;
+  --detail-border: #1d2a3e;
+  --detail-border-soft: #172336;
+  --border-color-hover: #485975;
+  --detail-surface: #172336;
+  --detail-segment-active-bg: #1d2a3e;
+  --detail-pill-bg: #1d2a3e;
+  --detail-tag-danger-bg: rgba(192, 57, 43, 0.24);
+  --detail-tag-danger-text: var(--secondary-red-light);
+  --detail-tag-success-bg: rgba(16, 185, 129, 0.24);
+  --detail-tag-success-text: #5ed6a8;
+  --detail-tag-warning-bg: rgba(180, 105, 14, 0.26);
+  --detail-tag-warning-text: #e3a44a;
+  color-scheme: dark;
+}
+/* Shared pieces styled in this file rather than by classes. */
+html[data-palette='mono'] .pill-track { background: var(--detail-segment-active-bg); }
+html[data-palette='mono'] .pill-track > button { color: var(--detail-text); }
+html[data-palette='mono'] .pill-track > button[aria-pressed="true"] { background: var(--page-background-color); }
+html[data-palette='mono'][data-theme='dark-theme'] .pill-track > button:hover { background: rgba(255, 255, 255, 0.06); }
+html[data-palette='mono'] :is(.overflow-y-auto, .overflow-auto, .overflow-x-auto, .overflow-y-scroll, .overflow-x-scroll):hover { scrollbar-color: var(--border-color-hover) transparent; }
+html[data-palette='mono'] :is(.overflow-y-auto, .overflow-auto, .overflow-x-auto, .overflow-y-scroll, .overflow-x-scroll):hover::-webkit-scrollbar-thumb { background-color: var(--border-color-hover); }
+html[data-palette='mono'] { --Core-White: var(--page-background-color); }
+/* The wordmark is drawn in a fixed dark ink; on the dark theme it takes the text colour. */
+html[data-palette='mono'][data-theme='dark-theme'] g[id='motadata logo'] path[fill*='363E50'] { fill: #e3e8f2; }
+/* Native checkboxes and radios take the theme's primary, the same as the listing's own boxes. */
+html[data-palette='mono'] :is(input[type='checkbox'], input[type='radio']) { accent-color: var(--primary); }
+/* Plain toasts (success / error keep their own colours). */
+html[data-palette='mono'] [data-sonner-toast]:not([data-type='success']):not([data-type='error']) { background: var(--dropdown-background); color: var(--page-text-color); border-color: var(--detail-border); }
+html[data-palette='mono'] { --Color-Variable-Custom-ToolTip-BG: var(--detail-surface); }
+/* AI summary card on asset / knowledge pages: the dev's own token, a faint AI tint over the page. */
+html[data-palette='mono'][data-theme='dark-theme'] {
+  --ai-summary-bg: linear-gradient(90deg, rgba(115, 30, 251, 0.10) 0%, rgba(249, 17, 227, 0.08) 100%), var(--page-background-color);
+  --ai-summary-border: #1d2a3e;
+}
+/* React Flow chrome (minimap, controls) on the dark theme. */
+html[data-palette='mono'][data-theme='dark-theme'] .react-flow__minimap { background-color: #172336; --xy-minimap-background-color-props: #172336; }
+html[data-palette='mono'][data-theme='dark-theme'] .react-flow__minimap svg { background-color: #172336; }
+
+/* ACCENT RAMPS of the palette (Red … Lime). Light = the palette; dark mirrors each ramp, so a tint
+   becomes a deep shade and a text shade becomes a light tint. "-fill" never flips: a solid block
+   keeps its shade under white text. */
+html[data-palette='mono'] {
+  --red-10: #fdecec; --red-10-fill: #fdecec;
+  --red-20: #fccfcf; --red-20-fill: #fccfcf;
+  --red-30: #f6b1b1; --red-30-fill: #f6b1b1;
+  --red-40: #f58a8a; --red-40-fill: #f58a8a;
+  --red-50: #ec5b5b; --red-50-fill: #ec5b5b;
+  --red-60: #db132a; --red-60-fill: #db132a;
+  --red-65: #c72323; --red-65-fill: #c72323;
+  --red-70: #ac1111; --red-70-fill: #ac1111;
+  --red-80: #730c0c; --red-80-fill: #730c0c;
+  --red-90: #4b0b0b; --red-90-fill: #4b0b0b;
+  --red-100: #310c0c; --red-100-fill: #310c0c;
+  --red-05: #fef6f6; --red-05-fill: #fef6f6;
+  --orange-10: #fdf4ec; --orange-10-fill: #fdf4ec;
+  --orange-20: #ffe3cc; --orange-20-fill: #ffe3cc;
+  --orange-30: #ffcda3; --orange-30-fill: #ffcda3;
+  --orange-40: #ffb67a; --orange-40-fill: #ffb67a;
+  --orange-50: #ff8629; --orange-50-fill: #ff8629;
+  --orange-60: #ff6f00; --orange-60-fill: #ff6f00;
+  --orange-65: #e66300; --orange-65-fill: #e66300;
+  --orange-70: #cc5800; --orange-70-fill: #cc5800;
+  --orange-80: #994200; --orange-80-fill: #994200;
+  --orange-90: #662c00; --orange-90-fill: #662c00;
+  --orange-100: #331600; --orange-100-fill: #331600;
+  --orange-05: #fcf6f3; --orange-05-fill: #fcf6f3;
+  --yellow-10: #fff8db; --yellow-10-fill: #fff8db;
+  --yellow-20: #ffedb3; --yellow-20-fill: #ffedb3;
+  --yellow-30: #ffe48a; --yellow-30-fill: #ffe48a;
+  --yellow-40: #ffd966; --yellow-40-fill: #ffd966;
+  --yellow-50: #ffd042; --yellow-50-fill: #ffd042;
+  --yellow-60: #f2bc1c; --yellow-60-fill: #f2bc1c;
+  --yellow-70: #ccaa00; --yellow-70-fill: #ccaa00;
+  --yellow-80: #998000; --yellow-80-fill: #998000;
+  --yellow-90: #665500; --yellow-90-fill: #665500;
+  --yellow-100: #332b00; --yellow-100-fill: #332b00;
+  --yellow-05: #fffbf0; --yellow-05-fill: #fffbf0;
+  --green-10: #d4f2e3; --green-10-fill: #d4f2e3;
+  --green-20: #a4e5c4; --green-20-fill: #a4e5c4;
+  --green-30: #79d8a8; --green-30-fill: #79d8a8;
+  --green-40: #4ccd8e; --green-40-fill: #4ccd8e;
+  --green-50: #37c37f; --green-50-fill: #37c37f;
+  --green-60: #2ba66b; --green-60-fill: #2ba66b;
+  --green-70: #228756; --green-70-fill: #228756;
+  --green-80: #1b6540; --green-80-fill: #1b6540;
+  --green-90: #12452b; --green-90-fill: #12452b;
+  --green-100: #0a2417; --green-100-fill: #0a2417;
+  --green-05: #ebf9f2; --green-05-fill: #ebf9f2;
+  --blue-10: #ebf4ff; --blue-10-fill: #ebf4ff;
+  --blue-20: #a3cdff; --blue-20-fill: #a3cdff;
+  --blue-30: #85baff; --blue-30-fill: #85baff;
+  --blue-40: #61a3ff; --blue-40-fill: #61a3ff;
+  --blue-50: #337eff; --blue-50-fill: #337eff;
+  --blue-55: #2474ff; --blue-55-fill: #2474ff;
+  --blue-60: #005eff; --blue-60-fill: #005eff;
+  --blue-65: #0054e6; --blue-65-fill: #0054e6;
+  --blue-70: #004bcc; --blue-70-fill: #004bcc;
+  --blue-80: #003899; --blue-80-fill: #003899;
+  --blue-90: #002566; --blue-90-fill: #002566;
+  --blue-100: #001333; --blue-100-fill: #001333;
+  --blue-05: #f5f9ff; --blue-05-fill: #f5f9ff;
+  --purple-10: #f2e5ff; --purple-10-fill: #f2e5ff;
+  --purple-20: #e6ccff; --purple-20-fill: #e6ccff;
+  --purple-30: #d9b3ff; --purple-30-fill: #d9b3ff;
+  --purple-40: #cc99ff; --purple-40-fill: #cc99ff;
+  --purple-50: #bf80ff; --purple-50-fill: #bf80ff;
+  --purple-60: #b366ff; --purple-60-fill: #b366ff;
+  --purple-70: #a64dff; --purple-70-fill: #a64dff;
+  --purple-80: #8033cc; --purple-80-fill: #8033cc;
+  --purple-90: #6626a6; --purple-90-fill: #6626a6;
+  --purple-100: #402060; --purple-100-fill: #402060;
+  --purple-05: #faf5ff; --purple-05-fill: #faf5ff;
+  --indigo-10: #f2f3fd; --indigo-10-fill: #f2f3fd;
+  --indigo-20: #dadcf7; --indigo-20-fill: #dadcf7;
+  --indigo-30: #bfc4ed; --indigo-30-fill: #bfc4ed;
+  --indigo-40: #9fa6df; --indigo-40-fill: #9fa6df;
+  --indigo-50: #7a83d1; --indigo-50-fill: #7a83d1;
+  --indigo-60: #4f5bc4; --indigo-60-fill: #4f5bc4;
+  --indigo-70: #3945ac; --indigo-70-fill: #3945ac;
+  --indigo-80: #303988; --indigo-80-fill: #303988;
+  --indigo-90: #272e68; --indigo-90-fill: #272e68;
+  --indigo-100: #1a1e42; --indigo-100-fill: #1a1e42;
+  --indigo-05: #f6f7fd; --indigo-05-fill: #f6f7fd;
+  --teal-10: #f4fbfa; --teal-10-fill: #f4fbfa;
+  --teal-20: #edf8f7; --teal-20-fill: #edf8f7;
+  --teal-30: #c8eae7; --teal-30-fill: #c8eae7;
+  --teal-40: #9edbd5; --teal-40-fill: #9edbd5;
+  --teal-50: #64cec3; --teal-50-fill: #64cec3;
+  --teal-60: #31bfb0; --teal-60-fill: #31bfb0;
+  --teal-70: #238b80; --teal-70-fill: #238b80;
+  --teal-80: #1f7a71; --teal-80-fill: #1f7a71;
+  --teal-90: #1b645d; --teal-90-fill: #1b645d;
+  --teal-100: #154742; --teal-100-fill: #154742;
+  --teal-05: #f8fcfc; --teal-05-fill: #f8fcfc;
+  --magenta-10: #fde2ef; --magenta-10-fill: #fde2ef;
+  --magenta-20: #f9c7e0; --magenta-20-fill: #f9c7e0;
+  --magenta-30: #f4a9d1; --magenta-30-fill: #f4a9d1;
+  --magenta-40: #ea85bd; --magenta-40-fill: #ea85bd;
+  --magenta-50: #e354a7; --magenta-50-fill: #e354a7;
+  --magenta-60: #e02495; --magenta-60-fill: #e02495;
+  --magenta-70: #ae1e79; --magenta-70-fill: #ae1e79;
+  --magenta-80: #8e1a64; --magenta-80-fill: #8e1a64;
+  --magenta-90: #6d174e; --magenta-90-fill: #6d174e;
+  --magenta-100: #4b1136; --magenta-100-fill: #4b1136;
+  --magenta-05: #fef6fa; --magenta-05-fill: #fef6fa;
+  --cyan-10: #e4f5fb; --cyan-10-fill: #e4f5fb;
+  --cyan-20: #c6eaf6; --cyan-20-fill: #c6eaf6;
+  --cyan-30: #9bd9ee; --cyan-30-fill: #9bd9ee;
+  --cyan-40: #6cc7e5; --cyan-40-fill: #6cc7e5;
+  --cyan-50: #2bb5e3; --cyan-50-fill: #2bb5e3;
+  --cyan-60: #0f91bd; --cyan-60-fill: #0f91bd;
+  --cyan-70: #0d7ca0; --cyan-70-fill: #0d7ca0;
+  --cyan-80: #0d6887; --cyan-80-fill: #0d6887;
+  --cyan-90: #0d556d; --cyan-90-fill: #0d556d;
+  --cyan-100: #0b3f50; --cyan-100-fill: #0b3f50;
+  --cyan-05: #f6fcfe; --cyan-05-fill: #f6fcfe;
+  --lime-10: #f0f8e7; --lime-10-fill: #f0f8e7;
+  --lime-20: #ddeec8; --lime-20-fill: #ddeec8;
+  --lime-30: #c4e2a2; --lime-30-fill: #c4e2a2;
+  --lime-40: #a9d378; --lime-40-fill: #a9d378;
+  --lime-50: #87c83c; --lime-50-fill: #87c83c;
+  --lime-60: #659d25; --lime-60-fill: #659d25;
+  --lime-70: #588820; --lime-70-fill: #588820;
+  --lime-80: #4a721d; --lime-80-fill: #4a721d;
+  --lime-90: #40601a; --lime-90-fill: #40601a;
+  --lime-100: #304715; --lime-100-fill: #304715;
+  --lime-05: #fafdf7; --lime-05-fill: #fafdf7;
+  --detail-tag-danger-bg: var(--red-10); --detail-tag-danger-text: var(--red-70);
+  --detail-tag-success-bg: var(--green-05); --detail-tag-success-text: var(--green-80);
+  --detail-tag-warning-bg: var(--orange-10); --detail-tag-warning-text: var(--orange-80);
+}
+html[data-palette='mono'][data-theme='dark-theme'] {
+  --red-10: #4b0b0b;
+  --red-20: #730c0c;
+  --red-30: #ac1111;
+  --red-40: #f58a8a;
+  --red-50: #ec5b5b;
+  --red-60: #ec5b5b;
+  --red-65: #ec5b5b;
+  --red-70: #f58a8a;
+  --red-80: #f6b1b1;
+  --red-90: #fccfcf;
+  --red-100: #fdecec;
+  --red-05: #310c0c;
+  --orange-10: #662c00;
+  --orange-20: #994200;
+  --orange-30: #cc5800;
+  --orange-40: #ffb67a;
+  --orange-50: #ff8629;
+  --orange-60: #ff8629;
+  --orange-65: #ff8629;
+  --orange-70: #ffb67a;
+  --orange-80: #ffcda3;
+  --orange-90: #ffe3cc;
+  --orange-100: #fdf4ec;
+  --orange-05: #331600;
+  --yellow-10: #665500;
+  --yellow-20: #998000;
+  --yellow-30: #ccaa00;
+  --yellow-40: #ffd966;
+  --yellow-50: #ffd042;
+  --yellow-60: #ffd042;
+  --yellow-70: #ffd966;
+  --yellow-80: #ffe48a;
+  --yellow-90: #ffedb3;
+  --yellow-100: #fff8db;
+  --yellow-05: #332b00;
+  --green-10: #12452b;
+  --green-20: #1b6540;
+  --green-30: #228756;
+  --green-40: #4ccd8e;
+  --green-50: #37c37f;
+  --green-60: #37c37f;
+  --green-70: #4ccd8e;
+  --green-80: #79d8a8;
+  --green-90: #a4e5c4;
+  --green-100: #d4f2e3;
+  --green-05: #0a2417;
+  --blue-10: #002566;
+  --blue-20: #003899;
+  --blue-30: #004bcc;
+  --blue-40: #61a3ff;
+  --blue-50: #337eff;
+  --blue-55: #337eff;
+  --blue-60: #337eff;
+  --blue-65: #337eff;
+  --blue-70: #61a3ff;
+  --blue-80: #85baff;
+  --blue-90: #a3cdff;
+  --blue-100: #ebf4ff;
+  --blue-05: #001333;
+  --purple-10: #6626a6;
+  --purple-20: #8033cc;
+  --purple-30: #a64dff;
+  --purple-40: #cc99ff;
+  --purple-50: #bf80ff;
+  --purple-60: #bf80ff;
+  --purple-70: #cc99ff;
+  --purple-80: #d9b3ff;
+  --purple-90: #e6ccff;
+  --purple-100: #f2e5ff;
+  --purple-05: #402060;
+  --indigo-10: #272e68;
+  --indigo-20: #303988;
+  --indigo-30: #3945ac;
+  --indigo-40: #9fa6df;
+  --indigo-50: #7a83d1;
+  --indigo-60: #7a83d1;
+  --indigo-70: #9fa6df;
+  --indigo-80: #bfc4ed;
+  --indigo-90: #dadcf7;
+  --indigo-100: #f2f3fd;
+  --indigo-05: #1a1e42;
+  --teal-10: #1b645d;
+  --teal-20: #1f7a71;
+  --teal-30: #238b80;
+  --teal-40: #9edbd5;
+  --teal-50: #64cec3;
+  --teal-60: #64cec3;
+  --teal-70: #9edbd5;
+  --teal-80: #c8eae7;
+  --teal-90: #edf8f7;
+  --teal-100: #f4fbfa;
+  --teal-05: #154742;
+  --magenta-10: #6d174e;
+  --magenta-20: #8e1a64;
+  --magenta-30: #ae1e79;
+  --magenta-40: #ea85bd;
+  --magenta-50: #e354a7;
+  --magenta-60: #e354a7;
+  --magenta-70: #ea85bd;
+  --magenta-80: #f4a9d1;
+  --magenta-90: #f9c7e0;
+  --magenta-100: #fde2ef;
+  --magenta-05: #4b1136;
+  --cyan-10: #0d556d;
+  --cyan-20: #0d6887;
+  --cyan-30: #0d7ca0;
+  --cyan-40: #6cc7e5;
+  --cyan-50: #2bb5e3;
+  --cyan-60: #2bb5e3;
+  --cyan-70: #6cc7e5;
+  --cyan-80: #9bd9ee;
+  --cyan-90: #c6eaf6;
+  --cyan-100: #e4f5fb;
+  --cyan-05: #0b3f50;
+  --lime-10: #40601a;
+  --lime-20: #4a721d;
+  --lime-30: #588820;
+  --lime-40: #a9d378;
+  --lime-50: #87c83c;
+  --lime-60: #87c83c;
+  --lime-70: #a9d378;
+  --lime-80: #c4e2a2;
+  --lime-90: #ddeec8;
+  --lime-100: #f0f8e7;
+  --lime-05: #304715;
+  --detail-tag-danger-bg: var(--red-10); --detail-tag-danger-text: var(--red-70);
+  --detail-tag-success-bg: var(--green-05); --detail-tag-success-text: var(--green-80);
+  --detail-tag-warning-bg: var(--orange-10); --detail-tag-warning-text: var(--orange-80);
+}
+
+/* Mid tones (55–65) are solid fills as often as text: they keep their shade in dark mode. */
+html[data-palette='mono'][data-theme='dark-theme'] {
+  --red-60: #db132a; --red-65: #c72323;
+  --orange-60: #ff6f00; --orange-65: #e66300;
+  --yellow-60: #f2bc1c;
+  --green-60: #2ba66b;
+  --blue-55: #2474ff; --blue-60: #005eff; --blue-65: #0054e6;
+  --purple-60: #b366ff;
+  --indigo-60: #4f5bc4;
+  --teal-60: #31bfb0;
+  --magenta-60: #e02495;
+  --cyan-60: #0f91bd;
+  --lime-60: #659d25;
+}
+/* A block filled with the theme primary from data (avatars): its text takes the primary's text colour. */
+html[data-palette='mono'] [style*="background-color: var(--detail-accent"], html[data-palette='mono'] [style*="background: var(--detail-accent"] { --on-fill: var(--primary-button-text, #fff); }
+
+/* DASHBOARD MODULE on the Black theme. The module has its own tokens (.dash-root); here they take
+   the palette's values. The module's dark mode follows the product's Mode switch. */
+html[data-palette='mono'] .dash-root {
+  --primary: #07101f; --primary-600: #1d2a3e; --primary-700: #07101f;
+  --primary-soft: #ecf1f9; --primary-tint: #ecf1f9; --primary-softer: #f6f9fc; --accent: #1d2a3e;
+  --sel: #07101f; --sel-hover: #1d2a3e; --sel-ink: #ffffff;
+  --green: #228756; --green-dot: #37c37f; --green-soft: #ebf9f2;
+  --amber: #cc5800; --amber-dot: #ff8629; --amber-soft: #fdf4ec;
+  --red: #db132a; --red-dot: #ec5b5b; --red-soft: #fef6f6;
+  --orange: #e66300; --blue: #337eff; --blue-soft: #ebf4ff;
+  --neutral: #516381; --neutral-dot: #8e9fbc; --neutral-soft: #ecf1f9;
+  --chart-1: #337eff; --chart-2: #2ba66b; --chart-3: #cc5800; --chart-4: #ec5b5b; --chart-5: #8033cc;
+  --chart-6: #0f91bd; --chart-7: #e02495; --chart-8: #5a6d8c; --chart-9: #588820; --chart-10: #e66300; --chart-other: #8e9fbc;
+  --note-bg: #fffbf0; --note-line: #ffedb3; --note-mark: #ffe48a;
+  --df: #4f5bc4; --df-ink: #3945ac; --df-soft: #f2f3fd; --df-line: #bfc4ed;
+  --bg: #f6f9fc; --surface: #ffffff; --surface-2: #f6f9fc; --picker-bg: #f6f9fc; --picker-tile-fill: #f6f9fc;
+  --row-hover: #f6f9fc; --icon-hover: #ecf1f9; --inset: #ecf1f9; --group-bg: #f6f9fc;
+  --sidebar: #ecf1f9; --sidebar-hover: #e3e8f2; --sidebar-border: #e3e8f2;
+  --border: #e3e8f2; --border-control: #e3e8f2; --border-strong: #cad3e2; --border-hairline: #ecf1f9; --rule: #ecf1f9;
+  --tile-border: #e3e8f2; --seg-track: #ecf1f9; --grp-head: #ecf1f9;
+  --ink: #2b394f; --ink-2: #516381; --ink-3: #516381; --strong: #111c2c; --muted: #6a7fa0; --placeholder: #8e9fbc; --muted-2: #8e9fbc; --label: #8e9fbc;
+}
+html[data-palette='mono'] .dash-root[data-theme='dark'] {
+  --primary: #e3e8f2; --primary-600: #cad3e2; --primary-700: #e3e8f2;
+  --primary-soft: #1d2a3e; --primary-tint: #1d2a3e; --primary-softer: #172336; --accent: #cad3e2;
+  --sel: #e3e8f2; --sel-hover: #cad3e2; --sel-ink: #07101f;
+  --green: #79d8a8; --green-dot: #37c37f; --green-soft: #0a2417;
+  --amber: #ffb67a; --amber-dot: #ff8629; --amber-soft: #331600;
+  --red: #f58a8a; --red-dot: #ec5b5b; --red-soft: #310c0c;
+  --orange: #ff8629; --blue: #61a3ff; --blue-soft: #001333;
+  --neutral: #8e9fbc; --neutral-dot: #6a7fa0; --neutral-soft: #1d2a3e;
+  --chart-1: #61a3ff; --chart-2: #4ccd8e; --chart-3: #ffb67a; --chart-4: #f58a8a; --chart-5: #bf80ff;
+  --chart-6: #2bb5e3; --chart-7: #e354a7; --chart-8: #8e9fbc; --chart-9: #a9d378; --chart-10: #ff8629; --chart-other: #6a7fa0;
+  --note-bg: #332b00; --note-line: #665500; --note-mark: #998000;
+  --df: #7a83d1; --df-ink: #bfc4ed; --df-soft: #1a1e42; --df-line: #303988;
+  --bg: #172336; --surface: #07101f; --surface-2: #172336; --picker-bg: #172336; --picker-tile-fill: #1d2a3e;
+  --row-hover: #172336; --icon-hover: #1d2a3e; --inset: #172336; --group-bg: #172336;
+  --sidebar: #07101f; --sidebar-hover: #172336; --sidebar-border: #2b394f;
+  --border: #2b394f; --border-control: #2b394f; --border-strong: #485975; --border-hairline: #1d2a3e; --rule: #1d2a3e;
+  --tile-border: #2b394f; --seg-track: #1d2a3e; --grp-head: #1d2a3e;
+  --ink: #cad3e2; --ink-2: #8e9fbc; --ink-3: #6a7fa0; --strong: #e3e8f2; --muted: #7186a8; --placeholder: #6a7fa0; --muted-2: #6a7fa0; --label: #6a7fa0;
+}
+html[data-palette='mono'] .dash-root .btn-primary { background: var(--sel); border-color: var(--sel); color: var(--sel-ink); }
+html[data-palette='mono'] .dash-root .btn-primary:hover, html[data-palette='mono'] .dash-root .btn-primary:active { background: var(--sel-hover); border-color: var(--sel-hover); }
+html[data-palette='mono'] .dash-root .input:focus { border-color: var(--sel); box-shadow: 0 0 0 1px var(--sel); }
+/* Dark mode: a block filled from data with a deep accent shade turns light, so the text on it turns dark. */
+html[data-palette='mono'][data-theme='dark-theme'] :is([style*="background-color: var(--"], [style*="background: var(--"]):is([style*="-70,#"], [style*="-80,#"], [style*="-90,#"], [style*="-100,#"]):not([style*="-fill,#"]) { --on-fill: #07101f; }
+/* Dark-mode tuning after the sweep. Shades that are both text and solid fills stay mid-tone:
+   readable as text on the dark page, and still dark enough under white text. */
+html[data-palette='mono'][data-theme='dark-theme'] {
+  --red-60: #ec5b5b; --red-65: #ec5b5b;
+  --blue-55: #337eff; --blue-60: #337eff; --blue-65: #337eff;
+  --indigo-60: #7a83d1;
+}
+html[data-palette='mono'] .dash-root[data-theme='dark'] { --green: #2ba66b; --amber: #e66300; --red: #ec5b5b; }
+
+/* CHARTS use the palette's ACCENT colours only — never the neutral ramp. */
+html[data-palette='mono'] .dash-root { --chart-8: #31bfb0; --chart-other: #9fa6df; }
+html[data-palette='mono'] .dash-root[data-theme='dark'] { --chart-8: #64cec3; --chart-other: #7a83d1; }

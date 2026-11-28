@@ -44,14 +44,14 @@ export function ComplianceVersionMenu() {
         type="button"
         onClick={() => setOpen((o) => !o)}
         aria-expanded={open}
-        className="inline-flex h-8 items-center gap-1.5 whitespace-nowrap rounded border border-[#DFE5ED] bg-white px-3 text-[13px] font-medium text-[#364658] transition-colors hover:bg-[#F9FAFB]"
+        className="inline-flex h-8 items-center gap-1.5 whitespace-nowrap rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-3 text-[13px] font-medium text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F9FAFB)]"
       >
         {current.label}
-        <ChevronDown size={14} className={`text-[#7B8FA5] transition-transform ${open ? 'rotate-180' : ''}`} />
+        <ChevronDown size={14} className={`text-[color:var(--detail-text-muted,#7B8FA5)] transition-transform ${open ? 'rotate-180' : ''}`} />
       </button>
       {open && (
-        <div className="absolute right-0 top-full z-[60] mt-1 w-[260px] rounded-lg border border-[#DFE5ED] bg-white py-1 shadow-lg">
-          <div className="px-3 pb-1 pt-1.5 text-[11px] font-semibold uppercase tracking-wide text-[#7B8FA5]">Compliance versions</div>
+        <div className="absolute right-0 top-full z-[60] mt-1 w-[260px] rounded-lg border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--dropdown-background,#fff)] py-1 shadow-lg">
+          <div className="px-3 pb-1 pt-1.5 text-[11px] font-semibold uppercase tracking-wide text-[color:var(--detail-text-muted,#7B8FA5)]">Compliance versions</div>
           {VERSIONS.map((v) => {
             const on = v.id === CURRENT;
             return (
@@ -59,13 +59,13 @@ export function ComplianceVersionMenu() {
                 key={v.id}
                 type="button"
                 onClick={() => pick(v.id)}
-                className={`flex w-full items-start gap-2 px-3 py-2 text-left transition-colors ${on ? 'bg-[#F8FAFC]' : 'hover:bg-[#F9FAFB]'}`}
+                className={`flex w-full items-start gap-2 px-3 py-2 text-left transition-colors ${on ? 'bg-[color:var(--detail-surface,#F8FAFC)]' : 'hover:bg-[color:var(--detail-surface,#F9FAFB)]'}`}
               >
                 <span className="min-w-0 flex-1">
-                  <span className="block text-[13px] font-medium text-[#364658]">{v.label}</span>
-                  <span className="block text-[12px] text-[#7B8FA5]">{v.note}</span>
+                  <span className="block text-[13px] font-medium text-[color:var(--detail-text,#364658)]">{v.label}</span>
+                  <span className="block text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">{v.note}</span>
                 </span>
-                {on ? <Check size={15} className="mt-0.5 flex-shrink-0 text-[#3D8BD0]" /> : <ExternalLink size={14} className="mt-0.5 flex-shrink-0 text-[#9CA3AF]" />}
+                {on ? <Check size={15} className="mt-0.5 flex-shrink-0 text-[color:var(--detail-accent,#3D8BD0)]" /> : <ExternalLink size={14} className="mt-0.5 flex-shrink-0 text-[color:var(--detail-text-faint,#9CA3AF)]" />}
               </button>
             );
           })}

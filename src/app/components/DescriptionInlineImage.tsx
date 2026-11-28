@@ -7,7 +7,7 @@
 export function DescriptionInlineImage({ caption }: { caption?: string }) {
   return (
     <span className="block my-4 max-w-[600px]">
-      <span className="block rounded-lg border border-[#E5E7EB] bg-white shadow-sm overflow-hidden">
+      <span className="block rounded-lg border border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)] shadow-sm overflow-hidden">
         <svg
           viewBox="0 0 600 250"
           className="block w-full h-auto"
@@ -74,7 +74,7 @@ export function DescriptionInlineImage({ caption }: { caption?: string }) {
           </text>
         </svg>
       </span>
-      <span className="block text-[12px] text-[#94A3B8] mt-1.5 italic">
+      <span className="block text-[12px] text-[color:var(--detail-text-faint,#94A3B8)] mt-1.5 italic">
         {caption ?? 'Figure 1 — Network connectivity path captured during diagnostics (pasted from the report).'}
       </span>
     </span>

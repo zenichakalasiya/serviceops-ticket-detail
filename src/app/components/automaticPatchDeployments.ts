@@ -49,17 +49,17 @@ export const mockAutomaticPatchDeployments: AutomaticPatchDeployment[] = [
 /* ── Filter catalogue ──────────────────────────────────────────────────────── */
 
 export const APD_ENABLE_OPTIONS = [
-  { label: 'Enabled', color: '#22C55E' },
+  { label: 'Enabled', color: 'var(--green-50,#22C55E)' },
   { label: 'Disabled', color: '#94A3B8' },
 ];
 
 /* Where the schedule stands, worked out from its own fields — the cut an admin makes
    ("what is live", "what has never fired") that no single stored field answers. */
 export const APD_ACTIVITY_OPTIONS = [
-  { label: 'Running', color: '#22C55E' },
-  { label: 'Scheduled', color: '#3D8BD0' },
+  { label: 'Running', color: 'var(--green-50,#22C55E)' },
+  { label: 'Scheduled', color: 'var(--detail-accent,#3D8BD0)' },
   { label: 'Never run', color: '#94A3B8' },
-  { label: 'Stopped', color: '#DC2626' },
+  { label: 'Stopped', color: 'var(--red-60,#DC2626)' },
 ];
 export const apdActivityOf = (d: AutomaticPatchDeployment): string => {
   if (!d.enabled) return 'Stopped';
@@ -73,10 +73,10 @@ export const APD_POLICY_OPTIONS = [
   'Workstations — Business Hours Safe',
   'Production Servers — Staged Rollout',
   'Browser Updates — Silent Install',
-].map((label) => ({ label, color: '#3D8BD0' }));
+].map((label) => ({ label, color: 'var(--detail-accent,#3D8BD0)' }));
 
 const YES_NO = [
-  { label: 'Yes', color: '#3D8BD0' },
+  { label: 'Yes', color: 'var(--detail-accent,#3D8BD0)' },
   { label: 'No', color: '#94A3B8' },
 ];
 

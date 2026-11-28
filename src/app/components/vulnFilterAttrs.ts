@@ -18,42 +18,42 @@ const o = (labels: string[]) => labels.map((label) => ({ label }));
 
 /** The patch-severity ladder Microsoft and the module's own table use. */
 export const VULN_SEVERITY_OPTIONS = [
-  { label: 'Critical', color: '#DC2626' },
-  { label: 'Important', color: '#F97316' },
-  { label: 'Moderate', color: '#F59E0B' },
-  { label: 'Low', color: '#22C55E' },
+  { label: 'Critical', color: 'var(--red-60,#DC2626)' },
+  { label: 'Important', color: 'var(--orange-65,#F97316)' },
+  { label: 'Moderate', color: 'var(--yellow-60,#F59E0B)' },
+  { label: 'Low', color: 'var(--green-50,#22C55E)' },
   { label: 'Unspecified', color: '#94A3B8' },
 ];
 
 /** The CVSS severity ladder — a CVE is rated on this, not on the patch ladder above. */
 export const CVE_SEVERITY_OPTIONS = [
-  { label: 'Critical', color: '#DC2626' },
-  { label: 'High', color: '#EF4444' },
-  { label: 'Medium', color: '#F59E0B' },
-  { label: 'Low', color: '#22C55E' },
+  { label: 'Critical', color: 'var(--red-60,#DC2626)' },
+  { label: 'High', color: 'var(--red-60,#EF4444)' },
+  { label: 'Medium', color: 'var(--yellow-60,#F59E0B)' },
+  { label: 'Low', color: 'var(--green-50,#22C55E)' },
 ];
 
 /** Where a CVE sits in NVD's own workflow. */
 export const CVE_STATUS_OPTIONS = [
-  { label: 'Analyzed', color: '#22C55E' },
-  { label: 'Modified', color: '#3D8BD0' },
-  { label: 'Awaiting Analysis', color: '#F59E0B' },
+  { label: 'Analyzed', color: 'var(--green-50,#22C55E)' },
+  { label: 'Modified', color: 'var(--detail-accent,#3D8BD0)' },
+  { label: 'Awaiting Analysis', color: 'var(--yellow-60,#F59E0B)' },
 ];
 
 /* CVSS banded rather than offered as 0.0-10.0: "which of these are critical-scored" is a
    cut somebody makes, "which scored exactly 7.8" is not. */
 export const CVSS_BAND_OPTIONS = [
-  { label: 'Critical (9.0+)', color: '#DC2626' },
-  { label: 'High (7.0–8.9)', color: '#EF4444' },
-  { label: 'Medium (4.0–6.9)', color: '#F59E0B' },
-  { label: 'Low (0.1–3.9)', color: '#22C55E' },
+  { label: 'Critical (9.0+)', color: 'var(--red-60,#DC2626)' },
+  { label: 'High (7.0–8.9)', color: 'var(--red-60,#EF4444)' },
+  { label: 'Medium (4.0–6.9)', color: 'var(--yellow-60,#F59E0B)' },
+  { label: 'Low (0.1–3.9)', color: 'var(--green-50,#22C55E)' },
   { label: 'Not scored', color: '#94A3B8' },
 ];
 export const cvssBand = (n: number) =>
   n >= 9 ? 'Critical (9.0+)' : n >= 7 ? 'High (7.0–8.9)' : n >= 4 ? 'Medium (4.0–6.9)' : n > 0 ? 'Low (0.1–3.9)' : 'Not scored';
 
 const YES_NO = [
-  { label: 'Yes', color: '#DC2626' },
+  { label: 'Yes', color: 'var(--red-60,#DC2626)' },
   { label: 'No', color: '#94A3B8' },
 ];
 
@@ -65,12 +65,12 @@ export const VULN_CATEGORY_OPTIONS = o(['Security Updates', 'Third Party Updates
    PatchesListPage) — a detected vulnerability IS a patch here, so its filter must offer the
    same values the catalogue stores, "May be" included. */
 export const VULN_APPROVAL_OPTIONS = [
-  { label: 'Approved', color: '#22C55E' },
-  { label: 'Not Approved', color: '#F59E0B' },
+  { label: 'Approved', color: 'var(--green-50,#22C55E)' },
+  { label: 'Not Approved', color: 'var(--yellow-60,#F59E0B)' },
 ];
 export const VULN_REBOOT_OPTIONS = [
-  { label: 'Yes', color: '#DC2626' },
-  { label: 'May be', color: '#F59E0B' },
+  { label: 'Yes', color: 'var(--red-60,#DC2626)' },
+  { label: 'May be', color: 'var(--yellow-60,#F59E0B)' },
   { label: 'No', color: '#94A3B8' },
 ];
 
@@ -136,8 +136,8 @@ export const CVE_FILTER_ATTRS: Attr[] = [
   { key: 'x_cvss40', label: 'CVSS 4.0 Score', icon: Gauge, type: 'text' },
   { key: 'x_cvss40Vector', label: 'CVSS 4.0 Vector', icon: Gauge, type: 'text' },
   { key: 'x_patchAvail', label: 'Patch Availability', icon: ShieldCheck, type: 'select', options: [
-    { label: 'Yes', color: '#22C55E' },
-    { label: 'No', color: '#DC2626' },
+    { label: 'Yes', color: 'var(--green-50,#22C55E)' },
+    { label: 'No', color: 'var(--red-60,#DC2626)' },
   ] },
   { key: 'x_exploit', label: 'Exploit Status', icon: Bug, type: 'select', options: YES_NO },
   { key: 'x_published', label: 'Published Date', icon: CalendarDays, type: 'date' },
@@ -163,13 +163,13 @@ export const CVE_QUICK_FILTERS: QuickFilterDef[] = [
 /* ── Endpoints ─────────────────────────────────────────────────────────────── */
 
 export const ENDPOINT_HEALTH_OPTIONS = [
-  { label: 'Healthy', color: '#22C55E' },
-  { label: 'Warning', color: '#F59E0B' },
-  { label: 'Critical', color: '#DC2626' },
+  { label: 'Healthy', color: 'var(--green-50,#22C55E)' },
+  { label: 'Warning', color: 'var(--yellow-60,#F59E0B)' },
+  { label: 'Critical', color: 'var(--red-60,#DC2626)' },
   { label: 'Not reported', color: '#94A3B8' },
 ];
 export const ENDPOINT_AGENT_OPTIONS = [
-  { label: 'Online', color: '#22C55E' },
+  { label: 'Online', color: 'var(--green-50,#22C55E)' },
   { label: 'Offline', color: '#94A3B8' },
 ];
 export const ENDPOINT_OFFICE_OPTIONS = o([
@@ -188,13 +188,13 @@ export const ENDPOINT_DOMAIN_OPTIONS = o(['motadata.local', 'WORKGROUP']);
    rule — it has no numeric compare and no "older than N days" — so the row carries the
    answer and the card, its chip and the filtered list all read one field. */
 export const ENDPOINT_VULN_BAND_OPTIONS = [
-  { label: 'Found', color: '#DC2626' },
-  { label: 'None found', color: '#22C55E' },
+  { label: 'Found', color: 'var(--red-60,#DC2626)' },
+  { label: 'None found', color: 'var(--green-50,#22C55E)' },
   { label: 'Not scanned', color: '#94A3B8' },
 ];
 export const ENDPOINT_SCAN_AGE_OPTIONS = [
-  { label: 'Within 7 days', color: '#22C55E' },
-  { label: 'Over 7 days ago', color: '#F59E0B' },
+  { label: 'Within 7 days', color: 'var(--green-50,#22C55E)' },
+  { label: 'Over 7 days ago', color: 'var(--yellow-60,#F59E0B)' },
   { label: 'Never', color: '#94A3B8' },
 ];
 

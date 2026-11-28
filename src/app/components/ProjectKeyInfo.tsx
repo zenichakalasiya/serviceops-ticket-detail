@@ -9,29 +9,29 @@ import type { Project } from './ProjectsListPage';
    Source, the planning dates and the created/updated by lines. */
 
 const STATUS_OPTS = [
-  { label: 'Open', color: '#3D8BD0' },
-  { label: 'Planning', color: '#8B5CF6' },
-  { label: 'Implementation', color: '#22C55E' },
-  { label: 'On Hold', color: '#D97706' },
+  { label: 'Open', color: 'var(--blue-40,#3D8BD0)' },
+  { label: 'Planning', color: 'var(--purple-60,#8B5CF6)' },
+  { label: 'Implementation', color: 'var(--green-50,#22C55E)' },
+  { label: 'On Hold', color: 'var(--orange-50,#D97706)' },
   { label: 'Completed', color: '#94A3B8' },
-  { label: 'Cancelled', color: '#EF4444' },
+  { label: 'Cancelled', color: 'var(--red-60,#EF4444)' },
 ];
 const PRIORITY_OPTS = [
-  { label: 'Critical', color: '#DC2626' },
-  { label: 'High', color: '#F97316' },
+  { label: 'Critical', color: 'var(--red-60,#DC2626)' },
+  { label: 'High', color: 'var(--orange-65,#F97316)' },
   { label: 'Medium', color: '#94A3B8' },
-  { label: 'Low', color: '#22C55E' },
+  { label: 'Low', color: 'var(--green-50,#22C55E)' },
 ];
 const RISK_OPTS = [
-  { label: 'Low', color: '#22C55E' },
-  { label: 'Medium', color: '#D97706' },
-  { label: 'High', color: '#DC2626' },
+  { label: 'Low', color: 'var(--green-50,#22C55E)' },
+  { label: 'Medium', color: 'var(--orange-50,#D97706)' },
+  { label: 'High', color: 'var(--red-60,#DC2626)' },
 ];
 const TYPE_OPTS = ['None', 'Business Initiative', 'Infrastructure Upgrade', 'Software Rollout', 'Compliance & Audit'];
 const LOCATION_OPTS = ['Ahmedabad HQ', 'Pune Office', 'Chennai DC', 'Bengaluru Office', 'Remote'];
 const VENDOR_OPTS = ['Dell Technologies', 'Microsoft', 'Cisco Systems', 'TCS', 'Accenture'];
 
-const AVATAR_COLORS = ['#3D8BD0', '#7C3AED', '#0EA5E9', '#16A34A', '#D97706', '#DC2626', '#0D9488'];
+const AVATAR_COLORS = ['var(--detail-accent,#3D8BD0)', 'var(--purple-70,#7C3AED)', 'var(--cyan-50,#0EA5E9)', 'var(--green-60,#16A34A)', 'var(--orange-50,#D97706)', 'var(--red-60,#DC2626)', 'var(--teal-70,#0D9488)'];
 const avatarColor = (name: string) => AVATAR_COLORS[[...name].reduce((a, c) => a + c.charCodeAt(0), 0) % AVATAR_COLORS.length];
 const initials = (name: string) => name.split(' ').filter(Boolean).slice(0, 2).map((p) => p[0]).join('').toUpperCase();
 
@@ -43,7 +43,7 @@ const fmtDT = (d: Date) =>
 /* One field row: quiet label column, value column. */
 const Row = ({ label, children }: { label: string; children: React.ReactNode }) => (
   <div className="ki-row flex min-h-[28px] items-center gap-3">
-    <span className="w-[128px] flex-shrink-0 text-[12px] text-[#7B8FA5]">{label}</span>
+    <span className="w-[128px] flex-shrink-0 text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">{label}</span>
     <div className="min-w-0 flex-1">{children}</div>
   </div>
 );
@@ -86,18 +86,18 @@ function FieldSelect({
       <button
         title={value || placeholder}
         onClick={() => setOpen((v) => !v)}
-        className={`w-full ${dotted ? 'pl-6' : 'pl-3'} cursor-pointer truncate rounded-md border-none py-2 pr-8 text-left text-[13px] transition-colors hover:bg-[#F3F4F6] focus:bg-[#F3F4F6] focus:outline-none ${
-          value ? 'text-[#364658]' : 'text-[#9CA3AF]'
-        } ${open ? 'bg-[#F3F4F6]' : 'bg-transparent'}`}
+        className={`w-full ${dotted ? 'pl-6' : 'pl-3'} cursor-pointer truncate rounded-md border-none py-2 pr-8 text-left text-[13px] transition-colors hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)] focus:bg-[color:var(--detail-segment-active-bg,#F3F4F6)] focus:outline-none ${
+          value ? 'text-[color:var(--detail-text,#364658)]' : 'text-[color:var(--detail-text-faint,#9CA3AF)]'
+        } ${open ? 'bg-[color:var(--detail-segment-active-bg,#F3F4F6)]' : 'bg-transparent'}`}
       >
         {value || placeholder}
       </button>
       <ChevronDown
         size={14}
-        className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-[#7B8FA5] opacity-0 transition-opacity group-hover:opacity-100"
+        className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-[color:var(--detail-text-muted,#7B8FA5)] opacity-0 transition-opacity group-hover:opacity-100"
       />
       {open && (
-        <div className="app-menu absolute right-0 top-full z-50 mt-1 w-full rounded-lg border border-[#DFE5ED] bg-white py-2 shadow-lg">
+        <div className="app-menu absolute right-0 top-full z-50 mt-1 w-full rounded-lg border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--dropdown-background,#fff)] py-2 shadow-lg">
           {opts.map((o) => (
             <button
               key={o.label}
@@ -105,10 +105,10 @@ function FieldSelect({
                 onChange(o.label);
                 setOpen(false);
               }}
-              className="flex w-full items-center gap-3 px-4 py-2.5 text-left transition-colors hover:bg-[#F9FAFB]"
+              className="flex w-full items-center gap-3 px-4 py-2.5 text-left transition-colors hover:bg-[color:var(--detail-surface,#F9FAFB)]"
             >
               {o.color && <div className="size-2 flex-shrink-0 rounded-full" style={{ backgroundColor: o.color }} />}
-              <span className="truncate text-[13px] text-[#364658]">{o.label}</span>
+              <span className="truncate text-[13px] text-[color:var(--detail-text,#364658)]">{o.label}</span>
             </button>
           ))}
         </div>
@@ -155,13 +155,13 @@ export function ProjectKeyInfo({ project, title = 'Key Information' }: { project
   const lastUpdated = new Date(Date.now() - 864e5 * 1 - 3600e3 * 3);
 
   return (
-    <div className="rounded-lg border border-[#DFE5ED]">
+    <div className="rounded-lg border border-[color:var(--detail-border,#DFE5ED)]">
       <button
         onClick={() => setExpanded((v) => !v)}
-        className="flex w-full items-center justify-between rounded-lg p-4 transition-colors hover:bg-[#F8F9FB]"
+        className="flex w-full items-center justify-between rounded-lg p-4 transition-colors hover:bg-[color:var(--detail-surface,#F8F9FB)]"
       >
-        <span className="text-[13px] font-medium text-[#364658]">{title}</span>
-        {expanded ? <ChevronUp size={16} className="text-[#7B8FA5]" /> : <ChevronDown size={16} className="text-[#7B8FA5]" />}
+        <span className="text-[13px] font-medium text-[color:var(--detail-text,#364658)]">{title}</span>
+        {expanded ? <ChevronUp size={16} className="text-[color:var(--detail-text-muted,#7B8FA5)]" /> : <ChevronDown size={16} className="text-[color:var(--detail-text-muted,#7B8FA5)]" />}
       </button>
       {expanded && (
         <div className="space-y-2.5 px-4 pb-4">
@@ -177,37 +177,37 @@ export function ProjectKeyInfo({ project, title = 'Key Information' }: { project
           <Row label="Project Owner">
             {owner ? (
               <span className="inline-flex min-w-0 items-center gap-2">
-                <span className="flex size-5 flex-shrink-0 items-center justify-center rounded text-[9px] font-semibold text-white" style={{ backgroundColor: avatarColor(owner) }}>
+                <span className="flex size-5 flex-shrink-0 items-center justify-center rounded text-[9px] font-semibold text-[color:var(--on-fill,#fff)]" style={{ backgroundColor: avatarColor(owner) }}>
                   {initials(owner)}
                 </span>
-                <span className="truncate text-[13px] font-medium text-[#364658]">{owner}</span>
+                <span className="truncate text-[13px] font-medium text-[color:var(--detail-text,#364658)]">{owner}</span>
               </span>
             ) : (
-              <span className="text-[13px] text-[#9CA3AF]">Unassigned</span>
+              <span className="text-[13px] text-[color:var(--detail-text-faint,#9CA3AF)]">Unassigned</span>
             )}
           </Row>
           {/* Counted off the PLAN, like the header chips and the listing — the record
               carries summary fields of its own, but three places on one screen quoting
               three different totals is worse than any of them. */}
           <Row label="Milestones">
-            <span className="text-[13px] font-medium tabular-nums text-[#364658]">
+            <span className="text-[13px] font-medium tabular-nums text-[color:var(--detail-text,#364658)]">
               {`${plan.milestonesDone}/${plan.milestones}`}
             </span>
           </Row>
           <Row label="Tasks">
-            <span className="text-[13px] font-medium tabular-nums text-[#364658]">
+            <span className="text-[13px] font-medium tabular-nums text-[color:var(--detail-text,#364658)]">
               {`${plan.completed}/${plan.tasks}`}
             </span>
           </Row>
           <Row label="Completion (%)">
             <span className="flex min-w-0 items-center gap-2">
-              <span className="block h-[4px] w-24 overflow-hidden rounded-full bg-[#EEF1F4]">
+              <span className="block h-[4px] w-24 overflow-hidden rounded-full bg-[color:var(--detail-segment-active-bg,#EEF1F4)]">
                 <span
                   className="block h-full rounded-full"
-                  style={{ width: `${completion}%`, backgroundColor: completion === 100 ? '#16A34A' : '#3D8BD0' }}
+                  style={{ width: `${completion}%`, backgroundColor: completion === 100 ? 'var(--green-60-fill,#16A34A)' : 'var(--blue-50-fill,#3D8BD0)' }}
                 />
               </span>
-              <span className="text-[13px] font-medium tabular-nums text-[#364658]">{completion}%</span>
+              <span className="text-[13px] font-medium tabular-nums text-[color:var(--detail-text,#364658)]">{completion}%</span>
             </span>
           </Row>
 
@@ -223,29 +223,29 @@ export function ProjectKeyInfo({ project, title = 'Key Information' }: { project
                 <PlainSelect value={vendor} opts={VENDOR_OPTS} onChange={setVendor} />
               </Row>
               <Row label="Source">
-                <span className="text-[13px] font-medium text-[#364658]">Manual</span>
+                <span className="text-[13px] font-medium text-[color:var(--detail-text,#364658)]">Manual</span>
               </Row>
               <Row label="Planning Start Date">
-                <span className="text-[13px] text-[#364658]">{start ? fmtDT(start) : '---'}</span>
+                <span className="text-[13px] text-[color:var(--detail-text,#364658)]">{start ? fmtDT(start) : '---'}</span>
               </Row>
               <Row label="Implementation Start Date">
-                <span className="text-[13px] text-[#364658]">{implStart ? fmtDT(implStart) : '---'}</span>
+                <span className="text-[13px] text-[color:var(--detail-text,#364658)]">{implStart ? fmtDT(implStart) : '---'}</span>
               </Row>
               <Row label="Last Updated Date">
-                <span className="text-[13px] text-[#364658]">{fmtDT(lastUpdated)}</span>
+                <span className="text-[13px] text-[color:var(--detail-text,#364658)]">{fmtDT(lastUpdated)}</span>
               </Row>
               <Row label="Created By">
-                <span className="cursor-pointer text-[13px] font-medium text-[#3D8BD0] hover:underline">{owner ?? 'System'}</span>
+                <span className="cursor-pointer text-[13px] font-medium text-[color:var(--page-link-color,#3D8BD0)] hover:underline">{owner ?? 'System'}</span>
               </Row>
               <Row label="Last Updated By">
-                <span className="cursor-pointer text-[13px] font-medium text-[#3D8BD0] hover:underline">Sarah Johnson</span>
+                <span className="cursor-pointer text-[13px] font-medium text-[color:var(--page-link-color,#3D8BD0)] hover:underline">Sarah Johnson</span>
               </Row>
             </div>
           )}
 
           <button
             onClick={() => setShowMore((v) => !v)}
-            className="flex items-center gap-1 pt-1 text-[12px] font-medium text-[#3D8BD0] transition-colors hover:text-[#2F7AB8]"
+            className="flex items-center gap-1 pt-1 text-[12px] font-medium text-[color:var(--page-link-color,#3D8BD0)] transition-colors hover:text-[color:var(--page-link-color,#2F7AB8)]"
           >
             {showMore ? 'View less' : 'View more'}
             {showMore ? <ChevronUp size={14} /> : <ChevronDown size={14} />}

@@ -15,8 +15,8 @@ export const METER_FILTER_ATTRS: Attr[] = [
   { key: 'subject', label: 'Name', icon: AlignLeft, type: 'text' },
   { key: 'x_assetType', label: 'Asset Type', icon: AppWindow, type: 'select', options: o(['Application']) },
   { key: 'status', label: 'Status', icon: CircleDot, type: 'select', options: [
-    { label: 'In Use', color: '#22C55E' },
-    { label: 'In Stock', color: '#3D8BD0' },
+    { label: 'In Use', color: 'var(--green-50,#22C55E)' },
+    { label: 'In Stock', color: 'var(--detail-accent,#3D8BD0)' },
     { label: 'Retired', color: '#4B5563' },
   ] },
   { key: 'x_version', label: 'Version', icon: Layers, type: 'text' },

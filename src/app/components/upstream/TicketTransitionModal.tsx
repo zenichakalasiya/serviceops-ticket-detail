@@ -1,4 +1,4 @@
-/* VENDORED from the upstream prototype (ronak-patel-motadata/ServiceOps-Ticket-Detail-, Oct 2026 sync).
+/* VENDORED from the upstream prototype (ronak-patel-motadata/ServiceOps-Ticket-Detail-, refreshed to f8e6271 on 27 Nov 2026).
    Used ONLY by the detail pages and listings brought in from upstream — this project's own detail
    pages keep their own version in ../. Do not edit to change our pages; edit ../ instead. */
 import { useState } from 'react';
@@ -16,12 +16,12 @@ interface TicketTransitionModalProps {
 /** Colored pill styling for the current ticket status. */
 function ticketStatusStyle(status: string) {
   const s = status.toLowerCase();
-  if (/closed/.test(s)) return { bg: '#F3F4F6', text: '#4B5563', dot: '#6B7280' };
-  if (/resolved|completed/.test(s)) return { bg: '#ECFDF5', text: '#059669', dot: '#10B981' };
-  if (/in progress/.test(s)) return { bg: '#FFFBEB', text: '#D97706', dot: '#F59E0B' };
-  if (/on hold/.test(s)) return { bg: '#FFF7ED', text: '#EA580C', dot: '#F97316' };
-  if (/pending/.test(s)) return { bg: '#F5F3FF', text: '#7C3AED', dot: '#8B5CF6' };
-  return { bg: '#EFF8FF', text: '#175CD3', dot: '#3D8BD0' }; // Open / default
+  if (/closed/.test(s)) return { bg: 'var(--detail-segment-active-bg,#F3F4F6)', text: 'var(--detail-text-secondary,#4B5563)', dot: '#6B7280' };
+  if (/resolved|completed/.test(s)) return { bg: 'var(--detail-tag-success-bg,#ECFDF5)', text: 'var(--green-70,#059669)', dot: 'var(--green-50,#10B981)' };
+  if (/in progress/.test(s)) return { bg: 'var(--detail-tag-warning-bg,#FFFBEB)', text: 'var(--orange-50,#D97706)', dot: 'var(--yellow-60,#F59E0B)' };
+  if (/on hold/.test(s)) return { bg: 'var(--detail-tag-warning-bg,#FFF7ED)', text: 'var(--orange-65,#EA580C)', dot: 'var(--orange-65,#F97316)' };
+  if (/pending/.test(s)) return { bg: 'var(--detail-pill-bg,#F5F3FF)', text: 'var(--purple-70,#7C3AED)', dot: 'var(--purple-60,#8B5CF6)' };
+  return { bg: 'var(--detail-pill-bg,#EFF8FF)', text: 'var(--detail-accent,#175CD3)', dot: 'var(--blue-40,#3D8BD0)' }; // Open / default
 }
 
 type Seg = { label: string; seconds: number; color: string };
@@ -29,8 +29,8 @@ type Row = { user: string; date: string; from: string; to: string; duration: str
 
 // ---- Mock transition data (prototype) ----
 const STATUS_SEGS: Seg[] = [
-  { label: 'Open', seconds: 16344, color: '#86C08A' },
-  { label: 'On Hold', seconds: 368880, color: '#8B9DE8' },
+  { label: 'Open', seconds: 16344, color: 'var(--green-30,#86C08A)' },
+  { label: 'On Hold', seconds: 368880, color: 'var(--indigo-50,#8B9DE8)' },
 ];
 const STATUS_ROWS: Row[] = [
   { user: 'System', date: 'Thu, Jul 02, 2026 11:45 AM', from: 'None', to: 'Open', duration: '4 hours 32 minutes 24 seconds' },
@@ -38,10 +38,10 @@ const STATUS_ROWS: Row[] = [
 ];
 
 const TECH_SEGS: Seg[] = [
-  { label: 'Unassigned', seconds: 3, color: '#9DC88D' },
-  { label: 'George', seconds: 368880, color: '#A78BFA' },
+  { label: 'Unassigned', seconds: 3, color: 'var(--lime-30,#9DC88D)' },
+  { label: 'George', seconds: 368880, color: 'var(--purple-40,#A78BFA)' },
   { label: 'zeni', seconds: 664, color: '#9CA3AF' },
-  { label: 'Irfan', seconds: 15684, color: '#5EEAD4' },
+  { label: 'Irfan', seconds: 15684, color: 'var(--teal-50,#5EEAD4)' },
 ];
 const TECH_ROWS: Row[] = [
   { user: 'System', date: 'Thu, Jul 02, 2026 11:45 AM', from: 'None', to: 'Unassigned', duration: '1 second' },
@@ -52,8 +52,8 @@ const TECH_ROWS: Row[] = [
 ];
 
 const GROUP_SEGS: Seg[] = [
-  { label: 'Unassigned', seconds: 16349, color: '#F9A8D4' },
-  { label: 'Hardware', seconds: 368880, color: '#EC4899' },
+  { label: 'Unassigned', seconds: 16349, color: 'var(--magenta-30,#F9A8D4)' },
+  { label: 'Hardware', seconds: 368880, color: 'var(--magenta-50,#EC4899)' },
 ];
 const GROUP_ROWS: Row[] = [
   { user: 'System', date: 'Thu, Jul 02, 2026 11:45 AM', from: 'None', to: 'Unassigned', duration: '4 hours 32 minutes 29 seconds' },
@@ -83,7 +83,7 @@ function aggregate(segs: Seg[]): Seg[] {
 }
 
 const initials = (name: string) => name.split(' ').map((n) => n[0]).join('').slice(0, 2).toUpperCase();
-const userColor = (name: string) => name === 'System' ? '#94A3B8' : ['#3D8BD0', '#8B5CF6', '#F59E0B', '#EC4899', '#10B981'][Math.abs([...name].reduce((a, c) => a + c.charCodeAt(0), 0)) % 5];
+const userColor = (name: string) => name === 'System' ? '#94A3B8' : ['var(--detail-accent,#3D8BD0)', 'var(--purple-60,#8B5CF6)', 'var(--yellow-60,#F59E0B)', 'var(--magenta-50,#EC4899)', 'var(--green-50,#10B981)'][Math.abs([...name].reduce((a, c) => a + c.charCodeAt(0), 0)) % 5];
 
 /** Time-in-each-state summary: total + a segmented bar + a legend with durations and %.
  *  When `onSelect` is provided, the bar segments and legend rows become clickable to filter. */
@@ -93,14 +93,14 @@ function TimeDistribution({ segments, selected, onSelect }: { segments: Seg[]; s
   const interactive = !!onSelect;
   const dim = (label: string) => (selected != null && selected !== label ? 'opacity-30' : 'opacity-100');
   return (
-    <div className="rounded-xl border border-[#EEF1F5] bg-white p-4">
+    <div className="rounded-xl border border-[color:var(--detail-border-soft,#EEF1F5)] bg-[color:var(--page-background-color,#fff)] p-4">
       <div className="flex items-center justify-between mb-3 gap-2">
-        <span className="text-[12px] font-medium text-[#6B7280]">Time spent in each state{interactive ? ' — tap to filter the timeline' : ''}</span>
-        <span className="inline-flex items-center gap-1.5 text-[12px] font-semibold text-[#364658] flex-shrink-0">
-          <Clock size={13} className="text-[#9CA3AF]" /> {fmtTotal(total)}
+        <span className="text-[12px] font-medium text-[color:var(--detail-text-secondary,#6B7280)]">Time spent in each state{interactive ? ' — tap to filter the timeline' : ''}</span>
+        <span className="inline-flex items-center gap-1.5 text-[12px] font-semibold text-[color:var(--detail-text,#364658)] flex-shrink-0">
+          <Clock size={13} className="text-[color:var(--detail-text-faint,#9CA3AF)]" /> {fmtTotal(total)}
         </span>
       </div>
-      <div className="flex h-2.5 w-full rounded-full overflow-hidden bg-[#F1F3F6]">
+      <div className="flex h-2.5 w-full rounded-full overflow-hidden bg-[color:var(--detail-segment-active-bg,#F1F3F6)]">
         {agg.map((s, i) => {
           const w = `${Math.max((s.seconds / total) * 100, s.seconds > 0 ? 1.5 : 0)}%`;
           return (
@@ -123,17 +123,17 @@ function TimeDistribution({ segments, selected, onSelect }: { segments: Seg[]; s
         {agg.map((s, i) => {
           const content = (
             <>
-              <span className="inline-flex items-center gap-2 text-[12px] text-[#364658] min-w-0">
+              <span className="inline-flex items-center gap-2 text-[12px] text-[color:var(--detail-text,#364658)] min-w-0">
                 <span className="size-2.5 rounded-sm flex-shrink-0" style={{ backgroundColor: s.color }} />
                 <span className="truncate">{s.label}</span>
               </span>
-              <span className="text-[12px] text-[#7B8FA5] whitespace-nowrap flex-shrink-0">
-                {fmtTotal(s.seconds)} <span className="text-[#CBD5E1]">·</span> {Math.round((s.seconds / total) * 100)}%
+              <span className="text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)] whitespace-nowrap flex-shrink-0">
+                {fmtTotal(s.seconds)} <span className="text-[color:var(--input-placeholder-color,#CBD5E1)]">·</span> {Math.round((s.seconds / total) * 100)}%
               </span>
             </>
           );
           return interactive ? (
-            <button key={i} onClick={() => onSelect!(s.label)} className={`flex items-center justify-between gap-3 text-left rounded -mx-1 px-1 py-1 hover:bg-[#F9FAFB] transition-all ${dim(s.label)}`}>{content}</button>
+            <button key={i} onClick={() => onSelect!(s.label)} className={`flex items-center justify-between gap-3 text-left rounded -mx-1 px-1 py-1 hover:bg-[color:var(--detail-surface,#F9FAFB)] transition-all ${dim(s.label)}`}>{content}</button>
           ) : (
             <div key={i} className="flex items-center justify-between gap-3 py-0.5">{content}</div>
           );
@@ -149,19 +149,19 @@ function TransitionSection({ title, timelineLabel, segments, rows, durationPrefi
   const filtered = filter ? rows.filter((r) => r.from === filter || r.to === filter) : rows;
   return (
     <div className="space-y-4">
-      {title && <div className="text-[14px] font-semibold text-[#364658]">{title}</div>}
+      {title && <div className="text-[14px] font-semibold text-[color:var(--detail-text,#364658)]">{title}</div>}
       <TimeDistribution segments={segments} selected={filter} onSelect={(l) => setFilter((f) => (f === l ? null : l))} />
       <div className="flex items-center gap-2 flex-wrap">
-        <div className="text-[13px] font-semibold text-[#364658]">{timelineLabel}</div>
+        <div className="text-[13px] font-semibold text-[color:var(--detail-text,#364658)]">{timelineLabel}</div>
         {filter && (
-          <span className="inline-flex items-center gap-0.5 rounded-full bg-[#EAF2FB] text-[#3D8BD0] text-[11px] font-medium pl-2 pr-1 py-0.5">
+          <span className="inline-flex items-center gap-0.5 rounded-full bg-[color:var(--detail-pill-bg,#EAF2FB)] text-[color:var(--detail-accent,#3D8BD0)] text-[11px] font-medium pl-2 pr-1 py-0.5">
             {filter}
-            <button onClick={() => setFilter(null)} title="Clear filter" className="p-0.5 rounded-full hover:bg-[#3D8BD0]/10"><X size={11} /></button>
+            <button onClick={() => setFilter(null)} title="Clear filter" className="p-0.5 rounded-full hover:bg-[color:var(--primary-button-hover-bg,#3D8BD0)]/10"><X size={11} /></button>
           </span>
         )}
       </div>
       {filtered.length === 0 ? (
-        <div className="text-[13px] text-[#7B8FA5] py-4">No transitions for this filter.</div>
+        <div className="text-[13px] text-[color:var(--detail-text-muted,#7B8FA5)] py-4">No transitions for this filter.</div>
       ) : (
         <Timeline rows={filtered} segments={segments} durationPrefix={durationPrefix} />
       )}
@@ -185,38 +185,38 @@ function Timeline({ rows, segments, durationPrefix = 'Time in' }: { rows: Row[];
         const last = i === rows.length - 1;
         return (
           <div key={i} className="relative flex gap-3.5 pb-5 last:pb-0">
-            {!last && <div className="absolute left-[13px] top-7 bottom-0 w-px bg-[#E8EDF3]" />}
-            <div className="relative z-10 size-[26px] rounded-full flex items-center justify-center flex-shrink-0" style={{ backgroundColor: `${c}22` }}>
+            {!last && <div className="absolute left-[13px] top-7 bottom-0 w-px bg-[color:var(--detail-segment-active-bg,#E8EDF3)]" />}
+            <div className="relative z-10 size-[26px] rounded-full flex items-center justify-center flex-shrink-0" style={{ backgroundColor: `color-mix(in srgb, ${c} 13%, transparent)` }}>
               <span className="size-2.5 rounded-full" style={{ backgroundColor: c }} />
             </div>
             <div className="flex-1 min-w-0">
               {/* Who made the change, and when — the event header, sitting above the card the way
                   an activity feed heads each entry. Its 26px height matches the timeline dot, so
                   the two line up without nudging either. */}
-              <div className="flex h-[26px] min-w-0 items-center gap-1.5 text-[12px] text-[#7B8FA5]">
-                <span className="flex size-4 flex-shrink-0 items-center justify-center rounded-[4px] text-[8px] font-semibold text-white" style={{ backgroundColor: userColor(r.user) }}>{initials(r.user)}</span>
-                <span className="flex-shrink-0 font-medium text-[#364658]">{r.user}</span>
-                <span className="text-[#CBD5E1]">·</span>
+              <div className="flex h-[26px] min-w-0 items-center gap-1.5 text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">
+                <span className="flex size-4 flex-shrink-0 items-center justify-center rounded-[4px] text-[8px] font-semibold text-[color:var(--on-fill,#fff)]" style={{ backgroundColor: userColor(r.user) }}>{initials(r.user)}</span>
+                <span className="flex-shrink-0 font-medium text-[color:var(--detail-text,#364658)]">{r.user}</span>
+                <span className="text-[color:var(--input-placeholder-color,#CBD5E1)]">·</span>
                 <span className="truncate">{r.date}</span>
                 {/* What changed, at the far end of the same line — the header now reads as one
                     sentence: who, when, and what they did. */}
                 <span className="ml-auto flex flex-shrink-0 items-center gap-1.5 pl-3 text-[13px]">
-                  <span className="text-[#9CA3AF]">{r.from}</span>
-                  <ArrowRight size={13} className="flex-shrink-0 text-[#CBD5E1]" />
+                  <span className="text-[color:var(--detail-text-faint,#9CA3AF)]">{r.from}</span>
+                  <ArrowRight size={13} className="flex-shrink-0 text-[color:var(--input-placeholder-color,#CBD5E1)]" />
                   <span className="font-semibold" style={{ color: c }}>{r.to}</span>
                 </span>
               </div>
               {/* How long the record then sat in that state. The duration follows its label
                   directly — the pair reads as one phrase, so keeping them adjacent matters more
                   than lining the durations up in a column. */}
-              <div className="mt-1 flex min-w-0 items-center gap-2 rounded-lg border border-[#EEF1F5] bg-[#FAFBFC] px-3.5 py-2 text-[12px] transition-colors hover:border-[#DDE3EC]">
-                <span className="inline-flex items-center gap-2 text-[#7B8FA5]">
+              <div className="mt-1 flex min-w-0 items-center gap-2 rounded-lg border border-[color:var(--detail-border-soft,#EEF1F5)] bg-[color:var(--detail-surface,#FAFBFC)] px-3.5 py-2 text-[12px] transition-colors hover:border-[color:var(--detail-border,#DDE3EC)]">
+                <span className="inline-flex items-center gap-2 text-[color:var(--detail-text-muted,#7B8FA5)]">
                   <span className="size-2.5 flex-shrink-0 rounded-sm" style={{ backgroundColor: c }} />
-                  <span className="truncate">{durationPrefix} <span className="font-medium text-[#364658]">{r.to}</span></span>
+                  <span className="truncate">{durationPrefix} <span className="font-medium text-[color:var(--detail-text,#364658)]">{r.to}</span></span>
                 </span>
-                <span className="flex-shrink-0 text-[#CBD5E1]">·</span>
-                <span className="inline-flex min-w-0 items-center gap-1 font-semibold text-[#364658]">
-                  <Clock size={11} className="flex-shrink-0 text-[#9CA3AF]" />
+                <span className="flex-shrink-0 text-[color:var(--input-placeholder-color,#CBD5E1)]">·</span>
+                <span className="inline-flex min-w-0 items-center gap-1 font-semibold text-[color:var(--detail-text,#364658)]">
+                  <Clock size={11} className="flex-shrink-0 text-[color:var(--detail-text-faint,#9CA3AF)]" />
                   <span className="truncate">{r.duration}</span>
                 </span>
               </div>
@@ -229,16 +229,16 @@ function Timeline({ rows, segments, durationPrefix = 'Time in' }: { rows: Row[];
 }
 
 function StatCard({ label, value, sub, valueColor, subColor, labelFirst }: { label: string; value?: string; sub?: string; valueColor?: string; subColor?: string; labelFirst?: boolean }) {
-  const valueEl = value ? <div className="text-[20px] font-semibold leading-none" style={{ color: valueColor || '#111827' }}>{value}</div> : null;
-  const labelEl = <div className="text-[12px] text-[#6B7280]">{label}</div>;
+  const valueEl = value ? <div className="text-[20px] font-semibold leading-none" style={{ color: valueColor || 'var(--page-text-color,#111827)' }}>{value}</div> : null;
+  const labelEl = <div className="text-[12px] text-[color:var(--detail-text-secondary,#6B7280)]">{label}</div>;
   return (
-    <div className="rounded-lg border border-[#EEF1F5] bg-white p-3.5">
+    <div className="rounded-lg border border-[color:var(--detail-border-soft,#EEF1F5)] bg-[color:var(--page-background-color,#fff)] p-3.5">
       {value
         ? (labelFirst
             ? <>{labelEl}<div className="mt-1.5">{valueEl}</div></>
             : <>{valueEl}<div className="mt-1.5">{labelEl}</div></>)
         : labelEl}
-      {sub && <div className="text-[11px] mt-1" style={{ color: subColor || '#DC2626' }}>{sub}</div>}
+      {sub && <div className="text-[11px] mt-1" style={{ color: subColor || 'var(--detail-tag-danger-text,#DC2626)' }}>{sub}</div>}
     </div>
   );
 }
@@ -247,11 +247,11 @@ function StatCard({ label, value, sub, valueColor, subColor, labelFirst }: { lab
  *  sub-line, and the exact date/time on hover. */
 function SlaCard({ label, value, valueColor, when, sub, badge }: { label: string; value: string; valueColor: string; when: string; sub?: string; badge?: { text: string; color: string } }) {
   return (
-    <div className="rounded-lg border border-[#EEF1F5] bg-white p-3.5">
+    <div className="rounded-lg border border-[color:var(--detail-border-soft,#EEF1F5)] bg-[color:var(--page-background-color,#fff)] p-3.5">
       <div className="flex items-center justify-between gap-2">
-        <div className="text-[12px] text-[#6B7280]">{label}</div>
+        <div className="text-[12px] text-[color:var(--detail-text-secondary,#6B7280)]">{label}</div>
         {badge && (
-          <span className="inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-semibold flex-shrink-0" style={{ backgroundColor: `${badge.color}1A`, color: badge.color }}>{badge.text}</span>
+          <span className="inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-semibold flex-shrink-0" style={{ backgroundColor: `color-mix(in srgb, ${badge.color} 10%, transparent)`, color: badge.color }}>{badge.text}</span>
         )}
       </div>
       <Tooltip>
@@ -260,7 +260,7 @@ function SlaCard({ label, value, valueColor, when, sub, badge }: { label: string
         </TooltipTrigger>
         <TooltipContent className="z-[10002]">{when}</TooltipContent>
       </Tooltip>
-      {sub && <div className="text-[11px] text-[#9CA3AF] mt-0.5">{sub}</div>}
+      {sub && <div className="text-[11px] text-[color:var(--detail-text-faint,#9CA3AF)] mt-0.5">{sub}</div>}
     </div>
   );
 }
@@ -278,22 +278,22 @@ export function TicketTransitionModal({ isOpen, onClose, ticketId, penaltyAmount
     <>
       <div className="fixed inset-0 bg-black/30 z-[10000] transition-opacity duration-300" onClick={onClose} />
       <div
-        className="fixed top-0 right-0 h-full w-[880px] max-w-[97vw] bg-white shadow-2xl z-[10001] flex flex-col transition-transform duration-300"
+        className="fixed top-0 right-0 h-full w-[880px] max-w-[97vw] bg-[color:var(--page-background-color,#fff)] shadow-2xl z-[10001] flex flex-col transition-transform duration-300"
         style={{ transform: isOpen ? 'translateX(0)' : 'translateX(100%)' }}
       >
         {/* Header */}
-        <div className="flex items-center justify-between px-6 py-4 border-b border-[#E5E7EB] flex-shrink-0">
-          <h2 className="text-[17px] font-semibold text-[#111827]">Request Transition{ticketId ? `: ${ticketId}` : ''}</h2>
-          <button onClick={onClose} className="flex size-8 flex-shrink-0 items-center justify-center rounded transition-colors hover:bg-[#F3F4F6] text-[#6B7280] hover:text-[#111827]"><X size={20} /></button>
+        <div className="flex items-center justify-between px-6 py-4 border-b border-[color:var(--detail-border,#E5E7EB)] flex-shrink-0">
+          <h2 className="text-[17px] font-semibold text-[color:var(--page-text-color,#111827)]">Request Transition{ticketId ? `: ${ticketId}` : ''}</h2>
+          <button onClick={onClose} className="flex size-8 flex-shrink-0 items-center justify-center rounded transition-colors hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)] text-[color:var(--detail-text-secondary,#6B7280)] hover:text-[color:var(--page-text-color,#111827)]"><X size={20} /></button>
         </div>
 
         {/* Tabs — same style as the main ticket tabs (Conversation, Tasks, …) */}
-        <div className="flex items-center gap-4 px-6 border-b border-[#e5e7eb] flex-shrink-0">
+        <div className="flex items-center gap-4 px-6 border-b border-[color:var(--detail-border,#e5e7eb)] flex-shrink-0">
           {([['overview', 'Overview'], ['status', 'Status'], ['assignment', 'Assignment']] as const).map(([key, label]) => (
             <button
               key={key}
               onClick={() => setTab(key)}
-              className={`px-1 py-3 text-[14px] font-medium whitespace-nowrap ${tab === key ? 'text-[#3D8BD0] border-b-2 border-[#3D8BD0]' : 'text-[#6b7280] hover:text-[#364658]'}`}
+              className={`px-1 py-3 text-[14px] font-medium whitespace-nowrap ${tab === key ? 'text-[color:var(--detail-accent,#3D8BD0)] border-b-2 border-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text-secondary,#6b7280)] hover:text-[color:var(--detail-text,#364658)]'}`}
             >
               {label}
             </button>
@@ -305,22 +305,22 @@ export function TicketTransitionModal({ isOpen, onClose, ticketId, penaltyAmount
           {tab === 'overview' && (
             <div className="space-y-6">
               <div>
-                <div className="text-[14px] font-semibold text-[#364658] mb-2.5">Time Elapsed Analysis</div>
+                <div className="text-[14px] font-semibold text-[color:var(--detail-text,#364658)] mb-2.5">Time Elapsed Analysis</div>
                 <div className="space-y-3">
                   {/* Total time elapsed + current status — so the elapsed time reads as final (closed) or still running */}
                   {(() => {
                     const ss = ticketStatusStyle(status);
                     return (
-                      <div className="rounded-lg border border-[#EEF1F5] bg-white p-3.5 flex items-start justify-between gap-3">
+                      <div className="rounded-lg border border-[color:var(--detail-border-soft,#EEF1F5)] bg-[color:var(--page-background-color,#fff)] p-3.5 flex items-start justify-between gap-3">
                         <div className="min-w-0">
-                          <div className="text-[20px] font-semibold text-[#111827] leading-none">{TOTAL_ELAPSED}</div>
-                          <div className="text-[12px] text-[#6B7280] mt-1.5">Total Time Elapsed</div>
+                          <div className="text-[20px] font-semibold text-[color:var(--page-text-color,#111827)] leading-none">{TOTAL_ELAPSED}</div>
+                          <div className="text-[12px] text-[color:var(--detail-text-secondary,#6B7280)] mt-1.5">Total Time Elapsed</div>
                         </div>
                         <div className="flex flex-col items-end gap-1 flex-shrink-0 text-right">
                           <span className="inline-flex items-center gap-1.5 rounded-sm px-2.5 py-1 text-[11px] font-semibold" style={{ backgroundColor: ss.bg, color: ss.text }}>
                             <span className="size-1.5 rounded-full" style={{ backgroundColor: ss.dot }} />{status}
                           </span>
-                          <span className="text-[11px]" style={{ color: closed ? '#9CA3AF' : '#D97706' }}>
+                          <span className="text-[11px]" style={{ color: closed ? 'var(--detail-text-faint,#9CA3AF)' : 'var(--orange-50,#D97706)' }}>
                             {closed ? 'Full lifecycle · start to close' : 'Still running — not yet closed'}
                           </span>
                         </div>
@@ -329,44 +329,44 @@ export function TicketTransitionModal({ isOpen, onClose, ticketId, penaltyAmount
                   })()}
                   {/* SLA sub-heading — so the cards below are clearly identified as SLA metrics */}
                   <div className="pt-1.5">
-                    <span className="text-[14px] font-semibold text-[#364658]">SLA Status</span>
+                    <span className="text-[14px] font-semibold text-[color:var(--detail-text,#364658)]">SLA Status</span>
                   </div>
                   {/* SLA KPIs — penalty (when incurred) + the 3 SLAs, in one full-width row (cards grow equally regardless of count).
                       Closed tickets show the FINAL outcome (met/breached) instead of a running "due in" countdown. */}
                   <div className="flex flex-wrap gap-3 [&>*]:flex-1 [&>*]:basis-0 [&>*]:min-w-[150px]">
                     {closed ? (
                       <>
-                        <SlaCard label="First response" value="2 hours" valueColor="#364658" sub="Target: 5 hours" when="Responded Thursday, February 20, 2026 at 12:30 AM" badge={{ text: 'Met', color: '#16A34A' }} />
+                        <SlaCard label="First response" value="2 hours" valueColor="#364658" sub="Target: 5 hours" when="Responded Thursday, February 20, 2026 at 12:30 AM" badge={{ text: 'Met', color: 'var(--green-60,#16A34A)' }} />
                         {penaltyAmount > 0 ? (
-                          <SlaCard label="Resolution" value="4 days 6 hours" valueColor="#364658" sub="Target: 3 days" when="Resolved Friday, February 27, 2026 at 03:15 PM" badge={{ text: 'Breached', color: '#DC2626' }} />
+                          <SlaCard label="Resolution" value="4 days 6 hours" valueColor="#364658" sub="Target: 3 days" when="Resolved Friday, February 27, 2026 at 03:15 PM" badge={{ text: 'Breached', color: 'var(--red-60,#DC2626)' }} />
                         ) : (
-                          <SlaCard label="Resolution" value="2 days 4 hours" valueColor="#364658" sub="Target: 3 days" when="Resolved Tuesday, February 24, 2026 at 05:30 PM" badge={{ text: 'Met', color: '#16A34A' }} />
+                          <SlaCard label="Resolution" value="2 days 4 hours" valueColor="#364658" sub="Target: 3 days" when="Resolved Tuesday, February 24, 2026 at 05:30 PM" badge={{ text: 'Met', color: 'var(--green-60,#16A34A)' }} />
                         )}
-                        <SlaCard label="OLA" value="5 hours" valueColor="#364658" sub="Target: 1 week" when="Met Thursday, February 20, 2026 at 04:00 PM" badge={{ text: 'Met', color: '#16A34A' }} />
+                        <SlaCard label="OLA" value="5 hours" valueColor="#364658" sub="Target: 1 week" when="Met Thursday, February 20, 2026 at 04:00 PM" badge={{ text: 'Met', color: 'var(--green-60,#16A34A)' }} />
                       </>
                     ) : (
                       <>
-                        <SlaCard label="First response due in" value="3 days 5 hours" valueColor="#16A34A" sub="Target: 4 days" when="Thursday, February 20, 2026 at 12:30 AM" />
-                        <SlaCard label="Resolution overdue in" value="1 week 4 days" valueColor="#DC2626" sub="Target: 5 days" when="Tuesday, February 25, 2026 at 06:00 PM" />
-                        <SlaCard label="OLA due in" value="4 hours" valueColor="#D97706" sub="Target: 1 week" when="Thursday, February 20, 2026 at 04:00 PM" />
+                        <SlaCard label="First response due in" value="3 days 5 hours" valueColor="var(--green-60,#16A34A)" sub="Target: 4 days" when="Thursday, February 20, 2026 at 12:30 AM" />
+                        <SlaCard label="Resolution overdue in" value="1 week 4 days" valueColor="var(--red-60,#DC2626)" sub="Target: 5 days" when="Tuesday, February 25, 2026 at 06:00 PM" />
+                        <SlaCard label="OLA due in" value="4 hours" valueColor="var(--orange-50,#D97706)" sub="Target: 1 week" when="Thursday, February 20, 2026 at 04:00 PM" />
                       </>
                     )}
-                    {penaltyAmount > 0 && <StatCard label="Penalty" value={`$${penaltyAmount.toFixed(2)}`} valueColor="#8B5CF6" sub="For SLA breach" subColor="#9CA3AF" labelFirst />}
+                    {penaltyAmount > 0 && <StatCard label="Penalty" value={`$${penaltyAmount.toFixed(2)}`} valueColor="var(--purple-60,#8B5CF6)" sub="For SLA breach" subColor="#9CA3AF" labelFirst />}
                   </div>
                 </div>
               </div>
               {/* Distributions — the SAME data & view as the Status / Assignment tabs */}
               <div className="space-y-5">
                 <div>
-                  <div className="text-[14px] font-semibold text-[#364658] mb-2.5">Status</div>
+                  <div className="text-[14px] font-semibold text-[color:var(--detail-text,#364658)] mb-2.5">Status</div>
                   <TimeDistribution segments={STATUS_SEGS} />
                 </div>
                 <div>
-                  <div className="text-[14px] font-semibold text-[#364658] mb-2.5">Technician Group</div>
+                  <div className="text-[14px] font-semibold text-[color:var(--detail-text,#364658)] mb-2.5">Technician Group</div>
                   <TimeDistribution segments={GROUP_SEGS} />
                 </div>
                 <div>
-                  <div className="text-[14px] font-semibold text-[#364658] mb-2.5">Technician</div>
+                  <div className="text-[14px] font-semibold text-[color:var(--detail-text,#364658)] mb-2.5">Technician</div>
                   <TimeDistribution segments={TECH_SEGS} />
                 </div>
               </div>
@@ -380,7 +380,7 @@ export function TicketTransitionModal({ isOpen, onClose, ticketId, penaltyAmount
           {tab === 'assignment' && (
             <div className="space-y-8">
               <TransitionSection title="Technician" timelineLabel="Assignment timeline" segments={TECH_SEGS} rows={TECH_ROWS} durationPrefix="Time with" />
-              <div className="pt-5 border-t border-[#F0F1F3]">
+              <div className="pt-5 border-t border-[color:var(--detail-border-soft,#F0F1F3)]">
                 <TransitionSection title="Technician Group" timelineLabel="Group timeline" segments={GROUP_SEGS} rows={GROUP_ROWS} durationPrefix="Time with" />
               </div>
             </div>
@@ -388,8 +388,8 @@ export function TicketTransitionModal({ isOpen, onClose, ticketId, penaltyAmount
         </div>
 
         {/* Footer */}
-        <div className="flex items-center justify-end px-6 py-3 border-t border-[#E5E7EB] flex-shrink-0">
-          <button onClick={onClose} className="px-4 py-1.5 text-[13px] font-medium text-[#364658] border border-[#DFE5ED] rounded hover:bg-[#F5F7FA] transition-colors">Done</button>
+        <div className="flex items-center justify-end px-6 py-3 border-t border-[color:var(--detail-border,#E5E7EB)] flex-shrink-0">
+          <button onClick={onClose} className="px-4 py-1.5 text-[13px] font-medium text-[color:var(--detail-text,#364658)] border border-[color:var(--detail-border,#DFE5ED)] rounded hover:bg-[color:var(--detail-surface,#F5F7FA)] transition-colors">Done</button>
         </div>
       </div>
     </>

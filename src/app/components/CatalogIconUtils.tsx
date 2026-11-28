@@ -70,10 +70,10 @@ export const renderCatalogIcon = (iconType: string, size: 'small' | 'medium' | '
 };
 
 export const getIconBackgroundColor = (iconType: string) => {
-  if (iconType === 'macbook' || iconType === 'iphone') return 'bg-[#5A5A5A]';
+  if (iconType === 'macbook' || iconType === 'iphone') return 'bg-[color:var(--tooltip-background-color,#5A5A5A)]';
   if (iconType === 'monitor') return 'bg-[#0076CE]';
   if (iconType === 'keyboard') return 'bg-[#00A4EF]';
-  if (iconType === 'chair') return 'bg-[#6B7280]';
+  if (iconType === 'chair') return 'bg-[color:var(--neutral-light,#6B7280)]';
   if (iconType === 'office') return 'bg-[#D83B01]';
-  return 'bg-[#6B7280]';
+  return 'bg-[color:var(--neutral-light,#6B7280)]';
 };

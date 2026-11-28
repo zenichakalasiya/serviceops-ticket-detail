@@ -1,4 +1,4 @@
-/* VENDORED from the upstream prototype (ronak-patel-motadata/ServiceOps-Ticket-Detail-, Oct 2026 sync).
+/* VENDORED from the upstream prototype (ronak-patel-motadata/ServiceOps-Ticket-Detail-, refreshed to f8e6271 on 27 Nov 2026).
    Used ONLY by the detail pages and listings brought in from upstream — this project's own detail
    pages keep their own version in ../. Do not edit to change our pages; edit ../ instead. */
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
@@ -56,11 +56,11 @@ const SUPERSEDED_BY: ChainPatch[] = [
 ];
 
 const severityColor = (s: ChainPatch['severity']) =>
-  s === 'Critical' ? '#EF4444' : s === 'Important' ? '#F59E0B' : s === 'Moderate' ? '#EAB308' : '#64748B';
+  s === 'Critical' ? 'var(--red-60,#EF4444)' : s === 'Important' ? 'var(--yellow-60,#F59E0B)' : s === 'Moderate' ? 'var(--yellow-60,#EAB308)' : '#64748B';
 
 // Nodes are colored by DIRECTION, not severity: one color for the newer patches that replace this
 // one (Superseded By), one for the older patches it replaces (Superseded).
-const NEWER_COLOR = '#22C55E';  // Superseded By — newer / current
+const NEWER_COLOR = 'var(--green-50,#22C55E)';  // Superseded By — newer / current
 const OLDER_COLOR = '#94A3B8';  // Superseded — older / deprecated
 
 /* The real patch title is long and repetitive ("2025-10 Cumulative Update for Windows 11, version
@@ -217,21 +217,21 @@ function PatchItemNode({ id, data }: NodeProps) {
           pointer events when such a handler exists) — no card-level onClick, or it would fire twice.
           The rich hover card is rendered by the graph in screen space (CMDB map pattern). */}
       <div
-        className={`flex items-center gap-2.5 rounded-lg border border-[#E5E7EB] bg-white px-3 py-2.5 shadow-sm transition-colors hover:border-[#3D8BD0] ${hasKids ? 'cursor-pointer' : ''}`}
+        className={`flex items-center gap-2.5 rounded-lg border border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)] px-3 py-2.5 shadow-sm transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)] ${hasKids ? 'cursor-pointer' : ''}`}
       >
         {/* Direction-colored icon badge (green = newer, gray = older) */}
-        <span className="flex size-9 flex-shrink-0 items-center justify-center rounded-lg text-white [&_svg]:size-[18px]" style={{ backgroundColor: color }}>
+        <span className="flex size-9 flex-shrink-0 items-center justify-center rounded-lg text-[color:var(--on-fill,#fff)] [&_svg]:size-[18px]" style={{ backgroundColor: color }}>
           <Package />
         </span>
         <div className="min-w-0 flex-1 text-left">
           <div className="flex items-center gap-1.5">
-            <span className="truncate text-[12px] font-semibold text-[#3D8BD0]">{p.kb}</span>
+            <span className="truncate text-[12px] font-semibold text-[color:var(--detail-accent,#3D8BD0)]">{p.kb}</span>
             {isLatest && (
-              <span className="flex-shrink-0 rounded-sm bg-[#ECFDF3] px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-wide text-[#067647]">Latest</span>
+              <span className="flex-shrink-0 rounded-sm bg-[color:var(--detail-tag-success-bg,#ECFDF3)] px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-wide text-[color:var(--detail-tag-success-text,#067647)]">Latest</span>
             )}
           </div>
-          <div className="truncate text-[11px] text-[#64748B]">{shortTitle(p.title)}</div>
-          <div className="truncate text-[10px] text-[#94A3B8]">{p.releaseDate}</div>
+          <div className="truncate text-[11px] text-[color:var(--detail-text-secondary,#64748B)]">{shortTitle(p.title)}</div>
+          <div className="truncate text-[10px] text-[color:var(--detail-text-faint,#94A3B8)]">{p.releaseDate}</div>
         </div>
       </div>
       {/* Count badge → expand; minus badge → collapse (same affordance as the CMDB map) */}
@@ -239,7 +239,7 @@ function PatchItemNode({ id, data }: NodeProps) {
         <button
           onClick={toggle}
           title={expanded ? 'Collapse' : `Expand ${childCount} version${childCount > 1 ? 's' : ''}`}
-          className={`absolute -right-2 -top-2 flex h-[20px] min-w-[20px] items-center justify-center rounded-full px-1 text-[10px] font-semibold text-white shadow-sm ring-2 ring-white transition-colors ${expanded ? 'bg-[#64748B] hover:bg-[#475569]' : 'bg-[#334155] hover:bg-[#1E293B]'}`}
+          className={`absolute -right-2 -top-2 flex h-[20px] min-w-[20px] items-center justify-center rounded-full px-1 text-[10px] font-semibold text-[color:var(--on-fill,#fff)] shadow-sm ring-2 ring-[color:var(--page-background-color,#fff)] transition-colors ${expanded ? 'bg-[color:var(--neutral-light,#64748B)] hover:bg-[color:var(--tooltip-background-color,#475569)]' : 'bg-[color:var(--tooltip-background-color,#334155)] hover:bg-[color:var(--tooltip-background-color,#1E293B)]'}`}
         >
           {expanded ? <Minus size={12} strokeWidth={2.75} /> : childCount}
         </button>
@@ -255,13 +255,13 @@ function PatchCenterNode({ data }: NodeProps) {
   return (
     <div style={{ width: CARD_W }}>
       {/* Current patch — same card, distinguished by a blue accent */}
-      <div className="flex items-center gap-2.5 rounded-lg border-2 border-[#3D8BD0] bg-[#F5FAFF] px-3 py-2.5 shadow-[0_2px_8px_rgba(61,139,208,0.18)]">
-        <span className="flex size-9 flex-shrink-0 items-center justify-center rounded-lg bg-[#3D8BD0] text-white [&_svg]:size-[18px]">
+      <div className="flex items-center gap-2.5 rounded-lg border-2 border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--detail-surface,#F5FAFF)] px-3 py-2.5 shadow-[0_2px_8px_rgba(61,139,208,0.18)]">
+        <span className="flex size-9 flex-shrink-0 items-center justify-center rounded-lg bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] text-[color:var(--on-fill,#fff)] [&_svg]:size-[18px]">
           <Package />
         </span>
         <div className="min-w-0 flex-1 text-left">
-          <div className="truncate text-[12px] font-semibold text-[#364658]">{name || 'This patch'}</div>
-          {id && <div className="truncate text-[11px] font-medium text-[#94A3B8]">{id}</div>}
+          <div className="truncate text-[12px] font-semibold text-[color:var(--detail-text,#364658)]">{name || 'This patch'}</div>
+          {id && <div className="truncate text-[11px] font-medium text-[color:var(--detail-text-faint,#94A3B8)]">{id}</div>}
         </div>
       </div>
       <Handle type="source" position={Position.Bottom} className={hiddenHandle} isConnectable={false} />
@@ -276,9 +276,9 @@ function BusLabelNode({ data }: NodeProps) {
   // hovering anywhere on it (not just the info icon) shows the tooltip. The pill is small, so
   // the pan/drag surface it costs is negligible.
   const pill = (
-    <span className={`flex items-center gap-1 whitespace-nowrap rounded-full border border-[#DCE3EC] bg-white px-2.5 py-0.5 text-[11px] font-medium text-[#64748B] shadow-sm ${tip ? 'pointer-events-auto cursor-help' : ''}`}>
+    <span className={`flex items-center gap-1 whitespace-nowrap rounded-full border border-[color:var(--detail-border,#DCE3EC)] bg-[color:var(--page-background-color,#fff)] px-2.5 py-0.5 text-[11px] font-medium text-[color:var(--detail-text-secondary,#64748B)] shadow-sm ${tip ? 'pointer-events-auto cursor-help' : ''}`}>
       {label}
-      {tip && <span className="inline-flex text-[#9CA3AF] transition-colors"><Info size={11} /></span>}
+      {tip && <span className="inline-flex text-[color:var(--detail-text-faint,#9CA3AF)] transition-colors"><Info size={11} /></span>}
     </span>
   );
   return (
@@ -330,7 +330,7 @@ const edgeTypes = { elbow: ElbowEdge };
 /* Small keycap chip used by the shortcuts popup (same design as the CMDB map). */
 function Kbd({ children }: { children: React.ReactNode }) {
   return (
-    <kbd className="inline-flex h-[20px] min-w-[20px] items-center justify-center rounded border border-[#DFE5ED] bg-[#F8FAFC] px-1.5 text-[10px] font-semibold text-[#364658] shadow-[0_1px_0_#DFE5ED]">
+    <kbd className="inline-flex h-[20px] min-w-[20px] items-center justify-center rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--detail-surface,#F8FAFC)] px-1.5 text-[10px] font-semibold text-[color:var(--detail-text,#364658)] shadow-[0_1px_0_#DFE5ED]">
       {children}
     </kbd>
   );
@@ -340,7 +340,7 @@ function ShortcutRow({ keys, label }: { keys: React.ReactNode; label: string }) 
   return (
     <div className="flex items-center justify-between gap-3 py-[3px]">
       <span className="flex items-center gap-1">{keys}</span>
-      <span className="whitespace-nowrap text-[12px] text-[#7B8FA5]">{label}</span>
+      <span className="whitespace-nowrap text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">{label}</span>
     </div>
   );
 }
@@ -352,17 +352,17 @@ function CanvasControls({ isFull, onToggleFull }: { isFull?: boolean; onToggleFu
     const vp = rf.getViewport();
     rf.setViewport({ x: vp.x + dx, y: vp.y + dy, zoom: vp.zoom }, { duration: 150 });
   };
-  const btn = 'inline-flex items-center justify-center size-7 text-[#6B7280] hover:bg-[#F5F7FA] transition-colors';
-  const padBtn = 'inline-flex items-center justify-center size-7 rounded-md border border-[#E5E7EB] bg-white shadow-sm text-[#6B7280] hover:bg-[#F5F7FA] transition-colors';
+  const btn = 'inline-flex items-center justify-center size-7 text-[color:var(--detail-text-secondary,#6B7280)] hover:bg-[color:var(--detail-surface,#F5F7FA)] transition-colors';
+  const padBtn = 'inline-flex items-center justify-center size-7 rounded-md border border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)] shadow-sm text-[color:var(--detail-text-secondary,#6B7280)] hover:bg-[color:var(--detail-surface,#F5F7FA)] transition-colors';
   return (
     <>
       {/* Top-right: full screen · keyboard shortcuts · fit & center · zoom in/out */}
       <div className="absolute top-3 right-3 z-20 flex flex-col gap-2">
-        <div className="flex flex-col overflow-hidden rounded-lg border border-[#E5E7EB] bg-white shadow-sm">
+        <div className="flex flex-col overflow-hidden rounded-lg border border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)] shadow-sm">
           {onToggleFull && (
             <Tooltip>
               <TooltipTrigger asChild>
-                <button onClick={onToggleFull} className={`${btn} ${isFull ? 'bg-[#EAF2FB] text-[#3D8BD0]' : ''}`}>
+                <button onClick={onToggleFull} className={`${btn} ${isFull ? 'bg-[color:var(--detail-pill-bg,#EAF2FB)] text-[color:var(--detail-accent,#3D8BD0)]' : ''}`}>
                   {isFull ? <Minimize2 size={14} /> : <Maximize2 size={14} />}
                 </button>
               </TooltipTrigger>
@@ -371,12 +371,12 @@ function CanvasControls({ isFull, onToggleFull }: { isFull?: boolean; onToggleFu
           )}
           <Tooltip>
             <TooltipTrigger asChild>
-              <button onClick={() => setShowKeys((v) => !v)} className={`${btn} ${onToggleFull ? 'border-t border-[#E5E7EB]' : ''} ${showKeys ? 'bg-[#EAF2FB] text-[#3D8BD0]' : ''}`}><Keyboard size={14} /></button>
+              <button onClick={() => setShowKeys((v) => !v)} className={`${btn} ${onToggleFull ? 'border-t border-[color:var(--detail-border,#E5E7EB)]' : ''} ${showKeys ? 'bg-[color:var(--detail-pill-bg,#EAF2FB)] text-[color:var(--detail-accent,#3D8BD0)]' : ''}`}><Keyboard size={14} /></button>
             </TooltipTrigger>
             <TooltipContent side="left">Keyboard shortcuts</TooltipContent>
           </Tooltip>
           <Tooltip>
-            <TooltipTrigger asChild><button onClick={() => rf.fitView({ padding: 0.2, duration: 300 })} className={`${btn} border-t border-[#E5E7EB]`}><Maximize size={13} /></button></TooltipTrigger>
+            <TooltipTrigger asChild><button onClick={() => rf.fitView({ padding: 0.2, duration: 300 })} className={`${btn} border-t border-[color:var(--detail-border,#E5E7EB)]`}><Maximize size={13} /></button></TooltipTrigger>
             <TooltipContent side="left">Fit &amp; center</TooltipContent>
           </Tooltip>
         </div>
@@ -384,34 +384,34 @@ function CanvasControls({ isFull, onToggleFull }: { isFull?: boolean; onToggleFu
         {showKeys && (
           <>
             <div className="fixed inset-0" onClick={() => setShowKeys(false)} />
-            <div className="app-menu absolute right-9 top-0 w-[290px] rounded-lg border border-[#E5E7EB] bg-white shadow-xl" onClick={(e) => e.stopPropagation()}>
-              <div className="flex items-center justify-between border-b border-[#F0F1F3] px-3.5 py-2.5">
-                <span className="inline-flex items-center gap-2 text-[13px] font-semibold text-[#364658]">
-                  <Keyboard size={14} className="text-[#6B7280]" /> Keyboard Shortcuts
+            <div className="app-menu absolute right-9 top-0 w-[290px] rounded-lg border border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--dropdown-background,#fff)] shadow-xl" onClick={(e) => e.stopPropagation()}>
+              <div className="flex items-center justify-between border-b border-[color:var(--detail-border-soft,#F0F1F3)] px-3.5 py-2.5">
+                <span className="inline-flex items-center gap-2 text-[13px] font-semibold text-[color:var(--detail-text,#364658)]">
+                  <Keyboard size={14} className="text-[color:var(--detail-text-secondary,#6B7280)]" /> Keyboard Shortcuts
                 </span>
-                <button onClick={() => setShowKeys(false)} className="text-[#9CA3AF] transition-colors hover:text-[#364658]" title="Close">
+                <button onClick={() => setShowKeys(false)} className="text-[color:var(--detail-text-faint,#9CA3AF)] transition-colors hover:text-[color:var(--detail-text,#364658)]" title="Close">
                   <Minus size={14} />
                 </button>
               </div>
               <div className="px-3.5 py-2.5">
-                <div className="pb-1 text-[10px] font-semibold uppercase tracking-wider text-[#9CA3AF]">Navigation</div>
+                <div className="pb-1 text-[10px] font-semibold uppercase tracking-wider text-[color:var(--detail-text-faint,#9CA3AF)]">Navigation</div>
                 <ShortcutRow keys={<><Kbd>↑</Kbd><Kbd>↓</Kbd><Kbd>←</Kbd><Kbd>→</Kbd></>} label="Pan canvas" />
-                <ShortcutRow keys={<><Kbd>+</Kbd><span className="text-[10px] text-[#9CA3AF]">/</span><Kbd>−</Kbd></>} label="Zoom in / out" />
+                <ShortcutRow keys={<><Kbd>+</Kbd><span className="text-[10px] text-[color:var(--detail-text-faint,#9CA3AF)]">/</span><Kbd>−</Kbd></>} label="Zoom in / out" />
                 <ShortcutRow keys={<Kbd>F</Kbd>} label="Fit & center all nodes" />
-                <div className="mt-2.5 border-t border-[#F0F1F3] pt-2 pb-1 text-[10px] font-semibold uppercase tracking-wider text-[#9CA3AF]">View</div>
+                <div className="mt-2.5 border-t border-[color:var(--detail-border-soft,#F0F1F3)] pt-2 pb-1 text-[10px] font-semibold uppercase tracking-wider text-[color:var(--detail-text-faint,#9CA3AF)]">View</div>
                 <ShortcutRow keys={<Kbd>R</Kbd>} label="Reset layout" />
-                <ShortcutRow keys={<><Kbd>Ctrl</Kbd><span className="text-[10px] text-[#9CA3AF]">+</span><Kbd>Shift</Kbd><span className="text-[10px] text-[#9CA3AF]">+</span><Kbd>F</Kbd></>} label="Toggle fullscreen" />
+                <ShortcutRow keys={<><Kbd>Ctrl</Kbd><span className="text-[10px] text-[color:var(--detail-text-faint,#9CA3AF)]">+</span><Kbd>Shift</Kbd><span className="text-[10px] text-[color:var(--detail-text-faint,#9CA3AF)]">+</span><Kbd>F</Kbd></>} label="Toggle fullscreen" />
               </div>
             </div>
           </>
         )}
-        <div className="flex flex-col overflow-hidden rounded-lg border border-[#E5E7EB] bg-white shadow-sm">
+        <div className="flex flex-col overflow-hidden rounded-lg border border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)] shadow-sm">
           <Tooltip>
             <TooltipTrigger asChild><button onClick={() => rf.zoomIn({ duration: 150 })} className={btn}><Plus size={14} /></button></TooltipTrigger>
             <TooltipContent side="left">Zoom in</TooltipContent>
           </Tooltip>
           <Tooltip>
-            <TooltipTrigger asChild><button onClick={() => rf.zoomOut({ duration: 150 })} className={`${btn} border-t border-[#E5E7EB]`}><Minus size={14} /></button></TooltipTrigger>
+            <TooltipTrigger asChild><button onClick={() => rf.zoomOut({ duration: 150 })} className={`${btn} border-t border-[color:var(--detail-border,#E5E7EB)]`}><Minus size={14} /></button></TooltipTrigger>
             <TooltipContent side="left">Zoom out</TooltipContent>
           </Tooltip>
         </div>
@@ -672,7 +672,7 @@ function SupersededGraph({ patchId, patchName, q, expandAllSignal, collapseAllSi
       zoomOnPinch
       proOptions={{ hideAttribution: true }}
     >
-      <Background variant={BackgroundVariant.Dots} gap={18} size={1.2} color="#DCE3EC" bgColor="#FAFBFC" />
+      <Background variant={BackgroundVariant.Dots} gap={18} size={1.2} color="#DCE3EC" bgColor="var(--detail-surface,#FAFBFC)" />
       <CanvasControls isFull={isFull} onToggleFull={onToggleFull} />
     </ReactFlow>
     {/* Rich node hover card — screen-space so it stays crisp at any zoom (CMDB map design) */}
@@ -686,27 +686,27 @@ function SupersededGraph({ patchId, patchName, q, expandAllSignal, collapseAllSi
       >
         {/* Pointer above the card when the card sits BELOW the node */}
         {hoverCard.placement === 'below' && (
-          <div className="absolute size-2.5 rotate-45 border-t border-l border-[#E5E7EB] bg-white" style={{ left: hoverCard.arrowLeft - 5, top: -5 }} />
+          <div className="absolute size-2.5 rotate-45 border-t border-l border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)]" style={{ left: hoverCard.arrowLeft - 5, top: -5 }} />
         )}
-        <div className="w-[248px] rounded-lg border border-[#E5E7EB] bg-white px-3 py-2.5 shadow-[0_8px_24px_rgba(15,23,42,0.12)]">
+        <div className="w-[248px] rounded-lg border border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)] px-3 py-2.5 shadow-[0_8px_24px_rgba(15,23,42,0.12)]">
           <div className="flex items-start gap-2">
-            <span className="mt-0.5 flex size-6 flex-shrink-0 items-center justify-center rounded-md text-white [&_svg]:size-3.5" style={{ backgroundColor: hoverCard.color }}>
+            <span className="mt-0.5 flex size-6 flex-shrink-0 items-center justify-center rounded-md text-[color:var(--on-fill,#fff)] [&_svg]:size-3.5" style={{ backgroundColor: hoverCard.color }}>
               <Package />
             </span>
             <div className="flex min-w-0 flex-1 flex-col items-start gap-0.5">
-              <span className="flex-shrink-0 rounded bg-[#e8f4fd] px-1.5 py-0.5 text-[10px] font-semibold text-[#3D8BD0]">{hoverCard.patch.kb}</span>
-              <span className="w-full break-words text-[12.5px] font-semibold leading-snug text-[#364658]">{hoverCard.patch.title}</span>
+              <span className="flex-shrink-0 rounded bg-[color:var(--detail-pill-bg,#e8f4fd)] px-1.5 py-0.5 text-[10px] font-semibold text-[color:var(--detail-accent,#3D8BD0)]">{hoverCard.patch.kb}</span>
+              <span className="w-full break-words text-[12.5px] font-semibold leading-snug text-[color:var(--detail-text,#364658)]">{hoverCard.patch.title}</span>
             </div>
           </div>
-          <div className="mt-2 space-y-1.5 border-t border-[#F0F1F3] pt-2">
+          <div className="mt-2 space-y-1.5 border-t border-[color:var(--detail-border-soft,#F0F1F3)] pt-2">
             {[
               { label: 'Build', value: hoverCard.patch.build },
               { label: 'Severity', value: hoverCard.patch.severity, dot: severityColor(hoverCard.patch.severity) },
               { label: 'Released', value: hoverCard.patch.releaseDate },
             ].map((r) => (
               <div key={r.label} className="flex items-center justify-between gap-3 text-[11.5px]">
-                <span className="flex-shrink-0 text-[#7B8FA5]">{r.label}</span>
-                <span className="flex min-w-0 items-center gap-1.5 font-medium text-[#364658]">
+                <span className="flex-shrink-0 text-[color:var(--detail-text-muted,#7B8FA5)]">{r.label}</span>
+                <span className="flex min-w-0 items-center gap-1.5 font-medium text-[color:var(--detail-text,#364658)]">
                   {r.dot && <span className="size-1.5 flex-shrink-0 rounded-full" style={{ backgroundColor: r.dot }} />}
                   <span className="truncate">{r.value}</span>
                 </span>
@@ -716,7 +716,7 @@ function SupersededGraph({ patchId, patchName, q, expandAllSignal, collapseAllSi
         </div>
         {/* Pointer below the card when the card sits ABOVE the node */}
         {hoverCard.placement === 'above' && (
-          <div className="absolute size-2.5 rotate-45 border-b border-r border-[#E5E7EB] bg-white" style={{ left: hoverCard.arrowLeft - 5, bottom: -5 }} />
+          <div className="absolute size-2.5 rotate-45 border-b border-r border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)]" style={{ left: hoverCard.arrowLeft - 5, bottom: -5 }} />
         )}
       </div>
     )}
@@ -755,23 +755,23 @@ export function PatchSupersededTab({ patchId, patchName }: PatchSupersededTabPro
   if (!hasAny) {
     return (
       <div className="flex min-h-0 flex-1 flex-col items-center justify-center py-16 text-center">
-        <div className="mb-3 inline-flex size-14 items-center justify-center rounded-full bg-[#F5F7FA]">
-          <Layers className="size-6 text-[#9CA3AF]" />
+        <div className="mb-3 inline-flex size-14 items-center justify-center rounded-full bg-[color:var(--detail-surface,#F5F7FA)]">
+          <Layers className="size-6 text-[color:var(--detail-text-faint,#9CA3AF)]" />
         </div>
-        <p className="text-[14px] font-medium text-[#364658]">No supersedence</p>
-        <p className="mt-1 text-[13px] text-[#7B8FA5]">This patch neither replaces nor is replaced by another patch.</p>
+        <p className="text-[14px] font-medium text-[color:var(--detail-text,#364658)]">No supersedence</p>
+        <p className="mt-1 text-[13px] text-[color:var(--detail-text-muted,#7B8FA5)]">This patch neither replaces nor is replaced by another patch.</p>
       </div>
     );
   }
 
   return (
     // Fullscreen = the same toolbar + canvas promoted to a fixed overlay (CMDB map pattern).
-    <div className={isFull ? 'fixed inset-0 z-[10000] flex flex-col bg-white' : 'flex min-h-0 flex-1 flex-col overflow-hidden'}>
+    <div className={isFull ? 'fixed inset-0 z-[10000] flex flex-col bg-[color:var(--page-background-color,#fff)]' : 'flex min-h-0 flex-1 flex-col overflow-hidden'}>
       {/* No toolbar: the map is the whole tab. Full screen moved onto the canvas control
           stack, where fit and zoom already live, so nothing floats above the graph. */}
 
       {/* Canvas */}
-      <div className="relative min-h-0 flex-1 overflow-hidden bg-[#FAFBFC]">
+      <div className="relative min-h-0 flex-1 overflow-hidden bg-[color:var(--detail-surface,#FAFBFC)]">
         <ReactFlowProvider>
           <SupersededGraph
             patchId={patchId}

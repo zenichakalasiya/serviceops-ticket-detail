@@ -22,11 +22,11 @@ import type { Ticket } from './TicketListPage';
 import { openCreatePage, stampOf, str, useCreatedRecords, type CreatedRecord } from './createFormStore';
 
 const STATUS_COLOR: Record<string, string> = {
-  Draft: '#94A3B8', 'Ready to Deploy': '#3D8BD0', 'In Progress': '#F59E0B',
-  Completed: '#22C55E', Cancelled: '#64748B', Expired: '#DC2626',
+  Draft: '#94A3B8', 'Ready to Deploy': 'var(--blue-40,#3D8BD0)', 'In Progress': 'var(--yellow-60,#F59E0B)',
+  Completed: 'var(--green-50,#22C55E)', Cancelled: '#64748B', Expired: 'var(--red-60,#DC2626)',
 };
 const WINDOW_COLOR: Record<string, string> = {
-  'Live now': '#F59E0B', Scheduled: '#3D8BD0', 'Window closed': '#DC2626', 'No window': '#94A3B8',
+  'Live now': 'var(--yellow-60,#F59E0B)', Scheduled: 'var(--detail-accent,#3D8BD0)', 'Window closed': 'var(--red-60,#DC2626)', 'No window': '#94A3B8',
 };
 
 /** One run as a listing row — the mock runs and ones created this session alike. */
@@ -100,22 +100,22 @@ const buildCards = (rows: Ticket[]): StatCard[] => {
   return [
     {
       label: 'Successful', value: done.length, sub: `of ${rows.length} rollouts`,
-      valueColor: done.length ? '#15803D' : undefined,
+      valueColor: done.length ? 'var(--green-70,#15803D)' : undefined,
       filter: [{ field: 'status', condition: 'is', values: ['Completed'] }],
     },
     {
       label: 'In progress', value: running.length, sub: 'running now',
-      valueColor: running.length ? '#B45309' : undefined,
+      valueColor: running.length ? 'var(--orange-80,#B45309)' : undefined,
       filter: [{ field: 'status', condition: 'is', values: ['In Progress'] }],
     },
     {
       label: 'Scheduled', value: queued.length, sub: `${soon} start in next 24h`,
-      valueColor: queued.length ? '#3D8BD0' : undefined,
+      valueColor: queued.length ? 'var(--detail-accent,#3D8BD0)' : undefined,
       filter: [{ field: 'status', condition: 'is', values: ['Ready to Deploy'] }],
     },
     {
       label: 'Expiring in 48h', value: expiring.length, sub: 'window closes soon',
-      valueColor: expiring.length ? '#DC2626' : undefined,
+      valueColor: expiring.length ? 'var(--red-60,#DC2626)' : undefined,
       filter: [{ field: 'x_expiring', condition: 'is', values: ['Yes'] }],
     },
   ];
@@ -140,25 +140,25 @@ const buildDashboard = (rows: Ticket[]): DashConfig => {
 
   const policyRows = [...new Set(rows.map((t) => String((t as any).x_policy)))]
     .map((label) => ({
-      label, value: by((t) => (t as any).x_policy === label), color: '#3D8BD0',
+      label, value: by((t) => (t as any).x_policy === label), color: 'var(--blue-50,#3D8BD0)',
       filter: [{ field: 'x_policy', condition: 'is' as const, values: [label] }],
     }))
     .sort((a, b) => b.value - a.value);
 
   const reach = [...rows]
     .sort((a, b) => Number((b as any).x_endpointCount ?? 0) - Number((a as any).x_endpointCount ?? 0))
-    .map((t) => ({ label: t.id, value: Number((t as any).x_endpointCount ?? 0), color: '#8B5CF6' }));
+    .map((t) => ({ label: t.id, value: Number((t as any).x_endpointCount ?? 0), color: 'var(--purple-60,#8B5CF6)' }));
 
   const done = by((t) => statusOf(t) === 'Completed');
   const missed = by(lapsed);
   const scheduled = Math.max(1, rows.length - by((t) => statusOf(t) === 'Draft'));
   return {
     tiles: [
-      { icon: PlayCircle, color: '#F59E0B', label: 'In progress', value: by((t) => statusOf(t) === 'In Progress'), sub: 'rolling out now', filter: [{ field: 'status', condition: 'is', values: ['In Progress'] }] },
-      { icon: CircleDot, color: '#3D8BD0', label: 'Ready to deploy', value: by((t) => statusOf(t) === 'Ready to Deploy'), sub: 'queued', filter: [{ field: 'status', condition: 'is', values: ['Ready to Deploy'] }] },
-      { icon: Timer, color: '#DC2626', label: 'Missed their window', value: missed, sub: 'expired without completing', filter: [{ field: 'x_lapsed', condition: 'is', values: ['Yes'] }] },
-      { icon: CheckCircle, color: '#22C55E', label: 'Completed', value: done, sub: `of ${rows.length} runs`, filter: [{ field: 'status', condition: 'is', values: ['Completed'] }] },
-      { icon: Package, color: '#8B5CF6', label: 'Packages deployed', value: rows.reduce((a, t) => a + Number((t as any).x_packageCount ?? 0), 0), sub: 'summed across runs' },
+      { icon: PlayCircle, color: 'var(--yellow-60,#F59E0B)', label: 'In progress', value: by((t) => statusOf(t) === 'In Progress'), sub: 'rolling out now', filter: [{ field: 'status', condition: 'is', values: ['In Progress'] }] },
+      { icon: CircleDot, color: 'var(--blue-40,#3D8BD0)', label: 'Ready to deploy', value: by((t) => statusOf(t) === 'Ready to Deploy'), sub: 'queued', filter: [{ field: 'status', condition: 'is', values: ['Ready to Deploy'] }] },
+      { icon: Timer, color: 'var(--red-60,#DC2626)', label: 'Missed their window', value: missed, sub: 'expired without completing', filter: [{ field: 'x_lapsed', condition: 'is', values: ['Yes'] }] },
+      { icon: CheckCircle, color: 'var(--green-50,#22C55E)', label: 'Completed', value: done, sub: `of ${rows.length} runs`, filter: [{ field: 'status', condition: 'is', values: ['Completed'] }] },
+      { icon: Package, color: 'var(--purple-60,#8B5CF6)', label: 'Packages deployed', value: rows.reduce((a, t) => a + Number((t as any).x_packageCount ?? 0), 0), sub: 'summed across runs' },
     ],
     sections: [
       { kind: 'donut', title: 'By status', sub: 'Where every rollout stands', centerLabel: 'Runs', segs: statusSegs },

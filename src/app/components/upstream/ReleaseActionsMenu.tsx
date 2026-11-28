@@ -1,4 +1,4 @@
-/* VENDORED from the upstream prototype (ronak-patel-motadata/ServiceOps-Ticket-Detail-, Oct 2026 sync).
+/* VENDORED from the upstream prototype (ronak-patel-motadata/ServiceOps-Ticket-Detail-, refreshed to f8e6271 on 27 Nov 2026).
    Used ONLY by the detail pages and listings brought in from upstream — this project's own detail
    pages keep their own version in ../. Do not edit to change our pages; edit ../ instead. */
 import { useState, useRef, useEffect } from 'react';
@@ -41,27 +41,27 @@ export function ReleaseActionsMenu({ onOpenApprovalPopup, onRestartOnboarding }:
   }) => (
     <button
       onClick={() => { onClick?.(); close(); }}
-      className="w-full px-4 py-2 text-[13px] text-left hover:bg-[#F9FAFB] text-[#364658] transition-colors flex items-center gap-2"
+      className="w-full px-4 py-2 text-[13px] text-left hover:bg-[color:var(--detail-surface,#F9FAFB)] text-[color:var(--detail-text,#364658)] transition-colors flex items-center gap-2"
     >
-      <span className="text-[#6B7280] flex-shrink-0">{icon}</span>
+      <span className="text-[color:var(--detail-text-secondary,#6B7280)] flex-shrink-0">{icon}</span>
       <span className="flex-1">{label}</span>
       {badge}
     </button>
   );
 
-  const Divider = () => <div className="my-1 border-t border-[#F0F2F5]" />;
+  const Divider = () => <div className="my-1 border-t border-[color:var(--detail-border-soft,#F0F2F5)]" />;
 
   return (
     <div className="relative" ref={actionsMenuRef}>
       <button
         onClick={() => setShowActionsMenu(!showActionsMenu)}
-        className="inline-flex items-center justify-center h-8 w-8 bg-white border border-[#DFE5ED] rounded hover:bg-[#F5F7FA]"
+        className="inline-flex items-center justify-center h-8 w-8 bg-[color:var(--page-background-color,#fff)] border border-[color:var(--detail-border,#DFE5ED)] rounded hover:bg-[color:var(--detail-surface,#F5F7FA)]"
       >
-        <MoreVertical size={16} className="text-[#6b7280]" />
+        <MoreVertical size={16} className="text-[color:var(--detail-text-secondary,#6b7280)]" />
       </button>
 
       {showActionsMenu && (
-        <div className="app-menu absolute right-0 top-full mt-1 w-[180px] bg-white rounded-lg shadow-lg border border-[#DFE5ED] py-1 z-[9999]">
+        <div className="app-menu absolute right-0 top-full mt-1 w-[180px] bg-[color:var(--dropdown-background,#fff)] rounded-lg shadow-lg border border-[color:var(--detail-border,#DFE5ED)] py-1 z-[9999]">
           <Item
             label="Archive"
             icon={

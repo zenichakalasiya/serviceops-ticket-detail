@@ -8,15 +8,15 @@ import { Check, ChevronDown, List, Plus, Search, X } from 'lucide-react';
  * Request Fields accordion and the switch on the portal cards. */
 
 /* Sizes and colours from the Form-rule Figma (node 1663:17995): 32px form fields at 12px on a
-   #DFE5ED border with a 6px radius, grey #7B8FA5 labels, a #F25C4E required star. */
+   #DFE5ED border with a 6px radius, grey #7B8FA5 labels, a var(--red-50,#F25C4E) required star. */
 export const inputCls =
-  'h-8 w-full rounded-md border border-[#DFE5ED] bg-white px-3 text-[12px] text-[#364658] placeholder:text-[#364658]/60 focus:border-[#3D8BD0] focus:outline-none focus:ring-1 focus:ring-[#3D8BD0]';
+  'h-8 w-full rounded-md border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-3 text-[12px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text,#364658)]/60 focus:border-[color:var(--detail-accent,#3D8BD0)] focus:outline-none focus:ring-1 focus:ring-[color:var(--detail-accent,#3D8BD0)]';
 /** The 30px controls inside a condition or action row. */
 export const rowInputCls =
-  'h-[30px] w-full rounded-md border border-[#DFE5ED] bg-white px-2 text-[12px] font-medium text-[#364658] placeholder:font-normal placeholder:text-[#364658]/60 focus:border-[#3D8BD0] focus:outline-none focus:ring-1 focus:ring-[#3D8BD0]';
-export const labelCls = 'mb-1.5 block text-[12px] text-[#7B8FA5]';
+  'h-[30px] w-full rounded-md border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-2 text-[12px] font-medium text-[color:var(--detail-text,#364658)] placeholder:font-normal placeholder:text-[color:var(--detail-text,#364658)]/60 focus:border-[color:var(--detail-accent,#3D8BD0)] focus:outline-none focus:ring-1 focus:ring-[color:var(--detail-accent,#3D8BD0)]';
+export const labelCls = 'mb-1.5 block text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]';
 
-export const Required = () => <span className="text-[#F25C4E]">*</span>;
+export const Required = () => <span className="text-[color:var(--red-50,#F25C4E)]">*</span>;
 
 export function FieldLabel({ children, required }: { children: React.ReactNode; required?: boolean }) {
   return <label className={labelCls}>{children}{required && <> <Required /></>}</label>;
@@ -24,7 +24,7 @@ export function FieldLabel({ children, required }: { children: React.ReactNode; 
 
 export function ErrorText({ children }: { children?: React.ReactNode }) {
   if (!children) return null;
-  return <p data-form-error className="mt-1 text-[11px] text-[#F25C4E]">{children}</p>;
+  return <p data-form-error className="mt-1 text-[11px] text-[color:var(--red-50,#F25C4E)]">{children}</p>;
 }
 
 export interface SelectOption {
@@ -131,7 +131,7 @@ export function RuleSelect({
       style={open && !invalid ? { borderColor: token, color: token } : undefined}
       /* Text, not a chip (the linear-workflow-builder reference): a value is a word in the
          sentence with a dashed underline that says "click me"; unset it is a grey prompt. */
-      className={`inline-flex max-w-full items-baseline border-b border-dashed align-baseline text-[15px] leading-7 transition-colors ${first ? 'border-[#A5BAD0] font-medium text-[#1D2A3E] hover:border-solid' : 'border-[#CBD5E1] font-normal text-[#98A2B3] hover:text-[#64748B]'} ${invalid ? '!border-[#F25C4E] !text-[#DC2626]' : ''} ${wavy ? '!border-transparent underline decoration-[#DC2626] decoration-wavy decoration-[1.5px] underline-offset-[5px]' : ''} ${className}`}
+      className={`inline-flex max-w-full items-baseline border-b border-dashed align-baseline text-[15px] leading-7 transition-colors ${first ? 'border-[color:var(--border-color-hover,#A5BAD0)] font-medium text-[color:var(--page-text-color,#1D2A3E)] hover:border-solid' : 'border-[color:var(--detail-border,#CBD5E1)] font-normal text-[color:var(--detail-text-faint,#98A2B3)] hover:text-[color:var(--detail-text-secondary,#64748B)]'} ${invalid ? '!border-[var(--red-50,#F25C4E)] !text-[color:var(--detail-tag-danger-text,#DC2626)]' : ''} ${wavy ? '!border-transparent underline decoration-[color:var(--detail-tag-danger-text,#DC2626)] decoration-wavy decoration-[1.5px] underline-offset-[5px]' : ''} ${className}`}
     >
       <span className="truncate">{tokenLabel}</span>
     </button>
@@ -145,81 +145,81 @@ export function RuleSelect({
         type="button"
         disabled={disabled}
         onClick={() => setOpen((o) => !o)}
-        className={`flex w-full min-w-0 items-center gap-1 rounded-md border bg-white text-left text-[12px] transition-colors disabled:cursor-not-allowed disabled:bg-[#F9FAFB] disabled:opacity-60 ${compact ? 'h-[30px] px-2 font-medium' : 'h-8 pl-3 pr-2.5'} ${invalid ? 'border-[#F25C4E]' : open ? 'border-[#3D8BD0] ring-1 ring-[#3D8BD0]' : 'border-[#DFE5ED] hover:border-[#CBD5E1]'} ${className}`}
+        className={`flex w-full min-w-0 items-center gap-1 rounded-md border bg-[color:var(--page-background-color,#fff)] text-left text-[12px] transition-colors disabled:cursor-not-allowed disabled:bg-[color:var(--detail-surface,#F9FAFB)] disabled:opacity-60 ${compact ? 'h-[30px] px-2 font-medium' : 'h-8 pl-3 pr-2.5'} ${invalid ? 'border-[color:var(--red-50,#F25C4E)]' : open ? 'border-[color:var(--detail-accent,#3D8BD0)] ring-1 ring-[color:var(--detail-accent,#3D8BD0)]' : 'border-[color:var(--detail-border,#DFE5ED)] hover:border-[color:var(--detail-border,#CBD5E1)]'} ${className}`}
       >
         {first ? (
           <span className="flex min-w-0 flex-1 items-center gap-2">
             {chip ? (
-              <span className="flex min-w-0 items-center gap-1 rounded bg-[rgba(141,58,188,0.12)] py-0 pl-1 pr-2 font-medium text-[#8D3ABC]">
+              <span className="flex min-w-0 items-center gap-1 rounded bg-[rgba(141,58,188,0.12)] py-0 pl-1 pr-2 font-medium text-[color:var(--purple-90,#8D3ABC)]">
                 <List size={12} className="flex-shrink-0 opacity-60" />
                 <span className="truncate">{first.label}</span>
               </span>
             ) : (
               <span className="flex min-w-0 items-center gap-1">
                 {first.avatar && (
-                  <span className="flex size-[18px] flex-shrink-0 items-center justify-center rounded text-[9px] font-semibold text-white" style={{ backgroundColor: first.avatar.color }}>{first.avatar.initials}</span>
+                  <span className="flex size-[18px] flex-shrink-0 items-center justify-center rounded text-[9px] font-semibold text-[color:var(--on-fill,#fff)]" style={{ backgroundColor: first.avatar.color }}>{first.avatar.initials}</span>
                 )}
-                <span className="truncate text-[#364658]">{first.label}</span>
+                <span className="truncate text-[color:var(--detail-text,#364658)]">{first.label}</span>
               </span>
             )}
             {chosen.length > 1 && (
-              <span className="flex-shrink-0 rounded bg-[#EEF2F6] px-1 font-medium text-[#7B8FA5]">+{chosen.length - 1}</span>
+              <span className="flex-shrink-0 rounded bg-[color:var(--detail-segment-active-bg,#EEF2F6)] px-1 font-medium text-[color:var(--detail-text-muted,#7B8FA5)]">+{chosen.length - 1}</span>
             )}
           </span>
         ) : (
-          <span className="flex-1 truncate font-normal text-[#364658]/60">{placeholder}</span>
+          <span className="flex-1 truncate font-normal text-[color:var(--detail-text,#364658)]/60">{placeholder}</span>
         )}
-        <ChevronDown size={compact ? 16 : 18} strokeWidth={1.75} className={`flex-shrink-0 text-[#7B8FA5] transition-transform ${open ? 'rotate-180' : ''}`} />
+        <ChevronDown size={compact ? 16 : 18} strokeWidth={1.75} className={`flex-shrink-0 text-[color:var(--detail-text-muted,#7B8FA5)] transition-transform ${open ? 'rotate-180' : ''}`} />
       </button>
       )}
       {open && pos && createPortal(
         <div
           ref={menu} data-rule-menu
           style={{ left: pos.left, width: pos.width, ...(pos.up ? { bottom: window.innerHeight - pos.top } : { top: pos.top }) }}
-          className="fixed z-[10060] max-h-[300px] overflow-y-auto rounded-lg border border-[#DFE5ED] bg-white py-2 shadow-lg"
+          className="fixed z-[10060] max-h-[300px] overflow-y-auto rounded-lg border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] py-2 shadow-lg"
         >
           {showSearch && (
             <div className="px-3 pb-2">
               <div className="relative">
-                <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-[#9CA3AF]" />
+                <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-[color:var(--detail-text-faint,#9CA3AF)]" />
                 <input
                   autoFocus
                   value={q}
                   onChange={(e) => setQ(e.target.value)}
                   placeholder="Search..."
-                  className="w-full rounded border border-[#E5E7EB] bg-[#F9FAFB] py-2 pl-9 pr-3 text-[13px] text-[#364658] placeholder:text-[#9CA3AF] focus:border-transparent focus:outline-none focus:ring-2 focus:ring-[#3D8BD0]"
+                  className="w-full rounded border border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--detail-surface,#F9FAFB)] py-2 pl-9 pr-3 text-[13px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:border-transparent focus:outline-none focus:ring-2 focus:ring-[color:var(--detail-accent,#3D8BD0)]"
                 />
               </div>
             </div>
           )}
-          {shown.length === 0 && <div className="px-4 py-3 text-[13px] text-[#9CA3AF]">No matches</div>}
+          {shown.length === 0 && <div className="px-4 py-3 text-[13px] text-[color:var(--detail-text-faint,#9CA3AF)]">No matches</div>}
           {shown.map((o) => {
             const head = o.group && o.group !== lastGroup ? o.group : null;
             lastGroup = o.group;
             const on = value.includes(o.value);
             return (
               <div key={o.value}>
-                {head && <div className="px-4 pb-1 pt-2 text-[11px] font-medium uppercase tracking-wide text-[#7B8FA5]">{head}</div>}
+                {head && <div className="px-4 pb-1 pt-2 text-[11px] font-medium uppercase tracking-wide text-[color:var(--detail-text-muted,#7B8FA5)]">{head}</div>}
                 <button
                   type="button"
                   onClick={() => pick(o.value)}
                   onMouseEnter={(e) => setTip(o.tip ? { o, y: e.currentTarget.getBoundingClientRect().top } : null)}
                   onMouseLeave={() => setTip(null)}
-                  className={`flex w-full items-center gap-3 px-4 py-2 text-left transition-colors hover:bg-[#F9FAFB] ${on ? 'bg-[#F8FAFC]' : ''}`}
+                  className={`flex w-full items-center gap-3 px-4 py-2 text-left transition-colors hover:bg-[color:var(--detail-surface,#F9FAFB)] ${on ? 'bg-[color:var(--detail-surface,#F8FAFC)]' : ''}`}
                 >
                   {multi && (
-                    <span className={`flex size-4 flex-shrink-0 items-center justify-center rounded border ${on ? 'border-[#3D8BD0] bg-[#3D8BD0]' : 'border-[#CBD5E1]'}`}>
-                      {on && <Check size={11} className="text-white" strokeWidth={3} />}
+                    <span className={`flex size-4 flex-shrink-0 items-center justify-center rounded border ${on ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)]' : 'border-[color:var(--detail-border,#CBD5E1)]'}`}>
+                      {on && <Check size={11} className="text-[color:var(--on-fill,#fff)]" strokeWidth={3} />}
                     </span>
                   )}
                   {o.avatar && (
-                    <span className="flex size-6 flex-shrink-0 items-center justify-center rounded text-[10px] font-semibold text-white" style={{ backgroundColor: o.avatar.color }}>{o.avatar.initials}</span>
+                    <span className="flex size-6 flex-shrink-0 items-center justify-center rounded text-[10px] font-semibold text-[color:var(--on-fill,#fff)]" style={{ backgroundColor: o.avatar.color }}>{o.avatar.initials}</span>
                   )}
                   <span className="min-w-0 flex-1">
-                    <span className="block truncate text-[13px] text-[#364658]">{o.label}</span>
-                    {o.hint && !o.tip && <span className="block truncate text-[11px] text-[#7B8FA5]">{o.hint}</span>}
+                    <span className="block truncate text-[13px] text-[color:var(--detail-text,#364658)]">{o.label}</span>
+                    {o.hint && !o.tip && <span className="block truncate text-[11px] text-[color:var(--detail-text-muted,#7B8FA5)]">{o.hint}</span>}
                   </span>
-                  {!multi && on && <Check size={14} className="flex-shrink-0 text-[#3D8BD0]" />}
+                  {!multi && on && <Check size={14} className="flex-shrink-0 text-[color:var(--detail-accent,#3D8BD0)]" />}
                 </button>
               </div>
             );
@@ -240,14 +240,14 @@ function OptionTipCard({ o, y, menuLeft, menuWidth }: { o: SelectOption; y: numb
   const x = left ? menuLeft - W - 10 : menuLeft + menuWidth + 10;
   return (
     <div style={{ left: x, top: Math.max(8, y - 6), width: W }}
-      className="pointer-events-none fixed z-[10070] rounded-lg bg-[#364658] px-3.5 py-3 text-white shadow-[0_8px_24px_rgba(15,23,42,0.22)]">
-      <span className={'absolute top-[18px] size-2.5 rotate-45 bg-[#364658] ' + (left ? '-right-[5px]' : '-left-[5px]')} />
-      <div className="text-[12px] text-[#C3CEDB]">{o.label}</div>
+      className="pointer-events-none fixed z-[10070] rounded-lg bg-[color:var(--tooltip-background-color,#364658)] px-3.5 py-3 text-[color:var(--on-fill,#fff)] shadow-[0_8px_24px_rgba(15,23,42,0.22)]">
+      <span className={'absolute top-[18px] size-2.5 rotate-45 bg-[color:var(--tooltip-background-color,#364658)] ' + (left ? '-right-[5px]' : '-left-[5px]')} />
+      <div className="text-[12px] text-[color:var(--input-placeholder-color,#C3CEDB)]">{o.label}</div>
       <div className="mt-0.5 text-[13px] font-semibold leading-[1.45]">{o.tip!.desc}</div>
       {o.tip!.example && (
         <div className="mt-2.5 border-l border-white/25 pl-2.5">
-          <div className="text-[12px] text-[#C3CEDB]">Example</div>
-          <div className="mt-0.5 text-[12px] leading-[1.45] text-white/90">{o.tip!.example}</div>
+          <div className="text-[12px] text-[color:var(--input-placeholder-color,#C3CEDB)]">Example</div>
+          <div className="mt-0.5 text-[12px] leading-[1.45] text-[color:var(--on-fill,#fff)]/90">{o.tip!.example}</div>
         </div>
       )}
     </div>
@@ -265,9 +265,9 @@ export function ToggleSwitch({ on, onChange, title, disabled, size }: { on: bool
       title={title}
       disabled={disabled}
       onClick={() => onChange(!on)}
-      className={`relative inline-flex flex-shrink-0 items-center rounded-full transition-colors disabled:opacity-50 ${lg ? 'h-6 w-11' : 'h-[18px] w-[34px]'} ${on ? 'bg-[#3D8BD0]' : 'bg-[#CBD5E1]'}`}
+      className={`relative inline-flex flex-shrink-0 items-center rounded-full transition-colors disabled:opacity-50 ${lg ? 'h-6 w-11' : 'h-[18px] w-[34px]'} ${on ? 'bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)]' : 'bg-[color:var(--border-color-hover,#CBD5E1)]'}`}
     >
-      <span className={`inline-block rounded-full bg-white shadow transition-transform ${lg ? 'size-5' : 'size-[14px]'} ${on ? (lg ? 'translate-x-[22px]' : 'translate-x-[18px]') : 'translate-x-[2px]'}`} />
+      <span className={`inline-block rounded-full bg-[color:var(--page-background-color,#fff)] shadow transition-transform ${lg ? 'size-5' : 'size-[14px]'} ${on ? (lg ? 'translate-x-[22px]' : 'translate-x-[18px]') : 'translate-x-[2px]'}`} />
     </button>
   );
 }
@@ -285,9 +285,9 @@ export function TagEditor({ tags, onChange, invalid, addLabel = 'Add tag', place
   return (
     <div className="flex flex-wrap items-center gap-2">
       {tags.map((t) => (
-        <span key={t} className="inline-flex items-center gap-1 rounded-md bg-[#F3F4F6] px-2 py-0.5 text-[12px] text-[#364658]">
+        <span key={t} className="inline-flex items-center gap-1 rounded-md bg-[color:var(--detail-segment-active-bg,#F3F4F6)] px-2 py-0.5 text-[12px] text-[color:var(--detail-text,#364658)]">
           {t}
-          <button type="button" onClick={() => onChange(tags.filter((x) => x !== t))} className="text-[#7B8FA5] hover:text-[#2563EB]"><X size={12} /></button>
+          <button type="button" onClick={() => onChange(tags.filter((x) => x !== t))} className="text-[color:var(--detail-text-muted,#7B8FA5)] hover:text-[color:var(--detail-accent,#2563EB)]"><X size={12} /></button>
         </span>
       ))}
       {adding ? (
@@ -301,13 +301,13 @@ export function TagEditor({ tags, onChange, invalid, addLabel = 'Add tag', place
           }}
           onBlur={() => { commit(); setAdding(false); }}
           placeholder={placeholder}
-          className="h-7 w-[180px] rounded border border-[#d1d5db] px-2 text-[12px] text-[#364658] placeholder:text-[#9ca3af] focus:border-[#3D8BD0] focus:outline-none focus:ring-1 focus:ring-[#3D8BD0]"
+          className="h-7 w-[180px] rounded border border-[color:var(--detail-border,#d1d5db)] px-2 text-[12px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9ca3af)] focus:border-[color:var(--detail-accent,#3D8BD0)] focus:outline-none focus:ring-1 focus:ring-[color:var(--detail-accent,#3D8BD0)]"
         />
       ) : (
         <button
           type="button"
           onClick={() => setAdding(true)}
-          className={`inline-flex h-6 items-center gap-1 rounded-md bg-[#E9EDF3] pl-1.5 pr-2 text-[12px] font-medium transition-colors hover:bg-[#DFE5ED] ${invalid ? 'text-[#F25C4E] ring-1 ring-[#F25C4E]' : 'text-[#18181B]'}`}
+          className={`inline-flex h-6 items-center gap-1 rounded-md bg-[color:var(--detail-segment-active-bg,#E9EDF3)] pl-1.5 pr-2 text-[12px] font-medium transition-colors hover:bg-[color:var(--neutral-lighter,#DFE5ED)] ${invalid ? 'text-[color:var(--red-50,#F25C4E)] ring-1 ring-[color:var(--red-50,#F25C4E)]' : 'text-[color:var(--page-text-color,#18181B)]'}`}
         >
           <Plus size={14} /> {addLabel}
         </button>
@@ -326,10 +326,10 @@ export function StatusToggle({ on, onChange, disabled, title }: { on: boolean; o
       disabled={disabled}
       title={title}
       onClick={() => onChange(!on)}
-      className="relative h-5 w-[47px] flex-shrink-0 rounded-full border border-[#DEE5ED] bg-white transition-colors disabled:cursor-not-allowed disabled:opacity-50"
+      className="relative h-5 w-[47px] flex-shrink-0 rounded-full border border-[color:var(--detail-border,#DEE5ED)] bg-[color:var(--page-background-color,#fff)] transition-colors disabled:cursor-not-allowed disabled:opacity-50"
     >
-      <span className={`absolute top-1/2 -translate-y-1/2 text-[10px] leading-none text-[#A5BAD0] ${on ? 'left-[7px]' : 'right-[6px]'}`}>{on ? 'ON' : 'OFF'}</span>
-      <span className={`absolute top-[2px] size-[14px] rounded-full shadow-[0_2px_2px_rgba(0,0,0,0.1)] transition-all ${on ? 'left-[29px] bg-[#89C540]' : 'left-[3px] bg-[#A5BAD0]'}`} />
+      <span className={`absolute top-1/2 -translate-y-1/2 text-[10px] leading-none text-[color:var(--input-placeholder-color,#A5BAD0)] ${on ? 'left-[7px]' : 'right-[6px]'}`}>{on ? 'ON' : 'OFF'}</span>
+      <span className={`absolute top-[2px] size-[14px] rounded-full shadow-[0_2px_2px_rgba(0,0,0,0.1)] transition-all ${on ? 'left-[29px] bg-[color:var(--lime-50,#89C540)]' : 'left-[3px] bg-[color:var(--border-color-hover,#A5BAD0)]'}`} />
     </button>
   );
 }

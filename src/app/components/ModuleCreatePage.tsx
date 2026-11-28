@@ -87,22 +87,22 @@ const CATALOG: { id: string; name: string; type: string; maker: string; price: n
 ];
 const money = (n: number) => n.toLocaleString('en-IN', { maximumFractionDigits: 2 });
 
-const pill = (id: string) => <span className="flex-shrink-0 whitespace-nowrap rounded bg-[#e8f4fd] px-1.5 py-0.5 text-[11px] font-medium text-[#3D8BD0]">{id}</span>;
-const greyPill = (id: string) => <span className="flex-shrink-0 whitespace-nowrap rounded bg-[#EEF2F6] px-1.5 py-0.5 text-[11px] font-medium text-[#364658]">{id}</span>;
-const sevDot = (s: string) => ({ Critical: '#DC2626', Important: '#F97316', Moderate: '#EAB308', Low: '#22C55E' } as Record<string, string>)[s] ?? '#94A3B8';
-const agentDot = () => <span className="size-2 flex-shrink-0 rounded-full bg-[#F5C518]" />;
+const pill = (id: string) => <span className="flex-shrink-0 whitespace-nowrap rounded bg-[color:var(--detail-pill-bg,#e8f4fd)] px-1.5 py-0.5 text-[11px] font-medium text-[color:var(--detail-accent,#3D8BD0)]">{id}</span>;
+const greyPill = (id: string) => <span className="flex-shrink-0 whitespace-nowrap rounded bg-[color:var(--detail-segment-active-bg,#EEF2F6)] px-1.5 py-0.5 text-[11px] font-medium text-[color:var(--detail-text,#364658)]">{id}</span>;
+const sevDot = (s: string) => ({ Critical: 'var(--red-60,#DC2626)', Important: 'var(--orange-65,#F97316)', Moderate: 'var(--yellow-60,#EAB308)', Low: 'var(--green-50,#22C55E)' } as Record<string, string>)[s] ?? '#94A3B8';
+const agentDot = () => <span className="size-2 flex-shrink-0 rounded-full bg-[color:var(--yellow-60-fill,#F5C518)]" />;
 
 /** A borderless table inside a TargetBox. */
 function BoxTable({ heads, widths, minW = 620, children }: { heads: string[]; widths?: string[]; minW?: number; children: React.ReactNode }) {
   return (
     <table className="w-full table-fixed" style={{ minWidth: minW }}>
       {widths && <colgroup>{widths.map((w, i) => <col key={i} style={w ? { width: w } : undefined} />)}</colgroup>}
-      <thead><tr className="border-b border-[#EEF1F4]">{heads.map((h, i) => <th key={i} className={thCls}>{h}</th>)}</tr></thead>
-      <tbody className="divide-y divide-[#EEF1F4]">{children}</tbody>
+      <thead><tr className="border-b border-[color:var(--detail-border-soft,#EEF1F4)]">{heads.map((h, i) => <th key={i} className={thCls}>{h}</th>)}</tr></thead>
+      <tbody className="divide-y divide-[color:var(--detail-border-soft,#EEF1F4)]">{children}</tbody>
     </table>
   );
 }
-const td = 'px-4 py-2.5 text-[13px] text-[#64748B]';
+const td = 'px-4 py-2.5 text-[13px] text-[color:var(--detail-text-secondary,#64748B)]';
 
 /* ── What the record boxes pick from, with the columns 172.16.15.185 shows (read 29 Oct 2026).
       ONE column set per record kind, used by the box on the form AND by its side drawer, so the
@@ -138,7 +138,7 @@ const AUTO_APPLICATIONS = [
   { id: 'APP-12', name: 'Windows 11 GDR-DU', type: 'OS' },
 ];
 const APP_COLS: Col<(typeof OS_APPLICATIONS)[number]>[] = [
-  { h: 'Name', c: (a) => <span className="text-[13px] text-[#364658]">{a.name}</span> },
+  { h: 'Name', c: (a) => <span className="text-[13px] text-[color:var(--detail-text,#364658)]">{a.name}</span> },
   { h: 'Type', w: '24%', c: (a) => a.type },
 ];
 
@@ -147,7 +147,7 @@ const APP_COLS: Col<(typeof OS_APPLICATIONS)[number]>[] = [
 const PACKAGES = PACKAGES_185;
 const PKG_COLS: Col<(typeof PACKAGES)[number]>[] = [
   { h: 'Packages ID', w: '16%', c: (p) => greyPill(p.id) },
-  { h: 'Name', c: (p) => <span className="text-[13px] text-[#364658]">{p.name}</span> },
+  { h: 'Name', c: (p) => <span className="text-[13px] text-[color:var(--detail-text,#364658)]">{p.name}</span> },
   { h: 'Architecture', w: '16%', c: (p) => p.arch },
   { h: 'Packages Type', w: '17%', c: (p) => p.type },
 ];
@@ -155,7 +155,7 @@ const PKG_COLS: Col<(typeof PACKAGES)[number]>[] = [
 /* Registry Deployment › Registry Templates — 185: Name · Description. */
 const REGISTRY_TEMPLATES = REGISTRY_TEMPLATES_185;
 const REG_COLS: Col<(typeof REGISTRY_TEMPLATES)[number]>[] = [
-  { h: 'Name', w: '38%', c: (r) => <span className="text-[13px] text-[#364658]">{r.name}</span> },
+  { h: 'Name', w: '38%', c: (r) => <span className="text-[13px] text-[color:var(--detail-text,#364658)]">{r.name}</span> },
   { h: 'Description', c: (r) => r.description },
 ];
 
@@ -164,10 +164,10 @@ const REG_COLS: Col<(typeof REGISTRY_TEMPLATES)[number]>[] = [
 type PatchRow = (typeof PATCHES_185)[number];
 const PATCH_COLS: Col<PatchRow>[] = [
   { h: 'ID', w: '96px', c: (p) => greyPill(p.id) },
-  { h: 'Name', w: '300px', c: (p) => <span className="text-[13px] text-[#364658]">{clip(p.name, 290)}</span> },
+  { h: 'Name', w: '300px', c: (p) => <span className="text-[13px] text-[color:var(--detail-text,#364658)]">{clip(p.name, 290)}</span> },
   { h: 'Patch Category', w: '140px', c: (p) => nowrap(p.category) },
   { h: 'Severity', w: '110px', c: (p) => <span className="inline-flex items-center gap-1.5 whitespace-nowrap"><span className="size-2 rounded-full" style={{ backgroundColor: sevDot(p.severity) }} />{p.severity}</span> },
-  { h: 'Approval Status', w: '130px', c: (p) => <span className="inline-flex items-center gap-1.5 whitespace-nowrap"><span className="size-2 rounded-full" style={{ backgroundColor: p.approval === 'Approved' ? '#22C55E' : '#94A3B8' }} />{p.approval}</span> },
+  { h: 'Approval Status', w: '130px', c: (p) => <span className="inline-flex items-center gap-1.5 whitespace-nowrap"><span className="size-2 rounded-full" style={{ backgroundColor: p.approval === 'Approved' ? 'var(--green-50,#22C55E)' : 'var(--neutral-light,#94A3B8)' }} />{p.approval}</span> },
   { h: 'Application', w: '190px', c: (p) => clip(p.application, 180) },
   { h: 'Release Date', w: '190px', c: (p) => nowrap(p.releaseDate) },
   { h: 'KB Number', w: '100px', c: (p) => <span className="tabular-nums">{p.kb}</span> },
@@ -181,7 +181,7 @@ const patchKb = (p: PatchRow) => p.kb;
 const officeRow = (o: string) => OFFICES_185.find((x) => x.id === o) ?? { id: o, comm: '---', dsIp: '---', port: '---', managed: 0 };
 type OfficeRow = ReturnType<typeof officeRow>;
 const OFFICE_PICK_COLS: Col<OfficeRow>[] = [
-  { h: 'Name', c: (o) => <span className="flex items-center gap-2"><Building2 size={15} className="flex-shrink-0 text-[#7B8FA5]" /><span className="whitespace-nowrap text-[13px] text-[#364658]">{o.id}</span></span> },
+  { h: 'Name', c: (o) => <span className="flex items-center gap-2"><Building2 size={15} className="flex-shrink-0 text-[color:var(--detail-text-muted,#7B8FA5)]" /><span className="whitespace-nowrap text-[13px] text-[color:var(--detail-text,#364658)]">{o.id}</span></span> },
   { h: 'Communication Type', w: '18%', c: (o) => nowrap(o.comm) },
   { h: 'Distribution Server IP', w: '19%', c: (o) => <span className="tabular-nums">{o.dsIp}</span> },
   { h: 'Port', w: '9%', c: (o) => o.port },
@@ -206,7 +206,7 @@ const EP_COLS: Col<EndpointRow>[] = [
   { h: 'Service Pack', w: '100px', c: (c) => c.servicePack },
   { h: 'Architecture', w: '100px', c: (c) => nowrap(c.architecture) },
   { h: 'Reboot Required', w: '120px', c: (c) => c.reboot },
-  { h: 'Remote Office', w: '140px', c: (c) => <span className="whitespace-nowrap rounded-sm bg-[#EEF2F6] px-1.5 py-0.5 text-[12px] text-[#364658]">{c.office}</span> },
+  { h: 'Remote Office', w: '140px', c: (c) => <span className="whitespace-nowrap rounded-sm bg-[color:var(--detail-segment-active-bg,#EEF2F6)] px-1.5 py-0.5 text-[12px] text-[color:var(--detail-text,#364658)]">{c.office}</span> },
 ];
 
 /* Link Assets — 185's drawer: an Asset Type choice, then Name · Asset Type · Status · Host Name ·
@@ -221,7 +221,7 @@ const assetPool = (): AssetRow[] => [
 const ASSET_COLS: Col<AssetRow>[] = [
   { h: 'Name', w: '280px', c: (a) => <span className="flex min-w-0 items-center gap-2">{greyPill(a.id)}{clip(a.name, 190)}</span> },
   { h: 'Asset Type', w: '140px', c: (a) => nowrap(a.assetType) },
-  { h: 'Status', w: '110px', c: (a) => <span className="inline-flex items-center gap-1.5 whitespace-nowrap"><span className="size-2 rounded-full bg-[#22C55E]" />{a.status}</span> },
+  { h: 'Status', w: '110px', c: (a) => <span className="inline-flex items-center gap-1.5 whitespace-nowrap"><span className="size-2 rounded-full bg-[color:var(--green-50,#22C55E)]" />{a.status}</span> },
   { h: 'Host Name', w: '150px', c: (a) => clip(dash(a.hostName), 140) },
   { h: 'IP Address', w: '120px', c: (a) => <span className="tabular-nums">{dash(a.ipAddress)}</span> },
   { h: 'Used By', w: '160px', c: (a) => clip(dash(a.usedBy), 150) },
@@ -232,7 +232,7 @@ type CiRow = (typeof CIS_185)[number];
 const CI_COLS: Col<CiRow>[] = [
   { h: 'Name', w: '260px', c: (c) => <span className="flex min-w-0 items-center gap-2">{greyPill(c.id)}{clip(c.name, 170)}</span> },
   { h: 'CI Type', w: '150px', c: (c) => nowrap(c.ciType) },
-  { h: 'Status', w: '130px', c: (c) => <span className="inline-flex items-center gap-1.5 whitespace-nowrap"><span className="size-2 rounded-full bg-[#64748B]" />{c.status}</span> },
+  { h: 'Status', w: '130px', c: (c) => <span className="inline-flex items-center gap-1.5 whitespace-nowrap"><span className="size-2 rounded-full bg-[color:var(--neutral-light,#64748B)]" />{c.status}</span> },
   { h: 'Host Name', w: '160px', c: (c) => clip(dash(c.hostName), 150) },
   { h: 'IP Address', w: '120px', c: (c) => <span className="tabular-nums">{dash(c.ipAddress)}</span> },
   { h: 'Created Date', w: '190px', c: (c) => nowrap(c.createdDate) },
@@ -246,7 +246,7 @@ type SwRow = (typeof softwareAssets)[number];
 const SW_COLS: Col<SwRow>[] = [
   { h: 'Name', w: '280px', c: (a) => <span className="flex min-w-0 items-center gap-2">{greyPill(a.id)}{clip(a.name, 190)}</span> },
   { h: 'Asset Type', w: '120px', c: (a) => nowrap(a.assetType) },
-  { h: 'Status', w: '100px', c: (a) => <span className="inline-flex items-center gap-1.5 whitespace-nowrap"><span className="size-2 rounded-full bg-[#22C55E]" />{a.status}</span> },
+  { h: 'Status', w: '100px', c: (a) => <span className="inline-flex items-center gap-1.5 whitespace-nowrap"><span className="size-2 rounded-full bg-[color:var(--green-50,#22C55E)]" />{a.status}</span> },
   { h: 'Version', w: '130px', c: (a) => clip(a.version, 120) },
   { h: 'Software Type', w: '120px', c: (a) => nowrap(a.softwareType) },
   { h: 'Managed By Group', w: '160px', c: (a) => clip(a.managedByGroup, 150) },
@@ -260,7 +260,7 @@ const SW_COLS: Col<SwRow>[] = [
 /* The email fields suggest the people list — the value is the address, the row reads "Name (email)". */
 const EMAIL_PEOPLE = PEOPLE_185.filter((p) => p.email.includes('@')).map((p) => ({ value: p.email, label: p.name, sub: p.email, kind: 'person' as const, initials: p.initials }));
 
-const toPicker = <T,>(cols: Col<T>[]): PickerColumn<T & { id: string }>[] => cols.map((c) => ({ header: c.h, cell: (r) => <span className="text-[13px] text-[#364658]">{c.c(r)}</span> }));
+const toPicker = <T,>(cols: Col<T>[]): PickerColumn<T & { id: string }>[] => cols.map((c) => ({ header: c.h, cell: (r) => <span className="text-[13px] text-[color:var(--detail-text,#364658)]">{c.c(r)}</span> }));
 
 /** The chosen records in a box: the drawer's columns, plus Actions (remove). Columns given in px
  *  set the table's minimum width, so a wide set scrolls sideways inside the box. */
@@ -424,7 +424,7 @@ export function ModuleCreatePage({ spec, target, onClose, embedded }: { spec: Mo
     /* A template's fills can be undone: a small icon at the label's right end, not a link under the field. */
     const action = f.fills && val ? (
       <Tooltip><TooltipTrigger asChild>
-        <button type="button" aria-label="Reset to default" onClick={() => setV(initialValues(spec, target.preset))} className="flex size-6 items-center justify-center rounded text-[#7B8FA5] transition-colors hover:bg-[#EEF2F6] hover:text-[#3D8BD0]"><RotateCcw size={13} /></button>
+        <button type="button" aria-label="Reset to default" onClick={() => setV(initialValues(spec, target.preset))} className="flex size-6 items-center justify-center rounded text-[color:var(--detail-text-muted,#7B8FA5)] transition-colors hover:bg-[color:var(--detail-segment-active-bg,#EEF2F6)] hover:text-[color:var(--detail-accent,#3D8BD0)]"><RotateCcw size={13} /></button>
       </TooltipTrigger><TooltipContent side="top">Reset to default</TooltipContent></Tooltip>
     ) : undefined;
     const wide = f.wide || f.kind === 'rich' || f.kind === 'files' || f.kind === 'tags' || f.kind === 'emails' || f.kind === 'textarea';
@@ -436,10 +436,10 @@ export function ModuleCreatePage({ spec, target, onClose, embedded }: { spec: Mo
         control = <div className="flex h-8 items-center"><ToggleSwitch on={!!val} onChange={(on) => set(f.key, on)} title={f.label} /></div>;
         break;
       case 'text':
-        control = <input value={(val as string) ?? ''} onChange={(e) => set(f.key, e.target.value)} placeholder={f.placeholder ?? f.label} className={`${inputCls} ${bad ? '!border-[#F25C4E]' : ''}`} />;
+        control = <input value={(val as string) ?? ''} onChange={(e) => set(f.key, e.target.value)} placeholder={f.placeholder ?? f.label} className={`${inputCls} ${bad ? '!border-[var(--red-50,#F25C4E)]' : ''}`} />;
         break;
       case 'number':
-        control = <input type="number" min={0} value={(val as string) ?? ''} onChange={(e) => set(f.key, e.target.value)} placeholder={f.placeholder ?? '0'} className={`${inputCls} ${bad ? '!border-[#F25C4E]' : ''}`} />;
+        control = <input type="number" min={0} value={(val as string) ?? ''} onChange={(e) => set(f.key, e.target.value)} placeholder={f.placeholder ?? '0'} className={`${inputCls} ${bad ? '!border-[var(--red-50,#F25C4E)]' : ''}`} />;
         break;
       case 'list': {
         /* 185's License Key: one input per key and a + under them for another. */
@@ -453,13 +453,13 @@ export function ModuleCreatePage({ spec, target, onClose, embedded }: { spec: Mo
                 {items.length > 1 && <RemoveBtn onClick={() => set(f.key, items.filter((_, j) => j !== i))} />}
               </div>
             ))}
-            <button type="button" onClick={() => set(f.key, [...items, ''])} className="inline-flex items-center gap-1 text-[12px] font-medium text-[#3D8BD0] hover:underline"><Plus size={13} /> Add another key</button>
+            <button type="button" onClick={() => set(f.key, [...items, ''])} className="inline-flex items-center gap-1 text-[12px] font-medium text-[color:var(--page-link-color,#3D8BD0)] hover:underline"><Plus size={13} /> Add another key</button>
           </div>
         );
         break;
       }
       case 'textarea':
-        control = <textarea value={(val as string) ?? ''} onChange={(e) => set(f.key, e.target.value)} placeholder={f.placeholder ?? `Write ${f.label.toLowerCase()}`} rows={3} className={`${inputCls} h-auto resize-y py-2 leading-[18px] ${bad ? '!border-[#F25C4E]' : ''}`} />;
+        control = <textarea value={(val as string) ?? ''} onChange={(e) => set(f.key, e.target.value)} placeholder={f.placeholder ?? `Write ${f.label.toLowerCase()}`} rows={3} className={`${inputCls} h-auto resize-y py-2 leading-[18px] ${bad ? '!border-[var(--red-50,#F25C4E)]' : ''}`} />;
         break;
       case 'rich':
         control = <RichTextField value={(val as string) ?? ''} onChange={(t) => set(f.key, t)} tall={f.key === 'content'} invalid={bad} placeholder={f.key === 'content' ? 'Write the article' : undefined} />;
@@ -467,7 +467,7 @@ export function ModuleCreatePage({ spec, target, onClose, embedded }: { spec: Mo
       case 'date':
       case 'datetime':
       case 'time':
-        control = <input type={f.kind === 'date' ? 'date' : f.kind === 'time' ? 'time' : 'datetime-local'} value={(val as string) ?? ''} onChange={(e) => set(f.key, e.target.value)} className={`${inputCls} ${bad ? '!border-[#F25C4E]' : ''}`} />;
+        control = <input type={f.kind === 'date' ? 'date' : f.kind === 'time' ? 'time' : 'datetime-local'} value={(val as string) ?? ''} onChange={(e) => set(f.key, e.target.value)} className={`${inputCls} ${bad ? '!border-[var(--red-50,#F25C4E)]' : ''}`} />;
         break;
       case 'select':
       case 'person':
@@ -571,7 +571,7 @@ export function ModuleCreatePage({ spec, target, onClose, embedded }: { spec: Mo
               </Paginated>
             </TargetBox>
             {resolved.size > 0 && (
-              <p className="flex items-center gap-1.5 text-[12px] text-[#64748B]"><Info size={13} className="flex-shrink-0 text-[#7B8FA5]" /><span><span className="font-semibold text-[#364658]">{resolved.size}</span> endpoint{resolved.size === 1 ? '' : 's'} will be targeted</span></p>
+              <p className="flex items-center gap-1.5 text-[12px] text-[color:var(--detail-text-secondary,#64748B)]"><Info size={13} className="flex-shrink-0 text-[color:var(--detail-text-muted,#7B8FA5)]" /><span><span className="font-semibold text-[color:var(--detail-text,#364658)]">{resolved.size}</span> endpoint{resolved.size === 1 ? '' : 's'} will be targeted</span></p>
             )}
           </div>
         );
@@ -584,7 +584,7 @@ export function ModuleCreatePage({ spec, target, onClose, embedded }: { spec: Mo
               <BoxTable heads={['OS Image', 'Platform', 'Architecture', 'Size', '']} widths={['', '16%', '16%', '12%', '48px']}>
                 {imgs.map((i) => (
                   <tr key={i.id} className="group/row">
-                    <td className="px-4 py-2.5"><span className="flex min-w-0 items-center gap-2">{pill(i.id)}<span className="truncate text-[13px] text-[#364658]">{i.title}</span></span></td>
+                    <td className="px-4 py-2.5"><span className="flex min-w-0 items-center gap-2">{pill(i.id)}<span className="truncate text-[13px] text-[color:var(--detail-text,#364658)]">{i.title}</span></span></td>
                     <td className={td}>{i.platform}</td><td className={td}>{i.architecture}</td><td className={`${td} tabular-nums`}>{i.size}</td>
                     <td className="px-2 py-1.5 text-right"><RemoveBtn onClick={() => remove('osImage', i.id)} /></td>
                   </tr>
@@ -627,23 +627,23 @@ export function ModuleCreatePage({ spec, target, onClose, embedded }: { spec: Mo
         const net = items.reduce((s, it) => s + (Number(it.qty) || 0) * (Number(it.price) || 0), 0);
         const tax = items.reduce((s, it) => s + (Number(it.qty) || 0) * (Number(it.price) || 0) * ((Number(it.tax) || 0) / 100), 0);
         const cur = String(v.currency ?? 'INR');
-        const cell = 'h-8 w-full rounded border border-[#DFE5ED] bg-white px-2 text-right text-[12px] tabular-nums text-[#364658] focus:border-[#3D8BD0] focus:outline-none focus:ring-1 focus:ring-[#3D8BD0]';
+        const cell = 'h-8 w-full rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-2 text-right text-[12px] tabular-nums text-[color:var(--detail-text,#364658)] focus:border-[color:var(--detail-accent,#3D8BD0)] focus:outline-none focus:ring-1 focus:ring-[color:var(--detail-accent,#3D8BD0)]';
         return (
           <TargetBox title="Items" count={items.length} addLabel="Add Items" onAdd={() => setPicker('items')} addReason={!v.vendor || !v.currency ? 'Choose the vendor and currency first' : undefined} emptyArt={<EmptyItemsArt />} emptyText={!v.vendor || !v.currency ? 'Choose the vendor and currency above first — the products listed are that vendor’s.' : 'No items yet — add what you are buying. Quantity, price and tax can be changed on each line.'}>
             <BoxTable heads={['Product', 'Quantity', `Price (${cur})`, 'Tax (%)', `Amount (${cur})`, '']} widths={['', '11%', '17%', '11%', '17%', '48px']} minW={760}>
               {items.map((it) => (
                 <tr key={it.id} className="group/row">
-                  <td className="px-4 py-2"><span className="block truncate text-[13px] text-[#364658]" title={it.name}>{it.name}</span></td>
+                  <td className="px-4 py-2"><span className="block truncate text-[13px] text-[color:var(--detail-text,#364658)]" title={it.name}>{it.name}</span></td>
                   <td className="px-2 py-2"><input type="number" min={1} value={it.qty} onChange={(e) => setItem(it.id, { qty: e.target.value })} className={cell} /></td>
                   <td className="px-2 py-2"><input type="number" min={0} value={it.price} onChange={(e) => setItem(it.id, { price: e.target.value })} className={cell} /></td>
                   <td className="px-2 py-2"><input type="number" min={0} value={it.tax} onChange={(e) => setItem(it.id, { tax: e.target.value })} className={cell} /></td>
-                  <td className="px-4 py-2 text-right text-[13px] font-medium tabular-nums text-[#364658]">{money((Number(it.qty) || 0) * (Number(it.price) || 0) * (1 + (Number(it.tax) || 0) / 100))}</td>
+                  <td className="px-4 py-2 text-right text-[13px] font-medium tabular-nums text-[color:var(--detail-text,#364658)]">{money((Number(it.qty) || 0) * (Number(it.price) || 0) * (1 + (Number(it.tax) || 0) / 100))}</td>
                   <td className="px-2 py-1.5 text-right"><RemoveBtn onClick={() => set('items', items.filter((x) => x.id !== it.id))} /></td>
                 </tr>
               ))}
-              <tr className="bg-[#F9FAFB]">
-                <td colSpan={4} className="px-4 py-2.5 text-right text-[12px] text-[#64748B]">Sub total {money(net)} · Tax {money(tax)}</td>
-                <td className="px-4 py-2.5 text-right text-[13px] font-semibold tabular-nums text-[#364658]">{money(net + tax)}</td>
+              <tr className="bg-[color:var(--detail-surface,#F9FAFB)]">
+                <td colSpan={4} className="px-4 py-2.5 text-right text-[12px] text-[color:var(--detail-text-secondary,#64748B)]">Sub total {money(net)} · Tax {money(tax)}</td>
+                <td className="px-4 py-2.5 text-right text-[13px] font-semibold tabular-nums text-[color:var(--detail-text,#364658)]">{money(net + tax)}</td>
                 <td />
               </tr>
             </BoxTable>
@@ -668,10 +668,10 @@ export function ModuleCreatePage({ spec, target, onClose, embedded }: { spec: Mo
             <div className="space-y-2 p-4">
               {conds.map((c, i) => (
                 <div key={c.id} className="group/row flex items-center gap-2">
-                  <span className="w-[44px] flex-shrink-0 text-[12px] font-medium text-[#7B8FA5]">{i === 0 ? 'Where' : 'And'}</span>
+                  <span className="w-[44px] flex-shrink-0 text-[12px] font-medium text-[color:var(--detail-text-muted,#7B8FA5)]">{i === 0 ? 'Where' : 'And'}</span>
                   <div className="w-[34%] min-w-0"><RuleSelect className="!rounded" searchable value={c.field ? [c.field] : []} options={fields.map((x) => ({ value: x, label: x }))} onChange={(x) => setC(c.id, { field: x[0] ?? '' })} placeholder="Field" /></div>
                   <div className="w-[22%] min-w-0"><RuleSelect className="!rounded" value={[c.op]} options={CONDITION_OPERATORS.map((x) => ({ value: x, label: x }))} onChange={(x) => setC(c.id, { op: x[0] ?? 'is' })} /></div>
-                  <input value={c.value} disabled={c.op.includes('empty')} onChange={(e) => setC(c.id, { value: e.target.value })} placeholder="Value" className={`${inputCls} min-w-0 flex-1 disabled:bg-[#F9FAFB]`} />
+                  <input value={c.value} disabled={c.op.includes('empty')} onChange={(e) => setC(c.id, { value: e.target.value })} placeholder="Value" className={`${inputCls} min-w-0 flex-1 disabled:bg-[color:var(--detail-surface,#F9FAFB)]`} />
                   <RemoveBtn onClick={() => set('conditions', conds.filter((x) => x.id !== c.id))} />
                 </div>
               ))}
@@ -688,11 +688,11 @@ export function ModuleCreatePage({ spec, target, onClose, embedded }: { spec: Mo
               {cols.map((c, i) => (
                 <tr key={c} className="group/row">
                   <td className={`${td} tabular-nums`}>{i + 1}</td>
-                  <td className="px-4 py-2.5 text-[13px] text-[#364658]">{c}</td>
+                  <td className="px-4 py-2.5 text-[13px] text-[color:var(--detail-text,#364658)]">{c}</td>
                   <td className="px-2 py-1.5">
                     <span className="flex items-center justify-end gap-0.5">
-                      <button type="button" title="Move up" disabled={i === 0} onClick={() => move(i, -1)} className="inline-flex size-7 items-center justify-center rounded text-[#7B8FA5] hover:bg-[#EEF2F6] disabled:opacity-30"><ArrowUp size={14} /></button>
-                      <button type="button" title="Move down" disabled={i === cols.length - 1} onClick={() => move(i, 1)} className="inline-flex size-7 items-center justify-center rounded text-[#7B8FA5] hover:bg-[#EEF2F6] disabled:opacity-30"><ArrowDown size={14} /></button>
+                      <button type="button" title="Move up" disabled={i === 0} onClick={() => move(i, -1)} className="inline-flex size-7 items-center justify-center rounded text-[color:var(--detail-text-muted,#7B8FA5)] hover:bg-[color:var(--detail-segment-active-bg,#EEF2F6)] disabled:opacity-30"><ArrowUp size={14} /></button>
+                      <button type="button" title="Move down" disabled={i === cols.length - 1} onClick={() => move(i, 1)} className="inline-flex size-7 items-center justify-center rounded text-[color:var(--detail-text-muted,#7B8FA5)] hover:bg-[color:var(--detail-segment-active-bg,#EEF2F6)] disabled:opacity-30"><ArrowDown size={14} /></button>
                       <RemoveBtn onClick={() => remove('columns', c)} />
                     </span>
                   </td>
@@ -774,7 +774,7 @@ export function ModuleCreatePage({ spec, target, onClose, embedded }: { spec: Mo
     const blockEl = (s: SectionSpec, first: boolean) => (
       <div key={s.block} className={first ? '' : 'mt-4'}>
         {renderBlock(s, s.block!)}
-        {blockErr(s.block!) && <p data-form-error className="mt-1.5 text-[11px] text-[#F25C4E]">{blockErr(s.block!)}</p>}
+        {blockErr(s.block!) && <p data-form-error className="mt-1.5 text-[11px] text-[color:var(--red-50,#F25C4E)]">{blockErr(s.block!)}</p>}
       </div>
     );
     const body = (fields: FieldSpec[], blocks: SectionSpec[]) => (
@@ -807,30 +807,30 @@ export function ModuleCreatePage({ spec, target, onClose, embedded }: { spec: Mo
       return (
         <CreatePageShell title={spec.title(v)} onBack={onClose} error={headerError} actions={actions} overlays={overlays}
           aside={hasFormHelp(spec.id) ? <CreateFormHelp moduleId={spec.id} onOpen={openFor} available={groups.flatMap((g) => g.secs.map((s) => resolve(s.title, v)))} /> : undefined}>
-          <p className="!mb-6 flex items-center gap-1.5 text-[12px] text-[#7B8FA5]"><Info size={13} className="flex-shrink-0" />Only what is needed is shown. Everything else is one click away under each part.</p>
+          <p className="!mb-6 flex items-center gap-1.5 text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]"><Info size={13} className="flex-shrink-0" />Only what is needed is shown. Everything else is one click away under each part.</p>
           {core.map((p) => {
             const open = moreOpen.includes(p.g.title);
             const n = p.optF.length + p.optB.length;
             return (
               <section key={p.g.title} data-section-title={secTitles(p.g)}>
                 <div className="mb-4">
-                  <h2 className="text-[15px] font-semibold text-[#364658]">{p.g.title}</h2>
-                  <p className="mt-px text-[12px] text-[#7B8FA5]">{p.g.sub}</p>
+                  <h2 className="text-[15px] font-semibold text-[color:var(--detail-text,#364658)]">{p.g.title}</h2>
+                  <p className="mt-px text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">{p.g.sub}</p>
                 </div>
                 {body(p.essF, p.essB)}
                 {n > 0 && (open ? (
-                  <div className="mt-4 rounded-lg bg-[#F7F9FC] p-3">
+                  <div className="mt-4 rounded-lg bg-[color:var(--detail-surface,#F7F9FC)] p-3">
                     <div className="mb-3 flex items-center">
-                      <span className="text-[12px] font-semibold uppercase tracking-wider text-[#7B8FA5]">More options</span>
-                      <button type="button" onClick={() => toggle(p.g.title)} className="ml-auto text-[12px] font-medium text-[#3D8BD0] hover:underline">Hide</button>
+                      <span className="text-[12px] font-semibold uppercase tracking-wider text-[color:var(--detail-text-muted,#7B8FA5)]">More options</span>
+                      <button type="button" onClick={() => toggle(p.g.title)} className="ml-auto text-[12px] font-medium text-[color:var(--page-link-color,#3D8BD0)] hover:underline">Hide</button>
                     </div>
                     {body(p.optF, p.optB)}
                   </div>
                 ) : (
-                  <button type="button" onClick={() => toggle(p.g.title)} className="mt-3 flex max-w-full items-center gap-1.5 rounded px-1 py-0.5 text-left text-[12px] text-[#3D8BD0] hover:bg-[#EBF5FF]">
+                  <button type="button" onClick={() => toggle(p.g.title)} className="mt-3 flex max-w-full items-center gap-1.5 rounded px-1 py-0.5 text-left text-[12px] text-[color:var(--page-link-color,#3D8BD0)] hover:bg-[color:var(--detail-pill-bg,#EBF5FF)]">
                     <ChevronDown size={14} className="flex-shrink-0" />
                     <span className="flex-shrink-0 font-medium">More options ({n})</span>
-                    <span className="truncate text-[#7B8FA5]">· {names(p).slice(0, 4).join(', ')}{n > 4 ? '…' : ''}</span>
+                    <span className="truncate text-[color:var(--detail-text-muted,#7B8FA5)]">· {names(p).slice(0, 4).join(', ')}{n > 4 ? '…' : ''}</span>
                   </button>
                 ))}
               </section>
@@ -840,21 +840,21 @@ export function ModuleCreatePage({ spec, target, onClose, embedded }: { spec: Mo
             <section key={p.g.title} data-section-title={secTitles(p.g)}>
               <div className="mb-4 flex items-start gap-2">
                 <div className="min-w-0 flex-1">
-                  <h2 className="text-[15px] font-semibold text-[#364658]">{p.g.title} <span className="text-[12px] font-normal text-[#94A3B8]">· Optional</span></h2>
-                  <p className="mt-px text-[12px] text-[#7B8FA5]">{p.g.sub}</p>
+                  <h2 className="text-[15px] font-semibold text-[color:var(--detail-text,#364658)]">{p.g.title} <span className="text-[12px] font-normal text-[color:var(--detail-text-faint,#94A3B8)]">· Optional</span></h2>
+                  <p className="mt-px text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">{p.g.sub}</p>
                 </div>
-                <button type="button" title="Hide" onClick={() => toggle(p.g.title)} className="flex size-7 items-center justify-center rounded text-[#7B8FA5] hover:bg-[#F3F4F6]"><X size={14} /></button>
+                <button type="button" title="Hide" onClick={() => toggle(p.g.title)} className="flex size-7 items-center justify-center rounded text-[color:var(--detail-text-muted,#7B8FA5)] hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)]"><X size={14} /></button>
               </div>
               {body(p.optF, p.optB)}
             </section>
           ))}
           {extra.some((p) => !moreOpen.includes(p.g.title)) && (
             <section>
-              <p className="mb-2 text-[12px] font-semibold uppercase tracking-wider text-[#7B8FA5]">Optional — add only if you need it</p>
+              <p className="mb-2 text-[12px] font-semibold uppercase tracking-wider text-[color:var(--detail-text-muted,#7B8FA5)]">Optional — add only if you need it</p>
               <div className="flex flex-wrap gap-2">
                 {extra.filter((p) => !moreOpen.includes(p.g.title)).map((p) => (
                   <button key={p.g.title} type="button" onClick={() => toggle(p.g.title)} title={p.g.sub}
-                    className="flex h-8 items-center gap-1.5 rounded border border-dashed border-[#CBD5E1] px-3 text-[12px] font-medium text-[#364658] transition-colors hover:border-[#3D8BD0] hover:text-[#3D8BD0]">
+                    className="flex h-8 items-center gap-1.5 rounded border border-dashed border-[color:var(--detail-border,#CBD5E1)] px-3 text-[12px] font-medium text-[color:var(--detail-text,#364658)] transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)] hover:text-[color:var(--detail-accent,#3D8BD0)]">
                     <Plus size={13} />{p.g.title}
                   </button>
                 ))}
@@ -909,10 +909,10 @@ export function ModuleCreatePage({ spec, target, onClose, embedded }: { spec: Mo
         {groups.map((g, i) => (
           <section key={g.title} id={`cf-group-${i}`} className="scroll-mt-4">
             <div className="mb-4 flex items-start gap-2.5">
-              <span className="mt-px flex size-6 flex-shrink-0 items-center justify-center rounded-full bg-[#EEF2F6] text-[11.5px] font-semibold tabular-nums text-[#64748B]">{i + 1}</span>
+              <span className="mt-px flex size-6 flex-shrink-0 items-center justify-center rounded-full bg-[color:var(--detail-segment-active-bg,#EEF2F6)] text-[11.5px] font-semibold tabular-nums text-[color:var(--detail-text-secondary,#64748B)]">{i + 1}</span>
               <div className="min-w-0">
-                <h2 className="text-[15px] font-semibold text-[#364658]">{g.title}{summary[i].optional && <span className="text-[12px] font-normal text-[#94A3B8]"> · Optional</span>}</h2>
-                <p className="mt-px text-[12px] text-[#7B8FA5]">{g.sub}</p>
+                <h2 className="text-[15px] font-semibold text-[color:var(--detail-text,#364658)]">{g.title}{summary[i].optional && <span className="text-[12px] font-normal text-[color:var(--detail-text-faint,#94A3B8)]"> · Optional</span>}</h2>
+                <p className="mt-px text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">{g.sub}</p>
               </div>
             </div>
             <div className="pl-[34px]">
@@ -946,13 +946,13 @@ export function ModuleCreatePage({ spec, target, onClose, embedded }: { spec: Mo
           onOpen={(titles) => { const i = steps.findIndex((x) => x.secs.some((s) => titles.includes(resolve(s.title, v)))); if (i >= 0) setStep(i); }} />}>
         <Section title={d.title} sub={d.sub} marker={(d.secs.length ? d.secs.map((s) => resolve(s.title, v)) : d.sections).join('|')}>
           {!d.secs.length && (
-            <p className="flex items-center gap-1.5 rounded-lg bg-[#F7F9FC] px-3 py-3 text-[12.5px] text-[#64748B]"><Info size={14} className="flex-shrink-0 text-[#7B8FA5]" />This step opens once the step before it has something added.</p>
+            <p className="flex items-center gap-1.5 rounded-lg bg-[color:var(--detail-surface,#F7F9FC)] px-3 py-3 text-[12.5px] text-[color:var(--detail-text-secondary,#64748B)]"><Info size={14} className="flex-shrink-0 text-[color:var(--detail-text-muted,#7B8FA5)]" />This step opens once the step before it has something added.</p>
           )}
           {fields.length > 0 && <div className="grid grid-cols-2 gap-x-2 gap-y-4">{fields.map(renderField)}</div>}
           {d.secs.filter((s) => s.block && (!s.blockWhen || s.blockWhen(v))).map((s) => (
             <div key={s.block} className={fields.length ? 'mt-4' : ''}>
               {renderBlock(s, s.block!)}
-              {blockErr(s.block!) && <p data-form-error className="mt-1.5 text-[11px] text-[#F25C4E]">{blockErr(s.block!)}</p>}
+              {blockErr(s.block!) && <p data-form-error className="mt-1.5 text-[11px] text-[color:var(--red-50,#F25C4E)]">{blockErr(s.block!)}</p>}
             </div>
           ))}
         </Section>
@@ -971,14 +971,14 @@ export function ModuleCreatePage({ spec, target, onClose, embedded }: { spec: Mo
             {s.block && (!s.blockWhen || s.blockWhen(v)) && (
               <div className={fields.length ? 'mt-4' : ''}>
                 {renderBlock(s, s.block)}
-                {blockErr(s.block) && <p data-form-error className="mt-1.5 text-[11px] text-[#F25C4E]">{blockErr(s.block)}</p>}
+                {blockErr(s.block) && <p data-form-error className="mt-1.5 text-[11px] text-[color:var(--red-50,#F25C4E)]">{blockErr(s.block)}</p>}
               </div>
             )}
           </Section>
         );
       })}
       {spec.id === 'asset' && (
-        <p className="-mt-6 flex items-center gap-1.5 text-[12px] text-[#7B8FA5]"><Info size={13} className="flex-shrink-0" />Host name, IP address and serial number are filled in by the agent once the asset is discovered.</p>
+        <p className="-mt-6 flex items-center gap-1.5 text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]"><Info size={13} className="flex-shrink-0" />Host name, IP address and serial number are filled in by the agent once the asset is discovered.</p>
       )}
     </CreatePageShell>
   );

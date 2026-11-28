@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect } from 'react';
-import { Check, Link as LinkIcon } from 'lucide-react';
+import { Check, Copy, Link as LinkIcon } from 'lucide-react';
 import { Tooltip, TooltipContent, TooltipTrigger } from './ui/tooltip';
 
 /**
@@ -11,8 +11,11 @@ export function HeaderCopyButton({
   variant,
   value,
   label,
+  linkIcon = false,
 }: {
   variant: 'id' | 'link';
+  /** OURS — Compliance and Vulnerability (New) keep the link glyph; every other detail page uses ronak-patel's copy glyph. */
+  linkIcon?: boolean;
   value: string;
   label: string;
 }) {
@@ -40,14 +43,16 @@ export function HeaderCopyButton({
       <TooltipTrigger asChild>
         <button
           onClick={handleCopy}
-          className={`inline-flex items-center justify-center h-8 w-8 bg-white border rounded transition-colors ${copied ? 'border-[#22A06B] bg-[#E9F7EF]' : 'border-[#DFE5ED] hover:bg-[#F5F7FA]'}`}
+          className={`inline-flex items-center justify-center h-8 w-8 bg-[color:var(--page-background-color,#fff)] border rounded transition-colors ${copied ? 'border-[color:var(--green-60,#22A06B)] bg-[color:var(--detail-tag-success-bg,#E9F7EF)]' : 'border-[color:var(--detail-border,#DFE5ED)] hover:bg-[color:var(--detail-surface,#F5F7FA)]'}`}
         >
           {copied ? (
-            <Check size={16} className="text-[#22A06B]" />
+            <Check size={16} className="text-[color:var(--green-60,#22A06B)]" />
           ) : variant === 'id' ? (
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" className="text-[#6b7280]"><path d="M4 8V4H8" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"/><path d="M16 4H20V8" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"/><path d="M20 16V20H16" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"/><path d="M8 20H4V16" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"/><text x="12" y="15.5" textAnchor="middle" fontSize="8" fontWeight="700" fill="currentColor" fontFamily="system-ui, sans-serif">ID</text></svg>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" className="text-[color:var(--detail-text-secondary,#6b7280)]"><path d="M4 8V4H8" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"/><path d="M16 4H20V8" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"/><path d="M20 16V20H16" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"/><path d="M8 20H4V16" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"/><text x="12" y="15.5" textAnchor="middle" fontSize="8" fontWeight="700" fill="currentColor" fontFamily="system-ui, sans-serif">ID</text></svg>
+          ) : linkIcon ? (
+            <LinkIcon size={16} strokeWidth={2} className="text-[color:var(--detail-text-secondary,#6b7280)]" />
           ) : (
-            <LinkIcon size={16} strokeWidth={2} className="text-[#6b7280]" />
+            <Copy size={16} strokeWidth={2} className="text-[color:var(--detail-text-secondary,#6b7280)]" />
           )}
         </button>
       </TooltipTrigger>

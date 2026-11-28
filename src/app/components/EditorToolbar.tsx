@@ -75,7 +75,7 @@ function IconBtn({ label, active, onClick, children }: { label: string; active?:
         <button
           onMouseDown={(e) => e.preventDefault()} // keep the editor selection + focus
           onClick={onClick}
-          className={`size-[30px] flex items-center justify-center rounded transition-colors ${active ? 'bg-[#EAF2FB] text-[#3D8BD0]' : 'text-[#7B8FA5] hover:bg-[#F3F4F6] hover:text-[#364658]'}`}
+          className={`size-[30px] flex items-center justify-center rounded transition-colors ${active ? 'bg-[color:var(--detail-pill-bg,#EAF2FB)] text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text-muted,#7B8FA5)] hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)] hover:text-[color:var(--detail-text,#364658)]'}`}
         >
           {children}
         </button>
@@ -95,7 +95,7 @@ export function EditorQuickActions({ formattingOpen, onToggleFormatting }: { for
       <IconBtn label="Insert link"><Link2 size={16} /></IconBtn>
       <IconBtn label="Insert emoji"><Smile size={16} /></IconBtn>
       <IconBtn label="Text formatting" active={formattingOpen} onClick={onToggleFormatting}><Type size={16} /></IconBtn>
-      <span className="mx-1 h-4 w-px flex-shrink-0 bg-[#E5E7EB]" />
+      <span className="mx-1 h-4 w-px flex-shrink-0 bg-[color:var(--neutral-lighter,#E5E7EB)]" />
       <IconBtn label="Undo" onClick={() => exec('undo')}><Undo2 size={16} /></IconBtn>
       <IconBtn label="Redo" onClick={() => exec('redo')}><Redo2 size={16} /></IconBtn>
     </div>
@@ -139,7 +139,7 @@ const TABLE_HTML =
 function ColorGrid({ title, selected, onPick }: { title: string; selected: string; onPick: (c: string) => void }) {
   return (
     <div className="w-max">
-      <div className="mb-2 whitespace-nowrap text-[12px] font-medium text-[#364658]">{title}</div>
+      <div className="mb-2 whitespace-nowrap text-[12px] font-medium text-[color:var(--detail-text,#364658)]">{title}</div>
       {/* Explicit 20px columns — 1fr columns would collapse under the popup's shrink-to-fit
           width and make the fixed-size swatches overlap. */}
       <div className="grid gap-1" style={{ gridTemplateColumns: 'repeat(8, 20px)' }}>
@@ -148,12 +148,12 @@ function ColorGrid({ title, selected, onPick }: { title: string; selected: strin
             key={c}
             onMouseDown={(e) => e.preventDefault()}
             onClick={() => onPick(c)}
-            className="relative size-5 rounded-[3px] border border-black/10 transition-shadow hover:ring-2 hover:ring-[#3D8BD0] hover:ring-offset-1"
+            className="relative size-5 rounded-[3px] border border-black/10 transition-shadow hover:ring-2 hover:ring-[color:var(--detail-accent,#3D8BD0)] hover:ring-offset-1"
             style={{ backgroundColor: c }}
             title={c}
           >
             {selected === c && (
-              <Check size={13} className={`absolute inset-0 m-auto ${['#ffffff', '#f3f3f3', '#efefef', '#cccccc', '#ffff00', '#00ff00', '#00ffff', '#fff2cc', '#d9ead3', '#fce5cd', '#d0e0e3', '#cfe2f3', '#d9d2e9', '#ead1dc', '#ffe599'].includes(c) ? 'text-[#364658]' : 'text-white'}`} />
+              <Check size={13} className={`absolute inset-0 m-auto ${['#ffffff', '#f3f3f3', '#efefef', '#cccccc', '#ffff00', '#00ff00', '#00ffff', '#fff2cc', '#d9ead3', '#fce5cd', '#d0e0e3', '#cfe2f3', '#d9d2e9', '#ead1dc', '#ffe599'].includes(c) ? 'text-[color:var(--detail-text,#364658)]' : 'text-[color:var(--on-fill,#fff)]'}`} />
             )}
           </button>
         ))}
@@ -170,7 +170,7 @@ export function EditorSendActions({ onSend, onSaveDraft, showSaveDraft = true }:
       {showSaveDraft && (
         <Tooltip>
           <TooltipTrigger asChild>
-            <button onClick={onSaveDraft} className="flex size-8 items-center justify-center rounded border border-[#DFE5ED] bg-white text-[#7B8FA5] transition-colors hover:bg-[#F5F7FA] hover:text-[#364658]">
+            <button onClick={onSaveDraft} className="flex size-8 items-center justify-center rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text-muted,#7B8FA5)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)] hover:text-[color:var(--detail-text,#364658)]">
               <Save size={15} />
             </button>
           </TooltipTrigger>
@@ -179,7 +179,7 @@ export function EditorSendActions({ onSend, onSaveDraft, showSaveDraft = true }:
       )}
       <Tooltip>
         <TooltipTrigger asChild>
-          <button onClick={onSend} className="flex size-8 items-center justify-center rounded bg-[#3D8BD0] text-white transition-colors hover:bg-[#2F7AB8]">
+          <button onClick={onSend} className="flex size-8 items-center justify-center rounded bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] text-[color:var(--on-fill,#fff)] transition-colors hover:bg-[color:var(--primary-button-hover-bg,#2F7AB8)] hover:[--on-fill:var(--primary-button-text,#fff)]">
             <SendHorizontal size={15} />
           </button>
         </TooltipTrigger>
@@ -207,7 +207,7 @@ export function RichComposerArea({ value, onChange, placeholder }: { value: stri
       dir="ltr"
       data-placeholder={placeholder}
       onInput={(e) => onChange((e.currentTarget as HTMLElement).innerText)}
-      className="w-full min-h-[192px] cursor-text text-sm text-[#364658] focus:outline-none bg-transparent empty:before:text-[#9CA3AF] empty:before:content-[attr(data-placeholder)]"
+      className="w-full min-h-[192px] cursor-text text-sm text-[color:var(--detail-text,#364658)] focus:outline-none bg-transparent empty:before:text-[color:var(--detail-text-faint,#9CA3AF)] empty:before:content-[attr(data-placeholder)]"
       style={{ wordBreak: 'break-word', whiteSpace: 'pre-wrap' }}
     />
   );
@@ -227,7 +227,7 @@ export function EditorToolbarActions({ fullWidthRow = false }: { fullWidthRow?: 
   useEffect(() => {
     const onSelectionChange = () => {
       // Scope to this composer's bordered container so multiple composers don't cross-trigger.
-      const container = wrapRef.current?.closest('[class*="border-[#3D8BD0]"]') ?? wrapRef.current?.parentElement ?? null;
+      const container = wrapRef.current?.closest('[class*="border-[#3D8BD0]"], [class*="border-[color:var(--detail-accent,#3D8BD0)]"]') ?? wrapRef.current?.parentElement ?? null;
       const sel = document.getSelection();
       const node = sel?.anchorNode ?? null;
       const el = node ? (node.nodeType === 1 ? (node as HTMLElement) : node.parentElement) : null;
@@ -255,8 +255,8 @@ export function EditorToolbarActions({ fullWidthRow = false }: { fullWidthRow?: 
       {open && (
         <EditorFormattingRow
           className={fullWidthRow
-            ? 'absolute bottom-full left-0 right-0 z-40 mb-2.5 flex flex-wrap items-center gap-0.5 border-y border-[#DFE5ED] bg-[#F9FAFB] px-4 py-1.5'
-            : 'absolute bottom-full left-0 z-40 mb-3 flex w-[620px] max-w-[70vw] flex-wrap items-center gap-0.5 rounded-lg border border-[#DFE5ED] bg-[#F9FAFB] px-2 py-1'}
+            ? 'absolute bottom-full left-0 right-0 z-40 mb-2.5 flex flex-wrap items-center gap-0.5 border-y border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--detail-surface,#F9FAFB)] px-4 py-1.5'
+            : 'absolute bottom-full left-0 z-40 mb-3 flex w-[620px] max-w-[70vw] flex-wrap items-center gap-0.5 rounded-lg border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--detail-surface,#F9FAFB)] px-2 py-1'}
         />
       )}
       <EditorQuickActions
@@ -311,17 +311,17 @@ export function EditorFormattingRow({ className }: { className?: string } = {}) 
   }, []);
   const run = (command: string, value?: string) => { exec(command, value); refreshStates(); };
 
-  const menuBase = 'absolute left-0 bottom-full mb-1 bg-white border border-[#DFE5ED] rounded-lg shadow-lg py-1 z-50';
+  const menuBase = 'absolute left-0 bottom-full mb-1 bg-[color:var(--dropdown-background,#fff)] border border-[color:var(--detail-border,#DFE5ED)] rounded-lg shadow-lg py-1 z-50';
   const menuCls = `${menuBase} min-w-[150px]`;
-  const itemCls = (sel: boolean) => `w-full flex items-center gap-2 px-3 py-1.5 text-left text-[13px] transition-colors ${sel ? 'bg-[#F1F5F9] text-[#364658] font-medium' : 'text-[#364658] hover:bg-[#F9FAFB]'}`;
-  const Divider = () => <span className="mx-1 h-4 w-px flex-shrink-0 bg-[#E5E7EB]" />;
+  const itemCls = (sel: boolean) => `w-full flex items-center gap-2 px-3 py-1.5 text-left text-[13px] transition-colors ${sel ? 'bg-[color:var(--detail-segment-active-bg,#F1F5F9)] text-[color:var(--detail-text,#364658)] font-medium' : 'text-[color:var(--detail-text,#364658)] hover:bg-[color:var(--detail-surface,#F9FAFB)]'}`;
+  const Divider = () => <span className="mx-1 h-4 w-px flex-shrink-0 bg-[color:var(--neutral-lighter,#E5E7EB)]" />;
   const swallow = (e: React.MouseEvent) => e.preventDefault(); // keep the editor selection alive
   const AlignIcon = ALIGNS.find((a) => a.key === align)!.icon;
 
   return (
     // FLOATS above the bottom toolbar (parent must be `relative`) so toggling it never changes the
     // editor/conversation height. No overflow-x-auto — it would clip the upward dropdowns; wrap instead.
-    <div className={className ?? 'absolute bottom-full -left-4 -right-4 z-40 mb-2.5 flex flex-wrap items-center gap-0.5 border-y border-[#DFE5ED] bg-[#F9FAFB] px-4 py-1.5'}>
+    <div className={className ?? 'absolute bottom-full -left-4 -right-4 z-40 mb-2.5 flex flex-wrap items-center gap-0.5 border-y border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--detail-surface,#F9FAFB)] px-4 py-1.5'}>
       {/* Text style (Paragraph / H1 / H2 / H3) — compact "A✎" trigger so the row stays one line */}
       <div className="relative flex-shrink-0">
         <Tooltip>
@@ -329,13 +329,13 @@ export function EditorFormattingRow({ className }: { className?: string } = {}) 
             <button
               onMouseDown={swallow}
               onClick={() => setOpenMenu(openMenu === 'text' ? null : 'text')}
-              className={`flex h-[30px] items-center gap-1 rounded px-2 transition-colors ${textStyle !== 'Paragraph' ? 'bg-[#EAF2FB] text-[#3D8BD0]' : openMenu === 'text' ? 'bg-[#F3F4F6] text-[#364658]' : 'text-[#364658] hover:bg-[#F3F4F6]'}`}
+              className={`flex h-[30px] items-center gap-1 rounded px-2 transition-colors ${textStyle !== 'Paragraph' ? 'bg-[color:var(--detail-pill-bg,#EAF2FB)] text-[color:var(--detail-accent,#3D8BD0)]' : openMenu === 'text' ? 'bg-[color:var(--detail-segment-active-bg,#F3F4F6)] text-[color:var(--detail-text,#364658)]' : 'text-[color:var(--detail-text,#364658)] hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)]'}`}
             >
               <span className="flex items-end gap-[2px]">
                 <span className="text-[13px] font-semibold leading-none">A</span>
-                <Pencil size={9} className={textStyle !== 'Paragraph' ? 'text-[#3D8BD0]' : 'text-[#7B8FA5]'} />
+                <Pencil size={9} className={textStyle !== 'Paragraph' ? 'text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text-muted,#7B8FA5)]'} />
               </span>
-              <ChevronDown size={12} className={textStyle !== 'Paragraph' ? 'text-[#3D8BD0]' : 'text-[#7B8FA5]'} />
+              <ChevronDown size={12} className={textStyle !== 'Paragraph' ? 'text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text-muted,#7B8FA5)]'} />
             </button>
           </TooltipTrigger>
           <TooltipContent>Text style</TooltipContent>
@@ -365,11 +365,11 @@ export function EditorFormattingRow({ className }: { className?: string } = {}) 
             <button
               onMouseDown={swallow}
               onClick={() => setOpenMenu(openMenu === 'size' ? null : 'size')}
-              className={`flex h-[30px] items-center gap-1 rounded px-2 transition-colors ${fontSize !== 'Default' ? 'bg-[#EAF2FB] text-[#3D8BD0]' : openMenu === 'size' ? 'bg-[#F3F4F6] text-[#364658]' : 'text-[#364658] hover:bg-[#F3F4F6]'}`}
+              className={`flex h-[30px] items-center gap-1 rounded px-2 transition-colors ${fontSize !== 'Default' ? 'bg-[color:var(--detail-pill-bg,#EAF2FB)] text-[color:var(--detail-accent,#3D8BD0)]' : openMenu === 'size' ? 'bg-[color:var(--detail-segment-active-bg,#F3F4F6)] text-[color:var(--detail-text,#364658)]' : 'text-[color:var(--detail-text,#364658)] hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)]'}`}
             >
               <span className="text-[13px] font-medium">tT</span>
               {fontSize !== 'Default' && <span className="text-[11px]">{fontSize}</span>}
-              <ChevronDown size={12} className={fontSize !== 'Default' ? 'text-[#3D8BD0]' : 'text-[#7B8FA5]'} />
+              <ChevronDown size={12} className={fontSize !== 'Default' ? 'text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text-muted,#7B8FA5)]'} />
             </button>
           </TooltipTrigger>
           <TooltipContent>Font size</TooltipContent>
@@ -395,10 +395,10 @@ export function EditorFormattingRow({ className }: { className?: string } = {}) 
             <button
               onMouseDown={swallow}
               onClick={() => setOpenMenu(openMenu === 'align' ? null : 'align')}
-              className={`flex h-[30px] items-center gap-1 rounded px-2 transition-colors ${align !== 'Left' ? 'bg-[#EAF2FB] text-[#3D8BD0]' : openMenu === 'align' ? 'bg-[#F3F4F6] text-[#364658]' : 'text-[#7B8FA5] hover:bg-[#F3F4F6] hover:text-[#364658]'}`}
+              className={`flex h-[30px] items-center gap-1 rounded px-2 transition-colors ${align !== 'Left' ? 'bg-[color:var(--detail-pill-bg,#EAF2FB)] text-[color:var(--detail-accent,#3D8BD0)]' : openMenu === 'align' ? 'bg-[color:var(--detail-segment-active-bg,#F3F4F6)] text-[color:var(--detail-text,#364658)]' : 'text-[color:var(--detail-text-muted,#7B8FA5)] hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)] hover:text-[color:var(--detail-text,#364658)]'}`}
             >
               <AlignIcon size={15} />
-              <ChevronDown size={12} className={align !== 'Left' ? 'text-[#3D8BD0]' : 'text-[#7B8FA5]'} />
+              <ChevronDown size={12} className={align !== 'Left' ? 'text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text-muted,#7B8FA5)]'} />
             </button>
           </TooltipTrigger>
           <TooltipContent>Align</TooltipContent>
@@ -409,7 +409,7 @@ export function EditorFormattingRow({ className }: { className?: string } = {}) 
             <div className={menuCls}>
               {ALIGNS.map(({ key, icon: Icon, cmd }) => (
                 <button key={key} onMouseDown={swallow} onClick={() => { run(cmd); setAlign(key); setOpenMenu(null); }} className={itemCls(align === key)}>
-                  <Icon size={14} className="text-[#7B8FA5]" />
+                  <Icon size={14} className="text-[color:var(--detail-text-muted,#7B8FA5)]" />
                   {key}
                 </button>
               ))}

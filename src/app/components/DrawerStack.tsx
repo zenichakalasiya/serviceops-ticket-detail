@@ -170,13 +170,13 @@ export function DrawerStackProvider({ children, activePage }: { children: ReactN
   /* Tab hover-card KPIs — module-aware so EVERY open item shows 2-3 useful chips, not just
      the ticket family. Each chip: optional dot colour, optional grey label, a value, and
      `user` for the person icon. Unknown shapes fall back to the generic field sniff. */
-  const sevDot = (v?: string) => ({ critical: '#EF4444', important: '#F59E0B', high: '#EF4444', moderate: '#EAB308', medium: '#F59E0B', low: '#22A06B', unspecified: '#6B7280' } as Record<string, string>)[(v ?? '').toLowerCase()] ?? '#6B7280';
+  const sevDot = (v?: string) => ({ critical: 'var(--red-60,#EF4444)', important: 'var(--yellow-60,#F59E0B)', high: 'var(--red-60,#EF4444)', moderate: 'var(--yellow-60,#EAB308)', medium: 'var(--yellow-60,#F59E0B)', low: 'var(--green-60,#22A06B)', unspecified: '#6B7280' } as Record<string, string>)[(v ?? '').toLowerCase()] ?? '#6B7280';
   const stDot = (v?: string) => {
     const s = (v ?? '').toLowerCase();
-    if (s === 'open' || s === 'pending' || s === 'not started' || s === 'sent for approval' || s === 'generated' || s === 'draft') return '#D97706';
-    if (s === 'in progress' || s === 'ordered' || s === 'partially received' || s === 'on hold') return '#3D8BD0';
-    if (s.includes('resolv') || s.includes('close') || s === 'in use' || s === 'completed' || s === 'operational' || s === 'approved' || s === 'received' || s === 'active' || s === 'published') return '#22A06B';
-    if (s === 'expired' || s === 'missing' || s === 'declined' || s === 'rejected') return '#EF4444';
+    if (s === 'open' || s === 'pending' || s === 'not started' || s === 'sent for approval' || s === 'generated' || s === 'draft') return 'var(--orange-50,#D97706)';
+    if (s === 'in progress' || s === 'ordered' || s === 'partially received' || s === 'on hold') return 'var(--detail-accent,#3D8BD0)';
+    if (s.includes('resolv') || s.includes('close') || s === 'in use' || s === 'completed' || s === 'operational' || s === 'approved' || s === 'received' || s === 'active' || s === 'published') return 'var(--green-60,#22A06B)';
+    if (s === 'expired' || s === 'missing' || s === 'declined' || s === 'rejected') return 'var(--red-60,#EF4444)';
     return '#9CA3AF';
   };
   /* Our tab strip (DrawerTabStrip) reads status / priority / technician for its hover card — the
@@ -197,6 +197,8 @@ export function DrawerStackProvider({ children, activePage }: { children: ReactN
       // An endpoint opened within a policy ("EP-512@CA-101") reads as the pair.
       : s.module === 'compliance-endpoints' && s.id.includes('@') ? s.id.replace('@', ' · ') : undefined,
     subject: s.subject,
+    // Reports have no user-facing id, so the tab chrome hides the internal one (ronak-patel's design).
+    noIdPill: s.module === 'report' || undefined,
     ...tabMeta(s.data),
   }));
 

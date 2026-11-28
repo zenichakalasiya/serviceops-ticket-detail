@@ -23,23 +23,23 @@ const o = (labels: string[]) => labels.map((label) => ({ label }));
 
 /** The severity ladder the patch catalogue stores (`Severity` in PatchesListPage). */
 export const PATCH_SEVERITY_OPTIONS = [
-  { label: 'Critical', color: '#DC2626' },
-  { label: 'Important', color: '#F97316' },
-  { label: 'Moderate', color: '#F59E0B' },
-  { label: 'Low', color: '#22C55E' },
+  { label: 'Critical', color: 'var(--red-60,#DC2626)' },
+  { label: 'Important', color: 'var(--orange-65,#F97316)' },
+  { label: 'Moderate', color: 'var(--yellow-60,#F59E0B)' },
+  { label: 'Low', color: 'var(--green-50,#22C55E)' },
   { label: 'Unspecified', color: '#94A3B8' },
 ];
 
 /** `ApprovalStatus` — two values, not three. Deploying is gated on this. */
 export const PATCH_APPROVAL_OPTIONS = [
-  { label: 'Approved', color: '#22C55E' },
-  { label: 'Not Approved', color: '#F59E0B' },
+  { label: 'Approved', color: 'var(--green-50,#22C55E)' },
+  { label: 'Not Approved', color: 'var(--yellow-60,#F59E0B)' },
 ];
 
 /** `RebootRequired` — "May be" is a real third answer, not a missing one. */
 export const PATCH_REBOOT_OPTIONS = [
-  { label: 'Yes', color: '#DC2626' },
-  { label: 'May be', color: '#F59E0B' },
+  { label: 'Yes', color: 'var(--red-60,#DC2626)' },
+  { label: 'May be', color: 'var(--yellow-60,#F59E0B)' },
   { label: 'No', color: '#94A3B8' },
 ];
 
@@ -51,12 +51,12 @@ export const PATCH_CATEGORY_OPTIONS = o([
 export const PATCH_TYPE_OPTIONS = o(['Microsoft Patch', 'Third Party Patch']);
 export const PATCH_ARCH_OPTIONS = o(['64 BIT', '32 BIT']);
 export const PATCH_DOWNLOAD_OPTIONS = [
-  { label: 'Success', color: '#22C55E' },
-  { label: 'Pending', color: '#F59E0B' },
-  { label: 'Failed', color: '#DC2626' },
+  { label: 'Success', color: 'var(--green-50,#22C55E)' },
+  { label: 'Pending', color: 'var(--yellow-60,#F59E0B)' },
+  { label: 'Failed', color: 'var(--red-60,#DC2626)' },
 ];
 const YES_NO = [
-  { label: 'Yes', color: '#DC2626' },
+  { label: 'Yes', color: 'var(--red-60,#DC2626)' },
   { label: 'No', color: '#94A3B8' },
 ];
 
@@ -64,20 +64,20 @@ const YES_NO = [
 
 export const PATCH_PLATFORM_OPTIONS = o(['Windows', 'Linux', 'Mac']);
 export const PATCH_TEST_STATUS_OPTIONS = [
-  { label: 'Tested', color: '#22C55E' },
+  { label: 'Tested', color: 'var(--green-50,#22C55E)' },
   { label: 'Not Tested', color: '#94A3B8' },
-  { label: 'Failed', color: '#DC2626' },
+  { label: 'Failed', color: 'var(--red-60,#DC2626)' },
 ];
 export const PATCH_SOURCE_OPTIONS = o(['Patch Scanning', 'Vendor Sync', 'Manual Upload']);
 export const PATCH_STATUS_OPTIONS = [
-  { label: 'Published', color: '#22C55E' },
+  { label: 'Published', color: 'var(--green-50,#22C55E)' },
   { label: 'Draft', color: '#94A3B8' },
   { label: 'Archived', color: '#64748B' },
 ];
 export const PATCH_UPLOAD_OPTIONS = [
-  { label: 'Uploaded', color: '#22C55E' },
-  { label: 'In Progress', color: '#F59E0B' },
-  { label: 'Not Uploaded', color: '#DC2626' },
+  { label: 'Uploaded', color: 'var(--green-50,#22C55E)' },
+  { label: 'In Progress', color: 'var(--yellow-60,#F59E0B)' },
+  { label: 'Not Uploaded', color: 'var(--red-60,#DC2626)' },
 ];
 
 /* The product's own twenty-two, in its own order. The grid's heading uses the same name
@@ -130,13 +130,13 @@ export const PATCH_QUICK_FILTERS: QuickFilterDef[] = [
 /** `DeploymentStatus` — the run's own lifecycle. */
 export const DEPLOY_STATUS_OPTIONS = [
   { label: 'Draft', color: '#94A3B8' },
-  { label: 'Ready to Deploy', color: '#3D8BD0' },
-  { label: 'In Progress', color: '#F59E0B' },
+  { label: 'Ready to Deploy', color: 'var(--detail-accent,#3D8BD0)' },
+  { label: 'In Progress', color: 'var(--yellow-60,#F59E0B)' },
   /* A run someone paused from its detail page (deploymentPauseStore). */
-  { label: 'Paused', color: '#EAB308' },
-  { label: 'Completed', color: '#22C55E' },
+  { label: 'Paused', color: 'var(--yellow-60,#EAB308)' },
+  { label: 'Completed', color: 'var(--green-50,#22C55E)' },
   { label: 'Cancelled', color: '#64748B' },
-  { label: 'Expired', color: '#DC2626' },
+  { label: 'Expired', color: 'var(--red-60,#DC2626)' },
 ];
 
 export const DEPLOY_TASK_TYPE_OPTIONS = o(['Install', 'Uninstall']);
@@ -145,9 +145,9 @@ export const DEPLOY_TASK_TYPE_OPTIONS = o(['Install', 'Uninstall']);
    cut an operator actually makes — "what is live right now", "what lapsed without
    deploying" — and neither is answerable from `status` alone. */
 export const DEPLOY_WINDOW_OPTIONS = [
-  { label: 'Live now', color: '#F59E0B' },
-  { label: 'Scheduled', color: '#3D8BD0' },
-  { label: 'Window closed', color: '#DC2626' },
+  { label: 'Live now', color: 'var(--yellow-60,#F59E0B)' },
+  { label: 'Scheduled', color: 'var(--detail-accent,#3D8BD0)' },
+  { label: 'Window closed', color: 'var(--red-60,#DC2626)' },
   { label: 'No window', color: '#94A3B8' },
 ];
 
@@ -156,15 +156,15 @@ export const DEPLOY_WINDOW_OPTIONS = [
    `x_lapsed` — the card's number and the list its click produces must agree. Shared with the
    Package and Registry run lists, which run the same lifecycle. */
 export const DEPLOY_EXPIRING_OPTIONS = [
-  { label: 'Yes', color: '#DC2626' },
+  { label: 'Yes', color: 'var(--red-60,#DC2626)' },
   { label: 'No', color: '#94A3B8' },
 ];
 
 /* Where a run came from — a technician pushing it by hand, or an Automatic Patch Deployment
    schedule creating it on its cadence. The strip's "Manual Remote Deploy" card reads it. */
 export const DEPLOY_ORIGIN_OPTIONS = [
-  { label: 'Manual Remote Deploy', color: '#3D8BD0' },
-  { label: 'Automatic Patch Deployment', color: '#8B5CF6' },
+  { label: 'Manual Remote Deploy', color: 'var(--detail-accent,#3D8BD0)' },
+  { label: 'Automatic Patch Deployment', color: 'var(--purple-60,#8B5CF6)' },
 ];
 
 /* The product's own eleven, in its own order. */
@@ -193,7 +193,7 @@ export const PATCH_DEPLOY_FILTER_ATTRS: Attr[] = [
      finished. Pre-computed into one field so the KPI card's NUMBER and the list its click
      produces can never disagree; a two-rule filter on the card drifted from its own count. */
   { key: 'x_lapsed', label: 'Missed its window', icon: Timer, type: 'select', hidden: true, options: [
-    { label: 'Yes', color: '#DC2626' },
+    { label: 'Yes', color: 'var(--red-60,#DC2626)' },
     { label: 'No', color: '#94A3B8' },
   ] },
   { key: 'x_expiring', label: 'Expiring in 48h', icon: Timer, type: 'select', hidden: true, options: DEPLOY_EXPIRING_OPTIONS },

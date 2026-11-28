@@ -36,12 +36,12 @@ export function KnowledgeAiSummary({
 
   return (
     <div
-      className="rounded-xl border border-[#E7E1F7]"
-      style={{ background: 'linear-gradient(118deg, #FCFBFF 0%, #F6F3FE 55%, #FCF3FA 100%)' }}
+      className="rounded-xl border border-[color:var(--ai-summary-border,#E7E1F7)]"
+      style={{ background: 'var(--ai-summary-bg, linear-gradient(118deg, #FCFBFF 0%, var(--purple-05,#F6F3FE) 55%, var(--magenta-05,#FCF3FA) 100%))' }}
     >
       <div className="flex items-center gap-2 px-4 py-3">
-        <Sparkles size={16} className="flex-shrink-0 text-[#8B5CF6]" />
-        <span className="text-[13px] font-semibold text-[#364658]">
+        <Sparkles size={16} className="flex-shrink-0 text-[color:var(--purple-60,#8B5CF6)]" />
+        <span className="text-[13px] font-semibold text-[color:var(--detail-text,#364658)]">
           {refreshing ? 'Generating summary…' : 'AI Summary'}
         </span>
         <div className="ml-auto flex items-center gap-1">
@@ -49,8 +49,8 @@ export function KnowledgeAiSummary({
             <button
               onClick={generate}
               disabled={refreshing}
-              className="flex items-center gap-1.5 rounded px-3 py-1.5 text-xs font-medium text-[#364658] transition-opacity hover:opacity-80 disabled:opacity-60"
-              style={{ background: 'linear-gradient(90deg, rgba(76, 177, 254, 0.12) 0%, rgba(115, 30, 251, 0.12) 41.49%, rgba(249, 17, 227, 0.12) 100%), #FFF' }}
+              className="flex items-center gap-1.5 rounded px-3 py-1.5 text-xs font-medium text-[color:var(--detail-text,#364658)] transition-opacity hover:opacity-80 disabled:opacity-60"
+              style={{ background: 'linear-gradient(90deg, rgba(76, 177, 254, 0.12) 0%, rgba(115, 30, 251, 0.12) 41.49%, rgba(249, 17, 227, 0.12$1, var(--page-background-color,#fff)' }}
             >
               {refreshing ? 'Summarising…' : 'Summarise KB'}
             </button>
@@ -61,18 +61,18 @@ export function KnowledgeAiSummary({
                   <button
                     onClick={generate}
                     disabled={refreshing}
-                    className="flex size-7 items-center justify-center rounded transition-colors hover:bg-white/70"
+                    className="flex size-7 items-center justify-center rounded transition-colors hover:bg-[color:var(--page-background-color,#fff)]/70"
                   >
-                    <RefreshCw size={13} className={`text-[#7B8FA5] ${refreshing ? 'animate-spin' : ''}`} />
+                    <RefreshCw size={13} className={`text-[color:var(--detail-text-muted,#7B8FA5)] ${refreshing ? 'animate-spin' : ''}`} />
                   </button>
                 </TooltipTrigger>
                 <TooltipContent>Regenerate</TooltipContent>
               </Tooltip>
               <button
                 onClick={() => setOpen(!open)}
-                className="flex size-7 items-center justify-center rounded transition-colors hover:bg-white/70"
+                className="flex size-7 items-center justify-center rounded transition-colors hover:bg-[color:var(--page-background-color,#fff)]/70"
               >
-                {open ? <ChevronUp size={15} className="text-[#7B8FA5]" /> : <ChevronDown size={15} className="text-[#7B8FA5]" />}
+                {open ? <ChevronUp size={15} className="text-[color:var(--detail-text-muted,#7B8FA5)]" /> : <ChevronDown size={15} className="text-[color:var(--detail-text-muted,#7B8FA5)]" />}
               </button>
             </>
           )}
@@ -83,18 +83,18 @@ export function KnowledgeAiSummary({
         <div className="px-4 pb-4">
           <div className="space-y-2.5">
             {summary.map((para, i) => (
-              <p key={i} className="text-[13px] leading-relaxed text-[#364658]">{para}</p>
+              <p key={i} className="text-[13px] leading-relaxed text-[color:var(--detail-text,#364658)]">{para}</p>
             ))}
-            {context && <p className="text-[13px] leading-relaxed text-[#7B8FA5]">{context}</p>}
+            {context && <p className="text-[13px] leading-relaxed text-[color:var(--detail-text-muted,#7B8FA5)]">{context}</p>}
           </div>
 
           {points.length > 0 && (
             <>
-              <div className="mt-3 text-[11px] font-semibold uppercase tracking-[0.04em] text-[#7B8FA5]">Key points</div>
+              <div className="mt-3 text-[11px] font-semibold uppercase tracking-[0.04em] text-[color:var(--detail-text-muted,#7B8FA5)]">Key points</div>
               <ul className="mt-1.5 space-y-1.5">
                 {points.map((p, i) => (
-                  <li key={i} className="flex items-start gap-2 text-[13px] leading-relaxed text-[#364658]">
-                    <span className="mt-[7px] size-1 flex-shrink-0 rounded-full bg-[#8B5CF6]" />
+                  <li key={i} className="flex items-start gap-2 text-[13px] leading-relaxed text-[color:var(--detail-text,#364658)]">
+                    <span className="mt-[7px] size-1 flex-shrink-0 rounded-full bg-[color:var(--purple-60-fill,#8B5CF6)]" />
                     <span className="min-w-0">{p}</span>
                   </li>
                 ))}
@@ -102,7 +102,7 @@ export function KnowledgeAiSummary({
             </>
           )}
 
-          <div className="mt-3 text-[11px] text-[#A7B0BD]">Generated by {generatedBy}</div>
+          <div className="mt-3 text-[11px] text-[color:var(--detail-text-faint,#A7B0BD)]">Generated by {generatedBy}</div>
         </div>
       )}
     </div>

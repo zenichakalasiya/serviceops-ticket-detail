@@ -17,15 +17,15 @@ export interface AttachmentFile {
 /* Colour by file family. In a list of twelve, type is what the eye sorts on first, so the badge
    carries the extension in its own tint instead of every row showing the same grey page icon. */
 const TYPE_TONES: { match: string[]; bg: string; text: string }[] = [
-  { match: ['pdf'], bg: '#FEF3F2', text: '#B42318' },
-  { match: ['doc', 'docx', 'rtf'], bg: '#EFF8FF', text: '#175CD3' },
-  { match: ['xls', 'xlsx', 'csv'], bg: '#ECFDF3', text: '#067647' },
-  { match: ['ppt', 'pptx'], bg: '#FFF4ED', text: '#B93815' },
-  { match: ['png', 'jpg', 'jpeg', 'gif', 'webp', 'svg', 'bmp'], bg: '#F4F3FF', text: '#5925DC' },
-  { match: ['zip', 'rar', '7z', 'tar', 'gz'], bg: '#FEF6E7', text: '#B4690E' },
-  { match: ['msg', 'eml'], bg: '#FDF2FA', text: '#C11574' },
+  { match: ['pdf'], bg: 'var(--detail-tag-danger-bg,#FEF3F2)', text: 'var(--detail-tag-danger-text,#B42318)' },
+  { match: ['doc', 'docx', 'rtf'], bg: 'var(--detail-pill-bg,#EFF8FF)', text: 'var(--detail-accent,#175CD3)' },
+  { match: ['xls', 'xlsx', 'csv'], bg: 'var(--detail-tag-success-bg,#ECFDF3)', text: 'var(--detail-tag-success-text,#067647)' },
+  { match: ['ppt', 'pptx'], bg: 'var(--detail-tag-warning-bg,#FFF4ED)', text: 'var(--detail-tag-danger-text,#B93815)' },
+  { match: ['png', 'jpg', 'jpeg', 'gif', 'webp', 'svg', 'bmp'], bg: 'var(--detail-pill-bg,#F4F3FF)', text: 'var(--purple-80,#5925DC)' },
+  { match: ['zip', 'rar', '7z', 'tar', 'gz'], bg: 'var(--detail-tag-warning-bg,#FEF6E7)', text: 'var(--orange-80,#B4690E)' },
+  { match: ['msg', 'eml'], bg: 'var(--purple-05,#FDF2FA)', text: 'var(--detail-tag-danger-text,#C11574)' },
 ];
-const DEFAULT_TONE = { bg: '#F1F5F9', text: '#475467' };
+const DEFAULT_TONE = { bg: 'var(--detail-segment-active-bg,#F1F5F9)', text: 'var(--detail-text-secondary,#475467)' };
 
 const extOf = (name: string) => (name.split('.').pop() ?? '').toLowerCase();
 const toneFor = (name: string) => TYPE_TONES.find((t) => t.match.includes(extOf(name))) ?? DEFAULT_TONE;
@@ -87,15 +87,15 @@ export function DescriptionAttachments({
     <div className="mt-3">
       {showHeader && (
         <div className="mb-1.5 flex flex-wrap items-center gap-x-2 gap-y-1">
-          <Paperclip size={13} className="flex-shrink-0 text-[#7B8FA5]" />
-          <span className="text-[12px] font-semibold text-[#364658]">Attachments</span>
-          <span className="inline-flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-[#EEF2F6] px-1 text-[11px] font-semibold text-[#64748B]">
+          <Paperclip size={13} className="flex-shrink-0 text-[color:var(--detail-text-muted,#7B8FA5)]" />
+          <span className="text-[12px] font-semibold text-[color:var(--detail-text,#364658)]">Attachments</span>
+          <span className="inline-flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-[color:var(--detail-segment-active-bg,#EEF2F6)] px-1 text-[11px] font-semibold text-[color:var(--detail-text-secondary,#64748B)]">
             {live.length}
           </span>
-          {total > 0 && <span className="text-[11px] text-[#94A3B8]">{formatBytes(total)}</span>}
+          {total > 0 && <span className="text-[11px] text-[color:var(--detail-text-faint,#94A3B8)]">{formatBytes(total)}</span>}
           <button
             onClick={() => toast.success(`Downloading ${live.length} attachments`)}
-            className="ml-auto inline-flex items-center gap-1.5 rounded border border-[#DFE5ED] bg-white px-2 py-1 text-[11px] font-medium text-[#364658] transition-colors hover:border-[#3D8BD0] hover:bg-[#F5F9FD] hover:text-[#3D8BD0]"
+            className="ml-auto inline-flex items-center gap-1.5 rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-2 py-1 text-[11px] font-medium text-[color:var(--detail-text,#364658)] transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)] hover:bg-[color:var(--detail-surface,#F5F9FD)] hover:text-[color:var(--detail-accent,#3D8BD0)]"
           >
             <Download size={12} />
             Download all
@@ -112,8 +112,8 @@ export function DescriptionAttachments({
               key={f.name}
               className={`group/file relative flex items-center gap-2 rounded border px-2.5 py-1 transition-all ${
                 highlight
-                  ? 'border-[#3D8BD0] bg-[#EBF5FF] shadow-sm'
-                  : 'border-[#DFE5ED] bg-[#F5F7FA] hover:border-[#CBD5E1] hover:bg-white hover:shadow-sm'
+                  ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--detail-pill-bg,#EBF5FF)] shadow-sm'
+                  : 'border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--detail-surface,#F5F7FA)] hover:border-[color:var(--detail-border,#CBD5E1)] hover:bg-[color:var(--page-background-color,#fff)] hover:shadow-sm'
               }`}
             >
               <button
@@ -122,8 +122,8 @@ export function DescriptionAttachments({
               >
                 <FileTypeBadge name={f.name} />
                 <span className="flex min-w-0 flex-1 flex-col">
-                  <span className="truncate text-xs font-medium text-[#364658]" title={f.name}>{f.name}</span>
-                  <span className="text-[10px] leading-tight text-[#7B8FA5]">{f.size}</span>
+                  <span className="truncate text-xs font-medium text-[color:var(--detail-text,#364658)]" title={f.name}>{f.name}</span>
+                  <span className="text-[10px] leading-tight text-[color:var(--detail-text-muted,#7B8FA5)]">{f.size}</span>
                 </span>
               </button>
               {/* Actions fade in over the row's right edge; the row keeps its full width for the
@@ -135,9 +135,9 @@ export function DescriptionAttachments({
                   <TooltipTrigger asChild>
                     <button
                       onClick={() => toast.success(`Downloading ${f.name}`)}
-                      className="flex size-6 items-center justify-center rounded hover:bg-[#EEF2F6]"
+                      className="flex size-6 items-center justify-center rounded hover:bg-[color:var(--detail-segment-active-bg,#EEF2F6)]"
                     >
-                      <Download className="size-3.5 text-[#7B8FA5]" />
+                      <Download className="size-3.5 text-[color:var(--detail-text-muted,#7B8FA5)]" />
                     </button>
                   </TooltipTrigger>
                   <TooltipContent>Download</TooltipContent>
@@ -146,9 +146,9 @@ export function DescriptionAttachments({
                   <TooltipTrigger asChild>
                     <button
                       onClick={() => setRemoved((prev) => new Set(prev).add(f.name))}
-                      className="flex size-6 items-center justify-center rounded hover:bg-[#FEF3F2]"
+                      className="flex size-6 items-center justify-center rounded hover:bg-[color:var(--detail-tag-danger-bg,#FEF3F2)]"
                     >
-                      <Trash2 className="size-3.5 text-[#EF4444]" />
+                      <Trash2 className="size-3.5 text-[color:var(--red-60,#EF4444)]" />
                     </button>
                   </TooltipTrigger>
                   <TooltipContent>Delete</TooltipContent>

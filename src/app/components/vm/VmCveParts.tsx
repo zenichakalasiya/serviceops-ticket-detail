@@ -46,15 +46,15 @@ export function RiskIndicators({ c, panel }: { c: VmCve; /** the right panel's s
   const exploited = c.kev || c.vendorExploited || c.zeroDay === 'exploited_before_patch' || c.zeroDay === 'active_no_fix';
   const xs = c.exploits ?? [];
   const xpN = Math.max(xs.length, c.exploitCount ?? 0);
-  if (!exploited && !c.ransom && !xpN) return panel ? <Card fill title="Risk indicators"><span className="text-[13px] text-[#7B8FA5]">No sign of exploitation: it is not in CISA KEV and has no known public exploit.</span></Card> : null;
+  if (!exploited && !c.ransom && !xpN) return panel ? <Card fill title="Risk indicators"><span className="text-[13px] text-[color:var(--detail-text-muted,#7B8FA5)]">No sign of exploitation: it is not in CISA KEV and has no known public exploit.</span></Card> : null;
   type Item = { key: string; icon: React.ReactNode; title: string; sub: string; n?: number; bd: string; bg: string; chip: string; fg: string; expand?: boolean };
   const items: Item[] = [
-    ...(exploited ? [{ key: 'ex', icon: <AlertTriangle size={15} />, title: 'Actively exploited', sub: c.kev ? `CISA KEV${c.kevAdded ? ` · listed ${fmtDay(c.kevAdded)}` : ''}` : 'Reported by Microsoft', bd: '#FECDCA', bg: '#FEF3F2', chip: '#FEE4E2', fg: '#D92D20' }] : []),
-    ...(c.ransom ? [{ key: 'rw', icon: <Skull size={15} />, title: 'Used in ransomware campaigns', sub: 'CISA KEV', bd: '#FEDF89', bg: '#FFFAEB', chip: '#FEF0C7', fg: '#DC6803' }] : []),
-    ...(xpN ? [{ key: 'xp', icon: <Bug size={15} />, title: 'Known exploits', n: xpN, sub: 'Metasploit, Exploit-DB', bd: '#D9D6FE', bg: '#F4F3FF', chip: '#EBE9FE', fg: '#6938EF', expand: xs.length > 0 }] : []),
+    ...(exploited ? [{ key: 'ex', icon: <AlertTriangle size={15} />, title: 'Actively exploited', sub: c.kev ? `CISA KEV${c.kevAdded ? ` · listed ${fmtDay(c.kevAdded)}` : ''}` : 'Reported by Microsoft', bd: 'var(--red-20,#FECDCA)', bg: 'var(--detail-tag-danger-bg,#FEF3F2)', chip: 'var(--red-10,#FEE4E2)', fg: 'var(--detail-tag-danger-text,#D92D20)' }] : []),
+    ...(c.ransom ? [{ key: 'rw', icon: <Skull size={15} />, title: 'Used in ransomware campaigns', sub: 'CISA KEV', bd: 'var(--yellow-30,#FEDF89)', bg: 'var(--detail-tag-warning-bg,#FFFAEB)', chip: 'var(--detail-tag-warning-bg,#FEF0C7)', fg: 'var(--orange-65,#DC6803)' }] : []),
+    ...(xpN ? [{ key: 'xp', icon: <Bug size={15} />, title: 'Known exploits', n: xpN, sub: 'Metasploit, Exploit-DB', bd: 'var(--indigo-20,#D9D6FE)', bg: 'var(--detail-pill-bg,#F4F3FF)', chip: '#EBE9FE', fg: 'var(--purple-70,#6938EF)', expand: xs.length > 0 }] : []),
   ];
-  const list = open && xs.length > 0 && <div className="mt-2 rounded-lg border border-[#D9D6FE] bg-[#F4F3FF] px-4 py-3"><ExploitList xs={xs} /></div>;
-  const chev = <ChevronDown size={15} className={`flex-shrink-0 text-[#7B8FA5] transition-transform ${open ? 'rotate-180' : ''}`} />;
+  const list = open && xs.length > 0 && <div className="mt-2 rounded-lg border border-[color:var(--border-color-hover,#D9D6FE)] bg-[color:var(--detail-pill-bg,#F4F3FF)] px-4 py-3"><ExploitList xs={xs} /></div>;
+  const chev = <ChevronDown size={15} className={`flex-shrink-0 text-[color:var(--detail-text-muted,#7B8FA5)] transition-transform ${open ? 'rotate-180' : ''}`} />;
   const ic = 'flex size-7 flex-shrink-0 items-center justify-center rounded';
   /* The Overview's card (Zeni, 27 Nov 2026): one indicator per row; Known exploits opens its links underneath. */
   if (panel) return (
@@ -65,8 +65,8 @@ export function RiskIndicators({ c, panel }: { c: VmCve; /** the right panel's s
             <>
               <span className={ic} style={{ backgroundColor: it.chip, color: it.fg }}>{it.icon}</span>
               <span className="min-w-0 flex-1">
-                <span className="flex items-center gap-1.5 text-[13px] font-medium text-[#364658]">{it.title}{it.n !== undefined && <span className="rounded-full px-1.5 text-[11px] font-semibold" style={{ backgroundColor: it.chip, color: it.fg }}>{it.n}</span>}</span>
-                <span className="block text-[12px] text-[#64748B]">{it.sub}</span>
+                <span className="flex items-center gap-1.5 text-[13px] font-medium text-[color:var(--detail-text,#364658)]">{it.title}{it.n !== undefined && <span className="rounded-full px-1.5 text-[11px] font-semibold" style={{ backgroundColor: it.chip, color: it.fg }}>{it.n}</span>}</span>
+                <span className="block text-[12px] text-[color:var(--detail-text-secondary,#64748B)]">{it.sub}</span>
               </span>
               {it.expand && chev}
             </>
@@ -76,14 +76,14 @@ export function RiskIndicators({ c, panel }: { c: VmCve; /** the right panel's s
             ? <button key={it.key} type="button" aria-expanded={open} onClick={() => setOpen((o) => !o)} className={cls} style={{ borderColor: it.bd, backgroundColor: it.bg }}>{body}</button>
             : <div key={it.key} className={cls} style={{ borderColor: it.bd, backgroundColor: it.bg }}>{body}</div>;
         })}
-        {open && xs.length > 0 && <div className="rounded-lg border border-[#D9D6FE] bg-[#F4F3FF] px-3 py-3"><ExploitList xs={xs} /></div>}
+        {open && xs.length > 0 && <div className="rounded-lg border border-[color:var(--border-color-hover,#D9D6FE)] bg-[color:var(--detail-pill-bg,#F4F3FF)] px-3 py-3"><ExploitList xs={xs} /></div>}
       </div>
     </Card>
   );
   return (
     <div>
       <div className="mb-3 flex items-center justify-between gap-3">
-        <h3 className="text-[14px] font-semibold text-[#364658]">Risk indicators</h3>
+        <h3 className="text-[14px] font-semibold text-[color:var(--detail-text,#364658)]">Risk indicators</h3>
         {false && (
           <div className="pill-track w-fit" title="Layout options for this section">
             {RISK_UIS.map((u) => <button key={u.id} type="button" title={u.name} aria-pressed={ui === u.id} onClick={() => pick(u.id)}>{u.id.toUpperCase()}</button>)}
@@ -99,8 +99,8 @@ export function RiskIndicators({ c, panel }: { c: VmCve; /** the right panel's s
                 <>
                   <span className={ic} style={{ backgroundColor: it.chip, color: it.fg }}>{it.icon}</span>
                   <span className="min-w-0 flex-1">
-                    <span className="flex items-center gap-1.5 text-[13px] font-medium text-[#364658]"><span className="truncate">{it.title}</span>{it.n !== undefined && <span className="rounded-full px-1.5 text-[11px] font-semibold" style={{ backgroundColor: it.chip, color: it.fg }}>{it.n}</span>}</span>
-                    <span className="block truncate text-[12px] text-[#64748B]">{it.sub}</span>
+                    <span className="flex items-center gap-1.5 text-[13px] font-medium text-[color:var(--detail-text,#364658)]"><span className="truncate">{it.title}</span>{it.n !== undefined && <span className="rounded-full px-1.5 text-[11px] font-semibold" style={{ backgroundColor: it.chip, color: it.fg }}>{it.n}</span>}</span>
+                    <span className="block truncate text-[12px] text-[color:var(--detail-text-secondary,#64748B)]">{it.sub}</span>
                   </span>
                   {it.expand && chev}
                 </>
@@ -117,10 +117,10 @@ export function RiskIndicators({ c, panel }: { c: VmCve; /** the right panel's s
 
       {ui === 'r2' && (
         <>
-          <div className="flex flex-wrap items-center gap-2 rounded-lg border border-[#e5e7eb] bg-white px-3 py-2.5">
+          <div className="flex flex-wrap items-center gap-2 rounded-lg border border-[color:var(--detail-border,#e5e7eb)] bg-[color:var(--page-background-color,#fff)] px-3 py-2.5">
             {items.map((it) => {
-              const body = <><span style={{ color: it.fg }}>{it.icon}</span>{it.title}{it.n !== undefined && <b className="font-semibold">{it.n}</b>}<span className="font-normal text-[#64748B]">· {it.sub}</span>{it.expand && chev}</>;
-              const cls = 'inline-flex h-8 items-center gap-1.5 whitespace-nowrap rounded-full border px-3 text-[12.5px] font-medium text-[#364658]';
+              const body = <><span style={{ color: it.fg }}>{it.icon}</span>{it.title}{it.n !== undefined && <b className="font-semibold">{it.n}</b>}<span className="font-normal text-[color:var(--detail-text-secondary,#64748B)]">· {it.sub}</span>{it.expand && chev}</>;
+              const cls = 'inline-flex h-8 items-center gap-1.5 whitespace-nowrap rounded-full border px-3 text-[12.5px] font-medium text-[color:var(--detail-text,#364658)]';
               return it.expand
                 ? <button key={it.key} type="button" onClick={() => setOpen((o) => !o)} className={cls} style={{ borderColor: it.bd, backgroundColor: it.bg }}>{body}</button>
                 : <span key={it.key} className={cls} style={{ borderColor: it.bd, backgroundColor: it.bg }}>{body}</span>;
@@ -134,11 +134,11 @@ export function RiskIndicators({ c, panel }: { c: VmCve; /** the right panel's s
         <div className="space-y-2">
           {items.map((it) => (
             <div key={it.key} className="rounded-lg border" style={{ borderColor: it.bd, backgroundColor: it.bg }}>
-              <button type="button" disabled={!it.expand} onClick={() => setOpen((o) => !o)} className="flex w-full items-center gap-3 px-4 py-3 text-left text-[13px] font-medium text-[#364658] disabled:cursor-default">
+              <button type="button" disabled={!it.expand} onClick={() => setOpen((o) => !o)} className="flex w-full items-center gap-3 px-4 py-3 text-left text-[13px] font-medium text-[color:var(--detail-text,#364658)] disabled:cursor-default">
                 <span className={ic} style={{ backgroundColor: it.chip, color: it.fg }}>{it.icon}</span>
                 {it.title}
                 {it.n !== undefined && <span className="rounded-full px-1.5 text-[11px] font-semibold" style={{ backgroundColor: it.chip, color: it.fg }}>{it.n}</span>}
-                <span className="text-[12px] font-normal text-[#64748B]">{it.sub}</span>
+                <span className="text-[12px] font-normal text-[color:var(--detail-text-secondary,#64748B)]">{it.sub}</span>
                 {it.expand && <span className="ml-auto">{chev}</span>}
               </button>
               {it.expand && open && <div className="border-t px-4 py-3" style={{ borderColor: it.bd }}><ExploitList xs={xs} /></div>}
@@ -155,7 +155,7 @@ export function ExploitList({ xs }: { xs: VmExploit[] }) {
       {xs.map((x) => (
         <li key={x.source + x.id} className="text-[13px]">
           <a href={exploitUrl(x)} target="_blank" rel="noopener noreferrer" className={`${extLink} inline-flex items-center gap-1`}>{x.title}<ExternalLink size={12} /></a>
-          <div className="text-[12px] text-[#7B8FA5]">{[srcName(x) + (x.source === 'exploit-db' ? ` ${x.id}` : ''), x.kind, x.date ? fmtDay(x.date) : '', x.verified ? 'verified' : ''].filter(Boolean).join(' · ')}</div>
+          <div className="text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">{[srcName(x) + (x.source === 'exploit-db' ? ` ${x.id}` : ''), x.kind, x.date ? fmtDay(x.date) : '', x.verified ? 'verified' : ''].filter(Boolean).join(' · ')}</div>
         </li>
       ))}
     </ul>
@@ -164,7 +164,7 @@ export function ExploitList({ xs }: { xs: VmExploit[] }) {
 
 /* ── Timeline: the CVE's dated events, oldest first ────────────────────────── */
 export function CveTimeline({ c, seen, inPanel }: { c: VmCve; seen?: { at?: string; title: string }; /** in a properties panel: the panel's own card */ inPanel?: boolean }) {
-  const Box = inPanel ? ({ children }: { children: React.ReactNode }) => <PropCard title="Timeline" titleIcon={<CalendarClock size={16} className="text-[#364658]" />}>{children}</PropCard> : ({ children }: { children: React.ReactNode }) => <Card title="Timeline">{children}</Card>;
+  const Box = inPanel ? ({ children }: { children: React.ReactNode }) => <PropCard title="Timeline" titleIcon={<CalendarClock size={16} className="text-[color:var(--detail-text,#364658)]" />}>{children}</PropCard> : ({ children }: { children: React.ReactNode }) => <Card title="Timeline">{children}</Card>;
   const ev: { t: Date; o: number; tone: 'bad' | 'base' | 'here'; title: string; text: string }[] = [];
   const x0 = (c.exploits ?? []).filter((x) => x.date).sort((a, b) => a.date.localeCompare(b.date))[0];
   const d = (s?: string) => toDate(s);
@@ -186,16 +186,16 @@ export function CveTimeline({ c, seen, inPanel }: { c: VmCve; seen?: { at?: stri
           {ev.map((e, i) => (
             <div key={i} className="flex gap-3">
               <div className="w-[52px] flex-shrink-0 pt-0.5 text-left">
-                <div className="text-[13px] font-semibold text-[#364658]">{String(e.t.getDate()).padStart(2, '0')} {MON[e.t.getMonth()]}</div>
-                <div className="text-[11px] text-[#7B8FA5]">{e.t.getFullYear()}</div>
+                <div className="text-[13px] font-semibold text-[color:var(--detail-text,#364658)]">{String(e.t.getDate()).padStart(2, '0')} {MON[e.t.getMonth()]}</div>
+                <div className="text-[11px] text-[color:var(--detail-text-muted,#7B8FA5)]">{e.t.getFullYear()}</div>
               </div>
               <div className="flex w-3 flex-shrink-0 flex-col items-center">
-                <span className={`mt-1.5 size-2.5 flex-shrink-0 rounded-full ${e.tone === 'bad' ? 'bg-[#EF4444]' : e.tone === 'here' ? 'bg-[#3D8BD0]' : 'border-2 border-[#64748B] bg-white'}`} />
-                {i < ev.length - 1 && <span className="w-px flex-1 bg-[#E5E7EB]" />}
+                <span className={`mt-1.5 size-2.5 flex-shrink-0 rounded-full ${e.tone === 'bad' ? 'bg-[color:var(--red-60-fill,#EF4444)]' : e.tone === 'here' ? 'bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)]' : 'border-2 border-[color:var(--border-color-hover,#64748B)] bg-[color:var(--page-background-color,#fff)]'}`} />
+                {i < ev.length - 1 && <span className="w-px flex-1 bg-[color:var(--neutral-lighter,#E5E7EB)]" />}
               </div>
               <div className={`min-w-0 flex-1 ${i < ev.length - 1 ? 'pb-5' : ''}`}>
-                <div className="text-[13px] font-semibold text-[#364658]">{e.title}</div>
-                <div className="mt-0.5 text-[12px] text-[#64748B]">{e.text}</div>
+                <div className="text-[13px] font-semibold text-[color:var(--detail-text,#364658)]">{e.title}</div>
+                <div className="mt-0.5 text-[12px] text-[color:var(--detail-text-secondary,#64748B)]">{e.text}</div>
               </div>
             </div>
           ))}
@@ -210,7 +210,7 @@ const pc = (x: number) => `${(x * 100).toFixed(x < 0.0001 ? 3 : x < 0.1 ? 2 : 1)
 const shortDay = (s: string) => { const d = toDate(s); return d ? `${['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][d.getMonth()]} ${d.getDate()}` : s; };
 const EPSS_INFO = 'EPSS estimates the chance of exploitation attempts being observed in the next 30 days. It is published daily by FIRST.';
 /* The score's colour (Zeni, 26 Nov 2026): above 90% red, above 50% orange, above 10% yellow, else green. */
-const epssTone = (x: number) => (x > 0.9 ? { bg: '#FEF3F2', fg: '#B42318' } : x > 0.5 ? { bg: '#FFF4ED', fg: '#C4320A' } : x > 0.1 ? { bg: '#FEFBE8', fg: '#A15C07' } : { bg: '#ECFDF3', fg: '#15803D' });
+const epssTone = (x: number) => (x > 0.9 ? { bg: 'var(--detail-tag-danger-bg,#FEF3F2)', fg: 'var(--detail-tag-danger-text,#B42318)' } : x > 0.5 ? { bg: 'var(--detail-tag-warning-bg,#FFF4ED)', fg: 'var(--detail-tag-danger-text,#C4320A)' } : x > 0.1 ? { bg: 'var(--detail-tag-warning-bg,#FEFBE8)', fg: 'var(--detail-tag-warning-text,#A15C07)' } : { bg: 'var(--detail-tag-success-bg,#ECFDF3)', fg: 'var(--detail-tag-success-text,#15803D)' });
 const SCORE_TILE = 'flex min-h-[88px] flex-col justify-center rounded-lg px-4 py-3';
 export function EpssCard({ c }: { c: VmCve }) {
   const series = c.epssSeries ?? [];
@@ -232,48 +232,48 @@ export function EpssCard({ c }: { c: VmCve }) {
     chart = (
       <div className="mt-4">
         <div className="mb-11 flex items-baseline justify-between text-[12px]">
-          <span className="font-semibold text-[#364658]">30-day trend</span>
-          <span className={Math.abs(diff) < 0.00005 ? 'text-[#7B8FA5]' : diff > 0 ? 'text-[#B42318]' : 'text-[#15803D]'}>
+          <span className="font-semibold text-[color:var(--detail-text,#364658)]">30-day trend</span>
+          <span className={Math.abs(diff) < 0.00005 ? 'text-[color:var(--detail-text-muted,#7B8FA5)]' : diff > 0 ? 'text-[color:var(--detail-tag-danger-text,#B42318)]' : 'text-[color:var(--detail-tag-success-text,#15803D)]'}>
             {Math.abs(diff) < 0.00005 ? 'unchanged' : `${diff > 0 ? '▲ up' : '▼ down'} ${(Math.abs(diff) * 100).toFixed(2)} points`} since {shortDay(series[0][0])}
           </span>
         </div>
-        <div className="relative ml-11 h-[156px] border-b border-[#E5E7EB]"
+        <div className="relative ml-11 h-[156px] border-b border-[color:var(--detail-border,#E5E7EB)]"
           onMouseMove={(e) => { const r = e.currentTarget.getBoundingClientRect(); setHover(Math.max(0, Math.min(series.length - 1, Math.round(((e.clientX - r.left) / r.width) * (series.length - 1))))); }}
           onMouseLeave={() => setHover(null)}>
-          <span className="absolute -left-11 top-0 w-9 -translate-y-1/2 text-left text-[10px] text-[#94A3B8]">{pc(top)}</span>
-          <span className="absolute -left-11 top-full w-9 -translate-y-1/2 text-left text-[10px] text-[#94A3B8]">{pc(bot)}</span>
+          <span className="absolute -left-11 top-0 w-9 -translate-y-1/2 text-left text-[10px] text-[color:var(--detail-text-faint,#94A3B8)]">{pc(top)}</span>
+          <span className="absolute -left-11 top-full w-9 -translate-y-1/2 text-left text-[10px] text-[color:var(--detail-text-faint,#94A3B8)]">{pc(bot)}</span>
           <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" className="absolute inset-0 size-full overflow-visible" aria-hidden="true">
             <line x1="0" x2={W} y1={H / 2} y2={H / 2} stroke="#E5E7EB" strokeDasharray="3 3" vectorEffect="non-scaling-stroke" />
-            <path d={`${line}L${W},${H}L0,${H}Z`} fill="#3D8BD0" opacity="0.1" />
-            <path d={line} fill="none" stroke="#3D8BD0" strokeWidth="2" vectorEffect="non-scaling-stroke" strokeLinejoin="round" />
+            <path d={`${line}L${W},${H}L0,${H}Z`} fill="var(--blue-50,#3D8BD0)" opacity="0.1" />
+            <path d={line} fill="none" stroke="var(--blue-50,#3D8BD0)" strokeWidth="2" vectorEffect="non-scaling-stroke" strokeLinejoin="round" />
           </svg>
-          {hover !== null && <span className="pointer-events-none absolute inset-y-0 w-px bg-[#CBD5E1]" style={{ left: `${(at / (series.length - 1)) * 100}%` }} />}
-          <span className="pointer-events-none absolute size-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#3D8BD0] ring-2 ring-white" style={{ left: `${(at / (series.length - 1)) * 100}%`, top: `${(y(series[at][1]) / H) * 100}%` }} />
+          {hover !== null && <span className="pointer-events-none absolute inset-y-0 w-px bg-[color:var(--border-color-hover,#CBD5E1)]" style={{ left: `${(at / (series.length - 1)) * 100}%` }} />}
+          <span className="pointer-events-none absolute size-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] ring-2 ring-[color:var(--page-background-color,#fff)]" style={{ left: `${(at / (series.length - 1)) * 100}%`, top: `${(y(series[at][1]) / H) * 100}%` }} />
           {/* The highest point of the 30 days, marked ON the line (Zeni, 26 Nov 2026) — it replaced the "Highest in 30 days" tile. */}
           {peak && (() => { const pk = series.indexOf(peak), lx = (pk / (series.length - 1)) * 100, ly = (y(peak[1]) / H) * 100, tone = epssTone(peak[1]); return (
             <>
-              <span className="pointer-events-none absolute z-[1] size-3 -translate-x-1/2 -translate-y-1/2 rounded-full ring-2 ring-white" style={{ left: `${lx}%`, top: `${ly}%`, backgroundColor: tone.fg }} />
+              <span className="pointer-events-none absolute z-[1] size-3 -translate-x-1/2 -translate-y-1/2 rounded-full ring-2 ring-[color:var(--page-background-color,#fff)]" style={{ left: `${lx}%`, top: `${ly}%`, backgroundColor: tone.fg }} />
               {hover === null && <span className={`pointer-events-none absolute z-[1] whitespace-nowrap rounded-sm px-1.5 py-0.5 text-[11px] font-medium ${lx > 80 ? '-translate-x-full' : lx < 20 ? '' : '-translate-x-1/2'}`} style={{ left: `calc(${lx}% + ${lx > 80 ? 8 : lx < 20 ? -8 : 0}px)`, top: `calc(${ly}% - 28px)`, backgroundColor: tone.bg, color: tone.fg }}>Highest {pc(peak[1])} · {shortDay(peak[0])}</span>}
             </>
           ); })()}
           {hover !== null && (
-            <span className="pointer-events-none absolute bottom-full z-10 mb-1.5 -translate-x-1/2 whitespace-nowrap rounded bg-[#111827] px-2 py-1 text-[11px] text-white" style={{ left: `${(at / (series.length - 1)) * 100}%` }}>
+            <span className="pointer-events-none absolute bottom-full z-10 mb-1.5 -translate-x-1/2 whitespace-nowrap rounded bg-[color:var(--tooltip-background-color,#111827)] px-2 py-1 text-[11px] text-[color:var(--on-fill,#fff)]" style={{ left: `${(at / (series.length - 1)) * 100}%` }}>
               <b>{pc(series[at][1])}</b> · {shortDay(series[at][0])}
             </span>
           )}
         </div>
-        <div className="ml-11 mt-1 flex justify-between text-[10px] text-[#94A3B8]"><span>{shortDay(series[0][0])}</span><span>{shortDay(last[0])}</span></div>
+        <div className="ml-11 mt-1 flex justify-between text-[10px] text-[color:var(--detail-text-faint,#94A3B8)]"><span>{shortDay(series[0][0])}</span><span>{shortDay(last[0])}</span></div>
       </div>
     );
   }
   return (
     <Card fill title="EPSS Score"
       /* The likelihood tag is gone and the footnote moved into this info icon (Zeni, 26 Nov 2026). */
-      titleExtra={<Tooltip delayDuration={0}><TooltipTrigger asChild><button type="button" aria-label="What EPSS is" className="inline-flex text-[#94A3B8] hover:text-[#3D8BD0]"><Info size={14} /></button></TooltipTrigger><TooltipContent side="top" className="max-w-[300px] text-wrap">{EPSS_INFO}</TooltipContent></Tooltip>}>
+      titleExtra={<Tooltip delayDuration={0}><TooltipTrigger asChild><button type="button" aria-label="What EPSS is" className="inline-flex text-[color:var(--detail-text-faint,#94A3B8)] hover:text-[color:var(--detail-accent,#3D8BD0)]"><Info size={14} /></button></TooltipTrigger><TooltipContent side="top" className="max-w-[300px] text-wrap">{EPSS_INFO}</TooltipContent></Tooltip>}>
       <div className="flex items-stretch gap-3">
         <div className={`${SCORE_TILE} min-w-0 flex-1`} style={{ backgroundColor: epssTone(score).bg }}>
           <div className="text-[34px] font-semibold leading-10 tabular-nums" style={{ color: epssTone(score).fg }}>{pc(score)}</div>
-          <div className="mt-0.5 text-[12px] text-[#64748B]">chance of exploitation in the next 30 days</div>
+          <div className="mt-0.5 text-[12px] text-[color:var(--detail-text-secondary,#64748B)]">chance of exploitation in the next 30 days</div>
         </div>
       </div>
       {chart}
@@ -329,8 +329,8 @@ export function CvssCard({ c }: { c: VmCve }) {
   const worst = (k: string, x: string) => (['C', 'I', 'A', 'VC', 'VI', 'VA'].includes(k) ? x === 'H' || x === 'C' : k === 'S' ? x === 'C' : k === 'AC' ? x === 'L' : x === 'N');
   const sev = !cur.score ? '' : cur.score >= 9 && cur.ver !== '2.0' ? 'Critical' : cur.score >= 7 ? 'High' : cur.score >= 4 ? 'Medium' : 'Low';
   /* Critical red · High orange · Medium yellow · Low green (Zeni, 26 Nov 2026) — the EPSS tiles' four tones. */
-  const tone = sev === 'Critical' ? { bg: '#FEF3F2', fg: '#B42318' } : sev === 'High' ? { bg: '#FFF4ED', fg: '#C4320A' } : sev === 'Medium' ? { bg: '#FEFBE8', fg: '#A15C07' } : { bg: '#ECFDF3', fg: '#15803D' };
-  const arrow = 'flex size-7 items-center justify-center rounded border border-[#DFE5ED] bg-white text-[#64748B] transition-colors hover:border-[#3D8BD0] hover:text-[#3D8BD0]';
+  const tone = sev === 'Critical' ? { bg: 'var(--detail-tag-danger-bg,#FEF3F2)', fg: 'var(--detail-tag-danger-text,#B42318)' } : sev === 'High' ? { bg: 'var(--detail-tag-warning-bg,#FFF4ED)', fg: 'var(--detail-tag-danger-text,#C4320A)' } : sev === 'Medium' ? { bg: 'var(--detail-tag-warning-bg,#FEFBE8)', fg: 'var(--detail-tag-warning-text,#A15C07)' } : { bg: 'var(--detail-tag-success-bg,#ECFDF3)', fg: 'var(--detail-tag-success-text,#15803D)' };
+  const arrow = 'flex size-7 items-center justify-center rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text-secondary,#64748B)] transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)] hover:text-[color:var(--detail-accent,#3D8BD0)]';
   const pager = vers.length > 1 && (
     <span className="flex items-center gap-1.5">
       <span className="mr-1 tabular-nums">{idx + 1} of {vers.length} versions</span>
@@ -341,19 +341,19 @@ export function CvssCard({ c }: { c: VmCve }) {
   return (
     <Card fill title={`CVSS ${cur.ver}`} right={pager || undefined}>
       <div className="flex h-full flex-col">
-      <div className={`${SCORE_TILE} !flex-row !justify-start items-center gap-4`} style={{ backgroundColor: cur.score ? tone.bg : '#F9FAFB' }}>
-        <div className="text-[34px] font-semibold leading-10 tabular-nums" style={{ color: cur.score ? tone.fg : '#7B8FA5' }}>{cur.score ? cur.score.toFixed(1) : '—'}</div>
+      <div className={`${SCORE_TILE} !flex-row !justify-start items-center gap-4`} style={{ backgroundColor: cur.score ? tone.bg : 'var(--detail-surface,#F9FAFB)' }}>
+        <div className="text-[34px] font-semibold leading-10 tabular-nums" style={{ color: cur.score ? tone.fg : 'var(--detail-text-muted,#7B8FA5)' }}>{cur.score ? cur.score.toFixed(1) : '—'}</div>
         <div className="min-w-0">
-          {cur.score ? <span className="inline-flex rounded-sm bg-white px-2 py-0.5 text-[12px] font-semibold" style={{ color: tone.fg }}>{sev}</span> : <span className="text-[13px] text-[#7B8FA5]">Not scored</span>}
-          {cur.vector && <div className="mt-1 break-all text-[11px] text-[#64748B]">{cur.vector}</div>}
+          {cur.score ? <span className="inline-flex rounded-sm bg-[color:var(--page-background-color,#fff)] px-2 py-0.5 text-[12px] font-semibold" style={{ color: tone.fg }}>{sev}</span> : <span className="text-[13px] text-[color:var(--detail-text-muted,#7B8FA5)]">Not scored</span>}
+          {cur.vector && <div className="mt-1 break-all text-[11px] text-[color:var(--detail-text-secondary,#64748B)]">{cur.vector}</div>}
         </div>
       </div>
       {Object.keys(v).length > 1 && (
         <div className="mt-8 grid flex-1 auto-rows-fr grid-cols-3 gap-3">
           {cur.defs.filter(([k]) => v[k]).map(([k, name, vals]) => (
-            <div key={k} className="flex flex-col justify-center rounded bg-[#F9FAFB] px-3 py-2">
-              <div className="text-[11px] text-[#64748B]">{name}</div>
-              <div className={`text-[13px] font-medium ${worst(k, v[k]) ? 'text-[#B42318]' : 'text-[#364658]'}`}>{vals[v[k]] ?? v[k]}</div>
+            <div key={k} className="flex flex-col justify-center rounded bg-[color:var(--detail-surface,#F9FAFB)] px-3 py-2">
+              <div className="text-[11px] text-[color:var(--detail-text-secondary,#64748B)]">{name}</div>
+              <div className={`text-[13px] font-medium ${worst(k, v[k]) ? 'text-[color:var(--detail-tag-danger-text,#B42318)]' : 'text-[color:var(--detail-text,#364658)]'}`}>{vals[v[k]] ?? v[k]}</div>
             </div>
           ))}
         </div>
@@ -364,20 +364,20 @@ export function CvssCard({ c }: { c: VmCve }) {
 }
 
 export function CweCard({ c, fill = false, inPanel }: { c: VmCve; /** Stretch to a grid row's height (only inside a row of cards; in the right panel it hugs its content). */ fill?: boolean; /** in a properties panel: the panel's own card */ inPanel?: boolean }) {
-  const Box = inPanel ? ({ children }: { children: React.ReactNode }) => <PropCard title="CWE information" titleIcon={<ShieldAlert size={16} className="text-[#364658]" />}>{children}</PropCard> : ({ children }: { children: React.ReactNode }) => <Card fill={fill} title="CWE information" count={c.cwes?.length || undefined}>{children}</Card>;
+  const Box = inPanel ? ({ children }: { children: React.ReactNode }) => <PropCard title="CWE information" titleIcon={<ShieldAlert size={16} className="text-[color:var(--detail-text,#364658)]" />}>{children}</PropCard> : ({ children }: { children: React.ReactNode }) => <Card fill={fill} title="CWE information" count={c.cwes?.length || undefined}>{children}</Card>;
   return (
     <Box>
-      {!c.cwes?.length ? <span className="text-[13px] text-[#7B8FA5]">No weakness (CWE) is assigned to this CVE.</span> : (
+      {!c.cwes?.length ? <span className="text-[13px] text-[color:var(--detail-text-muted,#7B8FA5)]">No weakness (CWE) is assigned to this CVE.</span> : (
         <div className="grid grid-cols-1 gap-3">
           {c.cwes.map((w) => (
-            <div key={w.id} className="rounded bg-[#F9FAFB] px-3 py-2.5">
+            <div key={w.id} className="rounded bg-[color:var(--detail-surface,#F9FAFB)] px-3 py-2.5">
               <div className="flex items-center justify-between gap-2">
-                <span className="text-[13px] font-semibold text-[#364658]">{w.id}</span>
+                <span className="text-[13px] font-semibold text-[color:var(--detail-text,#364658)]">{w.id}</span>
                 <a className={`flex flex-shrink-0 items-center gap-1 text-[12px] ${extLink}`} href={`https://cwe.mitre.org/data/definitions/${w.id.replace('CWE-', '')}.html`} target="_blank" rel="noopener noreferrer">Reference<ExternalLink size={11} /></a>
               </div>
               <div className="mt-1.5 flex items-baseline justify-between gap-3">
-                <span className="min-w-0 truncate text-[13px] text-[#364658]" title={w.name}>{w.name || w.id}</span>
-                <span className="flex-shrink-0 text-[11px] text-[#7B8FA5]">{w.source}</span>
+                <span className="min-w-0 truncate text-[13px] text-[color:var(--detail-text,#364658)]" title={w.name}>{w.name || w.id}</span>
+                <span className="flex-shrink-0 text-[11px] text-[color:var(--detail-text-muted,#7B8FA5)]">{w.source}</span>
               </div>
             </div>
           ))}
@@ -397,11 +397,11 @@ export function AdvisoryCards({ c }: { c: VmCve }) {
     <Card fill title="Advisory details" count={cards.length}>
       <div className="grid grid-cols-2 gap-3">
         {cards.map((a) => (
-          <div key={a.name} className="rounded bg-[#F9FAFB] px-3 py-2.5">
-            <div className="flex items-center justify-between gap-2 text-[13px] font-semibold text-[#364658]">{a.name}<a href={a.url} target="_blank" rel="noopener noreferrer" className={`${extLink} inline-flex items-center gap-1 text-[12px] font-normal`}>Reference<ExternalLink size={11} /></a></div>
+          <div key={a.name} className="rounded bg-[color:var(--detail-surface,#F9FAFB)] px-3 py-2.5">
+            <div className="flex items-center justify-between gap-2 text-[13px] font-semibold text-[color:var(--detail-text,#364658)]">{a.name}<a href={a.url} target="_blank" rel="noopener noreferrer" className={`${extLink} inline-flex items-center gap-1 text-[12px] font-normal`}>Reference<ExternalLink size={11} /></a></div>
             <div className="mt-2 flex flex-wrap gap-x-5 gap-y-1">
               {a.kv.filter((k) => k[1] && k[1] !== '—').map(([k, val, due]) => (
-                <span key={k} className="text-[11px] text-[#64748B]">{k}<b className={`mt-0.5 block text-[12px] font-medium ${due ? 'text-[#B42318]' : 'text-[#364658]'}`}>{val}</b></span>
+                <span key={k} className="text-[11px] text-[color:var(--detail-text-secondary,#64748B)]">{k}<b className={`mt-0.5 block text-[12px] font-medium ${due ? 'text-[color:var(--detail-tag-danger-text,#B42318)]' : 'text-[color:var(--detail-text,#364658)]'}`}>{val}</b></span>
               ))}
             </div>
           </div>

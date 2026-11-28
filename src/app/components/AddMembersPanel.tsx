@@ -61,7 +61,7 @@ const DIRECTORY: DirectoryUser[] = [
   { name: 'Aditi Kulkarni', email: 'aditi.kulkarni@motadata.com', logon: 'aditi.kulkarni', contact: '9909556677', dept: 'Marketing' },
 ];
 
-const AVATAR_COLORS = ['#3D8BD0', '#7C3AED', '#0EA5E9', '#16A34A', '#D97706', '#DC2626', '#0D9488'];
+const AVATAR_COLORS = ['var(--detail-accent,#3D8BD0)', 'var(--purple-70,#7C3AED)', 'var(--cyan-50,#0EA5E9)', 'var(--green-60,#16A34A)', 'var(--orange-50,#D97706)', 'var(--red-60,#DC2626)', 'var(--teal-70,#0D9488)'];
 export const memberAvatarColor = (name: string) =>
   AVATAR_COLORS[[...name].reduce((a, c) => a + c.charCodeAt(0), 0) % AVATAR_COLORS.length];
 export const memberInitials = (name: string) =>
@@ -114,25 +114,25 @@ export function AddMembersPanel({ existingNames, onClose, onAdd }: AddMembersPan
   return (
     <>
       <div className="fixed inset-0 z-[10000] bg-black/30" onClick={onClose} />
-      <div className="fixed right-0 top-0 z-[10001] flex h-full w-[760px] max-w-[95vw] flex-col bg-white shadow-2xl">
+      <div className="fixed right-0 top-0 z-[10001] flex h-full w-[760px] max-w-[95vw] flex-col bg-[color:var(--page-background-color,#fff)] shadow-2xl">
         {/* Header */}
-        <div className="flex flex-shrink-0 items-center justify-between border-b border-[#E5E7EB] px-6 py-4">
+        <div className="flex flex-shrink-0 items-center justify-between border-b border-[color:var(--detail-border,#E5E7EB)] px-6 py-4">
           <div>
-            <h2 className="text-[18px] font-semibold text-[#111827]">Add Member</h2>
-            <p className="mt-0.5 text-[12px] text-[#7B8FA5]">Select people from the directory to add to this project.</p>
+            <h2 className="text-[18px] font-semibold text-[color:var(--page-text-color,#111827)]">Add Member</h2>
+            <p className="mt-0.5 text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">Select people from the directory to add to this project.</p>
           </div>
           <button
             onClick={onClose}
-            className="flex size-8 flex-shrink-0 items-center justify-center rounded text-[#6B7280] transition-colors hover:bg-[#F3F4F6] hover:text-[#111827]"
+            className="flex size-8 flex-shrink-0 items-center justify-center rounded text-[color:var(--detail-text-secondary,#6B7280)] transition-colors hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)] hover:text-[color:var(--page-text-color,#111827)]"
           >
             <X size={20} />
           </button>
         </div>
 
         {/* Search */}
-        <div className="flex-shrink-0 border-b border-[#F1F5F9] px-6 py-3">
+        <div className="flex-shrink-0 border-b border-[color:var(--detail-border-soft,#F1F5F9)] px-6 py-3">
           <div className="relative max-w-[380px]">
-            <Search size={15} className="absolute left-3 top-1/2 -translate-y-1/2 text-[#9CA3AF]" />
+            <Search size={15} className="absolute left-3 top-1/2 -translate-y-1/2 text-[color:var(--detail-text-faint,#9CA3AF)]" />
             <input
               type="text"
               value={q}
@@ -141,7 +141,7 @@ export function AddMembersPanel({ existingNames, onClose, onAdd }: AddMembersPan
                 setPage(1);
               }}
               placeholder="Search by name, email or logon name..."
-              className="w-full rounded border border-[#DFE5ED] bg-white py-2 pl-9 pr-3 text-[13px] text-[#364658] placeholder:text-[#9CA3AF] focus:border-transparent focus:outline-none focus:ring-2 focus:ring-[#3D8BD0]"
+              className="w-full rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] py-2 pl-9 pr-3 text-[13px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:border-transparent focus:outline-none focus:ring-2 focus:ring-[color:var(--detail-accent,#3D8BD0)]"
             />
           </div>
         </div>
@@ -151,17 +151,17 @@ export function AddMembersPanel({ existingNames, onClose, onAdd }: AddMembersPan
           {pageRows.length === 0 ? (
             <div className="flex h-full items-center justify-center px-6 py-10">
               <div className="text-center">
-                <div className="mb-4 inline-flex size-16 items-center justify-center rounded-full bg-[#F5F7FA]">
-                  <SearchX className="size-8 text-[#7B8FA5]" />
+                <div className="mb-4 inline-flex size-16 items-center justify-center rounded-full bg-[color:var(--detail-surface,#F5F7FA)]">
+                  <SearchX className="size-8 text-[color:var(--detail-text-muted,#7B8FA5)]" />
                 </div>
-                <h3 className="mb-2 text-[14px] font-semibold text-[#364658]">No matching users</h3>
-                <p className="text-[13px] text-[#7B8FA5]">Try different keywords — name, email or logon name.</p>
+                <h3 className="mb-2 text-[14px] font-semibold text-[color:var(--detail-text,#364658)]">No matching users</h3>
+                <p className="text-[13px] text-[color:var(--detail-text-muted,#7B8FA5)]">Try different keywords — name, email or logon name.</p>
               </div>
             </div>
           ) : (
             <table className="w-full">
               <thead>
-                <tr className="sticky top-0 z-10 bg-white shadow-[inset_0_-1px_0_#E5E7EB]">
+                <tr className="sticky top-0 z-10 bg-[color:var(--page-background-color,#fff)] shadow-[inset_0_-1px_0_#E5E7EB]">
                   <th className="w-[44px] px-4 py-2.5 text-left">
                     <input
                       type="checkbox"
@@ -174,16 +174,16 @@ export function AddMembersPanel({ existingNames, onClose, onAdd }: AddMembersPan
                           return next;
                         })
                       }
-                      className="h-3.5 w-3.5 cursor-pointer rounded border-[#d1d5db] text-[#3D8BD0] focus:ring-[#3D8BD0] focus:ring-offset-0"
+                      className="h-3.5 w-3.5 cursor-pointer rounded border-[color:var(--detail-border,#d1d5db)] text-[color:var(--detail-accent,#3D8BD0)] focus:ring-[color:var(--detail-accent,#3D8BD0)] focus:ring-offset-0"
                     />
                   </th>
-                  <th className="px-4 py-2.5 text-left text-[12px] font-semibold tracking-wider text-[#364658]">Name</th>
-                  <th className="px-4 py-2.5 text-left text-[12px] font-semibold tracking-wider text-[#364658]">Email</th>
-                  <th className="px-4 py-2.5 text-left text-[12px] font-semibold tracking-wider text-[#364658]">Logon Name</th>
-                  <th className="px-4 py-2.5 text-left text-[12px] font-semibold tracking-wider text-[#364658]">Contact No.</th>
+                  <th className="px-4 py-2.5 text-left text-[12px] font-semibold tracking-wider text-[color:var(--detail-text,#364658)]">Name</th>
+                  <th className="px-4 py-2.5 text-left text-[12px] font-semibold tracking-wider text-[color:var(--detail-text,#364658)]">Email</th>
+                  <th className="px-4 py-2.5 text-left text-[12px] font-semibold tracking-wider text-[color:var(--detail-text,#364658)]">Logon Name</th>
+                  <th className="px-4 py-2.5 text-left text-[12px] font-semibold tracking-wider text-[color:var(--detail-text,#364658)]">Contact No.</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#F1F5F9]">
+              <tbody className="divide-y divide-[color:var(--detail-border-soft,#F1F5F9)]">
                 {pageRows.map((u) => {
                   const isMember = existing.has(u.name);
                   const isSel = selected.has(u.name);
@@ -192,7 +192,7 @@ export function AddMembersPanel({ existingNames, onClose, onAdd }: AddMembersPan
                       key={u.name}
                       onClick={() => toggle(u.name)}
                       className={`transition-colors ${
-                        isMember ? 'opacity-60' : isSel ? 'cursor-pointer bg-[#F5FAFF]' : 'cursor-pointer hover:bg-[#f9fafb]'
+                        isMember ? 'opacity-60' : isSel ? 'cursor-pointer bg-[color:var(--detail-surface,#F5FAFF)]' : 'cursor-pointer hover:bg-[color:var(--detail-surface,#f9fafb)]'
                       }`}
                     >
                       <td className="px-4 py-2.5">
@@ -202,27 +202,27 @@ export function AddMembersPanel({ existingNames, onClose, onAdd }: AddMembersPan
                           disabled={isMember}
                           onChange={() => toggle(u.name)}
                           onClick={(e) => e.stopPropagation()}
-                          className="h-3.5 w-3.5 cursor-pointer rounded border-[#d1d5db] text-[#3D8BD0] focus:ring-[#3D8BD0] focus:ring-offset-0 disabled:cursor-default"
+                          className="h-3.5 w-3.5 cursor-pointer rounded border-[color:var(--detail-border,#d1d5db)] text-[color:var(--detail-accent,#3D8BD0)] focus:ring-[color:var(--detail-accent,#3D8BD0)] focus:ring-offset-0 disabled:cursor-default"
                         />
                       </td>
                       <td className="whitespace-nowrap px-4 py-2.5">
-                        <span className="inline-flex items-center gap-2 text-[12px] font-medium text-[#364658]">
+                        <span className="inline-flex items-center gap-2 text-[12px] font-medium text-[color:var(--detail-text,#364658)]">
                           <span
-                            className="flex size-5 flex-shrink-0 items-center justify-center rounded text-[9px] font-semibold text-white"
+                            className="flex size-5 flex-shrink-0 items-center justify-center rounded text-[9px] font-semibold text-[color:var(--on-fill,#fff)]"
                             style={{ backgroundColor: memberAvatarColor(u.name) }}
                           >
                             {memberInitials(u.name)}
                           </span>
                           {u.name}
                           {isMember && (
-                            <span className="rounded-sm bg-[#DCFCE7] px-1.5 py-0.5 text-[10px] font-medium text-[#16A34A]">Added</span>
+                            <span className="rounded-sm bg-[color:var(--detail-tag-success-bg,#DCFCE7)] px-1.5 py-0.5 text-[10px] font-medium text-[color:var(--green-60,#16A34A)]">Added</span>
                           )}
                         </span>
                       </td>
-                      <td className="whitespace-nowrap px-4 py-2.5 text-[12px] text-[#364658]">{u.email}</td>
-                      <td className="whitespace-nowrap px-4 py-2.5 text-[12px] text-[#64748B]">{u.logon}</td>
-                      <td className="whitespace-nowrap px-4 py-2.5 text-[12px] text-[#64748B]">
-                        {u.contact === '---' ? <span className="text-[#9ca3af]">---</span> : u.contact}
+                      <td className="whitespace-nowrap px-4 py-2.5 text-[12px] text-[color:var(--detail-text,#364658)]">{u.email}</td>
+                      <td className="whitespace-nowrap px-4 py-2.5 text-[12px] text-[color:var(--detail-text-secondary,#64748B)]">{u.logon}</td>
+                      <td className="whitespace-nowrap px-4 py-2.5 text-[12px] text-[color:var(--detail-text-secondary,#64748B)]">
+                        {u.contact === '---' ? <span className="text-[color:var(--detail-text-faint,#9ca3af)]">---</span> : u.contact}
                       </td>
                     </tr>
                   );
@@ -233,7 +233,7 @@ export function AddMembersPanel({ existingNames, onClose, onAdd }: AddMembersPan
         </div>
 
         {/* Pagination */}
-        <div className="flex-shrink-0 border-t border-[#F1F5F9]">
+        <div className="flex-shrink-0 border-t border-[color:var(--detail-border-soft,#F1F5F9)]">
           <Pagination
             currentPage={page}
             totalPages={totalPages}
@@ -248,21 +248,21 @@ export function AddMembersPanel({ existingNames, onClose, onAdd }: AddMembersPan
         </div>
 
         {/* Footer */}
-        <div className="flex flex-shrink-0 items-center justify-between border-t border-[#E5E7EB] px-6 py-4">
-          <span className={`text-[12px] ${selected.size ? 'font-medium text-[#3D8BD0]' : 'text-[#7B8FA5]'}`}>
+        <div className="flex flex-shrink-0 items-center justify-between border-t border-[color:var(--detail-border,#E5E7EB)] px-6 py-4">
+          <span className={`text-[12px] ${selected.size ? 'font-medium text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text-muted,#7B8FA5)]'}`}>
             {selected.size ? `${selected.size} selected` : 'No one selected yet'}
           </span>
           <div className="flex items-center gap-2">
             <button
               onClick={onClose}
-              className="h-9 rounded border border-[#DFE5ED] bg-white px-4 text-[13px] font-medium text-[#364658] transition-colors hover:bg-[#F5F7FA]"
+              className="h-9 rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-4 text-[13px] font-medium text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]"
             >
               Cancel
             </button>
             <button
               onClick={submit}
               disabled={selected.size === 0}
-              className="h-9 rounded bg-[#3D8BD0] px-4 text-[13px] font-medium text-white transition-colors hover:bg-[#2F7AB8] disabled:cursor-not-allowed disabled:opacity-50"
+              className="h-9 rounded bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] px-4 text-[13px] font-medium text-[color:var(--on-fill,#fff)] transition-colors hover:bg-[color:var(--primary-button-hover-bg,#2F7AB8)] hover:[--on-fill:var(--primary-button-text,#fff)] disabled:cursor-not-allowed disabled:opacity-50"
             >
               Add{selected.size ? ` (${selected.size})` : ''}
             </button>

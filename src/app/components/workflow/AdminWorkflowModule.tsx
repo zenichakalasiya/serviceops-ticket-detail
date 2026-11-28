@@ -19,17 +19,17 @@ import { onWflHost, wflToFrame } from './wflBridge';
 /* The builder is the whole source app — keep it out of the admin chunk. */
 const LinearBuilder = lazy(() => import('./linear/LinearBuilder'));
 
-const inputCls = 'h-9 w-full rounded border border-[#d1d5db] bg-white pl-9 pr-8 text-[13px] text-[#364658] placeholder:text-[#9ca3af] focus:border-[#3D8BD0] focus:outline-none focus:ring-1 focus:ring-[#3D8BD0]';
-const iconBtn = 'flex size-8 items-center justify-center rounded text-[#64748B] transition-colors hover:bg-[#F3F4F6] hover:text-[#364658]';
+const inputCls = 'h-9 w-full rounded border border-[color:var(--detail-border,#d1d5db)] bg-[color:var(--page-background-color,#fff)] pl-9 pr-8 text-[13px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9ca3af)] focus:border-[color:var(--detail-accent,#3D8BD0)] focus:outline-none focus:ring-1 focus:ring-[color:var(--detail-accent,#3D8BD0)]';
+const iconBtn = 'flex size-8 items-center justify-center rounded text-[color:var(--detail-text-secondary,#64748B)] transition-colors hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)] hover:text-[color:var(--detail-text,#364658)]';
 
 const STATUS_TONE: Record<WorkflowRecord['status'], string> = {
-  Published: 'bg-[#E7F6ED] text-[#15803D]',
-  Draft: 'bg-[#FDF3D8] text-[#9A6700]',
+  Published: 'bg-[color:var(--detail-tag-success-bg,#E7F6ED)] text-[color:var(--detail-tag-success-text,#15803D)]',
+  Draft: 'bg-[color:var(--detail-tag-warning-bg,#FDF3D8)] text-[color:var(--detail-tag-warning-text,#9A6700)]',
 };
 
 const fmt = (iso: string) => new Date(iso).toLocaleString('en-US', { month: 'short', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit' });
 const initials = (n: string) => n.split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0].toUpperCase()).join('');
-const TONES = ['#3D8BD0', '#8B5CF6', '#0EA5A4', '#F58518', '#E25C8A'];
+const TONES = ['var(--detail-accent,#3D8BD0)', 'var(--purple-60,#8B5CF6)', 'var(--teal-70,#0EA5A4)', 'var(--orange-50,#F58518)', 'var(--magenta-50,#E25C8A)'];
 const toneFor = (n: string) => TONES[[...n].reduce((h, c) => h + c.charCodeAt(0), 0) % TONES.length];
 
 interface Props {
@@ -80,10 +80,10 @@ function WorkflowListing({ rows, loaded, onOpen }: { rows: WorkflowRecord[]; loa
   return (
     <div className="px-4 py-6">
       <div className="mb-4">
-        <h1 className="text-[16px] font-semibold text-[#364658]">Workflow</h1>
-        <p className="mt-1 text-[13px] leading-[1.6] text-[#7B8FA5]">
+        <h1 className="text-[16px] font-semibold text-[color:var(--detail-text,#364658)]">Workflow</h1>
+        <p className="mt-1 text-[13px] leading-[1.6] text-[color:var(--detail-text-muted,#7B8FA5)]">
           Build rule-based flows that route and act on requests.{' '}
-          <button type="button" onClick={() => toast.success('Opening the docs')} className="inline-flex items-center gap-1 text-[13px] font-medium text-[#3D8BD0] hover:underline">
+          <button type="button" onClick={() => toast.success('Opening the docs')} className="inline-flex items-center gap-1 text-[13px] font-medium text-[color:var(--page-link-color,#3D8BD0)] hover:underline">
             View Docs <ExternalLink size={12} />
           </button>
         </p>
@@ -91,14 +91,14 @@ function WorkflowListing({ rows, loaded, onOpen }: { rows: WorkflowRecord[]; loa
 
       <div className="mb-3 flex flex-wrap items-center gap-3">
         <div className="relative w-[280px]">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-[#9ca3af]" size={15} />
+          <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-[color:var(--detail-text-faint,#9ca3af)]" size={15} />
           <input value={search} onChange={(e) => { setSearch(e.target.value); setPage(1); }} placeholder="Search" className={inputCls} />
           {search && (
-            <button type="button" onClick={() => { setSearch(''); setPage(1); }} className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#9ca3af] hover:text-[#364658]"><X size={15} /></button>
+            <button type="button" onClick={() => { setSearch(''); setPage(1); }} className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[color:var(--detail-text-faint,#9ca3af)] hover:text-[color:var(--detail-text,#364658)]"><X size={15} /></button>
           )}
         </div>
         <div className="ml-auto">
-          <button type="button" onClick={create} className="inline-flex h-9 items-center gap-1.5 rounded bg-[#3D8BD0] px-4 text-[13px] font-medium text-white transition-colors hover:bg-[#3478B5]">
+          <button type="button" onClick={create} className="inline-flex h-9 items-center gap-1.5 rounded bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] px-4 text-[13px] font-medium text-[color:var(--on-fill,#fff)] transition-colors hover:bg-[color:var(--primary-button-hover-bg,#3478B5)] hover:[--on-fill:var(--primary-button-text,#fff)]">
             <Plus size={15} /> Create Workflow
           </button>
         </div>
@@ -107,35 +107,35 @@ function WorkflowListing({ rows, loaded, onOpen }: { rows: WorkflowRecord[]; loa
       {/* -mx-4 cancels the page gutter, so every rule runs end to end across the pane. */}
       <div className="-mx-4 overflow-x-auto">
         <table className="w-full min-w-[1200px] leading-5">
-          <thead className="border-b border-[#e5e7eb]">
+          <thead className="border-b border-[color:var(--detail-border,#e5e7eb)]">
             <tr>
               {COLS.map((h) => (
-                <th key={h} className="whitespace-nowrap px-4 py-2.5 text-left text-[12px] font-semibold tracking-wider text-[#364658]">{h}</th>
+                <th key={h} className="whitespace-nowrap px-4 py-2.5 text-left text-[12px] font-semibold tracking-wider text-[color:var(--detail-text,#364658)]">{h}</th>
               ))}
             </tr>
           </thead>
-          <tbody className="divide-y divide-[#e5e7eb] bg-white">
+          <tbody className="divide-y divide-[color:var(--detail-border,#e5e7eb)] bg-[color:var(--page-background-color,#fff)]">
             {!loaded ? (
-              <tr><td colSpan={COLS.length} className="px-4 py-12 text-center text-[13px] text-[#9CA3AF]">
+              <tr><td colSpan={COLS.length} className="px-4 py-12 text-center text-[13px] text-[color:var(--detail-text-faint,#9CA3AF)]">
                 <span className="inline-flex items-center gap-2"><Loader2 size={15} className="animate-spin" /> Loading workflows…</span>
               </td></tr>
             ) : pageRows.length === 0 ? (
-              <tr><td colSpan={COLS.length} className="px-4 py-12 text-center text-[13px] text-[#9CA3AF]">
+              <tr><td colSpan={COLS.length} className="px-4 py-12 text-center text-[13px] text-[color:var(--detail-text-faint,#9CA3AF)]">
                 {search ? 'No workflows match your search.' : 'No workflows yet. Create one to automate a request flow.'}
               </td></tr>
             ) : pageRows.map((r) => {
               const mod = workflowModule(r.doc);
               return (
-                <tr key={r.id} className="transition-colors hover:bg-[#f9fafb]">
+                <tr key={r.id} className="transition-colors hover:bg-[color:var(--detail-surface,#f9fafb)]">
                   <td className="whitespace-nowrap px-4 py-3">
-                    <span className="rounded bg-[#e8f4fd] px-1.5 py-0.5 text-[12px] font-medium text-[#3D8BD0]">{r.id}</span>
+                    <span className="rounded bg-[color:var(--detail-pill-bg,#e8f4fd)] px-1.5 py-0.5 text-[12px] font-medium text-[color:var(--detail-accent,#3D8BD0)]">{r.id}</span>
                   </td>
                   <td className="px-4 py-3">
-                    <button type="button" onClick={() => onOpen(r.id)} title={r.name} className="block max-w-[320px] truncate text-left text-[13px] font-medium text-[#364658] hover:text-[#3D8BD0]">{r.name}</button>
+                    <button type="button" onClick={() => onOpen(r.id)} title={r.name} className="block max-w-[320px] truncate text-left text-[13px] font-medium text-[color:var(--detail-text,#364658)] hover:text-[color:var(--detail-accent,#3D8BD0)]">{r.name}</button>
                   </td>
-                  <td className="whitespace-nowrap px-4 py-3 text-[13px] text-[#364658]">{mod ?? <span className="text-[#9CA3AF]">Time based</span>}</td>
-                  <td className="whitespace-nowrap px-4 py-3 text-[13px] text-[#364658]">{triggerLabel(r.doc)}</td>
-                  <td className="whitespace-nowrap px-4 py-3 text-[13px] text-[#364658]">{stepCount(r.doc)}</td>
+                  <td className="whitespace-nowrap px-4 py-3 text-[13px] text-[color:var(--detail-text,#364658)]">{mod ?? <span className="text-[color:var(--detail-text-faint,#9CA3AF)]">Time based</span>}</td>
+                  <td className="whitespace-nowrap px-4 py-3 text-[13px] text-[color:var(--detail-text,#364658)]">{triggerLabel(r.doc)}</td>
+                  <td className="whitespace-nowrap px-4 py-3 text-[13px] text-[color:var(--detail-text,#364658)]">{stepCount(r.doc)}</td>
                   <td className="whitespace-nowrap px-4 py-3">
                     <span className={`rounded-sm px-2 py-0.5 text-[12px] font-medium ${STATUS_TONE[r.status]}`}>{r.status}</span>
                   </td>
@@ -146,10 +146,10 @@ function WorkflowListing({ rows, loaded, onOpen }: { rows: WorkflowRecord[]; loa
                       onChange={(enabled) => { workflowStore.update(r.id, { enabled }); toast.success(`“${r.name}” ${enabled ? 'enabled' : 'disabled'}`); }}
                     />
                   </td>
-                  <td className="whitespace-nowrap px-4 py-3 text-[13px] text-[#364658]">{fmt(r.modifiedAt)}</td>
+                  <td className="whitespace-nowrap px-4 py-3 text-[13px] text-[color:var(--detail-text,#364658)]">{fmt(r.modifiedAt)}</td>
                   <td className="whitespace-nowrap px-4 py-3">
-                    <span className="inline-flex items-center gap-2 text-[13px] text-[#364658]">
-                      <span className="flex size-6 flex-shrink-0 items-center justify-center rounded-full text-[10px] font-semibold text-white" style={{ backgroundColor: toneFor(r.modifiedBy) }}>{initials(r.modifiedBy)}</span>
+                    <span className="inline-flex items-center gap-2 text-[13px] text-[color:var(--detail-text,#364658)]">
+                      <span className="flex size-6 flex-shrink-0 items-center justify-center rounded-full text-[10px] font-semibold text-[color:var(--on-fill,#fff)]" style={{ backgroundColor: toneFor(r.modifiedBy) }}>{initials(r.modifiedBy)}</span>
                       {r.modifiedBy}
                     </span>
                   </td>
@@ -183,7 +183,7 @@ function RowIcon({ label, onClick, danger, children }: { label: string; onClick:
   return (
     <Tooltip>
       <TooltipTrigger asChild>
-        <button type="button" aria-label={label} onClick={onClick} className={`${iconBtn} ${danger ? 'hover:!text-[#DC2626]' : ''}`}>{children}</button>
+        <button type="button" aria-label={label} onClick={onClick} className={`${iconBtn} ${danger ? 'hover:!text-[color:var(--detail-tag-danger-text,#DC2626)]' : ''}`}>{children}</button>
       </TooltipTrigger>
       <TooltipContent>{label}</TooltipContent>
     </Tooltip>
@@ -229,15 +229,15 @@ function WorkflowEditor({ record, onClose, onOpen }: { record: WorkflowRecord; o
   const openSave = (panel: 'save' | 'publish') => { setMenu(null); wflToFrame({ wf: 'open', panel }); };
 
   return (
-    <div className="flex h-full min-h-0 flex-col bg-white">
-      <div className="relative flex h-14 flex-shrink-0 items-center gap-3 border-b border-[#E5E7EB] px-4">
+    <div className="flex h-full min-h-0 flex-col bg-[color:var(--page-background-color,#fff)]">
+      <div className="relative flex h-14 flex-shrink-0 items-center gap-3 border-b border-[color:var(--detail-border,#E5E7EB)] px-4">
         <Tooltip>
           <TooltipTrigger asChild>
             <button type="button" onClick={onClose} aria-label="Back to workflows" className={iconBtn}><ArrowLeft size={16} /></button>
           </TooltipTrigger>
           <TooltipContent side="bottom">Back to workflows</TooltipContent>
         </Tooltip>
-        <button type="button" onClick={() => openSave('save')} title="Rename or describe this workflow" className="max-w-[360px] truncate text-[16px] font-semibold text-[#364658] hover:text-[#3D8BD0]">{record.name}</button>
+        <button type="button" onClick={() => openSave('save')} title="Rename or describe this workflow" className="max-w-[360px] truncate text-[16px] font-semibold text-[color:var(--detail-text,#364658)] hover:text-[color:var(--detail-accent,#3D8BD0)]">{record.name}</button>
         <span className={`flex-shrink-0 rounded-sm px-2 py-0.5 text-[12px] font-medium ${STATUS_TONE[record.status]}`}>{record.status}</span>
 
         {/* Centred on the bar, not on the space left over, so it does not drift as the name changes. */}
@@ -247,14 +247,14 @@ function WorkflowEditor({ record, onClose, onOpen }: { record: WorkflowRecord; o
         </div>
 
         <div ref={menuRef} className="ml-auto flex items-center gap-2.5">
-          <label className="flex items-center gap-2 text-[13px] text-[#364658]">
+          <label className="flex items-center gap-2 text-[13px] text-[color:var(--detail-text,#364658)]">
             Enabled
             <ToggleSwitch on={record.enabled} onChange={(enabled) => { workflowStore.update(record.id, { enabled }); toast.success(`Workflow ${enabled ? 'enabled' : 'disabled'}`); }} />
           </label>
-          <span className="h-5 w-px bg-[#E5E7EB]" />
+          <span className="h-5 w-px bg-[color:var(--neutral-lighter,#E5E7EB)]" />
           <div className="relative flex">
-            <button type="button" onClick={() => openSave('publish')} className="h-8 rounded-l bg-[#3D8BD0] px-3.5 text-[13px] font-medium text-white transition-colors hover:bg-[#3478B5]">Publish</button>
-            <button type="button" aria-label="Save options" onClick={() => setMenu(menu === 'publish' ? null : 'publish')} className="flex h-8 w-8 items-center justify-center rounded-r border-l border-white/30 bg-[#3D8BD0] text-white transition-colors hover:bg-[#3478B5]"><ChevronDown size={15} /></button>
+            <button type="button" onClick={() => openSave('publish')} className="h-8 rounded-l bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] px-3.5 text-[13px] font-medium text-[color:var(--on-fill,#fff)] transition-colors hover:bg-[color:var(--primary-button-hover-bg,#3478B5)] hover:[--on-fill:var(--primary-button-text,#fff)]">Publish</button>
+            <button type="button" aria-label="Save options" onClick={() => setMenu(menu === 'publish' ? null : 'publish')} className="flex h-8 w-8 items-center justify-center rounded-r border-l border-white/30 bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] text-[color:var(--on-fill,#fff)] transition-colors hover:bg-[color:var(--primary-button-hover-bg,#3478B5)] hover:[--on-fill:var(--primary-button-text,#fff)]"><ChevronDown size={15} /></button>
             {menu === 'publish' && (
               <Menu>
                 <MenuItem title="Save & Publish" sub="Save changes and make it live" onClick={() => openSave('publish')} />
@@ -263,7 +263,7 @@ function WorkflowEditor({ record, onClose, onOpen }: { record: WorkflowRecord; o
             )}
           </div>
           <div className="relative">
-            <button type="button" aria-label="More actions" onClick={() => setMenu(menu === 'more' ? null : 'more')} className="flex size-8 items-center justify-center rounded border border-[#DFE5ED] bg-white text-[#64748B] transition-colors hover:bg-[#F9FAFB]"><MoreVertical size={15} /></button>
+            <button type="button" aria-label="More actions" onClick={() => setMenu(menu === 'more' ? null : 'more')} className="flex size-8 items-center justify-center rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text-secondary,#64748B)] transition-colors hover:bg-[color:var(--detail-surface,#F9FAFB)]"><MoreVertical size={15} /></button>
             {menu === 'more' && (
               <Menu>
                 <MenuItem icon={<Copy size={15} />} title="Duplicate workflow" onClick={() => { setMenu(null); const c = workflowStore.duplicate(record.id); if (c) { toast.success(`Duplicated as “${c.name}”`); onOpen(c.id); } }} />
@@ -280,10 +280,10 @@ function WorkflowEditor({ record, onClose, onOpen }: { record: WorkflowRecord; o
           <BuilderPane initial={initial} />
         </div>
         {view === 'node' && (
-          <div className="flex h-full flex-col items-center justify-center gap-2 bg-[#F7F9FB] text-center">
-            <Network size={28} className="text-[#A5BAD0]" />
-            <div className="text-[14px] font-semibold text-[#364658]">Node view is next</div>
-            <div className="max-w-[360px] text-[13px] text-[#7B8FA5]">It is being rebuilt on React Flow over the same workflow, so switching views will keep every step.</div>
+          <div className="flex h-full flex-col items-center justify-center gap-2 bg-[color:var(--detail-surface,#F7F9FB)] text-center">
+            <Network size={28} className="text-[color:var(--input-placeholder-color,#A5BAD0)]" />
+            <div className="text-[14px] font-semibold text-[color:var(--detail-text,#364658)]">Node view is next</div>
+            <div className="max-w-[360px] text-[13px] text-[color:var(--detail-text-muted,#7B8FA5)]">It is being rebuilt on React Flow over the same workflow, so switching views will keep every step.</div>
           </div>
         )}
       </div>
@@ -298,23 +298,23 @@ function WorkflowEditor({ record, onClose, onOpen }: { record: WorkflowRecord; o
    `initial` is a ref read once at open, so this renders exactly once per editor. */
 const BuilderPane = memo(function BuilderPane({ initial }: { initial: WorkflowRecord }) {
   return (
-    <Suspense fallback={<div className="flex h-full items-center justify-center gap-2 text-[13px] text-[#7B8FA5]"><Loader2 size={16} className="animate-spin" /> Loading the builder…</div>}>
+    <Suspense fallback={<div className="flex h-full items-center justify-center gap-2 text-[13px] text-[color:var(--detail-text-muted,#7B8FA5)]"><Loader2 size={16} className="animate-spin" /> Loading the builder…</div>}>
       <LinearBuilder initialDoc={initial.doc} initialName={initial.name} initialDesc={initial.description} initialPublished={initial.status === 'Published'} />
     </Suspense>
   );
 });
 
 function Menu({ children }: { children: React.ReactNode }) {
-  return <div className="absolute right-0 top-full z-50 mt-1 w-[264px] rounded-md border border-[#E5E7EB] bg-white p-1 shadow-lg">{children}</div>;
+  return <div className="absolute right-0 top-full z-50 mt-1 w-[264px] rounded-md border border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--dropdown-background,#fff)] p-1 shadow-lg">{children}</div>;
 }
 
 function MenuItem({ title, sub, icon, danger, onClick }: { title: string; sub?: string; icon?: React.ReactNode; danger?: boolean; onClick: () => void }) {
   return (
-    <button type="button" onClick={onClick} className={`flex w-full items-start gap-2.5 rounded px-2.5 py-2 text-left transition-colors hover:bg-[#F5F7FA] ${danger ? 'text-[#DC2626]' : 'text-[#364658]'}`}>
+    <button type="button" onClick={onClick} className={`flex w-full items-start gap-2.5 rounded px-2.5 py-2 text-left transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)] ${danger ? 'text-[color:var(--detail-tag-danger-text,#DC2626)]' : 'text-[color:var(--detail-text,#364658)]'}`}>
       {icon && <span className="mt-0.5 flex-shrink-0">{icon}</span>}
       <span className="min-w-0">
         <span className="block text-[13px] font-medium">{title}</span>
-        {sub && <span className="block text-[12px] text-[#7B8FA5]">{sub}</span>}
+        {sub && <span className="block text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">{sub}</span>}
       </span>
     </button>
   );

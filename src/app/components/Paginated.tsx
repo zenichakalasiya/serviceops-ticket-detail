@@ -43,7 +43,7 @@ export function Paginated<T>({ rows, perPage = 20, sticky = false, bleed = '', c
     <>
       {children(overflows ? pageRows : rows)}
       {overflows && (
-        <div className={`${sticky ? 'sticky bottom-0 z-30' : ''} bg-white ${bleed}`}>
+        <div className={`${sticky ? 'sticky bottom-0 z-30' : ''} bg-[color:var(--page-background-color,#fff)] ${bleed}`}>
           <Pagination
             currentPage={page}
             totalPages={totalPages}

@@ -59,7 +59,7 @@ export function DateField({
   const parsed = parseValue(value);
   void min;
 
-  const base = 'w-full flex items-center justify-between gap-2 border border-[#DFE5ED] rounded-md px-3 py-2 text-[13px] text-left bg-white hover:border-[#3D8BD0] focus:outline-none focus:border-[#3D8BD0] transition-colors';
+  const base = 'w-full flex items-center justify-between gap-2 border border-[color:var(--detail-border,#DFE5ED)] rounded-md px-3 py-2 text-[13px] text-left bg-[color:var(--page-background-color,#fff)] hover:border-[color:var(--detail-accent,#3D8BD0)] focus:outline-none focus:border-[color:var(--detail-accent,#3D8BD0)] transition-colors';
 
   return (
     <>
@@ -68,12 +68,12 @@ export function DateField({
         onClick={(e) => { setRect(e.currentTarget.getBoundingClientRect()); setOpen((o) => !o); }}
         className={className ? `${base} ${className}` : base}
       >
-        <span className={parsed ? 'text-[#364658] truncate' : 'text-[#9CA3AF] truncate'}>
+        <span className={parsed ? 'text-[color:var(--detail-text,#364658)] truncate' : 'text-[color:var(--detail-text-faint,#9CA3AF)] truncate'}>
           {parsed ? display(parsed, withTime) : placeholder}
         </span>
         {withTime
-          ? <Clock size={14} className="text-[#7B8FA5] flex-shrink-0" />
-          : <CalendarIcon size={14} className="text-[#7B8FA5] flex-shrink-0" />}
+          ? <Clock size={14} className="text-[color:var(--detail-text-muted,#7B8FA5)] flex-shrink-0" />
+          : <CalendarIcon size={14} className="text-[color:var(--detail-text-muted,#7B8FA5)] flex-shrink-0" />}
       </button>
       {open && (
         <DateTimePickerPopup

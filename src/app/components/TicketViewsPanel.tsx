@@ -504,7 +504,7 @@ function RowMenu({
           setOpen((v) => !v);
         }}
         title="More actions"
-        className={`flex size-6 flex-shrink-0 items-center justify-center rounded text-[#94A3B8] transition-colors hover:bg-[#F1F5F9] hover:text-[#364658] ${open ? 'visible bg-[#F1F5F9] text-[#364658]' : 'invisible group-hover:visible'}`}
+        className={`flex size-6 flex-shrink-0 items-center justify-center rounded text-[color:var(--detail-text-faint,#94A3B8)] transition-colors hover:bg-[color:var(--detail-segment-active-bg,#F1F5F9)] hover:text-[color:var(--detail-text,#364658)] ${open ? 'visible bg-[color:var(--detail-segment-active-bg,#F1F5F9)] text-[color:var(--detail-text,#364658)]' : 'invisible group-hover:visible'}`}
       >
         <MoreVertical size={14} />
       </button>
@@ -513,7 +513,7 @@ function RowMenu({
           <div
             ref={popRef}
             style={{ top: pos.top, left: pos.left }}
-            className="app-menu fixed z-[9999] w-[232px] overflow-hidden rounded-lg border border-[#DFE5ED] bg-white py-1 shadow-xl"
+            className="app-menu fixed z-[9999] w-[232px] overflow-hidden rounded-lg border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] py-1 shadow-xl"
           >
             {items.map((it) => (
               <button
@@ -523,9 +523,9 @@ function RowMenu({
                   setOpen(false);
                   it.run();
                 }}
-                className={`flex w-full items-center gap-2.5 px-3 py-2 text-left text-[13px] transition-colors hover:bg-[#F9FAFB] ${it.danger ? 'text-[#DC2626]' : 'text-[#364658]'}`}
+                className={`flex w-full items-center gap-2.5 px-3 py-2 text-left text-[13px] transition-colors hover:bg-[color:var(--detail-surface,#F9FAFB)] ${it.danger ? 'text-[color:var(--detail-tag-danger-text,#DC2626)]' : 'text-[color:var(--detail-text,#364658)]'}`}
               >
-                <it.icon size={14} className={`flex-shrink-0 ${it.danger ? 'text-[#DC2626]' : 'text-[#64748B]'}`} />
+                <it.icon size={14} className={`flex-shrink-0 ${it.danger ? 'text-[color:var(--detail-tag-danger-text,#DC2626)]' : 'text-[color:var(--detail-text-secondary,#64748B)]'}`} />
                 <span className="flex-1 whitespace-nowrap">{it.label}</span>
               </button>
             ))}
@@ -555,12 +555,12 @@ function ViewGroup({
     <div className="pb-1">
       <button
         onClick={() => setOpen((v) => !v)}
-        className="mx-2 flex w-[calc(100%-1rem)] items-center gap-1.5 rounded px-1.5 py-2 text-left transition-colors hover:bg-[#F9FAFB]"
+        className="mx-2 flex w-[calc(100%-1rem)] items-center gap-1.5 rounded px-1.5 py-2 text-left transition-colors hover:bg-[color:var(--detail-surface,#F9FAFB)]"
       >
-        {open ? <ChevronDown size={14} className="flex-shrink-0 text-[#94A3B8]" /> : <ChevronRight size={14} className="flex-shrink-0 text-[#94A3B8]" />}
+        {open ? <ChevronDown size={14} className="flex-shrink-0 text-[color:var(--detail-text-faint,#94A3B8)]" /> : <ChevronRight size={14} className="flex-shrink-0 text-[color:var(--detail-text-faint,#94A3B8)]" />}
         {icon}
-        <span className="flex-1 truncate text-[12px] font-semibold text-[#1E293B]">{label}</span>
-        <span className="rounded-full bg-[#F1F5F9] px-1.5 py-0.5 text-[11px] font-medium leading-none tabular-nums text-[#64748B]">{count}</span>
+        <span className="flex-1 truncate text-[12px] font-semibold text-[color:var(--page-text-color,#1E293B)]">{label}</span>
+        <span className="rounded-full bg-[color:var(--detail-segment-active-bg,#F1F5F9)] px-1.5 py-0.5 text-[11px] font-medium leading-none tabular-nums text-[color:var(--detail-text-secondary,#64748B)]">{count}</span>
       </button>
       {open && children}
     </div>
@@ -576,7 +576,7 @@ function ViewName({ name, active }: { name: string; active: boolean }) {
     if (el) setClipped(el.scrollWidth > el.clientWidth + 1);
   }, [name, active]);
   const span = (
-    <span ref={ref} className={`flex-1 truncate pl-1.5 pr-2 text-[12px] ${active ? 'font-medium text-[#3D8BD0]' : 'text-[#475569]'}`}>
+    <span ref={ref} className={`flex-1 truncate pl-1.5 pr-2 text-[12px] ${active ? 'font-medium text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text-secondary,#475569)]'}`}>
       {name}
     </span>
   );
@@ -702,7 +702,7 @@ export function TicketViewsSidebar({
       <div
         key={v.name}
         onClick={() => onSelect(v)}
-        className={`group mx-2 flex cursor-pointer items-center gap-0 rounded py-1.5 pl-1.5 pr-1.5 transition-colors ${isActive ? 'bg-[#EBF5FF]' : 'hover:bg-[#F9FAFB]'}`}
+        className={`group mx-2 flex cursor-pointer items-center gap-0 rounded py-1.5 pl-1.5 pr-1.5 transition-colors ${isActive ? 'bg-[color:var(--detail-pill-bg,#EBF5FF)]' : 'hover:bg-[color:var(--detail-surface,#F9FAFB)]'}`}
       >
         {/* Leading status slot — what this view IS: Home for the one the listing opens
             on, else an amber star for a favourite. Default wins the slot when a view is
@@ -712,14 +712,14 @@ export function TicketViewsSidebar({
           {defaultView === v.name ? (
             <Tooltip>
               <TooltipTrigger asChild>
-                <Home size={12} className="text-[#3D8BD0]" />
+                <Home size={12} className="text-[color:var(--detail-accent,#3D8BD0)]" />
               </TooltipTrigger>
               <TooltipContent side="right">Default view</TooltipContent>
             </Tooltip>
           ) : fav && section !== 'fav' ? (
             <Tooltip>
               <TooltipTrigger asChild>
-                <Star size={12} className="fill-[#F59E0B] text-[#F59E0B]" />
+                <Star size={12} className="fill-[color:var(--yellow-60,#F59E0B)] text-[color:var(--yellow-60,#F59E0B)]" />
               </TooltipTrigger>
               <TooltipContent side="right">Favourite</TooltipContent>
             </Tooltip>
@@ -731,7 +731,7 @@ export function TicketViewsSidebar({
         {!v.custom && (
           <Tooltip>
             <TooltipTrigger asChild>
-              <span className="mr-0.5 flex size-5 flex-shrink-0 items-center justify-center text-[#B6C2D1]">
+              <span className="mr-0.5 flex size-5 flex-shrink-0 items-center justify-center text-[color:var(--input-placeholder-color,#B6C2D1)]">
                 <Lock size={11} />
               </span>
             </TooltipTrigger>
@@ -754,27 +754,27 @@ export function TicketViewsSidebar({
   };
 
   return (
-    <aside className="flex h-full w-[280px] flex-shrink-0 flex-col border-r border-[#E5E7EB] bg-white">
+    <aside className="flex h-full w-[280px] flex-shrink-0 flex-col border-r border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)]">
       <div className="flex-shrink-0 px-4 pb-1 pt-3.5">
-        <h2 className="text-[16px] font-semibold text-[#1E293B]">Views</h2>
+        <h2 className="text-[16px] font-semibold text-[color:var(--page-text-color,#1E293B)]">Views</h2>
       </div>
 
       <div className="flex-shrink-0 px-3 pt-2">
         <div className="relative">
-          <Search size={13} className="pointer-events-none absolute left-2.5 top-1/2 -translate-y-1/2 text-[#9CA3AF]" />
+          <Search size={13} className="pointer-events-none absolute left-2.5 top-1/2 -translate-y-1/2 text-[color:var(--detail-text-faint,#9CA3AF)]" />
           <input
             value={q}
             onChange={(e) => setQ(e.target.value)}
             onKeyDown={(e) => e.key === 'Escape' && setQ('')}
             placeholder="Search views..."
-            className="h-8 w-full rounded border border-[#E5E7EB] bg-[#F9FAFB] pl-7 pr-2 text-[13px] text-[#364658] outline-none placeholder:text-[#9CA3AF] focus:border-[#3D8BD0] focus:bg-white"
+            className="h-8 w-full rounded border border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--detail-surface,#F9FAFB)] pl-7 pr-2 text-[13px] text-[color:var(--detail-text,#364658)] outline-none placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:border-[color:var(--detail-accent,#3D8BD0)] focus:bg-[color:var(--page-background-color,#fff)]"
           />
         </div>
       </div>
 
       {/* Tabs — All / My Views / Shared with me; scrolls when they overflow. Predefined
           views are NOT a tab of their own: they already sit in All, marked with a lock. */}
-      <div className="relative flex-shrink-0 border-b border-[#E5E7EB]">
+      <div className="relative flex-shrink-0 border-b border-[color:var(--detail-border,#E5E7EB)]">
         <div
           ref={tabsRef}
           onScroll={updateTabFades}
@@ -790,7 +790,7 @@ export function TicketViewsSidebar({
           <button
             key={key}
             onClick={() => setTab(key)}
-            className={`border-b-2 px-2 py-2 text-[12.5px] font-medium whitespace-nowrap transition-colors ${tab === key ? 'border-[#3D8BD0] text-[#3D8BD0]' : 'border-transparent text-[#6b7280] hover:border-[#CBD5E1] hover:bg-[#F5F7FA] hover:text-[#364658]'}`}
+            className={`border-b-2 px-2 py-2 text-[12.5px] font-medium whitespace-nowrap transition-colors ${tab === key ? 'border-[color:var(--detail-accent,#3D8BD0)] text-[color:var(--detail-accent,#3D8BD0)]' : 'border-transparent text-[color:var(--detail-text-secondary,#6b7280)] hover:border-[color:var(--detail-border,#CBD5E1)] hover:bg-[color:var(--detail-surface,#F5F7FA)] hover:text-[color:var(--detail-text,#364658)]'}`}
           >
             {label}
           </button>
@@ -798,27 +798,27 @@ export function TicketViewsSidebar({
         </div>
         {/* Fades sit ABOVE the row, each shown only while that side can still scroll. */}
         {tabFadeL && (
-          <div className="pointer-events-none absolute inset-y-0 left-0 w-8 bg-gradient-to-r from-white to-transparent" />
+          <div className="pointer-events-none absolute inset-y-0 left-0 w-8 bg-gradient-to-r from-[color:var(--page-background-color,#fff)] to-transparent" />
         )}
         {tabFadeR && (
-          <div className="pointer-events-none absolute inset-y-0 right-0 w-8 bg-gradient-to-l from-white to-transparent" />
+          <div className="pointer-events-none absolute inset-y-0 right-0 w-8 bg-gradient-to-l from-[color:var(--page-background-color,#fff)] to-transparent" />
         )}
       </div>
 
       <div className="min-h-0 flex-1 overflow-y-auto py-1.5">
         {tab === 'mine' && catalog.length === 0 ? (
           <div className="px-4 py-8 text-center">
-            <p className="text-[13px] text-[#64748B]">You haven’t saved any views yet.</p>
-            <p className="mt-1 text-[12px] text-[#9CA3AF]">Filter the list, then use “Save view” in the toolbar.</p>
+            <p className="text-[13px] text-[color:var(--detail-text-secondary,#64748B)]">You haven’t saved any views yet.</p>
+            <p className="mt-1 text-[12px] text-[color:var(--detail-text-faint,#9CA3AF)]">Filter the list, then use “Save view” in the toolbar.</p>
           </div>
         ) : tab === 'shared' && catalog.length === 0 ? (
           <div className="px-4 py-8 text-center">
-            <p className="text-[13px] text-[#64748B]">No one has shared a view with you yet.</p>
+            <p className="text-[13px] text-[color:var(--detail-text-secondary,#64748B)]">No one has shared a view with you yet.</p>
           </div>
         ) : (
           <>
             {favViews.length > 0 && (
-              <ViewGroup label="My Favourite" count={favViews.length} icon={<Star size={13} className="flex-shrink-0 fill-[#F59E0B] text-[#F59E0B]" />}>
+              <ViewGroup label="My Favourite" count={favViews.length} icon={<Star size={13} className="flex-shrink-0 fill-[color:var(--yellow-60,#F59E0B)] text-[color:var(--yellow-60,#F59E0B)]" />}>
                 {favViews.map((v) => row(v, 'fav'))}
               </ViewGroup>
             )}
@@ -826,13 +826,13 @@ export function TicketViewsSidebar({
               <ViewGroup
                 label={favViews.length > 0 ? 'Other Views' : 'All Views'}
                 count={otherViews.length}
-                icon={<LayoutList size={13} className="flex-shrink-0 text-[#64748B]" />}
+                icon={<LayoutList size={13} className="flex-shrink-0 text-[color:var(--detail-text-secondary,#64748B)]" />}
               >
                 {otherViews.map((v) => row(v, 'all'))}
               </ViewGroup>
             )}
             {catalog.length === 0 && (
-              <div className="px-3 py-6 text-center text-[12px] text-[#9CA3AF]">No views match “{q.trim()}”</div>
+              <div className="px-3 py-6 text-center text-[12px] text-[color:var(--detail-text-faint,#9CA3AF)]">No views match “{q.trim()}”</div>
             )}
           </>
         )}

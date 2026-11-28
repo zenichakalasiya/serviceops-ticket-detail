@@ -1,3 +1,4 @@
+import { avatarFill } from './appTheme';
 import { ArrowUpDown } from 'lucide-react';
 import type { Problem } from './ProblemListPage';
 import { ProblemStatusBadge } from './ProblemStatusBadge';
@@ -47,32 +48,32 @@ export function ProblemTable({
     <tr
       key="__ai-suggested"
       className="cursor-pointer transition-shadow hover:shadow-[inset_0_0_0_1px_rgba(115,30,251,0.25)]"
-      style={{ background: 'linear-gradient(90deg, rgba(76, 177, 254, 0.05) 0%, rgba(115, 30, 251, 0.05) 41.49%, rgba(249, 17, 227, 0.05) 100%), #FFF' }}
+      style={{ background: 'linear-gradient(90deg, rgba(76, 177, 254, 0.05) 0%, rgba(115, 30, 251, 0.05) 41.49%, rgba(249, 17, 227, 0.05$1, var(--page-background-color,#fff)' }}
       onClick={() => window.dispatchEvent(new CustomEvent('open-suggested-group', { detail: 'grp-2' }))}
     >
       <td className="px-4 py-3" />
       <td className="px-4 py-3">
         <span
-          className="inline-flex items-center gap-1.5 whitespace-nowrap rounded px-2 py-0.5 text-[12px] font-semibold text-[#731EFB]"
+          className="inline-flex items-center gap-1.5 whitespace-nowrap rounded px-2 py-0.5 text-[12px] font-semibold text-[color:var(--purple-90,#731EFB)]"
           style={{ background: 'rgba(115, 30, 251, 0.08)' }}
         >
           <AiSparkle size={12} />
           AI
         </span>
       </td>
-      <td className="px-4 py-3 text-[12px] text-[#364658]">
+      <td className="px-4 py-3 text-[12px] text-[color:var(--detail-text,#364658)]">
         <span className="inline-flex max-w-[420px] items-center gap-2">
           <span className="truncate font-medium">Onboarding requests stalled at AD account creation</span>
-          <span className="flex-shrink-0 rounded-sm bg-[#FEF3C7] px-1.5 py-0.5 text-[11px] font-semibold text-[#B45309]">Medium · 78%</span>
+          <span className="flex-shrink-0 rounded-sm bg-[color:var(--detail-tag-warning-bg,#FEF3C7)] px-1.5 py-0.5 text-[11px] font-semibold text-[color:var(--detail-tag-warning-text,#B45309)]">Medium · 78%</span>
         </span>
       </td>
       <td className="px-4 py-3" />
       <td className="px-4 py-3 whitespace-nowrap">
-        <span className="text-[12px] text-[#64748B]">5h ago</span>
+        <span className="text-[12px] text-[color:var(--detail-text-secondary,#64748B)]">5h ago</span>
       </td>
       <td className="px-4 py-3" />
       <td className="px-4 py-3 whitespace-nowrap">
-        <span className="inline-flex items-center gap-1.5 text-[12px] font-medium text-[#731EFB]">
+        <span className="inline-flex items-center gap-1.5 text-[12px] font-medium text-[color:var(--purple-90,#731EFB)]">
           <span className="size-2 rounded-full bg-[#731EFB]" />
           Suggested
         </span>
@@ -85,57 +86,57 @@ export function ProblemTable({
   );
 
   const SortButton = ({ column, children }: { column: keyof Problem; children: React.ReactNode }) => (
-    <button onClick={() => onSort(column)} className="flex items-center gap-1 hover:text-[#3D8BD0]">
+    <button onClick={() => onSort(column)} className="flex items-center gap-1 hover:text-[color:var(--detail-accent,#3D8BD0)]">
       {children}
-      <ArrowUpDown size={12} className={sortColumn === column ? 'text-[#3D8BD0]' : 'text-[#9ca3af]'} />
+      <ArrowUpDown size={12} className={sortColumn === column ? 'text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text-faint,#9ca3af)]'} />
     </button>
   );
 
   return (
     <div className="overflow-x-auto">
       <table className="w-full min-w-[1200px]">
-        <thead className="border-b border-[#e5e7eb]">
-          <tr className="bg-white">
+        <thead className="border-b border-[color:var(--detail-border,#e5e7eb)]">
+          <tr className="bg-[color:var(--page-background-color,#fff)]">
             <th className="w-[40px] px-4 py-2.5 text-left">
               <input
                 type="checkbox"
                 checked={allSelected}
                 onChange={(e) => onSelectAll(e.target.checked)}
-                className="h-3.5 w-3.5 cursor-pointer rounded border-[#d1d5db] text-[#3D8BD0] focus:ring-[#3D8BD0] focus:ring-offset-0"
+                className="h-3.5 w-3.5 cursor-pointer rounded border-[color:var(--detail-border,#d1d5db)] text-[color:var(--detail-accent,#3D8BD0)] focus:ring-[color:var(--detail-accent,#3D8BD0)] focus:ring-offset-0"
               />
             </th>
-            <th className="px-4 py-2.5 text-left text-[12px] font-semibold text-[#364658]  tracking-wider">
+            <th className="px-4 py-2.5 text-left text-[12px] font-semibold text-[color:var(--detail-text,#364658)]  tracking-wider">
               <span className="whitespace-nowrap">ID</span>
             </th>
-            <th className="min-w-[280px] px-4 py-2.5 text-left text-[12px] font-semibold text-[#364658]  tracking-wider">
+            <th className="min-w-[280px] px-4 py-2.5 text-left text-[12px] font-semibold text-[color:var(--detail-text,#364658)]  tracking-wider">
               <span className="whitespace-nowrap">Subject</span>
             </th>
-            <th className="px-4 py-2.5 text-left text-[12px] font-semibold text-[#364658]  tracking-wider">
+            <th className="px-4 py-2.5 text-left text-[12px] font-semibold text-[color:var(--detail-text,#364658)]  tracking-wider">
               <span className="whitespace-nowrap">Requester</span>
             </th>
-            <th className="px-4 py-2.5 text-left text-[12px] font-semibold text-[#364658] tracking-wider">
+            <th className="px-4 py-2.5 text-left text-[12px] font-semibold text-[color:var(--detail-text,#364658)] tracking-wider">
               <span className="whitespace-nowrap">Created Date</span>
             </th>
-            <th className="px-4 py-2.5 text-left text-[12px] font-semibold text-[#364658] tracking-wider">
+            <th className="px-4 py-2.5 text-left text-[12px] font-semibold text-[color:var(--detail-text,#364658)] tracking-wider">
               <span className="whitespace-nowrap">Assignee</span>
             </th>
-            <th className="px-4 py-2.5 text-left text-[12px] font-semibold text-[#364658] tracking-wider">
+            <th className="px-4 py-2.5 text-left text-[12px] font-semibold text-[color:var(--detail-text,#364658)] tracking-wider">
               <span className="whitespace-nowrap">Status</span>
             </th>
-            <th className="px-4 py-2.5 text-left text-[12px] font-semibold text-[#364658] tracking-wider">
+            <th className="px-4 py-2.5 text-left text-[12px] font-semibold text-[color:var(--detail-text,#364658)] tracking-wider">
               <span className="whitespace-nowrap">Priority</span>
             </th>
-            <th className="px-4 py-2.5 text-left text-[12px] font-semibold text-[#364658] tracking-wider">
+            <th className="px-4 py-2.5 text-left text-[12px] font-semibold text-[color:var(--detail-text,#364658)] tracking-wider">
               <span className="whitespace-nowrap">Urgency</span>
             </th>
           </tr>
         </thead>
-        <tbody className="divide-y divide-[#e5e7eb] bg-white">
+        <tbody className="divide-y divide-[color:var(--detail-border,#e5e7eb)] bg-[color:var(--page-background-color,#fff)]">
           {(() => {
             const renderRow = (problem: Problem) => (
             <tr
               key={problem.id}
-              className="group hover:bg-[#f9fafb] transition-colors cursor-pointer"
+              className="group hover:bg-[color:var(--detail-surface,#f9fafb)] transition-colors cursor-pointer"
               onClick={() => onProblemClick(problem)}
             >
               <td className="px-4 py-3">
@@ -144,12 +145,12 @@ export function ProblemTable({
                   checked={selectedProblems.has(problem.id)}
                   onChange={(e) => onSelectProblem(problem.id, e.target.checked)}
                   onClick={(e) => e.stopPropagation()}
-                  className="h-3.5 w-3.5 cursor-pointer rounded border-[#d1d5db] text-[#3D8BD0] focus:ring-[#3D8BD0] focus:ring-offset-0"
+                  className="h-3.5 w-3.5 cursor-pointer rounded border-[color:var(--detail-border,#d1d5db)] text-[color:var(--detail-accent,#3D8BD0)] focus:ring-[color:var(--detail-accent,#3D8BD0)] focus:ring-offset-0"
                 />
               </td>
               <td className="px-4 py-3">
                 <span
-                  className="whitespace-nowrap inline-block rounded bg-[#e8f4fd] px-2 py-0.5 text-[12px] font-semibold text-[#3D8BD0] cursor-pointer hover:bg-[#d0e8f9] transition-colors"
+                  className="whitespace-nowrap inline-block rounded bg-[color:var(--detail-pill-bg,#e8f4fd)] px-2 py-0.5 text-[12px] font-semibold text-[color:var(--detail-accent,#3D8BD0)] cursor-pointer hover:bg-[color:var(--neutral-lighter,#d0e8f9)] transition-colors"
                   onClick={(e) => {
                     e.stopPropagation();
                     onProblemClick(problem);
@@ -158,22 +159,22 @@ export function ProblemTable({
                   {problem.id}
                 </span>
               </td>
-              <td className="px-4 py-3 text-[12px] text-[#364658]">
+              <td className="px-4 py-3 text-[12px] text-[color:var(--detail-text,#364658)]">
                 <span className="max-w-[350px] truncate font-medium inline-block">{problem.subject}</span>
               </td>
-              <td className="px-4 py-3 text-[12px] text-[#364658] whitespace-nowrap">{problem.requester}</td>
+              <td className="px-4 py-3 text-[12px] text-[color:var(--detail-text,#364658)] whitespace-nowrap">{problem.requester}</td>
               <td className="px-4 py-3 whitespace-nowrap">
-                <span className="text-[12px] text-[#364658]">{formatDateTime(problem.createdDate)}</span>
+                <span className="text-[12px] text-[color:var(--detail-text,#364658)]">{formatDateTime(problem.createdDate)}</span>
               </td>
               <td className="px-4 py-3 whitespace-nowrap">
                 <span className="inline-flex items-center gap-2">
                   <span
-                    className="flex h-6 w-6 items-center justify-center rounded text-[10px] font-medium text-white"
-                    style={{ backgroundColor: problem.assignee.color }}
+                    className="flex h-6 w-6 items-center justify-center rounded text-[10px] font-medium text-[color:var(--on-fill,#fff)]"
+                    style={avatarFill(problem.assignee.color)}
                   >
                     {problem.assignee.initials}
                   </span>
-                  <span className="text-[12px] text-[#364658]">{problem.assignee.name}</span>
+                  <span className="text-[12px] text-[color:var(--detail-text,#364658)]">{problem.assignee.name}</span>
                 </span>
               </td>
               <td className="px-4 py-3 whitespace-nowrap">

@@ -23,9 +23,9 @@ interface Parsed {
   rows: string[][];
 }
 
-const btnPrimary = 'inline-flex h-8 items-center gap-1.5 rounded bg-[#3D8BD0] px-3.5 text-[13px] font-medium text-white transition-colors hover:bg-[#3478B5] disabled:cursor-not-allowed disabled:bg-[#CBD5E1]';
-const btnSecondary = 'inline-flex h-8 items-center gap-1.5 rounded border border-[#d1d5db] bg-white px-3.5 text-[13px] font-medium text-[#364658] transition-colors hover:bg-[#F9FAFB]';
-const iconBtn = 'flex size-8 items-center justify-center rounded text-[#64748B] transition-colors hover:bg-[#F3F4F6] hover:text-[#364658]';
+const btnPrimary = 'inline-flex h-8 items-center gap-1.5 rounded bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] px-3.5 text-[13px] font-medium text-[color:var(--on-fill,#fff)] transition-colors hover:bg-[color:var(--primary-button-hover-bg,#3478B5)] hover:[--on-fill:var(--primary-button-text,#fff)] disabled:cursor-not-allowed disabled:bg-[color:var(--border-color-hover,#CBD5E1)]';
+const btnSecondary = 'inline-flex h-8 items-center gap-1.5 rounded border border-[color:var(--detail-border,#d1d5db)] bg-[color:var(--page-background-color,#fff)] px-3.5 text-[13px] font-medium text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F9FAFB)]';
+const iconBtn = 'flex size-8 items-center justify-center rounded text-[color:var(--detail-text-secondary,#64748B)] transition-colors hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)] hover:text-[color:var(--detail-text,#364658)]';
 
 /** Minimal CSV reader: handles quoted cells and CRLF, which is all a list of emails needs. */
 function parseCsv(text: string): string[][] {
@@ -66,9 +66,9 @@ function downloadSample(_type: FileType) {
 
 /* ── Notices — one component, three tones, so info / warning / error read as one family. ── */
 const TONES = {
-  info: { box: 'border-[#BFDBFE] bg-[#EFF6FF] text-[#1E3A8A]', icon: 'text-[#3D8BD0]', Icon: Info },
-  warning: { box: 'border-[#FDE68A] bg-[#FFFBEB] text-[#92400E]', icon: 'text-[#F59E0B]', Icon: AlertTriangle },
-  error: { box: 'border-[#FECACA] bg-[#FEF2F2] text-[#991B1B]', icon: 'text-[#DC2626]', Icon: AlertCircle },
+  info: { box: 'border-[color:var(--border-color-hover,#BFDBFE)] bg-[color:var(--detail-pill-bg,#EFF6FF)] text-[color:var(--detail-accent,#1E3A8A)]', icon: 'text-[color:var(--detail-accent,#3D8BD0)]', Icon: Info },
+  warning: { box: 'border-[color:var(--yellow-30,#FDE68A)] bg-[color:var(--detail-tag-warning-bg,#FFFBEB)] text-[color:var(--detail-tag-warning-text,#92400E)]', icon: 'text-[color:var(--yellow-60,#F59E0B)]', Icon: AlertTriangle },
+  error: { box: 'border-[color:var(--red-20,#FECACA)] bg-[color:var(--detail-tag-danger-bg,#FEF2F2)] text-[color:var(--detail-tag-danger-text,#991B1B)]', icon: 'text-[color:var(--detail-tag-danger-text,#DC2626)]', Icon: AlertCircle },
 } as const;
 
 function Notice({ tone, plain, children }: { tone: keyof typeof TONES; plain?: boolean; children: React.ReactNode }) {
@@ -76,7 +76,7 @@ function Notice({ tone, plain, children }: { tone: keyof typeof TONES; plain?: b
   /* plain = a hint line with no box: the icon sits on the CTA's left edge, centred on the text. */
   if (plain) {
     return (
-      <div role={tone === 'error' ? 'alert' : 'status'} className="-mt-1 flex items-center gap-1.5 text-[12px] leading-[18px] text-[#92400E]">
+      <div role={tone === 'error' ? 'alert' : 'status'} className="-mt-1 flex items-center gap-1.5 text-[12px] leading-[18px] text-[color:var(--detail-tag-warning-text,#92400E)]">
         <t.Icon size={14} className={`flex-shrink-0 ${t.icon}`} />
         <div className="min-w-0 flex-1">{children}</div>
       </div>
@@ -97,16 +97,16 @@ function Stepper({ step }: { step: 1 | 2 }) {
     return (
       <div className="flex items-center gap-2">
         <span className={`flex size-6 flex-shrink-0 items-center justify-center rounded-full text-[12px] font-semibold ${
-          done ? 'bg-[#ECFDF3] text-[#16A34A]' : active ? 'bg-[#3D8BD0] text-white' : 'border border-[#CBD5E1] text-[#7B8FA5]'
+          done ? 'bg-[color:var(--detail-tag-success-bg,#ECFDF3)] text-[color:var(--green-60,#16A34A)]' : active ? 'bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] text-[color:var(--on-fill,#fff)]' : 'border border-[color:var(--detail-border,#CBD5E1)] text-[color:var(--detail-text-muted,#7B8FA5)]'
         }`}>{done ? <Check size={13} strokeWidth={3} /> : n}</span>
-        <span className={`text-[13px] ${active ? 'font-semibold text-[#364658]' : done ? 'font-medium text-[#364658]' : 'text-[#7B8FA5]'}`}>{label}</span>
+        <span className={`text-[13px] ${active ? 'font-semibold text-[color:var(--detail-text,#364658)]' : done ? 'font-medium text-[color:var(--detail-text,#364658)]' : 'text-[color:var(--detail-text-muted,#7B8FA5)]'}`}>{label}</span>
       </div>
     );
   };
   return (
     <div className="flex items-center gap-3">
       <Dot n={1} label="Upload file" />
-      <span className={`h-px w-16 ${step > 1 ? 'bg-[#16A34A]' : 'bg-[#E5E7EB]'}`} />
+      <span className={`h-px w-16 ${step > 1 ? 'bg-[color:var(--green-60-fill,#16A34A)]' : 'bg-[color:var(--neutral-lighter,#E5E7EB)]'}`} />
       <Dot n={2} label="Map fields" />
     </div>
   );
@@ -121,27 +121,27 @@ function PreviewModal({ file, onClose }: { file: Parsed; onClose: () => void }) 
   }, [onClose]);
   return (
     <div className="fixed inset-0 z-[10020] flex items-center justify-center bg-black/30 p-6" onClick={onClose}>
-      <div className="flex max-h-[80vh] w-[640px] flex-col rounded-lg bg-white shadow-xl" onClick={(e) => e.stopPropagation()}>
-        <div className="flex items-center gap-3 border-b border-[#E5E7EB] px-5 py-3">
+      <div className="flex max-h-[80vh] w-[640px] flex-col rounded-lg bg-[color:var(--page-background-color,#fff)] shadow-xl" onClick={(e) => e.stopPropagation()}>
+        <div className="flex items-center gap-3 border-b border-[color:var(--detail-border,#E5E7EB)] px-5 py-3">
           <div className="min-w-0 flex-1">
-            <div className="truncate text-[14px] font-semibold text-[#364658]">{file.name}</div>
-            <div className="text-[12px] text-[#7B8FA5]">{file.rows.length} rows · showing the first {shown.length}</div>
+            <div className="truncate text-[14px] font-semibold text-[color:var(--detail-text,#364658)]">{file.name}</div>
+            <div className="text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">{file.rows.length} rows · showing the first {shown.length}</div>
           </div>
           <button type="button" onClick={onClose} className={iconBtn}><X size={16} /></button>
         </div>
         <div className="min-h-0 flex-1 overflow-auto">
           <table className="w-full leading-5">
-            <thead className="sticky top-0 border-b border-[#e5e7eb] bg-white">
+            <thead className="sticky top-0 border-b border-[color:var(--detail-border,#e5e7eb)] bg-[color:var(--page-background-color,#fff)]">
               <tr>
-                <th className="w-12 px-4 py-2 text-left text-[12px] font-semibold text-[#7B8FA5]">#</th>
-                {file.headers.map((h, i) => <th key={i} className="whitespace-nowrap px-4 py-2 text-left text-[12px] font-semibold tracking-wider text-[#364658]">{h}</th>)}
+                <th className="w-12 px-4 py-2 text-left text-[12px] font-semibold text-[color:var(--detail-text-muted,#7B8FA5)]">#</th>
+                {file.headers.map((h, i) => <th key={i} className="whitespace-nowrap px-4 py-2 text-left text-[12px] font-semibold tracking-wider text-[color:var(--detail-text,#364658)]">{h}</th>)}
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#e5e7eb]">
+            <tbody className="divide-y divide-[color:var(--detail-border,#e5e7eb)]">
               {shown.map((r, i) => (
                 <tr key={i}>
-                  <td className="px-4 py-2 text-[12px] tabular-nums text-[#9CA3AF]">{i + 1}</td>
-                  {file.headers.map((_, j) => <td key={j} className="whitespace-nowrap px-4 py-2 text-[13px] text-[#364658]">{r[j] ?? ''}</td>)}
+                  <td className="px-4 py-2 text-[12px] tabular-nums text-[color:var(--detail-text-faint,#9CA3AF)]">{i + 1}</td>
+                  {file.headers.map((_, j) => <td key={j} className="whitespace-nowrap px-4 py-2 text-[13px] text-[color:var(--detail-text,#364658)]">{r[j] ?? ''}</td>)}
                 </tr>
               ))}
             </tbody>
@@ -211,11 +211,11 @@ export function ImportEmailsPanel({ manualCount, onClose, onImport }: {
 
   return (
     <div className="fixed inset-0 z-[10000] flex justify-end bg-black/30" onClick={onClose}>
-      <div className="flex h-full w-[720px] max-w-full flex-col bg-white shadow-xl" onClick={(e) => e.stopPropagation()}>
+      <div className="flex h-full w-[720px] max-w-full flex-col bg-[color:var(--page-background-color,#fff)] shadow-xl" onClick={(e) => e.stopPropagation()}>
         {/* Header — title, then where you are in the flow */}
-        <div className="border-b border-[#E5E7EB] px-5 pb-4 pt-4">
+        <div className="border-b border-[color:var(--detail-border,#E5E7EB)] px-5 pb-4 pt-4">
           <div className="mb-3 flex items-center justify-between">
-            <h2 className="text-[16px] font-semibold text-[#364658]">Import Emails</h2>
+            <h2 className="text-[16px] font-semibold text-[color:var(--detail-text,#364658)]">Import Emails</h2>
             <button type="button" onClick={onClose} className={iconBtn}><X size={16} /></button>
           </div>
           <Stepper step={step} />
@@ -225,7 +225,7 @@ export function ImportEmailsPanel({ manualCount, onClose, onImport }: {
           {step === 1 ? (
             <div className="space-y-5">
               <div>
-                <div className="mb-1.5 text-[12px] font-medium text-[#64748B]">Import file type</div>
+                <div className="mb-1.5 text-[12px] font-medium text-[color:var(--detail-text-secondary,#64748B)]">Import file type</div>
                 <div className="pill-track w-fit">
                   <button type="button" aria-pressed={type === 'csv'} onClick={() => switchType('csv')}>CSV</button>
                   <button type="button" aria-pressed={type === 'excel'} onClick={() => switchType('excel')}>Excel</button>
@@ -234,8 +234,8 @@ export function ImportEmailsPanel({ manualCount, onClose, onImport }: {
 
               {/* Title and its one-liner are one block — 4px apart, never separated by other lines. */}
               <div>
-                <h3 className="text-[14px] font-semibold text-[#364658]">Upload {label}</h3>
-                <p className="mt-1 text-[12px] leading-[18px] text-[#7B8FA5]">
+                <h3 className="text-[14px] font-semibold text-[color:var(--detail-text,#364658)]">Upload {label}</h3>
+                <p className="mt-1 text-[12px] leading-[18px] text-[color:var(--detail-text-muted,#7B8FA5)]">
                   Use a UTF-8 {label} file with field names in the first row. Values over 255 characters are truncated.
                 </p>
 
@@ -243,7 +243,7 @@ export function ImportEmailsPanel({ manualCount, onClose, onImport }: {
                 <button
                   type="button"
                   onClick={() => downloadSample(type)}
-                  className="mt-2 inline-flex items-center gap-1 text-[12px] font-medium text-[#3D8BD0] hover:underline"
+                  className="mt-2 inline-flex items-center gap-1 text-[12px] font-medium text-[color:var(--page-link-color,#3D8BD0)] hover:underline"
                 >
                   <Download size={13} /> Download sample {label}
                 </button>
@@ -272,14 +272,14 @@ export function ImportEmailsPanel({ manualCount, onClose, onImport }: {
                 {fileError && <Notice tone="error">{fileError}</Notice>}
 
                 {file && (
-                  <div className="flex items-center gap-3 rounded-md border border-[#E5E7EB] bg-white px-3 py-2.5">
-                    <span className="flex size-8 flex-shrink-0 items-center justify-center rounded bg-[#EBF5FF] text-[#3D8BD0]"><FileSpreadsheet size={16} /></span>
+                  <div className="flex items-center gap-3 rounded-md border border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)] px-3 py-2.5">
+                    <span className="flex size-8 flex-shrink-0 items-center justify-center rounded bg-[color:var(--detail-pill-bg,#EBF5FF)] text-[color:var(--detail-accent,#3D8BD0)]"><FileSpreadsheet size={16} /></span>
                     <div className="min-w-0 flex-1">
-                      <div className="truncate text-[13px] font-medium text-[#364658]" title={file.name}>{file.name}</div>
-                      <div className="text-[12px] text-[#7B8FA5]">{kb(file.size)} · {file.rows.length} rows</div>
+                      <div className="truncate text-[13px] font-medium text-[color:var(--detail-text,#364658)]" title={file.name}>{file.name}</div>
+                      <div className="text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">{kb(file.size)} · {file.rows.length} rows</div>
                     </div>
                     <button type="button" onClick={() => setPreview(true)} title="Preview" className={iconBtn}><Eye size={15} /></button>
-                    <button type="button" onClick={removeFile} title="Remove file" className={`${iconBtn} hover:!bg-[#FEF2F2] hover:!text-[#DC2626]`}><Trash2 size={15} /></button>
+                    <button type="button" onClick={removeFile} title="Remove file" className={`${iconBtn} hover:!bg-[color:var(--detail-tag-danger-bg,#FEF2F2)] hover:!text-[color:var(--detail-tag-danger-text,#DC2626)]`}><Trash2 size={15} /></button>
                   </div>
                 )}
 
@@ -297,20 +297,20 @@ export function ImportEmailsPanel({ manualCount, onClose, onImport }: {
           ) : file && (
             <div className="space-y-5">
               <div>
-                <h3 className="text-[14px] font-semibold text-[#364658]">Map fields</h3>
-                <p className="mt-1 text-[12px] leading-[18px] text-[#7B8FA5]">Pick which column of {file.name} holds each survey field.</p>
+                <h3 className="text-[14px] font-semibold text-[color:var(--detail-text,#364658)]">Map fields</h3>
+                <p className="mt-1 text-[12px] leading-[18px] text-[color:var(--detail-text-muted,#7B8FA5)]">Pick which column of {file.name} holds each survey field.</p>
               </div>
 
               <div className="grid grid-cols-2 gap-4">
                 <label className="block">
-                  <span className="mb-1.5 block text-[12px] font-medium text-[#64748B]">Email <span className="text-[#DC2626]">*</span></span>
-                  <select value={emailCol} onChange={(e) => setEmailCol(+e.target.value)} className="app-select h-9 w-full rounded border border-[#d1d5db] bg-white px-3 text-[13px] text-[#364658]">
+                  <span className="mb-1.5 block text-[12px] font-medium text-[color:var(--detail-text-secondary,#64748B)]">Email <span className="text-[color:var(--detail-tag-danger-text,#DC2626)]">*</span></span>
+                  <select value={emailCol} onChange={(e) => setEmailCol(+e.target.value)} className="app-select h-9 w-full rounded border border-[color:var(--detail-border,#d1d5db)] bg-[color:var(--page-background-color,#fff)] px-3 text-[13px] text-[color:var(--detail-text,#364658)]">
                     {file.headers.map((h, i) => <option key={i} value={i}>{h}</option>)}
                   </select>
                 </label>
                 <label className="block">
-                  <span className="mb-1.5 block text-[12px] font-medium text-[#64748B]">Name</span>
-                  <select value={nameCol} onChange={(e) => setNameCol(+e.target.value)} className="app-select h-9 w-full rounded border border-[#d1d5db] bg-white px-3 text-[13px] text-[#364658]">
+                  <span className="mb-1.5 block text-[12px] font-medium text-[color:var(--detail-text-secondary,#64748B)]">Name</span>
+                  <select value={nameCol} onChange={(e) => setNameCol(+e.target.value)} className="app-select h-9 w-full rounded border border-[color:var(--detail-border,#d1d5db)] bg-[color:var(--page-background-color,#fff)] px-3 text-[13px] text-[color:var(--detail-text,#364658)]">
                     <option value={-1}>Don’t import</option>
                     {file.headers.map((h, i) => <option key={i} value={i}>{h}</option>)}
                   </select>
@@ -318,20 +318,20 @@ export function ImportEmailsPanel({ manualCount, onClose, onImport }: {
               </div>
 
               <div>
-                <div className="mb-1.5 text-[12px] font-medium text-[#64748B]">Preview</div>
-                <div className="overflow-hidden rounded-md border border-[#E5E7EB]">
+                <div className="mb-1.5 text-[12px] font-medium text-[color:var(--detail-text-secondary,#64748B)]">Preview</div>
+                <div className="overflow-hidden rounded-md border border-[color:var(--detail-border,#E5E7EB)]">
                   <table className="w-full leading-5">
-                    <thead className="border-b border-[#e5e7eb] bg-[#F9FAFB]">
+                    <thead className="border-b border-[color:var(--detail-border,#e5e7eb)] bg-[color:var(--detail-surface,#F9FAFB)]">
                       <tr>
-                        <th className="px-4 py-2 text-left text-[12px] font-semibold text-[#364658]">Email</th>
-                        <th className="px-4 py-2 text-left text-[12px] font-semibold text-[#364658]">Name</th>
+                        <th className="px-4 py-2 text-left text-[12px] font-semibold text-[color:var(--detail-text,#364658)]">Email</th>
+                        <th className="px-4 py-2 text-left text-[12px] font-semibold text-[color:var(--detail-text,#364658)]">Name</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-[#e5e7eb]">
+                    <tbody className="divide-y divide-[color:var(--detail-border,#e5e7eb)]">
                       {sample.map((r, i) => (
                         <tr key={i}>
-                          <td className="px-4 py-2 text-[13px] text-[#364658]">{r[emailCol]}</td>
-                          <td className="px-4 py-2 text-[13px] text-[#364658]">{nameCol >= 0 ? r[nameCol] : <span className="text-[#9CA3AF]">—</span>}</td>
+                          <td className="px-4 py-2 text-[13px] text-[color:var(--detail-text,#364658)]">{r[emailCol]}</td>
+                          <td className="px-4 py-2 text-[13px] text-[color:var(--detail-text,#364658)]">{nameCol >= 0 ? r[nameCol] : <span className="text-[color:var(--detail-text-faint,#9CA3AF)]">—</span>}</td>
                         </tr>
                       ))}
                     </tbody>
@@ -346,7 +346,7 @@ export function ImportEmailsPanel({ manualCount, onClose, onImport }: {
           )}
         </div>
 
-        <div className="flex items-center justify-end gap-2 border-t border-[#E5E7EB] px-5 py-3">
+        <div className="flex items-center justify-end gap-2 border-t border-[color:var(--detail-border,#E5E7EB)] px-5 py-3">
           {step === 2 && <button type="button" onClick={() => setStep(1)} className={`${btnSecondary} mr-auto`}>Back</button>}
           <button type="button" onClick={onClose} className={btnSecondary}>Cancel</button>
           {step === 1 ? (

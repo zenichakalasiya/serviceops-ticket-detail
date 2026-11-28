@@ -198,11 +198,11 @@ export function AdminPage({ onNavigate, moduleSlug, onModuleChange, portalSlug, 
   const navClosed = !!formKey && navPinnedFor !== formKey;
   const peekOpen = () => { window.clearTimeout(peekTimer.current); setNavPeek(true); };
   const peekClose = () => { window.clearTimeout(peekTimer.current); peekTimer.current = window.setTimeout(() => setNavPeek(false), 180); };
-  const navPill = 'absolute bottom-5 z-50 flex h-9 w-7 items-center justify-center border border-[#DFE5ED] bg-white text-[#64748B] shadow-[0_1px_4px_rgba(15,23,42,0.12)] transition-colors hover:border-[#3D8BD0] hover:text-[#3D8BD0]';
+  const navPill = 'absolute bottom-5 z-50 flex h-9 w-7 items-center justify-center border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--dropdown-background,#fff)] text-[color:var(--detail-text-secondary,#64748B)] shadow-[0_1px_4px_rgba(15,23,42,0.12)] transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)] hover:text-[color:var(--detail-accent,#3D8BD0)]';
   const sidebarEl = <AdminSidebar active={active} activeCard={activeCard} onSelect={select} onBackToApp={() => onNavigate('request')} />;
 
   return (
-    <div className="flex h-screen flex-col bg-[#F7F9FC]">
+    <div className="flex h-screen flex-col bg-[color:var(--detail-surface,#F7F9FC)]">
       {/* The product header STAYS while the builder is open — the logo, global search and the
           account menu are the app, not the admin section, and losing them made the builder feel
           like a different product. Only the admin sidebar gives way: a canvas competing with a
@@ -224,7 +224,7 @@ export function AdminPage({ onNavigate, moduleSlug, onModuleChange, portalSlug, 
         ) : sidebarEl)}
         <div data-admin-scroll className="flex min-h-0 flex-1 flex-col overflow-hidden">
           {module === 'BOM Management' ? (
-            <div className="min-h-0 flex-1 overflow-y-auto bg-[#F7F9FC]">
+            <div className="min-h-0 flex-1 overflow-y-auto bg-[color:var(--detail-surface,#F7F9FC)]">
               {/* The module's own navigation (its landing cards, its breadcrumb) reports back so
                   the nav highlight follows — the sidebar must never say you are somewhere you
                   have already navigated away from. */}
@@ -243,15 +243,15 @@ export function AdminPage({ onNavigate, moduleSlug, onModuleChange, portalSlug, 
           ) : module === 'OS Upgrade' ? (
             /* White, not the hub's grey: an admin LISTING is the same surface as a technician
                portal list page — head, search, then a full-bleed table with no card around it. */
-            <div className="min-h-0 flex-1 overflow-y-auto bg-white">
+            <div className="min-h-0 flex-1 overflow-y-auto bg-[color:var(--page-background-color,#fff)]">
               <AdminOsUpgradeModule />
             </div>
           ) : module === 'Deployment Policies' ? (
-            <div className="min-h-0 flex-1 overflow-y-auto bg-white">
+            <div className="min-h-0 flex-1 overflow-y-auto bg-[color:var(--page-background-color,#fff)]">
               <AdminDeploymentPoliciesModule onEditor={setBuilderOpen} />
             </div>
           ) : module === 'Request Form' ? (
-            <div className="min-h-0 flex-1 overflow-y-auto bg-white">
+            <div className="min-h-0 flex-1 overflow-y-auto bg-[color:var(--page-background-color,#fff)]">
               <AdminRequestFormModule
                 tab={activeCard === 'Request Form' ? 'builder' : 'rules'}
                 onTab={(t) => select('Request Management', t === 'builder' ? 'Request Form' : 'Request Form Rule')}
@@ -264,27 +264,27 @@ export function AdminPage({ onNavigate, moduleSlug, onModuleChange, portalSlug, 
               <AdminFormModule key={activeCard} mod={formModuleByCard(active, activeCard)!} />
             </div>
           ) : module === 'Workflow' ? (
-            <div className="min-h-0 flex-1 overflow-y-auto bg-white">
+            <div className="min-h-0 flex-1 overflow-y-auto bg-[color:var(--page-background-color,#fff)]">
               <AdminWorkflowModule openId={workflowId} onOpenChange={onWorkflowChange} onEditor={setBuilderOpen} />
             </div>
           ) : module === 'Lifecycle Sync' ? (
-            <div className="min-h-0 flex-1 overflow-y-auto bg-white">
+            <div className="min-h-0 flex-1 overflow-y-auto bg-[color:var(--page-background-color,#fff)]">
               <AdminLifecycleSyncModule />
             </div>
           ) : module === 'User Surveys' ? (
-            <div className="min-h-0 flex-1 overflow-y-auto bg-white">
+            <div className="min-h-0 flex-1 overflow-y-auto bg-[color:var(--page-background-color,#fff)]">
               <AdminUserSurveyModule />
             </div>
           ) : module === 'Compliance Rules' ? (
-            <div className="min-h-0 flex-1 overflow-y-auto bg-white">
+            <div className="min-h-0 flex-1 overflow-y-auto bg-[color:var(--page-background-color,#fff)]">
               <AdminComplianceRulesModule benchmarks={benchmarks} />
             </div>
           ) : module === 'Compliance Benchmark' ? (
-            <div className="min-h-0 flex-1 overflow-y-auto bg-white">
+            <div className="min-h-0 flex-1 overflow-y-auto bg-[color:var(--page-background-color,#fff)]">
               <AdminComplianceBenchmarkModule key={activeCard ?? ''} benchmarks={benchmarks} onChange={setBenchmarks} onEditor={setBuilderOpen} />
             </div>
           ) : module === 'Support Portal' ? (
-            <div className="min-h-0 flex-1 overflow-y-auto bg-white">
+            <div className="min-h-0 flex-1 overflow-y-auto bg-[color:var(--page-background-color,#fff)]">
               <AdminSupportPortalModule
                 onBuilder={setBuilderOpen}
                 openPortal={portalSlug}

@@ -1,4 +1,4 @@
-/* VENDORED from the upstream prototype (ronak-patel-motadata/ServiceOps-Ticket-Detail-, Oct 2026 sync).
+/* VENDORED from the upstream prototype (ronak-patel-motadata/ServiceOps-Ticket-Detail-, refreshed to f8e6271 on 27 Nov 2026).
    Used ONLY by the detail pages and listings brought in from upstream — this project's own detail
    pages keep their own version in ../. Do not edit to change our pages; edit ../ instead. */
 import { useState, useMemo, useRef, useEffect, useLayoutEffect, useCallback } from 'react';
@@ -80,21 +80,21 @@ interface Scenario {
 }
 
 const KIND_META: Record<NodeKind, { label: string; color: string; icon: typeof Server }> = {
-  serviceops: { label: 'ServiceOps Server', color: '#6366F1', icon: ServerCog },
-  mainfs: { label: 'Main File Server', color: '#3D8BD0', icon: Database },
-  ds: { label: 'Distributed Server', color: '#8B5CF6', icon: Server },
+  serviceops: { label: 'ServiceOps Server', color: 'var(--blue-65,#6366F1)', icon: ServerCog },
+  mainfs: { label: 'Main File Server', color: 'var(--detail-accent,#3D8BD0)', icon: Database },
+  ds: { label: 'Distributed Server', color: 'var(--purple-60,#8B5CF6)', icon: Server },
   // Endpoints are never shown individually — the GROUP (Local Office / Remote Office N) is
   // always the last node of a branch.
   group: { label: 'Endpoint Group', color: '#64748B', icon: Monitor },
-  internet: { label: 'Internet', color: '#22C55E', icon: Globe },
+  internet: { label: 'Internet', color: 'var(--green-50,#22C55E)', icon: Globe },
   // Package scenarios: the external source is a network share, not the vendor CDN.
-  shareddir: { label: 'External Package Source', color: '#22C55E', icon: FolderOpen },
+  shareddir: { label: 'External Package Source', color: 'var(--green-50,#22C55E)', icon: FolderOpen },
 };
 
 const STATUS_META: Record<DeployStatus, { color: string; icon: typeof Clock; spin?: boolean }> = {
-  Success: { color: '#12B76A', icon: CheckCircle2 },
-  Failed: { color: '#F04438', icon: XCircle },
-  'In Progress': { color: '#F79009', icon: Loader2, spin: true },
+  Success: { color: 'var(--green-50,#12B76A)', icon: CheckCircle2 },
+  Failed: { color: 'var(--red-60,#F04438)', icon: XCircle },
+  'In Progress': { color: 'var(--orange-50,#F79009)', icon: Loader2, spin: true },
   Pending: { color: '#94A3B8', icon: Clock },
   Waiting: { color: '#94A3B8', icon: Clock },
 };
@@ -102,11 +102,11 @@ const STATUS_META: Record<DeployStatus, { color: string; icon: typeof Clock; spi
 type EdgeKind = 'trigger' | 'distribution' | 'fileserver' | 'dsdownload' | 'internet' | 'shareddir' | 'fallback';
 const EDGE_META: Record<EdgeKind, { color: string; label: string; flow: string; dashed?: boolean }> = {
   trigger: { color: '#94A3B8', label: 'Deployment Trigger', flow: 'Patch Deployment Flow' },
-  distribution: { color: '#3D8BD0', label: 'Patch Distribution', flow: 'Patch Distribution Flow' },
-  fileserver: { color: '#3D8BD0', label: 'File Server Download', flow: 'Patch Download Flow' },
-  dsdownload: { color: '#8B5CF6', label: 'Distributed Server Download', flow: 'Patch Download Flow' },
-  internet: { color: '#22C55E', label: 'Internet Download', flow: 'Patch Download Flow' },
-  shareddir: { color: '#22C55E', label: 'Shared Directory Sync', flow: 'Package Source Flow' },
+  distribution: { color: 'var(--detail-accent,#3D8BD0)', label: 'Patch Distribution', flow: 'Patch Distribution Flow' },
+  fileserver: { color: 'var(--detail-accent,#3D8BD0)', label: 'File Server Download', flow: 'Patch Download Flow' },
+  dsdownload: { color: 'var(--purple-60,#8B5CF6)', label: 'Distributed Server Download', flow: 'Patch Download Flow' },
+  internet: { color: 'var(--green-50,#22C55E)', label: 'Internet Download', flow: 'Patch Download Flow' },
+  shareddir: { color: 'var(--green-50,#22C55E)', label: 'Shared Directory Sync', flow: 'Package Source Flow' },
   fallback: { color: '#CBD5E1', label: 'Fallback — Main File Server cache', flow: 'Patch Distribution Flow', dashed: true },
 };
 
@@ -429,7 +429,7 @@ function buildFlow(sc: Scenario, collapsed: Set<string>, isDim: (n: TopoNode) =>
   // Connector color = the RECEIVING node's deployment status (4 colors only, per request):
   // Success green · Failed red · In Progress orange · everything queued gray.
   const statusColor = (s?: DeployStatus) =>
-    s === 'Success' ? '#12B76A' : s === 'Failed' ? '#F04438' : s === 'In Progress' ? '#F79009' : '#94A3B8';
+    s === 'Success' ? 'var(--green-50,#12B76A)' : s === 'Failed' ? 'var(--red-60,#F04438)' : s === 'In Progress' ? 'var(--orange-50,#F79009)' : '#94A3B8';
   // Evidence that patches actually FLOWED through a node's subtree (any endpoint success /
   // any active transfer downstream).
   const subtreeFlow = (k: TopoNode): { success: boolean; inProgress: boolean } => {
@@ -452,20 +452,20 @@ function buildFlow(sc: Scenario, collapsed: Set<string>, isDim: (n: TopoNode) =>
   //   successes (or active transfers), patches clearly flowed through this link → green/orange.
   const edgeColor = (k: TopoNode): string => {
     // Delivery failure (couldn't receive from the parent) — the link is red, full stop.
-    if (k.deliveryFailed) return '#F04438';
+    if (k.deliveryFailed) return 'var(--red-60,#F04438)';
     if (k.kind === 'group' && k.endpointStats) {
       const s = k.endpointStats;
-      if (s.inProgress > 0) return '#F79009';
-      if (s.success > 0) return '#12B76A';
-      if (s.failed > 0) return '#F04438';
+      if (s.inProgress > 0) return 'var(--orange-50,#F79009)';
+      if (s.success > 0) return 'var(--green-50,#12B76A)';
+      if (s.failed > 0) return 'var(--red-60,#F04438)';
       return '#94A3B8';
     }
-    if (k.status === 'Failed') return '#F04438';
-    if (k.status === 'Success') return '#12B76A';
-    if (k.status === 'In Progress') return '#F79009';
+    if (k.status === 'Failed') return 'var(--red-60,#F04438)';
+    if (k.status === 'Success') return 'var(--green-50,#12B76A)';
+    if (k.status === 'In Progress') return 'var(--orange-50,#F79009)';
     const e = subtreeFlow(k);
-    if (e.inProgress) return '#F79009';
-    if (e.success) return '#12B76A';
+    if (e.inProgress) return 'var(--orange-50,#F79009)';
+    if (e.success) return 'var(--green-50,#12B76A)';
     return '#94A3B8';
   };
 
@@ -503,7 +503,7 @@ function buildFlow(sc: Scenario, collapsed: Set<string>, isDim: (n: TopoNode) =>
       if (kind === 'fallback') return;
       // The ServiceOps→Main FS trigger link is ALWAYS green (the management connection is
       // healthy in every scenario); every other connector takes the target's delivery color.
-      const color = kind === 'trigger' ? '#12B76A' : edgeColor(k);
+      const color = kind === 'trigger' ? 'var(--green-50,#12B76A)' : edgeColor(k);
       // Parent + child share a cross position (directly in-line) → a plain STRAIGHT line; the
       // smoothstep elbow is only for genuine fan-outs off the centerline.
       const level = Math.abs(kidCs[i] - c) < 1;
@@ -602,18 +602,18 @@ function TopoNodeCard({ data }: NodeProps) {
   const Icon = kind.icon;
   const dimCls = d.dim ? 'opacity-30' : '';
   // Failed-delivery node → red border + soft red ring (matches its red incoming line).
-  const redCls = d.borderRed ? 'border-[#F04438] ring-2 ring-[#F04438]/25' : 'border-[#E2E8F0]';
+  const redCls = d.borderRed ? 'border-[color:var(--red-60,#F04438)] ring-2 ring-[color:var(--red-60,#F04438)]/25' : 'border-[color:var(--detail-border,#E2E8F0)]';
 
   if (d.kind === 'internet' || d.kind === 'shareddir') {
     return (
-      <div className={`relative flex w-[200px] items-center gap-2.5 rounded-lg border border-[#D1E9D6] bg-white px-3 py-2.5 shadow-sm transition-opacity ${dimCls}`} style={{ height: KIND_H.internet }}>
+      <div className={`relative flex w-[200px] items-center gap-2.5 rounded-lg border border-[color:var(--green-10,#D1E9D6)] bg-[color:var(--page-background-color,#fff)] px-3 py-2.5 shadow-sm transition-opacity ${dimCls}`} style={{ height: KIND_H.internet }}>
         {/* Internet source: Bottom (horizontal layout) or Right (vertical layout) */}
         <Handle type="source" position={Position.Bottom} id="nd" className={hiddenHandle} />
         <Handle type="source" position={Position.Right} id="nr" className={hiddenHandle} />
-        <span className="flex size-8 flex-shrink-0 items-center justify-center rounded-lg" style={{ backgroundColor: '#22C55E1A', color: '#16A34A' }}><Icon size={16} /></span>
+        <span className="flex size-8 flex-shrink-0 items-center justify-center rounded-lg" style={{ backgroundColor: '#22C55E1A', color: 'var(--green-60,#16A34A)' }}><Icon size={16} /></span>
         <div className="min-w-0">
-          <div className="truncate text-[12px] font-semibold text-[#364658]">{d.name}</div>
-          <div className="truncate text-[10px] text-[#7B8FA5]">{d.sub}</div>
+          <div className="truncate text-[12px] font-semibold text-[color:var(--detail-text,#364658)]">{d.name}</div>
+          <div className="truncate text-[10px] text-[color:var(--detail-text-muted,#7B8FA5)]">{d.sub}</div>
         </div>
       </div>
     );
@@ -621,7 +621,7 @@ function TopoNodeCard({ data }: NodeProps) {
 
   return (
     <div
-      className={`relative flex w-[200px] flex-col justify-center rounded-lg border bg-white px-3 py-2.5 shadow-sm transition-all hover:shadow-md ${redCls} ${d.borderRed ? '' : 'hover:border-[#CBD5E1]'} ${dimCls}`}
+      className={`relative flex w-[200px] flex-col justify-center rounded-lg border bg-[color:var(--page-background-color,#fff)] px-3 py-2.5 shadow-sm transition-all hover:shadow-md ${redCls} ${d.borderRed ? '' : 'hover:border-[color:var(--detail-border,#CBD5E1)]'} ${dimCls}`}
       style={{ height: KIND_H[d.kind] }}
     >
       {/* All four sides — the tree edges pick handles by orientation (horizontal: Left/Right;
@@ -632,10 +632,10 @@ function TopoNodeCard({ data }: NodeProps) {
       <Handle type="source" position={Position.Bottom} id="sb" className={hiddenHandle} />
 
       <div className="flex items-center gap-2.5">
-        <span className="flex size-8 flex-shrink-0 items-center justify-center rounded-lg" style={{ backgroundColor: `${kind.color}1A`, color: kind.color }}><Icon size={16} /></span>
+        <span className="flex size-8 flex-shrink-0 items-center justify-center rounded-lg" style={{ backgroundColor: `color-mix(in srgb, ${kind.color} 10%, transparent)`, color: kind.color }}><Icon size={16} /></span>
         <div className="min-w-0 flex-1">
-          <div className="truncate text-[12px] font-semibold text-[#364658]">{d.name}</div>
-          <div className="truncate text-[10px] text-[#7B8FA5]">{d.sub}</div>
+          <div className="truncate text-[12px] font-semibold text-[color:var(--detail-text,#364658)]">{d.name}</div>
+          <div className="truncate text-[10px] text-[color:var(--detail-text-muted,#7B8FA5)]">{d.sub}</div>
         </div>
       </div>
 
@@ -649,7 +649,7 @@ function TopoNodeCard({ data }: NodeProps) {
               <span className="whitespace-nowrap text-[10px] font-medium" style={{ color: st.color }}>{d.status}</span>
             </>
           )}
-          {d.patches && <span className="ml-auto truncate text-[9.5px] text-[#94A3B8]">{d.patches}</span>}
+          {d.patches && <span className="ml-auto truncate text-[9.5px] text-[color:var(--detail-text-faint,#94A3B8)]">{d.patches}</span>}
         </div>
       )}
       {/* Endpoint groups: stacked status bar — Success green · Failed red · In Progress orange ·
@@ -658,9 +658,9 @@ function TopoNodeCard({ data }: NodeProps) {
         const s = d.endpointStats;
         const total = s.success + s.failed + s.inProgress + s.other || 1;
         const segs = [
-          { v: s.success, c: '#12B76A' },
-          { v: s.failed, c: '#F04438' },
-          { v: s.inProgress, c: '#F79009' },
+          { v: s.success, c: 'var(--green-50,#12B76A)' },
+          { v: s.failed, c: 'var(--red-60,#F04438)' },
+          { v: s.inProgress, c: 'var(--orange-50,#F79009)' },
           { v: s.other, c: '#94A3B8' },
         ].filter((x) => x.v > 0);
         return (
@@ -670,12 +670,12 @@ function TopoNodeCard({ data }: NodeProps) {
             {(s.failed > 0 || s.inProgress > 0 || d.patches) && (
               <div className="mt-1.5 flex items-center gap-1">
                 {s.failed > 0 && (
-                  <span className="inline-flex flex-shrink-0 items-center rounded-sm px-1.5 py-0.5 text-[9px] font-semibold" style={{ backgroundColor: '#FEF3F2', color: '#B42318' }}>
+                  <span className="inline-flex flex-shrink-0 items-center rounded-sm px-1.5 py-0.5 text-[9px] font-semibold" style={{ backgroundColor: 'var(--detail-tag-danger-bg,#FEF3F2)', color: 'var(--detail-tag-danger-text,#B42318)' }}>
                     {s.failed} Failed
                   </span>
                 )}
                 {s.inProgress > 0 && (
-                  <span className="inline-flex flex-shrink-0 items-center rounded-sm px-1.5 py-0.5 text-[9px] font-semibold" style={{ backgroundColor: '#FFF8EB', color: '#B54708' }}>
+                  <span className="inline-flex flex-shrink-0 items-center rounded-sm px-1.5 py-0.5 text-[9px] font-semibold" style={{ backgroundColor: 'var(--detail-tag-warning-bg,#FFF8EB)', color: 'var(--detail-tag-warning-text,#B54708)' }}>
                     {s.inProgress} In Progress
                   </span>
                 )}
@@ -683,19 +683,19 @@ function TopoNodeCard({ data }: NodeProps) {
                     looks half-empty: all done = green, otherwise the queued count in gray. */}
                 {s.failed === 0 && s.inProgress === 0 && (
                   s.other === 0 ? (
-                    <span className="inline-flex flex-shrink-0 items-center rounded-sm px-1.5 py-0.5 text-[9px] font-semibold" style={{ backgroundColor: '#ECFDF3', color: '#067647' }}>
+                    <span className="inline-flex flex-shrink-0 items-center rounded-sm px-1.5 py-0.5 text-[9px] font-semibold" style={{ backgroundColor: 'var(--detail-tag-success-bg,#ECFDF3)', color: 'var(--detail-tag-success-text,#067647)' }}>
                       All Success
                     </span>
                   ) : (
-                    <span className="inline-flex flex-shrink-0 items-center rounded-sm px-1.5 py-0.5 text-[9px] font-semibold" style={{ backgroundColor: '#F2F4F7', color: '#475467' }}>
+                    <span className="inline-flex flex-shrink-0 items-center rounded-sm px-1.5 py-0.5 text-[9px] font-semibold" style={{ backgroundColor: 'var(--detail-segment-active-bg,#F2F4F7)', color: 'var(--detail-text-secondary,#475467)' }}>
                       {s.other} Pending
                     </span>
                   )
                 )}
-                {d.patches && <span className="ml-auto truncate text-[9.5px] text-[#94A3B8]">{d.patches}</span>}
+                {d.patches && <span className="ml-auto truncate text-[9.5px] text-[color:var(--detail-text-faint,#94A3B8)]">{d.patches}</span>}
               </div>
             )}
-            <div className="mt-1.5 flex h-1.5 w-full gap-px overflow-hidden rounded-full bg-[#EEF2F6]">
+            <div className="mt-1.5 flex h-1.5 w-full gap-px overflow-hidden rounded-full bg-[color:var(--detail-segment-active-bg,#EEF2F6)]">
               {segs.map((x, i) => (
                 <div key={i} className="h-full" style={{ width: `${(x.v / total) * 100}%`, backgroundColor: x.c }} />
               ))}
@@ -705,7 +705,7 @@ function TopoNodeCard({ data }: NodeProps) {
       })()}
       {/* The cache rule, pinned on the card that owns it */}
       {d.kind === 'mainfs' && (
-        <div className="mt-1.5 flex items-center gap-1 text-[9.5px] font-medium text-[#16A34A]">
+        <div className="mt-1.5 flex items-center gap-1 text-[9.5px] font-medium text-[color:var(--green-60,#16A34A)]">
           <ShieldCheck size={10} /> {(d as any).cacheNote ?? 'Always stores every patch'}
         </div>
       )}
@@ -715,7 +715,7 @@ function TopoNodeCard({ data }: NodeProps) {
       {d.hasKids && (
         <button
           onClick={(e) => { e.stopPropagation(); d.onToggle?.(d.id); }}
-          className={`absolute ${(d as any).orient === 'vertical' ? '-bottom-2.5 left-1/2 -translate-x-1/2' : '-right-2.5 top-1/2 -translate-y-1/2'} flex size-5 items-center justify-center rounded-full border text-[9px] font-semibold shadow-sm transition-colors ${d.collapsed ? 'border-[#3D8BD0] bg-[#3D8BD0] text-white hover:bg-[#2d6ca0]' : 'border-[#CBD5E1] bg-white text-[#64748B] hover:border-[#3D8BD0] hover:text-[#3D8BD0]'}`}
+          className={`absolute ${(d as any).orient === 'vertical' ? '-bottom-2.5 left-1/2 -translate-x-1/2' : '-right-2.5 top-1/2 -translate-y-1/2'} flex size-5 items-center justify-center rounded-full border text-[9px] font-semibold shadow-sm transition-colors ${d.collapsed ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] text-[color:var(--on-fill,#fff)] hover:bg-[color:var(--primary-button-hover-bg,#2d6ca0)] hover:[--on-fill:var(--primary-button-text,#fff)]' : 'border-[color:var(--detail-border,#CBD5E1)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text-secondary,#64748B)] hover:border-[color:var(--detail-accent,#3D8BD0)] hover:text-[color:var(--detail-accent,#3D8BD0)]'}`}
         >
           {d.collapsed ? d.hiddenCount : <Minus size={10} />}
         </button>
@@ -804,7 +804,7 @@ function endpointsForGroup(g: TopoNode): PanelEndpoint[] {
 }
 
 const PANEL_STATUS_COLOR: Record<PanelStatus, string> = {
-  Success: '#12B76A', Failed: '#F04438', 'In Progress': '#F79009', Pending: '#94A3B8', Waiting: '#94A3B8',
+  Success: 'var(--green-50,#12B76A)', Failed: 'var(--red-60,#F04438)', 'In Progress': 'var(--orange-50,#F79009)', Pending: '#94A3B8', Waiting: '#94A3B8',
 };
 
 /** Side popup listing a group's endpoints — ActiveIssuesPanel pattern (status pills with
@@ -830,64 +830,64 @@ function StoreItemsPanel({ flavor, source, items, onClose }: { flavor: 'packages
   return (
     <>
       <div className="fixed inset-0 z-[10000] bg-black/40" onClick={onClose} />
-      <div className="fixed inset-y-0 right-0 z-[10001] flex w-[640px] max-w-[94vw] flex-col bg-white shadow-2xl">
-        <div className="flex items-center justify-between border-b border-[#E5E7EB] px-6 py-4">
-          <h2 className="min-w-0 truncate text-[16px] font-semibold text-[#364658]">
-            {isPatch ? 'Patches' : isPkg ? 'Packages' : 'Registry Configurations'} <span className="font-normal text-[#7B8FA5]">— {source} · {items.length} stored</span>
+      <div className="fixed inset-y-0 right-0 z-[10001] flex w-[640px] max-w-[94vw] flex-col bg-[color:var(--page-background-color,#fff)] shadow-2xl">
+        <div className="flex items-center justify-between border-b border-[color:var(--detail-border,#E5E7EB)] px-6 py-4">
+          <h2 className="min-w-0 truncate text-[16px] font-semibold text-[color:var(--detail-text,#364658)]">
+            {isPatch ? 'Patches' : isPkg ? 'Packages' : 'Registry Configurations'} <span className="font-normal text-[color:var(--detail-text-muted,#7B8FA5)]">— {source} · {items.length} stored</span>
           </h2>
-          <button onClick={onClose} className="flex size-8 items-center justify-center rounded transition-colors hover:bg-[#F3F4F6]">
-            <X size={16} className="text-[#64748B]" />
+          <button onClick={onClose} className="flex size-8 items-center justify-center rounded transition-colors hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)]">
+            <X size={16} className="text-[color:var(--detail-text-secondary,#64748B)]" />
           </button>
         </div>
         <div className="px-6 pt-4">
-          <div className="flex h-9 items-center gap-2 rounded border border-[#d1d5db] bg-white px-3">
+          <div className="flex h-9 items-center gap-2 rounded border border-[color:var(--detail-border,#d1d5db)] bg-[color:var(--page-background-color,#fff)] px-3">
             <input
               type="text"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Select field or enter a keyword to search..."
-              className="h-full min-w-0 flex-1 text-[13px] text-[#364658] outline-none placeholder:text-[#9ca3af]"
+              className="h-full min-w-0 flex-1 text-[13px] text-[color:var(--detail-text,#364658)] outline-none placeholder:text-[color:var(--detail-text-faint,#9ca3af)]"
             />
-            <Search size={15} className="flex-shrink-0 text-[#9ca3af]" />
+            <Search size={15} className="flex-shrink-0 text-[color:var(--detail-text-faint,#9ca3af)]" />
           </div>
         </div>
         <div className="flex-1 overflow-y-auto px-6 py-3">
           <table className="w-full">
-            <thead className="border-b border-[#e5e7eb]">
+            <thead className="border-b border-[color:var(--detail-border,#e5e7eb)]">
               <tr>
                 {cols.map((h) => (
-                  <th key={h} className="px-3 py-2.5 text-left text-[12px] font-semibold tracking-wider whitespace-nowrap text-[#364658]">{h}</th>
+                  <th key={h} className="px-3 py-2.5 text-left text-[12px] font-semibold tracking-wider whitespace-nowrap text-[color:var(--detail-text,#364658)]">{h}</th>
                 ))}
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#e5e7eb] bg-white">
+            <tbody className="divide-y divide-[color:var(--detail-border,#e5e7eb)] bg-[color:var(--page-background-color,#fff)]">
               {pageRows.length === 0 ? (
-                <tr><td colSpan={cols.length} className="px-3 py-12 text-center text-[13px] text-[#9CA3AF]">No {flavor} match your search.</td></tr>
+                <tr><td colSpan={cols.length} className="px-3 py-12 text-center text-[13px] text-[color:var(--detail-text-faint,#9CA3AF)]">No {flavor} match your search.</td></tr>
               ) : pageRows.map((it) => (
-                <tr key={`${it.id}-${it.version ?? ''}`} className="transition-colors hover:bg-[#f9fafb]">
+                <tr key={`${it.id}-${it.version ?? ''}`} className="transition-colors hover:bg-[color:var(--detail-surface,#f9fafb)]">
                   {(isPkg || isPatch) && (
                     <td className="px-3 py-3 whitespace-nowrap">
-                      <span className="inline-block rounded bg-[#e8f4fd] px-2 py-0.5 text-[12px] font-semibold text-[#3D8BD0]">{it.id}</span>
+                      <span className="inline-block rounded bg-[color:var(--detail-pill-bg,#e8f4fd)] px-2 py-0.5 text-[12px] font-semibold text-[color:var(--detail-accent,#3D8BD0)]">{it.id}</span>
                     </td>
                   )}
-                  <td className="px-3 py-3 text-[12px] text-[#364658]"><span className="block max-w-[260px] truncate" title={it.name}>{it.name}</span></td>
+                  <td className="px-3 py-3 text-[12px] text-[color:var(--detail-text,#364658)]"><span className="block max-w-[260px] truncate" title={it.name}>{it.name}</span></td>
                   {isPatch ? (
                     <>
                       <td className="px-3 py-3 whitespace-nowrap text-[12px]">
-                        <span className="inline-flex items-center gap-1.5 text-[#364658]">
-                          <span className="size-2 flex-shrink-0 rounded-full" style={{ backgroundColor: it.severity === 'Critical' ? '#EF4444' : it.severity === 'Important' ? '#F59E0B' : it.severity === 'Moderate' ? '#EAB308' : '#64748B' }} />
+                        <span className="inline-flex items-center gap-1.5 text-[color:var(--detail-text,#364658)]">
+                          <span className="size-2 flex-shrink-0 rounded-full" style={{ backgroundColor: it.severity === 'Critical' ? 'var(--red-60,#EF4444)' : it.severity === 'Important' ? 'var(--yellow-60,#F59E0B)' : it.severity === 'Moderate' ? 'var(--yellow-60,#EAB308)' : 'var(--neutral-light,#64748B)' }} />
                           {it.severity}
                         </span>
                       </td>
-                      <td className="px-3 py-3 whitespace-nowrap text-[12px] text-[#364658]">{it.size}</td>
+                      <td className="px-3 py-3 whitespace-nowrap text-[12px] text-[color:var(--detail-text,#364658)]">{it.size}</td>
                     </>
                   ) : isPkg ? (
                     <>
-                      <td className="px-3 py-3 whitespace-nowrap text-[12px] text-[#364658]">{it.version}</td>
-                      <td className="px-3 py-3 whitespace-nowrap text-[12px] text-[#364658]">{it.size}</td>
+                      <td className="px-3 py-3 whitespace-nowrap text-[12px] text-[color:var(--detail-text,#364658)]">{it.version}</td>
+                      <td className="px-3 py-3 whitespace-nowrap text-[12px] text-[color:var(--detail-text,#364658)]">{it.size}</td>
                     </>
                   ) : (
-                    <td className="px-3 py-3 text-[12px] text-[#364658]"><span className="block max-w-[320px] truncate" title={it.desc}>{it.desc}</span></td>
+                    <td className="px-3 py-3 text-[12px] text-[color:var(--detail-text,#364658)]"><span className="block max-w-[320px] truncate" title={it.desc}>{it.desc}</span></td>
                   )}
                 </tr>
               ))}
@@ -895,7 +895,7 @@ function StoreItemsPanel({ flavor, source, items, onClose }: { flavor: 'packages
           </table>
         </div>
         {/* Sticky-bottom pagination — after the scroll region so it pins to the panel bottom */}
-        <div className="border-t border-[#E5E7EB] bg-white">
+        <div className="border-t border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)]">
           <Pagination
             currentPage={currentPage}
             totalPages={totalPages}
@@ -933,14 +933,14 @@ function GroupEndpointsPanel({ groups, initialGroup, onClose }: { groups: TopoNo
   return (
     <>
       <div className="fixed inset-0 z-[10000] bg-black/40" onClick={onClose} />
-      <div className="fixed inset-y-0 right-0 z-[10001] flex w-[820px] max-w-[94vw] flex-col bg-white shadow-2xl">
+      <div className="fixed inset-y-0 right-0 z-[10001] flex w-[820px] max-w-[94vw] flex-col bg-[color:var(--page-background-color,#fff)] shadow-2xl">
         {/* Header */}
-        <div className="flex items-center justify-between border-b border-[#E5E7EB] px-6 py-4">
-          <h2 className="min-w-0 truncate text-[16px] font-semibold text-[#364658]">
-            Endpoints <span className="font-normal text-[#7B8FA5]">— {initialGroup}</span>
+        <div className="flex items-center justify-between border-b border-[color:var(--detail-border,#E5E7EB)] px-6 py-4">
+          <h2 className="min-w-0 truncate text-[16px] font-semibold text-[color:var(--detail-text,#364658)]">
+            Endpoints <span className="font-normal text-[color:var(--detail-text-muted,#7B8FA5)]">— {initialGroup}</span>
           </h2>
-          <button onClick={onClose} className="flex size-8 items-center justify-center rounded transition-colors hover:bg-[#F3F4F6]">
-            <X size={16} className="text-[#64748B]" />
+          <button onClick={onClose} className="flex size-8 items-center justify-center rounded transition-colors hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)]">
+            <X size={16} className="text-[color:var(--detail-text-secondary,#64748B)]" />
           </button>
         </div>
 
@@ -952,11 +952,11 @@ function GroupEndpointsPanel({ groups, initialGroup, onClose }: { groups: TopoNo
               <button
                 key={k}
                 onClick={() => setStatusFilter(k)}
-                className={`inline-flex items-center gap-1.5 rounded border px-2.5 py-1.5 text-[13px] font-medium transition-colors ${statusFilter === k ? 'border-[#3D8BD0] bg-[#EBF5FF] text-[#3D8BD0]' : 'border-[#DFE5ED] bg-white text-[#364658] hover:border-[#3D8BD0] hover:bg-[#F5F7FA]'}`}
+                className={`inline-flex items-center gap-1.5 rounded border px-2.5 py-1.5 text-[13px] font-medium transition-colors ${statusFilter === k ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--detail-pill-bg,#EBF5FF)] text-[color:var(--detail-accent,#3D8BD0)]' : 'border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text,#364658)] hover:border-[color:var(--detail-accent,#3D8BD0)] hover:bg-[color:var(--detail-surface,#F5F7FA)]'}`}
               >
                 {k}
                 {k !== 'All' && (
-                  <span className={`inline-flex h-[18px] min-w-[18px] items-center justify-center rounded-full px-1 text-[11px] font-semibold ${statusFilter === k ? 'bg-[#3D8BD0] text-white' : 'bg-[#EEF2F6] text-[#64748B]'}`}>
+                  <span className={`inline-flex h-[18px] min-w-[18px] items-center justify-center rounded-full px-1 text-[11px] font-semibold ${statusFilter === k ? 'bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] text-[color:var(--on-fill,#fff)]' : 'bg-[color:var(--detail-segment-active-bg,#EEF2F6)] text-[color:var(--detail-text-secondary,#64748B)]'}`}>
                     {counts[k]}
                   </span>
                 )}
@@ -966,11 +966,11 @@ function GroupEndpointsPanel({ groups, initialGroup, onClose }: { groups: TopoNo
 
         {/* Search with the removable group chip inside (like "Status Not In Closed") */}
         <div className="px-6 pt-3">
-          <div className="flex h-9 items-center gap-2 rounded border border-[#d1d5db] bg-white px-3">
+          <div className="flex h-9 items-center gap-2 rounded border border-[color:var(--detail-border,#d1d5db)] bg-[color:var(--page-background-color,#fff)] px-3">
             {groupFilter && (
-              <span className="inline-flex flex-shrink-0 items-center gap-1 rounded bg-[#EEF2F6] px-2 py-0.5 text-[12px] text-[#364658]">
+              <span className="inline-flex flex-shrink-0 items-center gap-1 rounded bg-[color:var(--detail-segment-active-bg,#EEF2F6)] px-2 py-0.5 text-[12px] text-[color:var(--detail-text,#364658)]">
                 {groupFilter}
-                <button onClick={() => setGroupFilter(null)} className="text-[#7B8FA5] hover:text-[#364658]"><X size={12} /></button>
+                <button onClick={() => setGroupFilter(null)} className="text-[color:var(--detail-text-muted,#7B8FA5)] hover:text-[color:var(--detail-text,#364658)]"><X size={12} /></button>
               </span>
             )}
             <input
@@ -978,40 +978,40 @@ function GroupEndpointsPanel({ groups, initialGroup, onClose }: { groups: TopoNo
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Select field or enter a keyword to search..."
-              className="h-full min-w-0 flex-1 text-[13px] text-[#364658] outline-none placeholder:text-[#9ca3af]"
+              className="h-full min-w-0 flex-1 text-[13px] text-[color:var(--detail-text,#364658)] outline-none placeholder:text-[color:var(--detail-text-faint,#9ca3af)]"
             />
-            <Search size={15} className="flex-shrink-0 text-[#9ca3af]" />
+            <Search size={15} className="flex-shrink-0 text-[color:var(--detail-text-faint,#9ca3af)]" />
           </div>
         </div>
 
         {/* Endpoint grid — standard borderless table */}
         <div className="flex-1 overflow-y-auto px-6 py-3">
           <table className="w-full">
-            <thead className="border-b border-[#e5e7eb]">
+            <thead className="border-b border-[color:var(--detail-border,#e5e7eb)]">
               <tr>
                 {['Agent ID', 'Host Name', 'IP Address', 'OS Name', 'Used By', 'Deployment Status'].map((h) => (
-                  <th key={h} className="px-3 py-2.5 text-left text-[12px] font-semibold text-[#364658] tracking-wider whitespace-nowrap">{h}</th>
+                  <th key={h} className="px-3 py-2.5 text-left text-[12px] font-semibold text-[color:var(--detail-text,#364658)] tracking-wider whitespace-nowrap">{h}</th>
                 ))}
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#e5e7eb] bg-white">
+            <tbody className="divide-y divide-[color:var(--detail-border,#e5e7eb)] bg-[color:var(--page-background-color,#fff)]">
               {rows.length === 0 ? (
-                <tr><td colSpan={6} className="px-3 py-12 text-center text-[13px] text-[#9CA3AF]">No endpoints match.</td></tr>
+                <tr><td colSpan={6} className="px-3 py-12 text-center text-[13px] text-[color:var(--detail-text-faint,#9CA3AF)]">No endpoints match.</td></tr>
               ) : rows.map((e) => (
-                <tr key={`${e.group}-${e.id}`} className="hover:bg-[#f9fafb] transition-colors">
+                <tr key={`${e.group}-${e.id}`} className="hover:bg-[color:var(--detail-surface,#f9fafb)] transition-colors">
                   <td className="px-3 py-3 whitespace-nowrap">
-                    <span className="inline-block rounded bg-[#e8f4fd] px-2 py-0.5 text-[12px] font-semibold text-[#3D8BD0]">{e.id}</span>
+                    <span className="inline-block rounded bg-[color:var(--detail-pill-bg,#e8f4fd)] px-2 py-0.5 text-[12px] font-semibold text-[color:var(--detail-accent,#3D8BD0)]">{e.id}</span>
                   </td>
-                  <td className="px-3 py-3 whitespace-nowrap text-[12px] text-[#364658]">{e.hostName}</td>
-                  <td className="px-3 py-3 whitespace-nowrap text-[12px] text-[#364658]">{e.ip}</td>
-                  <td className="px-3 py-3 whitespace-nowrap text-[12px] text-[#364658]"><span className="block max-w-[200px] truncate" title={e.os}>{e.os}</span></td>
+                  <td className="px-3 py-3 whitespace-nowrap text-[12px] text-[color:var(--detail-text,#364658)]">{e.hostName}</td>
+                  <td className="px-3 py-3 whitespace-nowrap text-[12px] text-[color:var(--detail-text,#364658)]">{e.ip}</td>
+                  <td className="px-3 py-3 whitespace-nowrap text-[12px] text-[color:var(--detail-text,#364658)]"><span className="block max-w-[200px] truncate" title={e.os}>{e.os}</span></td>
                   <td className="px-3 py-3 whitespace-nowrap text-[12px]">
                     {e.usedBy ? (
-                      <span className="inline-flex items-center gap-1.5 text-[#3D8BD0]"><User size={12} className="text-[#9ca3af]" />{e.usedBy}</span>
-                    ) : <span className="text-[#9ca3af]">---</span>}
+                      <span className="inline-flex items-center gap-1.5 text-[color:var(--detail-accent,#3D8BD0)]"><User size={12} className="text-[color:var(--detail-text-faint,#9ca3af)]" />{e.usedBy}</span>
+                    ) : <span className="text-[color:var(--detail-text-faint,#9ca3af)]">---</span>}
                   </td>
                   <td className="px-3 py-3 whitespace-nowrap text-[12px]">
-                    <span className="inline-flex items-center gap-1.5 text-[#364658]">
+                    <span className="inline-flex items-center gap-1.5 text-[color:var(--detail-text,#364658)]">
                       <span className="size-2 flex-shrink-0 rounded-full" style={{ backgroundColor: PANEL_STATUS_COLOR[e.status] }} />
                       {e.status}
                     </span>
@@ -1030,7 +1030,7 @@ function GroupEndpointsPanel({ groups, initialGroup, onClose }: { groups: TopoNo
 
 function Kbd({ children }: { children: React.ReactNode }) {
   return (
-    <kbd className="inline-flex h-[20px] min-w-[20px] items-center justify-center rounded border border-[#DFE5ED] bg-[#F8FAFC] px-1.5 text-[10px] font-semibold text-[#364658] shadow-[0_1px_0_#DFE5ED]">
+    <kbd className="inline-flex h-[20px] min-w-[20px] items-center justify-center rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--detail-surface,#F8FAFC)] px-1.5 text-[10px] font-semibold text-[color:var(--detail-text,#364658)] shadow-[0_1px_0_#DFE5ED]">
       {children}
     </kbd>
   );
@@ -1040,22 +1040,22 @@ function ShortcutRow({ keys, label }: { keys: React.ReactNode; label: string }) 
   return (
     <div className="flex items-center justify-between gap-3 py-[3px]">
       <span className="flex items-center gap-1">{keys}</span>
-      <span className="whitespace-nowrap text-[12px] text-[#7B8FA5]">{label}</span>
+      <span className="whitespace-nowrap text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">{label}</span>
     </div>
   );
 }
 
 function CanvasControls({ onReset, orient, onOrientChange, fullscreen, onToggleFullscreen }: { onReset: () => void; orient: Orientation; onOrientChange: (o: Orientation) => void; fullscreen?: boolean; onToggleFullscreen?: () => void }) {
   const rf = useReactFlow();
-  const btn = 'inline-flex items-center justify-center size-7 text-[#6B7280] hover:bg-[#F5F7FA] transition-colors';
+  const btn = 'inline-flex items-center justify-center size-7 text-[color:var(--detail-text-secondary,#6B7280)] hover:bg-[color:var(--detail-surface,#F5F7FA)] transition-colors';
   const panBy = (dx: number, dy: number) => {
     const v = rf.getViewport();
     rf.setViewport({ ...v, x: v.x + dx, y: v.y + dy }, { duration: 120 });
   };
   // Same d-pad recipe as the CMDB Dependency Map: free-standing size-7 rounded-md buttons,
   // Up on top and a Left · Down · Right row, each with a Radix tooltip.
-  const padBtn = 'inline-flex items-center justify-center size-7 rounded-md border border-[#E5E7EB] bg-white shadow-sm text-[#6B7280] hover:bg-[#F5F7FA] transition-colors';
-  const card = 'flex flex-col overflow-hidden rounded-lg border border-[#E5E7EB] bg-white shadow-sm';
+  const padBtn = 'inline-flex items-center justify-center size-7 rounded-md border border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)] shadow-sm text-[color:var(--detail-text-secondary,#6B7280)] hover:bg-[color:var(--detail-surface,#F5F7FA)] transition-colors';
+  const card = 'flex flex-col overflow-hidden rounded-lg border border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)] shadow-sm';
   const [showKeys, setShowKeys] = useState(false);
 
   // Canvas keyboard shortcuts (Superseded-tree parity): arrows pan, +/− zoom, F fits, R resets.
@@ -1093,7 +1093,7 @@ function CanvasControls({ onReset, orient, onOrientChange, fullscreen, onToggleF
           <div className={card}>
             <Tooltip>
               <TooltipTrigger asChild>
-                <button onClick={onToggleFullscreen} className={`${btn} ${fullscreen ? 'bg-[#EAF2FB] text-[#3D8BD0]' : ''}`}>
+                <button onClick={onToggleFullscreen} className={`${btn} ${fullscreen ? 'bg-[color:var(--detail-pill-bg,#EAF2FB)] text-[color:var(--detail-accent,#3D8BD0)]' : ''}`}>
                   {fullscreen ? <Minimize2 size={13} /> : <Maximize2 size={13} />}
                 </button>
               </TooltipTrigger>
@@ -1105,34 +1105,34 @@ function CanvasControls({ onReset, orient, onOrientChange, fullscreen, onToggleF
         <div className={card}>
           <Tooltip>
             <TooltipTrigger asChild>
-              <button onClick={() => setShowKeys((v) => !v)} className={`${btn} ${showKeys ? 'bg-[#EAF2FB] text-[#3D8BD0]' : ''}`}><Keyboard size={14} /></button>
+              <button onClick={() => setShowKeys((v) => !v)} className={`${btn} ${showKeys ? 'bg-[color:var(--detail-pill-bg,#EAF2FB)] text-[color:var(--detail-accent,#3D8BD0)]' : ''}`}><Keyboard size={14} /></button>
             </TooltipTrigger>
             <TooltipContent side="left">Keyboard shortcuts</TooltipContent>
           </Tooltip>
-          <Tooltip><TooltipTrigger asChild><button onClick={() => rf.fitView({ padding: 0.25, duration: 300 })} className={`${btn} border-t border-[#E5E7EB]`}><Maximize size={13} /></button></TooltipTrigger><TooltipContent side="left">Fit &amp; center</TooltipContent></Tooltip>
+          <Tooltip><TooltipTrigger asChild><button onClick={() => rf.fitView({ padding: 0.25, duration: 300 })} className={`${btn} border-t border-[color:var(--detail-border,#E5E7EB)]`}><Maximize size={13} /></button></TooltipTrigger><TooltipContent side="left">Fit &amp; center</TooltipContent></Tooltip>
         </div>
         {/* Keyboard shortcuts popup */}
         {showKeys && (
           <>
             <div className="fixed inset-0" onClick={() => setShowKeys(false)} />
-            <div className="app-menu absolute right-9 top-0 w-[290px] rounded-lg border border-[#E5E7EB] bg-white shadow-xl" onClick={(e) => e.stopPropagation()}>
-              <div className="flex items-center justify-between border-b border-[#F0F1F3] px-3.5 py-2.5">
-                <span className="inline-flex items-center gap-2 text-[13px] font-semibold text-[#364658]">
-                  <Keyboard size={14} className="text-[#6B7280]" /> Keyboard Shortcuts
+            <div className="app-menu absolute right-9 top-0 w-[290px] rounded-lg border border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--dropdown-background,#fff)] shadow-xl" onClick={(e) => e.stopPropagation()}>
+              <div className="flex items-center justify-between border-b border-[color:var(--detail-border-soft,#F0F1F3)] px-3.5 py-2.5">
+                <span className="inline-flex items-center gap-2 text-[13px] font-semibold text-[color:var(--detail-text,#364658)]">
+                  <Keyboard size={14} className="text-[color:var(--detail-text-secondary,#6B7280)]" /> Keyboard Shortcuts
                 </span>
-                <button onClick={() => setShowKeys(false)} className="text-[#9CA3AF] transition-colors hover:text-[#364658]" title="Close">
+                <button onClick={() => setShowKeys(false)} className="text-[color:var(--detail-text-faint,#9CA3AF)] transition-colors hover:text-[color:var(--detail-text,#364658)]" title="Close">
                   <Minus size={14} />
                 </button>
               </div>
               <div className="px-3.5 py-2.5">
-                <div className="pb-1 text-[10px] font-semibold uppercase tracking-wider text-[#9CA3AF]">Navigation</div>
+                <div className="pb-1 text-[10px] font-semibold uppercase tracking-wider text-[color:var(--detail-text-faint,#9CA3AF)]">Navigation</div>
                 <ShortcutRow keys={<><Kbd>↑</Kbd><Kbd>↓</Kbd><Kbd>←</Kbd><Kbd>→</Kbd></>} label="Pan canvas" />
-                <ShortcutRow keys={<><Kbd>+</Kbd><span className="text-[10px] text-[#9CA3AF]">/</span><Kbd>−</Kbd></>} label="Zoom in / out" />
+                <ShortcutRow keys={<><Kbd>+</Kbd><span className="text-[10px] text-[color:var(--detail-text-faint,#9CA3AF)]">/</span><Kbd>−</Kbd></>} label="Zoom in / out" />
                 <ShortcutRow keys={<Kbd>F</Kbd>} label="Fit & center all nodes" />
-                <div className="mt-2.5 border-t border-[#F0F1F3] pt-2 pb-1 text-[10px] font-semibold uppercase tracking-wider text-[#9CA3AF]">View</div>
+                <div className="mt-2.5 border-t border-[color:var(--detail-border-soft,#F0F1F3)] pt-2 pb-1 text-[10px] font-semibold uppercase tracking-wider text-[color:var(--detail-text-faint,#9CA3AF)]">View</div>
                 <ShortcutRow keys={<Kbd>R</Kbd>} label="Reset view" />
-                <div className="mt-2.5 border-t border-[#F0F1F3] pt-2 pb-1 text-[10px] font-semibold uppercase tracking-wider text-[#9CA3AF]">Search</div>
-                <ShortcutRow keys={<><Kbd>Ctrl</Kbd><span className="text-[10px] text-[#9CA3AF]">+</span><Kbd>F</Kbd></>} label="Focus search" />
+                <div className="mt-2.5 border-t border-[color:var(--detail-border-soft,#F0F1F3)] pt-2 pb-1 text-[10px] font-semibold uppercase tracking-wider text-[color:var(--detail-text-faint,#9CA3AF)]">Search</div>
+                <ShortcutRow keys={<><Kbd>Ctrl</Kbd><span className="text-[10px] text-[color:var(--detail-text-faint,#9CA3AF)]">+</span><Kbd>F</Kbd></>} label="Focus search" />
                 <ShortcutRow keys={<Kbd>Escape</Kbd>} label="Clear search" />
               </div>
             </div>
@@ -1140,7 +1140,7 @@ function CanvasControls({ onReset, orient, onOrientChange, fullscreen, onToggleF
         )}
         <div className={card}>
           <Tooltip><TooltipTrigger asChild><button onClick={() => rf.zoomIn({ duration: 150 })} className={btn}><Plus size={14} /></button></TooltipTrigger><TooltipContent side="left">Zoom in</TooltipContent></Tooltip>
-          <Tooltip><TooltipTrigger asChild><button onClick={() => rf.zoomOut({ duration: 150 })} className={`${btn} border-t border-[#E5E7EB]`}><Minus size={14} /></button></TooltipTrigger><TooltipContent side="left">Zoom out</TooltipContent></Tooltip>
+          <Tooltip><TooltipTrigger asChild><button onClick={() => rf.zoomOut({ duration: 150 })} className={`${btn} border-t border-[color:var(--detail-border,#E5E7EB)]`}><Minus size={14} /></button></TooltipTrigger><TooltipContent side="left">Zoom out</TooltipContent></Tooltip>
         </div>
         {/* Reset + flow-direction TOGGLE share one card. The toggle shows the orientation you'd
             SWITCH TO (not the current one); clicking flips the layout and the icon. */}
@@ -1148,7 +1148,7 @@ function CanvasControls({ onReset, orient, onOrientChange, fullscreen, onToggleF
           <Tooltip><TooltipTrigger asChild><button onClick={onReset} className={btn}><RotateCcw size={13} /></button></TooltipTrigger><TooltipContent side="left">Reset view</TooltipContent></Tooltip>
           <Tooltip>
             <TooltipTrigger asChild>
-              <button onClick={() => onOrientChange(orient === 'horizontal' ? 'vertical' : 'horizontal')} className={`${btn} border-t border-[#E5E7EB]`}>
+              <button onClick={() => onOrientChange(orient === 'horizontal' ? 'vertical' : 'horizontal')} className={`${btn} border-t border-[color:var(--detail-border,#E5E7EB)]`}>
                 {orient === 'horizontal' ? <MoveVertical size={14} /> : <MoveHorizontal size={14} />}
               </button>
             </TooltipTrigger>
@@ -1336,42 +1336,42 @@ export function DeploymentTopologyView({ search = '', statusFilter = [], patchFi
   };
 
   return (
-    <div className="mt-3 -mx-6 -mb-4 border-t border-[#E5E7EB]">
+    <div className="mt-3 -mx-6 -mb-4 border-t border-[color:var(--detail-border,#E5E7EB)]">
       {/* Scenario bar */}
-      <div className="flex flex-wrap items-center gap-3 bg-white px-6 py-2.5">
+      <div className="flex flex-wrap items-center gap-3 bg-[color:var(--page-background-color,#fff)] px-6 py-2.5">
         <div className="relative flex-shrink-0">
           <button
             onClick={() => setShowScenarioMenu((v) => !v)}
-            className="inline-flex items-center gap-1.5 rounded border border-[#DFE5ED] bg-white px-2.5 py-1.5 text-[13px] font-medium text-[#364658] transition-colors hover:border-[#3D8BD0] hover:bg-[#F5F7FA]"
+            className="inline-flex items-center gap-1.5 rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-2.5 py-1.5 text-[13px] font-medium text-[color:var(--detail-text,#364658)] transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)] hover:bg-[color:var(--detail-surface,#F5F7FA)]"
           >
-            <span className="text-[11px] uppercase tracking-wide text-[#7B8FA5]">Scenario</span>
+            <span className="text-[11px] uppercase tracking-wide text-[color:var(--detail-text-muted,#7B8FA5)]">Scenario</span>
             {scenario.label}
-            <ChevronDown size={14} className={`text-[#7B8FA5] transition-transform ${showScenarioMenu ? 'rotate-180' : ''}`} />
+            <ChevronDown size={14} className={`text-[color:var(--detail-text-muted,#7B8FA5)] transition-transform ${showScenarioMenu ? 'rotate-180' : ''}`} />
           </button>
           {showScenarioMenu && (
             <>
               <div className="fixed inset-0 z-40" onClick={() => setShowScenarioMenu(false)} />
-              <div className="app-menu absolute left-0 top-full z-50 mt-1 w-[320px] rounded-lg border border-[#DFE5ED] bg-white py-1 shadow-lg">
+              <div className="app-menu absolute left-0 top-full z-50 mt-1 w-[320px] rounded-lg border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--dropdown-background,#fff)] py-1 shadow-lg">
                 {scenarioList.map((s, i) => (
                   <button
                     key={s.key}
                     onClick={() => selectScenario(s.key)}
-                    className={`flex w-full items-center justify-between gap-2 px-4 py-2 text-left text-[13px] transition-colors ${scenarioKey === s.key ? 'bg-[#F1F5F9] text-[#364658]' : 'text-[#364658] hover:bg-[#F9FAFB]'}`}
+                    className={`flex w-full items-center justify-between gap-2 px-4 py-2 text-left text-[13px] transition-colors ${scenarioKey === s.key ? 'bg-[color:var(--detail-segment-active-bg,#F1F5F9)] text-[color:var(--detail-text,#364658)]' : 'text-[color:var(--detail-text,#364658)] hover:bg-[color:var(--detail-surface,#F9FAFB)]'}`}
                   >
-                    <span className="truncate"><span className="mr-1.5 text-[#7B8FA5]">{i + 1}.</span>{s.label}</span>
-                    {scenarioKey === s.key && <Check size={15} className="flex-shrink-0 text-[#3D8BD0]" />}
+                    <span className="truncate"><span className="mr-1.5 text-[color:var(--detail-text-muted,#7B8FA5)]">{i + 1}.</span>{s.label}</span>
+                    {scenarioKey === s.key && <Check size={15} className="flex-shrink-0 text-[color:var(--detail-accent,#3D8BD0)]" />}
                   </button>
                 ))}
               </div>
             </>
           )}
         </div>
-        <p className="min-w-0 flex-1 truncate text-[12px] text-[#7B8FA5]" title={scenario.desc}>{scenario.desc}</p>
+        <p className="min-w-0 flex-1 truncate text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]" title={scenario.desc}>{scenario.desc}</p>
       </div>
 
       {/* Canvas */}
       <ReactFlowProvider>
-        <div ref={wrapperRef} className="relative border-t border-[#EEF1F5]" style={{ backgroundColor: '#FAFBFC', height: canvasH }}>
+        <div ref={wrapperRef} className="relative border-t border-[color:var(--detail-border-soft,#EEF1F5)]" style={{ backgroundColor: 'var(--detail-surface,#FAFBFC)', height: canvasH }}>
           <ReactFlow
             nodes={nodes}
             edges={displayEdges}
@@ -1423,22 +1423,22 @@ export function DeploymentTopologyView({ search = '', statusFilter = [], patchFi
               chevron collapse button and the List toggle icon stays visible below it. */}
           <div className="absolute bottom-3 right-3 z-10 flex flex-col items-end gap-2">
             {showLegend && (
-              <div className="rounded-lg border border-[#E5E7EB] bg-white px-3 py-2 shadow-sm">
+              <div className="rounded-lg border border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)] px-3 py-2 shadow-sm">
                 <div className="mb-1 flex items-center justify-between gap-4">
-                  <span className="text-[10px] font-semibold uppercase tracking-wide text-[#7B8FA5]">Connection Status</span>
-                  <button onClick={() => setShowLegend(false)} className="text-[#9CA3AF] transition-colors hover:text-[#364658]" title="Collapse">
+                  <span className="text-[10px] font-semibold uppercase tracking-wide text-[color:var(--detail-text-muted,#7B8FA5)]">Connection Status</span>
+                  <button onClick={() => setShowLegend(false)} className="text-[color:var(--detail-text-faint,#9CA3AF)] transition-colors hover:text-[color:var(--detail-text,#364658)]" title="Collapse">
                     <ChevronDown size={13} />
                   </button>
                 </div>
                 {([
-                  ['Success', '#12B76A'],
-                  ['Failed', '#F04438'],
-                  ['In Progress', '#F79009'],
+                  ['Success', 'var(--green-50,#12B76A)'],
+                  ['Failed', 'var(--red-60,#F04438)'],
+                  ['In Progress', 'var(--orange-50,#F79009)'],
                   ['Pending', '#94A3B8'],
                 ] as [string, string][]).map(([label, color]) => (
                   <div key={label} className="flex items-center gap-2 py-0.5">
                     <span className="h-0.5 w-5 flex-shrink-0 rounded-full" style={{ backgroundColor: color }} />
-                    <span className="text-[10.5px] text-[#475467]">{label}</span>
+                    <span className="text-[10.5px] text-[color:var(--detail-text-secondary,#475467)]">{label}</span>
                   </div>
                 ))}
               </div>
@@ -1447,7 +1447,7 @@ export function DeploymentTopologyView({ search = '', statusFilter = [], patchFi
               <TooltipTrigger asChild>
                 <button
                   onClick={() => setShowLegend((v) => !v)}
-                  className={`flex size-8 items-center justify-center rounded border shadow-sm transition-colors ${showLegend ? 'border-[#3D8BD0] bg-[#3D8BD0] text-white' : 'border-[#E5E7EB] bg-white text-[#6B7280] hover:bg-[#F5F7FA]'}`}
+                  className={`flex size-8 items-center justify-center rounded border shadow-sm transition-colors ${showLegend ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] text-[color:var(--on-fill,#fff)]' : 'border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text-secondary,#6B7280)] hover:bg-[color:var(--detail-surface,#F5F7FA)]'}`}
                 >
                   <List size={15} />
                 </button>
@@ -1478,38 +1478,38 @@ export function DeploymentTopologyView({ search = '', statusFilter = [], patchFi
             return (
               <div
                 ref={cardRef}
-                className="absolute z-30 rounded-lg border border-[#E5E7EB] bg-white shadow-[0_8px_24px_rgba(16,24,40,0.12)]"
+                className="absolute z-30 rounded-lg border border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--dropdown-background,#fff)] shadow-[0_8px_24px_rgba(16,24,40,0.12)]"
                 style={{ left: nodeTip.left, top: nodeTip.top, width: HOVER_W }}
                 onMouseEnter={() => { if (hideTimer.current) clearTimeout(hideTimer.current); }}
                 onMouseLeave={() => setNodeTip(null)}
               >
                 {/* Arrow pointing at the node */}
                 <div
-                  className={`absolute size-2.5 rotate-45 border-[#E5E7EB] bg-white ${nodeTip.placement === 'above' ? '-bottom-[6px] border-b border-r' : '-top-[6px] border-l border-t'}`}
+                  className={`absolute size-2.5 rotate-45 border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)] ${nodeTip.placement === 'above' ? '-bottom-[6px] border-b border-r' : '-top-[6px] border-l border-t'}`}
                   style={{ left: nodeTip.arrowLeft - 5 }}
                 />
-                <div className="flex items-center gap-2.5 border-b border-[#F0F2F5] px-3.5 py-2.5">
-                  <span className="flex size-8 flex-shrink-0 items-center justify-center rounded-lg" style={{ backgroundColor: `${kind.color}1A`, color: kind.color }}>
+                <div className="flex items-center gap-2.5 border-b border-[color:var(--detail-border-soft,#F0F2F5)] px-3.5 py-2.5">
+                  <span className="flex size-8 flex-shrink-0 items-center justify-center rounded-lg" style={{ backgroundColor: `color-mix(in srgb, ${kind.color} 10%, transparent)`, color: kind.color }}>
                     <kind.icon size={15} />
                   </span>
                   <div className="min-w-0">
-                    <div className="truncate text-[12.5px] font-semibold text-[#364658]">{n.name}</div>
-                    <div className="truncate text-[10.5px] text-[#7B8FA5]">{kind.label}</div>
+                    <div className="truncate text-[12.5px] font-semibold text-[color:var(--detail-text,#364658)]">{n.name}</div>
+                    <div className="truncate text-[10.5px] text-[color:var(--detail-text-muted,#7B8FA5)]">{kind.label}</div>
                   </div>
                 </div>
                 {/* Shared Directory: the FULL path, wrapped — the card's sub-line truncates it,
                     which is exactly what this hover card exists to fix. */}
                 {n.kind === 'shareddir' && (
-                  <div className="border-b border-[#F0F2F5] px-3.5 py-2.5">
-                    <div className="mb-1 text-[10px] font-semibold uppercase tracking-wide text-[#7B8FA5]">Directory Path</div>
-                    <div className="break-all rounded bg-[#F8FAFC] px-2 py-1.5 font-mono text-[11px] leading-relaxed text-[#364658]">{n.sub}</div>
+                  <div className="border-b border-[color:var(--detail-border-soft,#F0F2F5)] px-3.5 py-2.5">
+                    <div className="mb-1 text-[10px] font-semibold uppercase tracking-wide text-[color:var(--detail-text-muted,#7B8FA5)]">Directory Path</div>
+                    <div className="break-all rounded bg-[color:var(--detail-surface,#F8FAFC)] px-2 py-1.5 font-mono text-[11px] leading-relaxed text-[color:var(--detail-text,#364658)]">{n.sub}</div>
                   </div>
                 )}
                 <div className="space-y-1.5 px-3.5 py-2.5">
                   {/* Groups: no overall Status row — the Endpoints-by-Status section carries it */}
                   {st && n.status && n.kind !== 'group' && (
                     <div className="flex items-center justify-between gap-3">
-                      <span className="text-[11px] text-[#7B8FA5]">Status</span>
+                      <span className="text-[11px] text-[color:var(--detail-text-muted,#7B8FA5)]">Status</span>
                       <span className="inline-flex items-center gap-1.5 text-[11.5px] font-medium" style={{ color: st.color }}>
                         <st.icon size={11} className={st.spin ? 'animate-spin' : ''} />
                         {n.status}
@@ -1521,11 +1521,11 @@ export function DeploymentTopologyView({ search = '', statusFilter = [], patchFi
                     const drill = storeFlavor && (n.kind === 'mainfs' || n.kind === 'shareddir') && (l === countLabel || l === 'Packages Available');
                     return (
                       <div key={l} className="flex items-start justify-between gap-3">
-                        <span className="flex-shrink-0 text-[11px] text-[#7B8FA5]">{l}</span>
+                        <span className="flex-shrink-0 text-[11px] text-[color:var(--detail-text-muted,#7B8FA5)]">{l}</span>
                         {drill ? (
-                          <button onClick={() => { setStorePanel(n.name); setNodeTip(null); }} className="min-w-0 truncate text-right text-[11.5px] font-medium text-[#3D8BD0] hover:underline">{v}</button>
+                          <button onClick={() => { setStorePanel(n.name); setNodeTip(null); }} className="min-w-0 truncate text-right text-[11.5px] font-medium text-[color:var(--page-link-color,#3D8BD0)] hover:underline">{v}</button>
                         ) : (
-                          <span className="min-w-0 truncate text-right text-[11.5px] text-[#364658]">{v}</span>
+                          <span className="min-w-0 truncate text-right text-[11.5px] text-[color:var(--detail-text,#364658)]">{v}</span>
                         )}
                       </div>
                     );
@@ -1534,10 +1534,10 @@ export function DeploymentTopologyView({ search = '', statusFilter = [], patchFi
                 {/* Store nodes: full-width strip into the stored-items popup (the group cards'
                     "View all endpoints" pattern) */}
                 {storeFlavor && (n.kind === 'mainfs' || n.kind === 'shareddir') && (
-                  <div className="border-t border-[#F0F2F5] px-3.5 py-2.5">
+                  <div className="border-t border-[color:var(--detail-border-soft,#F0F2F5)] px-3.5 py-2.5">
                     <button
                       onClick={() => { setStorePanel(n.name); setNodeTip(null); }}
-                      className="flex w-full items-center gap-1.5 rounded-md bg-[#EBF5FF] px-2.5 py-1.5 text-[11.5px] font-medium text-[#3D8BD0] transition-colors hover:bg-[#DBEAFE]"
+                      className="flex w-full items-center gap-1.5 rounded-md bg-[color:var(--detail-pill-bg,#EBF5FF)] px-2.5 py-1.5 text-[11.5px] font-medium text-[color:var(--detail-accent,#3D8BD0)] transition-colors hover:bg-[color:var(--neutral-lighter,#DBEAFE)]"
                     >
                       <Package size={13} className="flex-shrink-0" />
                       View all {storeFlavor === 'configurations' ? 'configurations' : storeFlavor}
@@ -1547,26 +1547,26 @@ export function DeploymentTopologyView({ search = '', statusFilter = [], patchFi
                 )}
                 {/* Endpoint groups: member-endpoint counts by deployment status */}
                 {n.endpointStats && (
-                  <div className="border-t border-[#F0F2F5] px-3.5 py-2.5">
-                    <div className="mb-1.5 text-[10px] font-semibold uppercase tracking-wide text-[#7B8FA5]">Endpoints by Status</div>
+                  <div className="border-t border-[color:var(--detail-border-soft,#F0F2F5)] px-3.5 py-2.5">
+                    <div className="mb-1.5 text-[10px] font-semibold uppercase tracking-wide text-[color:var(--detail-text-muted,#7B8FA5)]">Endpoints by Status</div>
                     <div className="grid grid-cols-2 gap-x-4 gap-y-1">
                       {([
-                        ['Success', n.endpointStats.success, '#12B76A'],
-                        ['Failed', n.endpointStats.failed, '#F04438'],
-                        ['In Progress', n.endpointStats.inProgress, '#F79009'],
+                        ['Success', n.endpointStats.success, 'var(--green-50,#12B76A)'],
+                        ['Failed', n.endpointStats.failed, 'var(--red-60,#F04438)'],
+                        ['In Progress', n.endpointStats.inProgress, 'var(--orange-50,#F79009)'],
                         ['Other', n.endpointStats.other, '#94A3B8'],
                       ] as [string, number, string][]).map(([l, c, color]) => (
                         <div key={l} className="flex items-center gap-1.5">
                           <span className="size-1.5 flex-shrink-0 rounded-full" style={{ backgroundColor: color }} />
-                          <span className="min-w-0 flex-1 truncate text-[11px] text-[#475467]">{l}</span>
-                          <span className="text-[11px] font-semibold tabular-nums text-[#364658]">{c}</span>
+                          <span className="min-w-0 flex-1 truncate text-[11px] text-[color:var(--detail-text-secondary,#475467)]">{l}</span>
+                          <span className="text-[11px] font-semibold tabular-nums text-[color:var(--detail-text,#364658)]">{c}</span>
                         </div>
                       ))}
                     </div>
                     {/* Full-width strip → opens the group's endpoint list (CMDB active-issues pattern) */}
                     <button
                       onClick={() => { setGroupPanel(n.name); setNodeTip(null); }}
-                      className="mt-2.5 flex w-full items-center gap-1.5 rounded-md bg-[#EBF5FF] px-2.5 py-1.5 text-[11.5px] font-medium text-[#3D8BD0] transition-colors hover:bg-[#DBEAFE]"
+                      className="mt-2.5 flex w-full items-center gap-1.5 rounded-md bg-[color:var(--detail-pill-bg,#EBF5FF)] px-2.5 py-1.5 text-[11.5px] font-medium text-[color:var(--detail-accent,#3D8BD0)] transition-colors hover:bg-[color:var(--neutral-lighter,#DBEAFE)]"
                     >
                       <Monitor size={13} className="flex-shrink-0" />
                       View all endpoints
@@ -1575,7 +1575,7 @@ export function DeploymentTopologyView({ search = '', statusFilter = [], patchFi
                   </div>
                 )}
                 {n.error && (
-                  <div className="mx-3.5 mb-3 rounded-md border border-[#FECDCA] bg-[#FEF3F2] px-2.5 py-2 text-[10.5px] leading-relaxed text-[#B42318]">{n.error}</div>
+                  <div className="mx-3.5 mb-3 rounded-md border border-[color:var(--red-20,#FECDCA)] bg-[color:var(--detail-tag-danger-bg,#FEF3F2)] px-2.5 py-2 text-[10.5px] leading-relaxed text-[color:var(--detail-tag-danger-text,#B42318)]">{n.error}</div>
                 )}
               </div>
             );
@@ -1583,12 +1583,12 @@ export function DeploymentTopologyView({ search = '', statusFilter = [], patchFi
 
           {/* Edge hover tip — "Patch Download Flow" / "Patch Distribution Flow" */}
           {edgeTip && (
-            <div className="pointer-events-none absolute z-30 rounded-md bg-[#1E293B] px-2.5 py-1.5 text-white shadow-lg" style={{ left: Math.min(edgeTip.x, (wrapperRef.current?.clientWidth ?? 600) - 220), top: edgeTip.y }}>
+            <div className="pointer-events-none absolute z-30 rounded-md bg-[color:var(--tooltip-background-color,#1E293B)] px-2.5 py-1.5 text-[color:var(--on-fill,#fff)] shadow-lg" style={{ left: Math.min(edgeTip.x, (wrapperRef.current?.clientWidth ?? 600) - 220), top: edgeTip.y }}>
               <div className="flex items-center gap-1.5 text-[11px] font-medium">
                 <span className="size-1.5 rounded-full" style={{ backgroundColor: EDGE_META[edgeTip.kind].color }} />
                 {EDGE_META[edgeTip.kind].label}
               </div>
-              <div className="text-[10px] text-white/60">{EDGE_META[edgeTip.kind].flow}</div>
+              <div className="text-[10px] text-[color:var(--on-fill,#fff)]/60">{EDGE_META[edgeTip.kind].flow}</div>
             </div>
           )}
 

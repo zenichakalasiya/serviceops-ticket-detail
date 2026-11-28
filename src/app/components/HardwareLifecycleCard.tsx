@@ -57,10 +57,10 @@ const span = (a: Date, b: Date) => {
   return [y && `${y} year${y === 1 ? '' : 's'}`, m && `${m} month${m === 1 ? '' : 's'}`].filter(Boolean).join(' ');
 };
 
-const GREEN = '#22C55E', AMBER = '#F59E0B', RED = '#DC2626', BLUE = '#3D8BD0', GREY = '#94A3B8';
+const GREEN = 'var(--green-50,#22C55E)', AMBER = 'var(--yellow-60,#F59E0B)', RED = 'var(--red-60,#DC2626)', BLUE = 'var(--blue-50,#3D8BD0)', GREY = '#94A3B8';
 /** Time spent past an end date — soft red, as the reference image draws it. */
-const RED_TAIL = '#F0A59D';
-const TEXT = { green: '#15803D', amber: '#B45309', red: '#B42318', slate: '#475569' };
+const RED_TAIL = 'var(--red-30,#F0A59D)';
+const TEXT = { green: 'var(--green-70,#15803D)', amber: 'var(--orange-80,#B45309)', red: 'var(--detail-tag-danger-text,#B42318)', slate: '#475569' };
 
 interface Segment { from: Date; to: Date; color: string }
 interface Milestone { label: string; date: Date | null; color: string }
@@ -77,12 +77,12 @@ function LifecycleCard({ title, subtitle, icon, tone, head, date, body, start, e
   const pos = (dt: Date) => Math.max(0, Math.min(100, ((dt.getTime() - t0) / total) * 100));
   const todayPct = open ? 78 : pos(now);
   return (
-    <div className="rounded-lg border border-[#E5E7EB] bg-white p-5">
+    <div className="rounded-lg border border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)] p-5">
       <div className="mb-4 flex min-w-0 items-center gap-2.5">
-        <span className="flex size-7 flex-shrink-0 items-center justify-center rounded" style={{ backgroundColor: `${tone}1A`, color: tone }}>{icon}</span>
+        <span className="flex size-7 flex-shrink-0 items-center justify-center rounded" style={{ backgroundColor: `color-mix(in srgb, ${tone} 10%, transparent)`, color: tone }}>{icon}</span>
         <div className="min-w-0">
-          <h3 className="text-[14px] font-semibold text-[#364658]">{title}</h3>
-          <div className="truncate text-[12px] text-[#64748B]">{subtitle}</div>
+          <h3 className="text-[14px] font-semibold text-[color:var(--detail-text,#364658)]">{title}</h3>
+          <div className="truncate text-[12px] text-[color:var(--detail-text-secondary,#64748B)]">{subtitle}</div>
         </div>
       </div>
 
@@ -90,18 +90,18 @@ function LifecycleCard({ title, subtitle, icon, tone, head, date, body, start, e
         <span className="text-[15px] font-semibold" style={{ color: tone === GREEN ? TEXT.green : tone === AMBER ? TEXT.amber : tone === RED ? TEXT.red : TEXT.slate }}>{head}</span>
         {date && (
           <span className="flex items-baseline gap-x-1.5">
-            <span className="text-[13px] text-[#CBD5E1]">·</span>
-            <span className="text-[13px] font-medium text-[#64748B]">{fmt(date)}</span>
+            <span className="text-[13px] text-[color:var(--input-placeholder-color,#CBD5E1)]">·</span>
+            <span className="text-[13px] font-medium text-[color:var(--detail-text-secondary,#64748B)]">{fmt(date)}</span>
           </span>
         )}
       </div>
-      <p className="mt-1 text-[13px] leading-relaxed text-[#64748B]">{body}</p>
+      <p className="mt-1 text-[13px] leading-relaxed text-[color:var(--detail-text-secondary,#64748B)]">{body}</p>
 
       <div className="mt-5">
         <div className="relative">
-          <div className="pointer-events-none absolute -top-5 z-10 text-[11px] font-medium text-[#364658]"
+          <div className="pointer-events-none absolute -top-5 z-10 text-[11px] font-medium text-[color:var(--detail-text,#364658)]"
             style={{ left: `${todayPct}%`, transform: todayPct < 6 ? 'translateX(0)' : todayPct > 94 ? 'translateX(-100%)' : 'translateX(-50%)' }}>Today</div>
-          <div className="flex h-2 w-full overflow-hidden rounded-full bg-[#F1F5F9]">
+          <div className="flex h-2 w-full overflow-hidden rounded-full bg-[color:var(--detail-segment-active-bg,#F1F5F9)]">
             {open ? (
               <span className="flex-1" style={{ background: 'repeating-linear-gradient(90deg, #CBD5E1 0 4px, transparent 4px 9px)' }} />
             ) : segments.map((s, i) => {
@@ -109,35 +109,35 @@ function LifecycleCard({ title, subtitle, icon, tone, head, date, body, start, e
                  should not read as time already served. */
               const a = pos(s.from), b = pos(s.to), w = Math.max(0, b - a);
               const done = w ? Math.max(0, Math.min(100, ((todayPct - a) / w) * 100)) : 0;
-              return <span key={i} style={{ width: `${w}%`, background: `linear-gradient(to right, ${s.color} 0%, ${s.color} ${done}%, ${s.color}59 ${done}%)` }} />;
+              return <span key={i} style={{ width: `${w}%`, background: `linear-gradient(to right, ${s.color} 0%, ${s.color} ${done}%, color-mix(in srgb, ${s.color} 35%, transparent) ${done}%)` }} />;
             })}
           </div>
-          <span className="pointer-events-none absolute -top-0.5 h-3 w-0.5 bg-[#364658]" style={{ left: `calc(${todayPct}% - 1px)` }} />
+          <span className="pointer-events-none absolute -top-0.5 h-3 w-0.5 bg-[color:var(--tooltip-background-color,#364658)]" style={{ left: `calc(${todayPct}% - 1px)` }} />
         </div>
-        <div className="mt-1.5 flex items-center justify-between text-[11px] text-[#94A3B8]">
+        <div className="mt-1.5 flex items-center justify-between text-[11px] text-[color:var(--detail-text-faint,#94A3B8)]">
           <span>{start ? fmt(start) : 'Not published'}</span>
           <span>{end && !open ? fmt(end) : 'Not published'}</span>
         </div>
       </div>
 
-      <div className={`mt-5 grid ${wide ? (milestones.length === 4 ? 'grid-cols-4' : 'grid-cols-3') : 'grid-cols-2'} gap-x-6 gap-y-4 border-t border-[#F0F2F5] pt-4`}>
+      <div className={`mt-5 grid ${wide ? (milestones.length === 4 ? 'grid-cols-4' : 'grid-cols-3') : 'grid-cols-2'} gap-x-6 gap-y-4 border-t border-[color:var(--detail-border-soft,#F0F2F5)] pt-4`}>
         {milestones.map((m) => (
           <div key={m.label} className="flex min-w-0 gap-1.5">
-            <span className="mt-[5px] size-1.5 flex-shrink-0 rounded-full" style={{ backgroundColor: m.date ? m.color : '#CBD5E1' }} />
+            <span className="mt-[5px] size-1.5 flex-shrink-0 rounded-full" style={{ backgroundColor: m.date ? m.color : 'var(--border-color-hover,#CBD5E1)' }} />
             <div className="min-w-0">
-              <div className={`truncate text-[12px] ${m.date ? 'text-[#64748B]' : 'text-[#A3AEBE]'}`} title={m.label}>{m.label}</div>
+              <div className={`truncate text-[12px] ${m.date ? 'text-[color:var(--detail-text-secondary,#64748B)]' : 'text-[color:var(--detail-text-faint,#A3AEBE)]'}`} title={m.label}>{m.label}</div>
               {m.date ? (
                 <>
-                  <div className="mt-1 text-[13px] font-medium leading-[1.15] text-[#364658]">{fmt(m.date)}</div>
+                  <div className="mt-1 text-[13px] font-medium leading-[1.15] text-[color:var(--detail-text,#364658)]">{fmt(m.date)}</div>
                   <Tooltip>
                     <TooltipTrigger asChild>
-                      <span className="mt-1 block w-fit cursor-help text-[11px] leading-[1.15] text-[#94A3B8]">{relativeDay(m.date, now)}</span>
+                      <span className="mt-1 block w-fit cursor-help text-[11px] leading-[1.15] text-[color:var(--detail-text-faint,#94A3B8)]">{relativeDay(m.date, now)}</span>
                     </TooltipTrigger>
                     <TooltipContent>{m.date.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}</TooltipContent>
                   </Tooltip>
                 </>
               ) : (
-                <div className="mt-1 text-[13px] font-medium leading-[1.15] text-[#A3AEBE]">Not published</div>
+                <div className="mt-1 text-[13px] font-medium leading-[1.15] text-[color:var(--detail-text-faint,#A3AEBE)]">Not published</div>
               )}
             </div>
           </div>

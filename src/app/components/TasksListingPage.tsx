@@ -143,7 +143,7 @@ const buildCards = (rows: Ticket[]): StatCard[] => {
   return [
     { label: 'Open tasks', value: open.length, sub: `of ${rows.length} total`,
       filter: [{ field: 'status', condition: 'is not', values: ['Closed', 'Resolved', 'Rejected'] }] },
-    { label: 'SLA breached', value: overdue.length, sub: 'past their due date', valueColor: overdue.length ? '#DC2626' : undefined,
+    { label: 'SLA breached', value: overdue.length, sub: 'past their due date', valueColor: overdue.length ? 'var(--red-60,#DC2626)' : undefined,
       filter: [{ field: 'x_overdue', condition: 'is', values: ['Breached'] }] },
     { label: 'Assigned to me', value: mine.length, sub: 'still open',
       filter: [{ field: 'assignedTo', condition: 'is', values: [CURRENT_USER] }, { field: 'status', condition: 'is not', values: ['Closed', 'Resolved', 'Rejected'] }] },

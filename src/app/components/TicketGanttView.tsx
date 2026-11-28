@@ -39,8 +39,8 @@ const fmtDur = (ms: number) => {
 
 /* The white phase card — the record hover card's surface, for one bar segment. */
 const SEG_TIP =
-  'max-w-none rounded-lg border border-[#E5E7EB] bg-white p-0 text-wrap text-[#364658] shadow-[0_8px_24px_rgba(15,23,42,0.12)]';
-const SEG_ARROW = 'border-b border-r border-[#E5E7EB] bg-white fill-white';
+  'max-w-none rounded-lg border border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)] p-0 text-wrap text-[color:var(--detail-text,#364658)] shadow-[0_8px_24px_rgba(15,23,42,0.12)]';
+const SEG_ARROW = 'border-b border-r border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)] fill-[color:var(--on-fill,#fff)]';
 
 const sameDay = (a: Date, b: Date) =>
   a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate();
@@ -307,7 +307,7 @@ export function TicketGanttView({
         setGrain(g);
       }}
       className={`h-7 rounded px-3 text-[12px] font-medium transition-colors ${
-        !customRange && grain === g ? 'bg-white text-[#3D8BD0] shadow-sm' : 'text-[#64748B] hover:text-[#364658]'
+        !customRange && grain === g ? 'bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-accent,#3D8BD0)] shadow-sm' : 'text-[color:var(--detail-text-secondary,#64748B)] hover:text-[color:var(--detail-text,#364658)]'
       }`}
     >
       {label}
@@ -317,10 +317,10 @@ export function TicketGanttView({
   return (
     <div className="flex min-h-0 flex-1 flex-col overflow-hidden">
       {/* Toolbar — period left, navigation and grain right; the calendar's recipe. */}
-      <div className="flex flex-shrink-0 flex-wrap items-center gap-3 border-b border-[#E5E7EB] px-6 py-3">
+      <div className="flex flex-shrink-0 flex-wrap items-center gap-3 border-b border-[color:var(--detail-border,#E5E7EB)] px-6 py-3">
         <div className="min-w-0">
-          <div className="truncate text-[15px] font-semibold text-[#1E293B]">{title}</div>
-          <div className="mt-0.5 text-[11px] text-[#94A3B8]">
+          <div className="truncate text-[15px] font-semibold text-[color:var(--page-text-color,#1E293B)]">{title}</div>
+          <div className="mt-0.5 text-[11px] text-[color:var(--detail-text-faint,#94A3B8)]">
             {rows.length} {rows.length === 1 ? noun : `${noun}s`} in this {customRange ? 'range' : grain}
             {customRange ? ' · pinch or double-click to zoom out' : ' · drag or pinch the timeline to zoom'}
           </div>
@@ -330,7 +330,7 @@ export function TicketGanttView({
             <button
               onClick={() => setCustomRange(null)}
               title="Back to the Week / Month / Quarter grains"
-              className="inline-flex h-8 items-center gap-1 rounded border border-[#3D8BD0] bg-[#F5FAFF] px-2.5 text-[12px] font-medium text-[#3D8BD0] transition-colors hover:bg-[#EBF5FF]"
+              className="inline-flex h-8 items-center gap-1 rounded border border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--detail-surface,#F5FAFF)] px-2.5 text-[12px] font-medium text-[color:var(--detail-accent,#3D8BD0)] transition-colors hover:bg-[color:var(--detail-pill-bg,#EBF5FF)]"
             >
               <X size={13} />
               Reset zoom
@@ -338,9 +338,9 @@ export function TicketGanttView({
           )}
           {/* Phase legend — the bars carry two overlays worth naming, where a module uses
               them at all. */}
-          <span className={`mr-1 hidden items-center gap-3 text-[11px] text-[#94A3B8] ${hasPhases ? 'md:flex' : ''}`}>
+          <span className={`mr-1 hidden items-center gap-3 text-[11px] text-[color:var(--detail-text-faint,#94A3B8)] ${hasPhases ? 'md:flex' : ''}`}>
             <span className="flex items-center gap-1.5">
-              <span className="h-2.5 w-4 rounded-[3px] bg-[#3D8BD0]" />
+              <span className="h-2.5 w-4 rounded-[3px] bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)]" />
               Rollout
             </span>
             <span className="flex items-center gap-1.5">
@@ -360,27 +360,27 @@ export function TicketGanttView({
             title="Jump to the current period"
             className={`inline-flex h-8 flex-shrink-0 items-center rounded border px-2.5 text-[12px] font-medium transition-colors ${
               todayPct !== null
-                ? 'border-[#3D8BD0] bg-[#EBF5FF] text-[#3D8BD0]'
-                : 'border-[#DFE5ED] bg-white text-[#64748B] hover:bg-[#F5F7FA] hover:text-[#364658]'
+                ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--detail-pill-bg,#EBF5FF)] text-[color:var(--detail-accent,#3D8BD0)]'
+                : 'border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text-secondary,#64748B)] hover:bg-[color:var(--detail-surface,#F5F7FA)] hover:text-[color:var(--detail-text,#364658)]'
             }`}
           >
             Today
           </button>
-          <div className="flex items-center overflow-hidden rounded border border-[#DFE5ED]">
+          <div className="flex items-center overflow-hidden rounded border border-[color:var(--detail-border,#DFE5ED)]">
             <button
               onClick={() => step(-1)}
-              className="inline-flex h-8 w-8 items-center justify-center border-r border-[#DFE5ED] bg-white text-[#6b7280] transition-colors hover:bg-[#F5F7FA] hover:text-[#364658]"
+              className="inline-flex h-8 w-8 items-center justify-center border-r border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text-secondary,#6b7280)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)] hover:text-[color:var(--detail-text,#364658)]"
             >
               <ChevronLeft size={15} />
             </button>
             <button
               onClick={() => step(1)}
-              className="inline-flex h-8 w-8 items-center justify-center bg-white text-[#6b7280] transition-colors hover:bg-[#F5F7FA] hover:text-[#364658]"
+              className="inline-flex h-8 w-8 items-center justify-center bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text-secondary,#6b7280)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)] hover:text-[color:var(--detail-text,#364658)]"
             >
               <ChevronRight size={15} />
             </button>
           </div>
-          <div className="flex items-center gap-0.5 rounded border border-[#DFE5ED] bg-[#F8FAFC] p-0.5">
+          <div className="flex items-center gap-0.5 rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--detail-surface,#F8FAFC)] p-0.5">
             {segBtn('week', 'Week')}
             {segBtn('month', 'Month')}
             {segBtn('quarter', 'Quarter')}
@@ -394,25 +394,25 @@ export function TicketGanttView({
       <div ref={scrollerRef} className="min-h-0 flex-1 overflow-auto">
         <div className="relative min-h-full" style={{ minWidth: RAIL_W + tlMin }}>
       {/* Axis header: the record rail's title, then the time scale. */}
-      <div className="sticky top-0 z-30 flex border-b border-[#E5E7EB] bg-white">
+      <div className="sticky top-0 z-30 flex border-b border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)]">
         <div
-          className="sticky left-0 z-10 flex flex-shrink-0 items-center justify-between gap-2 border-r border-[#E5E7EB] bg-white px-4"
+          className="sticky left-0 z-10 flex flex-shrink-0 items-center justify-between gap-2 border-r border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)] px-4"
           style={{ width: RAIL_W }}
         >
-          <span className="text-[11px] font-semibold uppercase tracking-wide text-[#7B8FA5]">
+          <span className="text-[11px] font-semibold uppercase tracking-wide text-[color:var(--detail-text-muted,#7B8FA5)]">
             {`${noun.charAt(0).toUpperCase() + noun.slice(1)}s`}
           </span>
           <button
             onClick={() => setRailSearchOpen(true)}
             title={`Search ${noun}s`}
-            className="flex size-6 flex-shrink-0 items-center justify-center rounded text-[#7B8FA5] transition-colors hover:bg-[#F3F5F8] hover:text-[#3D8BD0]"
+            className="flex size-6 flex-shrink-0 items-center justify-center rounded text-[color:var(--detail-text-muted,#7B8FA5)] transition-colors hover:bg-[color:var(--detail-segment-active-bg,#F3F5F8)] hover:text-[color:var(--detail-accent,#3D8BD0)]"
           >
             <Search size={14} />
           </button>
           {/* Expanded: the input overlays the whole title cell (Tasks-tab recipe). */}
           {railSearchOpen && (
-            <div className="absolute inset-0 z-10 flex items-center gap-2 border-r border-[#E5E7EB] bg-white pl-4 pr-3 shadow-[inset_0_-2px_0_#3D8BD0]">
-              <Search size={14} className="flex-shrink-0 text-[#3D8BD0]" />
+            <div className="absolute inset-0 z-10 flex items-center gap-2 border-r border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--dropdown-background,#fff)] pl-4 pr-3 shadow-[inset_0_-2px_0_#3D8BD0]">
+              <Search size={14} className="flex-shrink-0 text-[color:var(--detail-accent,#3D8BD0)]" />
               <input
                 ref={railSearchRef}
                 value={railSearch}
@@ -427,7 +427,7 @@ export function TicketGanttView({
                   if (!railSearch.trim()) setRailSearchOpen(false);
                 }}
                 placeholder={`Search ${noun}s...`}
-                className="min-w-0 flex-1 bg-transparent text-[12px] text-[#364658] placeholder:text-[#9CA3AF] focus:outline-none"
+                className="min-w-0 flex-1 bg-transparent text-[12px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:outline-none"
               />
               <button
                 onMouseDown={(e) => e.preventDefault()}
@@ -435,7 +435,7 @@ export function TicketGanttView({
                   setRailSearch('');
                   setRailSearchOpen(false);
                 }}
-                className="flex size-6 flex-shrink-0 items-center justify-center rounded text-[#7B8FA5] transition-colors hover:bg-[#F3F5F8] hover:text-[#364658]"
+                className="flex size-6 flex-shrink-0 items-center justify-center rounded text-[color:var(--detail-text-muted,#7B8FA5)] transition-colors hover:bg-[color:var(--detail-segment-active-bg,#F3F5F8)] hover:text-[color:var(--detail-text,#364658)]"
               >
                 <X size={14} />
               </button>
@@ -453,12 +453,12 @@ export function TicketGanttView({
                     className="absolute inset-y-0 flex flex-col items-center justify-center gap-0.5"
                     style={{ left: `${pctRaw(dayFloor(d).getTime())}%`, width: `${dayPct}%` }}
                   >
-                    <span className="text-[9px] font-semibold uppercase text-[#C3CDD9]">
+                    <span className="text-[9px] font-semibold uppercase text-[color:var(--input-placeholder-color,#C3CDD9)]">
                       {presGrain === 'week' ? WD3[d.getDay()] : 'SMTWTFS'[d.getDay()]}
                     </span>
                     <span
                       className={`inline-flex size-[18px] items-center justify-center rounded-full text-[11px] tabular-nums ${
-                        isToday ? 'bg-[#3D8BD0] font-semibold text-white' : wknd ? 'text-[#B6C2D1]' : 'text-[#64748B]'
+                        isToday ? 'bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] font-semibold text-[color:var(--on-fill,#fff)]' : wknd ? 'text-[color:var(--input-placeholder-color,#B6C2D1)]' : 'text-[color:var(--detail-text-secondary,#64748B)]'
                       }`}
                     >
                       {d.getDate()}
@@ -469,7 +469,7 @@ export function TicketGanttView({
             : weeks.map((d) => (
                 <div
                   key={d.getTime()}
-                  className="absolute inset-y-0 flex items-center pl-2 text-[11px] font-medium text-[#64748B]"
+                  className="absolute inset-y-0 flex items-center pl-2 text-[11px] font-medium text-[color:var(--detail-text-secondary,#64748B)]"
                   style={{ left: `${pctRaw(dayFloor(d).getTime())}%` }}
                 >
                   {fmtDay(d)}
@@ -481,7 +481,7 @@ export function TicketGanttView({
               period, and a centred pill would have half of itself cut off there. */}
           {todayPct !== null && rows.length > 0 && (
             <span
-              className="pointer-events-none absolute bottom-0 z-10 rounded-t bg-[#3D8BD0] px-1.5 py-[3px] text-[10px] font-semibold leading-none text-white shadow-[0_-1px_3px_rgba(16,24,40,0.15)]"
+              className="pointer-events-none absolute bottom-0 z-10 rounded-t bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] px-1.5 py-[3px] text-[10px] font-semibold leading-none text-[color:var(--on-fill,#fff)] shadow-[0_-1px_3px_rgba(16,24,40,0.15)]"
               style={{
                 left: `${todayPct}%`,
                 transform:
@@ -517,14 +517,14 @@ export function TicketGanttView({
                 .map((d) => (
                   <span
                     key={`w${d.getTime()}`}
-                    className="absolute inset-y-0 bg-[#FAFBFC]"
+                    className="absolute inset-y-0 bg-[color:var(--detail-surface,#FAFBFC)]"
                     style={{ left: `${pctRaw(dayFloor(d).getTime())}%`, width: `${dayPct}%` }}
                   />
                 ))}
             {(presGrain === 'quarter' ? weeks : days).map((d) => (
               <span
                 key={d.getTime()}
-                className="absolute inset-y-0 border-l border-[#F5F7FA]"
+                className="absolute inset-y-0 border-l border-[color:var(--detail-border-soft,#F5F7FA)]"
                 style={{ left: `${pctRaw(dayFloor(d).getTime())}%` }}
               />
             ))}
@@ -544,10 +544,10 @@ export function TicketGanttView({
             const rawPct = progressOf?.(t);
             const done = typeof rawPct === 'number' ? Math.max(0, Math.min(100, Math.round(rawPct))) : null;
             return (
-              <div key={t.id} className="group relative flex h-[76px] items-center border-b border-[#F5F7FA] transition-colors hover:bg-[#64748B]/[0.05]">
+              <div key={t.id} className="group relative flex h-[76px] items-center border-b border-[color:var(--detail-border-soft,#F5F7FA)] transition-colors hover:bg-[color:var(--neutral-light,#64748B)]/[0.05]">
                 <button
                   onClick={() => onTicketClick(t)}
-                  className="sticky left-0 z-20 flex h-full flex-shrink-0 flex-col justify-center border-r border-[#E5E7EB] bg-white px-4 text-left transition-colors group-hover:bg-[#F3F5F8]"
+                  className="sticky left-0 z-20 flex h-full flex-shrink-0 flex-col justify-center border-r border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)] px-4 text-left transition-colors group-hover:bg-[color:var(--detail-segment-active-bg,#F3F5F8)]"
                   style={{ width: RAIL_W }}
                 >
                   {(() => {
@@ -559,26 +559,26 @@ export function TicketGanttView({
                       <>
                         <span className="flex w-full items-center gap-2">
                           <span className="size-1.5 flex-shrink-0 rounded-full" style={{ backgroundColor: tone.dot }} />
-                          <span className="min-w-0 flex-1 truncate text-[12px] font-medium text-[#364658]">{t.subject}</span>
+                          <span className="min-w-0 flex-1 truncate text-[12px] font-medium text-[color:var(--detail-text,#364658)]">{t.subject}</span>
                         </span>
                         {/* Id and state share one line — the record's name above, what it
                             IS below, in a single glance rather than three stacked rows. */}
                         <span className="mt-1.5 flex w-full min-w-0 items-center gap-2 pl-[14px]">
-                          <span className="flex-shrink-0 text-[10.5px] font-medium text-[#94A3B8]">{t.id}</span>
+                          <span className="flex-shrink-0 text-[10.5px] font-medium text-[color:var(--detail-text-faint,#94A3B8)]">{t.id}</span>
                           {done === null ? (
                             /* Same wording as the hover card's chip, so a truncated stage is
                                always recoverable without opening the record. */
                             <Tooltip delayDuration={300}>
                               <TooltipTrigger asChild>
-                                <span className="ml-auto inline-flex h-[22px] min-w-0 cursor-default items-center gap-1.5 rounded border border-[#E5E7EB] bg-white px-1.5 text-[11px] text-[#364658]">
+                                <span className="ml-auto inline-flex h-[22px] min-w-0 cursor-default items-center gap-1.5 rounded border border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)] px-1.5 text-[11px] text-[color:var(--detail-text,#364658)]">
                                   <span
                                     className="size-1.5 flex-shrink-0 rounded-full"
-                                    style={{ backgroundColor: STATUS_DOT[t.status] ?? '#94A3B8' }}
+                                    style={{ backgroundColor: STATUS_DOT[t.status] ?? 'var(--neutral-light,#94A3B8)' }}
                                   />
                                   {staged ? (
                                     <>
-                                      <span className="flex-shrink-0 text-[#7B8FA5]">{staged[0]}</span>
-                                      <span className="flex-shrink-0 text-[#CBD5E1]">·</span>
+                                      <span className="flex-shrink-0 text-[color:var(--detail-text-muted,#7B8FA5)]">{staged[0]}</span>
+                                      <span className="flex-shrink-0 text-[color:var(--input-placeholder-color,#CBD5E1)]">·</span>
                                       <span className="truncate">{staged.slice(1).join(': ')}</span>
                                     </>
                                   ) : (
@@ -591,7 +591,7 @@ export function TicketGanttView({
                               </TooltipContent>
                             </Tooltip>
                           ) : (
-                            <span className="ml-auto flex-shrink-0 text-[11px] font-medium tabular-nums text-[#64748B]">
+                            <span className="ml-auto flex-shrink-0 text-[11px] font-medium tabular-nums text-[color:var(--detail-text-secondary,#64748B)]">
                               {done}%
                             </span>
                           )}
@@ -604,7 +604,7 @@ export function TicketGanttView({
                         {done !== null && (
                           <Tooltip delayDuration={400}>
                             <TooltipTrigger asChild>
-                              <span className="mt-2 block h-1 w-full cursor-default overflow-hidden rounded-full bg-[#EEF1F4]">
+                              <span className="mt-2 block h-1 w-full cursor-default overflow-hidden rounded-full bg-[color:var(--detail-segment-active-bg,#EEF1F4)]">
                                 <span
                                   className="block h-full rounded-full transition-[width] duration-200"
                                   style={{ width: `${done}%`, backgroundColor: tone.dot }}
@@ -657,27 +657,27 @@ export function TicketGanttView({
                           <TooltipTrigger asChild>
                             <span
                               onClick={() => onTicketClick(t)}
-                              className="absolute inset-y-0 z-10 cursor-pointer bg-[#3D8BD0] ring-2 ring-white transition-colors hover:bg-[#2F7AB8]"
+                              className="absolute inset-y-0 z-10 cursor-pointer bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] ring-2 ring-[color:var(--page-background-color,#fff)] transition-colors hover:bg-[color:var(--primary-button-hover-bg,#2F7AB8)] hover:[--on-fill:var(--primary-button-text,#fff)]"
                               style={{ left: `${rl}%`, width: `${rw}%`, minWidth: 6 }}
                             />
                           </TooltipTrigger>
                           <TooltipContent side="top" sideOffset={8} className={SEG_TIP} arrowClassName={SEG_ARROW}>
                             <div className="w-[272px] px-3 py-2.5">
                               <div className="flex items-center gap-2">
-                                <span className="size-2 flex-shrink-0 rounded-full bg-[#3D8BD0]" />
-                                <span className="text-[12px] font-semibold text-[#1E293B]">Planned Rollout</span>
-                                <span className="ml-auto text-[11px] font-medium text-[#94A3B8]">{t.id}</span>
+                                <span className="size-2 flex-shrink-0 rounded-full bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)]" />
+                                <span className="text-[12px] font-semibold text-[color:var(--page-text-color,#1E293B)]">Planned Rollout</span>
+                                <span className="ml-auto text-[11px] font-medium text-[color:var(--detail-text-faint,#94A3B8)]">{t.id}</span>
                               </div>
-                              <div className="mt-2 grid grid-cols-[56px_1fr] items-center gap-x-3 gap-y-1.5 border-t border-[#F0F1F3] pt-2 text-[11px]">
-                                <span className="text-[#7B8FA5]">Starts</span>
-                                <span className="font-medium text-[#475569]">{fmtDay(t.rollout.start)}, {fmtTime(t.rollout.start)}</span>
-                                <span className="text-[#7B8FA5]">Ends</span>
-                                <span className="font-medium text-[#475569]">{fmtDay(t.rollout.end)}, {fmtTime(t.rollout.end)}</span>
-                                <span className="text-[#7B8FA5]">Duration</span>
-                                <span className="font-medium text-[#475569]">{fmtDur(t.rollout.end.getTime() - t.rollout.start.getTime())}</span>
+                              <div className="mt-2 grid grid-cols-[56px_1fr] items-center gap-x-3 gap-y-1.5 border-t border-[color:var(--detail-border-soft,#F0F1F3)] pt-2 text-[11px]">
+                                <span className="text-[color:var(--detail-text-muted,#7B8FA5)]">Starts</span>
+                                <span className="font-medium text-[color:var(--detail-text-secondary,#475569)]">{fmtDay(t.rollout.start)}, {fmtTime(t.rollout.start)}</span>
+                                <span className="text-[color:var(--detail-text-muted,#7B8FA5)]">Ends</span>
+                                <span className="font-medium text-[color:var(--detail-text-secondary,#475569)]">{fmtDay(t.rollout.end)}, {fmtTime(t.rollout.end)}</span>
+                                <span className="text-[color:var(--detail-text-muted,#7B8FA5)]">Duration</span>
+                                <span className="font-medium text-[color:var(--detail-text-secondary,#475569)]">{fmtDur(t.rollout.end.getTime() - t.rollout.start.getTime())}</span>
                               </div>
                               {t.rollout.note && (
-                                <p className="mt-2 border-t border-[#F0F1F3] pt-2 text-[11px] leading-4 text-[#64748B]">
+                                <p className="mt-2 border-t border-[color:var(--detail-border-soft,#F0F1F3)] pt-2 text-[11px] leading-4 text-[color:var(--detail-text-secondary,#64748B)]">
                                   {t.rollout.note}
                                 </p>
                               )}
@@ -698,7 +698,7 @@ export function TicketGanttView({
                           <TooltipTrigger asChild>
                             <span
                               onClick={() => onTicketClick(t)}
-                              className="absolute inset-y-0 z-20 cursor-pointer bg-[#EF4444] ring-2 ring-white transition-colors hover:bg-[#DC2626]"
+                              className="absolute inset-y-0 z-20 cursor-pointer bg-[#EF4444] ring-2 ring-[color:var(--page-background-color,#fff)] transition-colors hover:bg-[#DC2626]"
                               style={{ left: `${el2}%`, width: `${ew}%`, minWidth: 6 }}
                             />
                           </TooltipTrigger>
@@ -706,18 +706,18 @@ export function TicketGanttView({
                             <div className="w-[272px] px-3 py-2.5">
                               <div className="flex items-center gap-2">
                                 <span className="size-2 flex-shrink-0 rounded-full bg-[#EF4444]" />
-                                <span className="text-[12px] font-semibold text-[#1E293B]">Down Time</span>
-                                <span className="ml-auto text-[11px] font-medium text-[#94A3B8]">{t.id}</span>
+                                <span className="text-[12px] font-semibold text-[color:var(--page-text-color,#1E293B)]">Down Time</span>
+                                <span className="ml-auto text-[11px] font-medium text-[color:var(--detail-text-faint,#94A3B8)]">{t.id}</span>
                               </div>
-                              <div className="mt-2 grid grid-cols-[56px_1fr] items-center gap-x-3 gap-y-1.5 border-t border-[#F0F1F3] pt-2 text-[11px]">
-                                <span className="text-[#7B8FA5]">Starts</span>
-                                <span className="font-medium text-[#475569]">{fmtDay(t.downtime.start)}, {fmtTime(t.downtime.start)}</span>
-                                <span className="text-[#7B8FA5]">Ends</span>
-                                <span className="font-medium text-[#475569]">{fmtDay(t.downtime.end)}, {fmtTime(t.downtime.end)}</span>
-                                <span className="text-[#7B8FA5]">Duration</span>
-                                <span className="font-medium text-[#475569]">{fmtDur(t.downtime.end.getTime() - t.downtime.start.getTime())}</span>
+                              <div className="mt-2 grid grid-cols-[56px_1fr] items-center gap-x-3 gap-y-1.5 border-t border-[color:var(--detail-border-soft,#F0F1F3)] pt-2 text-[11px]">
+                                <span className="text-[color:var(--detail-text-muted,#7B8FA5)]">Starts</span>
+                                <span className="font-medium text-[color:var(--detail-text-secondary,#475569)]">{fmtDay(t.downtime.start)}, {fmtTime(t.downtime.start)}</span>
+                                <span className="text-[color:var(--detail-text-muted,#7B8FA5)]">Ends</span>
+                                <span className="font-medium text-[color:var(--detail-text-secondary,#475569)]">{fmtDay(t.downtime.end)}, {fmtTime(t.downtime.end)}</span>
+                                <span className="text-[color:var(--detail-text-muted,#7B8FA5)]">Duration</span>
+                                <span className="font-medium text-[color:var(--detail-text-secondary,#475569)]">{fmtDur(t.downtime.end.getTime() - t.downtime.start.getTime())}</span>
                               </div>
-                              <p className="mt-2 border-t border-[#F0F1F3] pt-2 text-[11px] leading-4 text-[#64748B]">
+                              <p className="mt-2 border-t border-[color:var(--detail-border-soft,#F0F1F3)] pt-2 text-[11px] leading-4 text-[color:var(--detail-text-secondary,#64748B)]">
                                 {t.downtime.note}
                               </p>
                             </div>
@@ -727,7 +727,7 @@ export function TicketGanttView({
                     })()}
                   </div>
                   <span
-                    className="pointer-events-none absolute z-[1] flex items-center gap-1.5 whitespace-nowrap text-[10.5px] font-medium text-[#64748B]"
+                    className="pointer-events-none absolute z-[1] flex items-center gap-1.5 whitespace-nowrap text-[10.5px] font-medium text-[color:var(--detail-text-secondary,#64748B)]"
                     style={{ left: `${left}%`, top: 'calc(50% - 29px)' }}
                   >
                     <span className="size-1.5 flex-shrink-0 rounded-full" style={{ backgroundColor: tone.dot }} />
@@ -744,7 +744,7 @@ export function TicketGanttView({
           })}
 
           {rows.length === 0 && (
-            <div className="px-6 py-16 text-center text-[13px] text-[#94A3B8]">
+            <div className="px-6 py-16 text-center text-[13px] text-[color:var(--detail-text-faint,#94A3B8)]">
               {railSearch.trim()
                 ? `No ${noun}s match "${railSearch.trim()}"`
                 : `Nothing scheduled in this ${customRange ? 'range' : grain}.`}
@@ -764,7 +764,7 @@ export function TicketGanttView({
               first and where it cannot collide with the date numbers above it. */}
           {todayPct !== null && rows.length > 0 && (
             <div className="pointer-events-none absolute inset-y-0 right-0 z-[6]" style={{ left: RAIL_W }}>
-              <span className="absolute inset-y-0 w-[2px] -translate-x-1/2 bg-[#3D8BD0]/70" style={{ left: `${todayPct}%` }} />
+              <span className="absolute inset-y-0 w-[2px] -translate-x-1/2 bg-[color:var(--primary-button-bg,#3D8BD0)]/70" style={{ left: `${todayPct}%` }} />
             </div>
           )}
           {/* The live selection — a chart brush: tinted span, edge rules, and a
@@ -772,13 +772,13 @@ export function TicketGanttView({
           {brush && (
             <div className="pointer-events-none absolute inset-y-0 right-0 z-30" style={{ left: RAIL_W }}>
               <div
-                className="absolute inset-y-0 border-x-2 border-[#3D8BD0]/60 bg-[#3D8BD0]/10"
+                className="absolute inset-y-0 border-x-2 border-[color:var(--detail-accent,#3D8BD0)]/60 bg-[color:var(--primary-button-bg,#3D8BD0)]/10"
                 style={{
                   left: `${Math.min(brush.a, brush.b) * 100}%`,
                   width: `${Math.abs(brush.b - brush.a) * 100}%`,
                 }}
               >
-                <span className="absolute left-1/2 top-2 -translate-x-1/2 whitespace-nowrap rounded bg-[#1E293B] px-1.5 py-0.5 text-[10px] font-medium text-white shadow-md">
+                <span className="absolute left-1/2 top-2 -translate-x-1/2 whitespace-nowrap rounded bg-[color:var(--tooltip-background-color,#1E293B)] px-1.5 py-0.5 text-[10px] font-medium text-[color:var(--on-fill,#fff)] shadow-md">
                   {fmtDay(new Date(rangeStartMs + Math.min(brush.a, brush.b) * spanMs))} –{' '}
                   {fmtDay(new Date(rangeStartMs + Math.max(brush.a, brush.b) * spanMs))}
                 </span>

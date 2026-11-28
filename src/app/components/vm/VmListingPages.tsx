@@ -54,11 +54,11 @@ const endpointCards = (rows: Ticket[]): StatCard[] => {
   const n = (k: string) => count(rows, k);
   return fmt([
     { label: 'Endpoints', value: rows.length, sub: 'sending scans' },
-    { label: 'With Exploited CVEs', value: n('x_hasKev'), sub: 'attackers are using them today', valueColor: n('x_hasKev') ? '#DC2626' : undefined, filter: is('x_hasKev', 'Yes') },
-    { label: 'With High-Risk CVEs', value: n('x_hasUrgent'), sub: 'zero-day, exploited or likely (P0–P2)', valueColor: n('x_hasUrgent') ? '#EA580C' : undefined, filter: is('x_hasUrgent', 'Yes') },
-    { label: 'With Zero-days', value: n('x_hasZd'), sub: 'exploited, no fix available', valueColor: n('x_hasZd') ? '#B45309' : undefined, filter: is('x_hasZd', 'Yes') },
-    { label: 'Fixes Available', value: sum(rows, 'x_fixes'), sub: 'fix actions across endpoints', valueColor: '#15803D', filter: is('x_hasFixes', 'Yes') },
-    { label: 'Not Scanned in 7 Days', value: n('x_stale'), sub: 'rescan to refresh results', valueColor: n('x_stale') ? '#B45309' : undefined, filter: is('x_stale', 'Yes') },
+    { label: 'With Exploited CVEs', value: n('x_hasKev'), sub: 'attackers are using them today', valueColor: n('x_hasKev') ? 'var(--red-60,#DC2626)' : undefined, filter: is('x_hasKev', 'Yes') },
+    { label: 'With High-Risk CVEs', value: n('x_hasUrgent'), sub: 'zero-day, exploited or likely (P0–P2)', valueColor: n('x_hasUrgent') ? 'var(--orange-65,#EA580C)' : undefined, filter: is('x_hasUrgent', 'Yes') },
+    { label: 'With Zero-days', value: n('x_hasZd'), sub: 'exploited, no fix available', valueColor: n('x_hasZd') ? 'var(--orange-80,#B45309)' : undefined, filter: is('x_hasZd', 'Yes') },
+    { label: 'Fixes Available', value: sum(rows, 'x_fixes'), sub: 'fix actions across endpoints', valueColor: 'var(--green-70,#15803D)', filter: is('x_hasFixes', 'Yes') },
+    { label: 'Not Scanned in 7 Days', value: n('x_stale'), sub: 'rescan to refresh results', valueColor: n('x_stale') ? 'var(--orange-80,#B45309)' : undefined, filter: is('x_stale', 'Yes') },
   ]);
 };
 export function VmEndpointsPage({ onNavigate }: { onNavigate?: (page: string) => void }) {
@@ -75,16 +75,16 @@ export function VmEndpointsPage({ onNavigate }: { onNavigate?: (page: string) =>
   );
   if (view === 'dashboard') {
     return (
-      <div className="flex h-screen bg-[#f9fafb]">
+      <div className="flex h-screen bg-[color:var(--detail-surface,#f9fafb)]">
         <Sidebar activePage="vm-endpoints" onNavigate={onNavigate} />
         <div className="flex min-w-0 flex-1 flex-col overflow-hidden">
           <Header selectedCount={0} />
-          <div className="flex flex-shrink-0 items-center gap-3 border-b border-[#e5e7eb] bg-white px-6 py-3">
-            <h1 className="text-[17px] font-semibold text-[#1E293B]">Endpoints</h1>
+          <div className="flex flex-shrink-0 items-center gap-3 border-b border-[color:var(--detail-border,#e5e7eb)] bg-[color:var(--page-background-color,#fff)] px-6 py-3">
+            <h1 className="text-[17px] font-semibold text-[color:var(--page-text-color,#1E293B)]">Endpoints</h1>
             {switcher}
-            <span className="ml-auto text-[12px] text-[#7B8FA5]">{VM_EP_UIS.find((u) => u.id === ui)?.name} · {rows.length} endpoints</span>
+            <span className="ml-auto text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">{VM_EP_UIS.find((u) => u.id === ui)?.name} · {rows.length} endpoints</span>
           </div>
-          <div className="min-h-0 flex-1 overflow-y-auto bg-[#F6F8FB]">
+          <div className="min-h-0 flex-1 overflow-y-auto bg-[color:var(--detail-surface,#F6F8FB)]">
             <VmEndpointDashboard ui={ui} cards={endpointCards(rows)} onDrill={toList} />
           </div>
         </div>
@@ -132,7 +132,7 @@ type Group = { label: string; value: number; color?: string; blocks: Block[]; fi
 /* The five looks of ONE card (vmCveUi VM_KPI_UIS). Every slice is a button in all of them. */
 const stop = { onKeyDown: (e: React.KeyboardEvent) => e.stopPropagation() };
 const tipOf = (b: Block) => b.tip ?? `Show these ${b.n.toLocaleString()} CVEs`;
-const total = (g: Group) => <div className="mt-1 text-[22px] font-semibold leading-7 tabular-nums text-[#1E293B]" style={g.color ? { color: g.color } : undefined}>{g.value.toLocaleString()}</div>;
+const total = (g: Group) => <div className="mt-1 text-[22px] font-semibold leading-7 tabular-nums text-[color:var(--page-text-color,#1E293B)]" style={g.color ? { color: g.color } : undefined}>{g.value.toLocaleString()}</div>;
 /** A share that keeps a tiny slice visible beside a huge one (5 next to 10,017). */
 const share = (b: Block, all: Block[]) => { const sum = all.reduce((n, x) => n + x.n, 0) || 1; return b.n ? Math.max(b.n / sum, 0.06) : 0; };
 
@@ -146,8 +146,8 @@ function KpiBody({ g, look, onPick }: { g: Group; look: VmKpiUi; onPick: Pick })
       {g.blocks.map((b) => (
         <button key={b.label} type="button" disabled={!b.n} title={tipOf(b)} onClick={pick(b)} {...stop} className="group flex w-full min-w-0 items-center gap-1.5 whitespace-nowrap text-[11.5px] disabled:cursor-default disabled:opacity-50">
           <span className="size-2 flex-shrink-0 rounded-full" style={{ backgroundColor: b.c }} />
-          <span className={`text-left text-[#64748B] group-enabled:group-hover:text-[#3D8BD0] group-enabled:group-hover:underline ${cols ? 'flex-1' : ''}`}>{b.label}</span>
-          <span className="ml-auto flex-shrink-0 pl-1.5 font-semibold tabular-nums text-[#364658]">{b.n.toLocaleString()}</span>
+          <span className={`text-left text-[color:var(--detail-text-secondary,#64748B)] group-enabled:group-hover:text-[color:var(--page-link-color,#3D8BD0)] group-enabled:group-hover:underline ${cols ? 'flex-1' : ''}`}>{b.label}</span>
+          <span className="ml-auto flex-shrink-0 pl-1.5 font-semibold tabular-nums text-[color:var(--detail-text,#364658)]">{b.n.toLocaleString()}</span>
         </button>
       ))}
     </div>
@@ -162,22 +162,22 @@ function KpiBody({ g, look, onPick }: { g: Group; look: VmKpiUi; onPick: Pick })
     return (
       <>
         {numRow(total(g))}
-        {g.note && <div className={`mt-2.5 flex items-center gap-1.5 whitespace-nowrap text-[11.5px] leading-[1.3] text-[#64748B] ${beside ? 'h-2.5' : 'min-h-2.5'}`}><span className="size-2 flex-shrink-0 rounded-full" style={{ backgroundColor: g.value ? (g.color ?? '#94A3B8') : '#CBD5E1' }} />{g.note}</div>}
+        {g.note && <div className={`mt-2.5 flex items-center gap-1.5 whitespace-nowrap text-[11.5px] leading-[1.3] text-[color:var(--detail-text-secondary,#64748B)] ${beside ? 'h-2.5' : 'min-h-2.5'}`}><span className="size-2 flex-shrink-0 rounded-full" style={{ backgroundColor: g.value ? (g.color ?? 'var(--neutral-light,#94A3B8)') : 'var(--border-color-hover,#CBD5E1)' }} />{g.note}</div>}
       </>
     );
   }
   if (!g.blocks.length) {
     return (
       <div className={look === 'd' ? 'mt-2 flex min-h-[108px] flex-col justify-center' : ''}>
-        <div className={`${look === 'd' ? '' : 'mt-1'} text-[28px] font-semibold leading-8 tabular-nums text-[#1E293B]`} style={g.color ? { color: g.color } : undefined}>{g.value.toLocaleString()}</div>
-        {g.note && <div className="mt-1.5 flex items-center gap-1.5 text-[11.5px] text-[#64748B]"><span className="size-2 flex-shrink-0 rounded-full" style={{ backgroundColor: g.value ? (g.color ?? '#94A3B8') : '#CBD5E1' }} />{g.note}</div>}
+        <div className={`${look === 'd' ? '' : 'mt-1'} text-[28px] font-semibold leading-8 tabular-nums text-[color:var(--page-text-color,#1E293B)]`} style={g.color ? { color: g.color } : undefined}>{g.value.toLocaleString()}</div>
+        {g.note && <div className="mt-1.5 flex items-center gap-1.5 text-[11.5px] text-[color:var(--detail-text-secondary,#64748B)]"><span className="size-2 flex-shrink-0 rounded-full" style={{ backgroundColor: g.value ? (g.color ?? 'var(--neutral-light,#94A3B8)') : 'var(--border-color-hover,#CBD5E1)' }} />{g.note}</div>}
       </div>
     );
   }
   /* The rail: ONE rounded bar cut into slices (B, B1 and B2 all draw it — Zeni, 27 Nov 2026: B1 used
      to draw separate rounded pills). */
   const rail = (tips: boolean) => (
-    <div className="mt-2.5 flex h-2.5 gap-px overflow-hidden rounded-full bg-[#EEF2F6]">
+    <div className="mt-2.5 flex h-2.5 gap-px overflow-hidden rounded-full bg-[color:var(--detail-segment-active-bg,#EEF2F6)]">
       {g.blocks.filter((b) => b.n).map((b) => tips ? (
         <Tooltip key={b.label} delayDuration={0}>
           <TooltipTrigger asChild>
@@ -197,10 +197,10 @@ function KpiBody({ g, look, onPick }: { g: Group; look: VmKpiUi; onPick: Pick })
   /* B4 = bare figures split by a hairline · B5 = filled tiles · B6 = outlined boxes */
   const figs = (list: Fig[]) => {
     const cls = look === 'b4' ? 'px-3 text-right first:pl-0 last:pr-0'
-      : `min-w-[58px] rounded-md px-2.5 py-1 text-center transition-shadow enabled:hover:shadow-[0_0_0_1.5px_#3D8BD0] ${look === 'b6' ? 'border border-[#E2E8F0] bg-white' : ''}`;
+      : `min-w-[58px] rounded-md px-2.5 py-1 text-center transition-shadow enabled:hover:shadow-[0_0_0_1.5px_var(--detail-accent,#3D8BD0)] ${look === 'b6' ? 'border border-[color:var(--detail-border,#E2E8F0)] bg-[color:var(--page-background-color,#fff)]' : ''}`;
     return (
-      <div className={`flex items-end ${look === 'b4' ? 'divide-x divide-[#E5E7EB]' : 'gap-1.5'}`}>
-        {list.map((k) => figBtn(k, cls, <><b className="block text-[15px] font-semibold leading-5 tabular-nums" style={{ color: k.fg ?? '#1E293B' }}>{k.n.toLocaleString()}</b><span className="block whitespace-nowrap text-[10.5px] leading-[14px] text-[#64748B] group-enabled:group-hover:text-[#3D8BD0]">{k.label}</span></>, look === 'b5' ? { backgroundColor: k.bg ?? '#F1F5F9' } : undefined))}
+      <div className={`flex items-end ${look === 'b4' ? 'divide-x divide-[color:var(--detail-border,#E5E7EB)]' : 'gap-1.5'}`}>
+        {list.map((k) => figBtn(k, cls, <><b className="block text-[15px] font-semibold leading-5 tabular-nums" style={{ color: k.fg ?? 'var(--page-text-color,#1E293B)' }}>{k.n.toLocaleString()}</b><span className="block whitespace-nowrap text-[10.5px] leading-[14px] text-[color:var(--detail-text-secondary,#64748B)] group-enabled:group-hover:text-[color:var(--detail-accent,#3D8BD0)]">{k.label}</span></>, look === 'b5' ? { backgroundColor: k.bg ?? 'var(--detail-segment-active-bg,#F1F5F9)' } : undefined))}
       </div>
     );
   };
@@ -210,19 +210,19 @@ function KpiBody({ g, look, onPick }: { g: Group; look: VmKpiUi; onPick: Pick })
       <>
         {numRow(
           <div className="mt-1 flex items-baseline gap-1.5">
-            <span className="text-[22px] font-semibold leading-7 tabular-nums text-[#1E293B]">{f.done.toLocaleString()}</span>
-            <span className="text-[12.5px] tabular-nums text-[#7B8FA5]">of {f.all.toLocaleString()}</span>
+            <span className="text-[22px] font-semibold leading-7 tabular-nums text-[color:var(--page-text-color,#1E293B)]">{f.done.toLocaleString()}</span>
+            <span className="text-[12.5px] tabular-nums text-[color:var(--detail-text-muted,#7B8FA5)]">of {f.all.toLocaleString()}</span>
           </div>,
           /* B4–B6: "with no fix" is the figure beside the total, so the card ends at its bar like the others */
-          beside ? figs([{ label: 'with no fix', n: none, rules: g.filter ?? [], tip: `Show the ${none.toLocaleString()} CVEs with no fix`, bg: '#FFFAEB', fg: '#B45309' }]) : undefined,
+          beside ? figs([{ label: 'with no fix', n: none, rules: g.filter ?? [], tip: `Show the ${none.toLocaleString()} CVEs with no fix`, bg: 'var(--detail-tag-warning-bg,#FFFAEB)', fg: 'var(--detail-tag-warning-text,#B45309)' }]) : undefined,
         )}
-        <div className="mt-2.5 flex h-2.5 overflow-hidden rounded-full bg-[#E5E7EB]">
-          <button type="button" title={`Show the ${f.done.toLocaleString()} CVEs with a fix`} onClick={(ev) => { ev.stopPropagation(); onPick(f.doneRules); }} {...stop} style={{ width: `${f.all ? (f.done / f.all) * 100 : 0}%` }} className="h-full rounded-full bg-[#16A34A] transition-opacity hover:opacity-80" />
-          <button type="button" title={`Show the ${none.toLocaleString()} CVEs with no fix`} onClick={(ev) => { ev.stopPropagation(); onPick(g.filter ?? []); }} {...stop} className="h-full flex-1 transition-colors hover:bg-[#CBD5E1]" />
+        <div className="mt-2.5 flex h-2.5 overflow-hidden rounded-full bg-[color:var(--neutral-lighter,#E5E7EB)]">
+          <button type="button" title={`Show the ${f.done.toLocaleString()} CVEs with a fix`} onClick={(ev) => { ev.stopPropagation(); onPick(f.doneRules); }} {...stop} style={{ width: `${f.all ? (f.done / f.all) * 100 : 0}%` }} className="h-full rounded-full bg-[color:var(--green-60-fill,#16A34A)] transition-opacity hover:opacity-80" />
+          <button type="button" title={`Show the ${none.toLocaleString()} CVEs with no fix`} onClick={(ev) => { ev.stopPropagation(); onPick(g.filter ?? []); }} {...stop} className="h-full flex-1 transition-colors hover:bg-[color:var(--border-color-hover,#CBD5E1)]" />
         </div>
         {!beside && <div className="mt-2.5 flex items-center justify-between gap-3">
-          <button type="button" onClick={(ev) => { ev.stopPropagation(); onPick(f.doneRules); }} {...stop} className="group flex items-center gap-1.5 text-[12px]"><span className="size-2 rounded-full bg-[#16A34A]" /><span className="text-[#64748B] group-hover:text-[#3D8BD0] group-hover:underline">{f.label}</span></button>
-          <button type="button" disabled={!none} onClick={(ev) => { ev.stopPropagation(); onPick(g.filter ?? []); }} {...stop} className="group flex items-baseline gap-1.5 text-[12px] disabled:cursor-default"><b className="text-[13px] font-semibold tabular-nums text-[#B45309]">{none.toLocaleString()}</b><span className="text-[#64748B] group-enabled:group-hover:text-[#3D8BD0] group-enabled:group-hover:underline">with no fix</span></button>
+          <button type="button" onClick={(ev) => { ev.stopPropagation(); onPick(f.doneRules); }} {...stop} className="group flex items-center gap-1.5 text-[12px]"><span className="size-2 rounded-full bg-[color:var(--green-60-fill,#16A34A)]" /><span className="text-[color:var(--detail-text-secondary,#64748B)] group-hover:text-[color:var(--page-link-color,#3D8BD0)] group-hover:underline">{f.label}</span></button>
+          <button type="button" disabled={!none} onClick={(ev) => { ev.stopPropagation(); onPick(g.filter ?? []); }} {...stop} className="group flex items-baseline gap-1.5 text-[12px] disabled:cursor-default"><b className="text-[13px] font-semibold tabular-nums text-[color:var(--detail-tag-warning-text,#B45309)]">{none.toLocaleString()}</b><span className="text-[color:var(--detail-text-secondary,#64748B)] group-enabled:group-hover:text-[color:var(--page-link-color,#3D8BD0)] group-enabled:group-hover:underline">with no fix</span></button>
         </div>}
       </>
     );
@@ -242,7 +242,7 @@ function KpiBody({ g, look, onPick }: { g: Group; look: VmKpiUi; onPick: Pick })
         {total(g)}
         {rail(true)}
         <div className="mt-2.5 flex flex-wrap gap-x-5 gap-y-1">
-          {crit.map((k) => critBtn(k, 'flex items-center gap-1.5 whitespace-nowrap text-[12px]', <><span className="size-2 flex-shrink-0 rounded-full" style={{ backgroundColor: k.dot ?? k.fg ?? '#94A3B8' }} /><span className="text-[#64748B] group-enabled:group-hover:text-[#3D8BD0] group-enabled:group-hover:underline">{k.label}</span><b className="text-[13px] font-semibold tabular-nums text-[#1E293B]">{k.n.toLocaleString()}</b></>))}
+          {crit.map((k) => critBtn(k, 'flex items-center gap-1.5 whitespace-nowrap text-[12px]', <><span className="size-2 flex-shrink-0 rounded-full" style={{ backgroundColor: k.dot ?? k.fg ?? 'var(--neutral-light,#94A3B8)' }} /><span className="text-[color:var(--detail-text-secondary,#64748B)] group-enabled:group-hover:text-[color:var(--page-link-color,#3D8BD0)] group-enabled:group-hover:underline">{k.label}</span><b className="text-[13px] font-semibold tabular-nums text-[color:var(--page-text-color,#1E293B)]">{k.n.toLocaleString()}</b></>))}
         </div>
       </>
     );
@@ -253,7 +253,7 @@ function KpiBody({ g, look, onPick }: { g: Group; look: VmKpiUi; onPick: Pick })
         {total(g)}
         {rail(true)}
         <div className="mt-2.5 flex flex-wrap gap-1.5">
-          {crit.map((k) => critBtn(k, 'inline-flex h-6 items-center gap-1.5 whitespace-nowrap rounded-sm px-2 text-[11.5px] font-medium transition-shadow enabled:hover:shadow-[0_0_0_1.5px_#3D8BD0]', <>{k.label}<b className="text-[12.5px] font-semibold tabular-nums">{k.n.toLocaleString()}</b></>, { backgroundColor: k.bg ?? '#F1F5F9', color: k.fg ?? '#364658' }))}
+          {crit.map((k) => critBtn(k, 'inline-flex h-6 items-center gap-1.5 whitespace-nowrap rounded-sm px-2 text-[11.5px] font-medium transition-shadow enabled:hover:shadow-[0_0_0_1.5px_var(--detail-accent,#3D8BD0)]', <>{k.label}<b className="text-[12.5px] font-semibold tabular-nums">{k.n.toLocaleString()}</b></>, { backgroundColor: k.bg ?? '#F1F5F9', color: k.fg ?? 'var(--detail-text,#364658)' }))}
         </div>
       </>
     );
@@ -290,10 +290,10 @@ function KpiBody({ g, look, onPick }: { g: Group; look: VmKpiUi; onPick: Pick })
         {total(g)}
         <div className="mt-2 min-h-[116px] space-y-1">
           {g.blocks.map((b) => (
-            <button key={b.label} type="button" disabled={!b.n} title={tipOf(b)} onClick={pick(b)} {...stop} className="group flex w-full items-center gap-2 rounded px-1 py-0.5 text-left transition-colors enabled:hover:bg-[#F5F7FA] disabled:cursor-default disabled:opacity-50">
-              <span className="w-[76px] flex-shrink-0 whitespace-nowrap text-[11.5px] text-[#64748B]">{b.label}</span>
-              <span className="h-1.5 min-w-0 flex-1 overflow-hidden rounded-full bg-[#EEF2F6]"><i className="block h-full rounded-full" style={{ width: `${b.n ? Math.max(4, (Math.log(b.n + 1) / Math.log(max + 1)) * 100) : 0}%`, backgroundColor: b.c }} /></span>
-              <span className="w-[46px] flex-shrink-0 text-right text-[12px] font-semibold tabular-nums text-[#364658]">{b.n.toLocaleString()}</span>
+            <button key={b.label} type="button" disabled={!b.n} title={tipOf(b)} onClick={pick(b)} {...stop} className="group flex w-full items-center gap-2 rounded px-1 py-0.5 text-left transition-colors enabled:hover:bg-[color:var(--detail-surface,#F5F7FA)] disabled:cursor-default disabled:opacity-50">
+              <span className="w-[76px] flex-shrink-0 whitespace-nowrap text-[11.5px] text-[color:var(--detail-text-secondary,#64748B)]">{b.label}</span>
+              <span className="h-1.5 min-w-0 flex-1 overflow-hidden rounded-full bg-[color:var(--detail-segment-active-bg,#EEF2F6)]"><i className="block h-full rounded-full" style={{ width: `${b.n ? Math.max(4, (Math.log(b.n + 1) / Math.log(max + 1)) * 100) : 0}%`, backgroundColor: b.c }} /></span>
+              <span className="w-[46px] flex-shrink-0 text-right text-[12px] font-semibold tabular-nums text-[color:var(--detail-text,#364658)]">{b.n.toLocaleString()}</span>
             </button>
           ))}
         </div>
@@ -310,7 +310,7 @@ function KpiBody({ g, look, onPick }: { g: Group; look: VmKpiUi; onPick: Pick })
             <circle cx="20" cy="20" r="15" fill="none" stroke="#EEF2F6" strokeWidth="6" />
             {live.map((b) => { const len = (share(b, g.blocks) / sum) * R, off = -acc; acc += len; return <circle key={b.label} cx="20" cy="20" r="15" fill="none" stroke={b.c} strokeWidth="6" strokeDasharray={`${Math.max(len - 0.6, 0.6)} ${R}`} strokeDashoffset={off} className="cursor-pointer transition-opacity hover:opacity-75" onClick={pick(b)}><title>{`${b.label}: ${b.n.toLocaleString()}`}</title></circle>; })}
           </svg>
-          <span className="pointer-events-none absolute inset-0 flex items-center justify-center text-[13px] font-semibold tabular-nums" style={{ color: g.color ?? '#1E293B' }}>{g.value >= 10000 ? `${(g.value / 1000).toFixed(1)}k` : g.value.toLocaleString()}</span>
+          <span className="pointer-events-none absolute inset-0 flex items-center justify-center text-[13px] font-semibold tabular-nums" style={{ color: g.color ?? 'var(--page-text-color,#1E293B)' }}>{g.value >= 10000 ? `${(g.value / 1000).toFixed(1)}k` : g.value.toLocaleString()}</span>
         </div>
         {legend(true)}
       </div>
@@ -323,8 +323,8 @@ function KpiBody({ g, look, onPick }: { g: Group; look: VmKpiUi; onPick: Pick })
       <div className="mt-2 flex gap-1.5">
         {g.blocks.map((b) => (
           <button key={b.label} type="button" disabled={!b.n} title={tipOf(b)} onClick={pick(b)} {...stop} className="group min-w-0 flex-1 text-center disabled:cursor-default">
-            <span className="block whitespace-nowrap rounded px-0.5 py-1.5 text-[12px] font-semibold tabular-nums transition-shadow group-enabled:group-hover:shadow-[0_0_0_1.5px_#3D8BD0]" style={{ backgroundColor: b.n ? b.bg : '#F8FAFC', color: b.n ? b.fg : '#94A3B8' }}>{b.n.toLocaleString()}</span>
-            <span className="mt-1 block truncate text-[10.5px] text-[#64748B]">{b.label}</span>
+            <span className="block whitespace-nowrap rounded px-0.5 py-1.5 text-[12px] font-semibold tabular-nums transition-shadow group-enabled:group-hover:shadow-[0_0_0_1.5px_var(--detail-accent,#3D8BD0)]" style={{ backgroundColor: b.n ? b.bg : 'var(--detail-surface,#F8FAFC)', color: b.n ? b.fg : 'var(--detail-text-faint,#94A3B8)' }}>{b.n.toLocaleString()}</span>
+            <span className="mt-1 block truncate text-[10.5px] text-[color:var(--detail-text-secondary,#64748B)]">{b.label}</span>
           </button>
         ))}
       </div>
@@ -334,17 +334,17 @@ function KpiBody({ g, look, onPick }: { g: Group; look: VmKpiUi; onPick: Pick })
 /** Look E — the five groups in ONE compact band: a title, its total, and its slices as chips. */
 function KpiStrip({ groups, onPick }: { groups: Group[]; onPick: Pick }) {
   return (
-    <div className="mt-1 flex flex-wrap gap-y-3 divide-x divide-[#E5E7EB]">
+    <div className="mt-1 flex flex-wrap gap-y-3 divide-x divide-[color:var(--detail-border,#E5E7EB)]">
       {groups.map((g) => (
         <div key={g.label} className="min-w-[230px] flex-1 px-4 first:pl-0 last:pr-0">
           <button type="button" title={g.hint} onClick={(e) => { e.stopPropagation(); onPick(g.filter ?? []); }} {...stop} className="group flex items-baseline gap-2 text-left">
-            <span className="text-[18px] font-semibold leading-6 tabular-nums" style={{ color: g.color ?? '#1E293B' }}>{g.value.toLocaleString()}</span>
-            <span className="text-[12px] text-[#64748B] group-hover:text-[#3D8BD0] group-hover:underline">{g.label}</span>
+            <span className="text-[18px] font-semibold leading-6 tabular-nums" style={{ color: g.color ?? 'var(--page-text-color,#1E293B)' }}>{g.value.toLocaleString()}</span>
+            <span className="text-[12px] text-[color:var(--detail-text-secondary,#64748B)] group-hover:text-[color:var(--page-link-color,#3D8BD0)] group-hover:underline">{g.label}</span>
           </button>
           <div className="mt-1.5 flex flex-wrap gap-1">
             {g.blocks.map((b) => (
               <button key={b.label} type="button" disabled={!b.n} title={tipOf(b)} onClick={(e) => { e.stopPropagation(); onPick(b.rules); }} {...stop}
-                className="inline-flex h-6 items-center gap-1 rounded-sm px-1.5 text-[11.5px] transition-shadow enabled:hover:shadow-[0_0_0_1.5px_#3D8BD0] disabled:cursor-default disabled:opacity-50" style={{ backgroundColor: b.bg, color: b.fg }}>
+                className="inline-flex h-6 items-center gap-1 rounded-sm px-1.5 text-[11.5px] transition-shadow enabled:hover:shadow-[0_0_0_1.5px_var(--detail-accent,#3D8BD0)] disabled:cursor-default disabled:opacity-50" style={{ backgroundColor: b.bg, color: b.fg }}>
                 {b.label}<b className="font-semibold tabular-nums">{b.n.toLocaleString()}</b>
               </button>
             ))}
@@ -364,30 +364,30 @@ const cveGroups = (rows: Ticket[]): Group[] => {
   const zd = of((t) => has(t, 'x_zd')), zdFixed = of((t) => has(t, 'x_wasZd'));
   const band = (b: string) => of((t) => has(t, 'x_epssBand', b));
   const likely = band(EPSS_BANDS[0].label) + band(EPSS_BANDS[1].label);
-  const RED = [['#F4A6A0', '#7A271A', '#B42318'], ['#F8C4BF', '#912018', '#E0584C'], ['#FBDAD7', '#B42318', '#F0948B'], ['#FEECEA', '#B42318', '#F8C4BF']];
+  const RED = [['var(--red-30,#F4A6A0)', 'var(--detail-tag-danger-text,#7A271A)', 'var(--detail-tag-danger-text,#B42318)'], ['var(--red-20,#F8C4BF)', 'var(--detail-tag-danger-text,#912018)', 'var(--red-50,#E0584C)'], ['var(--red-20,#FBDAD7)', 'var(--detail-tag-danger-text,#B42318)', 'var(--red-40,#F0948B)'], ['var(--detail-tag-danger-bg,#FEECEA)', 'var(--detail-tag-danger-text,#B42318)', 'var(--red-20,#F8C4BF)']];
   return [
     { label: 'Distinct CVEs by Priority', value: rows.length, hint: 'Show every detected CVE',
       crit: (['P0', 'P1'] as const).map((p) => ({ label: p, n: of((t) => has(t, 'x_prio', p)), rules: [r1('x_prio', p)], bg: PRIO_TONE[p].bg, fg: PRIO_TONE[p].text, dot: PRIO_COLOR[p] })),
       blocks: PRIOS.map((p) => ({ label: p, n: of((t) => has(t, 'x_prio', p)), bg: PRIO_TONE[p].bg, fg: PRIO_TONE[p].text, c: PRIO_COLOR[p], rules: [r1('x_prio', p)] })) },
-    { label: 'Exploited in the Wild, by Time Public', value: wild.length, color: wild.length ? '#DC2626' : undefined, hint: 'Show the CVEs being exploited', filter: [r1('x_wild', 'Yes')],
+    { label: 'Exploited in the Wild, by Time Public', value: wild.length, color: wild.length ? 'var(--red-60,#DC2626)' : undefined, hint: 'Show the CVEs being exploited', filter: [r1('x_wild', 'Yes')],
       crit: [
-        { label: '>90 days', n: wild.filter((t) => has(t, 'x_pubAge', PUB_AGE_BANDS[0])).length, rules: [r1('x_wild', 'Yes'), r1('x_pubAge', PUB_AGE_BANDS[0])], tip: 'Exploited, and public for more than 90 days', bg: '#FEE4E2', fg: '#912018', dot: RED[0][2] },
-        { label: '30–90 days', n: wild.filter((t) => has(t, 'x_pubAge', PUB_AGE_BANDS[1]) || has(t, 'x_pubAge', PUB_AGE_BANDS[2])).length, rules: [r1('x_wild', 'Yes'), r1('x_pubAge', PUB_AGE_BANDS[1], PUB_AGE_BANDS[2])], tip: 'Exploited, and public for 30 to 90 days', bg: '#FEF3F2', fg: '#B42318', dot: RED[1][2] },
+        { label: '>90 days', n: wild.filter((t) => has(t, 'x_pubAge', PUB_AGE_BANDS[0])).length, rules: [r1('x_wild', 'Yes'), r1('x_pubAge', PUB_AGE_BANDS[0])], tip: 'Exploited, and public for more than 90 days', bg: 'var(--detail-tag-danger-bg,#FEE4E2)', fg: 'var(--detail-tag-danger-text,#912018)', dot: RED[0][2] },
+        { label: '30–90 days', n: wild.filter((t) => has(t, 'x_pubAge', PUB_AGE_BANDS[1]) || has(t, 'x_pubAge', PUB_AGE_BANDS[2])).length, rules: [r1('x_wild', 'Yes'), r1('x_pubAge', PUB_AGE_BANDS[1], PUB_AGE_BANDS[2])], tip: 'Exploited, and public for 30 to 90 days', bg: 'var(--detail-tag-danger-bg,#FEF3F2)', fg: 'var(--detail-tag-danger-text,#B42318)', dot: RED[1][2] },
       ],
       blocks: PUB_AGE_BANDS.map((b, i) => ({ label: ['>90d', '60–90d', '30–60d', '<30d'][i], n: wild.filter((t) => has(t, 'x_pubAge', b)).length, bg: RED[i][0], fg: RED[i][1], c: RED[i][2], rules: [r1('x_wild', 'Yes'), r1('x_pubAge', b)], tip: `Exploited, and public for ${b.toLowerCase()}` })) },
-    { label: 'Zero-days', value: zd, color: zd ? '#DC2626' : undefined, hint: 'Show the zero-days', filter: [r1('x_zd', 'Yes')],
+    { label: 'Zero-days', value: zd, color: zd ? 'var(--red-60,#DC2626)' : undefined, hint: 'Show the zero-days', filter: [r1('x_zd', 'Yes')],
       /* ⚠️ No split (Zeni, 26 Nov 2026): a zero-day is one count. The card shows the number and one line. */
       blocks: [], note: 'Exploited in the wild, with no patch yet' },
-    { label: 'No Fix Yet, by Priority', value: noFix.length, color: noFix.length ? '#B45309' : undefined, hint: 'Show the CVEs with no fix yet', filter: [r1('x_patchAvail', 'No')],
+    { label: 'No Fix Yet, by Priority', value: noFix.length, color: noFix.length ? 'var(--orange-80,#B45309)' : undefined, hint: 'Show the CVEs with no fix yet', filter: [r1('x_patchAvail', 'No')],
       fix: { done: rows.length - noFix.length, all: rows.length, label: 'have a fix', doneRules: [r1('x_patchAvail', 'Yes')] },
       blocks: [
-        { label: 'P0–P2', n: noFix.filter((t) => has(t, 'x_urgentYN')).length, bg: '#FEE4E2', fg: '#912018', c: '#DC2626', rules: [r1('x_patchAvail', 'No'), r1('x_prio', 'P0', 'P1', 'P2')], tip: 'Urgent and nothing to deploy: needs mitigation' },
+        { label: 'P0–P2', n: noFix.filter((t) => has(t, 'x_urgentYN')).length, bg: 'var(--detail-tag-danger-bg,#FEE4E2)', fg: 'var(--detail-tag-danger-text,#912018)', c: 'var(--red-60,#DC2626)', rules: [r1('x_patchAvail', 'No'), r1('x_prio', 'P0', 'P1', 'P2')], tip: 'Urgent and nothing to deploy: needs mitigation' },
         { label: 'P3', n: noFix.filter((t) => has(t, 'x_prio', 'P3')).length, bg: PRIO_TONE.P3.bg, fg: PRIO_TONE.P3.text, c: PRIO_COLOR.P3, rules: [r1('x_patchAvail', 'No'), r1('x_prio', 'P3')] },
         { label: 'P4', n: noFix.filter((t) => has(t, 'x_prio', 'P4')).length, bg: PRIO_TONE.P4.bg, fg: PRIO_TONE.P4.text, c: PRIO_COLOR.P4, rules: [r1('x_patchAvail', 'No'), r1('x_prio', 'P4')] },
       ] },
-    { label: 'Likely Exploited (EPSS 10%+)', value: likely, color: likely ? '#C4320A' : undefined, hint: 'Show the CVEs with an EPSS score of 10% or more', filter: [r1('x_epssBand', EPSS_BANDS[0].label, EPSS_BANDS[1].label)],
-      crit: [{ label: 'EPSS 50%+', n: band(EPSS_BANDS[0].label), rules: [r1('x_epssBand', EPSS_BANDS[0].label)], tip: 'EPSS score of 50% or more', bg: '#FEE4E2', fg: '#912018', dot: '#B42318' }],
-      blocks: EPSS_BANDS.map((b, i) => ({ label: ['50%+', '10–50%', '1–10%', '<1%'][i], n: band(b.label), bg: ['#F8C4BF', '#FBDAD7', '#FFEAD5', '#F2F4F7'][i], fg: ['#912018', '#B42318', '#C4320A', '#475467'][i], c: ['#B42318', '#EF6820', '#F5B041', '#CBD5E1'][i], rules: [r1('x_epssBand', b.label)], tip: `EPSS: ${b.label.toLowerCase()}` })) },
+    { label: 'Likely Exploited (EPSS 10%+)', value: likely, color: likely ? 'var(--detail-tag-danger-text,#C4320A)' : undefined, hint: 'Show the CVEs with an EPSS score of 10% or more', filter: [r1('x_epssBand', EPSS_BANDS[0].label, EPSS_BANDS[1].label)],
+      crit: [{ label: 'EPSS 50%+', n: band(EPSS_BANDS[0].label), rules: [r1('x_epssBand', EPSS_BANDS[0].label)], tip: 'EPSS score of 50% or more', bg: 'var(--detail-tag-danger-bg,#FEE4E2)', fg: 'var(--detail-tag-danger-text,#912018)', dot: 'var(--detail-tag-danger-text,#B42318)' }],
+      blocks: EPSS_BANDS.map((b, i) => ({ label: ['50%+', '10–50%', '1–10%', '<1%'][i], n: band(b.label), bg: ['var(--red-20,#F8C4BF)', 'var(--red-20,#FBDAD7)', 'var(--detail-tag-warning-bg,#FFEAD5)', '#F2F4F7'][i], fg: ['var(--detail-tag-danger-text,#912018)', 'var(--detail-tag-danger-text,#B42318)', 'var(--detail-tag-danger-text,#C4320A)', '#475467'][i], c: ['var(--detail-tag-danger-text,#B42318)', 'var(--orange-65,#EF6820)', 'var(--yellow-60,#F5B041)', '#CBD5E1'][i], rules: [r1('x_epssBand', b.label)], tip: `EPSS: ${b.label.toLowerCase()}` })) },
   ];
 };
 /* Split KPI cards: each card is a TOTAL plus the slices it divides into, and both are doors — the
@@ -421,16 +421,16 @@ export function VmCvesPage({ onNavigate }: { onNavigate?: (page: string) => void
   );
   if (view === 'dashboard') {
     return (
-      <div className="flex h-screen bg-[#f9fafb]">
+      <div className="flex h-screen bg-[color:var(--detail-surface,#f9fafb)]">
         <Sidebar activePage="vm-cves" onNavigate={onNavigate} />
         <div className="flex min-w-0 flex-1 flex-col overflow-hidden">
           <Header selectedCount={0} />
-          <div className="flex flex-shrink-0 items-center gap-3 border-b border-[#e5e7eb] bg-white px-6 py-3">
-            <h1 className="text-[17px] font-semibold text-[#1E293B]">Detected Vulnerabilities</h1>
+          <div className="flex flex-shrink-0 items-center gap-3 border-b border-[color:var(--detail-border,#e5e7eb)] bg-[color:var(--page-background-color,#fff)] px-6 py-3">
+            <h1 className="text-[17px] font-semibold text-[color:var(--page-text-color,#1E293B)]">Detected Vulnerabilities</h1>
             {switcher}
-            <span className="ml-auto text-[12px] text-[#7B8FA5]">{VM_CVE_UIS.find((u) => u.id === ui)?.name} · {rows.length.toLocaleString()} CVEs on {VM_ENDPOINTS.length} endpoints</span>
+            <span className="ml-auto text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">{VM_CVE_UIS.find((u) => u.id === ui)?.name} · {rows.length.toLocaleString()} CVEs on {VM_ENDPOINTS.length} endpoints</span>
           </div>
-          <div className="min-h-0 flex-1 overflow-y-auto bg-[#F6F8FB]">
+          <div className="min-h-0 flex-1 overflow-y-auto bg-[color:var(--detail-surface,#F6F8FB)]">
             <VmCveDashboard ui={ui} funnel={funnel} cards={cards} onDrill={toList} />
           </div>
         </div>
@@ -469,10 +469,10 @@ const fixCards = (rows: Ticket[]): StatCard[] => {
   const urgent = count(rows, 'x_urgentYN'), kev = count(rows, 'x_hasKev');
   return fmt([
     { label: 'Patches', value: rows.length, sub: `${sum(rows, 'x_totalCves').toLocaleString()} CVE fixes in all` },
-    { label: 'Urgent', value: urgent, sub: 'resolve zero-day, exploited or likely CVEs', valueColor: urgent ? '#DC2626' : undefined, filter: is('x_urgentYN', 'Yes') },
-    { label: 'Fix Exploited CVEs', value: kev, sub: 'resolve CVEs in CISA KEV', valueColor: kev ? '#DC2626' : undefined, filter: is('x_hasKev', 'Yes') },
-    { label: 'Microsoft Updates', value: cat('Security Updates'), sub: 'security updates (KB)', valueColor: '#3D8BD0', filter: is('x_category', 'Security Updates') },
-    { label: 'Software Upgrades', value: cat('Software Upgrade'), sub: 'upgrade to a fixed version', valueColor: cat('Software Upgrade') ? '#15803D' : undefined, filter: is('x_category', 'Software Upgrade') },
+    { label: 'Urgent', value: urgent, sub: 'resolve zero-day, exploited or likely CVEs', valueColor: urgent ? 'var(--red-60,#DC2626)' : undefined, filter: is('x_urgentYN', 'Yes') },
+    { label: 'Fix Exploited CVEs', value: kev, sub: 'resolve CVEs in CISA KEV', valueColor: kev ? 'var(--red-60,#DC2626)' : undefined, filter: is('x_hasKev', 'Yes') },
+    { label: 'Microsoft Updates', value: cat('Security Updates'), sub: 'security updates (KB)', valueColor: 'var(--detail-accent,#3D8BD0)', filter: is('x_category', 'Security Updates') },
+    { label: 'Software Upgrades', value: cat('Software Upgrade'), sub: 'upgrade to a fixed version', valueColor: cat('Software Upgrade') ? 'var(--green-70,#15803D)' : undefined, filter: is('x_category', 'Software Upgrade') },
   ]);
 };
 export function VmVulnerabilitiesPage({ onNavigate }: { onNavigate?: (page: string) => void }) {

@@ -23,11 +23,11 @@ export const SEVERITIES: Severity[] = ['Critical', 'High', 'Medium', 'Low', 'Inf
 
 /** Tinted pill — the same tones the Detected CVEs listing uses, plus Info. */
 export const SEVERITY_PILL: Record<Severity, { bg: string; text: string; bar: string }> = {
-  Critical: { bg: '#FEF3F2', text: '#B42318', bar: '#EF4444' },
-  High: { bg: '#FFF4ED', text: '#C4320A', bar: '#F97316' },
-  Medium: { bg: '#FFFAEB', text: '#B54708', bar: '#EAB308' },
-  Low: { bg: '#F2F4F7', text: '#475467', bar: '#22C55E' },
-  Info: { bg: '#EFF8FF', text: '#175CD3', bar: '#3D8BD0' },
+  Critical: { bg: 'var(--detail-tag-danger-bg,#FEF3F2)', text: 'var(--detail-tag-danger-text,#B42318)', bar: '#EF4444' },
+  High: { bg: 'var(--detail-tag-warning-bg,#FFF4ED)', text: 'var(--detail-tag-danger-text,#C4320A)', bar: '#F97316' },
+  Medium: { bg: 'var(--detail-tag-warning-bg,#FFFAEB)', text: 'var(--detail-tag-warning-text,#B54708)', bar: '#EAB308' },
+  Low: { bg: 'var(--detail-segment-active-bg,#F2F4F7)', text: 'var(--detail-text-secondary,#475467)', bar: '#22C55E' },
+  Info: { bg: 'var(--detail-pill-bg,#EFF8FF)', text: 'var(--detail-accent,#175CD3)', bar: '#3D8BD0' },
 };
 
 export interface RuleCondition {

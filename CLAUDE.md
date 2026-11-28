@@ -2893,6 +2893,24 @@ A high-fidelity UI prototype of the Motadata ServiceOps ITSM product — list pa
 
 - **User Surveys — the Emails field is ONE search-or-add box (13 Oct 2026, Zeni — FINAL; supersedes every earlier note about the popup's Add button, search mode, hint line, count line and the 3-chip read-out).** User testing found add and search could not be used together, so four designs were built behind header tabs, and Zeni then specified this one; the tabs and the other three are DELETED. **The popup** (`EmailsPopup` in `CreateUserSurveyPanel.tsx`) has ONE input with its icon INSIDE the right end: while the typed text still matches an added email it is a SEARCH — a plain grey magnifier (no border, not a button), the list narrows, matched characters are marked YELLOW (`<mark>` #FDE68A) and rows are sorted best-first (starts-with, then earliest match, then shortest); once it matches nothing the magnifier becomes a filled blue **+** button (click or Enter adds). ⚠️ A COMPLETE new address always gets the + even when it is a substring of an added one (`a@x.com` vs `anna@x.com`) — `adding = typed && !exists && (no matches || complete || multi-paste)`. An exact match of an added email stays a search ("Already added — shown below."). A new email lands FIRST, the box clears and keeps focus. ⚠️ Focus on open waits for `pos` (the input does not exist until the popup is placed) — it silently never focused before. One hint line under the box changes with the state; an error replaces it. When nothing matches, the Emails title + list are not rendered at all (no empty block). ⚠️ **No count line** ("N of 500 emails added" was removed on request); the list is title (bold 14px **Emails** + Clear all) → rows, no dividers. **The field** (`EmailsField`, `data-emails-field`) shows ONE chip (the newest) + a `+N` number; hovering the number shows a Radix tooltip listing the others (12, then "+N more"). ⚠️ While the popup is open the field keeps a plain grey border — two blue rings read as two focused fields; it shows blue only on `focus-visible` (keyboard). ⚠️ **4px corners in this panel**: `inputCls` is a local copy of FormRuleControls' with `rounded-md` → `rounded`, and every `RuleSelect` gets `className="!rounded"` — the ticket detail page's radius. The shared FormRuleControls (Form Rules, 6px per its Figma) is untouched; `ImportEmailsPanel` was not re-checked against the 4px rule.
 
+- **Detail pages now follow ronak-patel's design (27 Nov 2026, Zeni).** Every detail drawer (Change, Release, Problem,
+  Request V2, the 8 asset/procurement pages, CMDB, Patch, Patch Deployment, Endpoint, Vulnerability, Detected CVE, plus
+  Knowledge/Task/Report/Package/Registry/Project) and the shared right panel (`TicketPropertiesPanel`,
+  `TicketFieldsAccordion`, `AssetFields`, `AdditionalFieldsAccordion`, `SystemFieldsRenderer`, `RelationsTabContent`,
+  `HeaderCopyButton`, `TicketDetailsOnboarding` + new `onboardingSteps.tsx`, `AISummary`, the patch tabs) were taken from
+  `upstream/main` f8e6271. The comparison that drove it: https://claude.ai/artifact/EYgSRKP4QuHfGFTtL41YPo.
+  ⚠️ **OUR features were re-added on top, marked `OURS` in comments** — keep them when re-syncing: the paused-deployment
+  chip/banner (V5)/menu/audit events + `deploymentStatus` (Patch Deployment), the BOM tab + CI pill (Endpoint) and the
+  CMDB link / Cosigned rows (`AssetFields` ENDPOINT_FIELDS), the Warranty + EOSL lifecycle cards (Hardware AST-001…005),
+  the new Vulnerability module's hooks in `VulnerabilityDrawer` (`vmFixId`, `vmOverview`, lazy `VmFix*` tabs,
+  `patchFieldValues`), the panel's `topSlot`/`belowSearchSlot`. `HeaderCopyButton linkIcon` keeps the old link glyph on
+  Compliance and Vulnerability (New) only. Zeni switched Problem tabs (Analysis + Resolution) and Patch Deployment
+  (4 patches, his header, no Deployment Category, Vulnerabilities tab) to his design.
+  ⚠️ **Request V1 is FROZEN on its own copies** in `components/requestV1/` (panel, accordions, Relations, copy button,
+  onboarding, actions menu, AISummary as of 27 Nov 2026) — `TicketDrawer.tsx` imports those, so changes to the shared
+  panel never reach V1. His Request design went into V2 only (alert pills, "via Email", Affected Items, Fields Suggestion).
+  The vendored `components/upstream/` copy was refreshed to f8e6271 too. Pre-change originals: git history at 1f2d13e.
+
 ## Parked features
 Support Portal features that are BUILT-OR-PART-BUILT (incl. §6, the toolbar move arrows) AND SWITCHED OFF, with their full context in
 [future-tasks.md](future-tasks.md): **AI** (rail item commented out in `SupportPortalBuilder`; the
@@ -3808,6 +3826,43 @@ at `http://10.20.40.92:8088` (key in `scripts/build-vm-data.mjs`) with OUR compo
   to the list (tab / inner page kept). Lists are PLAIN grids (no card); Fixes is a grid too (ID · Fix · Priority · CVEs ·
   Patch Availability). **S2 = KPIs + Software details only** (the flow, best fix and other endpoints were removed; `SwFlow`
   stays built). **Impacted Endpoints (E1–E3)**: the tag is a 24px square-ish chip that never widens; the hover arrow sits
-  outside it (absolute).
+  outside it (absolute). **E4** (28 Nov 2026) = E3's square tag with NO arrow: on row hover only the tile's background
+  deepens (#E8F4FD → #C7E1F7).
 - Not built from the reference: Scan Now, running a fix on the local computer (the link is view-only), History tab, Central server page.
 - Open with Zeni: "redirect to the listing page of that ID" was read as "open that record's page";   sidebar name/placement; whether this becomes a module version (NOT added to versions.json).
+
+## Colour themes — Blue and Black (28–29 Nov 2026, Zeni)
+The product has TWO colour themes, picked in the profile popup (avatar, top right): **Colour theme Blue | Black**, and
+for Black a **Mode Light | Dark**. Code: `src/app/components/appTheme.ts` + the blocks at the foot of `src/styles/theme.css`.
+- **Blue = the original theme and still the DEFAULT** (`DEFAULT_PALETTE` in appTheme.ts). Zeni reviews Black first; flip
+  that one line when she says so. Blue needs no variables: it is the FALLBACK of every colour in the code.
+- **Black = the new monochrome palette** (dev's `variable.less`; palette = Figma file `mgTASuhgtnNm1zdEKo6G4z`,
+  collection "Color Primitive", plus the accent ramps Red · Orange · Yellow · Green · Blue · Purple · Indigo · Teal ·
+  Magenta · Cyan · Lime). App stamps `<html data-palette="mono">` (+ `data-theme="dark-theme"`, the dev's own attribute)
+  ONLY on pages listed in `MONO_PAGES` — every technician page, `admin`, `dashboard(s)`.
+- ⚠️ **How a colour is written now:** `text-[color:var(--detail-text,#364658)]` — a dev-named variable with the OLD hex
+  as fallback. Never write a bare hex in a re-themed file: it will not follow the theme or dark mode. Variable names are
+  the dev's (`--detail-text`, `--detail-text-secondary/-muted/-faint`, `--detail-border`, `--detail-border-soft`,
+  `--detail-surface`, `--detail-segment-active-bg`, `--detail-pill-bg`, `--detail-accent`, `--page-background-color`,
+  `--page-text-color`, `--dropdown-background`, `--tooltip-background-color`, `--primary-button-bg/-text/-hover-bg`,
+  `--page-link-color`, `--border-color-hover`, `--neutral-light/-lighter`, `--input-placeholder-color`).
+- **Colours are mapped by ROLE** (text / background / border), which is what keeps dark mode aligned.
+- **Primary:** light `#07101F`; dark `--primary #E3E8F2`, primary BUTTON `#FFFFFF` with `#07101F` text. White text on a
+  primary fill is `text-[color:var(--on-fill,#fff)]`, and the fill sets `[--on-fill:var(--primary-button-text,#fff)]`.
+  Avatars painted from data go through `avatarFill(color)`.
+- **Links stay blue** (`--page-link-color`: `#006DFA` light, `#008CFF` dark) — Zeni's call. ID pills, active tabs and
+  outlined buttons are dark.
+- **Accent colours** are `var(--<family>-<step>, <old hex>)`, e.g. `--red-60`, `--green-50`. In dark each ramp is
+  MIRRORED (05↔100, 10↔90, 20↔80, 30↔70; 70→40, 80→30, 90→20; 40–65 stay). `--x-NN-fill` never flips (a solid block
+  under white text). Status tags use `--detail-tag-{danger|success|warning}-{bg|text}`.
+- ⚠️ **Charts use ACCENT colours only, never the dark primary or greys** (Zeni). Chart libraries cannot read CSS
+  variables: `resolveCssColor()` (appTheme.ts) resolves `var(--x,#hex)`; the dashboard `ChartTile` calls it.
+- **Kept as they are (Zeni):** the three AI gradient colours (`#4CB1FE`, `#731EFB`, `#F911E3`), vendor logos,
+  illustrations, the text editor's colour pickers. AI purple TEXT uses `--purple-90`.
+- **Not re-themed on purpose:** the Support Portal PREVIEW and the requester portal (a customer's own design), and the
+  Workflow builder's inner canvas. The Dashboard module keeps its own tokens (`.dash-root`); on Black they take palette
+  values and its dark mode follows the product's Mode switch.
+- **`var()` works in SVG presentation attributes** in Chrome (`fill="var(--x,#hex)"`) — verified in a browser.
+- Accent audit (old colour → palette colour): https://claude.ai/artifact/5ADF4nVDRLNHm8o2Beuvok
+- Dashboard: `.dash-root .dc-AiInsightChip .ai-pop { position: absolute }` (dashboard.css) — the shared `.aic` shell had
+  been forcing the AI insights popup into the header's flow.

@@ -42,27 +42,27 @@ export function ActionsMenu({ onOpenApprovalPopup, onRestartOnboarding }: Action
   }) => (
     <button
       onClick={() => { onClick?.(); close(); }}
-      className="w-full px-4 py-2 text-[13px] text-left hover:bg-[#F9FAFB] text-[#364658] transition-colors flex items-center gap-2"
+      className="w-full px-4 py-2 text-[13px] text-left hover:bg-[color:var(--detail-surface,#F9FAFB)] text-[color:var(--detail-text,#364658)] transition-colors flex items-center gap-2"
     >
-      <span className="text-[#6B7280] flex-shrink-0">{icon}</span>
+      <span className="text-[color:var(--detail-text-secondary,#6B7280)] flex-shrink-0">{icon}</span>
       <span className="flex-1">{label}</span>
       {badge}
     </button>
   );
 
-  const Divider = () => <div className="my-1 border-t border-[#F0F2F5]" />;
+  const Divider = () => <div className="my-1 border-t border-[color:var(--detail-border-soft,#F0F2F5)]" />;
 
   return (
     <div className="relative" ref={actionsMenuRef}>
       <button
         onClick={() => setShowActionsMenu(!showActionsMenu)}
-        className="inline-flex items-center justify-center h-8 w-8 bg-white border border-[#DFE5ED] rounded hover:bg-[#F5F7FA]"
+        className="inline-flex items-center justify-center h-8 w-8 bg-[color:var(--page-background-color,#fff)] border border-[color:var(--detail-border,#DFE5ED)] rounded hover:bg-[color:var(--detail-surface,#F5F7FA)]"
       >
-        <MoreVertical size={16} className="text-[#6b7280]" />
+        <MoreVertical size={16} className="text-[color:var(--detail-text-secondary,#6b7280)]" />
       </button>
 
       {showActionsMenu && (
-        <div className="absolute right-0 top-full mt-1 w-[210px] bg-white rounded-lg shadow-lg border border-[#DFE5ED] py-1 z-[9999]">
+        <div className="absolute right-0 top-full mt-1 w-[210px] bg-[color:var(--dropdown-background,#fff)] rounded-lg shadow-lg border border-[color:var(--detail-border,#DFE5ED)] py-1 z-[9999]">
 
           {/* Group 1 */}
           <Item
@@ -175,7 +175,7 @@ export function ActionsMenu({ onOpenApprovalPopup, onRestartOnboarding }: Action
             onClick={() => {
               const next = convertLabel === 'Convert to Service Request' ? 'Convert to Incident' : 'Convert to Service Request';
               const msg = convertLabel === 'Convert to Service Request' ? 'Successfully converted to Service Request' : 'Successfully converted to Incident';
-              toast.success(msg, { style: { color: '#16a34a' } });
+              toast.success(msg, { style: { color: 'var(--green-60,#16a34a)' } });
               setConvertLabel(next);
             }}
             icon={
@@ -221,7 +221,7 @@ export function ActionsMenu({ onOpenApprovalPopup, onRestartOnboarding }: Action
                 <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
               </svg>
             }
-            badge={<span className="w-2 h-2 rounded-full bg-[#3D8BD0] flex-shrink-0" />}
+            badge={<span className="w-2 h-2 rounded-full bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] flex-shrink-0" />}
           />
 
         </div>

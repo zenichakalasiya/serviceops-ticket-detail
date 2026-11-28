@@ -23,32 +23,32 @@ const of = <K extends keyof (typeof TEAM_MEMBERS)[number]>(key: K) =>
 
 /* Seniority order, not alphabetical — a role list reads top-down. */
 export const TEAM_ROLE_OPTIONS = [
-  { label: 'Administrator', color: '#8B5CF6' },
-  { label: 'Supervisor', color: '#3D8BD0' },
-  { label: 'Technician', color: '#22C55E' },
+  { label: 'Administrator', color: 'var(--purple-60,#8B5CF6)' },
+  { label: 'Supervisor', color: 'var(--detail-accent,#3D8BD0)' },
+  { label: 'Technician', color: 'var(--green-50,#22C55E)' },
 ];
 
 /* The account itself: can this person sign in at all. Deliberately separate from
    Availability — a technician on leave still has a live account. */
 export const TEAM_STATUS_OPTIONS = [
-  { label: 'Active', color: '#22C55E' },
+  { label: 'Active', color: 'var(--green-50,#22C55E)' },
   { label: 'Inactive', color: '#94A3B8' },
-  { label: 'Blocked', color: '#EF4444' },
+  { label: 'Blocked', color: 'var(--red-60,#EF4444)' },
 ];
 
 /* Can work be given to them right now. */
 export const TEAM_AVAILABILITY_OPTIONS = [
-  { label: 'Available', color: '#22C55E' },
-  { label: 'On Leave', color: '#F59E0B' },
+  { label: 'Available', color: 'var(--green-50,#22C55E)' },
+  { label: 'On Leave', color: 'var(--yellow-60,#F59E0B)' },
   { label: 'Unavailable', color: '#94A3B8' },
 ];
 
 /* How much they are already carrying, lightest first. */
 export const TEAM_WORKLOAD_OPTIONS = [
   { label: 'Idle', color: '#94A3B8' },
-  { label: 'Light', color: '#22C55E' },
-  { label: 'Busy', color: '#F59E0B' },
-  { label: 'Overloaded', color: '#EF4444' },
+  { label: 'Light', color: 'var(--green-50,#22C55E)' },
+  { label: 'Busy', color: 'var(--yellow-60,#F59E0B)' },
+  { label: 'Overloaded', color: 'var(--red-60,#EF4444)' },
 ];
 
 export const TEAM_GROUP_OPTIONS = of('group');

@@ -36,24 +36,24 @@ const pct = (a: number, n: number) => (n ? Math.round((a / n) * 100) : null);
 const DIM = '#94A3B8';
 
 function ResultIcon({ passed }: { passed: boolean | null }) {
-  if (passed === null) return <MinusCircle size={15} className="text-[#B6C0CC]" />;
-  return passed ? <CheckCircle2 size={15} className="text-[#22C55E]" /> : <XCircle size={15} className="text-[#DC2626]" />;
+  if (passed === null) return <MinusCircle size={15} className="text-[color:var(--input-placeholder-color,#B6C0CC)]" />;
+  return passed ? <CheckCircle2 size={15} className="text-[color:var(--green-50,#22C55E)]" /> : <XCircle size={15} className="text-[color:var(--detail-tag-danger-text,#DC2626)]" />;
 }
 
 /** No previous scan — the policy's first scan of this endpoint. */
 function FirstScanIcon() {
-  return <span className="inline-flex"><Circle size={15} strokeDasharray="3 3" className="text-[#B6C0CC]" /></span>;
+  return <span className="inline-flex"><Circle size={15} strokeDasharray="3 3" className="text-[color:var(--input-placeholder-color,#B6C0CC)]" /></span>;
 }
 
 /** What the Previous → Recent icons say, in words (their tooltip). */
 function ScanChangeTip({ prev, last, prevAt, lastAt }: { prev: boolean | null; last: boolean | null; prevAt?: string; lastAt?: string }) {
   const word = (v: boolean | null) => (v === null ? 'Not checked' : v ? 'Pass' : 'Fail');
-  const tone = (v: boolean | null) => (v === null ? 'text-white/70' : v ? 'text-[#86EFAC]' : 'text-[#FCA5A5]');
+  const tone = (v: boolean | null) => (v === null ? 'text-[color:var(--on-fill,#fff)]/70' : v ? 'text-[color:var(--green-30,#86EFAC)]' : 'text-[color:var(--red-30,#FCA5A5)]');
   const first = prev === null && last !== null;
   /* Each scan names its date (Zeni, 17 Nov 2026). */
   const row = (label: string, v: boolean | null, at: string | undefined, text: string) => (
     <div className="flex items-start justify-between gap-6">
-      <span className="text-white/70">{label}{at && <span className="block text-[11px] text-white/55">{fmtStamp(at)}</span>}</span>
+      <span className="text-[color:var(--on-fill,#fff)]/70">{label}{at && <span className="block text-[11px] text-[color:var(--on-fill,#fff)]/55">{fmtStamp(at)}</span>}</span>
       <span className={`font-medium ${tone(v)}`}>{text}</span>
     </div>
   );
@@ -77,23 +77,23 @@ function GroupScoreTip({ ok, total, main }: { ok: number; total: number; main: b
   return (
     <div className="space-y-1 text-[12px] leading-[1.5]">
       <div><span className="font-semibold">{ok} of {total}</span> rules pass ({pct}%)</div>
-      <div className="text-white/85">{status}</div>
+      <div className="text-[color:var(--on-fill,#fff)]/85">{status}</div>
     </div>
   );
 }
 
 /** A group's pass rate as a coloured icon: red under 50%, amber 50–99%, green at 100%. */
-const scoreTone = (ok: number, total: number) => (!total ? '#94A3B8' : ok === total ? '#15803D' : ok / total >= 0.5 ? '#B45309' : '#DC2626');
+const scoreTone = (ok: number, total: number) => (!total ? '#94A3B8' : ok === total ? 'var(--green-70,#15803D)' : ok / total >= 0.5 ? 'var(--orange-80,#B45309)' : 'var(--red-60,#DC2626)');
 function ScoreIcon({ ok, total }: { ok: number; total: number }) {
-  if (!total) return <MinusCircle size={15} className="text-[#B6C0CC]" />;
-  if (ok === total) return <CheckCircle2 size={15} className="text-[#22C55E]" />;
-  return ok / total >= 0.5 ? <AlertCircle size={15} className="text-[#F59E0B]" /> : <XCircle size={15} className="text-[#DC2626]" />;
+  if (!total) return <MinusCircle size={15} className="text-[color:var(--input-placeholder-color,#B6C0CC)]" />;
+  if (ok === total) return <CheckCircle2 size={15} className="text-[color:var(--green-50,#22C55E)]" />;
+  return ok / total >= 0.5 ? <AlertCircle size={15} className="text-[color:var(--yellow-60,#F59E0B)]" /> : <XCircle size={15} className="text-[color:var(--detail-tag-danger-text,#DC2626)]" />;
 }
 
 /** Pass / Fail as the module's result pill; null = no result on the last scan. */
 export function ResultPill({ passed }: { passed: boolean | null }) {
-  if (passed === null) return <span className="inline-block rounded-sm bg-[#F1F5F9] px-1.5 py-0.5 text-[12px] font-medium text-[#64748B]">Not Scanned</span>;
-  return <span className={`inline-block rounded-sm px-1.5 py-0.5 text-[12px] font-medium ${passed ? 'bg-[#ECFDF3] text-[#15803D]' : 'bg-[#FEF3F2] text-[#B42318]'}`}>{passed ? 'Pass' : 'Fail'}</span>;
+  if (passed === null) return <span className="inline-block rounded-sm bg-[color:var(--detail-segment-active-bg,#F1F5F9)] px-1.5 py-0.5 text-[12px] font-medium text-[color:var(--detail-text-secondary,#64748B)]">Not Scanned</span>;
+  return <span className={`inline-block rounded-sm px-1.5 py-0.5 text-[12px] font-medium ${passed ? 'bg-[color:var(--detail-tag-success-bg,#ECFDF3)] text-[color:var(--detail-tag-success-text,#15803D)]' : 'bg-[color:var(--detail-tag-danger-bg,#FEF3F2)] text-[color:var(--detail-tag-danger-text,#B42318)]'}`}>{passed ? 'Pass' : 'Fail'}</span>;
 }
 
 /** Failed Rules by Severity — five columns of failed / checked. Shared with the policy page. */
@@ -102,17 +102,17 @@ export function FailedBySeverity({ title = 'Failed Rules by Severity', counts }:
   counts: Record<Severity, { failed: number; total: number }>;
 }) {
   return (
-    <section className="overflow-hidden rounded-lg border border-[#E5E7EB]">
-      <header className="border-b border-[#E5E7EB] bg-[#F9FAFB] px-4 py-2.5 text-[13px] font-semibold text-[#364658]">{title}</header>
-      <div className="grid grid-cols-5 divide-x divide-[#EEF2F6]">
+    <section className="overflow-hidden rounded-lg border border-[color:var(--detail-border,#E5E7EB)]">
+      <header className="border-b border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--detail-surface,#F9FAFB)] px-4 py-2.5 text-[13px] font-semibold text-[color:var(--detail-text,#364658)]">{title}</header>
+      <div className="grid grid-cols-5 divide-x divide-[color:var(--detail-border-soft,#EEF2F6)]">
         {SEVERITIES.map((s) => {
           const { failed, total } = counts[s];
           return (
             <div key={s} className="px-4 py-3">
-              <span className="flex items-center gap-1.5 text-[12px] text-[#64748B]">
+              <span className="flex items-center gap-1.5 text-[12px] text-[color:var(--detail-text-secondary,#64748B)]">
                 <span className="size-2 rounded-full" style={{ backgroundColor: SEVERITY_COLOR[s] }} />{s}
               </span>
-              <div className="mt-1 text-[18px] font-semibold tabular-nums" style={{ color: failed ? SEVERITY_COLOR[s] : '#364658' }}>{failed}<span className="text-[12px] font-normal text-[#94A3B8]"> / {total}</span></div>
+              <div className="mt-1 text-[18px] font-semibold tabular-nums" style={{ color: failed ? SEVERITY_COLOR[s] : 'var(--detail-text,#364658)' }}>{failed}<span className="text-[12px] font-normal text-[color:var(--detail-text-faint,#94A3B8)]"> / {total}</span></div>
             </div>
           );
         })}
@@ -194,7 +194,7 @@ export function exportTable({ format, name, title, head, columns, rows }: {
   }
   const w = window.open('', '_blank');
   if (!w) { toast.error('Allow pop-ups for this site to export a PDF'); return; }
-  const tone = (v: string) => (/^(Pass|Compliant)$/.test(v) ? 'color:#15803D;font-weight:600' : /^(Fail|Non-Compliant)$/.test(v) ? 'color:#B42318;font-weight:600' : /^Not Scanned$/.test(v) ? 'color:#64748B' : '');
+  const tone = (v: string) => (/^(Pass|Compliant)$/.test(v) ? 'color:var(--green-70,#15803D);font-weight:600' : /^(Fail|Non-Compliant)$/.test(v) ? 'color:var(--red-70,#B42318);font-weight:600' : /^Not Scanned$/.test(v) ? 'color:#64748B' : '');
   w.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>${esc(title)}</title>
 <style>body{font:13px Inter,Arial,sans-serif;color:#364658;margin:32px}h1{font-size:18px;margin:0 0 12px}
 dl{display:grid;grid-template-columns:140px 1fr;gap:4px 12px;margin:0 0 20px}dt{color:#7B8FA5}dd{margin:0}
@@ -235,39 +235,39 @@ export function ExportButton({ title = 'Export', onExport, className = '', forma
         <Tooltip><TooltipTrigger asChild>
           <button type="button" onClick={() => setOpen((v) => !v)} aria-label={title} className={iconClass}><Download size={16} /></button>
         </TooltipTrigger><TooltipContent>{title}</TooltipContent></Tooltip>
-      ) : <button type="button" onClick={() => setOpen((v) => !v)} title={title} aria-label={title} className="inline-flex h-8 items-center gap-1.5 rounded bg-[#3D8BD0] px-3 text-[13px] font-medium text-white transition-colors hover:bg-[#3478B5]"><Download size={14} /> Export</button>}
+      ) : <button type="button" onClick={() => setOpen((v) => !v)} title={title} aria-label={title} className="inline-flex h-8 items-center gap-1.5 rounded bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] px-3 text-[13px] font-medium text-[color:var(--on-fill,#fff)] transition-colors hover:bg-[color:var(--primary-button-hover-bg,#3478B5)] hover:[--on-fill:var(--primary-button-text,#fff)]"><Download size={14} /> Export</button>}
       {open && (
         <>
           <div className="fixed inset-0 z-40" onClick={() => setOpen(false)} />
-          <div className="absolute right-0 top-full z-50 mt-2 w-[300px] rounded-lg border border-[#E5E7EB] bg-white p-4 shadow-lg">
-            <h4 className="mb-3 text-[15px] font-semibold text-[#3D8BD0]">{word}</h4>
+          <div className="absolute right-0 top-full z-50 mt-2 w-[300px] rounded-lg border border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--dropdown-background,#fff)] p-4 shadow-lg">
+            <h4 className="mb-3 text-[15px] font-semibold text-[color:var(--detail-accent,#3D8BD0)]">{word}</h4>
             <div className="mb-4">
-              <label className="mb-1.5 block text-[13px] text-[#7B8FA5]">Format</label>
-              <div className="inline-flex overflow-hidden rounded border border-[#DFE5ED]">
+              <label className="mb-1.5 block text-[13px] text-[color:var(--detail-text-muted,#7B8FA5)]">Format</label>
+              <div className="inline-flex overflow-hidden rounded border border-[color:var(--detail-border,#DFE5ED)]">
                 {formats.map((fm) => (
-                  <button key={fm} type="button" onClick={() => setFormat(fm)} className={`px-4 py-1.5 text-[13px] font-medium transition-colors ${format === fm ? 'bg-[#3D8BD0] text-white' : 'bg-white text-[#364658] hover:bg-[#F5F7FA]'}`}>{fm}</button>
+                  <button key={fm} type="button" onClick={() => setFormat(fm)} className={`px-4 py-1.5 text-[13px] font-medium transition-colors ${format === fm ? 'bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] text-[color:var(--on-fill,#fff)]' : 'bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text,#364658)] hover:bg-[color:var(--detail-surface,#F5F7FA)]'}`}>{fm}</button>
                 ))}
               </div>
             </div>
             <div className="mb-3">
-              <label className="mb-1.5 block text-[13px] text-[#7B8FA5]">Password Protected</label>
-              <button type="button" onClick={() => setPw((v) => !v)} role="switch" aria-checked={pw} className={`relative inline-flex h-[22px] w-10 flex-shrink-0 items-center rounded-full transition-colors duration-200 ease-in-out focus:outline-none ${pw ? 'bg-[#22C55E]' : 'bg-[#D1D5DB] hover:bg-[#C4C9D0]'}`}>
-                <span className={`inline-block size-[18px] rounded-full bg-white shadow-sm ring-1 ring-black/[0.04] transition-transform duration-200 ease-in-out ${pw ? 'translate-x-[20px]' : 'translate-x-[2px]'}`} />
+              <label className="mb-1.5 block text-[13px] text-[color:var(--detail-text-muted,#7B8FA5)]">Password Protected</label>
+              <button type="button" onClick={() => setPw((v) => !v)} role="switch" aria-checked={pw} className={`relative inline-flex h-[22px] w-10 flex-shrink-0 items-center rounded-full transition-colors duration-200 ease-in-out focus:outline-none ${pw ? 'bg-[color:var(--green-50,#22C55E)]' : 'bg-[color:var(--border-color-hover,#D1D5DB)] hover:bg-[color:var(--border-color-hover,#C4C9D0)]'}`}>
+                <span className={`inline-block size-[18px] rounded-full bg-[color:var(--page-background-color,#fff)] shadow-sm ring-1 ring-black/[0.04] transition-transform duration-200 ease-in-out ${pw ? 'translate-x-[20px]' : 'translate-x-[2px]'}`} />
               </button>
             </div>
             {pw && (
               <div className="mb-1">
-                <label className="mb-1.5 block text-[13px] text-[#7B8FA5]">Attachment Password <span className="text-[#EF4444]">*</span></label>
+                <label className="mb-1.5 block text-[13px] text-[color:var(--detail-text-muted,#7B8FA5)]">Attachment Password <span className="text-[color:var(--red-60,#EF4444)]">*</span></label>
                 <div className="relative">
-                  <Lock size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-[#9CA3AF]" />
-                  <input type={showPw ? 'text' : 'password'} value={password} onChange={(e) => setPassword(e.target.value)} placeholder="Attachment Password" className="w-full rounded border border-[#DFE5ED] py-2 pl-9 pr-9 text-[13px] text-[#364658] outline-none placeholder:text-[#9CA3AF] focus:border-[#3D8BD0] focus:ring-1 focus:ring-[#3D8BD0]" />
-                  <button type="button" onClick={() => setShowPw((v) => !v)} className="absolute right-3 top-1/2 -translate-y-1/2 text-[#9CA3AF] hover:text-[#364658]">{showPw ? <EyeOff size={14} /> : <Eye size={14} />}</button>
+                  <Lock size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-[color:var(--detail-text-faint,#9CA3AF)]" />
+                  <input type={showPw ? 'text' : 'password'} value={password} onChange={(e) => setPassword(e.target.value)} placeholder="Attachment Password" className="w-full rounded border border-[color:var(--detail-border,#DFE5ED)] py-2 pl-9 pr-9 text-[13px] text-[color:var(--detail-text,#364658)] outline-none placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:border-[color:var(--detail-accent,#3D8BD0)] focus:ring-1 focus:ring-[color:var(--detail-accent,#3D8BD0)]" />
+                  <button type="button" onClick={() => setShowPw((v) => !v)} className="absolute right-3 top-1/2 -translate-y-1/2 text-[color:var(--detail-text-faint,#9CA3AF)] hover:text-[color:var(--detail-text,#364658)]">{showPw ? <EyeOff size={14} /> : <Eye size={14} />}</button>
                 </div>
               </div>
             )}
-            <div className="mt-4 flex items-center justify-end gap-2 border-t border-[#F0F1F3] pt-3">
-              <button type="button" onClick={run} className="rounded bg-[#3D8BD0] px-3 py-1.5 text-[13px] font-medium text-white transition-colors hover:bg-[#2F7AB8]">{word}</button>
-              <button type="button" onClick={() => setOpen(false)} className="rounded border border-[#DFE5ED] px-3 py-1.5 text-[13px] font-medium text-[#364658] transition-colors hover:bg-[#F5F7FA]">Cancel</button>
+            <div className="mt-4 flex items-center justify-end gap-2 border-t border-[color:var(--detail-border-soft,#F0F1F3)] pt-3">
+              <button type="button" onClick={run} className="rounded bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] px-3 py-1.5 text-[13px] font-medium text-[color:var(--on-fill,#fff)] transition-colors hover:bg-[color:var(--primary-button-hover-bg,#2F7AB8)] hover:[--on-fill:var(--primary-button-text,#fff)]">{word}</button>
+              <button type="button" onClick={() => setOpen(false)} className="rounded border border-[color:var(--detail-border,#DFE5ED)] px-3 py-1.5 text-[13px] font-medium text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]">Cancel</button>
             </div>
           </div>
         </>
@@ -359,21 +359,21 @@ export function ComplianceEndpointPanel({ endpointId, ruleId, policyId, onClose,
 
   return (
     <div className="fixed inset-0 z-[10000] flex justify-end bg-black/50" onClick={onClose}>
-      <div className="flex h-full w-[920px] max-w-[95vw] flex-col bg-white shadow-xl" onClick={(e) => e.stopPropagation()}>
+      <div className="flex h-full w-[920px] max-w-[95vw] flex-col bg-[color:var(--page-background-color,#fff)] shadow-xl" onClick={(e) => e.stopPropagation()}>
         {/* ── header: back (one level in or deeper) · title · close — the product's side-panel header ── */}
-        <div className="flex items-start justify-between gap-3 border-b border-[#DFE5ED] px-5 py-3">
+        <div className="flex items-start justify-between gap-3 border-b border-[color:var(--detail-border,#DFE5ED)] px-5 py-3">
           <div className="flex min-w-0 items-start gap-2">
             {stack.length > 1 && (
-              <button type="button" onClick={back} aria-label="Back" title="Back" className="-mt-1 flex size-8 flex-shrink-0 items-center justify-center rounded text-[#7B8FA5] transition-colors hover:bg-[#F3F4F6] hover:text-[#364658]"><ArrowLeft size={18} /></button>
+              <button type="button" onClick={back} aria-label="Back" title="Back" className="-mt-1 flex size-8 flex-shrink-0 items-center justify-center rounded text-[color:var(--detail-text-muted,#7B8FA5)] transition-colors hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)] hover:text-[color:var(--detail-text,#364658)]"><ArrowLeft size={18} /></button>
             )}
             <div className="min-w-0">
               {view.kind === 'breakdown' && ep && headBy === 'policy' && policy && (
                 <>
-                  <h3 className="flex min-w-0 items-center gap-2 text-[16px] font-semibold leading-6 text-[#364658]">
+                  <h3 className="flex min-w-0 items-center gap-2 text-[16px] font-semibold leading-6 text-[color:var(--detail-text,#364658)]">
                     {onOpenPolicy ? (
-                      <button type="button" onClick={() => { onClose(); onOpenPolicy(policy.id); }} title="Open audit" className="rounded bg-[#e8f4fd] px-2 py-0.5 text-[12px] font-semibold text-[#3D8BD0] hover:underline">{policy.id}</button>
+                      <button type="button" onClick={() => { onClose(); onOpenPolicy(policy.id); }} title="Open audit" className="rounded bg-[color:var(--detail-pill-bg,#e8f4fd)] px-2 py-0.5 text-[12px] font-semibold text-[color:var(--page-link-color,#3D8BD0)] hover:underline">{policy.id}</button>
                     ) : (
-                      <span className="rounded bg-[#e8f4fd] px-2 py-0.5 text-[12px] font-semibold text-[#3D8BD0]">{policy.id}</span>
+                      <span className="rounded bg-[color:var(--detail-pill-bg,#e8f4fd)] px-2 py-0.5 text-[12px] font-semibold text-[color:var(--detail-accent,#3D8BD0)]">{policy.id}</span>
                     )}
                     <span className="truncate">{policy.name}</span>
                   </h3>
@@ -381,12 +381,12 @@ export function ComplianceEndpointPanel({ endpointId, ruleId, policyId, onClose,
               )}
               {view.kind === 'breakdown' && ep && headBy === 'endpoint' && (
                 <>
-                  <h3 className="flex min-w-0 items-center gap-2 text-[16px] font-semibold leading-6 text-[#364658]">
-                    {ep.real && <span className="size-2.5 flex-shrink-0 rounded-full" style={{ backgroundColor: ep.agentOnline ? '#22C55E' : '#F59E0B' }} title={ep.agentOnline ? 'Agent online' : 'Agent offline'} />}
+                  <h3 className="flex min-w-0 items-center gap-2 text-[16px] font-semibold leading-6 text-[color:var(--detail-text,#364658)]">
+                    {ep.real && <span className="size-2.5 flex-shrink-0 rounded-full" style={{ backgroundColor: ep.agentOnline ? 'var(--green-50,#22C55E)' : 'var(--yellow-60,#F59E0B)' }} title={ep.agentOnline ? 'Agent online' : 'Agent offline'} />}
                     {onOpenEndpoint ? (
-                      <button type="button" onClick={() => { onClose(); onOpenEndpoint(ep.id); }} title="Open endpoint details" className="rounded bg-[#e8f4fd] px-2 py-0.5 text-[12px] font-semibold text-[#3D8BD0] hover:underline">{ep.id}</button>
+                      <button type="button" onClick={() => { onClose(); onOpenEndpoint(ep.id); }} title="Open endpoint details" className="rounded bg-[color:var(--detail-pill-bg,#e8f4fd)] px-2 py-0.5 text-[12px] font-semibold text-[color:var(--page-link-color,#3D8BD0)] hover:underline">{ep.id}</button>
                     ) : (
-                      <span className="rounded bg-[#e8f4fd] px-2 py-0.5 text-[12px] font-semibold text-[#3D8BD0]">{ep.id}</span>
+                      <span className="rounded bg-[color:var(--detail-pill-bg,#e8f4fd)] px-2 py-0.5 text-[12px] font-semibold text-[color:var(--detail-accent,#3D8BD0)]">{ep.id}</span>
                     )}
                     <span className="truncate">{ep.hostName}</span>
                   </h3>
@@ -395,7 +395,7 @@ export function ComplianceEndpointPanel({ endpointId, ruleId, policyId, onClose,
                     const res = endpointResults(policy).find((r) => r.endpoint.id === ep.id);
                     const failing = findings.filter((f) => f.endpointId === ep.id && !f.passed);
                     const bySev = SEVERITIES.map((s) => [s, failing.filter((f) => ruleById(f.ruleId)?.severity === s).length] as const).filter(([, n]) => n);
-                    const tone = res?.outcome === 'Compliant' ? { bg: '#ECFDF3', text: '#15803D' } : res?.outcome === 'Non-Compliant' ? { bg: '#FEF3F2', text: '#B42318' } : { bg: '#F1F5F9', text: '#64748B' };
+                    const tone = res?.outcome === 'Compliant' ? { bg: 'var(--detail-tag-success-bg,#ECFDF3)', text: 'var(--detail-tag-success-text,#15803D)' } : res?.outcome === 'Non-Compliant' ? { bg: 'var(--detail-tag-danger-bg,#FEF3F2)', text: 'var(--detail-tag-danger-text,#B42318)' } : { bg: 'var(--detail-segment-active-bg,#F1F5F9)', text: 'var(--detail-text-secondary,#64748B)' };
                     // Label · value pairs split by dividers, as every detail header reads. The score
                     // is a KPI card below, not part of this line.
                     return (
@@ -410,9 +410,9 @@ export function ComplianceEndpointPanel({ endpointId, ruleId, policyId, onClose,
               )}
               {rule && (
                 <>
-                  <h3 className="flex min-w-0 items-start gap-2 text-[16px] font-semibold leading-6 text-[#364658]">
+                  <h3 className="flex min-w-0 items-start gap-2 text-[16px] font-semibold leading-6 text-[color:var(--detail-text,#364658)]">
                     {/* Zeni, 12 Nov 2026: Rule ID - title; the facts line under it carries Severity. */}
-                    <span className="mt-px flex-shrink-0 whitespace-nowrap rounded bg-[#e8f4fd] px-1.5 py-px text-[13px] font-semibold text-[#3D8BD0]">{ruleCode(rule.id)}</span>
+                    <span className="mt-px flex-shrink-0 whitespace-nowrap rounded bg-[color:var(--detail-pill-bg,#e8f4fd)] px-1.5 py-px text-[13px] font-semibold text-[color:var(--detail-accent,#3D8BD0)]">{ruleCode(rule.id)}</span>
                     <span>{rule.name}</span>
                   </h3>
                   {/* The same facts row as the Rule details panel. */}
@@ -422,7 +422,7 @@ export function ComplianceEndpointPanel({ endpointId, ruleId, policyId, onClose,
             </div>
           </div>
           <div className="flex flex-shrink-0 items-start gap-1.5">
-            <button type="button" onClick={onClose} aria-label="Close" className="-mt-1 flex size-8 flex-shrink-0 items-center justify-center rounded text-[#7B8FA5] transition-colors hover:bg-[#F3F4F6] hover:text-[#364658]"><X size={18} /></button>
+            <button type="button" onClick={onClose} aria-label="Close" className="-mt-1 flex size-8 flex-shrink-0 items-center justify-center rounded text-[color:var(--detail-text-muted,#7B8FA5)] transition-colors hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)] hover:text-[color:var(--detail-text,#364658)]"><X size={18} /></button>
           </div>
         </div>
 
@@ -442,11 +442,11 @@ export function ComplianceEndpointPanel({ endpointId, ruleId, policyId, onClose,
                   cards={[
                     // The endpoint's score on this policy: the share of its checked rules that pass.
                     { label: 'Compliance', value: got ? `${Math.round((ok / mine.length) * 100)}%` : '—', sub: got ? `${ok} of ${mine.length} rules pass` : 'not scanned', valueColor: got ? scoreColor(Math.round((ok / mine.length) * 100)) : DIM, static: true },
-                    { label: 'Passed', value: got ? ok : '—', sub: 'rules', valueColor: got ? '#15803D' : DIM },
-                    { label: 'Failed', value: got ? mine.length - ok : '—', sub: 'rules', valueColor: got && mine.length - ok ? '#DC2626' : DIM },
+                    { label: 'Passed', value: got ? ok : '—', sub: 'rules', valueColor: got ? 'var(--green-70,#15803D)' : DIM },
+                    { label: 'Failed', value: got ? mine.length - ok : '—', sub: 'rules', valueColor: got && mine.length - ok ? 'var(--red-60,#DC2626)' : DIM },
                     /* Manual rules — checked by a person, not the agent (Zeni, 23 Nov 2026). */
-                    { label: 'Manual', value: got ? manual : '—', sub: 'rules', valueColor: got && manual ? '#364658' : DIM },
-                    { label: 'Error', value: got ? fresh : '—', sub: 'rules', valueColor: got && fresh ? '#B45309' : DIM },
+                    { label: 'Manual', value: got ? manual : '—', sub: 'rules', valueColor: got && manual ? 'var(--detail-text,#364658)' : DIM },
+                    { label: 'Error', value: got ? fresh : '—', sub: 'rules', valueColor: got && fresh ? 'var(--orange-80,#B45309)' : DIM },
                   ]}
                 />
               </div>
@@ -457,33 +457,33 @@ export function ComplianceEndpointPanel({ endpointId, ruleId, policyId, onClose,
                     <div className="flex items-center gap-3 pt-2">
                       {/* ONE line, never wraps (Zeni, 23 Nov 2026): the search box gives way instead — see below. */}
                       <div className="flex flex-shrink-0 flex-nowrap items-center gap-x-px">
-                        <span className="mr-2 text-[13px] font-semibold text-[#364658]">Failed Rules by Severity</span>
+                        <span className="mr-2 text-[13px] font-semibold text-[color:var(--detail-text,#364658)]">Failed Rules by Severity</span>
                         {(['Critical', 'High', 'Medium', 'Low'] as const).map((sv) => {
                           const n = mine.filter((f) => !f.passed && ruleById(f.ruleId)?.severity === sv).length;
                           return (
                             <button key={sv} type="button" aria-pressed={bdSev === sv} disabled={!n && bdSev !== sv} onClick={() => setBdSev((x) => (x === sv ? null : sv))}
                               title={bdSev === sv ? 'Show all rules' : n ? `Show only the ${sv} rules that failed` : `No ${sv} rules failed`}
-                              className={'mr-1.5 inline-flex h-7 items-center gap-1.5 whitespace-nowrap rounded border px-2 text-[13px] transition-colors disabled:cursor-default ' + (bdSev === sv ? 'border-[#3D8BD0] bg-[#EBF5FF]' : n ? 'border-[#DFE5ED] bg-white hover:border-[#3D8BD0] hover:bg-[#F5F9FE]' : 'border-transparent opacity-60')}>
+                              className={'mr-1.5 inline-flex h-7 items-center gap-1.5 whitespace-nowrap rounded border px-2 text-[13px] transition-colors disabled:cursor-default ' + (bdSev === sv ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--detail-pill-bg,#EBF5FF)]' : n ? 'border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] hover:border-[color:var(--detail-accent,#3D8BD0)] hover:bg-[color:var(--detail-surface,#F5F9FE)]' : 'border-transparent opacity-60')}>
                               <span className="size-2 flex-shrink-0 rounded-full" style={{ backgroundColor: SEVERITY_PILL[sv].bar }} />
-                              <span className="text-[#7B8FA5]">{sv}</span>
-                              <span className="font-semibold tabular-nums" style={{ color: n ? SEVERITY_PILL[sv].text : '#94A3B8' }}>{n}</span>
+                              <span className="text-[color:var(--detail-text-muted,#7B8FA5)]">{sv}</span>
+                              <span className="font-semibold tabular-nums" style={{ color: n ? SEVERITY_PILL[sv].text : 'var(--detail-text-faint,#94A3B8)' }}>{n}</span>
                             </button>
                           );
                         })}
                       </div>
                       {bdSearchOpen || bdQ ? (
-                        <label className="ml-auto flex h-8 w-[220px] min-w-[140px] flex-shrink animate-[srch-open_160ms_ease-out] items-center gap-2 rounded border border-[#3D8BD0] bg-white px-2.5 ring-2 ring-[#3D8BD0]/15">
-                          <Search size={15} className="flex-shrink-0 text-[#7B8FA5]" />
+                        <label className="ml-auto flex h-8 w-[220px] min-w-[140px] flex-shrink animate-[srch-open_160ms_ease-out] items-center gap-2 rounded border border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--page-background-color,#fff)] px-2.5 ring-2 ring-[color:var(--detail-accent,#3D8BD0)]/15">
+                          <Search size={15} className="flex-shrink-0 text-[color:var(--detail-text-muted,#7B8FA5)]" />
                           <input autoFocus value={bdQ} onChange={(e) => setBdQ(e.target.value)} onBlur={() => { if (!bdQ.trim()) setBdSearchOpen(false); }}
                             onKeyDown={(e) => { if (e.key === 'Escape') { setBdQ(''); setBdSearchOpen(false); } }}
-                            placeholder="Search rules..." className="min-w-0 flex-1 bg-transparent text-[13px] text-[#364658] placeholder:text-[#9CA3AF] focus:outline-none" />
-                          {bdQ && <button type="button" aria-label="Clear search" onMouseDown={(e) => e.preventDefault()} onClick={() => { setBdQ(''); setBdSearchOpen(false); }} className="flex-shrink-0 text-[#9CA3AF] hover:text-[#364658]"><X size={14} /></button>}
+                            placeholder="Search rules..." className="min-w-0 flex-1 bg-transparent text-[13px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:outline-none" />
+                          {bdQ && <button type="button" aria-label="Clear search" onMouseDown={(e) => e.preventDefault()} onClick={() => { setBdQ(''); setBdSearchOpen(false); }} className="flex-shrink-0 text-[color:var(--detail-text-faint,#9CA3AF)] hover:text-[color:var(--detail-text,#364658)]"><X size={14} /></button>}
                         </label>
                       ) : (
                         <Tooltip delayDuration={0}>
                           <TooltipTrigger asChild>
                             <button type="button" aria-label="Search rules" onClick={() => setBdSearchOpen(true)}
-                              className="ml-auto flex size-8 flex-shrink-0 items-center justify-center rounded border border-[#DFE5ED] bg-white text-[#64748B] transition-colors hover:border-[#3D8BD0] hover:text-[#3D8BD0]"><Search size={15} /></button>
+                              className="ml-auto flex size-8 flex-shrink-0 items-center justify-center rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text-secondary,#64748B)] transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)] hover:text-[color:var(--detail-accent,#3D8BD0)]"><Search size={15} /></button>
                           </TooltipTrigger>
                           <TooltipContent>Search rules</TooltipContent>
                         </Tooltip>
@@ -492,7 +492,7 @@ export function ComplianceEndpointPanel({ endpointId, ruleId, policyId, onClose,
                         <Tooltip delayDuration={0}>
                           <TooltipTrigger asChild>
                             <button type="button" aria-label={bdExp.allOpen ? 'Collapse all' : 'Expand all'} onClick={bdExp.toggle}
-                              className="flex size-8 flex-shrink-0 items-center justify-center rounded border border-[#DFE5ED] bg-white text-[#64748B] transition-colors hover:border-[#3D8BD0] hover:text-[#3D8BD0]">
+                              className="flex size-8 flex-shrink-0 items-center justify-center rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text-secondary,#64748B)] transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)] hover:text-[color:var(--detail-accent,#3D8BD0)]">
                               {bdExp.allOpen ? <ChevronsDownUp size={15} /> : <ChevronsUpDown size={15} />}
                             </button>
                           </TooltipTrigger>
@@ -506,7 +506,7 @@ export function ComplianceEndpointPanel({ endpointId, ruleId, policyId, onClose,
                       : <ComplianceBreakdown benchmark={benchmark} findings={mine} query={bdQ} severity={bdSev} onExpandState={setBdExp} lastScan={policy.lastScan?.at} prevScan={runHistory(policy).filter((r) => r.status === 'Completed')[1]?.at} onRule={(rid) => push({ kind: 'result', endpointId: ep.id, ruleId: rid })} />}
                   </>
                 ) : (
-                  <div className="rounded-lg border border-dashed border-[#DFE5ED] px-4 py-10 text-center text-[13px] text-[#7B8FA5]">
+                  <div className="rounded-lg border border-dashed border-[color:var(--detail-border,#DFE5ED)] px-4 py-10 text-center text-[13px] text-[color:var(--detail-text-muted,#7B8FA5)]">
                     {policy.lastScan ? 'The agent was offline on the last scan — this endpoint has no results.' : 'This audit has not been scanned yet.'}
                   </div>
                 )}
@@ -577,7 +577,7 @@ export function Hl({ text, q }: { text: string; q?: string }) {
   if (!s) return <>{text}</>;
   const i = text.toLowerCase().indexOf(s.toLowerCase());
   if (i < 0) return <>{text}</>;
-  return <>{text.slice(0, i)}<mark className="rounded-sm bg-[#FDE68A] px-0 text-inherit">{text.slice(i, i + s.length)}</mark>{text.slice(i + s.length)}</>;
+  return <>{text.slice(0, i)}<mark className="rounded-sm bg-[color:var(--detail-tag-warning-bg,#FDE68A)] px-0 text-inherit">{text.slice(i, i + s.length)}</mark>{text.slice(i + s.length)}</>;
 }
 
 /* How a search reads the tree: a rule matches on its own number or name, OR because its group
@@ -673,21 +673,21 @@ export function RuleGroupTree({ benchmark, resultOf = () => null, right, onRule,
       <button
         type="button"
         onClick={() => toggle(key)}
-        className={`flex w-full items-center gap-2 py-2.5 pr-4 text-left transition-colors ${scoreHeads && !depth ? 'bg-[#F4F7FB] hover:bg-[#EDF2F8]' : 'hover:bg-[#F9FAFB]'} ${depth ? 'pl-9' : 'pl-4'}`}
+        className={`flex w-full items-center gap-2 py-2.5 pr-4 text-left transition-colors ${scoreHeads && !depth ? 'bg-[color:var(--detail-surface,#F4F7FB)] hover:bg-[color:var(--detail-segment-active-bg,#EDF2F8)]' : 'hover:bg-[color:var(--detail-surface,#F9FAFB)]'} ${depth ? 'pl-9' : 'pl-4'}`}
       >
-        <ChevronRight size={15} className={`flex-shrink-0 text-[#7B8FA5] transition-transform ${open.has(key) ? 'rotate-90' : ''}`} />
-        <span className="w-[40px] flex-shrink-0 text-[13px] font-semibold tabular-nums text-[#364658]"><Hl text={number} q={query} /></span>
-        <span className={`min-w-0 flex-1 truncate text-[13px] text-[#364658] ${depth ? '' : 'font-medium'}`}><Hl text={name} q={query} /></span>
+        <ChevronRight size={15} className={`flex-shrink-0 text-[color:var(--detail-text-muted,#7B8FA5)] transition-transform ${open.has(key) ? 'rotate-90' : ''}`} />
+        <span className="w-[40px] flex-shrink-0 text-[13px] font-semibold tabular-nums text-[color:var(--detail-text,#364658)]"><Hl text={number} q={query} /></span>
+        <span className={`min-w-0 flex-1 truncate text-[13px] text-[color:var(--detail-text,#364658)] ${depth ? '' : 'font-medium'}`}><Hl text={name} q={query} /></span>
         {/* Three levels, three looks (Zeni, 17 Nov 2026): a GROUP carries a score bar, a SUB-GROUP
             only its count, a RULE only its result — so a row's job is readable from its right edge. */}
         {!plain && scoreHeads && total > 0 && (
           <Tooltip delayDuration={0}>
             <TooltipTrigger asChild>
               {depth ? (
-                <span className="whitespace-nowrap text-[12px] tabular-nums text-[#7B8FA5]">{ok} of {total} pass</span>
+                <span className="whitespace-nowrap text-[12px] tabular-nums text-[color:var(--detail-text-muted,#7B8FA5)]">{ok} of {total} pass</span>
               ) : (
                 <span className="flex items-center gap-2.5">
-                  <span className="h-1.5 w-[72px] overflow-hidden rounded-full bg-[#E5E7EB]">
+                  <span className="h-1.5 w-[72px] overflow-hidden rounded-full bg-[color:var(--neutral-lighter,#E5E7EB)]">
                     <span className="block h-full rounded-full" style={{ width: `${(ok / total) * 100}%`, backgroundColor: scoreTone(ok, total) }} />
                   </span>
                   <span className="w-[38px] text-right text-[12px] font-semibold tabular-nums" style={{ color: scoreTone(ok, total) }}>{Math.round((ok / total) * 100)}%</span>
@@ -701,7 +701,7 @@ export function RuleGroupTree({ benchmark, resultOf = () => null, right, onRule,
         )}
         {!plain && !scoreHeads && (
           <>
-            <span className="text-[12px] tabular-nums text-[#7B8FA5]" title="Rules passing / rules checked">{ok}/{total}</span>
+            <span className="text-[12px] tabular-nums text-[color:var(--detail-text-muted,#7B8FA5)]" title="Rules passing / rules checked">{ok}/{total}</span>
             <ResultIcon passed={total ? ok === total : null} />
           </>
         )}
@@ -716,45 +716,45 @@ export function RuleGroupTree({ benchmark, resultOf = () => null, right, onRule,
         key={r.id}
         type="button"
         onClick={() => onRule(r.id)}
-        className={`group/rule flex w-full items-center gap-3 py-2 pr-4 text-left transition-colors hover:bg-[#F5F7FA] ${depth === 2 ? 'pl-[84px]' : 'pl-[60px]'}`}
+        className={`group/rule flex w-full items-center gap-3 py-2 pr-4 text-left transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)] ${depth === 2 ? 'pl-[84px]' : 'pl-[60px]'}`}
       >
         {!plain && <span className="h-4 w-[3px] flex-shrink-0 rounded-full" style={{ backgroundColor: SEVERITY_COLOR[r.severity] }} title={r.severity} />}
-        <span className="w-[44px] flex-shrink-0 text-[12px] tabular-nums text-[#7B8FA5]"><Hl text={nr.number} q={query} /></span>
+        <span className="w-[44px] flex-shrink-0 text-[12px] tabular-nums text-[color:var(--detail-text-muted,#7B8FA5)]"><Hl text={nr.number} q={query} /></span>
         {scoreHeads ? (
           /* The severity finishes the sentence: it follows the name, not the row's end. */
-          <span className="min-w-0 flex-1 text-[13px] leading-[1.6] text-[#364658]">
-            <span className="decoration-[#94A3B8] decoration-dotted underline-offset-[3px] group-hover/rule:underline"><Hl text={r.name} q={query} /></span>
+          <span className="min-w-0 flex-1 text-[13px] leading-[1.6] text-[color:var(--detail-text,#364658)]">
+            <span className="decoration-[color:var(--detail-text-faint,#94A3B8)] decoration-dotted underline-offset-[3px] group-hover/rule:underline"><Hl text={r.name} q={query} /></span>
             {/* No severity tag (Zeni, 12 Nov 2026) — filter by it from Failed Rules by Severity instead. */}
           </span>
         ) : (
-          <span className={`line-clamp-2 min-w-0 flex-1 break-words text-[13px] text-[#364658] ${linkRows ? "decoration-[#94A3B8] decoration-dotted underline-offset-[3px] group-hover/rule:underline" : "group-hover/rule:text-[#3D8BD0]"}`}><Hl text={r.name} q={query} /></span>
+          <span className={`line-clamp-2 min-w-0 flex-1 break-words text-[13px] text-[color:var(--detail-text,#364658)] ${linkRows ? "decoration-[color:var(--detail-text-faint,#94A3B8)] decoration-dotted underline-offset-[3px] group-hover/rule:underline" : "group-hover/rule:text-[color:var(--page-link-color,#3D8BD0)]"}`}><Hl text={r.name} q={query} /></span>
         )}
         {!plain && !scoreHeads && <SeverityPill severity={r.severity} />}
         {!plain && right?.(r.id, resultOf(r.id))}
-        {!linkRows && <ChevronRight size={14} className="flex-shrink-0 text-[#B6C0CC] group-hover/rule:text-[#3D8BD0]" />}
+        {!linkRows && <ChevronRight size={14} className="flex-shrink-0 text-[color:var(--input-placeholder-color,#B6C0CC)] group-hover/rule:text-[color:var(--detail-accent,#3D8BD0)]" />}
       </button>
     );
   };
 
   return (
-    <section className="overflow-hidden rounded-lg border border-[#E5E7EB]">
+    <section className="overflow-hidden rounded-lg border border-[color:var(--detail-border,#E5E7EB)]">
       {/* With a note the header ends at the rows' 16px padding, so the note's columns stand exactly over the
           rows' Previous → Recent icons (ScanCols, Zeni 23 Nov 2026); the expand button sits to its left. */}
-      <header className={`relative flex min-h-[41px] items-center gap-3 border-b border-[#E5E7EB] bg-[#F9FAFB] py-1.5 pl-4 ${note ? 'pr-4' : 'pr-2'}`}>
-        <span className="flex-1 text-[13px] font-semibold text-[#364658]">{title}</span>
+      <header className={`relative flex min-h-[41px] items-center gap-3 border-b border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--detail-surface,#F9FAFB)] py-1.5 pl-4 ${note ? 'pr-4' : 'pr-2'}`}>
+        <span className="flex-1 text-[13px] font-semibold text-[color:var(--detail-text,#364658)]">{title}</span>
         {/* Expand / collapse every group — an icon only (Zeni, 17 Nov 2026). */}
         {!onExpandState && canExpand && (
           <Tooltip delayDuration={0}>
             <TooltipTrigger asChild>
               <button type="button" aria-label={allOpen ? 'Collapse all' : 'Expand all'} onClick={() => setOpen(allOpen ? new Set() : new Set(allKeys))}
-                className="flex size-7 items-center justify-center rounded bg-[#EEF2F6] text-[#3D8BD0] transition-colors hover:bg-[#E0EAF5]">
+                className="flex size-7 items-center justify-center rounded bg-[color:var(--detail-segment-active-bg,#EEF2F6)] text-[color:var(--detail-accent,#3D8BD0)] transition-colors hover:bg-[color:var(--neutral-lighter,#E0EAF5)]">
                 {allOpen ? <ChevronsDownUp size={15} /> : <ChevronsUpDown size={15} />}
               </button>
             </TooltipTrigger>
             <TooltipContent>{allOpen ? 'Collapse all' : 'Expand all'}</TooltipContent>
           </Tooltip>
         )}
-        {note && <span className="pointer-events-none whitespace-nowrap text-[11px] text-[#7B8FA5]">{note}</span>}
+        {note && <span className="pointer-events-none whitespace-nowrap text-[11px] text-[color:var(--detail-text-muted,#7B8FA5)]">{note}</span>}
       </header>
       {tree.map((g) => {
         const gHit = !!q && hits(q, g.number, g.name);
@@ -762,7 +762,7 @@ export function RuleGroupTree({ benchmark, resultOf = () => null, right, onRule,
         const subs = g.children.filter((s) => visible(s.rules, sHit(s)).length);
         if (!visible(g.rules, gHit).length && !subs.length) return null;
         return (
-          <div key={g.key} className="border-b border-[#EEF2F6] last:border-b-0">
+          <div key={g.key} className="border-b border-[color:var(--detail-border-soft,#EEF2F6)] last:border-b-0">
             {head(g.key, g.number, g.name, [...g.rules, ...g.children.flatMap((s) => s.rules)], 0)}
             {(open.has(g.key) || narrowing) && (
               <>
@@ -834,7 +834,7 @@ export function ComplianceBreakdown({ benchmark, findings, onRule, query, severi
                   <ScanCols
                     /* A first scan has nothing before it: the dashed circle says so. */
                     prev={f && f.prevPassed === null ? <FirstScanIcon /> : <ResultIcon passed={f?.prevPassed ?? null} />}
-                    arrow={<ArrowRight size={14} strokeWidth={1.75} className="text-[#B6C0CC]" />}
+                    arrow={<ArrowRight size={14} strokeWidth={1.75} className="text-[color:var(--input-placeholder-color,#B6C0CC)]" />}
                     recent={<ResultIcon passed={f ? f.passed : null} />}
                   />
                 </span>
@@ -852,9 +852,9 @@ export function ComplianceBreakdown({ benchmark, findings, onRule, query, severi
 
 /** Across many endpoints (a policy, a benchmark): "Failed on 3 of 4" at the end of each rule. */
 export function FailedOnCell({ t }: { t: RuleTally | null }) {
-  if (!t || t.passed + t.failed === 0) return <span className="w-[130px] text-right text-[12px] text-[#9CA3AF]">Not checked</span>;
+  if (!t || t.passed + t.failed === 0) return <span className="w-[130px] text-right text-[12px] text-[color:var(--detail-text-faint,#9CA3AF)]">Not checked</span>;
   return (
-    <span className={`w-[130px] text-right text-[12px] tabular-nums ${t.failed ? 'font-medium text-[#B42318]' : 'text-[#15803D]'}`}>
+    <span className={`w-[130px] text-right text-[12px] tabular-nums ${t.failed ? 'font-medium text-[color:var(--detail-tag-danger-text,#B42318)]' : 'text-[color:var(--detail-tag-success-text,#15803D)]'}`}>
       {t.failed ? `Failed on ${t.failed} of ${t.passed + t.failed}` : `Passed on all ${t.passed}`}
     </span>
   );
@@ -880,23 +880,23 @@ function RuleView({ rule, endpoints, findings, scanned, onEndpoint }: {
   const table = (
     <div className="overflow-x-auto"><table className="w-full min-w-[640px] table-fixed">
       <colgroup><col /><col className="w-[140px]" /><col className="w-[180px]" /><col className="w-[120px]" /><col className="w-[36px]" /></colgroup>
-      <thead><tr className="border-b border-[#e5e7eb]">{['Endpoint', 'IP Address', 'Remote Office', 'Result', ''].map((h, i) => <th key={i} className="px-3 py-2.5 text-left text-[12px] font-semibold tracking-wider text-[#364658]">{h}</th>)}</tr></thead>
-      <tbody className="divide-y divide-[#e5e7eb]">
+      <thead><tr className="border-b border-[color:var(--detail-border,#e5e7eb)]">{['Endpoint', 'IP Address', 'Remote Office', 'Result', ''].map((h, i) => <th key={i} className="px-3 py-2.5 text-left text-[12px] font-semibold tracking-wider text-[color:var(--detail-text,#364658)]">{h}</th>)}</tr></thead>
+      <tbody className="divide-y divide-[color:var(--detail-border,#e5e7eb)]">
         {rows.map((e) => {
           const f = byEp.get(e.id);
           return (
-            <tr key={e.id} onClick={() => onEndpoint(e.id)} className="group/row cursor-pointer transition-colors hover:bg-[#f9fafb]">
+            <tr key={e.id} onClick={() => onEndpoint(e.id)} className="group/row cursor-pointer transition-colors hover:bg-[color:var(--detail-surface,#f9fafb)]">
               <td className="px-3 py-3">
                 <span className="flex min-w-0 items-center gap-2">
-                  <span className={`size-2 flex-shrink-0 rounded-full ${e.agentOnline ? 'bg-[#22C55E]' : 'bg-[#F59E0B]'}`} />
-                  <span className="flex-shrink-0 rounded bg-[#e8f4fd] px-1.5 py-0.5 text-[11px] font-medium text-[#3D8BD0]">{e.id}</span>
-                  <span className="truncate text-[13px] text-[#364658] group-hover/row:text-[#3D8BD0]">{e.hostName}</span>
+                  <span className={`size-2 flex-shrink-0 rounded-full ${e.agentOnline ? 'bg-[color:var(--green-50,#22C55E)]' : 'bg-[color:var(--yellow-60-fill,#F59E0B)]'}`} />
+                  <span className="flex-shrink-0 rounded bg-[color:var(--detail-pill-bg,#e8f4fd)] px-1.5 py-0.5 text-[11px] font-medium text-[color:var(--detail-accent,#3D8BD0)]">{e.id}</span>
+                  <span className="truncate text-[13px] text-[color:var(--detail-text,#364658)] group-hover/row:text-[color:var(--detail-accent,#3D8BD0)]">{e.hostName}</span>
                 </span>
               </td>
-              <td className="px-3 py-3 text-[13px] tabular-nums text-[#64748B]">{e.ip}</td>
-              <td className="px-3 py-3"><span className="block truncate text-[13px] text-[#64748B]">{e.office}</span></td>
+              <td className="px-3 py-3 text-[13px] tabular-nums text-[color:var(--detail-text-secondary,#64748B)]">{e.ip}</td>
+              <td className="px-3 py-3"><span className="block truncate text-[13px] text-[color:var(--detail-text-secondary,#64748B)]">{e.office}</span></td>
               <td className="px-3 py-3"><ResultPill passed={f ? f.passed : null} /></td>
-              <td className="px-3 py-3"><ChevronRight size={14} className="text-[#B6C0CC] group-hover/row:text-[#3D8BD0]" /></td>
+              <td className="px-3 py-3"><ChevronRight size={14} className="text-[color:var(--input-placeholder-color,#B6C0CC)] group-hover/row:text-[color:var(--detail-accent,#3D8BD0)]" /></td>
             </tr>
           );
         })}
@@ -916,15 +916,15 @@ function RuleView({ rule, endpoints, findings, scanned, onEndpoint }: {
               rules={[]}
               onApplyFilter={() => {}}
               cards={[
-                { label: 'Passed On', value: scanned ? passedOn : '—', sub: ends(passedOn), valueColor: scanned ? '#15803D' : DIM },
-                { label: 'Failed On', value: scanned ? failedOn : '—', sub: ends(failedOn), valueColor: scanned && failedOn ? '#DC2626' : DIM },
+                { label: 'Passed On', value: scanned ? passedOn : '—', sub: ends(passedOn), valueColor: scanned ? 'var(--green-70,#15803D)' : DIM },
+                { label: 'Failed On', value: scanned ? failedOn : '—', sub: ends(failedOn), valueColor: scanned && failedOn ? 'var(--red-60,#DC2626)' : DIM },
                 { label: 'Not Scanned', value: notScanned, sub: ends(notScanned), valueColor: notScanned ? '#64748B' : DIM },
               ]}
             />
           </div>
-          <div className="mt-4 overflow-hidden rounded-lg border border-[#E5E7EB]">
-            <header className="border-b border-[#E5E7EB] bg-[#F9FAFB] px-4 py-2.5 text-[13px] font-semibold text-[#364658]">Endpoints</header>
-            <div className="px-1">{scanned ? table : <p className="py-8 text-center text-[13px] text-[#9CA3AF]">This audit has not been scanned yet.</p>}</div>
+          <div className="mt-4 overflow-hidden rounded-lg border border-[color:var(--detail-border,#E5E7EB)]">
+            <header className="border-b border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--detail-surface,#F9FAFB)] px-4 py-2.5 text-[13px] font-semibold text-[color:var(--detail-text,#364658)]">Endpoints</header>
+            <div className="px-1">{scanned ? table : <p className="py-8 text-center text-[13px] text-[color:var(--detail-text-faint,#9CA3AF)]">This audit has not been scanned yet.</p>}</div>
           </div>
           </>
         }
@@ -950,45 +950,45 @@ function ResultCard({ rule, endpoint, finding, lastScan, prevScan, exception, on
 }) {
   /* Zeni, 17 Nov 2026: one compact strip, not a boxed card — the ENDPOINT leads and is the link
      (this is a result ON that endpoint), then Result and Previous with its date. No Required block. */
-  const label = 'text-[12px] text-[#7B8FA5]';
+  const label = 'text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]';
   const epInner = (
     <>
-      <span className="flex size-6 flex-shrink-0 items-center justify-center rounded bg-[#e8f4fd] text-[#3D8BD0]"><Monitor size={13} /></span>
-      <span className="flex-shrink-0 rounded bg-[#e8f4fd] px-1.5 py-0.5 text-[11px] font-medium text-[#3D8BD0]">{endpoint.id}</span>
-      <span className="truncate text-[13px] font-semibold text-[#3D8BD0] decoration-[#3D8BD0]/50 underline-offset-[3px] group-hover/ep:underline">{endpoint.hostName}</span>
-      {onOpenEndpoint && <ExternalLink size={12} className="flex-shrink-0 text-[#3D8BD0] opacity-60 group-hover/ep:opacity-100" />}
+      <span className="flex size-6 flex-shrink-0 items-center justify-center rounded bg-[color:var(--detail-pill-bg,#e8f4fd)] text-[color:var(--detail-accent,#3D8BD0)]"><Monitor size={13} /></span>
+      <span className="flex-shrink-0 rounded bg-[color:var(--detail-pill-bg,#e8f4fd)] px-1.5 py-0.5 text-[11px] font-medium text-[color:var(--detail-accent,#3D8BD0)]">{endpoint.id}</span>
+      <span className="truncate text-[13px] font-semibold text-[color:var(--page-link-color,#3D8BD0)] decoration-[color:var(--detail-accent,#3D8BD0)]/50 underline-offset-[3px] group-hover/ep:underline">{endpoint.hostName}</span>
+      {onOpenEndpoint && <ExternalLink size={12} className="flex-shrink-0 text-[color:var(--detail-accent,#3D8BD0)] opacity-60 group-hover/ep:opacity-100" />}
     </>
   );
   return (
     /* Two columns, so the Expected value's text starts where "Result" does — just after the divider
        that follows the endpoint (Zeni, 17 Nov 2026). Column 1 is the endpoint / the label, column 2 the rest. */
-    <section className="grid grid-cols-[auto_minmax(0,1fr)] rounded-lg border border-[#E5E7EB] px-3 py-2">
+    <section className="grid grid-cols-[auto_minmax(0,1fr)] rounded-lg border border-[color:var(--detail-border,#E5E7EB)] px-3 py-2">
       <div className="flex min-w-0 items-center pr-5">
         {onOpenEndpoint
           ? <button type="button" onClick={onOpenEndpoint} title="Open this endpoint" className="group/ep flex min-w-0 items-center gap-2">{epInner}</button>
           : <span className="flex min-w-0 items-center gap-2">{epInner}</span>}
-        <span className="ml-5 h-4 w-px flex-shrink-0 bg-[#E5E7EB]" />
+        <span className="ml-5 h-4 w-px flex-shrink-0 bg-[color:var(--neutral-lighter,#E5E7EB)]" />
       </div>
       <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
         <span className="flex items-center gap-2"><span className={label}>Result</span><ResultPill passed={finding ? finding.passed : null} /></span>
         <span className="flex items-center gap-2">
           <span className={label}>Last assessed</span>
           {finding?.prevPassed == null
-            ? <span className="text-[12px] text-[#94A3B8]">None (first scan)</span>
-            : <><ResultPill passed={finding.prevPassed} />{prevScan && <span className="text-[12px] text-[#7B8FA5]">{fmtStamp(prevScan)}</span>}</>}
+            ? <span className="text-[12px] text-[color:var(--detail-text-faint,#94A3B8)]">None (first scan)</span>
+            : <><ResultPill passed={finding.prevPassed} />{prevScan && <span className="text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">{fmtStamp(prevScan)}</span>}</>}
         </span>
       </div>
       {/* What the rule expects on this endpoint, under the result. */}
-      <span className={label + ' col-start-1 mt-2 border-t border-[#EEF1F4] pt-2'}>Expected value</span>
-      <span className="mt-2 min-w-0 whitespace-pre-wrap break-words border-t border-[#EEF1F4] pt-2 font-mono text-[12px] leading-[1.6] text-[#364658]">{rule.remediationValue}</span>
+      <span className={label + ' col-start-1 mt-2 border-t border-[color:var(--detail-border-soft,#EEF1F4)] pt-2'}>Expected value</span>
+      <span className="mt-2 min-w-0 whitespace-pre-wrap break-words border-t border-[color:var(--detail-border-soft,#EEF1F4)] pt-2 font-mono text-[12px] leading-[1.6] text-[color:var(--detail-text,#364658)]">{rule.remediationValue}</span>
       <div className="col-span-2">
         {exception && (
-          <div className="mt-2 border-t border-[#EEF1F4] pt-2">
+          <div className="mt-2 border-t border-[color:var(--detail-border-soft,#EEF1F4)] pt-2">
             <div className={label}>Exception</div>
-            <div className="mt-1 flex flex-wrap items-center gap-2 text-[13px] text-[#364658]">
-              <span className="inline-block rounded-sm bg-[#FFFAEB] px-1.5 py-0.5 text-[12px] font-medium text-[#B54708]">{exception.status}</span>
+            <div className="mt-1 flex flex-wrap items-center gap-2 text-[13px] text-[color:var(--detail-text,#364658)]">
+              <span className="inline-block rounded-sm bg-[color:var(--detail-tag-warning-bg,#FFFAEB)] px-1.5 py-0.5 text-[12px] font-medium text-[color:var(--detail-tag-warning-text,#B54708)]">{exception.status}</span>
               <span>{exception.reason}</span>
-              <span className="text-[#7B8FA5]">· Expires On {fmtDate(exception.expiresOn)}</span>
+              <span className="text-[color:var(--detail-text-muted,#7B8FA5)]">· Expires On {fmtDate(exception.expiresOn)}</span>
             </div>
           </div>
         )}
@@ -1032,16 +1032,16 @@ function ExceptionForm({ policy, endpoint, rule, onCancel, onDone }: {
     onDone();
   };
   const read = (k: string, v: React.ReactNode) => (
-    <div><div className="text-[12px] text-[#7B8FA5]">{k}</div><div className="mt-1 text-[13px] text-[#364658]">{v}</div></div>
+    <div><div className="text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">{k}</div><div className="mt-1 text-[13px] text-[color:var(--detail-text,#364658)]">{v}</div></div>
   );
 
   return (
     <div className="flex min-h-0 flex-1 flex-col">
       <div className="min-h-0 flex-1 overflow-y-auto px-5 py-4">
-        <h4 className="text-[14px] font-semibold text-[#364658]">Request exception</h4>
-        <div className="mt-3 grid grid-cols-3 gap-x-6 gap-y-3 rounded-lg bg-[#F9FAFB] p-4">
-          {read('Audit', <span className="flex items-center gap-1.5"><span className="rounded bg-[#e8f4fd] px-1.5 py-0.5 text-[11px] font-medium text-[#3D8BD0]">{policy.id}</span><span className="truncate">{policy.name}</span></span>)}
-          {read('Endpoint', <span className="flex items-center gap-1.5"><span className="rounded bg-[#e8f4fd] px-1.5 py-0.5 text-[11px] font-medium text-[#3D8BD0]">{endpoint.id}</span>{endpoint.hostName}</span>)}
+        <h4 className="text-[14px] font-semibold text-[color:var(--detail-text,#364658)]">Request exception</h4>
+        <div className="mt-3 grid grid-cols-3 gap-x-6 gap-y-3 rounded-lg bg-[color:var(--detail-surface,#F9FAFB)] p-4">
+          {read('Audit', <span className="flex items-center gap-1.5"><span className="rounded bg-[color:var(--detail-pill-bg,#e8f4fd)] px-1.5 py-0.5 text-[11px] font-medium text-[color:var(--detail-accent,#3D8BD0)]">{policy.id}</span><span className="truncate">{policy.name}</span></span>)}
+          {read('Endpoint', <span className="flex items-center gap-1.5"><span className="rounded bg-[color:var(--detail-pill-bg,#e8f4fd)] px-1.5 py-0.5 text-[11px] font-medium text-[color:var(--detail-accent,#3D8BD0)]">{endpoint.id}</span>{endpoint.hostName}</span>)}
           {read('Rule', <span className="line-clamp-2">{rule.name}</span>)}
         </div>
         <div className="mt-5 grid grid-cols-2 gap-x-6 gap-y-4">
@@ -1052,19 +1052,19 @@ function ExceptionForm({ policy, endpoint, rule, onCancel, onDone }: {
           </div>
           <div>
             <FieldLabel required>Expires On</FieldLabel>
-            <input type="date" value={expiresOn} min={isoIn(1)} onChange={(e) => setExpiresOn(e.target.value)} className={`${inputCls} ${tried && errs.expiresOn ? '!border-[#F25C4E]' : ''}`} />
+            <input type="date" value={expiresOn} min={isoIn(1)} onChange={(e) => setExpiresOn(e.target.value)} className={`${inputCls} ${tried && errs.expiresOn ? '!border-[var(--red-50,#F25C4E)]' : ''}`} />
             <ErrorText>{tried ? errs.expiresOn : ''}</ErrorText>
           </div>
           <div className="col-span-2">
             <FieldLabel required>Justification</FieldLabel>
-            <textarea value={justification} onChange={(e) => setJustification(e.target.value)} rows={4} placeholder="Why this rule cannot be applied on this endpoint, and what reduces the risk meanwhile" className={`${inputCls} !h-auto resize-y py-2 leading-[18px] ${tried && errs.justification ? '!border-[#F25C4E]' : ''}`} />
+            <textarea value={justification} onChange={(e) => setJustification(e.target.value)} rows={4} placeholder="Why this rule cannot be applied on this endpoint, and what reduces the risk meanwhile" className={`${inputCls} !h-auto resize-y py-2 leading-[18px] ${tried && errs.justification ? '!border-[var(--red-50,#F25C4E)]' : ''}`} />
             <ErrorText>{tried ? errs.justification : ''}</ErrorText>
           </div>
         </div>
       </div>
-      <div className="flex flex-shrink-0 justify-end gap-2 border-t border-[#DFE5ED] px-5 py-3">
-        <button type="button" onClick={onCancel} className="h-8 rounded border border-[#DFE5ED] bg-white px-4 text-[13px] font-medium text-[#364658] transition-colors hover:bg-[#F9FAFB]">Cancel</button>
-        <button type="button" onClick={submit} className="h-8 rounded bg-[#3D8BD0] px-4 text-[13px] font-medium text-white transition-colors hover:bg-[#3478B5]">Request</button>
+      <div className="flex flex-shrink-0 justify-end gap-2 border-t border-[color:var(--detail-border,#DFE5ED)] px-5 py-3">
+        <button type="button" onClick={onCancel} className="h-8 rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-4 text-[13px] font-medium text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F9FAFB)]">Cancel</button>
+        <button type="button" onClick={submit} className="h-8 rounded bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] px-4 text-[13px] font-medium text-[color:var(--on-fill,#fff)] transition-colors hover:bg-[color:var(--primary-button-hover-bg,#3478B5)] hover:[--on-fill:var(--primary-button-text,#fff)]">Request</button>
       </div>
     </div>
   );

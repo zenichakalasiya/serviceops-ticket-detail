@@ -161,17 +161,17 @@ export const CatalogItemDetailsModal: React.FC<CatalogItemDetailsModalProps> = (
     dropdownRef: React.RefObject<HTMLDivElement>; 
   }) => (
     <div>
-      <label className=\"text-[12px] text-[#7B8FA5] mb-1 block\">{label}</label>
+      <label className=\"text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)] mb-1 block\">{label}</label>
       <div className=\"relative\" ref={dropdownRef}>
         <button
           onClick={() => setShowDropdown(!showDropdown)}
-          className=\"w-full flex items-center justify-between px-3 py-2 text-[13px] text-[#364658] font-medium border border-[#E5E7EB] rounded hover:border-[#3D8BD0] transition-colors\"
+          className=\"w-full flex items-center justify-between px-3 py-2 text-[13px] text-[color:var(--detail-text,#364658)] font-medium border border-[color:var(--detail-border,#E5E7EB)] rounded hover:border-[color:var(--detail-accent,#3D8BD0)] transition-colors\"
         >
           <span>{value}</span>
-          <ChevronDown className={`size-4 text-[#6B7280] transition-transform ${showDropdown ? 'rotate-180' : ''}`} />
+          <ChevronDown className={`size-4 text-[color:var(--detail-text-secondary,#6B7280)] transition-transform ${showDropdown ? 'rotate-180' : ''}`} />
         </button>
         {showDropdown && (
-          <div className=\"absolute top-full left-0 right-0 mt-1 bg-white border border-[#E5E7EB] rounded-lg shadow-lg overflow-hidden z-[120]\"  style={{maxHeight: '200px', overflowY: 'auto'}}>
+          <div className=\"absolute top-full left-0 right-0 mt-1 bg-[color:var(--dropdown-background,#fff)] border border-[color:var(--detail-border,#E5E7EB)] rounded-lg shadow-lg overflow-hidden z-[120]\"  style={{maxHeight: '200px', overflowY: 'auto'}}>
             {options.map((option) => (
               <button
                 key={option}
@@ -179,10 +179,10 @@ export const CatalogItemDetailsModal: React.FC<CatalogItemDetailsModalProps> = (
                   setValue(option);
                   setShowDropdown(false);
                 }}
-                className=\"w-full flex items-center justify-between px-3 py-2 text-[13px] text-[#364658] hover:bg-[#F3F4F6] transition-colors text-left\"
+                className=\"w-full flex items-center justify-between px-3 py-2 text-[13px] text-[color:var(--detail-text,#364658)] hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)] transition-colors text-left\"
               >
                 <span className={value === option ? 'font-semibold' : 'font-normal'}>{option}</span>
-                {value === option && <Check className=\"size-4 text-[#3D8BD0]\" />}
+                {value === option && <Check className=\"size-4 text-[color:var(--detail-accent,#3D8BD0)]\" />}
               </button>
             ))}
           </div>
@@ -192,22 +192,22 @@ export const CatalogItemDetailsModal: React.FC<CatalogItemDetailsModalProps> = (
   );
 
   const getIconBgColor = () => {
-    if (selectedCatalogItem.icon === 'macbook' || selectedCatalogItem.icon === 'iphone') return 'bg-[#5A5A5A]';
+    if (selectedCatalogItem.icon === 'macbook' || selectedCatalogItem.icon === 'iphone') return 'bg-[color:var(--tooltip-background-color,#5A5A5A)]';
     if (selectedCatalogItem.icon === 'monitor') return 'bg-[#0076CE]';
     if (selectedCatalogItem.icon === 'keyboard') return 'bg-[#00A4EF]';
-    if (selectedCatalogItem.icon === 'chair') return 'bg-[#6B7280]';
+    if (selectedCatalogItem.icon === 'chair') return 'bg-[color:var(--neutral-light,#6B7280)]';
     if (selectedCatalogItem.icon === 'office') return 'bg-[#D83B01]';
-    return 'bg-[#6B7280]';
+    return 'bg-[color:var(--neutral-light,#6B7280)]';
   };
 
   return (
     <div className=\"fixed inset-0 z-[100] flex items-center justify-center bg-black/50\">
-      <div className=\"bg-white rounded-xl w-full max-w-2xl max-h-[90vh] flex flex-col shadow-2xl\">
+      <div className=\"bg-[color:var(--page-background-color,#fff)] rounded-xl w-full max-w-2xl max-h-[90vh] flex flex-col shadow-2xl\">
         {/* Header */}
-        <div className=\"flex items-center justify-between p-6 border-b border-[#EAECEF]\">
-          <h2 className=\"text-[18px] font-semibold text-[#364658]\">Item Details</h2>
-          <button onClick={onClose} className=\"p-1 hover:bg-[#F3F4F6] rounded transition-colors\">
-            <X className=\"size-5 text-[#6B7280]\" />
+        <div className=\"flex items-center justify-between p-6 border-b border-[color:var(--detail-border,#EAECEF)]\">
+          <h2 className=\"text-[18px] font-semibold text-[color:var(--detail-text,#364658)]\">Item Details</h2>
+          <button onClick={onClose} className=\"p-1 hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)] rounded transition-colors\">
+            <X className=\"size-5 text-[color:var(--detail-text-secondary,#6B7280)]\" />
           </button>
         </div>
 
@@ -226,12 +226,12 @@ export const CatalogItemDetailsModal: React.FC<CatalogItemDetailsModalProps> = (
             <div className=\"flex-1\">
               <div className=\"flex items-start justify-between mb-2\">
                 <div>
-                  <h3 className=\"font-semibold text-[#364658] mb-1 text-[16px]\">{selectedCatalogItem.name}</h3>
-                  <p className=\"text-[13px] text-[#7B8FA5]\">{selectedCatalogItem.category}</p>
+                  <h3 className=\"font-semibold text-[color:var(--detail-text,#364658)] mb-1 text-[16px]\">{selectedCatalogItem.name}</h3>
+                  <p className=\"text-[13px] text-[color:var(--detail-text-muted,#7B8FA5)]\">{selectedCatalogItem.category}</p>
                 </div>
-                <span className=\"font-bold text-[#3D8BD0] text-[16px]\">{selectedCatalogItem.price}</span>
+                <span className=\"font-bold text-[color:var(--detail-accent,#3D8BD0)] text-[16px]\">{selectedCatalogItem.price}</span>
               </div>
-              <p className=\"text-[14px] text-[#364658] leading-relaxed\">
+              <p className=\"text-[14px] text-[color:var(--detail-text,#364658)] leading-relaxed\">
                 {selectedCatalogItem.description}
               </p>
             </div>
@@ -239,12 +239,12 @@ export const CatalogItemDetailsModal: React.FC<CatalogItemDetailsModalProps> = (
 
           {/* Description and Configuration */}
           <div className=\"mb-6\">
-            <h4 className=\"text-[14px] font-semibold text-[#364658] mb-3\">Description</h4>
-            <p className=\"text-[#364658] leading-relaxed mb-6 text-[14px]\">
+            <h4 className=\"text-[14px] font-semibold text-[color:var(--detail-text,#364658)] mb-3\">Description</h4>
+            <p className=\"text-[color:var(--detail-text,#364658)] leading-relaxed mb-6 text-[14px]\">
               High-performance laptop designed for professionals. Features the latest Apple M-series chip, stunning Retina display, and all-day battery life. Perfect for development, design, and creative work.
             </p>
 
-            <h4 className=\"text-[14px] font-semibold text-[#364658] mb-3\">Laptop Configuration</h4>
+            <h4 className=\"text-[14px] font-semibold text-[color:var(--detail-text,#364658)] mb-3\">Laptop Configuration</h4>
             <div className=\"grid grid-cols-2 gap-4\">
               <DropdownField
                 label=\"Processor\"
@@ -305,14 +305,14 @@ export const CatalogItemDetailsModal: React.FC<CatalogItemDetailsModalProps> = (
 
           {/* Quantity Selection */}
           <div className=\"mb-4\">
-            <label className=\"text-[12px] text-[#7B8FA5] mb-2 block\">Quantity</label>
+            <label className=\"text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)] mb-2 block\">Quantity</label>
             <div className=\"flex items-center gap-3\">
               <button
                 onClick={() => catalogItemQuantity > 1 && setCatalogItemQuantity(catalogItemQuantity - 1)}
-                className=\"p-2 border border-[#E5E7EB] rounded hover:bg-[#F3F4F6] transition-colors disabled:opacity-50\"
+                className=\"p-2 border border-[color:var(--detail-border,#E5E7EB)] rounded hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)] transition-colors disabled:opacity-50\"
                 disabled={catalogItemQuantity <= 1}
               >
-                <Minus className=\"size-4 text-[#6B7280]\" />
+                <Minus className=\"size-4 text-[color:var(--detail-text-secondary,#6B7280)]\" />
               </button>
               <input
                 type=\"number\"
@@ -321,29 +321,29 @@ export const CatalogItemDetailsModal: React.FC<CatalogItemDetailsModalProps> = (
                   const value = parseInt(e.target.value) || 1;
                   setCatalogItemQuantity(Math.max(1, value));
                 }}
-                className=\"w-20 text-center px-3 py-2 border border-[#E5E7EB] rounded text-[13px] text-[#364658] focus:outline-none focus:border-[#3D8BD0] focus:ring-1 focus:ring-[#3D8BD0]\"
+                className=\"w-20 text-center px-3 py-2 border border-[color:var(--detail-border,#E5E7EB)] rounded text-[13px] text-[color:var(--detail-text,#364658)] focus:outline-none focus:border-[color:var(--detail-accent,#3D8BD0)] focus:ring-1 focus:ring-[color:var(--detail-accent,#3D8BD0)]\"
               />
               <button
                 onClick={() => setCatalogItemQuantity(catalogItemQuantity + 1)}
-                className=\"p-2 border border-[#E5E7EB] rounded hover:bg-[#F3F4F6] transition-colors\"
+                className=\"p-2 border border-[color:var(--detail-border,#E5E7EB)] rounded hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)] transition-colors\"
               >
-                <Plus className=\"size-4 text-[#6B7280]\" />
+                <Plus className=\"size-4 text-[color:var(--detail-text-secondary,#6B7280)]\" />
               </button>
             </div>
           </div>
         </div>
 
         {/* Footer */}
-        <div className=\"flex items-center justify-between p-6 border-t border-[#EAECEF]\">
+        <div className=\"flex items-center justify-between p-6 border-t border-[color:var(--detail-border,#EAECEF)]\">
           <div>
-            <p className=\"text-[13px] text-[#7B8FA5] mb-1\">Total</p>
-            <p className=\"text-[18px] font-bold text-[#3D8BD0]\">{selectedCatalogItem.price}</p>
+            <p className=\"text-[13px] text-[color:var(--detail-text-muted,#7B8FA5)] mb-1\">Total</p>
+            <p className=\"text-[18px] font-bold text-[color:var(--detail-accent,#3D8BD0)]\">{selectedCatalogItem.price}</p>
           </div>
           <div className=\"flex gap-3\">
-            <button onClick={onClose} className=\"px-4 py-2 text-[13px] font-medium text-[#6B7280] hover:text-[#364658] hover:bg-[#F3F4F6] rounded transition-colors\">
+            <button onClick={onClose} className=\"px-4 py-2 text-[13px] font-medium text-[color:var(--detail-text-secondary,#6B7280)] hover:text-[color:var(--detail-text,#364658)] hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)] rounded transition-colors\">
               Cancel
             </button>
-            <button onClick={onAddToRequest} className=\"px-4 py-2 text-[13px] font-medium text-white bg-[#3D8BD0] hover:bg-[#2E6FA0] rounded transition-colors\">
+            <button onClick={onAddToRequest} className=\"px-4 py-2 text-[13px] font-medium text-[color:var(--on-fill,#fff)] bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] hover:bg-[color:var(--primary-button-hover-bg,#2E6FA0)] hover:[--on-fill:var(--primary-button-text,#fff)] rounded transition-colors\">
               Add to Request
             </button>
           </div>

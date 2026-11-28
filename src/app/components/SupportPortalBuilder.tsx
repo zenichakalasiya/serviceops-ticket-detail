@@ -163,8 +163,8 @@ function PanelEmptyState({ active }: { active: RailKey | null }) {
     return (
       <div className="flex flex-col items-center px-8 pt-16 text-center">
         <SelectElementArt />
-        <p className="mt-5 text-[16px] font-semibold text-[#475467]">Select an element to start</p>
-        <p className="mt-1.5 max-w-[300px] text-[14px] leading-[1.55] text-[#5B7A99]">
+        <p className="mt-5 text-[16px] font-semibold text-[color:var(--detail-text-secondary,#475467)]">Select an element to start</p>
+        <p className="mt-1.5 max-w-[300px] text-[14px] leading-[1.55] text-[color:var(--detail-accent,#5B7A99)]">
           It’ll show the design panel with all the design options for that element right here.
         </p>
       </div>
@@ -174,11 +174,11 @@ function PanelEmptyState({ active }: { active: RailKey | null }) {
   const item = RAIL.find((r) => r.key === active)!;
   return (
     <div className="flex flex-col items-center px-8 pt-16 text-center">
-      <span className="flex size-14 items-center justify-center rounded-full bg-[#F1F5F9] text-[#7B8FA5]">
+      <span className="flex size-14 items-center justify-center rounded-full bg-[color:var(--detail-segment-active-bg,#F1F5F9)] text-[color:var(--detail-text-muted,#7B8FA5)]">
         {item.icon(false)}
       </span>
-      <p className="mt-4 text-[16px] font-semibold text-[#475467]">{copy.title}</p>
-      <p className="mt-1.5 max-w-[300px] text-[14px] leading-[1.55] text-[#5B7A99]">{copy.body}</p>
+      <p className="mt-4 text-[16px] font-semibold text-[color:var(--detail-text-secondary,#475467)]">{copy.title}</p>
+      <p className="mt-1.5 max-w-[300px] text-[14px] leading-[1.55] text-[color:var(--detail-accent,#5B7A99)]">{copy.body}</p>
     </div>
   );
 }
@@ -3134,7 +3134,7 @@ export function SupportPortalBuilder({ page, accent, onRename, onPublish, onSave
        panel re-tones the whole page live rather than leaving the old hue painted behind the new. */
     ...toneVars(themeAccent),
     /* ⚠️ The page's ground, handed DOWN rather than only painted here. This wrapper is behind the
-       portal, and the portal's own root painted `bg-white` over the whole of it — so the theme's
+       portal, and the portal's own root painted `bg-[color:var(--page-background-color,#fff)]` over the whole of it — so the theme's
        page colour and the page IMAGE were both set correctly and both invisible, every time. The
        root reads this variable instead, with white as its fallback for the one call site that
        renders the portal outside a theme (the create dialog's thumbnail).
@@ -3148,28 +3148,28 @@ export function SupportPortalBuilder({ page, accent, onRename, onPublish, onSave
      to lose; see `applyBannerLayout`. */
   const layoutConfirm = pendingLayout && (
     <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/40 p-6">
-      <div className="w-[440px] max-w-full rounded-lg bg-white shadow-2xl">
+      <div className="w-[440px] max-w-full rounded-lg bg-[color:var(--page-background-color,#fff)] shadow-2xl">
         <div className="flex items-start justify-between gap-4 px-5 pb-2 pt-4">
-          <h2 className="text-[16px] font-semibold text-[#364658]">
+          <h2 className="text-[16px] font-semibold text-[color:var(--detail-text,#364658)]">
             Replace the banner with “{bannerLayout(pendingLayout)?.name}”?
           </h2>
           <button
             onClick={() => setPendingLayout(null)}
-            className="flex size-8 flex-shrink-0 items-center justify-center rounded text-[#64748B] transition-colors hover:bg-[#F3F4F6]"
+            className="flex size-8 flex-shrink-0 items-center justify-center rounded text-[color:var(--detail-text-secondary,#64748B)] transition-colors hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)]"
           ><X size={18} /></button>
         </div>
-        <p className="px-5 pb-5 text-[13px] leading-[1.6] text-[#64748B]">
+        <p className="px-5 pb-5 text-[13px] leading-[1.6] text-[color:var(--detail-text-secondary,#64748B)]">
           A layout brings its own heading, sub-heading, colours and the cards that sit in the band.
           The words you have written here will be replaced. Everything else on the page is untouched.
         </p>
-        <div className="flex justify-end gap-2 border-t border-[#e5e7eb] px-5 py-3">
+        <div className="flex justify-end gap-2 border-t border-[color:var(--detail-border,#e5e7eb)] px-5 py-3">
           <button
             onClick={() => setPendingLayout(null)}
-            className="inline-flex h-8 items-center rounded border border-[#DFE5ED] bg-white px-3.5 text-[13px] font-medium text-[#364658] transition-colors hover:bg-[#F5F7FA]"
+            className="inline-flex h-8 items-center rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-3.5 text-[13px] font-medium text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]"
           >Cancel</button>
           <button
             onClick={() => { runBannerLayout(pendingLayout); setPendingLayout(null); }}
-            className="inline-flex h-8 items-center rounded bg-[#3D8BD0] px-3.5 text-[13px] font-medium text-white transition-colors hover:bg-[#3178B8]"
+            className="inline-flex h-8 items-center rounded bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] px-3.5 text-[13px] font-medium text-[color:var(--on-fill,#fff)] transition-colors hover:bg-[color:var(--primary-button-hover-bg,#3178B8)] hover:[--on-fill:var(--primary-button-text,#fff)]"
           >Replace banner</button>
         </div>
       </div>
@@ -3178,42 +3178,42 @@ export function SupportPortalBuilder({ page, accent, onRename, onPublish, onSave
 
   const themeClass = `portal-themed ${theme.mode === 'dark' ? 'portal-dark' : ''}`;
 
-  const iconBtn = 'flex size-8 items-center justify-center rounded text-[#64748B] transition-colors hover:bg-[#F3F4F6] hover:text-[#364658]';
-  const divider = <span className="mx-1 h-5 w-px bg-[#E5E7EB]" />;
+  const iconBtn = 'flex size-8 items-center justify-center rounded text-[color:var(--detail-text-secondary,#64748B)] transition-colors hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)] hover:text-[color:var(--detail-text,#364658)]';
+  const divider = <span className="mx-1 h-5 w-px bg-[color:var(--neutral-lighter,#E5E7EB)]" />;
 
   // ── preview ───────────────────────────────────────────────────────────────
   if (preview) {
     /* ⚠️ Below the 56px PRODUCT header, exactly where the editor sits — the preview is still inside the
        product, so its header stays on screen instead of being covered by the portal page. */
     return (
-      <div className="fixed inset-x-0 bottom-0 top-[56px] z-[9500] flex flex-col bg-[#EEF1F5]">
+      <div className="fixed inset-x-0 bottom-0 top-[56px] z-[9500] flex flex-col bg-[color:var(--detail-segment-active-bg,#EEF1F5)]">
         {templatePreview ? (
           /* The TEMPLATE preview bar: back to the gallery on the left, the one decision on the right. */
-          <div className="flex h-14 flex-shrink-0 items-center gap-3 border-b border-[#e5e7eb] bg-white px-4">
+          <div className="flex h-14 flex-shrink-0 items-center gap-3 border-b border-[color:var(--detail-border,#e5e7eb)] bg-[color:var(--page-background-color,#fff)] px-4">
             <button
               onClick={templatePreview.onBack}
-              className="inline-flex h-9 items-center gap-1.5 rounded-lg px-2.5 text-[13px] font-medium text-[#364658] transition-colors hover:bg-[#F3F4F6]"
+              className="inline-flex h-9 items-center gap-1.5 rounded-lg px-2.5 text-[13px] font-medium text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)]"
             ><ArrowLeft size={17} /> Templates</button>
-            <span className="h-5 w-px bg-[#E5E7EB]" />
+            <span className="h-5 w-px bg-[color:var(--neutral-lighter,#E5E7EB)]" />
             <div className="flex min-w-0 items-center gap-2">
-              <span className="truncate text-[14px] font-semibold text-[#1E293B]">{templatePreview.name === 'Default portal' ? 'Support Portal' : templatePreview.name}</span>
-              <span className="flex-shrink-0 rounded-md bg-[#EBF5FF] px-2 py-0.5 text-[11.5px] font-medium text-[#3D8BD0]">Template preview</span>
+              <span className="truncate text-[14px] font-semibold text-[color:var(--page-text-color,#1E293B)]">{templatePreview.name === 'Default portal' ? 'Support Portal' : templatePreview.name}</span>
+              <span className="flex-shrink-0 rounded-md bg-[color:var(--detail-pill-bg,#EBF5FF)] px-2 py-0.5 text-[11.5px] font-medium text-[color:var(--detail-accent,#3D8BD0)]">Template preview</span>
             </div>
             <button
               onClick={() => { setPreview(false); templatePreview.onUse(); }}
-              className="ml-auto inline-flex h-9 items-center gap-1.5 rounded-lg bg-[#3D8BD0] px-4 text-[13px] font-semibold text-white shadow-[0_1px_2px_rgba(16,24,40,0.12)] transition-colors hover:bg-[#2F77B8]"
+              className="ml-auto inline-flex h-9 items-center gap-1.5 rounded-lg bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] px-4 text-[13px] font-semibold text-[color:var(--on-fill,#fff)] shadow-[0_1px_2px_rgba(16,24,40,0.12)] transition-colors hover:bg-[color:var(--primary-button-hover-bg,#2F77B8)] hover:[--on-fill:var(--primary-button-text,#fff)]"
             >Use template <ArrowRight size={15} /></button>
           </div>
         ) : (
-        <div className="flex h-12 flex-shrink-0 items-center justify-between border-b border-[#e5e7eb] bg-white px-4">
-          <div className="flex items-center gap-2 text-[13px] text-[#7B8FA5]">
-            <Eye size={16} className="text-[#3D8BD0]" />
-            Previewing <span className="font-medium text-[#364658]">{page.name}</span> as a requester sees it
+        <div className="flex h-12 flex-shrink-0 items-center justify-between border-b border-[color:var(--detail-border,#e5e7eb)] bg-[color:var(--page-background-color,#fff)] px-4">
+          <div className="flex items-center gap-2 text-[13px] text-[color:var(--detail-text-muted,#7B8FA5)]">
+            <Eye size={16} className="text-[color:var(--detail-accent,#3D8BD0)]" />
+            Previewing <span className="font-medium text-[color:var(--detail-text,#364658)]">{page.name}</span> as a requester sees it
           </div>
           <Tooltip delayDuration={0}><TooltipTrigger asChild>
           <button
             onClick={() => setPreview(false)}
-            className="inline-flex h-8 items-center gap-1.5 rounded border border-[#DFE5ED] bg-white px-3.5 text-[13px] font-medium text-[#364658] transition-colors hover:bg-[#F5F7FA]"
+            className="inline-flex h-8 items-center gap-1.5 rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-3.5 text-[13px] font-medium text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]"
           ><X size={14} /> Exit preview</button>
           </TooltipTrigger><TooltipContent><TipKeys label="Back to editing" keys={chromeKeys('exitPreview')} /></TooltipContent></Tooltip>
         </div>
@@ -3243,9 +3243,9 @@ export function SupportPortalBuilder({ page, accent, onRename, onPublish, onSave
     /* ⚠️ Starts BELOW the 56px product header rather than at inset-0. The header is still on the
        page while the builder is open, so covering it would leave the logo and global search
        painted over by a canvas that has no use for that strip. */
-    <div className="fixed inset-x-0 bottom-0 top-[56px] z-[9000] flex flex-col bg-[#EEF1F5]">
+    <div className="fixed inset-x-0 bottom-0 top-[56px] z-[9000] flex flex-col bg-[color:var(--detail-segment-active-bg,#EEF1F5)]">
       {/* ── Top bar ── the builder's own chrome; the admin sidebar is deliberately gone. */}
-      <div className="flex h-12 flex-shrink-0 items-center gap-3 border-b border-[#e5e7eb] bg-white pl-2 pr-3">
+      <div className="flex h-12 flex-shrink-0 items-center gap-3 border-b border-[color:var(--detail-border,#e5e7eb)] bg-[color:var(--page-background-color,#fff)] pl-2 pr-3">
         <button onClick={onExit} title="Back to Support Portal" className={iconBtn}>
           <ArrowLeft size={18} />
         </button>
@@ -3263,20 +3263,20 @@ export function SupportPortalBuilder({ page, accent, onRename, onPublish, onSave
                 if (e.key === 'Enter') commit();
                 if (e.key === 'Escape') { setDraft(page.name); setEditing(false); }
               }}
-              className="h-8 w-[260px] rounded border border-[#3D8BD0] bg-white px-2 text-[14px] font-medium text-[#364658] focus:outline-none focus:ring-1 focus:ring-[#3D8BD0]"
+              className="h-8 w-[260px] rounded border border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--page-background-color,#fff)] px-2 text-[14px] font-medium text-[color:var(--detail-text,#364658)] focus:outline-none focus:ring-1 focus:ring-[color:var(--detail-accent,#3D8BD0)]"
             />
           ) : (
             <button
               onClick={() => setEditing(true)}
               title="Rename page"
-              className="group/title flex min-w-0 items-center gap-1.5 rounded px-2 py-1 transition-colors hover:bg-[#F5F7FA]"
+              className="group/title flex min-w-0 items-center gap-1.5 rounded px-2 py-1 transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]"
             >
-              <span className="truncate text-[14px] font-medium text-[#364658]">{page.name}</span>
-              <Pencil size={13} className="flex-shrink-0 text-[#9CA3AF] opacity-0 transition-opacity group-hover/title:opacity-100" />
+              <span className="truncate text-[14px] font-medium text-[color:var(--detail-text,#364658)]">{page.name}</span>
+              <Pencil size={13} className="flex-shrink-0 text-[color:var(--detail-text-faint,#9CA3AF)] opacity-0 transition-opacity group-hover/title:opacity-100" />
             </button>
           )}
           <span className={`flex-shrink-0 rounded-sm px-1.5 py-0.5 text-[11px] font-medium ${
-            page.status === 'Published' ? 'bg-[#ECFDF3] text-[#22A06B]' : 'bg-[#F1F5F9] text-[#64748B]'
+            page.status === 'Published' ? 'bg-[color:var(--detail-tag-success-bg,#ECFDF3)] text-[#22A06B]' : 'bg-[color:var(--detail-segment-active-bg,#F1F5F9)] text-[color:var(--detail-text-secondary,#64748B)]'
           }`}>{page.status}</span>
         </div>
 
@@ -3333,19 +3333,19 @@ export function SupportPortalBuilder({ page, accent, onRename, onPublish, onSave
           <button
             onClick={() => setResetAsk(true)}
             title="Put every block, style and setting back to the page's default"
-            className="ml-1 inline-flex h-8 items-center rounded border border-[#DFE5ED] bg-white px-3 text-[13px] font-medium text-[#364658] transition-colors hover:bg-[#F5F7FA]"
+            className="ml-1 inline-flex h-8 items-center rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-3 text-[13px] font-medium text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]"
           >Reset to default</button>
           {resetAsk && (
             <div className="fixed inset-0 z-[10001] flex items-center justify-center bg-black/40 p-6" onMouseDown={(e) => { if (e.target === e.currentTarget) setResetAsk(false); }}>
-              <div role="dialog" aria-modal="true" className="w-[440px] max-w-full rounded-lg bg-white shadow-2xl">
+              <div role="dialog" aria-modal="true" className="w-[440px] max-w-full rounded-lg bg-[color:var(--page-background-color,#fff)] shadow-2xl">
                 <div className="flex items-start justify-between gap-4 px-5 pb-2 pt-4">
-                  <h2 className="text-[16px] font-semibold text-[#364658]">Reset this page to default?</h2>
-                  <button onClick={() => setResetAsk(false)} aria-label="Close" className="flex size-8 flex-shrink-0 items-center justify-center rounded text-[#64748B] transition-colors hover:bg-[#F3F4F6]"><X size={18} /></button>
+                  <h2 className="text-[16px] font-semibold text-[color:var(--detail-text,#364658)]">Reset this page to default?</h2>
+                  <button onClick={() => setResetAsk(false)} aria-label="Close" className="flex size-8 flex-shrink-0 items-center justify-center rounded text-[color:var(--detail-text-secondary,#64748B)] transition-colors hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)]"><X size={18} /></button>
                 </div>
-                <p className="px-5 pb-5 text-[13px] leading-[1.6] text-[#64748B]">Every block, style and setting you changed on this page goes back to the default. You can undo it with Ctrl+Z.</p>
-                <div className="flex justify-end gap-2 border-t border-[#e5e7eb] px-5 py-3">
-                  <button onClick={() => setResetAsk(false)} className="inline-flex h-8 items-center rounded border border-[#DFE5ED] bg-white px-3.5 text-[13px] font-medium text-[#364658] transition-colors hover:bg-[#F5F7FA]">Cancel</button>
-                  <button onClick={() => { setResetAsk(false); resetPage(); }} className="inline-flex h-8 items-center rounded bg-[#DC2626] px-3.5 text-[13px] font-medium text-white transition-colors hover:bg-[#B91C1C]">Reset to default</button>
+                <p className="px-5 pb-5 text-[13px] leading-[1.6] text-[color:var(--detail-text-secondary,#64748B)]">Every block, style and setting you changed on this page goes back to the default. You can undo it with Ctrl+Z.</p>
+                <div className="flex justify-end gap-2 border-t border-[color:var(--detail-border,#e5e7eb)] px-5 py-3">
+                  <button onClick={() => setResetAsk(false)} className="inline-flex h-8 items-center rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-3.5 text-[13px] font-medium text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]">Cancel</button>
+                  <button onClick={() => { setResetAsk(false); resetPage(); }} className="inline-flex h-8 items-center rounded bg-[#DC2626] px-3.5 text-[13px] font-medium text-[color:var(--on-fill,#fff)] transition-colors hover:bg-[#B91C1C]">Reset to default</button>
                 </div>
               </div>
             </div>
@@ -3361,7 +3361,7 @@ export function SupportPortalBuilder({ page, accent, onRename, onPublish, onSave
           <Tooltip delayDuration={0}><TooltipTrigger asChild>
           <button
             onClick={() => setPreview(true)}
-            className="inline-flex h-8 items-center rounded border border-[#DFE5ED] bg-white px-3 text-[13px] font-medium text-[#364658] transition-colors hover:bg-[#F5F7FA]"
+            className="inline-flex h-8 items-center rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-3 text-[13px] font-medium text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]"
           >Preview</button>
           </TooltipTrigger><TooltipContent><TipKeys label="Preview as a requester" keys={chromeKeys('preview')} /></TooltipContent></Tooltip>
           {/* ── The primary action, and the one alternative to it ──────────────────────────────
@@ -3382,19 +3382,19 @@ export function SupportPortalBuilder({ page, accent, onRename, onPublish, onSave
               /* The product's primary blue — the same #3D8BD0 every other primary in this app uses.
                  It was slate, which made the one irreversible action on the page the only button in
                  the builder that did not look like this product's buttons. */
-              className="inline-flex h-8 items-center rounded-l bg-[#3D8BD0] px-3.5 text-[13px] font-medium text-white transition-colors hover:bg-[#3480c4]"
+              className="inline-flex h-8 items-center rounded-l bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] px-3.5 text-[13px] font-medium text-[color:var(--on-fill,#fff)] transition-colors hover:bg-[color:var(--primary-button-hover-bg,#3480c4)] hover:[--on-fill:var(--primary-button-text,#fff)]"
             >{pubMode === 'draft' ? 'Save as draft' : 'Publish'}</button>
             <button
               onClick={() => setPubMenu((v) => !v)}
               title="More save options"
               aria-label="More save options"
-              className="inline-flex h-8 w-7 items-center justify-center rounded-r border-l border-white/25 bg-[#3D8BD0] text-white transition-colors hover:bg-[#3480c4]"
+              className="inline-flex h-8 w-7 items-center justify-center rounded-r border-l border-white/25 bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] text-[color:var(--on-fill,#fff)] transition-colors hover:bg-[color:var(--primary-button-hover-bg,#3480c4)] hover:[--on-fill:var(--primary-button-text,#fff)]"
             ><ChevronDown size={14} className={pubMenu ? 'rotate-180 transition-transform' : 'transition-transform'} /></button>
             {pubMenu && (
               <>
                 {/* A popover that only closes from its own trigger is a modal pretending not to be one. */}
                 <span className="fixed inset-0 z-[80]" onClick={() => setPubMenu(false)} />
-                <div className="absolute right-0 top-[calc(100%+4px)] z-[81] w-[176px] rounded-lg border border-[#E5E7EB] bg-white p-1 shadow-[0_12px_24px_-6px_rgba(16,24,40,0.18)]">
+                <div className="absolute right-0 top-[calc(100%+4px)] z-[81] w-[176px] rounded-lg border border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--dropdown-background,#fff)] p-1 shadow-[0_12px_24px_-6px_rgba(16,24,40,0.18)]">
                   {/* ⚠️ Publish is listed too, and ticked. The menu has to say which of the two the
                       big half does, or the chevron reads as "the other option" and the button as
                       something separate from it. */}
@@ -3421,10 +3421,10 @@ export function SupportPortalBuilder({ page, accent, onRename, onPublish, onSave
                            draft is saved from here; the button is always the live action. */
                         if (m === 'draft') onSaveDraft?.(); else onPublish();
                       }}
-                      className="flex w-full items-center gap-2 rounded px-2.5 py-2 text-left text-[13px] font-medium text-[#364658] transition-colors hover:bg-[#F5F7FA]"
+                      className="flex w-full items-center gap-2 rounded px-2.5 py-2 text-left text-[13px] font-medium text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]"
                     >
                       {pubMode === m
-                        ? <Check size={14} className="flex-shrink-0 text-[#3D8BD0]" />
+                        ? <Check size={14} className="flex-shrink-0 text-[color:var(--detail-accent,#3D8BD0)]" />
                         /* Holds the tick's column so both labels line up whichever is active. */
                         : <span className="size-[14px] flex-shrink-0" />}
                       {label}
@@ -3454,7 +3454,7 @@ export function SupportPortalBuilder({ page, accent, onRename, onPublish, onSave
                and still GROWS past it when the page is long, because a flex item's automatic minimum
                size is its content. One rule for both, rather than a height for one and an override
                for the other. */
-            className={`mx-auto w-full max-w-[1600px] flex-1 rounded-lg border border-[#E1E6ED] bg-white shadow-[0_1px_2px_rgba(16,24,40,0.04),0_8px_24px_rgba(16,24,40,0.06)] ${themeClass}`}
+            className={`mx-auto w-full max-w-[1600px] flex-1 rounded-lg border border-[color:var(--detail-border,#E1E6ED)] bg-[color:var(--page-background-color,#fff)] shadow-[0_1px_2px_rgba(16,24,40,0.04),0_8px_24px_rgba(16,24,40,0.06)] ${themeClass}`}
             style={themeWrap}
           >
             <CanvasProvider value={{ ...canvasCtx, enabled: true }}>
@@ -3511,7 +3511,7 @@ export function SupportPortalBuilder({ page, accent, onRename, onPublish, onSave
             <button
               onClick={() => setCollapsed(false)}
               title="Show design panel"
-              className="fixed right-[72px] top-1/2 z-10 flex size-7 -translate-y-1/2 items-center justify-center rounded-l border border-r-0 border-[#E1E6ED] bg-white text-[#64748B] shadow-sm transition-colors hover:text-[#3D8BD0]"
+              className="fixed right-[72px] top-1/2 z-10 flex size-7 -translate-y-1/2 items-center justify-center rounded-l border border-r-0 border-[color:var(--detail-border,#E1E6ED)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text-secondary,#64748B)] shadow-sm transition-colors hover:text-[color:var(--detail-accent,#3D8BD0)]"
             ><ChevronLeft size={16} /></button>
           )}
         </div>
@@ -3521,15 +3521,15 @@ export function SupportPortalBuilder({ page, accent, onRename, onPublish, onSave
           <div
             onMouseDown={startDrag}
             title="Drag to resize"
-            className="group/rz relative w-[5px] flex-shrink-0 cursor-col-resize bg-[#E5E7EB] transition-colors hover:bg-[#3D8BD0]"
+            className="group/rz relative w-[5px] flex-shrink-0 cursor-col-resize bg-[color:var(--neutral-lighter,#E5E7EB)] transition-colors hover:bg-[color:var(--primary-button-hover-bg,#3D8BD0)] hover:[--on-fill:var(--primary-button-text,#fff)]"
           >
-            <span className="absolute left-1/2 top-1/2 h-8 w-[3px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#C3CBD6] transition-colors group-hover/rz:bg-white" />
+            <span className="absolute left-1/2 top-1/2 h-8 w-[3px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[color:var(--border-color-hover,#C3CBD6)] transition-colors group-hover/rz:bg-[color:var(--page-background-color,#fff)]" />
           </div>
         )}
 
         {/* Design panel */}
         {!collapsed && (
-          <aside data-tour="panel" style={{ width }} className="flex flex-shrink-0 flex-col border-l border-[#e5e7eb] bg-white">
+          <aside data-tour="panel" style={{ width }} className="flex flex-shrink-0 flex-col border-l border-[color:var(--detail-border,#e5e7eb)] bg-[color:var(--page-background-color,#fff)]">
             {/* ⚠️ DERIVED, not a second piece of state. With nothing selected and no rail panel open
                 the panel shows the Widgets library — on arrival and again every time you deselect.
                 Holding it in state would mean every path that clears a selection had to remember to
@@ -3542,12 +3542,12 @@ export function SupportPortalBuilder({ page, accent, onRename, onPublish, onSave
             {panelKey && (
               <div className="flex-shrink-0 px-4 pb-2.5 pt-3.5">
                 <div className="flex items-center gap-2">
-                  <p className="flex-1 text-[13px] font-semibold text-[#364658]">{PANEL_COPY[panelKey].title}</p>
+                  <p className="flex-1 text-[13px] font-semibold text-[color:var(--detail-text,#364658)]">{PANEL_COPY[panelKey].title}</p>
                   {/* Light / dark used to live here; it is a canvas-wide switch, so it moved to the
                       top bar beside undo/redo — see the note there. */}
                 </div>
                 {PANEL_COPY[panelKey].body && (
-                  <p className="mt-0.5 text-[12px] leading-[1.5] text-[#7B8FA5]">{PANEL_COPY[panelKey].body}</p>
+                  <p className="mt-0.5 text-[12px] leading-[1.5] text-[color:var(--detail-text-muted,#7B8FA5)]">{PANEL_COPY[panelKey].body}</p>
                 )}
               </div>
             )}
@@ -3649,7 +3649,7 @@ export function SupportPortalBuilder({ page, accent, onRename, onPublish, onSave
             AI sits apart at the BOTTOM and carries a standing gradient tint: it is not a fifth
             panel of the same kind, it is the shortcut past all four, so it reads as its own thing
             rather than the last item of a list. */}
-        <div data-tour="rail" className="flex w-[72px] flex-shrink-0 flex-col items-center gap-3 border-l border-[#e5e7eb] bg-white py-4">
+        <div data-tour="rail" className="flex w-[72px] flex-shrink-0 flex-col items-center gap-3 border-l border-[color:var(--detail-border,#e5e7eb)] bg-[color:var(--page-background-color,#fff)] py-4">
           {RAIL.map((r) => {
             const on = active === r.key && !collapsed;
             const ai = r.key === 'ai';
@@ -3667,11 +3667,11 @@ export function SupportPortalBuilder({ page, accent, onRename, onPublish, onSave
                 } ${
                   ai
                     ? on
-                      ? 'border-[#C4B5FD] bg-gradient-to-b from-[#EDE9FE] to-[#FCE7F3] text-[#6D28D9] shadow-[0_0_0_3px_rgba(124,58,237,0.10)]'
-                      : 'border-[#EDE9FE] bg-gradient-to-b from-[#F5F3FF] to-[#FDF2F8] text-[#7C3AED] hover:border-[#C4B5FD] hover:shadow-[0_0_0_3px_rgba(124,58,237,0.08)]'
+                      ? 'border-[#C4B5FD] bg-gradient-to-b from-[color:var(--detail-segment-active-bg,#EDE9FE)] to-[#FCE7F3] text-[#6D28D9] shadow-[0_0_0_3px_rgba(124,58,237,0.10)]'
+                      : 'border-[color:var(--detail-border,#EDE9FE)] bg-gradient-to-b from-[color:var(--detail-pill-bg,#F5F3FF)] to-[#FDF2F8] text-[#7C3AED] hover:border-[#C4B5FD] hover:shadow-[0_0_0_3px_rgba(124,58,237,0.08)]'
                     : on
-                      ? 'bg-[#EBF5FF] text-[#3D8BD0]'
-                      : 'text-[#64748B] hover:bg-[#F5F7FA] hover:text-[#364658]'
+                      ? 'bg-[color:var(--detail-pill-bg,#EBF5FF)] text-[color:var(--detail-accent,#3D8BD0)]'
+                      : 'text-[color:var(--detail-text-secondary,#64748B)] hover:bg-[color:var(--detail-surface,#F5F7FA)] hover:text-[color:var(--detail-text,#364658)]'
                 }`}
               >
                 {r.icon(on)}
@@ -3692,7 +3692,7 @@ export function SupportPortalBuilder({ page, accent, onRename, onPublish, onSave
           {false && <Tooltip delayDuration={0}><TooltipTrigger asChild>
             <button
               onClick={() => setKeys((v) => !v)}
-              className={`mt-auto flex w-[60px] flex-col items-center gap-1.5 rounded py-2 transition-all ${keys ? 'bg-[#EBF5FF] text-[#3D8BD0]' : 'text-[#64748B] hover:bg-[#F5F7FA] hover:text-[#364658]'}`}
+              className={`mt-auto flex w-[60px] flex-col items-center gap-1.5 rounded py-2 transition-all ${keys ? 'bg-[color:var(--detail-pill-bg,#EBF5FF)] text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text-secondary,#64748B)] hover:bg-[color:var(--detail-surface,#F5F7FA)] hover:text-[color:var(--detail-text,#364658)]'}`}
             >
               <Keyboard size={18} />
               <span className="text-[11px] font-medium leading-none">Shortcuts</span>
@@ -3704,7 +3704,7 @@ export function SupportPortalBuilder({ page, accent, onRename, onPublish, onSave
               onClick={() => { setTour(false); setDock((v) => !v); }}
               /* ⚠️ A SOFT tint, not the dark block it was (Zeni, 29 Sep 2026): it is a help surface, not the
                  loudest thing on the rail. 56px wide inside the 72px rail, so it has air on both sides. */
-              className={`mt-auto flex w-[56px] flex-col items-center gap-1.5 rounded py-2 transition-colors ${dock ? 'bg-[#EBF5FF] text-[#3D8BD0]' : 'bg-[#F1F5F9] text-[#475467] hover:bg-[#E8EDF3] hover:text-[#364658]'}`}
+              className={`mt-auto flex w-[56px] flex-col items-center gap-1.5 rounded py-2 transition-colors ${dock ? 'bg-[color:var(--detail-pill-bg,#EBF5FF)] text-[color:var(--detail-accent,#3D8BD0)]' : 'bg-[color:var(--detail-segment-active-bg,#F1F5F9)] text-[color:var(--detail-text-secondary,#475467)] hover:bg-[color:var(--detail-segment-active-bg,#E8EDF3)] hover:text-[color:var(--detail-text,#364658)]'}`}
             >
               <DockGlyph size={18} />
               <span className="text-[11px] font-medium leading-none">Basics</span>

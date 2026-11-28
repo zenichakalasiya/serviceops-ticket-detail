@@ -2,10 +2,10 @@ import { CheckCircle, FileText, Mail, XCircle } from 'lucide-react';
 
 // AI Reply Options
 export const aiOptions = [
-  { label: 'Acknowledge', icon: CheckCircle, color: 'text-[#10B981]' },
-  { label: 'Request Additional Details', icon: FileText, color: 'text-[#3D8BD0]' },
-  { label: 'Follow up', icon: Mail, color: 'text-[#F59E0B]' },
-  { label: 'Request Closure\nConfirmation', icon: XCircle, color: 'text-[#EF4444]' },
+  { label: 'Acknowledge', icon: CheckCircle, color: 'text-[color:var(--green-50,#10B981)]' },
+  { label: 'Request Additional Details', icon: FileText, color: 'text-[color:var(--detail-accent,#3D8BD0)]' },
+  { label: 'Follow up', icon: Mail, color: 'text-[color:var(--yellow-60,#F59E0B)]' },
+  { label: 'Request Closure\nConfirmation', icon: XCircle, color: 'text-[color:var(--red-60,#EF4444)]' },
 ];
 
 // AI Response Templates
@@ -110,17 +110,17 @@ export const getPropertiesRelationMockTickets = (type: string) => {
 export const getStatusDotColor = (status: string) => {
   switch (status.toLowerCase()) {
     case 'open':
-      return 'bg-[#1E40AF]';
+      return 'bg-[color:var(--primary-button-bg,#1E40AF)] [--on-fill:var(--primary-button-text,#fff)]';
     case 'in progress':
-      return 'bg-[#92400E]';
+      return 'bg-[color:var(--orange-80-fill,#92400E)]';
     case 'pending':
-      return 'bg-[#D97706]';
+      return 'bg-[color:var(--orange-50,#D97706)]';
     case 'resolved':
-      return 'bg-[#065F46]';
+      return 'bg-[color:var(--green-80-fill,#065F46)]';
     case 'closed':
-      return 'bg-[#374151]';
+      return 'bg-[color:var(--tooltip-background-color,#374151)]';
     default:
-      return 'bg-[#6B7280]';
+      return 'bg-[color:var(--neutral-light,#6B7280)]';
   }
 };
 
@@ -128,39 +128,39 @@ export const getPriorityDotColor = (priority: string) => {
   switch (priority.toLowerCase()) {
     case 'high':
     case 'urgent':
-      return 'bg-[#DC2626]';
+      return 'bg-[color:var(--red-60-fill,#DC2626)]';
     case 'medium':
-      return 'bg-[#D97706]';
+      return 'bg-[color:var(--orange-50,#D97706)]';
     case 'low':
-      return 'bg-[#2563EB]';
+      return 'bg-[color:var(--primary-button-bg,#2563EB)] [--on-fill:var(--primary-button-text,#fff)]';
     default:
-      return 'bg-[#6B7280]';
+      return 'bg-[color:var(--neutral-light,#6B7280)]';
   }
 };
 
 // Dropdown Options Data
 export const statusOptions = [
-  { label: 'Open', color: '#3B82F6' },
-  { label: 'In Progress', color: '#F59E0B' },
-  { label: 'Pending', color: '#8B5CF6' },
-  { label: 'On Hold', color: '#F97316' },
-  { label: 'Resolved', color: '#10B981' },
+  { label: 'Open', color: 'var(--blue-50,#3B82F6)' },
+  { label: 'In Progress', color: 'var(--yellow-60,#F59E0B)' },
+  { label: 'Pending', color: 'var(--purple-60,#8B5CF6)' },
+  { label: 'On Hold', color: 'var(--orange-65,#F97316)' },
+  { label: 'Resolved', color: 'var(--green-50,#10B981)' },
   { label: 'Closed', color: '#6B7280' },
 ];
 
 export const priorityOptions = [
-  { label: 'Urgent', bars: 4, color: '#E74C3C' },
-  { label: 'High', bars: 3, color: '#F59E0B' },
-  { label: 'Medium', bars: 2, color: '#3D8BD0' },
-  { label: 'Low', bars: 1, color: '#10B981' },
+  { label: 'Urgent', bars: 4, color: 'var(--red-65,#E74C3C)' },
+  { label: 'High', bars: 3, color: 'var(--yellow-60,#F59E0B)' },
+  { label: 'Medium', bars: 2, color: 'var(--blue-40,#3D8BD0)' },
+  { label: 'Low', bars: 1, color: 'var(--green-50,#10B981)' },
 ];
 
 export const assigneeOptions = [
-  { label: 'Sarah Johnson', initials: 'SJ', color: '#3D8BD0', statusColor: '#10B981' },
-  { label: 'Michael Chen', initials: 'MC', color: '#8B5CF6', statusColor: '#10B981' },
-  { label: 'Emma Wilson', initials: 'EW', color: '#EC4899', statusColor: '#F59E0B' },
-  { label: 'David Kim', initials: 'DK', color: '#F59E0B', statusColor: '#6B7280' },
-  { label: 'Lisa Anderson', initials: 'LA', color: '#10B981', statusColor: '#10B981' },
+  { label: 'Sarah Johnson', initials: 'SJ', color: 'var(--blue-40,#3D8BD0)', statusColor: 'var(--green-50,#10B981)' },
+  { label: 'Michael Chen', initials: 'MC', color: 'var(--purple-60,#8B5CF6)', statusColor: 'var(--green-50,#10B981)' },
+  { label: 'Emma Wilson', initials: 'EW', color: 'var(--magenta-50,#EC4899)', statusColor: 'var(--yellow-60,#F59E0B)' },
+  { label: 'David Kim', initials: 'DK', color: 'var(--yellow-60,#F59E0B)', statusColor: '#6B7280' },
+  { label: 'Lisa Anderson', initials: 'LA', color: 'var(--green-50,#10B981)', statusColor: 'var(--green-50,#10B981)' },
 ];
 
 export const techGroupOptions = [
@@ -171,17 +171,17 @@ export const techGroupOptions = [
 ];
 
 export const urgencyOptions = [
-  { label: 'Critical', color: '#E74C3C' },
-  { label: 'High', color: '#F59E0B' },
-  { label: 'Medium', color: '#3D8BD0' },
-  { label: 'Low', color: '#10B981' },
+  { label: 'Critical', color: 'var(--red-65,#E74C3C)' },
+  { label: 'High', color: 'var(--yellow-60,#F59E0B)' },
+  { label: 'Medium', color: 'var(--blue-40,#3D8BD0)' },
+  { label: 'Low', color: 'var(--green-50,#10B981)' },
 ];
 
 export const impactOptions = [
-  { label: 'Affects Multiple Users', color: '#E74C3C' },
-  { label: 'Affects Department', color: '#F59E0B' },
-  { label: 'Affects Single User', color: '#3D8BD0' },
-  { label: 'Minimal Impact', color: '#10B981' },
+  { label: 'Affects Multiple Users', color: 'var(--red-65,#E74C3C)' },
+  { label: 'Affects Department', color: 'var(--yellow-60,#F59E0B)' },
+  { label: 'Affects Single User', color: 'var(--detail-accent,#3D8BD0)' },
+  { label: 'Minimal Impact', color: 'var(--green-50,#10B981)' },
 ];
 
 export const categoryOptions = [
@@ -226,15 +226,15 @@ export const supportLevelOptions = [
 ];
 
 export const projectNameOptions = [
-  { label: 'Network Infrastructure', color: '#3D8BD0' },
-  { label: 'Cloud Migration', color: '#8B5CF6' },
-  { label: 'Security Upgrade', color: '#F59E0B' },
+  { label: 'Network Infrastructure', color: 'var(--detail-accent,#3D8BD0)' },
+  { label: 'Cloud Migration', color: 'var(--purple-60,#8B5CF6)' },
+  { label: 'Security Upgrade', color: 'var(--yellow-60,#F59E0B)' },
 ];
 
 export const costCenterOptions = [
-  { label: 'CC-1001', color: '#3D8BD0' },
-  { label: 'CC-2002', color: '#8B5CF6' },
-  { label: 'CC-3003', color: '#F59E0B' },
+  { label: 'CC-1001', color: 'var(--detail-accent,#3D8BD0)' },
+  { label: 'CC-2002', color: 'var(--purple-60,#8B5CF6)' },
+  { label: 'CC-3003', color: 'var(--yellow-60,#F59E0B)' },
 ];
 
 export const buildingOptions = [
@@ -244,24 +244,24 @@ export const buildingOptions = [
 ];
 
 export const requestChannelOptions = [
-  { label: 'Portal', color: '#3D8BD0' },
-  { label: 'Email', color: '#8B5CF6' },
-  { label: 'Phone', color: '#F59E0B' },
-  { label: 'Chat', color: '#10B981' },
+  { label: 'Portal', color: 'var(--detail-accent,#3D8BD0)' },
+  { label: 'Email', color: 'var(--purple-60,#8B5CF6)' },
+  { label: 'Phone', color: 'var(--yellow-60,#F59E0B)' },
+  { label: 'Chat', color: 'var(--green-50,#10B981)' },
 ];
 
 // Static Data
 export const staticLinkedTickets = [
-  { id: 'REQ-5678', title: 'Network Configuration Issue', status: 'In Progress', assignee: 'Michael Chen', initials: 'MC', color: '#8B5CF6', relationship: 'Related to' },
-  { id: 'REQ-3456', title: 'VPN Access Request', status: 'Resolved', assignee: 'Emma Wilson', initials: 'EW', color: '#EC4899', relationship: 'Duplicate of' },
+  { id: 'REQ-5678', title: 'Network Configuration Issue', status: 'In Progress', assignee: 'Michael Chen', initials: 'MC', color: 'var(--purple-60,#8B5CF6)', relationship: 'Related to' },
+  { id: 'REQ-3456', title: 'VPN Access Request', status: 'Resolved', assignee: 'Emma Wilson', initials: 'EW', color: 'var(--magenta-50,#EC4899)', relationship: 'Duplicate of' },
 ];
 
 export const availableSimilarTickets = [
-  { id: 'REQ-8901', type: 'Request', title: 'Laptop Network Connectivity Problem', status: 'Open', assignee: 'David Martinez', initials: 'DM', color: '#F59E0B', match: '85% match' },
-  { id: 'REQ-7890', type: 'Request', title: 'Cannot Connect to WiFi Network', status: 'Resolved', assignee: 'Lisa Anderson', initials: 'LA', color: '#10B981', match: '78% match' },
-  { id: 'PRB-4412', type: 'Problem', title: 'Recurring Network Drops on Floor 3', status: 'In Progress', assignee: 'Sarah Johnson', initials: 'SJ', color: '#3D8BD0', match: '74% match' },
-  { id: 'REQ-6789', type: 'Request', title: 'Network Adapter Not Working', status: 'In Progress', assignee: 'Sarah Johnson', initials: 'SJ', color: '#3D8BD0', match: '72% match' },
-  { id: 'CHG-2091', type: 'Change', title: 'Core Switch Firmware Upgrade', status: 'Open', assignee: 'Michael Chen', initials: 'MC', color: '#8B5CF6', match: '68% match' },
+  { id: 'REQ-8901', type: 'Request', title: 'Laptop Network Connectivity Problem', status: 'Open', assignee: 'David Martinez', initials: 'DM', color: 'var(--yellow-60,#F59E0B)', match: '85% match' },
+  { id: 'REQ-7890', type: 'Request', title: 'Cannot Connect to WiFi Network', status: 'Resolved', assignee: 'Lisa Anderson', initials: 'LA', color: 'var(--green-50,#10B981)', match: '78% match' },
+  { id: 'PRB-4412', type: 'Problem', title: 'Recurring Network Drops on Floor 3', status: 'In Progress', assignee: 'Sarah Johnson', initials: 'SJ', color: 'var(--blue-40,#3D8BD0)', match: '74% match' },
+  { id: 'REQ-6789', type: 'Request', title: 'Network Adapter Not Working', status: 'In Progress', assignee: 'Sarah Johnson', initials: 'SJ', color: 'var(--blue-40,#3D8BD0)', match: '72% match' },
+  { id: 'CHG-2091', type: 'Change', title: 'Core Switch Firmware Upgrade', status: 'Open', assignee: 'Michael Chen', initials: 'MC', color: 'var(--purple-60,#8B5CF6)', match: '68% match' },
 ];
 
 // Helper Functions
@@ -269,33 +269,33 @@ export const getStatusStyle = (status: string) => {
   switch (status) {
     case 'Requested':
       return {
-        bg: 'bg-[#EFF6FF]',
-        text: 'text-[#1E40AF]',
-        dot: 'bg-[#3B82F6]'
+        bg: 'bg-[color:var(--detail-pill-bg,#EFF6FF)]',
+        text: 'text-[color:var(--detail-accent,#1E40AF)]',
+        dot: 'bg-[color:var(--primary-button-bg,#3B82F6)] [--on-fill:var(--primary-button-text,#fff)]'
       };
     case 'Approved':
       return {
-        bg: 'bg-[#ECFDF5]',
-        text: 'text-[#065F46]',
-        dot: 'bg-[#10B981]'
+        bg: 'bg-[color:var(--detail-tag-success-bg,#ECFDF5)]',
+        text: 'text-[color:var(--detail-tag-success-text,#065F46)]',
+        dot: 'bg-[color:var(--green-50,#10B981)]'
       };
     case 'Rejected':
       return {
-        bg: 'bg-[#FEF2F2]',
-        text: 'text-[#991B1B]',
-        dot: 'bg-[#EF4444]'
+        bg: 'bg-[color:var(--detail-tag-danger-bg,#FEF2F2)]',
+        text: 'text-[color:var(--detail-tag-danger-text,#991B1B)]',
+        dot: 'bg-[color:var(--red-60-fill,#EF4444)]'
       };
     case 'Pending':
       return {
-        bg: 'bg-[#FEF3C7]',
-        text: 'text-[#92400E]',
-        dot: 'bg-[#F59E0B]'
+        bg: 'bg-[color:var(--detail-tag-warning-bg,#FEF3C7)]',
+        text: 'text-[color:var(--detail-tag-warning-text,#92400E)]',
+        dot: 'bg-[color:var(--yellow-60-fill,#F59E0B)]'
       };
     default:
       return {
-        bg: 'bg-[#F3F4F6]',
-        text: 'text-[#6B7280]',
-        dot: 'bg-[#9CA3AF]'
+        bg: 'bg-[color:var(--detail-segment-active-bg,#F3F4F6)]',
+        text: 'text-[color:var(--detail-text-secondary,#6B7280)]',
+        dot: 'bg-[color:var(--neutral-light,#9CA3AF)]'
       };
   }
 };
@@ -318,35 +318,35 @@ export const getGroupTitle = (activeGroup: string) => {
 };
 
 export const getCurrentStatusColor = (selectedStatus: string) => {
-  return statusOptions.find(s => s.label === selectedStatus)?.color || '#3B82F6';
+  return statusOptions.find(s => s.label === selectedStatus)?.color || 'var(--blue-50,#3B82F6)';
 };
 
 export const getCurrentPriorityColor = (selectedPriority: string) => {
-  return priorityOptions.find(p => p.label === selectedPriority)?.color || '#3D8BD0';
+  return priorityOptions.find(p => p.label === selectedPriority)?.color || 'var(--blue-40,#3D8BD0)';
 };
 
 export const getCurrentAssigneeColor = (selectedAssignee: string) => {
-  return assigneeOptions.find(a => a.label === selectedAssignee)?.color || '#3D8BD0';
+  return assigneeOptions.find(a => a.label === selectedAssignee)?.color || 'var(--detail-accent,#3D8BD0)';
 };
 
 export const getCurrentUrgencyColor = (selectedUrgency: string) => {
-  return urgencyOptions.find(u => u.label === selectedUrgency)?.color || '#3D8BD0';
+  return urgencyOptions.find(u => u.label === selectedUrgency)?.color || 'var(--detail-accent,#3D8BD0)';
 };
 
 export const getCurrentImpactColor = (selectedImpact: string) => {
-  return impactOptions.find(i => i.label === selectedImpact)?.color || '#3D8BD0';
+  return impactOptions.find(i => i.label === selectedImpact)?.color || 'var(--detail-accent,#3D8BD0)';
 };
 
 export const getCurrentProjectNameColor = (selectedProjectName: string) => {
-  return projectNameOptions.find(p => p.label === selectedProjectName)?.color || '#3D8BD0';
+  return projectNameOptions.find(p => p.label === selectedProjectName)?.color || 'var(--detail-accent,#3D8BD0)';
 };
 
 export const getCurrentCostCenterColor = (selectedCostCenter: string) => {
-  return costCenterOptions.find(c => c.label === selectedCostCenter)?.color || '#3D8BD0';
+  return costCenterOptions.find(c => c.label === selectedCostCenter)?.color || 'var(--detail-accent,#3D8BD0)';
 };
 
 export const getCurrentRequestChannelColor = (selectedRequestChannel: string) => {
-  return requestChannelOptions.find(r => r.label === selectedRequestChannel)?.color || '#3D8BD0';
+  return requestChannelOptions.find(r => r.label === selectedRequestChannel)?.color || 'var(--detail-accent,#3D8BD0)';
 };
 
 export const getFilteredTicketFields = (pinnedFields: string[], showMoreFields: boolean, searchQuery: string) => {

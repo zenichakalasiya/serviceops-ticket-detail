@@ -144,7 +144,7 @@ const buildCards = (tickets: Ticket[]): StatCard[] => {
       sub: 'sent for approval',
       hint: 'Show orders awaiting approval',
       filter: one('status', ['Sent For Approval']),
-      valueColor: awaiting > 0 ? '#B45309' : undefined,
+      valueColor: awaiting > 0 ? 'var(--orange-80,#B45309)' : undefined,
     },
     {
       label: 'Overdue deliveries',
@@ -152,7 +152,7 @@ const buildCards = (tickets: Ticket[]): StatCard[] => {
       sub: 'required-by date has passed',
       hint: 'Show overdue deliveries',
       filter: one('x_dueBand', ['Overdue']),
-      valueColor: overdue > 0 ? '#B42318' : '#15803D',
+      valueColor: overdue > 0 ? 'var(--detail-tag-danger-text,#B42318)' : 'var(--green-70,#15803D)',
     },
     {
       label: 'Received',
@@ -161,7 +161,7 @@ const buildCards = (tickets: Ticket[]): StatCard[] => {
       hint: 'Show received orders',
       filter: one('status', ['Received']),
     },
-    { label: 'Outstanding', value: fmtINR(outstanding), sub: 'committed on open orders', valueColor: outstanding > 0 ? '#B45309' : undefined },
+    { label: 'Outstanding', value: fmtINR(outstanding), sub: 'committed on open orders', valueColor: outstanding > 0 ? 'var(--orange-80,#B45309)' : undefined },
     { label: 'Total payable', value: fmtINR(payable), sub: 'across every order' },
   ];
 };
@@ -175,17 +175,17 @@ const buildDashboard = (tickets: Ticket[]): DashConfig => {
   });
   return {
     tiles: [
-      { icon: ShoppingCart, color: '#3D8BD0', label: 'Purchase orders', value: t.length, sub: 'in the pipeline' },
+      { icon: ShoppingCart, color: 'var(--blue-50,#3D8BD0)', label: 'Purchase orders', value: t.length, sub: 'in the pipeline' },
       {
-        icon: PackageOpen, color: '#8B5CF6', label: 'Open orders', value: n((x) => OPEN_STATUSES.includes(x.status)),
+        icon: PackageOpen, color: 'var(--purple-60,#8B5CF6)', label: 'Open orders', value: n((x) => OPEN_STATUSES.includes(x.status)),
         sub: 'not yet fully received', filter: [{ field: 'status', condition: 'is', values: OPEN_STATUSES }], hint: 'Show open orders',
       },
       {
-        icon: AlertTriangle, color: '#DC2626', label: 'Overdue deliveries', value: n((x) => x.x_dueBand === 'Overdue'),
+        icon: AlertTriangle, color: 'var(--red-60,#DC2626)', label: 'Overdue deliveries', value: n((x) => x.x_dueBand === 'Overdue'),
         sub: 'required-by date passed', filter: ruleIs('x_dueBand', 'Overdue'), hint: 'Show overdue deliveries',
       },
       {
-        icon: Hourglass, color: '#F59E0B', label: 'Awaiting approval', value: n((x) => x.status === 'Sent For Approval'),
+        icon: Hourglass, color: 'var(--yellow-60,#F59E0B)', label: 'Awaiting approval', value: n((x) => x.status === 'Sent For Approval'),
         sub: 'stuck at the approver', filter: ruleIs('status', 'Sent For Approval'), hint: 'Show orders awaiting approval',
       },
     ],
@@ -194,32 +194,32 @@ const buildDashboard = (tickets: Ticket[]): DashConfig => {
         kind: 'donut', title: 'Order pipeline', centerLabel: 'orders',
         segs: [
           seg('Generated', n((x) => x.status === 'Generated'), '#94A3B8', 'status'),
-          seg('Sent For Approval', n((x) => x.status === 'Sent For Approval'), '#F59E0B', 'status'),
-          seg('Approved', n((x) => x.status === 'Approved'), '#3D8BD0', 'status'),
-          seg('Ordered', n((x) => x.status === 'Ordered'), '#8B5CF6', 'status'),
-          seg('Partially Received', n((x) => x.status === 'Partially Received'), '#F97316', 'status'),
-          seg('Received', n((x) => x.status === 'Received'), '#22C55E', 'status'),
+          seg('Sent For Approval', n((x) => x.status === 'Sent For Approval'), 'var(--yellow-60,#F59E0B)', 'status'),
+          seg('Approved', n((x) => x.status === 'Approved'), 'var(--blue-40,#3D8BD0)', 'status'),
+          seg('Ordered', n((x) => x.status === 'Ordered'), 'var(--purple-60,#8B5CF6)', 'status'),
+          seg('Partially Received', n((x) => x.status === 'Partially Received'), 'var(--orange-65,#F97316)', 'status'),
+          seg('Received', n((x) => x.status === 'Received'), 'var(--green-50,#22C55E)', 'status'),
         ],
       },
       {
         kind: 'donut', title: 'Delivery outlook', centerLabel: 'orders',
         segs: [
-          seg('Scheduled', n((x) => x.x_dueBand === 'Scheduled'), '#3D8BD0', 'x_dueBand'),
-          seg('Due soon', n((x) => x.x_dueBand === 'Due soon'), '#F59E0B', 'x_dueBand'),
-          seg('Overdue', n((x) => x.x_dueBand === 'Overdue'), '#DC2626', 'x_dueBand'),
-          seg('Delivered', n((x) => x.x_dueBand === 'Delivered'), '#22C55E', 'x_dueBand'),
+          seg('Scheduled', n((x) => x.x_dueBand === 'Scheduled'), 'var(--detail-accent,#3D8BD0)', 'x_dueBand'),
+          seg('Due soon', n((x) => x.x_dueBand === 'Due soon'), 'var(--yellow-60,#F59E0B)', 'x_dueBand'),
+          seg('Overdue', n((x) => x.x_dueBand === 'Overdue'), 'var(--red-60,#DC2626)', 'x_dueBand'),
+          seg('Delivered', n((x) => x.x_dueBand === 'Delivered'), 'var(--green-50,#22C55E)', 'x_dueBand'),
         ],
       },
       {
         kind: 'bars', title: 'Vendors', sub: 'orders per vendor',
         rows: countBy(t, 'x_vendor').slice(0, 6).map(([label, value]) => ({
-          label: label.split(': ')[1] ?? label, value, color: '#3D8BD0', filter: ruleIs('x_vendor', label),
+          label: label.split(': ')[1] ?? label, value, color: 'var(--detail-accent,#3D8BD0)', filter: ruleIs('x_vendor', label),
         })),
       },
       {
         kind: 'bars', title: 'Owners', sub: 'orders per owner',
         rows: countBy(t, 'assignedTo').slice(0, 6).map(([label, value]) => ({
-          label, value, color: '#8B5CF6', filter: [{ field: 'assignedTo', condition: 'is', values: [label] }],
+          label, value, color: 'var(--purple-60,#8B5CF6)', filter: [{ field: 'assignedTo', condition: 'is', values: [label] }],
         })),
       },
     ],

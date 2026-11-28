@@ -75,9 +75,9 @@ export function TicketStatsRow({
   const openTasks = taskRows.reduce((n, t) => n + ((t.tasksTotal ?? 0) - (t.tasksDone ?? 0)), 0);
   const urgent = open.filter((t) => t.priority === 'Urgent').length;
 
-  const label = 'text-[12px] text-[#64748B] whitespace-nowrap';
-  const valueCls = 'mt-1 text-[22px] font-semibold leading-7 text-[#1E293B] tabular-nums';
-  const subCls = 'text-[12px] text-[#94A3B8] whitespace-nowrap';
+  const label = 'text-[12px] text-[color:var(--detail-text-secondary,#64748B)] whitespace-nowrap';
+  const valueCls = 'mt-1 text-[22px] font-semibold leading-7 text-[color:var(--page-text-color,#1E293B)] tabular-nums';
+  const subCls = 'text-[12px] text-[color:var(--detail-text-faint,#94A3B8)] whitespace-nowrap';
 
   /* Declarative cards keep the KPIs readable; every card is the SAME shape —
      label, headline value, supporting line — so no card reads differently. */
@@ -107,7 +107,7 @@ export function TicketStatsRow({
     {
       label: 'Due today',
       value: dueSoon,
-      sub: <span className="text-[#B45309]">resolution due &lt; 24h</span>,
+      sub: <span className="text-[color:var(--detail-tag-warning-text,#B45309)]">resolution due &lt; 24h</span>,
       filter: [{ field: 'sla', condition: 'is', values: ['Due soon'] }],
       hint: `Show ${ns} due within 24 hours`,
     },
@@ -182,9 +182,9 @@ export function TicketStatsRow({
           }}
           className={`flex flex-[1_0_196px] items-center justify-between gap-3 rounded-lg border px-4 py-3 transition-all ${
             on
-              ? 'border-[#3D8BD0] bg-[#F5FAFF] shadow-[0_1px_3px_rgba(61,139,208,0.15)]'
-              : 'border-[#E5E7EB] bg-white'
-          } ${c.filter ? 'cursor-pointer hover:border-[#C9D4E0] hover:shadow-sm' : ''}`}
+              ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--detail-surface,#F5FAFF)] shadow-[0_1px_3px_rgba(61,139,208,0.15)]'
+              : 'border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)]'
+          } ${c.filter ? 'cursor-pointer hover:border-[color:var(--border-color-hover,#C9D4E0)] hover:shadow-sm' : ''}`}
         >
           <div>
             <div className={label}>{c.label}</div>
@@ -196,10 +196,10 @@ export function TicketStatsRow({
       })}
       </div>
       {fadeL && (
-        <div className="pointer-events-none absolute inset-y-0 left-0 w-12 bg-gradient-to-r from-white to-transparent" />
+        <div className="pointer-events-none absolute inset-y-0 left-0 w-12 bg-gradient-to-r from-[color:var(--page-background-color,#fff)] to-transparent" />
       )}
       {fadeR && (
-        <div className="pointer-events-none absolute inset-y-0 right-0 w-12 bg-gradient-to-l from-white to-transparent" />
+        <div className="pointer-events-none absolute inset-y-0 right-0 w-12 bg-gradient-to-l from-[color:var(--page-background-color,#fff)] to-transparent" />
       )}
     </div>
   );

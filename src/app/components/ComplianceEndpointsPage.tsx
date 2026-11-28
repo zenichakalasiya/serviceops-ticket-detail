@@ -24,7 +24,7 @@ const buildCards = (rows: Ticket[]): StatCard[] => {
   return [
     { label: 'Endpoints', value: rows.length, sub: `${scored.length} scanned` },
     { label: 'Average Compliance', value: avg === null ? '—' : `${avg}%`, sub: 'across scanned endpoints', valueColor: avg === null ? undefined : scoreColor(avg) },
-    { label: 'Not Reached', value: unreached.length, sub: 'agent offline on the last scan', valueColor: unreached.length ? '#B45309' : undefined, filter: [{ field: 'x_scanStatus', condition: 'is', values: ['Not reached'] }] },
+    { label: 'Not Reached', value: unreached.length, sub: 'agent offline on the last scan', valueColor: unreached.length ? 'var(--orange-80,#B45309)' : undefined, filter: [{ field: 'x_scanStatus', condition: 'is', values: ['Not reached'] }] },
   ];
 };
 

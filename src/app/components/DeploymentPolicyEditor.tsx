@@ -33,8 +33,8 @@ import type { DeploymentPolicy, IntervalKey, Prompt, ScriptRow, Week } from './d
 type P = DeploymentPolicy;
 type SetP = (patch: Partial<P>) => void;
 
-const numCls = 'h-8 w-[64px] rounded border border-[#DFE5ED] bg-white px-2 text-center text-[13px] tabular-nums text-[#364658] focus:border-[#3D8BD0] focus:outline-none focus:ring-1 focus:ring-[#3D8BD0]';
-const linkBtn = 'inline-flex items-center gap-1 text-[12px] font-medium text-[#3D8BD0] hover:underline';
+const numCls = 'h-8 w-[64px] rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-2 text-center text-[13px] tabular-nums text-[color:var(--detail-text,#364658)] focus:border-[color:var(--detail-accent,#3D8BD0)] focus:outline-none focus:ring-1 focus:ring-[color:var(--detail-accent,#3D8BD0)]';
+const linkBtn = 'inline-flex items-center gap-1 text-[12px] font-medium text-[color:var(--page-link-color,#3D8BD0)] hover:underline';
 const sel = '!rounded';
 
 /* ───────────────────────── validation ───────────────────────── */
@@ -68,8 +68,8 @@ function ToggleRow({ on, onChange, label, sub, children }: { on: boolean; onChan
       <div className="flex items-start gap-3">
         <div className="pt-0.5"><ToggleSwitch on={on} onChange={onChange} title={label} /></div>
         <button type="button" onClick={() => onChange(!on)} className="min-w-0 flex-1 text-left">
-          <span className="block text-[13px] font-medium text-[#364658]">{label}</span>
-          {sub && <span className="block text-[12px] text-[#7B8FA5]">{sub}</span>}
+          <span className="block text-[13px] font-medium text-[color:var(--detail-text,#364658)]">{label}</span>
+          {sub && <span className="block text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">{sub}</span>}
         </button>
       </div>
       {on && children && <div className="mt-4 space-y-4 pl-[46px]">{children}</div>}
@@ -80,8 +80,8 @@ function ToggleRow({ on, onChange, label, sub, children }: { on: boolean; onChan
 /** A plain checkbox line — the deepest a setting may go (no further reveal under it). */
 function CheckLine({ on, onChange, children, disabled, title }: { on: boolean; onChange: (v: boolean) => void; children: React.ReactNode; disabled?: boolean; title?: string }) {
   return (
-    <label title={title} className={'flex items-center gap-2.5 text-[13px] text-[#364658] ' + (disabled ? 'cursor-not-allowed opacity-50' : 'cursor-pointer')}>
-      <input type="checkbox" checked={on} disabled={disabled} onChange={(e) => onChange(e.target.checked)} className="size-4 accent-[#3D8BD0]" />
+    <label title={title} className={'flex items-center gap-2.5 text-[13px] text-[color:var(--detail-text,#364658)] ' + (disabled ? 'cursor-not-allowed opacity-50' : 'cursor-pointer')}>
+      <input type="checkbox" checked={on} disabled={disabled} onChange={(e) => onChange(e.target.checked)} className="size-4 accent-[color:var(--detail-accent,#3D8BD0)]" />
       <span className="min-w-0 flex-1">{children}</span>
     </label>
   );
@@ -96,7 +96,7 @@ function PostponeLine({ pr, onChange, what }: { pr: Prompt; onChange: (pr: Promp
     <div className="space-y-3">
       <CheckLine on={pr.allowPostpone} onChange={(v) => onChange({ ...pr, allowPostpone: v })}>Allow the user to postpone the {what}</CheckLine>
       {pr.allowPostpone && (
-        <div className="flex flex-wrap items-center gap-2 pl-[26px] text-[13px] text-[#64748B]">
+        <div className="flex flex-wrap items-center gap-2 pl-[26px] text-[13px] text-[color:var(--detail-text-secondary,#64748B)]">
           <span>Up to</span>
           <div className="w-[110px]"><RuleSelect className={sel} value={[String(pr.maxPostpone)]} options={timesOpts} onChange={(v) => onChange({ ...pr, maxPostpone: Number(v[0]) })} /></div>
           <span>, choosing from</span>
@@ -118,11 +118,11 @@ function MessageRow({ label, title, message, vars, onSave }: { label: string; ti
   const empty = !title.trim() || !message.trim();
   return (
     <>
-      <div className={'flex items-center gap-3 rounded border px-3 py-2 ' + (empty ? 'border-[#F5C2C2] bg-[#FEF3F2]' : 'border-[#EEF2F6] bg-[#F9FAFB]')}>
-        <MessageSquareText size={15} className="flex-shrink-0 text-[#7B8FA5]" />
+      <div className={'flex items-center gap-3 rounded border px-3 py-2 ' + (empty ? 'border-[color:var(--red-20,#F5C2C2)] bg-[color:var(--detail-tag-danger-bg,#FEF3F2)]' : 'border-[color:var(--detail-border-soft,#EEF2F6)] bg-[color:var(--detail-surface,#F9FAFB)]')}>
+        <MessageSquareText size={15} className="flex-shrink-0 text-[color:var(--detail-text-muted,#7B8FA5)]" />
         <div className="min-w-0 flex-1">
-          <div className="text-[11px] text-[#7B8FA5]">{label}</div>
-          <div className="truncate text-[13px] text-[#364658]">{empty ? <span className="text-[#D92D20]">No message yet</span> : fill(title)}</div>
+          <div className="text-[11px] text-[color:var(--detail-text-muted,#7B8FA5)]">{label}</div>
+          <div className="truncate text-[13px] text-[color:var(--detail-text,#364658)]">{empty ? <span className="text-[color:var(--detail-tag-danger-text,#D92D20)]">No message yet</span> : fill(title)}</div>
         </div>
         <button type="button" onClick={() => setOpen(true)} className={linkBtn}>Edit message</button>
       </div>
@@ -143,38 +143,38 @@ function MessageDialog({ label, title, message, vars, onClose, onSave }: { label
     requestAnimationFrame(() => { el.focus(); el.setSelectionRange(a + v.length, a + v.length); });
   };
   return createPortal(
-    <div className="fixed inset-0 z-[10050] flex items-center justify-center bg-[#0F172A]/40 p-4" onMouseDown={onClose}>
-      <div className="w-[640px] max-w-full rounded-lg bg-white shadow-2xl" onMouseDown={(e) => e.stopPropagation()}>
-        <div className="flex items-center gap-2 border-b border-[#EEF2F6] px-5 py-3.5">
-          <h3 className="flex-1 text-[15px] font-semibold text-[#1D2A3E]">{label}</h3>
-          <button type="button" onClick={onClose} className="flex size-8 items-center justify-center rounded transition-colors hover:bg-[#F3F4F6]"><X size={16} /></button>
+    <div className="fixed inset-0 z-[10050] flex items-center justify-center bg-[color:var(--tooltip-background-color,#0F172A)]/40 p-4" onMouseDown={onClose}>
+      <div className="w-[640px] max-w-full rounded-lg bg-[color:var(--page-background-color,#fff)] shadow-2xl" onMouseDown={(e) => e.stopPropagation()}>
+        <div className="flex items-center gap-2 border-b border-[color:var(--detail-border-soft,#EEF2F6)] px-5 py-3.5">
+          <h3 className="flex-1 text-[15px] font-semibold text-[color:var(--page-text-color,#1D2A3E)]">{label}</h3>
+          <button type="button" onClick={onClose} className="flex size-8 items-center justify-center rounded transition-colors hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)]"><X size={16} /></button>
         </div>
         <div className="grid grid-cols-[1fr_230px] gap-5 px-5 py-4">
           <div className="space-y-3">
             <FormField label="Title" required><input className={inputCls} value={t} maxLength={80} onChange={(e) => setT(e.target.value)} /></FormField>
             <FormField label="Message" required>
-              <textarea ref={area} value={m} maxLength={300} onChange={(e) => setM(e.target.value)} rows={4} className="w-full rounded border border-[#DFE5ED] px-3 py-2 text-[12px] text-[#364658] focus:border-[#3D8BD0] focus:outline-none focus:ring-1 focus:ring-[#3D8BD0]" />
+              <textarea ref={area} value={m} maxLength={300} onChange={(e) => setM(e.target.value)} rows={4} className="w-full rounded border border-[color:var(--detail-border,#DFE5ED)] px-3 py-2 text-[12px] text-[color:var(--detail-text,#364658)] focus:border-[color:var(--detail-accent,#3D8BD0)] focus:outline-none focus:ring-1 focus:ring-[color:var(--detail-accent,#3D8BD0)]" />
             </FormField>
             <div className="flex flex-wrap items-center gap-1.5">
-              <span className="text-[11px] text-[#7B8FA5]">Insert</span>
-              {vars.map((v) => <button key={v} type="button" onClick={() => insert(v)} className="rounded bg-[#EEF2F6] px-1.5 py-0.5 font-mono text-[11px] text-[#475569] hover:bg-[#E2E8F0]">{v}</button>)}
+              <span className="text-[11px] text-[color:var(--detail-text-muted,#7B8FA5)]">Insert</span>
+              {vars.map((v) => <button key={v} type="button" onClick={() => insert(v)} className="rounded bg-[color:var(--detail-segment-active-bg,#EEF2F6)] px-1.5 py-0.5 font-mono text-[11px] text-[color:var(--detail-text-secondary,#475569)] hover:bg-[color:var(--neutral-lighter,#E2E8F0)]">{v}</button>)}
             </div>
           </div>
           <div>
-            <div className="mb-1.5 text-[11px] text-[#7B8FA5]">What the user sees</div>
-            <div className="rounded-lg border border-[#DFE5ED] bg-white p-3 shadow-[0_6px_18px_rgba(15,23,42,0.10)]">
-              <div className="flex items-center gap-1.5 text-[12px] font-semibold text-[#1D2A3E]"><RefreshCw size={12} className="text-[#3D8BD0]" />{fill(t) || 'Title'}</div>
-              <p className="mt-1.5 text-[11.5px] leading-[1.5] text-[#475569]">{fill(m) || 'Message'}</p>
+            <div className="mb-1.5 text-[11px] text-[color:var(--detail-text-muted,#7B8FA5)]">What the user sees</div>
+            <div className="rounded-lg border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] p-3 shadow-[0_6px_18px_rgba(15,23,42,0.10)]">
+              <div className="flex items-center gap-1.5 text-[12px] font-semibold text-[color:var(--page-text-color,#1D2A3E)]"><RefreshCw size={12} className="text-[color:var(--detail-accent,#3D8BD0)]" />{fill(t) || 'Title'}</div>
+              <p className="mt-1.5 text-[11.5px] leading-[1.5] text-[color:var(--detail-text-secondary,#475569)]">{fill(m) || 'Message'}</p>
               <div className="mt-3 flex justify-end gap-1.5">
-                <span className="rounded border border-[#DFE5ED] px-2 py-0.5 text-[10.5px] text-[#475569]">Postpone</span>
-                <span className="rounded bg-[#3D8BD0] px-2 py-0.5 text-[10.5px] text-white">OK</span>
+                <span className="rounded border border-[color:var(--detail-border,#DFE5ED)] px-2 py-0.5 text-[10.5px] text-[color:var(--detail-text-secondary,#475569)]">Postpone</span>
+                <span className="rounded bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] px-2 py-0.5 text-[10.5px] text-[color:var(--on-fill,#fff)]">OK</span>
               </div>
             </div>
           </div>
         </div>
-        <div className="flex justify-end gap-2 border-t border-[#EEF2F6] px-5 py-3">
-          <button type="button" onClick={onClose} className="h-8 rounded border border-[#DFE5ED] px-3 text-[12px] font-medium text-[#364658] hover:bg-[#F9FAFB]">Cancel</button>
-          <button type="button" disabled={!t.trim() || !m.trim()} onClick={() => onSave(t, m)} className="h-8 rounded bg-[#3D8BD0] px-3 text-[12px] font-medium text-white hover:bg-[#3478B5] disabled:opacity-50">Save message</button>
+        <div className="flex justify-end gap-2 border-t border-[color:var(--detail-border-soft,#EEF2F6)] px-5 py-3">
+          <button type="button" onClick={onClose} className="h-8 rounded border border-[color:var(--detail-border,#DFE5ED)] px-3 text-[12px] font-medium text-[color:var(--detail-text,#364658)] hover:bg-[color:var(--detail-surface,#F9FAFB)]">Cancel</button>
+          <button type="button" disabled={!t.trim() || !m.trim()} onClick={() => onSave(t, m)} className="h-8 rounded bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] px-3 text-[12px] font-medium text-[color:var(--on-fill,#fff)] hover:bg-[color:var(--primary-button-hover-bg,#3478B5)] hover:[--on-fill:var(--primary-button-text,#fff)] disabled:opacity-50">Save message</button>
         </div>
       </div>
     </div>,
@@ -198,17 +198,17 @@ function PtGrid({ offsets, onChange }: { offsets: number[]; onChange: (o: number
   return (
     <div className="grid grid-cols-[52px_repeat(7,minmax(44px,1fr))] gap-1.5">
       <span />
-      {cols.map((c) => <span key={c} className="text-center text-[11px] font-medium uppercase text-[#7B8FA5]">{c}</span>)}
+      {cols.map((c) => <span key={c} className="text-center text-[11px] font-medium uppercase text-[color:var(--detail-text-muted,#7B8FA5)]">{c}</span>)}
       {Array.from({ length: 4 }, (_, w) => (
         <div key={w} className="contents">
-          <span className="self-center text-[12px] text-[#7B8FA5]">Week {w + 1}</span>
+          <span className="self-center text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">Week {w + 1}</span>
           {Array.from({ length: 7 }, (_, c) => {
             const off = w * 7 + c; const d = addDays(cyc, off); const on = offsets.includes(off);
             return (
               <button key={off} type="button" aria-pressed={on} onClick={() => onChange(on ? offsets.filter((x) => x !== off) : [...offsets, off])}
-                className={'grid place-items-center rounded border py-1 leading-tight transition-colors ' + (on ? 'border-[#3D8BD0] bg-[#EBF5FF]' : off === 0 ? 'border-dashed border-[#DFE5ED] hover:border-[#B9D3EA]' : 'border-[#DFE5ED] hover:border-[#B9D3EA]')}>
-                <b className={'text-[12px] font-semibold ' + (on ? 'text-[#3D8BD0]' : off === 0 ? 'text-[#B45F06]' : 'text-[#364658]')}>{off === 0 ? 'PT' : `+${off}`}</b>
-                <small className={'text-[10px] ' + (on ? 'text-[#3D8BD0]' : 'text-[#7B8FA5]')}>{d.getDate()} {MON_SHORT[d.getMonth()]}</small>
+                className={'grid place-items-center rounded border py-1 leading-tight transition-colors ' + (on ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--detail-pill-bg,#EBF5FF)]' : off === 0 ? 'border-dashed border-[color:var(--detail-border,#DFE5ED)] hover:border-[color:var(--border-color-hover,#B9D3EA)]' : 'border-[color:var(--detail-border,#DFE5ED)] hover:border-[color:var(--border-color-hover,#B9D3EA)]')}>
+                <b className={'text-[12px] font-semibold ' + (on ? 'text-[color:var(--detail-accent,#3D8BD0)]' : off === 0 ? 'text-[color:var(--detail-tag-warning-text,#B45F06)]' : 'text-[color:var(--detail-text,#364658)]')}>{off === 0 ? 'PT' : `+${off}`}</b>
+                <small className={'text-[10px] ' + (on ? 'text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text-muted,#7B8FA5)]')}>{d.getDate()} {MON_SHORT[d.getMonth()]}</small>
               </button>
             );
           })}
@@ -237,10 +237,10 @@ function PtCalendarPopover({ offsets, onChange }: { offsets: number[]; onChange:
     <>
       <button ref={btn} type="button" onClick={() => setOpen((o) => !o)} className={linkBtn}><CalendarDays size={13} />View on calendar</button>
       {open && createPortal(
-        <div ref={box} style={pos} className="fixed z-[10050] w-[470px] rounded-lg border border-[#DFE5ED] bg-white p-4 shadow-lg">
+        <div ref={box} style={pos} className="fixed z-[10050] w-[470px] rounded-lg border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] p-4 shadow-lg">
           <div className="mb-3 flex items-center justify-between">
-            <span className="text-[13px] font-semibold text-[#1D2A3E]">Days after Patch Tuesday</span>
-            <span className="text-[11px] text-[#7B8FA5]">Dates shown for this month's cycle</span>
+            <span className="text-[13px] font-semibold text-[color:var(--page-text-color,#1D2A3E)]">Days after Patch Tuesday</span>
+            <span className="text-[11px] text-[color:var(--detail-text-muted,#7B8FA5)]">Dates shown for this month's cycle</span>
           </div>
           <PtGrid offsets={offsets} onChange={onChange} />
         </div>,
@@ -305,18 +305,18 @@ function ScheduleFields({ p, set, err, calendar }: { p: P; set: SetP; err: Err; 
       )}
 
       <FormField label="Deployment Window" required error={err.window}
-        action={<label className="flex cursor-pointer items-center gap-2 text-[12px] text-[#364658]"><ToggleSwitch on={p.allDay} onChange={(v) => set({ allDay: v })} />All day</label>}>
+        action={<label className="flex cursor-pointer items-center gap-2 text-[12px] text-[color:var(--detail-text,#364658)]"><ToggleSwitch on={p.allDay} onChange={(v) => set({ allDay: v })} />All day</label>}>
         {p.allDay ? (
-          <p className="text-[12px] text-[#7B8FA5]">Patches may install at any time on the days above.</p>
+          <p className="text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">Patches may install at any time on the days above.</p>
         ) : (
           <div className="space-y-2">
             {p.slots.map((s, k) => (
               <div key={k} className="flex items-center gap-2">
                 <input type="time" value={s.from} onChange={(e) => set({ slots: p.slots.map((x, i) => (i === k ? { ...x, from: e.target.value } : x)) })} className={inputCls + ' !w-[140px]'} />
-                <span className="text-[12px] text-[#7B8FA5]">to</span>
+                <span className="text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">to</span>
                 <input type="time" value={s.to} onChange={(e) => set({ slots: p.slots.map((x, i) => (i === k ? { ...x, to: e.target.value } : x)) })} className={inputCls + ' !w-[140px]'} />
-                {s.from && s.to && s.to <= s.from && <span className="rounded-full bg-[#F1F5F9] px-2 py-0.5 text-[11px] text-[#64748B]">ends next day</span>}
-                {p.slots.length > 1 && <button type="button" title="Remove time slot" onClick={() => set({ slots: p.slots.filter((_, i) => i !== k) })} className="flex size-7 items-center justify-center rounded text-[#9CA3AF] hover:bg-[#FEF3F2] hover:text-[#EF4444]"><Trash2 size={14} /></button>}
+                {s.from && s.to && s.to <= s.from && <span className="rounded-full bg-[color:var(--detail-segment-active-bg,#F1F5F9)] px-2 py-0.5 text-[11px] text-[color:var(--detail-text-secondary,#64748B)]">ends next day</span>}
+                {p.slots.length > 1 && <button type="button" title="Remove time slot" onClick={() => set({ slots: p.slots.filter((_, i) => i !== k) })} className="flex size-7 items-center justify-center rounded text-[color:var(--detail-text-faint,#9CA3AF)] hover:bg-[color:var(--detail-tag-danger-bg,#FEF3F2)] hover:text-[color:var(--red-60,#EF4444)]"><Trash2 size={14} /></button>}
               </div>
             ))}
             {p.slots.length < 3 && <button type="button" onClick={() => set({ slots: [...p.slots, { from: '12:00', to: '14:00' }] })} className={linkBtn}><Plus size={13} />Add time slot</button>}
@@ -344,26 +344,26 @@ function Scripts({ list, onChange, kind, error }: { list: ScriptRow[]; onChange:
   return (
     <div className="space-y-2">
       {list.map((s, i) => (
-        <div key={s.id} className="rounded border border-[#DFE5ED]">
+        <div key={s.id} className="rounded border border-[color:var(--detail-border,#DFE5ED)]">
           <div className="flex items-center gap-2.5 px-3 py-2">
-            <span className="flex size-5 flex-shrink-0 items-center justify-center rounded-full bg-[#EEF2F6] text-[11px] font-semibold text-[#64748B]">{i + 1}</span>
+            <span className="flex size-5 flex-shrink-0 items-center justify-center rounded-full bg-[color:var(--detail-segment-active-bg,#EEF2F6)] text-[11px] font-semibold text-[color:var(--detail-text-secondary,#64748B)]">{i + 1}</span>
             {s.file ? (
-              <span className="inline-flex min-w-0 items-center gap-1.5 rounded bg-[#F9FAFB] px-2 py-1 text-[12px] text-[#364658]"><FileCode2 size={13} className="text-[#7B8FA5]" /><span className="truncate">{s.file}</span>
-                <button type="button" title="Remove file" onClick={() => upd(s.id, { file: '' })} className="text-[#9CA3AF] hover:text-[#EF4444]"><X size={12} /></button></span>
+              <span className="inline-flex min-w-0 items-center gap-1.5 rounded bg-[color:var(--detail-surface,#F9FAFB)] px-2 py-1 text-[12px] text-[color:var(--detail-text,#364658)]"><FileCode2 size={13} className="text-[color:var(--detail-text-muted,#7B8FA5)]" /><span className="truncate">{s.file}</span>
+                <button type="button" title="Remove file" onClick={() => upd(s.id, { file: '' })} className="text-[color:var(--detail-text-faint,#9CA3AF)] hover:text-[color:var(--red-60,#EF4444)]"><X size={12} /></button></span>
             ) : (
-              <label className="inline-flex h-7 cursor-pointer items-center gap-1.5 rounded border border-[#DFE5ED] px-2.5 text-[12px] font-medium text-[#364658] hover:bg-[#F9FAFB]">
+              <label className="inline-flex h-7 cursor-pointer items-center gap-1.5 rounded border border-[color:var(--detail-border,#DFE5ED)] px-2.5 text-[12px] font-medium text-[color:var(--detail-text,#364658)] hover:bg-[color:var(--detail-surface,#F9FAFB)]">
                 <Upload size={13} />Attach file
                 <input type="file" hidden accept=".ps1,.bat,.cmd,.vbs,.sh,.exe,.msi" onChange={(e) => e.target.files?.[0] && upd(s.id, { file: e.target.files[0].name })} />
               </label>
             )}
             <div className="ml-auto flex items-center gap-1">
-              <span className="text-[12px] text-[#7B8FA5]">{s.action === 'install' ? 'Install' : 'Uninstall'}{s.cmd ? ` · ${s.cmd}` : ''}</span>
-              <button type="button" title={open === s.id ? 'Hide options' : 'Options'} onClick={() => setOpen(open === s.id ? null : s.id)} className="flex size-7 items-center justify-center rounded text-[#64748B] hover:bg-[#F3F4F6]"><ChevronDown size={15} className={open === s.id ? 'rotate-180' : ''} /></button>
-              <button type="button" title="Remove script" onClick={() => onChange(list.filter((x) => x.id !== s.id))} className="flex size-7 items-center justify-center rounded text-[#9CA3AF] hover:bg-[#FEF3F2] hover:text-[#EF4444]"><Trash2 size={14} /></button>
+              <span className="text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">{s.action === 'install' ? 'Install' : 'Uninstall'}{s.cmd ? ` · ${s.cmd}` : ''}</span>
+              <button type="button" title={open === s.id ? 'Hide options' : 'Options'} onClick={() => setOpen(open === s.id ? null : s.id)} className="flex size-7 items-center justify-center rounded text-[color:var(--detail-text-secondary,#64748B)] hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)]"><ChevronDown size={15} className={open === s.id ? 'rotate-180' : ''} /></button>
+              <button type="button" title="Remove script" onClick={() => onChange(list.filter((x) => x.id !== s.id))} className="flex size-7 items-center justify-center rounded text-[color:var(--detail-text-faint,#9CA3AF)] hover:bg-[color:var(--detail-tag-danger-bg,#FEF3F2)] hover:text-[color:var(--red-60,#EF4444)]"><Trash2 size={14} /></button>
             </div>
           </div>
           {open === s.id && (
-            <div className="grid grid-cols-[auto_1fr_120px] items-end gap-4 border-t border-[#EEF2F6] bg-[#FCFDFE] px-3 py-3">
+            <div className="grid grid-cols-[auto_1fr_120px] items-end gap-4 border-t border-[color:var(--detail-border-soft,#EEF2F6)] bg-[color:var(--detail-surface,#FCFDFE)] px-3 py-3">
               <FormField label="Action"><Pills value={s.action} options={[{ value: 'install', label: 'Install' }, { value: 'uninstall', label: 'Uninstall' }]} onChange={(v) => upd(s.id, { action: v })} /></FormField>
               <FormField label="Command Argument"><input className={inputCls} value={s.cmd} placeholder="e.g. /quiet" onChange={(e) => upd(s.id, { cmd: e.target.value })} /></FormField>
               <FormField label="Exit Code"><input className={inputCls} value={s.exit} onChange={(e) => upd(s.id, { exit: e.target.value })} /></FormField>
@@ -383,8 +383,8 @@ function Scripts({ list, onChange, kind, error }: { list: ScriptRow[]; onChange:
 function DetailsFields({ p, set, err }: { p: P; set: SetP; err: Err }) {
   return (
     <div className="space-y-4">
-      <div className="max-w-[520px]"><FormField label="Policy Name" required error={err.name}><input className={inputCls + (err.name ? ' !border-[#F25C4E]' : '')} value={p.name} maxLength={80} placeholder="e.g. Servers – Weekend after Patch Tuesday" onChange={(e) => set({ name: e.target.value })} /></FormField></div>
-      <FormField label="Description"><textarea value={p.desc} maxLength={500} rows={2} placeholder="Who this policy is for and why" onChange={(e) => set({ desc: e.target.value })} className="w-full rounded border border-[#DFE5ED] px-3 py-2 text-[12px] text-[#364658] placeholder:text-[#364658]/60 focus:border-[#3D8BD0] focus:outline-none focus:ring-1 focus:ring-[#3D8BD0]" /></FormField>
+      <div className="max-w-[520px]"><FormField label="Policy Name" required error={err.name}><input className={inputCls + (err.name ? ' !border-[var(--red-50,#F25C4E)]' : '')} value={p.name} maxLength={80} placeholder="e.g. Servers – Weekend after Patch Tuesday" onChange={(e) => set({ name: e.target.value })} /></FormField></div>
+      <FormField label="Description"><textarea value={p.desc} maxLength={500} rows={2} placeholder="Who this policy is for and why" onChange={(e) => set({ desc: e.target.value })} className="w-full rounded border border-[color:var(--detail-border,#DFE5ED)] px-3 py-2 text-[12px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text,#364658)]/60 focus:border-[color:var(--detail-accent,#3D8BD0)] focus:outline-none focus:ring-1 focus:ring-[color:var(--detail-accent,#3D8BD0)]" /></FormField>
     </div>
   );
 }
@@ -397,7 +397,7 @@ function RemindersFields({ p, set }: { p: P; set: SetP }) {
   return (
     <ToggleRow on={p.notifyOn} onChange={(v) => set({ notifyOn: v })} label="Remind users before deployment" sub="A popup with OK and Install Now.">
       {/* Three short sentences, one question each — four bare numbers in a row read as a formula. */}
-      <div className="grid grid-cols-[96px_auto] items-center gap-x-3 gap-y-2.5 text-[13px] text-[#64748B]">
+      <div className="grid grid-cols-[96px_auto] items-center gap-x-3 gap-y-2.5 text-[13px] text-[color:var(--detail-text-secondary,#64748B)]">
         <span>Start</span>
         <div className="flex items-center gap-2">
           <input type="number" min={1} className={numCls} value={p.nStart} onChange={(e) => set({ nStart: Number(e.target.value) })} />
@@ -473,55 +473,55 @@ function PromptMatrix({ p, set, err }: { p: P; set: SetP; err: Err }) {
   const setShared = (patch: Partial<Prompt>) => set({ prePrompt: { ...p.prePrompt, ...patch }, inUsePrompt: { ...p.inUsePrompt, ...patch }, postPrompt: { ...p.postPrompt, ...patch } });
   const anyPostpone = live.some((c) => c.pr.allowPostpone);
   const Cell = ({ c, field }: { c: typeof cols[number]; field: 'notify' | 'allowPostpone' | 'allowSkip' }) => {
-    if (!c.on) return <td className="px-3 py-2.5 text-center text-[#CBD5E1]">–</td>;
+    if (!c.on) return <td className="px-3 py-2.5 text-center text-[color:var(--input-placeholder-color,#CBD5E1)]">–</td>;
     const fixed = field === 'notify' && c.fixedNotify;
     const blocked = field !== 'notify' && !c.pr.notify;
     return (
       <td className="px-3 py-2.5 text-center">
         <input type="checkbox" aria-label={`${c.label}: ${field}`} disabled={fixed || blocked} checked={fixed ? true : blocked ? false : c.pr[field]}
           title={fixed ? 'The user is always asked when the app is open' : blocked ? 'Turn on the notification first' : undefined}
-          onChange={(e) => set(c.patch({ ...c.pr, [field]: e.target.checked }))} className="size-4 accent-[#3D8BD0] disabled:opacity-40" />
+          onChange={(e) => set(c.patch({ ...c.pr, [field]: e.target.checked }))} className="size-4 accent-[color:var(--detail-accent,#3D8BD0)] disabled:opacity-40" />
       </td>
     );
   };
   return (
     <div className="space-y-5">
-      <div className="overflow-hidden rounded-lg border border-[#DFE5ED]">
+      <div className="overflow-hidden rounded-lg border border-[color:var(--detail-border,#DFE5ED)]">
         <table className="w-full text-[13px]">
-          <thead className="bg-[#F7F9FC]">
+          <thead className="bg-[color:var(--detail-surface,#F7F9FC)]">
             <tr>
-              <th className="px-3 py-2.5 text-left text-[12px] font-semibold text-[#364658]">The user…</th>
+              <th className="px-3 py-2.5 text-left text-[12px] font-semibold text-[color:var(--detail-text,#364658)]">The user…</th>
               {cols.map((c) => (
-                <th key={c.key} className="w-[130px] px-3 py-2.5 text-center text-[12px] font-semibold text-[#364658]" title={c.on ? undefined : c.off}>
-                  <span className={c.on ? '' : 'text-[#9CA3AF]'}>{c.label}</span>
-                  {!c.on && <span className="block text-[10.5px] font-normal text-[#9CA3AF]">not in use</span>}
+                <th key={c.key} className="w-[130px] px-3 py-2.5 text-center text-[12px] font-semibold text-[color:var(--detail-text,#364658)]" title={c.on ? undefined : c.off}>
+                  <span className={c.on ? '' : 'text-[color:var(--detail-text-faint,#9CA3AF)]'}>{c.label}</span>
+                  {!c.on && <span className="block text-[10.5px] font-normal text-[color:var(--detail-text-faint,#9CA3AF)]">not in use</span>}
                 </th>
               ))}
             </tr>
           </thead>
-          <tbody className="divide-y divide-[#EEF2F6]">
-            <tr><td className="px-3 py-2.5 text-[#364658]">sees a notification</td>{cols.map((c) => <Cell key={c.key} c={c} field="notify" />)}</tr>
-            <tr><td className="px-3 py-2.5 text-[#364658]">can postpone</td>{cols.map((c) => <Cell key={c.key} c={c} field="allowPostpone" />)}</tr>
-            <tr><td className="px-3 py-2.5 text-[#364658]">can skip after the last postpone</td>{cols.map((c) => <Cell key={c.key} c={c} field="allowSkip" />)}</tr>
+          <tbody className="divide-y divide-[color:var(--detail-border-soft,#EEF2F6)]">
+            <tr><td className="px-3 py-2.5 text-[color:var(--detail-text,#364658)]">sees a notification</td>{cols.map((c) => <Cell key={c.key} c={c} field="notify" />)}</tr>
+            <tr><td className="px-3 py-2.5 text-[color:var(--detail-text,#364658)]">can postpone</td>{cols.map((c) => <Cell key={c.key} c={c} field="allowPostpone" />)}</tr>
+            <tr><td className="px-3 py-2.5 text-[color:var(--detail-text,#364658)]">can skip after the last postpone</td>{cols.map((c) => <Cell key={c.key} c={c} field="allowSkip" />)}</tr>
           </tbody>
         </table>
       </div>
-      {!live.length && <p className="text-[12px] text-[#7B8FA5]">Nothing here asks the user anything — turn on a reboot, or “Ask user” for open apps, in Deployment Actions.</p>}
+      {!live.length && <p className="text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">Nothing here asks the user anything — turn on a reboot, or “Ask user” for open apps, in Deployment Actions.</p>}
       {anyPostpone && (
         <div>
-          <div className="flex flex-wrap items-center gap-2 text-[13px] text-[#64748B]">
+          <div className="flex flex-wrap items-center gap-2 text-[13px] text-[color:var(--detail-text-secondary,#64748B)]">
             <span>Postpone up to</span>
             <div className="w-[110px]"><RuleSelect className={sel} value={[String(shared.maxPostpone)]} options={timesOpts} onChange={(v) => setShared({ maxPostpone: Number(v[0]) })} /></div>
             <span>, choosing from</span>
             <div className="w-[230px]"><RuleSelect className={sel} multi value={shared.intervals} options={intervalOpts} invalid={!shared.intervals.length} placeholder="Pick intervals" onChange={(v) => setShared({ intervals: v as IntervalKey[] })} /></div>
           </div>
-          <p className="mt-1 text-[12px] text-[#7B8FA5]">Applies to every prompt above that allows postponing.</p>
+          <p className="mt-1 text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">Applies to every prompt above that allows postponing.</p>
           <ErrorText>{err.prompts}</ErrorText>
         </div>
       )}
       {(p.preReboot && p.prePrompt.notify) || (p.postReboot && p.postPrompt.notify) ? (
         <div className="space-y-2">
-          <div className="text-[12px] text-[#7B8FA5]">Messages</div>
+          <div className="text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">Messages</div>
           {p.preReboot && p.prePrompt.notify && <MessageRow label="Reboot before deployment" title={p.prePrompt.title} message={p.prePrompt.message} vars={REBOOT_VARS} onSave={(t, m) => set({ prePrompt: { ...p.prePrompt, title: t, message: m } })} />}
           {p.postReboot && p.postPrompt.notify && <MessageRow label={`${afterWord(p)[0].toUpperCase()}${afterWord(p).slice(1)} after deployment`} title={p.postPrompt.title} message={p.postPrompt.message} vars={REBOOT_VARS} onSave={(t, m) => set({ postPrompt: { ...p.postPrompt, title: t, message: m } })} />}
         </div>
@@ -535,27 +535,27 @@ function PromptMatrix({ p, set, err }: { p: P; set: SetP; err: Err }) {
 function LiveSummary({ p, onJump }: { p: P; onJump?: (section: string) => void }) {
   const warns = warningsOf(p);
   return (
-    <aside className="flex h-full min-h-0 flex-col border-l border-[#DFE5ED] bg-white">
+    <aside className="flex h-full min-h-0 flex-col border-l border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)]">
       <div className="flex flex-shrink-0 items-center gap-2 px-4 pb-3 pt-3.5">
-        <span className="h-[18px] w-[3px] rounded-full bg-[#1D2A3E]" />
-        <h2 className="flex-1 text-[16px] font-medium text-[#1D2A3E]">Policy summary</h2>
+        <span className="h-[18px] w-[3px] rounded-full bg-[color:var(--tooltip-background-color,#1D2A3E)]" />
+        <h2 className="flex-1 text-[16px] font-medium text-[color:var(--page-text-color,#1D2A3E)]">Policy summary</h2>
       </div>
       <div className="min-h-0 flex-1 overflow-y-auto px-4 pb-6">
-        <p className="text-[12.5px] leading-[1.6] text-[#64748B]">What this policy will do, in plain words. It updates as you fill the form.</p>
+        <p className="text-[12.5px] leading-[1.6] text-[color:var(--detail-text-secondary,#64748B)]">What this policy will do, in plain words. It updates as you fill the form.</p>
         {warns.length > 0 && (
-          <div className="mt-3 space-y-1.5 rounded-lg border border-[#FDE3B5] bg-[#FFF8EB] px-3 py-2.5">
-            {warns.map((w) => <div key={w} className="flex gap-2 text-[12.5px] leading-[1.5] text-[#8A5300]"><AlertTriangle size={13} className="mt-[3px] flex-shrink-0" />{w}</div>)}
+          <div className="mt-3 space-y-1.5 rounded-lg border border-[color:var(--yellow-20,#FDE3B5)] bg-[color:var(--detail-tag-warning-bg,#FFF8EB)] px-3 py-2.5">
+            {warns.map((w) => <div key={w} className="flex gap-2 text-[12.5px] leading-[1.5] text-[color:var(--detail-tag-warning-text,#8A5300)]"><AlertTriangle size={13} className="mt-[3px] flex-shrink-0" />{w}</div>)}
           </div>
         )}
         <div className="mt-4 space-y-4">
           {summaryLines(p).map((s) => (
             <section key={s.title}>
               <div className="mb-1 flex items-center justify-between">
-                <span className="text-[11px] font-semibold uppercase tracking-wider text-[#94A3B8]">{s.title}</span>
-                {onJump && <button type="button" onClick={() => onJump(s.title)} className="text-[11.5px] font-medium text-[#3D8BD0] hover:underline">Edit</button>}
+                <span className="text-[11px] font-semibold uppercase tracking-wider text-[color:var(--detail-text-faint,#94A3B8)]">{s.title}</span>
+                {onJump && <button type="button" onClick={() => onJump(s.title)} className="text-[11.5px] font-medium text-[color:var(--page-link-color,#3D8BD0)] hover:underline">Edit</button>}
               </div>
               <ul className="space-y-1">
-                {s.lines.map((l) => <li key={l} className="flex gap-2 text-[12.5px] leading-[1.55] text-[#364658]"><span className="mt-[8px] size-1 flex-shrink-0 rounded-full bg-[#94A3B8]" />{l}</li>)}
+                {s.lines.map((l) => <li key={l} className="flex gap-2 text-[12.5px] leading-[1.55] text-[color:var(--detail-text,#364658)]"><span className="mt-[8px] size-1 flex-shrink-0 rounded-full bg-[color:var(--neutral-light,#94A3B8)]" />{l}</li>)}
               </ul>
             </section>
           ))}
@@ -682,7 +682,7 @@ export function DeploymentPolicyEditor({ policy, onClose, onSaved }: { policy?: 
         {step === 2 && <Section title="At Installation Time">
           <div className="space-y-5">
             <InUseSelect p={p} set={set} />
-            {p.inUse === 'ask' && <div className="rounded-lg bg-[#F7F9FC] px-4 py-3"><PostponeLine pr={p.inUsePrompt} what="installation" onChange={(pr) => set({ inUsePrompt: pr })} /><ErrorText>{err.prompts}</ErrorText></div>}
+            {p.inUse === 'ask' && <div className="rounded-lg bg-[color:var(--detail-surface,#F7F9FC)] px-4 py-3"><PostponeLine pr={p.inUsePrompt} what="installation" onChange={(pr) => set({ inUsePrompt: pr })} /><ErrorText>{err.prompts}</ErrorText></div>}
             <ToggleRow on={p.showProgress} onChange={(v) => set({ showProgress: v })} label="Show an installation popup to the user" />
           </div>
         </Section>}
@@ -715,26 +715,26 @@ export function DeploymentPolicyEditor({ policy, onClose, onSaved }: { policy?: 
     return (
       <CreatePageShell title={title} onBack={onClose} actions={[]}>
         <div>
-          <h2 className="text-[15px] font-semibold text-[#364658]">Start from a preset</h2>
-          <p className="mt-px text-[12px] text-[#7B8FA5]">Pick the closest match. Every setting can still be changed on the next screen.</p>
+          <h2 className="text-[15px] font-semibold text-[color:var(--detail-text,#364658)]">Start from a preset</h2>
+          <p className="mt-px text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">Pick the closest match. Every setting can still be changed on the next screen.</p>
           <div className="mt-4 grid grid-cols-2 gap-3">
             {PRESETS.map((pr) => (
               <button key={pr.id} type="button" onClick={() => { setPolicy({ ...blankPolicy(), ...pr.build(), name: pr.name, desc: pr.for }); setPreset(pr.id); }}
-                className="group rounded-lg border border-[#DFE5ED] bg-white p-4 text-left transition-colors hover:border-[#3D8BD0] hover:bg-[#F7FBFF]">
+                className="group rounded-lg border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] p-4 text-left transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)] hover:bg-[color:var(--detail-surface,#F7FBFF)]">
                 <div className="flex items-start gap-2.5">
-                  <span className="flex size-7 flex-shrink-0 items-center justify-center rounded bg-[#EBF5FF] text-[#3D8BD0]"><Sparkles size={14} /></span>
+                  <span className="flex size-7 flex-shrink-0 items-center justify-center rounded bg-[color:var(--detail-pill-bg,#EBF5FF)] text-[color:var(--detail-accent,#3D8BD0)]"><Sparkles size={14} /></span>
                   <div className="min-w-0">
-                    <div className="text-[13px] font-semibold text-[#1D2A3E]">{pr.name}</div>
-                    <div className="text-[12px] text-[#7B8FA5]">{pr.for}</div>
+                    <div className="text-[13px] font-semibold text-[color:var(--page-text-color,#1D2A3E)]">{pr.name}</div>
+                    <div className="text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">{pr.for}</div>
                   </div>
                 </div>
                 <ul className="mt-3 space-y-1 pl-[38px]">
-                  {pr.points.map((x) => <li key={x} className="flex gap-2 text-[12px] text-[#475569]"><Check size={13} className="mt-[2px] flex-shrink-0 text-[#16A34A]" />{x}</li>)}
+                  {pr.points.map((x) => <li key={x} className="flex gap-2 text-[12px] text-[color:var(--detail-text-secondary,#475569)]"><Check size={13} className="mt-[2px] flex-shrink-0 text-[color:var(--green-60,#16A34A)]" />{x}</li>)}
                 </ul>
               </button>
             ))}
             <button type="button" onClick={() => setPreset('blank')}
-              className="col-span-2 flex items-center justify-center gap-2 rounded-lg border border-dashed border-[#CBD5E1] py-4 text-[13px] font-medium text-[#475569] transition-colors hover:border-[#3D8BD0] hover:text-[#3D8BD0]">
+              className="col-span-2 flex items-center justify-center gap-2 rounded-lg border border-dashed border-[color:var(--detail-border,#CBD5E1)] py-4 text-[13px] font-medium text-[color:var(--detail-text-secondary,#475569)] transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)] hover:text-[color:var(--detail-accent,#3D8BD0)]">
               <Plus size={15} />Start from scratch
             </button>
           </div>
@@ -765,12 +765,12 @@ function ReviewCards({ p, onEdit, errs }: { p: P; onEdit: (step: number) => void
     { t: 'User prompts', step: 2, v: [p.preReboot && `Reboot before: ${p.prePrompt.notify ? promptText(p.prePrompt) : 'no notice'}`, p.inUse === 'ask' && `App in use: ${promptText(p.inUsePrompt)}`, p.postReboot && `After: ${p.postPrompt.notify ? promptText(p.postPrompt) : 'no notice'}`].filter(Boolean).join(' · ') || 'None', bad: !!errs.prompts },
   ];
   return (
-    <div className="divide-y divide-[#EEF2F6] rounded-lg border border-[#DFE5ED]">
+    <div className="divide-y divide-[color:var(--detail-border-soft,#EEF2F6)] rounded-lg border border-[color:var(--detail-border,#DFE5ED)]">
       {rows.map((r) => (
         <div key={r.t} className="flex items-start gap-4 px-4 py-3">
-          <span className="w-[110px] flex-shrink-0 text-[12px] text-[#7B8FA5]">{r.t}</span>
-          <span className={'min-w-0 flex-1 text-[13px] ' + (r.bad ? 'text-[#D92D20]' : 'text-[#364658]')}>{r.v}</span>
-          <button type="button" title={`Edit ${r.t}`} onClick={() => onEdit(r.step)} className="flex size-7 items-center justify-center rounded text-[#64748B] hover:bg-[#F3F4F6]"><Pencil size={14} /></button>
+          <span className="w-[110px] flex-shrink-0 text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">{r.t}</span>
+          <span className={'min-w-0 flex-1 text-[13px] ' + (r.bad ? 'text-[color:var(--detail-tag-danger-text,#D92D20)]' : 'text-[color:var(--detail-text,#364658)]')}>{r.v}</span>
+          <button type="button" title={`Edit ${r.t}`} onClick={() => onEdit(r.step)} className="flex size-7 items-center justify-center rounded text-[color:var(--detail-text-secondary,#64748B)] hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)]"><Pencil size={14} /></button>
         </div>
       ))}
     </div>
@@ -801,7 +801,7 @@ function SummaryRows({ p, set, err, tried, errs, presetName, onChangePreset }: {
       body: (
         <div className="space-y-5">
           <InUseSelect p={p} set={set} />
-          {p.inUse === 'ask' && <div className="rounded-lg bg-[#F7F9FC] px-4 py-3"><PostponeLine pr={p.inUsePrompt} what="installation" onChange={(pr) => set({ inUsePrompt: pr })} /></div>}
+          {p.inUse === 'ask' && <div className="rounded-lg bg-[color:var(--detail-surface,#F7F9FC)] px-4 py-3"><PostponeLine pr={p.inUsePrompt} what="installation" onChange={(pr) => set({ inUsePrompt: pr })} /></div>}
           <ToggleRow on={p.showProgress} onChange={(v) => set({ showProgress: v })} label="Show an installation popup to the user" />
         </div>
       ) },
@@ -820,28 +820,28 @@ function SummaryRows({ p, set, err, tried, errs, presetName, onChangePreset }: {
     <>
       <Section title="Basic Details" sub={presetName ? undefined : 'Name the policy.'}>
         {presetName && (
-          <div className="mb-4 flex items-center gap-2 rounded bg-[#F3F8FD] px-3 py-2 text-[12px] text-[#475569]">
-            <Sparkles size={13} className="text-[#3D8BD0]" />Started from <b className="font-semibold text-[#1D2A3E]">{presetName}</b>
+          <div className="mb-4 flex items-center gap-2 rounded bg-[color:var(--detail-surface,#F3F8FD)] px-3 py-2 text-[12px] text-[color:var(--detail-text-secondary,#475569)]">
+            <Sparkles size={13} className="text-[color:var(--detail-accent,#3D8BD0)]" />Started from <b className="font-semibold text-[color:var(--page-text-color,#1D2A3E)]">{presetName}</b>
             {onChangePreset && <button type="button" onClick={onChangePreset} className={linkBtn + ' ml-auto'}><ArrowLeft size={12} />Change preset</button>}
           </div>
         )}
         <DetailsFields p={p} set={set} err={err} />
       </Section>
       <Section title="Settings" sub="Each row says what happens. Open one to change it.">
-        <div className="divide-y divide-[#EEF2F6] rounded-lg border border-[#DFE5ED]">
+        <div className="divide-y divide-[color:var(--detail-border-soft,#EEF2F6)] rounded-lg border border-[color:var(--detail-border,#DFE5ED)]">
           {rows.map((r) => {
             const on = open === r.id;
             const bad = tried && r.bad;
             return (
               <div key={r.id} data-row={r.id} className="scroll-mt-4">
-                <button type="button" onClick={() => setOpen(on ? null : r.id)} aria-expanded={on} className={'flex w-full items-start gap-3 px-4 py-3 text-left transition-colors ' + (on ? 'bg-[#F7F9FC]' : 'hover:bg-[#F9FAFB]')}>
+                <button type="button" onClick={() => setOpen(on ? null : r.id)} aria-expanded={on} className={'flex w-full items-start gap-3 px-4 py-3 text-left transition-colors ' + (on ? 'bg-[color:var(--detail-surface,#F7F9FC)]' : 'hover:bg-[color:var(--detail-surface,#F9FAFB)]')}>
                   <div className="min-w-0 flex-1">
-                    <div className="flex items-center gap-2 text-[13px] font-semibold text-[#1D2A3E]">{r.title}{bad && <span className="rounded-sm bg-[#FEF3F2] px-1.5 text-[11px] font-medium text-[#D92D20]">Needs attention</span>}</div>
-                    {!on && <div className="mt-0.5 text-[12.5px] text-[#64748B]">{r.summary}</div>}
+                    <div className="flex items-center gap-2 text-[13px] font-semibold text-[color:var(--page-text-color,#1D2A3E)]">{r.title}{bad && <span className="rounded-sm bg-[color:var(--detail-tag-danger-bg,#FEF3F2)] px-1.5 text-[11px] font-medium text-[color:var(--detail-tag-danger-text,#D92D20)]">Needs attention</span>}</div>
+                    {!on && <div className="mt-0.5 text-[12.5px] text-[color:var(--detail-text-secondary,#64748B)]">{r.summary}</div>}
                   </div>
-                  <span className="flex items-center gap-1 text-[12px] font-medium text-[#3D8BD0]">{on ? 'Done' : 'Edit'}<ChevronDown size={14} className={on ? 'rotate-180' : ''} /></span>
+                  <span className="flex items-center gap-1 text-[12px] font-medium text-[color:var(--detail-accent,#3D8BD0)]">{on ? 'Done' : 'Edit'}<ChevronDown size={14} className={on ? 'rotate-180' : ''} /></span>
                 </button>
-                {on && <div className="border-t border-[#EEF2F6] px-4 py-5">{r.body}</div>}
+                {on && <div className="border-t border-[color:var(--detail-border-soft,#EEF2F6)] px-4 py-5">{r.body}</div>}
               </div>
             );
           })}

@@ -49,7 +49,7 @@ function BomToolbar({
   onIngest: () => void;
 }) {
   const IconBtn = ({ title, children }: { title: string; children: React.ReactNode }) => (
-    <button className="flex h-[30px] w-[30px] items-center justify-center rounded text-[#6b7280] hover:bg-[#f3f4f6]" title={title}>
+    <button className="flex h-[30px] w-[30px] items-center justify-center rounded text-[color:var(--detail-text-secondary,#6b7280)] hover:bg-[color:var(--detail-segment-active-bg,#f3f4f6)]" title={title}>
       {children}
     </button>
   );
@@ -61,15 +61,15 @@ function BomToolbar({
   ];
 
   return (
-    <div className="bg-white">
+    <div className="bg-[color:var(--page-background-color,#fff)]">
       {/* First row: title + Ingest CTA + actions */}
       <div className="flex items-center justify-between px-6 pb-2 pt-3">
-        <h1 className="text-[16px] font-semibold text-[#364658]">BOM Inventory</h1>
+        <h1 className="text-[16px] font-semibold text-[color:var(--detail-text,#364658)]">BOM Inventory</h1>
 
         <div className="flex items-center gap-1">
           <button
             onClick={onIngest}
-            className="mr-1 inline-flex h-8 items-center gap-1.5 rounded bg-[#3D8BD0] px-3 text-[13px] font-medium text-white transition-colors hover:bg-[#3479b5]"
+            className="mr-1 inline-flex h-8 items-center gap-1.5 rounded bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] px-3 text-[13px] font-medium text-[color:var(--on-fill,#fff)] transition-colors hover:bg-[color:var(--primary-button-hover-bg,#3479b5)] hover:[--on-fill:var(--primary-button-text,#fff)]"
           >
             <Plus size={15} /> Ingest BOM
           </button>
@@ -82,19 +82,19 @@ function BomToolbar({
       </div>
 
       {/* Scope tabs — the standard content-tab treatment, under the title */}
-      <div className="flex items-center gap-2.5 border-b border-[#e5e7eb] px-6">
+      <div className="flex items-center gap-2.5 border-b border-[color:var(--detail-border,#e5e7eb)] px-6">
         {TABS.map((t) => (
           <button
             key={t.id}
             onClick={() => setScope(t.id)}
             className={`flex items-center gap-1.5 whitespace-nowrap border-b-2 px-2 py-3 text-[14px] font-medium transition-colors ${
               scope === t.id
-                ? 'border-[#3D8BD0] text-[#3D8BD0]'
-                : 'border-transparent text-[#6b7280] hover:border-[#CBD5E1] hover:bg-[#F5F7FA] hover:text-[#364658]'
+                ? 'border-[color:var(--detail-accent,#3D8BD0)] text-[color:var(--detail-accent,#3D8BD0)]'
+                : 'border-transparent text-[color:var(--detail-text-secondary,#6b7280)] hover:border-[color:var(--detail-border,#CBD5E1)] hover:bg-[color:var(--detail-surface,#F5F7FA)] hover:text-[color:var(--detail-text,#364658)]'
             }`}
           >
             {t.label}
-            <span className={`rounded px-1 py-0.5 text-[12px] font-medium ${scope === t.id ? 'bg-[#E8F4FD] text-[#3D8BD0]' : 'bg-[#E5E7EB] text-[#364658]'}`}>{t.count}</span>
+            <span className={`rounded px-1 py-0.5 text-[12px] font-medium ${scope === t.id ? 'bg-[color:var(--detail-pill-bg,#E8F4FD)] text-[color:var(--detail-accent,#3D8BD0)]' : 'bg-[color:var(--neutral-lighter,#E5E7EB)] text-[color:var(--detail-text,#364658)]'}`}>{t.count}</span>
           </button>
         ))}
       </div>
@@ -107,17 +107,17 @@ function BomToolbar({
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Select field to search..."
-            className="h-[36px] w-full rounded border border-[#d1d5db] bg-white pl-3 pr-10 text-[13px] text-[#364658] placeholder:text-[#9ca3af] focus:border-[#3D8BD0] focus:outline-none focus:ring-1 focus:ring-[#3D8BD0]"
+            className="h-[36px] w-full rounded border border-[color:var(--detail-border,#d1d5db)] bg-[color:var(--page-background-color,#fff)] pl-3 pr-10 text-[13px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9ca3af)] focus:border-[color:var(--detail-accent,#3D8BD0)] focus:outline-none focus:ring-1 focus:ring-[color:var(--detail-accent,#3D8BD0)]"
           />
           {searchQuery ? (
             <button
               onClick={() => setSearchQuery('')}
-              className="absolute right-3 top-1/2 -translate-y-1/2 text-[#9ca3af] transition-colors hover:text-[#364658]"
+              className="absolute right-3 top-1/2 -translate-y-1/2 text-[color:var(--detail-text-faint,#9ca3af)] transition-colors hover:text-[color:var(--detail-text,#364658)]"
             >
               <X size={16} />
             </button>
           ) : (
-            <Search className="absolute right-3 top-1/2 -translate-y-1/2 text-[#9ca3af]" size={16} />
+            <Search className="absolute right-3 top-1/2 -translate-y-1/2 text-[color:var(--detail-text-faint,#9ca3af)]" size={16} />
           )}
         </div>
       </div>
@@ -204,7 +204,7 @@ export function BomInventoryListPage({ onNavigate }: { onNavigate: (page: string
   };
 
   return (
-    <div className="flex h-screen bg-[#f9fafb]">
+    <div className="flex h-screen bg-[color:var(--detail-surface,#f9fafb)]">
       <Sidebar activePage="bom" onNavigate={onNavigate} />
       <div className="flex flex-1 flex-col overflow-hidden">
         <Header selectedCount={selected.size} onOpenAdmin={() => onNavigate('admin')} />
@@ -219,21 +219,21 @@ export function BomInventoryListPage({ onNavigate }: { onNavigate: (page: string
           onIngest={() => setShowIngest(true)}
         />
         <main className="flex flex-1 flex-col overflow-hidden">
-          <div className="min-h-0 flex-1 overflow-auto bg-white">
+          <div className="min-h-0 flex-1 overflow-auto bg-[color:var(--page-background-color,#fff)]">
             {scope === 'managed' && managedRows.length === 0 ? (
               <div className="flex flex-col items-center justify-center py-24 text-center">
-                <div className="mb-3 inline-flex size-14 items-center justify-center rounded-full bg-[#F5F7FA]">
-                  <Layers className="size-6 text-[#9CA3AF]" />
+                <div className="mb-3 inline-flex size-14 items-center justify-center rounded-full bg-[color:var(--detail-surface,#F5F7FA)]">
+                  <Layers className="size-6 text-[color:var(--detail-text-faint,#9CA3AF)]" />
                 </div>
-                <p className="text-[14px] font-medium text-[#364658]">No managed CIs yet</p>
-                <p className="mt-1 max-w-[420px] text-[13px] text-[#7B8FA5]">
+                <p className="text-[14px] font-medium text-[color:var(--detail-text,#364658)]">No managed CIs yet</p>
+                <p className="mt-1 max-w-[420px] text-[13px] text-[color:var(--detail-text-muted,#7B8FA5)]">
                   Managed CIs carry a BOM that was ingested rather than scanned by an agent. Use
-                  <span className="font-medium text-[#364658]"> Ingest BOM </span>
+                  <span className="font-medium text-[color:var(--detail-text,#364658)]"> Ingest BOM </span>
                   to attach a CycloneDX or SPDX document to a CI.
                 </p>
                 <button
                   onClick={() => setShowIngest(true)}
-                  className="mt-4 inline-flex h-8 items-center gap-1.5 rounded bg-[#3D8BD0] px-3 text-[13px] font-medium text-white transition-colors hover:bg-[#3479b5]"
+                  className="mt-4 inline-flex h-8 items-center gap-1.5 rounded bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] px-3 text-[13px] font-medium text-[color:var(--on-fill,#fff)] transition-colors hover:bg-[color:var(--primary-button-hover-bg,#3479b5)] hover:[--on-fill:var(--primary-button-text,#fff)]"
                 ><Plus size={15} /> Ingest BOM</button>
               </div>
             ) : (

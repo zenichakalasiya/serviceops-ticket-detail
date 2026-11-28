@@ -1,4 +1,4 @@
-/* VENDORED from the upstream prototype (ronak-patel-motadata/ServiceOps-Ticket-Detail-, Oct 2026 sync).
+/* VENDORED from the upstream prototype (ronak-patel-motadata/ServiceOps-Ticket-Detail-, refreshed to f8e6271 on 27 Nov 2026).
    Used ONLY by the detail pages and listings brought in from upstream — this project's own detail
    pages keep their own version in ../. Do not edit to change our pages; edit ../ instead. */
 import { ChevronDown, ChevronUp, ChevronRight, Tag, Pin as PinIcon, Maximize2, X, Search } from 'lucide-react';
@@ -258,24 +258,24 @@ export function AdditionalFieldsAccordion(props: AdditionalFieldsAccordionProps)
   ]);
 
   return (
-    <div className="border border-[#DFE5ED] rounded-lg" ref={additionalFieldsRef}>
+    <div className="border border-[color:var(--detail-border,#DFE5ED)] rounded-lg" ref={additionalFieldsRef}>
       {/* Header pins just under the panel's sticky search header (86px tall)
           while the long field list scrolls beneath it in the common panel scroll. */}
-      <div className="sticky z-40 rounded-t-lg bg-white" style={{ top: 'var(--panel-header-h, 86px)' }}>
+      <div className="sticky z-40 rounded-t-lg bg-[color:var(--page-background-color,#fff)]" style={{ top: 'var(--panel-header-h, 86px)' }}>
         <div
           onClick={() => setAdditionalFieldsExpanded(!additionalFieldsExpanded)}
-          className="w-full p-4 flex items-center justify-between hover:bg-[#F8F9FB] transition-colors rounded-lg cursor-pointer"
+          className="w-full p-4 flex items-center justify-between hover:bg-[color:var(--detail-surface,#F8F9FB)] transition-colors rounded-lg cursor-pointer"
         >
           <div className="flex items-center gap-2">
-            <Tag size={16} className="text-[#364658]" />
-            <h3 className="text-[13px] font-semibold text-[#364658]">{title}</h3>
+            <Tag size={16} className="text-[color:var(--detail-text,#364658)]" />
+            <h3 className="text-[13px] font-semibold text-[color:var(--detail-text,#364658)]">{title}</h3>
           </div>
           <div className="flex items-center gap-1.5">
             <Tooltip>
               <TooltipTrigger asChild>
                 <button
                   onClick={(e) => { e.stopPropagation(); openExpandFields(); }}
-                  className="p-1 rounded text-[#7B8FA5] hover:bg-[#EDF0F3] hover:text-[#364658] transition-colors"
+                  className="p-1 rounded text-[color:var(--detail-text-muted,#7B8FA5)] hover:bg-[color:var(--detail-segment-active-bg,#EDF0F3)] hover:text-[color:var(--detail-text,#364658)] transition-colors"
                 >
                   <Maximize2 size={14} />
                 </button>
@@ -283,9 +283,9 @@ export function AdditionalFieldsAccordion(props: AdditionalFieldsAccordionProps)
               <TooltipContent>Expand fields</TooltipContent>
             </Tooltip>
             {additionalFieldsExpanded ? (
-              <ChevronDown size={16} className="text-[#7B8FA5]" />
+              <ChevronDown size={16} className="text-[color:var(--detail-text-muted,#7B8FA5)]" />
             ) : (
-              <ChevronRight size={16} className="text-[#7B8FA5]" />
+              <ChevronRight size={16} className="text-[color:var(--detail-text-muted,#7B8FA5)]" />
             )}
           </div>
         </div>
@@ -298,7 +298,7 @@ export function AdditionalFieldsAccordion(props: AdditionalFieldsAccordionProps)
           <div className="space-y-3">
               {!hideBaseFields && getFilteredAdditionalFormFields().includes('Project Name') && (
               <div className="flex items-center justify-between gap-3">
-                <div className="text-[12px] text-[#4A5568] flex-shrink-0 w-[120px] group/label flex items-center gap-1">
+                <div className="text-[12px] text-[color:var(--detail-text-secondary,#4A5568)] flex-shrink-0 w-[120px] group/label flex items-center gap-1">
                   <span>Project Name</span>
                   <Tooltip>
                     <TooltipTrigger asChild>
@@ -308,7 +308,7 @@ export function AdditionalFieldsAccordion(props: AdditionalFieldsAccordionProps)
                       >
                         <PinIcon
                           size={14}
-                          className={`transition-opacity ${pinnedFields.includes('Project Name') ? 'text-[#3D8BD0] opacity-100' : 'text-[#7B8FA5] opacity-0 group-hover/label:opacity-100'}`}
+                          className={`transition-opacity ${pinnedFields.includes('Project Name') ? 'text-[color:var(--detail-accent,#3D8BD0)] opacity-100' : 'text-[color:var(--detail-text-muted,#7B8FA5)] opacity-0 group-hover/label:opacity-100'}`}
                         />
                       </button>
                     </TooltipTrigger>
@@ -323,19 +323,19 @@ export function AdditionalFieldsAccordion(props: AdditionalFieldsAccordionProps)
                     style={{ backgroundColor: getCurrentProjectNameColor() }}
                   ></div>
                   <button
-                    className="w-full pl-6 pr-8 py-2 text-[13px] text-[#364658] bg-transparent border-none rounded-md cursor-pointer hover:bg-[#F3F4F6] focus:outline-none focus:bg-[#F3F4F6] transition-colors text-left"
+                    className="w-full pl-6 pr-8 py-2 text-[13px] text-[color:var(--detail-text,#364658)] bg-transparent border-none rounded-md cursor-pointer hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)] focus:outline-none focus:bg-[color:var(--detail-segment-active-bg,#F3F4F6)] transition-colors text-left"
                     onClick={() => setShowProjectNameDropdown(!showProjectNameDropdown)}
                   >
                     {selectedProjectName}
                   </button>
-                  <ChevronDown size={14} className="absolute right-3 top-1/2 -translate-y-1/2 text-[#7B8FA5] pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity" />
+                  <ChevronDown size={14} className="absolute right-3 top-1/2 -translate-y-1/2 text-[color:var(--detail-text-muted,#7B8FA5)] pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity" />
                   
                   {showProjectNameDropdown && (
-                    <div className="app-menu absolute top-full right-0 mt-1 w-max min-w-[200px] bg-white rounded-lg shadow-lg border border-[#DFE5ED] py-2 z-50">
+                    <div className="app-menu absolute top-full right-0 mt-1 w-max min-w-[200px] bg-[color:var(--dropdown-background,#fff)] rounded-lg shadow-lg border border-[color:var(--detail-border,#DFE5ED)] py-2 z-50">
                       {projectNameOptions.map((option) => (
                         <button
                           key={option.label}
-                          className="w-full flex items-center gap-3 px-4 py-2.5 hover:bg-[#F9FAFB] text-left transition-colors"
+                          className="w-full flex items-center gap-3 px-4 py-2.5 hover:bg-[color:var(--detail-surface,#F9FAFB)] text-left transition-colors"
                           onClick={() => {
                             setSelectedProjectName(option.label);
                             setShowProjectNameDropdown(false);
@@ -345,7 +345,7 @@ export function AdditionalFieldsAccordion(props: AdditionalFieldsAccordionProps)
                             className="size-2 rounded-full flex-shrink-0"
                             style={{ backgroundColor: option.color }}
                           />
-                          <span className="text-[13px] text-[#364658] truncate">{option.label}</span>
+                          <span className="text-[13px] text-[color:var(--detail-text,#364658)] truncate">{option.label}</span>
                         </button>
                       ))}
                     </div>
@@ -356,7 +356,7 @@ export function AdditionalFieldsAccordion(props: AdditionalFieldsAccordionProps)
 
               {!hideBaseFields && getFilteredAdditionalFormFields().includes('Cost Center') && (
               <div className="flex items-center justify-between gap-3">
-                <div className="text-[12px] text-[#4A5568] flex-shrink-0 w-[120px] group/label flex items-center gap-1">
+                <div className="text-[12px] text-[color:var(--detail-text-secondary,#4A5568)] flex-shrink-0 w-[120px] group/label flex items-center gap-1">
                   <span>Cost Center</span>
                   <Tooltip>
                     <TooltipTrigger asChild>
@@ -366,7 +366,7 @@ export function AdditionalFieldsAccordion(props: AdditionalFieldsAccordionProps)
                       >
                         <PinIcon
                           size={14}
-                          className={`transition-opacity ${pinnedFields.includes('Cost Center') ? 'text-[#3D8BD0] opacity-100' : 'text-[#7B8FA5] opacity-0 group-hover/label:opacity-100'}`}
+                          className={`transition-opacity ${pinnedFields.includes('Cost Center') ? 'text-[color:var(--detail-accent,#3D8BD0)] opacity-100' : 'text-[color:var(--detail-text-muted,#7B8FA5)] opacity-0 group-hover/label:opacity-100'}`}
                         />
                       </button>
                     </TooltipTrigger>
@@ -381,19 +381,19 @@ export function AdditionalFieldsAccordion(props: AdditionalFieldsAccordionProps)
                     style={{ backgroundColor: getCurrentCostCenterColor() }}
                   ></div>
                   <button
-                    className="w-full pl-6 pr-8 py-2 text-[13px] text-[#364658] bg-transparent border-none rounded-md cursor-pointer hover:bg-[#F3F4F6] focus:outline-none focus:bg-[#F3F4F6] transition-colors text-left"
+                    className="w-full pl-6 pr-8 py-2 text-[13px] text-[color:var(--detail-text,#364658)] bg-transparent border-none rounded-md cursor-pointer hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)] focus:outline-none focus:bg-[color:var(--detail-segment-active-bg,#F3F4F6)] transition-colors text-left"
                     onClick={() => setShowCostCenterDropdown(!showCostCenterDropdown)}
                   >
                     {selectedCostCenter}
                   </button>
-                  <ChevronDown size={14} className="absolute right-3 top-1/2 -translate-y-1/2 text-[#7B8FA5] pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity" />
+                  <ChevronDown size={14} className="absolute right-3 top-1/2 -translate-y-1/2 text-[color:var(--detail-text-muted,#7B8FA5)] pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity" />
                   
                   {showCostCenterDropdown && (
-                    <div className="app-menu absolute top-full right-0 mt-1 w-max min-w-[200px] bg-white rounded-lg shadow-lg border border-[#DFE5ED] py-2 z-50">
+                    <div className="app-menu absolute top-full right-0 mt-1 w-max min-w-[200px] bg-[color:var(--dropdown-background,#fff)] rounded-lg shadow-lg border border-[color:var(--detail-border,#DFE5ED)] py-2 z-50">
                       {costCenterOptions.map((option) => (
                         <button
                           key={option.label}
-                          className="w-full flex items-center gap-3 px-4 py-2.5 hover:bg-[#F9FAFB] text-left transition-colors"
+                          className="w-full flex items-center gap-3 px-4 py-2.5 hover:bg-[color:var(--detail-surface,#F9FAFB)] text-left transition-colors"
                           onClick={() => {
                             setSelectedCostCenter(option.label);
                             setShowCostCenterDropdown(false);
@@ -403,7 +403,7 @@ export function AdditionalFieldsAccordion(props: AdditionalFieldsAccordionProps)
                             className="size-2 rounded-full flex-shrink-0"
                             style={{ backgroundColor: option.color }}
                           />
-                          <span className="text-[13px] text-[#364658] truncate">{option.label}</span>
+                          <span className="text-[13px] text-[color:var(--detail-text,#364658)] truncate">{option.label}</span>
                         </button>
                       ))}
                     </div>
@@ -414,7 +414,7 @@ export function AdditionalFieldsAccordion(props: AdditionalFieldsAccordionProps)
 
               {!hideBaseFields && getFilteredAdditionalFormFields().includes('Business Unit') && (
               <div className="flex items-center justify-between gap-3">
-                <div className="text-[12px] text-[#4A5568] flex-shrink-0 w-[120px] group/label flex items-center gap-1">
+                <div className="text-[12px] text-[color:var(--detail-text-secondary,#4A5568)] flex-shrink-0 w-[120px] group/label flex items-center gap-1">
                   <span>Business Unit</span>
                   <Tooltip>
                     <TooltipTrigger asChild>
@@ -424,7 +424,7 @@ export function AdditionalFieldsAccordion(props: AdditionalFieldsAccordionProps)
                       >
                         <PinIcon
                           size={14}
-                          className={`transition-opacity ${pinnedFields.includes('Business Unit') ? 'text-[#3D8BD0] opacity-100' : 'text-[#7B8FA5] opacity-0 group-hover/label:opacity-100'}`}
+                          className={`transition-opacity ${pinnedFields.includes('Business Unit') ? 'text-[color:var(--detail-accent,#3D8BD0)] opacity-100' : 'text-[color:var(--detail-text-muted,#7B8FA5)] opacity-0 group-hover/label:opacity-100'}`}
                         />
                       </button>
                     </TooltipTrigger>
@@ -437,14 +437,14 @@ export function AdditionalFieldsAccordion(props: AdditionalFieldsAccordionProps)
                   type="text"
                   value={companyValue}
                   onChange={(e) => setCompanyValue(e.target.value)}
-                  className="flex-1 px-3 py-2 text-[13px] text-[#364658] rounded hover:bg-[#F5F7FA] focus:outline-none focus:ring-2 focus:ring-[#3D8BD0] focus:border-transparent focus:bg-white"
+                  className="flex-1 px-3 py-2 text-[13px] text-[color:var(--detail-text,#364658)] rounded hover:bg-[color:var(--detail-surface,#F5F7FA)] focus:outline-none focus:ring-2 focus:ring-[color:var(--detail-accent,#3D8BD0)] focus:border-transparent focus:bg-[color:var(--page-background-color,#fff)]"
                 />
               </div>
               )}
 
               {!hideBaseFields && getFilteredAdditionalFormFields().includes('Building') && (
               <div className="flex items-center justify-between gap-3">
-                <div className="text-[12px] text-[#4A5568] flex-shrink-0 w-[120px] group/label flex items-center gap-1">
+                <div className="text-[12px] text-[color:var(--detail-text-secondary,#4A5568)] flex-shrink-0 w-[120px] group/label flex items-center gap-1">
                   <span>Building</span>
                   <Tooltip>
                     <TooltipTrigger asChild>
@@ -454,7 +454,7 @@ export function AdditionalFieldsAccordion(props: AdditionalFieldsAccordionProps)
                       >
                         <PinIcon
                           size={14}
-                          className={`transition-opacity ${pinnedFields.includes('Building') ? 'text-[#3D8BD0] opacity-100' : 'text-[#7B8FA5] opacity-0 group-hover/label:opacity-100'}`}
+                          className={`transition-opacity ${pinnedFields.includes('Building') ? 'text-[color:var(--detail-accent,#3D8BD0)] opacity-100' : 'text-[color:var(--detail-text-muted,#7B8FA5)] opacity-0 group-hover/label:opacity-100'}`}
                         />
                       </button>
                     </TooltipTrigger>
@@ -465,25 +465,25 @@ export function AdditionalFieldsAccordion(props: AdditionalFieldsAccordionProps)
                 </div>
                 <div className="group relative flex-1" ref={buildingDropdownRef}>
                   <button
-                    className="w-full pl-3 pr-8 py-2 text-[13px] text-[#364658] rounded-md hover:bg-[#F5F7FA] focus:outline-none focus:ring-2 focus:ring-[#3D8BD0] focus:border-transparent focus:bg-white text-left"
+                    className="w-full pl-3 pr-8 py-2 text-[13px] text-[color:var(--detail-text,#364658)] rounded-md hover:bg-[color:var(--detail-surface,#F5F7FA)] focus:outline-none focus:ring-2 focus:ring-[color:var(--detail-accent,#3D8BD0)] focus:border-transparent focus:bg-[color:var(--page-background-color,#fff)] text-left"
                     onClick={() => setShowBuildingDropdown(!showBuildingDropdown)}
                   >
                     {selectedBuilding}
                   </button>
-                  <ChevronDown size={14} className="absolute right-3 top-1/2 -translate-y-1/2 text-[#7B8FA5] pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity" />
+                  <ChevronDown size={14} className="absolute right-3 top-1/2 -translate-y-1/2 text-[color:var(--detail-text-muted,#7B8FA5)] pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity" />
                   
                   {showBuildingDropdown && (
-                    <div className="app-menu absolute top-full right-0 mt-1 w-full bg-white rounded-lg shadow-lg border border-[#DFE5ED] py-2 z-50">
+                    <div className="app-menu absolute top-full right-0 mt-1 w-full bg-[color:var(--dropdown-background,#fff)] rounded-lg shadow-lg border border-[color:var(--detail-border,#DFE5ED)] py-2 z-50">
                       {buildingOptions.map((option) => (
                         <button
                           key={option.label}
-                          className="w-full flex items-center gap-3 px-4 py-2.5 hover:bg-[#F9FAFB] text-left transition-colors"
+                          className="w-full flex items-center gap-3 px-4 py-2.5 hover:bg-[color:var(--detail-surface,#F9FAFB)] text-left transition-colors"
                           onClick={() => {
                             setSelectedBuilding(option.label);
                             setShowBuildingDropdown(false);
                           }}
                         >
-                          <span className="text-[13px] text-[#364658] truncate">{option.label}</span>
+                          <span className="text-[13px] text-[color:var(--detail-text,#364658)] truncate">{option.label}</span>
                         </button>
                       ))}
                     </div>
@@ -494,7 +494,7 @@ export function AdditionalFieldsAccordion(props: AdditionalFieldsAccordionProps)
 
               {!hideBaseFields && getFilteredAdditionalFormFields().includes('Request Channel') && (
               <div className="flex items-center justify-between gap-3">
-                <div className="text-[12px] text-[#4A5568] flex-shrink-0 w-[120px] group/label flex items-center gap-1">
+                <div className="text-[12px] text-[color:var(--detail-text-secondary,#4A5568)] flex-shrink-0 w-[120px] group/label flex items-center gap-1">
                   <span>Request Channel</span>
                   <Tooltip>
                     <TooltipTrigger asChild>
@@ -504,7 +504,7 @@ export function AdditionalFieldsAccordion(props: AdditionalFieldsAccordionProps)
                       >
                         <PinIcon
                           size={14}
-                          className={`transition-opacity ${pinnedFields.includes('Request Channel') ? 'text-[#3D8BD0] opacity-100' : 'text-[#7B8FA5] opacity-0 group-hover/label:opacity-100'}`}
+                          className={`transition-opacity ${pinnedFields.includes('Request Channel') ? 'text-[color:var(--detail-accent,#3D8BD0)] opacity-100' : 'text-[color:var(--detail-text-muted,#7B8FA5)] opacity-0 group-hover/label:opacity-100'}`}
                         />
                       </button>
                     </TooltipTrigger>
@@ -519,19 +519,19 @@ export function AdditionalFieldsAccordion(props: AdditionalFieldsAccordionProps)
                     style={{ backgroundColor: getCurrentRequestChannelColor() }}
                   ></div>
                   <button
-                    className="w-full pl-6 pr-8 py-2 text-[13px] text-[#364658] bg-transparent border-none rounded-md cursor-pointer hover:bg-[#F3F4F6] focus:outline-none focus:bg-[#F3F4F6] transition-colors text-left"
+                    className="w-full pl-6 pr-8 py-2 text-[13px] text-[color:var(--detail-text,#364658)] bg-transparent border-none rounded-md cursor-pointer hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)] focus:outline-none focus:bg-[color:var(--detail-segment-active-bg,#F3F4F6)] transition-colors text-left"
                     onClick={() => setShowRequestChannelDropdown(!showRequestChannelDropdown)}
                   >
                     {selectedRequestChannel}
                   </button>
-                  <ChevronDown size={14} className="absolute right-3 top-1/2 -translate-y-1/2 text-[#7B8FA5] pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity" />
+                  <ChevronDown size={14} className="absolute right-3 top-1/2 -translate-y-1/2 text-[color:var(--detail-text-muted,#7B8FA5)] pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity" />
                   
                   {showRequestChannelDropdown && (
-                    <div className="app-menu absolute top-full right-0 mt-1 w-max min-w-[200px] bg-white rounded-lg shadow-lg border border-[#DFE5ED] py-2 z-50">
+                    <div className="app-menu absolute top-full right-0 mt-1 w-max min-w-[200px] bg-[color:var(--dropdown-background,#fff)] rounded-lg shadow-lg border border-[color:var(--detail-border,#DFE5ED)] py-2 z-50">
                       {requestChannelOptions.map((option) => (
                         <button
                           key={option.label}
-                          className="w-full flex items-center gap-3 px-4 py-2.5 hover:bg-[#F9FAFB] text-left transition-colors"
+                          className="w-full flex items-center gap-3 px-4 py-2.5 hover:bg-[color:var(--detail-surface,#F9FAFB)] text-left transition-colors"
                           onClick={() => {
                             setSelectedRequestChannel(option.label);
                             setShowRequestChannelDropdown(false);
@@ -541,7 +541,7 @@ export function AdditionalFieldsAccordion(props: AdditionalFieldsAccordionProps)
                             className="size-2 rounded-full flex-shrink-0"
                             style={{ backgroundColor: option.color }}
                           />
-                          <span className="text-[13px] text-[#364658] truncate">{option.label}</span>
+                          <span className="text-[13px] text-[color:var(--detail-text,#364658)] truncate">{option.label}</span>
                         </button>
                       ))}
                     </div>
@@ -552,17 +552,17 @@ export function AdditionalFieldsAccordion(props: AdditionalFieldsAccordionProps)
 
               {demoCustomFields && !hideBaseFields && (!propertiesSearchQuery || 'description'.includes(propertiesSearchQuery.toLowerCase())) && (
                 <div className="flex items-center justify-between gap-3">
-                  <div className="text-[12px] text-[#4A5568] flex-shrink-0 w-[120px]">Description</div>
+                  <div className="text-[12px] text-[color:var(--detail-text-secondary,#4A5568)] flex-shrink-0 w-[120px]">Description</div>
                   <Tooltip>
                     <TooltipTrigger asChild>
                       <button
                         onClick={() => setShowDescriptionExpand(true)}
-                        className="flex-1 min-w-0 flex items-center justify-between gap-2 px-3 py-2 text-[13px] rounded hover:bg-[#F5F7FA] transition-colors text-left"
+                        className="flex-1 min-w-0 flex items-center justify-between gap-2 px-3 py-2 text-[13px] rounded hover:bg-[color:var(--detail-surface,#F5F7FA)] transition-colors text-left"
                       >
-                        <span className={`truncate ${descriptionValue ? 'text-[#364658]' : 'text-[#9CA3AF]'}`}>
+                        <span className={`truncate ${descriptionValue ? 'text-[color:var(--detail-text,#364658)]' : 'text-[color:var(--detail-text-faint,#9CA3AF)]'}`}>
                           {descriptionValue || 'Add description'}
                         </span>
-                        <Maximize2 size={14} className="text-[#7B8FA5] flex-shrink-0" />
+                        <Maximize2 size={14} className="text-[color:var(--detail-text-muted,#7B8FA5)] flex-shrink-0" />
                       </button>
                     </TooltipTrigger>
                     <TooltipContent className="max-w-[280px]">
@@ -598,12 +598,12 @@ export function AdditionalFieldsAccordion(props: AdditionalFieldsAccordionProps)
                       {f.group && (i === 0 || visible[i - 1].group !== f.group) && (
                         /* The rule separates this group from the fields above it — with no built-in
                            fields (Task), the first group has nothing above, so it starts clean. */
-                        <div className={i === 0 && hideBaseFields ? 'pb-0.5' : 'mt-3 border-t border-[#EEF1F4] pt-5 pb-0.5'}>
-                          <span className="text-[12px] font-semibold uppercase tracking-[0.08em] text-[#1E293B]">{f.group}</span>
+                        <div className={i === 0 && hideBaseFields ? 'pb-0.5' : 'mt-3 border-t border-[color:var(--detail-border-soft,#EEF1F4)] pt-5 pb-0.5'}>
+                          <span className="text-[12px] font-semibold uppercase tracking-[0.08em] text-[color:var(--page-text-color,#1E293B)]">{f.group}</span>
                         </div>
                       )}
                       <div className="flex items-center justify-between gap-3">
-                        <div className="text-[12px] text-[#4A5568] flex-shrink-0 w-[120px] group/label flex items-center gap-1">
+                        <div className="text-[12px] text-[color:var(--detail-text-secondary,#4A5568)] flex-shrink-0 w-[120px] group/label flex items-center gap-1">
                           <span>{f.label}</span>
                           <Tooltip>
                             <TooltipTrigger asChild>
@@ -613,7 +613,7 @@ export function AdditionalFieldsAccordion(props: AdditionalFieldsAccordionProps)
                               >
                                 <PinIcon
                                   size={14}
-                                  className={`transition-opacity ${pinnedFields.includes(f.label) ? 'text-[#3D8BD0] opacity-100' : 'text-[#7B8FA5] opacity-0 group-hover/label:opacity-100'}`}
+                                  className={`transition-opacity ${pinnedFields.includes(f.label) ? 'text-[color:var(--detail-accent,#3D8BD0)] opacity-100' : 'text-[color:var(--detail-text-muted,#7B8FA5)] opacity-0 group-hover/label:opacity-100'}`}
                                 />
                               </button>
                             </TooltipTrigger>
@@ -630,7 +630,7 @@ export function AdditionalFieldsAccordion(props: AdditionalFieldsAccordionProps)
                             type="text"
                             value={customVal(f.label, f.value)}
                             onChange={(e) => setCustomVal(f.label, e.target.value)}
-                            className={`w-full ${f.color ? 'pl-6' : 'pl-3'} pr-3 py-2 text-[13px] text-[#364658] bg-transparent rounded hover:bg-[#F5F7FA] focus:outline-none focus:ring-2 focus:ring-[#3D8BD0] focus:border-transparent focus:bg-white transition-colors`}
+                            className={`w-full ${f.color ? 'pl-6' : 'pl-3'} pr-3 py-2 text-[13px] text-[color:var(--detail-text,#364658)] bg-transparent rounded hover:bg-[color:var(--detail-surface,#F5F7FA)] focus:outline-none focus:ring-2 focus:ring-[color:var(--detail-accent,#3D8BD0)] focus:border-transparent focus:bg-[color:var(--page-background-color,#fff)] transition-colors`}
                           />
                         </div>
                       </div>
@@ -640,7 +640,7 @@ export function AdditionalFieldsAccordion(props: AdditionalFieldsAccordionProps)
                       <div>
                         <button
                           onClick={() => setShowAllFormFields(true)}
-                          className="text-[13px] text-[#3D8BD0] hover:text-[#2563EB] font-medium flex items-center gap-1 transition-colors"
+                          className="text-[13px] text-[color:var(--page-link-color,#3D8BD0)] hover:text-[color:var(--page-link-color,#2563EB)] font-medium flex items-center gap-1 transition-colors"
                         >
                           View more
                           <ChevronDown size={14} />
@@ -651,7 +651,7 @@ export function AdditionalFieldsAccordion(props: AdditionalFieldsAccordionProps)
                       <div>
                         <button
                           onClick={() => setShowAllFormFields(false)}
-                          className="text-[13px] text-[#3D8BD0] hover:text-[#2563EB] font-medium flex items-center gap-1 transition-colors"
+                          className="text-[13px] text-[color:var(--page-link-color,#3D8BD0)] hover:text-[color:var(--page-link-color,#2563EB)] font-medium flex items-center gap-1 transition-colors"
                         >
                           View less
                           <ChevronUp size={14} />
@@ -676,42 +676,42 @@ export function AdditionalFieldsAccordion(props: AdditionalFieldsAccordionProps)
       {showExpandFields && (
         <div className="fixed inset-0 z-[10002] flex items-center justify-center p-6">
           <div className="absolute inset-0 bg-black/40" onClick={() => setShowExpandFields(false)} />
-          <div className="relative bg-white rounded-xl shadow-2xl w-full max-w-[840px] max-h-[86vh] flex flex-col overflow-hidden">
+          <div className="relative bg-[color:var(--page-background-color,#fff)] rounded-xl shadow-2xl w-full max-w-[840px] max-h-[86vh] flex flex-col overflow-hidden">
             {/* Header — title, then the field search, then close. The search used to sit in a
                 full-width band of its own, which read as a second toolbar for one small control;
                 inline it balances the row and hands the body back its space. */}
-            <div className="flex items-center gap-3 px-5 py-3 border-b border-[#E5E7EB] flex-shrink-0">
+            <div className="flex items-center gap-3 px-5 py-3 border-b border-[color:var(--detail-border,#E5E7EB)] flex-shrink-0">
               {/* Same heading as the card it expands from, so the modal is clearly that card. */}
-              <h2 className="min-w-0 flex-1 truncate text-[16px] font-semibold text-[#364658]">{title}</h2>
+              <h2 className="min-w-0 flex-1 truncate text-[16px] font-semibold text-[color:var(--detail-text,#364658)]">{title}</h2>
               <div className="relative w-[240px] flex-shrink-0">
-                <Search size={14} className="pointer-events-none absolute left-2.5 top-1/2 -translate-y-1/2 text-[#9CA3AF]" />
+                <Search size={14} className="pointer-events-none absolute left-2.5 top-1/2 -translate-y-1/2 text-[color:var(--detail-text-faint,#9CA3AF)]" />
                 <input
                   value={expandQuery}
                   onChange={(e) => setExpandQuery(e.target.value)}
                   onKeyDown={(e) => { if (e.key === 'Escape') { e.stopPropagation(); setExpandQuery(''); } }}
                   placeholder="Search fields"
-                  className="h-8 w-full rounded border border-transparent bg-[#F5F7FA] pl-8 pr-7 text-[13px] text-[#364658] transition-colors placeholder:text-[#9CA3AF] hover:bg-[#EFF2F6] focus:border-[#3D8BD0] focus:bg-white focus:outline-none"
+                  className="h-8 w-full rounded border border-transparent bg-[color:var(--detail-surface,#F5F7FA)] pl-8 pr-7 text-[13px] text-[color:var(--detail-text,#364658)] transition-colors placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] hover:bg-[color:var(--detail-segment-active-bg,#EFF2F6)] focus:border-[color:var(--detail-accent,#3D8BD0)] focus:bg-[color:var(--page-background-color,#fff)] focus:outline-none"
                 />
                 {expandQuery && (
                   <button
                     onClick={() => setExpandQuery('')}
                     title="Clear"
-                    className="absolute right-1 top-1/2 flex size-6 -translate-y-1/2 items-center justify-center rounded hover:bg-[#E5E9EF]"
+                    className="absolute right-1 top-1/2 flex size-6 -translate-y-1/2 items-center justify-center rounded hover:bg-[color:var(--neutral-lighter,#E5E9EF)]"
                   >
-                    <X size={13} className="text-[#7B8FA5]" />
+                    <X size={13} className="text-[color:var(--detail-text-muted,#7B8FA5)]" />
                   </button>
                 )}
               </div>
-              <button onClick={() => setShowExpandFields(false)} className="flex size-8 flex-shrink-0 items-center justify-center rounded transition-colors hover:bg-[#F3F4F6] text-[#6B7280] hover:text-[#111827]">
+              <button onClick={() => setShowExpandFields(false)} className="flex size-8 flex-shrink-0 items-center justify-center rounded transition-colors hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)] text-[color:var(--detail-text-secondary,#6B7280)] hover:text-[color:var(--page-text-color,#111827)]">
                 <X size={18} />
               </button>
             </div>
 
             {/* A search that hides most of the record should say how much it kept. */}
             {expandQuery.trim() && (
-              <div className="flex-shrink-0 border-b border-[#EEF1F4] bg-[#FAFBFC] px-5 py-1.5 text-[12px] text-[#7B8FA5]">
+              <div className="flex-shrink-0 border-b border-[color:var(--detail-border-soft,#EEF1F4)] bg-[color:var(--detail-surface,#FAFBFC)] px-5 py-1.5 text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">
                 {expandShown > 0
-                  ? <>Showing <span className="font-medium text-[#364658]">{expandShown}</span> of {expandTotal} fields</>
+                  ? <>Showing <span className="font-medium text-[color:var(--detail-text,#364658)]">{expandShown}</span> of {expandTotal} fields</>
                   : <>No fields match &ldquo;{expandQuery.trim()}&rdquo;</>}
               </div>
             )}
@@ -727,14 +727,14 @@ export function AdditionalFieldsAccordion(props: AdditionalFieldsAccordionProps)
                       const dot = f.options?.find((o) => o.label === value)?.color ?? f.color;
                       return (
                         <div key={f.label}>
-                          <label className="mb-1.5 block text-[13px] text-[#364658]">{f.label}</label>
+                          <label className="mb-1.5 block text-[13px] text-[color:var(--detail-text,#364658)]">{f.label}</label>
                           <div className="relative">
                             {dot && <span className="pointer-events-none absolute left-3 top-1/2 z-10 size-2 -translate-y-1/2 rounded-full" style={{ backgroundColor: dot }} />}
                             {f.options ? (
                               <select
                                 value={value}
                                 onChange={(e) => setDraft(f.label, e.target.value)}
-                                className={`app-select w-full ${dot ? 'pl-7' : 'pl-3'} rounded border border-[#DFE5ED] bg-white py-2 pr-3 text-[13px] text-[#364658] focus:border-transparent focus:outline-none focus:ring-2 focus:ring-[#3D8BD0]`}
+                                className={`app-select w-full ${dot ? 'pl-7' : 'pl-3'} rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] py-2 pr-3 text-[13px] text-[color:var(--detail-text,#364658)] focus:border-transparent focus:outline-none focus:ring-2 focus:ring-[color:var(--detail-accent,#3D8BD0)]`}
                               >
                                 {f.options.map((o) => <option key={o.label} value={o.label}>{o.label}</option>)}
                               </select>
@@ -743,7 +743,7 @@ export function AdditionalFieldsAccordion(props: AdditionalFieldsAccordionProps)
                                 type="text"
                                 value={value}
                                 onChange={(e) => setDraft(f.label, e.target.value)}
-                                className={`w-full ${dot ? 'pl-7' : 'pl-3'} rounded border border-[#DFE5ED] bg-white py-2 pr-3 text-[13px] text-[#364658] focus:border-transparent focus:outline-none focus:ring-2 focus:ring-[#3D8BD0]`}
+                                className={`w-full ${dot ? 'pl-7' : 'pl-3'} rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] py-2 pr-3 text-[13px] text-[color:var(--detail-text,#364658)] focus:border-transparent focus:outline-none focus:ring-2 focus:ring-[color:var(--detail-accent,#3D8BD0)]`}
                               />
                             )}
                           </div>
@@ -758,17 +758,17 @@ export function AdditionalFieldsAccordion(props: AdditionalFieldsAccordionProps)
                   would only label the fields twice. A hairline still separates them from Key
                   Information, matching how the custom-field groups below are divided. */}
               {baseFieldsShown && shownKeyFields.length > 0 && (
-                <div className="mb-4 border-t border-[#EEF1F4]" />
+                <div className="mb-4 border-t border-[color:var(--detail-border-soft,#EEF1F4)]" />
               )}
               <div className={`grid grid-cols-2 gap-x-5 gap-y-4 ${hideBaseFields ? 'hidden' : ''}`}>
                 <div className={expandMatch('Project Name') ? '' : 'hidden'}>
-                  <label className="block text-[13px] text-[#364658] mb-1.5">Project Name</label>
+                  <label className="block text-[13px] text-[color:var(--detail-text,#364658)] mb-1.5">Project Name</label>
                   <div className="relative">
                     <span className="absolute left-3 top-1/2 -translate-y-1/2 size-2 rounded-full pointer-events-none z-10" style={{ backgroundColor: projectNameOptions.find((o) => o.label === draftFields['Project Name'])?.color || getCurrentProjectNameColor() }} />
                     <select
                       value={draftFields['Project Name'] ?? selectedProjectName}
                       onChange={(e) => setDraft('Project Name', e.target.value)}
-                      className="app-select w-full pl-7 pr-3 py-2 text-[13px] text-[#364658] border border-[#DFE5ED] rounded bg-white focus:outline-none focus:ring-2 focus:ring-[#3D8BD0] focus:border-transparent"
+                      className="app-select w-full pl-7 pr-3 py-2 text-[13px] text-[color:var(--detail-text,#364658)] border border-[color:var(--detail-border,#DFE5ED)] rounded bg-[color:var(--page-background-color,#fff)] focus:outline-none focus:ring-2 focus:ring-[color:var(--detail-accent,#3D8BD0)] focus:border-transparent"
                     >
                       {projectNameOptions.map((o) => (
                         <option key={o.label} value={o.label}>{o.label}</option>
@@ -777,13 +777,13 @@ export function AdditionalFieldsAccordion(props: AdditionalFieldsAccordionProps)
                   </div>
                 </div>
                 <div className={expandMatch('Cost Center') ? '' : 'hidden'}>
-                  <label className="block text-[13px] text-[#364658] mb-1.5">Cost Center</label>
+                  <label className="block text-[13px] text-[color:var(--detail-text,#364658)] mb-1.5">Cost Center</label>
                   <div className="relative">
                     <span className="absolute left-3 top-1/2 -translate-y-1/2 size-2 rounded-full pointer-events-none z-10" style={{ backgroundColor: costCenterOptions.find((o) => o.label === draftFields['Cost Center'])?.color || getCurrentCostCenterColor() }} />
                     <select
                       value={draftFields['Cost Center'] ?? selectedCostCenter}
                       onChange={(e) => setDraft('Cost Center', e.target.value)}
-                      className="app-select w-full pl-7 pr-3 py-2 text-[13px] text-[#364658] border border-[#DFE5ED] rounded bg-white focus:outline-none focus:ring-2 focus:ring-[#3D8BD0] focus:border-transparent"
+                      className="app-select w-full pl-7 pr-3 py-2 text-[13px] text-[color:var(--detail-text,#364658)] border border-[color:var(--detail-border,#DFE5ED)] rounded bg-[color:var(--page-background-color,#fff)] focus:outline-none focus:ring-2 focus:ring-[color:var(--detail-accent,#3D8BD0)] focus:border-transparent"
                     >
                       {costCenterOptions.map((o) => (
                         <option key={o.label} value={o.label}>{o.label}</option>
@@ -792,20 +792,20 @@ export function AdditionalFieldsAccordion(props: AdditionalFieldsAccordionProps)
                   </div>
                 </div>
                 <div className={expandMatch('Business Unit') ? '' : 'hidden'}>
-                  <label className="block text-[13px] text-[#364658] mb-1.5">Business Unit</label>
+                  <label className="block text-[13px] text-[color:var(--detail-text,#364658)] mb-1.5">Business Unit</label>
                   <input
                     type="text"
                     value={draftFields['Business Unit'] ?? companyValue}
                     onChange={(e) => setDraft('Business Unit', e.target.value)}
-                    className="w-full px-3 py-2 text-[13px] text-[#364658] border border-[#DFE5ED] rounded bg-white focus:outline-none focus:ring-2 focus:ring-[#3D8BD0] focus:border-transparent"
+                    className="w-full px-3 py-2 text-[13px] text-[color:var(--detail-text,#364658)] border border-[color:var(--detail-border,#DFE5ED)] rounded bg-[color:var(--page-background-color,#fff)] focus:outline-none focus:ring-2 focus:ring-[color:var(--detail-accent,#3D8BD0)] focus:border-transparent"
                   />
                 </div>
                 <div className={expandMatch('Building') ? '' : 'hidden'}>
-                  <label className="block text-[13px] text-[#364658] mb-1.5">Building</label>
+                  <label className="block text-[13px] text-[color:var(--detail-text,#364658)] mb-1.5">Building</label>
                   <select
                     value={draftFields['Building'] ?? selectedBuilding}
                     onChange={(e) => setDraft('Building', e.target.value)}
-                    className="app-select w-full px-3 py-2 text-[13px] text-[#364658] border border-[#DFE5ED] rounded bg-white focus:outline-none focus:ring-2 focus:ring-[#3D8BD0] focus:border-transparent"
+                    className="app-select w-full px-3 py-2 text-[13px] text-[color:var(--detail-text,#364658)] border border-[color:var(--detail-border,#DFE5ED)] rounded bg-[color:var(--page-background-color,#fff)] focus:outline-none focus:ring-2 focus:ring-[color:var(--detail-accent,#3D8BD0)] focus:border-transparent"
                   >
                     {buildingOptions.map((o) => (
                       <option key={o.label} value={o.label}>{o.label}</option>
@@ -813,13 +813,13 @@ export function AdditionalFieldsAccordion(props: AdditionalFieldsAccordionProps)
                   </select>
                 </div>
                 <div className={expandMatch('Request Channel') ? '' : 'hidden'}>
-                  <label className="block text-[13px] text-[#364658] mb-1.5">Request Channel</label>
+                  <label className="block text-[13px] text-[color:var(--detail-text,#364658)] mb-1.5">Request Channel</label>
                   <div className="relative">
                     <span className="absolute left-3 top-1/2 -translate-y-1/2 size-2 rounded-full pointer-events-none z-10" style={{ backgroundColor: requestChannelOptions.find((o) => o.label === draftFields['Request Channel'])?.color || getCurrentRequestChannelColor() }} />
                     <select
                       value={draftFields['Request Channel'] ?? selectedRequestChannel}
                       onChange={(e) => setDraft('Request Channel', e.target.value)}
-                      className="app-select w-full pl-7 pr-3 py-2 text-[13px] text-[#364658] border border-[#DFE5ED] rounded bg-white focus:outline-none focus:ring-2 focus:ring-[#3D8BD0] focus:border-transparent"
+                      className="app-select w-full pl-7 pr-3 py-2 text-[13px] text-[color:var(--detail-text,#364658)] border border-[color:var(--detail-border,#DFE5ED)] rounded bg-[color:var(--page-background-color,#fff)] focus:outline-none focus:ring-2 focus:ring-[color:var(--detail-accent,#3D8BD0)] focus:border-transparent"
                     >
                       {requestChannelOptions.map((o) => (
                         <option key={o.label} value={o.label}>{o.label}</option>
@@ -829,12 +829,12 @@ export function AdditionalFieldsAccordion(props: AdditionalFieldsAccordionProps)
                 </div>
                 {demoCustomFields && (
                   <div className={`col-span-2 ${expandMatch('Description') ? '' : 'hidden'}`}>
-                    <label className="block text-[13px] text-[#364658] mb-1.5">Description</label>
+                    <label className="block text-[13px] text-[color:var(--detail-text,#364658)] mb-1.5">Description</label>
                     <textarea
                       value={draftFields['Description'] ?? descriptionValue}
                       onChange={(e) => setDraft('Description', e.target.value)}
                       placeholder="Description..."
-                      className="w-full min-h-[84px] px-3 py-2 text-[13px] text-[#364658] border border-[#DFE5ED] rounded bg-white resize-y focus:outline-none focus:ring-2 focus:ring-[#3D8BD0] focus:border-transparent placeholder:text-[#9CA3AF]"
+                      className="w-full min-h-[84px] px-3 py-2 text-[13px] text-[color:var(--detail-text,#364658)] border border-[color:var(--detail-border,#DFE5ED)] rounded bg-[color:var(--page-background-color,#fff)] resize-y focus:outline-none focus:ring-2 focus:ring-[color:var(--detail-accent,#3D8BD0)] focus:border-transparent placeholder:text-[color:var(--detail-text-faint,#9CA3AF)]"
                     />
                   </div>
                 )}
@@ -849,12 +849,12 @@ export function AdditionalFieldsAccordion(props: AdditionalFieldsAccordionProps)
                   else last.fields.push(f);
                 }
                 return groups.map((g) => ({ ...g, fields: g.fields.filter((f) => expandMatch(f.label)) })).filter((g) => g.fields.length).map((g) => (
-                  <div key={g.title} className="mt-5 border-t border-[#EEF1F4] pt-4">
-                    <div className="text-[14px] font-semibold uppercase tracking-[0.08em] text-[#1E293B] mb-3">{g.title}</div>
+                  <div key={g.title} className="mt-5 border-t border-[color:var(--detail-border-soft,#EEF1F4)] pt-4">
+                    <div className="text-[14px] font-semibold uppercase tracking-[0.08em] text-[color:var(--page-text-color,#1E293B)] mb-3">{g.title}</div>
                     <div className="grid grid-cols-2 gap-x-5 gap-y-4">
                       {g.fields.map((f) => (
                         <div key={f.label}>
-                          <label className="block text-[13px] text-[#364658] mb-1.5">{f.label}</label>
+                          <label className="block text-[13px] text-[color:var(--detail-text,#364658)] mb-1.5">{f.label}</label>
                           <div className="relative">
                             {f.color && (
                               <span className="absolute left-3 top-1/2 -translate-y-1/2 size-2 rounded-full pointer-events-none z-10" style={{ backgroundColor: f.color }} />
@@ -863,7 +863,7 @@ export function AdditionalFieldsAccordion(props: AdditionalFieldsAccordionProps)
                               type="text"
                               value={draftFields[f.label] ?? customVal(f.label, f.value)}
                               onChange={(e) => setDraft(f.label, e.target.value)}
-                              className={`w-full ${f.color ? 'pl-7' : 'pl-3'} pr-3 py-2 text-[13px] text-[#364658] border border-[#DFE5ED] rounded bg-white focus:outline-none focus:ring-2 focus:ring-[#3D8BD0] focus:border-transparent`}
+                              className={`w-full ${f.color ? 'pl-7' : 'pl-3'} pr-3 py-2 text-[13px] text-[color:var(--detail-text,#364658)] border border-[color:var(--detail-border,#DFE5ED)] rounded bg-[color:var(--page-background-color,#fff)] focus:outline-none focus:ring-2 focus:ring-[color:var(--detail-accent,#3D8BD0)] focus:border-transparent`}
                             />
                           </div>
                         </div>
@@ -875,16 +875,16 @@ export function AdditionalFieldsAccordion(props: AdditionalFieldsAccordionProps)
             </div>
 
             {/* Sticky footer */}
-            <div className="flex items-center justify-end gap-3 px-5 py-3 border-t border-[#E5E7EB] flex-shrink-0 bg-white">
+            <div className="flex items-center justify-end gap-3 px-5 py-3 border-t border-[color:var(--detail-border,#E5E7EB)] flex-shrink-0 bg-[color:var(--page-background-color,#fff)]">
               <button
                 onClick={applyExpandFields}
-                className="px-4 py-1.5 bg-[#3D8BD0] text-white text-[13px] font-medium rounded hover:bg-[#2C6B9F] transition-colors"
+                className="px-4 py-1.5 bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] text-[color:var(--on-fill,#fff)] text-[13px] font-medium rounded hover:bg-[color:var(--primary-button-hover-bg,#2C6B9F)] hover:[--on-fill:var(--primary-button-text,#fff)] transition-colors"
               >
                 Update
               </button>
               <button
                 onClick={() => setShowExpandFields(false)}
-                className="px-4 py-1.5 border border-[#DFE5ED] text-[#364658] text-[13px] font-medium rounded hover:bg-[#F3F4F6] transition-colors"
+                className="px-4 py-1.5 border border-[color:var(--detail-border,#DFE5ED)] text-[color:var(--detail-text,#364658)] text-[13px] font-medium rounded hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)] transition-colors"
               >
                 Cancel
               </button>

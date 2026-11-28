@@ -72,15 +72,15 @@ export function SeverityPill({ severity }: { severity: Severity }) {
 
 /** First tag as a chip, the rest behind "+N" with every tag in a dark tooltip. */
 export function TagCell({ tags }: { tags: string[] }) {
-  if (!tags.length) return <span className="text-[13px] text-[#9CA3AF]">—</span>;
-  const chip = 'inline-block max-w-[150px] truncate rounded bg-[#F1F5F9] px-1.5 py-0.5 text-[12px] text-[#364658]';
+  if (!tags.length) return <span className="text-[13px] text-[color:var(--detail-text-faint,#9CA3AF)]">—</span>;
+  const chip = 'inline-block max-w-[150px] truncate rounded bg-[color:var(--detail-segment-active-bg,#F1F5F9)] px-1.5 py-0.5 text-[12px] text-[color:var(--detail-text,#364658)]';
   return (
     <span className="inline-flex items-center gap-1.5">
       <span className={chip} title={tags[0]}>{tags[0]}</span>
       {tags.length > 1 && (
         <Tooltip>
           <TooltipTrigger asChild>
-            <span className="inline-block cursor-default rounded border border-[#DFE5ED] px-1.5 py-0.5 text-[12px] text-[#64748B]">+{tags.length - 1}</span>
+            <span className="inline-block cursor-default rounded border border-[color:var(--detail-border,#DFE5ED)] px-1.5 py-0.5 text-[12px] text-[color:var(--detail-text-secondary,#64748B)]">+{tags.length - 1}</span>
           </TooltipTrigger>
           <TooltipContent className="text-wrap">{tags.slice(1).join(', ')}</TooltipContent>
         </Tooltip>
@@ -92,12 +92,12 @@ export function TagCell({ tags }: { tags: string[] }) {
 /* ── Detail chips — a record's facts under its title ─────────────────────────────────────── */
 
 const TONES = {
-  neutral: 'border-[#E5E7EB] bg-[#F8FAFC] text-[#364658]',
-  blue: 'border-[#CFE3F6] bg-[#EBF5FF] text-[#2F74B5]',
-  violet: 'border-[#E4D9FB] bg-[#F3EEFF] text-[#6D28D9]',
-  green: 'border-[#C9EBD6] bg-[#ECFDF3] text-[#15803D]',
-  amber: 'border-[#F6DFB0] bg-[#FFFAEB] text-[#B54708]',
-  red: 'border-[#F5C2C2] bg-[#FEF3F2] text-[#B42318]',
+  neutral: 'border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--detail-surface,#F8FAFC)] text-[color:var(--detail-text,#364658)]',
+  blue: 'border-[color:var(--detail-border,#CFE3F6)] bg-[color:var(--detail-pill-bg,#EBF5FF)] text-[color:var(--detail-accent,#2F74B5)]',
+  violet: 'border-[color:var(--indigo-20,#E4D9FB)] bg-[color:var(--purple-05,#F3EEFF)] text-[color:var(--purple-80,#6D28D9)]',
+  green: 'border-[color:var(--green-10,#C9EBD6)] bg-[color:var(--detail-tag-success-bg,#ECFDF3)] text-[color:var(--detail-tag-success-text,#15803D)]',
+  amber: 'border-[color:var(--yellow-20,#F6DFB0)] bg-[color:var(--detail-tag-warning-bg,#FFFAEB)] text-[color:var(--detail-tag-warning-text,#B54708)]',
+  red: 'border-[color:var(--red-20,#F5C2C2)] bg-[color:var(--detail-tag-danger-bg,#FEF3F2)] text-[color:var(--detail-tag-danger-text,#B42318)]',
 } as const;
 export type ChipTone = keyof typeof TONES;
 
@@ -125,12 +125,12 @@ export function ckpi(key: string, label: string, value: React.ReactNode, opts: {
     tip: tip ?? `${label}: ${text}`,
     node: (
       <span className="inline-flex items-center gap-1.5" title={tip}>
-        <span className="text-[12px] text-[#7B8FA5]">{label}</span>
+        <span className="text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">{label}</span>
         {dot && <span className="size-2 flex-shrink-0 rounded-full" style={{ backgroundColor: dot }} />}
         {chip ? (
           <span className={`inline-flex h-[22px] items-center gap-1 rounded px-1.5 text-[12px] font-medium ${TONES[chip].replace(/border-\S+/, '')}`}>{icon}{value}</span>
         ) : (
-          <span className="inline-flex items-center gap-1 text-[13px] font-medium" style={{ color: color ?? '#364658' }}>{icon}{value}</span>
+          <span className="inline-flex items-center gap-1 text-[13px] font-medium" style={{ color: color ?? 'var(--detail-text,#364658)' }}>{icon}{value}</span>
         )}
       </span>
     ),
@@ -146,7 +146,7 @@ export function DefaultLock({ show, size = 13 }: { show: boolean; size?: number 
   return (
     <Tooltip>
       <TooltipTrigger asChild>
-        <span className="inline-flex flex-shrink-0 text-[#9CA3AF]"><Lock size={size} /></span>
+        <span className="inline-flex flex-shrink-0 text-[color:var(--detail-text-faint,#9CA3AF)]"><Lock size={size} /></span>
       </TooltipTrigger>
       <TooltipContent>Default — ships with the product, read only</TooltipContent>
     </Tooltip>
@@ -167,29 +167,29 @@ const RULE_TABS: [RuleTab, string][] = [
 /** The CIS "MITRE ATT&CK Mappings" table: one row, three columns — each ID with its ATT&CK name
  *  under it. Shared by the tab and the one-page view. */
 function MitreTable({ rule }: { rule: ComplianceRule }) {
-  if (!rule.mitre) return <p className="text-[13px] text-[#64748B]">CIS publishes no MITRE ATT&amp;CK mapping for this rule.</p>;
+  if (!rule.mitre) return <p className="text-[13px] text-[color:var(--detail-text-secondary,#64748B)]">CIS publishes no MITRE ATT&amp;CK mapping for this rule.</p>;
   const cols: [string, string[]][] = [
     ['Techniques / Sub-techniques', rule.mitre.techniques],
     ['Tactics', rule.mitre.tactics],
     ['Mitigations', rule.mitre.mitigations],
   ];
   return (
-    <div className="overflow-hidden rounded-lg border border-[#E5E7EB]">
+    <div className="overflow-hidden rounded-lg border border-[color:var(--detail-border,#E5E7EB)]">
       <div className="overflow-x-auto"><table className="w-full min-w-[560px] table-fixed">
         <thead>
-          <tr className="border-b border-[#E5E7EB] bg-[#F6F9FC]">
-            {cols.map(([h]) => <th key={h} className="px-4 py-2.5 text-left text-[12px] font-semibold text-[#364658]">{h}</th>)}
+          <tr className="border-b border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--detail-surface,#F6F9FC)]">
+            {cols.map(([h]) => <th key={h} className="px-4 py-2.5 text-left text-[12px] font-semibold text-[color:var(--detail-text,#364658)]">{h}</th>)}
           </tr>
         </thead>
         <tbody>
-          <tr className="divide-x divide-[#E5E7EB]">
+          <tr className="divide-x divide-[color:var(--detail-border,#E5E7EB)]">
             {cols.map(([h, ids]) => (
               <td key={h} className="px-4 py-3 align-top">
                 <ul className="space-y-2">
                   {ids.map((id) => (
                     <li key={id}>
-                      <div className="text-[13px] font-semibold tabular-nums text-[#364658]">{id}</div>
-                      {rule.mitre!.names?.[id] && <div className="text-[12px] leading-[1.45] text-[#64748B]">{rule.mitre!.names[id]}</div>}
+                      <div className="text-[13px] font-semibold tabular-nums text-[color:var(--detail-text,#364658)]">{id}</div>
+                      {rule.mitre!.names?.[id] && <div className="text-[12px] leading-[1.45] text-[color:var(--detail-text-secondary,#64748B)]">{rule.mitre!.names[id]}</div>}
                     </li>
                   ))}
                 </ul>
@@ -202,20 +202,20 @@ function MitreTable({ rule }: { rule: ComplianceRule }) {
   );
 }
 
-const fieldLabel = 'text-[12px] text-[#7B8FA5]';
+const fieldLabel = 'text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]';
 /* Summary tab: a real heading over each field, so it reads as sections rather than form labels. */
-const sumTitle = 'text-[15px] font-semibold text-[#1D2A3E]';
-const sumValue = 'mt-1.5 text-[13px] leading-[1.65] text-[#364658]';
-const fieldValue = 'mt-1 text-[13px] leading-[1.6] text-[#364658]';
-const codeBox = 'mt-2 whitespace-pre-wrap rounded bg-[#F9FAFB] px-3 py-2.5 font-mono text-[12px] leading-[1.6] text-[#364658]';
-const readBox = 'mt-1 flex min-h-8 items-center rounded bg-[#F9FAFB] px-3 py-1.5 text-[13px] text-[#364658]';
+const sumTitle = 'text-[15px] font-semibold text-[color:var(--page-text-color,#1D2A3E)]';
+const sumValue = 'mt-1.5 text-[13px] leading-[1.65] text-[color:var(--detail-text,#364658)]';
+const fieldValue = 'mt-1 text-[13px] leading-[1.6] text-[color:var(--detail-text,#364658)]';
+const codeBox = 'mt-2 whitespace-pre-wrap rounded bg-[color:var(--detail-surface,#F9FAFB)] px-3 py-2.5 font-mono text-[12px] leading-[1.6] text-[color:var(--detail-text,#364658)]';
+const readBox = 'mt-1 flex min-h-8 items-center rounded bg-[color:var(--detail-surface,#F9FAFB)] px-3 py-1.5 text-[13px] text-[color:var(--detail-text,#364658)]';
 
 /** The facts under a rule's title — one row, used by every rule view (admin and technician). Type
  *  and Version are the OPERATING SYSTEM the rule is written for, not the rule's own, so they say so. */
 export function RuleFactsRow({ rule }: { rule: ComplianceRule }) {
   return (
     <HeaderKpiRow gap="mt-[3px]" wrap items={[
-      ckpi('assessment', 'Assessment', rule.assessment, { color: rule.assessment === 'Automated' ? '#15803D' : '#B54708', tip: rule.assessment === 'Automated' ? 'Automated: the agent checks this rule' : 'Manual: a person has to review this rule' }),
+      ckpi('assessment', 'Assessment', rule.assessment, { color: rule.assessment === 'Automated' ? 'var(--green-70,#15803D)' : 'var(--detail-tag-warning-text,#B54708)', tip: rule.assessment === 'Automated' ? 'Automated: the agent checks this rule' : 'Manual: a person has to review this rule' }),
       ckpi('profile', 'Profile', rule.profile, { chip: rule.profile === 'L1' ? 'blue' : 'violet', tip: rule.profile === 'L1' ? 'Profile: Level 1 — must have' : 'Profile: Level 2 — good to have' }),
       /* Zeni, 12 Nov 2026 (order changed 19 Nov 2026 — Assessment leads, so the Profile chip does not sit right under the blue RUL id pill): Assessment · Profile · OS Platform · OS Version · Severity. The facts follow the listing columns — no OS Type, and Platform
          reads "OS Platform" as the technician column does. */
@@ -252,14 +252,14 @@ export function RuleDetailPanel({ rule, usedIn, onClose, number, admin, firstTab
 
   return (
     <div className="fixed inset-0 z-[10000] flex justify-end bg-black/40" onClick={onClose}>
-      <div className={`flex h-full ${wide ? 'w-[1040px]' : 'w-[800px]'} max-w-[95vw] flex-col bg-white shadow-xl`} onClick={(e) => e.stopPropagation()}>
+      <div className={`flex h-full ${wide ? 'w-[1040px]' : 'w-[800px]'} max-w-[95vw] flex-col bg-[color:var(--page-background-color,#fff)] shadow-xl`} onClick={(e) => e.stopPropagation()}>
         <div className="flex items-start justify-between gap-3 px-5 pt-4">
-          <h3 className="flex min-w-0 items-start gap-2 text-[16px] font-semibold leading-6 text-[#364658]">
+          <h3 className="flex min-w-0 items-start gap-2 text-[16px] font-semibold leading-6 text-[color:var(--detail-text,#364658)]">
             {/* Zeni, 12 Nov 2026: Rule ID - title; the facts line under it carries Severity. */}
-            <span className="mt-px flex-shrink-0 whitespace-nowrap rounded bg-[#e8f4fd] px-1.5 py-px text-[13px] font-semibold text-[#3D8BD0]">{ruleCode(rule.id)}</span>
+            <span className="mt-px flex-shrink-0 whitespace-nowrap rounded bg-[color:var(--detail-pill-bg,#e8f4fd)] px-1.5 py-px text-[13px] font-semibold text-[color:var(--detail-accent,#3D8BD0)]">{ruleCode(rule.id)}</span>
             <span>{rule.name}</span>
           </h3>
-          <button type="button" onClick={onClose} className="-my-1 flex size-8 flex-shrink-0 items-center justify-center rounded text-[#7B8FA5] transition-colors hover:bg-[#F3F4F6] hover:text-[#364658]"><X size={18} /></button>
+          <button type="button" onClick={onClose} className="-my-1 flex size-8 flex-shrink-0 items-center justify-center rounded text-[color:var(--detail-text-muted,#7B8FA5)] transition-colors hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)] hover:text-[color:var(--detail-text,#364658)]"><X size={18} /></button>
         </div>
         {/* The rule's basic facts, under its title. */}
         <div className={`px-5 ${onePage ? 'pb-1' : 'pb-3'}`}>
@@ -278,10 +278,10 @@ export function RuleDetailPanel({ rule, usedIn, onClose, number, admin, firstTab
 
 function Block({ title, count, children }: { title: string; count?: number; children: React.ReactNode }) {
   return (
-    <section className="border-t border-[#EEF1F4] py-5 first:border-t-0">
-      <h4 className="flex items-center gap-2 text-[13px] font-semibold text-[#364658]">
+    <section className="border-t border-[color:var(--detail-border-soft,#EEF1F4)] py-5 first:border-t-0">
+      <h4 className="flex items-center gap-2 text-[13px] font-semibold text-[color:var(--detail-text,#364658)]">
         {title}
-        {count !== undefined && <span className="rounded-full bg-[#EEF2F6] px-1.5 py-px text-[11px] font-semibold tabular-nums text-[#64748B]">{count}</span>}
+        {count !== undefined && <span className="rounded-full bg-[color:var(--detail-segment-active-bg,#EEF2F6)] px-1.5 py-px text-[11px] font-semibold tabular-nums text-[color:var(--detail-text-secondary,#64748B)]">{count}</span>}
       </h4>
       <div className="mt-2">{children}</div>
     </section>
@@ -290,22 +290,22 @@ function Block({ title, count, children }: { title: string; count?: number; chil
 
 function CodeBox({ value, label }: { value: string; label: string }) {
   return (
-    <div className="group/code relative mt-2 rounded-lg border border-[#E5E7EB] bg-[#F8FAFC]">
+    <div className="group/code relative mt-2 rounded-lg border border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--detail-surface,#F8FAFC)]">
       <button
         type="button"
         onClick={() => { navigator.clipboard?.writeText(value).then(() => toast.success(`${label} copied`), () => {}); }}
         title={`Copy ${label.toLowerCase()}`}
-        className="absolute right-2 top-2 flex size-7 items-center justify-center rounded border border-[#E5E7EB] bg-white text-[#7B8FA5] opacity-0 transition-opacity hover:text-[#3D8BD0] group-hover/code:opacity-100 focus:opacity-100"
+        className="absolute right-2 top-2 flex size-7 items-center justify-center rounded border border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text-muted,#7B8FA5)] opacity-0 transition-opacity hover:text-[color:var(--detail-accent,#3D8BD0)] group-hover/code:opacity-100 focus:opacity-100"
       ><Copy size={13} /></button>
-      <pre className="overflow-x-auto whitespace-pre-wrap px-3.5 py-3 pr-12 font-mono text-[12px] leading-[1.65] text-[#364658]">{value}</pre>
+      <pre className="overflow-x-auto whitespace-pre-wrap px-3.5 py-3 pr-12 font-mono text-[12px] leading-[1.65] text-[color:var(--detail-text,#364658)]">{value}</pre>
     </div>
   );
 }
 
 function RulePageBody({ rule }: { rule: ComplianceRule }) {
-  const text = 'text-[13px] leading-[1.65] text-[#364658]';
+  const text = 'text-[13px] leading-[1.65] text-[color:var(--detail-text,#364658)]';
   return (
-    <div className="mt-3 min-h-0 flex-1 overflow-y-auto border-t border-[#E5E7EB] px-5">
+    <div className="mt-3 min-h-0 flex-1 overflow-y-auto border-t border-[color:var(--detail-border,#E5E7EB)] px-5">
       <Block title="Description"><p className={text}>{rule.description}</p></Block>
       <Block title="Rationale"><p className={text}>{rule.rationale}</p></Block>
       <Block title="Audit">
@@ -313,17 +313,17 @@ function RulePageBody({ rule }: { rule: ComplianceRule }) {
         <CodeBox value={rule.command} label="Command" />
       </Block>
       <Block title="Rule Condition" count={rule.conditions.length}>
-        <div className="overflow-hidden rounded-lg border border-[#E5E7EB]">
+        <div className="overflow-hidden rounded-lg border border-[color:var(--detail-border,#E5E7EB)]">
           <table className="w-full table-fixed">
             <colgroup><col className="w-[44px]" /><col /><col className="w-[150px]" /><col className="w-[150px]" /></colgroup>
-            <thead><tr className="border-b border-[#E5E7EB] bg-[#F9FAFB]">{['#', 'Result Pattern', 'Occurrence', 'Condition'].map((h) => <th key={h} className="px-3 py-2 text-left text-[12px] font-semibold text-[#364658]">{h}</th>)}</tr></thead>
-            <tbody className="divide-y divide-[#EEF1F4]">
+            <thead><tr className="border-b border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--detail-surface,#F9FAFB)]">{['#', 'Result Pattern', 'Occurrence', 'Condition'].map((h) => <th key={h} className="px-3 py-2 text-left text-[12px] font-semibold text-[color:var(--detail-text,#364658)]">{h}</th>)}</tr></thead>
+            <tbody className="divide-y divide-[color:var(--detail-border-soft,#EEF1F4)]">
               {rule.conditions.map((c, i) => (
                 <tr key={i}>
-                  <td className="px-3 py-2.5 text-[12px] tabular-nums text-[#9CA3AF]">{i + 1}</td>
-                  <td className="px-3 py-2.5 font-mono text-[12px] text-[#364658]">{c.pattern}</td>
-                  <td className="px-3 py-2.5 text-[13px] text-[#364658]">{c.occurrence}</td>
-                  <td className="px-3 py-2.5 text-[13px] text-[#364658]">{c.condition}</td>
+                  <td className="px-3 py-2.5 text-[12px] tabular-nums text-[color:var(--detail-text-faint,#9CA3AF)]">{i + 1}</td>
+                  <td className="px-3 py-2.5 font-mono text-[12px] text-[color:var(--detail-text,#364658)]">{c.pattern}</td>
+                  <td className="px-3 py-2.5 text-[13px] text-[color:var(--detail-text,#364658)]">{c.occurrence}</td>
+                  <td className="px-3 py-2.5 text-[13px] text-[color:var(--detail-text,#364658)]">{c.condition}</td>
                 </tr>
               ))}
             </tbody>
@@ -338,7 +338,7 @@ function RulePageBody({ rule }: { rule: ComplianceRule }) {
         <ol className="space-y-1">
           {rule.references.map((r, i) => (
             <li key={r} className={`flex items-start gap-2.5 ${text}`}>
-              <span className="w-4 flex-shrink-0 text-[12px] tabular-nums text-[#9CA3AF]">{i + 1}.</span>
+              <span className="w-4 flex-shrink-0 text-[12px] tabular-nums text-[color:var(--detail-text-faint,#9CA3AF)]">{i + 1}.</span>
               <span className="min-w-0 break-words">{r}</span>
             </li>
           ))}
@@ -351,14 +351,14 @@ function RulePageBody({ rule }: { rule: ComplianceRule }) {
           {rule.controls.map((c) => (
             <div key={c.version}>
               <div className={fieldLabel}>Controls Version: {c.version}</div>
-              <div className="mt-1.5 rounded-lg bg-[#F6F9FC] px-4 py-3">
+              <div className="mt-1.5 rounded-lg bg-[color:var(--detail-surface,#F6F9FC)] px-4 py-3">
                 {c.safeguard ? (
                   <>
-                    <div className="text-[13px] font-semibold text-[#364658]">{c.safeguard}</div>
-                    {c.text && <p className="mt-1 text-[13px] leading-[1.6] text-[#64748B]">{c.text}</p>}
+                    <div className="text-[13px] font-semibold text-[color:var(--detail-text,#364658)]">{c.safeguard}</div>
+                    {c.text && <p className="mt-1 text-[13px] leading-[1.6] text-[color:var(--detail-text-secondary,#64748B)]">{c.text}</p>}
                   </>
                 ) : (
-                  <div className="text-[13px] text-[#64748B]">Explicitly Not Mapped</div>
+                  <div className="text-[13px] text-[color:var(--detail-text-secondary,#64748B)]">Explicitly Not Mapped</div>
                 )}
               </div>
             </div>
@@ -390,14 +390,14 @@ export function RuleDetailBody({ rule, usedIn, lead, firstTab }: {
   return (
     <>
         {lead && <div className="px-5 pb-4 pt-4">{lead}</div>}
-        <div className="border-b border-[#e5e7eb] px-5">
+        <div className="border-b border-[color:var(--detail-border,#e5e7eb)] px-5">
           <div className="flex items-center gap-2.5">
             {tabs.map(([id, label]) => (
               <button
                 key={id}
                 type="button"
                 onClick={() => setTab(id)}
-                className={`whitespace-nowrap border-b-2 px-2 py-3 text-[14px] font-medium transition-colors ${tab === id ? 'border-[#3D8BD0] text-[#3D8BD0]' : 'border-transparent text-[#6b7280] hover:border-[#CBD5E1] hover:bg-[#F5F7FA] hover:text-[#364658]'}`}
+                className={`whitespace-nowrap border-b-2 px-2 py-3 text-[14px] font-medium transition-colors ${tab === id ? 'border-[color:var(--detail-accent,#3D8BD0)] text-[color:var(--detail-accent,#3D8BD0)]' : 'border-transparent text-[color:var(--detail-text-secondary,#6b7280)] hover:border-[color:var(--detail-border,#CBD5E1)] hover:bg-[color:var(--detail-surface,#F5F7FA)] hover:text-[color:var(--detail-text,#364658)]'}`}
               >{label}</button>
             ))}
           </div>
@@ -426,7 +426,7 @@ export function RuleDetailBody({ rule, usedIn, lead, firstTab }: {
                 <h3 className={sumTitle}>References</h3>
                 <ul className="mt-2 space-y-2">
                   {rule.references.map((r) => (
-                    <li key={r} className="rounded bg-[#F9FAFB] px-3 py-2.5 text-[13px] text-[#364658]">{r}</li>
+                    <li key={r} className="rounded bg-[color:var(--detail-surface,#F9FAFB)] px-3 py-2.5 text-[13px] text-[color:var(--detail-text,#364658)]">{r}</li>
                   ))}
                 </ul>
               </div>
@@ -440,7 +440,7 @@ export function RuleDetailBody({ rule, usedIn, lead, firstTab }: {
                 <div className={codeBox}>{rule.command}</div>
               </div>
               <div>
-                <div className="text-[14px] font-semibold text-[#364658]">Rule Condition</div>
+                <div className="text-[14px] font-semibold text-[color:var(--detail-text,#364658)]">Rule Condition</div>
                 {/* Column titles once, then one row per condition. */}
                 <div className="mt-2 grid grid-cols-[24px_1fr_160px_160px] gap-3">
                   <span />
@@ -451,7 +451,7 @@ export function RuleDetailBody({ rule, usedIn, lead, firstTab }: {
                 <div className="mt-1 space-y-2">
                   {rule.conditions.map((c, i) => (
                     <div key={i} className="grid grid-cols-[24px_1fr_160px_160px] items-center gap-3">
-                      <span className="text-[12px] text-[#9CA3AF]">{i + 1}</span>
+                      <span className="text-[12px] text-[color:var(--detail-text-faint,#9CA3AF)]">{i + 1}</span>
                       <div className={`${readBox} !mt-0 font-mono text-[12px]`}>{c.pattern}</div>
                       <div className={`${readBox} !mt-0`}>{c.occurrence}</div>
                       <div className={`${readBox} !mt-0`}>{c.condition}</div>
@@ -481,14 +481,14 @@ export function RuleDetailBody({ rule, usedIn, lead, firstTab }: {
                 /* The version is the label; the safeguard sits in a quiet filled box under it. */
                 <div key={c.version}>
                   <div className={fieldLabel}>Controls Version: {c.version}</div>
-                  <div className="mt-1.5 rounded-lg bg-[#F6F9FC] px-4 py-3">
+                  <div className="mt-1.5 rounded-lg bg-[color:var(--detail-surface,#F6F9FC)] px-4 py-3">
                     {c.safeguard ? (
                       <>
-                        <div className="text-[13px] font-semibold text-[#364658]">{c.safeguard}</div>
-                        {c.text && <p className="mt-1 text-[13px] leading-[1.6] text-[#64748B]">{c.text}</p>}
+                        <div className="text-[13px] font-semibold text-[color:var(--detail-text,#364658)]">{c.safeguard}</div>
+                        {c.text && <p className="mt-1 text-[13px] leading-[1.6] text-[color:var(--detail-text-secondary,#64748B)]">{c.text}</p>}
                       </>
                     ) : (
-                      <div className="text-[13px] text-[#64748B]">Explicitly Not Mapped</div>
+                      <div className="text-[13px] text-[color:var(--detail-text-secondary,#64748B)]">Explicitly Not Mapped</div>
                     )}
                   </div>
                 </div>

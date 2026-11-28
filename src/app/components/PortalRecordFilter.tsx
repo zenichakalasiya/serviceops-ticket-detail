@@ -39,13 +39,13 @@ function SearchBox({ value, onChange, placeholder }: {
 }) {
   return (
     <div className="relative">
-      <Search size={13} className="pointer-events-none absolute left-2.5 top-1/2 -translate-y-1/2 text-[#9CA3AF]" />
+      <Search size={13} className="pointer-events-none absolute left-2.5 top-1/2 -translate-y-1/2 text-[color:var(--detail-text-faint,#9CA3AF)]" />
       <input
         autoFocus
         value={value}
         onChange={(e) => onChange(e.target.value)}
         placeholder={placeholder}
-        className="h-8 w-full rounded border border-[#d1d5db] pl-7 pr-2 text-[12px] text-[#364658] placeholder:text-[#9CA3AF] focus:border-[#3D8BD0] focus:outline-none focus:ring-1 focus:ring-[#3D8BD0]"
+        className="h-8 w-full rounded border border-[color:var(--detail-border,#d1d5db)] pl-7 pr-2 text-[12px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:border-[color:var(--detail-accent,#3D8BD0)] focus:outline-none focus:ring-1 focus:ring-[color:var(--detail-accent,#3D8BD0)]"
       />
     </div>
   );
@@ -56,7 +56,7 @@ function ViewHead({ title, onBack }: { title: string; onBack: () => void }) {
     <button
       type="button"
       onClick={onBack}
-      className="mb-2 flex w-full items-center gap-1.5 text-[12px] font-semibold text-[#364658] hover:text-[#3D8BD0]"
+      className="mb-2 flex w-full items-center gap-1.5 text-[12px] font-semibold text-[color:var(--detail-text,#364658)] hover:text-[color:var(--detail-accent,#3D8BD0)]"
     >
       <ChevronLeft size={14} />
       {title}
@@ -68,7 +68,7 @@ function Avatar({ name }: { name: string }) {
   const { initials, bg } = personAvatar(name);
   return (
     <span
-      className="flex size-5 flex-shrink-0 items-center justify-center rounded-sm text-[9px] font-semibold text-white"
+      className="flex size-5 flex-shrink-0 items-center justify-center rounded-sm text-[9px] font-semibold text-[color:var(--on-fill,#fff)]"
       style={{ background: bg }}
     >{initials || '—'}</span>
   );
@@ -82,13 +82,13 @@ function CheckRow({ label, on, onToggle, avatar }: {
     <button
       type="button"
       onClick={onToggle}
-      className="flex w-full items-center gap-2 rounded px-1.5 py-1.5 text-left hover:bg-[#F5F7FA]"
+      className="flex w-full items-center gap-2 rounded px-1.5 py-1.5 text-left hover:bg-[color:var(--detail-surface,#F5F7FA)]"
     >
       <span className={`flex size-3.5 flex-shrink-0 items-center justify-center rounded-[3px] border ${
-        on ? 'border-[#3D8BD0] bg-[#3D8BD0] text-white' : 'border-[#CBD5E1] bg-white'
+        on ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] text-[color:var(--on-fill,#fff)]' : 'border-[color:var(--detail-border,#CBD5E1)] bg-[color:var(--page-background-color,#fff)]'
       }`}>{on && <Check size={10} strokeWidth={3} />}</span>
       {avatar && <Avatar name={label} />}
-      <span className="min-w-0 flex-1 truncate text-[12px] text-[#364658]">{label}</span>
+      <span className="min-w-0 flex-1 truncate text-[12px] text-[color:var(--detail-text,#364658)]">{label}</span>
     </button>
   );
 }
@@ -122,11 +122,11 @@ function ConditionEditor({ field, draft, onChange, onDone, onBack }: {
     <div>
       <ViewHead title={field.label} onBack={onBack} />
 
-      <label className="mb-1 block text-[11px] font-medium text-[#7B8FA5]">Operator</label>
+      <label className="mb-1 block text-[11px] font-medium text-[color:var(--detail-text-muted,#7B8FA5)]">Operator</label>
       <select
         value={draft.op}
         onChange={(e) => onChange({ ...draft, op: e.target.value })}
-        className="app-select mb-2.5 h-8 w-full rounded border border-[#d1d5db] px-2.5 text-[12px] text-[#364658] focus:border-[#3D8BD0] focus:outline-none"
+        className="app-select mb-2.5 h-8 w-full rounded border border-[color:var(--detail-border,#d1d5db)] px-2.5 text-[12px] text-[color:var(--detail-text,#364658)] focus:border-[color:var(--detail-accent,#3D8BD0)] focus:outline-none"
       >
         {ops.map((o) => <option key={o} value={o}>{o}</option>)}
       </select>
@@ -137,7 +137,7 @@ function ConditionEditor({ field, draft, onChange, onDone, onBack }: {
           value={draft.values[0] ?? ''}
           onChange={(e) => onChange({ ...draft, values: e.target.value ? [e.target.value] : [] })}
           placeholder={field.label}
-          className="h-8 w-full rounded border border-[#d1d5db] px-2.5 text-[12px] text-[#364658] placeholder:text-[#9CA3AF] focus:border-[#3D8BD0] focus:outline-none focus:ring-1 focus:ring-[#3D8BD0]"
+          className="h-8 w-full rounded border border-[color:var(--detail-border,#d1d5db)] px-2.5 text-[12px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:border-[color:var(--detail-accent,#3D8BD0)] focus:outline-none focus:ring-1 focus:ring-[color:var(--detail-accent,#3D8BD0)]"
         />
       )}
 
@@ -152,12 +152,12 @@ function ConditionEditor({ field, draft, onChange, onDone, onBack }: {
                 key={d}
                 type="button"
                 onClick={() => onChange({ ...draft, values: [d] })}
-                className="flex w-full items-center gap-2 rounded px-1.5 py-1.5 text-left hover:bg-[#F5F7FA]"
+                className="flex w-full items-center gap-2 rounded px-1.5 py-1.5 text-left hover:bg-[color:var(--detail-surface,#F5F7FA)]"
               >
                 <span className={`flex size-3.5 flex-shrink-0 items-center justify-center rounded-full border ${
-                  on ? 'border-[#3D8BD0]' : 'border-[#CBD5E1]'
-                }`}>{on && <span className="size-1.5 rounded-full bg-[#3D8BD0]" />}</span>
-                <span className="text-[12px] text-[#364658]">{d}</span>
+                  on ? 'border-[color:var(--detail-accent,#3D8BD0)]' : 'border-[color:var(--detail-border,#CBD5E1)]'
+                }`}>{on && <span className="size-1.5 rounded-full bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)]" />}</span>
+                <span className="text-[12px] text-[color:var(--detail-text,#364658)]">{d}</span>
               </button>
             );
           })}
@@ -168,9 +168,9 @@ function ConditionEditor({ field, draft, onChange, onDone, onBack }: {
         <div>
           <div className="mb-1.5 flex flex-wrap gap-1">
             {draft.values.map((t) => (
-              <span key={t} className="inline-flex items-center gap-1 rounded bg-[#EEF2F7] px-1.5 py-0.5 text-[11px] text-[#364658]">
+              <span key={t} className="inline-flex items-center gap-1 rounded bg-[color:var(--detail-segment-active-bg,#EEF2F7)] px-1.5 py-0.5 text-[11px] text-[color:var(--detail-text,#364658)]">
                 {t}
-                <button type="button" onClick={() => toggle(t)} className="text-[#9CA3AF] hover:text-[#DC2626]"><X size={10} /></button>
+                <button type="button" onClick={() => toggle(t)} className="text-[color:var(--detail-text-faint,#9CA3AF)] hover:text-[color:var(--detail-tag-danger-text,#DC2626)]"><X size={10} /></button>
               </span>
             ))}
           </div>
@@ -178,11 +178,11 @@ function ConditionEditor({ field, draft, onChange, onDone, onBack }: {
           <div className="mt-1 max-h-[150px] space-y-0.5 overflow-y-auto">
             {TAG_SUGGESTIONS.filter((t) => !draft.values.includes(t) && t.includes(q.toLowerCase())).map((t) => (
               <button key={t} type="button" onClick={() => { toggle(t); setQ(''); }}
-                className="block w-full rounded px-1.5 py-1.5 text-left text-[12px] text-[#364658] hover:bg-[#F5F7FA]">{t}</button>
+                className="block w-full rounded px-1.5 py-1.5 text-left text-[12px] text-[color:var(--detail-text,#364658)] hover:bg-[color:var(--detail-surface,#F5F7FA)]">{t}</button>
             ))}
             {q && !TAG_SUGGESTIONS.includes(q) && (
               <button type="button" onClick={() => { toggle(q); setQ(''); }}
-                className="flex w-full items-center gap-1.5 rounded px-1.5 py-1.5 text-left text-[12px] text-[#3D8BD0] hover:bg-[#F5F7FA]">
+                className="flex w-full items-center gap-1.5 rounded px-1.5 py-1.5 text-left text-[12px] text-[color:var(--detail-accent,#3D8BD0)] hover:bg-[color:var(--detail-surface,#F5F7FA)]">
                 <Plus size={11} /> Add “{q}”
               </button>
             )}
@@ -197,16 +197,16 @@ function ConditionEditor({ field, draft, onChange, onDone, onBack }: {
             {shown.map((o) => (
               <CheckRow key={o} label={o} on={draft.values.includes(o)} onToggle={() => toggle(o)} avatar={field.kind === 'person'} />
             ))}
-            {shown.length === 0 && <p className="px-1.5 py-2 text-[12px] text-[#9CA3AF]">Nothing matches “{q}”.</p>}
+            {shown.length === 0 && <p className="px-1.5 py-2 text-[12px] text-[color:var(--detail-text-faint,#9CA3AF)]">Nothing matches “{q}”.</p>}
           </div>
         </div>
       )}
 
-      <div className="mt-2.5 flex justify-end border-t border-[#F1F5F9] pt-2.5">
+      <div className="mt-2.5 flex justify-end border-t border-[color:var(--detail-border-soft,#F1F5F9)] pt-2.5">
         <button
           type="button"
           onClick={onDone}
-          className="rounded bg-[#3D8BD0] px-3 py-1.5 text-[12px] font-medium text-white hover:bg-[#3480c4]"
+          className="rounded bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] px-3 py-1.5 text-[12px] font-medium text-[color:var(--on-fill,#fff)] hover:bg-[color:var(--primary-button-hover-bg,#3480c4)] hover:[--on-fill:var(--primary-button-text,#fff)]"
         >Done</button>
       </div>
     </div>
@@ -319,23 +319,23 @@ export function RecordFilterField({ value, moduleKey, statuses, onChange }: {
           : Math.max(8, peek.left - 8 - PEEK_W),
         top: Math.min(peek.top - 6, window.innerHeight - 190),
       }}
-      className="pointer-events-none z-[10001] w-[260px] rounded-lg border border-[#E5E7EB] bg-white p-2.5 shadow-[0_12px_24px_-6px_rgba(16,24,40,0.18)]"
+      className="pointer-events-none z-[10001] w-[260px] rounded-lg border border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)] p-2.5 shadow-[0_12px_24px_-6px_rgba(16,24,40,0.18)]"
     >
-      <p className="mb-1.5 text-[11px] font-semibold uppercase tracking-wide text-[#9CA3AF]">Filters by</p>
+      <p className="mb-1.5 text-[11px] font-semibold uppercase tracking-wide text-[color:var(--detail-text-faint,#9CA3AF)]">Filters by</p>
       {peeked.scope && (
-        <p className="mb-1 flex items-start gap-1.5 text-[12px] text-[#364658]">
-          <span className="mt-[5px] size-1 flex-shrink-0 rounded-full bg-[#3D8BD0]" />
+        <p className="mb-1 flex items-start gap-1.5 text-[12px] text-[color:var(--detail-text,#364658)]">
+          <span className="mt-[5px] size-1 flex-shrink-0 rounded-full bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)]" />
           {peeked.scope}
         </p>
       )}
       {peeked.conditions.map((c, i) => (
-        <p key={`${c.field}-${i}`} className="mb-1 flex items-start gap-1.5 text-[12px] text-[#364658]">
-          <span className="mt-[5px] size-1 flex-shrink-0 rounded-full bg-[#3D8BD0]" />
+        <p key={`${c.field}-${i}`} className="mb-1 flex items-start gap-1.5 text-[12px] text-[color:var(--detail-text,#364658)]">
+          <span className="mt-[5px] size-1 flex-shrink-0 rounded-full bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)]" />
           {describeCondition(c, labelOf(c.field))}
         </p>
       ))}
       {peeked.conditions.length === 0 && !peeked.scope && (
-        <p className="text-[12px] leading-[1.5] text-[#9CA3AF]">
+        <p className="text-[12px] leading-[1.5] text-[color:var(--detail-text-faint,#9CA3AF)]">
           No conditions — every record in this module.
         </p>
       )}
@@ -347,7 +347,7 @@ export function RecordFilterField({ value, moduleKey, statuses, onChange }: {
     <div
       ref={popRef}
       style={{ top: pos.top, left: pos.left }}
-      className="fixed z-[10000] flex max-h-[430px] w-[320px] flex-col rounded-lg border border-[#E5E7EB] bg-white p-3 shadow-[0_12px_24px_-6px_rgba(16,24,40,0.18)]"
+      className="fixed z-[10000] flex max-h-[430px] w-[320px] flex-col rounded-lg border border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)] p-3 shadow-[0_12px_24px_-6px_rgba(16,24,40,0.18)]"
     >
       {view === 'list' && (
         <>
@@ -356,7 +356,7 @@ export function RecordFilterField({ value, moduleKey, statuses, onChange }: {
               are. These are the module's own out-of-the-box filters — an admin should not have to
               work out from the names alone that they came with the product rather than from
               somebody's earlier session. */}
-          <p className="mt-2.5 px-1.5 text-[11px] font-semibold uppercase tracking-wide text-[#9CA3AF]">
+          <p className="mt-2.5 px-1.5 text-[11px] font-semibold uppercase tracking-wide text-[color:var(--detail-text-faint,#9CA3AF)]">
             Predefined filters
           </p>
           <div className="-mx-1 mt-1 flex-1 space-y-0.5 overflow-y-auto px-1">
@@ -383,12 +383,12 @@ export function RecordFilterField({ value, moduleKey, statuses, onChange }: {
                   onMouseLeave={() => setPeek((s) => (s?.id === p.id ? null : s))}
                   onClick={() => { onChange({ preset: p.id }); setOpen(false); }}
                   className={`block w-full truncate rounded px-2 py-1.5 text-left text-[12px] ${
-                    on ? 'bg-[#EAF3FB] font-medium text-[#3D8BD0]' : 'text-[#364658] hover:bg-[#F5F7FA]'
+                    on ? 'bg-[color:var(--detail-pill-bg,#EAF3FB)] font-medium text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text,#364658)] hover:bg-[color:var(--detail-surface,#F5F7FA)]'
                   }`}
                 >{p.name}</button>
               );
             })}
-            {listed.length === 0 && <p className="px-1.5 py-3 text-[12px] text-[#9CA3AF]">No filter matches “{q}”.</p>}
+            {listed.length === 0 && <p className="px-1.5 py-3 text-[12px] text-[color:var(--detail-text-faint,#9CA3AF)]">No filter matches “{q}”.</p>}
           </div>
           {/* ⚠️ It opens the BUILDER FLYOUT, it does not swap this dropdown's view. A row of field
               + operator + value needs about 520px and this popover is 320 — which is why the old
@@ -399,7 +399,7 @@ export function RecordFilterField({ value, moduleKey, statuses, onChange }: {
           <button
             type="button"
             onClick={() => { setQ(''); setBuilding(btnRef.current!.getBoundingClientRect()); }}
-            className="mt-2 flex items-center gap-2 rounded border-t border-[#F1F5F9] px-1.5 pt-2.5 text-[12px] font-medium text-[#3D8BD0]"
+            className="mt-2 flex items-center gap-2 rounded border-t border-[color:var(--detail-border-soft,#F1F5F9)] px-1.5 pt-2.5 text-[12px] font-medium text-[color:var(--page-link-color,#3D8BD0)]"
           >
             <SlidersHorizontal size={13} />
             <span className="flex-1 text-left">Custom filter</span>
@@ -413,7 +413,7 @@ export function RecordFilterField({ value, moduleKey, statuses, onChange }: {
           <ViewHead title="Custom filter" onBack={() => { setView('list'); setPicking(false); }} />
           <div className="-mx-1 flex-1 overflow-y-auto px-1">
             {conds.length === 0 && !picking && (
-              <p className="rounded border border-dashed border-[#E5E7EB] px-2.5 py-3 text-[12px] leading-[1.5] text-[#9CA3AF]">
+              <p className="rounded border border-dashed border-[color:var(--detail-border,#E5E7EB)] px-2.5 py-3 text-[12px] leading-[1.5] text-[color:var(--detail-text-faint,#9CA3AF)]">
                 No conditions yet — the card lists every record in this module.
               </p>
             )}
@@ -424,17 +424,17 @@ export function RecordFilterField({ value, moduleKey, statuses, onChange }: {
               {conds.map((c, i) => {
                 const f = fieldByKey(moduleKey, c.field, statuses);
                 return (
-                  <div key={`${c.field}-${i}`} className="flex items-center gap-1 rounded border border-[#E5E7EB] bg-white pl-2 pr-1 hover:border-[#CBD5E1]">
+                  <div key={`${c.field}-${i}`} className="flex items-center gap-1 rounded border border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)] pl-2 pr-1 hover:border-[color:var(--detail-border,#CBD5E1)]">
                     <button
                       type="button"
                       onClick={() => f && openEditor(i, { ...c })}
-                      className="min-w-0 flex-1 truncate py-1.5 text-left text-[12px] text-[#364658]"
+                      className="min-w-0 flex-1 truncate py-1.5 text-left text-[12px] text-[color:var(--detail-text,#364658)]"
                     >{describeCondition(c, labelOf(c.field))}</button>
                     <button
                       type="button"
                       title="Remove this condition"
                       onClick={() => removeCond(i)}
-                      className="flex size-6 flex-shrink-0 items-center justify-center rounded text-[#9CA3AF] hover:text-[#DC2626]"
+                      className="flex size-6 flex-shrink-0 items-center justify-center rounded text-[color:var(--detail-text-faint,#9CA3AF)] hover:text-[color:var(--detail-tag-danger-text,#DC2626)]"
                     ><X size={12} /></button>
                   </div>
                 );
@@ -450,7 +450,7 @@ export function RecordFilterField({ value, moduleKey, statuses, onChange }: {
                       key={f.key}
                       type="button"
                       onClick={() => { setQ(''); openEditor(-1, { field: f.key, op: OPERATORS[f.kind][0], values: [] }); }}
-                      className="block w-full rounded px-1.5 py-1.5 text-left text-[12px] text-[#364658] hover:bg-[#F5F7FA]"
+                      className="block w-full rounded px-1.5 py-1.5 text-left text-[12px] text-[color:var(--detail-text,#364658)] hover:bg-[color:var(--detail-surface,#F5F7FA)]"
                     >{f.label}</button>
                   ))}
                 </div>
@@ -459,22 +459,22 @@ export function RecordFilterField({ value, moduleKey, statuses, onChange }: {
               <button
                 type="button"
                 onClick={() => { setPicking(true); setQ(''); }}
-                className="mt-2 flex w-full items-center gap-1.5 rounded border border-dashed border-[#CBD5E1] px-2.5 py-1.5 text-[12px] font-medium text-[#3D8BD0] hover:border-[#3D8BD0] hover:bg-[#F8FBFE]"
+                className="mt-2 flex w-full items-center gap-1.5 rounded border border-dashed border-[color:var(--detail-border,#CBD5E1)] px-2.5 py-1.5 text-[12px] font-medium text-[color:var(--detail-accent,#3D8BD0)] hover:border-[color:var(--detail-accent,#3D8BD0)] hover:bg-[color:var(--detail-surface,#F8FBFE)]"
               ><Plus size={12} /> Add condition</button>
             )}
           </div>
 
-          <div className="mt-2.5 flex items-center justify-between border-t border-[#F1F5F9] pt-2.5">
+          <div className="mt-2.5 flex items-center justify-between border-t border-[color:var(--detail-border-soft,#F1F5F9)] pt-2.5">
             <button
               type="button"
               onClick={() => onChange({ conditions: [] })}
               disabled={conds.length === 0}
-              className="text-[12px] text-[#6B7280] hover:text-[#DC2626] disabled:cursor-not-allowed disabled:text-[#D1D5DB]"
+              className="text-[12px] text-[color:var(--detail-text-secondary,#6B7280)] hover:text-[color:var(--detail-tag-danger-text,#DC2626)] disabled:cursor-not-allowed disabled:text-[color:var(--input-placeholder-color,#D1D5DB)]"
             >Clear all</button>
             <button
               type="button"
               onClick={() => setOpen(false)}
-              className="rounded bg-[#3D8BD0] px-3 py-1.5 text-[12px] font-medium text-white hover:bg-[#3480c4]"
+              className="rounded bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] px-3 py-1.5 text-[12px] font-medium text-[color:var(--on-fill,#fff)] hover:bg-[color:var(--primary-button-hover-bg,#3480c4)] hover:[--on-fill:var(--primary-button-text,#fff)]"
             >Done</button>
           </div>
         </>
@@ -505,15 +505,15 @@ export function RecordFilterField({ value, moduleKey, statuses, onChange }: {
         ref={btnRef}
         type="button"
         onClick={() => { setOpen(!open); setView(chosen || conds.length === 0 ? 'list' : 'build'); setQ(''); setPicking(false); }}
-        className={`flex h-9 w-full items-center gap-2 rounded border bg-white px-2.5 text-left text-[13px] transition-colors ${
-          open ? 'border-[#3D8BD0] ring-1 ring-[#3D8BD0]' : 'border-[#d1d5db] hover:border-[#9CA3AF]'
+        className={`flex h-9 w-full items-center gap-2 rounded border bg-[color:var(--page-background-color,#fff)] px-2.5 text-left text-[13px] transition-colors ${
+          open ? 'border-[color:var(--detail-accent,#3D8BD0)] ring-1 ring-[color:var(--detail-accent,#3D8BD0)]' : 'border-[color:var(--detail-border,#d1d5db)] hover:border-[color:var(--border-color-hover,#9CA3AF)]'
         }`}
       >
-        <ListFilter size={14} className="flex-shrink-0 text-[#7B8FA5]" />
-        <span className={`min-w-0 flex-1 truncate ${chosen || conds.length ? 'text-[#364658]' : 'text-[#9CA3AF]'}`}>
+        <ListFilter size={14} className="flex-shrink-0 text-[color:var(--detail-text-muted,#7B8FA5)]" />
+        <span className={`min-w-0 flex-1 truncate ${chosen || conds.length ? 'text-[color:var(--detail-text,#364658)]' : 'text-[color:var(--detail-text-faint,#9CA3AF)]'}`}>
           {summarise(value, moduleKey)}
         </span>
-        <ChevronRight size={13} className="flex-shrink-0 rotate-90 text-[#9CA3AF]" />
+        <ChevronRight size={13} className="flex-shrink-0 rotate-90 text-[color:var(--detail-text-faint,#9CA3AF)]" />
       </button>
 
       {/* ⚠️ The conditions in force, under the closed field. Without them a chosen preset is a name
@@ -522,7 +522,7 @@ export function RecordFilterField({ value, moduleKey, statuses, onChange }: {
       {inForce.length > 0 && (
         <div className="mt-1.5 flex flex-wrap gap-1">
           {inForce.map((c, i) => (
-            <span key={`${c.field}-${i}`} className="inline-flex max-w-full items-center truncate rounded bg-[#EEF2F7] px-1.5 py-0.5 text-[11px] text-[#5A6B80]">
+            <span key={`${c.field}-${i}`} className="inline-flex max-w-full items-center truncate rounded bg-[color:var(--detail-segment-active-bg,#EEF2F7)] px-1.5 py-0.5 text-[11px] text-[color:var(--detail-text-secondary,#5A6B80)]">
               {describeCondition(c, labelOf(c.field))}
             </span>
           ))}

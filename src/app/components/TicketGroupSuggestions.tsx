@@ -179,21 +179,21 @@ const SOLUTION_FALLBACK =
   'The evidence points to one underlying fault. Raise a Problem to own the fix and link these requests \u2014 resolving it closes them together.';
 
 const STATUS_DOT: Record<string, string> = {
-  Open: '#3D8BD0',
-  'In Progress': '#3B82F6',
-  Pending: '#F59E0B',
-  Completed: '#22C55E',
+  Open: 'var(--blue-40,#3D8BD0)',
+  'In Progress': 'var(--blue-50,#3B82F6)',
+  Pending: 'var(--yellow-60,#F59E0B)',
+  Completed: 'var(--green-50,#22C55E)',
   Closed: '#94A3B8',
-  'In Stock': '#22C55E',
-  'In Use': '#3D8BD0',
+  'In Stock': 'var(--green-50,#22C55E)',
+  'In Use': 'var(--detail-accent,#3D8BD0)',
   Operational: '#94A3B8',
 };
 
 const PRIORITY_DOT: Record<string, string> = {
-  Low: '#22C55E',
-  Medium: '#F59E0B',
-  High: '#EF4444',
-  Urgent: '#DC2626',
+  Low: 'var(--green-50,#22C55E)',
+  Medium: 'var(--yellow-60,#F59E0B)',
+  High: 'var(--red-60,#EF4444)',
+  Urgent: 'var(--red-60,#DC2626)',
 };
 
 /** CMDB-style type icons for the Affected Items rows. */
@@ -204,9 +204,9 @@ const ASSET_TYPE_ICON: Record<string, typeof Laptop> = {
 };
 
 const CONFIDENCE_TINT: Record<string, string> = {
-  High: 'bg-[#DCFCE7] text-[#15803D]',
-  Medium: 'bg-[#FEF3C7] text-[#B45309]',
-  Low: 'bg-[#F1F5F9] text-[#64748B]',
+  High: 'bg-[color:var(--detail-tag-success-bg,#DCFCE7)] text-[color:var(--detail-tag-success-text,#15803D)]',
+  Medium: 'bg-[color:var(--detail-tag-warning-bg,#FEF3C7)] text-[color:var(--detail-tag-warning-text,#B45309)]',
+  Low: 'bg-[color:var(--detail-segment-active-bg,#F1F5F9)] text-[color:var(--detail-text-secondary,#64748B)]',
 };
 
 const initialsOf = (name: string) => {
@@ -255,7 +255,7 @@ function TimelineStep({
           }}
         />
       )}
-      <span className="absolute -left-0.5 top-px flex size-[26px] items-center justify-center bg-white text-[#64748B]">
+      <span className="absolute -left-0.5 top-px flex size-[26px] items-center justify-center bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text-secondary,#64748B)]">
         {sparkle ? <AiSparkle size={17} /> : <Icon size={17} />}
       </span>
       {/* Gradient wash (AI Summary recipe): tint only, no border. */}
@@ -269,7 +269,7 @@ function TimelineStep({
         />
       )}
       <div className="relative flex min-h-[22px] items-center justify-between gap-2">
-        <h3 className="text-[13px] font-semibold text-[#1E293B]">{title}</h3>
+        <h3 className="text-[13px] font-semibold text-[color:var(--page-text-color,#1E293B)]">{title}</h3>
         {action}
       </div>
       <div className={ai ? 'relative mt-2.5' : 'mt-2.5'}>{children}</div>
@@ -287,10 +287,10 @@ function RowMeta({ t }: { t: GroupTicket }) {
       <Tooltip delayDuration={200}>
         <TooltipTrigger asChild>
           <span className="inline-flex w-[128px] items-center gap-1.5">
-            <span className="flex size-[18px] flex-shrink-0 items-center justify-center rounded bg-[#3D8BD0] text-[8px] font-medium text-white">
+            <span className="flex size-[18px] flex-shrink-0 items-center justify-center rounded bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] text-[8px] font-medium text-[color:var(--on-fill,#fff)]">
               {initialsOf(t.assignee)}
             </span>
-            <span className="min-w-0 truncate text-[12px] text-[#64748B]">{t.assignee}</span>
+            <span className="min-w-0 truncate text-[12px] text-[color:var(--detail-text-secondary,#64748B)]">{t.assignee}</span>
           </span>
         </TooltipTrigger>
         <TooltipContent className="z-[10000]">Assigned to {t.assignee}</TooltipContent>
@@ -301,9 +301,9 @@ function RowMeta({ t }: { t: GroupTicket }) {
             <span className="inline-flex w-[128px] items-center gap-1.5">
               {(() => {
                 const Icon = ASSET_TYPE_ICON[t.assetType ?? ''] ?? AppWindow;
-                return <Icon size={13} className="flex-shrink-0 text-[#7B8FA5]" />;
+                return <Icon size={13} className="flex-shrink-0 text-[color:var(--detail-text-muted,#7B8FA5)]" />;
               })()}
-              <span className="min-w-0 truncate text-[12px] text-[#64748B]">{t.assetType ?? t.itemType}</span>
+              <span className="min-w-0 truncate text-[12px] text-[color:var(--detail-text-secondary,#64748B)]">{t.assetType ?? t.itemType}</span>
             </span>
           </TooltipTrigger>
           <TooltipContent className="z-[10000]">Asset Type: {t.assetType ?? t.itemType}</TooltipContent>
@@ -388,13 +388,13 @@ function AddRecordButton({
           setOpen((v) => !v);
           setQ('');
         }}
-        className="inline-flex items-center gap-1 whitespace-nowrap rounded px-1 py-0.5 text-[12px] font-medium text-[#3D8BD0] transition-colors hover:bg-[#EBF5FF] hover:text-[#2F7AB8]"
+        className="inline-flex items-center gap-1 whitespace-nowrap rounded px-1 py-0.5 text-[12px] font-medium text-[color:var(--page-link-color,#3D8BD0)] transition-colors hover:bg-[color:var(--detail-pill-bg,#EBF5FF)] hover:text-[color:var(--page-link-color,#2F7AB8)]"
       >
         <Plus size={13} />
         {label}
       </button>
       {open && (
-        <div className={`app-menu absolute right-0 z-50 w-[460px] overflow-hidden rounded-lg border border-[#DFE5ED] bg-white shadow-lg ${openUp ? 'bottom-full mb-1' : 'top-full mt-1'}`}>
+        <div className={`app-menu absolute right-0 z-50 w-[460px] overflow-hidden rounded-lg border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--dropdown-background,#fff)] shadow-lg ${openUp ? 'bottom-full mb-1' : 'top-full mt-1'}`}>
           <div className="p-2">
             <input
               autoFocus
@@ -408,7 +408,7 @@ function AddRecordButton({
               }}
               onBlur={() => setOpen(false)}
               placeholder={placeholder}
-              className="h-9 w-full rounded border border-[#E5E7EB] bg-[#F9FAFB] px-3 text-[13px] text-[#364658] placeholder:text-[#9CA3AF] focus:border-[#3D8BD0] focus:bg-white focus:outline-none"
+              className="h-9 w-full rounded border border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--detail-surface,#F9FAFB)] px-3 text-[13px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:border-[color:var(--detail-accent,#3D8BD0)] focus:bg-[color:var(--page-background-color,#fff)] focus:outline-none"
             />
           </div>
           {/* onMouseDown beats the input blur, so the picker stays open for multi-add. */}
@@ -421,21 +421,21 @@ function AddRecordButton({
                     e.preventDefault();
                     onAdd(t);
                   }}
-                  className="group/cand flex w-full items-center gap-2.5 px-3 py-2 text-left transition-colors hover:bg-[#F9FAFB]"
+                  className="group/cand flex w-full items-center gap-2.5 px-3 py-2 text-left transition-colors hover:bg-[color:var(--detail-surface,#F9FAFB)]"
                 >
-                  <span className="flex-shrink-0 rounded bg-[#e8f4fd] px-1.5 py-0.5 text-[11px] font-semibold text-[#3D8BD0]">{t.id}</span>
-                  <span className="min-w-0 flex-1 truncate text-[13px] text-[#364658]">{t.subject}</span>
+                  <span className="flex-shrink-0 rounded bg-[color:var(--detail-pill-bg,#e8f4fd)] px-1.5 py-0.5 text-[11px] font-semibold text-[color:var(--detail-accent,#3D8BD0)]">{t.id}</span>
+                  <span className="min-w-0 flex-1 truncate text-[13px] text-[color:var(--detail-text,#364658)]">{t.subject}</span>
                   <span className="flex flex-shrink-0 items-center gap-1.5">
-                    <span className="size-2 rounded-full" style={{ background: STATUS_DOT[t.status] ?? '#94A3B8' }} />
-                    <span className="text-[12px] text-[#64748B]">{t.status}</span>
+                    <span className="size-2 rounded-full" style={{ background: STATUS_DOT[t.status] ?? 'var(--neutral-light,#94A3B8)' }} />
+                    <span className="text-[12px] text-[color:var(--detail-text-secondary,#64748B)]">{t.status}</span>
                   </span>
-                  <span className="flex size-5 flex-shrink-0 items-center justify-center rounded bg-[#F1F5F9] transition-colors group-hover/cand:bg-[#E8EEF5]">
-                    <Plus size={12} className="text-[#64748B]" />
+                  <span className="flex size-5 flex-shrink-0 items-center justify-center rounded bg-[color:var(--detail-segment-active-bg,#F1F5F9)] transition-colors group-hover/cand:bg-[color:var(--detail-segment-active-bg,#E8EEF5)]">
+                    <Plus size={12} className="text-[color:var(--detail-text-secondary,#64748B)]" />
                   </span>
                 </button>
               ))
             ) : (
-              <div className="px-3 py-3 text-[12px] text-[#94A3B8]">No matching records</div>
+              <div className="px-3 py-3 text-[12px] text-[color:var(--detail-text-faint,#94A3B8)]">No matching records</div>
             )}
           </div>
         </div>
@@ -564,41 +564,41 @@ export function TicketGroupSuggestions({
     ? createPortal(
         <div className="fixed inset-0 z-[9998]">
           <div className="absolute inset-0 bg-black/20" onClick={() => setPanelOpen(false)} />
-          <div className="absolute right-0 top-0 flex h-full w-[760px] max-w-full flex-col bg-white shadow-2xl">
+          <div className="absolute right-0 top-0 flex h-full w-[760px] max-w-full flex-col bg-[color:var(--dropdown-background,#fff)] shadow-2xl">
             {/* Header */}
-            <div className="flex items-center gap-2 border-b border-[#E5E7EB] px-5 py-3.5">
+            <div className="flex items-center gap-2 border-b border-[color:var(--detail-border,#E5E7EB)] px-5 py-3.5">
               {openGroup ? (
                 <>
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-1.5">
                       <button
                         onClick={() => setOpenGroupId(null)}
-                        className="-ml-1 flex size-6 flex-shrink-0 items-center justify-center rounded text-[#64748B] transition-colors hover:bg-[#F3F4F6] hover:text-[#364658]"
+                        className="-ml-1 flex size-6 flex-shrink-0 items-center justify-center rounded text-[color:var(--detail-text-secondary,#64748B)] transition-colors hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)] hover:text-[color:var(--detail-text,#364658)]"
                         title="Back to groups"
                       >
                         <ChevronLeft size={16} />
                       </button>
-                      <h2 className="truncate text-[15px] font-semibold text-[#1E293B]">{openGroup.name}</h2>
+                      <h2 className="truncate text-[15px] font-semibold text-[color:var(--page-text-color,#1E293B)]">{openGroup.name}</h2>
                     </div>
                     {/* pl aligns the KPI row under the title text (chevron 24 − ml 4 + gap 6). */}
                     <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 pl-[26px]">
                       <span className="inline-flex items-center gap-1.5">
-                        <span className="text-[11px] text-[#7B8FA5]">Requests</span>
-                        <span className="text-[12px] font-medium text-[#364658]">{requestItems(openGroup).length}</span>
+                        <span className="text-[11px] text-[color:var(--detail-text-muted,#7B8FA5)]">Requests</span>
+                        <span className="text-[12px] font-medium text-[color:var(--detail-text,#364658)]">{requestItems(openGroup).length}</span>
                       </span>
-                      <span className="h-3 w-px bg-[#E5E7EB]" />
+                      <span className="h-3 w-px bg-[color:var(--neutral-lighter,#E5E7EB)]" />
                       <span className="inline-flex items-center gap-1.5">
-                        <span className="text-[11px] text-[#7B8FA5]">Requesters</span>
-                        <span className="text-[12px] font-medium text-[#364658]">{uniqueRequesters(openGroup)}</span>
+                        <span className="text-[11px] text-[color:var(--detail-text-muted,#7B8FA5)]">Requesters</span>
+                        <span className="text-[12px] font-medium text-[color:var(--detail-text,#364658)]">{uniqueRequesters(openGroup)}</span>
                       </span>
-                      <span className="h-3 w-px bg-[#E5E7EB]" />
+                      <span className="h-3 w-px bg-[color:var(--neutral-lighter,#E5E7EB)]" />
                       <span className="inline-flex items-center gap-1.5">
-                        <span className="text-[11px] text-[#7B8FA5]">Detected</span>
-                        <span className="text-[12px] font-medium text-[#364658]">{openGroup.age}</span>
+                        <span className="text-[11px] text-[color:var(--detail-text-muted,#7B8FA5)]">Detected</span>
+                        <span className="text-[12px] font-medium text-[color:var(--detail-text,#364658)]">{openGroup.age}</span>
                       </span>
-                      <span className="h-3 w-px bg-[#E5E7EB]" />
+                      <span className="h-3 w-px bg-[color:var(--neutral-lighter,#E5E7EB)]" />
                       <span className="inline-flex items-center gap-1.5">
-                        <span className="text-[11px] text-[#7B8FA5]">Confidence</span>
+                        <span className="text-[11px] text-[color:var(--detail-text-muted,#7B8FA5)]">Confidence</span>
                         <ConfidencePill confidence={openGroup.confidence} />
                       </span>
                     </div>
@@ -607,8 +607,8 @@ export function TicketGroupSuggestions({
               ) : (
                 <>
                   <AiSparkle size={16} className="flex-shrink-0" />
-                  <h2 className="flex-1 text-[15px] font-semibold text-[#1E293B]">Suggested Clusters</h2>
-                  <span className="rounded-sm bg-[#F1F5F9] px-1.5 py-0.5 text-[11px] font-semibold text-[#64748B]">{groups.length}</span>
+                  <h2 className="flex-1 text-[15px] font-semibold text-[color:var(--page-text-color,#1E293B)]">Suggested Clusters</h2>
+                  <span className="rounded-sm bg-[color:var(--detail-segment-active-bg,#F1F5F9)] px-1.5 py-0.5 text-[11px] font-semibold text-[color:var(--detail-text-secondary,#64748B)]">{groups.length}</span>
                 </>
               )}
               {openGroup && (detailV2 || detailV3) && (
@@ -617,16 +617,16 @@ export function TicketGroupSuggestions({
                     toast(`Group "${openGroup.name}" ignored`);
                     consumeGroup(openGroup.id);
                   }}
-                  className="flex-shrink-0 rounded px-2.5 py-1.5 text-[12px] font-medium text-[#64748B] transition-colors hover:bg-[#F3F4F6] hover:text-[#364658]"
+                  className="flex-shrink-0 rounded px-2.5 py-1.5 text-[12px] font-medium text-[color:var(--detail-text-secondary,#64748B)] transition-colors hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)] hover:text-[color:var(--detail-text,#364658)]"
                 >
                   Ignore
                 </button>
               )}
               <button
                 onClick={() => setPanelOpen(false)}
-                className="flex size-8 flex-shrink-0 items-center justify-center rounded transition-colors hover:bg-[#F3F4F6]"
+                className="flex size-8 flex-shrink-0 items-center justify-center rounded transition-colors hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)]"
               >
-                <X size={18} className="text-[#64748B]" />
+                <X size={18} className="text-[color:var(--detail-text-secondary,#64748B)]" />
               </button>
             </div>
 
@@ -637,14 +637,14 @@ export function TicketGroupSuggestions({
                   {(() => {
                     const whyBand = (
                       <div
-                        className={detailV4 ? '' : 'rounded-lg border border-[#EFE9FA] px-3.5 py-3'}
-                        style={detailV4 ? undefined : { background: 'linear-gradient(90deg, rgba(76, 177, 254, 0.05) 0%, rgba(115, 30, 251, 0.05) 41.49%, rgba(249, 17, 227, 0.05) 100%), #FFF' }}
+                        className={detailV4 ? '' : 'rounded-lg border border-[color:var(--indigo-10,#EFE9FA)] px-3.5 py-3'}
+                        style={detailV4 ? undefined : { background: 'linear-gradient(90deg, rgba(76, 177, 254, 0.05) 0%, rgba(115, 30, 251, 0.05) 41.49%, rgba(249, 17, 227, 0.05$1, var(--page-background-color,#fff)' }}
                       >
                         <div className="flex items-center gap-1.5 pb-1">
                           <AiSparkle size={12} />
-                          <span className="text-[11px] font-semibold uppercase tracking-wide text-[#7B8FA5]">Why ServiceOps grouped these</span>
+                          <span className="text-[11px] font-semibold uppercase tracking-wide text-[color:var(--detail-text-muted,#7B8FA5)]">Why ServiceOps grouped these</span>
                         </div>
-                        <p className="pl-[20px] text-[13px] leading-relaxed text-[#475569]">{openGroup.reason}</p>
+                        <p className="pl-[20px] text-[13px] leading-relaxed text-[color:var(--detail-text-secondary,#475569)]">{openGroup.reason}</p>
                         {/* V2: the suggested actions live right on the AI reasoning card. */}
                         {detailV2 && !detailV4 && (
                           <div className="mt-3 flex flex-wrap items-center gap-2 pl-[20px]">
@@ -656,7 +656,7 @@ export function TicketGroupSuggestions({
                               style={{
                                 background: 'linear-gradient(rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.14)), linear-gradient(90deg, #4CB1FE 0%, #731EFB 41.49%, #F911E3 100%)',
                               }}
-                              className="h-8 rounded px-3 text-[12px] font-medium text-white transition-all duration-200 hover:brightness-[0.92] hover:shadow-md"
+                              className="h-8 rounded px-3 text-[12px] font-medium text-[color:var(--on-fill,#fff)] transition-all duration-200 hover:brightness-[0.92] hover:shadow-md"
                             >
                               Create Problem
                             </button>
@@ -667,10 +667,10 @@ export function TicketGroupSuggestions({
                                   consumeGroup(openGroup.id);
                                 }}
                                 style={{
-                                  background: 'linear-gradient(white, white) padding-box, linear-gradient(90deg, #4CB1FE 0%, #731EFB 41.49%, #F911E3 100%) border-box',
+                                  background: 'linear-gradient(var(--page-background-color,#fff), var(--page-background-color,#fff)) padding-box, linear-gradient(90deg, #4CB1FE 0%, #731EFB 41.49%, #F911E3 100%) border-box',
                                   border: '1px solid transparent',
                                 }}
-                                className="h-8 rounded px-3 text-[12px] font-medium text-[#364658] transition-all duration-200 hover:text-[#3D8BD0] hover:shadow-sm"
+                                className="h-8 rounded px-3 text-[12px] font-medium text-[color:var(--detail-text,#364658)] transition-all duration-200 hover:text-[color:var(--detail-accent,#3D8BD0)] hover:shadow-sm"
                               >
                                 Merge Requests
                               </button>
@@ -688,39 +688,39 @@ export function TicketGroupSuggestions({
                       const renderAssetCard = (t: GroupTicket) => {
                         const Icon = ASSET_TYPE_ICON[t.assetType ?? ''] ?? AppWindow;
                         return (
-                          <div key={t.id} className="group relative flex items-center gap-3 rounded-lg border border-[#D8E6F3] bg-white p-3 shadow-[0_1px_2px_rgba(15,23,42,0.04)] transition-all hover:border-[#A9C8E4] hover:shadow-md">
-                            <span className="flex size-9 flex-shrink-0 items-center justify-center rounded border border-[#EEF2F7] bg-[#F8FAFC]">
-                              <Icon size={16} className="text-[#64748B]" />
+                          <div key={t.id} className="group relative flex items-center gap-3 rounded-lg border border-[color:var(--detail-border,#D8E6F3)] bg-[color:var(--page-background-color,#fff)] p-3 shadow-[0_1px_2px_rgba(15,23,42,0.04)] transition-all hover:border-[color:var(--border-color-hover,#A9C8E4)] hover:shadow-md">
+                            <span className="flex size-9 flex-shrink-0 items-center justify-center rounded border border-[color:var(--detail-border-soft,#EEF2F7)] bg-[color:var(--detail-surface,#F8FAFC)]">
+                              <Icon size={16} className="text-[color:var(--detail-text-secondary,#64748B)]" />
                             </span>
                             <span className="min-w-0 flex-1">
                               <span className="flex items-center gap-1.5 pr-5">
-                                <span className="rounded bg-[#e8f4fd] px-1.5 py-0.5 text-[11px] font-semibold text-[#3D8BD0]">{t.id}</span>
-                                <span className="text-[12px] text-[#9CA3AF]">·</span>
-                                <span className="truncate text-[12px] text-[#64748B]">{t.assetType ?? t.itemType}</span>
+                                <span className="rounded bg-[color:var(--detail-pill-bg,#e8f4fd)] px-1.5 py-0.5 text-[11px] font-semibold text-[color:var(--detail-accent,#3D8BD0)]">{t.id}</span>
+                                <span className="text-[12px] text-[color:var(--detail-text-faint,#9CA3AF)]">·</span>
+                                <span className="truncate text-[12px] text-[color:var(--detail-text-secondary,#64748B)]">{t.assetType ?? t.itemType}</span>
                               </span>
-                              <span className="mt-1 block truncate text-[13px] font-semibold text-[#364658]">{t.subject}</span>
+                              <span className="mt-1 block truncate text-[13px] font-semibold text-[color:var(--detail-text,#364658)]">{t.subject}</span>
                             </span>
                             <button
                               onClick={() => removeTicket(openGroup.id, t.id)}
-                              className="absolute right-1.5 top-1.5 flex size-6 items-center justify-center rounded opacity-0 transition-all hover:bg-[#FEE2E2] group-hover:opacity-100"
+                              className="absolute right-1.5 top-1.5 flex size-6 items-center justify-center rounded opacity-0 transition-all hover:bg-[color:var(--detail-tag-danger-bg,#FEE2E2)] group-hover:opacity-100"
                               title="Remove from group"
                             >
-                              <X size={14} className="text-[#EF4444]" />
+                              <X size={14} className="text-[color:var(--red-60,#EF4444)]" />
                             </button>
                           </div>
                         );
                       };
                       const renderItem = (t: GroupTicket) => (
-                        <div key={t.id} className="group flex items-center gap-3 border-b border-[#F1F5F9] py-3 last:border-0">
-                          <span className="flex-shrink-0 rounded bg-[#e8f4fd] px-1.5 py-0.5 text-[11px] font-semibold text-[#3D8BD0]">{t.id}</span>
-                          <span className="min-w-0 flex-1 truncate text-[13px] font-semibold text-[#364658]">{t.subject}</span>
+                        <div key={t.id} className="group flex items-center gap-3 border-b border-[color:var(--detail-border-soft,#F1F5F9)] py-3 last:border-0">
+                          <span className="flex-shrink-0 rounded bg-[color:var(--detail-pill-bg,#e8f4fd)] px-1.5 py-0.5 text-[11px] font-semibold text-[color:var(--detail-accent,#3D8BD0)]">{t.id}</span>
+                          <span className="min-w-0 flex-1 truncate text-[13px] font-semibold text-[color:var(--detail-text,#364658)]">{t.subject}</span>
                           <RowMeta t={t} />
                           <button
                             onClick={() => removeTicket(openGroup.id, t.id)}
-                            className="flex-shrink-0 rounded p-1.5 opacity-0 transition-colors hover:bg-[#FEE2E2] group-hover:opacity-100"
+                            className="flex-shrink-0 rounded p-1.5 opacity-0 transition-colors hover:bg-[color:var(--detail-tag-danger-bg,#FEE2E2)] group-hover:opacity-100"
                             title="Remove from group"
                           >
-                            <X size={16} className="text-[#EF4444]" />
+                            <X size={16} className="text-[color:var(--red-60,#EF4444)]" />
                           </button>
                         </div>
                       );
@@ -748,7 +748,7 @@ export function TicketGroupSuggestions({
                           {v2Assets.length > 4 && (
                             <button
                               onClick={() => setShowAllAssets((v) => !v)}
-                              className="mt-2.5 flex items-center gap-1 text-[12px] font-medium text-[#3D8BD0] transition-colors hover:text-[#2F7AB8]"
+                              className="mt-2.5 flex items-center gap-1 text-[12px] font-medium text-[color:var(--page-link-color,#3D8BD0)] transition-colors hover:text-[color:var(--page-link-color,#2F7AB8)]"
                             >
                               {showAllAssets ? 'Show less' : 'Show all'}
                               {showAllAssets ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
@@ -762,7 +762,7 @@ export function TicketGroupSuggestions({
                           {v2Requests.length > 6 && (
                             <button
                               onClick={() => setShowAllRequests((v) => !v)}
-                              className="mt-2 flex items-center gap-1 px-1.5 text-[12px] font-medium text-[#3D8BD0] transition-colors hover:text-[#2F7AB8]"
+                              className="mt-2 flex items-center gap-1 px-1.5 text-[12px] font-medium text-[color:var(--page-link-color,#3D8BD0)] transition-colors hover:text-[color:var(--page-link-color,#2F7AB8)]"
                             >
                               {showAllRequests ? 'Show less' : 'Show all'}
                               {showAllRequests ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
@@ -777,8 +777,8 @@ export function TicketGroupSuggestions({
                         return (
                           <div className="pt-1">
                             <TimelineStep icon={Target} title="AI analysis & recommendation" ai sparkle noWash={altActions}>
-                              <p className="text-[13px] leading-relaxed text-[#475569]">{openGroup.reason}</p>
-                              <p className="mt-2.5 text-[13px] leading-relaxed text-[#475569]">{GROUP_SOLUTIONS[openGroup.id] ?? SOLUTION_FALLBACK}</p>
+                              <p className="text-[13px] leading-relaxed text-[color:var(--detail-text-secondary,#475569)]">{openGroup.reason}</p>
+                              <p className="mt-2.5 text-[13px] leading-relaxed text-[color:var(--detail-text-secondary,#475569)]">{GROUP_SOLUTIONS[openGroup.id] ?? SOLUTION_FALLBACK}</p>
                               {/* The whole page builds to this decision, so it closes on the
                                   self-explaining choice cards rather than bare buttons. */}
                               <div className="mt-3.5 flex gap-3">
@@ -791,7 +791,7 @@ export function TicketGroupSuggestions({
                                   style={
                                     altActions
                                       ? {
-                                          background: 'linear-gradient(white, white) padding-box, linear-gradient(90deg, #4CB1FE 0%, #731EFB 41.49%, #F911E3 100%) border-box',
+                                          background: 'linear-gradient(var(--page-background-color,#fff), var(--page-background-color,#fff)) padding-box, linear-gradient(90deg, #4CB1FE 0%, #731EFB 41.49%, #F911E3 100%) border-box',
                                           border: '1px solid transparent',
                                         }
                                       : {
@@ -799,11 +799,11 @@ export function TicketGroupSuggestions({
                                         }
                                   }
                                 >
-                                  <span className={`flex w-full items-center gap-2 text-[13px] font-semibold leading-none ${altActions ? 'text-[#1E293B]' : 'text-white'}`}>
-                                    <TriangleAlert size={15} className={altActions ? 'text-[#1E293B]' : 'text-white'} />
+                                  <span className={`flex w-full items-center gap-2 text-[13px] font-semibold leading-none ${altActions ? 'text-[color:var(--page-text-color,#1E293B)]' : 'text-[color:var(--on-fill,#fff)]'}`}>
+                                    <TriangleAlert size={15} className={altActions ? 'text-[color:var(--page-text-color,#1E293B)]' : 'text-[color:var(--on-fill,#fff)]'} />
                                     Create Problem
                                   </span>
-                                  <span className={`pl-[23px] text-[12px] leading-snug ${altActions ? 'text-[#64748B]' : 'text-white/90'}`}>
+                                  <span className={`pl-[23px] text-[12px] leading-snug ${altActions ? 'text-[color:var(--detail-text-secondary,#64748B)]' : 'text-[color:var(--on-fill,#fff)]/90'}`}>
                                     {CREATE_BLURBS[openGroup.id] ?? CREATE_BLURB_FALLBACK}
                                   </span>
                                 </button>
@@ -817,20 +817,20 @@ export function TicketGroupSuggestions({
                                       altActions
                                         ? {
                                             background:
-                                              'linear-gradient(90deg, rgba(76, 177, 254, 0.12) 0%, rgba(115, 30, 251, 0.12) 41.49%, rgba(249, 17, 227, 0.12) 100%), #FFF',
+                                              'linear-gradient(90deg, rgba(76, 177, 254, 0.12) 0%, rgba(115, 30, 251, 0.12) 41.49%, rgba(249, 17, 227, 0.12$1, var(--page-background-color,#fff)',
                                           }
                                         : {
-                                            background: 'linear-gradient(white, white) padding-box, linear-gradient(90deg, #4CB1FE 0%, #731EFB 41.49%, #F911E3 100%) border-box',
+                                            background: 'linear-gradient(var(--page-background-color,#fff), var(--page-background-color,#fff)) padding-box, linear-gradient(90deg, #4CB1FE 0%, #731EFB 41.49%, #F911E3 100%) border-box',
                                             border: '1px solid transparent',
                                           }
                                     }
                                     className="flex flex-1 flex-col items-start gap-2 rounded-lg p-3.5 text-left transition-all duration-200 hover:shadow-[0_2px_10px_rgba(115,30,251,0.14)]"
                                   >
-                                    <span className="flex items-center gap-2 text-[13px] font-semibold leading-none text-[#1E293B]">
-                                      <GitMerge size={15} className="text-[#1E293B]" />
+                                    <span className="flex items-center gap-2 text-[13px] font-semibold leading-none text-[color:var(--page-text-color,#1E293B)]">
+                                      <GitMerge size={15} className="text-[color:var(--page-text-color,#1E293B)]" />
                                       Merge Requests
                                     </span>
-                                    <span className="pl-[23px] text-[12px] leading-snug text-[#64748B]">
+                                    <span className="pl-[23px] text-[12px] leading-snug text-[color:var(--detail-text-secondary,#64748B)]">
                                       Combine all {v2Requests.length} requests into one and resolve them together.
                                     </span>
                                   </button>
@@ -849,18 +849,18 @@ export function TicketGroupSuggestions({
 
                       return (
                         <>
-                          <div className="relative overflow-hidden rounded-lg border border-[#D8E6F3] bg-[#F6FAFE] px-4 pb-1 pt-3">
+                          <div className="relative overflow-hidden rounded-lg border border-[color:var(--detail-border,#D8E6F3)] bg-[color:var(--detail-surface,#F6FAFE)] px-4 pb-1 pt-3">
                           <div className="flex items-center justify-between pb-1.5">
-                            <div className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wide text-[#475569]">
+                            <div className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wide text-[color:var(--detail-text-secondary,#475569)]">
                               Affected Items
-                              <span className="rounded-full bg-[#3D8BD0]/10 px-1.5 py-0.5 text-[10px] font-semibold leading-none text-[#3D8BD0]">{v2Assets.length}</span>
+                              <span className="rounded-full bg-[color:var(--primary-button-bg,#3D8BD0)]/10 px-1.5 py-0.5 text-[10px] font-semibold leading-none text-[color:var(--detail-accent,#3D8BD0)]">{v2Assets.length}</span>
                             </div>
                             {addItemsBtn}
                           </div>
                           <div className="grid grid-cols-2 gap-2.5 pb-2.5 pt-1">{v2Assets.map(renderAssetCard)}</div>
                           </div>
                           <div className="mt-5 flex items-center justify-between pb-1.5">
-                            <div className="text-[11px] font-semibold uppercase tracking-wide text-[#7B8FA5]">
+                            <div className="text-[11px] font-semibold uppercase tracking-wide text-[color:var(--detail-text-muted,#7B8FA5)]">
                               Impacted requests ({v2Requests.length})
                             </div>
                             {addRequestBtn}
@@ -872,7 +872,7 @@ export function TicketGroupSuggestions({
                     {!detailV2 && (<>
                     <div className="pb-1">
                       <div className="flex items-center justify-between">
-                        <div className="text-[11px] font-semibold uppercase tracking-wide text-[#7B8FA5]">
+                        <div className="text-[11px] font-semibold uppercase tracking-wide text-[color:var(--detail-text-muted,#7B8FA5)]">
                           {mixedTypes ? 'Relation' : 'Similar requests'} ({openGroup.tickets.length})
                         </div>
                         <AddRecordButton
@@ -894,12 +894,12 @@ export function TicketGroupSuggestions({
                                 onClick={() => setItemTypeFilter(fl)}
                                 className={`inline-flex items-center gap-1 rounded border px-2.5 py-1 text-[11px] font-medium transition-colors ${
                                   itemTypeFilter === fl
-                                    ? 'border-[#3D8BD0] bg-[#EBF5FF] text-[#3D8BD0]'
-                                    : 'border-[#DFE5ED] bg-white text-[#7B8FA5] hover:bg-[#F5F7FA]'
+                                    ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--detail-pill-bg,#EBF5FF)] text-[color:var(--detail-accent,#3D8BD0)]'
+                                    : 'border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text-muted,#7B8FA5)] hover:bg-[color:var(--detail-surface,#F5F7FA)]'
                                 }`}
                               >
                                 {fl}
-                                <span className={`text-[10px] ${itemTypeFilter === fl ? 'text-[#3D8BD0]' : 'text-[#9CA3AF]'}`}>{count}</span>
+                                <span className={`text-[10px] ${itemTypeFilter === fl ? 'text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text-faint,#9CA3AF)]'}`}>{count}</span>
                               </button>
                             );
                           })}
@@ -908,16 +908,16 @@ export function TicketGroupSuggestions({
                     </div>
                     <div>
                       {visibleTickets.map((t) => (
-                        <div key={t.id} className="group flex items-center gap-3 border-b border-[#F1F5F9] py-3 last:border-0">
-                          <span className="flex-shrink-0 rounded bg-[#e8f4fd] px-1.5 py-0.5 text-[11px] font-semibold text-[#3D8BD0]">{t.id}</span>
-                          <span className="min-w-0 flex-1 truncate text-[13px] font-semibold text-[#364658]">{t.subject}</span>
+                        <div key={t.id} className="group flex items-center gap-3 border-b border-[color:var(--detail-border-soft,#F1F5F9)] py-3 last:border-0">
+                          <span className="flex-shrink-0 rounded bg-[color:var(--detail-pill-bg,#e8f4fd)] px-1.5 py-0.5 text-[11px] font-semibold text-[color:var(--detail-accent,#3D8BD0)]">{t.id}</span>
+                          <span className="min-w-0 flex-1 truncate text-[13px] font-semibold text-[color:var(--detail-text,#364658)]">{t.subject}</span>
                           <RowMeta t={t} />
                           <button
                             onClick={() => removeTicket(openGroup.id, t.id)}
-                            className="flex-shrink-0 rounded p-1.5 opacity-0 transition-colors hover:bg-[#FEE2E2] group-hover:opacity-100"
+                            className="flex-shrink-0 rounded p-1.5 opacity-0 transition-colors hover:bg-[color:var(--detail-tag-danger-bg,#FEE2E2)] group-hover:opacity-100"
                             title="Remove from group"
                           >
-                            <X size={16} className="text-[#EF4444]" />
+                            <X size={16} className="text-[color:var(--red-60,#EF4444)]" />
                           </button>
                         </div>
                       ))}
@@ -928,8 +928,8 @@ export function TicketGroupSuggestions({
 
                 {/* Footer actions */}
                 {!detailV2 && (
-                <div className="border-t border-[#E5E7EB] px-5 py-3">
-                  {!detailV2 && !detailV3 && <div className="pb-2 text-[11px] font-semibold uppercase tracking-wide text-[#7B8FA5]">Suggested action</div>}
+                <div className="border-t border-[color:var(--detail-border,#E5E7EB)] px-5 py-3">
+                  {!detailV2 && !detailV3 && <div className="pb-2 text-[11px] font-semibold uppercase tracking-wide text-[color:var(--detail-text-muted,#7B8FA5)]">Suggested action</div>}
                   {detailV3 ? (
                     /* Decision cards: each action explains WHAT it does, and the AI marks
                        the one its reasoning points to — no more "which button?" moment. */
@@ -941,16 +941,16 @@ export function TicketGroupSuggestions({
                             consumeGroup(openGroup.id);
                           }}
                           style={{
-                            background: 'linear-gradient(white, white) padding-box, linear-gradient(90deg, #4CB1FE 0%, #731EFB 41.49%, #F911E3 100%) border-box',
+                            background: 'linear-gradient(var(--page-background-color,#fff), var(--page-background-color,#fff)) padding-box, linear-gradient(90deg, #4CB1FE 0%, #731EFB 41.49%, #F911E3 100%) border-box',
                             border: '1px solid transparent',
                           }}
                           className="order-2 flex flex-1 flex-col items-start gap-2 rounded-lg p-3.5 text-left transition-all duration-200 hover:shadow-[0_2px_10px_rgba(115,30,251,0.14)]"
                         >
-                          <span className="flex items-center gap-2 text-[13px] font-semibold leading-none text-[#1E293B]">
-                            <GitMerge size={15} className="text-[#1E293B]" />
+                          <span className="flex items-center gap-2 text-[13px] font-semibold leading-none text-[color:var(--page-text-color,#1E293B)]">
+                            <GitMerge size={15} className="text-[color:var(--page-text-color,#1E293B)]" />
                             Merge Requests
                           </span>
-                          <span className="pl-[23px] text-[12px] leading-snug text-[#64748B]">
+                          <span className="pl-[23px] text-[12px] leading-snug text-[color:var(--detail-text-secondary,#64748B)]">
                             Combine all {openGroup.tickets.length} requests into one and resolve them together.
                           </span>
                         </button>
@@ -965,14 +965,14 @@ export function TicketGroupSuggestions({
                           background: 'linear-gradient(rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.14)), linear-gradient(90deg, #4CB1FE 0%, #731EFB 41.49%, #F911E3 100%)',
                         }}
                       >
-                        <span className="flex w-full items-center gap-2 text-[13px] font-semibold leading-none text-white">
-                          <TriangleAlert size={15} className="text-white" />
+                        <span className="flex w-full items-center gap-2 text-[13px] font-semibold leading-none text-[color:var(--on-fill,#fff)]">
+                          <TriangleAlert size={15} className="text-[color:var(--on-fill,#fff)]" />
                           Create Problem
-                          <span className="ml-auto inline-flex items-center gap-1 rounded-sm bg-white px-1.5 py-1 text-[10px] font-semibold leading-none text-[#731EFB]">
+                          <span className="ml-auto inline-flex items-center gap-1 rounded-sm bg-[color:var(--page-background-color,#fff)] px-1.5 py-1 text-[10px] font-semibold leading-none text-[color:var(--purple-90,#731EFB)]">
                             Recommended
                           </span>
                         </span>
-                        <span className="pl-[23px] text-[12px] leading-snug text-white/90">
+                        <span className="pl-[23px] text-[12px] leading-snug text-[color:var(--on-fill,#fff)]/90">
                           Raise one Problem to investigate the shared root cause — a batch-level hardware fault.
                         </span>
                       </button>
@@ -988,7 +988,7 @@ export function TicketGroupSuggestions({
                     style={{
                       background: 'linear-gradient(rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.14)), linear-gradient(90deg, #4CB1FE 0%, #731EFB 41.49%, #F911E3 100%)',
                     }}
-                    className="h-9 rounded px-4 text-[13px] font-medium text-white transition-all duration-200 hover:brightness-[0.92] hover:shadow-md"
+                    className="h-9 rounded px-4 text-[13px] font-medium text-[color:var(--on-fill,#fff)] transition-all duration-200 hover:brightness-[0.92] hover:shadow-md"
                   >
                     Merge Requests
                   </button>
@@ -1000,10 +1000,10 @@ export function TicketGroupSuggestions({
                       consumeGroup(openGroup.id);
                     }}
                     style={{
-                      background: 'linear-gradient(white, white) padding-box, linear-gradient(90deg, #4CB1FE 0%, #731EFB 41.49%, #F911E3 100%) border-box',
+                      background: 'linear-gradient(var(--page-background-color,#fff), var(--page-background-color,#fff)) padding-box, linear-gradient(90deg, #4CB1FE 0%, #731EFB 41.49%, #F911E3 100%) border-box',
                       border: '1px solid transparent',
                     }}
-                    className="h-9 rounded px-4 text-[13px] font-medium text-[#364658] transition-all duration-200 hover:text-[#3D8BD0] hover:shadow-sm"
+                    className="h-9 rounded px-4 text-[13px] font-medium text-[color:var(--detail-text,#364658)] transition-all duration-200 hover:text-[color:var(--detail-accent,#3D8BD0)] hover:shadow-sm"
                   >
                     Create Problem
                   </button>
@@ -1013,7 +1013,7 @@ export function TicketGroupSuggestions({
                       toast(`Group "${openGroup.name}" ignored`);
                       consumeGroup(openGroup.id);
                     }}
-                    className="ml-auto h-9 rounded px-3 text-[13px] font-medium text-[#64748B] transition-colors hover:bg-[#F3F4F6] hover:text-[#364658]"
+                    className="ml-auto h-9 rounded px-3 text-[13px] font-medium text-[color:var(--detail-text-secondary,#64748B)] transition-colors hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)] hover:text-[color:var(--detail-text,#364658)]"
                   >
                     Ignore
                   </button>
@@ -1030,16 +1030,16 @@ export function TicketGroupSuggestions({
                   <div
                     key={g.id}
                     onClick={() => setOpenGroupId(g.id)}
-                    className="cursor-pointer rounded-lg border border-[#DFE5ED] bg-white p-4 transition-all hover:border-[#C9D4E0] hover:shadow-sm"
+                    className="cursor-pointer rounded-lg border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] p-4 transition-all hover:border-[color:var(--border-color-hover,#C9D4E0)] hover:shadow-sm"
                   >
                     <div className="flex items-center gap-2">
-                      <div className="min-w-0 flex-1 truncate text-[14px] font-semibold text-[#1E293B]">{g.name}</div>
+                      <div className="min-w-0 flex-1 truncate text-[14px] font-semibold text-[color:var(--page-text-color,#1E293B)]">{g.name}</div>
                       <ConfidencePill confidence={g.confidence} />
                     </div>
-                    <div className="mt-1 text-[12px] text-[#64748B]">
+                    <div className="mt-1 text-[12px] text-[color:var(--detail-text-secondary,#64748B)]">
                       {requestItems(g).length} requests · {uniqueRequesters(g)} requesters · {g.age}
                     </div>
-                    <p className="mt-2 border-l-2 border-[#DFE5ED] pl-2.5 text-[12px] leading-relaxed text-[#64748B]">{g.summary}</p>
+                    <p className="mt-2 border-l-2 border-[color:var(--detail-border,#DFE5ED)] pl-2.5 text-[12px] leading-relaxed text-[color:var(--detail-text-secondary,#64748B)]">{g.summary}</p>
                   </div>
                   );
                   const fresh = groups.filter((g) => g.isNew);
@@ -1048,7 +1048,7 @@ export function TicketGroupSuggestions({
                     <>
                       {fresh.length > 0 && (
                         <>
-                          <div className="pb-2 text-[11px] font-semibold uppercase tracking-wide text-[#7B8FA5]">
+                          <div className="pb-2 text-[11px] font-semibold uppercase tracking-wide text-[color:var(--detail-text-muted,#7B8FA5)]">
                             New suggestions ({fresh.length})
                           </div>
                           <div className="space-y-3">{fresh.map(renderCard)}</div>
@@ -1056,7 +1056,7 @@ export function TicketGroupSuggestions({
                       )}
                       {older.length > 0 && (
                         <>
-                          <div className={`pb-2 text-[11px] font-semibold uppercase tracking-wide text-[#7B8FA5] ${fresh.length > 0 ? 'pt-5' : ''}`}>
+                          <div className={`pb-2 text-[11px] font-semibold uppercase tracking-wide text-[color:var(--detail-text-muted,#7B8FA5)] ${fresh.length > 0 ? 'pt-5' : ''}`}>
                             Awaiting review ({older.length})
                           </div>
                           <div className="space-y-3">{older.map(renderCard)}</div>
@@ -1080,24 +1080,24 @@ export function TicketGroupSuggestions({
     <div className="pb-3 pl-6 pr-4">
       {/* Banner — bare gradient sparkle + title row; description, triage stat and actions share row 2. */}
       <div
-        className="rounded-lg border border-[#DFE5ED] px-4 py-3"
-        style={{ background: 'linear-gradient(90deg, rgba(76, 177, 254, 0.04) 0%, rgba(115, 30, 251, 0.04) 41.49%, rgba(249, 17, 227, 0.04) 100%), #FFF' }}
+        className="rounded-lg border border-[color:var(--detail-border,#DFE5ED)] px-4 py-3"
+        style={{ background: 'linear-gradient(90deg, rgba(76, 177, 254, 0.04) 0%, rgba(115, 30, 251, 0.04) 41.49%, rgba(249, 17, 227, 0.04$1, var(--page-background-color,#fff)' }}
       >
         <div className="flex items-center gap-2">
           <AiSparkle size={16} className="flex-shrink-0" />
-          <span className="text-[14px] font-semibold text-[#1E293B]">
+          <span className="text-[14px] font-semibold text-[color:var(--page-text-color,#1E293B)]">
             Clustered by AI: {groups.length} {groups.length === 1 ? 'cluster' : 'clusters'} ready to review
           </span>
           <span
-            className="rounded-sm px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-[#731EFB]"
-            style={{ background: 'linear-gradient(90deg, rgba(76, 177, 254, 0.12) 0%, rgba(115, 30, 251, 0.12) 41.49%, rgba(249, 17, 227, 0.12) 100%), #FFF' }}
+            className="rounded-sm px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-[color:var(--purple-90,#731EFB)]"
+            style={{ background: 'linear-gradient(90deg, rgba(76, 177, 254, 0.12) 0%, rgba(115, 30, 251, 0.12) 41.49%, rgba(249, 17, 227, 0.12$1, var(--page-background-color,#fff)' }}
           >
             Beta
           </span>
           {/* How-it-works explainer — white tooltip card (DrawerTabStrip recipe). */}
           <Tooltip>
             <TooltipTrigger asChild>
-              <span className="flex size-5 cursor-default items-center justify-center rounded text-[#9CA3AF] transition-colors hover:bg-white/70 hover:text-[#64748B]">
+              <span className="flex size-5 cursor-default items-center justify-center rounded text-[color:var(--detail-text-faint,#9CA3AF)] transition-colors hover:bg-[color:var(--page-background-color,#fff)]/70 hover:text-[color:var(--detail-text-secondary,#64748B)]">
                 <Info size={13} />
               </span>
             </TooltipTrigger>
@@ -1106,61 +1106,61 @@ export function TicketGroupSuggestions({
               align="start"
               sideOffset={6}
               hideArrow
-              className="z-[10000] max-w-none border border-[#E5E7EB] bg-white p-0 text-[#364658] shadow-xl"
+              className="z-[10000] max-w-none border border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)] p-0 text-[color:var(--detail-text,#364658)] shadow-xl"
             >
               <div className="w-[360px] px-4 py-3.5">
-                <div className="text-[13px] font-semibold text-[#1E293B]">How ServiceOps makes clusters</div>
-                <p className="mt-1 text-[12px] leading-relaxed text-[#64748B]">
+                <div className="text-[13px] font-semibold text-[color:var(--page-text-color,#1E293B)]">How ServiceOps makes clusters</div>
+                <p className="mt-1 text-[12px] leading-relaxed text-[color:var(--detail-text-secondary,#64748B)]">
                   Open requests are compared on five signals. A cluster forms when enough of them line up.
                 </p>
                 <div className="mt-2.5 grid grid-cols-2 gap-x-4 gap-y-1.5">
                   {['Symptom text', 'Site', 'Workflow step', 'Affected asset', 'Time window'].map((sig) => (
-                    <span key={sig} className="inline-flex items-center gap-2 text-[12px] font-medium text-[#364658]">
+                    <span key={sig} className="inline-flex items-center gap-2 text-[12px] font-medium text-[color:var(--detail-text,#364658)]">
                       <span className="size-1.5 flex-shrink-0 rounded-full bg-[#731EFB]" />
                       {sig}
                     </span>
                   ))}
                 </div>
-                <div className="mt-3 space-y-1.5 border-t border-[#F1F5F9] pt-2.5">
-                  <div className="flex items-start gap-2 text-[12px] leading-relaxed text-[#64748B]">
-                    <Clock size={13} className="mt-0.5 flex-shrink-0 text-[#9CA3AF]" />
+                <div className="mt-3 space-y-1.5 border-t border-[color:var(--detail-border-soft,#F1F5F9)] pt-2.5">
+                  <div className="flex items-start gap-2 text-[12px] leading-relaxed text-[color:var(--detail-text-secondary,#64748B)]">
+                    <Clock size={13} className="mt-0.5 flex-shrink-0 text-[color:var(--detail-text-faint,#9CA3AF)]" />
                     Runs every 15 minutes on open requests.
                   </div>
-                  <div className="flex items-start gap-2 text-[12px] leading-relaxed text-[#64748B]">
-                    <Shield size={13} className="mt-0.5 flex-shrink-0 text-[#9CA3AF]" />
+                  <div className="flex items-start gap-2 text-[12px] leading-relaxed text-[color:var(--detail-text-secondary,#64748B)]">
+                    <Shield size={13} className="mt-0.5 flex-shrink-0 text-[color:var(--detail-text-faint,#9CA3AF)]" />
                     Nothing is merged or closed until you confirm it.
                   </div>
-                  <div className="flex items-start gap-2 text-[12px] leading-relaxed text-[#64748B]">
-                    <User size={13} className="mt-0.5 flex-shrink-0 text-[#9CA3AF]" />
+                  <div className="flex items-start gap-2 text-[12px] leading-relaxed text-[color:var(--detail-text-secondary,#64748B)]">
+                    <User size={13} className="mt-0.5 flex-shrink-0 text-[color:var(--detail-text-faint,#9CA3AF)]" />
                     You only see clusters containing requests you have access to.
                   </div>
                 </div>
-                <div className="mt-2.5 text-[12px] font-medium text-[#3D8BD0]">How clustering works →</div>
+                <div className="mt-2.5 text-[12px] font-medium text-[color:var(--detail-accent,#3D8BD0)]">How clustering works →</div>
               </div>
             </TooltipContent>
           </Tooltip>
         </div>
         {/* pl-6 = icon (16) + gap (8): row 2 aligns under the title text. */}
         <div className="mt-1 flex items-center gap-4 pl-6">
-          <p className="min-w-0 max-w-[680px] text-[12px] leading-relaxed text-[#64748B]">
+          <p className="min-w-0 max-w-[680px] text-[12px] leading-relaxed text-[color:var(--detail-text-secondary,#64748B)]">
             ServiceOps watches your open requests for repeats and clusters the ones that share a cause, so you triage the pattern
             instead of the tickets.
           </p>
-          <span className="h-8 w-px flex-shrink-0 bg-[#E5E7EB]" />
+          <span className="h-8 w-px flex-shrink-0 bg-[color:var(--neutral-lighter,#E5E7EB)]" />
           <div className="flex-shrink-0">
-            <div className="text-[16px] font-semibold leading-5 text-[#3D8BD0]">{triagePct}%</div>
-            <div className="text-[11px] text-[#7B8FA5]">Fewer items to triage</div>
+            <div className="text-[16px] font-semibold leading-5 text-[color:var(--detail-accent,#3D8BD0)]">{triagePct}%</div>
+            <div className="text-[11px] text-[color:var(--detail-text-muted,#7B8FA5)]">Fewer items to triage</div>
           </div>
           <div className="ml-auto flex flex-shrink-0 items-center gap-2">
             <button
               onClick={() => setDismissed(true)}
-              className="h-8 rounded px-2.5 text-[12px] font-medium text-[#64748B] transition-colors hover:bg-white/70 hover:text-[#364658]"
+              className="h-8 rounded px-2.5 text-[12px] font-medium text-[color:var(--detail-text-secondary,#64748B)] transition-colors hover:bg-[color:var(--page-background-color,#fff)]/70 hover:text-[color:var(--detail-text,#364658)]"
             >
               Not now
             </button>
             <button
               onClick={() => setPanelOpen(true)}
-              className="h-8 rounded bg-[#3D8BD0] px-3 text-[12px] font-medium text-white transition-colors hover:bg-[#2F7AB8]"
+              className="h-8 rounded bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] px-3 text-[12px] font-medium text-[color:var(--on-fill,#fff)] transition-colors hover:bg-[color:var(--primary-button-hover-bg,#2F7AB8)] hover:[--on-fill:var(--primary-button-text,#fff)]"
             >
               Review clusters ({groups.length})
             </button>

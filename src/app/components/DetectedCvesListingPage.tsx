@@ -25,8 +25,8 @@ const parsePublished = (s: string): Date | null => {
   return Number.isNaN(d.getTime()) ? null : d;
 };
 
-const SEV_COLOR: Record<string, string> = { Critical: '#DC2626', High: '#EF4444', Medium: '#F59E0B', Low: '#22C55E' };
-const STATUS_COLOR: Record<string, string> = { Analyzed: '#22C55E', Modified: '#3D8BD0', 'Awaiting Analysis': '#F59E0B' };
+const SEV_COLOR: Record<string, string> = { Critical: 'var(--red-60,#DC2626)', High: 'var(--red-60,#EF4444)', Medium: 'var(--yellow-60,#F59E0B)', Low: 'var(--green-50,#22C55E)' };
+const STATUS_COLOR: Record<string, string> = { Analyzed: 'var(--green-50,#22C55E)', Modified: 'var(--blue-40,#3D8BD0)', 'Awaiting Analysis': 'var(--yellow-60,#F59E0B)' };
 
 const CVES: { rows: Ticket[]; byId: Map<string, DetectedCve> } = (() => {
   const byId = new Map<string, DetectedCve>();
@@ -95,22 +95,22 @@ const buildCards = (rows: Ticket[]): StatCard[] => {
     },
     {
       label: 'High Priority CVEs', value: priority.length, sub: `${critical} critical · ${priority.length - critical} high`,
-      valueColor: priority.length ? '#DC2626' : undefined,
+      valueColor: priority.length ? 'var(--red-60,#DC2626)' : undefined,
       filter: [{ field: 'x_severity', condition: 'is', values: ['Critical', 'High'] }, gate],
     },
     {
       label: 'Exploited CVEs', value: exploited.length, sub: 'exploit seen in the wild',
-      valueColor: exploited.length ? '#B42318' : undefined,
+      valueColor: exploited.length ? 'var(--detail-tag-danger-text,#B42318)' : undefined,
       filter: [{ field: 'x_exploit', condition: 'is', values: ['Yes'] }, gate],
     },
     {
       label: 'Fixable CVEs', value: fixable.length, sub: 'patch available to deploy',
-      valueColor: fixable.length ? '#15803D' : undefined,
+      valueColor: fixable.length ? 'var(--green-70,#15803D)' : undefined,
       filter: [{ field: 'x_patchAvail', condition: 'is', values: ['Yes'] }, gate],
     },
     {
       label: 'No Fix Available', value: noFix.length, sub: 'needs mitigation or exception',
-      valueColor: noFix.length ? '#B45309' : undefined,
+      valueColor: noFix.length ? 'var(--orange-80,#B45309)' : undefined,
       filter: [{ field: 'x_patchAvail', condition: 'is', values: ['No'] }, gate],
     },
   ];
@@ -134,7 +134,7 @@ const buildDashboard = (rows: Ticket[]): DashConfig => {
 
   const cweRows = [...new Set(rows.map((t) => String((t as any).x_cwe)))]
     .map((label) => ({
-      label, value: by((t) => (t as any).x_cwe === label), color: '#8B5CF6',
+      label, value: by((t) => (t as any).x_cwe === label), color: 'var(--purple-60,#8B5CF6)',
       filter: [{ field: 'x_cwe', condition: 'is' as const, values: [label] }],
     }))
     .sort((a, b) => b.value - a.value);
@@ -142,7 +142,7 @@ const buildDashboard = (rows: Ticket[]): DashConfig => {
   const bandRows = ['Critical (9.0+)', 'High (7.0–8.9)', 'Medium (4.0–6.9)', 'Low (0.1–3.9)']
     .map((label) => ({
       label, value: by((t) => (t as any).x_cvssBand === label),
-      color: label.startsWith('Critical') ? '#DC2626' : label.startsWith('High') ? '#EF4444' : label.startsWith('Medium') ? '#F59E0B' : '#22C55E',
+      color: label.startsWith('Critical') ? 'var(--red-60,#DC2626)' : label.startsWith('High') ? 'var(--red-60,#EF4444)' : label.startsWith('Medium') ? 'var(--yellow-60,#F59E0B)' : 'var(--green-50,#22C55E)',
       filter: [{ field: 'x_cvssBand', condition: 'is' as const, values: [label] }],
     }))
     .filter((r) => r.value > 0);
@@ -151,11 +151,11 @@ const buildDashboard = (rows: Ticket[]): DashConfig => {
   const patched = by((t) => (t as any).x_patchAvail === 'Yes');
   return {
     tiles: [
-      { icon: Bug, color: '#B42318', label: 'Exploited', value: exploited, sub: 'in the wild', filter: [{ field: 'x_exploit', condition: 'is', values: ['Yes'] }] },
-      { icon: ShieldAlert, color: '#EF4444', label: 'High or critical', value: by((t) => sevOf(t) === 'High' || sevOf(t) === 'Critical'), sub: `of ${rows.length} CVEs`, filter: [{ field: 'x_severity', condition: 'is', values: ['High', 'Critical'] }] },
-      { icon: ShieldCheck, color: '#DC2626', label: 'No patch available', value: rows.length - patched, sub: 'nothing to deploy yet', filter: [{ field: 'x_patchAvail', condition: 'is', values: ['No'] }] },
-      { icon: Gauge, color: '#F97316', label: 'CVSS 9.0+', value: by((t) => Number((t as any).x_cvss ?? 0) >= 9), sub: 'critical-scored', filter: [{ field: 'x_cvssBand', condition: 'is', values: ['Critical (9.0+)'] }] },
-      { icon: Monitor, color: '#3D8BD0', label: 'Endpoints affected', value: rows.reduce((a, t) => a + Number((t as any).x_impacted ?? 0), 0), sub: 'summed across CVEs' },
+      { icon: Bug, color: 'var(--detail-tag-danger-text,#B42318)', label: 'Exploited', value: exploited, sub: 'in the wild', filter: [{ field: 'x_exploit', condition: 'is', values: ['Yes'] }] },
+      { icon: ShieldAlert, color: 'var(--red-60,#EF4444)', label: 'High or critical', value: by((t) => sevOf(t) === 'High' || sevOf(t) === 'Critical'), sub: `of ${rows.length} CVEs`, filter: [{ field: 'x_severity', condition: 'is', values: ['High', 'Critical'] }] },
+      { icon: ShieldCheck, color: 'var(--red-60,#DC2626)', label: 'No patch available', value: rows.length - patched, sub: 'nothing to deploy yet', filter: [{ field: 'x_patchAvail', condition: 'is', values: ['No'] }] },
+      { icon: Gauge, color: 'var(--orange-65,#F97316)', label: 'CVSS 9.0+', value: by((t) => Number((t as any).x_cvss ?? 0) >= 9), sub: 'critical-scored', filter: [{ field: 'x_cvssBand', condition: 'is', values: ['Critical (9.0+)'] }] },
+      { icon: Monitor, color: 'var(--blue-50,#3D8BD0)', label: 'Endpoints affected', value: rows.reduce((a, t) => a + Number((t as any).x_impacted ?? 0), 0), sub: 'summed across CVEs' },
     ],
     sections: [
       { kind: 'donut', title: 'By severity', sub: 'How bad they are', centerLabel: 'CVEs', segs: sevSegs },
@@ -163,8 +163,8 @@ const buildDashboard = (rows: Ticket[]): DashConfig => {
       { kind: 'donut', title: 'By NVD status', sub: 'Where each sits in analysis', centerLabel: 'CVEs', segs: statusSegs },
       { kind: 'bars', title: 'By weakness type', sub: 'The CWE classes behind them', rows: cweRows.slice(0, 6), allRows: cweRows, panelSubject: 'CVEs', panelColumnLabel: 'CWE', panelCountLabel: 'CVEs' },
       { kind: 'stack', title: 'Remediation readiness', sub: 'Whether a fix exists yet', segs: [
-        { label: 'Patch available', value: patched, color: '#22C55E', filter: [{ field: 'x_patchAvail', condition: 'is', values: ['Yes'] }] },
-        { label: 'No patch', value: rows.length - patched, color: '#DC2626', filter: [{ field: 'x_patchAvail', condition: 'is', values: ['No'] }] },
+        { label: 'Patch available', value: patched, color: 'var(--green-50,#22C55E)', filter: [{ field: 'x_patchAvail', condition: 'is', values: ['Yes'] }] },
+        { label: 'No patch', value: rows.length - patched, color: 'var(--red-60,#DC2626)', filter: [{ field: 'x_patchAvail', condition: 'is', values: ['No'] }] },
       ] },
     ],
   };

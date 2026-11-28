@@ -21,7 +21,7 @@ const buildCards = (rows: Ticket[]): StatCard[] => {
   const network = rows.filter((t) => ['Router', 'Switch', 'Firewall'].includes((t as any).x_type));
   return [
     { label: 'Benchmarks', value: rows.length, sub: 'in the catalogue' },
-    { label: 'In Use', value: used.length, sub: 'run by a policy', valueColor: used.length ? '#15803D' : undefined, filter: [{ field: 'x_inUse', condition: 'is', values: ['In use'] }] },
+    { label: 'In Use', value: used.length, sub: 'run by a policy', valueColor: used.length ? 'var(--green-70,#15803D)' : undefined, filter: [{ field: 'x_inUse', condition: 'is', values: ['In use'] }] },
     { label: 'Unused', value: rows.length - used.length, sub: 'no policy runs them', filter: [{ field: 'x_inUse', condition: 'is', values: ['Unused'] }] },
     { label: 'Network Devices', value: network.length, sub: 'router, switch, firewall', filter: [{ field: 'x_type', condition: 'is', values: ['Router', 'Switch', 'Firewall'] }] },
   ];

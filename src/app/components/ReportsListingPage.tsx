@@ -126,31 +126,31 @@ function ReportSettingsPanel({
     <div
       style={{ top: anchor.bottom + 6, left: Math.min(Math.max(anchor.right - W, 8), window.innerWidth - W - 8) }}
       onMouseDown={(e) => e.stopPropagation()}
-      className="fixed z-[9999] w-[380px] rounded-lg border border-[#DFE5ED] bg-white shadow-xl"
+      className="fixed z-[9999] w-[380px] rounded-lg border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] shadow-xl"
     >
       <div className="flex items-center gap-2 px-4 py-3">
-        <h3 className="min-w-0 flex-1 truncate text-[14px] font-semibold text-[#1E293B]">Report Settings</h3>
-        <button onClick={onClose} className="flex size-8 items-center justify-center rounded transition-colors hover:bg-[#F3F4F6]">
-          <X size={15} className="text-[#64748B]" />
+        <h3 className="min-w-0 flex-1 truncate text-[14px] font-semibold text-[color:var(--page-text-color,#1E293B)]">Report Settings</h3>
+        <button onClick={onClose} className="flex size-8 items-center justify-center rounded transition-colors hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)]">
+          <X size={15} className="text-[color:var(--detail-text-secondary,#64748B)]" />
         </button>
       </div>
 
       {/* The switch leads, the label explains it — the row reads left to right as one
           sentence, and the whole row is the target. */}
-      <div className="border-y border-[#F1F5F9] px-4 py-3.5">
+      <div className="border-y border-[color:var(--detail-border-soft,#F1F5F9)] px-4 py-3.5">
         <button onClick={() => setOn((v) => !v)} className="group/st flex w-full items-start gap-3 text-left">
           <span
             role="switch"
             aria-checked={on}
             className={`relative mt-px inline-flex h-[22px] w-10 flex-shrink-0 items-center rounded-full transition-colors duration-200 ${
-              on ? 'bg-[#3D8BD0]' : 'bg-[#D1D5DB] group-hover/st:bg-[#C4C9D0]'
+              on ? 'bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)]' : 'bg-[color:var(--border-color-hover,#D1D5DB)] group-hover/st:bg-[color:var(--border-color-hover,#C4C9D0)]'
             }`}
           >
-            <span className={`inline-block size-[18px] rounded-full bg-white shadow-sm ring-1 ring-black/[0.04] transition-transform duration-200 ${on ? 'translate-x-[20px]' : 'translate-x-[2px]'}`} />
+            <span className={`inline-block size-[18px] rounded-full bg-[color:var(--page-background-color,#fff)] shadow-sm ring-1 ring-black/[0.04] transition-transform duration-200 ${on ? 'translate-x-[20px]' : 'translate-x-[2px]'}`} />
           </span>
           <span className="min-w-0">
-            <span className="block text-[13px] font-medium text-[#364658]">Add Sr. No Column for Tabular Reports</span>
-            <span className="mt-0.5 block text-[12px] leading-snug text-[#7B8FA5]">
+            <span className="block text-[13px] font-medium text-[color:var(--detail-text,#364658)]">Add Sr. No Column for Tabular Reports</span>
+            <span className="mt-0.5 block text-[12px] leading-snug text-[color:var(--detail-text-muted,#7B8FA5)]">
               Numbers every row of a tabular report, so a printed or exported copy can be referred to by line.
             </span>
           </span>
@@ -160,7 +160,7 @@ function ReportSettingsPanel({
       <div className="flex justify-end px-4 py-3">
         <button
           onClick={() => { onApply(on); onClose(); }}
-          className="h-8 rounded bg-[#3D8BD0] px-4 text-[13px] font-medium text-white transition-colors hover:bg-[#2F7AB8]"
+          className="h-8 rounded bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] px-4 text-[13px] font-medium text-[color:var(--on-fill,#fff)] transition-colors hover:bg-[color:var(--primary-button-hover-bg,#2F7AB8)] hover:[--on-fill:var(--primary-button-text,#fff)]"
         >
           Update
         </button>

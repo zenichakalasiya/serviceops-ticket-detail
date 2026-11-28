@@ -83,23 +83,23 @@ export function BomProductFormPanel({ isOpen, onClose, editing, onSave }: BomPro
   };
 
   const Label = ({ children, required }: { children: React.ReactNode; required?: boolean }) => (
-    <label className="mb-1.5 block text-[13px] font-medium text-[#364658]">
-      {children}{required && <span className="ml-0.5 text-[#DC2626]">*</span>}
+    <label className="mb-1.5 block text-[13px] font-medium text-[color:var(--detail-text,#364658)]">
+      {children}{required && <span className="ml-0.5 text-[color:var(--detail-tag-danger-text,#DC2626)]">*</span>}
     </label>
   );
   const field = (err: boolean) =>
-    `h-9 w-full rounded border bg-white px-3 text-[13px] text-[#364658] placeholder:text-[#9ca3af] focus:outline-none focus:ring-1 ${
-      err ? 'border-[#DC2626] focus:border-[#DC2626] focus:ring-[#DC2626]' : 'border-[#d1d5db] focus:border-[#3D8BD0] focus:ring-[#3D8BD0]'
+    `h-9 w-full rounded border bg-[color:var(--page-background-color,#fff)] px-3 text-[13px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9ca3af)] focus:outline-none focus:ring-1 ${
+      err ? 'border-[color:var(--red-60,#DC2626)] focus:border-[color:var(--red-60,#DC2626)] focus:ring-[color:var(--red-60,#DC2626)]' : 'border-[color:var(--detail-border,#d1d5db)] focus:border-[color:var(--detail-accent,#3D8BD0)] focus:ring-[color:var(--detail-accent,#3D8BD0)]'
     }`;
 
   return (
     // Sits above the Manage scan paths drawer (z-[10000] vs its z-[9999]).
     <div className="fixed inset-0 z-[10000] flex items-center justify-end bg-black/40">
-      <div className="flex h-full w-[560px] max-w-[95vw] flex-col bg-white shadow-xl">
+      <div className="flex h-full w-[560px] max-w-[95vw] flex-col bg-[color:var(--page-background-color,#fff)] shadow-xl">
         {/* Header */}
-        <div className="flex items-center justify-between gap-3 border-b border-[#DFE5ED] px-5 py-3">
-          <h3 className="text-[16px] font-semibold text-[#364658]">{editing ? 'Edit product' : 'Add product'}</h3>
-          <button onClick={onClose} className="flex size-8 items-center justify-center rounded text-[#7B8FA5] transition-colors hover:bg-[#F3F4F6] hover:text-[#364658]">
+        <div className="flex items-center justify-between gap-3 border-b border-[color:var(--detail-border,#DFE5ED)] px-5 py-3">
+          <h3 className="text-[16px] font-semibold text-[color:var(--detail-text,#364658)]">{editing ? 'Edit product' : 'Add product'}</h3>
+          <button onClick={onClose} className="flex size-8 items-center justify-center rounded text-[color:var(--detail-text-muted,#7B8FA5)] transition-colors hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)] hover:text-[color:var(--detail-text,#364658)]">
             <X size={18} />
           </button>
         </div>
@@ -115,7 +115,7 @@ export function BomProductFormPanel({ isOpen, onClose, editing, onSave }: BomPro
               placeholder="e.g. Payments Web"
               className={field(nameError)}
             />
-            {nameError && <p className="mt-1 text-[12px] text-[#DC2626]">Product name is required.</p>}
+            {nameError && <p className="mt-1 text-[12px] text-[color:var(--detail-tag-danger-text,#DC2626)]">Product name is required.</p>}
           </div>
 
           <div className="mb-4">
@@ -138,7 +138,7 @@ export function BomProductFormPanel({ isOpen, onClose, editing, onSave }: BomPro
               placeholder="e.g. C:\Program Files\Payments   or   /opt/payments"
               className={`${field(pathError)} font-mono placeholder:font-mono`}
             />
-            {pathError && <p className="mt-1 text-[12px] text-[#DC2626]">Path is required — it is what the scan walks.</p>}
+            {pathError && <p className="mt-1 text-[12px] text-[color:var(--detail-tag-danger-text,#DC2626)]">Path is required — it is what the scan walks.</p>}
           </div>
 
           <div className="mb-5">
@@ -151,9 +151,9 @@ export function BomProductFormPanel({ isOpen, onClose, editing, onSave }: BomPro
               onChange={(e) => setExcludes(e.target.value)}
               rows={2}
               placeholder="Exclude here (optional, comma-sep)"
-              className="w-full resize-none overflow-hidden rounded border border-[#d1d5db] bg-white px-3 py-2 font-mono text-[13px] leading-[1.6] text-[#364658] placeholder:font-mono placeholder:text-[#9ca3af] focus:border-[#3D8BD0] focus:outline-none focus:ring-1 focus:ring-[#3D8BD0]"
+              className="w-full resize-none overflow-hidden rounded border border-[color:var(--detail-border,#d1d5db)] bg-[color:var(--page-background-color,#fff)] px-3 py-2 font-mono text-[13px] leading-[1.6] text-[color:var(--detail-text,#364658)] placeholder:font-mono placeholder:text-[color:var(--detail-text-faint,#9ca3af)] focus:border-[color:var(--detail-accent,#3D8BD0)] focus:outline-none focus:ring-1 focus:ring-[color:var(--detail-accent,#3D8BD0)]"
             />
-            <p className="mt-1.5 text-[12px] text-[#7B8FA5]">
+            <p className="mt-1.5 text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">
               Scoped to this product — these globs are skipped only under the path above.
             </p>
 
@@ -163,11 +163,11 @@ export function BomProductFormPanel({ isOpen, onClose, editing, onSave }: BomPro
                 type="checkbox"
                 checked={useDefaults}
                 onChange={(e) => setDefaultPaths(e.target.checked ? DEFAULT_EXCLUDE_PATHS : [])}
-                className="mt-0.5 h-3.5 w-3.5 flex-shrink-0 cursor-pointer rounded border-[#d1d5db] text-[#3D8BD0] focus:ring-[#3D8BD0] focus:ring-offset-0"
+                className="mt-0.5 h-3.5 w-3.5 flex-shrink-0 cursor-pointer rounded border-[color:var(--detail-border,#d1d5db)] text-[color:var(--detail-accent,#3D8BD0)] focus:ring-[color:var(--detail-accent,#3D8BD0)] focus:ring-offset-0"
               />
               <span className="min-w-0">
-                <span className="block text-[13px] text-[#364658]">Add the default exclude paths</span>
-                <span className="mt-0.5 block text-[12px] text-[#7B8FA5]">
+                <span className="block text-[13px] text-[color:var(--detail-text,#364658)]">Add the default exclude paths</span>
+                <span className="mt-0.5 block text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">
                   Logs, caches, temp files and other runtime noise that never belongs in a BOM.
                 </span>
               </span>
@@ -178,13 +178,13 @@ export function BomProductFormPanel({ isOpen, onClose, editing, onSave }: BomPro
                 {defaultPaths.map((p) => (
                   <span
                     key={p}
-                    className="group inline-flex items-center gap-1 rounded-sm border border-[#E5E7EB] bg-[#F1F5F9] py-0.5 pl-1.5 pr-1 font-mono text-[11px] text-[#475467]"
+                    className="group inline-flex items-center gap-1 rounded-sm border border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--detail-segment-active-bg,#F1F5F9)] py-0.5 pl-1.5 pr-1 font-mono text-[11px] text-[color:var(--detail-text-secondary,#475467)]"
                   >
                     {p}
                     <button
                       onClick={() => setDefaultPaths((prev) => prev.filter((x) => x !== p))}
                       title={`Remove ${p}`}
-                      className="text-[#9CA3AF] opacity-0 transition-opacity hover:text-[#DC2626] group-hover:opacity-100"
+                      className="text-[color:var(--detail-text-faint,#9CA3AF)] opacity-0 transition-opacity hover:text-[color:var(--detail-tag-danger-text,#DC2626)] group-hover:opacity-100"
                     ><X size={11} /></button>
                   </span>
                 ))}
@@ -193,17 +193,17 @@ export function BomProductFormPanel({ isOpen, onClose, editing, onSave }: BomPro
           </div>
 
           {/* Default scope — the one the BOM tab lands on */}
-          <div className="rounded-lg border border-[#E5E7EB] bg-[#FAFBFC] p-3.5">
+          <div className="rounded-lg border border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--detail-surface,#FAFBFC)] p-3.5">
             <label className="flex cursor-pointer items-start gap-2.5">
               <input
                 type="checkbox"
                 checked={isDefault}
                 onChange={(e) => setIsDefault(e.target.checked)}
-                className="mt-0.5 h-3.5 w-3.5 flex-shrink-0 cursor-pointer rounded border-[#d1d5db] text-[#3D8BD0] focus:ring-[#3D8BD0] focus:ring-offset-0"
+                className="mt-0.5 h-3.5 w-3.5 flex-shrink-0 cursor-pointer rounded border-[color:var(--detail-border,#d1d5db)] text-[color:var(--detail-accent,#3D8BD0)] focus:ring-[color:var(--detail-accent,#3D8BD0)] focus:ring-offset-0"
               />
               <span className="min-w-0">
-                <span className="block text-[13px] font-medium text-[#364658]">Make this the default product</span>
-                <span className="mt-0.5 block text-[12px] text-[#7B8FA5]">
+                <span className="block text-[13px] font-medium text-[color:var(--detail-text,#364658)]">Make this the default product</span>
+                <span className="mt-0.5 block text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">
                   Its SBOM versions are the ones shown when the BOM tab opens. Only one product can be
                   the default — setting this moves it off the current one.
                 </span>
@@ -213,13 +213,13 @@ export function BomProductFormPanel({ isOpen, onClose, editing, onSave }: BomPro
         </div>
 
         {/* Footer */}
-        <div className="flex items-center justify-end gap-2 border-t border-[#DFE5ED] px-5 py-3">
-          <button onClick={onClose} className="inline-flex h-8 items-center rounded border border-[#DFE5ED] bg-white px-4 text-[13px] font-medium text-[#364658] transition-colors hover:bg-[#F5F7FA]">
+        <div className="flex items-center justify-end gap-2 border-t border-[color:var(--detail-border,#DFE5ED)] px-5 py-3">
+          <button onClick={onClose} className="inline-flex h-8 items-center rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-4 text-[13px] font-medium text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]">
             Cancel
           </button>
           <button
             onClick={submit}
-            className="inline-flex h-8 items-center gap-1.5 rounded bg-[#3D8BD0] px-4 text-[13px] font-medium text-white transition-colors hover:bg-[#3479b5]"
+            className="inline-flex h-8 items-center gap-1.5 rounded bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] px-4 text-[13px] font-medium text-[color:var(--on-fill,#fff)] transition-colors hover:bg-[color:var(--primary-button-hover-bg,#3479b5)] hover:[--on-fill:var(--primary-button-text,#fff)]"
           >
             <Check size={15} /> {editing ? 'Update product' : 'Add product'}
           </button>

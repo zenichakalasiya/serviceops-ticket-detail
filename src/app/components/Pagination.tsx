@@ -39,18 +39,18 @@ export function Pagination({
   const pages = buildPages(currentPage, totalPages);
 
   const arrowBtn =
-    'flex h-8 w-8 items-center justify-center rounded-md border border-[#DFE5ED] bg-white text-[#64748B] transition-colors hover:bg-[#F3F4F6] hover:text-[#364658] disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-white disabled:hover:text-[#64748B]';
+    'flex h-8 w-8 items-center justify-center rounded-md border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text-secondary,#64748B)] transition-colors hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)] hover:text-[color:var(--detail-text,#364658)] disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-[color:var(--page-background-color,#fff)] disabled:hover:text-[color:var(--detail-text-secondary,#64748B)]';
 
   return (
-    <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#e5e7eb] bg-white px-6 py-2.5">
+    <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[color:var(--detail-border,#e5e7eb)] bg-[color:var(--page-background-color,#fff)] px-6 py-2.5">
       {/* Result range */}
-      <span className="text-[12px] text-[#64748B] tabular-nums">
+      <span className="text-[12px] text-[color:var(--detail-text-secondary,#64748B)] tabular-nums">
         {totalItems === 0 ? (
           'No results'
         ) : (
           <>
-            Showing <span className="font-medium text-[#364658]">{startItem}–{endItem}</span> of{' '}
-            <span className="font-medium text-[#364658]">{totalItems}</span>
+            Showing <span className="font-medium text-[color:var(--detail-text,#364658)]">{startItem}–{endItem}</span> of{' '}
+            <span className="font-medium text-[color:var(--detail-text,#364658)]">{totalItems}</span>
           </>
         )}
       </span>
@@ -58,11 +58,11 @@ export function Pagination({
       <div className="flex items-center gap-4">
         {/* Rows per page */}
         <div className="flex items-center gap-2">
-          <span className="text-[12px] text-[#64748B] whitespace-nowrap">Rows per page</span>
+          <span className="text-[12px] text-[color:var(--detail-text-secondary,#64748B)] whitespace-nowrap">Rows per page</span>
           <select
             value={itemsPerPage}
             onChange={(e) => onItemsPerPageChange(Number(e.target.value))}
-            className="app-select h-8 cursor-pointer rounded border border-[#DFE5ED] bg-white pl-2.5 text-[12px] font-medium text-[#364658] transition-colors hover:bg-[#F9FAFB] focus:border-[#3D8BD0] focus:outline-none focus:ring-1 focus:ring-[#3D8BD0]"
+            className="app-select h-8 cursor-pointer rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] pl-2.5 text-[12px] font-medium text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F9FAFB)] focus:border-[color:var(--detail-accent,#3D8BD0)] focus:outline-none focus:ring-1 focus:ring-[color:var(--detail-accent,#3D8BD0)]"
           >
             {PER_PAGE_OPTIONS.map((n) => (
               <option key={n} value={n}>{n}</option>
@@ -89,14 +89,14 @@ export function Pagination({
                 aria-current={currentPage === p ? 'page' : undefined}
                 className={`flex h-8 min-w-8 items-center justify-center rounded px-2 text-[12px] tabular-nums transition-colors ${
                   currentPage === p
-                    ? 'bg-[#EBF5FF] font-semibold text-[#3D8BD0]'
-                    : 'font-medium text-[#64748B] hover:bg-[#F3F4F6] hover:text-[#364658]'
+                    ? 'bg-[color:var(--detail-pill-bg,#EBF5FF)] font-semibold text-[color:var(--detail-accent,#3D8BD0)]'
+                    : 'font-medium text-[color:var(--detail-text-secondary,#64748B)] hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)] hover:text-[color:var(--detail-text,#364658)]'
                 }`}
               >
                 {p}
               </button>
             ) : (
-              <span key={p} className="flex h-8 w-6 items-end justify-center pb-1.5 text-[12px] text-[#9CA3AF] select-none">
+              <span key={p} className="flex h-8 w-6 items-end justify-center pb-1.5 text-[12px] text-[color:var(--detail-text-faint,#9CA3AF)] select-none">
                 …
               </span>
             )

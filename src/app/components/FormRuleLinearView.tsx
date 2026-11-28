@@ -27,24 +27,24 @@ const VERB: Record<string, string> = {
 const EVENT_WORD: Record<string, string> = { 'On Field Change': 'is being filled', 'On Form Load': 'opens', 'On Form Submit': 'is submitted' };
 const EXEC_WORD: Record<string, string> = { 'On Create': 'a new request', 'On Edit': 'an existing request', 'On Create and Edit': 'new and existing requests' };
 const APPLIES_WORD: Record<string, string> = { Requesters: 'requesters', Technicians: 'technicians', Everyone: 'everyone' };
-const TONE = { when: '#3D8BD0', ifc: '#D97706', then: '#4D8A1A' };
+const TONE = { when: 'var(--detail-accent,#3D8BD0)', ifc: 'var(--orange-50,#D97706)', then: 'var(--lime-70,#4D8A1A)' };
 const choiceKinds = ['dropdown', 'multiselect', 'user'];
 const flip = (j: 'And' | 'Or'): 'And' | 'Or' => (j === 'And' ? 'Or' : 'And');
 
 type Kind = 'when' | 'if' | 'then';
 const TINT: Record<Kind, { row: string; badge: string }> = {
   /* Written out whole: Tailwind only generates classes it can read literally in the source. */
-  when: { row: 'group-hover/block:bg-[#F2F8FD]', badge: 'bg-[#E2EDF5] text-[#2F74B5]' },
-  if: { row: 'group-hover/block:bg-[#FFFAF2]', badge: 'bg-[#FDEFD9] text-[#B45309]' },
-  then: { row: 'group-hover/block:bg-[#F6FBF1]', badge: 'bg-[#E7F4D9] text-[#4D8A1A]' },
+  when: { row: 'group-hover/block:bg-[color:var(--detail-surface,#F2F8FD)]', badge: 'bg-[color:var(--detail-segment-active-bg,#E2EDF5)] text-[color:var(--detail-accent,#2F74B5)]' },
+  if: { row: 'group-hover/block:bg-[color:var(--detail-tag-warning-bg,#FFFAF2)]', badge: 'bg-[color:var(--detail-tag-warning-bg,#FDEFD9)] text-[color:var(--detail-tag-warning-text,#B45309)]' },
+  then: { row: 'group-hover/block:bg-[color:var(--detail-tag-success-bg,#F6FBF1)]', badge: 'bg-[color:var(--detail-tag-success-bg,#E7F4D9)] text-[color:var(--lime-70,#4D8A1A)]' },
 };
 
 function Marker({ kind }: { kind: Kind }) {
   return (
     <span className="relative z-[1] flex h-8 w-5 flex-shrink-0 items-center justify-center">
-      {kind === 'when' && <span className="size-3.5 rounded-full border-2 border-[#3D8BD0] bg-white" />}
-      {kind === 'if' && <span className="size-3 rotate-45 rounded-[2px] bg-[#F59E0B] ring-4 ring-white" />}
-      {kind === 'then' && <span className="size-3 rounded-full bg-[#89C540] ring-4 ring-white" />}
+      {kind === 'when' && <span className="size-3.5 rounded-full border-2 border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--page-background-color,#fff)]" />}
+      {kind === 'if' && <span className="size-3 rotate-45 rounded-[2px] bg-[color:var(--yellow-60-fill,#F59E0B)] ring-4 ring-[color:var(--page-background-color,#fff)]" />}
+      {kind === 'then' && <span className="size-3 rounded-full bg-[color:var(--lime-50,#89C540)] ring-4 ring-[color:var(--page-background-color,#fff)]" />}
     </span>
   );
 }
@@ -63,7 +63,7 @@ function Block({ kind, children, actions, sub }: { kind: Kind; children: React.R
       <Marker kind={kind} />
       <div className={'min-w-0 flex-1 rounded-lg px-2.5 py-1 transition-colors ' + TINT[kind].row}>
         <div className="flex items-start gap-3">
-          <div className="flex min-w-0 flex-1 flex-wrap items-baseline gap-x-2 gap-y-0.5 text-[15px] leading-8 text-[#7B8FA5]">{children}</div>
+          <div className="flex min-w-0 flex-1 flex-wrap items-baseline gap-x-2 gap-y-0.5 text-[15px] leading-8 text-[color:var(--detail-text-muted,#7B8FA5)]">{children}</div>
           {actions && <div className="flex flex-shrink-0 items-center gap-1 pt-1 opacity-0 transition-opacity group-hover/block:opacity-100 focus-within:opacity-100">{actions}</div>}
         </div>
         {sub}
@@ -74,16 +74,16 @@ function Block({ kind, children, actions, sub }: { kind: Kind; children: React.R
 
 const RowBtn = ({ onClick, title, children, danger }: { onClick: () => void; title: string; children: React.ReactNode; danger?: boolean }) => (
   <button type="button" onClick={onClick} title={title}
-    className={'flex size-7 items-center justify-center rounded-md transition-colors ' + (danger ? 'text-[#98A2B3] hover:bg-[#FEF2F2] hover:text-[#DC2626]' : 'text-[#98A2B3] hover:bg-white hover:text-[#364658]')}>
+    className={'flex size-7 items-center justify-center rounded-md transition-colors ' + (danger ? 'text-[color:var(--detail-text-faint,#98A2B3)] hover:bg-[color:var(--detail-tag-danger-bg,#FEF2F2)] hover:text-[color:var(--detail-tag-danger-text,#DC2626)]' : 'text-[color:var(--detail-text-faint,#98A2B3)] hover:bg-[color:var(--page-background-color,#fff)] hover:text-[color:var(--detail-text,#364658)]')}>
     {children}
   </button>
 );
 const RowAdd = ({ onClick, children }: { onClick: () => void; children: React.ReactNode }) => (
-  <button type="button" onClick={onClick} className="inline-flex h-7 items-center gap-1 rounded-md px-2 text-[12px] font-medium text-[#64748B] transition-colors hover:bg-white hover:text-[#364658]">
+  <button type="button" onClick={onClick} className="inline-flex h-7 items-center gap-1 rounded-md px-2 text-[12px] font-medium text-[color:var(--detail-text-secondary,#64748B)] transition-colors hover:bg-[color:var(--page-background-color,#fff)] hover:text-[color:var(--detail-text,#364658)]">
     <Plus size={13} /> {children}
   </button>
 );
-const Sep = () => <span className="mx-0.5 h-4 w-px bg-[#DFE5ED]" />;
+const Sep = () => <span className="mx-0.5 h-4 w-px bg-[color:var(--neutral-lighter,#DFE5ED)]" />;
 
 // ── the "What happens next" menu ────────────────────────────────────────────
 
@@ -117,50 +117,50 @@ function StepMenu({ anchor, onPick, onClose }: { anchor: DOMRect; onPick: (p: Pi
   let last = '';
   return createPortal(
     <div ref={ref} style={{ top, left }} className="fixed z-[10060] flex items-start gap-2">
-      <div className="w-[340px] rounded-xl border border-[#DFE5ED] bg-white p-2.5 shadow-[0_12px_32px_rgba(15,23,42,0.14)]">
-        <div className="px-1 pb-2 text-[13px] font-semibold text-[#364658]">What happens next</div>
+      <div className="w-[340px] rounded-xl border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] p-2.5 shadow-[0_12px_32px_rgba(15,23,42,0.14)]">
+        <div className="px-1 pb-2 text-[13px] font-semibold text-[color:var(--detail-text,#364658)]">What happens next</div>
         <div className="relative mb-2">
-          <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-[#98A2B3]" />
+          <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-[color:var(--detail-text-faint,#98A2B3)]" />
           <input autoFocus value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search"
-            className="h-9 w-full rounded-lg border border-[#3D8BD0] bg-white pl-9 pr-3 text-[13px] text-[#364658] outline-none ring-2 ring-[#3D8BD0]/15 placeholder:text-[#98A2B3]" />
+            className="h-9 w-full rounded-lg border border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--page-background-color,#fff)] pl-9 pr-3 text-[13px] text-[color:var(--detail-text,#364658)] outline-none ring-2 ring-[color:var(--detail-accent,#3D8BD0)]/15 placeholder:text-[color:var(--detail-text-faint,#98A2B3)]" />
         </div>
         {!q && (
           <div className="mb-1 flex items-center gap-1.5 px-1 pb-1">
-            <span className="text-[11px] text-[#98A2B3]">Quick</span>
+            <span className="text-[11px] text-[color:var(--detail-text-faint,#98A2B3)]">Quick</span>
             {QUICK.map((c) => (
               <button key={c.type} type="button" onClick={() => onPick({ what: 'action', type: c.type })}
-                className="inline-flex h-7 items-center gap-1 rounded-full border border-[#DFE5ED] px-2.5 text-[12px] font-medium text-[#364658] hover:bg-[#F5F7FA]">
+                className="inline-flex h-7 items-center gap-1 rounded-full border border-[color:var(--detail-border,#DFE5ED)] px-2.5 text-[12px] font-medium text-[color:var(--detail-text,#364658)] hover:bg-[color:var(--detail-surface,#F5F7FA)]">
                 {c.icon}{c.label}
               </button>
             ))}
           </div>
         )}
-        {items.length === 0 && <div className="px-2 py-4 text-center text-[12px] text-[#98A2B3]">Nothing matches “{q}”</div>}
+        {items.length === 0 && <div className="px-2 py-4 text-center text-[12px] text-[color:var(--detail-text-faint,#98A2B3)]">Nothing matches “{q}”</div>}
         {items.map((m) => {
           const head = m.section !== last ? m.section : null;
           last = m.section;
-          const tone = m.pick.what === 'condition' ? 'bg-[#FDEFD9] text-[#D97706]' : 'bg-[#E7F4D9] text-[#4D8A1A]';
+          const tone = m.pick.what === 'condition' ? 'bg-[color:var(--detail-tag-warning-bg,#FDEFD9)] text-[color:var(--orange-50,#D97706)]' : 'bg-[color:var(--detail-tag-success-bg,#E7F4D9)] text-[color:var(--lime-70,#4D8A1A)]';
           return (
             <div key={m.key}>
-              {head && <div className="px-1.5 pb-1 pt-2 text-[11px] font-medium text-[#98A2B3]">{head}</div>}
+              {head && <div className="px-1.5 pb-1 pt-2 text-[11px] font-medium text-[color:var(--detail-text-faint,#98A2B3)]">{head}</div>}
               <button type="button" onMouseEnter={() => setHover(m)} onMouseLeave={() => setHover(null)} onClick={() => onPick(m.pick)}
-                className="flex w-full items-center gap-3 rounded-lg px-2 py-2 text-left transition-colors hover:bg-[#F5F7FA]">
+                className="flex w-full items-center gap-3 rounded-lg px-2 py-2 text-left transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]">
                 <span className={'flex size-8 flex-shrink-0 items-center justify-center rounded-lg ' + tone}>{m.icon}</span>
                 <span className="min-w-0 flex-1">
-                  <span className="block text-[13px] font-medium text-[#364658]">{m.label}</span>
-                  <span className="block truncate text-[11px] text-[#7B8FA5]">{m.hint}</span>
+                  <span className="block text-[13px] font-medium text-[color:var(--detail-text,#364658)]">{m.label}</span>
+                  <span className="block truncate text-[11px] text-[color:var(--detail-text-muted,#7B8FA5)]">{m.hint}</span>
                 </span>
-                <span className="rounded bg-[#F1F5F9] px-1.5 text-[10px] text-[#64748B]">{m.tag}</span>
-                <ChevronRight size={14} className="text-[#98A2B3]" />
+                <span className="rounded bg-[color:var(--detail-segment-active-bg,#F1F5F9)] px-1.5 text-[10px] text-[color:var(--detail-text-secondary,#64748B)]">{m.tag}</span>
+                <ChevronRight size={14} className="text-[color:var(--detail-text-faint,#98A2B3)]" />
               </button>
             </div>
           );
         })}
       </div>
       {hover && (
-        <div className="mt-[88px] w-[240px] rounded-lg border border-[#DFE5ED] bg-white p-3 shadow-[0_8px_24px_rgba(15,23,42,0.1)]">
-          <div className="text-[13px] font-semibold text-[#364658]">{hover.pick.what === 'condition' ? 'Condition' : 'Action'}</div>
-          <p className="mt-1 text-[12px] leading-[1.55] text-[#64748B]">{hover.detail}</p>
+        <div className="mt-[88px] w-[240px] rounded-lg border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] p-3 shadow-[0_8px_24px_rgba(15,23,42,0.1)]">
+          <div className="text-[13px] font-semibold text-[color:var(--detail-text,#364658)]">{hover.pick.what === 'condition' ? 'Condition' : 'Action'}</div>
+          <p className="mt-1 text-[12px] leading-[1.55] text-[color:var(--detail-text-secondary,#64748B)]">{hover.detail}</p>
         </div>
       )}
     </div>,
@@ -175,9 +175,9 @@ function Gap({ onOpen, disabled }: { onOpen: (r: DOMRect) => void; disabled?: bo
     /* Opens up in place, pushing the blocks below down — it never sits on top of a block. */
     <div className="group/gap relative flex h-3 items-center overflow-hidden transition-[height] duration-150 hover:h-10">
       <button type="button" onClick={(e) => onOpen(e.currentTarget.getBoundingClientRect())}
-        className="relative z-[2] flex h-8 w-full items-center gap-2 rounded-lg pr-3 opacity-0 transition-opacity hover:bg-[#EEF2F6] group-hover/gap:opacity-100">
-        <span className="flex h-8 w-5 flex-shrink-0 items-center justify-center"><span className="flex size-5 items-center justify-center rounded-full border border-[#CBD5E1] bg-white text-[#64748B]"><Plus size={11} /></span></span>
-        <span className="text-[12px] font-medium text-[#64748B]">Add step here</span>
+        className="relative z-[2] flex h-8 w-full items-center gap-2 rounded-lg pr-3 opacity-0 transition-opacity hover:bg-[color:var(--detail-segment-active-bg,#EEF2F6)] group-hover/gap:opacity-100">
+        <span className="flex h-8 w-5 flex-shrink-0 items-center justify-center"><span className="flex size-5 items-center justify-center rounded-full border border-[color:var(--detail-border,#CBD5E1)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text-secondary,#64748B)]"><Plus size={11} /></span></span>
+        <span className="text-[12px] font-medium text-[color:var(--detail-text-secondary,#64748B)]">Add step here</span>
       </button>
     </div>
   );
@@ -248,7 +248,7 @@ export function FormRuleLinearView({ api, side }: { api: LinearApi; side: React.
     return (
       <input value={v} onChange={(e) => onChange([e.target.value])} placeholder="type a value" size={Math.max(10, v.length + 1)}
         type={f.kind === 'number' ? 'number' : f.kind === 'date' ? 'date' : 'text'}
-        className={'border-b border-dashed bg-transparent align-baseline text-[15px] font-medium leading-7 text-[#1D2A3E] placeholder:font-normal placeholder:text-[#98A2B3] focus:border-solid focus:outline-none ' + (invalid ? 'border-[#F25C4E]' : 'border-[#A5BAD0] focus:border-[#3D8BD0]')} />
+        className={'border-b border-dashed bg-transparent align-baseline text-[15px] font-medium leading-7 text-[color:var(--page-text-color,#1D2A3E)] placeholder:font-normal placeholder:text-[color:var(--detail-text-faint,#98A2B3)] focus:border-solid focus:outline-none ' + (invalid ? 'border-[color:var(--red-50,#F25C4E)]' : 'border-[color:var(--border-color-hover,#A5BAD0)] focus:border-[color:var(--detail-accent,#3D8BD0)]')} />
     );
   };
 
@@ -274,11 +274,11 @@ export function FormRuleLinearView({ api, side }: { api: LinearApi; side: React.
 
   return (
     <div className="flex min-h-0 flex-1">
-      <div className="min-h-0 flex-1 overflow-y-auto bg-[#FAFBFC] bg-[radial-gradient(#E2E8F0_1px,transparent_1px)] [background-size:18px_18px]">
+      <div className="min-h-0 flex-1 overflow-y-auto bg-[color:var(--detail-surface,#FAFBFC)] bg-[radial-gradient(#E2E8F0_1px,transparent_1px)] [background-size:18px_18px]">
         <div className="mx-auto w-full max-w-[760px] px-6 py-10">
           <div className="relative">
             {/* the rail */}
-            <span className="absolute bottom-7 left-[9.5px] top-4 w-px bg-[#CBD5E1]" />
+            <span className="absolute bottom-7 left-[9.5px] top-4 w-px bg-[color:var(--border-color-hover,#CBD5E1)]" />
 
             {/* WHEN */}
             <Block kind="when"
@@ -314,14 +314,14 @@ export function FormRuleLinearView({ api, side }: { api: LinearApi; side: React.
                     sub={grp.conditions.length > 1 && (
                       <div className="pb-1">
                         {grp.conditions.slice(1).map((cnd) => (
-                          <div key={cnd.id} className="group/sub flex items-baseline gap-2 pl-[86px] text-[15px] leading-8 text-[#7B8FA5]">
+                          <div key={cnd.id} className="group/sub flex items-baseline gap-2 pl-[86px] text-[15px] leading-8 text-[color:var(--detail-text-muted,#7B8FA5)]">
                             <button type="button" onClick={() => setGroupJoin(grp.id, flip(join))} title="Switch and / or for this group"
-                              className="inline-flex translate-y-[-1px] items-center gap-0.5 rounded-md bg-[#F1F5F9] px-1.5 py-[2px] text-[10px] font-semibold uppercase tracking-wider text-[#64748B] hover:bg-[#E2E8F0]">
+                              className="inline-flex translate-y-[-1px] items-center gap-0.5 rounded-md bg-[color:var(--detail-segment-active-bg,#F1F5F9)] px-1.5 py-[2px] text-[10px] font-semibold uppercase tracking-wider text-[color:var(--detail-text-secondary,#64748B)] hover:bg-[color:var(--neutral-lighter,#E2E8F0)]">
                               {join} <ChevronDown size={10} />
                             </button>
                             <span className="flex min-w-0 flex-1 flex-wrap items-baseline gap-x-2">{condWords(grp, cnd)}</span>
                             <button type="button" onClick={() => removeCond(grp.id, cnd.id)} title="Remove condition"
-                              className="flex size-6 flex-shrink-0 items-center justify-center self-center rounded text-[#98A2B3] opacity-0 hover:bg-[#FEF2F2] hover:text-[#DC2626] group-hover/sub:opacity-100">
+                              className="flex size-6 flex-shrink-0 items-center justify-center self-center rounded text-[color:var(--detail-text-faint,#98A2B3)] opacity-0 hover:bg-[color:var(--detail-tag-danger-bg,#FEF2F2)] hover:text-[color:var(--detail-tag-danger-text,#DC2626)] group-hover/sub:opacity-100">
                               <X size={12} />
                             </button>
                           </div>
@@ -366,22 +366,22 @@ export function FormRuleLinearView({ api, side }: { api: LinearApi; side: React.
                     {clashes.length > 0 && (
                       <HoverCard openDelay={120} closeDelay={80}>
                         <HoverCardTrigger asChild>
-                          <button type="button" className="inline-flex items-center gap-1 self-center rounded-full bg-[#FEF2F2] px-2 py-0.5 text-[11px] font-medium leading-4 text-[#DC2626]">
+                          <button type="button" className="inline-flex items-center gap-1 self-center rounded-full bg-[color:var(--detail-tag-danger-bg,#FEF2F2)] px-2 py-0.5 text-[11px] font-medium leading-4 text-[color:var(--detail-tag-danger-text,#DC2626)]">
                             <AlertTriangle size={11} /> {clashes.length} conflict{clashes.length > 1 ? 's' : ''}
                           </button>
                         </HoverCardTrigger>
-                        <HoverCardContent align="start" className="z-[10070] w-[340px] border-[#DFE5ED] p-3">
-                          <div className="mb-2 text-[12px] font-medium text-[#364658]">{clashes.length} conflict{clashes.length > 1 ? 's' : ''} on this action</div>
+                        <HoverCardContent align="start" className="z-[10070] w-[340px] border-[color:var(--detail-border,#DFE5ED)] p-3">
+                          <div className="mb-2 text-[12px] font-medium text-[color:var(--detail-text,#364658)]">{clashes.length} conflict{clashes.length > 1 ? 's' : ''} on this action</div>
                           <div className="flex flex-col gap-2.5">
                             {clashes.map((x) => (
-                              <div key={x.key} className="rounded-md bg-[#F9FAFB] p-2.5">
+                              <div key={x.key} className="rounded-md bg-[color:var(--detail-surface,#F9FAFB)] p-2.5">
                                 <div className="flex items-center gap-1.5">
                                   <span className="text-[11px] font-medium" style={{ color: KIND_TONE[x.kind].fg }}>{x.kind}</span>
-                                  <span className="truncate text-[11px] text-[#64748B]">· {x.other.name}</span>
-                                  <button type="button" onClick={() => openOther(x.other.id)} className="ml-auto flex-shrink-0 text-[#3D8BD0]" title="Open rule"><ArrowUpRight size={12} /></button>
+                                  <span className="truncate text-[11px] text-[color:var(--detail-text-secondary,#64748B)]">· {x.other.name}</span>
+                                  <button type="button" onClick={() => openOther(x.other.id)} className="ml-auto flex-shrink-0 text-[color:var(--page-link-color,#3D8BD0)]" title="Open rule"><ArrowUpRight size={12} /></button>
                                 </div>
-                                <div className="mt-1.5 text-[12px] leading-[1.5] text-[#364658]">This rule: {x.mine.charAt(0).toLowerCase() + x.mine.slice(1)}. They: {x.theirs.charAt(0).toLowerCase() + x.theirs.slice(1)}.</div>
-                                <div className="mt-1 text-[11px] leading-[1.5] text-[#7B8FA5]">{x.outcome}</div>
+                                <div className="mt-1.5 text-[12px] leading-[1.5] text-[color:var(--detail-text,#364658)]">This rule: {x.mine.charAt(0).toLowerCase() + x.mine.slice(1)}. They: {x.theirs.charAt(0).toLowerCase() + x.theirs.slice(1)}.</div>
+                                <div className="mt-1 text-[11px] leading-[1.5] text-[color:var(--detail-text-muted,#7B8FA5)]">{x.outcome}</div>
                               </div>
                             ))}
                           </div>
@@ -397,28 +397,28 @@ export function FormRuleLinearView({ api, side }: { api: LinearApi; side: React.
             {/* Add step, then END */}
             <div className="relative mt-2 flex items-center gap-2">
               <span className="relative z-[1] flex h-8 w-5 flex-shrink-0 items-center justify-center">
-                <span className={'flex size-5 items-center justify-center rounded-full border bg-white ' + (ready ? 'border-[#CBD5E1] text-[#64748B]' : 'border-[#E2E8F0] text-[#CBD5E1]')}><Plus size={11} /></span>
+                <span className={'flex size-5 items-center justify-center rounded-full border bg-[color:var(--page-background-color,#fff)] ' + (ready ? 'border-[color:var(--detail-border,#CBD5E1)] text-[color:var(--detail-text-secondary,#64748B)]' : 'border-[color:var(--detail-border,#E2E8F0)] text-[color:var(--input-placeholder-color,#CBD5E1)]')}><Plus size={11} /></span>
               </span>
               <button type="button" disabled={!ready}
                 onClick={(e) => setMenu({ at: e.currentTarget.getBoundingClientRect(), pos: groups.length + actions.length })}
                 title={ready ? undefined : 'Choose the event, where it runs and who it is for first'}
-                className="flex h-10 flex-1 items-center rounded-lg px-2.5 text-left text-[13px] font-medium text-[#64748B] transition-colors hover:bg-[#EEF2F6] disabled:cursor-not-allowed disabled:text-[#CBD5E1] disabled:hover:bg-transparent">
+                className="flex h-10 flex-1 items-center rounded-lg px-2.5 text-left text-[13px] font-medium text-[color:var(--detail-text-secondary,#64748B)] transition-colors hover:bg-[color:var(--detail-segment-active-bg,#EEF2F6)] disabled:cursor-not-allowed disabled:text-[color:var(--input-placeholder-color,#CBD5E1)] disabled:hover:bg-transparent">
                 {ready ? (actions.length ? 'Add step' : 'Add step — a condition or the first action') : 'Add step — finish the WHEN line first'}
               </button>
             </div>
             <div className="relative flex items-center gap-2 pt-5">
-              <span className="absolute left-[9.5px] top-0 h-5 border-l border-dashed border-[#CBD5E1]" />
-              <span className="flex w-5 justify-center"><span className="size-2 rounded-full bg-[#CBD5E1]" /></span>
-              <span className="text-[10px] font-semibold uppercase tracking-[0.12em] text-[#98A2B3]">End</span>
+              <span className="absolute left-[9.5px] top-0 h-5 border-l border-dashed border-[color:var(--detail-border,#CBD5E1)]" />
+              <span className="flex w-5 justify-center"><span className="size-2 rounded-full bg-[color:var(--border-color-hover,#CBD5E1)]" /></span>
+              <span className="text-[10px] font-semibold uppercase tracking-[0.12em] text-[color:var(--detail-text-faint,#98A2B3)]">End</span>
             </div>
           </div>
 
-          <label className={'mt-8 flex items-center gap-2.5 rounded-lg border border-[#EEF2F6] bg-white px-3 py-2.5 text-[12px] ' + (groups.length ? 'text-[#364658]' : 'text-[#98A2B3]')}>
+          <label className={'mt-8 flex items-center gap-2.5 rounded-lg border border-[color:var(--detail-border-soft,#EEF2F6)] bg-[color:var(--page-background-color,#fff)] px-3 py-2.5 text-[12px] ' + (groups.length ? 'text-[color:var(--detail-text,#364658)]' : 'text-[color:var(--detail-text-faint,#98A2B3)]')}>
             <StatusToggle on={reverse && groups.length > 0} disabled={groups.length === 0} onChange={(v) => set({ reverse: v })} />
             <span className="flex-1">Undo the actions when the conditions stop matching{groups.length ? '' : ' — needs a condition'}</span>
           </label>
 
-          {(errors.conditions || errors.actions) && <p data-form-error className="mt-3 text-[11px] text-[#F25C4E]">{errors.conditions || errors.actions}</p>}
+          {(errors.conditions || errors.actions) && <p data-form-error className="mt-3 text-[11px] text-[color:var(--red-50,#F25C4E)]">{errors.conditions || errors.actions}</p>}
           {banner && <div className="mt-4">{banner}</div>}
         </div>
       </div>

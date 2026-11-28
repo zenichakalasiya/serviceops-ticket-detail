@@ -46,34 +46,34 @@ const newField = (kind: FieldKind, taken: FormField[]): FormField => {
 
 /** How a field will look on the form — a still, not a working control. */
 function FieldPreview({ f }: { f: FormField }) {
-  const box = 'flex h-9 w-full items-center rounded border border-[#DFE5ED] bg-white px-3 text-[13px] text-[#B0BAC7]';
+  const box = 'flex h-9 w-full items-center rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-3 text-[13px] text-[color:var(--input-placeholder-color,#B0BAC7)]';
   const hint = f.placeholder;
   switch (f.kind) {
     case 'textarea': return <div className={`${box} h-[72px] items-start pt-2`}>{hint}</div>;
     case 'richtext': return (
-      <div className="overflow-hidden rounded border border-[#DFE5ED] bg-white">
-        <div className="flex h-7 items-center gap-2.5 border-b border-[#EEF2F6] bg-[#F9FAFB] px-2.5 text-[12px] font-semibold text-[#98A2B3]"><span>B</span><span className="italic">I</span><span className="underline">U</span></div>
-        <div className="h-[52px] px-3 pt-1.5 text-[13px] text-[#B0BAC7]">{hint}</div>
+      <div className="overflow-hidden rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)]">
+        <div className="flex h-7 items-center gap-2.5 border-b border-[color:var(--detail-border-soft,#EEF2F6)] bg-[color:var(--detail-surface,#F9FAFB)] px-2.5 text-[12px] font-semibold text-[color:var(--detail-text-faint,#98A2B3)]"><span>B</span><span className="italic">I</span><span className="underline">U</span></div>
+        <div className="h-[52px] px-3 pt-1.5 text-[13px] text-[color:var(--input-placeholder-color,#B0BAC7)]">{hint}</div>
       </div>
     );
-    case 'checkbox': return <div className="flex h-9 items-center gap-2 text-[13px] text-[#64748B]"><span className="size-4 rounded-[4px] border border-[#CBD5E1] bg-white" />{hint || f.label}</div>;
+    case 'checkbox': return <div className="flex h-9 items-center gap-2 text-[13px] text-[color:var(--detail-text-secondary,#64748B)]"><span className="size-4 rounded-[4px] border border-[color:var(--detail-border,#CBD5E1)] bg-[color:var(--page-background-color,#fff)]" />{hint || f.label}</div>;
     case 'radio': return (
-      <div className="flex h-9 flex-wrap items-center gap-x-4 text-[13px] text-[#64748B]">
-        {(f.options ?? []).slice(0, 3).map((o) => <span key={o} className="flex items-center gap-1.5"><span className="size-4 rounded-full border border-[#CBD5E1] bg-white" />{o}</span>)}
+      <div className="flex h-9 flex-wrap items-center gap-x-4 text-[13px] text-[color:var(--detail-text-secondary,#64748B)]">
+        {(f.options ?? []).slice(0, 3).map((o) => <span key={o} className="flex items-center gap-1.5"><span className="size-4 rounded-full border border-[color:var(--detail-border,#CBD5E1)] bg-[color:var(--page-background-color,#fff)]" />{o}</span>)}
       </div>
     );
-    case 'attachment': return <div className="flex h-9 items-center justify-center gap-2 rounded border border-dashed border-[#CBD5E1] bg-white text-[12px] text-[#7B8FA5]"><Paperclip size={13} /> Drop files or browse</div>;
+    case 'attachment': return <div className="flex h-9 items-center justify-center gap-2 rounded border border-dashed border-[color:var(--detail-border,#CBD5E1)] bg-[color:var(--page-background-color,#fff)] text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]"><Paperclip size={13} /> Drop files or browse</div>;
     case 'dropdown': case 'multiselect': case 'user': case 'dependent': case 'api': case 'dynamic':
-      return <div className={`${box} justify-between`}><span className="truncate">{hint}</span><ChevronDown size={14} className="flex-shrink-0 text-[#B0BAC7]" /></div>;
-    case 'date': return <div className={`${box} justify-between`}><span>{hint}</span><Calendar size={14} className="text-[#B0BAC7]" /></div>;
+      return <div className={`${box} justify-between`}><span className="truncate">{hint}</span><ChevronDown size={14} className="flex-shrink-0 text-[color:var(--input-placeholder-color,#B0BAC7)]" /></div>;
+    case 'date': return <div className={`${box} justify-between`}><span>{hint}</span><Calendar size={14} className="text-[color:var(--input-placeholder-color,#B0BAC7)]" /></div>;
     default: return <div className={box}>{hint}</div>;
   }
 }
 
 const NO_RULES: FormRule[] = [];
-const tb = 'flex size-8 items-center justify-center rounded text-[#1D2A3E] transition-colors hover:bg-white hover:text-[#1D2A3E] disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent';
+const tb = 'flex size-8 items-center justify-center rounded text-[color:var(--page-text-color,#1D2A3E)] transition-colors hover:bg-[color:var(--page-background-color,#fff)] hover:text-[color:var(--page-text-color,#1D2A3E)] disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent';
 /** The field's toolbar is two light-blue TABS attached to the top of its outline (the product's look). */
-const TAB = 'flex h-10 items-center rounded-t-lg bg-[#EAF2FB] px-1.5';
+const TAB = 'flex h-10 items-center rounded-t-lg bg-[color:var(--detail-pill-bg,#EAF2FB)] px-1.5';
 
 /** A toolbar button whose name shows at once — every control here is a glyph. */
 function TipBtn({ tip, children, ...p }: React.ButtonHTMLAttributes<HTMLButtonElement> & { tip: string }) {
@@ -173,12 +173,12 @@ export function AdminFormBuilder({ fields, onFields, rules = NO_RULES, onCreateR
   return (
     <div className="flex min-h-[560px] items-start">
       {/* Palette */}
-      <aside className="sticky top-4 w-[240px] flex-shrink-0 border-r border-[#E5E7EB] pr-3">
-        <div className="px-2 pb-1 text-[13px] font-semibold text-[#3D8BD0]">Custom Fields</div>
-        <p className="px-2 pb-2 text-[12px] text-[#98A2B3]">Click or drag onto the form</p>
+      <aside className="sticky top-4 w-[240px] flex-shrink-0 border-r border-[color:var(--detail-border,#E5E7EB)] pr-3">
+        <div className="px-2 pb-1 text-[13px] font-semibold text-[color:var(--detail-accent,#3D8BD0)]">Custom Fields</div>
+        <p className="px-2 pb-2 text-[12px] text-[color:var(--detail-text-faint,#98A2B3)]">Click or drag onto the form</p>
         {PALETTE_GROUPS.map((g) => (
           <div key={g.title} className="mb-1.5">
-            <div className="px-2 pb-1 pt-2 text-[12px] text-[#7B8FA5]">{g.title}</div>
+            <div className="px-2 pb-1 pt-2 text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">{g.title}</div>
             {g.kinds.map((k) => (
               <button
                 key={k}
@@ -186,11 +186,11 @@ export function AdminFormBuilder({ fields, onFields, rules = NO_RULES, onCreateR
                 draggable
                 onDragStart={(e) => { e.dataTransfer.setData('text/form-kind', k); e.dataTransfer.effectAllowed = 'copy'; }}
                 onClick={() => insert(k, null)}
-                className="group flex h-8 w-full items-center gap-2.5 rounded px-2 text-left text-[13px] text-[#364658] transition-colors hover:bg-[#F5F7FA]"
+                className="group flex h-8 w-full items-center gap-2.5 rounded px-2 text-left text-[13px] text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]"
               >
-                <span className="flex-shrink-0 text-[#3D8BD0]">{KIND_ICON[k]}</span>
+                <span className="flex-shrink-0 text-[color:var(--detail-accent,#3D8BD0)]">{KIND_ICON[k]}</span>
                 <span className="flex-1 truncate">{kindLabel(k)}</span>
-                <Grip size={14} className="cursor-grab text-[#CBD5E1] group-hover:text-[#98A2B3]" />
+                <Grip size={14} className="cursor-grab text-[color:var(--input-placeholder-color,#CBD5E1)] group-hover:text-[color:var(--detail-text-faint,#98A2B3)]" />
               </button>
             ))}
           </div>
@@ -204,12 +204,12 @@ export function AdminFormBuilder({ fields, onFields, rules = NO_RULES, onCreateR
         onDrop={(e) => onDrop(e, null)}
       >
         <div className="mb-3 flex items-baseline gap-2">
-          <h2 className="text-[15px] font-semibold text-[#1D2A3E]">{title}</h2>
-          <span className="text-[12px] text-[#98A2B3]">{fields.length} fields</span>
+          <h2 className="text-[15px] font-semibold text-[color:var(--page-text-color,#1D2A3E)]">{title}</h2>
+          <span className="text-[12px] text-[color:var(--detail-text-faint,#98A2B3)]">{fields.length} fields</span>
         </div>
 
         {fields.length === 0 ? (
-          <div className="flex h-[300px] items-center justify-center rounded-lg border border-dashed border-[#CBD5E1] text-[13px] text-[#7B8FA5]">
+          <div className="flex h-[300px] items-center justify-center rounded-lg border border-dashed border-[color:var(--detail-border,#CBD5E1)] text-[13px] text-[color:var(--detail-text-muted,#7B8FA5)]">
             Drag a field type here to start the form
           </div>
         ) : (
@@ -229,9 +229,9 @@ export function AdminFormBuilder({ fields, onFields, rules = NO_RULES, onCreateR
                   onDragLeave={() => setOverId((o) => (o === f.id ? null : o))}
                   onDrop={(e) => { e.stopPropagation(); onDrop(e, f.id); }}
                   onDoubleClick={() => setEditId(f.id)}
-                  className={`group relative rounded-lg border border-dashed px-3 pb-3 pt-2.5 transition-colors focus-within:border-[#CBD5E1] hover:border-[#CBD5E1] ${full ? 'col-span-2' : ''} ${flash === f.id ? '!border-solid !border-[#3D8BD0] bg-[#F5FAFF]' : 'border-transparent'} ${dragId === f.id ? 'opacity-40' : ''}`}
+                  className={`group relative rounded-lg border border-dashed px-3 pb-3 pt-2.5 transition-colors focus-within:border-[color:var(--detail-border,#CBD5E1)] hover:border-[color:var(--detail-border,#CBD5E1)] ${full ? 'col-span-2' : ''} ${flash === f.id ? '!border-solid !border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--detail-surface,#F5FAFF)]' : 'border-transparent'} ${dragId === f.id ? 'opacity-40' : ''}`}
                 >
-                  {over && <span className="absolute -top-[7px] left-3 right-3 h-0.5 rounded bg-[#3D8BD0]" />}
+                  {over && <span className="absolute -top-[7px] left-3 right-3 h-0.5 rounded bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)]" />}
 
                   {/* Hover toolbar — two tabs sitting on the outline's top edge, right-aligned. */}
                   <div className="pointer-events-none absolute bottom-full right-4 z-10 flex items-end gap-2 opacity-0 transition-opacity group-hover:pointer-events-auto group-hover:opacity-100 group-focus-within:pointer-events-auto group-focus-within:opacity-100">
@@ -239,7 +239,7 @@ export function AdminFormBuilder({ fields, onFields, rules = NO_RULES, onCreateR
                         appears on a field some rule uses, and it opens the read-only rules sidebar. */}
                     {used > 0 && (
                       <button type="button" onClick={() => setPanel({ id: f.id, kind: 'rules' })}
-                        className={`${TAB} gap-2 !px-4 text-[14px] text-[#1D2A3E] transition-colors hover:bg-[#DCEBFA]`}>
+                        className={`${TAB} gap-2 !px-4 text-[14px] text-[color:var(--page-text-color,#1D2A3E)] transition-colors hover:bg-[color:var(--neutral-lighter,#DCEBFA)]`}>
                         <Settings size={16} fill="currentColor" stroke="#EAF2FB" strokeWidth={1.5} /> Show Rules
                       </button>
                     )}
@@ -253,27 +253,27 @@ export function AdminFormBuilder({ fields, onFields, rules = NO_RULES, onCreateR
                       <TipBtn tip="Duplicate" onClick={() => duplicate(f)}><Copy size={16} /></TipBtn>
                       <TipBtn tip="Edit" onClick={() => setEditId(f.id)}><Pencil size={16} /></TipBtn>
                       <TipBtn tip={f.system ? 'System field — it can be moved and edited, not removed' : 'Remove'} disabled={f.system}
-                        onClick={() => remove(f)} className={`${tb} hover:!text-[#DC2626]`}><X size={17} /></TipBtn>
+                        onClick={() => remove(f)} className={`${tb} hover:!text-[color:var(--detail-tag-danger-text,#DC2626)]`}><X size={17} /></TipBtn>
                     </div>
                   </div>
 
                   {f.kind === 'section' ? (
-                    <div className="border-b border-[#E5E7EB] pb-2 pt-1">
-                      <div className="text-[14px] font-semibold text-[#1D2A3E]">{f.label}</div>
-                      {f.helpText && <div className="mt-0.5 text-[12px] text-[#7B8FA5]">{f.helpText}</div>}
+                    <div className="border-b border-[color:var(--detail-border,#E5E7EB)] pb-2 pt-1">
+                      <div className="text-[14px] font-semibold text-[color:var(--page-text-color,#1D2A3E)]">{f.label}</div>
+                      {f.helpText && <div className="mt-0.5 text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">{f.helpText}</div>}
                     </div>
                   ) : f.kind === 'label' ? (
                     <div className="py-1">
-                      <div className="text-[13px] font-medium text-[#364658]">{f.label}</div>
-                      {f.helpText && <div className="mt-0.5 text-[12px] text-[#7B8FA5]">{f.helpText}</div>}
+                      <div className="text-[13px] font-medium text-[color:var(--detail-text,#364658)]">{f.label}</div>
+                      {f.helpText && <div className="mt-0.5 text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">{f.helpText}</div>}
                     </div>
                   ) : (
                     <>
                       <div className="mb-2 flex h-6 items-center gap-2">
-                        <span className="truncate text-[14px] text-[#7B8FA5]">{f.label}{f.required && <span className="text-[#F25C4E]">*</span>}</span>
+                        <span className="truncate text-[14px] text-[color:var(--detail-text-muted,#7B8FA5)]">{f.label}{f.required && <span className="text-[color:var(--red-50,#F25C4E)]">*</span>}</span>
                       </div>
                       <FieldPreview f={f} />
-                      {f.helpText && <p className="mt-1 text-[12px] text-[#7B8FA5]">{f.helpText}</p>}
+                      {f.helpText && <p className="mt-1 text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">{f.helpText}</p>}
                     </>
                   )}
                 </div>
@@ -302,15 +302,15 @@ export function AdminFormBuilder({ fields, onFields, rules = NO_RULES, onCreateR
 
       {pendingRemove && (
         <div className="fixed inset-0 z-[10050] flex items-center justify-center bg-black/30" onMouseDown={() => setPendingRemove(null)}>
-          <div className="w-[420px] rounded-lg bg-white p-5 shadow-xl" onMouseDown={(e) => e.stopPropagation()}>
-            <h3 className="text-[15px] font-semibold text-[#364658]">Remove “{pendingRemove.label}”?</h3>
-            <p className="mt-1.5 text-[13px] leading-[1.6] text-[#64748B]">
+          <div className="w-[420px] rounded-lg bg-[color:var(--page-background-color,#fff)] p-5 shadow-xl" onMouseDown={(e) => e.stopPropagation()}>
+            <h3 className="text-[15px] font-semibold text-[color:var(--detail-text,#364658)]">Remove “{pendingRemove.label}”?</h3>
+            <p className="mt-1.5 text-[13px] leading-[1.6] text-[color:var(--detail-text-secondary,#64748B)]">
               {rulesUsing(pendingRemove.id).length} form rule{rulesUsing(pendingRemove.id).length > 1 ? 's use' : ' uses'} this field:{' '}
-              <span className="text-[#364658]">{rulesUsing(pendingRemove.id).map((r) => r.name).join(', ')}</span>. They will stop matching it.
+              <span className="text-[color:var(--detail-text,#364658)]">{rulesUsing(pendingRemove.id).map((r) => r.name).join(', ')}</span>. They will stop matching it.
             </p>
             <div className="mt-5 flex justify-end gap-2">
-              <button type="button" onClick={() => setPendingRemove(null)} className="h-9 rounded border border-[#DFE5ED] bg-white px-4 text-[13px] font-medium text-[#364658] hover:bg-[#F9FAFB]">Keep field</button>
-              <button type="button" onClick={() => remove(pendingRemove, true)} className="h-9 rounded bg-[#DC2626] px-4 text-[13px] font-medium text-white hover:bg-[#B91C1C]">Remove field</button>
+              <button type="button" onClick={() => setPendingRemove(null)} className="h-9 rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-4 text-[13px] font-medium text-[color:var(--detail-text,#364658)] hover:bg-[color:var(--detail-surface,#F9FAFB)]">Keep field</button>
+              <button type="button" onClick={() => remove(pendingRemove, true)} className="h-9 rounded bg-[color:var(--red-60-fill,#DC2626)] px-4 text-[13px] font-medium text-[color:var(--on-fill,#fff)] hover:bg-[color:var(--red-70-fill,#B91C1C)]">Remove field</button>
             </div>
           </div>
         </div>

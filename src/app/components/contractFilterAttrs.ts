@@ -43,9 +43,9 @@ export const CONTRACT_FILTER_ATTRS: Attr[] = [
   { key: 'contractSignedOn', label: 'Last Signed Date', icon: CalendarDays, type: 'date' },
   /* The module's own three states, colored the way the Contract detail page colors them. */
   { key: 'status', label: 'Contract Status', icon: CircleDot, type: 'select', options: [
-    { label: 'Active', color: '#22C55E' },
-    { label: 'Not Started', color: '#F59E0B' },
-    { label: 'Expired', color: '#DC2626' },
+    { label: 'Active', color: 'var(--green-50,#22C55E)' },
+    { label: 'Not Started', color: 'var(--yellow-60,#F59E0B)' },
+    { label: 'Expired', color: 'var(--red-60,#DC2626)' },
   ] },
   { key: 'x_contractNumber', label: 'Contract Number', icon: Hash, type: 'text' },
   /* The detail page's own catalogue — one list, both surfaces, so the filter and the

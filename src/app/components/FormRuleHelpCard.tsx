@@ -65,7 +65,7 @@ const GROUPS: TopicGroup[] = [
     topics: [
       { id: 'conflict', icon: <AlertTriangle size={13} />, title: 'Conflict',
         text: 'A conflict occurs when two rules can apply under overlapping conditions but produce incompatible results, such as showing and hiding an element or enabling and disabling it.',
-        art: <div className="overflow-hidden rounded-md border border-[#E5E9F0] bg-white"><ConflictArt /></div>,
+        art: <div className="overflow-hidden rounded-md border border-[color:var(--detail-border,#E5E9F0)] bg-[color:var(--page-background-color,#fff)]"><ConflictArt /></div>,
         example: 'One rule shows a status field while another hides it under the same conditions.' },
       { id: 'similar', icon: <Copy size={13} />, title: 'Similar Rule',
         text: 'An existing rule already uses the same event and conditions. Consider adding the required actions to that rule instead of creating a separate one.',
@@ -86,7 +86,7 @@ const GROUPS: TopicGroup[] = [
 /* ── Example pictures: mini rule cards drawn like the builder's own rows, static (Zeni, 12 Oct 2026).
       They sit above the example sentence and never replace it. Function declarations, so GROUPS above
       can use them. ── */
-const ART_NOTE = 'mt-1.5 text-[10.5px] leading-[1.4] text-[#64748B]';
+const ART_NOTE = 'mt-1.5 text-[10.5px] leading-[1.4] text-[color:var(--detail-text-secondary,#64748B)]';
 
 /** Similar Rule: an existing rule and yours share the SAME If line; only the Then differs.
     The drawing is SVG (FormRuleArt), shared with the illustrations page; the caption stays text. */
@@ -95,8 +95,8 @@ function SimilarArt() {
     <div aria-hidden="true">
       <SimilarRuleArt />
       <div className={ART_NOTE + ' flex items-center gap-1'}>
-        <span className="size-1.5 flex-shrink-0 rounded-full bg-[#D9A441]" /> Same trigger and conditions
-        <ArrowRight size={11} className="mx-0.5 flex-shrink-0 text-[#94A3B8]" /> add your action to the existing rule
+        <span className="size-1.5 flex-shrink-0 rounded-full bg-[color:var(--yellow-70-fill,#D9A441)]" /> Same trigger and conditions
+        <ArrowRight size={11} className="mx-0.5 flex-shrink-0 text-[color:var(--detail-text-faint,#94A3B8)]" /> add your action to the existing rule
       </div>
     </div>
   );
@@ -119,41 +119,41 @@ function ReverseArt() {
 function TopicRow({ topic, open, onToggle, look }: { topic: Topic; open: boolean; onToggle: () => void; look: HelpLook }) {
   const flat = look === 'lines';
   const pad = flat ? 'px-0' : 'px-3';
-  const shell = look === 'cards' ? 'rounded-lg border bg-white transition-colors ' + (open ? 'border-[#CBD5E1]' : 'border-[#E5E9F0] hover:border-[#CBD5E1]')
-    : look === 'soft' ? 'rounded-lg transition-colors ' + (open ? 'bg-[#F4F6FA]' : 'bg-[#F7F9FC] hover:bg-[#F1F4F9]') : '';
+  const shell = look === 'cards' ? 'rounded-lg border bg-[color:var(--page-background-color,#fff)] transition-colors ' + (open ? 'border-[color:var(--detail-border,#CBD5E1)]' : 'border-[color:var(--detail-border,#E5E9F0)] hover:border-[color:var(--detail-border,#CBD5E1)]')
+    : look === 'soft' ? 'rounded-lg transition-colors ' + (open ? 'bg-[color:var(--detail-surface,#F4F6FA)]' : 'bg-[color:var(--detail-surface,#F7F9FC)] hover:bg-[color:var(--detail-segment-active-bg,#F1F4F9)]') : '';
   /* Soft: a BARE icon, no white tile behind it, sitting close to its title (Zeni, 13 Oct 2026). */
   const soft = look === 'soft';
-  const badge = 'rounded text-[#64748B] ' + (soft ? 'size-4' : look === 'lines' ? 'size-6' : 'size-6 bg-[#F1F5F9]');
+  const badge = 'rounded text-[color:var(--detail-text-secondary,#64748B)] ' + (soft ? 'size-4' : look === 'lines' ? 'size-6' : 'size-6 bg-[color:var(--detail-segment-active-bg,#F1F5F9)]');
   return (
     <div className={shell}>
       <button type="button" onClick={onToggle} aria-expanded={open}
         className={'group flex w-full items-center py-2.5 text-left ' + (soft ? 'gap-2 ' : 'gap-2.5 ') + pad}>
         {/* grey for every topic (Zeni): the guide stays quiet beside the coloured builder */}
         <span className={'flex flex-shrink-0 items-center justify-center ' + badge}>{topic.icon}</span>
-        <span className={'min-w-0 flex-1 text-[13px] text-[#1D2A3E] ' + (open ? 'font-semibold' : 'font-medium')}>{topic.title}</span>
-        <ChevronDown size={15} className={'flex-shrink-0 text-[#94A3B8] transition-transform duration-200 group-hover:text-[#475569] ' + (open ? 'rotate-180' : '')} />
+        <span className={'min-w-0 flex-1 text-[13px] text-[color:var(--page-text-color,#1D2A3E)] ' + (open ? 'font-semibold' : 'font-medium')}>{topic.title}</span>
+        <ChevronDown size={15} className={'flex-shrink-0 text-[color:var(--detail-text-faint,#94A3B8)] transition-transform duration-200 group-hover:text-[color:var(--detail-text-secondary,#475569)] ' + (open ? 'rotate-180' : '')} />
       </button>
       <div className="grid transition-[grid-template-rows] duration-200 ease-out" style={{ gridTemplateRows: open ? '1fr' : '0fr' }}>
         <div className="min-h-0 overflow-hidden">
           {/* the text hangs under the title, clear of the icon */}
-          <div className={'pb-3.5 text-[12.5px] leading-[1.6] text-[#475569] ' + (flat ? 'pl-[34px]' : soft ? 'pl-[36px] pr-3' : 'pl-[46px] pr-3')}>
+          <div className={'pb-3.5 text-[12.5px] leading-[1.6] text-[color:var(--detail-text-secondary,#475569)] ' + (flat ? 'pl-[34px]' : soft ? 'pl-[36px] pr-3' : 'pl-[46px] pr-3')}>
             <p>{topic.text}</p>
             {topic.points && (
               <ul className="mt-2 flex flex-col gap-1.5">
                 {topic.points.map(([label, text]) => (
                   <li key={label} className="flex gap-2">
-                    <span className="mt-[8px] size-1 flex-shrink-0 rounded-full bg-[#94A3B8]" />
-                    <span className="min-w-0 flex-1"><b className="font-semibold text-[#1D2A3E]">{label}:</b> {text}</span>
+                    <span className="mt-[8px] size-1 flex-shrink-0 rounded-full bg-[color:var(--neutral-light,#94A3B8)]" />
+                    <span className="min-w-0 flex-1"><b className="font-semibold text-[color:var(--page-text-color,#1D2A3E)]">{label}:</b> {text}</span>
                   </li>
                 ))}
               </ul>
             )}
             {topic.closing && <p className="mt-2">{topic.closing}</p>}
             {topic.example && (
-              <div className={'mt-2.5 rounded-md px-3 py-2 ' + (look === 'soft' ? 'bg-white' : 'bg-[#F7F9FC]')}>
-                <div className="text-[10.5px] font-semibold uppercase tracking-wider text-[#94A3B8]">Example</div>
+              <div className={'mt-2.5 rounded-md px-3 py-2 ' + (look === 'soft' ? 'bg-[color:var(--page-background-color,#fff)]' : 'bg-[color:var(--detail-surface,#F7F9FC)]')}>
+                <div className="text-[10.5px] font-semibold uppercase tracking-wider text-[color:var(--detail-text-faint,#94A3B8)]">Example</div>
                 {topic.art && <div className="mb-2 mt-1.5">{topic.art}</div>}
-                <p className="mt-0.5 text-[#475569]">{topic.example}</p>
+                <p className="mt-0.5 text-[color:var(--detail-text-secondary,#475569)]">{topic.example}</p>
               </div>
             )}
           </div>
@@ -167,20 +167,20 @@ function TopicRow({ topic, open, onToggle, look }: { topic: Topic; open: boolean
  *  own (Zeni, 12 Oct 2026 — it was one-at-a-time with only the first open earlier the same day). */
 export function FormRuleHelpSections({ onWatch, look = 'grouped', watchOnTop = true }: { onWatch: () => void; look?: HelpLook; watchOnTop?: boolean }) {
   const [shut, setShut] = useState<string[]>([]);
-  const list = look === 'grouped' ? 'divide-y divide-[#EEF2F6] rounded-lg border border-[#E5E9F0] bg-white'
-    : look === 'lines' ? 'divide-y divide-[#EEF2F6] border-y border-[#EEF2F6]'
+  const list = look === 'grouped' ? 'divide-y divide-[color:var(--detail-border-soft,#EEF2F6)] rounded-lg border border-[color:var(--detail-border,#E5E9F0)] bg-[color:var(--page-background-color,#fff)]'
+    : look === 'lines' ? 'divide-y divide-[color:var(--detail-border-soft,#EEF2F6)] border-y border-[color:var(--detail-border-soft,#EEF2F6)]'
     : look === 'soft' ? 'flex flex-col gap-1.5' : 'flex flex-col gap-2';
   return (
     <>
     {/* The video is the FIRST thing in the guide, as a card (Zeni, 26 Oct 2026) — it was a link at the foot. */}
-    {watchOnTop && <div className="mb-4 flex items-center gap-3 rounded-lg border border-[#D6E6F5] bg-[#F3F8FD] p-3">
-      <span className="flex size-9 flex-shrink-0 items-center justify-center rounded-full bg-white text-[#3D8BD0] shadow-sm"><PlayIcon size={18} /></span>
+    {watchOnTop && <div className="mb-4 flex items-center gap-3 rounded-lg border border-[color:var(--detail-border,#D6E6F5)] bg-[color:var(--detail-surface,#F3F8FD)] p-3">
+      <span className="flex size-9 flex-shrink-0 items-center justify-center rounded-full bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-accent,#3D8BD0)] shadow-sm"><PlayIcon size={18} /></span>
       <div className="min-w-0 flex-1">
-        <div className="text-[13px] font-semibold text-[#1D2A3E]">New to form rules?</div>
-        <div className="truncate text-[12px] text-[#64748B]">See how a rule is built in 1 min.</div>
+        <div className="text-[13px] font-semibold text-[color:var(--page-text-color,#1D2A3E)]">New to form rules?</div>
+        <div className="truncate text-[12px] text-[color:var(--detail-text-secondary,#64748B)]">See how a rule is built in 1 min.</div>
       </div>
       <button type="button" onClick={onWatch}
-        className="inline-flex h-8 flex-shrink-0 items-center gap-1.5 rounded border border-[#3D8BD0] bg-white px-3 text-[12px] font-medium text-[#3D8BD0] transition-colors hover:bg-[#EBF5FF]">
+        className="inline-flex h-8 flex-shrink-0 items-center gap-1.5 rounded border border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--page-background-color,#fff)] px-3 text-[12px] font-medium text-[color:var(--detail-accent,#3D8BD0)] transition-colors hover:bg-[color:var(--detail-pill-bg,#EBF5FF)]">
         <PlayIcon size={14} /> Watch video
       </button>
     </div>}
@@ -189,12 +189,12 @@ export function FormRuleHelpSections({ onWatch, look = 'grouped', watchOnTop = t
         the heading PINS to the top of the guide while its section scrolls. */}
     <div className="flex flex-col gap-5">
       {GROUPS.map((g, i) => (
-        <section key={g.title} className={i ? 'border-t border-[#E5E9F0] pt-3' : ''}>
-          <div className="sticky top-0 z-10 -mx-4 flex items-center gap-2 bg-white px-4 py-2">
-            <span className="flex size-6 flex-shrink-0 items-center justify-center rounded bg-[#1D2A3E] text-white">{g.icon}</span>
-            <h3 className="min-w-0 flex-1 text-[15px] font-semibold text-[#1D2A3E]">{g.title}</h3>
+        <section key={g.title} className={i ? 'border-t border-[color:var(--detail-border,#E5E9F0)] pt-3' : ''}>
+          <div className="sticky top-0 z-10 -mx-4 flex items-center gap-2 bg-[color:var(--page-background-color,#fff)] px-4 py-2">
+            <span className="flex size-6 flex-shrink-0 items-center justify-center rounded bg-[color:var(--tooltip-background-color,#1D2A3E)] text-[color:var(--on-fill,#fff)]">{g.icon}</span>
+            <h3 className="min-w-0 flex-1 text-[15px] font-semibold text-[color:var(--page-text-color,#1D2A3E)]">{g.title}</h3>
           </div>
-          <p className="text-[12.5px] leading-[1.55] text-[#64748B]">{g.intro}</p>
+          <p className="text-[12.5px] leading-[1.55] text-[color:var(--detail-text-secondary,#64748B)]">{g.intro}</p>
           <div className={'mt-3 ' + list}>
             {g.topics.map((t) => (
               <TopicRow key={t.id} topic={t} look={look} open={!shut.includes(t.id)} onToggle={() => setShut((x) => (x.includes(t.id) ? x.filter((i) => i !== t.id) : [...x, t.id]))} />
@@ -207,7 +207,7 @@ export function FormRuleHelpSections({ onWatch, look = 'grouped', watchOnTop = t
     {/* V1 keeps the link at the foot. */}
     {!watchOnTop && (
       <div className="mt-5 flex items-center gap-4 text-[12.5px]">
-        <button type="button" onClick={onWatch} className="inline-flex items-center gap-1 text-[12.5px] font-medium text-[#3D8BD0] hover:underline">
+        <button type="button" onClick={onWatch} className="inline-flex items-center gap-1 text-[12.5px] font-medium text-[color:var(--page-link-color,#3D8BD0)] hover:underline">
           <CirclePlay size={13} /> Watch the 1-min video
         </button>
       </div>
@@ -233,10 +233,10 @@ export function FormRuleHelpCard({ ruleCheck, onWatch, look = 'grouped', watchOn
   const check = ruleCheck(compact);
 
   return (
-    <div className="flex h-full min-h-0 flex-col border-l border-[#DFE5ED] bg-white">
+    <div className="flex h-full min-h-0 flex-col border-l border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)]">
       {/* Rule check first (Zeni, 9 Oct 2026): what the editor found about THIS rule outranks how-to help. */}
       {check && (
-        <div className="flex-shrink-0 border-b border-[#EEF2F6] p-4">
+        <div className="flex-shrink-0 border-b border-[color:var(--detail-border-soft,#EEF2F6)] p-4">
           {check}
         </div>
       )}
@@ -244,8 +244,8 @@ export function FormRuleHelpCard({ ruleCheck, onWatch, look = 'grouped', watchOn
       <div className="flex-shrink-0 px-4 pb-3 pt-3.5">
         {/* The reference's title: a dark accent bar before the words. */}
         <div className="flex items-center gap-2">
-          <span className="h-[18px] w-[3px] flex-shrink-0 rounded-full bg-[#1D2A3E]" />
-          <h2 className="min-w-0 flex-1 text-[16px] font-medium text-[#1D2A3E]">Form Rules Guide</h2>
+          <span className="h-[18px] w-[3px] flex-shrink-0 rounded-full bg-[color:var(--tooltip-background-color,#1D2A3E)]" />
+          <h2 className="min-w-0 flex-1 text-[16px] font-medium text-[color:var(--page-text-color,#1D2A3E)]">Form Rules Guide</h2>
         </div>
       </div>
 

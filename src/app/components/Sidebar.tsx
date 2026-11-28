@@ -57,10 +57,10 @@ function AssetsNavItem({ activePage, onNavigate }: { activePage?: string; onNavi
       <NavItem icon={<IconAssets size={20} />} active={sectionActive} title="Assets" disableTooltip />
       {/* Flyout — pl-2 keeps a visual gap while bridging the hover area */}
       <div className="absolute left-full top-0 z-[9999] hidden group-hover:block pl-2">
-        <div className="app-menu w-[210px] bg-white rounded-lg shadow-lg border border-[#DFE5ED] py-1">
+        <div className="app-menu w-[210px] bg-[color:var(--page-background-color,#fff)] rounded-lg shadow-lg border border-[color:var(--detail-border,#DFE5ED)] py-1">
           {ASSET_GROUPS.map((group, gi) => (
             <div key={gi}>
-              {gi > 0 && <div className="my-1 border-t border-[#F0F2F5]" />}
+              {gi > 0 && <div className="my-1 border-t border-[color:var(--detail-border-soft,#F0F2F5)]" />}
               {group.map((item) => {
                 const page = pageFor(item.label);
                 const isActive = !!page && page === activePage;
@@ -69,10 +69,10 @@ function AssetsNavItem({ activePage, onNavigate }: { activePage?: string; onNavi
                     key={item.label}
                     onClick={() => page && onNavigate?.(page)}
                     className={`w-full px-3 py-2 text-[13px] text-left transition-colors flex items-center gap-2.5 ${
-                      isActive ? 'bg-[#3D8BD0] text-white' : 'hover:bg-[#F5F7FA] text-[#364658]'
+                      isActive ? 'bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] text-[color:var(--on-fill,#fff)]' : 'hover:bg-[color:var(--detail-surface,#F5F7FA)] text-[color:var(--detail-text,#364658)]'
                     }`}
                   >
-                    <span className={`flex-shrink-0 ${isActive ? 'text-white' : 'text-[#6B7280]'}`}>{item.icon}</span>
+                    <span className={`flex-shrink-0 ${isActive ? 'text-[color:var(--on-fill,#fff)]' : 'text-[color:var(--detail-text-secondary,#6B7280)]'}`}>{item.icon}</span>
                     <span>{item.label}</span>
                   </button>
                 );
@@ -101,7 +101,7 @@ function VulnerabilityNavItem({ activePage, onNavigate }: { activePage?: string;
       <NavItem icon={<IconVulnerability size={20} />} active={sectionActive} title="Vulnerability" disableTooltip />
       {/* Flyout — pl-2 keeps a visual gap while bridging the hover area */}
       <div className="absolute left-full top-0 z-[9999] hidden group-hover:block pl-2">
-        <div className="app-menu w-[210px] bg-white rounded-lg shadow-lg border border-[#DFE5ED] py-1">
+        <div className="app-menu w-[210px] bg-[color:var(--page-background-color,#fff)] rounded-lg shadow-lg border border-[color:var(--detail-border,#DFE5ED)] py-1">
           {VULNERABILITY_ITEMS.map((item) => {
             const isActive = !!item.page && item.page === activePage;
             return (
@@ -109,10 +109,10 @@ function VulnerabilityNavItem({ activePage, onNavigate }: { activePage?: string;
                 key={item.label}
                 onClick={() => item.page && onNavigate?.(item.page)}
                 className={`w-full px-3 py-2 text-[13px] text-left transition-colors flex items-center gap-2.5 whitespace-nowrap ${
-                  isActive ? 'bg-[#3D8BD0] text-white' : 'hover:bg-[#F5F7FA] text-[#364658]'
+                  isActive ? 'bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] text-[color:var(--on-fill,#fff)]' : 'hover:bg-[color:var(--detail-surface,#F5F7FA)] text-[color:var(--detail-text,#364658)]'
                 }`}
               >
-                <span className={`flex-shrink-0 ${isActive ? 'text-white' : 'text-[#6B7280]'}`}>{item.icon}</span>
+                <span className={`flex-shrink-0 ${isActive ? 'text-[color:var(--on-fill,#fff)]' : 'text-[color:var(--detail-text-secondary,#6B7280)]'}`}>{item.icon}</span>
                 <span>{item.label}</span>
               </button>
             );
@@ -136,19 +136,19 @@ function VulnerabilityNewNavItem({ activePage, onNavigate }: { activePage?: stri
   const sectionActive = VM_NEW_ITEMS.some((i) => i.page === activePage);
   return (
     <div className="relative group">
-      <NavItem icon={<span className="relative inline-flex"><IconVulnerability size={20} /><span className={`absolute -right-1 -top-1 size-[7px] rounded-full ring-2 ${sectionActive ? 'bg-white ring-[#3D8BD0]' : 'bg-[#3D8BD0] ring-[#f9fafb]'}`} /></span>} active={sectionActive} title="Vulnerability (New)" disableTooltip />
+      <NavItem icon={<span className="relative inline-flex"><IconVulnerability size={20} /><span className={`absolute -right-1 -top-1 size-[7px] rounded-full ring-2 ${sectionActive ? 'bg-[color:var(--page-background-color,#fff)] ring-[color:var(--detail-accent,#3D8BD0)]' : 'bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] ring-[color:var(--detail-border-soft,#f9fafb)]'}`} /></span>} active={sectionActive} title="Vulnerability (New)" disableTooltip />
       <div className="absolute left-full top-0 z-[9999] hidden group-hover:block pl-2">
-        <div className="app-menu w-[210px] bg-white rounded-lg shadow-lg border border-[#DFE5ED] py-1">
-          <div className="flex items-center gap-2 px-3 pb-1.5 pt-1 text-[11px] font-semibold uppercase tracking-wider text-[#7B8FA5]">Vulnerability<span className="rounded-sm bg-[#EBF5FF] px-1.5 py-px text-[10px] font-semibold normal-case tracking-normal text-[#3D8BD0]">New</span></div>
+        <div className="app-menu w-[210px] bg-[color:var(--page-background-color,#fff)] rounded-lg shadow-lg border border-[color:var(--detail-border,#DFE5ED)] py-1">
+          <div className="flex items-center gap-2 px-3 pb-1.5 pt-1 text-[11px] font-semibold uppercase tracking-wider text-[color:var(--detail-text-muted,#7B8FA5)]">Vulnerability<span className="rounded-sm bg-[color:var(--detail-pill-bg,#EBF5FF)] px-1.5 py-px text-[10px] font-semibold normal-case tracking-normal text-[color:var(--detail-accent,#3D8BD0)]">New</span></div>
           {VM_NEW_ITEMS.map((item) => {
             const isActive = item.page === activePage;
             return (
               <button
                 key={item.label}
                 onClick={() => onNavigate?.(item.page)}
-                className={`w-full px-3 py-2 text-[13px] text-left transition-colors flex items-center gap-2.5 whitespace-nowrap ${isActive ? 'bg-[#3D8BD0] text-white' : 'hover:bg-[#F5F7FA] text-[#364658]'}`}
+                className={`w-full px-3 py-2 text-[13px] text-left transition-colors flex items-center gap-2.5 whitespace-nowrap ${isActive ? 'bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] text-[color:var(--on-fill,#fff)]' : 'hover:bg-[color:var(--detail-surface,#F5F7FA)] text-[color:var(--detail-text,#364658)]'}`}
               >
-                <span className={`flex-shrink-0 ${isActive ? 'text-white' : 'text-[#6B7280]'}`}>{item.icon}</span>
+                <span className={`flex-shrink-0 ${isActive ? 'text-[color:var(--on-fill,#fff)]' : 'text-[color:var(--detail-text-secondary,#6B7280)]'}`}>{item.icon}</span>
                 <span>{item.label}</span>
               </button>
             );
@@ -177,7 +177,7 @@ function PatchNavItem({ activePage, onNavigate }: { activePage?: string; onNavig
       <NavItem icon={<IconPatch size={20} />} active={sectionActive} title="Patch" disableTooltip />
       {/* Flyout — pl-2 keeps a visual gap while bridging the hover area */}
       <div className="absolute left-full top-0 z-[9999] hidden group-hover:block pl-2">
-        <div className="app-menu w-[250px] bg-white rounded-lg shadow-lg border border-[#DFE5ED] py-1">
+        <div className="app-menu w-[250px] bg-[color:var(--page-background-color,#fff)] rounded-lg shadow-lg border border-[color:var(--detail-border,#DFE5ED)] py-1">
           {PATCH_ITEMS.map((item) => {
             const isActive = !!item.page && item.page === activePage;
             return (
@@ -185,10 +185,10 @@ function PatchNavItem({ activePage, onNavigate }: { activePage?: string; onNavig
                 key={item.label}
                 onClick={() => item.page && onNavigate?.(item.page)}
                 className={`w-full px-3 py-2 text-[13px] text-left transition-colors flex items-center gap-2.5 whitespace-nowrap ${
-                  isActive ? 'bg-[#3D8BD0] text-white' : 'hover:bg-[#F5F7FA] text-[#364658]'
+                  isActive ? 'bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] text-[color:var(--on-fill,#fff)]' : 'hover:bg-[color:var(--detail-surface,#F5F7FA)] text-[color:var(--detail-text,#364658)]'
                 }`}
               >
-                <span className={`flex-shrink-0 ${isActive ? 'text-white' : 'text-[#6B7280]'}`}>{item.icon}</span>
+                <span className={`flex-shrink-0 ${isActive ? 'text-[color:var(--on-fill,#fff)]' : 'text-[color:var(--detail-text-secondary,#6B7280)]'}`}>{item.icon}</span>
                 <span>{item.label}</span>
               </button>
             );
@@ -216,7 +216,7 @@ function PackageNavItem({ activePage, onNavigate }: { activePage?: string; onNav
       <NavItem icon={<IconPackage size={20} />} active={sectionActive} title="Package" disableTooltip />
       {/* Flyout — pl-2 keeps a visual gap while bridging the hover area */}
       <div className="absolute left-full top-0 z-[9999] hidden group-hover:block pl-2">
-        <div className="app-menu w-[250px] bg-white rounded-lg shadow-lg border border-[#DFE5ED] py-1">
+        <div className="app-menu w-[250px] bg-[color:var(--page-background-color,#fff)] rounded-lg shadow-lg border border-[color:var(--detail-border,#DFE5ED)] py-1">
           {PACKAGE_ITEMS.map((item) => {
             const isActive = !!item.page && item.page === activePage;
             return (
@@ -224,10 +224,10 @@ function PackageNavItem({ activePage, onNavigate }: { activePage?: string; onNav
                 key={item.label}
                 onClick={() => item.page && onNavigate?.(item.page)}
                 className={`w-full px-3 py-2 text-[13px] text-left transition-colors flex items-center gap-2.5 whitespace-nowrap ${
-                  isActive ? 'bg-[#3D8BD0] text-white' : 'hover:bg-[#F5F7FA] text-[#364658]'
+                  isActive ? 'bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] text-[color:var(--on-fill,#fff)]' : 'hover:bg-[color:var(--detail-surface,#F5F7FA)] text-[color:var(--detail-text,#364658)]'
                 }`}
               >
-                <span className={`flex-shrink-0 ${isActive ? 'text-white' : 'text-[#6B7280]'}`}>{item.icon}</span>
+                <span className={`flex-shrink-0 ${isActive ? 'text-[color:var(--on-fill,#fff)]' : 'text-[color:var(--detail-text-secondary,#6B7280)]'}`}>{item.icon}</span>
                 <span>{item.label}</span>
               </button>
             );
@@ -259,7 +259,7 @@ function ComplianceNavItem({ activePage, onNavigate }: { activePage?: string; on
     <div className="relative group">
       <NavItem icon={<ShieldCheck size={20} />} active={sectionActive} title="Compliance" disableTooltip />
       <div className="absolute left-full top-0 z-[9999] hidden group-hover:block pl-2">
-        <div className="app-menu w-[250px] bg-white rounded-lg shadow-lg border border-[#DFE5ED] py-1">
+        <div className="app-menu w-[250px] bg-[color:var(--page-background-color,#fff)] rounded-lg shadow-lg border border-[color:var(--detail-border,#DFE5ED)] py-1">
           {COMPLIANCE_ITEMS.map((item) => {
             const isActive = item.page === activePage;
             return (
@@ -269,10 +269,10 @@ function ComplianceNavItem({ activePage, onNavigate }: { activePage?: string; on
                 title={item.disabled ? 'Not available yet' : undefined}
                 onClick={() => !item.disabled && onNavigate?.(item.page)}
                 className={`w-full px-3 py-2 text-[13px] text-left transition-colors flex items-center gap-2.5 whitespace-nowrap ${
-                  item.disabled ? 'cursor-not-allowed text-[#A0AEC0] opacity-60' : isActive ? 'bg-[#3D8BD0] text-white' : 'hover:bg-[#F5F7FA] text-[#364658]'
+                  item.disabled ? 'cursor-not-allowed text-[color:var(--detail-text-faint,#A0AEC0)] opacity-60' : isActive ? 'bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] text-[color:var(--on-fill,#fff)]' : 'hover:bg-[color:var(--detail-surface,#F5F7FA)] text-[color:var(--detail-text,#364658)]'
                 }`}
               >
-                <span className={`flex-shrink-0 ${isActive ? 'text-white' : 'text-[#6B7280]'}`}>{item.icon}</span>
+                <span className={`flex-shrink-0 ${isActive ? 'text-[color:var(--on-fill,#fff)]' : 'text-[color:var(--detail-text-secondary,#6B7280)]'}`}>{item.icon}</span>
                 <span>{item.label}</span>
               </button>
             );
@@ -298,12 +298,12 @@ function NavItem({ icon, active, onClick, title, disableTooltip }: NavItemProps)
       onClick={onClick}
       className={`flex h-[40px] w-full items-center justify-center transition-colors relative ${
         active
-          ? 'bg-[#3D8BD0]'
-          : 'bg-transparent hover:bg-[#e9ebef]'
+          ? 'bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)]'
+          : 'bg-transparent hover:bg-[color:var(--detail-segment-active-bg,#e9ebef)]'
       }`}
     >
-      {active && <div className="absolute left-0 top-0 bottom-0 w-[3px] bg-[#2d6ca0]" />}
-      <div className={`flex items-center justify-center size-[20px] ${active ? 'text-white' : 'text-[#364658]'}`}>
+      {active && <div className="absolute left-0 top-0 bottom-0 w-[3px] bg-[color:var(--primary-button-bg,#2d6ca0)] [--on-fill:var(--primary-button-text,#fff)]" />}
+      <div className={`flex items-center justify-center size-[20px] ${active ? 'text-[color:var(--on-fill,#fff)]' : 'text-[color:var(--detail-text,#364658)]'}`}>
         {icon}
       </div>
     </button>
@@ -326,7 +326,7 @@ interface SidebarProps {
 
 export function Sidebar({ activePage, onNavigate }: SidebarProps) {
   return (
-    <aside className="flex h-full w-[54px] flex-col border-r border-[#e5e7eb] bg-[#f9fafb]">
+    <aside className="flex h-full w-[54px] flex-col border-r border-[color:var(--detail-border,#e5e7eb)] bg-[color:var(--detail-surface,#f9fafb)]">
       <div className="flex flex-col">
         <NavItem
           icon={<IconDashboard size={20} />}
@@ -388,7 +388,7 @@ export function Sidebar({ activePage, onNavigate }: SidebarProps) {
 
       {/* Pinned to the BOTTOM — the team's two reference pages: the listing-view bench
           and the icon library. Neither is a product module, hence the divider. */}
-      <div className="mt-auto flex flex-col border-t border-[#e5e7eb] py-1">
+      <div className="mt-auto flex flex-col border-t border-[color:var(--detail-border,#e5e7eb)] py-1">
         <NavItem
           icon={<LayoutTemplate size={20} />}
           title="Views Lab"

@@ -1,3 +1,4 @@
+import { avatarFill } from './appTheme';
 import { ChevronDown, ChevronRight, Pin as PinIcon, PinOff } from 'lucide-react';
 import { Tooltip, TooltipTrigger, TooltipContent } from './ui/tooltip';
 import { AssetValueDisplay } from './AssetFields';
@@ -123,7 +124,7 @@ export function PinnedFieldsAccordion(props: PinnedFieldsAccordionProps) {
               className="size-2 rounded-full"
               style={{ backgroundColor: getCurrentStatusColor() }}
             />
-            <span className="text-[13px] text-[#364658]">{value}</span>
+            <span className="text-[13px] text-[color:var(--detail-text,#364658)]">{value}</span>
           </div>
         );
       
@@ -140,7 +141,7 @@ export function PinnedFieldsAccordion(props: PinnedFieldsAccordionProps) {
                 />
               ))}
             </div>
-            <span className="text-[13px] text-[#364658]">{value}</span>
+            <span className="text-[13px] text-[color:var(--detail-text,#364658)]">{value}</span>
           </div>
         );
       
@@ -149,12 +150,12 @@ export function PinnedFieldsAccordion(props: PinnedFieldsAccordionProps) {
         return (
           <div className="flex items-center gap-2">
             <div 
-              className="size-5 rounded flex items-center justify-center text-[10px] font-semibold text-white"
-              style={{ backgroundColor: getCurrentAssigneeColor() }}
+              className="size-5 rounded flex items-center justify-center text-[10px] font-semibold text-[color:var(--on-fill,#fff)]"
+              style={avatarFill(getCurrentAssigneeColor())}
             >
               {assigneeOption?.initials || 'NA'}
             </div>
-            <span className="text-[13px] text-[#364658]">{value}</span>
+            <span className="text-[13px] text-[color:var(--detail-text,#364658)]">{value}</span>
           </div>
         );
       
@@ -165,7 +166,7 @@ export function PinnedFieldsAccordion(props: PinnedFieldsAccordionProps) {
               className="size-2 rounded-full"
               style={{ backgroundColor: getCurrentUrgencyColor() }}
             />
-            <span className="text-[13px] text-[#364658]">{value}</span>
+            <span className="text-[13px] text-[color:var(--detail-text,#364658)]">{value}</span>
           </div>
         );
       
@@ -176,7 +177,7 @@ export function PinnedFieldsAccordion(props: PinnedFieldsAccordionProps) {
               className="size-2 rounded-full"
               style={{ backgroundColor: getCurrentImpactColor() }}
             />
-            <span className="text-[13px] text-[#364658]">{value}</span>
+            <span className="text-[13px] text-[color:var(--detail-text,#364658)]">{value}</span>
           </div>
         );
       
@@ -191,32 +192,32 @@ export function PinnedFieldsAccordion(props: PinnedFieldsAccordionProps) {
               {custom.color && (
                 <div className="size-2 rounded-full flex-shrink-0" style={{ backgroundColor: custom.color }} />
               )}
-              <span className="text-[13px] text-[#364658] truncate min-w-0" title={custom.value}>{custom.value}</span>
+              <span className="text-[13px] text-[color:var(--detail-text,#364658)] truncate min-w-0" title={custom.value}>{custom.value}</span>
             </div>
           );
         }
-        return <span className="text-[13px] text-[#364658]">{value}</span>;
+        return <span className="text-[13px] text-[color:var(--detail-text,#364658)]">{value}</span>;
       }
     }
   };
 
   return (
-    <div className="border border-[#DFE5ED] rounded-lg">
+    <div className="border border-[color:var(--detail-border,#DFE5ED)] rounded-lg">
       <button
         onClick={() => setPinnedFieldsExpanded(!pinnedFieldsExpanded)}
-        className="w-full p-4 flex items-center justify-between hover:bg-[#F8F9FB] transition-colors rounded-lg"
+        className="w-full p-4 flex items-center justify-between hover:bg-[color:var(--detail-surface,#F8F9FB)] transition-colors rounded-lg"
       >
         <div className="flex items-center gap-2">
-          <PinIcon size={16} className="text-[#3D8BD0]" />
-          <h3 className="text-[13px] font-semibold text-[#364658]">Pinned Fields</h3>
-          <span className="text-[11px] text-[#7B8FA5] bg-[#F3F4F6] px-1.5 py-0.5 rounded">
+          <PinIcon size={16} className="text-[color:var(--detail-accent,#3D8BD0)]" />
+          <h3 className="text-[13px] font-semibold text-[color:var(--detail-text,#364658)]">Pinned Fields</h3>
+          <span className="text-[11px] text-[color:var(--detail-text-muted,#7B8FA5)] bg-[color:var(--detail-segment-active-bg,#F3F4F6)] px-1.5 py-0.5 rounded">
             {pinnedFields.length}
           </span>
         </div>
         {pinnedFieldsExpanded ? (
-          <ChevronDown size={16} className="text-[#7B8FA5]" />
+          <ChevronDown size={16} className="text-[color:var(--detail-text-muted,#7B8FA5)]" />
         ) : (
-          <ChevronRight size={16} className="text-[#7B8FA5]" />
+          <ChevronRight size={16} className="text-[color:var(--detail-text-muted,#7B8FA5)]" />
         )}
       </button>
 
@@ -224,7 +225,7 @@ export function PinnedFieldsAccordion(props: PinnedFieldsAccordionProps) {
         <div className="px-4 pb-4 space-y-3">
           {pinnedFields.map((field) => (
             <div key={field} className="flex items-center justify-between gap-3 group/pinned">
-              <div className="text-[12px] text-[#4A5568] flex-shrink-0 w-[120px] flex items-center gap-1">
+              <div className="text-[12px] text-[color:var(--detail-text-secondary,#4A5568)] flex-shrink-0 w-[120px] flex items-center gap-1">
                 <span>{field}</span>
                 <Tooltip>
                   <TooltipTrigger asChild>
@@ -237,7 +238,7 @@ export function PinnedFieldsAccordion(props: PinnedFieldsAccordionProps) {
                     >
                       <PinOff
                         size={14}
-                        className="text-[#3D8BD0]"
+                        className="text-[color:var(--detail-accent,#3D8BD0)]"
                       />
                     </button>
                   </TooltipTrigger>
@@ -246,7 +247,7 @@ export function PinnedFieldsAccordion(props: PinnedFieldsAccordionProps) {
                   </TooltipContent>
                 </Tooltip>
               </div>
-              <div className="flex-1 min-w-0 py-2 px-3 bg-[#F9FAFB] rounded-md">
+              <div className="flex-1 min-w-0 py-2 px-3 bg-[color:var(--detail-surface,#F9FAFB)] rounded-md">
                 {renderFieldValue(field)}
               </div>
             </div>

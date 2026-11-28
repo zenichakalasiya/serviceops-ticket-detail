@@ -237,18 +237,18 @@ export function SupportPortalAddPanel({ onAdd, placed }: Props) {
       {/* Search — the project's standard compact field. */}
       <div className="flex-shrink-0 px-4 pb-3 pt-4">
         <div className="relative">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-[#9ca3af]" size={15} />
+          <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-[color:var(--detail-text-faint,#9ca3af)]" size={15} />
           <input
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search for elements"
-            className="h-8 w-full rounded border border-[#d1d5db] bg-white pl-9 pr-8 text-[13px] text-[#364658] placeholder:text-[#9ca3af] focus:border-[#3D8BD0] focus:outline-none focus:ring-1 focus:ring-[#3D8BD0]"
+            className="h-8 w-full rounded border border-[color:var(--detail-border,#d1d5db)] bg-[color:var(--page-background-color,#fff)] pl-9 pr-8 text-[13px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9ca3af)] focus:border-[color:var(--detail-accent,#3D8BD0)] focus:outline-none focus:ring-1 focus:ring-[color:var(--detail-accent,#3D8BD0)]"
           />
           {query && (
             <button
               onClick={() => setQuery('')}
-              className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#9ca3af] transition-colors hover:text-[#364658]"
+              className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[color:var(--detail-text-faint,#9ca3af)] transition-colors hover:text-[color:var(--detail-text,#364658)]"
             ><X size={14} /></button>
           )}
         </div>
@@ -269,7 +269,7 @@ export function SupportPortalAddPanel({ onAdd, placed }: Props) {
              filters (a set you pick from) where these are places you go. So the strip keeps its
              bottom rule and loses its `pb-3`: the tab's own `border-b-2` has to touch that rule or
              the underline floats above the line it belongs to. */
-          className="scrollbar-hide flex flex-shrink-0 cursor-grab select-none items-center gap-2.5 overflow-x-auto border-b border-[#e5e7eb] px-4 active:cursor-grabbing"
+          className="scrollbar-hide flex flex-shrink-0 cursor-grab select-none items-center gap-2.5 overflow-x-auto border-b border-[color:var(--detail-border,#e5e7eb)] px-4 active:cursor-grabbing"
         >
           {groups.map(({ group }) => {
             const on = group === activeGroup;
@@ -286,8 +286,8 @@ export function SupportPortalAddPanel({ onAdd, placed }: Props) {
                    14px tab row would be the largest type on the surface it is a navigation for.
                    Everything else about the recipe is identical. */
                 className={`flex-shrink-0 whitespace-nowrap border-b-2 px-2 py-3 text-[13px] font-medium transition-colors ${
-                  on ? 'border-[#3D8BD0] text-[#3D8BD0]'
-                    : 'border-transparent text-[#6b7280] hover:border-[#CBD5E1] hover:bg-[#F5F7FA] hover:text-[#364658]'
+                  on ? 'border-[color:var(--detail-accent,#3D8BD0)] text-[color:var(--detail-accent,#3D8BD0)]'
+                    : 'border-transparent text-[color:var(--detail-text-secondary,#6b7280)] hover:border-[color:var(--detail-border,#CBD5E1)] hover:bg-[color:var(--detail-surface,#F5F7FA)] hover:text-[color:var(--detail-text,#364658)]'
                 }`}
               >{group}</button>
             );
@@ -298,11 +298,11 @@ export function SupportPortalAddPanel({ onAdd, placed }: Props) {
       <div ref={scrollerRef} onScroll={onScroll} className="min-h-0 flex-1 overflow-y-auto px-4 pb-6">
         {total === 0 ? (
           <div className="flex flex-col items-center justify-center py-16 text-center">
-            <span className="mb-3 flex size-12 items-center justify-center rounded-full bg-[#F5F7FA]">
-              <Search className="size-5 text-[#9CA3AF]" />
+            <span className="mb-3 flex size-12 items-center justify-center rounded-full bg-[color:var(--detail-surface,#F5F7FA)]">
+              <Search className="size-5 text-[color:var(--detail-text-faint,#9CA3AF)]" />
             </span>
-            <p className="text-[14px] font-medium text-[#364658]">No elements found</p>
-            <p className="mt-1 max-w-[260px] text-[13px] leading-[1.5] text-[#7B8FA5]">
+            <p className="text-[14px] font-medium text-[color:var(--detail-text,#364658)]">No elements found</p>
+            <p className="mt-1 max-w-[260px] text-[13px] leading-[1.5] text-[color:var(--detail-text-muted,#7B8FA5)]">
               Nothing matches “{query}”. Try “approvals”, “image” or “button”.
             </p>
           </div>
@@ -313,7 +313,7 @@ export function SupportPortalAddPanel({ onAdd, placed }: Props) {
              both scroll-to-group and the spy. Scoped per group, a header un-pins as its own group
              scrolls out and the next one takes over, which is the behaviour we wanted anyway. */
           <div key={group} ref={(el) => { groupRefs.current[group] = el; }}>
-            <h3 className={`sticky top-0 z-10 flex items-center justify-between bg-white ${!q && !openAdded.has(group) && items.every((e) => placed?.has(e.id)) ? 'pb-1' : 'pb-2'} pt-3 text-[11px] font-semibold uppercase tracking-wider text-[#7B8FA5]`}>
+            <h3 className={`sticky top-0 z-10 flex items-center justify-between bg-[color:var(--page-background-color,#fff)] ${!q && !openAdded.has(group) && items.every((e) => placed?.has(e.id)) ? 'pb-1' : 'pb-2'} pt-3 text-[11px] font-semibold uppercase tracking-wider text-[color:var(--detail-text-muted,#7B8FA5)]`}>
               <span>{group}</span>
               {/* The fold. A search opens it on its own — you typed to find something, so a match
                   must never be hidden behind a click. */}
@@ -327,7 +327,7 @@ export function SupportPortalAddPanel({ onAdd, placed }: Props) {
                     onClick={() => toggleAdded(group)}
                     aria-expanded={open}
                     title={open ? 'Hide the widgets already on this page' : 'Show the widgets already on this page'}
-                    className="flex items-center gap-1 rounded px-1 py-0.5 text-[11px] font-medium normal-case tracking-normal text-[#7B8FA5] transition-colors hover:bg-[#F5F7FA] hover:text-[#364658]"
+                    className="flex items-center gap-1 rounded px-1 py-0.5 text-[11px] font-medium normal-case tracking-normal text-[color:var(--detail-text-muted,#7B8FA5)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)] hover:text-[color:var(--detail-text,#364658)]"
                   >
                     {n} on this page
                     {open ? <ChevronDown size={13} /> : <ChevronRight size={13} />}
@@ -338,7 +338,7 @@ export function SupportPortalAddPanel({ onAdd, placed }: Props) {
             {!q && !openAdded.has(group) && items.every((e) => placed?.has(e.id)) && (
               /* One quiet line under the title (Zeni, 1 Oct 2026) — a row-sized dashed box was too heavy for
                  "nothing to add here". */
-              <p className="mb-2 text-[12px] leading-[18px] text-[#9AA6B6]">All added to the page</p>
+              <p className="mb-2 text-[12px] leading-[18px] text-[color:var(--detail-text-faint,#9AA6B6)]">All added to the page</p>
             )}
             <div className="space-y-2">
               {/* Addable rows first, then — only while the fold is open, or while searching — the ones
@@ -400,8 +400,8 @@ export function SupportPortalAddPanel({ onAdd, placed }: Props) {
                       : `Drag “${e.name}” onto the page, or press + to add it`}
                     className={`group/el flex w-full items-center gap-3 rounded border px-3 py-2.5 text-left transition-all ${
                       added
-                        ? 'cursor-not-allowed border-[#EDF0F4] bg-[#FAFBFC]'
-                        : 'cursor-grab border-[#E5E7EB] bg-white hover:border-[#3D8BD0] hover:shadow-[0_1px_2px_rgba(16,24,40,0.04),0_2px_8px_rgba(16,24,40,0.06)] active:cursor-grabbing'
+                        ? 'cursor-not-allowed border-[color:var(--detail-border-soft,#EDF0F4)] bg-[color:var(--detail-surface,#FAFBFC)]'
+                        : 'cursor-grab border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)] hover:border-[color:var(--detail-accent,#3D8BD0)] hover:shadow-[0_1px_2px_rgba(16,24,40,0.04),0_2px_8px_rgba(16,24,40,0.06)] active:cursor-grabbing'
                     }`}
                   >
                     {/* ⚠️ THE GRAB AREA (Zeni, 5 Oct 2026): the open hand shows over the icon and the
@@ -415,12 +415,12 @@ export function SupportPortalAddPanel({ onAdd, placed }: Props) {
                     >
                     {/* Icon and label share one colour in every state — they are one thing. */}
                     <span className={`flex size-8 flex-shrink-0 items-center justify-center rounded transition-colors ${
-                      added ? 'bg-[#F1F5F9] text-[#B6BFCC]' : 'bg-[#F1F5F9] text-[#364658] group-hover/el:bg-[#EBF5FF] group-hover/el:text-[#3D8BD0]'
+                      added ? 'bg-[color:var(--detail-segment-active-bg,#F1F5F9)] text-[color:var(--input-placeholder-color,#B6BFCC)]' : 'bg-[color:var(--detail-segment-active-bg,#F1F5F9)] text-[color:var(--detail-text,#364658)] group-hover/el:bg-[color:var(--detail-pill-bg,#EBF5FF)] group-hover/el:text-[color:var(--detail-accent,#3D8BD0)]'
                     }`}>
                       {icon(e.icon)}
                     </span>
                     <span className={`min-w-0 truncate text-[13px] font-medium transition-colors ${
-                      added ? 'text-[#9AA6B6]' : 'text-[#364658] group-hover/el:text-[#3D8BD0]'
+                      added ? 'text-[color:var(--detail-text-faint,#9AA6B6)]' : 'text-[color:var(--detail-text,#364658)] group-hover/el:text-[color:var(--detail-accent,#3D8BD0)]'
                     }`}>{e.name}</span>
                     </span>
                     <span className="flex-1" />
@@ -428,7 +428,7 @@ export function SupportPortalAddPanel({ onAdd, placed }: Props) {
                         already carries the reason on hover; a second label would be a third way of
                         saying one thing, in the narrowest column of the panel. */}
                     {added && (
-                      <span className="flex size-4 flex-shrink-0 items-center justify-center rounded-full bg-[#22C55E] text-white" aria-label="Already on this page">
+                      <span className="flex size-4 flex-shrink-0 items-center justify-center rounded-full bg-[#22C55E] text-[color:var(--on-fill,#fff)]" aria-label="Already on this page">
                         <Check size={11} strokeWidth={3} />
                       </span>
                     )}
@@ -458,7 +458,7 @@ export function SupportPortalAddPanel({ onAdd, placed }: Props) {
                       >
                         {/* ⚠️ On the design system's light grey (`#F1F5F9`) — the same fill the row's
                             own icon badge carries. Bare on white it read as a stray glyph. */}
-                        <span style={{ cursor: 'pointer' }} className="flex size-6 items-center justify-center rounded bg-[#F1F5F9] text-[#64748B] transition-colors group-hover/add:bg-[#EBF5FF] group-hover/add:text-[#3D8BD0]"><Plus size={15} /></span>
+                        <span style={{ cursor: 'pointer' }} className="flex size-6 items-center justify-center rounded bg-[color:var(--detail-segment-active-bg,#F1F5F9)] text-[color:var(--detail-text-secondary,#64748B)] transition-colors group-hover/add:bg-[color:var(--detail-pill-bg,#EBF5FF)] group-hover/add:text-[color:var(--detail-accent,#3D8BD0)]"><Plus size={15} /></span>
                       </button>
                     )}
                   </div>

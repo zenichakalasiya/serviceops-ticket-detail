@@ -42,12 +42,12 @@ const CIS: CiRow[] = [
 ];
 
 const statusDot = (s: string) =>
-  /open/i.test(s) ? '#3D8BD0'
-    : /progress/i.test(s) ? '#D97706'
-      : /resolved|closed|operational|in use/i.test(s) ? '#22A06B'
+  /open/i.test(s) ? 'var(--detail-accent,#3D8BD0)'
+    : /progress/i.test(s) ? 'var(--orange-50,#D97706)'
+      : /resolved|closed|operational|in use/i.test(s) ? 'var(--green-60,#22A06B)'
         : '#6B7280';
 const priorityDot = (p: string) =>
-  /urgent|high/i.test(p) ? '#EF4444' : /medium/i.test(p) ? '#F59E0B' : '#22A06B';
+  /urgent|high/i.test(p) ? 'var(--red-60,#EF4444)' : /medium/i.test(p) ? 'var(--yellow-60,#F59E0B)' : 'var(--green-60,#22A06B)';
 
 const assetIcon = (type: string) =>
   /laptop|desktop|windows/i.test(type) ? <Laptop size={16} />
@@ -89,12 +89,12 @@ export function RequesterProfilePanel({ isOpen, onClose, requesterName, role = '
 
   /* ---- row renderers, shared between the Overview previews and the full tabs ---- */
   const requestCard = (r: RequestRow) => (
-    <div key={r.id} className="rounded-lg border border-[#E5E7EB] bg-white p-3 transition-all hover:border-[#3D8BD0] hover:shadow-sm">
+    <div key={r.id} className="rounded-lg border border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)] p-3 transition-all hover:border-[color:var(--detail-accent,#3D8BD0)] hover:shadow-sm">
       <div className="flex items-center gap-2">
-        <span className="inline-block rounded bg-[#e8f4fd] px-2 py-0.5 text-[12px] font-semibold text-[#3D8BD0]">{r.id}</span>
-        <span className="min-w-0 flex-1 truncate text-[13px] font-medium text-[#364658]">{r.subject}</span>
+        <span className="inline-block rounded bg-[color:var(--detail-pill-bg,#e8f4fd)] px-2 py-0.5 text-[12px] font-semibold text-[color:var(--detail-accent,#3D8BD0)]">{r.id}</span>
+        <span className="min-w-0 flex-1 truncate text-[13px] font-medium text-[color:var(--detail-text,#364658)]">{r.subject}</span>
       </div>
-      <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-[12px] text-[#64748B]">
+      <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-[12px] text-[color:var(--detail-text-secondary,#64748B)]">
         <span className="inline-flex items-center gap-1.5">
           <span className="size-2 rounded-full flex-shrink-0" style={{ backgroundColor: statusDot(r.status) }} />{r.status}
         </span>
@@ -107,16 +107,16 @@ export function RequesterProfilePanel({ isOpen, onClose, requesterName, role = '
   );
 
   const assetCard = (a: AssetRow | CiRow) => (
-    <div key={a.id} className="flex items-center gap-3 rounded-lg border border-[#E5E7EB] bg-white p-3 transition-all hover:border-[#3D8BD0] hover:shadow-sm">
-      <span className="flex size-9 flex-shrink-0 items-center justify-center rounded-lg bg-[#EAF3FB] text-[#3D8BD0]">
+    <div key={a.id} className="flex items-center gap-3 rounded-lg border border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)] p-3 transition-all hover:border-[color:var(--detail-accent,#3D8BD0)] hover:shadow-sm">
+      <span className="flex size-9 flex-shrink-0 items-center justify-center rounded-lg bg-[color:var(--detail-pill-bg,#EAF3FB)] text-[color:var(--detail-accent,#3D8BD0)]">
         {a.id.startsWith('CI-') ? <Database size={16} /> : assetIcon(a.type)}
       </span>
       <div className="min-w-0 flex-1">
         <div className="flex items-center gap-2">
-          <span className="inline-block rounded bg-[#e8f4fd] px-2 py-0.5 text-[12px] font-semibold text-[#3D8BD0]">{a.id}</span>
-          <span className="min-w-0 flex-1 truncate text-[13px] font-medium text-[#364658]">{a.name}</span>
+          <span className="inline-block rounded bg-[color:var(--detail-pill-bg,#e8f4fd)] px-2 py-0.5 text-[12px] font-semibold text-[color:var(--detail-accent,#3D8BD0)]">{a.id}</span>
+          <span className="min-w-0 flex-1 truncate text-[13px] font-medium text-[color:var(--detail-text,#364658)]">{a.name}</span>
         </div>
-        <div className="mt-1 flex items-center gap-x-3 text-[12px] text-[#64748B]">
+        <div className="mt-1 flex items-center gap-x-3 text-[12px] text-[color:var(--detail-text-secondary,#64748B)]">
           <span>{a.type}</span>
           <span className="inline-flex items-center gap-1.5">
             <span className="size-2 rounded-full flex-shrink-0" style={{ backgroundColor: statusDot(a.status) }} />{a.status}
@@ -131,11 +131,11 @@ export function RequesterProfilePanel({ isOpen, onClose, requesterName, role = '
     <div>
       <div className="mb-2 flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <h4 className="text-[13px] font-semibold text-[#364658]">{title}</h4>
-          <span className="inline-flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-[#EEF2F6] px-1 text-[11px] font-semibold text-[#64748B]">{count}</span>
+          <h4 className="text-[13px] font-semibold text-[color:var(--detail-text,#364658)]">{title}</h4>
+          <span className="inline-flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-[color:var(--detail-segment-active-bg,#EEF2F6)] px-1 text-[11px] font-semibold text-[color:var(--detail-text-secondary,#64748B)]">{count}</span>
         </div>
         {count > max && (
-          <button onClick={() => setTab(goTo)} className="inline-flex items-center gap-1 text-[13px] font-medium text-[#3D8BD0] hover:underline">
+          <button onClick={() => setTab(goTo)} className="inline-flex items-center gap-1 text-[13px] font-medium text-[color:var(--page-link-color,#3D8BD0)] hover:underline">
             View more <ChevronRight size={14} />
           </button>
         )}
@@ -146,35 +146,35 @@ export function RequesterProfilePanel({ isOpen, onClose, requesterName, role = '
 
   return (
     <div className="fixed inset-0 z-[9999] flex items-center justify-end bg-black/50">
-      <div className="flex h-full w-[720px] max-w-[95vw] flex-col bg-white shadow-xl">
+      <div className="flex h-full w-[720px] max-w-[95vw] flex-col bg-[color:var(--page-background-color,#fff)] shadow-xl">
         {/* Header */}
-        <div className="flex items-center justify-between border-b border-[#DFE5ED] px-5 py-3">
-          <h3 className="truncate text-[16px] font-semibold text-[#364658]">{p.name}</h3>
-          <button onClick={onClose} className="flex size-8 flex-shrink-0 items-center justify-center rounded transition-colors hover:bg-[#F3F4F6] text-[#7B8FA5] hover:text-[#364658]"><X size={18} /></button>
+        <div className="flex items-center justify-between border-b border-[color:var(--detail-border,#DFE5ED)] px-5 py-3">
+          <h3 className="truncate text-[16px] font-semibold text-[color:var(--detail-text,#364658)]">{p.name}</h3>
+          <button onClick={onClose} className="flex size-8 flex-shrink-0 items-center justify-center rounded transition-colors hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)] text-[color:var(--detail-text-muted,#7B8FA5)] hover:text-[color:var(--detail-text,#364658)]"><X size={18} /></button>
         </div>
 
         {/* Identity */}
         <div className="flex items-start gap-4 px-5 py-4">
-          <div className="flex size-16 flex-shrink-0 items-center justify-center rounded-lg text-[22px] font-semibold text-white" style={{ backgroundColor: p.color }}>
+          <div className="flex size-16 flex-shrink-0 items-center justify-center rounded-lg text-[22px] font-semibold text-[color:var(--on-fill,#fff)]" style={{ backgroundColor: p.color }}>
             {p.initials}
           </div>
           <div className="min-w-0 pt-1">
-            <div className="text-[18px] font-semibold text-[#364658]">{p.name}</div>
+            <div className="text-[18px] font-semibold text-[color:var(--detail-text,#364658)]">{p.name}</div>
             <div className="mt-0.5 text-[13px]">
-              <a href={`mailto:${p.email}`} className="text-[#3D8BD0] hover:underline">{p.email}</a>
-              <span className="ml-1.5 text-[#7B8FA5]">( {role} )</span>
+              <a href={`mailto:${p.email}`} className="text-[color:var(--page-link-color,#3D8BD0)] hover:underline">{p.email}</a>
+              <span className="ml-1.5 text-[color:var(--detail-text-muted,#7B8FA5)]">( {role} )</span>
             </div>
           </div>
         </div>
 
         {/* Tabs — same underline treatment as the record's content tabs (Conversation / Tasks / …) */}
-        <div className="border-b border-[#e5e7eb]">
+        <div className="border-b border-[color:var(--detail-border,#e5e7eb)]">
           <div className="flex items-center gap-2.5 px-5">
             {TABS.map((t) => (
               <button
                 key={t.id}
                 onClick={() => setTab(t.id)}
-                className={`px-2 py-3 text-[14px] font-medium whitespace-nowrap flex items-center gap-1.5 border-b-2 transition-colors ${tab === t.id ? 'text-[#3D8BD0] border-[#3D8BD0]' : 'text-[#6b7280] border-transparent hover:bg-[#F5F7FA] hover:text-[#364658] hover:border-[#CBD5E1]'}`}
+                className={`px-2 py-3 text-[14px] font-medium whitespace-nowrap flex items-center gap-1.5 border-b-2 transition-colors ${tab === t.id ? 'text-[color:var(--detail-accent,#3D8BD0)] border-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text-secondary,#6b7280)] border-transparent hover:bg-[color:var(--detail-surface,#F5F7FA)] hover:text-[color:var(--detail-text,#364658)] hover:border-[color:var(--detail-border,#CBD5E1)]'}`}
               >
                 {t.label}
               </button>
@@ -187,12 +187,12 @@ export function RequesterProfilePanel({ isOpen, onClose, requesterName, role = '
           {tab === 'overview' && (
             <div className="space-y-6">
               {/* Full profile */}
-              <div className="overflow-hidden rounded-lg border border-[#E5E7EB]">
+              <div className="overflow-hidden rounded-lg border border-[color:var(--detail-border,#E5E7EB)]">
                 {fields.map(([label, value], i) => (
-                  <div key={label} className={`flex items-start gap-4 px-4 py-2.5 ${i > 0 ? 'border-t border-[#F0F2F5]' : ''}`}>
-                    <span className="w-[190px] flex-shrink-0 text-[13px] text-[#64748B]">{label}</span>
-                    <span className={`min-w-0 flex-1 break-words text-[13px] ${value === '---' ? 'text-[#9CA3AF]' : 'text-[#364658]'}`}>
-                      {label === 'Email' ? <a href={`mailto:${value}`} className="text-[#3D8BD0] hover:underline">{value}</a> : value}
+                  <div key={label} className={`flex items-start gap-4 px-4 py-2.5 ${i > 0 ? 'border-t border-[color:var(--detail-border-soft,#F0F2F5)]' : ''}`}>
+                    <span className="w-[190px] flex-shrink-0 text-[13px] text-[color:var(--detail-text-secondary,#64748B)]">{label}</span>
+                    <span className={`min-w-0 flex-1 break-words text-[13px] ${value === '---' ? 'text-[color:var(--detail-text-faint,#9CA3AF)]' : 'text-[color:var(--detail-text,#364658)]'}`}>
+                      {label === 'Email' ? <a href={`mailto:${value}`} className="text-[color:var(--page-link-color,#3D8BD0)] hover:underline">{value}</a> : value}
                     </span>
                   </div>
                 ))}

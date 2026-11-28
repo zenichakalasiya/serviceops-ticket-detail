@@ -39,18 +39,18 @@ interface Props {
 
 /* ── shared field chrome ─────────────────────────────────────────────────── */
 
-const inputCls = 'h-9 w-full rounded border border-[#d1d5db] bg-white px-3 text-[13px] text-[#364658] placeholder:text-[#9ca3af] focus:border-[#3D8BD0] focus:outline-none focus:ring-1 focus:ring-[#3D8BD0]';
+const inputCls = 'h-9 w-full rounded border border-[color:var(--detail-border,#d1d5db)] bg-[color:var(--page-background-color,#fff)] px-3 text-[13px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9ca3af)] focus:border-[color:var(--detail-accent,#3D8BD0)] focus:outline-none focus:ring-1 focus:ring-[color:var(--detail-accent,#3D8BD0)]';
 
 const Field = ({ label, children }: { label: string; children: ReactNode }) => (
   <div className="mt-4 first:mt-0">
-    <div className="mb-1 text-[12px] font-normal text-[#7B8FA5]">{label}</div>
+    <div className="mb-1 text-[12px] font-normal text-[color:var(--detail-text-muted,#7B8FA5)]">{label}</div>
     {children}
   </div>
 );
 
 const SectionHead = ({ children, action }: { children: ReactNode; action?: ReactNode }) => (
   <div className="mb-1 flex items-center justify-between gap-2">
-    <span className="text-[11px] font-semibold uppercase tracking-wider text-[#7B8FA5]">{children}</span>
+    <span className="text-[11px] font-semibold uppercase tracking-wider text-[color:var(--detail-text-muted,#7B8FA5)]">{children}</span>
     {action}
   </div>
 );
@@ -62,9 +62,9 @@ function Check({ label, on, onChange }: { label: string; on: boolean; onChange: 
         type="checkbox"
         checked={on}
         onChange={(e) => onChange(e.target.checked)}
-        className="size-4 cursor-pointer rounded border-[#d1d5db] text-[#3D8BD0] focus:ring-[#3D8BD0] focus:ring-offset-0"
+        className="size-4 cursor-pointer rounded border-[color:var(--detail-border,#d1d5db)] text-[color:var(--detail-accent,#3D8BD0)] focus:ring-[color:var(--detail-accent,#3D8BD0)] focus:ring-offset-0"
       />
-      <span className="text-[13px] text-[#364658]">{label}</span>
+      <span className="text-[13px] text-[color:var(--detail-text,#364658)]">{label}</span>
     </label>
   );
 }
@@ -81,10 +81,10 @@ const DRAWERS = ['Layout', 'Style', 'Spacing'] as const;
 /** Collapsible style drawer, matching Duda's Layout / Style / Spacing accordions. */
 function Drawer({ title, children, open, onToggle }: { title: string; children: ReactNode; open: boolean; onToggle: () => void }) {
   return (
-    <div className="border-t border-[#F0F2F5] first:border-t-0">
+    <div className="border-t border-[color:var(--detail-border-soft,#F0F2F5)] first:border-t-0">
       <button onClick={onToggle} data-acc="" aria-expanded={open} className="flex w-full items-center justify-between py-3 text-left">
-        <span className="text-[13px] font-medium text-[#364658]">{title}</span>
-        <ChevronDown size={15} className={`text-[#9CA3AF] transition-transform ${open ? '' : '-rotate-90'}`} />
+        <span className="text-[13px] font-medium text-[color:var(--detail-text,#364658)]">{title}</span>
+        <ChevronDown size={15} className={`text-[color:var(--detail-text-faint,#9CA3AF)] transition-transform ${open ? '' : '-rotate-90'}`} />
       </button>
       {open && <div className="pb-4">{children}</div>}
     </div>
@@ -159,7 +159,7 @@ export function PortalElementPanel({ nodeId, content, setContent, styles, setSty
 
       case 'text': {
         const bind = TEXT_BINDING[nodeId];
-        if (!bind) return <p className="text-[13px] text-[#7B8FA5]">This text is set by the block it belongs to.</p>;
+        if (!bind) return <p className="text-[13px] text-[color:var(--detail-text-muted,#7B8FA5)]">This text is set by the block it belongs to.</p>;
         const [group, key] = bind;
         const value = (content[group] as Record<string, unknown>)[key] as string;
         return (
@@ -178,7 +178,7 @@ export function PortalElementPanel({ nodeId, content, setContent, styles, setSty
         return (
           <>
             <Field label="Statuses">
-              <div className="rounded border border-[#E5E7EB] px-3 py-1">
+              <div className="rounded border border-[color:var(--detail-border,#E5E7EB)] px-3 py-1">
                 {REQUEST_STATUSES.map((st) => (
                   <Check
                     key={st}
@@ -244,7 +244,7 @@ export function PortalElementPanel({ nodeId, content, setContent, styles, setSty
               value={content.cols.work}
               onChange={(n) => setContent((c) => ({ ...c, cols: { ...c.cols, work: n } }))}
             />
-            <p className="mt-3 text-[12px] leading-[1.5] text-[#7B8FA5]">
+            <p className="mt-3 text-[12px] leading-[1.5] text-[color:var(--detail-text-muted,#7B8FA5)]">
               This row spans the full page width. Select a card inside it to edit that card.
             </p>
           </>
@@ -263,14 +263,14 @@ export function PortalElementPanel({ nodeId, content, setContent, styles, setSty
                 <button
                   key={card.id}
                   onClick={() => onSelect(card.id)}
-                  className="flex w-full items-center justify-between rounded border border-[#E5E7EB] px-3 py-2 text-left transition-colors hover:border-[#3D8BD0]"
+                  className="flex w-full items-center justify-between rounded border border-[color:var(--detail-border,#E5E7EB)] px-3 py-2 text-left transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)]"
                 >
-                  <span className="truncate text-[13px] text-[#364658]">{card.title}</span>
-                  <ChevronRight size={14} className="flex-shrink-0 text-[#9CA3AF]" />
+                  <span className="truncate text-[13px] text-[color:var(--detail-text,#364658)]">{card.title}</span>
+                  <ChevronRight size={14} className="flex-shrink-0 text-[color:var(--detail-text-faint,#9CA3AF)]" />
                 </button>
               ))}
             </div>
-            <p className="mt-2 text-[12px] leading-[1.5] text-[#7B8FA5]">Select a card to edit its title and description.</p>
+            <p className="mt-2 text-[12px] leading-[1.5] text-[color:var(--detail-text-muted,#7B8FA5)]">Select a card to edit its title and description.</p>
           </Field>
           </>
         );
@@ -296,7 +296,7 @@ export function PortalElementPanel({ nodeId, content, setContent, styles, setSty
               <input className={inputCls} placeholder="Add a description" value={placedText[nodeId]?.desc ?? ''}
                 onChange={(e) => setPlacedText(nodeId, { desc: e.target.value })} />
             </Field>
-            <p className="mt-3 text-[12px] leading-[1.5] text-[#7B8FA5]">
+            <p className="mt-3 text-[12px] leading-[1.5] text-[color:var(--detail-text-muted,#7B8FA5)]">
               This element was just placed, so it has no data or styling yet — both are yours to set.
             </p>
           </>
@@ -323,7 +323,7 @@ export function PortalElementPanel({ nodeId, content, setContent, styles, setSty
       }
 
       default:
-        return <p className="text-[13px] leading-[1.6] text-[#7B8FA5]">This element has no content of its own — style it below.</p>;
+        return <p className="text-[13px] leading-[1.6] text-[color:var(--detail-text-muted,#7B8FA5)]">This element has no content of its own — style it below.</p>;
     }
   })();
 
@@ -338,14 +338,14 @@ export function PortalElementPanel({ nodeId, content, setContent, styles, setSty
       {/* Element header — icon, name, and what this panel edits.
           ⚠️ No breadcrumb and no back arrow — matching the widget drawer, so the two panels do not
           head themselves differently. Stepping up is clicking the parent on the canvas. */}
-      <div className="flex-shrink-0 border-b border-[#F0F2F5] px-4 pb-3 pt-4">
+      <div className="flex-shrink-0 border-b border-[color:var(--detail-border-soft,#F0F2F5)] px-4 pb-3 pt-4">
         <div className="flex items-center gap-2">
-          <span className="flex size-8 flex-shrink-0 items-center justify-center rounded bg-[#EBF5FF] text-[#3D8BD0]">
+          <span className="flex size-8 flex-shrink-0 items-center justify-center rounded bg-[color:var(--detail-pill-bg,#EBF5FF)] text-[color:var(--detail-accent,#3D8BD0)]">
             {NODE_ICON[node.kind] ?? <Layers size={16} />}
           </span>
           <span className="min-w-0 flex-1">
-            <span className="block truncate text-[14px] font-semibold text-[#364658]">{node.name}</span>
-            <span className="block text-[12px] text-[#7B8FA5]">Content &amp; data</span>
+            <span className="block truncate text-[14px] font-semibold text-[color:var(--detail-text,#364658)]">{node.name}</span>
+            <span className="block text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">Content &amp; data</span>
           </span>
           {/* ⚠️ Reset lives BESIDE THE NAME, the same place and the same glyph as every widget
               drawer. It was a blue text link at the foot of the Spacing accordion — a different
@@ -354,7 +354,7 @@ export function PortalElementPanel({ nodeId, content, setContent, styles, setSty
           <button
             onClick={() => patch({ margin: undefined, padding: undefined, radius: undefined, bg: undefined, align: undefined, color: undefined, fontSize: undefined, bold: undefined, italic: undefined, underline: undefined, heading: undefined })}
             title="Reset this element to default"
-            className="flex size-8 flex-shrink-0 items-center justify-center rounded text-[#64748B] transition-colors hover:bg-[#F3F4F6] hover:text-[#364658]"
+            className="flex size-8 flex-shrink-0 items-center justify-center rounded text-[color:var(--detail-text-secondary,#64748B)] transition-colors hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)] hover:text-[color:var(--detail-text,#364658)]"
           ><RotateCcw size={15} /></button>
         </div>
       </div>
@@ -370,7 +370,7 @@ export function PortalElementPanel({ nodeId, content, setContent, styles, setSty
             action={(
               <button
                 onClick={() => setOpenDrawers(allOpen ? [] : [...myDrawers])}
-                className="text-[12px] font-medium normal-case tracking-normal text-[#3D8BD0] hover:underline"
+                className="text-[12px] font-medium normal-case tracking-normal text-[color:var(--page-link-color,#3D8BD0)] hover:underline"
               >{allOpen ? 'Collapse all' : 'Expand all'}</button>
             )}
           >Style</SectionHead>
@@ -428,11 +428,11 @@ function ColumnsField({ value, onChange }: { value: number; onChange: (n: number
             onClick={() => onChange(n)}
             title={`${n} column${n > 1 ? 's' : ''}`}
             className={`flex h-9 flex-1 items-center justify-center gap-[3px] rounded border px-2 transition-colors ${
-              value === n ? 'border-[#3D8BD0] bg-[#EBF5FF]' : 'border-[#DFE5ED] bg-white hover:bg-[#F5F7FA]'
+              value === n ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--detail-pill-bg,#EBF5FF)]' : 'border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] hover:bg-[color:var(--detail-surface,#F5F7FA)]'
             }`}
           >
             {Array.from({ length: n }).map((_, i) => (
-              <span key={i} className={`h-4 flex-1 rounded-[1px] border ${value === n ? 'border-[#3D8BD0]' : 'border-[#94A3B8]'}`} />
+              <span key={i} className={`h-4 flex-1 rounded-[1px] border ${value === n ? 'border-[color:var(--detail-accent,#3D8BD0)]' : 'border-[color:var(--border-color-hover,#94A3B8)]'}`} />
             ))}
           </button>
         ))}
@@ -456,22 +456,22 @@ function RadiusControl({ style, onChange }: { style: NodeStyle; onChange: (p: Pa
   };
   const val = (key: 'tl' | 'tr' | 'br' | 'bl') => c?.[key] ?? all;
 
-  const box = 'h-8 w-full rounded border border-[#d1d5db] px-2 text-center text-[12px] text-[#364658] focus:border-[#3D8BD0] focus:outline-none [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none';
+  const box = 'h-8 w-full rounded border border-[color:var(--detail-border,#d1d5db)] px-2 text-center text-[12px] text-[color:var(--detail-text,#364658)] focus:border-[color:var(--detail-accent,#3D8BD0)] focus:outline-none [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none';
 
   return (
     <div>
       <div className="mb-2 flex items-center justify-between">
-        <span className="text-[12px] font-medium text-[#364658]">Corner radius</span>
+        <span className="text-[12px] font-medium text-[color:var(--detail-text,#364658)]">Corner radius</span>
         <button
           onClick={() => { setPerCorner((p) => !p); if (perCorner) onChange({ corners: undefined }); }}
-          className="text-[12px] font-medium text-[#3D8BD0] hover:underline"
+          className="text-[12px] font-medium text-[color:var(--page-link-color,#3D8BD0)] hover:underline"
         >{perCorner ? 'All corners' : 'Per corner'}</button>
       </div>
 
       <div className="flex items-center gap-3">
         {/* Live shape preview — the point of a radius control is the silhouette. */}
         <span
-          className="size-[52px] flex-shrink-0 border-2 border-[#3D8BD0] bg-[#EBF5FF]"
+          className="size-[52px] flex-shrink-0 border-2 border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--detail-pill-bg,#EBF5FF)]"
           style={{
             borderTopLeftRadius: val('tl'), borderTopRightRadius: val('tr'),
             borderBottomRightRadius: val('br'), borderBottomLeftRadius: val('bl'),
@@ -489,7 +489,7 @@ function RadiusControl({ style, onChange }: { style: NodeStyle; onChange: (p: Pa
             <input
               type="range" min={0} max={48} value={all}
               onChange={(e) => onChange({ radius: Number(e.target.value), corners: undefined })}
-              className="min-w-0 flex-1 accent-[#3D8BD0]"
+              className="min-w-0 flex-1 accent-[color:var(--detail-accent,#3D8BD0)]"
             />
             <input
               aria-label="Corner radius" type="number" min={0} max={48} value={all}
@@ -508,19 +508,19 @@ function BorderControl({ style, onChange }: { style: NodeStyle; onChange: (p: Pa
   const w = style.borderWidth ?? 0;
   return (
     <div>
-      <div className="mb-2 text-[12px] font-medium text-[#364658]">Border</div>
+      <div className="mb-2 text-[12px] font-medium text-[color:var(--detail-text,#364658)]">Border</div>
       <div className="flex items-center gap-2">
         <input
           aria-label="Border width" type="number" min={0} max={12} value={w}
           onChange={(e) => onChange({ borderWidth: Math.max(0, Math.min(12, Number(e.target.value) || 0)) })}
-          className="h-9 w-[62px] flex-shrink-0 rounded border border-[#d1d5db] px-2 text-center text-[13px] text-[#364658] focus:border-[#3D8BD0] focus:outline-none [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none"
+          className="h-9 w-[62px] flex-shrink-0 rounded border border-[color:var(--detail-border,#d1d5db)] px-2 text-center text-[13px] text-[color:var(--detail-text,#364658)] focus:border-[color:var(--detail-accent,#3D8BD0)] focus:outline-none [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none"
         />
         {/* No Border style (7 Oct 2026, Zeni). */}
         <span className="min-w-0 flex-1">
           <ColorField value={style.borderColor ?? '#E5E7EB'} onChange={(v) => onChange({ borderColor: v })} />
         </span>
       </div>
-      {w === 0 && <p className="mt-1.5 text-[11px] text-[#9CA3AF]">Width 0 — no border is drawn.</p>}
+      {w === 0 && <p className="mt-1.5 text-[11px] text-[color:var(--detail-text-faint,#9CA3AF)]">Width 0 — no border is drawn.</p>}
     </div>
   );
 }

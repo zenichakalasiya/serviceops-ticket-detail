@@ -94,14 +94,14 @@ const buildCards = (rows: Ticket[]): StatCard[] => {
       label: 'On leave',
       value: away.length,
       sub: 'away right now',
-      valueColor: away.length ? '#B45309' : undefined,
+      valueColor: away.length ? 'var(--orange-80,#B45309)' : undefined,
       filter: [{ field: 'x_availability', condition: 'is', values: ['On Leave'] }],
     },
     {
       label: 'Overloaded',
       value: overloaded.length,
       sub: 'carrying 8 or more requests',
-      valueColor: overloaded.length ? '#DC2626' : undefined,
+      valueColor: overloaded.length ? 'var(--red-60,#DC2626)' : undefined,
       filter: [{ field: 'x_workload', condition: 'is', values: ['Overloaded'] }],
     },
     {
@@ -218,7 +218,7 @@ export function MyTeamListingPage({ onNavigate }: { onNavigate?: (page: string) 
         role={profile?.role}
         email={profile?.email}
         /* Staff, not requesters — the same blue the roster's own avatars wear. */
-        avatarColor="#3D8BD0"
+        avatarColor="var(--detail-accent,#3D8BD0)"
         fields={
           profile
             ? [

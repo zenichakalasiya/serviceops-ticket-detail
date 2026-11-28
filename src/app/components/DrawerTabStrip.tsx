@@ -10,16 +10,16 @@ const MORE_W = 96;   // approx width reserved for the "More (N)" button
 // Colored dots for the tab hover card (matches the relation/impact popups).
 const statusDotColor = (st?: string) => {
   const s = (st || '').toLowerCase();
-  if (s === 'open' || s === 'pending' || s === 'sent for approval' || s === 'generated') return '#D97706';
-  if (s === 'in progress' || s === 'ordered' || s === 'partially received') return '#3D8BD0';
-  if (s.includes('resolv') || s.includes('close') || s === 'in use' || s === 'completed' || s === 'operational' || s === 'approved' || s === 'received' || s === 'active') return '#22A06B';
+  if (s === 'open' || s === 'pending' || s === 'sent for approval' || s === 'generated') return 'var(--orange-50,#D97706)';
+  if (s === 'in progress' || s === 'ordered' || s === 'partially received') return 'var(--detail-accent,#3D8BD0)';
+  if (s.includes('resolv') || s.includes('close') || s === 'in use' || s === 'completed' || s === 'operational' || s === 'approved' || s === 'received' || s === 'active') return 'var(--green-60,#22A06B)';
   return '#9CA3AF';
 };
 const priorityDotColor = (pr?: string) => {
   const p = (pr || '').toLowerCase();
-  if (p === 'high' || p === 'p1' || p === 'urgent') return '#DC2626';
-  if (p === 'medium' || p === 'p2') return '#D97706';
-  if (p === 'low' || p === 'p3' || p === 'p4') return '#22A06B';
+  if (p === 'high' || p === 'p1' || p === 'urgent') return 'var(--red-60,#DC2626)';
+  if (p === 'medium' || p === 'p2') return 'var(--orange-50,#D97706)';
+  if (p === 'low' || p === 'p3' || p === 'p4') return 'var(--green-60,#22A06B)';
   return '#9CA3AF';
 };
 
@@ -113,24 +113,24 @@ export function DrawerTabStrip({
                 onDragLeave={() => setDragOverId((cur) => (cur === t.id ? null : cur))}
                 onDrop={(e) => { e.preventDefault(); handleDrop(t.id); }}
                 onDragEnd={() => { setDragId(null); setDragOverId(null); }}
-                className={`relative flex items-center gap-2 px-4 py-2 border-r border-[#e5e7eb] cursor-pointer flex-shrink-0 w-[170px] transition-opacity ${active ? 'bg-white border-b-2 border-b-[#3D8BD0]' : 'hover:bg-white/50'} ${dragId === t.id ? 'opacity-40' : ''} ${dragOverId === t.id ? 'before:absolute before:inset-y-1 before:left-0 before:w-0.5 before:bg-[#3D8BD0] before:rounded-full' : ''}`}
+                className={`relative flex items-center gap-2 px-4 py-2 border-r border-[color:var(--detail-border,#e5e7eb)] cursor-pointer flex-shrink-0 w-[170px] transition-opacity ${active ? 'bg-[color:var(--page-background-color,#fff)] border-b-2 border-b-[color:var(--detail-accent,#3D8BD0)]' : 'hover:bg-[color:var(--page-background-color,#fff)]/50'} ${dragId === t.id ? 'opacity-40' : ''} ${dragOverId === t.id ? 'before:absolute before:inset-y-1 before:left-0 before:w-0.5 before:bg-[color:var(--primary-button-bg,#3D8BD0)] before:[--on-fill:var(--primary-button-text,#fff)] before:rounded-full' : ''}`}
                 onClick={() => onSelect(t.id)}
               >
-                <span className={`text-[12px] font-semibold whitespace-nowrap ${active ? 'text-[#3D8BD0]' : 'text-[#6b7280]'}`}>{t.displayId ?? t.id}</span>
-                <span className="text-[12px] text-[#364658] truncate flex-1">{t.subject}</span>
-                <button onClick={(e) => { e.stopPropagation(); onClose(t.id); }} className="p-0.5 hover:bg-[#e5e7eb] rounded">
-                  <X size={14} className="text-[#6b7280]" />
+                <span className={`text-[12px] font-semibold whitespace-nowrap ${active ? 'text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text-secondary,#6b7280)]'}`}>{t.displayId ?? t.id}</span>
+                <span className="text-[12px] text-[color:var(--detail-text,#364658)] truncate flex-1">{t.subject}</span>
+                <button onClick={(e) => { e.stopPropagation(); onClose(t.id); }} className="p-0.5 hover:bg-[color:var(--neutral-lighter,#e5e7eb)] rounded">
+                  <X size={14} className="text-[color:var(--detail-text-secondary,#6b7280)]" />
                 </button>
               </div>
             </TooltipTrigger>
-            <TooltipContent side="bottom" align="start" sideOffset={4} hideArrow className="p-0 bg-white text-[#364658] border border-[#E5E7EB] shadow-lg max-w-[280px]">
+            <TooltipContent side="bottom" align="start" sideOffset={4} hideArrow className="p-0 bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text,#364658)] border border-[color:var(--detail-border,#E5E7EB)] shadow-lg max-w-[280px]">
               <div className="px-3 py-2">
                 <div className="flex items-center gap-2 mb-1.5">
-                  <span className="rounded bg-[#e8f4fd] px-1.5 py-0.5 text-[11px] font-semibold text-[#3D8BD0] flex-shrink-0">{t.displayId ?? t.id}</span>
-                  <span className="text-[12px] font-medium text-[#364658] truncate">{t.subject}</span>
+                  <span className="rounded bg-[color:var(--detail-pill-bg,#e8f4fd)] px-1.5 py-0.5 text-[11px] font-semibold text-[color:var(--detail-accent,#3D8BD0)] flex-shrink-0">{t.displayId ?? t.id}</span>
+                  <span className="text-[12px] font-medium text-[color:var(--detail-text,#364658)] truncate">{t.subject}</span>
                 </div>
                 {(t.technician || t.status || t.priority) && (
-                  <div className="flex items-center flex-wrap gap-x-3 gap-y-1 text-[11px] text-[#7B8FA5]">
+                  <div className="flex items-center flex-wrap gap-x-3 gap-y-1 text-[11px] text-[color:var(--detail-text-muted,#7B8FA5)]">
                     {t.technician && <span className="inline-flex items-center gap-1"><User size={11} />{t.technician}</span>}
                     {t.status && <span className="inline-flex items-center gap-1"><span className="size-1.5 rounded-full" style={{ backgroundColor: statusDotColor(t.status) }} />{t.status}</span>}
                     {t.priority && <span className="inline-flex items-center gap-1"><span className="size-1.5 rounded-full" style={{ backgroundColor: priorityDotColor(t.priority) }} />{t.priority}</span>}
@@ -143,28 +143,28 @@ export function DrawerTabStrip({
       })}
 
       {overflow.length > 0 && (
-        <div className="relative flex-shrink-0 border-r border-[#e5e7eb]" ref={moreRef}>
+        <div className="relative flex-shrink-0 border-r border-[color:var(--detail-border,#e5e7eb)]" ref={moreRef}>
           <button
             onClick={() => setShowMore((s) => !s)}
-            className={`flex items-center gap-1 px-3 py-2 text-[13px] font-medium whitespace-nowrap transition-colors ${activeInOverflow ? 'text-[#3D8BD0]' : 'text-[#6b7280] hover:text-[#364658]'}`}
+            className={`flex items-center gap-1 px-3 py-2 text-[13px] font-medium whitespace-nowrap transition-colors ${activeInOverflow ? 'text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text-secondary,#6b7280)] hover:text-[color:var(--detail-text,#364658)]'}`}
           >
             More ({overflow.length})
             <ChevronDown size={14} className={`transition-transform ${showMore ? 'rotate-180' : ''}`} />
           </button>
           {showMore && (
-            <div className="absolute top-full right-0 mt-1 bg-white border border-[#e5e7eb] rounded-lg shadow-lg py-1 min-w-[260px] max-h-[340px] overflow-y-auto z-[9999]">
+            <div className="absolute top-full right-0 mt-1 bg-[color:var(--dropdown-background,#fff)] border border-[color:var(--detail-border,#e5e7eb)] rounded-lg shadow-lg py-1 min-w-[260px] max-h-[340px] overflow-y-auto z-[9999]">
               {overflow.map((t) => {
                 const active = t.id === activeId;
                 return (
                   <div
                     key={t.id}
                     onClick={() => { onSelect(t.id); setShowMore(false); }}
-                    className={`group/mt flex items-center gap-2 px-3 py-2 cursor-pointer ${active ? 'bg-[#EAF2FB]' : 'hover:bg-[#f9fafb]'}`}
+                    className={`group/mt flex items-center gap-2 px-3 py-2 cursor-pointer ${active ? 'bg-[color:var(--detail-pill-bg,#EAF2FB)]' : 'hover:bg-[color:var(--detail-surface,#f9fafb)]'}`}
                   >
-                    <span className={`text-[12px] font-semibold whitespace-nowrap ${active ? 'text-[#3D8BD0]' : 'text-[#6b7280]'}`}>{t.displayId ?? t.id}</span>
-                    <span className="text-[12px] text-[#364658] truncate flex-1">{t.subject}</span>
-                    <button onClick={(e) => { e.stopPropagation(); onClose(t.id); }} className="p-0.5 hover:bg-[#e5e7eb] rounded opacity-0 group-hover/mt:opacity-100 transition-opacity">
-                      <X size={13} className="text-[#6b7280]" />
+                    <span className={`text-[12px] font-semibold whitespace-nowrap ${active ? 'text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text-secondary,#6b7280)]'}`}>{t.displayId ?? t.id}</span>
+                    <span className="text-[12px] text-[color:var(--detail-text,#364658)] truncate flex-1">{t.subject}</span>
+                    <button onClick={(e) => { e.stopPropagation(); onClose(t.id); }} className="p-0.5 hover:bg-[color:var(--neutral-lighter,#e5e7eb)] rounded opacity-0 group-hover/mt:opacity-100 transition-opacity">
+                      <X size={13} className="text-[color:var(--detail-text-secondary,#6b7280)]" />
                     </button>
                   </div>
                 );

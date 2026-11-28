@@ -372,7 +372,7 @@ export function CmdbCategoryRail({
       <div key={`${depth}-${n.label}`} className={top ? 'mt-0.5 first:mt-0' : ''}>
         <div
           className={`${SHELL} ${
-            isActive ? 'bg-[#EBF5FF]' : 'hover:bg-[#F5F7FA]'
+            isActive ? 'bg-[color:var(--detail-pill-bg,#EBF5FF)]' : 'hover:bg-[color:var(--detail-surface,#F5F7FA)]'
           }`}
         >
           {/* The twisty toggles the branch and NOTHING else; the row selects the class and
@@ -382,7 +382,7 @@ export function CmdbCategoryRail({
             <button
               onClick={() => toggle(n.label)}
               aria-label={opened ? `Collapse ${n.label}` : `Expand ${n.label}`}
-              className={`flex size-5 flex-shrink-0 items-center justify-center rounded transition-colors hover:bg-[#DCE4ED] ${isActive ? 'text-[#3D8BD0]' : 'text-[#9CA3AF] hover:text-[#364658]'}`}
+              className={`flex size-5 flex-shrink-0 items-center justify-center rounded transition-colors hover:bg-[color:var(--neutral-lighter,#DCE4ED)] ${isActive ? 'text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text-faint,#9CA3AF)] hover:text-[color:var(--detail-text,#364658)]'}`}
             >
               <ChevronRight size={14} className={`transition-transform duration-150 ${opened ? 'rotate-90' : ''}`} />
             </button>
@@ -395,15 +395,15 @@ export function CmdbCategoryRail({
             onClick={() => onSelect(n.label)}
             className={`${LABEL} ${strong ? 'py-2' : 'py-1.5'} ${
               isActive
-                ? 'font-medium text-[#3D8BD0]'
+                ? 'font-medium text-[color:var(--detail-accent,#3D8BD0)]'
                 : bare
-                  ? 'text-[#9AA7B5]'
+                  ? 'text-[color:var(--detail-text-faint,#9AA7B5)]'
                   : strong
-                    ? 'font-medium text-[#364658]'
-                    : 'text-[#4A5568]'
+                    ? 'font-medium text-[color:var(--detail-text,#364658)]'
+                    : 'text-[color:var(--detail-text-secondary,#4A5568)]'
             }`}
           >
-            <span className={`flex-shrink-0 ${isActive ? 'text-[#3D8BD0]' : bare ? 'text-[#C2CCD8]' : strong ? 'text-[#7B8FA5]' : 'text-[#94A3B8]'}`}>
+            <span className={`flex-shrink-0 ${isActive ? 'text-[color:var(--detail-accent,#3D8BD0)]' : bare ? 'text-[color:var(--input-placeholder-color,#C2CCD8)]' : strong ? 'text-[color:var(--detail-text-muted,#7B8FA5)]' : 'text-[color:var(--detail-text-faint,#94A3B8)]'}`}>
               {ciTypeIcon(n.label, top ? 16 : 15)}
             </span>
             <span className="truncate">{n.label}</span>
@@ -416,7 +416,7 @@ export function CmdbCategoryRail({
             measures the same, because a row's twisty always centres 16px from its own
             left edge. */}
         {opened && kids.length > 0 && (
-          <div className="ml-4 border-l border-[#E8EDF3]">
+          <div className="ml-4 border-l border-[color:var(--detail-border-soft,#E8EDF3)]">
             {kids.map((c) => renderNode(c, depth + 1))}
           </div>
         )}
@@ -432,15 +432,15 @@ export function CmdbCategoryRail({
         <TooltipTrigger asChild>
           <button
             onClick={() => { setCollapsed(false); onExpand?.(); }}
-            className="group/strip flex w-[48px] flex-shrink-0 flex-col items-center border-r border-[#E5E7EB] bg-white py-3 text-left transition-colors hover:bg-[#F7F9FC]"
+            className="group/strip flex w-[48px] flex-shrink-0 flex-col items-center border-r border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)] py-3 text-left transition-colors hover:bg-[color:var(--detail-surface,#F7F9FC)]"
           >
             {/* Boxed like the panel button it restores, and sitting at the same height as
                 the title row beside it. */}
-            <span className="inline-flex h-8 w-8 flex-shrink-0 items-center justify-center rounded border border-[#DFE5ED] bg-white text-[#6b7280] transition-colors group-hover/strip:border-[#3D8BD0] group-hover/strip:bg-[#EBF5FF] group-hover/strip:text-[#3D8BD0]">
+            <span className="inline-flex h-8 w-8 flex-shrink-0 items-center justify-center rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text-secondary,#6b7280)] transition-colors group-hover/strip:border-[color:var(--detail-accent,#3D8BD0)] group-hover/strip:bg-[color:var(--detail-pill-bg,#EBF5FF)] group-hover/strip:text-[color:var(--detail-accent,#3D8BD0)]">
               <PanelLeftOpen size={16} />
             </span>
             {/* The active class stays legible while the rail is folded away. */}
-            <span className="mt-3 text-[11px] font-semibold uppercase tracking-wide text-[#7B8FA5] transition-colors group-hover/strip:text-[#3D8BD0] [writing-mode:vertical-rl]">
+            <span className="mt-3 text-[11px] font-semibold uppercase tracking-wide text-[color:var(--detail-text-muted,#7B8FA5)] transition-colors group-hover/strip:text-[color:var(--detail-accent,#3D8BD0)] [writing-mode:vertical-rl]">
               {active ?? CI_ROOT}
             </span>
           </button>
@@ -455,18 +455,18 @@ export function CmdbCategoryRail({
        Network (SAN)", paints 201px at the row's type settings, and two levels of indent
        plus the chevron and icon spend another 90. Anything narrower puts an ellipsis on a
        class name, which is exactly what a navigator must not do. */
-    <div className="flex w-[344px] flex-shrink-0 flex-col border-r border-[#E5E7EB] bg-white">
+    <div className="flex w-[344px] flex-shrink-0 flex-col border-r border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)]">
       {/* The rail's header is built to the SAME recipe as the grid's title row beside it —
           px-4/py-3, a 17px semibold title and a boxed 32px panel button — so the two sit on
           one line across the page instead of two headers at two heights.
           No collapse-all button: Base CI's own twisty folds the entire tree. */}
       <div className="flex items-center gap-3 px-4 py-3">
-        <h2 className="min-w-0 flex-1 truncate text-[17px] font-semibold text-[#1E293B]">CMDB</h2>
+        <h2 className="min-w-0 flex-1 truncate text-[17px] font-semibold text-[color:var(--page-text-color,#1E293B)]">CMDB</h2>
         <Tooltip>
           <TooltipTrigger asChild>
             <button
               onClick={() => setCollapsed(true)}
-              className="inline-flex h-8 w-8 flex-shrink-0 items-center justify-center rounded border border-[#DFE5ED] bg-white text-[#6b7280] transition-colors hover:bg-[#F5F7FA] hover:text-[#364658]"
+              className="inline-flex h-8 w-8 flex-shrink-0 items-center justify-center rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text-secondary,#6b7280)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)] hover:text-[color:var(--detail-text,#364658)]"
             >
               <PanelLeftClose size={16} />
             </button>
@@ -476,17 +476,17 @@ export function CmdbCategoryRail({
       </div>
       <div className="px-4 pb-2">
         <div className="relative">
-          <Search size={14} className="pointer-events-none absolute left-2.5 top-1/2 -translate-y-1/2 text-[#9CA3AF]" />
+          <Search size={14} className="pointer-events-none absolute left-2.5 top-1/2 -translate-y-1/2 text-[color:var(--detail-text-faint,#9CA3AF)]" />
           <input
             value={q}
             onChange={(e) => setQ(e.target.value)}
             placeholder="Search classes"
-            className="h-8 w-full rounded border border-[#DFE5ED] bg-white pl-8 pr-7 text-[13px] text-[#364658] outline-none transition-colors placeholder:text-[#9CA3AF] focus:border-[#3D8BD0]"
+            className="h-8 w-full rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] pl-8 pr-7 text-[13px] text-[color:var(--detail-text,#364658)] outline-none transition-colors placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:border-[color:var(--detail-accent,#3D8BD0)]"
           />
           {q && (
             <button
               onClick={() => setQ('')}
-              className="absolute right-1.5 top-1/2 flex size-5 -translate-y-1/2 items-center justify-center rounded text-[#9CA3AF] transition-colors hover:bg-[#F3F4F6] hover:text-[#364658]"
+              className="absolute right-1.5 top-1/2 flex size-5 -translate-y-1/2 items-center justify-center rounded text-[color:var(--detail-text-faint,#9CA3AF)] transition-colors hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)] hover:text-[color:var(--detail-text,#364658)]"
             >
               <X size={13} />
             </button>
@@ -500,7 +500,7 @@ export function CmdbCategoryRail({
             duplicates. */}
         {tree.map((n) => renderNode(n, 0))}
         {query && tree.length === 0 && (
-          <div className="px-3 py-6 text-center text-[12px] text-[#94A3B8]">No class matches “{q}”.</div>
+          <div className="px-3 py-6 text-center text-[12px] text-[color:var(--detail-text-faint,#94A3B8)]">No class matches “{q}”.</div>
         )}
       </div>
     </div>

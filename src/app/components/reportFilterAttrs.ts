@@ -14,16 +14,16 @@ const o = (labels: string[]) => labels.map((label) => ({ label }));
 /* Shipped with the product, or built here — the cut the quick filter makes. */
 export const REPORT_ORIGIN_OPTIONS = [
   { label: 'Predefined Report', color: '#64748B' },
-  { label: 'Custom Report', color: '#3D8BD0' },
+  { label: 'Custom Report', color: 'var(--detail-accent,#3D8BD0)' },
 ];
 
 /* The five report engines the product ships. Colours are the dot the Type cell and the
    quick filter both use — one hue per engine, so a type is recognisable before it is read. */
 export const REPORT_TYPE_OPTIONS = [
-  { label: 'Tabular Report', color: '#3D8BD0' },
-  { label: 'Matrix Report', color: '#8B5CF6' },
-  { label: 'Summary Report', color: '#0D9488' },
-  { label: 'Plugin Report', color: '#F59E0B' },
+  { label: 'Tabular Report', color: 'var(--detail-accent,#3D8BD0)' },
+  { label: 'Matrix Report', color: 'var(--purple-60,#8B5CF6)' },
+  { label: 'Summary Report', color: 'var(--teal-70,#0D9488)' },
+  { label: 'Plugin Report', color: 'var(--yellow-60,#F59E0B)' },
   { label: 'Query Report', color: '#64748B' },
 ];
 

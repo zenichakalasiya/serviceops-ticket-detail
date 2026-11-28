@@ -17,7 +17,7 @@ interface KbArticle {
 }
 
 const AUTHOR_COLORS: Record<string, string> = {
-  Ashish: '#3D8BD0', 'Zoilo Orit': '#9CA3AF', Rosy: '#2563EB', 'Sarah Johnson': '#8B5CF6', 'Michael Chen': '#F59E0B',
+  Ashish: 'var(--detail-accent,#3D8BD0)', 'Zoilo Orit': '#9CA3AF', Rosy: 'var(--blue-55,#2563EB)', 'Sarah Johnson': 'var(--purple-60,#8B5CF6)', 'Michael Chen': 'var(--yellow-60,#F59E0B)',
 };
 
 const KB_ARTICLES: KbArticle[] = [
@@ -41,9 +41,9 @@ const KB_ARTICLES: KbArticle[] = [
 ];
 
 const statusStyle = (s: string) =>
-  s === 'Published' ? { text: '#16A34A', dot: '#16A34A' }
-  : s === 'Draft' ? { text: '#6B7280', dot: '#9CA3AF' }
-  : { text: '#D97706', dot: '#F59E0B' };
+  s === 'Published' ? { text: 'var(--green-60,#16A34A)', dot: 'var(--green-60,#16A34A)' }
+  : s === 'Draft' ? { text: 'var(--detail-text-secondary,#6B7280)', dot: '#9CA3AF' }
+  : { text: 'var(--orange-50,#D97706)', dot: 'var(--yellow-60,#F59E0B)' };
 
 const initials = (name: string) => name.split(' ').map((n) => n[0]).join('').slice(0, 2).toUpperCase();
 
@@ -67,38 +67,38 @@ export function KnowledgeBaseModal({ isOpen, onClose }: KnowledgeBaseModalProps)
       <div className="fixed inset-0 bg-black/30 z-[10000] transition-opacity duration-300" onClick={onClose} />
 
       <div
-        className="fixed top-0 right-0 h-full w-[720px] max-w-[96vw] bg-white shadow-2xl z-[10001] flex flex-col transition-transform duration-300"
+        className="fixed top-0 right-0 h-full w-[720px] max-w-[96vw] bg-[color:var(--page-background-color,#fff)] shadow-2xl z-[10001] flex flex-col transition-transform duration-300"
         style={{ transform: isOpen ? 'translateX(0)' : 'translateX(100%)' }}
       >
         {/* Header */}
-        <div className="flex items-start justify-between px-6 py-4 border-b border-[#E5E7EB] flex-shrink-0">
+        <div className="flex items-start justify-between px-6 py-4 border-b border-[color:var(--detail-border,#E5E7EB)] flex-shrink-0">
           <div className="flex items-center gap-2.5">
-            <span className="flex items-center justify-center size-9 rounded-lg bg-[#EAF3FB]"><BookOpen size={18} className="text-[#3D8BD0]" /></span>
+            <span className="flex items-center justify-center size-9 rounded-lg bg-[color:var(--detail-pill-bg,#EAF3FB)]"><BookOpen size={18} className="text-[color:var(--detail-accent,#3D8BD0)]" /></span>
             <div>
-              <h2 className="text-[18px] font-semibold text-[#111827]">Knowledge Base</h2>
-              <p className="text-[13px] text-[#6B7280] mt-0.5">All published and draft articles</p>
+              <h2 className="text-[18px] font-semibold text-[color:var(--page-text-color,#111827)]">Knowledge Base</h2>
+              <p className="text-[13px] text-[color:var(--detail-text-secondary,#6B7280)] mt-0.5">All published and draft articles</p>
             </div>
           </div>
-          <button onClick={onClose} className="flex size-8 flex-shrink-0 items-center justify-center rounded transition-colors hover:bg-[#F3F4F6] text-[#6B7280] hover:text-[#111827]"><X size={20} /></button>
+          <button onClick={onClose} className="flex size-8 flex-shrink-0 items-center justify-center rounded transition-colors hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)] text-[color:var(--detail-text-secondary,#6B7280)] hover:text-[color:var(--page-text-color,#111827)]"><X size={20} /></button>
         </div>
 
         {/* Search */}
-        <div className="px-6 py-3 border-b border-[#F0F1F3] flex-shrink-0">
-          <div className="flex items-center gap-2 h-9 px-3 border border-[#DFE5ED] rounded bg-white">
-            <Search size={16} className="text-[#9CA3AF] flex-shrink-0" />
+        <div className="px-6 py-3 border-b border-[color:var(--detail-border-soft,#F0F1F3)] flex-shrink-0">
+          <div className="flex items-center gap-2 h-9 px-3 border border-[color:var(--detail-border,#DFE5ED)] rounded bg-[color:var(--page-background-color,#fff)]">
+            <Search size={16} className="text-[color:var(--detail-text-faint,#9CA3AF)] flex-shrink-0" />
             <input
               type="text"
               value={query}
               onChange={(e) => { setQuery(e.target.value); setPage(1); }}
               placeholder="Select field or enter a keyword to search..."
-              className="outline-none text-sm bg-transparent placeholder:text-[#9CA3AF] text-[#364658] flex-1 min-w-0"
+              className="outline-none text-sm bg-transparent placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] text-[color:var(--detail-text,#364658)] flex-1 min-w-0"
             />
-            {query && <button onClick={() => setQuery('')} className="p-0.5 hover:bg-[#F5F7FA] rounded"><X size={14} className="text-[#7B8FA5]" /></button>}
+            {query && <button onClick={() => setQuery('')} className="p-0.5 hover:bg-[color:var(--detail-surface,#F5F7FA)] rounded"><X size={14} className="text-[color:var(--detail-text-muted,#7B8FA5)]" /></button>}
           </div>
         </div>
 
         {/* Column headers */}
-        <div className="flex items-center px-6 py-2.5 border-b border-[#E5E7EB] flex-shrink-0 text-[12px] font-semibold text-[#6B7280]">
+        <div className="flex items-center px-6 py-2.5 border-b border-[color:var(--detail-border,#E5E7EB)] flex-shrink-0 text-[12px] font-semibold text-[color:var(--detail-text-secondary,#6B7280)]">
           <div className="flex-1 min-w-0">Name</div>
           <div className="w-[200px] flex-shrink-0">Author</div>
           <div className="w-[120px] flex-shrink-0">Status</div>
@@ -107,21 +107,21 @@ export function KnowledgeBaseModal({ isOpen, onClose }: KnowledgeBaseModalProps)
         {/* Rows */}
         <div className="flex-1 overflow-auto">
           {total === 0 ? (
-            <div className="text-center py-16 text-[13px] text-[#7B8FA5]">No articles match your search.</div>
+            <div className="text-center py-16 text-[13px] text-[color:var(--detail-text-muted,#7B8FA5)]">No articles match your search.</div>
           ) : paged.map((a) => {
             const ss = statusStyle(a.status);
             return (
-              <div key={a.id} className="flex items-center px-6 py-3 border-b border-[#F3F4F6] hover:bg-[#F9FAFB] transition-colors cursor-pointer">
+              <div key={a.id} className="flex items-center px-6 py-3 border-b border-[color:var(--detail-border-soft,#F3F4F6)] hover:bg-[color:var(--detail-surface,#F9FAFB)] transition-colors cursor-pointer">
                 <div className="flex-1 min-w-0 pr-4">
                   <div className="flex items-center gap-2">
-                    <span className="inline-flex items-center rounded bg-[#EBF5FF] px-2 py-0.5 text-[11px] font-semibold text-[#3D8BD0] flex-shrink-0">{a.id}</span>
-                    <span className="text-[13px] font-medium text-[#364658] truncate">{a.title}</span>
+                    <span className="inline-flex items-center rounded bg-[color:var(--detail-pill-bg,#EBF5FF)] px-2 py-0.5 text-[11px] font-semibold text-[color:var(--detail-accent,#3D8BD0)] flex-shrink-0">{a.id}</span>
+                    <span className="text-[13px] font-medium text-[color:var(--detail-text,#364658)] truncate">{a.title}</span>
                   </div>
-                  <div className="text-[11px] text-[#3D8BD0] mt-1">{a.date}</div>
+                  <div className="text-[11px] text-[color:var(--detail-accent,#3D8BD0)] mt-1">{a.date}</div>
                 </div>
                 <div className="w-[200px] flex-shrink-0 flex items-center gap-2">
-                  <span className="size-6 rounded flex items-center justify-center text-white text-[10px] font-semibold flex-shrink-0" style={{ backgroundColor: a.authorColor }}>{initials(a.author)}</span>
-                  <span className="text-[13px] text-[#364658] truncate">{a.author}</span>
+                  <span className="size-6 rounded flex items-center justify-center text-[color:var(--on-fill,#fff)] text-[10px] font-semibold flex-shrink-0" style={{ backgroundColor: a.authorColor }}>{initials(a.author)}</span>
+                  <span className="text-[13px] text-[color:var(--detail-text,#364658)] truncate">{a.author}</span>
                 </div>
                 <div className="w-[120px] flex-shrink-0">
                   <span className="inline-flex items-center gap-1.5 text-[12px] font-medium" style={{ color: ss.text }}>

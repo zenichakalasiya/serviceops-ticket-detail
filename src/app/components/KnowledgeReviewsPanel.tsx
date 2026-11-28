@@ -68,13 +68,13 @@ export function KnowledgeReviewsPanel({
   return (
         <>
           <div className="fixed inset-0 z-[10000] bg-black/40" onClick={() => onClose()} />
-          <div className="fixed inset-y-0 right-0 z-[10001] flex w-[680px] max-w-[94vw] flex-col bg-white shadow-2xl">
-            <div className="flex flex-shrink-0 items-center justify-between border-b border-[#E5E7EB] px-6 py-4">
-              <h2 className="text-[16px] font-semibold text-[#364658]">
-                Reviews <span className="font-normal text-[#7B8FA5]">— {knowledgeReviews.length}</span>
+          <div className="fixed inset-y-0 right-0 z-[10001] flex w-[680px] max-w-[94vw] flex-col bg-[color:var(--page-background-color,#fff)] shadow-2xl">
+            <div className="flex flex-shrink-0 items-center justify-between border-b border-[color:var(--detail-border,#E5E7EB)] px-6 py-4">
+              <h2 className="text-[16px] font-semibold text-[color:var(--detail-text,#364658)]">
+                Reviews <span className="font-normal text-[color:var(--detail-text-muted,#7B8FA5)]">— {knowledgeReviews.length}</span>
               </h2>
-              <button onClick={() => onClose()} className="flex size-8 items-center justify-center rounded transition-colors hover:bg-[#F3F4F6]">
-                <X size={16} className="text-[#64748B]" />
+              <button onClick={() => onClose()} className="flex size-8 items-center justify-center rounded transition-colors hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)]">
+                <X size={16} className="text-[color:var(--detail-text-secondary,#64748B)]" />
               </button>
             </div>
 
@@ -82,11 +82,11 @@ export function KnowledgeReviewsPanel({
               {knowledgeReviews.length === 0 ? (
                 <div className="flex min-h-[280px] items-center justify-center">
                   <div className="text-center">
-                    <div className="mb-4 inline-flex size-14 items-center justify-center rounded-full bg-[#F1F5F9]">
-                      <MessageSquare className="size-7 text-[#7B8FA5]" />
+                    <div className="mb-4 inline-flex size-14 items-center justify-center rounded-full bg-[color:var(--detail-segment-active-bg,#F1F5F9)]">
+                      <MessageSquare className="size-7 text-[color:var(--detail-text-muted,#7B8FA5)]" />
                     </div>
-                    <h3 className="mb-1.5 text-[15px] font-semibold text-[#364658]">No Reviews Yet</h3>
-                    <p className="mx-auto max-w-[260px] text-[13px] text-[#7B8FA5]">
+                    <h3 className="mb-1.5 text-[15px] font-semibold text-[color:var(--detail-text,#364658)]">No Reviews Yet</h3>
+                    <p className="mx-auto max-w-[260px] text-[13px] text-[color:var(--detail-text-muted,#7B8FA5)]">
                       Be the first to review this article — your feedback helps the author keep it accurate.
                     </p>
                   </div>
@@ -97,13 +97,13 @@ export function KnowledgeReviewsPanel({
                     <div key={r.id ?? i} className="group/review">
                       {/* Header row — author, time, type pill, hover actions (note-block pattern) */}
                       <div className="mb-1.5 flex items-center gap-2">
-                        <span className="flex size-6 flex-shrink-0 items-center justify-center rounded text-[10px] font-semibold text-white" style={{ backgroundColor: r.color }}>{r.initials}</span>
-                        <span className="text-[13px] font-semibold text-[#364658]">{r.author}</span>
-                        <span className="text-[12px] text-[#9CA3AF]">{r.when}</span>
+                        <span className="flex size-6 flex-shrink-0 items-center justify-center rounded text-[10px] font-semibold text-[color:var(--on-fill,#fff)]" style={{ backgroundColor: r.color }}>{r.initials}</span>
+                        <span className="text-[13px] font-semibold text-[color:var(--detail-text,#364658)]">{r.author}</span>
+                        <span className="text-[12px] text-[color:var(--detail-text-faint,#9CA3AF)]">{r.when}</span>
                         {r.role !== 'requester' && (
                           <Tooltip>
                             <TooltipTrigger>
-                              <span className="flex cursor-help items-center gap-1 rounded bg-[#F5F7FA] px-2 py-0.5 text-xs font-medium text-[#7B8FA5]">
+                              <span className="flex cursor-help items-center gap-1 rounded bg-[color:var(--detail-surface,#F5F7FA)] px-2 py-0.5 text-xs font-medium text-[color:var(--detail-text-muted,#7B8FA5)]">
                                 <Lock className="size-3" />
                                 Internal
                               </span>
@@ -113,7 +113,7 @@ export function KnowledgeReviewsPanel({
                         )}
                         <span className="ml-auto flex flex-shrink-0 items-center gap-2 opacity-0 transition-opacity group-hover/review:opacity-100">
                           <button
-                            className="rounded p-1.5 hover:bg-[#F3F4F6]"
+                            className="rounded p-1.5 hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)]"
                             title="Edit"
                             onClick={() => {
                               setComposerExpanded(true);
@@ -128,7 +128,7 @@ export function KnowledgeReviewsPanel({
                             </svg>
                           </button>
                           <button
-                            className="rounded p-1.5 hover:bg-[#F3F4F6]"
+                            className="rounded p-1.5 hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)]"
                             title="Delete"
                             onClick={() => {
                               setAddedReviews((prev) => prev.filter((x) => x.id !== r.id));
@@ -139,7 +139,7 @@ export function KnowledgeReviewsPanel({
                               toast.success('Review deleted');
                             }}
                           >
-                            <Trash2 className="size-4 text-[#EF4444]" />
+                            <Trash2 className="size-4 text-[color:var(--red-60,#EF4444)]" />
                           </button>
                         </span>
                       </div>
@@ -149,8 +149,8 @@ export function KnowledgeReviewsPanel({
                           split the Conversation tab uses. */}
                       <div
                         className={r.role === 'requester'
-                          ? 'rounded-lg bg-[rgba(223,229,237,0.20)] px-3.5 py-3 text-[13px] leading-relaxed text-[#364658]'
-                          : 'rounded border-l-2 border-[#F58518] bg-[rgba(245,133,24,0.10)] px-3.5 py-3 text-[13px] leading-relaxed text-[#364658]'}
+                          ? 'rounded-lg bg-[rgba(223,229,237,0.20)] px-3.5 py-3 text-[13px] leading-relaxed text-[color:var(--detail-text,#364658)]'
+                          : 'rounded border-l-2 border-[color:var(--orange-50,#F58518)] bg-[rgba(245,133,24,0.10)] px-3.5 py-3 text-[13px] leading-relaxed text-[color:var(--detail-text,#364658)]'}
                         dangerouslySetInnerHTML={{ __html: r.text }}
                       />
                     </div>
@@ -160,9 +160,9 @@ export function KnowledgeReviewsPanel({
             </div>
 
             {/* Composer — the SAME rich editor as the approval-comments popup */}
-            <div className="flex-shrink-0 border-t border-[#DFE5ED] p-4">
+            <div className="flex-shrink-0 border-t border-[color:var(--detail-border,#DFE5ED)] p-4">
               {editingReviewId && (
-                <div className="mb-2 flex items-center gap-2 text-[12px] text-[#7B8FA5]">
+                <div className="mb-2 flex items-center gap-2 text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">
                   <SquarePen size={12} />
                   Editing review
                   <button
@@ -171,7 +171,7 @@ export function KnowledgeReviewsPanel({
                       if (reviewContentRef.current) reviewContentRef.current.innerHTML = '';
                       setReviewDraft('');
                     }}
-                    className="text-[#3D8BD0] hover:underline"
+                    className="text-[color:var(--page-link-color,#3D8BD0)] hover:underline"
                   >Cancel</button>
                 </div>
               )}
@@ -181,14 +181,14 @@ export function KnowledgeReviewsPanel({
                     setComposerExpanded(true);
                     setTimeout(() => reviewContentRef.current?.focus(), 50);
                   }}
-                  className="w-full rounded-lg border border-[#DFE5ED] bg-white px-4 py-2.5 text-left text-sm text-[#9CA3AF] transition-colors hover:border-[#3D8BD0] hover:bg-[#F9FBFD]"
+                  className="w-full rounded-lg border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-4 py-2.5 text-left text-sm text-[color:var(--detail-text-faint,#9CA3AF)] transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)] hover:bg-[color:var(--detail-surface,#F9FBFD)]"
                 >
                   {reviewDraft.replace(/<[^>]*>/g, ' ').trim()
-                    ? <span className="block truncate text-[#364658]">{reviewDraft.replace(/<[^>]*>/g, ' ').trim()}</span>
+                    ? <span className="block truncate text-[color:var(--detail-text,#364658)]">{reviewDraft.replace(/<[^>]*>/g, ' ').trim()}</span>
                     : 'Write a review...'}
                 </button>
               )}
-              <div className={`rounded-lg border-2 border-[#3D8BD0] bg-white shadow-sm ${composerExpanded ? '' : 'hidden'}`} ref={reviewFormRef}>
+              <div className={`rounded-lg border-2 border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--page-background-color,#fff)] shadow-sm ${composerExpanded ? '' : 'hidden'}`} ref={reviewFormRef}>
                 <div className="p-4">
                   <div className="mb-4">
                     <div
@@ -197,7 +197,7 @@ export function KnowledgeReviewsPanel({
                       suppressContentEditableWarning
                       dir="ltr"
                       onInput={(e) => setReviewDraft(e.currentTarget.innerHTML)}
-                      className={'w-full min-h-[100px] bg-transparent text-left text-sm text-[#364658] focus:outline-none empty:before:content-[attr(data-placeholder)] empty:before:text-[#9CA3AF] ' + (reviewFormattingOpen ? 'pb-14' : '')}
+                      className={'w-full min-h-[100px] bg-transparent text-left text-sm text-[color:var(--detail-text,#364658)] focus:outline-none empty:before:content-[attr(data-placeholder)] empty:before:text-[color:var(--detail-text-faint,#9CA3AF)] ' + (reviewFormattingOpen ? 'pb-14' : '')}
                       data-placeholder="Write a review..."
                       style={{ wordBreak: 'break-word', whiteSpace: 'pre-wrap' }}
                     />
@@ -228,7 +228,7 @@ export function KnowledgeReviewsPanel({
                             setEditingReviewId(null);
                             toast.success('Review updated');
                           } else {
-                            setAddedReviews((prev) => [{ id: 'r-' + Date.now(), author: 'Sarah Johnson', initials: 'SJ', color: '#22A06B', when: 'Just now', role: knowledgeRequesterView ? 'requester' : 'technician', text: html }, ...prev]);
+                            setAddedReviews((prev) => [{ id: 'r-' + Date.now(), author: 'Sarah Johnson', initials: 'SJ', color: 'var(--green-60,#22A06B)', when: 'Just now', role: knowledgeRequesterView ? 'requester' : 'technician', text: html }, ...prev]);
                             toast.success('Review added');
                           }
                           if (reviewContentRef.current) reviewContentRef.current.innerHTML = '';

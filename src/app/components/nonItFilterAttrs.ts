@@ -34,10 +34,10 @@ export const NONIT_FILTER_ATTRS: Attr[] = [
        state the Status cell cannot be set to. */
     type: 'select',
     options: [
-      { label: 'In Use', color: '#22C55E' },
-      { label: 'In Stock', color: '#3D8BD0' },
-      { label: 'In Store', color: '#0EA5E9' },
-      { label: 'Not Working', color: '#DC2626' },
+      { label: 'In Use', color: 'var(--green-50,#22C55E)' },
+      { label: 'In Stock', color: 'var(--detail-accent,#3D8BD0)' },
+      { label: 'In Store', color: 'var(--cyan-50,#0EA5E9)' },
+      { label: 'Not Working', color: 'var(--red-60,#DC2626)' },
     ],
   },
   { key: 'approvalStatus', label: 'Approval Status', icon: ShieldCheck, type: 'select', options: o(APPROVAL_STATES) },

@@ -15,19 +15,19 @@ import { Info, Settings2 } from 'lucide-react';
 import { shadowString } from './portalStyleResolver';
 import { ColorField } from './PortalColorPicker';
 
-const num = 'h-8 w-[54px] rounded-l border border-[#d1d5db] px-2 text-center text-[12px] text-[#364658] focus:border-[#3D8BD0] focus:outline-none [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none';
-const unitBox = 'flex h-8 items-center rounded-r border border-l-0 border-[#d1d5db] bg-[#F9FAFB] px-2 text-[11px] text-[#7B8FA5]';
+const num = 'h-8 w-[54px] rounded-l border border-[color:var(--detail-border,#d1d5db)] px-2 text-center text-[12px] text-[color:var(--detail-text,#364658)] focus:border-[color:var(--detail-accent,#3D8BD0)] focus:outline-none [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none';
+const unitBox = 'flex h-8 items-center rounded-r border border-l-0 border-[color:var(--detail-border,#d1d5db)] bg-[color:var(--detail-surface,#F9FAFB)] px-2 text-[11px] text-[color:var(--detail-text-muted,#7B8FA5)]';
 
 function Head({ label, gear, onGear }: { label: string; gear?: boolean; onGear?: () => void }) {
   return (
     <div className="mb-1 flex items-center gap-1.5">
-      <span className="text-[12px] font-normal text-[#7B8FA5]">{label}</span>
+      <span className="text-[12px] font-normal text-[color:var(--detail-text-muted,#7B8FA5)]">{label}</span>
       {onGear && (
         <button
           onClick={onGear}
           title="Advanced"
           className={`flex size-5 items-center justify-center rounded transition-colors ${
-            gear ? 'bg-[#EBF5FF] text-[#3D8BD0]' : 'text-[#9CA3AF] hover:bg-[#F1F5F9] hover:text-[#364658]'
+            gear ? 'bg-[color:var(--detail-pill-bg,#EBF5FF)] text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text-faint,#9CA3AF)] hover:bg-[color:var(--detail-segment-active-bg,#F1F5F9)] hover:text-[color:var(--detail-text,#364658)]'
           }`}
         ><Settings2 size={12} /></button>
       )}
@@ -139,7 +139,7 @@ export function BorderRow({ width, color, sides, onWidth, onColor, onSides, colo
           <div className="grid grid-cols-2 gap-x-2 gap-y-1.5">
             {(['top', 'right', 'bottom', 'left'] as const).map((k) => (
               <span key={k} className="flex items-center gap-1.5">
-                <span className="w-[42px] flex-shrink-0 text-[11px] capitalize text-[#9CA3AF]">{k}</span>
+                <span className="w-[42px] flex-shrink-0 text-[11px] capitalize text-[color:var(--detail-text-faint,#9CA3AF)]">{k}</span>
                 <span className="flex min-w-0">
                   <input
                     type="number" min={0} max={12} value={s[k]}
@@ -152,7 +152,7 @@ export function BorderRow({ width, color, sides, onWidth, onColor, onSides, colo
             ))}
           </div>
           <div className="mt-2 flex items-center justify-between gap-3">
-            <span className="text-[12px] font-normal text-[#7B8FA5]">Colour</span>
+            <span className="text-[12px] font-normal text-[color:var(--detail-text-muted,#7B8FA5)]">Colour</span>
             <span className="w-[38px]"><ColorField compact value={color} onChange={onColor} modes={colorModes} /></span>
           </div>
         </>
@@ -173,15 +173,15 @@ export function BorderRow({ width, color, sides, onWidth, onColor, onSides, colo
       )}
       {false && onStroke && (adv ? Math.max(s.top, s.right, s.bottom, s.left) : width) > 0 && (
         <div className="mt-2 flex items-center justify-between gap-3">
-          <span className="text-[12px] font-normal text-[#7B8FA5]">Stroke</span>
-          <span className="flex rounded border border-[#DFE5ED] bg-white p-0.5">
+          <span className="text-[12px] font-normal text-[color:var(--detail-text-muted,#7B8FA5)]">Stroke</span>
+          <span className="flex rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] p-0.5">
             {(['solid', 'dashed', 'dotted'] as const).map((k) => (
               <button
                 key={k}
                 onClick={() => onStroke(k)}
                 title={k}
                 className={`flex h-6 w-10 items-center justify-center rounded transition-colors ${
-                  (stroke ?? 'solid') === k ? 'bg-[#EBF5FF]' : 'hover:bg-[#F5F7FA]'
+                  (stroke ?? 'solid') === k ? 'bg-[color:var(--detail-pill-bg,#EBF5FF)]' : 'hover:bg-[color:var(--detail-surface,#F5F7FA)]'
                 }`}
               >
                 {/* The stroke drawn, not named — a dotted line says "dotted" better than the word. */}
@@ -208,14 +208,14 @@ export function ShadowBlock({ value, onChange, label = 'Shadow' }: { value: Shad
   return (
     <div className="mt-5 first:mt-0">
       <label className="flex cursor-pointer items-center justify-between gap-3">
-        <span className="text-[13px] text-[#364658]">{label}</span>
+        <span className="text-[13px] text-[color:var(--detail-text,#364658)]">{label}</span>
         <button
           role="switch"
           aria-checked={value.on}
           onClick={() => set({ on: !value.on })}
-          className={`relative h-[18px] w-[32px] flex-shrink-0 rounded-full transition-colors ${value.on ? 'bg-[#3D8BD0]' : 'bg-[#D1D5DB]'}`}
+          className={`relative h-[18px] w-[32px] flex-shrink-0 rounded-full transition-colors ${value.on ? 'bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)]' : 'bg-[color:var(--border-color-hover,#D1D5DB)]'}`}
         >
-          <span className={`absolute top-[2px] size-[14px] rounded-full bg-white transition-all ${value.on ? 'left-[16px]' : 'left-[2px]'}`} />
+          <span className={`absolute top-[2px] size-[14px] rounded-full bg-[color:var(--page-background-color,#fff)] transition-all ${value.on ? 'left-[16px]' : 'left-[2px]'}`} />
         </button>
       </label>
 
@@ -224,7 +224,7 @@ export function ShadowBlock({ value, onChange, label = 'Shadow' }: { value: Shad
       {value.on && (
         <>
           <div className="mt-3 flex items-center justify-between gap-3">
-            <span className="text-[12px] font-normal text-[#7B8FA5]">Shadow colour</span>
+            <span className="text-[12px] font-normal text-[color:var(--detail-text-muted,#7B8FA5)]">Shadow colour</span>
             <span className="w-[176px]"><ColorField value={value.color} onChange={(v) => set({ color: v })} /></span>
           </div>
 
@@ -233,8 +233,8 @@ export function ShadowBlock({ value, onChange, label = 'Shadow' }: { value: Shad
 
           {/* Direction as a 3×3, never two number fields — you are picking where light comes from. */}
           <div className="mt-3 flex items-center justify-between gap-3">
-            <span className="text-[12px] font-normal text-[#7B8FA5]">Position</span>
-            <span className="grid grid-cols-3 gap-1 rounded border border-[#DFE5ED] bg-white p-1.5">
+            <span className="text-[12px] font-normal text-[color:var(--detail-text-muted,#7B8FA5)]">Position</span>
+            <span className="grid grid-cols-3 gap-1 rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] p-1.5">
               {POS.map((p) => (
                 <button
                   key={p}
@@ -242,7 +242,7 @@ export function ShadowBlock({ value, onChange, label = 'Shadow' }: { value: Shad
                   title={p}
                   className="flex size-4 items-center justify-center"
                 >
-                  <span className={`size-1.5 rounded-full transition-colors ${value.pos === p ? 'bg-[#F58518]' : 'bg-[#CBD5E1]'}`} />
+                  <span className={`size-1.5 rounded-full transition-colors ${value.pos === p ? 'bg-[#F58518]' : 'bg-[color:var(--border-color-hover,#CBD5E1)]'}`} />
                 </button>
               ))}
             </span>
@@ -273,14 +273,14 @@ export function SizeRow({ width, height, keep, onChange }: {
   return (
     <div className="mt-4 first:mt-0">
       <label className="flex cursor-pointer items-center justify-between gap-3">
-        <span className="text-[13px] text-[#364658]">Keep proportions</span>
+        <span className="text-[13px] text-[color:var(--detail-text,#364658)]">Keep proportions</span>
         <button
           role="switch"
           aria-checked={keep}
           onClick={() => onChange({ keep: !keep })}
-          className={`relative h-[18px] w-[32px] flex-shrink-0 rounded-full transition-colors ${keep ? 'bg-[#3D8BD0]' : 'bg-[#D1D5DB]'}`}
+          className={`relative h-[18px] w-[32px] flex-shrink-0 rounded-full transition-colors ${keep ? 'bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)]' : 'bg-[color:var(--border-color-hover,#D1D5DB)]'}`}
         >
-          <span className={`absolute top-[2px] size-[14px] rounded-full bg-white transition-all ${keep ? 'left-[16px]' : 'left-[2px]'}`} />
+          <span className={`absolute top-[2px] size-[14px] rounded-full bg-[color:var(--page-background-color,#fff)] transition-all ${keep ? 'left-[16px]' : 'left-[2px]'}`} />
         </button>
       </label>
 
@@ -297,9 +297,9 @@ export function SizeRow({ width, height, keep, onChange }: {
         <Head label="Height" />
         {keep ? (
           <div className="flex items-center gap-2.5">
-            <span className="h-1 min-w-0 flex-1 rounded-full bg-[#EEF2F6]" />
+            <span className="h-1 min-w-0 flex-1 rounded-full bg-[color:var(--detail-segment-active-bg,#EEF2F6)]" />
             <span className="flex flex-shrink-0">
-              <span className={`${num} flex items-center justify-center bg-[#F9FAFB] text-[#9CA3AF]`}>—</span>
+              <span className={`${num} flex items-center justify-center bg-[color:var(--detail-surface,#F9FAFB)] text-[color:var(--detail-text-faint,#9CA3AF)]`}>—</span>
               <span className={unitBox} title="Derived from the width while proportions are locked">A</span>
             </span>
           </div>

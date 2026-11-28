@@ -51,23 +51,23 @@ export interface PlanItem {
   parentId: string | null;
 }
 
-const TASK_DOT_COLORS = ['#3D8BD0', '#6366F1', '#8B5CF6', '#EC4899', '#EF4444', '#F97316', '#F59E0B', '#22C55E', '#0D9488', '#64748B'];
+const TASK_DOT_COLORS = ['var(--blue-40,#3D8BD0)', 'var(--blue-65,#6366F1)', 'var(--purple-60,#8B5CF6)', 'var(--magenta-50,#EC4899)', 'var(--red-60,#EF4444)', 'var(--orange-65,#F97316)', 'var(--yellow-60,#F59E0B)', 'var(--green-50,#22C55E)', 'var(--teal-70,#0D9488)', '#64748B'];
 
 export const PLAN_STATUS_DOT: Record<PlanItem['status'], string> = {
-  Open: '#3D8BD0',
-  'In Progress': '#6366F1',
-  Pending: '#fb923c',
-  Closed: '#22A06B',
+  Open: 'var(--blue-40,#3D8BD0)',
+  'In Progress': 'var(--blue-65,#6366F1)',
+  Pending: 'var(--orange-50,#fb923c)',
+  Closed: 'var(--green-60,#22A06B)',
 };
 export const PLAN_PRIORITY_DOT: Record<PlanItem['priority'], string> = {
-  Low: '#22C55E',
-  Medium: '#F59E0B',
-  High: '#F97316',
-  Urgent: '#DC2626',
+  Low: 'var(--green-50,#22C55E)',
+  Medium: 'var(--yellow-60,#F59E0B)',
+  High: 'var(--orange-65,#F97316)',
+  Urgent: 'var(--red-60,#DC2626)',
 };
 
 const ASSIGNEES = ['Arjun Mehta', 'Priya Sharma', 'Rahul Deshmukh', 'Sneha Iyer', 'Vikram Singh', 'Kavita Rao', 'Rohan Mehta', 'Neha Raje'];
-const AVATAR_COLORS = ['#3D8BD0', '#7C3AED', '#0EA5E9', '#16A34A', '#D97706', '#DC2626', '#0D9488'];
+const AVATAR_COLORS = ['var(--detail-accent,#3D8BD0)', 'var(--purple-70,#7C3AED)', 'var(--cyan-50,#0EA5E9)', 'var(--green-60,#16A34A)', 'var(--orange-50,#D97706)', 'var(--red-60,#DC2626)', 'var(--teal-70,#0D9488)'];
 const avatarColor = (name: string) => AVATAR_COLORS[[...name].reduce((a, c) => a + c.charCodeAt(0), 0) % AVATAR_COLORS.length];
 const initials = (name: string) => name.split(' ').filter(Boolean).slice(0, 2).map((p) => p[0]).join('').toUpperCase();
 
@@ -399,14 +399,14 @@ export function ProjectPlanningTab({ project, drawerWidth }: { project: Project 
             setOpenMenu((m) => (m?.id === id && m.field === 'more' ? null : { id, field: 'more' }));
           }}
           title="More actions"
-          className="flex size-6 items-center justify-center rounded text-[#7B8FA5] transition-colors hover:bg-[#EBEFF3] hover:text-[#364658]"
+          className="flex size-6 items-center justify-center rounded text-[color:var(--detail-text-muted,#7B8FA5)] transition-colors hover:bg-[color:var(--detail-segment-active-bg,#EBEFF3)] hover:text-[color:var(--detail-text,#364658)]"
         >
           <MoreVertical size={13} />
         </button>
         {moreOpen && (
           <>
             <span className="fixed inset-0 z-40 cursor-default" onClick={(e) => { e.stopPropagation(); setOpenMenu(null); }} />
-            <div className="app-menu absolute right-0 top-full z-50 mt-1 w-[184px] rounded-lg border border-[#DFE5ED] bg-white py-1.5 shadow-lg">
+            <div className="app-menu absolute right-0 top-full z-50 mt-1 w-[184px] rounded-lg border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--dropdown-background,#fff)] py-1.5 shadow-lg">
               {options.map(([Icon, label, action]) => (
                 <button
                   key={label}
@@ -415,10 +415,10 @@ export function ProjectPlanningTab({ project, drawerWidth }: { project: Project 
                     setOpenMenu(null);
                     action?.();
                   }}
-                  className="flex w-full items-center gap-2.5 px-3.5 py-2 text-left transition-colors hover:bg-[#F9FAFB]"
+                  className="flex w-full items-center gap-2.5 px-3.5 py-2 text-left transition-colors hover:bg-[color:var(--detail-surface,#F9FAFB)]"
                 >
-                  <Icon size={14} className="flex-shrink-0 text-[#7B8FA5]" />
-                  <span className="text-[13px] text-[#364658]">{label}</span>
+                  <Icon size={14} className="flex-shrink-0 text-[color:var(--detail-text-muted,#7B8FA5)]" />
+                  <span className="text-[13px] text-[color:var(--detail-text,#364658)]">{label}</span>
                 </button>
               ))}
             </div>
@@ -455,9 +455,9 @@ export function ProjectPlanningTab({ project, drawerWidth }: { project: Project 
   /* ── Shared bits ── */
   const kindIcon = (i: PlanItem) =>
     i.kind === 'milestone' ? (
-      <Diamond size={12} className="flex-shrink-0 fill-[#F59E0B] text-[#F59E0B]" />
+      <Diamond size={12} className="flex-shrink-0 fill-[color:var(--yellow-60,#F59E0B)] text-[color:var(--yellow-60,#F59E0B)]" />
     ) : i.kind === 'summary' ? null : (
-      <span className="size-2 flex-shrink-0 rounded-full bg-[#3D8BD0]" />
+      <span className="size-2 flex-shrink-0 rounded-full bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)]" />
     );
 
   const overdueOf = (i: PlanItem, progress: number) =>
@@ -465,7 +465,7 @@ export function ProjectPlanningTab({ project, drawerWidth }: { project: Project 
 
   const inlineEditor = (i: PlanItem) => (
     <div
-      className="flex flex-wrap items-center gap-2 rounded bg-[#F5FAFF] px-3 py-2.5 ring-1 ring-inset ring-[#3D8BD0]/30"
+      className="flex flex-wrap items-center gap-2 rounded bg-[color:var(--detail-surface,#F5FAFF)] px-3 py-2.5 ring-1 ring-inset ring-[color:var(--detail-accent,#3D8BD0)]/30"
       onKeyDown={(e) => {
         if (e.key === 'Enter') saveEdit();
         if (e.key === 'Escape') cancelEdit();
@@ -477,13 +477,13 @@ export function ProjectPlanningTab({ project, drawerWidth }: { project: Project 
         value={draft.name}
         onChange={(e) => setDraft((d) => ({ ...d, name: e.target.value }))}
         placeholder={i.kind === 'summary' ? 'Summary task name...' : i.kind === 'milestone' ? 'Milestone name...' : 'Task name...'}
-        className="h-8 min-w-[160px] flex-1 rounded border border-[#DFE5ED] bg-white px-2.5 text-[13px] text-[#364658] placeholder:text-[#9CA3AF] focus:border-transparent focus:outline-none focus:ring-2 focus:ring-[#3D8BD0]"
+        className="h-8 min-w-[160px] flex-1 rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-2.5 text-[13px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:border-transparent focus:outline-none focus:ring-2 focus:ring-[color:var(--detail-accent,#3D8BD0)]"
       />
       {i.kind !== 'summary' && (
         <select
           value={draft.assignee}
           onChange={(e) => setDraft((d) => ({ ...d, assignee: e.target.value }))}
-          className="app-select h-8 cursor-pointer rounded border border-[#DFE5ED] bg-white pl-2 text-[12px] text-[#364658] focus:border-[#3D8BD0] focus:outline-none"
+          className="app-select h-8 cursor-pointer rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] pl-2 text-[12px] text-[color:var(--detail-text,#364658)] focus:border-[color:var(--detail-accent,#3D8BD0)] focus:outline-none"
         >
           <option value="">Unassigned</option>
           {ASSIGNEES.map((a) => (
@@ -496,7 +496,7 @@ export function ProjectPlanningTab({ project, drawerWidth }: { project: Project 
           <select
             value={draft.status}
             onChange={(e) => setDraft((d) => ({ ...d, status: e.target.value }))}
-            className="app-select h-8 cursor-pointer rounded border border-[#DFE5ED] bg-white pl-2 text-[12px] text-[#364658] focus:border-[#3D8BD0] focus:outline-none"
+            className="app-select h-8 cursor-pointer rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] pl-2 text-[12px] text-[color:var(--detail-text,#364658)] focus:border-[color:var(--detail-accent,#3D8BD0)] focus:outline-none"
           >
             {Object.keys(PLAN_STATUS_DOT).map((o) => (
               <option key={o}>{o}</option>
@@ -505,7 +505,7 @@ export function ProjectPlanningTab({ project, drawerWidth }: { project: Project 
           <select
             value={draft.priority}
             onChange={(e) => setDraft((d) => ({ ...d, priority: e.target.value }))}
-            className="app-select h-8 cursor-pointer rounded border border-[#DFE5ED] bg-white pl-2 text-[12px] text-[#364658] focus:border-[#3D8BD0] focus:outline-none"
+            className="app-select h-8 cursor-pointer rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] pl-2 text-[12px] text-[color:var(--detail-text,#364658)] focus:border-[color:var(--detail-accent,#3D8BD0)] focus:outline-none"
           >
             {Object.keys(PLAN_PRIORITY_DOT).map((o) => (
               <option key={o}>{o}</option>
@@ -517,16 +517,16 @@ export function ProjectPlanningTab({ project, drawerWidth }: { project: Project 
         type="date"
         value={draft.start}
         onChange={(e) => setDraft((d) => ({ ...d, start: e.target.value }))}
-        className="h-8 rounded border border-[#DFE5ED] bg-white px-2 text-[12px] text-[#364658] focus:border-[#3D8BD0] focus:outline-none"
+        className="h-8 rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-2 text-[12px] text-[color:var(--detail-text,#364658)] focus:border-[color:var(--detail-accent,#3D8BD0)] focus:outline-none"
       />
       {i.kind !== 'milestone' && (
         <>
-          <span className="text-[11px] text-[#9CA3AF]">→</span>
+          <span className="text-[11px] text-[color:var(--detail-text-faint,#9CA3AF)]">→</span>
           <input
             type="date"
             value={draft.end}
             onChange={(e) => setDraft((d) => ({ ...d, end: e.target.value }))}
-            className="h-8 rounded border border-[#DFE5ED] bg-white px-2 text-[12px] text-[#364658] focus:border-[#3D8BD0] focus:outline-none"
+            className="h-8 rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-2 text-[12px] text-[color:var(--detail-text,#364658)] focus:border-[color:var(--detail-accent,#3D8BD0)] focus:outline-none"
           />
         </>
       )}
@@ -538,16 +538,16 @@ export function ProjectPlanningTab({ project, drawerWidth }: { project: Project 
             max={100}
             value={draft.progress}
             onChange={(e) => setDraft((d) => ({ ...d, progress: e.target.value }))}
-            className="h-8 w-[58px] rounded border border-[#DFE5ED] bg-white px-2 text-[12px] tabular-nums text-[#364658] focus:border-[#3D8BD0] focus:outline-none"
+            className="h-8 w-[58px] rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-2 text-[12px] tabular-nums text-[color:var(--detail-text,#364658)] focus:border-[color:var(--detail-accent,#3D8BD0)] focus:outline-none"
           />
-          <span className="text-[11px] text-[#7B8FA5]">%</span>
+          <span className="text-[11px] text-[color:var(--detail-text-muted,#7B8FA5)]">%</span>
         </span>
       )}
       <span className="ml-auto flex items-center gap-1">
-        <button onClick={saveEdit} title="Save" className="flex size-8 items-center justify-center rounded bg-[#3D8BD0] text-white transition-colors hover:bg-[#2F7AB8]">
+        <button onClick={saveEdit} title="Save" className="flex size-8 items-center justify-center rounded bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] text-[color:var(--on-fill,#fff)] transition-colors hover:bg-[color:var(--primary-button-hover-bg,#2F7AB8)] hover:[--on-fill:var(--primary-button-text,#fff)]">
           <Check size={15} />
         </button>
-        <button onClick={cancelEdit} title="Cancel" className="flex size-8 items-center justify-center rounded border border-[#DFE5ED] bg-white text-[#64748B] transition-colors hover:bg-[#F5F7FA]">
+        <button onClick={cancelEdit} title="Cancel" className="flex size-8 items-center justify-center rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text-secondary,#64748B)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]">
           <X size={15} />
         </button>
       </span>
@@ -583,13 +583,13 @@ export function ProjectPlanningTab({ project, drawerWidth }: { project: Project 
           setDragId(null);
           setDragOver(null);
         }}
-        className={`group/row relative flex items-center gap-3 rounded-lg border border-[#E6EAF0] py-4 pl-12 pr-4 transition-all hover:border-[#D5DDE7] hover:shadow-[0_1px_3px_rgba(16,24,40,0.06)] ${subCard ? 'bg-[#FAFBFC]' : 'bg-white'} ${depth === 1 ? 'ml-7' : depth >= 2 ? 'ml-14' : ''} ${dragId === i.id ? 'opacity-40' : ''}`}
+        className={`group/row relative flex items-center gap-3 rounded-lg border border-[color:var(--detail-border,#E6EAF0)] py-4 pl-12 pr-4 transition-all hover:border-[color:var(--detail-border,#D5DDE7)] hover:shadow-[0_1px_3px_rgba(16,24,40,0.06)] ${subCard ? 'bg-[color:var(--detail-surface,#FAFBFC)]' : 'bg-[color:var(--page-background-color,#fff)]'} ${depth === 1 ? 'ml-7' : depth >= 2 ? 'ml-14' : ''} ${dragId === i.id ? 'opacity-40' : ''}`}
       >
         {dragOver?.id === i.id && !dragOver.after && (
-          <span className="pointer-events-none absolute inset-x-2 -top-[6px] h-[3px] rounded-full bg-[#3D8BD0]" />
+          <span className="pointer-events-none absolute inset-x-2 -top-[6px] h-[3px] rounded-full bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)]" />
         )}
         {dragOver?.id === i.id && dragOver.after && (
-          <span className="pointer-events-none absolute inset-x-2 -bottom-[6px] h-[3px] rounded-full bg-[#3D8BD0]" />
+          <span className="pointer-events-none absolute inset-x-2 -bottom-[6px] h-[3px] rounded-full bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)]" />
         )}
         {/* Parent tasks trade the grip for the expand/collapse chevron (the whole
             card is the drag surface anyway); leaf cards keep the hover grip. */}
@@ -604,14 +604,14 @@ export function ProjectPlanningTab({ project, drawerWidth }: { project: Project 
               });
             }}
             title={collapsedTasks.has(i.id) ? 'Expand sub tasks' : 'Collapse sub tasks'}
-            className="absolute left-2.5 top-1/2 flex size-6 -translate-y-1/2 items-center justify-center rounded text-[#7B8FA5] transition-colors hover:bg-[#EBEFF3]"
+            className="absolute left-2.5 top-1/2 flex size-6 -translate-y-1/2 items-center justify-center rounded text-[color:var(--detail-text-muted,#7B8FA5)] transition-colors hover:bg-[color:var(--detail-segment-active-bg,#EBEFF3)]"
           >
             {collapsedTasks.has(i.id) ? <ChevronRight size={14} /> : <ChevronDown size={14} />}
           </button>
         ) : (
           <span
             title="Drag to reorder"
-            className="absolute left-3 top-1/2 -translate-y-1/2 cursor-grab p-0.5 text-[#9CA3AF] opacity-0 transition-opacity active:cursor-grabbing group-hover/row:opacity-100"
+            className="absolute left-3 top-1/2 -translate-y-1/2 cursor-grab p-0.5 text-[color:var(--detail-text-faint,#9CA3AF)] opacity-0 transition-opacity active:cursor-grabbing group-hover/row:opacity-100"
           >
             <GripVertical size={13} />
           </span>
@@ -621,7 +621,7 @@ export function ProjectPlanningTab({ project, drawerWidth }: { project: Project 
           <div className="flex items-center gap-2">
             <span className="relative flex size-4 flex-shrink-0 items-center justify-center">
               {i.kind === 'milestone' ? (
-                <Diamond size={12} className="fill-[#F59E0B] text-[#F59E0B]" />
+                <Diamond size={12} className="fill-[color:var(--yellow-60,#F59E0B)] text-[color:var(--yellow-60,#F59E0B)]" />
               ) : (
                 <button
                   onClick={(e) => {
@@ -629,14 +629,14 @@ export function ProjectPlanningTab({ project, drawerWidth }: { project: Project 
                     setOpenMenu((m) => (m?.id === i.id && m.field === 'color' ? null : { id: i.id, field: 'color' }));
                   }}
                   title="Task color"
-                  className="size-2.5 rounded-full transition-shadow hover:ring-2 hover:ring-[#CBD5E1] hover:ring-offset-1"
-                  style={{ backgroundColor: i.color ?? '#3D8BD0' }}
+                  className="size-2.5 rounded-full transition-shadow hover:ring-2 hover:ring-[color:var(--detail-border,#CBD5E1)] hover:ring-offset-1"
+                  style={{ backgroundColor: i.color ?? 'var(--primary-button-bg,#3D8BD0)' }}
                 />
               )}
               {openMenu?.id === i.id && openMenu.field === 'color' && (
                 <>
                   <span className="fixed inset-0 z-40 cursor-default" onClick={(e) => { e.stopPropagation(); setOpenMenu(null); }} />
-                  <div className="app-menu absolute left-0 top-full z-50 mt-2 rounded-lg border border-[#DFE5ED] bg-white p-2.5 shadow-lg">
+                  <div className="app-menu absolute left-0 top-full z-50 mt-2 rounded-lg border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--dropdown-background,#fff)] p-2.5 shadow-lg">
                     <div className="grid grid-cols-5 gap-1.5">
                       {TASK_DOT_COLORS.map((c) => (
                         <button
@@ -650,7 +650,7 @@ export function ProjectPlanningTab({ project, drawerWidth }: { project: Project 
                           className="flex size-5 items-center justify-center rounded-full transition-transform hover:scale-110"
                           style={{ backgroundColor: c }}
                         >
-                          {(i.color ?? '#3D8BD0') === c && <Check size={11} className="text-white" />}
+                          {(i.color ?? 'var(--detail-accent,#3D8BD0)') === c && <Check size={11} className="text-[color:var(--on-fill,#fff)]" />}
                         </button>
                       ))}
                     </div>
@@ -664,10 +664,10 @@ export function ProjectPlanningTab({ project, drawerWidth }: { project: Project 
               onChange={(e) => toggleDone(i, e.target.checked)}
               onClick={(e) => e.stopPropagation()}
               title={i.status === 'Closed' ? 'Reopen' : 'Mark as done'}
-              className="h-3.5 w-3.5 flex-shrink-0 cursor-pointer rounded border-[#d1d5db] text-[#3D8BD0] focus:ring-[#3D8BD0] focus:ring-offset-0"
+              className="h-3.5 w-3.5 flex-shrink-0 cursor-pointer rounded border-[color:var(--detail-border,#d1d5db)] text-[color:var(--detail-accent,#3D8BD0)] focus:ring-[color:var(--detail-accent,#3D8BD0)] focus:ring-offset-0"
             />
-            <span className="whitespace-nowrap rounded bg-[#e8f4fd] px-1.5 py-0.5 text-[11px] font-semibold text-[#3D8BD0]">{i.id}</span>
-            <span className={`min-w-0 truncate text-[13px] font-medium ${i.status === 'Closed' ? 'text-[#94A3B8] line-through' : 'text-[#364658]'}`}>{i.name}</span>
+            <span className="whitespace-nowrap rounded bg-[color:var(--detail-pill-bg,#e8f4fd)] px-1.5 py-0.5 text-[11px] font-semibold text-[color:var(--detail-accent,#3D8BD0)]">{i.id}</span>
+            <span className={`min-w-0 truncate text-[13px] font-medium ${i.status === 'Closed' ? 'text-[color:var(--detail-text-faint,#94A3B8)] line-through' : 'text-[color:var(--detail-text,#364658)]'}`}>{i.name}</span>
             {(() => {
               const subs = childrenOf(i.id);
               if (!subs.length) return null;
@@ -675,7 +675,7 @@ export function ProjectPlanningTab({ project, drawerWidth }: { project: Project 
               return (
                 <span
                   title="Sub tasks"
-                  className={`inline-flex flex-shrink-0 items-center gap-1 rounded-sm px-1.5 py-0.5 text-[10px] font-semibold tabular-nums ${done === subs.length ? 'bg-[#E7F6EE] text-[#16A34A]' : 'bg-[#F1F5F9] text-[#64748B]'}`}
+                  className={`inline-flex flex-shrink-0 items-center gap-1 rounded-sm px-1.5 py-0.5 text-[10px] font-semibold tabular-nums ${done === subs.length ? 'bg-[color:var(--detail-tag-success-bg,#E7F6EE)] text-[color:var(--green-60,#16A34A)]' : 'bg-[color:var(--detail-segment-active-bg,#F1F5F9)] text-[color:var(--detail-text-secondary,#64748B)]'}`}
                 >
                   <ListTree size={11} />
                   {done}/{subs.length}
@@ -683,7 +683,7 @@ export function ProjectPlanningTab({ project, drawerWidth }: { project: Project 
               );
             })()}
             {od && (
-              <span className="flex-shrink-0 rounded-sm bg-[#FDECEC] px-1.5 py-0.5 text-[10px] font-medium text-[#DC2626]">Overdue</span>
+              <span className="flex-shrink-0 rounded-sm bg-[color:var(--detail-tag-danger-bg,#FDECEC)] px-1.5 py-0.5 text-[10px] font-medium text-[color:var(--detail-tag-danger-text,#DC2626)]">Overdue</span>
             )}
             {(() => {
               const total = (i.preds ?? []).length + items.filter((x) => (x.preds ?? []).includes(i.id)).length;
@@ -695,7 +695,7 @@ export function ProjectPlanningTab({ project, drawerWidth }: { project: Project 
                     setDepGraphId(i.id);
                   }}
                   title="View dependencies"
-                  className="inline-flex flex-shrink-0 items-center gap-1 rounded-sm bg-[#EEF4FB] px-1.5 py-0.5 text-[10px] font-semibold tabular-nums text-[#3D8BD0] transition-colors hover:bg-[#DCEBFA]"
+                  className="inline-flex flex-shrink-0 items-center gap-1 rounded-sm bg-[color:var(--detail-segment-active-bg,#EEF4FB)] px-1.5 py-0.5 text-[10px] font-semibold tabular-nums text-[color:var(--detail-accent,#3D8BD0)] transition-colors hover:bg-[color:var(--neutral-lighter,#DCEBFA)]"
                 >
                   <Waypoints size={11} />
                   {total}
@@ -713,7 +713,7 @@ export function ProjectPlanningTab({ project, drawerWidth }: { project: Project 
               const menuShell = (children: React.ReactNode, width = 'min-w-[160px]') => (
                 <>
                   <span className="fixed inset-0 z-40 cursor-default" onClick={(e) => { e.stopPropagation(); setOpenMenu(null); }} />
-                  <div className={`app-menu absolute left-0 top-full z-50 mt-1 ${width} rounded-lg border border-[#DFE5ED] bg-white py-2 shadow-lg`}>
+                  <div className={`app-menu absolute left-0 top-full z-50 mt-1 ${width} rounded-lg border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--dropdown-background,#fff)] py-2 shadow-lg`}>
                     {children}
                   </div>
                 </>
@@ -725,40 +725,40 @@ export function ProjectPlanningTab({ project, drawerWidth }: { project: Project 
                     <button
                       onClick={(e) => { e.stopPropagation(); toggleMenu('assignee'); }}
                       title="Assignee"
-                      className="-ml-1.5 flex w-full items-center gap-1.5 rounded px-1.5 py-0.5 transition-colors hover:bg-[#F5F7FA]"
+                      className="-ml-1.5 flex w-full items-center gap-1.5 rounded px-1.5 py-0.5 transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]"
                     >
                       {i.assignee ? (
-                        <span className="flex size-4 flex-shrink-0 items-center justify-center rounded text-[8px] font-semibold text-white" style={{ backgroundColor: avatarColor(i.assignee) }}>
+                        <span className="flex size-4 flex-shrink-0 items-center justify-center rounded text-[8px] font-semibold text-[color:var(--on-fill,#fff)]" style={{ backgroundColor: avatarColor(i.assignee) }}>
                           {initials(i.assignee)}
                         </span>
                       ) : (
-                        <User size={13} className="flex-shrink-0 text-[#9CA3AF]" />
+                        <User size={13} className="flex-shrink-0 text-[color:var(--detail-text-faint,#9CA3AF)]" />
                       )}
-                      <span className={`min-w-0 flex-1 truncate text-left text-[13px] font-medium ${i.assignee ? 'text-[#364658]' : 'text-[#9CA3AF]'}`}>{i.assignee ?? 'Unassigned'}</span>
-                      <ChevronDown size={11} className="flex-shrink-0 text-[#9CA3AF] opacity-0 transition-opacity group-hover/f:opacity-100" />
+                      <span className={`min-w-0 flex-1 truncate text-left text-[13px] font-medium ${i.assignee ? 'text-[color:var(--detail-text,#364658)]' : 'text-[color:var(--detail-text-faint,#9CA3AF)]'}`}>{i.assignee ?? 'Unassigned'}</span>
+                      <ChevronDown size={11} className="flex-shrink-0 text-[color:var(--detail-text-faint,#9CA3AF)] opacity-0 transition-opacity group-hover/f:opacity-100" />
                     </button>
                     {menuOn('assignee') &&
                       menuShell(
                         <>
                           <button
-                            className="flex w-full items-center gap-3 px-4 py-2.5 text-left transition-colors hover:bg-[#F9FAFB]"
+                            className="flex w-full items-center gap-3 px-4 py-2.5 text-left transition-colors hover:bg-[color:var(--detail-surface,#F9FAFB)]"
                             onClick={(e) => { e.stopPropagation(); setField(i.id, { assignee: null }); setOpenMenu(null); }}
                           >
-                            <span className="flex size-5 flex-shrink-0 items-center justify-center rounded bg-[#f3f4f6] text-[#9ca3af]"><User size={11} /></span>
-                            <span className="text-[13px] text-[#364658]">Unassigned</span>
-                            {!i.assignee && <Check size={14} className="ml-auto flex-shrink-0 text-[#3D8BD0]" />}
+                            <span className="flex size-5 flex-shrink-0 items-center justify-center rounded bg-[color:var(--detail-segment-active-bg,#f3f4f6)] text-[color:var(--detail-text-faint,#9ca3af)]"><User size={11} /></span>
+                            <span className="text-[13px] text-[color:var(--detail-text,#364658)]">Unassigned</span>
+                            {!i.assignee && <Check size={14} className="ml-auto flex-shrink-0 text-[color:var(--detail-accent,#3D8BD0)]" />}
                           </button>
                           {ASSIGNEES.map((a) => (
                             <button
                               key={a}
-                              className="flex w-full items-center gap-3 whitespace-nowrap px-4 py-2.5 text-left transition-colors hover:bg-[#F9FAFB]"
+                              className="flex w-full items-center gap-3 whitespace-nowrap px-4 py-2.5 text-left transition-colors hover:bg-[color:var(--detail-surface,#F9FAFB)]"
                               onClick={(e) => { e.stopPropagation(); setField(i.id, { assignee: a }); setOpenMenu(null); }}
                             >
-                              <span className="flex size-5 flex-shrink-0 items-center justify-center rounded text-[9px] font-semibold text-white" style={{ backgroundColor: avatarColor(a) }}>
+                              <span className="flex size-5 flex-shrink-0 items-center justify-center rounded text-[9px] font-semibold text-[color:var(--on-fill,#fff)]" style={{ backgroundColor: avatarColor(a) }}>
                                 {initials(a)}
                               </span>
-                              <span className="text-[13px] text-[#364658]">{a}</span>
-                              {i.assignee === a && <Check size={14} className="ml-auto flex-shrink-0 text-[#3D8BD0]" />}
+                              <span className="text-[13px] text-[color:var(--detail-text,#364658)]">{a}</span>
+                              {i.assignee === a && <Check size={14} className="ml-auto flex-shrink-0 text-[color:var(--detail-accent,#3D8BD0)]" />}
                             </button>
                           ))}
                         </>,
@@ -770,18 +770,18 @@ export function ProjectPlanningTab({ project, drawerWidth }: { project: Project 
                     <button
                       onClick={(e) => { e.stopPropagation(); toggleMenu('status'); }}
                       title="Status"
-                      className="-ml-1.5 inline-flex items-center gap-1.5 rounded px-1.5 py-0.5 transition-colors hover:bg-[#F5F7FA]"
+                      className="-ml-1.5 inline-flex items-center gap-1.5 rounded px-1.5 py-0.5 transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]"
                     >
                       <span className="size-2 flex-shrink-0 rounded-full" style={{ backgroundColor: PLAN_STATUS_DOT[i.status] }} />
-                      <span className="text-[13px] font-medium text-[#364658]">{i.status}</span>
-                      <ChevronDown size={11} className="flex-shrink-0 text-[#9CA3AF] opacity-0 transition-opacity group-hover/f:opacity-100" />
+                      <span className="text-[13px] font-medium text-[color:var(--detail-text,#364658)]">{i.status}</span>
+                      <ChevronDown size={11} className="flex-shrink-0 text-[color:var(--detail-text-faint,#9CA3AF)] opacity-0 transition-opacity group-hover/f:opacity-100" />
                     </button>
                     {menuOn('status') &&
                       menuShell(
                         (Object.keys(PLAN_STATUS_DOT) as PlanItem['status'][]).map((o) => (
                           <button
                             key={o}
-                            className="flex w-full items-center gap-3 whitespace-nowrap px-4 py-2.5 text-left transition-colors hover:bg-[#F9FAFB]"
+                            className="flex w-full items-center gap-3 whitespace-nowrap px-4 py-2.5 text-left transition-colors hover:bg-[color:var(--detail-surface,#F9FAFB)]"
                             onClick={(e) => {
                               e.stopPropagation();
                               setField(i.id, o === 'Closed' ? { status: o, progress: 100 } : { status: o });
@@ -789,8 +789,8 @@ export function ProjectPlanningTab({ project, drawerWidth }: { project: Project 
                             }}
                           >
                             <span className="size-2 flex-shrink-0 rounded-full" style={{ backgroundColor: PLAN_STATUS_DOT[o] }} />
-                            <span className="text-[13px] text-[#364658]">{o}</span>
-                            {i.status === o && <Check size={14} className="ml-auto flex-shrink-0 text-[#3D8BD0]" />}
+                            <span className="text-[13px] text-[color:var(--detail-text,#364658)]">{o}</span>
+                            {i.status === o && <Check size={14} className="ml-auto flex-shrink-0 text-[color:var(--detail-accent,#3D8BD0)]" />}
                           </button>
                         )),
                       )}
@@ -800,18 +800,18 @@ export function ProjectPlanningTab({ project, drawerWidth }: { project: Project 
                     <button
                       onClick={(e) => { e.stopPropagation(); toggleMenu('priority'); }}
                       title="Priority"
-                      className="-ml-1.5 inline-flex items-center gap-1.5 rounded px-1.5 py-0.5 transition-colors hover:bg-[#F5F7FA]"
+                      className="-ml-1.5 inline-flex items-center gap-1.5 rounded px-1.5 py-0.5 transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]"
                     >
                       <span className="size-2 flex-shrink-0 rounded-full" style={{ backgroundColor: PLAN_PRIORITY_DOT[i.priority] }} />
-                      <span className="text-[13px] font-medium text-[#364658]">{i.priority}</span>
-                      <ChevronDown size={11} className="flex-shrink-0 text-[#9CA3AF] opacity-0 transition-opacity group-hover/f:opacity-100" />
+                      <span className="text-[13px] font-medium text-[color:var(--detail-text,#364658)]">{i.priority}</span>
+                      <ChevronDown size={11} className="flex-shrink-0 text-[color:var(--detail-text-faint,#9CA3AF)] opacity-0 transition-opacity group-hover/f:opacity-100" />
                     </button>
                     {menuOn('priority') &&
                       menuShell(
                         (Object.keys(PLAN_PRIORITY_DOT) as PlanItem['priority'][]).map((o) => (
                           <button
                             key={o}
-                            className="flex w-full items-center gap-3 px-4 py-2.5 text-left transition-colors hover:bg-[#F9FAFB]"
+                            className="flex w-full items-center gap-3 px-4 py-2.5 text-left transition-colors hover:bg-[color:var(--detail-surface,#F9FAFB)]"
                             onClick={(e) => {
                               e.stopPropagation();
                               setField(i.id, { priority: o });
@@ -819,8 +819,8 @@ export function ProjectPlanningTab({ project, drawerWidth }: { project: Project 
                             }}
                           >
                             <span className="size-2 flex-shrink-0 rounded-full" style={{ backgroundColor: PLAN_PRIORITY_DOT[o] }} />
-                            <span className="text-[13px] text-[#364658]">{o}</span>
-                            {i.priority === o && <Check size={14} className="ml-auto flex-shrink-0 text-[#3D8BD0]" />}
+                            <span className="text-[13px] text-[color:var(--detail-text,#364658)]">{o}</span>
+                            {i.priority === o && <Check size={14} className="ml-auto flex-shrink-0 text-[color:var(--detail-accent,#3D8BD0)]" />}
                           </button>
                         )),
                         'min-w-[140px]',
@@ -831,19 +831,19 @@ export function ProjectPlanningTab({ project, drawerWidth }: { project: Project 
                     <button
                       onClick={(e) => { e.stopPropagation(); toggleMenu('dates'); }}
                       title={i.kind === 'milestone' ? 'Date' : 'Start – End'}
-                      className="-ml-1.5 inline-flex items-center gap-1.5 rounded px-1.5 py-0.5 transition-colors hover:bg-[#F5F7FA]"
+                      className="-ml-1.5 inline-flex items-center gap-1.5 rounded px-1.5 py-0.5 transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]"
                     >
-                      <Calendar size={13} className="flex-shrink-0 text-[#7B8FA5]" />
-                      <span className="text-[13px] font-medium text-[#364658]">
+                      <Calendar size={13} className="flex-shrink-0 text-[color:var(--detail-text-muted,#7B8FA5)]" />
+                      <span className="text-[13px] font-medium text-[color:var(--detail-text,#364658)]">
                         {i.kind === 'milestone' ? fmtDY(i.start) : `${fmtD(i.start)} – ${fmtDY(i.end)}`}
                       </span>
-                      <ChevronDown size={11} className="flex-shrink-0 text-[#9CA3AF] opacity-0 transition-opacity group-hover/f:opacity-100" />
+                      <ChevronDown size={11} className="flex-shrink-0 text-[color:var(--detail-text-faint,#9CA3AF)] opacity-0 transition-opacity group-hover/f:opacity-100" />
                     </button>
                     {menuOn('dates') &&
                       menuShell(
                         <div className="space-y-2 px-3 py-1" onClick={(e) => e.stopPropagation()}>
                           <label className="block">
-                            <span className="mb-1 block text-[11px] text-[#7B8FA5]">{i.kind === 'milestone' ? 'Date' : 'Start Date'}</span>
+                            <span className="mb-1 block text-[11px] text-[color:var(--detail-text-muted,#7B8FA5)]">{i.kind === 'milestone' ? 'Date' : 'Start Date'}</span>
                             <input
                               type="date"
                               value={toInput(i.start)}
@@ -852,12 +852,12 @@ export function ProjectPlanningTab({ project, drawerWidth }: { project: Project 
                                 const end = i.kind === 'milestone' ? start : i.end.getTime() < start.getTime() ? start : i.end;
                                 setField(i.id, { start, end });
                               }}
-                              className="h-8 w-full rounded border border-[#DFE5ED] bg-white px-2 text-[12px] text-[#364658] focus:border-[#3D8BD0] focus:outline-none"
+                              className="h-8 w-full rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-2 text-[12px] text-[color:var(--detail-text,#364658)] focus:border-[color:var(--detail-accent,#3D8BD0)] focus:outline-none"
                             />
                           </label>
                           {i.kind !== 'milestone' && (
                             <label className="block">
-                              <span className="mb-1 block text-[11px] text-[#7B8FA5]">End Date</span>
+                              <span className="mb-1 block text-[11px] text-[color:var(--detail-text-muted,#7B8FA5)]">End Date</span>
                               <input
                                 type="date"
                                 value={toInput(i.end)}
@@ -866,7 +866,7 @@ export function ProjectPlanningTab({ project, drawerWidth }: { project: Project 
                                   if (end.getTime() < i.start.getTime()) end = i.start;
                                   setField(i.id, { end });
                                 }}
-                                className="h-8 w-full rounded border border-[#DFE5ED] bg-white px-2 text-[12px] text-[#364658] focus:border-[#3D8BD0] focus:outline-none"
+                                className="h-8 w-full rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-2 text-[12px] text-[color:var(--detail-text,#364658)] focus:border-[color:var(--detail-accent,#3D8BD0)] focus:outline-none"
                               />
                             </label>
                           )}
@@ -875,7 +875,7 @@ export function ProjectPlanningTab({ project, drawerWidth }: { project: Project 
                       )}
                   </span>
                   {i.kind !== 'milestone' && (
-                    <span className="inline-flex w-[70px] items-center gap-1 text-[12px] text-[#7B8FA5]">
+                    <span className="inline-flex w-[70px] items-center gap-1 text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">
                       <Clock size={12} />
                       {durLabel(i.start, i.end)}
                     </span>
@@ -888,20 +888,20 @@ export function ProjectPlanningTab({ project, drawerWidth }: { project: Project 
         {/* Right cluster mirrors the card's two lines: actions on top, progress beneath. */}
         <span className="flex flex-shrink-0 flex-col items-end justify-center gap-2">
           <span className={`flex items-center gap-0.5 ${openMenu?.id === i.id && openMenu.field === 'more' ? 'visible' : 'invisible group-hover/row:visible'}`}>
-            <button onClick={(e) => e.stopPropagation()} title="Edit" className="flex size-6 items-center justify-center rounded text-[#7B8FA5] transition-colors hover:bg-[#EBEFF3] hover:text-[#3D8BD0]">
+            <button onClick={(e) => e.stopPropagation()} title="Edit" className="flex size-6 items-center justify-center rounded text-[color:var(--detail-text-muted,#7B8FA5)] transition-colors hover:bg-[color:var(--detail-segment-active-bg,#EBEFF3)] hover:text-[color:var(--detail-accent,#3D8BD0)]">
               <SquarePen size={13} />
             </button>
-            <button onClick={() => removeItem(i)} title="Delete" className="flex size-6 items-center justify-center rounded text-[#7B8FA5] transition-colors hover:bg-[#FDECEC] hover:text-[#DC2626]">
+            <button onClick={() => removeItem(i)} title="Delete" className="flex size-6 items-center justify-center rounded text-[color:var(--detail-text-muted,#7B8FA5)] transition-colors hover:bg-[color:var(--detail-tag-danger-bg,#FDECEC)] hover:text-[color:var(--detail-tag-danger-text,#DC2626)]">
               <Trash2 size={13} />
             </button>
             {moreMenu(i.id, i.kind)}
           </span>
           {/* Tasks AND milestones share the same meter, so the column reads uniformly. */}
           <span className="flex w-[92px] items-center gap-2">
-            <span className="block h-[4px] flex-1 overflow-hidden rounded-full bg-[#EEF1F4]">
-              <span className="block h-full rounded-full" style={{ width: `${i.progress}%`, backgroundColor: i.progress === 100 ? '#16A34A' : '#3D8BD0' }} />
+            <span className="block h-[4px] flex-1 overflow-hidden rounded-full bg-[color:var(--detail-segment-active-bg,#EEF1F4)]">
+              <span className="block h-full rounded-full" style={{ width: `${i.progress}%`, backgroundColor: i.progress === 100 ? 'var(--green-60-fill,#16A34A)' : 'var(--blue-50-fill,#3D8BD0)' }} />
             </span>
-            <span className="w-8 text-right text-[11px] tabular-nums text-[#64748B]">{i.progress}%</span>
+            <span className="w-8 text-right text-[11px] tabular-nums text-[color:var(--detail-text-secondary,#64748B)]">{i.progress}%</span>
           </span>
         </span>
       </div>
@@ -924,9 +924,9 @@ export function ProjectPlanningTab({ project, drawerWidth }: { project: Project 
           {subs.map((st, si) => (
             <div key={st.id} className="relative">
               <span
-                className={`pointer-events-none absolute -left-[18px] -top-3 w-px bg-[#DFE5ED] ${si === subs.length - 1 ? 'h-[38px]' : '-bottom-3'}`}
+                className={`pointer-events-none absolute -left-[18px] -top-3 w-px bg-[color:var(--neutral-lighter,#DFE5ED)] ${si === subs.length - 1 ? 'h-[38px]' : '-bottom-3'}`}
               />
-              <span className={`pointer-events-none absolute -left-[18px] w-[18px] top-[26px] h-px bg-[#DFE5ED]`} />
+              <span className={`pointer-events-none absolute -left-[18px] w-[18px] top-[26px] h-px bg-[color:var(--neutral-lighter,#DFE5ED)]`} />
               {itemRow(st, 0, true)}
             </div>
           ))}
@@ -946,50 +946,50 @@ export function ProjectPlanningTab({ project, drawerWidth }: { project: Project 
         const open = !collapsed.has(s.id);
         const od = overdueOf(s, meta.progress);
         return (
-          <div key={s.id} className="rounded-lg border border-[#E5E7EB]">
+          <div key={s.id} className="rounded-lg border border-[color:var(--detail-border,#E5E7EB)]">
             {editingId === s.id ? (
               <div className="p-2">{inlineEditor(s)}</div>
             ) : (
               <div
                 onClick={() => setCollapsed((prev) => { const n = new Set(prev); n.has(s.id) ? n.delete(s.id) : n.add(s.id); return n; })}
-                className="group/row flex cursor-pointer items-center gap-2.5 rounded-t-lg bg-[#F8FAFC] px-3 py-4"
+                className="group/row flex cursor-pointer items-center gap-2.5 rounded-t-lg bg-[color:var(--detail-surface,#F8FAFC)] px-3 py-4"
               >
                 <button
-                  className="flex size-6 flex-shrink-0 items-center justify-center rounded text-[#7B8FA5] transition-colors hover:bg-[#EBEFF3]"
+                  className="flex size-6 flex-shrink-0 items-center justify-center rounded text-[color:var(--detail-text-muted,#7B8FA5)] transition-colors hover:bg-[color:var(--detail-segment-active-bg,#EBEFF3)]"
                 >
                   {open ? <ChevronDown size={15} /> : <ChevronRight size={15} />}
                 </button>
                 {/* Two-line header, matching the task cards: identity, then schedule. */}
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center gap-2.5">
-                    <span className="min-w-0 truncate text-[13px] font-semibold text-[#364658]">{s.name}</span>
-                    <span className="flex-shrink-0 rounded-sm bg-white px-1.5 py-0.5 text-[10px] font-medium text-[#64748B] ring-1 ring-inset ring-[#E5E7EB]">
+                    <span className="min-w-0 truncate text-[13px] font-semibold text-[color:var(--detail-text,#364658)]">{s.name}</span>
+                    <span className="flex-shrink-0 rounded-sm bg-[color:var(--page-background-color,#fff)] px-1.5 py-0.5 text-[10px] font-medium text-[color:var(--detail-text-secondary,#64748B)] ring-1 ring-inset ring-[color:var(--detail-border,#E5E7EB)]">
                       {childrenOf(s.id).length} items
                     </span>
                   </div>
-                  <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-[12px] text-[#7B8FA5]">
+                  <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">
                     <span className="inline-flex items-center gap-1">
                       <Calendar size={12} />
                       {fmtD(meta.start)} – {fmtDY(meta.end)}
                     </span>
-                    {od && <span className="rounded-sm bg-[#FDECEC] px-1.5 py-0.5 text-[10px] font-medium text-[#DC2626]">Overdue</span>}
+                    {od && <span className="rounded-sm bg-[color:var(--detail-tag-danger-bg,#FDECEC)] px-1.5 py-0.5 text-[10px] font-medium text-[color:var(--detail-tag-danger-text,#DC2626)]">Overdue</span>}
                   </div>
                 </div>
                 <span className="flex flex-shrink-0 flex-col items-end justify-center gap-2">
                   <span className={`flex items-center gap-0.5 ${openMenu?.id === s.id && openMenu.field === 'more' ? 'visible' : 'invisible group-hover/row:visible'}`}>
-                    <button onClick={(e) => e.stopPropagation()} title="Edit" className="flex size-6 items-center justify-center rounded text-[#7B8FA5] transition-colors hover:bg-[#EBEFF3] hover:text-[#3D8BD0]">
+                    <button onClick={(e) => e.stopPropagation()} title="Edit" className="flex size-6 items-center justify-center rounded text-[color:var(--detail-text-muted,#7B8FA5)] transition-colors hover:bg-[color:var(--detail-segment-active-bg,#EBEFF3)] hover:text-[color:var(--detail-accent,#3D8BD0)]">
                       <SquarePen size={13} />
                     </button>
-                    <button onClick={(e) => { e.stopPropagation(); removeItem(s); }} title="Delete summary + items" className="flex size-6 items-center justify-center rounded text-[#7B8FA5] transition-colors hover:bg-[#FDECEC] hover:text-[#DC2626]">
+                    <button onClick={(e) => { e.stopPropagation(); removeItem(s); }} title="Delete summary + items" className="flex size-6 items-center justify-center rounded text-[color:var(--detail-text-muted,#7B8FA5)] transition-colors hover:bg-[color:var(--detail-tag-danger-bg,#FDECEC)] hover:text-[color:var(--detail-tag-danger-text,#DC2626)]">
                       <Trash2 size={13} />
                     </button>
                     {moreMenu(s.id, 'summary')}
                   </span>
                   <span className="flex w-[92px] items-center gap-2">
-                    <span className="block h-[4px] flex-1 overflow-hidden rounded-full bg-[#EEF1F4]">
-                      <span className="block h-full rounded-full" style={{ width: `${meta.progress}%`, backgroundColor: meta.progress === 100 ? '#16A34A' : '#3D8BD0' }} />
+                    <span className="block h-[4px] flex-1 overflow-hidden rounded-full bg-[color:var(--detail-segment-active-bg,#EEF1F4)]">
+                      <span className="block h-full rounded-full" style={{ width: `${meta.progress}%`, backgroundColor: meta.progress === 100 ? 'var(--green-60-fill,#16A34A)' : 'var(--blue-50-fill,#3D8BD0)' }} />
                     </span>
-                    <span className="w-8 text-right text-[11px] tabular-nums text-[#64748B]">{meta.progress}%</span>
+                    <span className="w-8 text-right text-[11px] tabular-nums text-[color:var(--detail-text-secondary,#64748B)]">{meta.progress}%</span>
                   </span>
                 </span>
               </div>
@@ -999,10 +999,10 @@ export function ProjectPlanningTab({ project, drawerWidth }: { project: Project 
                 {kids.map((k) => taskGroup(k, 1))}
                 {/* Inline add — no second screen, ever. */}
                 <div className="ml-7 flex items-center gap-4 px-3 py-1.5">
-                  <button onClick={() => {}} className="inline-flex items-center gap-1 text-[12px] font-medium text-[#3D8BD0] transition-colors hover:text-[#2F7AB8]">
+                  <button onClick={() => {}} className="inline-flex items-center gap-1 text-[12px] font-medium text-[color:var(--page-link-color,#3D8BD0)] transition-colors hover:text-[color:var(--page-link-color,#2F7AB8)]">
                     <Plus size={13} /> Add task
                   </button>
-                  <button onClick={() => {}} className="inline-flex items-center gap-1 text-[12px] font-medium text-[#3D8BD0] transition-colors hover:text-[#2F7AB8]">
+                  <button onClick={() => {}} className="inline-flex items-center gap-1 text-[12px] font-medium text-[color:var(--page-link-color,#3D8BD0)] transition-colors hover:text-[color:var(--page-link-color,#2F7AB8)]">
                     <Plus size={13} /> Add milestone
                   </button>
                 </div>
@@ -1017,11 +1017,11 @@ export function ProjectPlanningTab({ project, drawerWidth }: { project: Project 
       {q.trim() && summaries.every((s) => !matches(s) && childrenOf(s.id).filter(matches).length === 0) && topLevel.filter(matches).length === 0 && (
         <div className="flex min-h-[240px] items-center justify-center">
           <div className="text-center">
-            <div className="mb-4 inline-flex size-16 items-center justify-center rounded-full bg-[#F5F7FA]">
-              <Search className="size-8 text-[#7B8FA5]" />
+            <div className="mb-4 inline-flex size-16 items-center justify-center rounded-full bg-[color:var(--detail-surface,#F5F7FA)]">
+              <Search className="size-8 text-[color:var(--detail-text-muted,#7B8FA5)]" />
             </div>
-            <h3 className="mb-1 text-[14px] font-semibold text-[#364658]">No matching plan items</h3>
-            <p className="text-[13px] text-[#7B8FA5]">Try different keywords, or clear the search.</p>
+            <h3 className="mb-1 text-[14px] font-semibold text-[color:var(--detail-text,#364658)]">No matching plan items</h3>
+            <p className="text-[13px] text-[color:var(--detail-text-muted,#7B8FA5)]">Try different keywords, or clear the search.</p>
           </div>
         </div>
       )}
@@ -1033,7 +1033,7 @@ export function ProjectPlanningTab({ project, drawerWidth }: { project: Project 
      rail with search, hover cards. Natural height — rows scroll with the PAGE
      (no internal vertical scrollbar); only the timeline pans horizontally. ── */
   const ganttView = (
-    <div className="overflow-hidden rounded-lg border border-[#E5E7EB] bg-white">
+    <div className="overflow-hidden rounded-lg border border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)]">
       <ProjectGanttView items={items} />
     </div>
   );
@@ -1043,7 +1043,7 @@ export function ProjectPlanningTab({ project, drawerWidth }: { project: Project 
       {/* Toolbar: view toggle · search · project window · Add — sticky under the
           ~48px main tab strip while the plan scrolls (the V2 Conversation-row
           recipe: full-bleed -mx-6 + white bg so rows pass cleanly beneath). */}
-      <div className="sticky top-[48px] z-30 -mx-6 mb-2 flex flex-wrap items-center gap-2 bg-white px-6 py-3">
+      <div className="sticky top-[48px] z-30 -mx-6 mb-2 flex flex-wrap items-center gap-2 bg-[color:var(--page-background-color,#fff)] px-6 py-3">
         {/* Icon-expand search — Tasks-tab recipe. FULL view expands inline
             (240px, in flow); SMALL view instead OVERLAYS the whole left
             cluster (filter + Project window, up to the view toggles) so the
@@ -1052,7 +1052,7 @@ export function ProjectPlanningTab({ project, drawerWidth }: { project: Project 
           const smallView = drawerWidth <= 1080;
           const field = (
             <>
-              <Search size={15} className="flex-shrink-0 text-[#7B8FA5]" />
+              <Search size={15} className="flex-shrink-0 text-[color:var(--detail-text-muted,#7B8FA5)]" />
               <input
                 autoFocus
                 value={q}
@@ -1064,33 +1064,33 @@ export function ProjectPlanningTab({ project, drawerWidth }: { project: Project 
                   }
                 }}
                 placeholder="Search plan..."
-                className="min-w-0 flex-1 bg-transparent text-[12px] text-[#364658] outline-none placeholder:text-[#9CA3AF]"
+                className="min-w-0 flex-1 bg-transparent text-[12px] text-[color:var(--detail-text,#364658)] outline-none placeholder:text-[color:var(--detail-text-faint,#9CA3AF)]"
               />
               <button
                 onClick={() => {
                   setSearchOpen(false);
                   setQ('');
                 }}
-                className="rounded p-0.5 transition-colors hover:bg-[#F5F7FA]"
+                className="rounded p-0.5 transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]"
               >
-                <X size={14} className="text-[#7B8FA5]" />
+                <X size={14} className="text-[color:var(--detail-text-muted,#7B8FA5)]" />
               </button>
             </>
           );
           if (!smallView && searchOpen) {
-            return <div className="flex h-8 w-[240px] items-center gap-2 rounded border border-[#DFE5ED] bg-white px-3">{field}</div>;
+            return <div className="flex h-8 w-[240px] items-center gap-2 rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-3">{field}</div>;
           }
           return (
             <>
               <button
                 onClick={() => setSearchOpen(true)}
                 title="Search"
-                className="flex size-8 items-center justify-center rounded border border-[#DFE5ED] text-[#7B8FA5] transition-colors hover:bg-[#F5F7FA] hover:text-[#364658]"
+                className="flex size-8 items-center justify-center rounded border border-[color:var(--detail-border,#DFE5ED)] text-[color:var(--detail-text-muted,#7B8FA5)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)] hover:text-[color:var(--detail-text,#364658)]"
               >
                 <Search size={16} />
               </button>
               {smallView && searchOpen && (
-                <div className="absolute left-6 right-[200px] top-1/2 z-20 flex h-8 -translate-y-1/2 items-center gap-2 rounded border border-[#DFE5ED] bg-white px-3 shadow-[0_4px_12px_rgba(16,24,40,0.10)]">
+                <div className="absolute left-6 right-[200px] top-1/2 z-20 flex h-8 -translate-y-1/2 items-center gap-2 rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--dropdown-background,#fff)] px-3 shadow-[0_4px_12px_rgba(16,24,40,0.10)]">
                   {field}
                 </div>
               )}
@@ -1103,8 +1103,8 @@ export function ProjectPlanningTab({ project, drawerWidth }: { project: Project 
             title="Filter plan"
             className={`flex size-8 items-center justify-center rounded border transition-colors ${
               planFilter !== 'all'
-                ? 'border-[#3D8BD0] bg-[#EAF2FB] text-[#3D8BD0]'
-                : 'border-[#DFE5ED] text-[#7B8FA5] hover:bg-[#F5F7FA] hover:text-[#364658]'
+                ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--detail-pill-bg,#EAF2FB)] text-[color:var(--detail-accent,#3D8BD0)]'
+                : 'border-[color:var(--detail-border,#DFE5ED)] text-[color:var(--detail-text-muted,#7B8FA5)] hover:bg-[color:var(--detail-surface,#F5F7FA)] hover:text-[color:var(--detail-text,#364658)]'
             }`}
           >
             <Filter size={16} />
@@ -1112,7 +1112,7 @@ export function ProjectPlanningTab({ project, drawerWidth }: { project: Project 
           {showFilterMenu && (
             <>
               <div className="fixed inset-0 z-40" onClick={() => setShowFilterMenu(false)} />
-              <div className="app-menu absolute left-0 top-full z-50 mt-2 w-48 rounded-lg border border-[#DFE5ED] bg-white py-2 shadow-lg">
+              <div className="app-menu absolute left-0 top-full z-50 mt-2 w-48 rounded-lg border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--dropdown-background,#fff)] py-2 shadow-lg">
                 {(
                   [
                     ['all', 'All'],
@@ -1128,12 +1128,12 @@ export function ProjectPlanningTab({ project, drawerWidth }: { project: Project 
                       setPlanFilter(id);
                       setShowFilterMenu(false);
                     }}
-                    className={`flex w-full items-center justify-between px-4 py-2 text-left text-sm text-[#364658] transition-colors hover:bg-[#F5F7FA] ${
-                      planFilter === id ? 'bg-[#F0F7FF] text-[#3D8BD0]' : ''
+                    className={`flex w-full items-center justify-between px-4 py-2 text-left text-sm text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)] ${
+                      planFilter === id ? 'bg-[color:var(--detail-pill-bg,#F0F7FF)] text-[color:var(--detail-accent,#3D8BD0)]' : ''
                     }`}
                   >
                     {label}
-                    {planFilter === id && <Check size={16} className="text-[#3D8BD0]" />}
+                    {planFilter === id && <Check size={16} className="text-[color:var(--detail-accent,#3D8BD0)]" />}
                   </button>
                 ))}
               </div>
@@ -1141,19 +1141,19 @@ export function ProjectPlanningTab({ project, drawerWidth }: { project: Project 
           )}
         </div>
         {planFilter !== 'all' && (
-          <span className="inline-flex h-8 items-center gap-1 rounded-md bg-[#EAF2FB] pl-2.5 pr-1.5 text-[12px] font-medium text-[#3D8BD0]">
+          <span className="inline-flex h-8 items-center gap-1 rounded-md bg-[color:var(--detail-pill-bg,#EAF2FB)] pl-2.5 pr-1.5 text-[12px] font-medium text-[color:var(--detail-accent,#3D8BD0)]">
             {planFilter === 'tasks' ? 'Task Only' : planFilter === 'milestones' ? 'Milestone Only' : planFilter === 'unassigned' ? 'Unassigned' : 'Overdue'}
-            <button onClick={() => setPlanFilter('all')} title="Clear filter" className="rounded p-0.5 transition-colors hover:bg-[#3D8BD0]/10">
+            <button onClick={() => setPlanFilter('all')} title="Clear filter" className="rounded p-0.5 transition-colors hover:bg-[color:var(--primary-button-hover-bg,#3D8BD0)]/10">
               <X size={13} />
             </button>
           </span>
         )}
         {/* The project window, edited RIGHT HERE — the old flow hid it behind Edit Planning. */}
-        <span className="inline-flex h-8 items-center gap-1.5 rounded border border-[#DFE5ED] bg-white px-2">
-          <span className="text-[11px] text-[#7B8FA5]">{wide ? 'Project window' : 'Window'}</span>
-          <input type="date" value={projStart} onChange={(e) => setProjStart(e.target.value)} onClick={(e) => { try { (e.currentTarget as HTMLInputElement).showPicker?.(); } catch {} }} className="h-6 cursor-pointer rounded bg-transparent text-[12px] text-[#364658] focus:outline-none" />
-          <span className="text-[11px] text-[#9CA3AF]">→</span>
-          <input type="date" value={projEnd} onChange={(e) => setProjEnd(e.target.value)} onClick={(e) => { try { (e.currentTarget as HTMLInputElement).showPicker?.(); } catch {} }} className="h-6 cursor-pointer rounded bg-transparent text-[12px] text-[#364658] focus:outline-none" />
+        <span className="inline-flex h-8 items-center gap-1.5 rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-2">
+          <span className="text-[11px] text-[color:var(--detail-text-muted,#7B8FA5)]">{wide ? 'Project window' : 'Window'}</span>
+          <input type="date" value={projStart} onChange={(e) => setProjStart(e.target.value)} onClick={(e) => { try { (e.currentTarget as HTMLInputElement).showPicker?.(); } catch {} }} className="h-6 cursor-pointer rounded bg-transparent text-[12px] text-[color:var(--detail-text,#364658)] focus:outline-none" />
+          <span className="text-[11px] text-[color:var(--detail-text-faint,#9CA3AF)]">→</span>
+          <input type="date" value={projEnd} onChange={(e) => setProjEnd(e.target.value)} onClick={(e) => { try { (e.currentTarget as HTMLInputElement).showPicker?.(); } catch {} }} className="h-6 cursor-pointer rounded bg-transparent text-[12px] text-[color:var(--detail-text,#364658)] focus:outline-none" />
         </span>
 
         <div className="ml-auto flex flex-wrap items-center gap-2">
@@ -1170,8 +1170,8 @@ export function ProjectPlanningTab({ project, drawerWidth }: { project: Project 
                 title={label}
                 className={`flex size-8 items-center justify-center rounded border transition-colors ${
                   view === id
-                    ? 'border-[#3D8BD0] bg-[#EAF2FB] text-[#3D8BD0]'
-                    : 'border-[#DFE5ED] text-[#7B8FA5] hover:bg-[#F5F7FA] hover:text-[#364658]'
+                    ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--detail-pill-bg,#EAF2FB)] text-[color:var(--detail-accent,#3D8BD0)]'
+                    : 'border-[color:var(--detail-border,#DFE5ED)] text-[color:var(--detail-text-muted,#7B8FA5)] hover:bg-[color:var(--detail-surface,#F5F7FA)] hover:text-[color:var(--detail-text,#364658)]'
                 }`}
               >
                 <Icon size={15} />
@@ -1182,7 +1182,7 @@ export function ProjectPlanningTab({ project, drawerWidth }: { project: Project 
           <div className="relative">
             <button
               onClick={() => setShowAddMenu((v) => !v)}
-              className="inline-flex h-8 items-center gap-1.5 rounded bg-[#3D8BD0] px-3 text-[13px] font-medium text-white transition-colors hover:bg-[#2F7AB8]"
+              className="inline-flex h-8 items-center gap-1.5 rounded bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] px-3 text-[13px] font-medium text-[color:var(--on-fill,#fff)] transition-colors hover:bg-[color:var(--primary-button-hover-bg,#2F7AB8)] hover:[--on-fill:var(--primary-button-text,#fff)]"
             >
               <Plus size={15} />
               Add
@@ -1191,7 +1191,7 @@ export function ProjectPlanningTab({ project, drawerWidth }: { project: Project 
             {showAddMenu && (
               <>
                 <div className="fixed inset-0 z-40" onClick={() => setShowAddMenu(false)} />
-                <div className="absolute right-0 top-full z-50 mt-1 w-[190px] rounded-lg border border-[#DFE5ED] bg-white py-1.5 shadow-lg">
+                <div className="absolute right-0 top-full z-50 mt-1 w-[190px] rounded-lg border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--dropdown-background,#fff)] py-1.5 shadow-lg">
                   {(
                     [
                       ['task', 'Task', 'A single piece of work'],
@@ -1202,10 +1202,10 @@ export function ProjectPlanningTab({ project, drawerWidth }: { project: Project 
                     <button
                       key={kind}
                       onClick={() => setShowAddMenu(false)}
-                      className="flex w-full flex-col items-start px-3 py-1.5 text-left transition-colors hover:bg-[#F9FAFB]"
+                      className="flex w-full flex-col items-start px-3 py-1.5 text-left transition-colors hover:bg-[color:var(--detail-surface,#F9FAFB)]"
                     >
-                      <span className="text-[13px] font-medium text-[#364658]">{label}</span>
-                      <span className="text-[11px] text-[#7B8FA5]">{hint}</span>
+                      <span className="text-[13px] font-medium text-[color:var(--detail-text,#364658)]">{label}</span>
+                      <span className="text-[11px] text-[color:var(--detail-text-muted,#7B8FA5)]">{hint}</span>
                     </button>
                   ))}
                 </div>

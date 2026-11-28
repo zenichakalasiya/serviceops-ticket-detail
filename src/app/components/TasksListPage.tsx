@@ -152,32 +152,32 @@ export function TasksListPage({ onNavigate }: { onNavigate: (page: string) => vo
   ];
 
   return (
-    <div className="flex h-screen bg-[#f9fafb]">
+    <div className="flex h-screen bg-[color:var(--detail-surface,#f9fafb)]">
       <Sidebar activePage="tasks" onNavigate={onNavigate} />
       <div className="flex flex-1 flex-col overflow-hidden">
         <Header selectedCount={selected.size} />
 
         {/* Toolbar — title + saved-view picker on the left, actions on the right. */}
-        <div className="bg-white">
+        <div className="bg-[color:var(--page-background-color,#fff)]">
           <div className="flex items-center gap-3 px-6 py-3">
-            <h1 className="flex-shrink-0 text-[16px] font-semibold text-[#364658]">Tasks</h1>
+            <h1 className="flex-shrink-0 text-[16px] font-semibold text-[color:var(--detail-text,#364658)]">Tasks</h1>
             <div className="relative flex-shrink-0">
               <button
                 onClick={() => setShowViewMenu(!showViewMenu)}
-                className="flex items-center gap-1.5 rounded px-2 py-1 text-[14px] text-[#364658] transition-colors hover:bg-[#F5F7FA]"
+                className="flex items-center gap-1.5 rounded px-2 py-1 text-[14px] text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]"
               >
                 {view.label}
-                <ChevronDown size={15} className="text-[#6b7280]" />
+                <ChevronDown size={15} className="text-[color:var(--detail-text-secondary,#6b7280)]" />
               </button>
               {showViewMenu && (
                 <>
                   <div className="fixed inset-0 z-10" onClick={() => setShowViewMenu(false)} />
-                  <div className="app-menu absolute left-0 top-full z-20 mt-1 w-[220px] rounded-lg border border-[#DFE5ED] bg-white py-1 shadow-lg">
+                  <div className="app-menu absolute left-0 top-full z-20 mt-1 w-[220px] rounded-lg border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--dropdown-background,#fff)] py-1 shadow-lg">
                     {TASK_VIEWS.map((v) => (
                       <button
                         key={v.id}
                         onClick={() => { setViewId(v.id); setShowViewMenu(false); }}
-                        className={`w-full px-4 py-2 text-left text-[13px] transition-colors hover:bg-[#F5F7FA] ${viewId === v.id ? 'font-medium text-[#3D8BD0]' : 'text-[#364658]'}`}
+                        className={`w-full px-4 py-2 text-left text-[13px] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)] ${viewId === v.id ? 'font-medium text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text,#364658)]'}`}
                       >{v.label}</button>
                     ))}
                   </div>
@@ -185,14 +185,14 @@ export function TasksListPage({ onNavigate }: { onNavigate: (page: string) => vo
               )}
             </div>
             <div className="ml-auto flex flex-shrink-0 items-center gap-1">
-              <button className="mr-2 flex h-8 items-center gap-1.5 rounded bg-[#3D8BD0] px-3.5 text-[13px] font-medium text-white transition-colors hover:bg-[#2d6ca0]">
+              <button className="mr-2 flex h-8 items-center gap-1.5 rounded bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] px-3.5 text-[13px] font-medium text-[color:var(--on-fill,#fff)] transition-colors hover:bg-[color:var(--primary-button-hover-bg,#2d6ca0)] hover:[--on-fill:var(--primary-button-text,#fff)]">
                 <Plus size={15} />
                 Create Task
               </button>
               {toolbarIcons.map((a) => (
                 <Tooltip key={a.label}>
                   <TooltipTrigger asChild>
-                    <button className="flex size-8 items-center justify-center rounded text-[#6b7280] transition-colors hover:bg-[#F3F4F6] hover:text-[#364658]">
+                    <button className="flex size-8 items-center justify-center rounded text-[color:var(--detail-text-secondary,#6b7280)] transition-colors hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)] hover:text-[color:var(--detail-text,#364658)]">
                       {a.icon}
                     </button>
                   </TooltipTrigger>
@@ -204,13 +204,13 @@ export function TasksListPage({ onNavigate }: { onNavigate: (page: string) => vo
 
           {/* Search row, with the view's own filter shown as a removable chip inside it. */}
           <div className="px-6 pb-3">
-            <div className="flex h-[36px] items-center gap-2 rounded border border-[#d1d5db] bg-white px-2 focus-within:border-[#3D8BD0] focus-within:ring-1 focus-within:ring-[#3D8BD0]">
-              <Star size={15} className="flex-shrink-0 fill-[#3D8BD0] text-[#3D8BD0]" />
+            <div className="flex h-[36px] items-center gap-2 rounded border border-[color:var(--detail-border,#d1d5db)] bg-[color:var(--page-background-color,#fff)] px-2 focus-within:border-[color:var(--detail-accent,#3D8BD0)] focus-within:ring-1 focus-within:ring-[color:var(--detail-accent,#3D8BD0)]">
+              <Star size={15} className="flex-shrink-0 fill-[color:var(--detail-accent,#3D8BD0)] text-[color:var(--detail-accent,#3D8BD0)]" />
               {view.chip && (
-                <span className="inline-flex flex-shrink-0 items-center gap-1 rounded bg-[#EEF2F6] py-0.5 pl-2 pr-1 text-[12px] text-[#364658]">
+                <span className="inline-flex flex-shrink-0 items-center gap-1 rounded bg-[color:var(--detail-segment-active-bg,#EEF2F6)] py-0.5 pl-2 pr-1 text-[12px] text-[color:var(--detail-text,#364658)]">
                   {view.chip}
-                  <button onClick={() => setViewId('all')} className="rounded p-0.5 hover:bg-[#DFE5ED]">
-                    <X size={12} className="text-[#7B8FA5]" />
+                  <button onClick={() => setViewId('all')} className="rounded p-0.5 hover:bg-[color:var(--neutral-lighter,#DFE5ED)]">
+                    <X size={12} className="text-[color:var(--detail-text-muted,#7B8FA5)]" />
                   </button>
                 </span>
               )}
@@ -219,18 +219,18 @@ export function TasksListPage({ onNavigate }: { onNavigate: (page: string) => vo
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Select field or enter a keyword to search..."
-                className="min-w-0 flex-1 bg-transparent text-[13px] text-[#364658] placeholder:text-[#9ca3af] focus:outline-none"
+                className="min-w-0 flex-1 bg-transparent text-[13px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9ca3af)] focus:outline-none"
               />
               {searchQuery ? (
-                <button onClick={() => setSearchQuery('')} className="flex-shrink-0 text-[#9ca3af] transition-colors hover:text-[#364658]"><X size={16} /></button>
+                <button onClick={() => setSearchQuery('')} className="flex-shrink-0 text-[color:var(--detail-text-faint,#9ca3af)] transition-colors hover:text-[color:var(--detail-text,#364658)]"><X size={16} /></button>
               ) : (
-                <Search className="flex-shrink-0 text-[#9ca3af]" size={16} />
+                <Search className="flex-shrink-0 text-[color:var(--detail-text-faint,#9ca3af)]" size={16} />
               )}
             </div>
           </div>
         </div>
 
-        <main className="flex min-h-0 flex-1 flex-col overflow-hidden bg-white">
+        <main className="flex min-h-0 flex-1 flex-col overflow-hidden bg-[color:var(--page-background-color,#fff)]">
           <div className="min-h-0 flex-1 overflow-auto">
             <TasksTable
               tasks={paginated}

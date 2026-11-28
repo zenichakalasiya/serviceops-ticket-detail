@@ -1,7 +1,7 @@
 /* Support Portal builder — the one slider.
  *
  * A thin track, the travelled part filled in the accent, and a small white thumb. It replaced the
- * browser's own range input (`accent-[#3D8BD0]`), whose 16px thumb and heavy track made a border
+ * browser's own range input (`accent-[color:var(--detail-accent,#3D8BD0)]`), whose 16px thumb and heavy track made a border
  * weight or a corner radius look like the most important control in the popup — and which Chrome
  * and Firefox draw differently, so the same row looked like two controls on two machines.
  *

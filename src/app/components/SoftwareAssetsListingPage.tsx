@@ -102,7 +102,7 @@ const softwareFromForm = (r: CreatedRecord): SoftwareAsset => {
     version: str(v.version, '---'),
     softwareType: str(v.softwareType, 'Managed'),
     managedByGroup: str(v.managedByGroup, 'Unassigned'),
-    managedBy: managedBy === 'Unassigned' ? { name: managedBy } : { name: managedBy, initials: initialsOf(managedBy), color: '#3D8BD0' },
+    managedBy: managedBy === 'Unassigned' ? { name: managedBy } : { name: managedBy, initials: initialsOf(managedBy), color: 'var(--detail-accent,#3D8BD0)' },
     impact: str(v.impact, 'Low'),
     softwareCategory: str(v.softwareCategory, '---'),
   };
@@ -152,7 +152,7 @@ const buildCards = (tickets: Ticket[]): StatCard[] => {
       sub: 'allocations past purchased seats',
       hint: 'Show over-utilized software',
       filter: one('x_compliance', 'Over-utilized'),
-      valueColor: over > 0 ? '#B42318' : '#15803D',
+      valueColor: over > 0 ? 'var(--detail-tag-danger-text,#B42318)' : 'var(--green-70,#15803D)',
     },
     {
       label: 'Under-utilized',
@@ -160,7 +160,7 @@ const buildCards = (tickets: Ticket[]): StatCard[] => {
       sub: 'seats sitting unused',
       hint: 'Show under-utilized software',
       filter: one('x_compliance', 'Under-utilized'),
-      valueColor: under > 0 ? '#B45309' : undefined,
+      valueColor: under > 0 ? 'var(--orange-80,#B45309)' : undefined,
     },
     {
       label: 'License expiring',
@@ -168,7 +168,7 @@ const buildCards = (tickets: Ticket[]): StatCard[] => {
       sub: expired ? `within 30 days · ${expired} already expired` : 'within 30 days',
       hint: 'Show licenses expiring soon',
       filter: one('x_expiryBand', 'Expiring soon'),
-      valueColor: expSoon > 0 ? '#B45309' : undefined,
+      valueColor: expSoon > 0 ? 'var(--orange-80,#B45309)' : undefined,
     },
     {
       label: 'Business-critical',
@@ -190,17 +190,17 @@ const buildDashboard = (tickets: Ticket[]): DashConfig => {
   });
   return {
     tiles: [
-      { icon: AppWindow, color: '#3D8BD0', label: 'Total software', value: t.length, sub: 'in the catalog' },
+      { icon: AppWindow, color: 'var(--blue-50,#3D8BD0)', label: 'Total software', value: t.length, sub: 'in the catalog' },
       {
-        icon: ShieldCheck, color: '#22C55E', label: 'Managed', value: n((x) => x.origin !== 'Agent Scan'),
+        icon: ShieldCheck, color: 'var(--green-50,#22C55E)', label: 'Managed', value: n((x) => x.origin !== 'Agent Scan'),
         sub: 'under IT control', filter: ruleIs('origin', 'Purchased'), hint: 'Show managed software',
       },
       {
-        icon: AlertTriangle, color: '#DC2626', label: 'Over-utilized', value: n((x) => x.x_compliance === 'Over-utilized'),
+        icon: AlertTriangle, color: 'var(--red-60,#DC2626)', label: 'Over-utilized', value: n((x) => x.x_compliance === 'Over-utilized'),
         sub: 'past purchased seats', filter: ruleIs('x_compliance', 'Over-utilized'), hint: 'Show over-utilized software',
       },
       {
-        icon: CalendarClock, color: '#F59E0B', label: 'License expiring', value: n((x) => x.x_expiryBand === 'Expiring soon'),
+        icon: CalendarClock, color: 'var(--yellow-60,#F59E0B)', label: 'License expiring', value: n((x) => x.x_expiryBand === 'Expiring soon'),
         sub: 'within 30 days', filter: ruleIs('x_expiryBand', 'Expiring soon'), hint: 'Show licenses expiring soon',
       },
     ],
@@ -208,48 +208,48 @@ const buildDashboard = (tickets: Ticket[]): DashConfig => {
       {
         kind: 'donut', title: 'Lifecycle', centerLabel: 'software',
         segs: [
-          seg('In Use', n((x) => x.status === 'In Use'), '#22C55E', 'status'),
-          seg('In Stock', n((x) => x.status === 'In Stock'), '#3D8BD0', 'status'),
+          seg('In Use', n((x) => x.status === 'In Use'), 'var(--green-50,#22C55E)', 'status'),
+          seg('In Stock', n((x) => x.status === 'In Stock'), 'var(--blue-40,#3D8BD0)', 'status'),
           seg('Retired', n((x) => x.status === 'Retired'), '#94A3B8', 'status'),
         ],
       },
       {
         kind: 'donut', title: 'Managed vs Discovered', centerLabel: 'software',
         segs: [
-          seg('Managed', n((x) => x.origin !== 'Agent Scan'), '#3D8BD0', 'origin', 'Purchased'),
-          seg('Discovered', n((x) => x.origin === 'Agent Scan'), '#F59E0B', 'origin', 'Agent Scan'),
+          seg('Managed', n((x) => x.origin !== 'Agent Scan'), 'var(--detail-accent,#3D8BD0)', 'origin', 'Purchased'),
+          seg('Discovered', n((x) => x.origin === 'Agent Scan'), 'var(--yellow-60,#F59E0B)', 'origin', 'Agent Scan'),
         ],
       },
       {
         kind: 'donut', title: 'License compliance', centerLabel: 'licenses',
         segs: [
-          seg('Compliant', n((x) => x.x_compliance === 'Compliant'), '#22C55E', 'x_compliance'),
-          seg('Over-utilized', n((x) => x.x_compliance === 'Over-utilized'), '#DC2626', 'x_compliance'),
-          seg('Under-utilized', n((x) => x.x_compliance === 'Under-utilized'), '#F59E0B', 'x_compliance'),
+          seg('Compliant', n((x) => x.x_compliance === 'Compliant'), 'var(--green-50,#22C55E)', 'x_compliance'),
+          seg('Over-utilized', n((x) => x.x_compliance === 'Over-utilized'), 'var(--red-60,#DC2626)', 'x_compliance'),
+          seg('Under-utilized', n((x) => x.x_compliance === 'Under-utilized'), 'var(--yellow-60,#F59E0B)', 'x_compliance'),
           seg('Not Tracked', n((x) => x.x_compliance === 'Not Tracked'), '#94A3B8', 'x_compliance'),
         ],
       },
       {
         kind: 'donut', title: 'License expiry', centerLabel: 'licenses',
         segs: [
-          seg('Active', n((x) => x.x_expiryBand === 'Active'), '#22C55E', 'x_expiryBand'),
-          seg('Expiring soon', n((x) => x.x_expiryBand === 'Expiring soon'), '#F59E0B', 'x_expiryBand'),
-          seg('Expired', n((x) => x.x_expiryBand === 'Expired'), '#DC2626', 'x_expiryBand'),
+          seg('Active', n((x) => x.x_expiryBand === 'Active'), 'var(--green-50,#22C55E)', 'x_expiryBand'),
+          seg('Expiring soon', n((x) => x.x_expiryBand === 'Expiring soon'), 'var(--yellow-60,#F59E0B)', 'x_expiryBand'),
+          seg('Expired', n((x) => x.x_expiryBand === 'Expired'), 'var(--red-60,#DC2626)', 'x_expiryBand'),
           seg('No license', n((x) => x.x_expiryBand === 'No license'), '#94A3B8', 'x_expiryBand'),
         ],
       },
       {
         kind: 'bars', title: 'Top categories', sub: 'by installed software',
         rows: countBy(t, 'x_softwareCategory').slice(0, 6).map(([label, value]) => ({
-          label, value, color: '#3D8BD0', filter: ruleIs('x_softwareCategory', label),
+          label, value, color: 'var(--detail-accent,#3D8BD0)', filter: ruleIs('x_softwareCategory', label),
         })),
       },
       {
         kind: 'donut', title: 'Impact', centerLabel: 'software',
         segs: [
-          seg('On Organization', n((x) => x.x_impact === 'On Organization'), '#8B5CF6', 'x_impact'),
-          seg('On Department', n((x) => x.x_impact === 'On Department'), '#3D8BD0', 'x_impact'),
-          seg('On Users', n((x) => x.x_impact === 'On Users'), '#22C55E', 'x_impact'),
+          seg('On Organization', n((x) => x.x_impact === 'On Organization'), 'var(--purple-60,#8B5CF6)', 'x_impact'),
+          seg('On Department', n((x) => x.x_impact === 'On Department'), 'var(--detail-accent,#3D8BD0)', 'x_impact'),
+          seg('On Users', n((x) => x.x_impact === 'On Users'), 'var(--green-50,#22C55E)', 'x_impact'),
         ],
       },
     ],

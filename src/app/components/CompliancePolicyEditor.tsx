@@ -44,7 +44,7 @@ import type { ComplianceEndpoint, CompliancePolicy, ConfigFileType, DeviceAxis, 
 
 const inputCls = formInputCls.replace('rounded-md', 'rounded');
 /** The Actions column stays pinned at the right while the other columns scroll (Zeni, 17 Nov 2026). */
-const STICKY_END = 'sticky right-0 z-[1] bg-white shadow-[-8px_0_8px_-8px_rgba(15,23,42,0.12)]';
+const STICKY_END = 'sticky right-0 z-[1] bg-[color:var(--page-background-color,#fff)] shadow-[-8px_0_8px_-8px_rgba(15,23,42,0.12)]';
 
 /* The columns each side drawer can be filtered by (ColumnFilterSearch). */
 const agentOf = (e: ComplianceEndpoint) => (e.agentOnline ? 'Online' : 'Offline');
@@ -82,7 +82,7 @@ const FREQS: { value: Frequency; label: string }[] = [
 ];
 const NOTIFY_OPTIONS: SelectOption[] = [
   ...TECH_GROUPS.map((g) => ({ value: g, label: g, group: 'Technician groups' })),
-  ...TECHNICIANS.map((t) => ({ value: t.name, label: t.name, group: 'Technicians', avatar: { initials: t.initials, color: '#3D8BD0' } })),
+  ...TECHNICIANS.map((t) => ({ value: t.name, label: t.name, group: 'Technicians', avatar: { initials: t.initials, color: 'var(--blue-40,#3D8BD0)' } })),
 ];
 
 
@@ -99,39 +99,39 @@ function OfficePreviewDrawer({ office, rows, osVersion, onClose }: { office: str
   const online = rows.filter((e) => e.agentOnline).length;
   return (
     <div className="fixed inset-0 z-[10000] flex justify-end bg-black/40" onMouseDown={onClose}>
-      <div className="flex h-full w-[760px] max-w-[95vw] flex-col bg-white shadow-xl" onMouseDown={(e) => e.stopPropagation()}>
-        <div className="flex items-start justify-between gap-3 border-b border-[#e5e7eb] px-5 py-4">
+      <div className="flex h-full w-[760px] max-w-[95vw] flex-col bg-[color:var(--page-background-color,#fff)] shadow-xl" onMouseDown={(e) => e.stopPropagation()}>
+        <div className="flex items-start justify-between gap-3 border-b border-[color:var(--detail-border,#e5e7eb)] px-5 py-4">
           <div className="min-w-0">
-            <h3 className="flex items-center gap-2 text-[16px] font-semibold text-[#364658]"><Building2 size={17} className="text-[#7B8FA5]" />{office}</h3>
-            <p className="mt-0.5 text-[12px] text-[#7B8FA5]">{rows.length} endpoint{rows.length === 1 ? '' : 's'}{osVersion ? ` running ${osVersion}` : ''} · assessed while this office is in the policy</p>
+            <h3 className="flex items-center gap-2 text-[16px] font-semibold text-[color:var(--detail-text,#364658)]"><Building2 size={17} className="text-[color:var(--detail-text-muted,#7B8FA5)]" />{office}</h3>
+            <p className="mt-0.5 text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">{rows.length} endpoint{rows.length === 1 ? '' : 's'}{osVersion ? ` running ${osVersion}` : ''} · assessed while this office is in the policy</p>
           </div>
-          <button type="button" onClick={onClose} className="flex size-8 flex-shrink-0 items-center justify-center rounded text-[#7B8FA5] transition-colors hover:bg-[#F3F4F6] hover:text-[#364658]"><X size={18} /></button>
+          <button type="button" onClick={onClose} className="flex size-8 flex-shrink-0 items-center justify-center rounded text-[color:var(--detail-text-muted,#7B8FA5)] transition-colors hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)] hover:text-[color:var(--detail-text,#364658)]"><X size={18} /></button>
         </div>
-        <div className="flex items-center gap-3 border-b border-[#F0F2F5] px-5 py-3">
+        <div className="flex items-center gap-3 border-b border-[color:var(--detail-border-soft,#F0F2F5)] px-5 py-3">
           <ColumnFilterSearch className="min-w-0 flex-1" rows={rows} fields={PREVIEW_FIELDS} query={f.query} onQuery={f.setQuery} conditions={f.conditions} onConditions={f.setConditions} />
           <span className="flex-shrink-0"><AgentSplit online={online} offline={rows.length - online} /></span>
         </div>
         <div className="min-h-0 flex-1 overflow-y-auto">
           {shown.length === 0 ? (
-            <p className="px-5 py-10 text-center text-[13px] text-[#7B8FA5]">No endpoint matches these filters.</p>
+            <p className="px-5 py-10 text-center text-[13px] text-[color:var(--detail-text-muted,#7B8FA5)]">No endpoint matches these filters.</p>
           ) : (
             <Paginated rows={shown} perPage={20} sticky>
               {(page) => (
                 <table className="w-full table-fixed">
                   <colgroup><col className="w-[38%]" /><col className="w-[18%]" /><col /></colgroup>
-                  <thead><tr className="border-b border-[#EEF1F4]">{['Endpoint', 'IP Address', 'Operating System'].map((h) => <th key={h} className="whitespace-nowrap px-5 py-2 text-left text-[12px] font-semibold tracking-wider text-[#364658]">{h}</th>)}</tr></thead>
-                  <tbody className="divide-y divide-[#EEF1F4]">
+                  <thead><tr className="border-b border-[color:var(--detail-border-soft,#EEF1F4)]">{['Endpoint', 'IP Address', 'Operating System'].map((h) => <th key={h} className="whitespace-nowrap px-5 py-2 text-left text-[12px] font-semibold tracking-wider text-[color:var(--detail-text,#364658)]">{h}</th>)}</tr></thead>
+                  <tbody className="divide-y divide-[color:var(--detail-border-soft,#EEF1F4)]">
                     {page.map((e) => (
-                      <tr key={e.id} className="hover:bg-[#f9fafb]">
+                      <tr key={e.id} className="hover:bg-[color:var(--detail-surface,#f9fafb)]">
                         <td className="px-5 py-2.5">
                           <span className="flex min-w-0 items-center gap-2">
-                            <span className={`size-2 flex-shrink-0 rounded-full ${e.agentOnline ? 'bg-[#22C55E]' : 'bg-[#F59E0B]'}`} title={e.agentOnline ? 'Agent online' : 'Agent offline'} />
-                            <span className="flex-shrink-0 whitespace-nowrap rounded bg-[#e8f4fd] px-1.5 py-0.5 text-[11px] font-medium text-[#3D8BD0]">{e.id}</span>
-                            <span className="truncate text-[13px] text-[#364658]">{e.hostName}</span>
+                            <span className={`size-2 flex-shrink-0 rounded-full ${e.agentOnline ? 'bg-[color:var(--green-50,#22C55E)]' : 'bg-[color:var(--yellow-60-fill,#F59E0B)]'}`} title={e.agentOnline ? 'Agent online' : 'Agent offline'} />
+                            <span className="flex-shrink-0 whitespace-nowrap rounded bg-[color:var(--detail-pill-bg,#e8f4fd)] px-1.5 py-0.5 text-[11px] font-medium text-[color:var(--detail-accent,#3D8BD0)]">{e.id}</span>
+                            <span className="truncate text-[13px] text-[color:var(--detail-text,#364658)]">{e.hostName}</span>
                           </span>
                         </td>
-                        <td className="px-5 py-2.5 text-[13px] tabular-nums text-[#64748B]">{e.ip}</td>
-                        <td className="px-5 py-2.5"><span className="block truncate text-[13px] text-[#64748B]">{e.osName}</span></td>
+                        <td className="px-5 py-2.5 text-[13px] tabular-nums text-[color:var(--detail-text-secondary,#64748B)]">{e.ip}</td>
+                        <td className="px-5 py-2.5"><span className="block truncate text-[13px] text-[color:var(--detail-text-secondary,#64748B)]">{e.osName}</span></td>
                       </tr>
                     ))}
                   </tbody>
@@ -154,11 +154,11 @@ export function ScheduleFields({ value, onChange, half }: { value: PolicySchedul
   return (
     /* Its own panel, set apart from Notify Team, with a bigger switch so it is seen (Zeni, 17 Nov 2026).
        The schedule's fields open inside the same panel. */
-    <div className="rounded-lg border border-[#E5E7EB] bg-white px-4 py-3.5">
+    <div className="rounded-lg border border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)] px-4 py-3.5">
       <label className="flex w-full cursor-pointer items-center justify-between gap-3">
         <span className="flex items-center gap-2.5">
-          <span className="flex size-8 items-center justify-center rounded-lg bg-[#EEF2F6] text-[#64748B]"><CalendarClock size={17} /></span>
-          <span className="text-[14px] font-semibold text-[#364658]">Schedule</span>
+          <span className="flex size-8 items-center justify-center rounded-lg bg-[color:var(--detail-segment-active-bg,#EEF2F6)] text-[color:var(--detail-text-secondary,#64748B)]"><CalendarClock size={17} /></span>
+          <span className="text-[14px] font-semibold text-[color:var(--detail-text,#364658)]">Schedule</span>
         </span>
         <ToggleSwitch
           size="lg"
@@ -215,7 +215,7 @@ export function ScheduleFields({ value, onChange, half }: { value: PolicySchedul
               <FieldLabel>Time</FieldLabel>
               <div className="flex items-center gap-2">
                 <RuleSelect className="!rounded flex-1" value={[(value.time ?? '00:00').slice(0, 2)]} options={HOURS} onChange={(v) => set({ time: `${v[0]}:${(value.time ?? '00:00').slice(3, 5)}` })} />
-                <span className="text-[13px] text-[#64748B]">:</span>
+                <span className="text-[13px] text-[color:var(--detail-text-secondary,#64748B)]">:</span>
                 <RuleSelect className="!rounded flex-1" value={[(value.time ?? '00:00').slice(3, 5)]} options={MINUTES} onChange={(v) => set({ time: `${(value.time ?? '00:00').slice(0, 2)}:${v[0]}` })} />
               </div>
             </div>
@@ -248,9 +248,9 @@ export function ScheduleFields({ value, onChange, half }: { value: PolicySchedul
         </div>
       )}
       {f !== 'none' && (
-        <p className="mt-3 flex items-start gap-1.5 text-[12px] leading-[18px] text-[#64748B]">
-          <CalendarClock size={13} className="mt-[2.5px] flex-shrink-0 text-[#7B8FA5]" />
-          <span className="min-w-0">{scheduleLabel(value)} · next scan <span className="whitespace-nowrap font-medium text-[#364658]">{next ? fmtStamp(next) : '—'}</span></span>
+        <p className="mt-3 flex items-start gap-1.5 text-[12px] leading-[18px] text-[color:var(--detail-text-secondary,#64748B)]">
+          <CalendarClock size={13} className="mt-[2.5px] flex-shrink-0 text-[color:var(--detail-text-muted,#7B8FA5)]" />
+          <span className="min-w-0">{scheduleLabel(value)} · next scan <span className="whitespace-nowrap font-medium text-[color:var(--detail-text,#364658)]">{next ? fmtStamp(next) : '—'}</span></span>
         </p>
       )}
     </div>
@@ -270,22 +270,22 @@ export function PolicyScheduleDrawer({ policyId, onClose }: { policyId: string; 
   const incomplete = draft.frequency !== 'none' && (!draft.startDate || !draft.time);
   return (
     <div className="fixed inset-0 z-[10000] flex justify-end bg-black/40" onMouseDown={onClose}>
-      <div className="flex h-full w-[520px] max-w-[95vw] flex-col bg-white shadow-xl" onMouseDown={(e) => e.stopPropagation()}>
-        <div className="flex items-start justify-between gap-3 border-b border-[#e5e7eb] px-5 py-4">
+      <div className="flex h-full w-[520px] max-w-[95vw] flex-col bg-[color:var(--page-background-color,#fff)] shadow-xl" onMouseDown={(e) => e.stopPropagation()}>
+        <div className="flex items-start justify-between gap-3 border-b border-[color:var(--detail-border,#e5e7eb)] px-5 py-4">
           <div className="min-w-0">
-            <h3 className="text-[16px] font-semibold text-[#364658]">Schedule</h3>
-            <p className="mt-0.5 truncate text-[12px] text-[#7B8FA5]">{p.name}</p>
+            <h3 className="text-[16px] font-semibold text-[color:var(--detail-text,#364658)]">Schedule</h3>
+            <p className="mt-0.5 truncate text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">{p.name}</p>
           </div>
-          <button type="button" onClick={onClose} className="flex size-8 flex-shrink-0 items-center justify-center rounded text-[#7B8FA5] transition-colors hover:bg-[#F3F4F6] hover:text-[#364658]"><X size={18} /></button>
+          <button type="button" onClick={onClose} className="flex size-8 flex-shrink-0 items-center justify-center rounded text-[color:var(--detail-text-muted,#7B8FA5)] transition-colors hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)] hover:text-[color:var(--detail-text,#364658)]"><X size={18} /></button>
         </div>
         <div className="min-h-0 flex-1 overflow-y-auto px-5 py-5"><ScheduleFields value={draft} onChange={setDraft} /></div>
-        <div className="flex justify-end gap-2 border-t border-[#e5e7eb] px-5 py-3">
-          <button type="button" onClick={onClose} className="h-8 rounded border border-[#DFE5ED] bg-white px-4 text-[13px] font-medium text-[#364658] hover:bg-[#F9FAFB]">Cancel</button>
+        <div className="flex justify-end gap-2 border-t border-[color:var(--detail-border,#e5e7eb)] px-5 py-3">
+          <button type="button" onClick={onClose} className="h-8 rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-4 text-[13px] font-medium text-[color:var(--detail-text,#364658)] hover:bg-[color:var(--detail-surface,#F9FAFB)]">Cancel</button>
           <button
             type="button"
             disabled={incomplete}
             onClick={() => { policyStore.setSchedule(p.id, draft); toast.success(`Schedule updated — ${scheduleLabel(draft)}`); onClose(); }}
-            className="h-8 rounded bg-[#3D8BD0] px-4 text-[13px] font-medium text-white hover:bg-[#3478B5] disabled:cursor-not-allowed disabled:opacity-50"
+            className="h-8 rounded bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] px-4 text-[13px] font-medium text-[color:var(--on-fill,#fff)] hover:bg-[color:var(--primary-button-hover-bg,#3478B5)] hover:[--on-fill:var(--primary-button-text,#fff)] disabled:cursor-not-allowed disabled:opacity-50"
           >Save Schedule</button>
         </div>
       </div>
@@ -458,8 +458,8 @@ function CompliancePolicyForm({ mode, sourceId, onClose }: { mode: 'create' | 'e
     {
       header: 'Host Name', cell: (e) => (
         <span className="flex items-center gap-2">
-          <span className={`size-2 flex-shrink-0 rounded-full ${e.agentOnline ? 'bg-[#22C55E]' : 'bg-[#F59E0B]'}`} title={e.agentOnline ? 'Agent online' : 'Agent offline'} />
-          <span className="flex-shrink-0 whitespace-nowrap rounded bg-[#e8f4fd] px-1.5 py-0.5 text-[11px] font-medium text-[#3D8BD0]">{e.id}</span>
+          <span className={`size-2 flex-shrink-0 rounded-full ${e.agentOnline ? 'bg-[color:var(--green-50,#22C55E)]' : 'bg-[color:var(--yellow-60-fill,#F59E0B)]'}`} title={e.agentOnline ? 'Agent online' : 'Agent offline'} />
+          <span className="flex-shrink-0 whitespace-nowrap rounded bg-[color:var(--detail-pill-bg,#e8f4fd)] px-1.5 py-0.5 text-[11px] font-medium text-[color:var(--detail-accent,#3D8BD0)]">{e.id}</span>
           <span className="whitespace-nowrap text-[13px] font-medium">{e.hostName}</span>
         </span>
       ),
@@ -473,7 +473,7 @@ function CompliancePolicyForm({ mode, sourceId, onClose }: { mode: 'create' | 'e
   const nameEl = (
     <div>
       <FieldLabel required>Policy Name</FieldLabel>
-      <input autoFocus value={d.name} onChange={(e) => set({ name: e.target.value })} placeholder="Must be unique" className={`${inputCls} ${show('name') ? '!border-[#F25C4E]' : ''}`} />
+      <input autoFocus value={d.name} onChange={(e) => set({ name: e.target.value })} placeholder="Must be unique" className={`${inputCls} ${show('name') ? '!border-[var(--red-50,#F25C4E)]' : ''}`} />
       <ErrorText>{show('name')}</ErrorText>
     </div>
   );
@@ -506,7 +506,7 @@ function CompliancePolicyForm({ mode, sourceId, onClose }: { mode: 'create' | 'e
         <div className="mt-4">
           <FieldLabel required>Config File Type</FieldLabel>
           <Pills value={(d.configType ?? 'running') as ConfigFileType} options={[{ value: 'startup', label: 'Startup' }, { value: 'running', label: 'Running' }]} onChange={(v) => set({ configType: v })} />
-          <p className="mt-1.5 text-[12px] text-[#7B8FA5]">Startup checks the configuration the device boots with; Running checks what it is running now.</p>
+          <p className="mt-1.5 text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">Startup checks the configuration the device boots with; Running checks what it is running now.</p>
         </div>
       )}
     </>
@@ -526,16 +526,16 @@ function CompliancePolicyForm({ mode, sourceId, onClose }: { mode: 'create' | 'e
       >
         <table className="w-full min-w-[620px] table-fixed">
           <colgroup><col /><col className="w-[18%]" /><col className="w-[30%]" /><col className="w-[132px]" /></colgroup>
-          <thead><tr className="border-b border-[#EEF1F4]">{['Remote Office', 'Endpoints', 'Agent Status', ''].map((h, i) => <th key={i} className={`whitespace-nowrap px-4 py-2 text-left text-[12px] font-semibold tracking-wider text-[#364658] ${i === 3 ? STICKY_END : ''}`}>{h}</th>)}</tr></thead>
-          <tbody className="divide-y divide-[#EEF1F4]">
+          <thead><tr className="border-b border-[color:var(--detail-border-soft,#EEF1F4)]">{['Remote Office', 'Endpoints', 'Agent Status', ''].map((h, i) => <th key={i} className={`whitespace-nowrap px-4 py-2 text-left text-[12px] font-semibold tracking-wider text-[color:var(--detail-text,#364658)] ${i === 3 ? STICKY_END : ''}`}>{h}</th>)}</tr></thead>
+          <tbody className="divide-y divide-[color:var(--detail-border-soft,#EEF1F4)]">
             {officeRows.filter((o) => d.offices.includes(o.id)).map((o) => (
               <tr key={o.id} className="group/row">
-                <td className="px-4 py-2.5"><span className="flex min-w-0 items-center gap-2"><Building2 size={15} className="flex-shrink-0 text-[#7B8FA5]" /><span className="truncate text-[13px] text-[#364658]">{o.id}</span></span></td>
-                <td className="px-4 py-2.5 text-[13px] tabular-nums text-[#64748B]">{o.total}</td>
+                <td className="px-4 py-2.5"><span className="flex min-w-0 items-center gap-2"><Building2 size={15} className="flex-shrink-0 text-[color:var(--detail-text-muted,#7B8FA5)]" /><span className="truncate text-[13px] text-[color:var(--detail-text,#364658)]">{o.id}</span></span></td>
+                <td className="px-4 py-2.5 text-[13px] tabular-nums text-[color:var(--detail-text-secondary,#64748B)]">{o.total}</td>
                 <td className="px-4 py-2.5"><AgentSplit online={o.online} offline={o.offline} /></td>
                 <td className={`px-2 py-1.5 ${STICKY_END}`}>
                   <span className="flex items-center justify-end gap-1">
-                    <button type="button" onClick={() => setPreviewOffice(o.id)} className="inline-flex h-7 items-center gap-1.5 rounded border border-[#DFE5ED] bg-white px-2.5 text-[12px] font-medium text-[#364658] transition-colors hover:bg-[#F5F7FA]"><Eye size={13} /> Preview</button>
+                    <button type="button" onClick={() => setPreviewOffice(o.id)} className="inline-flex h-7 items-center gap-1.5 rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-2.5 text-[12px] font-medium text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]"><Eye size={13} /> Preview</button>
                     <RemoveBtn onClick={() => set({ offices: d.offices.filter((x) => x !== o.id) })} />
                   </span>
                 </td>
@@ -553,31 +553,31 @@ function CompliancePolicyForm({ mode, sourceId, onClose }: { mode: 'create' | 'e
         addReason={pickReason}
         invalid={targetsInvalid}
         emptyArt={<EmptyEndpointsArt />}
-        emptyText={pickReason ?? <>No endpoints added one by one — add the <span className="font-medium text-[#364658]">{benchmark?.osVersion}</span> endpoints this policy should assess, wherever they sit.</>}
+        emptyText={pickReason ?? <>No endpoints added one by one — add the <span className="font-medium text-[color:var(--detail-text,#364658)]">{benchmark?.osVersion}</span> endpoints this policy should assess, wherever they sit.</>}
       >
         <Paginated rows={picked} perPage={10}>
           {(rows) => (
             <table className="w-full min-w-[760px] table-fixed">
               <colgroup><col className="w-[30%]" /><col className="w-[15%]" /><col className="w-[22%]" /><col /><col className="w-[48px]" /></colgroup>
-              <thead><tr className="border-b border-[#EEF1F4]">{['Endpoint', 'IP Address', 'Operating System', 'Remote Office', ''].map((h, i) => <th key={i} className={`whitespace-nowrap px-4 py-2 text-left text-[12px] font-semibold tracking-wider text-[#364658] ${i === 4 ? STICKY_END : ''}`}>{h}</th>)}</tr></thead>
-              <tbody className="divide-y divide-[#EEF1F4]">
+              <thead><tr className="border-b border-[color:var(--detail-border-soft,#EEF1F4)]">{['Endpoint', 'IP Address', 'Operating System', 'Remote Office', ''].map((h, i) => <th key={i} className={`whitespace-nowrap px-4 py-2 text-left text-[12px] font-semibold tracking-wider text-[color:var(--detail-text,#364658)] ${i === 4 ? STICKY_END : ''}`}>{h}</th>)}</tr></thead>
+              <tbody className="divide-y divide-[color:var(--detail-border-soft,#EEF1F4)]">
                 {rows.map((e) => (
                   <tr key={e.id} className="group/row">
                     <td className="px-4 py-2.5">
                       <span className="flex min-w-0 items-center gap-2">
-                        <span className={`size-2 flex-shrink-0 rounded-full ${e.agentOnline ? 'bg-[#22C55E]' : 'bg-[#F59E0B]'}`} title={e.agentOnline ? 'Agent online' : 'Agent offline'} />
-                        <span className="flex-shrink-0 whitespace-nowrap rounded bg-[#e8f4fd] px-1.5 py-0.5 text-[11px] font-medium text-[#3D8BD0]">{e.id}</span>
-                        <span className="truncate text-[13px] text-[#364658]">{e.hostName}</span>
+                        <span className={`size-2 flex-shrink-0 rounded-full ${e.agentOnline ? 'bg-[color:var(--green-50,#22C55E)]' : 'bg-[color:var(--yellow-60-fill,#F59E0B)]'}`} title={e.agentOnline ? 'Agent online' : 'Agent offline'} />
+                        <span className="flex-shrink-0 whitespace-nowrap rounded bg-[color:var(--detail-pill-bg,#e8f4fd)] px-1.5 py-0.5 text-[11px] font-medium text-[color:var(--detail-accent,#3D8BD0)]">{e.id}</span>
+                        <span className="truncate text-[13px] text-[color:var(--detail-text,#364658)]">{e.hostName}</span>
                       </span>
                     </td>
-                    <td className="px-4 py-2.5 text-[13px] tabular-nums text-[#64748B]">{e.ip}</td>
-                    <td className="px-4 py-2.5"><span className="block truncate text-[13px] text-[#64748B]">{e.osName}</span></td>
+                    <td className="px-4 py-2.5 text-[13px] tabular-nums text-[color:var(--detail-text-secondary,#64748B)]">{e.ip}</td>
+                    <td className="px-4 py-2.5"><span className="block truncate text-[13px] text-[color:var(--detail-text-secondary,#64748B)]">{e.osName}</span></td>
                     <td className="px-4 py-2.5">
                       <span className="flex min-w-0 items-center gap-2">
-                        <span className="truncate text-[13px] text-[#64748B]">{e.office}</span>
+                        <span className="truncate text-[13px] text-[color:var(--detail-text-secondary,#64748B)]">{e.office}</span>
                         {d.offices.includes(e.office) && (
                           <Tooltip>
-                            <TooltipTrigger asChild><span className="flex-shrink-0 cursor-help rounded-sm bg-[#EEF2F6] px-1.5 py-0.5 text-[11px] font-medium text-[#64748B]">Office added</span></TooltipTrigger>
+                            <TooltipTrigger asChild><span className="flex-shrink-0 cursor-help rounded-sm bg-[color:var(--detail-segment-active-bg,#EEF2F6)] px-1.5 py-0.5 text-[11px] font-medium text-[color:var(--detail-text-secondary,#64748B)]">Office added</span></TooltipTrigger>
                             <TooltipContent className="text-wrap max-w-[240px]">{e.office} is in Remote Offices too, so this endpoint is already assessed through it — it is counted once.</TooltipContent>
                           </Tooltip>
                         )}
@@ -661,7 +661,7 @@ function CompliancePolicyForm({ mode, sourceId, onClose }: { mode: 'create' | 'e
         subtitle={benchmark ? `Offices with endpoints running ${benchmark.osVersion} — machines that join them later are assessed too` : ''}
         rows={officeFilter.filtered}
         columns={[
-          { header: 'Remote Office', cell: (o) => <span className="flex items-center gap-2"><Building2 size={15} className="flex-shrink-0 text-[#7B8FA5]" /><span className="whitespace-nowrap text-[13px] font-medium">{o.id}</span></span> },
+          { header: 'Remote Office', cell: (o) => <span className="flex items-center gap-2"><Building2 size={15} className="flex-shrink-0 text-[color:var(--detail-text-muted,#7B8FA5)]" /><span className="whitespace-nowrap text-[13px] font-medium">{o.id}</span></span> },
           { header: 'Endpoints', cell: (o) => <span className="tabular-nums">{o.total}</span> },
           { header: 'Agent Status', cell: (o) => <AgentSplit online={o.online} offline={o.offline} /> },
         ]}
@@ -726,25 +726,25 @@ function CompliancePolicyForm({ mode, sourceId, onClose }: { mode: 'create' | 'e
     return (
       <CreatePageShell title={title} onBack={onClose} error={headerError} actions={[]} split={split} overlays={overlays} fullScreen={mode !== 'create'}
         aside={guide(false, (titles) => titles.forEach((t) => { if (extra.some((p) => p.title === t) && !moreOpen.includes(t)) toggleMore(t); }))}>
-        <p className="!mb-6 flex items-center gap-1.5 text-[12px] text-[#7B8FA5]"><Info size={13} className="flex-shrink-0" />Only what is needed is shown. Everything else is one click away under each part.</p>
+        <p className="!mb-6 flex items-center gap-1.5 text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]"><Info size={13} className="flex-shrink-0" />Only what is needed is shown. Everything else is one click away under each part.</p>
         {core.map((p) => {
           const open = moreOpen.includes(p.title);
           return (
             <Section key={p.title} title={p.title} sub={p.sub}>
               {p.req}
               {p.opt && (open ? (
-                <div className="mt-4 rounded-lg bg-[#F7F9FC] p-3">
+                <div className="mt-4 rounded-lg bg-[color:var(--detail-surface,#F7F9FC)] p-3">
                   <div className="mb-3 flex items-center">
-                    <span className="text-[12px] font-semibold uppercase tracking-wider text-[#7B8FA5]">More options</span>
-                    <button type="button" onClick={() => toggleMore(p.title)} className="ml-auto text-[12px] font-medium text-[#3D8BD0] hover:underline">Hide</button>
+                    <span className="text-[12px] font-semibold uppercase tracking-wider text-[color:var(--detail-text-muted,#7B8FA5)]">More options</span>
+                    <button type="button" onClick={() => toggleMore(p.title)} className="ml-auto text-[12px] font-medium text-[color:var(--page-link-color,#3D8BD0)] hover:underline">Hide</button>
                   </div>
                   {p.opt}
                 </div>
               ) : (
-                <button type="button" onClick={() => toggleMore(p.title)} className="mt-3 flex max-w-full items-center gap-1.5 rounded px-1 py-0.5 text-left text-[12px] text-[#3D8BD0] hover:bg-[#EBF5FF]">
+                <button type="button" onClick={() => toggleMore(p.title)} className="mt-3 flex max-w-full items-center gap-1.5 rounded px-1 py-0.5 text-left text-[12px] text-[color:var(--page-link-color,#3D8BD0)] hover:bg-[color:var(--detail-pill-bg,#EBF5FF)]">
                   <ChevronDown size={14} className="flex-shrink-0" />
                   <span className="flex-shrink-0 font-medium">More options ({p.optNames!.length})</span>
-                  <span className="truncate text-[#7B8FA5]">· {p.optNames!.join(', ')}</span>
+                  <span className="truncate text-[color:var(--detail-text-muted,#7B8FA5)]">· {p.optNames!.join(', ')}</span>
                 </button>
               ))}
             </Section>
@@ -754,21 +754,21 @@ function CompliancePolicyForm({ mode, sourceId, onClose }: { mode: 'create' | 'e
           <section key={p.title} data-section-title={p.title}>
             <div className="mb-4 flex items-start gap-2">
               <div className="min-w-0 flex-1">
-                <h2 className="text-[15px] font-semibold text-[#364658]">{p.title} <span className="text-[12px] font-normal text-[#94A3B8]">· Optional</span></h2>
-                <p className="mt-px text-[12px] text-[#7B8FA5]">{p.sub}</p>
+                <h2 className="text-[15px] font-semibold text-[color:var(--detail-text,#364658)]">{p.title} <span className="text-[12px] font-normal text-[color:var(--detail-text-faint,#94A3B8)]">· Optional</span></h2>
+                <p className="mt-px text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">{p.sub}</p>
               </div>
-              <button type="button" title="Hide" onClick={() => toggleMore(p.title)} className="flex size-7 items-center justify-center rounded text-[#7B8FA5] hover:bg-[#F3F4F6]"><X size={14} /></button>
+              <button type="button" title="Hide" onClick={() => toggleMore(p.title)} className="flex size-7 items-center justify-center rounded text-[color:var(--detail-text-muted,#7B8FA5)] hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)]"><X size={14} /></button>
             </div>
             {p.opt}
           </section>
         ))}
         {extra.some((p) => !moreOpen.includes(p.title) && !p.keys.some((k) => show(k))) && (
           <section>
-            <p className="mb-2 text-[12px] font-semibold uppercase tracking-wider text-[#7B8FA5]">Optional — add only if you need it</p>
+            <p className="mb-2 text-[12px] font-semibold uppercase tracking-wider text-[color:var(--detail-text-muted,#7B8FA5)]">Optional — add only if you need it</p>
             <div className="flex flex-wrap gap-2">
               {extra.filter((p) => !moreOpen.includes(p.title)).map((p) => (
                 <button key={p.title} type="button" onClick={() => toggleMore(p.title)} title={p.sub}
-                  className="flex h-8 items-center gap-1.5 rounded border border-dashed border-[#CBD5E1] px-3 text-[12px] font-medium text-[#364658] transition-colors hover:border-[#3D8BD0] hover:text-[#3D8BD0]">
+                  className="flex h-8 items-center gap-1.5 rounded border border-dashed border-[color:var(--detail-border,#CBD5E1)] px-3 text-[12px] font-medium text-[color:var(--detail-text,#364658)] transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)] hover:text-[color:var(--detail-accent,#3D8BD0)]">
                   <Plus size={13} />{p.title}
                 </button>
               ))}
@@ -793,10 +793,10 @@ function CompliancePolicyForm({ mode, sourceId, onClose }: { mode: 'create' | 'e
         {parts.map((p, i) => (
           <section key={p.title} id={`cp-group-${i}`} data-section-title={p.title} className="scroll-mt-4">
             <div className="mb-4 flex items-start gap-2.5">
-              <span className="mt-px flex size-6 flex-shrink-0 items-center justify-center rounded-full bg-[#EEF2F6] text-[11.5px] font-semibold tabular-nums text-[#64748B]">{i + 1}</span>
+              <span className="mt-px flex size-6 flex-shrink-0 items-center justify-center rounded-full bg-[color:var(--detail-segment-active-bg,#EEF2F6)] text-[11.5px] font-semibold tabular-nums text-[color:var(--detail-text-secondary,#64748B)]">{i + 1}</span>
               <div className="min-w-0">
-                <h2 className="text-[15px] font-semibold text-[#364658]">{p.title}{!p.req && <span className="text-[12px] font-normal text-[#94A3B8]"> · Optional</span>}</h2>
-                <p className="mt-px text-[12px] text-[#7B8FA5]">{p.sub}</p>
+                <h2 className="text-[15px] font-semibold text-[color:var(--detail-text,#364658)]">{p.title}{!p.req && <span className="text-[12px] font-normal text-[color:var(--detail-text-faint,#94A3B8)]"> · Optional</span>}</h2>
+                <p className="mt-px text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">{p.sub}</p>
               </div>
             </div>
             <div className="pl-[34px]">{p.all}</div>

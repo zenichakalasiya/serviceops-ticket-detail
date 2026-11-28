@@ -86,7 +86,7 @@ function InlineSelect({
   onPick,
   menuWidth,
   user,
-  accent = '#3D8BD0',
+  accent = 'var(--detail-accent,#3D8BD0)',
   showUnassigned = true,
   searchable,
   searchPlaceholder = 'Search for users...',
@@ -156,12 +156,12 @@ function InlineSelect({
       <button
         ref={btnRef}
         onClick={toggle}
-        className={`flex h-12 w-full items-center gap-1.5 rounded-md border px-2 text-left transition-colors ${open ? 'border-[#DFE5ED] bg-white' : 'border-transparent hover:border-[#DFE5ED] hover:bg-[#F9FAFB]'}`}
+        className={`flex h-12 w-full items-center gap-1.5 rounded-md border px-2 text-left transition-colors ${open ? 'border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)]' : 'border-transparent hover:border-[color:var(--detail-border,#DFE5ED)] hover:bg-[color:var(--detail-surface,#F9FAFB)]'}`}
       >
         <span className="min-w-0 truncate">{children}</span>
         <ChevronDown
           size={14}
-          className={`flex-shrink-0 text-[#7B8FA5] transition-opacity ${open ? 'opacity-100' : 'opacity-0 group-hover/cell:opacity-100'}`}
+          className={`flex-shrink-0 text-[color:var(--detail-text-muted,#7B8FA5)] transition-opacity ${open ? 'opacity-100' : 'opacity-0 group-hover/cell:opacity-100'}`}
         />
       </button>
       {open && pos && createPortal(
@@ -170,40 +170,40 @@ function InlineSelect({
           <div
             ref={menuRef}
             style={{ position: 'fixed', top: pos.top, left: pos.left, width: pos.width }}
-            className="app-menu z-[9999] rounded-lg border border-[#DFE5ED] bg-white py-2 shadow-lg"
+            className="app-menu z-[9999] rounded-lg border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] py-2 shadow-lg"
             onClick={(e) => e.stopPropagation()}
           >
             {user ? (
               <>
                 <div className="px-3 pb-2">
                   <div className="relative">
-                    <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-[#9CA3AF]" />
+                    <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-[color:var(--detail-text-faint,#9CA3AF)]" />
                     <input
                       autoFocus
                       type="text"
                       placeholder={searchPlaceholder}
                       value={query}
                       onChange={(e) => setQuery(e.target.value)}
-                      className="w-full rounded border border-[#E5E7EB] bg-[#F9FAFB] py-2 pl-9 pr-3 text-[13px] text-[#364658] placeholder:text-[#9CA3AF] focus:border-transparent focus:outline-none focus:ring-2 focus:ring-[#3D8BD0]"
+                      className="w-full rounded border border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--detail-surface,#F9FAFB)] py-2 pl-9 pr-3 text-[13px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:border-transparent focus:outline-none focus:ring-2 focus:ring-[color:var(--detail-accent,#3D8BD0)]"
                     />
                   </div>
                 </div>
                 {showUnassigned && (
                   <button
                     onClick={(e) => { e.stopPropagation(); onPick('Unassigned'); setOpen(false); }}
-                    className={`flex w-full items-center gap-3 border-b border-[#E5E7EB] px-3 py-2 text-left transition-colors ${value === 'Unassigned' ? 'bg-[#EBF5FF]' : 'hover:bg-[#F5F7FA]'}`}
+                    className={`flex w-full items-center gap-3 border-b border-[color:var(--detail-border,#E5E7EB)] px-3 py-2 text-left transition-colors ${value === 'Unassigned' ? 'bg-[color:var(--detail-pill-bg,#EBF5FF)]' : 'hover:bg-[color:var(--detail-surface,#F5F7FA)]'}`}
                   >
-                    <span className="size-5 flex-shrink-0 rounded-full border-2 border-dashed border-[#9CA3AF]" />
-                    <span className={`min-w-0 flex-1 truncate text-[13px] ${value === 'Unassigned' ? 'font-medium text-[#1E293B]' : 'text-[#364658]'}`}>Unassigned</span>
+                    <span className="size-5 flex-shrink-0 rounded-full border-2 border-dashed border-[color:var(--border-color-hover,#9CA3AF)]" />
+                    <span className={`min-w-0 flex-1 truncate text-[13px] ${value === 'Unassigned' ? 'font-medium text-[color:var(--page-text-color,#1E293B)]' : 'text-[color:var(--detail-text,#364658)]'}`}>Unassigned</span>
                     <span className="size-2 flex-shrink-0" />
-                    <Check size={15} className={`flex-shrink-0 ${value === 'Unassigned' ? 'text-[#3D8BD0]' : 'invisible'}`} />
+                    <Check size={15} className={`flex-shrink-0 ${value === 'Unassigned' ? 'text-[color:var(--detail-accent,#3D8BD0)]' : 'invisible'}`} />
                   </button>
                 )}
                 <div className="max-h-[190px] overflow-y-auto py-1">
                   {(() => {
                     const list = options.filter((o) => o.label.toLowerCase().includes(query.toLowerCase()));
                     if (!list.length) {
-                      return <div className="px-3 py-6 text-center text-[12px] text-[#94A3B8]">No users found</div>;
+                      return <div className="px-3 py-6 text-center text-[12px] text-[color:var(--detail-text-faint,#94A3B8)]">No users found</div>;
                     }
                     return list.map((o) => {
                       const active = value === o.label;
@@ -211,21 +211,21 @@ function InlineSelect({
                         <button
                           key={o.label}
                           onClick={(e) => { e.stopPropagation(); onPick(o.label); setOpen(false); }}
-                          className={`flex w-full items-center gap-3 px-3 py-2 text-left transition-colors ${active ? 'bg-[#EBF5FF]' : 'hover:bg-[#F5F7FA]'}`}
+                          className={`flex w-full items-center gap-3 px-3 py-2 text-left transition-colors ${active ? 'bg-[color:var(--detail-pill-bg,#EBF5FF)]' : 'hover:bg-[color:var(--detail-surface,#F5F7FA)]'}`}
                         >
                           <span
-                            className={`flex size-5 flex-shrink-0 items-center justify-center rounded text-[9px] font-semibold text-white ${active ? 'ring-2 ring-[#3D8BD0]/30' : ''}`}
+                            className={`flex size-5 flex-shrink-0 items-center justify-center rounded text-[9px] font-semibold text-[color:var(--on-fill,#fff)] ${active ? 'ring-2 ring-[color:var(--detail-accent,#3D8BD0)]/30' : ''}`}
                             style={{ backgroundColor: accent }}
                           >
                             {o.initials}
                           </span>
-                          <span className={`min-w-0 flex-1 truncate text-[13px] ${active ? 'font-medium text-[#1E293B]' : 'text-[#364658]'}`}>{o.label}</span>
+                          <span className={`min-w-0 flex-1 truncate text-[13px] ${active ? 'font-medium text-[color:var(--page-text-color,#1E293B)]' : 'text-[color:var(--detail-text,#364658)]'}`}>{o.label}</span>
                           <span
                             className="size-2 flex-shrink-0 rounded-full"
                             style={{ backgroundColor: o.statusColor }}
                             title={presenceLabel(o.statusColor)}
                           />
-                          <Check size={15} className={`flex-shrink-0 ${active ? 'text-[#3D8BD0]' : 'invisible'}`} />
+                          <Check size={15} className={`flex-shrink-0 ${active ? 'text-[color:var(--detail-accent,#3D8BD0)]' : 'invisible'}`} />
                         </button>
                       );
                     });
@@ -237,14 +237,14 @@ function InlineSelect({
               {searchable && (
                 <div className="px-3 pb-2 pt-0.5">
                   <div className="relative">
-                    <Search size={14} className="pointer-events-none absolute left-2.5 top-1/2 -translate-y-1/2 text-[#9CA3AF]" />
+                    <Search size={14} className="pointer-events-none absolute left-2.5 top-1/2 -translate-y-1/2 text-[color:var(--detail-text-faint,#9CA3AF)]" />
                     <input
                       autoFocus
                       value={query}
                       onChange={(e) => setQuery(e.target.value)}
                       onKeyDown={(e) => e.key === 'Escape' && setQuery('')}
                       placeholder={searchPlaceholder}
-                      className="h-8 w-full rounded border border-[#E5E7EB] bg-[#F9FAFB] pl-8 pr-2 text-[13px] text-[#364658] outline-none placeholder:text-[#9CA3AF] focus:border-[#3D8BD0] focus:bg-white"
+                      className="h-8 w-full rounded border border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--detail-surface,#F9FAFB)] pl-8 pr-2 text-[13px] text-[color:var(--detail-text,#364658)] outline-none placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:border-[color:var(--detail-accent,#3D8BD0)] focus:bg-[color:var(--page-background-color,#fff)]"
                     />
                   </div>
                 </div>
@@ -273,7 +273,7 @@ function InlineSelect({
                   const active = value === o.label;
                   if (o.heading)
                     return (
-                      <div key={o.label} className="px-3 pb-1 pt-2 text-[11px] font-semibold uppercase tracking-wide text-[#7B8FA5]">
+                      <div key={o.label} className="px-3 pb-1 pt-2 text-[11px] font-semibold uppercase tracking-wide text-[color:var(--detail-text-muted,#7B8FA5)]">
                         {o.label}
                       </div>
                     );
@@ -285,20 +285,20 @@ function InlineSelect({
                     <button
                       onClick={(e) => { e.stopPropagation(); onPick(o.label); setOpen(false); }}
                       style={o.depth ? { paddingLeft: 12 + o.depth * 16 } : undefined}
-                      className={`flex ${hasKids ? 'flex-1 min-w-0' : 'w-full'} items-center gap-2.5 px-3 py-2 text-left transition-colors ${active ? 'bg-[#EBF5FF]' : 'hover:bg-[#F5F7FA]'}`}
+                      className={`flex ${hasKids ? 'flex-1 min-w-0' : 'w-full'} items-center gap-2.5 px-3 py-2 text-left transition-colors ${active ? 'bg-[color:var(--detail-pill-bg,#EBF5FF)]' : 'hover:bg-[color:var(--detail-surface,#F5F7FA)]'}`}
                     >
                       {o.icon ? (
-                        <span className="flex-shrink-0 text-[#6B7280]">{o.icon}</span>
+                        <span className="flex-shrink-0 text-[color:var(--detail-text-secondary,#6B7280)]">{o.icon}</span>
                       ) : o.color ? (
                         <span className="size-2 flex-shrink-0 rounded-full" style={{ backgroundColor: o.color }} />
                       ) : null}
-                      <span className={`min-w-0 flex-1 truncate text-[13px] ${active ? 'font-medium text-[#1E293B]' : 'text-[#364658]'}`}>{o.label}</span>
-                      <Check size={15} className={`flex-shrink-0 ${active ? 'text-[#3D8BD0]' : 'invisible'}`} />
+                      <span className={`min-w-0 flex-1 truncate text-[13px] ${active ? 'font-medium text-[color:var(--page-text-color,#1E293B)]' : 'text-[color:var(--detail-text,#364658)]'}`}>{o.label}</span>
+                      <Check size={15} className={`flex-shrink-0 ${active ? 'text-[color:var(--detail-accent,#3D8BD0)]' : 'invisible'}`} />
                     </button>
                   );
                   if (!hasKids) return <Fragment key={o.label}>{pick}</Fragment>;
                   return (
-                    <div key={o.label} className={`flex items-center ${active ? 'bg-[#EBF5FF]' : ''}`}>
+                    <div key={o.label} className={`flex items-center ${active ? 'bg-[color:var(--detail-pill-bg,#EBF5FF)]' : ''}`}>
                       {pick}
                       <button
                         title={shut ? 'Expand' : 'Collapse'}
@@ -311,7 +311,7 @@ function InlineSelect({
                             return next;
                           });
                         }}
-                        className="mr-2 flex size-6 flex-shrink-0 items-center justify-center rounded text-[#9CA3AF] transition-colors hover:bg-[#EEF2F7] hover:text-[#364658]"
+                        className="mr-2 flex size-6 flex-shrink-0 items-center justify-center rounded text-[color:var(--detail-text-faint,#9CA3AF)] transition-colors hover:bg-[color:var(--detail-segment-active-bg,#EEF2F7)] hover:text-[color:var(--detail-text,#364658)]"
                       >
                         <ChevronDown size={14} className={`transition-transform ${shut ? '-rotate-90' : ''}`} />
                       </button>
@@ -337,7 +337,7 @@ function MultiUserSelect({
   options,
   values,
   onChange,
-  accent = '#E67E22',
+  accent = 'var(--orange-50,#E67E22)',
   searchPlaceholder = 'Search users and groups...',
   children,
 }: {
@@ -391,12 +391,12 @@ function MultiUserSelect({
       <button
         ref={btnRef}
         onClick={toggle}
-        className={`flex h-12 w-full items-center gap-1.5 rounded-md border px-2 text-left transition-colors ${open ? 'border-[#DFE5ED] bg-white' : 'border-transparent hover:border-[#DFE5ED] hover:bg-[#F9FAFB]'}`}
+        className={`flex h-12 w-full items-center gap-1.5 rounded-md border px-2 text-left transition-colors ${open ? 'border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)]' : 'border-transparent hover:border-[color:var(--detail-border,#DFE5ED)] hover:bg-[color:var(--detail-surface,#F9FAFB)]'}`}
       >
         <span className="min-w-0 truncate">{children}</span>
         <ChevronDown
           size={14}
-          className={`flex-shrink-0 text-[#7B8FA5] transition-opacity ${open ? 'opacity-100' : 'opacity-0 group-hover/cell:opacity-100'}`}
+          className={`flex-shrink-0 text-[color:var(--detail-text-muted,#7B8FA5)] transition-opacity ${open ? 'opacity-100' : 'opacity-0 group-hover/cell:opacity-100'}`}
         />
       </button>
       {open && pos && createPortal(
@@ -405,19 +405,19 @@ function MultiUserSelect({
           <div
             ref={menuRef}
             style={{ position: 'fixed', top: pos.top, left: pos.left, width: pos.width }}
-            className="app-menu z-[9999] rounded-lg border border-[#DFE5ED] bg-white py-2 shadow-lg"
+            className="app-menu z-[9999] rounded-lg border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] py-2 shadow-lg"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="px-3 pb-2">
               <div className="relative">
-                <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-[#9CA3AF]" />
+                <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-[color:var(--detail-text-faint,#9CA3AF)]" />
                 <input
                   autoFocus
                   type="text"
                   placeholder={searchPlaceholder}
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
-                  className="w-full rounded border border-[#E5E7EB] bg-[#F9FAFB] py-2 pl-9 pr-3 text-[13px] text-[#364658] placeholder:text-[#9CA3AF] focus:border-transparent focus:outline-none focus:ring-2 focus:ring-[#3D8BD0]"
+                  className="w-full rounded border border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--detail-surface,#F9FAFB)] py-2 pl-9 pr-3 text-[13px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:border-transparent focus:outline-none focus:ring-2 focus:ring-[color:var(--detail-accent,#3D8BD0)]"
                 />
               </div>
             </div>
@@ -433,37 +433,37 @@ function MultiUserSelect({
                   .filter(match);
                 const rest = options.filter((o) => !values.includes(o.label)).filter(match);
                 if (!selectedRows.length && !rest.length) {
-                  return <div className="px-3 py-6 text-center text-[12px] text-[#94A3B8]">No users found</div>;
+                  return <div className="px-3 py-6 text-center text-[12px] text-[color:var(--detail-text-faint,#94A3B8)]">No users found</div>;
                 }
                 const row = (o: CellOption, active: boolean) => (
                   <button
                     key={o.label}
                     onClick={(e) => { e.stopPropagation(); toggleUser(o.label); }}
-                    className={`flex w-full items-center gap-3 px-3 py-2 text-left transition-colors ${active ? 'bg-[#EBF5FF]' : 'hover:bg-[#F5F7FA]'}`}
+                    className={`flex w-full items-center gap-3 px-3 py-2 text-left transition-colors ${active ? 'bg-[color:var(--detail-pill-bg,#EBF5FF)]' : 'hover:bg-[color:var(--detail-surface,#F5F7FA)]'}`}
                   >
                     <input
                       type="checkbox"
                       checked={active}
                       readOnly
-                      className="pointer-events-none h-3.5 w-3.5 flex-shrink-0 rounded border-[#d1d5db] text-[#3D8BD0] focus:ring-0"
+                      className="pointer-events-none h-3.5 w-3.5 flex-shrink-0 rounded border-[color:var(--detail-border,#d1d5db)] text-[color:var(--detail-accent,#3D8BD0)] focus:ring-0"
                     />
                     <span
-                      className={`flex size-5 flex-shrink-0 items-center justify-center rounded text-[9px] font-semibold text-white ${active ? 'ring-2 ring-[#3D8BD0]/30' : ''}`}
+                      className={`flex size-5 flex-shrink-0 items-center justify-center rounded text-[9px] font-semibold text-[color:var(--on-fill,#fff)] ${active ? 'ring-2 ring-[color:var(--detail-accent,#3D8BD0)]/30' : ''}`}
                       style={{ backgroundColor: accent }}
                     >
                       {o.initials}
                     </span>
-                    <span className={`min-w-0 flex-1 truncate text-[13px] ${active ? 'font-medium text-[#1E293B]' : 'text-[#364658]'}`}>{o.label}</span>
+                    <span className={`min-w-0 flex-1 truncate text-[13px] ${active ? 'font-medium text-[color:var(--page-text-color,#1E293B)]' : 'text-[color:var(--detail-text,#364658)]'}`}>{o.label}</span>
                   </button>
                 );
                 return (
                   <>
                     {selectedRows.length > 0 && (
                       <>
-                        <div className="px-3 pb-1 pt-0.5 text-[11px] font-semibold uppercase tracking-wide text-[#94A3B8]">Selected</div>
+                        <div className="px-3 pb-1 pt-0.5 text-[11px] font-semibold uppercase tracking-wide text-[color:var(--detail-text-faint,#94A3B8)]">Selected</div>
                         {/* 2px breathing room between the filled rows so they read as chips, not a slab. */}
                         <div className="space-y-0.5">{selectedRows.map((o) => row(o, true))}</div>
-                        {rest.length > 0 && <div className="my-1 border-t border-[#F0F1F3]" />}
+                        {rest.length > 0 && <div className="my-1 border-t border-[color:var(--detail-border-soft,#F0F1F3)]" />}
                       </>
                     )}
                     {rest.map((o) => row(o, false))}
@@ -471,22 +471,22 @@ function MultiUserSelect({
                 );
               })()}
             </div>
-            <div className="flex items-center justify-between gap-2 border-t border-[#F0F1F3] px-3 pt-2">
-              <span className={`text-[12px] ${values.length ? 'font-medium text-[#3D8BD0]' : 'text-[#94A3B8]'}`}>
+            <div className="flex items-center justify-between gap-2 border-t border-[color:var(--detail-border-soft,#F0F1F3)] px-3 pt-2">
+              <span className={`text-[12px] ${values.length ? 'font-medium text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text-faint,#94A3B8)]'}`}>
                 {values.length ? `${values.length} selected` : 'No one selected'}
               </span>
               <span className="flex items-center gap-1.5">
                 {values.length > 0 && (
                   <button
                     onClick={(e) => { e.stopPropagation(); onChange([]); }}
-                    className="rounded px-2 py-1 text-[12px] font-medium text-[#64748B] transition-colors hover:bg-[#F5F7FA] hover:text-[#364658]"
+                    className="rounded px-2 py-1 text-[12px] font-medium text-[color:var(--detail-text-secondary,#64748B)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)] hover:text-[color:var(--detail-text,#364658)]"
                   >
                     Clear
                   </button>
                 )}
                 <button
                   onClick={(e) => { e.stopPropagation(); setOpen(false); }}
-                  className="h-7 rounded bg-[#3D8BD0] px-3 text-[12px] font-medium text-white transition-colors hover:bg-[#2F7AB8]"
+                  className="h-7 rounded bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] px-3 text-[12px] font-medium text-[color:var(--on-fill,#fff)] transition-colors hover:bg-[color:var(--primary-button-hover-bg,#2F7AB8)] hover:[--on-fill:var(--primary-button-text,#fff)]"
                 >
                   Done
                 </button>
@@ -501,34 +501,34 @@ function MultiUserSelect({
 }
 
 const STATUS_OPTIONS: CellOption[] = [
-  { label: 'Open', color: '#3D8BD0' },
-  { label: 'In Progress', color: '#3D8BD0' },
-  { label: 'Pending', color: '#fb923c' },
-  { label: 'Completed', color: '#22c55e' },
+  { label: 'Open', color: 'var(--blue-40,#3D8BD0)' },
+  { label: 'In Progress', color: 'var(--blue-40,#3D8BD0)' },
+  { label: 'Pending', color: 'var(--orange-50,#fb923c)' },
+  { label: 'Completed', color: 'var(--green-50,#22c55e)' },
   { label: 'Closed', color: '#6b7280' },
-  { label: 'Cancelled', color: '#ef4444' },
+  { label: 'Cancelled', color: 'var(--red-60,#ef4444)' },
 ];
 const PRIORITY_OPTIONS: CellOption[] = [
-  { label: 'Low', color: '#22c55e' },
-  { label: 'Medium', color: '#fb923c' },
-  { label: 'High', color: '#ef4444' },
-  { label: 'Urgent', color: '#dc2626' },
+  { label: 'Low', color: 'var(--green-50,#22c55e)' },
+  { label: 'Medium', color: 'var(--orange-50,#fb923c)' },
+  { label: 'High', color: 'var(--red-60,#ef4444)' },
+  { label: 'Urgent', color: 'var(--red-60,#dc2626)' },
 ];
 const CHANGE_TYPE_OPTIONS: CellOption[] = [
-  { label: 'Normal', color: '#3D8BD0' },
-  { label: 'Standard', color: '#22c55e' },
-  { label: 'Emergency', color: '#ef4444' },
+  { label: 'Normal', color: 'var(--detail-accent,#3D8BD0)' },
+  { label: 'Standard', color: 'var(--green-50,#22c55e)' },
+  { label: 'Emergency', color: 'var(--red-60,#ef4444)' },
 ];
 /* The DETAIL page's own status catalog (In Stock … Expired) — one list, both surfaces. */
 const ASSET_STATUS_OPTIONS: CellOption[] = ASSET_STATUS_CATALOG;
 /* The APPROVAL's own state — deliberately separate from the record's status: a
    change can be In Progress while its approval is still Pending. */
 const APPROVAL_STATE_OPTIONS: CellOption[] = [
-  { label: 'Pending', color: '#F59E0B' },
-  { label: 'Approved', color: '#22C55E' },
-  { label: 'Rejected', color: '#DC2626' },
+  { label: 'Pending', color: 'var(--yellow-60,#F59E0B)' },
+  { label: 'Approved', color: 'var(--green-50,#22C55E)' },
+  { label: 'Rejected', color: 'var(--red-60,#DC2626)' },
   { label: 'Ignored', color: '#94A3B8' },
-  { label: 'Referred Back', color: '#8B5CF6' },
+  { label: 'Referred Back', color: 'var(--purple-60,#8B5CF6)' },
 ];
 /* Status palettes for the other asset/procurement registers — each module's own
    catalog, colored the way its detail page colors the same state. */
@@ -553,21 +553,21 @@ const MODULE_STATUS_OPTS: Partial<Record<string, CellOption[]>> = {
      which has Theft and Faulty (a licence cannot be stolen or break) where this
      one has Decommission and Allocated. */
   software: [
-    { label: 'In Stock', color: '#3D8BD0' },
-    { label: 'In Use', color: '#22C55E' },
-    { label: 'Missing', color: '#EF4444' },
+    { label: 'In Stock', color: 'var(--detail-accent,#3D8BD0)' },
+    { label: 'In Use', color: 'var(--green-50,#22C55E)' },
+    { label: 'Missing', color: 'var(--red-60,#EF4444)' },
     { label: 'Retired', color: '#4B5563' },
-    { label: 'In Repair', color: '#F97316' },
+    { label: 'In Repair', color: 'var(--orange-65,#F97316)' },
     { label: 'Disposed', color: '#374151' },
-    { label: 'Expired', color: '#EAB308' },
+    { label: 'Expired', color: 'var(--yellow-60,#EAB308)' },
     { label: 'Decommission', color: '#94A3B8' },
     { label: 'Allocated', color: '#A3B2C2' },
   ],
   nonit: [
-    { label: 'In Use', color: '#22C55E' },
-    { label: 'In Stock', color: '#3D8BD0' },
-    { label: 'In Store', color: '#0EA5E9' },
-    { label: 'Not Working', color: '#DC2626' },
+    { label: 'In Use', color: 'var(--green-50,#22C55E)' },
+    { label: 'In Stock', color: 'var(--detail-accent,#3D8BD0)' },
+    { label: 'In Store', color: 'var(--cyan-50,#0EA5E9)' },
+    { label: 'Not Working', color: 'var(--red-60,#DC2626)' },
   ],
   /* The CI lifecycle, taken straight from the module's filter catalogue so the cell's
      dropdown and the filter's value list cannot drift apart — they are one list. Coloured
@@ -578,22 +578,22 @@ const MODULE_STATUS_OPTS: Partial<Record<string, CellOption[]>> = {
   knowledge: (KNOWLEDGE_FILTER_ATTRS.find((a) => a.key === 'status')?.options ?? []) as CellOption[],
   /* A metered application is only ever installed, shelved or retired. */
   meter: [
-    { label: 'In Use', color: '#22C55E' },
-    { label: 'In Stock', color: '#3D8BD0' },
+    { label: 'In Use', color: 'var(--green-50,#22C55E)' },
+    { label: 'In Stock', color: 'var(--detail-accent,#3D8BD0)' },
     { label: 'Retired', color: '#4B5563' },
   ],
   contract: [
-    { label: 'Active', color: '#22C55E' },
-    { label: 'Not Started', color: '#F59E0B' },
-    { label: 'Expired', color: '#DC2626' },
+    { label: 'Active', color: 'var(--green-50,#22C55E)' },
+    { label: 'Not Started', color: 'var(--yellow-60,#F59E0B)' },
+    { label: 'Expired', color: 'var(--red-60,#DC2626)' },
   ],
   purchase: [
     { label: 'Generated', color: '#94A3B8' },
-    { label: 'Sent For Approval', color: '#F59E0B' },
-    { label: 'Approved', color: '#3D8BD0' },
-    { label: 'Ordered', color: '#8B5CF6' },
-    { label: 'Partially Received', color: '#F97316' },
-    { label: 'Received', color: '#22C55E' },
+    { label: 'Sent For Approval', color: 'var(--yellow-60,#F59E0B)' },
+    { label: 'Approved', color: 'var(--detail-accent,#3D8BD0)' },
+    { label: 'Ordered', color: 'var(--purple-60,#8B5CF6)' },
+    { label: 'Partially Received', color: 'var(--orange-65,#F97316)' },
+    { label: 'Received', color: 'var(--green-50,#22C55E)' },
   ],
 };
 /* The listing's dropdowns are the detail page's catalogs, as CellOptions. */
@@ -674,17 +674,17 @@ const TEXT_CHIP_COLS = new Set(['x_office']);
 const NULLABLE_COUNT_COLS = new Set(['x_missing', 'x_installed', 'x_installations', 'x_totalTests', 'x_pendingTests', 'x_completedTests']);
 /* The one grey text chip — Remote Office, Tags and their "+N". Declared once because these
    three drifted apart on radius, padding and size the moment they were written separately. */
-export const TEXT_CHIP = 'inline-flex max-w-full items-center rounded bg-[#F1F5F9] px-2 py-0.5 text-[12px] font-medium text-[#364658]';
+export const TEXT_CHIP = 'inline-flex max-w-full items-center rounded bg-[color:var(--detail-segment-active-bg,#F1F5F9)] px-2 py-0.5 text-[12px] font-medium text-[color:var(--detail-text,#364658)]';
 /* Severity on the Vulnerability-module listings reads as a filled DOT + the word, exactly
    as Status and Priority do everywhere else — a column of tinted pills shouted louder than
    the row it described, and a listing should have one visual grammar for "graded value". */
 const SEVERITY_DOT: Record<string, string> = {
-  Critical: '#DC2626',
-  High: '#EF4444',
-  Important: '#F97316',
-  Medium: '#F59E0B',
-  Moderate: '#F59E0B',
-  Low: '#22C55E',
+  Critical: 'var(--red-60,#DC2626)',
+  High: 'var(--red-60,#EF4444)',
+  Important: 'var(--orange-65,#F97316)',
+  Medium: 'var(--yellow-60,#F59E0B)',
+  Moderate: 'var(--yellow-60,#F59E0B)',
+  Low: 'var(--green-50,#22C55E)',
   Unspecified: '#94A3B8',
 };
 /* x_ columns whose row value is a real Date rather than a formatted string — so the grid
@@ -710,7 +710,7 @@ const fmtDayOnly = fmtGridDate;
 /* The chip itself — one class for every figure in the grid (counts AND money), so the
    treatment cannot drift between columns. Exported because the Knowledge landing paints
    its own table and must use the SAME chip, not a copy of it. */
-export const COUNT_CHIP ='inline-flex min-w-[46px] cursor-default items-center justify-center rounded bg-[#F1F5F9] px-2 py-0.5 text-[12px] font-medium tabular-nums text-[#364658]';
+export const COUNT_CHIP ='inline-flex min-w-[46px] cursor-default items-center justify-center rounded bg-[color:var(--detail-segment-active-bg,#F1F5F9)] px-2 py-0.5 text-[12px] font-medium tabular-nums text-[color:var(--detail-text,#364658)]';
 
 /* Money columns. What a contract COSTS is the number the portfolio is judged on, so it is
    given the treatment money gets in every grid that takes it seriously: right-aligned so
@@ -761,37 +761,37 @@ const MODULE_EDITABLE_COLS: Partial<Record<string, string[]>> = {
 };
 const RELEASE_TYPE_OPTIONS: CellOption[] = [
   { label: 'Minor', color: '#94A3B8' },
-  { label: 'Major', color: '#fb923c' },
-  { label: 'Standard', color: '#ef4444' },
-  { label: 'Significant', color: '#84CC16' },
+  { label: 'Major', color: 'var(--orange-50,#fb923c)' },
+  { label: 'Standard', color: 'var(--red-60,#ef4444)' },
+  { label: 'Significant', color: 'var(--lime-50,#84CC16)' },
 ];
 /* One risk palette serves both modules — Low green, Medium amber, High red. */
 const CHANGE_RISK_OPTIONS: CellOption[] = [
-  { label: 'Low', color: '#22c55e' },
-  { label: 'Medium', color: '#fb923c' },
-  { label: 'High', color: '#ef4444' },
+  { label: 'Low', color: 'var(--green-50,#22c55e)' },
+  { label: 'Medium', color: 'var(--orange-50,#fb923c)' },
+  { label: 'High', color: 'var(--red-60,#ef4444)' },
 ];
 const IMPACT_OPTIONS: CellOption[] = [
-  { label: 'Low', color: '#22c55e' },
-  { label: 'On Users', color: '#fb923c' },
-  { label: 'On Department', color: '#ef4444' },
-  { label: 'On Business', color: '#dc2626' },
+  { label: 'Low', color: 'var(--green-50,#22c55e)' },
+  { label: 'On Users', color: 'var(--orange-50,#fb923c)' },
+  { label: 'On Department', color: 'var(--red-60,#ef4444)' },
+  { label: 'On Business', color: 'var(--red-60,#dc2626)' },
 ];
 const ASSIGNEE_OPTIONS: CellOption[] = [
-  { label: 'Amou Desai', initials: 'AD', color: '#3D8BD0', statusColor: '#10B981' },
-  { label: 'Keetion Dale', initials: 'KD', color: '#8B5CF6', statusColor: '#10B981' },
-  { label: 'Shreyak Dalal', initials: 'SD', color: '#EC4899', statusColor: '#F59E0B' },
-  { label: 'Kaison Potai', initials: 'KP', color: '#F59E0B', statusColor: '#6B7280' },
-  { label: 'Novak Potai', initials: 'NP', color: '#10B981', statusColor: '#10B981' },
-  { label: 'Rahul Shukla', initials: 'RS', color: '#0EA5E9', statusColor: '#10B981' },
-  { label: 'Pratik Patial', initials: 'PP', color: '#14B8A6', statusColor: '#F59E0B' },
+  { label: 'Amou Desai', initials: 'AD', color: 'var(--blue-40,#3D8BD0)', statusColor: 'var(--green-50,#10B981)' },
+  { label: 'Keetion Dale', initials: 'KD', color: 'var(--purple-60,#8B5CF6)', statusColor: 'var(--green-50,#10B981)' },
+  { label: 'Shreyak Dalal', initials: 'SD', color: 'var(--magenta-50,#EC4899)', statusColor: 'var(--yellow-60,#F59E0B)' },
+  { label: 'Kaison Potai', initials: 'KP', color: 'var(--yellow-60,#F59E0B)', statusColor: '#6B7280' },
+  { label: 'Novak Potai', initials: 'NP', color: 'var(--green-50,#10B981)', statusColor: 'var(--green-50,#10B981)' },
+  { label: 'Rahul Shukla', initials: 'RS', color: 'var(--cyan-50,#0EA5E9)', statusColor: 'var(--green-50,#10B981)' },
+  { label: 'Pratik Patial', initials: 'PP', color: 'var(--teal-60,#14B8A6)', statusColor: 'var(--yellow-60,#F59E0B)' },
 ];
 /* Every profile chip in the grid is the PRIMARY BLUE — one calm colour column instead of
    a rainbow; identity comes from the initials, presence/status from their own columns. */
 const requesterAvatar = (name: string) => {
   const clean = name?.trim() || '';
   const initials = clean.split(' ').filter(Boolean).map((p) => p[0]).join('').slice(0, 2).toUpperCase();
-  return { initials, color: '#3D8BD0' };
+  return { initials, color: 'var(--detail-accent,#3D8BD0)' };
 };
 /* Task names shown in the hover card, themed by subject — the same mapping idea the
    detail page's seedTasksFor/TASK_THEMES uses, so both screens tell one story. */
@@ -1026,7 +1026,7 @@ const EXTRA_COLS: ColDef[] = [
    knowing who wrote it. They use the house format now, like every other date. */
 const fmtDate = fmtGridDateTime;
 const Kbd = ({ children }: { children: string }) => (
-  <kbd className="rounded border border-[#DFE5ED] bg-white px-1.5 py-0.5 font-sans text-[10px] font-semibold text-[#364658]">{children}</kbd>
+  <kbd className="rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-1.5 py-0.5 font-sans text-[10px] font-semibold text-[color:var(--detail-text,#364658)]">{children}</kbd>
 );
 
 interface PeekAi { analysis: string; resolution: string; actions: { label: string; conf: number }[] }
@@ -1189,51 +1189,51 @@ function HeaderMenu({
   const top = anchor.bottom + 4;
   const addable = catalog.filter((c) => !visible.includes(c.key) && c.label.toLowerCase().includes(cq.trim().toLowerCase()));
   const row =
-    'flex w-full items-center gap-2.5 px-3 py-2 text-left text-[13px] text-[#364658] transition-colors hover:bg-[#F5F7FA]';
+    'flex w-full items-center gap-2.5 px-3 py-2 text-left text-[13px] text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]';
   return createPortal(
     <>
       <div className="fixed inset-0 z-[9998]" onClick={onClose} />
       <div
         style={{ position: 'fixed', top, left, width: W }}
-        className="app-menu z-[9999] flex max-h-[420px] flex-col overflow-hidden rounded-lg border border-[#DFE5ED] bg-white py-1.5 shadow-xl"
+        className="app-menu z-[9999] flex max-h-[420px] flex-col overflow-hidden rounded-lg border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] py-1.5 shadow-xl"
       >
         {view === 'root' ? (
           <>
-            <div className="px-3 pb-1.5 pt-0.5 text-[11px] font-semibold uppercase tracking-wide text-[#7B8FA5]">{col.label}</div>
+            <div className="px-3 pb-1.5 pt-0.5 text-[11px] font-semibold uppercase tracking-wide text-[color:var(--detail-text-muted,#7B8FA5)]">{col.label}</div>
             <button className={row} onClick={() => { window.dispatchEvent(new CustomEvent('add-column-filter', { detail: col.key })); onClose(); }}>
-              <Filter size={14} className="flex-shrink-0 text-[#7B8FA5]" /> Filter
+              <Filter size={14} className="flex-shrink-0 text-[color:var(--detail-text-muted,#7B8FA5)]" /> Filter
             </button>
             {!NO_GROUP.has(col.key) && (
             <button className={row} onClick={() => { onGroup(); onClose(); }}>
-              <Layers size={14} className="flex-shrink-0 text-[#7B8FA5]" />
+              <Layers size={14} className="flex-shrink-0 text-[color:var(--detail-text-muted,#7B8FA5)]" />
               <span className="flex-1">{groupedBy ? 'Ungroup' : 'Group'}</span>
-              {groupedBy && <span className="size-1.5 rounded-full bg-[#3D8BD0]" />}
+              {groupedBy && <span className="size-1.5 rounded-full bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)]" />}
             </button>
             )}
-            <div className="my-1 border-t border-[#F0F2F5]" />
+            <div className="my-1 border-t border-[color:var(--detail-border-soft,#F0F2F5)]" />
             <button className={row} onClick={() => { onHide(); onClose(); }}>
-              <EyeOff size={14} className="flex-shrink-0 text-[#7B8FA5]" /> Hide
+              <EyeOff size={14} className="flex-shrink-0 text-[color:var(--detail-text-muted,#7B8FA5)]" /> Hide
             </button>
             {(!freezeDisabled || frozen) && (
             <button className={row} onClick={() => { onFreeze(); onClose(); }}>
-              <Pin size={14} className="flex-shrink-0 text-[#7B8FA5]" />
+              <Pin size={14} className="flex-shrink-0 text-[color:var(--detail-text-muted,#7B8FA5)]" />
               <span className="flex-1">{frozen ? 'Unfreeze Columns' : 'Freeze Up to Column'}</span>
-              {frozen && <span className="size-1.5 rounded-full bg-[#3D8BD0]" />}
+              {frozen && <span className="size-1.5 rounded-full bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)]" />}
             </button>
             )}
             {allowColumnEdit && (
               <>
-                <div className="my-1 border-t border-[#F0F2F5]" />
+                <div className="my-1 border-t border-[color:var(--detail-border-soft,#F0F2F5)]" />
                 <button className={row} onClick={() => { onInsertSlot('left'); onClose(); }}>
-                  <ArrowLeftToLine size={14} className="flex-shrink-0 text-[#7B8FA5]" /> Insert Left
+                  <ArrowLeftToLine size={14} className="flex-shrink-0 text-[color:var(--detail-text-muted,#7B8FA5)]" /> Insert Left
                 </button>
                 <button className={row} onClick={() => { onInsertSlot('right'); onClose(); }}>
-                  <ArrowRightToLine size={14} className="flex-shrink-0 text-[#7B8FA5]" /> Insert Right
+                  <ArrowRightToLine size={14} className="flex-shrink-0 text-[color:var(--detail-text-muted,#7B8FA5)]" /> Insert Right
                 </button>
                 <button className={row} onClick={() => setView('change')}>
-                  <ArrowLeftRight size={14} className="flex-shrink-0 text-[#7B8FA5]" />
+                  <ArrowLeftRight size={14} className="flex-shrink-0 text-[color:var(--detail-text-muted,#7B8FA5)]" />
                   <span className="flex-1">Change Column</span>
-                  <ChevronRight size={14} className="text-[#9CA3AF]" />
+                  <ChevronRight size={14} className="text-[color:var(--detail-text-faint,#9CA3AF)]" />
                 </button>
               </>
             )}
@@ -1242,39 +1242,39 @@ function HeaderMenu({
           <>
             {/* In-place picker — back chevron returns to the actions. */}
             <div className="flex items-center gap-1 px-2 pb-1 pt-0.5">
-              <button onClick={() => { setView('root'); setCq(''); }} className="flex size-6 items-center justify-center rounded text-[#7B8FA5] transition-colors hover:bg-[#F3F4F6] hover:text-[#364658]">
+              <button onClick={() => { setView('root'); setCq(''); }} className="flex size-6 items-center justify-center rounded text-[color:var(--detail-text-muted,#7B8FA5)] transition-colors hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)] hover:text-[color:var(--detail-text,#364658)]">
                 <ChevronLeft size={15} />
               </button>
-              <span className="text-[11px] font-semibold uppercase tracking-wide text-[#7B8FA5]">Change column</span>
+              <span className="text-[11px] font-semibold uppercase tracking-wide text-[color:var(--detail-text-muted,#7B8FA5)]">Change column</span>
             </div>
             <div className="px-2.5 pb-2">
               <div className="relative">
-                <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-[#9CA3AF]" />
+                <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-[color:var(--detail-text-faint,#9CA3AF)]" />
                 <input
                   autoFocus
                   value={cq}
                   onChange={(e) => setCq(e.target.value)}
                   onKeyDown={(e) => { if (e.key === 'Escape') { setView('root'); setCq(''); } }}
                   placeholder="Search columns..."
-                  className="w-full rounded border border-[#E5E7EB] bg-[#F9FAFB] py-1.5 pl-9 pr-3 text-[13px] text-[#364658] placeholder:text-[#9CA3AF] focus:border-transparent focus:outline-none focus:ring-2 focus:ring-[#3D8BD0]"
+                  className="w-full rounded border border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--detail-surface,#F9FAFB)] py-1.5 pl-9 pr-3 text-[13px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:border-transparent focus:outline-none focus:ring-2 focus:ring-[color:var(--detail-accent,#3D8BD0)]"
                 />
               </div>
             </div>
-            <div className="px-3 pb-1 text-[11px] font-semibold uppercase tracking-wide text-[#7B8FA5]">Available · {addable.length}</div>
+            <div className="px-3 pb-1 text-[11px] font-semibold uppercase tracking-wide text-[color:var(--detail-text-muted,#7B8FA5)]">Available · {addable.length}</div>
             <div className="min-h-0 flex-1 overflow-y-auto px-1.5 pb-0.5">
               {addable.length ? (
                 addable.map((c) => (
                   <button
                     key={c.key}
                     onClick={() => { onChange(c.key); onClose(); }}
-                    className="group/ch flex w-full items-center gap-2 rounded px-2 py-1.5 text-left transition-colors hover:bg-[#F5F7FA]"
+                    className="group/ch flex w-full items-center gap-2 rounded px-2 py-1.5 text-left transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]"
                   >
-                    <span className="min-w-0 flex-1 truncate text-[13px] text-[#364658]">{c.label}</span>
-                    <ArrowLeftRight size={13} className="flex-shrink-0 text-[#3D8BD0] opacity-0 transition-opacity group-hover/ch:opacity-100" />
+                    <span className="min-w-0 flex-1 truncate text-[13px] text-[color:var(--detail-text,#364658)]">{c.label}</span>
+                    <ArrowLeftRight size={13} className="flex-shrink-0 text-[color:var(--detail-accent,#3D8BD0)] opacity-0 transition-opacity group-hover/ch:opacity-100" />
                   </button>
                 ))
               ) : (
-                <div className="px-3 py-6 text-center text-[12px] text-[#94A3B8]">No columns found</div>
+                <div className="px-3 py-6 text-center text-[12px] text-[color:var(--detail-text-faint,#94A3B8)]">No columns found</div>
               )}
             </div>
           </>
@@ -1358,56 +1358,56 @@ export function ColumnManager({
       <div className="fixed inset-0 z-[9998]" onClick={onClose} />
       <div
         style={{ position: 'fixed', top, left, width: W, maxHeight: maxH }}
-        className="app-menu z-[9999] flex flex-col overflow-hidden rounded-lg border border-[#DFE5ED] bg-white shadow-xl"
+        className="app-menu z-[9999] flex flex-col overflow-hidden rounded-lg border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] shadow-xl"
       >
         {/* Title + one search across both panes */}
-        <div className="border-b border-[#F0F2F5] px-4 pb-3 pt-3">
+        <div className="border-b border-[color:var(--detail-border-soft,#F0F2F5)] px-4 pb-3 pt-3">
           <div className="mb-2.5 flex items-center gap-1.5">
             {onBack && (
               <button
                 onClick={onBack}
-                className="flex size-6 flex-shrink-0 items-center justify-center rounded text-[#64748B] transition-colors hover:bg-[#F3F4F6]"
+                className="flex size-6 flex-shrink-0 items-center justify-center rounded text-[color:var(--detail-text-secondary,#64748B)] transition-colors hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)]"
               >
                 <ChevronLeft size={15} />
               </button>
             )}
-            <span className="text-[13px] font-semibold text-[#364658]">{title}</span>
+            <span className="text-[13px] font-semibold text-[color:var(--detail-text,#364658)]">{title}</span>
           </div>
           <div className="relative">
-            <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-[#9CA3AF]" />
+            <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-[color:var(--detail-text-faint,#9CA3AF)]" />
             <input
               autoFocus
               value={q}
               onChange={(e) => setQ(e.target.value)}
               placeholder={searchPlaceholder}
-              className="w-full rounded border border-[#E5E7EB] bg-[#F9FAFB] py-2 pl-9 pr-3 text-[13px] text-[#364658] placeholder:text-[#9CA3AF] focus:border-transparent focus:outline-none focus:ring-2 focus:ring-[#3D8BD0]"
+              className="w-full rounded border border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--detail-surface,#F9FAFB)] py-2 pl-9 pr-3 text-[13px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:border-transparent focus:outline-none focus:ring-2 focus:ring-[color:var(--detail-accent,#3D8BD0)]"
             />
           </div>
         </div>
         <div className="flex min-h-0 flex-1">
           {/* LEFT — addable columns */}
-          <div className="flex min-w-0 flex-1 flex-col border-r border-[#F0F2F5]">
-            <div className="px-4 pb-1 pt-3 text-[11px] font-semibold uppercase tracking-wide text-[#7B8FA5]">Available</div>
+          <div className="flex min-w-0 flex-1 flex-col border-r border-[color:var(--detail-border-soft,#F0F2F5)]">
+            <div className="px-4 pb-1 pt-3 text-[11px] font-semibold uppercase tracking-wide text-[color:var(--detail-text-muted,#7B8FA5)]">Available</div>
             <div className="min-h-0 flex-1 overflow-y-auto px-2 pb-2">
               {availDefs.length ? (
                 availDefs.map((c) => (
                   <button
                     key={c.key}
                     onClick={() => { setDraft((d) => [...d, c.key]); setJustAdded(c.key); }}
-                    className="group/av flex w-full items-center gap-2 rounded px-2 py-1.5 text-left transition-colors hover:bg-[#F5F7FA]"
+                    className="group/av flex w-full items-center gap-2 rounded px-2 py-1.5 text-left transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]"
                   >
-                    <span className="min-w-0 flex-1 truncate text-[13px] text-[#364658]">{c.label}</span>
-                    <Plus size={14} className="flex-shrink-0 text-[#3D8BD0] opacity-0 transition-opacity group-hover/av:opacity-100" />
+                    <span className="min-w-0 flex-1 truncate text-[13px] text-[color:var(--detail-text,#364658)]">{c.label}</span>
+                    <Plus size={14} className="flex-shrink-0 text-[color:var(--detail-accent,#3D8BD0)] opacity-0 transition-opacity group-hover/av:opacity-100" />
                   </button>
                 ))
               ) : (
-                <div className="px-3 py-8 text-center text-[12px] text-[#94A3B8]">{query ? 'No columns found' : 'All columns are shown'}</div>
+                <div className="px-3 py-8 text-center text-[12px] text-[color:var(--detail-text-faint,#94A3B8)]">{query ? 'No columns found' : 'All columns are shown'}</div>
               )}
             </div>
           </div>
           {/* RIGHT — shown in the table, in grid order */}
           <div className="flex min-w-0 flex-1 flex-col">
-            <div className="px-4 pb-1 pt-3 text-[11px] font-semibold uppercase tracking-wide text-[#7B8FA5]">{shownLabel} · {activeDefs.length}</div>
+            <div className="px-4 pb-1 pt-3 text-[11px] font-semibold uppercase tracking-wide text-[color:var(--detail-text-muted,#7B8FA5)]">{shownLabel} · {activeDefs.length}</div>
             <div ref={shownRef} className="min-h-0 flex-1 overflow-y-auto px-2 pb-2">
               {shownDefs.map((c, i) => {
                 const locked = isLocked(c.key);
@@ -1416,9 +1416,9 @@ export function ColumnManager({
                 {/* Hairline where the designed card ends and the user's additions begin. */}
                 {!query && !locked && i > 0 && isLocked(shownDefs[i - 1].key) && (
                   <div className="mx-2 my-1.5 flex items-center gap-2">
-                    <span className="h-px flex-1 bg-[#F0F2F5]" />
-                    <span className="text-[10px] font-semibold uppercase tracking-wide text-[#B6C2D1]">Added by you</span>
-                    <span className="h-px flex-1 bg-[#F0F2F5]" />
+                    <span className="h-px flex-1 bg-[color:var(--detail-segment-active-bg,#F0F2F5)]" />
+                    <span className="text-[10px] font-semibold uppercase tracking-wide text-[color:var(--input-placeholder-color,#B6C2D1)]">Added by you</span>
+                    <span className="h-px flex-1 bg-[color:var(--detail-segment-active-bg,#F0F2F5)]" />
                   </div>
                 )}
                 <div
@@ -1430,22 +1430,22 @@ export function ColumnManager({
                   onDrop={(e) => { e.preventDefault(); dropRow(c.key); }}
                   onDragEnd={() => { setRowDrag(null); setRowOver(null); }}
                   title={locked ? 'Default field — always on the card' : undefined}
-                  className={`group/sh relative flex select-none items-center gap-2 rounded px-2 py-1.5 transition-colors duration-500 ${locked ? 'cursor-default' : 'cursor-grab'} ${justAdded === c.key ? 'bg-[#EBF5FF]' : 'hover:bg-[#F5F7FA]'} ${rowDrag === c.key ? 'opacity-40' : ''}`}
+                  className={`group/sh relative flex select-none items-center gap-2 rounded px-2 py-1.5 transition-colors duration-500 ${locked ? 'cursor-default' : 'cursor-grab'} ${justAdded === c.key ? 'bg-[color:var(--detail-pill-bg,#EBF5FF)]' : 'hover:bg-[color:var(--detail-surface,#F5F7FA)]'} ${rowDrag === c.key ? 'opacity-40' : ''}`}
                 >
                   {rowOver === c.key && rowDrag && rowDrag !== c.key && !isLocked(rowDrag) && !locked && (
-                    <span className="absolute inset-x-2 top-0 h-[2px] rounded bg-[#3D8BD0]" />
+                    <span className="absolute inset-x-2 top-0 h-[2px] rounded bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)]" />
                   )}
                   {locked ? (
-                    <Lock size={12} className="flex-shrink-0 text-[#B6C2D1]" />
+                    <Lock size={12} className="flex-shrink-0 text-[color:var(--input-placeholder-color,#B6C2D1)]" />
                   ) : (
-                    <GripVertical size={13} className="flex-shrink-0 text-[#B6C2D1]" />
+                    <GripVertical size={13} className="flex-shrink-0 text-[color:var(--input-placeholder-color,#B6C2D1)]" />
                   )}
-                  <span className={`min-w-0 flex-1 truncate text-[13px] ${locked ? 'text-[#64748B]' : 'text-[#364658]'}`}>{c.label}</span>
+                  <span className={`min-w-0 flex-1 truncate text-[13px] ${locked ? 'text-[color:var(--detail-text-secondary,#64748B)]' : 'text-[color:var(--detail-text,#364658)]'}`}>{c.label}</span>
                   {!locked && (
                   <button
                     onClick={() => draft.length > 1 && setDraft((d) => d.filter((k) => k !== c.key))}
                     title={draft.length > 1 ? 'Remove from table' : 'At least one column must stay'}
-                    className={`flex size-5 flex-shrink-0 items-center justify-center rounded text-[#9CA3AF] opacity-0 transition-all group-hover/sh:opacity-100 ${draft.length > 1 ? 'hover:bg-[#FEE2E2] hover:text-[#EF4444]' : 'cursor-not-allowed'}`}
+                    className={`flex size-5 flex-shrink-0 items-center justify-center rounded text-[color:var(--detail-text-faint,#9CA3AF)] opacity-0 transition-all group-hover/sh:opacity-100 ${draft.length > 1 ? 'hover:bg-[color:var(--detail-tag-danger-bg,#FEE2E2)] hover:text-[color:var(--red-60,#EF4444)]' : 'cursor-not-allowed'}`}
                   >
                     <X size={13} />
                   </button>
@@ -1455,21 +1455,21 @@ export function ColumnManager({
                 );
               })}
               {query && !shownDefs.length && (
-                <div className="px-3 py-8 text-center text-[12px] text-[#94A3B8]">No columns found</div>
+                <div className="px-3 py-8 text-center text-[12px] text-[color:var(--detail-text-faint,#94A3B8)]">No columns found</div>
               )}
             </div>
           </div>
         </div>
-        <div className="flex items-center justify-end gap-2 border-t border-[#E5E7EB] px-4 py-2.5">
+        <div className="flex items-center justify-end gap-2 border-t border-[color:var(--detail-border,#E5E7EB)] px-4 py-2.5">
           <button
             onClick={onClose}
-            className="h-8 rounded px-3 text-[13px] font-medium text-[#64748B] transition-colors hover:bg-[#F3F4F6] hover:text-[#364658]"
+            className="h-8 rounded px-3 text-[13px] font-medium text-[color:var(--detail-text-secondary,#64748B)] transition-colors hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)] hover:text-[color:var(--detail-text,#364658)]"
           >
             Cancel
           </button>
           <button
             onClick={() => { onApply(draft); onClose(); }}
-            className="h-8 rounded bg-[#3D8BD0] px-4 text-[13px] font-medium text-white transition-colors hover:bg-[#2F7AB8]"
+            className="h-8 rounded bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] px-4 text-[13px] font-medium text-[color:var(--on-fill,#fff)] transition-colors hover:bg-[color:var(--primary-button-hover-bg,#2F7AB8)] hover:[--on-fill:var(--primary-button-text,#fff)]"
           >
             Apply
           </button>
@@ -1488,10 +1488,10 @@ const statusColor = (v: string) => STATUS_OPTIONS.find((o) => o.label === v)?.co
    deadline is amber, anything comfortable is green. Closed rows have nothing left to run. */
 type SlaTone = 'breached' | 'due' | 'ok' | 'done';
 const SLA_TONE: Record<SlaTone, { bg: string; fg: string; flip?: boolean }> = {
-  breached: { bg: '#FFEBEE', fg: '#E74C3C', flip: true },
-  due: { bg: '#FFF3E0', fg: '#F39C12' },
-  ok: { bg: '#E8F5E9', fg: '#27AE60' },
-  done: { bg: '#F1F5F9', fg: '#64748B' },
+  breached: { bg: 'var(--detail-tag-danger-bg,#FFEBEE)', fg: 'var(--red-65,#E74C3C)', flip: true },
+  due: { bg: 'var(--detail-tag-warning-bg,#FFF3E0)', fg: 'var(--orange-50,#F39C12)' },
+  ok: { bg: 'var(--detail-tag-success-bg,#E8F5E9)', fg: 'var(--green-50,#27AE60)' },
+  done: { bg: 'var(--detail-segment-active-bg,#F1F5F9)', fg: '#64748B' },
 };
 /** The grid's SLA pill (flipped hourglass when breached) — also used by the Kanban cards. */
 export function DueByPill({
@@ -1613,10 +1613,10 @@ export const slaInfoOf = (t: Ticket): { tone: SlaTone; label: string } => {
   return { tone: i.tone, label: i.label };
 };
 export const SLA_PILL_TONE: Record<string, string> = {
-  breached: 'bg-[#FEE2E2] text-[#B91C1C]',
-  due: 'bg-[#FEF3C7] text-[#B45309]',
-  ok: 'bg-[#DCFCE7] text-[#15803D]',
-  done: 'bg-[#F1F5F9] text-[#64748B]',
+  breached: 'bg-[color:var(--detail-tag-danger-bg,#FEE2E2)] text-[color:var(--detail-tag-danger-text,#B91C1C)]',
+  due: 'bg-[color:var(--detail-tag-warning-bg,#FEF3C7)] text-[color:var(--detail-tag-warning-text,#B45309)]',
+  ok: 'bg-[color:var(--detail-tag-success-bg,#DCFCE7)] text-[color:var(--detail-tag-success-text,#15803D)]',
+  done: 'bg-[color:var(--detail-segment-active-bg,#F1F5F9)] text-[color:var(--detail-text-secondary,#64748B)]',
 };
 const priorityColor = (v: string) => PRIORITY_OPTIONS.find((o) => o.label === v)?.color ?? '#6b7280';
 const impactColor = (v: string) => IMPACT_OPTIONS.find((o) => o.label === v)?.color ?? '#6b7280';
@@ -1703,12 +1703,12 @@ export function TicketTable({
   const SortButton = ({ column, children }: { column: keyof Ticket; children: React.ReactNode }) => (
     <button
       onClick={() => onSort(column)}
-      className="flex items-center gap-1 hover:text-[#3D8BD0]"
+      className="flex items-center gap-1 hover:text-[color:var(--detail-accent,#3D8BD0)]"
     >
       {children}
       <ArrowUpDown
         size={12}
-        className={sortColumn === column ? 'text-[#3D8BD0]' : 'text-[#9ca3af]'}
+        className={sortColumn === column ? 'text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text-faint,#9ca3af)]'}
       />
     </button>
   );
@@ -1876,10 +1876,10 @@ export function TicketTable({
           permanent grey hairline, which was invisible only because the neighbouring header
           painted over it; once the strip moved inside its own header, that hairline started
           showing on every column edge. */}
-      <span className="h-full w-[2px] bg-transparent transition-colors group-hover/rz:bg-[#3D8BD0]" />
+      <span className="h-full w-[2px] bg-transparent transition-colors group-hover/rz:bg-[color:var(--primary-button-bg,#3D8BD0)] group-hover/rz:[--on-fill:var(--primary-button-text,#fff)]" />
     </span>
   );
-  const TH = 'group/th sticky top-[var(--tb,0px)] z-30 cursor-grab select-none whitespace-nowrap shadow-[inset_0_-1px_0_#E5E7EB,0_2px_4px_rgba(16,24,40,0.06)] px-4 py-2.5 text-left text-[11px] font-semibold uppercase text-[#64748B] tracking-wide transition-colors hover:bg-[#F7F9FB] hover:text-[#364658]';
+  const TH = 'group/th sticky top-[var(--tb,0px)] z-30 cursor-grab select-none whitespace-nowrap shadow-[inset_0_-1px_0_#E5E7EB,0_2px_4px_rgba(16,24,40,0.06)] px-4 py-2.5 text-left text-[11px] font-semibold uppercase text-[color:var(--detail-text-secondary,#64748B)] tracking-wide transition-colors hover:bg-[color:var(--detail-surface,#F7F9FB)] hover:text-[color:var(--detail-text,#364658)]';
   /* Columns are drag-to-reorder from the header (tab-strip DnD recipe: dimmed source,
      blue left drop indicator); the order persists like the Customize Layout sections.
      `flex` columns share out leftover width; the rest hold the width they were given. */
@@ -2376,7 +2376,7 @@ export function TicketTable({
   const moduleAssigneeOptions: CellOption[] | null =
     MODULE_ATTRS?.find((a) => a.key === 'assignedTo')?.options
       ?.filter((o) => o.label !== 'Unassigned')
-      .map((o) => ({ label: o.label, ...requesterAvatar(o.label), statusColor: '#10B981' })) ?? null;
+      .map((o) => ({ label: o.label, ...requesterAvatar(o.label), statusColor: 'var(--green-50,#10B981)' })) ?? null;
   /* Columns a listing offers ONLY in column selection — off by default (Compliance, Zeni 17 Nov 2026). */
   const MODULE_EXTRA_COLS: Partial<Record<string, ColDef[]>> = {
     'compliance-policy': [
@@ -2530,11 +2530,11 @@ export function TicketTable({
               ? 'Add to sort'
               : 'Sort'
         }
-        className={`flex h-5 flex-shrink-0 items-center justify-center gap-0.5 rounded px-0.5 transition-all hover:bg-[#E8ECF1] ${entry ? '' : `opacity-0 ${hoverGroup}`}`}
+        className={`flex h-5 flex-shrink-0 items-center justify-center gap-0.5 rounded px-0.5 transition-all hover:bg-[color:var(--detail-segment-active-bg,#E8ECF1)] ${entry ? '' : `opacity-0 ${hoverGroup}`}`}
       >
-        {entry ? (entry.dir === 'asc' ? <ArrowUp size={12} className="text-[#3D8BD0]" /> : <ArrowDown size={12} className="text-[#3D8BD0]" />) : <ArrowUpDown size={12} className="text-[#9CA3AF]" />}
+        {entry ? (entry.dir === 'asc' ? <ArrowUp size={12} className="text-[color:var(--detail-accent,#3D8BD0)]" /> : <ArrowDown size={12} className="text-[color:var(--detail-accent,#3D8BD0)]" />) : <ArrowUpDown size={12} className="text-[color:var(--detail-text-faint,#9CA3AF)]" />}
         {rank && (
-          <span className="flex size-3.5 items-center justify-center rounded-sm bg-[#EBF5FF] text-[9px] font-semibold leading-none text-[#3D8BD0]">
+          <span className="flex size-3.5 items-center justify-center rounded-sm bg-[color:var(--detail-pill-bg,#EBF5FF)] text-[9px] font-semibold leading-none text-[color:var(--detail-accent,#3D8BD0)]">
             {rank}
           </span>
         )}
@@ -2652,7 +2652,7 @@ export function TicketTable({
     ghost.textContent = label;
     ghost.style.cssText =
       'position:fixed;top:-200px;left:-200px;padding:7px 14px;background:#ffffff;' +
-      'border:1px solid #3D8BD0;border-left:3px solid #3D8BD0;border-radius:6px;' +
+      'border:1px solid var(--detail-accent,#3D8BD0);border-left:3px solid var(--detail-accent,#3D8BD0);border-radius:6px;' +
       'box-shadow:0 10px 28px rgba(15,42,68,0.22);color:#1E293B;font-size:12px;' +
       'font-weight:600;white-space:nowrap;';
     document.body.appendChild(ghost);
@@ -2712,7 +2712,7 @@ export function TicketTable({
      through — so they take the row's unread tint (--row-tint, white when unset)
      rather than hard white, or a tinted row would go stripey once a column is frozen. */
   const frozenCellCls = (i: number, picked: boolean, kbFocus = false) =>
-    `sticky z-20 ${kbFocus ? 'bg-[#F5FAFF]' : picked ? 'bg-[#f9fafb]' : 'bg-[var(--row-tint,#fff)] group-hover:bg-[#f9fafb]'}`;
+    `sticky z-20 ${kbFocus ? 'bg-[color:var(--detail-surface,#F5FAFF)]' : picked ? 'bg-[color:var(--detail-surface,#f9fafb)]' : 'bg-[var(--row-tint,#fff)] group-hover:bg-[color:var(--detail-surface,#f9fafb)]'}`;
 
   /* One renderer per column, so the body follows whatever order the header is dragged into. */
   const locked = (key: string) => !!lockedCells?.includes(key);
@@ -2727,7 +2727,7 @@ export function TicketTable({
         <td className="overflow-hidden px-4 py-3 whitespace-nowrap">
           <span className="flex min-w-0 items-center gap-2">
             <span className="size-2 flex-shrink-0 rounded-full" style={{ backgroundColor: dot }} />
-            <span className="truncate text-[12px] text-[#4A5568]">{v || '—'}</span>
+            <span className="truncate text-[12px] text-[color:var(--detail-text-secondary,#4A5568)]">{v || '—'}</span>
           </span>
         </td>
       );
@@ -2740,8 +2740,8 @@ export function TicketTable({
     if (key === 'x_approvalStatus') {
       const v = (ticket as any).x_approvalStatus as string | undefined;
       const tone =
-        v === 'Approved' ? 'text-[#15803D]' : v === 'Rejected' ? 'text-[#B42318]'
-          : v === 'Pending Approval' || v === 'Not Approved' ? 'text-[#B45309]' : 'text-[#64748B]';
+        v === 'Approved' ? 'text-[color:var(--detail-tag-success-text,#15803D)]' : v === 'Rejected' ? 'text-[color:var(--detail-tag-danger-text,#B42318)]'
+          : v === 'Pending Approval' || v === 'Not Approved' ? 'text-[color:var(--detail-tag-warning-text,#B45309)]' : 'text-[color:var(--detail-text-secondary,#64748B)]';
       return (
         <td className="overflow-hidden px-4 py-3 whitespace-nowrap">
           <span className={`truncate text-[12px] ${tone}`}>{v || '—'}</span>
@@ -2768,7 +2768,7 @@ export function TicketTable({
                 onRowAction?.(ticket, action);
               }}
               className={`flex size-7 items-center justify-center rounded transition-colors ${
-                danger ? 'text-[#9CA3AF] hover:bg-[#FEE4E2] hover:text-[#B42318]' : 'text-[#7B8FA5] hover:bg-[#EEF2F6] hover:text-[#364658]'
+                danger ? 'text-[color:var(--detail-text-faint,#9CA3AF)] hover:bg-[color:var(--detail-tag-danger-bg,#FEE4E2)] hover:text-[color:var(--detail-tag-danger-text,#B42318)]' : 'text-[color:var(--detail-text-muted,#7B8FA5)] hover:bg-[color:var(--detail-segment-active-bg,#EEF2F6)] hover:text-[color:var(--detail-text,#364658)]'
               }`}
             >
               {icon}
@@ -2797,9 +2797,9 @@ export function TicketTable({
                       <button
                         disabled={busy || off}
                         onClick={(e) => { e.stopPropagation(); onRowAction?.(ticket, 'run'); }}
-                        className="flex size-7 items-center justify-center rounded text-[#7B8FA5] transition-colors hover:bg-[#EEF2F6] hover:text-[#3D8BD0] disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent"
+                        className="flex size-7 items-center justify-center rounded text-[color:var(--detail-text-muted,#7B8FA5)] transition-colors hover:bg-[color:var(--detail-segment-active-bg,#EEF2F6)] hover:text-[color:var(--detail-accent,#3D8BD0)] disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent"
                       >
-                        {busy ? <Loader2 size={15} className="animate-spin text-[#3D8BD0]" /> : <Play size={15} />}
+                        {busy ? <Loader2 size={15} className="animate-spin text-[color:var(--detail-accent,#3D8BD0)]" /> : <Play size={15} />}
                       </button>
                     </span>
                   </TooltipTrigger>
@@ -2818,7 +2818,7 @@ export function TicketTable({
                     <button
                       onClick={(e) => { e.stopPropagation(); onRowAction?.(ticket, 'schedule'); }}
                       className={`flex size-7 items-center justify-center rounded transition-colors ${
-                        on && !off ? 'text-[#3D8BD0] hover:bg-[#EBF5FF]' : 'text-[#7B8FA5] hover:bg-[#EEF2F6] hover:text-[#364658]'
+                        on && !off ? 'text-[color:var(--detail-accent,#3D8BD0)] hover:bg-[color:var(--detail-pill-bg,#EBF5FF)]' : 'text-[color:var(--detail-text-muted,#7B8FA5)] hover:bg-[color:var(--detail-segment-active-bg,#EEF2F6)] hover:text-[color:var(--detail-text,#364658)]'
                       }`}
                     >
                       <CalendarClock size={15} />
@@ -2850,8 +2850,8 @@ export function TicketTable({
                       onClick={(e) => { e.stopPropagation(); onRowAction?.(ticket, 'out-of-office'); }}
                       className={`flex size-7 items-center justify-center rounded transition-colors ${
                         away
-                          ? 'bg-[#FEF3C7] text-[#B45309] hover:bg-[#FDE68A]'
-                          : 'text-[#7B8FA5] hover:bg-[#EEF2F6] hover:text-[#364658]'
+                          ? 'bg-[color:var(--detail-tag-warning-bg,#FEF3C7)] text-[color:var(--detail-tag-warning-text,#B45309)] hover:bg-[color:var(--detail-tag-warning-bg,#FDE68A)]'
+                          : 'text-[color:var(--detail-text-muted,#7B8FA5)] hover:bg-[color:var(--detail-segment-active-bg,#EEF2F6)] hover:text-[color:var(--detail-text,#364658)]'
                       }`}
                     >
                       <CalendarClock size={15} />
@@ -2875,7 +2875,7 @@ export function TicketTable({
                     const r = (e.currentTarget as HTMLElement).getBoundingClientRect();
                     setRowMenu({ id: ticket.id, ticket, top: r.bottom + 4, left: r.right - 190 });
                   }}
-                  className={`flex size-7 items-center justify-center rounded transition-colors ${menuOpen ? 'bg-[#EBF5FF] text-[#3D8BD0]' : 'text-[#7B8FA5] hover:bg-[#EEF2F6] hover:text-[#364658]'}`}
+                  className={`flex size-7 items-center justify-center rounded transition-colors ${menuOpen ? 'bg-[color:var(--detail-pill-bg,#EBF5FF)] text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text-muted,#7B8FA5)] hover:bg-[color:var(--detail-segment-active-bg,#EEF2F6)] hover:text-[color:var(--detail-text,#364658)]'}`}
                 >
                   <MoreVertical size={15} />
                 </button>
@@ -2901,7 +2901,7 @@ export function TicketTable({
               <TooltipTrigger asChild>
                 <button
                   onClick={(e) => { e.stopPropagation(); onRowAction?.(ticket, 'open-reference'); }}
-                  className="inline-block max-w-full truncate whitespace-nowrap rounded bg-[#e8f4fd] px-2 py-0.5 text-[12px] font-semibold text-[#3D8BD0] transition-colors hover:bg-[#d0e8f9]"
+                  className="inline-block max-w-full truncate whitespace-nowrap rounded bg-[color:var(--detail-pill-bg,#e8f4fd)] px-2 py-0.5 text-[12px] font-semibold text-[color:var(--detail-accent,#3D8BD0)] transition-colors hover:bg-[color:var(--neutral-lighter,#d0e8f9)]"
                 >
                   {ref}
                 </button>
@@ -2911,7 +2911,7 @@ export function TicketTable({
               </TooltipContent>
             </Tooltip>
           ) : (
-            <span className="text-[12px] text-[#9CA3AF]">---</span>
+            <span className="text-[12px] text-[color:var(--detail-text-faint,#9CA3AF)]">---</span>
           )}
         </td>
       );
@@ -2944,19 +2944,19 @@ export function TicketTable({
           onClick={() => openTicket(ticket)}
         >
           <span className="flex min-w-0 items-center gap-2">
-            <span className="flex h-5 w-5 flex-shrink-0 items-center justify-center rounded bg-[#3D8BD0] text-[9px] font-medium text-white">
+            <span className="flex h-5 w-5 flex-shrink-0 items-center justify-center rounded bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] text-[9px] font-medium text-[color:var(--on-fill,#fff)]">
               {requesterAvatar(name).initials}
             </span>
-            <span className="truncate text-[12px] font-medium text-[#364658] decoration-[#94A3B8] decoration-dotted underline-offset-[3px] group-hover:underline">{name}</span>
+            <span className="truncate text-[12px] font-medium text-[color:var(--detail-text,#364658)] decoration-[color:var(--detail-text-faint,#94A3B8)] decoration-dotted underline-offset-[3px] group-hover:underline">{name}</span>
             {(ticket as any).x_isYou && (
-              <span className="flex-shrink-0 rounded bg-[#EBF5FF] px-1.5 py-0.5 text-[10px] font-semibold text-[#3D8BD0]">You</span>
+              <span className="flex-shrink-0 rounded bg-[color:var(--detail-pill-bg,#EBF5FF)] px-1.5 py-0.5 text-[10px] font-semibold text-[color:var(--detail-accent,#3D8BD0)]">You</span>
             )}
             {away && (
               /* The chip says they are away; the hover says until when, and who is
                  covering — the two follow-up questions it always raises. */
               <Tooltip delayDuration={300}>
                 <TooltipTrigger asChild>
-                  <span className="flex-shrink-0 cursor-default rounded bg-[#FEF3C7] px-1.5 py-0.5 text-[10px] font-medium text-[#B45309]">On Leave</span>
+                  <span className="flex-shrink-0 cursor-default rounded bg-[color:var(--detail-tag-warning-bg,#FEF3C7)] px-1.5 py-0.5 text-[10px] font-medium text-[color:var(--detail-tag-warning-text,#B45309)]">On Leave</span>
                 </TooltipTrigger>
                 <TooltipContent className="max-w-[320px] text-wrap">
                   {(ticket as any).x_leaveNote || 'On Leave'}
@@ -2979,12 +2979,12 @@ export function TicketTable({
             <a
               href={`mailto:${email}`}
               onClick={(e) => e.stopPropagation()}
-              className="block truncate text-[12px] text-[#364658] decoration-[#94A3B8] decoration-dotted underline-offset-[3px] group-hover:underline"
+              className="block truncate text-[12px] text-[color:var(--detail-text,#364658)] decoration-[color:var(--detail-text-faint,#94A3B8)] decoration-dotted underline-offset-[3px] group-hover:underline"
             >
               {email}
             </a>
           ) : (
-            <span className="text-[12px] text-[#B6C0CC]">—</span>
+            <span className="text-[12px] text-[color:var(--input-placeholder-color,#B6C0CC)]">—</span>
           )}
         </td>
       );
@@ -2997,7 +2997,7 @@ export function TicketTable({
       const d = (ticket as any)[key];
       return (
         <td className="overflow-hidden px-4 py-3 whitespace-nowrap">
-          <span className="text-[12px] tabular-nums text-[#364658]">
+          <span className="text-[12px] tabular-nums text-[color:var(--detail-text,#364658)]">
             {d instanceof Date ? (DATE_ONLY_COLS.has(key) ? fmtDayOnly(d) : formatDateTime(d)) : '—'}
           </span>
         </td>
@@ -3013,8 +3013,8 @@ export function TicketTable({
       return (
         <td className="overflow-hidden px-4 py-3 whitespace-nowrap">
           <span className="flex min-w-0 items-center gap-2">
-            {busy ? <Loader2 size={12} className="flex-shrink-0 animate-spin text-[#3D8BD0]" /> : <span className="size-2 flex-shrink-0 rounded-full" style={{ backgroundColor: dot }} />}
-            <span className="truncate text-[12px] text-[#4A5568]">{ticket.status}</span>
+            {busy ? <Loader2 size={12} className="flex-shrink-0 animate-spin text-[color:var(--detail-accent,#3D8BD0)]" /> : <span className="size-2 flex-shrink-0 rounded-full" style={{ backgroundColor: dot }} />}
+            <span className="truncate text-[12px] text-[color:var(--detail-text-secondary,#4A5568)]">{ticket.status}</span>
           </span>
         </td>
       );
@@ -3022,12 +3022,12 @@ export function TicketTable({
     /* A policy's Compliance Result — Compliant / Non-Compliant from its last scan; a dash before any scan. */
     if (key === 'x_cpResult') {
       const v = (ticket as any).x_cpResult as string | null;
-      if (!v) return <td className="px-4 py-3 whitespace-nowrap"><span className="text-[12px] text-[#B6C0CC]">—</span></td>;
+      if (!v) return <td className="px-4 py-3 whitespace-nowrap"><span className="text-[12px] text-[color:var(--input-placeholder-color,#B6C0CC)]">—</span></td>;
       const dot = POLICY_RESULT_OPTIONS.find((o) => o.label === v)?.color ?? '#94A3B8';
       const cell = (
         <span className="flex min-w-0 items-center gap-2">
           <span className="size-2 flex-shrink-0 rounded-full" style={{ backgroundColor: dot }} />
-          <span className="truncate text-[12px] text-[#4A5568]">{v}</span>
+          <span className="truncate text-[12px] text-[color:var(--detail-text-secondary,#4A5568)]">{v}</span>
         </span>
       );
       /* On an endpoint: how its audits came out — Compliant / Non-Compliant counts (Zeni, 18 Nov 2026). */
@@ -3041,9 +3041,9 @@ export function TicketTable({
               <TooltipContent className="text-wrap">
                 <div className="space-y-1 text-[12px] leading-[1.5]">
                   <div className="font-medium">{total} audit{total === 1 ? '' : 's'} ran on this endpoint</div>
-                  <div className="flex items-center gap-2"><span className="size-2 rounded-full bg-[#22C55E]" />{t.x_cpAuditOk} Compliant</div>
-                  <div className="flex items-center gap-2"><span className="size-2 rounded-full bg-[#DC2626]" />{t.x_cpAuditBad} Non-Compliant</div>
-                  {t.x_cpAuditNone > 0 && <div className="flex items-center gap-2"><span className="size-2 rounded-full bg-[#94A3B8]" />{t.x_cpAuditNone} not scanned yet</div>}
+                  <div className="flex items-center gap-2"><span className="size-2 rounded-full bg-[color:var(--green-50,#22C55E)]" />{t.x_cpAuditOk} Compliant</div>
+                  <div className="flex items-center gap-2"><span className="size-2 rounded-full bg-[color:var(--red-60-fill,#DC2626)]" />{t.x_cpAuditBad} Non-Compliant</div>
+                  {t.x_cpAuditNone > 0 && <div className="flex items-center gap-2"><span className="size-2 rounded-full bg-[color:var(--neutral-light,#94A3B8)]" />{t.x_cpAuditNone} not scanned yet</div>}
                 </div>
               </TooltipContent>
             </Tooltip>
@@ -3059,15 +3059,15 @@ export function TicketTable({
       const n = Number((ticket as any)[key] ?? 0);
       const names = String((ticket as any).x_policyNames ?? '').split(', ').filter(Boolean);
       const tip = key === 'x_policies'
-        ? <>{n} audit{n === 1 ? '' : 's'} on this endpoint{names.length > 0 && <span className="mt-1 block text-white/80">{names.slice(0, 6).join(', ')}{names.length > 6 ? ` +${names.length - 6} more` : ''}</span>}<span className="mt-1 block text-white/70">Click to open its Compliance tab</span></>
+        ? <>{n} audit{n === 1 ? '' : 's'} on this endpoint{names.length > 0 && <span className="mt-1 block text-[color:var(--on-fill,#fff)]/80">{names.slice(0, 6).join(', ')}{names.length > 6 ? ` +${names.length - 6} more` : ''}</span>}<span className="mt-1 block text-[color:var(--on-fill,#fff)]/70">Click to open its Compliance tab</span></>
         : moduleCols === 'cviz-rule'
-          ? <>{n} endpoint{n === 1 ? '' : 's'} checked for this rule<span className="mt-1 block text-white/70">{n ? 'Click to see each result' : 'No audit runs this rule yet'}</span></>
-          : <>{n} endpoint{n === 1 ? '' : 's'} in this audit<span className="mt-1 block text-white/70">Click to open its Endpoints tab</span></>;
+          ? <>{n} endpoint{n === 1 ? '' : 's'} checked for this rule<span className="mt-1 block text-[color:var(--on-fill,#fff)]/70">{n ? 'Click to see each result' : 'No audit runs this rule yet'}</span></>
+          : <>{n} endpoint{n === 1 ? '' : 's'} in this audit<span className="mt-1 block text-[color:var(--on-fill,#fff)]/70">Click to open its Endpoints tab</span></>;
       return (
         <td className="px-4 py-3 whitespace-nowrap">
           <Tooltip delayDuration={0}>
             <TooltipTrigger asChild>
-              <span role={n ? 'button' : undefined} onClick={(e) => { if (!n) return; e.stopPropagation(); openTicket(ticket); }} className={'inline-flex min-w-[28px] items-center rounded px-1.5 py-0.5 text-[13px] font-medium tabular-nums transition-colors ' + (n ? 'cursor-pointer text-[#3D8BD0] hover:bg-[#EBF5FF] hover:underline' : 'text-[#94A3B8]')}>{n}</span>
+              <span role={n ? 'button' : undefined} onClick={(e) => { if (!n) return; e.stopPropagation(); openTicket(ticket); }} className={'inline-flex min-w-[28px] items-center rounded px-1.5 py-0.5 text-[13px] font-medium tabular-nums transition-colors ' + (n ? 'cursor-pointer text-[color:var(--page-link-color,#3D8BD0)] hover:bg-[color:var(--detail-pill-bg,#EBF5FF)] hover:underline' : 'text-[color:var(--detail-text-faint,#94A3B8)]')}>{n}</span>
             </TooltipTrigger>
             <TooltipContent className="max-w-[280px] text-wrap">{tip}</TooltipContent>
           </Tooltip>
@@ -3077,17 +3077,17 @@ export function TicketTable({
     if (key === 'x_cpScore') {
       const raw = (ticket as any).x_cpScore;
       if (raw === null || raw === undefined) {
-        return <td className="px-4 py-3 whitespace-nowrap"><span className="text-[12px] text-[#B6C0CC]">—</span></td>;
+        return <td className="px-4 py-3 whitespace-nowrap"><span className="text-[12px] text-[color:var(--input-placeholder-color,#B6C0CC)]">—</span></td>;
       }
       const pct = Math.max(0, Math.min(100, Number(raw)));
-      const color = pct >= 90 ? '#22C55E' : pct >= 70 ? '#F59E0B' : '#DC2626';
+      const color = pct >= 90 ? 'var(--green-50,#22C55E)' : pct >= 70 ? 'var(--yellow-60,#F59E0B)' : 'var(--red-60,#DC2626)';
       return (
         <td className="overflow-hidden px-4 py-3 whitespace-nowrap">
           <span className="flex items-center gap-2">
-            <span className="h-1.5 w-full max-w-[88px] flex-shrink overflow-hidden rounded-full bg-[#EEF2F6]">
+            <span className="h-1.5 w-full max-w-[88px] flex-shrink overflow-hidden rounded-full bg-[color:var(--detail-segment-active-bg,#EEF2F6)]">
               <span className="block h-full rounded-full" style={{ width: `${pct}%`, backgroundColor: color }} />
             </span>
-            <span className="flex-shrink-0 text-[12px] font-medium tabular-nums text-[#364658]">{pct}%</span>
+            <span className="flex-shrink-0 text-[12px] font-medium tabular-nums text-[color:var(--detail-text,#364658)]">{pct}%</span>
           </span>
         </td>
       );
@@ -3098,13 +3098,13 @@ export function TicketTable({
       return (
         <td className="overflow-hidden px-4 py-3 whitespace-nowrap">
           <span className="flex items-center gap-2">
-            <span className="h-1.5 w-full max-w-[104px] flex-shrink overflow-hidden rounded-full bg-[#EEF2F6]">
+            <span className="h-1.5 w-full max-w-[104px] flex-shrink overflow-hidden rounded-full bg-[color:var(--detail-segment-active-bg,#EEF2F6)]">
               <span
                 className="block h-full rounded-full"
-                style={{ width: `${pct}%`, backgroundColor: done ? '#22C55E' : '#3D8BD0' }}
+                style={{ width: `${pct}%`, backgroundColor: done ? 'var(--green-50,#22C55E)' : 'var(--blue-50-fill,#3D8BD0)' }}
               />
             </span>
-            <span className={`flex-shrink-0 text-[12px] tabular-nums ${done ? 'font-medium text-[#15803D]' : 'text-[#364658]'}`}>
+            <span className={`flex-shrink-0 text-[12px] tabular-nums ${done ? 'font-medium text-[color:var(--detail-tag-success-text,#15803D)]' : 'text-[color:var(--detail-text,#364658)]'}`}>
               {pct}%
             </span>
           </span>
@@ -3127,13 +3127,13 @@ export function TicketTable({
         <td className="overflow-hidden px-4 py-3 whitespace-nowrap">
           <span className="flex min-w-0 items-center gap-2">
             {human && (
-              <span className="flex h-5 w-5 flex-shrink-0 items-center justify-center rounded bg-[#3D8BD0] text-[9px] font-medium text-white">
+              <span className="flex h-5 w-5 flex-shrink-0 items-center justify-center rounded bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] text-[9px] font-medium text-[color:var(--on-fill,#fff)]">
                 {requesterAvatar(who).initials}
               </span>
             )}
-            <span className="truncate text-[12px] text-[#364658]">
+            <span className="truncate text-[12px] text-[color:var(--detail-text,#364658)]">
               {who}
-              {gone && <span className="text-[#9CA3AF]"> (Archived)</span>}
+              {gone && <span className="text-[color:var(--detail-text-faint,#9CA3AF)]"> (Archived)</span>}
             </span>
           </span>
         </td>
@@ -3148,7 +3148,7 @@ export function TicketTable({
         <td className="overflow-hidden px-4 py-3 whitespace-nowrap">
           <span className="flex min-w-0 items-center gap-2">
             <span className="size-2 flex-shrink-0 rounded-full" style={{ backgroundColor: color }} />
-            <span className="truncate text-[12px] text-[#4A5568]">{v || '—'}</span>
+            <span className="truncate text-[12px] text-[color:var(--detail-text-secondary,#4A5568)]">{v || '—'}</span>
           </span>
         </td>
       );
@@ -3163,10 +3163,10 @@ export function TicketTable({
            so a reader's verdict looks the same in the list as it does on the article. */
         <td className="overflow-hidden px-4 py-3 text-right whitespace-nowrap">
           <span className="inline-flex items-center gap-3">
-            <span className="inline-flex items-center gap-1 text-[12px] font-medium tabular-nums" style={{ color: '#067647' }}>
+            <span className="inline-flex items-center gap-1 text-[12px] font-medium tabular-nums" style={{ color: 'var(--detail-tag-success-text,#067647)' }}>
               <ThumbsUp size={13} className="flex-shrink-0" />{up}
             </span>
-            <span className="inline-flex items-center gap-1 text-[12px] font-medium tabular-nums" style={{ color: '#B42318' }}>
+            <span className="inline-flex items-center gap-1 text-[12px] font-medium tabular-nums" style={{ color: 'var(--detail-tag-danger-text,#B42318)' }}>
               <ThumbsDown size={13} className="flex-shrink-0" />{down}
             </span>
           </span>
@@ -3191,7 +3191,7 @@ export function TicketTable({
             value={v}
             onPick={(label) => onUpdateTicket?.(ticket.id, { x_taskType: label } as Partial<Ticket>)}
           >
-            <span className="truncate text-[12px] text-[#4A5568]">{v || '—'}</span>
+            <span className="truncate text-[12px] text-[color:var(--detail-text-secondary,#4A5568)]">{v || '—'}</span>
           </InlineSelect>
         </td>
       );
@@ -3209,8 +3209,8 @@ export function TicketTable({
             onPick={(label) => onUpdateTicket?.(ticket.id, { x_ciType: label } as Partial<Ticket>)}
           >
             <span className="flex min-w-0 items-center gap-2">
-              <span className="flex-shrink-0 text-[#6B7280]">{ciTypeIcon(v)}</span>
-              <span className="truncate text-[12px] text-[#4A5568]">{v || '—'}</span>
+              <span className="flex-shrink-0 text-[color:var(--detail-text-secondary,#6B7280)]">{ciTypeIcon(v)}</span>
+              <span className="truncate text-[12px] text-[color:var(--detail-text-secondary,#4A5568)]">{v || '—'}</span>
             </span>
           </InlineSelect>
         </td>
@@ -3224,8 +3224,8 @@ export function TicketTable({
       return (
         <td className="overflow-hidden px-4 py-3 whitespace-nowrap">
           <span className="flex min-w-0 items-center gap-2">
-            <span className="flex-shrink-0 text-[#6B7280]">{softwareTypeIcon(v)}</span>
-            <span className="truncate text-[12px] text-[#4A5568]">{v || '—'}</span>
+            <span className="flex-shrink-0 text-[color:var(--detail-text-secondary,#6B7280)]">{softwareTypeIcon(v)}</span>
+            <span className="truncate text-[12px] text-[color:var(--detail-text-secondary,#4A5568)]">{v || '—'}</span>
           </span>
         </td>
       );
@@ -3241,8 +3241,8 @@ export function TicketTable({
             onPick={(label) => onUpdateTicket?.(ticket.id, { x_softwareType: label } as Partial<Ticket>)}
           >
             <span className="flex min-w-0 items-center gap-2">
-              <span className="flex-shrink-0 text-[#6B7280]">{softwareTypeIcon(v)}</span>
-              <span className="truncate text-[12px] text-[#4A5568]">{v || '—'}</span>
+              <span className="flex-shrink-0 text-[color:var(--detail-text-secondary,#6B7280)]">{softwareTypeIcon(v)}</span>
+              <span className="truncate text-[12px] text-[color:var(--detail-text-secondary,#4A5568)]">{v || '—'}</span>
             </span>
           </InlineSelect>
         </td>
@@ -3262,8 +3262,8 @@ export function TicketTable({
             onPick={(label) => onUpdateTicket?.(ticket.id, { x_assetType: label } as Partial<Ticket>)}
           >
             <span className="flex min-w-0 items-center gap-2">
-              <span className="flex-shrink-0 text-[#6B7280]">{nonItTypeIcon(v)}</span>
-              <span className="truncate text-[12px] text-[#4A5568]">{v || '—'}</span>
+              <span className="flex-shrink-0 text-[color:var(--detail-text-secondary,#6B7280)]">{nonItTypeIcon(v)}</span>
+              <span className="truncate text-[12px] text-[color:var(--detail-text-secondary,#4A5568)]">{v || '—'}</span>
             </span>
           </InlineSelect>
         </td>
@@ -3276,7 +3276,7 @@ export function TicketTable({
     /* Vulnerability (New) › Endpoints: only Exploited CVEs and High-Risk CVEs are highlighted. Every other
        count is a plain grey number — no chip behind it (Zeni, 27 Nov 2026). */
     if (moduleCols === 'vm-endpoint' && (key === 'x_total' || key === 'x_fixes' || key === 'x_osVulns' || key === 'x_swVulns')) {
-      return <td className="overflow-hidden px-4 py-3 whitespace-nowrap"><span className="text-[12px] tabular-nums text-[#4A5568]">{Number((ticket as any)[key] ?? 0).toLocaleString()}</span></td>;
+      return <td className="overflow-hidden px-4 py-3 whitespace-nowrap"><span className="text-[12px] tabular-nums text-[color:var(--detail-text-secondary,#4A5568)]">{Number((ticket as any)[key] ?? 0).toLocaleString()}</span></td>;
     }
     if (COUNT_CHIP_COLS.has(key)) {
       /* A missing count IS zero here — a free licence has no purchased seats, which is
@@ -3312,9 +3312,9 @@ export function TicketTable({
                 role="switch"
                 aria-checked={on}
                 onClick={() => onUpdateTicket?.(ticket.id, { x_enabled: on ? 'Disabled' : 'Enabled' } as Partial<Ticket>)}
-                className={`relative inline-flex h-5 w-9 flex-shrink-0 items-center rounded-full transition-colors ${on ? 'bg-[#22C55E]' : 'bg-[#CBD5E1]'}`}
+                className={`relative inline-flex h-5 w-9 flex-shrink-0 items-center rounded-full transition-colors ${on ? 'bg-[color:var(--green-50,#22C55E)]' : 'bg-[color:var(--border-color-hover,#CBD5E1)]'}`}
               >
-                <span className={`inline-block size-4 rounded-full bg-white shadow transition-transform ${on ? 'translate-x-[18px]' : 'translate-x-0.5'}`} />
+                <span className={`inline-block size-4 rounded-full bg-[color:var(--page-background-color,#fff)] shadow transition-transform ${on ? 'translate-x-[18px]' : 'translate-x-0.5'}`} />
               </button>
             </TooltipTrigger>
             <TooltipContent>{on ? 'Enabled — click to switch off' : 'Disabled — click to switch on'}</TooltipContent>
@@ -3330,7 +3330,7 @@ export function TicketTable({
         <td className="px-4 py-3 text-center whitespace-nowrap">
           {known
             ? <span className={COUNT_CHIP}>{Number(raw)}</span>
-            : <span className="text-[12px] text-[#B6C0CC]">—</span>}
+            : <span className="text-[12px] text-[color:var(--input-placeholder-color,#B6C0CC)]">—</span>}
         </td>
       );
     }
@@ -3343,7 +3343,7 @@ export function TicketTable({
           {v ? (
             <span className={TEXT_CHIP}><span className="truncate">{v}</span></span>
           ) : (
-            <span className="text-[12px] text-[#B6C0CC]">—</span>
+            <span className="text-[12px] text-[color:var(--input-placeholder-color,#B6C0CC)]">—</span>
           )}
         </td>
       );
@@ -3358,17 +3358,20 @@ export function TicketTable({
       const n = Number((ticket as any).x_impacted ?? 0);
       const ui = vmEpColUi;
       /* the number never moves: the arrow is placed OUTSIDE the tag (absolute), so nothing widens on hover */
-      const arrow = <ChevronRight size={14} className="pointer-events-none absolute left-full top-1/2 ml-1 -translate-y-1/2 text-[#3D8BD0] opacity-0 transition-opacity duration-150 group-hover:opacity-100" />;
-      const cls = ui === 'e2'
-        ? 'relative inline-flex h-6 items-center text-[12px] tabular-nums text-[#4A5568] transition-colors group-hover:text-[#3D8BD0] group-hover:underline group-hover:underline-offset-2'
+      const arrow = <ChevronRight size={14} className="pointer-events-none absolute left-full top-1/2 ml-1 -translate-y-1/2 text-[color:var(--detail-accent,#3D8BD0)] opacity-0 transition-opacity duration-150 group-hover:opacity-100" />;
+      const cls = ui === 'e4'
+        /* E4 = E3's square tag, no arrow: only the tile's background deepens on row hover */
+        ? 'relative inline-flex h-6 min-w-6 items-center justify-center rounded bg-[#E8F4FD] px-1.5 text-[12px] font-medium tabular-nums text-[color:var(--detail-accent,#3D8BD0)] transition-colors group-hover:bg-[#C7E1F7]'
+        : ui === 'e2'
+        ? 'relative inline-flex h-6 items-center text-[12px] tabular-nums text-[color:var(--detail-text-secondary,#4A5568)] transition-colors group-hover:text-[color:var(--page-link-color,#3D8BD0)] group-hover:underline group-hover:underline-offset-2'
         : ui === 'e3'
-          ? 'relative inline-flex h-6 min-w-6 items-center justify-center rounded bg-[#E8F4FD] px-1.5 text-[12px] font-medium tabular-nums text-[#3D8BD0] transition-colors group-hover:bg-[#3D8BD0] group-hover:text-white'
-          : 'relative inline-flex h-6 min-w-6 items-center justify-center rounded bg-[#E8F4FD] px-1.5 text-[12px] font-medium tabular-nums text-[#3D8BD0] transition-colors hover:bg-[#D3E9FA]';
+          ? 'relative inline-flex h-6 min-w-6 items-center justify-center rounded bg-[color:var(--detail-pill-bg,#E8F4FD)] px-1.5 text-[12px] font-medium tabular-nums text-[color:var(--detail-accent,#3D8BD0)] transition-colors group-hover:bg-[color:var(--primary-button-hover-bg,#3D8BD0)] group-hover:[--on-fill:var(--primary-button-text,#fff)] group-hover:text-[color:var(--on-fill,#fff)]'
+          : 'relative inline-flex h-6 min-w-6 items-center justify-center rounded bg-[color:var(--detail-pill-bg,#E8F4FD)] px-1.5 text-[12px] font-medium tabular-nums text-[color:var(--detail-accent,#3D8BD0)] transition-colors hover:bg-[color:var(--neutral-lighter,#D3E9FA)]';
       return (
         <td className="overflow-hidden px-4 py-3 whitespace-nowrap">
           {n > 0
-            ? <button type="button" onClick={(ev) => { ev.stopPropagation(); onRowAction(ticket, 'impacted-endpoints'); }} title={`View the ${n} impacted endpoint${n === 1 ? '' : 's'}`} className={cls}>{n.toLocaleString()}{arrow}</button>
-            : <span className="text-[12px] text-[#B6C0CC]">—</span>}
+            ? <button type="button" onClick={(ev) => { ev.stopPropagation(); onRowAction(ticket, 'impacted-endpoints'); }} title={`View the ${n} impacted endpoint${n === 1 ? '' : 's'}`} className={cls}>{n.toLocaleString()}{ui !== 'e4' && arrow}</button>
+            : <span className="text-[12px] text-[color:var(--input-placeholder-color,#B6C0CC)]">—</span>}
         </td>
       );
     }
@@ -3382,12 +3385,12 @@ export function TicketTable({
               title={`View the ${n} impacted endpoint${n === 1 ? '' : 's'}`}
               /* The product's count-chip width (46px), so single and double digits sit on a
                  common centre line instead of jittering column to column. */
-              className="inline-flex min-w-[46px] items-center justify-center rounded bg-[#E8F4FD] px-2 py-0.5 text-[12px] font-medium tabular-nums text-[#3D8BD0] transition-colors hover:bg-[#D3E9FA]"
+              className="inline-flex min-w-[46px] items-center justify-center rounded bg-[color:var(--detail-pill-bg,#E8F4FD)] px-2 py-0.5 text-[12px] font-medium tabular-nums text-[color:var(--detail-accent,#3D8BD0)] transition-colors hover:bg-[color:var(--neutral-lighter,#D3E9FA)]"
             >
               {n}
             </button>
           ) : (
-            <span className="text-[12px] text-[#B6C0CC]">—</span>
+            <span className="text-[12px] text-[color:var(--input-placeholder-color,#B6C0CC)]">—</span>
           )}
         </td>
       );
@@ -3403,7 +3406,7 @@ export function TicketTable({
         <td className="overflow-hidden px-4 py-3 whitespace-nowrap">
           <span className="flex min-w-0 items-center gap-2">
             <span className="size-2 flex-shrink-0 rounded-full" style={{ backgroundColor: color }} />
-            <span className="truncate text-[12px] text-[#4A5568]">{v || '—'}</span>
+            <span className="truncate text-[12px] text-[color:var(--detail-text-secondary,#4A5568)]">{v || '—'}</span>
           </span>
         </td>
       );
@@ -3413,8 +3416,8 @@ export function TicketTable({
       return (
         <td className="px-4 py-3 whitespace-nowrap">
           {v ? (
-            <span className={`inline-block rounded-sm px-1.5 py-0.5 text-[11px] font-semibold ${v === 'L1' ? 'bg-[#EBF5FF] text-[#3D8BD0]' : 'bg-[#F3EEFF] text-[#7C3AED]'}`}>{v}</span>
-          ) : <span className="text-[12px] text-[#B6C0CC]">—</span>}
+            <span className={`inline-block rounded-sm px-1.5 py-0.5 text-[11px] font-semibold ${v === 'L1' ? 'bg-[color:var(--detail-pill-bg,#EBF5FF)] text-[color:var(--detail-accent,#3D8BD0)]' : 'bg-[color:var(--purple-05,#F3EEFF)] text-[color:var(--purple-70,#7C3AED)]'}`}>{v}</span>
+          ) : <span className="text-[12px] text-[color:var(--input-placeholder-color,#B6C0CC)]">—</span>}
         </td>
       );
     }
@@ -3426,11 +3429,11 @@ export function TicketTable({
         <td className="overflow-hidden px-4 py-3 whitespace-nowrap">
           {/* P0 and P1 read as a tinted box, like a count; P2–P4 keep the dot (Zeni, 27 Nov 2026). */}
           {v === 'P0' || v === 'P1'
-            ? <span title={VM_PRIO_OPTIONS.find((o) => o.label === v)?.hint} className="inline-flex min-w-[32px] items-center justify-center rounded-sm px-1.5 py-0.5 text-[12px] font-medium" style={v === 'P0' ? { backgroundColor: '#FEE4E2', color: '#912018' } : { backgroundColor: '#FEF3F2', color: '#B42318' }}>{v}</span>
+            ? <span title={VM_PRIO_OPTIONS.find((o) => o.label === v)?.hint} className="inline-flex min-w-[32px] items-center justify-center rounded-sm px-1.5 py-0.5 text-[12px] font-medium" style={v === 'P0' ? { backgroundColor: 'var(--detail-tag-danger-bg,#FEE4E2)', color: 'var(--detail-tag-danger-text,#912018)' } : { backgroundColor: 'var(--detail-tag-danger-bg,#FEF3F2)', color: 'var(--detail-tag-danger-text,#B42318)' }}>{v}</span>
             : (
               <span className="flex min-w-0 items-center gap-2" title={VM_PRIO_OPTIONS.find((o) => o.label === v)?.hint}>
-                <span className="size-2 flex-shrink-0 rounded-full" style={{ backgroundColor: VM_PRIO_OPTIONS.find((o) => o.label === v)?.color ?? '#94A3B8' }} />
-                <span className="truncate text-[12px] text-[#4A5568]">{v || '—'}</span>
+                <span className="size-2 flex-shrink-0 rounded-full" style={{ backgroundColor: VM_PRIO_OPTIONS.find((o) => o.label === v)?.color ?? 'var(--neutral-light,#94A3B8)' }} />
+                <span className="truncate text-[12px] text-[color:var(--detail-text-secondary,#4A5568)]">{v || '—'}</span>
               </span>
             )}
         </td>
@@ -3441,8 +3444,8 @@ export function TicketTable({
       return (
         <td className="overflow-hidden px-4 py-3 whitespace-nowrap">
           {n > 0
-            ? <span className="inline-flex min-w-[32px] items-center justify-center rounded-sm bg-[#FEF3F2] px-1.5 py-0.5 text-[12px] font-medium tabular-nums text-[#B42318]">{n}</span>
-            : <span className="text-[12px] tabular-nums text-[#94A3B8]">0</span>}
+            ? <span className="inline-flex min-w-[32px] items-center justify-center rounded-sm bg-[color:var(--detail-tag-danger-bg,#FEF3F2)] px-1.5 py-0.5 text-[12px] font-medium tabular-nums text-[color:var(--detail-tag-danger-text,#B42318)]">{n}</span>
+            : <span className="text-[12px] tabular-nums text-[color:var(--detail-text-faint,#94A3B8)]">0</span>}
         </td>
       );
     }
@@ -3452,11 +3455,11 @@ export function TicketTable({
         <td className="overflow-hidden px-4 py-3 whitespace-nowrap">
           {v ? (
             <span className="flex min-w-0 items-center gap-2">
-              <span className="size-2 flex-shrink-0 rounded-full" style={{ backgroundColor: SEVERITY_DOT[v] ?? '#94A3B8' }} />
-              <span className="truncate text-[12px] text-[#4A5568]">{v}</span>
+              <span className="size-2 flex-shrink-0 rounded-full" style={{ backgroundColor: SEVERITY_DOT[v] ?? 'var(--neutral-light,#94A3B8)' }} />
+              <span className="truncate text-[12px] text-[color:var(--detail-text-secondary,#4A5568)]">{v}</span>
             </span>
           ) : (
-            <span className="text-[12px] text-[#B6C0CC]">—</span>
+            <span className="text-[12px] text-[color:var(--input-placeholder-color,#B6C0CC)]">—</span>
           )}
         </td>
       );
@@ -3467,8 +3470,8 @@ export function TicketTable({
       const n = Number((ticket as any).x_cvss ?? 0);
       /* Vulnerability (New): the detail page's four tones — Critical red, High orange, Medium yellow, Low green. */
       const col = String(moduleCols ?? '').startsWith('vm-')
-        ? (n >= 9 ? '#B42318' : n >= 7 ? '#C4320A' : n >= 4 ? '#A15C07' : n > 0 ? '#15803D' : '#94A3B8')
-        : n >= 9 ? '#B42318' : n >= 7 ? '#DC2626' : n >= 4 ? '#B45309' : n > 0 ? '#15803D' : '#94A3B8';
+        ? (n >= 9 ? 'var(--detail-tag-danger-text,#B42318)' : n >= 7 ? 'var(--detail-tag-danger-text,#C4320A)' : n >= 4 ? 'var(--orange-80,#A15C07)' : n > 0 ? 'var(--green-70,#15803D)' : '#94A3B8')
+        : n >= 9 ? 'var(--detail-tag-danger-text,#B42318)' : n >= 7 ? 'var(--red-60,#DC2626)' : n >= 4 ? 'var(--orange-80,#B45309)' : n > 0 ? 'var(--green-70,#15803D)' : '#94A3B8';
       return (
         <td className="overflow-hidden px-4 py-3 whitespace-nowrap">
           <span className="text-[12px] font-semibold tabular-nums" style={{ color: col }}>
@@ -3497,7 +3500,7 @@ export function TicketTable({
                  patches" count, which is exposure right now. */
               <Tooltip>
                 <TooltipTrigger asChild>
-                  <span className="inline-flex cursor-help items-center gap-1.5 rounded-sm border border-[#FDE68A] bg-[#FFFBEB] px-2 py-0.5 text-[12px] font-medium text-[#B45309]">
+                  <span className="inline-flex cursor-help items-center gap-1.5 rounded-sm border border-[color:var(--yellow-30,#FDE68A)] bg-[color:var(--detail-tag-warning-bg,#FFFBEB)] px-2 py-0.5 text-[12px] font-medium text-[color:var(--detail-tag-warning-text,#B45309)]">
                     <RotateCw size={12} className="flex-shrink-0" />
                     Reboot Pending
                   </span>
@@ -3507,7 +3510,7 @@ export function TicketTable({
             ) : (
               /* No pill for the healthy majority — the exception is what should catch the
                  eye down a column of 30 rows. */
-              <span className="text-[12px] text-[#64748B]">{v || '—'}</span>
+              <span className="text-[12px] text-[color:var(--detail-text-secondary,#64748B)]">{v || '—'}</span>
             )}
           </td>
         );
@@ -3520,10 +3523,10 @@ export function TicketTable({
         return (
           <td className="overflow-hidden px-4 py-3 whitespace-nowrap">
             <span className="inline-flex items-center gap-1.5">
-              <span className="text-[12px] text-[#64748B]">{v || '—'}</span>
+              <span className="text-[12px] text-[color:var(--detail-text-secondary,#64748B)]">{v || '—'}</span>
               {tip && (
                 <Tooltip delayDuration={0}>
-                  <TooltipTrigger asChild><span tabIndex={0} className="cursor-help rounded-sm bg-[#ECFDF3] px-1.5 py-px text-[10px] font-semibold text-[#067647]">Latest</span></TooltipTrigger>
+                  <TooltipTrigger asChild><span tabIndex={0} className="cursor-help rounded-sm bg-[color:var(--detail-tag-success-bg,#ECFDF3)] px-1.5 py-px text-[10px] font-semibold text-[color:var(--detail-tag-success-text,#067647)]">Latest</span></TooltipTrigger>
                   <TooltipContent side="top" className="max-w-[280px] text-wrap">{tip}</TooltipContent>
                 </Tooltip>
               )}
@@ -3535,13 +3538,13 @@ export function TicketTable({
       const bad = key === 'x_patchAvail' ? v === 'No' : v === 'Yes';
       /* The patch catalogue's third reboot answer. "May be" is not a quiet no — it means
          plan for a restart — so it reads amber rather than disappearing into grey. */
-      const tone = bad ? 'font-semibold text-[#B42318]' : v === 'May be' ? 'text-[#B45309]' : 'text-[#64748B]';
+      const tone = bad ? 'font-semibold text-[color:var(--detail-tag-danger-text,#B42318)]' : v === 'May be' ? 'text-[color:var(--detail-tag-warning-text,#B45309)]' : 'text-[color:var(--detail-text-secondary,#64748B)]';
       return (
         <td className="overflow-hidden px-4 py-3 whitespace-nowrap">
           {v ? (
             <span className={`text-[12px] ${tone}`}>{v}</span>
           ) : (
-            <span className="text-[12px] text-[#B6C0CC]">—</span>
+            <span className="text-[12px] text-[color:var(--input-placeholder-color,#B6C0CC)]">—</span>
           )}
         </td>
       );
@@ -3551,7 +3554,7 @@ export function TicketTable({
        hover, because a truncated URL tells a reader nothing. */
     if (key === 'x_supportUri') {
       const uri = String((ticket as any).x_supportUri ?? '');
-      if (!uri || uri === '—') return <td className="px-4 py-3 whitespace-nowrap"><span className="text-[12px] text-[#B6C0CC]">—</span></td>;
+      if (!uri || uri === '—') return <td className="px-4 py-3 whitespace-nowrap"><span className="text-[12px] text-[color:var(--input-placeholder-color,#B6C0CC)]">—</span></td>;
       return (
         <td className="overflow-hidden px-4 py-3 whitespace-nowrap">
           <Tooltip>
@@ -3561,10 +3564,10 @@ export function TicketTable({
                 target="_blank"
                 rel="noreferrer"
                 onClick={(e) => e.stopPropagation()}
-                className="flex min-w-0 items-center gap-1.5 text-[12px] text-[#364658] decoration-[#94A3B8] decoration-dotted underline-offset-[3px] group-hover:underline"
+                className="flex min-w-0 items-center gap-1.5 text-[12px] text-[color:var(--detail-text,#364658)] decoration-[color:var(--detail-text-faint,#94A3B8)] decoration-dotted underline-offset-[3px] group-hover:underline"
               >
                 <span className="truncate">{uri.replace(/^https?:\/\//, '')}</span>
-                <ExternalLink size={11} className="flex-shrink-0 text-[#94A3B8]" />
+                <ExternalLink size={11} className="flex-shrink-0 text-[color:var(--detail-text-faint,#94A3B8)]" />
               </a>
             </TooltipTrigger>
             <TooltipContent className="max-w-[340px] text-wrap break-all">{uri}</TooltipContent>
@@ -3577,12 +3580,12 @@ export function TicketTable({
        CVE listing carries one per generation (x_cvss20Vector … x_cvss40Vector). */
     if (key.startsWith('x_cvss') && key.endsWith('Vector')) {
       const vec = String((ticket as any)[key] ?? '');
-      if (!vec || vec === '—') return <td className="px-4 py-3 whitespace-nowrap"><span className="text-[12px] text-[#B6C0CC]">—</span></td>;
+      if (!vec || vec === '—') return <td className="px-4 py-3 whitespace-nowrap"><span className="text-[12px] text-[color:var(--input-placeholder-color,#B6C0CC)]">—</span></td>;
       return (
         <td className="overflow-hidden px-4 py-3 whitespace-nowrap">
           <Tooltip>
             <TooltipTrigger asChild>
-              <span className="block truncate text-[12px] tracking-[-0.1px] text-[#364658]">{vec}</span>
+              <span className="block truncate text-[12px] tracking-[-0.1px] text-[color:var(--detail-text,#364658)]">{vec}</span>
             </TooltipTrigger>
             <TooltipContent className="max-w-[340px] text-wrap break-all">{vec}</TooltipContent>
           </Tooltip>
@@ -3593,7 +3596,7 @@ export function TicketTable({
        four advisory numbers in full is unreadable, and the count is the fact anyway. */
     if (key === 'x_exploitedCves' || key === 'x_otherCves' || key === 'x_resolvedCves') {
       const all = ((ticket as any)[key] as string[] | undefined) ?? [];
-      if (!all.length) return <td className="px-4 py-3 whitespace-nowrap"><span className="text-[12px] text-[#B6C0CC]">—</span></td>;
+      if (!all.length) return <td className="px-4 py-3 whitespace-nowrap"><span className="text-[12px] text-[color:var(--input-placeholder-color,#B6C0CC)]">—</span></td>;
       const shown = all.slice(0, 2);
       const rest = all.slice(2);
       return (
@@ -3604,12 +3607,12 @@ export function TicketTable({
                 "clickable record", and nothing here opens. The "+N" already used this fill,
                 so the whole cell now reads as one set. */}
             {shown.map((c) => (
-              <span key={c} className="inline-block rounded bg-[#F1F5F9] px-1.5 py-0.5 text-[11px] font-medium text-[#364658]">{c}</span>
+              <span key={c} className="inline-block rounded bg-[color:var(--detail-segment-active-bg,#F1F5F9)] px-1.5 py-0.5 text-[11px] font-medium text-[color:var(--detail-text,#364658)]">{c}</span>
             ))}
             {rest.length > 0 && (
               <Tooltip delayDuration={300}>
                 <TooltipTrigger asChild>
-                  <span className="inline-block cursor-default rounded bg-[#F1F5F9] px-1.5 py-0.5 text-[11px] font-medium text-[#64748B]">+{rest.length}</span>
+                  <span className="inline-block cursor-default rounded bg-[color:var(--detail-segment-active-bg,#F1F5F9)] px-1.5 py-0.5 text-[11px] font-medium text-[color:var(--detail-text-secondary,#64748B)]">+{rest.length}</span>
                 </TooltipTrigger>
                 <TooltipContent className="max-w-[280px] text-wrap">{rest.join(', ')}</TooltipContent>
               </Tooltip>
@@ -3621,12 +3624,12 @@ export function TicketTable({
     /* System health — the dot carries the state, the word names it. */
     if (key === 'x_health') {
       const v = String((ticket as any).x_health ?? '');
-      const col = v === 'Healthy' ? '#22C55E' : v === 'Warning' ? '#F59E0B' : v === 'Critical' ? '#DC2626' : '#94A3B8';
+      const col = v === 'Healthy' ? 'var(--green-50,#22C55E)' : v === 'Warning' ? 'var(--yellow-60,#F59E0B)' : v === 'Critical' ? 'var(--red-60,#DC2626)' : '#94A3B8';
       return (
         <td className="overflow-hidden px-4 py-3 whitespace-nowrap">
           <span className="flex items-center gap-2">
             <span className="size-2 flex-shrink-0 rounded-full" style={{ backgroundColor: col }} />
-            <span className={`truncate text-[12px] ${v && v !== 'Not reported' ? 'text-[#364658]' : 'text-[#94A3B8]'}`}>{v || 'Not reported'}</span>
+            <span className={`truncate text-[12px] ${v && v !== 'Not reported' ? 'text-[color:var(--detail-text,#364658)]' : 'text-[color:var(--detail-text-faint,#94A3B8)]'}`}>{v || 'Not reported'}</span>
           </span>
         </td>
       );
@@ -3634,7 +3637,7 @@ export function TicketTable({
     /* Tags — the chips the asset pages use, with the overflow behind a count. */
     if (key === 'x_tags') {
       const all = ((ticket as any).x_tags as string[] | undefined) ?? [];
-      if (!all.length) return <td className="px-4 py-3 whitespace-nowrap"><span className="text-[12px] text-[#B6C0CC]">—</span></td>;
+      if (!all.length) return <td className="px-4 py-3 whitespace-nowrap"><span className="text-[12px] text-[color:var(--input-placeholder-color,#B6C0CC)]">—</span></td>;
       const shown = all.slice(0, 2);
       const rest = all.slice(2);
       return (
@@ -3663,7 +3666,7 @@ export function TicketTable({
       const v = String((ticket as any)[key] ?? '').trim();
       return (
         <td className="px-4 py-3 whitespace-nowrap">
-          {v ? <span className={COUNT_CHIP}>{v}</span> : <span className="text-[12px] text-[#B6C0CC]">—</span>}
+          {v ? <span className={COUNT_CHIP}>{v}</span> : <span className="text-[12px] text-[color:var(--input-placeholder-color,#B6C0CC)]">—</span>}
         </td>
       );
     }
@@ -3673,7 +3676,7 @@ export function TicketTable({
       return (
         <td data-col="id" className="overflow-hidden px-4 py-3">
           <span
-            className="whitespace-nowrap inline-block rounded bg-[#e8f4fd] px-2 py-0.5 text-[12px] font-semibold text-[#3D8BD0] cursor-pointer hover:bg-[#d0e8f9] transition-colors"
+            className="whitespace-nowrap inline-block rounded bg-[color:var(--detail-pill-bg,#e8f4fd)] px-2 py-0.5 text-[12px] font-semibold text-[color:var(--detail-accent,#3D8BD0)] cursor-pointer hover:bg-[color:var(--neutral-lighter,#d0e8f9)] transition-colors"
             onClick={(e) => { e.stopPropagation(); openTicket(ticket); }}
           >
             {(ticket as any).x_ruleCode}
@@ -3699,8 +3702,8 @@ export function TicketTable({
             onPick={(label) => onUpdateTicket?.(ticket.id, { [key]: label } as Partial<Ticket>)}
           >
             <span className="flex min-w-0 items-center gap-2">
-              {withIcons && <span className="flex-shrink-0 text-[#6B7280]">{consumableTypeIcon(v)}</span>}
-              <span className="truncate text-[12px] text-[#4A5568]">{v || '—'}</span>
+              {withIcons && <span className="flex-shrink-0 text-[color:var(--detail-text-secondary,#6B7280)]">{consumableTypeIcon(v)}</span>}
+              <span className="truncate text-[12px] text-[color:var(--detail-text-secondary,#4A5568)]">{v || '—'}</span>
             </span>
           </InlineSelect>
         </td>
@@ -3715,7 +3718,7 @@ export function TicketTable({
         <td className="px-4 py-3 text-right whitespace-nowrap">
           {amount
             ? <span className={COUNT_CHIP}>{amount}</span>
-            : <span className="text-[12px] text-[#B6C0CC]">—</span>}
+            : <span className="text-[12px] text-[color:var(--input-placeholder-color,#B6C0CC)]">—</span>}
         </td>
       );
     }
@@ -3723,7 +3726,7 @@ export function TicketTable({
       const v = (ticket as any)[key];
       return (
         <td className="overflow-hidden truncate px-4 py-3 whitespace-nowrap">
-          <span className="text-[12px] tabular-nums text-[#364658]">
+          <span className="text-[12px] tabular-nums text-[color:var(--detail-text,#364658)]">
             {v === null || v === undefined || v === '' ? '—' : String(v)}
           </span>
         </td>
@@ -3748,7 +3751,7 @@ export function TicketTable({
                   </Tooltip>
                 )}
                 <span
-                  className="whitespace-nowrap inline-block rounded bg-[#e8f4fd] px-2 py-0.5 text-[12px] font-semibold text-[#3D8BD0] cursor-pointer hover:bg-[#d0e8f9] transition-colors"
+                  className="whitespace-nowrap inline-block rounded bg-[color:var(--detail-pill-bg,#e8f4fd)] px-2 py-0.5 text-[12px] font-semibold text-[color:var(--detail-accent,#3D8BD0)] cursor-pointer hover:bg-[color:var(--neutral-lighter,#d0e8f9)] transition-colors"
                   onMouseEnter={() => hoverPeekStart(ticket.id)}
                   onMouseLeave={hoverPeekEnd}
                   onClick={(e) => {
@@ -3764,7 +3767,7 @@ export function TicketTable({
         return (
               <td
                 data-col="subject"
-                className="relative cursor-pointer overflow-hidden px-4 py-3 text-[12px] text-[#364658]"
+                className="relative cursor-pointer overflow-hidden px-4 py-3 text-[12px] text-[color:var(--detail-text,#364658)]"
                 onClick={() => openTicket(ticket)}
               >
                 <span className="flex min-w-0 items-center gap-2">
@@ -3783,10 +3786,10 @@ export function TicketTable({
                   )}
                   {/* An opt-in tag before the name — Detected CVEs marks a zero-day here. */}
                   {(ticket as any).x_nameTag && (
-                    <span title={(ticket as any).x_nameTagTip} className="flex-shrink-0 rounded-sm bg-[#FEE4E2] px-1.5 py-px text-[10px] font-semibold text-[#912018]">{(ticket as any).x_nameTag}</span>
+                    <span title={(ticket as any).x_nameTagTip} className="flex-shrink-0 rounded-sm bg-[color:var(--detail-tag-danger-bg,#FEE4E2)] px-1.5 py-px text-[10px] font-semibold text-[color:var(--detail-tag-danger-text,#912018)]">{(ticket as any).x_nameTag}</span>
                   )}
                   {/* Unread rows read bold, Gmail-style. */}
-                  <span className={`min-w-0 flex-1 truncate decoration-[#94A3B8] decoration-dotted underline-offset-[3px] group-hover:underline ${ticket.unread ? 'font-semibold text-[#1E293B]' : 'font-medium'}`}>{ticket.subject}</span>
+                  <span className={`min-w-0 flex-1 truncate decoration-[color:var(--detail-text-faint,#94A3B8)] decoration-dotted underline-offset-[3px] group-hover:underline ${ticket.unread ? 'font-semibold text-[color:var(--page-text-color,#1E293B)]' : 'font-medium'}`}>{ticket.subject}</span>
                 </span>
                 {/* Row hover: the row itself opens the drawer, so this shortcut covers the
                     OTHER intent — read it beside the queue. A real <a> (not a button) so
@@ -3796,7 +3799,7 @@ export function TicketTable({
                     tooltip to measure, so Radix positioned its card at the top-left corner of
                     the window the first time you hovered. visibility:hidden keeps the rect
                     (and still blocks hit-testing) so the card opens on the icon. */}
-                <span className={`pointer-events-none invisible absolute inset-y-[2px] right-0 flex items-center pl-10 pr-4 group-hover:visible ${ticket.id === kbFocusId ? 'bg-gradient-to-l from-[#F5FAFF] via-[#F5FAFF] via-70% to-transparent' : 'bg-gradient-to-l from-[#f9fafb] via-[#f9fafb] via-70% to-transparent'}`}>
+                <span className={`pointer-events-none invisible absolute inset-y-[2px] right-0 flex items-center pl-10 pr-4 group-hover:visible ${ticket.id === kbFocusId ? 'bg-gradient-to-l from-[color:var(--detail-surface,#F5FAFF)] via-[color:var(--detail-surface,#F5FAFF)] via-70% to-transparent' : 'bg-gradient-to-l from-[color:var(--detail-surface,#f9fafb)] via-[color:var(--detail-surface,#f9fafb)] via-70% to-transparent'}`}>
                   <Tooltip delayDuration={300}>
                     <TooltipTrigger asChild>
                       <a
@@ -3804,7 +3807,7 @@ export function TicketTable({
                         target="_blank"
                         rel="noopener noreferrer"
                         onClick={(e) => e.stopPropagation()}
-                        className="pointer-events-auto inline-flex size-6 flex-shrink-0 items-center justify-center rounded border border-[#DFE5ED] bg-white text-[#64748B] transition-colors hover:border-[#C9D4E0] hover:bg-[#F5F7FA] hover:text-[#3D8BD0]"
+                        className="pointer-events-auto inline-flex size-6 flex-shrink-0 items-center justify-center rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text-secondary,#64748B)] transition-colors hover:border-[color:var(--border-color-hover,#C9D4E0)] hover:bg-[color:var(--detail-surface,#F5F7FA)] hover:text-[color:var(--detail-accent,#3D8BD0)]"
                       >
                         <ExternalLink size={13} />
                       </a>
@@ -3817,9 +3820,9 @@ export function TicketTable({
       case 'requester':
         if (locked('requester'))
           return (
-              <td className="overflow-hidden px-4 py-3 text-[12px] text-[#364658] whitespace-nowrap">
+              <td className="overflow-hidden px-4 py-3 text-[12px] text-[color:var(--detail-text,#364658)] whitespace-nowrap">
                 <span className="flex min-w-0 items-center gap-2">
-                  <span className="flex h-5 w-5 flex-shrink-0 items-center justify-center rounded bg-[#E67E22] text-[9px] font-medium text-white">
+                  <span className="flex h-5 w-5 flex-shrink-0 items-center justify-center rounded bg-[color:var(--orange-50,#E67E22)] text-[9px] font-medium text-[color:var(--on-fill,#fff)]">
                     {requesterAvatar(ticket.requester).initials}
                   </span>
                   <span className="truncate">{ticket.requester}</span>
@@ -3827,10 +3830,10 @@ export function TicketTable({
               </td>
           );
         return (
-              <td className="px-2 py-0 text-[12px] text-[#364658] whitespace-nowrap">
+              <td className="px-2 py-0 text-[12px] text-[color:var(--detail-text,#364658)] whitespace-nowrap">
                 <InlineSelect
                   user
-                  accent="#E67E22"
+                  accent="var(--orange-50,#E67E22)"
                   showUnassigned={false}
                   searchPlaceholder="Search requesters..."
                   options={REQUESTER_OPTIONS}
@@ -3838,10 +3841,10 @@ export function TicketTable({
                   onPick={(label) => onUpdateTicket?.(ticket.id, { requester: label })}
                 >
                   <span className="flex min-w-0 items-center gap-2">
-                    <span className="flex h-5 w-5 flex-shrink-0 items-center justify-center rounded bg-[#E67E22] text-[9px] font-medium text-white">
+                    <span className="flex h-5 w-5 flex-shrink-0 items-center justify-center rounded bg-[color:var(--orange-50,#E67E22)] text-[9px] font-medium text-[color:var(--on-fill,#fff)]">
                       {requesterAvatar(ticket.requester).initials}
                     </span>
-                    <span className="truncate text-[12px] text-[#364658]">{ticket.requester}</span>
+                    <span className="truncate text-[12px] text-[color:var(--detail-text,#364658)]">{ticket.requester}</span>
                   </span>
                 </InlineSelect>
               </td>
@@ -3850,13 +3853,13 @@ export function TicketTable({
         const who = (
           <span className="flex min-w-0 items-center gap-2">
             {ticket.assignedTo.name === 'Unassigned' ? (
-              <span className="size-5 flex-shrink-0 rounded-full border-2 border-dashed border-[#9CA3AF]" />
+              <span className="size-5 flex-shrink-0 rounded-full border-2 border-dashed border-[color:var(--border-color-hover,#9CA3AF)]" />
             ) : (
-              <span className="flex h-5 w-5 flex-shrink-0 items-center justify-center rounded bg-[#3D8BD0] text-[9px] font-medium text-white">
+              <span className="flex h-5 w-5 flex-shrink-0 items-center justify-center rounded bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] text-[9px] font-medium text-[color:var(--on-fill,#fff)]">
                 {ticket.assignedTo.initials}
               </span>
             )}
-            <span className="truncate text-[12px] text-[#364658]">{ticket.assignedTo.name}</span>
+            <span className="truncate text-[12px] text-[color:var(--detail-text,#364658)]">{ticket.assignedTo.name}</span>
           </span>
         );
         /* Read-only where the module says so — an article's AUTHOR is who wrote it, not a
@@ -3897,10 +3900,10 @@ export function TicketTable({
               <td className="overflow-hidden px-4 py-3 whitespace-nowrap">
                 <span className="flex min-w-0 items-center gap-2">
                   <span className="size-2 flex-shrink-0 rounded-full" style={{ backgroundColor: sDot }} />
-                  <span className="truncate text-[12px] text-[#4A5568]">{ticket.status}</span>
+                  <span className="truncate text-[12px] text-[color:var(--detail-text-secondary,#4A5568)]">{ticket.status}</span>
                   {/* Opt-in tag after the status word (e.g. the NEW mark on a paused deployment). */}
                   {(ticket as any).x_statusTag && (
-                    <span className="flex-shrink-0 rounded bg-[#FEF3C7] px-1.5 py-px text-[10px] font-semibold text-[#B45309]">{(ticket as any).x_statusTag}</span>
+                    <span className="flex-shrink-0 rounded bg-[color:var(--detail-tag-warning-bg,#FEF3C7)] px-1.5 py-px text-[10px] font-semibold text-[color:var(--detail-tag-warning-text,#B45309)]">{(ticket as any).x_statusTag}</span>
                   )}
                 </span>
               </td>
@@ -3910,7 +3913,7 @@ export function TicketTable({
                 <InlineSelect options={sOpts} value={ticket.status} onPick={(label) => onUpdateTicket?.(ticket.id, { status: label as Ticket['status'] })}>
                   <span className="flex min-w-0 items-center gap-2">
                     <span className="size-2 flex-shrink-0 rounded-full" style={{ backgroundColor: sDot }} />
-                    <span className="truncate text-[12px] text-[#4A5568]">{ticket.status}</span>
+                    <span className="truncate text-[12px] text-[color:var(--detail-text-secondary,#4A5568)]">{ticket.status}</span>
                   </span>
                 </InlineSelect>
               </td>
@@ -3922,7 +3925,7 @@ export function TicketTable({
                 <InlineSelect options={PRIORITY_OPTIONS} value={ticket.priority} onPick={(label) => onUpdateTicket?.(ticket.id, { priority: label as Ticket['priority'] })}>
                   <span className="flex min-w-0 items-center gap-2">
                     <span className="size-2 flex-shrink-0 rounded-full" style={{ backgroundColor: priorityColor(ticket.priority) }} />
-                    <span className="truncate text-[12px] text-[#4A5568]">{ticket.priority}</span>
+                    <span className="truncate text-[12px] text-[color:var(--detail-text-secondary,#4A5568)]">{ticket.priority}</span>
                   </span>
                 </InlineSelect>
               </td>
@@ -3932,8 +3935,8 @@ export function TicketTable({
               <td className="px-2 py-0 whitespace-nowrap">
                 <InlineSelect options={ASSET_TYPE_CELL_OPTIONS} menuWidth={230} value={ticket.assetType} onPick={(label) => onUpdateTicket?.(ticket.id, { assetType: label } as Partial<Ticket>)}>
                   <span className="flex min-w-0 items-center gap-2">
-                    <span className="flex-shrink-0 text-[#6B7280]">{assetTypeIcon(ticket.assetType ?? '')}</span>
-                    <span className="truncate text-[12px] text-[#4A5568]">{ticket.assetType ?? '—'}</span>
+                    <span className="flex-shrink-0 text-[color:var(--detail-text-secondary,#6B7280)]">{assetTypeIcon(ticket.assetType ?? '')}</span>
+                    <span className="truncate text-[12px] text-[color:var(--detail-text-secondary,#4A5568)]">{ticket.assetType ?? '—'}</span>
                   </span>
                 </InlineSelect>
               </td>
@@ -3941,13 +3944,13 @@ export function TicketTable({
       case 'hostName':
         return (
               <td className="overflow-hidden truncate px-4 py-3 whitespace-nowrap">
-                <span className="text-[12px] text-[#364658]">{ticket.hostName ?? '—'}</span>
+                <span className="text-[12px] text-[color:var(--detail-text,#364658)]">{ticket.hostName ?? '—'}</span>
               </td>
         );
       case 'ipAddress':
         return (
               <td className="overflow-hidden truncate px-4 py-3 whitespace-nowrap">
-                <span className="text-[12px] tabular-nums text-[#364658]">{ticket.ipAddress ?? '—'}</span>
+                <span className="text-[12px] tabular-nums text-[color:var(--detail-text,#364658)]">{ticket.ipAddress ?? '—'}</span>
               </td>
         );
       case 'usedBy': {
@@ -3986,7 +3989,7 @@ export function TicketTable({
                 >
                   {ticket.usedByLabel ? (
                     <span className="inline-flex min-w-0 max-w-full items-center gap-1.5">
-                      <span className="min-w-0 truncate rounded bg-[#F1F5F9] px-2 py-0.5 text-[12px] text-[#364658]">
+                      <span className="min-w-0 truncate rounded bg-[color:var(--detail-segment-active-bg,#F1F5F9)] px-2 py-0.5 text-[12px] text-[color:var(--detail-text,#364658)]">
                         {ticket.usedByLabel}
                       </span>
                       {extra > 0 && (() => {
@@ -3996,7 +3999,7 @@ export function TicketTable({
                         return (
                           <Tooltip>
                             <TooltipTrigger asChild>
-                              <span className="flex-shrink-0 cursor-default rounded bg-[#F1F5F9] px-1.5 py-0.5 text-[11px] font-medium tabular-nums text-[#64748B]">
+                              <span className="flex-shrink-0 cursor-default rounded bg-[color:var(--detail-segment-active-bg,#F1F5F9)] px-1.5 py-0.5 text-[11px] font-medium tabular-nums text-[color:var(--detail-text-secondary,#64748B)]">
                                 +{extra}
                               </span>
                             </TooltipTrigger>
@@ -4005,7 +4008,7 @@ export function TicketTable({
                                 {shown.map((n) => (
                                   <div key={n}>{n}</div>
                                 ))}
-                                {more > 0 && <div className="text-white/70">+{more} more</div>}
+                                {more > 0 && <div className="text-[color:var(--on-fill,#fff)]/70">+{more} more</div>}
                               </div>
                             </TooltipContent>
                           </Tooltip>
@@ -4013,7 +4016,7 @@ export function TicketTable({
                       })()}
                     </span>
                   ) : (
-                    <span className="text-[12px] text-[#B6C2D1]">—</span>
+                    <span className="text-[12px] text-[color:var(--input-placeholder-color,#B6C2D1)]">—</span>
                   )}
                 </MultiUserSelect>
               </td>
@@ -4025,7 +4028,7 @@ export function TicketTable({
                 {/* The module's OWN groups where it names them (the CMDB's five teams),
                     so the menu can never offer a group the column does not use. */}
                 <InlineSelect options={moduleGroupOptions ?? ASSET_GROUP_CELL_OPTIONS} menuWidth={320} value={ticket.managedByGroup} onPick={(label) => onUpdateTicket?.(ticket.id, { managedByGroup: label } as Partial<Ticket>)}>
-                  <span className="truncate text-[12px] text-[#4A5568]">{ticket.managedByGroup ?? '—'}</span>
+                  <span className="truncate text-[12px] text-[color:var(--detail-text-secondary,#4A5568)]">{ticket.managedByGroup ?? '—'}</span>
                 </InlineSelect>
               </td>
         );
@@ -4062,13 +4065,13 @@ export function TicketTable({
                   <span className="flex items-center gap-1.5">
                     {/* Update the asset behind the approval first — it leads the rail
                         because it is the one action taken BEFORE deciding. */}
-                    {act('Asset Update', IconAssetUpdate, 'asset-update', 'border-[#99F6E4] bg-[#F0FDFA] text-[#0F766E] hover:bg-[#CCFBF1]')}
-                    {act('Approve', Check, 'approve', 'border-[#BBF7D0] bg-[#F0FDF4] text-[#15803D] hover:bg-[#DCFCE7]')}
-                    {act('Reject', X, 'reject', 'border-[#FECACA] bg-[#FEF2F2] text-[#B42318] hover:bg-[#FEE2E2]')}
-                    {act('Refer back', CornerUpLeft, 'refer', 'border-[#FDE68A] bg-[#FFFBEB] text-[#B45309] hover:bg-[#FEF3C7]')}
+                    {act('Asset Update', IconAssetUpdate, 'asset-update', 'border-[color:var(--green-20,#99F6E4)] bg-[color:var(--detail-tag-success-bg,#F0FDFA)] text-[color:var(--detail-tag-success-text,#0F766E)] hover:bg-[color:var(--detail-tag-success-bg,#CCFBF1)]')}
+                    {act('Approve', Check, 'approve', 'border-[color:var(--green-20,#BBF7D0)] bg-[color:var(--detail-tag-success-bg,#F0FDF4)] text-[color:var(--detail-tag-success-text,#15803D)] hover:bg-[color:var(--detail-tag-success-bg,#DCFCE7)]')}
+                    {act('Reject', X, 'reject', 'border-[color:var(--red-20,#FECACA)] bg-[color:var(--detail-tag-danger-bg,#FEF2F2)] text-[color:var(--detail-tag-danger-text,#B42318)] hover:bg-[color:var(--detail-tag-danger-bg,#FEE2E2)]')}
+                    {act('Refer back', CornerUpLeft, 'refer', 'border-[color:var(--yellow-30,#FDE68A)] bg-[color:var(--detail-tag-warning-bg,#FFFBEB)] text-[color:var(--detail-tag-warning-text,#B45309)] hover:bg-[color:var(--detail-tag-warning-bg,#FEF3C7)]')}
                   </span>
                 ) : (
-                  <span className="text-[12px] text-[#B6C2D1]">—</span>
+                  <span className="text-[12px] text-[color:var(--input-placeholder-color,#B6C2D1)]">—</span>
                 )}
               </td>
         );
@@ -4076,7 +4079,7 @@ export function TicketTable({
       case 'serialNo':
         return (
               <td className="overflow-hidden truncate px-4 py-3 whitespace-nowrap">
-                <span className="text-[12px] tabular-nums text-[#64748B]">{ticket.serialNo ?? '—'}</span>
+                <span className="text-[12px] tabular-nums text-[color:var(--detail-text-secondary,#64748B)]">{ticket.serialNo ?? '—'}</span>
               </td>
         );
       case 'changeType': {
@@ -4086,11 +4089,11 @@ export function TicketTable({
                 <InlineSelect options={TYPE_OPTS} value={v ?? undefined} onPick={(label) => onUpdateTicket?.(ticket.id, { changeType: label } as Partial<Ticket>)}>
                   {v ? (
                     <span className="flex min-w-0 items-center gap-2">
-                      <span className="size-2 flex-shrink-0 rounded-full" style={{ backgroundColor: TYPE_OPTS.find((o) => o.label === v)?.color ?? '#94A3B8' }} />
-                      <span className="truncate text-[12px] text-[#4A5568]">{v}</span>
+                      <span className="size-2 flex-shrink-0 rounded-full" style={{ backgroundColor: TYPE_OPTS.find((o) => o.label === v)?.color ?? 'var(--neutral-light,#94A3B8)' }} />
+                      <span className="truncate text-[12px] text-[color:var(--detail-text-secondary,#4A5568)]">{v}</span>
                     </span>
                   ) : (
-                    <span className="text-[12px] text-[#B6C2D1]">---</span>
+                    <span className="text-[12px] text-[color:var(--input-placeholder-color,#B6C2D1)]">---</span>
                   )}
                 </InlineSelect>
               </td>
@@ -4103,11 +4106,11 @@ export function TicketTable({
                 <InlineSelect options={CHANGE_RISK_OPTIONS} value={v ?? undefined} onPick={(label) => onUpdateTicket?.(ticket.id, { changeRisk: label } as Partial<Ticket>)}>
                   {v ? (
                     <span className="flex min-w-0 items-center gap-2">
-                      <span className="size-2 flex-shrink-0 rounded-full" style={{ backgroundColor: CHANGE_RISK_OPTIONS.find((o) => o.label === v)?.color ?? '#94A3B8' }} />
-                      <span className="truncate text-[12px] text-[#4A5568]">{v}</span>
+                      <span className="size-2 flex-shrink-0 rounded-full" style={{ backgroundColor: CHANGE_RISK_OPTIONS.find((o) => o.label === v)?.color ?? 'var(--neutral-light,#94A3B8)' }} />
+                      <span className="truncate text-[12px] text-[color:var(--detail-text-secondary,#4A5568)]">{v}</span>
                     </span>
                   ) : (
-                    <span className="text-[12px] text-[#B6C2D1]">---</span>
+                    <span className="text-[12px] text-[color:var(--input-placeholder-color,#B6C2D1)]">---</span>
                   )}
                 </InlineSelect>
               </td>
@@ -4116,7 +4119,7 @@ export function TicketTable({
       case 'created':
         return (
               <td className="overflow-hidden truncate px-4 py-3 whitespace-nowrap">
-                <span className="text-[12px] text-[#364658]">{formatDateTime(ticket.createdBy)}</span>
+                <span className="text-[12px] text-[color:var(--detail-text,#364658)]">{formatDateTime(ticket.createdBy)}</span>
               </td>
         );
       case 'impact': {
@@ -4126,7 +4129,7 @@ export function TicketTable({
                 <InlineSelect options={IMPACT_OPTIONS} value={iv} onPick={(label) => onUpdateTicket?.(ticket.id, { impact: label } as Partial<Ticket>)}>
                   <span className="flex min-w-0 items-center gap-2">
                     <span className="size-2 flex-shrink-0 rounded-full" style={{ backgroundColor: impactColor(iv) }} />
-                    <span className="truncate text-[12px] text-[#4A5568]">{iv}</span>
+                    <span className="truncate text-[12px] text-[color:var(--detail-text-secondary,#4A5568)]">{iv}</span>
                   </span>
                 </InlineSelect>
               </td>
@@ -4140,19 +4143,19 @@ export function TicketTable({
           <td className="overflow-hidden whitespace-nowrap px-4 py-3">
             <span className="flex items-center gap-1">
               {shown.map((tag) => (
-                <span key={tag} className="max-w-[120px] truncate rounded bg-[#F1F5F9] px-2 py-0.5 text-[11px] font-medium text-[#475569]">
+                <span key={tag} className="max-w-[120px] truncate rounded bg-[color:var(--detail-segment-active-bg,#F1F5F9)] px-2 py-0.5 text-[11px] font-medium text-[color:var(--detail-text-secondary,#475569)]">
                   {tag}
                 </span>
               ))}
               {extra > 0 && (
                 <Tooltip delayDuration={200}>
                   <TooltipTrigger asChild>
-                    <span className="flex-shrink-0 cursor-default rounded bg-[#F1F5F9] px-1.5 py-0.5 text-[11px] font-semibold text-[#475569]">+{extra}</span>
+                    <span className="flex-shrink-0 cursor-default rounded bg-[color:var(--detail-segment-active-bg,#F1F5F9)] px-1.5 py-0.5 text-[11px] font-semibold text-[color:var(--detail-text-secondary,#475569)]">+{extra}</span>
                   </TooltipTrigger>
                   <TooltipContent className="text-wrap">
                     <div className="flex max-w-[220px] flex-wrap gap-1 py-0.5">
                       {tags.map((tag) => (
-                        <span key={tag} className="rounded bg-white/15 px-2 py-0.5 text-[11px]">{tag}</span>
+                        <span key={tag} className="rounded bg-[color:var(--page-background-color,#fff)]/15 px-2 py-0.5 text-[11px]">{tag}</span>
                       ))}
                     </div>
                   </TooltipContent>
@@ -4167,7 +4170,7 @@ export function TicketTable({
         const v = extraValue(key, ticket);
         return (
           <td className="overflow-hidden truncate whitespace-nowrap px-4 py-3 text-[12px]">
-            <span className={v === '---' ? 'text-[#B6C2D1]' : 'text-[#4A5568]'}>{v}</span>
+            <span className={v === '---' ? 'text-[color:var(--input-placeholder-color,#B6C2D1)]' : 'text-[color:var(--detail-text-secondary,#4A5568)]'}>{v}</span>
           </td>
         );
       }
@@ -4178,7 +4181,7 @@ export function TicketTable({
     breached: 'SLA Breached', due: 'Due Soon', ok: 'On Track', done: 'Met',
   };
   const SLA_GROUP_COLOR: Record<string, string> = {
-    'SLA Breached': '#E74C3C', 'Due Soon': '#F39C12', 'On Track': '#27AE60', Met: '#64748B',
+    'SLA Breached': 'var(--red-65,#E74C3C)', 'Due Soon': 'var(--orange-50,#F39C12)', 'On Track': 'var(--green-50,#27AE60)', Met: '#64748B',
   };
   // What VALUE a row contributes when grouped by a column; catalog columns use their
   // derived cell value, so grouping works for every column the same way.
@@ -4238,7 +4241,7 @@ export function TicketTable({
   // The band shows the value in its column's own visual language.
   const groupBand = (colKey: string, value: string) => {
     const label = value === '---' ? 'No value' : value;
-    const text = 'text-[12px] font-semibold text-[#364658]';
+    const text = 'text-[12px] font-semibold text-[color:var(--detail-text,#364658)]';
     if (colKey === 'status') {
       return <span className={`inline-flex items-center gap-1.5 ${text}`}><span className="size-2 rounded-full" style={{ backgroundColor: statusColor(value) }} />{label}</span>;
     }
@@ -4249,10 +4252,10 @@ export function TicketTable({
       return <span className={`inline-flex items-center gap-1.5 ${text}`}><span className="size-2 rounded-full" style={{ backgroundColor: priorityColor(value) }} />{label}</span>;
     }
     if (colKey === 'assignee' || colKey === 'requester' || colKey === 'closedBy' || colKey === 'resolvedBy' || colKey === 'lastUpdatedBy' || colKey === 'createdByUser') {
-      const accent = colKey === 'requester' ? '#E67E22' : '#3D8BD0';
+      const accent = colKey === 'requester' ? 'var(--orange-50,#E67E22)' : 'var(--detail-accent,#3D8BD0)';
       return (
         <span className={`inline-flex items-center gap-1.5 ${text}`}>
-          <span className="flex h-5 w-5 flex-shrink-0 items-center justify-center rounded text-[9px] font-medium text-white" style={{ backgroundColor: accent }}>
+          <span className="flex h-5 w-5 flex-shrink-0 items-center justify-center rounded text-[9px] font-medium text-[color:var(--on-fill,#fff)]" style={{ backgroundColor: accent }}>
             {requesterAvatar(label).initials}
           </span>
           {label}
@@ -4260,7 +4263,7 @@ export function TicketTable({
       );
     }
     if (colKey === 'dueStatus') {
-      return <span className={`inline-flex items-center gap-1.5 ${text}`}><span className="size-2 rounded-full" style={{ backgroundColor: SLA_GROUP_COLOR[value] ?? '#94A3B8' }} />{label}</span>;
+      return <span className={`inline-flex items-center gap-1.5 ${text}`}><span className="size-2 rounded-full" style={{ backgroundColor: SLA_GROUP_COLOR[value] ?? 'var(--neutral-light,#94A3B8)' }} />{label}</span>;
     }
     return <span className={text}>{label}</span>;
   };
@@ -4296,13 +4299,13 @@ export function TicketTable({
       groupBlocks.push({ key: k, colKey: groupBy, all: arr, slice, page, pages, start: start + 1, end: start + slice.length });
     }
   }
-  const groupArrowBtn = 'flex h-8 w-8 items-center justify-center rounded-md text-[#64748B] transition-colors hover:bg-[#F3F4F6] hover:text-[#364658] disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent disabled:hover:text-[#64748B]';
+  const groupArrowBtn = 'flex h-8 w-8 items-center justify-center rounded-md text-[color:var(--detail-text-secondary,#64748B)] transition-colors hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)] hover:text-[color:var(--detail-text,#364658)] disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent disabled:hover:text-[color:var(--detail-text-secondary,#64748B)]';
   const colGroupJSX = (
     <colgroup>
       <col style={{ width: CHECK_W }} />
       {displayMeta.map((m) =>
         m.col ? (
-          <col key={m.col.key} style={{ width: fitted[m.ri], backgroundColor: dragCol === m.col.key ? '#F5F7FA' : undefined }} />
+          <col key={m.col.key} style={{ width: fitted[m.ri], backgroundColor: dragCol === m.col.key ? 'var(--detail-surface,#F5F7FA)' : undefined }} />
         ) : (
           <col key="__ph" style={{ width: PH_W }} />
         ),
@@ -4438,17 +4441,17 @@ export function TicketTable({
   const emptyState = (
     <div className="flex min-h-[380px] items-center justify-center px-6 py-10">
       <div className="text-center">
-        <div className="mb-4 inline-flex size-16 items-center justify-center rounded-full bg-[#F5F7FA]">
+        <div className="mb-4 inline-flex size-16 items-center justify-center rounded-full bg-[color:var(--detail-surface,#F5F7FA)]">
           {emptyFiltered ? (
-            <SearchX className="size-8 text-[#7B8FA5]" />
+            <SearchX className="size-8 text-[color:var(--detail-text-muted,#7B8FA5)]" />
           ) : (
-            <Inbox className="size-8 text-[#7B8FA5]" />
+            <Inbox className="size-8 text-[color:var(--detail-text-muted,#7B8FA5)]" />
           )}
         </div>
-        <h3 className="mb-2 text-[14px] font-semibold text-[#364658]">
+        <h3 className="mb-2 text-[14px] font-semibold text-[color:var(--detail-text,#364658)]">
           {emptyFiltered ? `No matching ${noun}s` : `No ${noun}s yet`}
         </h3>
-        <p className="mx-auto mb-4 max-w-md text-[13px] text-[#7B8FA5]">
+        <p className="mx-auto mb-4 max-w-md text-[13px] text-[color:var(--detail-text-muted,#7B8FA5)]">
           {emptyFiltered
             ? 'Nothing matches the current search and filters. Try different keywords, or widen the filters.'
             : `New ${noun}s will show up here as soon as they are created.`}
@@ -4456,7 +4459,7 @@ export function TicketTable({
         {emptyFiltered && onClearFilters && (
           <button
             onClick={onClearFilters}
-            className="inline-flex items-center gap-2 rounded border border-[#DFE5ED] bg-white px-3 py-2 text-sm font-medium text-[#364658] transition-colors hover:border-[#3D8BD0] hover:bg-[#F5F7FA]"
+            className="inline-flex items-center gap-2 rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-3 py-2 text-sm font-medium text-[color:var(--detail-text,#364658)] transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)] hover:bg-[color:var(--detail-surface,#F5F7FA)]"
           >
             <X size={15} />
             Clear search & filters
@@ -4474,20 +4477,20 @@ export function TicketTable({
        and keyboard focus still win — they are about what you are doing now. */
     const unreadColor = ticket.unread
       ? !ticket.lastMsg?.from || ticket.lastMsg.from === ticket.requester
-        ? '#E67E22'
-        : '#3D8BD0'
+        ? 'var(--orange-50,#E67E22)'
+        : 'var(--detail-accent,#3D8BD0)'
       : null;
     const tinted = !!unreadColor && !picked && !kbFocus;
     return (
             <tr
               key={ticket.id}
               data-row-id={ticket.id}
-              style={unreadColor ? ({ ['--row-tint' as string]: `${unreadColor}0D` } as React.CSSProperties) : undefined}
-              className={`group scroll-mt-11 scroll-mb-1 border-b border-[#F1F5F9] transition-colors ${kbFocus ? 'bg-[#F5FAFF] [outline:1px_solid_#3D8BD0] [outline-offset:-1px]' : picked ? 'bg-[#f9fafb]' : `${tinted ? 'bg-[var(--row-tint)]' : ''} hover:bg-[#f9fafb]`}`}
+              style={unreadColor ? ({ ['--row-tint' as string]: `color-mix(in srgb, ${unreadColor} 5%, transparent)` } as React.CSSProperties) : undefined}
+              className={`group scroll-mt-11 scroll-mb-1 border-b border-[color:var(--detail-border-soft,#F1F5F9)] transition-colors ${kbFocus ? 'bg-[color:var(--detail-surface,#F5FAFF)] [outline:1px_solid_var(--detail-accent,#3D8BD0)] [outline-offset:-1px]' : picked ? 'bg-[color:var(--detail-surface,#f9fafb)]' : `${tinted ? 'bg-[var(--row-tint)]' : ''} hover:bg-[color:var(--detail-surface,#f9fafb)]`}`}
             >
-              <td className={`relative py-3 ${GUTTER_PAD} ${frozenIdx >= 0 ? `sticky left-0 z-20 ${kbFocus ? 'bg-[#F5FAFF]' : picked ? 'bg-[#f9fafb]' : 'bg-[var(--row-tint,#fff)] group-hover:bg-[#f9fafb]'}` : ''}`}>
+              <td className={`relative py-3 ${GUTTER_PAD} ${frozenIdx >= 0 ? `sticky left-0 z-20 ${kbFocus ? 'bg-[color:var(--detail-surface,#F5FAFF)]' : picked ? 'bg-[color:var(--detail-surface,#f9fafb)]' : 'bg-[var(--row-tint,#fff)] group-hover:bg-[color:var(--detail-surface,#f9fafb)]'}` : ''}`}>
                 {/* Left accent — keeps a picked row obvious while scanning down the grid. */}
-                {picked && <span className="absolute inset-y-0 left-0 w-[3px] bg-[#DFE5ED]" />}
+                {picked && <span className="absolute inset-y-0 left-0 w-[3px] bg-[color:var(--neutral-lighter,#DFE5ED)]" />}
                 {/* Unread dot — the row has new replies waiting. It sits in the gutter
                     BEFORE the checkbox (absolute, so the checkbox stays aligned with the
                     header's select-all) and reads down the column like a mail client;
@@ -4497,7 +4500,7 @@ export function TicketTable({
                 {!!ticket.unread && (() => {
                   const from = ticket.lastMsg?.from;
                   const fromRequester = !from || from === ticket.requester;
-                  const color = fromRequester ? '#E67E22' : '#3D8BD0';
+                  const color = fromRequester ? 'var(--orange-50,#E67E22)' : 'var(--detail-accent,#3D8BD0)';
                   return (
                     <Tooltip delayDuration={200}>
                       <TooltipTrigger asChild>
@@ -4506,8 +4509,8 @@ export function TicketTable({
                           style={{
                             backgroundColor: color,
                             /* Ring + halo take the dot's own hue at low alpha. */
-                            ['--dot-ring' as string]: `${color}33`,
-                            ['--dot-pulse' as string]: `${color}66`,
+                            ['--dot-ring' as string]: `color-mix(in srgb, ${color} 20%, transparent)`,
+                            ['--dot-pulse' as string]: `color-mix(in srgb, ${color} 40%, transparent)`,
                           } as React.CSSProperties}
                         />
                       </TooltipTrigger>
@@ -4526,12 +4529,12 @@ export function TicketTable({
                     checked={picked}
                     onChange={(e) => onSelectTicket(ticket.id, e.target.checked)}
                     onClick={(e) => e.stopPropagation()}
-                    className="cursor-pointer rounded border-[#d1d5db] accent-[#3D8BD0] focus:ring-[#3D8BD0] focus:ring-offset-0"
+                    className="cursor-pointer rounded border-[color:var(--detail-border,#d1d5db)] accent-[color:var(--detail-accent,#3D8BD0)] focus:ring-[color:var(--detail-accent,#3D8BD0)] focus:ring-offset-0"
                   />
                 )}
               </td>
               {displayMeta.map((m) => {
-                if (!m.col) return <td key="__ph" className="bg-[#FAFBFC]" />;
+                if (!m.col) return <td key="__ph" className="bg-[color:var(--detail-surface,#FAFBFC)]" />;
                 const c = m.col;
                 const ci = m.ri;
                 const raw = renderCell(c.key, ticket);
@@ -4572,7 +4575,7 @@ export function TicketTable({
         if (dragOver.after) x += fitted[ti];
         return (
           <span
-            className="pointer-events-none absolute inset-y-0 z-20 w-[3px] rounded-full bg-[#3D8BD0] shadow-[0_0_0_3px_rgba(61,139,208,0.18)]"
+            className="pointer-events-none absolute inset-y-0 z-20 w-[3px] rounded-full bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] shadow-[0_0_0_3px_rgba(61,139,208,0.18)]"
             style={{ left: x - 1 }}
           />
         );
@@ -4583,22 +4586,22 @@ export function TicketTable({
         {/* Grouped view: each group repeats the headings, so the common header hides. */}
         {!groupBy && (
         <thead>
-          <tr className="bg-white">
-            <th className={`sticky top-[var(--tb,0px)] z-30 shadow-[inset_0_-1px_0_#E5E7EB,0_2px_4px_rgba(16,24,40,0.06)] bg-white py-2.5 ${GUTTER_PAD} text-left ${frozenIdx >= 0 ? 'left-0 z-[35]' : ''}`}>
+          <tr className="bg-[color:var(--page-background-color,#fff)]">
+            <th className={`sticky top-[var(--tb,0px)] z-30 shadow-[inset_0_-1px_0_#E5E7EB,0_2px_4px_rgba(16,24,40,0.06)] bg-[color:var(--page-background-color,#fff)] py-2.5 ${GUTTER_PAD} text-left ${frozenIdx >= 0 ? 'left-0 z-[35]' : ''}`}>
               {!hideSelection && (
                 <input
                   type="checkbox"
                   checked={allSelected}
                   onChange={(e) => onSelectAll(e.target.checked)}
-                  className="h-3.5 w-3.5 cursor-pointer rounded border-[#d1d5db] accent-[#3D8BD0] focus:ring-[#3D8BD0] focus:ring-offset-0"
+                  className="h-3.5 w-3.5 cursor-pointer rounded border-[color:var(--detail-border,#d1d5db)] accent-[color:var(--detail-accent,#3D8BD0)] focus:ring-[color:var(--detail-accent,#3D8BD0)] focus:ring-offset-0"
                 />
               )}
             </th>
             {displayMeta.map((m) => {
               if (!m.col) {
                 return (
-                  <th key="__ph" id="ph-col-th" className="sticky top-[var(--tb,0px)] z-30 shadow-[inset_0_-1px_0_#E5E7EB,0_2px_4px_rgba(16,24,40,0.06)] bg-[#F8FAFC] px-4 py-2.5 text-left">
-                    <span className="text-[12px] font-medium italic text-[#94A3B8]">New column</span>
+                  <th key="__ph" id="ph-col-th" className="sticky top-[var(--tb,0px)] z-30 shadow-[inset_0_-1px_0_#E5E7EB,0_2px_4px_rgba(16,24,40,0.06)] bg-[color:var(--detail-surface,#F8FAFC)] px-4 py-2.5 text-left">
+                    <span className="text-[12px] font-medium italic text-[color:var(--detail-text-faint,#94A3B8)]">New column</span>
                   </th>
                 );
               }
@@ -4640,10 +4643,10 @@ export function TicketTable({
                     : undefined
                 }
                 title={c.label}
-                className={`${TH} ${c.align === 'right' ? 'text-right' : c.align === 'center' ? 'text-center' : ''} ${ci <= frozenIdx ? 'z-[35]' : ''} ${dragCol === c.key ? 'opacity-40' : ''} ${dragCol && dragCol !== c.key && dragOver?.key === c.key ? 'bg-[#EBF5FF]' : menuCol?.key === c.key ? 'bg-[#F1F5F9]' : 'bg-white'}`}
+                className={`${TH} ${c.align === 'right' ? 'text-right' : c.align === 'center' ? 'text-center' : ''} ${ci <= frozenIdx ? 'z-[35]' : ''} ${dragCol === c.key ? 'opacity-40' : ''} ${dragCol && dragCol !== c.key && dragOver?.key === c.key ? 'bg-[color:var(--detail-pill-bg,#EBF5FF)]' : menuCol?.key === c.key ? 'bg-[color:var(--detail-segment-active-bg,#F1F5F9)]' : 'bg-[color:var(--page-background-color,#fff)]'}`}
               >
                 {/* Grip — the "you can drag this" affordance, revealed on hover. */}
-                <GripVertical size={12} className="pointer-events-none absolute left-[3px] top-1/2 -translate-y-1/2 text-[#9CA3AF] opacity-0 transition-opacity group-hover/th:opacity-100" />
+                <GripVertical size={12} className="pointer-events-none absolute left-[3px] top-1/2 -translate-y-1/2 text-[color:var(--detail-text-faint,#9CA3AF)] opacity-0 transition-opacity group-hover/th:opacity-100" />
                 {/* A right-aligned column's heading sits over its digits, not away from them. */}
                 <span className={`flex items-center gap-0.5 overflow-hidden ${c.align === 'right' ? 'justify-end' : c.align === 'center' ? 'justify-center' : ''}`}>
                   {/* The heading truncates rather than setting the column's width — the
@@ -4667,7 +4670,7 @@ export function TicketTable({
           {tickets.map((ticket) => renderTicketRow(ticket))}
           {tickets.length === 0 && (
             <tr>
-              <td colSpan={cols.length + 2} className="bg-white">{emptyState}</td>
+              <td colSpan={cols.length + 2} className="bg-[color:var(--page-background-color,#fff)]">{emptyState}</td>
             </tr>
           )}
         </tbody>
@@ -4703,14 +4706,14 @@ export function TicketTable({
                 return (
                   <div
                     className={`sticky left-0 top-[var(--tb,0px)] z-40 flex items-center gap-3 px-6 transition-colors duration-500 ${
-                      ai ? 'py-2.5 hover:bg-[#F5F7FA]' : 'h-12'
-                    } ${flashGroup === g.key ? 'bg-[#EBF5FF]' : 'bg-white'}`}
+                      ai ? 'py-2.5 hover:bg-[color:var(--detail-surface,#F5F7FA)]' : 'h-12'
+                    } ${flashGroup === g.key ? 'bg-[color:var(--detail-pill-bg,#EBF5FF)]' : 'bg-[color:var(--page-background-color,#fff)]'}`}
                   >
                     <button
                       onClick={toggle}
-                      className={`flex min-w-0 items-center gap-2 rounded px-1.5 py-1 text-left transition-colors ${ai ? 'flex-1' : 'hover:bg-[#F5F7FA]'}`}
+                      className={`flex min-w-0 items-center gap-2 rounded px-1.5 py-1 text-left transition-colors ${ai ? 'flex-1' : 'hover:bg-[color:var(--detail-surface,#F5F7FA)]'}`}
                     >
-                      <ChevronDown size={14} className={`mt-px flex-shrink-0 self-start text-[#9CA3AF] transition-transform ${isCollapsed ? '-rotate-90' : ''}`} />
+                      <ChevronDown size={14} className={`mt-px flex-shrink-0 self-start text-[color:var(--detail-text-faint,#9CA3AF)] transition-transform ${isCollapsed ? '-rotate-90' : ''}`} />
                       {ai ? (
                         /* The sparkle sits OUTSIDE the text column, so title and summary share
                            one left edge by construction. A padding offset can't be right here:
@@ -4720,12 +4723,12 @@ export function TicketTable({
                           <AiSparkle size={13} className="mt-[3px] flex-shrink-0" />
                           <span className="min-w-0 flex-1">
                             <span className="flex items-center gap-2">
-                              <span className="truncate text-[13px] font-semibold text-[#1E293B]">{g.key}</span>
-                              <span className="flex-shrink-0 rounded-sm bg-[#F1F5F9] px-1.5 py-0.5 text-[11px] font-semibold tabular-nums text-[#64748B]">
+                              <span className="truncate text-[13px] font-semibold text-[color:var(--page-text-color,#1E293B)]">{g.key}</span>
+                              <span className="flex-shrink-0 rounded-sm bg-[color:var(--detail-segment-active-bg,#F1F5F9)] px-1.5 py-0.5 text-[11px] font-semibold tabular-nums text-[color:var(--detail-text-secondary,#64748B)]">
                                 {g.all.length}
                               </span>
                             </span>
-                            <span className="mt-0.5 block truncate text-[12px] font-normal text-[#7B8FA5]">
+                            <span className="mt-0.5 block truncate text-[12px] font-normal text-[color:var(--detail-text-muted,#7B8FA5)]">
                               {sim ? SIM_SUMMARY.get(g.key) : axis?.summary({ key: g.key, all: g.all }, noun)}
                             </span>
                           </span>
@@ -4733,7 +4736,7 @@ export function TicketTable({
                       ) : (
                         <>
                           {groupBand(g.colKey, g.key)}
-                          <span className="text-[12px] font-medium text-[#94A3B8]">{g.all.length}</span>
+                          <span className="text-[12px] font-medium text-[color:var(--detail-text-faint,#94A3B8)]">{g.all.length}</span>
                         </>
                       )}
                     </button>
@@ -4749,12 +4752,12 @@ export function TicketTable({
                             toast.success(`Merging ${g.all.length} requests into one`);
                           }}
                           style={{
-                            background: 'linear-gradient(white, white) padding-box, linear-gradient(90deg, #4CB1FE 0%, #731EFB 41.49%, #F911E3 100%) border-box',
+                            background: 'linear-gradient(var(--page-background-color,#fff), var(--page-background-color,#fff)) padding-box, linear-gradient(90deg, #4CB1FE 0%, #731EFB 41.49%, #F911E3 100%) border-box',
                             border: '1px solid transparent',
                           }}
-                          className="inline-flex h-8 items-center gap-1.5 rounded px-3 text-[12px] font-medium text-[#364658] transition-all duration-200 hover:text-[#3D8BD0] hover:shadow-sm"
+                          className="inline-flex h-8 items-center gap-1.5 rounded px-3 text-[12px] font-medium text-[color:var(--detail-text,#364658)] transition-all duration-200 hover:text-[color:var(--detail-accent,#3D8BD0)] hover:shadow-sm"
                         >
-                          <GitMerge size={13} className="text-[#7B8FA5]" />
+                          <GitMerge size={13} className="text-[color:var(--detail-text-muted,#7B8FA5)]" />
                           Merge requests
                         </button>
                         <button
@@ -4764,11 +4767,11 @@ export function TicketTable({
                           }}
                           style={{
                             background:
-                              'linear-gradient(90deg, rgba(76, 177, 254, 0.08) 0%, rgba(115, 30, 251, 0.08) 41.49%, rgba(249, 17, 227, 0.08) 100%), #FFF',
+                              'linear-gradient(90deg, rgba(76, 177, 254, 0.08) 0%, rgba(115, 30, 251, 0.08) 41.49%, rgba(249, 17, 227, 0.08$1, var(--page-background-color,#fff)',
                           }}
-                          className="inline-flex h-8 items-center gap-1.5 rounded px-3 text-[12px] font-medium text-[#364658] transition-all duration-200 hover:text-[#3D8BD0] hover:shadow-sm"
+                          className="inline-flex h-8 items-center gap-1.5 rounded px-3 text-[12px] font-medium text-[color:var(--detail-text,#364658)] transition-all duration-200 hover:text-[color:var(--detail-accent,#3D8BD0)] hover:shadow-sm"
                         >
-                          <TriangleAlert size={13} className="text-[#731EFB]" />
+                          <TriangleAlert size={13} className="text-[color:var(--purple-90,#731EFB)]" />
                           Create problem
                         </button>
                       </span>
@@ -4782,7 +4785,7 @@ export function TicketTable({
                   {/* The group header sticks just under the title (h-12 = 48px). */}
                   <thead>
                     <tr>
-                      <th className={`sticky top-[calc(var(--tb,0px)+48px)] shadow-[inset_0_-1px_0_#E5E7EB,0_2px_4px_rgba(16,24,40,0.06)] bg-white py-1.5 ${GUTTER_PAD} text-left ${frozenIdx >= 0 ? 'left-0 z-30' : 'z-20'}`}>
+                      <th className={`sticky top-[calc(var(--tb,0px)+48px)] shadow-[inset_0_-1px_0_#E5E7EB,0_2px_4px_rgba(16,24,40,0.06)] bg-[color:var(--page-background-color,#fff)] py-1.5 ${GUTTER_PAD} text-left ${frozenIdx >= 0 ? 'left-0 z-30' : 'z-20'}`}>
                         {!hideSelection && (
                           <input
                             type="checkbox"
@@ -4790,7 +4793,7 @@ export function TicketTable({
                             onChange={(e) => g.all.forEach((t) => onSelectTicket(t.id, e.target.checked))}
                             onClick={(e) => e.stopPropagation()}
                             title="Select all in this group"
-                            className="h-3.5 w-3.5 cursor-pointer rounded border-[#d1d5db] accent-[#3D8BD0]"
+                            className="h-3.5 w-3.5 cursor-pointer rounded border-[color:var(--detail-border,#d1d5db)] accent-[color:var(--detail-accent,#3D8BD0)]"
                           />
                         )}
                       </th>
@@ -4829,9 +4832,9 @@ export function TicketTable({
                               setMenuCol({ key: m.col!.key, left: r.left, bottom: r.bottom });
                             }}
                             title={m.col.label}
-                            className={`group/gh sticky top-[calc(var(--tb,0px)+48px)] shadow-[inset_0_-1px_0_#E5E7EB,0_2px_4px_rgba(16,24,40,0.06)] cursor-grab select-none whitespace-nowrap px-4 py-1.5 text-left text-[11px] font-semibold uppercase tracking-wide text-[#64748B] transition-colors hover:bg-[#F7F9FB] hover:text-[#364658] ${m.col.align === 'right' ? 'text-right' : m.col.align === 'center' ? 'text-center' : ''} ${m.ri >= 0 && m.ri <= frozenIdx ? 'z-30' : 'z-20'} ${dragCol === m.col.key ? 'opacity-40' : ''} ${dragCol && dragCol !== m.col.key && dragOver?.key === m.col.key ? 'bg-[#EBF5FF]' : menuCol?.key === m.col.key ? 'bg-[#F1F5F9]' : 'bg-white'}`}
+                            className={`group/gh sticky top-[calc(var(--tb,0px)+48px)] shadow-[inset_0_-1px_0_#E5E7EB,0_2px_4px_rgba(16,24,40,0.06)] cursor-grab select-none whitespace-nowrap px-4 py-1.5 text-left text-[11px] font-semibold uppercase tracking-wide text-[color:var(--detail-text-secondary,#64748B)] transition-colors hover:bg-[color:var(--detail-surface,#F7F9FB)] hover:text-[color:var(--detail-text,#364658)] ${m.col.align === 'right' ? 'text-right' : m.col.align === 'center' ? 'text-center' : ''} ${m.ri >= 0 && m.ri <= frozenIdx ? 'z-30' : 'z-20'} ${dragCol === m.col.key ? 'opacity-40' : ''} ${dragCol && dragCol !== m.col.key && dragOver?.key === m.col.key ? 'bg-[color:var(--detail-pill-bg,#EBF5FF)]' : menuCol?.key === m.col.key ? 'bg-[color:var(--detail-segment-active-bg,#F1F5F9)]' : 'bg-[color:var(--page-background-color,#fff)]'}`}
                           >
-                            <GripVertical size={12} className="pointer-events-none absolute left-[3px] top-1/2 -translate-y-1/2 text-[#9CA3AF] opacity-0 transition-opacity group-hover/gh:opacity-100" />
+                            <GripVertical size={12} className="pointer-events-none absolute left-[3px] top-1/2 -translate-y-1/2 text-[color:var(--detail-text-faint,#9CA3AF)] opacity-0 transition-opacity group-hover/gh:opacity-100" />
                             <span className={`flex items-center gap-0.5 overflow-hidden ${m.col.align === 'right' ? 'justify-end' : m.col.align === 'center' ? 'justify-center' : ''}`}>
                               {/* Truncates like the flat header — the width belongs to the
                                   column's content, not to the length of its name. */}
@@ -4840,12 +4843,12 @@ export function TicketTable({
                             </span>
                           </th>
                         ) : (
-                          <th key="__ph" data-ph-col className="sticky top-[calc(var(--tb,0px)+48px)] z-20 shadow-[inset_0_-1px_0_#E5E7EB,0_2px_4px_rgba(16,24,40,0.06)] whitespace-nowrap bg-white px-4 py-1.5 text-left text-[11px] font-medium italic text-[#94A3B8]">
+                          <th key="__ph" data-ph-col className="sticky top-[calc(var(--tb,0px)+48px)] z-20 shadow-[inset_0_-1px_0_#E5E7EB,0_2px_4px_rgba(16,24,40,0.06)] whitespace-nowrap bg-[color:var(--page-background-color,#fff)] px-4 py-1.5 text-left text-[11px] font-medium italic text-[color:var(--detail-text-faint,#94A3B8)]">
                             New column
                           </th>
                         ),
                       )}
-                      <th className="sticky top-[calc(var(--tb,0px)+48px)] z-20 shadow-[inset_0_-1px_0_#E5E7EB,0_2px_4px_rgba(16,24,40,0.06)] bg-white" />
+                      <th className="sticky top-[calc(var(--tb,0px)+48px)] z-20 shadow-[inset_0_-1px_0_#E5E7EB,0_2px_4px_rgba(16,24,40,0.06)] bg-[color:var(--page-background-color,#fff)]" />
                     </tr>
                   </thead>
                   <tbody>{g.slice.map((t) => renderTicketRow(t))}</tbody>
@@ -4856,17 +4859,17 @@ export function TicketTable({
                   {/* Like the group header: the count pins left and the controls pin right, so
                       only the grid between them moves when you scroll sideways. */}
                   <div className="flex flex-wrap items-center justify-between gap-3 py-1 pl-6 pr-4">
-                    <span className="sticky left-11 z-10 bg-white text-[12px] text-[#64748B] tabular-nums">
-                      Showing <span className="font-medium text-[#364658]">{g.start}–{g.end}</span> of{' '}
-                      <span className="font-medium text-[#364658]">{g.all.length}</span>
+                    <span className="sticky left-11 z-10 bg-[color:var(--page-background-color,#fff)] text-[12px] text-[color:var(--detail-text-secondary,#64748B)] tabular-nums">
+                      Showing <span className="font-medium text-[color:var(--detail-text,#364658)]">{g.start}–{g.end}</span> of{' '}
+                      <span className="font-medium text-[color:var(--detail-text,#364658)]">{g.all.length}</span>
                     </span>
-                    <div className="sticky right-4 z-10 flex items-center gap-4 bg-white pl-4">
+                    <div className="sticky right-4 z-10 flex items-center gap-4 bg-[color:var(--page-background-color,#fff)] pl-4">
                       <div className="flex items-center gap-2">
-                        <span className="whitespace-nowrap text-[12px] text-[#64748B]">Rows per page</span>
+                        <span className="whitespace-nowrap text-[12px] text-[color:var(--detail-text-secondary,#64748B)]">Rows per page</span>
                         <select
                           value={groupPageSize}
                           onChange={(e) => { setGroupPageSize(Number(e.target.value)); setGroupPages({}); }}
-                          className="app-select h-8 cursor-pointer rounded border border-transparent bg-[#F7F9FB] pl-2.5 text-[12px] font-medium text-[#364658] transition-colors hover:bg-[#F1F5F9] focus:border-[#3D8BD0] focus:outline-none focus:ring-1 focus:ring-[#3D8BD0]"
+                          className="app-select h-8 cursor-pointer rounded border border-transparent bg-[color:var(--detail-surface,#F7F9FB)] pl-2.5 text-[12px] font-medium text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--detail-segment-active-bg,#F1F5F9)] focus:border-[color:var(--detail-accent,#3D8BD0)] focus:outline-none focus:ring-1 focus:ring-[color:var(--detail-accent,#3D8BD0)]"
                         >
                           {[5, 10, 15, 25].map((n) => (
                             <option key={n} value={n}>{n}</option>
@@ -4883,13 +4886,13 @@ export function TicketTable({
                               key={p}
                               onClick={() => go(p)}
                               aria-current={g.page === p ? 'page' : undefined}
-                              className={`flex h-8 min-w-8 items-center justify-center rounded px-2 text-[12px] tabular-nums transition-colors ${g.page === p ? 'bg-[#EBF5FF] font-semibold text-[#3D8BD0]' : 'font-medium text-[#64748B] hover:bg-[#F3F4F6] hover:text-[#364658]'}`}
+                              className={`flex h-8 min-w-8 items-center justify-center rounded px-2 text-[12px] tabular-nums transition-colors ${g.page === p ? 'bg-[color:var(--detail-pill-bg,#EBF5FF)] font-semibold text-[color:var(--detail-accent,#3D8BD0)]' : 'font-medium text-[color:var(--detail-text-secondary,#64748B)] hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)] hover:text-[color:var(--detail-text,#364658)]'}`}
                             >
                               {p}
                             </button>
                           ))
                         ) : (
-                          <span className="px-1 text-[12px] text-[#64748B]">Page {g.page} of {g.pages}</span>
+                          <span className="px-1 text-[12px] text-[color:var(--detail-text-secondary,#64748B)]">Page {g.page} of {g.pages}</span>
                         )}
                         <button onClick={() => go(g.page + 1)} disabled={g.page === g.pages} title="Next page" className={groupArrowBtn}>
                           <ChevronRight size={16} />
@@ -4958,18 +4961,18 @@ export function TicketTable({
           <div
             ref={phPickerRef}
             style={{ position: 'fixed', top: phRect.bottom + 4, left: Math.min(phRect.left, window.innerWidth - 272), width: 264 }}
-            className="app-menu z-[9999] flex max-h-[340px] flex-col overflow-hidden rounded-lg border border-[#DFE5ED] bg-white shadow-xl"
+            className="app-menu z-[9999] flex max-h-[340px] flex-col overflow-hidden rounded-lg border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] shadow-xl"
           >
-            <div className="border-b border-[#F0F2F5] px-3 pb-2 pt-2.5">
+            <div className="border-b border-[color:var(--detail-border-soft,#F0F2F5)] px-3 pb-2 pt-2.5">
               <div className="relative">
-                <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-[#9CA3AF]" />
+                <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-[color:var(--detail-text-faint,#9CA3AF)]" />
                 <input
                   autoFocus
                   value={phQ}
                   onChange={(e) => setPhQ(e.target.value)}
                   onKeyDown={(e) => { if (e.key === 'Escape') setInsertAt(null); }}
                   placeholder="Search columns..."
-                  className="w-full rounded border border-[#E5E7EB] bg-[#F9FAFB] py-2 pl-9 pr-3 text-[13px] text-[#364658] placeholder:text-[#9CA3AF] focus:border-transparent focus:outline-none focus:ring-2 focus:ring-[#3D8BD0]"
+                  className="w-full rounded border border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--detail-surface,#F9FAFB)] py-2 pl-9 pr-3 text-[13px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:border-transparent focus:outline-none focus:ring-2 focus:ring-[color:var(--detail-accent,#3D8BD0)]"
                 />
               </div>
             </div>
@@ -4977,21 +4980,21 @@ export function TicketTable({
               const avail = CATALOG.filter((cc) => !colOrder.includes(cc.key) && cc.label.toLowerCase().includes(phQ.trim().toLowerCase()));
               return (
                 <>
-                  <div className="px-3 pb-1 pt-2 text-[11px] font-semibold uppercase tracking-wide text-[#7B8FA5]">Available · {avail.length}</div>
+                  <div className="px-3 pb-1 pt-2 text-[11px] font-semibold uppercase tracking-wide text-[color:var(--detail-text-muted,#7B8FA5)]">Available · {avail.length}</div>
                   <div className="min-h-0 flex-1 overflow-y-auto px-1.5 pb-1.5">
                     {avail.length ? (
                       avail.map((cc) => (
                         <button
                           key={cc.key}
                           onClick={() => commitInsert(cc.key)}
-                          className="group/ph flex w-full items-center gap-2 rounded px-2 py-1.5 text-left transition-colors hover:bg-[#F5F7FA]"
+                          className="group/ph flex w-full items-center gap-2 rounded px-2 py-1.5 text-left transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]"
                         >
-                          <span className="min-w-0 flex-1 truncate text-[13px] text-[#364658]">{cc.label}</span>
-                          <Plus size={14} className="flex-shrink-0 text-[#3D8BD0] opacity-0 transition-opacity group-hover/ph:opacity-100" />
+                          <span className="min-w-0 flex-1 truncate text-[13px] text-[color:var(--detail-text,#364658)]">{cc.label}</span>
+                          <Plus size={14} className="flex-shrink-0 text-[color:var(--detail-accent,#3D8BD0)] opacity-0 transition-opacity group-hover/ph:opacity-100" />
                         </button>
                       ))
                     ) : (
-                      <div className="px-3 py-6 text-center text-[12px] text-[#94A3B8]">No columns found</div>
+                      <div className="px-3 py-6 text-center text-[12px] text-[color:var(--detail-text-faint,#94A3B8)]">No columns found</div>
                     )}
                   </div>
                 </>
@@ -5033,24 +5036,24 @@ export function TicketTable({
           <div
             style={{ top: confirmDel.top, left: confirmDel.left }}
             onMouseDown={(e) => e.stopPropagation()}
-            className="fixed z-[9999] w-[300px] rounded-lg border border-[#DFE5ED] bg-white p-4 shadow-xl"
+            className="fixed z-[9999] w-[300px] rounded-lg border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] p-4 shadow-xl"
           >
             <div className="flex gap-2.5">
-              <TriangleAlert size={17} className="mt-px flex-shrink-0 text-[#F58518]" />
-              <p className="text-[13px] leading-[1.5] text-[#364658]">
+              <TriangleAlert size={17} className="mt-px flex-shrink-0 text-[color:var(--orange-50,#F58518)]" />
+              <p className="text-[13px] leading-[1.5] text-[color:var(--detail-text,#364658)]">
                 Are you sure you want to delete this {noun}?
               </p>
             </div>
             <div className="mt-4 flex justify-end gap-2">
               <button
                 onClick={() => setConfirmDel(null)}
-                className="h-8 rounded border border-[#DFE5ED] bg-white px-3 text-[13px] font-medium text-[#364658] transition-colors hover:bg-[#F5F7FA]"
+                className="h-8 rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-3 text-[13px] font-medium text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]"
               >
                 Cancel
               </button>
               <button
                 onClick={() => { onRowAction?.(confirmDel.ticket, 'delete'); setConfirmDel(null); }}
-                className="h-8 rounded bg-[#B42318] px-4 text-[13px] font-medium text-white transition-colors hover:bg-[#9A1D14]"
+                className="h-8 rounded bg-[color:var(--red-70-fill,#B42318)] px-4 text-[13px] font-medium text-[color:var(--on-fill,#fff)] transition-colors hover:bg-[color:var(--red-70-fill,#9A1D14)]"
               >
                 Yes
               </button>
@@ -5063,7 +5066,7 @@ export function TicketTable({
           <div
             style={{ top: rowMenu.top, left: Math.max(8, rowMenu.left) }}
             onMouseDown={(e) => e.stopPropagation()}
-            className="app-menu fixed z-[9999] w-[190px] rounded-lg border border-[#DFE5ED] bg-white py-1 shadow-xl"
+            className="app-menu fixed z-[9999] w-[190px] rounded-lg border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] py-1 shadow-xl"
           >
             {(((rowMenu.ticket as any).x_cpPolicy
               ? [['Clone', <Copy size={15} />, 'duplicate']]
@@ -5074,25 +5077,25 @@ export function TicketTable({
               <button
                 key={label}
                 onClick={() => { onRowAction?.(rowMenu.ticket, action); setRowMenu(null); }}
-                className="flex w-full items-center gap-2.5 px-3 py-2 text-left text-[13px] text-[#364658] transition-colors hover:bg-[#F9FAFB]"
+                className="flex w-full items-center gap-2.5 px-3 py-2 text-left text-[13px] text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F9FAFB)]"
               >
-                <span className="flex-shrink-0 text-[#64748B]">{icon}</span>
+                <span className="flex-shrink-0 text-[color:var(--detail-text-secondary,#64748B)]">{icon}</span>
                 <span className="flex-1 truncate">{label}</span>
               </button>
             ))}
-            <div className="my-1 border-t border-[#F1F5F9]" />
+            <div className="my-1 border-t border-[color:var(--detail-border-soft,#F1F5F9)]" />
             {/* A compliance policy is archived, never deleted (Zeni, 3 Nov 2026). */}
             {(rowMenu.ticket as any).x_cpPolicy ? (
               <button
                 onClick={() => { onRowAction?.(rowMenu.ticket, 'archive'); setRowMenu(null); }}
-                className="flex w-full items-center gap-2.5 px-3 py-2 text-left text-[13px] text-[#364658] transition-colors hover:bg-[#F9FAFB]"
+                className="flex w-full items-center gap-2.5 px-3 py-2 text-left text-[13px] text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F9FAFB)]"
               >
-                <span className="flex-shrink-0 text-[#64748B]">{(rowMenu.ticket as any).x_archived ? <ArchiveRestore size={15} /> : <Archive size={15} />}</span>
+                <span className="flex-shrink-0 text-[color:var(--detail-text-secondary,#64748B)]">{(rowMenu.ticket as any).x_archived ? <ArchiveRestore size={15} /> : <Archive size={15} />}</span>
                 <span className="flex-1 truncate">{(rowMenu.ticket as any).x_archived ? 'Unarchive' : 'Archive'}</span>
               </button>
             ) : <button
               onClick={(e) => { const t = rowMenu.ticket; setRowMenu(null); askDelete(t, e.currentTarget as HTMLElement); }}
-              className="flex w-full items-center gap-2.5 px-3 py-2 text-left text-[13px] text-[#B42318] transition-colors hover:bg-[#FEF3F2]"
+              className="flex w-full items-center gap-2.5 px-3 py-2 text-left text-[13px] text-[color:var(--detail-tag-danger-text,#B42318)] transition-colors hover:bg-[color:var(--detail-tag-danger-bg,#FEF3F2)]"
             >
               <Trash2 size={15} className="flex-shrink-0" />
               <span className="flex-1 truncate">Delete</span>
@@ -5140,15 +5143,15 @@ export function TicketPeekCard({
       ref={cardRef}
       onMouseEnter={onHold}
       onMouseLeave={onEnd}
-      className="app-menu fixed z-[9990] w-[520px] overflow-hidden rounded-lg border border-[#CBD5E1] bg-white shadow-xl"
+      className="app-menu fixed z-[9990] w-[520px] overflow-hidden rounded-lg border border-[color:var(--detail-border,#CBD5E1)] bg-[color:var(--page-background-color,#fff)] shadow-xl"
       style={{ top: pos?.top ?? -9999, left: pos?.left ?? -9999 }}
     >
       <div className="px-4 pb-3.5 pt-3.5">
         <div className="flex items-center gap-2">
-          <span className="text-[11px] font-medium text-[#94A3B8]">{t.id}</span>
+          <span className="text-[11px] font-medium text-[color:var(--detail-text-faint,#94A3B8)]">{t.id}</span>
           <Tooltip delayDuration={200}>
             <TooltipTrigger asChild>
-              <span className="inline-flex h-[22px] flex-shrink-0 items-center gap-1.5 rounded border border-[#E5E7EB] px-1.5 text-[11px] text-[#364658]">
+              <span className="inline-flex h-[22px] flex-shrink-0 items-center gap-1.5 rounded border border-[color:var(--detail-border,#E5E7EB)] px-1.5 text-[11px] text-[color:var(--detail-text,#364658)]">
                 <span className="size-1.5 flex-shrink-0 rounded-full" style={{ backgroundColor: statusColor(t.status) }} />
                 {t.status}
               </span>
@@ -5157,7 +5160,7 @@ export function TicketPeekCard({
           </Tooltip>
           <Tooltip delayDuration={200}>
             <TooltipTrigger asChild>
-              <span className="inline-flex h-[22px] flex-shrink-0 items-center gap-1.5 rounded border border-[#E5E7EB] px-1.5 text-[11px] text-[#364658]">
+              <span className="inline-flex h-[22px] flex-shrink-0 items-center gap-1.5 rounded border border-[color:var(--detail-border,#E5E7EB)] px-1.5 text-[11px] text-[color:var(--detail-text,#364658)]">
                 <span className="size-1.5 flex-shrink-0 rounded-full" style={{ backgroundColor: priorityColor(t.priority) }} />
                 {t.priority}
               </span>
@@ -5169,7 +5172,7 @@ export function TicketPeekCard({
             {/* Corner avatar, calendar-card style — name lives in its tooltip. */}
             <Tooltip delayDuration={200}>
               <TooltipTrigger asChild>
-                <span className={`flex size-5 flex-shrink-0 items-center justify-center rounded text-[9px] font-semibold text-white ${t.assignedTo.name ? 'bg-[#3D8BD0]' : 'bg-[#9CA3AF]'}`}>
+                <span className={`flex size-5 flex-shrink-0 items-center justify-center rounded text-[9px] font-semibold text-[color:var(--on-fill,#fff)] ${t.assignedTo.name ? 'bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)]' : 'bg-[color:var(--neutral-light,#9CA3AF)]'}`}>
                   {t.assignedTo.initials || 'UA'}
                 </span>
               </TooltipTrigger>
@@ -5177,12 +5180,12 @@ export function TicketPeekCard({
             </Tooltip>
           </span>
         </div>
-        <div className="mt-2.5 text-[13px] font-semibold leading-snug text-[#1E293B]">{t.subject}</div>
+        <div className="mt-2.5 text-[13px] font-semibold leading-snug text-[color:var(--page-text-color,#1E293B)]">{t.subject}</div>
         {aiView ? (
           <>
             <div className="mt-3 flex items-center gap-1.5">
               <AiSparkle size={13} />
-              <span className="text-[11px] font-semibold uppercase tracking-wide text-[#8B5CF6]">AI Analysis</span>
+              <span className="text-[11px] font-semibold uppercase tracking-wide text-[color:var(--purple-60,#8B5CF6)]">AI Analysis</span>
             </div>
             <div className="relative mt-2 overflow-hidden rounded-lg p-3">
               <span
@@ -5190,21 +5193,21 @@ export function TicketPeekCard({
                 style={{ opacity: 0.045, background: 'linear-gradient(90deg,#4CB1FE 0%,#731EFB 41.49%,#F911E3 100%)' }}
               />
               <div className="relative flex items-start gap-2">
-                <span className="mt-px flex size-5 flex-shrink-0 items-center justify-center rounded bg-white">
-                  <CircleCheck size={12} className="text-[#8B5CF6]" />
+                <span className="mt-px flex size-5 flex-shrink-0 items-center justify-center rounded bg-[color:var(--page-background-color,#fff)]">
+                  <CircleCheck size={12} className="text-[color:var(--purple-60,#8B5CF6)]" />
                 </span>
                 <div className="min-w-0">
-                  <div className="text-[11px] font-semibold text-[#8B5CF6]">Analysis</div>
-                  <p className="mt-0.5 text-[12px] leading-relaxed text-[#364658]">{ai.analysis}</p>
+                  <div className="text-[11px] font-semibold text-[color:var(--purple-60,#8B5CF6)]">Analysis</div>
+                  <p className="mt-0.5 text-[12px] leading-relaxed text-[color:var(--detail-text,#364658)]">{ai.analysis}</p>
                 </div>
               </div>
               <div className="relative mt-2.5 flex items-start gap-2">
-                <span className="mt-px flex size-5 flex-shrink-0 items-center justify-center rounded bg-white">
-                  <Lightbulb size={12} className="text-[#8B5CF6]" />
+                <span className="mt-px flex size-5 flex-shrink-0 items-center justify-center rounded bg-[color:var(--page-background-color,#fff)]">
+                  <Lightbulb size={12} className="text-[color:var(--purple-60,#8B5CF6)]" />
                 </span>
                 <div className="min-w-0">
-                  <div className="text-[11px] font-semibold text-[#8B5CF6]">Resolution</div>
-                  <p className="mt-0.5 text-[12px] leading-relaxed text-[#364658]">{ai.resolution}</p>
+                  <div className="text-[11px] font-semibold text-[color:var(--purple-60,#8B5CF6)]">Resolution</div>
+                  <p className="mt-0.5 text-[12px] leading-relaxed text-[color:var(--detail-text,#364658)]">{ai.resolution}</p>
                 </div>
               </div>
             </div>
@@ -5212,48 +5215,48 @@ export function TicketPeekCard({
         ) : (
           <>
         <div className="mt-3 flex items-center gap-2">
-          <span className="flex size-5 flex-shrink-0 items-center justify-center rounded bg-[#E67E22] text-[9px] font-semibold text-white">{requesterAvatar(t.requester).initials || '–'}</span>
-          <span className="text-[12px] font-semibold text-[#364658]">{t.requester || 'Unknown requester'}</span>
-          <span className="min-w-0 truncate text-[12px] text-[#6b7280]">
-            Created at {createdStr} ({daysAgo} days ago) via <span className="font-medium text-[#364658]">Email</span>
+          <span className="flex size-5 flex-shrink-0 items-center justify-center rounded bg-[color:var(--orange-50,#E67E22)] text-[9px] font-semibold text-[color:var(--on-fill,#fff)]">{requesterAvatar(t.requester).initials || '–'}</span>
+          <span className="text-[12px] font-semibold text-[color:var(--detail-text,#364658)]">{t.requester || 'Unknown requester'}</span>
+          <span className="min-w-0 truncate text-[12px] text-[color:var(--detail-text-secondary,#6b7280)]">
+            Created at {createdStr} ({daysAgo} days ago) via <span className="font-medium text-[color:var(--detail-text,#364658)]">Email</span>
           </span>
         </div>
-        <p className="mt-2 text-[12px] leading-relaxed text-[#364658] line-clamp-3">{describeSubject(t.subject).short}</p>
+        <p className="mt-2 text-[12px] leading-relaxed text-[color:var(--detail-text,#364658)] line-clamp-3">{describeSubject(t.subject).short}</p>
         {total > 0 && (
           <div className="mt-3 flex items-center gap-2.5">
-            <span className="inline-flex flex-shrink-0 items-center gap-1.5 text-[11px] font-medium text-[#64748B]">
+            <span className="inline-flex flex-shrink-0 items-center gap-1.5 text-[11px] font-medium text-[color:var(--detail-text-secondary,#64748B)]">
               <ListChecks size={13} />
               Tasks
             </span>
-            <div className="h-1 min-w-0 flex-1 overflow-hidden rounded-full bg-[#EEF1F4]">
-              <div className="h-full rounded-full bg-[#22A06B]" style={{ width: `${Math.round((done / total) * 100)}%` }} />
+            <div className="h-1 min-w-0 flex-1 overflow-hidden rounded-full bg-[color:var(--detail-segment-active-bg,#EEF1F4)]">
+              <div className="h-full rounded-full bg-[color:var(--green-60-fill,#22A06B)]" style={{ width: `${Math.round((done / total) * 100)}%` }} />
             </div>
-            <span className={`flex-shrink-0 text-[11px] font-semibold ${done >= total ? 'text-[#22A06B]' : 'text-[#364658]'}`}>
+            <span className={`flex-shrink-0 text-[11px] font-semibold ${done >= total ? 'text-[color:var(--green-60,#22A06B)]' : 'text-[color:var(--detail-text,#364658)]'}`}>
               {done}/{total}
             </span>
           </div>
         )}
         {!!t.unread && t.lastMsg && (
-          <div className="mt-3 flex items-start gap-2 rounded bg-[#F8FAFC] px-2.5 py-2">
-            <span className="mt-0.5 flex size-5 flex-shrink-0 items-center justify-center rounded-full bg-white">
-              <MessageSquare size={11} className="text-[#3D8BD0]" />
+          <div className="mt-3 flex items-start gap-2 rounded bg-[color:var(--detail-surface,#F8FAFC)] px-2.5 py-2">
+            <span className="mt-0.5 flex size-5 flex-shrink-0 items-center justify-center rounded-full bg-[color:var(--page-background-color,#fff)]">
+              <MessageSquare size={11} className="text-[color:var(--detail-accent,#3D8BD0)]" />
             </span>
             <div className="min-w-0 flex-1">
-              <div className="text-[12px] font-semibold text-[#1E293B]">{t.unread} new message{t.unread === 1 ? '' : 's'}</div>
-              <p className="mt-0.5 text-[11px] leading-snug text-[#64748B] line-clamp-2">
-                <span className="font-medium text-[#364658]">{t.lastMsg.from}:</span> {t.lastMsg.snippet}
+              <div className="text-[12px] font-semibold text-[color:var(--page-text-color,#1E293B)]">{t.unread} new message{t.unread === 1 ? '' : 's'}</div>
+              <p className="mt-0.5 text-[11px] leading-snug text-[color:var(--detail-text-secondary,#64748B)] line-clamp-2">
+                <span className="font-medium text-[color:var(--detail-text,#364658)]">{t.lastMsg.from}:</span> {t.lastMsg.snippet}
               </p>
             </div>
           </div>
         )}
         {t.approval && (
-          <div className="mt-3 flex items-center gap-2 rounded bg-[#FFF7EB] px-2.5 py-2">
-            <span className="flex size-5 flex-shrink-0 items-center justify-center rounded-full bg-white">
-              <UserCheck size={11} className="text-[#F39C12]" />
+          <div className="mt-3 flex items-center gap-2 rounded bg-[color:var(--detail-tag-warning-bg,#FFF7EB)] px-2.5 py-2">
+            <span className="flex size-5 flex-shrink-0 items-center justify-center rounded-full bg-[color:var(--page-background-color,#fff)]">
+              <UserCheck size={11} className="text-[color:var(--orange-50,#F39C12)]" />
             </span>
             <p className="min-w-0 truncate text-[11px] leading-snug">
-              <span className="font-semibold text-[#B45309]">Approval pending</span>
-              <span className="text-[#8A6D3B]"> · {t.approval.approver} · Level {t.approval.level} of {t.approval.totalLevels}</span>
+              <span className="font-semibold text-[color:var(--detail-tag-warning-text,#B45309)]">Approval pending</span>
+              <span className="text-[color:var(--detail-tag-warning-text,#8A6D3B)]"> · {t.approval.approver} · Level {t.approval.level} of {t.approval.totalLevels}</span>
             </p>
           </div>
         )}
@@ -5262,7 +5265,7 @@ export function TicketPeekCard({
       </div>
       {/* Keyboard-opened peek teaches its whole key set; the hover peek only
           hints the one key that works without row focus. */}
-      <div className="flex items-center gap-3 border-t border-[#EEF1F4] bg-[#F8FAFC] px-4 py-2 text-[11px] text-[#64748B]">
+      <div className="flex items-center gap-3 border-t border-[color:var(--detail-border-soft,#EEF1F4)] bg-[color:var(--detail-surface,#F8FAFC)] px-4 py-2 text-[11px] text-[color:var(--detail-text-secondary,#64748B)]">
         {kbPeek && (
           <>
             <span className="inline-flex items-center gap-1">

@@ -1,4 +1,4 @@
-/* VENDORED from the upstream prototype (ronak-patel-motadata/ServiceOps-Ticket-Detail-, Oct 2026 sync).
+/* VENDORED from the upstream prototype (ronak-patel-motadata/ServiceOps-Ticket-Detail-, refreshed to f8e6271 on 27 Nov 2026).
    Used ONLY by the detail pages and listings brought in from upstream — this project's own detail
    pages keep their own version in ../. Do not edit to change our pages; edit ../ instead. */
 import { ChevronDown, ChevronRight, CornerUpLeft, Mail, X, Clock, MoreVertical, Edit2, Plus, MessageSquare, Check, Lock } from 'lucide-react';
@@ -20,9 +20,9 @@ interface Approver {
    tinted palette the My Approvals grid uses — so a decision looks the same wherever
    it is taken. Icon-only keeps the row compact; each carries its name in a tooltip. */
 const ROW_ACTIONS: { status: Approver['status']; label: string; Icon: typeof Check; cls: string }[] = [
-  { status: 'Approved', label: 'Approve', Icon: Check, cls: 'border-[#BBF7D0] bg-[#F0FDF4] text-[#15803D] hover:bg-[#DCFCE7]' },
-  { status: 'Rejected', label: 'Reject', Icon: X, cls: 'border-[#FECACA] bg-[#FEF2F2] text-[#B42318] hover:bg-[#FEE2E2]' },
-  { status: 'Referred Back', label: 'Refer back', Icon: CornerUpLeft, cls: 'border-[#FDE68A] bg-[#FFFBEB] text-[#B45309] hover:bg-[#FEF3C7]' },
+  { status: 'Approved', label: 'Approve', Icon: Check, cls: 'border-[color:var(--green-20,#BBF7D0)] bg-[color:var(--detail-tag-success-bg,#F0FDF4)] text-[color:var(--detail-tag-success-text,#15803D)] hover:bg-[color:var(--detail-tag-success-bg,#DCFCE7)]' },
+  { status: 'Rejected', label: 'Reject', Icon: X, cls: 'border-[color:var(--red-20,#FECACA)] bg-[color:var(--detail-tag-danger-bg,#FEF2F2)] text-[color:var(--detail-tag-danger-text,#B42318)] hover:bg-[color:var(--detail-tag-danger-bg,#FEE2E2)]' },
+  { status: 'Referred Back', label: 'Refer back', Icon: CornerUpLeft, cls: 'border-[color:var(--yellow-30,#FDE68A)] bg-[color:var(--detail-tag-warning-bg,#FFFBEB)] text-[color:var(--detail-tag-warning-text,#B45309)] hover:bg-[color:var(--detail-tag-warning-bg,#FEF3C7)]' },
 ];
 
 interface ApprovalLevel {
@@ -71,8 +71,8 @@ export function ApprovalsTabContent({
   // Comments per approval (lifted here so the accordion header can show a count).
   const [approvalComments, setApprovalComments] = useState<Record<string, ApprovalComment[]>>({
     '1': [
-      { id: 1, author: 'Rakesh Rathod', initials: 'RR', color: '#3D8BD0', content: 'Please prioritise this — the requester needs the device for a client demo next week.', time: 'Mar 11, 7:02 PM' },
-      { id: 2, author: 'Sarah Johnson', initials: 'SJ', color: '#8B5CF6', content: 'Confirmed the budget is available under the Q1 hardware allocation.', time: 'Mar 12, 9:15 AM' },
+      { id: 1, author: 'Rakesh Rathod', initials: 'RR', color: 'var(--detail-accent,#3D8BD0)', content: 'Please prioritise this — the requester needs the device for a client demo next week.', time: 'Mar 11, 7:02 PM' },
+      { id: 2, author: 'Sarah Johnson', initials: 'SJ', color: 'var(--purple-60,#8B5CF6)', content: 'Confirmed the budget is available under the Q1 hardware allocation.', time: 'Mar 12, 9:15 AM' },
     ],
   });
 
@@ -243,22 +243,22 @@ export function ApprovalsTabContent({
   const getStatusColor = (status: string) => {
     switch (status) {
       case 'Approved':
-        return 'bg-[#D1FAE5] text-[#065F46] border-[#A7F3D0]';
+        return 'bg-[color:var(--detail-tag-success-bg,#D1FAE5)] text-[color:var(--detail-tag-success-text,#065F46)] border-[color:var(--green-20,#A7F3D0)]';
       case 'Rejected':
-        return 'bg-[#FEE2E2] text-[#991B1B] border-[#FECACA]';
+        return 'bg-[color:var(--detail-tag-danger-bg,#FEE2E2)] text-[color:var(--detail-tag-danger-text,#991B1B)] border-[color:var(--red-20,#FECACA)]';
       case 'Pending':
-        return 'bg-[#FEF3C7] text-[#92400E] border-[#FDE68A]';
+        return 'bg-[color:var(--detail-tag-warning-bg,#FEF3C7)] text-[color:var(--detail-tag-warning-text,#92400E)] border-[color:var(--yellow-30,#FDE68A)]';
       case 'Referred Back':
-        return 'bg-[#FFEDD5] text-[#9A3412] border-[#FED7AA]';
+        return 'bg-[color:var(--detail-tag-warning-bg,#FFEDD5)] text-[color:var(--detail-tag-warning-text,#9A3412)] border-[color:var(--orange-30,#FED7AA)]';
       case 'Ignored':
-        return 'bg-[#E5E7EB] text-[#374151] border-[#D1D5DB]';
+        return 'bg-[color:var(--neutral-lighter,#E5E7EB)] text-[color:var(--detail-text,#374151)] border-[color:var(--detail-border,#D1D5DB)]';
       default:
-        return 'bg-[#E5E7EB] text-[#374151] border-[#D1D5DB]';
+        return 'bg-[color:var(--neutral-lighter,#E5E7EB)] text-[color:var(--detail-text,#374151)] border-[color:var(--detail-border,#D1D5DB)]';
     }
   };
 
   const getTypeColor = (type: string) => {
-    return 'bg-[#EFF6FF] text-[#1E40AF] border-[#BFDBFE]';
+    return 'bg-[color:var(--detail-pill-bg,#EFF6FF)] text-[color:var(--detail-accent,#1E40AF)] border-[color:var(--border-color-hover,#BFDBFE)]';
   };
 
   const toggleAccordion = (approvalId: string) => {
@@ -283,11 +283,11 @@ export function ApprovalsTabContent({
       <div className="px-6 pb-6 pt-3">
         <div className="flex items-center justify-center min-h-[300px]">
           <div className="text-center">
-            <div className="inline-flex items-center justify-center size-16 rounded-full bg-[#F5F7FA] mb-4">
-              <Mail className="size-8 text-[#7B8FA5]" />
+            <div className="inline-flex items-center justify-center size-16 rounded-full bg-[color:var(--detail-surface,#F5F7FA)] mb-4">
+              <Mail className="size-8 text-[color:var(--detail-text-muted,#7B8FA5)]" />
             </div>
-            <h3 className="text-[16px] font-semibold text-[#364658] mb-2">No Approvals</h3>
-            <p className="text-[13px] text-[#7B8FA5]">
+            <h3 className="text-[16px] font-semibold text-[color:var(--detail-text,#364658)] mb-2">No Approvals</h3>
+            <p className="text-[13px] text-[color:var(--detail-text-muted,#7B8FA5)]">
               There are no approval requests for this ticket
             </p>
           </div>
@@ -316,12 +316,12 @@ export function ApprovalsTabContent({
           return (
             <div
               key={approval.id}
-              className="bg-white border border-[#E5E7EB] rounded-lg hover:border-[#3D8BD0] transition-colors"
+              className="bg-[color:var(--page-background-color,#fff)] border border-[color:var(--detail-border,#E5E7EB)] rounded-lg hover:border-[color:var(--detail-accent,#3D8BD0)] transition-colors"
             >
               {/* Collapsed Header */}
               <div 
                 onClick={() => toggleAccordion(approval.id)}
-                className="w-full px-4 py-3 flex items-center justify-between hover:bg-[#F9FAFB] transition-colors rounded-lg cursor-pointer"
+                className="w-full px-4 py-3 flex items-center justify-between hover:bg-[color:var(--detail-surface,#F9FAFB)] transition-colors rounded-lg cursor-pointer"
               >
                 <div className="flex-1 flex flex-col items-start gap-1">
                   <div className="flex items-center gap-2">
@@ -332,7 +332,7 @@ export function ApprovalsTabContent({
                       }}
                       className="text-left"
                     >
-                      <h3 className="text-[14px] font-semibold text-[#364658]">
+                      <h3 className="text-[14px] font-semibold text-[color:var(--detail-text,#364658)]">
                         {approval.subject}
                       </h3>
                     </button>
@@ -342,7 +342,7 @@ export function ApprovalsTabContent({
                         setEditingApproval(approval);
                         handleOpenPopup();
                       }}
-                      className="p-1 hover:bg-[#E5E7EB] rounded transition-colors flex-shrink-0"
+                      className="p-1 hover:bg-[color:var(--neutral-lighter,#E5E7EB)] rounded transition-colors flex-shrink-0"
                       title="Edit Approval"
                     >
                       <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 16 16" fill="none">
@@ -356,18 +356,18 @@ export function ApprovalsTabContent({
                         setSelectedApprovalId(approval.id);
                         setShowCommentPopup(true);
                       }}
-                      className="relative p-1 hover:bg-[#E5E7EB] rounded transition-colors flex-shrink-0"
+                      className="relative p-1 hover:bg-[color:var(--neutral-lighter,#E5E7EB)] rounded transition-colors flex-shrink-0"
                       title={`Approval Comment${(approvalComments[approval.id]?.length || 0) > 0 ? ` (${approvalComments[approval.id].length})` : ''}`}
                     >
-                      <MessageSquare size={14} className="text-[#7B8FA5]" />
+                      <MessageSquare size={14} className="text-[color:var(--detail-text-muted,#7B8FA5)]" />
                       {(approvalComments[approval.id]?.length || 0) > 0 && (
-                        <span className="absolute -top-1 -right-1 min-w-[14px] h-[14px] px-1 rounded-full bg-[#3D8BD0] text-white text-[9px] font-semibold flex items-center justify-center leading-none">
+                        <span className="absolute -top-1 -right-1 min-w-[14px] h-[14px] px-1 rounded-full bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] text-[color:var(--on-fill,#fff)] text-[9px] font-semibold flex items-center justify-center leading-none">
                           {approvalComments[approval.id].length}
                         </span>
                       )}
                     </button>
                   </div>
-                  <p className="text-[12px] text-[#7B8FA5]">
+                  <p className="text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">
                     Created by {approval.createdBy} • {approval.createdAt}
                   </p>
                 </div>
@@ -386,9 +386,9 @@ export function ApprovalsTabContent({
                     className="p-1"
                   >
                     {isExpanded ? (
-                      <ChevronDown size={16} className="text-[#6B7280]" />
+                      <ChevronDown size={16} className="text-[color:var(--detail-text-secondary,#6B7280)]" />
                     ) : (
-                      <ChevronRight size={16} className="text-[#6B7280]" />
+                      <ChevronRight size={16} className="text-[color:var(--detail-text-secondary,#6B7280)]" />
                     )}
                   </button>
                 </div>
@@ -396,14 +396,14 @@ export function ApprovalsTabContent({
 
               {/* Expanded Content */}
               {isExpanded && (
-                <div className="border-t border-[#E5E7EB]">
+                <div className="border-t border-[color:var(--detail-border,#E5E7EB)]">
                   {/* Level Tabs — folder tabs matching the Task Summary stage stepper: the
                       active level is a white tab that merges into the approvers table below;
                       a fully-approved level turns green with a check. */}
                   {approval.levels.length > 1 && (
-                    <div className="px-4 pt-3 bg-gradient-to-b from-[#F9FBFD] to-[#F4F7FA] border-b border-[#E5E7EB]">
+                    <div className="px-4 pt-3 bg-gradient-to-b from-[color:var(--detail-surface,#F9FBFD)] to-[color:var(--detail-surface,#F4F7FA)] border-b border-[color:var(--detail-border,#E5E7EB)]">
                       <div className="flex flex-wrap items-end gap-1">
-                        <span className="text-[13px] font-semibold text-[#6B7280] mr-3 flex-shrink-0 self-center pb-3">
+                        <span className="text-[13px] font-semibold text-[color:var(--detail-text-secondary,#6B7280)] mr-3 flex-shrink-0 self-center pb-3">
                           Approval Level
                         </span>
                         {approval.levels.map((level, idx) => {
@@ -417,14 +417,14 @@ export function ApprovalsTabContent({
                               onClick={() => { if (!locked) setSelectedLevels((p) => ({ ...p, [approval.id]: level.level })); }}
                               disabled={locked}
                               title={locked ? 'Complete the previous level to unlock this level' : undefined}
-                              className={`relative inline-flex items-center gap-2 px-3.5 pt-2 pb-2.5 -mb-px rounded-t-lg text-[12px] font-medium border border-b-0 transition-colors flex-shrink-0 ${locked ? 'border-transparent opacity-50 cursor-not-allowed' : active ? 'bg-white border-[#E5E7EB] shadow-[0_-2px_6px_rgba(31,42,61,0.05)] z-10' : 'border-transparent hover:bg-white/60'}`}
+                              className={`relative inline-flex items-center gap-2 px-3.5 pt-2 pb-2.5 -mb-px rounded-t-lg text-[12px] font-medium border border-b-0 transition-colors flex-shrink-0 ${locked ? 'border-transparent opacity-50 cursor-not-allowed' : active ? 'bg-[color:var(--page-background-color,#fff)] border-[color:var(--detail-border,#E5E7EB)] shadow-[0_-2px_6px_rgba(31,42,61,0.05)] z-10' : 'border-transparent hover:bg-[color:var(--page-background-color,#fff)]/60'}`}
                             >
-                              <span className={`size-5 rounded-md flex items-center justify-center text-[10px] font-bold ${complete ? 'bg-[#16A34A] text-white' : active && !locked ? 'bg-gradient-to-br from-[#4F93FF] to-[#2F6FED] text-white' : 'bg-white border border-[#CBD5E1] text-[#475569]'}`}>
+                              <span className={`size-5 rounded-md flex items-center justify-center text-[10px] font-bold ${complete ? 'bg-[color:var(--green-60-fill,#16A34A)] text-[color:var(--on-fill,#fff)]' : active && !locked ? 'bg-gradient-to-br from-[color:var(--primary-button-bg,#4F93FF)] [--on-fill:var(--primary-button-text,#fff)] to-[color:var(--primary-button-bg,#2F6FED)] [--on-fill:var(--primary-button-text,#fff)] text-[color:var(--on-fill,#fff)]' : 'bg-[color:var(--page-background-color,#fff)] border border-[color:var(--detail-border,#CBD5E1)] text-[color:var(--detail-text-secondary,#475569)]'}`}>
                                 {complete ? <Check size={11} /> : level.level}
                               </span>
-                              <span className={`flex items-center gap-1 ${complete ? 'text-[#16A34A]' : active && !locked ? 'text-[#2F6FED]' : 'text-[#5A6A82]'}`}>
+                              <span className={`flex items-center gap-1 ${complete ? 'text-[color:var(--green-60,#16A34A)]' : active && !locked ? 'text-[color:var(--detail-accent,#2F6FED)]' : 'text-[color:var(--detail-text-secondary,#5A6A82)]'}`}>
                                 Level {level.level}
-                                {locked && <Lock size={11} className="text-[#9CA3AF]" />}
+                                {locked && <Lock size={11} className="text-[color:var(--detail-text-faint,#9CA3AF)]" />}
                               </span>
                             </button>
                           );
@@ -438,38 +438,38 @@ export function ApprovalsTabContent({
                     <div className="p-4">
                       <table className="w-full">
                         <thead>
-                          <tr className="border-b border-[#E5E7EB]">
-                            <th className="pb-2 text-left text-[12px] font-semibold text-[#364658] tracking-wider">
+                          <tr className="border-b border-[color:var(--detail-border,#E5E7EB)]">
+                            <th className="pb-2 text-left text-[12px] font-semibold text-[color:var(--detail-text,#364658)] tracking-wider">
                               Approver
                             </th>
-                            <th className="pb-2 text-left text-[12px] font-semibold text-[#364658] tracking-wider">
+                            <th className="pb-2 text-left text-[12px] font-semibold text-[color:var(--detail-text,#364658)] tracking-wider">
                               Status
                             </th>
-                            <th className="pb-2 text-right text-[12px] font-semibold text-[#364658] tracking-wider">
+                            <th className="pb-2 text-right text-[12px] font-semibold text-[color:var(--detail-text,#364658)] tracking-wider">
                               Action
                             </th>
                           </tr>
                         </thead>
                         <tbody>
                           {currentLevel.approvers.map((approver) => (
-                            <tr key={approver.id} className="border-b border-[#E5E7EB] last:border-0">
+                            <tr key={approver.id} className="border-b border-[color:var(--detail-border,#E5E7EB)] last:border-0">
                               <td className="py-3">
                                 <div className="flex items-center gap-2">
-                                  <div className="w-[24px] h-[24px] rounded bg-[#3D8BD0] flex items-center justify-center text-white text-[10px] font-medium">
+                                  <div className="w-[24px] h-[24px] rounded bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] flex items-center justify-center text-[color:var(--on-fill,#fff)] text-[10px] font-medium">
                                     {approver.name.split(' ').map(n => n[0]).join('')}
                                   </div>
                                   <div className="flex flex-col">
-                                    <span className="flex items-center gap-1.5 text-[13px] text-[#364658] font-medium">
+                                    <span className="flex items-center gap-1.5 text-[13px] text-[color:var(--detail-text,#364658)] font-medium">
                                       {approver.name}
                                       {/* Names the one row you can act on, so the empty Action
                                           cells on the others read as deliberate. */}
                                       {approver.id === myApproverId && (
-                                        <span className="rounded-sm bg-[#EBF5FF] px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-[#3D8BD0]">
+                                        <span className="rounded-sm bg-[color:var(--detail-pill-bg,#EBF5FF)] px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-[color:var(--detail-accent,#3D8BD0)]">
                                           You
                                         </span>
                                       )}
                                     </span>
-                                    <span className="text-[12px] text-[#7B8FA5]">
+                                    <span className="text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">
                                       {approver.email}
                                     </span>
                                   </div>
@@ -481,9 +481,9 @@ export function ApprovalsTabContent({
                                     {approver.status}
                                   </span>
                                   {approver.statusChangedAt && (
-                                    <div className="absolute left-1/2 -translate-x-1/2 bottom-full mb-2 px-3 py-1.5 bg-[#1F2937] text-white text-[11px] rounded whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none z-20">
+                                    <div className="absolute left-1/2 -translate-x-1/2 bottom-full mb-2 px-3 py-1.5 bg-[color:var(--tooltip-background-color,#1F2937)] text-[color:var(--on-fill,#fff)] text-[11px] rounded whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none z-20">
                                       {approver.status === 'Pending' ? 'Pending since' : `${approver.status} on`} {approver.statusChangedAt}
-                                      <div className="absolute left-1/2 -translate-x-1/2 top-full w-0 h-0 border-l-4 border-r-4 border-t-4 border-transparent border-t-[#1F2937]"></div>
+                                      <div className="absolute left-1/2 -translate-x-1/2 top-full w-0 h-0 border-l-4 border-r-4 border-t-4 border-transparent border-t-[color:var(--tooltip-background-color,#1F2937)]"></div>
                                     </div>
                                   )}
                                 </div>
@@ -511,27 +511,27 @@ export function ApprovalsTabContent({
                                     <div className="relative">
                                       <button
                                         onClick={() => setOpenDropdownId(openDropdownId === approver.id ? null : approver.id)}
-                                        className="p-1.5 hover:bg-[#F3F4F6] rounded transition-colors"
+                                        className="p-1.5 hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)] rounded transition-colors"
                                       >
-                                        <MoreVertical size={16} className="text-[#6B7280]" />
+                                        <MoreVertical size={16} className="text-[color:var(--detail-text-secondary,#6B7280)]" />
                                       </button>
                                       {openDropdownId === approver.id && (
-                                        <div className="app-menu absolute right-0 top-full mt-1 w-[140px] bg-white border border-[#E5E7EB] rounded-lg shadow-lg py-1 z-10">
+                                        <div className="app-menu absolute right-0 top-full mt-1 w-[140px] bg-[color:var(--dropdown-background,#fff)] border border-[color:var(--detail-border,#E5E7EB)] rounded-lg shadow-lg py-1 z-10">
                                           {/* Refer back moved out to the row's own icon buttons. */}
                                           <button
-                                            className="w-full px-3 py-2 text-left text-[13px] text-[#364658] hover:bg-[#F3F4F6] transition-colors"
+                                            className="w-full px-3 py-2 text-left text-[13px] text-[color:var(--detail-text,#364658)] hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)] transition-colors"
                                             onClick={() => setOpenDropdownId(null)}
                                           >
                                             Ignore
                                           </button>
                                           <button
-                                            className="w-full px-3 py-2 text-left text-[13px] text-[#364658] hover:bg-[#F3F4F6] transition-colors"
+                                            className="w-full px-3 py-2 text-left text-[13px] text-[color:var(--detail-text,#364658)] hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)] transition-colors"
                                             onClick={() => setOpenDropdownId(null)}
                                           >
                                             Remind
                                           </button>
                                           <button
-                                            className="w-full px-3 py-2 text-left text-[13px] text-[#EF4444] hover:bg-[#FEE2E2] transition-colors"
+                                            className="w-full px-3 py-2 text-left text-[13px] text-[color:var(--red-60,#EF4444)] hover:bg-[color:var(--detail-tag-danger-bg,#FEE2E2)] transition-colors"
                                             onClick={() => setOpenDropdownId(null)}
                                           >
                                             Delete
@@ -555,7 +555,7 @@ export function ApprovalsTabContent({
         })}
       </div>
       <button
-        className="mt-4 inline-flex items-center gap-1 px-2.5 py-1.5 bg-white border border-[#DFE5ED] text-[#364658] text-[13px] font-medium rounded hover:bg-[#F5F7FA] hover:border-[#3D8BD0] transition-colors whitespace-nowrap"
+        className="mt-4 inline-flex items-center gap-1 px-2.5 py-1.5 bg-[color:var(--page-background-color,#fff)] border border-[color:var(--detail-border,#DFE5ED)] text-[color:var(--detail-text,#364658)] text-[13px] font-medium rounded hover:bg-[color:var(--detail-surface,#F5F7FA)] hover:border-[color:var(--detail-accent,#3D8BD0)] transition-colors whitespace-nowrap"
         onClick={handleOpenPopup}
       >
         <Plus size={16} />

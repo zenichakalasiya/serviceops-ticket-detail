@@ -13,17 +13,17 @@ export type ApprovalDecision = 'approve' | 'reject' | 'refer';
 const BTN = 'inline-flex h-8 items-center gap-1.5 rounded border px-3 text-[13px] font-medium transition-colors';
 
 const ACTIONS: { key: ApprovalDecision; label: string; Icon: typeof Check; cls: string }[] = [
-  { key: 'approve', label: 'Approve', Icon: Check, cls: 'border-[#BBF7D0] bg-[#F0FDF4] text-[#15803D] hover:bg-[#DCFCE7]' },
-  { key: 'reject', label: 'Reject', Icon: X, cls: 'border-[#FECACA] bg-[#FEF2F2] text-[#B42318] hover:bg-[#FEE2E2]' },
-  { key: 'refer', label: 'Refer Back', Icon: CornerUpLeft, cls: 'border-[#FDE68A] bg-[#FFFBEB] text-[#B45309] hover:bg-[#FEF3C7]' },
+  { key: 'approve', label: 'Approve', Icon: Check, cls: 'border-[color:var(--green-20,#BBF7D0)] bg-[color:var(--detail-tag-success-bg,#F0FDF4)] text-[color:var(--detail-tag-success-text,#15803D)] hover:bg-[color:var(--detail-tag-success-bg,#DCFCE7)]' },
+  { key: 'reject', label: 'Reject', Icon: X, cls: 'border-[color:var(--red-20,#FECACA)] bg-[color:var(--detail-tag-danger-bg,#FEF2F2)] text-[color:var(--detail-tag-danger-text,#B42318)] hover:bg-[color:var(--detail-tag-danger-bg,#FEE2E2)]' },
+  { key: 'refer', label: 'Refer Back', Icon: CornerUpLeft, cls: 'border-[color:var(--yellow-30,#FDE68A)] bg-[color:var(--detail-tag-warning-bg,#FFFBEB)] text-[color:var(--detail-tag-warning-text,#B45309)] hover:bg-[color:var(--detail-tag-warning-bg,#FEF3C7)]' },
 ];
 
 /** Outcome pill for an approval that is no longer waiting on anyone. */
 const DECIDED: Record<string, { label: string; cls: string; Icon: typeof Check }> = {
-  Approved: { label: 'Approved', cls: 'border-[#BBF7D0] bg-[#F0FDF4] text-[#15803D]', Icon: Check },
-  Rejected: { label: 'Rejected', cls: 'border-[#FECACA] bg-[#FEF2F2] text-[#B42318]', Icon: X },
-  'Referred Back': { label: 'Referred back', cls: 'border-[#FDE68A] bg-[#FFFBEB] text-[#B45309]', Icon: CornerUpLeft },
-  Ignored: { label: 'Ignored', cls: 'border-[#E5E7EB] bg-[#F8FAFC] text-[#64748B]', Icon: CornerUpLeft },
+  Approved: { label: 'Approved', cls: 'border-[color:var(--green-20,#BBF7D0)] bg-[color:var(--detail-tag-success-bg,#F0FDF4)] text-[color:var(--detail-tag-success-text,#15803D)]', Icon: Check },
+  Rejected: { label: 'Rejected', cls: 'border-[color:var(--red-20,#FECACA)] bg-[color:var(--detail-tag-danger-bg,#FEF2F2)] text-[color:var(--detail-tag-danger-text,#B42318)]', Icon: X },
+  'Referred Back': { label: 'Referred back', cls: 'border-[color:var(--yellow-30,#FDE68A)] bg-[color:var(--detail-tag-warning-bg,#FFFBEB)] text-[color:var(--detail-tag-warning-text,#B45309)]', Icon: CornerUpLeft },
+  Ignored: { label: 'Ignored', cls: 'border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--detail-surface,#F8FAFC)] text-[color:var(--detail-text-secondary,#64748B)]', Icon: CornerUpLeft },
 };
 
 export function ApprovalHeaderActions({

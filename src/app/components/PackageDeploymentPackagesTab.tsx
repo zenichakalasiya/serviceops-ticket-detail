@@ -72,38 +72,38 @@ export function PackageDeploymentPackagesTab() {
     <div className="px-6 py-4">
       {/* Search — compact (the grid has only three columns) */}
       <div className="relative mb-3 w-full max-w-[280px]">
-        <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-[#9CA3AF]" />
+        <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-[color:var(--detail-text-faint,#9CA3AF)]" />
         <input
           type="text"
           value={search}
           onChange={(e) => setSearch(e.target.value)}
           placeholder="Search"
-          className="h-8 w-full rounded border border-[#DFE5ED] bg-white pl-9 pr-8 text-[13px] text-[#364658] outline-none placeholder:text-[#9CA3AF] focus:border-[#3D8BD0] focus:ring-1 focus:ring-[#3D8BD0]"
+          className="h-8 w-full rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] pl-9 pr-8 text-[13px] text-[color:var(--detail-text,#364658)] outline-none placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:border-[color:var(--detail-accent,#3D8BD0)] focus:ring-1 focus:ring-[color:var(--detail-accent,#3D8BD0)]"
         />
         {search && (
-          <button onClick={() => setSearch('')} className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#9ca3af] hover:text-[#364658]"><X size={15} /></button>
+          <button onClick={() => setSearch('')} className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[color:var(--detail-text-faint,#9ca3af)] hover:text-[color:var(--detail-text,#364658)]"><X size={15} /></button>
         )}
       </div>
 
       <div className="overflow-x-auto">
         <table className="w-full min-w-[720px]">
-          <thead className="border-b border-[#e5e7eb]">
+          <thead className="border-b border-[color:var(--detail-border,#e5e7eb)]">
             <tr>
               {headers.map((h) => (
-                <th key={h} className="px-4 py-2.5 text-left text-[12px] font-semibold tracking-wider text-[#364658] whitespace-nowrap">{h}</th>
+                <th key={h} className="px-4 py-2.5 text-left text-[12px] font-semibold tracking-wider text-[color:var(--detail-text,#364658)] whitespace-nowrap">{h}</th>
               ))}
             </tr>
           </thead>
-          <tbody className="divide-y divide-[#e5e7eb] bg-white">
+          <tbody className="divide-y divide-[color:var(--detail-border,#e5e7eb)] bg-[color:var(--page-background-color,#fff)]">
             {rows.length === 0 ? (
-              <tr><td colSpan={headers.length} className="px-4 py-12 text-center text-[13px] text-[#9CA3AF]">No packages match your search.</td></tr>
+              <tr><td colSpan={headers.length} className="px-4 py-12 text-center text-[13px] text-[color:var(--detail-text-faint,#9CA3AF)]">No packages match your search.</td></tr>
             ) : rows.map((p) => (
-              <tr key={p.id} className="transition-colors hover:bg-[#f9fafb]">
+              <tr key={p.id} className="transition-colors hover:bg-[color:var(--detail-surface,#f9fafb)]">
                 <td className="px-4 py-3 whitespace-nowrap">
-                  <span className="inline-block rounded bg-[#e8f4fd] px-2 py-0.5 text-[12px] font-semibold text-[#3D8BD0]">{p.id}</span>
+                  <span className="inline-block rounded bg-[color:var(--detail-pill-bg,#e8f4fd)] px-2 py-0.5 text-[12px] font-semibold text-[color:var(--detail-accent,#3D8BD0)]">{p.id}</span>
                 </td>
-                <td className="px-4 py-3 text-[12px] text-[#364658]"><span className="block max-w-[320px] truncate" title={p.name}>{p.name}</span></td>
-                <td className="px-4 py-3 whitespace-nowrap text-[12px] text-[#364658]">{p.installAsUser}</td>
+                <td className="px-4 py-3 text-[12px] text-[color:var(--detail-text,#364658)]"><span className="block max-w-[320px] truncate" title={p.name}>{p.name}</span></td>
+                <td className="px-4 py-3 whitespace-nowrap text-[12px] text-[color:var(--detail-text,#364658)]">{p.installAsUser}</td>
               </tr>
             ))}
           </tbody>

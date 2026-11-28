@@ -6,13 +6,13 @@ export function PriorityBadge({ priority }: PriorityBadgeProps) {
   const getBadgeColor = () => {
     switch (priority) {
       case 'Low':
-        return 'bg-[#dcfce7] text-[#16a34a]';
+        return 'bg-[color:var(--detail-tag-success-bg,#dcfce7)] text-[color:var(--green-60,#16a34a)]';
       case 'Medium':
-        return 'bg-[#fef3c7] text-[#d97706]';
+        return 'bg-[color:var(--detail-tag-warning-bg,#fef3c7)] text-[color:var(--orange-50,#d97706)]';
       case 'High':
-        return 'bg-[#fed7aa] text-[#ea580c]';
+        return 'bg-[color:var(--detail-tag-warning-bg,#fed7aa)] text-[color:var(--orange-65,#ea580c)]';
       case 'Urgent':
-        return 'bg-[#fee2e2] text-[#dc2626]';
+        return 'bg-[color:var(--detail-tag-danger-bg,#fee2e2)] text-[color:var(--detail-tag-danger-text,#dc2626)]';
     }
   };
 

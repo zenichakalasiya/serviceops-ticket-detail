@@ -1,6 +1,7 @@
-/* VENDORED from the upstream prototype (ronak-patel-motadata/ServiceOps-Ticket-Detail-, Oct 2026 sync).
+/* VENDORED from the upstream prototype (ronak-patel-motadata/ServiceOps-Ticket-Detail-, refreshed to f8e6271 on 27 Nov 2026).
    Used ONLY by the detail pages and listings brought in from upstream — this project's own detail
    pages keep their own version in ../. Do not edit to change our pages; edit ../ instead. */
+import { avatarFill } from '../appTheme';
 import { Search, Filter, X, ChevronDown, ChevronRight, ChevronUp, Clock, CalendarDays, FileText, User, Tag, Folder, Activity, Sparkles, Pin as PinIcon, PinOff, Plus, Check, Play, Pause, Square, Paperclip, Download, Trash2, Edit, Link, Ticket as TicketIcon, Lightbulb, MoreVertical, Copy, CornerUpRight, Mail, StickyNote, Users, Forward, RefreshCw, Search as SearchIcon, Zap, MessageSquare, Brain, Loader2, Library, BookOpen, Settings, Pencil, GripVertical, ChevronUp as ArrowUp, ChevronDown as ArrowDown, Blocks, Keyboard, Layers, Monitor, AppWindow, Files, CheckCircle, SquarePen, History, ChevronLeft , Lock, ThumbsUp, ThumbsDown , ArrowRight, Info } from 'lucide-react';
 import { AiSparkle } from './AiSparkle';
 import { createPortal } from 'react-dom';
@@ -28,7 +29,7 @@ import { KnowledgeReviewsPanel } from '../KnowledgeReviewsPanel';
 import { SystemInfoAccordion } from '../SystemInfoAccordion';
 import { TASK_CUSTOM_FORM_FIELDS, TASK_KEY_FIELDS } from '../taskCustomFields';
 import { FileTypeBadge } from '../DescriptionAttachments';
-import { PATCH_AFFECTED_PRODUCTS, PATCH_FILES } from '../PatchPanelData';
+import { PATCH_AFFECTED_PRODUCTS, PATCH_FILES, type PatchFile } from '../PatchPanelData';
 import type { EmailNotification } from './SendEmailModal';
 
 /** One written review of a knowledge article. Technician reviews are internal; requester reviews
@@ -287,6 +288,10 @@ interface TicketPropertiesPanelProps {
   showNotifications?: boolean;
   // Show the Integration (Jira) group at the end of the right rail (ticket page).
   showIntegration?: boolean;
+  // Opens the In-App User Guide (the onboarding tour). When passed, a book button sits at
+  // the bottom of the right rail directly above Keyboard shortcuts — the ticket pages pass
+  // it; it used to be a "Help" entry in the ticket 3-dot menu. Absent on every other page.
+  onOpenGuide?: () => void;
   // Open a Similar Ticket as a tab in the same drawer (DrawerStack.openRelation).
   onOpenRelation?: (rel: { id: string; type: string; ticketId: string; subject: string; status: string; priority: string; assignedTo: { name: string } }) => void;
   // Add a finished Work Tracker session to the Work History list (ticket page).
@@ -390,7 +395,7 @@ interface TicketPropertiesPanelProps {
   showVip?: boolean;
 }
 
-const REQUESTER_COLORS = ['#3D8BD0', '#E67E22', '#8B5CF6', '#10B981', '#EC4899', '#F59E0B', '#6366F1', '#14B8A6'];
+const REQUESTER_COLORS = ['var(--detail-accent,#3D8BD0)', 'var(--orange-50,#E67E22)', 'var(--purple-60,#8B5CF6)', 'var(--green-50,#10B981)', 'var(--magenta-50,#EC4899)', 'var(--yellow-60,#F59E0B)', 'var(--blue-65,#6366F1)', 'var(--teal-60,#14B8A6)'];
 
 /** Derive requester details (email, logon, initials, avatar color) from a display name. */
 export function deriveRequester(name?: string) {
@@ -492,6 +497,7 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
     onOpenRequesterProfile,
     showNotifications = false,
     showIntegration = false,
+    onOpenGuide,
     onOpenRelation,
     onAddWorkLog,
     getCurrentStatusColor,
@@ -770,10 +776,10 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
   const [confirmStopId, setConfirmStopId] = useState<string | null>(null);
   // Work Tracker technician — the timer can be started on behalf of another person; defaults to the current user.
   const TRACKER_TECHNICIANS = [
-    { name: 'Rakesh Rathod', initials: 'RR', color: '#3D8BD0' },
-    { name: 'Sarah Johnson', initials: 'SJ', color: '#8B5CF6' },
-    { name: 'Michael Chen', initials: 'MC', color: '#22A06B' },
-    { name: 'Priya Sharma', initials: 'PS', color: '#F59E0B' },
+    { name: 'Rakesh Rathod', initials: 'RR', color: 'var(--detail-accent,#3D8BD0)' },
+    { name: 'Sarah Johnson', initials: 'SJ', color: 'var(--purple-60,#8B5CF6)' },
+    { name: 'Michael Chen', initials: 'MC', color: 'var(--green-60,#22A06B)' },
+    { name: 'Priya Sharma', initials: 'PS', color: 'var(--yellow-60,#F59E0B)' },
   ];
   const [trackerTechnician, setTrackerTechnician] = useState(TRACKER_TECHNICIANS[0]);
   const [trackerTechOpen, setTrackerTechOpen] = useState(false);
@@ -808,7 +814,7 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
       const dur = s < 60 ? `${s} second${s !== 1 ? 's' : ''}` : s < 3600 ? `${m} minute${m !== 1 ? 's' : ''}` : s < 86400 ? `${h} hour${h !== 1 ? 's' : ''}` : `${days} day${days !== 1 ? 's' : ''}`;
       onAddWorkLog({
         id: `wl-${Date.now()}`,
-        technician: task.technician ?? { name: 'Arnav Desai', initials: 'AD', color: '#3D8BD0' },
+        technician: task.technician ?? { name: 'Arnav Desai', initials: 'AD', color: 'var(--blue-40,#3D8BD0)' },
         start: toLocal(new Date(task.startMs)),
         end: toLocal(new Date(task.startMs + s * 1000)),
         description: task.description || 'Work Tracker session',
@@ -821,8 +827,8 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
   const [previousGroup, setPreviousGroup] = useState<'properties' | 'activity' | 'suggestions'>('suggestions');
   // Asset-only Notes group
   const [assetNotes, setAssetNotes] = useState<{ id: number; name: string; author: string; initials: string; color: string; time: string; text: string }[]>([
-    { id: 1, name: 'Reassignment', author: 'A. Kumar', initials: 'AK', color: '#10B981', time: '12 Jun 2026, 10:24 AM', text: 'Reassigned to the End User Computing pool after the Sales handover.' },
-    { id: 2, name: 'RAM Upgrade', author: 'Riya Shah', initials: 'RS', color: '#6366F1', time: '02 Feb 2026, 04:10 PM', text: 'RAM upgraded from 16 GB to 40 GB. Verified boot and ran hardware diagnostics — all passed.' },
+    { id: 1, name: 'Reassignment', author: 'A. Kumar', initials: 'AK', color: 'var(--green-50,#10B981)', time: '12 Jun 2026, 10:24 AM', text: 'Reassigned to the End User Computing pool after the Sales handover.' },
+    { id: 2, name: 'RAM Upgrade', author: 'Riya Shah', initials: 'RS', color: 'var(--blue-65,#6366F1)', time: '02 Feb 2026, 04:10 PM', text: 'RAM upgraded from 16 GB to 40 GB. Verified boot and ran hardware diagnostics — all passed.' },
   ]);
   const [showAddNote, setShowAddNote] = useState(false);
   const [editingNoteId, setEditingNoteId] = useState<number | null>(null);
@@ -847,7 +853,7 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
     if (editingNoteId != null) {
       setAssetNotes((prev) => prev.map((n) => (n.id === editingNoteId ? { ...n, name, text } : n)));
     } else {
-      setAssetNotes((prev) => [{ id: Date.now(), name, author: 'You', initials: 'YO', color: '#3D8BD0', time: 'Just now', text }, ...prev]);
+      setAssetNotes((prev) => [{ id: Date.now(), name, author: 'You', initials: 'YO', color: 'var(--detail-accent,#3D8BD0)', time: 'Just now', text }, ...prev]);
     }
     setNoteName('');
     setNoteDesc('');
@@ -886,12 +892,12 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
   const memberRoleOf = (name: string) => memberRoles[name] ?? memberMeta(name).role;
   const memberRoleTint = (r: string) =>
     r === 'Project Manager'
-      ? 'bg-[#EBF5FF] text-[#3D8BD0]'
+      ? 'bg-[color:var(--detail-pill-bg,#EBF5FF)] text-[color:var(--detail-accent,#3D8BD0)]'
       : r === 'Contributor'
-        ? 'bg-[#E7F6EE] text-[#22A06B]'
+        ? 'bg-[color:var(--detail-tag-success-bg,#E7F6EE)] text-[color:var(--green-60,#22A06B)]'
         : r === 'Reviewer'
-          ? 'bg-[#FEF6E6] text-[#B54708]'
-          : 'bg-[#F1F5F9] text-[#64748B]';
+          ? 'bg-[color:var(--detail-tag-warning-bg,#FEF6E6)] text-[color:var(--detail-tag-warning-text,#B54708)]'
+          : 'bg-[color:var(--detail-segment-active-bg,#F1F5F9)] text-[color:var(--detail-text-secondary,#64748B)]';
   const [newUser, setNewUser] = useState({ name: '', accountType: '', domain: '', disabled: '', sid: '', description: '' });
   // Accordion: which asset users are expanded (showing account type / domain / SID / description)
   const [expandedUsers, setExpandedUsers] = useState<Set<string>>(new Set());
@@ -900,13 +906,14 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
   const [taskKeyValues, setTaskKeyValues] = useState<Record<string, string>>({});
   const [similarFilter, setSimilarFilter] = useState<'All' | 'Request' | 'Problem' | 'Change'>('All');
   // Patch File Details — the patch's files (can be empty → upload manually). Patch page only.
-  const [patchFiles, setPatchFiles] = useState<{ name: string; size: string; language: string }[]>(PATCH_FILES);
+  const [patchFiles, setPatchFiles] = useState<PatchFile[]>(PATCH_FILES);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const handlePatchFileUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
     const size = file.size >= 1048576 ? `${(file.size / 1048576).toFixed(2)} MB` : `${(file.size / 1024).toFixed(1)} KB`;
-    setPatchFiles((prev) => [...prev, { name: file.name, size, language: 'all' }]);
+    /* An uploaded file carries no OS version or architecture of its own — those cells print a dash. */
+    setPatchFiles((prev) => [...prev, { name: file.name, size, language: 'all', osVersion: '', architecture: '' }]);
     e.target.value = '';
   };
 
@@ -1035,10 +1042,10 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
 </ul>`;
 
   const suggestedActions = [
-    { label: 'Unlock Account', icon: User, color: 'text-[#3D8BD0]' },
-    { label: 'Reset Password', icon: Activity, color: 'text-[#10B981]' },
-    { label: 'Escalate Priority', icon: ChevronUp, color: 'text-[#EF4444]' },
-    { label: 'Resolve Request', icon: Check, color: 'text-[#F59E0B]' },
+    { label: 'Unlock Account', icon: User, color: 'text-[color:var(--detail-accent,#3D8BD0)]' },
+    { label: 'Reset Password', icon: Activity, color: 'text-[color:var(--green-50,#10B981)]' },
+    { label: 'Escalate Priority', icon: ChevronUp, color: 'text-[color:var(--red-60,#EF4444)]' },
+    { label: 'Resolve Request', icon: Check, color: 'text-[color:var(--yellow-60,#F59E0B)]' },
   ];
 
   const handleSuggestedAction = (actionLabel: string) => {
@@ -1530,8 +1537,8 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
   useEffect(() => {
     const n = Number((ticketId ?? '').replace(/\D/g, '')) || 0;
     setAddedReviews(!knowledgeMode || n % 2 === 0 ? [] : [
-      { id: 'seed-1', author: 'Karan Malhotra', initials: 'KM', color: '#3D8BD0', when: '2 days ago', role: 'technician', text: 'Steps are accurate against the current client build. I would add a line about the twelve-hour session expiry so people are not surprised when they have to sign in again each morning.' },
-      { id: 'seed-2', author: 'Priya Nair', initials: 'PN', color: '#8B5CF6', when: 'Fri, Aug 07', role: 'requester', text: 'Checked this end to end on a fresh laptop and it works exactly as written. The troubleshooting table saved me a ticket last week.' },
+      { id: 'seed-1', author: 'Karan Malhotra', initials: 'KM', color: 'var(--blue-40,#3D8BD0)', when: '2 days ago', role: 'technician', text: 'Steps are accurate against the current client build. I would add a line about the twelve-hour session expiry so people are not surprised when they have to sign in again each morning.' },
+      { id: 'seed-2', author: 'Priya Nair', initials: 'PN', color: 'var(--purple-60,#8B5CF6)', when: 'Fri, Aug 07', role: 'requester', text: 'Checked this end to end on a fresh laptop and it works exactly as written. The troubleshooting table saved me a ticket last week.' },
     ]);
     setReviewDraft('');
     setEditingReviewId(null);
@@ -1613,7 +1620,7 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
   }, [showReopenTooltip]);
 
   return (
-    <div className="flex border-l border-[#e5e7eb] bg-white overflow-visible flex-shrink-0 relative" data-onboarding="ticket-properties">
+    <div className="flex border-l border-[color:var(--detail-border,#e5e7eb)] bg-[color:var(--page-background-color,#fff)] overflow-visible flex-shrink-0 relative" data-onboarding="ticket-properties">
       {/* Resize Handle - only visible when accordion is not collapsed */}
       {!isAccordionCollapsed && (
         <div
@@ -1630,10 +1637,10 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
           }}
         >
           {/* Vertical Line - only visible on hover */}
-          <div className="absolute left-0 top-0 bottom-0 w-px bg-transparent group-hover:bg-[#3D8BD0] transition-colors"></div>
+          <div className="absolute left-0 top-0 bottom-0 w-px bg-transparent group-hover:bg-[color:var(--primary-button-hover-bg,#3D8BD0)] group-hover:[--on-fill:var(--primary-button-text,#fff)] transition-colors"></div>
           
           {/* Rounded Handle in Center - only visible on hover */}
-          <div className="absolute left-0 top-1/2 -translate-x-1/2 -translate-y-1/2 w-3 h-12 bg-white border border-[#e5e7eb] rounded-full shadow-sm flex items-center justify-center opacity-0 group-hover:opacity-100 group-hover:border-[#3D8BD0] transition-all">
+          <div className="absolute left-0 top-1/2 -translate-x-1/2 -translate-y-1/2 w-3 h-12 bg-[color:var(--page-background-color,#fff)] border border-[color:var(--detail-border,#e5e7eb)] rounded-full shadow-sm flex items-center justify-center opacity-0 group-hover:opacity-100 group-hover:border-[color:var(--detail-accent,#3D8BD0)] transition-all">
             <div className="flex flex-col gap-0.5">
             </div>
           </div>
@@ -1665,11 +1672,11 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
             opacity: isChatbotClosing ? 0 : 1,
             transition: 'transform 0.4s ease-in-out, opacity 0.4s ease-in-out',
             overflow: 'hidden'
-          } : { background: 'white' }}
+          } : { background: 'var(--page-background-color,#fff)' }}
         >
           {/* Header — hidden on the Knowledge page's properties group (no title, no search). */}
           <div className={`flex items-center justify-between mb-1.5 ${knowledgeMode && activeGroup === 'properties' ? 'hidden' : ''}`}>
-            <h2 className="text-[15px] font-semibold text-[#364658] flex items-center gap-2">
+            <h2 className="text-[15px] font-semibold text-[color:var(--detail-text,#364658)] flex items-center gap-2">
               {(activeGroup === 'suggestions' || activeGroup === 'chatbot') && (
                 <svg width="20" height="20" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg" style={{ flexShrink: 0 }}>
                   <defs>
@@ -1689,8 +1696,8 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
               <div className="flex flex-shrink-0 items-center gap-0.5">
                 <Tooltip>
                   <TooltipTrigger asChild>
-                    <button onClick={startNewChat} className="rounded p-1.5 transition-colors hover:bg-gray-100">
-                      <SquarePen size={16} className="text-[#7B8FA5]" />
+                    <button onClick={startNewChat} className="rounded p-1.5 transition-colors hover:bg-[color:var(--detail-segment-active-bg,#f3f4f6)]">
+                      <SquarePen size={16} className="text-[color:var(--detail-text-muted,#7B8FA5)]" />
                     </button>
                   </TooltipTrigger>
                   <TooltipContent>New chat</TooltipContent>
@@ -1699,16 +1706,16 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
                   <TooltipTrigger asChild>
                     <button
                       onClick={() => setShowChatHistory((v) => !v)}
-                      className={`rounded p-1.5 transition-colors ${showChatHistory ? 'bg-[#EBF5FF]' : 'hover:bg-gray-100'}`}
+                      className={`rounded p-1.5 transition-colors ${showChatHistory ? 'bg-[color:var(--detail-pill-bg,#EBF5FF)]' : 'hover:bg-[color:var(--detail-segment-active-bg,#f3f4f6)]'}`}
                     >
-                      <History size={16} className={showChatHistory ? 'text-[#3D8BD0]' : 'text-[#7B8FA5]'} />
+                      <History size={16} className={showChatHistory ? 'text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text-muted,#7B8FA5)]'} />
                     </button>
                   </TooltipTrigger>
                   <TooltipContent>Chat history</TooltipContent>
                 </Tooltip>
               <button
                 title="Close AI"
-                className="p-1.5 hover:bg-gray-100 rounded transition-colors"
+                className="p-1.5 hover:bg-[color:var(--detail-segment-active-bg,#f3f4f6)] rounded transition-colors"
                 onClick={() => {
                   // Start closing animation
                   setIsChatbotClosing(true);
@@ -1732,27 +1739,27 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
                   }, 400); // Animation duration
                 }}
               >
-                <ChevronDown size={16} className="text-[#7B8FA5]" />
+                <ChevronDown size={16} className="text-[color:var(--detail-text-muted,#7B8FA5)]" />
               </button>
               </div>
             )}
             {activeGroup === 'users' && (
-              <button title={showMembers ? 'Add Member' : 'Add User'} onClick={() => (showMembers ? setShowAddMembers(true) : openAddUser())} className="size-7 flex-shrink-0 rounded bg-[#3D8BD0] text-white flex items-center justify-center hover:bg-[#2F7AB8] transition-colors">
+              <button title={showMembers ? 'Add Member' : 'Add User'} onClick={() => (showMembers ? setShowAddMembers(true) : openAddUser())} className="size-7 flex-shrink-0 rounded bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] text-[color:var(--on-fill,#fff)] flex items-center justify-center hover:bg-[color:var(--primary-button-hover-bg,#2F7AB8)] hover:[--on-fill:var(--primary-button-text,#fff)] transition-colors">
                 <Plus size={15} />
               </button>
             )}
             {activeGroup === 'notifications' && emailNotifications.length > 0 && (
-              <button title="Send Email" onClick={() => setShowSendEmail(true)} className="size-7 flex-shrink-0 rounded bg-[#3D8BD0] text-white flex items-center justify-center hover:bg-[#2F7AB8] transition-colors">
+              <button title="Send Email" onClick={() => setShowSendEmail(true)} className="size-7 flex-shrink-0 rounded bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] text-[color:var(--on-fill,#fff)] flex items-center justify-center hover:bg-[color:var(--primary-button-hover-bg,#2F7AB8)] hover:[--on-fill:var(--primary-button-text,#fff)] transition-colors">
                 <Plus size={15} />
               </button>
             )}
             {activeGroup === 'notes' && (
-              <button title="Add Note" onClick={openAddNote} className="size-7 flex-shrink-0 rounded bg-[#3D8BD0] text-white flex items-center justify-center hover:bg-[#2F7AB8] transition-colors">
+              <button title="Add Note" onClick={openAddNote} className="size-7 flex-shrink-0 rounded bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] text-[color:var(--on-fill,#fff)] flex items-center justify-center hover:bg-[color:var(--primary-button-hover-bg,#2F7AB8)] hover:[--on-fill:var(--primary-button-text,#fff)] transition-colors">
                 <Plus size={15} />
               </button>
             )}
             {activeGroup === 'file-details' && patchFiles.length > 0 && (
-              <button title="Upload File" onClick={() => fileInputRef.current?.click()} className="size-7 flex-shrink-0 rounded bg-[#3D8BD0] text-white flex items-center justify-center hover:bg-[#2F7AB8] transition-colors">
+              <button title="Upload File" onClick={() => fileInputRef.current?.click()} className="size-7 flex-shrink-0 rounded bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] text-[color:var(--on-fill,#fff)] flex items-center justify-center hover:bg-[color:var(--primary-button-hover-bg,#2F7AB8)] hover:[--on-fill:var(--primary-button-text,#fff)] transition-colors">
                 <Plus size={15} />
               </button>
             )}
@@ -1764,14 +1771,14 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
               Details tab instead. Activity/Suggestions searches are unaffected. */}
           {((activeGroup === 'properties' && !compactTicketFields && !cveMode && !knowledgeMode) || (activeGroup === 'activity' && assetMode && !taskMode)) && (
             <div className="flex items-center gap-2">
-              <div className="flex items-center gap-2 flex-1 border border-[#DFE5ED] rounded px-2 py-1.5">
-                <Search size={16} className="text-[#7B8FA5]" />
+              <div className="flex items-center gap-2 flex-1 border border-[color:var(--detail-border,#DFE5ED)] rounded px-2 py-1.5">
+                <Search size={16} className="text-[color:var(--detail-text-muted,#7B8FA5)]" />
                 <input
                   type="text"
                   placeholder={activeGroup === 'activity' || activeGroup === 'suggestions' ? 'Search...' : 'Search fields...'}
                   value={propertiesSearchQuery}
                   onChange={(e) => setPropertiesSearchQuery(e.target.value)}
-                  className="flex-1 outline-none text-[13px] text-[#364658] placeholder:text-[#7B8FA5]"
+                  className="flex-1 outline-none text-[13px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-muted,#7B8FA5)]"
                 />
               </div>
               {/* Patch-family pages (patch / deployment / endpoint) have one read-only fields list —
@@ -1779,18 +1786,18 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
               {activeGroup === 'properties' && !patchMode && (
                 <div className="relative" ref={propertiesFilterRef}>
                   <button
-                    className="p-1.5 hover:bg-gray-100 rounded transition-colors"
+                    className="p-1.5 hover:bg-[color:var(--detail-segment-active-bg,#f3f4f6)] rounded transition-colors"
                     onClick={() => setShowPropertiesFilter(!showPropertiesFilter)}
                   >
-                    <Filter size={16} className="text-[#7B8FA5]" />
+                    <Filter size={16} className="text-[color:var(--detail-text-muted,#7B8FA5)]" />
                   </button>
                   
                   {/* Filter Dropdown */}
                   {showPropertiesFilter && (
-                    <div className="app-menu absolute right-0 top-full mt-1 w-[180px] bg-white rounded-lg shadow-lg border border-[#DFE5ED] py-1 z-50">
+                    <div className="app-menu absolute right-0 top-full mt-1 w-[180px] bg-[color:var(--dropdown-background,#fff)] rounded-lg shadow-lg border border-[color:var(--detail-border,#DFE5ED)] py-1 z-50">
                       <button
-                        className={`w-full flex items-center justify-between px-4 py-2 text-[13px] hover:bg-[#F9FAFB] transition-colors ${
-                          selectedFilter === 'all' ? 'text-[#3D8BD0]' : 'text-[#364658]'
+                        className={`w-full flex items-center justify-between px-4 py-2 text-[13px] hover:bg-[color:var(--detail-surface,#F9FAFB)] transition-colors ${
+                          selectedFilter === 'all' ? 'text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text,#364658)]'
                         }`}
                         onClick={() => {
                           setSelectedFilter('all');
@@ -1798,11 +1805,11 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
                         }}
                       >
                         <span>All fields</span>
-                        {selectedFilter === 'all' && <Check size={14} className="text-[#3D8BD0]" />}
+                        {selectedFilter === 'all' && <Check size={14} className="text-[color:var(--detail-accent,#3D8BD0)]" />}
                       </button>
                       <button
-                        className={`w-full flex items-center justify-between px-4 py-2 text-[13px] hover:bg-[#F9FAFB] transition-colors ${
-                          selectedFilter === 'empty' ? 'text-[#3D8BD0]' : 'text-[#364658]'
+                        className={`w-full flex items-center justify-between px-4 py-2 text-[13px] hover:bg-[color:var(--detail-surface,#F9FAFB)] transition-colors ${
+                          selectedFilter === 'empty' ? 'text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text,#364658)]'
                         }`}
                         onClick={() => {
                           setSelectedFilter('empty');
@@ -1810,11 +1817,11 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
                         }}
                       >
                         <span>Empty fields</span>
-                        {selectedFilter === 'empty' && <Check size={14} className="text-[#3D8BD0]" />}
+                        {selectedFilter === 'empty' && <Check size={14} className="text-[color:var(--detail-accent,#3D8BD0)]" />}
                       </button>
                       <button
-                        className={`w-full flex items-center justify-between px-4 py-2 text-[13px] hover:bg-[#F9FAFB] transition-colors ${
-                          selectedFilter === 'filled' ? 'text-[#3D8BD0]' : 'text-[#364658]'
+                        className={`w-full flex items-center justify-between px-4 py-2 text-[13px] hover:bg-[color:var(--detail-surface,#F9FAFB)] transition-colors ${
+                          selectedFilter === 'filled' ? 'text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text,#364658)]'
                         }`}
                         onClick={() => {
                           setSelectedFilter('filled');
@@ -1822,11 +1829,11 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
                         }}
                       >
                         <span>Filled fields</span>
-                        {selectedFilter === 'filled' && <Check size={14} className="text-[#3D8BD0]" />}
+                        {selectedFilter === 'filled' && <Check size={14} className="text-[color:var(--detail-accent,#3D8BD0)]" />}
                       </button>
                       <button
-                        className={`w-full flex items-center justify-between px-4 py-2 text-[13px] hover:bg-[#F9FAFB] transition-colors ${
-                          selectedFilter === 'required' ? 'text-[#3D8BD0]' : 'text-[#364658]'
+                        className={`w-full flex items-center justify-between px-4 py-2 text-[13px] hover:bg-[color:var(--detail-surface,#F9FAFB)] transition-colors ${
+                          selectedFilter === 'required' ? 'text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text,#364658)]'
                         }`}
                         onClick={() => {
                           setSelectedFilter('required');
@@ -1834,7 +1841,7 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
                         }}
                       >
                         <span>Required fields</span>
-                        {selectedFilter === 'required' && <Check size={14} className="text-[#3D8BD0]" />}
+                        {selectedFilter === 'required' && <Check size={14} className="text-[color:var(--detail-accent,#3D8BD0)]" />}
                       </button>
                     </div>
                   )}
@@ -1854,10 +1861,10 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
           const expired = warranty.daysLeft < 0;
           const soon = !expired && warranty.daysLeft <= 30;
           const tone = expired
-            ? { bg: '#FEF2F2', border: '#FECACA', text: '#DC2626', Icon: ShieldX }
+            ? { bg: 'var(--detail-tag-danger-bg,#FEF2F2)', border: 'var(--red-20,#FECACA)', text: 'var(--detail-tag-danger-text,#DC2626)', Icon: ShieldX }
             : soon
-              ? { bg: '#FFF7ED', border: '#FDE4C8', text: '#D97706', Icon: ShieldAlert }
-              : { bg: '#ECFDF5', border: '#C7EBD9', text: '#22A06B', Icon: ShieldCheck };
+              ? { bg: 'var(--detail-tag-warning-bg,#FFF7ED)', border: 'var(--orange-20,#FDE4C8)', text: 'var(--orange-50,#D97706)', Icon: ShieldAlert }
+              : { bg: 'var(--detail-tag-success-bg,#ECFDF5)', border: 'var(--green-10,#C7EBD9)', text: 'var(--green-60,#22A06B)', Icon: ShieldCheck };
           const label = expired
             ? `Warranty expired ${Math.abs(warranty.daysLeft)} days ago`
             : warranty.daysLeft === 0
@@ -1880,10 +1887,10 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
           const expired = licenseExpiry.daysLeft < 0;
           const soon = !expired && licenseExpiry.daysLeft <= 30;
           const tone = expired
-            ? { bg: '#FEF2F2', border: '#FECACA', text: '#DC2626', Icon: KeyRound }
+            ? { bg: 'var(--detail-tag-danger-bg,#FEF2F2)', border: 'var(--red-20,#FECACA)', text: 'var(--detail-tag-danger-text,#DC2626)', Icon: KeyRound }
             : soon
-              ? { bg: '#FFF7ED', border: '#FDE4C8', text: '#D97706', Icon: KeyRound }
-              : { bg: '#ECFDF5', border: '#C7EBD9', text: '#22A06B', Icon: BadgeCheck };
+              ? { bg: 'var(--detail-tag-warning-bg,#FFF7ED)', border: 'var(--orange-20,#FDE4C8)', text: 'var(--orange-50,#D97706)', Icon: KeyRound }
+              : { bg: 'var(--detail-tag-success-bg,#ECFDF5)', border: 'var(--green-10,#C7EBD9)', text: 'var(--green-60,#22A06B)', Icon: BadgeCheck };
           const label = expired
             ? `License expired ${Math.abs(licenseExpiry.daysLeft)} days ago`
             : licenseExpiry.daysLeft === 0
@@ -1910,31 +1917,31 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
           knowledgeReviews.length === 0 ? (
             <button
               onClick={() => setShowReviewsPanel(true)}
-              className="flex w-full items-center gap-3 rounded-lg border border-dashed border-[#DFE5ED] bg-[#F9FAFB] p-3 text-left transition-colors hover:border-[#3D8BD0] hover:bg-[#F5F9FD]"
+              className="flex w-full items-center gap-3 rounded-lg border border-dashed border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--detail-surface,#F9FAFB)] p-3 text-left transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)] hover:bg-[color:var(--detail-surface,#F5F9FD)]"
             >
-              <span className="flex size-10 flex-shrink-0 items-center justify-center rounded-lg bg-[#EAF3FB] text-[#3D8BD0]"><MessageSquare size={18} /></span>
+              <span className="flex size-10 flex-shrink-0 items-center justify-center rounded-lg bg-[color:var(--detail-pill-bg,#EAF3FB)] text-[color:var(--detail-accent,#3D8BD0)]"><MessageSquare size={18} /></span>
               <span className="min-w-0 flex-1">
-                <span className="block text-[13px] font-semibold text-[#364658]">Review</span>
-                <span className="mt-0.5 block text-[11px] text-[#7B8FA5]">No reviews yet — add the first one</span>
+                <span className="block text-[13px] font-semibold text-[color:var(--detail-text,#364658)]">Review</span>
+                <span className="mt-0.5 block text-[11px] text-[color:var(--detail-text-muted,#7B8FA5)]">No reviews yet — add the first one</span>
               </span>
-              <Plus size={16} className="flex-shrink-0 text-[#3D8BD0]" />
+              <Plus size={16} className="flex-shrink-0 text-[color:var(--detail-accent,#3D8BD0)]" />
             </button>
           ) : (
             <button
               onClick={() => setShowReviewsPanel(true)}
-              className="flex w-full items-center gap-3 rounded-lg bg-[#F9FAFB] p-3 text-left transition-colors hover:bg-[#F1F5F9]"
+              className="flex w-full items-center gap-3 rounded-lg bg-[color:var(--detail-surface,#F9FAFB)] p-3 text-left transition-colors hover:bg-[color:var(--detail-segment-active-bg,#F1F5F9)]"
             >
-              <span className="flex size-10 flex-shrink-0 items-center justify-center rounded-lg bg-[#EAF3FB] text-[#3D8BD0]"><MessageSquare size={18} /></span>
+              <span className="flex size-10 flex-shrink-0 items-center justify-center rounded-lg bg-[color:var(--detail-pill-bg,#EAF3FB)] text-[color:var(--detail-accent,#3D8BD0)]"><MessageSquare size={18} /></span>
               <span className="min-w-0 flex-1">
-                <span className="flex items-center gap-1.5 text-[13px] font-semibold text-[#364658]">
+                <span className="flex items-center gap-1.5 text-[13px] font-semibold text-[color:var(--detail-text,#364658)]">
                   Review
-                  <span className="inline-flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-[#3D8BD0] px-1 text-[11px] font-semibold text-white">{knowledgeReviews.length}</span>
+                  <span className="inline-flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] px-1 text-[11px] font-semibold text-[color:var(--on-fill,#fff)]">{knowledgeReviews.length}</span>
                 </span>
-                <span className="mt-0.5 block truncate text-[11px] text-[#7B8FA5]">
+                <span className="mt-0.5 block truncate text-[11px] text-[color:var(--detail-text-muted,#7B8FA5)]">
                   Last by {knowledgeReviews[0].author} · {knowledgeReviews[0].when}
                 </span>
               </span>
-              <ChevronRight size={16} className="flex-shrink-0 text-[#9CA3AF]" />
+              <ChevronRight size={16} className="flex-shrink-0 text-[color:var(--detail-text-faint,#9CA3AF)]" />
             </button>
           )
         )}
@@ -1942,27 +1949,27 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
         {/* Agent Information — pinned to the top of the asset properties panel */}
         {assetMode && (agentInfo?.id || agentInfo?.lastSyncDate) && (
           <div ref={requesterInfoRef}>
-            <div className="group relative flex items-center gap-3 rounded-lg bg-[#F9FAFB] p-3">
+            <div className="group relative flex items-center gap-3 rounded-lg bg-[color:var(--detail-surface,#F9FAFB)] p-3">
               <button
                 title="Scan now"
-                className="absolute top-2 right-2 inline-flex items-center gap-1 rounded border border-[#DFE5ED] bg-white px-2 py-1 text-[11px] font-medium text-[#3D8BD0] opacity-0 group-hover:opacity-100 transition-opacity hover:bg-[#EAF3FB] hover:border-[#3D8BD0]"
+                className="absolute top-2 right-2 inline-flex items-center gap-1 rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-2 py-1 text-[11px] font-medium text-[color:var(--detail-accent,#3D8BD0)] opacity-0 group-hover:opacity-100 transition-opacity hover:bg-[color:var(--detail-pill-bg,#EAF3FB)] hover:border-[color:var(--detail-accent,#3D8BD0)]"
               >
                 <ScanLine size={12} />
                 Scan now
               </button>
-              <span className="flex size-10 items-center justify-center rounded-lg bg-[#EAF3FB] text-[#3D8BD0] flex-shrink-0"><Bot size={20} /></span>
+              <span className="flex size-10 items-center justify-center rounded-lg bg-[color:var(--detail-pill-bg,#EAF3FB)] text-[color:var(--detail-accent,#3D8BD0)] flex-shrink-0"><Bot size={20} /></span>
               <div className="min-w-0">
                 {(agentInfo?.agentName || agentInfo?.id) && (
-                  <div className="text-[13px] font-semibold text-[#364658] truncate flex items-center gap-1.5">
-                    <span className="inline-block size-2.5 rounded-full flex-shrink-0" style={{ backgroundColor: '#EAB308' }} />
+                  <div className="text-[13px] font-semibold text-[color:var(--detail-text,#364658)] truncate flex items-center gap-1.5">
+                    <span className="inline-block size-2.5 rounded-full flex-shrink-0" style={{ backgroundColor: 'var(--yellow-60,#EAB308)' }} />
                     {agentInfo.agentName || agentInfo.id}
                     {agentInfo?.version && (
-                      <span className="rounded bg-[#EAF3FB] px-1.5 py-0.5 text-[10px] font-medium text-[#3D8BD0] flex-shrink-0">v{agentInfo.version}</span>
+                      <span className="rounded bg-[color:var(--detail-pill-bg,#EAF3FB)] px-1.5 py-0.5 text-[10px] font-medium text-[color:var(--detail-accent,#3D8BD0)] flex-shrink-0">v{agentInfo.version}</span>
                     )}
                   </div>
                 )}
                 {agentInfo?.lastSyncDate && (
-                  <div className="text-[11px] text-[#7B8FA5] flex items-center gap-1.5 mt-0.5">
+                  <div className="text-[11px] text-[color:var(--detail-text-muted,#7B8FA5)] flex items-center gap-1.5 mt-0.5">
                     <RefreshCw size={11} className="flex-shrink-0" />
                     <span className="truncate">Last synced {agentInfo.lastSyncDate}</span>
                   </div>
@@ -2012,8 +2019,8 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
               current: selectedPriority,
               value: 'Urgent',
               node: (
-                <span className="inline-flex items-center gap-1.5 text-[12px] font-semibold leading-none text-[#364658]">
-                  <span className="size-2 rounded-full bg-[#EF4444]" />Urgent
+                <span className="inline-flex items-center gap-1.5 text-[12px] font-semibold leading-none text-[color:var(--detail-text,#364658)]">
+                  <span className="size-2 rounded-full bg-[color:var(--red-60-fill,#EF4444)]" />Urgent
                 </span>
               ),
               apply: () => setSelectedPriority('Urgent'),
@@ -2024,8 +2031,8 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
               current: selectedAssignee,
               value: 'Michael Chen',
               node: (
-                <span className="inline-flex items-center gap-1.5 text-[12px] font-semibold leading-none text-[#364658]">
-                  <span className="flex size-5 items-center justify-center rounded bg-[#3D8BD0] text-[9px] font-semibold text-white">MC</span>
+                <span className="inline-flex items-center gap-1.5 text-[12px] font-semibold leading-none text-[color:var(--detail-text,#364658)]">
+                  <span className="flex size-5 items-center justify-center rounded bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] text-[9px] font-semibold text-[color:var(--on-fill,#fff)]">MC</span>
                   Michael Chen
                 </span>
               ),
@@ -2038,8 +2045,8 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
               current: selectedUrgency,
               value: 'High',
               node: (
-                <span className="inline-flex items-center gap-1.5 text-[12px] font-semibold leading-none text-[#364658]">
-                  <span className="size-2 rounded-full bg-[#EF4444]" />High
+                <span className="inline-flex items-center gap-1.5 text-[12px] font-semibold leading-none text-[color:var(--detail-text,#364658)]">
+                  <span className="size-2 rounded-full bg-[color:var(--red-60-fill,#EF4444)]" />High
                 </span>
               ),
               apply: () => setSelectedUrgency('High'),
@@ -2050,8 +2057,8 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
               current: selectedImpact,
               value: 'On Department',
               node: (
-                <span className="inline-flex items-center gap-1.5 text-[12px] font-semibold leading-none text-[#364658]">
-                  <span className="size-2 rounded-full bg-[#F59E0B]" />On Department
+                <span className="inline-flex items-center gap-1.5 text-[12px] font-semibold leading-none text-[color:var(--detail-text,#364658)]">
+                  <span className="size-2 rounded-full bg-[color:var(--yellow-60-fill,#F59E0B)]" />On Department
                 </span>
               ),
               apply: () => setSelectedImpact('On Department'),
@@ -2063,7 +2070,7 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
               current: selectedCategory,
               value: 'Network',
               node: (
-                <span className="text-[12px] font-semibold leading-none text-[#364658]">Network</span>
+                <span className="text-[12px] font-semibold leading-none text-[color:var(--detail-text,#364658)]">Network</span>
               ),
               apply: () => setSelectedCategory('Network'),
             },
@@ -2073,7 +2080,7 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
               current: selectedTechGroup,
               value: 'IT Support Team',
               node: (
-                <span className="text-[12px] font-semibold leading-none text-[#364658]">IT Support Team</span>
+                <span className="text-[12px] font-semibold leading-none text-[color:var(--detail-text,#364658)]">IT Support Team</span>
               ),
               apply: () => setSelectedTechGroup('IT Support Team'),
             },
@@ -2083,7 +2090,7 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
               current: selectedDepartment,
               value: 'IT',
               node: (
-                <span className="text-[12px] font-semibold leading-none text-[#364658]">IT</span>
+                <span className="text-[12px] font-semibold leading-none text-[color:var(--detail-text,#364658)]">IT</span>
               ),
               apply: () => setSelectedDepartment('IT'),
             },
@@ -2093,7 +2100,7 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
               current: selectedSupportLevel,
               value: 'Level 3',
               node: (
-                <span className="text-[12px] font-semibold leading-none text-[#364658]">Level 3</span>
+                <span className="text-[12px] font-semibold leading-none text-[color:var(--detail-text,#364658)]">Level 3</span>
               ),
               apply: () => setSelectedSupportLevel('Level 3'),
               why: 'Similar requests needed network-team involvement — Level 2 resolved only 2 of the last 14.',
@@ -2104,7 +2111,7 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
               current: selectedLocation,
               value: 'Ahmedabad HQ — Floor 3',
               node: (
-                <span className="text-[12px] font-semibold leading-none text-[#364658]">Ahmedabad HQ — Floor 3</span>
+                <span className="text-[12px] font-semibold leading-none text-[color:var(--detail-text,#364658)]">Ahmedabad HQ — Floor 3</span>
               ),
               apply: () => setSelectedLocation('Ahmedabad HQ — Floor 3'),
             },
@@ -2114,7 +2121,7 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
               current: selectedSource,
               value: 'Support Portal',
               node: (
-                <span className="text-[12px] font-semibold leading-none text-[#364658]">Support Portal</span>
+                <span className="text-[12px] font-semibold leading-none text-[color:var(--detail-text,#364658)]">Support Portal</span>
               ),
               apply: () => setSelectedSource('Support Portal'),
               why: 'The request was submitted through the self-service portal but logged under a different channel.',
@@ -2149,14 +2156,14 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
                   style={{ opacity: 0.03, background: 'linear-gradient(90deg, #4CB1FE 0%, #731EFB 24.52%, #F911E3 100%)' }}
                 />
                 <AiSparkle size={16} />
-                <span className="flex-1 text-[13px] font-semibold text-[#364658]">Fields Suggestion</span>
+                <span className="flex-1 text-[13px] font-semibold text-[color:var(--detail-text,#364658)]">Fields Suggestion</span>
                 <span
-                  className="rounded-full px-1.5 py-px text-[10px] font-semibold text-[#364658]"
-                  style={{ background: 'linear-gradient(90deg, rgba(76, 177, 254, 0.12) 0%, rgba(115, 30, 251, 0.12) 41.49%, rgba(249, 17, 227, 0.12) 100%), #FFF' }}
+                  className="rounded-full px-1.5 py-px text-[10px] font-semibold text-[color:var(--detail-text,#364658)]"
+                  style={{ background: 'linear-gradient(90deg, rgba(76, 177, 254, 0.12) 0%, rgba(115, 30, 251, 0.12) 41.49%, rgba(249, 17, 227, 0.12$1, var(--page-background-color,#fff)' }}
                 >
                   {ACTIVE.length}
                 </span>
-                <ChevronRight size={16} className="flex-shrink-0 text-[#7B8FA5]" />
+                <ChevronRight size={16} className="flex-shrink-0 text-[color:var(--detail-text-muted,#7B8FA5)]" />
               </button>
               {suggestOpen && createPortal(
                 <div className="fixed inset-0 z-[9998]">
@@ -2168,13 +2175,13 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
                     className={
                       ticketId === 'INC-31'
                         ? 'absolute left-1/2 top-1/2 flex max-h-[86vh] w-[560px] max-w-[94vw] -translate-x-1/2 -translate-y-1/2 flex-col overflow-hidden rounded-xl shadow-2xl'
-                        : 'absolute right-0 top-0 flex h-full w-[480px] max-w-full flex-col bg-white shadow-2xl'
+                        : 'absolute right-0 top-0 flex h-full w-[480px] max-w-full flex-col bg-[color:var(--dropdown-background,#fff)] shadow-2xl'
                     }
                     style={
                       ticketId === 'INC-31'
                         ? {
                             background:
-                              'linear-gradient(white, white) padding-box, linear-gradient(135deg, #4CB1FE 0%, #731EFB 41.49%, #F911E3 100%) border-box',
+                              'linear-gradient(var(--page-background-color,#fff), var(--page-background-color,#fff)) padding-box, linear-gradient(135deg, #4CB1FE 0%, #731EFB 41.49%, #F911E3 100%) border-box',
                             border: '1px solid transparent',
                           }
                         : undefined
@@ -2187,21 +2194,21 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
                     />
                     )}
                     {/* Header */}
-                    <div className="flex items-center gap-2 border-b border-[#E5E7EB] px-5 py-3.5">
+                    <div className="flex items-center gap-2 border-b border-[color:var(--detail-border,#E5E7EB)] px-5 py-3.5">
                       <AiSparkle size={16} className="flex-shrink-0" />
-                      <h2 className="flex-1 text-[15px] font-semibold text-[#1E293B]">Suggested field updates</h2>
+                      <h2 className="flex-1 text-[15px] font-semibold text-[color:var(--page-text-color,#1E293B)]">Suggested field updates</h2>
                       <button
                         onClick={() => setSuggestOpen(false)}
-                        className="flex size-8 flex-shrink-0 items-center justify-center rounded transition-colors hover:bg-[#F3F4F6]"
+                        className="flex size-8 flex-shrink-0 items-center justify-center rounded transition-colors hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)]"
                       >
-                        <X size={18} className="text-[#64748B]" />
+                        <X size={18} className="text-[color:var(--detail-text-secondary,#64748B)]" />
                       </button>
                     </div>
-                    <p className="px-5 pt-3 text-[12px] leading-relaxed text-[#7B8FA5]">
+                    <p className="px-5 pt-3 text-[12px] leading-relaxed text-[color:var(--detail-text-muted,#7B8FA5)]">
                       Based on similar resolved requests, these fields can be updated as below.
                     </p>
                     {/* Select all — a banded control ABOVE the list, not a row of it. */}
-                    <div className="mt-3 flex items-center justify-between border-y border-[#F0F2F5] bg-[#F8FAFC] px-5 py-2.5">
+                    <div className="mt-3 flex items-center justify-between border-y border-[color:var(--detail-border-soft,#F0F2F5)] bg-[color:var(--detail-surface,#F8FAFC)] px-5 py-2.5">
                       <label className="flex cursor-pointer items-center gap-2.5">
                         <input
                           type="checkbox"
@@ -2209,30 +2216,30 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
                           onChange={() =>
                             setSuggestChecked(pickedCount === ACTIVE.length ? new Set() : new Set(ACTIVE.map((sg) => sg.key)))
                           }
-                          className="h-3.5 w-3.5 flex-shrink-0 cursor-pointer rounded border-[#d1d5db] accent-[#3D8BD0]"
+                          className="h-3.5 w-3.5 flex-shrink-0 cursor-pointer rounded border-[color:var(--detail-border,#d1d5db)] accent-[color:var(--detail-accent,#3D8BD0)]"
                         />
-                        <span className="text-[12px] font-medium text-[#364658]">Select all</span>
+                        <span className="text-[12px] font-medium text-[color:var(--detail-text,#364658)]">Select all</span>
                       </label>
-                      <span className="text-[12px] tabular-nums text-[#94A3B8]">{pickedCount} of {ACTIVE.length} selected</span>
+                      <span className="text-[12px] tabular-nums text-[color:var(--detail-text-faint,#94A3B8)]">{pickedCount} of {ACTIVE.length} selected</span>
                     </div>
                     {/* Rows */}
                     <div className="min-h-0 flex-1 overflow-y-auto px-5 pb-4 pt-1">
-                      <div className="divide-y divide-[#F1F5F9]">
+                      <div className="divide-y divide-[color:var(--detail-border-soft,#F1F5F9)]">
                         {ACTIVE.map((sg) => (
                           <label key={sg.key} className="flex cursor-pointer items-center gap-2.5 py-3">
                             <input
                               type="checkbox"
                               checked={suggestChecked.has(sg.key)}
                               onChange={() => toggleSuggest(sg.key)}
-                              className="h-3.5 w-3.5 flex-shrink-0 cursor-pointer rounded border-[#d1d5db] accent-[#3D8BD0]"
+                              className="h-3.5 w-3.5 flex-shrink-0 cursor-pointer rounded border-[color:var(--detail-border,#d1d5db)] accent-[color:var(--detail-accent,#3D8BD0)]"
                             />
-                            <span className="flex flex-shrink-0 items-center gap-1 whitespace-nowrap text-[12px] text-[#4A5568]">
+                            <span className="flex flex-shrink-0 items-center gap-1 whitespace-nowrap text-[12px] text-[color:var(--detail-text-secondary,#4A5568)]">
                               {sg.label}
                               {/* Why this is suggested — explainable AI, on hover. */}
                               {sg.why && (
                                 <Tooltip>
                                   <TooltipTrigger asChild>
-                                    <span className="flex cursor-help items-center text-[#B6C2D1] transition-colors hover:text-[#3D8BD0]">
+                                    <span className="flex cursor-help items-center text-[color:var(--input-placeholder-color,#B6C2D1)] transition-colors hover:text-[color:var(--detail-accent,#3D8BD0)]">
                                       <Info size={13} />
                                     </span>
                                   </TooltipTrigger>
@@ -2245,8 +2252,8 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
                             </span>
                             {/* old (muted) → suggested (highlighted); blank fields show a quiet dash */}
                             <span className="flex min-w-0 flex-1 items-center justify-end gap-1.5">
-                              <span className="min-w-0 truncate text-[12px] leading-none text-[#9CA3AF]">{sg.current || '—'}</span>
-                              <ArrowRight size={12} className="flex-shrink-0 text-[#94A3B8]" />
+                              <span className="min-w-0 truncate text-[12px] leading-none text-[color:var(--detail-text-faint,#9CA3AF)]">{sg.current || '—'}</span>
+                              <ArrowRight size={12} className="flex-shrink-0 text-[color:var(--detail-text-faint,#94A3B8)]" />
                               <span className="flex flex-shrink-0 items-center">{sg.node}</span>
                             </span>
                           </label>
@@ -2254,10 +2261,10 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
                       </div>
                     </div>
                     {/* Footer */}
-                    <div className="flex items-center justify-end gap-2 border-t border-[#E5E7EB] px-5 py-3">
+                    <div className="flex items-center justify-end gap-2 border-t border-[color:var(--detail-border,#E5E7EB)] px-5 py-3">
                       <button
                         onClick={() => setSuggestDismissed(true)}
-                        className="h-9 rounded px-3 text-[13px] font-medium text-[#64748B] transition-colors hover:bg-[#F3F4F6] hover:text-[#364658]"
+                        className="h-9 rounded px-3 text-[13px] font-medium text-[color:var(--detail-text-secondary,#64748B)] transition-colors hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)] hover:text-[color:var(--detail-text,#364658)]"
                       >
                         Ignore
                       </button>
@@ -2267,7 +2274,7 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
                         style={{
                           background: 'linear-gradient(rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.14)), linear-gradient(90deg, #4CB1FE 0%, #731EFB 41.49%, #F911E3 100%)',
                         }}
-                        className="h-9 rounded px-4 text-[13px] font-medium text-white transition-all duration-200 hover:brightness-[0.92] hover:shadow-md disabled:cursor-not-allowed disabled:opacity-50"
+                        className="h-9 rounded px-4 text-[13px] font-medium text-[color:var(--on-fill,#fff)] transition-all duration-200 hover:brightness-[0.92] hover:shadow-md disabled:cursor-not-allowed disabled:opacity-50"
                       >
                         Update
                       </button>
@@ -2281,17 +2288,17 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
         })()}
 
         {showSla && hasSLAMatch() && (
-        <div className="border border-[#DFE5ED] rounded-lg" ref={slaStatusRef}>
+        <div className="border border-[color:var(--detail-border,#DFE5ED)] rounded-lg" ref={slaStatusRef}>
           <div 
-            className="flex items-center justify-between p-4 cursor-pointer hover:bg-gray-50/50 transition-colors"
+            className="flex items-center justify-between p-4 cursor-pointer hover:bg-[color:var(--detail-surface,#f9fafb)]/50 transition-colors"
             onClick={() => setSlaStatusExpanded(!slaStatusExpanded)}
           >
             <div className="flex items-center gap-2">
-              <Clock size={16} className="text-[#364658]" />
-              <h3 className="text-[13px] font-semibold text-[#364658]">SLA Status</h3>
+              <Clock size={16} className="text-[color:var(--detail-text,#364658)]" />
+              <h3 className="text-[13px] font-semibold text-[color:var(--detail-text,#364658)]">SLA Status</h3>
             </div>
             <button
-              className="text-[#7B8FA5] hover:text-[#364658] transition-colors"
+              className="text-[color:var(--detail-text-muted,#7B8FA5)] hover:text-[color:var(--detail-text,#364658)] transition-colors"
             >
               {slaStatusExpanded ? (
                 <ChevronDown size={16} />
@@ -2306,19 +2313,19 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
               {/* Response Due In - On Track */}
               <div className="flex items-center justify-between gap-3">
                 <div className="flex items-center gap-1.5 min-w-0 group/sla">
-                  <div className="text-[12px] font-medium text-[#364658] truncate">First response</div>
-                  <span className="text-[12px] font-medium text-[#364658] flex-shrink-0">{firstResponseBreached ? 'Breached' : 'Met'}</span>
+                  <div className="text-[12px] font-medium text-[color:var(--detail-text,#364658)] truncate">First response</div>
+                  <span className="text-[12px] font-medium text-[color:var(--detail-text,#364658)] flex-shrink-0">{firstResponseBreached ? 'Breached' : 'Met'}</span>
                   <div className="relative">
-                    <button onClick={(e) => { setSlaAnchorRect(e.currentTarget.getBoundingClientRect()); setEditingSlaRow(editingSlaRow === 'first' ? null : 'first'); }} title="Edit SLA date" className="opacity-0 group-hover/sla:opacity-100 transition-opacity p-0.5 hover:bg-[#F3F4F6] rounded flex-shrink-0"><Edit size={12} className="text-[#7B8FA5]" /></button>
+                    <button onClick={(e) => { setSlaAnchorRect(e.currentTarget.getBoundingClientRect()); setEditingSlaRow(editingSlaRow === 'first' ? null : 'first'); }} title="Edit SLA date" className="opacity-0 group-hover/sla:opacity-100 transition-opacity p-0.5 hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)] rounded flex-shrink-0"><Edit size={12} className="text-[color:var(--detail-text-muted,#7B8FA5)]" /></button>
                     {editingSlaRow === 'first' && <DateTimePickerPopup value={slaDates.first} anchorRect={slaAnchorRect} align="right" onApply={(d) => setSlaDates((p) => ({ ...p, first: d }))} onClose={() => setEditingSlaRow(null)} />}
                   </div>
                 </div>
                 <Tooltip>
                   <TooltipTrigger asChild>
-                    <div className={`flex items-center gap-1.5 rounded px-2 py-0.5 flex-shrink-0 cursor-default ${firstResponseBreached ? 'bg-[#FFEBEE]' : 'bg-[#E8F5E9]'}`}>
+                    <div className={`flex items-center gap-1.5 rounded px-2 py-0.5 flex-shrink-0 cursor-default ${firstResponseBreached ? 'bg-[color:var(--detail-tag-danger-bg,#FFEBEE)]' : 'bg-[color:var(--detail-tag-success-bg,#E8F5E9)]'}`}>
                       <svg xmlns="http://www.w3.org/2000/svg" width="10" height="13" viewBox="0 0 12 16" fill="none" style={firstResponseBreached ? { transform: 'scaleY(-1)' } : undefined}>
                         <g clipPath="url(#clip0_1057_504)">
-                          <path d="M5.59375 6.29063C5.6875 6.42188 5.8375 6.5 6 6.5C6.1625 6.5 6.34062 6.42188 6.43437 6.29063L8.90688 2.79063C9.01563 2.63813 9.03031 2.43781 8.94469 2.27125C8.85938 2.10469 8.6875 2 8.52813 2L3.5 2C3.34062 2 3.14062 2.10469 3.05625 2.27125C2.99688 2.43781 2.98438 2.63813 3.09375 2.79063L5.59375 6.29063ZM11.5 15L11 15L11 13.6031C11 12.6156 10.6747 11.6281 10.0747 10.8719L7.87813 8L10.0747 5.12813C10.6747 4.34375 11 3.38438 11 2.39594L11 1L11.5 1C11.7761 1 12 0.77625 12 0.5C12 0.223875 11.7761 1.95718e-08 11.5 4.37114e-08L0.5 1.00536e-06C0.224999 1.0294e-06 1.95718e-08 0.223876 4.37114e-08 0.500001C6.78619e-08 0.776251 0.225 1 0.5 1L1 1L1 2.39594C1 3.38438 1.325 4.34375 1.925 5.12813L4.12188 8L1.925 10.8719C1.325 11.6281 1 12.6156 1 13.6031L1 15L0.500001 15C0.225001 15 1.33101e-06 15.225 1.35505e-06 15.5C1.37909e-06 15.775 0.225001 16 0.500001 16L11.5 16C11.7761 16 12 15.775 12 15.5C12 15.225 11.7761 15 11.5 15ZM10 15L2 15L2 13.6031C2 12.8344 2.25313 12.0875 2.74687 11.4781L5.14688 8.30313C5.28438 8.09688 5.28438 7.875 5.14688 7.69688L2.74687 4.52188C2.25312 3.9125 2 3.16563 2 2.39594L2 1L10 1L10 2.39594C10 3.16563 9.74719 3.9125 9.28031 4.52188L6.85313 7.69688C6.71563 7.875 6.71563 8.09688 6.85313 8.30313L9.28031 11.4781C9.74719 12.0875 10 12.8344 10 13.6031L10 15Z" fill={firstResponseBreached ? '#E74C3C' : '#27AE60'}/>
+                          <path d="M5.59375 6.29063C5.6875 6.42188 5.8375 6.5 6 6.5C6.1625 6.5 6.34062 6.42188 6.43437 6.29063L8.90688 2.79063C9.01563 2.63813 9.03031 2.43781 8.94469 2.27125C8.85938 2.10469 8.6875 2 8.52813 2L3.5 2C3.34062 2 3.14062 2.10469 3.05625 2.27125C2.99688 2.43781 2.98438 2.63813 3.09375 2.79063L5.59375 6.29063ZM11.5 15L11 15L11 13.6031C11 12.6156 10.6747 11.6281 10.0747 10.8719L7.87813 8L10.0747 5.12813C10.6747 4.34375 11 3.38438 11 2.39594L11 1L11.5 1C11.7761 1 12 0.77625 12 0.5C12 0.223875 11.7761 1.95718e-08 11.5 4.37114e-08L0.5 1.00536e-06C0.224999 1.0294e-06 1.95718e-08 0.223876 4.37114e-08 0.500001C6.78619e-08 0.776251 0.225 1 0.5 1L1 1L1 2.39594C1 3.38438 1.325 4.34375 1.925 5.12813L4.12188 8L1.925 10.8719C1.325 11.6281 1 12.6156 1 13.6031L1 15L0.500001 15C0.225001 15 1.33101e-06 15.225 1.35505e-06 15.5C1.37909e-06 15.775 0.225001 16 0.500001 16L11.5 16C11.7761 16 12 15.775 12 15.5C12 15.225 11.7761 15 11.5 15ZM10 15L2 15L2 13.6031C2 12.8344 2.25313 12.0875 2.74687 11.4781L5.14688 8.30313C5.28438 8.09688 5.28438 7.875 5.14688 7.69688L2.74687 4.52188C2.25312 3.9125 2 3.16563 2 2.39594L2 1L10 1L10 2.39594C10 3.16563 9.74719 3.9125 9.28031 4.52188L6.85313 7.69688C6.71563 7.875 6.71563 8.09688 6.85313 8.30313L9.28031 11.4781C9.74719 12.0875 10 12.8344 10 13.6031L10 15Z" fill={firstResponseBreached ? 'var(--red-65,#E74C3C)' : 'var(--green-50,#27AE60)'}/>
                         </g>
                         <defs>
                           <clipPath id="clip0_1057_504">
@@ -2326,7 +2333,7 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
                           </clipPath>
                         </defs>
                       </svg>
-                      <span className={`text-[12px] font-semibold ${firstResponseBreached ? 'text-[#E74C3C]' : 'text-[#27AE60]'}`}>
+                      <span className={`text-[12px] font-semibold ${firstResponseBreached ? 'text-[color:var(--red-65,#E74C3C)]' : 'text-[color:var(--green-50,#27AE60)]'}`}>
                         {firstResponseBreached ? (slaClosed ? '1d 4h' : '2d 6h') : (slaClosed ? '2h' : '3d 5h')}
                       </span>
                     </div>
@@ -2344,23 +2351,23 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
               {/* Resolution Due In - Conditional based on ticket ID */}
               <div className="flex items-center justify-between gap-3">
                 <div className="flex items-center gap-1.5 min-w-0 group/sla">
-                  <div className="text-[12px] font-medium text-[#364658] truncate">Resolution</div>
-                  <span className="text-[12px] font-medium text-[#364658] flex-shrink-0">{getSlaPenaltyAmount(ticketId) > 0 ? 'Breached' : 'Met'}</span>
+                  <div className="text-[12px] font-medium text-[color:var(--detail-text,#364658)] truncate">Resolution</div>
+                  <span className="text-[12px] font-medium text-[color:var(--detail-text,#364658)] flex-shrink-0">{getSlaPenaltyAmount(ticketId) > 0 ? 'Breached' : 'Met'}</span>
                   <div className="relative">
-                    <button onClick={(e) => { setSlaAnchorRect(e.currentTarget.getBoundingClientRect()); setEditingSlaRow(editingSlaRow === 'resolution' ? null : 'resolution'); }} title="Edit SLA date" className="opacity-0 group-hover/sla:opacity-100 transition-opacity p-0.5 hover:bg-[#F3F4F6] rounded flex-shrink-0"><Edit size={12} className="text-[#7B8FA5]" /></button>
+                    <button onClick={(e) => { setSlaAnchorRect(e.currentTarget.getBoundingClientRect()); setEditingSlaRow(editingSlaRow === 'resolution' ? null : 'resolution'); }} title="Edit SLA date" className="opacity-0 group-hover/sla:opacity-100 transition-opacity p-0.5 hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)] rounded flex-shrink-0"><Edit size={12} className="text-[color:var(--detail-text-muted,#7B8FA5)]" /></button>
                     {editingSlaRow === 'resolution' && <DateTimePickerPopup value={slaDates.resolution} anchorRect={slaAnchorRect} align="right" onApply={(d) => setSlaDates((p) => ({ ...p, resolution: d }))} onClose={() => setEditingSlaRow(null)} />}
                   </div>
                 </div>
                 <Tooltip>
                   <TooltipTrigger asChild>
                     <div className={`flex items-center gap-1.5 rounded px-2 py-0.5 flex-shrink-0 cursor-default ${
-                      ticketId === 'INC-32' ? 'bg-[#E8F5E9]' : 'bg-[#FFEBEE]'
+                      ticketId === 'INC-32' ? 'bg-[color:var(--detail-tag-success-bg,#E8F5E9)]' : 'bg-[color:var(--detail-tag-danger-bg,#FFEBEE)]'
                     }`}>
                       {ticketId === 'INC-32' ? (
                         // Green hourglass for INC-32
                         <svg xmlns="http://www.w3.org/2000/svg" width="10" height="13" viewBox="0 0 12 16" fill="none">
                           <g clipPath="url(#clip0_1057_504_inc32)">
-                            <path d="M5.59375 6.29063C5.6875 6.42188 5.8375 6.5 6 6.5C6.1625 6.5 6.34062 6.42188 6.43437 6.29063L8.90688 2.79063C9.01563 2.63813 9.03031 2.43781 8.94469 2.27125C8.85938 2.10469 8.6875 2 8.52813 2L3.5 2C3.34062 2 3.14062 2.10469 3.05625 2.27125C2.99688 2.43781 2.98438 2.63813 3.09375 2.79063L5.59375 6.29063ZM11.5 15L11 15L11 13.6031C11 12.6156 10.6747 11.6281 10.0747 10.8719L7.87813 8L10.0747 5.12813C10.6747 4.34375 11 3.38438 11 2.39594L11 1L11.5 1C11.7761 1 12 0.77625 12 0.5C12 0.223875 11.7761 1.95718e-08 11.5 4.37114e-08L0.5 1.00536e-06C0.224999 1.0294e-06 1.95718e-08 0.223876 4.37114e-08 0.500001C6.78619e-08 0.776251 0.225 1 0.5 1L1 1L1 2.39594C1 3.38438 1.325 4.34375 1.925 5.12813L4.12188 8L1.925 10.8719C1.325 11.6281 1 12.6156 1 13.6031L1 15L0.500001 15C0.225001 15 1.33101e-06 15.225 1.35505e-06 15.5C1.37909e-06 15.775 0.225001 16 0.500001 16L11.5 16C11.7761 16 12 15.775 12 15.5C12 15.225 11.7761 15 11.5 15ZM10 15L2 15L2 13.6031C2 12.8344 2.25313 12.0875 2.74687 11.4781L5.14688 8.30313C5.28438 8.09688 5.28438 7.875 5.14688 7.69688L2.74687 4.52188C2.25312 3.9125 2 3.16563 2 2.39594L2 1L10 1L10 2.39594C10 3.16563 9.74719 3.9125 9.28031 4.52188L6.85313 7.69688C6.71563 7.875 6.71563 8.09688 6.85313 8.30313L9.28031 11.4781C9.74719 12.0875 10 12.8344 10 13.6031L10 15Z" fill="#27AE60"/>
+                            <path d="M5.59375 6.29063C5.6875 6.42188 5.8375 6.5 6 6.5C6.1625 6.5 6.34062 6.42188 6.43437 6.29063L8.90688 2.79063C9.01563 2.63813 9.03031 2.43781 8.94469 2.27125C8.85938 2.10469 8.6875 2 8.52813 2L3.5 2C3.34062 2 3.14062 2.10469 3.05625 2.27125C2.99688 2.43781 2.98438 2.63813 3.09375 2.79063L5.59375 6.29063ZM11.5 15L11 15L11 13.6031C11 12.6156 10.6747 11.6281 10.0747 10.8719L7.87813 8L10.0747 5.12813C10.6747 4.34375 11 3.38438 11 2.39594L11 1L11.5 1C11.7761 1 12 0.77625 12 0.5C12 0.223875 11.7761 1.95718e-08 11.5 4.37114e-08L0.5 1.00536e-06C0.224999 1.0294e-06 1.95718e-08 0.223876 4.37114e-08 0.500001C6.78619e-08 0.776251 0.225 1 0.5 1L1 1L1 2.39594C1 3.38438 1.325 4.34375 1.925 5.12813L4.12188 8L1.925 10.8719C1.325 11.6281 1 12.6156 1 13.6031L1 15L0.500001 15C0.225001 15 1.33101e-06 15.225 1.35505e-06 15.5C1.37909e-06 15.775 0.225001 16 0.500001 16L11.5 16C11.7761 16 12 15.775 12 15.5C12 15.225 11.7761 15 11.5 15ZM10 15L2 15L2 13.6031C2 12.8344 2.25313 12.0875 2.74687 11.4781L5.14688 8.30313C5.28438 8.09688 5.28438 7.875 5.14688 7.69688L2.74687 4.52188C2.25312 3.9125 2 3.16563 2 2.39594L2 1L10 1L10 2.39594C10 3.16563 9.74719 3.9125 9.28031 4.52188L6.85313 7.69688C6.71563 7.875 6.71563 8.09688 6.85313 8.30313L9.28031 11.4781C9.74719 12.0875 10 12.8344 10 13.6031L10 15Z" fill="var(--green-50,#27AE60)"/>
                           </g>
                           <defs>
                             <clipPath id="clip0_1057_504_inc32">
@@ -2372,7 +2379,7 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
                         // Red hourglass for other tickets
                         <svg xmlns="http://www.w3.org/2000/svg" width="10" height="13" viewBox="0 0 12 16" fill="none" style={{ transform: 'scaleY(-1)' }}>
                           <g clipPath="url(#clip0_1057_504_red)">
-                            <path d="M5.59375 6.29063C5.6875 6.42188 5.8375 6.5 6 6.5C6.1625 6.5 6.34062 6.42188 6.43437 6.29063L8.90688 2.79063C9.01563 2.63813 9.03031 2.43781 8.94469 2.27125C8.85938 2.10469 8.6875 2 8.52813 2L3.5 2C3.34062 2 3.14062 2.10469 3.05625 2.27125C2.99688 2.43781 2.98438 2.63813 3.09375 2.79063L5.59375 6.29063ZM11.5 15L11 15L11 13.6031C11 12.6156 10.6747 11.6281 10.0747 10.8719L7.87813 8L10.0747 5.12813C10.6747 4.34375 11 3.38438 11 2.39594L11 1L11.5 1C11.7761 1 12 0.77625 12 0.5C12 0.223875 11.7761 1.95718e-08 11.5 4.37114e-08L0.5 1.00536e-06C0.224999 1.0294e-06 1.95718e-08 0.223876 4.37114e-08 0.500001C6.78619e-08 0.776251 0.225 1 0.5 1L1 1L1 2.39594C1 3.38438 1.325 4.34375 1.925 5.12813L4.12188 8L1.925 10.8719C1.325 11.6281 1 12.6156 1 13.6031L1 15L0.500001 15C0.225001 15 1.33101e-06 15.225 1.35505e-06 15.5C1.37909e-06 15.775 0.225001 16 0.500001 16L11.5 16C11.7761 16 12 15.775 12 15.5C12 15.225 11.7761 15 11.5 15ZM10 15L2 15L2 13.6031C2 12.8344 2.25313 12.0875 2.74687 11.4781L5.14688 8.30313C5.28438 8.09688 5.28438 7.875 5.14688 7.69688L2.74687 4.52188C2.25312 3.9125 2 3.16563 2 2.39594L2 1L10 1L10 2.39594C10 3.16563 9.74719 3.9125 9.28031 4.52188L6.85313 7.69688C6.71563 7.875 6.71563 8.09688 6.85313 8.30313L9.28031 11.4781C9.74719 12.0875 10 12.8344 10 13.6031L10 15Z" fill="#E74C3C"/>
+                            <path d="M5.59375 6.29063C5.6875 6.42188 5.8375 6.5 6 6.5C6.1625 6.5 6.34062 6.42188 6.43437 6.29063L8.90688 2.79063C9.01563 2.63813 9.03031 2.43781 8.94469 2.27125C8.85938 2.10469 8.6875 2 8.52813 2L3.5 2C3.34062 2 3.14062 2.10469 3.05625 2.27125C2.99688 2.43781 2.98438 2.63813 3.09375 2.79063L5.59375 6.29063ZM11.5 15L11 15L11 13.6031C11 12.6156 10.6747 11.6281 10.0747 10.8719L7.87813 8L10.0747 5.12813C10.6747 4.34375 11 3.38438 11 2.39594L11 1L11.5 1C11.7761 1 12 0.77625 12 0.5C12 0.223875 11.7761 1.95718e-08 11.5 4.37114e-08L0.5 1.00536e-06C0.224999 1.0294e-06 1.95718e-08 0.223876 4.37114e-08 0.500001C6.78619e-08 0.776251 0.225 1 0.5 1L1 1L1 2.39594C1 3.38438 1.325 4.34375 1.925 5.12813L4.12188 8L1.925 10.8719C1.325 11.6281 1 12.6156 1 13.6031L1 15L0.500001 15C0.225001 15 1.33101e-06 15.225 1.35505e-06 15.5C1.37909e-06 15.775 0.225001 16 0.500001 16L11.5 16C11.7761 16 12 15.775 12 15.5C12 15.225 11.7761 15 11.5 15ZM10 15L2 15L2 13.6031C2 12.8344 2.25313 12.0875 2.74687 11.4781L5.14688 8.30313C5.28438 8.09688 5.28438 7.875 5.14688 7.69688L2.74687 4.52188C2.25312 3.9125 2 3.16563 2 2.39594L2 1L10 1L10 2.39594C10 3.16563 9.74719 3.9125 9.28031 4.52188L6.85313 7.69688C6.71563 7.875 6.71563 8.09688 6.85313 8.30313L9.28031 11.4781C9.74719 12.0875 10 12.8344 10 13.6031L10 15Z" fill="var(--red-65,#E74C3C)"/>
                           </g>
                           <defs>
                             <clipPath id="clip0_1057_504_red">
@@ -2382,7 +2389,7 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
                         </svg>
                       )}
                       <span className={`text-[12px] font-semibold ${
-                        ticketId === 'INC-32' ? 'text-[#27AE60]' : 'text-[#E74C3C]'
+                        ticketId === 'INC-32' ? 'text-[color:var(--green-50,#27AE60)]' : 'text-[color:var(--red-65,#E74C3C)]'
                       }`}>
                         {slaClosed ? (getSlaPenaltyAmount(ticketId) > 0 ? '4d 6h' : '2d 4h') : (ticketId === 'INC-32' ? '4d 5h' : '1w 4d')}
                       </span>
@@ -2401,19 +2408,19 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
               {/* OLA Due In - Warning */}
               <div className="flex items-center justify-between gap-3">
                 <div className="flex items-center gap-1.5 min-w-0 group/sla">
-                  <div className="text-[12px] font-medium text-[#364658] truncate">{slaClosed ? 'OLA' : 'OLA due in'}</div>
-                  {slaClosed && <span className="text-[12px] font-medium text-[#364658] flex-shrink-0">Met</span>}
+                  <div className="text-[12px] font-medium text-[color:var(--detail-text,#364658)] truncate">{slaClosed ? 'OLA' : 'OLA due in'}</div>
+                  {slaClosed && <span className="text-[12px] font-medium text-[color:var(--detail-text,#364658)] flex-shrink-0">Met</span>}
                   <div className="relative">
-                    <button onClick={(e) => { setSlaAnchorRect(e.currentTarget.getBoundingClientRect()); setEditingSlaRow(editingSlaRow === 'ola' ? null : 'ola'); }} title="Edit SLA date" className="opacity-0 group-hover/sla:opacity-100 transition-opacity p-0.5 hover:bg-[#F3F4F6] rounded flex-shrink-0"><Edit size={12} className="text-[#7B8FA5]" /></button>
+                    <button onClick={(e) => { setSlaAnchorRect(e.currentTarget.getBoundingClientRect()); setEditingSlaRow(editingSlaRow === 'ola' ? null : 'ola'); }} title="Edit SLA date" className="opacity-0 group-hover/sla:opacity-100 transition-opacity p-0.5 hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)] rounded flex-shrink-0"><Edit size={12} className="text-[color:var(--detail-text-muted,#7B8FA5)]" /></button>
                     {editingSlaRow === 'ola' && <DateTimePickerPopup value={slaDates.ola} anchorRect={slaAnchorRect} align="right" onApply={(d) => setSlaDates((p) => ({ ...p, ola: d }))} onClose={() => setEditingSlaRow(null)} />}
                   </div>
                 </div>
                 <Tooltip>
                   <TooltipTrigger asChild>
-                    <div className="flex items-center gap-1.5 bg-[#FFF3E0] rounded px-2 py-0.5 flex-shrink-0 cursor-default">
+                    <div className="flex items-center gap-1.5 bg-[color:var(--detail-tag-warning-bg,#FFF3E0)] rounded px-2 py-0.5 flex-shrink-0 cursor-default">
                       <svg xmlns="http://www.w3.org/2000/svg" width="10" height="13" viewBox="0 0 12 16" fill="none">
                         <g clipPath="url(#clip0_1057_504_orange)">
-                          <path d="M5.59375 6.29063C5.6875 6.42188 5.8375 6.5 6 6.5C6.1625 6.5 6.34062 6.42188 6.43437 6.29063L8.90688 2.79063C9.01563 2.63813 9.03031 2.43781 8.94469 2.27125C8.85938 2.10469 8.6875 2 8.52813 2L3.5 2C3.34062 2 3.14062 2.10469 3.05625 2.27125C2.99688 2.43781 2.98438 2.63813 3.09375 2.79063L5.59375 6.29063ZM11.5 15L11 15L11 13.6031C11 12.6156 10.6747 11.6281 10.0747 10.8719L7.87813 8L10.0747 5.12813C10.6747 4.34375 11 3.38438 11 2.39594L11 1L11.5 1C11.7761 1 12 0.77625 12 0.5C12 0.223875 11.7761 1.95718e-08 11.5 4.37114e-08L0.5 1.00536e-06C0.224999 1.0294e-06 1.95718e-08 0.223876 4.37114e-08 0.500001C6.78619e-08 0.776251 0.225 1 0.5 1L1 1L1 2.39594C1 3.38438 1.325 4.34375 1.925 5.12813L4.12188 8L1.925 10.8719C1.325 11.6281 1 12.6156 1 13.6031L1 15L0.500001 15C0.225001 15 1.33101e-06 15.225 1.35505e-06 15.5C1.37909e-06 15.775 0.225001 16 0.500001 16L11.5 16C11.7761 16 12 15.775 12 15.5C12 15.225 11.7761 15 11.5 15ZM10 15L2 15L2 13.6031C2 12.8344 2.25313 12.0875 2.74687 11.4781L5.14688 8.30313C5.28438 8.09688 5.28438 7.875 5.14688 7.69688L2.74687 4.52188C2.25312 3.9125 2 3.16563 2 2.39594L2 1L10 1L10 2.39594C10 3.16563 9.74719 3.9125 9.28031 4.52188L6.85313 7.69688C6.71563 7.875 6.71563 8.09688 6.85313 8.30313L9.28031 11.4781C9.74719 12.0875 10 12.8344 10 13.6031L10 15Z" fill="#F39C12"/>
+                          <path d="M5.59375 6.29063C5.6875 6.42188 5.8375 6.5 6 6.5C6.1625 6.5 6.34062 6.42188 6.43437 6.29063L8.90688 2.79063C9.01563 2.63813 9.03031 2.43781 8.94469 2.27125C8.85938 2.10469 8.6875 2 8.52813 2L3.5 2C3.34062 2 3.14062 2.10469 3.05625 2.27125C2.99688 2.43781 2.98438 2.63813 3.09375 2.79063L5.59375 6.29063ZM11.5 15L11 15L11 13.6031C11 12.6156 10.6747 11.6281 10.0747 10.8719L7.87813 8L10.0747 5.12813C10.6747 4.34375 11 3.38438 11 2.39594L11 1L11.5 1C11.7761 1 12 0.77625 12 0.5C12 0.223875 11.7761 1.95718e-08 11.5 4.37114e-08L0.5 1.00536e-06C0.224999 1.0294e-06 1.95718e-08 0.223876 4.37114e-08 0.500001C6.78619e-08 0.776251 0.225 1 0.5 1L1 1L1 2.39594C1 3.38438 1.325 4.34375 1.925 5.12813L4.12188 8L1.925 10.8719C1.325 11.6281 1 12.6156 1 13.6031L1 15L0.500001 15C0.225001 15 1.33101e-06 15.225 1.35505e-06 15.5C1.37909e-06 15.775 0.225001 16 0.500001 16L11.5 16C11.7761 16 12 15.775 12 15.5C12 15.225 11.7761 15 11.5 15ZM10 15L2 15L2 13.6031C2 12.8344 2.25313 12.0875 2.74687 11.4781L5.14688 8.30313C5.28438 8.09688 5.28438 7.875 5.14688 7.69688L2.74687 4.52188C2.25312 3.9125 2 3.16563 2 2.39594L2 1L10 1L10 2.39594C10 3.16563 9.74719 3.9125 9.28031 4.52188L6.85313 7.69688C6.71563 7.875 6.71563 8.09688 6.85313 8.30313L9.28031 11.4781C9.74719 12.0875 10 12.8344 10 13.6031L10 15Z" fill="var(--orange-50,#F39C12)"/>
                         </g>
                         <defs>
                           <clipPath id="clip0_1057_504_orange">
@@ -2421,7 +2428,7 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
                           </clipPath>
                         </defs>
                       </svg>
-                      <span className="text-[12px] font-semibold text-[#F39C12]">{slaClosed ? '5h' : '4h'}</span>
+                      <span className="text-[12px] font-semibold text-[color:var(--orange-50,#F39C12)]">{slaClosed ? '5h' : '4h'}</span>
                     </div>
                   </TooltipTrigger>
                   <TooltipContent>
@@ -2438,10 +2445,10 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
               {getSlaPenaltyAmount(ticketId) > 0 && (
                 <div className="flex items-center justify-between gap-3">
                   <div className="flex-1 min-w-0">
-                    <div className="text-[12px] font-medium text-[#364658]">Penalty</div>
+                    <div className="text-[12px] font-medium text-[color:var(--detail-text,#364658)]">Penalty</div>
                   </div>
-                  <div className="flex items-center gap-1.5 bg-[#FFEBEE] rounded px-2 py-0.5 flex-shrink-0">
-                    <span className="text-[12px] font-semibold text-[#E74C3C]">{formatPenaltyAmount(getSlaPenaltyAmount(ticketId))}</span>
+                  <div className="flex items-center gap-1.5 bg-[color:var(--detail-tag-danger-bg,#FFEBEE)] rounded px-2 py-0.5 flex-shrink-0">
+                    <span className="text-[12px] font-semibold text-[color:var(--red-65,#E74C3C)]">{formatPenaltyAmount(getSlaPenaltyAmount(ticketId))}</span>
                   </div>
                 </div>
               )}
@@ -2449,7 +2456,7 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
               {/* SLA History Link */}
               <button
                 onClick={() => setShowSLAHistory(true)}
-                className="flex items-center gap-2 px-3 py-1.5 mt-2 text-[12px] text-[#3D8BD0] hover:bg-[#EBF5FF] font-medium rounded-md border border-[#DFE5ED] bg-white transition-colors w-full justify-center"
+                className="flex items-center gap-2 px-3 py-1.5 mt-2 text-[12px] text-[color:var(--detail-accent,#3D8BD0)] hover:bg-[color:var(--detail-pill-bg,#EBF5FF)] font-medium rounded-md border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] transition-colors w-full justify-center"
               >
                 <Clock size={14} />
                 SLA History
@@ -2603,21 +2610,21 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
             return null;
           } else if (section === 'Requester Information' && hasRequesterInfoMatch()) {
             return (
-        <div key="requester-info" className="border border-[#DFE5ED] rounded-lg" ref={requesterInfoRef}>
+        <div key="requester-info" className="border border-[color:var(--detail-border,#DFE5ED)] rounded-lg" ref={requesterInfoRef}>
           {/* Pins under the panel's sticky search header, like the other accordions. */}
-          <div className="sticky z-40 rounded-t-lg bg-white" style={{ top: 'var(--panel-header-h, 86px)' }}>
+          <div className="sticky z-40 rounded-t-lg bg-[color:var(--page-background-color,#fff)]" style={{ top: 'var(--panel-header-h, 86px)' }}>
             <button
               onClick={() => setRequesterInfoExpanded(!requesterInfoExpanded)}
-              className="w-full p-4 flex items-center justify-between hover:bg-[#F8F9FB] transition-colors rounded-lg"
+              className="w-full p-4 flex items-center justify-between hover:bg-[color:var(--detail-surface,#F8F9FB)] transition-colors rounded-lg"
             >
               <div className="flex items-center gap-2">
-                <User size={16} className="text-[#364658]" />
-                <h3 className="text-[13px] font-semibold text-[#364658]">Requester Information</h3>
+                <User size={16} className="text-[color:var(--detail-text,#364658)]" />
+                <h3 className="text-[13px] font-semibold text-[color:var(--detail-text,#364658)]">Requester Information</h3>
               </div>
               {requesterInfoExpanded ? (
-                <ChevronDown size={16} className="text-[#7B8FA5]" />
+                <ChevronDown size={16} className="text-[color:var(--detail-text-muted,#7B8FA5)]" />
               ) : (
-                <ChevronRight size={16} className="text-[#7B8FA5]" />
+                <ChevronRight size={16} className="text-[color:var(--detail-text-muted,#7B8FA5)]" />
               )}
             </button>
           </div>
@@ -2627,12 +2634,12 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
               <div className="space-y-3">
                 {/* Requester Name */}
                 <div className="flex items-center gap-2">
-                  <div className="size-[24px] rounded flex items-center justify-center text-white text-xs font-semibold flex-shrink-0" style={{ backgroundColor: deriveRequester(requesterName).color }}>
+                  <div className="size-[24px] rounded flex items-center justify-center text-[color:var(--on-fill,#fff)] text-xs font-semibold flex-shrink-0" style={{ backgroundColor: deriveRequester(requesterName).color }}>
                     {deriveRequester(requesterName).initials}
                   </div>
                   <button
                     onClick={() => onOpenRequesterProfile?.()}
-                    className="text-[13px] text-[#364658] font-medium hover:text-[#3D8BD0] hover:underline transition-colors text-left"
+                    className="text-[13px] text-[color:var(--detail-text,#364658)] font-medium hover:text-[color:var(--page-link-color,#3D8BD0)] hover:underline transition-colors text-left"
                   >
                     {deriveRequester(requesterName).name}
                   </button>
@@ -2643,40 +2650,40 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
                 <div className="space-y-3">
                   {/* Email */}
                   <div className="flex items-center justify-between gap-3">
-                    <div className="text-[12px] text-[#4A5568] flex-shrink-0 w-[120px]">
+                    <div className="text-[12px] text-[color:var(--detail-text-secondary,#4A5568)] flex-shrink-0 w-[120px]">
                       Email
                     </div>
-                    <div className="flex-1 text-[13px] font-medium text-[#364658] break-all">
+                    <div className="flex-1 text-[13px] font-medium text-[color:var(--detail-text,#364658)] break-all">
                       {deriveRequester(requesterName).email}
                     </div>
                   </div>
 
                   {/* Logon Name */}
                   <div className="flex items-center justify-between gap-3">
-                    <div className="text-[12px] text-[#4A5568] flex-shrink-0 w-[120px]">
+                    <div className="text-[12px] text-[color:var(--detail-text-secondary,#4A5568)] flex-shrink-0 w-[120px]">
                       Logon Name
                     </div>
-                    <div className="flex-1 text-[13px] font-medium text-[#364658]">
+                    <div className="flex-1 text-[13px] font-medium text-[color:var(--detail-text,#364658)]">
                       {deriveRequester(requesterName).logonName}
                     </div>
                   </div>
 
                   {/* Department */}
                   <div className="flex items-center justify-between gap-3">
-                    <div className="text-[12px] text-[#4A5568] flex-shrink-0 w-[120px]">
+                    <div className="text-[12px] text-[color:var(--detail-text-secondary,#4A5568)] flex-shrink-0 w-[120px]">
                       Department
                     </div>
-                    <div className="flex-1 text-[13px] font-medium text-[#364658]">
+                    <div className="flex-1 text-[13px] font-medium text-[color:var(--detail-text,#364658)]">
                       Sales
                     </div>
                   </div>
 
                   {/* Contact No. */}
                   <div className="flex items-center justify-between gap-3">
-                    <div className="text-[12px] text-[#4A5568] flex-shrink-0 w-[120px]">
+                    <div className="text-[12px] text-[color:var(--detail-text-secondary,#4A5568)] flex-shrink-0 w-[120px]">
                       Contact No.
                     </div>
-                    <div className="flex-1 text-[13px] font-medium text-[#364658]">
+                    <div className="flex-1 text-[13px] font-medium text-[color:var(--detail-text,#364658)]">
                       919624514391
                     </div>
                   </div>
@@ -2686,7 +2693,7 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
                 <div className="pt-1">
                   <button
                     onClick={() => onOpenRequesterProfile?.()}
-                    className="flex items-center gap-2 px-3 py-2 text-[13px] text-[#3D8BD0] hover:bg-[#EBF5FF] font-medium rounded-md border border-[#DFE5ED] bg-white transition-colors w-full justify-center"
+                    className="flex items-center gap-2 px-3 py-2 text-[13px] text-[color:var(--detail-accent,#3D8BD0)] hover:bg-[color:var(--detail-pill-bg,#EBF5FF)] font-medium rounded-md border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] transition-colors w-full justify-center"
                   >
                     <User size={14} />
                     View more details
@@ -2795,16 +2802,16 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
           }
           if (section === 'Scan Info' && endpointMode && (!propertiesSearchQuery || 'scan info patch scan date vulnerability scan date last reboot time'.includes(propertiesSearchQuery.toLowerCase()))) {
             return (
-        <div key="scan-info" className="border border-[#DFE5ED] rounded-lg bg-white">
+        <div key="scan-info" className="border border-[color:var(--detail-border,#DFE5ED)] rounded-lg bg-[color:var(--page-background-color,#fff)]">
           <button
             onClick={() => setScanInfoExpanded(!scanInfoExpanded)}
-            className="w-full p-4 flex items-center justify-between hover:bg-[#F8F9FB] transition-colors rounded-lg"
+            className="w-full p-4 flex items-center justify-between hover:bg-[color:var(--detail-surface,#F8F9FB)] transition-colors rounded-lg"
           >
             <div className="flex items-center gap-2">
-              <ScanLine size={16} className="text-[#4A5568]" />
-              <span className="text-[13px] font-semibold text-[#364658]">Scan Info</span>
+              <ScanLine size={16} className="text-[color:var(--detail-text-secondary,#4A5568)]" />
+              <span className="text-[13px] font-semibold text-[color:var(--detail-text,#364658)]">Scan Info</span>
             </div>
-            {scanInfoExpanded ? <ChevronUp size={16} className="text-[#7B8FA5]" /> : <ChevronDown size={16} className="text-[#7B8FA5]" />}
+            {scanInfoExpanded ? <ChevronUp size={16} className="text-[color:var(--detail-text-muted,#7B8FA5)]" /> : <ChevronDown size={16} className="text-[color:var(--detail-text-muted,#7B8FA5)]" />}
           </button>
           {scanInfoExpanded && (
             <div className="px-4 pb-4 space-y-3">
@@ -2814,14 +2821,14 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
                 { label: 'Last Reboot Time', value: 'Thu, Jul 09, 2026 03:15 PM' },
               ] as { label: string; value: string; pill?: 'progress' | 'done' }[]).map((f) => (
                 <div key={f.label} className="flex items-center justify-between gap-3">
-                  <div className="text-[12px] flex-shrink-0 w-[120px] text-[#4A5568]">{f.label}</div>
+                  <div className="text-[12px] flex-shrink-0 w-[120px] text-[color:var(--detail-text-secondary,#4A5568)]">{f.label}</div>
                   <div className="flex-1 min-w-0 px-3 py-1">
-                    <span className="text-[13px] text-[#364658] break-words">{f.value}</span>
+                    <span className="text-[13px] text-[color:var(--detail-text,#364658)] break-words">{f.value}</span>
                     {f.pill && (
                       <span className="mt-1.5 block">
                         <span
                           className="inline-flex items-center gap-1 rounded-sm px-2 py-0.5 text-[11px] font-medium"
-                          style={f.pill === 'done' ? { backgroundColor: '#ECFDF3', color: '#067647' } : { backgroundColor: '#FFF8EB', color: '#B54708' }}
+                          style={f.pill === 'done' ? { backgroundColor: 'var(--detail-tag-success-bg,#ECFDF3)', color: 'var(--detail-tag-success-text,#067647)' } : { backgroundColor: 'var(--detail-tag-warning-bg,#FFF8EB)', color: 'var(--detail-tag-warning-text,#B54708)' }}
                         >
                           {f.pill === 'done' ? <CheckCircle size={11} /> : <Clock size={11} />}
                           {f.pill === 'done' ? 'Completed' : 'In Progress'}
@@ -2850,45 +2857,45 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
             return (
               /* Not collapsible — static header, no chevron, always showing (matches the
                  Knowledge Properties card above it). */
-              <div key="analytics" className="rounded-lg border border-[#DFE5ED] bg-white">
+              <div key="analytics" className="rounded-lg border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)]">
                 <div className="flex w-full items-center gap-2 rounded-lg p-4">
-                  <Activity size={16} className="text-[#4A5568]" />
-                  <span className="text-[13px] font-semibold text-[#364658]">Analytics</span>
+                  <Activity size={16} className="text-[color:var(--detail-text-secondary,#4A5568)]" />
+                  <span className="text-[13px] font-semibold text-[color:var(--detail-text,#364658)]">Analytics</span>
                 </div>
                 <div className="space-y-3 px-4 pb-4">
                   {/* Row 1 — reach: what was read, and what readers said back. The comment
                       tile is a button because the thread itself is one click away. */}
                   <div className="grid grid-cols-2 gap-2">
-                    <div className="flex items-center gap-2.5 rounded-lg bg-[#F5F9FD] px-3 py-3">
-                      <span className="flex size-9 flex-shrink-0 items-center justify-center rounded-lg bg-white text-[#3D8BD0] shadow-sm"><BookOpen size={17} /></span>
+                    <div className="flex items-center gap-2.5 rounded-lg bg-[color:var(--detail-surface,#F5F9FD)] px-3 py-3">
+                      <span className="flex size-9 flex-shrink-0 items-center justify-center rounded-lg bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-accent,#3D8BD0)] shadow-sm"><BookOpen size={17} /></span>
                       <div className="min-w-0">
-                        <div className="text-[18px] font-bold leading-none tabular-nums text-[#364658]">{totalRead.toLocaleString()}</div>
-                        <div className="mt-1 text-[11px] text-[#7B8FA5]">Total Read</div>
+                        <div className="text-[18px] font-bold leading-none tabular-nums text-[color:var(--detail-text,#364658)]">{totalRead.toLocaleString()}</div>
+                        <div className="mt-1 text-[11px] text-[color:var(--detail-text-muted,#7B8FA5)]">Total Read</div>
                       </div>
                     </div>
                     <button
                       onClick={() => onOpenKnowledgeComments?.()}
                       disabled={!onOpenKnowledgeComments}
                       title="View all comments"
-                      className="flex items-center gap-2.5 rounded-lg bg-[#F5F9FD] px-3 py-3 text-left transition-colors hover:bg-[#EAF3FB] disabled:cursor-default disabled:hover:bg-[#F5F9FD]"
+                      className="flex items-center gap-2.5 rounded-lg bg-[color:var(--detail-surface,#F5F9FD)] px-3 py-3 text-left transition-colors hover:bg-[color:var(--detail-pill-bg,#EAF3FB)] disabled:cursor-default disabled:hover:bg-[color:var(--detail-surface,#F5F9FD)]"
                     >
-                      <span className="flex size-9 flex-shrink-0 items-center justify-center rounded-lg bg-white text-[#3D8BD0] shadow-sm"><MessageSquare size={17} /></span>
+                      <span className="flex size-9 flex-shrink-0 items-center justify-center rounded-lg bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-accent,#3D8BD0)] shadow-sm"><MessageSquare size={17} /></span>
                       <div className="min-w-0">
-                        <div className="text-[18px] font-bold leading-none tabular-nums text-[#364658]">{commentCount.toLocaleString()}</div>
-                        <div className="mt-1 text-[11px] text-[#7B8FA5]">Comments</div>
+                        <div className="text-[18px] font-bold leading-none tabular-nums text-[color:var(--detail-text,#364658)]">{commentCount.toLocaleString()}</div>
+                        <div className="mt-1 text-[11px] text-[color:var(--detail-text-muted,#7B8FA5)]">Comments</div>
                       </div>
                     </button>
                   </div>
 
                   {/* Row 2 — feedback: Helpful vs Not Helpful with a ratio bar */}
-                  <div className="rounded-lg bg-[#F8FAFC] px-3.5 py-3">
+                  <div className="rounded-lg bg-[color:var(--detail-surface,#F8FAFC)] px-3.5 py-3">
                     <div className="flex items-center justify-between gap-3">
-                      <span className="inline-flex items-center gap-1.5 text-[12px] font-medium text-[#067647]">
+                      <span className="inline-flex items-center gap-1.5 text-[12px] font-medium text-[color:var(--detail-tag-success-text,#067647)]">
                         <ThumbsUp size={13} />
                         <span className="tabular-nums text-[14px] font-bold">{helpful.toLocaleString()}</span>
                         Helpful
                       </span>
-                      <span className="inline-flex items-center gap-1.5 text-[12px] font-medium text-[#B42318]">
+                      <span className="inline-flex items-center gap-1.5 text-[12px] font-medium text-[color:var(--detail-tag-danger-text,#B42318)]">
                         Not Helpful
                         <span className="tabular-nums text-[14px] font-bold">{notHelpful.toLocaleString()}</span>
                         <ThumbsDown size={13} />
@@ -2897,14 +2904,14 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
                     {votes > 0 ? (
                       <>
                         {/* Ratio bar — green share vs red share, hairline gap between segments */}
-                        <div className="mt-2.5 flex h-2 w-full gap-px overflow-hidden rounded-full bg-[#EEF2F6]">
-                          {helpful > 0 && <div className="h-full rounded-full bg-[#12B76A]" style={{ width: helpfulPct + '%' }} />}
-                          {notHelpful > 0 && <div className="h-full rounded-full bg-[#F04438]" style={{ width: (100 - helpfulPct) + '%' }} />}
+                        <div className="mt-2.5 flex h-2 w-full gap-px overflow-hidden rounded-full bg-[color:var(--detail-segment-active-bg,#EEF2F6)]">
+                          {helpful > 0 && <div className="h-full rounded-full bg-[color:var(--green-50,#12B76A)]" style={{ width: helpfulPct + '%' }} />}
+                          {notHelpful > 0 && <div className="h-full rounded-full bg-[color:var(--red-60-fill,#F04438)]" style={{ width: (100 - helpfulPct) + '%' }} />}
                         </div>
-                        <div className="mt-1.5 text-[11px] text-[#7B8FA5]">{helpfulPct}% of readers found this helpful</div>
+                        <div className="mt-1.5 text-[11px] text-[color:var(--detail-text-muted,#7B8FA5)]">{helpfulPct}% of readers found this helpful</div>
                       </>
                     ) : (
-                      <div className="mt-2 text-[11px] text-[#9CA3AF]">No feedback yet</div>
+                      <div className="mt-2 text-[11px] text-[color:var(--detail-text-faint,#9CA3AF)]">No feedback yet</div>
                     )}
                   </div>
                 </div>
@@ -2934,17 +2941,17 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
         <div className="px-4 mx-[0px] mt-6 mb-5">
           <button
             onClick={() => setShowCustomizeModal(true)}
-            className="flex items-center gap-2 text-[11px] text-[#364658] hover:text-[#3D8BD0] transition-colors group cursor-pointer"
+            className="flex items-center gap-2 text-[11px] text-[color:var(--detail-text,#364658)] hover:text-[color:var(--detail-accent,#3D8BD0)] transition-colors group cursor-pointer"
           >
             <Settings size={14} />
-            <span className="border-b border-dotted border-transparent group-hover:border-[#3D8BD0]">Customize Layout</span>
+            <span className="border-b border-dotted border-transparent group-hover:border-[color:var(--detail-accent,#3D8BD0)]">Customize Layout</span>
           </button>
         </div>
         )}
 
         {/* Separator */}
         <div className="mt-4 px-3 hidden">
-          <div className="border-t border-[#E5E7EB]"></div>
+          <div className="border-t border-[color:var(--detail-border,#E5E7EB)]"></div>
         </div>
 
         {/* Info Section - Features Available. Hidden in V2 compact mode and on the CVE, Knowledge
@@ -2952,12 +2959,12 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
             would describe controls that are not there. */}
         {!compactTicketFields && !cveMode && !knowledgeMode && !taskMode && (
         <div className="mt-4 px-0">
-          <div className="px-4 py-3 bg-[#F8F9FB] rounded-md space-y-2.5 text-[11px] text-[#7B8FA5]">
+          <div className="px-4 py-3 bg-[color:var(--detail-surface,#F8F9FB)] rounded-md space-y-2.5 text-[11px] text-[color:var(--detail-text-muted,#7B8FA5)]">
             {/* Pin hint hidden on the Patch / Patch Deployment pages — their fields are
                 read-only with no pin affordance, so the hint would describe nothing. */}
             {!patchMode && (
             <div className="flex items-start gap-2">
-              <PinIcon size={12} className="text-[#7B8FA5] flex-shrink-0 mt-0.5" />
+              <PinIcon size={12} className="text-[color:var(--detail-text-muted,#7B8FA5)] flex-shrink-0 mt-0.5" />
               <div>
                 <span className="font-medium">Pin</span>
                 <span> — Mark fields for easy access on top</span>
@@ -2965,19 +2972,23 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
             </div>
             )}
             <div className="flex items-start gap-2">
-              <Search size={12} className="text-[#7B8FA5] flex-shrink-0 mt-0.5" />
+              <Search size={12} className="text-[color:var(--detail-text-muted,#7B8FA5)] flex-shrink-0 mt-0.5" />
               <div>
                 <span className="font-medium">Search</span>
                 <span> — Find any field quickly</span>
               </div>
             </div>
+            {/* The filter button itself is dropped on the patch-family pages (see the search
+                row), so the hint goes with it. */}
+            {!patchMode && (
             <div className="flex items-start gap-2">
-              <Filter size={12} className="text-[#7B8FA5] flex-shrink-0 mt-0.5" />
+              <Filter size={12} className="text-[color:var(--detail-text-muted,#7B8FA5)] flex-shrink-0 mt-0.5" />
               <div>
                 <span className="font-medium">Filter</span>
                 <span> — Show only the fields you need</span>
               </div>
             </div>
+            )}
           </div>
         </div>
         )}
@@ -2989,14 +3000,14 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
           <div className="space-y-3">
         {/* Work Tracker Accordion (hidden on asset/license pages; the Task page keeps it) */}
         {(!assetMode || taskMode) && hasWorkTrackerMatch() && (
-        <div className="border border-[#DFE5ED] rounded-lg">
+        <div className="border border-[color:var(--detail-border,#DFE5ED)] rounded-lg">
           <button
             onClick={() => setWorkTrackerExpanded(!workTrackerExpanded)}
-            className="w-full p-4 flex items-center justify-between hover:bg-[#F9FAFB] transition-colors rounded-lg"
+            className="w-full p-4 flex items-center justify-between hover:bg-[color:var(--detail-surface,#F9FAFB)] transition-colors rounded-lg"
           >
             <div className="flex items-center gap-2">
-              <Play size={16} className="text-[#364658]" />
-              <h3 className="text-[13px] font-semibold text-[#364658]">Work Tracker</h3>
+              <Play size={16} className="text-[color:var(--detail-text,#364658)]" />
+              <h3 className="text-[13px] font-semibold text-[color:var(--detail-text,#364658)]">Work Tracker</h3>
             </div>
             <div className="flex items-center gap-2">
               {workTrackerExpanded && (
@@ -3010,7 +3021,7 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
                   <Tooltip>
                     <TooltipTrigger asChild>
                       <div>
-                        <Plus size={14} className="text-white bg-[#3D8BD0] rounded w-6 h-6 p-1" />
+                        <Plus size={14} className="text-[color:var(--on-fill,#fff)] bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] rounded w-6 h-6 p-1" />
                       </div>
                     </TooltipTrigger>
                     <TooltipContent>Add Manual Work Log</TooltipContent>
@@ -3018,9 +3029,9 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
                 </div>
               )}
               {workTrackerExpanded ? (
-                <ChevronDown size={16} className="text-[#7B8FA5]" />
+                <ChevronDown size={16} className="text-[color:var(--detail-text-muted,#7B8FA5)]" />
               ) : (
-                <ChevronRight size={16} className="text-[#7B8FA5]" />
+                <ChevronRight size={16} className="text-[color:var(--detail-text-muted,#7B8FA5)]" />
               )}
             </div>
           </button>
@@ -3030,13 +3041,13 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
             {trackerTasks.length === 0 ? (
               /* No active task — initial display + start button */
               <div className="flex items-center gap-3">
-                <span className="text-[22px] font-medium text-[#364658] tabular-nums">{formatTime(0)}</span>
+                <span className="text-[22px] font-medium text-[color:var(--detail-text,#364658)] tabular-nums">{formatTime(0)}</span>
                 <button
                   onClick={() => { setNewTaskDesc(''); setTrackerTechnician(TRACKER_TECHNICIANS[0]); setTrackerTechOpen(false); setShowTrackerPopup(true); }}
-                  className="size-8 rounded-full bg-[#3D8BD0] hover:bg-[#2563EB] flex items-center justify-center transition-colors"
+                  className="size-8 rounded-full bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] hover:bg-[color:var(--primary-button-hover-bg,#2563EB)] hover:[--on-fill:var(--primary-button-text,#fff)] flex items-center justify-center transition-colors"
                   title="Start a task"
                 >
-                  <Play size={14} className="text-white fill-white ml-0.5" />
+                  <Play size={14} className="text-[color:var(--on-fill,#fff)] fill-[color:var(--on-fill,#fff)] ml-0.5" />
                 </button>
               </div>
             ) : (
@@ -3044,33 +3055,33 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
                 {trackerTasks.map((t) => (
                   <div
                     key={t.id}
-                    className={`rounded-lg border p-3 transition-colors ${t.isRunning ? 'border-[#3D8BD0] bg-[#F5FAFF]' : 'border-[#EEF1F5] bg-white'}`}
+                    className={`rounded-lg border p-3 transition-colors ${t.isRunning ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--detail-surface,#F5FAFF)]' : 'border-[color:var(--detail-border-soft,#EEF1F5)] bg-[color:var(--page-background-color,#fff)]'}`}
                   >
                     <div className="flex items-center justify-between gap-2">
-                      <span className="text-[18px] font-medium text-[#364658] tabular-nums">{formatTime(t.elapsed)}</span>
+                      <span className="text-[18px] font-medium text-[color:var(--detail-text,#364658)] tabular-nums">{formatTime(t.elapsed)}</span>
                       <div className="flex items-center gap-2">
                         {t.isRunning ? (
-                          <button onClick={() => pauseTrackerTask(t.id)} className="size-7 rounded-full bg-[#3D8BD0] hover:bg-[#2563EB] flex items-center justify-center transition-colors" title="Pause">
-                            <Pause size={13} className="text-white fill-white" />
+                          <button onClick={() => pauseTrackerTask(t.id)} className="size-7 rounded-full bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] hover:bg-[color:var(--primary-button-hover-bg,#2563EB)] hover:[--on-fill:var(--primary-button-text,#fff)] flex items-center justify-center transition-colors" title="Pause">
+                            <Pause size={13} className="text-[color:var(--on-fill,#fff)] fill-[color:var(--on-fill,#fff)]" />
                           </button>
                         ) : (
-                          <button onClick={() => playTrackerTask(t.id)} className="size-7 rounded-full bg-[#3D8BD0] hover:bg-[#2563EB] flex items-center justify-center transition-colors" title="Play">
-                            <Play size={13} className="text-white fill-white ml-0.5" />
+                          <button onClick={() => playTrackerTask(t.id)} className="size-7 rounded-full bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] hover:bg-[color:var(--primary-button-hover-bg,#2563EB)] hover:[--on-fill:var(--primary-button-text,#fff)] flex items-center justify-center transition-colors" title="Play">
+                            <Play size={13} className="text-[color:var(--on-fill,#fff)] fill-[color:var(--on-fill,#fff)] ml-0.5" />
                           </button>
                         )}
                         <div className="relative">
-                          <button onClick={() => setConfirmStopId(confirmStopId === t.id ? null : t.id)} className="size-7 rounded-full bg-[#E74C3C] hover:bg-[#C0392B] flex items-center justify-center transition-colors" title="Stop & log">
-                            <Square size={13} className="text-white fill-white" />
+                          <button onClick={() => setConfirmStopId(confirmStopId === t.id ? null : t.id)} className="size-7 rounded-full bg-[color:var(--red-65-fill,#E74C3C)] hover:bg-[color:var(--red-65-fill,#C0392B)] flex items-center justify-center transition-colors" title="Stop & log">
+                            <Square size={13} className="text-[color:var(--on-fill,#fff)] fill-[color:var(--on-fill,#fff)]" />
                           </button>
                           {confirmStopId === t.id && (
                             <>
                               <div className="fixed inset-0 z-40" onClick={() => setConfirmStopId(null)} />
-                              <div className="app-menu absolute right-0 top-full mt-2 z-50 w-[224px] bg-white border border-[#DFE5ED] rounded-lg shadow-lg p-3">
-                                <div className="absolute -top-1.5 right-2.5 size-3 bg-white border-l border-t border-[#DFE5ED] rotate-45" />
-                                <p className="relative text-[12px] text-[#364658]">Are you sure, you want to stop timer?</p>
+                              <div className="app-menu absolute right-0 top-full mt-2 z-50 w-[224px] bg-[color:var(--dropdown-background,#fff)] border border-[color:var(--detail-border,#DFE5ED)] rounded-lg shadow-lg p-3">
+                                <div className="absolute -top-1.5 right-2.5 size-3 bg-[color:var(--page-background-color,#fff)] border-l border-t border-[color:var(--detail-border,#DFE5ED)] rotate-45" />
+                                <p className="relative text-[12px] text-[color:var(--detail-text,#364658)]">Are you sure, you want to stop timer?</p>
                                 <div className="relative mt-2.5 flex items-center justify-end gap-2">
-                                  <button onClick={() => setConfirmStopId(null)} className="px-2.5 py-1 border border-[#DFE5ED] text-[#364658] text-[12px] font-medium rounded hover:bg-[#F3F4F6] transition-colors">Cancel</button>
-                                  <button onClick={() => { stopTrackerTask(t.id); setConfirmStopId(null); }} className="px-2.5 py-1 bg-[#E74C3C] text-white text-[12px] font-medium rounded hover:bg-[#C0392B] transition-colors">Stop</button>
+                                  <button onClick={() => setConfirmStopId(null)} className="px-2.5 py-1 border border-[color:var(--detail-border,#DFE5ED)] text-[color:var(--detail-text,#364658)] text-[12px] font-medium rounded hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)] transition-colors">Cancel</button>
+                                  <button onClick={() => { stopTrackerTask(t.id); setConfirmStopId(null); }} className="px-2.5 py-1 bg-[color:var(--red-65-fill,#E74C3C)] text-[color:var(--on-fill,#fff)] text-[12px] font-medium rounded hover:bg-[color:var(--red-65-fill,#C0392B)] transition-colors">Stop</button>
                                 </div>
                               </div>
                             </>
@@ -3079,18 +3090,18 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
                       </div>
                     </div>
                     <div className="mt-2 flex items-center gap-2">
-                      <div className="size-6 rounded-[4px] flex items-center justify-center text-white text-[10px] font-semibold flex-shrink-0" style={{ backgroundColor: t.technician?.color ?? '#3D8BD0' }}>{t.technician?.initials ?? 'AD'}</div>
+                      <div className="size-6 rounded-[4px] flex items-center justify-center text-[color:var(--on-fill,#fff)] text-[10px] font-semibold flex-shrink-0" style={{ backgroundColor: t.technician?.color ?? 'var(--blue-40,#3D8BD0)' }}>{t.technician?.initials ?? 'AD'}</div>
                       <div className="flex flex-col min-w-0">
-                        <span className="text-[13px] font-medium text-[#364658]">{t.technician?.name ?? 'Arnav Desai'}</span>
-                        <span className={`text-[11px] ${t.isRunning ? 'text-[#22A06B]' : 'text-[#7B8FA5]'}`}>{t.isRunning ? 'Running' : 'Paused'}</span>
+                        <span className="text-[13px] font-medium text-[color:var(--detail-text,#364658)]">{t.technician?.name ?? 'Arnav Desai'}</span>
+                        <span className={`text-[11px] ${t.isRunning ? 'text-[color:var(--green-60,#22A06B)]' : 'text-[color:var(--detail-text-muted,#7B8FA5)]'}`}>{t.isRunning ? 'Running' : 'Paused'}</span>
                       </div>
                     </div>
                     {t.description && (
                       <Tooltip>
                         <TooltipTrigger asChild>
-                          <div className="mt-2 flex items-center gap-1.5 px-2.5 py-1.5 rounded bg-[#F8FAFC] border border-[#EEF1F5] cursor-default">
-                            <SquareCheckBig size={13} className="text-[#7B8FA5] flex-shrink-0" />
-                            <span className="text-[12px] text-[#364658] truncate min-w-0">{t.description}</span>
+                          <div className="mt-2 flex items-center gap-1.5 px-2.5 py-1.5 rounded bg-[color:var(--detail-surface,#F8FAFC)] border border-[color:var(--detail-border-soft,#EEF1F5)] cursor-default">
+                            <SquareCheckBig size={13} className="text-[color:var(--detail-text-muted,#7B8FA5)] flex-shrink-0" />
+                            <span className="text-[12px] text-[color:var(--detail-text,#364658)] truncate min-w-0">{t.description}</span>
                           </div>
                         </TooltipTrigger>
                         <TooltipContent className="max-w-[280px]">{t.description}</TooltipContent>
@@ -3101,7 +3112,7 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
                 {/* Add another task — starting it pauses the others */}
                 <button
                   onClick={() => { setNewTaskDesc(''); setTrackerTechnician(TRACKER_TECHNICIANS[0]); setTrackerTechOpen(false); setShowTrackerPopup(true); }}
-                  className="w-full flex items-center justify-center gap-1.5 px-3 py-1.5 text-[12px] font-medium text-white bg-[#3D8BD0] border border-[#3D8BD0] rounded-md hover:bg-[#2E6BA4] transition-colors"
+                  className="w-full flex items-center justify-center gap-1.5 px-3 py-1.5 text-[12px] font-medium text-[color:var(--on-fill,#fff)] bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] border border-[color:var(--detail-accent,#3D8BD0)] rounded-md hover:bg-[color:var(--primary-button-hover-bg,#2E6BA4)] hover:[--on-fill:var(--primary-button-text,#fff)] transition-colors"
                 >
                   <Plus size={14} /> Add Tracker
                 </button>
@@ -3112,7 +3123,7 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
             <div className="mt-2">
               <button
                 onClick={() => setShowWorkHistory(true)}
-                className="flex items-center gap-2 px-3 py-1.5 text-[12px] text-[#3D8BD0] hover:bg-[#EBF5FF] font-medium rounded-md border border-[#DFE5ED] bg-white transition-colors w-full justify-center"
+                className="flex items-center gap-2 px-3 py-1.5 text-[12px] text-[color:var(--detail-accent,#3D8BD0)] hover:bg-[color:var(--detail-pill-bg,#EBF5FF)] font-medium rounded-md border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] transition-colors w-full justify-center"
               >
                 <Clock size={14} />
                 Work History
@@ -3122,48 +3133,48 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
             {/* New-task popup */}
             {showTrackerPopup && (
               <div className="fixed inset-0 bg-black/30 flex items-center justify-center z-[9999]" onClick={() => setShowTrackerPopup(false)}>
-                <div className="bg-white border border-[#DFE5ED] rounded-lg shadow-lg p-4 w-[400px] max-w-[90%]" onClick={(e) => e.stopPropagation()}>
+                <div className="bg-[color:var(--page-background-color,#fff)] border border-[color:var(--detail-border,#DFE5ED)] rounded-lg shadow-lg p-4 w-[400px] max-w-[90%]" onClick={(e) => e.stopPropagation()}>
                   <div className="space-y-3">
                     <div>
-                      <label className="text-[13px] font-medium text-[#7B8FA5]">Technician <span className="text-[#EF4444]">*</span></label>
+                      <label className="text-[13px] font-medium text-[color:var(--detail-text-muted,#7B8FA5)]">Technician <span className="text-[color:var(--red-60,#EF4444)]">*</span></label>
                       <div className="relative mt-1.5">
                         <button
                           type="button"
                           onClick={() => setTrackerTechOpen((o) => !o)}
-                          className="w-full flex items-center justify-between gap-2 px-3 py-2 bg-white border border-[#E5E7EB] rounded-md hover:border-[#3D8BD0] transition-colors"
+                          className="w-full flex items-center justify-between gap-2 px-3 py-2 bg-[color:var(--page-background-color,#fff)] border border-[color:var(--detail-border,#E5E7EB)] rounded-md hover:border-[color:var(--detail-accent,#3D8BD0)] transition-colors"
                         >
                           <span className="flex items-center gap-2 min-w-0">
-                            <span className="size-6 rounded-[4px] flex items-center justify-center text-white text-[10px] font-semibold flex-shrink-0" style={{ backgroundColor: trackerTechnician.color }}>{trackerTechnician.initials}</span>
-                            <span className="text-[13px] font-medium text-[#364658] truncate">{trackerTechnician.name}</span>
+                            <span className="size-6 rounded-[4px] flex items-center justify-center text-[color:var(--on-fill,#fff)] text-[10px] font-semibold flex-shrink-0" style={avatarFill(trackerTechnician.color)}>{trackerTechnician.initials}</span>
+                            <span className="text-[13px] font-medium text-[color:var(--detail-text,#364658)] truncate">{trackerTechnician.name}</span>
                           </span>
-                          <ChevronDown size={16} className={`text-[#7B8FA5] flex-shrink-0 transition-transform ${trackerTechOpen ? 'rotate-180' : ''}`} />
+                          <ChevronDown size={16} className={`text-[color:var(--detail-text-muted,#7B8FA5)] flex-shrink-0 transition-transform ${trackerTechOpen ? 'rotate-180' : ''}`} />
                         </button>
                         {trackerTechOpen && (
-                          <div className="app-menu absolute left-0 right-0 top-full mt-1 bg-white border border-[#E5E7EB] rounded-md shadow-lg py-1 z-10 max-h-[220px] overflow-y-auto">
+                          <div className="app-menu absolute left-0 right-0 top-full mt-1 bg-[color:var(--dropdown-background,#fff)] border border-[color:var(--detail-border,#E5E7EB)] rounded-md shadow-lg py-1 z-10 max-h-[220px] overflow-y-auto">
                             {TRACKER_TECHNICIANS.map((tech) => (
                               <button
                                 key={tech.name}
                                 onClick={() => { setTrackerTechnician(tech); setTrackerTechOpen(false); }}
-                                className={`w-full flex items-center gap-2 px-3 py-2 text-left hover:bg-[#F9FAFB] transition-colors ${tech.name === trackerTechnician.name ? 'bg-[#EAF2FB]' : ''}`}
+                                className={`w-full flex items-center gap-2 px-3 py-2 text-left hover:bg-[color:var(--detail-surface,#F9FAFB)] transition-colors ${tech.name === trackerTechnician.name ? 'bg-[color:var(--detail-pill-bg,#EAF2FB)]' : ''}`}
                               >
-                                <span className="size-6 rounded-[4px] flex items-center justify-center text-white text-[10px] font-semibold flex-shrink-0" style={{ backgroundColor: tech.color }}>{tech.initials}</span>
-                                <span className="text-[13px] font-medium text-[#364658] truncate">{tech.name}</span>
+                                <span className="size-6 rounded-[4px] flex items-center justify-center text-[color:var(--on-fill,#fff)] text-[10px] font-semibold flex-shrink-0" style={avatarFill(tech.color)}>{tech.initials}</span>
+                                <span className="text-[13px] font-medium text-[color:var(--detail-text,#364658)] truncate">{tech.name}</span>
                               </button>
                             ))}
                           </div>
                         )}
                       </div>
                     </div>
-                    <label className="text-[13px] font-medium text-[#7B8FA5]">Work Description</label>
+                    <label className="text-[13px] font-medium text-[color:var(--detail-text-muted,#7B8FA5)]">Work Description</label>
                     <textarea
                       value={newTaskDesc}
                       onChange={(e) => setNewTaskDesc(e.target.value)}
                       placeholder="Description your work here"
-                      className="w-full h-24 px-3 py-2 text-[13px] text-[#364658] bg-white border border-[#E5E7EB] rounded placeholder:text-[#9CA3AF] resize-none focus:outline-none focus:ring-2 focus:ring-[#3D8BD0] focus:border-transparent"
+                      className="w-full h-24 px-3 py-2 text-[13px] text-[color:var(--detail-text,#364658)] bg-[color:var(--page-background-color,#fff)] border border-[color:var(--detail-border,#E5E7EB)] rounded placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] resize-none focus:outline-none focus:ring-2 focus:ring-[color:var(--detail-accent,#3D8BD0)] focus:border-transparent"
                     />
                     <button
                       onClick={startNewTrackerTask}
-                      className="w-full px-4 py-2 bg-[#3D8BD0] hover:bg-[#2563EB] text-white text-[13px] font-medium rounded-md transition-colors"
+                      className="w-full px-4 py-2 bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] hover:bg-[color:var(--primary-button-hover-bg,#2563EB)] hover:[--on-fill:var(--primary-button-text,#fff)] text-[color:var(--on-fill,#fff)] text-[13px] font-medium rounded-md transition-colors"
                     >
                       Start Timer
                     </button>
@@ -3178,15 +3189,15 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
         )}
 
         {/* Attachments Accordion */}
-        <div id="attachments-section" className="border border-[#DFE5ED] rounded-lg">
+        <div id="attachments-section" className="border border-[color:var(--detail-border,#DFE5ED)] rounded-lg">
           <button
             onClick={() => setAttachmentsExpanded(!attachmentsExpanded)}
-            className="w-full p-4 flex items-center justify-between hover:bg-[#F9FAFB] transition-colors rounded-lg"
+            className="w-full p-4 flex items-center justify-between hover:bg-[color:var(--detail-surface,#F9FAFB)] transition-colors rounded-lg"
           >
             <div className="flex items-center gap-2">
-              <Paperclip size={16} className="text-[#364658]" />
-              <h3 className="text-[13px] font-semibold text-[#364658]">Attachments</h3>
-              <span className="inline-flex items-center justify-center size-5 rounded-full bg-[#F3F4F6] text-[11px] font-medium text-[#364658]">
+              <Paperclip size={16} className="text-[color:var(--detail-text,#364658)]" />
+              <h3 className="text-[13px] font-semibold text-[color:var(--detail-text,#364658)]">Attachments</h3>
+              <span className="inline-flex items-center justify-center size-5 rounded-full bg-[color:var(--detail-segment-active-bg,#F3F4F6)] text-[11px] font-medium text-[color:var(--detail-text,#364658)]">
                 {attachments.length}
               </span>
             </div>
@@ -3202,7 +3213,7 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
                   <Tooltip>
                     <TooltipTrigger asChild>
                       <div>
-                        <Plus size={14} className="text-white bg-[#3D8BD0] rounded w-6 h-6 p-1" />
+                        <Plus size={14} className="text-[color:var(--on-fill,#fff)] bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] rounded w-6 h-6 p-1" />
                       </div>
                     </TooltipTrigger>
                     <TooltipContent>Add Attachment</TooltipContent>
@@ -3210,9 +3221,9 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
                 </div>
               )}
               {attachmentsExpanded ? (
-                <ChevronDown size={16} className="text-[#7B8FA5]" />
+                <ChevronDown size={16} className="text-[color:var(--detail-text-muted,#7B8FA5)]" />
               ) : (
-                <ChevronRight size={16} className="text-[#7B8FA5]" />
+                <ChevronRight size={16} className="text-[color:var(--detail-text-muted,#7B8FA5)]" />
               )}
             </div>
           </button>
@@ -3228,8 +3239,8 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
                   key={attachment.id}
                   className={`group/file relative flex items-center gap-2 rounded border px-2.5 py-1 transition-all ${
                     highlightAttachments
-                      ? 'border-[#3D8BD0] bg-[#EBF5FF] shadow-sm'
-                      : 'border-[#DFE5ED] bg-[#F5F7FA] hover:border-[#CBD5E1] hover:bg-white hover:shadow-sm'
+                      ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--detail-pill-bg,#EBF5FF)] shadow-sm'
+                      : 'border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--detail-surface,#F5F7FA)] hover:border-[color:var(--detail-border,#CBD5E1)] hover:bg-[color:var(--page-background-color,#fff)] hover:shadow-sm'
                   }`}
                 >
                   <button
@@ -3238,8 +3249,8 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
                   >
                     <FileTypeBadge name={attachment.name} />
                     <span className="flex min-w-0 flex-1 flex-col">
-                      <span className="truncate text-xs font-medium text-[#364658]" title={attachment.name}>{attachment.name}</span>
-                      <span className="truncate text-[10px] leading-tight text-[#7B8FA5]">{attachment.size} • {attachment.uploadedBy}</span>
+                      <span className="truncate text-xs font-medium text-[color:var(--detail-text,#364658)]" title={attachment.name}>{attachment.name}</span>
+                      <span className="truncate text-[10px] leading-tight text-[color:var(--detail-text-muted,#7B8FA5)]">{attachment.size} • {attachment.uploadedBy}</span>
                     </span>
                   </button>
                   <div
@@ -3248,17 +3259,17 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
                   >
                     <button
                       onClick={() => toast.success(`Downloading ${attachment.name}`)}
-                      className="flex size-6 items-center justify-center rounded hover:bg-[#EEF2F6]"
+                      className="flex size-6 items-center justify-center rounded hover:bg-[color:var(--detail-segment-active-bg,#EEF2F6)]"
                       title="Download"
                     >
-                      <Download className="size-3.5 text-[#7B8FA5]" />
+                      <Download className="size-3.5 text-[color:var(--detail-text-muted,#7B8FA5)]" />
                     </button>
                     <button
                       onClick={() => handleDeleteAttachment(attachment.id)}
-                      className="flex size-6 items-center justify-center rounded hover:bg-[#FEF3F2]"
+                      className="flex size-6 items-center justify-center rounded hover:bg-[color:var(--detail-tag-danger-bg,#FEF3F2)]"
                       title="Delete"
                     >
-                      <Trash2 className="size-3.5 text-[#EF4444]" />
+                      <Trash2 className="size-3.5 text-[color:var(--red-60,#EF4444)]" />
                     </button>
                   </div>
                 </div>
@@ -3266,10 +3277,10 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
             </div>
                         {/* Show all / Show less button */}
             {attachments.length > 4 && (
-              <div className="mt-3 pt-3 border-t border-[#F0F1F3]">
+              <div className="mt-3 pt-3 border-t border-[color:var(--detail-border-soft,#F0F1F3)]">
                 <button
                   onClick={() => setShowAllAttachments(!showAllAttachments)}
-                  className="text-[13px] text-[#3D8BD0] hover:text-[#2A6BA8] font-medium transition-colors"
+                  className="text-[13px] text-[color:var(--page-link-color,#3D8BD0)] hover:text-[color:var(--page-link-color,#2A6BA8)] font-medium transition-colors"
                 >
                   {showAllAttachments ? 'Show less' : `Show all (${attachments.length})`}
                 </button>
@@ -3286,27 +3297,27 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
           return (
             <div className="fixed inset-0 z-[10002] flex items-center justify-center p-6">
               <div className="absolute inset-0 bg-black/50" onClick={() => setPreviewAttachment(null)} />
-              <div className="relative bg-white rounded-xl shadow-2xl w-full max-w-[640px] max-h-[85vh] flex flex-col overflow-hidden">
+              <div className="relative bg-[color:var(--page-background-color,#fff)] rounded-xl shadow-2xl w-full max-w-[640px] max-h-[85vh] flex flex-col overflow-hidden">
                 {/* Header */}
-                <div className="flex items-center justify-between gap-3 px-5 py-3 border-b border-[#E5E7EB] flex-shrink-0">
+                <div className="flex items-center justify-between gap-3 px-5 py-3 border-b border-[color:var(--detail-border,#E5E7EB)] flex-shrink-0">
                   <div className="flex items-center gap-2 min-w-0">
-                    <FileText size={16} className="text-[#7B8FA5] flex-shrink-0" />
-                    <span className="text-[14px] font-semibold text-[#364658] truncate" title={previewAttachment.name}>{previewAttachment.name}</span>
-                    <span className="text-[12px] text-[#7B8FA5] flex-shrink-0">{previewAttachment.size}</span>
+                    <FileText size={16} className="text-[color:var(--detail-text-muted,#7B8FA5)] flex-shrink-0" />
+                    <span className="text-[14px] font-semibold text-[color:var(--detail-text,#364658)] truncate" title={previewAttachment.name}>{previewAttachment.name}</span>
+                    <span className="text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)] flex-shrink-0">{previewAttachment.size}</span>
                   </div>
                   <div className="flex items-center gap-1 flex-shrink-0">
-                    <button className="p-1.5 rounded hover:bg-[#EBF5FF] transition-colors" title="Download">
-                      <Download size={16} className="text-[#3D8BD0]" />
+                    <button className="p-1.5 rounded hover:bg-[color:var(--detail-pill-bg,#EBF5FF)] transition-colors" title="Download">
+                      <Download size={16} className="text-[color:var(--detail-accent,#3D8BD0)]" />
                     </button>
-                    <button onClick={() => setPreviewAttachment(null)} className="p-1.5 rounded hover:bg-[#F1F5F9] transition-colors" title="Close">
-                      <X size={18} className="text-[#6B7280]" />
+                    <button onClick={() => setPreviewAttachment(null)} className="p-1.5 rounded hover:bg-[color:var(--detail-segment-active-bg,#F1F5F9)] transition-colors" title="Close">
+                      <X size={18} className="text-[color:var(--detail-text-secondary,#6B7280)]" />
                     </button>
                   </div>
                 </div>
                 {/* Body */}
-                <div className="flex-1 overflow-auto bg-[#F1F5F9] flex items-center justify-center p-6">
+                <div className="flex-1 overflow-auto bg-[color:var(--detail-segment-active-bg,#F1F5F9)] flex items-center justify-center p-6">
                   {isImage ? (
-                    <svg viewBox="0 0 640 420" className="w-full h-auto max-w-[560px] rounded-lg border border-[#E2E8F0] shadow-sm">
+                    <svg viewBox="0 0 640 420" className="w-full h-auto max-w-[560px] rounded-lg border border-[color:var(--detail-border,#E2E8F0)] shadow-sm">
                       <defs>
                         <linearGradient id="attPreviewSky" x1="0" y1="0" x2="0" y2="1">
                           <stop offset="0%" stopColor="#DBEAFE" />
@@ -3314,12 +3325,12 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
                         </linearGradient>
                       </defs>
                       <rect width="640" height="420" fill="url(#attPreviewSky)" />
-                      <circle cx="500" cy="100" r="44" fill="#FBBF24" />
-                      <path d="M0 420 L170 210 L300 330 L430 170 L640 300 L640 420 Z" fill="#86C7A8" />
-                      <path d="M0 420 L210 280 L400 380 L640 250 L640 420 Z" fill="#5FAE93" />
+                      <circle cx="500" cy="100" r="44" fill="var(--yellow-60,#FBBF24)" />
+                      <path d="M0 420 L170 210 L300 330 L430 170 L640 300 L640 420 Z" fill="var(--green-20,#86C7A8)" />
+                      <path d="M0 420 L210 280 L400 380 L640 250 L640 420 Z" fill="var(--teal-60,#5FAE93)" />
                     </svg>
                   ) : (
-                    <svg viewBox="0 0 520 660" className="h-auto max-h-[60vh] rounded-lg border border-[#E2E8F0] bg-white shadow-sm">
+                    <svg viewBox="0 0 520 660" className="h-auto max-h-[60vh] rounded-lg border border-[color:var(--detail-border,#E2E8F0)] bg-[color:var(--page-background-color,#fff)] shadow-sm">
                       <rect width="520" height="660" fill="#FFFFFF" />
                       <rect x="40" y="44" width="240" height="22" rx="4" fill="#94A3B8" />
                       {Array.from({ length: 15 }).map((_, i) => (
@@ -3329,7 +3340,7 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
                   )}
                 </div>
                 {/* Footer caption */}
-                <div className="px-5 py-2.5 border-t border-[#E5E7EB] text-[12px] text-[#7B8FA5] flex-shrink-0">
+                <div className="px-5 py-2.5 border-t border-[color:var(--detail-border,#E5E7EB)] text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)] flex-shrink-0">
                   {isImage ? 'Image preview' : 'Document preview'} • Uploaded by {previewAttachment.uploadedBy}
                 </div>
               </div>
@@ -3340,9 +3351,9 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
         {/* Search-hint card — dropped on the Task page: one hint for one control is noise. */}
         {!taskMode && (
         <div className="mt-6 px-4">
-          <div className="p-3 bg-[#F8F9FB] rounded-md space-y-2.5 text-[11px] text-[#7B8FA5]">
+          <div className="p-3 bg-[color:var(--detail-surface,#F8F9FB)] rounded-md space-y-2.5 text-[11px] text-[color:var(--detail-text-muted,#7B8FA5)]">
             <div className="flex items-start gap-2">
-              <Search size={14} className="text-[#7B8FA5] flex-shrink-0 mt-0.5" />
+              <Search size={14} className="text-[color:var(--detail-text-muted,#7B8FA5)] flex-shrink-0 mt-0.5" />
               <div>
                 <span className="font-semibold">Search</span>
                 <span> — Find any field quickly</span>
@@ -3358,29 +3369,29 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
         {activeGroup === 'users' && (
           <div className="space-y-2">
               {[
-                { name: 'Karan Malhotra', initials: 'KM', color: '#6366F1', dept: 'IT Operations', accountType: 'Normal Account', domain: 'DESKTOP-7ABJPOF', sid: 'S-1-5-21-2223866533-3979566758-1394323533-504', disabled: true, description: 'Local user account for Karan Malhotra.' },
-                { name: 'Aarav Sharma', initials: 'AS', color: '#10B981', dept: 'Sales', accountType: 'Normal Account', domain: 'DESKTOP-7ABJPOF', sid: 'S-1-5-21-2223866533-3979566758-1394323533-1009', disabled: false, description: 'Local user account for Aarav Sharma.' },
-                { name: 'Daniel Cooper', initials: 'DC', color: '#3D8BD0', dept: 'Engineering', accountType: 'Normal Account', domain: 'DESKTOP-7ABJPOF', sid: 'S-1-5-21-2223866533-3979566758-1394323533-1001', disabled: false, description: 'Local user account for Daniel Cooper.' },
-                { name: 'Emily Watson', initials: 'EW', color: '#F59E0B', dept: 'Marketing', accountType: 'Normal Account', domain: 'DESKTOP-7ABJPOF', sid: 'S-1-5-21-2223866533-3979566758-1394323533-1002', disabled: false, description: 'Local user account for Emily Watson.' },
-                { name: 'Rahul Verma', initials: 'RV', color: '#EC4899', dept: 'Customer Support', accountType: 'Normal Account', domain: 'DESKTOP-7ABJPOF', sid: 'S-1-5-21-2223866533-3979566758-1394323533-501', disabled: true, description: 'Local user account for Rahul Verma.' },
-                { name: 'Sara Williams', initials: 'SW', color: '#8B5CF6', dept: 'Finance', accountType: 'Normal Account', domain: 'DESKTOP-7ABJPOF', sid: 'S-1-5-21-2223866533-3979566758-1394323533-503', disabled: true, description: 'Local user account for Sara Williams.' },
-                { name: 'Vikram Singh', initials: 'VS', color: '#EF4444', dept: 'Operations', accountType: 'Normal Account', domain: 'DESKTOP-7ABJPOF', sid: 'S-1-5-21-2223866533-3979566758-1394323533-500', disabled: true, description: 'Local user account for Vikram Singh.' },
+                { name: 'Karan Malhotra', initials: 'KM', color: 'var(--blue-65,#6366F1)', dept: 'IT Operations', accountType: 'Normal Account', domain: 'DESKTOP-7ABJPOF', sid: 'S-1-5-21-2223866533-3979566758-1394323533-504', disabled: true, description: 'Local user account for Karan Malhotra.' },
+                { name: 'Aarav Sharma', initials: 'AS', color: 'var(--green-50,#10B981)', dept: 'Sales', accountType: 'Normal Account', domain: 'DESKTOP-7ABJPOF', sid: 'S-1-5-21-2223866533-3979566758-1394323533-1009', disabled: false, description: 'Local user account for Aarav Sharma.' },
+                { name: 'Daniel Cooper', initials: 'DC', color: 'var(--detail-accent,#3D8BD0)', dept: 'Engineering', accountType: 'Normal Account', domain: 'DESKTOP-7ABJPOF', sid: 'S-1-5-21-2223866533-3979566758-1394323533-1001', disabled: false, description: 'Local user account for Daniel Cooper.' },
+                { name: 'Emily Watson', initials: 'EW', color: 'var(--yellow-60,#F59E0B)', dept: 'Marketing', accountType: 'Normal Account', domain: 'DESKTOP-7ABJPOF', sid: 'S-1-5-21-2223866533-3979566758-1394323533-1002', disabled: false, description: 'Local user account for Emily Watson.' },
+                { name: 'Rahul Verma', initials: 'RV', color: 'var(--magenta-50,#EC4899)', dept: 'Customer Support', accountType: 'Normal Account', domain: 'DESKTOP-7ABJPOF', sid: 'S-1-5-21-2223866533-3979566758-1394323533-501', disabled: true, description: 'Local user account for Rahul Verma.' },
+                { name: 'Sara Williams', initials: 'SW', color: 'var(--purple-60,#8B5CF6)', dept: 'Finance', accountType: 'Normal Account', domain: 'DESKTOP-7ABJPOF', sid: 'S-1-5-21-2223866533-3979566758-1394323533-503', disabled: true, description: 'Local user account for Sara Williams.' },
+                { name: 'Vikram Singh', initials: 'VS', color: 'var(--red-60,#EF4444)', dept: 'Operations', accountType: 'Normal Account', domain: 'DESKTOP-7ABJPOF', sid: 'S-1-5-21-2223866533-3979566758-1394323533-500', disabled: true, description: 'Local user account for Vikram Singh.' },
               ].concat(addedMembers).map((u) => {
                 const open = expandedUsers.has(u.name);
                 return (
-                <div key={u.name} className="group relative rounded-[10px] bg-[#F9FAFB]">
+                <div key={u.name} className="group relative rounded-[10px] bg-[color:var(--detail-surface,#F9FAFB)]">
                   <div
                     onClick={() => setExpandedUsers((prev) => { const n = new Set(prev); n.has(u.name) ? n.delete(u.name) : n.add(u.name); return n; })}
                     className="w-full text-left px-3 py-2.5 flex items-center gap-3 cursor-pointer"
                   >
-                    <span className="flex size-6 items-center justify-center rounded-sm text-[10px] font-semibold text-white flex-shrink-0" style={{ backgroundColor: u.color }}>{u.initials}</span>
+                    <span className="flex size-6 items-center justify-center rounded-sm text-[10px] font-semibold text-[color:var(--on-fill,#fff)] flex-shrink-0" style={{ backgroundColor: u.color }}>{u.initials}</span>
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center gap-2">
-                        <span className="text-[13px] font-medium text-[#364658] truncate">{u.name}</span>
+                        <span className="text-[13px] font-medium text-[color:var(--detail-text,#364658)] truncate">{u.name}</span>
                         {showMembers ? (
                           <span className={`text-[10px] font-semibold px-1.5 py-0.5 rounded flex-shrink-0 ${memberRoleTint(memberRoleOf(u.name))}`}>{memberRoleOf(u.name)}</span>
                         ) : (
-                          <span className={`text-[10px] font-semibold px-1.5 py-0.5 rounded flex-shrink-0 ${u.disabled ? 'bg-[#FDECEC] text-[#DC2626]' : 'bg-[#E7F6EE] text-[#22A06B]'}`}>{u.disabled ? 'Disabled' : 'Active'}</span>
+                          <span className={`text-[10px] font-semibold px-1.5 py-0.5 rounded flex-shrink-0 ${u.disabled ? 'bg-[color:var(--detail-tag-danger-bg,#FDECEC)] text-[color:var(--detail-tag-danger-text,#DC2626)]' : 'bg-[color:var(--detail-tag-success-bg,#E7F6EE)] text-[color:var(--green-60,#22A06B)]'}`}>{u.disabled ? 'Disabled' : 'Active'}</span>
                         )}
                         <div className="ml-auto flex items-center gap-1 flex-shrink-0">
                           {/* Icons live in an always-rendered INVISIBLE slot (not hidden) so the
@@ -3389,14 +3400,14 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
                             {/* Member cards (Project page): no Edit, and the delete keeps a quiet
                                 color-only hover — no gray fills darkening the card. */}
                             {!showMembers && (
-                              <button title="Edit" onClick={(e) => e.stopPropagation()} className="size-6 flex items-center justify-center rounded text-[#7B8FA5] hover:text-[#3D8BD0] hover:bg-[#EBEFF3] transition-colors"><Edit size={13} /></button>
+                              <button title="Edit" onClick={(e) => e.stopPropagation()} className="size-6 flex items-center justify-center rounded text-[color:var(--detail-text-muted,#7B8FA5)] hover:text-[color:var(--detail-accent,#3D8BD0)] hover:bg-[color:var(--detail-segment-active-bg,#EBEFF3)] transition-colors"><Edit size={13} /></button>
                             )}
-                            <button title="Delete" onClick={(e) => { e.stopPropagation(); setAddedMembers((prev) => prev.filter((m) => m.name !== u.name)); }} className={`size-6 flex items-center justify-center rounded text-[#7B8FA5] hover:text-[#DC2626] transition-colors ${showMembers ? '' : 'hover:bg-[#FDECEC]'}`}><Trash2 size={13} /></button>
+                            <button title="Delete" onClick={(e) => { e.stopPropagation(); setAddedMembers((prev) => prev.filter((m) => m.name !== u.name)); }} className={`size-6 flex items-center justify-center rounded text-[color:var(--detail-text-muted,#7B8FA5)] hover:text-[color:var(--detail-tag-danger-text,#DC2626)] transition-colors ${showMembers ? '' : 'hover:bg-[color:var(--detail-tag-danger-bg,#FDECEC)]'}`}><Trash2 size={13} /></button>
                           </span>
-                          <span className="text-[#9CA3AF]">{open ? <ChevronDown size={15} /> : <ChevronRight size={15} />}</span>
+                          <span className="text-[color:var(--detail-text-faint,#9CA3AF)]">{open ? <ChevronDown size={15} /> : <ChevronRight size={15} />}</span>
                         </div>
                       </div>
-                      <div className="text-[12px] text-[#7B8FA5] truncate">
+                      <div className="text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)] truncate">
                         {showMembers ? (
                           (() => {
                             const m = memberMeta(u.name);
@@ -3413,14 +3424,14 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
                       (() => {
                         const m = memberMeta(u.name);
                         return (
-                          <div className="px-3 pb-3 space-y-2.5 border-t border-[#EEF1F4] pt-2.5">
+                          <div className="px-3 pb-3 space-y-2.5 border-t border-[color:var(--detail-border-soft,#EEF1F4)] pt-2.5">
                             <div className="flex items-center gap-3">
-                              <span className="text-[11px] text-[#7B8FA5] flex-shrink-0 w-[90px]">Project Role</span>
+                              <span className="text-[11px] text-[color:var(--detail-text-muted,#7B8FA5)] flex-shrink-0 w-[90px]">Project Role</span>
                               <select
                                 value={memberRoleOf(u.name)}
                                 onClick={(e) => e.stopPropagation()}
                                 onChange={(e) => setMemberRoles((prev) => ({ ...prev, [u.name]: e.target.value }))}
-                                className="app-select h-7 min-w-0 flex-1 cursor-pointer rounded border border-[#DFE5ED] bg-white pl-2 text-[12px] text-[#364658] focus:border-[#3D8BD0] focus:outline-none focus:ring-1 focus:ring-[#3D8BD0]"
+                                className="app-select h-7 min-w-0 flex-1 cursor-pointer rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] pl-2 text-[12px] text-[color:var(--detail-text,#364658)] focus:border-[color:var(--detail-accent,#3D8BD0)] focus:outline-none focus:ring-1 focus:ring-[color:var(--detail-accent,#3D8BD0)]"
                               >
                                 {MEMBER_ROLES.map((r) => (
                                   <option key={r}>{r}</option>
@@ -3429,15 +3440,15 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
                             </div>
                             {([['Tasks', m.tasksDone, m.tasksTotal], ['Milestones', m.msDone, m.msTotal]] as const).map(([label, done, total]) => (
                               <div key={label} className="flex items-center gap-3">
-                                <span className="text-[11px] text-[#7B8FA5] flex-shrink-0 w-[90px]">{label}</span>
+                                <span className="text-[11px] text-[color:var(--detail-text-muted,#7B8FA5)] flex-shrink-0 w-[90px]">{label}</span>
                                 <div className="flex min-w-0 flex-1 items-center gap-2">
-                                  <span className="block h-[4px] flex-1 overflow-hidden rounded-full bg-[#EEF1F4]">
+                                  <span className="block h-[4px] flex-1 overflow-hidden rounded-full bg-[color:var(--detail-segment-active-bg,#EEF1F4)]">
                                     <span
                                       className="block h-full rounded-full"
-                                      style={{ width: total ? `${(done / total) * 100}%` : '0%', backgroundColor: total && done === total ? '#16A34A' : '#3D8BD0' }}
+                                      style={{ width: total ? `${(done / total) * 100}%` : '0%', backgroundColor: total && done === total ? 'var(--green-60-fill,#16A34A)' : 'var(--blue-50-fill,#3D8BD0)' }}
                                     />
                                   </span>
-                                  <span className="flex-shrink-0 text-[12px] tabular-nums text-[#364658]">{done}/{total}</span>
+                                  <span className="flex-shrink-0 text-[12px] tabular-nums text-[color:var(--detail-text,#364658)]">{done}/{total}</span>
                                 </div>
                               </div>
                             ))}
@@ -3445,7 +3456,7 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
                         );
                       })()
                     ) : (
-                    <div className="px-3 pb-3 space-y-2 border-t border-[#EEF1F4] pt-2.5">
+                    <div className="px-3 pb-3 space-y-2 border-t border-[color:var(--detail-border-soft,#EEF1F4)] pt-2.5">
                       {[
                         ['Account Type', u.accountType],
                         ['Domain', u.domain],
@@ -3453,8 +3464,8 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
                         ['Description', u.description || '---'],
                       ].map(([l, v]) => (
                         <div key={l} className="flex items-start gap-3">
-                          <span className="text-[11px] text-[#7B8FA5] flex-shrink-0 w-[90px]">{l}</span>
-                          <span className={`text-[12px] flex-1 min-w-0 break-words ${v === '---' ? 'text-[#9CA3AF]' : 'text-[#364658]'}`}>{v}</span>
+                          <span className="text-[11px] text-[color:var(--detail-text-muted,#7B8FA5)] flex-shrink-0 w-[90px]">{l}</span>
+                          <span className={`text-[12px] flex-1 min-w-0 break-words ${v === '---' ? 'text-[color:var(--detail-text-faint,#9CA3AF)]' : 'text-[color:var(--detail-text,#364658)]'}`}>{v}</span>
                         </div>
                       ))}
                     </div>
@@ -3484,12 +3495,12 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
               const it = integration;
               const open = expandedIntegrations.has(it.id);
               const pri = it.priority === 'High' || it.priority === 'Urgent'
-                ? 'bg-[#FDECEC] text-[#DC2626]'
+                ? 'bg-[color:var(--detail-tag-danger-bg,#FDECEC)] text-[color:var(--detail-tag-danger-text,#DC2626)]'
                 : it.priority === 'Low'
-                ? 'bg-[#E7F6EE] text-[#22A06B]'
-                : 'bg-[#FEF3E2] text-[#D97706]';
+                ? 'bg-[color:var(--detail-tag-success-bg,#E7F6EE)] text-[color:var(--green-60,#22A06B)]'
+                : 'bg-[color:var(--detail-tag-warning-bg,#FEF3E2)] text-[color:var(--orange-50,#D97706)]';
               return (
-                <div className="group relative rounded-[10px] bg-[#F9FAFB]">
+                <div className="group relative rounded-[10px] bg-[color:var(--detail-surface,#F9FAFB)]">
                   <div
                     onClick={() => setExpandedIntegrations((prev) => { const n = new Set(prev); n.has(it.id) ? n.delete(it.id) : n.add(it.id); return n; })}
                     className="w-full text-left px-3 py-2.5 flex items-center gap-3 cursor-pointer"
@@ -3503,18 +3514,18 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
                     </span>
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center gap-2">
-                        <span className="text-[13px] font-semibold text-[#3D8BD0]">{it.id}</span>
+                        <span className="text-[13px] font-semibold text-[color:var(--detail-accent,#3D8BD0)]">{it.id}</span>
                         <span className={`text-[10px] font-semibold px-1.5 py-0.5 rounded flex-shrink-0 ${pri}`}>{it.priority}</span>
                         <div className="ml-auto flex items-center gap-1 flex-shrink-0">
-                          <button title="Delete" onClick={(e) => { e.stopPropagation(); setIntegration(null); }} className="hidden group-hover:flex size-6 items-center justify-center rounded text-[#7B8FA5] hover:text-[#DC2626] hover:bg-[#FDECEC] transition-colors"><Trash2 size={13} /></button>
-                          <span className="text-[#9CA3AF]">{open ? <ChevronDown size={15} /> : <ChevronRight size={15} />}</span>
+                          <button title="Delete" onClick={(e) => { e.stopPropagation(); setIntegration(null); }} className="hidden group-hover:flex size-6 items-center justify-center rounded text-[color:var(--detail-text-muted,#7B8FA5)] hover:text-[color:var(--detail-tag-danger-text,#DC2626)] hover:bg-[color:var(--detail-tag-danger-bg,#FDECEC)] transition-colors"><Trash2 size={13} /></button>
+                          <span className="text-[color:var(--detail-text-faint,#9CA3AF)]">{open ? <ChevronDown size={15} /> : <ChevronRight size={15} />}</span>
                         </div>
                       </div>
-                      <div className="text-[12px] text-[#7B8FA5] truncate">{it.subject}</div>
+                      <div className="text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)] truncate">{it.subject}</div>
                     </div>
                   </div>
                   {open && (
-                    <div className="px-3 pb-3 space-y-2 border-t border-[#EEF1F4] pt-2.5">
+                    <div className="px-3 pb-3 space-y-2 border-t border-[color:var(--detail-border-soft,#EEF1F4)] pt-2.5">
                       {[
                         ['Jira ID', it.id],
                         ['Project', it.project],
@@ -3524,8 +3535,8 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
                         ['Application', it.application],
                       ].map(([l, v]) => (
                         <div key={l} className="flex items-start gap-3">
-                          <span className="text-[11px] text-[#7B8FA5] flex-shrink-0 w-[90px]">{l}</span>
-                          <span className={`text-[12px] flex-1 min-w-0 break-words ${l === 'Jira ID' ? 'text-[#3D8BD0] font-medium' : 'text-[#364658]'}`}>{v}</span>
+                          <span className="text-[11px] text-[color:var(--detail-text-muted,#7B8FA5)] flex-shrink-0 w-[90px]">{l}</span>
+                          <span className={`text-[12px] flex-1 min-w-0 break-words ${l === 'Jira ID' ? 'text-[color:var(--detail-accent,#3D8BD0)] font-medium' : 'text-[color:var(--detail-text,#364658)]'}`}>{v}</span>
                         </div>
                       ))}
                     </div>
@@ -3535,10 +3546,10 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
             })()
           ) : (
             <div className="flex flex-col items-center justify-center text-center py-16 px-4">
-              <div className="flex size-14 items-center justify-center rounded-full bg-[#F3F4F6] mb-4"><Blocks size={24} className="text-[#9CA3AF]" /></div>
-              <div className="text-[15px] font-semibold text-[#364658] mb-1">No Integration Yet</div>
-              <div className="text-[13px] text-[#7B8FA5] mb-5 max-w-[240px]">Get started by linking a Jira issue to this record.</div>
-              <button onClick={() => setShowAddIntegration(true)} className="inline-flex items-center gap-2 px-4 py-2 border border-[#DFE5ED] rounded text-[13px] font-medium text-[#364658] hover:bg-[#F5F7FA] transition-colors">
+              <div className="flex size-14 items-center justify-center rounded-full bg-[color:var(--detail-segment-active-bg,#F3F4F6)] mb-4"><Blocks size={24} className="text-[color:var(--detail-text-faint,#9CA3AF)]" /></div>
+              <div className="text-[15px] font-semibold text-[color:var(--detail-text,#364658)] mb-1">No Integration Yet</div>
+              <div className="text-[13px] text-[color:var(--detail-text-muted,#7B8FA5)] mb-5 max-w-[240px]">Get started by linking a Jira issue to this record.</div>
+              <button onClick={() => setShowAddIntegration(true)} className="inline-flex items-center gap-2 px-4 py-2 border border-[color:var(--detail-border,#DFE5ED)] rounded text-[13px] font-medium text-[color:var(--detail-text,#364658)] hover:bg-[color:var(--detail-surface,#F5F7FA)] transition-colors">
                 <Plus size={15} /> Add Integration
               </button>
             </div>
@@ -3549,20 +3560,20 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
         {activeGroup === 'notes' && (
           <div className="space-y-3">
             {assetNotes.map((n) => (
-              <div key={n.id} className="group relative bg-[#FFFBEB] rounded-[10px] p-3">
+              <div key={n.id} className="group relative bg-[color:var(--detail-tag-warning-bg,#FFFBEB)] rounded-[10px] p-3">
                 <div className="flex items-center gap-2 mb-1.5">
-                  <span className="flex size-6 items-center justify-center rounded-sm text-[10px] font-semibold text-white flex-shrink-0" style={{ backgroundColor: n.color }}>{n.initials}</span>
-                  <span className="text-[12px] font-medium text-[#364658]">{n.author}</span>
-                  <span className="text-[11px] text-[#9CA3AF] ml-auto group-hover:mr-14 transition-[margin] duration-150">{n.time}</span>
+                  <span className="flex size-6 items-center justify-center rounded-sm text-[10px] font-semibold text-[color:var(--on-fill,#fff)] flex-shrink-0" style={{ backgroundColor: n.color }}>{n.initials}</span>
+                  <span className="text-[12px] font-medium text-[color:var(--detail-text,#364658)]">{n.author}</span>
+                  <span className="text-[11px] text-[color:var(--detail-text-faint,#9CA3AF)] ml-auto group-hover:mr-14 transition-[margin] duration-150">{n.time}</span>
                 </div>
-                {n.name && <div className="text-[13px] font-semibold text-[#364658] mb-0.5 pr-12">{n.name}</div>}
-                <p className="text-[13px] text-[#364658] leading-relaxed whitespace-pre-wrap break-words">{n.text}</p>
+                {n.name && <div className="text-[13px] font-semibold text-[color:var(--detail-text,#364658)] mb-0.5 pr-12">{n.name}</div>}
+                <p className="text-[13px] text-[color:var(--detail-text,#364658)] leading-relaxed whitespace-pre-wrap break-words">{n.text}</p>
                 {/* Hover actions */}
-                <div className="absolute top-2 right-2 hidden group-hover:flex items-center gap-0.5 bg-[#FFFBEB] rounded">
-                  <button onClick={() => openEditNote(n)} title="Edit" className="size-6 flex items-center justify-center rounded text-[#7B8FA5] hover:text-[#3D8BD0] hover:bg-[#FBEFC8] transition-colors">
+                <div className="absolute top-2 right-2 hidden group-hover:flex items-center gap-0.5 bg-[color:var(--detail-tag-warning-bg,#FFFBEB)] rounded">
+                  <button onClick={() => openEditNote(n)} title="Edit" className="size-6 flex items-center justify-center rounded text-[color:var(--detail-text-muted,#7B8FA5)] hover:text-[color:var(--detail-accent,#3D8BD0)] hover:bg-[color:var(--detail-tag-warning-bg,#FBEFC8)] transition-colors">
                     <Edit size={13} />
                   </button>
-                  <button onClick={() => deleteAssetNote(n.id)} title="Delete" className="size-6 flex items-center justify-center rounded text-[#7B8FA5] hover:text-[#DC2626] hover:bg-[#FDECEC] transition-colors">
+                  <button onClick={() => deleteAssetNote(n.id)} title="Delete" className="size-6 flex items-center justify-center rounded text-[color:var(--detail-text-muted,#7B8FA5)] hover:text-[color:var(--detail-tag-danger-text,#DC2626)] hover:bg-[color:var(--detail-tag-danger-bg,#FDECEC)] transition-colors">
                     <Trash2 size={13} />
                   </button>
                 </div>
@@ -3577,19 +3588,19 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
         {activeGroup === 'affected-products' && (
           <div className="space-y-2">
             {/* One compact meta line — count stays prominent, language is a light trailing note */}
-            <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[12px] text-[#7B8FA5] mb-2">
-              <span><span className="font-semibold text-[#364658]">{PATCH_AFFECTED_PRODUCTS.length}</span> products affected</span>
-              <span className="size-1 rounded-full bg-[#CBD5E1] flex-shrink-0" />
-              <span>Supported Languages: <span className="font-medium text-[#364658]">all</span></span>
+            <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)] mb-2">
+              <span><span className="font-semibold text-[color:var(--detail-text,#364658)]">{PATCH_AFFECTED_PRODUCTS.length}</span> products affected</span>
+              <span className="size-1 rounded-full bg-[color:var(--border-color-hover,#CBD5E1)] flex-shrink-0" />
+              <span>Supported Languages: <span className="font-medium text-[color:var(--detail-text-secondary,#64748B)]">all</span></span>
             </div>
             {PATCH_AFFECTED_PRODUCTS.map((p) => (
-              <div key={p.name} className="flex items-center gap-3 rounded-[10px] bg-[#F9FAFB] px-3 py-2.5">
-                <span className="flex size-9 flex-shrink-0 items-center justify-center rounded-lg bg-[#EAF3FB] text-[#3D8BD0]">
+              <div key={p.name} className="flex items-center gap-3 rounded-[10px] bg-[color:var(--detail-surface,#F9FAFB)] px-3 py-2.5">
+                <span className="flex size-9 flex-shrink-0 items-center justify-center rounded-lg bg-[color:var(--detail-pill-bg,#EAF3FB)] text-[color:var(--detail-accent,#3D8BD0)]">
                   {p.type === 'Application' ? <AppWindow size={18} /> : <Monitor size={18} />}
                 </span>
                 <div className="min-w-0 flex-1">
-                  <div className="text-[13px] font-medium text-[#364658] break-words">{p.name}</div>
-                  <div className="mt-0.5 text-[11px] text-[#7B8FA5]">{p.type}</div>
+                  <div className="text-[13px] font-medium text-[color:var(--detail-text,#364658)] break-words">{p.name}</div>
+                  <div className="mt-0.5 text-[11px] font-medium text-[color:var(--detail-text-secondary,#64748B)]">{p.type}</div>
                 </div>
               </div>
             ))}
@@ -3602,45 +3613,61 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
             <input ref={fileInputRef} type="file" className="hidden" onChange={handlePatchFileUpload} />
             {patchFiles.length > 0 ? (
               <div className="space-y-2">
-                <div className="text-[13px] text-[#7B8FA5] mb-1">
-                  <span className="font-medium text-[#364658]">{patchFiles.length}</span> {patchFiles.length === 1 ? 'file' : 'files'}
+                <div className="text-[13px] text-[color:var(--detail-text-muted,#7B8FA5)] mb-1">
+                  <span className="font-medium text-[color:var(--detail-text,#364658)]">{patchFiles.length}</span> {patchFiles.length === 1 ? 'file' : 'files'}
                 </div>
                 {patchFiles.map((f) => (
-                  <div key={f.name} className="group flex items-center gap-3 rounded-[10px] bg-[#F9FAFB] px-3 py-2.5">
-                    <span className="flex size-9 flex-shrink-0 items-center justify-center rounded-lg bg-[#EAF3FB] text-[#3D8BD0]"><FileText size={18} /></span>
-                    <div className="min-w-0 flex-1">
-                      <div className="text-[13px] font-medium text-[#364658] break-words">{f.name}</div>
-                      <div className="mt-0.5 flex items-center gap-2 text-[12px] text-[#7B8FA5]">
-                        <span>{f.size}</span>
-                        <span className="size-1 rounded-full bg-[#CBD5E1] flex-shrink-0" />
-                        <span>Language: {f.language}</span>
-                      </div>
-                    </div>
-                    <div className="flex-shrink-0 flex items-center gap-0.5">
+                  <div key={f.name} className="rounded-[10px] bg-[color:var(--detail-surface,#F9FAFB)] px-3 py-2.5">
+                    {/* Header row — icon · file name · actions. The facts sit UNDER it as a 2×2
+                        label-over-value grid (the product's property-grid pattern) rather than
+                        as stacked "Label: value" lines: with four facts (size, language, OS
+                        version, architecture — the old File Details grid's columns) the lines
+                        stopped lining up and read as a wall. Labels grey, values one step darker
+                        (#64748B) — the full #364658 was tried and read heavy. A fact a file does
+                        not carry (a hand-uploaded one has no OS version or architecture) prints
+                        a dash so the grid keeps its shape. */}
+                    <div className="flex items-center gap-3">
+                      <span className="flex size-9 flex-shrink-0 items-center justify-center rounded-lg bg-[color:var(--detail-pill-bg,#EAF3FB)] text-[color:var(--detail-accent,#3D8BD0)]"><FileText size={18} /></span>
+                      <div className="min-w-0 flex-1 text-[13px] font-medium text-[color:var(--detail-text,#364658)] break-words">{f.name}</div>
+                      <div className="flex-shrink-0 flex items-center gap-0.5">
                       <Tooltip>
                         <TooltipTrigger asChild>
-                          <button onClick={() => { navigator.clipboard?.writeText(f.name).catch(() => {}); toast.success('Link copied'); }} className="size-7 flex items-center justify-center rounded text-[#7B8FA5] hover:text-[#3D8BD0] hover:bg-[#F0F8FF] transition-colors"><Copy size={14} /></button>
+                          <button onClick={() => { navigator.clipboard?.writeText(f.name).catch(() => {}); toast.success('Link copied'); }} className="size-7 flex items-center justify-center rounded text-[color:var(--detail-text-muted,#7B8FA5)] hover:text-[color:var(--detail-accent,#3D8BD0)] hover:bg-[color:var(--detail-pill-bg,#F0F8FF)] transition-colors"><Copy size={14} /></button>
                         </TooltipTrigger>
                         <TooltipContent>Copy link</TooltipContent>
                       </Tooltip>
                       <Tooltip>
                         <TooltipTrigger asChild>
-                          <button onClick={() => toast.success(`Downloading ${f.name}`)} className="size-7 flex items-center justify-center rounded text-[#7B8FA5] hover:text-[#3D8BD0] hover:bg-[#F0F8FF] transition-colors"><Download size={14} /></button>
+                          <button onClick={() => toast.success(`Downloading ${f.name}`)} className="size-7 flex items-center justify-center rounded text-[color:var(--detail-text-muted,#7B8FA5)] hover:text-[color:var(--detail-accent,#3D8BD0)] hover:bg-[color:var(--detail-pill-bg,#F0F8FF)] transition-colors"><Download size={14} /></button>
                         </TooltipTrigger>
                         <TooltipContent>Download</TooltipContent>
                       </Tooltip>
                       {/* No delete here: a patch's files are what the vendor shipped, not
                           user attachments — copy link and download are the only actions. */}
+                      </div>
+                    </div>
+                    <div className="mt-2.5 grid grid-cols-2 gap-x-4 gap-y-2.5 border-t border-[color:var(--detail-border,#E5E7EB)] pt-2.5">
+                      {([
+                        ['Size', f.size],
+                        ['Language', f.language],
+                        ['OS Version', f.osVersion],
+                        ['Architecture', f.architecture],
+                      ] as [string, string][]).map(([label, value]) => (
+                        <div key={label} className="min-w-0">
+                          <div className="text-[11px] text-[color:var(--detail-text-muted,#7B8FA5)]">{label}</div>
+                          <div className={`mt-0.5 break-words text-[12px] font-medium ${value ? 'text-[color:var(--detail-text-secondary,#64748B)]' : 'text-[color:var(--input-placeholder-color,#CBD5E1)]'}`}>{value || '—'}</div>
+                        </div>
+                      ))}
                     </div>
                   </div>
                 ))}
               </div>
             ) : (
               <div className="flex flex-col items-center justify-center text-center py-16 px-4">
-                <div className="flex size-14 items-center justify-center rounded-full bg-[#F3F4F6] mb-4"><Files size={24} className="text-[#9CA3AF]" /></div>
-                <div className="text-[15px] font-semibold text-[#364658] mb-1">No Files Yet</div>
-                <div className="text-[13px] text-[#7B8FA5] mb-5 max-w-[240px]">This patch has no files attached. Upload a file to get started.</div>
-                <button onClick={() => fileInputRef.current?.click()} className="inline-flex items-center gap-2 px-4 py-2 border border-[#DFE5ED] rounded text-[13px] font-medium text-[#364658] hover:bg-[#F5F7FA] transition-colors">
+                <div className="flex size-14 items-center justify-center rounded-full bg-[color:var(--detail-segment-active-bg,#F3F4F6)] mb-4"><Files size={24} className="text-[color:var(--detail-text-faint,#9CA3AF)]" /></div>
+                <div className="text-[15px] font-semibold text-[color:var(--detail-text,#364658)] mb-1">No Files Yet</div>
+                <div className="text-[13px] text-[color:var(--detail-text-muted,#7B8FA5)] mb-5 max-w-[240px]">This patch has no files attached. Upload a file to get started.</div>
+                <button onClick={() => fileInputRef.current?.click()} className="inline-flex items-center gap-2 px-4 py-2 border border-[color:var(--detail-border,#DFE5ED)] rounded text-[13px] font-medium text-[color:var(--detail-text,#364658)] hover:bg-[color:var(--detail-surface,#F5F7FA)] transition-colors">
                   <Plus size={15} /> Upload File
                 </button>
               </div>
@@ -3653,23 +3680,23 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
           <div className="space-y-3">
         {/* Similar Requests Accordion */}
         {hasSimilarTickets() && (
-        <div className="mb-3 bg-white rounded-[10px] border border-[#DFE5ED] overflow-hidden">
+        <div className="mb-3 bg-[color:var(--page-background-color,#fff)] rounded-[10px] border border-[color:var(--detail-border,#DFE5ED)] overflow-hidden">
           <button
             onClick={() => setSimilarTicketExpanded(!similarTicketExpanded)}
-            className="w-full flex items-center justify-between p-4 hover:bg-[#F9FAFB] transition-colors"
+            className="w-full flex items-center justify-between p-4 hover:bg-[color:var(--detail-surface,#F9FAFB)] transition-colors"
           >
             <div className="flex items-center gap-2">
-              <TicketIcon size={16} className="text-[#7B8FA5]" />
-              <span className="text-[13px] font-semibold text-[#364658]">Similar Requests</span>
-              <span className="inline-flex items-center justify-center size-5 rounded-full bg-[#F3F4F6] text-[11px] font-medium text-[#364658]">
+              <TicketIcon size={16} className="text-[color:var(--detail-text-muted,#7B8FA5)]" />
+              <span className="text-[13px] font-semibold text-[color:var(--detail-text,#364658)]">Similar Requests</span>
+              <span className="inline-flex items-center justify-center size-5 rounded-full bg-[color:var(--detail-segment-active-bg,#F3F4F6)] text-[11px] font-medium text-[color:var(--detail-text,#364658)]">
                 {availableSimilarTickets.length}
               </span>
             </div>
             <div className="flex items-center gap-2">
               {similarTicketExpanded ? (
-                <ChevronDown size={16} className="text-[#7B8FA5]" />
+                <ChevronDown size={16} className="text-[color:var(--detail-text-muted,#7B8FA5)]" />
               ) : (
-                <ChevronRight size={16} className="text-[#7B8FA5]" />
+                <ChevronRight size={16} className="text-[color:var(--detail-text-muted,#7B8FA5)]" />
               )}
             </div>
           </button>
@@ -3686,12 +3713,12 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
                     onClick={() => setSimilarFilter(f)}
                     className={`inline-flex items-center gap-1 px-2.5 py-1 rounded text-[11px] font-medium border transition-colors ${
                       similarFilter === f
-                        ? 'border-[#3D8BD0] bg-[#EBF5FF] text-[#3D8BD0]'
-                        : 'border-[#DFE5ED] bg-white text-[#7B8FA5] hover:bg-[#F5F7FA]'
+                        ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--detail-pill-bg,#EBF5FF)] text-[color:var(--detail-accent,#3D8BD0)]'
+                        : 'border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text-muted,#7B8FA5)] hover:bg-[color:var(--detail-surface,#F5F7FA)]'
                     }`}
                   >
                     {f}
-                    <span className={`text-[10px] ${similarFilter === f ? 'text-[#3D8BD0]' : 'text-[#9CA3AF]'}`}>{count}</span>
+                    <span className={`text-[10px] ${similarFilter === f ? 'text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text-faint,#9CA3AF)]'}`}>{count}</span>
                   </button>
                 );
               })}
@@ -3702,7 +3729,7 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
               {availableSimilarTickets.filter((t) => similarFilter === 'All' || t.type === similarFilter).map((ticket) => (
                 <div
                   key={ticket.id}
-                  className="rounded-[10px] bg-[#F9FAFB] px-3 py-2.5 hover:bg-[#F3F5F8] transition-colors cursor-pointer relative group"
+                  className="rounded-[10px] bg-[color:var(--detail-surface,#F9FAFB)] px-3 py-2.5 hover:bg-[color:var(--detail-segment-active-bg,#F3F5F8)] transition-colors cursor-pointer relative group"
                   onMouseEnter={() => setHoveredTicketId(ticket.id)}
                   onMouseLeave={() => setHoveredTicketId(null)}
                   onClick={() => onOpenRelation?.({ id: ticket.id, type: ticket.type ?? 'Request', ticketId: ticket.id, subject: ticket.title, status: ticket.status, priority: 'Medium', assignedTo: { name: ticket.assignee } })}
@@ -3710,10 +3737,10 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
                 >
                   <div className="flex items-start justify-between gap-2 mb-2">
                     <div className="flex-1 min-w-0">
-                      <span className="inline-block px-2 py-0.5 rounded text-[10px] font-medium bg-[#EBF5FF] text-[#3D8BD0] mb-1">
+                      <span className="inline-block px-2 py-0.5 rounded text-[10px] font-medium bg-[color:var(--detail-pill-bg,#EBF5FF)] text-[color:var(--detail-accent,#3D8BD0)] mb-1">
                         {ticket.id}
                       </span>
-                      <h4 className="text-[13px] font-medium text-[#364658] whitespace-nowrap">{ticket.title}</h4>
+                      <h4 className="text-[13px] font-medium text-[color:var(--detail-text,#364658)] whitespace-nowrap">{ticket.title}</h4>
                     </div>
                     <div className="flex items-center gap-2 flex-shrink-0">
                       <button
@@ -3721,28 +3748,28 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
                           e.stopPropagation();
                           handleLinkTicket(ticket.id);
                         }}
-                        className={`p-1.5 rounded hover:bg-[#EBF5FF] transition-all ${
+                        className={`p-1.5 rounded hover:bg-[color:var(--detail-pill-bg,#EBF5FF)] transition-all ${
                           hoveredTicketId === ticket.id ? 'opacity-100' : 'opacity-0'
                         }`}
                         title="Link this request"
                       >
-                        <Link size={14} className="text-[#3D8BD0]" />
+                        <Link size={14} className="text-[color:var(--detail-accent,#3D8BD0)]" />
                       </button>
                       <span className={`inline-flex items-center px-2 py-1 rounded-full text-[10px] font-medium flex-shrink-0 ${
                         ticket.status === 'Resolved' 
-                          ? 'bg-[#10B981]/10 text-[#10B981]' 
-                          : 'bg-[#F59E0B]/10 text-[#F59E0B]'
+                          ? 'bg-[color:var(--green-50,#10B981)]/10 text-[color:var(--green-50,#10B981)]' 
+                          : 'bg-[color:var(--yellow-60-fill,#F59E0B)]/10 text-[color:var(--yellow-60,#F59E0B)]'
                       }`}>
                         {ticket.status}
                       </span>
                     </div>
                   </div>
                   <div className="flex items-center gap-2">
-                    <div className="size-5 rounded-[4px] flex items-center justify-center text-white text-[9px] font-semibold" style={{ backgroundColor: ticket.color }}>
+                    <div className="size-5 rounded-[4px] flex items-center justify-center text-[color:var(--on-fill,#fff)] text-[9px] font-semibold" style={{ backgroundColor: ticket.color }}>
                       {ticket.initials}
                     </div>
-                    <span className="text-[12px] text-[#7B8FA5]">{ticket.assignee}</span>
-                    <span className="text-[12px] text-[#7B8FA5]">• {ticket.match}</span>
+                    <span className="text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">{ticket.assignee}</span>
+                    <span className="text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">• {ticket.match}</span>
                   </div>
                 </div>
               ))}
@@ -3756,23 +3783,23 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
 
         {/* Suggested Knowledge Accordion */}
         {hasSuggestedKnowledgeMatch() && (
-        <div className="border border-[#DFE5ED] rounded-lg">
+        <div className="border border-[color:var(--detail-border,#DFE5ED)] rounded-lg">
           <button
             onClick={() => setSuggestedKnowledgeExpanded(!suggestedKnowledgeExpanded)}
-            className="w-full p-4 flex items-center justify-between hover:bg-[#F9FAFB] transition-colors rounded-t-lg"
+            className="w-full p-4 flex items-center justify-between hover:bg-[color:var(--detail-surface,#F9FAFB)] transition-colors rounded-t-lg"
           >
             <div className="flex items-center gap-2">
-              <Lightbulb size={16} className="text-[#364658]" />
-              <h3 className="text-[13px] font-semibold text-[#364658]">Suggested Knowledge</h3>
-              <span className="inline-flex items-center justify-center size-5 rounded-full bg-[#F3F4F6] text-[11px] font-medium text-[#364658]">
+              <Lightbulb size={16} className="text-[color:var(--detail-text,#364658)]" />
+              <h3 className="text-[13px] font-semibold text-[color:var(--detail-text,#364658)]">Suggested Knowledge</h3>
+              <span className="inline-flex items-center justify-center size-5 rounded-full bg-[color:var(--detail-segment-active-bg,#F3F4F6)] text-[11px] font-medium text-[color:var(--detail-text,#364658)]">
                 5
               </span>
             </div>
             <div className="flex items-center gap-2">
               {suggestedKnowledgeExpanded ? (
-                <ChevronDown size={16} className="text-[#7B8FA5]" />
+                <ChevronDown size={16} className="text-[color:var(--detail-text-muted,#7B8FA5)]" />
               ) : (
-                <ChevronRight size={16} className="text-[#7B8FA5]" />
+                <ChevronRight size={16} className="text-[color:var(--detail-text-muted,#7B8FA5)]" />
               )}
             </div>
           </button>
@@ -3782,65 +3809,65 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
             {/* Knowledge Cards */}
             <div className="space-y-2">
               {/* Card 1 */}
-              <div className="rounded-[10px] bg-[#F9FAFB] px-3 py-2.5 hover:bg-[#F3F5F8] transition-colors cursor-pointer">
+              <div className="rounded-[10px] bg-[color:var(--detail-surface,#F9FAFB)] px-3 py-2.5 hover:bg-[color:var(--detail-segment-active-bg,#F3F5F8)] transition-colors cursor-pointer">
                 <div className="flex items-start justify-between gap-2 mb-2">
                   <div className="flex-1">
-                    <span className="inline-block px-2 py-0.5 rounded text-[10px] font-medium bg-[#EBF5FF] text-[#3D8BD0] mb-1">
+                    <span className="inline-block px-2 py-0.5 rounded text-[10px] font-medium bg-[color:var(--detail-pill-bg,#EBF5FF)] text-[color:var(--detail-accent,#3D8BD0)] mb-1">
                       KB-1024
                     </span>
-                    <h4 className="text-[13px] font-medium text-[#364658]">SolarWinds Setup Guide</h4>
+                    <h4 className="text-[13px] font-medium text-[color:var(--detail-text,#364658)]">SolarWinds Setup Guide</h4>
                   </div>
-                  <span className="inline-flex items-center px-2 py-1 rounded-full text-[10px] font-medium bg-[#10B981]/10 text-[#10B981] flex-shrink-0">
+                  <span className="inline-flex items-center px-2 py-1 rounded-full text-[10px] font-medium bg-[color:var(--green-50,#10B981)]/10 text-[color:var(--green-50,#10B981)] flex-shrink-0">
                     Published
                   </span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <div className="size-5 rounded-[4px] bg-[#3D8BD0] flex items-center justify-center text-white text-[9px] font-semibold">
+                  <div className="size-5 rounded-[4px] bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] flex items-center justify-center text-[color:var(--on-fill,#fff)] text-[9px] font-semibold">
                     SJ
                   </div>
-                  <span className="text-[12px] text-[#7B8FA5]">Sarah Johnson</span>
+                  <span className="text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">Sarah Johnson</span>
                 </div>
               </div>
 
               {/* Card 2 */}
-              <div className="rounded-[10px] bg-[#F9FAFB] px-3 py-2.5 hover:bg-[#F3F5F8] transition-colors cursor-pointer">
+              <div className="rounded-[10px] bg-[color:var(--detail-surface,#F9FAFB)] px-3 py-2.5 hover:bg-[color:var(--detail-segment-active-bg,#F3F5F8)] transition-colors cursor-pointer">
                 <div className="flex items-start justify-between gap-2 mb-2">
                   <div className="flex-1">
-                    <span className="inline-block px-2 py-0.5 rounded text-[10px] font-medium bg-[#EBF5FF] text-[#3D8BD0] mb-1">
+                    <span className="inline-block px-2 py-0.5 rounded text-[10px] font-medium bg-[color:var(--detail-pill-bg,#EBF5FF)] text-[color:var(--detail-accent,#3D8BD0)] mb-1">
                       KB-892
                     </span>
-                    <h4 className="text-[13px] font-medium text-[#364658]">Observability Best Practices</h4>
+                    <h4 className="text-[13px] font-medium text-[color:var(--detail-text,#364658)]">Observability Best Practices</h4>
                   </div>
-                  <span className="inline-flex items-center px-2 py-1 rounded-full text-[10px] font-medium bg-[#10B981]/10 text-[#10B981] flex-shrink-0">
+                  <span className="inline-flex items-center px-2 py-1 rounded-full text-[10px] font-medium bg-[color:var(--green-50,#10B981)]/10 text-[color:var(--green-50,#10B981)] flex-shrink-0">
                     Published
                   </span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <div className="size-5 rounded-[4px] bg-[#8B5CF6] flex items-center justify-center text-white text-[9px] font-semibold">
+                  <div className="size-5 rounded-[4px] bg-[color:var(--purple-60-fill,#8B5CF6)] flex items-center justify-center text-[color:var(--on-fill,#fff)] text-[9px] font-semibold">
                     MC
                   </div>
-                  <span className="text-[12px] text-[#7B8FA5]">Michael Chen</span>
+                  <span className="text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">Michael Chen</span>
                 </div>
               </div>
 
               {/* Card 3 */}
-              <div className="rounded-[10px] bg-[#F9FAFB] px-3 py-2.5 hover:bg-[#F3F5F8] transition-colors cursor-pointer">
+              <div className="rounded-[10px] bg-[color:var(--detail-surface,#F9FAFB)] px-3 py-2.5 hover:bg-[color:var(--detail-segment-active-bg,#F3F5F8)] transition-colors cursor-pointer">
                 <div className="flex items-start justify-between gap-2 mb-2">
                   <div className="flex-1">
-                    <span className="inline-block px-2 py-0.5 rounded text-[10px] font-medium bg-[#EBF5FF] text-[#3D8BD0] mb-1">
+                    <span className="inline-block px-2 py-0.5 rounded text-[10px] font-medium bg-[color:var(--detail-pill-bg,#EBF5FF)] text-[color:var(--detail-accent,#3D8BD0)] mb-1">
                       KB-756
                     </span>
-                    <h4 className="text-[13px] font-medium text-[#364658]">Monitoring Integration Steps</h4>
+                    <h4 className="text-[13px] font-medium text-[color:var(--detail-text,#364658)]">Monitoring Integration Steps</h4>
                   </div>
-                  <span className="inline-flex items-center px-2 py-1 rounded-full text-[10px] font-medium bg-[#10B981]/10 text-[#10B981] flex-shrink-0">
+                  <span className="inline-flex items-center px-2 py-1 rounded-full text-[10px] font-medium bg-[color:var(--green-50,#10B981)]/10 text-[color:var(--green-50,#10B981)] flex-shrink-0">
                     Published
                   </span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <div className="size-5 rounded-[4px] bg-[#F59E0B] flex items-center justify-center text-white text-[9px] font-semibold">
+                  <div className="size-5 rounded-[4px] bg-[color:var(--yellow-60-fill,#F59E0B)] flex items-center justify-center text-[color:var(--on-fill,#fff)] text-[9px] font-semibold">
                     AD
                   </div>
-                  <span className="text-[12px] text-[#7B8FA5]">Arnav Desai</span>
+                  <span className="text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">Arnav Desai</span>
                 </div>
               </div>
             </div>
@@ -3848,7 +3875,7 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
             {/* View all Knowledge */}
             <button
               onClick={() => setShowKnowledgeModal(true)}
-              className="flex items-center gap-2 px-3 py-1.5 mt-3 text-[12px] text-[#3D8BD0] hover:bg-[#EBF5FF] font-medium rounded-md border border-[#DFE5ED] bg-white transition-colors w-full justify-center"
+              className="flex items-center gap-2 px-3 py-1.5 mt-3 text-[12px] text-[color:var(--detail-accent,#3D8BD0)] hover:bg-[color:var(--detail-pill-bg,#EBF5FF)] font-medium rounded-md border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] transition-colors w-full justify-center"
             >
               <BookOpen size={14} />
               View all Knowledge
@@ -3860,9 +3887,9 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
 
         {/* Info Section - Features Available */}
         <div className="mt-6 px-4">
-          <div className="p-3 bg-[#F8F9FB] rounded-md space-y-2.5 text-[11px] text-[#7B8FA5]">
+          <div className="p-3 bg-[color:var(--detail-surface,#F8F9FB)] rounded-md space-y-2.5 text-[11px] text-[color:var(--detail-text-muted,#7B8FA5)]">
             <div className="flex items-start gap-2">
-              <Search size={14} className="text-[#7B8FA5] flex-shrink-0 mt-0.5" />
+              <Search size={14} className="text-[color:var(--detail-text-muted,#7B8FA5)] flex-shrink-0 mt-0.5" />
               <div>
                 <span className="font-semibold">Search</span>
                 <span> — Find any field quickly</span>
@@ -3877,14 +3904,14 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
         {/* AI Chatbot Group Content - Chat Messages */}
         {/* Chat History screen — replaces the thread + composer while open. Back returns to chat. */}
         {activeGroup === 'chatbot' && showChatHistory && (
-          <div className="flex min-h-0 flex-1 flex-col bg-white">
+          <div className="flex min-h-0 flex-1 flex-col bg-[color:var(--page-background-color,#fff)]">
             {/* Back row */}
             <div className="flex-shrink-0 px-3 pt-1 pb-2">
               <button
                 onClick={() => setShowChatHistory(false)}
-                className="inline-flex items-center gap-1.5 rounded px-2 py-1.5 text-[13px] font-medium text-[#364658] transition-colors hover:bg-[#F3F4F6]"
+                className="inline-flex items-center gap-1.5 rounded px-2 py-1.5 text-[13px] font-medium text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)]"
               >
-                <ChevronLeft size={16} className="text-[#7B8FA5]" />
+                <ChevronLeft size={16} className="text-[color:var(--detail-text-muted,#7B8FA5)]" />
                 All Chats
               </button>
             </div>
@@ -3894,16 +3921,16 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
                  round tinted icon badge, title, one-line explainer, single outline action. */
               <div className="flex min-h-0 flex-1 items-center justify-center px-6 pb-16">
                 <div className="text-center">
-                  <div className="mb-4 inline-flex size-14 items-center justify-center rounded-full bg-[#F1F5F9]">
-                    <MessageSquare className="size-7 text-[#7B8FA5]" />
+                  <div className="mb-4 inline-flex size-14 items-center justify-center rounded-full bg-[color:var(--detail-segment-active-bg,#F1F5F9)]">
+                    <MessageSquare className="size-7 text-[color:var(--detail-text-muted,#7B8FA5)]" />
                   </div>
-                  <h3 className="mb-1.5 text-[15px] font-semibold text-[#364658]">No Previous Conversation</h3>
-                  <p className="mx-auto mb-4 max-w-[260px] text-[13px] text-[#7B8FA5]">
+                  <h3 className="mb-1.5 text-[15px] font-semibold text-[color:var(--detail-text,#364658)]">No Previous Conversation</h3>
+                  <p className="mx-auto mb-4 max-w-[260px] text-[13px] text-[color:var(--detail-text-muted,#7B8FA5)]">
                     You have not asked ServiceOps AI about this record yet. Start a chat and it will show up here.
                   </p>
                   <button
                     onClick={startNewChat}
-                    className="inline-flex items-center gap-1.5 rounded border border-[#DFE5ED] bg-white px-4 py-2 text-[13px] font-medium text-[#364658] transition-colors hover:border-[#3D8BD0] hover:bg-[#F5F7FA]"
+                    className="inline-flex items-center gap-1.5 rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-4 py-2 text-[13px] font-medium text-[color:var(--detail-text,#364658)] transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)] hover:bg-[color:var(--detail-surface,#F5F7FA)]"
                   >
                     <SquarePen size={15} />
                     Start New Chat
@@ -3918,7 +3945,7 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
                   if (!rows.length) return null;
                   return (
                     <div key={group} className="mb-3">
-                      <div className="px-2 pb-1.5 pt-2 text-[11px] font-semibold uppercase tracking-wide text-[#94A3B8]">{group}</div>
+                      <div className="px-2 pb-1.5 pt-2 text-[11px] font-semibold uppercase tracking-wide text-[color:var(--detail-text-faint,#94A3B8)]">{group}</div>
                       <div className="space-y-0.5">
                         {rows.map((c) => (
                           /* Row is a div (not a button) so the delete control can nest legally. */
@@ -3928,28 +3955,28 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
                             tabIndex={0}
                             onClick={() => openChatHistory(c)}
                             onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openChatHistory(c); } }}
-                            className="group/chat flex w-full cursor-pointer items-center gap-2.5 rounded-lg px-3 py-2.5 text-left transition-colors hover:bg-[#F5F7FA]"
+                            className="group/chat flex w-full cursor-pointer items-center gap-2.5 rounded-lg px-3 py-2.5 text-left transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]"
                           >
-                            <span className="flex size-7 flex-shrink-0 items-center justify-center rounded-full bg-[#F1F5F9] transition-colors group-hover/chat:bg-[#EBF5FF]">
-                              <MessageSquare size={14} className="text-[#7B8FA5] transition-colors group-hover/chat:text-[#3D8BD0]" />
+                            <span className="flex size-7 flex-shrink-0 items-center justify-center rounded-full bg-[color:var(--detail-segment-active-bg,#F1F5F9)] transition-colors group-hover/chat:bg-[color:var(--detail-pill-bg,#EBF5FF)]">
+                              <MessageSquare size={14} className="text-[color:var(--detail-text-muted,#7B8FA5)] transition-colors group-hover/chat:text-[color:var(--detail-accent,#3D8BD0)]" />
                             </span>
                             <span className="min-w-0 flex-1">
-                              <span className="block truncate text-[13px] font-medium text-[#364658]" title={c.title}>{c.title}</span>
-                              <span className="block text-[11px] text-[#94A3B8]">{c.when}</span>
+                              <span className="block truncate text-[13px] font-medium text-[color:var(--detail-text,#364658)]" title={c.title}>{c.title}</span>
+                              <span className="block text-[11px] text-[color:var(--detail-text-faint,#94A3B8)]">{c.when}</span>
                             </span>
                             {/* Delete — revealed on hover/focus, keeps a fixed slot so nothing shifts */}
                             <Tooltip>
                               <TooltipTrigger asChild>
                                 <button
                                   onClick={(e) => { e.stopPropagation(); deleteChatHistory(c.id, c.title); }}
-                                  className="flex size-6 flex-shrink-0 items-center justify-center rounded text-[#9CA3AF] opacity-0 transition-all hover:bg-white hover:text-[#DC2626] focus:opacity-100 group-hover/chat:opacity-100"
+                                  className="flex size-6 flex-shrink-0 items-center justify-center rounded text-[color:var(--detail-text-faint,#9CA3AF)] opacity-0 transition-all hover:bg-[color:var(--page-background-color,#fff)] hover:text-[color:var(--detail-tag-danger-text,#DC2626)] focus:opacity-100 group-hover/chat:opacity-100"
                                 >
                                   <Trash2 size={14} />
                                 </button>
                               </TooltipTrigger>
                               <TooltipContent>Delete chat</TooltipContent>
                             </Tooltip>
-                            <ChevronRight size={15} className="flex-shrink-0 text-[#CBD5E1] transition-colors group-hover/chat:text-[#3D8BD0]" />
+                            <ChevronRight size={15} className="flex-shrink-0 text-[color:var(--input-placeholder-color,#CBD5E1)] transition-colors group-hover/chat:text-[color:var(--detail-accent,#3D8BD0)]" />
                           </div>
                         ))}
                       </div>
@@ -3959,7 +3986,7 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
                 {/* Footer action so a new chat is always one click away */}
                 <button
                   onClick={startNewChat}
-                  className="mt-1 flex w-full items-center justify-center gap-1.5 rounded border border-[#DFE5ED] bg-white px-3 py-2 text-[13px] font-medium text-[#364658] transition-colors hover:border-[#3D8BD0] hover:bg-[#F5F7FA]"
+                  className="mt-1 flex w-full items-center justify-center gap-1.5 rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-3 py-2 text-[13px] font-medium text-[color:var(--detail-text,#364658)] transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)] hover:bg-[color:var(--detail-surface,#F5F7FA)]"
                 >
                   <SquarePen size={15} />
                   Start New Chat
@@ -4000,12 +4027,12 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
                   </div>
 
                   {/* Heading */}
-                  <h2 className="text-[24px] font-semibold text-[#111827] text-center mb-3">
+                  <h2 className="text-[24px] font-semibold text-[color:var(--page-text-color,#111827)] text-center mb-3">
                     {selectedAssignee ? `Hello ${selectedAssignee.split(' ')[0]}, h` : 'H'}ow can we help?
                   </h2>
 
                   {/* Description */}
-                  <p className="text-[14px] text-[#6B7280] text-center max-w-md mb-8">
+                  <p className="text-[14px] text-[color:var(--detail-text-secondary,#6B7280)] text-center max-w-md mb-8">
                     {aiWelcome.desc}
                   </p>
 
@@ -4017,7 +4044,7 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
                           <button
                             onClick={() => handleQuickAction(sp.prompt)}
                             style={{ background: 'linear-gradient(90deg, rgba(76, 177, 254, 0.08) 0%, rgba(115, 30, 251, 0.08) 41.49%, rgba(249, 17, 227, 0.08) 100%), var(--Core-White, #FFF)' }}
-                            className="group w-full flex items-center gap-2 px-4 py-2.5 rounded-lg text-[#364658] text-[13px] font-medium hover:text-[#3D8BD0] hover:shadow-sm transition-all duration-200 cursor-pointer"
+                            className="group w-full flex items-center gap-2 px-4 py-2.5 rounded-lg text-[color:var(--detail-text,#364658)] text-[13px] font-medium hover:text-[color:var(--detail-accent,#3D8BD0)] hover:shadow-sm transition-all duration-200 cursor-pointer"
                           >
                             <sp.icon size={16} className="flex-shrink-0 group-hover:scale-110 transition-transform duration-200" />
                             <span>{sp.label}</span>
@@ -4036,9 +4063,9 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
               {false && chatMessages.length > 0 && (
               <div className="flex gap-3">
                 <div className="flex-1">
-                  <div className="bg-[#F9FAFB] rounded-2xl rounded-tl-sm px-4 py-3 relative">
+                  <div className="bg-[color:var(--detail-surface,#F9FAFB)] rounded-2xl rounded-tl-sm px-4 py-3 relative">
                     <div className="flex items-center justify-between mb-2">
-                      <p className="text-[14px] text-[#364658] font-medium flex items-center gap-2">
+                      <p className="text-[14px] text-[color:var(--detail-text,#364658)] font-medium flex items-center gap-2">
                         <svg width="16" height="16" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg" style={{ flexShrink: 0 }}>
                         <defs>
                           <linearGradient id="sparkle-gradient-icon" x1="0%" y1="0%" x2="100%" y2="0%">
@@ -4055,9 +4082,9 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
                       <div className="relative">
                         <button
                           onClick={() => setShowAISummaryMenu(!showAISummaryMenu)}
-                          className="p-1 hover:bg-white rounded transition-colors"
+                          className="p-1 hover:bg-[color:var(--page-background-color,#fff)] rounded transition-colors"
                         >
-                          <MoreVertical size={16} className="text-[#7B8FA5]" />
+                          <MoreVertical size={16} className="text-[color:var(--detail-text-muted,#7B8FA5)]" />
                         </button>
                         
                         {showAISummaryMenu && (
@@ -4066,15 +4093,15 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
                               className="fixed inset-0 z-[100]"
                               onClick={() => setShowAISummaryMenu(false)}
                             />
-                            <div className="app-menu absolute right-0 top-full mt-1 w-48 bg-white rounded-lg shadow-lg border border-[#E5E7EB] py-1 z-[101]">
+                            <div className="app-menu absolute right-0 top-full mt-1 w-48 bg-[color:var(--dropdown-background,#fff)] rounded-lg shadow-lg border border-[color:var(--detail-border,#E5E7EB)] py-1 z-[101]">
                               <button 
                                 onClick={() => {
                                   onChatbotAddAsNote?.(aiSummaryContent);
                                   setShowAISummaryMenu(false);
                                 }}
-                                className="w-full px-3 py-2 text-left text-[13px] text-[#364658] hover:bg-[#F9FAFB] flex items-center gap-2"
+                                className="w-full px-3 py-2 text-left text-[13px] text-[color:var(--detail-text,#364658)] hover:bg-[color:var(--detail-surface,#F9FAFB)] flex items-center gap-2"
                               >
-                                <StickyNote size={14} className="text-[#7B8FA5]" />
+                                <StickyNote size={14} className="text-[color:var(--detail-text-muted,#7B8FA5)]" />
                                 Add as Note
                               </button>
                               <button 
@@ -4082,20 +4109,20 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
                                   onChatbotAddAsCollaborate?.(aiSummaryContent);
                                   setShowAISummaryMenu(false);
                                 }}
-                                className="w-full px-3 py-2 text-left text-[13px] text-[#364658] hover:bg-[#F9FAFB] flex items-center gap-2"
+                                className="w-full px-3 py-2 text-left text-[13px] text-[color:var(--detail-text,#364658)] hover:bg-[color:var(--detail-surface,#F9FAFB)] flex items-center gap-2"
                               >
-                                <Users size={14} className="text-[#7B8FA5]" />
+                                <Users size={14} className="text-[color:var(--detail-text-muted,#7B8FA5)]" />
                                 Add as Collaborate
                               </button>
-                              <div className="my-1 h-px bg-[#E5E7EB]"></div>
+                              <div className="my-1 h-px bg-[color:var(--neutral-lighter,#E5E7EB)]"></div>
                               <button 
                                 onClick={() => {
                                   onChatbotReply?.(aiSummaryContent);
                                   setShowAISummaryMenu(false);
                                 }}
-                                className="w-full px-3 py-2 text-left text-[13px] text-[#364658] hover:bg-[#F9FAFB] flex items-center gap-2"
+                                className="w-full px-3 py-2 text-left text-[13px] text-[color:var(--detail-text,#364658)] hover:bg-[color:var(--detail-surface,#F9FAFB)] flex items-center gap-2"
                               >
-                                <CornerUpRight size={14} className="text-[#7B8FA5]" />
+                                <CornerUpRight size={14} className="text-[color:var(--detail-text-muted,#7B8FA5)]" />
                                 Reply
                               </button>
                               <button 
@@ -4103,14 +4130,14 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
                                   onChatbotForward?.(aiSummaryContent);
                                   setShowAISummaryMenu(false);
                                 }}
-                                className="w-full px-3 py-2 text-left text-[13px] text-[#364658] hover:bg-[#F9FAFB] flex items-center gap-2"
+                                className="w-full px-3 py-2 text-left text-[13px] text-[color:var(--detail-text,#364658)] hover:bg-[color:var(--detail-surface,#F9FAFB)] flex items-center gap-2"
                               >
-                                <Mail size={14} className="text-[#7B8FA5]" />
+                                <Mail size={14} className="text-[color:var(--detail-text-muted,#7B8FA5)]" />
                                 Forward
                               </button>
-                              <div className="my-1 h-px bg-[#E5E7EB]"></div>
-                              <button className="w-full px-3 py-2 text-left text-[13px] text-[#364658] hover:bg-[#F9FAFB] flex items-center gap-2">
-                                <Copy size={14} className="text-[#7B8FA5]" />
+                              <div className="my-1 h-px bg-[color:var(--neutral-lighter,#E5E7EB)]"></div>
+                              <button className="w-full px-3 py-2 text-left text-[13px] text-[color:var(--detail-text,#364658)] hover:bg-[color:var(--detail-surface,#F9FAFB)] flex items-center gap-2">
+                                <Copy size={14} className="text-[color:var(--detail-text-muted,#7B8FA5)]" />
                                 Copy
                               </button>
                             </div>
@@ -4127,10 +4154,10 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
                             document.execCommand('copy');
                             document.body.removeChild(textarea);
                           }}
-                          className="p-1 hover:bg-white rounded transition-colors"
+                          className="p-1 hover:bg-[color:var(--page-background-color,#fff)] rounded transition-colors"
                           title="Copy"
                         >
-                          <Copy size={16} className="text-[#7B8FA5]" />
+                          <Copy size={16} className="text-[color:var(--detail-text-muted,#7B8FA5)]" />
                         </button>
                       )}
                     </div>
@@ -4173,7 +4200,7 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
                       </div>
                     ) : (
                       <>
-                        <p className={`text-[13px] text-[#364658] leading-relaxed mb-3 ${onboardingStep === 2 ? 'animate-slide-up' : ''}`} style={onboardingStep === 2 ? { animationDelay: '0ms' } : {}}>
+                        <p className={`text-[13px] text-[color:var(--detail-text,#364658)] leading-relaxed mb-3 ${onboardingStep === 2 ? 'animate-slide-up' : ''}`} style={onboardingStep === 2 ? { animationDelay: '0ms' } : {}}>
                           {ticketId === 'INC-35' ? (
                             'Employee requesting Apple MacBook Pro 16-inch allocation due to performance limitations of current laptop. Required for software development tasks involving resource-intensive tools, virtual machines, and cross-platform projects.'
                           ) : ticketId === 'INC-32' ? (
@@ -4185,52 +4212,52 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
 
                         {/* Key Points */}
                         <div className={`space-y-2 ${onboardingStep === 2 ? 'animate-slide-up' : ''}`} style={onboardingStep === 2 ? { animationDelay: '200ms' } : {}}>
-                          <h4 className="text-[12px] font-semibold text-[#7B8FA5] uppercase tracking-wide">
+                          <h4 className="text-[12px] font-semibold text-[color:var(--detail-text-muted,#7B8FA5)] uppercase tracking-wide">
                             Key Points
                           </h4>
                           <ul className="space-y-1.5">
                             {ticketId === 'INC-35' ? (
                               <>
-                                <li className={`flex items-start gap-2 text-[13px] text-[#364658] ${onboardingStep === 2 ? 'animate-slide-up' : ''}`} style={onboardingStep === 2 ? { animationDelay: '400ms' } : {}}>
-                                  <span className="size-1.5 rounded-full bg-[#3D8BD0] mt-1.5 flex-shrink-0"></span>
+                                <li className={`flex items-start gap-2 text-[13px] text-[color:var(--detail-text,#364658)] ${onboardingStep === 2 ? 'animate-slide-up' : ''}`} style={onboardingStep === 2 ? { animationDelay: '400ms' } : {}}>
+                                  <span className="size-1.5 rounded-full bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] mt-1.5 flex-shrink-0"></span>
                                   <span>Senior Software Developer role requires high-performance device</span>
                                 </li>
-                                <li className={`flex items-start gap-2 text-[13px] text-[#364658] ${onboardingStep === 2 ? 'animate-slide-up' : ''}`} style={onboardingStep === 2 ? { animationDelay: '500ms' } : {}}>
-                                  <span className="size-1.5 rounded-full bg-[#3D8BD0] mt-1.5 flex-shrink-0"></span>
+                                <li className={`flex items-start gap-2 text-[13px] text-[color:var(--detail-text,#364658)] ${onboardingStep === 2 ? 'animate-slide-up' : ''}`} style={onboardingStep === 2 ? { animationDelay: '500ms' } : {}}>
+                                  <span className="size-1.5 rounded-full bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] mt-1.5 flex-shrink-0"></span>
                                   <span>Current laptop unable to handle Docker containers and multiple IDEs</span>
                                 </li>
-                                <li className={`flex items-start gap-2 text-[13px] text-[#364658] ${onboardingStep === 2 ? 'animate-slide-up' : ''}`} style={onboardingStep === 2 ? { animationDelay: '600ms' } : {}}>
-                                  <span className="size-1.5 rounded-full bg-[#3D8BD0] mt-1.5 flex-shrink-0"></span>
+                                <li className={`flex items-start gap-2 text-[13px] text-[color:var(--detail-text,#364658)] ${onboardingStep === 2 ? 'animate-slide-up' : ''}`} style={onboardingStep === 2 ? { animationDelay: '600ms' } : {}}>
+                                  <span className="size-1.5 rounded-full bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] mt-1.5 flex-shrink-0"></span>
                                   <span>MacBook Pro 16-inch needed with standard development licenses</span>
                                 </li>
                               </>
                             ) : ticketId === 'INC-32' ? (
                               <>
-                                <li className={`flex items-start gap-2 text-[13px] text-[#364658] ${onboardingStep === 2 ? 'animate-slide-up' : ''}`} style={onboardingStep === 2 ? { animationDelay: '400ms' } : {}}>
-                                  <span className="size-1.5 rounded-full bg-[#3D8BD0] mt-1.5 flex-shrink-0"></span>
+                                <li className={`flex items-start gap-2 text-[13px] text-[color:var(--detail-text,#364658)] ${onboardingStep === 2 ? 'animate-slide-up' : ''}`} style={onboardingStep === 2 ? { animationDelay: '400ms' } : {}}>
+                                  <span className="size-1.5 rounded-full bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] mt-1.5 flex-shrink-0"></span>
                                   <span>No internet access despite Wi-Fi showing as connected</span>
                                 </li>
-                                <li className={`flex items-start gap-2 text-[13px] text-[#364658] ${onboardingStep === 2 ? 'animate-slide-up' : ''}`} style={onboardingStep === 2 ? { animationDelay: '500ms' } : {}}>
-                                  <span className="size-1.5 rounded-full bg-[#3D8BD0] mt-1.5 flex-shrink-0"></span>
+                                <li className={`flex items-start gap-2 text-[13px] text-[color:var(--detail-text,#364658)] ${onboardingStep === 2 ? 'animate-slide-up' : ''}`} style={onboardingStep === 2 ? { animationDelay: '500ms' } : {}}>
+                                  <span className="size-1.5 rounded-full bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] mt-1.5 flex-shrink-0"></span>
                                   <span>Impacting ability to access emails and cloud applications</span>
                                 </li>
-                                <li className={`flex items-start gap-2 text-[13px] text-[#364658] ${onboardingStep === 2 ? 'animate-slide-up' : ''}`} style={onboardingStep === 2 ? { animationDelay: '600ms' } : {}}>
-                                  <span className="size-1.5 rounded-full bg-[#3D8BD0] mt-1.5 flex-shrink-0"></span>
+                                <li className={`flex items-start gap-2 text-[13px] text-[color:var(--detail-text,#364658)] ${onboardingStep === 2 ? 'animate-slide-up' : ''}`} style={onboardingStep === 2 ? { animationDelay: '600ms' } : {}}>
+                                  <span className="size-1.5 rounded-full bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] mt-1.5 flex-shrink-0"></span>
                                   <span>Requires network diagnostics and connectivity troubleshooting</span>
                                 </li>
                               </>
                             ) : (
                               <>
-                                <li className={`flex items-start gap-2 text-[13px] text-[#364658] ${onboardingStep === 2 ? 'animate-slide-up' : ''}`} style={onboardingStep === 2 ? { animationDelay: '400ms' } : {}}>
-                                  <span className="size-1.5 rounded-full bg-[#3D8BD0] mt-1.5 flex-shrink-0"></span>
+                                <li className={`flex items-start gap-2 text-[13px] text-[color:var(--detail-text,#364658)] ${onboardingStep === 2 ? 'animate-slide-up' : ''}`} style={onboardingStep === 2 ? { animationDelay: '400ms' } : {}}>
+                                  <span className="size-1.5 rounded-full bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] mt-1.5 flex-shrink-0"></span>
                                   <span>Account locked after multiple failed login attempts</span>
                                 </li>
-                                <li className={`flex items-start gap-2 text-[13px] text-[#364658] ${onboardingStep === 2 ? 'animate-slide-up' : ''}`} style={onboardingStep === 2 ? { animationDelay: '500ms' } : {}}>
-                                  <span className="size-1.5 rounded-full bg-[#3D8BD0] mt-1.5 flex-shrink-0"></span>
+                                <li className={`flex items-start gap-2 text-[13px] text-[color:var(--detail-text,#364658)] ${onboardingStep === 2 ? 'animate-slide-up' : ''}`} style={onboardingStep === 2 ? { animationDelay: '500ms' } : {}}>
+                                  <span className="size-1.5 rounded-full bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] mt-1.5 flex-shrink-0"></span>
                                   <span>Critical business impact requiring priority escalation</span>
                                 </li>
-                                <li className={`flex items-start gap-2 text-[13px] text-[#364658] ${onboardingStep === 2 ? 'animate-slide-up' : ''}`} style={onboardingStep === 2 ? { animationDelay: '600ms' } : {}}>
-                                  <span className="size-1.5 rounded-full bg-[#3D8BD0] mt-1.5 flex-shrink-0"></span>
+                                <li className={`flex items-start gap-2 text-[13px] text-[color:var(--detail-text,#364658)] ${onboardingStep === 2 ? 'animate-slide-up' : ''}`} style={onboardingStep === 2 ? { animationDelay: '600ms' } : {}}>
+                                  <span className="size-1.5 rounded-full bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] mt-1.5 flex-shrink-0"></span>
                                   <span>Reset authentication credentials and verify account status</span>
                                 </li>
                               </>
@@ -4242,8 +4269,8 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
 
                     {/* Regenerate AI Summary Notification - Hidden during onboarding */}
                     {onboardingStep !== 2 && (hasNewConversations ? (
-                      <div className="mt-3 flex items-center justify-between p-2.5 bg-[#EBF5FF] border border-[#B8DCFF] rounded-lg">
-                        <p className="text-[12px] text-[#364658] flex-1">
+                      <div className="mt-3 flex items-center justify-between p-2.5 bg-[color:var(--detail-pill-bg,#EBF5FF)] border border-[color:var(--border-color-hover,#B8DCFF)] rounded-lg">
+                        <p className="text-[12px] text-[color:var(--detail-text,#364658)] flex-1">
                           New conversations have been added
                         </p>
                         <button 
@@ -4255,9 +4282,9 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
                             }, 2500);
                           }}
                           disabled={isRegeneratingSummary}
-                          className="flex items-center gap-1.5 px-2.5 py-1 bg-white border border-[#3D8BD0] rounded hover:bg-[#F9FAFB] transition-all text-[11px] text-[#3D8BD0] font-medium flex-shrink-0 disabled:opacity-70 disabled:cursor-not-allowed"
+                          className="flex items-center gap-1.5 px-2.5 py-1 bg-[color:var(--page-background-color,#fff)] border border-[color:var(--detail-accent,#3D8BD0)] rounded hover:bg-[color:var(--detail-surface,#F9FAFB)] transition-all text-[11px] text-[color:var(--detail-accent,#3D8BD0)] font-medium flex-shrink-0 disabled:opacity-70 disabled:cursor-not-allowed"
                         >
-                          <RefreshCw size={12} className={`text-[#3D8BD0] ${isRegeneratingSummary ? 'animate-spin' : ''}`} />
+                          <RefreshCw size={12} className={`text-[color:var(--detail-accent,#3D8BD0)] ${isRegeneratingSummary ? 'animate-spin' : ''}`} />
                           {isRegeneratingSummary ? 'Generating Summary...' : 'Regenerate'}
                         </button>
                       </div>
@@ -4271,7 +4298,7 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
                             }, 2500);
                           }}
                           disabled={isRegeneratingSummary}
-                          className="flex items-center gap-1.5 px-2.5 py-1 bg-white border border-[#E5E7EB] rounded hover:border-[#3D8BD0] hover:bg-[#F9FAFB] transition-all text-[11px] text-[#7B8FA5] hover:text-[#3D8BD0] font-medium disabled:opacity-70 disabled:cursor-not-allowed"
+                          className="flex items-center gap-1.5 px-2.5 py-1 bg-[color:var(--page-background-color,#fff)] border border-[color:var(--detail-border,#E5E7EB)] rounded hover:border-[color:var(--detail-accent,#3D8BD0)] hover:bg-[color:var(--detail-surface,#F9FAFB)] transition-all text-[11px] text-[color:var(--detail-text-muted,#7B8FA5)] hover:text-[color:var(--detail-accent,#3D8BD0)] font-medium disabled:opacity-70 disabled:cursor-not-allowed"
                         >
                           <RefreshCw size={12} className={isRegeneratingSummary ? 'animate-spin' : ''} />
                           {isRegeneratingSummary ? 'Generating Summary...' : 'Regenerate summary'}
@@ -4286,16 +4313,16 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
                         onClick={() => {
                           navigator.clipboard.writeText(aiSummaryContent);
                         }}
-                        className="px-2 py-1 bg-white border border-[#E5E7EB] rounded hover:border-[#3D8BD0] hover:bg-[#F9FAFB] transition-all text-[11px] text-[#364658] font-medium flex items-center gap-1"
+                        className="px-2 py-1 bg-[color:var(--page-background-color,#fff)] border border-[color:var(--detail-border,#E5E7EB)] rounded hover:border-[color:var(--detail-accent,#3D8BD0)] hover:bg-[color:var(--detail-surface,#F9FAFB)] transition-all text-[11px] text-[color:var(--detail-text,#364658)] font-medium flex items-center gap-1"
                         title="Copy to clipboard"
                       >
-                        <Copy size={11} className="text-[#7B8FA5]" />
+                        <Copy size={11} className="text-[color:var(--detail-text-muted,#7B8FA5)]" />
                       </button>
                       <button 
                         onClick={() => onChatbotAddAsNote?.(aiSummaryContent)}
-                        className="px-2.5 py-1 bg-white border border-[#E5E7EB] rounded hover:border-[#3D8BD0] hover:bg-[#F9FAFB] transition-all text-[11px] text-[#364658] font-medium flex items-center gap-1"
+                        className="px-2.5 py-1 bg-[color:var(--page-background-color,#fff)] border border-[color:var(--detail-border,#E5E7EB)] rounded hover:border-[color:var(--detail-accent,#3D8BD0)] hover:bg-[color:var(--detail-surface,#F9FAFB)] transition-all text-[11px] text-[color:var(--detail-text,#364658)] font-medium flex items-center gap-1"
                       >
-                        <StickyNote size={11} className="text-[#7B8FA5]" />
+                        <StickyNote size={11} className="text-[color:var(--detail-text-muted,#7B8FA5)]" />
                         Add as Note
                       </button>
                     </div>
@@ -4310,16 +4337,16 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
                             document.execCommand('copy');
                             document.body.removeChild(textarea);
                           }}
-                          className="p-1.5 hover:bg-white rounded transition-colors border border-[#E5E7EB] hover:border-[#3D8BD0]"
+                          className="p-1.5 hover:bg-[color:var(--page-background-color,#fff)] rounded transition-colors border border-[color:var(--detail-border,#E5E7EB)] hover:border-[color:var(--detail-accent,#3D8BD0)]"
                           title="Copy"
                         >
-                          <Copy size={14} className="text-[#7B8FA5]" />
+                          <Copy size={14} className="text-[color:var(--detail-text-muted,#7B8FA5)]" />
                         </button>
                         <button 
                           onClick={() => onChatbotAddAsNote?.(aiSummaryContent)}
-                          className="px-2.5 py-1.5 bg-white border border-[#E5E7EB] rounded hover:border-[#3D8BD0] hover:bg-[#F9FAFB] transition-all text-[11px] text-[#364658] font-medium flex items-center gap-1.5"
+                          className="px-2.5 py-1.5 bg-[color:var(--page-background-color,#fff)] border border-[color:var(--detail-border,#E5E7EB)] rounded hover:border-[color:var(--detail-accent,#3D8BD0)] hover:bg-[color:var(--detail-surface,#F9FAFB)] transition-all text-[11px] text-[color:var(--detail-text,#364658)] font-medium flex items-center gap-1.5"
                         >
-                          <StickyNote size={12} className="text-[#7B8FA5]" />
+                          <StickyNote size={12} className="text-[color:var(--detail-text-muted,#7B8FA5)]" />
                           Add as Note
                         </button>
                       </div>
@@ -4336,11 +4363,11 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
                   <div key={message.id} className="flex gap-3 justify-end">
                     <div className="flex-1 max-w-[80%]">
                       <div className="rounded-lg rounded-bl-sm px-4 py-3" style={{ background: 'rgba(223, 229, 237, 0.40)' }}>
-                        <p className="text-[13px] text-[#364658] leading-relaxed">
+                        <p className="text-[13px] text-[color:var(--detail-text,#364658)] leading-relaxed">
                           {renderMarkdown(message.text)}
                         </p>
                       </div>
-                      <p className="text-[10px] text-[#7B8FA5] mt-1 text-right">
+                      <p className="text-[10px] text-[color:var(--detail-text-muted,#7B8FA5)] mt-1 text-right">
                         {message.timestamp}
                       </p>
                     </div>
@@ -4351,15 +4378,15 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
                 ) : (
                   // AI Messages (left side)
                   <div key={message.id} className="flex gap-3">
-                    <Sparkles size={16} className="text-[#3D8BD0] flex-shrink-0 mt-0.5" />
+                    <Sparkles size={16} className="text-[color:var(--detail-accent,#3D8BD0)] flex-shrink-0 mt-0.5" />
                     <div className="flex-1">
                       <div className="rounded-2xl rounded-tl-sm">
-                        <p className="text-[13px] text-[#364658] leading-relaxed whitespace-pre-wrap">
+                        <p className="text-[13px] text-[color:var(--detail-text,#364658)] leading-relaxed whitespace-pre-wrap">
                           {message.isTyping ? renderMarkdown(message.displayedText || '') : renderMarkdown(message.text)}
-                          {message.isTyping && <span className="inline-block w-1 h-4 bg-[#3D8BD0] ml-0.5 animate-pulse"></span>}
+                          {message.isTyping && <span className="inline-block w-1 h-4 bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] ml-0.5 animate-pulse"></span>}
                         </p>
                       </div>
-                      <p className="text-[10px] text-[#7B8FA5] mt-1">
+                      <p className="text-[10px] text-[color:var(--detail-text-muted,#7B8FA5)] mt-1">
                         {message.timestamp}
                       </p>
                     </div>
@@ -4379,7 +4406,7 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
               style={{
                 top: '-40px',
                 height: '40px',
-                background: 'linear-gradient(to bottom, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 1) 100%)',
+                background: 'linear-gradient(to bottom, transparent 0%, var(--page-background-color,#fff) 100%)',
                 zIndex: 1,
                 opacity: isChatbotClosing ? 0 : 1,
                 transition: 'opacity 0.4s ease-out'
@@ -4401,7 +4428,7 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
                 style={{
                   top: '-40px',
                   height: '40px',
-                  background: 'linear-gradient(to bottom, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 1) 100%)',
+                  background: 'linear-gradient(to bottom, transparent 0%, var(--page-background-color,#fff) 100%)',
                   zIndex: 1,
                 }}
               />
@@ -4410,7 +4437,7 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
               {(chatMessages.length === 0 || (chatMessages.length > 0 && !chatMessages.some(msg => msg.isTyping) && !chatMessages.some(msg => msg.followUpActions))) && (onboardingStep !== 2 || showOnboardingQuickActions) && (
               <div className={`mb-3 ${chatMessages.length === 0 ? 'hidden' : ''} ${onboardingStep === 2 && showOnboardingQuickActions ? 'animate-slide-up' : ''}`} style={onboardingStep === 2 && showOnboardingQuickActions ? { animationDelay: '1000ms' } : {}}>
                 <div className="flex items-center justify-between mb-2">
-                  <span className="text-[11px] font-medium text-[#7B8FA5] uppercase tracking-wide">Quick AI Actions</span>
+                  <span className="text-[11px] font-medium text-[color:var(--detail-text-muted,#7B8FA5)] uppercase tracking-wide">Quick AI Actions</span>
                 </div>
 
                 {/* Scrollable Pills Container */}
@@ -4421,7 +4448,7 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
                       <TooltipTrigger asChild>
                         <button
                           style={{ background: 'linear-gradient(90deg, rgba(76, 177, 254, 0.08) 0%, rgba(115, 30, 251, 0.08) 41.49%, rgba(249, 17, 227, 0.08) 100%), var(--Core-White, #FFF)' }}
-                          className="group flex items-center gap-1.5 px-3 py-2 rounded text-[#364658] text-xs font-medium whitespace-nowrap hover:text-[#3D8BD0] hover:shadow-sm transition-all duration-200"
+                          className="group flex items-center gap-1.5 px-3 py-2 rounded text-[color:var(--detail-text,#364658)] text-xs font-medium whitespace-nowrap hover:text-[color:var(--detail-accent,#3D8BD0)] hover:shadow-sm transition-all duration-200"
                           onClick={() => handleQuickAction('Show AI Summary')}
                         >
                           <span>AI Summary</span>
@@ -4437,7 +4464,7 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
                       <TooltipTrigger asChild>
                         <button
                           style={{ background: 'linear-gradient(90deg, rgba(76, 177, 254, 0.08) 0%, rgba(115, 30, 251, 0.08) 41.49%, rgba(249, 17, 227, 0.08) 100%), var(--Core-White, #FFF)' }}
-                          className="group flex items-center gap-1.5 px-3 py-2 rounded text-[#364658] text-xs font-medium whitespace-nowrap hover:text-[#3D8BD0] hover:shadow-sm transition-all duration-200"
+                          className="group flex items-center gap-1.5 px-3 py-2 rounded text-[color:var(--detail-text,#364658)] text-xs font-medium whitespace-nowrap hover:text-[color:var(--detail-accent,#3D8BD0)] hover:shadow-sm transition-all duration-200"
                           onClick={() => handleQuickAction('Find Similar Requests')}
                         >
                           <span>{assetMode ? 'Find Similar Assets' : 'Find Similar Requests'}</span>
@@ -4453,7 +4480,7 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
                       <TooltipTrigger asChild>
                         <button
                           style={{ background: 'linear-gradient(90deg, rgba(76, 177, 254, 0.08) 0%, rgba(115, 30, 251, 0.08) 41.49%, rgba(249, 17, 227, 0.08) 100%), var(--Core-White, #FFF)' }}
-                          className="group flex items-center gap-1.5 px-3 py-2 rounded text-[#364658] text-xs font-medium whitespace-nowrap hover:text-[#3D8BD0] hover:shadow-sm transition-all duration-200"
+                          className="group flex items-center gap-1.5 px-3 py-2 rounded text-[color:var(--detail-text,#364658)] text-xs font-medium whitespace-nowrap hover:text-[color:var(--detail-accent,#3D8BD0)] hover:shadow-sm transition-all duration-200"
                           onClick={() => handleQuickAction('Suggest KB')}
                         >
                           <span>Suggest KB</span>
@@ -4469,7 +4496,7 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
                       <TooltipTrigger asChild>
                         <button
                           style={{ background: 'linear-gradient(90deg, rgba(76, 177, 254, 0.08) 0%, rgba(115, 30, 251, 0.08) 41.49%, rgba(249, 17, 227, 0.08) 100%), var(--Core-White, #FFF)' }}
-                          className="group flex items-center gap-1.5 px-3 py-2 rounded text-[#364658] text-xs font-medium whitespace-nowrap hover:text-[#3D8BD0] hover:shadow-sm transition-all duration-200"
+                          className="group flex items-center gap-1.5 px-3 py-2 rounded text-[color:var(--detail-text,#364658)] text-xs font-medium whitespace-nowrap hover:text-[color:var(--detail-accent,#3D8BD0)] hover:shadow-sm transition-all duration-200"
                           onClick={() => handleQuickAction('Next Action')}
                         >
                           <Zap size={13} className="flex-shrink-0 group-hover:rotate-12 transition-transform duration-200" />
@@ -4486,7 +4513,7 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
                       <TooltipTrigger asChild>
                         <button
                           style={{ background: 'linear-gradient(90deg, rgba(76, 177, 254, 0.08) 0%, rgba(115, 30, 251, 0.08) 41.49%, rgba(249, 17, 227, 0.08) 100%), var(--Core-White, #FFF)' }}
-                          className="group flex items-center gap-1.5 px-3 py-2 rounded text-[#364658] text-xs font-medium whitespace-nowrap hover:text-[#3D8BD0] hover:shadow-sm transition-all duration-200"
+                          className="group flex items-center gap-1.5 px-3 py-2 rounded text-[color:var(--detail-text,#364658)] text-xs font-medium whitespace-nowrap hover:text-[color:var(--detail-accent,#3D8BD0)] hover:shadow-sm transition-all duration-200"
                           onClick={() => handleQuickAction('Root Cause')}
                         >
                           <span>Root Cause</span>
@@ -4502,7 +4529,7 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
                       <TooltipTrigger asChild>
                         <button
                           style={{ background: 'linear-gradient(90deg, rgba(76, 177, 254, 0.08) 0%, rgba(115, 30, 251, 0.08) 41.49%, rgba(249, 17, 227, 0.08) 100%), var(--Core-White, #FFF)' }}
-                          className="group flex items-center gap-1.5 px-3 py-2 rounded text-[#364658] text-xs font-medium whitespace-nowrap hover:text-[#3D8BD0] hover:shadow-sm transition-all duration-200"
+                          className="group flex items-center gap-1.5 px-3 py-2 rounded text-[color:var(--detail-text,#364658)] text-xs font-medium whitespace-nowrap hover:text-[color:var(--detail-accent,#3D8BD0)] hover:shadow-sm transition-all duration-200"
                           onClick={() => handleQuickAction('Draft Reply')}
                         >
                           <span>Draft Reply</span>
@@ -4521,7 +4548,7 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
               {chatMessages.length > 0 && !chatMessages.some(msg => msg.isTyping) && chatMessages.some(msg => msg.followUpActions) && (
               <div className="mb-3">
                 <div className="flex items-center justify-between mb-2">
-                  <span className="text-[11px] font-medium text-[#7B8FA5] uppercase tracking-wide">Suggested Next Actions</span>
+                  <span className="text-[11px] font-medium text-[color:var(--detail-text-muted,#7B8FA5)] uppercase tracking-wide">Suggested Next Actions</span>
                 </div>
 
                 {/* Scrollable Pills Container */}
@@ -4559,7 +4586,7 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
                             <TooltipTrigger asChild>
                               <button
                                 style={{ background: 'linear-gradient(90deg, rgba(76, 177, 254, 0.08) 0%, rgba(115, 30, 251, 0.08) 41.49%, rgba(249, 17, 227, 0.08) 100%), var(--Core-White, #FFF)' }}
-                                className="group flex items-center gap-1.5 px-3 py-2 rounded text-[#364658] text-xs font-medium whitespace-nowrap hover:text-[#3D8BD0] hover:shadow-sm transition-all duration-200"
+                                className="group flex items-center gap-1.5 px-3 py-2 rounded text-[color:var(--detail-text,#364658)] text-xs font-medium whitespace-nowrap hover:text-[color:var(--detail-accent,#3D8BD0)] hover:shadow-sm transition-all duration-200"
                                 onClick={() => {
                                   // Add user message and simulate clicking the action
                                   const userMessage = {
@@ -4600,9 +4627,9 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
               </div>
               )}
 
-              <div className="flex items-center gap-2 p-2 bg-white rounded-lg border border-[#E5E7EB] focus-within:border-[#3D8BD0] transition-colors shadow-sm">
-                <button className="p-1.5 hover:bg-white rounded transition-colors">
-                  <Paperclip size={16} className="text-[#7B8FA5]" />
+              <div className="flex items-center gap-2 p-2 bg-[color:var(--page-background-color,#fff)] rounded-lg border border-[color:var(--detail-border,#E5E7EB)] focus-within:border-[color:var(--detail-accent,#3D8BD0)] transition-colors shadow-sm">
+                <button className="p-1.5 hover:bg-[color:var(--page-background-color,#fff)] rounded transition-colors">
+                  <Paperclip size={16} className="text-[color:var(--detail-text-muted,#7B8FA5)]" />
                 </button>
                 
                 <input
@@ -4612,14 +4639,14 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
                   onChange={(e) => setChatInput(e.target.value)}
                   onKeyDown={handleKeyDown}
                   ref={chatInputRef}
-                  className="flex-1 text-[13px] text-[#364658] placeholder:text-[#9CA3AF] bg-transparent border-none outline-none"
+                  className="flex-1 text-[13px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] bg-transparent border-none outline-none"
                 />
                 <button 
                   onClick={handleSendMessage}
-                  className="p-1.5 bg-[#3D8BD0] hover:bg-[#2B7AB8] rounded transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="p-1.5 bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] hover:bg-[color:var(--primary-button-hover-bg,#2B7AB8)] hover:[--on-fill:var(--primary-button-text,#fff)] rounded transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                   disabled={!chatInput.trim()}
                 >
-                  <Send size={16} className="text-white" />
+                  <Send size={16} className="text-[color:var(--on-fill,#fff)]" />
                 </button>
               </div>
             </div>
@@ -4628,7 +4655,7 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
 
         {/* Ask AI Block - Always at Bottom */}
         <div
-          className={`flex-shrink-0 relative ${activeGroup === 'chatbot' ? '' : 'px-4 pb-3 pt-3 bg-white'}`}
+          className={`flex-shrink-0 relative ${activeGroup === 'chatbot' ? '' : 'px-4 pb-3 pt-3 bg-[color:var(--page-background-color,#fff)]'}`}
           data-onboarding="ai-prompt-box"
         >
           {/* Gradient Fade Overlay at Top */}
@@ -4638,7 +4665,7 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
               style={{
                 top: '-40px',
                 height: '40px',
-                background: 'linear-gradient(to bottom, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 1) 100%)',
+                background: 'linear-gradient(to bottom, transparent 0%, var(--page-background-color,#fff) 100%)',
                 zIndex: 1,
               }}
             />
@@ -4647,7 +4674,7 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
           <div 
             className="flex items-center gap-2 p-2.5 rounded-lg shadow-md cursor-pointer hover:shadow-lg transition-shadow"
             style={{
-              background: 'linear-gradient(white, white) padding-box, linear-gradient(90deg, rgba(76, 177, 254, 0.80) 0%, rgba(115, 30, 251, 0.80) 41.49%, rgba(249, 17, 227, 0.80) 100%) border-box',
+              background: 'linear-gradient(var(--page-background-color,#fff), var(--page-background-color,#fff)) padding-box, linear-gradient(90deg, rgba(76, 177, 254, 0.80) 0%, rgba(115, 30, 251, 0.80) 41.49%, rgba(249, 17, 227, 0.80) 100%) border-box',
               border: '2px solid transparent',
               display: activeGroup === 'chatbot' ? 'none' : 'flex',
             }}
@@ -4666,11 +4693,11 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
               }
             }}
           >
-            <Sparkles size={16} className="text-[#7B4EFB] flex-shrink-0" />
+            <Sparkles size={16} className="text-[color:var(--purple-70,#7B4EFB)] flex-shrink-0" />
             <input
               type="text"
               placeholder="Ask AI for insights, summaries, and actions..."
-              className="flex-1 text-sm text-[#364658] placeholder:text-[#7B8FA5] bg-transparent border-none outline-none cursor-pointer"
+              className="flex-1 text-sm text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-muted,#7B8FA5)] bg-transparent border-none outline-none cursor-pointer"
               readOnly
             />
           </div>
@@ -4678,7 +4705,7 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
       </div>
 
       {/* Vertical Group Icon Panel */}
-      <div className="flex flex-col items-center justify-start bg-[#F8F9FB] py-4 px-2 gap-3 border-l border-[#DFE5ED] flex-shrink-0" data-onboarding="right-sidebar">
+      <div className="flex flex-col items-center justify-start bg-[color:var(--detail-surface,#F8F9FB)] py-4 px-2 gap-3 border-l border-[color:var(--detail-border,#DFE5ED)] flex-shrink-0" data-onboarding="right-sidebar">
         {/* ServiceOps AI Icon */}
         <Tooltip>
           <TooltipTrigger asChild>
@@ -4698,11 +4725,11 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
               }}
               className={`size-8 flex items-center justify-center rounded border transition-all ${
                 activeGroup === 'properties'
-                  ? 'border-[#3D8BD0] bg-[#EBF5FF] text-[#3D8BD0]'
-                  : 'border-[#DFE5ED] bg-white hover:bg-[#F9FAFB] hover:border-[#3D8BD0] text-[#364658]'
+                  ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--detail-pill-bg,#EBF5FF)] text-[color:var(--detail-accent,#3D8BD0)]'
+                  : 'border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] hover:bg-[color:var(--detail-surface,#F9FAFB)] hover:border-[color:var(--detail-accent,#3D8BD0)] text-[color:var(--detail-text,#364658)]'
               }`}
             >
-              <FileText size={16} className={activeGroup === 'properties' ? 'text-[#3D8BD0]' : 'text-[#364658]'} />
+              <FileText size={16} className={activeGroup === 'properties' ? 'text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text,#364658)]'} />
             </button>
           </TooltipTrigger>
           <TooltipContent>{propertiesTitle ?? (assetMode ? 'Asset Properties' : 'Request Properties')}</TooltipContent>
@@ -4721,11 +4748,11 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
                 }}
                 className={`size-8 flex items-center justify-center rounded border transition-all ${
                   activeGroup === 'users'
-                    ? 'border-[#3D8BD0] bg-[#EBF5FF] text-[#3D8BD0]'
-                    : 'border-[#DFE5ED] bg-white hover:bg-[#F9FAFB] hover:border-[#3D8BD0] text-[#364658]'
+                    ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--detail-pill-bg,#EBF5FF)] text-[color:var(--detail-accent,#3D8BD0)]'
+                    : 'border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] hover:bg-[color:var(--detail-surface,#F9FAFB)] hover:border-[color:var(--detail-accent,#3D8BD0)] text-[color:var(--detail-text,#364658)]'
                 }`}
               >
-                <Users size={16} className={activeGroup === 'users' ? 'text-[#3D8BD0]' : 'text-[#364658]'} />
+                <Users size={16} className={activeGroup === 'users' ? 'text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text,#364658)]'} />
               </button>
             </TooltipTrigger>
             <TooltipContent>Members</TooltipContent>
@@ -4748,11 +4775,11 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
                 }}
                 className={`size-8 flex items-center justify-center rounded border transition-all ${
                   activeGroup === 'users'
-                    ? 'border-[#3D8BD0] bg-[#EBF5FF] text-[#3D8BD0]'
-                    : 'border-[#DFE5ED] bg-white hover:bg-[#F9FAFB] hover:border-[#3D8BD0] text-[#364658]'
+                    ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--detail-pill-bg,#EBF5FF)] text-[color:var(--detail-accent,#3D8BD0)]'
+                    : 'border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] hover:bg-[color:var(--detail-surface,#F9FAFB)] hover:border-[color:var(--detail-accent,#3D8BD0)] text-[color:var(--detail-text,#364658)]'
                 }`}
               >
-                <Users size={16} className={activeGroup === 'users' ? 'text-[#3D8BD0]' : 'text-[#364658]'} />
+                <Users size={16} className={activeGroup === 'users' ? 'text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text,#364658)]'} />
               </button>
             </TooltipTrigger>
             <TooltipContent>Users</TooltipContent>
@@ -4773,11 +4800,11 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
                 }}
                 className={`size-8 flex items-center justify-center rounded border transition-all ${
                   activeGroup === 'notes'
-                    ? 'border-[#3D8BD0] bg-[#EBF5FF] text-[#3D8BD0]'
-                    : 'border-[#DFE5ED] bg-white hover:bg-[#F9FAFB] hover:border-[#3D8BD0] text-[#364658]'
+                    ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--detail-pill-bg,#EBF5FF)] text-[color:var(--detail-accent,#3D8BD0)]'
+                    : 'border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] hover:bg-[color:var(--detail-surface,#F9FAFB)] hover:border-[color:var(--detail-accent,#3D8BD0)] text-[color:var(--detail-text,#364658)]'
                 }`}
               >
-                <StickyNote size={16} className={activeGroup === 'notes' ? 'text-[#3D8BD0]' : 'text-[#364658]'} />
+                <StickyNote size={16} className={activeGroup === 'notes' ? 'text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text,#364658)]'} />
               </button>
             </TooltipTrigger>
             <TooltipContent>Notes</TooltipContent>
@@ -4797,11 +4824,11 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
                 }}
                 className={`size-8 flex items-center justify-center rounded border transition-all ${
                   activeGroup === 'affected-products'
-                    ? 'border-[#3D8BD0] bg-[#EBF5FF] text-[#3D8BD0]'
-                    : 'border-[#DFE5ED] bg-white hover:bg-[#F9FAFB] hover:border-[#3D8BD0] text-[#364658]'
+                    ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--detail-pill-bg,#EBF5FF)] text-[color:var(--detail-accent,#3D8BD0)]'
+                    : 'border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] hover:bg-[color:var(--detail-surface,#F9FAFB)] hover:border-[color:var(--detail-accent,#3D8BD0)] text-[color:var(--detail-text,#364658)]'
                 }`}
               >
-                <Layers size={16} className={activeGroup === 'affected-products' ? 'text-[#3D8BD0]' : 'text-[#364658]'} />
+                <Layers size={16} className={activeGroup === 'affected-products' ? 'text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text,#364658)]'} />
               </button>
             </TooltipTrigger>
             <TooltipContent>Affected Products</TooltipContent>
@@ -4823,13 +4850,13 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
               }}
               className={`size-8 flex items-center justify-center rounded border transition-all ${
                 activeGroup === 'activity'
-                  ? 'border-[#3D8BD0] bg-[#EBF5FF] text-[#3D8BD0]'
-                  : 'border-[#DFE5ED] bg-white hover:bg-[#F9FAFB] hover:border-[#3D8BD0] text-[#364658]'
+                  ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--detail-pill-bg,#EBF5FF)] text-[color:var(--detail-accent,#3D8BD0)]'
+                  : 'border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] hover:bg-[color:var(--detail-surface,#F9FAFB)] hover:border-[color:var(--detail-accent,#3D8BD0)] text-[color:var(--detail-text,#364658)]'
               }`}
             >
               {assetMode && !taskMode
-                ? <Paperclip size={16} className={activeGroup === 'activity' ? 'text-[#3D8BD0]' : 'text-[#364658]'} />
-                : <Activity size={16} className={activeGroup === 'activity' ? 'text-[#3D8BD0]' : 'text-[#364658]'} />}
+                ? <Paperclip size={16} className={activeGroup === 'activity' ? 'text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text,#364658)]'} />
+                : <Activity size={16} className={activeGroup === 'activity' ? 'text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text,#364658)]'} />}
             </button>
           </TooltipTrigger>
           <TooltipContent>{assetMode && !taskMode ? 'Attachments' : 'Activity and Resources'}</TooltipContent>
@@ -4849,11 +4876,11 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
               }}
               className={`size-8 flex items-center justify-center rounded border transition-all ${
                 activeGroup === 'file-details'
-                  ? 'border-[#3D8BD0] bg-[#EBF5FF] text-[#3D8BD0]'
-                  : 'border-[#DFE5ED] bg-white hover:bg-[#F9FAFB] hover:border-[#3D8BD0] text-[#364658]'
+                  ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--detail-pill-bg,#EBF5FF)] text-[color:var(--detail-accent,#3D8BD0)]'
+                  : 'border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] hover:bg-[color:var(--detail-surface,#F9FAFB)] hover:border-[color:var(--detail-accent,#3D8BD0)] text-[color:var(--detail-text,#364658)]'
               }`}
             >
-              <Files size={16} className={activeGroup === 'file-details' ? 'text-[#3D8BD0]' : 'text-[#364658]'} />
+              <Files size={16} className={activeGroup === 'file-details' ? 'text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text,#364658)]'} />
             </button>
           </TooltipTrigger>
           <TooltipContent>File Details</TooltipContent>
@@ -4873,14 +4900,14 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
               }}
               className={`size-8 flex items-center justify-center rounded border transition-all relative ${
                 activeGroup === 'suggestions'
-                  ? 'border-[#3D8BD0] bg-[#EBF5FF] text-[#3D8BD0]'
-                  : 'border-[#DFE5ED] bg-white hover:bg-[#F9FAFB] hover:border-[#3D8BD0] text-[#364658]'
+                  ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--detail-pill-bg,#EBF5FF)] text-[color:var(--detail-accent,#3D8BD0)]'
+                  : 'border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] hover:bg-[color:var(--detail-surface,#F9FAFB)] hover:border-[color:var(--detail-accent,#3D8BD0)] text-[color:var(--detail-text,#364658)]'
               }`}
             >
-              <Lightbulb size={16} className={activeGroup === 'suggestions' ? 'text-[#3D8BD0]' : 'text-[#364658]'} />
+              <Lightbulb size={16} className={activeGroup === 'suggestions' ? 'text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text,#364658)]'} />
               {/* Notification dot for AI suggestions */}
               {(hasSimilarTickets() || hasSuggestedKnowledgeMatch()) && activeGroup !== 'suggestions' && (
-                <span className="absolute -top-0.5 -right-0.5 size-2 rounded-full bg-[#3D8BD0]"></span>
+                <span className="absolute -top-0.5 -right-0.5 size-2 rounded-full bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)]"></span>
               )}
             </button>
           </TooltipTrigger>
@@ -4901,8 +4928,8 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
               }}
               className={`size-8 flex items-center justify-center rounded border transition-all relative ${
                 activeGroup === 'notifications'
-                  ? 'border-[#3D8BD0] bg-[#EBF5FF] text-[#3D8BD0]'
-                  : 'border-[#DFE5ED] bg-white hover:bg-[#F9FAFB] hover:border-[#3D8BD0] text-[#364658]'
+                  ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--detail-pill-bg,#EBF5FF)] text-[color:var(--detail-accent,#3D8BD0)]'
+                  : 'border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] hover:bg-[color:var(--detail-surface,#F9FAFB)] hover:border-[color:var(--detail-accent,#3D8BD0)] text-[color:var(--detail-text,#364658)]'
               }`}
             >
               <svg
@@ -4914,7 +4941,7 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
                 strokeWidth={2}
                 strokeLinecap="round"
                 strokeLinejoin="round"
-                className={activeGroup === 'notifications' ? 'text-[#3D8BD0]' : 'text-[#364658]'}
+                className={activeGroup === 'notifications' ? 'text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text,#364658)]'}
               >
                 <path d="M21 12V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h11" />
                 <path d="m2 7 8.4 5.6a2 2 0 0 0 2.2 0L21 7" />
@@ -4922,7 +4949,7 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
                 <path d="m19 16 3 3-3 3" />
               </svg>
               {emailNotifications.length > 0 && activeGroup !== 'notifications' && (
-                <span className="absolute -top-0.5 -right-0.5 size-2 rounded-full bg-[#3D8BD0]"></span>
+                <span className="absolute -top-0.5 -right-0.5 size-2 rounded-full bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)]"></span>
               )}
             </button>
           </TooltipTrigger>
@@ -4941,15 +4968,34 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
               }}
               className={`size-8 flex items-center justify-center rounded border transition-all relative ${
                 activeGroup === 'integration'
-                  ? 'border-[#3D8BD0] bg-[#EBF5FF] text-[#3D8BD0]'
-                  : 'border-[#DFE5ED] bg-white hover:bg-[#F9FAFB] hover:border-[#3D8BD0] text-[#364658]'
+                  ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--detail-pill-bg,#EBF5FF)] text-[color:var(--detail-accent,#3D8BD0)]'
+                  : 'border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] hover:bg-[color:var(--detail-surface,#F9FAFB)] hover:border-[color:var(--detail-accent,#3D8BD0)] text-[color:var(--detail-text,#364658)]'
               }`}
             >
-              <Blocks size={16} className={activeGroup === 'integration' ? 'text-[#3D8BD0]' : 'text-[#364658]'} />
+              <Blocks size={16} className={activeGroup === 'integration' ? 'text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text,#364658)]'} />
             </button>
           </TooltipTrigger>
           <TooltipContent>Integration</TooltipContent>
         </Tooltip>
+        )}
+        {/* In-App User Guide — ticket pages only. Pinned to the bottom of the rail with the
+            keyboard-shortcuts button under it (the rail's gap-3 spaces the pair); whichever
+            of the two renders first carries the mt-auto that pushes the pair down. The blue
+            dot is the "new" marker the old menu entry wore. */}
+        {onOpenGuide && (
+          <Tooltip>
+            <TooltipTrigger asChild>
+              <button
+                onClick={onOpenGuide}
+                data-onboarding="user-guide"
+                className="mt-auto size-8 flex items-center justify-center rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] hover:bg-[color:var(--detail-surface,#F9FAFB)] hover:border-[color:var(--detail-accent,#3D8BD0)] text-[color:var(--detail-text,#364658)] transition-all relative"
+              >
+                <BookOpen size={16} className="text-[color:var(--detail-text,#364658)]" />
+                <span className="absolute -top-0.5 -right-0.5 size-2 rounded-full bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] ring-2 ring-[color:var(--detail-border-soft,#F8F9FB)]" />
+              </button>
+            </TooltipTrigger>
+            <TooltipContent>In-App User Guide</TooltipContent>
+          </Tooltip>
         )}
         {/* Keyboard shortcuts — pinned at the bottom of the rail; opens the cheat-sheet
             (handled by DrawerShortcuts via a custom event). Plain rail styling, no shadow. */}
@@ -4957,9 +5003,9 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
           <TooltipTrigger asChild>
             <button
               onClick={() => window.dispatchEvent(new CustomEvent('open-drawer-shortcuts'))}
-              className="mt-auto size-8 flex items-center justify-center rounded border border-[#DFE5ED] bg-white hover:bg-[#F9FAFB] hover:border-[#3D8BD0] text-[#364658] transition-all"
+              className={`${onOpenGuide ? '' : 'mt-auto'} size-8 flex items-center justify-center rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] hover:bg-[color:var(--detail-surface,#F9FAFB)] hover:border-[color:var(--detail-accent,#3D8BD0)] text-[color:var(--detail-text,#364658)] transition-all`}
             >
-              <Keyboard size={16} className="text-[#364658]" />
+              <Keyboard size={16} className="text-[color:var(--detail-text,#364658)]" />
             </button>
           </TooltipTrigger>
           <TooltipContent>Keyboard shortcuts (Shift + ?)</TooltipContent>
@@ -4973,47 +5019,47 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
       {showAddIntegration && (
         <>
           <div className="fixed inset-0 bg-black/30 z-[10000] transition-opacity duration-300" onClick={() => setShowAddIntegration(false)} />
-          <div className="fixed top-0 right-0 h-full w-[460px] max-w-[92vw] bg-white shadow-2xl z-[10001] flex flex-col transition-transform duration-300">
-            <div className="flex items-center justify-between px-6 py-4 border-b border-[#E5E7EB] flex-shrink-0">
-              <h2 className="text-[18px] font-semibold text-[#3D8BD0]">Add Integration</h2>
-              <button onClick={() => setShowAddIntegration(false)} className="flex size-8 flex-shrink-0 items-center justify-center rounded transition-colors hover:bg-[#F3F4F6] text-[#6B7280] hover:text-[#111827]"><X size={20} /></button>
+          <div className="fixed top-0 right-0 h-full w-[460px] max-w-[92vw] bg-[color:var(--page-background-color,#fff)] shadow-2xl z-[10001] flex flex-col transition-transform duration-300">
+            <div className="flex items-center justify-between px-6 py-4 border-b border-[color:var(--detail-border,#E5E7EB)] flex-shrink-0">
+              <h2 className="text-[18px] font-semibold text-[color:var(--detail-accent,#3D8BD0)]">Add Integration</h2>
+              <button onClick={() => setShowAddIntegration(false)} className="flex size-8 flex-shrink-0 items-center justify-center rounded transition-colors hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)] text-[color:var(--detail-text-secondary,#6B7280)] hover:text-[color:var(--page-text-color,#111827)]"><X size={20} /></button>
             </div>
             <div className="flex-1 overflow-auto px-6 py-5 space-y-4">
               <div>
-                <label className="block text-[13px] text-[#364658] mb-1.5">Subject</label>
+                <label className="block text-[13px] text-[color:var(--detail-text,#364658)] mb-1.5">Subject</label>
                 <input
                   type="text"
                   value={intgSubject}
                   onChange={(e) => setIntgSubject(e.target.value)}
-                  className="w-full px-3 py-2 text-[13px] text-[#364658] border border-[#DFE5ED] rounded placeholder:text-[#9CA3AF] focus:outline-none focus:ring-2 focus:ring-[#3D8BD0] focus:border-transparent"
+                  className="w-full px-3 py-2 text-[13px] text-[color:var(--detail-text,#364658)] border border-[color:var(--detail-border,#DFE5ED)] rounded placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:outline-none focus:ring-2 focus:ring-[color:var(--detail-accent,#3D8BD0)] focus:border-transparent"
                 />
               </div>
               <div>
-                <label className="block text-[13px] text-[#7B8FA5] mb-1">Description</label>
-                <p className="text-[13px] text-[#364658]">Unable to create a KB article.</p>
+                <label className="block text-[13px] text-[color:var(--detail-text-muted,#7B8FA5)] mb-1">Description</label>
+                <p className="text-[13px] text-[color:var(--detail-text,#364658)]">Unable to create a KB article.</p>
               </div>
               <div>
-                <label className="block text-[13px] text-[#364658] mb-1.5">Project <span className="text-[#DC2626]">*</span></label>
-                <select value={intgProject} onChange={(e) => setIntgProject(e.target.value)} className="app-select w-full px-3 py-2 text-[13px] text-[#364658] border border-[#DFE5ED] rounded bg-white focus:outline-none focus:ring-2 focus:ring-[#3D8BD0] focus:border-transparent">
+                <label className="block text-[13px] text-[color:var(--detail-text,#364658)] mb-1.5">Project <span className="text-[color:var(--detail-tag-danger-text,#DC2626)]">*</span></label>
+                <select value={intgProject} onChange={(e) => setIntgProject(e.target.value)} className="app-select w-full px-3 py-2 text-[13px] text-[color:var(--detail-text,#364658)] border border-[color:var(--detail-border,#DFE5ED)] rounded bg-[color:var(--page-background-color,#fff)] focus:outline-none focus:ring-2 focus:ring-[color:var(--detail-accent,#3D8BD0)] focus:border-transparent">
                   {['JIRA-TESTING', 'Service Desk', 'Infrastructure', 'Product Backlog'].map((o) => <option key={o} value={o}>{o}</option>)}
                 </select>
               </div>
               <div>
-                <label className="block text-[13px] text-[#364658] mb-1.5">Issue Type <span className="text-[#DC2626]">*</span></label>
-                <select value={intgIssueType} onChange={(e) => setIntgIssueType(e.target.value)} className="app-select w-full px-3 py-2 text-[13px] text-[#364658] border border-[#DFE5ED] rounded bg-white focus:outline-none focus:ring-2 focus:ring-[#3D8BD0] focus:border-transparent">
+                <label className="block text-[13px] text-[color:var(--detail-text,#364658)] mb-1.5">Issue Type <span className="text-[color:var(--detail-tag-danger-text,#DC2626)]">*</span></label>
+                <select value={intgIssueType} onChange={(e) => setIntgIssueType(e.target.value)} className="app-select w-full px-3 py-2 text-[13px] text-[color:var(--detail-text,#364658)] border border-[color:var(--detail-border,#DFE5ED)] rounded bg-[color:var(--page-background-color,#fff)] focus:outline-none focus:ring-2 focus:ring-[color:var(--detail-accent,#3D8BD0)] focus:border-transparent">
                   {['Bug', 'Task', 'Story', 'Incident', 'Epic'].map((o) => <option key={o} value={o}>{o}</option>)}
                 </select>
               </div>
               <div>
-                <label className="block text-[13px] text-[#364658] mb-1.5">Priority <span className="text-[#DC2626]">*</span></label>
-                <select value={intgPriority} onChange={(e) => setIntgPriority(e.target.value)} className="app-select w-full px-3 py-2 text-[13px] text-[#364658] border border-[#DFE5ED] rounded bg-white focus:outline-none focus:ring-2 focus:ring-[#3D8BD0] focus:border-transparent">
+                <label className="block text-[13px] text-[color:var(--detail-text,#364658)] mb-1.5">Priority <span className="text-[color:var(--detail-tag-danger-text,#DC2626)]">*</span></label>
+                <select value={intgPriority} onChange={(e) => setIntgPriority(e.target.value)} className="app-select w-full px-3 py-2 text-[13px] text-[color:var(--detail-text,#364658)] border border-[color:var(--detail-border,#DFE5ED)] rounded bg-[color:var(--page-background-color,#fff)] focus:outline-none focus:ring-2 focus:ring-[color:var(--detail-accent,#3D8BD0)] focus:border-transparent">
                   {['Low', 'Medium', 'High', 'Urgent'].map((o) => <option key={o} value={o}>{o}</option>)}
                 </select>
               </div>
             </div>
-            <div className="flex items-center justify-end gap-2 px-6 py-4 border-t border-[#E5E7EB] flex-shrink-0">
-              <button onClick={saveIntegration} disabled={!intgSubject.trim()} className="px-4 py-2 rounded bg-[#3D8BD0] text-white text-[13px] font-medium hover:bg-[#3578B5] disabled:opacity-50 disabled:cursor-not-allowed transition-colors">Add</button>
-              <button onClick={() => setShowAddIntegration(false)} className="px-4 py-2 rounded border border-[#DFE5ED] text-[#364658] text-[13px] font-medium hover:bg-[#F5F7FA] transition-colors">Cancel</button>
+            <div className="flex items-center justify-end gap-2 px-6 py-4 border-t border-[color:var(--detail-border,#E5E7EB)] flex-shrink-0">
+              <button onClick={saveIntegration} disabled={!intgSubject.trim()} className="px-4 py-2 rounded bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] text-[color:var(--on-fill,#fff)] text-[13px] font-medium hover:bg-[color:var(--primary-button-hover-bg,#3578B5)] hover:[--on-fill:var(--primary-button-text,#fff)] disabled:opacity-50 disabled:cursor-not-allowed transition-colors">Add</button>
+              <button onClick={() => setShowAddIntegration(false)} className="px-4 py-2 rounded border border-[color:var(--detail-border,#DFE5ED)] text-[color:var(--detail-text,#364658)] text-[13px] font-medium hover:bg-[color:var(--detail-surface,#F5F7FA)] transition-colors">Cancel</button>
             </div>
           </div>
         </>
@@ -5029,54 +5075,54 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
           />
           {/* Side Drawer */}
           <div
-            className="fixed top-0 right-0 h-full w-[460px] max-w-[92vw] bg-white shadow-2xl z-[10001] flex flex-col transition-transform duration-300"
+            className="fixed top-0 right-0 h-full w-[460px] max-w-[92vw] bg-[color:var(--page-background-color,#fff)] shadow-2xl z-[10001] flex flex-col transition-transform duration-300"
             style={{ transform: showAddNote ? 'translateX(0)' : 'translateX(100%)' }}
           >
             {/* Header */}
-            <div className="flex items-center justify-between px-6 py-4 border-b border-[#E5E7EB] flex-shrink-0">
-              <h2 className="text-[18px] font-semibold text-[#111827]">{editingNoteId != null ? 'Edit Note' : 'Add Note'}</h2>
-              <button onClick={cancelAddNote} className="flex size-8 flex-shrink-0 items-center justify-center rounded transition-colors hover:bg-[#F3F4F6] text-[#6B7280] hover:text-[#111827]">
+            <div className="flex items-center justify-between px-6 py-4 border-b border-[color:var(--detail-border,#E5E7EB)] flex-shrink-0">
+              <h2 className="text-[18px] font-semibold text-[color:var(--page-text-color,#111827)]">{editingNoteId != null ? 'Edit Note' : 'Add Note'}</h2>
+              <button onClick={cancelAddNote} className="flex size-8 flex-shrink-0 items-center justify-center rounded transition-colors hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)] text-[color:var(--detail-text-secondary,#6B7280)] hover:text-[color:var(--page-text-color,#111827)]">
                 <X size={20} />
               </button>
             </div>
             {/* Body */}
             <div className="flex-1 overflow-auto px-6 py-5 space-y-4">
               <div>
-                <label className="block text-[13px] text-[#364658] mb-1.5">
-                  Name <span className="text-[#DC2626]">*</span>
+                <label className="block text-[13px] text-[color:var(--detail-text,#364658)] mb-1.5">
+                  Name <span className="text-[color:var(--detail-tag-danger-text,#DC2626)]">*</span>
                 </label>
                 <input
                   type="text"
                   value={noteName}
                   onChange={(e) => setNoteName(e.target.value)}
                   placeholder="Name"
-                  className="w-full px-3 py-2 text-[13px] text-[#364658] border border-[#DFE5ED] rounded placeholder:text-[#9CA3AF] focus:outline-none focus:ring-2 focus:ring-[#3D8BD0] focus:border-transparent"
+                  className="w-full px-3 py-2 text-[13px] text-[color:var(--detail-text,#364658)] border border-[color:var(--detail-border,#DFE5ED)] rounded placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:outline-none focus:ring-2 focus:ring-[color:var(--detail-accent,#3D8BD0)] focus:border-transparent"
                 />
               </div>
               <div>
-                <label className="block text-[13px] text-[#364658] mb-1.5">
-                  Description <span className="text-[#DC2626]">*</span>
+                <label className="block text-[13px] text-[color:var(--detail-text,#364658)] mb-1.5">
+                  Description <span className="text-[color:var(--detail-tag-danger-text,#DC2626)]">*</span>
                 </label>
                 <textarea
                   value={noteDesc}
                   onChange={(e) => setNoteDesc(e.target.value)}
                   placeholder="Description"
-                  className="w-full min-h-[110px] px-3 py-2 text-[13px] text-[#364658] border border-[#DFE5ED] rounded resize-y placeholder:text-[#9CA3AF] focus:outline-none focus:ring-2 focus:ring-[#3D8BD0] focus:border-transparent"
+                  className="w-full min-h-[110px] px-3 py-2 text-[13px] text-[color:var(--detail-text,#364658)] border border-[color:var(--detail-border,#DFE5ED)] rounded resize-y placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:outline-none focus:ring-2 focus:ring-[color:var(--detail-accent,#3D8BD0)] focus:border-transparent"
                 />
               </div>
             </div>
             {/* Footer */}
-            <div className="flex items-center justify-end gap-2 px-6 py-4 border-t border-[#E5E7EB] flex-shrink-0">
+            <div className="flex items-center justify-end gap-2 px-6 py-4 border-t border-[color:var(--detail-border,#E5E7EB)] flex-shrink-0">
               <button
                 onClick={saveAssetNote}
                 disabled={!noteName.trim() || !noteDesc.trim()}
-                className="px-4 py-2 rounded bg-[#3D8BD0] text-white text-[13px] font-medium hover:bg-[#3578B5] disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+                className="px-4 py-2 rounded bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] text-[color:var(--on-fill,#fff)] text-[13px] font-medium hover:bg-[color:var(--primary-button-hover-bg,#3578B5)] hover:[--on-fill:var(--primary-button-text,#fff)] disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
               >
                 {editingNoteId != null ? 'Save' : 'Add'}
               </button>
               <button
                 onClick={cancelAddNote}
-                className="px-4 py-2 rounded border border-[#DFE5ED] text-[#364658] text-[13px] font-medium hover:bg-[#F5F7FA] transition-colors"
+                className="px-4 py-2 rounded border border-[color:var(--detail-border,#DFE5ED)] text-[color:var(--detail-text,#364658)] text-[13px] font-medium hover:bg-[color:var(--detail-surface,#F5F7FA)] transition-colors"
               >
                 Cancel
               </button>
@@ -5114,11 +5160,11 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
       {showAddUser && (
         <>
           <div className="fixed inset-0 bg-black/30 z-[10000]" onClick={cancelAddUser} />
-          <div className="fixed top-0 right-0 h-full w-[680px] max-w-[94vw] bg-white shadow-2xl z-[10001] flex flex-col">
+          <div className="fixed top-0 right-0 h-full w-[680px] max-w-[94vw] bg-[color:var(--page-background-color,#fff)] shadow-2xl z-[10001] flex flex-col">
             {/* Header */}
-            <div className="flex items-center justify-between px-6 py-4 border-b border-[#E5E7EB] flex-shrink-0">
-              <h2 className="text-[18px] font-semibold text-[#111827]">Add User</h2>
-              <button onClick={cancelAddUser} className="flex size-8 flex-shrink-0 items-center justify-center rounded transition-colors hover:bg-[#F3F4F6] text-[#6B7280] hover:text-[#111827]">
+            <div className="flex items-center justify-between px-6 py-4 border-b border-[color:var(--detail-border,#E5E7EB)] flex-shrink-0">
+              <h2 className="text-[18px] font-semibold text-[color:var(--page-text-color,#111827)]">Add User</h2>
+              <button onClick={cancelAddUser} className="flex size-8 flex-shrink-0 items-center justify-center rounded transition-colors hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)] text-[color:var(--detail-text-secondary,#6B7280)] hover:text-[color:var(--page-text-color,#111827)]">
                 <X size={20} />
               </button>
             </div>
@@ -5126,21 +5172,21 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
             <div className="flex-1 overflow-auto px-6 py-5">
               <div className="grid grid-cols-2 gap-x-6 gap-y-4">
                 <div>
-                  <label className="block text-[13px] text-[#364658] mb-1.5">User Name</label>
+                  <label className="block text-[13px] text-[color:var(--detail-text,#364658)] mb-1.5">User Name</label>
                   <input
                     type="text"
                     value={newUser.name}
                     onChange={(e) => setNewUser((u) => ({ ...u, name: e.target.value }))}
                     placeholder="User Name"
-                    className="w-full px-3 py-2 text-[13px] text-[#364658] border border-[#DFE5ED] rounded placeholder:text-[#9CA3AF] focus:outline-none focus:ring-2 focus:ring-[#3D8BD0] focus:border-transparent"
+                    className="w-full px-3 py-2 text-[13px] text-[color:var(--detail-text,#364658)] border border-[color:var(--detail-border,#DFE5ED)] rounded placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:outline-none focus:ring-2 focus:ring-[color:var(--detail-accent,#3D8BD0)] focus:border-transparent"
                   />
                 </div>
                 <div>
-                  <label className="block text-[13px] text-[#364658] mb-1.5">Account Type</label>
+                  <label className="block text-[13px] text-[color:var(--detail-text,#364658)] mb-1.5">Account Type</label>
                   <select
                     value={newUser.accountType}
                     onChange={(e) => setNewUser((u) => ({ ...u, accountType: e.target.value }))}
-                    className={`app-select w-full px-3 py-2 text-[13px] border border-[#DFE5ED] rounded bg-white focus:outline-none focus:ring-2 focus:ring-[#3D8BD0] focus:border-transparent ${newUser.accountType ? 'text-[#364658]' : 'text-[#9CA3AF]'}`}
+                    className={`app-select w-full px-3 py-2 text-[13px] border border-[color:var(--detail-border,#DFE5ED)] rounded bg-[color:var(--page-background-color,#fff)] focus:outline-none focus:ring-2 focus:ring-[color:var(--detail-accent,#3D8BD0)] focus:border-transparent ${newUser.accountType ? 'text-[color:var(--detail-text,#364658)]' : 'text-[color:var(--detail-text-faint,#9CA3AF)]'}`}
                   >
                     <option value="">Select</option>
                     <option>Normal Account</option>
@@ -5150,21 +5196,21 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
                   </select>
                 </div>
                 <div>
-                  <label className="block text-[13px] text-[#364658] mb-1.5">Domain</label>
+                  <label className="block text-[13px] text-[color:var(--detail-text,#364658)] mb-1.5">Domain</label>
                   <input
                     type="text"
                     value={newUser.domain}
                     onChange={(e) => setNewUser((u) => ({ ...u, domain: e.target.value }))}
                     placeholder="Domain"
-                    className="w-full px-3 py-2 text-[13px] text-[#364658] border border-[#DFE5ED] rounded placeholder:text-[#9CA3AF] focus:outline-none focus:ring-2 focus:ring-[#3D8BD0] focus:border-transparent"
+                    className="w-full px-3 py-2 text-[13px] text-[color:var(--detail-text,#364658)] border border-[color:var(--detail-border,#DFE5ED)] rounded placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:outline-none focus:ring-2 focus:ring-[color:var(--detail-accent,#3D8BD0)] focus:border-transparent"
                   />
                 </div>
                 <div>
-                  <label className="block text-[13px] text-[#364658] mb-1.5">Disabled</label>
+                  <label className="block text-[13px] text-[color:var(--detail-text,#364658)] mb-1.5">Disabled</label>
                   <select
                     value={newUser.disabled}
                     onChange={(e) => setNewUser((u) => ({ ...u, disabled: e.target.value }))}
-                    className={`app-select w-full px-3 py-2 text-[13px] border border-[#DFE5ED] rounded bg-white focus:outline-none focus:ring-2 focus:ring-[#3D8BD0] focus:border-transparent ${newUser.disabled ? 'text-[#364658]' : 'text-[#9CA3AF]'}`}
+                    className={`app-select w-full px-3 py-2 text-[13px] border border-[color:var(--detail-border,#DFE5ED)] rounded bg-[color:var(--page-background-color,#fff)] focus:outline-none focus:ring-2 focus:ring-[color:var(--detail-accent,#3D8BD0)] focus:border-transparent ${newUser.disabled ? 'text-[color:var(--detail-text,#364658)]' : 'text-[color:var(--detail-text-faint,#9CA3AF)]'}`}
                   >
                     <option value="">Select</option>
                     <option>No</option>
@@ -5172,38 +5218,38 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
                   </select>
                 </div>
                 <div>
-                  <label className="block text-[13px] text-[#364658] mb-1.5">Security ID</label>
+                  <label className="block text-[13px] text-[color:var(--detail-text,#364658)] mb-1.5">Security ID</label>
                   <input
                     type="text"
                     value={newUser.sid}
                     onChange={(e) => setNewUser((u) => ({ ...u, sid: e.target.value }))}
                     placeholder="Security ID"
-                    className="w-full px-3 py-2 text-[13px] text-[#364658] border border-[#DFE5ED] rounded placeholder:text-[#9CA3AF] focus:outline-none focus:ring-2 focus:ring-[#3D8BD0] focus:border-transparent"
+                    className="w-full px-3 py-2 text-[13px] text-[color:var(--detail-text,#364658)] border border-[color:var(--detail-border,#DFE5ED)] rounded placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:outline-none focus:ring-2 focus:ring-[color:var(--detail-accent,#3D8BD0)] focus:border-transparent"
                   />
                 </div>
                 <div>
-                  <label className="block text-[13px] text-[#364658] mb-1.5">Description</label>
+                  <label className="block text-[13px] text-[color:var(--detail-text,#364658)] mb-1.5">Description</label>
                   <textarea
                     value={newUser.description}
                     onChange={(e) => setNewUser((u) => ({ ...u, description: e.target.value }))}
                     placeholder="Description"
-                    className="w-full min-h-[110px] px-3 py-2 text-[13px] text-[#364658] border border-[#DFE5ED] rounded resize-y placeholder:text-[#9CA3AF] focus:outline-none focus:ring-2 focus:ring-[#3D8BD0] focus:border-transparent"
+                    className="w-full min-h-[110px] px-3 py-2 text-[13px] text-[color:var(--detail-text,#364658)] border border-[color:var(--detail-border,#DFE5ED)] rounded resize-y placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:outline-none focus:ring-2 focus:ring-[color:var(--detail-accent,#3D8BD0)] focus:border-transparent"
                   />
                 </div>
               </div>
             </div>
             {/* Footer */}
-            <div className="flex items-center justify-end gap-2 px-6 py-4 border-t border-[#E5E7EB] flex-shrink-0">
+            <div className="flex items-center justify-end gap-2 px-6 py-4 border-t border-[color:var(--detail-border,#E5E7EB)] flex-shrink-0">
               <button
                 onClick={saveAddUser}
                 disabled={!newUser.name.trim()}
-                className="px-4 py-2 rounded bg-[#3D8BD0] text-white text-[13px] font-medium hover:bg-[#3578B5] disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+                className="px-4 py-2 rounded bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] text-[color:var(--on-fill,#fff)] text-[13px] font-medium hover:bg-[color:var(--primary-button-hover-bg,#3578B5)] hover:[--on-fill:var(--primary-button-text,#fff)] disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
               >
                 Add
               </button>
               <button
                 onClick={cancelAddUser}
-                className="px-4 py-2 rounded border border-[#DFE5ED] text-[#364658] text-[13px] font-medium hover:bg-[#F5F7FA] transition-colors"
+                className="px-4 py-2 rounded border border-[color:var(--detail-border,#DFE5ED)] text-[color:var(--detail-text,#364658)] text-[13px] font-medium hover:bg-[color:var(--detail-surface,#F5F7FA)] transition-colors"
               >
                 Cancel
               </button>
@@ -5222,13 +5268,13 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
           />
 
           {/* Modal */}
-          <div className="fixed top-1/2 left-1/2 z-[10001] flex max-h-[85vh] w-[400px] max-w-[92vw] -translate-x-1/2 -translate-y-1/2 flex-col overflow-hidden rounded-lg bg-white shadow-2xl">
+          <div className="fixed top-1/2 left-1/2 z-[10001] flex max-h-[85vh] w-[400px] max-w-[92vw] -translate-x-1/2 -translate-y-1/2 flex-col overflow-hidden rounded-lg bg-[color:var(--page-background-color,#fff)] shadow-2xl">
             {/* Header */}
-            <div className="flex items-center justify-between px-6 py-4 border-b border-[#E5E7EB]">
-              <h3 className="text-[15px] font-semibold text-[#111827]">Customize Layout</h3>
+            <div className="flex items-center justify-between px-6 py-4 border-b border-[color:var(--detail-border,#E5E7EB)]">
+              <h3 className="text-[15px] font-semibold text-[color:var(--page-text-color,#111827)]">Customize Layout</h3>
               <button
                 onClick={() => setShowCustomizeModal(false)}
-                className="flex size-8 flex-shrink-0 items-center justify-center rounded transition-colors hover:bg-[#F3F4F6] text-[#6B7280] hover:text-[#111827]"
+                className="flex size-8 flex-shrink-0 items-center justify-center rounded transition-colors hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)] text-[color:var(--detail-text-secondary,#6B7280)] hover:text-[color:var(--page-text-color,#111827)]"
               >
                 <X size={18} />
               </button>
@@ -5236,19 +5282,19 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
 
             {/* Content */}
             <div className="min-h-0 flex-1 overflow-y-auto px-6 py-4">
-              <p className="text-[12px] text-[#6B7280] mb-4">
+              <p className="text-[12px] text-[color:var(--detail-text-secondary,#6B7280)] mb-4">
                 Reorder sections to customize your layout. Pinned Fields will always stay at the top.
               </p>
 
               <div className="space-y-2">
                 {/* Pinned Fields - Fixed at top */}
-                <div className="flex items-center justify-between p-3 bg-[#F9FAFB] rounded-lg border border-[#E5E7EB] opacity-60">
+                <div className="flex items-center justify-between p-3 bg-[color:var(--detail-surface,#F9FAFB)] rounded-lg border border-[color:var(--detail-border,#E5E7EB)] opacity-60">
                   <div className="flex items-center gap-3">
-                    <GripVertical size={16} className="text-[#9CA3AF]" />
-                    <FileText size={16} className="text-[#6B7280]" />
-                    <span className="text-[13px] text-[#6B7280]">Pinned Fields</span>
+                    <GripVertical size={16} className="text-[color:var(--detail-text-faint,#9CA3AF)]" />
+                    <FileText size={16} className="text-[color:var(--detail-text-secondary,#6B7280)]" />
+                    <span className="text-[13px] text-[color:var(--detail-text-secondary,#6B7280)]">Pinned Fields</span>
                   </div>
-                  <span className="text-[10px] text-[#9CA3AF] uppercase font-medium">Fixed</span>
+                  <span className="text-[10px] text-[color:var(--detail-text-faint,#9CA3AF)] uppercase font-medium">Fixed</span>
                 </div>
 
                 {/* Reorderable Sections */}
@@ -5269,24 +5315,24 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
                       }
                     }}
                     onDragEnd={() => setDraggedIndex(null)}
-                    className={`flex items-center justify-between p-3 bg-white rounded-lg border transition-colors ${
-                      draggedIndex === index ? 'border-[#3D8BD0] opacity-50' : 'border-[#DFE5ED] hover:border-[#3D8BD0]'
+                    className={`flex items-center justify-between p-3 bg-[color:var(--page-background-color,#fff)] rounded-lg border transition-colors ${
+                      draggedIndex === index ? 'border-[color:var(--detail-accent,#3D8BD0)] opacity-50' : 'border-[color:var(--detail-border,#DFE5ED)] hover:border-[color:var(--detail-accent,#3D8BD0)]'
                     }`}
                   >
                     <div className="flex items-center gap-3">
-                      <GripVertical size={16} className="text-[#7B8FA5] cursor-grab active:cursor-grabbing" />
+                      <GripVertical size={16} className="text-[color:var(--detail-text-muted,#7B8FA5)] cursor-grab active:cursor-grabbing" />
                       {section === 'Change Calendar' ? (
-                        <CalendarDays size={16} className="text-[#364658]" />
+                        <CalendarDays size={16} className="text-[color:var(--detail-text,#364658)]" />
                       ) : section === 'Scan Info' ? (
-                        <ScanLine size={16} className="text-[#364658]" />
+                        <ScanLine size={16} className="text-[color:var(--detail-text,#364658)]" />
                       ) : section === 'Ticket Fields' ? (
-                        <FileText size={16} className="text-[#364658]" />
+                        <FileText size={16} className="text-[color:var(--detail-text,#364658)]" />
                       ) : section === 'Requester Information' ? (
-                        <User size={16} className="text-[#364658]" />
+                        <User size={16} className="text-[color:var(--detail-text,#364658)]" />
                       ) : (
-                        <Tag size={16} className="text-[#364658]" />
+                        <Tag size={16} className="text-[color:var(--detail-text,#364658)]" />
                       )}
-                      <span className="text-[13px] text-[#364658]">{section === 'Ticket Fields' ? fieldsTitle : section === 'Additional Fields' ? additionalTitle : section === 'Change Calendar' ? changeCalendarTitle : (assetMode && section === 'Requester Information') ? 'Agent Information' : section}</span>
+                      <span className="text-[13px] text-[color:var(--detail-text,#364658)]">{section === 'Ticket Fields' ? fieldsTitle : section === 'Additional Fields' ? additionalTitle : section === 'Change Calendar' ? changeCalendarTitle : (assetMode && section === 'Requester Information') ? 'Agent Information' : section}</span>
                     </div>
                     <div className="flex items-center gap-1">
                       <button
@@ -5298,11 +5344,11 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
                           }
                         }}
                         disabled={index === 0}
-                        className={`p-1 rounded hover:bg-[#F3F4F6] transition-colors ${
+                        className={`p-1 rounded hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)] transition-colors ${
                           index === 0 ? 'opacity-30 cursor-not-allowed' : ''
                         }`}
                       >
-                        <ArrowUp size={14} className="text-[#7B8FA5]" />
+                        <ArrowUp size={14} className="text-[color:var(--detail-text-muted,#7B8FA5)]" />
                       </button>
                       <button
                         onClick={() => {
@@ -5313,11 +5359,11 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
                           }
                         }}
                         disabled={index === sectionOrder.length - 1}
-                        className={`p-1 rounded hover:bg-[#F3F4F6] transition-colors ${
+                        className={`p-1 rounded hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)] transition-colors ${
                           index === sectionOrder.length - 1 ? 'opacity-30 cursor-not-allowed' : ''
                         }`}
                       >
-                        <ArrowDown size={14} className="text-[#7B8FA5]" />
+                        <ArrowDown size={14} className="text-[color:var(--detail-text-muted,#7B8FA5)]" />
                       </button>
                     </div>
                   </div>
@@ -5326,16 +5372,16 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
             </div>
 
             {/* Footer */}
-            <div className="flex items-center justify-end gap-2 px-6 py-4 border-t border-[#E5E7EB]">
+            <div className="flex items-center justify-end gap-2 px-6 py-4 border-t border-[color:var(--detail-border,#E5E7EB)]">
               <button
                 onClick={() => setSectionOrder(defaultSectionOrder)}
-                className="px-4 py-2 text-[13px] text-[#6B7280] hover:text-[#111827] hover:bg-[#F9FAFB] rounded transition-colors"
+                className="px-4 py-2 text-[13px] text-[color:var(--detail-text-secondary,#6B7280)] hover:text-[color:var(--page-text-color,#111827)] hover:bg-[color:var(--detail-surface,#F9FAFB)] rounded transition-colors"
               >
                 Reset to Default
               </button>
               <button
                 onClick={() => setShowCustomizeModal(false)}
-                className="px-4 py-2 text-[13px] text-white bg-[#3D8BD0] hover:bg-[#2A6BA8] rounded transition-colors"
+                className="px-4 py-2 text-[13px] text-[color:var(--on-fill,#fff)] bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] hover:bg-[color:var(--primary-button-hover-bg,#2A6BA8)] hover:[--on-fill:var(--primary-button-text,#fff)] rounded transition-colors"
               >
                 Save
               </button>
@@ -5350,7 +5396,7 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
         return showReopenTooltip && aiIconRef.current ? (
           <div 
             ref={reopenTooltipRef}
-            className="fixed z-[9999] w-[280px] bg-[#1F2937] rounded-2xl shadow-2xl pointer-events-auto"
+            className="fixed z-[9999] w-[280px] bg-[color:var(--tooltip-background-color,#1F2937)] rounded-2xl shadow-2xl pointer-events-auto"
             style={{
               top: `${tooltipPosition.top}px`,
               left: `${tooltipPosition.left}px`,
@@ -5370,10 +5416,10 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
           
           {/* Content */}
           <div className="px-6 py-6">
-            <h3 className="text-[16px] font-semibold text-white mb-2 leading-tight">
+            <h3 className="text-[16px] font-semibold text-[color:var(--on-fill,#fff)] mb-2 leading-tight">
               Reopen AI Panel
             </h3>
-            <p className="text-[14px] text-white/80 leading-relaxed">
+            <p className="text-[14px] text-[color:var(--on-fill,#fff)]/80 leading-relaxed">
               Click here anytime to reopen the ServiceOps AI panel.
             </p>
           </div>

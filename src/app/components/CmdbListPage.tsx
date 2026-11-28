@@ -25,15 +25,15 @@ export interface Ci {
   managedBy: { name: string; initials?: string; color?: string } | null;
 }
 
-const GREEN = '#22C55E';
-const YELLOW = '#EAB308';
+const GREEN = 'var(--green-50,#22C55E)';
+const YELLOW = 'var(--yellow-60,#EAB308)';
 
-const RM = { name: 'Rohan Mehta', initials: 'RM', color: '#6366F1' };
-const TK = { name: 'Tabrez Khan', initials: 'TK', color: '#3D8BD0' };
-const VS = { name: 'Vikram Sethi', initials: 'VS', color: '#10B981' };
-const IQ = { name: 'Imran Qureshi', initials: 'IQ', color: '#F59E0B' };
-const NR = { name: 'Neha Raje', initials: 'NR', color: '#EC4899' };
-const FS = { name: 'Farah Sheikh', initials: 'FS', color: '#A78BFA' };
+const RM = { name: 'Rohan Mehta', initials: 'RM', color: 'var(--blue-65,#6366F1)' };
+const TK = { name: 'Tabrez Khan', initials: 'TK', color: 'var(--detail-accent,#3D8BD0)' };
+const VS = { name: 'Vikram Sethi', initials: 'VS', color: 'var(--green-50,#10B981)' };
+const IQ = { name: 'Imran Qureshi', initials: 'IQ', color: 'var(--yellow-60,#F59E0B)' };
+const NR = { name: 'Neha Raje', initials: 'NR', color: 'var(--magenta-50,#EC4899)' };
+const FS = { name: 'Farah Sheikh', initials: 'FS', color: 'var(--purple-40,#A78BFA)' };
 
 export const mockCis: Ci[] = [
   { id: 'CI-907', name: 'Email Service', ciType: 'Base CI', status: 'Operational', hostName: '---', ipAddress: '---', usedBy: null, managedByGroup: 'IT Operations', managedBy: null },
@@ -219,13 +219,13 @@ export function CmdbListPage({ onNavigate }: { onNavigate: (page: string) => voi
   const allCurrentSelected = currentPageIds.every(id => selected.has(id)) && currentPageIds.length > 0;
 
   return (
-    <div className="flex h-screen bg-[#f9fafb]">
+    <div className="flex h-screen bg-[color:var(--detail-surface,#f9fafb)]">
       <Sidebar activePage="cmdb" onNavigate={onNavigate} />
       <div className="flex flex-1 flex-col overflow-hidden">
         <Header selectedCount={selected.size} />
         <AssetsToolbar searchQuery={searchQuery} setSearchQuery={setSearchQuery} title="Base CI" viewLabel="All CI" />
         <main className="flex-1 overflow-hidden flex flex-col">
-          <div className="flex-1 overflow-auto bg-white min-h-0">
+          <div className="flex-1 overflow-auto bg-[color:var(--page-background-color,#fff)] min-h-0">
             <CmdbTable
               cis={paginated}
               selected={selected}

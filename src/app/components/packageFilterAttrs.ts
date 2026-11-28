@@ -23,7 +23,7 @@ const o = (labels: string[]) => labels.map((label) => ({ label }));
 export { DEPLOY_STATUS_OPTIONS, DEPLOY_WINDOW_OPTIONS };
 
 const LAPSED_OPTIONS = [
-  { label: 'Yes', color: '#DC2626' },
+  { label: 'Yes', color: 'var(--red-60,#DC2626)' },
   { label: 'No', color: '#94A3B8' },
 ];
 

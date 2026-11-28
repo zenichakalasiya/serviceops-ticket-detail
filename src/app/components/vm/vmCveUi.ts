@@ -52,10 +52,10 @@ export function useVmCveUi(): VmCveUi {
  *  E1 = tag + arrow    the blue count tag; hovering the ROW slides a right arrow into the tag
  *  E2 = link on hover  a plain number that turns into a blue underlined link with an arrow on row hover
  *  E3 = fill on hover  the light tag fills solid blue (white text, arrow) on row hover */
-export type VmEpColUi = 'e1' | 'e2' | 'e3';
-export const VM_EPCOL_UIS: { id: VmEpColUi; name: string }[] = [{ id: 'e1', name: 'Tag + arrow on hover' }, { id: 'e2', name: 'Link on hover' }, { id: 'e3', name: 'Tag fills on hover' }];
+export type VmEpColUi = 'e1' | 'e2' | 'e3' | 'e4';
+export const VM_EPCOL_UIS: { id: VmEpColUi; name: string }[] = [{ id: 'e1', name: 'Tag + arrow on hover' }, { id: 'e2', name: 'Link on hover' }, { id: 'e3', name: 'Tag fills on hover' }, { id: 'e4', name: 'Tag tints on hover, no arrow' }];
 const EPCOL_KEY = 'vmEpColUi', EPCOL_EVENT = 'vm-epcol-ui';
-export const readVmEpColUi = (): VmEpColUi => { try { const v = localStorage.getItem(EPCOL_KEY); return v === 'e2' || v === 'e3' ? v : 'e1'; } catch { return 'e1'; } };
+export const readVmEpColUi = (): VmEpColUi => { try { const v = localStorage.getItem(EPCOL_KEY); return v === 'e2' || v === 'e3' || v === 'e4' ? v : 'e1'; } catch { return 'e1'; } };
 export function setVmEpColUi(v: VmEpColUi) { try { localStorage.setItem(EPCOL_KEY, v); } catch { /* private mode */ } window.dispatchEvent(new Event(EPCOL_EVENT)); }
 export function useVmEpColUi(): VmEpColUi {
   const [v, setV] = useState(readVmEpColUi);

@@ -16,9 +16,9 @@ import { EVENT_OPTIONS } from './formRuleData';
 export type InsightTab = 'guide' | 'conflicts' | 'similar' | 'order';
 
 export const KIND_TONE: Record<ConflictKind, { fg: string; bg: string; hint: string }> = {
-  Opposite: { fg: '#DC2626', bg: '#FEF2F2', hint: 'The two rules do the reverse to this field' },
-  Override: { fg: '#C2410C', bg: '#FFF4E5', hint: 'Both set this field — whichever runs last wins' },
-  Blocking: { fg: '#9F1239', bg: '#FFE4E6', hint: 'Mandatory but hidden or read-only — the form can’t be submitted' },
+  Opposite: { fg: 'var(--detail-tag-danger-text,#DC2626)', bg: 'var(--detail-tag-danger-bg,#FEF2F2)', hint: 'The two rules do the reverse to this field' },
+  Override: { fg: 'var(--detail-tag-warning-text,#C2410C)', bg: 'var(--detail-tag-warning-bg,#FFF4E5)', hint: 'Both set this field — whichever runs last wins' },
+  Blocking: { fg: 'var(--detail-tag-danger-text,#9F1239)', bg: 'var(--detail-tag-danger-bg,#FFE4E6)', hint: 'Mandatory but hidden or read-only — the form can’t be submitted' },
 };
 
 export function KindPill({ kind }: { kind: ConflictKind }) {
@@ -40,11 +40,11 @@ export function NoConflictsArt() {
       <rect x="80" y="37" width="30" height="5" rx="2.5" fill="#CBD5E1" />
       <rect x="80" y="48" width="44" height="4" rx="2" fill="#EEF2F6" />
       <rect x="80" y="57" width="36" height="4" rx="2" fill="#EEF2F6" />
-      <rect x="80" y="66" width="18" height="6" rx="3" fill="#F3F9EC" />
-      <circle cx="74" cy="46" r="13" fill="#F3F9EC" stroke="#fff" strokeWidth="3" />
-      <path d="M68 46.5l4 4 8-8.5" stroke="#89C540" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
-      <circle cx="126" cy="14" r="2.5" fill="#89C540" opacity=".5" />
-      <circle cx="10" cy="72" r="2" fill="#3D8BD0" opacity=".35" />
+      <rect x="80" y="66" width="18" height="6" rx="3" fill="var(--lime-10,#F3F9EC)" />
+      <circle cx="74" cy="46" r="13" fill="var(--lime-10,#F3F9EC)" stroke="#fff" strokeWidth="3" />
+      <path d="M68 46.5l4 4 8-8.5" stroke="var(--lime-50,#89C540)" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+      <circle cx="126" cy="14" r="2.5" fill="var(--lime-50,#89C540)" opacity=".5" />
+      <circle cx="10" cy="72" r="2" fill="var(--blue-50,#3D8BD0)" opacity=".35" />
       <path d="M118 88h8M122 84v8" stroke="#CBD5E1" strokeWidth="1.5" strokeLinecap="round" />
     </svg>
   );
@@ -63,12 +63,12 @@ export function SimilarRulesArt() {
       <rect x="38" y="33" width="30" height="5" rx="2.5" fill="#CBD5E1" />
       <rect x="38" y="44" width="44" height="4" rx="2" fill="#EEF2F6" />
       <rect x="38" y="53" width="36" height="4" rx="2" fill="#EEF2F6" />
-      <rect x="38" y="62" width="18" height="6" rx="3" fill="#FFF4E5" />
-      <circle cx="100" cy="54" r="14" fill="#FFFBEB" stroke="#F59E0B" strokeWidth="2.4" />
-      <path d="M94 54h12M100 48v12" stroke="#FBBF24" strokeWidth="1.6" strokeLinecap="round" opacity=".55" />
-      <path d="M110 64l9 9" stroke="#F59E0B" strokeWidth="3.2" strokeLinecap="round" />
-      <circle cx="122" cy="16" r="2.5" fill="#F59E0B" opacity=".45" />
-      <circle cx="16" cy="40" r="2" fill="#3D8BD0" opacity=".35" />
+      <rect x="38" y="62" width="18" height="6" rx="3" fill="var(--orange-10,#FFF4E5)" />
+      <circle cx="100" cy="54" r="14" fill="var(--yellow-05,#FFFBEB)" stroke="var(--yellow-60,#F59E0B)" strokeWidth="2.4" />
+      <path d="M94 54h12M100 48v12" stroke="var(--yellow-60,#FBBF24)" strokeWidth="1.6" strokeLinecap="round" opacity=".55" />
+      <path d="M110 64l9 9" stroke="var(--yellow-60,#F59E0B)" strokeWidth="3.2" strokeLinecap="round" />
+      <circle cx="122" cy="16" r="2.5" fill="var(--yellow-60,#F59E0B)" opacity=".45" />
+      <circle cx="16" cy="40" r="2" fill="var(--blue-50,#3D8BD0)" opacity=".35" />
       <path d="M126 32h8M130 28v8" stroke="#CBD5E1" strokeWidth="1.5" strokeLinecap="round" />
     </svg>
   );
@@ -79,10 +79,10 @@ export function SimilarRulesArt() {
 function RunOrderArt() {
   const row = (y: number, n: number, self: boolean) => (
     <g key={n}>
-      <circle cx="34" cy={y + 9} r="8" fill={self ? '#3D8BD0' : '#EEF2F6'} stroke="#fff" strokeWidth="2" />
+      <circle cx="34" cy={y + 9} r="8" fill={self ? 'var(--blue-50,#3D8BD0)' : '#EEF2F6'} stroke="#fff" strokeWidth="2" />
       <text x="34" y={y + 12.5} textAnchor="middle" fontSize="9" fontWeight="600" fill={self ? '#fff' : '#64748B'} fontFamily="Inter, sans-serif">{n}</text>
       <rect x="48" y={y} width="72" height="18" rx="5" fill={self ? '#F5F9FD' : '#fff'} stroke={self ? '#CFE3F5' : '#DFE5ED'} />
-      <rect x="56" y={y + 7} width={self ? 34 : 28} height="4" rx="2" fill={self ? '#9CC4E8' : '#CBD5E1'} />
+      <rect x="56" y={y + 7} width={self ? 34 : 28} height="4" rx="2" fill={self ? 'var(--blue-20,#9CC4E8)' : '#CBD5E1'} />
       <rect x={self ? 94 : 88} y={y + 7} width="18" height="4" rx="2" fill={self ? '#E2EDF5' : '#EEF2F6'} />
     </g>
   );
@@ -95,8 +95,8 @@ function RunOrderArt() {
       {row(57, 3, false)}
       <path d="M132 22v40" stroke="#CBD5E1" strokeWidth="1.6" strokeLinecap="round" />
       <path d="M128 57l4 5 4-5" stroke="#CBD5E1" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-      <circle cx="14" cy="24" r="2" fill="#3D8BD0" opacity=".35" />
-      <circle cx="138" cy="12" r="2.5" fill="#89C540" opacity=".45" />
+      <circle cx="14" cy="24" r="2" fill="var(--blue-50,#3D8BD0)" opacity=".35" />
+      <circle cx="138" cy="12" r="2.5" fill="var(--lime-50,#89C540)" opacity=".45" />
     </svg>
   );
 }
@@ -105,8 +105,8 @@ function Empty({ art, title, text }: { art?: React.ReactNode; title: string; tex
   return (
     <div className="flex flex-col items-center px-6 py-10 text-center">
       {art}
-      <div className="mt-3 text-[13px] font-medium text-[#364658]">{title}</div>
-      <p className="mt-1 max-w-[260px] text-[12px] leading-[1.55] text-[#7B8FA5]">{text}</p>
+      <div className="mt-3 text-[13px] font-medium text-[color:var(--detail-text,#364658)]">{title}</div>
+      <p className="mt-1 max-w-[260px] text-[12px] leading-[1.55] text-[color:var(--detail-text-muted,#7B8FA5)]">{text}</p>
     </div>
   );
 }
@@ -193,24 +193,24 @@ export function FormRuleInsights({
         text={hasActions ? 'Only this rule changes these fields, so it decides them on its own.' : 'Rules run top to bottom. This view lines up every rule that touches the same fields.'} />
     ) : (
       <div className="p-4">
-        <p className="mb-3 text-[11px] leading-[1.5] text-[#7B8FA5]">Rules run top to bottom; when two set the same field, the later one wins. Only rules touching this rule's fields are shown.</p>
+        <p className="mb-3 text-[11px] leading-[1.5] text-[color:var(--detail-text-muted,#7B8FA5)]">Rules run top to bottom; when two set the same field, the later one wins. Only rules touching this rule's fields are shown.</p>
         <ol className="relative">
           {timeline.map((t, i) => (
             <li key={`${t.rule.id ?? 'self'}-${i}`} className="relative flex gap-3 pb-4 last:pb-0">
-              {i < timeline.length - 1 && <span className="absolute left-[11px] top-6 bottom-0 w-px bg-[#DFE5ED]" />}
-              <span className={`z-[1] flex size-6 flex-shrink-0 items-center justify-center rounded-full text-[11px] font-semibold ${t.isSelf ? 'bg-[#3D8BD0] text-white' : 'bg-[#EEF2F6] text-[#64748B]'}`}>{t.order}</span>
-              <div className={`min-w-0 flex-1 rounded-md p-2 ${t.isSelf ? 'bg-[#F5F9FD] ring-1 ring-[#CFE3F5]' : 'bg-[#F9FAFB]'}`}>
+              {i < timeline.length - 1 && <span className="absolute left-[11px] top-6 bottom-0 w-px bg-[color:var(--neutral-lighter,#DFE5ED)]" />}
+              <span className={`z-[1] flex size-6 flex-shrink-0 items-center justify-center rounded-full text-[11px] font-semibold ${t.isSelf ? 'bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] text-[color:var(--on-fill,#fff)]' : 'bg-[color:var(--detail-segment-active-bg,#EEF2F6)] text-[color:var(--detail-text-secondary,#64748B)]'}`}>{t.order}</span>
+              <div className={`min-w-0 flex-1 rounded-md p-2 ${t.isSelf ? 'bg-[color:var(--detail-surface,#F5F9FD)] ring-1 ring-[color:var(--detail-border,#CFE3F5)]' : 'bg-[color:var(--detail-surface,#F9FAFB)]'}`}>
                 <div className="flex items-center gap-2">
-                  <span className="truncate text-[12px] font-medium text-[#364658]">{t.isSelf ? (t.rule.name || 'This rule') : t.rule.name}</span>
-                  {t.isSelf && <span className="flex-shrink-0 rounded-sm bg-[#3D8BD0] px-1.5 text-[10px] font-medium leading-4 text-white">This rule</span>}
+                  <span className="truncate text-[12px] font-medium text-[color:var(--detail-text,#364658)]">{t.isSelf ? (t.rule.name || 'This rule') : t.rule.name}</span>
+                  {t.isSelf && <span className="flex-shrink-0 rounded-sm bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] px-1.5 text-[10px] font-medium leading-4 text-[color:var(--on-fill,#fff)]">This rule</span>}
                   {!t.isSelf && t.rule.id && (
-                    <button type="button" onClick={() => onOpenRule(t.rule.id!)} className="ml-auto flex-shrink-0 text-[#3D8BD0]" title="Open rule"><ArrowUpRight size={12} /></button>
+                    <button type="button" onClick={() => onOpenRule(t.rule.id!)} className="ml-auto flex-shrink-0 text-[color:var(--page-link-color,#3D8BD0)]" title="Open rule"><ArrowUpRight size={12} /></button>
                   )}
                 </div>
                 <ul className="mt-1 space-y-0.5">
                   {t.lines.map((l) => (
-                    <li key={l.text} className={`flex items-center gap-1.5 text-[12px] ${l.clash ? 'text-[#DC2626]' : 'text-[#64748B]'}`}>
-                      <span className={`size-1.5 flex-shrink-0 rounded-full ${l.clash ? 'bg-[#DC2626]' : 'bg-[#CBD5E1]'}`} />{l.text}
+                    <li key={l.text} className={`flex items-center gap-1.5 text-[12px] ${l.clash ? 'text-[color:var(--detail-tag-danger-text,#DC2626)]' : 'text-[color:var(--detail-text-secondary,#64748B)]'}`}>
+                      <span className={`size-1.5 flex-shrink-0 rounded-full ${l.clash ? 'bg-[color:var(--red-60-fill,#DC2626)]' : 'bg-[color:var(--border-color-hover,#CBD5E1)]'}`} />{l.text}
                     </li>
                   ))}
                 </ul>
@@ -223,43 +223,43 @@ export function FormRuleInsights({
   }
 
   return (
-    <aside className={`flex h-full min-h-0 flex-col bg-white ${bare ? '' : 'border-l border-[#DFE5ED]'}`}>
+    <aside className={`flex h-full min-h-0 flex-col bg-[color:var(--page-background-color,#fff)] ${bare ? '' : 'border-l border-[color:var(--detail-border,#DFE5ED)]'}`}>
       {!hideHead && !only && !onCollapse && <div className="flex flex-shrink-0 items-center gap-2 px-4 pt-3">
         {/* Title only — no list glyph, no "updates as you build" note (6 Oct 2026, Zeni). */}
-        <span className="text-[13px] font-medium text-[#364658]">Rule check</span>
+        <span className="text-[13px] font-medium text-[color:var(--detail-text,#364658)]">Rule check</span>
         {onCollapse && (
-          <button type="button" onClick={onCollapse} title="Collapse the rule check" className="ml-auto flex size-7 items-center justify-center rounded-md text-[#7B8FA5] transition-colors hover:bg-[#EEF2F6] hover:text-[#364658]"><ChevronsRight size={16} /></button>
+          <button type="button" onClick={onCollapse} title="Collapse the rule check" className="ml-auto flex size-7 items-center justify-center rounded-md text-[color:var(--detail-text-muted,#7B8FA5)] transition-colors hover:bg-[color:var(--detail-segment-active-bg,#EEF2F6)] hover:text-[color:var(--detail-text,#364658)]"><ChevronsRight size={16} /></button>
         )}
         {onCloseDialog && (
-          <button type="button" onClick={onCloseDialog} title="Close" className="ml-auto flex size-8 items-center justify-center rounded transition-colors hover:bg-[#F3F4F6]"><X size={16} className="text-[#64748B]" /></button>
+          <button type="button" onClick={onCloseDialog} title="Close" className="ml-auto flex size-8 items-center justify-center rounded transition-colors hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)]"><X size={16} className="text-[color:var(--detail-text-secondary,#64748B)]" /></button>
         )}
       </div>}
       {!only && pillTabs && <div className="flex flex-shrink-0 flex-wrap gap-2 px-4 pt-3">
         {tabs.map(([id, text, n]) => (
           <button key={id} type="button" onClick={() => onTab(id)}
-            className={`inline-flex items-center gap-1.5 rounded border px-2.5 py-1.5 text-[13px] font-medium transition-colors ${tab === id ? 'border-[#3D8BD0] bg-[#EBF5FF] text-[#3D8BD0]' : 'border-[#DFE5ED] bg-white text-[#364658] hover:border-[#3D8BD0] hover:bg-[#F5F7FA]'}`}>
+            className={`inline-flex items-center gap-1.5 rounded border px-2.5 py-1.5 text-[13px] font-medium transition-colors ${tab === id ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--detail-pill-bg,#EBF5FF)] text-[color:var(--detail-accent,#3D8BD0)]' : 'border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text,#364658)] hover:border-[color:var(--detail-accent,#3D8BD0)] hover:bg-[color:var(--detail-surface,#F5F7FA)]'}`}>
             {text}
-            {n !== null && ready && <span className={`inline-flex h-[18px] min-w-[18px] items-center justify-center rounded-full px-1 text-[11px] font-semibold ${tab === id ? 'bg-[#3D8BD0] text-white' : 'bg-[#EEF2F6] text-[#64748B]'}`}>{n}</span>}
+            {n !== null && ready && <span className={`inline-flex h-[18px] min-w-[18px] items-center justify-center rounded-full px-1 text-[11px] font-semibold ${tab === id ? 'bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] text-[color:var(--on-fill,#fff)]' : 'bg-[color:var(--detail-segment-active-bg,#EEF2F6)] text-[color:var(--detail-text-secondary,#64748B)]'}`}>{n}</span>}
           </button>
         ))}
       </div>}
-      {!only && !pillTabs && <div className="flex flex-shrink-0 items-center gap-2.5 border-b border-[#DFE5ED] px-4">
+      {!only && !pillTabs && <div className="flex flex-shrink-0 items-center gap-2.5 border-b border-[color:var(--detail-border,#DFE5ED)] px-4">
         {tabs.map(([id, text, n]) => (
           <button
             key={id}
             type="button"
             onClick={() => onTab(id)}
-            className={`flex items-center gap-1.5 whitespace-nowrap border-b-2 px-2 py-2.5 text-[13px] font-medium transition-colors ${tab === id ? 'border-[#3D8BD0] text-[#3D8BD0]' : 'border-transparent text-[#6b7280] hover:border-[#CBD5E1] hover:bg-[#F5F7FA] hover:text-[#364658]'}`}
+            className={`flex items-center gap-1.5 whitespace-nowrap border-b-2 px-2 py-2.5 text-[13px] font-medium transition-colors ${tab === id ? 'border-[color:var(--detail-accent,#3D8BD0)] text-[color:var(--detail-accent,#3D8BD0)]' : 'border-transparent text-[color:var(--detail-text-secondary,#6b7280)] hover:border-[color:var(--detail-border,#CBD5E1)] hover:bg-[color:var(--detail-surface,#F5F7FA)] hover:text-[color:var(--detail-text,#364658)]'}`}
           >
             {text}
             {n !== null && ready && (
-              <span className={`rounded-sm px-1.5 text-[11px] font-semibold ${n > 0 ? (id === 'conflicts' ? 'bg-[#FEF2F2] text-[#DC2626]' : 'bg-[#FFF4E5] text-[#B45309]') : 'bg-[#F1F5F9] text-[#64748B]'}`}>{n}</span>
+              <span className={`rounded-sm px-1.5 text-[11px] font-semibold ${n > 0 ? (id === 'conflicts' ? 'bg-[color:var(--detail-tag-danger-bg,#FEF2F2)] text-[color:var(--detail-tag-danger-text,#DC2626)]' : 'bg-[color:var(--detail-tag-warning-bg,#FFF4E5)] text-[color:var(--detail-tag-warning-text,#B45309)]') : 'bg-[color:var(--detail-segment-active-bg,#F1F5F9)] text-[color:var(--detail-text-secondary,#64748B)]'}`}>{n}</span>
             )}
           </button>
         ))}
         {/* The rail has no title row: its fold arrow sits on the tab row, at the right. */}
         {onCollapse && (
-          <button type="button" onClick={onCollapse} title="Collapse the rule check" className="ml-auto flex size-7 items-center justify-center rounded-md text-[#7B8FA5] transition-colors hover:bg-[#EEF2F6] hover:text-[#364658]"><ChevronsRight size={16} /></button>
+          <button type="button" onClick={onCollapse} title="Collapse the rule check" className="ml-auto flex size-7 items-center justify-center rounded-md text-[color:var(--detail-text-muted,#7B8FA5)] transition-colors hover:bg-[color:var(--detail-segment-active-bg,#EEF2F6)] hover:text-[color:var(--detail-text,#364658)]"><ChevronsRight size={16} /></button>
         )}
       </div>}
       {ready && tab === 'conflicts' && conflicts.length > 0
@@ -271,11 +271,11 @@ export function FormRuleInsights({
           /* The list scrolls; the advice stays put at the foot with an ⓘ for "what is a similar rule". */
           ? <div className="relative flex min-h-0 flex-1 flex-col">
               <div className="min-h-0 flex-1 overflow-y-auto">{body}</div>
-              <div className="flex flex-shrink-0 items-center gap-2 border-t border-[#EEF2F6] bg-[#EFF6FD] py-2 pl-3 pr-2">
-                <Info size={14} className="flex-shrink-0 text-[#3D8BD0]" />
-                <span title="Add your actions to one of these rules instead of creating a new one." className="min-w-0 flex-1 truncate text-[12px] leading-[1.5] text-[#1D3A5C]">Add your actions to one of these rules instead of creating a new one.</span>
+              <div className="flex flex-shrink-0 items-center gap-2 border-t border-[color:var(--detail-border-soft,#EEF2F6)] bg-[color:var(--detail-pill-bg,#EFF6FD)] py-2 pl-3 pr-2">
+                <Info size={14} className="flex-shrink-0 text-[color:var(--detail-accent,#3D8BD0)]" />
+                <span title="Add your actions to one of these rules instead of creating a new one." className="min-w-0 flex-1 truncate text-[12px] leading-[1.5] text-[color:var(--detail-accent,#1D3A5C)]">Add your actions to one of these rules instead of creating a new one.</span>
                 <button type="button" onClick={() => setSimInfo((o) => !o)} aria-label="What is a similar rule?" title="What is a similar rule?"
-                  className={'flex size-8 flex-shrink-0 items-center justify-center rounded transition-colors hover:bg-white/70 ' + (simInfo ? 'text-[#3D8BD0]' : 'text-[#7B8FA5]')}>
+                  className={'flex size-8 flex-shrink-0 items-center justify-center rounded transition-colors hover:bg-[color:var(--page-background-color,#fff)]/70 ' + (simInfo ? 'text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text-muted,#7B8FA5)]')}>
                   <Info size={16} />
                 </button>
               </div>
@@ -310,13 +310,13 @@ function SimilarList({ similar, onOpenRule }: { similar: SimilarRule[]; onOpenRu
           const rest = items.slice(5);
           return (
             <div>
-              <div className="mb-1 text-[11px] font-medium text-[#98A2B3]">{title}</div>
-              <ul className="space-y-1">{shown.map((t) => <li key={t} className="flex items-center gap-2 text-[12px] text-[#364658]">{icon}{t}</li>)}</ul>
+              <div className="mb-1 text-[11px] font-medium text-[color:var(--detail-text-faint,#98A2B3)]">{title}</div>
+              <ul className="space-y-1">{shown.map((t) => <li key={t} className="flex items-center gap-2 text-[12px] text-[color:var(--detail-text,#364658)]">{icon}{t}</li>)}</ul>
               {rest.length > 0 && (
                 <Tooltip>
                   <TooltipTrigger asChild>
                     <button type="button" onClick={() => setExpanded((x) => (all ? x.filter((k) => k !== s.rule.id + key) : [...x, s.rule.id + key]))}
-                      className="mt-1 text-[12px] font-medium text-[#3D8BD0] hover:underline">
+                      className="mt-1 text-[12px] font-medium text-[color:var(--page-link-color,#3D8BD0)] hover:underline">
                       {all ? 'Show less' : '+' + rest.length + ' more'}
                     </button>
                   </TooltipTrigger>
@@ -331,24 +331,24 @@ function SimilarList({ similar, onOpenRule }: { similar: SimilarRule[]; onOpenRu
           );
         };
         return (
-          <div key={s.rule.id} className="group/sim rounded-lg border border-[#DFE5ED] bg-white">
+          <div key={s.rule.id} className="group/sim rounded-lg border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)]">
             <div role="button" tabIndex={0} onClick={() => toggle(s.rule.id)}
               onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(s.rule.id); } }}
-              className={'flex h-9 cursor-pointer items-center gap-2.5 bg-[#F6F9FC] px-3 transition-colors hover:bg-[#EEF3F8] ' + (on ? 'rounded-t-lg border-b border-[#DFE5ED]' : 'rounded-lg')}>
-              <ChevronRight size={15} className={'flex-shrink-0 text-[#64748B] transition-transform ' + (on ? 'rotate-90' : '')} />
-              <span className="min-w-0 flex-1 truncate text-[13px] font-semibold text-[#1D2A3E]">
+              className={'flex h-9 cursor-pointer items-center gap-2.5 bg-[color:var(--detail-surface,#F6F9FC)] px-3 transition-colors hover:bg-[color:var(--detail-segment-active-bg,#EEF3F8)] ' + (on ? 'rounded-t-lg border-b border-[color:var(--detail-border,#DFE5ED)]' : 'rounded-lg')}>
+              <ChevronRight size={15} className={'flex-shrink-0 text-[color:var(--detail-text-secondary,#64748B)] transition-transform ' + (on ? 'rotate-90' : '')} />
+              <span className="min-w-0 flex-1 truncate text-[13px] font-semibold text-[color:var(--page-text-color,#1D2A3E)]">
                 {s.rule.name}
               </span>
               <button type="button" onClick={(e) => { e.stopPropagation(); onOpenRule(s.rule.id); }}
-                className="inline-flex flex-shrink-0 items-center gap-0.5 text-[12px] font-medium text-[#3D8BD0] opacity-0 transition-opacity hover:underline focus:opacity-100 group-hover/sim:opacity-100">
+                className="inline-flex flex-shrink-0 items-center gap-0.5 text-[12px] font-medium text-[color:var(--page-link-color,#3D8BD0)] opacity-0 transition-opacity hover:underline focus:opacity-100 group-hover/sim:opacity-100">
                 Open rule <ArrowUpRight size={12} />
               </button>
             </div>
             {on && (
               <div className="flex flex-col gap-3 p-3">
-                {group('c', 'Matches your rule', s.common, <Check size={12} strokeWidth={2.5} className="flex-shrink-0 text-[#12B76A]" />)}
-                {group('o', 'Its other actions', s.others, <span className="size-1 flex-shrink-0 rounded-full bg-[#98A2B3]" />)}
-                {!s.common.length && !s.others.length && <p className="text-[12px] text-[#98A2B3]">No actions to compare yet.</p>}
+                {group('c', 'Matches your rule', s.common, <Check size={12} strokeWidth={2.5} className="flex-shrink-0 text-[color:var(--green-50,#12B76A)]" />)}
+                {group('o', 'Its other actions', s.others, <span className="size-1 flex-shrink-0 rounded-full bg-[color:var(--neutral-light,#98A2B3)]" />)}
+                {!s.common.length && !s.others.length && <p className="text-[12px] text-[color:var(--detail-text-faint,#98A2B3)]">No actions to compare yet.</p>}
               </div>
             )}
           </div>

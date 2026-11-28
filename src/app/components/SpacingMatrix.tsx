@@ -174,11 +174,11 @@ function SideField({ value, own, unit, max, lead, onSet, onHover, placeholder }:
   };
   return (
     <label
-      className="flex h-8 min-w-0 flex-1 items-center overflow-hidden rounded border border-[#DFE5ED] bg-white transition-colors focus-within:border-[#3D8BD0] focus-within:ring-2 focus-within:ring-[#3D8BD0]/15 hover:border-[#C3CBD6]"
+      className="flex h-8 min-w-0 flex-1 items-center overflow-hidden rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] transition-colors focus-within:border-[color:var(--detail-accent,#3D8BD0)] focus-within:ring-2 focus-within:ring-[color:var(--detail-accent,#3D8BD0)]/15 hover:border-[color:var(--border-color-hover,#C3CBD6)]"
       onPointerEnter={() => onHover?.(true)}
       onPointerLeave={() => onHover?.(false)}
     >
-      {lead && <span className="flex flex-shrink-0 items-center pl-2 text-[#94A3B8]">{lead}</span>}
+      {lead && <span className="flex flex-shrink-0 items-center pl-2 text-[color:var(--detail-text-faint,#94A3B8)]">{lead}</span>}
       <input
         ref={ref}
         value={typing ?? (value === null ? '' : String(value))}
@@ -188,9 +188,9 @@ function SideField({ value, own, unit, max, lead, onSet, onHover, placeholder }:
         onBlur={() => setTyping(null)}
         /* `ew-resize` is the whole hint that this number drags — the cursor every design tool uses for
            a scrubber, and it costs no pixels on a control this small. */
-        className="w-full min-w-0 cursor-ew-resize bg-transparent px-2 text-[12.5px] font-medium tabular-nums text-[#364658] outline-none placeholder:text-[11px] placeholder:font-normal placeholder:text-[#B3BECC] focus:cursor-text"
+        className="w-full min-w-0 cursor-ew-resize bg-transparent px-2 text-[12.5px] font-medium tabular-nums text-[color:var(--detail-text,#364658)] outline-none placeholder:text-[11px] placeholder:font-normal placeholder:text-[color:var(--input-placeholder-color,#B3BECC)] focus:cursor-text"
       />
-      <span className="flex h-full flex-shrink-0 items-center border-l border-[#EEF1F5] bg-[#F8FAFC] px-1.5 text-[10px] font-medium text-[#94A3B8]">{unit}</span>
+      <span className="flex h-full flex-shrink-0 items-center border-l border-[color:var(--detail-border-soft,#EEF1F5)] bg-[color:var(--detail-surface,#F8FAFC)] px-1.5 text-[10px] font-medium text-[color:var(--detail-text-faint,#94A3B8)]">{unit}</span>
     </label>
   );
 }
@@ -214,7 +214,7 @@ function LinkToggle({ on, onToggle }: { on: boolean; onToggle: () => void }) {
       aria-pressed={on}
       onClick={(e) => { e.stopPropagation(); onToggle(); }}
       className={`flex size-6 items-center justify-center rounded transition-colors ${
-        on ? 'bg-[#EBF5FF] text-[#3D8BD0]' : 'text-[#C3CBD6] hover:bg-[#F1F5F9] hover:text-[#64748B]'
+        on ? 'bg-[color:var(--detail-pill-bg,#EBF5FF)] text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--input-placeholder-color,#C3CBD6)] hover:bg-[color:var(--detail-segment-active-bg,#F1F5F9)] hover:text-[color:var(--detail-text-secondary,#64748B)]'
       }`}
     >
       {on ? <Link2 size={12} /> : <Link2Off size={12} />}
@@ -292,7 +292,7 @@ export function SpacingMatrix({ style, onChange, only, resting, nodeId }: Props)
   /** The ring's name and its chain — ONE header for both views, so they cannot drift apart. */
   const head = (r: Ring, trailing?: ReactNode) => (
     <div className="mb-1.5 flex items-center gap-1">
-      <span className="flex-1 text-[11px] font-semibold uppercase tracking-wider text-[#7B8FA5]">{r}</span>
+      <span className="flex-1 text-[11px] font-semibold uppercase tracking-wider text-[color:var(--detail-text-muted,#7B8FA5)]">{r}</span>
       <LinkToggle on={linked(r)} onToggle={() => toggleLink(r)} />
       {trailing}
     </div>
@@ -316,11 +316,11 @@ export function SpacingMatrix({ style, onChange, only, resting, nodeId }: Props)
       {apart(r) ? (
         /* ⚠️ No glyphs in here: a box above the plate IS the top, so an arrow inside it labels what its
            position already says, and the width it costs is width the number wanted. */
-        <div className="rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] p-2">
+        <div className="rounded-lg border border-[color:var(--detail-border,#E2E8F0)] bg-[color:var(--detail-surface,#F8FAFC)] p-2">
           <div className="flex">{field(r, 'top')}</div>
           <div className="mt-1.5 flex items-center gap-1.5">
             {field(r, 'left')}
-            <span className="flex h-8 flex-1 items-center justify-center rounded bg-[#EBF5FF] text-[9px] font-semibold uppercase tracking-wider text-[#3D8BD0]">Element</span>
+            <span className="flex h-8 flex-1 items-center justify-center rounded bg-[color:var(--detail-pill-bg,#EBF5FF)] text-[9px] font-semibold uppercase tracking-wider text-[color:var(--detail-accent,#3D8BD0)]">Element</span>
             {field(r, 'right')}
           </div>
           <div className="mt-1.5 flex">{field(r, 'bottom')}</div>

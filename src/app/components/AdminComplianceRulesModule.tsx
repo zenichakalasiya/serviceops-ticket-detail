@@ -63,12 +63,12 @@ export function AdminComplianceRulesModule({ benchmarks = BENCHMARKS_SEED }: { b
     <div className="px-4 py-6">
       <div className="mb-4">
         <div className="flex items-center justify-between gap-3">
-          <h1 className="text-[16px] font-semibold text-[#364658]">Rules</h1>
+          <h1 className="text-[16px] font-semibold text-[color:var(--detail-text,#364658)]">Rules</h1>
           <ComplianceVersionMenu />
         </div>
-        <p className="mt-1 text-[13px] leading-[1.6] text-[#7B8FA5]">
+        <p className="mt-1 text-[13px] leading-[1.6] text-[color:var(--detail-text-muted,#7B8FA5)]">
           The predefined checks benchmarks are built from — what to read, what it must equal, and how to fix it.{' '}
-          <button type="button" onClick={() => toast.success('Opening the docs')} className="inline-flex items-center gap-1 text-[13px] font-medium text-[#3D8BD0] hover:underline">
+          <button type="button" onClick={() => toast.success('Opening the docs')} className="inline-flex items-center gap-1 text-[13px] font-medium text-[color:var(--page-link-color,#3D8BD0)] hover:underline">
             View Docs <ExternalLink size={12} />
           </button>
         </p>
@@ -76,15 +76,15 @@ export function AdminComplianceRulesModule({ benchmarks = BENCHMARKS_SEED }: { b
 
       <div className="mb-3 flex flex-wrap items-center gap-2">
         <div className="relative w-[280px]">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-[#9ca3af]" size={15} />
+          <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-[color:var(--detail-text-faint,#9ca3af)]" size={15} />
           <input
             value={search}
             onChange={(e) => { setSearch(e.target.value); setPage(1); }}
             placeholder="Search"
-            className="h-9 w-full rounded border border-[#d1d5db] bg-white pl-9 pr-8 text-[13px] text-[#364658] placeholder:text-[#9ca3af] focus:border-[#3D8BD0] focus:outline-none focus:ring-1 focus:ring-[#3D8BD0]"
+            className="h-9 w-full rounded border border-[color:var(--detail-border,#d1d5db)] bg-[color:var(--page-background-color,#fff)] pl-9 pr-8 text-[13px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9ca3af)] focus:border-[color:var(--detail-accent,#3D8BD0)] focus:outline-none focus:ring-1 focus:ring-[color:var(--detail-accent,#3D8BD0)]"
           />
           {search && (
-            <button type="button" onClick={() => { setSearch(''); setPage(1); }} className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#9ca3af] hover:text-[#364658]"><X size={15} /></button>
+            <button type="button" onClick={() => { setSearch(''); setPage(1); }} className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[color:var(--detail-text-faint,#9ca3af)] hover:text-[color:var(--detail-text,#364658)]"><X size={15} /></button>
           )}
         </div>
         <TicketFilterBar rules={rules} setRules={setRules} noun="rule" attrs={attrs} quickFilters={quick} />
@@ -97,26 +97,26 @@ export function AdminComplianceRulesModule({ benchmarks = BENCHMARKS_SEED }: { b
                 Rule ID · Title · Severity · Profile · Assessment · OS Platform · OS Version. */}
             <col className="w-[110px]" /><col /><col className="w-[120px]" /><col className="w-[90px]" /><col className="w-[130px]" /><col className="w-[200px]" /><col className="w-[120px]" />
           </colgroup>
-          <thead className="border-b border-[#e5e7eb]">
+          <thead className="border-b border-[color:var(--detail-border,#e5e7eb)]">
             <tr>
               {['Rule ID', 'Title', 'Severity', 'Profile', 'Assessment', 'OS Platform', 'OS Version'].map((h) => (
-                <th key={h} className="whitespace-nowrap px-4 py-2.5 text-left text-[12px] font-semibold tracking-wider text-[#364658]">{h}</th>
+                <th key={h} className="whitespace-nowrap px-4 py-2.5 text-left text-[12px] font-semibold tracking-wider text-[color:var(--detail-text,#364658)]">{h}</th>
               ))}
             </tr>
           </thead>
-          <tbody className="divide-y divide-[#e5e7eb] bg-white">
+          <tbody className="divide-y divide-[color:var(--detail-border,#e5e7eb)] bg-[color:var(--page-background-color,#fff)]">
             {pageRows.length === 0 ? (
-              <tr><td colSpan={7} className="px-4 py-12 text-center text-[13px] text-[#9CA3AF]">No rule matches these filters.</td></tr>
+              <tr><td colSpan={7} className="px-4 py-12 text-center text-[13px] text-[color:var(--detail-text-faint,#9CA3AF)]">No rule matches these filters.</td></tr>
             ) : pageRows.map((r) => (
-              <tr key={r.id} onClick={() => setOpenId(r.id)} className="cursor-pointer transition-colors hover:bg-[#f9fafb]">
-                <td className="px-4 py-3"><span className="inline-block whitespace-nowrap rounded bg-[#e8f4fd] px-2 py-0.5 text-[12px] font-semibold text-[#3D8BD0]">{ruleCode(r.id)}</span></td>
-                <td className="px-4 py-3"><span className="line-clamp-2 break-words text-[13px] text-[#364658]" title={r.name}>{r.name}</span></td>
+              <tr key={r.id} onClick={() => setOpenId(r.id)} className="cursor-pointer transition-colors hover:bg-[color:var(--detail-surface,#f9fafb)]">
+                <td className="px-4 py-3"><span className="inline-block whitespace-nowrap rounded bg-[color:var(--detail-pill-bg,#e8f4fd)] px-2 py-0.5 text-[12px] font-semibold text-[color:var(--detail-accent,#3D8BD0)]">{ruleCode(r.id)}</span></td>
+                <td className="px-4 py-3"><span className="line-clamp-2 break-words text-[13px] text-[color:var(--detail-text,#364658)]" title={r.name}>{r.name}</span></td>
                 {/* The technician listing's severity cell: a dot and the word. */}
-                <td className="whitespace-nowrap px-4 py-3"><span className="flex items-center gap-2 text-[12px] text-[#4A5568]"><span className="size-2 flex-shrink-0 rounded-full" style={{ backgroundColor: ({ Critical: '#DC2626', High: '#EF4444', Medium: '#F59E0B', Low: '#22C55E', Info: '#3D8BD0' } as Record<string, string>)[r.severity] ?? '#94A3B8' }} />{r.severity}</span></td>
-                <td className="px-4 py-3"><span className={`inline-block rounded-sm px-1.5 py-0.5 text-[11px] font-semibold ${r.profile === 'L1' ? 'bg-[#EBF5FF] text-[#3D8BD0]' : 'bg-[#F3EEFF] text-[#7C3AED]'}`} title={r.profile === 'L1' ? 'Level 1 — must have' : 'Level 2 — good to have'}>{r.profile}</span></td>
-                <td className="whitespace-nowrap px-4 py-3 text-[13px] text-[#364658]">{r.assessment}</td>
-                <td className="px-4 py-3"><span className="block truncate text-[13px] text-[#364658]" title={r.platform}>{r.platform}</span></td>
-                <td className="whitespace-nowrap px-4 py-3 text-[13px] text-[#364658]">{r.version}</td>
+                <td className="whitespace-nowrap px-4 py-3"><span className="flex items-center gap-2 text-[12px] text-[color:var(--detail-text-secondary,#4A5568)]"><span className="size-2 flex-shrink-0 rounded-full" style={{ backgroundColor: ({ Critical: 'var(--red-60,#DC2626)', High: 'var(--red-60,#EF4444)', Medium: 'var(--yellow-60,#F59E0B)', Low: 'var(--green-50,#22C55E)', Info: 'var(--blue-40,#3D8BD0)' } as Record<string, string>)[r.severity] ?? '#94A3B8' }} />{r.severity}</span></td>
+                <td className="px-4 py-3"><span className={`inline-block rounded-sm px-1.5 py-0.5 text-[11px] font-semibold ${r.profile === 'L1' ? 'bg-[color:var(--detail-pill-bg,#EBF5FF)] text-[color:var(--detail-accent,#3D8BD0)]' : 'bg-[color:var(--purple-05,#F3EEFF)] text-[color:var(--purple-70,#7C3AED)]'}`} title={r.profile === 'L1' ? 'Level 1 — must have' : 'Level 2 — good to have'}>{r.profile}</span></td>
+                <td className="whitespace-nowrap px-4 py-3 text-[13px] text-[color:var(--detail-text,#364658)]">{r.assessment}</td>
+                <td className="px-4 py-3"><span className="block truncate text-[13px] text-[color:var(--detail-text,#364658)]" title={r.platform}>{r.platform}</span></td>
+                <td className="whitespace-nowrap px-4 py-3 text-[13px] text-[color:var(--detail-text,#364658)]">{r.version}</td>
               </tr>
             ))}
           </tbody>

@@ -76,8 +76,8 @@ export const DELEGATED_WORK_TYPES = ['Requests', 'Problems', 'Changes', 'Release
 /** The Technician Group field's "no filter" row — it narrows the assignee list, nothing more. */
 const ANY_GROUP = 'All groups';
 
-const LABEL = 'mb-1.5 block text-[12px] text-[#64748B]';
-const REQ = <span className="text-[#E74C3C]"> *</span>;
+const LABEL = 'mb-1.5 block text-[12px] text-[color:var(--detail-text-secondary,#64748B)]';
+const REQ = <span className="text-[color:var(--red-65,#E74C3C)]"> *</span>;
 
 /* One dropdown for every value list on the form. Search appears only once a list is long
    enough to need it, so the seven leave types stay a plain menu while the 30-person
@@ -131,30 +131,30 @@ function PickerField({
       <button
         type="button"
         onClick={() => { setOpen((o) => !o); setQ(''); }}
-        className={`flex w-full items-center justify-between gap-2 rounded border bg-white px-3 py-2 text-left text-[13px] transition-colors hover:border-[#3D8BD0] focus:border-[#3D8BD0] focus:outline-none ${invalid ? 'border-[#E74C3C]' : 'border-[#DFE5ED]'}`}
+        className={`flex w-full items-center justify-between gap-2 rounded border bg-[color:var(--page-background-color,#fff)] px-3 py-2 text-left text-[13px] transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)] focus:border-[color:var(--detail-accent,#3D8BD0)] focus:outline-none ${invalid ? 'border-[color:var(--red-65,#E74C3C)]' : 'border-[color:var(--detail-border,#DFE5ED)]'}`}
       >
-        <span className={`min-w-0 truncate ${shownValue ? 'text-[#364658]' : 'text-[#9CA3AF]'}`}>{shownValue || placeholder}</span>
-        <ChevronDown size={14} className="flex-shrink-0 text-[#7B8FA5]" />
+        <span className={`min-w-0 truncate ${shownValue ? 'text-[color:var(--detail-text,#364658)]' : 'text-[color:var(--detail-text-faint,#9CA3AF)]'}`}>{shownValue || placeholder}</span>
+        <ChevronDown size={14} className="flex-shrink-0 text-[color:var(--detail-text-muted,#7B8FA5)]" />
       </button>
       {open && (
-        <div className="app-menu absolute left-0 top-full z-50 mt-1 w-full overflow-hidden rounded-lg border border-[#DFE5ED] bg-white py-1 shadow-lg">
+        <div className="app-menu absolute left-0 top-full z-50 mt-1 w-full overflow-hidden rounded-lg border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--dropdown-background,#fff)] py-1 shadow-lg">
           {searchable && (
             <div className="px-2 pb-1 pt-1">
               <div className="relative">
-                <Search size={13} className="absolute left-2.5 top-1/2 -translate-y-1/2 text-[#9CA3AF]" />
+                <Search size={13} className="absolute left-2.5 top-1/2 -translate-y-1/2 text-[color:var(--detail-text-faint,#9CA3AF)]" />
                 <input
                   autoFocus
                   value={q}
                   onChange={(e) => setQ(e.target.value)}
                   placeholder={searchPlaceholder}
-                  className="w-full rounded border border-[#DFE5ED] py-1.5 pl-7 pr-2 text-[12px] text-[#364658] placeholder:text-[#9CA3AF] focus:border-[#3D8BD0] focus:outline-none"
+                  className="w-full rounded border border-[color:var(--detail-border,#DFE5ED)] py-1.5 pl-7 pr-2 text-[12px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:border-[color:var(--detail-accent,#3D8BD0)] focus:outline-none"
                 />
               </div>
             </div>
           )}
           <div className="max-h-[240px] overflow-y-auto">
             {shown.length === 0 && (
-              <p className="px-3 py-3 text-center text-[12px] text-[#9CA3AF]">No match</p>
+              <p className="px-3 py-3 text-center text-[12px] text-[color:var(--detail-text-faint,#9CA3AF)]">No match</p>
             )}
             {shown.map((o) => (
               <button
@@ -163,15 +163,15 @@ function PickerField({
                 /* Multi keeps the menu OPEN — ticking three record types should not cost
                    three trips back into the dropdown. */
                 onClick={() => { if (multi) onToggle?.(o); else { onPick?.(o); setOpen(false); } }}
-                className={`flex w-full items-center gap-2 px-3 py-2 text-left transition-colors hover:bg-[#F9FAFB] ${picked(o) ? 'bg-[#EBF5FF]' : ''}`}
+                className={`flex w-full items-center gap-2 px-3 py-2 text-left transition-colors hover:bg-[color:var(--detail-surface,#F9FAFB)] ${picked(o) ? 'bg-[color:var(--detail-pill-bg,#EBF5FF)]' : ''}`}
               >
                 {multi && (
-                  <span className={`flex size-4 flex-shrink-0 items-center justify-center rounded border ${picked(o) ? 'border-[#3D8BD0] bg-[#3D8BD0]' : 'border-[#CBD5E1] bg-white'}`}>
-                    <Check size={11} strokeWidth={3} className={`text-white ${picked(o) ? '' : 'invisible'}`} />
+                  <span className={`flex size-4 flex-shrink-0 items-center justify-center rounded border ${picked(o) ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)]' : 'border-[color:var(--detail-border,#CBD5E1)] bg-[color:var(--page-background-color,#fff)]'}`}>
+                    <Check size={11} strokeWidth={3} className={`text-[color:var(--on-fill,#fff)] ${picked(o) ? '' : 'invisible'}`} />
                   </span>
                 )}
-                <span className="min-w-0 flex-1">{renderRow ? renderRow(o) : <span className="truncate text-[13px] text-[#364658]">{o}</span>}</span>
-                {!multi && <Check size={14} className={`flex-shrink-0 text-[#3D8BD0] ${picked(o) ? '' : 'invisible'}`} />}
+                <span className="min-w-0 flex-1">{renderRow ? renderRow(o) : <span className="truncate text-[13px] text-[color:var(--detail-text,#364658)]">{o}</span>}</span>
+                {!multi && <Check size={14} className={`flex-shrink-0 text-[color:var(--detail-accent,#3D8BD0)] ${picked(o) ? '' : 'invisible'}`} />}
               </button>
             ))}
           </div>
@@ -283,18 +283,18 @@ export function MarkLeavePanel({
   return createPortal(
     <>
       <div className="fixed inset-0 z-[10000] bg-black/30" onClick={onClose} />
-      <div className="fixed right-0 top-0 z-[10001] flex h-full w-[560px] max-w-[95vw] flex-col bg-white shadow-2xl">
+      <div className="fixed right-0 top-0 z-[10001] flex h-full w-[560px] max-w-[95vw] flex-col bg-[color:var(--page-background-color,#fff)] shadow-2xl">
         {/* Header */}
-        <div className="flex flex-shrink-0 items-start justify-between border-b border-[#E5E7EB] px-6 py-4">
+        <div className="flex flex-shrink-0 items-start justify-between border-b border-[color:var(--detail-border,#E5E7EB)] px-6 py-4">
           <div>
-            <h2 className="text-[18px] font-semibold text-[#111827]">{existing ? 'Edit Leave' : 'Mark Leave'}</h2>
-            <p className="mt-0.5 text-[12px] text-[#7B8FA5]">
+            <h2 className="text-[18px] font-semibold text-[color:var(--page-text-color,#111827)]">{existing ? 'Edit Leave' : 'Mark Leave'}</h2>
+            <p className="mt-0.5 text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">
               Record time away so new work routes to the rest of the group.
             </p>
           </div>
           <button
             onClick={onClose}
-            className="flex size-8 flex-shrink-0 items-center justify-center rounded text-[#6B7280] transition-colors hover:bg-[#F3F4F6] hover:text-[#111827]"
+            className="flex size-8 flex-shrink-0 items-center justify-center rounded text-[color:var(--detail-text-secondary,#6B7280)] transition-colors hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)] hover:text-[color:var(--page-text-color,#111827)]"
           >
             <X size={20} />
           </button>
@@ -307,13 +307,13 @@ export function MarkLeavePanel({
                 this states it rather than asking for it again. */}
             <div>
               <label className={LABEL}>Technician{REQ}</label>
-              <div className="flex items-center gap-3 rounded border border-[#E5E7EB] bg-[#F8FAFC] px-3 py-2.5">
-                <span className="flex size-8 flex-shrink-0 items-center justify-center rounded bg-[#3D8BD0] text-[11px] font-semibold text-white">
+              <div className="flex items-center gap-3 rounded border border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--detail-surface,#F8FAFC)] px-3 py-2.5">
+                <span className="flex size-8 flex-shrink-0 items-center justify-center rounded bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] text-[11px] font-semibold text-[color:var(--on-fill,#fff)]">
                   {member.initials}
                 </span>
                 <span className="min-w-0">
-                  <span className="block truncate text-[13px] font-medium text-[#364658]">{member.name}</span>
-                  <span className="block truncate text-[12px] text-[#7B8FA5]">
+                  <span className="block truncate text-[13px] font-medium text-[color:var(--detail-text,#364658)]">{member.name}</span>
+                  <span className="block truncate text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">
                     {member.email} · {member.group}
                   </span>
                 </span>
@@ -345,7 +345,7 @@ export function MarkLeavePanel({
             {/* What those two dates actually MEAN — the arithmetic a supervisor would
                 otherwise do in their head before approving it — or what is still missing. */}
             {(span || orderBad || (tried && (!start || !end))) && (
-              <p className={`-mt-2 text-[12px] ${orderBad || (tried && (!start || !end)) ? 'text-[#B42318]' : 'text-[#64748B]'}`}>
+              <p className={`-mt-2 text-[12px] ${orderBad || (tried && (!start || !end)) ? 'text-[color:var(--detail-tag-danger-text,#B42318)]' : 'text-[color:var(--detail-text-secondary,#64748B)]'}`}>
                 {orderBad
                   ? 'End date must be on or after the start date.'
                   : tried && (!start || !end)
@@ -361,18 +361,18 @@ export function MarkLeavePanel({
                 onChange={(e) => setRemarks(e.target.value)}
                 rows={4}
                 placeholder="Anything the team should know while they are away"
-                className="w-full resize-none rounded border border-[#DFE5ED] px-3 py-2 text-[13px] text-[#364658] placeholder:text-[#9CA3AF] transition-colors focus:border-[#3D8BD0] focus:outline-none"
+                className="w-full resize-none rounded border border-[color:var(--detail-border,#DFE5ED)] px-3 py-2 text-[13px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] transition-colors focus:border-[color:var(--detail-accent,#3D8BD0)] focus:outline-none"
               />
             </div>
 
             {/* Delegation. The toggle is the switch the audit download uses, and the
                 picker only appears once it is on — an empty required field under an off
                 switch is a trap. */}
-            <div className="rounded border border-[#E5E7EB] p-4">
+            <div className="rounded border border-[color:var(--detail-border,#E5E7EB)] p-4">
               <div className="flex items-start justify-between gap-4">
                 <div className="min-w-0">
-                  <p className="text-[13px] font-medium text-[#364658]">Enable Work Delegation</p>
-                  <p className="mt-0.5 text-[12px] text-[#7B8FA5]">
+                  <p className="text-[13px] font-medium text-[color:var(--detail-text,#364658)]">Enable Work Delegation</p>
+                  <p className="mt-0.5 text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">
                     Hand {member.name.split(' ')[0]}&apos;s open work to a colleague for the length of the leave.
                   </p>
                 </div>
@@ -381,17 +381,17 @@ export function MarkLeavePanel({
                   role="switch"
                   aria-checked={delegate}
                   onClick={enableDelegation}
-                  className={`relative mt-0.5 inline-flex h-[22px] w-10 flex-shrink-0 items-center rounded-full transition-colors duration-200 ease-in-out focus:outline-none ${delegate ? 'bg-[#22C55E]' : 'bg-[#D1D5DB] hover:bg-[#C4C9D0]'}`}
+                  className={`relative mt-0.5 inline-flex h-[22px] w-10 flex-shrink-0 items-center rounded-full transition-colors duration-200 ease-in-out focus:outline-none ${delegate ? 'bg-[color:var(--green-50,#22C55E)]' : 'bg-[color:var(--border-color-hover,#D1D5DB)] hover:bg-[color:var(--border-color-hover,#C4C9D0)]'}`}
                 >
-                  <span className={`inline-block size-[18px] rounded-full bg-white shadow-sm ring-1 ring-black/[0.04] transition-transform duration-200 ease-in-out ${delegate ? 'translate-x-[20px]' : 'translate-x-[2px]'}`} />
+                  <span className={`inline-block size-[18px] rounded-full bg-[color:var(--page-background-color,#fff)] shadow-sm ring-1 ring-black/[0.04] transition-transform duration-200 ease-in-out ${delegate ? 'translate-x-[20px]' : 'translate-x-[2px]'}`} />
                 </button>
               </div>
 
               {delegate && (
-                <div className="mt-4 border-t border-[#F1F5F9] pt-4">
+                <div className="mt-4 border-t border-[color:var(--detail-border-soft,#F1F5F9)] pt-4">
                   {/* The product's subsection heading — uppercase, small, quiet — so the
                       handover reads as a block inside the leave rather than a second form. */}
-                  <p className="mb-3 text-[12px] font-semibold uppercase tracking-wide text-[#64748B]">Delegates To</p>
+                  <p className="mb-3 text-[12px] font-semibold uppercase tracking-wide text-[color:var(--detail-text-secondary,#64748B)]">Delegates To</p>
                   <div className="grid grid-cols-2 gap-4">
                     <div>
                       <label className={LABEL}>Technician Group</label>
@@ -416,11 +416,11 @@ export function MarkLeavePanel({
                           const c = byName.get(name);
                           return (
                             <span className="flex min-w-0 items-center gap-2">
-                              <span className="flex size-5 flex-shrink-0 items-center justify-center rounded bg-[#3D8BD0] text-[9px] font-medium text-white">
+                              <span className="flex size-5 flex-shrink-0 items-center justify-center rounded bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] text-[9px] font-medium text-[color:var(--on-fill,#fff)]">
                                 {c?.initials ?? ''}
                               </span>
-                              <span className="truncate text-[13px] text-[#364658]">{name}</span>
-                              <span className="truncate text-[12px] text-[#9CA3AF]">{c?.group ?? ''}</span>
+                              <span className="truncate text-[13px] text-[color:var(--detail-text,#364658)]">{name}</span>
+                              <span className="truncate text-[12px] text-[color:var(--detail-text-faint,#9CA3AF)]">{c?.group ?? ''}</span>
                             </span>
                           );
                         }}
@@ -441,13 +441,13 @@ export function MarkLeavePanel({
                       there was no leave period to copy, where it would be describing
                       something that did not happen. */}
                   {delOrderBad || (tried && (!delStart || !delEnd)) ? (
-                    <p className="mt-2 text-[12px] text-[#B42318]">
+                    <p className="mt-2 text-[12px] text-[color:var(--detail-tag-danger-text,#B42318)]">
                       {delOrderBad
                         ? 'Delegation end date must be on or after its start date.'
                         : 'Set the period the handover covers.'}
                     </p>
                   ) : start && end ? (
-                    <p className="mt-2 text-[12px] text-[#94A3B8]">Defaults to the leave period — change it if the handover runs longer.</p>
+                    <p className="mt-2 text-[12px] text-[color:var(--detail-text-faint,#94A3B8)]">Defaults to the leave period — change it if the handover runs longer.</p>
                   ) : null}
 
                   <div className="mt-4">
@@ -464,7 +464,7 @@ export function MarkLeavePanel({
                       invalid={tried && delWork.length === 0}
                     />
                     {tried && delWork.length === 0 && (
-                      <p className="mt-1.5 text-[12px] text-[#B42318]">Choose at least one kind of work to hand over.</p>
+                      <p className="mt-1.5 text-[12px] text-[color:var(--detail-tag-danger-text,#B42318)]">Choose at least one kind of work to hand over.</p>
                     )}
                   </div>
                 </div>
@@ -474,13 +474,13 @@ export function MarkLeavePanel({
         </div>
 
         {/* Footer */}
-        <div className="flex flex-shrink-0 items-center justify-between border-t border-[#E5E7EB] px-6 py-4">
+        <div className="flex flex-shrink-0 items-center justify-between border-t border-[color:var(--detail-border,#E5E7EB)] px-6 py-4">
           {/* Cancelling the leave belongs with the leave, not in a row menu — but it is
               destructive, so it sits away from Save in the quiet red the grid uses. */}
           {existing && onClear ? (
             <button
               onClick={onClear}
-              className="inline-flex h-9 items-center gap-1.5 rounded px-2.5 text-[13px] font-medium text-[#B42318] transition-colors hover:bg-[#FEE4E2]"
+              className="inline-flex h-9 items-center gap-1.5 rounded px-2.5 text-[13px] font-medium text-[color:var(--detail-tag-danger-text,#B42318)] transition-colors hover:bg-[color:var(--detail-tag-danger-bg,#FEE4E2)]"
             >
               <CalendarOff size={15} />
               Clear leave
@@ -491,7 +491,7 @@ export function MarkLeavePanel({
           <div className="flex items-center gap-2">
             <button
               onClick={onClose}
-              className="h-9 rounded border border-[#DFE5ED] bg-white px-4 text-[13px] font-medium text-[#364658] transition-colors hover:bg-[#F5F7FA]"
+              className="h-9 rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-4 text-[13px] font-medium text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]"
             >
               Cancel
             </button>
@@ -500,7 +500,7 @@ export function MarkLeavePanel({
                 at the fields instead. */}
             <button
               onClick={submit}
-              className="h-9 rounded bg-[#3D8BD0] px-5 text-[13px] font-medium text-white transition-colors hover:bg-[#2F7AB8]"
+              className="h-9 rounded bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] px-5 text-[13px] font-medium text-[color:var(--on-fill,#fff)] transition-colors hover:bg-[color:var(--primary-button-hover-bg,#2F7AB8)] hover:[--on-fill:var(--primary-button-text,#fff)]"
             >
               Save
             </button>

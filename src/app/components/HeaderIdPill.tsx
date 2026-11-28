@@ -28,7 +28,7 @@ export function HeaderIdPill({ id }: { id: string }) {
       <TooltipTrigger asChild>
         <button
           onClick={handleCopy}
-          className="group/id relative inline-flex items-center rounded bg-[#e8f4fd] px-2 py-0.5 text-[13px] font-semibold text-[#3D8BD0] flex-shrink-0 hover:bg-[#d0e8f9] transition-colors"
+          className="group/id relative inline-flex items-center rounded bg-[color:var(--detail-pill-bg,#e8f4fd)] px-2 py-0.5 text-[13px] font-semibold text-[color:var(--detail-accent,#3D8BD0)] flex-shrink-0 hover:bg-[color:var(--neutral-lighter,#d0e8f9)] transition-colors"
         >
           <span>{id}</span>
           {/* Copy/check overlays the right edge on hover — a soft gradient fades the text under it (no layout shift) */}
@@ -36,7 +36,7 @@ export function HeaderIdPill({ id }: { id: string }) {
             className={`absolute inset-y-0 right-0 flex items-center rounded-r pl-6 pr-2 transition-opacity duration-150 ${copied ? 'opacity-100' : 'opacity-0 group-hover/id:opacity-100'}`}
             style={{ background: 'linear-gradient(to right, rgba(208,232,249,0) 0%, #D0E8F9 55%)' }}
           >
-            {copied ? <Check size={12} className="text-[#22A06B]" /> : <Copy size={12} />}
+            {copied ? <Check size={12} className="text-[color:var(--green-60,#22A06B)]" /> : <Copy size={12} />}
           </span>
         </button>
       </TooltipTrigger>

@@ -29,12 +29,12 @@ export function MinimizedDrawerRail({
     <div
       onClick={onRestore}
       title="Expand panel"
-      className="group fixed right-0 top-0 h-screen w-7 hover:w-9 bg-white border-l border-[#e5e7eb] z-50 flex flex-col items-center transition-[width] duration-200 cursor-pointer"
+      className="group fixed right-0 top-0 h-screen w-7 hover:w-9 bg-[color:var(--page-background-color,#fff)] border-l border-[color:var(--detail-border,#e5e7eb)] z-50 flex flex-col items-center transition-[width] duration-200 cursor-pointer"
       style={{ boxShadow: '-4px 0 20px rgba(0,0,0,0.06)' }}
       data-drawer-minimized
     >
       {/* Expand handle */}
-      <span className="w-full py-3 flex items-center justify-center text-[#9ca3af] group-hover:text-[#3D8BD0] transition-colors flex-shrink-0 border-b border-[#f0f2f5]">
+      <span className="w-full py-3 flex items-center justify-center text-[color:var(--detail-text-faint,#9ca3af)] group-hover:text-[color:var(--detail-accent,#3D8BD0)] transition-colors flex-shrink-0 border-b border-[color:var(--detail-border-soft,#f0f2f5)]">
         <ChevronLeft size={16} />
       </span>
 
@@ -47,10 +47,10 @@ export function MinimizedDrawerRail({
               <TooltipTrigger asChild>
                 <button
                   onClick={(e) => { e.stopPropagation(); onSelect(it.id); }}
-                  className={`w-[calc(100%-8px)] mx-auto flex items-center justify-center py-2 rounded-sm transition-colors ${active ? 'bg-[#EAF2FB]' : 'hover:bg-[#f3f4f6]'}`}
+                  className={`w-[calc(100%-8px)] mx-auto flex items-center justify-center py-2 rounded-sm transition-colors ${active ? 'bg-[color:var(--detail-pill-bg,#EAF2FB)]' : 'hover:bg-[color:var(--detail-segment-active-bg,#f3f4f6)]'}`}
                 >
                   <span
-                    className={`[writing-mode:vertical-rl] rotate-180 text-[11px] font-semibold tracking-wide truncate transition-colors ${active ? 'text-[#3D8BD0]' : 'text-[#7B8FA5]'}`}
+                    className={`[writing-mode:vertical-rl] rotate-180 text-[11px] font-semibold tracking-wide truncate transition-colors ${active ? 'text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text-muted,#7B8FA5)]'}`}
                     style={{ maxHeight: '32vh' }}
                   >
                     {it.id}
@@ -64,7 +64,7 @@ export function MinimizedDrawerRail({
           );
         })}
         {overflow > 0 && (
-          <span className="mt-1 text-[10px] font-medium text-[#9ca3af]" title={`${overflow} more`}>+{overflow}</span>
+          <span className="mt-1 text-[10px] font-medium text-[color:var(--detail-text-faint,#9ca3af)]" title={`${overflow} more`}>+{overflow}</span>
         )}
       </div>
     </div>

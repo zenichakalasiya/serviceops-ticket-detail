@@ -44,12 +44,12 @@ export function CreateMenuButton() {
         aria-haspopup="menu"
         aria-expanded={open}
         onClick={() => setOpen((o) => !o)}
-        className={`flex h-[32px] w-[32px] items-center justify-center rounded text-white transition-colors ${open ? 'bg-[#2d6ca0]' : 'bg-[#3D8BD0] hover:bg-[#2d6ca0]'}`}
+        className={`flex h-[32px] w-[32px] items-center justify-center rounded text-[color:var(--on-fill,#fff)] transition-colors ${open ? 'bg-[color:var(--primary-button-bg,#2d6ca0)] [--on-fill:var(--primary-button-text,#fff)]' : 'bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] hover:bg-[color:var(--primary-button-hover-bg,#2d6ca0)] hover:[--on-fill:var(--primary-button-text,#fff)]'}`}
       >
         <Plus size={18} strokeWidth={2} />
       </button>
       {open && (
-        <div role="menu" className="absolute right-0 top-full z-[10050] mt-1.5 w-[220px] rounded-lg border border-[#DFE5ED] bg-white py-1 shadow-lg">
+        <div role="menu" className="absolute right-0 top-full z-[10050] mt-1.5 w-[220px] rounded-lg border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--dropdown-background,#fff)] py-1 shadow-lg">
           {CREATE_MENU.map((item) => {
             const row = (
               <button
@@ -62,9 +62,9 @@ export function CreateMenuButton() {
                   setOpen(false);
                   openCreatePage(item.open(parseHash(window.location.hash).page));
                 }}
-                className="flex w-full items-center gap-2.5 px-3 py-2 text-left text-[13px] text-[#364658] transition-colors hover:bg-[#F9FAFB] disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-transparent"
+                className="flex w-full items-center gap-2.5 px-3 py-2 text-left text-[13px] text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F9FAFB)] disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-transparent"
               >
-                <span className="flex size-4 flex-shrink-0 items-center justify-center text-[#7B8FA5]">{ICONS[item.icon]}</span>
+                <span className="flex size-4 flex-shrink-0 items-center justify-center text-[color:var(--detail-text-muted,#7B8FA5)]">{ICONS[item.icon]}</span>
                 {item.label}
               </button>
             );

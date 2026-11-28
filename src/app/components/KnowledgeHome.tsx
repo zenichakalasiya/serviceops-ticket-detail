@@ -52,7 +52,7 @@ const COLS: {
 /* The grid's own heading and cell recipes, lifted from TicketTable so the two tables cannot
    drift apart. The type is restated on the sort button because theme.css's global `button`
    rule sets its own font-size/weight — a heading inside one does NOT inherit the row's. */
-const TH = 'group/th px-4 py-2.5 text-left text-[11px] font-semibold uppercase tracking-wide text-[#64748B] whitespace-nowrap cursor-pointer select-none transition-colors hover:bg-[#F7F9FB] hover:text-[#364658]';
+const TH = 'group/th px-4 py-2.5 text-left text-[11px] font-semibold uppercase tracking-wide text-[color:var(--detail-text-secondary,#64748B)] whitespace-nowrap cursor-pointer select-none transition-colors hover:bg-[color:var(--detail-surface,#F7F9FB)] hover:text-[color:var(--detail-text,#364658)]';
 const TD = 'overflow-hidden px-4 py-3 whitespace-nowrap';
 
 /* The house format, like every other listing — see dateFormat.ts. Date AND time, because
@@ -102,16 +102,16 @@ export function KnowledgeHome({ rows }: { rows: Ticket[] }) {
        gutter on the right, so an even px-6 would stop the card short of the toolbar;
        4 less on that side lands its edge under the Create button. */
     <div className="pb-8 pl-6 pr-4 pt-1">
-      <div className="overflow-hidden rounded-xl border border-[#E5E7EB] bg-white">
+      <div className="overflow-hidden rounded-xl border border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)]">
         <div className="flex flex-wrap items-center gap-3 px-5 py-4">
           <div className="min-w-0 flex-1">
-            <h2 className="text-[15px] font-semibold text-[#1E293B]">Top articles</h2>
-            <p className="mt-0.5 text-[12px] text-[#7B8FA5]">
+            <h2 className="text-[15px] font-semibold text-[color:var(--page-text-color,#1E293B)]">Top articles</h2>
+            <p className="mt-0.5 text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">
               {TABS.find((x) => x.key === rank)?.hint} · pick a folder on the left to browse the rest
             </p>
           </div>
           {/* One switch instead of a second table — the same card, two shortlists. */}
-          <div className="inline-flex flex-shrink-0 items-center gap-0.5 rounded border border-[#DFE5ED] bg-white p-0.5">
+          <div className="inline-flex flex-shrink-0 items-center gap-0.5 rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] p-0.5">
             {TABS.map((tab) => (
               <button
                 key={tab.key}
@@ -121,7 +121,7 @@ export function KnowledgeHome({ rows }: { rows: Ticket[] }) {
                   setSort({ key: c.key, dir: 'desc' });
                 }}
                 className={`rounded px-3 py-1.5 text-[13px] font-medium transition-colors ${
-                  rank === tab.key ? 'bg-[#EBF5FF] text-[#3D8BD0]' : 'text-[#64748B] hover:bg-[#F5F7FA] hover:text-[#364658]'
+                  rank === tab.key ? 'bg-[color:var(--detail-pill-bg,#EBF5FF)] text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text-secondary,#64748B)] hover:bg-[color:var(--detail-surface,#F5F7FA)] hover:text-[color:var(--detail-text,#364658)]'
                 }`}
               >
                 {tab.label}
@@ -138,7 +138,7 @@ export function KnowledgeHome({ rows }: { rows: Ticket[] }) {
               {COLS.map((c) => <col key={c.key} style={c.w ? { width: c.w } : undefined} />)}
             </colgroup>
             <thead>
-              <tr className="bg-white shadow-[inset_0_-1px_0_#E5E7EB,inset_0_1px_0_#E5E7EB]">
+              <tr className="bg-[color:var(--page-background-color,#fff)] shadow-[inset_0_-1px_0_#E5E7EB,inset_0_1px_0_#E5E7EB]">
                 {COLS.map((c) => {
                   const on = sort.key === c.key;
                   return (
@@ -157,13 +157,13 @@ export function KnowledgeHome({ rows }: { rows: Ticket[] }) {
                         <button
                           onClick={(e) => { e.stopPropagation(); toggleSort(c); }}
                           title={on ? `Sorted ${sort.dir === 'asc' ? 'ascending' : 'descending'} — click to reverse` : 'Sort'}
-                          className={`flex h-5 flex-shrink-0 items-center justify-center rounded px-0.5 transition-all hover:bg-[#E8ECF1] ${on ? '' : 'opacity-0 group-hover/th:opacity-100'}`}
+                          className={`flex h-5 flex-shrink-0 items-center justify-center rounded px-0.5 transition-all hover:bg-[color:var(--detail-segment-active-bg,#E8ECF1)] ${on ? '' : 'opacity-0 group-hover/th:opacity-100'}`}
                         >
                           {on
                             ? sort.dir === 'asc'
-                              ? <ArrowUp size={12} className="text-[#3D8BD0]" />
-                              : <ArrowDown size={12} className="text-[#3D8BD0]" />
-                            : <ArrowUpDown size={12} className="text-[#9CA3AF]" />}
+                              ? <ArrowUp size={12} className="text-[color:var(--detail-accent,#3D8BD0)]" />
+                              : <ArrowDown size={12} className="text-[color:var(--detail-accent,#3D8BD0)]" />
+                            : <ArrowUpDown size={12} className="text-[color:var(--detail-text-faint,#9CA3AF)]" />}
                         </button>
                       </span>
                     </th>
@@ -180,33 +180,33 @@ export function KnowledgeHome({ rows }: { rows: Ticket[] }) {
                   <tr
                     key={row.id}
                     onClick={() => openArticle(row)}
-                    className="group cursor-pointer border-b border-[#F1F5F9] transition-colors last:border-b-0 hover:bg-[#f9fafb]"
+                    className="group cursor-pointer border-b border-[color:var(--detail-border-soft,#F1F5F9)] transition-colors last:border-b-0 hover:bg-[color:var(--detail-surface,#f9fafb)]"
                   >
                     <td className={`${TD} overflow-visible`}>
-                      <span className="inline-block whitespace-nowrap rounded bg-[#e8f4fd] px-2 py-0.5 text-[12px] font-semibold text-[#3D8BD0]">
+                      <span className="inline-block whitespace-nowrap rounded bg-[color:var(--detail-pill-bg,#e8f4fd)] px-2 py-0.5 text-[12px] font-semibold text-[color:var(--detail-accent,#3D8BD0)]">
                         {row.id}
                       </span>
                     </td>
-                    <td className="overflow-hidden px-4 py-3 text-[12px] text-[#364658]">
-                      <span className="block truncate font-medium decoration-[#94A3B8] decoration-dotted underline-offset-[3px] group-hover:underline">
+                    <td className="overflow-hidden px-4 py-3 text-[12px] text-[color:var(--detail-text,#364658)]">
+                      <span className="block truncate font-medium decoration-[color:var(--detail-text-faint,#94A3B8)] decoration-dotted underline-offset-[3px] group-hover:underline">
                         {row.subject}
                       </span>
                     </td>
                     {/* Where it lives and who wrote it, each behind its own glyph. */}
                     <td className={TD}>
                       <span className="flex min-w-0 items-center gap-2">
-                        <Folder size={13} className="flex-shrink-0 text-[#94A3B8]" />
-                        <span className="truncate text-[12px] text-[#4A5568]">{row.x_folder}</span>
+                        <Folder size={13} className="flex-shrink-0 text-[color:var(--detail-text-faint,#94A3B8)]" />
+                        <span className="truncate text-[12px] text-[color:var(--detail-text-secondary,#4A5568)]">{row.x_folder}</span>
                       </span>
                     </td>
                     <td className={TD}>
                       {/* The product's own people avatar — the same blue initials chip the
                           grid's Author column uses, so one person looks like one person. */}
                       <span className="flex min-w-0 items-center gap-2">
-                        <span className="flex h-5 w-5 flex-shrink-0 items-center justify-center rounded bg-[#3D8BD0] text-[9px] font-medium text-white">
+                        <span className="flex h-5 w-5 flex-shrink-0 items-center justify-center rounded bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] text-[9px] font-medium text-[color:var(--on-fill,#fff)]">
                           {row.assignedTo.initials}
                         </span>
-                        <span className="truncate text-[12px] text-[#364658]">{row.assignedTo.name}</span>
+                        <span className="truncate text-[12px] text-[color:var(--detail-text,#364658)]">{row.assignedTo.name}</span>
                       </span>
                     </td>
                     {/* All three metrics stay side by side so the rows can be compared. */}
@@ -216,19 +216,19 @@ export function KnowledgeHome({ rows }: { rows: Ticket[] }) {
                       <span className={COUNT_CHIP}>{reads.toLocaleString('en-IN')}</span>
                     </td>
                     <td className={TD}>
-                      {/* The article page's own colours and icons — helpful #067647, not
-                          helpful #B42318 — so a reader's verdict looks the same everywhere. */}
+                      {/* The article page's own colours and icons — helpful var(--green-70,#067647), not
+                          helpful var(--red-70,#B42318) — so a reader's verdict looks the same everywhere. */}
                       <span className="inline-flex items-center gap-3">
-                        <span className="inline-flex items-center gap-1 text-[12px] font-medium tabular-nums" style={{ color: '#067647' }}>
+                        <span className="inline-flex items-center gap-1 text-[12px] font-medium tabular-nums" style={{ color: 'var(--detail-tag-success-text,#067647)' }}>
                           <ThumbsUp size={13} className="flex-shrink-0" />{up}
                         </span>
-                        <span className="inline-flex items-center gap-1 text-[12px] font-medium tabular-nums" style={{ color: '#B42318' }}>
+                        <span className="inline-flex items-center gap-1 text-[12px] font-medium tabular-nums" style={{ color: 'var(--detail-tag-danger-text,#B42318)' }}>
                           <ThumbsDown size={13} className="flex-shrink-0" />{down}
                         </span>
                       </span>
                     </td>
                     <td className={TD}>
-                      <span className="text-[12px] tabular-nums text-[#4A5568]">{fmtDate(row.createdBy)}</span>
+                      <span className="text-[12px] tabular-nums text-[color:var(--detail-text-secondary,#4A5568)]">{fmtDate(row.createdBy)}</span>
                     </td>
                   </tr>
                 );
@@ -238,7 +238,7 @@ export function KnowledgeHome({ rows }: { rows: Ticket[] }) {
         </div>
 
         {!ranked.length && (
-          <div className="border-t border-[#F0F2F5] px-5 py-10 text-center text-[13px] text-[#94A3B8]">
+          <div className="border-t border-[color:var(--detail-border-soft,#F0F2F5)] px-5 py-10 text-center text-[13px] text-[color:var(--detail-text-faint,#94A3B8)]">
             No articles yet.
           </div>
         )}

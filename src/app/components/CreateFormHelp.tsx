@@ -16,7 +16,7 @@ import { FORM_HELP, type FormHelp } from './createFormGuides';
 /* The glyph on each field-group card in a step (Zeni, 19 Nov 2026). */
 const BLOCK_ICONS = { policy: FileText, benchmark: ShieldCheck, offices: Building2, endpoints: Monitor, notify: Bell, deploy: Rocket, schedule: CalendarClock } as const;
 
-const tile = 'flex size-6 flex-shrink-0 items-center justify-center rounded bg-[#1D2A3E] text-white';
+const tile = 'flex size-6 flex-shrink-0 items-center justify-center rounded bg-[color:var(--tooltip-background-color,#1D2A3E)] text-[color:var(--on-fill,#fff)]';
 
 function Accordion({ icon, title, open, onToggle, lit, lead, flush, children }: {
   icon?: React.ReactNode; title: string; open: boolean; onToggle: () => void; lit?: boolean;
@@ -26,17 +26,17 @@ function Accordion({ icon, title, open, onToggle, lit, lead, flush, children }: 
   lead?: React.ReactNode; children: React.ReactNode;
 }) {
   return (
-    <div data-step-lit={lit || undefined} className={'scroll-mt-12 rounded-lg transition-colors ' + (lit ? 'bg-[#EBF5FF]' : open ? 'bg-[#F4F6FA]' : 'bg-[#F7F9FC] hover:bg-[#F1F4F9]')}>
+    <div data-step-lit={lit || undefined} className={'scroll-mt-12 rounded-lg transition-colors ' + (lit ? 'bg-[color:var(--detail-pill-bg,#EBF5FF)]' : open ? 'bg-[color:var(--detail-surface,#F4F6FA)]' : 'bg-[color:var(--detail-surface,#F7F9FC)] hover:bg-[color:var(--detail-segment-active-bg,#F1F4F9)]')}>
       <div className={"flex items-center gap-2 px-3 " + (flush && open ? "pb-1 pt-2.5" : "py-2.5")}>
-        {lead ?? <span className="flex size-4 flex-shrink-0 items-center justify-center text-[#64748B]">{icon}</span>}
+        {lead ?? <span className="flex size-4 flex-shrink-0 items-center justify-center text-[color:var(--detail-text-secondary,#64748B)]">{icon}</span>}
         <button type="button" onClick={onToggle} aria-expanded={open} className="group flex min-w-0 flex-1 items-center gap-2 text-left">
-          <span className={'min-w-0 flex-1 text-[13px] text-[#1D2A3E] ' + (open ? 'font-semibold' : 'font-medium')}>{title}</span>
-          <ChevronDown size={15} className={'flex-shrink-0 text-[#94A3B8] transition-transform duration-200 group-hover:text-[#475569] ' + (open ? 'rotate-180' : '')} />
+          <span className={'min-w-0 flex-1 text-[13px] text-[color:var(--page-text-color,#1D2A3E)] ' + (open ? 'font-semibold' : 'font-medium')}>{title}</span>
+          <ChevronDown size={15} className={'flex-shrink-0 text-[color:var(--detail-text-faint,#94A3B8)] transition-transform duration-200 group-hover:text-[color:var(--detail-text-secondary,#475569)] ' + (open ? 'rotate-180' : '')} />
         </button>
       </div>
       <div className="grid transition-[grid-template-rows] duration-200 ease-out" style={{ gridTemplateRows: open ? '1fr' : '0fr' }}>
         <div className="min-h-0 overflow-hidden">
-          <div className={'pb-3.5 pr-3 text-[12.5px] leading-[1.6] text-[#475569] ' + (flush ? 'pl-10' : 'pl-[36px]')}>{children}</div>
+          <div className={'pb-3.5 pr-3 text-[12.5px] leading-[1.6] text-[color:var(--detail-text-secondary,#475569)] ' + (flush ? 'pl-10' : 'pl-[36px]')}>{children}</div>
         </div>
       </div>
     </div>
@@ -46,7 +46,7 @@ function Accordion({ icon, title, open, onToggle, lit, lead, flush, children }: 
 const Points = ({ items }: { items: string[] }) => (
   <ul className="mt-2 flex flex-col gap-1.5">
     {items.map((t) => (
-      <li key={t} className="flex gap-2"><span className="mt-[8px] size-1 flex-shrink-0 rounded-full bg-[#94A3B8]" /><span className="min-w-0 flex-1">{t}</span></li>
+      <li key={t} className="flex gap-2"><span className="mt-[8px] size-1 flex-shrink-0 rounded-full bg-[color:var(--neutral-light,#94A3B8)]" /><span className="min-w-0 flex-1">{t}</span></li>
     ))}
   </ul>
 );
@@ -142,7 +142,7 @@ export function CreateFormHelpPanel({ help, onOpen, available, bare }: {
   const hidden = useCreateGuideHidden();
   const handle = (
     <button type="button" onClick={() => setCreateGuideHidden(!hidden)} title={hidden ? 'Show guide' : 'Hide guide'} aria-label={hidden ? 'Show guide' : 'Hide guide'} aria-expanded={!hidden}
-      className={'absolute top-[16px] z-20 flex size-5 items-center justify-center rounded-full border border-[#CBD5E1] bg-white text-[#475569] shadow-[0_1px_3px_rgba(15,23,42,0.12)] transition-colors hover:border-[#3D8BD0] hover:bg-[#EBF5FF] hover:text-[#3D8BD0] ' + (hidden ? '-left-8' : '-left-2.5')}>
+      className={'absolute top-[16px] z-20 flex size-5 items-center justify-center rounded-full border border-[color:var(--detail-border,#CBD5E1)] bg-[color:var(--dropdown-background,#fff)] text-[color:var(--detail-text-secondary,#475569)] shadow-[0_1px_3px_rgba(15,23,42,0.12)] transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)] hover:bg-[color:var(--detail-pill-bg,#EBF5FF)] hover:text-[color:var(--detail-accent,#3D8BD0)] ' + (hidden ? '-left-8' : '-left-2.5')}>
       {hidden ? <ChevronLeft size={12} /> : <ChevronRight size={12} />}
     </button>
   );
@@ -150,41 +150,41 @@ export function CreateFormHelpPanel({ help, onOpen, available, bare }: {
   if (hidden) return (
     <aside data-guide-rail className="relative h-full w-0" aria-label={`${help.noun} guide, hidden`}>
       <button type="button" onClick={() => setCreateGuideHidden(false)} aria-expanded={false}
-        className="absolute right-3 top-[12px] z-20 inline-flex h-7 items-center gap-1.5 whitespace-nowrap rounded-full border border-[#3D8BD0] bg-white pl-2.5 pr-3 text-[12px] font-medium text-[#3D8BD0] shadow-[0_1px_3px_rgba(15,23,42,0.12)] transition-colors hover:bg-[#EBF5FF]">
+        className="absolute right-3 top-[12px] z-20 inline-flex h-7 items-center gap-1.5 whitespace-nowrap rounded-full border border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--dropdown-background,#fff)] pl-2.5 pr-3 text-[12px] font-medium text-[color:var(--detail-accent,#3D8BD0)] shadow-[0_1px_3px_rgba(15,23,42,0.12)] transition-colors hover:bg-[color:var(--detail-pill-bg,#EBF5FF)]">
         <BookOpen size={13} />Help guide
       </button>
     </aside>
   );
 
   return (
-    <aside ref={asideRef} className={'relative flex h-full min-h-0 flex-col bg-white ' + (bare ? '' : 'border-l border-[#DFE5ED]')} aria-label={`${help.noun} guide`}>
+    <aside ref={asideRef} className={'relative flex h-full min-h-0 flex-col bg-[color:var(--page-background-color,#fff)] ' + (bare ? '' : 'border-l border-[color:var(--detail-border,#DFE5ED)]')} aria-label={`${help.noun} guide`}>
       {handle}
       <div className="flex flex-shrink-0 items-center gap-2 px-4 pb-3 pt-3.5">
-        <span className="h-[18px] w-[3px] flex-shrink-0 rounded-full bg-[#1D2A3E]" />
-        <h2 className="min-w-0 flex-1 text-[16px] font-medium text-[#1D2A3E]">{help.noun} Guide</h2>
+        <span className="h-[18px] w-[3px] flex-shrink-0 rounded-full bg-[color:var(--tooltip-background-color,#1D2A3E)]" />
+        <h2 className="min-w-0 flex-1 text-[16px] font-medium text-[color:var(--page-text-color,#1D2A3E)]">{help.noun} Guide</h2>
       </div>
 
       <div className="min-h-0 flex-1 overflow-y-auto px-4 pb-6">
-        <p className="text-[12.5px] leading-[1.6] text-[#64748B]">{help.intro}</p>
-        {help.introMore && <p className="mt-2 text-[12.5px] leading-[1.6] text-[#64748B]">{help.introMore}</p>}
+        <p className="text-[12.5px] leading-[1.6] text-[color:var(--detail-text-secondary,#64748B)]">{help.intro}</p>
+        {help.introMore && <p className="mt-2 text-[12.5px] leading-[1.6] text-[color:var(--detail-text-secondary,#64748B)]">{help.introMore}</p>}
 
         {help.before.length > 0 && (
-          <div className="mt-3 rounded-lg border border-[#D6E6F5] bg-[#F3F8FD] px-3 py-2.5">
-            <div className="flex items-center gap-1.5 text-[12px] font-semibold text-[#1D2A3E]"><ClipboardList size={13} className="text-[#3D8BD0]" />Before you start</div>
+          <div className="mt-3 rounded-lg border border-[color:var(--detail-border,#D6E6F5)] bg-[color:var(--detail-surface,#F3F8FD)] px-3 py-2.5">
+            <div className="flex items-center gap-1.5 text-[12px] font-semibold text-[color:var(--page-text-color,#1D2A3E)]"><ClipboardList size={13} className="text-[color:var(--detail-accent,#3D8BD0)]" />Before you start</div>
             <ul className="mt-1.5 flex flex-col gap-1">
               {help.before.map((b) => (
-                <li key={b} className="flex gap-2 text-[12.5px] leading-[1.55] text-[#475569]"><CheckCircle2 size={13} className="mt-[3px] flex-shrink-0 text-[#3D8BD0]" />{b}</li>
+                <li key={b} className="flex gap-2 text-[12.5px] leading-[1.55] text-[color:var(--detail-text-secondary,#475569)]"><CheckCircle2 size={13} className="mt-[3px] flex-shrink-0 text-[color:var(--detail-accent,#3D8BD0)]" />{b}</li>
               ))}
             </ul>
           </div>
         )}
 
         <section className="mt-4">
-          <div className="sticky top-0 z-10 -mx-4 flex items-center gap-2 bg-white px-4 py-2">
+          <div className="sticky top-0 z-10 -mx-4 flex items-center gap-2 bg-[color:var(--page-background-color,#fff)] px-4 py-2">
             <span className={tile}><ListChecks size={13} /></span>
-            <h3 className="min-w-0 flex-1 text-[15px] font-semibold text-[#1D2A3E]">How to create it</h3>
+            <h3 className="min-w-0 flex-1 text-[15px] font-semibold text-[color:var(--page-text-color,#1D2A3E)]">How to create it</h3>
           </div>
-          {help.howHint !== null && <p className="text-[12.5px] leading-[1.55] text-[#64748B]">{help.howHint ?? 'Fill the form top to bottom. The step you are on is highlighted.'}</p>}
+          {help.howHint !== null && <p className="text-[12.5px] leading-[1.55] text-[color:var(--detail-text-secondary,#64748B)]">{help.howHint ?? 'Fill the form top to bottom. The step you are on is highlighted.'}</p>}
           <div className="mt-3 flex flex-col gap-1.5">
             {help.steps.map((s, i) => {
               const id = 'step-' + i;
@@ -195,11 +195,11 @@ export function CreateFormHelpPanel({ help, onOpen, available, bare }: {
                   lead={(
                     <button type="button" onClick={() => goTo(s.section, onOpen)} disabled={!shown}
                       title={shown ? `Go to ${s.section[0]} in the form` : `${s.section[0]} appears once the fields above it are filled`}
-                      className={'flex size-5 flex-shrink-0 items-center justify-center rounded-full text-[11px] font-semibold transition-colors ' + (lit ? 'bg-[#3D8BD0] text-white' : 'bg-white text-[#475569] hover:bg-[#3D8BD0] hover:text-white disabled:hover:bg-white disabled:hover:text-[#475569]')}>
+                      className={'flex size-5 flex-shrink-0 items-center justify-center rounded-full text-[11px] font-semibold transition-colors ' + (lit ? 'bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] text-[color:var(--on-fill,#fff)]' : 'bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text-secondary,#475569)] hover:bg-[color:var(--primary-button-hover-bg,#3D8BD0)] hover:[--on-fill:var(--primary-button-text,#fff)] hover:text-[color:var(--on-fill,#fff)] disabled:hover:bg-[color:var(--page-background-color,#fff)] disabled:hover:text-[color:var(--detail-text-secondary,#475569)]')}>
                       {i + 1}
                     </button>
                   )}>
-                  {!s.blocks && <div className="mb-1 text-[10.5px] font-semibold uppercase tracking-wider text-[#94A3B8]">{s.section.join(' / ')}</div>}
+                  {!s.blocks && <div className="mb-1 text-[10.5px] font-semibold uppercase tracking-wider text-[color:var(--detail-text-faint,#94A3B8)]">{s.section.join(' / ')}</div>}
                   <p>{s.text}</p>
                   {s.tips && <Points items={s.tips} />}
                   {/* Field groups, MINIMAL (Zeni, 19 Nov 2026). The step body starts at the step NAME's edge, so a
@@ -211,22 +211,22 @@ export function CreateFormHelpPanel({ help, onOpen, available, bare }: {
                         const Glyph = b.icon ? BLOCK_ICONS[b.icon] : ListChecks;
                         return (
                           <div key={b.title}>
-                            <div className="flex items-center gap-1.5 text-[12.5px] font-semibold text-[#1D2A3E]">
-                              <Glyph size={14} className="flex-shrink-0 text-[#1D2A3E]" />
+                            <div className="flex items-center gap-1.5 text-[12.5px] font-semibold text-[color:var(--page-text-color,#1D2A3E)]">
+                              <Glyph size={14} className="flex-shrink-0 text-[color:var(--page-text-color,#1D2A3E)]" />
                               {b.title}
                             </div>
                             <div className="pl-5">
-                              {b.text && <p className="mt-1 text-[12px] leading-[1.55] text-[#64748B]">{b.text}</p>}
+                              {b.text && <p className="mt-1 text-[12px] leading-[1.55] text-[color:var(--detail-text-secondary,#64748B)]">{b.text}</p>}
                               {b.items && (
                                 <ul className="-ml-5 mt-1.5 flex flex-col gap-2">
                                   {/* -ml-5 undoes the group indent: the dot sits in a 14px column centred under the group icon,
                                       and the field name starts at the group name (6px gap, as the head). */}
                                   {b.items.map(([k, v]) => (
                                     <li key={k} className="flex gap-1.5">
-                                      <span className="flex h-[18px] w-[14px] flex-shrink-0 items-center justify-center"><span className="size-1 rounded-full bg-[#94A3B8]" /></span>
+                                      <span className="flex h-[18px] w-[14px] flex-shrink-0 items-center justify-center"><span className="size-1 rounded-full bg-[color:var(--neutral-light,#94A3B8)]" /></span>
                                       <div className="min-w-0 flex-1">
-                                        <div className="text-[12px] font-medium text-[#364658]">{k}</div>
-                                        <div className="text-[12px] leading-[1.5] text-[#64748B]">{v}</div>
+                                        <div className="text-[12px] font-medium text-[color:var(--detail-text,#364658)]">{k}</div>
+                                        <div className="text-[12px] leading-[1.5] text-[color:var(--detail-text-secondary,#64748B)]">{v}</div>
                                       </div>
                                     </li>
                                   ))}
@@ -236,9 +236,9 @@ export function CreateFormHelpPanel({ help, onOpen, available, bare }: {
                             {/* The note: a WHITE strip across the step card's full width (-ml-7 undoes the body's
                                 indent back to the card padding), even 12px padding inside it, the icon at its left edge (Zeni, 19 Nov 2026). */}
                             {b.note && (
-                              <p className="-ml-7 mt-3 flex gap-1.5 rounded-md bg-white px-3 py-2 text-[12px] leading-[1.5] text-[#64748B]">
-                                <Info size={13} className="mt-[2px] flex-shrink-0 text-[#64748B]" />
-                                <span><span className="font-medium text-[#1D2A3E]">Note:</span> {b.note}</span>
+                              <p className="-ml-7 mt-3 flex gap-1.5 rounded-md bg-[color:var(--page-background-color,#fff)] px-3 py-2 text-[12px] leading-[1.5] text-[color:var(--detail-text-secondary,#64748B)]">
+                                <Info size={13} className="mt-[2px] flex-shrink-0 text-[color:var(--detail-text-secondary,#64748B)]" />
+                                <span><span className="font-medium text-[color:var(--page-text-color,#1D2A3E)]">Note:</span> {b.note}</span>
                               </p>
                             )}
                           </div>
@@ -271,20 +271,20 @@ function GoodToKnow({ help, shut, toggle }: { help: FormHelp; shut: string[]; to
   /* A guide written as steps only (Compliance Audit) has nothing to put here. */
   if (!help.fields.length && !help.example && !help.mistakes.length) return null;
   return (
-    <section className="mt-5 border-t border-[#E5E9F0] pt-3">
-      <div className="sticky top-0 z-10 -mx-4 flex items-center gap-2 bg-white px-4 py-2">
+    <section className="mt-5 border-t border-[color:var(--detail-border,#E5E9F0)] pt-3">
+      <div className="sticky top-0 z-10 -mx-4 flex items-center gap-2 bg-[color:var(--page-background-color,#fff)] px-4 py-2">
         <span className={tile}><BookOpen size={13} /></span>
-        <h3 className="min-w-0 flex-1 text-[15px] font-semibold text-[#1D2A3E]">Good to know</h3>
+        <h3 className="min-w-0 flex-1 text-[15px] font-semibold text-[color:var(--page-text-color,#1D2A3E)]">Good to know</h3>
       </div>
       <div className="mt-2 flex flex-col gap-1.5">
         {help.fields.length > 0 && <Accordion icon={<TextCursorInput size={14} />} title="Fields explained" open={!shut.includes('fields')} onToggle={() => toggle('fields')}>
-          <dl className="flex flex-col gap-2">{help.fields.map(([k, t]) => <div key={k}><dt className="font-semibold text-[#1D2A3E]">{k}</dt><dd>{t}</dd></div>)}</dl>
+          <dl className="flex flex-col gap-2">{help.fields.map(([k, t]) => <div key={k}><dt className="font-semibold text-[color:var(--page-text-color,#1D2A3E)]">{k}</dt><dd>{t}</dd></div>)}</dl>
         </Accordion>}
         {help.example && <Accordion icon={<Lightbulb size={14} />} title="Example" open={!shut.includes('example')} onToggle={() => toggle('example')}>
-          <div className="rounded-md bg-white px-3 py-2">
-            <div className="text-[12.5px] font-semibold text-[#1D2A3E]">{help.example!.title}</div>
+          <div className="rounded-md bg-[color:var(--page-background-color,#fff)] px-3 py-2">
+            <div className="text-[12.5px] font-semibold text-[color:var(--page-text-color,#1D2A3E)]">{help.example!.title}</div>
             <dl className="mt-1.5 grid grid-cols-[minmax(0,40%)_1fr] gap-x-3 gap-y-1">
-              {help.example!.rows.map(([k, t]) => [<dt key={k + 'k'} className="text-[#94A3B8]">{k}</dt>, <dd key={k + 'v'} className="text-[#1D2A3E]">{t}</dd>])}
+              {help.example!.rows.map(([k, t]) => [<dt key={k + 'k'} className="text-[color:var(--detail-text-faint,#94A3B8)]">{k}</dt>, <dd key={k + 'v'} className="text-[color:var(--page-text-color,#1D2A3E)]">{t}</dd>])}
             </dl>
           </div>
         </Accordion>}

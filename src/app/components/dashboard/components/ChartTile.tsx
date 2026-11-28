@@ -29,6 +29,7 @@
  * directly, `setOption(option, { replaceMerge: ['series'] })` and a ResizeObserver
  * autoresize, which is exactly what <VChart :update-options autoresize> did.
  */
+import { resolveCssColor } from '../../appTheme';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import * as echarts from 'echarts/core';
 import { CanvasRenderer } from 'echarts/renderers';
@@ -235,7 +236,7 @@ export function ChartTile({
     /* `chart.colors` (name → colour) lets a host fix colours that carry meaning — Compliance
      * Visualization paints Passed green and Vulnerable red whatever order they arrive in. No board
      * tile sets it, so board charts are unaffected. */
-    return overrides[name] || chart?.colors?.[name] || (sem ? pal[sem - 1] : null) || pal[i % PAL_STOPS];
+    return resolveCssColor(overrides[name] || chart?.colors?.[name]) || (sem ? pal[sem - 1] : null) || pal[i % PAL_STOPS];
   }
   const entities = useMemo(() => {
     if (sliceBased) {
@@ -317,7 +318,7 @@ export function ChartTile({
     ink: cssVar('--ink', '#364658'), ink2: cssVar('--ink-2', '#4f6075'),
     muted: cssVar('--muted', '#7b8fa5'), border: cssVar('--border', '#dfe5ed'),
     surface: cssVar('--surface', '#ffffff'), font: cssVar('--font', 'Poppins, sans-serif'),
-    primary: cssVar('--primary', '#3d8bd0'),
+    primary: cssVar('--chart-1', '#3d8bd0'),   /* a chart's own blue, never the theme's dark primary */
   }), [themeTick]);
   /* Token bundle the CHART_OPT builders expect: the theme tokens plus the categorical
    * palette + Other stop, so an additional kind paints from the same --chart-* stops

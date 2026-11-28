@@ -28,7 +28,7 @@ function YouTubeFigure({ id, duration, caption }: { id: string; duration?: strin
   const [thumbFailed, setThumbFailed] = useState(false);
   return (
     <figure className="mb-5 mt-1">
-      <div className="relative overflow-hidden rounded-lg border border-[#E5E7EB] bg-[#0F172A]">
+      <div className="relative overflow-hidden rounded-lg border border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--tooltip-background-color,#0F172A)]">
         {playing ? (
           <iframe
             src={`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&modestbranding=1`}
@@ -57,19 +57,19 @@ function YouTubeFigure({ id, duration, caption }: { id: string; duration?: strin
               />
             )}
             <span className="pointer-events-none absolute inset-0 flex items-center justify-center">
-              <span className="flex h-11 w-16 items-center justify-center rounded-lg bg-[#0F172A]/70 backdrop-blur-sm transition-all group-hover:bg-[#FF0000]">
-                <Play size={20} className="ml-0.5 fill-white text-white" />
+              <span className="flex h-11 w-16 items-center justify-center rounded-lg bg-[color:var(--tooltip-background-color,#0F172A)]/70 backdrop-blur-sm transition-all group-hover:bg-[color:var(--red-60-fill,#FF0000)]">
+                <Play size={20} className="ml-0.5 fill-[color:var(--on-fill,#fff)] text-[color:var(--on-fill,#fff)]" />
               </span>
             </span>
             {duration && (
-              <span className="pointer-events-none absolute bottom-3 right-3 inline-flex items-center gap-1 rounded bg-[#0F172A]/80 px-2 py-1 text-[11px] font-medium tabular-nums text-white backdrop-blur-sm">
+              <span className="pointer-events-none absolute bottom-3 right-3 inline-flex items-center gap-1 rounded bg-[color:var(--tooltip-background-color,#0F172A)]/80 px-2 py-1 text-[11px] font-medium tabular-nums text-[color:var(--on-fill,#fff)] backdrop-blur-sm">
                 <Clock size={11} /> {duration}
               </span>
             )}
           </button>
         )}
       </div>
-      {caption && <figcaption className="mt-2 text-[12px] leading-relaxed text-[#7B8FA5]">{caption}</figcaption>}
+      {caption && <figcaption className="mt-2 text-[12px] leading-relaxed text-[color:var(--detail-text-muted,#7B8FA5)]">{caption}</figcaption>}
     </figure>
   );
 }
@@ -85,7 +85,7 @@ function ScreenshotArt({ variant = 'client', dim = false }: { variant?: 'client'
       {/* Title bar */}
       <path d="M70 62a10 10 0 0 1 10-10h640a10 10 0 0 1 10 10v28H70z" fill="#F8FAFC" />
       <line x1="70" y1="90" x2="730" y2="90" stroke="#E5E7EB" strokeWidth="1.5" />
-      <circle cx="94" cy="71" r="5" fill="#F04438" /><circle cx="112" cy="71" r="5" fill="#F79009" /><circle cx="130" cy="71" r="5" fill="#12B76A" />
+      <circle cx="94" cy="71" r="5" fill="var(--red-60,#F04438)" /><circle cx="112" cy="71" r="5" fill="var(--orange-50,#F79009)" /><circle cx="130" cy="71" r="5" fill="var(--green-50,#12B76A)" />
       <rect x="152" y="65" width="150" height="12" rx="6" fill="#E2E8F0" />
       {variant === 'client' ? (
         <>
@@ -97,11 +97,11 @@ function ScreenshotArt({ variant = 'client', dim = false }: { variant?: 'client'
           <rect x="110" y="224" width="580" height="38" rx="6" fill="#F8FAFC" stroke="#DFE5ED" strokeWidth="1.5" />
           <rect x="126" y="237" width="230" height="12" rx="6" fill="#94A3B8" />
           {/* Connected status */}
-          <rect x="110" y="290" width="216" height="34" rx="17" fill="#ECFDF3" />
-          <circle cx="132" cy="307" r="6" fill="#12B76A" />
-          <rect x="148" y="301" width="160" height="12" rx="6" fill="#12B76A" opacity="0.55" />
+          <rect x="110" y="290" width="216" height="34" rx="17" fill="var(--green-05,#ECFDF3)" />
+          <circle cx="132" cy="307" r="6" fill="var(--green-50,#12B76A)" />
+          <rect x="148" y="301" width="160" height="12" rx="6" fill="var(--green-50,#12B76A)" opacity="0.55" />
           {/* Primary button */}
-          <rect x="560" y="288" width="130" height="38" rx="6" fill="#3D8BD0" />
+          <rect x="560" y="288" width="130" height="38" rx="6" fill="var(--detail-accent,#3D8BD0)" />
           <rect x="592" y="302" width="66" height="10" rx="5" fill="#FFFFFF" opacity="0.9" />
         </>
       ) : (
@@ -111,8 +111,8 @@ function ScreenshotArt({ variant = 'client', dim = false }: { variant?: 'client'
           <line x1="220" y1="90" x2="220" y2="398" stroke="#E5E7EB" strokeWidth="1.5" />
           {[120, 152, 184, 216, 248].map((y, i) => (
             <g key={y}>
-              <rect x="90" y={y} width="16" height="12" rx="3" fill={i === 1 ? '#3D8BD0' : '#CBD5E1'} />
-              <rect x="114" y={y + 1} width={i === 1 ? 86 : 74} height="10" rx="5" fill={i === 1 ? '#3D8BD0' : '#CBD5E1'} opacity={i === 1 ? 0.85 : 1} />
+              <rect x="90" y={y} width="16" height="12" rx="3" fill={i === 1 ? 'var(--detail-accent,#3D8BD0)' : '#CBD5E1'} />
+              <rect x="114" y={y + 1} width={i === 1 ? 86 : 74} height="10" rx="5" fill={i === 1 ? 'var(--detail-accent,#3D8BD0)' : '#CBD5E1'} opacity={i === 1 ? 0.85 : 1} />
             </g>
           ))}
           <rect x="244" y="118" width="462" height="30" rx="6" fill="#F8FAFC" stroke="#DFE5ED" strokeWidth="1.5" />
@@ -120,7 +120,7 @@ function ScreenshotArt({ variant = 'client', dim = false }: { variant?: 'client'
             <g key={y}>
               <rect x="244" y={y} width="60" height="18" rx="4" fill="#E8F4FD" />
               <rect x="318" y={y + 4} width="210" height="10" rx="5" fill="#CBD5E1" />
-              <circle cx="566" cy={y + 9} r="5" fill="#12B76A" />
+              <circle cx="566" cy={y + 9} r="5" fill="var(--green-50,#12B76A)" />
               <rect x="580" y={y + 4} width="60" height="10" rx="5" fill="#E2E8F0" />
               <line x1="244" y1={y + 32} x2="706" y2={y + 32} stroke="#F0F2F5" strokeWidth="1.5" />
             </g>
@@ -251,7 +251,7 @@ export function KnowledgeArticleContent({ articleId, title, centered = false, ma
             meta.push(
               <>
                 {date}
-                {masthead.ago && <span className="ml-1 text-[#94A3B8]">({masthead.ago})</span>}
+                {masthead.ago && <span className="ml-1 text-[color:var(--detail-text-faint,#94A3B8)]">({masthead.ago})</span>}
               </>,
             );
           }
@@ -261,7 +261,7 @@ export function KnowledgeArticleContent({ articleId, title, centered = false, ma
           if (masthead.folder) {
             meta.push(
               <span className="inline-flex items-center gap-1">
-                <Folder size={12} className="text-[#94A3B8]" />
+                <Folder size={12} className="text-[color:var(--detail-text-faint,#94A3B8)]" />
                 {masthead.folder}
               </span>,
             );
@@ -273,7 +273,7 @@ export function KnowledgeArticleContent({ articleId, title, centered = false, ma
               <div className="mb-3">
                 <HeaderIdPill id={articleId} />
               </div>
-              <h1 className="text-[30px] font-bold leading-[1.22] tracking-[-0.015em] text-[#1E293B]">{title}</h1>
+              <h1 className="text-[30px] font-bold leading-[1.22] tracking-[-0.015em] text-[color:var(--page-text-color,#1E293B)]">{title}</h1>
               {/* At 24px the avatar reads as part of the author's NAME line rather than as a
                   block sitting beside two lines, so it pairs with the name and the meta line
                   indents to align under it. */}
@@ -281,15 +281,15 @@ export function KnowledgeArticleContent({ articleId, title, centered = false, ma
                   used to crowd onto this row too, which made three unrelated things compete for
                   the same line. */}
               <div className="mt-4 flex min-w-0 items-center gap-2">
-                <span className="flex size-6 flex-shrink-0 items-center justify-center rounded bg-[#3D8BD0] text-[10px] font-semibold text-white">
+                <span className="flex size-6 flex-shrink-0 items-center justify-center rounded bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] text-[10px] font-semibold text-[color:var(--on-fill,#fff)]">
                   {initials}
                 </span>
                 <span className="min-w-0">
-                  <span className="block truncate text-[13px] font-semibold leading-tight text-[#1E293B]">{masthead.author}</span>
-                  <span className="mt-0.5 flex flex-wrap items-center gap-x-1.5 text-[12px] leading-tight text-[#7B8FA5]">
+                  <span className="block truncate text-[13px] font-semibold leading-tight text-[color:var(--page-text-color,#1E293B)]">{masthead.author}</span>
+                  <span className="mt-0.5 flex flex-wrap items-center gap-x-1.5 text-[12px] leading-tight text-[color:var(--detail-text-muted,#7B8FA5)]">
                     {meta.map((m, i) => (
                       <span key={i} className="inline-flex items-center gap-1.5">
-                        {i > 0 && <span className="text-[#CBD5E1]">·</span>}
+                        {i > 0 && <span className="text-[color:var(--input-placeholder-color,#CBD5E1)]">·</span>}
                         {m}
                       </span>
                     ))}
@@ -300,7 +300,7 @@ export function KnowledgeArticleContent({ articleId, title, centered = false, ma
               {/* Readership on the left, reader actions on the right, in a rule-bounded strip
                   under the byline — the bar every reading site puts there, and the reason the
                   header reads as three calm rows instead of one crowded one. */}
-              <div className="mt-5 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-y border-[#E5E7EB] py-2.5">
+              <div className="mt-5 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-y border-[color:var(--detail-border,#E5E7EB)] py-2.5">
                 <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5">
                   {(() => {
                     const { totalRead, helpful, notHelpful } = masthead;
@@ -318,25 +318,25 @@ export function KnowledgeArticleContent({ articleId, title, centered = false, ma
                       tip: comments.length ? 'Read the discussion' : 'No comments yet — be the first',
                       onClick: () => onCommentsOpenChange?.(true),
                     });
-                    if (helpful != null) stats.push({ key: 'up', icon: ThumbsUp, value: helpful, label: 'helpful', color: '#067647', tip: `${helpful} readers found this helpful` });
-                    if (notHelpful != null) stats.push({ key: 'down', icon: ThumbsDown, value: notHelpful, label: 'not helpful', color: '#B42318', tip: `${notHelpful} readers did not find this helpful` });
+                    if (helpful != null) stats.push({ key: 'up', icon: ThumbsUp, value: helpful, label: 'helpful', color: 'var(--detail-tag-success-text,#067647)', tip: `${helpful} readers found this helpful` });
+                    if (notHelpful != null) stats.push({ key: 'down', icon: ThumbsDown, value: notHelpful, label: 'not helpful', color: 'var(--detail-tag-danger-text,#B42318)', tip: `${notHelpful} readers did not find this helpful` });
                     return stats.map((s) => (
                       <Tooltip key={s.key}>
                         <TooltipTrigger asChild>
                           {s.onClick ? (
                             <button
                               onClick={s.onClick}
-                              className="group/stat inline-flex items-center gap-1.5 rounded transition-colors hover:text-[#3D8BD0]"
+                              className="group/stat inline-flex items-center gap-1.5 rounded transition-colors hover:text-[color:var(--detail-accent,#3D8BD0)]"
                             >
-                              <s.icon size={14} className="flex-shrink-0 text-[#64748B] transition-colors group-hover/stat:text-[#3D8BD0]" />
-                              <span className="text-[13px] font-semibold tabular-nums text-[#64748B] transition-colors group-hover/stat:text-[#3D8BD0]">{s.value.toLocaleString()}</span>
-                              <span className="text-[12px] text-[#7B8FA5] underline-offset-4 transition-colors group-hover/stat:text-[#3D8BD0] group-hover/stat:underline">{s.label}</span>
+                              <s.icon size={14} className="flex-shrink-0 text-[color:var(--detail-text-secondary,#64748B)] transition-colors group-hover/stat:text-[color:var(--detail-accent,#3D8BD0)]" />
+                              <span className="text-[13px] font-semibold tabular-nums text-[color:var(--detail-text-secondary,#64748B)] transition-colors group-hover/stat:text-[color:var(--detail-accent,#3D8BD0)]">{s.value.toLocaleString()}</span>
+                              <span className="text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)] underline-offset-4 transition-colors group-hover/stat:text-[color:var(--page-link-color,#3D8BD0)] group-hover/stat:underline">{s.label}</span>
                             </button>
                           ) : (
                             <span className="inline-flex cursor-default items-center gap-1.5">
                               <s.icon size={14} style={{ color: s.color }} className="flex-shrink-0" />
                               <span className="text-[13px] font-semibold tabular-nums" style={{ color: s.color }}>{s.value.toLocaleString()}</span>
-                              <span className="text-[12px] text-[#7B8FA5]">{s.label}</span>
+                              <span className="text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">{s.label}</span>
                             </span>
                           )}
                         </TooltipTrigger>
@@ -351,9 +351,9 @@ export function KnowledgeArticleContent({ articleId, title, centered = false, ma
                     <TooltipTrigger asChild>
                       <button
                         onClick={() => window.print()}
-                        className="inline-flex h-8 w-8 items-center justify-center rounded border border-[#DFE5ED] bg-white transition-colors hover:bg-[#F5F7FA]"
+                        className="inline-flex h-8 w-8 items-center justify-center rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]"
                       >
-                        <Printer size={16} className="text-[#6b7280]" />
+                        <Printer size={16} className="text-[color:var(--detail-text-secondary,#6b7280)]" />
                       </button>
                     </TooltipTrigger>
                     <TooltipContent>Print</TooltipContent>
@@ -370,13 +370,13 @@ export function KnowledgeArticleContent({ articleId, title, centered = false, ma
             something somebody is being asked to do. */}
         {review?.assigned && (
           review.count === 0 ? (
-            <div className="mb-8 flex flex-wrap items-center gap-3 rounded-lg border border-[#F0DDB4] bg-[#FFFBF2] px-4 py-3">
-              <span className="flex size-9 flex-shrink-0 items-center justify-center rounded-lg bg-[#FCEFD5] text-[#B4690E]">
+            <div className="mb-8 flex flex-wrap items-center gap-3 rounded-lg border border-[color:var(--yellow-20,#F0DDB4)] bg-[color:var(--detail-tag-warning-bg,#FFFBF2)] px-4 py-3">
+              <span className="flex size-9 flex-shrink-0 items-center justify-center rounded-lg bg-[color:var(--detail-tag-warning-bg,#FCEFD5)] text-[color:var(--orange-80,#B4690E)]">
                 <ClipboardCheck size={18} />
               </span>
               <div className="min-w-0 flex-1">
-                <div className="text-[13px] font-semibold text-[#7C4A03]">You have been asked to review this article</div>
-                <div className="mt-0.5 text-[12px] text-[#A97917]">
+                <div className="text-[13px] font-semibold text-[color:var(--detail-tag-warning-text,#7C4A03)]">You have been asked to review this article</div>
+                <div className="mt-0.5 text-[12px] text-[color:var(--yellow-80,#A97917)]">
                   {[
                     review.scheduleType ? `${review.scheduleType} review` : 'Scheduled review',
                     review.gracePeriod ? `${review.gracePeriod} ${Number(review.gracePeriod) === 1 ? 'day' : 'days'} grace after the due date` : null,
@@ -385,7 +385,7 @@ export function KnowledgeArticleContent({ articleId, title, centered = false, ma
               </div>
               <button
                 onClick={review.onOpen}
-                className="inline-flex flex-shrink-0 items-center gap-1.5 rounded bg-[#3D8BD0] px-3.5 py-2 text-[12px] font-medium text-white transition-colors hover:bg-[#3179B8]"
+                className="inline-flex flex-shrink-0 items-center gap-1.5 rounded bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] px-3.5 py-2 text-[12px] font-medium text-[color:var(--on-fill,#fff)] transition-colors hover:bg-[color:var(--primary-button-hover-bg,#3179B8)] hover:[--on-fill:var(--primary-button-text,#fff)]"
               >
                 <MessageSquare size={14} />
                 Write a review
@@ -395,18 +395,18 @@ export function KnowledgeArticleContent({ articleId, title, centered = false, ma
             /* Done — confirm it and get out of the way, but keep a route back to the thread. */
             <button
               onClick={review.onOpen}
-              className="mb-8 flex w-full flex-wrap items-center gap-3 rounded-lg border border-[#BFE3D1] bg-[#F2FBF6] px-4 py-3 text-left transition-colors hover:border-[#12B76A]"
+              className="mb-8 flex w-full flex-wrap items-center gap-3 rounded-lg border border-[color:var(--detail-border,#BFE3D1)] bg-[color:var(--detail-tag-success-bg,#F2FBF6)] px-4 py-3 text-left transition-colors hover:border-[color:var(--green-50,#12B76A)]"
             >
-              <span className="flex size-9 flex-shrink-0 items-center justify-center rounded-lg bg-[#DCF5E7] text-[#067647]">
+              <span className="flex size-9 flex-shrink-0 items-center justify-center rounded-lg bg-[color:var(--detail-tag-success-bg,#DCF5E7)] text-[color:var(--detail-tag-success-text,#067647)]">
                 <CheckCircle size={18} />
               </span>
               <span className="min-w-0 flex-1">
-                <span className="block text-[13px] font-semibold text-[#065F46]">Thanks — you have reviewed this article</span>
-                <span className="mt-0.5 block text-[12px] text-[#4C8A6C]">
+                <span className="block text-[13px] font-semibold text-[color:var(--detail-tag-success-text,#065F46)]">Thanks — you have reviewed this article</span>
+                <span className="mt-0.5 block text-[12px] text-[color:var(--teal-70,#4C8A6C)]">
                   {review.count} {review.count === 1 ? 'review' : 'reviews'} on this article
                 </span>
               </span>
-              <ChevronRight size={16} className="flex-shrink-0 text-[#4C8A6C]" />
+              <ChevronRight size={16} className="flex-shrink-0 text-[color:var(--teal-70,#4C8A6C)]" />
             </button>
           )
         )}
@@ -424,13 +424,13 @@ export function KnowledgeArticleContent({ articleId, title, centered = false, ma
           switch (b.kind) {
             case 'h':
               // scroll-mt keeps a jumped-to heading off the very top edge of the scroll container.
-              return <h2 key={i} id={`art-sec-${i}`} className={`${heading} scroll-mt-6 font-semibold text-[#1E293B] first:mt-0`}>{b.text}</h2>;
+              return <h2 key={i} id={`art-sec-${i}`} className={`${heading} scroll-mt-6 font-semibold text-[color:var(--page-text-color,#1E293B)] first:mt-0`}>{b.text}</h2>;
             case 'steps':
               return (
                 <ol key={i} className={centered ? 'mb-5 space-y-3' : 'mb-4 space-y-2'}>
                   {b.items!.map((it, j) => (
-                    <li key={j} className={`flex gap-2.5 ${body} text-[#364658]`}>
-                      <span className={`flex flex-shrink-0 items-center justify-center rounded-full bg-[#EBF5FF] font-semibold text-[#3D8BD0] ${centered ? 'mt-[3px] size-[21px] text-[12px]' : 'mt-[1px] size-[18px] text-[11px]'}`}>{j + 1}</span>
+                    <li key={j} className={`flex gap-2.5 ${body} text-[color:var(--detail-text,#364658)]`}>
+                      <span className={`flex flex-shrink-0 items-center justify-center rounded-full bg-[color:var(--detail-pill-bg,#EBF5FF)] font-semibold text-[color:var(--detail-accent,#3D8BD0)] ${centered ? 'mt-[3px] size-[21px] text-[12px]' : 'mt-[1px] size-[18px] text-[11px]'}`}>{j + 1}</span>
                       <span className="min-w-0">{it}</span>
                     </li>
                   ))}
@@ -440,8 +440,8 @@ export function KnowledgeArticleContent({ articleId, title, centered = false, ma
               return (
                 <ul key={i} className={centered ? 'mb-5 space-y-2.5' : 'mb-4 space-y-1.5'}>
                   {b.items!.map((it, j) => (
-                    <li key={j} className={`flex gap-2.5 ${body} text-[#364658]`}>
-                      <span className={`size-1.5 flex-shrink-0 rounded-full bg-[#CBD5E1] ${centered ? 'mt-[10px]' : 'mt-[7px]'}`} />
+                    <li key={j} className={`flex gap-2.5 ${body} text-[color:var(--detail-text,#364658)]`}>
+                      <span className={`size-1.5 flex-shrink-0 rounded-full bg-[color:var(--border-color-hover,#CBD5E1)] ${centered ? 'mt-[10px]' : 'mt-[7px]'}`} />
                       <span className="min-w-0">{it}</span>
                     </li>
                   ))}
@@ -449,35 +449,35 @@ export function KnowledgeArticleContent({ articleId, title, centered = false, ma
               );
             case 'note':
               return (
-                <div key={i} className={`rounded border-l-2 border-[#3D8BD0] bg-[#F5F9FD] text-[#364658] ${body} ${centered ? 'mb-5 px-4 py-3.5' : 'mb-4 px-3.5 py-3'}`}>
+                <div key={i} className={`rounded border-l-2 border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--detail-surface,#F5F9FD)] text-[color:var(--detail-text,#364658)] ${body} ${centered ? 'mb-5 px-4 py-3.5' : 'mb-4 px-3.5 py-3'}`}>
                   {b.text}
                 </div>
               );
             case 'warn':
               return (
-                <div key={i} className={`rounded border-l-2 border-[#F59E0B] bg-[#FFFBEB] text-[#7C4A03] ${body} ${centered ? 'mb-5 px-4 py-3.5' : 'mb-4 px-3.5 py-3'}`}>
+                <div key={i} className={`rounded border-l-2 border-[color:var(--yellow-60,#F59E0B)] bg-[color:var(--detail-tag-warning-bg,#FFFBEB)] text-[color:var(--detail-tag-warning-text,#7C4A03)] ${body} ${centered ? 'mb-5 px-4 py-3.5' : 'mb-4 px-3.5 py-3'}`}>
                   {b.text}
                 </div>
               );
             case 'code':
               return (
-                <pre key={i} className="mb-4 overflow-x-auto rounded bg-[#1E293B] px-3.5 py-3 font-mono text-[12px] leading-relaxed text-[#E2E8F0]">{b.text}</pre>
+                <pre key={i} className="mb-4 overflow-x-auto rounded bg-[color:var(--tooltip-background-color,#1E293B)] px-3.5 py-3 font-mono text-[12px] leading-relaxed text-[color:var(--input-placeholder-color,#E2E8F0)]">{b.text}</pre>
               );
             case 'image':
               return (
                 <figure key={i} className="mb-5 mt-1">
                   <button
                     onClick={() => setLightbox({ caption: b.caption, art: b.art })}
-                    className="group relative block w-full overflow-hidden rounded-lg border border-[#E5E7EB] bg-[#F8FAFC] transition-colors hover:border-[#3D8BD0]"
+                    className="group relative block w-full overflow-hidden rounded-lg border border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--detail-surface,#F8FAFC)] transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)]"
                     aria-label="Open image"
                   >
                     <ScreenshotArt variant={b.art ?? 'client'} />
                     {/* Zoom affordance — appears on hover so the still stays clean at rest */}
-                    <span className="pointer-events-none absolute right-3 top-3 inline-flex items-center gap-1.5 rounded bg-[#0F172A]/75 px-2 py-1 text-[11px] font-medium text-white opacity-0 backdrop-blur-sm transition-opacity group-hover:opacity-100">
+                    <span className="pointer-events-none absolute right-3 top-3 inline-flex items-center gap-1.5 rounded bg-[color:var(--tooltip-background-color,#0F172A)]/75 px-2 py-1 text-[11px] font-medium text-[color:var(--on-fill,#fff)] opacity-0 backdrop-blur-sm transition-opacity group-hover:opacity-100">
                       <Maximize2 size={12} /> Click to enlarge
                     </span>
                   </button>
-                  {b.caption && <figcaption className={`mt-2 leading-relaxed text-[#7B8FA5] ${caption}`}>{b.caption}</figcaption>}
+                  {b.caption && <figcaption className={`mt-2 leading-relaxed text-[color:var(--detail-text-muted,#7B8FA5)] ${caption}`}>{b.caption}</figcaption>}
                 </figure>
               );
             case 'video':
@@ -486,17 +486,17 @@ export function KnowledgeArticleContent({ articleId, title, centered = false, ma
               return (
                 <div key={i} className="mb-4 overflow-x-auto">
                   <table className="w-full min-w-[520px]">
-                    <thead className="border-b border-[#e5e7eb]">
+                    <thead className="border-b border-[color:var(--detail-border,#e5e7eb)]">
                       <tr>
-                        <th className="w-[38%] px-3 py-2 text-left text-[12px] font-semibold tracking-wider text-[#364658]">Message</th>
-                        <th className="px-3 py-2 text-left text-[12px] font-semibold tracking-wider text-[#364658]">What to do</th>
+                        <th className="w-[38%] px-3 py-2 text-left text-[12px] font-semibold tracking-wider text-[color:var(--detail-text,#364658)]">Message</th>
+                        <th className="px-3 py-2 text-left text-[12px] font-semibold tracking-wider text-[color:var(--detail-text,#364658)]">What to do</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-[#e5e7eb]">
+                    <tbody className="divide-y divide-[color:var(--detail-border,#e5e7eb)]">
                       {b.rows!.map(([k, v]) => (
                         <tr key={k}>
-                          <td className={`px-3 py-2.5 align-top font-medium text-[#364658] ${centered ? 'text-[14px]' : 'text-[13px]'}`}>{k}</td>
-                          <td className={`px-3 py-2.5 align-top leading-relaxed text-[#364658] ${centered ? 'text-[14px]' : 'text-[13px]'}`}>{v}</td>
+                          <td className={`px-3 py-2.5 align-top font-medium text-[color:var(--detail-text,#364658)] ${centered ? 'text-[14px]' : 'text-[13px]'}`}>{k}</td>
+                          <td className={`px-3 py-2.5 align-top leading-relaxed text-[color:var(--detail-text,#364658)] ${centered ? 'text-[14px]' : 'text-[13px]'}`}>{v}</td>
                         </tr>
                       ))}
                     </tbody>
@@ -504,20 +504,20 @@ export function KnowledgeArticleContent({ articleId, title, centered = false, ma
                 </div>
               );
             default:
-              return <p key={i} className={`text-[#364658] ${body} ${centered ? 'mb-5' : 'mb-4'}`}>{b.text}</p>;
+              return <p key={i} className={`text-[color:var(--detail-text,#364658)] ${body} ${centered ? 'mb-5' : 'mb-4'}`}>{b.text}</p>;
           }
         })}
 
         {/* Feedback — closes the article, like the live Knowledge page */}
-        <div className="mt-8 border-t border-[#E5E7EB] pt-5">
-          <div className="mb-2.5 text-[13px] text-[#7B8FA5]">Was this article helpful?</div>
+        <div className="mt-8 border-t border-[color:var(--detail-border,#E5E7EB)] pt-5">
+          <div className="mb-2.5 text-[13px] text-[color:var(--detail-text-muted,#7B8FA5)]">Was this article helpful?</div>
           <div className="flex flex-wrap items-center gap-2">
             <button
               onClick={() => castVote('up')}
               className={`inline-flex items-center gap-1.5 rounded border px-3.5 py-2 text-[13px] font-medium transition-colors ${
                 vote === 'up'
-                  ? 'border-[#12B76A] bg-[#ECFDF3] text-[#067647]'
-                  : 'border-[#DFE5ED] bg-white text-[#364658] hover:border-[#12B76A] hover:bg-[#ECFDF3] hover:text-[#067647]'
+                  ? 'border-[color:var(--green-50,#12B76A)] bg-[color:var(--detail-tag-success-bg,#ECFDF3)] text-[color:var(--detail-tag-success-text,#067647)]'
+                  : 'border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text,#364658)] hover:border-[color:var(--green-50,#12B76A)] hover:bg-[color:var(--detail-tag-success-bg,#ECFDF3)] hover:text-[color:var(--detail-tag-success-text,#067647)]'
               }`}
             >
               <ThumbsUp size={15} />
@@ -527,14 +527,14 @@ export function KnowledgeArticleContent({ articleId, title, centered = false, ma
               onClick={() => castVote('down')}
               className={`inline-flex items-center gap-1.5 rounded border px-3.5 py-2 text-[13px] font-medium transition-colors ${
                 vote === 'down'
-                  ? 'border-[#F04438] bg-[#FEF3F2] text-[#B42318]'
-                  : 'border-[#DFE5ED] bg-white text-[#364658] hover:border-[#F04438] hover:bg-[#FEF3F2] hover:text-[#B42318]'
+                  ? 'border-[color:var(--red-60,#F04438)] bg-[color:var(--detail-tag-danger-bg,#FEF3F2)] text-[color:var(--detail-tag-danger-text,#B42318)]'
+                  : 'border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text,#364658)] hover:border-[color:var(--red-60,#F04438)] hover:bg-[color:var(--detail-tag-danger-bg,#FEF3F2)] hover:text-[color:var(--detail-tag-danger-text,#B42318)]'
               }`}
             >
               <ThumbsDown size={15} />
               Not Helpful
             </button>
-            {vote && <span className="text-[12px] text-[#7B8FA5]">Thanks for your feedback.</span>}
+            {vote && <span className="text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">Thanks for your feedback.</span>}
           </div>
 
         </div>
@@ -559,16 +559,16 @@ export function KnowledgeArticleContent({ articleId, title, centered = false, ma
           <div className="relative w-full max-w-[980px]" onClick={(e) => e.stopPropagation()}>
             <button
               onClick={() => setLightbox(null)}
-              className="absolute -top-11 right-0 flex size-8 items-center justify-center rounded text-white/80 transition-colors hover:bg-white/10 hover:text-white"
+              className="absolute -top-11 right-0 flex size-8 items-center justify-center rounded text-[color:var(--on-fill,#fff)]/80 transition-colors hover:bg-[color:var(--page-background-color,#fff)]/10 hover:text-[color:var(--on-fill,#fff)]"
               aria-label="Close"
             >
               <X size={18} />
             </button>
             {/* Images only — video plays inline in its own figure, not here. */}
-            <div className="overflow-hidden rounded-lg bg-white shadow-2xl">
+            <div className="overflow-hidden rounded-lg bg-[color:var(--page-background-color,#fff)] shadow-2xl">
               <ScreenshotArt variant={lightbox.art ?? 'client'} />
             </div>
-            {lightbox.caption && <div className="mt-3 text-center text-[12px] text-white/80">{lightbox.caption}</div>}
+            {lightbox.caption && <div className="mt-3 text-center text-[12px] text-[color:var(--on-fill,#fff)]/80">{lightbox.caption}</div>}
           </div>
         </div>
       )}

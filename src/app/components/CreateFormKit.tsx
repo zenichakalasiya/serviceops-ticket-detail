@@ -17,7 +17,7 @@ import { EditorFormattingRow, RichComposerArea } from './EditorToolbar';
 
 /** The product's 32px input at the 4px radius the detail pages use. */
 export const inputCls = formInputCls.replace('rounded-md', 'rounded');
-export const thCls = 'whitespace-nowrap px-4 py-2 text-left text-[12px] font-semibold tracking-wider text-[#364658]';
+export const thCls = 'whitespace-nowrap px-4 py-2 text-left text-[12px] font-semibold tracking-wider text-[color:var(--detail-text,#364658)]';
 
 export interface ShellAction { label: string; onClick: () => void; primary?: boolean }
 
@@ -31,20 +31,20 @@ export function SplitCta({ options, up, full }: { options: ShellAction[]; /** Op
   return (
     <div className={'relative flex ' + (full ? 'w-full' : '')}>
       <button type="button" onClick={cur.onClick}
-        className={'h-8 rounded-l bg-[#3D8BD0] px-3 text-[12px] font-medium text-white transition-colors hover:bg-[#3478B5] ' + (full ? 'flex-1' : '')}>{cur.label}</button>
+        className={'h-8 rounded-l bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] px-3 text-[12px] font-medium text-[color:var(--on-fill,#fff)] transition-colors hover:bg-[color:var(--primary-button-hover-bg,#3478B5)] hover:[--on-fill:var(--primary-button-text,#fff)] ' + (full ? 'flex-1' : '')}>{cur.label}</button>
       <button type="button" aria-label="More save options" aria-expanded={open} onClick={() => setOpen((o) => !o)}
-        className="flex h-8 w-8 items-center justify-center rounded-r border-l border-white/30 bg-[#3D8BD0] text-white transition-colors hover:bg-[#3478B5]">
+        className="flex h-8 w-8 items-center justify-center rounded-r border-l border-white/30 bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] text-[color:var(--on-fill,#fff)] transition-colors hover:bg-[color:var(--primary-button-hover-bg,#3478B5)] hover:[--on-fill:var(--primary-button-text,#fff)]">
         <ChevronDown size={14} />
       </button>
       {open && (
         <>
           <div className="fixed inset-0 z-[9998]" onClick={() => setOpen(false)} />
-          <div className={'absolute right-0 z-[9999] w-[200px] rounded-lg border border-[#DFE5ED] bg-white py-1 shadow-lg ' + (up ? 'bottom-full mb-1' : 'top-full mt-1')}>
+          <div className={'absolute right-0 z-[9999] w-[200px] rounded-lg border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--dropdown-background,#fff)] py-1 shadow-lg ' + (up ? 'bottom-full mb-1' : 'top-full mt-1')}>
             {options.map((o, i) => (
               <button key={o.label} type="button" onClick={() => { setPick(i); setOpen(false); }}
-                className="flex w-full items-center gap-2 px-3 py-2 text-left text-[13px] text-[#364658] hover:bg-[#F5F7FA]">
+                className="flex w-full items-center gap-2 px-3 py-2 text-left text-[13px] text-[color:var(--detail-text,#364658)] hover:bg-[color:var(--detail-surface,#F5F7FA)]">
                 <span className="min-w-0 flex-1">{o.label}</span>
-                {i === pick && <Check size={14} className="text-[#3D8BD0]" />}
+                {i === pick && <Check size={14} className="text-[color:var(--detail-accent,#3D8BD0)]" />}
               </button>
             ))}
           </div>
@@ -75,23 +75,23 @@ export function CreatePageShell({ title, onBack, error, actions, split, children
   embedded?: boolean;
 }) {
   return (
-    <div className={embedded ? 'relative flex h-full flex-col bg-white' : `fixed inset-x-0 bottom-0 z-[9000] flex flex-col bg-white ${fullScreen ? 'top-0' : 'top-[56px]'}`}>
-      <div className="flex flex-shrink-0 items-center gap-2 border-b border-[#DFE5ED] px-4 py-3">
-        <button type="button" onClick={onBack} title="Back" className="-ml-1.5 flex size-[30px] flex-shrink-0 items-center justify-center rounded text-[#7B8FA5] transition-colors hover:bg-[#EEF2F6] hover:text-[#364658]">
+    <div className={embedded ? 'relative flex h-full flex-col bg-[color:var(--page-background-color,#fff)]' : `fixed inset-x-0 bottom-0 z-[9000] flex flex-col bg-[color:var(--page-background-color,#fff)] ${fullScreen ? 'top-0' : 'top-[56px]'}`}>
+      <div className="flex flex-shrink-0 items-center gap-2 border-b border-[color:var(--detail-border,#DFE5ED)] px-4 py-3">
+        <button type="button" onClick={onBack} title="Back" className="-ml-1.5 flex size-[30px] flex-shrink-0 items-center justify-center rounded text-[color:var(--detail-text-muted,#7B8FA5)] transition-colors hover:bg-[color:var(--detail-segment-active-bg,#EEF2F6)] hover:text-[color:var(--detail-text,#364658)]">
           <ArrowLeft size={16} />
         </button>
-        <h1 className="truncate text-[16px] font-medium text-[#364658]">{title}</h1>
+        <h1 className="truncate text-[16px] font-medium text-[color:var(--detail-text,#364658)]">{title}</h1>
         <div className="ml-auto flex flex-shrink-0 items-center gap-2.5">
-          {error && <span className="text-[12px] text-[#F25C4E]">{error}</span>}
-          <button type="button" onClick={onBack} className="rounded border border-[#DFE5ED] bg-white px-3 py-1.5 text-[12px] font-medium text-[#7B8FA5] transition-colors hover:bg-[#F9FAFB] hover:text-[#364658]">Cancel</button>
+          {error && <span className="text-[12px] text-[color:var(--red-50,#F25C4E)]">{error}</span>}
+          <button type="button" onClick={onBack} className="rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-3 py-1.5 text-[12px] font-medium text-[color:var(--detail-text-muted,#7B8FA5)] transition-colors hover:bg-[color:var(--detail-surface,#F9FAFB)] hover:text-[color:var(--detail-text,#364658)]">Cancel</button>
           {actions.map((a) => (
             <button
               key={a.label}
               type="button"
               onClick={a.onClick}
               className={a.primary
-                ? 'rounded bg-[#3D8BD0] px-3 py-1.5 text-[12px] font-medium text-white transition-colors hover:bg-[#3478B5]'
-                : 'rounded border border-[#DFE5ED] bg-white px-3 py-1.5 text-[12px] font-medium text-[#364658] transition-colors hover:bg-[#F9FAFB]'}
+                ? 'rounded bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] px-3 py-1.5 text-[12px] font-medium text-[color:var(--on-fill,#fff)] transition-colors hover:bg-[color:var(--primary-button-hover-bg,#3478B5)] hover:[--on-fill:var(--primary-button-text,#fff)]'
+                : 'rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-3 py-1.5 text-[12px] font-medium text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F9FAFB)]'}
             >{a.label}</button>
           ))}
           {split && <SplitCta options={split} />}
@@ -122,8 +122,8 @@ export function Section({ title, sub, marker, children }: { title: string; sub?:
   return (
     <section data-section-title={marker ?? title}>
       <div className="mb-4">
-        <h2 className="text-[15px] font-semibold text-[#364658]">{title}</h2>
-        {sub && <p className="mt-px text-[12px] text-[#7B8FA5]">{sub}</p>}
+        <h2 className="text-[15px] font-semibold text-[color:var(--detail-text,#364658)]">{title}</h2>
+        {sub && <p className="mt-px text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">{sub}</p>}
       </div>
       {children}
     </section>
@@ -143,7 +143,7 @@ export function FormField({ label, required, error, hint, wide, action, children
         ? <div className="flex items-start justify-between gap-2"><FieldLabel required={required}>{label}</FieldLabel><div className="-mt-1 flex-shrink-0">{action}</div></div>
         : <FieldLabel required={required}>{label}</FieldLabel>}
       {children}
-      {hint && !error && <p className="mt-1 text-[12px] text-[#7B8FA5]">{hint}</p>}
+      {hint && !error && <p className="mt-1 text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">{hint}</p>}
       <ErrorText>{error}</ErrorText>
     </div>
   );
@@ -163,8 +163,8 @@ export function Pills<T extends string>({ value, options, onChange, disabled }: 
 /** Description-style text: the composer's own formatting row over its rich typing surface. */
 export function RichTextField({ value, onChange, placeholder, tall, invalid }: { value: string; onChange: (v: string) => void; placeholder?: string; tall?: boolean; invalid?: boolean }) {
   return (
-    <div className={`rounded border bg-white focus-within:border-[#3D8BD0] focus-within:ring-1 focus-within:ring-[#3D8BD0] ${invalid ? 'border-[#F25C4E]' : 'border-[#DFE5ED]'}`}>
-      <EditorFormattingRow className="relative flex flex-wrap items-center gap-0.5 rounded-t border-b border-[#EEF1F4] bg-[#F9FAFB] px-2 py-1" />
+    <div className={`rounded border bg-[color:var(--page-background-color,#fff)] focus-within:border-[color:var(--detail-accent,#3D8BD0)] focus-within:ring-1 focus-within:ring-[color:var(--detail-accent,#3D8BD0)] ${invalid ? 'border-[color:var(--red-50,#F25C4E)]' : 'border-[color:var(--detail-border,#DFE5ED)]'}`}>
+      <EditorFormattingRow className="relative flex flex-wrap items-center gap-0.5 rounded-t border-b border-[color:var(--detail-border-soft,#EEF1F4)] bg-[color:var(--detail-surface,#F9FAFB)] px-2 py-1" />
       <div className={`px-3 py-2 ${tall ? '[&>div]:!min-h-[320px]' : '[&>div]:!min-h-[96px]'}`}>
         <RichComposerArea value={value} onChange={onChange} placeholder={placeholder ?? 'Write a description'} />
       </div>
@@ -193,20 +193,20 @@ export function FilesField({ files, onChange, invalid }: { files: PickedFile[]; 
         onDragOver={(e) => { e.preventDefault(); setOver(true); }}
         onDragLeave={() => setOver(false)}
         onDrop={(e) => { e.preventDefault(); setOver(false); add(e.dataTransfer.files); }}
-        className={`flex w-full items-center justify-center gap-2 rounded border border-dashed px-3 py-3 text-[12px] transition-colors ${over ? 'border-[#3D8BD0] bg-[#EBF5FF] text-[#3D8BD0]' : invalid ? 'border-[#F25C4E] text-[#64748B]' : 'border-[#CBD5E1] text-[#64748B] hover:border-[#3D8BD0] hover:bg-[#F8FBFE]'}`}
+        className={`flex w-full items-center justify-center gap-2 rounded border border-dashed px-3 py-3 text-[12px] transition-colors ${over ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--detail-pill-bg,#EBF5FF)] text-[color:var(--detail-accent,#3D8BD0)]' : invalid ? 'border-[color:var(--red-50,#F25C4E)] text-[color:var(--detail-text-secondary,#64748B)]' : 'border-[color:var(--detail-border,#CBD5E1)] text-[color:var(--detail-text-secondary,#64748B)] hover:border-[color:var(--detail-accent,#3D8BD0)] hover:bg-[color:var(--detail-surface,#F8FBFE)]'}`}
       >
-        <Upload size={15} className="text-[#7B8FA5]" />
-        Drop files here or <span className="font-medium text-[#3D8BD0]">browse</span>
+        <Upload size={15} className="text-[color:var(--detail-text-muted,#7B8FA5)]" />
+        Drop files here or <span className="font-medium text-[color:var(--detail-accent,#3D8BD0)]">browse</span>
       </button>
       <input ref={ref} type="file" multiple className="hidden" onChange={(e) => { add(e.target.files); e.target.value = ''; }} />
       {files.length > 0 && (
         <div className="mt-2 flex flex-wrap gap-2">
           {files.map((f) => (
-            <span key={f.name} className="inline-flex max-w-full items-center gap-1.5 rounded border border-[#DFE5ED] bg-[#F9FAFB] py-1 pl-2 pr-1 text-[12px] text-[#364658]">
-              <Paperclip size={12} className="flex-shrink-0 text-[#7B8FA5]" />
+            <span key={f.name} className="inline-flex max-w-full items-center gap-1.5 rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--detail-surface,#F9FAFB)] py-1 pl-2 pr-1 text-[12px] text-[color:var(--detail-text,#364658)]">
+              <Paperclip size={12} className="flex-shrink-0 text-[color:var(--detail-text-muted,#7B8FA5)]" />
               <span className="truncate">{f.name}</span>
-              <span className="flex-shrink-0 text-[#7B8FA5]">{fmtSize(f.size)}</span>
-              <button type="button" title="Remove" onClick={() => onChange(files.filter((x) => x.name !== f.name))} className="flex size-5 flex-shrink-0 items-center justify-center rounded text-[#7B8FA5] hover:bg-[#EEF2F6] hover:text-[#364658]"><X size={12} /></button>
+              <span className="flex-shrink-0 text-[color:var(--detail-text-muted,#7B8FA5)]">{fmtSize(f.size)}</span>
+              <button type="button" title="Remove" onClick={() => onChange(files.filter((x) => x.name !== f.name))} className="flex size-5 flex-shrink-0 items-center justify-center rounded text-[color:var(--detail-text-muted,#7B8FA5)] hover:bg-[color:var(--detail-segment-active-bg,#EEF2F6)] hover:text-[color:var(--detail-text,#364658)]"><X size={12} /></button>
             </span>
           ))}
         </div>
@@ -222,22 +222,22 @@ export function TargetBox({ title, count, addLabel, onAdd, addReason, invalid, e
   emptyArt: React.ReactNode; emptyText: React.ReactNode; children: React.ReactNode; required?: boolean;
 }) {
   return (
-    <div className={`overflow-hidden rounded-lg border ${invalid ? 'border-[#F25C4E]' : 'border-[#E5E7EB]'}`}>
-      <div className="flex min-h-[48px] items-center gap-3 border-b border-[#EEF1F4] bg-[#F6F9FC] px-4 py-2">
-        <span className="text-[13px] font-semibold text-[#364658]">{title}{required && <span className="text-[#F25C4E]"> *</span>} <span className="ml-1 rounded-sm bg-[#EEF2F6] px-1.5 py-0.5 text-[11px] font-medium text-[#64748B]">{count}</span></span>
+    <div className={`overflow-hidden rounded-lg border ${invalid ? 'border-[color:var(--red-50,#F25C4E)]' : 'border-[color:var(--detail-border,#E5E7EB)]'}`}>
+      <div className="flex min-h-[48px] items-center gap-3 border-b border-[color:var(--detail-border-soft,#EEF1F4)] bg-[color:var(--detail-surface,#F6F9FC)] px-4 py-2">
+        <span className="text-[13px] font-semibold text-[color:var(--detail-text,#364658)]">{title}{required && <span className="text-[color:var(--red-50,#F25C4E)]"> *</span>} <span className="ml-1 rounded-sm bg-[color:var(--detail-segment-active-bg,#EEF2F6)] px-1.5 py-0.5 text-[11px] font-medium text-[color:var(--detail-text-secondary,#64748B)]">{count}</span></span>
         {count > 0 && (
-          <button type="button" onClick={onAdd} className="ml-auto inline-flex h-8 items-center gap-1.5 rounded border border-[#DFE5ED] bg-white px-3 text-[13px] font-medium text-[#364658] transition-colors hover:bg-[#F5F7FA]"><Plus size={14} /> {addLabel}</button>
+          <button type="button" onClick={onAdd} className="ml-auto inline-flex h-8 items-center gap-1.5 rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-3 text-[13px] font-medium text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]"><Plus size={14} /> {addLabel}</button>
         )}
       </div>
       {count === 0 ? (
         <div className="flex flex-col items-center px-4 pb-6 pt-4 text-center">
           {emptyArt}
-          <p className="mt-2 max-w-[560px] text-[13px] leading-[1.55] text-[#64748B]">{emptyText}</p>
+          <p className="mt-2 max-w-[560px] text-[13px] leading-[1.55] text-[color:var(--detail-text-secondary,#64748B)]">{emptyText}</p>
           <button
             type="button"
             disabled={!!addReason}
             onClick={onAdd}
-            className="mt-4 inline-flex h-8 items-center gap-1.5 rounded bg-[#3D8BD0] px-3.5 text-[13px] font-medium text-white transition-colors hover:bg-[#3478B5] disabled:cursor-not-allowed disabled:opacity-50"
+            className="mt-4 inline-flex h-8 items-center gap-1.5 rounded bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] px-3.5 text-[13px] font-medium text-[color:var(--on-fill,#fff)] transition-colors hover:bg-[color:var(--primary-button-hover-bg,#3478B5)] hover:[--on-fill:var(--primary-button-text,#fff)] disabled:cursor-not-allowed disabled:opacity-50"
           ><Plus size={14} /> {addLabel}</button>
         </div>
       ) : <div className="overflow-x-auto">{children}</div>}
@@ -248,9 +248,9 @@ export function TargetBox({ title, count, addLabel, onAdd, addReason, invalid, e
 /** "12 online · 2 offline" — the agent dots the endpoint rows use. */
 export function AgentSplit({ online, offline }: { online: number; offline: number }) {
   return (
-    <span className="flex items-center gap-3 text-[13px] text-[#64748B]">
-      <span className="inline-flex items-center gap-1.5"><span className="size-2 rounded-full bg-[#22C55E]" />{online} online</span>
-      {offline > 0 && <span className="inline-flex items-center gap-1.5"><span className="size-2 rounded-full bg-[#F59E0B]" />{offline} offline</span>}
+    <span className="flex items-center gap-3 text-[13px] text-[color:var(--detail-text-secondary,#64748B)]">
+      <span className="inline-flex items-center gap-1.5"><span className="size-2 rounded-full bg-[color:var(--green-50,#22C55E)]" />{online} online</span>
+      {offline > 0 && <span className="inline-flex items-center gap-1.5"><span className="size-2 rounded-full bg-[color:var(--yellow-60-fill,#F59E0B)]" />{offline} offline</span>}
     </span>
   );
 }
@@ -258,7 +258,7 @@ export function AgentSplit({ online, offline }: { online: number; offline: numbe
 /** The Actions column's delete — always visible on every added row, as the product shows it, red on hover. */
 export function RemoveBtn({ onClick }: { onClick: () => void }) {
   return (
-    <button type="button" title="Remove" aria-label="Remove" onClick={onClick} className="inline-flex size-7 items-center justify-center rounded text-[#7B8FA5] transition-colors hover:bg-[#FEF2F2] hover:text-[#DC2626]"><Trash2 size={15} /></button>
+    <button type="button" title="Remove" aria-label="Remove" onClick={onClick} className="inline-flex size-7 items-center justify-center rounded text-[color:var(--detail-text-muted,#7B8FA5)] transition-colors hover:bg-[color:var(--detail-tag-danger-bg,#FEF2F2)] hover:text-[color:var(--detail-tag-danger-text,#DC2626)]"><Trash2 size={15} /></button>
   );
 }
 
@@ -276,8 +276,8 @@ function Art({ children }: { children: React.ReactNode }) {
 /** The blue "+" badge the add-something pictures share. */
 const PlusBadge = ({ x, y }: { x: number; y: number }) => (
   <>
-    <circle cx={x} cy={y} r="11" fill="#FFFFFF" stroke="#3D8BD0" strokeWidth="2.25" />
-    <path d={`M${x} ${y - 5} V${y + 5} M${x - 5} ${y} H${x + 5}`} stroke="#3D8BD0" strokeWidth="2.25" strokeLinecap="round" />
+    <circle cx={x} cy={y} r="11" fill="#FFFFFF" stroke="var(--blue-50,#3D8BD0)" strokeWidth="2.25" />
+    <path d={`M${x} ${y - 5} V${y + 5} M${x - 5} ${y} H${x + 5}`} stroke="var(--blue-50,#3D8BD0)" strokeWidth="2.25" strokeLinecap="round" />
   </>
 );
 
@@ -292,9 +292,9 @@ export function EmptyEndpointsArt() {
       <path d="M66 81 H84 M75 74 V81" stroke="#CBD5E1" strokeWidth="1.75" strokeLinecap="round" />
       <rect x="56" y="44" width="20" height="2.4" rx="1.2" fill="#E2E8F0" />
       <rect x="56" y="50" width="30" height="2.4" rx="1.2" fill="#EEF2F6" />
-      <circle cx="108" cy="62" r="13" fill="#FFFFFF" stroke="#3D8BD0" strokeWidth="2.25" />
-      <path d="M117.5 71.5 L126 80" stroke="#3D8BD0" strokeWidth="3" strokeLinecap="round" />
-      <path d="M103.5 57.5 L112.5 66.5 M112.5 57.5 L103.5 66.5" stroke="#9DC3E8" strokeWidth="2" strokeLinecap="round" />
+      <circle cx="108" cy="62" r="13" fill="#FFFFFF" stroke="var(--blue-50,#3D8BD0)" strokeWidth="2.25" />
+      <path d="M117.5 71.5 L126 80" stroke="var(--blue-50,#3D8BD0)" strokeWidth="3" strokeLinecap="round" />
+      <path d="M103.5 57.5 L112.5 66.5 M112.5 57.5 L103.5 66.5" stroke="var(--blue-20,#9DC3E8)" strokeWidth="2" strokeLinecap="round" />
     </Art>
   );
 }
@@ -420,8 +420,8 @@ export function EmptyConditionsArt() {
         <text x="51" y="42.5" fill="#364658">Priority</text>
         <rect x="84" y="34" width="15" height="12" rx="2.5" fill="#F8FAFC" stroke="#CBD5E1" strokeWidth="1" />
         <text x="88.5" y="42.5" fill="#364658">is</text>
-        <rect x="102" y="34" width="26" height="12" rx="2.5" fill="#EBF5FF" stroke="#9DC3E8" strokeWidth="1" />
-        <text x="106" y="42.5" fill="#3D8BD0">High</text>
+        <rect x="102" y="34" width="26" height="12" rx="2.5" fill="#EBF5FF" stroke="var(--blue-20,#9DC3E8)" strokeWidth="1" />
+        <text x="106" y="42.5" fill="var(--blue-50,#3D8BD0)">High</text>
         <text x="21" y="66" fill="#B6C2D1">And</text>
       </g>
       <rect x="47" y="58" width="34" height="12" rx="2.5" fill="#FFFFFF" stroke="#CBD5E1" strokeWidth="1" strokeDasharray="3 2.5" />
@@ -446,4 +446,4 @@ export function EmptyColumnsArt() {
 }
 
 /** A plain document glyph for file-like rows. */
-export const DocGlyph = () => <FileText size={15} className="flex-shrink-0 text-[#7B8FA5]" />;
+export const DocGlyph = () => <FileText size={15} className="flex-shrink-0 text-[color:var(--detail-text-muted,#7B8FA5)]" />;

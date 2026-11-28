@@ -103,7 +103,7 @@ export function PortalBrandingPanel() {
 
             {helpKind === 'url' ? (
               <div className="mt-4">
-                <p className="mb-1 text-[12px] text-[#7B8FA5]">URL <span className="text-[#EF4444]">*</span></p>
+                <p className="mb-1 text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">URL <span className="text-[#EF4444]">*</span></p>
                 <TextField
                   value={helpUrl}
                   onChange={setHelpUrl}
@@ -111,17 +111,17 @@ export function PortalBrandingPanel() {
                 />
                 {/* Required, and said so BEFORE you save rather than after. */}
                 {!helpUrl.trim() && (
-                  <p className="mt-1.5 text-[11px] leading-[1.5] text-[#B54708]">
+                  <p className="mt-1.5 text-[11px] leading-[1.5] text-[color:var(--detail-tag-warning-text,#B54708)]">
                     Help is on but has nowhere to go — requesters will see the icon and nothing will happen.
                   </p>
                 )}
               </div>
             ) : (
               <div className="mt-4">
-                <p className="mb-1 text-[12px] text-[#7B8FA5]">Attachment <span className="text-[#EF4444]">*</span></p>
+                <p className="mb-1 text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">Attachment <span className="text-[#EF4444]">*</span></p>
                 <button
                   onClick={() => docRef.current?.click()}
-                  className="inline-flex h-9 w-full items-center justify-center gap-2 rounded border border-dashed border-[#D9E0EA] bg-white px-3 text-[13px] font-medium text-[#364658] transition-colors hover:border-[#3D8BD0] hover:text-[#3D8BD0]"
+                  className="inline-flex h-9 w-full items-center justify-center gap-2 rounded border border-dashed border-[color:var(--detail-border,#D9E0EA)] bg-[color:var(--page-background-color,#fff)] px-3 text-[13px] font-medium text-[color:var(--detail-text,#364658)] transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)] hover:text-[color:var(--detail-accent,#3D8BD0)]"
                 ><Upload size={14} /> {helpDoc || 'Upload a help document'}</button>
                 <input
                   ref={docRef}
@@ -176,11 +176,11 @@ export function PortalBrandingPanel() {
       {/* ⚠️ A STICKY footer, unlike the rest of the builder. Everything else on this canvas applies
           live, but branding reaches every login screen and every other portal — so it takes a
           deliberate Save rather than changing the product under someone who was only looking. */}
-      <div className="flex flex-shrink-0 justify-end gap-2 border-t border-[#E5E7EB] px-4 py-3">
-        <button className="inline-flex h-8 items-center rounded border border-[#DFE5ED] bg-white px-3.5 text-[13px] font-medium text-[#364658] transition-colors hover:bg-[#F5F7FA]">Cancel</button>
+      <div className="flex flex-shrink-0 justify-end gap-2 border-t border-[color:var(--detail-border,#E5E7EB)] px-4 py-3">
+        <button className="inline-flex h-8 items-center rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-3.5 text-[13px] font-medium text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]">Cancel</button>
         <button
           onClick={() => toast.success('Branding saved')}
-          className="inline-flex h-8 items-center rounded bg-[#3D8BD0] px-3.5 text-[13px] font-medium text-white transition-colors hover:bg-[#2d6ca0]"
+          className="inline-flex h-8 items-center rounded bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] px-3.5 text-[13px] font-medium text-[color:var(--on-fill,#fff)] transition-colors hover:bg-[color:var(--primary-button-hover-bg,#2d6ca0)] hover:[--on-fill:var(--primary-button-text,#fff)]"
         >Save</button>
       </div>
     </div>

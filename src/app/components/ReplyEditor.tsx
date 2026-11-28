@@ -14,11 +14,11 @@ function EmailChips({ label, emails, setEmails }: { label: string; emails: strin
   };
   return (
     <div className="flex flex-1 flex-wrap items-center gap-1.5">
-      <label className="text-xs text-[#7B8FA5]">{label}</label>
+      <label className="text-xs text-[color:var(--detail-text-muted,#7B8FA5)]">{label}</label>
       {emails.map((em, i) => (
-        <span key={em} className="inline-flex items-center gap-1 rounded bg-[#EFF3F8] py-1 pl-2 pr-1 text-[12px] text-[#364658]">
+        <span key={em} className="inline-flex items-center gap-1 rounded bg-[color:var(--detail-segment-active-bg,#EFF3F8)] py-1 pl-2 pr-1 text-[12px] text-[color:var(--detail-text,#364658)]">
           {em}
-          <button onClick={() => setEmails(emails.filter((_, idx) => idx !== i))} className="text-[#7B8FA5] hover:text-[#DC2626]" title="Remove">
+          <button onClick={() => setEmails(emails.filter((_, idx) => idx !== i))} className="text-[color:var(--detail-text-muted,#7B8FA5)] hover:text-[color:var(--detail-tag-danger-text,#DC2626)]" title="Remove">
             <X size={12} />
           </button>
         </span>
@@ -33,7 +33,7 @@ function EmailChips({ label, emails, setEmails }: { label: string; emails: strin
         }}
         onBlur={commit}
         placeholder={emails.length ? '' : 'Add recipients'}
-        className="min-w-[140px] flex-1 bg-transparent py-0.5 text-sm text-[#364658] focus:outline-none"
+        className="min-w-[140px] flex-1 bg-transparent py-0.5 text-sm text-[color:var(--detail-text,#364658)] focus:outline-none"
       />
     </div>
   );
@@ -156,18 +156,18 @@ export function ReplyEditor({
 
   return (
     <div 
-      className="mt-4 mb-3 border-2 border-[#3D8BD0] rounded-lg overflow-hidden bg-white shadow-sm cursor-pointer" 
+      className="mt-4 mb-3 border-2 border-[color:var(--detail-accent,#3D8BD0)] rounded-lg overflow-hidden bg-[color:var(--page-background-color,#fff)] shadow-sm cursor-pointer" 
       ref={replyFormRef}
       onClick={onClose}
     >
       {/* Reply Header */}
-      <div className="bg-[#F9FAFB] px-4 py-3 border-b border-[#DFE5ED] flex items-center justify-between" onClick={(e) => e.stopPropagation()}>
-        <h3 className="text-sm font-semibold text-[#364658]">Reply</h3>
+      <div className="bg-[color:var(--detail-surface,#F9FAFB)] px-4 py-3 border-b border-[color:var(--detail-border,#DFE5ED)] flex items-center justify-between" onClick={(e) => e.stopPropagation()}>
+        <h3 className="text-sm font-semibold text-[color:var(--detail-text,#364658)]">Reply</h3>
         <div className="flex items-center gap-2">
-          <button className="text-[#7B8FA5] hover:text-[#364658]">
+          <button className="text-[color:var(--detail-text-muted,#7B8FA5)] hover:text-[color:var(--detail-text,#364658)]">
             <Maximize2 size={16} />
           </button>
-          <button className="text-[#7B8FA5] hover:text-[#364658]" onClick={onClose}>
+          <button className="text-[color:var(--detail-text-muted,#7B8FA5)] hover:text-[color:var(--detail-text,#364658)]" onClick={onClose}>
             <X size={16} />
           </button>
         </div>
@@ -177,12 +177,12 @@ export function ReplyEditor({
           editor never counts as an "outside click" that would hide the formatting row */}
       <div className="p-4" ref={formattingMenuRef} onClick={(e) => e.stopPropagation()}>
         {/* To Field — chip input (Enter/comma → pill with ×) */}
-        <div className="pb-3 border-b border-[#DFE5ED]">
+        <div className="pb-3 border-b border-[color:var(--detail-border,#DFE5ED)]">
           <div className="flex items-start justify-between gap-2">
             <EmailChips label="To" emails={toEmails} setEmails={setToEmails} />
             <button
               onClick={() => setShowCc(!showCc)}
-              className="mt-1 text-xs text-[#7B8FA5] hover:text-[#3D8BD0]"
+              className="mt-1 text-xs text-[color:var(--detail-text-muted,#7B8FA5)] hover:text-[color:var(--detail-accent,#3D8BD0)]"
             >
               Cc
             </button>
@@ -191,7 +191,7 @@ export function ReplyEditor({
 
         {/* Cc Field — same chip input */}
         {showCc && (
-          <div className="pt-3 pb-3 border-b border-[#DFE5ED]">
+          <div className="pt-3 pb-3 border-b border-[color:var(--detail-border,#DFE5ED)]">
             <EmailChips label="Cc" emails={ccEmails} setEmails={setCcEmails} />
           </div>
         )}
@@ -199,15 +199,15 @@ export function ReplyEditor({
         {/* Text Area */}
         <div className="mb-4 mt-4 relative">
           {isAiTyping && aiTypingText === '' && !replyContent && (
-            <div className="absolute top-4 left-2 flex items-center gap-2 text-[#3D8BD0] animate-in fade-in duration-300">
+            <div className="absolute top-4 left-2 flex items-center gap-2 text-[color:var(--detail-accent,#3D8BD0)] animate-in fade-in duration-300">
               <Sparkles size={16} className="animate-pulse" />
-              <span className="text-sm font-medium bg-gradient-to-r from-[#3D8BD0] via-[#6CE5E8] to-[#3D8BD0] bg-[length:200%_100%] animate-[shimmer_2s_ease-in-out_infinite] bg-clip-text text-transparent">
+              <span className="text-sm font-medium bg-gradient-to-r from-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] via-[color:var(--teal-50,#6CE5E8)] to-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] bg-[length:200%_100%] animate-[shimmer_2s_ease-in-out_infinite] bg-clip-text text-transparent">
                 AI is thinking
               </span>
               <span className="flex gap-1">
-                <span className="w-1.5 h-1.5 bg-[#3D8BD0] rounded-full animate-bounce" style={{ animationDelay: '0ms' }}></span>
-                <span className="w-1.5 h-1.5 bg-[#3D8BD0] rounded-full animate-bounce" style={{ animationDelay: '150ms' }}></span>
-                <span className="w-1.5 h-1.5 bg-[#3D8BD0] rounded-full animate-bounce" style={{ animationDelay: '300ms' }}></span>
+                <span className="w-1.5 h-1.5 bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] rounded-full animate-bounce" style={{ animationDelay: '0ms' }}></span>
+                <span className="w-1.5 h-1.5 bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] rounded-full animate-bounce" style={{ animationDelay: '150ms' }}></span>
+                <span className="w-1.5 h-1.5 bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] rounded-full animate-bounce" style={{ animationDelay: '300ms' }}></span>
               </span>
             </div>
           )}
@@ -217,7 +217,7 @@ export function ReplyEditor({
               contentEditable
               dir="ltr"
               onInput={(e) => setReplyContent(e.currentTarget.innerHTML)}
-              className={`w-full min-h-[256px] cursor-text text-sm text-[#364658] focus:outline-none bg-transparent ${showFormattingMenu ? 'pb-14' : ''}`}
+              className={`w-full min-h-[256px] cursor-text text-sm text-[color:var(--detail-text,#364658)] focus:outline-none bg-transparent ${showFormattingMenu ? 'pb-14' : ''}`}
               style={{
                 wordBreak: 'break-word',
                 whiteSpace: 'pre-wrap'
@@ -229,7 +229,7 @@ export function ReplyEditor({
               value={aiTypingText}
               onChange={(e) => setAiTypingText(e.target.value)}
               placeholder="Press Space to reply using AI assist or Start Typing..."
-              className={`w-full ${showKbArticles ? 'h-32' : 'h-64'} text-sm text-[#364658] focus:outline-none bg-transparent resize-none ${showFormattingMenu ? 'pb-14' : ''}`}
+              className={`w-full ${showKbArticles ? 'h-32' : 'h-64'} text-sm text-[color:var(--detail-text,#364658)] focus:outline-none bg-transparent resize-none ${showFormattingMenu ? 'pb-14' : ''}`}
               dir="ltr"
               onKeyDown={(e) => {
                 if (e.key === ' ' && textareaRef.current?.value === '') {
@@ -258,13 +258,13 @@ export function ReplyEditor({
 
         {/* KB Articles Section */}
         {showKbArticles && aiTypingText && (
-          <div className="mb-4 p-3 bg-[#F0F8FF] border border-[#B8DCFF] rounded-lg">
+          <div className="mb-4 p-3 bg-[color:var(--detail-pill-bg,#F0F8FF)] border border-[color:var(--border-color-hover,#B8DCFF)] rounded-lg">
             <div className="flex items-center justify-between mb-2">
-              <h4 className="text-xs font-semibold text-[#3D8BD0]">Suggested KB Articles</h4>
+              <h4 className="text-xs font-semibold text-[color:var(--detail-accent,#3D8BD0)]">Suggested KB Articles</h4>
               {!showAddKbForm && (
                 <button
                   onClick={() => setShowAddKbForm(true)}
-                  className="flex items-center gap-1 text-xs text-[#3D8BD0] hover:text-[#2E6BA4] font-medium hidden"
+                  className="flex items-center gap-1 text-xs text-[color:var(--page-link-color,#3D8BD0)] hover:text-[color:var(--page-link-color,#2E6BA4)] font-medium hidden"
                   title="Add KB article"
                 >
                   <Plus size={12} />
@@ -279,7 +279,7 @@ export function ReplyEditor({
                     href={article.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center gap-2 text-xs text-[#3D8BD0] hover:text-[#2E6BA4] hover:underline flex-1"
+                    className="flex items-center gap-2 text-xs text-[color:var(--page-link-color,#3D8BD0)] hover:text-[color:var(--page-link-color,#2E6BA4)] hover:underline flex-1"
                   >
                     <FileText size={12} className="flex-shrink-0" />
                     <span>{article.title}</span>
@@ -288,40 +288,40 @@ export function ReplyEditor({
                     onClick={() => {
                       setKbArticles(kbArticles.filter(kb => kb.id !== article.id));
                     }}
-                    className="opacity-0 group-hover:opacity-100 transition-opacity p-1 hover:bg-[#B8DCFF] rounded"
+                    className="opacity-0 group-hover:opacity-100 transition-opacity p-1 hover:bg-[color:var(--detail-pill-bg,#B8DCFF)] rounded"
                     title="Remove KB article"
                   >
-                    <XCircle size={14} className="text-[#3D8BD0]" />
+                    <XCircle size={14} className="text-[color:var(--detail-accent,#3D8BD0)]" />
                   </button>
                 </div>
               ))}
               {showAddKbForm && (
-                <div className="mt-2 p-2 bg-white border border-[#B8DCFF] rounded space-y-2">
+                <div className="mt-2 p-2 bg-[color:var(--page-background-color,#fff)] border border-[color:var(--border-color-hover,#B8DCFF)] rounded space-y-2">
                   <input
                     type="text"
                     placeholder="KB ID (e.g., KB-1234)"
                     value={newKbId}
                     onChange={(e) => setNewKbId(e.target.value)}
-                    className="w-full px-2 py-1 text-xs border border-[#DFE5ED] rounded focus:outline-none focus:border-[#3D8BD0]"
+                    className="w-full px-2 py-1 text-xs border border-[color:var(--detail-border,#DFE5ED)] rounded focus:outline-none focus:border-[color:var(--detail-accent,#3D8BD0)]"
                   />
                   <input
                     type="text"
                     placeholder="Title (e.g., KB-1234: Troubleshooting Guide)"
                     value={newKbTitle}
                     onChange={(e) => setNewKbTitle(e.target.value)}
-                    className="w-full px-2 py-1 text-xs border border-[#DFE5ED] rounded focus:outline-none focus:border-[#3D8BD0]"
+                    className="w-full px-2 py-1 text-xs border border-[color:var(--detail-border,#DFE5ED)] rounded focus:outline-none focus:border-[color:var(--detail-accent,#3D8BD0)]"
                   />
                   <input
                     type="text"
                     placeholder="URL (e.g., https://kb.motadata.com/article/1234)"
                     value={newKbUrl}
                     onChange={(e) => setNewKbUrl(e.target.value)}
-                    className="w-full px-2 py-1 text-xs border border-[#DFE5ED] rounded focus:outline-none focus:border-[#3D8BD0]"
+                    className="w-full px-2 py-1 text-xs border border-[color:var(--detail-border,#DFE5ED)] rounded focus:outline-none focus:border-[color:var(--detail-accent,#3D8BD0)]"
                   />
                   <div className="flex gap-2">
                     <button
                       onClick={handleAddKbArticle}
-                      className="flex-1 px-2 py-1 text-xs bg-[#3D8BD0] text-white rounded hover:bg-[#2E6BA4]"
+                      className="flex-1 px-2 py-1 text-xs bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] text-[color:var(--on-fill,#fff)] rounded hover:bg-[color:var(--primary-button-hover-bg,#2E6BA4)] hover:[--on-fill:var(--primary-button-text,#fff)]"
                     >
                       Add Article
                     </button>
@@ -332,7 +332,7 @@ export function ReplyEditor({
                         setNewKbTitle('');
                         setNewKbUrl('');
                       }}
-                      className="flex-1 px-2 py-1 text-xs bg-[#F3F4F6] text-[#364658] rounded hover:bg-[#E5E7EB]"
+                      className="flex-1 px-2 py-1 text-xs bg-[color:var(--detail-segment-active-bg,#F3F4F6)] text-[color:var(--detail-text,#364658)] rounded hover:bg-[color:var(--neutral-lighter,#E5E7EB)]"
                     >
                       Cancel
                     </button>
@@ -355,177 +355,177 @@ export function ReplyEditor({
             {/* AI Assist Button with Dropdown */}
             <div className="relative" ref={aiAssistMenuRef}>
               <button 
-                className="flex items-center gap-1.5 px-3 py-1.5 rounded hover:bg-[#F0F8FF] text-xs font-medium text-[#364658]"
+                className="flex items-center gap-1.5 px-3 py-1.5 rounded hover:bg-[color:var(--detail-pill-bg,#F0F8FF)] text-xs font-medium text-[color:var(--detail-text,#364658)]"
                 style={{ background: 'linear-gradient(90deg, rgba(76, 177, 254, 0.12) 0%, rgba(115, 30, 251, 0.12) 41.49%, rgba(249, 17, 227, 0.12) 100%), var(--Core-White, #FFF)' }}
                 onClick={() => setShowAIAssistMenu(!showAIAssistMenu)}
               >
                 <AiSparkle size={14} />
                 <span>AI Assist</span>
-                <ChevronDown size={12} className="text-[#7B8FA5]" />
+                <ChevronDown size={12} className="text-[color:var(--detail-text-muted,#7B8FA5)]" />
               </button>
 
               {/* AI Assist Dropdown - Reply Editor */}
               {showAIAssistMenu && (
-                <div className="absolute left-0 bottom-full mb-2 w-[240px] bg-white border border-[#DFE5ED] rounded-lg shadow-lg z-50">
+                <div className="absolute left-0 bottom-full mb-2 w-[240px] bg-[color:var(--dropdown-background,#fff)] border border-[color:var(--detail-border,#DFE5ED)] rounded-lg shadow-lg z-50">
                   <div className="py-2">
                     {/* Generate a reply section */}
-                    <div className="px-2 py-1.5 text-[11px] font-medium text-[#7B8FA5]">
+                    <div className="px-2 py-1.5 text-[11px] font-medium text-[color:var(--detail-text-muted,#7B8FA5)]">
                       Generate a reply
                     </div>
                     
                     {/* Acknowledge */}
                     <button 
-                      className="w-full flex items-center gap-2 px-3 py-2 hover:bg-[#F9FAFB] transition-colors text-left"
+                      className="w-full flex items-center gap-2 px-3 py-2 hover:bg-[color:var(--detail-surface,#F9FAFB)] transition-colors text-left"
                       onClick={() => {
                         setShowAIAssistMenu(false);
                         handleReplyWithAI('Acknowledge');
                       }}
                     >
-                      <CheckCircle size={14} className="text-[#364658]" />
-                      <span className="text-xs text-[#364658]">Acknowledge</span>
+                      <CheckCircle size={14} className="text-[color:var(--detail-text,#364658)]" />
+                      <span className="text-xs text-[color:var(--detail-text,#364658)]">Acknowledge</span>
                     </button>
                     
                     {/* Request Additional Details */}
                     <button 
-                      className="w-full flex items-center gap-2 px-3 py-2 hover:bg-[#F9FAFB] transition-colors text-left"
+                      className="w-full flex items-center gap-2 px-3 py-2 hover:bg-[color:var(--detail-surface,#F9FAFB)] transition-colors text-left"
                       onClick={() => {
                         setShowAIAssistMenu(false);
                         handleReplyWithAI('Request Additional Details');
                       }}
                     >
-                      <FileText size={14} className="text-[#364658]" />
-                      <span className="text-xs text-[#364658]">Request Additional Details</span>
+                      <FileText size={14} className="text-[color:var(--detail-text,#364658)]" />
+                      <span className="text-xs text-[color:var(--detail-text,#364658)]">Request Additional Details</span>
                     </button>
                     
                     {/* Follow up */}
                     <button 
-                      className="w-full flex items-center gap-2 px-3 py-2 hover:bg-[#F9FAFB] transition-colors text-left"
+                      className="w-full flex items-center gap-2 px-3 py-2 hover:bg-[color:var(--detail-surface,#F9FAFB)] transition-colors text-left"
                       onClick={() => {
                         setShowAIAssistMenu(false);
                         handleReplyWithAI('Follow up');
                       }}
                     >
-                      <Mail size={14} className="text-[#364658]" />
-                      <span className="text-xs text-[#364658]">Follow up</span>
+                      <Mail size={14} className="text-[color:var(--detail-text,#364658)]" />
+                      <span className="text-xs text-[color:var(--detail-text,#364658)]">Follow up</span>
                     </button>
                     
                     {/* Request Closure Confirmation */}
                     <button 
-                      className="w-full flex items-center gap-2 px-3 py-2 hover:bg-[#F9FAFB] transition-colors text-left"
+                      className="w-full flex items-center gap-2 px-3 py-2 hover:bg-[color:var(--detail-surface,#F9FAFB)] transition-colors text-left"
                       onClick={() => {
                         setShowAIAssistMenu(false);
                         handleReplyWithAI('Request Closure\nConfirmation');
                       }}
                     >
-                      <XCircle size={14} className="text-[#364658]" />
-                      <span className="text-xs text-[#364658]">Request Closure Confirmation</span>
+                      <XCircle size={14} className="text-[color:var(--detail-text,#364658)]" />
+                      <span className="text-xs text-[color:var(--detail-text,#364658)]">Request Closure Confirmation</span>
                     </button>
 
                     {/* Divider */}
-                    <div className="my-2 border-t border-[#DFE5ED]"></div>
+                    <div className="my-2 border-t border-[color:var(--detail-border,#DFE5ED)]"></div>
 
                     {/* Refine section */}
-                    <div className="px-2 py-1.5 text-[11px] font-medium text-[#7B8FA5]">
+                    <div className="px-2 py-1.5 text-[11px] font-medium text-[color:var(--detail-text-muted,#7B8FA5)]">
                       Refine
                     </div>
                     
                     {/* Rephrase */}
                     <button 
-                      className="w-full flex items-center gap-2 px-3 py-2 hover:bg-[#F9FAFB] transition-colors text-left"
+                      className="w-full flex items-center gap-2 px-3 py-2 hover:bg-[color:var(--detail-surface,#F9FAFB)] transition-colors text-left"
                       onClick={() => setShowAIAssistMenu(false)}
                     >
-                      <RefreshCw size={14} className="text-[#364658]" />
-                      <span className="text-xs text-[#364658]">Rephrase</span>
+                      <RefreshCw size={14} className="text-[color:var(--detail-text,#364658)]" />
+                      <span className="text-xs text-[color:var(--detail-text,#364658)]">Rephrase</span>
                     </button>
                     
                     {/* Make longer */}
                     <button 
-                      className="w-full flex items-center gap-2 px-3 py-2 hover:bg-[#F9FAFB] transition-colors text-left"
+                      className="w-full flex items-center gap-2 px-3 py-2 hover:bg-[color:var(--detail-surface,#F9FAFB)] transition-colors text-left"
                       onClick={() => setShowAIAssistMenu(false)}
                     >
-                      <TextCursorInput size={14} className="text-[#364658]" />
-                      <span className="text-xs text-[#364658]">Make longer</span>
+                      <TextCursorInput size={14} className="text-[color:var(--detail-text,#364658)]" />
+                      <span className="text-xs text-[color:var(--detail-text,#364658)]">Make longer</span>
                     </button>
                     
                     {/* Make shorter */}
                     <button 
-                      className="w-full flex items-center gap-2 px-3 py-2 hover:bg-[#F9FAFB] transition-colors text-left"
+                      className="w-full flex items-center gap-2 px-3 py-2 hover:bg-[color:var(--detail-surface,#F9FAFB)] transition-colors text-left"
                       onClick={() => setShowAIAssistMenu(false)}
                     >
-                      <Minimize2 size={14} className="text-[#364658]" />
-                      <span className="text-xs text-[#364658]">Make shorter</span>
+                      <Minimize2 size={14} className="text-[color:var(--detail-text,#364658)]" />
+                      <span className="text-xs text-[color:var(--detail-text,#364658)]">Make shorter</span>
                     </button>
                     
                     {/* Change tone - with submenu */}
                     <div className="relative">
                       <button 
-                        className="w-full flex items-center gap-2 px-3 py-2 hover:bg-[#F9FAFB] transition-colors text-left justify-between"
+                        className="w-full flex items-center gap-2 px-3 py-2 hover:bg-[color:var(--detail-surface,#F9FAFB)] transition-colors text-left justify-between"
                         onClick={() => setShowToneSubmenu(!showToneSubmenu)}
                       >
                         <div className="flex items-center gap-2">
-                          <Wand2 size={14} className="text-[#364658]" />
-                          <span className="text-xs text-[#364658]">Change tone</span>
+                          <Wand2 size={14} className="text-[color:var(--detail-text,#364658)]" />
+                          <span className="text-xs text-[color:var(--detail-text,#364658)]">Change tone</span>
                         </div>
-                        <ChevronRight size={14} className="text-[#7B8FA5]" />
+                        <ChevronRight size={14} className="text-[color:var(--detail-text-muted,#7B8FA5)]" />
                       </button>
 
                       {/* Tone Submenu */}
                       {showToneSubmenu && (
-                        <div className="absolute left-full bottom-0 ml-1 w-[160px] bg-white border border-[#DFE5ED] rounded-lg shadow-lg z-50">
+                        <div className="absolute left-full bottom-0 ml-1 w-[160px] bg-[color:var(--dropdown-background,#fff)] border border-[color:var(--detail-border,#DFE5ED)] rounded-lg shadow-lg z-50">
                           <div className="py-2">
                             <button 
-                              className="w-full flex items-center gap-2 px-3 py-2 hover:bg-[#F9FAFB] transition-colors text-left"
+                              className="w-full flex items-center gap-2 px-3 py-2 hover:bg-[color:var(--detail-surface,#F9FAFB)] transition-colors text-left"
                               onClick={() => {
                                 setShowToneSubmenu(false);
                                 setShowAIAssistMenu(false);
                               }}
                             >
-                              <Briefcase size={14} className="text-[#364658]" />
-                              <span className="text-xs text-[#364658]">Professional</span>
+                              <Briefcase size={14} className="text-[color:var(--detail-text,#364658)]" />
+                              <span className="text-xs text-[color:var(--detail-text,#364658)]">Professional</span>
                             </button>
                             
                             <button 
-                              className="w-full flex items-center gap-2 px-3 py-2 hover:bg-[#F9FAFB] transition-colors text-left"
+                              className="w-full flex items-center gap-2 px-3 py-2 hover:bg-[color:var(--detail-surface,#F9FAFB)] transition-colors text-left"
                               onClick={() => {
                                 setShowToneSubmenu(false);
                                 setShowAIAssistMenu(false);
                               }}
                             >
-                              <Heart size={14} className="text-[#364658]" />
-                              <span className="text-xs text-[#364658]">Empathetic</span>
+                              <Heart size={14} className="text-[color:var(--detail-text,#364658)]" />
+                              <span className="text-xs text-[color:var(--detail-text,#364658)]">Empathetic</span>
                             </button>
                             
                             <button 
-                              className="w-full flex items-center gap-2 px-3 py-2 hover:bg-[#F9FAFB] transition-colors text-left"
+                              className="w-full flex items-center gap-2 px-3 py-2 hover:bg-[color:var(--detail-surface,#F9FAFB)] transition-colors text-left"
                               onClick={() => {
                                 setShowToneSubmenu(false);
                                 setShowAIAssistMenu(false);
                               }}
                             >
-                              <Zap size={14} className="text-[#364658]" />
-                              <span className="text-xs text-[#364658]">Concise</span>
+                              <Zap size={14} className="text-[color:var(--detail-text,#364658)]" />
+                              <span className="text-xs text-[color:var(--detail-text,#364658)]">Concise</span>
                             </button>
                             
                             <button 
-                              className="w-full flex items-center gap-2 px-3 py-2 hover:bg-[#F9FAFB] transition-colors text-left"
+                              className="w-full flex items-center gap-2 px-3 py-2 hover:bg-[color:var(--detail-surface,#F9FAFB)] transition-colors text-left"
                               onClick={() => {
                                 setShowToneSubmenu(false);
                                 setShowAIAssistMenu(false);
                               }}
                             >
-                              <FileText size={14} className="text-[#364658]" />
-                              <span className="text-xs text-[#364658]">Formal</span>
+                              <FileText size={14} className="text-[color:var(--detail-text,#364658)]" />
+                              <span className="text-xs text-[color:var(--detail-text,#364658)]">Formal</span>
                             </button>
                             
                             <button 
-                              className="w-full flex items-center gap-2 px-3 py-2 hover:bg-[#F9FAFB] transition-colors text-left"
+                              className="w-full flex items-center gap-2 px-3 py-2 hover:bg-[color:var(--detail-surface,#F9FAFB)] transition-colors text-left"
                               onClick={() => {
                                 setShowToneSubmenu(false);
                                 setShowAIAssistMenu(false);
                               }}
                             >
-                              <SmilePlus size={14} className="text-[#364658]" />
-                              <span className="text-xs text-[#364658]">Friendly</span>
+                              <SmilePlus size={14} className="text-[color:var(--detail-text,#364658)]" />
+                              <span className="text-xs text-[color:var(--detail-text,#364658)]">Friendly</span>
                             </button>
                           </div>
                         </div>

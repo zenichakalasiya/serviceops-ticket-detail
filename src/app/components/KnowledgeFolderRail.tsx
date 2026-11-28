@@ -89,16 +89,16 @@ export function KnowledgeFolderRail({
     const on = active === id;
     const acts = edit || del;
     return (
-      <div key={id} className={`${SHELL} ${on ? 'bg-[#EBF5FF]' : 'hover:bg-[#F5F7FA]'}`}>
-        <button onClick={() => onSelect(id)} className={`${LABEL} ${on ? 'font-medium text-[#3D8BD0]' : 'text-[#364658]'}`}>
-          <span className={`flex-shrink-0 ${on ? 'text-[#3D8BD0]' : 'text-[#7B8FA5]'}`}>{icon}</span>
+      <div key={id} className={`${SHELL} ${on ? 'bg-[color:var(--detail-pill-bg,#EBF5FF)]' : 'hover:bg-[color:var(--detail-surface,#F5F7FA)]'}`}>
+        <button onClick={() => onSelect(id)} className={`${LABEL} ${on ? 'font-medium text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text,#364658)]'}`}>
+          <span className={`flex-shrink-0 ${on ? 'text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text-muted,#7B8FA5)]'}`}>{icon}</span>
           <span className="truncate">{label}</span>
         </button>
         {(count !== undefined || acts) && (
           <span className={ACTION_SLOT}>
             {count !== undefined && (
               <span
-                className={`${COUNT} ${on ? 'bg-[#DBEAFE] text-[#3D8BD0]' : 'bg-[#F1F5F9] text-[#64748B]'} ${
+                className={`${COUNT} ${on ? 'bg-[color:var(--neutral-lighter,#DBEAFE)] text-[color:var(--detail-accent,#3D8BD0)]' : 'bg-[color:var(--detail-segment-active-bg,#F1F5F9)] text-[color:var(--detail-text-secondary,#64748B)]'} ${
                   acts ? 'group-hover/fr:opacity-0' : ''
                 }`}
               >
@@ -114,7 +114,7 @@ export function KnowledgeFolderRail({
                     <TooltipTrigger asChild>
                       {/* Editing a folder happens elsewhere; the icon is here as the
                           affordance only. */}
-                      <button className={`${ACTION_BTN} text-[#7B8FA5] hover:bg-[#DCE4ED] hover:text-[#364658]`}>
+                      <button className={`${ACTION_BTN} text-[color:var(--detail-text-muted,#7B8FA5)] hover:bg-[color:var(--neutral-lighter,#DCE4ED)] hover:text-[color:var(--detail-text,#364658)]`}>
                         <SquarePen size={14} />
                       </button>
                     </TooltipTrigger>
@@ -126,7 +126,7 @@ export function KnowledgeFolderRail({
                     <TooltipTrigger asChild>
                       <button
                         onClick={(e) => askDelete(e, id, label)}
-                        className={`${ACTION_BTN} text-[#9CA3AF] hover:bg-[#FEE4E2] hover:text-[#B42318]`}
+                        className={`${ACTION_BTN} text-[color:var(--detail-text-faint,#9CA3AF)] hover:bg-[color:var(--detail-tag-danger-bg,#FEE4E2)] hover:text-[color:var(--detail-tag-danger-text,#B42318)]`}
                       >
                         <Trash2 size={14} />
                       </button>
@@ -148,12 +148,12 @@ export function KnowledgeFolderRail({
         <TooltipTrigger asChild>
           <button
             onClick={() => { setCollapsed(false); onExpand?.(); }}
-            className="group/strip flex w-[48px] flex-shrink-0 flex-col items-center border-r border-[#E5E7EB] bg-white py-3 text-left transition-colors hover:bg-[#F7F9FC]"
+            className="group/strip flex w-[48px] flex-shrink-0 flex-col items-center border-r border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)] py-3 text-left transition-colors hover:bg-[color:var(--detail-surface,#F7F9FC)]"
           >
-            <span className="inline-flex h-8 w-8 flex-shrink-0 items-center justify-center rounded border border-[#DFE5ED] bg-white text-[#6b7280] transition-colors group-hover/strip:border-[#3D8BD0] group-hover/strip:bg-[#EBF5FF] group-hover/strip:text-[#3D8BD0]">
+            <span className="inline-flex h-8 w-8 flex-shrink-0 items-center justify-center rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text-secondary,#6b7280)] transition-colors group-hover/strip:border-[color:var(--detail-accent,#3D8BD0)] group-hover/strip:bg-[color:var(--detail-pill-bg,#EBF5FF)] group-hover/strip:text-[color:var(--detail-accent,#3D8BD0)]">
               <PanelLeftOpen size={16} />
             </span>
-            <span className="mt-3 text-[11px] font-semibold uppercase tracking-wide text-[#7B8FA5] [writing-mode:vertical-rl]">
+            <span className="mt-3 text-[11px] font-semibold uppercase tracking-wide text-[color:var(--detail-text-muted,#7B8FA5)] [writing-mode:vertical-rl]">
               {active === 'top' ? 'Top Articles' : active === 'all' ? 'All Folders' : active === 'trash' ? 'Trash' : folders.find((f) => f.id === active)?.label ?? 'Folders'}
             </span>
           </button>
@@ -166,15 +166,15 @@ export function KnowledgeFolderRail({
   return (
     /* The same 344px the CMDB's class rail uses — two navigators in the same slot should
        not shift the grid's left edge when you move between modules. */
-    <div className="flex w-[344px] flex-shrink-0 flex-col border-r border-[#E5E7EB] bg-white">
+    <div className="flex w-[344px] flex-shrink-0 flex-col border-r border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)]">
       {/* Built to the same recipe as the grid's title row, so the two sit on one line. */}
       <div className="flex items-center gap-2 px-4 py-3">
-        <h2 className="min-w-0 flex-1 truncate text-[17px] font-semibold text-[#1E293B]">Folders</h2>
+        <h2 className="min-w-0 flex-1 truncate text-[17px] font-semibold text-[color:var(--page-text-color,#1E293B)]">Folders</h2>
         <Tooltip>
           <TooltipTrigger asChild>
             <button
               onClick={() => toast('New folder — coming soon')}
-              className="inline-flex h-8 w-8 flex-shrink-0 items-center justify-center rounded border border-[#DFE5ED] bg-white text-[#6b7280] transition-colors hover:bg-[#F5F7FA] hover:text-[#364658]"
+              className="inline-flex h-8 w-8 flex-shrink-0 items-center justify-center rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text-secondary,#6b7280)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)] hover:text-[color:var(--detail-text,#364658)]"
             >
               <Plus size={16} />
             </button>
@@ -185,7 +185,7 @@ export function KnowledgeFolderRail({
           <TooltipTrigger asChild>
             <button
               onClick={() => setCollapsed(true)}
-              className="inline-flex h-8 w-8 flex-shrink-0 items-center justify-center rounded border border-[#DFE5ED] bg-white text-[#6b7280] transition-colors hover:bg-[#F5F7FA] hover:text-[#364658]"
+              className="inline-flex h-8 w-8 flex-shrink-0 items-center justify-center rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text-secondary,#6b7280)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)] hover:text-[color:var(--detail-text,#364658)]"
             >
               <PanelLeftClose size={16} />
             </button>
@@ -196,17 +196,17 @@ export function KnowledgeFolderRail({
 
       <div className="px-4 pb-2">
         <div className="relative">
-          <Search size={14} className="pointer-events-none absolute left-2.5 top-1/2 -translate-y-1/2 text-[#9CA3AF]" />
+          <Search size={14} className="pointer-events-none absolute left-2.5 top-1/2 -translate-y-1/2 text-[color:var(--detail-text-faint,#9CA3AF)]" />
           <input
             value={q}
             onChange={(e) => setQ(e.target.value)}
             placeholder="Search folders"
-            className="h-8 w-full rounded border border-[#DFE5ED] bg-white pl-8 pr-7 text-[13px] text-[#364658] outline-none transition-colors placeholder:text-[#9CA3AF] focus:border-[#3D8BD0]"
+            className="h-8 w-full rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] pl-8 pr-7 text-[13px] text-[color:var(--detail-text,#364658)] outline-none transition-colors placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:border-[color:var(--detail-accent,#3D8BD0)]"
           />
           {q && (
             <button
               onClick={() => setQ('')}
-              className="absolute right-1.5 top-1/2 flex size-5 -translate-y-1/2 items-center justify-center rounded text-[#9CA3AF] transition-colors hover:bg-[#F3F4F6] hover:text-[#364658]"
+              className="absolute right-1.5 top-1/2 flex size-5 -translate-y-1/2 items-center justify-center rounded text-[color:var(--detail-text-faint,#9CA3AF)] transition-colors hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)] hover:text-[color:var(--detail-text,#364658)]"
             >
               <X size={13} />
             </button>
@@ -220,18 +220,18 @@ export function KnowledgeFolderRail({
         {!query && (
           <>
             {row('top', 'Top Articles', <TrendingUp size={15} />)}
-            <div className="my-1.5 border-t border-[#F0F2F5]" />
+            <div className="my-1.5 border-t border-[color:var(--detail-border-soft,#F0F2F5)]" />
             {row('all', 'All Folders', <FolderOpen size={15} />, total)}
-            <div className="my-1.5 border-t border-[#F0F2F5]" />
+            <div className="my-1.5 border-t border-[color:var(--detail-border-soft,#F0F2F5)]" />
           </>
         )}
         {shown.map((f) => row(f.id, f.label, <Folder size={15} />, f.count, true, true))}
         {query && !shown.length && (
-          <div className="px-3 py-6 text-center text-[12px] text-[#94A3B8]">No folder matches “{q}”.</div>
+          <div className="px-3 py-6 text-center text-[12px] text-[color:var(--detail-text-faint,#94A3B8)]">No folder matches “{q}”.</div>
         )}
         {!query && (
           <>
-            <div className="my-1.5 border-t border-[#F0F2F5]" />
+            <div className="my-1.5 border-t border-[color:var(--detail-border-soft,#F0F2F5)]" />
             {/* Trash can be configured, but it is part of the product — there is no
                 deleting the bin. */}
             {row('trash', 'Trash', <Trash2 size={15} />, trash, true, false)}
@@ -246,24 +246,24 @@ export function KnowledgeFolderRail({
           <div
             style={{ top: confirm.top, left: confirm.left }}
             onMouseDown={(e) => e.stopPropagation()}
-            className="fixed z-[9999] w-[360px] rounded-lg border border-[#DFE5ED] bg-white p-4 shadow-xl"
+            className="fixed z-[9999] w-[360px] rounded-lg border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] p-4 shadow-xl"
           >
             <div className="flex gap-3">
-              <AlertCircle size={18} className="mt-px flex-shrink-0 text-[#F58518]" />
-              <p className="text-[13px] leading-[1.55] text-[#364658]">
+              <AlertCircle size={18} className="mt-px flex-shrink-0 text-[color:var(--orange-50,#F58518)]" />
+              <p className="text-[13px] leading-[1.55] text-[color:var(--detail-text,#364658)]">
                 This will delete all draft articles forever and move published articles to Trash folder. Do you want to continue?
               </p>
             </div>
             <div className="mt-4 flex justify-end gap-2">
               <button
                 onClick={() => setConfirm(null)}
-                className="h-8 rounded border border-[#DFE5ED] bg-white px-3 text-[13px] font-medium text-[#364658] transition-colors hover:bg-[#F5F7FA]"
+                className="h-8 rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-3 text-[13px] font-medium text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]"
               >
                 Cancel
               </button>
               <button
                 onClick={() => { onDelete?.(confirm.id); setConfirm(null); }}
-                className="h-8 rounded bg-[#B42318] px-4 text-[13px] font-medium text-white transition-colors hover:bg-[#9A1D14]"
+                className="h-8 rounded bg-[color:var(--red-70-fill,#B42318)] px-4 text-[13px] font-medium text-[color:var(--on-fill,#fff)] transition-colors hover:bg-[color:var(--red-70-fill,#9A1D14)]"
               >
                 Yes
               </button>

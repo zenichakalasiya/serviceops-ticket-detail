@@ -61,7 +61,7 @@ function Pop({ anchor, onClose, children, width = 240 }: {
   return createPortal(
     <div
       ref={ref}
-      className="fixed z-[10060] rounded-lg border border-[#E5E7EB] bg-white p-1.5 shadow-[0_12px_24px_-6px_rgba(16,24,40,0.18)]"
+      className="fixed z-[10060] rounded-lg border border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)] p-1.5 shadow-[0_12px_24px_-6px_rgba(16,24,40,0.18)]"
       style={{
         width,
         left: Math.min(anchor.left, window.innerWidth - width - 12),
@@ -75,13 +75,13 @@ function Pop({ anchor, onClose, children, width = 240 }: {
 function SearchRow({ value, onChange, placeholder }: { value: string; onChange: (v: string) => void; placeholder: string }) {
   return (
     <div className="relative mb-1">
-      <Search size={12} className="pointer-events-none absolute left-2 top-1/2 -translate-y-1/2 text-[#9CA3AF]" />
+      <Search size={12} className="pointer-events-none absolute left-2 top-1/2 -translate-y-1/2 text-[color:var(--detail-text-faint,#9CA3AF)]" />
       <input
         autoFocus
         value={value}
         onChange={(e) => onChange(e.target.value)}
         placeholder={placeholder}
-        className="h-7 w-full rounded border border-[#d1d5db] pl-7 pr-2 text-[12px] text-[#364658] placeholder:text-[#9CA3AF] focus:border-[#3D8BD0] focus:outline-none"
+        className="h-7 w-full rounded border border-[color:var(--detail-border,#d1d5db)] pl-7 pr-2 text-[12px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:border-[color:var(--detail-accent,#3D8BD0)] focus:outline-none"
       />
     </div>
   );
@@ -89,7 +89,7 @@ function SearchRow({ value, onChange, placeholder }: { value: string; onChange: 
 
 /* Every control on a row shares one shape, so a row reads as one sentence rather than three
    controls that happen to be adjacent. */
-const cell = 'flex h-8 min-w-0 items-center gap-1.5 rounded-md border border-[#E5E7EB] bg-white px-2.5 text-left text-[12.5px] text-[#364658] transition-colors hover:border-[#CBD5E1]';
+const cell = 'flex h-8 min-w-0 items-center gap-1.5 rounded-md border border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)] px-2.5 text-left text-[12.5px] text-[color:var(--detail-text,#364658)] transition-colors hover:border-[color:var(--detail-border,#CBD5E1)]';
 
 /* ── the value cell — five shapes, one control ──────────────────────────────── */
 
@@ -117,7 +117,7 @@ function ValueCell({ field, cond, onChange }: {
         value={cond.values[0] ?? ''}
         onChange={(e) => onChange({ ...cond, values: e.target.value ? [e.target.value] : [] })}
         placeholder={field.kind === 'number' ? '0' : 'Value'}
-        className="h-8 min-w-0 flex-1 rounded-md border border-[#E5E7EB] px-2.5 text-[12.5px] text-[#364658] placeholder:text-[#9CA3AF] focus:border-[#3D8BD0] focus:outline-none focus:ring-1 focus:ring-[#3D8BD0]"
+        className="h-8 min-w-0 flex-1 rounded-md border border-[color:var(--detail-border,#E5E7EB)] px-2.5 text-[12.5px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:border-[color:var(--detail-accent,#3D8BD0)] focus:outline-none focus:ring-1 focus:ring-[color:var(--detail-accent,#3D8BD0)]"
       />
     );
   }
@@ -148,11 +148,11 @@ function ValueCell({ field, cond, onChange }: {
             plus a count says how many there are and keeps the first one legible. */}
         {head ? (
           <span className="flex min-w-0 items-center gap-1.5">
-            <span className="truncate rounded bg-[#F1F5F9] px-1.5 py-0.5 text-[11.5px] font-medium text-[#364658]">{head}</span>
-            {rest.length > 0 && <span className="flex-shrink-0 rounded bg-[#EBF5FF] px-1.5 py-0.5 text-[11.5px] font-medium text-[#3D8BD0]">+{rest.length}</span>}
+            <span className="truncate rounded bg-[color:var(--detail-segment-active-bg,#F1F5F9)] px-1.5 py-0.5 text-[11.5px] font-medium text-[color:var(--detail-text,#364658)]">{head}</span>
+            {rest.length > 0 && <span className="flex-shrink-0 rounded bg-[color:var(--detail-pill-bg,#EBF5FF)] px-1.5 py-0.5 text-[11.5px] font-medium text-[color:var(--detail-accent,#3D8BD0)]">+{rest.length}</span>}
           </span>
-        ) : <span className="min-w-0 flex-1 truncate text-[#9CA3AF]">Select value</span>}
-        <ChevronDown size={13} className="ml-auto flex-shrink-0 text-[#9CA3AF]" />
+        ) : <span className="min-w-0 flex-1 truncate text-[color:var(--detail-text-faint,#9CA3AF)]">Select value</span>}
+        <ChevronDown size={13} className="ml-auto flex-shrink-0 text-[color:var(--detail-text-faint,#9CA3AF)]" />
       </button>
       {anchor && (
         <Pop anchor={anchor} onClose={() => { setAnchor(null); setQ(''); }}>
@@ -168,22 +168,22 @@ function ValueCell({ field, cond, onChange }: {
                   /* ⚠️ A DATE is one value, so picking replaces rather than adds — "due today or
                      tomorrow" is not a question Equals asks. */
                   onClick={() => (field.kind === 'date' ? onChange({ ...cond, values: [o] }) : toggle(o))}
-                  className="flex w-full items-center gap-2 rounded px-1.5 py-1.5 text-left hover:bg-[#F5F7FA]"
+                  className="flex w-full items-center gap-2 rounded px-1.5 py-1.5 text-left hover:bg-[color:var(--detail-surface,#F5F7FA)]"
                 >
                   <span className="flex size-3.5 flex-shrink-0 items-center justify-center">
-                    {on && <Check size={12} className="text-[#3D8BD0]" />}
+                    {on && <Check size={12} className="text-[color:var(--detail-accent,#3D8BD0)]" />}
                   </span>
                   {av && (
-                    <span className="flex size-5 flex-shrink-0 items-center justify-center rounded-full text-[9px] font-semibold text-white" style={{ background: av.bg }}>{av.initials}</span>
+                    <span className="flex size-5 flex-shrink-0 items-center justify-center rounded-full text-[9px] font-semibold text-[color:var(--on-fill,#fff)]" style={{ background: av.bg }}>{av.initials}</span>
                   )}
-                  <span className="min-w-0 flex-1 truncate text-[12px] text-[#364658]">{o}</span>
+                  <span className="min-w-0 flex-1 truncate text-[12px] text-[color:var(--detail-text,#364658)]">{o}</span>
                 </button>
               );
             })}
-            {shown.length === 0 && <p className="px-1.5 py-2 text-[12px] text-[#9CA3AF]">Nothing matches “{q}”.</p>}
+            {shown.length === 0 && <p className="px-1.5 py-2 text-[12px] text-[color:var(--detail-text-faint,#9CA3AF)]">Nothing matches “{q}”.</p>}
             {field.kind === 'tags' && q && !options.includes(q) && (
               <button type="button" onClick={() => { toggle(q); setQ(''); }}
-                className="flex w-full items-center gap-1.5 rounded px-1.5 py-1.5 text-left text-[12px] text-[#3D8BD0] hover:bg-[#F5F7FA]">
+                className="flex w-full items-center gap-1.5 rounded px-1.5 py-1.5 text-left text-[12px] text-[color:var(--detail-accent,#3D8BD0)] hover:bg-[color:var(--detail-surface,#F5F7FA)]">
                 <Plus size={11} /> Add “{q}”
               </button>
             )}
@@ -207,8 +207,8 @@ function PickCell({ label, placeholder, options, value, onPick, width, searchabl
   return (
     <>
       <button ref={ref} type="button" onClick={() => setAnchor(anchor ? null : ref.current!.getBoundingClientRect())} className={`${cell} ${width} flex-shrink-0`}>
-        <span className={`min-w-0 flex-1 truncate ${label ? '' : 'text-[#9CA3AF]'}`}>{label ?? placeholder}</span>
-        <ChevronDown size={13} className="flex-shrink-0 text-[#9CA3AF]" />
+        <span className={`min-w-0 flex-1 truncate ${label ? '' : 'text-[color:var(--detail-text-faint,#9CA3AF)]'}`}>{label ?? placeholder}</span>
+        <ChevronDown size={13} className="flex-shrink-0 text-[color:var(--detail-text-faint,#9CA3AF)]" />
       </button>
       {anchor && (
         <Pop anchor={anchor} onClose={() => { setAnchor(null); setQ(''); }}>
@@ -219,15 +219,15 @@ function PickCell({ label, placeholder, options, value, onPick, width, searchabl
                 key={o.key}
                 type="button"
                 onClick={() => { onPick(o.key); setAnchor(null); setQ(''); }}
-                className="flex w-full items-center gap-2 rounded px-1.5 py-1.5 text-left hover:bg-[#F5F7FA]"
+                className="flex w-full items-center gap-2 rounded px-1.5 py-1.5 text-left hover:bg-[color:var(--detail-surface,#F5F7FA)]"
               >
                 <span className="flex size-3.5 flex-shrink-0 items-center justify-center">
-                  {o.key === value && <Check size={12} className="text-[#3D8BD0]" />}
+                  {o.key === value && <Check size={12} className="text-[color:var(--detail-accent,#3D8BD0)]" />}
                 </span>
-                <span className="min-w-0 flex-1 truncate text-[12px] text-[#364658]">{o.label}</span>
+                <span className="min-w-0 flex-1 truncate text-[12px] text-[color:var(--detail-text,#364658)]">{o.label}</span>
               </button>
             ))}
-            {shown.length === 0 && <p className="px-1.5 py-2 text-[12px] text-[#9CA3AF]">Nothing matches “{q}”.</p>}
+            {shown.length === 0 && <p className="px-1.5 py-2 text-[12px] text-[color:var(--detail-text-faint,#9CA3AF)]">Nothing matches “{q}”.</p>}
           </div>
         </Pop>
       )}
@@ -246,7 +246,7 @@ function RowMenu({ canGroup, onGroup, onDelete }: { canGroup: boolean; onGroup: 
         ref={ref}
         type="button"
         onClick={() => setAnchor(anchor ? null : ref.current!.getBoundingClientRect())}
-        className="flex size-7 flex-shrink-0 items-center justify-center rounded text-[#9CA3AF] transition-colors hover:bg-[#F3F4F6] hover:text-[#364658]"
+        className="flex size-7 flex-shrink-0 items-center justify-center rounded text-[color:var(--detail-text-faint,#9CA3AF)] transition-colors hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)] hover:text-[color:var(--detail-text,#364658)]"
       ><MoreVertical size={15} /></button>
       {anchor && (
         <Pop anchor={anchor} onClose={() => setAnchor(null)} width={190}>
@@ -255,10 +255,10 @@ function RowMenu({ canGroup, onGroup, onDelete }: { canGroup: boolean; onGroup: 
               the same rule the canvas toolbars follow. */}
           {canGroup && (
             <button type="button" onClick={() => { setAnchor(null); onGroup(); }}
-              className="block w-full rounded px-2 py-1.5 text-left text-[12px] text-[#364658] hover:bg-[#F5F7FA]">Turn into a group</button>
+              className="block w-full rounded px-2 py-1.5 text-left text-[12px] text-[color:var(--detail-text,#364658)] hover:bg-[color:var(--detail-surface,#F5F7FA)]">Turn into a group</button>
           )}
           <button type="button" onClick={() => { setAnchor(null); onDelete(); }}
-            className="block w-full rounded px-2 py-1.5 text-left text-[12px] text-[#DC2626] hover:bg-[#FEF2F2]">Delete</button>
+            className="block w-full rounded px-2 py-1.5 text-left text-[12px] text-[color:var(--detail-tag-danger-text,#DC2626)] hover:bg-[color:var(--detail-tag-danger-bg,#FEF2F2)]">Delete</button>
         </Pop>
       )}
     </>
@@ -270,7 +270,7 @@ function RowMenu({ canGroup, onGroup, onDelete }: { canGroup: boolean; onGroup: 
 /** The first row says "Where"; the second carries the group's toggle; the rest repeat it as text. */
 function JoinCell({ index, join, onToggle }: { index: number; join: FilterJoin; onToggle: () => void }) {
   const word = join === 'and' ? 'And' : 'Or';
-  if (index === 0) return <span className="w-[74px] flex-shrink-0 pl-1 text-[12.5px] text-[#7B8FA5]">Where</span>;
+  if (index === 0) return <span className="w-[74px] flex-shrink-0 pl-1 text-[12.5px] text-[color:var(--detail-text-muted,#7B8FA5)]">Where</span>;
   /* ⚠️ Only the SECOND row is a control. It sets the join for the whole group, so putting the same
      control on every row would be four ways to change one value — and the moment two of them showed
      different words the group would be describing something it cannot do. */
@@ -280,11 +280,11 @@ function JoinCell({ index, join, onToggle }: { index: number; join: FilterJoin; 
         type="button"
         onClick={onToggle}
         title={`Switch this group to ${join === 'and' ? 'Or' : 'And'}`}
-        className="flex h-8 w-[74px] flex-shrink-0 items-center gap-1.5 rounded-md border border-[#E5E7EB] bg-white px-2.5 text-[12.5px] font-medium text-[#364658] transition-colors hover:border-[#3D8BD0] hover:text-[#3D8BD0]"
-      >{word}<Repeat2 size={13} className="text-[#9CA3AF]" /></button>
+        className="flex h-8 w-[74px] flex-shrink-0 items-center gap-1.5 rounded-md border border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)] px-2.5 text-[12.5px] font-medium text-[color:var(--detail-text,#364658)] transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)] hover:text-[color:var(--detail-accent,#3D8BD0)]"
+      >{word}<Repeat2 size={13} className="text-[color:var(--detail-text-faint,#9CA3AF)]" /></button>
     );
   }
-  return <span className="w-[74px] flex-shrink-0 pl-1 text-[12.5px] text-[#7B8FA5]">{word}</span>;
+  return <span className="w-[74px] flex-shrink-0 pl-1 text-[12.5px] text-[color:var(--detail-text-muted,#7B8FA5)]">{word}</span>;
 }
 
 /* ── the builder ───────────────────────────────────────────────────────────── */
@@ -390,7 +390,7 @@ export function PortalConditionBuilder({ anchor, moduleKey, statuses, seed, seed
         />
         {f
           ? <ValueCell field={f} cond={node} onChange={(c) => setRow(path, i, c)} />
-          : <span className="flex h-8 min-w-0 flex-1 items-center rounded-md border border-dashed border-[#E5E7EB] px-2.5 text-[12.5px] text-[#9CA3AF]">Pick a field first</span>}
+          : <span className="flex h-8 min-w-0 flex-1 items-center rounded-md border border-dashed border-[color:var(--detail-border,#E5E7EB)] px-2.5 text-[12.5px] text-[color:var(--detail-text-faint,#9CA3AF)]">Pick a field first</span>}
         <RowMenu
           canGroup={path.length === 0}
           onGroup={() => groupRow(i)}
@@ -402,17 +402,17 @@ export function PortalConditionBuilder({ anchor, moduleKey, statuses, seed, seed
 
   return createPortal(
     <div
-      className="fixed z-[10050] flex max-h-[calc(100vh-24px)] flex-col rounded-xl border border-[#E5E7EB] bg-white shadow-[0_16px_40px_-8px_rgba(16,24,40,0.24)]"
+      className="fixed z-[10050] flex max-h-[calc(100vh-24px)] flex-col rounded-xl border border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)] shadow-[0_16px_40px_-8px_rgba(16,24,40,0.24)]"
       style={{ width: W, top: pos.top, left: pos.left }}
     >
       <div className="flex flex-shrink-0 items-start gap-3 px-4 pb-1 pt-3.5">
         <div className="min-w-0 flex-1">
-          <p className="text-[14px] font-semibold text-[#364658]">Filters</p>
+          <p className="text-[14px] font-semibold text-[color:var(--detail-text,#364658)]">Filters</p>
           {seedFrom && (
-            <p className="mt-0.5 text-[11.5px] text-[#7B8FA5]">Started from <span className="font-medium text-[#5A6B80]">{seedFrom}</span></p>
+            <p className="mt-0.5 text-[11.5px] text-[color:var(--detail-text-muted,#7B8FA5)]">Started from <span className="font-medium text-[color:var(--detail-text-secondary,#5A6B80)]">{seedFrom}</span></p>
           )}
         </div>
-        <button type="button" onClick={onClose} className="flex size-7 flex-shrink-0 items-center justify-center rounded text-[#64748B] transition-colors hover:bg-[#F3F4F6]"><X size={15} /></button>
+        <button type="button" onClick={onClose} className="flex size-7 flex-shrink-0 items-center justify-center rounded text-[color:var(--detail-text-secondary,#64748B)] transition-colors hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)]"><X size={15} /></button>
       </div>
 
       <div className="min-h-0 flex-1 space-y-2 overflow-y-auto px-4 py-3">
@@ -422,10 +422,10 @@ export function PortalConditionBuilder({ anchor, moduleKey, statuses, seed, seed
                indented rows. The tint is the bracket: without a visible edge, "and" three rows above
                a differently-joined run is a rule the reader has to hold in their head. */
             <div key={i} className="flex items-stretch gap-2">
-              <span className="flex w-[74px] flex-shrink-0 items-center pl-1 text-[12.5px] text-[#7B8FA5]">
+              <span className="flex w-[74px] flex-shrink-0 items-center pl-1 text-[12.5px] text-[color:var(--detail-text-muted,#7B8FA5)]">
                 {i === 0 ? 'Where' : tree.join === 'and' ? 'And' : 'Or'}
               </span>
-              <div className="min-w-0 flex-1 space-y-2 rounded-lg bg-[#F7F8FA] p-2.5">
+              <div className="min-w-0 flex-1 space-y-2 rounded-lg bg-[color:var(--detail-surface,#F7F8FA)] p-2.5">
                 {child.children.map((c, j) => (
                   !isGroup(c) && (
                     <Row
@@ -437,7 +437,7 @@ export function PortalConditionBuilder({ anchor, moduleKey, statuses, seed, seed
                 <button
                   type="button"
                   onClick={() => addRow([i])}
-                  className="flex items-center gap-1.5 rounded px-1 py-1 text-[12.5px] font-medium text-[#3D8BD0] hover:underline"
+                  className="flex items-center gap-1.5 rounded px-1 py-1 text-[12.5px] font-medium text-[color:var(--page-link-color,#3D8BD0)] hover:underline"
                 ><Plus size={13} /> Add filter</button>
               </div>
               <RowMenu canGroup={false} onGroup={() => {}} onDelete={() => dropRow([], i)} />
@@ -451,7 +451,7 @@ export function PortalConditionBuilder({ anchor, moduleKey, statuses, seed, seed
         ))}
 
         {tree.children.length === 0 && (
-          <p className="rounded-md border border-dashed border-[#E5E7EB] px-3 py-3 text-[12.5px] text-[#9CA3AF]">
+          <p className="rounded-md border border-dashed border-[color:var(--detail-border,#E5E7EB)] px-3 py-3 text-[12.5px] text-[color:var(--detail-text-faint,#9CA3AF)]">
             No conditions yet — the card lists every record in this module.
           </p>
         )}
@@ -459,15 +459,15 @@ export function PortalConditionBuilder({ anchor, moduleKey, statuses, seed, seed
         <button
           type="button"
           onClick={() => addRow([])}
-          className="mt-1 inline-flex items-center gap-1.5 rounded-md border border-[#E5E7EB] px-2.5 py-1.5 text-[12.5px] font-medium text-[#364658] transition-colors hover:border-[#3D8BD0] hover:text-[#3D8BD0]"
+          className="mt-1 inline-flex items-center gap-1.5 rounded-md border border-[color:var(--detail-border,#E5E7EB)] px-2.5 py-1.5 text-[12.5px] font-medium text-[color:var(--detail-text,#364658)] transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)] hover:text-[color:var(--detail-accent,#3D8BD0)]"
         ><Plus size={13} /> Add filter</button>
       </div>
 
-      <div className="flex flex-shrink-0 items-center justify-between gap-2 border-t border-[#F0F2F5] px-4 py-3">
+      <div className="flex flex-shrink-0 items-center justify-between gap-2 border-t border-[color:var(--detail-border-soft,#F0F2F5)] px-4 py-3">
         <button
           type="button"
           onClick={() => setTree(emptyGroup('and'))}
-          className="inline-flex h-8 items-center rounded-md border border-[#E5E7EB] bg-white px-3 text-[12.5px] font-medium text-[#364658] transition-colors hover:bg-[#F5F7FA]"
+          className="inline-flex h-8 items-center rounded-md border border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)] px-3 text-[12.5px] font-medium text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]"
         >Clear all</button>
         <button
           type="button"
@@ -483,7 +483,7 @@ export function PortalConditionBuilder({ anchor, moduleKey, statuses, seed, seed
             });
             onApply(prune(tree));
           }}
-          className="inline-flex h-8 items-center gap-2 rounded-md bg-[#3D8BD0] px-4 text-[12.5px] font-medium text-white transition-colors hover:bg-[#3480c4]"
+          className="inline-flex h-8 items-center gap-2 rounded-md bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] px-4 text-[12.5px] font-medium text-[color:var(--on-fill,#fff)] transition-colors hover:bg-[color:var(--primary-button-hover-bg,#3480c4)] hover:[--on-fill:var(--primary-button-text,#fff)]"
         >Apply</button>
       </div>
     </div>,

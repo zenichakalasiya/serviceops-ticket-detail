@@ -213,24 +213,24 @@ export function ReportsListPage({ onNavigate }: { onNavigate: (page: string) => 
   useEffect(() => { setCurrentPage(1); }, [searchQuery]);
 
   return (
-    <div className="flex h-screen bg-[#f9fafb]">
+    <div className="flex h-screen bg-[color:var(--detail-surface,#f9fafb)]">
       <Sidebar activePage="reports" onNavigate={onNavigate} />
       <div className="flex flex-1 flex-col overflow-hidden">
         <Header selectedCount={0} />
 
         {/* Page bar — title left, report-level actions right. */}
-        <div className="bg-white">
-          <div className="flex items-center gap-3 border-b border-[#e5e7eb] px-6 py-3">
-            <h1 className="flex-shrink-0 text-[16px] font-semibold text-[#364658]">Reports</h1>
+        <div className="bg-[color:var(--page-background-color,#fff)]">
+          <div className="flex items-center gap-3 border-b border-[color:var(--detail-border,#e5e7eb)] px-6 py-3">
+            <h1 className="flex-shrink-0 text-[16px] font-semibold text-[color:var(--detail-text,#364658)]">Reports</h1>
             <div className="ml-auto flex flex-shrink-0 items-center gap-2">
-              <button className="inline-flex h-8 items-center gap-1.5 rounded border border-[#DFE5ED] bg-white px-3 text-[13px] font-medium text-[#364658] transition-colors hover:bg-[#F5F7FA]">
+              <button className="inline-flex h-8 items-center gap-1.5 rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-3 text-[13px] font-medium text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]">
                 <History size={14} />
                 View History
               </button>
-              <button className="inline-flex h-8 items-center rounded bg-[#3D8BD0] px-4 text-[13px] font-medium text-white transition-colors hover:bg-[#2F7AB8]">
+              <button className="inline-flex h-8 items-center rounded bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] px-4 text-[13px] font-medium text-[color:var(--on-fill,#fff)] transition-colors hover:bg-[color:var(--primary-button-hover-bg,#2F7AB8)] hover:[--on-fill:var(--primary-button-text,#fff)]">
                 Create
               </button>
-              <button title="Report settings" className="inline-flex h-8 w-8 items-center justify-center rounded border border-[#DFE5ED] bg-white text-[#6b7280] transition-colors hover:bg-[#F5F7FA]">
+              <button title="Report settings" className="inline-flex h-8 w-8 items-center justify-center rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text-secondary,#6b7280)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]">
                 <Settings size={15} />
               </button>
             </div>
@@ -239,7 +239,7 @@ export function ReportsListPage({ onNavigate }: { onNavigate: (page: string) => 
 
         <div className="flex min-h-0 flex-1">
           {/* Category rail — one entry per module, Asset's sub-types indented beneath it. */}
-          <div className="w-[232px] flex-shrink-0 overflow-y-auto border-r border-[#e5e7eb] bg-white py-2">
+          <div className="w-[232px] flex-shrink-0 overflow-y-auto border-r border-[color:var(--detail-border,#e5e7eb)] bg-[color:var(--page-background-color,#fff)] py-2">
             {CATEGORIES.map((c) => {
               const active = c.id === categoryId;
               return (
@@ -247,10 +247,10 @@ export function ReportsListPage({ onNavigate }: { onNavigate: (page: string) => 
                   key={c.id}
                   onClick={() => setCategoryId(c.id)}
                   className={`flex w-[calc(100%-16px)] items-center gap-2.5 rounded px-3 py-2 text-left text-[13px] transition-colors ${c.child ? 'ml-6 w-[calc(100%-40px)]' : 'mx-2'} ${
-                    active ? 'bg-[#EAF2FB] font-medium text-[#3D8BD0]' : 'text-[#364658] hover:bg-[#F5F7FA]'
+                    active ? 'bg-[color:var(--detail-pill-bg,#EAF2FB)] font-medium text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text,#364658)] hover:bg-[color:var(--detail-surface,#F5F7FA)]'
                   }`}
                 >
-                  <span className={`flex-shrink-0 ${active ? 'text-[#3D8BD0]' : 'text-[#7B8FA5]'}`}>{c.icon}</span>
+                  <span className={`flex-shrink-0 ${active ? 'text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text-muted,#7B8FA5)]'}`}>{c.icon}</span>
                   <span className="min-w-0 truncate">{c.label}</span>
                 </button>
               );
@@ -258,26 +258,26 @@ export function ReportsListPage({ onNavigate }: { onNavigate: (page: string) => 
           </div>
 
           {/* Selected category's reports. */}
-          <div className="flex min-h-0 flex-1 flex-col bg-white">
+          <div className="flex min-h-0 flex-1 flex-col bg-[color:var(--page-background-color,#fff)]">
             <div className="flex-shrink-0 px-6 pt-4">
-              <h2 className="text-[16px] font-semibold text-[#3D8BD0]">{category.label}</h2>
+              <h2 className="text-[16px] font-semibold text-[color:var(--detail-accent,#3D8BD0)]">{category.label}</h2>
               <div className="mt-3 flex items-center gap-2 pb-3">
                 <div className="relative w-[280px]">
-                  <Search size={15} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[#9CA3AF]" />
+                  <Search size={15} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[color:var(--detail-text-faint,#9CA3AF)]" />
                   <input
                     type="text"
                     placeholder="Search"
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
-                    className="h-9 w-full rounded border border-[#DFE5ED] bg-white pl-9 pr-8 text-[13px] text-[#364658] placeholder:text-[#9CA3AF] focus:border-transparent focus:outline-none focus:ring-2 focus:ring-[#3D8BD0]"
+                    className="h-9 w-full rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] pl-9 pr-8 text-[13px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:border-transparent focus:outline-none focus:ring-2 focus:ring-[color:var(--detail-accent,#3D8BD0)]"
                   />
                   {searchQuery && (
-                    <button onClick={() => setSearchQuery('')} className="absolute right-1.5 top-1/2 flex size-6 -translate-y-1/2 items-center justify-center rounded hover:bg-[#F3F4F6]">
-                      <X size={13} className="text-[#7B8FA5]" />
+                    <button onClick={() => setSearchQuery('')} className="absolute right-1.5 top-1/2 flex size-6 -translate-y-1/2 items-center justify-center rounded hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)]">
+                      <X size={13} className="text-[color:var(--detail-text-muted,#7B8FA5)]" />
                     </button>
                   )}
                 </div>
-                <button title="Filter" className="flex size-9 items-center justify-center rounded border border-[#DFE5ED] bg-white text-[#7B8FA5] transition-colors hover:bg-[#F5F7FA] hover:text-[#364658]">
+                <button title="Filter" className="flex size-9 items-center justify-center rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text-muted,#7B8FA5)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)] hover:text-[color:var(--detail-text,#364658)]">
                   <Filter size={16} />
                 </button>
               </div>
@@ -287,7 +287,7 @@ export function ReportsListPage({ onNavigate }: { onNavigate: (page: string) => 
               <ReportsTable reports={pageRows} onReportClick={openReport} />
             </div>
 
-            <div className="flex-shrink-0 border-t border-[#e5e7eb]">
+            <div className="flex-shrink-0 border-t border-[color:var(--detail-border,#e5e7eb)]">
               <Pagination
                 currentPage={currentPage}
                 totalPages={Math.max(1, Math.ceil(filtered.length / itemsPerPage))}

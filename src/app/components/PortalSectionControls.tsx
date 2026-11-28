@@ -27,33 +27,33 @@ function ShapeNodeArt({ n, center }: { n: ShapeNode; center: boolean }) {
   const al = center ? 'items-center' : 'items-start';
   switch (n.el) {
     case 'bn-heading':
-      return <span style={grow} className={`flex ${al}`}><span className="block h-[4px] w-[70%] rounded-sm bg-white/90" /></span>;
+      return <span style={grow} className={`flex ${al}`}><span className="block h-[4px] w-[70%] rounded-sm bg-[color:var(--page-background-color,#fff)]/90" /></span>;
     case 'bn-subheading':
-      return <span style={grow} className={`flex ${al}`}><span className="block h-[3px] w-[48%] rounded-sm bg-white/45" /></span>;
+      return <span style={grow} className={`flex ${al}`}><span className="block h-[3px] w-[48%] rounded-sm bg-[color:var(--page-background-color,#fff)]/45" /></span>;
     case 'bn-search':
-      return <span style={grow} className={`flex ${center ? 'justify-center' : ''}`}><span className="block h-[6px] w-[64%] rounded-sm bg-white" /></span>;
+      return <span style={grow} className={`flex ${center ? 'justify-center' : ''}`}><span className="block h-[6px] w-[64%] rounded-sm bg-[color:var(--page-background-color,#fff)]" /></span>;
     case 'v-image':
       return <span style={grow} className="block h-[30px] self-stretch rounded-sm bg-[linear-gradient(135deg,#8FA9C3,#D3DEE9)]" />;
     case 'c-announcements':
       return (
-        <span style={grow} className="flex h-[22px] flex-col justify-between rounded-sm bg-white px-[3px] py-[3px]">
-          <span className="block h-[2px] w-[80%] rounded-sm bg-[#B6C2D0]" />
-          <span className="flex gap-[2px]"><span className="h-[2px] w-[6px] rounded-sm bg-[#3D8BD0]" /><span className="h-[2px] w-[2px] rounded-full bg-[#C3CBD6]" /><span className="h-[2px] w-[2px] rounded-full bg-[#C3CBD6]" /></span>
+        <span style={grow} className="flex h-[22px] flex-col justify-between rounded-sm bg-[color:var(--page-background-color,#fff)] px-[3px] py-[3px]">
+          <span className="block h-[2px] w-[80%] rounded-sm bg-[color:var(--border-color-hover,#B6C2D0)]" />
+          <span className="flex gap-[2px]"><span className="h-[2px] w-[6px] rounded-sm bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)]" /><span className="h-[2px] w-[2px] rounded-full bg-[color:var(--border-color-hover,#C3CBD6)]" /><span className="h-[2px] w-[2px] rounded-full bg-[color:var(--border-color-hover,#C3CBD6)]" /></span>
         </span>
       );
     default:
-      return <span style={grow} className="block h-[12px] rounded-sm bg-white/85" />;
+      return <span style={grow} className="block h-[12px] rounded-sm bg-[color:var(--page-background-color,#fff)]/85" />;
   }
 }
 
 export function ShapeArt({ s }: { s: BannerShape }) {
   return (
-    <span className="flex size-full flex-col gap-[3px] rounded bg-[#EEF2F7] p-[4px]">
-      <span className="flex min-h-0 flex-[3] rounded-sm bg-[#1C3D68] p-[5px]">
+    <span className="flex size-full flex-col gap-[3px] rounded bg-[color:var(--detail-segment-active-bg,#EEF2F7)] p-[4px]">
+      <span className="flex min-h-0 flex-[3] rounded-sm bg-[color:var(--primary-button-bg,#1C3D68)] [--on-fill:var(--primary-button-text,#fff)] p-[5px]">
         <ShapeNodeArt n={s.tree} center={s.hero?.contentAlign === 'center'} />
       </span>
       <span className="grid flex-1 grid-cols-3 gap-[3px]">
-        <span className="rounded-sm bg-white" /><span className="rounded-sm bg-white" /><span className="rounded-sm bg-white" />
+        <span className="rounded-sm bg-[color:var(--page-background-color,#fff)]" /><span className="rounded-sm bg-[color:var(--page-background-color,#fff)]" /><span className="rounded-sm bg-[color:var(--page-background-color,#fff)]" />
       </span>
     </span>
   );
@@ -73,8 +73,8 @@ export function KpiLayoutPicker({ value, onChange }: { value: string; onChange: 
     <div className="flex gap-2">
       {KPI_LAYOUTS.map((t) => {
         const on = value === t.value;
-        const big = on ? 'bg-[#3D8BD0]/35' : 'bg-[#DFE5ED]';
-        const small = on ? 'bg-[#3D8BD0]/20' : 'bg-[#EEF2F6]';
+        const big = on ? 'bg-[color:var(--primary-button-bg,#3D8BD0)]/35' : 'bg-[color:var(--neutral-lighter,#DFE5ED)]';
+        const small = on ? 'bg-[color:var(--primary-button-bg,#3D8BD0)]/20' : 'bg-[color:var(--detail-segment-active-bg,#EEF2F6)]';
         return (
           <button
             key={t.value}
@@ -82,7 +82,7 @@ export function KpiLayoutPicker({ value, onChange }: { value: string; onChange: 
             onClick={() => onChange(t.value)}
             title={t.title}
             aria-pressed={on}
-            className={`flex h-[64px] flex-1 items-center justify-center rounded-lg border-2 bg-white transition-colors ${on ? 'border-[#3D8BD0]' : 'border-[#E5E7EB] hover:border-[#C3CBD6]'}`}
+            className={`flex h-[64px] flex-1 items-center justify-center rounded-lg border-2 bg-[color:var(--page-background-color,#fff)] transition-colors ${on ? 'border-[color:var(--detail-accent,#3D8BD0)]' : 'border-[color:var(--detail-border,#E5E7EB)] hover:border-[color:var(--border-color-hover,#C3CBD6)]'}`}
           >
             {t.value === 'inline' ? (
               <span className="flex items-end gap-1.5">
@@ -118,17 +118,17 @@ export function BannerShapePicker({ value, options, onChange }: {
             onClick={() => { if (!on) onChange(s.id); }}
             aria-pressed={on}
             title={s.note}
-            className={`flex flex-col gap-1.5 rounded-lg border-2 bg-white p-1.5 text-left transition-colors ${on ? 'border-[#3D8BD0]' : 'border-[#E5E7EB] hover:border-[#C3CBD6]'}`}
+            className={`flex flex-col gap-1.5 rounded-lg border-2 bg-[color:var(--page-background-color,#fff)] p-1.5 text-left transition-colors ${on ? 'border-[color:var(--detail-accent,#3D8BD0)]' : 'border-[color:var(--detail-border,#E5E7EB)] hover:border-[color:var(--border-color-hover,#C3CBD6)]'}`}
           >
             <span className="relative block h-[64px] w-full">
               <ShapeArt s={s} />
               {on && (
-                <span className="absolute right-1 top-1 flex h-4 w-4 items-center justify-center rounded-full bg-[#3D8BD0] text-white">
+                <span className="absolute right-1 top-1 flex h-4 w-4 items-center justify-center rounded-full bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] text-[color:var(--on-fill,#fff)]">
                   <Check size={11} strokeWidth={3} />
                 </span>
               )}
             </span>
-            <span className={`block truncate px-0.5 text-[12px] font-medium ${on ? 'text-[#3D8BD0]' : 'text-[#364658]'}`}>{s.name}</span>
+            <span className={`block truncate px-0.5 text-[12px] font-medium ${on ? 'text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text,#364658)]'}`}>{s.name}</span>
           </button>
         );
       })}
@@ -169,21 +169,21 @@ export function TemplatePicker({ value, onChange, only }: {
             key={t.value}
             onClick={() => onChange(t.value)}
             title={t.title}
-            className={`flex h-[64px] flex-1 items-center justify-center rounded-lg border-2 bg-white transition-colors ${
-              on ? 'border-[#3D8BD0]' : 'border-[#E5E7EB] hover:border-[#C3CBD6]'
+            className={`flex h-[64px] flex-1 items-center justify-center rounded-lg border-2 bg-[color:var(--page-background-color,#fff)] transition-colors ${
+              on ? 'border-[color:var(--detail-accent,#3D8BD0)]' : 'border-[color:var(--detail-border,#E5E7EB)] hover:border-[color:var(--border-color-hover,#C3CBD6)]'
             }`}
           >
             {/* The tile is drawn from the same shape the section produces, so it can never promise
                 a layout you don't get. */}
             <span className={`flex items-center gap-1.5 ${t.dir}`}>
-              {!t.noIcon && <span className={`flex-shrink-0 rounded ${on ? 'bg-[#3D8BD0]/30' : 'bg-[#DFE5ED]'} size-4`} />}
+              {!t.noIcon && <span className={`flex-shrink-0 rounded ${on ? 'bg-[color:var(--primary-button-bg,#3D8BD0)]/30' : 'bg-[color:var(--neutral-lighter,#DFE5ED)]'} size-4`} />}
               {/* ⚠️ Icon-top CENTRES its lines. The bars are fixed widths inside a plain column, so
                   they defaulted to the left edge while the icon above them sat centred — a tile that
                   promised one arrangement and drew another, on the one template whose whole point is
                   the stacked, centred look. */}
               <span className={`flex flex-col gap-[3px] ${t.value === 'top' ? 'items-center' : ''}`}>
-                <span className={`h-[3px] w-8 rounded-full ${on ? 'bg-[#3D8BD0]/30' : 'bg-[#DFE5ED]'}`} />
-                <span className="h-[3px] w-6 rounded-full bg-[#EEF2F6]" />
+                <span className={`h-[3px] w-8 rounded-full ${on ? 'bg-[color:var(--primary-button-bg,#3D8BD0)]/30' : 'bg-[color:var(--neutral-lighter,#DFE5ED)]'}`} />
+                <span className="h-[3px] w-6 rounded-full bg-[color:var(--detail-segment-active-bg,#EEF2F6)]" />
               </span>
             </span>
           </button>
@@ -216,8 +216,8 @@ export function AnnouncementTypePicker({ value, onChange }: { value: string; onC
     <div className="flex items-start gap-2">
       {ANNOUNCEMENT_TYPES.map((t) => {
         const on = value === t.value;
-        const ink = on ? 'bg-[#3D8BD0]/50' : 'bg-[#BFC9D6]';
-        const faint = 'bg-[#DFE5ED]';
+        const ink = on ? 'bg-[color:var(--primary-button-bg,#3D8BD0)]/50' : 'bg-[color:var(--border-color-hover,#BFC9D6)]';
+        const faint = 'bg-[color:var(--neutral-lighter,#DFE5ED)]';
         /* ⚠️ The card is 58 × 38 — a RECTANGLE, centred in the tile, sized up twice now from the 18 × 12 it
            was cut to. At that size it was a chip: too small to hold a header over two rows, so the three
            types differed by a smudge. ⚠️ Its INTERIOR has to clear its own contents — at 30px tall the two
@@ -226,26 +226,26 @@ export function AnnouncementTypePicker({ value, onChange }: { value: string; onC
         const head = (
           <span className="flex items-center gap-[3px]">
             <span className={`h-[2px] w-[14px] rounded-full ${ink}`} />
-            <span className="size-[3px] flex-shrink-0 rounded-[1px] bg-[#E2E8F0]" />
-            <span className="ml-auto h-[2px] w-[6px] flex-shrink-0 rounded-full bg-[#DFE5ED]" />
+            <span className="size-[3px] flex-shrink-0 rounded-[1px] bg-[color:var(--neutral-lighter,#E2E8F0)]" />
+            <span className="ml-auto h-[2px] w-[6px] flex-shrink-0 rounded-full bg-[color:var(--neutral-lighter,#DFE5ED)]" />
           </span>
         );
         /* One notice — its date tile, then the headline over its detail. `band` draws it in the image
            card's dark band, where every tone is a share of white instead of the page's greys. */
         const row = (band?: boolean) => (
           <span className="flex items-center gap-[3px]">
-            <span className={`size-[8px] flex-shrink-0 rounded-[1px] ${band ? 'bg-white/25' : 'bg-[#EEF2F6]'}`} />
+            <span className={`size-[8px] flex-shrink-0 rounded-[1px] ${band ? 'bg-[color:var(--page-background-color,#fff)]/25' : 'bg-[color:var(--detail-segment-active-bg,#EEF2F6)]'}`} />
             <span className="flex min-w-0 flex-1 flex-col gap-[2px]">
-              <span className={`h-[2px] w-[85%] rounded-full ${band ? 'bg-white/80' : ink}`} />
-              <span className={`h-[2px] w-[55%] rounded-full ${band ? 'bg-white/40' : faint}`} />
+              <span className={`h-[2px] w-[85%] rounded-full ${band ? 'bg-[color:var(--page-background-color,#fff)]/80' : ink}`} />
+              <span className={`h-[2px] w-[55%] rounded-full ${band ? 'bg-[color:var(--page-background-color,#fff)]/40' : faint}`} />
             </span>
           </span>
         );
         const dots = (band?: boolean) => (
           <span className="flex items-center gap-[2px]">
-            <span className={`size-[2px] rounded-full ${band ? 'bg-white/80' : (on ? 'bg-[#3D8BD0]/70' : 'bg-[#9AA7B5]')}`} />
-            <span className={`size-[2px] rounded-full ${band ? 'bg-white/30' : faint}`} />
-            <span className={`size-[2px] rounded-full ${band ? 'bg-white/30' : faint}`} />
+            <span className={`size-[2px] rounded-full ${band ? 'bg-[color:var(--page-background-color,#fff)]/80' : (on ? 'bg-[color:var(--primary-button-bg,#3D8BD0)]/70' : 'bg-[color:var(--neutral-light,#9AA7B5)]')}`} />
+            <span className={`size-[2px] rounded-full ${band ? 'bg-[color:var(--page-background-color,#fff)]/30' : faint}`} />
+            <span className={`size-[2px] rounded-full ${band ? 'bg-[color:var(--page-background-color,#fff)]/30' : faint}`} />
           </span>
         );
         return (
@@ -257,10 +257,10 @@ export function AnnouncementTypePicker({ value, onChange }: { value: string; onC
             className="flex min-w-0 flex-1 flex-col items-center gap-1.5"
           >
             <span className={`flex h-[72px] w-full items-center justify-center rounded-lg border-2 transition-colors ${
-              on ? 'border-[#3D8BD0] bg-[#3D8BD0]/[0.04]' : 'border-[#E5E7EB] bg-white hover:border-[#C3CBD6]'
+              on ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)]/[0.04]' : 'border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)] hover:border-[color:var(--border-color-hover,#C3CBD6)]'
             }`}>
               {/* The CARD, at its own size in the middle of the tile. */}
-              <span className={`flex h-[38px] w-[58px] flex-col overflow-hidden rounded-[3px] border bg-white ${on ? 'border-[#3D8BD0]/50' : 'border-[#CBD5E1]'}`}>
+              <span className={`flex h-[38px] w-[58px] flex-col overflow-hidden rounded-[3px] border bg-[color:var(--page-background-color,#fff)] ${on ? 'border-[color:var(--detail-accent,#3D8BD0)]/50' : 'border-[color:var(--detail-border,#CBD5E1)]'}`}>
                 {t.value === 'regular' && (
                   <span className="flex flex-1 flex-col justify-center gap-[3px] p-[3px]">
                     {head}
@@ -278,17 +278,17 @@ export function AnnouncementTypePicker({ value, onChange }: { value: string; onC
                 {t.value === 'image' && (
                   <>
                     {/* The photo reaches the card's own edges — which is what this card IS. */}
-                    <span className="flex h-[17px] w-full flex-shrink-0 items-center justify-center bg-[#E3E8EE]">
-                      <span className={`size-[4px] rounded-full ${on ? 'bg-[#3D8BD0]/40' : 'bg-[#BFC9D6]'}`} />
+                    <span className="flex h-[17px] w-full flex-shrink-0 items-center justify-center bg-[color:var(--neutral-lighter,#E3E8EE)]">
+                      <span className={`size-[4px] rounded-full ${on ? 'bg-[color:var(--primary-button-bg,#3D8BD0)]/40' : 'bg-[color:var(--border-color-hover,#BFC9D6)]'}`} />
                     </span>
-                    <span className="flex flex-1 flex-col justify-center gap-[2px] bg-[#2F3033] px-[3px]">
+                    <span className="flex flex-1 flex-col justify-center gap-[2px] bg-[color:var(--tooltip-background-color,#2F3033)] px-[3px]">
                       {row(true)}
                     </span>
                   </>
                 )}
               </span>
             </span>
-            <span className={`text-center text-[11px] leading-[14px] ${on ? 'font-medium text-[#3D8BD0]' : 'text-[#475467]'}`}>{t.title}</span>
+            <span className={`text-center text-[11px] leading-[14px] ${on ? 'font-medium text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text-secondary,#475467)]'}`}>{t.title}</span>
           </button>
         );
       })}
@@ -320,9 +320,9 @@ export function CardLayoutPicker({ value, onChange }: { value: string; onChange:
     <div className="grid grid-cols-3 gap-2">
       {CARD_LAYOUTS.map((t) => {
         const on = value === t.value;
-        const ink = on ? 'bg-[#3D8BD0]/45' : 'bg-[#C3CDD9]';
-        const faint = 'bg-[#E2E8F0]';
-        const pic = on ? 'bg-[#3D8BD0]/25' : 'bg-[#D7DEE7]';
+        const ink = on ? 'bg-[color:var(--primary-button-bg,#3D8BD0)]/45' : 'bg-[color:var(--border-color-hover,#C3CDD9)]';
+        const faint = 'bg-[color:var(--neutral-lighter,#E2E8F0)]';
+        const pic = on ? 'bg-[color:var(--primary-button-bg,#3D8BD0)]/25' : 'bg-[color:var(--neutral-lighter,#D7DEE7)]';
         /* ⚠️ The SAME three-line block in every tile that has words — heading, then two lines of text.
            Drawn without `flex-1`, so it keeps its own height wherever it is put: inside the side layout's
            column it used to stretch and the two lighter lines closed up into the heading. */
@@ -343,7 +343,7 @@ export function CardLayoutPicker({ value, onChange }: { value: string; onChange:
             className="flex min-w-0 flex-col items-center gap-1.5"
           >
             <span className={`flex h-[64px] w-full items-center justify-center rounded-lg border-2 p-2 transition-colors ${
-              on ? 'border-[#3D8BD0] bg-[#3D8BD0]/[0.04]' : 'border-[#E5E7EB] bg-white hover:border-[#C3CBD6]'
+              on ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)]/[0.04]' : 'border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)] hover:border-[color:var(--border-color-hover,#C3CBD6)]'
             }`}>
               {t.value === 'imageLeft' && (
                 <span className="flex size-full items-center gap-[5px]">
@@ -361,7 +361,7 @@ export function CardLayoutPicker({ value, onChange }: { value: string; onChange:
                 <span className="flex size-full flex-col justify-center gap-[3px]">
                   <span className={`h-[3px] w-[55%] rounded-full ${ink}`} />
                   {[0, 1, 2].map((i) => (
-                    <span key={i} className="flex items-center gap-[3px] border-t border-[#EEF2F6] pt-[3px]">
+                    <span key={i} className="flex items-center gap-[3px] border-t border-[color:var(--detail-border-soft,#EEF2F6)] pt-[3px]">
                       <span className={`size-[3px] flex-shrink-0 rounded-full ${faint}`} />
                       <span className={`h-[2px] flex-1 rounded-full ${faint}`} />
                     </span>
@@ -369,7 +369,7 @@ export function CardLayoutPicker({ value, onChange }: { value: string; onChange:
                 </span>
               )}
             </span>
-            <span className={`text-center text-[11px] leading-[14px] ${on ? 'font-medium text-[#3D8BD0]' : 'text-[#475467]'}`}>{t.title}</span>
+            <span className={`text-center text-[11px] leading-[14px] ${on ? 'font-medium text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text-secondary,#475467)]'}`}>{t.title}</span>
           </button>
         );
       })}
@@ -436,9 +436,9 @@ function LayoutArt({ l }: { l: BannerLayout }) {
   /* The page BELOW the band, so a tall banner reads as tall — a band drawn at a constant height
      would make Bulletin and Dispatch look like the same layout with different words. */
   const rest = (
-    <span className="flex flex-1 flex-col gap-[3px] bg-white px-1.5 pt-1.5">
-      <span className="block h-[3px] w-full rounded-full bg-[#E5E9EF]" />
-      <span className="block h-[3px] w-2/3 rounded-full bg-[#E5E9EF]" />
+    <span className="flex flex-1 flex-col gap-[3px] bg-[color:var(--page-background-color,#fff)] px-1.5 pt-1.5">
+      <span className="block h-[3px] w-full rounded-full bg-[color:var(--neutral-lighter,#E5E9EF)]" />
+      <span className="block h-[3px] w-2/3 rounded-full bg-[color:var(--neutral-lighter,#E5E9EF)]" />
     </span>
   );
 
@@ -446,15 +446,15 @@ function LayoutArt({ l }: { l: BannerLayout }) {
     /* A column, and its real share of the width — Front Desk is a rail, Half Deck is half. */
     const w = Math.round((Number(page.heroWidth ?? 380) / 1280) * 100);
     return (
-      <span className="flex h-full w-full overflow-hidden rounded-[4px] border border-[#E5E9EF] bg-white">
+      <span className="flex h-full w-full overflow-hidden rounded-[4px] border border-[color:var(--detail-border,#E5E9EF)] bg-[color:var(--page-background-color,#fff)]">
         <span className="flex flex-none flex-col justify-center gap-[4px] px-1.5" style={{ width: `${w}%`, background: ground }}>
           {line('w-full', true)}{line('w-2/3')}
           {search && <span className="mt-0.5 block w-full">{field()}</span>}
         </span>
         <span className="flex flex-1 flex-col justify-center gap-[3px] px-1.5">
-          <span className="block h-[3px] w-full rounded-full bg-[#E5E9EF]" />
-          <span className="block h-[3px] w-3/4 rounded-full bg-[#E5E9EF]" />
-          <span className="block h-[3px] w-full rounded-full bg-[#E5E9EF]" />
+          <span className="block h-[3px] w-full rounded-full bg-[color:var(--neutral-lighter,#E5E9EF)]" />
+          <span className="block h-[3px] w-3/4 rounded-full bg-[color:var(--neutral-lighter,#E5E9EF)]" />
+          <span className="block h-[3px] w-full rounded-full bg-[color:var(--neutral-lighter,#E5E9EF)]" />
         </span>
       </span>
     );
@@ -469,7 +469,7 @@ function LayoutArt({ l }: { l: BannerLayout }) {
   const items = align === 'center' ? 'items-center' : align === 'right' ? 'items-end' : 'items-start';
 
   return (
-    <span className="flex h-full w-full flex-col overflow-hidden rounded-[4px] border border-[#E5E9EF] bg-white">
+    <span className="flex h-full w-full flex-col overflow-hidden rounded-[4px] border border-[color:var(--detail-border,#E5E9EF)] bg-[color:var(--page-background-color,#fff)]">
       <span className="flex flex-none items-center gap-1.5 px-1.5" style={{ height: `${band}%`, background: ground }}>
         {l.hasImage && (
           <span className="h-[70%] w-[34%] flex-none rounded-[2px]" style={{ background: ink, opacity: 0.22 }} />
@@ -517,21 +517,21 @@ export function BannerLayoutPicker({ value, options, onChange }: {
       <button
         key={l.id}
         onClick={() => { onChange(l.id); setOpen(false); }}
-        className={`group flex flex-col gap-2 rounded-lg border-2 bg-white p-2 text-left transition-colors ${
-          on ? 'border-[#3D8BD0]' : 'border-[#E5E7EB] hover:border-[#C3CBD6]'
+        className={`group flex flex-col gap-2 rounded-lg border-2 bg-[color:var(--page-background-color,#fff)] p-2 text-left transition-colors ${
+          on ? 'border-[color:var(--detail-accent,#3D8BD0)]' : 'border-[color:var(--detail-border,#E5E7EB)] hover:border-[color:var(--border-color-hover,#C3CBD6)]'
         }`}
       >
         <span className="relative block h-[74px] w-full">
           <LayoutArt l={l} />
           {on && (
-            <span className="absolute right-1 top-1 flex h-4 w-4 items-center justify-center rounded-full bg-[#3D8BD0] text-white">
+            <span className="absolute right-1 top-1 flex h-4 w-4 items-center justify-center rounded-full bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] text-[color:var(--on-fill,#fff)]">
               <Check size={11} strokeWidth={3} />
             </span>
           )}
         </span>
         <span className="block min-w-0">
-          <span className={`block truncate text-[12.5px] font-medium ${on ? 'text-[#3D8BD0]' : 'text-[#364658]'}`}>{l.name}</span>
-          <span className="mt-0.5 block text-[11px] leading-[1.45] text-[#7B8FA5]">{l.note}</span>
+          <span className={`block truncate text-[12.5px] font-medium ${on ? 'text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text,#364658)]'}`}>{l.name}</span>
+          <span className="mt-0.5 block text-[11px] leading-[1.45] text-[color:var(--detail-text-muted,#7B8FA5)]">{l.note}</span>
         </span>
       </button>
     );
@@ -539,8 +539,8 @@ export function BannerLayoutPicker({ value, options, onChange }: {
 
   const group = (title: string, sub: string, list: BannerLayout[]) => (
     <div>
-      <div className="mb-0.5 text-[11px] font-semibold uppercase tracking-[0.09em] text-[#7B8FA5]">{title}</div>
-      <div className="mb-3 text-[11.5px] text-[#94A3B8]">{sub}</div>
+      <div className="mb-0.5 text-[11px] font-semibold uppercase tracking-[0.09em] text-[color:var(--detail-text-muted,#7B8FA5)]">{title}</div>
+      <div className="mb-3 text-[11.5px] text-[color:var(--detail-text-faint,#94A3B8)]">{sub}</div>
       <div className="grid grid-cols-3 gap-3">{list.map(tile)}</div>
     </div>
   );
@@ -551,14 +551,14 @@ export function BannerLayoutPicker({ value, options, onChange }: {
           read "Choose banner layout" would hide the answer to the question it is next to. */}
       <button
         onClick={() => setOpen(true)}
-        className="flex w-full items-center gap-2.5 rounded border border-[#DFE5ED] bg-white p-1.5 text-left transition-colors hover:border-[#C3CBD6]"
+        className="flex w-full items-center gap-2.5 rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] p-1.5 text-left transition-colors hover:border-[color:var(--border-color-hover,#C3CBD6)]"
       >
         <span className="block h-9 w-[52px] flex-none"><LayoutArt l={cur} /></span>
         <span className="min-w-0 flex-1">
-          <span className="block truncate text-[12.5px] font-medium text-[#364658]">{cur.name}</span>
-          <span className="block truncate text-[11px] text-[#7B8FA5]">{cur.note}</span>
+          <span className="block truncate text-[12.5px] font-medium text-[color:var(--detail-text,#364658)]">{cur.name}</span>
+          <span className="block truncate text-[11px] text-[color:var(--detail-text-muted,#7B8FA5)]">{cur.note}</span>
         </span>
-        <span className="flex-none pr-1 text-[12px] font-medium text-[#3D8BD0]">Choose</span>
+        <span className="flex-none pr-1 text-[12px] font-medium text-[color:var(--detail-accent,#3D8BD0)]">Choose</span>
       </button>
 
       {open && createPortal(
@@ -567,13 +567,13 @@ export function BannerLayoutPicker({ value, options, onChange }: {
           onClick={() => setOpen(false)}
         >
           <div
-            className="flex max-h-[82vh] w-[860px] max-w-full flex-col overflow-hidden rounded-xl bg-white shadow-[0_24px_60px_rgba(11,27,63,0.28)]"
+            className="flex max-h-[82vh] w-[860px] max-w-full flex-col overflow-hidden rounded-xl bg-[color:var(--page-background-color,#fff)] shadow-[0_24px_60px_rgba(11,27,63,0.28)]"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex flex-none items-center gap-3 border-b border-[#E5E7EB] px-5 py-3.5">
+            <div className="flex flex-none items-center gap-3 border-b border-[color:var(--detail-border,#E5E7EB)] px-5 py-3.5">
               <div className="min-w-0">
-                <div className="text-[15px] font-semibold text-[#1E293B]">Choose banner layout</div>
-                <div className="mt-0.5 text-[12px] text-[#7B8FA5]">
+                <div className="text-[15px] font-semibold text-[color:var(--page-text-color,#1E293B)]">Choose banner layout</div>
+                <div className="mt-0.5 text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">
                   {options.length} layouts. Picking one restyles the banner and places what it carries — your
                   {' '}heading, sub-heading and search are kept.
                 </div>
@@ -581,7 +581,7 @@ export function BannerLayoutPicker({ value, options, onChange }: {
               <div className="flex-1" />
               <button
                 onClick={() => setOpen(false)}
-                className="flex size-8 flex-none items-center justify-center rounded text-[#6B7280] transition-colors hover:bg-[#F3F4F6]"
+                className="flex size-8 flex-none items-center justify-center rounded text-[color:var(--detail-text-secondary,#6B7280)] transition-colors hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)]"
               >
                 <X size={16} />
               </button>
@@ -611,7 +611,7 @@ function Bars({ children }: { children: ReactNode }) {
 }
 
 const bar = (h: number, on: boolean, key: number) => (
-  <span key={key} className={`w-[3px] rounded-full ${on ? 'bg-[#3D8BD0]' : 'bg-[#94A3B8]'}`} style={{ height: h }} />
+  <span key={key} className={`w-[3px] rounded-full ${on ? 'bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)]' : 'bg-[color:var(--neutral-light,#94A3B8)]'}`} style={{ height: h }} />
 );
 
 /** Horizontal distribution: where the group sits, and how the space between its members is shared. */
@@ -640,7 +640,7 @@ const VALIGN_TITLE: Record<string, string> = {
  * ⚠️ A divider is suppressed either side of the selected card. Drawing it there puts a line against
  * the raised edge, which reads as a seam in the card rather than a break between two options. */
 function Track({ children }: { children: ReactNode }) {
-  return <div className="inline-flex items-center rounded-lg bg-[#F1F3F5] p-1">{children}</div>;
+  return <div className="inline-flex items-center rounded-lg bg-[color:var(--detail-segment-active-bg,#F1F3F5)] p-1">{children}</div>;
 }
 
 function Seg({ on, hideRule, title, onClick, children }: {
@@ -652,10 +652,10 @@ function Seg({ on, hideRule, title, onClick, children }: {
         onClick={onClick}
         title={title}
         className={`flex h-8 w-10 items-center justify-center rounded-md transition-all ${
-          on ? 'bg-white shadow-[0_1px_2px_rgba(16,24,40,0.10),0_1px_3px_rgba(16,24,40,0.06)]' : 'hover:bg-white/60'
+          on ? 'bg-[color:var(--page-background-color,#fff)] shadow-[0_1px_2px_rgba(16,24,40,0.10),0_1px_3px_rgba(16,24,40,0.06)]' : 'hover:bg-[color:var(--page-background-color,#fff)]/60'
         }`}
       >{children}</button>
-      <span className={`h-4 w-px ${hideRule ? 'bg-transparent' : 'bg-[#DDE1E6]'}`} />
+      <span className={`h-4 w-px ${hideRule ? 'bg-transparent' : 'bg-[color:var(--neutral-lighter,#DDE1E6)]'}`} />
     </>
   );
 }

@@ -124,10 +124,10 @@ function Toggle({ on, onChange }: { on: boolean; onChange: (v: boolean) => void 
       aria-checked={on}
       onClick={() => onChange(!on)}
       className={`relative inline-flex h-[18px] w-[34px] flex-shrink-0 items-center rounded-full transition-colors ${
-        on ? 'bg-[#16A34A]' : 'bg-[#CBD5E1]'
+        on ? 'bg-[color:var(--green-60-fill,#16A34A)]' : 'bg-[color:var(--border-color-hover,#CBD5E1)]'
       }`}
     >
-      <span className={`inline-block size-[14px] rounded-full bg-white transition-transform ${on ? 'translate-x-[18px]' : 'translate-x-[2px]'}`} />
+      <span className={`inline-block size-[14px] rounded-full bg-[color:var(--page-background-color,#fff)] transition-transform ${on ? 'translate-x-[18px]' : 'translate-x-[2px]'}`} />
     </button>
   );
 }
@@ -137,10 +137,10 @@ function Radio({ options, value, onChange }: { options: string[]; value: string;
     <div className="flex items-center gap-5">
       {options.map((o) => (
         <label key={o} className="inline-flex cursor-pointer items-center gap-2">
-          <span className={`flex size-4 items-center justify-center rounded-full border ${value === o ? 'border-[#3D8BD0]' : 'border-[#CBD5E1]'}`}>
-            {value === o && <span className="size-2 rounded-full bg-[#3D8BD0]" />}
+          <span className={`flex size-4 items-center justify-center rounded-full border ${value === o ? 'border-[color:var(--detail-accent,#3D8BD0)]' : 'border-[color:var(--detail-border,#CBD5E1)]'}`}>
+            {value === o && <span className="size-2 rounded-full bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)]" />}
           </span>
-          <span className="text-[13px] text-[#364658]">{o}</span>
+          <span className="text-[13px] text-[color:var(--detail-text,#364658)]">{o}</span>
           <input type="radio" checked={value === o} onChange={() => onChange(o)} className="sr-only" />
         </label>
       ))}
@@ -204,14 +204,14 @@ export function AdminSupportPortalSettings({ compact = false }: {
       return (
         <div key={r.key} className="flex items-center gap-3 py-2.5">
           <Toggle on={!!toggles[r.key]} onChange={(v) => setToggles((t) => ({ ...t, [r.key]: v }))} />
-          <span className="text-[13px] text-[#364658]">{r.label}</span>
+          <span className="text-[13px] text-[color:var(--detail-text,#364658)]">{r.label}</span>
         </div>
       );
     }
     if (r.kind === 'radio') {
       return (
         <div key={r.key} className="py-2.5 pl-[46px]">
-          <p className="mb-1.5 text-[12px] text-[#7B8FA5]">{r.label}</p>
+          <p className="mb-1.5 text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">{r.label}</p>
           <Radio options={r.options} value={values[r.key]} onChange={(v) => setValues((s) => ({ ...s, [r.key]: v }))} />
         </div>
       );
@@ -219,32 +219,32 @@ export function AdminSupportPortalSettings({ compact = false }: {
     if (r.kind === 'number') {
       return (
         <div key={r.key} className="py-2.5 pl-[46px]">
-          <p className="mb-1.5 text-[12px] text-[#7B8FA5]">{r.label}</p>
+          <p className="mb-1.5 text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">{r.label}</p>
           <input
             value={values[r.key]}
             onChange={(e) => setValues((s) => ({ ...s, [r.key]: e.target.value.replace(/[^0-9]/g, '') }))}
-            className="h-9 w-[280px] rounded border border-[#d1d5db] px-2.5 text-[13px] text-[#364658] outline-none focus:border-[#3D8BD0] focus:ring-1 focus:ring-[#3D8BD0]"
+            className="h-9 w-[280px] rounded border border-[color:var(--detail-border,#d1d5db)] px-2.5 text-[13px] text-[color:var(--detail-text,#364658)] outline-none focus:border-[color:var(--detail-accent,#3D8BD0)] focus:ring-1 focus:ring-[color:var(--detail-accent,#3D8BD0)]"
           />
         </div>
       );
     }
     return (
       <div key={r.key} className="py-2.5 pl-[46px]">
-        <p className="mb-1.5 inline-flex items-center gap-1.5 text-[12px] text-[#7B8FA5]">
+        <p className="mb-1.5 inline-flex items-center gap-1.5 text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">
           {r.label}
-          <span title={r.help}><Info size={12} className="cursor-help text-[#9CA3AF]" /></span>
+          <span title={r.help}><Info size={12} className="cursor-help text-[color:var(--detail-text-faint,#9CA3AF)]" /></span>
         </p>
-        <div className="flex min-h-9 w-[420px] max-w-full flex-wrap items-center gap-1.5 rounded border border-[#d1d5db] px-2 py-1.5">
+        <div className="flex min-h-9 w-[420px] max-w-full flex-wrap items-center gap-1.5 rounded border border-[color:var(--detail-border,#d1d5db)] px-2 py-1.5">
           {chips[r.key].map((c) => (
-            <span key={c} className="inline-flex items-center gap-1 rounded bg-[#EEF2F6] px-2 py-0.5 text-[12px] text-[#364658]">
+            <span key={c} className="inline-flex items-center gap-1 rounded bg-[color:var(--detail-segment-active-bg,#EEF2F6)] px-2 py-0.5 text-[12px] text-[color:var(--detail-text,#364658)]">
               {c}
               <button
                 onClick={() => setChips((s) => ({ ...s, [r.key]: s[r.key].filter((x) => x !== c) }))}
-                className="text-[#9CA3AF] hover:text-[#364658]"
+                className="text-[color:var(--detail-text-faint,#9CA3AF)] hover:text-[color:var(--detail-text,#364658)]"
               ><X size={11} /></button>
             </span>
           ))}
-          <ChevronDown size={14} className="ml-auto flex-shrink-0 text-[#9CA3AF]" />
+          <ChevronDown size={14} className="ml-auto flex-shrink-0 text-[color:var(--detail-text-faint,#9CA3AF)]" />
         </div>
       </div>
     );
@@ -263,32 +263,32 @@ export function AdminSupportPortalSettings({ compact = false }: {
     <div className={`min-h-0 flex-1 overflow-y-auto ${compact ? 'px-4 pb-6 pt-4' : 'px-4 py-6'}`}>
       <div className={`mb-4 gap-2 ${compact ? 'flex flex-col' : 'flex items-center gap-3'}`}>
         <div className={compact ? 'relative w-full' : 'relative w-[280px]'}>
-          <Search size={14} className="pointer-events-none absolute left-2.5 top-1/2 -translate-y-1/2 text-[#9CA3AF]" />
+          <Search size={14} className="pointer-events-none absolute left-2.5 top-1/2 -translate-y-1/2 text-[color:var(--detail-text-faint,#9CA3AF)]" />
           <input
             value={q}
             onChange={(e) => setQ(e.target.value)}
             placeholder="Search"
-            className="h-9 w-full rounded border border-[#d1d5db] pl-8 pr-2.5 text-[13px] text-[#364658] outline-none focus:border-[#3D8BD0]"
+            className="h-9 w-full rounded border border-[color:var(--detail-border,#d1d5db)] pl-8 pr-2.5 text-[13px] text-[color:var(--detail-text,#364658)] outline-none focus:border-[color:var(--detail-accent,#3D8BD0)]"
           />
         </div>
 
       </div>
 
       {shown.map((g) => (
-        <div key={g.id} className="border-b border-[#e5e7eb]">
+        <div key={g.id} className="border-b border-[color:var(--detail-border,#e5e7eb)]">
           <button
             onClick={() => toggleGroup(g.id)}
             className="flex w-full items-center justify-between py-3 text-left"
           >
-            <span className="text-[14px] font-semibold text-[#364658]">{g.title}</span>
-            <ChevronDown size={16} className={`text-[#9CA3AF] transition-transform ${isOpen(g.id) ? 'rotate-180' : ''}`} />
+            <span className="text-[14px] font-semibold text-[color:var(--detail-text,#364658)]">{g.title}</span>
+            <ChevronDown size={16} className={`text-[color:var(--detail-text-faint,#9CA3AF)] transition-transform ${isOpen(g.id) ? 'rotate-180' : ''}`} />
           </button>
           {isOpen(g.id) && <div className="pb-3">{g.rows.map(renderRow)}</div>}
         </div>
       ))}
 
       {!shown.length && (
-        <p className="py-16 text-center text-[13px] text-[#9CA3AF]">No setting matches “{q}”.</p>
+        <p className="py-16 text-center text-[13px] text-[color:var(--detail-text-faint,#9CA3AF)]">No setting matches “{q}”.</p>
       )}
     </div>
 

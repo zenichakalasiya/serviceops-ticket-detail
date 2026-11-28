@@ -1,4 +1,4 @@
-/* VENDORED from the upstream prototype (ronak-patel-motadata/ServiceOps-Ticket-Detail-, Oct 2026 sync).
+/* VENDORED from the upstream prototype (ronak-patel-motadata/ServiceOps-Ticket-Detail-, refreshed to f8e6271 on 27 Nov 2026).
    Used ONLY by the detail pages and listings brought in from upstream — this project's own detail
    pages keep their own version in ../. Do not edit to change our pages; edit ../ instead. */
 import { useState, useEffect } from 'react';
@@ -164,7 +164,7 @@ const BUCKETS: Bucket[] = ['Missing', 'Installed', 'Ignored'];
 /** Remote-office groups an endpoint can belong to. "All Endpoints" = no group filter. */
 const ALL_ENDPOINTS = 'All Endpoints';
 
-const Dash = () => <span className="text-[12px] text-[#9ca3af]">---</span>;
+const Dash = () => <span className="text-[12px] text-[color:var(--detail-text-faint,#9ca3af)]">---</span>;
 
 // Agent Credential Profile — the stored credential the agent authenticates with. Derived
 // deterministically per endpoint (the mock fleet has no such field), OS-appropriate.
@@ -294,16 +294,16 @@ export function PatchComputersTab({ computers, setComputers, onInstall, hideBuck
         <div className="relative flex-shrink-0">
           <button
             onClick={() => setShowOffice((v) => !v)}
-            className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded border text-[13px] font-medium transition-colors ${office !== ALL_ENDPOINTS ? 'bg-[#EBF5FF] border-[#3D8BD0] text-[#3D8BD0]' : 'bg-white border-[#DFE5ED] text-[#364658] hover:bg-[#F5F7FA] hover:border-[#3D8BD0]'}`}
+            className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded border text-[13px] font-medium transition-colors ${office !== ALL_ENDPOINTS ? 'bg-[color:var(--detail-pill-bg,#EBF5FF)] border-[color:var(--detail-accent,#3D8BD0)] text-[color:var(--detail-accent,#3D8BD0)]' : 'bg-[color:var(--page-background-color,#fff)] border-[color:var(--detail-border,#DFE5ED)] text-[color:var(--detail-text,#364658)] hover:bg-[color:var(--detail-surface,#F5F7FA)] hover:border-[color:var(--detail-accent,#3D8BD0)]'}`}
           >
-            <Building2 size={14} className={office !== ALL_ENDPOINTS ? 'text-[#3D8BD0]' : 'text-[#7B8FA5]'} />
+            <Building2 size={14} className={office !== ALL_ENDPOINTS ? 'text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text-muted,#7B8FA5)]'} />
             {office}
-            <ChevronDown size={14} className={`transition-transform ${showOffice ? 'rotate-180' : ''} ${office !== ALL_ENDPOINTS ? 'text-[#3D8BD0]' : 'text-[#7B8FA5]'}`} />
+            <ChevronDown size={14} className={`transition-transform ${showOffice ? 'rotate-180' : ''} ${office !== ALL_ENDPOINTS ? 'text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text-muted,#7B8FA5)]'}`} />
           </button>
           {showOffice && (
             <>
               <div className="fixed inset-0 z-40" onClick={closeOfficeMenu} />
-              <div className={`app-menu absolute ${hideBuckets ? 'right-0' : 'left-0'} top-full mt-1 z-50 w-[240px] bg-white rounded-lg shadow-lg border border-[#DFE5ED] py-1`}>
+              <div className={`app-menu absolute ${hideBuckets ? 'right-0' : 'left-0'} top-full mt-1 z-50 w-[240px] bg-[color:var(--dropdown-background,#fff)] rounded-lg shadow-lg border border-[color:var(--detail-border,#DFE5ED)] py-1`}>
                 {/* Search — tenants can have 100+ groups, so the list is filterable */}
                 <div className="px-3 pb-2 pt-1">
                   <div className="relative">
@@ -313,22 +313,22 @@ export function PatchComputersTab({ computers, setComputers, onInstall, hideBuck
                       value={officeSearch}
                       onChange={(e) => setOfficeSearch(e.target.value)}
                       placeholder="Search groups..."
-                      className="w-full pl-3 pr-9 py-2 text-[13px] text-[#364658] bg-[#F9FAFB] border border-[#E5E7EB] rounded placeholder:text-[#9CA3AF] focus:outline-none focus:ring-2 focus:ring-[#3D8BD0] focus:border-transparent"
+                      className="w-full pl-3 pr-9 py-2 text-[13px] text-[color:var(--detail-text,#364658)] bg-[color:var(--detail-surface,#F9FAFB)] border border-[color:var(--detail-border,#E5E7EB)] rounded placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:outline-none focus:ring-2 focus:ring-[color:var(--detail-accent,#3D8BD0)] focus:border-transparent"
                     />
-                    <Search size={14} className="absolute right-3 top-1/2 -translate-y-1/2 text-[#9CA3AF]" />
+                    <Search size={14} className="absolute right-3 top-1/2 -translate-y-1/2 text-[color:var(--detail-text-faint,#9CA3AF)]" />
                   </div>
                 </div>
                 <div className="max-h-[260px] overflow-y-auto">
                   {filteredOffices.length === 0 ? (
-                    <div className="px-4 py-3 text-[13px] text-[#9CA3AF] text-center">No groups found</div>
+                    <div className="px-4 py-3 text-[13px] text-[color:var(--detail-text-faint,#9CA3AF)] text-center">No groups found</div>
                   ) : filteredOffices.map((o) => (
                     <button
                       key={o}
                       onClick={() => { setOffice(o); closeOfficeMenu(); setSelected(new Set()); }}
-                      className={`w-full px-4 py-2 text-[13px] text-left transition-colors flex items-center justify-between gap-2 ${office === o ? 'bg-[#F1F5F9] text-[#364658]' : 'text-[#364658] hover:bg-[#F9FAFB]'}`}
+                      className={`w-full px-4 py-2 text-[13px] text-left transition-colors flex items-center justify-between gap-2 ${office === o ? 'bg-[color:var(--detail-segment-active-bg,#F1F5F9)] text-[color:var(--detail-text,#364658)]' : 'text-[color:var(--detail-text,#364658)] hover:bg-[color:var(--detail-surface,#F9FAFB)]'}`}
                     >
                       <span className="truncate">{o}</span>
-                      {office === o && <Check size={15} className="text-[#3D8BD0] flex-shrink-0" />}
+                      {office === o && <Check size={15} className="text-[color:var(--detail-accent,#3D8BD0)] flex-shrink-0" />}
                     </button>
                   ))}
                 </div>
@@ -345,16 +345,16 @@ export function PatchComputersTab({ computers, setComputers, onInstall, hideBuck
         {!hideBuckets && (
         <div className="flex items-center gap-2 flex-wrap mb-3">
           {officeFilter}
-          <span className="h-5 w-px bg-[#E3E8EF] mx-0.5" />
+          <span className="h-5 w-px bg-[color:var(--neutral-lighter,#E3E8EF)] mx-0.5" />
 
           {BUCKETS.map((b) => (
             <button
               key={b}
               onClick={() => setBucket(b)}
-              className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded border text-[13px] font-medium transition-colors ${bucket === b ? 'bg-[#EBF5FF] border-[#3D8BD0] text-[#3D8BD0]' : 'bg-white border-[#DFE5ED] text-[#364658] hover:bg-[#F5F7FA] hover:border-[#3D8BD0]'}`}
+              className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded border text-[13px] font-medium transition-colors ${bucket === b ? 'bg-[color:var(--detail-pill-bg,#EBF5FF)] border-[color:var(--detail-accent,#3D8BD0)] text-[color:var(--detail-accent,#3D8BD0)]' : 'bg-[color:var(--page-background-color,#fff)] border-[color:var(--detail-border,#DFE5ED)] text-[color:var(--detail-text,#364658)] hover:bg-[color:var(--detail-surface,#F5F7FA)] hover:border-[color:var(--detail-accent,#3D8BD0)]'}`}
             >
               {b}
-              <span className={`inline-flex items-center justify-center min-w-[18px] h-[18px] px-1 rounded-full text-[11px] font-semibold ${bucket === b ? 'bg-[#3D8BD0] text-white' : 'bg-[#EEF2F6] text-[#64748B]'}`}>
+              <span className={`inline-flex items-center justify-center min-w-[18px] h-[18px] px-1 rounded-full text-[11px] font-semibold ${bucket === b ? 'bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] text-[color:var(--on-fill,#fff)]' : 'bg-[color:var(--detail-segment-active-bg,#EEF2F6)] text-[color:var(--detail-text-secondary,#64748B)]'}`}>
                 {counts[b]}
               </span>
             </button>
@@ -370,24 +370,24 @@ export function PatchComputersTab({ computers, setComputers, onInstall, hideBuck
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Select field to search..."
-            className="h-8 w-full rounded border border-[#d1d5db] bg-white pl-3 pr-10 text-[13px] text-[#364658] placeholder:text-[#9ca3af] focus:border-[#3D8BD0] focus:outline-none focus:ring-1 focus:ring-[#3D8BD0]"
+            className="h-8 w-full rounded border border-[color:var(--detail-border,#d1d5db)] bg-[color:var(--page-background-color,#fff)] pl-3 pr-10 text-[13px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9ca3af)] focus:border-[color:var(--detail-accent,#3D8BD0)] focus:outline-none focus:ring-1 focus:ring-[color:var(--detail-accent,#3D8BD0)]"
           />
           {search ? (
-            <button onClick={() => setSearch('')} className="absolute right-3 top-1/2 -translate-y-1/2 text-[#9ca3af] hover:text-[#364658]"><X size={16} /></button>
+            <button onClick={() => setSearch('')} className="absolute right-3 top-1/2 -translate-y-1/2 text-[color:var(--detail-text-faint,#9ca3af)] hover:text-[color:var(--detail-text,#364658)]"><X size={16} /></button>
           ) : (
-            <Search className="absolute right-3 top-1/2 -translate-y-1/2 text-[#9ca3af]" size={16} />
+            <Search className="absolute right-3 top-1/2 -translate-y-1/2 text-[color:var(--detail-text-faint,#9ca3af)]" size={16} />
           )}
         </div>
         {hideBuckets && officeFilter}
         {/* Add button — only for the Missing bucket (hidden entirely when buckets are off) */}
         {!hideBuckets && bucket === 'Missing' && (
-          <button className="flex h-8 items-center gap-1.5 rounded bg-[#3D8BD0] px-3.5 text-[13px] font-medium text-white hover:bg-[#2d6ca0] flex-shrink-0">
+          <button className="flex h-8 items-center gap-1.5 rounded bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] px-3.5 text-[13px] font-medium text-[color:var(--on-fill,#fff)] hover:bg-[color:var(--primary-button-hover-bg,#2d6ca0)] hover:[--on-fill:var(--primary-button-text,#fff)] flex-shrink-0">
             <Plus size={15} />
             Add Missing Computer
           </button>
         )}
         {/* View toggle — Card · List (Deployment-tab parity) */}
-        <div className="flex flex-shrink-0 overflow-hidden rounded border border-[#DFE5ED]">
+        <div className="flex flex-shrink-0 overflow-hidden rounded border border-[color:var(--detail-border,#DFE5ED)]">
           {([
             { key: 'card' as const, icon: <LayoutGrid size={15} />, tip: 'Card view' },
             { key: 'list' as const, icon: <ListIcon size={15} />, tip: 'List view' },
@@ -396,7 +396,7 @@ export function PatchComputersTab({ computers, setComputers, onInstall, hideBuck
               <TooltipTrigger asChild>
                 <button
                   onClick={() => setView(v.key)}
-                  className={`flex h-8 w-9 items-center justify-center transition-colors ${i > 0 ? 'border-l border-[#DFE5ED]' : ''} ${view === v.key ? 'bg-[#EBF5FF] text-[#3D8BD0]' : 'bg-white text-[#364658] hover:bg-[#F3F4F6]'}`}
+                  className={`flex h-8 w-9 items-center justify-center transition-colors ${i > 0 ? 'border-l border-[color:var(--detail-border,#DFE5ED)]' : ''} ${view === v.key ? 'bg-[color:var(--detail-pill-bg,#EBF5FF)] text-[color:var(--detail-accent,#3D8BD0)]' : 'bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text,#364658)] hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)]'}`}
                 >
                   {v.icon}
                 </button>
@@ -413,27 +413,27 @@ export function PatchComputersTab({ computers, setComputers, onInstall, hideBuck
       {/* Bulk-action bar — appears when rows are selected. Single "Take Action" menu holds every
           action (scales to any number), with a selected-count chip + "Unselect all". */}
       {!hideBulkSelect && selected.size > 0 && (
-        <div className="animate-slide-up relative z-30 mb-3 flex flex-wrap items-center gap-3 rounded-md border border-[#E3E8EF] bg-white px-3.5 py-2.5 shadow-[0_1px_2px_rgba(16,24,40,0.04),0_2px_6px_rgba(16,24,40,0.06)]">
+        <div className="animate-slide-up relative z-30 mb-3 flex flex-wrap items-center gap-3 rounded-md border border-[color:var(--detail-border,#E3E8EF)] bg-[color:var(--page-background-color,#fff)] px-3.5 py-2.5 shadow-[0_1px_2px_rgba(16,24,40,0.04),0_2px_6px_rgba(16,24,40,0.06)]">
           {/* Take Action dropdown */}
           <div className="relative">
             <button
               onClick={() => setShowMore((v) => !v)}
-              className={`inline-flex h-8 items-center gap-1.5 rounded border bg-white px-3 text-[13px] font-medium text-[#364658] transition-colors ${showMore ? 'border-[#3D8BD0] bg-[#F8FAFC]' : 'border-[#DFE5ED] hover:bg-[#F5F7FA]'}`}
+              className={`inline-flex h-8 items-center gap-1.5 rounded border bg-[color:var(--page-background-color,#fff)] px-3 text-[13px] font-medium text-[color:var(--detail-text,#364658)] transition-colors ${showMore ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--detail-surface,#F8FAFC)]' : 'border-[color:var(--detail-border,#DFE5ED)] hover:bg-[color:var(--detail-surface,#F5F7FA)]'}`}
             >
-              Take Action <ChevronDown size={14} className={`text-[#7B8FA5] transition-transform ${showMore ? 'rotate-180' : ''}`} />
+              Take Action <ChevronDown size={14} className={`text-[color:var(--detail-text-muted,#7B8FA5)] transition-transform ${showMore ? 'rotate-180' : ''}`} />
             </button>
             {showMore && (
               <>
                 <div className="fixed inset-0 z-40" onClick={() => setShowMore(false)} />
-                <div className="app-menu absolute left-0 top-full mt-1 z-50 w-[220px] bg-white rounded-lg shadow-lg border border-[#DFE5ED] py-1">
+                <div className="app-menu absolute left-0 top-full mt-1 z-50 w-[220px] bg-[color:var(--dropdown-background,#fff)] rounded-lg shadow-lg border border-[color:var(--detail-border,#DFE5ED)] py-1">
                   {actions.map((a) => (
                     <div key={a.key}>
-                      {a.tone === 'danger' && <div className="my-1 border-t border-[#F0F2F5]" />}
+                      {a.tone === 'danger' && <div className="my-1 border-t border-[color:var(--detail-border-soft,#F0F2F5)]" />}
                       <button
                         onClick={() => { a.run(); setShowMore(false); }}
-                        className={`w-full px-4 py-2 text-[13px] text-left transition-colors flex items-center gap-2.5 ${a.tone === 'danger' ? 'text-[#DC2626] hover:bg-[#FEF3F2]' : 'text-[#364658] hover:bg-[#F9FAFB]'}`}
+                        className={`w-full px-4 py-2 text-[13px] text-left transition-colors flex items-center gap-2.5 ${a.tone === 'danger' ? 'text-[color:var(--detail-tag-danger-text,#DC2626)] hover:bg-[color:var(--detail-tag-danger-bg,#FEF3F2)]' : 'text-[color:var(--detail-text,#364658)] hover:bg-[color:var(--detail-surface,#F9FAFB)]'}`}
                       >
-                        <span className={`flex-shrink-0 ${a.tone === 'danger' ? 'text-[#DC2626]' : 'text-[#6B7280]'}`}><a.icon size={15} /></span>
+                        <span className={`flex-shrink-0 ${a.tone === 'danger' ? 'text-[color:var(--detail-tag-danger-text,#DC2626)]' : 'text-[color:var(--detail-text-secondary,#6B7280)]'}`}><a.icon size={15} /></span>
                         <span className="flex-1">{a.label}</span>
                       </button>
                     </div>
@@ -445,10 +445,10 @@ export function PatchComputersTab({ computers, setComputers, onInstall, hideBuck
 
           {/* Selected count + Unselect all */}
           <div className="flex items-center gap-2 text-[13px]">
-            <span className="inline-flex items-center justify-center min-w-[22px] h-[22px] px-1.5 rounded-md bg-[#EAF2FB] text-[#3D8BD0] text-[12px] font-semibold tabular-nums">{selected.size}</span>
-            <span className="text-[#64748B]">{selected.size === 1 ? 'record' : 'records'} selected</span>
-            <span className="h-4 w-px bg-[#E3E8EF]" />
-            <button onClick={clearSelection} className="text-[12px] font-medium text-[#3D8BD0] hover:underline">Unselect all</button>
+            <span className="inline-flex items-center justify-center min-w-[22px] h-[22px] px-1.5 rounded-md bg-[color:var(--detail-pill-bg,#EAF2FB)] text-[color:var(--detail-accent,#3D8BD0)] text-[12px] font-semibold tabular-nums">{selected.size}</span>
+            <span className="text-[color:var(--detail-text-secondary,#64748B)]">{selected.size === 1 ? 'record' : 'records'} selected</span>
+            <span className="h-4 w-px bg-[color:var(--neutral-lighter,#E3E8EF)]" />
+            <button onClick={clearSelection} className="text-[12px] font-medium text-[color:var(--page-link-color,#3D8BD0)] hover:underline">Unselect all</button>
           </div>
         </div>
       )}
@@ -457,11 +457,11 @@ export function PatchComputersTab({ computers, setComputers, onInstall, hideBuck
         /* Card view — container-query responsive (Deployment-tab recipe): 1 col narrow,
            2 from @2xl, 3 from @4xl. Checkbox in the header keeps bulk-select working. */
         pageRows.length === 0 ? (
-          <div className="py-10 text-center text-[13px] text-[#9CA3AF]">No {hideBuckets ? '' : bucket.toLowerCase() + ' '}endpoints found.</div>
+          <div className="py-10 text-center text-[13px] text-[color:var(--detail-text-faint,#9CA3AF)]">No {hideBuckets ? '' : bucket.toLowerCase() + ' '}endpoints found.</div>
         ) : (
         <div className="grid gap-4 grid-cols-1 @2xl:grid-cols-2 @4xl:grid-cols-3">
           {pageRows.map((c) => (
-            <div key={c.id} className={`rounded-xl border bg-white p-4 transition-all ${!hideBulkSelect && selected.has(c.id) ? 'border-[#3D8BD0] shadow-sm' : 'border-[#E5E7EB] hover:border-[#3D8BD0] hover:shadow-sm'}`}>
+            <div key={c.id} className={`rounded-xl border bg-[color:var(--page-background-color,#fff)] p-4 transition-all ${!hideBulkSelect && selected.has(c.id) ? 'border-[color:var(--detail-accent,#3D8BD0)] shadow-sm' : 'border-[color:var(--detail-border,#E5E7EB)] hover:border-[color:var(--detail-accent,#3D8BD0)] hover:shadow-sm'}`}>
               {/* Header: checkbox · icon badge · (health dot + EP pill + host) · delete */}
               <div className="flex items-start gap-3">
                 {!hideBulkSelect && (
@@ -469,21 +469,21 @@ export function PatchComputersTab({ computers, setComputers, onInstall, hideBuck
                     type="checkbox"
                     checked={selected.has(c.id)}
                     onChange={(e) => toggleRow(c.id, e.target.checked)}
-                    className="mt-2.5 h-3.5 w-3.5 flex-shrink-0 cursor-pointer rounded border-[#d1d5db] text-[#3D8BD0] focus:ring-[#3D8BD0] focus:ring-offset-0"
+                    className="mt-2.5 h-3.5 w-3.5 flex-shrink-0 cursor-pointer rounded border-[color:var(--detail-border,#d1d5db)] text-[color:var(--detail-accent,#3D8BD0)] focus:ring-[color:var(--detail-accent,#3D8BD0)] focus:ring-offset-0"
                   />
                 )}
-                <OsBadge osName={c.osName} dotColor="#EAB308" size="lg" />
+                <OsBadge osName={c.osName} dotColor="var(--yellow-60,#EAB308)" size="lg" />
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center gap-2">
-                    <span className="inline-block whitespace-nowrap rounded bg-[#e8f4fd] px-1.5 py-0.5 text-[11px] font-semibold text-[#3D8BD0]">{c.id}</span>
+                    <span className="inline-block whitespace-nowrap rounded bg-[color:var(--detail-pill-bg,#e8f4fd)] px-1.5 py-0.5 text-[11px] font-semibold text-[color:var(--detail-accent,#3D8BD0)]">{c.id}</span>
                   </div>
-                  <button className="block mt-1 text-[13px] font-semibold text-[#3D8BD0] hover:underline truncate text-left max-w-full" title={c.hostName}>{c.hostName}</button>
+                  <button className="block mt-1 text-[13px] font-semibold text-[color:var(--page-link-color,#3D8BD0)] hover:underline truncate text-left max-w-full" title={c.hostName}>{c.hostName}</button>
                 </div>
                 {!hideActions && (
                   <button
                     title="Remove"
                     onClick={() => { setComputers((prev) => prev.filter((x) => x.id !== c.id)); setSelected((prev) => { const n = new Set(prev); n.delete(c.id); return n; }); toast.error(`${c.id} removed`); }}
-                    className="flex-shrink-0 p-1 text-[#9CA3AF] hover:text-[#DC2626] transition-colors"
+                    className="flex-shrink-0 p-1 text-[color:var(--detail-text-faint,#9CA3AF)] hover:text-[color:var(--detail-tag-danger-text,#DC2626)] transition-colors"
                   >
                     <Trash2 size={15} />
                   </button>
@@ -491,34 +491,34 @@ export function PatchComputersTab({ computers, setComputers, onInstall, hideBuck
               </div>
 
               {/* Details */}
-              <div className="mt-3 pt-3 border-t border-[#F0F2F5] grid grid-cols-2 gap-x-3 gap-y-2">
-                <div className="min-w-0"><div className="text-[11px] text-[#9CA3AF]">IP Address</div><div className="text-[12px] text-[#364658] truncate">{c.ipAddress}</div></div>
+              <div className="mt-3 pt-3 border-t border-[color:var(--detail-border-soft,#F0F2F5)] grid grid-cols-2 gap-x-3 gap-y-2">
+                <div className="min-w-0"><div className="text-[11px] text-[color:var(--detail-text-faint,#9CA3AF)]">IP Address</div><div className="text-[12px] text-[color:var(--detail-text,#364658)] truncate">{c.ipAddress}</div></div>
                 {/* Package Deployment cards mirror that page's column set (Poller + Agent
                     Credential Profile + Service Pack, no System Health). */}
-                {packageColumns && <div className="min-w-0"><div className="text-[11px] text-[#9CA3AF]">Poller</div><div className="text-[12px] text-[#364658] truncate">{c.poller === '---' ? <Dash /> : c.poller}</div></div>}
-                <div className="min-w-0"><div className="text-[11px] text-[#9CA3AF]">OS Name</div><div className="text-[12px] text-[#364658] truncate" title={c.osName}>{c.osName}</div></div>
-                {packageColumns && <div className="min-w-0"><div className="text-[11px] text-[#9CA3AF]">Agent Credential Profile</div><div className="text-[12px] text-[#364658] truncate" title={credentialProfile(c)}>{credentialProfile(c)}</div></div>}
-                <div className="min-w-0"><div className="text-[11px] text-[#9CA3AF]">{slimColumns ? 'OS Version' : 'Version'}</div><div className="text-[12px] text-[#364658] truncate">{c.version}</div></div>
-                {packageColumns && <div className="min-w-0"><div className="text-[11px] text-[#9CA3AF]">Service Pack</div><div className="text-[12px] text-[#364658] truncate">{c.servicePack === '---' ? <Dash /> : c.servicePack}</div></div>}
+                {packageColumns && <div className="min-w-0"><div className="text-[11px] text-[color:var(--detail-text-faint,#9CA3AF)]">Poller</div><div className="text-[12px] text-[color:var(--detail-text,#364658)] truncate">{c.poller === '---' ? <Dash /> : c.poller}</div></div>}
+                <div className="min-w-0"><div className="text-[11px] text-[color:var(--detail-text-faint,#9CA3AF)]">OS Name</div><div className="text-[12px] text-[color:var(--detail-text,#364658)] truncate" title={c.osName}>{c.osName}</div></div>
+                {packageColumns && <div className="min-w-0"><div className="text-[11px] text-[color:var(--detail-text-faint,#9CA3AF)]">Agent Credential Profile</div><div className="text-[12px] text-[color:var(--detail-text,#364658)] truncate" title={credentialProfile(c)}>{credentialProfile(c)}</div></div>}
+                <div className="min-w-0"><div className="text-[11px] text-[color:var(--detail-text-faint,#9CA3AF)]">{slimColumns ? 'OS Version' : 'Version'}</div><div className="text-[12px] text-[color:var(--detail-text,#364658)] truncate">{c.version}</div></div>
+                {packageColumns && <div className="min-w-0"><div className="text-[11px] text-[color:var(--detail-text-faint,#9CA3AF)]">Service Pack</div><div className="text-[12px] text-[color:var(--detail-text,#364658)] truncate">{c.servicePack === '---' ? <Dash /> : c.servicePack}</div></div>}
                 {/* Slim (Detected CVE) cards mirror that page's column set: Architecture instead of
                     the fleet-management fields. */}
                 {(slimColumns || packageColumns) && (
-                  <div className="min-w-0"><div className="text-[11px] text-[#9CA3AF]">Architecture</div><div className="text-[12px] text-[#364658] truncate">{c.architecture === '---' ? <Dash /> : c.architecture}</div></div>
+                  <div className="min-w-0"><div className="text-[11px] text-[color:var(--detail-text-faint,#9CA3AF)]">Architecture</div><div className="text-[12px] text-[color:var(--detail-text,#364658)] truncate">{c.architecture === '---' ? <Dash /> : c.architecture}</div></div>
                 )}
-                {!slimColumns && <div className="min-w-0"><div className="text-[11px] text-[#9CA3AF]">Used By</div><div className="text-[12px] truncate">{c.usedBy ? <span className="text-[#3D8BD0]">{c.usedBy}</span> : <Dash />}</div></div>}
+                {!slimColumns && <div className="min-w-0"><div className="text-[11px] text-[color:var(--detail-text-faint,#9CA3AF)]">Used By</div><div className="text-[12px] truncate">{c.usedBy ? <span className="text-[color:var(--detail-accent,#3D8BD0)]">{c.usedBy}</span> : <Dash />}</div></div>}
                 {!slimColumns && !packageColumns && (
                 <div className="min-w-0">
-                  <div className="text-[11px] text-[#9CA3AF]">System Health</div>
-                  <div className="text-[12px] text-[#364658]">
+                  <div className="text-[11px] text-[color:var(--detail-text-faint,#9CA3AF)]">System Health</div>
+                  <div className="text-[12px] text-[color:var(--detail-text,#364658)]">
                     {c.systemHealth ? (
-                      <span className="inline-flex items-center gap-1.5"><span className="size-2 rounded-full flex-shrink-0" style={{ backgroundColor: c.systemHealth === 'Healthy' ? '#22C55E' : '#EF4444' }} />{c.systemHealth}</span>
+                      <span className="inline-flex items-center gap-1.5"><span className="size-2 rounded-full flex-shrink-0" style={{ backgroundColor: c.systemHealth === 'Healthy' ? 'var(--green-50,#22C55E)' : 'var(--red-60,#EF4444)' }} />{c.systemHealth}</span>
                     ) : <Dash />}
                   </div>
                 </div>
                 )}
                 <div className="min-w-0">
-                  <div className="text-[11px] text-[#9CA3AF]">Remote Office</div>
-                  <div className="text-[12px]">{c.remoteOffice ? <span className="inline-block max-w-full truncate rounded bg-[#EEF2F6] px-2 py-0.5 text-[12px] text-[#364658]">{c.remoteOffice}</span> : <Dash />}</div>
+                  <div className="text-[11px] text-[color:var(--detail-text-faint,#9CA3AF)]">Remote Office</div>
+                  <div className="text-[12px]">{c.remoteOffice ? <span className="inline-block max-w-full truncate rounded bg-[color:var(--detail-segment-active-bg,#EEF2F6)] px-2 py-0.5 text-[12px] text-[color:var(--detail-text,#364658)]">{c.remoteOffice}</span> : <Dash />}</div>
                 </div>
               </div>
             </div>
@@ -530,7 +530,7 @@ export function PatchComputersTab({ computers, setComputers, onInstall, hideBuck
       {/* Table — standard borderless style (matches the other detail-page tabs) */}
       <div className="overflow-x-auto">
         <table className={`w-full ${slimColumns ? 'min-w-[1000px]' : 'min-w-[1500px]'}`}>
-          <thead className="border-b border-[#e5e7eb]">
+          <thead className="border-b border-[color:var(--detail-border,#e5e7eb)]">
             <tr>
               {!hideBulkSelect && (
                 <th className="w-[40px] px-4 py-2.5 text-left">
@@ -538,7 +538,7 @@ export function PatchComputersTab({ computers, setComputers, onInstall, hideBuck
                     type="checkbox"
                     checked={pageRows.length > 0 && pageRows.every((c) => selected.has(c.id))}
                     onChange={(e) => setSelected(e.target.checked ? new Set(pageRows.map((c) => c.id)) : new Set())}
-                    className="h-3.5 w-3.5 cursor-pointer rounded border-[#d1d5db] text-[#3D8BD0] focus:ring-[#3D8BD0] focus:ring-offset-0"
+                    className="h-3.5 w-3.5 cursor-pointer rounded border-[color:var(--detail-border,#d1d5db)] text-[color:var(--detail-accent,#3D8BD0)] focus:ring-[color:var(--detail-accent,#3D8BD0)] focus:ring-offset-0"
                   />
                 </th>
               )}
@@ -548,53 +548,53 @@ export function PatchComputersTab({ computers, setComputers, onInstall, hideBuck
                   ? ['Endpoint ID', 'Host Name', 'IP Address', 'Poller', 'OS Name', 'Agent Credential Profile', 'Version', 'Service Pack', 'Architecture', 'Used By', 'Remote Office']
                   : ['Agent ID', 'Host Name', 'IP Address', 'Poller', 'Agent Created By', 'OS Name', 'Version', 'Service Pack', 'Architecture', 'Used By', 'System Health', 'Remote Office', ...(hideActions ? [] : ['Actions'])]
               ).map((h) => (
-                <th key={h} className="px-4 py-2.5 text-left text-[12px] font-semibold text-[#364658] tracking-wider whitespace-nowrap">{h}</th>
+                <th key={h} className="px-4 py-2.5 text-left text-[12px] font-semibold text-[color:var(--detail-text,#364658)] tracking-wider whitespace-nowrap">{h}</th>
               ))}
             </tr>
           </thead>
-          <tbody className="divide-y divide-[#e5e7eb] bg-white">
+          <tbody className="divide-y divide-[color:var(--detail-border,#e5e7eb)] bg-[color:var(--page-background-color,#fff)]">
             {pageRows.length === 0 ? (
-              <tr><td colSpan={(slimColumns ? 8 : packageColumns ? 12 : hideActions ? 13 : 14) - (hideBulkSelect ? 1 : 0)} className="px-4 py-12 text-center text-[13px] text-[#9CA3AF]">No {bucket.toLowerCase()} endpoints found.</td></tr>
+              <tr><td colSpan={(slimColumns ? 8 : packageColumns ? 12 : hideActions ? 13 : 14) - (hideBulkSelect ? 1 : 0)} className="px-4 py-12 text-center text-[13px] text-[color:var(--detail-text-faint,#9CA3AF)]">No {bucket.toLowerCase()} endpoints found.</td></tr>
             ) : pageRows.map((c) => (
-              <tr key={c.id} className="hover:bg-[#f9fafb] transition-colors">
+              <tr key={c.id} className="hover:bg-[color:var(--detail-surface,#f9fafb)] transition-colors">
                 {!hideBulkSelect && (
                   <td className="px-4 py-3">
                     <input
                       type="checkbox"
                       checked={selected.has(c.id)}
                       onChange={(e) => toggleRow(c.id, e.target.checked)}
-                      className="h-3.5 w-3.5 cursor-pointer rounded border-[#d1d5db] text-[#3D8BD0] focus:ring-[#3D8BD0] focus:ring-offset-0"
+                      className="h-3.5 w-3.5 cursor-pointer rounded border-[color:var(--detail-border,#d1d5db)] text-[color:var(--detail-accent,#3D8BD0)] focus:ring-[color:var(--detail-accent,#3D8BD0)] focus:ring-offset-0"
                     />
                   </td>
                 )}
                 {/* Agent ID with health dot */}
                 <td className="px-4 py-3 whitespace-nowrap">
                   <span className="inline-flex items-center gap-2">
-                    <OsBadge osName={c.osName} dotColor="#EAB308" size="sm" />
-                    <button className="inline-block rounded bg-[#e8f4fd] px-2 py-0.5 text-[12px] font-semibold text-[#3D8BD0] hover:bg-[#d0e8f9] transition-colors">{c.id}</button>
+                    <OsBadge osName={c.osName} dotColor="var(--yellow-60,#EAB308)" size="sm" />
+                    <button className="inline-block rounded bg-[color:var(--detail-pill-bg,#e8f4fd)] px-2 py-0.5 text-[12px] font-semibold text-[color:var(--page-link-color,#3D8BD0)] hover:bg-[color:var(--neutral-lighter,#d0e8f9)] transition-colors">{c.id}</button>
                   </span>
                 </td>
-                <td className="px-4 py-3 whitespace-nowrap text-[12px] text-[#364658]"><span className="block max-w-[130px] truncate">{c.hostName}</span></td>
-                <td className="px-4 py-3 whitespace-nowrap text-[12px] text-[#364658]">{c.ipAddress}</td>
-                {!slimColumns && <td className="px-4 py-3 whitespace-nowrap text-[12px] text-[#364658]">{c.poller === '---' ? <Dash /> : c.poller}</td>}
-                {!slimColumns && !packageColumns && <td className="px-4 py-3 whitespace-nowrap text-[12px] text-[#364658]">{c.createdBy === '---' ? <Dash /> : c.createdBy}</td>}
-                <td className="px-4 py-3 whitespace-nowrap text-[12px] text-[#364658]"><span className="block max-w-[160px] truncate">{c.osName}</span></td>
-                {packageColumns && <td className="px-4 py-3 whitespace-nowrap text-[12px] text-[#364658]"><span className="block max-w-[190px] truncate">{credentialProfile(c)}</span></td>}
-                <td className="px-4 py-3 whitespace-nowrap text-[12px] text-[#364658]">{c.version}</td>
-                {!slimColumns && <td className="px-4 py-3 whitespace-nowrap text-[12px] text-[#364658]">{c.servicePack === '---' ? <Dash /> : c.servicePack}</td>}
-                <td className="px-4 py-3 whitespace-nowrap text-[12px] text-[#364658]">{c.architecture === '---' ? <Dash /> : c.architecture}</td>
+                <td className="px-4 py-3 whitespace-nowrap text-[12px] text-[color:var(--detail-text,#364658)]"><span className="block max-w-[130px] truncate">{c.hostName}</span></td>
+                <td className="px-4 py-3 whitespace-nowrap text-[12px] text-[color:var(--detail-text,#364658)]">{c.ipAddress}</td>
+                {!slimColumns && <td className="px-4 py-3 whitespace-nowrap text-[12px] text-[color:var(--detail-text,#364658)]">{c.poller === '---' ? <Dash /> : c.poller}</td>}
+                {!slimColumns && !packageColumns && <td className="px-4 py-3 whitespace-nowrap text-[12px] text-[color:var(--detail-text,#364658)]">{c.createdBy === '---' ? <Dash /> : c.createdBy}</td>}
+                <td className="px-4 py-3 whitespace-nowrap text-[12px] text-[color:var(--detail-text,#364658)]"><span className="block max-w-[160px] truncate">{c.osName}</span></td>
+                {packageColumns && <td className="px-4 py-3 whitespace-nowrap text-[12px] text-[color:var(--detail-text,#364658)]"><span className="block max-w-[190px] truncate">{credentialProfile(c)}</span></td>}
+                <td className="px-4 py-3 whitespace-nowrap text-[12px] text-[color:var(--detail-text,#364658)]">{c.version}</td>
+                {!slimColumns && <td className="px-4 py-3 whitespace-nowrap text-[12px] text-[color:var(--detail-text,#364658)]">{c.servicePack === '---' ? <Dash /> : c.servicePack}</td>}
+                <td className="px-4 py-3 whitespace-nowrap text-[12px] text-[color:var(--detail-text,#364658)]">{c.architecture === '---' ? <Dash /> : c.architecture}</td>
                 {!slimColumns && (
                   <td className="px-4 py-3 whitespace-nowrap text-[12px]">
                     {c.usedBy ? (
-                      <span className="inline-flex items-center gap-1.5 text-[#3D8BD0]"><User size={12} className="text-[#9ca3af]" /><span className="max-w-[120px] truncate">{c.usedBy}</span></span>
+                      <span className="inline-flex items-center gap-1.5 text-[color:var(--detail-accent,#3D8BD0)]"><User size={12} className="text-[color:var(--detail-text-faint,#9ca3af)]" /><span className="max-w-[120px] truncate">{c.usedBy}</span></span>
                     ) : <Dash />}
                   </td>
                 )}
                 {!slimColumns && !packageColumns && (
                   <td className="px-4 py-3 whitespace-nowrap text-[12px]">
                     {c.systemHealth ? (
-                      <span className="inline-flex items-center gap-1.5 text-[#364658]">
-                        <span className="size-2 rounded-full flex-shrink-0" style={{ backgroundColor: c.systemHealth === 'Healthy' ? '#22C55E' : '#EF4444' }} />
+                      <span className="inline-flex items-center gap-1.5 text-[color:var(--detail-text,#364658)]">
+                        <span className="size-2 rounded-full flex-shrink-0" style={{ backgroundColor: c.systemHealth === 'Healthy' ? 'var(--green-50,#22C55E)' : 'var(--red-60,#EF4444)' }} />
                         {c.systemHealth}
                       </span>
                     ) : <Dash />}
@@ -602,7 +602,7 @@ export function PatchComputersTab({ computers, setComputers, onInstall, hideBuck
                 )}
                 <td className="px-4 py-3 whitespace-nowrap text-[12px]">
                   {c.remoteOffice ? (
-                    <span className="inline-block rounded bg-[#EEF2F6] px-2 py-0.5 text-[12px] text-[#364658]">{c.remoteOffice}</span>
+                    <span className="inline-block rounded bg-[color:var(--detail-segment-active-bg,#EEF2F6)] px-2 py-0.5 text-[12px] text-[color:var(--detail-text,#364658)]">{c.remoteOffice}</span>
                   ) : <Dash />}
                 </td>
                 {!hideActions && (
@@ -610,7 +610,7 @@ export function PatchComputersTab({ computers, setComputers, onInstall, hideBuck
                     <button
                       title="Remove"
                       onClick={() => { setComputers((prev) => prev.filter((x) => x.id !== c.id)); setSelected((prev) => { const n = new Set(prev); n.delete(c.id); return n; }); toast.error(`${c.id} removed`); }}
-                      className="text-[#EF4444] hover:text-[#DC2626] transition-colors"
+                      className="text-[color:var(--red-60,#EF4444)] hover:text-[color:var(--detail-tag-danger-text,#DC2626)] transition-colors"
                     >
                       <Trash2 size={15} />
                     </button>
@@ -627,7 +627,7 @@ export function PatchComputersTab({ computers, setComputers, onInstall, hideBuck
       {/* Pagination — shared component (same design as the list-page grids). Sticky to the bottom
           of the scroll viewport; the negative margins let it span the tab's horizontal padding and
           sit flush with the bottom edge. */}
-      <div className="sticky bottom-0 z-30 -mx-6 -mb-4 bg-white">
+      <div className="sticky bottom-0 z-30 -mx-6 -mb-4 bg-[color:var(--page-background-color,#fff)]">
         <Pagination
           currentPage={currentPage}
           totalPages={totalPages}

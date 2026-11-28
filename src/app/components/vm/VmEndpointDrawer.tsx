@@ -53,8 +53,8 @@ const fixState = (f: VmFinding) => {
   return fx && fx.kind !== 'no_fix' ? 'Fix available' : 'No fix yet';
 };
 /* Header colours: red = act on it, orange = watch it, green = nothing there. */
-const RED = '#B42318', ORANGE = '#C4320A', GREEN = '#15803D';
-const TOTAL_COLOR: Record<Prio, string> = { P0: '#912018', P1: '#DC2626', P2: ORANGE, P3: '#B54708', P4: '#364658' };
+const RED = 'var(--detail-tag-danger-text,#B42318)', ORANGE = 'var(--detail-tag-danger-text,#C4320A)', GREEN = 'var(--green-70,#15803D)';
+const TOTAL_COLOR: Record<Prio, string> = { P0: 'var(--detail-tag-danger-text,#912018)', P1: 'var(--red-60,#DC2626)', P2: ORANGE, P3: 'var(--detail-tag-warning-text,#B54708)', P4: 'var(--detail-text,#364658)' };
 const days = (t?: string) => { const d = ago(t); return d === 'today' ? 'today' : d; };
 const prioOpts = (ps: Prio[]) => ps.map((p) => ({ value: p, label: prioLabel(p), dot: PRIO_COLOR[p] }));
 
@@ -64,11 +64,11 @@ function Gauge({ icon, color, label, segs, onMore }: { icon: React.ReactNode; co
   const total = segs.reduce((n, s) => n + s.value, 0);
   const R = 2 * Math.PI * 40; let acc = 0;
   return (
-    <div className="rounded-lg border border-[#E5E7EB] bg-white p-4 transition-shadow hover:shadow-sm">
+    <div className="rounded-lg border border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)] p-4 transition-shadow hover:shadow-sm">
       <div className="flex items-center gap-2">
-        <span className="flex size-7 flex-shrink-0 items-center justify-center rounded" style={{ backgroundColor: `${color}1A`, color }}>{icon}</span>
-        <span className="text-[13px] text-[#64748B]">{label}</span>
-        <button type="button" onClick={onMore} className="ml-auto flex flex-shrink-0 items-center gap-1 text-[13px] font-medium text-[#3D8BD0] hover:underline">View more<ChevronRight size={14} /></button>
+        <span className="flex size-7 flex-shrink-0 items-center justify-center rounded" style={{ backgroundColor: `color-mix(in srgb, ${color} 10%, transparent)`, color }}>{icon}</span>
+        <span className="text-[13px] text-[color:var(--detail-text-secondary,#64748B)]">{label}</span>
+        <button type="button" onClick={onMore} className="ml-auto flex flex-shrink-0 items-center gap-1 text-[13px] font-medium text-[color:var(--page-link-color,#3D8BD0)] hover:underline">View more<ChevronRight size={14} /></button>
       </div>
       <div className="mt-3 flex items-center gap-4">
         <div className="relative size-[116px] flex-shrink-0">
@@ -77,16 +77,16 @@ function Gauge({ icon, color, label, segs, onMore }: { icon: React.ReactNode; co
             {segs.map((s) => { const len = (s.value / Math.max(total, 1)) * R, off = -(acc / Math.max(total, 1)) * R; acc += s.value; return <circle key={s.label} cx="50" cy="50" r="40" fill="none" stroke={s.color} strokeWidth="16" strokeDasharray={`${len} ${R - len}`} strokeDashoffset={off} />; })}
           </svg>
           <div className="absolute inset-0 flex flex-col items-center justify-center">
-            <span className="text-[18px] font-semibold leading-none tabular-nums text-[#364658]">{total.toLocaleString()}</span>
-            <span className="mt-0.5 text-[10px] text-[#7B8FA5]">Total</span>
+            <span className="text-[18px] font-semibold leading-none tabular-nums text-[color:var(--detail-text,#364658)]">{total.toLocaleString()}</span>
+            <span className="mt-0.5 text-[10px] text-[color:var(--detail-text-muted,#7B8FA5)]">Total</span>
           </div>
         </div>
         <div className="min-w-0 flex-1 space-y-2">
           {segs.map((s) => (
             <div key={s.label} className="flex items-center gap-2">
               <span className="size-2.5 flex-shrink-0 rounded-full" style={{ backgroundColor: s.color }} />
-              <span className="min-w-0 flex-1 truncate text-[12px] text-[#64748B]">{s.label}</span>
-              <span className="flex-shrink-0 text-[13px] font-semibold tabular-nums text-[#364658]">{s.value.toLocaleString()}</span>
+              <span className="min-w-0 flex-1 truncate text-[12px] text-[color:var(--detail-text-secondary,#64748B)]">{s.label}</span>
+              <span className="flex-shrink-0 text-[13px] font-semibold tabular-nums text-[color:var(--detail-text,#364658)]">{s.value.toLocaleString()}</span>
             </div>
           ))}
         </div>
@@ -102,15 +102,15 @@ function FixProgress({ done, all }: { done: number; all: number }) {
   return (
     <>
       <div className="mt-1 flex items-baseline gap-1.5">
-        <span className="text-[22px] font-semibold leading-7 tabular-nums text-[#1E293B]">{done.toLocaleString()}</span>
-        <span className="text-[12.5px] tabular-nums text-[#7B8FA5]">of {all.toLocaleString()}</span>
+        <span className="text-[22px] font-semibold leading-7 tabular-nums text-[color:var(--page-text-color,#1E293B)]">{done.toLocaleString()}</span>
+        <span className="text-[12.5px] tabular-nums text-[color:var(--detail-text-muted,#7B8FA5)]">of {all.toLocaleString()}</span>
         {/* the breakdown line lives in this info icon (Zeni, 27 Nov 2026) — the card keeps its neighbours' height */}
         <Tooltip delayDuration={0}>
-          <TooltipTrigger asChild><span tabIndex={0} aria-label="What the bar shows" onClick={(ev) => ev.stopPropagation()} className="ml-auto inline-flex self-center text-[#94A3B8] hover:text-[#3D8BD0]"><Info size={14} /></span></TooltipTrigger>
-          <TooltipContent side="top"><span className="flex items-center gap-1.5"><span className="size-2 rounded-full bg-[#16A34A]" />{done.toLocaleString()} have a fix<span className="mx-1 opacity-50">·</span><b className="font-semibold">{none.toLocaleString()}</b> with no fix</span></TooltipContent>
+          <TooltipTrigger asChild><span tabIndex={0} aria-label="What the bar shows" onClick={(ev) => ev.stopPropagation()} className="ml-auto inline-flex self-center text-[color:var(--detail-text-faint,#94A3B8)] hover:text-[color:var(--detail-accent,#3D8BD0)]"><Info size={14} /></span></TooltipTrigger>
+          <TooltipContent side="top"><span className="flex items-center gap-1.5"><span className="size-2 rounded-full bg-[color:var(--green-60-fill,#16A34A)]" />{done.toLocaleString()} have a fix<span className="mx-1 opacity-50">·</span><b className="font-semibold">{none.toLocaleString()}</b> with no fix</span></TooltipContent>
         </Tooltip>
       </div>
-      <div className="mt-2.5 h-2 overflow-hidden rounded-full bg-[#E5E7EB]"><i className="block h-full rounded-full bg-[#16A34A]" style={{ width: `${all ? (done / all) * 100 : 0}%` }} /></div>
+      <div className="mt-2.5 h-2 overflow-hidden rounded-full bg-[color:var(--neutral-lighter,#E5E7EB)]"><i className="block h-full rounded-full bg-[color:var(--green-60-fill,#16A34A)]" style={{ width: `${all ? (done / all) * 100 : 0}%` }} /></div>
     </>
   );
 }
@@ -119,7 +119,7 @@ function FixProgress({ done, all }: { done: number; all: number }) {
    One count tile per type — FINAL (it was T3 of three drawings; the split bar and the two-column
    list were dropped). A tile is a button: it filters the list to that type. The tiles wrap onto a
    second row before a name is ever cut. */
-const TYPE_COLORS = ['#3D8BD0', '#8B5CF6', '#D97706', '#0D9488', '#64748B', '#DB2777', '#65A30D'];
+const TYPE_COLORS = ['var(--detail-accent,#3D8BD0)', 'var(--purple-60,#8B5CF6)', 'var(--orange-50,#D97706)', 'var(--teal-70,#0D9488)', '#64748B', 'var(--magenta-60,#DB2777)', 'var(--lime-60,#65A30D)'];
 function TypeKpi({ types, value, onPick }: { types: { name: string; n: number }[]; value: string[]; onPick: (t: string) => void }) {
   const on = (t: string) => value.includes(t);
   /* up to four types share the card's width; more show THREE at a time with an arrow to the next three (no scroll,
@@ -134,7 +134,7 @@ function TypeKpi({ types, value, onPick }: { types: { name: string; n: number }[
   const cols = paged ? PER : types.length;
   const arrow = (dir: -1 | 1) => (
     <button type="button" aria-label={dir < 0 ? 'Previous types' : 'Next types'} onClick={() => setPage(p + dir)}
-      className="flex w-5 flex-shrink-0 items-center justify-center self-stretch rounded text-[#64748B] transition-colors hover:bg-[#F1F5F9] hover:text-[#3D8BD0]">
+      className="flex w-5 flex-shrink-0 items-center justify-center self-stretch rounded text-[color:var(--detail-text-secondary,#64748B)] transition-colors hover:bg-[color:var(--detail-segment-active-bg,#F1F5F9)] hover:text-[color:var(--detail-accent,#3D8BD0)]">
       {dir < 0 ? <ChevronLeft size={15} /> : <ChevronRight size={15} />}
     </button>
   );
@@ -147,9 +147,9 @@ function TypeKpi({ types, value, onPick }: { types: { name: string; n: number }[
           return (
             <Tooltip key={t.name} delayDuration={0}>
               <TooltipTrigger asChild>
-                <button type="button" aria-pressed={on(t.name)} aria-label={`Show only ${t.name}`} onClick={() => onPick(t.name)} className={`min-w-0 rounded border px-1.5 py-1.5 text-center transition-colors ${on(t.name) ? 'border-[#3D8BD0] bg-[#EBF5FF]' : 'border-transparent bg-[#F6F8FA] hover:border-[#3D8BD0]'}`}>
+                <button type="button" aria-pressed={on(t.name)} aria-label={`Show only ${t.name}`} onClick={() => onPick(t.name)} className={`min-w-0 rounded border px-1.5 py-1.5 text-center transition-colors ${on(t.name) ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--detail-pill-bg,#EBF5FF)]' : 'border-transparent bg-[color:var(--detail-surface,#F6F8FA)] hover:border-[color:var(--detail-accent,#3D8BD0)]'}`}>
                   <span className="block text-[15px] font-semibold leading-5 tabular-nums" style={{ color: TYPE_COLORS[i % TYPE_COLORS.length] }}>{t.n}</span>
-                  <span className="mt-0.5 block truncate text-[10.5px] leading-[1.25] text-[#64748B]">{t.name}</span>
+                  <span className="mt-0.5 block truncate text-[10.5px] leading-[1.25] text-[color:var(--detail-text-secondary,#64748B)]">{t.name}</span>
                 </button>
               </TooltipTrigger>
               <TooltipContent side="top">{t.name} · {t.n} software</TooltipContent>
@@ -192,15 +192,15 @@ const TREND_UIS: { id: TrendUi; name: string }[] = [
 ];
 type TrendKey = 'all' | Prio | 'kev' | 'xp' | 'fix';
 const TREND_SERIES: { key: TrendKey; label: string; color: string }[] = [
-  { key: 'all', label: 'All Vulnerabilities', color: '#7FA8D6' },
-  { key: 'P0', label: PRIO_NAME.P0, color: '#B4696F' },
-  { key: 'P1', label: PRIO_NAME.P1, color: '#DE8F81' },
-  { key: 'P2', label: PRIO_NAME.P2, color: '#E5B078' },
-  { key: 'P3', label: PRIO_NAME.P3, color: '#D3C489' },
+  { key: 'all', label: 'All Vulnerabilities', color: 'var(--indigo-40,#7FA8D6)' },
+  { key: 'P0', label: PRIO_NAME.P0, color: 'var(--red-40,#B4696F)' },
+  { key: 'P1', label: PRIO_NAME.P1, color: 'var(--red-40,#DE8F81)' },
+  { key: 'P2', label: PRIO_NAME.P2, color: 'var(--orange-40,#E5B078)' },
+  { key: 'P3', label: PRIO_NAME.P3, color: 'var(--yellow-20,#D3C489)' },
   { key: 'P4', label: PRIO_NAME.P4, color: '#B4BECB' },
-  { key: 'kev', label: 'Exploited (KEV)', color: '#A593CC' },
-  { key: 'xp', label: 'Known exploits', color: '#7DB8BC' },
-  { key: 'fix', label: 'Fix available', color: '#8CC29A' },
+  { key: 'kev', label: 'Exploited (KEV)', color: 'var(--indigo-40,#A593CC)' },
+  { key: 'xp', label: 'Known exploits', color: 'var(--teal-40,#7DB8BC)' },
+  { key: 'fix', label: 'Fix available', color: 'var(--green-20,#8CC29A)' },
 ];
 const STACK_ORDER = ['P4', 'P3', 'P2', 'P1', 'P0'];
 /* A daily chart has no use for "Last 5 minutes": only the day-or-longer quick ranges are offered. */
@@ -219,29 +219,29 @@ function TrendRange({ value, onPick }: { value: string; onPick: (v: string) => v
   return (
     <div className="relative ml-auto">
       <button type="button" title="Change the date range" aria-haspopup="dialog" aria-expanded={open} onClick={() => { setErr(''); setOpen((o) => !o); }}
-        className={`inline-flex h-8 items-center gap-1.5 rounded border bg-white px-2.5 text-[13px] text-[#364658] transition-colors hover:border-[#3D8BD0] ${open ? 'border-[#3D8BD0]' : 'border-[#DFE5ED]'}`}>
-        <CalendarDays size={14} className="text-[#7B8FA5]" />{value}<ChevronDown size={14} className="text-[#7B8FA5]" />
+        className={`inline-flex h-8 items-center gap-1.5 rounded border bg-[color:var(--page-background-color,#fff)] px-2.5 text-[13px] text-[color:var(--detail-text,#364658)] transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)] ${open ? 'border-[color:var(--detail-accent,#3D8BD0)]' : 'border-[color:var(--detail-border,#DFE5ED)]'}`}>
+        <CalendarDays size={14} className="text-[color:var(--detail-text-muted,#7B8FA5)]" />{value}<ChevronDown size={14} className="text-[color:var(--detail-text-muted,#7B8FA5)]" />
       </button>
       {open && (
         <>
           <div className="fixed inset-0 z-40" onClick={() => setOpen(false)} />
-          <div role="dialog" aria-label="Date range" className="absolute right-0 top-full z-50 mt-2 flex w-[500px] rounded-lg border border-[#E5E7EB] bg-white shadow-lg">
+          <div role="dialog" aria-label="Date range" className="absolute right-0 top-full z-50 mt-2 flex w-[500px] rounded-lg border border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--dropdown-background,#fff)] shadow-lg">
             <div className="min-w-0 flex-1 p-4">
-              <h4 className="mb-3 text-[15px] font-semibold text-[#3D8BD0]">Date range</h4>
+              <h4 className="mb-3 text-[15px] font-semibold text-[color:var(--detail-accent,#3D8BD0)]">Date range</h4>
               <div className="space-y-3">
-                <div><label className="mb-1 block text-[12px] text-[#7B8FA5]">From</label><DateField mode="datetime" value={from} onChange={(v) => { setFrom(v); setErr(''); }} /></div>
-                <div><label className="mb-1 block text-[12px] text-[#7B8FA5]">To</label><DateField mode="datetime" value={to} min={from || undefined} onChange={(v) => { setTo(v); setErr(''); }} /></div>
+                <div><label className="mb-1 block text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">From</label><DateField mode="datetime" value={from} onChange={(v) => { setFrom(v); setErr(''); }} /></div>
+                <div><label className="mb-1 block text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">To</label><DateField mode="datetime" value={to} min={from || undefined} onChange={(v) => { setTo(v); setErr(''); }} /></div>
               </div>
-              {err && <p className="mt-2 text-[12px] text-[#B42318]">{err}</p>}
-              <div className="mt-4 flex items-center justify-end gap-2 border-t border-[#F0F1F3] pt-3">
-                <button type="button" onClick={() => { setFrom(''); setTo(''); setErr(''); }} className="rounded border border-[#DFE5ED] px-3 py-1.5 text-[13px] font-medium text-[#364658] transition-colors hover:bg-[#F5F7FA]">Clear</button>
-                <button type="button" onClick={apply} className="rounded bg-[#3D8BD0] px-3 py-1.5 text-[13px] font-medium text-white transition-colors hover:bg-[#2F7AB8]">Apply</button>
+              {err && <p className="mt-2 text-[12px] text-[color:var(--detail-tag-danger-text,#B42318)]">{err}</p>}
+              <div className="mt-4 flex items-center justify-end gap-2 border-t border-[color:var(--detail-border-soft,#F0F1F3)] pt-3">
+                <button type="button" onClick={() => { setFrom(''); setTo(''); setErr(''); }} className="rounded border border-[color:var(--detail-border,#DFE5ED)] px-3 py-1.5 text-[13px] font-medium text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]">Clear</button>
+                <button type="button" onClick={apply} className="rounded bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] px-3 py-1.5 text-[13px] font-medium text-[color:var(--on-fill,#fff)] transition-colors hover:bg-[color:var(--primary-button-hover-bg,#2F7AB8)] hover:[--on-fill:var(--primary-button-text,#fff)]">Apply</button>
               </div>
             </div>
-            <div className="w-[190px] flex-shrink-0 border-l border-[#F0F1F3] p-2">
-              <div className="px-2 pb-1 pt-1.5 text-[11px] font-semibold uppercase tracking-wider text-[#7B8FA5]">Quick ranges</div>
+            <div className="w-[190px] flex-shrink-0 border-l border-[color:var(--detail-border-soft,#F0F1F3)] p-2">
+              <div className="px-2 pb-1 pt-1.5 text-[11px] font-semibold uppercase tracking-wider text-[color:var(--detail-text-muted,#7B8FA5)]">Quick ranges</div>
               {DAY_RANGES.map((q) => (
-                <button key={q.k} type="button" onClick={() => { onPick(q.label); setOpen(false); }} className={`flex w-full items-center justify-between rounded px-2 py-1.5 text-left text-[13px] transition-colors hover:bg-[#F5F7FA] ${value === q.label ? 'bg-[#F5FAFF] font-medium text-[#3D8BD0]' : 'text-[#364658]'}`}>
+                <button key={q.k} type="button" onClick={() => { onPick(q.label); setOpen(false); }} className={`flex w-full items-center justify-between rounded px-2 py-1.5 text-left text-[13px] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)] ${value === q.label ? 'bg-[color:var(--detail-surface,#F5FAFF)] font-medium text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text,#364658)]'}`}>
                   {q.label}{value === q.label && <Check size={14} />}
                 </button>
               ))}
@@ -312,20 +312,20 @@ function VulnTrend({ ep }: { ep: VmEndpoint }) {
   let stackBase = new Array(N).fill(0) as number[];
   const bands = ui === 'g3' ? stackKeys.map((k) => { const lower = stackBase, upper = stackBase.map((b, i) => b + data.cum[k][i]); stackBase = upper; return { k, lower, upper }; }) : [];
   const tip = (list: { key: string; label: string; color: string }[], val: (k: string) => number, head: string) => hover !== null && list.length > 0 && (
-    <div className={`pointer-events-none absolute top-1 z-10 min-w-[170px] whitespace-nowrap rounded-md border border-[#E5E7EB] bg-white px-3 py-2 text-[11.5px] text-[#364658] shadow-[0_4px_14px_rgba(15,23,42,0.08)] ${pct(at) > 60 ? '-translate-x-full' : ''}`} style={{ left: `calc(${pct(at)}% + ${pct(at) > 60 ? -12 : 12}px)` }}>
-      <div className="mb-1 text-[11px] text-[#7B8FA5]">{fmt(data.date(at))}{head}</div>
+    <div className={`pointer-events-none absolute top-1 z-10 min-w-[170px] whitespace-nowrap rounded-md border border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--dropdown-background,#fff)] px-3 py-2 text-[11.5px] text-[color:var(--detail-text,#364658)] shadow-[0_4px_14px_rgba(15,23,42,0.08)] ${pct(at) > 60 ? '-translate-x-full' : ''}`} style={{ left: `calc(${pct(at)}% + ${pct(at) > 60 ? -12 : 12}px)` }}>
+      <div className="mb-1 text-[11px] text-[color:var(--detail-text-muted,#7B8FA5)]">{fmt(data.date(at))}{head}</div>
       {list.map((sr) => <div key={sr.key} className="flex items-center gap-1.5 py-px"><span className="size-2 rounded-full" style={{ backgroundColor: sr.color }} />{sr.label}<b className="ml-auto pl-4 font-semibold tabular-nums">{val(sr.key).toLocaleString()}</b></div>)}
     </div>
   );
-  const axisX = <div className="relative mt-2 h-4">{ticks.map((i) => <span key={i} className="absolute -translate-x-1/2 whitespace-nowrap text-[10px] text-[#A3AEBD]" style={{ left: `${pct(i)}%` }}>{fmt(data.date(i))}</span>)}</div>;
-  const none = <div className="flex h-[220px] items-center justify-center text-[13px] text-[#7B8FA5]">Tick a type on the right to draw it.</div>;
+  const axisX = <div className="relative mt-2 h-4">{ticks.map((i) => <span key={i} className="absolute -translate-x-1/2 whitespace-nowrap text-[10px] text-[color:var(--detail-text-faint,#A3AEBD)]" style={{ left: `${pct(i)}%` }}>{fmt(data.date(i))}</span>)}</div>;
+  const none = <div className="flex h-[220px] items-center justify-center text-[13px] text-[color:var(--detail-text-muted,#7B8FA5)]">Tick a type on the right to draw it.</div>;
 
   return (
-    <div className="mt-4 rounded-lg border border-[#E5E7EB] bg-white">
-      <div className="flex flex-wrap items-center gap-x-3 gap-y-2 border-b border-[#E5E7EB] px-5 py-3">
-        <h3 className="flex items-center gap-1.5 text-[14px] font-semibold text-[#364658]">Vulnerabilities Over Time
+    <div className="mt-4 rounded-lg border border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)]">
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-2 border-b border-[color:var(--detail-border,#E5E7EB)] px-5 py-3">
+        <h3 className="flex items-center gap-1.5 text-[14px] font-semibold text-[color:var(--detail-text,#364658)]">Vulnerabilities Over Time
           <Tooltip delayDuration={0}>
-            <TooltipTrigger asChild><button type="button" aria-label="About this chart" className="inline-flex text-[#94A3B8] hover:text-[#3D8BD0]"><Info size={14} /></button></TooltipTrigger>
+            <TooltipTrigger asChild><button type="button" aria-label="About this chart" className="inline-flex text-[color:var(--detail-text-faint,#94A3B8)] hover:text-[color:var(--detail-accent,#3D8BD0)]"><Info size={14} /></button></TooltipTrigger>
             <TooltipContent side="top" className="max-w-[300px] text-wrap">{daily ? 'First found on each day' : ui === 'g5' ? 'Each line on its own scale: 100% is its total today' : 'Found so far, by the day each was first found'}</TooltipContent>
           </Tooltip>
         </h3>
@@ -341,15 +341,15 @@ function VulnTrend({ ep }: { ep: VmEndpoint }) {
                 <div className="-ml-10 mb-4 flex flex-wrap gap-x-8 gap-y-3">
                   {shown.map((sr) => { const vals = data.cum[sr.key], gained = vals[last] - (vals[0] - data.add[sr.key][0]); return (
                     <div key={sr.key} className="min-w-[96px]">
-                      <div className="flex items-center gap-1.5 text-[12px] text-[#64748B]"><span className="size-2 rounded-full" style={{ backgroundColor: sr.color }} />{sr.label}</div>
+                      <div className="flex items-center gap-1.5 text-[12px] text-[color:var(--detail-text-secondary,#64748B)]"><span className="size-2 rounded-full" style={{ backgroundColor: sr.color }} />{sr.label}</div>
                       <div className="text-[26px] font-semibold leading-8 tabular-nums" style={{ color: sr.color, filter: 'brightness(0.78) saturate(1.25)' }}>{vals[at].toLocaleString()}</div>
-                      <div className="text-[11px] text-[#7B8FA5]">{hover !== null ? `on ${fmt(data.date(at))}` : gained > 0 ? `+${gained.toLocaleString()} in this range` : 'no change in this range'}</div>
+                      <div className="text-[11px] text-[color:var(--detail-text-muted,#7B8FA5)]">{hover !== null ? `on ${fmt(data.date(at))}` : gained > 0 ? `+${gained.toLocaleString()} in this range` : 'no change in this range'}</div>
                     </div>
                   ); })}
                 </div>
               )}
               <div className="relative h-[220px]" onMouseMove={move} onMouseLeave={() => setHover(null)}>
-                {[0, 0.25, 0.5, 0.75, 1].map((k) => <span key={k} className="absolute -left-10 w-8 -translate-y-1/2 text-right text-[10px] tabular-nums text-[#A3AEBD]" style={{ top: `${(1 - k) * 100}%` }}>{Math.round(nice * k).toLocaleString()}{ui === 'g5' ? '%' : ''}</span>)}
+                {[0, 0.25, 0.5, 0.75, 1].map((k) => <span key={k} className="absolute -left-10 w-8 -translate-y-1/2 text-right text-[10px] tabular-nums text-[color:var(--detail-text-faint,#A3AEBD)]" style={{ top: `${(1 - k) * 100}%` }}>{Math.round(nice * k).toLocaleString()}{ui === 'g5' ? '%' : ''}</span>)}
                 <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" className="absolute inset-0 size-full overflow-visible" aria-hidden="true">
                   {[0, 0.25, 0.5, 0.75].map((k) => <line key={k} x1="0" x2={W} y1={H * k} y2={H * k} stroke="#EEF1F5" strokeDasharray="2 4" vectorEffect="non-scaling-stroke" />)}
                   <line x1="0" x2={W} y1={H} y2={H} stroke="#DFE5ED" vectorEffect="non-scaling-stroke" />
@@ -377,9 +377,9 @@ function VulnTrend({ ep }: { ep: VmEndpoint }) {
                   </div>
                 )}
                 {/* G4: a dot on every day (spans, not SVG circles — the SVG is stretched, so a circle would be an oval) */}
-                {ui === 'g4' && N <= 62 && lines.map((sr) => data.cum[sr.key].map((v, i) => <span key={`${sr.key}${i}`} className="pointer-events-none absolute size-[7px] -translate-x-1/2 -translate-y-1/2 rounded-full border-[1.5px] border-white" style={{ left: `${pct(i)}%`, top: `${(y(v) / H) * 100}%`, backgroundColor: sr.color }} />))}
-                {hover !== null && !daily && <span className="pointer-events-none absolute inset-y-0 w-px bg-[#D5DCE5]" style={{ left: `${pct(at)}%` }} />}
-                {hover !== null && lines.map((sr) => <span key={sr.key} className="pointer-events-none absolute z-[1] size-[9px] -translate-x-1/2 -translate-y-1/2 rounded-full border-[1.5px] bg-white" style={{ left: `${pct(at)}%`, top: `${(y(lv(sr.key)[at]) / H) * 100}%`, borderColor: sr.color }} />)}
+                {ui === 'g4' && N <= 62 && lines.map((sr) => data.cum[sr.key].map((v, i) => <span key={`${sr.key}${i}`} className="pointer-events-none absolute size-[7px] -translate-x-1/2 -translate-y-1/2 rounded-full border-[1.5px] border-[color:var(--page-background-color,#fff)]" style={{ left: `${pct(i)}%`, top: `${(y(v) / H) * 100}%`, backgroundColor: sr.color }} />))}
+                {hover !== null && !daily && <span className="pointer-events-none absolute inset-y-0 w-px bg-[color:var(--border-color-hover,#D5DCE5)]" style={{ left: `${pct(at)}%` }} />}
+                {hover !== null && lines.map((sr) => <span key={sr.key} className="pointer-events-none absolute z-[1] size-[9px] -translate-x-1/2 -translate-y-1/2 rounded-full border-[1.5px] bg-[color:var(--page-background-color,#fff)]" style={{ left: `${pct(at)}%`, top: `${(y(lv(sr.key)[at]) / H) * 100}%`, borderColor: sr.color }} />)}
                 {daily
                   ? tip(TREND_SERIES.filter((sr) => barKeys.includes(sr.key)), (k) => data.add[k][at], ' · first found that day')
                   : tip(shown, (k) => data.cum[k][at], '')}
@@ -395,21 +395,21 @@ function VulnTrend({ ep }: { ep: VmEndpoint }) {
             const pow = 10 ** Math.floor(Math.log10(top)), m = top / pow, lim = (m <= 1 ? 1 : m <= 2 ? 2 : m <= 5 ? 5 : 10) * pow;
             const mid = H / 2, yUp = (v: number) => mid - (v / lim) * mid, yDn = (v: number) => mid + (v / lim) * mid;
             const a = pathOf(up, x, yUp), b = pathOf(down, x, yDn);
-            const UP = '#8CC29A', DN = '#DE8F81';
+            const UP = 'var(--green-20,#8CC29A)', DN = 'var(--red-40,#DE8F81)';
             return (
               <div className="ml-10">
                 <div className="relative h-[220px]" onMouseMove={move} onMouseLeave={() => setHover(null)}>
-                  {[1, 0.5, 0, -0.5, -1].map((k) => <span key={k} className="absolute -left-10 w-8 -translate-y-1/2 text-right text-[10px] tabular-nums text-[#A3AEBD]" style={{ top: `${(1 - k) * 50}%` }}>{Math.round(lim * Math.abs(k)).toLocaleString()}</span>)}
+                  {[1, 0.5, 0, -0.5, -1].map((k) => <span key={k} className="absolute -left-10 w-8 -translate-y-1/2 text-right text-[10px] tabular-nums text-[color:var(--detail-text-faint,#A3AEBD)]" style={{ top: `${(1 - k) * 50}%` }}>{Math.round(lim * Math.abs(k)).toLocaleString()}</span>)}
                   <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" className="absolute inset-0 size-full overflow-visible" aria-hidden="true">
                     {[0, 0.25, 0.75, 1].map((k) => <line key={k} x1="0" x2={W} y1={H * k} y2={H * k} stroke="#EEF1F5" strokeDasharray="2 4" vectorEffect="non-scaling-stroke" />)}
                     <path d={`${a}L${W},${mid}L0,${mid}Z`} fill={UP} opacity="0.3" /><path d={a} fill="none" stroke={UP} strokeWidth="1.5" vectorEffect="non-scaling-stroke" />
                     <path d={`${b}L${W},${mid}L0,${mid}Z`} fill={DN} opacity="0.3" /><path d={b} fill="none" stroke={DN} strokeWidth="1.5" vectorEffect="non-scaling-stroke" />
                     <line x1="0" x2={W} y1={mid} y2={mid} stroke="#CBD5E1" vectorEffect="non-scaling-stroke" />
                   </svg>
-                  <span className="pointer-events-none absolute left-2 top-1 text-[11px] font-medium text-[#5E9A6F]">With a fix</span>
-                  <span className="pointer-events-none absolute bottom-1 left-2 text-[11px] font-medium text-[#B8695C]">No fix yet</span>
-                  {hover !== null && <span className="pointer-events-none absolute inset-y-0 w-px bg-[#D5DCE5]" style={{ left: `${pct(at)}%` }} />}
-                  {hover !== null && [[yUp(up[at]), UP], [yDn(down[at]), DN]].map(([yy, c]) => <span key={c as string} className="pointer-events-none absolute z-[1] size-[9px] -translate-x-1/2 -translate-y-1/2 rounded-full border-[1.5px] bg-white" style={{ left: `${pct(at)}%`, top: `${((yy as number) / H) * 100}%`, borderColor: c as string }} />)}
+                  <span className="pointer-events-none absolute left-2 top-1 text-[11px] font-medium text-[color:var(--green-70,#5E9A6F)]">With a fix</span>
+                  <span className="pointer-events-none absolute bottom-1 left-2 text-[11px] font-medium text-[color:var(--red-40,#B8695C)]">No fix yet</span>
+                  {hover !== null && <span className="pointer-events-none absolute inset-y-0 w-px bg-[color:var(--border-color-hover,#D5DCE5)]" style={{ left: `${pct(at)}%` }} />}
+                  {hover !== null && [[yUp(up[at]), UP], [yDn(down[at]), DN]].map(([yy, c]) => <span key={c as string} className="pointer-events-none absolute z-[1] size-[9px] -translate-x-1/2 -translate-y-1/2 rounded-full border-[1.5px] bg-[color:var(--page-background-color,#fff)]" style={{ left: `${pct(at)}%`, top: `${((yy as number) / H) * 100}%`, borderColor: c as string }} />)}
                   {tip([{ key: 'up', label: 'With a fix', color: UP }, { key: 'down', label: 'No fix yet', color: DN }], (k) => (k === 'up' ? up[at] : down[at]), '')}
                 </div>
                 {axisX}
@@ -418,16 +418,16 @@ function VulnTrend({ ep }: { ep: VmEndpoint }) {
           })()}
 
         </div>
-        <div className="flex flex-shrink-0 flex-col justify-center @3xl:w-[220px] @3xl:border-l @3xl:border-[#EEF1F5] @3xl:pl-4">
-          {ui === 'g9' && <p className="mb-1.5 px-2 text-[11.5px] leading-[1.45] text-[#7B8FA5]">This chart always compares "with a fix" and "no fix yet". The ticks below apply to the other charts.</p>}
+        <div className="flex flex-shrink-0 flex-col justify-center @3xl:w-[220px] @3xl:border-l @3xl:border-[color:var(--detail-border-soft,#EEF1F5)] @3xl:pl-4">
+          {ui === 'g9' && <p className="mb-1.5 px-2 text-[11.5px] leading-[1.45] text-[color:var(--detail-text-muted,#7B8FA5)]">This chart always compares "with a fix" and "no fix yet". The ticks below apply to the other charts.</p>}
           {TREND_SERIES.map((sr) => {
             const checked = on.includes(sr.key), total = data.cum[sr.key][last];
             return (
-              <label key={sr.key} className="flex cursor-pointer items-center gap-2 rounded px-2 py-[5px] text-[12.5px] text-[#364658] hover:bg-[#F7F9FB]">
+              <label key={sr.key} className="flex cursor-pointer items-center gap-2 rounded px-2 py-[5px] text-[12.5px] text-[color:var(--detail-text,#364658)] hover:bg-[color:var(--detail-surface,#F7F9FB)]">
                 <input type="checkbox" checked={checked} onChange={() => setOn((v) => (checked ? v.filter((k) => k !== sr.key) : [...v, sr.key]))} className="sr-only" />
-                <span className="flex size-3.5 flex-shrink-0 items-center justify-center rounded-[3px] border" style={{ borderColor: checked ? sr.color : '#CBD5E1', backgroundColor: checked ? sr.color : '#fff' }}>{checked && <svg viewBox="0 0 12 12" className="size-2.5"><path d="M2.5 6.2l2.3 2.3 4.7-5" fill="none" stroke="#fff" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>}</span>
-                <span className={`min-w-0 flex-1 truncate ${checked ? '' : 'text-[#7B8FA5]'}`}>{sr.label}</span>
-                <span className="flex-shrink-0 text-[12px] tabular-nums text-[#7B8FA5]">{total.toLocaleString()}</span>
+                <span className="flex size-3.5 flex-shrink-0 items-center justify-center rounded-[3px] border" style={{ borderColor: checked ? sr.color : 'var(--detail-border,#CBD5E1)', backgroundColor: checked ? sr.color : '#fff' }}>{checked && <svg viewBox="0 0 12 12" className="size-2.5"><path d="M2.5 6.2l2.3 2.3 4.7-5" fill="none" stroke="#fff" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>}</span>
+                <span className={`min-w-0 flex-1 truncate ${checked ? '' : 'text-[color:var(--detail-text-muted,#7B8FA5)]'}`}>{sr.label}</span>
+                <span className="flex-shrink-0 text-[12px] tabular-nums text-[color:var(--detail-text-muted,#7B8FA5)]">{total.toLocaleString()}</span>
               </label>
             );
           })}
@@ -455,18 +455,18 @@ function SoftwareVulns({ rows: raw, onCve, onDetails, sort }: { rows: VmFinding[
     <div>
       <div className="flex items-center gap-3 px-4 pb-3">
         <div className="min-w-0 flex-1"><ColumnFilterSearch rows={rows} fields={SW_VULN_FIELDS} query={cf.query} onQuery={cf.setQuery} conditions={cf.conditions} onConditions={cf.setConditions} placeholder="Search, or filter by a column" /></div>
-        {sort && <span className="flex-shrink-0 text-[12px] text-[#7B8FA5]">Highest {sort === 'cvss' ? 'CVSS' : 'EPSS'} first</span>}
+        {sort && <span className="flex-shrink-0 text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">Highest {sort === 'cvss' ? 'CVSS' : 'EPSS'} first</span>}
       </div>
       <Paginated rows={cf.filtered} perPage={20}>
         {(page) => (
           <table className="w-full table-fixed">
             <colgroup><col className="w-[190px]" /><col className="w-[150px]" /><col /><col className="w-[120px]" /><col className="w-[70px]" /><col className="w-[76px]" /><col className="w-[140px]" /></colgroup>
-            <thead><tr className="border-b border-[#e5e7eb]">{['CVE ID', 'Priority', 'Installed Version', 'Fixed In', 'CVSS', 'EPSS', 'Actions'].map((h) => <th key={h} className={th}>{h}</th>)}</tr></thead>
-            <tbody className="divide-y divide-[#e5e7eb]">
+            <thead><tr className="border-b border-[color:var(--detail-border,#e5e7eb)]">{['CVE ID', 'Priority', 'Installed Version', 'Fixed In', 'CVSS', 'EPSS', 'Actions'].map((h) => <th key={h} className={th}>{h}</th>)}</tr></thead>
+            <tbody className="divide-y divide-[color:var(--detail-border,#e5e7eb)]">
               {page.map((x) => {
                 const c = vmCve(x.cve)!;
                 return (
-                  <tr key={x.id} className={`transition-colors ${x.id === topId ? 'bg-[#FFFBEB]' : 'hover:bg-[#f9fafb]'}`}>
+                  <tr key={x.id} className={`transition-colors ${x.id === topId ? 'bg-[color:var(--detail-tag-warning-bg,#FFFBEB)]' : 'hover:bg-[color:var(--detail-surface,#f9fafb)]'}`}>
                     <td className="px-4 py-3"><span className="flex items-center gap-1.5"><IdLink id={c.id} onClick={() => onCve(c.id)} title="Open this CVE" />{c.kev && <Tag>KEV</Tag>}</span></td>
                     <td className="px-4 py-3"><PrioDot p={x.priority} /></td>
                     <td className={`${tdMuted} truncate ${mono}`} title={x.version}>{x.version || '—'}</td>
@@ -496,7 +496,7 @@ function SoftwareVulns({ rows: raw, onCve, onDetails, sort }: { rows: VmFinding[
    The total opens the Vulnerabilities view, "N software" the Affected Software view, a part that software. */
 type VulnWUi = 'w1' | 'w2' | 'w3';
 const VULN_W_UIS: { id: VulnWUi; name: string }[] = [{ id: 'w1', name: 'Donut by software' }, { id: 'w2', name: 'Bars by software' }, { id: 'w3', name: 'Treemap by software' }];
-const SW_COLORS = ['#3D8BD0', '#8B5CF6', '#F59E0B', '#14B8A6', '#EC4899', '#84CC16', '#F97316', '#6366F1'];
+const SW_COLORS = ['var(--detail-accent,#3D8BD0)', 'var(--purple-60,#8B5CF6)', 'var(--yellow-60,#F59E0B)', 'var(--teal-60,#14B8A6)', 'var(--magenta-50,#EC4899)', 'var(--lime-50,#84CC16)', 'var(--orange-65,#F97316)', 'var(--blue-65,#6366F1)'];
 const OTHER_COLOR = '#CBD5E1';
 /* a treemap: split the list where the two halves are closest in weight, along the longer side */
 function treemap(items: { n: number }[], x: number, y: number, w: number, h: number): { x: number; y: number; w: number; h: number }[] {
@@ -526,10 +526,10 @@ function VulnWidget({ ep, onOpen, onSoftware }: { ep: VmEndpoint; onOpen: (view:
   const openPart = (p: { id: string }) => (p.id ? onSoftware(p.id) : onOpen('software'));
   const tip = (p: { name: string; n: number }) => `${p.name}: ${p.n.toLocaleString()} vulnerabilit${p.n === 1 ? 'y' : 'ies'} (${pct(p.n)}%)`;
   const totals = (
-    <div className="flex items-baseline gap-1.5 text-[12.5px] text-[#64748B]">
-      <button type="button" onClick={() => onOpen('vulns')} className="text-[22px] font-semibold leading-7 tabular-nums text-[#1E293B] hover:text-[#3D8BD0]">{total.toLocaleString()}</button>
+    <div className="flex items-baseline gap-1.5 text-[12.5px] text-[color:var(--detail-text-secondary,#64748B)]">
+      <button type="button" onClick={() => onOpen('vulns')} className="text-[22px] font-semibold leading-7 tabular-nums text-[color:var(--page-text-color,#1E293B)] hover:text-[color:var(--detail-accent,#3D8BD0)]">{total.toLocaleString()}</button>
       <span>vulnerabilities in</span>
-      <button type="button" onClick={() => onOpen('software')} className="font-semibold tabular-nums text-[#1E293B] hover:text-[#3D8BD0] hover:underline">{swN} software</button>
+      <button type="button" onClick={() => onOpen('software')} className="font-semibold tabular-nums text-[color:var(--page-text-color,#1E293B)] hover:text-[color:var(--page-link-color,#3D8BD0)] hover:underline">{swN} software</button>
     </div>
   );
   const legend = (
@@ -537,16 +537,16 @@ function VulnWidget({ ep, onOpen, onSoftware }: { ep: VmEndpoint; onOpen: (view:
       {parts.map((p) => (
         <li key={p.name}>
           <button type="button" onClick={() => openPart(p)} onMouseEnter={() => setHot(p.name)} onMouseLeave={() => setHot(null)} title={tip(p)}
-            className={`flex w-full items-center gap-2 rounded px-1 py-0.5 text-left text-[12px] transition-colors hover:bg-[#F5F7FA] ${hot && hot !== p.name ? 'opacity-50' : ''}`}>
+            className={`flex w-full items-center gap-2 rounded px-1 py-0.5 text-left text-[12px] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)] ${hot && hot !== p.name ? 'opacity-50' : ''}`}>
             <span className="size-2 flex-shrink-0 rounded-full" style={{ background: p.color }} />
-            <span className="min-w-0 flex-1 truncate text-[#4A5568]">{p.name}</span>
-            <span className="flex-shrink-0 tabular-nums font-medium text-[#364658]">{p.n.toLocaleString()}</span>
+            <span className="min-w-0 flex-1 truncate text-[color:var(--detail-text-secondary,#4A5568)]">{p.name}</span>
+            <span className="flex-shrink-0 tabular-nums font-medium text-[color:var(--detail-text,#364658)]">{p.n.toLocaleString()}</span>
           </button>
         </li>
       ))}
     </ul>
   );
-  let body: React.ReactNode = <p className="mt-3 text-[13px] text-[#7B8FA5]">No vulnerabilities found on this endpoint.</p>;
+  let body: React.ReactNode = <p className="mt-3 text-[13px] text-[color:var(--detail-text-muted,#7B8FA5)]">No vulnerabilities found on this endpoint.</p>;
   if (total && ui === 'w1') {
     const C = 2 * Math.PI * 38; let off = 0;
     body = (
@@ -558,13 +558,13 @@ function VulnWidget({ ep, onOpen, onSoftware }: { ep: VmEndpoint; onOpen: (view:
                 opacity={hot && hot !== p.name ? 0.3 : 1} className="cursor-pointer transition-opacity" onMouseEnter={() => setHot(p.name)} onMouseLeave={() => setHot(null)} onClick={() => openPart(p)}><title>{tip(p)}</title></circle>
             ); off += len; return el; })}
           </svg>
-          <button type="button" onClick={() => onOpen('vulns')} title="Open the vulnerabilities" className="absolute inset-[22px] flex flex-col items-center justify-center rounded-full hover:bg-[#F7F9FB]">
-            <b className="text-[18px] font-semibold leading-none tabular-nums text-[#1E293B]">{total.toLocaleString()}</b>
-            <span className="mt-1 text-[10px] leading-tight text-[#7B8FA5]">vulnerabilities</span>
+          <button type="button" onClick={() => onOpen('vulns')} title="Open the vulnerabilities" className="absolute inset-[22px] flex flex-col items-center justify-center rounded-full hover:bg-[color:var(--detail-surface,#F7F9FB)]">
+            <b className="text-[18px] font-semibold leading-none tabular-nums text-[color:var(--page-text-color,#1E293B)]">{total.toLocaleString()}</b>
+            <span className="mt-1 text-[10px] leading-tight text-[color:var(--detail-text-muted,#7B8FA5)]">vulnerabilities</span>
           </button>
         </div>
         <div className="min-w-0 flex-1">
-          <button type="button" onClick={() => onOpen('software')} className="mb-1.5 px-1 text-[12px] text-[#64748B] hover:text-[#3D8BD0]">across <b className="font-semibold text-[#1E293B]">{swN} software</b> ›</button>
+          <button type="button" onClick={() => onOpen('software')} className="mb-1.5 px-1 text-[12px] text-[color:var(--detail-text-secondary,#64748B)] hover:text-[color:var(--detail-accent,#3D8BD0)]">across <b className="font-semibold text-[color:var(--page-text-color,#1E293B)]">{swN} software</b> ›</button>
           {legend}
         </div>
       </div>
@@ -578,9 +578,9 @@ function VulnWidget({ ep, onOpen, onSoftware }: { ep: VmEndpoint; onOpen: (view:
         <div className="mt-2 space-y-1.5">
           {parts.map((p) => (
             <button key={p.name} type="button" onClick={() => openPart(p)} title={tip(p)} className="group/bar grid w-full grid-cols-[minmax(0,118px)_1fr_auto] items-center gap-2 text-left">
-              <span className="truncate text-[12px] text-[#4A5568] group-hover/bar:text-[#3D8BD0]">{p.name}</span>
-              <span className="h-2 rounded-full bg-[#F1F4F8]"><span className="block h-2 rounded-full transition-opacity group-hover/bar:opacity-80" style={{ width: `${Math.max(2, (p.n / max) * 100)}%`, background: p.color }} /></span>
-              <span className="w-[44px] text-right text-[12px] font-medium tabular-nums text-[#364658]">{p.n.toLocaleString()}</span>
+              <span className="truncate text-[12px] text-[color:var(--detail-text-secondary,#4A5568)] group-hover/bar:text-[color:var(--detail-accent,#3D8BD0)]">{p.name}</span>
+              <span className="h-2 rounded-full bg-[color:var(--detail-segment-active-bg,#F1F4F8)]"><span className="block h-2 rounded-full transition-opacity group-hover/bar:opacity-80" style={{ width: `${Math.max(2, (p.n / max) * 100)}%`, background: p.color }} /></span>
+              <span className="w-[44px] text-right text-[12px] font-medium tabular-nums text-[color:var(--detail-text,#364658)]">{p.n.toLocaleString()}</span>
             </button>
           ))}
         </div>
@@ -606,14 +606,14 @@ function VulnWidget({ ep, onOpen, onSoftware }: { ep: VmEndpoint; onOpen: (view:
     );
   }
   return (
-    <div className="flex h-full flex-col rounded-lg border border-[#E5E7EB] bg-white p-4">
+    <div className="flex h-full flex-col rounded-lg border border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)] p-4">
       <div className="flex items-center gap-2">
-        <span className="flex size-7 flex-shrink-0 items-center justify-center rounded bg-[#EF44441A] text-[#EF4444]"><Bug size={15} /></span>
-        <span className="text-[13px] text-[#64748B]">Vulnerabilities</span>
+        <span className="flex size-7 flex-shrink-0 items-center justify-center rounded bg-[#EF44441A] text-[color:var(--red-60,#EF4444)]"><Bug size={15} /></span>
+        <span className="text-[13px] text-[color:var(--detail-text-secondary,#64748B)]">Vulnerabilities</span>
         <div className="pill-track ml-auto !h-6 w-fit !p-0.5" title="Layout options for this widget">
           {VULN_W_UIS.map((u) => <button key={u.id} type="button" title={u.name} aria-pressed={ui === u.id} onClick={() => pick(u.id)} className="!h-5 !px-1.5 !text-[10.5px]">{u.id.toUpperCase()}</button>)}
         </div>
-        <button type="button" onClick={() => onOpen('vulns')} className="flex flex-shrink-0 items-center gap-1 text-[13px] font-medium text-[#3D8BD0] hover:underline">View more<ChevronRight size={14} /></button>
+        <button type="button" onClick={() => onOpen('vulns')} className="flex flex-shrink-0 items-center gap-1 text-[13px] font-medium text-[color:var(--page-link-color,#3D8BD0)] hover:underline">View more<ChevronRight size={14} /></button>
       </div>
       {body}
     </div>
@@ -625,7 +625,7 @@ function VulnWidget({ ep, onOpen, onSoftware }: { ep: VmEndpoint; onOpen: (view:
    (P1 can be partly Deploy Patch and partly Manual Patch), so a band's width is the count of that pair. Node
    heights follow the counts with a floor, so 3 beside 700 stays visible. A band opens the matching list. */
 const FIX_KINDS = ['Deploy Patch', 'Manual Patch', 'Manual Workaround', 'No fix yet'] as const;
-const FIX_KIND_COLOR: Record<string, string> = { 'Deploy Patch': '#16A34A', 'Manual Patch': '#3D8BD0', 'Manual Workaround': '#D97706', 'No fix yet': '#DC2626' };
+const FIX_KIND_COLOR: Record<string, string> = { 'Deploy Patch': 'var(--green-60,#16A34A)', 'Manual Patch': 'var(--detail-accent,#3D8BD0)', 'Manual Workaround': 'var(--orange-50,#D97706)', 'No fix yet': 'var(--red-60,#DC2626)' };
 const fixKindOf = (x: VmFinding) => { const k = fixActionOf(vmFixByKey(x.fixKey)); return k === 'fix' ? 'Deploy Patch' : k === 'manual' ? 'Manual Patch' : (vmCve(x.cve)?.mitigations?.length ? 'Manual Workaround' : 'No fix yet'); };
 function SwFlow({ rows, onPick }: { rows: VmFinding[]; onPick: (prio?: Prio, kind?: string) => void }) {
   const [hot, setHot] = useState<string | null>(null);
@@ -676,7 +676,7 @@ function SwFlow({ rows, onPick }: { rows: VmFinding[]; onPick: (prio?: Prio, kin
           </g>
         ))}
       </svg>
-      <p className="mt-1 text-[11.5px] text-[#7B8FA5]">{hot ? (() => { const b = bands.find((x) => x.id === hot)!; return `${b.n.toLocaleString()} ${b.p} vulnerabilit${b.n === 1 ? 'y' : 'ies'} → ${b.k}. Click to see them.`; })() : 'Hover a band to read it; click a band, a priority or a fix to open that list.'}</p>
+      <p className="mt-1 text-[11.5px] text-[color:var(--detail-text-muted,#7B8FA5)]">{hot ? (() => { const b = bands.find((x) => x.id === hot)!; return `${b.n.toLocaleString()} ${b.p} vulnerabilit${b.n === 1 ? 'y' : 'ies'} → ${b.k}. Click to see them.`; })() : 'Hover a band to read it; click a band, a priority or a fix to open that list.'}</p>
     </div>
   );
 }
@@ -684,11 +684,11 @@ function SwFlow({ rows, onPick }: { rows: VmFinding[]; onPick: (prio?: Prio, kin
 /** One fix action as a row: priority, what to do, and a link to its own page. */
 function FixRow({ fix, cves, onOpen }: { fix: VmFix; cves?: number; onOpen: () => void }) {
   return (
-    <div className="flex items-start gap-3 rounded-lg border border-[#e5e7eb] px-3 py-2.5">
+    <div className="flex items-start gap-3 rounded-lg border border-[color:var(--detail-border,#e5e7eb)] px-3 py-2.5">
       <PrioPill p={fix.priority} short />
       <div className="min-w-0 flex-1">
-        <div className="flex min-w-0 items-center gap-2"><IdLink id={fix.id} onClick={onOpen} title="Open this vulnerability" /><span className="truncate text-[13px] font-medium text-[#364658]" title={fix.title}>{fix.title}</span></div>
-        <div className="mt-1 flex flex-wrap items-center gap-1.5 text-[12px] text-[#7B8FA5]">
+        <div className="flex min-w-0 items-center gap-2"><IdLink id={fix.id} onClick={onOpen} title="Open this vulnerability" /><span className="truncate text-[13px] font-medium text-[color:var(--detail-text,#364658)]" title={fix.title}>{fix.title}</span></div>
+        <div className="mt-1 flex flex-wrap items-center gap-1.5 text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">
           {FIX_CATEGORY[fix.kind]} · {cves ?? fix.cves.length} CVE{(cves ?? fix.cves.length) === 1 ? '' : 's'} · max CVSS {fix.maxCvss ? fix.maxCvss.toFixed(1) : '—'}
           {fix.kind === 'kb' && <Tag tone="grey">{fix.key}</Tag>}
           {fix.exploited.length > 0 && <Tag>{fix.exploited.length} exploited</Tag>}
@@ -728,10 +728,10 @@ function EndpointPanel({ ep, start, onClose }: { ep: VmEndpoint; start: PanelVie
     <nav aria-label="Breadcrumb" className="flex min-w-0 items-center gap-1.5">
       {items.map((it, i) => (
         <span key={i} className={`flex items-center gap-1.5 ${i === items.length - 1 ? 'min-w-0' : 'min-w-0 flex-shrink'}`}>
-          {i > 0 && <ChevronRight size={15} className="flex-shrink-0 text-[#94A3B8]" />}
+          {i > 0 && <ChevronRight size={15} className="flex-shrink-0 text-[color:var(--detail-text-faint,#94A3B8)]" />}
           {it.onClick
-            ? <button type="button" onClick={it.onClick} title={it.title} className="min-w-0 max-w-[260px] truncate text-[15px] font-medium text-[#3D8BD0] hover:underline">{it.label}</button>
-            : <span title={it.title} className="min-w-0 truncate text-[16px] font-semibold text-[#364658]">{it.label}</span>}
+            ? <button type="button" onClick={it.onClick} title={it.title} className="min-w-0 max-w-[260px] truncate text-[15px] font-medium text-[color:var(--page-link-color,#3D8BD0)] hover:underline">{it.label}</button>
+            : <span title={it.title} className="min-w-0 truncate text-[16px] font-semibold text-[color:var(--detail-text,#364658)]">{it.label}</span>}
         </span>
       ))}
     </nav>
@@ -757,7 +757,7 @@ function EndpointPanel({ ep, start, onClose }: { ep: VmEndpoint; start: PanelVie
           : <><IdLink id={c.id} onClick={() => go(() => open.cve(c.id))} title="Open this CVE" /><span className="min-w-0 truncate" title={cveTitle(c)}>{cveTitle(c)}</span></>}
         kpis={[
           kpi('prio', 'Priority', <PrioPill p={f.priority} />, `${prioLabel(f.priority)}${f.reason ? `: ${f.reason}` : ''}`),
-          ...(isZeroDay(c) ? [kpi('zd', 'Zero-day', 'Yes', 'Exploited in the wild, and no fix exists yet', '#912018')] : []),
+          ...(isZeroDay(c) ? [kpi('zd', 'Zero-day', 'Yes', 'Exploited in the wild, and no fix exists yet', 'var(--detail-tag-danger-text,#912018)')] : []),
           kpi('kev', 'Exploited (KEV)', c.kev ? 'Yes' : 'No', "Listed in CISA's Known Exploited Vulnerabilities catalog", c.kev ? RED : GREEN),
           ...(c.kevDue ? [kpi('due', 'KEV Due Date', fmtDay(c.kevDue), "CISA's remediation deadline", RED)] : []),
           kpi('sev', 'Severity', sevLabel(c.severity) || '—', undefined, ['Critical', 'High'].includes(sevLabel(c.severity)) ? RED : undefined),
@@ -770,7 +770,7 @@ function EndpointPanel({ ep, start, onClose }: { ep: VmEndpoint; start: PanelVie
         ]}
       >
         <div className="space-y-4 p-5">
-          {f.reason && <div className="rounded-lg border border-[#BFDBF5] bg-[#EBF5FF] px-4 py-2.5 text-[13px] text-[#364658]"><b className="font-semibold">Why it is {f.priority} ({PRIO_NAME[f.priority]}):</b> {f.reason}</div>}
+          {f.reason && <div className="rounded-lg border border-[color:var(--detail-border,#BFDBF5)] bg-[color:var(--detail-pill-bg,#EBF5FF)] px-4 py-2.5 text-[13px] text-[color:var(--detail-text,#364658)]"><b className="font-semibold">Why it is {f.priority} ({PRIO_NAME[f.priority]}):</b> {f.reason}</div>}
           <FactGrid rows={[
             ['Software', f.component],
             ['Installed Version', <span key="v" className={mono}>{f.version || '—'}</span>],
@@ -778,7 +778,7 @@ function EndpointPanel({ ep, start, onClose }: { ep: VmEndpoint; start: PanelVie
             ['Update for this CVE', f.fixKb ? <span key="k" className={mono}>{f.fixKb}</span> : ''],
             ['Status', f.status ? sevLabel(f.status) : ''],
             ['Affected Range', f.affected ? <span key="a" className={mono}>{f.affected}</span> : ''],
-            ['CVSS 3.1', c.cvss ? <span key="c">{c.cvss.toFixed(1)} {sevLabel(c.severity)}<span className="block text-[11px] font-normal text-[#7B8FA5]">{c.vector}</span></span> : 'Not scored'],
+            ['CVSS 3.1', c.cvss ? <span key="c">{c.cvss.toFixed(1)} {sevLabel(c.severity)}<span className="block text-[11px] font-normal text-[color:var(--detail-text-muted,#7B8FA5)]">{c.vector}</span></span> : 'Not scored'],
             ['EPSS', epssText(c)],
             ['CISA KEV', c.kev ? `Exploited in the wild${c.kevProduct ? ` in ${c.kevProduct}` : ''} · listed ${fmtDay(c.kevAdded)}${c.ransom ? ' · used in ransomware' : ''}` : ''],
             ['Zero-day', zdLabel(c.zeroDay)],
@@ -788,7 +788,7 @@ function EndpointPanel({ ep, start, onClose }: { ep: VmEndpoint; start: PanelVie
             ['References', <span key="r"><a className={extLink} href={`https://nvd.nist.gov/vuln/detail/${c.id}`} target="_blank" rel="noopener noreferrer">NVD</a> · <a className={extLink} href={`https://www.cve.org/CVERecord?id=${c.id}`} target="_blank" rel="noopener noreferrer">CVE.org</a></span>],
           ]} />
           {(c.mitigations ?? []).length > 0 && (
-            <Card title="Mitigations"><ul className="list-disc space-y-1.5 pl-5 text-[13px] leading-[1.55] text-[#364658]">{c.mitigations!.map((m, i) => <li key={i}>{m}</li>)}</ul></Card>
+            <Card title="Mitigations"><ul className="list-disc space-y-1.5 pl-5 text-[13px] leading-[1.55] text-[color:var(--detail-text,#364658)]">{c.mitigations!.map((m, i) => <li key={i}>{m}</li>)}</ul></Card>
           )}
           <CveTimeline c={c} seen={{ at: f.firstSeen, title: `First found on ${ep.name}` }} />
           {(c.exploits ?? []).length > 0 && <Card title="Known exploits" count={c.exploits!.length}><ExploitList xs={c.exploits!} /></Card>}
@@ -816,7 +816,7 @@ function EndpointPanel({ ep, start, onClose }: { ep: VmEndpoint; start: PanelVie
 
   const meta = (
     <FactGrid rows={[
-      ['Version', <span key="v"><span className={mono}>{sw.version || '—'}</span>{sw.versionSource && <span className="ml-1.5 text-[12px] font-normal text-[#7B8FA5]">({sw.versionSource})</span>}</span>],
+      ['Version', <span key="v"><span className={mono}>{sw.version || '—'}</span>{sw.versionSource && <span className="ml-1.5 text-[12px] font-normal text-[color:var(--detail-text-muted,#7B8FA5)]">({sw.versionSource})</span>}</span>],
       ['Type', sw.type],
       ['Publisher', sw.publisher],
       ['Location', sw.path ? <span key="p" className={mono}>{sw.path}</span> : ''],
@@ -828,11 +828,11 @@ function EndpointPanel({ ep, start, onClose }: { ep: VmEndpoint; start: PanelVie
   const fixList = realFixes.length ? (
     <table className="w-full table-fixed">
       <colgroup><col className="w-[120px]" /><col /><col className="w-[90px]" /><col className="w-[80px]" /><col className="w-[160px]" /></colgroup>
-      <thead><tr className="border-b border-[#e5e7eb]">{['ID', 'Fix', 'Priority', 'CVEs', 'Patch Availability'].map((h) => <th key={h} className={th}>{h}</th>)}</tr></thead>
-      <tbody className="divide-y divide-[#e5e7eb]">
+      <thead><tr className="border-b border-[color:var(--detail-border,#e5e7eb)]">{['ID', 'Fix', 'Priority', 'CVEs', 'Patch Availability'].map((h) => <th key={h} className={th}>{h}</th>)}</tr></thead>
+      <tbody className="divide-y divide-[color:var(--detail-border,#e5e7eb)]">
         {realFixes.map((fx) => (
-          <tr key={fx.id} className="transition-colors hover:bg-[#f9fafb]">
-            <td className="px-4 py-3">{fixActionOf(fx) === 'fix' ? <IdLink id={fx.id} onClick={() => go(() => open.fix(fx.id))} title="Open this patch" /> : <span className="text-[12px] text-[#B6C0CC]">—</span>}</td>
+          <tr key={fx.id} className="transition-colors hover:bg-[color:var(--detail-surface,#f9fafb)]">
+            <td className="px-4 py-3">{fixActionOf(fx) === 'fix' ? <IdLink id={fx.id} onClick={() => go(() => open.fix(fx.id))} title="Open this patch" /> : <span className="text-[12px] text-[color:var(--input-placeholder-color,#B6C0CC)]">—</span>}</td>
             <td className={`${td} truncate`} title={fx.title}>{fx.title}</td>
             <td className="px-4 py-3"><PrioDot p={fx.priority} /></td>
             <td className={`${tdMuted} tabular-nums`}>{cvesOf(fx)}</td>
@@ -841,30 +841,30 @@ function EndpointPanel({ ep, start, onClose }: { ep: VmEndpoint; start: PanelVie
         ))}
       </tbody>
     </table>
-  ) : <div className="px-4 text-[13px] text-[#7B8FA5]">No patch or upgrade fixes this software yet.</div>;
+  ) : <div className="px-4 text-[13px] text-[color:var(--detail-text-muted,#7B8FA5)]">No patch or upgrade fixes this software yet.</div>;
   const bestLine = best && best.n > 0 && (
-    <div className="flex items-start gap-3 rounded-lg border border-[#ABEFC6] bg-[#F6FEF9] px-4 py-3">
-      <span className="mt-0.5 flex size-7 flex-shrink-0 items-center justify-center rounded bg-[#DCFAE6] text-[#079455]"><Wrench size={15} /></span>
+    <div className="flex items-start gap-3 rounded-lg border border-[color:var(--green-20,#ABEFC6)] bg-[color:var(--detail-tag-success-bg,#F6FEF9)] px-4 py-3">
+      <span className="mt-0.5 flex size-7 flex-shrink-0 items-center justify-center rounded bg-[color:var(--detail-tag-success-bg,#DCFAE6)] text-[color:var(--green-60,#079455)]"><Wrench size={15} /></span>
       <div className="min-w-0 flex-1">
-        <div className="text-[13px] font-semibold text-[#364658]">One fix clears {best.n === fs.length ? 'all' : <>{best.n.toLocaleString()} of {fs.length.toLocaleString()}</>} vulnerabilit{fs.length === 1 ? 'y' : 'ies'}</div>
-        <div className="mt-0.5 truncate text-[12.5px] text-[#64748B]" title={best.fx.title}>{best.fx.title}</div>
+        <div className="text-[13px] font-semibold text-[color:var(--detail-text,#364658)]">One fix clears {best.n === fs.length ? 'all' : <>{best.n.toLocaleString()} of {fs.length.toLocaleString()}</>} vulnerabilit{fs.length === 1 ? 'y' : 'ies'}</div>
+        <div className="mt-0.5 truncate text-[12.5px] text-[color:var(--detail-text-secondary,#64748B)]" title={best.fx.title}>{best.fx.title}</div>
       </div>
       <div className="flex-shrink-0 self-center"><FixAction fix={best.fx} endpointId={ep.id} /></div>
     </div>
   );
   const otherList = others.length > 0 && (
     <Card title="Also on other endpoints" count={others.length} flush>
-      <div className="divide-y divide-[#EEF1F5]">
+      <div className="divide-y divide-[color:var(--detail-border-soft,#EEF1F5)]">
         {others.slice(0, 6).map(({ e, s2, n }) => (
-          <button key={e.id} type="button" onClick={() => go(() => open.endpoint(e.id))} className="flex w-full items-center gap-3 px-4 py-2.5 text-left transition-colors hover:bg-[#F9FAFB]">
-            <IdLink id={e.id} /><span className="min-w-0 flex-1 truncate text-[13px] text-[#364658]" title={e.name}>{e.name}</span>
-            <span className={`w-[150px] flex-shrink-0 truncate text-[12px] text-[#7B8FA5] ${mono}`} title={s2.version}>{s2.version || '—'}</span>
-            <span className="w-[110px] flex-shrink-0 text-right text-[12.5px] text-[#64748B]"><b className="font-semibold tabular-nums text-[#364658]">{n.toLocaleString()}</b> vulnerabilit{n === 1 ? 'y' : 'ies'}</span>
-            <ChevronRight size={14} className="flex-shrink-0 text-[#94A3B8]" />
+          <button key={e.id} type="button" onClick={() => go(() => open.endpoint(e.id))} className="flex w-full items-center gap-3 px-4 py-2.5 text-left transition-colors hover:bg-[color:var(--detail-surface,#F9FAFB)]">
+            <IdLink id={e.id} /><span className="min-w-0 flex-1 truncate text-[13px] text-[color:var(--detail-text,#364658)]" title={e.name}>{e.name}</span>
+            <span className={`w-[150px] flex-shrink-0 truncate text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)] ${mono}`} title={s2.version}>{s2.version || '—'}</span>
+            <span className="w-[110px] flex-shrink-0 text-right text-[12.5px] text-[color:var(--detail-text-secondary,#64748B)]"><b className="font-semibold tabular-nums text-[color:var(--detail-text,#364658)]">{n.toLocaleString()}</b> vulnerabilit{n === 1 ? 'y' : 'ies'}</span>
+            <ChevronRight size={14} className="flex-shrink-0 text-[color:var(--detail-text-faint,#94A3B8)]" />
           </button>
         ))}
       </div>
-      {others.length > 6 && <div className="border-t border-[#EEF1F5] px-4 py-2 text-[12px] text-[#7B8FA5]">and {others.length - 6} more endpoints</div>}
+      {others.length > 6 && <div className="border-t border-[color:var(--detail-border-soft,#EEF1F5)] px-4 py-2 text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">and {others.length - 6} more endpoints</div>}
     </Card>
   );
   const vulnList = (rows: VmFinding[], sort?: 'cvss' | 'epss') => <SoftwareVulns rows={rows} sort={sort} onCve={(id) => go(() => open.cve(id))} onDetails={(id) => setStack((st) => [...st, { kind: 'finding', id }])} />;
@@ -890,8 +890,8 @@ function EndpointPanel({ ep, start, onClose }: { ep: VmEndpoint; start: PanelVie
     kpi('ep', 'Endpoint', `${ep.id} ${ep.name}`),
   ];
   const tabBtn = (id: 'overview' | 'vulns' | 'fixes', label: string, n?: number) => (
-    <button key={id} type="button" onClick={() => setSwTab(id)} className={`whitespace-nowrap border-b-2 px-2 py-3 text-[14px] transition-colors ${swTab === id ? 'border-[#3D8BD0] text-[#3D8BD0]' : 'border-transparent text-[#6b7280] hover:border-[#CBD5E1] hover:bg-[#F5F7FA]'}`}>
-      {label}{n !== undefined && <span className="ml-1.5 rounded-full bg-[#EBF5FF] px-1.5 text-[11px] font-semibold text-[#3D8BD0]">{n.toLocaleString()}</span>}
+    <button key={id} type="button" onClick={() => setSwTab(id)} className={`whitespace-nowrap border-b-2 px-2 py-3 text-[14px] transition-colors ${swTab === id ? 'border-[color:var(--detail-accent,#3D8BD0)] text-[color:var(--detail-accent,#3D8BD0)]' : 'border-transparent text-[color:var(--detail-text-secondary,#6b7280)] hover:border-[color:var(--detail-border,#CBD5E1)] hover:bg-[color:var(--detail-surface,#F5F7FA)]'}`}>
+      {label}{n !== undefined && <span className="ml-1.5 rounded-full bg-[color:var(--detail-pill-bg,#EBF5FF)] px-1.5 text-[11px] font-semibold text-[color:var(--detail-accent,#3D8BD0)]">{n.toLocaleString()}</span>}
     </button>
   );
   const s2Cards = [
@@ -912,7 +912,7 @@ function EndpointPanel({ ep, start, onClose }: { ep: VmEndpoint; start: PanelVie
     >
       {swUi === 's1' && (
         <>
-          <div className="sticky top-0 z-[2] flex gap-2.5 border-b border-[#e5e7eb] bg-white px-5">{tabBtn('overview', 'Overview')}{tabBtn('vulns', 'Vulnerabilities', fs.length)}{tabBtn('fixes', 'Fixes', realFixes.length)}</div>
+          <div className="sticky top-0 z-[2] flex gap-2.5 border-b border-[color:var(--detail-border,#e5e7eb)] bg-[color:var(--page-background-color,#fff)] px-5">{tabBtn('overview', 'Overview')}{tabBtn('vulns', 'Vulnerabilities', fs.length)}{tabBtn('fixes', 'Fixes', realFixes.length)}</div>
           {swTab === 'overview' && <div className="space-y-4 p-5">{bestLine}{meta}{otherList}</div>}
           {swTab !== 'overview' && <div className="px-1 py-4">{swTab === 'vulns' ? vulnList(fs) : fixList}</div>}
         </>
@@ -923,7 +923,7 @@ function EndpointPanel({ ep, start, onClose }: { ep: VmEndpoint; start: PanelVie
             <StatsCardsRow rules={[]} onApplyFilter={() => {}} fit cards={s2Cards} activeLabel={null}
               onCardClick={(c) => setInner(c.label === 'Fixes' ? { kind: 'fixes' } : c.label === 'Highest CVSS' ? { kind: 'vulns', sort: 'cvss' } : c.label === 'Highest EPSS' ? { kind: 'vulns', sort: 'epss' } : { kind: 'vulns' })} />
           </div>
-          <section><h4 className="mb-2 text-[14px] font-semibold text-[#364658]">Software details</h4>{meta}</section>
+          <section><h4 className="mb-2 text-[14px] font-semibold text-[color:var(--detail-text,#364658)]">Software details</h4>{meta}</section>
         </div>
       )}
       {swUi === 's2' && inner && (
@@ -992,7 +992,7 @@ export function VmEndpointDrawer(stack: StackProps) {
   );
   /* Four KPI cards for either view: Total · P0 · P1 · Fix Available. A card filters the list under it;
      P0 / P1 cannot be clicked at 0. */
-  const FIX_OPTS = [{ value: 'Fix available', dot: '#16A34A' }, { value: 'No fix yet', dot: '#DC2626' }];
+  const FIX_OPTS = [{ value: 'Fix available', dot: 'var(--green-60,#16A34A)' }, { value: 'No fix yet', dot: 'var(--red-60,#DC2626)' }];
   const kpiCards = (total: string, all: number, n: (p: Prio) => number, fixed: number, what: string, last?: StatCard): StatCard[] => [
     { label: total, value: all.toLocaleString(), sub: what, hint: 'Show all of them' },
     ...(['P0', 'P1'] as Prio[]).map((p) => ({ label: prioLabel(p), value: n(p).toLocaleString(), sub: what, valueColor: n(p) ? TOTAL_COLOR[p] : '#94A3B8', static: !n(p), hint: n(p) ? `Show only ${p}` : `No ${p} here` })),
@@ -1016,7 +1016,7 @@ export function VmEndpointDrawer(stack: StackProps) {
       stack={stack} idLabel={ep.id} title={ep.name} kpis={kpis} tabs={tabs} tab={tab} onTab={(t) => setTab(t as Tab)}
       actions={<>
         <HeaderCopyButton linkIcon variant="link" value={`/vm-endpoints?open=${ep.id}`} label="Copy Endpoint URL" />
-        <button type="button" onClick={() => toast.success(`Scan started on ${ep.name}`)} className="inline-flex h-8 items-center gap-1.5 rounded bg-[#3D8BD0] px-3 text-[13px] font-medium text-white transition-colors hover:bg-[#3478B5]"><Play size={14} />Scan Now</button>
+        <button type="button" onClick={() => toast.success(`Scan started on ${ep.name}`)} className="inline-flex h-8 items-center gap-1.5 rounded bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] px-3 text-[13px] font-medium text-[color:var(--on-fill,#fff)] transition-colors hover:bg-[color:var(--primary-button-hover-bg,#3478B5)] hover:[--on-fill:var(--primary-button-text,#fff)]"><Play size={14} />Scan Now</button>
       </>}
       panelTitle="Endpoint Properties"
       panel={<>
@@ -1025,7 +1025,7 @@ export function VmEndpointDrawer(stack: StackProps) {
           ['Source', ep.source], ['Matched By', ep.matchedBy], ['Scan Privilege', ep.privilege ? sevLabel(ep.privilege) : ''], ['Software Found', ep.softwareFound.toLocaleString()],
         ]} />
         <PropCard title="Scan Info" icon={false} rows={[
-          ['Vulnerability Scan Date', <span key="s">{fmtStamp(ep.scannedAt)}<span className="block text-[12px] text-[#7B8FA5]">{ago(ep.scannedAt)}</span></span>],
+          ['Vulnerability Scan Date', <span key="s">{fmtStamp(ep.scannedAt)}<span className="block text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">{ago(ep.scannedAt)}</span></span>],
           ['Data Updated', `${fmtStamp(VM_DATA_UPDATED)} (${ago(VM_DATA_UPDATED)})`],
         ]} />
       </>}
@@ -1050,12 +1050,12 @@ export function VmEndpointDrawer(stack: StackProps) {
               {(page) => (
                 <div className="overflow-x-auto"><table className="w-full min-w-[1120px] table-fixed">
                   <colgroup><col className="w-[230px]" /><col className="w-[165px]" /><col /><col className="w-[130px]" /><col className="w-[130px]" /><col className="w-[70px]" /><col className="w-[76px]" /><col className="w-[140px]" /></colgroup>
-                  <thead><tr className="border-b border-[#e5e7eb]">{['CVE ID', 'Priority', 'Software', 'Installed Version', 'Fixed In', 'CVSS', 'EPSS', 'Actions'].map((h) => <th key={h} className={th}>{h}</th>)}</tr></thead>
-                  <tbody className="divide-y divide-[#e5e7eb]">
+                  <thead><tr className="border-b border-[color:var(--detail-border,#e5e7eb)]">{['CVE ID', 'Priority', 'Software', 'Installed Version', 'Fixed In', 'CVSS', 'EPSS', 'Actions'].map((h) => <th key={h} className={th}>{h}</th>)}</tr></thead>
+                  <tbody className="divide-y divide-[color:var(--detail-border,#e5e7eb)]">
                     {page.map((f) => {
                       const c = vmCve(f.cve)!;
                       return (
-                        <tr key={f.id} onClick={() => setPanel({ kind: 'finding', id: f.id })} className="cursor-pointer transition-colors hover:bg-[#f9fafb]">
+                        <tr key={f.id} onClick={() => setPanel({ kind: 'finding', id: f.id })} className="cursor-pointer transition-colors hover:bg-[color:var(--detail-surface,#f9fafb)]">
                           <td className="px-4 py-3">{cveCell(f)}</td>
                           <td className="px-4 py-3"><PrioDot p={f.priority} /></td>
                           <td className={`${td} truncate`} title={f.component}>{f.component}</td>
@@ -1097,13 +1097,13 @@ export function VmEndpointDrawer(stack: StackProps) {
             {(page) => (
               <div className="overflow-x-auto"><table className="w-full min-w-[1100px] table-fixed">
                 <colgroup><col /><col className="w-[160px]" /><col className="w-[160px]" /><col className="w-[190px]" /><col className="w-[150px]" /><col className="w-[200px]" /></colgroup>
-                <thead><tr className="border-b border-[#e5e7eb]">{['Software', 'Version', 'Type', 'Publisher', 'Vulnerabilities', 'Actions'].map((h) => <th key={h} className={th}>{h}</th>)}</tr></thead>
-                <tbody className="divide-y divide-[#e5e7eb]">
+                <thead><tr className="border-b border-[color:var(--detail-border,#e5e7eb)]">{['Software', 'Version', 'Type', 'Publisher', 'Vulnerabilities', 'Actions'].map((h) => <th key={h} className={th}>{h}</th>)}</tr></thead>
+                <tbody className="divide-y divide-[color:var(--detail-border,#e5e7eb)]">
                   {page.map((r) => (
-                    <tr key={r.sw.id} onClick={() => setPanel({ kind: 'software', id: r.sw.id })} className="cursor-pointer transition-colors hover:bg-[#f9fafb]">
+                    <tr key={r.sw.id} onClick={() => setPanel({ kind: 'software', id: r.sw.id })} className="cursor-pointer transition-colors hover:bg-[color:var(--detail-surface,#f9fafb)]">
                       <td className="px-4 py-3">
                         <span className="flex min-w-0 items-center gap-1.5">
-                          <span className="truncate text-[13px] font-medium text-[#364658]" title={r.sw.name}>{r.sw.name}</span>
+                          <span className="truncate text-[13px] font-medium text-[color:var(--detail-text,#364658)]" title={r.sw.name}>{r.sw.name}</span>
                           {(r.sw.flags ?? []).includes('remote_access') && <Tag title="Remote desktop or remote support software: make sure it is meant to be here">Remote access</Tag>}
                           {(r.sw.flags ?? []).includes('portable') && <Tag tone="grey" title="Runs from a folder no installer registered: nothing updates it">Portable copy</Tag>}
                         </span>
@@ -1111,7 +1111,7 @@ export function VmEndpointDrawer(stack: StackProps) {
                       <td className={`${tdMuted} truncate ${mono}`} title={r.sw.version}>{r.sw.version || '—'}</td>
                       <td className={`${tdMuted} truncate`}>{r.sw.type}</td>
                       <td className={`${tdMuted} truncate`} title={r.sw.publisher}>{r.sw.publisher || '—'}</td>
-                      <td className="px-4 py-3"><span className="inline-flex items-center gap-2" title={`Highest priority: ${prioLabel(r.top)}`}><PrioPill p={r.top} short /><span className="text-[13px] font-medium tabular-nums text-[#364658]">{r.findings.length}</span></span></td>
+                      <td className="px-4 py-3"><span className="inline-flex items-center gap-2" title={`Highest priority: ${prioLabel(r.top)}`}><PrioPill p={r.top} short /><span className="text-[13px] font-medium tabular-nums text-[color:var(--detail-text,#364658)]">{r.findings.length}</span></span></td>
                       <td className="px-4 py-2"><RowIcon label="View vulnerabilities" onClick={() => setPanel({ kind: 'software', id: r.sw.id })} /></td>
                     </tr>
                   ))}
@@ -1138,7 +1138,7 @@ export function VmEndpointDrawer(stack: StackProps) {
         const sel = can.filter((r) => picked.includes(r.fix.id));
         const shownIds = list.map((r) => r.fix.id), allOn = shownIds.length > 0 && shownIds.every((id) => picked.includes(id));
         const toggle = (id: string) => setPicked((x) => (x.includes(id) ? x.filter((y) => y !== id) : [...x, id]));
-        const box = 'size-4 cursor-pointer rounded border-[#CBD5E1] accent-[#3D8BD0]';
+        const box = 'size-4 cursor-pointer rounded border-[color:var(--detail-border,#CBD5E1)] accent-[color:var(--detail-accent,#3D8BD0)]';
         const dep = pSub === 'deploy';
         return (
           <div className="px-6 pb-6 pt-4">
@@ -1156,10 +1156,10 @@ export function VmEndpointDrawer(stack: StackProps) {
                     <div className="ml-auto flex items-center gap-2">
                       {dep && (
                         <>
-                          {sel.length > 0 && <span className="text-[12.5px] text-[#64748B]"><b className="font-semibold text-[#364658]">{sel.length}</b> of {can.length} selected <button type="button" onClick={() => setPicked([])} className="ml-1 text-[12px] font-medium text-[#3D8BD0] hover:underline">Clear</button></span>}
+                          {sel.length > 0 && <span className="text-[12.5px] text-[color:var(--detail-text-secondary,#64748B)]"><b className="font-semibold text-[color:var(--detail-text,#364658)]">{sel.length}</b> of {can.length} selected <button type="button" onClick={() => setPicked([])} className="ml-1 text-[12px] font-medium text-[color:var(--page-link-color,#3D8BD0)] hover:underline">Clear</button></span>}
                           <button type="button" disabled={!sel.length} title={sel.length ? 'Create one patch deployment for the selected patches, on this endpoint' : 'Tick one or more patches first'}
                             onClick={() => deployPatches(sel.map((r) => r.fix), ep.id, ep.name)}
-                            className="inline-flex h-8 items-center gap-1.5 rounded bg-[#3D8BD0] px-3 text-[13px] font-medium text-white transition-colors hover:bg-[#3478B5] disabled:cursor-not-allowed disabled:bg-[#E2E8F0] disabled:text-[#94A3B8]">
+                            className="inline-flex h-8 items-center gap-1.5 rounded bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] px-3 text-[13px] font-medium text-[color:var(--on-fill,#fff)] transition-colors hover:bg-[color:var(--primary-button-hover-bg,#3478B5)] hover:[--on-fill:var(--primary-button-text,#fff)] disabled:cursor-not-allowed disabled:bg-[color:var(--neutral-lighter,#E2E8F0)] disabled:text-[color:var(--detail-text-faint,#94A3B8)]">
                             <Wrench size={14} />Deploy Patch{sel.length > 1 ? `es (${sel.length})` : sel.length === 1 ? ' (1)' : ''}
                           </button>
                         </>
@@ -1173,16 +1173,16 @@ export function VmEndpointDrawer(stack: StackProps) {
                     {(page) => (
                       <div className="overflow-x-auto"><table className={`w-full table-fixed ${dep ? 'min-w-[1160px]' : 'min-w-[1010px]'}`}>
                         <colgroup>{dep && <><col className="w-[44px]" /><col className="w-[110px]" /></>}<col /><col className="w-[90px]" /><col className="w-[150px]" /><col className="w-[70px]" /><col className="w-[100px]" /><col className="w-[170px]" /><col className="w-[150px]" /></colgroup>
-                        <thead><tr className="border-b border-[#e5e7eb]">
+                        <thead><tr className="border-b border-[color:var(--detail-border,#e5e7eb)]">
                           {dep && <th className="px-4 py-2.5"><input type="checkbox" aria-label="Select every patch shown" className={box} checked={allOn} ref={(el) => { if (el) el.indeterminate = !allOn && shownIds.some((id) => picked.includes(id)); }} onChange={() => setPicked((x) => (allOn ? x.filter((id) => !shownIds.includes(id)) : [...new Set([...x, ...shownIds])]))} /></th>}
                           {[...(dep ? ['ID'] : []), 'Name', 'Priority', 'Category', 'CVEs', 'Max CVSS', 'Affects', 'Patch Availability'].map((h) => <th key={h} className={th}>{h}</th>)}
                         </tr></thead>
-                        <tbody className="divide-y divide-[#e5e7eb]">
+                        <tbody className="divide-y divide-[color:var(--detail-border,#e5e7eb)]">
                           {page.map(({ fix, hit }) => { const on = picked.includes(fix.id); return (
-                            <tr key={fix.id} onClick={dep ? () => open.fix(fix.id) : undefined} className={`transition-colors ${dep ? 'cursor-pointer' : ''} ${on ? 'bg-[#F5FAFF]' : 'hover:bg-[#f9fafb]'}`}>
+                            <tr key={fix.id} onClick={dep ? () => open.fix(fix.id) : undefined} className={`transition-colors ${dep ? 'cursor-pointer' : ''} ${on ? 'bg-[color:var(--detail-surface,#F5FAFF)]' : 'hover:bg-[color:var(--detail-surface,#f9fafb)]'}`}>
                               {dep && <td className="px-4 py-3" onClick={(ev) => ev.stopPropagation()}><input type="checkbox" aria-label={`Select ${fix.id}`} className={box} checked={on} onChange={() => toggle(fix.id)} /></td>}
                               {dep && <td className="px-4 py-3"><IdLink id={fix.id} onClick={() => open.fix(fix.id)} title="Open this patch" /></td>}
-                              <td className="px-4 py-3"><span className="flex min-w-0 items-center gap-1.5"><span className={`truncate text-[13px] text-[#364658] ${dep ? '' : 'font-medium'}`} title={fix.title}>{fix.title}</span>{fixKb(fix) && <Tag tone="grey">{fix.key}</Tag>}{fix.exploited.length > 0 && <Tag>{fix.exploited.length} exploited</Tag>}</span></td>
+                              <td className="px-4 py-3"><span className="flex min-w-0 items-center gap-1.5"><span className={`truncate text-[13px] text-[color:var(--detail-text,#364658)] ${dep ? '' : 'font-medium'}`} title={fix.title}>{fix.title}</span>{fixKb(fix) && <Tag tone="grey">{fix.key}</Tag>}{fix.exploited.length > 0 && <Tag>{fix.exploited.length} exploited</Tag>}</span></td>
                               <td className="px-4 py-3"><PrioDot p={hit.priority} /></td>
                               <td className={tdMuted}>{FIX_CATEGORY[fix.kind]}</td>
                               <td className={`${td} tabular-nums`}>{hit.cves}</td>
@@ -1214,18 +1214,18 @@ export function VmEndpointDrawer(stack: StackProps) {
               const b = vmDepBuckets(deployments, (d) => d.eps.includes(ep.id), (id) => id === ep.id);
               return (
                 <>
-                  <BarListKpiCard label="Patches" icon={Package} color="#3D8BD0" total={pk('fix') + pk('manual')} onClick={() => setTab('fixes')}
-                    segments={[{ label: 'Deployable', value: pk('fix'), color: '#22C55E' }, { label: 'Manual', value: pk('manual'), color: '#3D8BD0' }]} />
-                  <ColumnKpiCard label="Deployments" icon={Download} color="#8B5CF6" total={b.success + b.failed + b.progress + b.others} onClick={() => setTab('deployment')}
-                    segments={[{ label: 'Success', value: b.success, color: '#22C55E' }, { label: 'Failed', value: b.failed, color: '#EF4444' }, { label: 'In Progress', value: b.progress, color: '#F59E0B' }, { label: 'Others', value: b.others, color: '#94A3B8' }]} />
+                  <BarListKpiCard label="Patches" icon={Package} color="var(--detail-accent,#3D8BD0)" total={pk('fix') + pk('manual')} onClick={() => setTab('fixes')}
+                    segments={[{ label: 'Deployable', value: pk('fix'), color: 'var(--green-50,#22C55E)' }, { label: 'Manual', value: pk('manual'), color: 'var(--blue-50,#3D8BD0)' }]} />
+                  <ColumnKpiCard label="Deployments" icon={Download} color="var(--purple-60,#8B5CF6)" total={b.success + b.failed + b.progress + b.others} onClick={() => setTab('deployment')}
+                    segments={[{ label: 'Success', value: b.success, color: 'var(--green-50,#22C55E)' }, { label: 'Failed', value: b.failed, color: 'var(--red-60,#EF4444)' }, { label: 'In Progress', value: b.progress, color: 'var(--yellow-60,#F59E0B)' }, { label: 'Others', value: b.others, color: '#94A3B8' }]} />
                 </>
               );
             })()}
           </div>
           {/* OS Lifecycle was removed from this Overview (Zeni, 27 Nov 2026). */}
           <VulnTrend ep={ep} />
-          <div className="mt-4 rounded-lg border border-[#E5E7EB] bg-white p-5">
-            <div className="mb-4 flex items-center justify-between"><h3 className="text-[14px] font-semibold text-[#364658]">System Overview</h3></div>
+          <div className="mt-4 rounded-lg border border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)] p-5">
+            <div className="mb-4 flex items-center justify-between"><h3 className="text-[14px] font-semibold text-[color:var(--detail-text,#364658)]">System Overview</h3></div>
             <div className="grid grid-cols-2 gap-x-6 gap-y-3 @4xl:grid-cols-4">
               {([
                 ['Host Name', ep.name], ['Operating System', ep.osName], ['OS Version', ep.osVersion], ['OS Architecture', ep.arch],
@@ -1233,8 +1233,8 @@ export function VmEndpointDrawer(stack: StackProps) {
                 ['Source', ep.source], ['Scan Privilege', ep.privilege ? sevLabel(ep.privilege) : ''], ['Software Found', ep.softwareFound.toLocaleString()], ['Last Scan', fmtStamp(ep.scannedAt)],
               ] as [string, string][]).map(([l, v]) => (
                 <div key={l} className="min-w-0">
-                  <div className="mb-0.5 text-[12px] text-[#64748B]">{l}</div>
-                  <div className="break-words text-[13px] font-medium text-[#364658]">{v || '—'}</div>
+                  <div className="mb-0.5 text-[12px] text-[color:var(--detail-text-secondary,#64748B)]">{l}</div>
+                  <div className="break-words text-[13px] font-medium text-[color:var(--detail-text,#364658)]">{v || '—'}</div>
                 </div>
               ))}
             </div>
@@ -1249,7 +1249,7 @@ export function VmEndpointDrawer(stack: StackProps) {
             keep={(d) => d.eps.includes(ep.id)} keepEp={(id) => id === ep.id}
             emptyTitle="No patch deployments for this endpoint yet"
             emptyText="Press Deploy Patch on a patch to create a deployment. Every deployment that reaches this endpoint is listed here."
-            emptyAction={fixes.length > 0 ? <button type="button" onClick={() => setTab('fixes')} className="inline-flex h-8 items-center rounded bg-[#3D8BD0] px-3 text-[13px] font-medium text-white transition-colors hover:bg-[#3478B5]">View {fixes.length} patch{fixes.length === 1 ? '' : 'es'}</button> : undefined}
+            emptyAction={fixes.length > 0 ? <button type="button" onClick={() => setTab('fixes')} className="inline-flex h-8 items-center rounded bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] px-3 text-[13px] font-medium text-[color:var(--on-fill,#fff)] transition-colors hover:bg-[color:var(--primary-button-hover-bg,#3478B5)] hover:[--on-fill:var(--primary-button-text,#fff)]">View {fixes.length} patch{fixes.length === 1 ? '' : 'es'}</button> : undefined}
           />
         </div>
       )}

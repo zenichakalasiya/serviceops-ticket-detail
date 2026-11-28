@@ -1,7 +1,8 @@
-import { Sparkles, RefreshCw, MoreVertical, StickyNote, Users, Reply, Forward, Edit, Trash2, ChevronDown, ChevronUp, Check, X, Plus, Bold, Italic, Underline, List, ListOrdered, Link2, Image, Type } from 'lucide-react';
+import { Sparkles, MoreVertical, StickyNote, Users, Reply, Forward, Edit, Trash2, ChevronDown, ChevronUp, Check, X, Plus, Bold, Italic, Underline, List, ListOrdered, Link2, Image, Type } from 'lucide-react';
 import { useState, useRef, useEffect } from 'react';
-import { Tooltip, TooltipContent, TooltipTrigger } from './ui/tooltip';
+
 import { RichTextEditor } from './RichTextEditor';
+import { SummaryStaleNotice } from './SummaryStaleNotice';
 
 interface AISummaryProps {
   onRegenerate?: () => void;
@@ -27,6 +28,8 @@ export function AISummary({
   const [isExpanded, setIsExpanded] = useState(defaultExpanded);
   const [showMenu, setShowMenu] = useState(false);
   const [isRegenerating, setIsRegenerating] = useState(false);
+  // Conversations have landed since the summary was written; cleared by regenerating.
+  const [hasNewConversations, setHasNewConversations] = useState(true);
   const [currentSummaryIndex, setCurrentSummaryIndex] = useState(0);
   const [generatedAt, setGeneratedAt] = useState(new Date());
   const [generatedBy, setGeneratedBy] = useState('Rakesh Rathod');
@@ -86,6 +89,7 @@ export function AISummary({
       setCurrentSummaryIndex((prev) => (prev + 1) % summaryVariations.length);
       setIsRegenerating(false);
       setGeneratedAt(new Date());
+      setHasNewConversations(false); // summary now covers the new conversations
     }, 2000);
   };
 
@@ -155,10 +159,10 @@ export function AISummary({
   };
 
   const suggestedActions = [
-    { label: 'Assign to Network Team', icon: Users, color: 'text-[#3D8BD0]' },
-    { label: 'Set Priority to High', icon: Sparkles, color: 'text-[#F59E0B]' },
-    { label: 'Add Related Article', icon: StickyNote, color: 'text-[#10B981]' },
-    { label: 'Schedule Follow-up', icon: Reply, color: 'text-[#8B5CF6]' },
+    { label: 'Assign to Network Team', icon: Users, color: 'text-[color:var(--detail-accent,#3D8BD0)]' },
+    { label: 'Set Priority to High', icon: Sparkles, color: 'text-[color:var(--yellow-60,#F59E0B)]' },
+    { label: 'Add Related Article', icon: StickyNote, color: 'text-[color:var(--green-50,#10B981)]' },
+    { label: 'Schedule Follow-up', icon: Reply, color: 'text-[color:var(--purple-60,#8B5CF6)]' },
   ];
 
   // Format date as DD/MM/YYYY HH:MM
@@ -173,7 +177,7 @@ export function AISummary({
 
   return (
     <div 
-      className="px-6 py-3 border-b border-[#E5E7EB] relative z-[1]"
+      className="px-6 py-3 border-b border-[color:var(--detail-border,#E5E7EB)] relative z-[1]"
       style={{
         background: 'linear-gradient(265deg, rgba(61, 139, 208, 0.03) 49.27%, rgba(108, 229, 232, 0.03) 55.93%, rgba(28, 229, 177, 0.03) 59.45%)'
       }}
@@ -185,52 +189,36 @@ export function AISummary({
       >
         <div className="flex items-center gap-2">
           <div className="size-6 flex items-center justify-center">
-            <Sparkles size={20} className="text-[#3D8BD0] flex-shrink-0" />
+            <Sparkles size={20} className="text-[color:var(--detail-accent,#3D8BD0)] flex-shrink-0" />
           </div>
-          <h3 className="text-[14px] font-semibold text-[#364658]">
+          <h3 className="text-[14px] font-semibold text-[color:var(--detail-text,#364658)]">
             {isRegenerating ? 'Generating Summary...' : 'AI Summary'}
           </h3>
         </div>
         <div className="flex items-center gap-1">
-          <p className="text-[#7B8FA5] mr-2 text-[11px]">New conversations have been added</p>
-          <Tooltip>
-            <TooltipTrigger asChild>
-              <button
-                onClick={(e) => {
-                  e.stopPropagation();
-                  if (!isExpanded) {
-                    setIsExpanded(true);
-                  }
-                  handleRegenerate();
-                }}
-                disabled={isRegenerating}
-                className="p-1.5 hover:bg-white rounded transition-colors disabled:opacity-50 group"
-              >
-                <RefreshCw 
-                  size={14} 
-                  className={`text-[#7B8FA5] group-hover:text-[#3D8BD0] transition-colors ${isRegenerating ? 'animate-spin' : ''}`} 
-                />
-              </button>
-            </TooltipTrigger>
-            <TooltipContent>
-              Regenerate summary
-            </TooltipContent>
-          </Tooltip>
+          <SummaryStaleNotice
+            stale={hasNewConversations}
+            regenerating={isRegenerating}
+            onRegenerate={() => {
+              if (!isExpanded) setIsExpanded(true);
+              handleRegenerate();
+            }}
+          />
           <div className="relative" ref={menuRef}>
             <button
               onClick={(e) => {
                 e.stopPropagation();
                 setShowMenu(!showMenu);
               }}
-              className="p-1.5 hover:bg-white rounded transition-colors"
+              className="p-1.5 hover:bg-[color:var(--page-background-color,#fff)] rounded transition-colors"
               title="More options"
             >
-              <MoreVertical size={14} className="text-[#7B8FA5]" />
+              <MoreVertical size={14} className="text-[color:var(--detail-text-muted,#7B8FA5)]" />
             </button>
             
             {/* Dropdown Menu */}
             {showMenu && (
-              <div className="absolute right-0 top-full mt-1 w-56 bg-white rounded-lg shadow-lg border border-[#DFE5ED] py-1 z-50">
+              <div className="app-menu absolute right-0 top-full mt-1 w-56 bg-[color:var(--dropdown-background,#fff)] rounded-lg shadow-lg border border-[color:var(--detail-border,#DFE5ED)] py-1 z-50">
                 {menuOptions.map((option, index) => (
                   <button
                     key={index}
@@ -238,10 +226,10 @@ export function AISummary({
                       if (option.onClick) option.onClick();
                       setShowMenu(false);
                     }}
-                    className={`w-full flex items-center gap-3 px-4 py-1.5 hover:bg-[#F9FAFB] text-left transition-colors ${option.className || ''}`}
+                    className={`w-full flex items-center gap-3 px-4 py-1.5 hover:bg-[color:var(--detail-surface,#F9FAFB)] text-left transition-colors ${option.className || ''}`}
                   >
-                    <option.icon size={16} className={option.className || 'text-[#7B8FA5]'} />
-                    <span className="text-[13px] text-[#364658]">{option.label}</span>
+                    <option.icon size={16} className={option.className || 'text-[color:var(--detail-text-muted,#7B8FA5)]'} />
+                    <span className="text-[13px] text-[color:var(--detail-text,#364658)]">{option.label}</span>
                   </button>
                 ))}
               </div>
@@ -252,12 +240,12 @@ export function AISummary({
               e.stopPropagation();
               setIsExpanded(!isExpanded);
             }}
-            className="p-1.5 hover:bg-white rounded transition-colors"
+            className="p-1.5 hover:bg-[color:var(--page-background-color,#fff)] rounded transition-colors"
           >
             {isExpanded ? (
-              <ChevronUp size={16} className="text-[#7B8FA5]" />
+              <ChevronUp size={16} className="text-[color:var(--detail-text-muted,#7B8FA5)]" />
             ) : (
-              <ChevronDown size={16} className="text-[#7B8FA5]" />
+              <ChevronDown size={16} className="text-[color:var(--detail-text-muted,#7B8FA5)]" />
             )}
           </button>
         </div>
@@ -305,19 +293,19 @@ export function AISummary({
                 />
               ) : (
                 <div>
-                  <p className="text-[13px] text-[#364658] leading-relaxed mb-3">
+                  <p className="text-[13px] text-[color:var(--detail-text,#364658)] leading-relaxed mb-3">
                     {summaryVariations[currentSummaryIndex].text}
                   </p>
 
                   {/* Key Points */}
                   <div className="space-y-2">
-                    <h4 className="text-[12px] font-semibold text-[#7B8FA5] uppercase tracking-wide">
+                    <h4 className="text-[12px] font-semibold text-[color:var(--detail-text-muted,#7B8FA5)] uppercase tracking-wide">
                       Key Points
                     </h4>
                     <ul className="space-y-1.5">
                       {summaryVariations[currentSummaryIndex].keyPoints.map((point, index) => (
-                        <li key={index} className="flex items-start gap-2 text-[13px] text-[#364658]">
-                          <span className="size-1.5 rounded-full bg-[#3D8BD0] mt-1.5 flex-shrink-0"></span>
+                        <li key={index} className="flex items-start gap-2 text-[13px] text-[color:var(--detail-text,#364658)]">
+                          <span className="size-1.5 rounded-full bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] mt-1.5 flex-shrink-0"></span>
                           <span>{point}</span>
                         </li>
                       ))}
@@ -331,8 +319,8 @@ export function AISummary({
                    {/* Footer */}
           {!isRegenerating && (
             <div className="flex items-center justify-between pt-2">
-              <p className="text-[#9CA3AF] text-[11px]">
-                Generated by <span className="text-[#3D8BD0]">{generatedBy}</span> at {formatDateTime(generatedAt)}
+              <p className="text-[color:var(--detail-text-faint,#9CA3AF)] text-[11px]">
+                Generated by <span className="text-[color:var(--detail-accent,#3D8BD0)]">{generatedBy}</span> at {formatDateTime(generatedAt)}
               </p>
             </div>
           )}

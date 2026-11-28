@@ -51,21 +51,21 @@ function DrillCrumb({
   onBack: () => void;
 }) {
   return (
-    <div className="bg-white">
+    <div className="bg-[color:var(--page-background-color,#fff)]">
       <div className="flex items-center gap-2.5 px-6 py-3">
         <button
           onClick={onBack}
           title="Back to the dashboard"
-          className="group inline-flex h-8 flex-shrink-0 items-center gap-1.5 rounded px-2.5 text-[13px] font-medium text-[#3D8BD0] transition-colors hover:bg-[#EBF5FF] hover:text-[#2F7AB8]"
+          className="group inline-flex h-8 flex-shrink-0 items-center gap-1.5 rounded px-2.5 text-[13px] font-medium text-[color:var(--page-link-color,#3D8BD0)] transition-colors hover:bg-[color:var(--detail-pill-bg,#EBF5FF)] hover:text-[color:var(--page-link-color,#2F7AB8)]"
         >
           <ArrowLeft size={15} className="flex-shrink-0 transition-transform group-hover:-translate-x-0.5" />
           Dashboard
         </button>
-        <ChevronRight size={16} className="flex-shrink-0 text-[#CBD5E1]" />
-        <h1 className="truncate text-[17px] font-semibold text-[#1E293B]">{label}</h1>
-        <span className="h-4 w-px flex-shrink-0 bg-[#E5E7EB]" />
-        <span className="flex-shrink-0 text-[12px] text-[#7B8FA5]">
-          <span className="font-medium tabular-nums text-[#364658]">{shown}</span> of {total} problems
+        <ChevronRight size={16} className="flex-shrink-0 text-[color:var(--input-placeholder-color,#CBD5E1)]" />
+        <h1 className="truncate text-[17px] font-semibold text-[color:var(--page-text-color,#1E293B)]">{label}</h1>
+        <span className="h-4 w-px flex-shrink-0 bg-[color:var(--neutral-lighter,#E5E7EB)]" />
+        <span className="flex-shrink-0 text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">
+          <span className="font-medium tabular-nums text-[color:var(--detail-text,#364658)]">{shown}</span> of {total} problems
         </span>
       </div>
     </div>
@@ -118,7 +118,7 @@ const problemFromForm = (r: CreatedRecord): Problem => {
     subject: str(v.subject),
     requester: str(v.requester),
     createdDate: r.createdAt,
-    assignee: { name: assignee, initials: assignee === 'Unassigned' ? '' : initialsOf(assignee), color: '#3D8BD0' },
+    assignee: { name: assignee, initials: assignee === 'Unassigned' ? '' : initialsOf(assignee), color: 'var(--detail-accent,#3D8BD0)' },
     status: str(v.status, 'Open') as Problem['status'],
     priority: str(v.priority, 'Low') as Problem['priority'],
     urgency: (['Low', 'Medium', 'High'].includes(str(v.urgency)) ? str(v.urgency) : 'High') as Problem['urgency'],
@@ -370,7 +370,7 @@ export function ProblemListingPage({ onNavigate }: { onNavigate?: (page: string)
   const allCurrentPageSelected = currentPageTickets.every(id => selectedTickets.has(id)) && currentPageTickets.length > 0;
 
   return (
-    <div className="flex h-screen bg-[#f9fafb]">
+    <div className="flex h-screen bg-[color:var(--detail-surface,#f9fafb)]">
       <Sidebar activePage="problem" onNavigate={onNavigate} />
       <div className="flex flex-1 flex-col overflow-hidden">
         <Header selectedCount={selectedTickets.size} />
@@ -411,12 +411,12 @@ export function ProblemListingPage({ onNavigate }: { onNavigate?: (page: string)
         )}
         <main className="flex-1 overflow-hidden flex flex-col">
           <div
-            className={`flex-1 bg-white min-h-0 ${
+            className={`flex-1 bg-[color:var(--page-background-color,#fff)] min-h-0 ${
               view === 'kanban' || view === 'calendar' ? 'flex flex-col overflow-hidden' : 'overflow-auto [scrollbar-gutter:stable]'
             }`}
             style={{ ['--tb' as any]: `${stickyH}px` }}
           >
-          <div className="sticky left-0 bg-white pt-0.5">
+          <div className="sticky left-0 bg-[color:var(--page-background-color,#fff)] pt-0.5">
           {/* Both of these speak for the WHOLE queue, so a drill-down hides them — leaving one
               screen that is only ever about the thing the user clicked. */}
           {view === 'list-kpi' && !drillFrom && (
@@ -431,7 +431,7 @@ export function ProblemListingPage({ onNavigate }: { onNavigate?: (page: string)
               clusters have no place to land, and it eats the height the month grid
               needs. Hidden there, kept everywhere else. */}
           </div>
-          <div ref={stickyRef} className="sticky left-0 top-0 z-[45] bg-white pt-0.5">
+          <div ref={stickyRef} className="sticky left-0 top-0 z-[45] bg-[color:var(--page-background-color,#fff)] pt-0.5">
           <TicketGridToolbar
             noun="problem"
             viewsStore="problem"
@@ -481,35 +481,35 @@ export function ProblemListingPage({ onNavigate }: { onNavigate?: (page: string)
               tabIndex={0}
               onClick={openSuggestedGroup}
               onKeyDown={(e) => e.key === 'Enter' && openSuggestedGroup()}
-              className="cursor-pointer border-b border-[#EFE4FE] transition-shadow hover:shadow-[inset_0_0_0_1px_rgba(115,30,251,0.25)]"
-              style={{ background: 'linear-gradient(90deg, rgba(76,177,254,0.05) 0%, rgba(115,30,251,0.05) 41.49%, rgba(249,17,227,0.05) 100%), #FFF' }}
+              className="cursor-pointer border-b border-[color:var(--purple-10,#EFE4FE)] transition-shadow hover:shadow-[inset_0_0_0_1px_rgba(115,30,251,0.25)]"
+              style={{ background: 'linear-gradient(90deg, rgba(76,177,254,0.05) 0%, rgba(115,30,251,0.05) 41.49%, rgba(249,17,227,0.05$1, var(--page-background-color,#fff)' }}
             >
               <div className="flex min-w-0 items-center gap-3 px-6 py-2">
                 <span
-                  className="inline-flex flex-shrink-0 items-center gap-1.5 rounded px-2 py-0.5 text-[12px] font-semibold text-[#731EFB]"
+                  className="inline-flex flex-shrink-0 items-center gap-1.5 rounded px-2 py-0.5 text-[12px] font-semibold text-[color:var(--purple-90,#731EFB)]"
                   style={{ background: 'rgba(115, 30, 251, 0.08)' }}
                 >
                   <AiSparkle size={12} />
                   AI
                 </span>
-                <span className="min-w-0 truncate text-[12px] font-medium text-[#364658]">
+                <span className="min-w-0 truncate text-[12px] font-medium text-[color:var(--detail-text,#364658)]">
                   Onboarding requests stalled at AD account creation
                 </span>
-                <span className="flex-shrink-0 rounded-sm bg-[#FEF3C7] px-1.5 py-0.5 text-[11px] font-semibold text-[#B45309]">
+                <span className="flex-shrink-0 rounded-sm bg-[color:var(--detail-tag-warning-bg,#FEF3C7)] px-1.5 py-0.5 text-[11px] font-semibold text-[color:var(--detail-tag-warning-text,#B45309)]">
                   Medium · 78%
                 </span>
-                <span className="hidden h-3 w-px flex-shrink-0 bg-[#E5E7EB] sm:block" />
-                <span className="hidden flex-shrink-0 items-center gap-1.5 text-[12px] font-medium text-[#731EFB] sm:inline-flex">
+                <span className="hidden h-3 w-px flex-shrink-0 bg-[color:var(--neutral-lighter,#E5E7EB)] sm:block" />
+                <span className="hidden flex-shrink-0 items-center gap-1.5 text-[12px] font-medium text-[color:var(--purple-90,#731EFB)] sm:inline-flex">
                   <span className="size-2 rounded-full bg-[#731EFB]" />
                   Suggested
                 </span>
-                <span className="hidden flex-shrink-0 text-[12px] text-[#64748B] md:block">5h ago</span>
+                <span className="hidden flex-shrink-0 text-[12px] text-[color:var(--detail-text-secondary,#64748B)] md:block">5h ago</span>
                 <button
                   onClick={(e) => {
                     e.stopPropagation();
                     setAiStrip('pill');
                   }}
-                  className="ml-auto h-7 flex-shrink-0 rounded px-2.5 text-[12px] font-medium text-[#64748B] transition-colors hover:bg-white/70 hover:text-[#364658]"
+                  className="ml-auto h-7 flex-shrink-0 rounded px-2.5 text-[12px] font-medium text-[color:var(--detail-text-secondary,#64748B)] transition-colors hover:bg-[color:var(--page-background-color,#fff)]/70 hover:text-[color:var(--detail-text,#364658)]"
                 >
                   Not now
                 </button>
@@ -602,12 +602,12 @@ export function ProblemListingPage({ onNavigate }: { onNavigate?: (page: string)
                 view === 'kanban' ? setKanbanSubGroup(null) : setClearGroupTick((t) => t + 1);
               return (
             footerGroup && (
-              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#e5e7eb] bg-white px-6 py-2.5">
-                <span className="text-[12px] text-[#64748B] tabular-nums">
-                  Showing <span className="font-medium text-[#364658]">{footerGroup.total}</span> problems in{' '}
-                  <span className="font-medium text-[#364658]">{footerGroup.groups}</span> groups
+              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[color:var(--detail-border,#e5e7eb)] bg-[color:var(--page-background-color,#fff)] px-6 py-2.5">
+                <span className="text-[12px] text-[color:var(--detail-text-secondary,#64748B)] tabular-nums">
+                  Showing <span className="font-medium text-[color:var(--detail-text,#364658)]">{footerGroup.total}</span> problems in{' '}
+                  <span className="font-medium text-[color:var(--detail-text,#364658)]">{footerGroup.groups}</span> groups
                 </span>
-                <span className="flex items-center gap-2 text-[12px] text-[#64748B]">
+                <span className="flex items-center gap-2 text-[12px] text-[color:var(--detail-text-secondary,#64748B)]">
                   {(footerGroup.list?.length ?? 0) > 1 && (
                     <span className="relative mr-1">
                       <button
@@ -615,13 +615,13 @@ export function ProblemListingPage({ onNavigate }: { onNavigate?: (page: string)
                           setJumpOpen((v) => !v);
                           setJumpQuery('');
                         }}
-                        className="inline-flex h-7 items-center gap-1.5 rounded border border-[#DFE5ED] bg-white px-2.5 text-[12px] font-medium text-[#364658] transition-colors hover:border-[#3D8BD0] hover:bg-[#F5FAFF]"
+                        className="inline-flex h-7 items-center gap-1.5 rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-2.5 text-[12px] font-medium text-[color:var(--detail-text,#364658)] transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)] hover:bg-[color:var(--detail-surface,#F5FAFF)]"
                       >
                         Jump to group
-                        <ChevronUp size={13} className={`text-[#9CA3AF] transition-transform ${jumpOpen ? 'rotate-180' : ''}`} />
+                        <ChevronUp size={13} className={`text-[color:var(--detail-text-faint,#9CA3AF)] transition-transform ${jumpOpen ? 'rotate-180' : ''}`} />
                       </button>
                       {jumpOpen && (
-                        <div className="app-menu absolute bottom-full right-0 z-50 mb-1.5 w-[280px] overflow-hidden rounded-lg border border-[#DFE5ED] bg-white shadow-xl">
+                        <div className="app-menu absolute bottom-full right-0 z-50 mb-1.5 w-[280px] overflow-hidden rounded-lg border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--dropdown-background,#fff)] shadow-xl">
                           <div className="p-2">
                             <input
                               autoFocus
@@ -632,7 +632,7 @@ export function ProblemListingPage({ onNavigate }: { onNavigate?: (page: string)
                               }}
                               onBlur={() => setJumpOpen(false)}
                               placeholder={'Search ' + footerGroup.label.toLowerCase() + '...'}
-                              className="h-8 w-full rounded border border-[#E5E7EB] bg-[#F9FAFB] px-2.5 text-[12px] text-[#364658] placeholder:text-[#9CA3AF] focus:border-[#3D8BD0] focus:bg-white focus:outline-none"
+                              className="h-8 w-full rounded border border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--detail-surface,#F9FAFB)] px-2.5 text-[12px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:border-[color:var(--detail-accent,#3D8BD0)] focus:bg-[color:var(--page-background-color,#fff)] focus:outline-none"
                             />
                           </div>
                           {/* onMouseDown beats the input blur so the pick lands. */}
@@ -640,7 +640,7 @@ export function ProblemListingPage({ onNavigate }: { onNavigate?: (page: string)
                             {(() => {
                               const q = jumpQuery.trim().toLowerCase();
                               const rows = (footerGroup.list ?? []).filter((g) => !q || g.key.toLowerCase().includes(q));
-                              if (!rows.length) return <div className="px-3 py-2.5 text-[12px] text-[#94A3B8]">No matching groups</div>;
+                              if (!rows.length) return <div className="px-3 py-2.5 text-[12px] text-[color:var(--detail-text-faint,#94A3B8)]">No matching groups</div>;
                               return rows.map((g) => (
                                 <button
                                   key={g.key}
@@ -649,10 +649,10 @@ export function ProblemListingPage({ onNavigate }: { onNavigate?: (page: string)
                                     window.dispatchEvent(new CustomEvent('jump-to-group', { detail: g.key }));
                                     setJumpOpen(false);
                                   }}
-                                  className="flex w-full items-center justify-between gap-2 px-3 py-2 text-left transition-colors hover:bg-[#F9FAFB]"
+                                  className="flex w-full items-center justify-between gap-2 px-3 py-2 text-left transition-colors hover:bg-[color:var(--detail-surface,#F9FAFB)]"
                                 >
-                                  <span className="min-w-0 flex-1 truncate text-[13px] text-[#364658]">{g.key}</span>
-                                  <span className="flex-shrink-0 rounded-sm bg-[#F1F5F9] px-1.5 py-0.5 text-[11px] font-medium tabular-nums text-[#64748B]">{g.count}</span>
+                                  <span className="min-w-0 flex-1 truncate text-[13px] text-[color:var(--detail-text,#364658)]">{g.key}</span>
+                                  <span className="flex-shrink-0 rounded-sm bg-[color:var(--detail-segment-active-bg,#F1F5F9)] px-1.5 py-0.5 text-[11px] font-medium tabular-nums text-[color:var(--detail-text-secondary,#64748B)]">{g.count}</span>
                                 </button>
                               ));
                             })()}
@@ -661,10 +661,10 @@ export function ProblemListingPage({ onNavigate }: { onNavigate?: (page: string)
                       )}
                     </span>
                   )}
-                  Grouped by <span className="font-medium text-[#364658]">{footerGroup.label}</span>
+                  Grouped by <span className="font-medium text-[color:var(--detail-text,#364658)]">{footerGroup.label}</span>
                   <button
                     onClick={clearGrouping}
-                    className="rounded px-1.5 py-0.5 text-[12px] font-medium text-[#3D8BD0] transition-colors hover:bg-[#EBF5FF] hover:text-[#2F7AB8]"
+                    className="rounded px-1.5 py-0.5 text-[12px] font-medium text-[color:var(--page-link-color,#3D8BD0)] transition-colors hover:bg-[color:var(--detail-pill-bg,#EBF5FF)] hover:text-[color:var(--page-link-color,#2F7AB8)]"
                   >
                     Clear
                   </button>

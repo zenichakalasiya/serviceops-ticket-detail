@@ -11,26 +11,26 @@ import type { BomType } from './bomData';
  * another select to the toolbar. */
 
 const ORIGIN_STYLE: Record<string, { bg: string; text: string }> = {
-  'Open-source': { bg: '#ECFDF3', text: '#22A06B' },
-  Proprietary: { bg: '#EFF6FF', text: '#3D8BD0' },
-  'Third-party': { bg: '#FEF7E6', text: '#D97706' },
+  'Open-source': { bg: 'var(--detail-tag-success-bg,#ECFDF3)', text: 'var(--green-60,#22A06B)' },
+  Proprietary: { bg: 'var(--detail-pill-bg,#EFF6FF)', text: 'var(--detail-accent,#3D8BD0)' },
+  'Third-party': { bg: 'var(--detail-tag-warning-bg,#FEF7E6)', text: 'var(--orange-50,#D97706)' },
 };
 const COMPLIANCE_STYLE: Record<string, { bg: string; text: string }> = {
-  Compliant: { bg: '#ECFDF3', text: '#22A06B' },
-  Deprecated: { bg: '#FEF7E6', text: '#D97706' },
-  'Quantum-vulnerable': { bg: '#FEF3F2', text: '#DC2626' },
+  Compliant: { bg: 'var(--detail-tag-success-bg,#ECFDF3)', text: 'var(--green-60,#22A06B)' },
+  Deprecated: { bg: 'var(--detail-tag-warning-bg,#FEF7E6)', text: 'var(--orange-50,#D97706)' },
+  'Quantum-vulnerable': { bg: 'var(--detail-tag-danger-bg,#FEF3F2)', text: 'var(--detail-tag-danger-text,#DC2626)' },
 };
 /** What this version did to a component — the listing leads with these before the unchanged bulk. */
 const CHANGE_STYLE: Record<string, { bg: string; text: string }> = {
-  Added: { bg: '#ECFDF3', text: '#22A06B' },
-  Updated: { bg: '#FEF7E6', text: '#D97706' },
-  Removed: { bg: '#FEF3F2', text: '#DC2626' },
-  Unchanged: { bg: '#F1F5F9', text: '#64748B' },
+  Added: { bg: 'var(--detail-tag-success-bg,#ECFDF3)', text: 'var(--green-60,#22A06B)' },
+  Updated: { bg: 'var(--detail-tag-warning-bg,#FEF7E6)', text: 'var(--orange-50,#D97706)' },
+  Removed: { bg: 'var(--detail-tag-danger-bg,#FEF3F2)', text: 'var(--detail-tag-danger-text,#DC2626)' },
+  Unchanged: { bg: 'var(--detail-segment-active-bg,#F1F5F9)', text: 'var(--detail-text-secondary,#64748B)' },
 };
 const CHANGE_ORDER: Record<string, number> = { Added: 0, Updated: 1, Removed: 2, Unchanged: 3 };
 
 function TintPill({ value, map }: { value: string; map: Record<string, { bg: string; text: string }> }) {
-  const s = map[value] ?? { bg: '#F1F5F9', text: '#64748B' };
+  const s = map[value] ?? { bg: 'var(--detail-segment-active-bg,#F1F5F9)', text: 'var(--detail-text-secondary,#64748B)' };
   return (
     <span className="inline-block rounded-sm px-2 py-0.5 text-[12px] font-medium" style={{ backgroundColor: s.bg, color: s.text }}>
       {value}
@@ -250,23 +250,23 @@ export function BomComponentsPanel({
 
   return (
     <div className="fixed inset-0 z-[9999] flex items-center justify-end bg-black/50">
-      <div className="flex h-full w-[1240px] max-w-[96vw] flex-col bg-white shadow-xl">
+      <div className="flex h-full w-[1240px] max-w-[96vw] flex-col bg-[color:var(--page-background-color,#fff)] shadow-xl">
         {/* Header */}
-        <div className="flex items-center justify-between gap-3 border-b border-[#DFE5ED] px-5 py-3">
+        <div className="flex items-center justify-between gap-3 border-b border-[color:var(--detail-border,#DFE5ED)] px-5 py-3">
           <div className="min-w-0">
-            <h3 className="text-[16px] font-semibold text-[#364658]">{title}</h3>
-            <p className="mt-0.5 text-[13px] text-[#7B8FA5]">
+            <h3 className="text-[16px] font-semibold text-[color:var(--detail-text,#364658)]">{title}</h3>
+            <p className="mt-0.5 text-[13px] text-[color:var(--detail-text-muted,#7B8FA5)]">
               {bomCiId(endpointId)} · {hostName} · {productLabel} · {type} v{version} · {format}
             </p>
           </div>
-          <button onClick={onClose} className="flex size-8 flex-shrink-0 items-center justify-center rounded text-[#7B8FA5] transition-colors hover:bg-[#F3F4F6] hover:text-[#364658]">
+          <button onClick={onClose} className="flex size-8 flex-shrink-0 items-center justify-center rounded text-[color:var(--detail-text-muted,#7B8FA5)] transition-colors hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)] hover:text-[color:var(--detail-text,#364658)]">
             <X size={18} />
           </button>
         </div>
 
         {/* What this version changed. The tab is the first cut a reviewer makes — "show me only
             what came in" — so it sits above the search rather than inside it. */}
-        <div className="flex items-center gap-2.5 border-b border-[#EEF2F6] px-5">
+        <div className="flex items-center gap-2.5 border-b border-[color:var(--detail-border-soft,#EEF2F6)] px-5">
           {shownTabs.map((t) => {
             const n = tabCount(t);
             const on = tab === t;
@@ -280,14 +280,14 @@ export function BomComponentsPanel({
                 title={t === 'CVEs' ? `${n} component${n === 1 ? '' : 's'} carrying ${totalCves} CVE${totalCves === 1 ? '' : 's'}` : undefined}
                 className={`flex items-center gap-1.5 border-b-2 px-2 py-3 text-[13px] transition-colors ${
                   on
-                    ? 'border-[#3D8BD0] font-medium text-[#3D8BD0]'
-                    : 'border-transparent text-[#64748B] hover:border-[#CBD5E1] hover:bg-[#F9FAFB]'
+                    ? 'border-[color:var(--detail-accent,#3D8BD0)] font-medium text-[color:var(--detail-accent,#3D8BD0)]'
+                    : 'border-transparent text-[color:var(--detail-text-secondary,#64748B)] hover:border-[color:var(--detail-border,#CBD5E1)] hover:bg-[color:var(--detail-surface,#F9FAFB)]'
                 }`}
               >
-                {t === 'CVEs' && <ShieldAlert size={13} className={risk ? 'text-[#DC2626]' : 'text-[#9CA3AF]'} />}
+                {t === 'CVEs' && <ShieldAlert size={13} className={risk ? 'text-[color:var(--detail-tag-danger-text,#DC2626)]' : 'text-[color:var(--detail-text-faint,#9CA3AF)]'} />}
                 {t}
                 <span className={`rounded-sm px-1.5 py-px text-[11px] font-semibold ${
-                  risk ? 'bg-[#FEF3F2] text-[#DC2626]' : on ? 'bg-[#EBF5FF] text-[#3D8BD0]' : 'bg-[#F1F5F9] text-[#64748B]'
+                  risk ? 'bg-[color:var(--detail-tag-danger-bg,#FEF3F2)] text-[color:var(--detail-tag-danger-text,#DC2626)]' : on ? 'bg-[color:var(--detail-pill-bg,#EBF5FF)] text-[color:var(--detail-accent,#3D8BD0)]' : 'bg-[color:var(--detail-segment-active-bg,#F1F5F9)] text-[color:var(--detail-text-secondary,#64748B)]'
                 }`}>{n}</span>
               </button>
             );
@@ -299,51 +299,51 @@ export function BomComponentsPanel({
           <div className="relative flex-1">
             <div
               onClick={() => { if (!builder) setBuilder({}); }}
-              className={`flex min-h-8 w-full cursor-text flex-wrap items-center gap-1.5 rounded border bg-white px-2.5 py-1 transition-colors ${
-                builder ? 'border-[#3D8BD0] ring-1 ring-[#3D8BD0]' : 'border-[#d1d5db]'
+              className={`flex min-h-8 w-full cursor-text flex-wrap items-center gap-1.5 rounded border bg-[color:var(--page-background-color,#fff)] px-2.5 py-1 transition-colors ${
+                builder ? 'border-[color:var(--detail-accent,#3D8BD0)] ring-1 ring-[color:var(--detail-accent,#3D8BD0)]' : 'border-[color:var(--detail-border,#d1d5db)]'
               }`}
             >
               {conditions.map((c, i) => (
-                <span key={i} className="inline-flex items-center gap-1 rounded-sm bg-[#EBF5FF] px-1.5 py-0.5 text-[12px] text-[#3D8BD0]">
+                <span key={i} className="inline-flex items-center gap-1 rounded-sm bg-[color:var(--detail-pill-bg,#EBF5FF)] px-1.5 py-0.5 text-[12px] text-[color:var(--detail-accent,#3D8BD0)]">
                   <span className="font-medium">{c.field}</span>
-                  <span className="text-[#7B8FA5]">{c.op}</span>
+                  <span className="text-[color:var(--detail-text-muted,#7B8FA5)]">{c.op}</span>
                   <span className="font-medium">{c.value}</span>
                   <button
                     onClick={(e) => { e.stopPropagation(); setConditions((p) => p.filter((_, j) => j !== i)); }}
-                    className="text-[#3D8BD0]/70 hover:text-[#DC2626]"
+                    className="text-[color:var(--page-link-color,#3D8BD0)]/70 hover:text-[color:var(--detail-tag-danger-text,#DC2626)]"
                   ><X size={12} /></button>
                 </span>
               ))}
               {conditions.length === 0 && !builder && (
-                <span className="text-[13px] text-[#9ca3af]">Select field to search...</span>
+                <span className="text-[13px] text-[color:var(--detail-text-faint,#9ca3af)]">Select field to search...</span>
               )}
               {builder && (
-                <span className="inline-flex items-center gap-1 text-[13px] text-[#364658]">
+                <span className="inline-flex items-center gap-1 text-[13px] text-[color:var(--detail-text,#364658)]">
                   {builder.field && <span className="font-medium">{builder.field}</span>}
-                  {builder.field && <ChevronRight size={13} className="text-[#9CA3AF]" />}
-                  {builder.op && <span className="text-[#7B8FA5]">{builder.op}</span>}
-                  {builder.op && <ChevronRight size={13} className="text-[#9CA3AF]" />}
+                  {builder.field && <ChevronRight size={13} className="text-[color:var(--detail-text-faint,#9CA3AF)]" />}
+                  {builder.op && <span className="text-[color:var(--detail-text-muted,#7B8FA5)]">{builder.op}</span>}
+                  {builder.op && <ChevronRight size={13} className="text-[color:var(--detail-text-faint,#9CA3AF)]" />}
                 </span>
               )}
-              <Search className="ml-auto flex-shrink-0 text-[#9ca3af]" size={16} />
+              <Search className="ml-auto flex-shrink-0 text-[color:var(--detail-text-faint,#9ca3af)]" size={16} />
             </div>
 
             {/* Three-step popup: field → operator → value */}
             {builder && (
               <>
                 <div className="fixed inset-0 z-40" onClick={() => { setBuilder(null); setValueQuery(''); }} />
-                <div className="absolute left-0 top-full z-50 mt-1 w-[320px] rounded-lg border border-[#DFE5ED] bg-white py-1 shadow-lg">
+                <div className="absolute left-0 top-full z-50 mt-1 w-[320px] rounded-lg border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--dropdown-background,#fff)] py-1 shadow-lg">
                   {!builder.field && (
                     <>
-                      <div className="px-3 pb-1 pt-2 text-[11px] font-semibold uppercase tracking-wide text-[#7B8FA5]">Filter by field</div>
+                      <div className="px-3 pb-1 pt-2 text-[11px] font-semibold uppercase tracking-wide text-[color:var(--detail-text-muted,#7B8FA5)]">Filter by field</div>
                       <div className="max-h-[300px] overflow-y-auto">
                         {fieldNames.map((f) => (
                           <button
                             key={f}
                             onClick={() => setBuilder({ field: f })}
-                            className="flex w-full items-center justify-between gap-2 px-3 py-2 text-left text-[13px] text-[#364658] transition-colors hover:bg-[#F9FAFB]"
+                            className="flex w-full items-center justify-between gap-2 px-3 py-2 text-left text-[13px] text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F9FAFB)]"
                           >
-                            {f}<ChevronRight size={14} className="text-[#9CA3AF]" />
+                            {f}<ChevronRight size={14} className="text-[color:var(--detail-text-faint,#9CA3AF)]" />
                           </button>
                         ))}
                       </div>
@@ -352,14 +352,14 @@ export function BomComponentsPanel({
 
                   {builder.field && !builder.op && (
                     <>
-                      <div className="px-3 pb-1 pt-2 text-[11px] font-semibold uppercase tracking-wide text-[#7B8FA5]">Operator</div>
+                      <div className="px-3 pb-1 pt-2 text-[11px] font-semibold uppercase tracking-wide text-[color:var(--detail-text-muted,#7B8FA5)]">Operator</div>
                       {OPERATORS.map((op) => (
                         <button
                           key={op}
                           onClick={() => { setBuilder({ ...builder, op }); setValueQuery(''); setTimeout(() => valueInputRef.current?.focus(), 0); }}
-                          className="flex w-full items-center justify-between gap-2 px-3 py-2 text-left text-[13px] text-[#364658] transition-colors hover:bg-[#F9FAFB]"
+                          className="flex w-full items-center justify-between gap-2 px-3 py-2 text-left text-[13px] text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F9FAFB)]"
                         >
-                          {op}<ChevronRight size={14} className="text-[#9CA3AF]" />
+                          {op}<ChevronRight size={14} className="text-[color:var(--detail-text-faint,#9CA3AF)]" />
                         </button>
                       ))}
                     </>
@@ -367,7 +367,7 @@ export function BomComponentsPanel({
 
                   {builder.field && builder.op && (
                     <>
-                      <div className="px-3 pb-1 pt-2 text-[11px] font-semibold uppercase tracking-wide text-[#7B8FA5]">Value</div>
+                      <div className="px-3 pb-1 pt-2 text-[11px] font-semibold uppercase tracking-wide text-[color:var(--detail-text-muted,#7B8FA5)]">Value</div>
                       <div className="px-3 pb-2">
                         <input
                           ref={valueInputRef}
@@ -376,7 +376,7 @@ export function BomComponentsPanel({
                           onChange={(e) => setValueQuery(e.target.value)}
                           onKeyDown={(e) => { if (e.key === 'Enter') addCondition(valueQuery); }}
                           placeholder={isListOperator(builder.op) ? 'Search values...' : 'Type a value, then Enter'}
-                          className="h-8 w-full rounded border border-[#E5E7EB] bg-[#F9FAFB] px-3 text-[13px] text-[#364658] placeholder:text-[#9CA3AF] focus:border-transparent focus:outline-none focus:ring-2 focus:ring-[#3D8BD0]"
+                          className="h-8 w-full rounded border border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--detail-surface,#F9FAFB)] px-3 text-[13px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:border-transparent focus:outline-none focus:ring-2 focus:ring-[color:var(--detail-accent,#3D8BD0)]"
                         />
                       </div>
                       {isListOperator(builder.op) && (
@@ -387,14 +387,14 @@ export function BomComponentsPanel({
                               <button
                                 key={v}
                                 onClick={() => addCondition(v)}
-                                className="flex w-full items-center justify-between gap-2 px-3 py-2 text-left text-[13px] text-[#364658] transition-colors hover:bg-[#F9FAFB]"
+                                className="flex w-full items-center justify-between gap-2 px-3 py-2 text-left text-[13px] text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F9FAFB)]"
                               >
                                 <span className="truncate">{v}</span>
                                 <Check size={14} className="flex-shrink-0 text-transparent" />
                               </button>
                             ))}
                           {valuesFor(builder.field).filter((v) => !valueQuery.trim() || v.toLowerCase().includes(valueQuery.trim().toLowerCase())).length === 0 && (
-                            <div className="px-3 py-3 text-center text-[13px] text-[#9CA3AF]">No matching values</div>
+                            <div className="px-3 py-3 text-center text-[13px] text-[color:var(--detail-text-faint,#9CA3AF)]">No matching values</div>
                           )}
                         </div>
                       )}
@@ -408,19 +408,19 @@ export function BomComponentsPanel({
           {conditions.length > 0 && (
             <button
               onClick={() => setConditions([])}
-              className="inline-flex h-8 flex-shrink-0 items-center gap-1.5 rounded border border-[#DFE5ED] bg-white px-2.5 text-[13px] font-medium text-[#364658] transition-colors hover:bg-[#F5F7FA]"
+              className="inline-flex h-8 flex-shrink-0 items-center gap-1.5 rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-2.5 text-[13px] font-medium text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]"
             >
-              <Filter size={14} className="text-[#7B8FA5]" /> Clear all
+              <Filter size={14} className="text-[color:var(--detail-text-muted,#7B8FA5)]" /> Clear all
             </button>
           )}
-          <button className="flex size-8 flex-shrink-0 items-center justify-center rounded border border-[#DFE5ED] bg-white text-[#7B8FA5] transition-colors hover:bg-[#F5F7FA] hover:text-[#364658]" title="Columns">
+          <button className="flex size-8 flex-shrink-0 items-center justify-center rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text-muted,#7B8FA5)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)] hover:text-[color:var(--detail-text,#364658)]" title="Columns">
             <Columns3 size={16} />
           </button>
           {/* Export sits with the controls that decide WHAT gets exported — the tab, the search
               and the selection — rather than up in the title bar away from all of them. */}
           <button
             onClick={() => toast.success(`${exportCount} ${noun} exported`)}
-            className="inline-flex h-8 flex-shrink-0 items-center gap-1.5 rounded bg-[#3D8BD0] px-3 text-[13px] font-medium text-white transition-colors hover:bg-[#3479b5]"
+            className="inline-flex h-8 flex-shrink-0 items-center gap-1.5 rounded bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] px-3 text-[13px] font-medium text-[color:var(--on-fill,#fff)] transition-colors hover:bg-[color:var(--primary-button-hover-bg,#3479b5)] hover:[--on-fill:var(--primary-button-text,#fff)]"
           >
             <Download size={15} /> {exportLabel}
           </button>
@@ -428,11 +428,11 @@ export function BomComponentsPanel({
 
         {/* Selection bar */}
         {selected.size > 0 && (
-          <div className="mx-5 mb-3 flex items-center gap-3 rounded border border-[#E3E8EF] bg-white px-3.5 py-2 text-[13px]">
-            <span className="inline-flex h-[22px] min-w-[22px] items-center justify-center rounded-md bg-[#EAF2FB] px-1.5 text-[12px] font-semibold tabular-nums text-[#3D8BD0]">{selected.size}</span>
-            <span className="text-[#64748B]">{selected.size === 1 ? 'record' : 'records'} selected</span>
-            <span className="h-4 w-px bg-[#E3E8EF]" />
-            <button onClick={() => setSelected(new Set())} className="text-[12px] font-medium text-[#3D8BD0] hover:underline">Unselect all</button>
+          <div className="mx-5 mb-3 flex items-center gap-3 rounded border border-[color:var(--detail-border,#E3E8EF)] bg-[color:var(--page-background-color,#fff)] px-3.5 py-2 text-[13px]">
+            <span className="inline-flex h-[22px] min-w-[22px] items-center justify-center rounded-md bg-[color:var(--detail-pill-bg,#EAF2FB)] px-1.5 text-[12px] font-semibold tabular-nums text-[color:var(--detail-accent,#3D8BD0)]">{selected.size}</span>
+            <span className="text-[color:var(--detail-text-secondary,#64748B)]">{selected.size === 1 ? 'record' : 'records'} selected</span>
+            <span className="h-4 w-px bg-[color:var(--neutral-lighter,#E3E8EF)]" />
+            <button onClick={() => setSelected(new Set())} className="text-[12px] font-medium text-[color:var(--page-link-color,#3D8BD0)] hover:underline">Unselect all</button>
           </div>
         )}
 
@@ -440,7 +440,7 @@ export function BomComponentsPanel({
         <div className="min-h-0 flex-1 overflow-auto px-5">
           {/* SBOM carries a long PURL column, so it needs more room than the other two. */}
           <table className={`w-full ${type === 'SBOM' ? 'min-w-[1320px]' : 'min-w-[1180px]'}`}>
-            <thead className="sticky top-0 z-10 border-b border-[#e5e7eb] bg-white">
+            <thead className="sticky top-0 z-10 border-b border-[color:var(--detail-border,#e5e7eb)] bg-[color:var(--page-background-color,#fff)]">
               <tr>
                 <th className="w-[40px] px-4 py-2.5 text-left">
                   <input
@@ -454,43 +454,43 @@ export function BomComponentsPanel({
                         return n;
                       });
                     }}
-                    className="h-3.5 w-3.5 cursor-pointer rounded border-[#d1d5db] text-[#3D8BD0] focus:ring-[#3D8BD0] focus:ring-offset-0"
+                    className="h-3.5 w-3.5 cursor-pointer rounded border-[color:var(--detail-border,#d1d5db)] text-[color:var(--detail-accent,#3D8BD0)] focus:ring-[color:var(--detail-accent,#3D8BD0)] focus:ring-offset-0"
                   />
                 </th>
                 {headers.map((h) => (
-                  <th key={h} className="whitespace-nowrap px-4 py-2.5 text-left text-[12px] font-semibold tracking-wider text-[#364658]">{h}</th>
+                  <th key={h} className="whitespace-nowrap px-4 py-2.5 text-left text-[12px] font-semibold tracking-wider text-[color:var(--detail-text,#364658)]">{h}</th>
                 ))}
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#e5e7eb] bg-white">
+            <tbody className="divide-y divide-[color:var(--detail-border,#e5e7eb)] bg-[color:var(--page-background-color,#fff)]">
               {pageRows.length === 0 ? (
-                <tr><td colSpan={headers.length + 1} className="px-4 py-12 text-center text-[13px] text-[#9CA3AF]">No {noun} match your filters.</td></tr>
+                <tr><td colSpan={headers.length + 1} className="px-4 py-12 text-center text-[13px] text-[color:var(--detail-text-faint,#9CA3AF)]">No {noun} match your filters.</td></tr>
               ) : pageRows.map((r) => (
-                <tr key={r.id} className="transition-colors hover:bg-[#f9fafb]">
+                <tr key={r.id} className="transition-colors hover:bg-[color:var(--detail-surface,#f9fafb)]">
                   <td className="px-4 py-3">
                     <input
                       type="checkbox"
                       checked={selected.has(r.id)}
                       onChange={(e) => toggleRow(r.id, e.target.checked)}
-                      className="h-3.5 w-3.5 cursor-pointer rounded border-[#d1d5db] text-[#3D8BD0] focus:ring-[#3D8BD0] focus:ring-offset-0"
+                      className="h-3.5 w-3.5 cursor-pointer rounded border-[color:var(--detail-border,#d1d5db)] text-[color:var(--detail-accent,#3D8BD0)] focus:ring-[color:var(--detail-accent,#3D8BD0)] focus:ring-offset-0"
                     />
                   </td>
                   {r.cells.map((c, ci) => (
-                    <td key={ci} className="whitespace-nowrap px-4 py-3 text-[12px] text-[#364658]">
+                    <td key={ci} className="whitespace-nowrap px-4 py-3 text-[12px] text-[color:var(--detail-text,#364658)]">
                       {typeof c === 'string' ? (
                         <span
-                          className={`block max-w-[300px] truncate ${r.mono.includes(ci) ? 'font-mono' : ''} ${r.link === ci ? 'text-[#3D8BD0]' : ''}`}
+                          className={`block max-w-[300px] truncate ${r.mono.includes(ci) ? 'font-mono' : ''} ${r.link === ci ? 'text-[color:var(--detail-accent,#3D8BD0)]' : ''}`}
                           title={c}
                         >{c}</span>
                       ) : 'cves' in c ? (
                         c.cves.length ? (
                           <span
-                            className="inline-flex items-center gap-1 rounded-sm bg-[#FEF3F2] px-1.5 py-0.5 text-[11px] font-semibold text-[#DC2626]"
+                            className="inline-flex items-center gap-1 rounded-sm bg-[color:var(--detail-tag-danger-bg,#FEF3F2)] px-1.5 py-0.5 text-[11px] font-semibold text-[color:var(--detail-tag-danger-text,#DC2626)]"
                             title={c.cves.join(', ')}
                           >
                             <ShieldAlert size={11} />{c.cves.length} CVE
                           </span>
-                        ) : <span className="text-[12px] text-[#9ca3af]">—</span>
+                        ) : <span className="text-[12px] text-[color:var(--detail-text-faint,#9ca3af)]">—</span>
                       ) : (
                         <TintPill value={c.pill} map={c.map} />
                       )}
@@ -503,8 +503,8 @@ export function BomComponentsPanel({
         </div>
 
         {/* Footer note + pagination */}
-        <div className="border-t border-[#E5E7EB] bg-white">
-          <div className="px-5 pt-2 text-[12px] text-[#7B8FA5]">
+        <div className="border-t border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)]">
+          <div className="px-5 pt-2 text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">
             Showing {filtered.length} of {rows.length} {noun} for {productLabel}
             {type === 'SBOM' && ' · captures the CERT-In minimum elements (supplier, license, origin, direct + transitive dependencies, hash).'}
             {type === 'CBOM' && ' · algorithms, keys and certificates in use, with post-quantum posture.'}

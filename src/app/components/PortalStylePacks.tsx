@@ -220,14 +220,14 @@ function RoleEditor({ p, role }: { p: PackProps; role: TypeRole }) {
   };
 
   return (
-    <div className="mt-3 rounded border border-[#F0F2F5] first:mt-0">
+    <div className="mt-3 rounded border border-[color:var(--detail-border-soft,#F0F2F5)] first:mt-0">
       <button onClick={() => setOpen((o) => !o)} className="flex w-full items-center gap-2 px-3 py-2 text-left">
-        <span className="text-[12px] font-medium text-[#364658]">{ROLE_LABEL[role]}</span>
+        <span className="text-[12px] font-medium text-[color:var(--detail-text,#364658)]">{ROLE_LABEL[role]}</span>
         {own && <Badge>Overridden</Badge>}
-        <span className="ml-auto text-[11px] text-[#9CA3AF]">{open ? 'Hide' : 'Edit'}</span>
+        <span className="ml-auto text-[11px] text-[color:var(--detail-text-faint,#9CA3AF)]">{open ? 'Hide' : 'Edit'}</span>
       </button>
       {open && (
-        <div className="border-t border-[#F0F2F5] px-3 pb-3">
+        <div className="border-t border-[color:var(--detail-border-soft,#F0F2F5)] px-3 pb-3">
           {/* ⚠️ Typeface defaults to Inherit and must STAY there. A per-widget face is an escape
               hatch for one line, not a way to build a page in six fonts — portal-wide type is a
               Theme decision, which is where the helper points. */}
@@ -246,7 +246,7 @@ function RoleEditor({ p, role }: { p: PackProps; role: TypeRole }) {
           {rf('maxLines', 'Max lines', (v, set) => <NumberField value={v as number} onChange={set} min={0} max={10} />, '0 = no clamp.')}
           <button
             onClick={() => p.replaceStyle(p.id, revertRole(p.styles[p.id], role))}
-            className="mt-3 text-[12px] font-medium text-[#3D8BD0] hover:underline"
+            className="mt-3 text-[12px] font-medium text-[color:var(--page-link-color,#3D8BD0)] hover:underline"
           >Revert this role to inherited</button>
         </div>
       )}
@@ -314,7 +314,7 @@ export const P5_Media: StylePack = {
                 onClick={() => set(f)}
                 title={f}
                 className={`size-6 rounded border transition-colors ${
-                  v === f ? 'border-[#3D8BD0] bg-[#3D8BD0]' : 'border-[#DFE5ED] bg-white hover:border-[#3D8BD0]'
+                  v === f ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)]' : 'border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] hover:border-[color:var(--detail-accent,#3D8BD0)]'
                 }`}
               />
             ))}
@@ -371,11 +371,11 @@ export function IconBoxBlock(p: PackProps) {
   return (
     <>
       <div className="mt-4 flex items-center justify-between gap-3 first:mt-0">
-        <span className="text-[13px] text-[#364658]">Icon colour</span>
+        <span className="text-[13px] text-[color:var(--detail-text,#364658)]">Icon colour</span>
         <span className="w-[176px]"><ColorField value={String(own.iconColor ?? rest.color)} onChange={(v) => set({ iconColor: v })} modes={pair('iconColor', rest.color)} /></span>
       </div>
       <div className="mt-3 flex items-center justify-between gap-3">
-        <span className="text-[13px] text-[#364658]">Background</span>
+        <span className="text-[13px] text-[color:var(--detail-text,#364658)]">Background</span>
         <span className="w-[176px]"><ColorField value={String(own.iconFill ?? rest.bg)} onChange={(v) => set({ iconFill: v })} modes={pair('iconFill', rest.bg)} /></span>
       </div>
       <RadiusRow value={Number(own.iconRadius ?? rest.radius)} onChange={(x) => set({ iconRadius: x })} />

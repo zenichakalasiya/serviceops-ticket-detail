@@ -21,9 +21,9 @@ const STAGES: Stage[] = [
     label: 'Submitted',
     icon: (s) => <LogIn style={{ width: s, height: s }} />,
     options: [
-      { label: 'Requested', color: '#3D8BD0' },
-      { label: 'Accepted', color: '#22A06B' },
-      { label: 'Rejected', color: '#E5484D' },
+      { label: 'Requested', color: 'var(--blue-40,#3D8BD0)' },
+      { label: 'Accepted', color: 'var(--green-60,#22A06B)' },
+      { label: 'Rejected', color: 'var(--red-50,#E5484D)' },
     ],
     completedLabel: 'Accepted',
   },
@@ -32,10 +32,10 @@ const STAGES: Stage[] = [
     label: 'Planning',
     icon: (s) => <ClipboardList style={{ width: s, height: s }} />,
     options: [
-      { label: 'In Progress', color: '#F59E0B' },
+      { label: 'In Progress', color: 'var(--yellow-60,#F59E0B)' },
       { label: 'Pre Approved', color: '#9CA3AF' },
-      { label: 'Cancelled', color: '#E5484D' },
-      { label: 'Completed', color: '#22A06B' },
+      { label: 'Cancelled', color: 'var(--red-50,#E5484D)' },
+      { label: 'Completed', color: 'var(--green-60,#22A06B)' },
     ],
     completedLabel: 'Completed',
   },
@@ -44,9 +44,9 @@ const STAGES: Stage[] = [
     label: 'Approval',
     icon: (s) => <FileCheck style={{ width: s, height: s }} />,
     options: [
-      { label: 'Pending', color: '#F59E0B' },
-      { label: 'Approved', color: '#22A06B' },
-      { label: 'Rejected', color: '#E5484D' },
+      { label: 'Pending', color: 'var(--yellow-60,#F59E0B)' },
+      { label: 'Approved', color: 'var(--green-60,#22A06B)' },
+      { label: 'Rejected', color: 'var(--red-50,#E5484D)' },
     ],
     completedLabel: 'Approved',
   },
@@ -55,10 +55,10 @@ const STAGES: Stage[] = [
     label: 'Implementation',
     icon: (s) => <Wrench style={{ width: s, height: s }} />,
     options: [
-      { label: 'In Progress', color: '#F59E0B' },
-      { label: 'Build', color: '#8B5CF6' },
-      { label: 'Deployment', color: '#F97316' },
-      { label: 'Completed', color: '#22A06B' },
+      { label: 'In Progress', color: 'var(--yellow-60,#F59E0B)' },
+      { label: 'Build', color: 'var(--purple-60,#8B5CF6)' },
+      { label: 'Deployment', color: 'var(--orange-65,#F97316)' },
+      { label: 'Completed', color: 'var(--green-60,#22A06B)' },
     ],
     completedLabel: 'Completed',
   },
@@ -67,10 +67,10 @@ const STAGES: Stage[] = [
     label: 'In Review',
     icon: (s) => <ScanSearch style={{ width: s, height: s }} />,
     options: [
-      { label: 'In Progress', color: '#F59E0B' },
-      { label: 'Testing', color: '#22A06B' },
-      { label: 'Failed', color: '#E5484D' },
-      { label: 'Passed', color: '#22A06B' },
+      { label: 'In Progress', color: 'var(--yellow-60,#F59E0B)' },
+      { label: 'Testing', color: 'var(--green-60,#22A06B)' },
+      { label: 'Failed', color: 'var(--red-50,#E5484D)' },
+      { label: 'Passed', color: 'var(--green-60,#22A06B)' },
     ],
     completedLabel: 'Passed',
   },
@@ -80,7 +80,7 @@ const STAGES: Stage[] = [
     icon: (s) => <CheckCheck style={{ width: s, height: s }} />,
     options: [
       { label: 'Closed', color: '#6B7280' },
-      { label: 'Cancelled', color: '#E5484D' },
+      { label: 'Cancelled', color: 'var(--red-50,#E5484D)' },
     ],
     completedLabel: 'Closed',
   },
@@ -110,7 +110,7 @@ export function ChangeStagesBar({ status, drawerWidth = 1546 }: ChangeStagesBarP
   const subCls = compact ? 'text-[10px]' : 'text-[11px]';
 
   const activeStage = STAGES[activeIndex];
-  const activeColor = activeStage?.options.find(o => o.label === subStatus)?.color || '#F59E0B';
+  const activeColor = activeStage?.options.find(o => o.label === subStatus)?.color || 'var(--yellow-60,#F59E0B)';
 
   const clipFor = (i: number, last: boolean) => {
     if (i === 0) return `polygon(0 0, calc(100% - ${D}px) 0, 100% 50%, calc(100% - ${D}px) 100%, 0 100%)`;
@@ -119,15 +119,15 @@ export function ChangeStagesBar({ status, drawerWidth = 1546 }: ChangeStagesBarP
   };
 
   return (
-    <div className={`bg-white border-b border-[#e5e7eb] px-4 ${compact ? 'py-2.5' : 'py-3'}`}>
+    <div className={`bg-[color:var(--page-background-color,#fff)] border-b border-[color:var(--detail-border,#e5e7eb)] px-4 ${compact ? 'py-2.5' : 'py-3'}`}>
       <div className="flex items-start">
         {STAGES.map((stage, i) => {
           const isCompleted = i < activeIndex;
           const isActive = i === activeIndex;
           const isLast = i === STAGES.length - 1;
 
-          const bg = isCompleted ? '#E6F6EF' : isActive ? '#3D8BD0' : '#EEF2F6';
-          const fg = isCompleted ? '#1F8A5B' : isActive ? '#FFFFFF' : '#9CA3AF';
+          const bg = isCompleted ? 'var(--detail-tag-success-bg,#E6F6EF)' : isActive ? 'var(--primary-button-bg,#3D8BD0)' : 'var(--detail-segment-active-bg,#EEF2F6)';
+          const fg = isCompleted ? 'var(--green-70,#1F8A5B)' : isActive ? 'var(--primary-button-text,#FFFFFF)' : 'var(--detail-text-faint,#9CA3AF)';
 
           return (
             <div

@@ -1,4 +1,4 @@
-/* VENDORED from the upstream prototype (ronak-patel-motadata/ServiceOps-Ticket-Detail-, Oct 2026 sync).
+/* VENDORED from the upstream prototype (ronak-patel-motadata/ServiceOps-Ticket-Detail-, refreshed to f8e6271 on 27 Nov 2026).
    Used ONLY by the detail pages and listings brought in from upstream — this project's own detail
    pages keep their own version in ../. Do not edit to change our pages; edit ../ instead. */
 import React, { useState, useRef, useLayoutEffect } from 'react';
@@ -53,7 +53,7 @@ export function HeaderKpiRow({ items }: { items: HeaderKpiItem[] }) {
 
   const visible = items.slice(0, visibleCount);
   const overflow = items.slice(visibleCount);
-  const sep = <span className="h-3 w-px bg-[#E5E7EB] flex-shrink-0" />;
+  const sep = <span className="h-3 w-px bg-[color:var(--neutral-lighter,#E5E7EB)] flex-shrink-0" />;
 
   return (
     <div ref={wrapRef} className="relative mt-1 w-full overflow-hidden">
@@ -80,7 +80,7 @@ export function HeaderKpiRow({ items }: { items: HeaderKpiItem[] }) {
             {sep}
             <Tooltip>
               <TooltipTrigger asChild>
-                <span className="inline-flex cursor-default items-center rounded bg-[#3D8BD0]/10 px-1.5 py-0.5 text-[11px] font-semibold text-[#3D8BD0] flex-shrink-0">
+                <span className="inline-flex cursor-default items-center rounded bg-[color:var(--primary-button-bg,#3D8BD0)]/10 px-1.5 py-0.5 text-[11px] font-semibold text-[color:var(--detail-accent,#3D8BD0)] flex-shrink-0">
                   +{overflow.length}
                 </span>
               </TooltipTrigger>
@@ -92,8 +92,8 @@ export function HeaderKpiRow({ items }: { items: HeaderKpiItem[] }) {
                     const value = idx >= 0 ? it.tip.slice(idx + 2) : '';
                     return (
                       <div key={it.key} className="whitespace-nowrap text-[12px]">
-                        <span className="text-white/75">{label}:</span>
-                        {value && <span className="ml-1.5 font-semibold text-white">{value}</span>}
+                        <span className="text-[color:var(--on-fill,#fff)]/75">{label}:</span>
+                        {value && <span className="ml-1.5 font-semibold text-[color:var(--on-fill,#fff)]">{value}</span>}
                       </div>
                     );
                   })}

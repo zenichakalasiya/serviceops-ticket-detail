@@ -23,25 +23,25 @@ export const ARCHIVED_POLICY_VIEW = 'Archived Audits';
 /* Status = where the scan RUN stands; Compliance Result = whether it passed (Zeni, 12 Nov 2026). */
 export const POLICY_STATUS_OPTIONS = [
   { label: 'Draft', color: '#94A3B8' },
-  { label: 'In Progress', color: '#3D8BD0' },
-  { label: 'Completed', color: '#22C55E' },
-  { label: 'Cancelled', color: '#F59E0B' },
+  { label: 'In Progress', color: 'var(--blue-40,#3D8BD0)' },
+  { label: 'Completed', color: 'var(--green-50,#22C55E)' },
+  { label: 'Cancelled', color: 'var(--yellow-60,#F59E0B)' },
 ];
 export const POLICY_RESULT_OPTIONS = [
-  { label: 'Compliant', color: '#22C55E' },
-  { label: 'Non-Compliant', color: '#DC2626' },
+  { label: 'Compliant', color: 'var(--green-50,#22C55E)' },
+  { label: 'Non-Compliant', color: 'var(--red-60,#DC2626)' },
 ];
 /* The four posture bands plus the state before any scan — declared ABOVE every attr list that
    names it (a module const inside a later object literal is fine; the other way round is a
    temporal-dead-zone crash esbuild does not see). */
 export const POSTURE_OPTIONS = [
-  { label: 'Secure', color: '#22C55E' },
-  { label: 'Moderate', color: '#F59E0B' },
-  { label: 'Poor', color: '#F97316' },
-  { label: 'Vulnerable', color: '#DC2626' },
+  { label: 'Secure', color: 'var(--green-50,#22C55E)' },
+  { label: 'Moderate', color: 'var(--yellow-60,#F59E0B)' },
+  { label: 'Poor', color: 'var(--orange-65,#F97316)' },
+  { label: 'Vulnerable', color: 'var(--red-60,#DC2626)' },
   { label: 'Not assessed', color: '#94A3B8' },
 ];
-const ENABLED_OPTIONS = [{ label: 'Enabled', color: '#22C55E' }, { label: 'Disabled', color: '#94A3B8' }];
+const ENABLED_OPTIONS = [{ label: 'Enabled', color: 'var(--green-50,#22C55E)' }, { label: 'Disabled', color: '#94A3B8' }];
 /* Zeni, 17 Nov 2026: a listing offers a filter ONLY for a column it shows. OS Type has no column
    on these listings, so it became OS Platform — the platforms the catalogue actually holds.
    (complianceData has no imports, so reading it here cannot create a cycle.) */
@@ -56,12 +56,12 @@ const OS_FILTER_OPTIONS = ['Linux', 'Windows'].map((label) => ({ label }));
    multi-select, so "below 50" is two ticks (25–49 + Below 25) and "80 and above" is two more.
    Every row carries its band as x_scoreBand (complianceRows / CompliancePoliciesListingPage). */
 export const SCORE_BANDS = [
-  { min: 90, label: '90 – 100%', color: '#22C55E' },
-  { min: 80, label: '80 – 89%', color: '#84CC16' },
-  { min: 70, label: '70 – 79%', color: '#F59E0B' },
-  { min: 50, label: '50 – 69%', color: '#F97316' },
-  { min: 25, label: '25 – 49%', color: '#EF4444' },
-  { min: 0, label: 'Below 25%', color: '#B91C1C' },
+  { min: 90, label: '90 – 100%', color: 'var(--green-50,#22C55E)' },
+  { min: 80, label: '80 – 89%', color: 'var(--lime-50,#84CC16)' },
+  { min: 70, label: '70 – 79%', color: 'var(--yellow-60,#F59E0B)' },
+  { min: 50, label: '50 – 69%', color: 'var(--orange-65,#F97316)' },
+  { min: 25, label: '25 – 49%', color: 'var(--red-60,#EF4444)' },
+  { min: 0, label: 'Below 25%', color: 'var(--detail-tag-danger-text,#B91C1C)' },
 ];
 export function scoreBand(score: number | null | undefined, none = 'Not scanned'): string {
   if (score === null || score === undefined || Number.isNaN(Number(score))) return none;
@@ -112,15 +112,15 @@ export const POLICY_VIEWS: TicketView[] = [
 /* ── The technician's Benchmark and Endpoints pages — read-only registers over the same
    scan results (they were the old Compliance Visualization page's Explorer tabs). ─────── */
 
-export const SCAN_STATUS_OPTIONS = [{ label: 'Success', color: '#22C55E' }, { label: 'Not reached', color: '#F59E0B' }, { label: 'Not scanned', color: '#94A3B8' }];
+export const SCAN_STATUS_OPTIONS = [{ label: 'Success', color: 'var(--green-50,#22C55E)' }, { label: 'Not reached', color: 'var(--yellow-60,#F59E0B)' }, { label: 'Not scanned', color: '#94A3B8' }];
 const SEVERITY_OPTIONS = [
-  { label: 'Critical', color: '#DC2626' }, { label: 'High', color: '#F97316' }, { label: 'Medium', color: '#F59E0B' },
-  { label: 'Low', color: '#22C55E' }, { label: 'Info', color: '#3D8BD0' },
+  { label: 'Critical', color: 'var(--red-60,#DC2626)' }, { label: 'High', color: 'var(--orange-65,#F97316)' }, { label: 'Medium', color: 'var(--yellow-60,#F59E0B)' },
+  { label: 'Low', color: 'var(--green-50,#22C55E)' }, { label: 'Info', color: 'var(--detail-accent,#3D8BD0)' },
 ];
 const RULE_PROFILE_OPTIONS = [{ label: 'L1' }, { label: 'L2' }];
-const RESULT_OPTIONS = [{ label: 'Failing', color: '#DC2626' }, { label: 'All passing', color: '#22C55E' }, { label: 'Not checked', color: '#94A3B8' }];
+const RESULT_OPTIONS = [{ label: 'Failing', color: 'var(--red-60,#DC2626)' }, { label: 'All passing', color: 'var(--green-50,#22C55E)' }, { label: 'Not checked', color: '#94A3B8' }];
 
-const IN_USE_OPTIONS = [{ label: 'In use', color: '#22C55E' }, { label: 'Unused', color: '#94A3B8' }];
+const IN_USE_OPTIONS = [{ label: 'In use', color: 'var(--green-50,#22C55E)' }, { label: 'Unused', color: '#94A3B8' }];
 
 /* Benchmark — one row per benchmark in the catalogue, scored from the policies that run it. */
 export const VIZ_BENCHMARK_FILTER_ATTRS: Attr[] = [

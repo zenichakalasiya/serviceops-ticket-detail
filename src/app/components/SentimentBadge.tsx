@@ -7,11 +7,11 @@ import { Tooltip, TooltipContent, TooltipTrigger } from './ui/tooltip';
  * shows a stable sentiment.
  */
 const SENTIMENTS = [
-  { emoji: '😊', label: 'Positive', bg: '#ECFDF5', text: '#059669' },
-  { emoji: '🙂', label: 'Satisfied', bg: '#EFF8FF', text: '#175CD3' },
-  { emoji: '😐', label: 'Neutral', bg: '#F3F4F6', text: '#4B5563' },
-  { emoji: '😟', label: 'Negative', bg: '#FEF2F2', text: '#DC2626' },
-  { emoji: '😠', label: 'Frustrated', bg: '#FEF2F2', text: '#B91C1C' },
+  { emoji: '😊', label: 'Positive', bg: 'var(--detail-tag-success-bg,#ECFDF5)', text: 'var(--green-70,#059669)' },
+  { emoji: '🙂', label: 'Satisfied', bg: 'var(--detail-pill-bg,#EFF8FF)', text: 'var(--detail-accent,#175CD3)' },
+  { emoji: '😐', label: 'Neutral', bg: 'var(--detail-segment-active-bg,#F3F4F6)', text: 'var(--detail-text-secondary,#4B5563)' },
+  { emoji: '😟', label: 'Negative', bg: 'var(--detail-tag-danger-bg,#FEF2F2)', text: 'var(--detail-tag-danger-text,#DC2626)' },
+  { emoji: '😠', label: 'Frustrated', bg: 'var(--detail-tag-danger-bg,#FEF2F2)', text: 'var(--detail-tag-danger-text,#B91C1C)' },
 ];
 
 export function getSentiment(seed: string) {

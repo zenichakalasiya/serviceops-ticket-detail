@@ -42,26 +42,26 @@ export function TaskCardFields({ task, statusColors, priorityColors, onUpdateTas
   const userGroupRef = useRef<HTMLDivElement>(null);
 
   const statusOptions = [
-    { label: 'Open', color: '#F59E0B' },
-    { label: 'In Progress', color: '#3D8BD0' },
-    { label: 'Pending', color: '#F59E0B' },
-    { label: 'Rejected', color: '#EF4444' },
-    { label: 'Resolved', color: '#10B981' },
+    { label: 'Open', color: 'var(--yellow-60,#F59E0B)' },
+    { label: 'In Progress', color: 'var(--blue-40,#3D8BD0)' },
+    { label: 'Pending', color: 'var(--yellow-60,#F59E0B)' },
+    { label: 'Rejected', color: 'var(--red-60,#EF4444)' },
+    { label: 'Resolved', color: 'var(--green-50,#10B981)' },
     { label: 'Closed', color: '#9CA3AF' },
   ];
 
   const priorityOptions = [
-    { label: 'Low', color: '#10B981' },
-    { label: 'Normal', color: '#3D8BD0' },
-    { label: 'High', color: '#F59E0B' },
-    { label: 'Critical', color: '#EF4444' },
+    { label: 'Low', color: 'var(--green-50,#10B981)' },
+    { label: 'Normal', color: 'var(--detail-accent,#3D8BD0)' },
+    { label: 'High', color: 'var(--yellow-60,#F59E0B)' },
+    { label: 'Critical', color: 'var(--red-60,#EF4444)' },
   ];
 
   const assigneeOptions = [
-    { label: 'John Doe', initials: 'JD', color: '#3D8BD0', statusColor: '#10B981' },
-    { label: 'Sarah Smith', initials: 'SS', color: '#F59E0B', statusColor: '#10B981' },
-    { label: 'Michael Chen', initials: 'MC', color: '#8B5CF6', statusColor: '#EF4444' },
-    { label: 'Emily Rodriguez', initials: 'ER', color: '#EC4899', statusColor: '#F59E0B' },
+    { label: 'John Doe', initials: 'JD', color: 'var(--blue-40,#3D8BD0)', statusColor: 'var(--green-50,#10B981)' },
+    { label: 'Sarah Smith', initials: 'SS', color: 'var(--yellow-60,#F59E0B)', statusColor: 'var(--green-50,#10B981)' },
+    { label: 'Michael Chen', initials: 'MC', color: 'var(--purple-60,#8B5CF6)', statusColor: 'var(--red-60,#EF4444)' },
+    { label: 'Emily Rodriguez', initials: 'ER', color: 'var(--magenta-50,#EC4899)', statusColor: 'var(--yellow-60,#F59E0B)' },
   ];
 
   const taskTypeOptions = ['General', 'Implementation', 'Documentation', 'Provisioning', 'Access Management', 'Security', 'Verification', 'Approval Processing'];
@@ -112,22 +112,22 @@ export function TaskCardFields({ task, statusColors, priorityColors, onUpdateTas
               setShowStatusDropdown(!showStatusDropdown);
             }}
             title="Status"
-            className="inline-flex items-center gap-1.5 -ml-1.5 px-1.5 py-0.5 rounded hover:bg-[#F5F7FA] transition-colors"
+            className="inline-flex items-center gap-1.5 -ml-1.5 px-1.5 py-0.5 rounded hover:bg-[color:var(--detail-surface,#F5F7FA)] transition-colors"
           >
             <div
               className="w-2 h-2 rounded-full flex-shrink-0"
-              style={{ backgroundColor: statusOptions.find(opt => opt.label === task.status)?.color || '#7B8FA5' }}
+              style={{ backgroundColor: statusOptions.find(opt => opt.label === task.status)?.color || 'var(--neutral-light,#7B8FA5)' }}
             />
-            <span className="text-[13px] font-medium text-[#364658]">{task.status}</span>
-            <ChevronDown size={11} className="text-[#9CA3AF] opacity-0 group-hover/f:opacity-100 transition-opacity flex-shrink-0" />
+            <span className="text-[13px] font-medium text-[color:var(--detail-text,#364658)]">{task.status}</span>
+            <ChevronDown size={11} className="text-[color:var(--detail-text-faint,#9CA3AF)] opacity-0 group-hover/f:opacity-100 transition-opacity flex-shrink-0" />
           </button>
 
           {showStatusDropdown && (
-            <div className="absolute top-full left-0 mt-1 min-w-[160px] bg-white rounded-lg shadow-lg border border-[#DFE5ED] py-2 z-50">
+            <div className="absolute top-full left-0 mt-1 min-w-[160px] bg-[color:var(--dropdown-background,#fff)] rounded-lg shadow-lg border border-[color:var(--detail-border,#DFE5ED)] py-2 z-50">
               {statusOptions.map((option) => (
                 <button
                   key={option.label}
-                  className="w-full flex items-center gap-3 px-4 py-2.5 hover:bg-[#F9FAFB] text-left transition-colors whitespace-nowrap"
+                  className="w-full flex items-center gap-3 px-4 py-2.5 hover:bg-[color:var(--detail-surface,#F9FAFB)] text-left transition-colors whitespace-nowrap"
                   onClick={(e) => {
                     e.stopPropagation();
                     onUpdateTask({ 
@@ -142,7 +142,7 @@ export function TaskCardFields({ task, statusColors, priorityColors, onUpdateTas
                     className="w-2 h-2 rounded-full flex-shrink-0" 
                     style={{ backgroundColor: option.color }}
                   />
-                  <span className="text-[13px] text-[#364658]">{option.label}</span>
+                  <span className="text-[13px] text-[color:var(--detail-text,#364658)]">{option.label}</span>
                 </button>
               ))}
             </div>
@@ -157,22 +157,22 @@ export function TaskCardFields({ task, statusColors, priorityColors, onUpdateTas
               setShowPriorityDropdown(!showPriorityDropdown);
             }}
             title="Priority"
-            className="inline-flex items-center gap-1.5 -ml-1.5 px-1.5 py-0.5 rounded hover:bg-[#F5F7FA] transition-colors"
+            className="inline-flex items-center gap-1.5 -ml-1.5 px-1.5 py-0.5 rounded hover:bg-[color:var(--detail-surface,#F5F7FA)] transition-colors"
           >
             <div
               className="w-2 h-2 rounded-full flex-shrink-0"
-              style={{ backgroundColor: priorityColors[task.priority] || '#7B8FA5' }}
+              style={{ backgroundColor: priorityColors[task.priority] || 'var(--neutral-light,#7B8FA5)' }}
             />
-            <span className="text-[13px] font-medium text-[#364658]">{task.priority}</span>
-            <ChevronDown size={11} className="text-[#9CA3AF] opacity-0 group-hover/f:opacity-100 transition-opacity flex-shrink-0" />
+            <span className="text-[13px] font-medium text-[color:var(--detail-text,#364658)]">{task.priority}</span>
+            <ChevronDown size={11} className="text-[color:var(--detail-text-faint,#9CA3AF)] opacity-0 group-hover/f:opacity-100 transition-opacity flex-shrink-0" />
           </button>
 
           {showPriorityDropdown && (
-            <div className="absolute top-full left-0 mt-1 w-full min-w-[140px] bg-white rounded-lg shadow-lg border border-[#DFE5ED] py-2 z-50">
+            <div className="absolute top-full left-0 mt-1 w-full min-w-[140px] bg-[color:var(--dropdown-background,#fff)] rounded-lg shadow-lg border border-[color:var(--detail-border,#DFE5ED)] py-2 z-50">
               {priorityOptions.map((option) => (
                 <button
                   key={option.label}
-                  className="w-full flex items-center gap-3 px-4 py-2.5 hover:bg-[#F9FAFB] text-left transition-colors"
+                  className="w-full flex items-center gap-3 px-4 py-2.5 hover:bg-[color:var(--detail-surface,#F9FAFB)] text-left transition-colors"
                   onClick={(e) => {
                     e.stopPropagation();
                     onUpdateTask({ ...task, priority: option.label });
@@ -183,7 +183,7 @@ export function TaskCardFields({ task, statusColors, priorityColors, onUpdateTas
                     className="w-2 h-2 rounded-full flex-shrink-0" 
                     style={{ backgroundColor: option.color }}
                   />
-                  <span className="text-[13px] text-[#364658]">{option.label}</span>
+                  <span className="text-[13px] text-[color:var(--detail-text,#364658)]">{option.label}</span>
                 </button>
               ))}
             </div>
@@ -195,23 +195,23 @@ export function TaskCardFields({ task, statusColors, priorityColors, onUpdateTas
           <button
             onClick={(e) => { e.stopPropagation(); setShowTaskTypeDropdown(!showTaskTypeDropdown); }}
             title="Task Type"
-            className="flex w-full items-center gap-1.5 -ml-1.5 px-1.5 py-0.5 rounded-md hover:bg-[#F5F7FA] transition-colors"
+            className="flex w-full items-center gap-1.5 -ml-1.5 px-1.5 py-0.5 rounded-md hover:bg-[color:var(--detail-surface,#F5F7FA)] transition-colors"
           >
-            <Tag size={13} className="text-[#7B8FA5] flex-shrink-0" />
-            <span className="text-[13px] font-medium text-[#364658] truncate flex-1 text-left">{task.taskType || '—'}</span>
-            <ChevronDown size={11} className="text-[#9CA3AF] opacity-0 group-hover/f:opacity-100 transition-opacity flex-shrink-0" />
+            <Tag size={13} className="text-[color:var(--detail-text-muted,#7B8FA5)] flex-shrink-0" />
+            <span className="text-[13px] font-medium text-[color:var(--detail-text,#364658)] truncate flex-1 text-left">{task.taskType || '—'}</span>
+            <ChevronDown size={11} className="text-[color:var(--detail-text-faint,#9CA3AF)] opacity-0 group-hover/f:opacity-100 transition-opacity flex-shrink-0" />
           </button>
           {showTaskTypeDropdown && (
-            <div className="absolute top-full left-0 mt-1 min-w-[190px] bg-white rounded-lg shadow-lg border border-[#DFE5ED] py-2 z-50 max-h-[240px] overflow-y-auto">
+            <div className="absolute top-full left-0 mt-1 min-w-[190px] bg-[color:var(--dropdown-background,#fff)] rounded-lg shadow-lg border border-[color:var(--detail-border,#DFE5ED)] py-2 z-50 max-h-[240px] overflow-y-auto">
               {taskTypeOptions.map((opt) => (
                 <button
                   key={opt}
-                  className="w-full flex items-center gap-2 px-4 py-2 hover:bg-[#F9FAFB] text-left transition-colors"
+                  className="w-full flex items-center gap-2 px-4 py-2 hover:bg-[color:var(--detail-surface,#F9FAFB)] text-left transition-colors"
                   onClick={(e) => { e.stopPropagation(); onUpdateTask({ ...task, taskType: opt }); setShowTaskTypeDropdown(false); }}
                 >
-                  <Tag size={13} className="text-[#7B8FA5] flex-shrink-0" />
-                  <span className="text-[13px] text-[#364658]">{opt}</span>
-                  {task.taskType === opt && <Check size={14} className="text-[#3D8BD0] ml-auto flex-shrink-0" />}
+                  <Tag size={13} className="text-[color:var(--detail-text-muted,#7B8FA5)] flex-shrink-0" />
+                  <span className="text-[13px] text-[color:var(--detail-text,#364658)]">{opt}</span>
+                  {task.taskType === opt && <Check size={14} className="text-[color:var(--detail-accent,#3D8BD0)] ml-auto flex-shrink-0" />}
                 </button>
               ))}
             </div>
@@ -223,23 +223,23 @@ export function TaskCardFields({ task, statusColors, priorityColors, onUpdateTas
           <button
             onClick={(e) => { e.stopPropagation(); setShowUserGroupDropdown(!showUserGroupDropdown); }}
             title="User Group"
-            className="flex w-full items-center gap-1.5 -ml-1.5 px-1.5 py-0.5 rounded-md hover:bg-[#F5F7FA] transition-colors"
+            className="flex w-full items-center gap-1.5 -ml-1.5 px-1.5 py-0.5 rounded-md hover:bg-[color:var(--detail-surface,#F5F7FA)] transition-colors"
           >
-            <Users size={13} className="text-[#7B8FA5] flex-shrink-0" />
-            <span className={`text-[13px] font-medium truncate flex-1 text-left ${task.userGroup && task.userGroup !== 'Unassigned' ? 'text-[#364658]' : 'text-[#9CA3AF]'}`}>{task.userGroup || 'Unassigned'}</span>
-            <ChevronDown size={11} className="text-[#9CA3AF] opacity-0 group-hover/f:opacity-100 transition-opacity flex-shrink-0" />
+            <Users size={13} className="text-[color:var(--detail-text-muted,#7B8FA5)] flex-shrink-0" />
+            <span className={`text-[13px] font-medium truncate flex-1 text-left ${task.userGroup && task.userGroup !== 'Unassigned' ? 'text-[color:var(--detail-text,#364658)]' : 'text-[color:var(--detail-text-faint,#9CA3AF)]'}`}>{task.userGroup || 'Unassigned'}</span>
+            <ChevronDown size={11} className="text-[color:var(--detail-text-faint,#9CA3AF)] opacity-0 group-hover/f:opacity-100 transition-opacity flex-shrink-0" />
           </button>
           {showUserGroupDropdown && (
-            <div className="absolute top-full left-0 mt-1 min-w-[180px] bg-white rounded-lg shadow-lg border border-[#DFE5ED] py-2 z-50 max-h-[240px] overflow-y-auto">
+            <div className="absolute top-full left-0 mt-1 min-w-[180px] bg-[color:var(--dropdown-background,#fff)] rounded-lg shadow-lg border border-[color:var(--detail-border,#DFE5ED)] py-2 z-50 max-h-[240px] overflow-y-auto">
               {userGroupOptions.map((opt) => (
                 <button
                   key={opt}
-                  className="w-full flex items-center gap-2 px-4 py-2 hover:bg-[#F9FAFB] text-left transition-colors"
+                  className="w-full flex items-center gap-2 px-4 py-2 hover:bg-[color:var(--detail-surface,#F9FAFB)] text-left transition-colors"
                   onClick={(e) => { e.stopPropagation(); onUpdateTask({ ...task, userGroup: opt }); setShowUserGroupDropdown(false); }}
                 >
-                  <Users size={13} className="text-[#7B8FA5] flex-shrink-0" />
-                  <span className="text-[13px] text-[#364658]">{opt}</span>
-                  {task.userGroup === opt && <Check size={14} className="text-[#3D8BD0] ml-auto flex-shrink-0" />}
+                  <Users size={13} className="text-[color:var(--detail-text-muted,#7B8FA5)] flex-shrink-0" />
+                  <span className="text-[13px] text-[color:var(--detail-text,#364658)]">{opt}</span>
+                  {task.userGroup === opt && <Check size={14} className="text-[color:var(--detail-accent,#3D8BD0)] ml-auto flex-shrink-0" />}
                 </button>
               ))}
             </div>
@@ -254,42 +254,42 @@ export function TaskCardFields({ task, statusColors, priorityColors, onUpdateTas
               setShowAssigneeDropdown(!showAssigneeDropdown);
             }}
             title="Assignee"
-            className="inline-flex items-center gap-1.5 -ml-1.5 px-1.5 py-0.5 rounded hover:bg-[#F5F7FA] transition-colors max-w-[180px]"
+            className="inline-flex items-center gap-1.5 -ml-1.5 px-1.5 py-0.5 rounded hover:bg-[color:var(--detail-surface,#F5F7FA)] transition-colors max-w-[180px]"
           >
             {task.assignee === 'Unassigned' ? (
-              <div className="size-[16px] rounded-full border border-dashed border-[#9CA3AF] flex-shrink-0"></div>
+              <div className="size-[16px] rounded-full border border-dashed border-[color:var(--border-color-hover,#9CA3AF)] flex-shrink-0"></div>
             ) : (
               <div
-                className="size-[18px] rounded flex items-center justify-center text-[8px] font-semibold text-white flex-shrink-0"
-                style={{ backgroundColor: assigneeOptions.find(opt => opt.label === task.assignee)?.color || '#3D8BD0' }}
+                className="size-[18px] rounded flex items-center justify-center text-[8px] font-semibold text-[color:var(--on-fill,#fff)] flex-shrink-0"
+                style={{ backgroundColor: assigneeOptions.find(opt => opt.label === task.assignee)?.color || 'var(--primary-button-bg,#3D8BD0)' }}
               >
                 {assigneeOptions.find(opt => opt.label === task.assignee)?.initials || task.assignee.split(' ').map(n => n[0]).join('').slice(0, 2)}
               </div>
             )}
-            <span className={`text-[13px] font-medium truncate ${task.assignee === 'Unassigned' ? 'text-[#9CA3AF]' : 'text-[#364658]'}`}>{task.assignee}</span>
-            <ChevronDown size={11} className="text-[#9CA3AF] opacity-0 group-hover/f:opacity-100 transition-opacity flex-shrink-0" />
+            <span className={`text-[13px] font-medium truncate ${task.assignee === 'Unassigned' ? 'text-[color:var(--detail-text-faint,#9CA3AF)]' : 'text-[color:var(--detail-text,#364658)]'}`}>{task.assignee}</span>
+            <ChevronDown size={11} className="text-[color:var(--detail-text-faint,#9CA3AF)] opacity-0 group-hover/f:opacity-100 transition-opacity flex-shrink-0" />
           </button>
 
           {showAssigneeDropdown && (
-            <div className="absolute top-full right-0 mt-1 w-full min-w-[240px] max-w-[260px] bg-white rounded-lg shadow-lg border border-[#DFE5ED] py-2 z-50">
+            <div className="absolute top-full right-0 mt-1 w-full min-w-[240px] max-w-[260px] bg-[color:var(--dropdown-background,#fff)] rounded-lg shadow-lg border border-[color:var(--detail-border,#DFE5ED)] py-2 z-50">
               {/* Search Box */}
               <div className="px-3 pb-2">
                 <div className="relative">
-                  <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-[#9CA3AF]" />
+                  <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-[color:var(--detail-text-faint,#9CA3AF)]" />
                   <input
                     type="text"
                     placeholder="Search for users..."
                     value={assigneeSearchQuery}
                     onChange={(e) => setAssigneeSearchQuery(e.target.value)}
                     onClick={(e) => e.stopPropagation()}
-                    className="w-full pl-9 pr-3 py-1.5 text-[13px] text-[#364658] bg-[#F9FAFB] border border-[#E5E7EB] rounded placeholder:text-[#9CA3AF] focus:outline-none focus:ring-2 focus:ring-[#3D8BD0] focus:border-transparent"
+                    className="w-full pl-9 pr-3 py-1.5 text-[13px] text-[color:var(--detail-text,#364658)] bg-[color:var(--detail-surface,#F9FAFB)] border border-[color:var(--detail-border,#E5E7EB)] rounded placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:outline-none focus:ring-2 focus:ring-[color:var(--detail-accent,#3D8BD0)] focus:border-transparent"
                   />
                 </div>
               </div>
               
               {/* Unassigned Option */}
               <button
-                className="w-full flex items-center justify-between px-4 py-2.5 hover:bg-[#F9FAFB] text-left transition-colors border-b border-[#E5E7EB]"
+                className="w-full flex items-center justify-between px-4 py-2.5 hover:bg-[color:var(--detail-surface,#F9FAFB)] text-left transition-colors border-b border-[color:var(--detail-border,#E5E7EB)]"
                 onClick={(e) => {
                   e.stopPropagation();
                   onUpdateTask({ ...task, assignee: 'Unassigned' });
@@ -298,11 +298,11 @@ export function TaskCardFields({ task, statusColors, priorityColors, onUpdateTas
                 }}
               >
                 <div className="flex items-center gap-3 min-w-0">
-                  <div className="size-6 rounded-full border-2 border-dashed border-[#9CA3AF] flex-shrink-0"></div>
-                  <span className="text-[13px] text-[#364658] truncate">Unassigned</span>
+                  <div className="size-6 rounded-full border-2 border-dashed border-[color:var(--border-color-hover,#9CA3AF)] flex-shrink-0"></div>
+                  <span className="text-[13px] text-[color:var(--detail-text,#364658)] truncate">Unassigned</span>
                 </div>
                 {task.assignee === 'Unassigned' && (
-                  <Check size={14} className="text-[#3D8BD0] flex-shrink-0" />
+                  <Check size={14} className="text-[color:var(--detail-accent,#3D8BD0)] flex-shrink-0" />
                 )}
               </button>
               
@@ -312,7 +312,7 @@ export function TaskCardFields({ task, statusColors, priorityColors, onUpdateTas
                 .map((option) => (
                   <button
                     key={option.label}
-                    className="w-full flex items-center justify-between px-4 py-2.5 hover:bg-[#F9FAFB] text-left transition-colors"
+                    className="w-full flex items-center justify-between px-4 py-2.5 hover:bg-[color:var(--detail-surface,#F9FAFB)] text-left transition-colors"
                     onClick={(e) => {
                       e.stopPropagation();
                       onUpdateTask({ ...task, assignee: option.label });
@@ -322,12 +322,12 @@ export function TaskCardFields({ task, statusColors, priorityColors, onUpdateTas
                   >
                     <div className="flex items-center gap-3 min-w-0 flex-1">
                       <div 
-                        className="size-6 rounded flex items-center justify-center text-[10px] font-semibold text-white flex-shrink-0"
+                        className="size-6 rounded flex items-center justify-center text-[10px] font-semibold text-[color:var(--on-fill,#fff)] flex-shrink-0"
                         style={{ backgroundColor: option.color }}
                       >
                         {option.initials}
                       </div>
-                      <span className="text-[13px] text-[#364658] truncate">{option.label}</span>
+                      <span className="text-[13px] text-[color:var(--detail-text,#364658)] truncate">{option.label}</span>
                     </div>
                     <div className="flex items-center gap-2 flex-shrink-0">
                       <div 
@@ -335,7 +335,7 @@ export function TaskCardFields({ task, statusColors, priorityColors, onUpdateTas
                         style={{ backgroundColor: option.statusColor }}
                       />
                       {task.assignee === option.label && (
-                        <Check size={14} className="text-[#3D8BD0]" />
+                        <Check size={14} className="text-[color:var(--detail-accent,#3D8BD0)]" />
                       )}
                     </div>
                   </button>
@@ -352,10 +352,10 @@ export function TaskCardFields({ task, statusColors, priorityColors, onUpdateTas
               setShowDateDropdown(!showDateDropdown);
             }}
             title="Start Date – Due Date"
-            className="inline-flex items-center gap-1.5 -ml-1.5 px-1.5 py-0.5 rounded hover:bg-[#F5F7FA] transition-colors"
+            className="inline-flex items-center gap-1.5 -ml-1.5 px-1.5 py-0.5 rounded hover:bg-[color:var(--detail-surface,#F5F7FA)] transition-colors"
           >
-            <Calendar size={13} className="text-[#7B8FA5] flex-shrink-0" />
-            <span className={`text-[13px] font-medium whitespace-nowrap ${task.startDate || task.endDate ? 'text-[#364658]' : 'text-[#9CA3AF]'}`}>
+            <Calendar size={13} className="text-[color:var(--detail-text-muted,#7B8FA5)] flex-shrink-0" />
+            <span className={`text-[13px] font-medium whitespace-nowrap ${task.startDate || task.endDate ? 'text-[color:var(--detail-text,#364658)]' : 'text-[color:var(--detail-text-faint,#9CA3AF)]'}`}>
               {(() => {
                 const fmt = (d: string) => `${formatDate(d)} ${new Date(d).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', hour12: true })}`;
                 if (task.startDate && task.endDate) {
@@ -366,21 +366,21 @@ export function TaskCardFields({ task, statusColors, priorityColors, onUpdateTas
                 return 'Set Due Date';
               })()}
             </span>
-            <ChevronDown size={11} className="text-[#9CA3AF] opacity-0 group-hover/f:opacity-100 transition-opacity flex-shrink-0" />
+            <ChevronDown size={11} className="text-[color:var(--detail-text-faint,#9CA3AF)] opacity-0 group-hover/f:opacity-100 transition-opacity flex-shrink-0" />
           </button>
 
           {showDateDropdown && (
-            <div className="absolute top-full right-0 mt-1 w-full min-w-[280px] bg-white rounded-lg shadow-lg border border-[#DFE5ED] p-4 z-50">
+            <div className="absolute top-full right-0 mt-1 w-full min-w-[280px] bg-[color:var(--dropdown-background,#fff)] rounded-lg shadow-lg border border-[color:var(--detail-border,#DFE5ED)] p-4 z-50">
               <div className="space-y-4">
                 {/* Start Date */}
                 <div>
-                  <label className="text-[12px] text-[#7B8FA5] mb-1 block">Start Date</label>
+                  <label className="text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)] mb-1 block">Start Date</label>
                   <DateField mode="datetime" value={task.startDate} onChange={(v) => onUpdateTask({ ...task, startDate: v })} />
                 </div>
                 
                 {/* End Date */}
                 <div>
-                  <label className="text-[12px] text-[#7B8FA5] mb-1 block">Due Date</label>
+                  <label className="text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)] mb-1 block">Due Date</label>
                   <DateField mode="datetime" value={task.endDate} onChange={(v) => onUpdateTask({ ...task, endDate: v })} />
                 </div>
               </div>

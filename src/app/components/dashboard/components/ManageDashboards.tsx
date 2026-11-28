@@ -48,7 +48,7 @@ const TABS = [
   { id: 'archive', label: 'Archive' },
 ];
 // the product's checkbox (the ticket listing's)
-const CHK = 'h-3.5 w-3.5 cursor-pointer rounded border-[#d1d5db] accent-[#3D8BD0] text-[#3D8BD0] focus:ring-0';
+const CHK = 'h-3.5 w-3.5 cursor-pointer rounded border-[color:var(--detail-border,#d1d5db)] accent-[color:var(--detail-accent,#3D8BD0)] text-[color:var(--detail-accent,#3D8BD0)] focus:ring-0';
 
 export function ManageDashboards({ initialTab }: any) {
   useDashStore();

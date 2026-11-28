@@ -110,7 +110,7 @@ const ciFromForm = (r: CreatedRecord): Ci => {
     ipAddress: '---',
     usedBy: (Array.isArray(v.usedBy) ? (v.usedBy as string[]).join(', ') : str(v.usedBy)) || null,
     managedByGroup: str(v.managedByGroup, 'Unassigned'),
-    managedBy: managedBy ? { name: managedBy, initials: initialsOf(managedBy), color: '#3D8BD0' } : null,
+    managedBy: managedBy ? { name: managedBy, initials: initialsOf(managedBy), color: 'var(--detail-accent,#3D8BD0)' } : null,
   };
 };
 
@@ -148,7 +148,7 @@ const buildCards = (tickets: Ticket[]): StatCard[] => {
       sub: 'down and still on the books',
       hint: 'Show non-operational CIs',
       filter: one('status', 'Non-Operational'),
-      valueColor: down > 0 ? '#B42318' : '#15803D',
+      valueColor: down > 0 ? 'var(--detail-tag-danger-text,#B42318)' : 'var(--green-70,#15803D)',
     },
     {
       label: 'In maintenance',
@@ -156,7 +156,7 @@ const buildCards = (tickets: Ticket[]): StatCard[] => {
       sub: 'under planned work',
       hint: 'Show CIs in maintenance',
       filter: one('status', 'In Maintenance'),
-      valueColor: maint > 0 ? '#B45309' : undefined,
+      valueColor: maint > 0 ? 'var(--orange-80,#B45309)' : undefined,
     },
     {
       label: 'Retired',
@@ -177,7 +177,7 @@ const buildCards = (tickets: Ticket[]): StatCard[] => {
       sub: 'last check-in went stale',
       hint: 'Show CIs whose agent is warning',
       filter: one('x_agentHealth', 'Warning'),
-      valueColor: warning > 0 ? '#B45309' : '#15803D',
+      valueColor: warning > 0 ? 'var(--orange-80,#B45309)' : 'var(--green-70,#15803D)',
     },
     {
       label: 'No owner',
@@ -185,7 +185,7 @@ const buildCards = (tickets: Ticket[]): StatCard[] => {
       sub: 'nobody accountable for the CI',
       hint: 'Show CIs with no owner',
       filter: one('assignedTo', 'Unassigned'),
-      valueColor: unowned > 0 ? '#B45309' : undefined,
+      valueColor: unowned > 0 ? 'var(--orange-80,#B45309)' : undefined,
     },
   ];
 };
@@ -199,17 +199,17 @@ const buildDashboard = (tickets: Ticket[]): DashConfig => {
   });
   return {
     tiles: [
-      { icon: Boxes, color: '#3D8BD0', label: 'Configuration items', value: t.length, sub: 'in the database' },
+      { icon: Boxes, color: 'var(--blue-50,#3D8BD0)', label: 'Configuration items', value: t.length, sub: 'in the database' },
       {
-        icon: ShieldCheck, color: '#22C55E', label: 'Operational', value: n((x) => x.status === 'Operational'),
+        icon: ShieldCheck, color: 'var(--green-50,#22C55E)', label: 'Operational', value: n((x) => x.status === 'Operational'),
         sub: 'running as expected', filter: ruleIs('status', 'Operational'), hint: 'Show operational CIs',
       },
       {
-        icon: HeartPulse, color: '#F59E0B', label: 'Agent warnings', value: n((x) => x.x_agentHealth === 'Warning'),
+        icon: HeartPulse, color: 'var(--yellow-60,#F59E0B)', label: 'Agent warnings', value: n((x) => x.x_agentHealth === 'Warning'),
         sub: 'check-in went stale', filter: ruleIs('x_agentHealth', 'Warning'), hint: 'Show CIs whose agent is warning',
       },
       {
-        icon: Server, color: '#8B5CF6', label: 'No owner', value: n((x) => x.assignedTo?.name === 'Unassigned'),
+        icon: Server, color: 'var(--purple-60,#8B5CF6)', label: 'No owner', value: n((x) => x.assignedTo?.name === 'Unassigned'),
         sub: 'nobody accountable', filter: ruleIs('assignedTo', 'Unassigned'), hint: 'Show CIs with no owner',
       },
     ],
@@ -217,33 +217,33 @@ const buildDashboard = (tickets: Ticket[]): DashConfig => {
       {
         kind: 'donut', title: 'Status', centerLabel: 'CIs',
         segs: [
-          seg('Operational', n((x) => x.status === 'Operational'), '#22C55E', 'status'),
-          seg('Non-Operational', n((x) => x.status === 'Non-Operational'), '#DC2626', 'status'),
-          seg('In Maintenance', n((x) => x.status === 'In Maintenance'), '#F59E0B', 'status'),
+          seg('Operational', n((x) => x.status === 'Operational'), 'var(--green-50,#22C55E)', 'status'),
+          seg('Non-Operational', n((x) => x.status === 'Non-Operational'), 'var(--red-60,#DC2626)', 'status'),
+          seg('In Maintenance', n((x) => x.status === 'In Maintenance'), 'var(--yellow-60,#F59E0B)', 'status'),
           seg('Retired', n((x) => x.status === 'Retired'), '#94A3B8', 'status'),
         ],
       },
       {
         kind: 'donut', title: 'Agent health', centerLabel: 'CIs',
         segs: [
-          seg('Healthy', n((x) => x.x_agentHealth === 'Healthy'), '#22C55E', 'x_agentHealth'),
-          seg('Warning', n((x) => x.x_agentHealth === 'Warning'), '#EAB308', 'x_agentHealth'),
+          seg('Healthy', n((x) => x.x_agentHealth === 'Healthy'), 'var(--green-50,#22C55E)', 'x_agentHealth'),
+          seg('Warning', n((x) => x.x_agentHealth === 'Warning'), 'var(--yellow-60,#EAB308)', 'x_agentHealth'),
           seg('No Agent', n((x) => x.x_agentHealth === 'No Agent'), '#94A3B8', 'x_agentHealth'),
         ],
       },
       {
         kind: 'bars', title: 'CI types', sub: 'items per type',
         rows: countBy(t, 'x_ciType').slice(0, 8).map(([label, value]) => ({
-          label, value, color: '#3D8BD0', filter: ruleIs('x_ciType', label),
+          label, value, color: 'var(--detail-accent,#3D8BD0)', filter: ruleIs('x_ciType', label),
         })),
         allRows: countBy(t, 'x_ciType').map(([label, value]) => ({
-          label, value, color: '#3D8BD0', filter: ruleIs('x_ciType', label),
+          label, value, color: 'var(--detail-accent,#3D8BD0)', filter: ruleIs('x_ciType', label),
         })),
       },
       {
         kind: 'bars', title: 'Managed by group', sub: 'items per group',
         rows: countBy(t, 'managedByGroup').slice(0, 6).map(([label, value]) => ({
-          label, value, color: '#8B5CF6', filter: ruleIs('managedByGroup', label),
+          label, value, color: 'var(--purple-60,#8B5CF6)', filter: ruleIs('managedByGroup', label),
         })),
       },
     ],

@@ -85,17 +85,17 @@ export function MiniCalendar({ events = [], title = 'Change Calendar' }: MiniCal
   const selectedLabel = `${DAY_NAMES[selectedDate.getDay()]}, ${MONTHS[selectedDate.getMonth()]} ${selectedDate.getDate()}`;
 
   return (
-    <div className="border border-[#DFE5ED] rounded-lg">
+    <div className="border border-[color:var(--detail-border,#DFE5ED)] rounded-lg">
       {/* Header */}
       <div
-        className="flex items-center justify-between p-4 cursor-pointer hover:bg-gray-50/50 transition-colors"
+        className="flex items-center justify-between p-4 cursor-pointer hover:bg-[color:var(--detail-surface,#f9fafb)]/50 transition-colors"
         onClick={() => setExpanded(!expanded)}
       >
         <div className="flex items-center gap-2">
-          <CalendarDays size={16} className="text-[#364658]" />
-          <h3 className="text-[13px] font-semibold text-[#364658]">{title}</h3>
+          <CalendarDays size={16} className="text-[color:var(--detail-text,#364658)]" />
+          <h3 className="text-[13px] font-semibold text-[color:var(--detail-text,#364658)]">{title}</h3>
         </div>
-        <button className="text-[#7B8FA5] hover:text-[#364658] transition-colors">
+        <button className="text-[color:var(--detail-text-muted,#7B8FA5)] hover:text-[color:var(--detail-text,#364658)] transition-colors">
           {expanded ? <ChevronDown size={16} /> : <ChevronRight size={16} />}
         </button>
       </div>
@@ -104,20 +104,20 @@ export function MiniCalendar({ events = [], title = 'Change Calendar' }: MiniCal
         <div className="px-4 pb-4">
           {/* Month navigation */}
           <div className="flex items-center justify-between mb-3">
-            <div className="text-[13px] font-semibold text-[#364658]">
+            <div className="text-[13px] font-semibold text-[color:var(--detail-text,#364658)]">
               {MONTHS[viewMonth]} {viewYear}
             </div>
             <div className="flex items-center gap-1">
               <button
                 onClick={() => goMonth(-1)}
-                className="size-7 flex items-center justify-center rounded text-[#7B8FA5] hover:bg-[#F1F5F9] hover:text-[#364658] transition-colors"
+                className="size-7 flex items-center justify-center rounded text-[color:var(--detail-text-muted,#7B8FA5)] hover:bg-[color:var(--detail-segment-active-bg,#F1F5F9)] hover:text-[color:var(--detail-text,#364658)] transition-colors"
                 title="Previous month"
               >
                 <ChevronLeft size={16} />
               </button>
               <button
                 onClick={() => goMonth(1)}
-                className="size-7 flex items-center justify-center rounded text-[#7B8FA5] hover:bg-[#F1F5F9] hover:text-[#364658] transition-colors"
+                className="size-7 flex items-center justify-center rounded text-[color:var(--detail-text-muted,#7B8FA5)] hover:bg-[color:var(--detail-segment-active-bg,#F1F5F9)] hover:text-[color:var(--detail-text,#364658)] transition-colors"
                 title="Next month"
               >
                 <ChevronRight size={16} />
@@ -128,7 +128,7 @@ export function MiniCalendar({ events = [], title = 'Change Calendar' }: MiniCal
           {/* Weekday header */}
           <div className="grid grid-cols-7 mb-1">
             {WEEKDAYS.map((w) => (
-              <div key={w} className="text-center text-[11px] font-medium text-[#8E8E93] py-1">
+              <div key={w} className="text-center text-[11px] font-medium text-[color:var(--detail-text-muted,#8E8E93)] py-1">
                 {w}
               </div>
             ))}
@@ -146,16 +146,16 @@ export function MiniCalendar({ events = [], title = 'Change Calendar' }: MiniCal
 
               let circle = 'flex items-center justify-center size-8 rounded-full text-[13px] transition-colors ';
               if (isSelected) {
-                circle += 'bg-[#3D8BD0] text-white font-semibold ';
+                circle += 'bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] text-[color:var(--on-fill,#fff)] font-semibold ';
               } else if (hasEvents) {
                 // Scheduled day — soft blue highlight + dot below
-                circle += 'bg-[#EBF5FF] text-[#3D8BD0] font-semibold hover:bg-[#DCEAFB] ';
+                circle += 'bg-[color:var(--detail-pill-bg,#EBF5FF)] text-[color:var(--detail-accent,#3D8BD0)] font-semibold hover:bg-[color:var(--neutral-lighter,#DCEAFB)] ';
               } else if (isToday) {
-                circle += 'text-[#3D8BD0] font-semibold group-hover:bg-[#EBF5FF] ';
+                circle += 'text-[color:var(--detail-accent,#3D8BD0)] font-semibold group-hover:bg-[color:var(--detail-pill-bg,#EBF5FF)] ';
               } else if (!inMonth) {
-                circle += 'text-[#C5CDD8] group-hover:bg-[#F2F2F7] ';
+                circle += 'text-[color:var(--input-placeholder-color,#C5CDD8)] group-hover:bg-[color:var(--detail-segment-active-bg,#F2F2F7)] ';
               } else {
-                circle += 'text-[#1C1C1E] group-hover:bg-[#F2F2F7] ';
+                circle += 'text-[color:var(--page-text-color,#1C1C1E)] group-hover:bg-[color:var(--detail-segment-active-bg,#F2F2F7)] ';
               }
 
               return (
@@ -168,7 +168,7 @@ export function MiniCalendar({ events = [], title = 'Change Calendar' }: MiniCal
                   <span className={circle}>{d.getDate()}</span>
                   <span
                     className="size-1.5 rounded-full"
-                    style={{ backgroundColor: hasEvents ? (dayEvents[0].color || '#3D8BD0') : 'transparent' }}
+                    style={{ backgroundColor: hasEvents ? (dayEvents[0].color || 'var(--primary-button-bg,#3D8BD0)') : 'transparent' }}
                   />
                 </button>
               );
@@ -176,34 +176,34 @@ export function MiniCalendar({ events = [], title = 'Change Calendar' }: MiniCal
           </div>
 
           {/* Selected day detail */}
-          <div className="mt-3 pt-3 border-t border-[#EEF1F5]">
-            <div className="text-[13px] font-semibold text-[#364658] mb-2">{selectedLabel}</div>
+          <div className="mt-3 pt-3 border-t border-[color:var(--detail-border-soft,#EEF1F5)]">
+            <div className="text-[13px] font-semibold text-[color:var(--detail-text,#364658)] mb-2">{selectedLabel}</div>
             {selectedEvents.length === 0 ? (
-              <div className="text-[12px] text-[#9CA3AF] py-1">No changes scheduled</div>
+              <div className="text-[12px] text-[color:var(--detail-text-faint,#9CA3AF)] py-1">No changes scheduled</div>
             ) : (
               <div className="space-y-1.5">
                 {(showAllEvents ? selectedEvents : selectedEvents.slice(0, 2)).map((ev, idx) => (
                   <div
                     key={`${ev.id}-${idx}`}
-                    className="flex items-start gap-2 p-2 rounded-md border border-[#EEF1F5] bg-[#FAFBFC]"
+                    className="flex items-start gap-2 p-2 rounded-md border border-[color:var(--detail-border-soft,#EEF1F5)] bg-[color:var(--detail-surface,#FAFBFC)]"
                   >
-                    <span className="mt-0.5 w-1 self-stretch rounded-full flex-shrink-0" style={{ backgroundColor: ev.color || '#3D8BD0' }} />
+                    <span className="mt-0.5 w-1 self-stretch rounded-full flex-shrink-0" style={{ backgroundColor: ev.color || 'var(--primary-button-bg,#3D8BD0)' }} />
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center justify-between gap-2">
-                        <span className="text-[11px] font-semibold text-[#3D8BD0]">{ev.group || ev.id}</span>
-                        <span className="text-[11px] text-[#7B8FA5] flex-shrink-0">
+                        <span className="text-[11px] font-semibold text-[color:var(--detail-accent,#3D8BD0)]">{ev.group || ev.id}</span>
+                        <span className="text-[11px] text-[color:var(--detail-text-muted,#7B8FA5)] flex-shrink-0">
                           {ev.label ? `${ev.label} · ` : ''}{formatTime(ev.start)}
                         </span>
                       </div>
                       {ev.description || ev.title ? (
                         <div
-                          className="text-[12px] text-[#364658]"
+                          className="text-[12px] text-[color:var(--detail-text,#364658)]"
                           style={{ display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}
                         >
                           {ev.description || ev.title}
                         </div>
                       ) : (
-                        <div className="text-[12px] text-[#9CA3AF] italic">No description added</div>
+                        <div className="text-[12px] text-[color:var(--detail-text-faint,#9CA3AF)] italic">No description added</div>
                       )}
                     </div>
                   </div>
@@ -212,7 +212,7 @@ export function MiniCalendar({ events = [], title = 'Change Calendar' }: MiniCal
                 {selectedEvents.length > 2 && (
                   <button
                     onClick={() => setShowAllEvents((s) => !s)}
-                    className="mt-1 text-[13px] text-[#3D8BD0] hover:text-[#2563EB] font-medium flex items-center gap-1 transition-colors"
+                    className="mt-1 text-[13px] text-[color:var(--page-link-color,#3D8BD0)] hover:text-[color:var(--page-link-color,#2563EB)] font-medium flex items-center gap-1 transition-colors"
                   >
                     {showAllEvents ? (
                       <>Show less <ChevronUp size={14} /></>

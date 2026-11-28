@@ -137,14 +137,14 @@ export function KnowledgeListPage({ onNavigate }: { onNavigate: (page: string) =
       <button
         onClick={() => setActiveFolder(id)}
         className={`flex w-full items-center gap-2 rounded px-3 py-2 text-left text-[13px] transition-colors ${
-          active ? 'bg-[#EBF5FF] font-medium text-[#3D8BD0]' : 'text-[#364658] hover:bg-[#F5F7FA]'
+          active ? 'bg-[color:var(--detail-pill-bg,#EBF5FF)] font-medium text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text,#364658)] hover:bg-[color:var(--detail-surface,#F5F7FA)]'
         }`}
       >
-        <span className={`flex-shrink-0 ${active ? 'text-[#3D8BD0]' : 'text-[#7B8FA5]'}`}>{icon}</span>
+        <span className={`flex-shrink-0 ${active ? 'text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text-muted,#7B8FA5)]'}`}>{icon}</span>
         <span className="min-w-0 flex-1 truncate" title={label}>{label}</span>
         {count !== undefined && (
           <span className={`inline-flex h-[18px] min-w-[18px] flex-shrink-0 items-center justify-center rounded-full px-1 text-[11px] font-semibold ${
-            active ? 'bg-[#3D8BD0] text-white' : 'bg-[#EEF2F6] text-[#64748B]'
+            active ? 'bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] text-[color:var(--on-fill,#fff)]' : 'bg-[color:var(--detail-segment-active-bg,#EEF2F6)] text-[color:var(--detail-text-secondary,#64748B)]'
           }`}>{count}</span>
         )}
       </button>
@@ -152,15 +152,15 @@ export function KnowledgeListPage({ onNavigate }: { onNavigate: (page: string) =
   };
 
   return (
-    <div className="flex h-screen bg-[#f9fafb]">
+    <div className="flex h-screen bg-[color:var(--detail-surface,#f9fafb)]">
       <Sidebar activePage="knowledge" onNavigate={onNavigate} />
       <div className="flex flex-1 flex-col overflow-hidden">
         <Header selectedCount={selected.size} />
 
         {/* Toolbar: title + full-width search + view dropdown + Create */}
-        <div className="bg-white">
+        <div className="bg-[color:var(--page-background-color,#fff)]">
           <div className="px-6 py-3">
-            <h1 className="text-[16px] font-semibold text-[#364658]">Knowledge</h1>
+            <h1 className="text-[16px] font-semibold text-[color:var(--detail-text,#364658)]">Knowledge</h1>
           </div>
           <div className="flex items-center gap-3 px-6 pb-3">
             <div className="relative min-w-0 flex-1">
@@ -169,19 +169,19 @@ export function KnowledgeListPage({ onNavigate }: { onNavigate: (page: string) =
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Select field or enter a keyword to search..."
-                className="h-[36px] w-full rounded border border-[#d1d5db] bg-white pl-3 pr-10 text-[13px] text-[#364658] placeholder:text-[#9ca3af] focus:border-[#3D8BD0] focus:outline-none focus:ring-1 focus:ring-[#3D8BD0]"
+                className="h-[36px] w-full rounded border border-[color:var(--detail-border,#d1d5db)] bg-[color:var(--page-background-color,#fff)] pl-3 pr-10 text-[13px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9ca3af)] focus:border-[color:var(--detail-accent,#3D8BD0)] focus:outline-none focus:ring-1 focus:ring-[color:var(--detail-accent,#3D8BD0)]"
               />
               {searchQuery ? (
-                <button onClick={() => setSearchQuery('')} className="absolute right-3 top-1/2 -translate-y-1/2 text-[#9ca3af] transition-colors hover:text-[#364658]"><X size={16} /></button>
+                <button onClick={() => setSearchQuery('')} className="absolute right-3 top-1/2 -translate-y-1/2 text-[color:var(--detail-text-faint,#9ca3af)] transition-colors hover:text-[color:var(--detail-text,#364658)]"><X size={16} /></button>
               ) : (
-                <Search className="absolute right-3 top-1/2 -translate-y-1/2 text-[#9ca3af]" size={16} />
+                <Search className="absolute right-3 top-1/2 -translate-y-1/2 text-[color:var(--detail-text-faint,#9ca3af)]" size={16} />
               )}
             </div>
-            <button className="flex h-[36px] flex-shrink-0 items-center gap-1.5 rounded border border-[#DFE5ED] bg-white px-3 text-[13px] font-medium text-[#364658] hover:bg-[#F5F7FA]">
+            <button className="flex h-[36px] flex-shrink-0 items-center gap-1.5 rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-3 text-[13px] font-medium text-[color:var(--detail-text,#364658)] hover:bg-[color:var(--detail-surface,#F5F7FA)]">
               All
-              <ChevronDown size={15} className="text-[#6b7280]" />
+              <ChevronDown size={15} className="text-[color:var(--detail-text-secondary,#6b7280)]" />
             </button>
-            <button className="flex h-[36px] flex-shrink-0 items-center gap-1.5 rounded bg-[#3D8BD0] px-3.5 text-[13px] font-medium text-white hover:bg-[#2d6ca0]">
+            <button className="flex h-[36px] flex-shrink-0 items-center gap-1.5 rounded bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] px-3.5 text-[13px] font-medium text-[color:var(--on-fill,#fff)] hover:bg-[color:var(--primary-button-hover-bg,#2d6ca0)] hover:[--on-fill:var(--primary-button-text,#fff)]">
               <Plus size={15} />
               Create
             </button>
@@ -190,12 +190,12 @@ export function KnowledgeListPage({ onNavigate }: { onNavigate: (page: string) =
 
         {/* Full-bleed like every other list page: no cards, just a single vertical rule
             between the folder rail and the grid. */}
-        <main className="flex min-h-0 flex-1 overflow-hidden bg-white">
+        <main className="flex min-h-0 flex-1 overflow-hidden bg-[color:var(--page-background-color,#fff)]">
           {/* Folder rail */}
-          <aside className="flex w-[260px] flex-shrink-0 flex-col overflow-hidden border-r border-[#e5e7eb]">
+          <aside className="flex w-[260px] flex-shrink-0 flex-col overflow-hidden border-r border-[color:var(--detail-border,#e5e7eb)]">
             <div className="flex flex-shrink-0 items-center justify-between px-4 py-3">
-              <h2 className="text-[14px] font-semibold text-[#364658]">Folders</h2>
-              <button title="New folder" className="flex size-7 items-center justify-center rounded text-[#3D8BD0] transition-colors hover:bg-[#EBF5FF]">
+              <h2 className="text-[14px] font-semibold text-[color:var(--detail-text,#364658)]">Folders</h2>
+              <button title="New folder" className="flex size-7 items-center justify-center rounded text-[color:var(--page-link-color,#3D8BD0)] transition-colors hover:bg-[color:var(--detail-pill-bg,#EBF5FF)]">
                 <Plus size={16} />
               </button>
             </div>
@@ -206,9 +206,9 @@ export function KnowledgeListPage({ onNavigate }: { onNavigate: (page: string) =
                   value={folderSearch}
                   onChange={(e) => setFolderSearch(e.target.value)}
                   placeholder="Search"
-                  className="h-8 w-full rounded border border-[#DFE5ED] bg-white pl-3 pr-8 text-[13px] text-[#364658] outline-none placeholder:text-[#9CA3AF] focus:border-[#3D8BD0] focus:ring-1 focus:ring-[#3D8BD0]"
+                  className="h-8 w-full rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] pl-3 pr-8 text-[13px] text-[color:var(--detail-text,#364658)] outline-none placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:border-[color:var(--detail-accent,#3D8BD0)] focus:ring-1 focus:ring-[color:var(--detail-accent,#3D8BD0)]"
                 />
-                <Search size={14} className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#9CA3AF]" />
+                <Search size={14} className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[color:var(--detail-text-faint,#9CA3AF)]" />
               </div>
             </div>
             <div className="min-h-0 flex-1 space-y-0.5 overflow-y-auto px-3 pb-3">
@@ -216,7 +216,7 @@ export function KnowledgeListPage({ onNavigate }: { onNavigate: (page: string) =
               {visibleFolders.map((f) => (
                 <FolderRow key={f.id} id={f.id} label={f.label} icon={<Folder size={15} />} count={countFor(f.id)} />
               ))}
-              <div className="my-2 border-t border-[#F0F2F5]" />
+              <div className="my-2 border-t border-[color:var(--detail-border-soft,#F0F2F5)]" />
               <FolderRow id="trash" label="Trash" icon={<Trash2 size={15} />} count={TRASHED_IDS.size} />
             </div>
           </aside>

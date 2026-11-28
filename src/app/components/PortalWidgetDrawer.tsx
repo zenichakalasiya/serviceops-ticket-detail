@@ -79,7 +79,7 @@ function BulkAdd({ onFiles }: { onFiles: (srcs: string[]) => void }) {
     <>
       <button
         onClick={() => ref.current?.click()}
-        className="mt-1.5 w-full text-[12px] font-medium text-[#3D8BD0] hover:underline"
+        className="mt-1.5 w-full text-[12px] font-medium text-[color:var(--page-link-color,#3D8BD0)] hover:underline"
       >or add several files at once</button>
       <input
         ref={ref}
@@ -216,10 +216,10 @@ function TableContentField({ rows, onChange }: { rows: string[][]; onChange: (g:
     <>
       <button
         onClick={() => setOpen(true)}
-        className="flex h-9 w-full items-center justify-between rounded border border-[#d1d5db] bg-white px-3 text-left text-[13px] text-[#364658] transition-colors hover:border-[#3D8BD0]"
+        className="flex h-9 w-full items-center justify-between rounded border border-[color:var(--detail-border,#d1d5db)] bg-[color:var(--page-background-color,#fff)] px-3 text-left text-[13px] text-[color:var(--detail-text,#364658)] transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)]"
       >
         <span>Manage table content</span>
-        <span className="text-[12px] text-[#9CA3AF]">{filled ? `${filled} rows` : 'Empty'}</span>
+        <span className="text-[12px] text-[color:var(--detail-text-faint,#9CA3AF)]">{filled ? `${filled} rows` : 'Empty'}</span>
       </button>
       {open && <PortalTableContent value={rows} onApply={onChange} onClose={() => setOpen(false)} />}
     </>
@@ -248,7 +248,7 @@ function NinePoint({ value, onChange }: { value: string; onChange: (v: string) =
           onClick={() => onChange(p)}
           title={p}
           className={`size-6 rounded border transition-colors ${
-            value === p ? 'border-[#3D8BD0] bg-[#3D8BD0]' : 'border-[#DFE5ED] bg-white hover:border-[#3D8BD0]'
+            value === p ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)]' : 'border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] hover:border-[color:var(--detail-accent,#3D8BD0)]'
           }`}
         />
       ))}
@@ -330,21 +330,21 @@ function ColumnsEditor({ cfg, onChange }: { cfg: Cfg; onChange: (patch: Cfg) => 
     onChange({ widths: normaliseWidths(next) });
   };
 
-  const iconBtn = 'flex size-6 items-center justify-center rounded text-[#9CA3AF] transition-colors hover:bg-[#F1F5F9] hover:text-[#364658]';
+  const iconBtn = 'flex size-6 items-center justify-center rounded text-[color:var(--detail-text-faint,#9CA3AF)] transition-colors hover:bg-[color:var(--detail-segment-active-bg,#F1F5F9)] hover:text-[color:var(--detail-text,#364658)]';
   const total = widths.reduce((a, b) => a + b, 0);
 
   return (
     <div className="space-y-2">
       {Array.from({ length: count }).map((_, i) => (
-        <div key={i} className="rounded border border-[#E5E7EB] p-2">
+        <div key={i} className="rounded border border-[color:var(--detail-border,#E5E7EB)] p-2">
           <div className="flex items-center gap-1.5">
-            <span className="min-w-0 flex-1 truncate text-[12px] font-medium text-[#364658]">
+            <span className="min-w-0 flex-1 truncate text-[12px] font-medium text-[color:var(--detail-text,#364658)]">
               {headerCells[i]?.trim() || `Column ${i + 1}`}
             </span>
             <button onClick={() => move(i, -1)} disabled={i === 0} title="Move left" className={`${iconBtn} disabled:opacity-30`}><ChevronLeft size={13} /></button>
             <button onClick={() => move(i, 1)} disabled={i === count - 1} title="Move right" className={`${iconBtn} disabled:opacity-30`}><ChevronRight size={13} /></button>
             <button onClick={() => duplicate(i)} title="Duplicate column" className={iconBtn}><Copy size={13} /></button>
-            <button onClick={() => remove(i)} title="Delete column" className={`${iconBtn} hover:bg-[#FEF3F2] hover:text-[#EF4444]`}><Trash2 size={13} /></button>
+            <button onClick={() => remove(i)} title="Delete column" className={`${iconBtn} hover:bg-[color:var(--detail-tag-danger-bg,#FEF3F2)] hover:text-[#EF4444]`}><Trash2 size={13} /></button>
           </div>
           <div className="mt-2 flex items-center gap-2">
             <SliderRow value={widths[i] ?? 0} onChange={(v) => setWidth(i, v)} min={5} max={80} unit="%" />
@@ -359,8 +359,8 @@ function ColumnsEditor({ cfg, onChange }: { cfg: Cfg; onChange: (patch: Cfg) => 
         </div>
       ))}
       <div className="flex items-center justify-between pt-0.5">
-        <span className="text-[11px] text-[#9CA3AF]">Widths total {total}%</span>
-        <button onClick={() => onChange({ widths: equalWidths(count) })} className="text-[11px] font-medium text-[#3D8BD0] hover:underline">
+        <span className="text-[11px] text-[color:var(--detail-text-faint,#9CA3AF)]">Widths total {total}%</span>
+        <button onClick={() => onChange({ widths: equalWidths(count) })} className="text-[11px] font-medium text-[color:var(--page-link-color,#3D8BD0)] hover:underline">
           Make equal
         </button>
       </div>
@@ -451,7 +451,7 @@ function PanelBody({ spec, nodeId, cfg, renderField, openGroups, toggleGroup, se
           <SectionLabel>Content</SectionLabel>
           {panel.content?.length ? visible(panel.content).map(renderField) : null}
           {panel.contentNote && (
-            <p className="mt-1 text-[12px] leading-[1.55] text-[#7B8FA5]">{panel.contentNote}</p>
+            <p className="mt-1 text-[12px] leading-[1.55] text-[color:var(--detail-text-muted,#7B8FA5)]">{panel.contentNote}</p>
           )}
           {/* ⚠️ Air between the last content FIELD and the collection group beneath it — measured at
               ZERO before this, so on the FAQ panel the Title input's bottom edge sat exactly on the
@@ -527,7 +527,7 @@ function PanelBody({ spec, nodeId, cfg, renderField, openGroups, toggleGroup, se
               onToggle={() => toggleGroup(`shut:${a.id}`)}
               badge={(
                 <>
-                  {a.info && <span title={a.info} className="cursor-help text-[#9CA3AF]"><Info size={12} /></span>}
+                  {a.info && <span title={a.info} className="cursor-help text-[color:var(--detail-text-faint,#9CA3AF)]"><Info size={12} /></span>}
                   {touched(a) && <OverrideDot />}
                 </>
               )}
@@ -577,7 +577,7 @@ const SectionLabel = ({ children, action }: { children: ReactNode; action?: Reac
      attached to the first thing it labels — equal margins made every eyebrow float between two
      sections without saying which one it belonged to. */
   <div className="mb-1 mt-6 flex items-center justify-between gap-2 first:mt-2">
-    <span className="text-[11px] font-semibold uppercase tracking-wider text-[#7B8FA5]">{children}</span>
+    <span className="text-[11px] font-semibold uppercase tracking-wider text-[color:var(--detail-text-muted,#7B8FA5)]">{children}</span>
     {action}
   </div>
 );
@@ -597,7 +597,7 @@ function ExpandAll({ keys, shutKeys = [], openGroups, setOpen }: {
       onClick={() => setOpen(allOpen
         ? [...new Set([...openGroups.filter((k) => !keys.includes(k)), ...shutKeys])]
         : [...new Set([...openGroups.filter((k) => !shutKeys.includes(k)), ...keys])])}
-      className="text-[11px] font-medium normal-case tracking-normal text-[#3D8BD0] hover:underline"
+      className="text-[11px] font-medium normal-case tracking-normal text-[color:var(--page-link-color,#3D8BD0)] hover:underline"
     >{allOpen ? 'Collapse all' : 'Expand all'}</button>
   );
 }
@@ -662,11 +662,11 @@ function TableSizeField({ rows, cols, onPick }: { rows: number; cols: number; on
       <button
         type="button"
         onClick={(e) => { setAt((e.currentTarget as HTMLElement).getBoundingClientRect()); setOpen(true); }}
-        className="flex h-9 w-full items-center gap-2 rounded border border-[#d1d5db] bg-white px-3 text-left text-[13px] text-[#364658] transition-colors hover:border-[#3D8BD0]"
+        className="flex h-9 w-full items-center gap-2 rounded border border-[color:var(--detail-border,#d1d5db)] bg-[color:var(--page-background-color,#fff)] px-3 text-left text-[13px] text-[color:var(--detail-text,#364658)] transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)]"
       >
-        <TableIcon size={15} className="flex-shrink-0 text-[#7B8FA5]" />
+        <TableIcon size={15} className="flex-shrink-0 text-[color:var(--detail-text-muted,#7B8FA5)]" />
         <span className="flex-1">{rows} × {cols}</span>
-        <ChevronRight size={14} className="flex-shrink-0 text-[#9CA3AF]" />
+        <ChevronRight size={14} className="flex-shrink-0 text-[color:var(--detail-text-faint,#9CA3AF)]" />
       </button>
       {open && at && createPortal(
         <>
@@ -934,7 +934,7 @@ export function PortalWidgetDrawer(props: WidgetDrawerProps) {
         return <TextField value={(v as string) ?? ''} onChange={(x) => set(f.key, x)} />;
       case 'textarea':
         return <textarea rows={3} value={(v as string) ?? ''} onChange={(e) => set(f.key, e.target.value)}
-          className="h-auto w-full rounded border border-[#d1d5db] px-3 py-2 text-[13px] leading-[1.5] text-[#364658] focus:border-[#3D8BD0] focus:outline-none focus:ring-1 focus:ring-[#3D8BD0]" />;
+          className="h-auto w-full rounded border border-[color:var(--detail-border,#d1d5db)] px-3 py-2 text-[13px] leading-[1.5] text-[color:var(--detail-text,#364658)] focus:border-[color:var(--detail-accent,#3D8BD0)] focus:outline-none focus:ring-1 focus:ring-[color:var(--detail-accent,#3D8BD0)]" />;
       case 'rich':
         return <RichText value={(v as string) ?? ''} onChange={(x) => set(f.key, x)} placeholder="Write something…" />;
       case 'number':
@@ -1058,13 +1058,13 @@ export function PortalWidgetDrawer(props: WidgetDrawerProps) {
            icon, two lines of text and a button on one line it says exactly the same thing in a third
            of the height, and it now matches the shape of every other row in this builder. */
         return (
-          <div className="flex items-center gap-2.5 rounded border border-dashed border-[#D9E0EA] bg-white px-2.5 py-2">
-            <span className="flex size-7 flex-shrink-0 items-center justify-center rounded bg-[#F1F5F9] text-[#3D8BD0]">
+          <div className="flex items-center gap-2.5 rounded border border-dashed border-[color:var(--detail-border,#D9E0EA)] bg-[color:var(--page-background-color,#fff)] px-2.5 py-2">
+            <span className="flex size-7 flex-shrink-0 items-center justify-center rounded bg-[color:var(--detail-segment-active-bg,#F1F5F9)] text-[color:var(--detail-accent,#3D8BD0)]">
               <Link2 size={14} />
             </span>
             <span className="min-w-0 flex-1">
-              <span className="block truncate text-[12px] font-medium text-[#364658]">External link card</span>
-              <span className="block truncate text-[11px] text-[#9CA3AF]">
+              <span className="block truncate text-[12px] font-medium text-[color:var(--detail-text,#364658)]">External link card</span>
+              <span className="block truncate text-[11px] text-[color:var(--detail-text-faint,#9CA3AF)]">
                 {has ? 'Select the card to edit its link.' : 'Opens a link of your choosing.'}
               </span>
             </span>
@@ -1075,8 +1075,8 @@ export function PortalWidgetDrawer(props: WidgetDrawerProps) {
               onClick={() => onAddLinkCard?.()}
               className={`flex-shrink-0 rounded px-2.5 py-1 text-[12px] font-medium transition-colors ${
                 has
-                  ? 'cursor-not-allowed border border-[#EDF0F4] text-[#C3CBD6]'
-                  : 'bg-[#3D8BD0] text-white hover:bg-[#2d6ca0]'
+                  ? 'cursor-not-allowed border border-[color:var(--detail-border-soft,#EDF0F4)] text-[color:var(--input-placeholder-color,#C3CBD6)]'
+                  : 'bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] text-[color:var(--on-fill,#fff)] hover:bg-[color:var(--primary-button-hover-bg,#2d6ca0)] hover:[--on-fill:var(--primary-button-text,#fff)]'
               }`}
             >{has ? 'Added' : 'Add'}</button>
           </div>
@@ -1160,16 +1160,16 @@ export function PortalWidgetDrawer(props: WidgetDrawerProps) {
       case 'shape': {
         const opts = optionsOf(f) as { value: string; label: string }[];
         const mark = (v: string) => (
-          <span className={`inline-block bg-[#94A3B8] ${v === 'circle' ? 'size-4 rounded-full' : v === 'wide' ? 'h-2.5 w-6 rounded-[2px]' : 'size-4 rounded-[3px]'}`} />
+          <span className={`inline-block bg-[color:var(--neutral-light,#94A3B8)] ${v === 'circle' ? 'size-4 rounded-full' : v === 'wide' ? 'h-2.5 w-6 rounded-[2px]' : 'size-4 rounded-[3px]'}`} />
         );
         return (
-          <span className="inline-flex overflow-hidden rounded border border-[#DFE5ED]">
+          <span className="inline-flex overflow-hidden rounded border border-[color:var(--detail-border,#DFE5ED)]">
             {opts.map((o, i) => (
               <button
                 key={o.value}
                 onClick={() => set(f.key, o.value)}
                 title={o.label}
-                className={`flex h-8 w-10 items-center justify-center transition-colors ${i > 0 ? 'border-l border-[#DFE5ED]' : ''} ${String(v) === o.value ? 'bg-[#EBF5FF]' : 'bg-white hover:bg-[#F5F7FA]'}`}
+                className={`flex h-8 w-10 items-center justify-center transition-colors ${i > 0 ? 'border-l border-[color:var(--detail-border,#DFE5ED)]' : ''} ${String(v) === o.value ? 'bg-[color:var(--detail-pill-bg,#EBF5FF)]' : 'bg-[color:var(--page-background-color,#fff)] hover:bg-[color:var(--detail-surface,#F5F7FA)]'}`}
               >{mark(o.value)}</button>
             ))}
           </span>
@@ -1300,12 +1300,12 @@ export function PortalWidgetDrawer(props: WidgetDrawerProps) {
             type="button"
             onClick={() => onChangeBanner?.()}
             title="Choose a different banner layout"
-            className="group flex w-full items-center gap-3 rounded-lg border border-[#DFE5ED] bg-white p-2 text-left transition-all hover:border-[#3D8BD0] hover:shadow-[0_1px_2px_rgba(16,24,40,0.04),0_2px_8px_rgba(16,24,40,0.06)]"
+            className="group flex w-full items-center gap-3 rounded-lg border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] p-2 text-left transition-all hover:border-[color:var(--detail-accent,#3D8BD0)] hover:shadow-[0_1px_2px_rgba(16,24,40,0.04),0_2px_8px_rgba(16,24,40,0.06)]"
           >
             <BannerMiniPreview id={cur} vertical={vertical} />
             <span className="flex min-w-0 flex-1 flex-col gap-1">
-              <span className="truncate text-[13px] font-medium text-[#364658] group-hover:text-[#3D8BD0]">{name}</span>
-              <span className="inline-flex items-center gap-0.5 text-[12px] font-medium text-[#3D8BD0]">
+              <span className="truncate text-[13px] font-medium text-[color:var(--detail-text,#364658)] group-hover:text-[color:var(--detail-accent,#3D8BD0)]">{name}</span>
+              <span className="inline-flex items-center gap-0.5 text-[12px] font-medium text-[color:var(--detail-accent,#3D8BD0)]">
                 {vertical ? 'Change vertical layout' : 'Change horizontal layout'}<ChevronRight size={13} />
               </span>
             </span>
@@ -1420,7 +1420,7 @@ export function PortalWidgetDrawer(props: WidgetDrawerProps) {
                 key={o.value}
                 onClick={() => set(f.key, o.value)}
                 className={`h-7 rounded-full px-3 text-[12px] font-medium transition-colors ${
-                  String(v) === o.value ? 'bg-[#3D8BD0] text-white' : 'border border-[#DFE5ED] bg-white text-[#64748B] hover:bg-[#F5F7FA]'
+                  String(v) === o.value ? 'bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] text-[color:var(--on-fill,#fff)]' : 'border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text-secondary,#64748B)] hover:bg-[color:var(--detail-surface,#F5F7FA)]'
                 }`}
               >{o.label}</button>
             ))}
@@ -1436,7 +1436,7 @@ export function PortalWidgetDrawer(props: WidgetDrawerProps) {
                    silently lose the font someone chose (§7.22). */
                 onClick={() => viewSet({ primary: p.primary, secondary: p.secondary, neutral: p.neutral })}
                 title={p.name}
-                className="flex h-9 items-center justify-center gap-1 rounded border border-[#DFE5ED] transition-colors hover:border-[#3D8BD0]"
+                className="flex h-9 items-center justify-center gap-1 rounded border border-[color:var(--detail-border,#DFE5ED)] transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)]"
               >
                 {[p.primary, p.secondary, p.neutral].map((c) => (
                   <span key={c} className="size-3.5 rounded-full" style={{ background: c }} />
@@ -1608,7 +1608,7 @@ export function PortalWidgetDrawer(props: WidgetDrawerProps) {
   const noteBlock = (which: 'content' | 'style') => notesFor(which).map((n) => (
     <p
       key={n.text}
-      className="mb-3 rounded border border-[#FDE68A] bg-[#FFFBEB] px-2.5 py-2 text-[12px] leading-[1.55] text-[#92400E]"
+      className="mb-3 rounded border border-[#FDE68A] bg-[color:var(--detail-tag-warning-bg,#FFFBEB)] px-2.5 py-2 text-[12px] leading-[1.55] text-[color:var(--detail-tag-warning-text,#92400E)]"
     >{n.text}</p>
   ));
 
@@ -1677,7 +1677,7 @@ export function PortalWidgetDrawer(props: WidgetDrawerProps) {
                   title={col.group}
                   open={openGroups.includes(col.group)}
                   onToggle={() => toggleGroup(col.group)}
-                  badge={<span className="text-[11px] text-[#9CA3AF]">{items.length}{col.max ? ` / ${col.max}` : ''}</span>}
+                  badge={<span className="text-[11px] text-[color:var(--detail-text-faint,#9CA3AF)]">{items.length}{col.max ? ` / ${col.max}` : ''}</span>}
                 >
                   {/* Child blocks are ordinary widgets, so the Add action asks WHICH — a card can hold
                       a Text, an Image or a Button, and they are genuinely different things. */}
@@ -1687,7 +1687,7 @@ export function PortalWidgetDrawer(props: WidgetDrawerProps) {
                         <button
                           key={ct.type}
                           onClick={() => addItem({ type: ct.type })}
-                          className="h-7 flex-1 rounded border border-[#DFE5ED] bg-white text-[12px] font-medium text-[#364658] transition-colors hover:border-[#3D8BD0] hover:text-[#3D8BD0]"
+                          className="h-7 flex-1 rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] text-[12px] font-medium text-[color:var(--detail-text,#364658)] transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)] hover:text-[color:var(--detail-accent,#3D8BD0)]"
                         >+ {ct.label}</button>
                       ))}
                     </div>
@@ -1761,7 +1761,7 @@ export function PortalWidgetDrawer(props: WidgetDrawerProps) {
     <DesignGroupsCtx.Provider value={designGroups}>
     <div ref={rootRef} className="flex h-full flex-col">
       {/* ── header ── */}
-      <div className="flex-shrink-0 border-b border-[#F0F2F5] px-4 pb-0 pt-3">
+      <div className="flex-shrink-0 border-b border-[color:var(--detail-border-soft,#F0F2F5)] px-4 pb-0 pt-3">
         {/* ⚠️ No breadcrumb trail above the title. Stepping up to the parent survives as the back
             arrow ON the title row — one control instead of a row of ancestors that mostly repeated
             what the canvas already shows selected. */}
@@ -1770,19 +1770,19 @@ export function PortalWidgetDrawer(props: WidgetDrawerProps) {
             shifted position depending on how deep you were, which is the one thing a header should
             not do. Icon and title, left-aligned, always in the same place. */}
         <div className="mb-3 mt-0.5 flex items-center gap-2">
-          <span className="flex size-8 flex-shrink-0 items-center justify-center rounded bg-[#EBF5FF] text-[#3D8BD0]">
+          <span className="flex size-8 flex-shrink-0 items-center justify-center rounded bg-[color:var(--detail-pill-bg,#EBF5FF)] text-[color:var(--detail-accent,#3D8BD0)]">
             {NODE_ICON[node.kind] ?? <Layers size={16} />}
           </span>
           <span className="min-w-0 flex-1">
             <span className="flex items-center gap-1.5">
-              <span className="truncate text-[14px] font-semibold text-[#364658]">{node.name}</span>
+              <span className="truncate text-[14px] font-semibold text-[color:var(--detail-text,#364658)]">{node.name}</span>
               {cfg.hidden === true && <Badge>Hidden</Badge>}
               {!open && <Badge>Locked</Badge>}
             </span>
             {/* ⚠️ Only when it ADDS something. "Contact Us / Contact Us" is the same words twice,
                 the second greyed as if it were a description. */}
             {spec.name.trim().toLowerCase() !== node.name.trim().toLowerCase() && (
-              <span className="block text-[12px] text-[#7B8FA5]">{spec.name}</span>
+              <span className="block text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">{spec.name}</span>
             )}
           </span>
           {/* ⚠️ Reset sits with the NAME of what it resets. Above the header it read as a panel
@@ -1793,7 +1793,7 @@ export function PortalWidgetDrawer(props: WidgetDrawerProps) {
             <button
               onClick={onReset}
               title="Reset this element to default"
-              className="flex size-8 flex-shrink-0 items-center justify-center rounded text-[#64748B] transition-colors hover:bg-[#F3F4F6] hover:text-[#364658]"
+              className="flex size-8 flex-shrink-0 items-center justify-center rounded text-[color:var(--detail-text-secondary,#64748B)] transition-colors hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)] hover:text-[color:var(--detail-text,#364658)]"
             ><RotateCcw size={15} /></button>
           )}
         </div>

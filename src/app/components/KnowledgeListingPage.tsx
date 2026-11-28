@@ -38,16 +38,16 @@ const folderLabel = (id: string) => KNOWLEDGE_FOLDERS.find((f) => f.id === id)?.
 function FolderPermissions({ read, write }: { read: string; write: string }) {
   const item = (icon: React.ReactNode, label: string, value: string) => (
     <span className="flex min-w-0 items-center gap-2.5">
-      <span className="flex size-7 flex-shrink-0 items-center justify-center rounded bg-[#3D8BD0]/10 text-[#3D8BD0]">{icon}</span>
+      <span className="flex size-7 flex-shrink-0 items-center justify-center rounded bg-[color:var(--primary-button-bg,#3D8BD0)]/10 text-[color:var(--detail-accent,#3D8BD0)]">{icon}</span>
       <span className="min-w-0">
-        <span className="block text-[12px] leading-tight text-[#64748B]">{label}</span>
-        <span className="block truncate text-[13px] font-medium leading-tight text-[#364658]">{value}</span>
+        <span className="block text-[12px] leading-tight text-[color:var(--detail-text-secondary,#64748B)]">{label}</span>
+        <span className="block truncate text-[13px] font-medium leading-tight text-[color:var(--detail-text,#364658)]">{value}</span>
       </span>
     </span>
   );
   return (
     /* pl-6 lines the first badge up with the grid's checkbox gutter below it. */
-    <div className="flex flex-wrap items-center gap-x-10 gap-y-3 border-b border-[#F1F5F9] py-3 pl-6 pr-4">
+    <div className="flex flex-wrap items-center gap-x-10 gap-y-3 border-b border-[color:var(--detail-border-soft,#F1F5F9)] py-3 pl-6 pr-4">
       {item(<Eye size={15} />, 'Read Permission', read)}
       {item(<SquarePen size={15} />, 'Write Permission', write)}
     </div>

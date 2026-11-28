@@ -95,22 +95,22 @@ export function BomIngestPanel({ isOpen, onClose, onIngest }: BomIngestPanelProp
 
   const Field = ({ label, children }: { label: React.ReactNode; children: React.ReactNode }) => (
     <div className="min-w-0">
-      <label className="mb-1.5 block text-[12px] font-medium text-[#7B8FA5]">{label}</label>
+      <label className="mb-1.5 block text-[12px] font-medium text-[color:var(--detail-text-muted,#7B8FA5)]">{label}</label>
       {children}
     </div>
   );
-  const input = 'h-9 w-full rounded border border-[#d1d5db] bg-white px-3 text-[13px] text-[#364658] placeholder:text-[#9ca3af] focus:border-[#3D8BD0] focus:outline-none focus:ring-1 focus:ring-[#3D8BD0]';
+  const input = 'h-9 w-full rounded border border-[color:var(--detail-border,#d1d5db)] bg-[color:var(--page-background-color,#fff)] px-3 text-[13px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9ca3af)] focus:border-[color:var(--detail-accent,#3D8BD0)] focus:outline-none focus:ring-1 focus:ring-[color:var(--detail-accent,#3D8BD0)]';
 
   return (
     <div className="fixed inset-0 z-[9999] flex items-center justify-end bg-black/50">
-      <div className="flex h-full w-[640px] max-w-[96vw] flex-col bg-white shadow-xl">
+      <div className="flex h-full w-[640px] max-w-[96vw] flex-col bg-[color:var(--page-background-color,#fff)] shadow-xl">
         {/* Header */}
-        <div className="flex items-start justify-between gap-3 border-b border-[#DFE5ED] px-5 py-3">
+        <div className="flex items-start justify-between gap-3 border-b border-[color:var(--detail-border,#DFE5ED)] px-5 py-3">
           <div className="min-w-0">
-            <h3 className="text-[16px] font-semibold text-[#364658]">Ingest SBOM</h3>
-            <p className="mt-0.5 text-[13px] text-[#7B8FA5]">SPDX 2.3 or CycloneDX 1.4–1.6 (JSON or XML)</p>
+            <h3 className="text-[16px] font-semibold text-[color:var(--detail-text,#364658)]">Ingest SBOM</h3>
+            <p className="mt-0.5 text-[13px] text-[color:var(--detail-text-muted,#7B8FA5)]">SPDX 2.3 or CycloneDX 1.4–1.6 (JSON or XML)</p>
           </div>
-          <button onClick={onClose} className="flex size-8 flex-shrink-0 items-center justify-center rounded text-[#7B8FA5] transition-colors hover:bg-[#F3F4F6] hover:text-[#364658]">
+          <button onClick={onClose} className="flex size-8 flex-shrink-0 items-center justify-center rounded text-[color:var(--detail-text-muted,#7B8FA5)] transition-colors hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)] hover:text-[color:var(--detail-text,#364658)]">
             <X size={18} />
           </button>
         </div>
@@ -118,8 +118,8 @@ export function BomIngestPanel({ isOpen, onClose, onIngest }: BomIngestPanelProp
         <div className="min-h-0 flex-1 overflow-y-auto px-5 py-5">
           {/* ── Map components to CI ───────────────────────────────────────── */}
           <div className="mb-2 flex items-center gap-2">
-            <Server size={16} className="text-[#3D8BD0]" />
-            <h4 className="text-[14px] font-semibold text-[#364658]">Map components to CI</h4>
+            <Server size={16} className="text-[color:var(--detail-accent,#3D8BD0)]" />
+            <h4 className="text-[14px] font-semibold text-[color:var(--detail-text,#364658)]">Map components to CI</h4>
           </div>
 
           <div className="flex items-start gap-2">
@@ -129,34 +129,34 @@ export function BomIngestPanel({ isOpen, onClose, onIngest }: BomIngestPanelProp
                 onClick={() => { setShowCiMenu((v) => !v); setShowTypeMenu(false); }}
                 className={`${input} flex items-center justify-between gap-2 text-left`}
               >
-                <span className={`truncate ${selected ? 'text-[#364658]' : 'text-[#9ca3af]'}`}>
+                <span className={`truncate ${selected ? 'text-[color:var(--detail-text,#364658)]' : 'text-[color:var(--detail-text-faint,#9ca3af)]'}`}>
                   {selected ? `${selected.id} · ${selected.name}` : 'Select a CI…'}
                 </span>
-                <span className="flex-shrink-0 text-[#7B8FA5]">▾</span>
+                <span className="flex-shrink-0 text-[color:var(--detail-text-muted,#7B8FA5)]">▾</span>
               </button>
               {showCiMenu && (
                 <>
                   <div className="fixed inset-0 z-40" onClick={() => setShowCiMenu(false)} />
-                  <div className="absolute left-0 top-full z-50 mt-1 max-h-[280px] w-full overflow-y-auto rounded-lg border border-[#DFE5ED] bg-white py-1 shadow-lg">
+                  <div className="absolute left-0 top-full z-50 mt-1 max-h-[280px] w-full overflow-y-auto rounded-lg border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--dropdown-background,#fff)] py-1 shadow-lg">
                     {created.length > 0 && (
-                      <div className="px-3 pb-1 pt-2 text-[11px] font-semibold uppercase tracking-wide text-[#7B8FA5]">Created just now</div>
+                      <div className="px-3 pb-1 pt-2 text-[11px] font-semibold uppercase tracking-wide text-[color:var(--detail-text-muted,#7B8FA5)]">Created just now</div>
                     )}
                     {options.map((o, i) => (
                       <div key={o.id}>
                         {i === created.length && created.length > 0 && (
-                          <div className="mt-1 border-t border-[#F0F2F5] px-3 pb-1 pt-2 text-[11px] font-semibold uppercase tracking-wide text-[#7B8FA5]">Existing CIs</div>
+                          <div className="mt-1 border-t border-[color:var(--detail-border-soft,#F0F2F5)] px-3 pb-1 pt-2 text-[11px] font-semibold uppercase tracking-wide text-[color:var(--detail-text-muted,#7B8FA5)]">Existing CIs</div>
                         )}
                         <button
                           onClick={() => { setCiId(o.id); setShowCiMenu(false); }}
                           className={`flex w-full items-center justify-between gap-2 px-3 py-2 text-left text-[13px] transition-colors ${
-                            o.id === ciId ? 'bg-[#F5FAFF] font-medium text-[#3D8BD0]' : 'text-[#364658] hover:bg-[#F9FAFB]'
+                            o.id === ciId ? 'bg-[color:var(--detail-surface,#F5FAFF)] font-medium text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text,#364658)] hover:bg-[color:var(--detail-surface,#F9FAFB)]'
                           }`}
                         >
                           <span className="min-w-0 truncate">
                             <span className="font-medium">{o.id}</span>
-                            <span className="ml-1.5 text-[#7B8FA5]">{o.name}</span>
+                            <span className="ml-1.5 text-[color:var(--detail-text-muted,#7B8FA5)]">{o.name}</span>
                           </span>
-                          <span className="flex-shrink-0 text-[11px] text-[#9CA3AF]">{o.sub}</span>
+                          <span className="flex-shrink-0 text-[11px] text-[color:var(--detail-text-faint,#9CA3AF)]">{o.sub}</span>
                         </button>
                       </div>
                     ))}
@@ -167,7 +167,7 @@ export function BomIngestPanel({ isOpen, onClose, onIngest }: BomIngestPanelProp
 
             <button
               onClick={() => setAdding(true)}
-              className="inline-flex h-9 flex-shrink-0 items-center gap-1.5 rounded bg-[#3D8BD0] px-3 text-[13px] font-medium text-white transition-colors hover:bg-[#3479b5]"
+              className="inline-flex h-9 flex-shrink-0 items-center gap-1.5 rounded bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] px-3 text-[13px] font-medium text-[color:var(--on-fill,#fff)] transition-colors hover:bg-[color:var(--primary-button-hover-bg,#3479b5)] hover:[--on-fill:var(--primary-button-text,#fff)]"
             >
               <Plus size={15} /> Add new CI
             </button>
@@ -175,8 +175,8 @@ export function BomIngestPanel({ isOpen, onClose, onIngest }: BomIngestPanelProp
 
           {/* ── Product / application ──────────────────────────────────────── */}
           <div className="mb-2 mt-6 flex items-center gap-2">
-            <Box size={16} className="text-[#3D8BD0]" />
-            <h4 className="text-[14px] font-semibold text-[#364658]">Product / application</h4>
+            <Box size={16} className="text-[color:var(--detail-accent,#3D8BD0)]" />
+            <h4 className="text-[14px] font-semibold text-[color:var(--detail-text,#364658)]">Product / application</h4>
           </div>
           <input
             type="text"
@@ -187,7 +187,7 @@ export function BomIngestPanel({ isOpen, onClose, onIngest }: BomIngestPanelProp
           />
 
           {/* ── Source: a file, or a URL to pull from ──────────────────────── */}
-          <div className="mt-6 rounded-lg bg-[#F7F9FC] p-4">
+          <div className="mt-6 rounded-lg bg-[color:var(--detail-surface,#F7F9FC)] p-4">
             <div
               onDragOver={(e) => { e.preventDefault(); setDragOver(true); }}
               onDragLeave={() => setDragOver(false)}
@@ -198,26 +198,26 @@ export function BomIngestPanel({ isOpen, onClose, onIngest }: BomIngestPanelProp
               }}
               onClick={() => fileRef.current?.click()}
               className={`flex cursor-pointer flex-col items-center justify-center rounded-lg border border-dashed px-4 py-7 text-center transition-colors ${
-                dragOver ? 'border-[#3D8BD0] bg-[#F5FAFF]' : file ? 'border-[#22C55E] bg-[#ECFDF3]' : 'border-[#CBD5E1] bg-white hover:border-[#3D8BD0]'
+                dragOver ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--detail-surface,#F5FAFF)]' : file ? 'border-[color:var(--green-50,#22C55E)] bg-[color:var(--detail-tag-success-bg,#ECFDF3)]' : 'border-[color:var(--detail-border,#CBD5E1)] bg-[color:var(--page-background-color,#fff)] hover:border-[color:var(--detail-accent,#3D8BD0)]'
               }`}
             >
               {file ? (
                 <>
-                  <FileJson size={22} className="mb-2 text-[#22A06B]" />
-                  <p className="text-[13px] font-medium text-[#364658]">{file.name}</p>
-                  <p className="mt-0.5 text-[12px] text-[#7B8FA5]">
+                  <FileJson size={22} className="mb-2 text-[color:var(--green-60,#22A06B)]" />
+                  <p className="text-[13px] font-medium text-[color:var(--detail-text,#364658)]">{file.name}</p>
+                  <p className="mt-0.5 text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">
                     {(file.size / 1024).toFixed(1)} KB ·{' '}
                     <button
                       onClick={(e) => { e.stopPropagation(); setFile(null); }}
-                      className="font-medium text-[#3D8BD0] hover:underline"
+                      className="font-medium text-[color:var(--page-link-color,#3D8BD0)] hover:underline"
                     >Choose a different file</button>
                   </p>
                 </>
               ) : (
                 <>
-                  <Upload size={22} className="mb-2 text-[#7B8FA5]" />
-                  <p className="text-[13px] font-medium text-[#364658]">Drop an SBOM file here, or click to choose</p>
-                  <p className="mt-0.5 text-[12px] text-[#7B8FA5]">.json / .xml — SPDX or CycloneDX · parsed locally in your browser</p>
+                  <Upload size={22} className="mb-2 text-[color:var(--detail-text-muted,#7B8FA5)]" />
+                  <p className="text-[13px] font-medium text-[color:var(--detail-text,#364658)]">Drop an SBOM file here, or click to choose</p>
+                  <p className="mt-0.5 text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">.json / .xml — SPDX or CycloneDX · parsed locally in your browser</p>
                 </>
               )}
               <input
@@ -231,15 +231,15 @@ export function BomIngestPanel({ isOpen, onClose, onIngest }: BomIngestPanelProp
 
             {/* The two sources are alternatives, so the rule says so out loud */}
             <div className="my-3 flex items-center gap-3">
-              <span className="h-px flex-1 bg-[#E5E7EB]" />
-              <span className="text-[12px] font-medium uppercase tracking-wide text-[#9CA3AF]">or</span>
-              <span className="h-px flex-1 bg-[#E5E7EB]" />
+              <span className="h-px flex-1 bg-[color:var(--neutral-lighter,#E5E7EB)]" />
+              <span className="text-[12px] font-medium uppercase tracking-wide text-[color:var(--detail-text-faint,#9CA3AF)]">or</span>
+              <span className="h-px flex-1 bg-[color:var(--neutral-lighter,#E5E7EB)]" />
             </div>
 
             <Field label="Pull from an API endpoint">
               <div className="flex items-center gap-2">
                 <div className="relative min-w-0 flex-1">
-                  <Link2 size={15} className="absolute left-3 top-1/2 -translate-y-1/2 text-[#9ca3af]" />
+                  <Link2 size={15} className="absolute left-3 top-1/2 -translate-y-1/2 text-[color:var(--detail-text-faint,#9ca3af)]" />
                   <input
                     type="text"
                     value={apiUrl}
@@ -251,7 +251,7 @@ export function BomIngestPanel({ isOpen, onClose, onIngest }: BomIngestPanelProp
                 <button
                   onClick={() => apiUrl.trim() && toast.success('Fetched the document from the endpoint')}
                   disabled={!apiUrl.trim()}
-                  className="inline-flex h-9 flex-shrink-0 items-center rounded border border-[#DFE5ED] bg-white px-3 text-[13px] font-medium text-[#364658] transition-colors hover:bg-[#F5F7FA] disabled:cursor-not-allowed disabled:text-[#9CA3AF]"
+                  className="inline-flex h-9 flex-shrink-0 items-center rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-3 text-[13px] font-medium text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)] disabled:cursor-not-allowed disabled:text-[color:var(--detail-text-faint,#9CA3AF)]"
                 >Fetch</button>
               </div>
             </Field>
@@ -259,18 +259,18 @@ export function BomIngestPanel({ isOpen, onClose, onIngest }: BomIngestPanelProp
         </div>
 
         {/* Footer */}
-        <div className="flex items-center justify-between gap-3 border-t border-[#DFE5ED] px-5 py-3">
-          <span className="text-[12px] text-[#7B8FA5]">
+        <div className="flex items-center justify-between gap-3 border-t border-[color:var(--detail-border,#DFE5ED)] px-5 py-3">
+          <span className="text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">
             {!ciId ? 'Pick a CI to map the components to.' : !hasSource ? 'Add a file or an API endpoint.' : 'Ready to ingest.'}
           </span>
           <div className="flex items-center gap-2">
-            <button onClick={onClose} className="inline-flex h-8 items-center rounded border border-[#DFE5ED] bg-white px-4 text-[13px] font-medium text-[#364658] transition-colors hover:bg-[#F5F7FA]">
+            <button onClick={onClose} className="inline-flex h-8 items-center rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-4 text-[13px] font-medium text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]">
               Cancel
             </button>
             <button
               onClick={submit}
               disabled={!valid}
-              className="inline-flex h-8 items-center gap-1.5 rounded bg-[#3D8BD0] px-4 text-[13px] font-medium text-white transition-colors hover:bg-[#3479b5] disabled:cursor-not-allowed disabled:bg-[#CBD5E1]"
+              className="inline-flex h-8 items-center gap-1.5 rounded bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] px-4 text-[13px] font-medium text-[color:var(--on-fill,#fff)] transition-colors hover:bg-[color:var(--primary-button-hover-bg,#3479b5)] hover:[--on-fill:var(--primary-button-text,#fff)] disabled:cursor-not-allowed disabled:bg-[color:var(--border-color-hover,#CBD5E1)]"
             >
               <Check size={15} /> Ingest SBOM
             </button>
@@ -282,20 +282,20 @@ export function BomIngestPanel({ isOpen, onClose, onIngest }: BomIngestPanelProp
           its own required field, and it must not push the ingest form around while open. */}
       {adding && (
         <div className="fixed inset-0 z-[10000] flex items-center justify-end bg-black/40">
-          <div className="flex h-full w-[460px] max-w-[96vw] flex-col bg-white shadow-xl">
-            <div className="flex items-start justify-between gap-3 border-b border-[#DFE5ED] px-5 py-3">
+          <div className="flex h-full w-[460px] max-w-[96vw] flex-col bg-[color:var(--page-background-color,#fff)] shadow-xl">
+            <div className="flex items-start justify-between gap-3 border-b border-[color:var(--detail-border,#DFE5ED)] px-5 py-3">
               <div className="min-w-0">
-                <h3 className="text-[16px] font-semibold text-[#364658]">New CI</h3>
-                <p className="mt-0.5 text-[13px] text-[#7B8FA5]">The asset the ingested components will hang off.</p>
+                <h3 className="text-[16px] font-semibold text-[color:var(--detail-text,#364658)]">New CI</h3>
+                <p className="mt-0.5 text-[13px] text-[color:var(--detail-text-muted,#7B8FA5)]">The asset the ingested components will hang off.</p>
               </div>
               <button
                 onClick={() => { setAdding(false); setNewTouched(false); }}
-                className="flex size-8 flex-shrink-0 items-center justify-center rounded text-[#7B8FA5] transition-colors hover:bg-[#F3F4F6] hover:text-[#364658]"
+                className="flex size-8 flex-shrink-0 items-center justify-center rounded text-[color:var(--detail-text-muted,#7B8FA5)] transition-colors hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)] hover:text-[color:var(--detail-text,#364658)]"
               ><X size={18} /></button>
             </div>
 
             <div className="min-h-0 flex-1 overflow-y-auto px-5 py-5">
-              <Field label={<>CI name <span className="text-[#DC2626]">*</span></>}>
+              <Field label={<>CI name <span className="text-[color:var(--detail-tag-danger-text,#DC2626)]">*</span></>}>
                 <input
                   type="text"
                   value={newName}
@@ -303,10 +303,10 @@ export function BomIngestPanel({ isOpen, onClose, onIngest }: BomIngestPanelProp
                   onChange={(e) => setNewName(e.target.value)}
                   onKeyDown={(e) => { if (e.key === 'Enter') saveNewCi(); }}
                   placeholder="e.g. WIN-NEWHOST01"
-                  className={`${input} ${newTouched && !newName.trim() ? 'border-[#DC2626] focus:border-[#DC2626] focus:ring-[#DC2626]' : ''}`}
+                  className={`${input} ${newTouched && !newName.trim() ? 'border-[color:var(--red-60,#DC2626)] focus:border-[color:var(--red-60,#DC2626)] focus:ring-[color:var(--red-60,#DC2626)]' : ''}`}
                 />
                 {newTouched && !newName.trim() && (
-                  <p className="mt-1 text-[12px] text-[#DC2626]">A CI needs a name — it is what the components hang off.</p>
+                  <p className="mt-1 text-[12px] text-[color:var(--detail-tag-danger-text,#DC2626)]">A CI needs a name — it is what the components hang off.</p>
                 )}
               </Field>
               <div className="mt-4">
@@ -321,15 +321,15 @@ export function BomIngestPanel({ isOpen, onClose, onIngest }: BomIngestPanelProp
               </div>
             </div>
 
-            <div className="flex items-center justify-end gap-2 border-t border-[#DFE5ED] px-5 py-3">
+            <div className="flex items-center justify-end gap-2 border-t border-[color:var(--detail-border,#DFE5ED)] px-5 py-3">
               <button
                 onClick={() => { setAdding(false); setNewTouched(false); }}
-                className="inline-flex h-8 items-center rounded border border-[#DFE5ED] bg-white px-4 text-[13px] font-medium text-[#364658] transition-colors hover:bg-[#F5F7FA]"
+                className="inline-flex h-8 items-center rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-4 text-[13px] font-medium text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]"
               >Cancel</button>
               <button
                 onClick={saveNewCi}
                 disabled={!newName.trim()}
-                className="inline-flex h-8 items-center gap-1.5 rounded bg-[#3D8BD0] px-4 text-[13px] font-medium text-white transition-colors hover:bg-[#3479b5] disabled:cursor-not-allowed disabled:bg-[#CBD5E1]"
+                className="inline-flex h-8 items-center gap-1.5 rounded bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] px-4 text-[13px] font-medium text-[color:var(--on-fill,#fff)] transition-colors hover:bg-[color:var(--primary-button-hover-bg,#3479b5)] hover:[--on-fill:var(--primary-button-text,#fff)] disabled:cursor-not-allowed disabled:bg-[color:var(--border-color-hover,#CBD5E1)]"
               ><Check size={15} /> Create CI</button>
             </div>
           </div>

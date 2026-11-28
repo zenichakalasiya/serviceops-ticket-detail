@@ -26,27 +26,27 @@ const MONTHS = [
 /** SLA tone drives the chip colour — the same rule the grid's Due By pill uses.
     Exported with the helpers below: the Gantt view speaks this same vocabulary. */
 export const TONE: Record<string, { dot: string; bg: string; fg: string }> = {
-  breached: { dot: '#EF4444', bg: '#FEF2F2', fg: '#B42318' },
-  due: { dot: '#F59E0B', bg: '#FFFAEB', fg: '#B54708' },
-  ok: { dot: '#22C55E', bg: '#F0FDF4', fg: '#15803D' },
-  done: { dot: '#94A3B8', bg: '#F8FAFC', fg: '#64748B' },
+  breached: { dot: 'var(--red-60,#EF4444)', bg: 'var(--detail-tag-danger-bg,#FEF2F2)', fg: 'var(--detail-tag-danger-text,#B42318)' },
+  due: { dot: 'var(--yellow-60,#F59E0B)', bg: 'var(--detail-tag-warning-bg,#FFFAEB)', fg: 'var(--detail-tag-warning-text,#B54708)' },
+  ok: { dot: 'var(--green-50,#22C55E)', bg: 'var(--detail-tag-success-bg,#F0FDF4)', fg: 'var(--detail-tag-success-text,#15803D)' },
+  done: { dot: '#94A3B8', bg: 'var(--detail-surface,#F8FAFC)', fg: 'var(--detail-text-secondary,#64748B)' },
 };
 
 /** Status and priority dots, same values the grid and board use. */
 export const STATUS_DOT: Record<string, string> = {
-  Open: '#3D8BD0',
-  'In Progress': '#6366F1',
-  Pending: '#fb923c',
-  Completed: '#22c55e',
+  Open: 'var(--blue-40,#3D8BD0)',
+  'In Progress': 'var(--blue-65,#6366F1)',
+  Pending: 'var(--orange-50,#fb923c)',
+  Completed: 'var(--green-50,#22c55e)',
   Closed: '#6b7280',
-  Cancelled: '#ef4444',
+  Cancelled: 'var(--red-60,#ef4444)',
   /* The project lifecycle's own states, so the Gantt rail's status chip colours a project
      the same way its listing does instead of falling back to grey. */
-  Planning: '#8B5CF6',
-  Implementation: '#22C55E',
-  'On Hold': '#D97706',
+  Planning: 'var(--purple-60,#8B5CF6)',
+  Implementation: 'var(--green-50,#22C55E)',
+  'On Hold': 'var(--orange-50,#D97706)',
 };
-const PRIORITY_DOT: Record<string, string> = { Urgent: '#dc2626', High: '#ef4444', Medium: '#fb923c', Low: '#22c55e' };
+const PRIORITY_DOT: Record<string, string> = { Urgent: 'var(--red-60,#dc2626)', High: 'var(--red-60,#ef4444)', Medium: 'var(--orange-50,#fb923c)', Low: 'var(--green-50,#22c55e)' };
 
 /** The SLA target window in hours per priority — mirrors the listing's SLA_TARGET. */
 const TARGET_HOURS: Record<string, number> = { Urgent: 4, High: 8, Medium: 72, Low: 120 };
@@ -119,12 +119,12 @@ const CardTip = ({ tip, align = 'center', children }: { tip: string; align?: 'ce
   <span className="group/tip relative inline-flex">
     {children}
     <span
-      className={`pointer-events-none absolute bottom-full z-10 mb-1.5 whitespace-nowrap rounded bg-[#1E293B] px-2 py-1 text-[11px] font-normal text-white opacity-0 shadow-md transition-opacity delay-150 group-hover/tip:opacity-100 ${
+      className={`pointer-events-none absolute bottom-full z-10 mb-1.5 whitespace-nowrap rounded bg-[color:var(--tooltip-background-color,#1E293B)] px-2 py-1 text-[11px] font-normal text-[color:var(--on-fill,#fff)] opacity-0 shadow-md transition-opacity delay-150 group-hover/tip:opacity-100 ${
         align === 'right' ? 'right-0' : 'left-1/2 -translate-x-1/2'
       }`}
     >
       {tip}
-      <span className={`absolute top-full border-4 border-transparent border-t-[#1E293B] ${align === 'right' ? 'right-2' : 'left-1/2 -ml-1'}`} />
+      <span className={`absolute top-full border-4 border-transparent border-t-[color:var(--tooltip-background-color,#1E293B)] ${align === 'right' ? 'right-2' : 'left-1/2 -ml-1'}`} />
     </span>
   </span>
 );
@@ -225,12 +225,12 @@ export const EventTip = ({
               top: tip.below ? tip.bottom + 10 : tip.top - 10,
               transform: tip.below ? 'translateX(-50%)' : 'translate(-50%, -100%)',
             }}
-            className="fixed z-[10010] rounded-lg border border-[#E5E7EB] bg-white text-[#364658] shadow-[0_8px_24px_rgba(15,23,42,0.12)]"
+            className="fixed z-[10010] rounded-lg border border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text,#364658)] shadow-[0_8px_24px_rgba(15,23,42,0.12)]"
           >
             {/* Pointer at the hovered spot, so the card reads as belonging to it. */}
             <span
-              className={`absolute left-1/2 size-2.5 -translate-x-1/2 rotate-45 bg-white ${
-                tip.below ? '-top-[5px] border-l border-t border-[#E5E7EB]' : '-bottom-[5px] border-b border-r border-[#E5E7EB]'
+              className={`absolute left-1/2 size-2.5 -translate-x-1/2 rotate-45 bg-[color:var(--page-background-color,#fff)] ${
+                tip.below ? '-top-[5px] border-l border-t border-[color:var(--detail-border,#E5E7EB)]' : '-bottom-[5px] border-b border-r border-[color:var(--detail-border,#E5E7EB)]'
               }`}
             />
         {/* The action sits on the chip row, so a card that has one needs the extra width or
@@ -239,8 +239,8 @@ export const EventTip = ({
         <div className={`w-max min-w-[286px] px-3 py-2.5 ${action ? 'max-w-[520px]' : 'max-w-[360px]'}`}>
           <div className="flex items-start gap-2.5">
             <div className="min-w-0 flex-1">
-              <div className="text-[11px] font-medium text-[#94A3B8]">{t.id}</div>
-              <div className="mt-0.5 text-[12.5px] font-semibold leading-snug text-[#1E293B]">{t.subject}</div>
+              <div className="text-[11px] font-medium text-[color:var(--detail-text-faint,#94A3B8)]">{t.id}</div>
+              <div className="mt-0.5 text-[12.5px] font-semibold leading-snug text-[color:var(--page-text-color,#1E293B)]">{t.subject}</div>
             </div>
             {/* The kanban card's corner-avatar recipe: face only, name on hover. */}
             <CardTip
@@ -248,37 +248,37 @@ export const EventTip = ({
               tip={t.assignedTo.name && t.assignedTo.name !== 'Unassigned' ? `Assigned to ${t.assignedTo.name}` : 'Unassigned'}
             >
               {t.assignedTo.name && t.assignedTo.name !== 'Unassigned' ? (
-                <span className="flex size-5 flex-shrink-0 items-center justify-center rounded bg-[#3D8BD0] text-[9px] font-semibold text-white">
+                <span className="flex size-5 flex-shrink-0 items-center justify-center rounded bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] text-[9px] font-semibold text-[color:var(--on-fill,#fff)]">
                   {t.assignedTo.initials}
                 </span>
               ) : (
-                <span className="size-5 flex-shrink-0 rounded-full border-2 border-dashed border-[#9CA3AF]" />
+                <span className="size-5 flex-shrink-0 rounded-full border-2 border-dashed border-[color:var(--border-color-hover,#9CA3AF)]" />
               )}
             </CardTip>
           </div>
           {/* The Readiness band was removed: the stage · status chip below already says
               where the record stands, and a percentage repeated the same fact. */}
           {(endOf(t).getTime() > t.dueBy.getTime() || t.windowNote) && (
-            <div className="mt-2 grid grid-cols-[58px_1fr] items-start gap-x-3 gap-y-2 border-t border-[#F0F1F3] pt-2.5 text-[11px]">
+            <div className="mt-2 grid grid-cols-[58px_1fr] items-start gap-x-3 gap-y-2 border-t border-[color:var(--detail-border-soft,#F0F1F3)] pt-2.5 text-[11px]">
               {/* First fact on a calendar: the window is WHY the pill sits where it does. */}
               {endOf(t).getTime() > t.dueBy.getTime() && (
                 <>
-                  <span className="text-[#7B8FA5]">Schedule</span>
-                  <span className="min-w-0 font-medium text-[#475569]">{windowLabel(t)}</span>
+                  <span className="text-[color:var(--detail-text-muted,#7B8FA5)]">Schedule</span>
+                  <span className="min-w-0 font-medium text-[color:var(--detail-text-secondary,#475569)]">{windowLabel(t)}</span>
                 </>
               )}
               {t.rollout && (
                 <>
-                  <span className="text-[#7B8FA5]">Rollout</span>
-                  <span className="min-w-0 text-[#475569]">
+                  <span className="text-[color:var(--detail-text-muted,#7B8FA5)]">Rollout</span>
+                  <span className="min-w-0 text-[color:var(--detail-text-secondary,#475569)]">
                     {fmtDay(t.rollout.start)}, {fmtTime(t.rollout.start)} – {fmtDay(t.rollout.end)}, {fmtTime(t.rollout.end)}
                   </span>
                 </>
               )}
               {t.downtime && (
                 <>
-                  <span className="text-[#7B8FA5]">Down time</span>
-                  <span className="min-w-0 font-medium text-[#B42318]">
+                  <span className="text-[color:var(--detail-text-muted,#7B8FA5)]">Down time</span>
+                  <span className="min-w-0 font-medium text-[color:var(--detail-tag-danger-text,#B42318)]">
                     {fmtDay(t.downtime.start)}, {fmtTime(t.downtime.start)} – {fmtDay(t.downtime.end)}, {fmtTime(t.downtime.end)}
                   </span>
                 </>
@@ -287,8 +287,8 @@ export const EventTip = ({
                   that reports a plan instead (a project) gets its plan, below. */}
               {t.windowNote && !t.stats && (
                 <>
-                  <span className="text-[#7B8FA5]">Impact</span>
-                  <span className="min-w-0 text-[#475569] line-clamp-3">{t.windowNote}</span>
+                  <span className="text-[color:var(--detail-text-muted,#7B8FA5)]">Impact</span>
+                  <span className="min-w-0 text-[color:var(--detail-text-secondary,#475569)] line-clamp-3">{t.windowNote}</span>
                 </>
               )}
             </div>
@@ -299,19 +299,19 @@ export const EventTip = ({
               you have to read, where a row of counts is something you can scan — and a
               zero is as informative as a number here, so none of them are hidden. */}
           {t.stats && t.stats.length > 0 && (
-            <div className="mt-2 border-t border-[#F0F1F3] pt-2.5">
+            <div className="mt-2 border-t border-[color:var(--detail-border-soft,#F0F1F3)] pt-2.5">
               {typeof t.statsProgress === 'number' && (
                 <div className="mb-2.5 flex items-center gap-2">
-                  <span className="h-1.5 min-w-0 flex-1 overflow-hidden rounded-full bg-[#EEF1F4]">
+                  <span className="h-1.5 min-w-0 flex-1 overflow-hidden rounded-full bg-[color:var(--detail-segment-active-bg,#EEF1F4)]">
                     <span
                       className="block h-full rounded-full"
                       style={{
                         width: `${Math.max(0, Math.min(100, t.statsProgress))}%`,
-                        backgroundColor: t.statsProgress >= 100 ? '#22C55E' : '#3D8BD0',
+                        backgroundColor: t.statsProgress >= 100 ? 'var(--green-50,#22C55E)' : 'var(--blue-40,#3D8BD0)',
                       }}
                     />
                   </span>
-                  <span className="flex-shrink-0 text-[11px] font-semibold tabular-nums text-[#364658]">
+                  <span className="flex-shrink-0 text-[11px] font-semibold tabular-nums text-[color:var(--detail-text,#364658)]">
                     {Math.round(t.statsProgress)}%
                   </span>
                 </div>
@@ -319,10 +319,10 @@ export const EventTip = ({
               <div className="flex items-start gap-4">
                 {t.stats.map((s) => (
                   <div key={s.label} className="min-w-0">
-                    <div className="text-[15px] font-semibold leading-none tabular-nums" style={{ color: s.color ?? '#1E293B' }}>
+                    <div className="text-[15px] font-semibold leading-none tabular-nums" style={{ color: s.color ?? 'var(--page-text-color,#1E293B)' }}>
                       {s.value}
                     </div>
-                    <div className="mt-1 whitespace-nowrap text-[10.5px] text-[#94A3B8]">{s.label}</div>
+                    <div className="mt-1 whitespace-nowrap text-[10.5px] text-[color:var(--detail-text-faint,#94A3B8)]">{s.label}</div>
                   </div>
                 ))}
               </div>
@@ -333,17 +333,17 @@ export const EventTip = ({
               the full deadline stays one click away on the record. */}
           {/* Wraps rather than overlaps: a long stage name plus a priority, an SLA pill and
               an action can outrun any ceiling, and a second line is the right answer there. */}
-          <div className="mt-2 flex flex-wrap items-center gap-x-1.5 gap-y-1.5 border-t border-[#F0F1F3] pt-2.5">
+          <div className="mt-2 flex flex-wrap items-center gap-x-1.5 gap-y-1.5 border-t border-[color:var(--detail-border-soft,#F0F1F3)] pt-2.5">
             {(() => {
               const staged = t.stageStatus?.includes(': ') ? t.stageStatus.split(': ') : null;
               return (
                 <CardTip tip={staged ? `Stage: ${staged[0]} · ${staged.slice(1).join(': ')}` : `Status: ${t.status}`}>
-                  <span className="inline-flex h-[22px] max-w-[190px] items-center gap-1.5 rounded border border-[#E5E7EB] px-1.5 text-[11px] text-[#364658]">
-                    <span className="size-1.5 flex-shrink-0 rounded-full" style={{ backgroundColor: STATUS_DOT[t.status] ?? '#94A3B8' }} />
+                  <span className="inline-flex h-[22px] max-w-[190px] items-center gap-1.5 rounded border border-[color:var(--detail-border,#E5E7EB)] px-1.5 text-[11px] text-[color:var(--detail-text,#364658)]">
+                    <span className="size-1.5 flex-shrink-0 rounded-full" style={{ backgroundColor: STATUS_DOT[t.status] ?? 'var(--neutral-light,#94A3B8)' }} />
                     {staged ? (
                       <span className="inline-flex min-w-0 items-center gap-1">
-                        <span className="flex-shrink-0 text-[#7B8FA5]">{staged[0]}</span>
-                        <span className="flex-shrink-0 text-[#CBD5E1]">·</span>
+                        <span className="flex-shrink-0 text-[color:var(--detail-text-muted,#7B8FA5)]">{staged[0]}</span>
+                        <span className="flex-shrink-0 text-[color:var(--input-placeholder-color,#CBD5E1)]">·</span>
                         <span className="truncate">{staged.slice(1).join(': ')}</span>
                       </span>
                     ) : (
@@ -354,8 +354,8 @@ export const EventTip = ({
               );
             })()}
             <CardTip tip={`Priority: ${t.priority}`}>
-              <span className="inline-flex h-[22px] items-center gap-1.5 rounded border border-[#E5E7EB] px-1.5 text-[11px] text-[#364658]">
-                <span className="size-1.5 flex-shrink-0 rounded-full" style={{ backgroundColor: PRIORITY_DOT[t.priority] ?? '#94A3B8' }} />
+              <span className="inline-flex h-[22px] items-center gap-1.5 rounded border border-[color:var(--detail-border,#E5E7EB)] px-1.5 text-[11px] text-[color:var(--detail-text,#364658)]">
+                <span className="size-1.5 flex-shrink-0 rounded-full" style={{ backgroundColor: PRIORITY_DOT[t.priority] ?? 'var(--neutral-light,#94A3B8)' }} />
                 {t.priority}
               </span>
             </CardTip>
@@ -380,7 +380,7 @@ export const EventTip = ({
                 /* `pl-4`, not just `ml-auto`: the card is `w-max`, so it sizes to its own
                    content and there is no slack for auto-margin to push into — the gap has
                    to be real padding or the link sits hard against the SLA pill. */
-                className="ml-auto flex-shrink-0 whitespace-nowrap pl-4 text-[11px] font-medium text-[#3D8BD0] transition-colors hover:text-[#2F7AB8] hover:underline"
+                className="ml-auto flex-shrink-0 whitespace-nowrap pl-4 text-[11px] font-medium text-[color:var(--page-link-color,#3D8BD0)] transition-colors hover:text-[color:var(--page-link-color,#2F7AB8)] hover:underline"
               >
                 {action.label}
               </button>
@@ -422,10 +422,10 @@ export const readinessOf = (
   const sp = stageProgress(t);
   if (!sp) return null;
   const pct = Math.round((sp.n / sp.m) * 100);
-  const red = { color: '#EF4444', bg: '#FEF2F2', fg: '#B42318' };
-  const amber = { color: '#F59E0B', bg: '#FFFAEB', fg: '#B54708' };
-  const green = { color: '#22C55E', bg: '#F0FDF4', fg: '#15803D' };
-  const gray = { color: '#94A3B8', bg: '#F8FAFC', fg: '#64748B' };
+  const red = { color: 'var(--red-60,#EF4444)', bg: 'var(--detail-tag-danger-bg,#FEF2F2)', fg: 'var(--detail-tag-danger-text,#B42318)' };
+  const amber = { color: 'var(--yellow-60,#F59E0B)', bg: 'var(--detail-tag-warning-bg,#FFFAEB)', fg: 'var(--detail-tag-warning-text,#B54708)' };
+  const green = { color: 'var(--green-50,#22C55E)', bg: 'var(--detail-tag-success-bg,#F0FDF4)', fg: 'var(--detail-tag-success-text,#15803D)' };
+  const gray = { color: '#94A3B8', bg: 'var(--detail-surface,#F8FAFC)', fg: 'var(--detail-text-secondary,#64748B)' };
   if (/completed|closed/i.test(st)) return { pct: 100, ...green };
   if (/review: failed/i.test(st)) return { pct, ...red, note: 'blocked' };
   if (/rejected/i.test(st)) return { pct, ...red, note: 'rejected' };
@@ -556,7 +556,7 @@ export function TicketCalendarView({
               {showRange && !isMultiDay(t) && endOf(t).getTime() > t.dueBy.getTime() ? ` – ${fmtTime(endOf(t))}` : ''}
             </span>
           )}
-          <span className="min-w-0 flex-1 truncate text-[11px] text-[#364658]">{t.subject}</span>
+          <span className="min-w-0 flex-1 truncate text-[11px] text-[color:var(--detail-text,#364658)]">{t.subject}</span>
           {/* A window that runs past today carries its landing day — the hover card has
               the full window, this is just enough to say "this one keeps going". */}
           {isMultiDay(t) && (
@@ -591,7 +591,7 @@ export function TicketCalendarView({
               {fmtTime(t.dueBy)}
             </span>
           )}
-          <span className="min-w-0 flex-1 truncate text-[11px] text-[#364658]">{t.subject}</span>
+          <span className="min-w-0 flex-1 truncate text-[11px] text-[color:var(--detail-text,#364658)]">{t.subject}</span>
           {contR ? (
             <span className="ml-auto flex-shrink-0 text-[10px] font-medium" style={{ color: tone.fg }}>
               → {fmtDay(endOf(t))}
@@ -633,7 +633,7 @@ export function TicketCalendarView({
       /* Same segmented recipe as the dashboard scope toggle: a white raised pill marks the
          active grain against the light track. */
       className={`h-7 rounded px-3 text-[12px] font-medium transition-colors ${
-        mode === m ? 'bg-white text-[#3D8BD0] shadow-sm' : 'text-[#64748B] hover:text-[#364658]'
+        mode === m ? 'bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-accent,#3D8BD0)] shadow-sm' : 'text-[color:var(--detail-text-secondary,#64748B)] hover:text-[color:var(--detail-text,#364658)]'
       }`}
     >
       {label}
@@ -643,31 +643,31 @@ export function TicketCalendarView({
   return (
     <div className="flex min-h-0 flex-1 flex-col overflow-hidden">
       {/* Toolbar — period left, navigation and grain right. */}
-      <div className="flex flex-shrink-0 flex-wrap items-center gap-3 border-b border-[#E5E7EB] px-6 py-3">
+      <div className="flex flex-shrink-0 flex-wrap items-center gap-3 border-b border-[color:var(--detail-border,#E5E7EB)] px-6 py-3">
         <div className="min-w-0">
-          <div className="truncate text-[15px] font-semibold text-[#1E293B]">{title}</div>
-          <div className="mt-0.5 text-[11px] text-[#94A3B8]">
+          <div className="truncate text-[15px] font-semibold text-[color:var(--page-text-color,#1E293B)]">{title}</div>
+          <div className="mt-0.5 text-[11px] text-[color:var(--detail-text-faint,#94A3B8)]">
             {totalShown} {totalShown === 1 ? noun : `${noun}s`} in this {mode}
           </div>
         </div>
 
         <div className="ml-auto flex flex-shrink-0 items-center gap-2">
-          <div className="flex items-center overflow-hidden rounded border border-[#DFE5ED]">
+          <div className="flex items-center overflow-hidden rounded border border-[color:var(--detail-border,#DFE5ED)]">
             <button
               onClick={() => step(-1)}
-              className="inline-flex h-8 w-8 items-center justify-center border-r border-[#DFE5ED] bg-white text-[#6b7280] transition-colors hover:bg-[#F5F7FA] hover:text-[#364658]"
+              className="inline-flex h-8 w-8 items-center justify-center border-r border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text-secondary,#6b7280)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)] hover:text-[color:var(--detail-text,#364658)]"
             >
               <ChevronLeft size={15} />
             </button>
             <button
               onClick={() => step(1)}
-              className="inline-flex h-8 w-8 items-center justify-center bg-white text-[#6b7280] transition-colors hover:bg-[#F5F7FA] hover:text-[#364658]"
+              className="inline-flex h-8 w-8 items-center justify-center bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text-secondary,#6b7280)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)] hover:text-[color:var(--detail-text,#364658)]"
             >
               <ChevronRight size={15} />
             </button>
           </div>
 
-          <div className="flex items-center gap-0.5 rounded border border-[#DFE5ED] bg-[#F8FAFC] p-0.5">
+          <div className="flex items-center gap-0.5 rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--detail-surface,#F8FAFC)] p-0.5">
             {segBtn('day', 'Day')}
             {segBtn('week', 'Week')}
             {segBtn('month', 'Month')}
@@ -682,23 +682,23 @@ export function TicketCalendarView({
             The pattern every ITSM change calendar lands on: a small month to jump around
             without losing the big grid, and a column that answers "what should I look at"
             when no specific day is chosen. */}
-        <div className="flex w-[264px] flex-shrink-0 flex-col overflow-y-auto border-r border-[#E5E7EB] bg-[#F8FAFC]">
+        <div className="flex w-[264px] flex-shrink-0 flex-col overflow-y-auto border-r border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--detail-surface,#F8FAFC)]">
             {/* Mini month — the DateTimePickerPopup cell recipe, sized down. */}
-            <div className="m-3 flex-shrink-0 rounded-lg border border-[#EEF1F4] bg-white p-3 shadow-[0_1px_2px_rgba(16,24,40,0.05)]">
+            <div className="m-3 flex-shrink-0 rounded-lg border border-[color:var(--detail-border-soft,#EEF1F4)] bg-[color:var(--page-background-color,#fff)] p-3 shadow-[0_1px_2px_rgba(16,24,40,0.05)]">
               <div className="mb-2 flex items-center justify-between">
-                <span className="text-[12px] font-semibold text-[#364658]">
+                <span className="text-[12px] font-semibold text-[color:var(--detail-text,#364658)]">
                   {MONTHS[cursor.getMonth()]} {cursor.getFullYear()}
                 </span>
                 <span className="flex items-center gap-0.5">
                   <button
                     onClick={() => setCursor(new Date(cursor.getFullYear(), cursor.getMonth() - 1, 1))}
-                    className="flex size-6 items-center justify-center rounded text-[#94A3B8] transition-colors hover:bg-[#F1F5F9] hover:text-[#364658]"
+                    className="flex size-6 items-center justify-center rounded text-[color:var(--detail-text-faint,#94A3B8)] transition-colors hover:bg-[color:var(--detail-segment-active-bg,#F1F5F9)] hover:text-[color:var(--detail-text,#364658)]"
                   >
                     <ChevronLeft size={14} />
                   </button>
                   <button
                     onClick={() => setCursor(new Date(cursor.getFullYear(), cursor.getMonth() + 1, 1))}
-                    className="flex size-6 items-center justify-center rounded text-[#94A3B8] transition-colors hover:bg-[#F1F5F9] hover:text-[#364658]"
+                    className="flex size-6 items-center justify-center rounded text-[color:var(--detail-text-faint,#94A3B8)] transition-colors hover:bg-[color:var(--detail-segment-active-bg,#F1F5F9)] hover:text-[color:var(--detail-text,#364658)]"
                   >
                     <ChevronRight size={14} />
                   </button>
@@ -706,7 +706,7 @@ export function TicketCalendarView({
               </div>
               <div className="grid grid-cols-7">
                 {MINI_WEEKDAYS.map((w) => (
-                  <div key={w} className="py-1 text-center text-[10px] font-medium text-[#A9B6C6]">
+                  <div key={w} className="py-1 text-center text-[10px] font-medium text-[color:var(--input-placeholder-color,#A9B6C6)]">
                     {w}
                   </div>
                 ))}
@@ -731,17 +731,17 @@ export function TicketCalendarView({
                       }}
                       className={`relative flex h-7 items-center justify-center rounded text-[12px] transition-colors ${
                         sel
-                          ? 'bg-[#3D8BD0] font-semibold text-white'
+                          ? 'bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] font-semibold text-[color:var(--on-fill,#fff)]'
                           : sameDay(d, today)
-                            ? 'border border-[#3D8BD0] font-semibold text-[#364658]'
-                            : 'text-[#364658] hover:bg-[#EFF3F8]'
+                            ? 'border border-[color:var(--detail-accent,#3D8BD0)] font-semibold text-[color:var(--detail-text,#364658)]'
+                            : 'text-[color:var(--detail-text,#364658)] hover:bg-[color:var(--detail-segment-active-bg,#EFF3F8)]'
                       }`}
                     >
                       {day}
                       {/* A dot marks a day with work — the reason to look at it. */}
                       {n > 0 && (
                         <span
-                          className={`absolute bottom-0.5 size-1 rounded-full ${sel ? 'bg-white' : 'bg-[#3D8BD0]'}`}
+                          className={`absolute bottom-0.5 size-1 rounded-full ${sel ? 'bg-[color:var(--page-background-color,#fff)]' : 'bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)]'}`}
                         />
                       )}
                     </button>
@@ -760,20 +760,20 @@ export function TicketCalendarView({
                   {day ? (
                     <>
                       <div className="mb-2 flex items-center gap-2 px-1">
-                        <span className="min-w-0 flex-1 truncate text-[12px] font-semibold text-[#1E293B]">
+                        <span className="min-w-0 flex-1 truncate text-[12px] font-semibold text-[color:var(--page-text-color,#1E293B)]">
                           {WEEKDAYS[day.getDay()]}, {MONTHS[day.getMonth()].slice(0, 3)} {day.getDate()}
                         </span>
                         {picked && (
                           <button
                             onClick={() => setPicked(null)}
-                            className="flex-shrink-0 rounded px-1.5 py-0.5 text-[11px] font-medium text-[#3D8BD0] transition-colors hover:bg-[#EBF5FF]"
+                            className="flex-shrink-0 rounded px-1.5 py-0.5 text-[11px] font-medium text-[color:var(--page-link-color,#3D8BD0)] transition-colors hover:bg-[color:var(--detail-pill-bg,#EBF5FF)]"
                           >
                             Clear
                           </button>
                         )}
                       </div>
                       {dayEvents.length === 0 ? (
-                        <div className="px-1 text-[12px] text-[#64748B]">Nothing scheduled on this day.</div>
+                        <div className="px-1 text-[12px] text-[color:var(--detail-text-secondary,#64748B)]">Nothing scheduled on this day.</div>
                       ) : (
                         <div className="space-y-1.5">
                           {dayEvents.map((t) => {
@@ -783,14 +783,14 @@ export function TicketCalendarView({
                                 key={t.id}
                                 onClick={() => onTicketClick(t)}
                                 style={{ borderLeftColor: tone.dot }}
-                                className="w-full rounded-md border border-[#EEF1F4] border-l-2 bg-white px-2.5 py-2 text-left shadow-[0_1px_2px_rgba(16,24,40,0.04)] transition-all hover:shadow-[0_2px_6px_rgba(16,24,40,0.08)]"
+                                className="w-full rounded-md border border-[color:var(--detail-border-soft,#EEF1F4)] border-l-2 bg-[color:var(--page-background-color,#fff)] px-2.5 py-2 text-left shadow-[0_1px_2px_rgba(16,24,40,0.04)] transition-all hover:shadow-[0_2px_6px_rgba(16,24,40,0.08)]"
                               >
                                 <span className="flex items-center gap-2">
-                                  <span className="min-w-0 flex-1 truncate text-[12px] font-medium text-[#364658]">{t.subject}</span>
-                                  <span className="flex-shrink-0 text-[10.5px] font-medium text-[#94A3B8]">{t.id}</span>
+                                  <span className="min-w-0 flex-1 truncate text-[12px] font-medium text-[color:var(--detail-text,#364658)]">{t.subject}</span>
+                                  <span className="flex-shrink-0 text-[10.5px] font-medium text-[color:var(--detail-text-faint,#94A3B8)]">{t.id}</span>
                                 </span>
-                                <span className="mt-1 flex items-center gap-1.5 text-[11px] font-medium text-[#64748B]">
-                                  <Clock size={11} className="flex-shrink-0 text-[#94A3B8]" />
+                                <span className="mt-1 flex items-center gap-1.5 text-[11px] font-medium text-[color:var(--detail-text-secondary,#64748B)]">
+                                  <Clock size={11} className="flex-shrink-0 text-[color:var(--detail-text-faint,#94A3B8)]" />
                                   <span className="min-w-0 truncate tabular-nums">
                                   {!isMultiDay(t)
                                     ? endOf(t).getTime() > t.dueBy.getTime()
@@ -804,8 +804,8 @@ export function TicketCalendarView({
                                   </span>
                                 </span>
                                 {t.windowNote && (
-                                  <span className="mt-1.5 block border-t border-[#F1F5F9] pt-1.5">
-                                    <span className="line-clamp-2 text-[11px] leading-4 text-[#94A3B8]">{t.windowNote}</span>
+                                  <span className="mt-1.5 block border-t border-[color:var(--detail-border-soft,#F1F5F9)] pt-1.5">
+                                    <span className="line-clamp-2 text-[11px] leading-4 text-[color:var(--detail-text-faint,#94A3B8)]">{t.windowNote}</span>
                                   </span>
                                 )}
                               </button>
@@ -815,7 +815,7 @@ export function TicketCalendarView({
                       )}
                     </>
                   ) : (
-                    <div className="px-1 text-[12px] text-[#64748B]">Nothing scheduled this month.</div>
+                    <div className="px-1 text-[12px] text-[color:var(--detail-text-secondary,#64748B)]">Nothing scheduled this month.</div>
                   )}
                 </div>
               );
@@ -830,12 +830,12 @@ export function TicketCalendarView({
             {/* Day masthead — small weekday over the big date, the calendar convention. */}
             {/* Weekday + date centred over the 86px time gutter, so the masthead reads as
                 the head of the time column — the convention the reference follows. */}
-            <div className="flex flex-shrink-0 items-end gap-3 border-b border-[#EEF1F4] py-2">
+            <div className="flex flex-shrink-0 items-end gap-3 border-b border-[color:var(--detail-border-soft,#EEF1F4)] py-2">
               <div className="w-[86px] flex-shrink-0 text-center">
-                <div className="text-[10px] font-semibold uppercase tracking-wide text-[#7B8FA5]">
+                <div className="text-[10px] font-semibold uppercase tracking-wide text-[color:var(--detail-text-muted,#7B8FA5)]">
                   {WEEKDAYS[cursor.getDay()]}
                 </div>
-                <div className="text-[22px] font-semibold leading-7 text-[#1E293B] tabular-nums">{cursor.getDate()}</div>
+                <div className="text-[22px] font-semibold leading-7 text-[color:var(--page-text-color,#1E293B)] tabular-nums">{cursor.getDate()}</div>
               </div>
               {/* The masthead always says what the day holds — the count when there is work,
                   with the first time as the useful detail, and the same quiet sentence
@@ -844,7 +844,7 @@ export function TicketCalendarView({
                 const ev = eventsOn(cursor);
                 const starts = ev.filter((t) => sameDay(t.dueBy, cursor));
                 return (
-                  <span className="pb-1 text-[12px] text-[#94A3B8]">
+                  <span className="pb-1 text-[12px] text-[color:var(--detail-text-faint,#94A3B8)]">
                     {ev.length === 0
                       ? 'Nothing on this day.'
                       : `${ev.length} ${ev.length === 1 ? noun : `${noun}s`}${
@@ -866,11 +866,11 @@ export function TicketCalendarView({
                 const carried = eventsOn(cursor).filter((t) => isMultiDay(t) && !sameDay(t.dueBy, cursor));
                 if (carried.length === 0) return null;
                 return (
-                  <div className="sticky top-0 z-10 flex border-b border-[#EEF1F4] bg-[#FCFDFE]">
-                    <span className="w-[86px] flex-shrink-0 pr-4 pt-2 text-right text-[10px] font-semibold uppercase tracking-wide text-[#A9B6C6]">
+                  <div className="sticky top-0 z-10 flex border-b border-[color:var(--detail-border-soft,#EEF1F4)] bg-[color:var(--detail-surface,#FCFDFE)]">
+                    <span className="w-[86px] flex-shrink-0 pr-4 pt-2 text-right text-[10px] font-semibold uppercase tracking-wide text-[color:var(--input-placeholder-color,#A9B6C6)]">
                       All day
                     </span>
-                    <div className="min-w-0 flex-1 space-y-1 border-l border-[#EEF1F4] py-1.5 pl-2 pr-6">
+                    <div className="min-w-0 flex-1 space-y-1 border-l border-[color:var(--detail-border-soft,#EEF1F4)] py-1.5 pl-2 pr-6">
                       {carried.map((t) => (
                         <Bar
                           key={t.id}
@@ -887,11 +887,11 @@ export function TicketCalendarView({
               {Array.from({ length: 24 }, (_, i) => i).map((h) => {
                 const slot = eventsOn(cursor).filter((t) => sameDay(t.dueBy, cursor) && t.dueBy.getHours() === h);
                 return (
-                  <div key={h} className="flex min-h-[52px] border-b border-[#EEF1F4]">
-                    <span className="w-[86px] flex-shrink-0 pr-4 pt-1.5 text-right text-[11px] tabular-nums text-[#94A3B8]">
+                  <div key={h} className="flex min-h-[52px] border-b border-[color:var(--detail-border-soft,#EEF1F4)]">
+                    <span className="w-[86px] flex-shrink-0 pr-4 pt-1.5 text-right text-[11px] tabular-nums text-[color:var(--detail-text-faint,#94A3B8)]">
                       {((h + 11) % 12) + 1}:00 {h >= 12 ? 'PM' : 'AM'}
                     </span>
-                    <span className="min-w-0 flex-1 space-y-1 border-l border-[#EEF1F4] py-1 pl-2 pr-6">
+                    <span className="min-w-0 flex-1 space-y-1 border-l border-[color:var(--detail-border-soft,#EEF1F4)] py-1 pl-2 pr-6">
                       {slot.map((t) => (
                         <span key={t.id} className={`block ${isMultiDay(t) ? '' : 'max-w-[560px]'}`}>
                           <Chip t={t} showRange />
@@ -908,14 +908,14 @@ export function TicketCalendarView({
              rows, so switching grains never re-teaches the layout. */
           <div className="flex min-h-0 flex-1 flex-col overflow-hidden">
             {/* Day headers over their columns; the date number picks that day into the rail. */}
-            <div className="flex flex-shrink-0 border-b border-[#EEF1F4]">
+            <div className="flex flex-shrink-0 border-b border-[color:var(--detail-border-soft,#EEF1F4)]">
               <span className="w-[86px] flex-shrink-0" />
               {days.map((d) => {
                 const isToday = sameDay(d, today);
                 const isPicked = picked ? sameDay(d, picked) : false;
                 return (
-                  <div key={keyOf(d)} className="min-w-0 flex-1 border-l border-[#EEF1F4] py-1.5 text-center">
-                    <div className="text-[10px] font-semibold uppercase tracking-wide text-[#7B8FA5]">
+                  <div key={keyOf(d)} className="min-w-0 flex-1 border-l border-[color:var(--detail-border-soft,#EEF1F4)] py-1.5 text-center">
+                    <div className="text-[10px] font-semibold uppercase tracking-wide text-[color:var(--detail-text-muted,#7B8FA5)]">
                       {WEEKDAYS[d.getDay()]}
                     </div>
                     {/* The date is the drill-down here too: click opens that day in Day view. */}
@@ -927,10 +927,10 @@ export function TicketCalendarView({
                       }}
                       className={`mt-0.5 inline-flex size-7 items-center justify-center rounded-full text-[15px] font-semibold tabular-nums transition-colors ${
                         isPicked
-                          ? 'bg-[#1E293B] text-white'
+                          ? 'bg-[color:var(--tooltip-background-color,#1E293B)] text-[color:var(--on-fill,#fff)]'
                           : isToday
-                            ? 'bg-[#3D8BD0] text-white'
-                            : 'text-[#1E293B] hover:bg-[#F1F5F9]'
+                            ? 'bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] text-[color:var(--on-fill,#fff)]'
+                            : 'text-[color:var(--page-text-color,#1E293B)] hover:bg-[color:var(--detail-segment-active-bg,#F1F5F9)]'
                       }`}
                     >
                       {d.getDate()}
@@ -953,17 +953,17 @@ export function TicketCalendarView({
                 return (
                   <div
                     key={h}
-                    className="relative flex border-b border-[#EEF1F4]"
+                    className="relative flex border-b border-[color:var(--detail-border-soft,#EEF1F4)]"
                     style={{ minHeight: Math.max(52, laneCount * 24 + 10) }}
                   >
-                    <span className="w-[86px] flex-shrink-0 pr-4 pt-1.5 text-right text-[11px] tabular-nums text-[#94A3B8]">
+                    <span className="w-[86px] flex-shrink-0 pr-4 pt-1.5 text-right text-[11px] tabular-nums text-[color:var(--detail-text-faint,#94A3B8)]">
                       {((h + 11) % 12) + 1}:00 {h >= 12 ? 'PM' : 'AM'}
                     </span>
                     {days.map((d) => (
                       <span
                         key={keyOf(d)}
-                        className={`min-w-0 flex-1 border-l border-[#EEF1F4] ${
-                          d.getDay() === 0 || d.getDay() === 6 ? 'bg-[#FAFBFC]' : ''
+                        className={`min-w-0 flex-1 border-l border-[color:var(--detail-border-soft,#EEF1F4)] ${
+                          d.getDay() === 0 || d.getDay() === 6 ? 'bg-[color:var(--detail-surface,#FAFBFC)]' : ''
                         }`}
                       />
                     ))}
@@ -988,12 +988,12 @@ export function TicketCalendarView({
         ) : (
         <div className="flex min-h-0 flex-1 flex-col overflow-hidden">
           {/* Weekday rail */}
-          <div className="grid flex-shrink-0 grid-cols-7 border-b border-[#EEF1F4]">
+          <div className="grid flex-shrink-0 grid-cols-7 border-b border-[color:var(--detail-border-soft,#EEF1F4)]">
             {WEEKDAYS.map((w) => (
               <div
                 key={w}
                 className={`px-2 py-2 text-center text-[11px] font-semibold uppercase tracking-wide ${
-                  w === 'Sun' || w === 'Sat' ? 'text-[#B6C2D1]' : 'text-[#7B8FA5]'
+                  w === 'Sun' || w === 'Sat' ? 'text-[color:var(--input-placeholder-color,#B6C2D1)]' : 'text-[color:var(--detail-text-muted,#7B8FA5)]'
                 }`}
               >
                 {w}
@@ -1020,8 +1020,8 @@ export function TicketCalendarView({
                     return (
                       <div
                         key={keyOf(d)}
-                        className={`flex min-h-0 min-w-0 flex-col overflow-hidden border-b border-r border-[#EEF1F4] p-1.5 ${
-                          wknd ? 'bg-[#FAFBFC]' : outside ? 'bg-[#FCFDFE]' : 'bg-white'
+                        className={`flex min-h-0 min-w-0 flex-col overflow-hidden border-b border-r border-[color:var(--detail-border-soft,#EEF1F4)] p-1.5 ${
+                          wknd ? 'bg-[color:var(--detail-surface,#FAFBFC)]' : outside ? 'bg-[color:var(--detail-surface,#FCFDFE)]' : 'bg-[color:var(--page-background-color,#fff)]'
                         }`}
                       >
                         <div className="flex flex-shrink-0 items-center justify-between px-0.5">
@@ -1036,18 +1036,18 @@ export function TicketCalendarView({
                             }}
                             className={`inline-flex size-6 items-center justify-center rounded-full text-[12px] tabular-nums transition-colors ${
                               picked && sameDay(d, picked)
-                                ? 'bg-[#1E293B] font-semibold text-white'
+                                ? 'bg-[color:var(--tooltip-background-color,#1E293B)] font-semibold text-[color:var(--on-fill,#fff)]'
                                 : isToday
-                                  ? 'bg-[#3D8BD0] font-semibold text-white'
+                                  ? 'bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] font-semibold text-[color:var(--on-fill,#fff)]'
                                   : outside
-                                    ? 'text-[#CBD5E1] hover:bg-[#F1F5F9]'
-                                    : 'text-[#64748B] hover:bg-[#F1F5F9]'
+                                    ? 'text-[color:var(--input-placeholder-color,#CBD5E1)] hover:bg-[color:var(--detail-segment-active-bg,#F1F5F9)]'
+                                    : 'text-[color:var(--detail-text-secondary,#64748B)] hover:bg-[color:var(--detail-segment-active-bg,#F1F5F9)]'
                             }`}
                           >
                             {d.getDate()}
                           </button>
                           {count > 0 && !outside && (
-                            <span className="text-[10px] font-medium tabular-nums text-[#B6C2D1]">{count}</span>
+                            <span className="text-[10px] font-medium tabular-nums text-[color:var(--input-placeholder-color,#B6C2D1)]">{count}</span>
                           )}
                         </div>
                         {/* Pinned to the cell floor, under the bar lanes — the way into the
@@ -1058,7 +1058,7 @@ export function TicketCalendarView({
                               setCursor(new Date(d));
                               setMode('day');
                             }}
-                            className="mt-auto w-full flex-shrink-0 rounded bg-white px-1.5 py-0.5 text-left text-[10px] font-medium text-[#3D8BD0] transition-colors hover:bg-[#EBF5FF]"
+                            className="mt-auto w-full flex-shrink-0 rounded bg-[color:var(--page-background-color,#fff)] px-1.5 py-0.5 text-left text-[10px] font-medium text-[color:var(--page-link-color,#3D8BD0)] transition-colors hover:bg-[color:var(--detail-pill-bg,#EBF5FF)]"
                           >
                             +{hidden} more
                           </button>

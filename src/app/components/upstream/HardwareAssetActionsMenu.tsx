@@ -1,4 +1,4 @@
-/* VENDORED from the upstream prototype (ronak-patel-motadata/ServiceOps-Ticket-Detail-, Oct 2026 sync).
+/* VENDORED from the upstream prototype (ronak-patel-motadata/ServiceOps-Ticket-Detail-, refreshed to f8e6271 on 27 Nov 2026).
    Used ONLY by the detail pages and listings brought in from upstream — this project's own detail
    pages keep their own version in ../. Do not edit to change our pages; edit ../ instead. */
 import { useState, useRef, useEffect } from 'react';
@@ -50,26 +50,26 @@ export function HardwareAssetActionsMenu({ onOpenApprovalPopup, onOpenAddBarcode
   const Item = ({ onClick, icon, label, danger = false }: { onClick?: () => void; icon: React.ReactNode; label: string; danger?: boolean }) => (
     <button
       onClick={() => { onClick?.(); close(); }}
-      className={`flex w-full items-center gap-2.5 px-4 py-2 text-left text-[13px] transition-colors ${danger ? 'text-[#DC2626] hover:bg-[#FEF3F2]' : 'text-[#364658] hover:bg-[#F9FAFB]'}`}
+      className={`flex w-full items-center gap-2.5 px-4 py-2 text-left text-[13px] transition-colors ${danger ? 'text-[color:var(--detail-tag-danger-text,#DC2626)] hover:bg-[color:var(--detail-tag-danger-bg,#FEF3F2)]' : 'text-[color:var(--detail-text,#364658)] hover:bg-[color:var(--detail-surface,#F9FAFB)]'}`}
     >
-      <span className={`flex-shrink-0 ${danger ? 'text-[#DC2626]' : 'text-[#6B7280]'}`}>{icon}</span>
+      <span className={`flex-shrink-0 ${danger ? 'text-[color:var(--detail-tag-danger-text,#DC2626)]' : 'text-[color:var(--detail-text-secondary,#6B7280)]'}`}>{icon}</span>
       <span className="flex-1">{label}</span>
     </button>
   );
 
-  const Divider = () => <div className="my-1 border-t border-[#F0F2F5]" />;
+  const Divider = () => <div className="my-1 border-t border-[color:var(--detail-border-soft,#F0F2F5)]" />;
   const Section = ({ label }: { label: string }) => (
-    <div className="px-4 pt-2 pb-1 text-[10px] font-semibold uppercase tracking-wider text-[#9CA3AF]">{label}</div>
+    <div className="px-4 pt-2 pb-1 text-[10px] font-semibold uppercase tracking-wider text-[color:var(--detail-text-faint,#9CA3AF)]">{label}</div>
   );
 
   return (
     <div className="relative" ref={ref}>
-      <button onClick={() => setOpen(!open)} className="inline-flex items-center justify-center h-8 w-8 bg-white border border-[#DFE5ED] rounded hover:bg-[#F5F7FA]">
-        <MoreVertical size={16} className="text-[#6b7280]" />
+      <button onClick={() => setOpen(!open)} className="inline-flex items-center justify-center h-8 w-8 bg-[color:var(--page-background-color,#fff)] border border-[color:var(--detail-border,#DFE5ED)] rounded hover:bg-[color:var(--detail-surface,#F5F7FA)]">
+        <MoreVertical size={16} className="text-[color:var(--detail-text-secondary,#6b7280)]" />
       </button>
 
       {open && minimal && (
-        <div className="app-menu absolute right-0 top-full mt-1 w-[200px] bg-white rounded-lg shadow-lg border border-[#DFE5ED] py-1 z-[9999]">
+        <div className="app-menu absolute right-0 top-full mt-1 w-[200px] bg-[color:var(--dropdown-background,#fff)] rounded-lg shadow-lg border border-[color:var(--detail-border,#DFE5ED)] py-1 z-[9999]">
           <Item onClick={onOpenAddBarcode} label="Add Barcode" icon={<Barcode size={15} />} />
           <Item label="Archive" icon={<Archive size={15} />} />
           <Item label="Print" onClick={() => window.print()} icon={<Printer size={15} />} />
@@ -77,7 +77,7 @@ export function HardwareAssetActionsMenu({ onOpenApprovalPopup, onOpenAddBarcode
       )}
 
       {open && nonIt && (
-        <div className="app-menu absolute right-0 top-full mt-1 w-[210px] bg-white rounded-lg shadow-lg border border-[#DFE5ED] py-1 z-[9999]">
+        <div className="app-menu absolute right-0 top-full mt-1 w-[210px] bg-[color:var(--dropdown-background,#fff)] rounded-lg shadow-lg border border-[color:var(--detail-border,#DFE5ED)] py-1 z-[9999]">
           <Section label="Actions" />
           <Item onClick={onOpenApprovalPopup} label="Ask for Approval" icon={<UserCheck size={15} />} />
           <Item onClick={onOpenAddBarcode} label="Add Barcode" icon={<Barcode size={15} />} />
@@ -91,7 +91,7 @@ export function HardwareAssetActionsMenu({ onOpenApprovalPopup, onOpenAddBarcode
       )}
 
       {open && contract && (
-        <div className="app-menu absolute right-0 top-full mt-1 w-[200px] bg-white rounded-lg shadow-lg border border-[#DFE5ED] py-1 z-[9999]">
+        <div className="app-menu absolute right-0 top-full mt-1 w-[200px] bg-[color:var(--dropdown-background,#fff)] rounded-lg shadow-lg border border-[color:var(--detail-border,#DFE5ED)] py-1 z-[9999]">
           <Item label="Cancel Contract" icon={<XCircle size={15} />} />
           <Item label="Archive" icon={<Archive size={15} />} />
           <Item label="Print" onClick={() => window.print()} icon={<Printer size={15} />} />
@@ -99,21 +99,21 @@ export function HardwareAssetActionsMenu({ onOpenApprovalPopup, onOpenAddBarcode
       )}
 
       {open && purchase && (
-        <div className="app-menu absolute right-0 top-full mt-1 w-[190px] bg-white rounded-lg shadow-lg border border-[#DFE5ED] py-1 z-[9999]">
+        <div className="app-menu absolute right-0 top-full mt-1 w-[190px] bg-[color:var(--dropdown-background,#fff)] rounded-lg shadow-lg border border-[color:var(--detail-border,#DFE5ED)] py-1 z-[9999]">
           <Item label="Receive Items" icon={<PackageCheck size={15} />} />
           <Item label="Print" onClick={() => window.print()} icon={<Printer size={15} />} />
         </div>
       )}
 
       {open && patch && (
-        <div className="app-menu absolute right-0 top-full mt-1 w-[220px] bg-white rounded-lg shadow-lg border border-[#DFE5ED] py-1 z-[9999]">
+        <div className="app-menu absolute right-0 top-full mt-1 w-[220px] bg-[color:var(--dropdown-background,#fff)] rounded-lg shadow-lg border border-[color:var(--detail-border,#DFE5ED)] py-1 z-[9999]">
           <Item label="Deploy Patch" icon={<Package size={15} />} />
           <Item label="Download to File Server" icon={<Download size={15} />} />
         </div>
       )}
 
       {open && report && (
-        <div className="app-menu absolute right-0 top-full mt-1 w-[190px] rounded-lg border border-[#DFE5ED] bg-white py-1 shadow-lg z-[9999]">
+        <div className="app-menu absolute right-0 top-full mt-1 w-[190px] rounded-lg border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--dropdown-background,#fff)] py-1 shadow-lg z-[9999]">
           <Item label="Duplicate" icon={<CopyPlus size={15} />} />
           <Item label="View History" icon={<History size={15} />} />
           <Divider />
@@ -122,7 +122,7 @@ export function HardwareAssetActionsMenu({ onOpenApprovalPopup, onOpenAddBarcode
       )}
 
       {open && knowledge && (
-        <div className="app-menu absolute right-0 top-full mt-1 w-[210px] rounded-lg border border-[#DFE5ED] bg-white py-1 shadow-lg z-[9999]">
+        <div className="app-menu absolute right-0 top-full mt-1 w-[210px] rounded-lg border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--dropdown-background,#fff)] py-1 shadow-lg z-[9999]">
           <Item onClick={onOpenApprovalPopup} label="Ask for Approval" icon={<UserCheck size={15} />} />
           <Item label="Print" icon={<Printer size={15} />} />
           <Divider />
@@ -131,14 +131,14 @@ export function HardwareAssetActionsMenu({ onOpenApprovalPopup, onOpenAddBarcode
       )}
 
       {open && patchDeploy && (
-        <div className="app-menu absolute right-0 top-full mt-1 w-[230px] bg-white rounded-lg shadow-lg border border-[#DFE5ED] py-1 z-[9999]">
+        <div className="app-menu absolute right-0 top-full mt-1 w-[230px] bg-[color:var(--dropdown-background,#fff)] rounded-lg shadow-lg border border-[color:var(--detail-border,#DFE5ED)] py-1 z-[9999]">
           <Item label="Update Configuration" icon={<UserCheck size={15} />} />
           <Item label="Cancel Deployment" icon={<X size={15} />} />
         </div>
       )}
 
       {open && cmdb && (
-        <div className="app-menu absolute right-0 top-full mt-1 w-[210px] bg-white rounded-lg shadow-lg border border-[#DFE5ED] py-1 z-[9999]">
+        <div className="app-menu absolute right-0 top-full mt-1 w-[210px] bg-[color:var(--dropdown-background,#fff)] rounded-lg shadow-lg border border-[color:var(--detail-border,#DFE5ED)] py-1 z-[9999]">
           <Section label="Actions" />
           <Item onClick={onOpenApprovalPopup} label="Ask for Approval" icon={<UserCheck size={15} />} />
           <Item label="Sync Warranty" icon={<RefreshCw size={15} />} />
@@ -158,7 +158,7 @@ export function HardwareAssetActionsMenu({ onOpenApprovalPopup, onOpenAddBarcode
       )}
 
       {open && !minimal && !nonIt && !contract && !purchase && !cmdb && !patch && !patchDeploy && !knowledge && !report && (
-        <div className="app-menu absolute right-0 top-full mt-1 w-[220px] bg-white rounded-lg shadow-lg border border-[#DFE5ED] py-1 z-[9999] max-h-[70vh] overflow-y-auto">
+        <div className="app-menu absolute right-0 top-full mt-1 w-[220px] bg-[color:var(--dropdown-background,#fff)] rounded-lg shadow-lg border border-[color:var(--detail-border,#DFE5ED)] py-1 z-[9999] max-h-[70vh] overflow-y-auto">
           <Section label="Actions" />
           <Item onClick={onOpenApprovalPopup} label="Ask for Approval" icon={<UserCheck size={15} />} />
           <Item onClick={onOpenAddBarcode} label="Add Barcode" icon={<Barcode size={15} />} />

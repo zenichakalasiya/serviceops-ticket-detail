@@ -1,4 +1,4 @@
-/* VENDORED from the upstream prototype (ronak-patel-motadata/ServiceOps-Ticket-Detail-, Oct 2026 sync).
+/* VENDORED from the upstream prototype (ronak-patel-motadata/ServiceOps-Ticket-Detail-, refreshed to f8e6271 on 27 Nov 2026).
    Used ONLY by the detail pages and listings brought in from upstream — this project's own detail
    pages keep their own version in ../. Do not edit to change our pages; edit ../ instead. */
 import { X, ChevronDown, Clock } from 'lucide-react';
@@ -65,17 +65,17 @@ export function TaskFormPanel({ task, onClose, onSave }: TaskFormPanelProps) {
   ];
   const taskTypeOptions = ['General', 'Development', 'Bug Fix', 'Documentation', 'Testing'];
   const statusOptions = [
-    { label: 'Open', color: '#3D8BD0' },
-    { label: 'In Progress', color: '#F59E0B' },
+    { label: 'Open', color: 'var(--blue-40,#3D8BD0)' },
+    { label: 'In Progress', color: 'var(--yellow-60,#F59E0B)' },
     { label: 'On Hold', color: '#9CA3AF' },
-    { label: 'Completed', color: '#10B981' },
-    { label: 'Cancelled', color: '#EF4444' },
+    { label: 'Completed', color: 'var(--green-50,#10B981)' },
+    { label: 'Cancelled', color: 'var(--red-60,#EF4444)' },
   ];
   const priorityOptions = [
-    { label: 'Low', color: '#10B981' },
-    { label: 'Normal', color: '#3D8BD0' },
-    { label: 'High', color: '#F59E0B' },
-    { label: 'Critical', color: '#EF4444' },
+    { label: 'Low', color: 'var(--green-50,#10B981)' },
+    { label: 'Normal', color: 'var(--detail-accent,#3D8BD0)' },
+    { label: 'High', color: 'var(--yellow-60,#F59E0B)' },
+    { label: 'Critical', color: 'var(--red-60,#EF4444)' },
   ];
 
   // Click outside handlers
@@ -118,15 +118,15 @@ export function TaskFormPanel({ task, onClose, onSave }: TaskFormPanelProps) {
       />
 
       {/* Side Panel */}
-      <div className="fixed right-0 top-0 h-full w-[600px] max-w-[95vw] bg-white shadow-2xl z-[1001] flex flex-col">
+      <div className="fixed right-0 top-0 h-full w-[600px] max-w-[95vw] bg-[color:var(--page-background-color,#fff)] shadow-2xl z-[1001] flex flex-col">
         {/* Header */}
-        <div className="flex items-center justify-between px-6 py-4 border-b border-[#DFE5ED]">
-          <h2 className="text-lg font-semibold text-[#364658]">
+        <div className="flex items-center justify-between px-6 py-4 border-b border-[color:var(--detail-border,#DFE5ED)]">
+          <h2 className="text-lg font-semibold text-[color:var(--detail-text,#364658)]">
             {task ? 'Edit Task' : 'Add Task'}
           </h2>
           <button
             onClick={onClose}
-            className="flex size-8 flex-shrink-0 items-center justify-center rounded transition-colors hover:bg-[#F3F4F6] text-[#7B8FA5] hover:text-[#364658]"
+            className="flex size-8 flex-shrink-0 items-center justify-center rounded transition-colors hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)] text-[color:var(--detail-text-muted,#7B8FA5)] hover:text-[color:var(--detail-text,#364658)]"
           >
             <X size={20} />
           </button>
@@ -137,43 +137,43 @@ export function TaskFormPanel({ task, onClose, onSave }: TaskFormPanelProps) {
           <div className="space-y-4">
             {/* Subject */}
             <div>
-              <label className="block text-xs text-[#7B8FA5] mb-1.5">
-                Subject <span className="text-[#E74C3C]">*</span>
+              <label className="block text-xs text-[color:var(--detail-text-muted,#7B8FA5)] mb-1.5">
+                Subject <span className="text-[color:var(--red-65,#E74C3C)]">*</span>
               </label>
               <input
                 type="text"
                 value={formData.subject}
                 onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
                 placeholder="Enter task subject"
-                className="w-full px-3 py-2 text-sm border border-[#DFE5ED] rounded focus:outline-none focus:border-[#3D8BD0] transition-colors"
+                className="w-full px-3 py-2 text-sm border border-[color:var(--detail-border,#DFE5ED)] rounded focus:outline-none focus:border-[color:var(--detail-accent,#3D8BD0)] transition-colors"
               />
             </div>
 
             {/* User Group and Assignee */}
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div>
-                <label className="block text-xs text-[#7B8FA5] mb-1.5">User Group</label>
+                <label className="block text-xs text-[color:var(--detail-text-muted,#7B8FA5)] mb-1.5">User Group</label>
                 <div className="group relative" ref={userGroupRef}>
                   <button
                     onClick={() => setShowUserGroupDropdown(!showUserGroupDropdown)}
-                    className="w-full px-3 pr-8 py-2 text-sm text-[#364658] bg-white border border-[#DFE5ED] rounded hover:bg-[#F3F4F6] focus:outline-none focus:border-[#3D8BD0] transition-colors text-left"
+                    className="w-full px-3 pr-8 py-2 text-sm text-[color:var(--detail-text,#364658)] bg-[color:var(--page-background-color,#fff)] border border-[color:var(--detail-border,#DFE5ED)] rounded hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)] focus:outline-none focus:border-[color:var(--detail-accent,#3D8BD0)] transition-colors text-left"
                   >
                     {formData.userGroup}
                   </button>
-                  <ChevronDown size={14} className="absolute right-3 top-1/2 -translate-y-1/2 text-[#7B8FA5] pointer-events-none" />
+                  <ChevronDown size={14} className="absolute right-3 top-1/2 -translate-y-1/2 text-[color:var(--detail-text-muted,#7B8FA5)] pointer-events-none" />
                   
                   {showUserGroupDropdown && (
-                    <div className="app-menu absolute top-full left-0 mt-1 w-full bg-white rounded-lg shadow-lg border border-[#DFE5ED] py-2 z-50">
+                    <div className="app-menu absolute top-full left-0 mt-1 w-full bg-[color:var(--dropdown-background,#fff)] rounded-lg shadow-lg border border-[color:var(--detail-border,#DFE5ED)] py-2 z-50">
                       {userGroupOptions.map((option) => (
                         <button
                           key={option}
-                          className="w-full px-4 py-2.5 hover:bg-[#F9FAFB] text-left transition-colors"
+                          className="w-full px-4 py-2.5 hover:bg-[color:var(--detail-surface,#F9FAFB)] text-left transition-colors"
                           onClick={() => {
                             setFormData({ ...formData, userGroup: option });
                             setShowUserGroupDropdown(false);
                           }}
                         >
-                          <span className="text-[13px] text-[#364658]">{option}</span>
+                          <span className="text-[13px] text-[color:var(--detail-text,#364658)]">{option}</span>
                         </button>
                       ))}
                     </div>
@@ -182,28 +182,28 @@ export function TaskFormPanel({ task, onClose, onSave }: TaskFormPanelProps) {
               </div>
 
               <div>
-                <label className="block text-xs text-[#7B8FA5] mb-1.5">Assignee</label>
+                <label className="block text-xs text-[color:var(--detail-text-muted,#7B8FA5)] mb-1.5">Assignee</label>
                 <div className="group relative" ref={assigneeRef}>
                   <button
                     onClick={() => setShowAssigneeDropdown(!showAssigneeDropdown)}
-                    className="w-full px-3 pr-8 py-2 text-sm text-[#364658] bg-white border border-[#DFE5ED] rounded hover:bg-[#F3F4F6] focus:outline-none focus:border-[#3D8BD0] transition-colors text-left"
+                    className="w-full px-3 pr-8 py-2 text-sm text-[color:var(--detail-text,#364658)] bg-[color:var(--page-background-color,#fff)] border border-[color:var(--detail-border,#DFE5ED)] rounded hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)] focus:outline-none focus:border-[color:var(--detail-accent,#3D8BD0)] transition-colors text-left"
                   >
                     {formData.assignee}
                   </button>
-                  <ChevronDown size={14} className="absolute right-3 top-1/2 -translate-y-1/2 text-[#7B8FA5] pointer-events-none" />
+                  <ChevronDown size={14} className="absolute right-3 top-1/2 -translate-y-1/2 text-[color:var(--detail-text-muted,#7B8FA5)] pointer-events-none" />
                   
                   {showAssigneeDropdown && (
-                    <div className="app-menu absolute top-full left-0 mt-1 w-full bg-white rounded-lg shadow-lg border border-[#DFE5ED] py-2 z-50">
+                    <div className="app-menu absolute top-full left-0 mt-1 w-full bg-[color:var(--dropdown-background,#fff)] rounded-lg shadow-lg border border-[color:var(--detail-border,#DFE5ED)] py-2 z-50">
                       {assigneeOptions.map((option) => (
                         <button
                           key={option.label}
-                          className="w-full px-4 py-2.5 hover:bg-[#F9FAFB] text-left transition-colors"
+                          className="w-full px-4 py-2.5 hover:bg-[color:var(--detail-surface,#F9FAFB)] text-left transition-colors"
                           onClick={() => {
                             setFormData({ ...formData, assignee: option.label });
                             setShowAssigneeDropdown(false);
                           }}
                         >
-                          <span className="text-[13px] text-[#364658]">{option.label}</span>
+                          <span className="text-[13px] text-[color:var(--detail-text,#364658)]">{option.label}</span>
                         </button>
                       ))}
                     </div>
@@ -214,28 +214,28 @@ export function TaskFormPanel({ task, onClose, onSave }: TaskFormPanelProps) {
 
             {/* Task Type */}
             <div>
-              <label className="block text-xs text-[#7B8FA5] mb-1.5">Task Type</label>
+              <label className="block text-xs text-[color:var(--detail-text-muted,#7B8FA5)] mb-1.5">Task Type</label>
               <div className="group relative" ref={taskTypeRef}>
                 <button
                   onClick={() => setShowTaskTypeDropdown(!showTaskTypeDropdown)}
-                  className="w-full px-3 pr-8 py-2 text-sm text-[#364658] bg-white border border-[#DFE5ED] rounded hover:bg-[#F3F4F6] focus:outline-none focus:border-[#3D8BD0] transition-colors text-left"
+                  className="w-full px-3 pr-8 py-2 text-sm text-[color:var(--detail-text,#364658)] bg-[color:var(--page-background-color,#fff)] border border-[color:var(--detail-border,#DFE5ED)] rounded hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)] focus:outline-none focus:border-[color:var(--detail-accent,#3D8BD0)] transition-colors text-left"
                 >
                   {formData.taskType}
                 </button>
-                <ChevronDown size={14} className="absolute right-3 top-1/2 -translate-y-1/2 text-[#7B8FA5] pointer-events-none" />
+                <ChevronDown size={14} className="absolute right-3 top-1/2 -translate-y-1/2 text-[color:var(--detail-text-muted,#7B8FA5)] pointer-events-none" />
                 
                 {showTaskTypeDropdown && (
-                  <div className="app-menu absolute top-full left-0 mt-1 w-full bg-white rounded-lg shadow-lg border border-[#DFE5ED] py-2 z-50">
+                  <div className="app-menu absolute top-full left-0 mt-1 w-full bg-[color:var(--dropdown-background,#fff)] rounded-lg shadow-lg border border-[color:var(--detail-border,#DFE5ED)] py-2 z-50">
                     {taskTypeOptions.map((option) => (
                       <button
                         key={option}
-                        className="w-full px-4 py-2.5 hover:bg-[#F9FAFB] text-left transition-colors"
+                        className="w-full px-4 py-2.5 hover:bg-[color:var(--detail-surface,#F9FAFB)] text-left transition-colors"
                         onClick={() => {
                           setFormData({ ...formData, taskType: option });
                           setShowTaskTypeDropdown(false);
                         }}
                       >
-                        <span className="text-[13px] text-[#364658]">{option}</span>
+                        <span className="text-[13px] text-[color:var(--detail-text,#364658)]">{option}</span>
                       </button>
                     ))}
                   </div>
@@ -246,14 +246,14 @@ export function TaskFormPanel({ task, onClose, onSave }: TaskFormPanelProps) {
             {/* Start Date and End Date */}
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div>
-                <label className="block text-xs text-[#7B8FA5] mb-1.5">
-                  Start Date <span className="text-[#E74C3C]">*</span>
+                <label className="block text-xs text-[color:var(--detail-text-muted,#7B8FA5)] mb-1.5">
+                  Start Date <span className="text-[color:var(--red-65,#E74C3C)]">*</span>
                 </label>
                 <DateField mode="datetime" value={formData.startDate} onChange={(v) => setFormData({ ...formData, startDate: v })} />
               </div>
 
               <div>
-                <label className="block text-xs text-[#7B8FA5] mb-1.5">End Date</label>
+                <label className="block text-xs text-[color:var(--detail-text-muted,#7B8FA5)] mb-1.5">End Date</label>
                 <DateField mode="datetime" value={formData.endDate} onChange={(v) => setFormData({ ...formData, endDate: v })} />
               </div>
             </div>
@@ -261,22 +261,22 @@ export function TaskFormPanel({ task, onClose, onSave }: TaskFormPanelProps) {
             {/* Status and Priority */}
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div>
-                <label className="block text-xs text-[#7B8FA5] mb-1.5">Status</label>
+                <label className="block text-xs text-[color:var(--detail-text-muted,#7B8FA5)] mb-1.5">Status</label>
                 <div className="group relative" ref={statusRef}>
                   <button
                     onClick={() => setShowStatusDropdown(!showStatusDropdown)}
-                    className="w-full px-3 pr-8 py-2 text-sm text-[#364658] bg-white border border-[#DFE5ED] rounded hover:bg-[#F3F4F6] focus:outline-none focus:border-[#3D8BD0] transition-colors text-left"
+                    className="w-full px-3 pr-8 py-2 text-sm text-[color:var(--detail-text,#364658)] bg-[color:var(--page-background-color,#fff)] border border-[color:var(--detail-border,#DFE5ED)] rounded hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)] focus:outline-none focus:border-[color:var(--detail-accent,#3D8BD0)] transition-colors text-left"
                   >
                     {formData.status}
                   </button>
-                  <ChevronDown size={14} className="absolute right-3 top-1/2 -translate-y-1/2 text-[#7B8FA5] pointer-events-none" />
+                  <ChevronDown size={14} className="absolute right-3 top-1/2 -translate-y-1/2 text-[color:var(--detail-text-muted,#7B8FA5)] pointer-events-none" />
                   
                   {showStatusDropdown && (
-                    <div className="app-menu absolute top-full left-0 mt-1 w-full bg-white rounded-lg shadow-lg border border-[#DFE5ED] py-2 z-50">
+                    <div className="app-menu absolute top-full left-0 mt-1 w-full bg-[color:var(--dropdown-background,#fff)] rounded-lg shadow-lg border border-[color:var(--detail-border,#DFE5ED)] py-2 z-50">
                       {statusOptions.map((option) => (
                         <button
                           key={option.label}
-                          className="w-full flex items-center gap-3 px-4 py-2.5 hover:bg-[#F9FAFB] text-left transition-colors"
+                          className="w-full flex items-center gap-3 px-4 py-2.5 hover:bg-[color:var(--detail-surface,#F9FAFB)] text-left transition-colors"
                           onClick={() => {
                             setFormData({ ...formData, status: option.label });
                             setShowStatusDropdown(false);
@@ -286,7 +286,7 @@ export function TaskFormPanel({ task, onClose, onSave }: TaskFormPanelProps) {
                             className="w-2 h-2 rounded-full flex-shrink-0" 
                             style={{ backgroundColor: option.color }}
                           />
-                          <span className="text-[13px] text-[#364658]">{option.label}</span>
+                          <span className="text-[13px] text-[color:var(--detail-text,#364658)]">{option.label}</span>
                         </button>
                       ))}
                     </div>
@@ -295,22 +295,22 @@ export function TaskFormPanel({ task, onClose, onSave }: TaskFormPanelProps) {
               </div>
 
               <div>
-                <label className="block text-xs text-[#7B8FA5] mb-1.5">Priority</label>
+                <label className="block text-xs text-[color:var(--detail-text-muted,#7B8FA5)] mb-1.5">Priority</label>
                 <div className="group relative" ref={priorityRef}>
                   <button
                     onClick={() => setShowPriorityDropdown(!showPriorityDropdown)}
-                    className="w-full px-3 pr-8 py-2 text-sm text-[#364658] bg-white border border-[#DFE5ED] rounded hover:bg-[#F3F4F6] focus:outline-none focus:border-[#3D8BD0] transition-colors text-left"
+                    className="w-full px-3 pr-8 py-2 text-sm text-[color:var(--detail-text,#364658)] bg-[color:var(--page-background-color,#fff)] border border-[color:var(--detail-border,#DFE5ED)] rounded hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)] focus:outline-none focus:border-[color:var(--detail-accent,#3D8BD0)] transition-colors text-left"
                   >
                     {formData.priority}
                   </button>
-                  <ChevronDown size={14} className="absolute right-3 top-1/2 -translate-y-1/2 text-[#7B8FA5] pointer-events-none" />
+                  <ChevronDown size={14} className="absolute right-3 top-1/2 -translate-y-1/2 text-[color:var(--detail-text-muted,#7B8FA5)] pointer-events-none" />
                   
                   {showPriorityDropdown && (
-                    <div className="app-menu absolute top-full left-0 mt-1 w-full bg-white rounded-lg shadow-lg border border-[#DFE5ED] py-2 z-50">
+                    <div className="app-menu absolute top-full left-0 mt-1 w-full bg-[color:var(--dropdown-background,#fff)] rounded-lg shadow-lg border border-[color:var(--detail-border,#DFE5ED)] py-2 z-50">
                       {priorityOptions.map((option) => (
                         <button
                           key={option.label}
-                          className="w-full flex items-center gap-3 px-4 py-2.5 hover:bg-[#F9FAFB] text-left transition-colors"
+                          className="w-full flex items-center gap-3 px-4 py-2.5 hover:bg-[color:var(--detail-surface,#F9FAFB)] text-left transition-colors"
                           onClick={() => {
                             setFormData({ ...formData, priority: option.label });
                             setShowPriorityDropdown(false);
@@ -320,7 +320,7 @@ export function TaskFormPanel({ task, onClose, onSave }: TaskFormPanelProps) {
                             className="w-2 h-2 rounded-full flex-shrink-0" 
                             style={{ backgroundColor: option.color }}
                           />
-                          <span className="text-[13px] text-[#364658]">{option.label}</span>
+                          <span className="text-[13px] text-[color:var(--detail-text,#364658)]">{option.label}</span>
                         </button>
                       ))}
                     </div>
@@ -331,36 +331,36 @@ export function TaskFormPanel({ task, onClose, onSave }: TaskFormPanelProps) {
 
             {/* Notify Before */}
             <div>
-              <label className="block text-xs text-[#7B8FA5] mb-1.5">Notify Before</label>
+              <label className="block text-xs text-[color:var(--detail-text-muted,#7B8FA5)] mb-1.5">Notify Before</label>
               <div className="flex w-full">
                 <input
                   type="number"
                   value={formData.notifyBefore}
                   onChange={(e) => setFormData({ ...formData, notifyBefore: e.target.value })}
-                  className="w-20 px-3 py-2 text-sm border border-r-0 border-[#DFE5ED] rounded-l focus:outline-none focus:border-[#3D8BD0] transition-colors"
+                  className="w-20 px-3 py-2 text-sm border border-r-0 border-[color:var(--detail-border,#DFE5ED)] rounded-l focus:outline-none focus:border-[color:var(--detail-accent,#3D8BD0)] transition-colors"
                   min="0"
                 />
                 <div className="group relative flex-1" ref={notifyUnitRef}>
                   <button
                     onClick={() => setShowNotifyUnitDropdown(!showNotifyUnitDropdown)}
-                    className="w-full px-3 pr-8 py-2 text-sm text-[#364658] bg-white border border-[#DFE5ED] rounded-r hover:bg-[#F3F4F6] focus:outline-none focus:border-[#3D8BD0] transition-colors text-left"
+                    className="w-full px-3 pr-8 py-2 text-sm text-[color:var(--detail-text,#364658)] bg-[color:var(--page-background-color,#fff)] border border-[color:var(--detail-border,#DFE5ED)] rounded-r hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)] focus:outline-none focus:border-[color:var(--detail-accent,#3D8BD0)] transition-colors text-left"
                   >
                     {formData.notifyUnit}
                   </button>
-                  <ChevronDown size={14} className="absolute right-3 top-1/2 -translate-y-1/2 text-[#7B8FA5] pointer-events-none" />
+                  <ChevronDown size={14} className="absolute right-3 top-1/2 -translate-y-1/2 text-[color:var(--detail-text-muted,#7B8FA5)] pointer-events-none" />
                   
                   {showNotifyUnitDropdown && (
-                    <div className="app-menu absolute top-full right-0 mt-1 w-full bg-white rounded-lg shadow-lg border border-[#DFE5ED] py-2 z-50">
+                    <div className="app-menu absolute top-full right-0 mt-1 w-full bg-[color:var(--dropdown-background,#fff)] rounded-lg shadow-lg border border-[color:var(--detail-border,#DFE5ED)] py-2 z-50">
                       {['Hours', 'Days', 'Minutes'].map((option) => (
                         <button
                           key={option}
-                          className="w-full px-4 py-2.5 hover:bg-[#F9FAFB] text-left transition-colors"
+                          className="w-full px-4 py-2.5 hover:bg-[color:var(--detail-surface,#F9FAFB)] text-left transition-colors"
                           onClick={() => {
                             setFormData({ ...formData, notifyUnit: option });
                             setShowNotifyUnitDropdown(false);
                           }}
                         >
-                          <span className="text-[13px] text-[#364658]">{option}</span>
+                          <span className="text-[13px] text-[color:var(--detail-text,#364658)]">{option}</span>
                         </button>
                       ))}
                     </div>
@@ -371,41 +371,41 @@ export function TaskFormPanel({ task, onClose, onSave }: TaskFormPanelProps) {
 
             {/* Description */}
             <div>
-              <label className="block text-xs text-[#7B8FA5] mb-1.5">Description</label>
+              <label className="block text-xs text-[color:var(--detail-text-muted,#7B8FA5)] mb-1.5">Description</label>
               <textarea
                 value={formData.description}
                 onChange={(e) => setFormData({ ...formData, description: e.target.value })}
                 placeholder="Description"
                 rows={6}
-                className="w-full px-3 py-2 text-sm border border-[#DFE5ED] rounded focus:outline-none focus:border-[#3D8BD0] transition-colors resize-none"
+                className="w-full px-3 py-2 text-sm border border-[color:var(--detail-border,#DFE5ED)] rounded focus:outline-none focus:border-[color:var(--detail-accent,#3D8BD0)] transition-colors resize-none"
               />
             </div>
 
             {/* Attachment */}
             <div>
-              <label className="block text-xs text-[#7B8FA5] mb-1.5">Attachment</label>
-              <button className="px-4 py-2 text-sm bg-white border border-[#DFE5ED] text-[#364658] rounded hover:bg-[#F5F7FA] hover:border-[#3D8BD0] transition-colors flex items-center gap-2">
+              <label className="block text-xs text-[color:var(--detail-text-muted,#7B8FA5)] mb-1.5">Attachment</label>
+              <button className="px-4 py-2 text-sm bg-[color:var(--page-background-color,#fff)] border border-[color:var(--detail-border,#DFE5ED)] text-[color:var(--detail-text,#364658)] rounded hover:bg-[color:var(--detail-surface,#F5F7FA)] hover:border-[color:var(--detail-accent,#3D8BD0)] transition-colors flex items-center gap-2">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                   <path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48" />
                 </svg>
                 Attachment
               </button>
-              <p className="text-xs text-[#7B8FA5] mt-1.5">Max file size: 10MB</p>
+              <p className="text-xs text-[color:var(--detail-text-muted,#7B8FA5)] mt-1.5">Max file size: 10MB</p>
             </div>
           </div>
         </div>
 
         {/* Footer */}
-        <div className="flex items-center justify-end gap-2 px-6 py-4 border-t border-[#DFE5ED]">
+        <div className="flex items-center justify-end gap-2 px-6 py-4 border-t border-[color:var(--detail-border,#DFE5ED)]">
           <button
             onClick={onClose}
-            className="px-4 py-2 text-sm text-[#7B8FA5] hover:bg-[#F5F7FA] rounded transition-colors"
+            className="px-4 py-2 text-sm text-[color:var(--detail-text-muted,#7B8FA5)] hover:bg-[color:var(--detail-surface,#F5F7FA)] rounded transition-colors"
           >
             Cancel
           </button>
           <button
             onClick={handleSave}
-            className="px-4 py-2 text-sm bg-[#00A9E0] text-white rounded hover:bg-[#0091C2] transition-colors"
+            className="px-4 py-2 text-sm bg-[#00A9E0] text-[color:var(--on-fill,#fff)] rounded hover:bg-[color:var(--primary-button-hover-bg,#0091C2)] hover:[--on-fill:var(--primary-button-text,#fff)] transition-colors"
           >
             {task ? 'Update' : 'Add Task'}
           </button>

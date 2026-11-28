@@ -26,16 +26,16 @@ export interface TaskKeyField {
 }
 
 export const TASK_STATUS_OPTIONS = [
-  { label: 'Open', color: '#F59E0B' },
-  { label: 'In Progress', color: '#3D8BD0' },
-  { label: 'On Hold', color: '#8B5CF6' },
-  { label: 'Closed', color: '#22A06B' },
+  { label: 'Open', color: 'var(--yellow-60,#F59E0B)' },
+  { label: 'In Progress', color: 'var(--blue-40,#3D8BD0)' },
+  { label: 'On Hold', color: 'var(--purple-60,#8B5CF6)' },
+  { label: 'Closed', color: 'var(--green-60,#22A06B)' },
 ];
 
 export const TASK_PRIORITY_OPTIONS = [
-  { label: 'P1', color: '#DC2626' },
-  { label: 'P2', color: '#F59E0B' },
-  { label: 'P3', color: '#3D8BD0' },
+  { label: 'P1', color: 'var(--red-60,#DC2626)' },
+  { label: 'P2', color: 'var(--yellow-60,#F59E0B)' },
+  { label: 'P3', color: 'var(--detail-accent,#3D8BD0)' },
   { label: 'P4', color: '#64748B' },
 ];
 
@@ -77,13 +77,13 @@ export const TASK_CUSTOM_FORM_FIELDS: TaskCustomField[] = [
   // --- Execution ---
   { label: 'Effort Estimate', value: '4 hours', group: 'Execution Details' },
   { label: 'Actual Effort', value: '2 hours 30 minutes', group: 'Execution Details' },
-  { label: 'Requires Downtime', value: 'No', color: '#22A06B', group: 'Execution Details' },
+  { label: 'Requires Downtime', value: 'No', color: 'var(--green-60,#22A06B)', group: 'Execution Details' },
   { label: 'Change Window', value: 'Sat 22:00 – 02:00', group: 'Execution Details' },
 
   // --- Ownership ---
   { label: 'Reporting Manager', value: 'Rakesh Rathod', group: 'Ownership' },
-  { label: 'Technician Group', value: 'End User Computing', color: '#3D8BD0', group: 'Ownership' },
-  { label: 'Cost Center', value: 'CC-1001', color: '#3D8BD0', group: 'Ownership' },
+  { label: 'Technician Group', value: 'End User Computing', color: 'var(--blue-40,#3D8BD0)', group: 'Ownership' },
+  { label: 'Cost Center', value: 'CC-1001', color: 'var(--blue-50,#3D8BD0)', group: 'Ownership' },
 
   // --- Verification ---
   { label: 'Verification Method', value: 'Peer review', group: 'Verification' },

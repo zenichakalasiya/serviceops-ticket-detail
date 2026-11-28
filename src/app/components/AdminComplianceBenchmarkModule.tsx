@@ -43,14 +43,14 @@ import type { Benchmark, BenchmarkProfile, ComplianceRule, ComplianceType, Profi
 
 type Screen = { kind: 'list'; open?: string } | { kind: 'form'; id?: string; from?: string; back?: string };
 
-const iconBtn = 'flex size-8 items-center justify-center rounded text-[#64748B] transition-colors hover:bg-[#F3F4F6] hover:text-[#364658] disabled:pointer-events-none disabled:opacity-40 disabled:hover:bg-transparent';
+const iconBtn = 'flex size-8 items-center justify-center rounded text-[color:var(--detail-text-secondary,#64748B)] transition-colors hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)] hover:text-[color:var(--detail-text,#364658)] disabled:pointer-events-none disabled:opacity-40 disabled:hover:bg-transparent';
 /** The drawer header's boxed icon button (ticket header: Watch, Edit). */
-const boxedBtn = 'inline-flex h-8 w-8 items-center justify-center rounded border border-[#DFE5ED] bg-white text-[#6b7280] transition-colors hover:bg-[#F5F7FA] disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-white';
+const boxedBtn = 'inline-flex h-8 w-8 items-center justify-center rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text-secondary,#6b7280)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)] disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-[color:var(--page-background-color,#fff)]';
 const inputCls = formInputCls.replace('rounded-md', 'rounded');
 const typeOptions = COMPLIANCE_TYPES.map((t) => ({ value: t, label: t }));
 
 /* The product's secondary outlined CTA (the listings' Filters button, OS Upgrade's outlined CTAs): white, #DFE5ED border, 13px. */
-const SECONDARY_CTA = 'inline-flex h-8 items-center gap-1.5 rounded border border-[#DFE5ED] bg-white px-3 text-[13px] font-medium text-[#364658] transition-colors hover:bg-[#F5F7FA]';
+const SECONDARY_CTA = 'inline-flex h-8 items-center gap-1.5 rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-3 text-[13px] font-medium text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]';
 
 const DEFAULT_READ_ONLY = 'A Predefined benchmark is read only — clone it to make an editable copy';
 /** How a benchmark's origin reads on screen: the stored 'Default' shows as "Predefined" (Zeni, 17 Nov 2026). */
@@ -79,7 +79,7 @@ function ProfileChip({ profile }: { profile: Profile | BenchmarkProfile }) {
   return (
     <span className="inline-flex items-center gap-1">
       {profileLevels(profile as BenchmarkProfile).map((l) => (
-        <span key={l} className={`inline-block rounded-sm px-1.5 py-0.5 text-[11px] font-semibold ${l === 'L1' ? 'bg-[#EBF5FF] text-[#3D8BD0]' : 'bg-[#F3EEFF] text-[#7C3AED]'}`} title={l === 'L1' ? 'Level 1 — must have' : 'Level 2 — good to have'}>{l}</span>
+        <span key={l} className={`inline-block rounded-sm px-1.5 py-0.5 text-[11px] font-semibold ${l === 'L1' ? 'bg-[color:var(--detail-pill-bg,#EBF5FF)] text-[color:var(--detail-accent,#3D8BD0)]' : 'bg-[color:var(--purple-05,#F3EEFF)] text-[color:var(--purple-70,#7C3AED)]'}`} title={l === 'L1' ? 'Level 1 — must have' : 'Level 2 — good to have'}>{l}</span>
       ))}
     </span>
   );
@@ -88,8 +88,8 @@ function ProfileChip({ profile }: { profile: Profile | BenchmarkProfile }) {
 /** Default (ships with the product, read only) or Custom (built here), as a tag. */
 function OriginTag({ origin }: { origin: Benchmark['origin'] }) {
   return origin === 'Default'
-    ? <span className="inline-flex items-center gap-1 rounded-sm bg-[#F1F5F9] px-1.5 py-0.5 text-[11px] font-semibold text-[#475569]" title="Ships with the product — read only"><Lock size={10} />Predefined</span>
-    : <span className="inline-block rounded-sm bg-[#ECFDF3] px-1.5 py-0.5 text-[11px] font-semibold text-[#15803D]" title="Built in this workspace">Custom</span>;
+    ? <span className="inline-flex items-center gap-1 rounded-sm bg-[color:var(--detail-segment-active-bg,#F1F5F9)] px-1.5 py-0.5 text-[11px] font-semibold text-[color:var(--detail-text-secondary,#475569)]" title="Ships with the product — read only"><Lock size={10} />Predefined</span>
+    : <span className="inline-block rounded-sm bg-[color:var(--detail-tag-success-bg,#ECFDF3)] px-1.5 py-0.5 text-[11px] font-semibold text-[color:var(--detail-tag-success-text,#15803D)]" title="Built in this workspace">Custom</span>;
 }
 
 /** A disabled control says WHY on hover — a Radix tooltip needs a wrapper to fire on a disabled button. */
@@ -108,7 +108,7 @@ function ActionIcon({ label, reason, onClick, danger, children }: {
             type="button"
             disabled={!!reason}
             onClick={(e) => { e.stopPropagation(); onClick(); }}
-            className={`${iconBtn} ${danger ? 'hover:!bg-[#FEF2F2] hover:!text-[#DC2626]' : ''}`}
+            className={`${iconBtn} ${danger ? 'hover:!bg-[color:var(--detail-tag-danger-bg,#FEF2F2)] hover:!text-[color:var(--detail-tag-danger-text,#DC2626)]' : ''}`}
           >{children}</button>
         </span>
       </TooltipTrigger>
@@ -180,11 +180,11 @@ export function AdminComplianceBenchmarkModule({ benchmarks, onChange, onEditor 
       )}
       {pendingDelete && (
         <div className="fixed inset-0 z-[10050] flex items-center justify-center bg-black/30" onMouseDown={() => setPendingDelete(null)}>
-          <div className="w-[420px] rounded-lg bg-white p-5 shadow-xl" onMouseDown={(e) => e.stopPropagation()}>
-            <h3 className="text-[15px] font-semibold text-[#364658]">Delete “{pendingDelete.name}”?</h3>
-            <p className="mt-1.5 text-[13px] leading-[1.6] text-[#64748B]">The benchmark is removed. Its rules stay in the catalogue.</p>
+          <div className="w-[420px] rounded-lg bg-[color:var(--page-background-color,#fff)] p-5 shadow-xl" onMouseDown={(e) => e.stopPropagation()}>
+            <h3 className="text-[15px] font-semibold text-[color:var(--detail-text,#364658)]">Delete “{pendingDelete.name}”?</h3>
+            <p className="mt-1.5 text-[13px] leading-[1.6] text-[color:var(--detail-text-secondary,#64748B)]">The benchmark is removed. Its rules stay in the catalogue.</p>
             <div className="mt-5 flex justify-end gap-2">
-              <button type="button" onClick={() => setPendingDelete(null)} className="h-9 rounded border border-[#DFE5ED] bg-white px-4 text-[13px] font-medium text-[#364658] hover:bg-[#F9FAFB]">Cancel</button>
+              <button type="button" onClick={() => setPendingDelete(null)} className="h-9 rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-4 text-[13px] font-medium text-[color:var(--detail-text,#364658)] hover:bg-[color:var(--detail-surface,#F9FAFB)]">Cancel</button>
               <button
                 type="button"
                 onClick={() => {
@@ -193,7 +193,7 @@ export function AdminComplianceBenchmarkModule({ benchmarks, onChange, onEditor 
                   if (screen.open === pendingDelete.id) setScreen({ kind: 'list' });
                   setPendingDelete(null);
                 }}
-                className="h-9 rounded bg-[#DC2626] px-4 text-[13px] font-medium text-white hover:bg-[#B91C1C]"
+                className="h-9 rounded bg-[color:var(--red-60-fill,#DC2626)] px-4 text-[13px] font-medium text-[color:var(--on-fill,#fff)] hover:bg-[color:var(--red-70-fill,#B91C1C)]"
               >Delete benchmark</button>
             </div>
           </div>
@@ -252,12 +252,12 @@ function BenchmarkList({ benchmarks, onOpen, onCreate, onEdit, onClone, onDelete
     <div className="px-4 py-6">
       <div className="mb-4">
         <div className="flex items-center justify-between gap-3">
-          <h1 className="text-[16px] font-semibold text-[#364658]">Benchmark</h1>
+          <h1 className="text-[16px] font-semibold text-[color:var(--detail-text,#364658)]">Benchmark</h1>
           <ComplianceVersionMenu />
         </div>
-        <p className="mt-1 text-[13px] leading-[1.6] text-[#7B8FA5]">
+        <p className="mt-1 text-[13px] leading-[1.6] text-[color:var(--detail-text-muted,#7B8FA5)]">
           Named sets of rules for one OS version, assessed by compliance audits.{' '}
-          <button type="button" onClick={() => toast.success('Opening the docs')} className="inline-flex items-center gap-1 text-[13px] font-medium text-[#3D8BD0] hover:underline">
+          <button type="button" onClick={() => toast.success('Opening the docs')} className="inline-flex items-center gap-1 text-[13px] font-medium text-[color:var(--page-link-color,#3D8BD0)] hover:underline">
             View Docs <ExternalLink size={12} />
           </button>
         </p>
@@ -265,15 +265,15 @@ function BenchmarkList({ benchmarks, onOpen, onCreate, onEdit, onClone, onDelete
 
       <div className="mb-3 flex flex-wrap items-center gap-2">
         <div className="relative w-[280px]">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-[#9ca3af]" size={15} />
+          <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-[color:var(--detail-text-faint,#9ca3af)]" size={15} />
           <input
             value={search}
             onChange={(e) => { setSearch(e.target.value); setPage(1); }}
             placeholder="Search"
-            className="h-9 w-full rounded border border-[#d1d5db] bg-white pl-9 pr-8 text-[13px] text-[#364658] placeholder:text-[#9ca3af] focus:border-[#3D8BD0] focus:outline-none focus:ring-1 focus:ring-[#3D8BD0]"
+            className="h-9 w-full rounded border border-[color:var(--detail-border,#d1d5db)] bg-[color:var(--page-background-color,#fff)] pl-9 pr-8 text-[13px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9ca3af)] focus:border-[color:var(--detail-accent,#3D8BD0)] focus:outline-none focus:ring-1 focus:ring-[color:var(--detail-accent,#3D8BD0)]"
           />
           {search && (
-            <button type="button" onClick={() => { setSearch(''); setPage(1); }} className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#9ca3af] hover:text-[#364658]"><X size={15} /></button>
+            <button type="button" onClick={() => { setSearch(''); setPage(1); }} className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[color:var(--detail-text-faint,#9ca3af)] hover:text-[color:var(--detail-text,#364658)]"><X size={15} /></button>
           )}
         </div>
         <TicketFilterBar rules={rules} setRules={setRules} noun="benchmark" attrs={attrs} quickFilters={quick} />
@@ -281,7 +281,7 @@ function BenchmarkList({ benchmarks, onOpen, onCreate, onEdit, onClone, onDelete
           <button
             type="button"
             onClick={onCreate}
-            className="inline-flex h-9 items-center gap-1.5 rounded bg-[#3D8BD0] px-4 text-[13px] font-medium text-white transition-colors hover:bg-[#3478B5]"
+            className="inline-flex h-9 items-center gap-1.5 rounded bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] px-4 text-[13px] font-medium text-[color:var(--on-fill,#fff)] transition-colors hover:bg-[color:var(--primary-button-hover-bg,#3478B5)] hover:[--on-fill:var(--primary-button-text,#fff)]"
           ><Plus size={15} /> Create Benchmark</button>
         </div>
       </div>
@@ -294,25 +294,25 @@ function BenchmarkList({ benchmarks, onOpen, onCreate, onEdit, onClone, onDelete
             <col className="w-[110px]" /><col /><col className="w-[190px]" /><col className="w-[100px]" /><col className="w-[100px]" />
             <col className="w-[96px]" /><col className="w-[164px]" />
           </colgroup>
-          <thead className="border-b border-[#e5e7eb]">
+          <thead className="border-b border-[color:var(--detail-border,#e5e7eb)]">
             <tr>
               {['Benchmark ID', 'Name', 'Platform', 'OS Version', 'Total Rules', 'Source', 'Action'].map((h) => (
-                <th key={h} className="whitespace-nowrap px-4 py-2.5 text-left text-[12px] font-semibold tracking-wider text-[#364658]">{h}</th>
+                <th key={h} className="whitespace-nowrap px-4 py-2.5 text-left text-[12px] font-semibold tracking-wider text-[color:var(--detail-text,#364658)]">{h}</th>
               ))}
             </tr>
           </thead>
-          <tbody className="divide-y divide-[#e5e7eb] bg-white">
+          <tbody className="divide-y divide-[color:var(--detail-border,#e5e7eb)] bg-[color:var(--page-background-color,#fff)]">
             {pageRows.length === 0 ? (
-              <tr><td colSpan={7} className="px-4 py-12 text-center text-[13px] text-[#9CA3AF]">No benchmark matches these filters.</td></tr>
+              <tr><td colSpan={7} className="px-4 py-12 text-center text-[13px] text-[color:var(--detail-text-faint,#9CA3AF)]">No benchmark matches these filters.</td></tr>
             ) : pageRows.map((b) => (
-              <tr key={b.id} onClick={() => onOpen(b.id)} className="cursor-pointer transition-colors hover:bg-[#f9fafb]">
-                <td className="whitespace-nowrap px-4 py-3"><span className="rounded bg-[#e8f4fd] px-1.5 py-px text-[12px] font-medium text-[#3D8BD0]">{b.id}</span></td>
+              <tr key={b.id} onClick={() => onOpen(b.id)} className="cursor-pointer transition-colors hover:bg-[color:var(--detail-surface,#f9fafb)]">
+                <td className="whitespace-nowrap px-4 py-3"><span className="rounded bg-[color:var(--detail-pill-bg,#e8f4fd)] px-1.5 py-px text-[12px] font-medium text-[color:var(--detail-accent,#3D8BD0)]">{b.id}</span></td>
                 <td className="px-4 py-3">
-                  <span className="line-clamp-2 break-words text-[13px] font-medium text-[#364658] hover:text-[#3D8BD0]" title={b.name}>{b.name}</span>
+                  <span className="line-clamp-2 break-words text-[13px] font-medium text-[color:var(--detail-text,#364658)] hover:text-[color:var(--detail-accent,#3D8BD0)]" title={b.name}>{b.name}</span>
                 </td>
-                <td className="px-4 py-3"><span className="block truncate text-[13px] text-[#364658]" title={platformOf(b.osVersion).platform}>{platformOf(b.osVersion).platform || '—'}</span></td>
-                <td className="whitespace-nowrap px-4 py-3 text-[13px] text-[#364658]">{platformOf(b.osVersion).version || '—'}</td>
-                <td className="whitespace-nowrap px-4 py-3 text-[13px] text-[#364658]">{benchmarkRuleIds(b).length}</td>
+                <td className="px-4 py-3"><span className="block truncate text-[13px] text-[color:var(--detail-text,#364658)]" title={platformOf(b.osVersion).platform}>{platformOf(b.osVersion).platform || '—'}</span></td>
+                <td className="whitespace-nowrap px-4 py-3 text-[13px] text-[color:var(--detail-text,#364658)]">{platformOf(b.osVersion).version || '—'}</td>
+                <td className="whitespace-nowrap px-4 py-3 text-[13px] text-[color:var(--detail-text,#364658)]">{benchmarkRuleIds(b).length}</td>
                 <td className="whitespace-nowrap px-4 py-3"><OriginTag origin={b.origin} /></td>
                 <td className="whitespace-nowrap px-4 py-2" onClick={(e) => e.stopPropagation()}>
                   <div className="flex items-center gap-0.5">
@@ -381,57 +381,57 @@ function BenchmarkHistoryPanel({ benchmark, onClose }: { benchmark: Benchmark; o
   const invalid = !from || !to || from > to;
   const rows = all.filter((e) => e.at.slice(0, 16) >= range.from && e.at.slice(0, 16) <= range.to);
   const pageRows = rows.slice((page - 1) * perPage, page * perPage);
-  const dateCls = 'h-9 w-[230px] rounded border border-[#d1d5db] bg-white px-3 text-[13px] text-[#364658] focus:border-[#3D8BD0] focus:outline-none focus:ring-1 focus:ring-[#3D8BD0]';
+  const dateCls = 'h-9 w-[230px] rounded border border-[color:var(--detail-border,#d1d5db)] bg-[color:var(--page-background-color,#fff)] px-3 text-[13px] text-[color:var(--detail-text,#364658)] focus:border-[color:var(--detail-accent,#3D8BD0)] focus:outline-none focus:ring-1 focus:ring-[color:var(--detail-accent,#3D8BD0)]';
 
   return createPortal(
     <div className="fixed inset-0 z-[10050] flex justify-end bg-black/30" onMouseDown={onClose}>
-      <div className="flex h-full w-[940px] max-w-[95vw] flex-col bg-white shadow-xl" onMouseDown={(e) => e.stopPropagation()}>
-        <div className="flex items-center justify-between border-b border-[#e5e7eb] px-5 py-3.5">
-          <h2 className="min-w-0 truncate text-[16px] font-semibold text-[#364658]">History: {benchmark.name}</h2>
-          <button type="button" onClick={onClose} aria-label="Close" className="flex size-8 items-center justify-center rounded transition-colors hover:bg-[#F3F4F6]"><X size={18} className="text-[#64748B]" /></button>
+      <div className="flex h-full w-[940px] max-w-[95vw] flex-col bg-[color:var(--page-background-color,#fff)] shadow-xl" onMouseDown={(e) => e.stopPropagation()}>
+        <div className="flex items-center justify-between border-b border-[color:var(--detail-border,#e5e7eb)] px-5 py-3.5">
+          <h2 className="min-w-0 truncate text-[16px] font-semibold text-[color:var(--detail-text,#364658)]">History: {benchmark.name}</h2>
+          <button type="button" onClick={onClose} aria-label="Close" className="flex size-8 items-center justify-center rounded transition-colors hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)]"><X size={18} className="text-[color:var(--detail-text-secondary,#64748B)]" /></button>
         </div>
         <div className="flex flex-wrap items-end gap-3 px-5 pt-4">
           <label className="block">
-            <span className="mb-1 block text-[12px] text-[#64748B]">From <span className="text-[#DC2626]">*</span></span>
+            <span className="mb-1 block text-[12px] text-[color:var(--detail-text-secondary,#64748B)]">From <span className="text-[color:var(--detail-tag-danger-text,#DC2626)]">*</span></span>
             <input type="datetime-local" value={from} onChange={(e) => setFrom(e.target.value)} className={dateCls} />
           </label>
           <label className="block">
-            <span className="mb-1 block text-[12px] text-[#64748B]">To <span className="text-[#DC2626]">*</span></span>
+            <span className="mb-1 block text-[12px] text-[color:var(--detail-text-secondary,#64748B)]">To <span className="text-[color:var(--detail-tag-danger-text,#DC2626)]">*</span></span>
             <input type="datetime-local" value={to} onChange={(e) => setTo(e.target.value)} className={dateCls} />
           </label>
           <button
             type="button"
             disabled={invalid}
             onClick={() => { setRange({ from, to }); setPage(1); }}
-            className="h-9 rounded bg-[#3D8BD0] px-4 text-[13px] font-medium text-white transition-colors hover:bg-[#3478B5] disabled:cursor-not-allowed disabled:opacity-50"
+            className="h-9 rounded bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] px-4 text-[13px] font-medium text-[color:var(--on-fill,#fff)] transition-colors hover:bg-[color:var(--primary-button-hover-bg,#3478B5)] hover:[--on-fill:var(--primary-button-text,#fff)] disabled:cursor-not-allowed disabled:opacity-50"
           >Search</button>
-          {from && to && from > to && <span className="pb-2 text-[12px] text-[#DC2626]">From must be before To.</span>}
+          {from && to && from > to && <span className="pb-2 text-[12px] text-[color:var(--detail-tag-danger-text,#DC2626)]">From must be before To.</span>}
         </div>
         <div className="mt-4 min-h-0 flex-1 overflow-auto">
           <table className="w-full table-fixed leading-5">
             <colgroup><col className="w-[170px]" /><col className="w-[210px]" /><col className="w-[150px]" /><col /></colgroup>
-            <thead className="border-b border-[#e5e7eb]">
+            <thead className="border-b border-[color:var(--detail-border,#e5e7eb)]">
               <tr>
                 {['Event', 'Event Time', 'User', 'Change Summary'].map((h) => (
-                  <th key={h} className="whitespace-nowrap px-5 py-2.5 text-left text-[12px] font-semibold tracking-wider text-[#364658]">{h}</th>
+                  <th key={h} className="whitespace-nowrap px-5 py-2.5 text-left text-[12px] font-semibold tracking-wider text-[color:var(--detail-text,#364658)]">{h}</th>
                 ))}
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#e5e7eb] bg-white">
+            <tbody className="divide-y divide-[color:var(--detail-border,#e5e7eb)] bg-[color:var(--page-background-color,#fff)]">
               {pageRows.length === 0 ? (
-                <tr><td colSpan={4} className="px-5 py-12 text-center text-[13px] text-[#9CA3AF]">No history between these dates.</td></tr>
+                <tr><td colSpan={4} className="px-5 py-12 text-center text-[13px] text-[color:var(--detail-text-faint,#9CA3AF)]">No history between these dates.</td></tr>
               ) : pageRows.map((e, i) => (
                 <tr key={i} className="align-top">
-                  <td className="px-5 py-3 text-[13px] text-[#364658]">{e.event}</td>
-                  <td className="whitespace-nowrap px-5 py-3 text-[13px] text-[#364658]">{fmtDate(e.at)}</td>
-                  <td className="px-5 py-3"><span className="block truncate text-[13px] text-[#364658]" title={e.by}>{e.by}</span></td>
-                  <td className="px-5 py-3 text-[13px] leading-[1.6] text-[#364658]">{e.summary}</td>
+                  <td className="px-5 py-3 text-[13px] text-[color:var(--detail-text,#364658)]">{e.event}</td>
+                  <td className="whitespace-nowrap px-5 py-3 text-[13px] text-[color:var(--detail-text,#364658)]">{fmtDate(e.at)}</td>
+                  <td className="px-5 py-3"><span className="block truncate text-[13px] text-[color:var(--detail-text,#364658)]" title={e.by}>{e.by}</span></td>
+                  <td className="px-5 py-3 text-[13px] leading-[1.6] text-[color:var(--detail-text,#364658)]">{e.summary}</td>
                 </tr>
               ))}
             </tbody>
           </table>
         </div>
-        <div className="border-t border-[#e5e7eb] px-5">
+        <div className="border-t border-[color:var(--detail-border,#e5e7eb)] px-5">
           <Pagination
             currentPage={page}
             totalPages={Math.max(1, Math.ceil(rows.length / perPage))}
@@ -458,16 +458,16 @@ function EmptyRulesArt() {
       <ellipse cx="78" cy="56" rx="66" ry="42" fill="#F3F7FC" />
       {/* OS badge — a monitor, with a version chip under it */}
       <rect x="10" y="30" width="42" height="42" rx="10" fill="#FFFFFF" stroke="#D6E2EF" strokeWidth="1.25" />
-      <rect x="19" y="39" width="24" height="16" rx="2.5" fill="#EBF5FF" stroke="#3D8BD0" strokeWidth="1.5" />
-      <path d="M27 61 H35 M31 55 V61" stroke="#3D8BD0" strokeWidth="1.5" strokeLinecap="round" />
-      <rect x="23.5" y="44" width="9" height="1.8" rx=".9" fill="#3D8BD0" />
-      <rect x="23.5" y="48" width="14" height="1.8" rx=".9" fill="#9DC3E8" />
+      <rect x="19" y="39" width="24" height="16" rx="2.5" fill="#EBF5FF" stroke="var(--blue-50,#3D8BD0)" strokeWidth="1.5" />
+      <path d="M27 61 H35 M31 55 V61" stroke="var(--blue-50,#3D8BD0)" strokeWidth="1.5" strokeLinecap="round" />
+      <rect x="23.5" y="44" width="9" height="1.8" rx=".9" fill="var(--blue-50,#3D8BD0)" />
+      <rect x="23.5" y="48" width="14" height="1.8" rx=".9" fill="var(--blue-20,#9DC3E8)" />
       <rect x="14" y="77" width="34" height="11" rx="5.5" fill="#EBF5FF" />
-      <rect x="19" y="81.2" width="10" height="2.6" rx="1.3" fill="#3D8BD0" />
-      <rect x="31" y="81.2" width="12" height="2.6" rx="1.3" fill="#9DC3E8" />
+      <rect x="19" y="81.2" width="10" height="2.6" rx="1.3" fill="var(--blue-50,#3D8BD0)" />
+      <rect x="31" y="81.2" width="12" height="2.6" rx="1.3" fill="var(--blue-20,#9DC3E8)" />
       {/* the flow from the OS into the group */}
-      <path d="M53 51 H66" stroke="#9DC3E8" strokeWidth="1.5" strokeDasharray="3 2.5" strokeLinecap="round" />
-      <path d="M63 47.5 L67 51 L63 54.5" stroke="#9DC3E8" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M53 51 H66" stroke="var(--blue-20,#9DC3E8)" strokeWidth="1.5" strokeDasharray="3 2.5" strokeLinecap="round" />
+      <path d="M63 47.5 L67 51 L63 54.5" stroke="var(--blue-20,#9DC3E8)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
       {/* rule cards: one behind, one attached (1.1, passing), the next one still empty */}
       <rect x="78" y="10" width="58" height="18" rx="4" fill="#F8FAFC" stroke="#E2E8F0" strokeWidth="1.25" />
       <rect x="72" y="22" width="64" height="26" rx="5" fill="#FFFFFF" stroke="#CBD5E1" strokeWidth="1.25" />
@@ -475,13 +475,13 @@ function EmptyRulesArt() {
       <text x="85.5" y="37.4" textAnchor="middle" fontSize="6.5" fontWeight="600" fill="#64748B" fontFamily="Inter, system-ui, sans-serif">1.1</text>
       <rect x="97" y="30.5" width="22" height="2.4" rx="1.2" fill="#94A3B8" />
       <rect x="97" y="35.6" width="14" height="2.2" rx="1.1" fill="#CBD5E1" />
-      <circle cx="127" cy="35" r="4.5" fill="#DCFCE7" />
-      <path d="M125 35.1 L126.5 36.6 L129.2 33.6" stroke="#16A34A" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" />
-      <rect x="72" y="54" width="64" height="26" rx="5" fill="#FFFFFF" stroke="#8DB7E0" strokeWidth="1.25" strokeDasharray="3.5 2.5" />
+      <circle cx="127" cy="35" r="4.5" fill="var(--green-10,#DCFCE7)" />
+      <path d="M125 35.1 L126.5 36.6 L129.2 33.6" stroke="var(--green-60,#16A34A)" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" />
+      <rect x="72" y="54" width="64" height="26" rx="5" fill="#FFFFFF" stroke="var(--blue-20,#8DB7E0)" strokeWidth="1.25" strokeDasharray="3.5 2.5" />
       <rect x="78" y="62" width="15" height="10" rx="2.5" fill="#F1F5F9" stroke="#CBD5E1" strokeWidth="1" strokeDasharray="2 1.5" />
       <rect x="97" y="62.5" width="22" height="2.4" rx="1.2" fill="#E2E8F0" />
       <rect x="97" y="67.6" width="14" height="2.2" rx="1.1" fill="#EEF2F6" />
-      <circle cx="133" cy="80" r="9.5" fill="#3D8BD0" stroke="#FFFFFF" strokeWidth="2" />
+      <circle cx="133" cy="80" r="9.5" fill="var(--blue-50,#3D8BD0)" stroke="#FFFFFF" strokeWidth="2" />
       <path d="M133 75.8 V84.2 M128.8 80 H137.2" stroke="#FFFFFF" strokeWidth="1.8" strokeLinecap="round" />
     </svg>
   );
@@ -518,18 +518,18 @@ function GroupName({ value, placeholder, onChange, invalid, small }: { value: st
         onChange={(e) => onChange(e.target.value)}
         placeholder={placeholder}
         size={1}
-        className={`col-start-1 row-start-1 h-8 w-full min-w-[60px] rounded border bg-transparent px-2 ${text} text-[#364658] placeholder:font-normal placeholder:text-[#9CA3AF] hover:border-[#DFE5ED] hover:bg-white focus:border-[#3D8BD0] focus:bg-white focus:outline-none ${invalid ? 'border-[#F25C4E]' : 'border-transparent'}`}
+        className={`col-start-1 row-start-1 h-8 w-full min-w-[60px] rounded border bg-transparent px-2 ${text} text-[color:var(--detail-text,#364658)] placeholder:font-normal placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] hover:border-[color:var(--detail-border,#DFE5ED)] hover:bg-[color:var(--page-background-color,#fff)] focus:border-[color:var(--detail-accent,#3D8BD0)] focus:bg-[color:var(--page-background-color,#fff)] focus:outline-none ${invalid ? 'border-[color:var(--red-50,#F25C4E)]' : 'border-transparent'}`}
       />
     </span>
   );
 }
 
 const countChip = (n: number) => (
-  <span className="flex-shrink-0 rounded-full bg-[#EEF2F6] px-2 py-0.5 text-[11px] font-semibold tabular-nums text-[#64748B]" title={`${n} rule${n === 1 ? '' : 's'}`}>{n}</span>
+  <span className="flex-shrink-0 rounded-full bg-[color:var(--detail-segment-active-bg,#EEF2F6)] px-2 py-0.5 text-[11px] font-semibold tabular-nums text-[color:var(--detail-text-secondary,#64748B)]" title={`${n} rule${n === 1 ? '' : 's'}`}>{n}</span>
 );
 
 /** The quiet "+ Attach rules / + Add sub-group" links that sit UNDER what they add to. */
-const ADD_LINK = 'inline-flex h-7 items-center gap-1.5 rounded px-2 text-[12px] font-medium text-[#3D8BD0] transition-colors hover:bg-[#EBF5FF] disabled:cursor-not-allowed disabled:text-[#9CA3AF] disabled:hover:bg-transparent';
+const ADD_LINK = 'inline-flex h-7 items-center gap-1.5 rounded px-2 text-[12px] font-medium text-[color:var(--detail-accent,#3D8BD0)] transition-colors hover:bg-[color:var(--detail-pill-bg,#EBF5FF)] disabled:cursor-not-allowed disabled:text-[color:var(--detail-text-faint,#9CA3AF)] disabled:hover:bg-transparent';
 
 /* ── The rule-group TREE — the live product's flow, any depth up to 7 ───────────────────────
  * A group is a row: chevron · number · name, actions on the right. A new group arrives with its
@@ -569,10 +569,10 @@ interface TreeOps {
 /** The dashed row that shows where a group will land, with the number it will get. */
 function GhostRow({ number, depth, label }: { number: string; depth: number; label: string }) {
   return (
-    <div style={{ paddingLeft: 12 + depth * 24 + 28 }} className="flex h-10 items-center gap-2 border-t border-[#EEF1F4] pr-3">
-      <span className="flex h-7 flex-1 items-center gap-2 rounded border border-dashed border-[#3D8BD0] bg-[#F5FAFF] px-2 text-[13px]">
-        <span className="font-semibold tabular-nums text-[#3D8BD0]">{number}</span>
-        <span className="italic text-[#3D8BD0]">{label}</span>
+    <div style={{ paddingLeft: 12 + depth * 24 + 28 }} className="flex h-10 items-center gap-2 border-t border-[color:var(--detail-border-soft,#EEF1F4)] pr-3">
+      <span className="flex h-7 flex-1 items-center gap-2 rounded border border-dashed border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--detail-surface,#F5FAFF)] px-2 text-[13px]">
+        <span className="font-semibold tabular-nums text-[color:var(--detail-accent,#3D8BD0)]">{number}</span>
+        <span className="italic text-[color:var(--detail-accent,#3D8BD0)]">{label}</span>
       </span>
     </div>
   );
@@ -605,10 +605,10 @@ function GroupNode({ g, number, depth, ops, siblingNext }: { g: RuleGroup; numbe
     const r = ruleById(id);
     if (!r) return null;
     return (
-      <div key={id} onClick={() => ops.onOpenRule?.(id)} style={{ paddingLeft: pad + 28 }} className={`group/row flex items-center gap-3 border-t border-[#EEF1F4] py-2 pr-3 transition-colors hover:bg-[#F5F7FA] ${ops.onOpenRule ? 'cursor-pointer' : ''}`}>
+      <div key={id} onClick={() => ops.onOpenRule?.(id)} style={{ paddingLeft: pad + 28 }} className={`group/row flex items-center gap-3 border-t border-[color:var(--detail-border-soft,#EEF1F4)] py-2 pr-3 transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)] ${ops.onOpenRule ? 'cursor-pointer' : ''}`}>
         <span className="h-4 w-[3px] flex-shrink-0 rounded-full" style={{ backgroundColor: SEVERITY_PILL[r.severity].bar }} title={r.severity} />
-        <span className="flex-shrink-0 text-[12px] tabular-nums text-[#7B8FA5]">{n}</span>
-        <span className="line-clamp-2 min-w-0 flex-1 break-words text-[13px] text-[#364658] decoration-[#94A3B8] decoration-dotted underline-offset-[3px] group-hover/row:underline" title={r.name}>{r.name}</span>
+        <span className="flex-shrink-0 text-[12px] tabular-nums text-[color:var(--detail-text-muted,#7B8FA5)]">{n}</span>
+        <span className="line-clamp-2 min-w-0 flex-1 break-words text-[13px] text-[color:var(--detail-text,#364658)] decoration-[color:var(--detail-text-faint,#94A3B8)] decoration-dotted underline-offset-[3px] group-hover/row:underline" title={r.name}>{r.name}</span>
         {/* At rest the two tags sit at the row's right edge; on hover the action takes the edge
             and the tags step left — nothing is reserved for a control that isn't showing. */}
         <ProfileChip profile={r.profile} />
@@ -629,7 +629,7 @@ function GroupNode({ g, number, depth, ops, siblingNext }: { g: RuleGroup; numbe
       {menu && createPortal(
         <>
           <div className="fixed inset-0 z-[10040]" onClick={(e) => { e.stopPropagation(); closeMenu(); }} />
-          <div style={{ top: menu.top, right: menu.right }} className="fixed z-[10041] w-[220px] rounded-lg border border-[#E5E7EB] bg-white py-1 shadow-lg" onClick={(e) => e.stopPropagation()}>
+          <div style={{ top: menu.top, right: menu.right }} className="fixed z-[10041] w-[220px] rounded-lg border border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)] py-1 shadow-lg" onClick={(e) => e.stopPropagation()}>
             {([
               ['inside', <CornerDownRight size={15} />, 'Add sub-group inside', insideReason, () => ops.onAddChild?.(g.id)],
               ['below', <ArrowDown size={15} />, 'Add group below', undefined, () => ops.onAddBelow?.(g.id)],
@@ -642,9 +642,9 @@ function GroupNode({ g, number, depth, ops, siblingNext }: { g: RuleGroup; numbe
                     onMouseEnter={() => ops.setPreview?.({ at: g.id, mode })}
                     onMouseLeave={() => ops.setPreview?.(null)}
                     onClick={() => { closeMenu(); fn(); }}
-                    className="flex w-full items-center gap-2.5 px-3 py-2 text-left text-[13px] text-[#364658] transition-colors hover:bg-[#F5F7FA] disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-transparent"
+                    className="flex w-full items-center gap-2.5 px-3 py-2 text-left text-[13px] text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)] disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-transparent"
                   >
-                    <span className="text-[#7B8FA5]">{icon}</span>{label}
+                    <span className="text-[color:var(--detail-text-muted,#7B8FA5)]">{icon}</span>{label}
                   </button>
                 </TooltipTrigger>
                 {reason && <TooltipContent side="left">{reason}</TooltipContent>}
@@ -660,18 +660,18 @@ function GroupNode({ g, number, depth, ops, siblingNext }: { g: RuleGroup; numbe
   return (
     <>
     {/* The group box clips to its rounded corners; the ⊕ menu is portalled, so the clip cannot cut it. */}
-    <div className={depth ? '' : `overflow-hidden rounded-lg border ${ops.showErrors && blank ? 'border-[#F25C4E]' : 'border-[#E5E7EB]'}`}>
+    <div className={depth ? '' : `overflow-hidden rounded-lg border ${ops.showErrors && blank ? 'border-[color:var(--red-50,#F25C4E)]' : 'border-[color:var(--detail-border,#E5E7EB)]'}`}>
       <div
         onClick={(e) => { if (!(e.target as HTMLElement).closest('input,button')) ops.onToggle(g.id); }}
         style={{ paddingLeft: pad }}
-        className={`group/gr flex min-h-[44px] cursor-pointer items-center gap-2 py-1.5 pr-3 transition-colors ${depth ? 'border-t border-[#EEF1F4] bg-[#FAFBFC] hover:bg-[#F5F7FA]' : 'bg-[#F6F9FC]'} ${ops.showErrors && blank && depth ? 'ring-1 ring-inset ring-[#F25C4E]' : ''}`}
+        className={`group/gr flex min-h-[44px] cursor-pointer items-center gap-2 py-1.5 pr-3 transition-colors ${depth ? 'border-t border-[color:var(--detail-border-soft,#EEF1F4)] bg-[color:var(--detail-surface,#FAFBFC)] hover:bg-[color:var(--detail-surface,#F5F7FA)]' : 'bg-[color:var(--detail-surface,#F6F9FC)]'} ${ops.showErrors && blank && depth ? 'ring-1 ring-inset ring-[color:var(--red-50,#F25C4E)]' : ''}`}
       >
-        <button type="button" onClick={() => ops.onToggle(g.id)} aria-label={isOpen ? 'Collapse group' : 'Expand group'} aria-expanded={isOpen} className="flex size-5 flex-shrink-0 items-center justify-center rounded text-[#7B8FA5] hover:bg-[#EEF2F6] hover:text-[#364658]">
+        <button type="button" onClick={() => ops.onToggle(g.id)} aria-label={isOpen ? 'Collapse group' : 'Expand group'} aria-expanded={isOpen} className="flex size-5 flex-shrink-0 items-center justify-center rounded text-[color:var(--detail-text-muted,#7B8FA5)] hover:bg-[color:var(--detail-segment-active-bg,#EEF2F6)] hover:text-[color:var(--detail-text,#364658)]">
           <ChevronRight size={14} className={`transition-transform ${isOpen ? 'rotate-90' : ''}`} />
         </button>
         <Tooltip>
           <TooltipTrigger asChild>
-            <span className={`flex-shrink-0 cursor-default tabular-nums text-[#364658] ${depth ? 'text-[13px] font-semibold' : 'text-[13px] font-bold'}`}>{number}</span>
+            <span className={`flex-shrink-0 cursor-default tabular-nums text-[color:var(--detail-text,#364658)] ${depth ? 'text-[13px] font-semibold' : 'text-[13px] font-bold'}`}>{number}</span>
           </TooltipTrigger>
           <TooltipContent>Level {depth + 1} of {MAX_GROUP_DEPTH}</TooltipContent>
         </Tooltip>
@@ -683,17 +683,17 @@ function GroupNode({ g, number, depth, ops, siblingNext }: { g: RuleGroup; numbe
             onKeyDown={(e) => { if (ops.onNameKey) ops.onNameKey(g.id, e); else if (e.key === 'Enter') ops.onSaveName?.(g.id); }}
             placeholder="Enter Name"
             title="Enter: save the name · Tab: make it a sub-group · Shift+Tab: move it out"
-            className={`h-8 min-w-0 flex-1 rounded border bg-white px-2 text-[13px] text-[#364658] placeholder:text-[#9CA3AF] focus:border-[#3D8BD0] focus:outline-none ${ops.showErrors && blank ? 'border-[#F25C4E]' : 'border-[#DFE5ED]'}`}
+            className={`h-8 min-w-0 flex-1 rounded border bg-[color:var(--page-background-color,#fff)] px-2 text-[13px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:border-[color:var(--detail-accent,#3D8BD0)] focus:outline-none ${ops.showErrors && blank ? 'border-[color:var(--red-50,#F25C4E)]' : 'border-[color:var(--detail-border,#DFE5ED)]'}`}
           />
         ) : (
-          <span className={`min-w-0 truncate text-[13px] text-[#364658] ${depth ? 'font-medium' : 'font-semibold'}`} title={g.name}>{g.name || <span className="font-normal text-[#9CA3AF]">Untitled group</span>}</span>
+          <span className={`min-w-0 truncate text-[13px] text-[color:var(--detail-text,#364658)] ${depth ? 'font-medium' : 'font-semibold'}`} title={g.name}>{g.name || <span className="font-normal text-[color:var(--detail-text-faint,#9CA3AF)]">Untitled group</span>}</span>
         )}
         {!naming && total > 0 && countChip(total)}
         {ops.editable && (
           <span className={`ml-auto flex flex-shrink-0 items-center gap-0.5 ${naming || menu ? '' : 'opacity-0 transition-opacity focus-within:opacity-100 group-hover/gr:opacity-100'}`}>
             {naming ? (
               <>
-                <ActionIcon label="Save name" onClick={() => ops.onSaveName?.(g.id)}><Check size={15} className="text-[#16A34A]" /></ActionIcon>
+                <ActionIcon label="Save name" onClick={() => ops.onSaveName?.(g.id)}><Check size={15} className="text-[color:var(--green-60,#16A34A)]" /></ActionIcon>
                 {addMenu}
               </>
             ) : (
@@ -701,7 +701,7 @@ function GroupNode({ g, number, depth, ops, siblingNext }: { g: RuleGroup; numbe
                 <ActionIcon label="Edit name" onClick={() => ops.onEditName?.(g.id)}><Pencil size={14} /></ActionIcon>
                 {addMenu}
                 {!parentOnly && <ReasonButton reason={ops.attachReason} onClick={() => ops.onAttach?.(g.id)} className={ADD_LINK}><Link2 size={14} /> Attach rules</ReasonButton>}
-                <ActionIcon label={kids.length ? 'Delete group and its sub-groups' : 'Delete group'} danger reason={ops.deleteReason?.(g.id)} onClick={() => ops.onDelete?.(g)}><Trash2 size={15} className={ops.deleteReason?.(g.id) ? '' : 'text-[#DC2626]'} /></ActionIcon>
+                <ActionIcon label={kids.length ? 'Delete group and its sub-groups' : 'Delete group'} danger reason={ops.deleteReason?.(g.id)} onClick={() => ops.onDelete?.(g)}><Trash2 size={15} className={ops.deleteReason?.(g.id) ? '' : 'text-[color:var(--detail-tag-danger-text,#DC2626)]'} /></ActionIcon>
               </>
             )}
           </span>
@@ -713,9 +713,9 @@ function GroupNode({ g, number, depth, ops, siblingNext }: { g: RuleGroup; numbe
           {isOpen && kids.map((k, i) => <GroupNode key={k.id} g={k} number={`${number}.${g.ruleIds.length + i + 1}`} depth={depth + 1} ops={ops} siblingNext={`${number}.${g.ruleIds.length + i + 2}`} />)}
           {pv?.at === g.id && pv.mode === 'inside' && <GhostRow number={childNext} depth={depth + 1} label="New sub-group" />}
           {isOpen && !g.ruleIds.length && !kids.length && !(pv?.at === g.id) && (
-            <div style={{ paddingLeft: pad + 28 }} className="border-t border-[#EEF1F4] py-3 pr-3 text-[12px] text-[#9CA3AF]">
+            <div style={{ paddingLeft: pad + 28 }} className="border-t border-[color:var(--detail-border-soft,#EEF1F4)] py-3 pr-3 text-[12px] text-[color:var(--detail-text-faint,#9CA3AF)]">
               {ops.editable
-                ? (ops.attachReason ?? <>No rules yet — attach rules written for <span className="font-medium text-[#64748B]">{ops.ruleScope}</span>, or add a sub-group with ⊕.</>)
+                ? (ops.attachReason ?? <>No rules yet — attach rules written for <span className="font-medium text-[color:var(--detail-text-secondary,#64748B)]">{ops.ruleScope}</span>, or add a sub-group with ⊕.</>)
                 : 'No rules in this group.'}
             </div>
           )}
@@ -724,7 +724,7 @@ function GroupNode({ g, number, depth, ops, siblingNext }: { g: RuleGroup; numbe
     </div>
     {pv?.at === g.id && pv.mode === 'below' && siblingNext && (
       depth ? <GhostRow number={siblingNext} depth={depth} label="New group" />
-        : <div className="rounded-lg border border-dashed border-[#3D8BD0] bg-[#F5FAFF] px-3 py-2.5 text-[13px]"><span className="font-semibold tabular-nums text-[#3D8BD0]">{siblingNext}</span> <span className="italic text-[#3D8BD0]">New group</span></div>
+        : <div className="rounded-lg border border-dashed border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--detail-surface,#F5FAFF)] px-3 py-2.5 text-[13px]"><span className="font-semibold tabular-nums text-[color:var(--detail-accent,#3D8BD0)]">{siblingNext}</span> <span className="italic text-[color:var(--detail-accent,#3D8BD0)]">New group</span></div>
     )}
     </>
   );
@@ -826,8 +826,8 @@ function GroupExplorer({ groups, setGroups, rootName, naming, setNaming, expande
     if (e.key === 'Delete') { e.preventDefault(); remove(sel); }
   };
 
-  const TONE = { top: 'min-h-[44px] bg-[#F6F9FC]', sub: 'h-10 border-t border-[#EEF1F4] bg-[#FAFBFC]', rule: 'h-10 border-t border-[#EEF1F4] bg-white' } as const;
-  const rowCls = (s: ExplorerSel, tone: keyof typeof TONE = 'rule') => `group/ex relative flex cursor-pointer select-none items-center gap-1.5 pr-2 transition-colors ${TONE[tone]} ${isSel(s) ? '!bg-[#EBF5FF] before:absolute before:inset-y-0 before:left-0 before:w-[2px] before:bg-[#3D8BD0]' : 'hover:!bg-[#F5F7FA]'}`;
+  const TONE = { top: 'min-h-[44px] bg-[color:var(--detail-surface,#F6F9FC)]', sub: 'h-10 border-t border-[color:var(--detail-border-soft,#EEF1F4)] bg-[color:var(--detail-surface,#FAFBFC)]', rule: 'h-10 border-t border-[color:var(--detail-border-soft,#EEF1F4)] bg-[color:var(--page-background-color,#fff)]' } as const;
+  const rowCls = (s: ExplorerSel, tone: keyof typeof TONE = 'rule') => `group/ex relative flex cursor-pointer select-none items-center gap-1.5 pr-2 transition-colors ${TONE[tone]} ${isSel(s) ? '!bg-[color:var(--detail-pill-bg,#EBF5FF)] before:absolute before:inset-y-0 before:left-0 before:w-[2px] before:bg-[color:var(--primary-button-bg,#3D8BD0)] before:[--on-fill:var(--primary-button-text,#fff)]' : 'hover:!bg-[color:var(--detail-surface,#F5F7FA)]'}`;
   const hoverIcons = (s: ExplorerSel, extra?: React.ReactNode) => (
     <span className={`ml-auto flex flex-shrink-0 items-center ${isSel(s) ? '' : 'invisible group-hover/ex:visible'}`} onClick={(e) => e.stopPropagation()}>
       <ActionIcon label="Add subgroup" reason={addReasonFor(s)} onClick={() => addInside(s)}><AddSubgroupIcon size={15} /></ActionIcon>
@@ -836,7 +836,7 @@ function GroupExplorer({ groups, setGroups, rootName, naming, setNaming, expande
     </span>
   );
   const chevron = (open: boolean, onToggle: () => void, show: boolean) => show ? (
-    <button type="button" onClick={(e) => { e.stopPropagation(); onToggle(); }} aria-label={open ? 'Collapse' : 'Expand'} className="flex size-5 flex-shrink-0 items-center justify-center rounded text-[#7B8FA5] hover:bg-[#EEF2F6] hover:text-[#364658]">
+    <button type="button" onClick={(e) => { e.stopPropagation(); onToggle(); }} aria-label={open ? 'Collapse' : 'Expand'} className="flex size-5 flex-shrink-0 items-center justify-center rounded text-[color:var(--detail-text-muted,#7B8FA5)] hover:bg-[color:var(--detail-segment-active-bg,#EEF2F6)] hover:text-[color:var(--detail-text,#364658)]">
       <ChevronRight size={14} className={`transition-transform ${open ? 'rotate-90' : ''}`} />
     </button>
   ) : <span className="size-5 flex-shrink-0" />;
@@ -852,7 +852,7 @@ function GroupExplorer({ groups, setGroups, rootName, naming, setNaming, expande
       onDragEnd={endDrag}
       onClick={(e) => e.stopPropagation()}
       title="Drag to reorder"
-      className={`flex size-5 flex-shrink-0 cursor-grab items-center justify-center rounded text-[#9CA3AF] hover:bg-[#EEF2F6] hover:text-[#364658] active:cursor-grabbing ${cls}`}
+      className={`flex size-5 flex-shrink-0 cursor-grab items-center justify-center rounded text-[color:var(--detail-text-faint,#9CA3AF)] hover:bg-[color:var(--detail-segment-active-bg,#EEF2F6)] hover:text-[color:var(--detail-text,#364658)] active:cursor-grabbing ${cls}`}
     ><GripVertical size={14} /></span>
   );
   const renderGroup = (g: RuleGroup, depth: number): React.ReactNode => {
@@ -881,7 +881,7 @@ function GroupExplorer({ groups, setGroups, rootName, naming, setNaming, expande
           }}
           onDrop={(e) => e.preventDefault()}
         >
-          {dropAt?.id === g.id && <span className={`pointer-events-none absolute inset-x-0 z-10 h-0.5 bg-[#3D8BD0] ${dropAt.after ? 'bottom-0' : 'top-0'}`} />}
+          {dropAt?.id === g.id && <span className={`pointer-events-none absolute inset-x-0 z-10 h-0.5 bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] ${dropAt.after ? 'bottom-0' : 'top-0'}`} />}
           {/* Zeni, 23 Nov 2026: a VISIBLE gap (~4px) between the arrow and the number and between the grip and
               the arrow — 1px read as touching. The NUMBER stays where it was (in line with its sibling rules):
               the arrow moves 4px left and the grip 7.5px left. */}
@@ -889,7 +889,7 @@ function GroupExplorer({ groups, setGroups, rootName, naming, setNaming, expande
           {/* A sub-group's arrow sits in the column of its sibling rules' severity bars. */}
           <span className={depth ? "-mr-[7px] ml-[7px] flex" : "-ml-[4px] -mr-[7px] flex"}>{chevron(open, () => toggle(g.id), g.ruleIds.length > 0 || kids.length > 0)}</span>
           <Tooltip>
-            <TooltipTrigger asChild><span className={`flex-shrink-0 cursor-default text-[13px] tabular-nums text-[#364658] ${depth ? 'font-semibold' : 'font-bold'}`}>{num}</span></TooltipTrigger>
+            <TooltipTrigger asChild><span className={`flex-shrink-0 cursor-default text-[13px] tabular-nums text-[color:var(--detail-text,#364658)] ${depth ? 'font-semibold' : 'font-bold'}`}>{num}</span></TooltipTrigger>
             <TooltipContent>Level {depth + 1} of {MAX_GROUP_DEPTH}</TooltipContent>
           </Tooltip>
           {isNaming ? (
@@ -900,17 +900,17 @@ function GroupExplorer({ groups, setGroups, rootName, naming, setNaming, expande
               onChange={(e) => setGroups((gs) => mapGroup(gs, g.id, (x) => ({ ...x, name: e.target.value })))}
               onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); saveName(g.id); } if (e.key === 'Escape') { e.preventDefault(); cancelName(g.id); } }}
               placeholder="Enter Name"
-              className={`h-7 min-w-0 flex-1 rounded border bg-white px-2 text-[13px] text-[#364658] placeholder:text-[#9CA3AF] focus:border-[#3D8BD0] focus:outline-none ${showErrors && blank ? 'border-[#F25C4E]' : 'border-[#DFE5ED]'}`}
+              className={`h-7 min-w-0 flex-1 rounded border bg-[color:var(--page-background-color,#fff)] px-2 text-[13px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:border-[color:var(--detail-accent,#3D8BD0)] focus:outline-none ${showErrors && blank ? 'border-[color:var(--red-50,#F25C4E)]' : 'border-[color:var(--detail-border,#DFE5ED)]'}`}
             />
           ) : (
-            <span className={`min-w-0 truncate text-[13px] text-[#364658] ${depth ? 'font-medium' : 'font-semibold'} ${blank ? (showErrors ? 'italic !text-[#F25C4E]' : 'italic !text-[#9CA3AF]') : ''}`} title={g.name}>{g.name || 'Untitled group'}</span>
+            <span className={`min-w-0 truncate text-[13px] text-[color:var(--detail-text,#364658)] ${depth ? 'font-medium' : 'font-semibold'} ${blank ? (showErrors ? 'italic !text-[var(--red-50,#F25C4E)]' : 'italic !text-[color:var(--detail-text-faint,#9CA3AF)]') : ''}`} title={g.name}>{g.name || 'Untitled group'}</span>
           )}
           {!isNaming && total > 0 && countChip(total)}
           {isNaming
-            ? <span className="ml-auto flex-shrink-0" onClick={(e) => e.stopPropagation()}><ActionIcon label="Save name" onClick={() => saveName(g.id)}><Check size={15} className="text-[#16A34A]" /></ActionIcon></span>
+            ? <span className="ml-auto flex-shrink-0" onClick={(e) => e.stopPropagation()}><ActionIcon label="Save name" onClick={() => saveName(g.id)}><Check size={15} className="text-[color:var(--green-60,#16A34A)]" /></ActionIcon></span>
             : hoverIcons(s, <>
               <ActionIcon label="Rename" onClick={() => rename(s)}><Pencil size={14} /></ActionIcon>
-              <ActionIcon label={kids.length ? 'Delete group and its subgroups' : 'Delete group'} danger reason={deleteReason(g.id)} onClick={() => remove(s)}><Trash2 size={15} className={deleteReason(g.id) ? '' : 'text-[#DC2626]'} /></ActionIcon>
+              <ActionIcon label={kids.length ? 'Delete group and its subgroups' : 'Delete group'} danger reason={deleteReason(g.id)} onClick={() => remove(s)}><Trash2 size={15} className={deleteReason(g.id) ? '' : 'text-[color:var(--detail-tag-danger-text,#DC2626)]'} /></ActionIcon>
             </>)}
         </div>
         {open && (
@@ -922,8 +922,8 @@ function GroupExplorer({ groups, setGroups, rootName, naming, setNaming, expande
               return (
                 <div key={rid} style={{ paddingLeft: (depth + 1) * 22 + 47 }} className={rowCls(rs, 'rule')} onClick={() => { setSel(rs); onOpenRule(rid); }} onContextMenu={(e) => openCtx(e, rs)}>
                   <span className="h-4 w-[3px] flex-shrink-0 rounded-full" style={{ backgroundColor: SEVERITY_PILL[r.severity].bar }} title={r.severity} />
-                  <span className="flex-shrink-0 text-[12px] tabular-nums text-[#7B8FA5]">{num}.{j + 1}</span>
-                  <span className="line-clamp-2 min-w-0 flex-1 break-words text-[13px] text-[#364658] decoration-[#94A3B8] decoration-dotted underline-offset-[3px] group-hover/ex:underline" title={r.name}>{r.name}</span>
+                  <span className="flex-shrink-0 text-[12px] tabular-nums text-[color:var(--detail-text-muted,#7B8FA5)]">{num}.{j + 1}</span>
+                  <span className="line-clamp-2 min-w-0 flex-1 break-words text-[13px] text-[color:var(--detail-text,#364658)] decoration-[color:var(--detail-text-faint,#94A3B8)] decoration-dotted underline-offset-[3px] group-hover/ex:underline" title={r.name}>{r.name}</span>
                   <ProfileChip profile={r.profile} />
                   <SeverityPill severity={r.severity} />
                   <span className="flex flex-shrink-0 items-center" onClick={(e) => e.stopPropagation()}>
@@ -955,7 +955,7 @@ function GroupExplorer({ groups, setGroups, rootName, naming, setNaming, expande
       {groups.map((g) => (
         <div key={g.id} className="relative">
           <span className="absolute -left-7 top-3">{grip(g, '')}</span>
-          <div className={`overflow-hidden rounded-lg border ${showErrors && !g.name.trim() ? 'border-[#F25C4E]' : 'border-[#E5E7EB]'}`}>
+          <div className={`overflow-hidden rounded-lg border ${showErrors && !g.name.trim() ? 'border-[color:var(--red-50,#F25C4E)]' : 'border-[color:var(--detail-border,#E5E7EB)]'}`}>
             {renderGroup(g, 0)}
           </div>
         </div>
@@ -964,12 +964,12 @@ function GroupExplorer({ groups, setGroups, rootName, naming, setNaming, expande
       <button
         type="button"
         onClick={() => addInside({ kind: 'root' })}
-        className="flex h-11 w-full items-center justify-center gap-1.5 rounded-lg border border-dashed border-[#CBD5E1] text-[13px] font-medium text-[#3D8BD0] transition-colors hover:border-[#3D8BD0] hover:bg-[#F5FAFF]"
+        className="flex h-11 w-full items-center justify-center gap-1.5 rounded-lg border border-dashed border-[color:var(--detail-border,#CBD5E1)] text-[13px] font-medium text-[color:var(--detail-accent,#3D8BD0)] transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)] hover:bg-[color:var(--detail-surface,#F5FAFF)]"
       ><Plus size={15} /> Add rule group</button>
       {ctx && createPortal(
         <>
           <div className="fixed inset-0 z-[10040]" onClick={() => setCtx(null)} onContextMenu={(e) => { e.preventDefault(); setCtx(null); }} />
-          <div style={{ top: Math.min(ctx.y, window.innerHeight - 200), left: Math.min(ctx.x, window.innerWidth - 230) }} className="fixed z-[10041] w-[210px] rounded-lg border border-[#E5E7EB] bg-white py-1 shadow-lg">
+          <div style={{ top: Math.min(ctx.y, window.innerHeight - 200), left: Math.min(ctx.x, window.innerWidth - 230) }} className="fixed z-[10041] w-[210px] rounded-lg border border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)] py-1 shadow-lg">
             {ctxItems.map(([label, icon, reason, fn]) => (
               <button
                 key={label}
@@ -977,9 +977,9 @@ function GroupExplorer({ groups, setGroups, rootName, naming, setNaming, expande
                 disabled={!!reason}
                 title={reason ? textOf(reason) : undefined}
                 onClick={() => { setCtx(null); fn(); }}
-                className={`flex w-full items-center gap-2.5 px-3 py-2 text-left text-[13px] transition-colors hover:bg-[#F5F7FA] disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-transparent ${label === 'Delete' ? 'text-[#DC2626]' : 'text-[#364658]'}`}
+                className={`flex w-full items-center gap-2.5 px-3 py-2 text-left text-[13px] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)] disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-transparent ${label === 'Delete' ? 'text-[color:var(--detail-tag-danger-text,#DC2626)]' : 'text-[color:var(--detail-text,#364658)]'}`}
               >
-                <span className={label === 'Delete' ? 'text-[#DC2626]' : 'text-[#7B8FA5]'}>{icon}</span>{label}
+                <span className={label === 'Delete' ? 'text-[color:var(--detail-tag-danger-text,#DC2626)]' : 'text-[color:var(--detail-text-muted,#7B8FA5)]'}>{icon}</span>{label}
               </button>
             ))}
           </div>
@@ -1063,10 +1063,10 @@ function LockedChip({ label, value }: { label: string; value: string }) {
   return (
     <Tooltip>
       <TooltipTrigger asChild>
-        <span className="inline-flex h-8 cursor-default items-center gap-1.5 rounded border border-[#DFE5ED] bg-[#F8FAFC] px-2.5 text-[12px]">
-          <Lock size={12} className="text-[#9CA3AF]" />
-          <span className="text-[#7B8FA5]">{label} is</span>
-          <span className="font-medium text-[#364658]">{value}</span>
+        <span className="inline-flex h-8 cursor-default items-center gap-1.5 rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--detail-surface,#F8FAFC)] px-2.5 text-[12px]">
+          <Lock size={12} className="text-[color:var(--detail-text-faint,#9CA3AF)]" />
+          <span className="text-[color:var(--detail-text-muted,#7B8FA5)]">{label} is</span>
+          <span className="font-medium text-[color:var(--detail-text,#364658)]">{value}</span>
         </span>
       </TooltipTrigger>
       <TooltipContent className="text-wrap max-w-[260px]">Set by the benchmark’s {label} — only these rules can be attached. Change it on the form.</TooltipContent>
@@ -1089,8 +1089,8 @@ function kpi(key: string, label: string, value: React.ReactNode, tip: string): H
   return {
     key, tip, node: (
       <span className="inline-flex items-center gap-1.5">
-        <span className="text-[11px] text-[#7B8FA5]">{label}</span>
-        <span className="text-[12px] font-medium text-[#364658]">{value}</span>
+        <span className="text-[11px] text-[color:var(--detail-text-muted,#7B8FA5)]">{label}</span>
+        <span className="text-[12px] font-medium text-[color:var(--detail-text,#364658)]">{value}</span>
       </span>
     ),
   };
@@ -1129,12 +1129,12 @@ function BenchmarkDrawer({ benchmark, benchmarks, onClose, onEdit, onClone, onDe
       {/* A right side drawer over the listing (Zeni, 17 Nov 2026) — it was a full-screen page with a tab bar.
           Same header, actions and rule groups; the backdrop or × closes it. */}
       <div className="fixed inset-0 z-[60] flex justify-end bg-black/30" onMouseDown={onClose}>
-      <div className="flex h-full w-[1080px] max-w-[95vw] flex-col bg-white shadow-2xl" onMouseDown={(e) => e.stopPropagation()} data-drawer>
+      <div className="flex h-full w-[1080px] max-w-[95vw] flex-col bg-[color:var(--page-background-color,#fff)] shadow-2xl" onMouseDown={(e) => e.stopPropagation()} data-drawer>
 
         {/* Header — ID pill + name, the KPI strip, actions right. */}
-        <div className="flex flex-shrink-0 items-start justify-between border-b border-[#e5e7eb] bg-white px-6 py-4">
+        <div className="flex flex-shrink-0 items-start justify-between border-b border-[color:var(--detail-border,#e5e7eb)] bg-[color:var(--page-background-color,#fff)] px-6 py-4">
           <div className="min-w-0 flex-1">
-            <h1 className="flex min-w-0 items-center gap-2 text-[18px] font-semibold text-[#364658]">
+            <h1 className="flex min-w-0 items-center gap-2 text-[18px] font-semibold text-[color:var(--detail-text,#364658)]">
               <HeaderIdPill id={benchmark.id} />
               <span className="line-clamp-2 break-words">{benchmark.name}</span>
             </h1>
@@ -1143,14 +1143,14 @@ function BenchmarkDrawer({ benchmark, benchmarks, onClose, onEdit, onClone, onDe
               ckpi('origin', 'Source', benchmark.origin, { chip: isDefault ? 'neutral' : 'green', icon: isDefault ? <Lock size={11} /> : undefined, tip: isDefault ? 'Default: ships with the product — read only' : 'Custom: built in this workspace' }),
               ckpi('type', 'OS Platform', platformOf(benchmark.osVersion).platform || '—'),
               ckpi('version', 'OS Version', platformOf(benchmark.osVersion).version || '—'),
-              ckpi('rules', 'Rules', total, { color: '#3D8BD0' }),
+              ckpi('rules', 'Rules', total, { color: 'var(--detail-accent,#3D8BD0)' }),
               /* Created By + Created Date merged into one fact (Zeni, 12 Nov 2026). */
               ckpi('created', 'Created', `${fmtDate(benchmarkCreated(benchmark).at)} by ${benchmarkCreated(benchmark).by}`, { tip: `Created ${fmtDate(benchmarkCreated(benchmark).at)} by ${benchmarkCreated(benchmark).by}` }),
               ckpi('updated', 'Updated', fmtDate(benchmark.updatedAt), { tip: `Updated ${fmtDate(benchmark.updatedAt)} by ${benchmarkUpdated(benchmark).by}` }),
             ]} />
           </div>
           <div className="-my-[2.5px] flex flex-shrink-0 items-center gap-2">
-            <HeaderCopyButton variant="link" value="/admin/compliance-benchmarks" label="Copy Benchmark URL" />
+            <HeaderCopyButton linkIcon variant="link" value="/admin/compliance-benchmarks" label="Copy Benchmark URL" />
             <Tooltip>
               <TooltipTrigger asChild>
                 <span className="inline-flex">
@@ -1183,27 +1183,27 @@ function BenchmarkDrawer({ benchmark, benchmarks, onClose, onEdit, onClone, onDe
               <TooltipTrigger asChild>
                 <span className="inline-flex">
                   <button type="button" disabled={!!deleteReason(benchmark, usedBy)} onClick={onDelete} aria-label="Delete benchmark"
-                    className={`${boxedBtn} !text-[#DC2626] hover:!border-[#FCA5A5] hover:!bg-[#FEF2F2] disabled:pointer-events-none disabled:!text-[#94A3B8]`}><Trash2 size={16} /></button>
+                    className={`${boxedBtn} !text-[color:var(--detail-tag-danger-text,#DC2626)] hover:!border-[var(--red-30,#FCA5A5)] hover:!bg-[color:var(--detail-tag-danger-bg,#FEF2F2)] disabled:pointer-events-none disabled:!text-[color:var(--detail-text-faint,#94A3B8)]`}><Trash2 size={16} /></button>
                 </span>
               </TooltipTrigger>
               <TooltipContent side="bottom" className="text-wrap max-w-[260px]">{deleteReason(benchmark, usedBy) || 'Delete'}</TooltipContent>
             </Tooltip>
-            <button type="button" onClick={onClose} aria-label="Close" className="ml-1 flex size-8 items-center justify-center rounded text-[#64748B] transition-colors hover:bg-[#F3F4F6]"><X size={18} /></button>
+            <button type="button" onClick={onClose} aria-label="Close" className="ml-1 flex size-8 items-center justify-center rounded text-[color:var(--detail-text-secondary,#64748B)] transition-colors hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)]"><X size={18} /></button>
           </div>
         </div>
 
         {/* The rule groups, and nothing else. */}
         <div className="min-h-0 flex-1 overflow-y-auto px-6 py-5">
           <div className="mb-3 flex items-center justify-between">
-            <span className="flex items-center gap-2 text-[14px] font-semibold text-[#364658]">Rule Groups <span className="text-[12px] font-normal text-[#7B8FA5]">{groups.length} group{groups.length === 1 ? '' : 's'} · {total} rule{total === 1 ? '' : 's'}</span></span>
+            <span className="flex items-center gap-2 text-[14px] font-semibold text-[color:var(--detail-text,#364658)]">Rule Groups <span className="text-[12px] font-normal text-[color:var(--detail-text-muted,#7B8FA5)]">{groups.length} group{groups.length === 1 ? '' : 's'} · {total} rule{total === 1 ? '' : 's'}</span></span>
             {groups.length > 0 && (
-              <button type="button" onClick={() => setOpen(allOpen ? new Set() : new Set(allGroupIds(groups)))} className="text-[13px] font-medium text-[#3D8BD0] hover:underline">
+              <button type="button" onClick={() => setOpen(allOpen ? new Set() : new Set(allGroupIds(groups)))} className="text-[13px] font-medium text-[color:var(--page-link-color,#3D8BD0)] hover:underline">
                 {allOpen ? 'Collapse all' : 'Expand all'}
               </button>
             )}
           </div>
           {groups.length === 0 ? (
-            <div className="rounded-lg border border-[#E5E7EB] px-4 py-10 text-center text-[13px] text-[#9CA3AF]">This benchmark has no rules.</div>
+            <div className="rounded-lg border border-[color:var(--detail-border,#E5E7EB)] px-4 py-10 text-center text-[13px] text-[color:var(--detail-text-faint,#9CA3AF)]">This benchmark has no rules.</div>
           ) : (
             <div className="space-y-3">
               {groups.map((g, i) => (
@@ -1366,7 +1366,7 @@ function BenchmarkForm({ editing, source, names, onCancel, onSave }: {
         return (
           <span className="flex min-w-0 items-center gap-2">
             <span className="line-clamp-2 break-words text-[13px] font-medium" title={r.name}>{r.name}</span>
-            {other && !here && <span className="max-w-[220px] flex-shrink-0 truncate rounded bg-[#FFFAEB] px-1.5 py-0.5 text-[11px] text-[#B54708]" title={`In ${targetLabel(other.g)}`}>In {targetLabel(other.g)}</span>}
+            {other && !here && <span className="max-w-[220px] flex-shrink-0 truncate rounded bg-[color:var(--detail-tag-warning-bg,#FFFAEB)] px-1.5 py-0.5 text-[11px] text-[color:var(--detail-tag-warning-text,#B54708)]" title={`In ${targetLabel(other.g)}`}>In {targetLabel(other.g)}</span>}
           </span>
         );
       },
@@ -1382,17 +1382,17 @@ function BenchmarkForm({ editing, source, names, onCancel, onSave }: {
   const openRule = ruleId ? ruleById(ruleId) : undefined;
 
   return (
-    <div className="flex h-full min-h-0 flex-col bg-white">
-      <div className="flex flex-shrink-0 items-center gap-2 border-b border-[#DFE5ED] px-4 py-3">
-        <button type="button" onClick={onCancel} title="Back" className="-ml-1.5 flex size-[30px] flex-shrink-0 items-center justify-center rounded text-[#7B8FA5] transition-colors hover:bg-[#EEF2F6] hover:text-[#364658]">
+    <div className="flex h-full min-h-0 flex-col bg-[color:var(--page-background-color,#fff)]">
+      <div className="flex flex-shrink-0 items-center gap-2 border-b border-[color:var(--detail-border,#DFE5ED)] px-4 py-3">
+        <button type="button" onClick={onCancel} title="Back" className="-ml-1.5 flex size-[30px] flex-shrink-0 items-center justify-center rounded text-[color:var(--detail-text-muted,#7B8FA5)] transition-colors hover:bg-[color:var(--detail-segment-active-bg,#EEF2F6)] hover:text-[color:var(--detail-text,#364658)]">
           <ArrowLeft size={16} />
         </button>
-        <h1 className="truncate text-[16px] font-medium text-[#364658]">{title}</h1>
+        <h1 className="truncate text-[16px] font-medium text-[color:var(--detail-text,#364658)]">{title}</h1>
         {/* The page's actions live with its title; a blocked Save always says why, beside it. */}
         <div className="ml-auto flex flex-shrink-0 items-center gap-2.5">
-          {tried && reason && <span className="text-[12px] text-[#F25C4E]">{reason}</span>}
-          <button type="button" onClick={onCancel} className="rounded border border-[#DFE5ED] bg-white px-3 py-1.5 text-[12px] font-medium text-[#7B8FA5] transition-colors hover:bg-[#F9FAFB] hover:text-[#364658]">Cancel</button>
-          <button type="button" onClick={save} className="rounded bg-[#3D8BD0] px-3 py-1.5 text-[12px] font-medium text-white transition-colors hover:bg-[#3478B5]">{editing ? 'Update Benchmark' : 'Create Benchmark'}</button>
+          {tried && reason && <span className="text-[12px] text-[color:var(--red-50,#F25C4E)]">{reason}</span>}
+          <button type="button" onClick={onCancel} className="rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-3 py-1.5 text-[12px] font-medium text-[color:var(--detail-text-muted,#7B8FA5)] transition-colors hover:bg-[color:var(--detail-surface,#F9FAFB)] hover:text-[color:var(--detail-text,#364658)]">Cancel</button>
+          <button type="button" onClick={save} className="rounded bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] px-3 py-1.5 text-[12px] font-medium text-[color:var(--on-fill,#fff)] transition-colors hover:bg-[color:var(--primary-button-hover-bg,#3478B5)] hover:[--on-fill:var(--primary-button-text,#fff)]">{editing ? 'Update Benchmark' : 'Create Benchmark'}</button>
         </div>
       </div>
 
@@ -1402,7 +1402,7 @@ function BenchmarkForm({ editing, source, names, onCancel, onSave }: {
           <div className="grid grid-cols-2 gap-x-4 gap-y-4">
             <div className="col-span-2">
               <FieldLabel required>Benchmark Name</FieldLabel>
-              <input autoFocus value={name} onChange={(e) => setName(e.target.value)} placeholder="Benchmark Name" className={`${inputCls} ${tried && (!name.trim() || dupName) ? '!border-[#F25C4E]' : ''}`} />
+              <input autoFocus value={name} onChange={(e) => setName(e.target.value)} placeholder="Benchmark Name" className={`${inputCls} ${tried && (!name.trim() || dupName) ? '!border-[var(--red-50,#F25C4E)]' : ''}`} />
               <ErrorText>{tried && (!name.trim() ? 'Enter a name' : dupName ? 'This name is taken' : '')}</ErrorText>
             </div>
             <div>
@@ -1431,7 +1431,7 @@ function BenchmarkForm({ editing, source, names, onCancel, onSave }: {
           </div>
 
           <div className="mt-8">
-            <h2 className="text-[14px] font-semibold text-[#364658]">Rule Groups <span className="ml-1 text-[12px] font-normal text-[#7B8FA5]">{groups.length} group{groups.length === 1 ? '' : 's'} · {attached.length} rule{attached.length === 1 ? '' : 's'}</span></h2>
+            <h2 className="text-[14px] font-semibold text-[color:var(--detail-text,#364658)]">Rule Groups <span className="ml-1 text-[12px] font-normal text-[color:var(--detail-text-muted,#7B8FA5)]">{groups.length} group{groups.length === 1 ? '' : 's'} · {attached.length} rule{attached.length === 1 ? '' : 's'}</span></h2>
           </div>
 
           {builderUi === 'v2' && (
@@ -1520,7 +1520,7 @@ function BenchmarkForm({ editing, source, names, onCancel, onSave }: {
             <button
               type="button"
               onClick={() => { const g = newGroup(''); setGroups((gs) => [...gs, g]); setExpanded((s) => new Set(s).add(g.id)); setNaming((s) => new Set(s).add(g.id)); }}
-              className="flex h-11 w-full items-center justify-center gap-1.5 rounded-lg border border-dashed border-[#CBD5E1] text-[13px] font-medium text-[#3D8BD0] transition-colors hover:border-[#3D8BD0] hover:bg-[#F5FAFF]"
+              className="flex h-11 w-full items-center justify-center gap-1.5 rounded-lg border border-dashed border-[color:var(--detail-border,#CBD5E1)] text-[13px] font-medium text-[color:var(--detail-accent,#3D8BD0)] transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)] hover:bg-[color:var(--detail-surface,#F5FAFF)]"
             ><Plus size={15} /> Add rule group</button>
           </div>
           )}
@@ -1559,14 +1559,14 @@ function BenchmarkForm({ editing, source, names, onCancel, onSave }: {
 
       {confirmGroup && (
         <div className="fixed inset-0 z-[10050] flex items-center justify-center bg-black/30" onMouseDown={() => setConfirmGroup(null)}>
-          <div className="w-[440px] rounded-lg bg-white p-5 shadow-xl" onMouseDown={(e) => e.stopPropagation()}>
-            <h3 className="text-[15px] font-semibold text-[#364658]">Delete “{confirmGroup.name || 'Untitled group'}”?</h3>
-            <p className="mt-1.5 text-[13px] leading-[1.6] text-[#64748B]">
+          <div className="w-[440px] rounded-lg bg-[color:var(--page-background-color,#fff)] p-5 shadow-xl" onMouseDown={(e) => e.stopPropagation()}>
+            <h3 className="text-[15px] font-semibold text-[color:var(--detail-text,#364658)]">Delete “{confirmGroup.name || 'Untitled group'}”?</h3>
+            <p className="mt-1.5 text-[13px] leading-[1.6] text-[color:var(--detail-text-secondary,#64748B)]">
               Its {allGroups(confirmGroup.children ?? []).length} sub-group{allGroups(confirmGroup.children ?? []).length === 1 ? '' : 's'} and {groupRuleIds(confirmGroup).length} attached rule{groupRuleIds(confirmGroup).length === 1 ? '' : 's'} go with it. The rules stay in the catalogue.
             </p>
             <div className="mt-5 flex justify-end gap-2">
-              <button type="button" onClick={() => setConfirmGroup(null)} className="h-9 rounded border border-[#DFE5ED] bg-white px-4 text-[13px] font-medium text-[#364658] hover:bg-[#F9FAFB]">Cancel</button>
-              <button type="button" onClick={() => { const id = confirmGroup.id; setGroups((gs) => dropGroup(gs, id)); setConfirmGroup(null); }} className="h-9 rounded bg-[#DC2626] px-4 text-[13px] font-medium text-white hover:bg-[#B91C1C]">Delete group</button>
+              <button type="button" onClick={() => setConfirmGroup(null)} className="h-9 rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-4 text-[13px] font-medium text-[color:var(--detail-text,#364658)] hover:bg-[color:var(--detail-surface,#F9FAFB)]">Cancel</button>
+              <button type="button" onClick={() => { const id = confirmGroup.id; setGroups((gs) => dropGroup(gs, id)); setConfirmGroup(null); }} className="h-9 rounded bg-[color:var(--red-60-fill,#DC2626)] px-4 text-[13px] font-medium text-[color:var(--on-fill,#fff)] hover:bg-[color:var(--red-70-fill,#B91C1C)]">Delete group</button>
             </div>
           </div>
         </div>

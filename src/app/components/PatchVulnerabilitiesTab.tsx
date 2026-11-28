@@ -52,7 +52,7 @@ export const VULNERABILITIES: Vulnerability[] = [
 const BUCKETS: VulnBucket[] = ['Approved', 'Declined'];
 
 const severityDot = (s: Vulnerability['severity']) =>
-  s === 'Critical' ? '#EF4444' : s === 'High' ? '#F59E0B' : s === 'Medium' ? '#EAB308' : '#22C55E';
+  s === 'Critical' ? 'var(--red-60,#EF4444)' : s === 'High' ? 'var(--yellow-60,#F59E0B)' : s === 'Medium' ? 'var(--yellow-60,#EAB308)' : 'var(--green-50,#22C55E)';
 
 /** Deterministically pick which endpoints a CVE impacts, so the popup is stable across opens. */
 function endpointsForCve(cveId: string, count: number, pool: PatchComputer[]): PatchComputer[] {
@@ -129,10 +129,10 @@ export function PatchVulnerabilitiesTab({ endpoints = INITIAL_COMPUTERS }: Patch
           <button
             key={b}
             onClick={() => setBucket(b)}
-            className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded border text-[13px] font-medium transition-colors ${bucket === b ? 'bg-[#EBF5FF] border-[#3D8BD0] text-[#3D8BD0]' : 'bg-white border-[#DFE5ED] text-[#364658] hover:bg-[#F5F7FA] hover:border-[#3D8BD0]'}`}
+            className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded border text-[13px] font-medium transition-colors ${bucket === b ? 'bg-[color:var(--detail-pill-bg,#EBF5FF)] border-[color:var(--detail-accent,#3D8BD0)] text-[color:var(--detail-accent,#3D8BD0)]' : 'bg-[color:var(--page-background-color,#fff)] border-[color:var(--detail-border,#DFE5ED)] text-[color:var(--detail-text,#364658)] hover:bg-[color:var(--detail-surface,#F5F7FA)] hover:border-[color:var(--detail-accent,#3D8BD0)]'}`}
           >
             {b}
-            <span className={`inline-flex items-center justify-center min-w-[18px] h-[18px] px-1 rounded-full text-[11px] font-semibold ${bucket === b ? 'bg-[#3D8BD0] text-white' : 'bg-[#EEF2F6] text-[#64748B]'}`}>
+            <span className={`inline-flex items-center justify-center min-w-[18px] h-[18px] px-1 rounded-full text-[11px] font-semibold ${bucket === b ? 'bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] text-[color:var(--on-fill,#fff)]' : 'bg-[color:var(--detail-segment-active-bg,#EEF2F6)] text-[color:var(--detail-text-secondary,#64748B)]'}`}>
               {counts[b]}
             </span>
           </button>
@@ -146,36 +146,36 @@ export function PatchVulnerabilitiesTab({ endpoints = INITIAL_COMPUTERS }: Patch
           value={search}
           onChange={(e) => setSearch(e.target.value)}
           placeholder="Select field to search..."
-          className="h-8 w-full rounded border border-[#d1d5db] bg-white pl-3 pr-10 text-[13px] text-[#364658] placeholder:text-[#9ca3af] focus:border-[#3D8BD0] focus:outline-none focus:ring-1 focus:ring-[#3D8BD0]"
+          className="h-8 w-full rounded border border-[color:var(--detail-border,#d1d5db)] bg-[color:var(--page-background-color,#fff)] pl-3 pr-10 text-[13px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9ca3af)] focus:border-[color:var(--detail-accent,#3D8BD0)] focus:outline-none focus:ring-1 focus:ring-[color:var(--detail-accent,#3D8BD0)]"
         />
         {search ? (
-          <button onClick={() => setSearch('')} className="absolute right-3 top-1/2 -translate-y-1/2 text-[#9ca3af] hover:text-[#364658]"><X size={16} /></button>
+          <button onClick={() => setSearch('')} className="absolute right-3 top-1/2 -translate-y-1/2 text-[color:var(--detail-text-faint,#9ca3af)] hover:text-[color:var(--detail-text,#364658)]"><X size={16} /></button>
         ) : (
-          <Search className="absolute right-3 top-1/2 -translate-y-1/2 text-[#9ca3af]" size={16} />
+          <Search className="absolute right-3 top-1/2 -translate-y-1/2 text-[color:var(--detail-text-faint,#9ca3af)]" size={16} />
         )}
       </div>
 
       {/* Bulk-action bar — appears when rows are selected (same pattern as the Endpoint tab) */}
       {selected.size > 0 && (
-        <div className="animate-slide-up mb-3 flex flex-wrap items-center gap-3 rounded-md border border-[#E3E8EF] bg-white px-3.5 py-2.5 shadow-[0_1px_2px_rgba(16,24,40,0.04),0_2px_6px_rgba(16,24,40,0.06)]">
+        <div className="animate-slide-up mb-3 flex flex-wrap items-center gap-3 rounded-md border border-[color:var(--detail-border,#E3E8EF)] bg-[color:var(--page-background-color,#fff)] px-3.5 py-2.5 shadow-[0_1px_2px_rgba(16,24,40,0.04),0_2px_6px_rgba(16,24,40,0.06)]">
           <div className="relative">
             <button
               onClick={() => setShowActions((v) => !v)}
-              className={`inline-flex h-8 items-center gap-1.5 rounded border bg-white px-3 text-[13px] font-medium text-[#364658] transition-colors ${showActions ? 'border-[#3D8BD0] bg-[#F8FAFC]' : 'border-[#DFE5ED] hover:bg-[#F5F7FA]'}`}
+              className={`inline-flex h-8 items-center gap-1.5 rounded border bg-[color:var(--page-background-color,#fff)] px-3 text-[13px] font-medium text-[color:var(--detail-text,#364658)] transition-colors ${showActions ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--detail-surface,#F8FAFC)]' : 'border-[color:var(--detail-border,#DFE5ED)] hover:bg-[color:var(--detail-surface,#F5F7FA)]'}`}
             >
-              Take Action <ChevronDown size={14} className={`text-[#7B8FA5] transition-transform ${showActions ? 'rotate-180' : ''}`} />
+              Take Action <ChevronDown size={14} className={`text-[color:var(--detail-text-muted,#7B8FA5)] transition-transform ${showActions ? 'rotate-180' : ''}`} />
             </button>
             {showActions && (
               <>
                 <div className="fixed inset-0 z-40" onClick={() => setShowActions(false)} />
-                <div className="absolute left-0 top-full mt-1 z-50 w-[220px] bg-white rounded-lg shadow-lg border border-[#DFE5ED] py-1">
+                <div className="absolute left-0 top-full mt-1 z-50 w-[220px] bg-[color:var(--dropdown-background,#fff)] rounded-lg shadow-lg border border-[color:var(--detail-border,#DFE5ED)] py-1">
                   {actions.map((a) => (
                     <button
                       key={a.key}
                       onClick={() => { a.run(); setShowActions(false); }}
-                      className="w-full px-4 py-2 text-[13px] text-left transition-colors flex items-center gap-2.5 text-[#364658] hover:bg-[#F9FAFB]"
+                      className="w-full px-4 py-2 text-[13px] text-left transition-colors flex items-center gap-2.5 text-[color:var(--detail-text,#364658)] hover:bg-[color:var(--detail-surface,#F9FAFB)]"
                     >
-                      <span className="flex-shrink-0 text-[#6B7280]"><a.icon size={15} /></span>
+                      <span className="flex-shrink-0 text-[color:var(--detail-text-secondary,#6B7280)]"><a.icon size={15} /></span>
                       <span className="flex-1">{a.label}</span>
                     </button>
                   ))}
@@ -185,10 +185,10 @@ export function PatchVulnerabilitiesTab({ endpoints = INITIAL_COMPUTERS }: Patch
           </div>
 
           <div className="flex items-center gap-2 text-[13px]">
-            <span className="inline-flex items-center justify-center min-w-[22px] h-[22px] px-1.5 rounded-md bg-[#EAF2FB] text-[#3D8BD0] text-[12px] font-semibold tabular-nums">{selected.size}</span>
-            <span className="text-[#64748B]">{selected.size === 1 ? 'record' : 'records'} selected</span>
-            <span className="h-4 w-px bg-[#E3E8EF]" />
-            <button onClick={clearSelection} className="text-[12px] font-medium text-[#3D8BD0] hover:underline">Unselect all</button>
+            <span className="inline-flex items-center justify-center min-w-[22px] h-[22px] px-1.5 rounded-md bg-[color:var(--detail-pill-bg,#EAF2FB)] text-[color:var(--detail-accent,#3D8BD0)] text-[12px] font-semibold tabular-nums">{selected.size}</span>
+            <span className="text-[color:var(--detail-text-secondary,#64748B)]">{selected.size === 1 ? 'record' : 'records'} selected</span>
+            <span className="h-4 w-px bg-[color:var(--neutral-lighter,#E3E8EF)]" />
+            <button onClick={clearSelection} className="text-[12px] font-medium text-[color:var(--page-link-color,#3D8BD0)] hover:underline">Unselect all</button>
           </div>
         </div>
       )}
@@ -196,69 +196,69 @@ export function PatchVulnerabilitiesTab({ endpoints = INITIAL_COMPUTERS }: Patch
       {/* Table — standard borderless style */}
       <div className="overflow-x-auto">
         <table className="w-full min-w-[1750px]">
-          <thead className="border-b border-[#e5e7eb]">
+          <thead className="border-b border-[color:var(--detail-border,#e5e7eb)]">
             <tr>
               <th className="w-[40px] px-4 py-2.5 text-left">
                 <input
                   type="checkbox"
                   checked={pageRows.length > 0 && pageRows.every((v) => selected.has(v.cveId))}
                   onChange={(e) => setSelected(e.target.checked ? new Set(pageRows.map((v) => v.cveId)) : new Set())}
-                  className="h-3.5 w-3.5 cursor-pointer rounded border-[#d1d5db] text-[#3D8BD0] focus:ring-[#3D8BD0] focus:ring-offset-0"
+                  className="h-3.5 w-3.5 cursor-pointer rounded border-[color:var(--detail-border,#d1d5db)] text-[color:var(--detail-accent,#3D8BD0)] focus:ring-[color:var(--detail-accent,#3D8BD0)] focus:ring-offset-0"
                 />
               </th>
               {headers.map((h) => (
-                <th key={h} className="px-4 py-2.5 text-left text-[12px] font-semibold text-[#364658] tracking-wider whitespace-nowrap">{h}</th>
+                <th key={h} className="px-4 py-2.5 text-left text-[12px] font-semibold text-[color:var(--detail-text,#364658)] tracking-wider whitespace-nowrap">{h}</th>
               ))}
             </tr>
           </thead>
-          <tbody className="divide-y divide-[#e5e7eb] bg-white">
+          <tbody className="divide-y divide-[color:var(--detail-border,#e5e7eb)] bg-[color:var(--page-background-color,#fff)]">
             {pageRows.length === 0 ? (
-              <tr><td colSpan={headers.length + 1} className="px-4 py-12 text-center text-[13px] text-[#9CA3AF]">No {bucket.toLowerCase()} vulnerabilities found.</td></tr>
+              <tr><td colSpan={headers.length + 1} className="px-4 py-12 text-center text-[13px] text-[color:var(--detail-text-faint,#9CA3AF)]">No {bucket.toLowerCase()} vulnerabilities found.</td></tr>
             ) : pageRows.map((v) => (
-              <tr key={v.cveId} className="group hover:bg-[#f9fafb] transition-colors">
+              <tr key={v.cveId} className="group hover:bg-[color:var(--detail-surface,#f9fafb)] transition-colors">
                 <td className="px-4 py-3">
                   <input
                     type="checkbox"
                     checked={selected.has(v.cveId)}
                     onChange={(e) => toggleRow(v.cveId, e.target.checked)}
-                    className="h-3.5 w-3.5 cursor-pointer rounded border-[#d1d5db] text-[#3D8BD0] focus:ring-[#3D8BD0] focus:ring-offset-0"
+                    className="h-3.5 w-3.5 cursor-pointer rounded border-[color:var(--detail-border,#d1d5db)] text-[color:var(--detail-accent,#3D8BD0)] focus:ring-[color:var(--detail-accent,#3D8BD0)] focus:ring-offset-0"
                   />
                 </td>
 
                 {/* CVE ID + hover open-external icon */}
                 <td className="px-4 py-3 whitespace-nowrap">
                   <span className="inline-flex items-center gap-2">
-                    <button className="inline-block rounded bg-[#e8f4fd] px-2 py-0.5 text-[12px] font-semibold text-[#3D8BD0] hover:bg-[#d0e8f9] transition-colors">{v.cveId}</button>
-                    <button title="Open in NVD" className="text-[#7B8FA5] hover:text-[#3D8BD0] opacity-0 group-hover:opacity-100 transition-opacity">
+                    <button className="inline-block rounded bg-[color:var(--detail-pill-bg,#e8f4fd)] px-2 py-0.5 text-[12px] font-semibold text-[color:var(--page-link-color,#3D8BD0)] hover:bg-[color:var(--neutral-lighter,#d0e8f9)] transition-colors">{v.cveId}</button>
+                    <button title="Open in NVD" className="text-[color:var(--detail-text-muted,#7B8FA5)] hover:text-[color:var(--detail-accent,#3D8BD0)] opacity-0 group-hover:opacity-100 transition-opacity">
                       <ExternalLink size={14} />
                     </button>
                   </span>
                 </td>
 
-                <td className="px-4 py-3 whitespace-nowrap text-[12px] text-[#364658]">{v.title}</td>
-                <td className="px-4 py-3 text-[12px] text-[#364658]"><span className="block max-w-[300px] truncate" title={v.description}>{v.description}</span></td>
-                <td className="px-4 py-3 whitespace-nowrap text-[12px] text-[#364658]">{v.exploitStatus}</td>
+                <td className="px-4 py-3 whitespace-nowrap text-[12px] text-[color:var(--detail-text,#364658)]">{v.title}</td>
+                <td className="px-4 py-3 text-[12px] text-[color:var(--detail-text,#364658)]"><span className="block max-w-[300px] truncate" title={v.description}>{v.description}</span></td>
+                <td className="px-4 py-3 whitespace-nowrap text-[12px] text-[color:var(--detail-text,#364658)]">{v.exploitStatus}</td>
                 <td className="px-4 py-3 whitespace-nowrap text-[12px]">
-                  <span className="inline-flex items-center gap-1.5 text-[#364658]">
+                  <span className="inline-flex items-center gap-1.5 text-[color:var(--detail-text,#364658)]">
                     <span className="size-2 rounded-full flex-shrink-0" style={{ backgroundColor: severityDot(v.severity) }} />
                     {v.severity}
                   </span>
                 </td>
-                <td className="px-4 py-3 whitespace-nowrap text-[12px] text-[#364658]">{v.status}</td>
-                <td className="px-4 py-3 whitespace-nowrap text-[12px] text-[#364658]">{v.vulnerabilityType}</td>
-                <td className="px-4 py-3 whitespace-nowrap text-[12px] text-[#364658]">{v.patchAvailability}</td>
+                <td className="px-4 py-3 whitespace-nowrap text-[12px] text-[color:var(--detail-text,#364658)]">{v.status}</td>
+                <td className="px-4 py-3 whitespace-nowrap text-[12px] text-[color:var(--detail-text,#364658)]">{v.vulnerabilityType}</td>
+                <td className="px-4 py-3 whitespace-nowrap text-[12px] text-[color:var(--detail-text,#364658)]">{v.patchAvailability}</td>
                 <td className="px-4 py-3 whitespace-nowrap text-[12px]">
                   <button
                     onClick={() => setEndpointsForVuln(v)}
                     title="View impacted endpoints"
-                    className="inline-flex items-center justify-center min-w-[24px] rounded bg-[#e8f4fd] px-2 py-0.5 text-[12px] font-semibold text-[#3D8BD0] hover:bg-[#d0e8f9] transition-colors"
+                    className="inline-flex items-center justify-center min-w-[24px] rounded bg-[color:var(--detail-pill-bg,#e8f4fd)] px-2 py-0.5 text-[12px] font-semibold text-[color:var(--detail-accent,#3D8BD0)] hover:bg-[color:var(--neutral-lighter,#d0e8f9)] transition-colors"
                   >
                     {v.impactedEndpoints}
                   </button>
                 </td>
-                <td className="px-4 py-3 whitespace-nowrap text-[12px] font-medium text-[#364658]">{v.cvssScore}</td>
-                <td className="px-4 py-3 whitespace-nowrap text-[12px] text-[#364658]">{v.publishedDate}</td>
-                <td className="px-4 py-3 whitespace-nowrap text-[12px] text-[#364658]">{v.lastUpdatedDate}</td>
+                <td className="px-4 py-3 whitespace-nowrap text-[12px] font-medium text-[color:var(--detail-text,#364658)]">{v.cvssScore}</td>
+                <td className="px-4 py-3 whitespace-nowrap text-[12px] text-[color:var(--detail-text,#364658)]">{v.publishedDate}</td>
+                <td className="px-4 py-3 whitespace-nowrap text-[12px] text-[color:var(--detail-text,#364658)]">{v.lastUpdatedDate}</td>
               </tr>
             ))}
           </tbody>
@@ -266,7 +266,7 @@ export function PatchVulnerabilitiesTab({ endpoints = INITIAL_COMPUTERS }: Patch
       </div>
 
       {/* Pagination — sticky to the bottom of the scroll viewport */}
-      <div className="sticky bottom-0 z-30 -mx-6 -mb-4 bg-white">
+      <div className="sticky bottom-0 z-30 -mx-6 -mb-4 bg-[color:var(--page-background-color,#fff)]">
         <Pagination
           currentPage={currentPage}
           totalPages={totalPages}

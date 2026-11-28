@@ -28,12 +28,12 @@ const mapTree = (nodes: OptionNode[], fn: (list: OptionNode[], parentId: string 
 
 function Check({ checked, onChange, disabled, children }: { checked: boolean; onChange: (v: boolean) => void; disabled?: boolean; children: React.ReactNode }) {
   return (
-    <label className={`flex w-fit items-center gap-2 text-[13px] text-[#364658] ${disabled ? 'cursor-not-allowed opacity-50' : 'cursor-pointer'}`}>
+    <label className={`flex w-fit items-center gap-2 text-[13px] text-[color:var(--detail-text,#364658)] ${disabled ? 'cursor-not-allowed opacity-50' : 'cursor-pointer'}`}>
       <CheckboxPrimitive.Root
         checked={checked}
         disabled={disabled}
         onCheckedChange={(v) => onChange(v === true)}
-        className="flex size-4 flex-shrink-0 items-center justify-center rounded-[4px] border border-[#CBD5E1] bg-white text-white transition-colors data-[state=checked]:border-[#3D8BD0] data-[state=checked]:bg-[#3D8BD0] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3D8BD0]/30"
+        className="flex size-4 flex-shrink-0 items-center justify-center rounded-[4px] border border-[color:var(--detail-border,#CBD5E1)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--on-fill,#fff)] transition-colors data-[state=checked]:border-[color:var(--detail-accent,#3D8BD0)] data-[state=checked]:bg-[color:var(--primary-button-bg,#3D8BD0)] data-[state=checked]:[--on-fill:var(--primary-button-text,#fff)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--detail-accent,#3D8BD0)]/30"
       >
         <CheckboxPrimitive.Indicator><CheckIcon className="size-3" strokeWidth={3} /></CheckboxPrimitive.Indicator>
       </CheckboxPrimitive.Root>
@@ -42,8 +42,8 @@ function Check({ checked, onChange, disabled, children }: { checked: boolean; on
   );
 }
 
-const linkBtn = 'inline-flex items-center gap-1.5 text-[13px] font-medium text-[#3D8BD0] transition-colors hover:text-[#2C6CA8] disabled:cursor-not-allowed disabled:text-[#98A2B3]';
-const rowBtn = 'flex size-7 items-center justify-center rounded text-[#7B8FA5] transition-colors hover:bg-[#EEF2F6] hover:text-[#364658]';
+const linkBtn = 'inline-flex items-center gap-1.5 text-[13px] font-medium text-[color:var(--detail-accent,#3D8BD0)] transition-colors hover:text-[color:var(--detail-accent,#2C6CA8)] disabled:cursor-not-allowed disabled:text-[color:var(--detail-text-faint,#98A2B3)]';
+const rowBtn = 'flex size-7 items-center justify-center rounded text-[color:var(--detail-text-muted,#7B8FA5)] transition-colors hover:bg-[color:var(--detail-segment-active-bg,#EEF2F6)] hover:text-[color:var(--detail-text,#364658)]';
 
 /** One option row: grip · label (pencil turns it into an input) · edit · delete · add child (Dependent). */
 function OptionRow({ node, depth, nested, editing, onEdit, onRename, onDelete, onAddChild, drag }: {
@@ -62,9 +62,9 @@ function OptionRow({ node, depth, nested, editing, onEdit, onRename, onDelete, o
       onDrop={(e) => { e.preventDefault(); e.stopPropagation(); drag.onDrop(); }}
       onDragEnd={drag.onEnd}
       style={{ marginLeft: depth * 24 }}
-      className={`group/opt relative flex h-10 items-center gap-1 rounded border bg-[#F9FAFB] pl-1 pr-1.5 transition-colors ${drag.dragging ? 'opacity-40' : ''} ${drag.over ? 'border-[#3D8BD0]' : 'border-[#E5E7EB] hover:border-[#CBD5E1]'}`}
+      className={`group/opt relative flex h-10 items-center gap-1 rounded border bg-[color:var(--detail-surface,#F9FAFB)] pl-1 pr-1.5 transition-colors ${drag.dragging ? 'opacity-40' : ''} ${drag.over ? 'border-[color:var(--detail-accent,#3D8BD0)]' : 'border-[color:var(--detail-border,#E5E7EB)] hover:border-[color:var(--detail-border,#CBD5E1)]'}`}
     >
-      <span className="flex h-7 w-5 cursor-grab items-center justify-center text-[#CBD5E1] group-hover/opt:text-[#98A2B3]"><GripVertical size={14} /></span>
+      <span className="flex h-7 w-5 cursor-grab items-center justify-center text-[color:var(--input-placeholder-color,#CBD5E1)] group-hover/opt:text-[color:var(--detail-text-faint,#98A2B3)]"><GripVertical size={14} /></span>
       {editing ? (
         <input
           autoFocus
@@ -73,14 +73,14 @@ function OptionRow({ node, depth, nested, editing, onEdit, onRename, onDelete, o
           onChange={(e) => setVal(e.target.value)}
           onBlur={commit}
           onKeyDown={(e) => { if (e.key === 'Enter') commit(); if (e.key === 'Escape') { e.stopPropagation(); onRename(node.label); } }}
-          className="h-7 min-w-0 flex-1 rounded border border-[#3D8BD0] bg-white px-2 text-[13px] text-[#364658] outline-none ring-1 ring-[#3D8BD0]"
+          className="h-7 min-w-0 flex-1 rounded border border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--page-background-color,#fff)] px-2 text-[13px] text-[color:var(--detail-text,#364658)] outline-none ring-1 ring-[color:var(--detail-accent,#3D8BD0)]"
         />
       ) : (
-        <button type="button" onDoubleClick={onEdit} className="min-w-0 flex-1 truncate text-left text-[13px] text-[#364658]">{node.label}</button>
+        <button type="button" onDoubleClick={onEdit} className="min-w-0 flex-1 truncate text-left text-[13px] text-[color:var(--detail-text,#364658)]">{node.label}</button>
       )}
       <span className="flex items-center gap-0.5">
         <button type="button" onClick={onEdit} title="Rename" className={rowBtn}><Pencil size={14} /></button>
-        <button type="button" onClick={onDelete} title="Delete option" className={`${rowBtn} hover:!bg-[#FEF2F2] hover:!text-[#DC2626]`}><X size={15} /></button>
+        <button type="button" onClick={onDelete} title="Delete option" className={`${rowBtn} hover:!bg-[color:var(--detail-tag-danger-bg,#FEF2F2)] hover:!text-[color:var(--detail-tag-danger-text,#DC2626)]`}><X size={15} /></button>
         {nested && <button type="button" onClick={onAddChild} title="Add a child option" className={rowBtn}><PlusCircle size={15} /></button>}
       </span>
     </div>
@@ -221,19 +221,19 @@ export function FormFieldEditPanel({ field, onClose, onUpdate }: {
 
   return (
     <div className="fixed inset-0 z-[10000] flex justify-end bg-black/30" onMouseDown={onClose}>
-      <div className="flex h-full w-[720px] max-w-full flex-col bg-white shadow-xl" onMouseDown={(e) => e.stopPropagation()}>
-        <div className="flex items-center gap-3 border-b border-[#E5E7EB] px-5 py-4">
-          <h2 className="min-w-0 flex-1 truncate text-[16px] font-semibold text-[#1D2A3E]">
-            Edit {kindLabel(field.kind)} Field <span className="font-normal text-[#98A2B3]">:</span> {d.label || field.label}
+      <div className="flex h-full w-[720px] max-w-full flex-col bg-[color:var(--page-background-color,#fff)] shadow-xl" onMouseDown={(e) => e.stopPropagation()}>
+        <div className="flex items-center gap-3 border-b border-[color:var(--detail-border,#E5E7EB)] px-5 py-4">
+          <h2 className="min-w-0 flex-1 truncate text-[16px] font-semibold text-[color:var(--page-text-color,#1D2A3E)]">
+            Edit {kindLabel(field.kind)} Field <span className="font-normal text-[color:var(--detail-text-faint,#98A2B3)]">:</span> {d.label || field.label}
           </h2>
-          <button type="button" onClick={onClose} title="Close" className="flex size-8 items-center justify-center rounded text-[#64748B] transition-colors hover:bg-[#F3F4F6]"><X size={18} /></button>
+          <button type="button" onClick={onClose} title="Close" className="flex size-8 items-center justify-center rounded text-[color:var(--detail-text-secondary,#64748B)] transition-colors hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)]"><X size={18} /></button>
         </div>
 
         <div className="min-h-0 flex-1 overflow-y-auto px-5 py-5">
           <div className="grid grid-cols-2 gap-x-5 gap-y-4">
             <div>
               <FieldLabel required>{d.kind === 'label' ? 'Label text' : 'Name'}</FieldLabel>
-              <input value={d.label} onChange={(e) => set({ label: e.target.value })} className={`${inputCls} ${tried && nameErr ? '!border-[#F25C4E]' : ''}`} autoFocus />
+              <input value={d.label} onChange={(e) => set({ label: e.target.value })} className={`${inputCls} ${tried && nameErr ? '!border-[var(--red-50,#F25C4E)]' : ''}`} autoFocus />
               {tried && nameErr && <ErrorText>{nameErr}</ErrorText>}
             </div>
             {!decorative && (
@@ -271,16 +271,16 @@ export function FormFieldEditPanel({ field, onClose, onUpdate }: {
           )}
 
           {withOptions && (
-            <section className="mt-6 border-t border-[#E5E7EB] pt-5">
+            <section className="mt-6 border-t border-[color:var(--detail-border,#E5E7EB)] pt-5">
               <div className="flex items-baseline gap-2">
-                <h3 className="text-[14px] font-semibold text-[#1D2A3E]">Options</h3>
-                <span className="text-[12px] text-[#7B8FA5]">Drag an option to change its order</span>
+                <h3 className="text-[14px] font-semibold text-[color:var(--page-text-color,#1D2A3E)]">Options</h3>
+                <span className="text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">Drag an option to change its order</span>
               </div>
               <div className="mt-3 flex items-center">
                 <button type="button" onClick={() => addOption(null)} className={linkBtn}><Plus size={15} /> Add option</button>
                 <span className="ml-auto flex items-center gap-3">
                   <button type="button" onClick={() => fileRef.current?.click()} className={linkBtn}><Upload size={14} /> Import</button>
-                  <span className="h-4 w-px bg-[#DFE5ED]" />
+                  <span className="h-4 w-px bg-[color:var(--neutral-lighter,#DFE5ED)]" />
                   <button type="button" onClick={exportOptions} disabled={!tree.length} className={linkBtn}><Download size={14} /> Export</button>
                 </span>
                 <input ref={fileRef} type="file" accept=".csv,.txt" className="hidden"
@@ -288,20 +288,20 @@ export function FormFieldEditPanel({ field, onClose, onUpdate }: {
               </div>
               <div className="mt-3 space-y-1.5">
                 {tree.length ? renderTree(tree, 0) : (
-                  <button type="button" onClick={() => addOption(null)} className="flex h-16 w-full items-center justify-center gap-1.5 rounded border border-dashed border-[#CBD5E1] text-[13px] text-[#7B8FA5] transition-colors hover:border-[#3D8BD0] hover:text-[#3D8BD0]">
+                  <button type="button" onClick={() => addOption(null)} className="flex h-16 w-full items-center justify-center gap-1.5 rounded border border-dashed border-[color:var(--detail-border,#CBD5E1)] text-[13px] text-[color:var(--detail-text-muted,#7B8FA5)] transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)] hover:text-[color:var(--detail-accent,#3D8BD0)]">
                     <Plus size={14} /> Add the first option
                   </button>
                 )}
               </div>
-              {nested && tree.length > 0 && <p className="mt-2 text-[12px] text-[#98A2B3]">Use ⊕ on an option to add the options that depend on it. Import reads “Parent &gt; Child” as a path.</p>}
+              {nested && tree.length > 0 && <p className="mt-2 text-[12px] text-[color:var(--detail-text-faint,#98A2B3)]">Use ⊕ on an option to add the options that depend on it. Import reads “Parent &gt; Child” as a path.</p>}
               {tried && optErr && <ErrorText>{optErr}</ErrorText>}
             </section>
           )}
 
           {!decorative && (
-            <section className="mt-6 grid grid-cols-2 gap-5 border-t border-[#E5E7EB] pt-5">
+            <section className="mt-6 grid grid-cols-2 gap-5 border-t border-[color:var(--detail-border,#E5E7EB)] pt-5">
               <div>
-                <h3 className="mb-3 text-[14px] font-semibold text-[#1D2A3E]">Requester</h3>
+                <h3 className="mb-3 text-[14px] font-semibold text-[color:var(--page-text-color,#1D2A3E)]">Requester</h3>
                 <div className="space-y-2.5">
                   {/* Each permission needs the one above it: you cannot edit what you cannot see. */}
                   <Check checked={!!d.requesterView} onChange={(v) => set(v ? { requesterView: true } : { requesterView: false, requesterEdit: false, requesterRequired: false })}>View</Check>
@@ -310,23 +310,23 @@ export function FormFieldEditPanel({ field, onClose, onUpdate }: {
                   <span className="flex items-center gap-1.5">
                     <Check checked={!!d.aiAccessible} onChange={(v) => set({ aiAccessible: v })}>AI Accessible</Check>
                     <Tooltip delayDuration={0}>
-                      <TooltipTrigger asChild><span className="cursor-help text-[#98A2B3]"><Info size={14} /></span></TooltipTrigger>
+                      <TooltipTrigger asChild><span className="cursor-help text-[color:var(--detail-text-faint,#98A2B3)]"><Info size={14} /></span></TooltipTrigger>
                       <TooltipContent side="right" className="max-w-[260px] text-wrap">Lets ServiceOps AI read this field's value when it answers the requester or summarises the request.</TooltipContent>
                     </Tooltip>
                   </span>
                 </div>
               </div>
               <div>
-                <h3 className="mb-3 text-[14px] font-semibold text-[#1D2A3E]">Technician</h3>
+                <h3 className="mb-3 text-[14px] font-semibold text-[color:var(--page-text-color,#1D2A3E)]">Technician</h3>
                 <Check checked={!!d.required} onChange={(v) => set({ required: v })}>Required</Check>
               </div>
             </section>
           )}
         </div>
 
-        <div className="flex items-center justify-end gap-2 border-t border-[#E5E7EB] px-5 py-3">
-          <button type="button" onClick={onClose} className="h-9 rounded border border-[#DFE5ED] bg-white px-4 text-[13px] font-medium text-[#364658] transition-colors hover:bg-[#F9FAFB]">Cancel</button>
-          <button type="button" onClick={update} className="h-9 rounded bg-[#3D8BD0] px-4 text-[13px] font-medium text-white transition-colors hover:bg-[#3478B5]">Update</button>
+        <div className="flex items-center justify-end gap-2 border-t border-[color:var(--detail-border,#E5E7EB)] px-5 py-3">
+          <button type="button" onClick={onClose} className="h-9 rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-4 text-[13px] font-medium text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F9FAFB)]">Cancel</button>
+          <button type="button" onClick={update} className="h-9 rounded bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] px-4 text-[13px] font-medium text-[color:var(--on-fill,#fff)] transition-colors hover:bg-[color:var(--primary-button-hover-bg,#3478B5)] hover:[--on-fill:var(--primary-button-text,#fff)]">Update</button>
         </div>
       </div>
     </div>

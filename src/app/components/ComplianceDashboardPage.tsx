@@ -55,30 +55,30 @@ export function ComplianceDashboardPage({ onNavigate }: { onNavigate?: (page: st
   const openRule = ruleId ? ruleById(ruleId) : undefined;
 
   return (
-    <div className="flex h-screen bg-[#f9fafb]">
+    <div className="flex h-screen bg-[color:var(--detail-surface,#f9fafb)]">
       <Sidebar activePage="compliance-dashboard" onNavigate={onNavigate} />
       <div className="flex min-w-0 flex-1 flex-col overflow-hidden">
         <Header selectedCount={0} />
-        <div className="flex flex-shrink-0 items-center justify-between border-b border-[#e5e7eb] bg-white px-6 py-3">
-          <h1 className="text-[17px] font-semibold text-[#1E293B]">Compliance Dashboard</h1>
+        <div className="flex flex-shrink-0 items-center justify-between border-b border-[color:var(--detail-border,#e5e7eb)] bg-[color:var(--page-background-color,#fff)] px-6 py-3">
+          <h1 className="text-[17px] font-semibold text-[color:var(--page-text-color,#1E293B)]">Compliance Dashboard</h1>
           <div className="flex items-center gap-3">
-            <span className="text-[12px] text-[#7B8FA5]">
+            <span className="text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">
               {v.stats.filter((s) => s.score !== null).length} of {v.stats.length} policies scanned · latest results
             </span>
             <ComplianceVersionMenu />
           </div>
         </div>
-        <div className="min-h-0 flex-1 overflow-y-auto bg-[#F6F8FB]">
+        <div className="min-h-0 flex-1 overflow-y-auto bg-[color:var(--detail-surface,#F6F8FB)]">
           <ComplianceVizOverview onOpenPolicy={openPolicy} onOpenEndpoint={(id) => openEndpoint(id)} onDrill={onDrill} />
         </div>
       </div>
 
       {rulesDrill && (
         <div className="fixed inset-0 z-[10000] flex justify-end bg-black/50" onClick={() => setRulesDrill(null)}>
-          <div className="flex h-full w-[1180px] max-w-[96vw] flex-col bg-white shadow-xl" onClick={(e) => e.stopPropagation()}>
-            <div className="flex flex-shrink-0 items-start justify-between gap-3 border-b border-[#DFE5ED] px-5 py-3">
-              <h3 className="text-[16px] font-semibold text-[#364658]">{rulesDrill.title}</h3>
-              <button type="button" onClick={() => setRulesDrill(null)} aria-label="Close" className="-mt-1 flex size-8 flex-shrink-0 items-center justify-center rounded text-[#7B8FA5] transition-colors hover:bg-[#F3F4F6] hover:text-[#364658]"><X size={18} /></button>
+          <div className="flex h-full w-[1180px] max-w-[96vw] flex-col bg-[color:var(--page-background-color,#fff)] shadow-xl" onClick={(e) => e.stopPropagation()}>
+            <div className="flex flex-shrink-0 items-start justify-between gap-3 border-b border-[color:var(--detail-border,#DFE5ED)] px-5 py-3">
+              <h3 className="text-[16px] font-semibold text-[color:var(--detail-text,#364658)]">{rulesDrill.title}</h3>
+              <button type="button" onClick={() => setRulesDrill(null)} aria-label="Close" className="-mt-1 flex size-8 flex-shrink-0 items-center justify-center rounded text-[color:var(--detail-text-muted,#7B8FA5)] transition-colors hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)] hover:text-[color:var(--detail-text,#364658)]"><X size={18} /></button>
             </div>
             <div className="flex min-h-0 flex-1 flex-col">
               <AssetRegisterPage

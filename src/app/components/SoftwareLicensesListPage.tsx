@@ -140,13 +140,13 @@ export function SoftwareLicensesListPage({ onNavigate, onOpenSoftwareAsset }: { 
   const allCurrentSelected = currentPageIds.every(id => selected.has(id)) && currentPageIds.length > 0;
 
   return (
-    <div className="flex h-screen bg-[#f9fafb]">
+    <div className="flex h-screen bg-[color:var(--detail-surface,#f9fafb)]">
       <Sidebar activePage="software-licenses" onNavigate={onNavigate} />
       <div className="flex flex-1 flex-col overflow-hidden">
         <Header selectedCount={selected.size} />
         <AssetsToolbar searchQuery={searchQuery} setSearchQuery={setSearchQuery} title="Software Licenses" viewLabel="All Software Licenses" />
         <main className="flex-1 overflow-hidden flex flex-col">
-          <div className="flex-1 overflow-auto bg-white min-h-0">
+          <div className="flex-1 overflow-auto bg-[color:var(--page-background-color,#fff)] min-h-0">
             <SoftwareLicensesTable
               licenses={paginated}
               selected={selected}

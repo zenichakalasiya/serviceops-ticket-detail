@@ -85,29 +85,29 @@ export function DateTimePickerPopup({
   return createPortal(
     <>
       <div className="fixed inset-0 z-[70]" onClick={onClose} />
-      <div className="fixed z-[71] w-[300px] bg-white rounded-lg shadow-xl border border-[#E5E7EB] p-3" style={{ top, left }}>
+      <div className="fixed z-[71] w-[300px] bg-[color:var(--page-background-color,#fff)] rounded-lg shadow-xl border border-[color:var(--detail-border,#E5E7EB)] p-3" style={{ top, left }}>
       {/* Current value */}
-      <div className="flex items-center justify-between border border-[#DFE5ED] rounded-md px-3 py-2 mb-3">
-        <span className="text-[13px] text-[#364658]">{formatTop(sel, withTime)}</span>
-        <Clock size={16} className="text-[#7B8FA5]" />
+      <div className="flex items-center justify-between border border-[color:var(--detail-border,#DFE5ED)] rounded-md px-3 py-2 mb-3">
+        <span className="text-[13px] text-[color:var(--detail-text,#364658)]">{formatTop(sel, withTime)}</span>
+        <Clock size={16} className="text-[color:var(--detail-text-muted,#7B8FA5)]" />
       </div>
 
       {/* Month navigation */}
       <div className="flex items-center justify-between mb-2 px-1">
         <div className="flex items-center gap-0.5">
-          <button onClick={() => setViewY(viewY - 1)} title="Previous year" className="p-1 text-[#7B8FA5] hover:text-[#364658]"><ChevronsLeft size={16} /></button>
-          <button onClick={prevMonth} title="Previous month" className="p-1 text-[#7B8FA5] hover:text-[#364658]"><ChevronLeft size={16} /></button>
+          <button onClick={() => setViewY(viewY - 1)} title="Previous year" className="p-1 text-[color:var(--detail-text-muted,#7B8FA5)] hover:text-[color:var(--detail-text,#364658)]"><ChevronsLeft size={16} /></button>
+          <button onClick={prevMonth} title="Previous month" className="p-1 text-[color:var(--detail-text-muted,#7B8FA5)] hover:text-[color:var(--detail-text,#364658)]"><ChevronLeft size={16} /></button>
         </div>
-        <span className="text-[14px] font-semibold text-[#364658]">{MONTHS[viewM]} {viewY}</span>
+        <span className="text-[14px] font-semibold text-[color:var(--detail-text,#364658)]">{MONTHS[viewM]} {viewY}</span>
         <div className="flex items-center gap-0.5">
-          <button onClick={nextMonth} title="Next month" className="p-1 text-[#7B8FA5] hover:text-[#364658]"><ChevronRight size={16} /></button>
-          <button onClick={() => setViewY(viewY + 1)} title="Next year" className="p-1 text-[#7B8FA5] hover:text-[#364658]"><ChevronsRight size={16} /></button>
+          <button onClick={nextMonth} title="Next month" className="p-1 text-[color:var(--detail-text-muted,#7B8FA5)] hover:text-[color:var(--detail-text,#364658)]"><ChevronRight size={16} /></button>
+          <button onClick={() => setViewY(viewY + 1)} title="Next year" className="p-1 text-[color:var(--detail-text-muted,#7B8FA5)] hover:text-[color:var(--detail-text,#364658)]"><ChevronsRight size={16} /></button>
         </div>
       </div>
 
       {/* Weekday row */}
       <div className="grid grid-cols-7">
-        {WEEKDAYS.map((w) => <div key={w} className="text-center text-[12px] font-medium text-[#7B8FA5] py-1">{w}</div>)}
+        {WEEKDAYS.map((w) => <div key={w} className="text-center text-[12px] font-medium text-[color:var(--detail-text-muted,#7B8FA5)] py-1">{w}</div>)}
       </div>
 
       {/* Days */}
@@ -118,12 +118,12 @@ export function DateTimePickerPopup({
             onClick={() => pickDay(c.day, c.m)}
             className={`h-8 text-[13px] rounded flex items-center justify-center transition-colors ${
               c.m !== 0
-                ? 'text-[#CBD5E1] hover:bg-[#F5F7FA]'
+                ? 'text-[color:var(--input-placeholder-color,#CBD5E1)] hover:bg-[color:var(--detail-surface,#F5F7FA)]'
                 : isSel(c.day, c.m)
-                ? 'bg-[#3D8BD0] text-white font-semibold'
+                ? 'bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] text-[color:var(--on-fill,#fff)] font-semibold'
                 : isToday(c.day, c.m)
-                ? 'border border-[#3D8BD0] text-[#364658] font-semibold'
-                : 'text-[#364658] hover:bg-[#F1F5F9]'
+                ? 'border border-[color:var(--detail-accent,#3D8BD0)] text-[color:var(--detail-text,#364658)] font-semibold'
+                : 'text-[color:var(--detail-text,#364658)] hover:bg-[color:var(--detail-segment-active-bg,#F1F5F9)]'
             }`}
           >
             {c.day}
@@ -138,16 +138,16 @@ export function DateTimePickerPopup({
             type="time"
             value={`${pad(sel.getHours())}:${pad(sel.getMinutes())}`}
             onChange={(e) => { const [h, m] = e.target.value.split(':').map(Number); const d = new Date(sel); d.setHours(h || 0, m || 0); setSel(d); }}
-            className="border border-[#DFE5ED] rounded px-3 py-1.5 text-[13px] text-[#364658] outline-none focus:border-[#3D8BD0]"
+            className="border border-[color:var(--detail-border,#DFE5ED)] rounded px-3 py-1.5 text-[13px] text-[color:var(--detail-text,#364658)] outline-none focus:border-[color:var(--detail-accent,#3D8BD0)]"
           />
         </div>
       )}
 
       {/* Footer */}
-      <div className="flex items-center justify-between mt-3 pt-3 border-t border-[#F0F1F3]">
-        <button onClick={() => { const n = new Date(); setSel(n); setViewM(n.getMonth()); setViewY(n.getFullYear()); }} className="text-[13px] font-medium text-[#364658] hover:text-[#3D8BD0] transition-colors">Now</button>
-        {withTime && <button onClick={() => setShowTime((s) => !s)} className={`text-[13px] font-medium transition-colors ${showTime ? 'text-[#3D8BD0]' : 'text-[#364658] hover:text-[#3D8BD0]'}`}>Select Time</button>}
-        <button onClick={() => { onApply(sel); onClose(); }} className="px-4 py-1.5 bg-[#3D8BD0] text-white text-[13px] font-medium rounded hover:bg-[#2F7AB8] transition-colors">OK</button>
+      <div className="flex items-center justify-between mt-3 pt-3 border-t border-[color:var(--detail-border-soft,#F0F1F3)]">
+        <button onClick={() => { const n = new Date(); setSel(n); setViewM(n.getMonth()); setViewY(n.getFullYear()); }} className="text-[13px] font-medium text-[color:var(--detail-text,#364658)] hover:text-[color:var(--detail-accent,#3D8BD0)] transition-colors">Now</button>
+        {withTime && <button onClick={() => setShowTime((s) => !s)} className={`text-[13px] font-medium transition-colors ${showTime ? 'text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text,#364658)] hover:text-[color:var(--detail-accent,#3D8BD0)]'}`}>Select Time</button>}
+        <button onClick={() => { onApply(sel); onClose(); }} className="px-4 py-1.5 bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] text-[color:var(--on-fill,#fff)] text-[13px] font-medium rounded hover:bg-[color:var(--primary-button-hover-bg,#2F7AB8)] hover:[--on-fill:var(--primary-button-text,#fff)] transition-colors">OK</button>
       </div>
       </div>
     </>,

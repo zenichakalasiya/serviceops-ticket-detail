@@ -23,10 +23,10 @@ import type { Patch } from './PatchesListPage';
 
 /* Local copies of the plan palettes/format — a runtime import back into
    ProjectPlanningTab would be circular. */
-const DEP_STATUS_DOT: Record<string, string> = { Open: '#3D8BD0', 'In Progress': '#6366F1', Pending: '#fb923c', Closed: '#22A06B' };
-const DEP_PRIORITY_DOT: Record<string, string> = { Low: '#22C55E', Medium: '#F59E0B', High: '#F97316', Urgent: '#DC2626' };
+const DEP_STATUS_DOT: Record<string, string> = { Open: 'var(--blue-40,#3D8BD0)', 'In Progress': 'var(--blue-65,#6366F1)', Pending: 'var(--orange-50,#fb923c)', Closed: 'var(--green-60,#22A06B)' };
+const DEP_PRIORITY_DOT: Record<string, string> = { Low: 'var(--green-50,#22C55E)', Medium: 'var(--yellow-60,#F59E0B)', High: 'var(--orange-65,#F97316)', Urgent: 'var(--red-60,#DC2626)' };
 const depFmtD = (d: Date) => d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
-const DEP_AVATAR_COLORS = ['#3D8BD0', '#7C3AED', '#0EA5E9', '#16A34A', '#D97706', '#DC2626', '#0D9488'];
+const DEP_AVATAR_COLORS = ['var(--detail-accent,#3D8BD0)', 'var(--purple-70,#7C3AED)', 'var(--cyan-50,#0EA5E9)', 'var(--green-60,#16A34A)', 'var(--orange-50,#D97706)', 'var(--red-60,#DC2626)', 'var(--teal-70,#0D9488)'];
 const depAvatarColor = (name: string) => DEP_AVATAR_COLORS[[...name].reduce((a, c) => a + c.charCodeAt(0), 0) % DEP_AVATAR_COLORS.length];
 const depInitials = (name: string) => name.split(' ').filter(Boolean).slice(0, 2).map((p) => p[0]).join('').toUpperCase();
 
@@ -103,31 +103,31 @@ export function DepPickerPanel({
   return (
     <>
       <div className="fixed inset-0 z-[10000] bg-black/30" onClick={onClose} />
-      <div className="fixed right-0 top-0 z-[10001] flex h-full w-[620px] max-w-[94vw] flex-col bg-white shadow-2xl">
-        <div className="flex flex-shrink-0 items-start justify-between border-b border-[#E5E7EB] px-5 py-4">
+      <div className="fixed right-0 top-0 z-[10001] flex h-full w-[620px] max-w-[94vw] flex-col bg-[color:var(--page-background-color,#fff)] shadow-2xl">
+        <div className="flex flex-shrink-0 items-start justify-between border-b border-[color:var(--detail-border,#E5E7EB)] px-5 py-4">
           <div className="min-w-0">
-            <h2 className="text-[16px] font-semibold text-[#111827]">Add Dependency — {label}</h2>
-            <p className="mt-1 flex min-w-0 items-center gap-1.5 text-[12px] text-[#7B8FA5]">
-              <span className="flex-shrink-0 whitespace-nowrap rounded bg-[#e8f4fd] px-1.5 py-0.5 text-[10px] font-semibold text-[#3D8BD0]">{task.id}</span>
+            <h2 className="text-[16px] font-semibold text-[color:var(--page-text-color,#111827)]">Add Dependency — {label}</h2>
+            <p className="mt-1 flex min-w-0 items-center gap-1.5 text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">
+              <span className="flex-shrink-0 whitespace-nowrap rounded bg-[color:var(--detail-pill-bg,#e8f4fd)] px-1.5 py-0.5 text-[10px] font-semibold text-[color:var(--detail-accent,#3D8BD0)]">{task.id}</span>
               <span className="truncate">{task.name}</span>
             </p>
           </div>
           <button
             onClick={onClose}
-            className="flex size-8 flex-shrink-0 items-center justify-center rounded text-[#6B7280] transition-colors hover:bg-[#F3F4F6] hover:text-[#111827]"
+            className="flex size-8 flex-shrink-0 items-center justify-center rounded text-[color:var(--detail-text-secondary,#6B7280)] transition-colors hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)] hover:text-[color:var(--page-text-color,#111827)]"
           >
             <X size={18} />
           </button>
         </div>
-        <div className="flex-shrink-0 border-b border-[#F1F5F9] px-5 py-3">
+        <div className="flex-shrink-0 border-b border-[color:var(--detail-border-soft,#F1F5F9)] px-5 py-3">
           <div className="relative">
-            <Search size={15} className="absolute left-3 top-1/2 -translate-y-1/2 text-[#9CA3AF]" />
+            <Search size={15} className="absolute left-3 top-1/2 -translate-y-1/2 text-[color:var(--detail-text-faint,#9CA3AF)]" />
             <input
               autoFocus
               value={q}
               onChange={(e) => setQ(e.target.value)}
               placeholder="Search tasks..."
-              className="w-full rounded border border-[#DFE5ED] bg-white py-2 pl-9 pr-3 text-[13px] text-[#364658] placeholder:text-[#9CA3AF] focus:border-transparent focus:outline-none focus:ring-2 focus:ring-[#3D8BD0]"
+              className="w-full rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] py-2 pl-9 pr-3 text-[13px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:border-transparent focus:outline-none focus:ring-2 focus:ring-[color:var(--detail-accent,#3D8BD0)]"
             />
           </div>
         </div>
@@ -135,10 +135,10 @@ export function DepPickerPanel({
           {rows.length === 0 ? (
             <div className="flex h-full items-center justify-center px-6 py-10">
               <div className="text-center">
-                <div className="mb-3 inline-flex size-14 items-center justify-center rounded-full bg-[#F5F7FA]">
-                  <Search className="size-7 text-[#7B8FA5]" />
+                <div className="mb-3 inline-flex size-14 items-center justify-center rounded-full bg-[color:var(--detail-surface,#F5F7FA)]">
+                  <Search className="size-7 text-[color:var(--detail-text-muted,#7B8FA5)]" />
                 </div>
-                <p className="text-[13px] text-[#7B8FA5]">No matching tasks.</p>
+                <p className="text-[13px] text-[color:var(--detail-text-muted,#7B8FA5)]">No matching tasks.</p>
               </div>
             </div>
           ) : (
@@ -149,7 +149,7 @@ export function DepPickerPanel({
                 <label
                   key={c.id}
                   className={`flex cursor-pointer items-center gap-2.5 rounded px-3 py-2 transition-colors ${
-                    isChecked ? 'bg-[#F5FAFF]' : 'hover:bg-[#F9FAFB]'
+                    isChecked ? 'bg-[color:var(--detail-surface,#F5FAFF)]' : 'hover:bg-[color:var(--detail-surface,#F9FAFB)]'
                   }`}
                 >
                   <input
@@ -162,20 +162,20 @@ export function DepPickerPanel({
                         return n;
                       })
                     }
-                    className="h-3.5 w-3.5 flex-shrink-0 cursor-pointer rounded border-[#d1d5db] text-[#3D8BD0] focus:ring-[#3D8BD0] focus:ring-offset-0"
+                    className="h-3.5 w-3.5 flex-shrink-0 cursor-pointer rounded border-[color:var(--detail-border,#d1d5db)] text-[color:var(--detail-accent,#3D8BD0)] focus:ring-[color:var(--detail-accent,#3D8BD0)] focus:ring-offset-0"
                   />
-                  <span className="flex-shrink-0 whitespace-nowrap rounded bg-[#e8f4fd] px-1.5 py-0.5 text-[10px] font-semibold text-[#3D8BD0]">{c.id}</span>
-                  <span className="min-w-0 flex-1 truncate text-[13px] text-[#364658]">{c.name}</span>
+                  <span className="flex-shrink-0 whitespace-nowrap rounded bg-[color:var(--detail-pill-bg,#e8f4fd)] px-1.5 py-0.5 text-[10px] font-semibold text-[color:var(--detail-accent,#3D8BD0)]">{c.id}</span>
+                  <span className="min-w-0 flex-1 truncate text-[13px] text-[color:var(--detail-text,#364658)]">{c.name}</span>
                   {linked && (
-                    <span className="flex-shrink-0 rounded-sm bg-[#DCFCE7] px-1.5 py-0.5 text-[10px] font-medium text-[#16A34A]">Linked</span>
+                    <span className="flex-shrink-0 rounded-sm bg-[color:var(--detail-tag-success-bg,#DCFCE7)] px-1.5 py-0.5 text-[10px] font-medium text-[color:var(--green-60,#16A34A)]">Linked</span>
                   )}
                 </label>
               );
             })
           )}
         </div>
-        <div className="flex flex-shrink-0 items-center justify-between border-t border-[#E5E7EB] px-5 py-3.5">
-          <span className={`text-[12px] ${adds.length || removes.length ? 'font-medium text-[#3D8BD0]' : 'text-[#7B8FA5]'}`}>
+        <div className="flex flex-shrink-0 items-center justify-between border-t border-[color:var(--detail-border,#E5E7EB)] px-5 py-3.5">
+          <span className={`text-[12px] ${adds.length || removes.length ? 'font-medium text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text-muted,#7B8FA5)]'}`}>
             {adds.length || removes.length
               ? [adds.length ? `${adds.length} to add` : '', removes.length ? `${removes.length} to remove` : ''].filter(Boolean).join(' · ')
               : 'No changes yet'}
@@ -183,14 +183,14 @@ export function DepPickerPanel({
           <div className="flex items-center gap-2">
             <button
               onClick={onClose}
-              className="h-9 rounded border border-[#DFE5ED] bg-white px-4 text-[13px] font-medium text-[#364658] transition-colors hover:bg-[#F5F7FA]"
+              className="h-9 rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-4 text-[13px] font-medium text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]"
             >
               Cancel
             </button>
             <button
               onClick={submit}
               disabled={!adds.length && !removes.length}
-              className="h-9 rounded bg-[#3D8BD0] px-4 text-[13px] font-medium text-white transition-colors hover:bg-[#2F7AB8] disabled:cursor-not-allowed disabled:opacity-50"
+              className="h-9 rounded bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] px-4 text-[13px] font-medium text-[color:var(--on-fill,#fff)] transition-colors hover:bg-[color:var(--primary-button-hover-bg,#2F7AB8)] hover:[--on-fill:var(--primary-button-text,#fff)] disabled:cursor-not-allowed disabled:opacity-50"
             >
               {removes.length ? 'Update' : `Add${adds.length ? ` (${adds.length})` : ''}`}
             </button>
@@ -220,10 +220,10 @@ function DepNode({ data }: NodeProps) {
     <div
       onMouseEnter={(e) => d.onHover(d.item, e.currentTarget.getBoundingClientRect())}
       onMouseLeave={d.onLeave}
-      className={`group relative w-[220px] rounded-lg border bg-white px-3 py-2.5 shadow-sm transition-[border-color,box-shadow] ${
+      className={`group relative w-[220px] rounded-lg border bg-[color:var(--page-background-color,#fff)] px-3 py-2.5 shadow-sm transition-[border-color,box-shadow] ${
         d.center
-          ? 'border-[#3D8BD0] shadow-[0_0_0_3px_rgba(61,139,208,0.14)]'
-          : 'border-[#DFE5ED] hover:border-[#9CC3E8] hover:shadow-[0_0_0_3px_rgba(61,139,208,0.10)]'
+          ? 'border-[color:var(--detail-accent,#3D8BD0)] shadow-[0_0_0_3px_rgba(61,139,208,0.14)]'
+          : 'border-[color:var(--detail-border,#DFE5ED)] hover:border-[color:var(--detail-accent,#9CC3E8)] hover:shadow-[0_0_0_3px_rgba(61,139,208,0.10)]'
       }`}
     >
       <Handle type="target" position={Position.Top} className="!size-1.5 !border-0 !bg-transparent" />
@@ -234,7 +234,7 @@ function DepNode({ data }: NodeProps) {
           <TooltipTrigger asChild>
             <button
               onClick={(e) => { e.stopPropagation(); d.onRemove?.(); }}
-              className="absolute -right-2 -top-2 z-10 flex size-5 items-center justify-center rounded-full border border-[#E5E7EB] bg-white text-[#94A3B8] opacity-0 shadow-sm transition-all group-hover:opacity-100 hover:border-[#FCA5A5] hover:bg-[#FEF2F2] hover:text-[#DC2626]"
+              className="absolute -right-2 -top-2 z-10 flex size-5 items-center justify-center rounded-full border border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text-faint,#94A3B8)] opacity-0 shadow-sm transition-all group-hover:opacity-100 hover:border-[color:var(--red-30,#FCA5A5)] hover:bg-[color:var(--detail-tag-danger-bg,#FEF2F2)] hover:text-[color:var(--detail-tag-danger-text,#DC2626)]"
             >
               <X size={11} />
             </button>
@@ -243,17 +243,17 @@ function DepNode({ data }: NodeProps) {
         </Tooltip>
       )}
       <div className="flex items-center gap-2.5">
-        <span className={`flex size-7 flex-shrink-0 items-center justify-center rounded-md ${d.kind === 'milestone' ? 'bg-[#FEF3C7]' : 'bg-[#EAF2FB]'}`}>
+        <span className={`flex size-7 flex-shrink-0 items-center justify-center rounded-md ${d.kind === 'milestone' ? 'bg-[color:var(--detail-tag-warning-bg,#FEF3C7)]' : 'bg-[color:var(--detail-pill-bg,#EAF2FB)]'}`}>
           {d.kind === 'milestone' ? (
-            <Diamond size={13} className="fill-[#F59E0B] text-[#F59E0B]" />
+            <Diamond size={13} className="fill-[color:var(--yellow-60,#F59E0B)] text-[color:var(--yellow-60,#F59E0B)]" />
           ) : (
-            <ListChecks size={14} className="text-[#3D8BD0]" />
+            <ListChecks size={14} className="text-[color:var(--detail-accent,#3D8BD0)]" />
           )}
         </span>
         <div className="min-w-0">
           {/* Plain gray id — the calendar-tooltip treatment, not a pill. */}
-          <div className="text-[10px] font-medium text-[#64748B]">{d.rid}</div>
-          <div className="mt-0.5 truncate text-[11px] font-medium leading-snug text-[#364658]">{d.name}</div>
+          <div className="text-[10px] font-medium text-[color:var(--detail-text-secondary,#64748B)]">{d.rid}</div>
+          <div className="mt-0.5 truncate text-[11px] font-medium leading-snug text-[color:var(--detail-text,#364658)]">{d.name}</div>
         </div>
       </div>
     </div>
@@ -268,9 +268,9 @@ const depNodeTypes = { dep: DepNode };
  * document-level listener works without click-to-focus. */
 function DepCanvasControls({ onEscape }: { onEscape?: () => void }) {
   const rf = useReactFlow();
-  const btn = 'inline-flex items-center justify-center size-7 text-[#6B7280] hover:bg-[#F5F7FA] transition-colors';
-  const card = 'flex flex-col overflow-hidden rounded-lg border border-[#E5E7EB] bg-white shadow-sm';
-  const padBtn = 'inline-flex items-center justify-center size-7 rounded-md border border-[#E5E7EB] bg-white shadow-sm text-[#6B7280] hover:bg-[#F5F7FA] transition-colors';
+  const btn = 'inline-flex items-center justify-center size-7 text-[color:var(--detail-text-secondary,#6B7280)] hover:bg-[color:var(--detail-surface,#F5F7FA)] transition-colors';
+  const card = 'flex flex-col overflow-hidden rounded-lg border border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)] shadow-sm';
+  const padBtn = 'inline-flex items-center justify-center size-7 rounded-md border border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)] shadow-sm text-[color:var(--detail-text-secondary,#6B7280)] hover:bg-[color:var(--detail-surface,#F5F7FA)] transition-colors';
   const panBy = (dx: number, dy: number) => {
     const v = rf.getViewport();
     rf.setViewport({ ...v, x: v.x + dx, y: v.y + dy }, { duration: 120 });
@@ -317,7 +317,7 @@ function DepCanvasControls({ onEscape }: { onEscape?: () => void }) {
         </div>
         <div className={card}>
           <Tooltip><TooltipTrigger asChild><button onClick={() => rf.zoomIn({ duration: 150 })} className={btn}><Plus size={14} /></button></TooltipTrigger><TooltipContent side="left">Zoom in (+)</TooltipContent></Tooltip>
-          <Tooltip><TooltipTrigger asChild><button onClick={() => rf.zoomOut({ duration: 150 })} className={`${btn} border-t border-[#E5E7EB]`}><Minus size={14} /></button></TooltipTrigger><TooltipContent side="left">Zoom out (−)</TooltipContent></Tooltip>
+          <Tooltip><TooltipTrigger asChild><button onClick={() => rf.zoomOut({ duration: 150 })} className={`${btn} border-t border-[color:var(--detail-border,#E5E7EB)]`}><Minus size={14} /></button></TooltipTrigger><TooltipContent side="left">Zoom out (−)</TooltipContent></Tooltip>
         </div>
         <div className={card}>
           <Tooltip><TooltipTrigger asChild><button onClick={() => rf.fitView({ padding: 0.3, duration: 300 })} className={btn}><RotateCcw size={13} /></button></TooltipTrigger><TooltipContent side="left">Reset view (R)</TooltipContent></Tooltip>
@@ -484,8 +484,8 @@ export function DepGraphModal({
         ? {
             ...e,
             animated: true,
-            style: { stroke: '#3D8BD0', strokeWidth: 2 },
-            markerEnd: { type: MarkerType.ArrowClosed, color: '#3D8BD0', width: 16, height: 16 },
+            style: { stroke: 'var(--detail-accent,#3D8BD0)', strokeWidth: 2 },
+            markerEnd: { type: MarkerType.ArrowClosed, color: 'var(--detail-accent,#3D8BD0)', width: 16, height: 16 },
           }
         : {
             ...e,
@@ -498,15 +498,15 @@ export function DepGraphModal({
   return (
     <>
       <div className="fixed inset-0 z-[10000] bg-black/30" onClick={onClose} />
-      <div className="fixed left-1/2 top-1/2 z-[10001] flex h-[660px] max-h-[92vh] w-[1120px] max-w-[95vw] -translate-x-1/2 -translate-y-1/2 flex-col overflow-hidden rounded-lg bg-white shadow-2xl">
-        <div className="flex flex-shrink-0 items-center gap-2 border-b border-[#E5E7EB] px-5 py-3.5">
-          <Waypoints size={16} className="flex-shrink-0 text-[#3D8BD0]" />
-          <h2 className="text-[15px] font-semibold text-[#1E293B]">Dependencies</h2>
-          <span className="flex-shrink-0 whitespace-nowrap rounded bg-[#e8f4fd] px-1.5 py-0.5 text-[11px] font-semibold text-[#3D8BD0]">{task.id}</span>
-          <span className="min-w-0 truncate text-[13px] text-[#64748B]">{task.name}</span>
+      <div className="fixed left-1/2 top-1/2 z-[10001] flex h-[660px] max-h-[92vh] w-[1120px] max-w-[95vw] -translate-x-1/2 -translate-y-1/2 flex-col overflow-hidden rounded-lg bg-[color:var(--page-background-color,#fff)] shadow-2xl">
+        <div className="flex flex-shrink-0 items-center gap-2 border-b border-[color:var(--detail-border,#E5E7EB)] px-5 py-3.5">
+          <Waypoints size={16} className="flex-shrink-0 text-[color:var(--detail-accent,#3D8BD0)]" />
+          <h2 className="text-[15px] font-semibold text-[color:var(--page-text-color,#1E293B)]">Dependencies</h2>
+          <span className="flex-shrink-0 whitespace-nowrap rounded bg-[color:var(--detail-pill-bg,#e8f4fd)] px-1.5 py-0.5 text-[11px] font-semibold text-[color:var(--detail-accent,#3D8BD0)]">{task.id}</span>
+          <span className="min-w-0 truncate text-[13px] text-[color:var(--detail-text-secondary,#64748B)]">{task.name}</span>
           <button
             onClick={onClose}
-            className="ml-auto flex size-8 flex-shrink-0 items-center justify-center rounded text-[#6B7280] transition-colors hover:bg-[#F3F4F6] hover:text-[#111827]"
+            className="ml-auto flex size-8 flex-shrink-0 items-center justify-center rounded text-[color:var(--detail-text-secondary,#6B7280)] transition-colors hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)] hover:text-[color:var(--page-text-color,#111827)]"
           >
             <X size={18} />
           </button>
@@ -526,7 +526,7 @@ export function DepGraphModal({
                  non-selectable nodes get pointer-events:none — hover never fires. */
               onNodeClick={() => {}}
               proOptions={{ hideAttribution: true }}
-              style={{ background: '#FAFBFC' }}
+              style={{ background: 'var(--detail-surface,#FAFBFC)' }}
             >
               <Background variant={BackgroundVariant.Dots} gap={18} size={1} color="#E2E8F0" />
             </ReactFlow>
@@ -539,9 +539,9 @@ export function DepGraphModal({
             />
           </ReactFlowProvider>
           {/* Direction legend — arrows tell the story; one quiet line each side. */}
-          <div className="pointer-events-none absolute bottom-3 right-3 flex items-center gap-4 rounded border border-[#E5E7EB] bg-white px-3 py-1.5 text-[11px] text-[#64748B] shadow-sm">
+          <div className="pointer-events-none absolute bottom-3 right-3 flex items-center gap-4 rounded border border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)] px-3 py-1.5 text-[11px] text-[color:var(--detail-text-secondary,#64748B)] shadow-sm">
             <span className="flex items-center gap-1.5">
-              <span className="text-[#94A3B8]">↓</span>
+              <span className="text-[color:var(--detail-text-faint,#94A3B8)]">↓</span>
               Predecessors flow in · Successors flow out
             </span>
           </div>
@@ -558,26 +558,26 @@ export function DepGraphModal({
                 >
                   {/* Pointer above the card when the card sits BELOW the node */}
                   {hover.placement === 'below' && (
-                    <div className="absolute size-2.5 rotate-45 border-l border-t border-[#E5E7EB] bg-white" style={{ left: hover.arrowLeft - 5, top: -5 }} />
+                    <div className="absolute size-2.5 rotate-45 border-l border-t border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)]" style={{ left: hover.arrowLeft - 5, top: -5 }} />
                   )}
-                  <div className="rounded-lg border border-[#E5E7EB] bg-white p-3 shadow-[0_8px_24px_rgba(15,23,42,0.16)]">
+                  <div className="rounded-lg border border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)] p-3 shadow-[0_8px_24px_rgba(15,23,42,0.16)]">
                   <div className="flex items-start gap-2.5">
-                    <span className={`flex size-8 flex-shrink-0 items-center justify-center rounded-lg ${it.kind === 'milestone' ? 'bg-[#FEF3C7]' : 'bg-[#EAF2FB]'}`}>
+                    <span className={`flex size-8 flex-shrink-0 items-center justify-center rounded-lg ${it.kind === 'milestone' ? 'bg-[color:var(--detail-tag-warning-bg,#FEF3C7)]' : 'bg-[color:var(--detail-pill-bg,#EAF2FB)]'}`}>
                       {it.kind === 'milestone' ? (
-                        <Diamond size={15} className="fill-[#F59E0B] text-[#F59E0B]" />
+                        <Diamond size={15} className="fill-[color:var(--yellow-60,#F59E0B)] text-[color:var(--yellow-60,#F59E0B)]" />
                       ) : (
-                        <ListChecks size={15} className="text-[#3D8BD0]" />
+                        <ListChecks size={15} className="text-[color:var(--detail-accent,#3D8BD0)]" />
                       )}
                     </span>
                     <div className="min-w-0 flex-1">
                       {/* Flex line box hugs the pill so its top sits flush with the icon badge. */}
                       <div className="flex items-center">
-                        <span className="whitespace-nowrap rounded bg-[#e8f4fd] px-1.5 py-0.5 text-[10px] font-semibold text-[#3D8BD0]">{it.id}</span>
+                        <span className="whitespace-nowrap rounded bg-[color:var(--detail-pill-bg,#e8f4fd)] px-1.5 py-0.5 text-[10px] font-semibold text-[color:var(--detail-accent,#3D8BD0)]">{it.id}</span>
                         <Tooltip>
                           <TooltipTrigger asChild>
                             <button
                               onClick={() => openTask(it)}
-                              className="ml-auto flex size-5 flex-shrink-0 items-center justify-center rounded text-[#7B8FA5] transition-colors hover:bg-[#EAF2FB] hover:text-[#3D8BD0]"
+                              className="ml-auto flex size-5 flex-shrink-0 items-center justify-center rounded text-[color:var(--detail-text-muted,#7B8FA5)] transition-colors hover:bg-[color:var(--detail-pill-bg,#EAF2FB)] hover:text-[color:var(--detail-accent,#3D8BD0)]"
                             >
                               <ArrowUpRight size={13} />
                             </button>
@@ -585,16 +585,16 @@ export function DepGraphModal({
                           <TooltipContent>Open task</TooltipContent>
                         </Tooltip>
                       </div>
-                      <div className="mt-1 text-[13px] font-semibold leading-snug text-[#1E293B]">{it.name}</div>
+                      <div className="mt-1 text-[13px] font-semibold leading-snug text-[color:var(--page-text-color,#1E293B)]">{it.name}</div>
                     </div>
                   </div>
-                  <div className="mt-2.5 space-y-1.5 border-t border-[#F0F1F3] pt-2.5 text-[12px]">
+                  <div className="mt-2.5 space-y-1.5 border-t border-[color:var(--detail-border-soft,#F0F1F3)] pt-2.5 text-[12px]">
                     <div className="flex items-center justify-between gap-3">
-                      <span className="text-[#7B8FA5]">Assignee</span>
-                      <span className={`flex min-w-0 items-center gap-1.5 font-medium ${it.assignee ? 'text-[#364658]' : 'text-[#9CA3AF]'}`}>
+                      <span className="text-[color:var(--detail-text-muted,#7B8FA5)]">Assignee</span>
+                      <span className={`flex min-w-0 items-center gap-1.5 font-medium ${it.assignee ? 'text-[color:var(--detail-text,#364658)]' : 'text-[color:var(--detail-text-faint,#9CA3AF)]'}`}>
                         {it.assignee && (
                           <span
-                            className="flex size-4 flex-shrink-0 items-center justify-center rounded text-[8px] font-semibold text-white"
+                            className="flex size-4 flex-shrink-0 items-center justify-center rounded text-[8px] font-semibold text-[color:var(--on-fill,#fff)]"
                             style={{ backgroundColor: depAvatarColor(it.assignee) }}
                           >
                             {depInitials(it.assignee)}
@@ -604,22 +604,22 @@ export function DepGraphModal({
                       </span>
                     </div>
                     <div className="flex items-center justify-between gap-3">
-                      <span className="text-[#7B8FA5]">Status</span>
-                      <span className="inline-flex items-center gap-1.5 font-medium text-[#364658]">
-                        <span className="size-1.5 rounded-full" style={{ backgroundColor: DEP_STATUS_DOT[it.status] ?? '#94A3B8' }} />
+                      <span className="text-[color:var(--detail-text-muted,#7B8FA5)]">Status</span>
+                      <span className="inline-flex items-center gap-1.5 font-medium text-[color:var(--detail-text,#364658)]">
+                        <span className="size-1.5 rounded-full" style={{ backgroundColor: DEP_STATUS_DOT[it.status] ?? 'var(--neutral-light,#94A3B8)' }} />
                         {it.status}
                       </span>
                     </div>
                     <div className="flex items-center justify-between gap-3">
-                      <span className="text-[#7B8FA5]">Priority</span>
-                      <span className="inline-flex items-center gap-1.5 font-medium text-[#364658]">
-                        <span className="size-1.5 rounded-full" style={{ backgroundColor: DEP_PRIORITY_DOT[it.priority] ?? '#94A3B8' }} />
+                      <span className="text-[color:var(--detail-text-muted,#7B8FA5)]">Priority</span>
+                      <span className="inline-flex items-center gap-1.5 font-medium text-[color:var(--detail-text,#364658)]">
+                        <span className="size-1.5 rounded-full" style={{ backgroundColor: DEP_PRIORITY_DOT[it.priority] ?? 'var(--neutral-light,#94A3B8)' }} />
                         {it.priority}
                       </span>
                     </div>
                     <div className="flex items-center justify-between gap-3">
-                      <span className="text-[#7B8FA5]">{it.kind === 'milestone' ? 'Date' : 'Start – End'}</span>
-                      <span className="font-medium text-[#364658]">
+                      <span className="text-[color:var(--detail-text-muted,#7B8FA5)]">{it.kind === 'milestone' ? 'Date' : 'Start – End'}</span>
+                      <span className="font-medium text-[color:var(--detail-text,#364658)]">
                         {it.kind === 'milestone' ? depFmtD(it.start) : `${depFmtD(it.start)} – ${depFmtD(it.end)}`}
                       </span>
                     </div>
@@ -627,7 +627,7 @@ export function DepGraphModal({
                   </div>
                   {/* Pointer below the card when the card sits ABOVE the node */}
                   {hover.placement === 'above' && (
-                    <div className="absolute size-2.5 rotate-45 border-b border-r border-[#E5E7EB] bg-white" style={{ left: hover.arrowLeft - 5, bottom: -5 }} />
+                    <div className="absolute size-2.5 rotate-45 border-b border-r border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)]" style={{ left: hover.arrowLeft - 5, bottom: -5 }} />
                   )}
                 </div>
               );

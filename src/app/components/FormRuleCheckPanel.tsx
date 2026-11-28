@@ -28,10 +28,10 @@ const norm = (s: string) => s.toLowerCase();
 function Hl({ text, q }: { text: string; q: string }) {
   const i = q ? norm(text).indexOf(norm(q)) : -1;
   if (i < 0) return <>{text}</>;
-  return <>{text.slice(0, i)}<mark className="rounded-sm bg-[#FEF3C7] px-px text-inherit">{text.slice(i, i + q.length)}</mark>{text.slice(i + q.length)}</>;
+  return <>{text.slice(0, i)}<mark className="rounded-sm bg-[color:var(--detail-tag-warning-bg,#FEF3C7)] px-px text-inherit">{text.slice(i, i + q.length)}</mark>{text.slice(i + q.length)}</>;
 }
 
-const CTA = 'inline-flex flex-shrink-0 items-center gap-1 text-[12px] font-medium text-[#3D8BD0] hover:underline';
+const CTA = 'inline-flex flex-shrink-0 items-center gap-1 text-[12px] font-medium text-[color:var(--page-link-color,#3D8BD0)] hover:underline';
 
 function KindTag({ kind }: { kind: ConflictKind }) {
   const t = KIND_TONE[kind];
@@ -42,10 +42,10 @@ function KindTag({ kind }: { kind: ConflictKind }) {
 function Sides({ mine, theirs, theirsLabel = 'Conflicting' }: { mine: string; theirs: string; theirsLabel?: string }) {
   return (
     <div className="mt-2 grid grid-cols-[88px_minmax(0,1fr)] gap-x-3 gap-y-1.5 text-[12.5px]">
-      <span className="flex items-center gap-1.5 text-[#64748B]"><span className="size-1.5 rounded-full bg-[#3D8BD0]" />Current</span>
-      <span className="text-[#1D2A3E]">{mine}</span>
-      <span className="flex items-center gap-1.5 text-[#64748B]"><span className="size-1.5 rounded-full bg-[#DC2626]" />{theirsLabel}</span>
-      <span className="text-[#1D2A3E]">{theirs}</span>
+      <span className="flex items-center gap-1.5 text-[color:var(--detail-text-secondary,#64748B)]"><span className="size-1.5 rounded-full bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)]" />Current</span>
+      <span className="text-[color:var(--page-text-color,#1D2A3E)]">{mine}</span>
+      <span className="flex items-center gap-1.5 text-[color:var(--detail-text-secondary,#64748B)]"><span className="size-1.5 rounded-full bg-[color:var(--red-60-fill,#DC2626)]" />{theirsLabel}</span>
+      <span className="text-[color:var(--page-text-color,#1D2A3E)]">{theirs}</span>
     </div>
   );
 }
@@ -61,7 +61,7 @@ function Split({ list, detail, search }: { list: React.ReactNode; detail: React.
   return (
     <div className="@container flex min-h-0 flex-1">
       <div className="flex min-h-0 min-w-0 flex-1 flex-col gap-3 p-3 @[400px]:flex-row">
-        <div className="flex max-h-[220px] flex-shrink-0 flex-col rounded-md bg-[#F4F6FA] p-2 @[400px]:max-h-none @[400px]:w-[184px]">
+        <div className="flex max-h-[220px] flex-shrink-0 flex-col rounded-md bg-[color:var(--detail-surface,#F4F6FA)] p-2 @[400px]:max-h-none @[400px]:w-[184px]">
           {search}
           <ul className="mt-2 flex min-h-0 flex-1 flex-col gap-1 overflow-y-auto">{list}</ul>
         </div>
@@ -82,10 +82,10 @@ function Row({ on, title, sub, n, tone, q, onClick }: { on: boolean; title: stri
       <Tooltip delayDuration={0} open={tip} onOpenChange={(o) => setTip(o && cut())}>
       <TooltipTrigger asChild>
       <button type="button" onClick={onClick} aria-current={on || undefined} aria-label={title}
-        className={'block w-full rounded-md px-2.5 py-2 text-left transition-[background-color,box-shadow] ' + (on ? 'bg-white shadow-[0_1px_3px_rgba(15,23,42,0.10)]' : 'hover:bg-white/60')}>
-        <span ref={nameRef} className="block truncate text-[13px] font-medium leading-snug text-[#1D2A3E]"><Hl text={title} q={q} /></span>
-        <span className="mt-1 flex items-center gap-1.5 text-[11.5px] text-[#64748B]">
-          <span className={'size-1.5 flex-shrink-0 rounded-full ' + (tone === 'red' ? 'bg-[#DC2626]' : 'bg-[#F59E0B]')} />
+        className={'block w-full rounded-md px-2.5 py-2 text-left transition-[background-color,box-shadow] ' + (on ? 'bg-[color:var(--page-background-color,#fff)] shadow-[0_1px_3px_rgba(15,23,42,0.10)]' : 'hover:bg-[color:var(--page-background-color,#fff)]/60')}>
+        <span ref={nameRef} className="block truncate text-[13px] font-medium leading-snug text-[color:var(--page-text-color,#1D2A3E)]"><Hl text={title} q={q} /></span>
+        <span className="mt-1 flex items-center gap-1.5 text-[11.5px] text-[color:var(--detail-text-secondary,#64748B)]">
+          <span className={'size-1.5 flex-shrink-0 rounded-full ' + (tone === 'red' ? 'bg-[color:var(--red-60-fill,#DC2626)]' : 'bg-[color:var(--yellow-60-fill,#F59E0B)]')} />
           <span className="min-w-0 truncate">{n !== undefined ? n + ' · ' : ''}{sub}</span>
         </span>
       </button>
@@ -98,11 +98,11 @@ function Row({ on, title, sub, n, tone, q, onClick }: { on: boolean; title: stri
 
 function SearchBox({ q, setQ, placeholder }: { q: string; setQ: (v: string) => void; placeholder: string }) {
   return (
-    <label className="flex h-8 w-full min-w-0 flex-shrink-0 items-center gap-2 rounded border border-[#DFE5ED] bg-white px-2.5 focus-within:border-[#3D8BD0]">
-      <Search size={14} className="flex-shrink-0 text-[#98A2B3]" />
+    <label className="flex h-8 w-full min-w-0 flex-shrink-0 items-center gap-2 rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-2.5 focus-within:border-[color:var(--detail-accent,#3D8BD0)]">
+      <Search size={14} className="flex-shrink-0 text-[color:var(--detail-text-faint,#98A2B3)]" />
       <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={placeholder}
-        className="min-w-0 flex-1 bg-transparent text-[12.5px] text-[#1D2A3E] outline-none placeholder:text-[#98A2B3]" />
-      {q && <button type="button" onClick={() => setQ('')} aria-label="Clear search" className="flex size-5 items-center justify-center rounded text-[#98A2B3] hover:bg-[#F1F5F9]"><X size={13} /></button>}
+        className="min-w-0 flex-1 bg-transparent text-[12.5px] text-[color:var(--page-text-color,#1D2A3E)] outline-none placeholder:text-[color:var(--detail-text-faint,#98A2B3)]" />
+      {q && <button type="button" onClick={() => setQ('')} aria-label="Clear search" className="flex size-5 items-center justify-center rounded text-[color:var(--detail-text-faint,#98A2B3)] hover:bg-[color:var(--detail-segment-active-bg,#F1F5F9)]"><X size={13} /></button>}
     </label>
   );
 }
@@ -113,8 +113,8 @@ function ArtEmpty({ art, title, text }: { art: React.ReactNode; title: string; t
   return (
     <div className="flex min-h-0 flex-1 flex-col items-center overflow-y-auto px-6 py-10 text-center">
       {art}
-      <div className="mt-3 text-[13px] font-medium text-[#364658]">{title}</div>
-      <p className="mt-1 max-w-[260px] text-[12px] leading-[1.55] text-[#7B8FA5]">{text}</p>
+      <div className="mt-3 text-[13px] font-medium text-[color:var(--detail-text,#364658)]">{title}</div>
+      <p className="mt-1 max-w-[260px] text-[12px] leading-[1.55] text-[color:var(--detail-text-muted,#7B8FA5)]">{text}</p>
     </div>
   );
 }
@@ -176,7 +176,7 @@ export function FormRuleCheckPanel({ tab, onTab, ready, conflicts, similar, fiel
     title="Rule check starts with the trigger" text="Choose when the rule runs. Conflicts and similar rules appear here as you build." />;
   const hasActions = common.actions.length > 0;
   const hasConds = common.groups.length > 0;
-  const noMatch = (what: string) => <li className="px-1.5 py-2 text-[12px] text-[#7B8FA5]">No {what} match “{q || sq}”.</li>;
+  const noMatch = (what: string) => <li className="px-1.5 py-2 text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">No {what} match “{q || sq}”.</li>;
 
   /* ── tabs ── */
   const tabs: { id: CheckTab; label: string; n?: number; tone?: 'red' | 'amber' }[] = [
@@ -186,16 +186,16 @@ export function FormRuleCheckPanel({ tab, onTab, ready, conflicts, similar, fiel
   ];
 
   return (
-    <div className="relative flex h-full min-h-0 flex-col border-l border-[#DFE5ED] bg-white">
-      <div className="flex flex-shrink-0 gap-2.5 border-b border-[#DFE5ED] px-4">
+    <div className="relative flex h-full min-h-0 flex-col border-l border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)]">
+      <div className="flex flex-shrink-0 gap-2.5 border-b border-[color:var(--detail-border,#DFE5ED)] px-4">
         {tabs.map((t) => {
           const on = tab === t.id;
           return (
             <button key={t.id} type="button" onClick={() => onTab(t.id)} aria-selected={on} role="tab"
-              className={'flex items-center gap-1.5 border-b-2 px-2 py-3 text-[13px] transition-colors ' + (on ? 'border-[#3D8BD0] font-medium text-[#3D8BD0]' : 'border-transparent text-[#6b7280] hover:border-[#CBD5E1] hover:bg-[#F5F7FA]')}>
+              className={'flex items-center gap-1.5 border-b-2 px-2 py-3 text-[13px] transition-colors ' + (on ? 'border-[color:var(--detail-accent,#3D8BD0)] font-medium text-[color:var(--detail-accent,#3D8BD0)]' : 'border-transparent text-[color:var(--detail-text-secondary,#6b7280)] hover:border-[color:var(--detail-border,#CBD5E1)] hover:bg-[color:var(--detail-surface,#F5F7FA)]')}>
               {t.label}
               {t.n !== undefined && (
-                <span className={'rounded-full px-1.5 text-[11px] font-semibold tabular-nums ' + (t.n === 0 ? 'bg-[#F1F5F9] text-[#98A2B3]' : t.tone === 'red' ? 'bg-[#FEF2F2] text-[#DC2626]' : 'bg-[#FFF7E6] text-[#B45309]')}>{t.n}</span>
+                <span className={'rounded-full px-1.5 text-[11px] font-semibold tabular-nums ' + (t.n === 0 ? 'bg-[color:var(--detail-segment-active-bg,#F1F5F9)] text-[color:var(--detail-text-faint,#98A2B3)]' : t.tone === 'red' ? 'bg-[color:var(--detail-tag-danger-bg,#FEF2F2)] text-[color:var(--detail-tag-danger-text,#DC2626)]' : 'bg-[color:var(--detail-tag-warning-bg,#FFF7E6)] text-[color:var(--detail-tag-warning-text,#B45309)]')}>{t.n}</span>
               )}
             </button>
           );
@@ -211,20 +211,20 @@ export function FormRuleCheckPanel({ tab, onTab, ready, conflicts, similar, fiel
 
       {tab === 'conflicts' && ready && conflicts.length > 0 && resolveOpen && (
         <div className="flex min-h-0 flex-1 flex-col">
-          <div className="flex flex-shrink-0 items-center gap-2 border-b border-[#EEF2F6] px-3 py-2.5">
+          <div className="flex flex-shrink-0 items-center gap-2 border-b border-[color:var(--detail-border-soft,#EEF2F6)] px-3 py-2.5">
             <button type="button" onClick={() => setResolveOpen(false)} title="Back to the conflicts"
-              className="flex size-8 items-center justify-center rounded transition-colors hover:bg-[#F3F4F6]"><ChevronLeft size={16} className="text-[#64748B]" /></button>
-            <h3 className="min-w-0 flex-1 text-[14px] font-semibold text-[#1D2A3E]">Resolving conflicts</h3>
+              className="flex size-8 items-center justify-center rounded transition-colors hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)]"><ChevronLeft size={16} className="text-[color:var(--detail-text-secondary,#64748B)]" /></button>
+            <h3 className="min-w-0 flex-1 text-[14px] font-semibold text-[color:var(--page-text-color,#1D2A3E)]">Resolving conflicts</h3>
           </div>
           <div className="min-h-0 flex-1 overflow-y-auto px-4 pb-5 pt-3">
-            <p className="text-[12.5px] leading-[1.6] text-[#64748B]">A conflict happens when two rules act on the same field in opposite ways and both run at the same time. These are the usual ways to sort one out — you rarely need more than one.</p>
+            <p className="text-[12.5px] leading-[1.6] text-[color:var(--detail-text-secondary,#64748B)]">A conflict happens when two rules act on the same field in opposite ways and both run at the same time. These are the usual ways to sort one out — you rarely need more than one.</p>
             <ol className="mt-3 flex flex-col gap-2.5">
               {RESOLVE_STEPS.map((s, i) => (
-                <li key={s.title} className="flex gap-3 rounded-lg border border-[#E8EDF3] bg-white px-3.5 py-3">
-                  <span className="flex size-6 flex-shrink-0 items-center justify-center rounded-full bg-[#EBF5FF] text-[12px] font-semibold text-[#3D8BD0]">{i + 1}</span>
+                <li key={s.title} className="flex gap-3 rounded-lg border border-[color:var(--detail-border-soft,#E8EDF3)] bg-[color:var(--page-background-color,#fff)] px-3.5 py-3">
+                  <span className="flex size-6 flex-shrink-0 items-center justify-center rounded-full bg-[color:var(--detail-pill-bg,#EBF5FF)] text-[12px] font-semibold text-[color:var(--detail-accent,#3D8BD0)]">{i + 1}</span>
                   <span className="min-w-0">
-                    <span className="block text-[13px] font-semibold text-[#1D2A3E]">{s.title}</span>
-                    <span className="mt-0.5 block text-[12.5px] leading-[1.55] text-[#64748B]">{s.text}</span>
+                    <span className="block text-[13px] font-semibold text-[color:var(--page-text-color,#1D2A3E)]">{s.title}</span>
+                    <span className="mt-0.5 block text-[12.5px] leading-[1.55] text-[color:var(--detail-text-secondary,#64748B)]">{s.text}</span>
                   </span>
                 </li>
               ))}
@@ -253,16 +253,16 @@ export function FormRuleCheckPanel({ tab, onTab, ready, conflicts, similar, fiel
               detail={curRule && (
                 <>
                   <div className="flex items-start gap-3">
-                    <h3 className="min-w-0 flex-1 text-[15px] font-semibold leading-snug text-[#1D2A3E]"><Hl text={curRule.rule.name} q={q} /></h3>
+                    <h3 className="min-w-0 flex-1 text-[15px] font-semibold leading-snug text-[color:var(--page-text-color,#1D2A3E)]"><Hl text={curRule.rule.name} q={q} /></h3>
                     <button type="button" onClick={() => onOpenRule(curRule.rule.id)} className={CTA + ' mt-0.5'}>Open rule <ArrowUpRight size={13} /></button>
                   </div>
-                  <p className="mt-1 text-[12px] text-[#7B8FA5]">{ruleMeta(curRule.rule)}</p>
-                  <div className="mt-4 text-[11px] font-medium uppercase tracking-wide text-[#7B8FA5]">Clashes on {curRule.items.length} field{curRule.items.length === 1 ? '' : 's'}</div>
+                  <p className="mt-1 text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">{ruleMeta(curRule.rule)}</p>
+                  <div className="mt-4 text-[11px] font-medium uppercase tracking-wide text-[color:var(--detail-text-muted,#7B8FA5)]">Clashes on {curRule.items.length} field{curRule.items.length === 1 ? '' : 's'}</div>
                   <div className="mt-2 flex flex-col gap-2.5">
                     {curRule.items.map((x) => (
-                      <div key={x.key} className="rounded-lg border border-[#E8EDF3] bg-[#F8FAFC] px-3.5 py-3">
+                      <div key={x.key} className="rounded-lg border border-[color:var(--detail-border-soft,#E8EDF3)] bg-[color:var(--detail-surface,#F8FAFC)] px-3.5 py-3">
                         <div className="flex items-center gap-2">
-                          <span className="min-w-0 flex-1 truncate text-[13px] font-semibold text-[#1D2A3E]"><Hl text={fieldLabel(x.fieldId)} q={q} /></span>
+                          <span className="min-w-0 flex-1 truncate text-[13px] font-semibold text-[color:var(--page-text-color,#1D2A3E)]"><Hl text={fieldLabel(x.fieldId)} q={q} /></span>
                           <KindTag kind={x.kind} />
                         </div>
                         <Sides mine={phrase(x.mine, x.fieldId)} theirs={phrase(x.theirs, x.fieldId)} />
@@ -280,17 +280,17 @@ export function FormRuleCheckPanel({ tab, onTab, ready, conflicts, similar, fiel
               }) : noMatch('fields or rules')}
               detail={curField && (
                 <>
-                  <h3 className="text-[15px] font-semibold leading-snug text-[#1D2A3E]"><Hl text={curField.label} q={q} /></h3>
-                  <p className="mt-1 text-[12px] text-[#7B8FA5]">A field can end up in only one state — these rules disagree about it.</p>
-                  <div className="mt-4 text-[11px] font-medium uppercase tracking-wide text-[#7B8FA5]">{curField.items.length} conflicting rule{curField.items.length === 1 ? '' : 's'}</div>
+                  <h3 className="text-[15px] font-semibold leading-snug text-[color:var(--page-text-color,#1D2A3E)]"><Hl text={curField.label} q={q} /></h3>
+                  <p className="mt-1 text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">A field can end up in only one state — these rules disagree about it.</p>
+                  <div className="mt-4 text-[11px] font-medium uppercase tracking-wide text-[color:var(--detail-text-muted,#7B8FA5)]">{curField.items.length} conflicting rule{curField.items.length === 1 ? '' : 's'}</div>
                   <div className="mt-2 flex flex-col gap-2.5">
                     {curField.items.map((x) => (
-                      <div key={x.key} className="group rounded-lg border border-[#E8EDF3] bg-[#F8FAFC] px-3.5 py-3">
+                      <div key={x.key} className="group rounded-lg border border-[color:var(--detail-border-soft,#E8EDF3)] bg-[color:var(--detail-surface,#F8FAFC)] px-3.5 py-3">
                         <div className="flex items-center gap-2">
-                          <span className="min-w-0 flex-1 truncate text-[13px] font-semibold text-[#1D2A3E]"><Hl text={x.other.name} q={q} /></span>
+                          <span className="min-w-0 flex-1 truncate text-[13px] font-semibold text-[color:var(--page-text-color,#1D2A3E)]"><Hl text={x.other.name} q={q} /></span>
                           <KindTag kind={x.kind} />
                           <button type="button" onClick={() => onOpenRule(x.other.id)} aria-label={'Open ' + x.other.name} title="Open rule"
-                            className="flex size-6 flex-shrink-0 items-center justify-center rounded text-[#3D8BD0] hover:bg-[#EBF5FF]"><ArrowUpRight size={14} /></button>
+                            className="flex size-6 flex-shrink-0 items-center justify-center rounded text-[color:var(--detail-accent,#3D8BD0)] hover:bg-[color:var(--detail-pill-bg,#EBF5FF)]"><ArrowUpRight size={14} /></button>
                         </div>
                         <Sides mine={phrase(x.mine, x.fieldId)} theirs={phrase(x.theirs, x.fieldId)} />
                       </div>
@@ -301,15 +301,15 @@ export function FormRuleCheckPanel({ tab, onTab, ready, conflicts, similar, fiel
             />
           )}
           {/* V1's foot bar: how to resolve, with the ⓘ for "what is a conflict" on its right. */}
-          <div className="flex flex-shrink-0 items-center border-t border-[#EEF2F6]">
+          <div className="flex flex-shrink-0 items-center border-t border-[color:var(--detail-border-soft,#EEF2F6)]">
             <button type="button" onClick={() => { setResolveOpen(true); setInfoOpen(false); }}
-              className="flex min-w-0 flex-1 items-center gap-2 px-4 py-3 text-left text-[13px] text-[#364658] transition-colors hover:bg-[#F7F9FB]">
-              <Lightbulb size={15} className="flex-shrink-0 text-[#F59E0B]" />
+              className="flex min-w-0 flex-1 items-center gap-2 px-4 py-3 text-left text-[13px] text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F7F9FB)]">
+              <Lightbulb size={15} className="flex-shrink-0 text-[color:var(--yellow-60,#F59E0B)]" />
               <span className="truncate">How do I resolve these conflicts?</span>
-              <ChevronRight size={15} className="flex-shrink-0 text-[#98A2B3]" />
+              <ChevronRight size={15} className="flex-shrink-0 text-[color:var(--detail-text-faint,#98A2B3)]" />
             </button>
             <button type="button" onClick={() => setInfoOpen((o) => !o)} aria-label="What is a conflict?" title="What is a conflict?"
-              className={'mr-2 flex size-8 flex-shrink-0 items-center justify-center rounded transition-colors hover:bg-[#F3F4F6] ' + (infoOpen ? 'text-[#3D8BD0]' : 'text-[#7B8FA5]')}>
+              className={'mr-2 flex size-8 flex-shrink-0 items-center justify-center rounded transition-colors hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)] ' + (infoOpen ? 'text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text-muted,#7B8FA5)]')}>
               <Info size={16} />
             </button>
           </div>
@@ -333,19 +333,19 @@ export function FormRuleCheckPanel({ tab, onTab, ready, conflicts, similar, fiel
             detail={curSim && (
               <>
                 <div className="flex items-start gap-3">
-                  <h3 className="min-w-0 flex-1 text-[15px] font-semibold leading-snug text-[#1D2A3E]"><Hl text={curSim.rule.name} q={sq} /></h3>
+                  <h3 className="min-w-0 flex-1 text-[15px] font-semibold leading-snug text-[color:var(--page-text-color,#1D2A3E)]"><Hl text={curSim.rule.name} q={sq} /></h3>
                   <button type="button" onClick={() => onOpenRule(curSim.rule.id)} className={CTA + ' mt-0.5'}>Update this rule <ArrowUpRight size={13} /></button>
                 </div>
-                <p className="mt-1 text-[12px] text-[#7B8FA5]">{ruleMeta(curSim.rule)}</p>
+                <p className="mt-1 text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">{ruleMeta(curSim.rule)}</p>
                 {([
-                  ['Matches your rule', curSim.common, <Check key="c" size={13} className="mt-[3px] flex-shrink-0 text-[#16A34A]" />],
-                  ['Its other actions', curSim.others, <span key="o" className="mt-[7px] size-1 flex-shrink-0 rounded-full bg-[#98A2B3]" />],
-                  ['Your actions it lacks', curSim.missing, <Plus key="m" size={13} className="mt-[3px] flex-shrink-0 text-[#3D8BD0]" />],
+                  ['Matches your rule', curSim.common, <Check key="c" size={13} className="mt-[3px] flex-shrink-0 text-[color:var(--green-60,#16A34A)]" />],
+                  ['Its other actions', curSim.others, <span key="o" className="mt-[7px] size-1 flex-shrink-0 rounded-full bg-[color:var(--neutral-light,#98A2B3)]" />],
+                  ['Your actions it lacks', curSim.missing, <Plus key="m" size={13} className="mt-[3px] flex-shrink-0 text-[color:var(--detail-accent,#3D8BD0)]" />],
                 ] as [string, string[], React.ReactNode][]).filter(([, l]) => l.length).map(([title, lines, icon]) => (
                   <div key={title} className="mt-4">
-                    <div className="text-[11px] font-medium uppercase tracking-wide text-[#7B8FA5]">{title} · {lines.length}</div>
-                    <ul className="mt-1.5 flex flex-col gap-1.5 rounded-lg border border-[#E8EDF3] bg-[#F8FAFC] px-3.5 py-2.5">
-                      {lines.map((l) => <li key={l} className="flex gap-2 text-[12.5px] text-[#1D2A3E]">{icon}<span className="min-w-0"><Hl text={l} q={sq} /></span></li>)}
+                    <div className="text-[11px] font-medium uppercase tracking-wide text-[color:var(--detail-text-muted,#7B8FA5)]">{title} · {lines.length}</div>
+                    <ul className="mt-1.5 flex flex-col gap-1.5 rounded-lg border border-[color:var(--detail-border-soft,#E8EDF3)] bg-[color:var(--detail-surface,#F8FAFC)] px-3.5 py-2.5">
+                      {lines.map((l) => <li key={l} className="flex gap-2 text-[12.5px] text-[color:var(--page-text-color,#1D2A3E)]">{icon}<span className="min-w-0"><Hl text={l} q={sq} /></span></li>)}
                     </ul>
                   </div>
                 ))}

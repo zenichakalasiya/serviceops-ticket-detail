@@ -94,21 +94,21 @@ const PRIORITY_ORDER = ['Urgent', 'High', 'Medium', 'Low'];
 const SLA_ORDER = ['Breached', 'Due soon', 'On track', 'Met'];
 
 const DOT: Record<string, string> = {
-  Open: '#3D8BD0',
-  'In Progress': '#3D8BD0',
-  Pending: '#fb923c',
-  Rejected: '#ef4444',
-  Resolved: '#22c55e',
-  Completed: '#22c55e',
+  Open: 'var(--blue-40,#3D8BD0)',
+  'In Progress': 'var(--blue-40,#3D8BD0)',
+  Pending: 'var(--orange-50,#fb923c)',
+  Rejected: 'var(--red-60,#ef4444)',
+  Resolved: 'var(--green-50,#22c55e)',
+  Completed: 'var(--green-50,#22c55e)',
   Closed: '#6b7280',
-  Cancelled: '#ef4444',
-  Low: '#22c55e',
-  Medium: '#fb923c',
-  High: '#ef4444',
-  Urgent: '#dc2626',
-  Breached: '#ef4444',
-  'Due soon': '#f59e0b',
-  'On track': '#22c55e',
+  Cancelled: 'var(--red-60,#ef4444)',
+  Low: 'var(--green-50,#22c55e)',
+  Medium: 'var(--orange-50,#fb923c)',
+  High: 'var(--red-60,#ef4444)',
+  Urgent: 'var(--red-60,#dc2626)',
+  Breached: 'var(--red-60,#ef4444)',
+  'Due soon': 'var(--yellow-60,#f59e0b)',
+  'On track': 'var(--green-50,#22c55e)',
   Met: '#94a3b8',
 };
 
@@ -134,7 +134,7 @@ function ValueChip({ label, color, big, tip }: { label: string; color: string; b
   const chip = (
     <span
       className={`inline-flex flex-shrink-0 items-center gap-1 font-medium ${big ? 'rounded px-2 py-0.5 text-[12px]' : 'rounded-sm px-1.5 py-0.5 text-[11px]'}`}
-      style={{ background: `${color}1A`, color }}
+      style={{ background: `color-mix(in srgb, ${color} 10%, transparent)`, color }}
     >
       <span className={big ? 'size-2 rounded-full' : 'size-1.5 rounded-full'} style={{ background: color }} />
       {label}
@@ -142,7 +142,7 @@ function ValueChip({ label, color, big, tip }: { label: string; color: string; b
   );
   return tip ? <Tip text={tip}>{chip}</Tip> : chip;
 }
-const AVATAR_BG = (g: KanbanGroup) => (g === 'requester' ? '#E67E22' : '#3D8BD0');
+const AVATAR_BG = (g: KanbanGroup) => (g === 'requester' ? 'var(--orange-50,#E67E22)' : 'var(--detail-accent,#3D8BD0)');
 
 const groupValue = (t: Ticket, g: KanbanGroup) =>
   g === 'assignedTo' ? t.assignedTo.name : g === 'sla' ? slaLabelOf(t) : (t[g] as string);
@@ -159,7 +159,7 @@ const fieldPatch = (g: KanbanGroup, value: string): Partial<Ticket> =>
 
 function CardFieldValue({ t, k }: { t: Ticket; k: string }) {
   const v = cardFieldValue(t, k);
-  if (v === '---' || v === '') return <span className="text-[#B6C2D1]">---</span>;
+  if (v === '---' || v === '') return <span className="text-[color:var(--input-placeholder-color,#B6C2D1)]">---</span>;
 
   if (k === 'tags') {
     const tags = v.split(', ').filter(Boolean);
@@ -168,13 +168,13 @@ function CardFieldValue({ t, k }: { t: Ticket; k: string }) {
     return (
       <span className="flex min-w-0 items-center gap-1">
         {shown.map((tag) => (
-          <span key={tag} className="max-w-[86px] truncate rounded bg-[#F1F5F9] px-1.5 py-0.5 text-[10px] font-medium text-[#475569]">
+          <span key={tag} className="max-w-[86px] truncate rounded bg-[color:var(--detail-segment-active-bg,#F1F5F9)] px-1.5 py-0.5 text-[10px] font-medium text-[color:var(--detail-text-secondary,#475569)]">
             {tag}
           </span>
         ))}
         {extra > 0 && (
           <Tip text={tags.join(', ')}>
-            <span className="flex-shrink-0 rounded bg-[#F1F5F9] px-1 py-0.5 text-[10px] font-semibold text-[#475569]">+{extra}</span>
+            <span className="flex-shrink-0 rounded bg-[color:var(--detail-segment-active-bg,#F1F5F9)] px-1 py-0.5 text-[10px] font-semibold text-[color:var(--detail-text-secondary,#475569)]">+{extra}</span>
           </Tip>
         )}
       </span>
@@ -185,7 +185,7 @@ function CardFieldValue({ t, k }: { t: Ticket; k: string }) {
   if (k === 'urgency' || k === 'status' || k === 'priority') {
     return (
       <span className="inline-flex min-w-0 items-center gap-1.5">
-        <span className="size-2 flex-shrink-0 rounded-full" style={{ background: DOT[v] ?? '#94A3B8' }} />
+        <span className="size-2 flex-shrink-0 rounded-full" style={{ background: DOT[v] ?? 'var(--neutral-light,#94A3B8)' }} />
         <span className="truncate">{v}</span>
       </span>
     );
@@ -194,7 +194,7 @@ function CardFieldValue({ t, k }: { t: Ticket; k: string }) {
   if (k === 'requester') {
     return (
       <span className="inline-flex min-w-0 items-center gap-1.5">
-        <span className="flex size-4 flex-shrink-0 items-center justify-center rounded bg-[#E67E22] text-[8px] font-semibold text-white">
+        <span className="flex size-4 flex-shrink-0 items-center justify-center rounded bg-[color:var(--orange-50,#E67E22)] text-[8px] font-semibold text-[color:var(--on-fill,#fff)]">
           {initialsOf(v)}
         </span>
         <span className="truncate">{v}</span>
@@ -228,18 +228,18 @@ function CardDescription({ text, onExpand }: { text: string; onExpand: () => voi
 
   return (
     <div className="relative mt-1.5">
-      <p ref={ref} className="line-clamp-2 text-[12px] leading-[1.5] text-[#64748B]">
+      <p ref={ref} className="line-clamp-2 text-[12px] leading-[1.5] text-[color:var(--detail-text-secondary,#64748B)]">
         {text}
       </p>
       {clamped && (
-        <span className="pointer-events-none absolute -bottom-0.5 right-0 hidden items-end bg-gradient-to-l from-white from-65% to-transparent pl-8 group-hover/card:flex">
+        <span className="pointer-events-none absolute -bottom-0.5 right-0 hidden items-end bg-gradient-to-l from-[color:var(--page-background-color,#fff)] from-65% to-transparent pl-8 group-hover/card:flex">
           <Tip text="Read the full description">
             <button
               onClick={(e) => {
                 e.stopPropagation();
                 onExpand();
               }}
-              className="pointer-events-auto flex size-6 flex-shrink-0 items-center justify-center rounded border border-[#DFE5ED] bg-white text-[#64748B] shadow-sm transition-colors hover:border-[#9EC5E8] hover:bg-[#EBF5FF] hover:text-[#3D8BD0]"
+              className="pointer-events-auto flex size-6 flex-shrink-0 items-center justify-center rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text-secondary,#64748B)] shadow-sm transition-colors hover:border-[color:var(--detail-accent,#9EC5E8)] hover:bg-[color:var(--detail-pill-bg,#EBF5FF)] hover:text-[color:var(--detail-accent,#3D8BD0)]"
             >
               <Maximize2 size={12} />
             </button>
@@ -495,7 +495,7 @@ export function TicketKanban({
               drop(col, laneKey);
             }}
             className={`group/col flex flex-shrink-0 flex-col ${
-              isPinned ? 'sticky z-30 bg-[#F7F9FB]' : 'relative'
+              isPinned ? 'sticky z-30 bg-[color:var(--detail-surface,#F7F9FB)]' : 'relative'
             } ${collapsed ? 'w-11' : 'w-[388px]'} ${scroll ? 'h-full min-h-0' : ''} ${
               dragCol === col ? 'opacity-40' : ''
             }`}
@@ -511,14 +511,14 @@ export function TicketKanban({
             {isPinned && (
               <span
                 aria-hidden
-                className={`pointer-events-none absolute inset-y-0 right-full bg-[#F7F9FB] ${pinned[0] === col ? 'w-10' : 'w-1'}`}
+                className={`pointer-events-none absolute inset-y-0 right-full bg-[color:var(--detail-surface,#F7F9FB)] ${pinned[0] === col ? 'w-10' : 'w-1'}`}
               />
             )}
             {/* Full-height insertion line, on the side the pointer is closest to, so "move it
                 to the end" is a real drop and not a guess. */}
             {dragCol && dragCol !== col && dropCol?.col === col && (
               <span
-                className={`pointer-events-none absolute inset-y-0 z-20 w-0.5 rounded-full bg-[#3D8BD0] ${
+                className={`pointer-events-none absolute inset-y-0 z-20 w-0.5 rounded-full bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] ${
                   dropCol.after ? '-right-1' : '-left-1'
                 }`}
               />
@@ -531,19 +531,19 @@ export function TicketKanban({
                   style={{ boxShadow: lastPinned ? '10px 0 14px -10px rgba(16,24,40,0.16)' : undefined }}
                   className={`mt-4 flex ${
                     scroll ? 'min-h-0 flex-1' : 'min-h-[140px] flex-1'
-                  } flex-col items-center gap-2.5 rounded-lg border border-[#EEF1F4] bg-white py-3 transition-colors hover:border-[#DFE5ED] hover:bg-[#FBFCFD] ${
-                    isOver ? '!border-[#3D8BD0] !bg-[#EBF5FF]' : ''
+                  } flex-col items-center gap-2.5 rounded-lg border border-[color:var(--detail-border-soft,#EEF1F4)] bg-[color:var(--page-background-color,#fff)] py-3 transition-colors hover:border-[color:var(--detail-border,#DFE5ED)] hover:bg-[color:var(--detail-surface,#FBFCFD)] ${
+                    isOver ? '!border-[color:var(--detail-accent,#3D8BD0)] !bg-[color:var(--detail-pill-bg,#EBF5FF)]' : ''
                   }`}
                 >
                   <span
                     className="size-2 flex-shrink-0 rounded-full"
-                    style={{ background: DOT[col] ?? '#94A3B8' }}
+                    style={{ background: DOT[col] ?? 'var(--neutral-light,#94A3B8)' }}
                   />
-                  <span className="max-h-[220px] truncate text-[12px] font-semibold text-[#364658] [writing-mode:vertical-rl]">
+                  <span className="max-h-[220px] truncate text-[12px] font-semibold text-[color:var(--detail-text,#364658)] [writing-mode:vertical-rl]">
                     {col}
                   </span>
-                  <span className="text-[12px] font-medium tabular-nums text-[#94A3B8]">{cards.length}</span>
-                  <ChevronsLeftRight size={14} className="mt-auto flex-shrink-0 text-[#94A3B8]" />
+                  <span className="text-[12px] font-medium tabular-nums text-[color:var(--detail-text-faint,#94A3B8)]">{cards.length}</span>
+                  <ChevronsLeftRight size={14} className="mt-auto flex-shrink-0 text-[color:var(--detail-text-faint,#94A3B8)]" />
                 </button>
               </Tip>
             ) : (
@@ -563,7 +563,7 @@ export function TicketKanban({
                 ghost.textContent = col;
                 ghost.style.cssText =
                   'position:fixed;top:-1000px;left:-1000px;padding:6px 12px;border-radius:6px;' +
-                  'background:#fff;border:1px solid #DFE5ED;border-left:3px solid #3D8BD0;' +
+                  'background:#fff;border:1px solid #DFE5ED;border-left:3px solid var(--detail-accent,#3D8BD0);' +
                   'font:600 12px system-ui;color:#364658;box-shadow:0 4px 12px rgba(16,24,40,.12)';
                 document.body.appendChild(ghost);
                 e.dataTransfer.setDragImage(ghost, 12, 16);
@@ -577,20 +577,20 @@ export function TicketKanban({
               {PEOPLE_GROUP(group) ? (
                 <span className="inline-flex items-center gap-1.5">
                   <span
-                    className="flex size-5 flex-shrink-0 items-center justify-center rounded text-[9px] font-semibold text-white"
+                    className="flex size-5 flex-shrink-0 items-center justify-center rounded text-[9px] font-semibold text-[color:var(--on-fill,#fff)]"
                     style={{ background: AVATAR_BG(group) }}
                   >
                     {initialsOf(col)}
                   </span>
-                  <span className="max-w-[240px] truncate text-[12px] font-semibold text-[#364658]">{col}</span>
+                  <span className="max-w-[240px] truncate text-[12px] font-semibold text-[color:var(--detail-text,#364658)]">{col}</span>
                 </span>
               ) : (
-                <span className="inline-flex items-center gap-1.5 text-[12px] font-semibold text-[#364658]">
-                  <span className="size-2 flex-shrink-0 rounded-full" style={{ background: DOT[col] ?? '#94A3B8' }} />
+                <span className="inline-flex items-center gap-1.5 text-[12px] font-semibold text-[color:var(--detail-text,#364658)]">
+                  <span className="size-2 flex-shrink-0 rounded-full" style={{ background: DOT[col] ?? 'var(--neutral-light,#94A3B8)' }} />
                   <span className="max-w-[240px] truncate">{col}</span>
                 </span>
               )}
-              <span className="text-[12px] font-medium tabular-nums text-[#94A3B8]">{cards.length}</span>
+              <span className="text-[12px] font-medium tabular-nums text-[color:var(--detail-text-faint,#94A3B8)]">{cards.length}</span>
               {/* Column controls live together in the right corner — pin, hide, drag — the
                   same hover-revealed size-6 slot each, in flow after ml-auto so appearing
                   never shifts the title. The pin STAYS visible once set: a frozen column
@@ -603,8 +603,8 @@ export function TicketKanban({
                   }}
                   className={`ml-auto flex size-6 flex-shrink-0 items-center justify-center rounded transition-colors ${
                     isPinned
-                      ? 'text-[#3D8BD0] hover:bg-[#E9EEF4]'
-                      : 'invisible text-[#94A3B8] hover:bg-[#E9EEF4] hover:text-[#364658] group-hover/col:visible'
+                      ? 'text-[color:var(--detail-accent,#3D8BD0)] hover:bg-[color:var(--detail-segment-active-bg,#E9EEF4)]'
+                      : 'invisible text-[color:var(--detail-text-faint,#94A3B8)] hover:bg-[color:var(--detail-segment-active-bg,#E9EEF4)] hover:text-[color:var(--detail-text,#364658)] group-hover/col:visible'
                   }`}
                 >
                   {isPinned ? <PinOff size={13} /> : <Pin size={13} />}
@@ -613,14 +613,14 @@ export function TicketKanban({
               <Tip text={`Hide ${col}`}>
                 <button
                   onClick={() => toggleCol(col)}
-                  className="invisible flex size-6 flex-shrink-0 items-center justify-center rounded text-[#94A3B8] transition-colors hover:bg-[#E9EEF4] hover:text-[#364658] group-hover/col:visible"
+                  className="invisible flex size-6 flex-shrink-0 items-center justify-center rounded text-[color:var(--detail-text-faint,#94A3B8)] transition-colors hover:bg-[color:var(--detail-segment-active-bg,#E9EEF4)] hover:text-[color:var(--detail-text,#364658)] group-hover/col:visible"
                 >
                   <ChevronsRightLeft size={13} />
                 </button>
               </Tip>
               {!isPinned && (
               <Tip text="Drag to reorder">
-                <span className="invisible flex size-6 flex-shrink-0 cursor-grab items-center justify-center rounded text-[#94A3B8] transition-colors hover:bg-[#E9EEF4] hover:text-[#364658] active:cursor-grabbing group-hover/col:visible">
+                <span className="invisible flex size-6 flex-shrink-0 cursor-grab items-center justify-center rounded text-[color:var(--detail-text-faint,#94A3B8)] transition-colors hover:bg-[color:var(--detail-segment-active-bg,#E9EEF4)] hover:text-[color:var(--detail-text,#364658)] active:cursor-grabbing group-hover/col:visible">
                   <GripVertical size={13} />
                 </span>
               </Tip>
@@ -630,7 +630,7 @@ export function TicketKanban({
             <div
               className={`space-y-2.5 overflow-y-auto rounded-lg border-2 border-dashed px-2 py-2 transition-colors ${
                 scroll ? 'min-h-0 flex-1' : ''
-              } ${isOver ? 'border-[#3D8BD0] bg-[#EBF5FF]/60' : 'border-transparent'}`}
+              } ${isOver ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--detail-pill-bg,#EBF5FF)]/60' : 'border-transparent'}`}
               style={scroll ? undefined : { maxHeight: laneBodyMax || undefined }}
             >
               {cards.map((t) => {
@@ -662,7 +662,7 @@ export function TicketKanban({
                     onClick={() => onTicketClick(t)}
                     /* One soft shadow at rest, not two stacked — on a dense board the doubled
                        shadow read as weight around every card. The lift stays on hover. */
-                    className={`group/card cursor-pointer rounded-[6px] border border-[#EEF1F4] bg-white p-3 shadow-[0_1px_2px_rgba(16,24,40,0.06)] transition-all hover:border-[#DFE5ED] hover:shadow-[0_2px_4px_rgba(16,24,40,0.06),0_6px_16px_rgba(16,24,40,0.10)] ${
+                    className={`group/card cursor-pointer rounded-[6px] border border-[color:var(--detail-border-soft,#EEF1F4)] bg-[color:var(--page-background-color,#fff)] p-3 shadow-[0_1px_2px_rgba(16,24,40,0.06)] transition-all hover:border-[color:var(--detail-border,#DFE5ED)] hover:shadow-[0_2px_4px_rgba(16,24,40,0.06),0_6px_16px_rgba(16,24,40,0.10)] ${
                       dragId === t.id ? 'opacity-40' : ''
                     }`}
                   >
@@ -674,7 +674,7 @@ export function TicketKanban({
                              value worth highlighting. It raises NO hover preview either: the
                              card already shows what the preview would, and a popup over a
                              board you are dragging cards around is in the way. */
-                          <span className="text-[11px] font-medium text-[#94A3B8]">{t.id}</span>
+                          <span className="text-[11px] font-medium text-[color:var(--detail-text-faint,#94A3B8)]">{t.id}</span>
                         )}
                         {show('reference') && onOpenReference && (t as any).x_reference && (
                           /* The grid's reference pill, card-sized: the id a task hangs off,
@@ -683,7 +683,7 @@ export function TicketKanban({
                           <Tip text={(t as any).x_referenceSubject || (t as any).x_reference}>
                             <button
                               onClick={(e) => { e.stopPropagation(); onOpenReference(t); }}
-                              className="max-w-[150px] flex-shrink-0 truncate rounded bg-[#e8f4fd] px-1.5 py-0.5 text-[10px] font-semibold text-[#3D8BD0] transition-colors hover:bg-[#d0e8f9]"
+                              className="max-w-[150px] flex-shrink-0 truncate rounded bg-[color:var(--detail-pill-bg,#e8f4fd)] px-1.5 py-0.5 text-[10px] font-semibold text-[color:var(--detail-accent,#3D8BD0)] transition-colors hover:bg-[color:var(--neutral-lighter,#d0e8f9)]"
                             >
                               {(t as any).x_reference}
                             </button>
@@ -693,9 +693,9 @@ export function TicketKanban({
                           <Tip text={t.assignedTo.name === 'Unassigned' ? 'Unassigned' : `Assigned to ${t.assignedTo.name}`}>
                             {t.assignedTo.name === 'Unassigned' ? (
                               /* The grid's ownerless mark — dashed circle, not an empty blue box. */
-                              <span className="ml-auto size-5 flex-shrink-0 rounded-full border-2 border-dashed border-[#9CA3AF]" />
+                              <span className="ml-auto size-5 flex-shrink-0 rounded-full border-2 border-dashed border-[color:var(--border-color-hover,#9CA3AF)]" />
                             ) : (
-                              <span className="ml-auto flex size-5 flex-shrink-0 items-center justify-center rounded bg-[#3D8BD0] text-[9px] font-semibold text-white">
+                              <span className="ml-auto flex size-5 flex-shrink-0 items-center justify-center rounded bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] text-[9px] font-semibold text-[color:var(--on-fill,#fff)]">
                                 {t.assignedTo.initials}
                               </span>
                             )}
@@ -705,7 +705,7 @@ export function TicketKanban({
                     )}
 
                     {show('subject') && (
-                      <div className={`mt-1.5 line-clamp-2 text-[13px] text-[#364658] ${(t.unread ?? 0) > 0 ? 'font-semibold' : 'font-medium'}`}>
+                      <div className={`mt-1.5 line-clamp-2 text-[13px] text-[color:var(--detail-text,#364658)] ${(t.unread ?? 0) > 0 ? 'font-semibold' : 'font-medium'}`}>
                         {t.subject}
                       </div>
                     )}
@@ -732,12 +732,12 @@ export function TicketKanban({
                                the one thing on the card that is genuinely time-critical, and two
                                tinted pills side by side would flatten that difference. */
                             <Tip key={k} text={chipFor(k).tip}>
-                              <span className="inline-flex h-[22px] min-w-0 items-center gap-1.5 rounded border border-[#EEF1F4] bg-white px-2">
+                              <span className="inline-flex h-[22px] min-w-0 items-center gap-1.5 rounded border border-[color:var(--detail-border-soft,#EEF1F4)] bg-[color:var(--page-background-color,#fff)] px-2">
                                 <span
                                   className="size-1.5 flex-shrink-0 rounded-full"
-                                  style={{ background: DOT[chipFor(k).value] ?? '#94A3B8' }}
+                                  style={{ background: DOT[chipFor(k).value] ?? 'var(--neutral-light,#94A3B8)' }}
                                 />
-                                <span className="truncate text-[11px] font-medium text-[#64748B]">{chipFor(k).value}</span>
+                                <span className="truncate text-[11px] font-medium text-[color:var(--detail-text-secondary,#64748B)]">{chipFor(k).value}</span>
                               </span>
                             </Tip>
                           ),
@@ -745,7 +745,7 @@ export function TicketKanban({
 
                         {hasSignals && (t.unread ?? 0) > 0 && (
                           <Tip text={`${t.unread} unread ${t.unread === 1 ? 'reply' : 'replies'}${t.lastMsg ? ` from ${t.lastMsg.from}` : ''}`}>
-                            <span className="inline-flex h-[22px] items-center gap-1 rounded bg-[#EBF5FF] px-2 text-[11px] font-medium text-[#3D8BD0]">
+                            <span className="inline-flex h-[22px] items-center gap-1 rounded bg-[color:var(--detail-pill-bg,#EBF5FF)] px-2 text-[11px] font-medium text-[color:var(--detail-accent,#3D8BD0)]">
                               <MessageSquare size={11} />
                               {t.unread} new
                             </span>
@@ -755,7 +755,7 @@ export function TicketKanban({
                           <Tip
                             text={`Waiting on ${t.approval.approver} · Level ${t.approval.level} of ${t.approval.totalLevels} · ${t.approval.waiting}`}
                           >
-                            <span className="inline-flex h-[22px] items-center gap-1 rounded bg-[#FEF3C7] px-2 text-[11px] font-medium text-[#B45309]">
+                            <span className="inline-flex h-[22px] items-center gap-1 rounded bg-[color:var(--detail-tag-warning-bg,#FEF3C7)] px-2 text-[11px] font-medium text-[color:var(--detail-tag-warning-text,#B45309)]">
                               <UserCheck size={11} />
                               Approval
                             </span>
@@ -766,8 +766,8 @@ export function TicketKanban({
                         {hasSignals && total > 0 && (
                           <Tip text={`${done} of ${total} tasks completed`}>
                             <span
-                              className={`inline-flex h-[22px] items-center gap-1 rounded border border-[#EEF1F4] bg-white px-2 text-[11px] font-medium ${
-                                done === total ? 'text-[#15803D]' : 'text-[#94A3B8]'
+                              className={`inline-flex h-[22px] items-center gap-1 rounded border border-[color:var(--detail-border-soft,#EEF1F4)] bg-[color:var(--page-background-color,#fff)] px-2 text-[11px] font-medium ${
+                                done === total ? 'text-[color:var(--detail-tag-success-text,#15803D)]' : 'text-[color:var(--detail-text-faint,#94A3B8)]'
                               }`}
                             >
                               <ListChecks size={11} />
@@ -782,13 +782,13 @@ export function TicketKanban({
                         than splitting it — the hairline marks where the card the product
                         designed ends and the columns this user asked for begin. */}
                     {extras.length > 0 && (
-                      <div className="mt-2.5 space-y-1.5 border-t border-[#F1F5F9] pt-2.5">
+                      <div className="mt-2.5 space-y-1.5 border-t border-[color:var(--detail-border-soft,#F1F5F9)] pt-2.5">
                         {extras.map((k) => (
                           <div key={k} className="flex items-baseline gap-2 text-[11px]">
-                            <span className="w-[104px] flex-shrink-0 truncate text-[#94A3B8]">
+                            <span className="w-[104px] flex-shrink-0 truncate text-[color:var(--detail-text-faint,#94A3B8)]">
                               {KANBAN_FIELDS.find((x) => x.key === k)?.label ?? k}
                             </span>
-                            <span className="flex min-w-0 flex-1 items-center font-medium text-[#364658]">
+                            <span className="flex min-w-0 flex-1 items-center font-medium text-[color:var(--detail-text,#364658)]">
                               <CardFieldValue t={t} k={k} />
                             </span>
                           </div>
@@ -800,7 +800,7 @@ export function TicketKanban({
               })}
 
               {cards.length === 0 && (
-                <div className="rounded-lg border border-dashed border-[#DFE5ED] bg-white/50 py-7 text-center text-[12px] text-[#94A3B8]">
+                <div className="rounded-lg border border-dashed border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)]/50 py-7 text-center text-[12px] text-[color:var(--detail-text-faint,#94A3B8)]">
                   {canDrop ? `Drop a ${noun} here` : `No ${noun}s`}
                 </div>
               )}
@@ -816,16 +816,16 @@ export function TicketKanban({
     subGroup && PEOPLE_GROUP(subGroup) ? (
       <span className="inline-flex items-center gap-1.5">
         <span
-          className="flex size-5 flex-shrink-0 items-center justify-center rounded text-[9px] font-semibold text-white"
+          className="flex size-5 flex-shrink-0 items-center justify-center rounded text-[9px] font-semibold text-[color:var(--on-fill,#fff)]"
           style={{ background: AVATAR_BG(subGroup) }}
         >
           {initialsOf(lane)}
         </span>
-        <span className="max-w-[260px] truncate text-[12px] font-semibold text-[#364658]">{lane}</span>
+        <span className="max-w-[260px] truncate text-[12px] font-semibold text-[color:var(--detail-text,#364658)]">{lane}</span>
       </span>
     ) : (
-      <span className="inline-flex items-center gap-1.5 text-[12px] font-semibold text-[#364658]">
-        <span className="size-2 flex-shrink-0 rounded-full" style={{ background: DOT[lane] ?? '#94A3B8' }} />
+      <span className="inline-flex items-center gap-1.5 text-[12px] font-semibold text-[color:var(--detail-text,#364658)]">
+        <span className="size-2 flex-shrink-0 rounded-full" style={{ background: DOT[lane] ?? 'var(--neutral-light,#94A3B8)' }} />
         <span className="max-w-[260px] truncate">{lane}</span>
       </span>
     );
@@ -839,7 +839,7 @@ export function TicketKanban({
     >
       <div
         className={`${
-          subGroup ? 'w-full space-y-7 pb-2' : 'flex h-full w-max min-w-full gap-1 rounded-lg bg-[#F7F9FB] px-4 pb-4'
+          subGroup ? 'w-full space-y-7 pb-2' : 'flex h-full w-max min-w-full gap-1 rounded-lg bg-[color:var(--detail-surface,#F7F9FB)] px-4 pb-4'
         }`}
       >
       {subGroup
@@ -849,26 +849,26 @@ export function TicketKanban({
             return (
               <div key={lane} data-lane-block={lane} className="scroll-mt-1">
                 {/* Lane header — click anywhere on it to fold the lane away. */}
-                <div className="sticky top-0 z-30 bg-white pb-1.5 pl-6 pt-0.5">
+                <div className="sticky top-0 z-30 bg-[color:var(--page-background-color,#fff)] pb-1.5 pl-6 pt-0.5">
                 <button
                   onClick={() => toggleLane(lane)}
                   className={`flex items-center gap-2 rounded px-1 py-1.5 text-left transition-colors ${
-                    flashLane === lane ? 'bg-[#EBF5FF]' : 'hover:bg-[#F5F7FA]'
+                    flashLane === lane ? 'bg-[color:var(--detail-pill-bg,#EBF5FF)]' : 'hover:bg-[color:var(--detail-surface,#F5F7FA)]'
                   }`}
                 >
                   <ChevronDown
                     size={14}
-                    className={`flex-shrink-0 text-[#94A3B8] transition-transform ${collapsed ? '-rotate-90' : ''}`}
+                    className={`flex-shrink-0 text-[color:var(--detail-text-faint,#94A3B8)] transition-transform ${collapsed ? '-rotate-90' : ''}`}
                   />
                   {laneLabel(lane)}
-                  <span className="rounded-sm bg-[#E9EEF4] px-1.5 text-[11px] font-semibold tabular-nums text-[#64748B]">
+                  <span className="rounded-sm bg-[color:var(--detail-segment-active-bg,#E9EEF4)] px-1.5 text-[11px] font-semibold tabular-nums text-[color:var(--detail-text-secondary,#64748B)]">
                     {laneCards.length}
                   </span>
                 </button>
                 </div>
                 {!collapsed && (
                   <div className="overflow-x-auto pl-6 pr-4">
-                    <div className="flex w-max min-w-full gap-1 rounded-lg bg-[#F7F9FB] px-4 pb-4">
+                    <div className="flex w-max min-w-full gap-1 rounded-lg bg-[color:var(--detail-surface,#F7F9FB)] px-4 pb-4">
                       {displayCols.map((col) => renderColumn(col, lane, laneCards, false))}
                     </div>
                   </div>
@@ -885,37 +885,37 @@ export function TicketKanban({
               if (e.target === e.currentTarget) setDescTicket(null);
             }}
           >
-            <div className="w-[560px] max-w-full overflow-hidden rounded-lg border border-[#DFE5ED] bg-white shadow-2xl">
-              <div className="border-b border-[#F0F2F5] px-5 pb-3 pt-3.5">
+            <div className="w-[560px] max-w-full overflow-hidden rounded-lg border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] shadow-2xl">
+              <div className="border-b border-[color:var(--detail-border-soft,#F0F2F5)] px-5 pb-3 pt-3.5">
                 <div className="flex items-center gap-3">
-                  <span className="flex-shrink-0 rounded bg-[#e8f4fd] px-2 py-0.5 text-[12px] font-semibold text-[#3D8BD0]">{descTicket.id}</span>
-                  <h3 className="min-w-0 flex-1 text-[14px] font-semibold leading-snug text-[#1E293B]">{descTicket.subject}</h3>
+                  <span className="flex-shrink-0 rounded bg-[color:var(--detail-pill-bg,#e8f4fd)] px-2 py-0.5 text-[12px] font-semibold text-[color:var(--detail-accent,#3D8BD0)]">{descTicket.id}</span>
+                  <h3 className="min-w-0 flex-1 text-[14px] font-semibold leading-snug text-[color:var(--page-text-color,#1E293B)]">{descTicket.subject}</h3>
                   <button
                     onClick={() => setDescTicket(null)}
-                    className="flex size-8 flex-shrink-0 items-center justify-center rounded transition-colors hover:bg-[#F3F4F6]"
+                    className="flex size-8 flex-shrink-0 items-center justify-center rounded transition-colors hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)]"
                   >
-                    <X size={16} className="text-[#64748B]" />
+                    <X size={16} className="text-[color:var(--detail-text-secondary,#64748B)]" />
                   </button>
                 </div>
                 <div className="mt-2 flex items-center gap-3">
                   <Tip text={`Status: ${descTicket.status}`}>
-                    <span className="inline-flex items-center gap-1.5 text-[12px] font-medium text-[#364658]">
-                      <span className="size-2 flex-shrink-0 rounded-full" style={{ background: DOT[descTicket.status] ?? '#94A3B8' }} />
+                    <span className="inline-flex items-center gap-1.5 text-[12px] font-medium text-[color:var(--detail-text,#364658)]">
+                      <span className="size-2 flex-shrink-0 rounded-full" style={{ background: DOT[descTicket.status] ?? 'var(--neutral-light,#94A3B8)' }} />
                       {descTicket.status}
                     </span>
                   </Tip>
-                  <span className="h-3 w-px flex-shrink-0 bg-[#E5E7EB]" />
+                  <span className="h-3 w-px flex-shrink-0 bg-[color:var(--neutral-lighter,#E5E7EB)]" />
                   <Tip text={`Assignee: ${descTicket.assignedTo.name || 'Unassigned'}`}>
-                    <span className="inline-flex min-w-0 items-center gap-1.5 text-[12px] font-medium text-[#364658]">
-                      <span className="flex size-5 flex-shrink-0 items-center justify-center rounded bg-[#3D8BD0] text-[9px] font-semibold text-white">
+                    <span className="inline-flex min-w-0 items-center gap-1.5 text-[12px] font-medium text-[color:var(--detail-text,#364658)]">
+                      <span className="flex size-5 flex-shrink-0 items-center justify-center rounded bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] text-[9px] font-semibold text-[color:var(--on-fill,#fff)]">
                         {descTicket.assignedTo.initials || 'UA'}
                       </span>
                       <span className="truncate">{descTicket.assignedTo.name || 'Unassigned'}</span>
                     </span>
                   </Tip>
-                  <span className="h-3 w-px flex-shrink-0 bg-[#E5E7EB]" />
+                  <span className="h-3 w-px flex-shrink-0 bg-[color:var(--neutral-lighter,#E5E7EB)]" />
                   <Tip text={`Priority: ${descTicket.priority}`}>
-                    <span className="inline-flex flex-shrink-0 items-center gap-1 text-[12px] font-medium text-[#364658]">
+                    <span className="inline-flex flex-shrink-0 items-center gap-1 text-[12px] font-medium text-[color:var(--detail-text,#364658)]">
                       <Flag size={12} fill="currentColor" style={{ color: DOT[descTicket.priority] }} />
                       {descTicket.priority}
                     </span>
@@ -923,20 +923,20 @@ export function TicketKanban({
                 </div>
               </div>
               <div className="max-h-[60vh] overflow-y-auto px-5 py-4">
-                <div className="mb-1.5 text-[11px] font-semibold uppercase tracking-wide text-[#7B8FA5]">Description</div>
+                <div className="mb-1.5 text-[11px] font-semibold uppercase tracking-wide text-[color:var(--detail-text-muted,#7B8FA5)]">Description</div>
                 <div className="space-y-3">
                   {fullDescriptionFor(descTicket.id, descTicket.subject).map((p, i) => (
                     <Fragment key={i}>
-                      <p className="text-[13px] leading-relaxed text-[#364658]">{p}</p>
+                      <p className="text-[13px] leading-relaxed text-[color:var(--detail-text,#364658)]">{p}</p>
                       {i === descriptionImageAfter(descTicket.id) && <DescriptionInlineImage />}
                     </Fragment>
                   ))}
                 </div>
               </div>
-              <div className="flex justify-end gap-2 border-t border-[#F0F2F5] px-5 py-3">
+              <div className="flex justify-end gap-2 border-t border-[color:var(--detail-border-soft,#F0F2F5)] px-5 py-3">
                 <button
                   onClick={() => setDescTicket(null)}
-                  className="rounded border border-[#DFE5ED] px-3 py-1.5 text-[13px] font-medium text-[#364658] transition-colors hover:bg-[#F5F7FA]"
+                  className="rounded border border-[color:var(--detail-border,#DFE5ED)] px-3 py-1.5 text-[13px] font-medium text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]"
                 >
                   Close
                 </button>
@@ -945,7 +945,7 @@ export function TicketKanban({
                     onTicketClick(descTicket);
                     setDescTicket(null);
                   }}
-                  className="rounded bg-[#3D8BD0] px-3 py-1.5 text-[13px] font-medium text-white transition-colors hover:bg-[#2F7AB8]"
+                  className="rounded bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] px-3 py-1.5 text-[13px] font-medium text-[color:var(--on-fill,#fff)] transition-colors hover:bg-[color:var(--primary-button-hover-bg,#2F7AB8)] hover:[--on-fill:var(--primary-button-text,#fff)]"
                 >
                   Open request
                 </button>

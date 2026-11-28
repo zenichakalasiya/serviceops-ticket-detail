@@ -106,22 +106,22 @@ const buildCards = (rows: Ticket[]): StatCard[] => {
   return [
     {
       label: 'Active Deployment Rules', value: on.length, sub: `${rows.length - on.length} disabled`,
-      valueColor: on.length ? '#15803D' : undefined,
+      valueColor: on.length ? 'var(--green-70,#15803D)' : undefined,
       filter: [{ field: 'x_enabled', condition: 'is', values: ['Enabled'] }],
     },
     {
       label: 'Successfully Deployed', value: installed, sub: `across ${plural(sum('x_runsInstalled'), 'deployment')}`,
-      valueColor: installed ? '#15803D' : undefined,
+      valueColor: installed ? 'var(--green-70,#15803D)' : undefined,
       filter: [{ field: 'x_hasInstalled', condition: 'is', values: ['Yes'] }],
     },
     {
       label: 'Pending', value: pending, sub: `in ${plural(sum('x_runsPending'), 'running deployment')}`,
-      valueColor: pending ? '#B45309' : undefined,
+      valueColor: pending ? 'var(--orange-80,#B45309)' : undefined,
       filter: [{ field: 'x_hasPending', condition: 'is', values: ['Yes'] }],
     },
     {
       label: 'Failed', value: failed, sub: `in ${plural(sum('x_runsFailed'), 'deployment')}`,
-      valueColor: failed ? '#DC2626' : undefined,
+      valueColor: failed ? 'var(--red-60,#DC2626)' : undefined,
       filter: [{ field: 'x_hasFailed', condition: 'is', values: ['Yes'] }],
     },
   ];
@@ -135,7 +135,7 @@ const buildDashboard = (rows: Ticket[]): DashConfig => {
     .map((label) => ({
       label,
       value: by((t) => activityOf(t) === label),
-      color: label === 'Running' ? '#22C55E' : label === 'Scheduled' ? '#3D8BD0' : label === 'Never run' ? '#94A3B8' : '#DC2626',
+      color: label === 'Running' ? 'var(--green-50,#22C55E)' : label === 'Scheduled' ? 'var(--detail-accent,#3D8BD0)' : label === 'Never run' ? '#94A3B8' : 'var(--red-60,#DC2626)',
       filter: [{ field: 'x_activity', condition: 'is' as const, values: [label] }],
     }))
     .filter((s) => s.value > 0);
@@ -143,21 +143,21 @@ const buildDashboard = (rows: Ticket[]): DashConfig => {
   const enableRows = ['Enabled', 'Disabled']
     .map((label) => ({
       label, value: by((t) => (t as any).x_enabled === label),
-      color: label === 'Enabled' ? '#22C55E' : '#94A3B8',
+      color: label === 'Enabled' ? 'var(--green-50,#22C55E)' : '#94A3B8',
       filter: [{ field: 'x_enabled', condition: 'is' as const, values: [label] }],
     }))
     .filter((r) => r.value > 0);
 
   const policyRows = [...new Set(rows.map((t) => String((t as any).x_policy)))]
     .map((label) => ({
-      label, value: by((t) => (t as any).x_policy === label), color: '#3D8BD0',
+      label, value: by((t) => (t as any).x_policy === label), color: 'var(--blue-50,#3D8BD0)',
       filter: [{ field: 'x_policy', condition: 'is' as const, values: [label] }],
     }))
     .sort((a, b) => b.value - a.value);
 
   const ownerRows = [...new Set(rows.map((t) => String((t as any).x_createdBy)))]
     .map((label) => ({
-      label, value: by((t) => (t as any).x_createdBy === label), color: '#8B5CF6',
+      label, value: by((t) => (t as any).x_createdBy === label), color: 'var(--purple-60,#8B5CF6)',
       filter: [{ field: 'x_createdBy', condition: 'is' as const, values: [label] }],
     }))
     .sort((a, b) => b.value - a.value);
@@ -166,16 +166,16 @@ const buildDashboard = (rows: Ticket[]): DashConfig => {
   const busiest = [...rows]
     .filter((t) => shippedOf(t) > 0)
     .sort((a, b) => shippedOf(b) - shippedOf(a))
-    .map((t) => ({ label: t.id, value: shippedOf(t), color: '#22C55E' }));
+    .map((t) => ({ label: t.id, value: shippedOf(t), color: 'var(--green-50,#22C55E)' }));
 
   const live = by(enabledOf);
   return {
     tiles: [
-      { icon: Power, color: '#22C55E', label: 'Enabled', value: live, sub: `of ${rows.length} schedules`, filter: [{ field: 'x_enabled', condition: 'is', values: ['Enabled'] }] },
+      { icon: Power, color: 'var(--green-50,#22C55E)', label: 'Enabled', value: live, sub: `of ${rows.length} schedules`, filter: [{ field: 'x_enabled', condition: 'is', values: ['Enabled'] }] },
       { icon: PowerOff, color: '#94A3B8', label: 'Disabled', value: rows.length - live, sub: 'will not run again', filter: [{ field: 'x_enabled', condition: 'is', values: ['Disabled'] }] },
-      { icon: PlayCircle, color: '#3D8BD0', label: 'Running', value: by((t) => activityOf(t) === 'Running'), sub: 'have fired at least once', filter: [{ field: 'x_activity', condition: 'is', values: ['Running'] }] },
-      { icon: CalendarClock, color: '#B45309', label: 'Never run', value: by((t) => activityOf(t) === 'Never run' || activityOf(t) === 'Scheduled'), sub: 'enabled but never fired', filter: [{ field: 'x_activity', condition: 'is', values: ['Never run', 'Scheduled'] }] },
-      { icon: Rocket, color: '#8B5CF6', label: 'Deployments created', value: rows.reduce((a, t) => a + shippedOf(t), 0), sub: 'across all schedules' },
+      { icon: PlayCircle, color: 'var(--blue-50,#3D8BD0)', label: 'Running', value: by((t) => activityOf(t) === 'Running'), sub: 'have fired at least once', filter: [{ field: 'x_activity', condition: 'is', values: ['Running'] }] },
+      { icon: CalendarClock, color: 'var(--orange-80,#B45309)', label: 'Never run', value: by((t) => activityOf(t) === 'Never run' || activityOf(t) === 'Scheduled'), sub: 'enabled but never fired', filter: [{ field: 'x_activity', condition: 'is', values: ['Never run', 'Scheduled'] }] },
+      { icon: Rocket, color: 'var(--purple-60,#8B5CF6)', label: 'Deployments created', value: rows.reduce((a, t) => a + shippedOf(t), 0), sub: 'across all schedules' },
     ],
     sections: [
       { kind: 'donut', title: 'By schedule activity', sub: 'Where each schedule stands', centerLabel: 'Schedules', segs: activitySegs },

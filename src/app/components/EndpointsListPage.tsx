@@ -61,19 +61,19 @@ export const mockEndpoints: Endpoint[] = [
 // Toolbar tailored to the Endpoints list (title + view + action icons; no create CTA).
 function EndpointsToolbar({ searchQuery, setSearchQuery }: { searchQuery: string; setSearchQuery: (q: string) => void }) {
   const IconBtn = ({ title, children }: { title: string; children: React.ReactNode }) => (
-    <button className="flex h-[30px] w-[30px] items-center justify-center rounded text-[#6b7280] hover:bg-[#f3f4f6]" title={title}>
+    <button className="flex h-[30px] w-[30px] items-center justify-center rounded text-[color:var(--detail-text-secondary,#6b7280)] hover:bg-[color:var(--detail-segment-active-bg,#f3f4f6)]" title={title}>
       {children}
     </button>
   );
   return (
-    <div className="bg-white">
+    <div className="bg-[color:var(--page-background-color,#fff)]">
       {/* First Row: Title + view dropdown + actions */}
       <div className="flex items-center justify-between px-6 py-3">
         <div className="flex items-center gap-3">
-          <h1 className="text-[16px] font-semibold text-[#364658]">Endpoints</h1>
-          <button className="flex items-center gap-1 text-[14px] font-medium text-[#364658] hover:text-[#3D8BD0]">
+          <h1 className="text-[16px] font-semibold text-[color:var(--detail-text,#364658)]">Endpoints</h1>
+          <button className="flex items-center gap-1 text-[14px] font-medium text-[color:var(--detail-text,#364658)] hover:text-[color:var(--detail-accent,#3D8BD0)]">
             <span>All Endpoints</span>
-            <ChevronDown size={16} className="text-[#6b7280]" />
+            <ChevronDown size={16} className="text-[color:var(--detail-text-secondary,#6b7280)]" />
           </button>
         </div>
 
@@ -93,17 +93,17 @@ function EndpointsToolbar({ searchQuery, setSearchQuery }: { searchQuery: string
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Select field to search..."
-            className="h-[36px] w-full rounded border border-[#d1d5db] bg-white pl-3 pr-10 text-[13px] text-[#364658] placeholder:text-[#9ca3af] focus:border-[#3D8BD0] focus:outline-none focus:ring-1 focus:ring-[#3D8BD0]"
+            className="h-[36px] w-full rounded border border-[color:var(--detail-border,#d1d5db)] bg-[color:var(--page-background-color,#fff)] pl-3 pr-10 text-[13px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9ca3af)] focus:border-[color:var(--detail-accent,#3D8BD0)] focus:outline-none focus:ring-1 focus:ring-[color:var(--detail-accent,#3D8BD0)]"
           />
           {searchQuery ? (
             <button
               onClick={() => setSearchQuery('')}
-              className="absolute right-3 top-1/2 -translate-y-1/2 text-[#9ca3af] hover:text-[#364658] transition-colors"
+              className="absolute right-3 top-1/2 -translate-y-1/2 text-[color:var(--detail-text-faint,#9ca3af)] hover:text-[color:var(--detail-text,#364658)] transition-colors"
             >
               <X size={16} />
             </button>
           ) : (
-            <Search className="absolute right-3 top-1/2 -translate-y-1/2 text-[#9ca3af]" size={16} />
+            <Search className="absolute right-3 top-1/2 -translate-y-1/2 text-[color:var(--detail-text-faint,#9ca3af)]" size={16} />
           )}
         </div>
       </div>
@@ -233,13 +233,13 @@ export function EndpointsListPage({ onNavigate }: { onNavigate: (page: string) =
   const allCurrentSelected = currentPageIds.every(id => selected.has(id)) && currentPageIds.length > 0;
 
   return (
-    <div className="flex h-screen bg-[#f9fafb]">
+    <div className="flex h-screen bg-[color:var(--detail-surface,#f9fafb)]">
       <Sidebar activePage="endpoints" onNavigate={onNavigate} />
       <div className="flex flex-1 flex-col overflow-hidden">
         <Header selectedCount={selected.size} />
         <EndpointsToolbar searchQuery={searchQuery} setSearchQuery={setSearchQuery} />
         <main className="flex-1 overflow-hidden flex flex-col">
-          <div className="flex-1 overflow-auto bg-white min-h-0">
+          <div className="flex-1 overflow-auto bg-[color:var(--page-background-color,#fff)] min-h-0">
             <EndpointsTable
               endpoints={paginated}
               selected={selected}

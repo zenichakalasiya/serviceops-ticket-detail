@@ -27,12 +27,12 @@ const iconFor = (type: string) =>
               : IconRequest;
 
 const statusDot = (st: string) =>
-  st === 'Open' ? '#D97706'
-    : st === 'In Progress' ? '#3D8BD0'
-      : (st === 'In Use' || st === 'Resolved' || st === 'Closed' || st === 'Operational') ? '#22A06B'
+  st === 'Open' ? 'var(--orange-50,#D97706)'
+    : st === 'In Progress' ? 'var(--blue-40,#3D8BD0)'
+      : (st === 'In Use' || st === 'Resolved' || st === 'Closed' || st === 'Operational') ? 'var(--green-60,#22A06B)'
         : '#9CA3AF';
 
-const prioDot = (pr: string) => (pr === 'High' || pr === 'P1') ? '#DC2626' : pr === 'Medium' ? '#D97706' : '#22A06B';
+const prioDot = (pr: string) => (pr === 'High' || pr === 'P1') ? 'var(--red-60,#DC2626)' : pr === 'Medium' ? 'var(--orange-50,#D97706)' : 'var(--green-60,#22A06B)';
 
 /** Build a deterministic set of affected records — realistic ids/subjects per type. */
 export function makeAffectedItems(
@@ -89,7 +89,7 @@ export function AffectedItemsRow({
 
   return (
     <div className="mx-[24px] mb-[12px] flex flex-wrap items-center gap-2">
-      <span className="text-[13px] font-medium text-[#364658]">Affected Items :</span>
+      <span className="text-[13px] font-medium text-[color:var(--detail-text,#364658)]">Affected Items :</span>
       {byType.map((t) => {
         const Icon = iconFor(t.type);
         const recs = records.filter((r) => r.type === t.type);
@@ -98,30 +98,30 @@ export function AffectedItemsRow({
             <TooltipTrigger asChild>
               <button
                 onClick={() => onOpenType(t.type)}
-                className="inline-flex items-center gap-1.5 rounded border border-[#DFE5ED] bg-white px-2.5 py-1 text-[12px] font-medium text-[#364658] transition-colors hover:border-[#3D8BD0] hover:bg-[#F9FBFD]"
+                className="inline-flex items-center gap-1.5 rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-2.5 py-1 text-[12px] font-medium text-[color:var(--detail-text,#364658)] transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)] hover:bg-[color:var(--detail-surface,#F9FBFD)]"
               >
                 {/* One muted grey for every type — the pills are a set, so per-type colour made
                     the row read as six unrelated badges. The icon carries the type, not the hue. */}
-                <span className="flex flex-shrink-0 items-center text-[#7B8FA5]">
+                <span className="flex flex-shrink-0 items-center text-[color:var(--detail-text-muted,#7B8FA5)]">
                   <Icon size={14} />
                 </span>
                 {t.label}
               </button>
             </TooltipTrigger>
-            <TooltipContent side="bottom" align="start" sideOffset={6} hideArrow className="w-[300px] border border-[#E5E7EB] bg-white p-0 text-[#364658] shadow-lg">
+            <TooltipContent side="bottom" align="start" sideOffset={6} hideArrow className="w-[300px] border border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)] p-0 text-[color:var(--detail-text,#364658)] shadow-lg">
               <div className="max-h-[260px] overflow-y-auto">
                 {recs.slice(0, 3).map((r) => (
                   <button
                     key={r.ticketId}
                     onClick={() => onOpenRelation?.({ ticketId: r.ticketId, subject: r.subject, type: r.type, status: r.status, priority: r.priority, assignedTo: { name: r.assignedTo.name } })}
-                    className="w-full cursor-pointer border-t border-[#F0F2F5] px-3 py-2 text-left transition-colors first:border-t-0 hover:bg-[#F9FAFB]"
+                    className="w-full cursor-pointer border-t border-[color:var(--detail-border-soft,#F0F2F5)] px-3 py-2 text-left transition-colors first:border-t-0 hover:bg-[color:var(--detail-surface,#F9FAFB)]"
                   >
                     <div className="flex min-w-0 items-center gap-2">
-                      <span className="flex-shrink-0 rounded bg-[#e8f4fd] px-1.5 py-0.5 text-[11px] font-semibold text-[#3D8BD0]">{r.ticketId}</span>
-                      <span className="flex-1 truncate text-[12px] font-medium text-[#364658] hover:text-[#3D8BD0]">{r.subject}</span>
-                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" className="flex-shrink-0 text-[#9CA3AF]"><path d="M7 17L17 7M17 7H8M17 7V16" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
+                      <span className="flex-shrink-0 rounded bg-[color:var(--detail-pill-bg,#e8f4fd)] px-1.5 py-0.5 text-[11px] font-semibold text-[color:var(--detail-accent,#3D8BD0)]">{r.ticketId}</span>
+                      <span className="flex-1 truncate text-[12px] font-medium text-[color:var(--detail-text,#364658)] hover:text-[color:var(--detail-accent,#3D8BD0)]">{r.subject}</span>
+                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" className="flex-shrink-0 text-[color:var(--detail-text-faint,#9CA3AF)]"><path d="M7 17L17 7M17 7H8M17 7V16" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
                     </div>
-                    <div className="mt-1.5 flex items-center gap-3 text-[11px] text-[#7B8FA5]">
+                    <div className="mt-1.5 flex items-center gap-3 text-[11px] text-[color:var(--detail-text-muted,#7B8FA5)]">
                       <span className="inline-flex items-center gap-1"><User size={11} />{r.assignedTo.name}</span>
                       <span className="inline-flex items-center gap-1"><span className="size-1.5 rounded-full" style={{ backgroundColor: statusDot(r.status) }} />{r.status}</span>
                       <span className="inline-flex items-center gap-1"><span className="size-1.5 rounded-full" style={{ backgroundColor: prioDot(r.priority) }} />{r.priority}</span>
@@ -130,7 +130,7 @@ export function AffectedItemsRow({
                 ))}
               </div>
               {t.count > 3 && (
-                <button onClick={() => onOpenType(t.type)} className="w-full cursor-pointer border-t border-[#F0F2F5] px-3 py-2.5 text-left text-[12px] font-medium text-[#3D8BD0] transition-colors hover:bg-[#F9FAFB]">View all {t.count}</button>
+                <button onClick={() => onOpenType(t.type)} className="w-full cursor-pointer border-t border-[color:var(--detail-border-soft,#F0F2F5)] px-3 py-2.5 text-left text-[12px] font-medium text-[color:var(--page-link-color,#3D8BD0)] transition-colors hover:bg-[color:var(--detail-surface,#F9FAFB)]">View all {t.count}</button>
               )}
             </TooltipContent>
           </Tooltip>

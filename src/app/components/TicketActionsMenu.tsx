@@ -4,12 +4,11 @@ import { toast } from 'sonner';
 
 interface TicketActionsMenuProps {
   onOpenApprovalPopup?: () => void;
-  onRestartOnboarding?: () => void;
   onOpenTicketTransition?: () => void;
   ticketId?: string;
 }
 
-export function TicketActionsMenu({ onOpenApprovalPopup, onRestartOnboarding, onOpenTicketTransition }: TicketActionsMenuProps) {
+export function TicketActionsMenu({ onOpenApprovalPopup, onOpenTicketTransition }: TicketActionsMenuProps) {
   const [showActionsMenu, setShowActionsMenu] = useState(false);
   const [convertLabel, setConvertLabel] = useState<'Convert to Service Request' | 'Convert to Incident'>('Convert to Service Request');
   const actionsMenuRef = useRef<HTMLDivElement>(null);
@@ -41,31 +40,31 @@ export function TicketActionsMenu({ onOpenApprovalPopup, onRestartOnboarding, on
   }) => (
     <button
       onClick={() => { onClick?.(); close(); }}
-      className="w-full px-4 py-2 text-[13px] text-left hover:bg-[#F9FAFB] text-[#364658] transition-colors flex items-center gap-2"
+      className="w-full px-4 py-2 text-[13px] text-left hover:bg-[color:var(--detail-surface,#F9FAFB)] text-[color:var(--detail-text,#364658)] transition-colors flex items-center gap-2"
     >
-      <span className="text-[#6B7280] flex-shrink-0">{icon}</span>
+      <span className="text-[color:var(--detail-text-secondary,#6B7280)] flex-shrink-0">{icon}</span>
       <span className="flex-1 whitespace-nowrap">{label}</span>
       {badge}
     </button>
   );
 
-  const Divider = () => <div className="my-1 border-t border-[#F0F2F5]" />;
+  const Divider = () => <div className="my-1 border-t border-[color:var(--detail-border-soft,#F0F2F5)]" />;
 
   const Section = ({ label }: { label: string }) => (
-    <div className="px-4 pt-2 pb-1 text-[10px] font-semibold uppercase tracking-wider text-[#9CA3AF]">{label}</div>
+    <div className="px-4 pt-2 pb-1 text-[10px] font-semibold uppercase tracking-wider text-[color:var(--detail-text-faint,#9CA3AF)]">{label}</div>
   );
 
   return (
     <div className="relative" ref={actionsMenuRef}>
       <button
         onClick={() => setShowActionsMenu(!showActionsMenu)}
-        className="inline-flex items-center justify-center h-8 w-8 bg-white border border-[#DFE5ED] rounded hover:bg-[#F5F7FA]"
+        className="inline-flex items-center justify-center h-8 w-8 bg-[color:var(--page-background-color,#fff)] border border-[color:var(--detail-border,#DFE5ED)] rounded hover:bg-[color:var(--detail-surface,#F5F7FA)]"
       >
-        <MoreVertical size={16} className="text-[#6b7280]" />
+        <MoreVertical size={16} className="text-[color:var(--detail-text-secondary,#6b7280)]" />
       </button>
 
       {showActionsMenu && (
-        <div className="absolute right-0 top-full mt-1 w-[248px] bg-white rounded-lg shadow-lg border border-[#DFE5ED] py-1 z-[9999]">
+        <div className="app-menu absolute right-0 top-full mt-1 w-[248px] bg-[color:var(--dropdown-background,#fff)] rounded-lg shadow-lg border border-[color:var(--detail-border,#DFE5ED)] py-1 z-[9999]">
 
           <Section label="Actions" />
           <Item
@@ -169,7 +168,7 @@ export function TicketActionsMenu({ onOpenApprovalPopup, onRestartOnboarding, on
             onClick={() => {
               const next = convertLabel === 'Convert to Service Request' ? 'Convert to Incident' : 'Convert to Service Request';
               const msg = convertLabel === 'Convert to Service Request' ? 'Successfully converted to Service Request' : 'Successfully converted to Incident';
-              toast.success(msg, { style: { color: '#16a34a' } });
+              toast.success(msg, { style: { color: 'var(--green-60,#16a34a)' } });
               setConvertLabel(next);
             }}
             icon={
@@ -202,21 +201,9 @@ export function TicketActionsMenu({ onOpenApprovalPopup, onRestartOnboarding, on
               </svg>
             }
           />
-
-          <Divider />
-
-          <Section label="Help" />
-          <Item
-            onClick={onRestartOnboarding}
-            label="In-App User Guide"
-            icon={
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
-                <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
-              </svg>
-            }
-            badge={<span className="w-2 h-2 rounded-full bg-[#3D8BD0] flex-shrink-0" />}
-          />
+          {/* The In-App User Guide used to close this menu under a "Help" section; it now
+              lives on the right rail, directly above the keyboard-shortcuts button (see
+              `onOpenGuide` on TicketPropertiesPanel). */}
 
         </div>
       )}

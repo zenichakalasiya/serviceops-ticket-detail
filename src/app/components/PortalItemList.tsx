@@ -85,7 +85,7 @@ interface Props {
   inlineCoversAll?: boolean;
 }
 
-const inputCls = 'h-9 w-full rounded border border-[#d1d5db] bg-white px-3 text-[13px] text-[#364658] placeholder:text-[#9ca3af] focus:border-[#3D8BD0] focus:outline-none focus:ring-1 focus:ring-[#3D8BD0]';
+const inputCls = 'h-9 w-full rounded border border-[color:var(--detail-border,#d1d5db)] bg-[color:var(--page-background-color,#fff)] px-3 text-[13px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9ca3af)] focus:border-[color:var(--detail-accent,#3D8BD0)] focus:outline-none focus:ring-1 focus:ring-[color:var(--detail-accent,#3D8BD0)]';
 
 export function PortalItemList({
   items, label, meta, thumb, onOpen, onChange, addLabel, onAdd, max, hideable, emptyHint, noOpen, inlinePlaceholders, inlineLabels,
@@ -148,7 +148,7 @@ export function PortalItemList({
     toast.success('Duplicated');
   };
 
-  const iconBtn = 'flex size-6 items-center justify-center rounded text-[#9CA3AF] transition-colors hover:bg-[#F1F5F9] hover:text-[#364658]';
+  const iconBtn = 'flex size-6 items-center justify-center rounded text-[color:var(--detail-text-faint,#9CA3AF)] transition-colors hover:bg-[color:var(--detail-segment-active-bg,#F1F5F9)] hover:text-[color:var(--detail-text,#364658)]';
 
   return (
     /* ⚠️ NO top margin. This went `mt-2` → `mt-4` → nothing: 20px under the header read as the
@@ -157,8 +157,8 @@ export function PortalItemList({
        itself now — one element deciding it is the only way the two cannot disagree. */
     <div>
       {items.length === 0 ? (
-        <div className="rounded border border-dashed border-[#C3CBD6] px-3 py-6 text-center">
-          <p className="text-[12px] leading-[1.6] text-[#7B8FA5]">{emptyHint}</p>
+        <div className="rounded border border-dashed border-[color:var(--border-color-hover,#C3CBD6)] px-3 py-6 text-center">
+          <p className="text-[12px] leading-[1.6] text-[color:var(--detail-text-muted,#7B8FA5)]">{emptyHint}</p>
         </div>
       ) : (
         <div className="space-y-1.5">
@@ -173,9 +173,9 @@ export function PortalItemList({
             return (
               <div
                 key={item.id ?? i}
-                className={`rounded border bg-white transition-colors ${
-                  overId === item.id && dragId !== item.id ? 'border-[#3D8BD0]' : open ? 'border-[#3D8BD0]' : 'border-[#E5E7EB]'
-                } ${dragId === item.id ? 'opacity-40' : ''} ${item.hidden ? 'bg-[#FAFBFC]' : ''}`}
+                className={`rounded border bg-[color:var(--page-background-color,#fff)] transition-colors ${
+                  overId === item.id && dragId !== item.id ? 'border-[color:var(--detail-accent,#3D8BD0)]' : open ? 'border-[color:var(--detail-accent,#3D8BD0)]' : 'border-[color:var(--detail-border,#E5E7EB)]'
+                } ${dragId === item.id ? 'opacity-40' : ''} ${item.hidden ? 'bg-[color:var(--detail-surface,#FAFBFC)]' : ''}`}
               >
                 <div
                   draggable
@@ -188,21 +188,21 @@ export function PortalItemList({
                   onClick={() => setExpanded(open ? null : i)}
                   className="group/row flex cursor-pointer items-center gap-2 px-2 py-2"
                 >
-                  <span className="flex-shrink-0 cursor-grab text-[#C3CBD6]"><GripVertical size={14} /></span>
+                  <span className="flex-shrink-0 cursor-grab text-[color:var(--input-placeholder-color,#C3CBD6)]"><GripVertical size={14} /></span>
 
                   {/* ⚠️ No index badge. The number restated the row's position, which the order
                       already says, and it took the width a thumbnail actually needs. */}
                   {thumb?.(item, i) && (
-                    <span className="flex size-7 flex-shrink-0 items-center justify-center overflow-hidden rounded bg-[#F1F5F9]">
+                    <span className="flex size-7 flex-shrink-0 items-center justify-center overflow-hidden rounded bg-[color:var(--detail-segment-active-bg,#F1F5F9)]">
                       {thumb(item, i)}
                     </span>
                   )}
 
                   <span className="min-w-0 flex-1">
-                    <span className={`block truncate text-[13px] ${item.hidden ? 'text-[#9CA3AF]' : 'text-[#364658]'}`}>
+                    <span className={`block truncate text-[13px] ${item.hidden ? 'text-[color:var(--detail-text-faint,#9CA3AF)]' : 'text-[color:var(--detail-text,#364658)]'}`}>
                       {label(item, i) || `Item ${i + 1}`}
                     </span>
-                    {meta?.(item, i) && <span className="block truncate text-[11px] text-[#9CA3AF]">{meta(item, i)}</span>}
+                    {meta?.(item, i) && <span className="block truncate text-[11px] text-[color:var(--detail-text-faint,#9CA3AF)]">{meta(item, i)}</span>}
                   </span>
 
                   {/* Keyboard/pointer reorder — always present, because drag alone excludes people. */}
@@ -220,7 +220,7 @@ export function PortalItemList({
                     {/* Product-owned lists have nothing to duplicate or delete — the destinations are
                         not the admin's to invent. */}
                     {!noAdd && <button onClick={(e) => { e.stopPropagation(); duplicateAt(i); }} title="Duplicate" className={iconBtn}><Copy size={13} /></button>}
-                    {!noAdd && <button onClick={(e) => { e.stopPropagation(); removeAt(i); }} title="Delete" className={`${iconBtn} hover:bg-[#FEF3F2] hover:text-[#EF4444]`}><Trash2 size={13} /></button>}
+                    {!noAdd && <button onClick={(e) => { e.stopPropagation(); removeAt(i); }} title="Delete" className={`${iconBtn} hover:bg-[color:var(--detail-tag-danger-bg,#FEF3F2)] hover:text-[#EF4444]`}><Trash2 size={13} /></button>}
                     {/* ⚠️ Hidden when the item has no settings of its own. A chevron that opens an
                         empty drawer is a promise of depth that is not there — the rail's
                         destinations are the product's, so reorder and hide is all there is. */}
@@ -232,12 +232,12 @@ export function PortalItemList({
 
                 {/* Inline editor — the two fields you actually change, without leaving the list. */}
                 {open && inlineKeys && (
-                  <div className="border-t border-[#F0F2F5] px-3 pb-3 pt-2.5" onClick={(e) => e.stopPropagation()}>
+                  <div className="border-t border-[color:var(--detail-border-soft,#F0F2F5)] px-3 pb-3 pt-2.5" onClick={(e) => e.stopPropagation()}>
                     {/* The picture FIRST — a slide is an image with words over it, and the words read
                         differently once you can see what they are on. */}
                     {inlineImage && (!inlineImage.when || inlineImage.when(item)) && (
                       <div className="mb-3">
-                        <div className="mb-1 text-[12px] font-normal text-[#7B8FA5]">{inlineImage.label}</div>
+                        <div className="mb-1 text-[12px] font-normal text-[color:var(--detail-text-muted,#7B8FA5)]">{inlineImage.label}</div>
                         <InlineImageField
                           value={item[inlineImage.key] as string | undefined}
                           onChange={(src) => patch({ [inlineImage.key]: src ?? '' })}
@@ -257,11 +257,11 @@ export function PortalItemList({
                     )}
                     {inlineIcon && (
                       <div className="mb-3">
-                        <div className="mb-1 text-[12px] font-normal text-[#7B8FA5]">{inlineIcon.label}</div>
+                        <div className="mb-1 text-[12px] font-normal text-[color:var(--detail-text-muted,#7B8FA5)]">{inlineIcon.label}</div>
                         <IconField value={item[inlineIcon.key] as IconChoice | undefined} onChange={(c) => patch({ [inlineIcon.key]: c })} />
                       </div>
                     )}
-                    <div className="mb-1 text-[12px] font-normal text-[#7B8FA5]">{inlineLabels?.[0] ?? 'Title'}</div>
+                    <div className="mb-1 text-[12px] font-normal text-[color:var(--detail-text-muted,#7B8FA5)]">{inlineLabels?.[0] ?? 'Title'}</div>
                     <input
                       value={String(item[inlineKeys[0]] ?? '')}
                       onChange={(e) => patch({ [inlineKeys[0]]: e.target.value })}
@@ -269,13 +269,13 @@ export function PortalItemList({
                       className={inputCls}
                     />
                     <div className="mb-1 mt-3 flex items-center justify-between gap-2">
-                      <span className="text-[12px] font-normal text-[#7B8FA5]">{inlineLabels?.[1] ?? 'Description'}</span>
+                      <span className="text-[12px] font-normal text-[color:var(--detail-text-muted,#7B8FA5)]">{inlineLabels?.[1] ?? 'Description'}</span>
                       {/* ⚠️ Per ITEM, not per widget. Some points need a second line and some do not,
                           and blanking the text to hide it would lose what was written. */}
                       <button
                         onClick={() => patch({ descHidden: !item.descHidden })}
                         title={item.descHidden ? `Show this ${(inlineLabels?.[1] ?? 'description').toLowerCase()}` : `Hide this ${(inlineLabels?.[1] ?? 'description').toLowerCase()} on the portal`}
-                        className={`${iconBtn} ${item.descHidden ? 'text-[#3D8BD0]' : ''}`}
+                        className={`${iconBtn} ${item.descHidden ? 'text-[color:var(--detail-accent,#3D8BD0)]' : ''}`}
                       >{item.descHidden ? <EyeOff size={13} /> : <Eye size={13} />}</button>
                     </div>
                     <textarea
@@ -286,7 +286,7 @@ export function PortalItemList({
                       className={`${inputCls} h-auto py-1.5 ${item.descHidden ? 'opacity-50' : ''}`}
                     />
                     {item.descHidden && (
-                      <p className="mt-1.5 text-[11px] leading-[1.5] text-[#9CA3AF]">
+                      <p className="mt-1.5 text-[11px] leading-[1.5] text-[color:var(--detail-text-faint,#9CA3AF)]">
                         Kept here, not shown on the portal.
                       </p>
                     )}
@@ -299,14 +299,14 @@ export function PortalItemList({
                       <div className="mt-3 flex items-start justify-start">
                         {item[inlineCta.flag] === true ? (
                           <div className="w-full">
-                            <div className="mb-1 text-[12px] font-normal text-[#7B8FA5]">Link text</div>
+                            <div className="mb-1 text-[12px] font-normal text-[color:var(--detail-text-muted,#7B8FA5)]">Link text</div>
                             <input
                               value={String(item.linkLabel ?? '')}
                               onChange={(e) => patch({ linkLabel: e.target.value })}
                               placeholder="Read the full article"
                               className={inputCls}
                             />
-                            <div className="mb-1 mt-3 text-[12px] font-normal text-[#7B8FA5]">Link address</div>
+                            <div className="mb-1 mt-3 text-[12px] font-normal text-[color:var(--detail-text-muted,#7B8FA5)]">Link address</div>
                             <input
                               value={String(item.linkUrl ?? '')}
                               onChange={(e) => patch({ linkUrl: e.target.value })}
@@ -324,7 +324,7 @@ export function PortalItemList({
                         ) : (
                           <button
                             onClick={() => patch({ [inlineCta.flag]: true })}
-                            className="inline-flex items-center gap-1 text-[12px] font-medium text-[#3D8BD0] hover:underline"
+                            className="inline-flex items-center gap-1 text-[12px] font-medium text-[color:var(--page-link-color,#3D8BD0)] hover:underline"
                           ><Plus size={12} /> {inlineCta.label}</button>
                         )}
                       </div>
@@ -349,12 +349,12 @@ export function PortalItemList({
         title={atLimit ? `This collection holds at most ${max}` : undefined}
         className={`mt-2.5 flex w-full items-center justify-center gap-1.5 rounded border border-dashed px-3 py-2 text-[13px] font-medium transition-colors ${
           atLimit
-            ? 'cursor-not-allowed border-[#E5E7EB] text-[#C3CBD6]'
-            : 'border-[#3D8BD0] text-[#3D8BD0] hover:bg-[#EBF5FF]'
+            ? 'cursor-not-allowed border-[color:var(--detail-border,#E5E7EB)] text-[color:var(--input-placeholder-color,#C3CBD6)]'
+            : 'border-[color:var(--detail-accent,#3D8BD0)] text-[color:var(--detail-accent,#3D8BD0)] hover:bg-[color:var(--detail-pill-bg,#EBF5FF)]'
         }`}
       ><Plus size={14} /> {addLabel}</button>}
       {!noAdd && atLimit && (
-        <p className="mt-1.5 text-[11px] leading-[1.5] text-[#9CA3AF]">
+        <p className="mt-1.5 text-[11px] leading-[1.5] text-[color:var(--detail-text-faint,#9CA3AF)]">
           {max} is the most this widget holds. Remove one to add another.
         </p>
       )}

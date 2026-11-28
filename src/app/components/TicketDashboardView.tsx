@@ -45,18 +45,18 @@ const isOpen = (t: Ticket) => t.status !== 'Closed' && t.status !== 'Completed' 
 const OPEN_STATES = ['Open', 'In Progress', 'Pending'];
 
 const STATUS_COLORS: Record<string, string> = {
-  Open: '#3D8BD0',
-  'In Progress': '#6366F1',
-  Pending: '#fb923c',
-  Completed: '#22c55e',
+  Open: 'var(--blue-40,#3D8BD0)',
+  'In Progress': 'var(--blue-65,#6366F1)',
+  Pending: 'var(--orange-50,#fb923c)',
+  Completed: 'var(--green-50,#22c55e)',
   Closed: '#6b7280',
-  Cancelled: '#ef4444',
+  Cancelled: 'var(--red-60,#ef4444)',
 };
-const PRIORITY_COLORS: Record<string, string> = { Urgent: '#dc2626', High: '#ef4444', Medium: '#fb923c', Low: '#22c55e' };
+const PRIORITY_COLORS: Record<string, string> = { Urgent: 'var(--red-60,#dc2626)', High: 'var(--red-60,#ef4444)', Medium: 'var(--orange-50,#fb923c)', Low: 'var(--green-50,#22c55e)' };
 const SLA_META = [
-  { tone: 'breached' as const, label: 'Breached', color: '#ef4444' },
-  { tone: 'due' as const, label: 'Due soon', color: '#f59e0b' },
-  { tone: 'ok' as const, label: 'On track', color: '#22c55e' },
+  { tone: 'breached' as const, label: 'Breached', color: 'var(--red-60,#ef4444)' },
+  { tone: 'due' as const, label: 'Due soon', color: 'var(--yellow-60,#f59e0b)' },
+  { tone: 'ok' as const, label: 'On track', color: 'var(--green-50,#22c55e)' },
   { tone: 'done' as const, label: 'Met', color: '#94a3b8' },
 ];
 
@@ -99,15 +99,15 @@ function Card({
   children: React.ReactNode;
 }) {
   return (
-    <div className={`flex flex-col rounded-lg border border-[#DFE5ED] bg-white ${className}`}>
+    <div className={`flex flex-col rounded-lg border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] ${className}`}>
       {/* Title band, matching the live product's widget chrome: light-gray strip with the
           title (and any action) inside it, body below on white. rounded-t-[7px] hugs the
           card's 8px radius from inside — overflow-hidden would clip chart tooltips. */}
       {/* Title only — no supporting line. Call sites still pass `sub`; it now feeds a
           hover tooltip on the title instead of a printed second row, so the context
           ("whole queue", "showing 10 of 40") is reachable without costing band height. */}
-      <div className="flex items-center gap-2 rounded-t-[7px] border-b border-[#F0F2F5] bg-[#F8FAFC] px-4 py-2.5">
-        <div className="min-w-0 flex-1 text-[13px] font-semibold text-[#1E293B]" title={typeof sub === 'string' ? sub : undefined}>
+      <div className="flex items-center gap-2 rounded-t-[7px] border-b border-[color:var(--detail-border-soft,#F0F2F5)] bg-[color:var(--detail-surface,#F8FAFC)] px-4 py-2.5">
+        <div className="min-w-0 flex-1 text-[13px] font-semibold text-[color:var(--page-text-color,#1E293B)]" title={typeof sub === 'string' ? sub : undefined}>
           {title}
         </div>
         {action}
@@ -139,24 +139,24 @@ function Tile({
 }) {
   const body = (
     <div
-      className={`flex items-start gap-3 rounded-lg border border-[#DFE5ED] bg-white p-3.5 text-left transition-all ${
-        onClick ? 'cursor-pointer hover:border-[#C9D4E0] hover:shadow-[0_2px_10px_rgba(16,24,40,0.07)]' : ''
+      className={`flex items-start gap-3 rounded-lg border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] p-3.5 text-left transition-all ${
+        onClick ? 'cursor-pointer hover:border-[color:var(--border-color-hover,#C9D4E0)] hover:shadow-[0_2px_10px_rgba(16,24,40,0.07)]' : ''
       }`}
     >
       <span
         className="flex size-8 flex-shrink-0 items-center justify-center rounded"
-        style={{ backgroundColor: `${color}1A` }}
+        style={{ backgroundColor: `color-mix(in srgb, ${color} 10%, transparent)` }}
       >
         <Icon size={16} style={{ color }} />
       </span>
       <div className="min-w-0 flex-1">
-        <div className="truncate text-[12px] text-[#64748B]">{label}</div>
+        <div className="truncate text-[12px] text-[color:var(--detail-text-secondary,#64748B)]">{label}</div>
         <div className="mt-0.5 flex items-baseline gap-1.5">
-          <span className="text-[22px] font-semibold leading-7 text-[#1E293B] tabular-nums">{value}</span>
+          <span className="text-[22px] font-semibold leading-7 text-[color:var(--page-text-color,#1E293B)] tabular-nums">{value}</span>
           {trend && (
             <span
               className={`inline-flex items-center gap-0.5 text-[11px] font-medium ${
-                trend.good ? 'text-[#22C55E]' : 'text-[#EF4444]'
+                trend.good ? 'text-[color:var(--green-50,#22C55E)]' : 'text-[color:var(--red-60,#EF4444)]'
               }`}
             >
               {trend.pct}
@@ -164,7 +164,7 @@ function Tile({
             </span>
           )}
         </div>
-        {sub && <div className="truncate text-[11px] text-[#94A3B8]">{sub}</div>}
+        {sub && <div className="truncate text-[11px] text-[color:var(--detail-text-faint,#94A3B8)]">{sub}</div>}
       </div>
     </div>
   );
@@ -207,7 +207,7 @@ function Donut({
       /* Receding slices keep their OWN hue at low alpha instead of turning grey — the ring
          still reads as the same chart, just quieter, so the eye tracks one wedge without
          losing its bearings. */
-      const paint = !hot || hot.label === s.label ? s.color : `${s.color}24`;
+      const paint = !hot || hot.label === s.label ? s.color : `color-mix(in srgb, ${s.color} 14%, transparent)`;
       return `${paint} ${from}deg ${(acc / total) * 360}deg`;
     })
     .join(', ');
@@ -219,15 +219,15 @@ function Donut({
       {/* Ring thickness scales with the donut (~16% of diameter) instead of a fixed
           15px — at the larger size that read as a thin hoop; this matches the bolder
           ring weight of the live product. */}
-      <div className="absolute flex flex-col items-center justify-center rounded-full bg-white px-3" style={{ inset: Math.round(size * 0.16) }}>
+      <div className="absolute flex flex-col items-center justify-center rounded-full bg-[color:var(--page-background-color,#fff)] px-3" style={{ inset: Math.round(size * 0.16) }}>
         {/* The centre answers the hover: that slice's count, in its own colour. */}
         <span
           className="text-[20px] font-semibold leading-none tabular-nums transition-colors"
-          style={{ color: hot ? hot.color : '#1E293B' }}
+          style={{ color: hot ? hot.color : 'var(--page-text-color,#1E293B)' }}
         >
           {hot ? hot.value : total}
         </span>
-        <span className="mt-1 w-full truncate text-center text-[10px] text-[#7B8FA5]">{hot ? hot.label : centerLabel}</span>
+        <span className="mt-1 w-full truncate text-center text-[10px] text-[color:var(--detail-text-muted,#7B8FA5)]">{hot ? hot.label : centerLabel}</span>
       </div>
     </div>
   );
@@ -259,15 +259,15 @@ function Legend({
             onFocus={onHover ? () => onHover(s.label) : undefined}
             onBlur={onHover ? () => onHover(null) : undefined}
             className={`flex w-full items-center gap-2 rounded px-1 py-0.5 text-[12px] transition-all duration-150 ${
-              onPick ? 'hover:bg-[#F5F7FA]' : 'cursor-default'
-            } ${dim ? 'opacity-40' : ''} ${active === s.label ? 'bg-[#F5F7FA]' : ''}`}
+              onPick ? 'hover:bg-[color:var(--detail-surface,#F5F7FA)]' : 'cursor-default'
+            } ${dim ? 'opacity-40' : ''} ${active === s.label ? 'bg-[color:var(--detail-surface,#F5F7FA)]' : ''}`}
           >
             <span className="size-2 flex-shrink-0 rounded-full" style={{ backgroundColor: s.color }} />
-            <span className={`min-w-0 max-w-[160px] truncate text-left ${active === s.label ? 'text-[#364658]' : 'text-[#64748B]'}`}>
+            <span className={`min-w-0 max-w-[160px] truncate text-left ${active === s.label ? 'text-[color:var(--detail-text,#364658)]' : 'text-[color:var(--detail-text-secondary,#64748B)]'}`}>
               {s.label}
             </span>
-            <span className="font-semibold tabular-nums text-[#364658]">{s.value}</span>
-            <span className="text-[11px] tabular-nums text-[#94A3B8]">
+            <span className="font-semibold tabular-nums text-[color:var(--detail-text,#364658)]">{s.value}</span>
+            <span className="text-[11px] tabular-nums text-[color:var(--detail-text-faint,#94A3B8)]">
               {total ? Math.round((s.value / total) * 100) : 0}%
             </span>
           </button>
@@ -304,16 +304,16 @@ function DonutWithLegend({
 function ChartTip({ active, payload, label, suffix }: any) {
   if (!active || !payload?.length) return null;
   return (
-    <div className="app-menu min-w-[132px] rounded-lg border border-[#DFE5ED] bg-white px-3 py-2 shadow-lg">
-      {label !== undefined && <div className="mb-1 text-[11px] font-medium text-[#7B8FA5]">{label}</div>}
+    <div className="app-menu min-w-[132px] rounded-lg border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-3 py-2 shadow-lg">
+      {label !== undefined && <div className="mb-1 text-[11px] font-medium text-[color:var(--detail-text-muted,#7B8FA5)]">{label}</div>}
       <div className="space-y-0.5">
         {payload.map((p: any) => {
           const dot = p.color || p.payload?.color || p.payload?.fill;
           return (
             <div key={p.dataKey ?? p.name} className="flex items-center gap-2 text-[12px]">
               {dot && <span className="size-2 flex-shrink-0 rounded-full" style={{ backgroundColor: dot }} />}
-              <span className="text-[#64748B]">{p.name}</span>
-              <span className="ml-auto font-semibold tabular-nums text-[#1E293B]">
+              <span className="text-[color:var(--detail-text-secondary,#64748B)]">{p.name}</span>
+              <span className="ml-auto font-semibold tabular-nums text-[color:var(--page-text-color,#1E293B)]">
                 {p.value}
                 {suffix ?? ''}
               </span>
@@ -345,18 +345,18 @@ function BarRow({
     <button
       onClick={onClick}
       className={`flex w-full items-center gap-2.5 rounded px-1 py-1 text-[12px] ${
-        onClick ? 'transition-colors hover:bg-[#F5F7FA]' : 'cursor-default'
+        onClick ? 'transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]' : 'cursor-default'
       }`}
     >
       {lead}
-      <span className="w-[104px] flex-shrink-0 truncate text-left text-[#64748B]">{label}</span>
-      <span className="h-1.5 min-w-0 flex-1 overflow-hidden rounded-full bg-[#F1F5F9]">
+      <span className="w-[104px] flex-shrink-0 truncate text-left text-[color:var(--detail-text-secondary,#64748B)]">{label}</span>
+      <span className="h-1.5 min-w-0 flex-1 overflow-hidden rounded-full bg-[color:var(--detail-segment-active-bg,#F1F5F9)]">
         <span
           className="block h-full rounded-full transition-all"
           style={{ width: `${max ? (value / max) * 100 : 0}%`, backgroundColor: color }}
         />
       </span>
-      <span className="w-7 flex-shrink-0 text-right font-semibold tabular-nums text-[#364658]">{value}</span>
+      <span className="w-7 flex-shrink-0 text-right font-semibold tabular-nums text-[color:var(--detail-text,#364658)]">{value}</span>
     </button>
   );
 }
@@ -369,7 +369,7 @@ function BarRow({
 function Gauge({ pct }: { pct: number }) {
   const r = 70;
   const len = Math.PI * r;
-  const color = pct >= 90 ? '#22C55E' : pct >= 75 ? '#F59E0B' : '#EF4444';
+  const color = pct >= 90 ? 'var(--green-50,#22C55E)' : pct >= 75 ? 'var(--yellow-60,#F59E0B)' : 'var(--red-60,#EF4444)';
   return (
     <div className="relative h-[100px] w-[168px] flex-shrink-0">
       <svg width="168" height="94" viewBox="0 0 168 94" aria-hidden>
@@ -384,9 +384,9 @@ function Gauge({ pct }: { pct: number }) {
         />
       </svg>
       <div className="absolute inset-x-0 bottom-0 text-center leading-none">
-        <span className="text-[28px] font-semibold text-[#1E293B] tabular-nums">{pct}</span>
-        <span className="text-[13px] font-medium text-[#64748B]">%</span>
-        <div className="mt-1 text-[11px] text-[#94A3B8]">SLA met</div>
+        <span className="text-[28px] font-semibold text-[color:var(--page-text-color,#1E293B)] tabular-nums">{pct}</span>
+        <span className="text-[13px] font-medium text-[color:var(--detail-text-secondary,#64748B)]">%</span>
+        <div className="mt-1 text-[11px] text-[color:var(--detail-text-faint,#94A3B8)]">SLA met</div>
       </div>
     </div>
   );
@@ -428,7 +428,7 @@ export function TicketDashboardView({
 
   if (total === 0) {
     return (
-      <div className="px-6 py-16 text-center text-[13px] text-[#94A3B8]">
+      <div className="px-6 py-16 text-center text-[13px] text-[color:var(--detail-text-faint,#94A3B8)]">
         {mine ? 'Nothing is assigned to you right now.' : `No ${ns} to report on yet.`}
       </div>
     );
@@ -511,7 +511,7 @@ export function TicketDashboardView({
   const deptTop = deptRows.slice(0, DEPT_TOP);
   const deptRest = deptRows.slice(DEPT_TOP);
   const deptChart = [
-    ...deptTop.map((d) => ({ ...d, name: d.label, color: '#3D8BD0' })),
+    ...deptTop.map((d) => ({ ...d, name: d.label, color: 'var(--blue-50,#3D8BD0)' })),
     ...(deptRest.length
       ? [
           {
@@ -617,7 +617,7 @@ export function TicketDashboardView({
         onDrillDown && unread.length > 0 ? (
           <button
             onClick={() => drillTo([{ field: 'unread', condition: 'is', values: ['Has unread'] }], 'Unread replies')}
-            className="inline-flex flex-shrink-0 items-center gap-0.5 text-[12px] font-medium text-[#3D8BD0] transition-colors hover:text-[#2F7AB8]"
+            className="inline-flex flex-shrink-0 items-center gap-0.5 text-[12px] font-medium text-[color:var(--page-link-color,#3D8BD0)] transition-colors hover:text-[color:var(--page-link-color,#2F7AB8)]"
           >
             View all
             <ChevronRight size={13} />
@@ -627,23 +627,23 @@ export function TicketDashboardView({
     >
       {unread.length === 0 ? (
         <div className="flex items-center gap-3 py-2">
-          <span className="flex size-9 flex-shrink-0 items-center justify-center rounded bg-[#F1F5F9]">
-            <MessageSquare size={17} className="text-[#94A3B8]" />
+          <span className="flex size-9 flex-shrink-0 items-center justify-center rounded bg-[color:var(--detail-segment-active-bg,#F1F5F9)]">
+            <MessageSquare size={17} className="text-[color:var(--detail-text-faint,#94A3B8)]" />
           </span>
-          <span className="text-[12px] text-[#64748B]">{mine ? 'No replies waiting on you.' : 'No replies waiting.'}</span>
+          <span className="text-[12px] text-[color:var(--detail-text-secondary,#64748B)]">{mine ? 'No replies waiting on you.' : 'No replies waiting.'}</span>
         </div>
       ) : (
         <>
           <div className="flex items-center gap-3 pb-2">
-            <span className="flex size-9 flex-shrink-0 items-center justify-center rounded bg-[#EBF5FF]">
-              <MessageSquare size={17} className="text-[#3D8BD0]" />
+            <span className="flex size-9 flex-shrink-0 items-center justify-center rounded bg-[color:var(--detail-pill-bg,#EBF5FF)]">
+              <MessageSquare size={17} className="text-[color:var(--detail-accent,#3D8BD0)]" />
             </span>
             <div className="min-w-0 flex-1">
-              <div className="text-[20px] font-semibold leading-6 text-[#1E293B] tabular-nums">{unreadTotal}</div>
-              <div className="text-[11px] text-[#94A3B8]">unread across {unread.length} {unread.length === 1 ? noun : ns}</div>
+              <div className="text-[20px] font-semibold leading-6 text-[color:var(--page-text-color,#1E293B)] tabular-nums">{unreadTotal}</div>
+              <div className="text-[11px] text-[color:var(--detail-text-faint,#94A3B8)]">unread across {unread.length} {unread.length === 1 ? noun : ns}</div>
             </div>
           </div>
-          <div className="space-y-0.5 border-t border-[#F1F5F9] pt-2">
+          <div className="space-y-0.5 border-t border-[color:var(--detail-border-soft,#F1F5F9)] pt-2">
             {[...unread]
               .sort((a, b) => (b.unread ?? 0) - (a.unread ?? 0))
               .slice(0, 4)
@@ -651,15 +651,15 @@ export function TicketDashboardView({
                 <button
                   key={t.id}
                   onClick={onTicketClick ? () => onTicketClick(t) : undefined}
-                  className="flex w-full items-center gap-2 rounded px-1 py-1 text-left transition-colors hover:bg-[#F5F7FA]"
+                  className="flex w-full items-center gap-2 rounded px-1 py-1 text-left transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]"
                 >
-                  <span className="flex-shrink-0 rounded bg-[#e8f4fd] px-1.5 py-0.5 text-[11px] font-semibold text-[#3D8BD0]">
+                  <span className="flex-shrink-0 rounded bg-[color:var(--detail-pill-bg,#e8f4fd)] px-1.5 py-0.5 text-[11px] font-semibold text-[color:var(--detail-accent,#3D8BD0)]">
                     {t.id}
                   </span>
-                  <span className="min-w-0 flex-1 truncate text-[12px] text-[#64748B]">
+                  <span className="min-w-0 flex-1 truncate text-[12px] text-[color:var(--detail-text-secondary,#64748B)]">
                     {t.lastMsg ? `${t.lastMsg.from}: ${t.lastMsg.snippet}` : t.subject}
                   </span>
-                  <span className="inline-flex flex-shrink-0 items-center gap-1 rounded-sm bg-[#EBF5FF] px-1.5 py-0.5 text-[11px] font-medium text-[#3D8BD0]">
+                  <span className="inline-flex flex-shrink-0 items-center gap-1 rounded-sm bg-[color:var(--detail-pill-bg,#EBF5FF)] px-1.5 py-0.5 text-[11px] font-medium text-[color:var(--detail-accent,#3D8BD0)]">
                     {t.unread} new
                   </span>
                 </button>
@@ -677,7 +677,7 @@ export function TicketDashboardView({
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-6">
         <Tile
           icon={Inbox}
-          color="#3D8BD0"
+          color="var(--blue-50,#3D8BD0)"
           label={`Open ${ns}`}
           value={open.length}
           sub={`${total} total`}
@@ -686,7 +686,7 @@ export function TicketDashboardView({
         />
         <Tile
           icon={AlertTriangle}
-          color="#EF4444"
+          color="var(--red-60,#EF4444)"
           label="SLA breached"
           value={breached.length}
           sub={`$${penalty.toLocaleString()} exposure`}
@@ -696,7 +696,7 @@ export function TicketDashboardView({
         />
         <Tile
           icon={Clock}
-          color="#F59E0B"
+          color="var(--yellow-60,#F59E0B)"
           label="Due today"
           value={dueSoon.length}
           sub="resolution due < 24h"
@@ -705,7 +705,7 @@ export function TicketDashboardView({
         />
         <Tile
           icon={Flame}
-          color="#DC2626"
+          color="var(--red-60,#DC2626)"
           label="Urgent priority"
           value={urgent.length}
           sub="unresolved"
@@ -721,7 +721,7 @@ export function TicketDashboardView({
         />
         <Tile
           icon={UserCheck}
-          color="#8B5CF6"
+          color="var(--purple-60,#8B5CF6)"
           label="Pending approval"
           value={approvals.length}
           sub="awaiting approvers"
@@ -731,7 +731,7 @@ export function TicketDashboardView({
         {mine ? (
           <Tile
             icon={MessageSquare}
-            color="#3D8BD0"
+            color="var(--blue-50,#3D8BD0)"
             label="Unread replies"
             value={unreadTotal}
             sub={unreadTotal === 0 ? 'all caught up' : `across ${unread.length} ${unread.length === 1 ? noun : ns}`}
@@ -741,7 +741,7 @@ export function TicketDashboardView({
         ) : (
           <Tile
             icon={UserX}
-            color={unassignedOpen.length === 0 ? '#22C55E' : '#F59E0B'}
+            color={unassignedOpen.length === 0 ? 'var(--green-50,#22C55E)' : 'var(--yellow-60,#F59E0B)'}
             label="Unassigned"
             value={unassignedOpen.length}
             sub={
@@ -772,20 +772,20 @@ export function TicketDashboardView({
               {slaSegs.map((s) => (
                 <div key={s.label} className="flex items-center gap-2 text-[12px]">
                   <span className="size-2 flex-shrink-0 rounded-full" style={{ backgroundColor: s.color }} />
-                  <span className="min-w-0 max-w-[160px] truncate text-[#64748B]">{s.label}</span>
-                  <span className="font-semibold tabular-nums text-[#364658]">{s.value}</span>
+                  <span className="min-w-0 max-w-[160px] truncate text-[color:var(--detail-text-secondary,#64748B)]">{s.label}</span>
+                  <span className="font-semibold tabular-nums text-[color:var(--detail-text,#364658)]">{s.value}</span>
                 </div>
               ))}
             </div>
           </div>
-          <div className="mt-3 grid grid-cols-2 gap-2 border-t border-[#F1F5F9] pt-3">
+          <div className="mt-3 grid grid-cols-2 gap-2 border-t border-[color:var(--detail-border-soft,#F1F5F9)] pt-3">
             <div>
-              <div className="text-[11px] text-[#94A3B8]">Avg first response</div>
-              <div className="text-[14px] font-semibold text-[#1E293B]">{avgResponse}</div>
+              <div className="text-[11px] text-[color:var(--detail-text-faint,#94A3B8)]">Avg first response</div>
+              <div className="text-[14px] font-semibold text-[color:var(--page-text-color,#1E293B)]">{avgResponse}</div>
             </div>
             <div>
-              <div className="text-[11px] text-[#94A3B8]">Avg resolution</div>
-              <div className="text-[14px] font-semibold text-[#1E293B]">{avgResolve}</div>
+              <div className="text-[11px] text-[color:var(--detail-text-faint,#94A3B8)]">Avg resolution</div>
+              <div className="text-[14px] font-semibold text-[color:var(--page-text-color,#1E293B)]">{avgResolve}</div>
             </div>
           </div>
         </Card>
@@ -830,19 +830,19 @@ export function TicketDashboardView({
                   {prioSegs.map((p) => (
                     <Cell key={p.label} fill={p.color} />
                   ))}
-                  <LabelList dataKey="value" position="right" className="fill-[#364658]" style={{ fontSize: 11, fontWeight: 600 }} />
+                  <LabelList dataKey="value" position="right" className="fill-[color:var(--detail-text,#364658)]" style={{ fontSize: 11, fontWeight: 600 }} />
                 </Bar>
               </BarChart>
             </ResponsiveContainer>
           </div>
-          <div className="mt-3 grid grid-cols-2 gap-2 border-t border-[#F1F5F9] pt-3">
+          <div className="mt-3 grid grid-cols-2 gap-2 border-t border-[color:var(--detail-border-soft,#F1F5F9)] pt-3">
             <div>
-              <div className="text-[11px] text-[#94A3B8]">First contact resolution</div>
-              <div className="text-[14px] font-semibold text-[#1E293B]">{fcr}%</div>
+              <div className="text-[11px] text-[color:var(--detail-text-faint,#94A3B8)]">First contact resolution</div>
+              <div className="text-[14px] font-semibold text-[color:var(--page-text-color,#1E293B)]">{fcr}%</div>
             </div>
             <div>
-              <div className="text-[11px] text-[#94A3B8]">Reopened</div>
-              <div className="text-[14px] font-semibold text-[#1E293B]">{reopened}</div>
+              <div className="text-[11px] text-[color:var(--detail-text-faint,#94A3B8)]">Reopened</div>
+              <div className="text-[14px] font-semibold text-[color:var(--page-text-color,#1E293B)]">{reopened}</div>
             </div>
           </div>
         </Card>
@@ -860,7 +860,7 @@ export function TicketDashboardView({
           action={
             <button
               onClick={() => setRosterOpen(true)}
-              className="inline-flex flex-shrink-0 items-center gap-0.5 text-[12px] font-medium text-[#3D8BD0] transition-colors hover:text-[#2F7AB8]"
+              className="inline-flex flex-shrink-0 items-center gap-0.5 text-[12px] font-medium text-[color:var(--page-link-color,#3D8BD0)] transition-colors hover:text-[color:var(--page-link-color,#2F7AB8)]"
             >
               View all
               <ChevronRight size={13} />
@@ -874,9 +874,9 @@ export function TicketDashboardView({
                 label={name}
                 value={v.open}
                 max={maxTech}
-                color={v.breached ? '#EF4444' : '#3D8BD0'}
+                color={v.breached ? 'var(--red-60,#EF4444)' : 'var(--blue-50,#3D8BD0)'}
                 lead={
-                  <span className="flex size-5 flex-shrink-0 items-center justify-center rounded bg-[#3D8BD0] text-[9px] font-semibold text-white">
+                  <span className="flex size-5 flex-shrink-0 items-center justify-center rounded bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] text-[9px] font-semibold text-[color:var(--on-fill,#fff)]">
                     {initialsOf(name)}
                   </span>
                 }
@@ -890,9 +890,9 @@ export function TicketDashboardView({
               />
             ))}
           </div>
-          <div className="mt-auto border-t border-[#F1F5F9] pt-2.5">
-            <div className="truncate text-[11px] text-[#64748B]">{techRows.length} technicians on the roster</div>
-            <div className="mt-1 text-[11px] text-[#94A3B8]">{`Red bars carry at least one breached ${noun}.`}</div>
+          <div className="mt-auto border-t border-[color:var(--detail-border-soft,#F1F5F9)] pt-2.5">
+            <div className="truncate text-[11px] text-[color:var(--detail-text-secondary,#64748B)]">{techRows.length} technicians on the roster</div>
+            <div className="mt-1 text-[11px] text-[color:var(--detail-text-faint,#94A3B8)]">{`Red bars carry at least one breached ${noun}.`}</div>
           </div>
         </Card>
         )}
@@ -931,15 +931,15 @@ export function TicketDashboardView({
                   {agingRows.map((a) => (
                     <Cell key={a.label} fill={a.color} />
                   ))}
-                  <LabelList dataKey="value" position="top" className="fill-[#364658]" style={{ fontSize: 11, fontWeight: 600 }} />
+                  <LabelList dataKey="value" position="top" className="fill-[color:var(--detail-text,#364658)]" style={{ fontSize: 11, fontWeight: 600 }} />
                 </Bar>
               </BarChart>
             </ResponsiveContainer>
           </div>
-          <div className="mt-2.5 flex items-center gap-2 border-t border-[#F1F5F9] pt-2.5">
-            <Timer size={13} className="flex-shrink-0 text-[#94A3B8]" />
-            <span className="text-[11px] text-[#64748B]">
-              <span className="font-semibold text-[#B45309]">{agingRows[3].value}</span> {ns} older than a week
+          <div className="mt-2.5 flex items-center gap-2 border-t border-[color:var(--detail-border-soft,#F1F5F9)] pt-2.5">
+            <Timer size={13} className="flex-shrink-0 text-[color:var(--detail-text-faint,#94A3B8)]" />
+            <span className="text-[11px] text-[color:var(--detail-text-secondary,#64748B)]">
+              <span className="font-semibold text-[color:var(--detail-tag-warning-text,#B45309)]">{agingRows[3].value}</span> {ns} older than a week
             </span>
           </div>
         </Card>
@@ -954,7 +954,7 @@ export function TicketDashboardView({
             onDrillDown && (
               <button
                 onClick={() => drillTo([{ field: 'openTasks', condition: 'is', values: ['Has open tasks'] }], 'Open tasks')}
-                className="inline-flex flex-shrink-0 items-center gap-0.5 text-[12px] font-medium text-[#3D8BD0] transition-colors hover:text-[#2F7AB8]"
+                className="inline-flex flex-shrink-0 items-center gap-0.5 text-[12px] font-medium text-[color:var(--page-link-color,#3D8BD0)] transition-colors hover:text-[color:var(--page-link-color,#2F7AB8)]"
               >
                 View all
                 <ChevronRight size={13} />
@@ -964,27 +964,27 @@ export function TicketDashboardView({
         >
           <div className="flex items-center gap-4 pb-3">
             <div className="flex-shrink-0">
-              <div className="text-[26px] font-semibold leading-none tabular-nums text-[#1E293B]">{taskOpen}</div>
-              <div className="mt-1 text-[11px] text-[#7B8FA5]">open tasks</div>
+              <div className="text-[26px] font-semibold leading-none tabular-nums text-[color:var(--page-text-color,#1E293B)]">{taskOpen}</div>
+              <div className="mt-1 text-[11px] text-[color:var(--detail-text-muted,#7B8FA5)]">open tasks</div>
             </div>
             <div className="min-w-0 flex-1">
               <div className="flex items-baseline justify-between gap-2 text-[11px]">
-                <span className="text-[#64748B]">Completed</span>
-                <span className="font-semibold tabular-nums text-[#364658]">
+                <span className="text-[color:var(--detail-text-secondary,#64748B)]">Completed</span>
+                <span className="font-semibold tabular-nums text-[color:var(--detail-text,#364658)]">
                   {taskDone} of {taskAll}
                 </span>
               </div>
-              <span className="mt-1.5 block h-2 overflow-hidden rounded-full bg-[#F1F5F9]">
+              <span className="mt-1.5 block h-2 overflow-hidden rounded-full bg-[color:var(--detail-segment-active-bg,#F1F5F9)]">
                 <span
-                  className="block h-full rounded-full bg-[#22C55E] transition-all"
+                  className="block h-full rounded-full bg-[color:var(--green-50,#22C55E)] transition-all"
                   style={{ width: `${taskPct}%` }}
                 />
               </span>
-              <div className="mt-1.5 text-[11px] text-[#94A3B8]">{taskPct}% of checklist work done</div>
+              <div className="mt-1.5 text-[11px] text-[color:var(--detail-text-faint,#94A3B8)]">{taskPct}% of checklist work done</div>
             </div>
           </div>
 
-          <div className="border-t border-[#F1F5F9] pt-2.5 text-[11px] font-medium text-[#7B8FA5]">Most outstanding</div>
+          <div className="border-t border-[color:var(--detail-border-soft,#F1F5F9)] pt-2.5 text-[11px] font-medium text-[color:var(--detail-text-muted,#7B8FA5)]">Most outstanding</div>
           <div className="space-y-0.5 pt-1">
             {topTaskRows.map((t) => {
               const done = t.tasksDone ?? 0;
@@ -995,19 +995,19 @@ export function TicketDashboardView({
                   <TooltipTrigger asChild>
                     <button
                       onClick={onTicketClick ? () => onTicketClick(t) : undefined}
-                      className="flex w-full items-center gap-2 rounded px-1 py-1 transition-colors hover:bg-[#F5F7FA]"
+                      className="flex w-full items-center gap-2 rounded px-1 py-1 transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]"
                     >
-                      <span className="flex-shrink-0 rounded bg-[#e8f4fd] px-1.5 py-0.5 text-[11px] font-semibold text-[#3D8BD0]">
+                      <span className="flex-shrink-0 rounded bg-[color:var(--detail-pill-bg,#e8f4fd)] px-1.5 py-0.5 text-[11px] font-semibold text-[color:var(--detail-accent,#3D8BD0)]">
                         {t.id}
                       </span>
-                      <span className="min-w-0 flex-1 truncate text-left text-[12px] text-[#364658]">{t.subject}</span>
-                      <span className="h-1.5 w-[56px] flex-shrink-0 overflow-hidden rounded-full bg-[#F1F5F9]">
+                      <span className="min-w-0 flex-1 truncate text-left text-[12px] text-[color:var(--detail-text,#364658)]">{t.subject}</span>
+                      <span className="h-1.5 w-[56px] flex-shrink-0 overflow-hidden rounded-full bg-[color:var(--detail-segment-active-bg,#F1F5F9)]">
                         <span
-                          className="block h-full rounded-full bg-[#3D8BD0]"
+                          className="block h-full rounded-full bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)]"
                           style={{ width: `${all ? (done / all) * 100 : 0}%` }}
                         />
                       </span>
-                      <span className="w-8 flex-shrink-0 text-right text-[11px] font-semibold tabular-nums text-[#364658]">
+                      <span className="w-8 flex-shrink-0 text-right text-[11px] font-semibold tabular-nums text-[color:var(--detail-text,#364658)]">
                         {done}/{all}
                       </span>
                     </button>
@@ -1021,8 +1021,8 @@ export function TicketDashboardView({
             })}
           </div>
 
-          <div className="mt-auto border-t border-[#F1F5F9] pt-2.5">
-            <div className="truncate text-[11px] text-[#64748B]">
+          <div className="mt-auto border-t border-[color:var(--detail-border-soft,#F1F5F9)] pt-2.5">
+            <div className="truncate text-[11px] text-[color:var(--detail-text-secondary,#64748B)]">
               {taskRows.length} of {open.length} open {ns} are waiting on tasks
             </div>
           </div>
@@ -1035,23 +1035,23 @@ export function TicketDashboardView({
         sub={`Daily inflow against outflow · last ${flowDays} days`}
         action={
           <div className="flex flex-shrink-0 items-center gap-3">
-            <span className="hidden items-center gap-3 text-[11px] text-[#64748B] sm:flex">
+            <span className="hidden items-center gap-3 text-[11px] text-[color:var(--detail-text-secondary,#64748B)] sm:flex">
               <span className="inline-flex items-center gap-1.5">
-                <span className="size-2 rounded-full bg-[#3D8BD0]" />
+                <span className="size-2 rounded-full bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)]" />
                 Received
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <span className="size-2 rounded-full bg-[#22C55E]" />
+                <span className="size-2 rounded-full bg-[color:var(--green-50,#22C55E)]" />
                 Resolved
               </span>
             </span>
-            <div className="flex items-center rounded border border-[#DFE5ED] p-0.5">
+            <div className="flex items-center rounded border border-[color:var(--detail-border,#DFE5ED)] p-0.5">
               {[7, 15].map((n) => (
                 <button
                   key={n}
                   onClick={() => setFlowDays(n)}
                   className={`rounded px-2 py-0.5 text-[11px] font-medium transition-colors ${
-                    flowDays === n ? 'bg-[#EBF5FF] text-[#3D8BD0]' : 'text-[#64748B] hover:bg-[#F5F7FA]'
+                    flowDays === n ? 'bg-[color:var(--detail-pill-bg,#EBF5FF)] text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text-secondary,#64748B)] hover:bg-[color:var(--detail-surface,#F5F7FA)]'
                   }`}
                 >
                   {n}d
@@ -1066,8 +1066,8 @@ export function TicketDashboardView({
             <ComposedChart data={days} margin={{ top: 8, right: 8, bottom: 0, left: -22 }}>
               <defs>
                 <linearGradient id="dashResolved" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stopColor="#22C55E" stopOpacity={0.28} />
-                  <stop offset="100%" stopColor="#22C55E" stopOpacity={0.02} />
+                  <stop offset="0%" stopColor="var(--green-50,#22C55E)" stopOpacity={0.28} />
+                  <stop offset="100%" stopColor="var(--green-50,#22C55E)" stopOpacity={0.02} />
                 </linearGradient>
               </defs>
               <CartesianGrid vertical={false} stroke="#F0F2F5" />
@@ -1080,16 +1080,16 @@ export function TicketDashboardView({
                 tickLine={false}
               />
               <RTooltip cursor={{ fill: '#F8FAFC' }} content={<ChartTip />} />
-              <Bar dataKey="created" name="Received" fill="#3D8BD0" radius={[4, 4, 0, 0]} barSize={22} />
+              <Bar dataKey="created" name="Received" fill="var(--blue-50,#3D8BD0)" radius={[4, 4, 0, 0]} barSize={22} />
               <Area
                 type="monotone"
                 dataKey="closed"
                 name="Resolved"
-                stroke="#22C55E"
+                stroke="var(--green-50,#22C55E)"
                 strokeWidth={2}
                 fill="url(#dashResolved)"
-                dot={{ r: 3, fill: '#22C55E', strokeWidth: 0 }}
-                activeDot={{ r: 4, fill: '#22C55E', stroke: '#fff', strokeWidth: 2 }}
+                dot={{ r: 3, fill: 'var(--green-50,#22C55E)', strokeWidth: 0 }}
+                activeDot={{ r: 4, fill: 'var(--green-50,#22C55E)', stroke: '#fff', strokeWidth: 2 }}
               />
             </ComposedChart>
           </ResponsiveContainer>
@@ -1105,7 +1105,7 @@ export function TicketDashboardView({
             onDrillDown && (
               <button
                 onClick={() => drillTo([{ field: 'sla', condition: 'is', values: ['Breached', 'Due soon'] }], 'Needs attention')}
-                className="inline-flex flex-shrink-0 items-center gap-0.5 text-[12px] font-medium text-[#3D8BD0] transition-colors hover:text-[#2F7AB8]"
+                className="inline-flex flex-shrink-0 items-center gap-0.5 text-[12px] font-medium text-[color:var(--page-link-color,#3D8BD0)] transition-colors hover:text-[color:var(--page-link-color,#2F7AB8)]"
               >
                 View all
                 <ChevronRight size={13} />
@@ -1114,7 +1114,7 @@ export function TicketDashboardView({
           }
         >
           {atRisk.length === 0 ? (
-            <div className="py-8 text-center text-[12px] text-[#94A3B8]">Nothing at risk right now.</div>
+            <div className="py-8 text-center text-[12px] text-[color:var(--detail-text-faint,#94A3B8)]">Nothing at risk right now.</div>
           ) : (
             <div className="-mx-4 -mb-4 overflow-x-auto">
               <table className="w-full min-w-[620px] table-fixed border-collapse">
@@ -1139,7 +1139,7 @@ export function TicketDashboardView({
                     ].map((c) => (
                       <th
                         key={c.k}
-                        className={`${c.cls} whitespace-nowrap bg-white py-1.5 text-left text-[11px] font-semibold uppercase tracking-wide text-[#64748B] shadow-[inset_0_-1px_0_#E5E7EB]`}
+                        className={`${c.cls} whitespace-nowrap bg-[color:var(--page-background-color,#fff)] py-1.5 text-left text-[11px] font-semibold uppercase tracking-wide text-[color:var(--detail-text-secondary,#64748B)] shadow-[inset_0_-1px_0_#E5E7EB]`}
                       >
                         {c.label}
                       </th>
@@ -1151,13 +1151,13 @@ export function TicketDashboardView({
                     <tr
                       key={t.id}
                       onClick={onTicketClick ? () => onTicketClick(t) : undefined}
-                      className="group cursor-pointer border-b border-[#F1F5F9] transition-colors last:border-b-0 hover:bg-[#F9FAFB]"
+                      className="group cursor-pointer border-b border-[color:var(--detail-border-soft,#F1F5F9)] transition-colors last:border-b-0 hover:bg-[color:var(--detail-surface,#F9FAFB)]"
                     >
                       <td className="py-2.5 pl-4 pr-3">
-                        <span className="rounded bg-[#e8f4fd] px-2 py-0.5 text-[11px] font-semibold text-[#3D8BD0]">{t.id}</span>
+                        <span className="rounded bg-[color:var(--detail-pill-bg,#e8f4fd)] px-2 py-0.5 text-[11px] font-semibold text-[color:var(--detail-accent,#3D8BD0)]">{t.id}</span>
                       </td>
                       <td className="overflow-hidden px-3 py-2.5">
-                        <span className="block truncate text-[12px] font-medium text-[#364658] decoration-[#94A3B8] decoration-dotted underline-offset-[3px] group-hover:underline">
+                        <span className="block truncate text-[12px] font-medium text-[color:var(--detail-text,#364658)] decoration-[color:var(--detail-text-faint,#94A3B8)] decoration-dotted underline-offset-[3px] group-hover:underline">
                           {t.subject}
                         </span>
                       </td>
@@ -1166,17 +1166,17 @@ export function TicketDashboardView({
                           {t.assignedTo.name === 'Unassigned' ? (
                             /* The grid's ownerless mark — a dashed empty circle, not a filled
                                avatar with nobody's initials in it. */
-                            <span className="size-5 flex-shrink-0 rounded-full border-2 border-dashed border-[#9CA3AF]" />
+                            <span className="size-5 flex-shrink-0 rounded-full border-2 border-dashed border-[color:var(--border-color-hover,#9CA3AF)]" />
                           ) : (
-                            <span className="flex size-5 flex-shrink-0 items-center justify-center rounded bg-[#3D8BD0] text-[9px] font-semibold text-white">
+                            <span className="flex size-5 flex-shrink-0 items-center justify-center rounded bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] text-[9px] font-semibold text-[color:var(--on-fill,#fff)]">
                               {t.assignedTo.initials}
                             </span>
                           )}
-                          <span className="min-w-0 truncate text-[12px] text-[#4A5568]">{t.assignedTo.name}</span>
+                          <span className="min-w-0 truncate text-[12px] text-[color:var(--detail-text-secondary,#4A5568)]">{t.assignedTo.name}</span>
                         </span>
                       </td>
                       <td className="px-3 py-2.5">
-                        <span className="inline-flex items-center gap-1.5 whitespace-nowrap text-[12px] text-[#4A5568]">
+                        <span className="inline-flex items-center gap-1.5 whitespace-nowrap text-[12px] text-[color:var(--detail-text-secondary,#4A5568)]">
                           <span className="size-2 flex-shrink-0 rounded-full" style={{ background: PRIORITY_COLORS[t.priority] }} />
                           {t.priority}
                         </span>
@@ -1203,7 +1203,7 @@ export function TicketDashboardView({
             action={
               <button
                 onClick={() => setDeptOpen(true)}
-                className="inline-flex flex-shrink-0 items-center gap-0.5 text-[12px] font-medium text-[#3D8BD0] transition-colors hover:text-[#2F7AB8]"
+                className="inline-flex flex-shrink-0 items-center gap-0.5 text-[12px] font-medium text-[color:var(--page-link-color,#3D8BD0)] transition-colors hover:text-[color:var(--page-link-color,#2F7AB8)]"
               >
                 View all
                 <ChevronRight size={13} />
@@ -1237,20 +1237,20 @@ export function TicketDashboardView({
                     className={onDrillDown ? 'cursor-pointer' : ''}
                   >
                     {deptChart.map((d) => (
-                      <Cell key={d.label} fill={(d as any).other ? '#CBD5E1' : '#3D8BD0'} />
+                      <Cell key={d.label} fill={(d as any).other ? '#CBD5E1' : 'var(--blue-50,#3D8BD0)'} />
                     ))}
                     <LabelList
                       dataKey="value"
                       position="right"
-                      className="fill-[#364658]"
+                      className="fill-[color:var(--detail-text,#364658)]"
                       style={{ fontSize: 11, fontWeight: 600 }}
                     />
                   </Bar>
                 </BarChart>
               </ResponsiveContainer>
             </div>
-            <div className="mt-auto border-t border-[#F1F5F9] pt-2.5">
-              <div className="truncate text-[11px] text-[#64748B]">{deptRows.length} departments raising {ns}</div>
+            <div className="mt-auto border-t border-[color:var(--detail-border-soft,#F1F5F9)] pt-2.5">
+              <div className="truncate text-[11px] text-[color:var(--detail-text-secondary,#64748B)]">{deptRows.length} departments raising {ns}</div>
             </div>
           </Card>
 
@@ -1262,9 +1262,9 @@ export function TicketDashboardView({
                   label={name}
                   value={count}
                   max={maxRequester}
-                  color="#E67E22"
+                  color="var(--orange-50,#E67E22)"
                   lead={
-                    <span className="flex size-5 flex-shrink-0 items-center justify-center rounded bg-[#E67E22] text-[9px] font-semibold text-white">
+                    <span className="flex size-5 flex-shrink-0 items-center justify-center rounded bg-[color:var(--orange-50,#E67E22)] text-[9px] font-semibold text-[color:var(--on-fill,#fff)]">
                       {initialsOf(name)}
                     </span>
                   }

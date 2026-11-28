@@ -70,7 +70,7 @@ export const isRowAxis = (rows: number[][]) => rows.some((r) => r.length > 1);
    Drawn from the same `rows` the preset produces, so a tile can never promise a shape you do not
    get — the rule the card-template picker already follows. */
 function Tile({ rows, on }: { rows: number[][]; on: boolean }) {
-  const fill = on ? 'bg-[#364658]' : 'bg-[#C3CBD6]';
+  const fill = on ? 'bg-[color:var(--tooltip-background-color,#364658)]' : 'bg-[color:var(--border-color-hover,#C3CBD6)]';
   return (
     <span className="flex h-[13px] w-[15px] flex-col gap-[2px]">
       {rows.slice(0, 3).map((row, i) => (
@@ -95,7 +95,7 @@ export function SectionPresets({ count, current, onPick }: {
           onClick={() => onPick(p.id)}
           title={p.title}
           className={`flex h-7 flex-1 items-center justify-center rounded transition-colors ${
-            current === p.id ? 'bg-white shadow-[0_1px_2px_rgba(16,24,40,0.06)]' : 'hover:bg-white/60'
+            current === p.id ? 'bg-[color:var(--page-background-color,#fff)] shadow-[0_1px_2px_rgba(16,24,40,0.06)]' : 'hover:bg-[color:var(--page-background-color,#fff)]/60'
           }`}
         ><Tile rows={p.rows(count <= 1 ? (p.id === 'cols' || p.id === 'stack' ? 1 : 0) : Math.max(count, 2))} on={current === p.id} /></button>
       ))}

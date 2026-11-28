@@ -20,20 +20,20 @@ export const KNOWLEDGE_FILTER_ATTRS: Attr[] = [
   /* Separate from the status on purpose: an article can be live without ever having been
      sent for approval, and one can be rejected while still published. */
   { key: 'x_approvalStatus', label: 'Approval Status', icon: ShieldCheck, type: 'select', options: [
-    { label: 'Approved', color: '#22C55E' },
-    { label: 'Pending Approval', color: '#F59E0B' },
+    { label: 'Approved', color: 'var(--green-50,#22C55E)' },
+    { label: 'Pending Approval', color: 'var(--yellow-60,#F59E0B)' },
     { label: 'Not Requested', color: '#94A3B8' },
-    { label: 'Rejected', color: '#DC2626' },
+    { label: 'Rejected', color: 'var(--red-60,#DC2626)' },
   ] },
   { key: 'kbUpdatedBy', label: 'Last Updated By', icon: UserRound, type: 'select', people: 'technician', options: o(AUTHORS) },
   { key: 'kbTags', label: 'Tags', icon: Tag, type: 'select', options: o(['how-to', 'policy', 'troubleshooting', 'onboarding', 'security', 'faq']) },
   { key: 'subject', label: 'Subject', icon: AlignLeft, type: 'text' },
   /* An article's own lifecycle — written, being reviewed, live, or out of date. */
   { key: 'status', label: 'Status', icon: CircleDot, type: 'select', options: [
-    { label: 'Published', color: '#22C55E' },
-    { label: 'In Review', color: '#F59E0B' },
+    { label: 'Published', color: 'var(--green-50,#22C55E)' },
+    { label: 'In Review', color: 'var(--yellow-60,#F59E0B)' },
     { label: 'Draft', color: '#94A3B8' },
-    { label: 'Expired', color: '#DC2626' },
+    { label: 'Expired', color: 'var(--red-60,#DC2626)' },
   ] },
   { key: 'createdBy', label: 'Created Date', icon: CalendarDays, type: 'date' },
   { key: 'kbUpdatedOn', label: 'Last Updated Date', icon: CalendarDays, type: 'date' },

@@ -102,7 +102,7 @@ const opts = (xs: readonly string[]): SelectOption[] => xs.map((x) => ({ value: 
 const uniq = (xs: (string | null | undefined)[]) => [...new Set(xs.filter((x): x is string => !!x && x !== '---'))].sort((a, b) => a.localeCompare(b));
 const labels = (xs: { label: string }[]) => xs.map((x) => x.label);
 
-const technicians = (): SelectOption[] => PEOPLE_185.map((p) => ({ value: personLabel(p), label: p.name, hint: p.email.includes('@') ? p.email : undefined, avatar: { initials: p.initials, color: '#3D8BD0' } }));
+const technicians = (): SelectOption[] => PEOPLE_185.map((p) => ({ value: personLabel(p), label: p.name, hint: p.email.includes('@') ? p.email : undefined, avatar: { initials: p.initials, color: 'var(--blue-40,#3D8BD0)' } }));
 const techGroups = () => opts(GROUPS_185);
 /** A technician's work address — the roster carries names only. */
 export const emailOf = (name: string) => `${name.toLowerCase().replace(/[^a-z\s]/g, '').trim().split(/\s+/).join('.')}@motadata.com`;

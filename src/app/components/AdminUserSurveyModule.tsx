@@ -83,10 +83,10 @@ export const SURVEY_VIEWS: SurveyView[] = [
 const inView = (s: Survey, v: SurveyView) => (v.id === 'archived' ? !!s.archived : !s.archived && v.match(s));
 
 const STATUS_TONE: Record<SurveyStatus, string> = {
-  Design: 'bg-[#F1F5F9] text-[#475569]',
-  Live: 'bg-[#ECFDF3] text-[#15803D]',
-  Closed: 'bg-[#EEF2F6] text-[#64748B]',
-  Cancelled: 'bg-[#FEF2F2] text-[#DC2626]',
+  Design: 'bg-[color:var(--detail-segment-active-bg,#F1F5F9)] text-[color:var(--detail-text-secondary,#475569)]',
+  Live: 'bg-[color:var(--detail-tag-success-bg,#ECFDF3)] text-[color:var(--detail-tag-success-text,#15803D)]',
+  Closed: 'bg-[color:var(--detail-segment-active-bg,#EEF2F6)] text-[color:var(--detail-text-secondary,#64748B)]',
+  Cancelled: 'bg-[color:var(--detail-tag-danger-bg,#FEF2F2)] text-[color:var(--detail-tag-danger-text,#DC2626)]',
 };
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
@@ -98,12 +98,12 @@ function fmt(iso: string) {
   return `${String(d.getDate()).padStart(2, '0')} ${MONTHS[d.getMonth()]} ${d.getFullYear()}, ${hh}:${mm} ${h < 12 ? 'AM' : 'PM'}`;
 }
 
-const AVATAR_TONES = ['#3D8BD0', '#8B5CF6', '#0EA5A4', '#F58518', '#DB2777', '#16A34A'];
+const AVATAR_TONES = ['var(--detail-accent,#3D8BD0)', 'var(--purple-60,#8B5CF6)', 'var(--teal-70,#0EA5A4)', 'var(--orange-50,#F58518)', 'var(--magenta-60,#DB2777)', 'var(--green-60,#16A34A)'];
 const initials = (n: string) => n.split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]).join('').toUpperCase();
 const toneFor = (n: string) => AVATAR_TONES[[...n].reduce((a, c) => a + c.charCodeAt(0), 0) % AVATAR_TONES.length];
 
-const inputCls = 'h-9 w-full rounded border border-[#d1d5db] bg-white pl-9 pr-8 text-[13px] text-[#364658] placeholder:text-[#9ca3af] focus:border-[#3D8BD0] focus:outline-none focus:ring-1 focus:ring-[#3D8BD0]';
-const iconBtn = 'flex size-9 items-center justify-center rounded border border-[#d1d5db] bg-white text-[#64748B] transition-colors hover:bg-[#F9FAFB] hover:text-[#364658]';
+const inputCls = 'h-9 w-full rounded border border-[color:var(--detail-border,#d1d5db)] bg-[color:var(--page-background-color,#fff)] pl-9 pr-8 text-[13px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9ca3af)] focus:border-[color:var(--detail-accent,#3D8BD0)] focus:outline-none focus:ring-1 focus:ring-[color:var(--detail-accent,#3D8BD0)]';
+const iconBtn = 'flex size-9 items-center justify-center rounded border border-[color:var(--detail-border,#d1d5db)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text-secondary,#64748B)] transition-colors hover:bg-[color:var(--detail-surface,#F9FAFB)] hover:text-[color:var(--detail-text,#364658)]';
 
 function ViewMenu({ view, onView, pinned, onPin }: {
   view: SurveyView;
@@ -124,37 +124,37 @@ function ViewMenu({ view, onView, pinned, onPin }: {
       <button
         type="button"
         onClick={() => setOpen((o) => !o)}
-        className="inline-flex h-9 max-w-[280px] items-center gap-2 rounded border border-[#d1d5db] bg-white px-3 text-[13px] text-[#364658] transition-colors hover:bg-[#F9FAFB]"
+        className="inline-flex h-9 max-w-[280px] items-center gap-2 rounded border border-[color:var(--detail-border,#d1d5db)] bg-[color:var(--page-background-color,#fff)] px-3 text-[13px] text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F9FAFB)]"
       >
-        <ListFilter size={15} className="flex-shrink-0 text-[#64748B]" />
+        <ListFilter size={15} className="flex-shrink-0 text-[color:var(--detail-text-secondary,#64748B)]" />
         <span className="truncate">{view.label}</span>
-        <ChevronDown size={15} className={`flex-shrink-0 text-[#9CA3AF] transition-transform ${open ? 'rotate-180' : ''}`} />
+        <ChevronDown size={15} className={`flex-shrink-0 text-[color:var(--detail-text-faint,#9CA3AF)] transition-transform ${open ? 'rotate-180' : ''}`} />
       </button>
       {open && (
         <>
           <div className="fixed inset-0 z-40" onClick={close} />
-          <div className="absolute left-0 top-full z-50 mt-1 w-[300px] rounded-lg border border-[#DFE5ED] bg-white py-2 shadow-lg">
+          <div className="absolute left-0 top-full z-50 mt-1 w-[300px] rounded-lg border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--dropdown-background,#fff)] py-2 shadow-lg">
             <div className="px-3 pb-2">
               <input
                 autoFocus
                 value={q}
                 onChange={(e) => setQ(e.target.value)}
                 placeholder="Search"
-                className="h-9 w-full rounded border border-[#E5E7EB] px-3 text-[13px] text-[#364658] placeholder:text-[#9CA3AF] focus:border-[#3D8BD0] focus:outline-none focus:ring-1 focus:ring-[#3D8BD0]"
+                className="h-9 w-full rounded border border-[color:var(--detail-border,#E5E7EB)] px-3 text-[13px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:border-[color:var(--detail-accent,#3D8BD0)] focus:outline-none focus:ring-1 focus:ring-[color:var(--detail-accent,#3D8BD0)]"
               />
             </div>
             <div className="max-h-[300px] overflow-y-auto">
               {views.length === 0 ? (
-                <div className="px-4 py-6 text-center text-[13px] text-[#9CA3AF]">No views match “{q}”.</div>
+                <div className="px-4 py-6 text-center text-[13px] text-[color:var(--detail-text-faint,#9CA3AF)]">No views match “{q}”.</div>
               ) : views.map((v) => {
                 const active = v.id === view.id;
                 const isPinned = pinned.has(v.id);
                 return (
-                  <div key={v.id} className={`group flex items-center gap-2 px-4 py-2 transition-colors ${active ? 'bg-[#EBF5FF]' : 'hover:bg-[#F9FAFB]'}`}>
+                  <div key={v.id} className={`group flex items-center gap-2 px-4 py-2 transition-colors ${active ? 'bg-[color:var(--detail-pill-bg,#EBF5FF)]' : 'hover:bg-[color:var(--detail-surface,#F9FAFB)]'}`}>
                     <button
                       type="button"
                       onClick={() => { onView(v); close(); }}
-                      className={`min-w-0 flex-1 truncate text-left text-[13px] ${active ? 'font-medium text-[#3D8BD0]' : 'text-[#364658]'}`}
+                      className={`min-w-0 flex-1 truncate text-left text-[13px] ${active ? 'font-medium text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text,#364658)]'}`}
                     >{v.label}</button>
                     {/* Fixed slot, hidden not removed, so rows never shift on hover. */}
                     <Tooltip>
@@ -162,7 +162,7 @@ function ViewMenu({ view, onView, pinned, onPin }: {
                         <button
                           type="button"
                           onClick={(e) => { e.stopPropagation(); onPin(v.id); }}
-                          className={`flex size-6 flex-shrink-0 items-center justify-center rounded transition-colors hover:bg-white ${isPinned ? 'text-[#3D8BD0]' : 'text-[#9CA3AF] opacity-0 group-hover:opacity-100'}`}
+                          className={`flex size-6 flex-shrink-0 items-center justify-center rounded transition-colors hover:bg-[color:var(--page-background-color,#fff)] ${isPinned ? 'text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text-faint,#9CA3AF)] opacity-0 group-hover:opacity-100'}`}
                         ><Pin size={14} className={isPinned ? 'fill-current' : ''} /></button>
                       </TooltipTrigger>
                       <TooltipContent side="right">{isPinned ? 'Unpin view' : 'Pin to top'}</TooltipContent>
@@ -220,10 +220,10 @@ export function AdminUserSurveyModule() {
   return (
     <div className="px-4 py-6">
       <div className="mb-4">
-        <h1 className="text-[16px] font-semibold text-[#364658]">User Surveys</h1>
-        <p className="mt-1 text-[13px] leading-[1.6] text-[#7B8FA5]">
+        <h1 className="text-[16px] font-semibold text-[color:var(--detail-text,#364658)]">User Surveys</h1>
+        <p className="mt-1 text-[13px] leading-[1.6] text-[color:var(--detail-text-muted,#7B8FA5)]">
           Build surveys to measure user satisfaction and feedback.{' '}
-          <button type="button" onClick={() => toast.success('Opening the docs')} className="inline-flex items-center gap-1 text-[13px] font-medium text-[#3D8BD0] hover:underline">
+          <button type="button" onClick={() => toast.success('Opening the docs')} className="inline-flex items-center gap-1 text-[13px] font-medium text-[color:var(--page-link-color,#3D8BD0)] hover:underline">
             View Docs <ExternalLink size={12} />
           </button>
         </p>
@@ -232,10 +232,10 @@ export function AdminUserSurveyModule() {
       <div className="mb-3 flex flex-wrap items-center gap-3">
         <ViewMenu view={view} onView={pickView} pinned={pinned} onPin={togglePin} />
         <div className="relative w-[280px]">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-[#9ca3af]" size={15} />
+          <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-[color:var(--detail-text-faint,#9ca3af)]" size={15} />
           <input value={search} onChange={(e) => { setSearch(e.target.value); setPage(1); }} placeholder="Search" className={inputCls} />
           {search && (
-            <button type="button" onClick={() => { setSearch(''); setPage(1); }} className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#9ca3af] hover:text-[#364658]"><X size={15} /></button>
+            <button type="button" onClick={() => { setSearch(''); setPage(1); }} className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[color:var(--detail-text-faint,#9ca3af)] hover:text-[color:var(--detail-text,#364658)]"><X size={15} /></button>
           )}
         </div>
 
@@ -249,14 +249,14 @@ export function AdminUserSurveyModule() {
           <button
             type="button"
             onClick={() => setImporting(true)}
-            className="inline-flex h-9 items-center gap-1.5 rounded border border-[#d1d5db] bg-white px-3.5 text-[13px] font-medium text-[#364658] transition-colors hover:bg-[#F9FAFB]"
+            className="inline-flex h-9 items-center gap-1.5 rounded border border-[color:var(--detail-border,#d1d5db)] bg-[color:var(--page-background-color,#fff)] px-3.5 text-[13px] font-medium text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F9FAFB)]"
           >
             <Upload size={15} /> Import
           </button>
           <button
             type="button"
             onClick={() => setCreating(true)}
-            className="inline-flex h-9 items-center gap-1.5 rounded bg-[#3D8BD0] px-4 text-[13px] font-medium text-white transition-colors hover:bg-[#3478B5]"
+            className="inline-flex h-9 items-center gap-1.5 rounded bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] px-4 text-[13px] font-medium text-[color:var(--on-fill,#fff)] transition-colors hover:bg-[color:var(--primary-button-hover-bg,#3478B5)] hover:[--on-fill:var(--primary-button-text,#fff)]"
           >
             <Plus size={15} /> Create User Survey
           </button>
@@ -268,18 +268,18 @@ export function AdminUserSurveyModule() {
         <div className="mb-3 flex flex-wrap items-center gap-2">
           <Tooltip>
             <TooltipTrigger asChild>
-              <button type="button" onClick={() => setDefaultView(view.id)} className="flex size-6 items-center justify-center rounded transition-colors hover:bg-[#F3F4F6]">
-                <Star size={15} className={defaultView === view.id ? 'fill-[#F59E0B] text-[#F59E0B]' : 'text-[#9CA3AF]'} />
+              <button type="button" onClick={() => setDefaultView(view.id)} className="flex size-6 items-center justify-center rounded transition-colors hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)]">
+                <Star size={15} className={defaultView === view.id ? 'fill-[color:var(--yellow-60,#F59E0B)] text-[color:var(--yellow-60,#F59E0B)]' : 'text-[color:var(--detail-text-faint,#9CA3AF)]'} />
               </button>
             </TooltipTrigger>
             <TooltipContent>{defaultView === view.id ? 'Default view' : 'Set as default view'}</TooltipContent>
           </Tooltip>
-          <span className="inline-flex items-center gap-1.5 rounded bg-[#EEF2F6] py-1 pl-2.5 pr-1.5 text-[12px] text-[#364658]">
+          <span className="inline-flex items-center gap-1.5 rounded bg-[color:var(--detail-segment-active-bg,#EEF2F6)] py-1 pl-2.5 pr-1.5 text-[12px] text-[color:var(--detail-text,#364658)]">
             {view.chip}
             <button
               type="button"
               onClick={() => pickView(SURVEY_VIEWS.find((v) => v.id === 'all')!)}
-              className="flex size-4 items-center justify-center rounded-full text-[#7B8FA5] transition-colors hover:bg-white hover:text-[#364658]"
+              className="flex size-4 items-center justify-center rounded-full text-[color:var(--detail-text-muted,#7B8FA5)] transition-colors hover:bg-[color:var(--page-background-color,#fff)] hover:text-[color:var(--detail-text,#364658)]"
             ><X size={12} /></button>
           </span>
         </div>
@@ -288,50 +288,50 @@ export function AdminUserSurveyModule() {
       {/* -mx-4 cancels the page gutter, so every rule runs end to end across the pane. */}
       <div className="-mx-4 overflow-x-auto">
         <table className="w-full min-w-[1100px] leading-5">
-          <thead className="border-b border-[#e5e7eb]">
+          <thead className="border-b border-[color:var(--detail-border,#e5e7eb)]">
             <tr>
               {['ID', 'Name', 'Status', 'Start Date', 'End Date', 'Owner', 'Service Catalog'].map((h) => (
-                <th key={h} className="whitespace-nowrap px-4 py-2.5 text-left text-[12px] font-semibold tracking-wider text-[#364658]">{h}</th>
+                <th key={h} className="whitespace-nowrap px-4 py-2.5 text-left text-[12px] font-semibold tracking-wider text-[color:var(--detail-text,#364658)]">{h}</th>
               ))}
             </tr>
           </thead>
-          <tbody className="divide-y divide-[#e5e7eb] bg-white">
+          <tbody className="divide-y divide-[color:var(--detail-border,#e5e7eb)] bg-[color:var(--page-background-color,#fff)]">
             {pageRows.length === 0 ? (
-              <tr><td colSpan={7} className="px-4 py-12 text-center text-[13px] text-[#9CA3AF]">
+              <tr><td colSpan={7} className="px-4 py-12 text-center text-[13px] text-[color:var(--detail-text-faint,#9CA3AF)]">
                 {search ? 'No surveys match your search.' : `No surveys in “${view.label}”.`}
               </td></tr>
             ) : pageRows.map((s) => (
-              <tr key={s.id} className="transition-colors hover:bg-[#f9fafb]">
+              <tr key={s.id} className="transition-colors hover:bg-[color:var(--detail-surface,#f9fafb)]">
                 <td className="whitespace-nowrap px-4 py-3">
-                  <span className="rounded bg-[#e8f4fd] px-1.5 py-0.5 text-[12px] font-medium text-[#3D8BD0]">{s.id}</span>
+                  <span className="rounded bg-[color:var(--detail-pill-bg,#e8f4fd)] px-1.5 py-0.5 text-[12px] font-medium text-[color:var(--detail-accent,#3D8BD0)]">{s.id}</span>
                 </td>
                 <td className="px-4 py-3">
                   <button
                     type="button"
                     onClick={() => toast(`Opening “${s.name}”`)}
                     title={s.name}
-                    className="block max-w-[280px] truncate text-left text-[13px] font-medium text-[#364658] hover:text-[#3D8BD0]"
+                    className="block max-w-[280px] truncate text-left text-[13px] font-medium text-[color:var(--detail-text,#364658)] hover:text-[color:var(--detail-accent,#3D8BD0)]"
                   >{s.name}</button>
                 </td>
                 <td className="whitespace-nowrap px-4 py-3">
                   <span className={`rounded-sm px-2 py-0.5 text-[12px] font-medium ${STATUS_TONE[s.status]}`}>{s.status}</span>
                 </td>
-                <td className="whitespace-nowrap px-4 py-3 text-[13px] text-[#364658]">{fmt(s.start)}</td>
-                <td className="whitespace-nowrap px-4 py-3 text-[13px] text-[#364658]">{fmt(s.end)}</td>
+                <td className="whitespace-nowrap px-4 py-3 text-[13px] text-[color:var(--detail-text,#364658)]">{fmt(s.start)}</td>
+                <td className="whitespace-nowrap px-4 py-3 text-[13px] text-[color:var(--detail-text,#364658)]">{fmt(s.end)}</td>
                 <td className="whitespace-nowrap px-4 py-3">
                   {s.owner ? (
-                    <span className="inline-flex max-w-[180px] items-center gap-2 text-[13px] text-[#364658]">
-                      <span className="flex size-6 flex-shrink-0 items-center justify-center rounded-full text-[10px] font-semibold text-white" style={{ backgroundColor: toneFor(s.owner) }}>{initials(s.owner)}</span>
+                    <span className="inline-flex max-w-[180px] items-center gap-2 text-[13px] text-[color:var(--detail-text,#364658)]">
+                      <span className="flex size-6 flex-shrink-0 items-center justify-center rounded-full text-[10px] font-semibold text-[color:var(--on-fill,#fff)]" style={{ backgroundColor: toneFor(s.owner) }}>{initials(s.owner)}</span>
                       <span className="truncate">{s.owner}</span>
                     </span>
                   ) : (
-                    <span className="inline-flex items-center gap-2 text-[13px] text-[#9CA3AF]">
-                      <span className="flex size-6 items-center justify-center rounded-full bg-[#F1F5F9] text-[#94A3B8]"><User size={13} /></span>
+                    <span className="inline-flex items-center gap-2 text-[13px] text-[color:var(--detail-text-faint,#9CA3AF)]">
+                      <span className="flex size-6 items-center justify-center rounded-full bg-[color:var(--detail-segment-active-bg,#F1F5F9)] text-[color:var(--detail-text-faint,#94A3B8)]"><User size={13} /></span>
                       Unassigned
                     </span>
                   )}
                 </td>
-                <td className="whitespace-nowrap px-4 py-3 text-[13px] text-[#364658]">{s.catalog ?? <span className="text-[#9CA3AF]">—</span>}</td>
+                <td className="whitespace-nowrap px-4 py-3 text-[13px] text-[color:var(--detail-text,#364658)]">{s.catalog ?? <span className="text-[color:var(--detail-text-faint,#9CA3AF)]">—</span>}</td>
               </tr>
             ))}
           </tbody>

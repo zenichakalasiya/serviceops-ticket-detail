@@ -13,7 +13,7 @@ import type { ActiveFilter, FilterField } from './globalSearchFilters';
  * chip that looks like it affects everything — hidden scope is the main way a filter UI misleads.
  */
 
-const POP = 'absolute z-[60] mt-1 rounded-lg border border-[#DFE5ED] bg-white shadow-lg';
+const POP = 'absolute z-[60] mt-1 rounded-lg border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--dropdown-background,#fff)] shadow-lg';
 
 /** Dismisses a popup on outside click and on Escape, without stealing Escape from the overlay
  *  when nothing is open. */
@@ -61,19 +61,19 @@ function ValuePicker({ group, field, values, hits, onChange, onClose }: {
             key={p}
             onClick={() => toggle(p)}
             className={`flex w-full items-center justify-between rounded px-2.5 py-1.5 text-left text-[13px] transition-colors ${
-              values.includes(p) ? 'bg-[#F5FAFF] font-medium text-[#3D8BD0]' : 'text-[#364658] hover:bg-[#F9FAFB]'
+              values.includes(p) ? 'bg-[color:var(--detail-surface,#F5FAFF)] font-medium text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text,#364658)] hover:bg-[color:var(--detail-surface,#F9FAFB)]'
             }`}
           >
             {p}
-            {values.includes(p) && <Check size={14} className="text-[#3D8BD0]" />}
+            {values.includes(p) && <Check size={14} className="text-[color:var(--detail-accent,#3D8BD0)]" />}
           </button>
         ))}
-        <div className="mt-1 border-t border-[#F0F2F5] px-2.5 pb-1 pt-2">
-          <div className="mb-1.5 text-[11px] font-semibold uppercase tracking-wide text-[#9CA3AF]">Custom range</div>
+        <div className="mt-1 border-t border-[color:var(--detail-border-soft,#F0F2F5)] px-2.5 pb-1 pt-2">
+          <div className="mb-1.5 text-[11px] font-semibold uppercase tracking-wide text-[color:var(--detail-text-faint,#9CA3AF)]">Custom range</div>
           <div className="flex items-center gap-1.5">
-            <input type="date" value={customFrom} onChange={(e) => setCustomFrom(e.target.value)} className="h-8 min-w-0 flex-1 rounded border border-[#DFE5ED] px-2 text-[12px] text-[#364658] focus:border-[#3D8BD0] focus:outline-none" />
-            <span className="text-[12px] text-[#9CA3AF]">to</span>
-            <input type="date" value={customTo} onChange={(e) => setCustomTo(e.target.value)} className="h-8 min-w-0 flex-1 rounded border border-[#DFE5ED] px-2 text-[12px] text-[#364658] focus:border-[#3D8BD0] focus:outline-none" />
+            <input type="date" value={customFrom} onChange={(e) => setCustomFrom(e.target.value)} className="h-8 min-w-0 flex-1 rounded border border-[color:var(--detail-border,#DFE5ED)] px-2 text-[12px] text-[color:var(--detail-text,#364658)] focus:border-[color:var(--detail-accent,#3D8BD0)] focus:outline-none" />
+            <span className="text-[12px] text-[color:var(--detail-text-faint,#9CA3AF)]">to</span>
+            <input type="date" value={customTo} onChange={(e) => setCustomTo(e.target.value)} className="h-8 min-w-0 flex-1 rounded border border-[color:var(--detail-border,#DFE5ED)] px-2 text-[12px] text-[color:var(--detail-text,#364658)] focus:border-[color:var(--detail-accent,#3D8BD0)] focus:outline-none" />
           </div>
           <button
             disabled={!customFrom && !customTo}
@@ -81,7 +81,7 @@ function ValuePicker({ group, field, values, hits, onChange, onClose }: {
               onChange([...values.filter((v) => !v.startsWith('custom:')), `custom:${customFrom}..${customTo}`]);
               onClose();
             }}
-            className="mt-2 h-7 w-full rounded bg-[#3D8BD0] text-[12px] font-medium text-white transition-colors hover:bg-[#3479b5] disabled:cursor-not-allowed disabled:bg-[#CBD5E1]"
+            className="mt-2 h-7 w-full rounded bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] text-[12px] font-medium text-[color:var(--on-fill,#fff)] transition-colors hover:bg-[color:var(--primary-button-hover-bg,#3479b5)] hover:[--on-fill:var(--primary-button-text,#fff)] disabled:cursor-not-allowed disabled:bg-[color:var(--border-color-hover,#CBD5E1)]"
           >
             {custom ? 'Update range' : 'Apply range'}
           </button>
@@ -99,12 +99,12 @@ function ValuePicker({ group, field, values, hits, onChange, onClose }: {
           onChange={(e) => setQ(e.target.value)}
           onKeyDown={(e) => { if (e.key === 'Enter' && q.trim()) { onChange([q.trim()]); onClose(); } }}
           placeholder={`${field.label} contains…`}
-          className="h-8 w-full rounded border border-[#DFE5ED] px-2.5 text-[13px] text-[#364658] placeholder:text-[#9CA3AF] focus:border-[#3D8BD0] focus:outline-none"
+          className="h-8 w-full rounded border border-[color:var(--detail-border,#DFE5ED)] px-2.5 text-[13px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:border-[color:var(--detail-accent,#3D8BD0)] focus:outline-none"
         />
         <button
           disabled={!q.trim()}
           onClick={() => { onChange([q.trim()]); onClose(); }}
-          className="mt-2 h-7 w-full rounded bg-[#3D8BD0] text-[12px] font-medium text-white transition-colors hover:bg-[#3479b5] disabled:cursor-not-allowed disabled:bg-[#CBD5E1]"
+          className="mt-2 h-7 w-full rounded bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] text-[12px] font-medium text-[color:var(--on-fill,#fff)] transition-colors hover:bg-[color:var(--primary-button-hover-bg,#3479b5)] hover:[--on-fill:var(--primary-button-text,#fff)] disabled:cursor-not-allowed disabled:bg-[color:var(--border-color-hover,#CBD5E1)]"
         >
           Apply
         </button>
@@ -118,15 +118,15 @@ function ValuePicker({ group, field, values, hits, onChange, onClose }: {
   return (
     <div className={`${POP} left-0 w-[248px]`}>
       {options.length > 6 && (
-        <div className="border-b border-[#F0F2F5] p-1.5">
+        <div className="border-b border-[color:var(--detail-border-soft,#F0F2F5)] p-1.5">
           <div className="relative">
-            <Search size={13} className="absolute left-2 top-1/2 -translate-y-1/2 text-[#9CA3AF]" />
+            <Search size={13} className="absolute left-2 top-1/2 -translate-y-1/2 text-[color:var(--detail-text-faint,#9CA3AF)]" />
             <input
               ref={inputRef}
               value={q}
               onChange={(e) => setQ(e.target.value)}
               placeholder={field.kind === 'person' ? 'Search people…' : 'Search…'}
-              className="h-7 w-full rounded border border-[#DFE5ED] pl-7 pr-2 text-[12px] text-[#364658] placeholder:text-[#9CA3AF] focus:border-[#3D8BD0] focus:outline-none"
+              className="h-7 w-full rounded border border-[color:var(--detail-border,#DFE5ED)] pl-7 pr-2 text-[12px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:border-[color:var(--detail-accent,#3D8BD0)] focus:outline-none"
             />
           </div>
         </div>
@@ -140,23 +140,23 @@ function ValuePicker({ group, field, values, hits, onChange, onClose }: {
               key={o}
               onClick={() => toggle(o)}
               className={`flex w-full items-center gap-2 rounded px-2 py-1.5 text-left text-[13px] transition-colors ${
-                on ? 'bg-[#F5FAFF] font-medium text-[#3D8BD0]' : 'text-[#364658] hover:bg-[#F9FAFB]'
+                on ? 'bg-[color:var(--detail-surface,#F5FAFF)] font-medium text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text,#364658)] hover:bg-[color:var(--detail-surface,#F9FAFB)]'
               }`}
             >
-              <span className={`flex size-4 flex-shrink-0 items-center justify-center rounded-[3px] border ${on ? 'border-[#3D8BD0] bg-[#3D8BD0] text-white' : 'border-[#CBD5E1]'}`}>
+              <span className={`flex size-4 flex-shrink-0 items-center justify-center rounded-[3px] border ${on ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] text-[color:var(--on-fill,#fff)]' : 'border-[color:var(--detail-border,#CBD5E1)]'}`}>
                 {on && <Check size={11} strokeWidth={3} />}
               </span>
               {field.dots?.[o] && <span className="size-1.5 flex-shrink-0 rounded-full" style={{ backgroundColor: field.dots[o] }} />}
-              <span className="truncate">{o}{isMe && <span className="ml-1 text-[#7B8FA5]">(Me)</span>}</span>
+              <span className="truncate">{o}{isMe && <span className="ml-1 text-[color:var(--detail-text-muted,#7B8FA5)]">(Me)</span>}</span>
             </button>
           );
         })}
-        {!shown.length && <div className="px-2 py-3 text-center text-[12px] text-[#9CA3AF]">No matching values</div>}
+        {!shown.length && <div className="px-2 py-3 text-center text-[12px] text-[color:var(--detail-text-faint,#9CA3AF)]">No matching values</div>}
       </div>
       {values.length > 0 && (
-        <div className="flex items-center justify-between border-t border-[#F0F2F5] px-2.5 py-1.5">
-          <button onClick={() => onChange([])} className="text-[12px] text-[#7B8FA5] transition-colors hover:text-[#DC2626]">Clear</button>
-          <button onClick={onClose} className="text-[12px] font-medium text-[#3D8BD0]">Done</button>
+        <div className="flex items-center justify-between border-t border-[color:var(--detail-border-soft,#F0F2F5)] px-2.5 py-1.5">
+          <button onClick={() => onChange([])} className="text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)] transition-colors hover:text-[color:var(--detail-tag-danger-text,#DC2626)]">Clear</button>
+          <button onClick={onClose} className="text-[12px] font-medium text-[color:var(--page-link-color,#3D8BD0)]">Done</button>
         </div>
       )}
     </div>
@@ -207,22 +207,22 @@ function Tier2Picker({ group, active, onPick, onClose }: {
         else if (e.key === 'Enter') { e.preventDefault(); const f = flat[cursor]; if (f) { onPick(f.id); onClose(); } }
       }}
     >
-      <div className="border-b border-[#F0F2F5] p-1.5">
+      <div className="border-b border-[color:var(--detail-border-soft,#F0F2F5)] p-1.5">
         <div className="relative">
-          <Search size={13} className="absolute left-2 top-1/2 -translate-y-1/2 text-[#9CA3AF]" />
+          <Search size={13} className="absolute left-2 top-1/2 -translate-y-1/2 text-[color:var(--detail-text-faint,#9CA3AF)]" />
           <input
             ref={inputRef}
             value={q}
             onChange={(e) => setQ(e.target.value)}
             placeholder="Search filters..."
-            className="h-7 w-full rounded border border-[#DFE5ED] pl-7 pr-2 text-[12px] text-[#364658] placeholder:text-[#9CA3AF] focus:border-[#3D8BD0] focus:outline-none"
+            className="h-7 w-full rounded border border-[color:var(--detail-border,#DFE5ED)] pl-7 pr-2 text-[12px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:border-[color:var(--detail-accent,#3D8BD0)] focus:outline-none"
           />
         </div>
       </div>
       <div className="max-h-[300px] overflow-y-auto p-1.5">
         {sections.map((s) => (
           <div key={s.key}>
-            <div className="px-2 pb-1 pt-1.5 text-[10px] font-semibold uppercase tracking-wide text-[#9CA3AF]">
+            <div className="px-2 pb-1 pt-1.5 text-[10px] font-semibold uppercase tracking-wide text-[color:var(--detail-text-faint,#9CA3AF)]">
               {SECTION_LABEL[s.key]}
             </div>
             {s.fields.map((f) => {
@@ -234,17 +234,17 @@ function Tier2Picker({ group, active, onPick, onClose }: {
                   onMouseMove={() => setCursor(i)}
                   onClick={() => { onPick(f.id); onClose(); }}
                   className={`flex w-full items-center justify-between gap-2 rounded px-2 py-1.5 text-left text-[13px] transition-colors ${
-                    i === cursor ? 'bg-[#EBF5FF]' : 'hover:bg-[#F9FAFB]'
-                  } ${on ? 'text-[#3D8BD0]' : 'text-[#364658]'}`}
+                    i === cursor ? 'bg-[color:var(--detail-pill-bg,#EBF5FF)]' : 'hover:bg-[color:var(--detail-surface,#F9FAFB)]'
+                  } ${on ? 'text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text,#364658)]'}`}
                 >
                   <span className="truncate">{f.label}</span>
-                  {on && <Check size={14} className="flex-shrink-0 text-[#3D8BD0]" />}
+                  {on && <Check size={14} className="flex-shrink-0 text-[color:var(--detail-accent,#3D8BD0)]" />}
                 </button>
               );
             })}
           </div>
         ))}
-        {!flat.length && <div className="px-2 py-4 text-center text-[12px] text-[#9CA3AF]">No filter matches “{q}”</div>}
+        {!flat.length && <div className="px-2 py-4 text-center text-[12px] text-[color:var(--detail-text-faint,#9CA3AF)]">No filter matches “{q}”</div>}
       </div>
     </div>
   );
@@ -293,21 +293,21 @@ export function GroupFilterBar({ group, filters, hits, expanded, onToggleExpande
     return (
       <div key={fieldId} className="relative">
         <div className={`flex items-center rounded border transition-colors ${
-          on ? 'border-[#3D8BD0] bg-[#EBF5FF]' : 'border-[#DFE5ED] bg-white hover:border-[#3D8BD0]'
+          on ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--detail-pill-bg,#EBF5FF)]' : 'border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] hover:border-[color:var(--detail-accent,#3D8BD0)]'
         }`}>
           <button
             title={chipLabel(field, values)}
             onClick={() => setOpenField(openField === fieldId ? null : fieldId)}
-            className={`flex max-w-[190px] items-center gap-1 py-0.5 pl-2 text-[12px] ${on ? 'pr-1 font-medium text-[#3D8BD0]' : 'pr-2 text-[#64748B]'}`}
+            className={`flex max-w-[190px] items-center gap-1 py-0.5 pl-2 text-[12px] ${on ? 'pr-1 font-medium text-[color:var(--detail-accent,#3D8BD0)]' : 'pr-2 text-[color:var(--detail-text-secondary,#64748B)]'}`}
           >
             <span className="truncate">{chipLabel(field, values)}</span>
-            {!on && <ChevronDown size={11} className="flex-shrink-0 text-[#9CA3AF]" />}
+            {!on && <ChevronDown size={11} className="flex-shrink-0 text-[color:var(--detail-text-faint,#9CA3AF)]" />}
           </button>
           {on && (
             <button
               aria-label={`Remove ${field.label} filter`}
               onClick={() => remove(fieldId)}
-              className="flex size-5 flex-shrink-0 items-center justify-center rounded-r text-[#3D8BD0] transition-colors hover:bg-[#DBEAFE]"
+              className="flex size-5 flex-shrink-0 items-center justify-center rounded-r text-[color:var(--page-link-color,#3D8BD0)] transition-colors hover:bg-[color:var(--neutral-lighter,#DBEAFE)]"
             >
               <X size={11} />
             </button>
@@ -339,7 +339,7 @@ export function GroupFilterBar({ group, filters, hits, expanded, onToggleExpande
         <button
           onClick={onToggleExpanded}
           className={`flex items-center gap-1 rounded px-1.5 py-0.5 text-[12px] transition-colors ${
-            active.length ? 'text-[#3D8BD0] hover:bg-[#EBF5FF]' : 'text-[#7B8FA5] hover:bg-[#F3F4F6]'
+            active.length ? 'text-[color:var(--detail-accent,#3D8BD0)] hover:bg-[color:var(--detail-pill-bg,#EBF5FF)]' : 'text-[color:var(--detail-text-muted,#7B8FA5)] hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)]'
           }`}
         >
           <SlidersHorizontal size={11} />
@@ -348,7 +348,7 @@ export function GroupFilterBar({ group, filters, hits, expanded, onToggleExpande
         {active.length > 0 && (
           <button
             onClick={() => onChange([], { cleared: true })}
-            className="rounded px-1.5 py-0.5 text-[12px] text-[#7B8FA5] transition-colors hover:bg-[#F3F4F6] hover:text-[#DC2626]"
+            className="rounded px-1.5 py-0.5 text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)] transition-colors hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)] hover:text-[color:var(--detail-tag-danger-text,#DC2626)]"
           >
             Clear
           </button>
@@ -358,15 +358,15 @@ export function GroupFilterBar({ group, filters, hits, expanded, onToggleExpande
   }
 
   return (
-    <div className="mx-3 mb-1.5 rounded border border-[#EEF2F6] bg-[#FCFDFE] px-2.5 py-2">
+    <div className="mx-3 mb-1.5 rounded border border-[color:var(--detail-border-soft,#EEF2F6)] bg-[color:var(--detail-surface,#FCFDFE)] px-2.5 py-2">
       <div className="mb-1.5 flex items-center justify-between">
         {/* Scope is stated, never implied — these filters affect this group and nothing else. */}
-        <span className="text-[11px] font-medium text-[#7B8FA5]">{group} filters</span>
+        <span className="text-[11px] font-medium text-[color:var(--detail-text-muted,#7B8FA5)]">{group} filters</span>
         <div className="flex items-center gap-1">
           {active.length > 0 && (
             <button
               onClick={() => onChange([], { cleared: true })}
-              className="rounded px-1.5 py-0.5 text-[11px] text-[#7B8FA5] transition-colors hover:bg-[#F3F4F6] hover:text-[#DC2626]"
+              className="rounded px-1.5 py-0.5 text-[11px] text-[color:var(--detail-text-muted,#7B8FA5)] transition-colors hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)] hover:text-[color:var(--detail-tag-danger-text,#DC2626)]"
             >
               Clear all
             </button>
@@ -374,7 +374,7 @@ export function GroupFilterBar({ group, filters, hits, expanded, onToggleExpande
           <button
             onClick={onToggleExpanded}
             aria-label="Hide filters"
-            className="flex size-5 items-center justify-center rounded text-[#9CA3AF] transition-colors hover:bg-[#F3F4F6] hover:text-[#364658]"
+            className="flex size-5 items-center justify-center rounded text-[color:var(--detail-text-faint,#9CA3AF)] transition-colors hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)] hover:text-[color:var(--detail-text,#364658)]"
           >
             <X size={12} />
           </button>
@@ -385,7 +385,7 @@ export function GroupFilterBar({ group, filters, hits, expanded, onToggleExpande
         <div className="relative">
           <button
             onClick={() => setShowPicker((v) => !v)}
-            className="flex items-center gap-1 rounded border border-dashed border-[#CBD5E1] px-2 py-0.5 text-[12px] text-[#64748B] transition-colors hover:border-[#3D8BD0] hover:text-[#3D8BD0]"
+            className="flex items-center gap-1 rounded border border-dashed border-[color:var(--detail-border,#CBD5E1)] px-2 py-0.5 text-[12px] text-[color:var(--detail-text-secondary,#64748B)] transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)] hover:text-[color:var(--detail-accent,#3D8BD0)]"
           >
             <Plus size={11} /> Filter
           </button>

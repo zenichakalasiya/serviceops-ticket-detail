@@ -108,10 +108,10 @@ export function ColumnFilterSearch<T>({ rows, fields, query, onQuery, conditions
   const vq = valueQ.trim().toLowerCase();
   const values = step?.field ? valuesFor(step.field).filter((v) => !vq || v.toLowerCase().includes(vq)) : [];
 
-  const head = 'px-3 pb-1 pt-2 text-[11px] font-semibold uppercase tracking-wide text-[#7B8FA5]';
-  const item = 'flex w-full items-center justify-between gap-2 px-3 py-2 text-left text-[13px] text-[#364658] transition-colors hover:bg-[#F9FAFB]';
+  const head = 'px-3 pb-1 pt-2 text-[11px] font-semibold uppercase tracking-wide text-[color:var(--detail-text-muted,#7B8FA5)]';
+  const item = 'flex w-full items-center justify-between gap-2 px-3 py-2 text-left text-[13px] text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F9FAFB)]';
   const back = (to: Step) => (
-    <button type="button" onClick={() => setStep(to)} className="flex size-5 items-center justify-center rounded text-[#7B8FA5] hover:bg-[#EEF2F6] hover:text-[#364658]" title="Back"><ChevronLeft size={14} /></button>
+    <button type="button" onClick={() => setStep(to)} className="flex size-5 items-center justify-center rounded text-[color:var(--detail-text-muted,#7B8FA5)] hover:bg-[color:var(--detail-segment-active-bg,#EEF2F6)] hover:text-[color:var(--detail-text,#364658)]" title="Back"><ChevronLeft size={14} /></button>
   );
 
   return (
@@ -119,22 +119,22 @@ export function ColumnFilterSearch<T>({ rows, fields, query, onQuery, conditions
       <div
         ref={boxRef}
         onClick={() => { inputRef.current?.focus(); if (!step && !query) setStep({}); }}
-        className={`flex min-h-8 w-full cursor-text flex-wrap items-center gap-1.5 rounded border bg-white px-2.5 py-1 transition-colors ${step ? 'border-[#3D8BD0] ring-1 ring-[#3D8BD0]' : 'border-[#d1d5db]'}`}
+        className={`flex min-h-8 w-full cursor-text flex-wrap items-center gap-1.5 rounded border bg-[color:var(--page-background-color,#fff)] px-2.5 py-1 transition-colors ${step ? 'border-[color:var(--detail-accent,#3D8BD0)] ring-1 ring-[color:var(--detail-accent,#3D8BD0)]' : 'border-[color:var(--detail-border,#d1d5db)]'}`}
       >
-        <Search size={14} className="flex-shrink-0 text-[#9ca3af]" />
+        <Search size={14} className="flex-shrink-0 text-[color:var(--detail-text-faint,#9ca3af)]" />
         {conditions.map((c, i) => (
-          <span key={i} className="inline-flex items-center gap-1 rounded-sm bg-[#EBF5FF] px-1.5 py-0.5 text-[12px] text-[#3D8BD0]">
+          <span key={i} className="inline-flex items-center gap-1 rounded-sm bg-[color:var(--detail-pill-bg,#EBF5FF)] px-1.5 py-0.5 text-[12px] text-[color:var(--detail-accent,#3D8BD0)]">
             <span className="font-medium">{c.field}</span>
-            <span className="text-[#7B8FA5]">{c.op}</span>
+            <span className="text-[color:var(--detail-text-muted,#7B8FA5)]">{c.op}</span>
             <span className="font-medium">{c.value}</span>
-            <button type="button" title="Remove" onClick={(e) => { e.stopPropagation(); onConditions(conditions.filter((_, j) => j !== i)); }} className="text-[#3D8BD0]/70 hover:text-[#DC2626]"><X size={12} /></button>
+            <button type="button" title="Remove" onClick={(e) => { e.stopPropagation(); onConditions(conditions.filter((_, j) => j !== i)); }} className="text-[color:var(--page-link-color,#3D8BD0)]/70 hover:text-[color:var(--detail-tag-danger-text,#DC2626)]"><X size={12} /></button>
           </span>
         ))}
         {step?.field && (
-          <span className="inline-flex items-center gap-1 text-[13px] text-[#364658]">
+          <span className="inline-flex items-center gap-1 text-[13px] text-[color:var(--detail-text,#364658)]">
             <span className="font-medium">{step.field}</span>
-            <ChevronRight size={13} className="text-[#9CA3AF]" />
-            {step.op && <><span className="text-[#7B8FA5]">{step.op}</span><ChevronRight size={13} className="text-[#9CA3AF]" /></>}
+            <ChevronRight size={13} className="text-[color:var(--detail-text-faint,#9CA3AF)]" />
+            {step.op && <><span className="text-[color:var(--detail-text-muted,#7B8FA5)]">{step.op}</span><ChevronRight size={13} className="text-[color:var(--detail-text-faint,#9CA3AF)]" /></>}
           </span>
         )}
         <input
@@ -144,21 +144,21 @@ export function ColumnFilterSearch<T>({ rows, fields, query, onQuery, conditions
           onChange={(e) => { onQuery(e.target.value); if (e.target.value) { setStep(null); setValueQ(''); } }}
           onKeyDown={(e) => { if (e.key === 'Backspace' && !query && conditions.length) onConditions(conditions.slice(0, -1)); }}
           placeholder={conditions.length || step?.field ? '' : placeholder}
-          className="min-w-[80px] flex-1 bg-transparent text-[13px] text-[#364658] outline-none placeholder:text-[#9ca3af]"
+          className="min-w-[80px] flex-1 bg-transparent text-[13px] text-[color:var(--detail-text,#364658)] outline-none placeholder:text-[color:var(--detail-text-faint,#9ca3af)]"
         />
         {(query || conditions.length > 0) && (
-          <button type="button" title="Clear all" onClick={(e) => { e.stopPropagation(); onQuery(''); onConditions([]); setStep(null); }} className="ml-auto flex size-5 flex-shrink-0 items-center justify-center rounded text-[#9ca3af] hover:bg-[#EEF2F6] hover:text-[#364658]"><X size={13} /></button>
+          <button type="button" title="Clear all" onClick={(e) => { e.stopPropagation(); onQuery(''); onConditions([]); setStep(null); }} className="ml-auto flex size-5 flex-shrink-0 items-center justify-center rounded text-[color:var(--detail-text-faint,#9ca3af)] hover:bg-[color:var(--detail-segment-active-bg,#EEF2F6)] hover:text-[color:var(--detail-text,#364658)]"><X size={13} /></button>
         )}
       </div>
 
       {step && pos && createPortal(
-        <div ref={menuRef} style={{ left: pos.left, top: pos.top }} className="fixed z-[10070] w-[300px] rounded-lg border border-[#DFE5ED] bg-white py-1 shadow-lg">
+        <div ref={menuRef} style={{ left: pos.left, top: pos.top }} className="fixed z-[10070] w-[300px] rounded-lg border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] py-1 shadow-lg">
           {!step.field && (
             <>
               <div className={head}>Filter by field</div>
               <div className="max-h-[320px] overflow-y-auto">
                 {fields.map((f) => (
-                  <button key={f.label} type="button" onClick={() => setStep({ field: f.label })} className={item}>{f.label}<ChevronRight size={14} className="text-[#9CA3AF]" /></button>
+                  <button key={f.label} type="button" onClick={() => setStep({ field: f.label })} className={item}>{f.label}<ChevronRight size={14} className="text-[color:var(--detail-text-faint,#9CA3AF)]" /></button>
                 ))}
               </div>
             </>
@@ -167,7 +167,7 @@ export function ColumnFilterSearch<T>({ rows, fields, query, onQuery, conditions
             <>
               <div className={`${head} flex items-center gap-1`}>{back({})}{step.field}</div>
               {OPERATORS.map((op) => (
-                <button key={op} type="button" onClick={() => { setStep({ ...step, op }); setValueQ(''); setTimeout(() => valueRef.current?.focus(), 0); }} className={item}>{op}<ChevronRight size={14} className="text-[#9CA3AF]" /></button>
+                <button key={op} type="button" onClick={() => { setStep({ ...step, op }); setValueQ(''); setTimeout(() => valueRef.current?.focus(), 0); }} className={item}>{op}<ChevronRight size={14} className="text-[color:var(--detail-text-faint,#9CA3AF)]" /></button>
               ))}
             </>
           )}
@@ -181,13 +181,13 @@ export function ColumnFilterSearch<T>({ rows, fields, query, onQuery, conditions
                   onChange={(e) => setValueQ(e.target.value)}
                   onKeyDown={(e) => { if (e.key === 'Enter') add(isListOp(step.op!) && values.length === 1 ? values[0] : valueQ); }}
                   placeholder={isListOp(step.op) ? 'Search values...' : 'Type a value, then Enter'}
-                  className="h-8 w-full rounded border border-[#E5E7EB] bg-[#F9FAFB] px-3 text-[13px] text-[#364658] placeholder:text-[#9CA3AF] focus:border-transparent focus:outline-none focus:ring-2 focus:ring-[#3D8BD0]"
+                  className="h-8 w-full rounded border border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--detail-surface,#F9FAFB)] px-3 text-[13px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:border-transparent focus:outline-none focus:ring-2 focus:ring-[color:var(--detail-accent,#3D8BD0)]"
                 />
               </div>
               {isListOp(step.op) && (
                 <div className="max-h-[240px] overflow-y-auto">
                   {values.map((v) => <button key={v} type="button" onClick={() => add(v)} className={item}><span className="truncate">{v}</span></button>)}
-                  {values.length === 0 && <div className="px-3 py-3 text-center text-[13px] text-[#9CA3AF]">No matching values</div>}
+                  {values.length === 0 && <div className="px-3 py-3 text-center text-[13px] text-[color:var(--detail-text-faint,#9CA3AF)]">No matching values</div>}
                 </div>
               )}
             </>

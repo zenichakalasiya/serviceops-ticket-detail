@@ -71,22 +71,22 @@ export function OsLifecycleCard({ osName, osVersion, wide }: { osName?: string |
      duplicate — the same date twice would read as two separate deadlines. An unannounced
      date still gets its row, saying so: "not published" is an answer, a missing row is not. */
   const milestones: { label: string; date: Date | null; color: string }[] = [
-    { label: 'Released', date: life.released, color: '#22C55E' },
-    { label: extended ? 'End of active support' : 'End of servicing', date: life.activeEnd, color: '#F59E0B' },
-    ...(extended ? [{ label: life.extendedLabel, date: life.securityEnd, color: '#DC2626' }] : []),
+    { label: 'Released', date: life.released, color: 'var(--green-50,#22C55E)' },
+    { label: extended ? 'End of active support' : 'End of servicing', date: life.activeEnd, color: 'var(--yellow-60,#F59E0B)' },
+    ...(extended ? [{ label: life.extendedLabel, date: life.securityEnd, color: 'var(--red-60,#DC2626)' }] : []),
   ];
 
   return (
-    <div className="mt-4 rounded-lg border border-[#E5E7EB] bg-white p-5">
+    <div className="mt-4 rounded-lg border border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)] p-5">
       {/* Header — the house icon-badge + title. No phase pill: the headline below already
           states the phase, in the phase's own colour, so a pill repeated it. */}
       <div className="mb-4 flex min-w-0 items-center gap-2.5">
-        <span className="flex size-7 flex-shrink-0 items-center justify-center rounded" style={{ backgroundColor: `${tone.bar}1A` }}>
+        <span className="flex size-7 flex-shrink-0 items-center justify-center rounded" style={{ backgroundColor: `color-mix(in srgb, ${tone.bar} 10%, transparent)` }}>
           <CalendarClock size={16} style={{ color: tone.bar }} />
         </span>
         <div className="min-w-0">
-          <h3 className="text-[14px] font-semibold text-[#364658]">OS Lifecycle</h3>
-          <div className="truncate text-[12px] text-[#64748B]">{life.family} · {life.release}</div>
+          <h3 className="text-[14px] font-semibold text-[color:var(--detail-text,#364658)]">OS Lifecycle</h3>
+          <div className="truncate text-[12px] text-[color:var(--detail-text-secondary,#64748B)]">{life.family} · {life.release}</div>
         </div>
       </div>
 
@@ -97,12 +97,12 @@ export function OsLifecycleCard({ osName, osVersion, wide }: { osName?: string |
         <span className="text-[15px] font-semibold" style={{ color: tone.text }}>{head.text}</span>
         {head.date && (
           <span className="flex items-baseline gap-x-1.5">
-            {head.sep && <span className="text-[13px] text-[#CBD5E1]">·</span>}
-            <span className="text-[13px] font-medium text-[#64748B]">{head.date}</span>
+            {head.sep && <span className="text-[13px] text-[color:var(--input-placeholder-color,#CBD5E1)]">·</span>}
+            <span className="text-[13px] font-medium text-[color:var(--detail-text-secondary,#64748B)]">{head.date}</span>
           </span>
         )}
       </div>
-      <p className="mt-1 text-[13px] leading-relaxed text-[#64748B]">{body}</p>
+      <p className="mt-1 text-[13px] leading-relaxed text-[color:var(--detail-text-secondary,#64748B)]">{body}</p>
 
       {/* Timeline — released → active end → security end, with today marked on it. */}
       <div className="mt-5">
@@ -114,7 +114,7 @@ export function OsLifecycleCard({ osName, osVersion, wide }: { osName?: string |
             const at = open ? todayPct * 0.78 : todayPct;
             return (
               <div
-                className="pointer-events-none absolute -top-5 z-10 text-[11px] font-medium text-[#364658]"
+                className="pointer-events-none absolute -top-5 z-10 text-[11px] font-medium text-[color:var(--detail-text,#364658)]"
                 style={{
                   left: `${at}%`,
                   transform: at < 6 ? 'translateX(0)' : at > 94 ? 'translateX(-100%)' : 'translateX(-50%)',
@@ -124,13 +124,13 @@ export function OsLifecycleCard({ osName, osVersion, wide }: { osName?: string |
               </div>
             );
           })()}
-          <div className="flex h-2 w-full overflow-hidden rounded-full bg-[#F1F5F9]">
+          <div className="flex h-2 w-full overflow-hidden rounded-full bg-[color:var(--detail-segment-active-bg,#F1F5F9)]">
             {open ? (
               <>
                 {/* Served time, then an OPEN tail: dashes rather than a solid block,
                     because a filled bar would imply a known length the vendor has not
                     given. It simply runs off the end. */}
-                <span style={{ width: `${todayPct * 0.78}%`, backgroundColor: '#22C55E' }} />
+                <span style={{ width: `${todayPct * 0.78}%`, backgroundColor: 'var(--green-50,#22C55E)' }} />
                 <span
                   className="flex-1"
                   style={{ background: 'repeating-linear-gradient(90deg, #CBD5E1 0 4px, transparent 4px 9px)' }}
@@ -139,7 +139,7 @@ export function OsLifecycleCard({ osName, osVersion, wide }: { osName?: string |
             ) : (
               <>
                 {/* Active phase. */}
-                <span style={{ width: `${activePct}%`, backgroundColor: '#22C55E' }} />
+                <span style={{ width: `${activePct}%`, backgroundColor: 'var(--green-50,#22C55E)' }} />
                 {/* Security-only tail, tinted rather than solid where it has not been
                     reached yet — the part of the life still ahead should not read as time
                     served. */}
@@ -149,7 +149,7 @@ export function OsLifecycleCard({ osName, osVersion, wide }: { osName?: string |
                     style={{
                       background: phase === 'active'
                         ? '#F59E0B33'
-                        : `linear-gradient(to right, #F59E0B 0%, #F59E0B ${frac(now.getTime(), life.activeEnd.getTime(), tEnd) * 100}%, #F59E0B33 ${frac(now.getTime(), life.activeEnd.getTime(), tEnd) * 100}%)`,
+                        : `linear-gradient(to right, var(--yellow-60,#F59E0B) 0%, var(--yellow-60,#F59E0B) ${frac(now.getTime(), life.activeEnd.getTime(), tEnd) * 100}%, #F59E0B33 ${frac(now.getTime(), life.activeEnd.getTime(), tEnd) * 100}%)`,
                     }}
                   />
                 )}
@@ -159,12 +159,12 @@ export function OsLifecycleCard({ osName, osVersion, wide }: { osName?: string |
           {/* The marker itself — a hairline through the bar at today's position. */}
           {phase !== 'eol' && (
             <span
-              className="pointer-events-none absolute top-0 h-2 w-px bg-[#364658]"
+              className="pointer-events-none absolute top-0 h-2 w-px bg-[color:var(--tooltip-background-color,#364658)]"
               style={{ left: `${open ? todayPct * 0.78 : todayPct}%` }}
             />
           )}
         </div>
-        <div className="mt-1.5 flex items-center justify-between text-[11px] text-[#94A3B8]">
+        <div className="mt-1.5 flex items-center justify-between text-[11px] text-[color:var(--detail-text-faint,#94A3B8)]">
           <span>{fmtGridDate(life.released)}</span>
           <span>{life.securityEnd ? fmtGridDate(life.securityEnd) : 'End date not published'}</span>
         </div>
@@ -172,7 +172,7 @@ export function OsLifecycleCard({ osName, osVersion, wide }: { osName?: string |
 
       {/* Milestones. Each date carries its distance from today, because "Oct 2028" only
           means something once you know it is two years out. */}
-      <div className={`mt-5 grid ${wide ? 'grid-cols-3' : 'grid-cols-2'} gap-x-6 gap-y-4 border-t border-[#F0F2F5] pt-4`}>
+      <div className={`mt-5 grid ${wide ? 'grid-cols-3' : 'grid-cols-2'} gap-x-6 gap-y-4 border-t border-[color:var(--detail-border-soft,#F0F2F5)] pt-4`}>
         {milestones.map((m) => (
           /* The dot sits OUTSIDE the text block rather than inline with the label, so the
              date and its distance line up with the label's first letter instead of with
@@ -181,16 +181,16 @@ export function OsLifecycleCard({ osName, osVersion, wide }: { osName?: string |
           /* An unannounced milestone is greyed THROUGHOUT — dot, label and value — so the
              eye skips it rather than reading a real deadline that happens to say words. */
           <div key={m.label} className="flex min-w-0 gap-1.5">
-            <span className="mt-[5px] size-1.5 flex-shrink-0 rounded-full" style={{ backgroundColor: m.date ? m.color : '#CBD5E1' }} />
+            <span className="mt-[5px] size-1.5 flex-shrink-0 rounded-full" style={{ backgroundColor: m.date ? m.color : 'var(--border-color-hover,#CBD5E1)' }} />
             <div className="min-w-0">
-              <div className={`truncate text-[12px] ${m.date ? 'text-[#64748B]' : 'text-[#A3AEBE]'}`} title={m.label}>{m.label}</div>
+              <div className={`truncate text-[12px] ${m.date ? 'text-[color:var(--detail-text-secondary,#64748B)]' : 'text-[color:var(--detail-text-faint,#A3AEBE)]'}`} title={m.label}>{m.label}</div>
               {/* The date and its distance are ONE fact, so they sit tighter to each other
                   than to the label above. Most of the old gap was the lines' own leading
                   (a 13px line at the default 1.5 carries ~7px of it), so the line height is
                   what gets trimmed here — shaving the margin alone barely moved it. */}
               {m.date ? (
                 <>
-                  <div className="mt-1 text-[13px] font-medium leading-[1.15] text-[#364658]">{fmtGridDate(m.date)}</div>
+                  <div className="mt-1 text-[13px] font-medium leading-[1.15] text-[color:var(--detail-text,#364658)]">{fmtGridDate(m.date)}</div>
                   <Tooltip>
                     <TooltipTrigger asChild>
                       {/* `block w-fit`, not `inline-block`: an inline-block sits in an
@@ -198,7 +198,7 @@ export function OsLifecycleCard({ osName, osVersion, wide }: { osName?: string |
                           leading above it no matter what margin or line-height it carried.
                           As a block its own margin is the gap. `w-fit` keeps the tooltip's
                           hit area on the words rather than the full column. */}
-                      <span className="mt-1 block w-fit cursor-help text-[11px] leading-[1.15] text-[#94A3B8]">{relativeDay(m.date, now)}</span>
+                      <span className="mt-1 block w-fit cursor-help text-[11px] leading-[1.15] text-[color:var(--detail-text-faint,#94A3B8)]">{relativeDay(m.date, now)}</span>
                     </TooltipTrigger>
                     <TooltipContent>{m.date.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}</TooltipContent>
                   </Tooltip>
@@ -206,7 +206,7 @@ export function OsLifecycleCard({ osName, osVersion, wide }: { osName?: string |
               ) : (
                 /* No second line here: "Not published" has no distance from today to
                    report, and a dash under it would be a second way of saying nothing. */
-                <div className="mt-1 text-[13px] font-medium leading-[1.15] text-[#A3AEBE]">Not published</div>
+                <div className="mt-1 text-[13px] font-medium leading-[1.15] text-[color:var(--detail-text-faint,#A3AEBE)]">Not published</div>
               )}
             </div>
           </div>

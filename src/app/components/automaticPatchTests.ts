@@ -48,15 +48,15 @@ export const mockAutomaticPatchTests: AutomaticPatchTest[] = [
 /* ── Filter catalogue ──────────────────────────────────────────────────────── */
 
 export const APT_ENABLE_OPTIONS = [
-  { label: 'Enabled', color: '#22C55E' },
+  { label: 'Enabled', color: 'var(--green-50,#22C55E)' },
   { label: 'Disabled', color: '#94A3B8' },
 ];
 
 /* Where the schedule stands, worked out from its counts — the cut an admin makes ("what is
    still running", "what has never run") that no single stored field answers. */
 export const APT_PROGRESS_OPTIONS = [
-  { label: 'All tests passed', color: '#22C55E' },
-  { label: 'Tests pending', color: '#F59E0B' },
+  { label: 'All tests passed', color: 'var(--green-50,#22C55E)' },
+  { label: 'Tests pending', color: 'var(--yellow-60,#F59E0B)' },
   { label: 'Never run', color: '#94A3B8' },
 ];
 export const aptProgressOf = (t: AutomaticPatchTest): string => {
@@ -65,7 +65,7 @@ export const aptProgressOf = (t: AutomaticPatchTest): string => {
 };
 
 const YES_NO = [
-  { label: 'Yes', color: '#3D8BD0' },
+  { label: 'Yes', color: 'var(--detail-accent,#3D8BD0)' },
   { label: 'No', color: '#94A3B8' },
 ];
 

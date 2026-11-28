@@ -51,31 +51,31 @@ export function AdminSidebar({ active, activeCard, onSelect, onBackToApp }: Admi
   const overviewVisible = !q || 'overview'.includes(q);
 
   return (
-    <aside className="flex h-full w-[268px] flex-shrink-0 flex-col border-r border-[#e5e7eb] bg-white">
+    <aside className="flex h-full w-[268px] flex-shrink-0 flex-col border-r border-[color:var(--detail-border,#e5e7eb)] bg-[color:var(--page-background-color,#fff)]">
       {/* Back to app */}
       <button
         onClick={onBackToApp}
-        className="flex items-center gap-1.5 px-5 pt-4 text-left text-[13px] font-medium text-[#364658] transition-colors hover:text-[#3D8BD0]"
+        className="flex items-center gap-1.5 px-5 pt-4 text-left text-[13px] font-medium text-[color:var(--detail-text,#364658)] transition-colors hover:text-[color:var(--detail-accent,#3D8BD0)]"
       >
-        <ChevronLeft size={16} className="text-[#7B8FA5]" />
+        <ChevronLeft size={16} className="text-[color:var(--detail-text-muted,#7B8FA5)]" />
         Back to app
       </button>
 
       {/* Search */}
       <div className="px-4 pb-3 pt-3">
         <div className="relative">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-[#9ca3af]" size={15} />
+          <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-[color:var(--detail-text-faint,#9ca3af)]" size={15} />
           <input
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search settings..."
-            className="h-9 w-full rounded border border-[#d1d5db] bg-white pl-9 pr-8 text-[13px] text-[#364658] placeholder:text-[#9ca3af] focus:border-[#3D8BD0] focus:outline-none focus:ring-1 focus:ring-[#3D8BD0]"
+            className="h-9 w-full rounded border border-[color:var(--detail-border,#d1d5db)] bg-[color:var(--page-background-color,#fff)] pl-9 pr-8 text-[13px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9ca3af)] focus:border-[color:var(--detail-accent,#3D8BD0)] focus:outline-none focus:ring-1 focus:ring-[color:var(--detail-accent,#3D8BD0)]"
           />
           {query && (
             <button
               onClick={() => setQuery('')}
-              className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#9ca3af] transition-colors hover:text-[#364658]"
+              className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[color:var(--detail-text-faint,#9ca3af)] transition-colors hover:text-[color:var(--detail-text,#364658)]"
             ><X size={15} /></button>
           )}
         </div>
@@ -86,17 +86,17 @@ export function AdminSidebar({ active, activeCard, onSelect, onBackToApp }: Admi
           <button
             onClick={() => onSelect('Overview')}
             className={`mb-1 flex w-full items-center gap-2.5 rounded px-3 py-2 text-left text-[13px] transition-colors ${
-              active === 'Overview' ? 'bg-[#EBF5FF] font-medium text-[#3D8BD0]' : 'text-[#364658] hover:bg-[#F5F7FA]'
+              active === 'Overview' ? 'bg-[color:var(--detail-pill-bg,#EBF5FF)] font-medium text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text,#364658)] hover:bg-[color:var(--detail-surface,#F5F7FA)]'
             }`}
           >
-            <House size={16} className={active === 'Overview' ? 'text-[#3D8BD0]' : 'text-[#7B8FA5]'} />
+            <House size={16} className={active === 'Overview' ? 'text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text-muted,#7B8FA5)]'} />
             Overview
           </button>
         )}
 
         {groups.map((g) => (
           <div key={g.group} className="mt-4 first:mt-2">
-            <div className="px-3 pb-1.5 text-[11px] font-semibold uppercase tracking-wide text-[#7B8FA5]">
+            <div className="px-3 pb-1.5 text-[11px] font-semibold uppercase tracking-wide text-[color:var(--detail-text-muted,#7B8FA5)]">
               {g.group}
             </div>
             {g.items.map((title) => {
@@ -122,19 +122,19 @@ export function AdminSidebar({ active, activeCard, onSelect, onBackToApp }: Admi
                     }}
                     aria-expanded={tree ? open : undefined}
                     className={`flex w-full items-center gap-2.5 rounded px-3 py-2 text-left text-[13px] transition-colors ${
-                      isActive ? 'bg-[#EBF5FF] font-medium text-[#3D8BD0]' : 'text-[#364658] hover:bg-[#F5F7FA]'
+                      isActive ? 'bg-[color:var(--detail-pill-bg,#EBF5FF)] font-medium text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text,#364658)] hover:bg-[color:var(--detail-surface,#F5F7FA)]'
                     }`}
                   >
-                    <Icon size={16} className={`flex-shrink-0 ${isActive ? 'text-[#3D8BD0]' : 'text-[#7B8FA5]'}`} />
+                    <Icon size={16} className={`flex-shrink-0 ${isActive ? 'text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text-muted,#7B8FA5)]'}`} />
                     <span className="truncate">{title}</span>
                     {tree ? (
                       <ChevronDown
                         size={15}
-                        className={`ml-auto flex-shrink-0 text-[#9CA3AF] transition-transform ${open ? '' : '-rotate-90'}`}
+                        className={`ml-auto flex-shrink-0 text-[color:var(--detail-text-faint,#9CA3AF)] transition-transform ${open ? '' : '-rotate-90'}`}
                       />
                     ) : (
                       // Count is the honest signal of how much lives behind a row you can't open.
-                      <span className={`ml-auto flex-shrink-0 text-[11px] ${isActive ? 'text-[#3D8BD0]/70' : 'text-[#9CA3AF]'}`}>
+                      <span className={`ml-auto flex-shrink-0 text-[11px] ${isActive ? 'text-[color:var(--detail-accent,#3D8BD0)]/70' : 'text-[color:var(--detail-text-faint,#9CA3AF)]'}`}>
                         {s?.cards.length ?? 0}
                       </span>
                     )}
@@ -153,10 +153,10 @@ export function AdminSidebar({ active, activeCard, onSelect, onBackToApp }: Admi
                               <button
                                 onClick={() => onSelect(title, c.title)}
                                 className={`flex w-full items-center gap-2.5 rounded py-2 pl-9 pr-3 text-left text-[13px] transition-colors ${
-                                  on ? 'bg-[#EBF5FF] font-medium text-[#3D8BD0]' : 'text-[#364658] hover:bg-[#F5F7FA]'
+                                  on ? 'bg-[color:var(--detail-pill-bg,#EBF5FF)] font-medium text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text,#364658)] hover:bg-[color:var(--detail-surface,#F5F7FA)]'
                                 }`}
                               >
-                                <CardIcon size={15} className={`flex-shrink-0 ${on ? 'text-[#3D8BD0]' : 'text-[#7B8FA5]'}`} />
+                                <CardIcon size={15} className={`flex-shrink-0 ${on ? 'text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text-muted,#7B8FA5)]'}`} />
                                 <span className="truncate">{c.title}</span>
                               </button>
 
@@ -164,7 +164,7 @@ export function AdminSidebar({ active, activeCard, onSelect, onBackToApp }: Admi
                                   segment beside the hovered row lights up, so the row reads as
                                   belonging to the branch above it. */}
                               {!!c.children?.length && (
-                                <div className="ml-[26px] mt-0.5 space-y-0.5 border-l border-[#E5E7EB]">
+                                <div className="ml-[26px] mt-0.5 space-y-0.5 border-l border-[color:var(--detail-border,#E5E7EB)]">
                                   {c.children.map((sub) => {
                                     const subOn = active === title && activeCard === sub.title;
                                     return (
@@ -173,8 +173,8 @@ export function AdminSidebar({ active, activeCard, onSelect, onBackToApp }: Admi
                                         onClick={() => onSelect(title, sub.title)}
                                         className={`-ml-px flex w-full items-center rounded-r border-l-2 py-1.5 pl-6 pr-3 text-left text-[13px] transition-colors ${
                                           subOn
-                                            ? 'border-[#3D8BD0] bg-[#EBF5FF] font-medium text-[#3D8BD0]'
-                                            : 'border-transparent text-[#64748B] hover:border-[#3D8BD0] hover:bg-[#F5F7FA] hover:text-[#364658]'
+                                            ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--detail-pill-bg,#EBF5FF)] font-medium text-[color:var(--detail-accent,#3D8BD0)]'
+                                            : 'border-transparent text-[color:var(--detail-text-secondary,#64748B)] hover:border-[color:var(--detail-accent,#3D8BD0)] hover:bg-[color:var(--detail-surface,#F5F7FA)] hover:text-[color:var(--detail-text,#364658)]'
                                         }`}
                                       >
                                         <span className="truncate">{sub.title}</span>
@@ -195,7 +195,7 @@ export function AdminSidebar({ active, activeCard, onSelect, onBackToApp }: Admi
         ))}
 
         {groups.length === 0 && !overviewVisible && (
-          <div className="px-3 py-8 text-center text-[13px] text-[#9CA3AF]">
+          <div className="px-3 py-8 text-center text-[13px] text-[color:var(--detail-text-faint,#9CA3AF)]">
             No settings match “{query}”.
           </div>
         )}

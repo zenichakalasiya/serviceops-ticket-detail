@@ -12,6 +12,7 @@
  *   which policies and which endpoints are worst?           → policy scores · posture · top endpoints
  *   what changed since the last scan, and which rules break most? → two tables
  * Every number comes from vizSnapshot(), so the widgets always agree. */
+import { useAppPalette, useAppTheme } from './appTheme';
 import { useMemo } from 'react';
 import { Info } from 'lucide-react';
 import './dashboard/dashboard.css';
@@ -47,7 +48,7 @@ function Widget({ title, info, span, height, flush, onClick, hint, children }: {
           {info && (
             <Tooltip delayDuration={200}>
               <TooltipTrigger asChild>
-                <span className="inline-grid cursor-help place-items-center text-[#9CA3AF] hover:text-[#3D8BD0]"><Info size={13} /></span>
+                <span className="inline-grid cursor-help place-items-center text-[color:var(--detail-text-faint,#9CA3AF)] hover:text-[color:var(--detail-accent,#3D8BD0)]"><Info size={13} /></span>
               </TooltipTrigger>
               <TooltipContent className="max-w-[260px] text-wrap">{info}</TooltipContent>
             </Tooltip>
@@ -64,7 +65,7 @@ function Kpi({ value, unit, color, sub }: { value: React.ReactNode; unit?: strin
   return (
     <div className="kpi" style={{ padding: '10px 12px' }}>
       <div className="kpinum" style={{ color, fontSize: 40 }}>{value}{unit && <span className="unit">{unit}</span>}</div>
-      {sub && <div className="mt-2 text-[12px] text-[#7B8FA5]">{sub}</div>}
+      {sub && <div className="mt-2 text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">{sub}</div>}
     </div>
   );
 }
@@ -95,12 +96,12 @@ export function ComplianceVizOverview({ onOpenPolicy, onOpenEndpoint, onDrill }:
       { name: 'Compliance %', values: v.trend.map((t) => t.score) },
       { name: `Target ${TARGET_SCORE}%`, values: v.trend.map(() => TARGET_SCORE) },
     ],
-    colors: { 'Compliance %': '#3D8BD0', [`Target ${TARGET_SCORE}%`]: '#B6C0CC' },
+    colors: { 'Compliance %': 'var(--blue-50,#3D8BD0)', [`Target ${TARGET_SCORE}%`]: 'var(--indigo-40,#B6C0CC)' },
   }), [v]);
 
   const resultChart = {
     kind: 'donut', labels: ['Passed', 'Failed'], series: [{ name: 'Checks', values: [v.passed, v.failed] }],
-    colors: { Passed: '#22C55E', Failed: '#DC2626' },
+    colors: { Passed: 'var(--green-50,#22C55E)', Failed: 'var(--red-60,#DC2626)' },
   };
 
   const postureChart = useMemo(() => {
@@ -109,7 +110,7 @@ export function ComplianceVizOverview({ onOpenPolicy, onOpenEndpoint, onDrill }:
       kind: 'donut',
       labels: [...POSTURES.map((p) => p.label), 'Not reached'],
       series: [{ name: 'Endpoints', values: [...counts, notReached.length] }],
-      colors: { ...Object.fromEntries(POSTURES.map((p) => [p.label, p.color])), 'Not reached': '#94A3B8' },
+      colors: { ...Object.fromEntries(POSTURES.map((p) => [p.label, p.color])), 'Not reached': 'var(--indigo-40,#94A3B8)' },
     };
   }, [v]);
 
@@ -121,7 +122,7 @@ export function ComplianceVizOverview({ onOpenPolicy, onOpenEndpoint, onDrill }:
     kind: 'bar',
     labels: topEndpoints.map((e) => e.endpoint.hostName),
     series: [{ name: 'Failed checks', values: topEndpoints.map((e) => e.failed) }],
-    colors: { 'Failed checks': '#F97316' },
+    colors: { 'Failed checks': 'var(--orange-65,#F97316)' },
   };
 
   const newFailures = scanned.filter((e) => e.newFailures > 0).sort((a, b) => b.newFailures - a.newFailures).slice(0, TOP_N);
@@ -133,14 +134,14 @@ export function ComplianceVizOverview({ onOpenPolicy, onOpenEndpoint, onDrill }:
   const cell = ({ value }: { value: any }) => {
     if (typeof value === 'string' && ruleByName.has(value) && onDrill) {
       return (
-        <button type="button" onClick={() => onDrill({ to: 'rule', ruleId: ruleByName.get(value)! })} className="text-left text-[#364658] hover:text-[#3D8BD0] hover:underline">
+        <button type="button" onClick={() => onDrill({ to: 'rule', ruleId: ruleByName.get(value)! })} className="text-left text-[color:var(--detail-text,#364658)] hover:text-[color:var(--page-link-color,#3D8BD0)] hover:underline">
           {value}
         </button>
       );
     }
     if (typeof value === 'string' && /^EP-\d+$/.test(value)) {
       return (
-        <button type="button" onClick={() => onOpenEndpoint(value)} className="rounded bg-[#e8f4fd] px-2 py-0.5 text-[12px] font-semibold text-[#3D8BD0] hover:bg-[#d0e8f9]">
+        <button type="button" onClick={() => onOpenEndpoint(value)} className="rounded bg-[color:var(--detail-pill-bg,#e8f4fd)] px-2 py-0.5 text-[12px] font-semibold text-[color:var(--page-link-color,#3D8BD0)] hover:bg-[color:var(--neutral-lighter,#d0e8f9)]">
           {value}
         </button>
       );
@@ -157,9 +158,13 @@ export function ComplianceVizOverview({ onOpenPolicy, onOpenEndpoint, onDrill }:
   };
 
   const sevTotal = Math.max(1, v.failed);
+  /* The dashboard widgets carry their own light / dark tokens; they follow the product's theme. */
+  const appPalette = useAppPalette();
+  const appTheme = useAppTheme();
+  const dashTheme = appPalette === 'black' && appTheme === 'dark' ? 'dark' : 'light';
 
   return (
-    <div className="dash-root" data-theme="light" style={{ background: 'transparent' }}>
+    <div className="dash-root" data-theme={dashTheme} style={{ background: 'transparent' }}>
       <div className="grid grid-cols-12 gap-3 px-6 pb-8 pt-4">
         {/* ── KPIs ─────────────────────────────────────────────────────────── */}
         <Widget title="Compliance Score" span={3} onClick={drill({ to: 'policies' })} hint="Open Compliance Audit" info="Checks passed of checks run, across every endpoint every policy assessed on its last scan.">
@@ -169,10 +174,10 @@ export function ComplianceVizOverview({ onOpenPolicy, onOpenEndpoint, onDrill }:
           <Kpi value={scanned.length} sub={`of ${v.endpoints.length} in scope`} />
         </Widget>
         <Widget title="Failed Checks" span={3} onClick={drill({ to: 'policies', rules: [{ field: 'x_cpResult', condition: 'is', values: ['Non-Compliant'] }] })} hint="Open Non-Compliant policies" info="Rule checks that failed on the last scan, across every policy.">
-          <Kpi value={v.failed.toLocaleString('en-US')} color={v.failed ? '#DC2626' : undefined} sub={`of ${(v.passed + v.failed).toLocaleString('en-US')} run`} />
+          <Kpi value={v.failed.toLocaleString('en-US')} color={v.failed ? 'var(--red-60,#DC2626)' : undefined} sub={`of ${(v.passed + v.failed).toLocaleString('en-US')} run`} />
         </Widget>
         <Widget title="Endpoints Not Reached" span={3} onClick={drill({ to: 'endpoints', rules: [{ field: 'x_scanStatus', condition: 'is', values: ['Not reached'] }] })} hint="Open the endpoints not reached" info="Endpoints whose agent was offline — counted in scope, never scored.">
-          <Kpi value={notReached.length} color={notReached.length ? '#B45309' : undefined} sub={notReached.length ? notReached.slice(0, 2).map((e) => e.endpoint.hostName).join(', ') + (notReached.length > 2 ? ` +${notReached.length - 2}` : '') : 'Every agent answered'} />
+          <Kpi value={notReached.length} color={notReached.length ? 'var(--orange-80,#B45309)' : undefined} sub={notReached.length ? notReached.slice(0, 2).map((e) => e.endpoint.hostName).join(', ') + (notReached.length > 2 ? ` +${notReached.length - 2}` : '') : 'Every agent answered'} />
         </Widget>
 
         {/* ── trend + results ──────────────────────────────────────────────── */}
@@ -196,16 +201,16 @@ export function ComplianceVizOverview({ onOpenPolicy, onOpenEndpoint, onDrill }:
                   type="button"
                   title={`Open the failing ${s} rules`}
                   onClick={drill({ to: 'rules', title: `Failing ${s} Rules`, rules: [{ field: 'x_result', condition: 'is', values: ['Failing'] }, { field: 'x_severity', condition: 'is', values: [s] }] })}
-                  className="-mx-2 flex items-center gap-3 rounded px-2 py-1 text-left transition-colors hover:bg-[#F5F7FA]"
+                  className="-mx-2 flex items-center gap-3 rounded px-2 py-1 text-left transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]"
                 >
-                  <span className="flex w-[78px] items-center gap-2 text-[12px] text-[#364658]">
+                  <span className="flex w-[78px] items-center gap-2 text-[12px] text-[color:var(--detail-text,#364658)]">
                     <span className="size-2 rounded-full" style={{ backgroundColor: SEVERITY_COLOR[s] }} />{s}
                   </span>
-                  <span className="h-2 flex-1 overflow-hidden rounded-full bg-[#EEF2F6]">
+                  <span className="h-2 flex-1 overflow-hidden rounded-full bg-[color:var(--detail-segment-active-bg,#EEF2F6)]">
                     <span className="block h-full rounded-full" style={{ width: `${(n / sevTotal) * 100}%`, backgroundColor: SEVERITY_COLOR[s] }} />
                   </span>
-                  <span className="w-[34px] text-right text-[13px] font-semibold tabular-nums text-[#364658]">{n}</span>
-                  <span className="w-[34px] text-right text-[11px] tabular-nums text-[#7B8FA5]">{Math.round((n / sevTotal) * 100)}%</span>
+                  <span className="w-[34px] text-right text-[13px] font-semibold tabular-nums text-[color:var(--detail-text,#364658)]">{n}</span>
+                  <span className="w-[34px] text-right text-[11px] tabular-nums text-[color:var(--detail-text-muted,#7B8FA5)]">{Math.round((n / sevTotal) * 100)}%</span>
                 </button>
               );
             })}
@@ -218,14 +223,14 @@ export function ComplianceVizOverview({ onOpenPolicy, onOpenEndpoint, onDrill }:
                 key={s.policy.id}
                 type="button"
                 onClick={() => onOpenPolicy(s.policy.id)}
-                className="group flex flex-col gap-1 rounded px-2 py-1 text-left transition-colors hover:bg-[#F5F7FA]"
+                className="group flex flex-col gap-1 rounded px-2 py-1 text-left transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]"
               >
                 <span className="flex items-baseline gap-2 text-[12.5px]">
-                  <span className="truncate font-medium text-[#364658] group-hover:text-[#3D8BD0]">{s.policy.name}</span>
-                  <span className="flex-shrink-0 text-[11px] text-[#9CA3AF]">{s.endpoints} endpoints</span>
+                  <span className="truncate font-medium text-[color:var(--detail-text,#364658)] group-hover:text-[color:var(--detail-accent,#3D8BD0)]">{s.policy.name}</span>
+                  <span className="flex-shrink-0 text-[11px] text-[color:var(--detail-text-faint,#9CA3AF)]">{s.endpoints} endpoints</span>
                   <span className="ml-auto flex-shrink-0 font-semibold tabular-nums" style={{ color: scoreColor(s.score) }}>{s.score}%</span>
                 </span>
-                <span className="h-1.5 w-full overflow-hidden rounded-full bg-[#EEF2F6]">
+                <span className="h-1.5 w-full overflow-hidden rounded-full bg-[color:var(--detail-segment-active-bg,#EEF2F6)]">
                   <span className="block h-full rounded-full" style={{ width: `${s.score}%`, backgroundColor: scoreColor(s.score) }} />
                 </span>
               </button>

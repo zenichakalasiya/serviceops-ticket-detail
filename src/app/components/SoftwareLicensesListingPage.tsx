@@ -128,7 +128,7 @@ const buildCards = (tickets: Ticket[]): StatCard[] => {
       sub: 'allocations past purchased seats',
       hint: 'Show over-utilized licenses',
       filter: one('x_compliance', ['Over-utilized']),
-      valueColor: over > 0 ? '#B42318' : '#15803D',
+      valueColor: over > 0 ? 'var(--detail-tag-danger-text,#B42318)' : 'var(--green-70,#15803D)',
     },
     {
       label: 'Under-utilized',
@@ -136,7 +136,7 @@ const buildCards = (tickets: Ticket[]): StatCard[] => {
       sub: 'below 60% utilization',
       hint: 'Show under-utilized licenses',
       filter: one('x_compliance', ['Under-utilized']),
-      valueColor: under > 0 ? '#B45309' : undefined,
+      valueColor: under > 0 ? 'var(--orange-80,#B45309)' : undefined,
     },
     {
       label: 'Expiring soon',
@@ -144,7 +144,7 @@ const buildCards = (tickets: Ticket[]): StatCard[] => {
       sub: expired ? `within 30 days · ${expired} already expired` : 'within 30 days',
       hint: 'Show licenses expiring within 30 days',
       filter: one('x_expiryBand', ['Expiring soon']),
-      valueColor: expSoon > 0 ? '#B45309' : undefined,
+      valueColor: expSoon > 0 ? 'var(--orange-80,#B45309)' : undefined,
     },
   ];
 };
@@ -161,14 +161,14 @@ const buildDashboard = (tickets: Ticket[]): DashConfig => {
   const utilPct = purchased ? Math.min(Math.round((allocated / purchased) * 100), 100) : 0;
   return {
     tiles: [
-      { icon: KeyRound, color: '#3D8BD0', label: 'Total licenses', value: t.length, sub: 'in the estate' },
-      { icon: Users, color: '#22C55E', label: 'Purchased seats', value: purchased.toLocaleString('en-IN'), sub: `${allocated.toLocaleString('en-IN')} allocated` },
+      { icon: KeyRound, color: 'var(--blue-50,#3D8BD0)', label: 'Total licenses', value: t.length, sub: 'in the estate' },
+      { icon: Users, color: 'var(--green-50,#22C55E)', label: 'Purchased seats', value: purchased.toLocaleString('en-IN'), sub: `${allocated.toLocaleString('en-IN')} allocated` },
       {
-        icon: AlertTriangle, color: '#DC2626', label: 'Over-utilized', value: n((x) => x.x_compliance === 'Over-utilized'),
+        icon: AlertTriangle, color: 'var(--red-60,#DC2626)', label: 'Over-utilized', value: n((x) => x.x_compliance === 'Over-utilized'),
         sub: 'past purchased seats', filter: ruleIs('x_compliance', 'Over-utilized'), hint: 'Show over-utilized licenses',
       },
       {
-        icon: CalendarClock, color: '#F59E0B', label: 'Expiring soon', value: n((x) => x.x_expiryBand === 'Expiring soon'),
+        icon: CalendarClock, color: 'var(--yellow-60,#F59E0B)', label: 'Expiring soon', value: n((x) => x.x_expiryBand === 'Expiring soon'),
         sub: 'within 30 days', filter: ruleIs('x_expiryBand', 'Expiring soon'), hint: 'Show licenses expiring soon',
       },
     ],
@@ -176,25 +176,25 @@ const buildDashboard = (tickets: Ticket[]): DashConfig => {
       {
         kind: 'donut', title: 'License compliance', centerLabel: 'licenses',
         segs: [
-          seg('Compliant', n((x) => x.x_compliance === 'Compliant'), '#22C55E', 'x_compliance'),
-          seg('Over-utilized', n((x) => x.x_compliance === 'Over-utilized'), '#DC2626', 'x_compliance'),
-          seg('Under-utilized', n((x) => x.x_compliance === 'Under-utilized'), '#F59E0B', 'x_compliance'),
+          seg('Compliant', n((x) => x.x_compliance === 'Compliant'), 'var(--green-50,#22C55E)', 'x_compliance'),
+          seg('Over-utilized', n((x) => x.x_compliance === 'Over-utilized'), 'var(--red-60,#DC2626)', 'x_compliance'),
+          seg('Under-utilized', n((x) => x.x_compliance === 'Under-utilized'), 'var(--yellow-60,#F59E0B)', 'x_compliance'),
           seg('Not Tracked', n((x) => x.x_compliance === 'Not Tracked'), '#94A3B8', 'x_compliance'),
         ],
       },
       {
         kind: 'donut', title: 'Expiry outlook', centerLabel: 'licenses',
         segs: [
-          seg('Active', n((x) => x.x_expiryBand === 'Active'), '#22C55E', 'x_expiryBand'),
-          seg('Expiring soon', n((x) => x.x_expiryBand === 'Expiring soon'), '#F59E0B', 'x_expiryBand'),
-          seg('Expired', n((x) => x.x_expiryBand === 'Expired'), '#DC2626', 'x_expiryBand'),
+          seg('Active', n((x) => x.x_expiryBand === 'Active'), 'var(--green-50,#22C55E)', 'x_expiryBand'),
+          seg('Expiring soon', n((x) => x.x_expiryBand === 'Expiring soon'), 'var(--yellow-60,#F59E0B)', 'x_expiryBand'),
+          seg('Expired', n((x) => x.x_expiryBand === 'Expired'), 'var(--red-60,#DC2626)', 'x_expiryBand'),
           seg('Perpetual', n((x) => x.x_expiryBand === 'Perpetual'), '#94A3B8', 'x_expiryBand'),
         ],
       },
       {
         kind: 'bars', title: 'License types', sub: 'by count',
         rows: countBy(t, 'x_licenseType').slice(0, 6).map(([label, value]) => ({
-          label, value, color: '#3D8BD0', filter: ruleIs('x_licenseType', label),
+          label, value, color: 'var(--detail-accent,#3D8BD0)', filter: ruleIs('x_licenseType', label),
         })),
       },
       {

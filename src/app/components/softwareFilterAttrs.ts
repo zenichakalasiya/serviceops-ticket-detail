@@ -48,13 +48,13 @@ export const SOFTWARE_FILTER_ATTRS: Attr[] = [
     /* Mirrors the grid's software status palette (MODULE_STATUS_OPTS.software) — the
        filter must never offer a state the Status cell cannot be set to. */
     options: [
-      { label: 'In Stock', color: '#3D8BD0' },
-      { label: 'In Use', color: '#22C55E' },
-      { label: 'Missing', color: '#EF4444' },
+      { label: 'In Stock', color: 'var(--detail-accent,#3D8BD0)' },
+      { label: 'In Use', color: 'var(--green-50,#22C55E)' },
+      { label: 'Missing', color: 'var(--red-60,#EF4444)' },
       { label: 'Retired', color: '#4B5563' },
-      { label: 'In Repair', color: '#F97316' },
+      { label: 'In Repair', color: 'var(--orange-65,#F97316)' },
       { label: 'Disposed', color: '#374151' },
-      { label: 'Expired', color: '#EAB308' },
+      { label: 'Expired', color: 'var(--yellow-60,#EAB308)' },
       { label: 'Decommission', color: '#94A3B8' },
       { label: 'Allocated', color: '#A3B2C2' },
     ],
@@ -87,10 +87,10 @@ export const SOFTWARE_FILTER_ATTRS: Attr[] = [
   { key: 'x_softwareType', label: 'Software Type', icon: Layers, type: 'select', options: o(SOFTWARE_TYPE_TREE.filter((n) => !n.heading).map((n) => n.label)) },
   /* End-of-service-life tracking: the status, then the four dates it is derived from. */
   { key: 'eoslStatus', label: 'EOSL Status', icon: ShieldCheck, type: 'select', options: [
-    { label: 'Supported', color: '#22c55e' },
-    { label: 'Approaching End of Life', color: '#f59e0b' },
-    { label: 'End of Life', color: '#ef4444' },
-    { label: 'Extended Support', color: '#3D8BD0' },
+    { label: 'Supported', color: 'var(--green-50,#22c55e)' },
+    { label: 'Approaching End of Life', color: 'var(--yellow-60,#f59e0b)' },
+    { label: 'End of Life', color: 'var(--red-60,#ef4444)' },
+    { label: 'Extended Support', color: 'var(--detail-accent,#3D8BD0)' },
     { label: 'Unsupported', color: '#94a3b8' },
   ] },
   { key: 'releaseDate', label: 'Release Date', icon: CalendarDays, type: 'date' },

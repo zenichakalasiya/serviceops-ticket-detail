@@ -38,8 +38,8 @@ const EXPORT_DEFAULTS = [
 ];
 
 const ICON_BTN =
-  'inline-flex h-8 w-8 items-center justify-center rounded border border-[#DFE5ED] bg-white text-[#6b7280] transition-colors hover:bg-[#F5F7FA] hover:text-[#364658]';
-const POPUP = 'app-menu absolute right-0 top-full z-50 mt-1 overflow-hidden rounded-lg border border-[#DFE5ED] bg-white shadow-xl';
+  'inline-flex h-8 w-8 items-center justify-center rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text-secondary,#6b7280)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)] hover:text-[color:var(--detail-text,#364658)]';
+const POPUP = 'app-menu absolute right-0 top-full z-50 mt-1 overflow-hidden rounded-lg border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--dropdown-background,#fff)] shadow-xl';
 
 const AUTO_REF_OPTS = [
   { key: 'Off', label: 'None' },
@@ -409,7 +409,7 @@ export function TicketGridToolbar({
       {/* Searching rows has nothing to act on in the dashboard. */}
       {view === 'dashboard' ? null : searchOpen || searchQuery ? (
         <div className="relative">
-          <Search size={14} className="pointer-events-none absolute left-2.5 top-1/2 -translate-y-1/2 text-[#9CA3AF]" />
+          <Search size={14} className="pointer-events-none absolute left-2.5 top-1/2 -translate-y-1/2 text-[color:var(--detail-text-faint,#9CA3AF)]" />
           <input
             autoFocus
             value={searchQuery}
@@ -422,7 +422,7 @@ export function TicketGridToolbar({
               }
             }}
             placeholder={`Search ${ns}...`}
-            className="h-8 w-[260px] rounded border border-[#DFE5ED] bg-white pl-8 pr-7 text-[13px] text-[#364658] placeholder:text-[#9CA3AF] focus:border-[#3D8BD0] focus:outline-none"
+            className="h-8 w-[260px] rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] pl-8 pr-7 text-[13px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:border-[color:var(--detail-accent,#3D8BD0)] focus:outline-none"
           />
           {searchQuery && (
             <button
@@ -430,7 +430,7 @@ export function TicketGridToolbar({
                 setSearchQuery('');
                 setSearchOpen(false);
               }}
-              className="absolute right-2 top-1/2 -translate-y-1/2 text-[#9CA3AF] transition-colors hover:text-[#364658]"
+              className="absolute right-2 top-1/2 -translate-y-1/2 text-[color:var(--detail-text-faint,#9CA3AF)] transition-colors hover:text-[color:var(--detail-text,#364658)]"
             >
               <X size={14} />
             </button>
@@ -450,17 +450,17 @@ export function TicketGridToolbar({
         /* No scope to switch — the register is always overall. A quiet byline
            holds the slot and teaches the one interaction the page has. */
         <div className="flex min-w-0 flex-shrink-0 items-center gap-2.5">
-          <span className="flex size-7 flex-shrink-0 items-center justify-center rounded bg-[#EAF2FB]">
-            <LayoutDashboard size={14} className="text-[#3D8BD0]" />
+          <span className="flex size-7 flex-shrink-0 items-center justify-center rounded bg-[color:var(--detail-pill-bg,#EAF2FB)]">
+            <LayoutDashboard size={14} className="text-[color:var(--detail-accent,#3D8BD0)]" />
           </span>
-          <span className="text-[13px] font-medium text-[#364658]">{Noun} overview</span>
-          <span className="h-3.5 w-px flex-shrink-0 bg-[#E5E7EB]" />
-          <span className="truncate text-[12px] text-[#94A3B8]">
+          <span className="text-[13px] font-medium text-[color:var(--detail-text,#364658)]">{Noun} overview</span>
+          <span className="h-3.5 w-px flex-shrink-0 bg-[color:var(--neutral-lighter,#E5E7EB)]" />
+          <span className="truncate text-[12px] text-[color:var(--detail-text-faint,#94A3B8)]">
             Snapshot of every {noun} — click any chart to drill into the list
           </span>
         </div>
       ) : view === 'dashboard' ? (
-        <div className="flex flex-shrink-0 items-center gap-0.5 rounded border border-[#DFE5ED] bg-[#F8FAFC] p-0.5">
+        <div className="flex flex-shrink-0 items-center gap-0.5 rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--detail-surface,#F8FAFC)] p-0.5">
           {([
             { key: 'all', label: 'Overall view', Icon: Users, hint: `Every ${noun} across the desk` },
             { key: 'mine', label: 'My view', Icon: UserRound, hint: `Only ${ns} assigned to ${CURRENT_USER}` },
@@ -472,7 +472,7 @@ export function TicketGridToolbar({
                   <button
                     onClick={() => setDashScope(o.key)}
                     className={`inline-flex h-7 items-center gap-1.5 rounded px-3 text-[12px] font-medium transition-colors ${
-                      on ? 'bg-white text-[#3D8BD0] shadow-sm' : 'text-[#64748B] hover:text-[#364658]'
+                      on ? 'bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-accent,#3D8BD0)] shadow-sm' : 'text-[color:var(--detail-text-secondary,#64748B)] hover:text-[color:var(--detail-text,#364658)]'
                     }`}
                   >
                     <o.Icon size={13} className="flex-shrink-0" />
@@ -493,10 +493,10 @@ export function TicketGridToolbar({
           <div
             ref={savePopRef}
             style={{ top: savePos.top, left: savePos.left }}
-            className="app-menu fixed z-[9999] w-[360px] overflow-hidden rounded-lg border border-[#DFE5ED] bg-white p-4 shadow-xl"
+            className="app-menu fixed z-[9999] w-[360px] overflow-hidden rounded-lg border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] p-4 shadow-xl"
           >
-            <label className="mb-1.5 block text-[13px] text-[#7B8FA5]">
-              Save view <span className="text-[#EF4444]">*</span>
+            <label className="mb-1.5 block text-[13px] text-[color:var(--detail-text-muted,#7B8FA5)]">
+              Save view <span className="text-[color:var(--red-60,#EF4444)]">*</span>
             </label>
             <input
               autoFocus
@@ -504,9 +504,9 @@ export function TicketGridToolbar({
               onChange={(e) => setSaveName(e.target.value)}
               onKeyDown={(e) => e.key === 'Enter' && saveName.trim() && commitView('saveAs')}
               placeholder="Name"
-              className="mb-4 h-9 w-full rounded border border-[#DFE5ED] px-2.5 text-[13px] text-[#364658] outline-none placeholder:text-[#9CA3AF] focus:border-[#3D8BD0] focus:ring-1 focus:ring-[#3D8BD0]"
+              className="mb-4 h-9 w-full rounded border border-[color:var(--detail-border,#DFE5ED)] px-2.5 text-[13px] text-[color:var(--detail-text,#364658)] outline-none placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:border-[color:var(--detail-accent,#3D8BD0)] focus:ring-1 focus:ring-[color:var(--detail-accent,#3D8BD0)]"
             />
-            <label className="mb-1.5 block text-[13px] text-[#7B8FA5]">Visibility</label>
+            <label className="mb-1.5 block text-[13px] text-[color:var(--detail-text-muted,#7B8FA5)]">Visibility</label>
             <div className="mb-4 flex flex-wrap items-center gap-x-5 gap-y-2">
               {(['My Self', 'All Technician', 'Technician In Group'] as const).map((o) => (
                 <button
@@ -517,22 +517,22 @@ export function TicketGridToolbar({
                   }}
                   className="inline-flex items-center gap-2"
                 >
-                  <span className={`flex size-4 items-center justify-center rounded-full border-2 transition-colors ${saveVis === o ? 'border-[#3D8BD0]' : 'border-[#CBD5E1]'}`}>
-                    {saveVis === o && <span className="size-2 rounded-full bg-[#3D8BD0]" />}
+                  <span className={`flex size-4 items-center justify-center rounded-full border-2 transition-colors ${saveVis === o ? 'border-[color:var(--detail-accent,#3D8BD0)]' : 'border-[color:var(--detail-border,#CBD5E1)]'}`}>
+                    {saveVis === o && <span className="size-2 rounded-full bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)]" />}
                   </span>
-                  <span className="text-[13px] text-[#364658]">{o}</span>
+                  <span className="text-[13px] text-[color:var(--detail-text,#364658)]">{o}</span>
                 </button>
               ))}
             </div>
             {saveVis === 'Technician In Group' && (
               <div className="mb-4">
-                <label className="mb-1.5 block text-[13px] text-[#7B8FA5]">
-                  Group <span className="text-[#EF4444]">*</span>
+                <label className="mb-1.5 block text-[13px] text-[color:var(--detail-text-muted,#7B8FA5)]">
+                  Group <span className="text-[color:var(--red-60,#EF4444)]">*</span>
                 </label>
                 <select
                   value={saveGroup}
                   onChange={(e) => setSaveGroup(e.target.value)}
-                  className="app-select h-9 w-full rounded border border-[#DFE5ED] bg-white pl-2.5 text-[13px] text-[#364658] outline-none focus:border-[#3D8BD0] focus:ring-1 focus:ring-[#3D8BD0]"
+                  className="app-select h-9 w-full rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] pl-2.5 text-[13px] text-[color:var(--detail-text,#364658)] outline-none focus:border-[color:var(--detail-accent,#3D8BD0)] focus:ring-1 focus:ring-[color:var(--detail-accent,#3D8BD0)]"
                 >
                   <option value="">Select group</option>
                   {TECH_GROUPS.map((g) => (
@@ -543,17 +543,17 @@ export function TicketGridToolbar({
                 </select>
               </div>
             )}
-            <div className="flex items-center justify-end gap-2 border-t border-[#F0F1F3] pt-3">
+            <div className="flex items-center justify-end gap-2 border-t border-[color:var(--detail-border-soft,#F0F1F3)] pt-3">
               <button
                 disabled={!saveName.trim() || (saveVis === 'Technician In Group' && !saveGroup)}
                 onClick={() => commitView('saveAs')}
-                className="rounded bg-[#3D8BD0] px-3 py-1.5 text-[13px] font-medium text-white transition-colors hover:bg-[#2F7AB8] disabled:cursor-not-allowed disabled:opacity-50"
+                className="rounded bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] px-3 py-1.5 text-[13px] font-medium text-[color:var(--on-fill,#fff)] transition-colors hover:bg-[color:var(--primary-button-hover-bg,#2F7AB8)] hover:[--on-fill:var(--primary-button-text,#fff)] disabled:cursor-not-allowed disabled:opacity-50"
               >
                 Save
               </button>
               <button
                 onClick={() => setSaveOpen(false)}
-                className="rounded border border-[#DFE5ED] px-3 py-1.5 text-[13px] font-medium text-[#364658] transition-colors hover:bg-[#F5F7FA]"
+                className="rounded border border-[color:var(--detail-border,#DFE5ED)] px-3 py-1.5 text-[13px] font-medium text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]"
               >
                 Cancel
               </button>
@@ -572,7 +572,7 @@ export function TicketGridToolbar({
               ref={saveBtnRef}
               onClick={() => setSaveMenuOpen((v) => !v)}
               className={`inline-flex h-8 flex-shrink-0 items-center gap-1.5 rounded border px-2.5 text-[13px] font-medium transition-colors ${
-                saveMenuOpen ? 'border-[#3D8BD0] bg-[#EBF5FF] text-[#3D8BD0]' : 'border-[#DFE5ED] bg-white text-[#364658] hover:bg-[#F5F7FA]'
+                saveMenuOpen ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--detail-pill-bg,#EBF5FF)] text-[color:var(--detail-accent,#3D8BD0)]' : 'border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text,#364658)] hover:bg-[color:var(--detail-surface,#F5F7FA)]'
               }`}
             >
               <Bookmark size={14} />
@@ -588,7 +588,7 @@ export function TicketGridToolbar({
                     setSaveMenuOpen(false);
                     commitView('update');
                   }}
-                  className="flex w-full items-center px-3 py-2 text-left text-[13px] text-[#364658] transition-colors hover:bg-[#F9FAFB] disabled:cursor-not-allowed disabled:text-[#B6C2D1] disabled:hover:bg-white"
+                  className="flex w-full items-center px-3 py-2 text-left text-[13px] text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F9FAFB)] disabled:cursor-not-allowed disabled:text-[color:var(--input-placeholder-color,#B6C2D1)] disabled:hover:bg-[color:var(--page-background-color,#fff)]"
                 >
                   Update this view
                 </button>
@@ -597,7 +597,7 @@ export function TicketGridToolbar({
                     setSaveMenuOpen(false);
                     setSaveOpen(true);
                   }}
-                  className="flex w-full items-center px-3 py-2 text-left text-[13px] text-[#364658] transition-colors hover:bg-[#F9FAFB]"
+                  className="flex w-full items-center px-3 py-2 text-left text-[13px] text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F9FAFB)]"
                 >
                   Create as a new view
                 </button>
@@ -634,7 +634,7 @@ export function TicketGridToolbar({
           <button
             ref={expBtnRef}
             onClick={() => setExpOpen((v) => !v)}
-            className={`${ICON_BTN} ${expOpen ? '!border-[#3D8BD0] !bg-[#EBF5FF] !text-[#3D8BD0]' : ''}`}
+            className={`${ICON_BTN} ${expOpen ? '!border-[color:var(--detail-accent,#3D8BD0)] !bg-[color:var(--detail-pill-bg,#EBF5FF)] !text-[color:var(--detail-accent,#3D8BD0)]' : ''}`}
             title={minimalTools ? 'Export' : 'Export / Download'}
           >
             {/* The product's own Export glyph (the Vulnerabilities/CVE toolbars use it);
@@ -644,15 +644,15 @@ export function TicketGridToolbar({
           {expOpen && createPortal(
             <div
               ref={expPopRef}
-              className="app-menu fixed z-[9999] flex w-[360px] flex-col overflow-hidden rounded-lg border border-[#DFE5ED] bg-white shadow-xl"
+              className="app-menu fixed z-[9999] flex w-[360px] flex-col overflow-hidden rounded-lg border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] shadow-xl"
               style={{ top: expPos.top, right: expPos.right, maxHeight: expMaxH }}
             >
-              <div className="flex flex-shrink-0 items-center gap-2.5 border-b border-[#E5E7EB] px-4">
+              <div className="flex flex-shrink-0 items-center gap-2.5 border-b border-[color:var(--detail-border,#E5E7EB)] px-4">
                 {(['download', 'export'] as const).map((t) => (
                   <button
                     key={t}
                     onClick={() => setExpTab(t)}
-                    className={`border-b-2 px-2 py-2.5 text-[13px] font-medium transition-colors ${expTab === t ? 'border-[#3D8BD0] text-[#3D8BD0]' : 'border-transparent text-[#64748B] hover:border-[#CBD5E1] hover:bg-[#F9FAFB]'}`}
+                    className={`border-b-2 px-2 py-2.5 text-[13px] font-medium transition-colors ${expTab === t ? 'border-[color:var(--detail-accent,#3D8BD0)] text-[color:var(--detail-accent,#3D8BD0)]' : 'border-transparent text-[color:var(--detail-text-secondary,#64748B)] hover:border-[color:var(--detail-border,#CBD5E1)] hover:bg-[color:var(--detail-surface,#F9FAFB)]'}`}
                   >
                     {t === 'download' ? 'Download' : 'Export'}
                   </button>
@@ -661,10 +661,10 @@ export function TicketGridToolbar({
               <div className="min-h-0 flex-1 overflow-y-auto">
                 {/* Pinned controls: Format, search and Select-all ride in ONE sticky
                     wrapper, so the band never needs a hand-measured top offset. */}
-                <div className="sticky top-0 z-20 bg-white">
+                <div className="sticky top-0 z-20 bg-[color:var(--page-background-color,#fff)]">
                   <div className="px-4 pb-4 pt-4">
-                    <label className="mb-1.5 block text-[13px] text-[#7B8FA5]">Format</label>
-                    <div className="inline-flex overflow-hidden rounded border border-[#DFE5ED]">
+                    <label className="mb-1.5 block text-[13px] text-[color:var(--detail-text-muted,#7B8FA5)]">Format</label>
+                    <div className="inline-flex overflow-hidden rounded border border-[color:var(--detail-border,#DFE5ED)]">
                       {(['Excel', 'CSV'] as const).map((fm) => (
                         <button
                           key={fm}
@@ -672,7 +672,7 @@ export function TicketGridToolbar({
                             setExpFormat(fm);
                             if (fm === 'CSV') { setExpPw(false); setExpPassword(''); }
                           }}
-                          className={`px-4 py-1.5 text-[13px] font-medium transition-colors ${expFormat === fm ? 'bg-[#3D8BD0] text-white' : 'bg-white text-[#364658] hover:bg-[#F5F7FA]'}`}
+                          className={`px-4 py-1.5 text-[13px] font-medium transition-colors ${expFormat === fm ? 'bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] text-[color:var(--on-fill,#fff)]' : 'bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text,#364658)] hover:bg-[color:var(--detail-surface,#F5F7FA)]'}`}
                         >
                           {fm}
                         </button>
@@ -683,17 +683,17 @@ export function TicketGridToolbar({
                     <>
                       <div className="px-4 pb-2">
                         <div className="relative">
-                          <Search size={13} className="pointer-events-none absolute left-2.5 top-1/2 -translate-y-1/2 text-[#9CA3AF]" />
+                          <Search size={13} className="pointer-events-none absolute left-2.5 top-1/2 -translate-y-1/2 text-[color:var(--detail-text-faint,#9CA3AF)]" />
                           <input
                             value={expQuery}
                             onChange={(e) => setExpQuery(e.target.value)}
                             onKeyDown={(e) => e.key === 'Escape' && setExpQuery('')}
                             placeholder="Search fields..."
-                            className="h-8 w-full rounded border border-[#E5E7EB] bg-[#F9FAFB] pl-7 pr-2 text-[13px] text-[#364658] outline-none placeholder:text-[#9CA3AF] focus:border-[#3D8BD0] focus:bg-white"
+                            className="h-8 w-full rounded border border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--detail-surface,#F9FAFB)] pl-7 pr-2 text-[13px] text-[color:var(--detail-text,#364658)] outline-none placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:border-[color:var(--detail-accent,#3D8BD0)] focus:bg-[color:var(--page-background-color,#fff)]"
                           />
                         </div>
                       </div>
-                      <label className="flex cursor-pointer items-center gap-2 border-y border-[#F0F2F5] bg-[#F8FAFC] px-4 py-2">
+                      <label className="flex cursor-pointer items-center gap-2 border-y border-[color:var(--detail-border-soft,#F0F2F5)] bg-[color:var(--detail-surface,#F8FAFC)] px-4 py-2">
                         <input
                           type="checkbox"
                           checked={expAllOn}
@@ -704,8 +704,8 @@ export function TicketGridToolbar({
                           }
                           className="flex-shrink-0"
                         />
-                        <span className="flex-1 text-[13px] font-medium text-[#364658]">Select all fields</span>
-                        <span className="text-[11px] text-[#7B8FA5]">{expFields.length} selected</span>
+                        <span className="flex-1 text-[13px] font-medium text-[color:var(--detail-text,#364658)]">Select all fields</span>
+                        <span className="text-[11px] text-[color:var(--detail-text-muted,#7B8FA5)]">{expFields.length} selected</span>
                       </label>
                     </>
                   )}
@@ -715,7 +715,7 @@ export function TicketGridToolbar({
                 {expTab === 'export' && (
                   <div className="px-2 py-1">
                     {expShown.map((fl) => (
-                      <label key={fl} className="flex cursor-pointer items-center gap-2 rounded px-2 py-1.5 transition-colors hover:bg-[#F9FAFB]">
+                      <label key={fl} className="flex cursor-pointer items-center gap-2 rounded px-2 py-1.5 transition-colors hover:bg-[color:var(--detail-surface,#F9FAFB)]">
                         <input
                           type="checkbox"
                           checked={expFields.includes(fl)}
@@ -724,49 +724,49 @@ export function TicketGridToolbar({
                           }
                           className="flex-shrink-0"
                         />
-                        <span className="flex-1 truncate text-[13px] text-[#364658]">{fl}</span>
+                        <span className="flex-1 truncate text-[13px] text-[color:var(--detail-text,#364658)]">{fl}</span>
                       </label>
                     ))}
                     {expShown.length === 0 && (
-                      <div className="px-2 py-5 text-center text-[12px] text-[#9CA3AF]">No fields match “{expQuery.trim()}”</div>
+                      <div className="px-2 py-5 text-center text-[12px] text-[color:var(--detail-text-faint,#9CA3AF)]">No fields match “{expQuery.trim()}”</div>
                     )}
                   </div>
                 )}
               </div>
               {expFormat !== 'CSV' && (
-                <div className="flex-shrink-0 border-t border-[#F0F1F3] px-4 py-2.5">
+                <div className="flex-shrink-0 border-t border-[color:var(--detail-border-soft,#F0F1F3)] px-4 py-2.5">
                   <div className="flex items-center justify-between gap-3">
-                    <span className="inline-flex items-center gap-1.5 text-[13px] text-[#364658]">
-                      <Lock size={13} className="text-[#7B8FA5]" />
+                    <span className="inline-flex items-center gap-1.5 text-[13px] text-[color:var(--detail-text,#364658)]">
+                      <Lock size={13} className="text-[color:var(--detail-text-muted,#7B8FA5)]" />
                       Password Protected
                     </span>
                     <button
                       onClick={() => setExpPw((v) => !v)}
                       role="switch"
                       aria-checked={expPw}
-                      className={`relative inline-flex h-[22px] w-10 flex-shrink-0 items-center rounded-full transition-colors duration-200 ease-in-out focus:outline-none ${expPw ? 'bg-[#22C55E]' : 'bg-[#D1D5DB] hover:bg-[#C4C9D0]'}`}
+                      className={`relative inline-flex h-[22px] w-10 flex-shrink-0 items-center rounded-full transition-colors duration-200 ease-in-out focus:outline-none ${expPw ? 'bg-[color:var(--green-50,#22C55E)]' : 'bg-[color:var(--border-color-hover,#D1D5DB)] hover:bg-[color:var(--border-color-hover,#C4C9D0)]'}`}
                     >
-                      <span className={`inline-block size-[18px] rounded-full bg-white shadow-sm ring-1 ring-black/[0.04] transition-transform duration-200 ease-in-out ${expPw ? 'translate-x-[20px]' : 'translate-x-[2px]'}`} />
+                      <span className={`inline-block size-[18px] rounded-full bg-[color:var(--page-background-color,#fff)] shadow-sm ring-1 ring-black/[0.04] transition-transform duration-200 ease-in-out ${expPw ? 'translate-x-[20px]' : 'translate-x-[2px]'}`} />
                     </button>
                   </div>
                   {expPw && (
                     <div className="relative mt-2">
-                      <Lock size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-[#9CA3AF]" />
+                      <Lock size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-[color:var(--detail-text-faint,#9CA3AF)]" />
                       <input
                         type={expShowPw ? 'text' : 'password'}
                         value={expPassword}
                         onChange={(e) => setExpPassword(e.target.value)}
                         placeholder="Attachment Password"
-                        className="w-full rounded border border-[#DFE5ED] py-2 pl-9 pr-9 text-[13px] text-[#364658] outline-none placeholder:text-[#9CA3AF] focus:border-[#3D8BD0] focus:ring-1 focus:ring-[#3D8BD0]"
+                        className="w-full rounded border border-[color:var(--detail-border,#DFE5ED)] py-2 pl-9 pr-9 text-[13px] text-[color:var(--detail-text,#364658)] outline-none placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:border-[color:var(--detail-accent,#3D8BD0)] focus:ring-1 focus:ring-[color:var(--detail-accent,#3D8BD0)]"
                       />
-                      <button onClick={() => setExpShowPw((v) => !v)} className="absolute right-3 top-1/2 -translate-y-1/2 text-[#9CA3AF] hover:text-[#364658]">
+                      <button onClick={() => setExpShowPw((v) => !v)} className="absolute right-3 top-1/2 -translate-y-1/2 text-[color:var(--detail-text-faint,#9CA3AF)] hover:text-[color:var(--detail-text,#364658)]">
                         {expShowPw ? <EyeOff size={14} /> : <Eye size={14} />}
                       </button>
                     </div>
                   )}
                 </div>
               )}
-              <div className="flex flex-shrink-0 items-center justify-end gap-2 border-t border-[#F0F1F3] px-4 py-3">
+              <div className="flex flex-shrink-0 items-center justify-end gap-2 border-t border-[color:var(--detail-border-soft,#F0F1F3)] px-4 py-3">
                   <button
                     disabled={expTab === 'export' && expFields.length === 0}
                     onClick={() => {
@@ -777,13 +777,13 @@ export function TicketGridToolbar({
                       );
                       setExpOpen(false);
                     }}
-                    className="rounded bg-[#3D8BD0] px-3 py-1.5 text-[13px] font-medium text-white transition-colors hover:bg-[#2F7AB8] disabled:cursor-not-allowed disabled:opacity-50"
+                    className="rounded bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] px-3 py-1.5 text-[13px] font-medium text-[color:var(--on-fill,#fff)] transition-colors hover:bg-[color:var(--primary-button-hover-bg,#2F7AB8)] hover:[--on-fill:var(--primary-button-text,#fff)] disabled:cursor-not-allowed disabled:opacity-50"
                   >
                     {expTab === 'download' ? 'Download' : 'Export'}
                   </button>
                   <button
                     onClick={() => setExpOpen(false)}
-                    className="rounded border border-[#DFE5ED] px-3 py-1.5 text-[13px] font-medium text-[#364658] transition-colors hover:bg-[#F5F7FA]"
+                    className="rounded border border-[color:var(--detail-border,#DFE5ED)] px-3 py-1.5 text-[13px] font-medium text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]"
                   >
                     Cancel
                   </button>
@@ -802,18 +802,18 @@ export function TicketGridToolbar({
           </button>
         ) : (
         <div className="relative" ref={autoRefRef}>
-          <div className="inline-flex h-8 items-stretch overflow-hidden rounded border border-[#DFE5ED] bg-white">
+          <div className="inline-flex h-8 items-stretch overflow-hidden rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)]">
             <button
               onClick={refresh}
-              className="inline-flex w-8 items-center justify-center text-[#6b7280] transition-colors hover:bg-[#F5F7FA] hover:text-[#364658]"
+              className="inline-flex w-8 items-center justify-center text-[color:var(--detail-text-secondary,#6b7280)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)] hover:text-[color:var(--detail-text,#364658)]"
               title="Refresh"
             >
               <RefreshCw size={16} className={spinning ? 'animate-spin' : ''} />
             </button>
-            <span className="w-px flex-shrink-0 bg-[#E5E7EB]" />
+            <span className="w-px flex-shrink-0 bg-[color:var(--neutral-lighter,#E5E7EB)]" />
             <button
               onClick={() => setAutoRefOpen((v) => !v)}
-              className="inline-flex items-center gap-0.5 pl-2 pr-1.5 text-[12px] font-medium text-[#364658] transition-colors hover:bg-[#F5F7FA]"
+              className="inline-flex items-center gap-0.5 pl-2 pr-1.5 text-[12px] font-medium text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]"
               title="Auto refresh interval"
             >
               {autoRef === 'Off' ? 'None' : autoRef}
@@ -822,7 +822,7 @@ export function TicketGridToolbar({
           </div>
           {autoRefOpen && (
             <div className={`${POPUP} w-[124px] py-1`}>
-              <div className="px-3 pb-1 pt-1.5 text-[11px] font-semibold uppercase tracking-wide text-[#7B8FA5]">Auto refresh</div>
+              <div className="px-3 pb-1 pt-1.5 text-[11px] font-semibold uppercase tracking-wide text-[color:var(--detail-text-muted,#7B8FA5)]">Auto refresh</div>
               {AUTO_REF_OPTS.map((o) => {
                 const on = o.key === autoRef;
                 return (
@@ -834,7 +834,7 @@ export function TicketGridToolbar({
                       toast.success(o.key === 'Off' ? 'Auto refresh turned off' : `Auto refresh every ${o.label.toLowerCase()}`);
                     }}
                     className={`flex w-full items-center justify-between px-3 py-2 text-left text-[13px] transition-colors ${
-                      on ? 'bg-[#EBF5FF] font-medium text-[#3D8BD0]' : 'text-[#364658] hover:bg-[#F9FAFB]'
+                      on ? 'bg-[color:var(--detail-pill-bg,#EBF5FF)] font-medium text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text,#364658)] hover:bg-[color:var(--detail-surface,#F9FAFB)]'
                     }`}
                   >
                     {o.label}
@@ -852,7 +852,7 @@ export function TicketGridToolbar({
         <div className="relative" ref={sortRef}>
           <button
             onClick={() => setSortOpen((v) => !v)}
-            className={`${ICON_BTN} ${sorts.length ? '!border-[#3D8BD0] !bg-[#EBF5FF] !text-[#3D8BD0]' : ''}`}
+            className={`${ICON_BTN} ${sorts.length ? '!border-[color:var(--detail-accent,#3D8BD0)] !bg-[color:var(--detail-pill-bg,#EBF5FF)] !text-[color:var(--detail-accent,#3D8BD0)]' : ''}`}
             title="Sort"
           >
             <ArrowUpDown size={16} />
@@ -882,16 +882,16 @@ export function TicketGridToolbar({
                 return (
                   <>
                     {/* Search — the Filters-dropdown recipe, so both menus read the same. */}
-                    <div className="border-b border-[#F0F2F5] p-2">
+                    <div className="border-b border-[color:var(--detail-border-soft,#F0F2F5)] p-2">
                       <div className="relative">
-                        <Search size={13} className="pointer-events-none absolute left-2.5 top-1/2 -translate-y-1/2 text-[#9CA3AF]" />
+                        <Search size={13} className="pointer-events-none absolute left-2.5 top-1/2 -translate-y-1/2 text-[color:var(--detail-text-faint,#9CA3AF)]" />
                         <input
                           autoFocus
                           value={sortQuery}
                           onChange={(e) => setSortQuery(e.target.value)}
                           onKeyDown={(e) => e.key === 'Escape' && setSortQuery('')}
                           placeholder="Search columns..."
-                          className="h-8 w-full rounded border border-[#E5E7EB] bg-[#F9FAFB] pl-7 pr-2 text-[13px] text-[#364658] placeholder:text-[#9CA3AF] focus:border-[#3D8BD0] focus:bg-white focus:outline-none"
+                          className="h-8 w-full rounded border border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--detail-surface,#F9FAFB)] pl-7 pr-2 text-[13px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:border-[color:var(--detail-accent,#3D8BD0)] focus:bg-[color:var(--page-background-color,#fff)] focus:outline-none"
                         />
                       </div>
                     </div>
@@ -899,7 +899,7 @@ export function TicketGridToolbar({
                     <div className="max-h-[380px] overflow-y-auto py-1">
                       {chosen.length > 0 && (
                         <>
-                          <div className="px-3 pb-1 pt-1.5 text-[11px] font-semibold uppercase tracking-wide text-[#7B8FA5]">
+                          <div className="px-3 pb-1 pt-1.5 text-[11px] font-semibold uppercase tracking-wide text-[color:var(--detail-text-muted,#7B8FA5)]">
                             Selected sort
                           </div>
                           {chosen.map(({ entry, meta }) => (
@@ -920,27 +920,27 @@ export function TicketGridToolbar({
                                 setSortDrag(null);
                                 setSortOver(null);
                               }}
-                              className={`group flex items-center gap-2 px-3 py-1.5 transition-colors hover:bg-[#F9FAFB] ${sortDrag === String(entry.column) ? 'opacity-40' : ''} ${sortOver === String(entry.column) && sortDrag !== String(entry.column) ? 'border-t-2 border-[#3D8BD0]' : 'border-t-2 border-transparent'}`}
+                              className={`group flex items-center gap-2 px-3 py-1.5 transition-colors hover:bg-[color:var(--detail-surface,#F9FAFB)] ${sortDrag === String(entry.column) ? 'opacity-40' : ''} ${sortOver === String(entry.column) && sortDrag !== String(entry.column) ? 'border-t-2 border-[color:var(--detail-accent,#3D8BD0)]' : 'border-t-2 border-transparent'}`}
                             >
-                              <GripVertical size={13} className="flex-shrink-0 cursor-grab text-[#CBD5E1] group-hover:text-[#94A3B8]" />
+                              <GripVertical size={13} className="flex-shrink-0 cursor-grab text-[color:var(--input-placeholder-color,#CBD5E1)] group-hover:text-[color:var(--detail-text-faint,#94A3B8)]" />
                               <input
                                 type="checkbox"
                                 checked
                                 onChange={() => onRemoveSort(entry.column)}
                                 className="flex-shrink-0"
                               />
-                              <span className="flex-1 truncate text-[13px] font-medium text-[#364658]">{meta!.label}</span>
+                              <span className="flex-1 truncate text-[13px] font-medium text-[color:var(--detail-text,#364658)]">{meta!.label}</span>
                               {/* One click flips this column between ascending and descending. */}
                               <button
                                 onClick={() => onSort(entry.column, entry.dir === 'asc' ? 'desc' : 'asc')}
-                                className="flex size-6 flex-shrink-0 items-center justify-center rounded text-[#64748B] transition-colors hover:bg-[#EBF5FF] hover:text-[#3D8BD0]"
+                                className="flex size-6 flex-shrink-0 items-center justify-center rounded text-[color:var(--detail-text-secondary,#64748B)] transition-colors hover:bg-[color:var(--detail-pill-bg,#EBF5FF)] hover:text-[color:var(--detail-accent,#3D8BD0)]"
                                 title={entry.dir === 'asc' ? 'Ascending — click for descending' : 'Descending — click for ascending'}
                               >
                                 {entry.dir === 'asc' ? <ArrowUp size={14} /> : <ArrowDown size={14} />}
                               </button>
                             </div>
                           ))}
-                          {rest.length > 0 && <div className="my-1.5 border-t border-[#F0F2F5]" />}
+                          {rest.length > 0 && <div className="my-1.5 border-t border-[color:var(--detail-border-soft,#F0F2F5)]" />}
                         </>
                       )}
 
@@ -949,29 +949,29 @@ export function TicketGridToolbar({
                         <button
                           key={String(s.field)}
                           onClick={() => onSort(s.field, 'asc')}
-                          className="flex w-full items-center gap-2 px-3 py-1.5 text-left transition-colors hover:bg-[#F9FAFB]"
+                          className="flex w-full items-center gap-2 px-3 py-1.5 text-left transition-colors hover:bg-[color:var(--detail-surface,#F9FAFB)]"
                         >
                           <input type="checkbox" checked={false} readOnly className="pointer-events-none flex-shrink-0" />
-                          <span className="flex-1 truncate text-[13px] text-[#64748B]">{s.label}</span>
+                          <span className="flex-1 truncate text-[13px] text-[color:var(--detail-text-secondary,#64748B)]">{s.label}</span>
                         </button>
                       ))}
 
                       {chosen.length === 0 && rest.length === 0 && (
-                        <div className="px-3 py-6 text-center text-[12px] text-[#9CA3AF]">No columns match “{sortQuery.trim()}”</div>
+                        <div className="px-3 py-6 text-center text-[12px] text-[color:var(--detail-text-faint,#9CA3AF)]">No columns match “{sortQuery.trim()}”</div>
                       )}
                     </div>
                   </>
                 );
               })()}
               {sorts.length > 0 && (
-                <div className="border-t border-[#F0F2F5] px-3 py-2">
+                <div className="border-t border-[color:var(--detail-border-soft,#F0F2F5)] px-3 py-2">
                   <button
                     onClick={() => {
                       onClearSorts();
                       setSortQuery('');
                       setSortOpen(false);
                     }}
-                    className="text-[12px] font-medium text-[#3D8BD0] transition-colors hover:text-[#2F7AB8]"
+                    className="text-[12px] font-medium text-[color:var(--page-link-color,#3D8BD0)] transition-colors hover:text-[color:var(--page-link-color,#2F7AB8)]"
                   >
                     Clear sorting
                   </button>
@@ -1006,7 +1006,7 @@ export function TicketGridToolbar({
                       single choice is furniture. */}
                   {layoutTiles.length > 1 && (
                   <>
-                  <div className="px-3 pb-1 pt-2.5 text-[11px] font-semibold uppercase tracking-wide text-[#7B8FA5]">
+                  <div className="px-3 pb-1 pt-2.5 text-[11px] font-semibold uppercase tracking-wide text-[color:var(--detail-text-muted,#7B8FA5)]">
                     Layout
                   </div>
                   <div className="grid grid-cols-2 gap-1.5 px-2 pb-2">
@@ -1020,8 +1020,8 @@ export function TicketGridToolbar({
                               onClick={() => setView(key)}
                               className={`flex w-full flex-col items-center gap-1.5 rounded border py-2.5 text-[12px] font-medium transition-colors ${
                                 view === key
-                                  ? 'border-[#3D8BD0] bg-[#EBF5FF] text-[#3D8BD0]'
-                                  : 'border-transparent bg-[#F8FAFC] text-[#64748B] hover:bg-[#F1F5F9] hover:text-[#364658]'
+                                  ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--detail-pill-bg,#EBF5FF)] text-[color:var(--detail-accent,#3D8BD0)]'
+                                  : 'border-transparent bg-[color:var(--detail-surface,#F8FAFC)] text-[color:var(--detail-text-secondary,#64748B)] hover:bg-[color:var(--detail-segment-active-bg,#F1F5F9)] hover:text-[color:var(--detail-text,#364658)]'
                               }`}
                             >
                               <Icon size={17} />
@@ -1038,8 +1038,8 @@ export function TicketGridToolbar({
                               onClick={(e) => { e.stopPropagation(); pinLayout(key); }}
                               className={`absolute right-1 top-1 flex size-5 items-center justify-center rounded transition-colors ${
                                 isDefault
-                                  ? 'text-[#3D8BD0] hover:bg-white/70'
-                                  : 'invisible text-[#9CA3AF] hover:bg-white/70 hover:text-[#3D8BD0] group-hover/lay:visible'
+                                  ? 'text-[color:var(--detail-accent,#3D8BD0)] hover:bg-[color:var(--page-background-color,#fff)]/70'
+                                  : 'invisible text-[color:var(--detail-text-faint,#9CA3AF)] hover:bg-[color:var(--page-background-color,#fff)]/70 hover:text-[color:var(--detail-accent,#3D8BD0)] group-hover/lay:visible'
                               }`}
                             >
                               <Pin size={14} className={isDefault ? 'fill-current' : ''} />
@@ -1053,37 +1053,37 @@ export function TicketGridToolbar({
                       );
                     })}
                   </div>
-                  <div className="border-t border-[#F0F2F5]" />
+                  <div className="border-t border-[color:var(--detail-border-soft,#F0F2F5)]" />
                   </>
                   )}
                   {view === 'kanban' && (
                     <button
                       onClick={() => setGearView('group')}
-                      className="flex w-full items-center gap-2 px-3 py-2.5 text-left transition-colors hover:bg-[#F9FAFB]"
+                      className="flex w-full items-center gap-2 px-3 py-2.5 text-left transition-colors hover:bg-[color:var(--detail-surface,#F9FAFB)]"
                     >
-                      <Columns3 size={14} className="flex-shrink-0 text-[#7B8FA5]" />
-                      <span className="flex-1 text-[13px] text-[#364658]">Group by</span>
-                      <span className="text-[13px] font-medium text-[#3D8BD0]">
+                      <Columns3 size={14} className="flex-shrink-0 text-[color:var(--detail-text-muted,#7B8FA5)]" />
+                      <span className="flex-1 text-[13px] text-[color:var(--detail-text,#364658)]">Group by</span>
+                      <span className="text-[13px] font-medium text-[color:var(--detail-accent,#3D8BD0)]">
                         {KANBAN_GROUPS.find((g) => g.key === kanbanGroup)?.label}
                       </span>
-                      <ChevronRight size={14} className="text-[#9CA3AF]" />
+                      <ChevronRight size={14} className="text-[color:var(--detail-text-faint,#9CA3AF)]" />
                     </button>
                   )}
                   {view === 'kanban' && (
                     <button
                       onClick={() => setGearView('subgroup')}
-                      className="flex w-full items-center gap-2 px-3 py-2.5 text-left transition-colors hover:bg-[#F9FAFB]"
+                      className="flex w-full items-center gap-2 px-3 py-2.5 text-left transition-colors hover:bg-[color:var(--detail-surface,#F9FAFB)]"
                     >
-                      <Rows3 size={14} className="flex-shrink-0 text-[#7B8FA5]" />
-                      <span className="flex-1 text-[13px] text-[#364658]">Sub group</span>
+                      <Rows3 size={14} className="flex-shrink-0 text-[color:var(--detail-text-muted,#7B8FA5)]" />
+                      <span className="flex-1 text-[13px] text-[color:var(--detail-text,#364658)]">Sub group</span>
                       {kanbanSubGroup ? (
-                        <span className="text-[13px] font-medium text-[#3D8BD0]">
+                        <span className="text-[13px] font-medium text-[color:var(--detail-accent,#3D8BD0)]">
                           {KANBAN_GROUPS.find((g) => g.key === kanbanSubGroup)?.label}
                         </span>
                       ) : (
-                        <span className="text-[13px] text-[#94A3B8]">None</span>
+                        <span className="text-[13px] text-[color:var(--detail-text-faint,#94A3B8)]">None</span>
                       )}
-                      <ChevronRight size={14} className="text-[#9CA3AF]" />
+                      <ChevronRight size={14} className="text-[color:var(--detail-text-faint,#9CA3AF)]" />
                     </button>
                   )}
                   {view === 'kanban' && (
@@ -1093,16 +1093,16 @@ export function TicketGridToolbar({
                         setGearOpen(false);
                         if (r) setFieldMgr({ right: r.right, bottom: r.bottom });
                       }}
-                      className="flex w-full items-center gap-2 px-3 py-2.5 text-left transition-colors hover:bg-[#F9FAFB]"
+                      className="flex w-full items-center gap-2 px-3 py-2.5 text-left transition-colors hover:bg-[color:var(--detail-surface,#F9FAFB)]"
                     >
-                      <Columns3 size={14} className="flex-shrink-0 text-[#7B8FA5]" />
-                      <span className="flex-1 text-[13px] text-[#364658]">Card fields</span>
+                      <Columns3 size={14} className="flex-shrink-0 text-[color:var(--detail-text-muted,#7B8FA5)]" />
+                      <span className="flex-1 text-[13px] text-[color:var(--detail-text,#364658)]">Card fields</span>
                       {cardFields.length ? (
-                        <span className="text-[13px] font-medium text-[#3D8BD0]">{cardFields.length} shown</span>
+                        <span className="text-[13px] font-medium text-[color:var(--detail-accent,#3D8BD0)]">{cardFields.length} shown</span>
                       ) : (
-                        <span className="text-[13px] text-[#94A3B8]">None</span>
+                        <span className="text-[13px] text-[color:var(--detail-text-faint,#94A3B8)]">None</span>
                       )}
-                      <ChevronRight size={14} className="text-[#9CA3AF]" />
+                      <ChevronRight size={14} className="text-[color:var(--detail-text-faint,#9CA3AF)]" />
                     </button>
                   )}
                   {isList && (
@@ -1111,16 +1111,16 @@ export function TicketGridToolbar({
                         setGroupQuery('');
                         setGearView('group');
                       }}
-                      className="flex w-full items-center gap-2 px-3 py-2.5 text-left transition-colors hover:bg-[#F9FAFB]"
+                      className="flex w-full items-center gap-2 px-3 py-2.5 text-left transition-colors hover:bg-[color:var(--detail-surface,#F9FAFB)]"
                     >
-                      <Columns3 size={14} className="flex-shrink-0 text-[#7B8FA5]" />
-                      <span className="flex-1 text-[13px] text-[#364658]">Group by</span>
+                      <Columns3 size={14} className="flex-shrink-0 text-[color:var(--detail-text-muted,#7B8FA5)]" />
+                      <span className="flex-1 text-[13px] text-[color:var(--detail-text,#364658)]">Group by</span>
                       {listGroupLabel ? (
-                        <span className="text-[13px] font-medium text-[#3D8BD0]">{listGroupLabel}</span>
+                        <span className="text-[13px] font-medium text-[color:var(--detail-accent,#3D8BD0)]">{listGroupLabel}</span>
                       ) : (
-                        <span className="text-[13px] text-[#9CA3AF]">None</span>
+                        <span className="text-[13px] text-[color:var(--detail-text-faint,#9CA3AF)]">None</span>
                       )}
-                      <ChevronRight size={14} className="text-[#9CA3AF]" />
+                      <ChevronRight size={14} className="text-[color:var(--detail-text-faint,#9CA3AF)]" />
                     </button>
                   )}
                   {isList && allowColumnEdit && (
@@ -1130,26 +1130,26 @@ export function TicketGridToolbar({
                       window.dispatchEvent(new CustomEvent('open-column-manager'));
                       setGearOpen(false);
                     }}
-                    className="flex w-full items-center gap-2 px-3 py-2.5 text-left transition-colors hover:bg-[#F9FAFB]"
+                    className="flex w-full items-center gap-2 px-3 py-2.5 text-left transition-colors hover:bg-[color:var(--detail-surface,#F9FAFB)]"
                   >
-                    <Settings2 size={14} className="flex-shrink-0 text-[#7B8FA5]" />
-                    <span className="flex-1 text-[13px] text-[#364658]">Columns</span>
+                    <Settings2 size={14} className="flex-shrink-0 text-[color:var(--detail-text-muted,#7B8FA5)]" />
+                    <span className="flex-1 text-[13px] text-[color:var(--detail-text,#364658)]">Columns</span>
                     {gridCols.length > 0 && (
-                      <span className="text-[13px] font-medium text-[#3D8BD0]">{gridCols.length} selected</span>
+                      <span className="text-[13px] font-medium text-[color:var(--detail-accent,#3D8BD0)]">{gridCols.length} selected</span>
                     )}
-                    <ChevronRight size={14} className="text-[#9CA3AF]" />
+                    <ChevronRight size={14} className="text-[color:var(--detail-text-faint,#9CA3AF)]" />
                   </button>
                   )}
                   {isList && allowColumnEdit && (
                     <>
-                  <div className="border-t border-[#F0F2F5]" />
+                  <div className="border-t border-[color:var(--detail-border-soft,#F0F2F5)]" />
                   <button
                     onClick={() => {
                       localStorage.removeItem('ticketListColumnsV2');
                       toast.success('Columns reset to default — reloading');
                       window.setTimeout(() => window.location.reload(), 600);
                     }}
-                    className="flex w-full items-center gap-2 px-3 py-2.5 text-left text-[13px] text-[#64748B] transition-colors hover:bg-[#F9FAFB] hover:text-[#364658]"
+                    className="flex w-full items-center gap-2 px-3 py-2.5 text-left text-[13px] text-[color:var(--detail-text-secondary,#64748B)] transition-colors hover:bg-[color:var(--detail-surface,#F9FAFB)] hover:text-[color:var(--detail-text,#364658)]"
                   >
                     Reset columns to default
                   </button>
@@ -1158,14 +1158,14 @@ export function TicketGridToolbar({
                 </>
               ) : gearView === 'subgroup' ? (
                 <>
-                  <div className="flex items-center gap-1.5 border-b border-[#F0F2F5] px-2 py-2">
+                  <div className="flex items-center gap-1.5 border-b border-[color:var(--detail-border-soft,#F0F2F5)] px-2 py-2">
                     <button
                       onClick={() => setGearView('main')}
-                      className="flex size-6 items-center justify-center rounded text-[#64748B] transition-colors hover:bg-[#F3F4F6]"
+                      className="flex size-6 items-center justify-center rounded text-[color:var(--detail-text-secondary,#64748B)] transition-colors hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)]"
                     >
                       <ChevronLeft size={15} />
                     </button>
-                    <span className="text-[13px] font-semibold text-[#1E293B]">Sub group</span>
+                    <span className="text-[13px] font-semibold text-[color:var(--page-text-color,#1E293B)]">Sub group</span>
                   </div>
                   <div className="py-1">
                     <button
@@ -1173,10 +1173,10 @@ export function TicketGridToolbar({
                         setKanbanSubGroup(null);
                         setGearView('main');
                       }}
-                      className="flex w-full items-center gap-2 px-3 py-2 text-left text-[13px] text-[#364658] transition-colors hover:bg-[#F9FAFB]"
+                      className="flex w-full items-center gap-2 px-3 py-2 text-left text-[13px] text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F9FAFB)]"
                     >
                       <span className="flex-1">None</span>
-                      {!kanbanSubGroup && <Check size={14} className="text-[#3D8BD0]" />}
+                      {!kanbanSubGroup && <Check size={14} className="text-[color:var(--detail-accent,#3D8BD0)]" />}
                     </button>
                     {/* The column axis cannot also be the lane axis. */}
                     {KANBAN_GROUPS.filter((g) => g.key !== kanbanGroup).map((g) => (
@@ -1186,33 +1186,33 @@ export function TicketGridToolbar({
                           setKanbanSubGroup(g.key);
                           setGearView('main');
                         }}
-                        className="flex w-full items-center gap-2 px-3 py-2 text-left text-[13px] text-[#364658] transition-colors hover:bg-[#F9FAFB]"
+                        className="flex w-full items-center gap-2 px-3 py-2 text-left text-[13px] text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F9FAFB)]"
                       >
                         <span className="flex-1 truncate">{g.label}</span>
-                        {kanbanSubGroup === g.key && <Check size={14} className="flex-shrink-0 text-[#3D8BD0]" />}
+                        {kanbanSubGroup === g.key && <Check size={14} className="flex-shrink-0 text-[color:var(--detail-accent,#3D8BD0)]" />}
                       </button>
                     ))}
                   </div>
                 </>
               ) : (
                 <>
-                  <div className="flex items-center gap-1.5 border-b border-[#F0F2F5] px-2 py-2">
+                  <div className="flex items-center gap-1.5 border-b border-[color:var(--detail-border-soft,#F0F2F5)] px-2 py-2">
                     <button
                       onClick={() => setGearView('main')}
-                      className="flex size-6 items-center justify-center rounded text-[#64748B] transition-colors hover:bg-[#F3F4F6]"
+                      className="flex size-6 items-center justify-center rounded text-[color:var(--detail-text-secondary,#64748B)] transition-colors hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)]"
                     >
                       <ChevronLeft size={15} />
                     </button>
-                    <span className="text-[13px] font-semibold text-[#1E293B]">Group by</span>
+                    <span className="text-[13px] font-semibold text-[color:var(--page-text-color,#1E293B)]">Group by</span>
                   </div>
                   {isList && gridCols.length > 7 && (
-                    <div className="border-b border-[#F0F2F5] p-2">
+                    <div className="border-b border-[color:var(--detail-border-soft,#F0F2F5)] p-2">
                       <input
                         autoFocus
                         value={groupQuery}
                         onChange={(e) => setGroupQuery(e.target.value)}
                         placeholder="Search columns..."
-                        className="h-8 w-full rounded border border-[#E5E7EB] bg-[#F9FAFB] px-2.5 text-[13px] text-[#364658] placeholder:text-[#9CA3AF] focus:border-[#3D8BD0] focus:bg-white focus:outline-none"
+                        className="h-8 w-full rounded border border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--detail-surface,#F9FAFB)] px-2.5 text-[13px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:border-[color:var(--detail-accent,#3D8BD0)] focus:bg-[color:var(--page-background-color,#fff)] focus:outline-none"
                       />
                     </div>
                   )}
@@ -1224,10 +1224,10 @@ export function TicketGridToolbar({
                             window.dispatchEvent(new CustomEvent('set-group-by', { detail: null }));
                             setGearView('main');
                           }}
-                          className="flex w-full items-center gap-2 px-3 py-2 text-left text-[13px] text-[#364658] transition-colors hover:bg-[#F9FAFB]"
+                          className="flex w-full items-center gap-2 px-3 py-2 text-left text-[13px] text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F9FAFB)]"
                         >
                           <span className="flex-1">None</span>
-                          {!listGroupLabel && <Check size={14} className="text-[#3D8BD0]" />}
+                          {!listGroupLabel && <Check size={14} className="text-[color:var(--detail-accent,#3D8BD0)]" />}
                         </button>
                         {/* The AI axes are not columns — they answer a different question
                             from the field groupings, so they live in ONE softly AI-tinted
@@ -1237,9 +1237,9 @@ export function TicketGridToolbar({
                         {noun === 'request' && AI_GROUP_MENU.some((o) => o.label.toLowerCase().includes(groupQuery.trim().toLowerCase())) && (
                           <div
                             className="mx-1.5 my-1 overflow-hidden rounded-md pb-1"
-                            style={{ background: 'linear-gradient(90deg, rgba(76, 177, 254, 0.04) 0%, rgba(115, 30, 251, 0.04) 41.49%, rgba(249, 17, 227, 0.04) 100%), #FFF' }}
+                            style={{ background: 'linear-gradient(90deg, rgba(76, 177, 254, 0.04) 0%, rgba(115, 30, 251, 0.04) 41.49%, rgba(249, 17, 227, 0.04$1, var(--page-background-color,#fff)' }}
                           >
-                            <div className="flex items-center gap-1.5 px-3 pb-1 pt-2 text-[11px] font-semibold uppercase tracking-wide text-[#7B8FA5]">
+                            <div className="flex items-center gap-1.5 px-3 pb-1 pt-2 text-[11px] font-semibold uppercase tracking-wide text-[color:var(--detail-text-muted,#7B8FA5)]">
                               <AiSparkle size={12} className="flex-shrink-0" />
                               AI Grouping
                             </div>
@@ -1250,14 +1250,14 @@ export function TicketGridToolbar({
                                   window.dispatchEvent(new CustomEvent('set-group-by', { detail: o.key }));
                                   setGearView('main');
                                 }}
-                                className="flex w-full items-center gap-2 px-3 py-2 text-left text-[13px] text-[#364658] transition-colors hover:bg-white/70"
+                                className="flex w-full items-center gap-2 px-3 py-2 text-left text-[13px] text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--page-background-color,#fff)]/70"
                               >
                                 <span className="truncate">{o.label}</span>
                                 <Tooltip delayDuration={200}>
                                   <TooltipTrigger asChild>
                                     <span
                                       onClick={(e) => e.stopPropagation()}
-                                      className="flex size-5 flex-shrink-0 cursor-default items-center justify-center rounded text-[#9CA3AF] transition-colors hover:bg-white/70 hover:text-[#64748B]"
+                                      className="flex size-5 flex-shrink-0 cursor-default items-center justify-center rounded text-[color:var(--detail-text-faint,#9CA3AF)] transition-colors hover:bg-[color:var(--page-background-color,#fff)]/70 hover:text-[color:var(--detail-text-secondary,#64748B)]"
                                     >
                                       <Info size={13} />
                                     </span>
@@ -1267,7 +1267,7 @@ export function TicketGridToolbar({
                                   </TooltipContent>
                                 </Tooltip>
                                 <span className="flex-1" />
-                                {listGroupLabel === o.label && <Check size={14} className="flex-shrink-0 text-[#3D8BD0]" />}
+                                {listGroupLabel === o.label && <Check size={14} className="flex-shrink-0 text-[color:var(--detail-accent,#3D8BD0)]" />}
                               </button>
                             ))}
                           </div>
@@ -1276,7 +1276,7 @@ export function TicketGridToolbar({
                         {gridCols
                           .filter((c) => c.key !== 'id' && c.key !== 'subject')
                           .some((c) => c.label.toLowerCase().includes(groupQuery.trim().toLowerCase())) && (
-                          <div className="px-3 pb-1 pt-1.5 text-[11px] font-semibold uppercase tracking-wide text-[#7B8FA5]">
+                          <div className="px-3 pb-1 pt-1.5 text-[11px] font-semibold uppercase tracking-wide text-[color:var(--detail-text-muted,#7B8FA5)]">
                             Fields
                           </div>
                         )}
@@ -1291,10 +1291,10 @@ export function TicketGridToolbar({
                                 window.dispatchEvent(new CustomEvent('set-group-by', { detail: c.key }));
                                 setGearView('main');
                               }}
-                              className="flex w-full items-center gap-2 px-3 py-2 text-left text-[13px] text-[#364658] transition-colors hover:bg-[#F9FAFB]"
+                              className="flex w-full items-center gap-2 px-3 py-2 text-left text-[13px] text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F9FAFB)]"
                             >
                               <span className="flex-1 truncate">{c.label}</span>
-                              {listGroupLabel === c.label && <Check size={14} className="flex-shrink-0 text-[#3D8BD0]" />}
+                              {listGroupLabel === c.label && <Check size={14} className="flex-shrink-0 text-[color:var(--detail-accent,#3D8BD0)]" />}
                             </button>
                           ))}
                       </>
@@ -1306,10 +1306,10 @@ export function TicketGridToolbar({
                             setKanbanGroup(g.key);
                             setGearView('main');
                           }}
-                          className="flex w-full items-center gap-2 px-3 py-2 text-left text-[13px] text-[#364658] transition-colors hover:bg-[#F9FAFB]"
+                          className="flex w-full items-center gap-2 px-3 py-2 text-left text-[13px] text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F9FAFB)]"
                         >
                           <span className="flex-1">{g.label}</span>
-                          {kanbanGroup === g.key && <Check size={14} className="text-[#3D8BD0]" />}
+                          {kanbanGroup === g.key && <Check size={14} className="text-[color:var(--detail-accent,#3D8BD0)]" />}
                         </button>
                       ))
                     )}
@@ -1326,7 +1326,7 @@ export function TicketGridToolbar({
         {primaryAction && (
           <button
             onClick={() => (primaryAction.onClick ? primaryAction.onClick() : toast(`${primaryAction.label} — coming soon`))}
-            className="inline-flex h-8 flex-shrink-0 items-center gap-1.5 whitespace-nowrap rounded bg-[#3D8BD0] px-3 text-[13px] font-medium text-white transition-colors hover:bg-[#2F7AB8]"
+            className="inline-flex h-8 flex-shrink-0 items-center gap-1.5 whitespace-nowrap rounded bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] px-3 text-[13px] font-medium text-[color:var(--on-fill,#fff)] transition-colors hover:bg-[color:var(--primary-button-hover-bg,#2F7AB8)] hover:[--on-fill:var(--primary-button-text,#fff)]"
           >
             <Plus size={15} />
             {primaryAction.label}
@@ -1339,7 +1339,7 @@ export function TicketGridToolbar({
         <div className="relative" ref={moreRef}>
           <button
             onClick={() => setMoreOpen((v) => !v)}
-            className={`${ICON_BTN} ${moreOpen ? '!border-[#3D8BD0] !bg-[#EBF5FF] !text-[#3D8BD0]' : ''}`}
+            className={`${ICON_BTN} ${moreOpen ? '!border-[color:var(--detail-accent,#3D8BD0)] !bg-[color:var(--detail-pill-bg,#EBF5FF)] !text-[color:var(--detail-accent,#3D8BD0)]' : ''}`}
             title="More actions"
           >
             <MoreVertical size={16} />
@@ -1361,9 +1361,9 @@ export function TicketGridToolbar({
                     if (a.onSelect && anchor) a.onSelect(anchor);
                     else toast(`${a.label} — coming soon`);
                   }}
-                  className="flex w-full items-center gap-2.5 px-3 py-2 text-left text-[13px] text-[#364658] transition-colors hover:bg-[#F9FAFB]"
+                  className="flex w-full items-center gap-2.5 px-3 py-2 text-left text-[13px] text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F9FAFB)]"
                 >
-                  <a.icon size={15} className="flex-shrink-0 text-[#64748B]" />
+                  <a.icon size={15} className="flex-shrink-0 text-[color:var(--detail-text-secondary,#64748B)]" />
                   <span className="flex-1 truncate">{a.label}</span>
                 </button>
               ))}

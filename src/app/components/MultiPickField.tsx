@@ -164,20 +164,20 @@ export function MultiPickField({ value, options, onChange, placeholder = 'Select
   const mark = (s: string, needle = ql) => {
     const at = needle ? s.toLowerCase().indexOf(needle) : -1;
     if (at < 0) return s;
-    return <>{s.slice(0, at)}<mark className="rounded-sm bg-[#FDE68A] text-inherit">{s.slice(at, at + needle.length)}</mark>{s.slice(at + needle.length)}</>;
+    return <>{s.slice(0, at)}<mark className="rounded-sm bg-[color:var(--detail-tag-warning-bg,#FDE68A)] text-inherit">{s.slice(at, at + needle.length)}</mark>{s.slice(at + needle.length)}</>;
   };
   const badge = (o?: PickOption) => o?.kind === 'group'
-    ? <span className="flex size-6 flex-shrink-0 items-center justify-center rounded bg-[#EEF2F6] text-[#64748B]"><Users size={13} /></span>
-    : <span className="flex size-6 flex-shrink-0 items-center justify-center rounded bg-[#3D8BD0] text-[10px] font-semibold text-white">{o?.initials ?? labelOf(o?.value ?? '').slice(0, 2).toUpperCase()}</span>;
+    ? <span className="flex size-6 flex-shrink-0 items-center justify-center rounded bg-[color:var(--detail-segment-active-bg,#EEF2F6)] text-[color:var(--detail-text-secondary,#64748B)]"><Users size={13} /></span>
+    : <span className="flex size-6 flex-shrink-0 items-center justify-center rounded bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] text-[10px] font-semibold text-[color:var(--on-fill,#fff)]">{o?.initials ?? labelOf(o?.value ?? '').slice(0, 2).toUpperCase()}</span>;
 
   const clearAll = (where: 'chips' | 'side', onDone?: () => void) => (confirm === where ? (
     <span className="flex items-center gap-2 text-[11px]">
-      <span className="text-[#7B8FA5]">Clear {value.length}?</span>
-      <button type="button" onClick={() => setConfirm(null)} className="font-medium text-[#7B8FA5] hover:text-[#364658]">Keep</button>
-      <button type="button" onClick={() => { onChange([]); setConfirm(null); onDone?.(); }} className="font-semibold text-[#DC2626]">Clear</button>
+      <span className="text-[color:var(--detail-text-muted,#7B8FA5)]">Clear {value.length}?</span>
+      <button type="button" onClick={() => setConfirm(null)} className="font-medium text-[color:var(--detail-text-muted,#7B8FA5)] hover:text-[color:var(--detail-text,#364658)]">Keep</button>
+      <button type="button" onClick={() => { onChange([]); setConfirm(null); onDone?.(); }} className="font-semibold text-[color:var(--detail-tag-danger-text,#DC2626)]">Clear</button>
     </span>
   ) : (
-    <button type="button" onClick={() => setConfirm(where)} className="text-[11px] font-medium text-[#DC2626] hover:underline">Clear all</button>
+    <button type="button" onClick={() => setConfirm(where)} className="text-[11px] font-medium text-[color:var(--detail-tag-danger-text,#DC2626)] hover:underline">Clear all</button>
   ));
 
   const newest = value[value.length - 1];
@@ -200,25 +200,25 @@ export function MultiPickField({ value, options, onChange, placeholder = 'Select
         aria-expanded={open}
         onClick={() => setOpen((o) => !o)}
         onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setOpen(true); } }}
-        className={`flex h-8 w-full cursor-pointer items-center gap-1.5 rounded border bg-white pl-2 pr-2 text-[12px] transition-colors ${open ? 'border-[#3D8BD0] ring-1 ring-[#3D8BD0]' : invalid ? 'border-[#F25C4E]' : 'border-[#DFE5ED] hover:border-[#CBD5E1]'}`}
+        className={`flex h-8 w-full cursor-pointer items-center gap-1.5 rounded border bg-[color:var(--page-background-color,#fff)] pl-2 pr-2 text-[12px] transition-colors ${open ? 'border-[color:var(--detail-accent,#3D8BD0)] ring-1 ring-[color:var(--detail-accent,#3D8BD0)]' : invalid ? 'border-[color:var(--red-50,#F25C4E)]' : 'border-[color:var(--detail-border,#DFE5ED)] hover:border-[color:var(--detail-border,#CBD5E1)]'}`}
       >
         {value.length === 0 ? (
-          <span className="flex-1 pl-1 text-[#364658]/60">{placeholder}</span>
+          <span className="flex-1 pl-1 text-[color:var(--detail-text,#364658)]/60">{placeholder}</span>
         ) : (
           <span className="flex min-w-0 flex-1 items-center gap-1.5">
-            <span className="inline-flex min-w-0 items-center gap-1 rounded bg-[#EEF2F6] py-0.5 pl-2 pr-1 text-[12px] text-[#364658]">
+            <span className="inline-flex min-w-0 items-center gap-1 rounded bg-[color:var(--detail-segment-active-bg,#EEF2F6)] py-0.5 pl-2 pr-1 text-[12px] text-[color:var(--detail-text,#364658)]">
               <span className="truncate">{labelOf(newest)}</span>
-              <button type="button" title="Remove" onClick={(e) => { e.stopPropagation(); removeOne(newest); }} className="flex size-4 flex-shrink-0 items-center justify-center rounded text-[#7B8FA5] hover:bg-[#DFE5ED] hover:text-[#364658]"><X size={11} /></button>
+              <button type="button" title="Remove" onClick={(e) => { e.stopPropagation(); removeOne(newest); }} className="flex size-4 flex-shrink-0 items-center justify-center rounded text-[color:var(--detail-text-muted,#7B8FA5)] hover:bg-[color:var(--neutral-lighter,#DFE5ED)] hover:text-[color:var(--detail-text,#364658)]"><X size={11} /></button>
             </span>
             {rest.length > 0 && (
               <Tooltip delayDuration={0}>
-                <TooltipTrigger asChild><span className="flex-shrink-0 rounded bg-[#EBF5FF] px-1.5 py-0.5 text-[11px] font-medium text-[#3D8BD0]">+{rest.length}</span></TooltipTrigger>
+                <TooltipTrigger asChild><span className="flex-shrink-0 rounded bg-[color:var(--detail-pill-bg,#EBF5FF)] px-1.5 py-0.5 text-[11px] font-medium text-[color:var(--detail-accent,#3D8BD0)]">+{rest.length}</span></TooltipTrigger>
                 <TooltipContent side="top" className="text-wrap max-w-[260px] whitespace-pre-line">{rest.slice(0, 12).map(labelOf).join('\n') + (rest.length > 12 ? `\n+${rest.length - 12} more` : '')}</TooltipContent>
               </Tooltip>
             )}
           </span>
         )}
-        <ChevronDown size={15} className={`flex-shrink-0 text-[#7B8FA5] transition-transform ${open ? 'rotate-180' : ''}`} />
+        <ChevronDown size={15} className={`flex-shrink-0 text-[color:var(--detail-text-muted,#7B8FA5)] transition-transform ${open ? 'rotate-180' : ''}`} />
       </div>
 
       {open && pos && createPortal(
@@ -227,7 +227,7 @@ export function MultiPickField({ value, options, onChange, placeholder = 'Select
           data-rule-menu
           role="dialog"
           style={{ left: pos.left, width: pos.width, top: pos.top, bottom: pos.bottom }}
-          className={`fixed z-[10060] flex max-h-[440px] min-h-[260px] flex-col border border-[#DFE5ED] bg-white p-2 shadow-lg ${side && sp ? (sp.onLeft ? 'rounded-r-lg' : 'rounded-l-lg') : 'rounded-lg'}`}
+          className={`fixed z-[10060] flex max-h-[440px] min-h-[260px] flex-col border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] p-2 shadow-lg ${side && sp ? (sp.onLeft ? 'rounded-r-lg' : 'rounded-l-lg') : 'rounded-lg'}`}
         >
           <div className="relative flex-shrink-0">
             <input
@@ -237,30 +237,30 @@ export function MultiPickField({ value, options, onChange, placeholder = 'Select
               onKeyDown={onKey}
               placeholder={searchPh}
               aria-label="Search"
-              className={`h-8 w-full rounded border bg-[#F9FAFB] pl-3 pr-8 text-[12px] text-[#364658] placeholder:text-[#364658]/60 focus:bg-white focus:outline-none focus:ring-1 ${error ? 'border-[#F25C4E] focus:border-[#F25C4E] focus:ring-[#F25C4E]' : 'border-[#DFE5ED] focus:border-[#3D8BD0] focus:ring-[#3D8BD0]'}`}
+              className={`h-8 w-full rounded border bg-[color:var(--detail-surface,#F9FAFB)] pl-3 pr-8 text-[12px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text,#364658)]/60 focus:bg-[color:var(--page-background-color,#fff)] focus:outline-none focus:ring-1 ${error ? 'border-[color:var(--red-50,#F25C4E)] focus:border-[color:var(--red-50,#F25C4E)] focus:ring-[color:var(--red-50,#F25C4E)]' : 'border-[color:var(--detail-border,#DFE5ED)] focus:border-[color:var(--detail-accent,#3D8BD0)] focus:ring-[color:var(--detail-accent,#3D8BD0)]'}`}
             />
             {q
-              ? <button type="button" aria-label="Clear search" onClick={() => setQ('')} className="absolute right-1.5 top-1/2 flex size-5 -translate-y-1/2 items-center justify-center rounded text-[#7B8FA5] hover:bg-[#EEF2F6]"><X size={13} /></button>
-              : <Search size={14} className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-[#9CA3AF]" />}
+              ? <button type="button" aria-label="Clear search" onClick={() => setQ('')} className="absolute right-1.5 top-1/2 flex size-5 -translate-y-1/2 items-center justify-center rounded text-[color:var(--detail-text-muted,#7B8FA5)] hover:bg-[color:var(--detail-segment-active-bg,#EEF2F6)]"><X size={13} /></button>
+              : <Search size={14} className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-[color:var(--detail-text-faint,#9CA3AF)]" />}
           </div>
-          {error && <p className="px-1 pt-1 text-[11px] text-[#F25C4E]">{error}</p>}
+          {error && <p className="px-1 pt-1 text-[11px] text-[color:var(--red-50,#F25C4E)]">{error}</p>}
 
           {/* The chips strip — hidden while the Selected panel is open beside the popup (it says the same). */}
           {value.length > 0 && !side && (
             <div className="flex-shrink-0 px-1 pt-2.5">
               <div className="mb-1.5 flex h-5 items-center justify-between">
-                <span className="text-[11px] font-medium tabular-nums text-[#7B8FA5]">Selected Items ({value.length})</span>
+                <span className="text-[11px] font-medium tabular-nums text-[color:var(--detail-text-muted,#7B8FA5)]">Selected Items ({value.length})</span>
                 {clearAll('chips')}
               </div>
               <div className="flex flex-wrap gap-1.5">
                 {newestFirst.slice(0, MAX_CHIPS).map((v) => (
-                  <span key={v} className="inline-flex max-w-full items-center gap-1 rounded bg-[#EEF2F6] py-0.5 pl-2 pr-1 text-[12px] text-[#364658]">
+                  <span key={v} className="inline-flex max-w-full items-center gap-1 rounded bg-[color:var(--detail-segment-active-bg,#EEF2F6)] py-0.5 pl-2 pr-1 text-[12px] text-[color:var(--detail-text,#364658)]">
                     <span className="truncate">{labelOf(v)}</span>
-                    <button type="button" title="Remove" onClick={() => removeOne(v)} className="flex size-4 flex-shrink-0 items-center justify-center rounded text-[#7B8FA5] hover:bg-[#DFE5ED] hover:text-[#364658]"><X size={11} /></button>
+                    <button type="button" title="Remove" onClick={() => removeOne(v)} className="flex size-4 flex-shrink-0 items-center justify-center rounded text-[color:var(--detail-text-muted,#7B8FA5)] hover:bg-[color:var(--neutral-lighter,#DFE5ED)] hover:text-[color:var(--detail-text,#364658)]"><X size={11} /></button>
                   </span>
                 ))}
                 {value.length > MAX_CHIPS && (
-                  <button type="button" onClick={() => { setSide(true); setConfirm(null); }} className="h-6 rounded px-1.5 text-[12px] font-medium text-[#3D8BD0] hover:bg-[#F6F9FC]">
+                  <button type="button" onClick={() => { setSide(true); setConfirm(null); }} className="h-6 rounded px-1.5 text-[12px] font-medium text-[color:var(--page-link-color,#3D8BD0)] hover:bg-[color:var(--detail-surface,#F6F9FC)]">
                     +{value.length - MAX_CHIPS} more
                   </button>
                 )}
@@ -271,9 +271,9 @@ export function MultiPickField({ value, options, onChange, placeholder = 'Select
           <div ref={listRef} role="listbox" aria-multiselectable="true" className="mt-2 min-h-0 flex-1 overflow-y-auto">
             {isNew && (
               <button type="button" data-hi={hi === 0 ? '1' : undefined} onMouseEnter={() => setHi(0)} onClick={() => addTyped()}
-                className={`flex h-[34px] w-full items-center gap-2 rounded px-2 text-left text-[13px] text-[#3D8BD0] ${hi === 0 ? 'bg-[#F6F9FC]' : ''}`}>
+                className={`flex h-[34px] w-full items-center gap-2 rounded px-2 text-left text-[13px] text-[color:var(--detail-accent,#3D8BD0)] ${hi === 0 ? 'bg-[color:var(--detail-surface,#F6F9FC)]' : ''}`}>
                 <span className="min-w-0 flex-1 truncate font-medium">Add “{typed}”</span>
-                <kbd className="flex-shrink-0 rounded border border-[#DFE5ED] px-1 text-[10px] text-[#7B8FA5]">Enter</kbd>
+                <kbd className="flex-shrink-0 rounded border border-[color:var(--detail-border,#DFE5ED)] px-1 text-[10px] text-[color:var(--detail-text-muted,#7B8FA5)]">Enter</kbd>
               </button>
             )}
             {rows.map((o, i) => {
@@ -283,7 +283,7 @@ export function MultiPickField({ value, options, onChange, placeholder = 'Select
               const s = on(o.value);
               return (
                 <div key={o.value}>
-                  {header && <div className="px-2 pb-1 pt-2 text-[11px] font-medium uppercase tracking-wide text-[#7B8FA5]">{header}</div>}
+                  {header && <div className="px-2 pb-1 pt-2 text-[11px] font-medium uppercase tracking-wide text-[color:var(--detail-text-muted,#7B8FA5)]">{header}</div>}
                   <button
                     type="button"
                     role="option"
@@ -291,16 +291,16 @@ export function MultiPickField({ value, options, onChange, placeholder = 'Select
                     data-hi={hi === at ? '1' : undefined}
                     onMouseEnter={() => setHi(at)}
                     onClick={() => toggle(o.value)}
-                    className={`flex h-[34px] w-full items-center gap-2 rounded px-2 text-left text-[13px] text-[#1D2A3E] ${hi === at ? 'bg-[#F6F9FC]' : ''}`}
+                    className={`flex h-[34px] w-full items-center gap-2 rounded px-2 text-left text-[13px] text-[color:var(--page-text-color,#1D2A3E)] ${hi === at ? 'bg-[color:var(--detail-surface,#F6F9FC)]' : ''}`}
                   >
                     {o.kind && badge(o)}
                     <span className="min-w-0 flex-1 truncate">
                       {mark(o.label)}
-                      {o.sub && <span className="text-[#7B8FA5]"> ({mark(o.sub)})</span>}
+                      {o.sub && <span className="text-[color:var(--detail-text-muted,#7B8FA5)]"> ({mark(o.sub)})</span>}
                     </span>
                     {/* the checkbox at the right, as the workflow picker: empty = not picked, filled blue ✓ = picked */}
-                    <span aria-hidden className={`flex size-4 flex-shrink-0 items-center justify-center rounded border-[1.5px] transition-colors ${s ? 'border-[#3D8BD0] bg-[#3D8BD0]' : hi === at ? 'border-[#8E9FBC] bg-white' : 'border-[#CBD5E1] bg-white'}`}>
-                      {s && <Check size={11} strokeWidth={3} className="text-white" />}
+                    <span aria-hidden className={`flex size-4 flex-shrink-0 items-center justify-center rounded border-[1.5px] transition-colors ${s ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)]' : hi === at ? 'border-[color:var(--border-color-hover,#8E9FBC)] bg-[color:var(--page-background-color,#fff)]' : 'border-[color:var(--detail-border,#CBD5E1)] bg-[color:var(--page-background-color,#fff)]'}`}>
+                      {s && <Check size={11} strokeWidth={3} className="text-[color:var(--on-fill,#fff)]" />}
                     </span>
                   </button>
                 </div>
@@ -310,8 +310,8 @@ export function MultiPickField({ value, options, onChange, placeholder = 'Select
                 then a quiet line; a pick-only list says there is no match. */}
             {!rows.length && !isNew && (
               adds && !typed
-                ? (value.length ? <p className="px-2 py-2.5 text-[12px] text-[#9CA3AF]">Search to find more, or type a new one and press Enter</p> : emptyState)
-                : <p className="px-2 py-2 text-[12px] text-[#9CA3AF]">{adds && typed && on(typed) ? 'Already added' : adds && typed && !validTyped ? (mode === 'email' ? 'Keep typing a full email address' : 'No matches') : 'No matches'}</p>
+                ? (value.length ? <p className="px-2 py-2.5 text-[12px] text-[color:var(--detail-text-faint,#9CA3AF)]">Search to find more, or type a new one and press Enter</p> : emptyState)
+                : <p className="px-2 py-2 text-[12px] text-[color:var(--detail-text-faint,#9CA3AF)]">{adds && typed && on(typed) ? 'Already added' : adds && typed && !validTyped ? (mode === 'email' ? 'Keep typing a full email address' : 'No matches') : 'No matches'}</p>
             )}
           </div>
         </div>,
@@ -325,35 +325,35 @@ export function MultiPickField({ value, options, onChange, placeholder = 'Select
           role="dialog"
           aria-label="Selected items"
           style={{ left: sp.left, top: sp.top, height: sp.h, width: 300 }}
-          className={`fixed z-[10061] flex flex-col border border-[#DFE5ED] bg-[#F9FAFB] shadow-lg ${sp.onLeft ? 'rounded-l-lg' : 'rounded-r-lg'}`}
+          className={`fixed z-[10061] flex flex-col border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--detail-surface,#F9FAFB)] shadow-lg ${sp.onLeft ? 'rounded-l-lg' : 'rounded-r-lg'}`}
         >
           <div className="flex flex-shrink-0 items-center gap-1.5 px-3 pt-3">
-            <span className="min-w-0 flex-1 truncate text-[13px] font-semibold text-[#364658]">Selected <span className="font-normal tabular-nums text-[#7B8FA5]">· {value.length}</span></span>
+            <span className="min-w-0 flex-1 truncate text-[13px] font-semibold text-[color:var(--detail-text,#364658)]">Selected <span className="font-normal tabular-nums text-[color:var(--detail-text-muted,#7B8FA5)]">· {value.length}</span></span>
             {clearAll('side', () => setSq(''))}
             {/* collapse, not ×: it folds the list back into the popup — the chevrons point at the popup */}
             <Tooltip><TooltipTrigger asChild>
-              <button type="button" aria-label="Collapse list" onClick={() => { setSide(false); setConfirm(null); }} className="-mr-1 flex size-6 items-center justify-center rounded text-[#7B8FA5] hover:bg-[#EEF2F6]">
+              <button type="button" aria-label="Collapse list" onClick={() => { setSide(false); setConfirm(null); }} className="-mr-1 flex size-6 items-center justify-center rounded text-[color:var(--detail-text-muted,#7B8FA5)] hover:bg-[color:var(--detail-segment-active-bg,#EEF2F6)]">
                 <ChevronsRight size={14} className={sp.onLeft ? '' : 'rotate-180'} />
               </button>
             </TooltipTrigger><TooltipContent side="top">Collapse list</TooltipContent></Tooltip>
           </div>
           <div className="relative flex-shrink-0 px-3 pb-1 pt-2.5">
             <input value={sq} onChange={(e) => { setSq(e.target.value); setConfirm(null); }} placeholder="Search selected" aria-label="Search selected"
-              className="h-8 w-full rounded border border-[#DFE5ED] bg-white pl-3 pr-8 text-[12px] text-[#364658] placeholder:text-[#364658]/60 focus:border-[#3D8BD0] focus:outline-none focus:ring-1 focus:ring-[#3D8BD0]" />
-            <Search size={14} className="pointer-events-none absolute right-5 top-1/2 mt-[3px] -translate-y-1/2 text-[#9CA3AF]" />
+              className="h-8 w-full rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] pl-3 pr-8 text-[12px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text,#364658)]/60 focus:border-[color:var(--detail-accent,#3D8BD0)] focus:outline-none focus:ring-1 focus:ring-[color:var(--detail-accent,#3D8BD0)]" />
+            <Search size={14} className="pointer-events-none absolute right-5 top-1/2 mt-[3px] -translate-y-1/2 text-[color:var(--detail-text-faint,#9CA3AF)]" />
           </div>
           <div className="min-h-0 flex-1 overflow-y-auto px-3 pb-2 pt-1">
             {sideList.map((v) => (
-              <div key={v} className="group/vs flex h-8 items-center gap-2 rounded pl-1 pr-1 hover:bg-[#EEF2F6]">
-                <span className="min-w-0 flex-1 truncate text-[13px] text-[#1D2A3E]" title={labelOf(v)}>{mark(labelOf(v), sql)}</span>
+              <div key={v} className="group/vs flex h-8 items-center gap-2 rounded pl-1 pr-1 hover:bg-[color:var(--detail-segment-active-bg,#EEF2F6)]">
+                <span className="min-w-0 flex-1 truncate text-[13px] text-[color:var(--page-text-color,#1D2A3E)]" title={labelOf(v)}>{mark(labelOf(v), sql)}</span>
                 {/* × only on hover — removes that one value */}
                 <button type="button" aria-label={`Remove ${labelOf(v)}`} onClick={() => removeOne(v)}
-                  className="flex size-6 flex-shrink-0 items-center justify-center rounded text-[#9CA3AF] opacity-0 transition-opacity hover:bg-[#FEF2F2] hover:text-[#DC2626] focus:opacity-100 group-hover/vs:opacity-100"><X size={12} /></button>
+                  className="flex size-6 flex-shrink-0 items-center justify-center rounded text-[color:var(--detail-text-faint,#9CA3AF)] opacity-0 transition-opacity hover:bg-[color:var(--detail-tag-danger-bg,#FEF2F2)] hover:text-[color:var(--detail-tag-danger-text,#DC2626)] focus:opacity-100 group-hover/vs:opacity-100"><X size={12} /></button>
               </div>
             ))}
-            {!sideList.length && <p className="px-1 py-3 text-[12px] text-[#9CA3AF]">No selected value matches</p>}
+            {!sideList.length && <p className="px-1 py-3 text-[12px] text-[color:var(--detail-text-faint,#9CA3AF)]">No selected value matches</p>}
           </div>
-          <div className="flex h-10 flex-shrink-0 items-center border-t border-[#E8EEF5] px-3 text-[12px] tabular-nums text-[#7B8FA5]">{value.length} selected</div>
+          <div className="flex h-10 flex-shrink-0 items-center border-t border-[color:var(--detail-border-soft,#E8EEF5)] px-3 text-[12px] tabular-nums text-[color:var(--detail-text-muted,#7B8FA5)]">{value.length} selected</div>
         </div>,
         document.body,
       )}
@@ -387,8 +387,8 @@ function EmptyEmails() {
         <circle cx="89" cy="68" r="3.2" stroke="#fff" strokeWidth="1.8" />
         <path d="M92.2 68v1.6a1.8 1.8 0 0 0 3.6 0V68a6.8 6.8 0 1 0-2.7 5.4" stroke="#fff" strokeWidth="1.8" strokeLinecap="round" />
       </EmptyArt>
-      <div className="mt-2 text-[13px] font-semibold text-[#1D2A3E]">No emails yet</div>
-      <div className="mt-1 max-w-[240px] text-[12px] leading-snug text-[#7B8FA5]">Search people, or type an email and press Enter to add it.</div>
+      <div className="mt-2 text-[13px] font-semibold text-[color:var(--page-text-color,#1D2A3E)]">No emails yet</div>
+      <div className="mt-1 max-w-[240px] text-[12px] leading-snug text-[color:var(--detail-text-muted,#7B8FA5)]">Search people, or type an email and press Enter to add it.</div>
     </div>
   );
 }
@@ -405,8 +405,8 @@ function EmptyTags() {
         <circle cx="88" cy="68" r="11" fill="#7B8FA5" />
         <path d="M88 63v10M83 68h10" stroke="#fff" strokeWidth="2.2" strokeLinecap="round" />
       </EmptyArt>
-      <div className="mt-2 text-[13px] font-semibold text-[#1D2A3E]">No tags added yet</div>
-      <div className="mt-1 max-w-[240px] text-[12px] leading-snug text-[#7B8FA5]">Search to see suggested tags, or type a new one and press Enter to add it.</div>
+      <div className="mt-2 text-[13px] font-semibold text-[color:var(--page-text-color,#1D2A3E)]">No tags added yet</div>
+      <div className="mt-1 max-w-[240px] text-[12px] leading-snug text-[color:var(--detail-text-muted,#7B8FA5)]">Search to see suggested tags, or type a new one and press Enter to add it.</div>
     </div>
   );
 }

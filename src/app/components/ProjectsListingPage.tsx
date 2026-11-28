@@ -126,8 +126,8 @@ const projectRow = (p: Project): Ticket => {
          A project's window is a plan, so the card shows the plan.) */
       stats: [
         { label: 'Tasks', value: plan.tasks },
-        { label: 'Completed', value: plan.completed, color: plan.completed ? '#15803D' : undefined },
-        { label: 'In progress', value: plan.inProgress, color: plan.inProgress ? '#B45309' : undefined },
+        { label: 'Completed', value: plan.completed, color: plan.completed ? 'var(--green-70,#15803D)' : undefined },
+        { label: 'In progress', value: plan.inProgress, color: plan.inProgress ? 'var(--orange-80,#B45309)' : undefined },
         { label: 'Not started', value: plan.notStarted },
         { label: 'Milestones', value: `${plan.milestonesDone}/${plan.milestones}` },
       ],

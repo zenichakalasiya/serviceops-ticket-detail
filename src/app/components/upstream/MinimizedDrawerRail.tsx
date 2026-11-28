@@ -1,4 +1,4 @@
-/* VENDORED from the upstream prototype (ronak-patel-motadata/ServiceOps-Ticket-Detail-, Oct 2026 sync).
+/* VENDORED from the upstream prototype (ronak-patel-motadata/ServiceOps-Ticket-Detail-, refreshed to f8e6271 on 27 Nov 2026).
    Used ONLY by the detail pages and listings brought in from upstream — this project's own detail
    pages keep their own version in ../. Do not edit to change our pages; edit ../ instead. */
 import { useEffect, useState, useRef } from 'react';
@@ -67,16 +67,16 @@ export function MinimizedDrawerRail({
       <button
         onClick={onRestore}
         aria-label="Expand panel"
-        className="group relative flex flex-col items-center gap-1.5 rounded-l-lg border border-r-0 border-[#DFE5ED] bg-white px-1.5 py-3 transition-colors hover:bg-[#F5F9FD]"
+        className="group relative flex flex-col items-center gap-1.5 rounded-l-lg border border-r-0 border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-1.5 py-3 transition-colors hover:bg-[color:var(--detail-surface,#F5F9FD)]"
         style={{ boxShadow: '-4px 0 16px rgba(0,0,0,0.08)' }}
       >
-        <ChevronLeft size={14} className="text-[#9ca3af] transition-colors group-hover:text-[#3D8BD0]" />
+        <ChevronLeft size={14} className="text-[color:var(--detail-text-faint,#9ca3af)] transition-colors group-hover:text-[color:var(--detail-accent,#3D8BD0)]" />
         {/* How many items are open — the number the collapsed state exists to answer. */}
-        <span className="flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-[#3D8BD0] px-1 text-[10px] font-semibold text-white">
+        <span className="flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] px-1 text-[10px] font-semibold text-[color:var(--on-fill,#fff)]">
           {items.length}
         </span>
         {/* What the number counts — a quiet edge-tab label reading top to bottom. */}
-        <span className="[writing-mode:vertical-rl] text-[10px] font-medium tracking-[0.08em] text-[#7B8FA5] transition-colors group-hover:text-[#3D8BD0]">
+        <span className="[writing-mode:vertical-rl] text-[10px] font-medium tracking-[0.08em] text-[color:var(--detail-text-muted,#7B8FA5)] transition-colors group-hover:text-[color:var(--detail-accent,#3D8BD0)]">
           Open items
         </span>
       </button>
@@ -86,16 +86,16 @@ export function MinimizedDrawerRail({
           Two coach marks in one product should be the same object wearing different words. */}
       {hint && !open && (
         <div className="absolute right-full top-1/2 -translate-y-1/2 pr-2.5">
-          <div className="animate-in fade-in-0 zoom-in-95 slide-in-from-right-2 relative w-[272px] whitespace-normal rounded-lg bg-[#1F2937] p-3 text-left shadow-2xl">
-            <span className="absolute -right-1 top-1/2 size-2 -translate-y-1/2 rotate-45 bg-[#1F2937]" />
-            <div className="text-[13px] font-semibold leading-snug text-white">Your minimized space</div>
-            <p className="mt-1 text-[12px] font-normal leading-relaxed text-white/85">
+          <div className="animate-in fade-in-0 zoom-in-95 slide-in-from-right-2 relative w-[272px] whitespace-normal rounded-lg bg-[color:var(--tooltip-background-color,#1F2937)] p-3 text-left shadow-2xl">
+            <span className="absolute -right-1 top-1/2 size-2 -translate-y-1/2 rotate-45 bg-[color:var(--tooltip-background-color,#1F2937)]" />
+            <div className="text-[13px] font-semibold leading-snug text-[color:var(--on-fill,#fff)]">Your minimized space</div>
+            <p className="mt-1 text-[12px] font-normal leading-relaxed text-[color:var(--on-fill,#fff)]/85">
               Minimized items park here. Keep several open and switch between them without losing your place.
             </p>
             <div className="mt-2.5 flex justify-end">
               <button
                 onClick={dismissHint}
-                className="h-7 rounded bg-white px-3 text-[12px] font-semibold text-[#1F2937] transition-colors hover:bg-white/90"
+                className="h-7 rounded bg-[color:var(--page-background-color,#fff)] px-3 text-[12px] font-semibold text-[color:var(--page-text-color,#1F2937)] transition-colors hover:bg-[color:var(--page-background-color,#fff)]/90"
               >
                 Got it
               </button>
@@ -107,8 +107,8 @@ export function MinimizedDrawerRail({
       {/* Hover fly-out — the open items, readable instead of rotated. */}
       {open && (
         <div className="absolute right-full top-1/2 -translate-y-1/2 pr-1.5">
-        <div className="app-menu w-[240px] rounded-lg border border-[#E5E7EB] bg-white py-1.5 shadow-lg">
-          <div className="px-3 pb-1 pt-0.5 text-[11px] font-semibold uppercase tracking-[0.04em] text-[#7B8FA5]">
+        <div className="app-menu w-[240px] rounded-lg border border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)] py-1.5 shadow-lg">
+          <div className="px-3 pb-1 pt-0.5 text-[11px] font-semibold uppercase tracking-[0.04em] text-[color:var(--detail-text-muted,#7B8FA5)]">
             Open items
           </div>
           <div className="max-h-[60vh] overflow-y-auto">
@@ -118,14 +118,14 @@ export function MinimizedDrawerRail({
               <button
                 key={it.id}
                 onClick={(e) => { e.stopPropagation(); onSelect(it.id); }}
-                className={`flex w-full items-center gap-2 px-3 py-1.5 text-left transition-colors ${active ? 'bg-[#EAF2FB]' : 'hover:bg-[#F5F7FA]'}`}
+                className={`flex w-full items-center gap-2 px-3 py-1.5 text-left transition-colors ${active ? 'bg-[color:var(--detail-pill-bg,#EAF2FB)]' : 'hover:bg-[color:var(--detail-surface,#F5F7FA)]'}`}
               >
                 {!it.noIdPill && (
-                <span className={`flex-shrink-0 rounded px-1.5 py-0.5 text-[11px] font-semibold ${active ? 'bg-white text-[#3D8BD0]' : 'bg-[#e8f4fd] text-[#3D8BD0]'}`}>
+                <span className={`flex-shrink-0 rounded px-1.5 py-0.5 text-[11px] font-semibold ${active ? 'bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-accent,#3D8BD0)]' : 'bg-[color:var(--detail-pill-bg,#e8f4fd)] text-[color:var(--detail-accent,#3D8BD0)]'}`}>
                   {it.id}
                 </span>
                 )}
-                <span className={`min-w-0 truncate text-[12px] ${active ? 'font-medium text-[#3D8BD0]' : 'text-[#364658]'}`}>
+                <span className={`min-w-0 truncate text-[12px] ${active ? 'font-medium text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text,#364658)]'}`}>
                   {it.subject ?? ''}
                 </span>
               </button>

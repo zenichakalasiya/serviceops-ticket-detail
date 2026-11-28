@@ -126,7 +126,7 @@ const buildCards = (tickets: Ticket[]): StatCard[] => {
       value: pending,
       sub: 'waiting on your decision',
       hint: 'Show approvals waiting on you',
-      valueColor: pending > 0 ? '#B45309' : '#15803D',
+      valueColor: pending > 0 ? 'var(--orange-80,#B45309)' : 'var(--green-70,#15803D)',
     },
     { label: 'Approved', value: n('Approved'), sub: 'decided in favour', hint: 'Show approved' },
     { label: 'Rejected', value: n('Rejected'), sub: 'turned down', hint: 'Show rejected' },
@@ -296,7 +296,7 @@ export function MyApprovalsListPage({ onNavigate }: { onNavigate?: (page: string
   const allCurrentPageSelected = currentPageTickets.every((id) => selectedTickets.has(id)) && currentPageTickets.length > 0;
 
   return (
-    <div className="flex h-screen bg-[#f9fafb]">
+    <div className="flex h-screen bg-[color:var(--detail-surface,#f9fafb)]">
       <Sidebar activePage="my-approvals" onNavigate={onNavigate} />
       <div className="flex flex-1 flex-col overflow-hidden">
         <Header selectedCount={selectedTickets.size} />
@@ -310,8 +310,8 @@ export function MyApprovalsListPage({ onNavigate }: { onNavigate?: (page: string
               activeView="My Approvals"
             />
             <main className="flex-1 overflow-hidden flex flex-col">
-              <div className="flex-1 bg-white min-h-0 overflow-auto [scrollbar-gutter:stable]" style={{ ['--tb' as any]: `${stickyH}px` }}>
-                <div className="sticky left-0 bg-white pt-0.5">
+              <div className="flex-1 bg-[color:var(--page-background-color,#fff)] min-h-0 overflow-auto [scrollbar-gutter:stable]" style={{ ['--tb' as any]: `${stickyH}px` }}>
+                <div className="sticky left-0 bg-[color:var(--page-background-color,#fff)] pt-0.5">
                   {view === 'list-kpi' && (
                     <StatsCardsRow
                       cards={buildCards(tickets)}
@@ -330,7 +330,7 @@ export function MyApprovalsListPage({ onNavigate }: { onNavigate?: (page: string
                     />
                   )}
                 </div>
-                <div ref={stickyRef} className="sticky left-0 top-0 z-[45] bg-white pt-0.5">
+                <div ref={stickyRef} className="sticky left-0 top-0 z-[45] bg-[color:var(--page-background-color,#fff)] pt-0.5">
                   <TicketGridToolbar
                     noun="approval"
                     viewsStore="approval"
@@ -422,12 +422,12 @@ export function MyApprovalsListPage({ onNavigate }: { onNavigate?: (page: string
                 />
               )}
               {isGrouped && groupInfo && (
-                <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#e5e7eb] bg-white px-6 py-2.5">
-                  <span className="text-[12px] text-[#64748B] tabular-nums">
-                    Showing <span className="font-medium text-[#364658]">{groupInfo.total}</span> approvals in{' '}
-                    <span className="font-medium text-[#364658]">{groupInfo.groups}</span> groups
+                <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[color:var(--detail-border,#e5e7eb)] bg-[color:var(--page-background-color,#fff)] px-6 py-2.5">
+                  <span className="text-[12px] text-[color:var(--detail-text-secondary,#64748B)] tabular-nums">
+                    Showing <span className="font-medium text-[color:var(--detail-text,#364658)]">{groupInfo.total}</span> approvals in{' '}
+                    <span className="font-medium text-[color:var(--detail-text,#364658)]">{groupInfo.groups}</span> groups
                   </span>
-                  <span className="flex items-center gap-2 text-[12px] text-[#64748B]">
+                  <span className="flex items-center gap-2 text-[12px] text-[color:var(--detail-text-secondary,#64748B)]">
                     {(groupInfo.list?.length ?? 0) > 1 && (
                       <span className="relative mr-1">
                         <button
@@ -435,13 +435,13 @@ export function MyApprovalsListPage({ onNavigate }: { onNavigate?: (page: string
                             setJumpOpen((v) => !v);
                             setJumpQuery('');
                           }}
-                          className="inline-flex h-7 items-center gap-1.5 rounded border border-[#DFE5ED] bg-white px-2.5 text-[12px] font-medium text-[#364658] transition-colors hover:border-[#3D8BD0] hover:bg-[#F5FAFF]"
+                          className="inline-flex h-7 items-center gap-1.5 rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-2.5 text-[12px] font-medium text-[color:var(--detail-text,#364658)] transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)] hover:bg-[color:var(--detail-surface,#F5FAFF)]"
                         >
                           Jump to group
-                          <ChevronUp size={13} className={`text-[#9CA3AF] transition-transform ${jumpOpen ? 'rotate-180' : ''}`} />
+                          <ChevronUp size={13} className={`text-[color:var(--detail-text-faint,#9CA3AF)] transition-transform ${jumpOpen ? 'rotate-180' : ''}`} />
                         </button>
                         {jumpOpen && (
-                          <div className="app-menu absolute bottom-full right-0 z-50 mb-1.5 w-[280px] overflow-hidden rounded-lg border border-[#DFE5ED] bg-white shadow-xl">
+                          <div className="app-menu absolute bottom-full right-0 z-50 mb-1.5 w-[280px] overflow-hidden rounded-lg border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--dropdown-background,#fff)] shadow-xl">
                             <div className="p-2">
                               <input
                                 autoFocus
@@ -452,14 +452,14 @@ export function MyApprovalsListPage({ onNavigate }: { onNavigate?: (page: string
                                 }}
                                 onBlur={() => setJumpOpen(false)}
                                 placeholder={'Search ' + (groupInfo.label ?? '').toLowerCase() + '...'}
-                                className="h-8 w-full rounded border border-[#E5E7EB] bg-[#F9FAFB] px-2.5 text-[12px] text-[#364658] placeholder:text-[#9CA3AF] focus:border-[#3D8BD0] focus:bg-white focus:outline-none"
+                                className="h-8 w-full rounded border border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--detail-surface,#F9FAFB)] px-2.5 text-[12px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:border-[color:var(--detail-accent,#3D8BD0)] focus:bg-[color:var(--page-background-color,#fff)] focus:outline-none"
                               />
                             </div>
                             <div className="max-h-[300px] overflow-y-auto pb-1">
                               {(() => {
                                 const q = jumpQuery.trim().toLowerCase();
                                 const rowsL = (groupInfo.list ?? []).filter((g) => !q || g.key.toLowerCase().includes(q));
-                                if (!rowsL.length) return <div className="px-3 py-2.5 text-[12px] text-[#94A3B8]">No matching groups</div>;
+                                if (!rowsL.length) return <div className="px-3 py-2.5 text-[12px] text-[color:var(--detail-text-faint,#94A3B8)]">No matching groups</div>;
                                 return rowsL.map((g) => (
                                   <button
                                     key={g.key}
@@ -468,10 +468,10 @@ export function MyApprovalsListPage({ onNavigate }: { onNavigate?: (page: string
                                       window.dispatchEvent(new CustomEvent('jump-to-group', { detail: g.key }));
                                       setJumpOpen(false);
                                     }}
-                                    className="flex w-full items-center justify-between gap-2 px-3 py-2 text-left transition-colors hover:bg-[#F9FAFB]"
+                                    className="flex w-full items-center justify-between gap-2 px-3 py-2 text-left transition-colors hover:bg-[color:var(--detail-surface,#F9FAFB)]"
                                   >
-                                    <span className="min-w-0 flex-1 truncate text-[13px] text-[#364658]">{g.key}</span>
-                                    <span className="flex-shrink-0 rounded-sm bg-[#F1F5F9] px-1.5 py-0.5 text-[11px] font-medium tabular-nums text-[#64748B]">{g.count}</span>
+                                    <span className="min-w-0 flex-1 truncate text-[13px] text-[color:var(--detail-text,#364658)]">{g.key}</span>
+                                    <span className="flex-shrink-0 rounded-sm bg-[color:var(--detail-segment-active-bg,#F1F5F9)] px-1.5 py-0.5 text-[11px] font-medium tabular-nums text-[color:var(--detail-text-secondary,#64748B)]">{g.count}</span>
                                   </button>
                                 ));
                               })()}
@@ -480,10 +480,10 @@ export function MyApprovalsListPage({ onNavigate }: { onNavigate?: (page: string
                         )}
                       </span>
                     )}
-                    Grouped by <span className="font-medium text-[#364658]">{groupInfo.label}</span>
+                    Grouped by <span className="font-medium text-[color:var(--detail-text,#364658)]">{groupInfo.label}</span>
                     <button
                       onClick={() => setClearGroupTick((t) => t + 1)}
-                      className="rounded px-1.5 py-0.5 text-[12px] font-medium text-[#3D8BD0] transition-colors hover:bg-[#EBF5FF] hover:text-[#2F7AB8]"
+                      className="rounded px-1.5 py-0.5 text-[12px] font-medium text-[color:var(--page-link-color,#3D8BD0)] transition-colors hover:bg-[color:var(--detail-pill-bg,#EBF5FF)] hover:text-[color:var(--page-link-color,#2F7AB8)]"
                     >
                       Clear
                     </button>

@@ -72,7 +72,7 @@ export function PauseUiSwitch() {
   if (FINAL) return null;
   return (
     <div className="flex flex-shrink-0 items-center gap-1.5 px-2">
-      <span className="text-[11px] text-[#7B8FA5]">Paused banner</span>
+      <span className="text-[11px] text-[color:var(--detail-text-muted,#7B8FA5)]">Paused banner</span>
       <div className="pill-track">
         {ALL.map((k) => (
           <button key={k} type="button" aria-pressed={v === k} title={LABELS[k]} onClick={() => set(k)}>{k.toUpperCase()}</button>
@@ -91,7 +91,7 @@ export function PauseUiSwitch() {
 /** The amber pause mark, shared by the banner and the card. */
 export function PauseMark({ size = 32 }: { size?: number }) {
   return (
-    <span className="flex flex-shrink-0 items-center justify-center rounded-full bg-[#F59E0B] text-white" style={{ width: size, height: size }}>
+    <span className="flex flex-shrink-0 items-center justify-center rounded-full bg-[color:var(--yellow-60-fill,#F59E0B)] text-[color:var(--on-fill,#fff)]" style={{ width: size, height: size }}>
       <Pause size={Math.round(size * 0.44)} fill="currentColor" strokeWidth={0} />
     </span>
   );
@@ -102,7 +102,7 @@ export function ResumeButton({ onResume, compact }: { onResume: () => void; /** 
     <button
       type="button"
       onClick={onResume}
-      className={(compact ? 'h-7 px-2.5 text-[12px] ' : 'h-8 px-3 text-[13px] ') + 'inline-flex flex-shrink-0 items-center gap-1.5 rounded bg-[#3D8BD0] font-medium text-white transition-colors hover:bg-[#2F7BC0]'}
+      className={(compact ? 'h-7 px-2.5 text-[12px] ' : 'h-8 px-3 text-[13px] ') + 'inline-flex flex-shrink-0 items-center gap-1.5 rounded bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] font-medium text-[color:var(--on-fill,#fff)] transition-colors hover:bg-[color:var(--primary-button-hover-bg,#2F7BC0)] hover:[--on-fill:var(--primary-button-text,#fff)]'}
     >
       <Play size={compact ? 11 : 13} fill="currentColor" strokeWidth={0} /> Resume
     </button>
@@ -112,24 +112,24 @@ export function ResumeButton({ onResume, compact }: { onResume: () => void; /** 
 /** V2 / V5 — the wide strip: one line of words. */
 export function PausedBanner({ info, onResume, onCount }: { info: PauseInfo; onResume: () => void; /** Opens the run's Deployment tab, where the paused installations are listed. */ onCount?: () => void }) {
   return (
-    <div role="status" className="flex items-center gap-2.5 rounded-lg border border-[#FCD34D] bg-[#FFFBEB] py-1.5 pl-3 pr-1.5">
+    <div role="status" className="flex items-center gap-2.5 rounded-lg border border-[color:var(--yellow-50,#FCD34D)] bg-[color:var(--detail-tag-warning-bg,#FFFBEB)] py-1.5 pl-3 pr-1.5">
       <PauseMark size={24} />
-      <span className="min-w-0 flex-1 truncate text-[13px] text-[#364658]">
+      <span className="min-w-0 flex-1 truncate text-[13px] text-[color:var(--detail-text,#364658)]">
         {onCount ? (
           /* A link: no underline at rest (Zeni, 19 Nov 2026); hover turns it blue and underlines it.
              A bare button does NOT inherit the line's size in this app (it was 16px), so it carries 14px. */
           <Tooltip delayDuration={0}>
             <TooltipTrigger asChild>
               <button type="button" onClick={onCount}
-                className="text-[14px] font-semibold text-[#364658] underline-offset-[3px] transition-colors hover:text-[#3D8BD0] hover:underline">
+                className="text-[14px] font-semibold text-[color:var(--detail-text,#364658)] underline-offset-[3px] transition-colors hover:text-[color:var(--page-link-color,#3D8BD0)] hover:underline">
                 {countText}
               </button>
             </TooltipTrigger>
             <TooltipContent>View installations in the Deployment tab</TooltipContent>
           </Tooltip>
         ) : <span className="font-semibold">{countText}</span>}
-        <span className="text-[#7B8FA5]"> · by </span><span className="font-medium text-[#3D8BD0]">{info.by}</span>
-        <span className="text-[#7B8FA5]"> · {info.at}</span>
+        <span className="text-[color:var(--detail-text-muted,#7B8FA5)]"> · by </span><span className="font-medium text-[color:var(--detail-accent,#3D8BD0)]">{info.by}</span>
+        <span className="text-[color:var(--detail-text-muted,#7B8FA5)]"> · {info.at}</span>
       </span>
       <ResumeButton onResume={onResume} compact />
     </div>
@@ -142,7 +142,7 @@ function TimeTip({ short, full }: { short: string; full: string }) {
   return (
     <Tooltip delayDuration={0}>
       <TooltipTrigger asChild>
-        <span className="cursor-help border-b border-dotted border-[#A5B4C4]">{short}</span>
+        <span className="cursor-help border-b border-dotted border-[color:var(--border-color-hover,#A5B4C4)]">{short}</span>
       </TooltipTrigger>
       {/* Below: above it would cover the card's own count line. */}
       <TooltipContent side="bottom">Paused on {full}</TooltipContent>
@@ -155,28 +155,28 @@ export function PausedPanelCard({ info, onResume }: { info: PauseInfo; onResume:
   /* "Tue, Nov 17, 2026 01:04 PM" → "Nov 17, 01:04 PM": the weekday and year cost a third of a narrow line. */
   const short = info.at.replace(/^\w{3}, /, '').replace(/, \d{4}/, ',');
   return (
-    <div role="status" className="flex items-center gap-3 rounded-lg border border-[#FCD34D] bg-[#FFFBEB] px-3 py-3">
+    <div role="status" className="flex items-center gap-3 rounded-lg border border-[color:var(--yellow-50,#FCD34D)] bg-[color:var(--detail-tag-warning-bg,#FFFBEB)] px-3 py-3">
       <PauseMark size={28} />
       {c === 'line' ? (
         <div className="min-w-0 flex-1 leading-tight">
-          <div className="text-[12px] font-semibold text-[#364658]">{countText}</div>
-          <div className="mt-1 truncate text-[11px] text-[#7B8FA5]">
-            <span className="font-medium text-[#3D8BD0]">{info.by}</span> · <TimeTip short={short} full={info.at} />
+          <div className="text-[12px] font-semibold text-[color:var(--detail-text,#364658)]">{countText}</div>
+          <div className="mt-1 truncate text-[11px] text-[color:var(--detail-text-muted,#7B8FA5)]">
+            <span className="font-medium text-[color:var(--detail-accent,#3D8BD0)]">{info.by}</span> · <TimeTip short={short} full={info.at} />
           </div>
         </div>
       ) : (
         <div className="min-w-0 flex-1 leading-tight">
-          <div className="flex items-center gap-1.5 text-[12px] text-[#364658]">
+          <div className="flex items-center gap-1.5 text-[12px] text-[color:var(--detail-text,#364658)]">
             <span className="font-semibold">Paused</span>
             <Tooltip delayDuration={0}>
               <TooltipTrigger asChild>
-                <span className="cursor-help rounded-full bg-[#FDE68A] px-1.5 py-px text-[11px] font-semibold tabular-nums text-[#92400E]">{PAUSED_COUNT.paused}/{PAUSED_COUNT.total}</span>
+                <span className="cursor-help rounded-full bg-[color:var(--detail-tag-warning-bg,#FDE68A)] px-1.5 py-px text-[11px] font-semibold tabular-nums text-[color:var(--detail-tag-warning-text,#92400E)]">{PAUSED_COUNT.paused}/{PAUSED_COUNT.total}</span>
               </TooltipTrigger>
               <TooltipContent>{countText}</TooltipContent>
             </Tooltip>
           </div>
-          <div className="mt-1 truncate text-[11px] text-[#7B8FA5]">
-            by <span className="font-medium text-[#3D8BD0]">{info.by}</span> · <TimeTip short={short} full={info.at} />
+          <div className="mt-1 truncate text-[11px] text-[color:var(--detail-text-muted,#7B8FA5)]">
+            by <span className="font-medium text-[color:var(--detail-accent,#3D8BD0)]">{info.by}</span> · <TimeTip short={short} full={info.at} />
           </div>
         </div>
       )}

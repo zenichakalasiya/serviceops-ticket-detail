@@ -79,16 +79,16 @@ const buildCards = (rows: Ticket[]): StatCard[] => {
   return [
     {
       label: 'Active Audits', value: on.length, sub: `${rows.length - on.length} disabled`,
-      valueColor: on.length ? '#15803D' : undefined,
+      valueColor: on.length ? 'var(--green-70,#15803D)' : undefined,
       filter: [{ field: 'x_enabled', condition: 'is', values: ['Enabled'] }],
     },
     {
       label: 'Average Compliance', value: avg === null ? '—' : `${avg}%`, sub: `across ${scored.length} scanned audit${scored.length === 1 ? 'y' : 'ies'}`,
-      valueColor: avg === null ? undefined : avg >= 90 ? '#15803D' : avg >= 70 ? '#B45309' : '#DC2626',
+      valueColor: avg === null ? undefined : avg >= 90 ? 'var(--green-70,#15803D)' : avg >= 70 ? 'var(--orange-80,#B45309)' : 'var(--red-60,#DC2626)',
     },
     {
       label: 'Non-Compliant Endpoints', value: failingEndpoints, sub: `in ${failingPolicies.length} audit${failingPolicies.length === 1 ? 'y' : 'ies'}`,
-      valueColor: failingEndpoints ? '#DC2626' : undefined,
+      valueColor: failingEndpoints ? 'var(--red-60,#DC2626)' : undefined,
       filter: [{ field: 'x_cpResult', condition: 'is', values: ['Non-Compliant'] }],
     },
     {
@@ -108,8 +108,8 @@ const buildCards = (rows: Ticket[]): StatCard[] => {
    listing's own — Status (Draft / In Progress / Completed / Cancelled) and Compliance Result — not the
    old posture bands. */
 const RESULT_TAG: Record<string, string> = {
-  Compliant: 'bg-[#ECFDF3] text-[#15803D]',
-  'Non-Compliant': 'bg-[#FEF3F2] text-[#B42318]',
+  Compliant: 'bg-[color:var(--detail-tag-success-bg,#ECFDF3)] text-[color:var(--detail-tag-success-text,#15803D)]',
+  'Non-Compliant': 'bg-[color:var(--detail-tag-danger-bg,#FEF3F2)] text-[color:var(--detail-tag-danger-text,#B42318)]',
 };
 const fmtScan = (d: Date | null) =>
   d ? d.toLocaleString('en-GB', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', hour12: true }) : null;
@@ -130,44 +130,44 @@ function PolicyTile({ row, onOpen }: { row: Ticket; onOpen: () => void }) {
       tabIndex={0}
       onClick={onOpen}
       onKeyDown={(e) => { if (e.key === 'Enter') onOpen(); }}
-      className={`flex cursor-pointer flex-col rounded-lg border border-[#E5E7EB] bg-white p-4 transition-all hover:border-[#C9D4E0] hover:shadow-[0_2px_8px_rgba(16,24,40,0.06)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#3D8BD0] ${disabled ? 'opacity-75' : ''}`}
+      className={`flex cursor-pointer flex-col rounded-lg border border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)] p-4 transition-all hover:border-[color:var(--border-color-hover,#C9D4E0)] hover:shadow-[0_2px_8px_rgba(16,24,40,0.06)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[color:var(--detail-accent,#3D8BD0)] ${disabled ? 'opacity-75' : ''}`}
     >
       <div className="flex items-center gap-2">
-        <span className="flex-shrink-0 whitespace-nowrap rounded bg-[#e8f4fd] px-1.5 py-0.5 text-[11px] font-semibold text-[#3D8BD0]">{row.id}</span>
-        <span className="flex min-w-0 items-center gap-1.5 text-[12px] text-[#64748B]">
+        <span className="flex-shrink-0 whitespace-nowrap rounded bg-[color:var(--detail-pill-bg,#e8f4fd)] px-1.5 py-0.5 text-[11px] font-semibold text-[color:var(--detail-accent,#3D8BD0)]">{row.id}</span>
+        <span className="flex min-w-0 items-center gap-1.5 text-[12px] text-[color:var(--detail-text-secondary,#64748B)]">
           <span className="size-1.5 flex-shrink-0 rounded-full" style={{ backgroundColor: statusColor }} />
           <span className="truncate">{status}{disabled ? ' · Disabled' : ''}</span>
         </span>
-        <span className={`ml-auto flex-shrink-0 whitespace-nowrap rounded-sm px-1.5 py-0.5 text-[11px] font-medium ${RESULT_TAG[result] ?? 'bg-[#F1F5F9] text-[#64748B]'}`}>
+        <span className={`ml-auto flex-shrink-0 whitespace-nowrap rounded-sm px-1.5 py-0.5 text-[11px] font-medium ${RESULT_TAG[result] ?? 'bg-[color:var(--detail-segment-active-bg,#F1F5F9)] text-[color:var(--detail-text-secondary,#64748B)]'}`}>
           {result || 'Not assessed'}
         </span>
       </div>
 
-      <h3 className="mt-2.5 truncate text-[14px] font-semibold leading-5 text-[#1E293B]" title={row.subject}>{row.subject}</h3>
-      <div className="mt-1 truncate text-[12px] text-[#64748B]" title={r.x_benchmark}>{r.x_benchmark}</div>
-      <div className="mt-0.5 truncate text-[12px] text-[#94A3B8]" title={os}>{os || '—'}</div>
+      <h3 className="mt-2.5 truncate text-[14px] font-semibold leading-5 text-[color:var(--page-text-color,#1E293B)]" title={row.subject}>{row.subject}</h3>
+      <div className="mt-1 truncate text-[12px] text-[color:var(--detail-text-secondary,#64748B)]" title={r.x_benchmark}>{r.x_benchmark}</div>
+      <div className="mt-0.5 truncate text-[12px] text-[color:var(--detail-text-faint,#94A3B8)]" title={os}>{os || '—'}</div>
 
-      <div className="mt-4 grid grid-cols-3 gap-3 border-t border-[#EEF2F6] pt-3">
+      <div className="mt-4 grid grid-cols-3 gap-3 border-t border-[color:var(--detail-border-soft,#EEF2F6)] pt-3">
         <div className="min-w-0">
-          <div className="truncate text-[11px] text-[#7B8FA5]">Compliance Score</div>
-          <div className={metric} style={{ color: scanned ? scoreColor(score) : '#94A3B8' }}>{scanned ? `${score}%` : '—'}</div>
-          <span className="mt-1 block h-1 overflow-hidden rounded-full bg-[#EEF2F6]">
+          <div className="truncate text-[11px] text-[color:var(--detail-text-muted,#7B8FA5)]">Compliance Score</div>
+          <div className={metric} style={{ color: scanned ? scoreColor(score) : 'var(--detail-text-faint,#94A3B8)' }}>{scanned ? `${score}%` : '—'}</div>
+          <span className="mt-1 block h-1 overflow-hidden rounded-full bg-[color:var(--detail-segment-active-bg,#EEF2F6)]">
             <span className="block h-full rounded-full" style={{ width: `${scanned ? score : 0}%`, backgroundColor: scoreColor(score) }} />
           </span>
         </div>
         <div className="min-w-0">
-          <div className="truncate text-[11px] text-[#7B8FA5]">Endpoints</div>
-          <div className={`${metric} text-[#1E293B]`}>{r.x_endpoints}</div>
-          <div className="truncate text-[11px] text-[#94A3B8]">{scanned ? `${r.x_nonCompliant} non-compliant` : 'not scanned'}</div>
+          <div className="truncate text-[11px] text-[color:var(--detail-text-muted,#7B8FA5)]">Endpoints</div>
+          <div className={`${metric} text-[color:var(--page-text-color,#1E293B)]`}>{r.x_endpoints}</div>
+          <div className="truncate text-[11px] text-[color:var(--detail-text-faint,#94A3B8)]">{scanned ? `${r.x_nonCompliant} non-compliant` : 'not scanned'}</div>
         </div>
         <div className="min-w-0">
-          <div className="truncate text-[11px] text-[#7B8FA5]">Failed Checks</div>
-          <div className={`${metric} ${scanned && r.x_failedChecks ? 'text-[#DC2626]' : 'text-[#94A3B8]'}`}>{scanned ? r.x_failedChecks : '—'}</div>
-          <div className="truncate text-[11px] text-[#94A3B8]">last scan</div>
+          <div className="truncate text-[11px] text-[color:var(--detail-text-muted,#7B8FA5)]">Failed Checks</div>
+          <div className={`${metric} ${scanned && r.x_failedChecks ? 'text-[color:var(--detail-tag-danger-text,#DC2626)]' : 'text-[color:var(--detail-text-faint,#94A3B8)]'}`}>{scanned ? r.x_failedChecks : '—'}</div>
+          <div className="truncate text-[11px] text-[color:var(--detail-text-faint,#94A3B8)]">last scan</div>
         </div>
       </div>
 
-      <div className="mt-3 truncate text-[11px] text-[#94A3B8]">
+      <div className="mt-3 truncate text-[11px] text-[color:var(--detail-text-faint,#94A3B8)]">
         {r.x_lastExecution ? `Last scan ${fmtScan(r.x_lastExecution)}` : 'Never scanned'}
       </div>
     </article>
@@ -207,7 +207,7 @@ export function CompliancePoliciesListingPage({ onNavigate }: { onNavigate?: (pa
               {tiles.map((t) => <PolicyTile key={t.id} row={t} onOpen={() => openRow(t)} />)}
             </div>
           ) : (
-            <div className="px-6 py-16 text-center text-[13px] text-[#9CA3AF]">No audit matches this search and filter.</div>
+            <div className="px-6 py-16 text-center text-[13px] text-[color:var(--detail-text-faint,#9CA3AF)]">No audit matches this search and filter.</div>
           )
         )}
         searchFields={['x_benchmark', 'x_platform', 'x_createdBy', 'x_updatedBy']}

@@ -49,9 +49,9 @@ export type DashConfig = { tiles: DashTile[]; sections: DashSection[] };
 
 function Card({ title, sub, action, children }: { title: string; sub?: string; action?: React.ReactNode; children: React.ReactNode }) {
   return (
-    <div className="flex flex-col rounded-lg border border-[#DFE5ED] bg-white">
-      <div className="flex items-center gap-2 rounded-t-[7px] border-b border-[#F0F2F5] bg-[#F8FAFC] px-4 py-2.5">
-        <div className="min-w-0 flex-1 text-[13px] font-semibold text-[#1E293B]" title={sub}>
+    <div className="flex flex-col rounded-lg border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)]">
+      <div className="flex items-center gap-2 rounded-t-[7px] border-b border-[color:var(--detail-border-soft,#F0F2F5)] bg-[color:var(--detail-surface,#F8FAFC)] px-4 py-2.5">
+        <div className="min-w-0 flex-1 text-[13px] font-semibold text-[color:var(--page-text-color,#1E293B)]" title={sub}>
           {title}
         </div>
         {action}
@@ -65,17 +65,17 @@ function Tile({ tile, onDrill }: { tile: DashTile; onDrill: (rules: Omit<FilterR
   const Icon = tile.icon ?? Inbox;
   const body = (
     <div
-      className={`flex items-start gap-3 rounded-lg border border-[#DFE5ED] bg-white p-3.5 text-left transition-all ${
-        tile.filter ? 'cursor-pointer hover:border-[#C9D4E0] hover:shadow-[0_2px_10px_rgba(16,24,40,0.07)]' : ''
+      className={`flex items-start gap-3 rounded-lg border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] p-3.5 text-left transition-all ${
+        tile.filter ? 'cursor-pointer hover:border-[color:var(--border-color-hover,#C9D4E0)] hover:shadow-[0_2px_10px_rgba(16,24,40,0.07)]' : ''
       }`}
     >
-      <span className="flex size-8 flex-shrink-0 items-center justify-center rounded" style={{ backgroundColor: `${tile.color}1A` }}>
+      <span className="flex size-8 flex-shrink-0 items-center justify-center rounded" style={{ backgroundColor: `color-mix(in srgb, ${tile.color} 10%, transparent)` }}>
         <Icon size={16} style={{ color: tile.color }} />
       </span>
       <div className="min-w-0 flex-1">
-        <div className="truncate text-[12px] text-[#64748B]">{tile.label}</div>
-        <div className="mt-0.5 text-[22px] font-semibold leading-7 text-[#1E293B] tabular-nums">{tile.value}</div>
-        {tile.sub && <div className="truncate text-[11px] text-[#94A3B8]">{tile.sub}</div>}
+        <div className="truncate text-[12px] text-[color:var(--detail-text-secondary,#64748B)]">{tile.label}</div>
+        <div className="mt-0.5 text-[22px] font-semibold leading-7 text-[color:var(--page-text-color,#1E293B)] tabular-nums">{tile.value}</div>
+        {tile.sub && <div className="truncate text-[11px] text-[color:var(--detail-text-faint,#94A3B8)]">{tile.sub}</div>}
       </div>
     </div>
   );
@@ -103,7 +103,7 @@ export function Donut({ segs, total, centerLabel, size = 148, active = null }: {
     .map((s) => {
       const from = (acc / total) * 360;
       acc += s.value;
-      const paint = !hot || hot.label === s.label ? s.color : `${s.color}24`;
+      const paint = !hot || hot.label === s.label ? s.color : `color-mix(in srgb, ${s.color} 14%, transparent)`;
       return `${paint} ${from}deg ${(acc / total) * 360}deg`;
     })
     .join(', ');
@@ -112,11 +112,11 @@ export function Donut({ segs, total, centerLabel, size = 148, active = null }: {
       className="relative flex-shrink-0 rounded-full"
       style={{ width: size, height: size, background: total > 0 ? `conic-gradient(${stops})` : '#F1F5F9' }}
     >
-      <div className="absolute flex flex-col items-center justify-center rounded-full bg-white px-3" style={{ inset: Math.round(size * 0.16) }}>
-        <span className="text-[20px] font-semibold leading-none tabular-nums transition-colors" style={{ color: hot ? hot.color : '#1E293B' }}>
+      <div className="absolute flex flex-col items-center justify-center rounded-full bg-[color:var(--page-background-color,#fff)] px-3" style={{ inset: Math.round(size * 0.16) }}>
+        <span className="text-[20px] font-semibold leading-none tabular-nums transition-colors" style={{ color: hot ? hot.color : 'var(--page-text-color,#1E293B)' }}>
           {hot ? hot.value : total}
         </span>
-        <span className="mt-1 w-full truncate text-center text-[10px] text-[#7B8FA5]">{hot ? hot.label : centerLabel}</span>
+        <span className="mt-1 w-full truncate text-center text-[10px] text-[color:var(--detail-text-muted,#7B8FA5)]">{hot ? hot.label : centerLabel}</span>
       </div>
     </div>
   );
@@ -148,13 +148,13 @@ export function Legend({
             onFocus={onHover ? () => onHover(s.label) : undefined}
             onBlur={onHover ? () => onHover(null) : undefined}
             className={`flex w-full items-center gap-2 rounded px-1 py-0.5 text-[12px] transition-all duration-150 ${
-              clickable ? 'hover:bg-[#F5F7FA]' : 'cursor-default'
-            } ${dim ? 'opacity-40' : ''} ${active === s.label ? 'bg-[#F5F7FA]' : ''}`}
+              clickable ? 'hover:bg-[color:var(--detail-surface,#F5F7FA)]' : 'cursor-default'
+            } ${dim ? 'opacity-40' : ''} ${active === s.label ? 'bg-[color:var(--detail-surface,#F5F7FA)]' : ''}`}
           >
             <span className="size-2 flex-shrink-0 rounded-full" style={{ backgroundColor: s.color }} />
-            <span className={`min-w-0 max-w-[160px] truncate text-left ${active === s.label ? 'text-[#364658]' : 'text-[#64748B]'}`}>{s.label}</span>
-            <span className="font-semibold tabular-nums text-[#364658]">{s.value}</span>
-            <span className="text-[11px] tabular-nums text-[#94A3B8]">{total ? Math.round((s.value / total) * 100) : 0}%</span>
+            <span className={`min-w-0 max-w-[160px] truncate text-left ${active === s.label ? 'text-[color:var(--detail-text,#364658)]' : 'text-[color:var(--detail-text-secondary,#64748B)]'}`}>{s.label}</span>
+            <span className="font-semibold tabular-nums text-[color:var(--detail-text,#364658)]">{s.value}</span>
+            <span className="text-[11px] tabular-nums text-[color:var(--detail-text-faint,#94A3B8)]">{total ? Math.round((s.value / total) * 100) : 0}%</span>
           </button>
         );
       })}
@@ -177,13 +177,13 @@ function BarRow({ seg, max, onClick }: { seg: DashSeg; max: number; onClick?: ()
   return (
     <button
       onClick={onClick}
-      className={`flex w-full items-center gap-2.5 rounded px-1 py-1 text-[12px] ${onClick ? 'transition-colors hover:bg-[#F5F7FA]' : 'cursor-default'}`}
+      className={`flex w-full items-center gap-2.5 rounded px-1 py-1 text-[12px] ${onClick ? 'transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]' : 'cursor-default'}`}
     >
-      <span className="w-[128px] flex-shrink-0 truncate text-left text-[#64748B]">{seg.label}</span>
-      <span className="h-1.5 min-w-0 flex-1 overflow-hidden rounded-full bg-[#F1F5F9]">
+      <span className="w-[128px] flex-shrink-0 truncate text-left text-[color:var(--detail-text-secondary,#64748B)]">{seg.label}</span>
+      <span className="h-1.5 min-w-0 flex-1 overflow-hidden rounded-full bg-[color:var(--detail-segment-active-bg,#F1F5F9)]">
         <span className="block h-full rounded-full transition-all" style={{ width: `${max ? (seg.value / max) * 100 : 0}%`, backgroundColor: seg.color }} />
       </span>
-      <span className="w-7 flex-shrink-0 text-right font-semibold tabular-nums text-[#364658]">{seg.value}</span>
+      <span className="w-7 flex-shrink-0 text-right font-semibold tabular-nums text-[color:var(--detail-text,#364658)]">{seg.value}</span>
     </button>
   );
 }
@@ -192,16 +192,16 @@ function BarRow({ seg, max, onClick }: { seg: DashSeg; max: number; onClick?: ()
 function ChartTip({ active, payload, label }: any) {
   if (!active || !payload?.length) return null;
   return (
-    <div className="app-menu min-w-[132px] rounded-lg border border-[#DFE5ED] bg-white px-3 py-2 shadow-lg">
-      {label !== undefined && <div className="mb-1 text-[11px] font-medium text-[#7B8FA5]">{label}</div>}
+    <div className="app-menu min-w-[132px] rounded-lg border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-3 py-2 shadow-lg">
+      {label !== undefined && <div className="mb-1 text-[11px] font-medium text-[color:var(--detail-text-muted,#7B8FA5)]">{label}</div>}
       <div className="space-y-0.5">
         {payload.map((p: any) => {
           const dot = p.color || p.payload?.color || p.payload?.fill;
           return (
             <div key={p.dataKey ?? p.name} className="flex items-center gap-2 text-[12px]">
               {dot && <span className="size-2 flex-shrink-0 rounded-full" style={{ backgroundColor: dot }} />}
-              <span className="text-[#64748B]">{p.name === 'value' ? 'Count' : p.name}</span>
-              <span className="ml-auto font-semibold tabular-nums text-[#1E293B]">{p.value}</span>
+              <span className="text-[color:var(--detail-text-secondary,#64748B)]">{p.name === 'value' ? 'Count' : p.name}</span>
+              <span className="ml-auto font-semibold tabular-nums text-[color:var(--page-text-color,#1E293B)]">{p.value}</span>
             </div>
           );
         })}
@@ -243,7 +243,7 @@ function ColumnsChart({ rows, onPick }: { rows: DashSeg[]; onPick: (s: DashSeg) 
   );
 }
 
-function AreaTrend({ points, color = '#3D8BD0', id }: { points: { label: string; value: number }[]; color?: string; id: string }) {
+function AreaTrend({ points, color = 'var(--blue-50,#3D8BD0)', id }: { points: { label: string; value: number }[]; color?: string; id: string }) {
   return (
     <div className="h-[224px] w-full">
       <ResponsiveContainer width="100%" height="100%">
@@ -318,7 +318,7 @@ function GeoMap({
   const placed = rows.filter((r) => geo[r.label]);
   const offMap = rows.filter((r) => !geo[r.label]);
   return (
-    <div className="relative h-[224px] w-full overflow-hidden rounded-md border border-[#EEF1F4]">
+    <div className="relative h-[224px] w-full overflow-hidden rounded-md border border-[color:var(--detail-border-soft,#EEF1F4)]">
       <iframe
         title="Assets by location"
         src={`https://www.openstreetmap.org/export/embed.html?bbox=${B.lonMin}%2C${B.latMin}%2C${B.lonMax}%2C${B.latMax}&layer=mapnik`}
@@ -339,7 +339,7 @@ function GeoMap({
                 className={`absolute -translate-x-1/2 -translate-y-1/2 ${s.filter ? 'cursor-pointer' : 'cursor-default'}`}
                 style={{ left: `${p.left}%`, top: `${p.top}%` }}
               >
-                <span className="flex size-7 items-center justify-center rounded-full bg-[#3D8BD0] text-[12px] font-semibold text-white shadow-[0_2px_6px_rgba(16,24,40,0.35)] ring-2 ring-white transition-transform hover:scale-110">
+                <span className="flex size-7 items-center justify-center rounded-full bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] text-[12px] font-semibold text-[color:var(--on-fill,#fff)] shadow-[0_2px_6px_rgba(16,24,40,0.35)] ring-2 ring-[color:var(--page-background-color,#fff)] transition-transform hover:scale-110">
                   {s.value}
                 </span>
               </button>
@@ -356,10 +356,10 @@ function GeoMap({
             <button
               key={s.label}
               onClick={s.filter ? () => onPick(s) : undefined}
-              className="flex items-center gap-1.5 rounded border border-[#DFE5ED] bg-white/95 px-2 py-1 text-[11px] font-medium text-[#364658] shadow-sm transition-colors hover:border-[#3D8BD0]"
+              className="flex items-center gap-1.5 rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)]/95 px-2 py-1 text-[11px] font-medium text-[color:var(--detail-text,#364658)] shadow-sm transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)]"
             >
               {s.label}
-              <span className="font-semibold tabular-nums text-[#3D8BD0]">{s.value}</span>
+              <span className="font-semibold tabular-nums text-[color:var(--detail-accent,#3D8BD0)]">{s.value}</span>
             </button>
           ))}
         </div>
@@ -371,7 +371,7 @@ function GeoMap({
 function Gauge({ pct, caption }: { pct: number; caption: string }) {
   const r = 70;
   const len = Math.PI * r;
-  const color = pct >= 90 ? '#22C55E' : pct >= 75 ? '#F59E0B' : '#EF4444';
+  const color = pct >= 90 ? 'var(--green-50,#22C55E)' : pct >= 75 ? 'var(--yellow-60,#F59E0B)' : 'var(--red-60,#EF4444)';
   return (
     <div className="relative h-[100px] w-[168px] flex-shrink-0">
       <svg width="168" height="94" viewBox="0 0 168 94" aria-hidden>
@@ -386,9 +386,9 @@ function Gauge({ pct, caption }: { pct: number; caption: string }) {
         />
       </svg>
       <div className="absolute inset-x-0 bottom-0 text-center leading-none">
-        <span className="text-[28px] font-semibold text-[#1E293B] tabular-nums">{pct}</span>
-        <span className="text-[13px] font-medium text-[#64748B]">%</span>
-        <div className="mt-1 text-[11px] text-[#94A3B8]">{caption}</div>
+        <span className="text-[28px] font-semibold text-[color:var(--page-text-color,#1E293B)] tabular-nums">{pct}</span>
+        <span className="text-[13px] font-medium text-[color:var(--detail-text-secondary,#64748B)]">%</span>
+        <div className="mt-1 text-[11px] text-[color:var(--detail-text-faint,#94A3B8)]">{caption}</div>
       </div>
     </div>
   );
@@ -408,13 +408,13 @@ export function AssetDashboardView({
 }) {
   if (empty) {
     return (
-      <div className="flex min-h-[320px] items-center justify-center bg-white p-6">
+      <div className="flex min-h-[320px] items-center justify-center bg-[color:var(--page-background-color,#fff)] p-6">
         <div className="text-center">
-          <div className="mb-4 inline-flex size-16 items-center justify-center rounded-full bg-white shadow-sm">
-            <Inbox className="size-8 text-[#7B8FA5]" />
+          <div className="mb-4 inline-flex size-16 items-center justify-center rounded-full bg-[color:var(--page-background-color,#fff)] shadow-sm">
+            <Inbox className="size-8 text-[color:var(--detail-text-muted,#7B8FA5)]" />
           </div>
-          <h3 className="mb-1 text-[14px] font-semibold text-[#364658]">Nothing here for this scope</h3>
-          <p className="text-[13px] text-[#7B8FA5]">{empty}</p>
+          <h3 className="mb-1 text-[14px] font-semibold text-[color:var(--detail-text,#364658)]">Nothing here for this scope</h3>
+          <p className="text-[13px] text-[color:var(--detail-text-muted,#7B8FA5)]">{empty}</p>
         </div>
       </div>
     );
@@ -442,7 +442,7 @@ export function AssetDashboardView({
           <button
             onClick={() => setMapOn((m) => ({ ...m, [title]: next }))}
             className={`flex size-6 items-center justify-center transition-colors ${
-              active ? 'bg-[#EBF5FF] text-[#3D8BD0]' : 'bg-white text-[#7B8FA5] hover:text-[#364658]'
+              active ? 'bg-[color:var(--detail-pill-bg,#EBF5FF)] text-[color:var(--detail-accent,#3D8BD0)]' : 'bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text-muted,#7B8FA5)] hover:text-[color:var(--detail-text,#364658)]'
             }`}
           >
             <Icon size={13} />
@@ -452,7 +452,7 @@ export function AssetDashboardView({
       </Tooltip>
     );
     return (
-      <span className="flex flex-shrink-0 items-center overflow-hidden rounded border border-[#DFE5ED] [&>button+button]:border-l [&>button+button]:border-[#DFE5ED]">
+      <span className="flex flex-shrink-0 items-center overflow-hidden rounded border border-[color:var(--detail-border,#DFE5ED)] [&>button+button]:border-l [&>button+button]:border-[color:var(--detail-border,#DFE5ED)]">
         {btn(!on, BarChart3, 'Chart view', false)}
         {btn(on, MapIcon, 'Map view', true)}
       </span>
@@ -470,7 +470,7 @@ export function AssetDashboardView({
             rows: sec.allRows!,
           })
         }
-        className="inline-flex flex-shrink-0 items-center gap-0.5 text-[12px] font-medium text-[#3D8BD0] transition-colors hover:text-[#2F7AB8]"
+        className="inline-flex flex-shrink-0 items-center gap-0.5 text-[12px] font-medium text-[color:var(--detail-accent,#3D8BD0)] transition-colors hover:text-[color:var(--detail-accent,#2F7AB8)]"
       >
         View all
         <ChevronRight size={13} />
@@ -479,7 +479,7 @@ export function AssetDashboardView({
   return (
     /* Same frame as the ticket dashboard; the RIGHT edge is pr-4 to line up
        with the grid toolbar's icon cluster (pl-6 pr-4), the KPI strip's rule. */
-    <div className="space-y-4 bg-white pb-8 pl-6 pr-4 pt-4">
+    <div className="space-y-4 bg-[color:var(--page-background-color,#fff)] pb-8 pl-6 pr-4 pt-4">
       {/* Headline tiles — each drills straight into the filtered list. */}
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         {config.tiles.map((t) => (
@@ -528,7 +528,7 @@ export function AssetDashboardView({
             ) : (
               <div className="flex flex-1 items-center justify-center gap-6">
                 <Gauge pct={sec.pct} caption={sec.caption} />
-                {sec.note && <div className="max-w-[180px] text-[12px] leading-5 text-[#64748B]">{sec.note}</div>}
+                {sec.note && <div className="max-w-[180px] text-[12px] leading-5 text-[color:var(--detail-text-secondary,#64748B)]">{sec.note}</div>}
               </div>
             )}
           </Card>

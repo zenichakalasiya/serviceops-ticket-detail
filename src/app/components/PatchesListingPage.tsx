@@ -31,7 +31,7 @@ const parseReleased = (s: string): Date | null => {
 };
 
 const SEV_COLOR: Record<string, string> = {
-  Critical: '#DC2626', Important: '#F97316', Moderate: '#F59E0B', Low: '#22C55E', Unspecified: '#94A3B8',
+  Critical: 'var(--red-60,#DC2626)', Important: 'var(--orange-65,#F97316)', Moderate: 'var(--yellow-60,#F59E0B)', Low: 'var(--green-50,#22C55E)', Unspecified: '#94A3B8',
 };
 
 /** One patch as a listing row — the mock catalogue and patches created this session alike. */
@@ -128,17 +128,17 @@ const buildCards = (rows: Ticket[]): StatCard[] => {
   return [
     {
       label: 'Critical & Important', value: graded.length, sub: `${critical} critical · ${graded.length - critical} important`,
-      valueColor: graded.length ? '#DC2626' : undefined,
+      valueColor: graded.length ? 'var(--red-60,#DC2626)' : undefined,
       filter: [{ field: 'x_severity', condition: 'is', values: ['Critical', 'Important'] }, gate],
     },
     {
       label: 'Pending Approval', value: pending.length, sub: 'missing, not yet approved',
-      valueColor: pending.length ? '#B45309' : undefined,
+      valueColor: pending.length ? 'var(--orange-80,#B45309)' : undefined,
       filter: [{ field: 'x_approvalStatus', condition: 'is', values: ['Not Approved'] }, gate],
     },
     {
       label: 'Approved Patches', value: approved.length, sub: 'ready to deploy',
-      valueColor: approved.length ? '#15803D' : undefined,
+      valueColor: approved.length ? 'var(--green-70,#15803D)' : undefined,
       filter: [{ field: 'x_approvalStatus', condition: 'is', values: ['Approved'] }],
     },
     {
@@ -147,7 +147,7 @@ const buildCards = (rows: Ticket[]): StatCard[] => {
     },
     {
       label: 'Download Pending', value: download.length, sub: failed ? `${failed} download${failed === 1 ? '' : 's'} failed` : 'not yet on the file server',
-      valueColor: download.length ? '#B45309' : undefined,
+      valueColor: download.length ? 'var(--orange-80,#B45309)' : undefined,
       filter: [{ field: 'x_downloadStatus', condition: 'is', values: ['Pending'] }],
     },
   ];
@@ -164,28 +164,28 @@ const buildDashboard = (rows: Ticket[]): DashConfig => {
     .map((l) => seg('x_severity', l, SEV_COLOR[l])).filter((s) => s.value > 0);
 
   const catRows = [...new Set(rows.map((t) => String((t as any).x_category)))]
-    .map((l) => seg('x_category', l, '#3D8BD0'))
+    .map((l) => seg('x_category', l, 'var(--detail-accent,#3D8BD0)'))
     .sort((a, b) => b.value - a.value);
 
   const rebootRows = ['Yes', 'May be', 'No']
-    .map((l) => seg('x_reboot', l, l === 'Yes' ? '#DC2626' : l === 'May be' ? '#F59E0B' : '#94A3B8'))
+    .map((l) => seg('x_reboot', l, l === 'Yes' ? 'var(--red-60,#DC2626)' : l === 'May be' ? 'var(--yellow-60,#F59E0B)' : '#94A3B8'))
     .filter((r) => r.value > 0);
 
   /* The patches missing from the most machines — where deploying buys the most. */
   const reach = [...rows]
     .filter((t) => missingOf(t) > 0)
     .sort((a, b) => missingOf(b) - missingOf(a))
-    .map((t) => ({ label: t.id, value: missingOf(t), color: '#8B5CF6' }));
+    .map((t) => ({ label: t.id, value: missingOf(t), color: 'var(--purple-60,#8B5CF6)' }));
 
   const approved = by((t) => (t as any).x_approvalStatus === 'Approved');
   const deployable = by((t) => (t as any).x_deployable === 'Yes');
   return {
     tiles: [
-      { icon: ShieldAlert, color: '#DC2626', label: 'Critical severity', value: by((t) => sevOf(t) === 'Critical'), sub: `of ${rows.length} patches`, filter: [{ field: 'x_severity', condition: 'is', values: ['Critical'] }] },
-      { icon: ShieldCheck, color: '#F59E0B', label: 'Awaiting approval', value: rows.length - approved, sub: 'blocked on a decision', filter: [{ field: 'x_approvalStatus', condition: 'is', values: ['Not Approved'] }] },
-      { icon: Download, color: '#22C55E', label: 'Ready to deploy', value: deployable, sub: 'approved and downloaded', filter: [{ field: 'x_deployable', condition: 'is', values: ['Yes'] }] },
-      { icon: Monitor, color: '#3D8BD0', label: 'Endpoints missing', value: rows.reduce((a, t) => a + missingOf(t), 0), sub: 'summed across patches' },
-      { icon: RefreshCw, color: '#8B5CF6', label: 'Needs a reboot', value: by((t) => (t as any).x_needsReboot === 'Yes'), sub: 'maintenance window', filter: [{ field: 'x_needsReboot', condition: 'is', values: ['Yes'] }] },
+      { icon: ShieldAlert, color: 'var(--red-60,#DC2626)', label: 'Critical severity', value: by((t) => sevOf(t) === 'Critical'), sub: `of ${rows.length} patches`, filter: [{ field: 'x_severity', condition: 'is', values: ['Critical'] }] },
+      { icon: ShieldCheck, color: 'var(--yellow-60,#F59E0B)', label: 'Awaiting approval', value: rows.length - approved, sub: 'blocked on a decision', filter: [{ field: 'x_approvalStatus', condition: 'is', values: ['Not Approved'] }] },
+      { icon: Download, color: 'var(--green-50,#22C55E)', label: 'Ready to deploy', value: deployable, sub: 'approved and downloaded', filter: [{ field: 'x_deployable', condition: 'is', values: ['Yes'] }] },
+      { icon: Monitor, color: 'var(--blue-50,#3D8BD0)', label: 'Endpoints missing', value: rows.reduce((a, t) => a + missingOf(t), 0), sub: 'summed across patches' },
+      { icon: RefreshCw, color: 'var(--purple-60,#8B5CF6)', label: 'Needs a reboot', value: by((t) => (t as any).x_needsReboot === 'Yes'), sub: 'maintenance window', filter: [{ field: 'x_needsReboot', condition: 'is', values: ['Yes'] }] },
     ],
     sections: [
       { kind: 'donut', title: 'By severity', sub: 'Where the risk sits', centerLabel: 'Patches', segs: sevSegs },
@@ -193,8 +193,8 @@ const buildDashboard = (rows: Ticket[]): DashConfig => {
       { kind: 'columns', title: 'Reboot requirement', sub: 'What a rollout will cost in downtime', rows: rebootRows },
       { kind: 'bars', title: 'Widest exposure', sub: 'Patches missing from the most endpoints', rows: reach.slice(0, 6), allRows: reach, panelSubject: 'patches', panelColumnLabel: 'Patch', panelCountLabel: 'Endpoints' },
       { kind: 'stack', title: 'Approval', sub: 'Cleared for deployment versus not', segs: [
-        { label: 'Approved', value: approved, color: '#22C55E', filter: [{ field: 'x_approvalStatus', condition: 'is', values: ['Approved'] }] },
-        { label: 'Not Approved', value: rows.length - approved, color: '#F59E0B', filter: [{ field: 'x_approvalStatus', condition: 'is', values: ['Not Approved'] }] },
+        { label: 'Approved', value: approved, color: 'var(--green-50,#22C55E)', filter: [{ field: 'x_approvalStatus', condition: 'is', values: ['Approved'] }] },
+        { label: 'Not Approved', value: rows.length - approved, color: 'var(--yellow-60,#F59E0B)', filter: [{ field: 'x_approvalStatus', condition: 'is', values: ['Not Approved'] }] },
       ] },
     ],
   };

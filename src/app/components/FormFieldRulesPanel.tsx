@@ -49,13 +49,13 @@ function Sheet({ title, sub, onClose, children, wide }: { title: string; sub: Re
   useEscape(onClose);
   return (
     <div className="fixed inset-0 z-[10000] flex justify-end bg-black/30" onMouseDown={onClose}>
-      <div className={`flex h-full ${wide ? 'w-[760px]' : 'w-[640px]'} max-w-full flex-col bg-white shadow-xl`} onMouseDown={(e) => e.stopPropagation()}>
-        <div className="flex items-start gap-3 border-b border-[#E5E7EB] px-6 py-4">
+      <div className={`flex h-full ${wide ? 'w-[760px]' : 'w-[640px]'} max-w-full flex-col bg-[color:var(--page-background-color,#fff)] shadow-xl`} onMouseDown={(e) => e.stopPropagation()}>
+        <div className="flex items-start gap-3 border-b border-[color:var(--detail-border,#E5E7EB)] px-6 py-4">
           <div className="min-w-0 flex-1">
-            <h2 className="truncate text-[16px] font-semibold text-[#1D2A3E]">{title}</h2>
-            <p className="mt-1 text-[13px] leading-[1.5] text-[#7B8FA5]">{sub}</p>
+            <h2 className="truncate text-[16px] font-semibold text-[color:var(--page-text-color,#1D2A3E)]">{title}</h2>
+            <p className="mt-1 text-[13px] leading-[1.5] text-[color:var(--detail-text-muted,#7B8FA5)]">{sub}</p>
           </div>
-          <button type="button" onClick={onClose} title="Close" className="flex size-8 flex-shrink-0 items-center justify-center rounded text-[#64748B] transition-colors hover:bg-[#F3F4F6]"><X size={18} /></button>
+          <button type="button" onClick={onClose} title="Close" className="flex size-8 flex-shrink-0 items-center justify-center rounded text-[color:var(--detail-text-secondary,#64748B)] transition-colors hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)]"><X size={18} /></button>
         </div>
         <div className="min-h-0 flex-1 overflow-y-auto px-6 pb-8 pt-6">{children}</div>
       </div>
@@ -64,7 +64,7 @@ function Sheet({ title, sub, onClose, children, wide }: { title: string; sub: Re
 }
 
 const DocLink = () => (
-  <button type="button" onClick={() => toast.success('Opening the Form Rules docs')} className="inline-flex items-center gap-1 text-[13px] font-medium text-[#3D8BD0] hover:underline">
+  <button type="button" onClick={() => toast.success('Opening the Form Rules docs')} className="inline-flex items-center gap-1 text-[13px] font-medium text-[color:var(--page-link-color,#3D8BD0)] hover:underline">
     Doc <ExternalLink size={12} />
   </button>
 );
@@ -72,7 +72,7 @@ const DocLink = () => (
 /** The dashed "Create New Rule" button both panels open with. */
 const CreateCta = ({ onCreate }: { onCreate: () => void }) => (
   <button type="button" onClick={onCreate}
-    className="flex h-12 w-full items-center justify-center gap-2 rounded-md border border-dashed border-[#3D8BD0] bg-[#F7FAFD] text-[13px] font-medium text-[#3D8BD0] transition-colors hover:bg-[#EBF5FF]">
+    className="flex h-12 w-full items-center justify-center gap-2 rounded-md border border-dashed border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--detail-surface,#F7FAFD)] text-[13px] font-medium text-[color:var(--detail-accent,#3D8BD0)] transition-colors hover:bg-[color:var(--detail-pill-bg,#EBF5FF)]">
     <Plus size={16} /> Create New Rule
   </button>
 );
@@ -83,10 +83,10 @@ function Toolbar({ q, setQ, filter, setFilter, count, placeholder }: {
   return (
     <div className="flex flex-wrap items-center gap-3">
       <div className="relative min-w-[200px] flex-1">
-        <Search size={15} className="absolute left-3 top-1/2 -translate-y-1/2 text-[#9CA3AF]" />
+        <Search size={15} className="absolute left-3 top-1/2 -translate-y-1/2 text-[color:var(--detail-text-faint,#9CA3AF)]" />
         <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={placeholder}
-          className="h-8 w-full rounded border border-[#d1d5db] bg-white pl-9 pr-8 text-[13px] text-[#364658] placeholder:text-[#9ca3af] focus:border-[#3D8BD0] focus:outline-none focus:ring-1 focus:ring-[#3D8BD0]" />
-        {q && <button type="button" onClick={() => setQ('')} className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#9ca3af] hover:text-[#364658]"><X size={14} /></button>}
+          className="h-8 w-full rounded border border-[color:var(--detail-border,#d1d5db)] bg-[color:var(--page-background-color,#fff)] pl-9 pr-8 text-[13px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9ca3af)] focus:border-[color:var(--detail-accent,#3D8BD0)] focus:outline-none focus:ring-1 focus:ring-[color:var(--detail-accent,#3D8BD0)]" />
+        {q && <button type="button" onClick={() => setQ('')} className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[color:var(--detail-text-faint,#9ca3af)] hover:text-[color:var(--detail-text,#364658)]"><X size={14} /></button>}
       </div>
       <div className="pill-track">
         {FILTERS.map((f) => (
@@ -101,7 +101,7 @@ const ReuseBtn = ({ onClick, field }: { onClick: () => void; field: string }) =>
   <Tooltip delayDuration={0}>
     <TooltipTrigger asChild>
       <button type="button" onClick={onClick}
-        className="inline-flex h-8 flex-shrink-0 items-center gap-1.5 rounded-md bg-[#EBF5FF] px-3 text-[14px] font-medium text-[#3D8BD0] transition-colors hover:bg-[#DCEBFA]">
+        className="inline-flex h-8 flex-shrink-0 items-center gap-1.5 rounded-md bg-[color:var(--detail-pill-bg,#EBF5FF)] px-3 text-[14px] font-medium text-[color:var(--detail-accent,#3D8BD0)] transition-colors hover:bg-[color:var(--neutral-lighter,#DCEBFA)]">
         Reuse Rule <ArrowUpRight size={15} />
       </button>
     </TooltipTrigger>
@@ -117,18 +117,18 @@ function FilterMenu({ filter, setFilter, count }: { filter: Filter; setFilter: (
   return (
     <div className="relative flex-shrink-0">
       <button type="button" onClick={() => setOpen((o) => !o)}
-        className={'inline-flex h-10 items-center gap-1.5 rounded-md border bg-white px-3 text-[14px] text-[#364658] transition-colors hover:bg-[#F9FAFB] ' + (open || filter !== 'all' ? 'border-[#3D8BD0]' : 'border-[#DFE5ED]')}>
-        {FILTERS.find((f) => f.id === filter)!.label} <FilterIcon size={15} className="text-[#64748B]" />
+        className={'inline-flex h-10 items-center gap-1.5 rounded-md border bg-[color:var(--page-background-color,#fff)] px-3 text-[14px] text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F9FAFB)] ' + (open || filter !== 'all' ? 'border-[color:var(--detail-accent,#3D8BD0)]' : 'border-[color:var(--detail-border,#DFE5ED)]')}>
+        {FILTERS.find((f) => f.id === filter)!.label} <FilterIcon size={15} className="text-[color:var(--detail-text-secondary,#64748B)]" />
       </button>
       {open && (
         <>
           <div className="fixed inset-0 z-10" onMouseDown={() => setOpen(false)} />
-          <div className="absolute right-0 top-full z-20 mt-1 w-[180px] rounded-md border border-[#DFE5ED] bg-white py-1 shadow-lg">
+          <div className="absolute right-0 top-full z-20 mt-1 w-[180px] rounded-md border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--dropdown-background,#fff)] py-1 shadow-lg">
             {FILTERS.map((f) => (
               <button key={f.id} type="button" disabled={f.id !== 'all' && !count(f.id)} onClick={() => { setFilter(f.id); setOpen(false); }}
-                className="flex w-full items-center justify-between px-3 py-2 text-left text-[13px] text-[#364658] hover:bg-[#F5F7FA] disabled:cursor-not-allowed disabled:opacity-40">
-                <span className={filter === f.id ? 'font-medium text-[#3D8BD0]' : ''}>{f.label}</span>
-                <span className="tabular-nums text-[#98A2B3]">{count(f.id)}</span>
+                className="flex w-full items-center justify-between px-3 py-2 text-left text-[13px] text-[color:var(--detail-text,#364658)] hover:bg-[color:var(--detail-surface,#F5F7FA)] disabled:cursor-not-allowed disabled:opacity-40">
+                <span className={filter === f.id ? 'font-medium text-[color:var(--detail-accent,#3D8BD0)]' : ''}>{f.label}</span>
+                <span className="tabular-nums text-[color:var(--detail-text-faint,#98A2B3)]">{count(f.id)}</span>
               </button>
             ))}
           </div>
@@ -152,45 +152,45 @@ export function FieldConfigurePanel({ field, rules, onClose, onCreate, onReuse }
   /* Laid out as Zeni's reference (Configure Priority), element for element. */
   return (
     <div className="fixed inset-0 z-[10000] flex justify-end bg-black/30" onMouseDown={onClose}>
-      <div className="flex h-full w-[840px] max-w-full flex-col bg-white shadow-xl" onMouseDown={(e) => e.stopPropagation()}>
-        <div className="flex items-start gap-3 border-b border-[#E5E7EB] px-5 py-4">
-          <button type="button" onClick={onClose} title="Back" className="mt-0.5 flex size-7 flex-shrink-0 items-center justify-center rounded border border-[#DFE5ED] text-[#64748B] transition-colors hover:bg-[#F3F4F6]"><ChevronLeft size={16} /></button>
+      <div className="flex h-full w-[840px] max-w-full flex-col bg-[color:var(--page-background-color,#fff)] shadow-xl" onMouseDown={(e) => e.stopPropagation()}>
+        <div className="flex items-start gap-3 border-b border-[color:var(--detail-border,#E5E7EB)] px-5 py-4">
+          <button type="button" onClick={onClose} title="Back" className="mt-0.5 flex size-7 flex-shrink-0 items-center justify-center rounded border border-[color:var(--detail-border,#DFE5ED)] text-[color:var(--detail-text-secondary,#64748B)] transition-colors hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)]"><ChevronLeft size={16} /></button>
           <div className="min-w-0 flex-1">
-            <h2 className="text-[20px] font-medium leading-7 text-[#1D2A3E]">Configure {field.label}</h2>
-            <p className="mt-1 text-[14px] text-[#7B8FA5]">Create a new rule or add this condition to an existing rule that already uses the {field.label} field. <DocLink /></p>
+            <h2 className="text-[20px] font-medium leading-7 text-[color:var(--page-text-color,#1D2A3E)]">Configure {field.label}</h2>
+            <p className="mt-1 text-[14px] text-[color:var(--detail-text-muted,#7B8FA5)]">Create a new rule or add this condition to an existing rule that already uses the {field.label} field. <DocLink /></p>
           </div>
-          <button type="button" onClick={onClose} title="Close" className="flex size-8 flex-shrink-0 items-center justify-center rounded text-[#64748B] transition-colors hover:bg-[#F3F4F6]"><X size={20} /></button>
+          <button type="button" onClick={onClose} title="Close" className="flex size-8 flex-shrink-0 items-center justify-center rounded text-[color:var(--detail-text-secondary,#64748B)] transition-colors hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)]"><X size={20} /></button>
         </div>
 
         <div className="min-h-0 flex-1 overflow-y-auto px-5 pb-8 pt-5">
-          <h3 className="mb-3 text-[16px] font-medium text-[#1D2A3E]">Configure a new rule</h3>
+          <h3 className="mb-3 text-[16px] font-medium text-[color:var(--page-text-color,#1D2A3E)]">Configure a new rule</h3>
           <button type="button" onClick={onCreate}
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-md border border-dashed border-[#3D8BD0] bg-[#F7F9FC] text-[15px] font-medium text-[#3D8BD0] transition-colors hover:bg-[#EBF5FF]">
+            className="flex h-12 w-full items-center justify-center gap-2 rounded-md border border-dashed border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--detail-surface,#F7F9FC)] text-[15px] font-medium text-[color:var(--detail-accent,#3D8BD0)] transition-colors hover:bg-[color:var(--detail-pill-bg,#EBF5FF)]">
             <Plus size={18} /> Create New Rule
           </button>
 
-          <h3 className="mb-3 mt-7 text-[16px] font-medium text-[#1D2A3E]">Reuse an existing rule that already uses condition or action logic for {field.label}</h3>
+          <h3 className="mb-3 mt-7 text-[16px] font-medium text-[color:var(--page-text-color,#1D2A3E)]">Reuse an existing rule that already uses condition or action logic for {field.label}</h3>
           <div className="flex items-center gap-2.5">
             <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Select by rule name..."
-              className="h-10 min-w-0 flex-1 rounded-md border border-[#DFE5ED] bg-white px-3.5 text-[14px] text-[#364658] placeholder:text-[#98A2B3] focus:border-[#3D8BD0] focus:outline-none focus:ring-1 focus:ring-[#3D8BD0]" />
+              className="h-10 min-w-0 flex-1 rounded-md border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-3.5 text-[14px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#98A2B3)] focus:border-[color:var(--detail-accent,#3D8BD0)] focus:outline-none focus:ring-1 focus:ring-[color:var(--detail-accent,#3D8BD0)]" />
             <FilterMenu filter={filter} setFilter={setFilter} count={count} />
           </div>
 
           <table className="mt-4 w-full table-fixed">
             <colgroup><col /><col className="w-[170px]" /><col className="w-[190px]" /><col className="w-[140px]" /></colgroup>
-            <thead className="border-b border-[#E5E9F0]">
+            <thead className="border-b border-[color:var(--detail-border,#E5E9F0)]">
               <tr>{['Rule', 'Execute On', 'Behaviour', 'Action'].map((h) => (
-                <th key={h} className="pb-3 pr-3 text-left text-[12px] font-medium uppercase tracking-[0.08em] text-[#98A2B3]">{h}</th>
+                <th key={h} className="pb-3 pr-3 text-left text-[12px] font-medium uppercase tracking-[0.08em] text-[color:var(--detail-text-faint,#98A2B3)]">{h}</th>
               ))}</tr>
             </thead>
-            <tbody className="divide-y divide-[#EEF2F6]">
+            <tbody className="divide-y divide-[color:var(--detail-border-soft,#EEF2F6)]">
               {rows.length === 0 ? (
-                <tr><td colSpan={4} className="py-12 text-center text-[13px] text-[#9CA3AF]">{using.length ? 'No rules match your search.' : 'No rule uses ' + field.label + ' yet.'}</td></tr>
+                <tr><td colSpan={4} className="py-12 text-center text-[13px] text-[color:var(--detail-text-faint,#9CA3AF)]">{using.length ? 'No rules match your search.' : 'No rule uses ' + field.label + ' yet.'}</td></tr>
               ) : rows.map(({ r, use }) => (
                 <tr key={r.id}>
-                  <td className="py-5 pr-3"><div className="truncate text-[14px] font-medium text-[#1D2A3E]" title={r.name}>{r.name}</div></td>
-                  <td className="py-5 pr-3 text-[14px] text-[#364658]">{r.execution}</td>
-                  <td className="py-5 pr-3 text-[14px] text-[#364658]">{BEHAVIOUR[use]}</td>
+                  <td className="py-5 pr-3"><div className="truncate text-[14px] font-medium text-[color:var(--page-text-color,#1D2A3E)]" title={r.name}>{r.name}</div></td>
+                  <td className="py-5 pr-3 text-[14px] text-[color:var(--detail-text,#364658)]">{r.execution}</td>
+                  <td className="py-5 pr-3 text-[14px] text-[color:var(--detail-text,#364658)]">{BEHAVIOUR[use]}</td>
                   <td className="py-4"><ReuseBtn onClick={() => onReuse(r.id)} field={field.label} /></td>
                 </tr>
               ))}
@@ -214,12 +214,12 @@ function Clipped({ items, max, title }: { items: string[]; max: number; title: s
       {rest.length > 0 && (
         <Tooltip delayDuration={0}>
           <TooltipTrigger asChild>
-            <button type="button" className="ml-1.5 rounded-sm bg-[#EEF2F6] px-1.5 align-[1px] text-[11px] font-medium leading-[18px] text-[#364658] hover:bg-[#E2E8F0]">+{rest.length} more</button>
+            <button type="button" className="ml-1.5 rounded-sm bg-[color:var(--detail-segment-active-bg,#EEF2F6)] px-1.5 align-[1px] text-[11px] font-medium leading-[18px] text-[color:var(--detail-text,#364658)] hover:bg-[color:var(--neutral-lighter,#E2E8F0)]">+{rest.length} more</button>
           </TooltipTrigger>
           <TooltipContent side="right" className="max-w-[240px] p-0">
-            <div className="px-3 pb-1 pt-2 text-[11px] font-medium text-white/60">{title}</div>
+            <div className="px-3 pb-1 pt-2 text-[11px] font-medium text-[color:var(--on-fill,#fff)]/60">{title}</div>
             <ul className="max-h-[200px] overflow-y-auto px-3 pb-2">
-              {rest.map((x) => <li key={x} className="flex items-center gap-2 py-0.5 text-[12px]"><span className="size-1 rounded-full bg-[#F58518]" />{x}</li>)}
+              {rest.map((x) => <li key={x} className="flex items-center gap-2 py-0.5 text-[12px]"><span className="size-1 rounded-full bg-[color:var(--orange-50,#F58518)]" />{x}</li>)}
             </ul>
           </TooltipContent>
         </Tooltip>
@@ -230,32 +230,32 @@ function Clipped({ items, max, title }: { items: string[]; max: number; title: s
 
 function RuleBody({ rule, field, fields }: { rule: FormRule; field: FormField; fields: FormField[] }) {
   const label = (id: string) => fields.find((f) => f.id === id)?.label ?? id;
-  const name = (id: string) => <span className={id === field.id ? 'font-medium text-[#2C6CA8]' : 'font-medium text-[#1D2A3E]'}>{label(id)}</span>;
+  const name = (id: string) => <span className={id === field.id ? 'font-medium text-[color:var(--detail-accent,#2C6CA8)]' : 'font-medium text-[color:var(--page-text-color,#1D2A3E)]'}>{label(id)}</span>;
   const cond = (c: Condition) => {
     const v = c.value.filter(Boolean);
-    return <>{name(c.fieldId)} <span className="text-[#7B8FA5]">{c.op}</span>{c.op && !NO_VALUE.includes(c.op as never) && v.length > 0 && <> <Clipped items={v} max={2} title={`${label(c.fieldId)} ${c.op}`} /></>}</>;
+    return <>{name(c.fieldId)} <span className="text-[color:var(--detail-text-muted,#7B8FA5)]">{c.op}</span>{c.op && !NO_VALUE.includes(c.op as never) && v.length > 0 && <> <Clipped items={v} max={2} title={`${label(c.fieldId)} ${c.op}`} /></>}</>;
   };
   const groups = rule.groups.map((g) => ({ ...g, conditions: g.conditions.filter((c) => c.fieldId) })).filter((g) => g.conditions.length);
   const actions = rule.actions.filter((a) => a.type);
   const applies = APPLIES_OPTIONS.find((o) => o.value === rule.applies)?.label ?? rule.applies;
   const event = EVENT_OPTIONS.find((o) => o.value === rule.event)?.label ?? rule.event;
-  const Head = ({ children }: { children: React.ReactNode }) => <div className="mb-2 text-[12px] font-medium uppercase tracking-wide text-[#98A2B3]">{children}</div>;
+  const Head = ({ children }: { children: React.ReactNode }) => <div className="mb-2 text-[12px] font-medium uppercase tracking-wide text-[color:var(--detail-text-faint,#98A2B3)]">{children}</div>;
 
   return (
-    <div className="border-t border-[#EEF2F6] px-5 pb-5 pt-4">
-      <div className="flex items-center gap-1.5 text-[12px] text-[#7B8FA5]"><Clock size={13} /> {applies} · {event} · {rule.execution}</div>
+    <div className="border-t border-[color:var(--detail-border-soft,#EEF2F6)] px-5 pb-5 pt-4">
+      <div className="flex items-center gap-1.5 text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]"><Clock size={13} /> {applies} · {event} · {rule.execution}</div>
 
       <div className="mt-5">
         <Head>Condition</Head>
-        {groups.length === 0 ? <p className="text-[13px] text-[#7B8FA5]">None — runs every time</p> : groups.map((g, gi) => (
+        {groups.length === 0 ? <p className="text-[13px] text-[color:var(--detail-text-muted,#7B8FA5)]">None — runs every time</p> : groups.map((g, gi) => (
           <div key={g.id}>
-            {gi > 0 && <div className="my-2 text-[12px] font-medium text-[#C2620E]">{g.join}</div>}
-            <div className="border-l-2 border-[#E5E9F0] pl-3">
-              {groups.length > 1 && <div className="mb-1 text-[12px] text-[#98A2B3]">Group {gi + 1}</div>}
+            {gi > 0 && <div className="my-2 text-[12px] font-medium text-[color:var(--orange-70,#C2620E)]">{g.join}</div>}
+            <div className="border-l-2 border-[color:var(--detail-border,#E5E9F0)] pl-3">
+              {groups.length > 1 && <div className="mb-1 text-[12px] text-[color:var(--detail-text-faint,#98A2B3)]">Group {gi + 1}</div>}
               <ul className="space-y-1.5">
                 {g.conditions.map((c, ci) => (
-                  <li key={c.id} className="text-[13px] leading-[1.6] text-[#364658]">
-                    {ci > 0 && <span className="mr-1 text-[12px] text-[#98A2B3]">{c.join.toLowerCase()}</span>}{cond(c)}
+                  <li key={c.id} className="text-[13px] leading-[1.6] text-[color:var(--detail-text,#364658)]">
+                    {ci > 0 && <span className="mr-1 text-[12px] text-[color:var(--detail-text-faint,#98A2B3)]">{c.join.toLowerCase()}</span>}{cond(c)}
                   </li>
                 ))}
               </ul>
@@ -271,19 +271,19 @@ function RuleBody({ rule, field, fields }: { rule: FormRule; field: FormField; f
             /* The field this panel is about leads, so it is never the one hidden behind +N. */
             const ids = [...a.fieldIds.filter((x) => x === field.id), ...a.fieldIds.filter((x) => x !== field.id)];
             return (
-              <li key={a.id} className="flex items-start gap-2 text-[13px] leading-[1.6] text-[#364658]">
-                <span className="mt-[9px] size-1 flex-shrink-0 rounded-full bg-[#CBD5E1]" />
+              <li key={a.id} className="flex items-start gap-2 text-[13px] leading-[1.6] text-[color:var(--detail-text,#364658)]">
+                <span className="mt-[9px] size-1 flex-shrink-0 rounded-full bg-[color:var(--border-color-hover,#CBD5E1)]" />
                 <span>
-                  <span className="text-[#7B8FA5]">{VERB[a.type as ActionType]}</span>{' '}
+                  <span className="text-[color:var(--detail-text-muted,#7B8FA5)]">{VERB[a.type as ActionType]}</span>{' '}
                   {ids.slice(0, 2).map((id, i) => <span key={id}>{i > 0 && ', '}{name(id)}</span>)}
                   {ids.length > 2 && <Clipped items={ids.slice(2).map(label)} max={0} title={VERB[a.type as ActionType]} />}
-                  {a.type === 'Set value' && a.value[0] && <> <span className="text-[#7B8FA5]">to</span> <span className="font-medium text-[#1D2A3E]">{a.value[0]}</span></>}
+                  {a.type === 'Set value' && a.value[0] && <> <span className="text-[color:var(--detail-text-muted,#7B8FA5)]">to</span> <span className="font-medium text-[color:var(--page-text-color,#1D2A3E)]">{a.value[0]}</span></>}
                 </span>
               </li>
             );
           })}
         </ul>
-        {rule.reverse && <p className="mt-3 text-[12px] text-[#98A2B3]">Reverses its actions when the conditions stop matching.</p>}
+        {rule.reverse && <p className="mt-3 text-[12px] text-[color:var(--detail-text-faint,#98A2B3)]">Reverses its actions when the conditions stop matching.</p>}
       </div>
     </div>
   );
@@ -312,7 +312,7 @@ export function FieldRulesPanel({ field, fields, rules, onClose, onCreate, onReu
     <Sheet title={`Rules on ${field.label}`} onClose={onClose} sub={`${using.length} rule${using.length === 1 ? '' : 's'} check or change this field.`}>
       {onCreate && <CreateCta onCreate={onCreate} />}
       <div className={onCreate ? 'mt-6' : ''}><Toolbar q={q} setQ={setQ} filter={filter} setFilter={setFilter} count={count} placeholder="Search rules" /></div>
-      {shown.length === 0 && <p className="py-12 text-center text-[13px] text-[#9CA3AF]">{using.length ? 'No rules match your search.' : `No rule uses ${field.label} yet.`}</p>}
+      {shown.length === 0 && <p className="py-12 text-center text-[13px] text-[color:var(--detail-text-faint,#9CA3AF)]">{using.length ? 'No rules match your search.' : `No rule uses ${field.label} yet.`}</p>}
 
       {SECTIONS.map((s) => {
         const list = shown.filter((x) => x.use === s.use);
@@ -320,25 +320,25 @@ export function FieldRulesPanel({ field, fields, rules, onClose, onCreate, onReu
         return (
           <section key={s.use} className="mt-8">
             <div className="mb-3 flex items-center gap-3">
-              <span className="text-[14px] font-medium text-[#64748B]">{s.title}</span>
-              <span className="h-px flex-1 bg-[#E5E9F0]" />
-              <span className="text-[13px] tabular-nums text-[#64748B]">{list.length}</span>
+              <span className="text-[14px] font-medium text-[color:var(--detail-text-secondary,#64748B)]">{s.title}</span>
+              <span className="h-px flex-1 bg-[color:var(--neutral-lighter,#E5E9F0)]" />
+              <span className="text-[13px] tabular-nums text-[color:var(--detail-text-secondary,#64748B)]">{list.length}</span>
             </div>
             <div className="space-y-3">
               {list.map(({ r }) => {
                 const isOpen = open.has(r.id);
                 return (
-                  <div key={r.id} className="rounded-lg border border-[#E5E9F0] bg-white">
+                  <div key={r.id} className="rounded-lg border border-[color:var(--detail-border,#E5E9F0)] bg-[color:var(--page-background-color,#fff)]">
                     <div className="flex items-center gap-3 px-5 py-4">
                       <button type="button" onClick={() => toggle(r.id)} aria-expanded={isOpen} className="min-w-0 flex-1 text-left">
                         <span className="flex items-center gap-2">
-                          <span className="truncate text-[14px] font-semibold text-[#1D2A3E]">{r.name}</span>
-                          {!r.enabled && <span className="flex-shrink-0 rounded-sm bg-[#F1F5F9] px-1.5 text-[11px] font-medium text-[#64748B]">Disabled</span>}
+                          <span className="truncate text-[14px] font-semibold text-[color:var(--page-text-color,#1D2A3E)]">{r.name}</span>
+                          {!r.enabled && <span className="flex-shrink-0 rounded-sm bg-[color:var(--detail-segment-active-bg,#F1F5F9)] px-1.5 text-[11px] font-medium text-[color:var(--detail-text-secondary,#64748B)]">Disabled</span>}
                         </span>
-                        <span className="mt-1 block text-[13px] text-[#7B8FA5]">{s.line}</span>
+                        <span className="mt-1 block text-[13px] text-[color:var(--detail-text-muted,#7B8FA5)]">{s.line}</span>
                       </button>
                       {onReuse && <ReuseBtn onClick={() => onReuse(r.id)} field={field.label} />}
-                      <button type="button" onClick={() => toggle(r.id)} aria-label={isOpen ? 'Collapse' : 'Expand'} className="flex size-7 flex-shrink-0 items-center justify-center rounded text-[#7B8FA5] transition-colors hover:bg-[#F3F4F6]">
+                      <button type="button" onClick={() => toggle(r.id)} aria-label={isOpen ? 'Collapse' : 'Expand'} className="flex size-7 flex-shrink-0 items-center justify-center rounded text-[color:var(--detail-text-muted,#7B8FA5)] transition-colors hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)]">
                         <ChevronDown size={16} className={`transition-transform ${isOpen ? 'rotate-180' : ''}`} />
                       </button>
                     </div>

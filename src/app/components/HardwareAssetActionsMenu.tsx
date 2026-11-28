@@ -47,26 +47,26 @@ export function HardwareAssetActionsMenu({ onOpenApprovalPopup, onOpenAddBarcode
   const Item = ({ onClick, icon, label }: { onClick?: () => void; icon: React.ReactNode; label: string }) => (
     <button
       onClick={() => { onClick?.(); close(); }}
-      className="w-full px-4 py-2 text-[13px] text-left hover:bg-[#F9FAFB] text-[#364658] transition-colors flex items-center gap-2.5"
+      className="w-full px-4 py-2 text-[13px] text-left hover:bg-[color:var(--detail-surface,#F9FAFB)] text-[color:var(--detail-text,#364658)] transition-colors flex items-center gap-2.5"
     >
-      <span className="text-[#6B7280] flex-shrink-0">{icon}</span>
+      <span className="text-[color:var(--detail-text-secondary,#6B7280)] flex-shrink-0">{icon}</span>
       <span className="flex-1">{label}</span>
     </button>
   );
 
-  const Divider = () => <div className="my-1 border-t border-[#F0F2F5]" />;
+  const Divider = () => <div className="my-1 border-t border-[color:var(--detail-border-soft,#F0F2F5)]" />;
   const Section = ({ label }: { label: string }) => (
-    <div className="px-4 pt-2 pb-1 text-[10px] font-semibold uppercase tracking-wider text-[#9CA3AF]">{label}</div>
+    <div className="px-4 pt-2 pb-1 text-[10px] font-semibold uppercase tracking-wider text-[color:var(--detail-text-faint,#9CA3AF)]">{label}</div>
   );
 
   return (
     <div className="relative" ref={ref}>
-      <button onClick={() => setOpen(!open)} className="inline-flex items-center justify-center h-8 w-8 bg-white border border-[#DFE5ED] rounded hover:bg-[#F5F7FA]">
-        <MoreVertical size={16} className="text-[#6b7280]" />
+      <button onClick={() => setOpen(!open)} className="inline-flex items-center justify-center h-8 w-8 bg-[color:var(--page-background-color,#fff)] border border-[color:var(--detail-border,#DFE5ED)] rounded hover:bg-[color:var(--detail-surface,#F5F7FA)]">
+        <MoreVertical size={16} className="text-[color:var(--detail-text-secondary,#6b7280)]" />
       </button>
 
       {open && minimal && (
-        <div className="absolute right-0 top-full mt-1 w-[200px] bg-white rounded-lg shadow-lg border border-[#DFE5ED] py-1 z-[9999]">
+        <div className="absolute right-0 top-full mt-1 w-[200px] bg-[color:var(--dropdown-background,#fff)] rounded-lg shadow-lg border border-[color:var(--detail-border,#DFE5ED)] py-1 z-[9999]">
           <Item onClick={onOpenAddBarcode} label="Add Barcode" icon={<Barcode size={15} />} />
           <Item label="Archive" icon={<Archive size={15} />} />
           <Item label="Print" onClick={() => window.print()} icon={<Printer size={15} />} />
@@ -74,7 +74,7 @@ export function HardwareAssetActionsMenu({ onOpenApprovalPopup, onOpenAddBarcode
       )}
 
       {open && nonIt && (
-        <div className="absolute right-0 top-full mt-1 w-[210px] bg-white rounded-lg shadow-lg border border-[#DFE5ED] py-1 z-[9999]">
+        <div className="absolute right-0 top-full mt-1 w-[210px] bg-[color:var(--dropdown-background,#fff)] rounded-lg shadow-lg border border-[color:var(--detail-border,#DFE5ED)] py-1 z-[9999]">
           <Section label="Actions" />
           <Item onClick={onOpenApprovalPopup} label="Ask for Approval" icon={<UserCheck size={15} />} />
           <Item onClick={onOpenAddBarcode} label="Add Barcode" icon={<Barcode size={15} />} />
@@ -88,7 +88,7 @@ export function HardwareAssetActionsMenu({ onOpenApprovalPopup, onOpenAddBarcode
       )}
 
       {open && contract && (
-        <div className="absolute right-0 top-full mt-1 w-[200px] bg-white rounded-lg shadow-lg border border-[#DFE5ED] py-1 z-[9999]">
+        <div className="absolute right-0 top-full mt-1 w-[200px] bg-[color:var(--dropdown-background,#fff)] rounded-lg shadow-lg border border-[color:var(--detail-border,#DFE5ED)] py-1 z-[9999]">
           <Item label="Cancel Contract" icon={<XCircle size={15} />} />
           <Item label="Archive" icon={<Archive size={15} />} />
           <Item label="Print" onClick={() => window.print()} icon={<Printer size={15} />} />
@@ -96,21 +96,21 @@ export function HardwareAssetActionsMenu({ onOpenApprovalPopup, onOpenAddBarcode
       )}
 
       {open && purchase && (
-        <div className="absolute right-0 top-full mt-1 w-[190px] bg-white rounded-lg shadow-lg border border-[#DFE5ED] py-1 z-[9999]">
+        <div className="absolute right-0 top-full mt-1 w-[190px] bg-[color:var(--dropdown-background,#fff)] rounded-lg shadow-lg border border-[color:var(--detail-border,#DFE5ED)] py-1 z-[9999]">
           <Item label="Receive Items" icon={<PackageCheck size={15} />} />
           <Item label="Print" onClick={() => window.print()} icon={<Printer size={15} />} />
         </div>
       )}
 
       {open && patch && (
-        <div className="absolute right-0 top-full mt-1 w-[220px] bg-white rounded-lg shadow-lg border border-[#DFE5ED] py-1 z-[9999]">
+        <div className="absolute right-0 top-full mt-1 w-[220px] bg-[color:var(--dropdown-background,#fff)] rounded-lg shadow-lg border border-[color:var(--detail-border,#DFE5ED)] py-1 z-[9999]">
           <Item label="Deploy Patch" icon={<Package size={15} />} />
           <Item label="Download to File Server" icon={<Download size={15} />} />
         </div>
       )}
 
       {open && patchDeploy && (
-        <div className="absolute right-0 top-full mt-1 w-[230px] bg-white rounded-lg shadow-lg border border-[#DFE5ED] py-1 z-[9999]">
+        <div className="absolute right-0 top-full mt-1 w-[230px] bg-[color:var(--dropdown-background,#fff)] rounded-lg shadow-lg border border-[color:var(--detail-border,#DFE5ED)] py-1 z-[9999]">
           <Item label="Update Configuration" icon={<UserCheck size={15} />} />
           {deployPaused ? (
             <Item onClick={onTogglePause} label="Resume Deployment" icon={<Play size={15} />} />
@@ -121,11 +121,11 @@ export function HardwareAssetActionsMenu({ onOpenApprovalPopup, onOpenAddBarcode
               type="button"
               disabled={!!pauseDisabledReason}
               onClick={() => { onTogglePause?.(); close(); }}
-              className="w-full px-4 py-2 text-[13px] text-left text-[#364658] transition-colors flex items-center gap-2.5 enabled:hover:bg-[#F9FAFB] disabled:pointer-events-none disabled:opacity-50"
+              className="w-full px-4 py-2 text-[13px] text-left text-[color:var(--detail-text,#364658)] transition-colors flex items-center gap-2.5 enabled:hover:bg-[color:var(--detail-surface,#F9FAFB)] disabled:pointer-events-none disabled:opacity-50"
             >
-              <span className="text-[#6B7280] flex-shrink-0"><Pause size={15} /></span>
+              <span className="text-[color:var(--detail-text-secondary,#6B7280)] flex-shrink-0"><Pause size={15} /></span>
               <span className="flex-1">Pause Deployment</span>
-              <span className="rounded bg-[#FEF3C7] px-1.5 py-px text-[10px] font-semibold text-[#B45309]">NEW</span>
+              <span className="rounded bg-[color:var(--detail-tag-warning-bg,#FEF3C7)] px-1.5 py-px text-[10px] font-semibold text-[color:var(--detail-tag-warning-text,#B45309)]">NEW</span>
             </button>
             </span>
           )}
@@ -134,7 +134,7 @@ export function HardwareAssetActionsMenu({ onOpenApprovalPopup, onOpenAddBarcode
       )}
 
       {open && cmdb && (
-        <div className="absolute right-0 top-full mt-1 w-[210px] bg-white rounded-lg shadow-lg border border-[#DFE5ED] py-1 z-[9999]">
+        <div className="absolute right-0 top-full mt-1 w-[210px] bg-[color:var(--dropdown-background,#fff)] rounded-lg shadow-lg border border-[color:var(--detail-border,#DFE5ED)] py-1 z-[9999]">
           <Section label="Actions" />
           <Item onClick={onOpenApprovalPopup} label="Ask for Approval" icon={<UserCheck size={15} />} />
           <Item label="Sync Warranty" icon={<RefreshCw size={15} />} />
@@ -154,7 +154,7 @@ export function HardwareAssetActionsMenu({ onOpenApprovalPopup, onOpenAddBarcode
       )}
 
       {open && !minimal && !nonIt && !contract && !purchase && !cmdb && !patch && !patchDeploy && (
-        <div className="absolute right-0 top-full mt-1 w-[220px] bg-white rounded-lg shadow-lg border border-[#DFE5ED] py-1 z-[9999] max-h-[70vh] overflow-y-auto">
+        <div className="absolute right-0 top-full mt-1 w-[220px] bg-[color:var(--dropdown-background,#fff)] rounded-lg shadow-lg border border-[color:var(--detail-border,#DFE5ED)] py-1 z-[9999] max-h-[70vh] overflow-y-auto">
           <Section label="Actions" />
           <Item onClick={onOpenApprovalPopup} label="Ask for Approval" icon={<UserCheck size={15} />} />
           <Item onClick={onOpenAddBarcode} label="Add Barcode" icon={<Barcode size={15} />} />

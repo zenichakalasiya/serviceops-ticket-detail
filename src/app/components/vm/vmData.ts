@@ -23,13 +23,13 @@ export const PRIO_HINT: Record<Prio, string> = {
   P3: 'CVSS 7.0 or more',
   P4: 'Lower severity or not applicable here',
 };
-export const PRIO_COLOR: Record<Prio, string> = { P0: '#912018', P1: '#EF4444', P2: '#F97316', P3: '#F59E0B', P4: '#94A3B8' };
+export const PRIO_COLOR: Record<Prio, string> = { P0: 'var(--detail-tag-danger-text,#912018)', P1: '#EF4444', P2: '#F97316', P3: '#F59E0B', P4: '#94A3B8' };
 export const PRIO_TONE: Record<Prio, { bg: string; text: string }> = {
-  P0: { bg: '#FEE4E2', text: '#912018' },
-  P1: { bg: '#FEF3F2', text: '#B42318' },
-  P2: { bg: '#FFF4ED', text: '#C4320A' },
-  P3: { bg: '#FFFAEB', text: '#B54708' },
-  P4: { bg: '#F2F4F7', text: '#475467' },
+  P0: { bg: 'var(--detail-tag-danger-bg,#FEE4E2)', text: 'var(--detail-tag-danger-text,#912018)' },
+  P1: { bg: 'var(--detail-tag-danger-bg,#FEF3F2)', text: 'var(--detail-tag-danger-text,#B42318)' },
+  P2: { bg: 'var(--detail-tag-warning-bg,#FFF4ED)', text: 'var(--detail-tag-danger-text,#C4320A)' },
+  P3: { bg: 'var(--detail-tag-warning-bg,#FFFAEB)', text: 'var(--detail-tag-warning-text,#B54708)' },
+  P4: { bg: 'var(--detail-segment-active-bg,#F2F4F7)', text: 'var(--detail-text-secondary,#475467)' },
 };
 export const prioLabel = (p: Prio) => `${p} · ${PRIO_NAME[p]}`;
 export const PRIO_OPTIONS = PRIOS.map((p) => ({ label: prioLabel(p), color: PRIO_COLOR[p] }));

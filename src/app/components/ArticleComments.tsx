@@ -22,7 +22,7 @@ export interface ArticleComment {
   own?: boolean;
 }
 
-const AVATAR_COLORS = ['#3D8BD0', '#22A06B', '#F59E0B', '#8B5CF6', '#EC4899', '#0EA5E9', '#EF4444'];
+const AVATAR_COLORS = ['var(--detail-accent,#3D8BD0)', 'var(--green-60,#22A06B)', 'var(--yellow-60,#F59E0B)', 'var(--purple-60,#8B5CF6)', 'var(--magenta-50,#EC4899)', 'var(--cyan-50,#0EA5E9)', 'var(--red-60,#EF4444)'];
 
 /* A pool of comments that fit any procedural article — the things readers actually leave on a
    knowledge base: confirmation it worked, a step that has drifted out of date, and the missing
@@ -69,22 +69,22 @@ function CommentItem({ c, onDelete }: { c: ArticleComment; onDelete?: (id: strin
   return (
     <div className="group/comment">
       <div className="flex items-center gap-2">
-        <span className="flex size-6 flex-shrink-0 items-center justify-center rounded text-[10px] font-semibold text-white" style={{ backgroundColor: c.color }}>
+        <span className="flex size-6 flex-shrink-0 items-center justify-center rounded text-[10px] font-semibold text-[color:var(--on-fill,#fff)]" style={{ backgroundColor: c.color }}>
           {c.initials}
         </span>
-        <span className="text-[13px] font-semibold text-[#1E293B]">{c.author}</span>
-        <span className="text-[#CBD5E1]">·</span>
-        <span className="text-[12px] text-[#7B8FA5]">{c.when}</span>
+        <span className="text-[13px] font-semibold text-[color:var(--page-text-color,#1E293B)]">{c.author}</span>
+        <span className="text-[color:var(--input-placeholder-color,#CBD5E1)]">·</span>
+        <span className="text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">{c.when}</span>
         {c.own && (
           <>
-            <span className="rounded-sm bg-[#EBF5FF] px-1.5 py-0.5 text-[10px] font-semibold text-[#3D8BD0]">You</span>
+            <span className="rounded-sm bg-[color:var(--detail-pill-bg,#EBF5FF)] px-1.5 py-0.5 text-[10px] font-semibold text-[color:var(--detail-accent,#3D8BD0)]">You</span>
             <Tooltip>
               <TooltipTrigger asChild>
                 <button
                   onClick={() => onDelete?.(c.id)}
-                  className="ml-auto flex size-7 flex-shrink-0 items-center justify-center rounded opacity-0 transition-opacity hover:bg-[#FEF3F2] group-hover/comment:opacity-100"
+                  className="ml-auto flex size-7 flex-shrink-0 items-center justify-center rounded opacity-0 transition-opacity hover:bg-[color:var(--detail-tag-danger-bg,#FEF3F2)] group-hover/comment:opacity-100"
                 >
-                  <Trash2 size={14} className="text-[#EF4444]" />
+                  <Trash2 size={14} className="text-[color:var(--red-60,#EF4444)]" />
                 </button>
               </TooltipTrigger>
               <TooltipContent>Delete</TooltipContent>
@@ -96,7 +96,7 @@ function CommentItem({ c, onDelete }: { c: ArticleComment; onDelete?: (id: strin
           block is the same treatment the ticket Conversation tab gives a public reply, so a
           comment reads as the same kind of thing across the product. */}
       <div className="mt-1.5 pl-8">
-        <div className="rounded-lg bg-[rgba(223,229,237,0.20)] px-3.5 py-3 text-[13px] leading-relaxed text-[#364658]">
+        <div className="rounded-lg bg-[rgba(223,229,237,0.20)] px-3.5 py-3 text-[13px] leading-relaxed text-[color:var(--detail-text,#364658)]">
           {c.text}
         </div>
       </div>
@@ -111,7 +111,7 @@ function Composer({ onPost }: { onPost: (text: string) => void }) {
 
   return (
     <div className="flex gap-2.5">
-      <span className="flex size-6 flex-shrink-0 items-center justify-center rounded bg-[#22A06B] text-[10px] font-semibold text-white">SJ</span>
+      <span className="flex size-6 flex-shrink-0 items-center justify-center rounded bg-[color:var(--green-60-fill,#22A06B)] text-[10px] font-semibold text-[color:var(--on-fill,#fff)]">SJ</span>
       <div className="min-w-0 flex-1">
         <textarea
           value={draft}
@@ -119,21 +119,21 @@ function Composer({ onPost }: { onPost: (text: string) => void }) {
           onFocus={() => setOpen(true)}
           rows={open ? 3 : 1}
           placeholder="Add a comment…"
-          className="w-full resize-none rounded border border-[#DFE5ED] bg-white px-3 py-2 text-[13px] leading-relaxed text-[#364658] transition-all placeholder:text-[#9CA3AF] focus:border-[#3D8BD0] focus:outline-none focus:ring-1 focus:ring-[#3D8BD0]/30"
+          className="w-full resize-none rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-3 py-2 text-[13px] leading-relaxed text-[color:var(--detail-text,#364658)] transition-all placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:border-[color:var(--detail-accent,#3D8BD0)] focus:outline-none focus:ring-1 focus:ring-[color:var(--detail-accent,#3D8BD0)]/30"
         />
         {/* Actions appear once the field is engaged — at rest this is a single quiet line. */}
         {open && (
           <div className="mt-2 flex items-center justify-end gap-2">
             <button
               onClick={() => { setDraft(''); setOpen(false); }}
-              className="rounded border border-[#DFE5ED] bg-white px-3 py-1.5 text-[12px] font-medium text-[#364658] transition-colors hover:bg-[#F5F7FA]"
+              className="rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-3 py-1.5 text-[12px] font-medium text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]"
             >
               Cancel
             </button>
             <button
               disabled={!canPost}
               onClick={() => { onPost(draft.trim()); setDraft(''); setOpen(false); }}
-              className={`rounded px-3 py-1.5 text-[12px] font-medium text-white transition-colors ${canPost ? 'bg-[#3D8BD0] hover:bg-[#3179B8]' : 'cursor-not-allowed bg-[#C7D5E3]'}`}
+              className={`rounded px-3 py-1.5 text-[12px] font-medium text-[color:var(--on-fill,#fff)] transition-colors ${canPost ? 'bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] hover:bg-[color:var(--primary-button-hover-bg,#3179B8)] hover:[--on-fill:var(--primary-button-text,#fff)]' : 'cursor-not-allowed bg-[color:var(--border-color-hover,#C7D5E3)]'}`}
             >
               Comment
             </button>
@@ -166,7 +166,7 @@ export function ArticleComments({ articleId, comments: controlled, onCommentsCha
 
   const post = (text: string) => {
     setComments((prev) => [
-      { id: 'c-' + Date.now(), author: 'Sarah Johnson', initials: 'SJ', color: '#22A06B', when: 'Just now', text, own: true },
+      { id: 'c-' + Date.now(), author: 'Sarah Johnson', initials: 'SJ', color: 'var(--green-60,#22A06B)', when: 'Just now', text, own: true },
       ...prev,
     ]);
     toast.success('Comment added');
@@ -182,11 +182,11 @@ export function ArticleComments({ articleId, comments: controlled, onCommentsCha
     : comments;
 
   return (
-    <section id="art-comments" className="mt-10 scroll-mt-6 border-t border-[#E5E7EB] pt-6">
+    <section id="art-comments" className="mt-10 scroll-mt-6 border-t border-[color:var(--detail-border,#E5E7EB)] pt-6">
       <div className="mb-4 flex items-center gap-2">
-        <MessageSquare size={16} className="text-[#4A5568]" />
-        <h2 className="text-[15px] font-semibold text-[#1E293B]">Comments</h2>
-        <span className="inline-flex h-[20px] min-w-[20px] items-center justify-center rounded-full bg-[#EEF2F6] px-1.5 text-[11px] font-semibold text-[#64748B]">
+        <MessageSquare size={16} className="text-[color:var(--detail-text-secondary,#4A5568)]" />
+        <h2 className="text-[15px] font-semibold text-[color:var(--page-text-color,#1E293B)]">Comments</h2>
+        <span className="inline-flex h-[20px] min-w-[20px] items-center justify-center rounded-full bg-[color:var(--detail-segment-active-bg,#EEF2F6)] px-1.5 text-[11px] font-semibold text-[color:var(--detail-text-secondary,#64748B)]">
           {comments.length}
         </span>
       </div>
@@ -204,7 +204,7 @@ export function ArticleComments({ articleId, comments: controlled, onCommentsCha
       {comments.length > 3 && (
         <button
           onClick={() => setShowAll(true)}
-          className="mt-5 inline-flex items-center gap-1 rounded border border-[#DFE5ED] bg-white px-3 py-1.5 text-[12px] font-medium text-[#3D8BD0] transition-colors hover:border-[#3D8BD0] hover:bg-[#F5F9FD]"
+          className="mt-5 inline-flex items-center gap-1 rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-3 py-1.5 text-[12px] font-medium text-[color:var(--detail-accent,#3D8BD0)] transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)] hover:bg-[color:var(--detail-surface,#F5F9FD)]"
         >
           View all {comments.length} comments
           <ChevronRight size={14} />
@@ -215,24 +215,24 @@ export function ArticleComments({ articleId, comments: controlled, onCommentsCha
       {showAll && (
         <>
           <div className="fixed inset-0 z-[10000] bg-black/40" onClick={() => setShowAll(false)} />
-          <div className="fixed inset-y-0 right-0 z-[10001] flex w-[680px] max-w-[94vw] flex-col bg-white shadow-2xl">
-            <div className="flex flex-shrink-0 items-center justify-between border-b border-[#E5E7EB] px-6 py-4">
-              <h2 className="text-[16px] font-semibold text-[#364658]">
-                Comments <span className="font-normal text-[#7B8FA5]">— {comments.length}</span>
+          <div className="fixed inset-y-0 right-0 z-[10001] flex w-[680px] max-w-[94vw] flex-col bg-[color:var(--page-background-color,#fff)] shadow-2xl">
+            <div className="flex flex-shrink-0 items-center justify-between border-b border-[color:var(--detail-border,#E5E7EB)] px-6 py-4">
+              <h2 className="text-[16px] font-semibold text-[color:var(--detail-text,#364658)]">
+                Comments <span className="font-normal text-[color:var(--detail-text-muted,#7B8FA5)]">— {comments.length}</span>
               </h2>
-              <button onClick={() => setShowAll(false)} className="flex size-8 items-center justify-center rounded transition-colors hover:bg-[#F3F4F6]">
-                <X size={16} className="text-[#64748B]" />
+              <button onClick={() => setShowAll(false)} className="flex size-8 items-center justify-center rounded transition-colors hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)]">
+                <X size={16} className="text-[color:var(--detail-text-secondary,#64748B)]" />
               </button>
             </div>
 
-            <div className="flex-shrink-0 border-b border-[#E5E7EB] px-6 py-3">
+            <div className="flex-shrink-0 border-b border-[color:var(--detail-border,#E5E7EB)] px-6 py-3">
               <div className="relative">
-                <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-[#9CA3AF]" />
+                <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-[color:var(--detail-text-faint,#9CA3AF)]" />
                 <input
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
                   placeholder="Search comments"
-                  className="h-9 w-full rounded border border-[#DFE5ED] bg-white pl-9 pr-3 text-[13px] text-[#364658] placeholder:text-[#9CA3AF] focus:border-[#3D8BD0] focus:outline-none"
+                  className="h-9 w-full rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] pl-9 pr-3 text-[13px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:border-[color:var(--detail-accent,#3D8BD0)] focus:outline-none"
                 />
               </div>
             </div>
@@ -241,13 +241,13 @@ export function ArticleComments({ articleId, comments: controlled, onCommentsCha
               {filtered.length === 0 ? (
                 <div className="flex min-h-[280px] items-center justify-center">
                   <div className="text-center">
-                    <div className="mb-4 inline-flex size-14 items-center justify-center rounded-full bg-[#F1F5F9]">
-                      <MessageSquare className="size-7 text-[#7B8FA5]" />
+                    <div className="mb-4 inline-flex size-14 items-center justify-center rounded-full bg-[color:var(--detail-segment-active-bg,#F1F5F9)]">
+                      <MessageSquare className="size-7 text-[color:var(--detail-text-muted,#7B8FA5)]" />
                     </div>
-                    <h3 className="mb-1.5 text-[15px] font-semibold text-[#364658]">
+                    <h3 className="mb-1.5 text-[15px] font-semibold text-[color:var(--detail-text,#364658)]">
                       {query ? 'No matching comments' : 'No comments yet'}
                     </h3>
-                    <p className="mx-auto max-w-[280px] text-[13px] text-[#7B8FA5]">
+                    <p className="mx-auto max-w-[280px] text-[13px] text-[color:var(--detail-text-muted,#7B8FA5)]">
                       {query ? 'Try a different search term.' : 'Be the first to comment — tell other readers what worked, or what has changed.'}
                     </p>
                   </div>
@@ -261,7 +261,7 @@ export function ArticleComments({ articleId, comments: controlled, onCommentsCha
               )}
             </div>
 
-            <div className="flex-shrink-0 border-t border-[#DFE5ED] p-4">
+            <div className="flex-shrink-0 border-t border-[color:var(--detail-border,#DFE5ED)] p-4">
               <Composer onPost={post} />
             </div>
           </div>

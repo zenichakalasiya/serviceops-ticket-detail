@@ -173,13 +173,13 @@ export const hasExtendedPhase = (l: OsLifecycle) =>
   !l.activeEnd || !l.securityEnd || l.securityEnd.getTime() !== l.activeEnd.getTime();
 
 export const PHASE_TONE: Record<LifecyclePhase, { label: string; dot: string; text: string; bg: string; bar: string }> = {
-  active: { label: 'Fully supported', dot: '#22C55E', text: '#15803D', bg: '#F0FDF4', bar: '#22C55E' },
-  'security-only': { label: 'Security updates only', dot: '#F59E0B', text: '#B45309', bg: '#FFFBEB', bar: '#F59E0B' },
-  eol: { label: 'End of life', dot: '#DC2626', text: '#B42318', bg: '#FEF2F2', bar: '#DC2626' },
+  active: { label: 'Fully supported', dot: 'var(--green-50,#22C55E)', text: 'var(--detail-tag-success-text,#15803D)', bg: 'var(--detail-tag-success-bg,#F0FDF4)', bar: 'var(--green-50,#22C55E)' },
+  'security-only': { label: 'Security updates only', dot: 'var(--yellow-60,#F59E0B)', text: 'var(--detail-tag-warning-text,#B45309)', bg: 'var(--detail-tag-warning-bg,#FFFBEB)', bar: 'var(--yellow-60,#F59E0B)' },
+  eol: { label: 'End of life', dot: 'var(--red-60,#DC2626)', text: 'var(--detail-tag-danger-text,#B42318)', bg: 'var(--detail-tag-danger-bg,#FEF2F2)', bar: 'var(--red-60,#DC2626)' },
   /* Slate, not amber: an unannounced date is an unknown, not a warning. Colouring it as
      risk would tell the reader to act on something no vendor has said. */
-  unpublished: { label: 'Dates not published', dot: '#94A3B8', text: '#475569', bg: '#F8FAFC', bar: '#64748B' },
-  unknown: { label: 'Not reported', dot: '#94A3B8', text: '#64748B', bg: '#F8FAFC', bar: '#94A3B8' },
+  unpublished: { label: 'Dates not published', dot: '#94A3B8', text: 'var(--detail-text-secondary,#475569)', bg: 'var(--detail-surface,#F8FAFC)', bar: '#64748B' },
+  unknown: { label: 'Not reported', dot: '#94A3B8', text: 'var(--detail-text-secondary,#64748B)', bg: 'var(--detail-surface,#F8FAFC)', bar: '#94A3B8' },
 };
 
 const DAY = 864e5;

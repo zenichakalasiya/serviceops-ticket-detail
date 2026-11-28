@@ -91,7 +91,7 @@ export function SendEmailModal({ isOpen, onClose, recordId, onSend }: SendEmailM
       id: `mail-${Date.now()}`,
       sender: 'Rakesh Rathod',
       initials: 'RR',
-      color: '#3D8BD0',
+      color: 'var(--detail-accent,#3D8BD0)',
       time: nowLabel(),
       to: allRecipients.map((r) => r.trim()).filter(Boolean),
       technicianGroup: techGroup,
@@ -104,16 +104,16 @@ export function SendEmailModal({ isOpen, onClose, recordId, onSend }: SendEmailM
     onClose();
   };
 
-  const tb = 'size-[30px] flex items-center justify-center hover:bg-[#F1F5F9] rounded text-[#7B8FA5] transition-colors';
+  const tb = 'size-[30px] flex items-center justify-center hover:bg-[color:var(--detail-segment-active-bg,#F1F5F9)] rounded text-[color:var(--detail-text-muted,#7B8FA5)] transition-colors';
 
   return (
     <>
       <div className="fixed inset-0 bg-black/30 z-[10003]" onClick={onClose} />
-      <div className="fixed top-0 right-0 h-full w-[920px] max-w-[96vw] bg-white shadow-2xl z-[10004] flex flex-col">
+      <div className="fixed top-0 right-0 h-full w-[920px] max-w-[96vw] bg-[color:var(--page-background-color,#fff)] shadow-2xl z-[10004] flex flex-col">
         {/* Header */}
-        <div className="flex items-center justify-between px-6 py-4 border-b border-[#E5E7EB] flex-shrink-0">
-          <h2 className="text-[18px] font-semibold text-[#111827]">Send Email</h2>
-          <button onClick={onClose} className="flex size-8 flex-shrink-0 items-center justify-center rounded transition-colors hover:bg-[#F3F4F6] text-[#6B7280] hover:text-[#111827]">
+        <div className="flex items-center justify-between px-6 py-4 border-b border-[color:var(--detail-border,#E5E7EB)] flex-shrink-0">
+          <h2 className="text-[18px] font-semibold text-[color:var(--page-text-color,#111827)]">Send Email</h2>
+          <button onClick={onClose} className="flex size-8 flex-shrink-0 items-center justify-center rounded transition-colors hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)] text-[color:var(--detail-text-secondary,#6B7280)] hover:text-[color:var(--page-text-color,#111827)]">
             <X size={20} />
           </button>
         </div>
@@ -122,14 +122,14 @@ export function SendEmailModal({ isOpen, onClose, recordId, onSend }: SendEmailM
         <div className="flex-1 overflow-auto px-6 py-5 space-y-5">
           {/* Send Email To — type an email and press Enter or comma to add (multiple supported) */}
           <div>
-            <label className="block text-[13px] text-[#4A5568] mb-1.5">Send Email To</label>
-            <div className="flex flex-wrap items-center gap-1.5 rounded border border-[#DFE5ED] px-2 py-1.5 focus-within:border-[#3D8BD0] transition-colors">
+            <label className="block text-[13px] text-[color:var(--detail-text-secondary,#4A5568)] mb-1.5">Send Email To</label>
+            <div className="flex flex-wrap items-center gap-1.5 rounded border border-[color:var(--detail-border,#DFE5ED)] px-2 py-1.5 focus-within:border-[color:var(--detail-accent,#3D8BD0)] transition-colors">
               {recipients.map((em, i) => (
-                <span key={i} className="inline-flex items-center gap-1 rounded bg-[#EFF3F8] text-[#364658] text-[12px] pl-2 pr-1 py-1">
+                <span key={i} className="inline-flex items-center gap-1 rounded bg-[color:var(--detail-segment-active-bg,#EFF3F8)] text-[color:var(--detail-text,#364658)] text-[12px] pl-2 pr-1 py-1">
                   {em}
                   <button
                     onClick={() => setRecipients((prev) => prev.filter((_, idx) => idx !== i))}
-                    className="text-[#7B8FA5] hover:text-[#DC2626]"
+                    className="text-[color:var(--detail-text-muted,#7B8FA5)] hover:text-[color:var(--detail-tag-danger-text,#DC2626)]"
                   >
                     <X size={12} />
                   </button>
@@ -150,7 +150,7 @@ export function SendEmailModal({ isOpen, onClose, recordId, onSend }: SendEmailM
                 }}
                 onBlur={() => { if (recipientInput.trim()) { setRecipients((prev) => [...prev, recipientInput.trim()]); setRecipientInput(''); } }}
                 placeholder={recipients.length ? '' : 'name@company.com'}
-                className="flex-1 min-w-[160px] bg-transparent text-[13px] text-[#364658] placeholder:text-[#9ca3af] outline-none py-1"
+                className="flex-1 min-w-[160px] bg-transparent text-[13px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9ca3af)] outline-none py-1"
               />
             </div>
           </div>
@@ -158,63 +158,63 @@ export function SendEmailModal({ isOpen, onClose, recordId, onSend }: SendEmailM
           {/* Groups */}
           <div className="grid grid-cols-2 gap-4">
             <div>
-              <label className="block text-[13px] text-[#4A5568] mb-1.5">Send Email To Technician Group</label>
+              <label className="block text-[13px] text-[color:var(--detail-text-secondary,#4A5568)] mb-1.5">Send Email To Technician Group</label>
               <div className="relative">
                 <select
                   value={techGroup}
                   onChange={(e) => setTechGroup(e.target.value)}
-                  className="w-full appearance-none px-3 py-2 border border-[#DFE5ED] rounded text-[13px] text-[#364658] focus:outline-none focus:border-[#3D8BD0] bg-white"
+                  className="w-full appearance-none px-3 py-2 border border-[color:var(--detail-border,#DFE5ED)] rounded text-[13px] text-[color:var(--detail-text,#364658)] focus:outline-none focus:border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--page-background-color,#fff)]"
                 >
                   <option value="">Select</option>
                   {TECH_GROUPS.map((g) => <option key={g} value={g}>{g}</option>)}
                 </select>
-                <ChevronDown size={16} className="absolute right-3 top-1/2 -translate-y-1/2 text-[#7B8FA5] pointer-events-none" />
+                <ChevronDown size={16} className="absolute right-3 top-1/2 -translate-y-1/2 text-[color:var(--detail-text-muted,#7B8FA5)] pointer-events-none" />
               </div>
             </div>
             <div>
-              <label className="block text-[13px] text-[#4A5568] mb-1.5">Send Email To Requester Group</label>
+              <label className="block text-[13px] text-[color:var(--detail-text-secondary,#4A5568)] mb-1.5">Send Email To Requester Group</label>
               <div className="relative">
                 <select
                   value={reqGroup}
                   onChange={(e) => setReqGroup(e.target.value)}
-                  className="w-full appearance-none px-3 py-2 border border-[#DFE5ED] rounded text-[13px] text-[#364658] focus:outline-none focus:border-[#3D8BD0] bg-white"
+                  className="w-full appearance-none px-3 py-2 border border-[color:var(--detail-border,#DFE5ED)] rounded text-[13px] text-[color:var(--detail-text,#364658)] focus:outline-none focus:border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--page-background-color,#fff)]"
                 >
                   <option value="">Select</option>
                   {REQ_GROUPS.map((g) => <option key={g} value={g}>{g}</option>)}
                 </select>
-                <ChevronDown size={16} className="absolute right-3 top-1/2 -translate-y-1/2 text-[#7B8FA5] pointer-events-none" />
+                <ChevronDown size={16} className="absolute right-3 top-1/2 -translate-y-1/2 text-[color:var(--detail-text-muted,#7B8FA5)] pointer-events-none" />
               </div>
             </div>
           </div>
 
           {/* Subject */}
           <div>
-            <label className="block text-[13px] text-[#4A5568] mb-1.5">
-              Subject <span className="text-[#EF4444]">*</span>
+            <label className="block text-[13px] text-[color:var(--detail-text-secondary,#4A5568)] mb-1.5">
+              Subject <span className="text-[color:var(--red-60,#EF4444)]">*</span>
             </label>
             <input
               type="text"
               value={subject}
               onChange={(e) => setSubject(e.target.value)}
-              className="w-full px-3 py-2 border border-[#DFE5ED] rounded text-[13px] text-[#364658] focus:outline-none focus:border-[#3D8BD0]"
+              className="w-full px-3 py-2 border border-[color:var(--detail-border,#DFE5ED)] rounded text-[13px] text-[color:var(--detail-text,#364658)] focus:outline-none focus:border-[color:var(--detail-accent,#3D8BD0)]"
             />
           </div>
 
           {/* Email content + toolbar */}
           <div>
-            <label className="block text-[13px] text-[#4A5568] mb-1.5">
-              Email content <span className="text-[#EF4444]">*</span>
+            <label className="block text-[13px] text-[color:var(--detail-text-secondary,#4A5568)] mb-1.5">
+              Email content <span className="text-[color:var(--red-60,#EF4444)]">*</span>
             </label>
-            <div className="border border-[#DFE5ED] rounded-lg overflow-hidden focus-within:border-[#3D8BD0]">
+            <div className="border border-[color:var(--detail-border,#DFE5ED)] rounded-lg overflow-hidden focus-within:border-[color:var(--detail-accent,#3D8BD0)]">
               <textarea
                 value={content}
                 onChange={(e) => setContent(e.target.value)}
                 placeholder="Email content"
                 dir="ltr"
-                className="w-full min-h-[170px] px-3 py-2 text-[13px] text-[#364658] focus:outline-none resize-none placeholder:text-[#9CA3AF]"
+                className="w-full min-h-[170px] px-3 py-2 text-[13px] text-[color:var(--detail-text,#364658)] focus:outline-none resize-none placeholder:text-[color:var(--detail-text-faint,#9CA3AF)]"
                 style={{ wordBreak: 'break-word', whiteSpace: 'pre-wrap' }}
               />
-              <div className="border-t border-[#EEF1F5] px-2 py-1.5">
+              <div className="border-t border-[color:var(--detail-border-soft,#EEF1F5)] px-2 py-1.5">
                 <div className="flex items-center gap-0.5 flex-wrap">
                   <button className={tb} title="Bold"><Bold size={16} /></button>
                   <button className={tb} title="Italic"><Italic size={16} /></button>
@@ -241,7 +241,7 @@ export function SendEmailModal({ isOpen, onClose, recordId, onSend }: SendEmailM
                 </div>
                 <div className="flex items-center gap-2 mt-1">
                   <button
-                    className="flex items-center gap-1.5 px-2 py-1 rounded text-[12px] font-medium text-[#3D8BD0] hover:bg-[#EBF5FF]"
+                    className="flex items-center gap-1.5 px-2 py-1 rounded text-[12px] font-medium text-[color:var(--page-link-color,#3D8BD0)] hover:bg-[color:var(--detail-pill-bg,#EBF5FF)]"
                     title="Enhance with AI"
                   >
                     <Sparkles size={14} />
@@ -256,7 +256,7 @@ export function SendEmailModal({ isOpen, onClose, recordId, onSend }: SendEmailM
 
           {/* Attachment */}
           <div>
-            <label className="block text-[13px] text-[#4A5568] mb-1.5">Attachment</label>
+            <label className="block text-[13px] text-[color:var(--detail-text-secondary,#4A5568)] mb-1.5">Attachment</label>
             <input
               ref={fileInputRef}
               type="file"
@@ -266,7 +266,7 @@ export function SendEmailModal({ isOpen, onClose, recordId, onSend }: SendEmailM
             />
             <button
               onClick={() => fileInputRef.current?.click()}
-              className="inline-flex items-center gap-2 px-4 py-2 bg-[#3D8BD0] text-white text-[13px] font-medium rounded hover:bg-[#2C6B9F] transition-colors"
+              className="inline-flex items-center gap-2 px-4 py-2 bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] text-[color:var(--on-fill,#fff)] text-[13px] font-medium rounded hover:bg-[color:var(--primary-button-hover-bg,#2C6B9F)] hover:[--on-fill:var(--primary-button-text,#fff)] transition-colors"
             >
               <Upload size={15} />
               Attach Files
@@ -274,15 +274,15 @@ export function SendEmailModal({ isOpen, onClose, recordId, onSend }: SendEmailM
             {attachments.length > 0 && (
               <div className="mt-3 flex flex-wrap gap-2">
                 {attachments.map((a, i) => (
-                  <div key={i} className="flex items-center gap-2 pl-2 pr-1.5 py-1.5 rounded border border-[#DFE5ED] bg-[#F8FAFC]">
-                    <FileText size={14} className="text-[#3D8BD0] flex-shrink-0" />
+                  <div key={i} className="flex items-center gap-2 pl-2 pr-1.5 py-1.5 rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--detail-surface,#F8FAFC)]">
+                    <FileText size={14} className="text-[color:var(--detail-accent,#3D8BD0)] flex-shrink-0" />
                     <div className="flex flex-col leading-tight">
-                      <span className="text-[12px] text-[#364658] max-w-[200px] truncate">{a.name}</span>
-                      <span className="text-[10px] text-[#9CA3AF]">{a.size}</span>
+                      <span className="text-[12px] text-[color:var(--detail-text,#364658)] max-w-[200px] truncate">{a.name}</span>
+                      <span className="text-[10px] text-[color:var(--detail-text-faint,#9CA3AF)]">{a.size}</span>
                     </div>
                     <button
                       onClick={() => setAttachments((prev) => prev.filter((_, idx) => idx !== i))}
-                      className="p-1 rounded text-[#E74C3C] hover:bg-[#FEF2F2]"
+                      className="p-1 rounded text-[color:var(--red-65,#E74C3C)] hover:bg-[color:var(--detail-tag-danger-bg,#FEF2F2)]"
                       title="Remove"
                     >
                       <X size={13} />
@@ -295,16 +295,16 @@ export function SendEmailModal({ isOpen, onClose, recordId, onSend }: SendEmailM
         </div>
 
         {/* Footer */}
-        <div className="flex items-center justify-end gap-3 px-6 py-4 border-t border-[#E5E7EB] flex-shrink-0">
+        <div className="flex items-center justify-end gap-3 px-6 py-4 border-t border-[color:var(--detail-border,#E5E7EB)] flex-shrink-0">
           <button
             onClick={handleSend}
-            className="px-5 py-2 bg-[#3D8BD0] text-white text-[14px] font-medium rounded hover:bg-[#2C6B9F] transition-colors"
+            className="px-5 py-2 bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] text-[color:var(--on-fill,#fff)] text-[14px] font-medium rounded hover:bg-[color:var(--primary-button-hover-bg,#2C6B9F)] hover:[--on-fill:var(--primary-button-text,#fff)] transition-colors"
           >
             Send
           </button>
           <button
             onClick={onClose}
-            className="px-5 py-2 border border-[#DFE5ED] text-[#364658] text-[14px] font-medium rounded hover:bg-[#F3F4F6] transition-colors"
+            className="px-5 py-2 border border-[color:var(--detail-border,#DFE5ED)] text-[color:var(--detail-text,#364658)] text-[14px] font-medium rounded hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)] transition-colors"
           >
             Cancel
           </button>

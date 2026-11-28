@@ -106,7 +106,7 @@ const buildCards = (rows: Ticket[]): StatCard[] => {
   return [
     {
       label: 'Active Patch Tests', value: on.length, sub: `${rows.length - on.length} disabled`,
-      valueColor: on.length ? '#15803D' : undefined,
+      valueColor: on.length ? 'var(--green-70,#15803D)' : undefined,
       filter: [{ field: 'x_enabled', condition: 'is', values: ['Enabled'] }],
     },
     {
@@ -115,12 +115,12 @@ const buildCards = (rows: Ticket[]): StatCard[] => {
     },
     {
       label: 'Under Observation', value: observing, sub: `results pending in ${plural(holding('x_observing'), 'schedule')}`,
-      valueColor: observing ? '#B45309' : undefined,
+      valueColor: observing ? 'var(--orange-80,#B45309)' : undefined,
       filter: [{ field: 'x_observing', condition: 'is', values: ['Yes'] }],
     },
     {
       label: 'Failed Tests', value: failed, sub: `in ${plural(holding('x_failedTests'), 'schedule')}`,
-      valueColor: failed ? '#DC2626' : undefined,
+      valueColor: failed ? 'var(--red-60,#DC2626)' : undefined,
       filter: [{ field: 'x_failedTests', condition: 'is', values: ['Yes'] }],
     },
   ];
@@ -133,7 +133,7 @@ const buildDashboard = (rows: Ticket[]): DashConfig => {
     .map((label) => ({
       label,
       value: by((t) => (t as any).x_progress === label),
-      color: label === 'All tests passed' ? '#22C55E' : label === 'Tests pending' ? '#F59E0B' : '#94A3B8',
+      color: label === 'All tests passed' ? 'var(--green-50,#22C55E)' : label === 'Tests pending' ? 'var(--yellow-60,#F59E0B)' : '#94A3B8',
       filter: [{ field: 'x_progress', condition: 'is' as const, values: [label] }],
     }))
     .filter((s) => s.value > 0);
@@ -141,14 +141,14 @@ const buildDashboard = (rows: Ticket[]): DashConfig => {
   const enableRows = ['Enabled', 'Disabled']
     .map((label) => ({
       label, value: by((t) => (t as any).x_enabled === label),
-      color: label === 'Enabled' ? '#22C55E' : '#94A3B8',
+      color: label === 'Enabled' ? 'var(--green-50,#22C55E)' : '#94A3B8',
       filter: [{ field: 'x_enabled', condition: 'is' as const, values: [label] }],
     }))
     .filter((r) => r.value > 0);
 
   const ownerRows = [...new Set(rows.map((t) => String((t as any).x_createdBy)))]
     .map((label) => ({
-      label, value: by((t) => (t as any).x_createdBy === label), color: '#3D8BD0',
+      label, value: by((t) => (t as any).x_createdBy === label), color: 'var(--blue-50,#3D8BD0)',
       filter: [{ field: 'x_createdBy', condition: 'is' as const, values: [label] }],
     }))
     .sort((a, b) => b.value - a.value);
@@ -157,17 +157,17 @@ const buildDashboard = (rows: Ticket[]): DashConfig => {
   const backlog = [...rows]
     .filter((t) => pendingOf(t) > 0)
     .sort((a, b) => pendingOf(b) - pendingOf(a))
-    .map((t) => ({ label: t.id, value: pendingOf(t), color: '#8B5CF6' }));
+    .map((t) => ({ label: t.id, value: pendingOf(t), color: 'var(--purple-60,#8B5CF6)' }));
 
   const totalCases = rows.reduce((a, t) => a + Number((t as any).x_totalTests ?? 0), 0);
   const doneCases = rows.reduce((a, t) => a + Number((t as any).x_completedTests ?? 0), 0);
   return {
     tiles: [
-      { icon: Power, color: '#22C55E', label: 'Enabled', value: by(enabledOf), sub: `of ${rows.length} schedules`, filter: [{ field: 'x_enabled', condition: 'is', values: ['Enabled'] }] },
+      { icon: Power, color: 'var(--green-50,#22C55E)', label: 'Enabled', value: by(enabledOf), sub: `of ${rows.length} schedules`, filter: [{ field: 'x_enabled', condition: 'is', values: ['Enabled'] }] },
       { icon: PowerOff, color: '#94A3B8', label: 'Disabled', value: rows.length - by(enabledOf), sub: 'will not run again', filter: [{ field: 'x_enabled', condition: 'is', values: ['Disabled'] }] },
-      { icon: ListChecks, color: '#F59E0B', label: 'Tests pending', value: rows.reduce((a, t) => a + pendingOf(t), 0), sub: 'cases still to run' },
-      { icon: Timer, color: '#DC2626', label: 'Never run', value: by((t) => (t as any).x_progress === 'Never run'), sub: 'scheduled but never executed', filter: [{ field: 'x_progress', condition: 'is', values: ['Never run'] }] },
-      { icon: CheckCircle, color: '#3D8BD0', label: 'Cases completed', value: doneCases, sub: `of ${totalCases} across all schedules` },
+      { icon: ListChecks, color: 'var(--yellow-60,#F59E0B)', label: 'Tests pending', value: rows.reduce((a, t) => a + pendingOf(t), 0), sub: 'cases still to run' },
+      { icon: Timer, color: 'var(--red-60,#DC2626)', label: 'Never run', value: by((t) => (t as any).x_progress === 'Never run'), sub: 'scheduled but never executed', filter: [{ field: 'x_progress', condition: 'is', values: ['Never run'] }] },
+      { icon: CheckCircle, color: 'var(--blue-50,#3D8BD0)', label: 'Cases completed', value: doneCases, sub: `of ${totalCases} across all schedules` },
     ],
     sections: [
       { kind: 'donut', title: 'By test progress', sub: 'Where each schedule stands', centerLabel: 'Schedules', segs: progressSegs },

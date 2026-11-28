@@ -127,7 +127,7 @@ const buildCards = (tickets: Ticket[]): StatCard[] => {
       sub: 'within 30 days — renew or renegotiate',
       hint: 'Show contracts expiring within 30 days',
       filter: one('x_expiryBand', ['Expiring soon']),
-      valueColor: expSoon > 0 ? '#B45309' : undefined,
+      valueColor: expSoon > 0 ? 'var(--orange-80,#B45309)' : undefined,
     },
     {
       label: 'Expired',
@@ -135,7 +135,7 @@ const buildCards = (tickets: Ticket[]): StatCard[] => {
       sub: 'past their end date',
       hint: 'Show expired contracts',
       filter: one('status', ['Expired']),
-      valueColor: expired > 0 ? '#B42318' : '#15803D',
+      valueColor: expired > 0 ? 'var(--detail-tag-danger-text,#B42318)' : 'var(--green-70,#15803D)',
     },
     {
       label: 'Not started',
@@ -157,17 +157,17 @@ const buildDashboard = (tickets: Ticket[]): DashConfig => {
   });
   return {
     tiles: [
-      { icon: FileText, color: '#3D8BD0', label: 'Total contracts', value: t.length, sub: 'in the portfolio' },
+      { icon: FileText, color: 'var(--blue-50,#3D8BD0)', label: 'Total contracts', value: t.length, sub: 'in the portfolio' },
       {
-        icon: CheckCircle2, color: '#22C55E', label: 'Active', value: n((x) => x.status === 'Active'),
+        icon: CheckCircle2, color: 'var(--green-50,#22C55E)', label: 'Active', value: n((x) => x.status === 'Active'),
         sub: 'currently in force', filter: ruleIs('status', 'Active'), hint: 'Show active contracts',
       },
       {
-        icon: CalendarClock, color: '#F59E0B', label: 'Expiring soon', value: n((x) => x.x_expiryBand === 'Expiring soon'),
+        icon: CalendarClock, color: 'var(--yellow-60,#F59E0B)', label: 'Expiring soon', value: n((x) => x.x_expiryBand === 'Expiring soon'),
         sub: 'within 30 days', filter: ruleIs('x_expiryBand', 'Expiring soon'), hint: 'Show contracts expiring soon',
       },
       {
-        icon: AlertTriangle, color: '#DC2626', label: 'Expired', value: n((x) => x.status === 'Expired' || x.x_expiryBand === 'Expired'),
+        icon: AlertTriangle, color: 'var(--red-60,#DC2626)', label: 'Expired', value: n((x) => x.status === 'Expired' || x.x_expiryBand === 'Expired'),
         sub: 'past their end date', filter: ruleIs('status', 'Expired'), hint: 'Show expired contracts',
       },
     ],
@@ -175,29 +175,29 @@ const buildDashboard = (tickets: Ticket[]): DashConfig => {
       {
         kind: 'donut', title: 'Status', centerLabel: 'contracts',
         segs: [
-          seg('Active', n((x) => x.status === 'Active'), '#22C55E', 'status'),
-          seg('Not Started', n((x) => x.status === 'Not Started'), '#F59E0B', 'status'),
-          seg('Expired', n((x) => x.status === 'Expired'), '#DC2626', 'status'),
+          seg('Active', n((x) => x.status === 'Active'), 'var(--green-50,#22C55E)', 'status'),
+          seg('Not Started', n((x) => x.status === 'Not Started'), 'var(--yellow-60,#F59E0B)', 'status'),
+          seg('Expired', n((x) => x.status === 'Expired'), 'var(--red-60,#DC2626)', 'status'),
         ],
       },
       {
         kind: 'donut', title: 'Renewal window', centerLabel: 'contracts',
         segs: [
-          seg('Active window', n((x) => x.x_expiryBand === 'Active window'), '#22C55E', 'x_expiryBand'),
-          seg('Expiring soon', n((x) => x.x_expiryBand === 'Expiring soon'), '#F59E0B', 'x_expiryBand'),
-          seg('Expired', n((x) => x.x_expiryBand === 'Expired'), '#DC2626', 'x_expiryBand'),
+          seg('Active window', n((x) => x.x_expiryBand === 'Active window'), 'var(--green-50,#22C55E)', 'x_expiryBand'),
+          seg('Expiring soon', n((x) => x.x_expiryBand === 'Expiring soon'), 'var(--yellow-60,#F59E0B)', 'x_expiryBand'),
+          seg('Expired', n((x) => x.x_expiryBand === 'Expired'), 'var(--red-60,#DC2626)', 'x_expiryBand'),
         ],
       },
       {
         kind: 'bars', title: 'Contract types', sub: 'by count',
         rows: countBy(t, 'x_contractType').slice(0, 6).map(([label, value]) => ({
-          label, value, color: '#3D8BD0', filter: ruleIs('x_contractType', label),
+          label, value, color: 'var(--detail-accent,#3D8BD0)', filter: ruleIs('x_contractType', label),
         })),
       },
       {
         kind: 'bars', title: 'Vendors', sub: 'contracts per vendor',
         rows: countBy(t, 'x_vendor').slice(0, 6).map(([label, value]) => ({
-          label: label.split(': ')[1] ?? label, value, color: '#8B5CF6', filter: ruleIs('x_vendor', label),
+          label: label.split(': ')[1] ?? label, value, color: 'var(--purple-60,#8B5CF6)', filter: ruleIs('x_vendor', label),
         })),
       },
     ],

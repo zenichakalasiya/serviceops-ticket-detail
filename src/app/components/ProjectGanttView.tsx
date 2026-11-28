@@ -101,7 +101,7 @@ function PlanTip({ row, children }: { row: Row; children: React.ReactElement }) 
   });
   const card = tip && (
     <div
-      className="pointer-events-none fixed z-[10001] w-[290px] rounded-lg border border-[#E5E7EB] bg-white shadow-[0_8px_24px_rgba(15,23,42,0.12)]"
+      className="pointer-events-none fixed z-[10001] w-[290px] rounded-lg border border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)] shadow-[0_8px_24px_rgba(15,23,42,0.12)]"
       style={{
         left: tip.x,
         top: tip.below ? tip.top + 10 : tip.top - 10,
@@ -110,63 +110,63 @@ function PlanTip({ row, children }: { row: Row; children: React.ReactElement }) 
     >
       {/* Anchor arrow pointing at the hover spot */}
       <span
-        className={`absolute left-1/2 size-2.5 -translate-x-1/2 rotate-45 bg-white ${
-          tip.below ? '-top-[5px] border-l border-t border-[#E5E7EB]' : '-bottom-[5px] border-b border-r border-[#E5E7EB]'
+        className={`absolute left-1/2 size-2.5 -translate-x-1/2 rotate-45 bg-[color:var(--page-background-color,#fff)] ${
+          tip.below ? '-top-[5px] border-l border-t border-[color:var(--detail-border,#E5E7EB)]' : '-bottom-[5px] border-b border-r border-[color:var(--detail-border,#E5E7EB)]'
         }`}
       />
         <div className="w-[290px] p-3">
           <div className="flex items-center gap-2.5">
             <span
               className={`flex size-7 flex-shrink-0 items-center justify-center rounded-md ${
-                summary ? 'bg-[#F1F5F9]' : milestone ? 'bg-[#FEF3C7]' : 'bg-[#EAF2FB]'
+                summary ? 'bg-[color:var(--detail-segment-active-bg,#F1F5F9)]' : milestone ? 'bg-[color:var(--detail-tag-warning-bg,#FEF3C7)]' : 'bg-[color:var(--detail-pill-bg,#EAF2FB)]'
               }`}
             >
               {summary ? (
-                <Layers size={14} className="text-[#64748B]" />
+                <Layers size={14} className="text-[color:var(--detail-text-secondary,#64748B)]" />
               ) : milestone ? (
                 <Diamond size={13} className="fill-[#F59E0B] text-[#F59E0B]" />
               ) : (
-                <ListChecks size={14} className="text-[#3D8BD0]" />
+                <ListChecks size={14} className="text-[color:var(--detail-accent,#3D8BD0)]" />
               )}
             </span>
             <div className="min-w-0">
-              {!summary && <div className="text-[10px] font-medium text-[#64748B]">{it.id}</div>}
-              <div className="truncate text-[12px] font-semibold leading-snug text-[#1E293B]">{it.name}</div>
+              {!summary && <div className="text-[10px] font-medium text-[color:var(--detail-text-secondary,#64748B)]">{it.id}</div>}
+              <div className="truncate text-[12px] font-semibold leading-snug text-[color:var(--page-text-color,#1E293B)]">{it.name}</div>
             </div>
           </div>
-          <div className="mt-2.5 space-y-1.5 border-t border-[#F0F1F3] pt-2.5 text-[12px]">
+          <div className="mt-2.5 space-y-1.5 border-t border-[color:var(--detail-border-soft,#F0F1F3)] pt-2.5 text-[12px]">
             {!summary && (
               <>
                 <div className="flex items-center justify-between gap-3">
-                  <span className="text-[#7B8FA5]">Assignee</span>
-                  <span className={`truncate font-medium ${it.assignee ? 'text-[#364658]' : 'text-[#9CA3AF]'}`}>{it.assignee ?? 'Unassigned'}</span>
+                  <span className="text-[color:var(--detail-text-muted,#7B8FA5)]">Assignee</span>
+                  <span className={`truncate font-medium ${it.assignee ? 'text-[color:var(--detail-text,#364658)]' : 'text-[color:var(--detail-text-faint,#9CA3AF)]'}`}>{it.assignee ?? 'Unassigned'}</span>
                 </div>
                 <div className="flex items-center justify-between gap-3">
-                  <span className="text-[#7B8FA5]">Status</span>
-                  <span className="inline-flex items-center gap-1.5 font-medium text-[#364658]">
-                    <span className="size-1.5 rounded-full" style={{ backgroundColor: STATUS_DOT[it.status] ?? '#94A3B8' }} />
+                  <span className="text-[color:var(--detail-text-muted,#7B8FA5)]">Status</span>
+                  <span className="inline-flex items-center gap-1.5 font-medium text-[color:var(--detail-text,#364658)]">
+                    <span className="size-1.5 rounded-full" style={{ backgroundColor: STATUS_DOT[it.status] ?? 'var(--neutral-light,#94A3B8)' }} />
                     {it.status}
                   </span>
                 </div>
                 <div className="flex items-center justify-between gap-3">
-                  <span className="text-[#7B8FA5]">Priority</span>
-                  <span className="inline-flex items-center gap-1.5 font-medium text-[#364658]">
-                    <span className="size-1.5 rounded-full" style={{ backgroundColor: PRIORITY_DOT[it.priority] ?? '#94A3B8' }} />
+                  <span className="text-[color:var(--detail-text-muted,#7B8FA5)]">Priority</span>
+                  <span className="inline-flex items-center gap-1.5 font-medium text-[color:var(--detail-text,#364658)]">
+                    <span className="size-1.5 rounded-full" style={{ backgroundColor: PRIORITY_DOT[it.priority] ?? 'var(--neutral-light,#94A3B8)' }} />
                     {it.priority}
                   </span>
                 </div>
               </>
             )}
             <div className="flex items-center justify-between gap-3">
-              <span className="text-[#7B8FA5]">{milestone ? 'Date' : 'Start – End'}</span>
-              <span className="font-medium text-[#364658]">
+              <span className="text-[color:var(--detail-text-muted,#7B8FA5)]">{milestone ? 'Date' : 'Start – End'}</span>
+              <span className="font-medium text-[color:var(--detail-text,#364658)]">
                 {milestone ? fmtDay(it.start) : `${fmtDay(it.start)} – ${fmtDay(row.endIncl)}`}
               </span>
             </div>
             {!milestone && (
               <div className="flex items-center justify-between gap-3">
-                <span className="text-[#7B8FA5]">Progress</span>
-                <span className={`font-medium tabular-nums ${row.overdue ? 'text-[#DC2626]' : 'text-[#364658]'}`}>
+                <span className="text-[color:var(--detail-text-muted,#7B8FA5)]">Progress</span>
+                <span className={`font-medium tabular-nums ${row.overdue ? 'text-[color:var(--detail-tag-danger-text,#DC2626)]' : 'text-[color:var(--detail-text,#364658)]'}`}>
                   {row.progress}%{row.overdue ? ' · Overdue' : ''}
                 </span>
               </div>
@@ -461,7 +461,7 @@ export function ProjectGanttView({ items }: { items: PlanItem[] }) {
         setGrain(g);
       }}
       className={`h-7 rounded px-3 text-[12px] font-medium transition-colors ${
-        !customRange && grain === g ? 'bg-white text-[#3D8BD0] shadow-sm' : 'text-[#64748B] hover:text-[#364658]'
+        !customRange && grain === g ? 'bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-accent,#3D8BD0)] shadow-sm' : 'text-[color:var(--detail-text-secondary,#64748B)] hover:text-[color:var(--detail-text,#364658)]'
       }`}
     >
       {label}
@@ -471,10 +471,10 @@ export function ProjectGanttView({ items }: { items: PlanItem[] }) {
   return (
     <div className="flex flex-col">
       {/* Toolbar — period left, navigation and grain right; the calendar's recipe. */}
-      <div className="flex flex-shrink-0 flex-wrap items-center gap-3 border-b border-[#E5E7EB] px-6 py-3">
+      <div className="flex flex-shrink-0 flex-wrap items-center gap-3 border-b border-[color:var(--detail-border,#E5E7EB)] px-6 py-3">
         <div className="min-w-0">
-          <div className="truncate text-[15px] font-semibold text-[#1E293B]">{title}</div>
-          <div className="mt-0.5 text-[11px] text-[#94A3B8]">
+          <div className="truncate text-[15px] font-semibold text-[color:var(--page-text-color,#1E293B)]">{title}</div>
+          <div className="mt-0.5 text-[11px] text-[color:var(--detail-text-faint,#94A3B8)]">
             {itemCount} {itemCount === 1 ? 'item' : 'items'} in this {customRange ? 'range' : grain}
             {customRange ? ' · pinch or double-click to zoom out' : ' · drag or pinch the timeline to zoom'}
           </div>
@@ -484,27 +484,27 @@ export function ProjectGanttView({ items }: { items: PlanItem[] }) {
             <button
               onClick={() => setCustomRange(null)}
               title="Back to the Week / Month / Quarter grains"
-              className="inline-flex h-8 items-center gap-1 rounded border border-[#3D8BD0] bg-[#F5FAFF] px-2.5 text-[12px] font-medium text-[#3D8BD0] transition-colors hover:bg-[#EBF5FF]"
+              className="inline-flex h-8 items-center gap-1 rounded border border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--detail-surface,#F5FAFF)] px-2.5 text-[12px] font-medium text-[color:var(--detail-accent,#3D8BD0)] transition-colors hover:bg-[color:var(--detail-pill-bg,#EBF5FF)]"
             >
               <X size={13} />
               Reset zoom
             </button>
           )}
-          <div className="flex items-center overflow-hidden rounded border border-[#DFE5ED]">
+          <div className="flex items-center overflow-hidden rounded border border-[color:var(--detail-border,#DFE5ED)]">
             <button
               onClick={() => step(-1)}
-              className="inline-flex h-8 w-8 items-center justify-center border-r border-[#DFE5ED] bg-white text-[#6b7280] transition-colors hover:bg-[#F5F7FA] hover:text-[#364658]"
+              className="inline-flex h-8 w-8 items-center justify-center border-r border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text-secondary,#6b7280)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)] hover:text-[color:var(--detail-text,#364658)]"
             >
               <ChevronLeft size={15} />
             </button>
             <button
               onClick={() => step(1)}
-              className="inline-flex h-8 w-8 items-center justify-center bg-white text-[#6b7280] transition-colors hover:bg-[#F5F7FA] hover:text-[#364658]"
+              className="inline-flex h-8 w-8 items-center justify-center bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text-secondary,#6b7280)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)] hover:text-[color:var(--detail-text,#364658)]"
             >
               <ChevronRight size={15} />
             </button>
           </div>
-          <div className="flex items-center gap-0.5 rounded border border-[#DFE5ED] bg-[#F8FAFC] p-0.5">
+          <div className="flex items-center gap-0.5 rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--detail-surface,#F8FAFC)] p-0.5">
             {segBtn('week', 'Week')}
             {segBtn('month', 'Month')}
             {segBtn('quarter', 'Quarter')}
@@ -517,22 +517,22 @@ export function ProjectGanttView({ items }: { items: PlanItem[] }) {
       <div ref={scrollerRef} className="overflow-x-auto">
         <div className="relative" style={{ minWidth: RAIL_W + tlMin }}>
           {/* Axis header */}
-          <div className="sticky top-0 z-30 flex border-b border-[#E5E7EB] bg-white">
+          <div className="sticky top-0 z-30 flex border-b border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)]">
             <div
-              className="sticky left-0 z-10 flex flex-shrink-0 items-center justify-between gap-2 border-r border-[#E5E7EB] bg-white px-4"
+              className="sticky left-0 z-10 flex flex-shrink-0 items-center justify-between gap-2 border-r border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)] px-4"
               style={{ width: RAIL_W }}
             >
-              <span className="text-[11px] font-semibold uppercase tracking-wide text-[#7B8FA5]">Plan</span>
+              <span className="text-[11px] font-semibold uppercase tracking-wide text-[color:var(--detail-text-muted,#7B8FA5)]">Plan</span>
               <button
                 onClick={() => setRailSearchOpen(true)}
                 title="Search the plan"
-                className="flex size-6 flex-shrink-0 items-center justify-center rounded text-[#7B8FA5] transition-colors hover:bg-[#F3F5F8] hover:text-[#3D8BD0]"
+                className="flex size-6 flex-shrink-0 items-center justify-center rounded text-[color:var(--detail-text-muted,#7B8FA5)] transition-colors hover:bg-[color:var(--detail-segment-active-bg,#F3F5F8)] hover:text-[color:var(--detail-accent,#3D8BD0)]"
               >
                 <Search size={14} />
               </button>
               {railSearchOpen && (
-                <div className="absolute inset-0 z-10 flex items-center gap-2 border-r border-[#E5E7EB] bg-white pl-4 pr-3 shadow-[inset_0_-2px_0_#3D8BD0]">
-                  <Search size={14} className="flex-shrink-0 text-[#3D8BD0]" />
+                <div className="absolute inset-0 z-10 flex items-center gap-2 border-r border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--dropdown-background,#fff)] pl-4 pr-3 shadow-[inset_0_-2px_0_#3D8BD0]">
+                  <Search size={14} className="flex-shrink-0 text-[color:var(--detail-accent,#3D8BD0)]" />
                   <input
                     ref={railSearchRef}
                     value={railSearch}
@@ -547,7 +547,7 @@ export function ProjectGanttView({ items }: { items: PlanItem[] }) {
                       if (!railSearch.trim()) setRailSearchOpen(false);
                     }}
                     placeholder="Search the plan..."
-                    className="min-w-0 flex-1 bg-transparent text-[12px] text-[#364658] placeholder:text-[#9CA3AF] focus:outline-none"
+                    className="min-w-0 flex-1 bg-transparent text-[12px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:outline-none"
                   />
                   <button
                     onMouseDown={(e) => e.preventDefault()}
@@ -555,7 +555,7 @@ export function ProjectGanttView({ items }: { items: PlanItem[] }) {
                       setRailSearch('');
                       setRailSearchOpen(false);
                     }}
-                    className="flex size-6 flex-shrink-0 items-center justify-center rounded text-[#7B8FA5] transition-colors hover:bg-[#F3F5F8] hover:text-[#364658]"
+                    className="flex size-6 flex-shrink-0 items-center justify-center rounded text-[color:var(--detail-text-muted,#7B8FA5)] transition-colors hover:bg-[color:var(--detail-segment-active-bg,#F3F5F8)] hover:text-[color:var(--detail-text,#364658)]"
                   >
                     <X size={14} />
                   </button>
@@ -573,12 +573,12 @@ export function ProjectGanttView({ items }: { items: PlanItem[] }) {
                         className="absolute inset-y-0 flex flex-col items-center justify-center gap-0.5"
                         style={{ left: `${pctRaw(dayFloor(d).getTime())}%`, width: `${dayPct}%` }}
                       >
-                        <span className="text-[9px] font-semibold uppercase text-[#C3CDD9]">
+                        <span className="text-[9px] font-semibold uppercase text-[color:var(--input-placeholder-color,#C3CDD9)]">
                           {presGrain === 'week' ? WD3[d.getDay()] : 'SMTWTFS'[d.getDay()]}
                         </span>
                         <span
                           className={`inline-flex size-[18px] items-center justify-center rounded-full text-[11px] tabular-nums ${
-                            isToday ? 'bg-[#3D8BD0] font-semibold text-white' : wknd ? 'text-[#B6C2D1]' : 'text-[#64748B]'
+                            isToday ? 'bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] font-semibold text-[color:var(--on-fill,#fff)]' : wknd ? 'text-[color:var(--input-placeholder-color,#B6C2D1)]' : 'text-[color:var(--detail-text-secondary,#64748B)]'
                           }`}
                         >
                           {d.getDate()}
@@ -589,7 +589,7 @@ export function ProjectGanttView({ items }: { items: PlanItem[] }) {
                 : weeks.map((d) => (
                     <div
                       key={d.getTime()}
-                      className="absolute inset-y-0 flex items-center pl-2 text-[11px] font-medium text-[#64748B]"
+                      className="absolute inset-y-0 flex items-center pl-2 text-[11px] font-medium text-[color:var(--detail-text-secondary,#64748B)]"
                       style={{ left: `${pctRaw(dayFloor(d).getTime())}%` }}
                     >
                       {fmtDay(d)}
@@ -619,19 +619,19 @@ export function ProjectGanttView({ items }: { items: PlanItem[] }) {
                   .map((d) => (
                     <span
                       key={`w${d.getTime()}`}
-                      className="absolute inset-y-0 bg-[#FAFBFC]"
+                      className="absolute inset-y-0 bg-[color:var(--detail-surface,#FAFBFC)]"
                       style={{ left: `${pctRaw(dayFloor(d).getTime())}%`, width: `${dayPct}%` }}
                     />
                   ))}
               {(presGrain === 'quarter' ? weeks : days).map((d) => (
                 <span
                   key={d.getTime()}
-                  className="absolute inset-y-0 border-l border-[#F5F7FA]"
+                  className="absolute inset-y-0 border-l border-[color:var(--detail-border-soft,#F5F7FA)]"
                   style={{ left: `${pctRaw(dayFloor(d).getTime())}%` }}
                 />
               ))}
               {todayPct !== null && (
-                <span className="absolute inset-y-0 w-px bg-[#3D8BD0]" style={{ left: `${todayPct}%` }} />
+                <span className="absolute inset-y-0 w-px bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)]" style={{ left: `${todayPct}%` }} />
               )}
             </div>
 
@@ -652,24 +652,24 @@ export function ProjectGanttView({ items }: { items: PlanItem[] }) {
                 return (
                   <div
                     key={it.id}
-                    className="group relative flex h-[44px] items-center border-b border-[#EDF1F5] bg-[#F8FAFC] transition-colors hover:bg-[#F3F5F8]"
+                    className="group relative flex h-[44px] items-center border-b border-[color:var(--detail-border-soft,#EDF1F5)] bg-[color:var(--detail-surface,#F8FAFC)] transition-colors hover:bg-[color:var(--detail-segment-active-bg,#F3F5F8)]"
                   >
                     <button
                       onClick={() => toggleCollapse(it.id)}
                       title={isCollapsed ? 'Expand phase' : 'Collapse phase'}
-                      className="sticky left-0 z-20 flex h-full flex-shrink-0 items-center gap-2 border-r border-[#E5E7EB] bg-[#F8FAFC] px-3 text-left transition-colors group-hover:bg-[#F3F5F8]"
+                      className="sticky left-0 z-20 flex h-full flex-shrink-0 items-center gap-2 border-r border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--detail-surface,#F8FAFC)] px-3 text-left transition-colors group-hover:bg-[color:var(--detail-segment-active-bg,#F3F5F8)]"
                       style={{ width: RAIL_W }}
                     >
                       <ChevronDown
                         size={14}
-                        className={`flex-shrink-0 text-[#7B8FA5] transition-transform ${isCollapsed ? '-rotate-90' : ''}`}
+                        className={`flex-shrink-0 text-[color:var(--detail-text-muted,#7B8FA5)] transition-transform ${isCollapsed ? '-rotate-90' : ''}`}
                       />
-                      <span className="min-w-0 flex-1 truncate text-[12.5px] font-semibold text-[#1E293B]">{it.name}</span>
+                      <span className="min-w-0 flex-1 truncate text-[12.5px] font-semibold text-[color:var(--page-text-color,#1E293B)]">{it.name}</span>
                       {row.overdue && <span className="size-1.5 flex-shrink-0 rounded-full bg-[#DC2626]" />}
-                      <span className="flex-shrink-0 text-[10.5px] font-medium tabular-nums text-[#94A3B8]">
+                      <span className="flex-shrink-0 text-[10.5px] font-medium tabular-nums text-[color:var(--detail-text-faint,#94A3B8)]">
                         {count} {count === 1 ? 'item' : 'items'}
                       </span>
-                      <span className="w-8 flex-shrink-0 text-right text-[10.5px] font-medium tabular-nums text-[#64748B]">
+                      <span className="w-8 flex-shrink-0 text-right text-[10.5px] font-medium tabular-nums text-[color:var(--detail-text-secondary,#64748B)]">
                         {Math.min(row.progress, 100)}%
                       </span>
                     </button>
@@ -677,7 +677,7 @@ export function ProjectGanttView({ items }: { items: PlanItem[] }) {
                       <PlanTip row={row}>
                         <span
                           onClick={() => toggleCollapse(it.id)}
-                          className={`absolute top-1/2 h-[6px] -translate-y-1/2 cursor-pointer bg-[#64748B]/50 transition-colors hover:bg-[#64748B]/70 ${
+                          className={`absolute top-1/2 h-[6px] -translate-y-1/2 cursor-pointer bg-[color:var(--neutral-light,#64748B)]/50 transition-colors hover:bg-[color:var(--neutral-light,#64748B)]/70 ${
                             contL ? '' : 'rounded-l-full'
                           } ${contR ? '' : 'rounded-r-full'}`}
                           style={{ left: `${left}%`, width: `${width}%`, minWidth: 8 }}
@@ -690,11 +690,11 @@ export function ProjectGanttView({ items }: { items: PlanItem[] }) {
               return (
                 <div
                   key={it.id}
-                  className="group relative flex h-[76px] items-center border-b border-[#F5F7FA] transition-colors hover:bg-[#64748B]/[0.05]"
+                  className="group relative flex h-[76px] items-center border-b border-[color:var(--detail-border-soft,#F5F7FA)] transition-colors hover:bg-[color:var(--neutral-light,#64748B)]/[0.05]"
                 >
                   <button
                     onClick={clickable ? () => openTask(it) : undefined}
-                    className={`sticky left-0 z-20 flex h-full flex-shrink-0 flex-col justify-center border-r border-[#E5E7EB] bg-white px-4 text-left transition-colors group-hover:bg-[#F3F5F8] ${
+                    className={`sticky left-0 z-20 flex h-full flex-shrink-0 flex-col justify-center border-r border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)] px-4 text-left transition-colors group-hover:bg-[color:var(--detail-segment-active-bg,#F3F5F8)] ${
                       clickable ? '' : 'cursor-default'
                     }`}
                     style={{ width: RAIL_W, paddingLeft: 16 + row.depth * 14 }}
@@ -705,25 +705,25 @@ export function ProjectGanttView({ items }: { items: PlanItem[] }) {
                       ) : (
                         <span className="size-1.5 flex-shrink-0 rounded-full" style={{ backgroundColor: tone }} />
                       )}
-                      <span className="min-w-0 flex-1 truncate text-[12px] font-medium text-[#364658]">{it.name}</span>
+                      <span className="min-w-0 flex-1 truncate text-[12px] font-medium text-[color:var(--detail-text,#364658)]">{it.name}</span>
                     </span>
                     <span className="mt-1 flex w-full items-center gap-1.5 pl-[14px]">
-                      <span className="flex-shrink-0 text-[10.5px] font-medium text-[#94A3B8]">{it.id}</span>
+                      <span className="flex-shrink-0 text-[10.5px] font-medium text-[color:var(--detail-text-faint,#94A3B8)]">{it.id}</span>
                       {row.overdue && (
                         <>
-                          <span className="text-[10px] text-[#CBD5E1]">·</span>
-                          <span className="truncate text-[10px] font-medium text-[#DC2626]">Overdue</span>
+                          <span className="text-[10px] text-[color:var(--input-placeholder-color,#CBD5E1)]">·</span>
+                          <span className="truncate text-[10px] font-medium text-[color:var(--detail-tag-danger-text,#DC2626)]">Overdue</span>
                         </>
                       )}
                       {!milestone && (
-                        <span className="ml-auto flex-shrink-0 text-[10.5px] font-medium tabular-nums text-[#64748B]">
+                        <span className="ml-auto flex-shrink-0 text-[10.5px] font-medium tabular-nums text-[color:var(--detail-text-secondary,#64748B)]">
                           {Math.min(row.progress, 100)}%
                         </span>
                       )}
                     </span>
                     {!milestone && (
                       <span
-                        className="mt-1.5 ml-[14px] block h-[4px] overflow-hidden rounded-full bg-[#EEF1F4]"
+                        className="mt-1.5 ml-[14px] block h-[4px] overflow-hidden rounded-full bg-[color:var(--detail-segment-active-bg,#EEF1F4)]"
                         style={{ width: RAIL_W - 32 - 14 - row.depth * 14 }}
                       >
                         <span
@@ -740,7 +740,7 @@ export function ProjectGanttView({ items }: { items: PlanItem[] }) {
                           className="absolute top-1/2 -translate-x-1/2 -translate-y-1/2 cursor-default"
                           style={{ left: `${pct(row.startMs + DAY_MS / 2)}%` }}
                         >
-                          <span className="block size-[13px] rotate-45 rounded-[2px] bg-[#F59E0B] ring-2 ring-white shadow-[0_1px_2px_rgba(16,24,40,0.15)]" />
+                          <span className="block size-[13px] rotate-45 rounded-[2px] bg-[#F59E0B] ring-2 ring-[color:var(--page-background-color,#fff)] shadow-[0_1px_2px_rgba(16,24,40,0.15)]" />
                         </span>
                       </PlanTip>
                     ) : (
@@ -767,7 +767,7 @@ export function ProjectGanttView({ items }: { items: PlanItem[] }) {
                     )}
                     {/* Date label above the bar — the release recipe. */}
                     <span
-                      className="pointer-events-none absolute z-[1] flex items-center gap-1.5 whitespace-nowrap text-[10.5px] font-medium text-[#64748B]"
+                      className="pointer-events-none absolute z-[1] flex items-center gap-1.5 whitespace-nowrap text-[10.5px] font-medium text-[color:var(--detail-text-secondary,#64748B)]"
                       style={{
                         left: milestone ? `calc(${pct(row.startMs + DAY_MS / 2)}% + 10px)` : `${left}%`,
                         top: milestone ? 'calc(50% - 8px)' : 'calc(50% - 29px)',
@@ -787,7 +787,7 @@ export function ProjectGanttView({ items }: { items: PlanItem[] }) {
             })}
 
             {rows.length === 0 && (
-              <div className="px-6 py-16 text-center text-[13px] text-[#94A3B8]">
+              <div className="px-6 py-16 text-center text-[13px] text-[color:var(--detail-text-faint,#94A3B8)]">
                 {railSearch.trim()
                   ? `No plan items match "${railSearch.trim()}"`
                   : `Nothing scheduled in this ${customRange ? 'range' : grain}.`}
@@ -796,13 +796,13 @@ export function ProjectGanttView({ items }: { items: PlanItem[] }) {
             {brush && (
               <div className="pointer-events-none absolute inset-y-0 right-0 z-30" style={{ left: RAIL_W }}>
                 <div
-                  className="absolute inset-y-0 border-x-2 border-[#3D8BD0]/60 bg-[#3D8BD0]/10"
+                  className="absolute inset-y-0 border-x-2 border-[color:var(--detail-accent,#3D8BD0)]/60 bg-[color:var(--primary-button-bg,#3D8BD0)]/10"
                   style={{
                     left: `${Math.min(brush.a, brush.b) * 100}%`,
                     width: `${Math.abs(brush.b - brush.a) * 100}%`,
                   }}
                 >
-                  <span className="absolute left-1/2 top-2 -translate-x-1/2 whitespace-nowrap rounded bg-[#1E293B] px-1.5 py-0.5 text-[10px] font-medium text-white shadow-md">
+                  <span className="absolute left-1/2 top-2 -translate-x-1/2 whitespace-nowrap rounded bg-[color:var(--tooltip-background-color,#1E293B)] px-1.5 py-0.5 text-[10px] font-medium text-[color:var(--on-fill,#fff)] shadow-md">
                     {fmtDay(new Date(rangeStartMs + Math.min(brush.a, brush.b) * spanMs))} –{' '}
                     {fmtDay(new Date(rangeStartMs + Math.max(brush.a, brush.b) * spanMs))}
                   </span>

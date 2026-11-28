@@ -24,7 +24,7 @@ const secondsFor = (bytes: number) => Math.min(40, Math.max(16, (bytes / 1024 **
 const FAIL_MSG = 'Checksum verification failed — the ISO appears to be corrupted.';
 const scriptedFailure = (name: string) => (/fail|corrupt/i.test(name) ? 0.62 : undefined);
 
-const inputCls = 'h-9 w-full rounded border border-[#d1d5db] bg-white pl-9 pr-8 text-[13px] text-[#364658] placeholder:text-[#9ca3af] focus:border-[#3D8BD0] focus:outline-none focus:ring-1 focus:ring-[#3D8BD0]';
+const inputCls = 'h-9 w-full rounded border border-[color:var(--detail-border,#d1d5db)] bg-[color:var(--page-background-color,#fff)] pl-9 pr-8 text-[13px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9ca3af)] focus:border-[color:var(--detail-accent,#3D8BD0)] focus:outline-none focus:ring-1 focus:ring-[color:var(--detail-accent,#3D8BD0)]';
 
 /* No exit prop: with both breadcrumbs gone, leaving the module is the sidebar's job (its nav
  * rows and "Back to app"), and the detail page's back arrow only returns to the listing. */
@@ -245,13 +245,13 @@ export function AdminOsUpgradeModule() {
         {/* Page head — title, one line of purpose, docs. No breadcrumb: the nav already says
             where you are, and an admin listing is a destination, not a step in a trail. */}
         <div className="mb-5">
-          <h1 className="text-[16px] font-semibold text-[#364658]">OS Upgrade</h1>
-          <p className="mt-1 text-[13px] leading-[1.6] text-[#7B8FA5]">
+          <h1 className="text-[16px] font-semibold text-[color:var(--detail-text,#364658)]">OS Upgrade</h1>
+          <p className="mt-1 text-[13px] leading-[1.6] text-[color:var(--detail-text-muted,#7B8FA5)]">
             Upload the ISO file for upgrading the OS of the computers.{' '}
             {/* Explicit size — a bare button does NOT inherit the paragraph's font-size here. */}
             <button
               onClick={() => toast.success('Opening the OS Upgrade documentation')}
-              className="inline-flex items-center gap-1 text-[13px] font-medium text-[#3D8BD0] hover:underline"
+              className="inline-flex items-center gap-1 text-[13px] font-medium text-[color:var(--page-link-color,#3D8BD0)] hover:underline"
             >View Docs <ExternalLink size={12} /></button>
           </p>
         </div>
@@ -261,7 +261,7 @@ export function AdminOsUpgradeModule() {
             way in. */}
         <div className="mb-3 flex flex-wrap items-center gap-3">
           <div className="relative w-[280px]">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-[#9ca3af]" size={15} />
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-[color:var(--detail-text-faint,#9ca3af)]" size={15} />
             <input
               type="text"
               value={search}
@@ -270,7 +270,7 @@ export function AdminOsUpgradeModule() {
               className={inputCls}
             />
             {search && (
-              <button onClick={() => { setSearch(''); setPage(1); }} className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#9ca3af] hover:text-[#364658]"><X size={15} /></button>
+              <button onClick={() => { setSearch(''); setPage(1); }} className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[color:var(--detail-text-faint,#9ca3af)] hover:text-[color:var(--detail-text,#364658)]"><X size={15} /></button>
             )}
           </div>
         </div>
@@ -278,16 +278,16 @@ export function AdminOsUpgradeModule() {
         <div>
           <div className="overflow-x-auto">
             <table className="w-full min-w-[1180px]">
-              <thead className="border-b border-[#e5e7eb]">
+              <thead className="border-b border-[color:var(--detail-border,#e5e7eb)]">
                 <tr>
                   {['ID', 'Name', 'Language', 'Size', 'Upload Status', 'Upload Time', 'Platform', 'File action'].map((h) => (
-                    <th key={h} className="whitespace-nowrap px-4 py-2.5 text-left text-[12px] font-semibold tracking-wider text-[#364658]">{h}</th>
+                    <th key={h} className="whitespace-nowrap px-4 py-2.5 text-left text-[12px] font-semibold tracking-wider text-[color:var(--detail-text,#364658)]">{h}</th>
                   ))}
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#e5e7eb]">
+              <tbody className="divide-y divide-[color:var(--detail-border,#e5e7eb)]">
                 {pageRows.length === 0 ? (
-                  <tr><td colSpan={9} className="px-4 py-12 text-center text-[13px] text-[#9CA3AF]">No OS images match “{search}”.</td></tr>
+                  <tr><td colSpan={9} className="px-4 py-12 text-center text-[13px] text-[color:var(--detail-text-faint,#9CA3AF)]">No OS images match “{search}”.</td></tr>
                 ) : pageRows.map((img) => {
                   const status = rowStatus(img);
                   const job = activeJobFor(img.id);
@@ -300,21 +300,21 @@ export function AdminOsUpgradeModule() {
                      panel does instead of restating it in the row and pushing it to two lines. */
                   const reason = history.find((a) => a.status === status)?.detail;
                   return (
-                    <tr key={img.id} className="transition-colors hover:bg-[#f9fafb]">
+                    <tr key={img.id} className="transition-colors hover:bg-[color:var(--detail-surface,#f9fafb)]">
                       <td className="whitespace-nowrap px-4 py-3">
                         <button
                           onClick={() => setDetailId(img.id)}
-                          className="rounded bg-[#e8f4fd] px-2 py-0.5 text-[12px] font-semibold text-[#3D8BD0] transition-colors hover:bg-[#d0e8f9]"
+                          className="rounded bg-[color:var(--detail-pill-bg,#e8f4fd)] px-2 py-0.5 text-[12px] font-semibold text-[color:var(--detail-accent,#3D8BD0)] transition-colors hover:bg-[color:var(--neutral-lighter,#d0e8f9)]"
                         >{img.id}</button>
                       </td>
                       <td className="px-4 py-3">
-                        <button onClick={() => setDetailId(img.id)} className="block max-w-[220px] truncate text-left text-[13px] font-medium text-[#364658] hover:text-[#3D8BD0]" title={img.title}>
+                        <button onClick={() => setDetailId(img.id)} className="block max-w-[220px] truncate text-left text-[13px] font-medium text-[color:var(--detail-text,#364658)] hover:text-[color:var(--detail-accent,#3D8BD0)]" title={img.title}>
                           {img.name}
                         </button>
-                        <div className="max-w-[220px] truncate text-[12px] text-[#7B8FA5]">{img.osVersion} · {img.architecture}</div>
+                        <div className="max-w-[220px] truncate text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">{img.osVersion} · {img.architecture}</div>
                       </td>
-                      <td className="whitespace-nowrap px-4 py-3 text-[13px] text-[#364658]">{img.language}</td>
-                      <td className="whitespace-nowrap px-4 py-3 text-[13px] tabular-nums text-[#364658]">{img.size}</td>
+                      <td className="whitespace-nowrap px-4 py-3 text-[13px] text-[color:var(--detail-text,#364658)]">{img.language}</td>
+                      <td className="whitespace-nowrap px-4 py-3 text-[13px] tabular-nums text-[color:var(--detail-text,#364658)]">{img.size}</td>
                       {/* Once the popup is dismissed this cell IS the upload — status, how far
                           along, and how much is left, without anything floating over the page. */}
                       <td className="px-4 py-3">
@@ -322,15 +322,15 @@ export function AdminOsUpgradeModule() {
                           <div className="w-[190px]">
                             <div className="flex items-center justify-between gap-2">
                               <UploadStatusPill status={status} />
-                              <span className="text-[12px] font-semibold tabular-nums text-[#364658]">{Math.round(jobPct(job))}%</span>
+                              <span className="text-[12px] font-semibold tabular-nums text-[color:var(--detail-text,#364658)]">{Math.round(jobPct(job))}%</span>
                             </div>
-                            <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-[#EEF2F6]">
+                            <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-[color:var(--detail-segment-active-bg,#EEF2F6)]">
                               <div
                                 className="h-full rounded-full transition-[width] duration-300 ease-linear"
                                 style={{ width: `${jobPct(job)}%`, backgroundColor: UPLOAD_TONE[status].dot }}
                               />
                             </div>
-                            <div className="mt-1 truncate text-[11px] tabular-nums text-[#7B8FA5]">
+                            <div className="mt-1 truncate text-[11px] tabular-nums text-[color:var(--detail-text-muted,#7B8FA5)]">
                               {formatBytes(job.loaded)} of {formatBytes(job.fileSize)}
                               {job.status === 'uploading' && ` · ${formatEta((job.fileSize - job.loaded) / Math.max(job.rate, 1))}`}
                             </div>
@@ -348,11 +348,11 @@ export function AdminOsUpgradeModule() {
                           <UploadStatusPill status={status} />
                         )}
                       </td>
-                      <td className="whitespace-nowrap px-4 py-3 text-[13px] text-[#364658]">
-                        {img.uploadTime || <span className="text-[12px] text-[#9ca3af]">---</span>}
+                      <td className="whitespace-nowrap px-4 py-3 text-[13px] text-[color:var(--detail-text,#364658)]">
+                        {img.uploadTime || <span className="text-[12px] text-[color:var(--detail-text-faint,#9ca3af)]">---</span>}
                       </td>
                       <td className="whitespace-nowrap px-4 py-3">
-                        <span className="rounded-sm bg-[#F1F5F9] px-2 py-0.5 text-[12px] text-[#475467]">{img.platform}</span>
+                        <span className="rounded-sm bg-[color:var(--detail-segment-active-bg,#F1F5F9)] px-2 py-0.5 text-[12px] text-[color:var(--detail-text-secondary,#475467)]">{img.platform}</span>
                       </td>
                       <td className="whitespace-nowrap px-4 py-3">
                         <div className="flex items-center gap-1">
@@ -360,7 +360,7 @@ export function AdminOsUpgradeModule() {
                             <button
                               onClick={() => openActivity(img.id)}
                               title="View upload status"
-                              className="flex size-8 items-center justify-center rounded text-[#64748B] transition-colors hover:bg-[#F3F4F6] hover:text-[#364658]"
+                              className="flex size-8 items-center justify-center rounded text-[color:var(--detail-text-secondary,#64748B)] transition-colors hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)] hover:text-[color:var(--detail-text,#364658)]"
                             ><Eye size={16} /></button>
                           )}
                           {/* While a transfer runs the row owns it: pause and stop live here, in
@@ -371,19 +371,19 @@ export function AdminOsUpgradeModule() {
                               <button
                                 onClick={() => setJobStatus(job.jobId, job.status === 'paused' ? 'uploading' : 'paused')}
                                 title={job.status === 'paused' ? 'Resume upload' : 'Pause upload'}
-                                className="flex size-8 items-center justify-center rounded text-[#64748B] transition-colors hover:bg-[#F3F4F6] hover:text-[#364658]"
+                                className="flex size-8 items-center justify-center rounded text-[color:var(--detail-text-secondary,#64748B)] transition-colors hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)] hover:text-[color:var(--detail-text,#364658)]"
                               >{job.status === 'paused' ? <Play size={15} /> : <Pause size={15} />}</button>
                               <button
                                 onClick={() => stopUpload(job)}
                                 title="Stop upload"
-                                className="flex size-8 items-center justify-center rounded text-[#EF4444] transition-colors hover:bg-[#FEF3F2]"
+                                className="flex size-8 items-center justify-center rounded text-[color:var(--red-60,#EF4444)] transition-colors hover:bg-[color:var(--detail-tag-danger-bg,#FEF3F2)]"
                               ><Square size={14} /></button>
                             </>
                           ) : (
                             <button
                               onClick={() => openModal(img.id)}
                               title="Upload ISO"
-                              className="flex size-8 items-center justify-center rounded text-[#64748B] transition-colors hover:bg-[#F3F4F6] hover:text-[#364658]"
+                              className="flex size-8 items-center justify-center rounded text-[color:var(--detail-text-secondary,#64748B)] transition-colors hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)] hover:text-[color:var(--detail-text,#364658)]"
                             ><Upload size={16} /></button>
                           )}
                         </div>
@@ -447,25 +447,25 @@ function UploadActivityPanel({ image, job, attempts, onClose, onDelete }: {
     /* 860px, not 720: five columns of file/size/user/time/status don't fit 720 without the
        Status pill running off the edge, and Status is the column the panel exists for. */
     <div className="fixed inset-0 z-[10000] flex items-center justify-end bg-black/40">
-      <div className="flex h-full w-[860px] max-w-[95vw] flex-col bg-white shadow-xl">
-        <div className="flex items-center justify-between gap-3 border-b border-[#DFE5ED] px-5 py-3">
+      <div className="flex h-full w-[860px] max-w-[95vw] flex-col bg-[color:var(--page-background-color,#fff)] shadow-xl">
+        <div className="flex items-center justify-between gap-3 border-b border-[color:var(--detail-border,#DFE5ED)] px-5 py-3">
           <div className="min-w-0">
-            <h3 className="text-[16px] font-semibold text-[#364658]">Upload Status</h3>
-            <p className="mt-0.5 truncate text-[13px] text-[#7B8FA5]">{image.id} · {image.title}</p>
+            <h3 className="text-[16px] font-semibold text-[color:var(--detail-text,#364658)]">Upload Status</h3>
+            <p className="mt-0.5 truncate text-[13px] text-[color:var(--detail-text-muted,#7B8FA5)]">{image.id} · {image.title}</p>
           </div>
-          <button onClick={onClose} className="flex size-8 flex-shrink-0 items-center justify-center rounded text-[#7B8FA5] transition-colors hover:bg-[#F3F4F6] hover:text-[#364658]"><X size={18} /></button>
+          <button onClick={onClose} className="flex size-8 flex-shrink-0 items-center justify-center rounded text-[color:var(--detail-text-muted,#7B8FA5)] transition-colors hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)] hover:text-[color:var(--detail-text,#364658)]"><X size={18} /></button>
         </div>
 
         <div className="min-h-0 flex-1 overflow-y-auto px-5 py-4">
           {/* History only — the state of the image is the CURRENT row's status, so a separate
               "current state" card above the table would just say it twice. */}
           <div className="mb-2 flex items-center gap-2">
-            <h4 className="text-[13px] font-semibold text-[#364658]">Attempt history</h4>
-            <span className="inline-flex h-[20px] min-w-[20px] items-center justify-center rounded-full bg-[#EEF2F6] px-1.5 text-[12px] font-semibold text-[#64748B]">{rows.length}</span>
+            <h4 className="text-[13px] font-semibold text-[color:var(--detail-text,#364658)]">Attempt history</h4>
+            <span className="inline-flex h-[20px] min-w-[20px] items-center justify-center rounded-full bg-[color:var(--detail-segment-active-bg,#EEF2F6)] px-1.5 text-[12px] font-semibold text-[color:var(--detail-text-secondary,#64748B)]">{rows.length}</span>
           </div>
 
           {rows.length === 0 ? (
-            <div className="rounded-lg border border-dashed border-[#E5E7EB] px-4 py-10 text-center text-[13px] text-[#9CA3AF]">
+            <div className="rounded-lg border border-dashed border-[color:var(--detail-border,#E5E7EB)] px-4 py-10 text-center text-[13px] text-[color:var(--detail-text-faint,#9CA3AF)]">
               Nothing has been uploaded for {image.id} yet.
             </div>
           ) : (
@@ -484,14 +484,14 @@ function UploadActivityPanel({ image, job, attempts, onClose, onDelete }: {
                   <col className="w-[105px]" />
                   <col className="w-[70px]" />
                 </colgroup>
-                <thead className="border-y border-[#e5e7eb]">
+                <thead className="border-y border-[color:var(--detail-border,#e5e7eb)]">
                   <tr>
                     {['File Name', 'Size', 'Uploaded By', 'Time', 'Status', 'Action'].map((h, i) => (
-                      <th key={h} className={`whitespace-nowrap py-2.5 text-left text-[12px] font-semibold tracking-wider text-[#364658] ${i === 0 ? 'pr-4' : 'px-4'} ${i === 5 ? 'pr-0' : ''}`}>{h}</th>
+                      <th key={h} className={`whitespace-nowrap py-2.5 text-left text-[12px] font-semibold tracking-wider text-[color:var(--detail-text,#364658)] ${i === 0 ? 'pr-4' : 'px-4'} ${i === 5 ? 'pr-0' : ''}`}>{h}</th>
                     ))}
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#e5e7eb] bg-white">
+                <tbody className="divide-y divide-[color:var(--detail-border,#e5e7eb)] bg-[color:var(--page-background-color,#fff)]">
                   {rows.map((a) => {
                     const t = attemptTone(a.status);
                     const pill = (
@@ -501,20 +501,20 @@ function UploadActivityPanel({ image, job, attempts, onClose, onDelete }: {
                       >{a.status}</span>
                     );
                     return (
-                      <tr key={a.id} className="transition-colors hover:bg-[#f9fafb]">
+                      <tr key={a.id} className="transition-colors hover:bg-[color:var(--detail-surface,#f9fafb)]">
                         <td className="py-3 pr-4">
                           <span className="flex min-w-0 items-center gap-2">
-                            <span className="truncate text-[13px] text-[#364658]" title={a.fileName}>{a.fileName}</span>
+                            <span className="truncate text-[13px] text-[color:var(--detail-text,#364658)]" title={a.fileName}>{a.fileName}</span>
                             {/* The ISO actually in place — the newest attempt that LANDED, which
                                 is not always the newest attempt. */}
                             {a.id === currentId && (
-                              <span className="flex-shrink-0 rounded-sm bg-[#EBF5FF] px-1.5 py-0.5 text-[11px] font-semibold text-[#3D8BD0]">Current</span>
+                              <span className="flex-shrink-0 rounded-sm bg-[color:var(--detail-pill-bg,#EBF5FF)] px-1.5 py-0.5 text-[11px] font-semibold text-[color:var(--detail-accent,#3D8BD0)]">Current</span>
                             )}
                           </span>
                         </td>
-                        <td className="whitespace-nowrap px-4 py-3 text-[13px] tabular-nums text-[#364658]">{a.size}</td>
-                        <td className="whitespace-nowrap px-4 py-3 text-[13px] text-[#364658]">{a.by}</td>
-                        <td className="whitespace-nowrap px-4 py-3 text-[13px] text-[#7B8FA5]">{a.at}</td>
+                        <td className="whitespace-nowrap px-4 py-3 text-[13px] tabular-nums text-[color:var(--detail-text,#364658)]">{a.size}</td>
+                        <td className="whitespace-nowrap px-4 py-3 text-[13px] text-[color:var(--detail-text,#364658)]">{a.by}</td>
+                        <td className="whitespace-nowrap px-4 py-3 text-[13px] text-[color:var(--detail-text-muted,#7B8FA5)]">{a.at}</td>
                         {/* The reason lives on the status, not under the file name — the row stays
                             one line and the explanation is where the reader asks "why?". */}
                         <td className="whitespace-nowrap py-3 pl-4">
@@ -532,7 +532,7 @@ function UploadActivityPanel({ image, job, attempts, onClose, onDelete }: {
                             <button
                               onClick={onDelete}
                               title="Delete this ISO"
-                              className="flex size-8 items-center justify-center rounded text-[#EF4444] transition-colors hover:bg-[#FEF3F2]"
+                              className="flex size-8 items-center justify-center rounded text-[color:var(--red-60,#EF4444)] transition-colors hover:bg-[color:var(--detail-tag-danger-bg,#FEF3F2)]"
                             ><Trash2 size={15} /></button>
                           )}
                         </td>
@@ -545,8 +545,8 @@ function UploadActivityPanel({ image, job, attempts, onClose, onDelete }: {
           )}
         </div>
 
-        <div className="flex items-center justify-end border-t border-[#DFE5ED] px-5 py-3">
-          <button onClick={onClose} className="inline-flex h-8 items-center gap-1.5 rounded border border-[#DFE5ED] bg-white px-3 text-[13px] font-medium text-[#364658] transition-colors hover:bg-[#F5F7FA]">Close</button>
+        <div className="flex items-center justify-end border-t border-[color:var(--detail-border,#DFE5ED)] px-5 py-3">
+          <button onClick={onClose} className="inline-flex h-8 items-center gap-1.5 rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-3 text-[13px] font-medium text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]">Close</button>
         </div>
       </div>
     </div>

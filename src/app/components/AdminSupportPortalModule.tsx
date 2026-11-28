@@ -56,9 +56,9 @@ function thumbFor(p: PortalPage): PortalThumbKind {
 /** A from-scratch portal: a white page with the empty-state invitation the editor opens on. */
 function BlankThumb() {
   return (
-    <span className="flex size-full flex-col items-center justify-center gap-1.5 bg-white">
-      <span className="flex size-7 items-center justify-center rounded-md border border-dashed border-[#CBD5E1] text-[#94A3B8]"><Plus size={13} /></span>
-      <span className="text-[10.5px] text-[#94A3B8]">Blank page</span>
+    <span className="flex size-full flex-col items-center justify-center gap-1.5 bg-[color:var(--page-background-color,#fff)]">
+      <span className="flex size-7 items-center justify-center rounded-md border border-dashed border-[color:var(--detail-border,#CBD5E1)] text-[color:var(--detail-text-faint,#94A3B8)]"><Plus size={13} /></span>
+      <span className="text-[10.5px] text-[color:var(--detail-text-faint,#94A3B8)]">Blank page</span>
     </span>
   );
 }
@@ -98,7 +98,7 @@ function EditMenu({ onDetails, onCustomize }: { onDetails: () => void; onCustomi
     };
   }, [open]);
 
-  const row = 'flex w-full items-start gap-2.5 rounded px-2.5 py-2 text-left transition-colors hover:bg-[#F5F7FA]';
+  const row = 'flex w-full items-start gap-2.5 rounded px-2.5 py-2 text-left transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]';
   return (
     <>
       <button
@@ -108,7 +108,7 @@ function EditMenu({ onDetails, onCustomize }: { onDetails: () => void; onCustomi
         aria-expanded={open}
         title="Edit"
         className={`flex h-8 items-center gap-0.5 rounded border px-2 transition-colors ${
-          open ? 'border-[#3D8BD0] bg-[#EAF3FB] text-[#3D8BD0]' : 'border-[#DFE5ED] bg-white text-[#64748B] hover:border-[#C3CBD6] hover:text-[#3D8BD0]'
+          open ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--detail-pill-bg,#EAF3FB)] text-[color:var(--detail-accent,#3D8BD0)]' : 'border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text-secondary,#64748B)] hover:border-[color:var(--border-color-hover,#C3CBD6)] hover:text-[color:var(--detail-accent,#3D8BD0)]'
         }`}
       >
         <Pencil size={14} />
@@ -119,20 +119,20 @@ function EditMenu({ onDetails, onCustomize }: { onDetails: () => void; onCustomi
           ref={menu}
           role="menu"
           style={{ top: pos.top, right: pos.right }}
-          className="fixed z-[10001] w-[272px] rounded-lg border border-[#E5E7EB] bg-white p-1 shadow-[0_12px_16px_-4px_rgba(16,24,40,0.10),0_4px_6px_-2px_rgba(16,24,40,0.06)]"
+          className="fixed z-[10001] w-[272px] rounded-lg border border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)] p-1 shadow-[0_12px_16px_-4px_rgba(16,24,40,0.10),0_4px_6px_-2px_rgba(16,24,40,0.06)]"
         >
           <button role="menuitem" onClick={() => { setOpen(false); onDetails(); }} className={row}>
-            <SlidersHorizontal size={14} className="mt-0.5 flex-shrink-0 text-[#64748B]" />
+            <SlidersHorizontal size={14} className="mt-0.5 flex-shrink-0 text-[color:var(--detail-text-secondary,#64748B)]" />
             <span>
-              <span className="block text-[13px] font-medium text-[#364658]">Edit details</span>
-              <span className="block text-[11.5px] text-[#7B8FA5]">Name, company, address and sign-on</span>
+              <span className="block text-[13px] font-medium text-[color:var(--detail-text,#364658)]">Edit details</span>
+              <span className="block text-[11.5px] text-[color:var(--detail-text-muted,#7B8FA5)]">Name, company, address and sign-on</span>
             </span>
           </button>
           <button role="menuitem" onClick={() => { setOpen(false); onCustomize(); }} className={row}>
-            <PenLine size={14} className="mt-0.5 flex-shrink-0 text-[#64748B]" />
+            <PenLine size={14} className="mt-0.5 flex-shrink-0 text-[color:var(--detail-text-secondary,#64748B)]" />
             <span>
-              <span className="block text-[13px] font-medium text-[#364658]">Edit support portal</span>
-              <span className="block text-[11.5px] text-[#7B8FA5]">Open it in the editor</span>
+              <span className="block text-[13px] font-medium text-[color:var(--detail-text,#364658)]">Edit support portal</span>
+              <span className="block text-[11.5px] text-[color:var(--detail-text-muted,#7B8FA5)]">Open it in the editor</span>
             </span>
           </button>
         </div>,
@@ -147,18 +147,18 @@ function PortalCard({ p, url, href, isDefault, on, onToggle, onCustomize, onEdit
   onToggle: () => void; onCustomize: () => void; onEditDetails: () => void; onPreview: () => void;
   onSettings: () => void; onCopy: () => void; onDelete: () => void;
 }) {
-  const icon = 'flex size-8 items-center justify-center rounded border border-[#DFE5ED] bg-white text-[#64748B] transition-colors hover:border-[#C3CBD6] hover:text-[#3D8BD0] disabled:cursor-not-allowed disabled:text-[#D7DDE5] disabled:hover:border-[#DFE5ED]';
+  const icon = 'flex size-8 items-center justify-center rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text-secondary,#64748B)] transition-colors hover:border-[color:var(--border-color-hover,#C3CBD6)] hover:text-[color:var(--detail-accent,#3D8BD0)] disabled:cursor-not-allowed disabled:text-[color:var(--input-placeholder-color,#D7DDE5)] disabled:hover:border-[color:var(--detail-border,#DFE5ED)]';
   const published = p.status === 'Published';
   const thumb = thumbFor(p);
   /* How requesters sign in, in words — the provider's name, or the product's own login. */
   const signOn = !p.idp || p.idp.startsWith('None') ? 'ServiceOps login' : p.idp;
   return (
-    <div className="flex gap-4 rounded-xl border border-[#E5E7EB] bg-white p-3 transition-all hover:border-[#C9D6E3] hover:shadow-[0_4px_12px_-4px_rgba(16,24,40,0.08)]">
+    <div className="flex gap-4 rounded-xl border border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)] p-3 transition-all hover:border-[color:var(--detail-border,#C9D6E3)] hover:shadow-[0_4px_12px_-4px_rgba(16,24,40,0.08)]">
       {/* The picture opens the editor, like the name: both are "this portal". */}
       <button
         onClick={onCustomize}
         title={`Edit ${p.name}`}
-        className="relative h-[124px] w-[220px] flex-shrink-0 overflow-hidden rounded-lg border border-[#E5E7EB] bg-[#F4F6FA] transition-colors hover:border-[#3D8BD0]"
+        className="relative h-[124px] w-[220px] flex-shrink-0 overflow-hidden rounded-lg border border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--detail-surface,#F4F6FA)] transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)]"
       >
         {thumb.kind === 'default' && <PortalThumb />}
         {thumb.kind === 'template' && <TemplateArt layout={thumb.template.layout} accent={thumb.template.accent} />}
@@ -178,10 +178,10 @@ function PortalCard({ p, url, href, isDefault, on, onToggle, onCustomize, onEdit
             <button
               onClick={onCustomize}
               title={`Edit ${p.name}`}
-              className="min-w-0 truncate text-left text-[15px] font-semibold text-[#1F2937] transition-colors hover:text-[#3D8BD0]"
+              className="min-w-0 truncate text-left text-[15px] font-semibold text-[color:var(--page-text-color,#1F2937)] transition-colors hover:text-[color:var(--detail-accent,#3D8BD0)]"
             >{p.name}</button>
-            <span className={`flex-shrink-0 rounded-sm px-1.5 py-0.5 text-[11px] font-semibold ${published ? 'bg-[#ECFDF3] text-[#22A06B]' : 'bg-[#F1F5F9] text-[#64748B]'}`}>{p.status}</span>
-            {isDefault && <span className="flex-shrink-0 rounded-sm bg-[#e8f4fd] px-1.5 py-0.5 text-[11px] font-semibold text-[#3D8BD0]">Default</span>}
+            <span className={`flex-shrink-0 rounded-sm px-1.5 py-0.5 text-[11px] font-semibold ${published ? 'bg-[color:var(--detail-tag-success-bg,#ECFDF3)] text-[color:var(--green-60,#22A06B)]' : 'bg-[color:var(--detail-segment-active-bg,#F1F5F9)] text-[color:var(--detail-text-secondary,#64748B)]'}`}>{p.status}</span>
+            {isDefault && <span className="flex-shrink-0 rounded-sm bg-[color:var(--detail-pill-bg,#e8f4fd)] px-1.5 py-0.5 text-[11px] font-semibold text-[color:var(--detail-accent,#3D8BD0)]">Default</span>}
           </div>
 
           <div className="-my-[5px] flex flex-shrink-0 items-center gap-1.5">
@@ -195,21 +195,21 @@ function PortalCard({ p, url, href, isDefault, on, onToggle, onCustomize, onEdit
               disabled={isDefault}
               title={isDefault ? 'The default portal cannot be deleted — requesters have to land somewhere' : 'Delete'}
               aria-label="Delete"
-              className={`${icon} ${isDefault ? '' : 'hover:!border-[#FECACA] !text-[#DC2626]'}`}
+              className={`${icon} ${isDefault ? '' : 'hover:!border-[var(--red-20,#FECACA)] !text-[color:var(--detail-tag-danger-text,#DC2626)]'}`}
             ><Trash2 size={14} /></button>
             {/* ⚠️ The DEFAULT portal has no switch (Zeni, 26 Oct 2026): it cannot be unpublished from the
                 listing — requesters always land on it. Every other portal keeps its switch. */}
             {!isDefault && <>
-            <span className="mx-1 h-5 w-px bg-[#E5E7EB]" aria-hidden />
+            <span className="mx-1 h-5 w-px bg-[color:var(--neutral-lighter,#E5E7EB)]" aria-hidden />
             <button
               role="switch"
               aria-checked={on}
               /* ⚠️ The switch IS the status (27 Sep 2026): on = Published and live, off = Draft. */
               title={on ? 'Live — switch off to unpublish (it moves to Draft)' : 'Not live — switch on to publish it'}
               onClick={onToggle}
-              className={`relative inline-flex h-[18px] w-[34px] flex-shrink-0 items-center rounded-full transition-colors ${on ? 'bg-[#3D8BD0]' : 'bg-[#CBD5E1]'}`}
+              className={`relative inline-flex h-[18px] w-[34px] flex-shrink-0 items-center rounded-full transition-colors ${on ? 'bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)]' : 'bg-[color:var(--border-color-hover,#CBD5E1)]'}`}
             >
-              <span className={`inline-block size-[14px] rounded-full bg-white transition-transform ${on ? 'translate-x-[18px]' : 'translate-x-[2px]'}`} />
+              <span className={`inline-block size-[14px] rounded-full bg-[color:var(--page-background-color,#fff)] transition-transform ${on ? 'translate-x-[18px]' : 'translate-x-[2px]'}`} />
             </button>
             </>}
           </div>
@@ -219,21 +219,21 @@ function PortalCard({ p, url, href, isDefault, on, onToggle, onCustomize, onEdit
         <a
           href={href}
           title={`Open ${p.name}`}
-          className="inline-flex max-w-full items-center gap-1 self-start text-[12.5px] text-[#3D8BD0] hover:underline"
+          className="inline-flex max-w-full items-center gap-1 self-start text-[12.5px] text-[color:var(--page-link-color,#3D8BD0)] hover:underline"
         >
           <span className="truncate">{url}</span>
           <ExternalLink size={11} className="flex-shrink-0" />
         </a>
-        <p className="truncate text-[12.5px] text-[#64748B]">
+        <p className="truncate text-[12.5px] text-[color:var(--detail-text-secondary,#64748B)]">
           {p.company ?? 'No company'}
-          <span className="mx-1.5 text-[#CBD5E1]">·</span>
+          <span className="mx-1.5 text-[color:var(--input-placeholder-color,#CBD5E1)]">·</span>
           Signs in with {signOn}
         </p>
         </div>
 
         {/* ⚠️ At the FOOT, where the reference keeps its tag: the stamp is the least-asked question on
             the card, and pinning it to the bottom lets the details above it breathe. */}
-        <p className="mt-auto pt-2 text-[11.5px] text-[#9CA3AF]" title={p.modifiedAt}>
+        <p className="mt-auto pt-2 text-[11.5px] text-[color:var(--detail-text-faint,#9CA3AF)]" title={p.modifiedAt}>
           Last modified {relPortalStamp(p.modifiedAt)} by {p.modifiedBy}
         </p>
       </div>
@@ -250,7 +250,7 @@ function PortalCard({ p, url, href, isDefault, on, onToggle, onCustomize, onEdit
 
 const CURRENT_USER = 'Aarti Shah';
 
-const inputCls = 'h-9 w-full rounded border border-[#d1d5db] bg-white pl-9 pr-8 text-[13px] text-[#364658] placeholder:text-[#9ca3af] focus:border-[#3D8BD0] focus:outline-none focus:ring-1 focus:ring-[#3D8BD0]';
+const inputCls = 'h-9 w-full rounded border border-[color:var(--detail-border,#d1d5db)] bg-[color:var(--page-background-color,#fff)] pl-9 pr-8 text-[13px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9ca3af)] focus:border-[color:var(--detail-accent,#3D8BD0)] focus:outline-none focus:ring-1 focus:ring-[color:var(--detail-accent,#3D8BD0)]';
 
 const accentFor = (page: PortalPage) => PORTAL_TEMPLATES.find((t) => t.name === page.source)?.accent;
 
@@ -295,7 +295,7 @@ function NewPageMenu({ onScratch, onTemplate, size = 'default' }: {
       <button
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
-        className={`inline-flex items-center gap-1.5 rounded bg-[#3D8BD0] font-medium text-white transition-colors hover:bg-[#2d6ca0] ${
+        className={`inline-flex items-center gap-1.5 rounded bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] font-medium text-[color:var(--on-fill,#fff)] transition-colors hover:bg-[color:var(--primary-button-hover-bg,#2d6ca0)] hover:[--on-fill:var(--primary-button-text,#fff)] ${
           size === 'large' ? 'h-10 px-4 text-[14px]' : 'h-9 px-3.5 text-[13px]'
         }`}
       >
@@ -306,21 +306,21 @@ function NewPageMenu({ onScratch, onTemplate, size = 'default' }: {
 
       {open && (
         /* Centred under a centred CTA, right-aligned under a toolbar one. */
-        <div className={`absolute z-50 mt-1.5 w-[320px] overflow-hidden rounded-lg border border-[#E5E7EB] bg-white py-1 shadow-[0_4px_6px_-2px_rgba(16,24,40,0.03),0_12px_16px_-4px_rgba(16,24,40,0.08)] ${
+        <div className={`absolute z-50 mt-1.5 w-[320px] overflow-hidden rounded-lg border border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--dropdown-background,#fff)] py-1 shadow-[0_4px_6px_-2px_rgba(16,24,40,0.03),0_12px_16px_-4px_rgba(16,24,40,0.08)] ${
           size === 'large' ? 'left-1/2 -translate-x-1/2' : 'right-0'
         }`}>
           {options.map((o) => (
             <button
               key={o.key}
               onClick={() => { setOpen(false); o.run(); }}
-              className="group flex w-full items-start gap-3 px-3 py-2.5 text-left transition-colors hover:bg-[#F5F7FA]"
+              className="group flex w-full items-start gap-3 px-3 py-2.5 text-left transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]"
             >
-              <span className="mt-px flex size-8 flex-shrink-0 items-center justify-center rounded bg-[#F1F5F9] text-[#7B8FA5] transition-colors group-hover:bg-[#EBF5FF] group-hover:text-[#3D8BD0]">
+              <span className="mt-px flex size-8 flex-shrink-0 items-center justify-center rounded bg-[color:var(--detail-segment-active-bg,#F1F5F9)] text-[color:var(--detail-text-muted,#7B8FA5)] transition-colors group-hover:bg-[color:var(--detail-pill-bg,#EBF5FF)] group-hover:text-[color:var(--detail-accent,#3D8BD0)]">
                 <o.Icon size={16} />
               </span>
               <span className="min-w-0">
-                <span className="block text-[13px] font-medium text-[#364658]">{o.title}</span>
-                <span className="mt-0.5 block text-[12px] leading-[1.5] text-[#7B8FA5]">{o.desc}</span>
+                <span className="block text-[13px] font-medium text-[color:var(--detail-text,#364658)]">{o.title}</span>
+                <span className="mt-0.5 block text-[12px] leading-[1.5] text-[color:var(--detail-text-muted,#7B8FA5)]">{o.desc}</span>
               </span>
             </button>
           ))}
@@ -335,19 +335,19 @@ function NewPageMenu({ onScratch, onTemplate, size = 'default' }: {
 function ConfirmDelete({ page, onCancel, onConfirm }: { page: PortalPage; onCancel: () => void; onConfirm: () => void }) {
   return (
     <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/40 p-6">
-      <div className="w-[440px] max-w-full rounded-lg bg-white shadow-2xl">
+      <div className="w-[440px] max-w-full rounded-lg bg-[color:var(--page-background-color,#fff)] shadow-2xl">
         <div className="flex items-start justify-between gap-4 px-5 pb-2 pt-4">
-          <h2 className="text-[16px] font-semibold text-[#364658]">Delete “{page.name}”?</h2>
-          <button onClick={onCancel} className="flex size-8 flex-shrink-0 items-center justify-center rounded text-[#64748B] transition-colors hover:bg-[#F3F4F6]"><X size={18} /></button>
+          <h2 className="text-[16px] font-semibold text-[color:var(--detail-text,#364658)]">Delete “{page.name}”?</h2>
+          <button onClick={onCancel} className="flex size-8 flex-shrink-0 items-center justify-center rounded text-[color:var(--detail-text-secondary,#64748B)] transition-colors hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)]"><X size={18} /></button>
         </div>
-        <p className="px-5 pb-5 text-[13px] leading-[1.6] text-[#64748B]">
+        <p className="px-5 pb-5 text-[13px] leading-[1.6] text-[color:var(--detail-text-secondary,#64748B)]">
           {page.status === 'Published'
             ? 'This page is live. Requesters who open it will get a not-found page until you publish another one in its place.'
             : 'This draft has never been published, so nothing changes for requesters.'}
         </p>
-        <div className="flex justify-end gap-2 border-t border-[#e5e7eb] px-5 py-3">
-          <button onClick={onCancel} className="inline-flex h-8 items-center rounded border border-[#DFE5ED] bg-white px-3.5 text-[13px] font-medium text-[#364658] transition-colors hover:bg-[#F5F7FA]">Cancel</button>
-          <button onClick={onConfirm} className="inline-flex h-8 items-center rounded bg-[#DC2626] px-3.5 text-[13px] font-medium text-white transition-colors hover:bg-[#B91C1C]">Delete page</button>
+        <div className="flex justify-end gap-2 border-t border-[color:var(--detail-border,#e5e7eb)] px-5 py-3">
+          <button onClick={onCancel} className="inline-flex h-8 items-center rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-3.5 text-[13px] font-medium text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]">Cancel</button>
+          <button onClick={onConfirm} className="inline-flex h-8 items-center rounded bg-[color:var(--red-60-fill,#DC2626)] px-3.5 text-[13px] font-medium text-[color:var(--on-fill,#fff)] transition-colors hover:bg-[color:var(--red-70-fill,#B91C1C)]">Delete page</button>
         </div>
       </div>
     </div>
@@ -661,21 +661,21 @@ export function AdminSupportPortalModule({ onBuilder, openPortal, onOpenPortalCh
         if (!target) return null;
         const close = () => setSettingsId(null);
         return createPortal(
-          <div className="fixed inset-0 z-[10000] flex justify-end bg-[#0F172A]/40" onMouseDown={close}>
+          <div className="fixed inset-0 z-[10000] flex justify-end bg-[color:var(--tooltip-background-color,#0F172A)]/40" onMouseDown={close}>
             <div
-              className="flex h-full w-[560px] max-w-[92vw] flex-col bg-white shadow-[0_0_40px_rgba(16,24,40,0.18)]"
+              className="flex h-full w-[560px] max-w-[92vw] flex-col bg-[color:var(--page-background-color,#fff)] shadow-[0_0_40px_rgba(16,24,40,0.18)]"
               onMouseDown={(e) => e.stopPropagation()}
             >
-              <div className="flex flex-shrink-0 items-start gap-3 border-b border-[#E5E7EB] px-5 py-3.5">
+              <div className="flex flex-shrink-0 items-start gap-3 border-b border-[color:var(--detail-border,#E5E7EB)] px-5 py-3.5">
                 <div className="min-w-0 flex-1">
-                  <h2 className="text-[15px] font-semibold text-[#364658]">Settings</h2>
+                  <h2 className="text-[15px] font-semibold text-[color:var(--detail-text,#364658)]">Settings</h2>
                   {/* ⚠️ The portal's NAME under the title. A drawer opened from one row among
                       several has to say which row, or every portal's settings look identical. */}
-                  <p className="mt-0.5 truncate text-[12px] text-[#7B8FA5]">{target.name}</p>
+                  <p className="mt-0.5 truncate text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">{target.name}</p>
                 </div>
                 <button
                   onClick={close}
-                  className="flex size-8 items-center justify-center rounded transition-colors hover:bg-[#F3F4F6]"
+                  className="flex size-8 items-center justify-center rounded transition-colors hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)]"
                 ><X size={16} /></button>
               </div>
               <div className="min-h-0 flex-1 overflow-y-auto">
@@ -739,12 +739,12 @@ export function AdminSupportPortalModule({ onBuilder, openPortal, onOpenPortalCh
           became ONE destination showing the portals you have, so the head was still naming a mode
           the page no longer has. It also disagreed with every other name for this screen — the
           sidebar row, the Overview card and the route all say Support Portal. */}
-      <h1 className="text-[16px] font-semibold text-[#364658]">Support Portal</h1>
-      <p className="mt-1 text-[13px] leading-[1.6] text-[#7B8FA5]">
+      <h1 className="text-[16px] font-semibold text-[color:var(--detail-text,#364658)]">Support Portal</h1>
+      <p className="mt-1 text-[13px] leading-[1.6] text-[color:var(--detail-text-muted,#7B8FA5)]">
         Customize the layout and experience of your Support Portal.{' '}
         <button
           onClick={() => toast.success('Opening the Support Portal documentation')}
-          className="inline-flex items-center gap-1 text-[13px] font-medium text-[#3D8BD0] hover:underline"
+          className="inline-flex items-center gap-1 text-[13px] font-medium text-[color:var(--page-link-color,#3D8BD0)] hover:underline"
         >View Docs <ExternalLink size={12} /></button>
       </p>
       </div>
@@ -758,7 +758,7 @@ export function AdminSupportPortalModule({ onBuilder, openPortal, onOpenPortalCh
       <div className="flex flex-shrink-0 items-center pt-0.5">
         <button
           onClick={() => setCreating(true)}
-          className="inline-flex h-9 items-center gap-1.5 rounded bg-[#3D8BD0] px-3.5 text-[13px] font-medium text-white transition-colors hover:bg-[#2d6ca0]"
+          className="inline-flex h-9 items-center gap-1.5 rounded bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] px-3.5 text-[13px] font-medium text-[color:var(--on-fill,#fff)] transition-colors hover:bg-[color:var(--primary-button-hover-bg,#2d6ca0)] hover:[--on-fill:var(--primary-button-text,#fff)]"
         ><Plus size={15} /> Create support portal</button>
       </div>
     </div>
@@ -781,24 +781,24 @@ export function AdminSupportPortalModule({ onBuilder, openPortal, onOpenPortalCh
       <>
         {shell(
         <div className="px-4 py-6">
-          <div className="flex flex-col items-center justify-center rounded-lg border border-dashed border-[#D9E0EA] bg-[#FCFDFE] px-6 py-20 text-center">
-            <span className="flex size-16 items-center justify-center rounded-full bg-[#EBF5FF] text-[#3D8BD0]">
+          <div className="flex flex-col items-center justify-center rounded-lg border border-dashed border-[color:var(--detail-border,#D9E0EA)] bg-[color:var(--detail-surface,#FCFDFE)] px-6 py-20 text-center">
+            <span className="flex size-16 items-center justify-center rounded-full bg-[color:var(--detail-pill-bg,#EBF5FF)] text-[color:var(--detail-accent,#3D8BD0)]">
               <MonitorSmartphone size={30} strokeWidth={1.6} />
             </span>
-            <h2 className="mt-4 text-[16px] font-semibold text-[#364658]">No portal pages yet</h2>
-            <p className="mt-1.5 max-w-[440px] text-[13px] leading-[1.6] text-[#7B8FA5]">
+            <h2 className="mt-4 text-[16px] font-semibold text-[color:var(--detail-text,#364658)]">No portal pages yet</h2>
+            <p className="mt-1.5 max-w-[440px] text-[13px] leading-[1.6] text-[color:var(--detail-text-muted,#7B8FA5)]">
               Requesters currently see the default ServiceOps portal. Build a page to change what
               they land on — start blank, or pick a template and edit it.
             </p>
             <div className="mt-5">
               <button
                 onClick={() => setCreating(true)}
-                className="inline-flex h-9 items-center gap-1.5 rounded bg-[#3D8BD0] px-3.5 text-[13px] font-medium text-white transition-colors hover:bg-[#2d6ca0]"
+                className="inline-flex h-9 items-center gap-1.5 rounded bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] px-3.5 text-[13px] font-medium text-[color:var(--on-fill,#fff)] transition-colors hover:bg-[color:var(--primary-button-hover-bg,#2d6ca0)] hover:[--on-fill:var(--primary-button-text,#fff)]"
               ><Plus size={15} /> Create support portal</button>
             </div>
             <button
               onClick={() => setGallery(true)}
-              className="mt-3 text-[13px] font-medium text-[#3D8BD0] hover:underline"
+              className="mt-3 text-[13px] font-medium text-[color:var(--page-link-color,#3D8BD0)] hover:underline"
             >Browse {VISIBLE_TEMPLATES().length} templates</button>
           </div>
         </div>)}

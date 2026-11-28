@@ -104,7 +104,7 @@ export const ruleRow = (rule: ComplianceRule, stat?: RuleStat, eps?: RuleEndpoin
 
 export const endpointRow = (e: EndpointStat): Ticket => ({
   ...baseRow(e.endpoint.id, e.endpoint.hostName),
-  x_idDot: e.endpoint.agentOnline ? '#22C55E' : '#F59E0B',
+  x_idDot: e.endpoint.agentOnline ? 'var(--green-50,#22C55E)' : 'var(--yellow-60,#F59E0B)',
   x_idDotTip: e.endpoint.agentOnline ? 'Agent online' : 'Agent offline',
   x_ip: e.endpoint.ip,
   x_type: e.endpoint.type,
@@ -137,25 +137,25 @@ export function RuleResults({ ruleId, policies, onOpenEndpoint }: {
     .sort((a, b) => Number(a.f.passed) - Number(b.f.passed));
   const fail = rows.filter((x) => !x.f.passed).length;
   if (!rows.length) {
-    return <p className="rounded-lg border border-dashed border-[#DFE5ED] px-4 py-8 text-center text-[13px] text-[#7B8FA5]">No audit has checked this rule yet.</p>;
+    return <p className="rounded-lg border border-dashed border-[color:var(--detail-border,#DFE5ED)] px-4 py-8 text-center text-[13px] text-[color:var(--detail-text-muted,#7B8FA5)]">No audit has checked this rule yet.</p>;
   }
   return (
     <div>
-      <p className="mb-3 text-[13px] text-[#64748B]">
-        Failing on <span className="font-semibold text-[#DC2626]">{fail}</span> of {rows.length} endpoints checked.
+      <p className="mb-3 text-[13px] text-[color:var(--detail-text-secondary,#64748B)]">
+        Failing on <span className="font-semibold text-[color:var(--detail-tag-danger-text,#DC2626)]">{fail}</span> of {rows.length} endpoints checked.
       </p>
       <table className="w-full table-fixed text-left">
-        <thead className="border-b border-[#e5e7eb]">
-          <tr>{['Endpoint', 'Host Name', 'Audit', 'Result'].map((h) => <th key={h} className="px-3 py-2 text-[12px] font-semibold text-[#364658]">{h}</th>)}</tr>
+        <thead className="border-b border-[color:var(--detail-border,#e5e7eb)]">
+          <tr>{['Endpoint', 'Host Name', 'Audit', 'Result'].map((h) => <th key={h} className="px-3 py-2 text-[12px] font-semibold text-[color:var(--detail-text,#364658)]">{h}</th>)}</tr>
         </thead>
-        <tbody className="divide-y divide-[#e5e7eb]">
+        <tbody className="divide-y divide-[color:var(--detail-border,#e5e7eb)]">
           {rows.map(({ f, p }) => (
-            <tr key={`${p.id}-${f.endpointId}`} className="cursor-pointer hover:bg-[#f9fafb]" onClick={() => onOpenEndpoint(f.endpointId)}>
-              <td className="px-3 py-2.5"><span className="rounded bg-[#e8f4fd] px-2 py-0.5 text-[12px] font-semibold text-[#3D8BD0]">{f.endpointId}</span></td>
-              <td className="truncate px-3 py-2.5 text-[13px] text-[#364658]">{complianceEndpoint(f.endpointId)?.hostName}</td>
-              <td className="truncate px-3 py-2.5 text-[13px] text-[#364658]" title={p.name}>{p.name}</td>
+            <tr key={`${p.id}-${f.endpointId}`} className="cursor-pointer hover:bg-[color:var(--detail-surface,#f9fafb)]" onClick={() => onOpenEndpoint(f.endpointId)}>
+              <td className="px-3 py-2.5"><span className="rounded bg-[color:var(--detail-pill-bg,#e8f4fd)] px-2 py-0.5 text-[12px] font-semibold text-[color:var(--detail-accent,#3D8BD0)]">{f.endpointId}</span></td>
+              <td className="truncate px-3 py-2.5 text-[13px] text-[color:var(--detail-text,#364658)]">{complianceEndpoint(f.endpointId)?.hostName}</td>
+              <td className="truncate px-3 py-2.5 text-[13px] text-[color:var(--detail-text,#364658)]" title={p.name}>{p.name}</td>
               <td className="px-3 py-2.5">
-                <span className={`rounded-sm px-1.5 py-0.5 text-[12px] font-medium ${f.passed ? 'bg-[#ECFDF3] text-[#15803D]' : 'bg-[#FEF3F2] text-[#B42318]'}`}>{f.passed ? 'Pass' : 'Fail'}</span>
+                <span className={`rounded-sm px-1.5 py-0.5 text-[12px] font-medium ${f.passed ? 'bg-[color:var(--detail-tag-success-bg,#ECFDF3)] text-[color:var(--detail-tag-success-text,#15803D)]' : 'bg-[color:var(--detail-tag-danger-bg,#FEF3F2)] text-[color:var(--detail-tag-danger-text,#B42318)]'}`}>{f.passed ? 'Pass' : 'Fail'}</span>
               </td>
             </tr>
           ))}

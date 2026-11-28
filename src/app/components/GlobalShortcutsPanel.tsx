@@ -53,7 +53,7 @@ const POLICY_LINKS = [
 function Kbd({ children, hit }: { children: string; hit?: boolean }) {
   return (
     <kbd className={`inline-flex h-[22px] min-w-[22px] items-center justify-center rounded-[5px] border px-1.5 font-sans text-[11px] font-medium shadow-[0_1px_0_#E2E8F0] ${
-      hit ? 'border-[#F5C26B] bg-[#FEF0C7] text-[#1E293B]' : 'border-[#E2E8F0] bg-white text-[#364658]'
+      hit ? 'border-[color:var(--yellow-40,#F5C26B)] bg-[color:var(--detail-tag-warning-bg,#FEF0C7)] text-[color:var(--page-text-color,#1E293B)]' : 'border-[color:var(--detail-border,#E2E8F0)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text,#364658)]'
     }`}>
       {children}
     </kbd>
@@ -69,7 +69,7 @@ function Keys({ keys, hit }: { keys: string[]; hit?: Set<number> }) {
     <span className="flex flex-shrink-0 items-center gap-1">
       {keys.map((k, i) => {
         if (isSep(keys, i, '+')) return null;
-        if (isSep(keys, i, '/')) return <span key={i} className="px-0.5 text-[11px] text-[#98A2B3]">or</span>;
+        if (isSep(keys, i, '/')) return <span key={i} className="px-0.5 text-[11px] text-[color:var(--detail-text-faint,#98A2B3)]">or</span>;
         return <Kbd key={i} hit={hit?.has(i)}>{k}</Kbd>;
       })}
     </span>
@@ -119,13 +119,13 @@ function wordAt(text: string, q: string) {
 function Highlight({ text, q }: { text: string; q: string }) {
   const i = wordAt(text, q);
   if (i < 0) return <>{text}</>;
-  return <>{text.slice(0, i)}<mark className="rounded-[2px] bg-[#FEF0C7] px-px font-semibold text-[#1E293B]">{text.slice(i, i + q.length)}</mark>{text.slice(i + q.length)}</>;
+  return <>{text.slice(0, i)}<mark className="rounded-[2px] bg-[color:var(--detail-tag-warning-bg,#FEF0C7)] px-px font-semibold text-[color:var(--page-text-color,#1E293B)]">{text.slice(i, i + q.length)}</mark>{text.slice(i + q.length)}</>;
 }
 
 function Row({ r, q, hit }: { r: ShortcutRow; q?: string; hit?: Set<number> | null }) {
   return (
-    <div className="flex min-h-[38px] items-center justify-between gap-3 border-t border-[#F1F4F8] px-3.5 py-1.5 first:border-t-0">
-      <span className="min-w-0 text-[12.5px] leading-snug text-[#364658]">{q ? <Highlight text={r.label} q={q} /> : r.label}</span>
+    <div className="flex min-h-[38px] items-center justify-between gap-3 border-t border-[color:var(--detail-border-soft,#F1F4F8)] px-3.5 py-1.5 first:border-t-0">
+      <span className="min-w-0 text-[12.5px] leading-snug text-[color:var(--detail-text,#364658)]">{q ? <Highlight text={r.label} q={q} /> : r.label}</span>
       <Keys keys={r.keys} hit={hit ?? undefined} />
     </div>
   );
@@ -133,10 +133,10 @@ function Row({ r, q, hit }: { r: ShortcutRow; q?: string; hit?: Set<number> | nu
 /** One group as a card: a light header band, then the rows. */
 function GroupCard({ title, note, rows }: { title: string; note?: string; rows: ShortcutRow[] }) {
   return (
-    <section className="mb-4 break-inside-avoid overflow-hidden rounded-lg border border-[#E9EDF2] bg-white">
-      <header className="flex items-baseline gap-2 bg-[#F8FAFC] px-3.5 py-2">
-        <h4 className="text-[12px] font-semibold text-[#1E293B]">{title}</h4>
-        {note && <span className="min-w-0 truncate text-[11px] text-[#98A2B3]">{note}</span>}
+    <section className="mb-4 break-inside-avoid overflow-hidden rounded-lg border border-[color:var(--detail-border-soft,#E9EDF2)] bg-[color:var(--page-background-color,#fff)]">
+      <header className="flex items-baseline gap-2 bg-[color:var(--detail-surface,#F8FAFC)] px-3.5 py-2">
+        <h4 className="text-[12px] font-semibold text-[color:var(--page-text-color,#1E293B)]">{title}</h4>
+        {note && <span className="min-w-0 truncate text-[11px] text-[color:var(--detail-text-faint,#98A2B3)]">{note}</span>}
       </header>
       {/* No line under the header (Zeni, 8 Oct 2026) — wrapped so the first row's top hairline drops too. */}
       <div>{rows.map((r) => <Row key={title + r.label} r={r} />)}</div>
@@ -174,10 +174,10 @@ function SoftKeys({ keys, hit }: { keys: string[]; hit?: Set<number> | null }) {
     <span className="flex flex-shrink-0 items-center gap-1">
       {keys.map((k, i) => {
         if (isSep(keys, i, '+')) return null;
-        if (isSep(keys, i, '/')) return <span key={i} className="px-0.5 text-[11px] text-[#98A2B3]">or</span>;
+        if (isSep(keys, i, '/')) return <span key={i} className="px-0.5 text-[11px] text-[color:var(--detail-text-faint,#98A2B3)]">or</span>;
         return (
           <kbd key={i} className={`inline-flex h-[22px] min-w-[22px] items-center justify-center rounded-[4px] px-1.5 font-mono text-[11.5px] ${
-            hit?.has(i) ? 'bg-[#FEF0C7] text-[#1E293B]' : 'bg-[#F1F4F8] text-[#4B5563]'
+            hit?.has(i) ? 'bg-[color:var(--detail-tag-warning-bg,#FEF0C7)] text-[color:var(--page-text-color,#1E293B)]' : 'bg-[color:var(--detail-segment-active-bg,#F1F4F8)] text-[color:var(--detail-text-secondary,#4B5563)]'
           }`}>{k}</kbd>
         );
       })}
@@ -306,7 +306,7 @@ function NotionView({ modules, hereIds, focusedId, rank, ui, onUi, onClose }: {
   }, [moreOpen]);
 
   const tabCls = (on: boolean) => `inline-flex h-8 flex-shrink-0 items-center gap-1.5 whitespace-nowrap rounded-md px-2.5 text-[13px] transition-colors ${
-    on ? 'bg-[#EBF5FF] font-medium text-[#3D8BD0]' : 'text-[#64748B] hover:bg-[#F5F7FA] hover:text-[#1E293B]'
+    on ? 'bg-[color:var(--detail-pill-bg,#EBF5FF)] font-medium text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text-secondary,#64748B)] hover:bg-[color:var(--detail-surface,#F5F7FA)] hover:text-[color:var(--page-text-color,#1E293B)]'
   }`;
   const tab = (s: Section, on: boolean, onClick?: () => void) => {
     const Icon = s.icon;
@@ -321,15 +321,15 @@ function NotionView({ modules, hereIds, focusedId, rank, ui, onUi, onClose }: {
       role="dialog"
       aria-modal="true"
       aria-label="Keyboard shortcuts"
-      className="flex h-[min(720px,calc(100vh-48px))] w-[min(960px,calc(100vw-32px))] flex-col overflow-hidden rounded-xl bg-white shadow-[0_24px_64px_-12px_rgba(16,24,40,0.28)] outline-none"
+      className="flex h-[min(720px,calc(100vh-48px))] w-[min(960px,calc(100vw-32px))] flex-col overflow-hidden rounded-xl bg-[color:var(--page-background-color,#fff)] shadow-[0_24px_64px_-12px_rgba(16,24,40,0.28)] outline-none"
     >
       {/* Pinned head — title, tabs, search */}
       <div className="relative z-10 flex-shrink-0 px-10 pt-7">
         <div className="flex items-center gap-3">
-          <h2 className="text-[26px] font-bold leading-tight text-[#111827]">Keyboard shortcuts</h2>
+          <h2 className="text-[26px] font-bold leading-tight text-[color:var(--page-text-color,#111827)]">Keyboard shortcuts</h2>
           <div className="ml-auto flex items-center gap-2">
             <UiSwitch ui={ui} onChange={onUi} />
-            <button onClick={onClose} aria-label="Close" className="flex size-8 items-center justify-center rounded text-[#6B7280] transition-colors hover:bg-[#F3F4F6] hover:text-[#111827]"><X size={18} /></button>
+            <button onClick={onClose} aria-label="Close" className="flex size-8 items-center justify-center rounded text-[color:var(--detail-text-secondary,#6B7280)] transition-colors hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)] hover:text-[color:var(--page-text-color,#111827)]"><X size={18} /></button>
           </div>
         </div>
 
@@ -343,11 +343,11 @@ function NotionView({ modules, hereIds, focusedId, rank, ui, onUi, onClose }: {
             <div data-sc-more className="relative">
               <button onClick={() => setMoreOpen((v) => !v)} className={tabCls(hidden.some((s) => s.id === active))}>more…</button>
               {moreOpen && (
-                <div className="absolute left-0 top-full z-20 mt-1 w-[240px] rounded-lg border border-[#E5E7EB] bg-white p-1 shadow-[0_12px_32px_-8px_rgba(16,24,40,0.2)]">
+                <div className="absolute left-0 top-full z-20 mt-1 w-[240px] rounded-lg border border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--dropdown-background,#fff)] p-1 shadow-[0_12px_32px_-8px_rgba(16,24,40,0.2)]">
                   {hidden.map((s) => {
                     const Icon = s.icon;
                     return (
-                      <button key={s.id} onClick={() => go(s.id)} className={`flex w-full items-center gap-2 rounded-md px-2.5 py-2 text-left text-[13px] ${s.id === active ? 'bg-[#EBF5FF] font-medium text-[#3D8BD0]' : 'text-[#364658] hover:bg-[#F5F7FA]'}`}>
+                      <button key={s.id} onClick={() => go(s.id)} className={`flex w-full items-center gap-2 rounded-md px-2.5 py-2 text-left text-[13px] ${s.id === active ? 'bg-[color:var(--detail-pill-bg,#EBF5FF)] font-medium text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text,#364658)] hover:bg-[color:var(--detail-surface,#F5F7FA)]'}`}>
                         <Icon size={14} className="flex-shrink-0" />{s.name}
                       </button>
                     );
@@ -359,49 +359,49 @@ function NotionView({ modules, hereIds, focusedId, rank, ui, onUi, onClose }: {
 
           <div className="ml-auto flex-shrink-0">
             {searchOpen ? (
-              <label className="flex h-9 w-[260px] items-center gap-2 rounded-md bg-[#F5F7FA] px-2.5 focus-within:ring-1 focus-within:ring-[#3D8BD0]">
-                <Search size={15} className="flex-shrink-0 text-[#7B8FA5]" />
+              <label className="flex h-9 w-[260px] items-center gap-2 rounded-md bg-[color:var(--detail-surface,#F5F7FA)] px-2.5 focus-within:ring-1 focus-within:ring-[color:var(--detail-accent,#3D8BD0)]">
+                <Search size={15} className="flex-shrink-0 text-[color:var(--detail-text-muted,#7B8FA5)]" />
                 <input ref={inputRef} value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search…"
-                  className="min-w-0 flex-1 bg-transparent text-[13px] text-[#1E293B] outline-none placeholder:text-[#9CA3AF]" />
+                  className="min-w-0 flex-1 bg-transparent text-[13px] text-[color:var(--page-text-color,#1E293B)] outline-none placeholder:text-[color:var(--detail-text-faint,#9CA3AF)]" />
                 <button onClick={() => { if (q) { setQ(''); inputRef.current?.focus(); } else setSearchOpen(false); }}
-                  aria-label={q ? 'Clear search' : 'Close search'} className="flex-shrink-0 text-[#98A2B3] hover:text-[#364658]">
+                  aria-label={q ? 'Clear search' : 'Close search'} className="flex-shrink-0 text-[color:var(--detail-text-faint,#98A2B3)] hover:text-[color:var(--detail-text,#364658)]">
                   <XCircle size={15} />
                 </button>
               </label>
             ) : (
-              <button onClick={() => setSearchOpen(true)} aria-label="Search shortcuts" className="flex size-9 items-center justify-center rounded-md text-[#64748B] transition-colors hover:bg-[#F5F7FA] hover:text-[#1E293B]"><Search size={17} /></button>
+              <button onClick={() => setSearchOpen(true)} aria-label="Search shortcuts" className="flex size-9 items-center justify-center rounded-md text-[color:var(--detail-text-secondary,#64748B)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)] hover:text-[color:var(--page-text-color,#1E293B)]"><Search size={17} /></button>
             )}
           </div>
         </div>
         {/* The list fades out under the pinned head. */}
-        <div className="pointer-events-none absolute inset-x-0 top-full h-5 bg-gradient-to-b from-white to-transparent" />
+        <div className="pointer-events-none absolute inset-x-0 top-full h-5 bg-gradient-to-b from-[color:var(--page-background-color,#fff)] to-transparent" />
       </div>
 
       {/* One list */}
       <div ref={scrollRef} onScroll={onScroll} className="relative min-h-0 flex-1 overflow-y-auto px-10 pb-10 pt-2">
         {term && (
-          <p className="mb-1 text-[12px] text-[#7B8FA5]">
+          <p className="mb-1 text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">
             {total ? <>{total} {total === 1 ? 'result' : 'results'} for “{q.trim()}”</> : null}
           </p>
         )}
         {sections.length ? sections.map((s) => (
           <section key={s.id} data-sc-section={s.id} className="pt-6 first:pt-2">
             <div className="flex items-baseline gap-2.5">
-              <h3 className="text-[22px] font-semibold leading-tight text-[#111827]">{s.name}</h3>
-              {s.here && <span className="flex items-center gap-1 text-[11.5px] font-medium text-[#3D8BD0]"><span className="size-1.5 rounded-full bg-[#3D8BD0]" />You’re here</span>}
+              <h3 className="text-[22px] font-semibold leading-tight text-[color:var(--page-text-color,#111827)]">{s.name}</h3>
+              {s.here && <span className="flex items-center gap-1 text-[11.5px] font-medium text-[color:var(--detail-accent,#3D8BD0)]"><span className="size-1.5 rounded-full bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)]" />You’re here</span>}
             </div>
-            {s.where && !term && <p className="mt-1 text-[12.5px] text-[#7B8FA5]">{s.where}</p>}
+            {s.where && !term && <p className="mt-1 text-[12.5px] text-[color:var(--detail-text-muted,#7B8FA5)]">{s.where}</p>}
             {s.groups.map((g, gi) => (
               <div key={(g.title ?? '') + gi} className="mt-4">
                 {g.title && (
                   <div className="flex items-baseline gap-2 pb-1">
-                    <h4 className="text-[15px] font-semibold text-[#1E293B]">{g.title}</h4>
-                    {g.note && <span className="text-[12px] text-[#98A2B3]">{g.note}</span>}
+                    <h4 className="text-[15px] font-semibold text-[color:var(--page-text-color,#1E293B)]">{g.title}</h4>
+                    {g.note && <span className="text-[12px] text-[color:var(--detail-text-faint,#98A2B3)]">{g.note}</span>}
                   </div>
                 )}
                 {g.hits.map(({ r, keyHit }) => (
-                  <div key={r.label + r.keys.join('')} className="flex min-h-[44px] items-center justify-between gap-4 border-b border-[#EEF2F6] py-2">
-                    <span className="min-w-0 text-[14px] text-[#364658]">{term ? <Highlight text={r.label} q={term} /> : r.label}</span>
+                  <div key={r.label + r.keys.join('')} className="flex min-h-[44px] items-center justify-between gap-4 border-b border-[color:var(--detail-border-soft,#EEF2F6)] py-2">
+                    <span className="min-w-0 text-[14px] text-[color:var(--detail-text,#364658)]">{term ? <Highlight text={r.label} q={term} /> : r.label}</span>
                     <SoftKeys keys={r.keys} hit={keyHit} />
                   </div>
                 ))}
@@ -410,9 +410,9 @@ function NotionView({ modules, hereIds, focusedId, rank, ui, onUi, onClose }: {
           </section>
         )) : (
           <div className="flex h-full flex-col items-center justify-center text-center">
-            <span className="flex size-10 items-center justify-center rounded-full bg-[#F1F5F9] text-[#98A2B3]"><Search size={18} /></span>
-            <p className="mt-3 text-[13px] font-medium text-[#364658]">No shortcut matches “{q.trim()}”</p>
-            <p className="mt-1 text-[12px] text-[#7B8FA5]">Try a word from the action, like “select”, or a key, like “ctrl f”.</p>
+            <span className="flex size-10 items-center justify-center rounded-full bg-[color:var(--detail-segment-active-bg,#F1F5F9)] text-[color:var(--detail-text-faint,#98A2B3)]"><Search size={18} /></span>
+            <p className="mt-3 text-[13px] font-medium text-[color:var(--detail-text,#364658)]">No shortcut matches “{q.trim()}”</p>
+            <p className="mt-1 text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">Try a word from the action, like “select”, or a key, like “ctrl f”.</p>
           </div>
         )}
       </div>
@@ -526,37 +526,37 @@ export function GlobalShortcutsPanel({ page }: { page: Page }) {
         role="dialog"
         aria-modal="true"
         aria-label="Keyboard shortcuts"
-        className="flex h-[min(680px,calc(100vh-48px))] w-[min(1040px,calc(100vw-32px))] flex-col overflow-hidden rounded-xl bg-white shadow-[0_24px_64px_-12px_rgba(16,24,40,0.28)]"
+        className="flex h-[min(680px,calc(100vh-48px))] w-[min(1040px,calc(100vw-32px))] flex-col overflow-hidden rounded-xl bg-[color:var(--page-background-color,#fff)] shadow-[0_24px_64px_-12px_rgba(16,24,40,0.28)]"
       >
         {/* Head — title, one line, search, close */}
-        <header className="flex flex-shrink-0 items-center gap-4 border-b border-[#EEF2F6] px-5 py-3.5">
+        <header className="flex flex-shrink-0 items-center gap-4 border-b border-[color:var(--detail-border-soft,#EEF2F6)] px-5 py-3.5">
           <div className="flex min-w-0 items-center gap-2.5">
-            <span className="flex size-8 flex-shrink-0 items-center justify-center rounded-lg bg-[#EBF5FF] text-[#3D8BD0]"><Keyboard size={16} /></span>
+            <span className="flex size-8 flex-shrink-0 items-center justify-center rounded-lg bg-[color:var(--detail-pill-bg,#EBF5FF)] text-[color:var(--detail-accent,#3D8BD0)]"><Keyboard size={16} /></span>
             <div className="min-w-0">
-              <h2 className="text-[15px] font-semibold leading-tight text-[#111827]">Keyboard shortcuts</h2>
-              <p className="mt-0.5 truncate text-[11.5px] text-[#7B8FA5]">Press <Kbd>?</Kbd> anywhere to open or close. Keys don’t fire while you type in a field.</p>
+              <h2 className="text-[15px] font-semibold leading-tight text-[color:var(--page-text-color,#111827)]">Keyboard shortcuts</h2>
+              <p className="mt-0.5 truncate text-[11.5px] text-[color:var(--detail-text-muted,#7B8FA5)]">Press <Kbd>?</Kbd> anywhere to open or close. Keys don’t fire while you type in a field.</p>
             </div>
           </div>
-          <label className="ml-auto flex h-8 w-[280px] flex-shrink items-center gap-2 rounded border border-[#DFE5ED] px-2.5 focus-within:border-[#3D8BD0]">
-            <Search size={14} className="flex-shrink-0 text-[#9CA3AF]" />
+          <label className="ml-auto flex h-8 w-[280px] flex-shrink items-center gap-2 rounded border border-[color:var(--detail-border,#DFE5ED)] px-2.5 focus-within:border-[color:var(--detail-accent,#3D8BD0)]">
+            <Search size={14} className="flex-shrink-0 text-[color:var(--detail-text-faint,#9CA3AF)]" />
             <input
               ref={searchRef}
               value={q}
               onChange={(e) => setQ(e.target.value)}
               placeholder="Search actions or keys, e.g. ctrl f"
-              className="min-w-0 flex-1 bg-transparent text-[12.5px] text-[#364658] outline-none placeholder:text-[#9CA3AF]"
+              className="min-w-0 flex-1 bg-transparent text-[12.5px] text-[color:var(--detail-text,#364658)] outline-none placeholder:text-[color:var(--detail-text-faint,#9CA3AF)]"
             />
-            {q && <button onClick={() => setQ('')} aria-label="Clear search" className="text-[#9CA3AF] hover:text-[#364658]"><X size={13} /></button>}
+            {q && <button onClick={() => setQ('')} aria-label="Clear search" className="text-[color:var(--detail-text-faint,#9CA3AF)] hover:text-[color:var(--detail-text,#364658)]"><X size={13} /></button>}
           </label>
           <UiSwitch ui={ui} onChange={setUi} />
-          <button onClick={() => setOpen(false)} aria-label="Close" className="flex size-8 flex-shrink-0 items-center justify-center rounded text-[#6B7280] transition-colors hover:bg-[#F3F4F6] hover:text-[#111827]"><X size={18} /></button>
+          <button onClick={() => setOpen(false)} aria-label="Close" className="flex size-8 flex-shrink-0 items-center justify-center rounded text-[color:var(--detail-text-secondary,#6B7280)] transition-colors hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)] hover:text-[color:var(--page-text-color,#111827)]"><X size={18} /></button>
         </header>
 
         <div className="flex min-h-0 flex-1">
           {/* Left — modules, then help */}
-          <nav className="flex w-[248px] flex-shrink-0 flex-col border-r border-[#EEF2F6] bg-[#FAFBFC]">
+          <nav className="flex w-[248px] flex-shrink-0 flex-col border-r border-[color:var(--detail-border-soft,#EEF2F6)] bg-[color:var(--detail-surface,#FAFBFC)]">
             <div className="min-h-0 flex-1 overflow-y-auto px-3 py-3">
-              <div className="px-2 pb-1.5 text-[10.5px] font-semibold uppercase tracking-wider text-[#98A2B3]">{results ? 'Matches by module' : 'Modules'}</div>
+              <div className="px-2 pb-1.5 text-[10.5px] font-semibold uppercase tracking-wider text-[color:var(--detail-text-faint,#98A2B3)]">{results ? 'Matches by module' : 'Modules'}</div>
               {modules.map((m) => {
                 const Icon = iconFor(m.id);
                 const n = results ? countFor(m.id) : rowCount(m);
@@ -570,43 +570,43 @@ export function GlobalShortcutsPanel({ page }: { page: Page }) {
                     /* Searching: a click scopes the results to this module (again = all). Otherwise it opens it. */
                     onClick={() => { if (results) setScope((s) => (s === m.id ? null : m.id)); else setSel(m.id); }}
                     className={`mb-0.5 flex w-full items-center gap-2.5 rounded px-2 py-[7px] text-left transition-colors ${
-                      active ? 'bg-[#EBF5FF] text-[#3D8BD0]' : none ? 'cursor-default text-[#475467] opacity-40' : 'text-[#475467] hover:bg-[#F1F4F8]'
+                      active ? 'bg-[color:var(--detail-pill-bg,#EBF5FF)] text-[color:var(--detail-accent,#3D8BD0)]' : none ? 'cursor-default text-[color:var(--detail-text-secondary,#475467)] opacity-40' : 'text-[color:var(--detail-text-secondary,#475467)] hover:bg-[color:var(--detail-segment-active-bg,#F1F4F8)]'
                     }`}
                   >
-                    <Icon size={15} className={`flex-shrink-0 ${active ? 'text-[#3D8BD0]' : 'text-[#7B8FA5]'}`} />
+                    <Icon size={15} className={`flex-shrink-0 ${active ? 'text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text-muted,#7B8FA5)]'}`} />
                     <span className="min-w-0 flex-1">
                       <span className={`block truncate text-[12.5px] ${active ? 'font-semibold' : 'font-medium'}`}>{m.name}</span>
                       {/* A second line, not a tag beside the name — a tag cut "Support Portal builder" to "Support Portal …". */}
-                      {hereIds.has(m.id) && m.id !== GLOBAL_ID && <span className="mt-px flex items-center gap-1 text-[10.5px] font-medium text-[#3D8BD0]"><span className="size-1.5 rounded-full bg-[#3D8BD0]" />You’re here</span>}
+                      {hereIds.has(m.id) && m.id !== GLOBAL_ID && <span className="mt-px flex items-center gap-1 text-[10.5px] font-medium text-[color:var(--detail-accent,#3D8BD0)]"><span className="size-1.5 rounded-full bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)]" />You’re here</span>}
                     </span>
-                    <span className={`flex-shrink-0 text-[11px] ${results && n ? 'rounded-full bg-[#FEF0C7] px-1.5 font-semibold text-[#92400E]' : 'text-[#98A2B3]'}`}>{n}</span>
+                    <span className={`flex-shrink-0 text-[11px] ${results && n ? 'rounded-full bg-[color:var(--detail-tag-warning-bg,#FEF0C7)] px-1.5 font-semibold text-[color:var(--detail-tag-warning-text,#92400E)]' : 'text-[color:var(--detail-text-faint,#98A2B3)]'}`}>{n}</span>
                   </button>
                 );
               })}
             </div>
 
-            <div className="flex-shrink-0 border-t border-[#EEF2F6] px-3 py-2.5">
+            <div className="flex-shrink-0 border-t border-[color:var(--detail-border-soft,#EEF2F6)] px-3 py-2.5">
               {HELP_LINKS.map(({ label, href, icon: Icon }) => (
                 <a key={label} href={href} target="_blank" rel="noreferrer"
-                  className="group flex items-center gap-2.5 rounded-md px-2 py-[6px] text-[12.5px] font-medium text-[#475467] transition-colors hover:bg-[#F1F4F8] hover:text-[#1E293B]">
-                  <Icon size={15} className="flex-shrink-0 text-[#7B8FA5]" />
+                  className="group flex items-center gap-2.5 rounded-md px-2 py-[6px] text-[12.5px] font-medium text-[color:var(--detail-text-secondary,#475467)] transition-colors hover:bg-[color:var(--detail-segment-active-bg,#F1F4F8)] hover:text-[color:var(--page-text-color,#1E293B)]">
+                  <Icon size={15} className="flex-shrink-0 text-[color:var(--detail-text-muted,#7B8FA5)]" />
                   <span className="flex-1">{label}</span>
-                  <ExternalLink size={12} className="text-[#B0BAC7] opacity-0 transition-opacity group-hover:opacity-100" />
+                  <ExternalLink size={12} className="text-[color:var(--input-placeholder-color,#B0BAC7)] opacity-0 transition-opacity group-hover:opacity-100" />
                 </a>
               ))}
               <button onClick={() => setPoliciesOpen((v) => !v)} aria-expanded={policiesOpen}
-                className="flex w-full items-center gap-2.5 rounded-md px-2 py-[6px] text-left text-[12.5px] font-medium text-[#475467] transition-colors hover:bg-[#F1F4F8] hover:text-[#1E293B]">
-                <Shield size={15} className="flex-shrink-0 text-[#7B8FA5]" />
+                className="flex w-full items-center gap-2.5 rounded-md px-2 py-[6px] text-left text-[12.5px] font-medium text-[color:var(--detail-text-secondary,#475467)] transition-colors hover:bg-[color:var(--detail-segment-active-bg,#F1F4F8)] hover:text-[color:var(--page-text-color,#1E293B)]">
+                <Shield size={15} className="flex-shrink-0 text-[color:var(--detail-text-muted,#7B8FA5)]" />
                 <span className="flex-1">Our policies</span>
-                <ChevronDown size={14} className={`text-[#98A2B3] transition-transform ${policiesOpen ? 'rotate-180' : ''}`} />
+                <ChevronDown size={14} className={`text-[color:var(--detail-text-faint,#98A2B3)] transition-transform ${policiesOpen ? 'rotate-180' : ''}`} />
               </button>
               {policiesOpen && (
-                <div className="ml-[17px] border-l border-[#E5E9F0] pl-2.5">
+                <div className="ml-[17px] border-l border-[color:var(--detail-border,#E5E9F0)] pl-2.5">
                   {POLICY_LINKS.map(({ label, href }) => (
                     <a key={label} href={href} target="_blank" rel="noreferrer"
-                      className="group flex items-center gap-2 rounded-md px-2 py-[5px] text-[12px] text-[#64748B] transition-colors hover:bg-[#F1F4F8] hover:text-[#1E293B]">
+                      className="group flex items-center gap-2 rounded-md px-2 py-[5px] text-[12px] text-[color:var(--detail-text-secondary,#64748B)] transition-colors hover:bg-[color:var(--detail-segment-active-bg,#F1F4F8)] hover:text-[color:var(--page-text-color,#1E293B)]">
                       <span className="flex-1">{label}</span>
-                      <ExternalLink size={11} className="text-[#B0BAC7] opacity-0 transition-opacity group-hover:opacity-100" />
+                      <ExternalLink size={11} className="text-[color:var(--input-placeholder-color,#B0BAC7)] opacity-0 transition-opacity group-hover:opacity-100" />
                     </a>
                   ))}
                 </div>
@@ -619,14 +619,14 @@ export function GlobalShortcutsPanel({ page }: { page: Page }) {
             {results ? (
               results.length ? (
                 <>
-                  <div className="mb-4 flex flex-wrap items-center gap-2 text-[12px] text-[#7B8FA5]">
+                  <div className="mb-4 flex flex-wrap items-center gap-2 text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">
                     <span>
                       {scope
                         ? <>{results[0].count} of {total} {total === 1 ? 'result' : 'results'} for “{q.trim()}”</>
                         : <>{total} {total === 1 ? 'result' : 'results'} for “{q.trim()}” in {matched!.length} {matched!.length === 1 ? 'module' : 'modules'}</>}
                     </span>
                     {scope && (
-                      <button onClick={() => setScope(null)} className="inline-flex h-6 items-center gap-1 rounded bg-[#EBF5FF] pl-2 pr-1 text-[11.5px] font-medium text-[#3D8BD0] hover:bg-[#DCEBFA]">
+                      <button onClick={() => setScope(null)} className="inline-flex h-6 items-center gap-1 rounded bg-[color:var(--detail-pill-bg,#EBF5FF)] pl-2 pr-1 text-[11.5px] font-medium text-[color:var(--page-link-color,#3D8BD0)] hover:bg-[color:var(--neutral-lighter,#DCEBFA)]">
                         Showing: {results[0].m.name}<X size={12} />
                       </button>
                     )}
@@ -637,16 +637,16 @@ export function GlobalShortcutsPanel({ page }: { page: Page }) {
                     const Icon = iconFor(m.id);
                     return (
                       <section key={m.id} className="mb-6">
-                        <header className="sticky -top-5 z-10 -mx-6 mb-2 flex items-center gap-2.5 border-b border-[#EEF2F6] bg-white px-6 py-2">
-                          <span className="flex size-7 flex-shrink-0 items-center justify-center rounded-md border border-[#E9EDF2] bg-white text-[#3D8BD0]"><Icon size={14} /></span>
-                          <h3 className="text-[13.5px] font-semibold text-[#111827]">{m.name}</h3>
-                          {hereIds.has(m.id) && m.id !== GLOBAL_ID && <span className="flex items-center gap-1 text-[11px] font-medium text-[#3D8BD0]"><span className="size-1.5 rounded-full bg-[#3D8BD0]" />You’re here</span>}
-                          <span className="ml-auto text-[11.5px] text-[#98A2B3]">{count} {count === 1 ? 'match' : 'matches'}</span>
+                        <header className="sticky -top-5 z-10 -mx-6 mb-2 flex items-center gap-2.5 border-b border-[color:var(--detail-border-soft,#EEF2F6)] bg-[color:var(--page-background-color,#fff)] px-6 py-2">
+                          <span className="flex size-7 flex-shrink-0 items-center justify-center rounded-md border border-[color:var(--detail-border-soft,#E9EDF2)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-accent,#3D8BD0)]"><Icon size={14} /></span>
+                          <h3 className="text-[13.5px] font-semibold text-[color:var(--page-text-color,#111827)]">{m.name}</h3>
+                          {hereIds.has(m.id) && m.id !== GLOBAL_ID && <span className="flex items-center gap-1 text-[11px] font-medium text-[color:var(--detail-accent,#3D8BD0)]"><span className="size-1.5 rounded-full bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)]" />You’re here</span>}
+                          <span className="ml-auto text-[11.5px] text-[color:var(--detail-text-faint,#98A2B3)]">{count} {count === 1 ? 'match' : 'matches'}</span>
                         </header>
                         {groups.map((g) => (
                           <div key={g.title} className="mb-3">
-                            <div className="px-1 pb-1 text-[10.5px] font-semibold uppercase tracking-wider text-[#98A2B3]">{g.title}</div>
-                            <div className="overflow-hidden rounded-lg border border-[#E9EDF2] bg-white">
+                            <div className="px-1 pb-1 text-[10.5px] font-semibold uppercase tracking-wider text-[color:var(--detail-text-faint,#98A2B3)]">{g.title}</div>
+                            <div className="overflow-hidden rounded-lg border border-[color:var(--detail-border-soft,#E9EDF2)] bg-[color:var(--page-background-color,#fff)]">
                               {g.hits.map(({ r, keyHit }) => <Row key={r.label + r.keys.join('')} r={r} q={term} hit={keyHit} />)}
                             </div>
                           </div>
@@ -657,18 +657,18 @@ export function GlobalShortcutsPanel({ page }: { page: Page }) {
                 </>
               ) : (
                 <div className="flex h-full flex-col items-center justify-center text-center">
-                  <span className="flex size-10 items-center justify-center rounded-full bg-[#F1F5F9] text-[#98A2B3]"><Search size={18} /></span>
-                  <p className="mt-3 text-[13px] font-medium text-[#364658]">No shortcut matches “{q.trim()}”</p>
-                  <p className="mt-1 text-[12px] text-[#7B8FA5]">Try a word from the action, like “select”, or a key, like “ctrl f”.</p>
+                  <span className="flex size-10 items-center justify-center rounded-full bg-[color:var(--detail-segment-active-bg,#F1F5F9)] text-[color:var(--detail-text-faint,#98A2B3)]"><Search size={18} /></span>
+                  <p className="mt-3 text-[13px] font-medium text-[color:var(--detail-text,#364658)]">No shortcut matches “{q.trim()}”</p>
+                  <p className="mt-1 text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">Try a word from the action, like “select”, or a key, like “ctrl f”.</p>
                 </div>
               )
             ) : (
               <>
                 <div className="mb-4 flex items-start gap-3">
-                  <span className="flex size-9 flex-shrink-0 items-center justify-center rounded-lg border border-[#E9EDF2] bg-white text-[#3D8BD0]"><CurIcon size={17} /></span>
+                  <span className="flex size-9 flex-shrink-0 items-center justify-center rounded-lg border border-[color:var(--detail-border-soft,#E9EDF2)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-accent,#3D8BD0)]"><CurIcon size={17} /></span>
                   <div className="min-w-0">
-                    <h3 className="text-[15px] font-semibold leading-tight text-[#111827]">{current.name}</h3>
-                    {current.where && <p className="mt-1 text-[12px] text-[#7B8FA5]">{current.where}</p>}
+                    <h3 className="text-[15px] font-semibold leading-tight text-[color:var(--page-text-color,#111827)]">{current.name}</h3>
+                    {current.where && <p className="mt-1 text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">{current.where}</p>}
                   </div>
                 </div>
                 <Groups groups={current.groups} />

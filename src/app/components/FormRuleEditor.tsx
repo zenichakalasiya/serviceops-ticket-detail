@@ -93,7 +93,7 @@ const VERB: Record<string, string> = {
 const EVENT_WORD: Record<string, string> = { 'On Field Change': 'is being filled', 'On Form Load': 'opens', 'On Form Submit': 'is submitted' };
 const EXEC_WORD: Record<string, string> = { 'On Create': 'a new request', 'On Edit': 'an existing request', 'On Create and Edit': 'new and existing requests' };
 const APPLIES_WORD: Record<string, string> = { Requesters: 'requesters', Technicians: 'technicians', 'All Users': 'all users' };
-const TONE = { when: '#3D8BD0', ifc: '#D97706', then: '#4D8A1A' };
+const TONE = { when: 'var(--detail-accent,#3D8BD0)', ifc: 'var(--orange-50,#D97706)', then: 'var(--lime-70,#4D8A1A)' };
 
 /* The rule editor — a full page, not a side drawer (the live product uses a drawer). A rule is a
  * small program (when → if → then) and a 520px drawer made every condition row wrap to three lines.
@@ -147,7 +147,7 @@ function Step({ icon, tone, badge, lead, rest, children }: {
     <section className="flex items-start gap-2.5">
       <span className="flex flex-shrink-0 items-center rounded-full p-1" style={{ backgroundColor: badge, color: tone }}>{icon}</span>
       <div className="flex min-w-0 flex-1 flex-col gap-2.5 py-0.5">
-        <h2 className="text-[13px] font-medium text-[#7B8FA5]"><span style={{ color: tone }}>{lead}</span> {rest}</h2>
+        <h2 className="text-[13px] font-medium text-[color:var(--detail-text-muted,#7B8FA5)]"><span style={{ color: tone }}>{lead}</span> {rest}</h2>
         {children}
       </div>
     </section>
@@ -156,13 +156,13 @@ function Step({ icon, tone, badge, lead, rest, children }: {
 
 /** The grey panel every step's body sits on — no border, 16px inside. */
 const Panel = ({ children, invalid }: { children: React.ReactNode; invalid?: boolean }) => (
-  <div className={`rounded-lg bg-[#F9FAFB] p-4 ${invalid ? 'ring-1 ring-[#FCA5A5]' : ''}`}>{children}</div>
+  <div className={`rounded-lg bg-[color:var(--detail-surface,#F9FAFB)] p-4 ${invalid ? 'ring-1 ring-[color:var(--red-30,#FCA5A5)]' : ''}`}>{children}</div>
 );
 
 /** The white bordered button with a plus — the empty-state CTA and "Add Condition Group". */
 function OutlineAdd({ children, onClick }: { children: React.ReactNode; onClick: () => void }) {
   return (
-    <button type="button" onClick={onClick} className="inline-flex items-center gap-1.5 rounded-md border border-[#DFE5ED] bg-white py-1.5 pl-2 pr-3 text-[12px] font-medium text-[#364658] transition-colors hover:bg-[#F9FAFB]">
+    <button type="button" onClick={onClick} className="inline-flex items-center gap-1.5 rounded-md border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] py-1.5 pl-2 pr-3 text-[12px] font-medium text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F9FAFB)]">
       <Plus size={16} strokeWidth={1.75} /> {children}
     </button>
   );
@@ -171,7 +171,7 @@ function OutlineAdd({ children, onClick }: { children: React.ReactNode; onClick:
 /** The quiet "(+) Add …" link-button inside a card. */
 function GhostAdd({ children, onClick }: { children: React.ReactNode; onClick: () => void }) {
   return (
-    <button type="button" onClick={onClick} className="inline-flex items-center gap-1 rounded-md py-1 pl-2 pr-3 text-[12px] font-medium text-[#364658] transition-colors hover:bg-[#EEF2F6]">
+    <button type="button" onClick={onClick} className="inline-flex items-center gap-1 rounded-md py-1 pl-2 pr-3 text-[12px] font-medium text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--detail-segment-active-bg,#EEF2F6)]">
       <Plus size={16} strokeWidth={1.75} /> {children}
     </button>
   );
@@ -181,8 +181,8 @@ function EmptyBlock({ title, text, cta, onClick }: { title: string; text: string
   return (
     <div className="flex flex-col items-center gap-3.5 pt-1 text-center">
       <div className="flex flex-col items-center gap-0.5">
-        <div className="text-[12px] font-medium leading-[18px] text-[#364658]">{title}</div>
-        <p className="max-w-[320px] text-[11px] leading-[18px] text-[#7B8FA5]">{text}</p>
+        <div className="text-[12px] font-medium leading-[18px] text-[color:var(--detail-text,#364658)]">{title}</div>
+        <p className="max-w-[320px] text-[11px] leading-[18px] text-[color:var(--detail-text-muted,#7B8FA5)]">{text}</p>
       </div>
       <OutlineAdd onClick={onClick}>{cta}</OutlineAdd>
     </div>
@@ -191,11 +191,11 @@ function EmptyBlock({ title, text, cta, onClick }: { title: string; text: string
 
 /** The two 24px hover boxes at the end of every row. */
 function RowTools({ onCopy, onDelete, copyTitle, deleteTitle }: { onCopy: () => void; onDelete: () => void; copyTitle: string; deleteTitle: string }) {
-  const box = 'flex size-6 items-center justify-center rounded-md text-[#7B8FA5] transition-colors';
+  const box = 'flex size-6 items-center justify-center rounded-md text-[color:var(--detail-text-muted,#7B8FA5)] transition-colors';
   return (
     <div className="flex flex-shrink-0 items-center gap-1">
-      <button type="button" onClick={onCopy} title={copyTitle} className={`${box} hover:bg-[#EEF2F6] hover:text-[#364658]`}><Copy size={13} /></button>
-      <button type="button" onClick={onDelete} title={deleteTitle} className={`${box} !text-[#F25C4E] hover:bg-[#FEF2F2]`}><Trash2 size={13} /></button>
+      <button type="button" onClick={onCopy} title={copyTitle} className={`${box} hover:bg-[color:var(--detail-segment-active-bg,#EEF2F6)] hover:text-[color:var(--detail-text,#364658)]`}><Copy size={13} /></button>
+      <button type="button" onClick={onDelete} title={deleteTitle} className={`${box} !text-[var(--red-50,#F25C4E)] hover:bg-[color:var(--detail-tag-danger-bg,#FEF2F2)]`}><Trash2 size={13} /></button>
     </div>
   );
 }
@@ -207,9 +207,9 @@ function JoinToggle({ value, onChange }: { value: 'And' | 'Or'; onChange: (v: 'A
       type="button"
       onClick={() => onChange(flip(value))}
       title={`Joined with ${value} — click to switch to ${flip(value)}`}
-      className="inline-flex h-[30px] items-center gap-1 rounded-md border border-[#DFE5ED] bg-white px-2 text-[12px] font-medium text-[#364658] transition-colors hover:border-[#CBD5E1]"
+      className="inline-flex h-[30px] items-center gap-1 rounded-md border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-2 text-[12px] font-medium text-[color:var(--detail-text,#364658)] transition-colors hover:border-[color:var(--detail-border,#CBD5E1)]"
     >
-      {value} <RefreshCcw size={10} className="text-[#7B8FA5]" />
+      {value} <RefreshCcw size={10} className="text-[color:var(--detail-text-muted,#7B8FA5)]" />
     </button>
   );
 }
@@ -460,7 +460,7 @@ export function FormRuleEditor({ rule, rules, fields, onCancel, onSave, onOpenRu
 
   // ── value control for a condition or a Set-value action ───────────────────
   const valueControl = (f: FormField | undefined, value: string[], onChange: (v: string[]) => void, invalid: boolean, placeholder = 'Value') => {
-    if (!f) return <div className="h-[30px] rounded-md border border-dashed border-[#DFE5ED] bg-white" />;
+    if (!f) return <div className="h-[30px] rounded-md border border-dashed border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)]" />;
     if (f.kind === 'user') {
       return <RuleSelect compact multi value={value} onChange={onChange} invalid={invalid} placeholder="Select people" searchable
         options={PEOPLE.map((p) => ({ value: p.name, label: p.name, avatar: { initials: p.initials, color: p.color } }))} />;
@@ -476,7 +476,7 @@ export function FormRuleEditor({ rule, rules, fields, onCancel, onSave, onOpenRu
         value={value[0] ?? ''}
         onChange={(e) => onChange([e.target.value])}
         placeholder={placeholder}
-        className={`${rowInputCls} truncate ${invalid ? '!border-[#F25C4E]' : ''}`}
+        className={`${rowInputCls} truncate ${invalid ? '!border-[var(--red-50,#F25C4E)]' : ''}`}
       />
     );
   };
@@ -571,13 +571,13 @@ export function FormRuleEditor({ rule, rules, fields, onCancel, onSave, onOpenRu
 
   const similarBanner = similar.length > 0 && !SUMMARY.includes(version) && version !== 'A' && !(version === 'H' && !rule && !hStarted) && (
     /* Said where the duplicate is made: the moment these conditions match another rule's. */
-    <div className="flex items-center gap-2.5 rounded-md border border-[#FDE68A] bg-[#FFFBEB] px-3 py-2">
-      <span className="size-1.5 flex-shrink-0 rounded-full bg-[#FBBF24]" />
-      <p className="min-w-0 flex-1 text-[12px] text-[#92400E]">
+    <div className="flex items-center gap-2.5 rounded-md border border-[color:var(--yellow-30,#FDE68A)] bg-[color:var(--detail-tag-warning-bg,#FFFBEB)] px-3 py-2">
+      <span className="size-1.5 flex-shrink-0 rounded-full bg-[color:var(--yellow-60-fill,#FBBF24)]" />
+      <p className="min-w-0 flex-1 text-[12px] text-[color:var(--detail-tag-warning-text,#92400E)]">
         <span className="font-medium">{similar.length} rule{similar.length > 1 ? 's' : ''} already use{similar.length > 1 ? '' : 's'} this trigger and these conditions</span>
         {' — '}{similar.slice(0, 2).map((s) => s.rule.name).join(', ')}{similar.length > 2 ? ' +' + (similar.length - 2) : ''}. Consider adding your actions there instead.
       </p>
-      <button type="button" onClick={reviewSimilar} className="flex-shrink-0 text-[12px] font-medium text-[#B45309] hover:underline">Review</button>
+      <button type="button" onClick={reviewSimilar} className="flex-shrink-0 text-[12px] font-medium text-[color:var(--detail-tag-warning-text,#B45309)] hover:underline">Review</button>
     </div>
   );
 
@@ -605,7 +605,7 @@ export function FormRuleEditor({ rule, rules, fields, onCancel, onSave, onOpenRu
             <div className="grid grid-cols-2 gap-4">
               <div>
                 <FieldLabel required>Name</FieldLabel>
-                <input value={draft.name} onChange={(e) => set({ name: e.target.value })} placeholder="Rule name" className={`${inputCls} ${err('name') ? '!border-[#F25C4E]' : ''}`} />
+                <input value={draft.name} onChange={(e) => set({ name: e.target.value })} placeholder="Rule name" className={`${inputCls} ${err('name') ? '!border-[var(--red-50,#F25C4E)]' : ''}`} />
                 <ErrorText>{err('name')}</ErrorText>
               </div>
               <div>
@@ -619,7 +619,7 @@ export function FormRuleEditor({ rule, rules, fields, onCancel, onSave, onOpenRu
               <textarea value={draft.description} onChange={(e) => set({ description: e.target.value })} placeholder="Description" className={`${inputCls} h-16 resize-y py-1.5 leading-[1.36]`} />
             </div>
             <div className="flex items-start gap-3">
-              <span className="flex h-6 items-center text-[12px] text-[#7B8FA5]">Add tag</span>
+              <span className="flex h-6 items-center text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">Add tag</span>
               <div className="flex-1">
                 <TagEditor tags={draft.tags} onChange={(tags) => set({ tags })} invalid={!!err('tags')} />
                 <ErrorText>{err('tags')}</ErrorText>
@@ -633,22 +633,22 @@ export function FormRuleEditor({ rule, rules, fields, onCancel, onSave, onOpenRu
   const appliesInWhen = ['A', 'V3', 'V4', 'B3', 'H1', 'H2', 'H3'].includes(version);
   const whenEl = (<>
             {/* WHEN */}
-            <Step icon={<History size={12} />} tone="#3D8BD0" badge="#E2EDF5" lead="When" rest="this rule should run and when it should execute">
+            <Step icon={<History size={12} />} tone="var(--detail-accent,#3D8BD0)" badge="#E2EDF5" lead="When" rest="this rule should run and when it should execute">
               <Panel>
                 <div className={appliesInWhen ? 'grid grid-cols-3 gap-4' : 'grid grid-cols-2 gap-4'}>
                   <div>
-                    <label className="mb-0.5 block text-[12px] text-[#7B8FA5]">Rule Event <span className="text-[#F25C4E]">*</span></label>
+                    <label className="mb-0.5 block text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">Rule Event <span className="text-[color:var(--red-50,#F25C4E)]">*</span></label>
                     <RuleSelect value={draft.event ? [draft.event] : []} onChange={([v]) => set({ event: v as FormRule['event'] })} options={EVENT_OPTIONS} placeholder="Choose an event" invalid={!!err('event')} />
                     <ErrorText>{err('event')}</ErrorText>
                   </div>
                   <div>
-                    <label className="mb-0.5 block text-[12px] text-[#7B8FA5]">Rule Execution On <span className="text-[#F25C4E]">*</span></label>
+                    <label className="mb-0.5 block text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">Rule Execution On <span className="text-[color:var(--red-50,#F25C4E)]">*</span></label>
                     <RuleSelect value={draft.execution ? [draft.execution] : []} onChange={([v]) => set({ execution: v as FormRule['execution'] })} options={EXECUTION_OPTIONS} placeholder="Create, edit or both" invalid={!!err('execution')} />
                     <ErrorText>{err('execution')}</ErrorText>
                   </div>
                   {appliesInWhen && (
                     <div>
-                      <label className="mb-0.5 block text-[12px] text-[#7B8FA5]">Rule Applicable For <span className="text-[#F25C4E]">*</span></label>
+                      <label className="mb-0.5 block text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">Rule Applicable For <span className="text-[color:var(--red-50,#F25C4E)]">*</span></label>
                       <RuleSelect value={draft.applies ? [draft.applies] : []} onChange={([v]) => set({ applies: v as FormRule['applies'] })} options={APPLIES_OPTIONS} placeholder="Choose people" invalid={!!err('applies')} />
                       <ErrorText>{err('applies')}</ErrorText>
                     </div>
@@ -656,18 +656,18 @@ export function FormRuleEditor({ rule, rules, fields, onCancel, onSave, onOpenRu
                 </div>
               </Panel>
               {!ready && (
-                <p className="text-[11px] text-[#7B8FA5]">Choose the event and where it executes — the conditions and actions open up once the rule knows when it runs.</p>
+                <p className="text-[11px] text-[color:var(--detail-text-muted,#7B8FA5)]">Choose the event and where it executes — the conditions and actions open up once the rule knows when it runs.</p>
               )}
             </Step>
 
   </>);
   /** WHO — a step like When, so the column starts on the same icon rail. */
   const whoEl = (
-    <Step icon={<Users size={12} />} tone="#7C5CC4" badge="#ECE6F7" lead="Who" rest="this rule applies to">
+    <Step icon={<Users size={12} />} tone="var(--indigo-60,#7C5CC4)" badge="var(--purple-10,#ECE6F7)" lead="Who" rest="this rule applies to">
       <Panel>
         <div className="grid grid-cols-2 gap-4">
           <div>
-            <label className="mb-0.5 block text-[12px] text-[#7B8FA5]">Rule Applicable For <span className="text-[#F25C4E]">*</span></label>
+            <label className="mb-0.5 block text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">Rule Applicable For <span className="text-[color:var(--red-50,#F25C4E)]">*</span></label>
             <RuleSelect value={draft.applies ? [draft.applies] : []} onChange={([v]) => set({ applies: v as FormRule['applies'] })} options={APPLIES_OPTIONS} placeholder="Choose people" invalid={!!err('applies')} />
             <ErrorText>{err('applies')}</ErrorText>
           </div>
@@ -683,31 +683,31 @@ export function FormRuleEditor({ rule, rules, fields, onCancel, onSave, onOpenRu
         <div className="flex flex-col gap-4">
           <div className={withApplies ? 'grid grid-cols-2 gap-4' : 'grid grid-cols-2 gap-4'}>
             <div>
-              <label className="mb-0.5 block text-[12px] text-[#7B8FA5]">Name <span className="text-[#F25C4E]">*</span></label>
-              <input value={draft.name} onChange={(e) => set({ name: e.target.value })} placeholder="Rule name" className={`${inputCls} ${err('name') ? '!border-[#F25C4E]' : ''}`} />
+              <label className="mb-0.5 block text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">Name <span className="text-[color:var(--red-50,#F25C4E)]">*</span></label>
+              <input value={draft.name} onChange={(e) => set({ name: e.target.value })} placeholder="Rule name" className={`${inputCls} ${err('name') ? '!border-[var(--red-50,#F25C4E)]' : ''}`} />
               <ErrorText>{err('name')}</ErrorText>
             </div>
             {!withApplies && (
               <div>
-                <label className="mb-0.5 block text-[12px] text-[#7B8FA5]">Tags</label>
+                <label className="mb-0.5 block text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">Tags</label>
                 <div className="flex min-h-8 items-center"><TagEditor tags={draft.tags} onChange={(tags) => set({ tags })} invalid={!!err('tags')} /></div>
                 <ErrorText>{err('tags')}</ErrorText>
               </div>
             )}
             {withApplies && (
               <div>
-                <label className="mb-0.5 block text-[12px] text-[#7B8FA5]">Rule Applicable For <span className="text-[#F25C4E]">*</span></label>
+                <label className="mb-0.5 block text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">Rule Applicable For <span className="text-[color:var(--red-50,#F25C4E)]">*</span></label>
                 <RuleSelect value={draft.applies ? [draft.applies] : []} onChange={([v]) => set({ applies: v as FormRule['applies'] })} options={APPLIES_OPTIONS} placeholder="Choose people" invalid={!!err('applies')} />
                 <ErrorText>{err('applies')}</ErrorText>
               </div>
             )}
           </div>
           <div>
-            <label className="mb-0.5 block text-[12px] text-[#7B8FA5]">Description</label>
-            <textarea value={draft.description} onChange={(e) => set({ description: e.target.value })} placeholder="Description" className={`${inputCls} h-16 resize-y bg-white py-1.5 leading-[1.36]`} />
+            <label className="mb-0.5 block text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">Description</label>
+            <textarea value={draft.description} onChange={(e) => set({ description: e.target.value })} placeholder="Description" className={`${inputCls} h-16 resize-y bg-[color:var(--page-background-color,#fff)] py-1.5 leading-[1.36]`} />
           </div>
           {withApplies && <div>
-            <label className="mb-0.5 block text-[12px] text-[#7B8FA5]">Tags</label>
+            <label className="mb-0.5 block text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">Tags</label>
             <TagEditor tags={draft.tags} onChange={(tags) => set({ tags })} invalid={!!err('tags')} />
             <ErrorText>{err('tags')}</ErrorText>
           </div>}
@@ -718,7 +718,7 @@ export function FormRuleEditor({ rule, rules, fields, onCancel, onSave, onOpenRu
   );
   const checkEl = (<>
                 {/* CHECK IF */}
-                <Step icon={<Split size={14} className="rotate-180" />} tone="#F58518" badge="rgba(245,133,24,0.1)" lead="Check if" rest="these conditions match">
+                <Step icon={<Split size={14} className="rotate-180" />} tone="var(--orange-50,#F58518)" badge="rgba(245,133,24,0.1)" lead="Check if" rest="these conditions match">
                   <Panel invalid={!!err('conditions')}>
                     {draft.groups.length === 0 ? (
                       <EmptyBlock title="No conditions yet" cta="Add Condition"
@@ -734,15 +734,15 @@ export function FormRuleEditor({ rule, rules, fields, onCancel, onSave, onOpenRu
                                 {gi > 0 && (
                                   /* Groups hang off a dashed spine with their connector on it. */
                                   <div className="relative h-16 w-[54px]">
-                                    <span className="absolute bottom-0 left-[24px] top-0 border-l border-[#A5BAD0]" />
+                                    <span className="absolute bottom-0 left-[24px] top-0 border-l border-[color:var(--border-color-hover,#A5BAD0)]" />
                                     <div className="absolute left-0 top-1/2 -translate-y-1/2">
                                       <JoinToggle value={grp.join} onChange={(v) => setGroups((gs) => gs.map((g) => (g.id === grp.id ? { ...g, join: v } : g)))} />
                                     </div>
                                   </div>
                                 )}
                                 <div className="flex flex-col gap-1.5">
-                                  <span className="w-fit rounded-xl bg-[#EEF2F6] px-2 py-1 text-[10px] font-medium leading-[15px] text-[#7B8FA5]">Condition group {gi + 1}</span>
-                                  <div className="flex flex-col gap-3 rounded-lg bg-white pb-2 pl-3 pr-2 pt-3">
+                                  <span className="w-fit rounded-xl bg-[color:var(--detail-segment-active-bg,#EEF2F6)] px-2 py-1 text-[10px] font-medium leading-[15px] text-[color:var(--detail-text-muted,#7B8FA5)]">Condition group {gi + 1}</span>
+                                  <div className="flex flex-col gap-3 rounded-lg bg-[color:var(--page-background-color,#fff)] pb-2 pl-3 pr-2 pt-3">
                                     {grp.conditions.map((c, ci) => {
                                       const f = fieldById(c.fieldId);
                                       const bad = tried && condIncomplete(c);
@@ -752,11 +752,11 @@ export function FormRuleEditor({ rule, rules, fields, onCancel, onSave, onOpenRu
                                           <div className="flex min-w-0 flex-1 items-center gap-2">
                                             <div className="w-[54px] flex-shrink-0">
                                               {ci === 0 ? (
-                                                <span className="flex h-[30px] items-center justify-center text-[12px] font-medium text-[#7B8FA5]">Where</span>
+                                                <span className="flex h-[30px] items-center justify-center text-[12px] font-medium text-[color:var(--detail-text-muted,#7B8FA5)]">Where</span>
                                               ) : ci === 1 ? (
                                                 <JoinToggle value={join} onChange={(v) => setGroupJoin(grp.id, v)} />
                                               ) : (
-                                                <span className="flex h-[30px] items-center justify-center rounded-md bg-[rgba(123,143,165,0.12)] px-2 text-[12px] font-medium text-[#7B8FA5]">{join}</span>
+                                                <span className="flex h-[30px] items-center justify-center rounded-md bg-[rgba(123,143,165,0.12)] px-2 text-[12px] font-medium text-[color:var(--detail-text-muted,#7B8FA5)]">{join}</span>
                                               )}
                                             </div>
                                             <div className="w-[120px] flex-shrink-0">
@@ -771,7 +771,7 @@ export function FormRuleEditor({ rule, rules, fields, onCancel, onSave, onOpenRu
                                             <div className="min-w-0 flex-1">
                                               {needsValue || !f
                                                 ? valueControl(f, c.value, (value) => patchCond(grp.id, c.id, { value }), bad && needsValue && c.value.filter(Boolean).length === 0)
-                                                : <span className="flex h-[30px] items-center px-1 text-[12px] text-[#7B8FA5]">No value needed</span>}
+                                                : <span className="flex h-[30px] items-center px-1 text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">No value needed</span>}
                                             </div>
                                           </div>
                                           <RowTools copyTitle="Duplicate condition" deleteTitle="Remove condition" onCopy={() => copyCond(grp.id, c.id)} onDelete={() => removeCond(grp.id, c.id)} />
@@ -781,8 +781,8 @@ export function FormRuleEditor({ rule, rules, fields, onCancel, onSave, onOpenRu
                                     <div className="flex items-center justify-between">
                                       <GhostAdd onClick={() => addCond(grp.id)}>Add Condition</GhostAdd>
                                       <div className="flex items-center gap-3 pr-1 text-[12px]">
-                                        <button type="button" onClick={() => duplicateGroup(grp.id)} className="text-[12px] text-[#3D8BD0] hover:underline">Duplicate group</button>
-                                        <button type="button" onClick={() => setGroups((gs) => gs.filter((g) => g.id !== grp.id))} className="text-[12px] text-[#F25C4E] hover:underline">Remove group</button>
+                                        <button type="button" onClick={() => duplicateGroup(grp.id)} className="text-[12px] text-[color:var(--page-link-color,#3D8BD0)] hover:underline">Duplicate group</button>
+                                        <button type="button" onClick={() => setGroups((gs) => gs.filter((g) => g.id !== grp.id))} className="text-[12px] text-[color:var(--red-50,#F25C4E)] hover:underline">Remove group</button>
                                       </div>
                                     </div>
                                   </div>
@@ -802,13 +802,13 @@ export function FormRuleEditor({ rule, rules, fields, onCancel, onSave, onOpenRu
   </>);
   const thenEl = (<>
                 {/* THEN */}
-                <Step icon={<Workflow size={14} />} tone="#89C540" badge="#F3F9EC" lead="Then" rest="choose what the rule should do">
+                <Step icon={<Workflow size={14} />} tone="var(--lime-50,#89C540)" badge="var(--detail-tag-success-bg,#F3F9EC)" lead="Then" rest="choose what the rule should do">
                   <Panel invalid={!!err('actions')}>
                     {draft.actions.length === 0 ? (
                       <EmptyBlock title="No actions yet" cta="Add Action" text="Add an action to define what this rule does when it runs."
                         onClick={() => setActions(() => [blankAction()])} />
                     ) : (
-                      <div className="flex flex-col items-start gap-3 rounded-lg bg-white pb-2 pl-3 pr-2 pt-3">
+                      <div className="flex flex-col items-start gap-3 rounded-lg bg-[color:var(--page-background-color,#fff)] pb-2 pl-3 pr-2 pt-3">
                         {draft.actions.map((act) => {
                           const bad = tried && actionIncomplete(act);
                           const single = act.type === 'Set value';
@@ -820,7 +820,7 @@ export function FormRuleEditor({ rule, rules, fields, onCancel, onSave, onOpenRu
                           const rowWarn = clashes.length > 0 && (SUMMARY.includes(version) || version === 'A') && version !== 'EG';
                           const clashFields = [...new Set(clashes.map((x) => x.fieldId))];
                           return (
-                            <div key={act.id} data-action-row={act.id} className={'-mx-1.5 w-[calc(100%+12px)] rounded-md px-1.5 py-1 transition-colors ' + (lit ? 'bg-[#FEF2F2] ring-1 ring-[#FCA5A5]' : rowWarn ? 'bg-[#FEF3F2]' : '')}>
+                            <div key={act.id} data-action-row={act.id} className={'-mx-1.5 w-[calc(100%+12px)] rounded-md px-1.5 py-1 transition-colors ' + (lit ? 'bg-[color:var(--detail-tag-danger-bg,#FEF2F2)] ring-1 ring-[color:var(--red-30,#FCA5A5)]' : rowWarn ? 'bg-[color:var(--detail-tag-danger-bg,#FEF3F2)]' : '')}>
                             <div className="flex w-full items-center gap-1.5">
                               <div className="flex min-w-0 flex-1 items-center gap-2">
                                 <div className="w-[120px] flex-shrink-0">
@@ -851,21 +851,21 @@ export function FormRuleEditor({ rule, rules, fields, onCancel, onSave, onOpenRu
                                 <HoverCard openDelay={120} closeDelay={150}>
                                   <HoverCardTrigger asChild>
                                     <button type="button" onClick={() => focusConflict(clashFields[0])} aria-label="Conflicts on this action"
-                                      className="flex size-7 flex-shrink-0 items-center justify-center rounded text-[#D92D20] transition-colors hover:bg-[#FEF2F2]">
+                                      className="flex size-7 flex-shrink-0 items-center justify-center rounded text-[color:var(--detail-tag-danger-text,#D92D20)] transition-colors hover:bg-[color:var(--detail-tag-danger-bg,#FEF2F2)]">
                                       <AlertTriangle size={16} />
                                     </button>
                                   </HoverCardTrigger>
                                   <HoverCardContent side="top" align="end" className="z-[10050] w-[280px] p-3">
-                                    <div className="text-[13px] font-semibold text-[#B42318]">{clashes.length} conflict{clashes.length === 1 ? '' : 's'} on this action</div>
+                                    <div className="text-[13px] font-semibold text-[color:var(--detail-tag-danger-text,#B42318)]">{clashes.length} conflict{clashes.length === 1 ? '' : 's'} on this action</div>
                                     <ul className="mt-1.5 flex flex-col gap-1">
                                       {clashFields.map((f) => (
                                         <li key={f}>
                                           <button type="button" onClick={() => focusConflict(f)}
-                                            className="flex w-full items-center gap-2 rounded px-1.5 py-1 text-left text-[12px] text-[#364658] transition-colors hover:bg-[#F5F7FA]">
-                                            <span className="size-1.5 flex-shrink-0 rounded-full bg-[#F04438]" />
+                                            className="flex w-full items-center gap-2 rounded px-1.5 py-1 text-left text-[12px] text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]">
+                                            <span className="size-1.5 flex-shrink-0 rounded-full bg-[color:var(--red-60-fill,#F04438)]" />
                                             <span className="min-w-0 flex-1 truncate">{fieldById(f)?.label ?? f}</span>
-                                            <span className="text-[11px] text-[#7B8FA5]">{clashes.filter((x) => x.fieldId === f).length} rule{clashes.filter((x) => x.fieldId === f).length === 1 ? '' : 's'}</span>
-                                            <ArrowUpRight size={12} className="text-[#3D8BD0]" />
+                                            <span className="text-[11px] text-[color:var(--detail-text-muted,#7B8FA5)]">{clashes.filter((x) => x.fieldId === f).length} rule{clashes.filter((x) => x.fieldId === f).length === 1 ? '' : 's'}</span>
+                                            <ArrowUpRight size={12} className="text-[color:var(--detail-accent,#3D8BD0)]" />
                                           </button>
                                         </li>
                                       ))}
@@ -882,8 +882,8 @@ export function FormRuleEditor({ rule, rules, fields, onCancel, onSave, onOpenRu
                                   <div key={x.key} className="flex items-center gap-1.5 text-[11px] leading-4">
                                     <span className="size-1.5 flex-shrink-0 rounded-full" style={{ backgroundColor: KIND_TONE[x.kind].fg }} />
                                     <span className="font-medium" style={{ color: KIND_TONE[x.kind].fg }}>{x.kind}</span>
-                                    <span className="min-w-0 truncate text-[#64748B]">— {x.other.name}: {x.theirs.charAt(0).toLowerCase() + x.theirs.slice(1)}</span>
-                                    <button type="button" onClick={() => showCheck('conflicts')} className="flex-shrink-0 text-[11px] font-medium text-[#3D8BD0] hover:underline">Details</button>
+                                    <span className="min-w-0 truncate text-[color:var(--detail-text-secondary,#64748B)]">— {x.other.name}: {x.theirs.charAt(0).toLowerCase() + x.theirs.slice(1)}</span>
+                                    <button type="button" onClick={() => showCheck('conflicts')} className="flex-shrink-0 text-[11px] font-medium text-[color:var(--page-link-color,#3D8BD0)] hover:underline">Details</button>
                                   </div>
                                 ))}
                               </div>
@@ -904,9 +904,9 @@ export function FormRuleEditor({ rule, rules, fields, onCancel, onSave, onOpenRu
                 <div className="flex items-start gap-2.5">
                   <span className="w-6 flex-shrink-0" />
                   <div className="flex min-w-0 flex-1 flex-col gap-1.5">
-                    <div className="text-[10px] font-medium text-[#7B8FA5]">Advanced behavior for this block</div>
-                    <div className="flex items-start gap-1 rounded-lg bg-[#F9FAFB] p-3">
-                      <div className="flex min-w-0 flex-1 flex-col gap-1 leading-[1.36] text-[#364658]">
+                    <div className="text-[10px] font-medium text-[color:var(--detail-text-muted,#7B8FA5)]">Advanced behavior for this block</div>
+                    <div className="flex items-start gap-1 rounded-lg bg-[color:var(--detail-surface,#F9FAFB)] p-3">
+                      <div className="flex min-w-0 flex-1 flex-col gap-1 leading-[1.36] text-[color:var(--detail-text,#364658)]">
                         <p className="text-[13px] font-medium">Reverse when the condition is no longer true</p>
                         <p className="text-[11px] opacity-60">
                           {draft.groups.length
@@ -932,7 +932,7 @@ export function FormRuleEditor({ rule, rules, fields, onCancel, onSave, onOpenRu
   );
 
   const badge = (n: number, tone: 'red' | 'amber') => (
-    <span className={`min-w-[20px] rounded-full px-1.5 text-center text-[11px] font-semibold leading-5 ${n === 0 ? 'bg-[#EEF2F6] text-[#98A2B3]' : tone === 'red' ? 'bg-[#FEE2E2] text-[#DC2626]' : 'bg-[#FEF3C7] text-[#B45309]'}`}>{n}</span>
+    <span className={`min-w-[20px] rounded-full px-1.5 text-center text-[11px] font-semibold leading-5 ${n === 0 ? 'bg-[color:var(--detail-segment-active-bg,#EEF2F6)] text-[color:var(--detail-text-faint,#98A2B3)]' : tone === 'red' ? 'bg-[color:var(--detail-tag-danger-bg,#FEE2E2)] text-[color:var(--detail-tag-danger-text,#DC2626)]' : 'bg-[color:var(--detail-tag-warning-bg,#FEF3C7)] text-[color:var(--detail-tag-warning-text,#B45309)]'}`}>{n}</span>
   );
 
   /** A strip count with an instant tooltip naming the rules behind it. */
@@ -941,8 +941,8 @@ export function FormRuleEditor({ rule, rules, fields, onCancel, onSave, onOpenRu
       <Tooltip delayDuration={0}>
         <TooltipTrigger asChild><span>{node}</span></TooltipTrigger>
         <TooltipContent side="left" className="text-wrap">
-          <div className="mb-1 text-[11px] text-white/70">{title}</div>
-          <ul className="space-y-1 text-xs">{names.map((t) => <li key={t} className="flex items-start gap-2"><span className="mt-[5px] size-1.5 flex-shrink-0 rounded-full bg-white/70" />{t}</li>)}</ul>
+          <div className="mb-1 text-[11px] text-[color:var(--on-fill,#fff)]/70">{title}</div>
+          <ul className="space-y-1 text-xs">{names.map((t) => <li key={t} className="flex items-start gap-2"><span className="mt-[5px] size-1.5 flex-shrink-0 rounded-full bg-[color:var(--page-background-color,#fff)]/70" />{t}</li>)}</ul>
         </TooltipContent>
       </Tooltip>
     ) : <span>{node}</span>
@@ -953,10 +953,10 @@ export function FormRuleEditor({ rule, rules, fields, onCancel, onSave, onOpenRu
       type="button"
       onClick={() => openRail()}
       aria-label="Open the rule check — conflicts and similar rules"
-      className={`flex w-9 flex-shrink-0 flex-col items-center gap-3 border-l border-[#DFE5ED] bg-[#F9FAFB] py-3 transition-colors hover:bg-[#F1F5F9] ${pulse ? 'animate-pulse' : ''}`}
+      className={`flex w-9 flex-shrink-0 flex-col items-center gap-3 border-l border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--detail-surface,#F9FAFB)] py-3 transition-colors hover:bg-[color:var(--detail-segment-active-bg,#F1F5F9)] ${pulse ? 'animate-pulse' : ''}`}
     >
-      <ChevronsLeft size={16} className="text-[#7B8FA5]" />
-      <span className="rotate-180 text-[12px] font-medium text-[#364658] [writing-mode:vertical-rl]">Rule check</span>
+      <ChevronsLeft size={16} className="text-[color:var(--detail-text-muted,#7B8FA5)]" />
+      <span className="rotate-180 text-[12px] font-medium text-[color:var(--detail-text,#364658)] [writing-mode:vertical-rl]">Rule check</span>
       {ready && (<>{stripTip('Conflicting rules', [...new Set(conflicts.map((x) => x.other.name))], badge(conflicts.length, 'red'))}{stripTip('Similar rules', similar.map((s) => s.rule.name), badge(similar.length, 'amber'))}</>)}
     </button>
   );
@@ -972,7 +972,7 @@ export function FormRuleEditor({ rule, rules, fields, onCancel, onSave, onOpenRu
       )}
       {narrow && overlayOpen && (
         <>
-          <div className="absolute inset-0 z-20 bg-[#0F172A]/10" onClick={closeRail} />
+          <div className="absolute inset-0 z-20 bg-[color:var(--tooltip-background-color,#0F172A)]/10" onClick={closeRail} />
           <div className="absolute bottom-0 right-0 top-0 z-30 shadow-[-8px_0_24px_rgba(15,23,42,0.12)]" style={{ width: Math.min(railW, 440) }}>
             <FormRuleInsights {...railProps} guide={version === 'A' ? guideEl : undefined} onCollapse={closeRail} />
           </div>
@@ -986,14 +986,14 @@ export function FormRuleEditor({ rule, rules, fields, onCancel, onSave, onOpenRu
 
   /** A's resizable rail, for the layouts that keep the rule check beside the builder. */
   const sideRail = (content: React.ReactNode) => (
-    <div className="relative flex flex-shrink-0 border-l border-[#DFE5ED]" style={{ width: railW }}>
+    <div className="relative flex flex-shrink-0 border-l border-[color:var(--detail-border,#DFE5ED)]" style={{ width: railW }}>
       <div
         onMouseDown={startResize}
         onDoubleClick={() => { setRailW(RAIL_DEFAULT); store.set('formRuleRailW', String(RAIL_DEFAULT)); }}
         title="Drag to resize · double-click to reset"
         className="group absolute -left-1 bottom-0 top-0 z-10 flex w-2 cursor-col-resize justify-center"
       >
-        <span className="h-full w-0.5 transition-colors group-hover:bg-[#3D8BD0]" />
+        <span className="h-full w-0.5 transition-colors group-hover:bg-[color:var(--primary-button-hover-bg,#3D8BD0)] group-hover:[--on-fill:var(--primary-button-text,#fff)]" />
       </div>
       <div className="flex min-w-0 flex-1 flex-col">{content}</div>
     </div>
@@ -1009,7 +1009,7 @@ export function FormRuleEditor({ rule, rules, fields, onCancel, onSave, onOpenRu
     <div className="mx-auto flex max-w-[880px] flex-col gap-6 p-4 pb-8 pt-5">
       {detailsStep(!appliesInWhen, (
         <div>
-          <button type="button" onClick={next} className="rounded-md bg-[#3D8BD0] px-3 py-1.5 text-[12px] font-medium text-white hover:bg-[#3478B5]">Next: Build the rule</button>
+          <button type="button" onClick={next} className="rounded-md bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] px-3 py-1.5 text-[12px] font-medium text-[color:var(--on-fill,#fff)] hover:bg-[color:var(--primary-button-hover-bg,#3478B5)] hover:[--on-fill:var(--primary-button-text,#fff)]">Next: Build the rule</button>
         </div>
       ))}
     </div>
@@ -1019,7 +1019,7 @@ export function FormRuleEditor({ rule, rules, fields, onCancel, onSave, onOpenRu
      a similar rule is guidance in another. The cards ride at the top of the builder. */
   const relBody = (
     <div className="min-h-0 flex-1 overflow-y-auto">
-      <div className="sticky top-0 z-20 bg-white">
+      <div className="sticky top-0 z-20 bg-[color:var(--page-background-color,#fff)]">
         <div className="mx-auto max-w-[880px] px-4 pb-1 pt-4">
           <RelatedSummaryCards ready={ready} conflicts={conflicts} similar={similar}
             onOpenConflicts={() => setRelOpen('conflicts')} onOpenSimilar={() => setRelOpen('similar')} />
@@ -1092,34 +1092,34 @@ export function FormRuleEditor({ rule, rules, fields, onCancel, onSave, onOpenRu
       <div className="grid max-w-[1180px] grid-cols-[minmax(0,1fr)_360px] items-start gap-6 p-4 pt-5">
         <div className="flex flex-col gap-6">
           <div>
-            <h2 className="text-[14px] font-medium text-[#364658]">Start with what triggers the rule</h2>
-            <p className="mt-0.5 text-[12px] leading-[1.6] text-[#7B8FA5]">Choose when it runs and what it checks. Rules that already do the same show on the right, so you can extend one instead of creating a duplicate.</p>
+            <h2 className="text-[14px] font-medium text-[color:var(--detail-text,#364658)]">Start with what triggers the rule</h2>
+            <p className="mt-0.5 text-[12px] leading-[1.6] text-[color:var(--detail-text-muted,#7B8FA5)]">Choose when it runs and what it checks. Rules that already do the same show on the right, so you can extend one instead of creating a duplicate.</p>
           </div>
           {whenEl}
           {ready && checkEl}
         </div>
-        <aside className="sticky top-0 rounded-lg border border-[#DFE5ED] bg-white">
-          <div className="border-b border-[#EEF2F6] px-4 py-3">
-            <div className="text-[13px] font-medium text-[#364658]">Rules that already do this</div>
-            <p className="text-[11px] text-[#7B8FA5]">Same event, overlapping create/edit, same conditions</p>
+        <aside className="sticky top-0 rounded-lg border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)]">
+          <div className="border-b border-[color:var(--detail-border-soft,#EEF2F6)] px-4 py-3">
+            <div className="text-[13px] font-medium text-[color:var(--detail-text,#364658)]">Rules that already do this</div>
+            <p className="text-[11px] text-[color:var(--detail-text-muted,#7B8FA5)]">Same event, overlapping create/edit, same conditions</p>
           </div>
           <div className="max-h-[calc(100vh-330px)] overflow-y-auto p-3">
             {!ready ? (
-              <p className="px-1 py-6 text-center text-[12px] text-[#7B8FA5]">Choose the event and where it executes first.</p>
+              <p className="px-1 py-6 text-center text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">Choose the event and where it executes first.</p>
             ) : conditionLines.length === 0 ? (
-              <p className="px-1 py-6 text-center text-[12px] leading-[1.6] text-[#7B8FA5]">Add a condition — rules are matched on their trigger and conditions together.</p>
+              <p className="px-1 py-6 text-center text-[12px] leading-[1.6] text-[color:var(--detail-text-muted,#7B8FA5)]">Add a condition — rules are matched on their trigger and conditions together.</p>
             ) : similar.length === 0 ? (
-              <p className="px-1 py-6 text-center text-[12px] leading-[1.6] text-[#7B8FA5]">Nothing does this yet — this is a genuinely new rule.</p>
+              <p className="px-1 py-6 text-center text-[12px] leading-[1.6] text-[color:var(--detail-text-muted,#7B8FA5)]">Nothing does this yet — this is a genuinely new rule.</p>
             ) : (
               <div className="flex flex-col gap-2.5">
                 {similar.map((s) => (
-                  <div key={s.rule.id} className="rounded-lg bg-[#F9FAFB] p-3">
-                    <div className="truncate text-[12px] font-semibold text-[#364658]">{s.rule.name}</div>
-                    <div className="mt-0.5 text-[11px] text-[#7B8FA5]">{s.rule.applies} · {s.rule.execution}{s.rule.enabled ? '' : ' · Disabled'}</div>
+                  <div key={s.rule.id} className="rounded-lg bg-[color:var(--detail-surface,#F9FAFB)] p-3">
+                    <div className="truncate text-[12px] font-semibold text-[color:var(--detail-text,#364658)]">{s.rule.name}</div>
+                    <div className="mt-0.5 text-[11px] text-[color:var(--detail-text-muted,#7B8FA5)]">{s.rule.applies} · {s.rule.execution}{s.rule.enabled ? '' : ' · Disabled'}</div>
                     <ul className="mt-2 space-y-0.5">
-                      {[...s.common, ...s.others].slice(0, 4).map((t) => <li key={t} className="text-[12px] text-[#64748B]">• {t}</li>)}
+                      {[...s.common, ...s.others].slice(0, 4).map((t) => <li key={t} className="text-[12px] text-[color:var(--detail-text-secondary,#64748B)]">• {t}</li>)}
                     </ul>
-                    <button type="button" onClick={() => openOther(s.rule.id)} className="mt-2.5 inline-flex h-7 items-center gap-1 rounded-md border border-[#DFE5ED] bg-white px-2.5 text-[12px] font-medium text-[#3D8BD0] transition-colors hover:bg-[#EBF5FF]">
+                    <button type="button" onClick={() => openOther(s.rule.id)} className="mt-2.5 inline-flex h-7 items-center gap-1 rounded-md border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-2.5 text-[12px] font-medium text-[color:var(--page-link-color,#3D8BD0)] transition-colors hover:bg-[color:var(--detail-pill-bg,#EBF5FF)]">
                       Add to this rule <ArrowUpRight size={12} />
                     </button>
                   </div>
@@ -1127,9 +1127,9 @@ export function FormRuleEditor({ rule, rules, fields, onCancel, onSave, onOpenRu
               </div>
             )}
           </div>
-          <div className="border-t border-[#EEF2F6] p-3">
+          <div className="border-t border-[color:var(--detail-border-soft,#EEF2F6)] p-3">
             <button type="button" disabled={!ready} onClick={() => setHStarted(true)}
-              className="h-8 w-full rounded-md bg-[#3D8BD0] text-[12px] font-medium text-white transition-colors hover:bg-[#3478B5] disabled:cursor-not-allowed disabled:opacity-50">
+              className="h-8 w-full rounded-md bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] text-[12px] font-medium text-[color:var(--on-fill,#fff)] transition-colors hover:bg-[color:var(--primary-button-hover-bg,#3478B5)] hover:[--on-fill:var(--primary-button-text,#fff)] disabled:cursor-not-allowed disabled:opacity-50">
               {similar.length ? 'Create a new rule anyway' : 'Continue to actions'}
             </button>
           </div>
@@ -1146,7 +1146,7 @@ export function FormRuleEditor({ rule, rules, fields, onCancel, onSave, onOpenRu
           <div className="flex flex-col gap-3.5 px-4 pb-4 pt-1">
             <div>
               <FieldLabel required>Name</FieldLabel>
-              <input value={draft.name} onChange={(e) => set({ name: e.target.value })} placeholder="Rule name" className={`${inputCls} ${err('name') ? '!border-[#F25C4E]' : ''}`} />
+              <input value={draft.name} onChange={(e) => set({ name: e.target.value })} placeholder="Rule name" className={`${inputCls} ${err('name') ? '!border-[var(--red-50,#F25C4E)]' : ''}`} />
               <ErrorText>{err('name')}</ErrorText>
             </div>
             <div>
@@ -1171,7 +1171,7 @@ export function FormRuleEditor({ rule, rules, fields, onCancel, onSave, onOpenRu
     <div className="flex flex-col gap-3.5 px-4 pb-4 pt-1">
       <div>
         <FieldLabel required>Name</FieldLabel>
-        <input value={draft.name} onChange={(e) => set({ name: e.target.value })} placeholder="Rule name" className={`${inputCls} ${err('name') ? '!border-[#F25C4E]' : ''}`} />
+        <input value={draft.name} onChange={(e) => set({ name: e.target.value })} placeholder="Rule name" className={`${inputCls} ${err('name') ? '!border-[var(--red-50,#F25C4E)]' : ''}`} />
         <ErrorText>{err('name')}</ErrorText>
       </div>
       <div>
@@ -1188,13 +1188,13 @@ export function FormRuleEditor({ rule, rules, fields, onCancel, onSave, onOpenRu
   const detailsPanel = sideRail(
     <>
       {/* Two tabs, the product's inline tab treatment. A new conflict turns it to Rule check. */}
-      <div className="flex flex-shrink-0 gap-2.5 border-b border-[#DFE5ED] px-4">
+      <div className="flex flex-shrink-0 gap-2.5 border-b border-[color:var(--detail-border,#DFE5ED)] px-4">
         {([['details', 'Rule details'], ['check', 'Rule check']] as const).map(([id, label]) => (
           <button key={id} type="button" onClick={() => setITab(id)}
-            className={`flex items-center gap-1.5 whitespace-nowrap border-b-2 px-2 py-2.5 text-[13px] font-medium transition-colors ${iTab === id ? 'border-[#3D8BD0] text-[#3D8BD0]' : 'border-transparent text-[#6b7280] hover:border-[#CBD5E1] hover:bg-[#F5F7FA] hover:text-[#364658]'}`}>
+            className={`flex items-center gap-1.5 whitespace-nowrap border-b-2 px-2 py-2.5 text-[13px] font-medium transition-colors ${iTab === id ? 'border-[color:var(--detail-accent,#3D8BD0)] text-[color:var(--detail-accent,#3D8BD0)]' : 'border-transparent text-[color:var(--detail-text-secondary,#6b7280)] hover:border-[color:var(--detail-border,#CBD5E1)] hover:bg-[color:var(--detail-surface,#F5F7FA)] hover:text-[color:var(--detail-text,#364658)]'}`}>
             {label}
-            {id === 'details' && (err('name') || err('tags')) && <span className="size-1.5 rounded-full bg-[#F25C4E]" title="Needs attention" />}
-            {id === 'check' && ready && conflicts.length > 0 && <span className="rounded-sm bg-[#FEF2F2] px-1.5 text-[11px] font-semibold text-[#DC2626]">{conflicts.length}</span>}
+            {id === 'details' && (err('name') || err('tags')) && <span className="size-1.5 rounded-full bg-[color:var(--red-50,#F25C4E)]" title="Needs attention" />}
+            {id === 'check' && ready && conflicts.length > 0 && <span className="rounded-sm bg-[color:var(--detail-tag-danger-bg,#FEF2F2)] px-1.5 text-[11px] font-semibold text-[color:var(--detail-tag-danger-text,#DC2626)]">{conflicts.length}</span>}
           </button>
         ))}
       </div>
@@ -1231,19 +1231,19 @@ export function FormRuleEditor({ rule, rules, fields, onCancel, onSave, onOpenRu
   ].filter(Boolean) as string[];
   const stepperBody = (
     <div className="flex min-h-0 flex-1">
-      <nav className="flex w-[220px] flex-shrink-0 flex-col gap-1 border-r border-[#DFE5ED] bg-[#FAFBFC] p-3">
+      <nav className="flex w-[220px] flex-shrink-0 flex-col gap-1 border-r border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--detail-surface,#FAFBFC)] p-3">
         {STEPS.map((s, i) => (
           <button key={s.label} type="button" onClick={() => setStep(i)}
-            className={`flex items-start gap-2.5 rounded-md px-2.5 py-2 text-left transition-colors ${step === i ? 'bg-white shadow-[0_1px_2px_rgba(15,23,42,0.08)]' : 'hover:bg-[#F1F5F9]'}`}>
-            <span className={`mt-px flex size-5 flex-shrink-0 items-center justify-center rounded-full text-[11px] font-semibold ${s.done && step !== i ? 'bg-[#89C540] text-white' : step === i ? 'bg-[#3D8BD0] text-white' : 'bg-[#E2E8F0] text-[#64748B]'}`}>
+            className={`flex items-start gap-2.5 rounded-md px-2.5 py-2 text-left transition-colors ${step === i ? 'bg-[color:var(--page-background-color,#fff)] shadow-[0_1px_2px_rgba(15,23,42,0.08)]' : 'hover:bg-[color:var(--detail-segment-active-bg,#F1F5F9)]'}`}>
+            <span className={`mt-px flex size-5 flex-shrink-0 items-center justify-center rounded-full text-[11px] font-semibold ${s.done && step !== i ? 'bg-[color:var(--lime-50,#89C540)] text-[color:var(--on-fill,#fff)]' : step === i ? 'bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] text-[color:var(--on-fill,#fff)]' : 'bg-[color:var(--neutral-lighter,#E2E8F0)] text-[color:var(--detail-text-secondary,#64748B)]'}`}>
               {s.done && step !== i ? <Check size={11} strokeWidth={3} /> : i + 1}
             </span>
             <span className="min-w-0">
-              <span className="block text-[12px] font-medium text-[#364658]">
+              <span className="block text-[12px] font-medium text-[color:var(--detail-text,#364658)]">
                 {s.label}
-                {i === 1 && ready && conflicts.length > 0 && <span className="ml-1.5 rounded-sm bg-[#FEF2F2] px-1 text-[10px] text-[#DC2626]">{conflicts.length}</span>}
+                {i === 1 && ready && conflicts.length > 0 && <span className="ml-1.5 rounded-sm bg-[color:var(--detail-tag-danger-bg,#FEF2F2)] px-1 text-[10px] text-[color:var(--detail-tag-danger-text,#DC2626)]">{conflicts.length}</span>}
               </span>
-              <span className="block text-[11px] text-[#7B8FA5]">{s.hint}</span>
+              <span className="block text-[11px] text-[color:var(--detail-text-muted,#7B8FA5)]">{s.hint}</span>
             </span>
           </button>
         ))}
@@ -1271,7 +1271,7 @@ export function FormRuleEditor({ rule, rules, fields, onCancel, onSave, onOpenRu
   const b3Body = (
     <div className="flex min-h-0 flex-1">
       {/* B2's stepper, stood on end: badge + label pills joined by a connector, no panel behind them. */}
-      <nav className="flex w-[380px] flex-shrink-0 flex-col bg-white">
+      <nav className="flex w-[380px] flex-shrink-0 flex-col bg-[color:var(--page-background-color,#fff)]">
         <ol className="flex flex-col gap-6 p-4">
           {STEPS.map((s, i) => {
             const on = step === i;
@@ -1282,20 +1282,20 @@ export function FormRuleEditor({ rule, rules, fields, onCancel, onSave, onOpenRu
                     an unselected card has no fill, so the line runs on through its empty padding to 2px from the badge.
                     Geometry: badge = 10px padding + 1px + 24px (so its bottom is 35px down, its top 11px down); cards are 24px apart. */}
                 {i < STEPS.length - 1 && (
-                  <span className={`absolute left-[21.5px] z-10 w-px ${s.done ? 'bg-[#89C540]' : 'bg-[#DFE5ED]'}`}
+                  <span className={`absolute left-[21.5px] z-10 w-px ${s.done ? 'bg-[color:var(--lime-50,#89C540)]' : 'bg-[color:var(--neutral-lighter,#DFE5ED)]'}`}
                     style={{ top: on ? 'calc(100% + 2px)' : 37, bottom: step === i + 1 ? -22 : -33 }} />
                 )}
                 <button type="button" onClick={() => setStep(i)}
-                  className={`flex w-full items-start gap-2.5 rounded-md p-2.5 text-left transition-colors ${on ? 'bg-[#EBF5FF]' : 'hover:bg-[#F5F7FA]'}`}>
-                  <span className={`mt-px flex size-6 flex-shrink-0 items-center justify-center rounded-full text-[11px] font-semibold ${done ? 'bg-[#89C540] text-white' : on ? 'bg-[#3D8BD0] text-white' : 'bg-[#E2E8F0] text-[#64748B]'}`}>
+                  className={`flex w-full items-start gap-2.5 rounded-md p-2.5 text-left transition-colors ${on ? 'bg-[color:var(--detail-pill-bg,#EBF5FF)]' : 'hover:bg-[color:var(--detail-surface,#F5F7FA)]'}`}>
+                  <span className={`mt-px flex size-6 flex-shrink-0 items-center justify-center rounded-full text-[11px] font-semibold ${done ? 'bg-[color:var(--lime-50,#89C540)] text-[color:var(--on-fill,#fff)]' : on ? 'bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] text-[color:var(--on-fill,#fff)]' : 'bg-[color:var(--neutral-lighter,#E2E8F0)] text-[color:var(--detail-text-secondary,#64748B)]'}`}>
                     {done ? <Check size={12} strokeWidth={3} /> : i + 1}
                   </span>
                   <span className="min-w-0">
                     <span className="flex items-center gap-2">
-                      <span className={`text-[13px] font-medium ${on ? 'text-[#3D8BD0]' : 'text-[#364658]'}`}>{s.label}</span>
-                      {i === 1 && ready && conflicts.length > 0 && <span className="rounded-sm bg-[#FEF2F2] px-1.5 text-[11px] font-semibold text-[#DC2626]">{conflicts.length}</span>}
+                      <span className={`text-[13px] font-medium ${on ? 'text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text,#364658)]'}`}>{s.label}</span>
+                      {i === 1 && ready && conflicts.length > 0 && <span className="rounded-sm bg-[color:var(--detail-tag-danger-bg,#FEF2F2)] px-1.5 text-[11px] font-semibold text-[color:var(--detail-tag-danger-text,#DC2626)]">{conflicts.length}</span>}
                     </span>
-                    <span className="block text-[11px] text-[#7B8FA5]">{s.hint}</span>
+                    <span className="block text-[11px] text-[color:var(--detail-text-muted,#7B8FA5)]">{s.hint}</span>
                   </span>
                 </button>
               </li>
@@ -1306,13 +1306,13 @@ export function FormRuleEditor({ rule, rules, fields, onCancel, onSave, onOpenRu
         {/* Nothing found yet: an "all clear" state, so the corner reads as a check that is running. */}
         {!hasFindings && (
           <div className="mt-auto flex flex-col gap-2 p-4">
-            <span className="px-0.5 text-[11px] font-medium uppercase tracking-wide text-[#7B8FA5]">Rule check</span>
+            <span className="px-0.5 text-[11px] font-medium uppercase tracking-wide text-[color:var(--detail-text-muted,#7B8FA5)]">Rule check</span>
             <RuleCheckEmpty />
           </div>
         )}
         {hasFindings && (
           <div className="relative mt-auto flex flex-col gap-2 p-4">
-            <span className="px-0.5 text-[11px] font-medium uppercase tracking-wide text-[#7B8FA5]">Rule check</span>
+            <span className="px-0.5 text-[11px] font-medium uppercase tracking-wide text-[color:var(--detail-text-muted,#7B8FA5)]">Rule check</span>
             {stackedCards}
           </div>
         )}
@@ -1333,18 +1333,18 @@ export function FormRuleEditor({ rule, rules, fields, onCancel, onSave, onOpenRu
         const done = s.done && !on;
         return (
           <li key={s.label} className="flex items-center gap-3">
-            {i > 0 && <span className={`h-px w-10 ${STEPS[i - 1].done ? 'bg-[#89C540]' : 'bg-[#DFE5ED]'}`} />}
+            {i > 0 && <span className={`h-px w-10 ${STEPS[i - 1].done ? 'bg-[color:var(--lime-50,#89C540)]' : 'bg-[color:var(--neutral-lighter,#DFE5ED)]'}`} />}
             <button type="button" onClick={() => setStep(i)}
-              className={`flex items-start gap-2.5 rounded-md p-2.5 text-left transition-colors ${on ? 'bg-[#EBF5FF]' : 'hover:bg-[#F5F7FA]'}`}>
-              <span className={`mt-px flex size-6 flex-shrink-0 items-center justify-center rounded-full text-[11px] font-semibold ${done ? 'bg-[#89C540] text-white' : on ? 'bg-[#3D8BD0] text-white' : 'bg-[#E2E8F0] text-[#64748B]'}`}>
+              className={`flex items-start gap-2.5 rounded-md p-2.5 text-left transition-colors ${on ? 'bg-[color:var(--detail-pill-bg,#EBF5FF)]' : 'hover:bg-[color:var(--detail-surface,#F5F7FA)]'}`}>
+              <span className={`mt-px flex size-6 flex-shrink-0 items-center justify-center rounded-full text-[11px] font-semibold ${done ? 'bg-[color:var(--lime-50,#89C540)] text-[color:var(--on-fill,#fff)]' : on ? 'bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] text-[color:var(--on-fill,#fff)]' : 'bg-[color:var(--neutral-lighter,#E2E8F0)] text-[color:var(--detail-text-secondary,#64748B)]'}`}>
                 {done ? <Check size={12} strokeWidth={3} /> : i + 1}
               </span>
               <span className="min-w-0">
                 <span className="flex items-center gap-2">
-                  <span className={`whitespace-nowrap text-[13px] font-medium ${on ? 'text-[#3D8BD0]' : 'text-[#364658]'}`}>{s.label}</span>
-                  {i === 1 && ready && conflicts.length > 0 && <span className="rounded-sm bg-[#FEF2F2] px-1.5 text-[11px] font-semibold text-[#DC2626]">{conflicts.length}</span>}
+                  <span className={`whitespace-nowrap text-[13px] font-medium ${on ? 'text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text,#364658)]'}`}>{s.label}</span>
+                  {i === 1 && ready && conflicts.length > 0 && <span className="rounded-sm bg-[color:var(--detail-tag-danger-bg,#FEF2F2)] px-1.5 text-[11px] font-semibold text-[color:var(--detail-tag-danger-text,#DC2626)]">{conflicts.length}</span>}
                 </span>
-                <span className="block whitespace-nowrap text-[11px] text-[#7B8FA5]">{s.hint}</span>
+                <span className="block whitespace-nowrap text-[11px] text-[color:var(--detail-text-muted,#7B8FA5)]">{s.hint}</span>
               </span>
             </button>
           </li>
@@ -1364,7 +1364,7 @@ export function FormRuleEditor({ rule, rules, fields, onCancel, onSave, onOpenRu
       intro={intro} onInfo={setIntro} onCloseIntro={closeIntro} introSide={side} introAlign={align}
       onOpenConflicts={() => setRelOpen('conflicts')} onOpenSimilar={() => setRelOpen('similar')} />
   );
-  const hsLabel = <span className="px-0.5 text-[11px] font-medium uppercase tracking-wide text-[#7B8FA5]">Rule check</span>;
+  const hsLabel = <span className="px-0.5 text-[11px] font-medium uppercase tracking-wide text-[color:var(--detail-text-muted,#7B8FA5)]">Rule check</span>;
   const hsBody = (where: 'top' | 'bottom' | 'float') => (
     <div className="relative flex min-h-0 flex-1">
       <div className="flex min-w-0 flex-1 flex-col">
@@ -1372,7 +1372,7 @@ export function FormRuleEditor({ rule, rules, fields, onCancel, onSave, onOpenRu
         {hsMain}
       </div>
       {where !== 'float' && hasFindings && (
-        <aside className="flex w-[340px] flex-shrink-0 flex-col bg-white">
+        <aside className="flex w-[340px] flex-shrink-0 flex-col bg-[color:var(--page-background-color,#fff)]">
           <div className={`relative flex flex-col gap-2 p-6 ${where === 'bottom' ? 'mt-auto' : ''}`}>
             {hsLabel}
             {hsCards('left', where)}
@@ -1380,7 +1380,7 @@ export function FormRuleEditor({ rule, rules, fields, onCancel, onSave, onOpenRu
         </aside>
       )}
       {where === 'float' && hasFindings && (
-        <div className="absolute bottom-6 right-6 z-30 flex w-[300px] flex-col gap-2 rounded-xl border border-[#E5EAF0] bg-white/95 p-3 shadow-[0_12px_32px_rgba(15,23,42,0.12)] backdrop-blur">
+        <div className="absolute bottom-6 right-6 z-30 flex w-[300px] flex-col gap-2 rounded-xl border border-[color:var(--detail-border,#E5EAF0)] bg-[color:var(--page-background-color,#fff)]/95 p-3 shadow-[0_12px_32px_rgba(15,23,42,0.12)] backdrop-blur">
           {hsLabel}
           {hsCards('left', 'bottom')}
         </div>
@@ -1390,14 +1390,14 @@ export function FormRuleEditor({ rule, rules, fields, onCancel, onSave, onOpenRu
 
   // ── A3 / A3R · a details sidebar with the summary under it ─────────────────
   const a3Side = (side: 'left' | 'right') => (
-    <aside className={`flex w-[380px] flex-shrink-0 flex-col overflow-y-auto bg-white ${side === 'left' ? 'border-r' : 'border-l'} border-[#DFE5ED]`}>
+    <aside className={`flex w-[380px] flex-shrink-0 flex-col overflow-y-auto bg-[color:var(--page-background-color,#fff)] ${side === 'left' ? 'border-r' : 'border-l'} border-[color:var(--detail-border,#DFE5ED)]`}>
       <div className="flex flex-shrink-0 items-center px-4 pb-1 pt-4">
-        <span className="text-[13px] font-semibold text-[#364658]">Rule details</span>
+        <span className="text-[13px] font-semibold text-[color:var(--detail-text,#364658)]">Rule details</span>
       </div>
       {detailsFieldsNoWho}
       {hasFindings && (
-        <div className="mt-auto flex flex-col gap-2 border-t border-[#DFE5ED] p-4">
-          <span className="text-[11px] font-medium uppercase tracking-wide text-[#7B8FA5]">Rule check</span>
+        <div className="mt-auto flex flex-col gap-2 border-t border-[color:var(--detail-border,#DFE5ED)] p-4">
+          <span className="text-[11px] font-medium uppercase tracking-wide text-[color:var(--detail-text-muted,#7B8FA5)]">Rule check</span>
           {stackedCards}
         </div>
       )}
@@ -1426,27 +1426,27 @@ export function FormRuleEditor({ rule, rules, fields, onCancel, onSave, onOpenRu
 
   // ── LS · live summary: write on the left, read it back on the right ───────
   const sentence = (
-    <div className="flex flex-col gap-2 text-[13px] leading-[1.6] text-[#364658]">
+    <div className="flex flex-col gap-2 text-[13px] leading-[1.6] text-[color:var(--detail-text,#364658)]">
       {!ready ? (
-        <p className="text-[#98A2B3]">Choose when the rule runs and the sentence starts here.</p>
+        <p className="text-[color:var(--detail-text-faint,#98A2B3)]">Choose when the rule runs and the sentence starts here.</p>
       ) : (<>
         <p>
           <b className="font-medium">{eventLabel(draft.event)}</b>, on <b className="font-medium">{draft.execution.replace(/^On /, '').toLowerCase()}</b>,
           {' '}for <b className="font-medium">{(draft.applies || 'whoever it applies to').toLowerCase()}</b>
           {conditionLines.length ? <>, if <b className="font-medium">{conditionLines.join(' and ')}</b></> : null}
-          {similar.length > 0 && <span title={similar.length + ' rules already use this trigger'} className="ml-1 rounded-sm bg-[#FFFBEB] px-1 text-[11px] font-medium text-[#B45309]">⧉ {similar.length} similar</span>}:
+          {similar.length > 0 && <span title={similar.length + ' rules already use this trigger'} className="ml-1 rounded-sm bg-[color:var(--detail-tag-warning-bg,#FFFBEB)] px-1 text-[11px] font-medium text-[color:var(--detail-tag-warning-text,#B45309)]">⧉ {similar.length} similar</span>}:
         </p>
         {draft.actions.filter((a) => a.type && a.fieldIds.length).length === 0
-          ? <p className="text-[#98A2B3]">…then add what it should do.</p>
+          ? <p className="text-[color:var(--detail-text-faint,#98A2B3)]">…then add what it should do.</p>
           : (
             <ul className="flex flex-col gap-1">
               {draft.actions.filter((a) => a.type && a.fieldIds.length).flatMap((a) => a.fieldIds.map((f) => {
                 const n = conflicts.filter((x) => x.actionId === a.id && x.fieldId === f).length;
                 return (
                   <li key={a.id + f} className="flex items-start gap-2">
-                    <span className={'mt-[9px] size-1 flex-shrink-0 rounded-full ' + (n ? 'bg-[#DC2626]' : 'bg-[#98A2B3]')} />
+                    <span className={'mt-[9px] size-1 flex-shrink-0 rounded-full ' + (n ? 'bg-[color:var(--red-60-fill,#DC2626)]' : 'bg-[color:var(--neutral-light,#98A2B3)]')} />
                     <span className="min-w-0 flex-1">{actionText(a.type, fieldById(f)?.label ?? f, a.value.join(', '))}</span>
-                    {n > 0 && <button type="button" onClick={() => setRelOpen('conflicts')} className="flex-shrink-0 rounded-sm bg-[#FEF2F2] px-1.5 text-[11px] font-medium text-[#DC2626] hover:underline">⚠ {n}</button>}
+                    {n > 0 && <button type="button" onClick={() => setRelOpen('conflicts')} className="flex-shrink-0 rounded-sm bg-[color:var(--detail-tag-danger-bg,#FEF2F2)] px-1.5 text-[11px] font-medium text-[color:var(--detail-tag-danger-text,#DC2626)] hover:underline">⚠ {n}</button>}
                   </li>
                 );
               }))}
@@ -1458,19 +1458,19 @@ export function FormRuleEditor({ rule, rules, fields, onCancel, onSave, onOpenRu
   const lsBody = (
     <div className="flex min-h-0 flex-1">
       <div className="min-h-0 flex-1 overflow-y-auto">{logicWho}</div>
-      <aside className="flex w-[400px] flex-shrink-0 flex-col overflow-y-auto border-l border-[#DFE5ED] bg-[#FAFBFC]">
+      <aside className="flex w-[400px] flex-shrink-0 flex-col overflow-y-auto border-l border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--detail-surface,#FAFBFC)]">
         <div className="flex flex-col gap-1 px-5 pb-4 pt-5">
-          <span className="text-[11px] font-medium uppercase tracking-wide text-[#7B8FA5]">Rule summary</span>
+          <span className="text-[11px] font-medium uppercase tracking-wide text-[color:var(--detail-text-muted,#7B8FA5)]">Rule summary</span>
           <input value={draft.name} onChange={(e) => set({ name: e.target.value })} placeholder="Untitled rule"
-            className={`-mx-1.5 mt-1 rounded-md border border-transparent bg-transparent px-1.5 py-1 text-[17px] font-semibold text-[#1D2A3E] placeholder:text-[#C3CCD8] hover:border-[#E2E8F0] focus:border-[#3D8BD0] focus:bg-white focus:outline-none ${err('name') ? '!border-[#F25C4E]' : ''}`} />
+            className={`-mx-1.5 mt-1 rounded-md border border-transparent bg-transparent px-1.5 py-1 text-[17px] font-semibold text-[color:var(--page-text-color,#1D2A3E)] placeholder:text-[color:var(--input-placeholder-color,#C3CCD8)] hover:border-[color:var(--detail-border,#E2E8F0)] focus:border-[color:var(--detail-accent,#3D8BD0)] focus:bg-[color:var(--page-background-color,#fff)] focus:outline-none ${err('name') ? '!border-[var(--red-50,#F25C4E)]' : ''}`} />
           <textarea value={draft.description} onChange={(e) => set({ description: e.target.value })} placeholder="Add a description" rows={2}
-            className="-mx-1.5 resize-none rounded-md border border-transparent bg-transparent px-1.5 py-1 text-[12px] leading-[1.55] text-[#64748B] placeholder:text-[#C3CCD8] hover:border-[#E2E8F0] focus:border-[#3D8BD0] focus:bg-white focus:outline-none" />
+            className="-mx-1.5 resize-none rounded-md border border-transparent bg-transparent px-1.5 py-1 text-[12px] leading-[1.55] text-[color:var(--detail-text-secondary,#64748B)] placeholder:text-[color:var(--input-placeholder-color,#C3CCD8)] hover:border-[color:var(--detail-border,#E2E8F0)] focus:border-[color:var(--detail-accent,#3D8BD0)] focus:bg-[color:var(--page-background-color,#fff)] focus:outline-none" />
           <div className="mt-1"><TagEditor tags={draft.tags} onChange={(tags) => set({ tags })} invalid={!!err('tags')} /></div>
-          {(err('name') || err('tags')) && <p className="text-[12px] text-[#F25C4E]">{err('name') || err('tags')}</p>}
+          {(err('name') || err('tags')) && <p className="text-[12px] text-[color:var(--red-50,#F25C4E)]">{err('name') || err('tags')}</p>}
         </div>
-        <div className="border-t border-[#E8EDF3] px-5 py-4">{sentence}</div>
+        <div className="border-t border-[color:var(--detail-border-soft,#E8EDF3)] px-5 py-4">{sentence}</div>
         {ready && (conflicts.length > 0 || similar.length > 0) && (
-          <div className="mt-auto flex flex-col gap-2.5 border-t border-[#E8EDF3] px-5 py-4">
+          <div className="mt-auto flex flex-col gap-2.5 border-t border-[color:var(--detail-border-soft,#E8EDF3)] px-5 py-4">
             <RelatedSummaryCards onlyFound stack ready={ready} conflicts={conflicts} similar={similar} onOpenConflicts={() => setRelOpen('conflicts')} onOpenSimilar={() => setRelOpen('similar')} />
           </div>
         )}
@@ -1507,43 +1507,43 @@ export function FormRuleEditor({ rule, rules, fields, onCancel, onSave, onOpenRu
           {ready && (<>{checkEl}<div data-rc="then" className="scroll-mt-4">{thenEl}</div>{advancedEl}</>)}
         </div>
       </div>
-      <aside className="flex w-[380px] flex-shrink-0 flex-col border-l border-[#DFE5ED] bg-white">
+      <aside className="flex w-[380px] flex-shrink-0 flex-col border-l border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)]">
         <div className="flex flex-shrink-0 items-center gap-3 px-5 pb-3 pt-5">
-          <span className="text-[14px] font-semibold text-[#1D2A3E]">Ready to save?</span>
-          <span className="ml-auto text-[12px] font-medium tabular-nums text-[#64748B]">{rcDone} / {rcRows.length}</span>
+          <span className="text-[14px] font-semibold text-[color:var(--page-text-color,#1D2A3E)]">Ready to save?</span>
+          <span className="ml-auto text-[12px] font-medium tabular-nums text-[color:var(--detail-text-secondary,#64748B)]">{rcDone} / {rcRows.length}</span>
         </div>
-        <div className="mx-5 mb-2 h-1 flex-shrink-0 overflow-hidden rounded-full bg-[#EEF2F6]">
-          <div className="h-full rounded-full bg-[#89C540] transition-[width]" style={{ width: (rcDone / rcRows.length) * 100 + '%' }} />
+        <div className="mx-5 mb-2 h-1 flex-shrink-0 overflow-hidden rounded-full bg-[color:var(--detail-segment-active-bg,#EEF2F6)]">
+          <div className="h-full rounded-full bg-[color:var(--lime-50,#89C540)] transition-[width]" style={{ width: (rcDone / rcRows.length) * 100 + '%' }} />
         </div>
         <ul className="min-h-0 flex-1 overflow-y-auto px-3 pb-3">
           {rcRows.map((r) => {
             const open = rcOpenKey === r.key && !!r.edit;
             const bad = !r.done && (r.key === 'conflicts');
             return (
-              <li key={r.key} className="border-b border-[#F1F5F9] last:border-b-0">
+              <li key={r.key} className="border-b border-[color:var(--detail-border-soft,#F1F5F9)] last:border-b-0">
                 <button type="button" onClick={() => (r.edit ? setRcOpenKey(open ? null : r.key) : r.onGo?.())}
-                  className="flex w-full items-start gap-3 rounded-md px-2 py-2.5 text-left transition-colors hover:bg-[#F7F9FB]">
-                  <span className={'mt-0.5 flex size-5 flex-shrink-0 items-center justify-center rounded-full text-[11px] font-bold ' + (r.done ? 'bg-[#ECFDF3] text-[#12B76A]' : bad ? 'bg-[#FEF2F2] text-[#DC2626]' : r.warn ? 'bg-[#FFFBEB] text-[#B45309]' : 'bg-[#F1F5F9] text-[#98A2B3]')}>
+                  className="flex w-full items-start gap-3 rounded-md px-2 py-2.5 text-left transition-colors hover:bg-[color:var(--detail-surface,#F7F9FB)]">
+                  <span className={'mt-0.5 flex size-5 flex-shrink-0 items-center justify-center rounded-full text-[11px] font-bold ' + (r.done ? 'bg-[color:var(--detail-tag-success-bg,#ECFDF3)] text-[color:var(--green-50,#12B76A)]' : bad ? 'bg-[color:var(--detail-tag-danger-bg,#FEF2F2)] text-[color:var(--detail-tag-danger-text,#DC2626)]' : r.warn ? 'bg-[color:var(--detail-tag-warning-bg,#FFFBEB)] text-[color:var(--detail-tag-warning-text,#B45309)]' : 'bg-[color:var(--detail-segment-active-bg,#F1F5F9)] text-[color:var(--detail-text-faint,#98A2B3)]')}>
                     {r.done ? <Check size={12} strokeWidth={3} /> : bad ? '!' : r.warn ? '!' : ''}
                   </span>
                   <span className="min-w-0 flex-1">
-                    <span className={'block text-[13px] font-medium ' + (bad ? 'text-[#DC2626]' : r.warn ? 'text-[#B45309]' : 'text-[#1D2A3E]')}>{r.label}</span>
-                    <span className="block truncate text-[12px] text-[#7B8FA5]">{r.value}</span>
+                    <span className={'block text-[13px] font-medium ' + (bad ? 'text-[color:var(--detail-tag-danger-text,#DC2626)]' : r.warn ? 'text-[color:var(--detail-tag-warning-text,#B45309)]' : 'text-[color:var(--page-text-color,#1D2A3E)]')}>{r.label}</span>
+                    <span className="block truncate text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">{r.value}</span>
                   </span>
-                  {r.onGo && r.action && <span className={'mt-0.5 flex flex-shrink-0 items-center gap-0.5 text-[12px] font-medium ' + (bad ? 'text-[#DC2626]' : 'text-[#B45309]')}>{r.action} <ChevronRight size={13} /></span>}
-                  {r.edit && <ChevronRight size={14} className={'mt-1 flex-shrink-0 text-[#98A2B3] transition-transform ' + (open ? 'rotate-90' : '')} />}
+                  {r.onGo && r.action && <span className={'mt-0.5 flex flex-shrink-0 items-center gap-0.5 text-[12px] font-medium ' + (bad ? 'text-[color:var(--detail-tag-danger-text,#DC2626)]' : 'text-[color:var(--detail-tag-warning-text,#B45309)]')}>{r.action} <ChevronRight size={13} /></span>}
+                  {r.edit && <ChevronRight size={14} className={'mt-1 flex-shrink-0 text-[color:var(--detail-text-faint,#98A2B3)] transition-transform ' + (open ? 'rotate-90' : '')} />}
                 </button>
                 {open && <div className="px-2 pb-3 pl-10">{r.edit}</div>}
               </li>
             );
           })}
           <li className="px-2 pt-2">
-            <span className="text-[11px] text-[#98A2B3]">Description (optional)</span>
+            <span className="text-[11px] text-[color:var(--detail-text-faint,#98A2B3)]">Description (optional)</span>
             <textarea value={draft.description} onChange={(e) => set({ description: e.target.value })} placeholder="What this rule is for" className={`${inputCls} mt-1 h-14 resize-y py-1.5 leading-[1.4]`} />
           </li>
         </ul>
-        <div className="flex-shrink-0 border-t border-[#E8EDF3] p-4">
-          <button type="button" onClick={() => save()} className="h-9 w-full rounded-md bg-[#3D8BD0] text-[13px] font-medium text-white transition-colors hover:bg-[#3478B5]">
+        <div className="flex-shrink-0 border-t border-[color:var(--detail-border-soft,#E8EDF3)] p-4">
+          <button type="button" onClick={() => save()} className="h-9 w-full rounded-md bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] text-[13px] font-medium text-[color:var(--on-fill,#fff)] transition-colors hover:bg-[color:var(--primary-button-hover-bg,#3478B5)] hover:[--on-fill:var(--primary-button-text,#fff)]">
             {rcDone === rcRows.length ? 'Save rule' : 'Save rule anyway'}
           </button>
         </div>
@@ -1564,11 +1564,11 @@ export function FormRuleEditor({ rule, rules, fields, onCancel, onSave, onOpenRu
       {/* The gutter: a marker beside every row that has an issue. */}
       <div className="pointer-events-none absolute inset-y-0 left-0 right-0">
         <div className="relative mx-auto h-full max-w-[940px]">
-          <div className="absolute bottom-0 left-[44px] top-0 w-px bg-[#EEF2F6]" />
+          <div className="absolute bottom-0 left-[44px] top-0 w-px bg-[color:var(--detail-segment-active-bg,#EEF2F6)]" />
           {gutterMarks.map((m) => (
             <button key={m.key} type="button" onClick={() => setRelOpen(m.kind === 'c' ? 'conflicts' : 'similar')}
               title={m.kind === 'c' ? m.n + ' conflict' + (m.n === 1 ? '' : 's') + ' on this action' : m.n + ' similar rule' + (m.n === 1 ? '' : 's') + ' share this trigger'}
-              className={'pointer-events-auto absolute left-2 inline-flex h-5 min-w-[32px] items-center justify-center gap-0.5 rounded px-1 text-[11px] font-semibold tabular-nums transition-transform hover:scale-105 ' + (m.kind === 'c' ? 'bg-[#FEF2F2] text-[#DC2626] ring-1 ring-[#FECACA]' : 'bg-[#FFFBEB] text-[#B45309] ring-1 ring-[#FDE68A]')}
+              className={'pointer-events-auto absolute left-2 inline-flex h-5 min-w-[32px] items-center justify-center gap-0.5 rounded px-1 text-[11px] font-semibold tabular-nums transition-transform hover:scale-105 ' + (m.kind === 'c' ? 'bg-[color:var(--detail-tag-danger-bg,#FEF2F2)] text-[color:var(--detail-tag-danger-text,#DC2626)] ring-1 ring-[color:var(--red-20,#FECACA)]' : 'bg-[color:var(--detail-tag-warning-bg,#FFFBEB)] text-[color:var(--detail-tag-warning-text,#B45309)] ring-1 ring-[color:var(--yellow-30,#FDE68A)]')}
               style={{ top: m.top }}>
               {m.kind === 'c' ? '⚠' : '⧉'} {m.n}
             </button>
@@ -1581,8 +1581,8 @@ export function FormRuleEditor({ rule, rules, fields, onCancel, onSave, onOpenRu
   // ── HF · horizontal flow ──────────────────────────────────────────────────
   /* The steps keep their own controls; their headings give way to the column heads. */
   const hfCol = (label: string, tone: string, body: React.ReactNode, chip?: React.ReactNode) => (
-    <section className="flex min-h-0 min-w-0 flex-col rounded-lg border border-[#E8EDF3] bg-white">
-      <div className="flex flex-shrink-0 items-center gap-2 border-b border-[#EEF2F6] px-3 py-2.5">
+    <section className="flex min-h-0 min-w-0 flex-col rounded-lg border border-[color:var(--detail-border-soft,#E8EDF3)] bg-[color:var(--page-background-color,#fff)]">
+      <div className="flex flex-shrink-0 items-center gap-2 border-b border-[color:var(--detail-border-soft,#EEF2F6)] px-3 py-2.5">
         <span className="text-[11px] font-semibold uppercase tracking-wide" style={{ color: tone }}>{label}</span>
         <span className="ml-auto">{chip}</span>
       </div>
@@ -1590,25 +1590,25 @@ export function FormRuleEditor({ rule, rules, fields, onCancel, onSave, onOpenRu
     </section>
   );
   const hfBody = (
-    <div className="flex min-h-0 flex-1 flex-col gap-3 bg-[#F6F8FB] p-4">
-      <div className="flex flex-shrink-0 flex-wrap items-center gap-3 rounded-lg border border-[#E8EDF3] bg-white px-4 py-3">
+    <div className="flex min-h-0 flex-1 flex-col gap-3 bg-[color:var(--detail-surface,#F6F8FB)] p-4">
+      <div className="flex flex-shrink-0 flex-wrap items-center gap-3 rounded-lg border border-[color:var(--detail-border-soft,#E8EDF3)] bg-[color:var(--page-background-color,#fff)] px-4 py-3">
         <input value={draft.name} onChange={(e) => set({ name: e.target.value })} placeholder="Rule name"
-          className={`h-8 min-w-[220px] flex-1 rounded-md border border-transparent bg-transparent px-2 text-[15px] font-semibold text-[#1D2A3E] placeholder:text-[#C3CCD8] hover:border-[#E2E8F0] focus:border-[#3D8BD0] focus:outline-none ${err('name') ? '!border-[#F25C4E]' : ''}`} />
+          className={`h-8 min-w-[220px] flex-1 rounded-md border border-transparent bg-transparent px-2 text-[15px] font-semibold text-[color:var(--page-text-color,#1D2A3E)] placeholder:text-[color:var(--input-placeholder-color,#C3CCD8)] hover:border-[color:var(--detail-border,#E2E8F0)] focus:border-[color:var(--detail-accent,#3D8BD0)] focus:outline-none ${err('name') ? '!border-[var(--red-50,#F25C4E)]' : ''}`} />
         <TagEditor tags={draft.tags} onChange={(tags) => set({ tags })} invalid={!!err('tags')} />
         {ready && conflicts.length > 0 && (
-          <button type="button" onClick={() => setRelOpen('conflicts')} className="inline-flex h-7 items-center gap-1.5 rounded-md border border-[#FECACA] bg-[#FEF6F6] px-2.5 text-[12px] font-medium text-[#DC2626]"><span className="size-1.5 rounded-full bg-[#DC2626]" />{conflicts.length} conflicts</button>
+          <button type="button" onClick={() => setRelOpen('conflicts')} className="inline-flex h-7 items-center gap-1.5 rounded-md border border-[color:var(--red-20,#FECACA)] bg-[color:var(--detail-tag-danger-bg,#FEF6F6)] px-2.5 text-[12px] font-medium text-[color:var(--detail-tag-danger-text,#DC2626)]"><span className="size-1.5 rounded-full bg-[color:var(--red-60-fill,#DC2626)]" />{conflicts.length} conflicts</button>
         )}
         {ready && similar.length > 0 && (
-          <button type="button" onClick={() => setRelOpen('similar')} className="inline-flex h-7 items-center gap-1.5 rounded-md border border-[#FDE68A] bg-[#FFFBEB] px-2.5 text-[12px] font-medium text-[#B45309]"><span className="size-1.5 rounded-full bg-[#F59E0B]" />{similar.length} similar</button>
+          <button type="button" onClick={() => setRelOpen('similar')} className="inline-flex h-7 items-center gap-1.5 rounded-md border border-[color:var(--yellow-30,#FDE68A)] bg-[color:var(--detail-tag-warning-bg,#FFFBEB)] px-2.5 text-[12px] font-medium text-[color:var(--detail-tag-warning-text,#B45309)]"><span className="size-1.5 rounded-full bg-[color:var(--yellow-60-fill,#F59E0B)]" />{similar.length} similar</button>
         )}
       </div>
       <div className="grid min-h-0 flex-1 grid-cols-[minmax(170px,0.6fr)_minmax(200px,0.7fr)_minmax(480px,1.7fr)_minmax(480px,1.7fr)] gap-3 overflow-x-auto">
-        {hfCol('Who', '#7C5CC4', whoEl)}
-        {hfCol('When', '#3D8BD0', whenEl)}
-        {hfCol('If', '#F58518', ready ? checkEl : <p className="text-[12px] text-[#98A2B3]">Choose when it runs first.</p>,
-          ready && similar.length > 0 ? <button type="button" onClick={() => setRelOpen('similar')} className="rounded-sm bg-[#FFFBEB] px-1.5 text-[11px] font-medium text-[#B45309]">⧉ {similar.length} similar</button> : undefined)}
-        {hfCol('Then', '#89C540', ready ? <div className="flex flex-col gap-4">{thenEl}{advancedEl}</div> : <p className="text-[12px] text-[#98A2B3]">Choose when it runs first.</p>,
-          ready && conflicts.length > 0 ? <button type="button" onClick={() => setRelOpen('conflicts')} className="rounded-sm bg-[#FEF2F2] px-1.5 text-[11px] font-medium text-[#DC2626]">⚠ {conflicts.length}</button> : undefined)}
+        {hfCol('Who', 'var(--indigo-60,#7C5CC4)', whoEl)}
+        {hfCol('When', 'var(--detail-accent,#3D8BD0)', whenEl)}
+        {hfCol('If', 'var(--orange-50,#F58518)', ready ? checkEl : <p className="text-[12px] text-[color:var(--detail-text-faint,#98A2B3)]">Choose when it runs first.</p>,
+          ready && similar.length > 0 ? <button type="button" onClick={() => setRelOpen('similar')} className="rounded-sm bg-[color:var(--detail-tag-warning-bg,#FFFBEB)] px-1.5 text-[11px] font-medium text-[color:var(--detail-tag-warning-text,#B45309)]">⧉ {similar.length} similar</button> : undefined)}
+        {hfCol('Then', 'var(--lime-50,#89C540)', ready ? <div className="flex flex-col gap-4">{thenEl}{advancedEl}</div> : <p className="text-[12px] text-[color:var(--detail-text-faint,#98A2B3)]">Choose when it runs first.</p>,
+          ready && conflicts.length > 0 ? <button type="button" onClick={() => setRelOpen('conflicts')} className="rounded-sm bg-[color:var(--detail-tag-danger-bg,#FEF2F2)] px-1.5 text-[11px] font-medium text-[color:var(--detail-tag-danger-text,#DC2626)]">⚠ {conflicts.length}</button> : undefined)}
       </div>
     </div>
   );
@@ -1622,22 +1622,22 @@ export function FormRuleEditor({ rule, rules, fields, onCancel, onSave, onOpenRu
     { label: 'Build the rule', done: ready && actionsDone, locked: false },
   ];
   const b2Bar = (
-    <div className="flex flex-shrink-0 items-center gap-3 border-b border-[#DFE5ED] px-4 py-2.5">
+    <div className="flex flex-shrink-0 items-center gap-3 border-b border-[color:var(--detail-border,#DFE5ED)] px-4 py-2.5">
       {B2_STEPS.map((s, i) => (
         <div key={s.label} className="flex items-center gap-3">
-          {i > 0 && <span className={`h-px w-12 ${B2_STEPS[i - 1].done ? 'bg-[#89C540]' : 'bg-[#DFE5ED]'}`} />}
+          {i > 0 && <span className={`h-px w-12 ${B2_STEPS[i - 1].done ? 'bg-[color:var(--lime-50,#89C540)]' : 'bg-[color:var(--neutral-lighter,#DFE5ED)]'}`} />}
           <button type="button" disabled={s.locked} onClick={() => setStep3(i)} title={s.locked ? 'Choose when the rule runs first' : undefined}
-            className={`flex items-center gap-2 rounded-md px-2 py-1 transition-colors disabled:cursor-not-allowed disabled:opacity-45 ${step3 === i ? 'bg-[#EBF5FF]' : 'hover:bg-[#F5F7FA]'}`}>
-            <span className={`flex size-6 items-center justify-center rounded-full text-[11px] font-semibold ${s.done && step3 !== i ? 'bg-[#89C540] text-white' : step3 === i ? 'bg-[#3D8BD0] text-white' : 'bg-[#E2E8F0] text-[#64748B]'}`}>
+            className={`flex items-center gap-2 rounded-md px-2 py-1 transition-colors disabled:cursor-not-allowed disabled:opacity-45 ${step3 === i ? 'bg-[color:var(--detail-pill-bg,#EBF5FF)]' : 'hover:bg-[color:var(--detail-surface,#F5F7FA)]'}`}>
+            <span className={`flex size-6 items-center justify-center rounded-full text-[11px] font-semibold ${s.done && step3 !== i ? 'bg-[color:var(--lime-50,#89C540)] text-[color:var(--on-fill,#fff)]' : step3 === i ? 'bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] text-[color:var(--on-fill,#fff)]' : 'bg-[color:var(--neutral-lighter,#E2E8F0)] text-[color:var(--detail-text-secondary,#64748B)]'}`}>
               {s.done && step3 !== i ? <Check size={12} strokeWidth={3} /> : i + 1}
             </span>
-            <span className={`text-[13px] font-medium ${step3 === i ? 'text-[#3D8BD0]' : 'text-[#364658]'}`}>{s.label}</span>
-            {i === 1 && ready && conflicts.length > 0 && <span className="rounded-sm bg-[#FEF2F2] px-1.5 text-[11px] font-semibold text-[#DC2626]">{conflicts.length}</span>}
+            <span className={`text-[13px] font-medium ${step3 === i ? 'text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text,#364658)]'}`}>{s.label}</span>
+            {i === 1 && ready && conflicts.length > 0 && <span className="rounded-sm bg-[color:var(--detail-tag-danger-bg,#FEF2F2)] px-1.5 text-[11px] font-semibold text-[color:var(--detail-tag-danger-text,#DC2626)]">{conflicts.length}</span>}
           </button>
         </div>
       ))}
       <div className="ml-auto flex items-center gap-2">
-        {step3 > 0 && <button type="button" onClick={() => setStep3(step3 - 1)} className="rounded-md border border-[#DFE5ED] bg-white px-3 py-1.5 text-[12px] font-medium text-[#364658] hover:bg-[#F9FAFB]">Back</button>}
+        {step3 > 0 && <button type="button" onClick={() => setStep3(step3 - 1)} className="rounded-md border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-3 py-1.5 text-[12px] font-medium text-[color:var(--detail-text,#364658)] hover:bg-[color:var(--detail-surface,#F9FAFB)]">Back</button>}
       </div>
     </div>
   );
@@ -1662,7 +1662,7 @@ export function FormRuleEditor({ rule, rules, fields, onCancel, onSave, onOpenRu
     <div className="flex flex-col gap-3.5 px-4 pb-4 pt-1">
       <div>
         <FieldLabel required>Name</FieldLabel>
-        <input value={draft.name} onChange={(e) => set({ name: e.target.value })} placeholder="Rule name" className={`${inputCls} ${err('name') ? '!border-[#F25C4E]' : ''}`} />
+        <input value={draft.name} onChange={(e) => set({ name: e.target.value })} placeholder="Rule name" className={`${inputCls} ${err('name') ? '!border-[var(--red-50,#F25C4E)]' : ''}`} />
         <ErrorText>{err('name')}</ErrorText>
       </div>
       <div>
@@ -1688,33 +1688,33 @@ export function FormRuleEditor({ rule, rules, fields, onCancel, onSave, onOpenRu
       {sideRail(<>
         <div className="flex-shrink-0">
           <button type="button" onClick={() => setPDetailsOpen((o) => !o)}
-            className="flex w-full items-center gap-2 px-4 py-3 text-left transition-colors hover:bg-[#F9FAFB]">
-            <span className="text-[13px] font-medium text-[#364658]">Rule details</span>
-            {!pDetailsOpen && draft.name && <span className="min-w-0 truncate text-[12px] text-[#7B8FA5]">· {draft.name}</span>}
-            {(err('name') || err('tags')) && <span className="size-1.5 flex-shrink-0 rounded-full bg-[#F25C4E]" title="Needs attention" />}
-            <ChevronRight size={16} className={`ml-auto flex-shrink-0 text-[#7B8FA5] transition-transform ${pDetailsOpen ? 'rotate-90' : ''}`} />
+            className="flex w-full items-center gap-2 px-4 py-3 text-left transition-colors hover:bg-[color:var(--detail-surface,#F9FAFB)]">
+            <span className="text-[13px] font-medium text-[color:var(--detail-text,#364658)]">Rule details</span>
+            {!pDetailsOpen && draft.name && <span className="min-w-0 truncate text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">· {draft.name}</span>}
+            {(err('name') || err('tags')) && <span className="size-1.5 flex-shrink-0 rounded-full bg-[color:var(--red-50,#F25C4E)]" title="Needs attention" />}
+            <ChevronRight size={16} className={`ml-auto flex-shrink-0 text-[color:var(--detail-text-muted,#7B8FA5)] transition-transform ${pDetailsOpen ? 'rotate-90' : ''}`} />
           </button>
           {pDetailsOpen && <div className="max-h-[46vh] overflow-y-auto">{pDetailsFields}</div>}
         </div>
-        <div className="min-h-0 flex-1 border-t border-[#DFE5ED]"><FormRuleInsights {...railProps} bare noTitleIcon /></div>
+        <div className="min-h-0 flex-1 border-t border-[color:var(--detail-border,#DFE5ED)]"><FormRuleInsights {...railProps} bare noTitleIcon /></div>
       </>)}
     </div>
   );
   const introOk = !!draft.name.trim();
   const introEl = version === 'P' && !introDone && (
-    <div className="fixed inset-0 z-[10000] flex items-center justify-center bg-[#0F172A]/40">
-      <div className="w-[min(520px,92vw)] rounded-xl bg-white shadow-xl">
-        <div className="flex items-start gap-3 border-b border-[#EEF2F6] px-5 py-4">
+    <div className="fixed inset-0 z-[10000] flex items-center justify-center bg-[color:var(--tooltip-background-color,#0F172A)]/40">
+      <div className="w-[min(520px,92vw)] rounded-xl bg-[color:var(--page-background-color,#fff)] shadow-xl">
+        <div className="flex items-start gap-3 border-b border-[color:var(--detail-border-soft,#EEF2F6)] px-5 py-4">
           <div className="min-w-0 flex-1">
-            <h3 className="text-[15px] font-semibold text-[#364658]">Create a rule</h3>
-            <p className="mt-0.5 text-[12px] text-[#7B8FA5]">Name it first — you build what it does next.</p>
+            <h3 className="text-[15px] font-semibold text-[color:var(--detail-text,#364658)]">Create a rule</h3>
+            <p className="mt-0.5 text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">Name it first — you build what it does next.</p>
           </div>
-          <button type="button" onClick={onCancel} title="Cancel" className="flex size-8 items-center justify-center rounded transition-colors hover:bg-[#F3F4F6]"><XIcon size={16} className="text-[#64748B]" /></button>
+          <button type="button" onClick={onCancel} title="Cancel" className="flex size-8 items-center justify-center rounded transition-colors hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)]"><XIcon size={16} className="text-[color:var(--detail-text-secondary,#64748B)]" /></button>
         </div>
         <div className="flex flex-col gap-4 px-5 py-4">
           <div>
             <FieldLabel required>Name</FieldLabel>
-            <input autoFocus value={draft.name} onChange={(e) => set({ name: e.target.value })} placeholder="Rule name" className={`${inputCls} ${introTried && !draft.name.trim() ? '!border-[#F25C4E]' : ''}`} />
+            <input autoFocus value={draft.name} onChange={(e) => set({ name: e.target.value })} placeholder="Rule name" className={`${inputCls} ${introTried && !draft.name.trim() ? '!border-[var(--red-50,#F25C4E)]' : ''}`} />
             <ErrorText>{introTried && !draft.name.trim() ? 'Give the rule a name' : ''}</ErrorText>
           </div>
           <div>
@@ -1727,10 +1727,10 @@ export function FormRuleEditor({ rule, rules, fields, onCancel, onSave, onOpenRu
             
           </div>
         </div>
-        <div className="flex justify-end gap-2 border-t border-[#EEF2F6] px-5 py-3">
-          <button type="button" onClick={onCancel} className="rounded-md border border-[#DFE5ED] bg-white px-3 py-1.5 text-[12px] font-medium text-[#364658] hover:bg-[#F9FAFB]">Cancel</button>
+        <div className="flex justify-end gap-2 border-t border-[color:var(--detail-border-soft,#EEF2F6)] px-5 py-3">
+          <button type="button" onClick={onCancel} className="rounded-md border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-3 py-1.5 text-[12px] font-medium text-[color:var(--detail-text,#364658)] hover:bg-[color:var(--detail-surface,#F9FAFB)]">Cancel</button>
           <button type="button" onClick={() => { setIntroTried(true); if (introOk) setIntroDone(true); }}
-            className="rounded-md bg-[#3D8BD0] px-3 py-1.5 text-[12px] font-medium text-white hover:bg-[#3478B5]">Continue</button>
+            className="rounded-md bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] px-3 py-1.5 text-[12px] font-medium text-[color:var(--on-fill,#fff)] hover:bg-[color:var(--primary-button-hover-bg,#3478B5)] hover:[--on-fill:var(--primary-button-text,#fff)]">Continue</button>
         </div>
       </div>
     </div>
@@ -1749,12 +1749,12 @@ export function FormRuleEditor({ rule, rules, fields, onCancel, onSave, onOpenRu
   const dockBody = (
     <div className="flex min-h-0 flex-1 flex-col">
       <div className="min-h-0 flex-1 overflow-y-auto">{builder}</div>
-      <div className="relative flex flex-shrink-0 flex-col border-t border-[#DFE5ED] bg-white" style={{ height: dockOpen ? dockH : 36 }}>
-        {dockOpen && <div onMouseDown={startDockResize} title="Drag to resize" className="group absolute -top-1 left-0 right-0 z-10 flex h-2 cursor-row-resize items-center"><span className="h-0.5 w-full transition-colors group-hover:bg-[#3D8BD0]" /></div>}
-        <button type="button" onClick={() => setDockOpen(!dockOpen)} className="flex h-9 flex-shrink-0 items-center gap-2 bg-[#F9FAFB] px-4 text-left hover:bg-[#F1F5F9]">
-          <span className="text-[12px] font-medium text-[#364658]">Problems</span>
-          {ready ? (<>{badge(conflicts.length, 'red')}<span className="text-[11px] text-[#7B8FA5]">conflicts</span>{badge(similar.length, 'amber')}<span className="text-[11px] text-[#7B8FA5]">similar</span></>) : <span className="text-[11px] text-[#7B8FA5]">starts once the rule knows when it runs</span>}
-          <ChevronRight size={14} className={`ml-auto text-[#7B8FA5] transition-transform ${dockOpen ? 'rotate-90' : '-rotate-90'}`} />
+      <div className="relative flex flex-shrink-0 flex-col border-t border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)]" style={{ height: dockOpen ? dockH : 36 }}>
+        {dockOpen && <div onMouseDown={startDockResize} title="Drag to resize" className="group absolute -top-1 left-0 right-0 z-10 flex h-2 cursor-row-resize items-center"><span className="h-0.5 w-full transition-colors group-hover:bg-[color:var(--primary-button-hover-bg,#3D8BD0)] group-hover:[--on-fill:var(--primary-button-text,#fff)]" /></div>}
+        <button type="button" onClick={() => setDockOpen(!dockOpen)} className="flex h-9 flex-shrink-0 items-center gap-2 bg-[color:var(--detail-surface,#F9FAFB)] px-4 text-left hover:bg-[color:var(--detail-segment-active-bg,#F1F5F9)]">
+          <span className="text-[12px] font-medium text-[color:var(--detail-text,#364658)]">Problems</span>
+          {ready ? (<>{badge(conflicts.length, 'red')}<span className="text-[11px] text-[color:var(--detail-text-muted,#7B8FA5)]">conflicts</span>{badge(similar.length, 'amber')}<span className="text-[11px] text-[color:var(--detail-text-muted,#7B8FA5)]">similar</span></>) : <span className="text-[11px] text-[color:var(--detail-text-muted,#7B8FA5)]">starts once the rule knows when it runs</span>}
+          <ChevronRight size={14} className={`ml-auto text-[color:var(--detail-text-muted,#7B8FA5)] transition-transform ${dockOpen ? 'rotate-90' : '-rotate-90'}`} />
         </button>
         {dockOpen && <div className="min-h-0 flex-1"><FormRuleInsights {...railProps} bare hideHead /></div>}
       </div>
@@ -1828,29 +1828,29 @@ export function FormRuleEditor({ rule, rules, fields, onCancel, onSave, onOpenRu
     <button
       type="button"
       onClick={() => showCheck('conflicts')}
-      className="inline-flex items-center gap-2 rounded-md border border-[#DFE5ED] bg-white px-2.5 py-1 text-[12px] text-[#364658] transition-colors hover:bg-[#F9FAFB]"
+      className="inline-flex items-center gap-2 rounded-md border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-2.5 py-1 text-[12px] text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F9FAFB)]"
     >
-      <span className={`size-1.5 rounded-full ${conflicts.length ? 'bg-[#F43F5E]' : 'bg-[#89C540]'}`} />
+      <span className={`size-1.5 rounded-full ${conflicts.length ? 'bg-[color:var(--red-50,#F43F5E)]' : 'bg-[color:var(--lime-50,#89C540)]'}`} />
       {conflicts.length ? conflicts.length + ' conflict' + (conflicts.length > 1 ? 's' : '') : 'No conflicts'}
-      <span className="text-[#CBD5E1]">·</span>
-      <span className={similar.length ? 'text-[#B45309]' : 'text-[#7B8FA5]'}>{similar.length} similar</span>
+      <span className="text-[color:var(--input-placeholder-color,#CBD5E1)]">·</span>
+      <span className={similar.length ? 'text-[color:var(--detail-tag-warning-text,#B45309)]' : 'text-[color:var(--detail-text-muted,#7B8FA5)]'}>{similar.length} similar</span>
     </button>
   );
 
   return (
     /* Fills the admin pane; the admin SIDEBAR stands down while it is open (the Support Portal
        builder's rule) but the product header stays — the header is the app, not the admin. */
-    <div className="flex h-full min-h-0 flex-col bg-white">
+    <div className="flex h-full min-h-0 flex-col bg-[color:var(--page-background-color,#fff)]">
       {/* Head — back, what this is, and the one line of help. */}
-      <div className="flex flex-shrink-0 items-center gap-2 border-b border-[#DFE5ED] px-4 py-3">
-        <button type="button" onClick={leave} title="Back to form rules" className="-ml-1.5 -mt-[3px] flex size-[30px] flex-shrink-0 self-start items-center justify-center rounded-lg text-[#7B8FA5] transition-colors hover:bg-[#EEF2F6] hover:text-[#364658]">
+      <div className="flex flex-shrink-0 items-center gap-2 border-b border-[color:var(--detail-border,#DFE5ED)] px-4 py-3">
+        <button type="button" onClick={leave} title="Back to form rules" className="-ml-1.5 -mt-[3px] flex size-[30px] flex-shrink-0 self-start items-center justify-center rounded-lg text-[color:var(--detail-text-muted,#7B8FA5)] transition-colors hover:bg-[color:var(--detail-segment-active-bg,#EEF2F6)] hover:text-[color:var(--detail-text,#364658)]">
           <ArrowLeft size={16} />
         </button>
         <div className="flex min-w-0 flex-col gap-0.5">
-          <h1 className="truncate text-[16px] font-medium text-[#364658]">{version === 'P' && draft.name.trim() && introDone ? draft.name : rule ? 'Edit Rule' : 'Add Rule'}</h1>
-          <p className="flex items-center gap-1 text-[11px] text-[#7B8FA5]">
+          <h1 className="truncate text-[16px] font-medium text-[color:var(--detail-text,#364658)]">{version === 'P' && draft.name.trim() && introDone ? draft.name : rule ? 'Edit Rule' : 'Add Rule'}</h1>
+          <p className="flex items-center gap-1 text-[11px] text-[color:var(--detail-text-muted,#7B8FA5)]">
             Automate this form - show, hide, require or set fields based on conditions you choose.
-            <button type="button" onClick={() => toast.success('Opening the form rule documentation')} className="inline-flex items-center gap-1 text-[11px] text-[#3D8BD0] underline">
+            <button type="button" onClick={() => toast.success('Opening the form rule documentation')} className="inline-flex items-center gap-1 text-[11px] text-[color:var(--page-link-color,#3D8BD0)] underline">
               Doc <ExternalLink size={12} className="no-underline" />
             </button>
           </p>
@@ -1869,27 +1869,27 @@ export function FormRuleEditor({ rule, rules, fields, onCancel, onSave, onOpenRu
             <Tooltip>
               <TooltipTrigger asChild>
                 <button type="button" onClick={onOpenIllustrations} aria-label="Illustrations for developers"
-                  className="flex size-8 items-center justify-center rounded-md border border-[#DFE5ED] bg-white text-[#7B8FA5] transition-colors hover:bg-[#F9FAFB] hover:text-[#364658]">
+                  className="flex size-8 items-center justify-center rounded-md border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text-muted,#7B8FA5)] transition-colors hover:bg-[color:var(--detail-surface,#F9FAFB)] hover:text-[color:var(--detail-text,#364658)]">
                   <Images size={15} />
                 </button>
               </TooltipTrigger>
               <TooltipContent side="bottom">Illustrations — download SVG / PNG</TooltipContent>
             </Tooltip>
           )}
-          <button type="button" onClick={leave} className="rounded-md border border-[#DFE5ED] bg-white px-3 py-1.5 text-[12px] font-medium text-[#7B8FA5] transition-colors hover:bg-[#F9FAFB] hover:text-[#364658]">Cancel</button>
-          <button type="button" onClick={() => save()} className="rounded-md bg-[#3D8BD0] px-3 py-1.5 text-[12px] font-medium text-white transition-colors hover:bg-[#3478B5]">Save Rule</button>
+          <button type="button" onClick={leave} className="rounded-md border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-3 py-1.5 text-[12px] font-medium text-[color:var(--detail-text-muted,#7B8FA5)] transition-colors hover:bg-[color:var(--detail-surface,#F9FAFB)] hover:text-[color:var(--detail-text,#364658)]">Cancel</button>
+          <button type="button" onClick={() => save()} className="rounded-md bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] px-3 py-1.5 text-[12px] font-medium text-[color:var(--on-fill,#fff)] transition-colors hover:bg-[color:var(--primary-button-hover-bg,#3478B5)] hover:[--on-fill:var(--primary-button-text,#fff)]">Save Rule</button>
         </div>
       </div>
 
       {/* Comparing layouts: every tab edits the same draft. Hidden once only one layout is offered. */}
-      {false && SHOWN.length > 1 && <div className="flex flex-shrink-0 items-center gap-2 overflow-x-auto border-b border-[#DFE5ED] bg-[#FAFBFC] px-4 py-1.5">
-        <span className="flex-shrink-0 text-[11px] text-[#7B8FA5]">Layout</span>
+      {false && SHOWN.length > 1 && <div className="flex flex-shrink-0 items-center gap-2 overflow-x-auto border-b border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--detail-surface,#FAFBFC)] px-4 py-1.5">
+        <span className="flex-shrink-0 text-[11px] text-[color:var(--detail-text-muted,#7B8FA5)]">Layout</span>
         <div className="pill-track flex-shrink-0">
           {SHOWN.map((id) => VERSIONS.find((v) => v.id === id)!).map((v) => (
             <button key={v.id} type="button" aria-pressed={version === v.id} title={v.hint} onClick={() => setVersion(v.id)}>{v.label}</button>
           ))}
         </div>
-        <span className="truncate text-[11px] text-[#7B8FA5]">{VERSIONS.find((v) => v.id === version)?.hint}</span>
+        <span className="truncate text-[11px] text-[color:var(--detail-text-muted,#7B8FA5)]">{VERSIONS.find((v) => v.id === version)?.hint}</span>
       </div>}
 
       {body}
@@ -1900,22 +1900,22 @@ export function FormRuleEditor({ rule, rules, fields, onCancel, onSave, onOpenRu
         /* G's review: conflicts are many-to-many (one rule on many fields, one field under many
            rules, one pair clashing in several ways), so they get their own explorer. */
         <div className="fixed inset-0 z-[10050] flex items-center justify-center bg-black/30" onMouseDown={() => setReview(null)}>
-          <div className={'flex h-[min(700px,90vh)] ' + (version === 'G2' ? 'w-[min(860px,95vw)]' : 'w-[min(1100px,95vw)]') + ' flex-col overflow-hidden rounded-xl bg-white shadow-xl'} onMouseDown={(e) => e.stopPropagation()}>
+          <div className={'flex h-[min(700px,90vh)] ' + (version === 'G2' ? 'w-[min(860px,95vw)]' : 'w-[min(1100px,95vw)]') + ' flex-col overflow-hidden rounded-xl bg-[color:var(--page-background-color,#fff)] shadow-xl'} onMouseDown={(e) => e.stopPropagation()}>
             <div className="flex flex-shrink-0 items-start gap-3 px-3 pt-3">
               <div className="min-w-0">
-                <h3 className="text-[15px] font-semibold text-[#364658]">{review === 'save' ? 'Review before saving' : 'Rule check'}</h3>
-                <p className="mt-0.5 text-[12px] text-[#64748B]">
-                  <span className="font-medium text-[#364658]">{draft.name || 'This rule'}</span> — {conflicts.length} conflict{conflicts.length === 1 ? '' : 's'} and {similar.length} similar rule{similar.length === 1 ? '' : 's'}.{review === 'save' ? ' Fix them now, or save and deal with them later.' : ''}
+                <h3 className="text-[15px] font-semibold text-[color:var(--detail-text,#364658)]">{review === 'save' ? 'Review before saving' : 'Rule check'}</h3>
+                <p className="mt-0.5 text-[12px] text-[color:var(--detail-text-secondary,#64748B)]">
+                  <span className="font-medium text-[color:var(--detail-text,#364658)]">{draft.name || 'This rule'}</span> — {conflicts.length} conflict{conflicts.length === 1 ? '' : 's'} and {similar.length} similar rule{similar.length === 1 ? '' : 's'}.{review === 'save' ? ' Fix them now, or save and deal with them later.' : ''}
                 </p>
               </div>
-              <button type="button" onClick={() => setReview(null)} title="Close" className="ml-auto flex size-8 flex-shrink-0 items-center justify-center rounded transition-colors hover:bg-[#F3F4F6]"><XIcon size={16} className="text-[#64748B]" /></button>
+              <button type="button" onClick={() => setReview(null)} title="Close" className="ml-auto flex size-8 flex-shrink-0 items-center justify-center rounded transition-colors hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)]"><XIcon size={16} className="text-[color:var(--detail-text-secondary,#64748B)]" /></button>
             </div>
-            <div className="mb-3 flex flex-shrink-0 gap-2.5 border-b border-[#DFE5ED] px-3">
+            <div className="mb-3 flex flex-shrink-0 gap-2.5 border-b border-[color:var(--detail-border,#DFE5ED)] px-3">
               {([['conflicts', 'Conflicts', conflicts.length], ['similar', 'Similar rules', similar.length], ['order', 'Run order', null]] as const).map(([id, text, n]) => (
                 <button key={id} type="button" onClick={() => setTab(id)}
-                  className={'flex items-center gap-1.5 whitespace-nowrap border-b-2 px-2 py-2.5 text-[13px] font-medium transition-colors ' + (tab === id ? 'border-[#3D8BD0] text-[#3D8BD0]' : 'border-transparent text-[#6b7280] hover:border-[#CBD5E1] hover:bg-[#F5F7FA] hover:text-[#364658]')}>
+                  className={'flex items-center gap-1.5 whitespace-nowrap border-b-2 px-2 py-2.5 text-[13px] font-medium transition-colors ' + (tab === id ? 'border-[color:var(--detail-accent,#3D8BD0)] text-[color:var(--detail-accent,#3D8BD0)]' : 'border-transparent text-[color:var(--detail-text-secondary,#6b7280)] hover:border-[color:var(--detail-border,#CBD5E1)] hover:bg-[color:var(--detail-surface,#F5F7FA)] hover:text-[color:var(--detail-text,#364658)]')}>
                   {text}
-                  {n !== null && <span className={'rounded-sm px-1.5 text-[11px] font-semibold ' + (n > 0 ? (id === 'conflicts' ? 'bg-[#FEF2F2] text-[#DC2626]' : 'bg-[#FFF4E5] text-[#B45309]') : 'bg-[#F1F5F9] text-[#64748B]')}>{n}</span>}
+                  {n !== null && <span className={'rounded-sm px-1.5 text-[11px] font-semibold ' + (n > 0 ? (id === 'conflicts' ? 'bg-[color:var(--detail-tag-danger-bg,#FEF2F2)] text-[color:var(--detail-tag-danger-text,#DC2626)]' : 'bg-[color:var(--detail-tag-warning-bg,#FFF4E5)] text-[color:var(--detail-tag-warning-text,#B45309)]') : 'bg-[color:var(--detail-segment-active-bg,#F1F5F9)] text-[color:var(--detail-text-secondary,#64748B)]')}>{n}</span>}
                 </button>
               ))}
             </div>
@@ -1927,9 +1927,9 @@ export function FormRuleEditor({ rule, rules, fields, onCancel, onSave, onOpenRu
                 : <FormRuleInsights {...railProps} bare only={tab} onJump={(id) => { setReview(null); requestAnimationFrame(() => jumpTo(id)); }} />}
             </div>
             {review === 'save' && (
-              <div className="flex flex-shrink-0 justify-end gap-2 border-t border-[#DFE5ED] px-3 py-3">
-                <button type="button" onClick={() => setReview(null)} className="rounded-md border border-[#DFE5ED] bg-white px-3 py-1.5 text-[12px] font-medium text-[#364658] hover:bg-[#F9FAFB]">Go back and fix</button>
-                <button type="button" onClick={() => { setReview(null); save(true); }} className="rounded-md bg-[#3D8BD0] px-3 py-1.5 text-[12px] font-medium text-white hover:bg-[#3478B5]">Save anyway</button>
+              <div className="flex flex-shrink-0 justify-end gap-2 border-t border-[color:var(--detail-border,#DFE5ED)] px-3 py-3">
+                <button type="button" onClick={() => setReview(null)} className="rounded-md border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-3 py-1.5 text-[12px] font-medium text-[color:var(--detail-text,#364658)] hover:bg-[color:var(--detail-surface,#F9FAFB)]">Go back and fix</button>
+                <button type="button" onClick={() => { setReview(null); save(true); }} className="rounded-md bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] px-3 py-1.5 text-[12px] font-medium text-[color:var(--on-fill,#fff)] hover:bg-[color:var(--primary-button-hover-bg,#3478B5)] hover:[--on-fill:var(--primary-button-text,#fff)]">Save anyway</button>
               </div>
             )}
           </div>
@@ -1938,11 +1938,11 @@ export function FormRuleEditor({ rule, rules, fields, onCancel, onSave, onOpenRu
 
       {review && version !== 'G' && version !== 'G2' && (
         <div className="fixed inset-0 z-[10050] flex items-center justify-center bg-black/30" onMouseDown={() => setReview(null)}>
-          <div className="flex h-[min(640px,86vh)] w-[min(760px,92vw)] flex-col overflow-hidden rounded-lg bg-white shadow-xl" onMouseDown={(e) => e.stopPropagation()}>
+          <div className="flex h-[min(640px,86vh)] w-[min(760px,92vw)] flex-col overflow-hidden rounded-lg bg-[color:var(--page-background-color,#fff)] shadow-xl" onMouseDown={(e) => e.stopPropagation()}>
             {review === 'save' && (
-              <div className="flex-shrink-0 border-b border-[#DFE5ED] px-5 py-4">
-                <h3 className="text-[15px] font-semibold text-[#364658]">Review before saving</h3>
-                <p className="mt-0.5 text-[12px] text-[#64748B]">
+              <div className="flex-shrink-0 border-b border-[color:var(--detail-border,#DFE5ED)] px-5 py-4">
+                <h3 className="text-[15px] font-semibold text-[color:var(--detail-text,#364658)]">Review before saving</h3>
+                <p className="mt-0.5 text-[12px] text-[color:var(--detail-text-secondary,#64748B)]">
                   This rule has {conflicts.length} conflict{conflicts.length === 1 ? '' : 's'} and {similar.length} similar rule{similar.length === 1 ? '' : 's'}. Fix them now, or save and deal with them later.
                 </p>
               </div>
@@ -1952,9 +1952,9 @@ export function FormRuleEditor({ rule, rules, fields, onCancel, onSave, onOpenRu
                 onJump={(id) => { setReview(null); requestAnimationFrame(() => jumpTo(id)); }} />
             </div>
             {review === 'save' && (
-              <div className="flex flex-shrink-0 justify-end gap-2 border-t border-[#DFE5ED] px-5 py-3">
-                <button type="button" onClick={() => setReview(null)} className="rounded-md border border-[#DFE5ED] bg-white px-3 py-1.5 text-[12px] font-medium text-[#364658] hover:bg-[#F9FAFB]">Go back and fix</button>
-                <button type="button" onClick={() => { setReview(null); save(true); }} className="rounded-md bg-[#3D8BD0] px-3 py-1.5 text-[12px] font-medium text-white hover:bg-[#3478B5]">Save anyway</button>
+              <div className="flex flex-shrink-0 justify-end gap-2 border-t border-[color:var(--detail-border,#DFE5ED)] px-5 py-3">
+                <button type="button" onClick={() => setReview(null)} className="rounded-md border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-3 py-1.5 text-[12px] font-medium text-[color:var(--detail-text,#364658)] hover:bg-[color:var(--detail-surface,#F9FAFB)]">Go back and fix</button>
+                <button type="button" onClick={() => { setReview(null); save(true); }} className="rounded-md bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] px-3 py-1.5 text-[12px] font-medium text-[color:var(--on-fill,#fff)] hover:bg-[color:var(--primary-button-hover-bg,#3478B5)] hover:[--on-fill:var(--primary-button-text,#fff)]">Save anyway</button>
               </div>
             )}
           </div>
@@ -1963,12 +1963,12 @@ export function FormRuleEditor({ rule, rules, fields, onCancel, onSave, onOpenRu
 
       {confirmLeave !== false && (
         <div className="fixed inset-0 z-[10050] flex items-center justify-center bg-black/30" onMouseDown={() => setConfirmLeave(false)}>
-          <div className="w-[400px] rounded-lg bg-white p-5 shadow-xl" onMouseDown={(e) => e.stopPropagation()}>
-            <h3 className="text-[15px] font-semibold text-[#364658]">Discard your changes?</h3>
-            <p className="mt-1.5 text-[13px] leading-[1.6] text-[#64748B]">This rule has edits that haven't been saved. Leaving now loses them.</p>
+          <div className="w-[400px] rounded-lg bg-[color:var(--page-background-color,#fff)] p-5 shadow-xl" onMouseDown={(e) => e.stopPropagation()}>
+            <h3 className="text-[15px] font-semibold text-[color:var(--detail-text,#364658)]">Discard your changes?</h3>
+            <p className="mt-1.5 text-[13px] leading-[1.6] text-[color:var(--detail-text-secondary,#64748B)]">This rule has edits that haven't been saved. Leaving now loses them.</p>
             <div className="mt-5 flex justify-end gap-2">
-              <button type="button" onClick={() => setConfirmLeave(false)} className="h-9 rounded border border-[#DFE5ED] bg-white px-4 text-[13px] font-medium text-[#364658] hover:bg-[#F9FAFB]">Keep editing</button>
-              <button type="button" onClick={() => (confirmLeave === 'list' ? onCancel() : onOpenRule(confirmLeave as string))} className="h-9 rounded bg-[#DC2626] px-4 text-[13px] font-medium text-white hover:bg-[#B91C1C]">Discard</button>
+              <button type="button" onClick={() => setConfirmLeave(false)} className="h-9 rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-4 text-[13px] font-medium text-[color:var(--detail-text,#364658)] hover:bg-[color:var(--detail-surface,#F9FAFB)]">Keep editing</button>
+              <button type="button" onClick={() => (confirmLeave === 'list' ? onCancel() : onOpenRule(confirmLeave as string))} className="h-9 rounded bg-[color:var(--red-60-fill,#DC2626)] px-4 text-[13px] font-medium text-[color:var(--on-fill,#fff)] hover:bg-[color:var(--red-70-fill,#B91C1C)]">Discard</button>
             </div>
           </div>
         </div>

@@ -58,8 +58,8 @@ export function TechnicianWorkloadPanel({
           setDesc(true);
         }
       }}
-      className={`cursor-pointer select-none whitespace-nowrap px-3 py-2.5 text-right text-[12px] font-semibold tracking-wider transition-colors hover:text-[#3D8BD0] ${
-        sort === key ? 'text-[#3D8BD0]' : 'text-[#364658]'
+      className={`cursor-pointer select-none whitespace-nowrap px-3 py-2.5 text-right text-[12px] font-semibold tracking-wider transition-colors hover:text-[color:var(--detail-accent,#3D8BD0)] ${
+        sort === key ? 'text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text,#364658)]'
       }`}
     >
       <span className="inline-flex items-center gap-1">
@@ -72,100 +72,100 @@ export function TechnicianWorkloadPanel({
   return (
     <>
       <div className="fixed inset-0 z-[10000] bg-black/40" onClick={onClose} />
-      <div className="fixed inset-y-0 right-0 z-[10001] flex w-[820px] max-w-[94vw] flex-col bg-white shadow-2xl">
-        <div className="flex flex-shrink-0 items-center justify-between border-b border-[#E5E7EB] px-6 py-4">
-          <h2 className="min-w-0 truncate text-[16px] font-semibold text-[#364658]">
+      <div className="fixed inset-y-0 right-0 z-[10001] flex w-[820px] max-w-[94vw] flex-col bg-[color:var(--page-background-color,#fff)] shadow-2xl">
+        <div className="flex flex-shrink-0 items-center justify-between border-b border-[color:var(--detail-border,#E5E7EB)] px-6 py-4">
+          <h2 className="min-w-0 truncate text-[16px] font-semibold text-[color:var(--detail-text,#364658)]">
             Technician workload
-            <span className="font-normal text-[#7B8FA5]"> — {rows.length} technicians</span>
+            <span className="font-normal text-[color:var(--detail-text-muted,#7B8FA5)]"> — {rows.length} technicians</span>
           </h2>
           <button
             onClick={onClose}
-            className="flex size-8 flex-shrink-0 items-center justify-center rounded transition-colors hover:bg-[#F3F4F6]"
+            className="flex size-8 flex-shrink-0 items-center justify-center rounded transition-colors hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)]"
           >
-            <X size={16} className="text-[#64748B]" />
+            <X size={16} className="text-[color:var(--detail-text-secondary,#64748B)]" />
           </button>
         </div>
 
         <div className="flex-shrink-0 px-6 pt-4">
-          <div className="flex h-9 items-center gap-2 rounded border border-[#d1d5db] bg-white px-3">
+          <div className="flex h-9 items-center gap-2 rounded border border-[color:var(--detail-border,#d1d5db)] bg-[color:var(--page-background-color,#fff)] px-3">
             <input
               autoFocus
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search technicians..."
-              className="h-full min-w-0 flex-1 text-[13px] text-[#364658] outline-none placeholder:text-[#9ca3af]"
+              className="h-full min-w-0 flex-1 text-[13px] text-[color:var(--detail-text,#364658)] outline-none placeholder:text-[color:var(--detail-text-faint,#9ca3af)]"
             />
             {search ? (
-              <button onClick={() => setSearch('')} className="flex-shrink-0 text-[#9ca3af] transition-colors hover:text-[#364658]">
+              <button onClick={() => setSearch('')} className="flex-shrink-0 text-[color:var(--detail-text-faint,#9ca3af)] transition-colors hover:text-[color:var(--detail-text,#364658)]">
                 <X size={14} />
               </button>
             ) : (
-              <Search size={15} className="flex-shrink-0 text-[#9ca3af]" />
+              <Search size={15} className="flex-shrink-0 text-[color:var(--detail-text-faint,#9ca3af)]" />
             )}
           </div>
         </div>
 
         <div className="flex-1 overflow-y-auto px-6 py-3">
           <table className="w-full">
-            <thead className="border-b border-[#e5e7eb]">
+            <thead className="border-b border-[color:var(--detail-border,#e5e7eb)]">
               <tr>
-                <th className="whitespace-nowrap px-3 py-2.5 text-left text-[12px] font-semibold tracking-wider text-[#364658]">
+                <th className="whitespace-nowrap px-3 py-2.5 text-left text-[12px] font-semibold tracking-wider text-[color:var(--detail-text,#364658)]">
                   Technician
                 </th>
-                <th className="whitespace-nowrap px-3 py-2.5 text-left text-[12px] font-semibold tracking-wider text-[#364658]">
+                <th className="whitespace-nowrap px-3 py-2.5 text-left text-[12px] font-semibold tracking-wider text-[color:var(--detail-text,#364658)]">
                   Group
                 </th>
                 {sortHeader('open', 'Open')}
                 {sortHeader('breached', 'Breached')}
                 {sortHeader('dueToday', 'Due today')}
-                <th className="whitespace-nowrap px-3 py-2.5 text-left text-[12px] font-semibold tracking-wider text-[#364658]">
+                <th className="whitespace-nowrap px-3 py-2.5 text-left text-[12px] font-semibold tracking-wider text-[color:var(--detail-text,#364658)]">
                   Load
                 </th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#e5e7eb] bg-white">
+            <tbody className="divide-y divide-[color:var(--detail-border,#e5e7eb)] bg-[color:var(--page-background-color,#fff)]">
               {pageRows.length === 0 ? (
                 <tr>
-                  <td colSpan={6} className="px-3 py-12 text-center text-[13px] text-[#9CA3AF]">
+                  <td colSpan={6} className="px-3 py-12 text-center text-[13px] text-[color:var(--detail-text-faint,#9CA3AF)]">
                     No technicians match.
                   </td>
                 </tr>
               ) : (
                 pageRows.map((r) => (
-                  <tr key={r.name} onClick={() => onPick(r.name)} className="cursor-pointer transition-colors hover:bg-[#f9fafb]">
+                  <tr key={r.name} onClick={() => onPick(r.name)} className="cursor-pointer transition-colors hover:bg-[color:var(--detail-surface,#f9fafb)]">
                     <td className="whitespace-nowrap px-3 py-2.5">
                       <span className="inline-flex items-center gap-2">
-                        <span className="flex size-5 flex-shrink-0 items-center justify-center rounded bg-[#3D8BD0] text-[9px] font-semibold text-white">
+                        <span className="flex size-5 flex-shrink-0 items-center justify-center rounded bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] text-[9px] font-semibold text-[color:var(--on-fill,#fff)]">
                           {r.initials}
                         </span>
-                        <span className="text-[12px] font-medium text-[#364658]">{r.name}</span>
+                        <span className="text-[12px] font-medium text-[color:var(--detail-text,#364658)]">{r.name}</span>
                       </span>
                     </td>
-                    <td className="whitespace-nowrap px-3 py-2.5 text-[12px] text-[#64748B]">{r.group}</td>
-                    <td className="whitespace-nowrap px-3 py-2.5 text-right text-[12px] font-semibold tabular-nums text-[#364658]">
+                    <td className="whitespace-nowrap px-3 py-2.5 text-[12px] text-[color:var(--detail-text-secondary,#64748B)]">{r.group}</td>
+                    <td className="whitespace-nowrap px-3 py-2.5 text-right text-[12px] font-semibold tabular-nums text-[color:var(--detail-text,#364658)]">
                       {r.open}
                     </td>
                     <td className="whitespace-nowrap px-3 py-2.5 text-right text-[12px] tabular-nums">
                       {r.breached ? (
-                        <span className="font-semibold text-[#EF4444]">{r.breached}</span>
+                        <span className="font-semibold text-[color:var(--red-60,#EF4444)]">{r.breached}</span>
                       ) : (
-                        <span className="text-[#9ca3af]">—</span>
+                        <span className="text-[color:var(--detail-text-faint,#9ca3af)]">—</span>
                       )}
                     </td>
                     <td className="whitespace-nowrap px-3 py-2.5 text-right text-[12px] tabular-nums">
                       {r.dueToday ? (
-                        <span className="font-medium text-[#B45309]">{r.dueToday}</span>
+                        <span className="font-medium text-[color:var(--detail-tag-warning-text,#B45309)]">{r.dueToday}</span>
                       ) : (
-                        <span className="text-[#9ca3af]">—</span>
+                        <span className="text-[color:var(--detail-text-faint,#9ca3af)]">—</span>
                       )}
                     </td>
                     <td className="px-3 py-2.5">
-                      <span className="flex h-1.5 w-[120px] overflow-hidden rounded-full bg-[#F1F5F9]">
+                      <span className="flex h-1.5 w-[120px] overflow-hidden rounded-full bg-[color:var(--detail-segment-active-bg,#F1F5F9)]">
                         <span
                           className="block h-full rounded-full"
                           style={{
                             width: `${(r.open / maxOpen) * 100}%`,
-                            backgroundColor: r.breached ? '#EF4444' : r.open ? '#3D8BD0' : 'transparent',
+                            backgroundColor: r.breached ? 'var(--red-60-fill,#EF4444)' : r.open ? 'var(--primary-button-bg,#3D8BD0)' : 'transparent',
                           }}
                         />
                       </span>
@@ -178,7 +178,7 @@ export function TechnicianWorkloadPanel({
         </div>
 
         {/* Outside the scroll region, so it pins to the panel's bottom edge. */}
-        <div className="flex-shrink-0 border-t border-[#E5E7EB] bg-white">
+        <div className="flex-shrink-0 border-t border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)]">
           <Pagination
             currentPage={page}
             totalPages={Math.max(1, Math.ceil(filtered.length / perPage))}

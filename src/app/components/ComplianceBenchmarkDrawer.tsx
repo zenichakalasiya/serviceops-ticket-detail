@@ -33,20 +33,20 @@ type Tab = 'rules' | 'endpoints' | 'policies';
 const TABS: [Tab, string][] = [['rules', 'Rules'], ['endpoints', 'Endpoints'], ['policies', 'Audits']];
 const POLICY_STATUSES = ['Compliant', 'Non-Compliant', 'Scanning', 'Not Scanned'] as const;
 const OUTCOME_TONE: Record<EndpointOutcome, { bg: string; text: string }> = {
-  Compliant: { bg: '#ECFDF3', text: '#15803D' },
-  'Non-Compliant': { bg: '#FEF3F2', text: '#B42318' },
-  'Not Scanned': { bg: '#F1F5F9', text: '#64748B' },
+  Compliant: { bg: 'var(--detail-tag-success-bg,#ECFDF3)', text: 'var(--detail-tag-success-text,#15803D)' },
+  'Non-Compliant': { bg: 'var(--detail-tag-danger-bg,#FEF3F2)', text: 'var(--detail-tag-danger-text,#B42318)' },
+  'Not Scanned': { bg: 'var(--detail-segment-active-bg,#F1F5F9)', text: 'var(--detail-text-secondary,#64748B)' },
 };
 const DIM = '#94A3B8';
-const th = 'px-4 py-2.5 text-left text-[12px] font-semibold tracking-wider text-[#364658]';
+const th = 'px-4 py-2.5 text-left text-[12px] font-semibold tracking-wider text-[color:var(--detail-text,#364658)]';
 const statusColor = (s: string) => POLICY_STATUS_OPTIONS.find((o) => o.label === s)?.color ?? DIM;
 
 function kpi(key: string, label: string, value: React.ReactNode, tip: string): HeaderKpiItem {
   return {
     key, tip, node: (
       <span className="inline-flex items-center gap-1.5">
-        <span className="text-[11px] text-[#7B8FA5]">{label}</span>
-        <span className="text-[12px] font-medium text-[#364658]">{value}</span>
+        <span className="text-[11px] text-[color:var(--detail-text-muted,#7B8FA5)]">{label}</span>
+        <span className="text-[12px] font-medium text-[color:var(--detail-text,#364658)]">{value}</span>
       </span>
     ),
   };
@@ -54,7 +54,7 @@ function kpi(key: string, label: string, value: React.ReactNode, tip: string): H
 const OutcomePill = ({ outcome }: { outcome: EndpointOutcome }) => (
   <span className="inline-block rounded-sm px-2 py-0.5 text-[12px] font-medium" style={{ backgroundColor: OUTCOME_TONE[outcome].bg, color: OUTCOME_TONE[outcome].text }}>{outcome}</span>
 );
-const IdPill = ({ id }: { id: string }) => <span className="flex-shrink-0 rounded bg-[#e8f4fd] px-1.5 py-0.5 text-[11px] font-medium text-[#3D8BD0]">{id}</span>;
+const IdPill = ({ id }: { id: string }) => <span className="flex-shrink-0 rounded bg-[color:var(--detail-pill-bg,#e8f4fd)] px-1.5 py-0.5 text-[11px] font-medium text-[color:var(--detail-accent,#3D8BD0)]">{id}</span>;
 
 export function ComplianceBenchmarkDrawer({
   activeAssetId, stackTabs, onCloseTab, onTabChange, onClose, stackWidth, onStackWidthChange, stackMinimized, onStackMinimizedChange,
@@ -134,7 +134,7 @@ export function ComplianceBenchmarkDrawer({
   /* ── Rules ── a rule FAILS here when any endpoint of any policy running this benchmark failed it. */
   const ruleResult = (id: string) => { const t = byRule.get(id); return !t ? 'Not Checked' : t.failed ? 'Fail' : 'Pass'; };
   const ruleGroups = [
-    { key: 'result', label: 'Result', options: [{ value: 'Fail', dot: '#EF4444' }, { value: 'Pass', dot: '#22C55E' }, { value: 'Not Checked', dot: '#94A3B8' }] },
+    { key: 'result', label: 'Result', options: [{ value: 'Fail', dot: 'var(--red-60,#EF4444)' }, { value: 'Pass', dot: 'var(--green-50,#22C55E)' }, { value: 'Not Checked', dot: '#94A3B8' }] },
     { key: 'severity', label: 'Severity', options: SEVERITIES.map((s) => ({ value: s, dot: SEVERITY_COLOR[s] })) },
     { key: 'assessment', label: 'Assessment', options: [{ value: 'Automated' }, { value: 'Manual' }] },
     { key: 'profile', label: 'Profile', options: [{ value: 'L1' }, { value: 'L2' }] },
@@ -166,7 +166,7 @@ export function ComplianceBenchmarkDrawer({
   const kpis = [
     ckpi('type', 'OS Type', b.type),
     ckpi('version', 'OS Version', b.osVersion, { chip: 'neutral' }),
-    ckpi('rules', 'Rules', ruleIds.length, { color: '#3D8BD0', tip: `${ruleIds.length} rules` }),
+    ckpi('rules', 'Rules', ruleIds.length, { color: 'var(--detail-accent,#3D8BD0)', tip: `${ruleIds.length} rules` }),
   ];
   /* Type, Version, Profile and the rule count are in the header — not repeated here. */
   const fields: [string, React.ReactNode][] = [
@@ -178,49 +178,49 @@ export function ComplianceBenchmarkDrawer({
 
   return (
     <>
-      <div className={`fixed right-0 top-0 z-50 flex h-screen flex-col bg-white shadow-2xl ${full ? '' : 'border-l border-[#e5e7eb]'}`} style={{ width: full ? '100vw' : 1080 }} data-drawer>
-        <div className="flex items-center border-b border-[#e5e7eb] bg-[#f9fafb]">
+      <div className={`fixed right-0 top-0 z-50 flex h-screen flex-col bg-[color:var(--page-background-color,#fff)] shadow-2xl ${full ? '' : 'border-l border-[color:var(--detail-border,#e5e7eb)]'}`} style={{ width: full ? '100vw' : 1080 }} data-drawer>
+        <div className="flex items-center border-b border-[color:var(--detail-border,#e5e7eb)] bg-[color:var(--detail-surface,#f9fafb)]">
           <DrawerTabStrip items={tabs} activeId={b.id} onSelect={(id) => onTabChange?.(id)} onClose={(id) => onCloseTab?.(id)} />
-          <button onClick={() => onStackMinimizedChange?.(true)} className="border-l border-[#e5e7eb] p-2 hover:bg-[#e5e7eb]" title="Minimize">
+          <button onClick={() => onStackMinimizedChange?.(true)} className="border-l border-[color:var(--detail-border,#e5e7eb)] p-2 hover:bg-[color:var(--neutral-lighter,#e5e7eb)]" title="Minimize">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 12h14" stroke="#364658" strokeWidth="2" strokeLinecap="round" /></svg>
           </button>
-          <button onClick={toggleFull} className="p-2 hover:bg-[#e5e7eb]" title={full ? 'Switch to small view' : 'Switch to full view'}>
+          <button onClick={toggleFull} className="p-2 hover:bg-[color:var(--neutral-lighter,#e5e7eb)]" title={full ? 'Switch to small view' : 'Switch to full view'}>
             {full ? (
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><rect x="4" y="8" width="12" height="12" rx="1.5" stroke="#364658" strokeWidth="2" /><path d="M8 8V6.5A1.5 1.5 0 0 1 9.5 5H18A1.5 1.5 0 0 1 19.5 6.5V15A1.5 1.5 0 0 1 18 16.5H16" stroke="#364658" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
             ) : (
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><rect x="5" y="5" width="14" height="14" rx="1.5" stroke="#364658" strokeWidth="2" /></svg>
             )}
           </button>
-          <button onClick={onClose} className="p-2 hover:bg-[#e5e7eb]" title="Close"><X size={18} className="text-[#364658]" /></button>
+          <button onClick={onClose} className="p-2 hover:bg-[color:var(--neutral-lighter,#e5e7eb)]" title="Close"><X size={18} className="text-[color:var(--detail-text,#364658)]" /></button>
         </div>
 
-        <div className="flex flex-shrink-0 items-start justify-between border-b border-[#e5e7eb] bg-white px-6 py-4">
+        <div className="flex flex-shrink-0 items-start justify-between border-b border-[color:var(--detail-border,#e5e7eb)] bg-[color:var(--page-background-color,#fff)] px-6 py-4">
           <div className="min-w-0 flex-1">
-            <h1 className="flex min-w-0 items-center gap-2 text-[18px] font-semibold text-[#364658]">
+            <h1 className="flex min-w-0 items-center gap-2 text-[18px] font-semibold text-[color:var(--detail-text,#364658)]">
               <HeaderIdPill id={b.id} />
               <span className="line-clamp-2 break-words">{b.name}</span>
             </h1>
             <HeaderKpiRow items={kpis} gap="mt-[3px]" />
           </div>
           <div className="-my-[2.5px] flex flex-shrink-0 items-center gap-2">
-            <HeaderCopyButton variant="link" value={`/compliance-benchmarks?open=${b.id}`} label="Copy Benchmark URL" />
+            <HeaderCopyButton linkIcon variant="link" value={`/compliance-benchmarks?open=${b.id}`} label="Copy Benchmark URL" />
           </div>
         </div>
 
         <div className="flex min-h-0 flex-1">
           <div className="flex min-w-0 flex-1 flex-col">
-            <div className="flex flex-shrink-0 gap-2.5 border-b border-[#e5e7eb] px-6">
+            <div className="flex flex-shrink-0 gap-2.5 border-b border-[color:var(--detail-border,#e5e7eb)] px-6">
               {TABS.map(([id, label]) => (
                 <button
                   key={id}
                   type="button"
                   onClick={() => setTab(id)}
-                  className={`-mb-px whitespace-nowrap border-b-2 px-2 py-3 text-[14px] font-medium transition-colors ${tab === id ? 'border-[#3D8BD0] text-[#3D8BD0]' : 'border-transparent text-[#6b7280] hover:border-[#CBD5E1] hover:bg-[#F5F7FA]'}`}
+                  className={`-mb-px whitespace-nowrap border-b-2 px-2 py-3 text-[14px] font-medium transition-colors ${tab === id ? 'border-[color:var(--detail-accent,#3D8BD0)] text-[color:var(--detail-accent,#3D8BD0)]' : 'border-transparent text-[color:var(--detail-text-secondary,#6b7280)] hover:border-[color:var(--detail-border,#CBD5E1)] hover:bg-[color:var(--detail-surface,#F5F7FA)]'}`}
                 >
                   {label}
-                  {id === 'rules' && <span className="ml-1.5 rounded-full bg-[#EBF5FF] px-1.5 text-[11px] font-semibold text-[#3D8BD0]">{ruleIds.length}</span>}
-                  {id === 'endpoints' && <span className="ml-1.5 rounded-full bg-[#EBF5FF] px-1.5 text-[11px] font-semibold text-[#3D8BD0]">{endpoints.length}</span>}
-                  {id === 'policies' && <span className="ml-1.5 rounded-full bg-[#EBF5FF] px-1.5 text-[11px] font-semibold text-[#3D8BD0]">{mine.length}</span>}
+                  {id === 'rules' && <span className="ml-1.5 rounded-full bg-[color:var(--detail-pill-bg,#EBF5FF)] px-1.5 text-[11px] font-semibold text-[color:var(--detail-accent,#3D8BD0)]">{ruleIds.length}</span>}
+                  {id === 'endpoints' && <span className="ml-1.5 rounded-full bg-[color:var(--detail-pill-bg,#EBF5FF)] px-1.5 text-[11px] font-semibold text-[color:var(--detail-accent,#3D8BD0)]">{endpoints.length}</span>}
+                  {id === 'policies' && <span className="ml-1.5 rounded-full bg-[color:var(--detail-pill-bg,#EBF5FF)] px-1.5 text-[11px] font-semibold text-[color:var(--detail-accent,#3D8BD0)]">{mine.length}</span>}
                 </button>
               ))}
             </div>
@@ -237,22 +237,22 @@ export function ComplianceBenchmarkDrawer({
               {tab === 'endpoints' && (
                 <div className="px-6 py-4">
                   {endpoints.length === 0 ? (
-                    <p className="py-10 text-center text-[13px] text-[#9CA3AF]">No audit using this benchmark checks any endpoint.</p>
+                    <p className="py-10 text-center text-[13px] text-[color:var(--detail-text-faint,#9CA3AF)]">No audit using this benchmark checks any endpoint.</p>
                   ) : (
                     <>
                     <TabListToolbar search={epQ} onSearch={setEpQ} groups={epGroups} value={epF} onChange={setEpF} />
                     <div className="overflow-x-auto"><table className="w-full min-w-[760px] table-fixed">
                       <colgroup><col className="w-[34%]" /><col className="w-[16%]" /><col className="w-[20%]" /><col className="w-[16%]" /><col /></colgroup>
-                      <thead><tr className="border-b border-[#e5e7eb]">{['Endpoint', 'IP Address', 'Remote Office', 'Result', 'Audits'].map((h) => <th key={h} className={th}>{h}</th>)}</tr></thead>
-                      <tbody className="divide-y divide-[#e5e7eb]">
+                      <thead><tr className="border-b border-[color:var(--detail-border,#e5e7eb)]">{['Endpoint', 'IP Address', 'Remote Office', 'Result', 'Audits'].map((h) => <th key={h} className={th}>{h}</th>)}</tr></thead>
+                      <tbody className="divide-y divide-[color:var(--detail-border,#e5e7eb)]">
                         {shownEndpoints.map((e) => {
                           return (
-                            <tr key={e.endpoint.id} onClick={() => openEndpoint(e.endpoint.id)} className="group/row cursor-pointer transition-colors hover:bg-[#f9fafb]">
-                              <td className="px-4 py-3"><span className="flex min-w-0 items-center gap-2"><IdPill id={e.endpoint.id} /><span className="truncate text-[13px] text-[#364658] group-hover/row:text-[#3D8BD0]">{e.endpoint.hostName}</span></span></td>
-                              <td className="px-4 py-3 text-[13px] tabular-nums text-[#64748B]">{e.endpoint.ip}</td>
-                              <td className="px-4 py-3"><span className="block truncate text-[13px] text-[#64748B]">{e.endpoint.office}</span></td>
+                            <tr key={e.endpoint.id} onClick={() => openEndpoint(e.endpoint.id)} className="group/row cursor-pointer transition-colors hover:bg-[color:var(--detail-surface,#f9fafb)]">
+                              <td className="px-4 py-3"><span className="flex min-w-0 items-center gap-2"><IdPill id={e.endpoint.id} /><span className="truncate text-[13px] text-[color:var(--detail-text,#364658)] group-hover/row:text-[color:var(--detail-accent,#3D8BD0)]">{e.endpoint.hostName}</span></span></td>
+                              <td className="px-4 py-3 text-[13px] tabular-nums text-[color:var(--detail-text-secondary,#64748B)]">{e.endpoint.ip}</td>
+                              <td className="px-4 py-3"><span className="block truncate text-[13px] text-[color:var(--detail-text-secondary,#64748B)]">{e.endpoint.office}</span></td>
                               <td className="px-4 py-3"><OutcomePill outcome={e.outcome} /></td>
-                              <td className="px-4 py-3 text-[13px] tabular-nums text-[#64748B]">{e.policies}</td>
+                              <td className="px-4 py-3 text-[13px] tabular-nums text-[color:var(--detail-text-secondary,#64748B)]">{e.policies}</td>
                             </tr>
                           );
                         })}
@@ -267,7 +267,7 @@ export function ComplianceBenchmarkDrawer({
               {tab === 'policies' && (
                 <div className="pb-6 pt-4">
                   {mine.length === 0 ? (
-                    <p className="py-10 text-center text-[13px] text-[#9CA3AF]">No audit runs this benchmark yet.</p>
+                    <p className="py-10 text-center text-[13px] text-[color:var(--detail-text-faint,#9CA3AF)]">No audit runs this benchmark yet.</p>
                   ) : (
                     <>
                       <StatsCardsRow
@@ -284,16 +284,16 @@ export function ComplianceBenchmarkDrawer({
                         <TabListToolbar search={polQ} onSearch={setPolQ} groups={polGroups} value={polF} onChange={setPolF} />
                         <div className="overflow-x-auto"><table className="w-full min-w-[720px] table-fixed">
                           <colgroup><col /><col className="w-[170px]" /><col className="w-[110px]" /><col className="w-[190px]" /></colgroup>
-                          <thead><tr className="border-b border-[#e5e7eb]">{['Audit', 'Status', 'Endpoints', 'Last Scan'].map((h) => <th key={h} className={th}>{h}</th>)}</tr></thead>
-                          <tbody className="divide-y divide-[#e5e7eb]">
+                          <thead><tr className="border-b border-[color:var(--detail-border,#e5e7eb)]">{['Audit', 'Status', 'Endpoints', 'Last Scan'].map((h) => <th key={h} className={th}>{h}</th>)}</tr></thead>
+                          <tbody className="divide-y divide-[color:var(--detail-border,#e5e7eb)]">
                             {shownPolicies.map((p) => {
                               const st = statusOf(p);
                               return (
-                                <tr key={p.id} onClick={() => openPolicy(p.id)} className="group/row cursor-pointer transition-colors hover:bg-[#f9fafb]">
-                                  <td className="px-4 py-3"><span className="flex min-w-0 items-center gap-2"><IdPill id={p.id} /><span className="truncate text-[13px] text-[#364658] group-hover/row:text-[#3D8BD0]">{p.name}</span></span></td>
-                                  <td className="px-4 py-3"><span className="flex items-center gap-2 text-[13px] text-[#364658]"><span className="size-2 rounded-full" style={{ backgroundColor: statusColor(st) }} />{st}</span></td>
-                                  <td className="px-4 py-3 text-[13px] tabular-nums text-[#64748B]">{endpointResults(p).length}</td>
-                                  <td className="whitespace-nowrap px-4 py-3 text-[13px] text-[#64748B]">{fmtStamp(p.lastScan?.at)}</td>
+                                <tr key={p.id} onClick={() => openPolicy(p.id)} className="group/row cursor-pointer transition-colors hover:bg-[color:var(--detail-surface,#f9fafb)]">
+                                  <td className="px-4 py-3"><span className="flex min-w-0 items-center gap-2"><IdPill id={p.id} /><span className="truncate text-[13px] text-[color:var(--detail-text,#364658)] group-hover/row:text-[color:var(--detail-accent,#3D8BD0)]">{p.name}</span></span></td>
+                                  <td className="px-4 py-3"><span className="flex items-center gap-2 text-[13px] text-[color:var(--detail-text,#364658)]"><span className="size-2 rounded-full" style={{ backgroundColor: statusColor(st) }} />{st}</span></td>
+                                  <td className="px-4 py-3 text-[13px] tabular-nums text-[color:var(--detail-text-secondary,#64748B)]">{endpointResults(p).length}</td>
+                                  <td className="whitespace-nowrap px-4 py-3 text-[13px] text-[color:var(--detail-text-secondary,#64748B)]">{fmtStamp(p.lastScan?.at)}</td>
                                 </tr>
                               );
                             })}
@@ -308,16 +308,16 @@ export function ComplianceBenchmarkDrawer({
             </div>
           </div>
 
-          <aside className="flex w-[380px] flex-shrink-0 flex-col border-l border-[#e5e7eb] bg-white">
-            <div className="flex-shrink-0 border-b border-[#e5e7eb] px-4 py-3 text-[16px] font-semibold text-[#364658]">Benchmark Properties</div>
+          <aside className="flex w-[380px] flex-shrink-0 flex-col border-l border-[color:var(--detail-border,#e5e7eb)] bg-[color:var(--page-background-color,#fff)]">
+            <div className="flex-shrink-0 border-b border-[color:var(--detail-border,#e5e7eb)] px-4 py-3 text-[16px] font-semibold text-[color:var(--detail-text,#364658)]">Benchmark Properties</div>
             <div className="min-h-0 flex-1 overflow-y-auto p-4">
-              <div className="overflow-hidden rounded-lg border border-[#e5e7eb]">
-                <div className="border-b border-[#e5e7eb] px-4 py-3 text-[14px] font-semibold text-[#364658]">Benchmark Fields</div>
+              <div className="overflow-hidden rounded-lg border border-[color:var(--detail-border,#e5e7eb)]">
+                <div className="border-b border-[color:var(--detail-border,#e5e7eb)] px-4 py-3 text-[14px] font-semibold text-[color:var(--detail-text,#364658)]">Benchmark Fields</div>
                 <dl className="space-y-3.5 px-4 py-4">
                   {fields.map(([label, value]) => (
                     <div key={label}>
-                      <dt className="text-[12px] text-[#64748B]">{label}</dt>
-                      <dd className="mt-0.5 text-[13px] leading-[1.55] text-[#364658]">{value}</dd>
+                      <dt className="text-[12px] text-[color:var(--detail-text-secondary,#64748B)]">{label}</dt>
+                      <dd className="mt-0.5 text-[13px] leading-[1.55] text-[color:var(--detail-text,#364658)]">{value}</dd>
                     </div>
                   ))}
                 </dl>

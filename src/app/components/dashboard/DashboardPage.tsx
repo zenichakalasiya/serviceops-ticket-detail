@@ -30,7 +30,7 @@ export function defaultBoardPath() {
 export function DashFrame({ activePage, onNavigate, children }: { activePage: string; onNavigate: (p: string) => void; children: ReactNode }) {
   useDashStore();
   return (
-    <div className="flex h-screen bg-[#f9fafb]">
+    <div className="flex h-screen bg-[color:var(--detail-surface,#f9fafb)]">
       <Sidebar activePage={activePage} onNavigate={onNavigate} />
       <div className="flex min-w-0 flex-1 flex-col overflow-hidden">
         <Header selectedCount={0} onOpenAdmin={() => onNavigate('admin')} />

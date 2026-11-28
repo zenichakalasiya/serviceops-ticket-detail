@@ -80,7 +80,7 @@ const nonItFromForm = (r: CreatedRecord): NonItAsset => {
     assetType: str(v.assetType, 'Furniture'),
     status: str(v.status, 'In Use') as NonItAsset['status'],
     impact: str(v.impact, 'Low'),
-    managedBy: managedBy === 'Unassigned' ? { name: managedBy } : { name: managedBy, initials: initialsOf(managedBy), color: '#3D8BD0' },
+    managedBy: managedBy === 'Unassigned' ? { name: managedBy } : { name: managedBy, initials: initialsOf(managedBy), color: 'var(--detail-accent,#3D8BD0)' },
     usedBy: str(v.usedBy) || null,
     managedByGroup: str(v.managedByGroup, 'Unassigned'),
   };
@@ -124,7 +124,7 @@ const buildCards = (tickets: Ticket[]): StatCard[] => {
       sub: 'awaiting repair or disposal',
       hint: 'Show assets that are not working',
       filter: one('status', ['Not Working']),
-      valueColor: broken > 0 ? '#B42318' : '#15803D',
+      valueColor: broken > 0 ? 'var(--detail-tag-danger-text,#B42318)' : 'var(--green-70,#15803D)',
     },
     {
       label: 'Warranty expiring',
@@ -132,14 +132,14 @@ const buildCards = (tickets: Ticket[]): StatCard[] => {
       sub: expired ? `within 30 days · ${expired} already expired` : 'within 30 days',
       hint: 'Show warranty expiring soon',
       filter: one('x_warrantyBand', ['Expiring soon']),
-      valueColor: expSoon > 0 ? '#B45309' : undefined,
+      valueColor: expSoon > 0 ? 'var(--orange-80,#B45309)' : undefined,
     },
     { label: 'Book value', value: fmtINR(bookValue), sub: 'current depreciated value' },
     {
       label: 'Active incidents',
       value: openIncidents,
       sub: `open records on ${impacted} asset${impacted === 1 ? '' : 's'}`,
-      valueColor: openIncidents > 0 ? '#B42318' : undefined,
+      valueColor: openIncidents > 0 ? 'var(--detail-tag-danger-text,#B42318)' : undefined,
     },
   ];
 };
@@ -153,17 +153,17 @@ const buildDashboard = (tickets: Ticket[]): DashConfig => {
   });
   return {
     tiles: [
-      { icon: Boxes, color: '#3D8BD0', label: 'Total assets', value: t.length, sub: 'in the register' },
+      { icon: Boxes, color: 'var(--blue-50,#3D8BD0)', label: 'Total assets', value: t.length, sub: 'in the register' },
       {
-        icon: CheckCircle2, color: '#22C55E', label: 'In Use', value: n((x) => x.status === 'In Use'),
+        icon: CheckCircle2, color: 'var(--green-50,#22C55E)', label: 'In Use', value: n((x) => x.status === 'In Use'),
         sub: 'allocated and working', filter: ruleIs('status', 'In Use'), hint: 'Show assets in use',
       },
       {
-        icon: AlertTriangle, color: '#DC2626', label: 'Not Working', value: n((x) => x.status === 'Not Working'),
+        icon: AlertTriangle, color: 'var(--red-60,#DC2626)', label: 'Not Working', value: n((x) => x.status === 'Not Working'),
         sub: 'awaiting repair or disposal', filter: ruleIs('status', 'Not Working'), hint: 'Show assets that are not working',
       },
       {
-        icon: CalendarClock, color: '#F59E0B', label: 'Warranty expiring', value: n((x) => x.x_warrantyBand === 'Expiring soon'),
+        icon: CalendarClock, color: 'var(--yellow-60,#F59E0B)', label: 'Warranty expiring', value: n((x) => x.x_warrantyBand === 'Expiring soon'),
         sub: 'within 30 days', filter: ruleIs('x_warrantyBand', 'Expiring soon'), hint: 'Show warranty expiring soon',
       },
     ],
@@ -171,38 +171,38 @@ const buildDashboard = (tickets: Ticket[]): DashConfig => {
       {
         kind: 'donut', title: 'Lifecycle', centerLabel: 'assets',
         segs: [
-          seg('In Use', n((x) => x.status === 'In Use'), '#22C55E', 'status'),
-          seg('In Stock', n((x) => x.status === 'In Stock'), '#3D8BD0', 'status'),
-          seg('In Store', n((x) => x.status === 'In Store'), '#0EA5E9', 'status'),
-          seg('Not Working', n((x) => x.status === 'Not Working'), '#DC2626', 'status'),
+          seg('In Use', n((x) => x.status === 'In Use'), 'var(--green-50,#22C55E)', 'status'),
+          seg('In Stock', n((x) => x.status === 'In Stock'), 'var(--blue-40,#3D8BD0)', 'status'),
+          seg('In Store', n((x) => x.status === 'In Store'), 'var(--cyan-50,#0EA5E9)', 'status'),
+          seg('Not Working', n((x) => x.status === 'Not Working'), 'var(--red-60,#DC2626)', 'status'),
         ],
       },
       {
         kind: 'donut', title: 'Warranty', centerLabel: 'assets',
         segs: [
-          seg('Covered', n((x) => x.x_warrantyBand === 'Covered'), '#22C55E', 'x_warrantyBand'),
-          seg('Expiring soon', n((x) => x.x_warrantyBand === 'Expiring soon'), '#F59E0B', 'x_warrantyBand'),
-          seg('Expired', n((x) => x.x_warrantyBand === 'Expired'), '#DC2626', 'x_warrantyBand'),
+          seg('Covered', n((x) => x.x_warrantyBand === 'Covered'), 'var(--green-50,#22C55E)', 'x_warrantyBand'),
+          seg('Expiring soon', n((x) => x.x_warrantyBand === 'Expiring soon'), 'var(--yellow-60,#F59E0B)', 'x_warrantyBand'),
+          seg('Expired', n((x) => x.x_warrantyBand === 'Expired'), 'var(--red-60,#DC2626)', 'x_warrantyBand'),
         ],
       },
       {
         kind: 'bars', title: 'Asset types', sub: 'by count',
         rows: countBy(t, 'x_assetType').slice(0, 6).map(([label, value]) => ({
-          label, value, color: '#3D8BD0', filter: ruleIs('x_assetType', label),
+          label, value, color: 'var(--detail-accent,#3D8BD0)', filter: ruleIs('x_assetType', label),
         })),
       },
       {
         kind: 'bars', title: 'Managed by group', sub: 'ownership spread',
         rows: countBy(t, 'managedByGroup').slice(0, 6).map(([label, value]) => ({
-          label, value, color: '#8B5CF6', filter: ruleIs('managedByGroup', label),
+          label, value, color: 'var(--purple-60,#8B5CF6)', filter: ruleIs('managedByGroup', label),
         })),
       },
       {
         kind: 'donut', title: 'Impact', centerLabel: 'assets',
         segs: [
-          seg('On Organization', n((x) => x.x_impact === 'On Organization'), '#8B5CF6', 'x_impact'),
-          seg('On Department', n((x) => x.x_impact === 'On Department'), '#3D8BD0', 'x_impact'),
-          seg('On Users', n((x) => x.x_impact === 'On Users'), '#22C55E', 'x_impact'),
+          seg('On Organization', n((x) => x.x_impact === 'On Organization'), 'var(--purple-60,#8B5CF6)', 'x_impact'),
+          seg('On Department', n((x) => x.x_impact === 'On Department'), 'var(--detail-accent,#3D8BD0)', 'x_impact'),
+          seg('On Users', n((x) => x.x_impact === 'On Users'), 'var(--green-50,#22C55E)', 'x_impact'),
         ],
       },
     ],

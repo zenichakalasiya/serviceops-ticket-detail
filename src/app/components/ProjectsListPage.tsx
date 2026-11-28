@@ -131,13 +131,13 @@ export function ProjectsListPage({ onNavigate }: { onNavigate: (page: string) =>
   const allCurrentSelected = currentPageIds.every(id => selected.has(id)) && currentPageIds.length > 0;
 
   return (
-    <div className="flex h-screen bg-[#f9fafb]">
+    <div className="flex h-screen bg-[color:var(--detail-surface,#f9fafb)]">
       <Sidebar activePage="projects" onNavigate={onNavigate} />
       <div className="flex flex-1 flex-col overflow-hidden">
         <Header selectedCount={selected.size} />
         <AssetsToolbar searchQuery={searchQuery} setSearchQuery={setSearchQuery} title="Projects" viewLabel="All Projects" />
         <main className="flex-1 overflow-hidden flex flex-col">
-          <div className="flex-1 overflow-auto bg-white min-h-0">
+          <div className="flex-1 overflow-auto bg-[color:var(--page-background-color,#fff)] min-h-0">
             <ProjectsTable
               projects={paginated}
               selected={selected}

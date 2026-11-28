@@ -152,7 +152,7 @@ const buildCards = (tickets: Ticket[]): StatCard[] => {
       sub: 'past end of life, still on endpoints',
       hint: 'Show retired applications',
       filter: one('status', 'Retired'),
-      valueColor: retired > 0 ? '#B45309' : '#15803D',
+      valueColor: retired > 0 ? 'var(--orange-80,#B45309)' : 'var(--green-70,#15803D)',
     },
     {
       label: 'No owner',
@@ -160,7 +160,7 @@ const buildCards = (tickets: Ticket[]): StatCard[] => {
       sub: 'nobody accountable for the app',
       hint: 'Show applications with no owner',
       filter: one('assignedTo', 'Unassigned'),
-      valueColor: unowned > 0 ? '#B45309' : undefined,
+      valueColor: unowned > 0 ? 'var(--orange-80,#B45309)' : undefined,
     },
     { label: 'Managing groups', value: groups, sub: 'teams holding these applications' },
   ];
@@ -175,17 +175,17 @@ const buildDashboard = (tickets: Ticket[]): DashConfig => {
   });
   return {
     tiles: [
-      { icon: Gauge, color: '#3D8BD0', label: 'Metered applications', value: t.length, sub: 'under metering' },
+      { icon: Gauge, color: 'var(--blue-50,#3D8BD0)', label: 'Metered applications', value: t.length, sub: 'under metering' },
       {
-        icon: CirclePlay, color: '#22C55E', label: 'In use', value: n((x) => x.status === 'In Use'),
+        icon: CirclePlay, color: 'var(--green-50,#22C55E)', label: 'In use', value: n((x) => x.status === 'In Use'),
         sub: 'deployed on endpoints', filter: ruleIs('status', 'In Use'), hint: 'Show applications in use',
       },
       {
-        icon: AppWindow, color: '#8B5CF6', label: 'Retired installed', value: n((x) => x.status === 'Retired'),
+        icon: AppWindow, color: 'var(--purple-60,#8B5CF6)', label: 'Retired installed', value: n((x) => x.status === 'Retired'),
         sub: 'past end of life', filter: ruleIs('status', 'Retired'), hint: 'Show retired applications',
       },
       {
-        icon: UserRoundX, color: '#F59E0B', label: 'No owner', value: n((x) => x.assignedTo?.name === 'Unassigned'),
+        icon: UserRoundX, color: 'var(--yellow-60,#F59E0B)', label: 'No owner', value: n((x) => x.assignedTo?.name === 'Unassigned'),
         sub: 'nobody accountable', filter: ruleIs('assignedTo', 'Unassigned'), hint: 'Show applications with no owner',
       },
     ],
@@ -193,27 +193,27 @@ const buildDashboard = (tickets: Ticket[]): DashConfig => {
       {
         kind: 'donut', title: 'Lifecycle', centerLabel: 'applications',
         segs: [
-          seg('In Use', n((x) => x.status === 'In Use'), '#22C55E', 'status'),
-          seg('In Stock', n((x) => x.status === 'In Stock'), '#3D8BD0', 'status'),
+          seg('In Use', n((x) => x.status === 'In Use'), 'var(--green-50,#22C55E)', 'status'),
+          seg('In Stock', n((x) => x.status === 'In Stock'), 'var(--blue-40,#3D8BD0)', 'status'),
           seg('Retired', n((x) => x.status === 'Retired'), '#94A3B8', 'status'),
         ],
       },
       {
         kind: 'bars', title: 'Software types', sub: 'applications per type',
         rows: countBy(t, 'x_softwareType').slice(0, 6).map(([label, value]) => ({
-          label, value, color: '#3D8BD0', filter: ruleIs('x_softwareType', label),
+          label, value, color: 'var(--detail-accent,#3D8BD0)', filter: ruleIs('x_softwareType', label),
         })),
       },
       {
         kind: 'bars', title: 'Managed by group', sub: 'applications per group',
         rows: countBy(t, 'managedByGroup').slice(0, 6).map(([label, value]) => ({
-          label, value, color: '#8B5CF6', filter: ruleIs('managedByGroup', label),
+          label, value, color: 'var(--purple-60,#8B5CF6)', filter: ruleIs('managedByGroup', label),
         })),
       },
       {
         kind: 'bars', title: 'Owners', sub: 'applications per owner',
         rows: countBy(t, 'assignedTo').slice(0, 6).map(([label, value]) => ({
-          label, value, color: '#22C55E', filter: [{ field: 'assignedTo', condition: 'is', values: [label] }],
+          label, value, color: 'var(--green-50,#22C55E)', filter: [{ field: 'assignedTo', condition: 'is', values: [label] }],
         })),
       },
     ],

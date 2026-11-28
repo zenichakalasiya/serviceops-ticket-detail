@@ -25,17 +25,17 @@ const U = { name: 'Unassigned' };
 
 export const mockAssets: NonItAsset[] = [
   { id: 'NON-5966', name: 'Ergonomic Office Chair — Herman Miller Aeron', assetType: 'Furniture', status: 'In Use', impact: 'On Users', managedBy: U, usedBy: 'Priya Nair (priya.nair@mota...)', managedByGroup: 'Facilities' },
-  { id: 'NON-5965', name: 'Conference Table — 12 Seater Walnut', assetType: 'Furniture', status: 'In Use', impact: 'On Department', managedBy: { name: 'Farah Sheikh', initials: 'FS', color: '#A78BFA' }, usedBy: null, managedByGroup: 'Facilities' },
-  { id: 'NON-5964', name: 'Cassette AC 2.0 Ton — Blue Star', assetType: 'Air conditioner', status: 'In Use', impact: 'On Organization', managedBy: { name: 'Imran Qureshi', initials: 'IQ', color: '#F59E0B' }, usedBy: null, managedByGroup: 'Facilities' },
-  { id: 'NON-5963', name: 'Window AC 1.5 Ton — Voltas', assetType: 'Air conditioner', status: 'In Use', impact: 'On Department', managedBy: { name: 'Imran Qureshi', initials: 'IQ', color: '#F59E0B' }, usedBy: null, managedByGroup: 'Facilities' },
+  { id: 'NON-5965', name: 'Conference Table — 12 Seater Walnut', assetType: 'Furniture', status: 'In Use', impact: 'On Department', managedBy: { name: 'Farah Sheikh', initials: 'FS', color: 'var(--purple-40,#A78BFA)' }, usedBy: null, managedByGroup: 'Facilities' },
+  { id: 'NON-5964', name: 'Cassette AC 2.0 Ton — Blue Star', assetType: 'Air conditioner', status: 'In Use', impact: 'On Organization', managedBy: { name: 'Imran Qureshi', initials: 'IQ', color: 'var(--yellow-60,#F59E0B)' }, usedBy: null, managedByGroup: 'Facilities' },
+  { id: 'NON-5963', name: 'Window AC 1.5 Ton — Voltas', assetType: 'Air conditioner', status: 'In Use', impact: 'On Department', managedBy: { name: 'Imran Qureshi', initials: 'IQ', color: 'var(--yellow-60,#F59E0B)' }, usedBy: null, managedByGroup: 'Facilities' },
   { id: 'NON-5962', name: 'Box File Set — Legal Size (Pack of 10)', assetType: 'Document', status: 'In Use', impact: 'On Department', managedBy: U, usedBy: null, managedByGroup: 'Admin' },
-  { id: 'NON-5961', name: 'Split Air Conditioner 1.5 Ton — Daikin', assetType: 'Air conditioner', status: 'In Use', impact: 'On Department', managedBy: { name: 'Farah Sheikh', initials: 'FS', color: '#A78BFA' }, usedBy: null, managedByGroup: 'Facilities' },
+  { id: 'NON-5961', name: 'Split Air Conditioner 1.5 Ton — Daikin', assetType: 'Air conditioner', status: 'In Use', impact: 'On Department', managedBy: { name: 'Farah Sheikh', initials: 'FS', color: 'var(--purple-40,#A78BFA)' }, usedBy: null, managedByGroup: 'Facilities' },
   { id: 'NON-5960', name: 'Drinking Water Can 20L — Pack of 5', assetType: 'Consumable', status: 'In Use', impact: 'On Users', managedBy: U, usedBy: 'Neha Raje (neha.raje@mota...)', managedByGroup: 'Admin' },
   { id: 'NON-5959', name: 'Reception Sofa — 3 Seater Leather', assetType: 'Furniture', status: 'In Use', impact: 'On Users', managedBy: U, usedBy: null, managedByGroup: 'Facilities' },
   { id: 'NON-5958', name: 'Filing Cabinet — 4 Drawer Steel', assetType: 'Furniture', status: 'In Stock', impact: 'Low', managedBy: U, usedBy: null, managedByGroup: 'Admin' },
-  { id: 'NON-5957', name: 'Tower AC 2.0 Ton — Hitachi', assetType: 'Air conditioner', status: 'In Use', impact: 'On Organization', managedBy: { name: 'Vikram Sethi', initials: 'VS', color: '#10B981' }, usedBy: null, managedByGroup: 'Facilities' },
+  { id: 'NON-5957', name: 'Tower AC 2.0 Ton — Hitachi', assetType: 'Air conditioner', status: 'In Use', impact: 'On Organization', managedBy: { name: 'Vikram Sethi', initials: 'VS', color: 'var(--green-50,#10B981)' }, usedBy: null, managedByGroup: 'Facilities' },
   { id: 'NON-5956', name: 'Standing Desk — Electric Height Adjustable', assetType: 'Furniture', status: 'In Use', impact: 'On Users', managedBy: U, usedBy: 'Karan Malhotra (karan.malho...)', managedByGroup: 'Facilities' },
-  { id: 'NON-5955', name: 'Paper Recycling Bin — 60L', assetType: 'Trash', status: 'In Use', impact: 'On Organization', managedBy: { name: 'Farah Sheikh', initials: 'FS', color: '#A78BFA' }, usedBy: null, managedByGroup: 'Facilities' },
+  { id: 'NON-5955', name: 'Paper Recycling Bin — 60L', assetType: 'Trash', status: 'In Use', impact: 'On Organization', managedBy: { name: 'Farah Sheikh', initials: 'FS', color: 'var(--purple-40,#A78BFA)' }, usedBy: null, managedByGroup: 'Facilities' },
   { id: 'NON-5954', name: 'Hand Sanitizer 500ml — Box of 12', assetType: 'Consumable', status: 'In Stock', impact: 'On Users', managedBy: U, usedBy: null, managedByGroup: 'Admin' },
   { id: 'NON-5953', name: 'Paper Shredder — Cross Cut Heavy Duty', assetType: 'Document', status: 'In Use', impact: 'On Department', managedBy: U, usedBy: 'Harsh Patil (harsh.patil@mota...)', managedByGroup: 'Admin' },
   { id: 'NON-5952', name: 'Coffee Beans — 1kg (Box of 6)', assetType: 'Consumable', status: 'In Use', impact: 'On Users', managedBy: U, usedBy: null, managedByGroup: 'Admin' },
@@ -45,18 +45,18 @@ export const mockAssets: NonItAsset[] = [
   { id: 'NON-5948', name: 'A4 Paper Ream — 75 GSM', external: true, assetType: 'Stationary', status: 'In Use', impact: 'On Users', managedBy: U, usedBy: null, managedByGroup: 'Admin' },
   { id: 'NON-5947', name: 'Whiteboard — 6 x 4 ft Magnetic', assetType: 'Furniture', status: 'In Use', impact: 'On Department', managedBy: U, usedBy: null, managedByGroup: 'Facilities' },
   { id: 'NON-5946', name: 'Disposable Paper Cups — Sleeve of 100', assetType: 'Consumable', status: 'In Use', impact: 'On Users', managedBy: U, usedBy: null, managedByGroup: 'Admin' },
-  { id: 'NON-5945', name: 'Cleaning Supplies Kit — Monthly', assetType: 'Consumable', status: 'In Use', impact: 'On Department', managedBy: { name: 'Farah Sheikh', initials: 'FS', color: '#A78BFA' }, usedBy: null, managedByGroup: 'Facilities' },
+  { id: 'NON-5945', name: 'Cleaning Supplies Kit — Monthly', assetType: 'Consumable', status: 'In Use', impact: 'On Department', managedBy: { name: 'Farah Sheikh', initials: 'FS', color: 'var(--purple-40,#A78BFA)' }, usedBy: null, managedByGroup: 'Facilities' },
   { id: 'NON-5944', name: 'Archive Storage Box — A4 (Pack of 10)', assetType: 'Document', status: 'In Store', impact: 'On Department', managedBy: U, usedBy: null, managedByGroup: 'Admin' },
   { id: 'NON-5943', name: 'Bookshelf — 5 Tier Oak', assetType: 'Furniture', status: 'In Use', impact: 'Low', managedBy: U, usedBy: null, managedByGroup: 'Facilities' },
   { id: 'NON-5942', name: 'Podium / Lectern — Acrylic', assetType: 'Furniture', status: 'In Stock', impact: 'Low', managedBy: U, usedBy: null, managedByGroup: 'Facilities' },
-  { id: 'NON-5941', name: 'Waste Segregation Bin Set — 3 Bin', assetType: 'Trash', status: 'In Use', impact: 'On Department', managedBy: { name: 'Imran Qureshi', initials: 'IQ', color: '#F59E0B' }, usedBy: null, managedByGroup: 'Facilities' },
+  { id: 'NON-5941', name: 'Waste Segregation Bin Set — 3 Bin', assetType: 'Trash', status: 'In Use', impact: 'On Department', managedBy: { name: 'Imran Qureshi', initials: 'IQ', color: 'var(--yellow-60,#F59E0B)' }, usedBy: null, managedByGroup: 'Facilities' },
   { id: 'NON-5940', name: 'AA Batteries — Pack of 40', assetType: 'Consumable', status: 'In Stock', impact: 'On Users', managedBy: U, usedBy: null, managedByGroup: 'Admin' },
   { id: 'NON-5939', name: 'Courier Envelopes A4 — Pack of 100', assetType: 'Stationary', status: 'In Use', impact: 'On Users', managedBy: U, usedBy: null, managedByGroup: 'Admin' },
   { id: 'NON-5938', name: 'Heavy Duty Stapler — Box of 10', assetType: 'Stationary', status: 'In Stock', impact: 'On Users', managedBy: U, usedBy: null, managedByGroup: 'Admin' },
-  { id: 'NON-5937', name: 'Toner Cartridge — Pantum PC-210', assetType: 'Consumable', status: 'In Use', impact: 'On Organization', managedBy: { name: 'Farah Sheikh', initials: 'FS', color: '#A78BFA' }, usedBy: null, managedByGroup: 'Facilities' },
+  { id: 'NON-5937', name: 'Toner Cartridge — Pantum PC-210', assetType: 'Consumable', status: 'In Use', impact: 'On Organization', managedBy: { name: 'Farah Sheikh', initials: 'FS', color: 'var(--purple-40,#A78BFA)' }, usedBy: null, managedByGroup: 'Facilities' },
   { id: 'NON-5936', name: 'Workstation Cubicle — L Shape', assetType: 'Furniture', status: 'In Use', impact: 'On Users', managedBy: U, usedBy: 'Aditya Bose (aditya.bose@mota...)', managedByGroup: 'Facilities' },
   { id: 'NON-5935', name: 'Notice Board — Cork 4 x 3 ft', assetType: 'Furniture', status: 'In Use', impact: 'Low', managedBy: U, usedBy: null, managedByGroup: 'Admin' },
-  { id: 'NON-5934', name: 'Pedal Dustbin 20L — Stainless Steel', assetType: 'Trash', status: 'Not Working', impact: 'On Department', managedBy: { name: 'Vikram Sethi', initials: 'VS', color: '#10B981' }, usedBy: null, managedByGroup: 'Admin' },
+  { id: 'NON-5934', name: 'Pedal Dustbin 20L — Stainless Steel', assetType: 'Trash', status: 'Not Working', impact: 'On Department', managedBy: { name: 'Vikram Sethi', initials: 'VS', color: 'var(--green-50,#10B981)' }, usedBy: null, managedByGroup: 'Admin' },
 ];
 
 export function NonItAssetsListPage({ onNavigate }: { onNavigate: (page: string) => void }) {
@@ -147,13 +147,13 @@ export function NonItAssetsListPage({ onNavigate }: { onNavigate: (page: string)
   const allCurrentSelected = currentPageIds.every(id => selected.has(id)) && currentPageIds.length > 0;
 
   return (
-    <div className="flex h-screen bg-[#f9fafb]">
+    <div className="flex h-screen bg-[color:var(--detail-surface,#f9fafb)]">
       <Sidebar activePage="non-it-assets" onNavigate={onNavigate} />
       <div className="flex flex-1 flex-col overflow-hidden">
         <Header selectedCount={selected.size} />
         <AssetsToolbar searchQuery={searchQuery} setSearchQuery={setSearchQuery} title="Non-IT Assets" viewLabel="All Non IT Assets" />
         <main className="flex-1 overflow-hidden flex flex-col">
-          <div className="flex-1 overflow-auto bg-white min-h-0">
+          <div className="flex-1 overflow-auto bg-[color:var(--page-background-color,#fff)] min-h-0">
             <NonItAssetsTable
               assets={paginated}
               selected={selected}

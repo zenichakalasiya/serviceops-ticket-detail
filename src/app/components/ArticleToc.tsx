@@ -83,7 +83,7 @@ export function ArticleToc({ sections }: { sections: TocSection[] }) {
         if (s.kind === 'comments') {
           return (
             <div key={s.id} className="mt-1 flex flex-col items-end gap-2">
-              <span className="block h-px w-3 bg-[#E2E8F0]" />
+              <span className="block h-px w-3 bg-[color:var(--neutral-lighter,#E2E8F0)]" />
               <button
                 onClick={() => goTo(i)}
                 aria-label={s.count ? `${s.text} (${s.count})` : s.text}
@@ -92,7 +92,7 @@ export function ArticleToc({ sections }: { sections: TocSection[] }) {
                 <MessageSquare
                   size={13}
                   className={`transition-colors duration-200 ${
-                    i === active ? 'text-[#3D8BD0]' : 'text-[#CBD5E1] group-hover/tick:text-[#94A3B8]'
+                    i === active ? 'text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--input-placeholder-color,#CBD5E1)] group-hover/tick:text-[color:var(--detail-text-faint,#94A3B8)]'
                   }`}
                 />
               </button>
@@ -109,8 +109,8 @@ export function ArticleToc({ sections }: { sections: TocSection[] }) {
             <span
               className={`block h-[2px] rounded-full transition-all duration-200 ${
                 i === active
-                  ? 'w-6 bg-[#3D8BD0]'
-                  : 'w-4 bg-[#CBD5E1] group-hover/tick:w-6 group-hover/tick:bg-[#94A3B8]'
+                  ? 'w-6 bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)]'
+                  : 'w-4 bg-[color:var(--border-color-hover,#CBD5E1)] group-hover/tick:w-6 group-hover/tick:bg-[color:var(--neutral-light,#94A3B8)]'
               }`}
             />
           </button>
@@ -119,24 +119,24 @@ export function ArticleToc({ sections }: { sections: TocSection[] }) {
 
       {/* The full list, opened by hovering anywhere on the rail. */}
       <div
-        className={`app-menu absolute right-full top-1/2 mr-3 w-[268px] -translate-y-1/2 rounded-lg border border-[#E5E7EB] bg-white py-1.5 shadow-lg transition-all duration-150 ${
+        className={`app-menu absolute right-full top-1/2 mr-3 w-[268px] -translate-y-1/2 rounded-lg border border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--dropdown-background,#fff)] py-1.5 shadow-lg transition-all duration-150 ${
           open ? 'pointer-events-auto opacity-100' : 'pointer-events-none translate-x-1 opacity-0'
         }`}
       >
         {sections.map((s, i) => (
           s.kind === 'comments' ? (
             <div key={s.id}>
-              <div className="my-1.5 border-t border-[#EEF1F4]" />
+              <div className="my-1.5 border-t border-[color:var(--detail-border-soft,#EEF1F4)]" />
               <button
                 onClick={() => goTo(i)}
-                className={`flex w-full items-center gap-2 px-3 py-1.5 text-left text-[12px] leading-snug transition-colors hover:bg-[#F5F9FD] ${
-                  i === active ? 'font-medium text-[#3D8BD0]' : 'text-[#64748B]'
+                className={`flex w-full items-center gap-2 px-3 py-1.5 text-left text-[12px] leading-snug transition-colors hover:bg-[color:var(--detail-surface,#F5F9FD)] ${
+                  i === active ? 'font-medium text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text-secondary,#64748B)]'
                 }`}
               >
                 <MessageSquare size={13} className="flex-shrink-0" />
                 <span className="truncate">{s.text}</span>
                 {s.count !== undefined && (
-                  <span className="ml-auto inline-flex h-[18px] min-w-[18px] flex-shrink-0 items-center justify-center rounded-full bg-[#EEF2F6] px-1.5 text-[11px] font-semibold text-[#64748B]">
+                  <span className="ml-auto inline-flex h-[18px] min-w-[18px] flex-shrink-0 items-center justify-center rounded-full bg-[color:var(--detail-segment-active-bg,#EEF2F6)] px-1.5 text-[11px] font-semibold text-[color:var(--detail-text-secondary,#64748B)]">
                     {s.count}
                   </span>
                 )}
@@ -146,11 +146,11 @@ export function ArticleToc({ sections }: { sections: TocSection[] }) {
             <button
               key={s.id}
               onClick={() => goTo(i)}
-              className={`flex w-full items-center gap-2 px-3 py-1.5 text-left text-[12px] leading-snug transition-colors hover:bg-[#F5F9FD] ${
-                i === active ? 'font-medium text-[#3D8BD0]' : 'text-[#64748B]'
+              className={`flex w-full items-center gap-2 px-3 py-1.5 text-left text-[12px] leading-snug transition-colors hover:bg-[color:var(--detail-surface,#F5F9FD)] ${
+                i === active ? 'font-medium text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text-secondary,#64748B)]'
               }`}
             >
-              <span className={`size-1.5 flex-shrink-0 rounded-full ${i === active ? 'bg-[#3D8BD0]' : 'bg-transparent'}`} />
+              <span className={`size-1.5 flex-shrink-0 rounded-full ${i === active ? 'bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)]' : 'bg-transparent'}`} />
               <span className="truncate">{s.text}</span>
             </button>
           )

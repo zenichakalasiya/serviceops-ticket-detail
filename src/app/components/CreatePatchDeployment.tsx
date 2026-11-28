@@ -14,12 +14,12 @@ import type { DeploymentType, PatchDeployment } from './PatchDeploymentsListPage
  * pushes KB/app patches; an OS Upgrade run pushes an uploaded ISO, so choosing it swaps the
  * payload picker to the OS image catalogue. */
 
-const btnPrimary = 'inline-flex h-8 items-center gap-1.5 rounded bg-[#3D8BD0] px-3.5 text-[13px] font-medium text-white transition-colors hover:bg-[#2d6ca0] disabled:cursor-not-allowed disabled:bg-[#CBD5E1]';
-const btnSecondary = 'inline-flex h-8 items-center gap-1.5 rounded border border-[#DFE5ED] bg-white px-3.5 text-[13px] font-medium text-[#364658] transition-colors hover:bg-[#F5F7FA]';
-const inputCls = 'h-9 w-full rounded border border-[#d1d5db] bg-white px-3 text-[13px] text-[#364658] placeholder:text-[#9ca3af] focus:border-[#3D8BD0] focus:outline-none focus:ring-1 focus:ring-[#3D8BD0]';
-const labelCls = 'mb-1.5 block text-[13px] text-[#64748B]';
-const addLinkCls = 'inline-flex items-center gap-1.5 text-[13px] font-medium text-[#3D8BD0] transition-colors hover:underline';
-const thCls = 'whitespace-nowrap px-4 py-2.5 text-left text-[12px] font-semibold tracking-wider text-[#364658]';
+const btnPrimary = 'inline-flex h-8 items-center gap-1.5 rounded bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] px-3.5 text-[13px] font-medium text-[color:var(--on-fill,#fff)] transition-colors hover:bg-[color:var(--primary-button-hover-bg,#2d6ca0)] hover:[--on-fill:var(--primary-button-text,#fff)] disabled:cursor-not-allowed disabled:bg-[color:var(--border-color-hover,#CBD5E1)]';
+const btnSecondary = 'inline-flex h-8 items-center gap-1.5 rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-3.5 text-[13px] font-medium text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]';
+const inputCls = 'h-9 w-full rounded border border-[color:var(--detail-border,#d1d5db)] bg-[color:var(--page-background-color,#fff)] px-3 text-[13px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9ca3af)] focus:border-[color:var(--detail-accent,#3D8BD0)] focus:outline-none focus:ring-1 focus:ring-[color:var(--detail-accent,#3D8BD0)]';
+const labelCls = 'mb-1.5 block text-[13px] text-[color:var(--detail-text-secondary,#64748B)]';
+const addLinkCls = 'inline-flex items-center gap-1.5 text-[13px] font-medium text-[color:var(--page-link-color,#3D8BD0)] transition-colors hover:underline';
+const thCls = 'whitespace-nowrap px-4 py-2.5 text-left text-[12px] font-semibold tracking-wider text-[color:var(--detail-text,#364658)]';
 
 const DEPLOYMENT_POLICIES = [
   'Production Servers — Staged Rollout',
@@ -32,14 +32,14 @@ const DEPLOYMENT_POLICIES = [
 ];
 const NOTIFY_GROUPS = ['IT Operations', 'Service Desk', 'Security Team', 'Endpoint Engineering'];
 
-const Required = () => <span className="text-[#DC2626]">*</span>;
+const Required = () => <span className="text-[color:var(--detail-tag-danger-text,#DC2626)]">*</span>;
 
 /** Section heading + hairline, the rhythm the reference form uses between blocks. */
 function FormSection({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <section className="mt-8">
-      <h2 className="text-[16px] font-semibold text-[#364658]">{title}</h2>
-      <div className="mt-2 border-t border-[#E5E7EB] pt-4">{children}</div>
+      <h2 className="text-[16px] font-semibold text-[color:var(--detail-text,#364658)]">{title}</h2>
+      <div className="mt-2 border-t border-[color:var(--detail-border,#E5E7EB)] pt-4">{children}</div>
     </section>
   );
 }
@@ -48,7 +48,7 @@ function FormSection({ title, children }: { title: string; children: React.React
 function EmptyRow({ colSpan, text }: { colSpan: number; text: string }) {
   return (
     <tr>
-      <td colSpan={colSpan} className="px-4 py-8 text-center text-[13px] text-[#9CA3AF]">{text}</td>
+      <td colSpan={colSpan} className="px-4 py-8 text-center text-[13px] text-[color:var(--detail-text-faint,#9CA3AF)]">{text}</td>
     </tr>
   );
 }
@@ -92,19 +92,19 @@ export function PickerDrawer<T extends { id: string }>({ isOpen, title, subtitle
 
   return (
     <div className="fixed inset-0 z-[10000] flex items-center justify-end bg-black/40">
-      <div className="flex h-full w-[860px] max-w-[95vw] flex-col bg-white shadow-xl">
-        <div className="flex items-center justify-between gap-3 border-b border-[#DFE5ED] px-5 py-3">
+      <div className="flex h-full w-[860px] max-w-[95vw] flex-col bg-[color:var(--page-background-color,#fff)] shadow-xl">
+        <div className="flex items-center justify-between gap-3 border-b border-[color:var(--detail-border,#DFE5ED)] px-5 py-3">
           <div className="min-w-0">
-            <h3 className="text-[16px] font-semibold text-[#364658]">{title}</h3>
-            <p className="mt-0.5 text-[13px] text-[#7B8FA5]">{subtitle}</p>
+            <h3 className="text-[16px] font-semibold text-[color:var(--detail-text,#364658)]">{title}</h3>
+            <p className="mt-0.5 text-[13px] text-[color:var(--detail-text-muted,#7B8FA5)]">{subtitle}</p>
           </div>
-          <button onClick={onClose} className="flex size-8 flex-shrink-0 items-center justify-center rounded text-[#7B8FA5] transition-colors hover:bg-[#F3F4F6] hover:text-[#364658]"><X size={18} /></button>
+          <button onClick={onClose} className="flex size-8 flex-shrink-0 items-center justify-center rounded text-[color:var(--detail-text-muted,#7B8FA5)] transition-colors hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)] hover:text-[color:var(--detail-text,#364658)]"><X size={18} /></button>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2 border-b border-[#F0F2F5] px-5 py-3">
+        <div className="flex flex-wrap items-center gap-2 border-b border-[color:var(--detail-border-soft,#F0F2F5)] px-5 py-3">
           {searchSlot ?? (
             <div className={`relative ${filterBar ? 'w-[280px]' : 'w-full'}`}>
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-[#9ca3af]" size={15} />
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-[color:var(--detail-text-faint,#9ca3af)]" size={15} />
               <input type="text" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search" className={`${inputCls} pl-9`} />
             </div>
           )}
@@ -113,7 +113,7 @@ export function PickerDrawer<T extends { id: string }>({ isOpen, title, subtitle
 
         <div className="min-h-0 flex-1 overflow-auto">
           <table className="w-full">
-            <thead className="border-b border-[#e5e7eb]">
+            <thead className="border-b border-[color:var(--detail-border,#e5e7eb)]">
               <tr>
                 <th className="w-[40px] px-4 py-2.5 text-left">
                   {/* Select all acts on the VISIBLE rows, so it follows the search; a partial pick shows the dash. */}
@@ -131,7 +131,7 @@ export function PickerDrawer<T extends { id: string }>({ isOpen, title, subtitle
                           const ids = visible.map((r) => r.id);
                           setPicked((p) => (all ? p.filter((x) => !ids.includes(x)) : [...p, ...ids.filter((x) => !p.includes(x))]));
                         }}
-                        className="h-3.5 w-3.5 cursor-pointer rounded border-[#d1d5db] text-[#3D8BD0] focus:ring-[#3D8BD0] focus:ring-offset-0"
+                        className="h-3.5 w-3.5 cursor-pointer rounded border-[color:var(--detail-border,#d1d5db)] text-[color:var(--detail-accent,#3D8BD0)] focus:ring-[color:var(--detail-accent,#3D8BD0)] focus:ring-offset-0"
                       />
                     );
                   })()}
@@ -139,7 +139,7 @@ export function PickerDrawer<T extends { id: string }>({ isOpen, title, subtitle
                 {columns.map((c) => <th key={c.header} className={thCls}>{c.header}</th>)}
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#e5e7eb]">
+            <tbody className="divide-y divide-[color:var(--detail-border,#e5e7eb)]">
               {visible.length === 0 ? (
                 <EmptyRow colSpan={columns.length + 1} text={searchSlot ? 'Nothing matches these filters.' : `Nothing matches “${q}”.`} />
               ) : visible.map((r) => {
@@ -149,7 +149,7 @@ export function PickerDrawer<T extends { id: string }>({ isOpen, title, subtitle
                     key={r.id}
                     onClick={() => { if (!locked) toggle(r.id); }}
                     title={locked ? 'Unselect the chosen image to pick a different one' : undefined}
-                    className={`transition-colors ${locked ? 'cursor-not-allowed opacity-45' : 'cursor-pointer hover:bg-[#f9fafb]'}`}
+                    className={`transition-colors ${locked ? 'cursor-not-allowed opacity-45' : 'cursor-pointer hover:bg-[color:var(--detail-surface,#f9fafb)]'}`}
                   >
                     <td className="px-4 py-3">
                       <input
@@ -157,10 +157,10 @@ export function PickerDrawer<T extends { id: string }>({ isOpen, title, subtitle
                         checked={picked.includes(r.id)}
                         disabled={locked}
                         onChange={() => {}}
-                        className="h-3.5 w-3.5 cursor-pointer rounded border-[#d1d5db] text-[#3D8BD0] focus:ring-[#3D8BD0] focus:ring-offset-0 disabled:cursor-not-allowed"
+                        className="h-3.5 w-3.5 cursor-pointer rounded border-[color:var(--detail-border,#d1d5db)] text-[color:var(--detail-accent,#3D8BD0)] focus:ring-[color:var(--detail-accent,#3D8BD0)] focus:ring-offset-0 disabled:cursor-not-allowed"
                       />
                     </td>
-                    {columns.map((c) => <td key={c.header} className="px-4 py-3 text-[12px] text-[#364658]">{c.cell(r)}</td>)}
+                    {columns.map((c) => <td key={c.header} className="px-4 py-3 text-[12px] text-[color:var(--detail-text,#364658)]">{c.cell(r)}</td>)}
                   </tr>
                 );
               })}
@@ -168,14 +168,14 @@ export function PickerDrawer<T extends { id: string }>({ isOpen, title, subtitle
           </table>
         </div>
 
-        <div className="flex items-center justify-between border-t border-[#DFE5ED] px-5 py-3">
+        <div className="flex items-center justify-between border-t border-[color:var(--detail-border,#DFE5ED)] px-5 py-3">
           {/* Says why the rest is greyed out — otherwise a locked row just looks broken. */}
-          <span className="text-[13px] text-[#7B8FA5]">
+          <span className="text-[13px] text-[color:var(--detail-text-muted,#7B8FA5)]">
             {single
               ? (picked.length
-                ? <>One OS upgrade patch selected · <span className="text-[#64748B]">unselect it to choose a different one</span></>
+                ? <>One OS upgrade patch selected · <span className="text-[color:var(--detail-text-secondary,#64748B)]">unselect it to choose a different one</span></>
                 : 'Select one OS upgrade patch')
-              : <><span className="font-semibold text-[#364658]">{picked.length}</span> selected</>}
+              : <><span className="font-semibold text-[color:var(--detail-text,#364658)]">{picked.length}</span> selected</>}
           </span>
           <div className="flex items-center gap-2">
             <button onClick={onClose} className={btnSecondary}>Cancel</button>
@@ -192,7 +192,7 @@ export function PickerDrawer<T extends { id: string }>({ isOpen, title, subtitle
 }
 
 const severityDot = (s: DeployedPatch['severity']) =>
-  s === 'Critical' ? '#EF4444' : s === 'Important' ? '#F59E0B' : s === 'Moderate' ? '#EAB308' : '#111827';
+  s === 'Critical' ? 'var(--red-60,#EF4444)' : s === 'Important' ? 'var(--yellow-60,#F59E0B)' : s === 'Moderate' ? 'var(--yellow-60,#EAB308)' : '#111827';
 
 interface CreatePatchDeploymentProps {
   onCancel: () => void;
@@ -258,16 +258,16 @@ export function CreatePatchDeployment({ onCancel, onCreate }: CreatePatchDeploym
   })();
 
   return (
-    <div className="flex min-h-0 flex-1 flex-col bg-white">
+    <div className="flex min-h-0 flex-1 flex-col bg-[color:var(--page-background-color,#fff)]">
       {/* Header — back + title on the left, the three exits on the right */}
-      <div className="flex flex-shrink-0 flex-wrap items-center justify-between gap-3 border-b border-[#e5e7eb] px-6 py-3">
+      <div className="flex flex-shrink-0 flex-wrap items-center justify-between gap-3 border-b border-[color:var(--detail-border,#e5e7eb)] px-6 py-3">
         <div className="flex items-center gap-2">
           <button
             onClick={onCancel}
             title="Back to Patch Deployments"
-            className="flex size-8 items-center justify-center rounded text-[#64748B] transition-colors hover:bg-[#F3F4F6] hover:text-[#364658]"
+            className="flex size-8 items-center justify-center rounded text-[color:var(--detail-text-secondary,#64748B)] transition-colors hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)] hover:text-[color:var(--detail-text,#364658)]"
           ><ChevronLeft size={18} /></button>
-          <h1 className="text-[16px] font-semibold text-[#364658]">Create Patch Deployment</h1>
+          <h1 className="text-[16px] font-semibold text-[color:var(--detail-text,#364658)]">Create Patch Deployment</h1>
         </div>
         <div className="flex items-center gap-2">
           <button onClick={publish} disabled={!canPublish} className={btnPrimary}>Publish</button>
@@ -294,7 +294,7 @@ export function CreatePatchDeployment({ onCancel, onCreate }: CreatePatchDeploym
             <div>
               <label className={labelCls}>Expiry Date</label>
               <input type="datetime-local" value={expiryDate} onChange={(e) => setExpiryDate(e.target.value)} className={inputCls} />
-              {expiresIn && <p className="mt-1 text-[12px] text-[#7B8FA5]">{expiresIn}</p>}
+              {expiresIn && <p className="mt-1 text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">{expiresIn}</p>}
             </div>
             <div>
               <label className={labelCls}>Deployment Category <Required /></label>
@@ -306,7 +306,7 @@ export function CreatePatchDeployment({ onCancel, onCreate }: CreatePatchDeploym
                 <option value="Patch">Patch</option>
                 <option value="OS Upgrade">OS Upgrade</option>
               </select>
-              <p className="mt-1 text-[12px] text-[#7B8FA5]">
+              <p className="mt-1 text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">
                 {isOsUpgrade
                   ? 'Deploys an uploaded ISO from Admin › Patch Management › OS Upgrade.'
                   : 'Deploys approved patches to the endpoints you target below.'}
@@ -317,7 +317,7 @@ export function CreatePatchDeployment({ onCancel, onCreate }: CreatePatchDeploym
           {/* ── Payload: patches, or the OS image when this is an upgrade ── */}
           <FormSection title={isOsUpgrade ? 'OS Upgrade Patches' : 'Patches'}>
             <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
-              <span className="text-[13px] text-[#64748B]">{isOsUpgrade ? 'OS Upgrade Patches' : 'Patches'} <Required /></span>
+              <span className="text-[13px] text-[color:var(--detail-text-secondary,#64748B)]">{isOsUpgrade ? 'OS Upgrade Patches' : 'Patches'} <Required /></span>
               {/* Once an image is on, the action is to CHANGE it — "Add" would promise a second. */}
               <button onClick={() => setPicker('payload')} className={addLinkCls}>
                 <CirclePlus size={15} />
@@ -327,26 +327,26 @@ export function CreatePatchDeployment({ onCancel, onCreate }: CreatePatchDeploym
             <div className="overflow-x-auto">
               {isOsUpgrade ? (
                 <table className="w-full min-w-[900px]">
-                  <thead className="border-b border-[#e5e7eb]">
+                  <thead className="border-b border-[color:var(--detail-border,#e5e7eb)]">
                     <tr>
                       {['ID', 'Name', 'Platform', 'Edition', 'Architecture', 'Language', 'Size', 'End-of-Support', 'Actions'].map((h) => <th key={h} className={thCls}>{h}</th>)}
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#e5e7eb]">
+                  <tbody className="divide-y divide-[color:var(--detail-border,#e5e7eb)]">
                     {chosenImages.length === 0 ? (
                       <EmptyRow colSpan={9} text="No OS upgrade patch selected yet — add the one this run should install." />
                     ) : chosenImages.map((i) => (
-                      <tr key={i.id} className="transition-colors hover:bg-[#f9fafb]">
-                        <td className="whitespace-nowrap px-4 py-3"><span className="rounded bg-[#e8f4fd] px-2 py-0.5 text-[12px] font-semibold text-[#3D8BD0]">{i.id}</span></td>
-                        <td className="px-4 py-3 text-[12px] text-[#364658]"><span className="block max-w-[320px] truncate" title={i.title}>{i.title}</span></td>
-                        <td className="whitespace-nowrap px-4 py-3 text-[12px] text-[#364658]">{i.platform}</td>
-                        <td className="whitespace-nowrap px-4 py-3 text-[12px] text-[#364658]">{i.edition}</td>
-                        <td className="whitespace-nowrap px-4 py-3 text-[12px] text-[#364658]">{i.architecture}</td>
-                        <td className="whitespace-nowrap px-4 py-3 text-[12px] text-[#364658]">{i.language}</td>
-                        <td className="whitespace-nowrap px-4 py-3 text-[12px] tabular-nums text-[#364658]">{i.size}</td>
-                        <td className="whitespace-nowrap px-4 py-3 text-[12px] text-[#364658]">{i.eosDate}</td>
+                      <tr key={i.id} className="transition-colors hover:bg-[color:var(--detail-surface,#f9fafb)]">
+                        <td className="whitespace-nowrap px-4 py-3"><span className="rounded bg-[color:var(--detail-pill-bg,#e8f4fd)] px-2 py-0.5 text-[12px] font-semibold text-[color:var(--detail-accent,#3D8BD0)]">{i.id}</span></td>
+                        <td className="px-4 py-3 text-[12px] text-[color:var(--detail-text,#364658)]"><span className="block max-w-[320px] truncate" title={i.title}>{i.title}</span></td>
+                        <td className="whitespace-nowrap px-4 py-3 text-[12px] text-[color:var(--detail-text,#364658)]">{i.platform}</td>
+                        <td className="whitespace-nowrap px-4 py-3 text-[12px] text-[color:var(--detail-text,#364658)]">{i.edition}</td>
+                        <td className="whitespace-nowrap px-4 py-3 text-[12px] text-[color:var(--detail-text,#364658)]">{i.architecture}</td>
+                        <td className="whitespace-nowrap px-4 py-3 text-[12px] text-[color:var(--detail-text,#364658)]">{i.language}</td>
+                        <td className="whitespace-nowrap px-4 py-3 text-[12px] tabular-nums text-[color:var(--detail-text,#364658)]">{i.size}</td>
+                        <td className="whitespace-nowrap px-4 py-3 text-[12px] text-[color:var(--detail-text,#364658)]">{i.eosDate}</td>
                         <td className="whitespace-nowrap px-4 py-3">
-                          <button onClick={() => setImageIds((p) => p.filter((x) => x !== i.id))} title="Remove" className="text-[#EF4444] transition-colors hover:text-[#DC2626]"><Trash2 size={15} /></button>
+                          <button onClick={() => setImageIds((p) => p.filter((x) => x !== i.id))} title="Remove" className="text-[color:var(--red-60,#EF4444)] transition-colors hover:text-[color:var(--detail-tag-danger-text,#DC2626)]"><Trash2 size={15} /></button>
                         </td>
                       </tr>
                     ))}
@@ -354,36 +354,36 @@ export function CreatePatchDeployment({ onCancel, onCreate }: CreatePatchDeploym
                 </table>
               ) : (
                 <table className="w-full min-w-[1200px]">
-                  <thead className="border-b border-[#e5e7eb]">
+                  <thead className="border-b border-[color:var(--detail-border,#e5e7eb)]">
                     <tr>
                       {['ID', 'Name', 'Patch Category', 'Severity', 'Approval Status', 'Application', 'Release Date', 'KB Number', 'Download Size', 'UUID', 'Actions'].map((h) => <th key={h} className={thCls}>{h}</th>)}
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#e5e7eb]">
+                  <tbody className="divide-y divide-[color:var(--detail-border,#e5e7eb)]">
                     {chosenPatches.length === 0 ? (
                       <EmptyRow colSpan={11} text="No patches selected yet — add the patches this run should deploy." />
                     ) : chosenPatches.map((p) => (
-                      <tr key={p.id} className="transition-colors hover:bg-[#f9fafb]">
-                        <td className="whitespace-nowrap px-4 py-3"><span className="rounded bg-[#EEF2F6] px-2 py-0.5 text-[12px] font-semibold text-[#364658]">{p.id}</span></td>
-                        <td className="px-4 py-3 text-[12px] text-[#364658]"><span className="block max-w-[280px] truncate" title={p.name}>{p.name}</span></td>
-                        <td className="whitespace-nowrap px-4 py-3 text-[12px] text-[#364658]">{p.category}</td>
+                      <tr key={p.id} className="transition-colors hover:bg-[color:var(--detail-surface,#f9fafb)]">
+                        <td className="whitespace-nowrap px-4 py-3"><span className="rounded bg-[color:var(--detail-segment-active-bg,#EEF2F6)] px-2 py-0.5 text-[12px] font-semibold text-[color:var(--detail-text,#364658)]">{p.id}</span></td>
+                        <td className="px-4 py-3 text-[12px] text-[color:var(--detail-text,#364658)]"><span className="block max-w-[280px] truncate" title={p.name}>{p.name}</span></td>
+                        <td className="whitespace-nowrap px-4 py-3 text-[12px] text-[color:var(--detail-text,#364658)]">{p.category}</td>
                         <td className="whitespace-nowrap px-4 py-3 text-[12px]">
-                          <span className="inline-flex items-center gap-1.5 text-[#364658]">
+                          <span className="inline-flex items-center gap-1.5 text-[color:var(--detail-text,#364658)]">
                             <span className="size-2 flex-shrink-0 rounded-full" style={{ backgroundColor: severityDot(p.severity) }} />{p.severity}
                           </span>
                         </td>
                         <td className="whitespace-nowrap px-4 py-3 text-[12px]">
-                          <span className="inline-flex items-center gap-1.5 text-[#364658]">
-                            <span className="size-2 flex-shrink-0 rounded-full" style={{ backgroundColor: p.approvalStatus === 'Approved' ? '#22C55E' : '#94A3B8' }} />{p.approvalStatus}
+                          <span className="inline-flex items-center gap-1.5 text-[color:var(--detail-text,#364658)]">
+                            <span className="size-2 flex-shrink-0 rounded-full" style={{ backgroundColor: p.approvalStatus === 'Approved' ? 'var(--green-50,#22C55E)' : 'var(--neutral-light,#94A3B8)' }} />{p.approvalStatus}
                           </span>
                         </td>
-                        <td className="px-4 py-3 text-[12px] text-[#364658]"><span className="block max-w-[180px] truncate" title={p.application}>{p.application}</span></td>
-                        <td className="whitespace-nowrap px-4 py-3 text-[12px] text-[#364658]">{p.releaseDate}</td>
-                        <td className="whitespace-nowrap px-4 py-3 text-[12px] text-[#364658]">{p.kbNumber}</td>
-                        <td className="whitespace-nowrap px-4 py-3 text-[12px] text-[#364658]">{p.downloadSize}</td>
-                        <td className="px-4 py-3 text-[12px] text-[#364658]"><span className="block max-w-[140px] truncate" title={p.uuid}>{p.uuid}</span></td>
+                        <td className="px-4 py-3 text-[12px] text-[color:var(--detail-text,#364658)]"><span className="block max-w-[180px] truncate" title={p.application}>{p.application}</span></td>
+                        <td className="whitespace-nowrap px-4 py-3 text-[12px] text-[color:var(--detail-text,#364658)]">{p.releaseDate}</td>
+                        <td className="whitespace-nowrap px-4 py-3 text-[12px] text-[color:var(--detail-text,#364658)]">{p.kbNumber}</td>
+                        <td className="whitespace-nowrap px-4 py-3 text-[12px] text-[color:var(--detail-text,#364658)]">{p.downloadSize}</td>
+                        <td className="px-4 py-3 text-[12px] text-[color:var(--detail-text,#364658)]"><span className="block max-w-[140px] truncate" title={p.uuid}>{p.uuid}</span></td>
                         <td className="whitespace-nowrap px-4 py-3">
-                          <button onClick={() => setPatchIds((x) => x.filter((y) => y !== p.id))} title="Remove" className="text-[#EF4444] transition-colors hover:text-[#DC2626]"><Trash2 size={15} /></button>
+                          <button onClick={() => setPatchIds((x) => x.filter((y) => y !== p.id))} title="Remove" className="text-[color:var(--red-60,#EF4444)] transition-colors hover:text-[color:var(--detail-tag-danger-text,#DC2626)]"><Trash2 size={15} /></button>
                         </td>
                       </tr>
                     ))}
@@ -396,23 +396,23 @@ export function CreatePatchDeployment({ onCancel, onCreate }: CreatePatchDeploym
           {/* ── Targets ── */}
           <FormSection title="Target Endpoints">
             <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
-              <span className="text-[13px] text-[#64748B]">Remote Offices</span>
+              <span className="text-[13px] text-[color:var(--detail-text-secondary,#64748B)]">Remote Offices</span>
               <button onClick={() => setPicker('offices')} className={addLinkCls}><CirclePlus size={15} /> Add Remote Office</button>
             </div>
             <div className="overflow-x-auto">
               <table className="w-full min-w-[600px]">
-                <thead className="border-b border-[#e5e7eb]">
+                <thead className="border-b border-[color:var(--detail-border,#e5e7eb)]">
                   <tr>{['Remote Office', 'Filter Applied', 'Action'].map((h) => <th key={h} className={thCls}>{h}</th>)}</tr>
                 </thead>
-                <tbody className="divide-y divide-[#e5e7eb]">
+                <tbody className="divide-y divide-[color:var(--detail-border,#e5e7eb)]">
                   {officeNames.length === 0 ? (
                     <EmptyRow colSpan={3} text="No remote offices added." />
                   ) : officeNames.map((o) => (
-                    <tr key={o} className="transition-colors hover:bg-[#f9fafb]">
-                      <td className="px-4 py-3 text-[12px] text-[#364658]">{o}</td>
-                      <td className="px-4 py-3 text-[12px] text-[#9ca3af]">---</td>
+                    <tr key={o} className="transition-colors hover:bg-[color:var(--detail-surface,#f9fafb)]">
+                      <td className="px-4 py-3 text-[12px] text-[color:var(--detail-text,#364658)]">{o}</td>
+                      <td className="px-4 py-3 text-[12px] text-[color:var(--detail-text-faint,#9ca3af)]">---</td>
                       <td className="px-4 py-3">
-                        <button onClick={() => setOfficeNames((p) => p.filter((x) => x !== o))} title="Remove" className="text-[#EF4444] transition-colors hover:text-[#DC2626]"><Trash2 size={15} /></button>
+                        <button onClick={() => setOfficeNames((p) => p.filter((x) => x !== o))} title="Remove" className="text-[color:var(--red-60,#EF4444)] transition-colors hover:text-[color:var(--detail-tag-danger-text,#DC2626)]"><Trash2 size={15} /></button>
                       </td>
                     </tr>
                   ))}
@@ -421,33 +421,33 @@ export function CreatePatchDeployment({ onCancel, onCreate }: CreatePatchDeploym
             </div>
 
             <div className="mb-2 mt-6 flex flex-wrap items-center justify-between gap-2">
-              <span className="text-[13px] text-[#64748B]">Endpoints</span>
+              <span className="text-[13px] text-[color:var(--detail-text-secondary,#64748B)]">Endpoints</span>
               <button onClick={() => setPicker('endpoints')} className={addLinkCls}><CirclePlus size={15} /> Add Endpoints</button>
             </div>
             <div className="overflow-x-auto">
               <table className="w-full min-w-[1200px]">
-                <thead className="border-b border-[#e5e7eb]">
+                <thead className="border-b border-[color:var(--detail-border,#e5e7eb)]">
                   <tr>
                     {['Endpoint ID', 'Host Name', 'IP Address', 'Poller', 'Agent Created By', 'OS Name', 'Version', 'Service Pack', 'Architecture', 'Remote Office', 'Actions'].map((h) => <th key={h} className={thCls}>{h}</th>)}
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#e5e7eb]">
+                <tbody className="divide-y divide-[color:var(--detail-border,#e5e7eb)]">
                   {chosenEndpoints.length === 0 ? (
                     <EmptyRow colSpan={11} text="No endpoints added — target them directly, or by remote office above." />
                   ) : chosenEndpoints.map((c) => (
-                    <tr key={c.id} className="transition-colors hover:bg-[#f9fafb]">
-                      <td className="whitespace-nowrap px-4 py-3"><span className="rounded bg-[#e8f4fd] px-2 py-0.5 text-[12px] font-semibold text-[#3D8BD0]">{c.id}</span></td>
-                      <td className="whitespace-nowrap px-4 py-3 text-[12px] text-[#364658]">{c.hostName}</td>
-                      <td className="whitespace-nowrap px-4 py-3 text-[12px] text-[#364658]">{c.ipAddress}</td>
-                      <td className="whitespace-nowrap px-4 py-3 text-[12px] text-[#364658]">{c.poller}</td>
-                      <td className="whitespace-nowrap px-4 py-3 text-[12px] text-[#364658]">{c.createdBy}</td>
-                      <td className="px-4 py-3 text-[12px] text-[#364658]"><span className="block max-w-[180px] truncate" title={c.osName}>{c.osName}</span></td>
-                      <td className="whitespace-nowrap px-4 py-3 text-[12px] text-[#364658]">{c.version}</td>
-                      <td className="whitespace-nowrap px-4 py-3 text-[12px] text-[#364658]">{c.servicePack}</td>
-                      <td className="whitespace-nowrap px-4 py-3 text-[12px] text-[#364658]">{c.architecture}</td>
-                      <td className="whitespace-nowrap px-4 py-3 text-[12px] text-[#364658]">{c.remoteOffice ?? '---'}</td>
+                    <tr key={c.id} className="transition-colors hover:bg-[color:var(--detail-surface,#f9fafb)]">
+                      <td className="whitespace-nowrap px-4 py-3"><span className="rounded bg-[color:var(--detail-pill-bg,#e8f4fd)] px-2 py-0.5 text-[12px] font-semibold text-[color:var(--detail-accent,#3D8BD0)]">{c.id}</span></td>
+                      <td className="whitespace-nowrap px-4 py-3 text-[12px] text-[color:var(--detail-text,#364658)]">{c.hostName}</td>
+                      <td className="whitespace-nowrap px-4 py-3 text-[12px] text-[color:var(--detail-text,#364658)]">{c.ipAddress}</td>
+                      <td className="whitespace-nowrap px-4 py-3 text-[12px] text-[color:var(--detail-text,#364658)]">{c.poller}</td>
+                      <td className="whitespace-nowrap px-4 py-3 text-[12px] text-[color:var(--detail-text,#364658)]">{c.createdBy}</td>
+                      <td className="px-4 py-3 text-[12px] text-[color:var(--detail-text,#364658)]"><span className="block max-w-[180px] truncate" title={c.osName}>{c.osName}</span></td>
+                      <td className="whitespace-nowrap px-4 py-3 text-[12px] text-[color:var(--detail-text,#364658)]">{c.version}</td>
+                      <td className="whitespace-nowrap px-4 py-3 text-[12px] text-[color:var(--detail-text,#364658)]">{c.servicePack}</td>
+                      <td className="whitespace-nowrap px-4 py-3 text-[12px] text-[color:var(--detail-text,#364658)]">{c.architecture}</td>
+                      <td className="whitespace-nowrap px-4 py-3 text-[12px] text-[color:var(--detail-text,#364658)]">{c.remoteOffice ?? '---'}</td>
                       <td className="whitespace-nowrap px-4 py-3">
-                        <button onClick={() => setEndpointIds((p) => p.filter((x) => x !== c.id))} title="Remove" className="text-[#EF4444] transition-colors hover:text-[#DC2626]"><Trash2 size={15} /></button>
+                        <button onClick={() => setEndpointIds((p) => p.filter((x) => x !== c.id))} title="Remove" className="text-[color:var(--red-60,#EF4444)] transition-colors hover:text-[color:var(--detail-tag-danger-text,#DC2626)]"><Trash2 size={15} /></button>
                       </td>
                     </tr>
                   ))}
@@ -479,9 +479,9 @@ export function CreatePatchDeployment({ onCancel, onCreate }: CreatePatchDeploym
               <label className={labelCls}>Retry Failed Configuration</label>
               <button
                 onClick={() => setRetryFailed((v) => !v)}
-                className={`flex h-6 w-11 flex-shrink-0 items-center rounded-full px-0.5 transition-colors ${retryFailed ? 'bg-[#3D8BD0]' : 'bg-[#CBD5E1]'}`}
+                className={`flex h-6 w-11 flex-shrink-0 items-center rounded-full px-0.5 transition-colors ${retryFailed ? 'bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)]' : 'bg-[color:var(--border-color-hover,#CBD5E1)]'}`}
               >
-                <span className={`size-5 rounded-full bg-white transition-transform ${retryFailed ? 'translate-x-5' : ''}`} />
+                <span className={`size-5 rounded-full bg-[color:var(--page-background-color,#fff)] transition-transform ${retryFailed ? 'translate-x-5' : ''}`} />
               </button>
             </div>
           </FormSection>
@@ -497,7 +497,7 @@ export function CreatePatchDeployment({ onCancel, onCreate }: CreatePatchDeploym
         selected={patchIds}
         searchOf={(p) => `${p.id} ${p.name} ${p.category} ${p.application} ${p.kbNumber}`}
         columns={[
-          { header: 'ID', cell: (p) => <span className="rounded bg-[#EEF2F6] px-2 py-0.5 text-[12px] font-semibold text-[#364658]">{p.id}</span> },
+          { header: 'ID', cell: (p) => <span className="rounded bg-[color:var(--detail-segment-active-bg,#EEF2F6)] px-2 py-0.5 text-[12px] font-semibold text-[color:var(--detail-text,#364658)]">{p.id}</span> },
           { header: 'Name', cell: (p) => <span className="block max-w-[380px] truncate" title={p.name}>{p.name}</span> },
           { header: 'Severity', cell: (p) => <span className="inline-flex items-center gap-1.5"><span className="size-2 rounded-full" style={{ backgroundColor: severityDot(p.severity) }} />{p.severity}</span> },
           { header: 'KB Number', cell: (p) => p.kbNumber },
@@ -515,7 +515,7 @@ export function CreatePatchDeployment({ onCancel, onCreate }: CreatePatchDeploym
         selected={imageIds}
         searchOf={(i: OsImage) => `${i.id} ${i.title} ${i.platform} ${i.edition} ${i.architecture}`}
         columns={[
-          { header: 'ID', cell: (i: OsImage) => <span className="rounded bg-[#e8f4fd] px-2 py-0.5 text-[12px] font-semibold text-[#3D8BD0]">{i.id}</span> },
+          { header: 'ID', cell: (i: OsImage) => <span className="rounded bg-[color:var(--detail-pill-bg,#e8f4fd)] px-2 py-0.5 text-[12px] font-semibold text-[color:var(--detail-accent,#3D8BD0)]">{i.id}</span> },
           { header: 'Name', cell: (i: OsImage) => <span className="block max-w-[380px] truncate" title={i.title}>{i.title}</span> },
           { header: 'Platform', cell: (i: OsImage) => i.platform },
           { header: 'Size', cell: (i: OsImage) => i.size },
@@ -544,7 +544,7 @@ export function CreatePatchDeployment({ onCancel, onCreate }: CreatePatchDeploym
         selected={endpointIds}
         searchOf={(c) => `${c.id} ${c.hostName} ${c.ipAddress} ${c.osName}`}
         columns={[
-          { header: 'Endpoint ID', cell: (c) => <span className="rounded bg-[#e8f4fd] px-2 py-0.5 text-[12px] font-semibold text-[#3D8BD0]">{c.id}</span> },
+          { header: 'Endpoint ID', cell: (c) => <span className="rounded bg-[color:var(--detail-pill-bg,#e8f4fd)] px-2 py-0.5 text-[12px] font-semibold text-[color:var(--detail-accent,#3D8BD0)]">{c.id}</span> },
           { header: 'Host Name', cell: (c) => c.hostName },
           { header: 'IP Address', cell: (c) => c.ipAddress },
           { header: 'OS Name', cell: (c) => <span className="block max-w-[220px] truncate" title={c.osName}>{c.osName}</span> },

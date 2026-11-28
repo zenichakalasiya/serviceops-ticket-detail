@@ -69,7 +69,7 @@ const consumableFromForm = (r: CreatedRecord): ConsumableAsset => {
     id: r.id,
     name: str(v.name),
     assetType: str(v.assetType, 'Cable'),
-    managedBy: managedBy === 'Unassigned' ? { name: managedBy } : { name: managedBy, initials: initialsOf(managedBy), color: '#3D8BD0' },
+    managedBy: managedBy === 'Unassigned' ? { name: managedBy } : { name: managedBy, initials: initialsOf(managedBy), color: 'var(--detail-accent,#3D8BD0)' },
     managedByGroup: str(v.managedByGroup, 'Unassigned'),
     department: str(v.department, '---'),
     location: str(v.location, '---'),
@@ -108,7 +108,7 @@ const buildCards = (tickets: Ticket[]): StatCard[] => {
       sub: 'reorder needed now',
       hint: 'Show out-of-stock items',
       filter: one('x_stockBand', ['Out of stock']),
-      valueColor: out > 0 ? '#B42318' : '#15803D',
+      valueColor: out > 0 ? 'var(--detail-tag-danger-text,#B42318)' : 'var(--green-70,#15803D)',
     },
     {
       label: 'Low stock',
@@ -116,7 +116,7 @@ const buildCards = (tickets: Ticket[]): StatCard[] => {
       sub: '10 units or fewer left',
       hint: 'Show low-stock items',
       filter: one('x_stockBand', ['Low stock']),
-      valueColor: low > 0 ? '#B45309' : undefined,
+      valueColor: low > 0 ? 'var(--orange-80,#B45309)' : undefined,
     },
     {
       label: 'Healthy stock',
@@ -138,14 +138,14 @@ const buildDashboard = (tickets: Ticket[]): DashConfig => {
   const units = t.reduce((s, x) => s + (x.x_availableQty ?? 0), 0);
   return {
     tiles: [
-      { icon: Package, color: '#3D8BD0', label: 'Item types', value: t.length, sub: 'in the store' },
-      { icon: Boxes, color: '#22C55E', label: 'Units in stock', value: units.toLocaleString('en-IN'), sub: 'available to allocate' },
+      { icon: Package, color: 'var(--blue-50,#3D8BD0)', label: 'Item types', value: t.length, sub: 'in the store' },
+      { icon: Boxes, color: 'var(--green-50,#22C55E)', label: 'Units in stock', value: units.toLocaleString('en-IN'), sub: 'available to allocate' },
       {
-        icon: AlertTriangle, color: '#DC2626', label: 'Out of stock', value: n((x) => x.x_stockBand === 'Out of stock'),
+        icon: AlertTriangle, color: 'var(--red-60,#DC2626)', label: 'Out of stock', value: n((x) => x.x_stockBand === 'Out of stock'),
         sub: 'reorder needed now', filter: ruleIs('x_stockBand', 'Out of stock'), hint: 'Show out-of-stock items',
       },
       {
-        icon: TriangleAlert, color: '#F59E0B', label: 'Low stock', value: n((x) => x.x_stockBand === 'Low stock'),
+        icon: TriangleAlert, color: 'var(--yellow-60,#F59E0B)', label: 'Low stock', value: n((x) => x.x_stockBand === 'Low stock'),
         sub: '10 units or fewer left', filter: ruleIs('x_stockBand', 'Low stock'), hint: 'Show low-stock items',
       },
     ],
@@ -153,27 +153,27 @@ const buildDashboard = (tickets: Ticket[]): DashConfig => {
       {
         kind: 'donut', title: 'Stock health', centerLabel: 'items',
         segs: [
-          seg('Healthy', n((x) => x.x_stockBand === 'Healthy'), '#22C55E', 'x_stockBand'),
-          seg('Low stock', n((x) => x.x_stockBand === 'Low stock'), '#F59E0B', 'x_stockBand'),
-          seg('Out of stock', n((x) => x.x_stockBand === 'Out of stock'), '#DC2626', 'x_stockBand'),
+          seg('Healthy', n((x) => x.x_stockBand === 'Healthy'), 'var(--green-50,#22C55E)', 'x_stockBand'),
+          seg('Low stock', n((x) => x.x_stockBand === 'Low stock'), 'var(--yellow-60,#F59E0B)', 'x_stockBand'),
+          seg('Out of stock', n((x) => x.x_stockBand === 'Out of stock'), 'var(--red-60,#DC2626)', 'x_stockBand'),
         ],
       },
       {
         kind: 'bars', title: 'Item types', sub: 'by count',
         rows: countBy(t, 'x_assetType').slice(0, 6).map(([label, value]) => ({
-          label, value, color: '#3D8BD0', filter: ruleIs('x_assetType', label),
+          label, value, color: 'var(--detail-accent,#3D8BD0)', filter: ruleIs('x_assetType', label),
         })),
       },
       {
         kind: 'bars', title: 'Asset groups', sub: 'where the stock lives',
         rows: countBy(t, 'x_assetGroup').slice(0, 6).map(([label, value]) => ({
-          label, value, color: '#8B5CF6', filter: ruleIs('x_assetGroup', label),
+          label, value, color: 'var(--purple-60,#8B5CF6)', filter: ruleIs('x_assetGroup', label),
         })),
       },
       {
         kind: 'bars', title: 'Departments', sub: 'who the stock serves',
         rows: countBy(t, 'x_department').slice(0, 6).map(([label, value]) => ({
-          label, value, color: '#0EA5E9', filter: ruleIs('x_department', label),
+          label, value, color: 'var(--cyan-50,#0EA5E9)', filter: ruleIs('x_department', label),
         })),
       },
     ],

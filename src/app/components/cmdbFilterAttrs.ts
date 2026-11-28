@@ -18,9 +18,9 @@ export const CMDB_FILTER_ATTRS: Attr[] = [
   { key: 'subject', label: 'Name', icon: AlignLeft, type: 'text' },
   { key: 'x_ciType', label: 'CI Type', icon: Database, type: 'select', options: o(CI_TYPES) },
   { key: 'status', label: 'Status', icon: CircleDot, type: 'select', options: [
-    { label: 'Operational', color: '#22C55E' },
-    { label: 'Non-Operational', color: '#DC2626' },
-    { label: 'In Maintenance', color: '#F59E0B' },
+    { label: 'Operational', color: 'var(--green-50,#22C55E)' },
+    { label: 'Non-Operational', color: 'var(--red-60,#DC2626)' },
+    { label: 'In Maintenance', color: 'var(--yellow-60,#F59E0B)' },
     { label: 'Retired', color: '#94A3B8' },
   ] },
   { key: 'x_hostName', label: 'Host Name', icon: Monitor, type: 'text' },
@@ -31,8 +31,8 @@ export const CMDB_FILTER_ATTRS: Attr[] = [
   /* The agent-health dot the Name column carries — a real filter, since "what has the
      agent stopped reporting?" is the first question anyone asks a CMDB. */
   { key: 'x_agentHealth', label: 'Agent Health', icon: HeartPulse, type: 'select', options: [
-    { label: 'Healthy', color: '#22C55E' },
-    { label: 'Warning', color: '#EAB308' },
+    { label: 'Healthy', color: 'var(--green-50,#22C55E)' },
+    { label: 'Warning', color: 'var(--yellow-60,#EAB308)' },
     { label: 'No Agent', color: '#94A3B8' },
   ] },
   { key: 'x_environment', label: 'Environment', icon: Building2, type: 'select', options: o(['Production', 'Staging', 'Development', 'DR']) },

@@ -130,11 +130,11 @@ export function RelSavedViews({ storageKey, capture, apply, reset }: RelSavedVie
         <TooltipTrigger asChild>
           <button
             onClick={() => setOpen((v) => !v)}
-            className={`inline-flex h-8 items-center gap-1.5 rounded border px-2.5 text-[13px] font-medium transition-colors ${activeView ? 'border-[#3D8BD0] bg-[#EAF2FB] text-[#3D8BD0]' : 'bg-white border-[#DFE5ED] text-[#364658] hover:bg-[#F5F7FA] hover:border-[#3D8BD0]'}`}
+            className={`inline-flex h-8 items-center gap-1.5 rounded border px-2.5 text-[13px] font-medium transition-colors ${activeView ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--detail-pill-bg,#EAF2FB)] text-[color:var(--detail-accent,#3D8BD0)]' : 'bg-[color:var(--page-background-color,#fff)] border-[color:var(--detail-border,#DFE5ED)] text-[color:var(--detail-text,#364658)] hover:bg-[color:var(--detail-surface,#F5F7FA)] hover:border-[color:var(--detail-accent,#3D8BD0)]'}`}
           >
-            <Bookmark size={14} className={activeView ? 'text-[#3D8BD0]' : 'text-[#6b7280]'} />
+            <Bookmark size={14} className={activeView ? 'text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text-secondary,#6b7280)]'} />
             <span className="max-w-[140px] truncate">{activeView?.name ?? 'Views'}</span>
-            <ChevronDown size={14} className={`transition-transform ${open ? 'rotate-180' : ''} ${activeView ? 'text-[#3D8BD0]' : 'text-[#7B8FA5]'}`} />
+            <ChevronDown size={14} className={`transition-transform ${open ? 'rotate-180' : ''} ${activeView ? 'text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text-muted,#7B8FA5)]'}`} />
           </button>
         </TooltipTrigger>
         <TooltipContent>Saved views</TooltipContent>
@@ -142,37 +142,37 @@ export function RelSavedViews({ storageKey, capture, apply, reset }: RelSavedVie
       {open && (
         <>
           <div className="fixed inset-0 z-40" onClick={() => setOpen(false)} />
-          <div className="absolute left-0 top-full mt-2 w-[300px] bg-white border border-[#E5E7EB] rounded-lg shadow-lg p-4 z-50">
-            <h4 className="text-[15px] font-semibold text-[#3D8BD0] mb-3">Saved Views</h4>
+          <div className="absolute left-0 top-full mt-2 w-[300px] bg-[color:var(--dropdown-background,#fff)] border border-[color:var(--detail-border,#E5E7EB)] rounded-lg shadow-lg p-4 z-50">
+            <h4 className="text-[15px] font-semibold text-[color:var(--detail-accent,#3D8BD0)] mb-3">Saved Views</h4>
             {views.length === 0 ? (
-              <p className="text-[12px] text-[#9CA3AF] mb-3">No saved views yet — expand nodes or apply a filter, then save it below.</p>
+              <p className="text-[12px] text-[color:var(--detail-text-faint,#9CA3AF)] mb-3">No saved views yet — expand nodes or apply a filter, then save it below.</p>
             ) : (
               <div className="mb-3 max-h-[220px] overflow-y-auto -mx-1 px-1">
                 {/* Default view — deselects the applied saved view and resets the canvas */}
                 <button
                   onClick={() => { setActiveId(null); reset?.(); setOpen(false); }}
-                  className={`w-full flex items-center gap-2 px-2 py-2 rounded-md text-left transition-colors ${!activeId ? 'bg-[#EAF2FB]' : 'hover:bg-[#F5F7FA]'}`}
+                  className={`w-full flex items-center gap-2 px-2 py-2 rounded-md text-left transition-colors ${!activeId ? 'bg-[color:var(--detail-pill-bg,#EAF2FB)]' : 'hover:bg-[color:var(--detail-surface,#F5F7FA)]'}`}
                 >
-                  <RotateCcw size={13} className={!activeId ? 'text-[#3D8BD0] flex-shrink-0' : 'text-[#9CA3AF] flex-shrink-0'} />
-                  <span className={`text-[13px] truncate ${!activeId ? 'text-[#3D8BD0] font-medium' : 'text-[#364658]'}`}>Default view</span>
+                  <RotateCcw size={13} className={!activeId ? 'text-[color:var(--detail-accent,#3D8BD0)] flex-shrink-0' : 'text-[color:var(--detail-text-faint,#9CA3AF)] flex-shrink-0'} />
+                  <span className={`text-[13px] truncate ${!activeId ? 'text-[color:var(--detail-accent,#3D8BD0)] font-medium' : 'text-[color:var(--detail-text,#364658)]'}`}>Default view</span>
                 </button>
                 {views.map((v) => (
                   /* Selected row = filled active background (like the filter dropdowns). The action
                      rail keeps FIXED size-6 slots (Star · Delete) — hidden icons stay `invisible`
                      (space reserved) so nothing shifts on hover. */
-                  <div key={v.id} className={`group flex items-center rounded-md transition-colors ${activeId === v.id ? 'bg-[#EAF2FB]' : 'hover:bg-[#F5F7FA]'}`}>
+                  <div key={v.id} className={`group flex items-center rounded-md transition-colors ${activeId === v.id ? 'bg-[color:var(--detail-pill-bg,#EAF2FB)]' : 'hover:bg-[color:var(--detail-surface,#F5F7FA)]'}`}>
                     <button
                       onClick={() => { if (activeId === v.id) { setActiveId(null); reset?.(); } else { apply(v); setActiveId(v.id); } setOpen(false); }}
                       className="flex-1 min-w-0 flex items-center gap-2 px-2 py-2 text-left"
                     >
-                      <Bookmark size={13} className={activeId === v.id ? 'text-[#3D8BD0] flex-shrink-0' : 'text-[#9CA3AF] flex-shrink-0'} />
-                      <span className={`text-[13px] truncate ${activeId === v.id ? 'text-[#3D8BD0] font-medium' : 'text-[#364658]'}`}>{v.name}</span>
+                      <Bookmark size={13} className={activeId === v.id ? 'text-[color:var(--detail-accent,#3D8BD0)] flex-shrink-0' : 'text-[color:var(--detail-text-faint,#9CA3AF)] flex-shrink-0'} />
+                      <span className={`text-[13px] truncate ${activeId === v.id ? 'text-[color:var(--detail-accent,#3D8BD0)] font-medium' : 'text-[color:var(--detail-text,#364658)]'}`}>{v.name}</span>
                     </button>
                     <Tooltip>
                       <TooltipTrigger asChild>
                         <button
                           onClick={() => setDefaultId((p) => (p === v.id ? null : v.id))}
-                          className={`flex size-6 flex-shrink-0 items-center justify-center rounded transition-colors ${defaultId === v.id ? 'text-[#F59E0B] hover:bg-[#FEF3E2]' : 'invisible group-hover:visible text-[#7B8FA5] hover:text-[#F59E0B] hover:bg-[#FEF3E2]'}`}
+                          className={`flex size-6 flex-shrink-0 items-center justify-center rounded transition-colors ${defaultId === v.id ? 'text-[color:var(--yellow-60,#F59E0B)] hover:bg-[color:var(--detail-tag-warning-bg,#FEF3E2)]' : 'invisible group-hover:visible text-[color:var(--detail-text-muted,#7B8FA5)] hover:text-[color:var(--yellow-60,#F59E0B)] hover:bg-[color:var(--detail-tag-warning-bg,#FEF3E2)]'}`}
                         >
                           <Star size={13} fill={defaultId === v.id ? 'currentColor' : 'none'} />
                         </button>
@@ -183,7 +183,7 @@ export function RelSavedViews({ storageKey, capture, apply, reset }: RelSavedVie
                       <TooltipTrigger asChild>
                         <button
                           onClick={() => { setViews((prev) => prev.filter((x) => x.id !== v.id)); if (activeId === v.id) setActiveId(null); if (defaultId === v.id) setDefaultId(null); }}
-                          className="mr-1 invisible group-hover:visible flex size-6 flex-shrink-0 items-center justify-center rounded text-[#7B8FA5] hover:text-[#DC2626] hover:bg-[#FDECEC] transition-colors"
+                          className="mr-1 invisible group-hover:visible flex size-6 flex-shrink-0 items-center justify-center rounded text-[color:var(--detail-text-muted,#7B8FA5)] hover:text-[color:var(--detail-tag-danger-text,#DC2626)] hover:bg-[color:var(--detail-tag-danger-bg,#FDECEC)] transition-colors"
                         >
                           <Trash2 size={13} />
                         </button>
@@ -194,22 +194,22 @@ export function RelSavedViews({ storageKey, capture, apply, reset }: RelSavedVie
                 ))}
               </div>
             )}
-            <div className="border-t border-[#EEF1F4] pt-3 space-y-3">
+            <div className="border-t border-[color:var(--detail-border-soft,#EEF1F4)] pt-3 space-y-3">
               {/* Update the applied view — only when it has actually been edited */}
               {activeView && dirty && (
                 <div>
                   <button
                     onClick={updateCurrent}
-                    className="w-full flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-md border border-[#3D8BD0] text-[#3D8BD0] text-[13px] font-medium hover:bg-[#EAF2FB] transition-colors"
+                    className="w-full flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-md border border-[color:var(--detail-accent,#3D8BD0)] text-[color:var(--detail-accent,#3D8BD0)] text-[13px] font-medium hover:bg-[color:var(--detail-pill-bg,#EAF2FB)] transition-colors"
                   >
                     <Save size={13} />
                     <span className="truncate">Update “{activeView.name}”</span>
                   </button>
-                  <p className="text-[11px] text-[#9CA3AF] mt-1.5">Save the current filters &amp; canvas changes to this view.</p>
+                  <p className="text-[11px] text-[color:var(--detail-text-faint,#9CA3AF)] mt-1.5">Save the current filters &amp; canvas changes to this view.</p>
                 </div>
               )}
               <div>
-                <label className="text-[13px] text-[#7B8FA5] mb-1.5 block">{activeView ? 'Save as new view' : 'Save current view'}</label>
+                <label className="text-[13px] text-[color:var(--detail-text-muted,#7B8FA5)] mb-1.5 block">{activeView ? 'Save as new view' : 'Save current view'}</label>
                 <div className="flex items-center gap-2">
                   <input
                     type="text"
@@ -217,12 +217,12 @@ export function RelSavedViews({ storageKey, capture, apply, reset }: RelSavedVie
                     onChange={(e) => setName(e.target.value)}
                     onKeyDown={(e) => { if (e.key === 'Enter') saveCurrent(); }}
                     placeholder="View name..."
-                    className="flex-1 min-w-0 px-2.5 py-1.5 text-[13px] text-[#364658] border border-[#DFE5ED] rounded placeholder:text-[#9CA3AF] focus:outline-none focus:border-[#3D8BD0]"
+                    className="flex-1 min-w-0 px-2.5 py-1.5 text-[13px] text-[color:var(--detail-text,#364658)] border border-[color:var(--detail-border,#DFE5ED)] rounded placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:outline-none focus:border-[color:var(--detail-accent,#3D8BD0)]"
                   />
                   <button
                     onClick={saveCurrent}
                     disabled={!name.trim()}
-                    className="px-3 py-1.5 rounded bg-[#3D8BD0] text-white text-[13px] font-medium hover:bg-[#2F7AB8] disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+                    className="px-3 py-1.5 rounded bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] text-[color:var(--on-fill,#fff)] text-[13px] font-medium hover:bg-[color:var(--primary-button-hover-bg,#2F7AB8)] hover:[--on-fill:var(--primary-button-text,#fff)] disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
                   >
                     Save
                   </button>

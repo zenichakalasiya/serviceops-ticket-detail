@@ -46,7 +46,7 @@ function cycleSidebarGroup(dir: 1 | -1) {
     (b) => b.className.includes('rounded-[6px]') && b.className.includes('size-9') && !b.className.includes('mt-auto'),
   ) as HTMLElement[];
   if (!btns.length) return;
-  let idx = btns.findIndex((b) => b.className.includes('bg-[#EBF5FF]'));
+  let idx = btns.findIndex((b) => b.className.includes('#EBF5FF'));
   if (idx < 0) idx = 0;
   const target = btns[(idx + dir + btns.length) % btns.length];
   target?.click();
@@ -76,8 +76,8 @@ function cycleContentTab(dir: 1 | -1) {
   if (tabs.length < 2) return;
   // The ACTIVE tab is the one with the blue underline. Every tab now carries `border-b-2`
   // (transparent when inactive) for the hover treatment, so match the blue colour instead —
-  // and require a word boundary so `hover:border-[#3D8BD0]` never counts as active.
-  let idx = tabs.findIndex((b) => /(^|\s)border-\[#3D8BD0\]/.test(b.className));
+  // and require a word boundary so `hover:border-[color:var(--detail-accent,#3D8BD0)]` never counts as active.
+  let idx = tabs.findIndex((b) => /(^|\s)border-\[(color:var\(--detail-accent,)?var(--detail-accent,#3D8BD0)/.test(b.className));
   if (idx < 0) idx = 0;
   const next = tabs[(idx + dir + tabs.length) % tabs.length];
   (next as HTMLElement)?.click();

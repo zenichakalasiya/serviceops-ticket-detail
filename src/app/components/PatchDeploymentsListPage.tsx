@@ -117,7 +117,7 @@ function PatchDeploymentsToolbar({ searchQuery, setSearchQuery, view, onView, on
   const [defaultView, setDefaultView] = useState('pending');
 
   const IconBtn = ({ title, children }: { title: string; children: React.ReactNode }) => (
-    <button className="flex h-[30px] w-[30px] items-center justify-center rounded text-[#6b7280] hover:bg-[#f3f4f6]" title={title}>
+    <button className="flex h-[30px] w-[30px] items-center justify-center rounded text-[color:var(--detail-text-secondary,#6b7280)] hover:bg-[color:var(--detail-segment-active-bg,#f3f4f6)]" title={title}>
       {children}
     </button>
   );
@@ -136,23 +136,23 @@ function PatchDeploymentsToolbar({ searchQuery, setSearchQuery, view, onView, on
   });
 
   return (
-    <div className="bg-white">
+    <div className="bg-[color:var(--page-background-color,#fff)]">
       {/* First Row: Title + view dropdown + actions */}
       <div className="flex items-center justify-between px-6 py-3">
         <div className="flex items-center gap-3">
-          <h1 className="text-[16px] font-semibold text-[#364658]">Patch Deployments</h1>
+          <h1 className="text-[16px] font-semibold text-[color:var(--detail-text,#364658)]">Patch Deployments</h1>
           <div className="relative">
             <button
               onClick={() => setOpen((v) => !v)}
-              className="flex items-center gap-1 text-[14px] font-medium text-[#364658] hover:text-[#3D8BD0]"
+              className="flex items-center gap-1 text-[14px] font-medium text-[color:var(--detail-text,#364658)] hover:text-[color:var(--detail-accent,#3D8BD0)]"
             >
               <span>{view.label}</span>
-              <ChevronDown size={16} className={`text-[#6b7280] transition-transform ${open ? 'rotate-180' : ''}`} />
+              <ChevronDown size={16} className={`text-[color:var(--detail-text-secondary,#6b7280)] transition-transform ${open ? 'rotate-180' : ''}`} />
             </button>
             {open && (
               <>
                 <div className="fixed inset-0 z-40" onClick={closeMenu} />
-                <div className="absolute left-0 top-full z-50 mt-2 w-[300px] rounded-lg border border-[#DFE5ED] bg-white py-2 shadow-lg">
+                <div className="absolute left-0 top-full z-50 mt-2 w-[300px] rounded-lg border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--dropdown-background,#fff)] py-2 shadow-lg">
                   <div className="px-3 pb-2">
                     <input
                       type="text"
@@ -160,29 +160,29 @@ function PatchDeploymentsToolbar({ searchQuery, setSearchQuery, view, onView, on
                       value={viewQuery}
                       onChange={(e) => setViewQuery(e.target.value)}
                       placeholder="Search"
-                      className="h-9 w-full rounded border border-[#E5E7EB] bg-white px-3 text-[13px] text-[#364658] placeholder:text-[#9CA3AF] focus:border-[#3D8BD0] focus:outline-none focus:ring-1 focus:ring-[#3D8BD0]"
+                      className="h-9 w-full rounded border border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)] px-3 text-[13px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:border-[color:var(--detail-accent,#3D8BD0)] focus:outline-none focus:ring-1 focus:ring-[color:var(--detail-accent,#3D8BD0)]"
                     />
                   </div>
                   <div className="max-h-[300px] overflow-y-auto">
                     {views.length === 0 ? (
-                      <div className="px-4 py-6 text-center text-[13px] text-[#9CA3AF]">No views match “{viewQuery}”.</div>
+                      <div className="px-4 py-6 text-center text-[13px] text-[color:var(--detail-text-faint,#9CA3AF)]">No views match “{viewQuery}”.</div>
                     ) : views.map((v) => {
                       const active = v.id === view.id;
                       return (
                         <div
                           key={v.id}
-                          className={`group flex items-center gap-2 px-4 py-2 transition-colors ${active ? 'bg-[#EBF5FF]' : 'hover:bg-[#F9FAFB]'}`}
+                          className={`group flex items-center gap-2 px-4 py-2 transition-colors ${active ? 'bg-[color:var(--detail-pill-bg,#EBF5FF)]' : 'hover:bg-[color:var(--detail-surface,#F9FAFB)]'}`}
                         >
                           <button
                             onClick={() => { onView(v); closeMenu(); }}
-                            className={`min-w-0 flex-1 truncate text-left text-[13px] ${active ? 'font-medium text-[#3D8BD0]' : 'text-[#364658]'}`}
+                            className={`min-w-0 flex-1 truncate text-left text-[13px] ${active ? 'font-medium text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text,#364658)]'}`}
                           >{v.label}</button>
                           {/* Fixed slot, hidden not removed, so rows never shift on hover */}
                           <button
                             onClick={(e) => { e.stopPropagation(); togglePin(v.id); }}
                             title={pinned.has(v.id) ? 'Unpin view' : 'Pin view'}
-                            className={`flex size-6 flex-shrink-0 items-center justify-center rounded transition-colors hover:bg-white ${
-                              pinned.has(v.id) ? 'text-[#3D8BD0]' : 'text-[#9CA3AF] opacity-0 group-hover:opacity-100'
+                            className={`flex size-6 flex-shrink-0 items-center justify-center rounded transition-colors hover:bg-[color:var(--page-background-color,#fff)] ${
+                              pinned.has(v.id) ? 'text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text-faint,#9CA3AF)] opacity-0 group-hover:opacity-100'
                             }`}
                           ><Pin size={14} className={pinned.has(v.id) ? 'fill-current' : ''} /></button>
                         </div>
@@ -203,7 +203,7 @@ function PatchDeploymentsToolbar({ searchQuery, setSearchQuery, view, onView, on
           <IconBtn title="Columns"><Columns3 size={16} /></IconBtn>
           <button
             onClick={onCreate}
-            className="ml-2 flex h-[34px] items-center gap-1.5 rounded bg-[#3D8BD0] px-3.5 text-[13px] font-medium text-white hover:bg-[#2d6ca0]"
+            className="ml-2 flex h-[34px] items-center gap-1.5 rounded bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] px-3.5 text-[13px] font-medium text-[color:var(--on-fill,#fff)] hover:bg-[color:var(--primary-button-hover-bg,#2d6ca0)] hover:[--on-fill:var(--primary-button-text,#fff)]"
           >
             <Plus size={15} />
             Create Patch Deployment
@@ -217,16 +217,16 @@ function PatchDeploymentsToolbar({ searchQuery, setSearchQuery, view, onView, on
           <button
             onClick={() => setDefaultView(view.id)}
             title={defaultView === view.id ? 'Default view' : 'Set as default view'}
-            className="flex size-6 items-center justify-center rounded transition-colors hover:bg-[#F3F4F6]"
+            className="flex size-6 items-center justify-center rounded transition-colors hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)]"
           >
-            <Star size={15} className={defaultView === view.id ? 'fill-[#F59E0B] text-[#F59E0B]' : 'text-[#9CA3AF]'} />
+            <Star size={15} className={defaultView === view.id ? 'fill-[color:var(--yellow-60,#F59E0B)] text-[color:var(--yellow-60,#F59E0B)]' : 'text-[color:var(--detail-text-faint,#9CA3AF)]'} />
           </button>
-          <span className="inline-flex items-center gap-1.5 rounded bg-[#EEF2F6] py-1 pl-2.5 pr-1.5 text-[12px] text-[#364658]">
+          <span className="inline-flex items-center gap-1.5 rounded bg-[color:var(--detail-segment-active-bg,#EEF2F6)] py-1 pl-2.5 pr-1.5 text-[12px] text-[color:var(--detail-text,#364658)]">
             {view.chip}
             <button
               onClick={() => onView(DEPLOYMENT_VIEWS.find((v) => v.id === 'all')!)}
               title="Clear filter"
-              className="flex size-4 items-center justify-center rounded-full text-[#7B8FA5] transition-colors hover:bg-white hover:text-[#364658]"
+              className="flex size-4 items-center justify-center rounded-full text-[color:var(--detail-text-muted,#7B8FA5)] transition-colors hover:bg-[color:var(--page-background-color,#fff)] hover:text-[color:var(--detail-text,#364658)]"
             ><X size={12} /></button>
           </span>
         </div>
@@ -240,17 +240,17 @@ function PatchDeploymentsToolbar({ searchQuery, setSearchQuery, view, onView, on
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Select field to search..."
-            className="h-[36px] w-full rounded border border-[#d1d5db] bg-white pl-3 pr-10 text-[13px] text-[#364658] placeholder:text-[#9ca3af] focus:border-[#3D8BD0] focus:outline-none focus:ring-1 focus:ring-[#3D8BD0]"
+            className="h-[36px] w-full rounded border border-[color:var(--detail-border,#d1d5db)] bg-[color:var(--page-background-color,#fff)] pl-3 pr-10 text-[13px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9ca3af)] focus:border-[color:var(--detail-accent,#3D8BD0)] focus:outline-none focus:ring-1 focus:ring-[color:var(--detail-accent,#3D8BD0)]"
           />
           {searchQuery ? (
             <button
               onClick={() => setSearchQuery('')}
-              className="absolute right-3 top-1/2 -translate-y-1/2 text-[#9ca3af] hover:text-[#364658] transition-colors"
+              className="absolute right-3 top-1/2 -translate-y-1/2 text-[color:var(--detail-text-faint,#9ca3af)] hover:text-[color:var(--detail-text,#364658)] transition-colors"
             >
               <X size={16} />
             </button>
           ) : (
-            <Search className="absolute right-3 top-1/2 -translate-y-1/2 text-[#9ca3af]" size={16} />
+            <Search className="absolute right-3 top-1/2 -translate-y-1/2 text-[color:var(--detail-text-faint,#9ca3af)]" size={16} />
           )}
         </div>
       </div>
@@ -399,7 +399,7 @@ export function PatchDeploymentsListPage({ onNavigate }: { onNavigate: (page: st
   const allCurrentSelected = currentPageIds.every(id => selected.has(id)) && currentPageIds.length > 0;
 
   return (
-    <div className="flex h-screen bg-[#f9fafb]">
+    <div className="flex h-screen bg-[color:var(--detail-surface,#f9fafb)]">
       <Sidebar activePage="patch-deployments" onNavigate={onNavigate} />
       <div className="flex flex-1 flex-col overflow-hidden">
         <Header selectedCount={selected.size} />
@@ -423,9 +423,9 @@ export function PatchDeploymentsListPage({ onNavigate }: { onNavigate: (page: st
           onCreate={() => setCreating(true)}
         />
         <main className="flex-1 overflow-hidden flex flex-col">
-          <div className="flex-1 overflow-auto bg-white min-h-0">
+          <div className="flex-1 overflow-auto bg-[color:var(--page-background-color,#fff)] min-h-0">
             {paginated.length === 0 ? (
-              <div className="px-6 py-16 text-center text-[13px] text-[#9CA3AF]">
+              <div className="px-6 py-16 text-center text-[13px] text-[color:var(--detail-text-faint,#9CA3AF)]">
                 No deployments in “{view.label}”{searchQuery.trim() ? ` match “${searchQuery}”` : ''}.
               </div>
             ) : (

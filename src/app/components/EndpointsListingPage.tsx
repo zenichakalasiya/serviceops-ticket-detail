@@ -20,7 +20,7 @@ import type { StatCard } from './AssetStatsRow';
 import type { Ticket } from './TicketListPage';
 
 const HEALTH_COLOR: Record<string, string> = {
-  Healthy: '#22C55E', Warning: '#F59E0B', Critical: '#DC2626', 'Not reported': '#94A3B8',
+  Healthy: 'var(--green-50,#22C55E)', Warning: 'var(--yellow-60,#F59E0B)', Critical: 'var(--red-60,#DC2626)', 'Not reported': '#94A3B8',
 };
 
 /* The OS family rather than the full build string — "Microsoft Windows 11 Pro" and
@@ -55,7 +55,7 @@ const ENDPOINTS: { rows: Ticket[]; byId: Map<string, Endpoint> } = (() => {
       status: 'Open' as Ticket['status'],
       priority: 'Medium' as Ticket['priority'],
       /* The agent dot the module has always shown before the id. */
-      x_idDot: e.agentOnline ? '#22C55E' : '#94A3B8',
+      x_idDot: e.agentOnline ? 'var(--green-50,#22C55E)' : '#94A3B8',
       x_idDotTip: e.agentOnline ? 'Agent online' : 'Agent offline',
       x_agent: e.agentOnline ? 'Online' : 'Offline',
       x_ip: e.ipAddress,
@@ -107,27 +107,27 @@ const buildCards = (rows: Ticket[]): StatCard[] => {
   return [
     {
       label: 'Missing Patches', value: missing.length, sub: `${missingTotal} patch installs outstanding`,
-      valueColor: missing.length ? '#DC2626' : undefined,
+      valueColor: missing.length ? 'var(--red-60,#DC2626)' : undefined,
       filter: [{ field: 'x_hasMissing', condition: 'is', values: ['Yes'] }],
     },
     {
       label: 'Total Vulnerabilities', value: vulnerable.length, sub: `${findings} findings across them`,
-      valueColor: vulnerable.length ? '#B45309' : undefined,
+      valueColor: vulnerable.length ? 'var(--orange-80,#B45309)' : undefined,
       filter: [{ field: 'x_vulnBand', condition: 'is', values: ['Found'] }],
     },
     {
       label: 'Highly Vulnerable', value: critical.length, sub: 'need immediate remediation',
-      valueColor: critical.length ? '#DC2626' : undefined,
+      valueColor: critical.length ? 'var(--red-60,#DC2626)' : undefined,
       filter: [{ field: 'x_health', condition: 'is', values: ['Critical'] }],
     },
     {
       label: 'Reboot Required', value: reboot.length, sub: 'restart to complete updates',
-      valueColor: reboot.length ? '#F97316' : undefined,
+      valueColor: reboot.length ? 'var(--orange-65,#F97316)' : undefined,
       filter: [{ field: 'x_reboot', condition: 'is', values: ['Yes'] }],
     },
     {
       label: 'Not Scanned in 7 Days', value: stale.length, sub: never ? `${never} never scanned` : 'scan data may be outdated',
-      valueColor: stale.length ? '#B45309' : undefined,
+      valueColor: stale.length ? 'var(--orange-80,#B45309)' : undefined,
       filter: [{ field: 'x_scanAge', condition: 'is', values: ['Over 7 days ago', 'Never'] }],
     },
   ];
@@ -143,12 +143,12 @@ const buildDashboard = (rows: Ticket[]): DashConfig => {
     .filter((s) => s.value > 0);
 
   const osRows = [...new Set(rows.map((t) => String((t as any).x_osFamily)))]
-    .map((label) => ({ label, value: by((t) => (t as any).x_osFamily === label), color: '#3D8BD0' }))
+    .map((label) => ({ label, value: by((t) => (t as any).x_osFamily === label), color: 'var(--blue-50,#3D8BD0)' }))
     .sort((a, b) => b.value - a.value);
 
   const officeRows = [...new Set(rows.map((t) => String((t as any).x_office)).filter(Boolean))]
     .map((label) => ({
-      label, value: by((t) => (t as any).x_office === label), color: '#8B5CF6',
+      label, value: by((t) => (t as any).x_office === label), color: 'var(--purple-60,#8B5CF6)',
       filter: [{ field: 'x_office', condition: 'is' as const, values: [label] }],
     }))
     .sort((a, b) => b.value - a.value);
@@ -157,11 +157,11 @@ const buildDashboard = (rows: Ticket[]): DashConfig => {
   const reboot = by((t) => (t as any).x_reboot === 'Yes');
   return {
     tiles: [
-      { icon: Monitor, color: '#3D8BD0', label: 'Managed endpoints', value: rows.length, sub: 'in the fleet' },
-      { icon: WifiOff, color: '#B45309', label: 'Agents offline', value: rows.length - online, sub: 'not reporting', filter: [{ field: 'x_agent', condition: 'is', values: ['Offline'] }] },
-      { icon: AlertTriangle, color: '#DC2626', label: 'Health warnings', value: by((t) => healthOf(t) === 'Warning' || healthOf(t) === 'Critical'), sub: 'warning or critical', filter: [{ field: 'x_health', condition: 'is', values: ['Warning', 'Critical'] }] },
-      { icon: RefreshCw, color: '#F97316', label: 'Reboot required', value: reboot, sub: 'patching unfinished', filter: [{ field: 'x_reboot', condition: 'is', values: ['Yes'] }] },
-      { icon: MapPin, color: '#22C55E', label: 'Sites covered', value: officeRows.length, sub: 'remote offices reporting' },
+      { icon: Monitor, color: 'var(--blue-50,#3D8BD0)', label: 'Managed endpoints', value: rows.length, sub: 'in the fleet' },
+      { icon: WifiOff, color: 'var(--orange-80,#B45309)', label: 'Agents offline', value: rows.length - online, sub: 'not reporting', filter: [{ field: 'x_agent', condition: 'is', values: ['Offline'] }] },
+      { icon: AlertTriangle, color: 'var(--red-60,#DC2626)', label: 'Health warnings', value: by((t) => healthOf(t) === 'Warning' || healthOf(t) === 'Critical'), sub: 'warning or critical', filter: [{ field: 'x_health', condition: 'is', values: ['Warning', 'Critical'] }] },
+      { icon: RefreshCw, color: 'var(--orange-65,#F97316)', label: 'Reboot required', value: reboot, sub: 'patching unfinished', filter: [{ field: 'x_reboot', condition: 'is', values: ['Yes'] }] },
+      { icon: MapPin, color: 'var(--green-50,#22C55E)', label: 'Sites covered', value: officeRows.length, sub: 'remote offices reporting' },
     ],
     sections: [
       { kind: 'donut', title: 'By system health', sub: 'The state of the fleet', centerLabel: 'Endpoints', segs: healthSegs },
@@ -169,8 +169,8 @@ const buildDashboard = (rows: Ticket[]): DashConfig => {
       { kind: 'bars', title: 'By remote office', sub: 'Where the machines are', rows: officeRows.slice(0, 6), allRows: officeRows, panelSubject: 'endpoints', panelColumnLabel: 'Remote office', panelCountLabel: 'Endpoints' },
       { kind: 'gauge', title: 'Agent coverage', sub: 'Agents reporting right now', pct: rows.length ? Math.round((online / rows.length) * 100) : 0, caption: `${online} of ${rows.length} online`, note: 'An offline agent cannot be patched or scanned.' },
       { kind: 'stack', title: 'Reboot backlog', sub: 'Machines holding a pending reboot', segs: [
-        { label: 'Reboot required', value: reboot, color: '#F97316', filter: [{ field: 'x_reboot', condition: 'is', values: ['Yes'] }] },
-        { label: 'Up to date', value: rows.length - reboot, color: '#22C55E', filter: [{ field: 'x_reboot', condition: 'is', values: ['No'] }] },
+        { label: 'Reboot required', value: reboot, color: 'var(--orange-65,#F97316)', filter: [{ field: 'x_reboot', condition: 'is', values: ['Yes'] }] },
+        { label: 'Up to date', value: rows.length - reboot, color: 'var(--green-50,#22C55E)', filter: [{ field: 'x_reboot', condition: 'is', values: ['No'] }] },
       ] },
     ],
   };

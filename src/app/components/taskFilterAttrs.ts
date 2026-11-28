@@ -15,11 +15,11 @@ const o = (labels: string[]) => labels.map((label) => ({ label }));
 /* The six states a task moves through, in the order the product lists them — and the same
    palette the other listings use, so a dot means the same thing here as there. */
 export const TASK_STATUS_OPTIONS = [
-  { label: 'Open', color: '#F59E0B' },
-  { label: 'In Progress', color: '#3D8BD0' },
-  { label: 'Pending', color: '#FB923C' },
-  { label: 'Rejected', color: '#EF4444' },
-  { label: 'Resolved', color: '#22C55E' },
+  { label: 'Open', color: 'var(--yellow-60,#F59E0B)' },
+  { label: 'In Progress', color: 'var(--blue-40,#3D8BD0)' },
+  { label: 'Pending', color: 'var(--orange-50,#FB923C)' },
+  { label: 'Rejected', color: 'var(--red-60,#EF4444)' },
+  { label: 'Resolved', color: 'var(--green-50,#22C55E)' },
   { label: 'Closed', color: '#6B7280' },
 ];
 
@@ -41,10 +41,10 @@ export const TASK_FILTER_ATTRS: Attr[] = [
   { key: 'subject', label: 'Subject', icon: AlignLeft, type: 'text' },
   { key: 'status', label: 'Status', icon: CircleDot, type: 'select', options: TASK_STATUS_OPTIONS },
   { key: 'priority', label: 'Priority', icon: Flag, type: 'select', options: [
-    { label: 'Low', color: '#3D8BD0' },
-    { label: 'Medium', color: '#F59E0B' },
-    { label: 'High', color: '#EF4444' },
-    { label: 'Urgent', color: '#DC2626' },
+    { label: 'Low', color: 'var(--detail-accent,#3D8BD0)' },
+    { label: 'Medium', color: 'var(--yellow-60,#F59E0B)' },
+    { label: 'High', color: 'var(--red-60,#EF4444)' },
+    { label: 'Urgent', color: 'var(--red-60,#DC2626)' },
   ] },
   /* The window the task is scheduled into — separate keys, because "starts this week" and
      "due this week" are different questions. */
@@ -62,9 +62,9 @@ export const TASK_FILTER_ATTRS: Attr[] = [
   /* Backs the SLA Status column and the KPI strip's Overdue card: not in the product's
      attribute list, but a filter applied from either has to leave a readable chip. */
   { key: 'x_overdue', label: 'SLA Status', icon: Hourglass, type: 'select', hidden: true, options: [
-    { label: 'Breached', color: '#EF4444' },
-    { label: 'Due soon', color: '#F59E0B' },
-    { label: 'On track', color: '#22C55E' },
+    { label: 'Breached', color: 'var(--red-60,#EF4444)' },
+    { label: 'Due soon', color: 'var(--yellow-60,#F59E0B)' },
+    { label: 'On track', color: 'var(--green-50,#22C55E)' },
     { label: 'Met', color: '#94A3B8' },
   ] },
 ];

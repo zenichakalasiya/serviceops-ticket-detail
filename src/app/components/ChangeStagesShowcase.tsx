@@ -24,17 +24,17 @@ interface Stage {
 
 const STAGES: Stage[] = [
   { key: 'submitted', label: 'Submitted', icon: (s) => <LogIn style={{ width: s, height: s }} />, date: 'Wed, Feb 26, 2025 03:02 PM',
-    options: [{ label: 'Requested', color: '#3D8BD0' }, { label: 'Accepted', color: '#22A06B' }, { label: 'Rejected', color: '#E5484D' }], completedLabel: 'Accepted' },
+    options: [{ label: 'Requested', color: 'var(--blue-40,#3D8BD0)' }, { label: 'Accepted', color: 'var(--green-60,#22A06B)' }, { label: 'Rejected', color: 'var(--red-50,#E5484D)' }], completedLabel: 'Accepted' },
   { key: 'planning', label: 'Planning', icon: (s) => <ClipboardList style={{ width: s, height: s }} />, date: 'Thu, Feb 27, 2025 11:30 AM',
-    options: [{ label: 'In Progress', color: '#F59E0B' }, { label: 'Pre Approved', color: '#9CA3AF' }, { label: 'Cancelled', color: '#E5484D' }, { label: 'Completed', color: '#22A06B' }], completedLabel: 'Completed' },
+    options: [{ label: 'In Progress', color: 'var(--yellow-60,#F59E0B)' }, { label: 'Pre Approved', color: '#9CA3AF' }, { label: 'Cancelled', color: 'var(--red-50,#E5484D)' }, { label: 'Completed', color: 'var(--green-60,#22A06B)' }], completedLabel: 'Completed' },
   { key: 'approval', label: 'Approval', icon: (s) => <FileCheck style={{ width: s, height: s }} />, date: 'Fri, Feb 28, 2025 02:15 PM',
-    options: [{ label: 'Pending', color: '#F59E0B' }, { label: 'Approved', color: '#22A06B' }, { label: 'Rejected', color: '#E5484D' }], completedLabel: 'Approved' },
+    options: [{ label: 'Pending', color: 'var(--yellow-60,#F59E0B)' }, { label: 'Approved', color: 'var(--green-60,#22A06B)' }, { label: 'Rejected', color: 'var(--red-50,#E5484D)' }], completedLabel: 'Approved' },
   { key: 'implementation', label: 'Implementation', icon: (s) => <Wrench style={{ width: s, height: s }} />, date: 'Mon, Mar 03, 2025 10:00 AM',
-    options: [{ label: 'In Progress', color: '#F59E0B' }, { label: 'Build', color: '#8B5CF6' }, { label: 'Deployment', color: '#F97316' }, { label: 'Rejected', color: '#E5484D' }, { label: 'Completed', color: '#22A06B' }], completedLabel: 'Completed' },
+    options: [{ label: 'In Progress', color: 'var(--yellow-60,#F59E0B)' }, { label: 'Build', color: 'var(--purple-60,#8B5CF6)' }, { label: 'Deployment', color: 'var(--orange-65,#F97316)' }, { label: 'Rejected', color: 'var(--red-50,#E5484D)' }, { label: 'Completed', color: 'var(--green-60,#22A06B)' }], completedLabel: 'Completed' },
   { key: 'review', label: 'In Review', icon: (s) => <ScanSearch style={{ width: s, height: s }} />, date: 'Tue, Mar 04, 2025 04:45 PM',
-    options: [{ label: 'In Progress', color: '#F59E0B' }, { label: 'Testing', color: '#22A06B' }, { label: 'Failed', color: '#E5484D' }, { label: 'Passed', color: '#22A06B' }], completedLabel: 'Passed' },
+    options: [{ label: 'In Progress', color: 'var(--yellow-60,#F59E0B)' }, { label: 'Testing', color: 'var(--green-60,#22A06B)' }, { label: 'Failed', color: 'var(--red-50,#E5484D)' }, { label: 'Passed', color: 'var(--green-60,#22A06B)' }], completedLabel: 'Passed' },
   { key: 'closed', label: 'Closed', icon: (s) => <CheckCheck style={{ width: s, height: s }} />, date: 'Wed, Mar 05, 2025 01:20 PM',
-    options: [{ label: 'Closed', color: '#6B7280' }, { label: 'Cancelled', color: '#E5484D' }], completedLabel: 'Closed' },
+    options: [{ label: 'Closed', color: '#6B7280' }, { label: 'Cancelled', color: 'var(--red-50,#E5484D)' }], completedLabel: 'Closed' },
 ];
 
 function resolveStatus(status?: string): { index: number; sub: string } {
@@ -49,7 +49,7 @@ function resolveStatus(status?: string): { index: number; sub: string } {
   return { index: 1, sub: 'In Progress' };
 }
 
-const colorFor = (stage: Stage, sub: string) => stage.options.find(o => o.label === sub)?.color || '#F59E0B';
+const colorFor = (stage: Stage, sub: string) => stage.options.find(o => o.label === sub)?.color || 'var(--yellow-60,#F59E0B)';
 
 /** Wraps a completed stage in a hover tooltip showing the completion date/time. */
 function StageTip({ done, date, children }: { done: boolean; date?: string; children: React.ReactNode }) {
@@ -65,7 +65,7 @@ function StageTip({ done, date, children }: { done: boolean; date?: string; chil
 function SubPill({ color, label, compact }: { color: string; label: string; compact: boolean }) {
   // Display-only status badge — the status is changed from the Status field in Properties.
   return (
-    <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-md border border-[#DFE5ED] bg-white ${compact ? 'text-[10px]' : 'text-[11px]'} font-medium text-[#364658]`}>
+    <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-md border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] ${compact ? 'text-[10px]' : 'text-[11px]'} font-medium text-[color:var(--detail-text,#364658)]`}>
       <span className="size-1.5 rounded-full flex-shrink-0" style={{ backgroundColor: color }} />
       <span className="truncate max-w-[90px]">{label}</span>
     </span>
@@ -81,15 +81,15 @@ function IconStepper({ activeIndex, sub, compact }: VariantProps) {
     <div className="flex items-start">
       {STAGES.map((stage, i) => {
         const done = i < activeIndex, active = i === activeIndex, last = i === STAGES.length - 1;
-        const circle = done ? 'bg-[#22A06B] text-white border-[#22A06B]' : active ? 'bg-[#3D8BD0] text-white border-[#3D8BD0] shadow-[0_1px_5px_rgba(61,139,208,0.3)]' : 'bg-[#F7F9FB] text-[#C2CAD4] border-[#E1E6ED]';
+        const circle = done ? 'bg-[color:var(--green-60-fill,#22A06B)] text-[color:var(--on-fill,#fff)] border-[color:var(--green-60,#22A06B)]' : active ? 'bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] text-[color:var(--on-fill,#fff)] border-[color:var(--detail-accent,#3D8BD0)] shadow-[0_1px_5px_rgba(61,139,208,0.3)]' : 'bg-[color:var(--detail-surface,#F7F9FB)] text-[color:var(--input-placeholder-color,#C2CAD4)] border-[color:var(--detail-border,#E1E6ED)]';
         return (
           <StageTip key={stage.key} done={done} date={stage.date}>
             <div className={`flex-1 flex flex-col items-center relative min-w-0 ${done ? 'cursor-default' : ''}`}>
-              {!last && <div className="absolute h-[2px]" style={{ top: center - 1, left: '50%', width: '100%', backgroundColor: i < activeIndex ? '#22A06B' : '#E1E6ED' }} />}
+              {!last && <div className="absolute h-[2px]" style={{ top: center - 1, left: '50%', width: '100%', backgroundColor: i < activeIndex ? 'var(--green-60-fill,#22A06B)' : 'var(--neutral-lighter,#E1E6ED)' }} />}
               <div className={`relative z-10 rounded-lg border flex items-center justify-center ${circle}`} style={{ width: box, height: box }}>
                 {done ? <Check style={{ width: iconPx, height: iconPx }} /> : stage.icon(iconPx)}
               </div>
-              <span className={`mt-1.5 ${compact ? 'text-[10px]' : 'text-[12px]'} font-semibold truncate max-w-full ${active || done ? 'text-[#364658]' : 'text-[#9CA3AF]'}`}>{stage.label}</span>
+              <span className={`mt-1.5 ${compact ? 'text-[10px]' : 'text-[12px]'} font-semibold truncate max-w-full ${active || done ? 'text-[color:var(--detail-text,#364658)]' : 'text-[color:var(--detail-text-faint,#9CA3AF)]'}`}>{stage.label}</span>
             </div>
           </StageTip>
         );
@@ -110,8 +110,8 @@ function ChevronFlow({ activeIndex, sub, compact }: VariantProps) {
     <div className="flex items-start">
       {STAGES.map((stage, i) => {
         const done = i < activeIndex, active = i === activeIndex, last = i === STAGES.length - 1;
-        const bg = done ? '#E6F6EF' : active ? '#3D8BD0' : '#EEF2F6';
-        const fg = done ? '#1F8A5B' : active ? '#FFFFFF' : '#9CA3AF';
+        const bg = done ? 'var(--detail-tag-success-bg,#E6F6EF)' : active ? 'var(--primary-button-bg,#3D8BD0)' : 'var(--detail-segment-active-bg,#EEF2F6)';
+        const fg = done ? 'var(--green-70,#1F8A5B)' : active ? 'var(--primary-button-text,#FFFFFF)' : 'var(--detail-text-faint,#9CA3AF)';
         return (
           <StageTip key={stage.key} done={done} date={stage.date}>
             <div
@@ -137,15 +137,15 @@ function NumberedStepper({ activeIndex, sub, compact }: VariantProps) {
     <div className="flex items-start">
       {STAGES.map((stage, i) => {
         const done = i < activeIndex, active = i === activeIndex, last = i === STAGES.length - 1;
-        const circle = done ? 'bg-[#22A06B] text-white border-[#22A06B]' : active ? 'bg-[#3D8BD0] text-white border-[#3D8BD0]' : 'bg-white text-[#9CA3AF] border-[#D7DEE7]';
+        const circle = done ? 'bg-[color:var(--green-60-fill,#22A06B)] text-[color:var(--on-fill,#fff)] border-[color:var(--green-60,#22A06B)]' : active ? 'bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] text-[color:var(--on-fill,#fff)] border-[color:var(--detail-accent,#3D8BD0)]' : 'bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text-faint,#9CA3AF)] border-[color:var(--detail-border,#D7DEE7)]';
         return (
           <StageTip key={stage.key} done={done} date={stage.date}>
             <div className={`flex-1 flex flex-col items-center relative min-w-0 ${done ? 'cursor-default' : ''}`}>
-              {!last && <div className="absolute h-[2px]" style={{ top: center - 1, left: '50%', width: '100%', backgroundColor: i < activeIndex ? '#22A06B' : '#E1E6ED' }} />}
+              {!last && <div className="absolute h-[2px]" style={{ top: center - 1, left: '50%', width: '100%', backgroundColor: i < activeIndex ? 'var(--green-60-fill,#22A06B)' : 'var(--neutral-lighter,#E1E6ED)' }} />}
               <div className={`relative z-10 rounded-full border flex items-center justify-center font-semibold ${compact ? 'text-[11px]' : 'text-[12px]'} ${circle}`} style={{ width: box, height: box }}>
                 {done ? <Check style={{ width: compact ? 13 : 15, height: compact ? 13 : 15 }} /> : i + 1}
               </div>
-              <span className={`mt-1.5 ${compact ? 'text-[10px]' : 'text-[12px]'} font-semibold truncate max-w-full ${active || done ? 'text-[#364658]' : 'text-[#9CA3AF]'}`}>{stage.label}</span>
+              <span className={`mt-1.5 ${compact ? 'text-[10px]' : 'text-[12px]'} font-semibold truncate max-w-full ${active || done ? 'text-[color:var(--detail-text,#364658)]' : 'text-[color:var(--detail-text-faint,#9CA3AF)]'}`}>{stage.label}</span>
             </div>
           </StageTip>
         );
@@ -161,7 +161,7 @@ function SegmentedBar({ activeIndex, sub, compact }: VariantProps) {
       <div className="flex gap-1">
         {STAGES.map((stage, i) => {
           const done = i < activeIndex, active = i === activeIndex;
-          const color = done ? '#22A06B' : active ? '#3D8BD0' : '#E6EAF0';
+          const color = done ? 'var(--green-60,#22A06B)' : active ? 'var(--detail-accent,#3D8BD0)' : '#E6EAF0';
           return <div key={stage.key} className="flex-1 rounded-full" style={{ height: compact ? 5 : 6, backgroundColor: color }} />;
         })}
       </div>
@@ -171,7 +171,7 @@ function SegmentedBar({ activeIndex, sub, compact }: VariantProps) {
           return (
             <StageTip key={stage.key} done={done} date={stage.date}>
               <div className={`flex-1 flex flex-col items-center min-w-0 px-0.5 ${done ? 'cursor-default' : ''}`}>
-                <span className={`${compact ? 'text-[10px]' : 'text-[12px]'} font-semibold truncate max-w-full ${active || done ? 'text-[#364658]' : 'text-[#9CA3AF]'}`}>{stage.label}</span>
+                <span className={`${compact ? 'text-[10px]' : 'text-[12px]'} font-semibold truncate max-w-full ${active || done ? 'text-[color:var(--detail-text,#364658)]' : 'text-[color:var(--detail-text-faint,#9CA3AF)]'}`}>{stage.label}</span>
               </div>
             </StageTip>
           );
@@ -190,7 +190,7 @@ function PillRow({ activeIndex, sub, compact }: VariantProps) {
         const done = i < activeIndex, active = i === activeIndex;
         if (active) {
           return (
-            <span key={stage.key} className={`inline-flex items-center gap-1.5 rounded-full bg-[#3D8BD0] text-white ${compact ? 'px-2.5 py-1 text-[11px]' : 'px-3 py-1.5 text-[12px]'} font-semibold`}>
+            <span key={stage.key} className={`inline-flex items-center gap-1.5 rounded-full bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] text-[color:var(--on-fill,#fff)] ${compact ? 'px-2.5 py-1 text-[11px]' : 'px-3 py-1.5 text-[12px]'} font-semibold`}>
               {stage.icon(iconPx)}
               <span>{stage.label}</span>
             </span>
@@ -199,7 +199,7 @@ function PillRow({ activeIndex, sub, compact }: VariantProps) {
         if (done) {
           return (
             <StageTip key={stage.key} done={done} date={stage.date}>
-              <span className={`inline-flex items-center gap-1.5 rounded-full bg-[#E6F6EF] text-[#1F8A5B] border border-[#BFE6D2] cursor-default ${compact ? 'px-2.5 py-1 text-[11px]' : 'px-3 py-1.5 text-[12px]'} font-medium`}>
+              <span className={`inline-flex items-center gap-1.5 rounded-full bg-[color:var(--detail-tag-success-bg,#E6F6EF)] text-[color:var(--green-70,#1F8A5B)] border border-[color:var(--green-10,#BFE6D2)] cursor-default ${compact ? 'px-2.5 py-1 text-[11px]' : 'px-3 py-1.5 text-[12px]'} font-medium`}>
                 <Check style={{ width: iconPx, height: iconPx }} />
                 <span>{stage.label}</span>
               </span>
@@ -207,7 +207,7 @@ function PillRow({ activeIndex, sub, compact }: VariantProps) {
           );
         }
         return (
-          <span key={stage.key} className={`inline-flex items-center gap-1.5 rounded-full bg-white text-[#9CA3AF] border border-[#E1E6ED] ${compact ? 'px-2.5 py-1 text-[11px]' : 'px-3 py-1.5 text-[12px]'} font-medium`}>
+          <span key={stage.key} className={`inline-flex items-center gap-1.5 rounded-full bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text-faint,#9CA3AF)] border border-[color:var(--detail-border,#E1E6ED)] ${compact ? 'px-2.5 py-1 text-[11px]' : 'px-3 py-1.5 text-[12px]'} font-medium`}>
             {stage.icon(iconPx)}
             <span>{stage.label}</span>
           </span>
@@ -229,7 +229,7 @@ export function ChangeStagesShowcase({ status, drawerWidth = 1546 }: ShowcasePro
   if (!SHOW_ALL_OPTIONS) {
     // Live stage bar — Chevron Process Flow (Option B).
     return (
-      <div className="bg-white px-4 py-3">
+      <div className="bg-[color:var(--page-background-color,#fff)] px-4 py-3">
         <ChevronFlow {...vp} />
       </div>
     );
@@ -244,17 +244,17 @@ export function ChangeStagesShowcase({ status, drawerWidth = 1546 }: ShowcasePro
   ];
 
   return (
-    <div className="bg-white border-b border-[#e5e7eb] px-4 py-4 space-y-3">
-      <div className="text-[11px] font-semibold uppercase tracking-wide text-[#9CA3AF]">
+    <div className="bg-[color:var(--page-background-color,#fff)] border-b border-[color:var(--detail-border,#e5e7eb)] px-4 py-4 space-y-3">
+      <div className="text-[11px] font-semibold uppercase tracking-wide text-[color:var(--detail-text-faint,#9CA3AF)]">
         Change Lifecycle Stages — Design Options (for review)
       </div>
-      <div className="flex items-center gap-1.5 text-[12px] text-[#5A6A7D] bg-[#F0F6FC] border border-[#D6E6F5] rounded-md px-3 py-2">
-        <Info size={14} className="text-[#3D8BD0] flex-shrink-0" />
-        <span>The stages are read-only. To move this change forward, change the <span className="font-semibold text-[#364658]">Status</span> field in the Properties panel on the right.</span>
+      <div className="flex items-center gap-1.5 text-[12px] text-[color:var(--detail-text-secondary,#5A6A7D)] bg-[color:var(--detail-surface,#F0F6FC)] border border-[color:var(--detail-border,#D6E6F5)] rounded-md px-3 py-2">
+        <Info size={14} className="text-[color:var(--detail-accent,#3D8BD0)] flex-shrink-0" />
+        <span>The stages are read-only. To move this change forward, change the <span className="font-semibold text-[color:var(--detail-text,#364658)]">Status</span> field in the Properties panel on the right.</span>
       </div>
       {variants.map((v) => (
-        <div key={v.label} className="rounded-lg border border-[#EEF1F5] overflow-hidden">
-          <div className="px-3 py-1.5 bg-[#F7F9FB] border-b border-[#EEF1F5] text-[11px] font-semibold text-[#5A6A7D]">
+        <div key={v.label} className="rounded-lg border border-[color:var(--detail-border-soft,#EEF1F5)] overflow-hidden">
+          <div className="px-3 py-1.5 bg-[color:var(--detail-surface,#F7F9FB)] border-b border-[color:var(--detail-border-soft,#EEF1F5)] text-[11px] font-semibold text-[color:var(--detail-text-secondary,#5A6A7D)]">
             {v.label}
           </div>
           <div className="px-3 py-3.5">{v.node}</div>

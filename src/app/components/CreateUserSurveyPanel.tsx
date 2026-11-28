@@ -26,7 +26,7 @@ const opts = (xs: string[]): SelectOption[] => xs.map((x) => ({ value: x, label:
 const CATALOGS = opts(['HR Services', 'IT Support', 'Hardware Requests', 'Software Requests', 'Network Access', 'Facilities', 'Travel Order', 'Customer Support']);
 const DEPARTMENTS = opts(['Engineering', 'Finance', 'Human Resources', 'IT Operations', 'Marketing', 'Sales', 'Customer Success']);
 const LOCATIONS = opts(['Ahmedabad HQ', 'Bengaluru', 'Mumbai', 'Dubai', 'London', 'Singapore', 'Austin']);
-const AVATARS = ['#3D8BD0', '#8B5CF6', '#0EA5A4', '#F58518', '#DB2777', '#16A34A'];
+const AVATARS = ['var(--detail-accent,#3D8BD0)', 'var(--purple-60,#8B5CF6)', 'var(--teal-70,#0EA5A4)', 'var(--orange-50,#F58518)', 'var(--magenta-60,#DB2777)', 'var(--green-60,#16A34A)'];
 const OWNERS: SelectOption[] = ['Kavit Gohel', 'Dharti Patel', 'Neha Shah', 'Vaibhav Prajapati', 'Darshan Mehta', 'Vasu Hirpara', 'Joshua A. Bejarano'].map((n, i) => ({
   value: n, label: n, avatar: { initials: n.split(' ').slice(0, 2).map((w) => w[0]).join(''), color: AVATARS[i % AVATARS.length] },
 }));
@@ -46,9 +46,9 @@ const inputCls = formRuleInputCls.replace('rounded-md', 'rounded');
 const SELECT_4PX = '!rounded';
 
 const EMAIL_RE = /^[^\s@,;]+@[^\s@,;]+\.[^\s@,;]+$/;
-const btnPrimary = 'inline-flex h-8 items-center gap-1.5 rounded bg-[#3D8BD0] px-3.5 text-[13px] font-medium text-white transition-colors hover:bg-[#3478B5] disabled:cursor-not-allowed disabled:bg-[#CBD5E1]';
-const btnSecondary = 'inline-flex h-8 items-center gap-1.5 rounded border border-[#d1d5db] bg-white px-3.5 text-[13px] font-medium text-[#364658] transition-colors hover:bg-[#F9FAFB]';
-const iconBtn = 'flex size-8 items-center justify-center rounded text-[#64748B] transition-colors hover:bg-[#F3F4F6] hover:text-[#364658]';
+const btnPrimary = 'inline-flex h-8 items-center gap-1.5 rounded bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] px-3.5 text-[13px] font-medium text-[color:var(--on-fill,#fff)] transition-colors hover:bg-[color:var(--primary-button-hover-bg,#3478B5)] hover:[--on-fill:var(--primary-button-text,#fff)] disabled:cursor-not-allowed disabled:bg-[color:var(--border-color-hover,#CBD5E1)]';
+const btnSecondary = 'inline-flex h-8 items-center gap-1.5 rounded border border-[color:var(--detail-border,#d1d5db)] bg-[color:var(--page-background-color,#fff)] px-3.5 text-[13px] font-medium text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F9FAFB)]';
+const iconBtn = 'flex size-8 items-center justify-center rounded text-[color:var(--detail-text-secondary,#64748B)] transition-colors hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)] hover:text-[color:var(--detail-text,#364658)]';
 
 /* ── Emails field ─────────────────────────────────────────────────────────────────────────────── */
 
@@ -136,7 +136,7 @@ function EmailsPopup({ anchor, emails, onChange, onClose }: {
   const marked = (e: string) => {
     const at = oneToken ? e.toLowerCase().indexOf(oneToken) : -1;
     if (at < 0) return e;
-    return <>{e.slice(0, at)}<mark className="rounded-sm bg-[#FDE68A] text-[#364658]">{e.slice(at, at + oneToken.length)}</mark>{e.slice(at + oneToken.length)}</>;
+    return <>{e.slice(0, at)}<mark className="rounded-sm bg-[color:var(--detail-tag-warning-bg,#FDE68A)] text-[color:var(--detail-text,#364658)]">{e.slice(at, at + oneToken.length)}</mark>{e.slice(at + oneToken.length)}</>;
   };
   const exists = !!oneToken && emails.some((e) => e.toLowerCase() === oneToken);
   const parts = typed.split(/[\s,;]+/).filter(Boolean);
@@ -145,8 +145,8 @@ function EmailsPopup({ anchor, emails, onChange, onClose }: {
      new address — "a@x.com" must stay addable although "anna@x.com" contains it. */
   const adding = !!typed && !exists && (shown.length === 0 || complete || !oneToken);
 
-  const keycap = <span className="rounded border border-[#DFE5ED] bg-[#F8FAFC] px-1 text-[10px] font-medium text-[#64748B]">Enter</span>;
-  const hintCls = 'mt-1.5 text-[11px] leading-4 text-[#7B8FA5]';
+  const keycap = <span className="rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--detail-surface,#F8FAFC)] px-1 text-[10px] font-medium text-[color:var(--detail-text-secondary,#64748B)]">Enter</span>;
+  const hintCls = 'mt-1.5 text-[11px] leading-4 text-[color:var(--detail-text-muted,#7B8FA5)]';
 
   if (!pos) return null;
   return createPortal(
@@ -154,7 +154,7 @@ function EmailsPopup({ anchor, emails, onChange, onClose }: {
       ref={root}
       data-emails-popup
       style={{ left: pos.left, top: pos.top, bottom: pos.bottom, width: pos.width }}
-      className="fixed z-[10050] flex flex-col rounded-lg border border-[#DFE5ED] bg-white shadow-lg"
+      className="fixed z-[10050] flex flex-col rounded-lg border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] shadow-lg"
     >
       <div className={emails.length && shown.length ? 'p-3 pb-2' : 'p-3'}>
         <div className="relative">
@@ -164,7 +164,7 @@ function EmailsPopup({ anchor, emails, onChange, onClose }: {
             onChange={(e) => { setDraft(e.target.value); setError(''); }}
             onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); if (adding && !full) add(); } }}
             placeholder={emails.length ? 'Search or add email' : 'Add email'}
-            className={`${inputCls} !pr-9 ${error ? '!border-[#F25C4E] focus:!ring-[#F25C4E]' : ''}`}
+            className={`${inputCls} !pr-9 ${error ? '!border-[var(--red-50,#F25C4E)] focus:!ring-[var(--red-50,#F25C4E)]' : ''}`}
           />
           {adding ? (
             <button
@@ -174,10 +174,10 @@ function EmailsPopup({ anchor, emails, onChange, onClose }: {
               title={full ? `Audience is full (${AUDIENCE_LIMIT} emails) — remove one to add another` : 'Add email'}
               onMouseDown={(e) => e.preventDefault()}
               onClick={add}
-              className="absolute right-1 top-1/2 flex size-6 -translate-y-1/2 items-center justify-center rounded bg-[#3D8BD0] text-white shadow-sm transition-colors hover:bg-[#3478B5] disabled:cursor-not-allowed disabled:bg-[#CBD5E1] disabled:shadow-none"
+              className="absolute right-1 top-1/2 flex size-6 -translate-y-1/2 items-center justify-center rounded bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] text-[color:var(--on-fill,#fff)] shadow-sm transition-colors hover:bg-[color:var(--primary-button-hover-bg,#3478B5)] hover:[--on-fill:var(--primary-button-text,#fff)] disabled:cursor-not-allowed disabled:bg-[color:var(--border-color-hover,#CBD5E1)] disabled:shadow-none"
             ><Plus size={15} strokeWidth={2.5} /></button>
           ) : (
-            <Search data-emails-search size={14} className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-[#9CA3AF]" />
+            <Search data-emails-search size={14} className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-[color:var(--detail-text-faint,#9CA3AF)]" />
           )}
         </div>
 
@@ -196,26 +196,26 @@ function EmailsPopup({ anchor, emails, onChange, onClose }: {
 
       {/* Nothing added yet = just the field. A count of zero and an empty list are white space. */}
       {emails.length > 0 && shown.length > 0 && <>
-      <div className="flex items-center justify-between px-3 pb-1 pt-2 text-[11px] text-[#7B8FA5]">
-        <span className="text-[14px] font-bold text-[#364658]">Emails</span>
+      <div className="flex items-center justify-between px-3 pb-1 pt-2 text-[11px] text-[color:var(--detail-text-muted,#7B8FA5)]">
+        <span className="text-[14px] font-bold text-[color:var(--detail-text,#364658)]">Emails</span>
         {emails.length > 0 && !oneToken && (
-          <button type="button" onClick={() => onChange([])} className="text-[11px] font-medium text-[#64748B] hover:text-[#DC2626]">Clear all</button>
+          <button type="button" onClick={() => onChange([])} className="text-[11px] font-medium text-[color:var(--detail-text-secondary,#64748B)] hover:text-[color:var(--detail-tag-danger-text,#DC2626)]">Clear all</button>
         )}
       </div>
 
       <div className="max-h-[176px] overflow-y-auto pb-1.5">
         {shown.length === 0 ? (
-          <div className="px-3 py-6 text-center text-[12px] text-[#9CA3AF]">
+          <div className="px-3 py-6 text-center text-[12px] text-[color:var(--detail-text-faint,#9CA3AF)]">
             {complete ? 'Not added yet — press Enter or + to add it.' : `No added email matches “${typed}”.`}
           </div>
         ) : shown.map((e) => (
-          <div key={e} className="group flex h-8 items-center gap-2 px-3 transition-colors hover:bg-[#F9FAFB]">
-            <span className="min-w-0 flex-1 truncate text-[12px] text-[#364658]" title={e}>{marked(e)}</span>
+          <div key={e} className="group flex h-8 items-center gap-2 px-3 transition-colors hover:bg-[color:var(--detail-surface,#F9FAFB)]">
+            <span className="min-w-0 flex-1 truncate text-[12px] text-[color:var(--detail-text,#364658)]" title={e}>{marked(e)}</span>
             <button
               type="button"
               title="Remove"
               onClick={() => onChange(emails.filter((x) => x !== e))}
-              className="flex size-6 flex-shrink-0 items-center justify-center rounded text-[#9CA3AF] opacity-0 transition-colors hover:bg-[#FEF2F2] hover:text-[#DC2626] group-hover:opacity-100 focus:opacity-100"
+              className="flex size-6 flex-shrink-0 items-center justify-center rounded text-[color:var(--detail-text-faint,#9CA3AF)] opacity-0 transition-colors hover:bg-[color:var(--detail-tag-danger-bg,#FEF2F2)] hover:text-[color:var(--detail-tag-danger-text,#DC2626)] group-hover:opacity-100 focus:opacity-100"
             ><X size={13} /></button>
           </div>
         ))}
@@ -243,29 +243,29 @@ function EmailsField({ emails, onChange, invalid }: { emails: string[]; onChange
         onClick={() => setOpen(true)}
         onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setOpen(true); } }}
         style={{ cursor: 'text' }}
-        className={`flex h-8 w-full items-center gap-1.5 overflow-hidden rounded border bg-white px-1.5 text-[12px] outline-none transition-colors ${
-          invalid && !open ? 'border-[#F25C4E]' : open ? 'border-[#DFE5ED]' : 'border-[#DFE5ED] hover:border-[#CBD5E1] focus-visible:border-[#3D8BD0]'
+        className={`flex h-8 w-full items-center gap-1.5 overflow-hidden rounded border bg-[color:var(--page-background-color,#fff)] px-1.5 text-[12px] outline-none transition-colors ${
+          invalid && !open ? 'border-[color:var(--red-50,#F25C4E)]' : open ? 'border-[color:var(--detail-border,#DFE5ED)]' : 'border-[color:var(--detail-border,#DFE5ED)] hover:border-[color:var(--detail-border,#CBD5E1)] focus-visible:border-[color:var(--detail-accent,#3D8BD0)]'
         }`}
       >
         {emails.length === 0 ? (
-          <span className="px-1.5 text-[#364658]/60">Add email</span>
+          <span className="px-1.5 text-[color:var(--detail-text,#364658)]/60">Add email</span>
         ) : (
           <>
             {emails.slice(0, SHOW).map((e) => (
-              <span key={e} className="inline-flex min-w-0 max-w-[260px] flex-shrink items-center gap-1 rounded bg-[#F1F5F9] py-0.5 pl-2 pr-1 text-[12px] text-[#364658]">
+              <span key={e} className="inline-flex min-w-0 max-w-[260px] flex-shrink items-center gap-1 rounded bg-[color:var(--detail-segment-active-bg,#F1F5F9)] py-0.5 pl-2 pr-1 text-[12px] text-[color:var(--detail-text,#364658)]">
                 <span className="truncate" title={e}>{e}</span>
                 <button
                   type="button"
                   title="Remove"
                   onClick={(ev) => { ev.stopPropagation(); onChange(emails.filter((x) => x !== e)); }}
-                  className="flex size-4 flex-shrink-0 items-center justify-center rounded-full text-[#7B8FA5] hover:bg-white hover:text-[#364658]"
+                  className="flex size-4 flex-shrink-0 items-center justify-center rounded-full text-[color:var(--detail-text-muted,#7B8FA5)] hover:bg-[color:var(--page-background-color,#fff)] hover:text-[color:var(--detail-text,#364658)]"
                 ><X size={11} /></button>
               </span>
             ))}
             {rest > 0 && (
               <Tooltip delayDuration={150}>
                 <TooltipTrigger asChild>
-                  <span data-emails-more className="flex-shrink-0 rounded bg-[#EBF5FF] px-1.5 py-0.5 text-[12px] font-medium text-[#3D8BD0]">+{rest}</span>
+                  <span data-emails-more className="flex-shrink-0 rounded bg-[color:var(--detail-pill-bg,#EBF5FF)] px-1.5 py-0.5 text-[12px] font-medium text-[color:var(--detail-accent,#3D8BD0)]">+{rest}</span>
                 </TooltipTrigger>
                 <TooltipContent side="top" align="start" className="max-w-[320px] text-wrap px-3 py-2 text-left">
                   <div className="space-y-1 text-[12px] leading-4">
@@ -346,16 +346,16 @@ export function CreateUserSurveyPanel({ onClose, onCreate }: { onClose: () => vo
 
   return (
     <div className="fixed inset-0 z-[10000] flex justify-end bg-black/30" onClick={onClose}>
-      <div className="flex h-full w-[720px] max-w-full flex-col bg-white shadow-xl" onClick={(e) => e.stopPropagation()}>
-        <div className="flex items-center justify-between border-b border-[#E5E7EB] px-5 py-4">
-          <h2 className="text-[16px] font-semibold text-[#364658]">Create User Survey</h2>
+      <div className="flex h-full w-[720px] max-w-full flex-col bg-[color:var(--page-background-color,#fff)] shadow-xl" onClick={(e) => e.stopPropagation()}>
+        <div className="flex items-center justify-between border-b border-[color:var(--detail-border,#E5E7EB)] px-5 py-4">
+          <h2 className="text-[16px] font-semibold text-[color:var(--detail-text,#364658)]">Create User Survey</h2>
           <button type="button" onClick={onClose} className={iconBtn}><X size={16} /></button>
         </div>
 
         <div className="min-h-0 flex-1 space-y-4 overflow-y-auto px-5 py-5">
           <div>
             <FieldLabel required>Name</FieldLabel>
-            <input autoFocus value={name} onChange={(e) => setName(e.target.value)} placeholder="Name" className={`${inputCls} ${show('name') ? '!border-[#F25C4E]' : ''}`} />
+            <input autoFocus value={name} onChange={(e) => setName(e.target.value)} placeholder="Name" className={`${inputCls} ${show('name') ? '!border-[var(--red-50,#F25C4E)]' : ''}`} />
             <ErrorText>{show('name')}</ErrorText>
           </div>
 
@@ -373,7 +373,7 @@ export function CreateUserSurveyPanel({ onClose, onCreate }: { onClose: () => vo
           <div className="grid grid-cols-2 gap-4">
             <div>
               <FieldLabel required>Survey Start Date</FieldLabel>
-              <input type="datetime-local" value={start} onChange={(e) => setStart(e.target.value)} className={`${inputCls} ${start ? '' : '!text-[#364658]/60'} ${show('start') ? '!border-[#F25C4E]' : ''}`} />
+              <input type="datetime-local" value={start} onChange={(e) => setStart(e.target.value)} className={`${inputCls} ${start ? '' : '!text-[color:var(--detail-text,#364658)]/60'} ${show('start') ? '!border-[var(--red-50,#F25C4E)]' : ''}`} />
               <ErrorText>{show('start')}</ErrorText>
             </div>
             <div>
@@ -384,7 +384,7 @@ export function CreateUserSurveyPanel({ onClose, onCreate }: { onClose: () => vo
                 value={validity}
                 onChange={(e) => setValidity(e.target.value)}
                 placeholder="0"
-                className={`${inputCls} [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none ${show('validity') ? '!border-[#F25C4E]' : ''}`}
+                className={`${inputCls} [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none ${show('validity') ? '!border-[var(--red-50,#F25C4E)]' : ''}`}
               />
               <ErrorText>{show('validity')}</ErrorText>
             </div>
@@ -412,19 +412,19 @@ export function CreateUserSurveyPanel({ onClose, onCreate }: { onClose: () => vo
           </div>
 
           <div>
-            <div className="mb-2 text-[13px] font-semibold text-[#364658]">
-              Survey Audience <span className="font-normal text-[#7B8FA5]">(Total: {total})</span> <span className="text-[#F25C4E]">*</span>
+            <div className="mb-2 text-[13px] font-semibold text-[color:var(--detail-text,#364658)]">
+              Survey Audience <span className="font-normal text-[color:var(--detail-text-muted,#7B8FA5)]">(Total: {total})</span> <span className="text-[color:var(--red-50,#F25C4E)]">*</span>
             </div>
-            <div className="space-y-4 rounded-lg bg-[#F9FAFB] p-4">
+            <div className="space-y-4 rounded-lg bg-[color:var(--detail-surface,#F9FAFB)] p-4">
               <div>
                 <div className="mb-1.5 flex items-center justify-between">
-                  <label className="text-[12px] text-[#7B8FA5]">Emails</label>
+                  <label className="text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">Emails</label>
                   <button
                     type="button"
                     disabled={emails.length >= AUDIENCE_LIMIT}
                     title={emails.length >= AUDIENCE_LIMIT ? `The audience already holds ${AUDIENCE_LIMIT} emails` : `Add up to ${AUDIENCE_LIMIT - emails.length} emails from a CSV file`}
                     onClick={() => setImporting(true)}
-                    className="inline-flex h-6 items-center gap-1 rounded border border-[#d1d5db] bg-white px-2 text-[12px] font-medium text-[#364658] transition-colors hover:bg-[#F3F4F6] disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-white"
+                    className="inline-flex h-6 items-center gap-1 rounded border border-[color:var(--detail-border,#d1d5db)] bg-[color:var(--page-background-color,#fff)] px-2 text-[12px] font-medium text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)] disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-[color:var(--page-background-color,#fff)]"
                   >
                     <Upload size={12} /> Import values
                   </button>
@@ -436,8 +436,8 @@ export function CreateUserSurveyPanel({ onClose, onCreate }: { onClose: () => vo
                   <FieldLabel>Requester Group</FieldLabel>
                   <RuleSelect className={SELECT_4PX} value={groups} options={GROUP_OPTIONS} onChange={setGroups} multi />
                 </div>
-                <label className="flex h-8 flex-shrink-0 cursor-pointer items-center gap-2 text-[12px] text-[#364658]">
-                  <input type="checkbox" checked={excludeTech} onChange={(e) => setExcludeTech(e.target.checked)} className="size-3.5 accent-[#3D8BD0]" />
+                <label className="flex h-8 flex-shrink-0 cursor-pointer items-center gap-2 text-[12px] text-[color:var(--detail-text,#364658)]">
+                  <input type="checkbox" checked={excludeTech} onChange={(e) => setExcludeTech(e.target.checked)} className="size-3.5 accent-[color:var(--detail-accent,#3D8BD0)]" />
                   Exclude Technician
                 </label>
               </div>
@@ -446,7 +446,7 @@ export function CreateUserSurveyPanel({ onClose, onCreate }: { onClose: () => vo
           </div>
         </div>
 
-        <div className="flex items-center justify-end gap-2 border-t border-[#E5E7EB] px-5 py-3">
+        <div className="flex items-center justify-end gap-2 border-t border-[color:var(--detail-border,#E5E7EB)] px-5 py-3">
           <button type="button" onClick={onClose} className={btnSecondary}>Cancel</button>
           <button type="button" onClick={create} className={btnPrimary}>Create</button>
         </div>

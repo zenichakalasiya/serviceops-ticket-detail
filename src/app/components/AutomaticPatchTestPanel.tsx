@@ -52,14 +52,14 @@ const OFFICE_DRAW = [
 ];
 
 const RUN_STATUS_COLOR: Record<RunStatus, string> = {
-  Draft: '#94A3B8', 'Ready to Deploy': '#3D8BD0', 'In Progress': '#F59E0B',
-  Completed: '#22C55E', 'Partial Completed': '#EAB308', Expired: '#DC2626', Cancelled: '#64748B',
+  Draft: '#94A3B8', 'Ready to Deploy': 'var(--blue-40,#3D8BD0)', 'In Progress': 'var(--yellow-60,#F59E0B)',
+  Completed: 'var(--green-50,#22C55E)', 'Partial Completed': 'var(--yellow-60,#EAB308)', Expired: 'var(--red-60,#DC2626)', Cancelled: '#64748B',
 };
 const TEST_STATUS_COLOR: Record<TestStatus, string> = {
-  Passed: '#22C55E', Failed: '#DC2626', 'In Progress': '#3D8BD0', Pending: '#94A3B8',
+  Passed: 'var(--green-50,#22C55E)', Failed: 'var(--red-60,#DC2626)', 'In Progress': 'var(--blue-40,#3D8BD0)', Pending: '#94A3B8',
 };
 const SEVERITY_COLOR: Record<Severity, string> = {
-  Critical: '#DC2626', Important: '#F97316', Moderate: '#F59E0B', Low: '#22C55E', Unspecified: '#94A3B8',
+  Critical: 'var(--red-60,#DC2626)', Important: 'var(--orange-65,#F97316)', Moderate: 'var(--yellow-60,#F59E0B)', Low: 'var(--green-50,#22C55E)', Unspecified: '#94A3B8',
 };
 
 const PATCH_NAMES = [
@@ -172,15 +172,15 @@ const MIN_COL_W = 72;
    the same list — a chart whose key is written out separately is a colour mismatch waiting
    to happen. Order is the stacking order, bottom to top. */
 const TREND_SERIES = [
-  { key: 'Success', color: '#22C55E' },
-  { key: 'Fail', color: '#DC2626' },
-  { key: 'In Progress', color: '#3D8BD0' },
+  { key: 'Success', color: 'var(--green-50,#22C55E)' },
+  { key: 'Fail', color: 'var(--red-60,#DC2626)' },
+  { key: 'In Progress', color: 'var(--blue-40,#3D8BD0)' },
   { key: 'Other', color: '#94A3B8' },
 ] as const;
 
 /* ── Small shared bits, in the house treatment ─────────────────────────────── */
 
-const CHIP = 'inline-flex items-center rounded bg-[#F1F5F9] px-2 py-0.5 text-[12px] font-medium text-[#364658]';
+const CHIP = 'inline-flex items-center rounded bg-[color:var(--detail-segment-active-bg,#F1F5F9)] px-2 py-0.5 text-[12px] font-medium text-[color:var(--detail-text,#364658)]';
 const Dot = ({ color }: { color: string }) => (
   <span className="size-2 flex-shrink-0 rounded-full" style={{ backgroundColor: color }} />
 );
@@ -194,17 +194,17 @@ const TrendTooltip = ({ active, payload }: { active?: boolean; payload?: { paylo
   const d = payload[0].payload;
   const total = TREND_SERIES.reduce((n, s) => n + (d[s.key] as number), 0);
   return (
-    <div className="min-w-[160px] rounded-md bg-[#111827] px-3 py-2 text-white shadow-xl">
+    <div className="min-w-[160px] rounded-md bg-[color:var(--tooltip-background-color,#111827)] px-3 py-2 text-[color:var(--on-fill,#fff)] shadow-xl">
       <div className="mb-1.5 text-[12px] font-semibold">{d.label}</div>
       {TREND_SERIES.map((s) => (
         <div key={s.key} className="flex items-center gap-2 py-0.5 text-[11px]">
           <span className="size-2 flex-shrink-0 rounded-full" style={{ backgroundColor: s.color }} />
-          <span className="flex-1 text-white/85">{s.key}</span>
+          <span className="flex-1 text-[color:var(--on-fill,#fff)]/85">{s.key}</span>
           <span className="font-semibold tabular-nums">{d[s.key]}</span>
         </div>
       ))}
       <div className="mt-1 flex items-center justify-between border-t border-white/15 pt-1 text-[11px]">
-        <span className="text-white/85">Total</span>
+        <span className="text-[color:var(--on-fill,#fff)]/85">Total</span>
         <span className="font-semibold tabular-nums">{total}</span>
       </div>
     </div>
@@ -213,19 +213,19 @@ const TrendTooltip = ({ active, payload }: { active?: boolean; payload?: { paylo
 
 function Tile({ label, value, color, sub }: { label: string; value: string | number; color?: string; sub?: string }) {
   return (
-    <div className="rounded-lg border border-[#E5E7EB] bg-white p-4">
-      <div className="text-[12px] text-[#64748B]">{label}</div>
-      <div className="mt-1 text-[22px] font-semibold tabular-nums" style={{ color: color ?? '#1E293B' }}>{value}</div>
-      {sub && <div className="mt-0.5 text-[11px] text-[#94A3B8]">{sub}</div>}
+    <div className="rounded-lg border border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)] p-4">
+      <div className="text-[12px] text-[color:var(--detail-text-secondary,#64748B)]">{label}</div>
+      <div className="mt-1 text-[22px] font-semibold tabular-nums" style={{ color: color ?? 'var(--page-text-color,#1E293B)' }}>{value}</div>
+      {sub && <div className="mt-0.5 text-[11px] text-[color:var(--detail-text-faint,#94A3B8)]">{sub}</div>}
     </div>
   );
 }
 
 function Card({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <div className="flex flex-col rounded-lg border border-[#DFE5ED] bg-white">
+    <div className="flex flex-col rounded-lg border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)]">
       {/* Same banded header the dashboard widgets use (AssetDashboardView's Card). */}
-      <div className="rounded-t-[7px] border-b border-[#F0F2F5] bg-[#F8FAFC] px-4 py-2.5 text-[13px] font-semibold text-[#1E293B]">
+      <div className="rounded-t-[7px] border-b border-[color:var(--detail-border-soft,#F0F2F5)] bg-[color:var(--detail-surface,#F8FAFC)] px-4 py-2.5 text-[13px] font-semibold text-[color:var(--page-text-color,#1E293B)]">
         {title}
       </div>
       <div className="flex flex-1 p-4">{children}</div>
@@ -312,13 +312,13 @@ function TrendCard({ trend }: { trend: TrendRow[] }) {
                 onMouseEnter={() => setActive(s.key)}
                 onFocus={() => setActive(s.key)}
                 onBlur={() => setActive(null)}
-                className={`flex cursor-default items-center gap-2 rounded px-2 py-0.5 text-[12px] transition-all duration-150 hover:bg-[#F5F7FA] ${
+                className={`flex cursor-default items-center gap-2 rounded px-2 py-0.5 text-[12px] transition-all duration-150 hover:bg-[color:var(--detail-surface,#F5F7FA)] ${
                   dim ? 'opacity-40' : ''
-                } ${active === s.key ? 'bg-[#F5F7FA]' : ''}`}
+                } ${active === s.key ? 'bg-[color:var(--detail-surface,#F5F7FA)]' : ''}`}
               >
                 <Dot color={s.color} />
-                <span className={active === s.key ? 'text-[#364658]' : 'text-[#64748B]'}>{s.key}</span>
-                <span className="font-semibold tabular-nums text-[#364658]">{total}</span>
+                <span className={active === s.key ? 'text-[color:var(--detail-text,#364658)]' : 'text-[color:var(--detail-text-secondary,#64748B)]'}>{s.key}</span>
+                <span className="font-semibold tabular-nums text-[color:var(--detail-text,#364658)]">{total}</span>
               </button>
             );
           })}
@@ -451,36 +451,36 @@ export function AutomaticPatchTestPanel({
      sticky header, so rows scrolled underneath showed straight through the headings. The
      inset shadow draws the bottom hairline, because a border-collapse border is dropped on a
      sticky cell. Same recipe as the listing grid. */
-  const th = 'sticky top-0 z-20 whitespace-nowrap px-4 py-2.5 text-left text-[12px] font-semibold tracking-wide text-[#64748B] shadow-[inset_0_-1px_0_#E5E7EB,0_2px_4px_rgba(16,24,40,0.06)]';
-  const td = 'overflow-hidden px-4 py-3 text-[12px] text-[#364658]';
+  const th = 'sticky top-0 z-20 whitespace-nowrap px-4 py-2.5 text-left text-[12px] font-semibold tracking-wide text-[color:var(--detail-text-secondary,#64748B)] shadow-[inset_0_-1px_0_#E5E7EB,0_2px_4px_rgba(16,24,40,0.06)]';
+  const td = 'overflow-hidden px-4 py-3 text-[12px] text-[color:var(--detail-text,#364658)]';
 
   return (
     <div className="fixed inset-0 z-[9999] flex items-center justify-end bg-black/50">
-      <div className="flex h-full w-[1080px] max-w-[96vw] flex-col bg-white shadow-xl">
+      <div className="flex h-full w-[1080px] max-w-[96vw] flex-col bg-[color:var(--page-background-color,#fff)] shadow-xl">
         {/* Header */}
-        <div className="flex items-center justify-between gap-3 border-b border-[#DFE5ED] px-5 py-3">
-          <h3 className="flex min-w-0 items-center gap-2 text-[16px] font-semibold text-[#364658]">
-            <span className="rounded bg-[#e8f4fd] px-1.5 py-0.5 text-[12px] font-medium text-[#3D8BD0]">{test.id}</span>
+        <div className="flex items-center justify-between gap-3 border-b border-[color:var(--detail-border,#DFE5ED)] px-5 py-3">
+          <h3 className="flex min-w-0 items-center gap-2 text-[16px] font-semibold text-[color:var(--detail-text,#364658)]">
+            <span className="rounded bg-[color:var(--detail-pill-bg,#e8f4fd)] px-1.5 py-0.5 text-[12px] font-medium text-[color:var(--detail-accent,#3D8BD0)]">{test.id}</span>
             <span className="truncate">{test.name}</span>
           </h3>
           <button
             onClick={onClose}
-            className="flex size-8 flex-shrink-0 items-center justify-center rounded text-[#7B8FA5] transition-colors hover:bg-[#F3F4F6] hover:text-[#364658]"
+            className="flex size-8 flex-shrink-0 items-center justify-center rounded text-[color:var(--detail-text-muted,#7B8FA5)] transition-colors hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)] hover:text-[color:var(--detail-text,#364658)]"
           >
             <X size={18} />
           </button>
         </div>
 
         {/* Tabs — the product's content-tab treatment, not a segmented control. */}
-        <div className="flex items-center gap-2.5 border-b border-[#E5E7EB] px-5">
+        <div className="flex items-center gap-2.5 border-b border-[color:var(--detail-border,#E5E7EB)] px-5">
           {([['runs', 'Patch Deployment'], ['analytics', 'Analytics']] as const).map(([key, label]) => (
             <button
               key={key}
               onClick={() => setTab(key)}
               className={`px-2 py-3 text-[13px] font-medium whitespace-nowrap border-b-2 transition-colors ${
                 tab === key
-                  ? 'border-[#3D8BD0] text-[#3D8BD0]'
-                  : 'border-transparent text-[#64748B] hover:border-[#CBD5E1] hover:bg-[#F9FAFB] hover:text-[#364658]'
+                  ? 'border-[color:var(--detail-accent,#3D8BD0)] text-[color:var(--detail-accent,#3D8BD0)]'
+                  : 'border-transparent text-[color:var(--detail-text-secondary,#64748B)] hover:border-[color:var(--detail-border,#CBD5E1)] hover:bg-[color:var(--detail-surface,#F9FAFB)] hover:text-[color:var(--detail-text,#364658)]'
               }`}
             >
               {label}
@@ -493,12 +493,12 @@ export function AutomaticPatchTestPanel({
             {/* Toolbar */}
             <div className="flex items-center gap-2 px-5 py-3">
               <div className="relative">
-                <Search size={14} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[#9CA3AF]" />
+                <Search size={14} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[color:var(--detail-text-faint,#9CA3AF)]" />
                 <input
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
                   placeholder="Search"
-                  className="h-8 w-[260px] rounded border border-[#E5E7EB] bg-white pl-9 pr-3 text-[13px] text-[#364658] placeholder:text-[#9CA3AF] focus:border-[#3D8BD0] focus:outline-none"
+                  className="h-8 w-[260px] rounded border border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)] pl-9 pr-3 text-[13px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:border-[color:var(--detail-accent,#3D8BD0)] focus:outline-none"
                 />
               </div>
               <div className="relative">
@@ -506,8 +506,8 @@ export function AutomaticPatchTestPanel({
                   onClick={() => setShowStatus((v) => !v)}
                   className={`flex h-8 items-center gap-1.5 rounded border px-2.5 text-[13px] transition-colors ${
                     statusFilter.length
-                      ? 'border-[#3D8BD0] bg-[#EBF5FF] text-[#3D8BD0]'
-                      : 'border-[#E5E7EB] bg-white text-[#64748B] hover:bg-[#F9FAFB]'
+                      ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--detail-pill-bg,#EBF5FF)] text-[color:var(--detail-accent,#3D8BD0)]'
+                      : 'border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text-secondary,#64748B)] hover:bg-[color:var(--detail-surface,#F9FAFB)]'
                   }`}
                 >
                   <Funnel size={14} />
@@ -518,25 +518,25 @@ export function AutomaticPatchTestPanel({
                     {/* Above the grid's STICKY header, which also sits at z-20 and — being
                         later in the DOM — won the tie and painted over this menu. */}
                     <div className="fixed inset-0 z-40" onClick={() => setShowStatus(false)} />
-                    <div className="absolute left-0 top-full z-50 mt-1 w-[210px] rounded-lg border border-[#E5E7EB] bg-white py-1 shadow-lg">
+                    <div className="absolute left-0 top-full z-50 mt-1 w-[210px] rounded-lg border border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--dropdown-background,#fff)] py-1 shadow-lg">
                       {RUN_STATUSES.map((s) => {
                         const on = statusFilter.includes(s);
                         return (
                           <button
                             key={s}
                             onClick={() => setStatusFilter((prev) => (on ? prev.filter((x) => x !== s) : [...prev, s]))}
-                            className="flex w-full items-center gap-2 px-3 py-1.5 text-left text-[13px] text-[#364658] transition-colors hover:bg-[#F5F7FA]"
+                            className="flex w-full items-center gap-2 px-3 py-1.5 text-left text-[13px] text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]"
                           >
                             <Dot color={RUN_STATUS_COLOR[s]} />
                             <span className="flex-1 truncate">{s}</span>
-                            <Check size={14} className={`flex-shrink-0 text-[#3D8BD0] ${on ? '' : 'invisible'}`} />
+                            <Check size={14} className={`flex-shrink-0 text-[color:var(--detail-accent,#3D8BD0)] ${on ? '' : 'invisible'}`} />
                           </button>
                         );
                       })}
                       {statusFilter.length > 0 && (
                         <button
                           onClick={() => { setStatusFilter([]); setShowStatus(false); }}
-                          className="mt-1 w-full border-t border-[#F0F2F5] px-3 py-1.5 text-left text-[12px] text-[#64748B] hover:bg-[#F5F7FA]"
+                          className="mt-1 w-full border-t border-[color:var(--detail-border-soft,#F0F2F5)] px-3 py-1.5 text-left text-[12px] text-[color:var(--detail-text-secondary,#64748B)] hover:bg-[color:var(--detail-surface,#F5F7FA)]"
                         >
                           Clear all
                         </button>
@@ -545,7 +545,7 @@ export function AutomaticPatchTestPanel({
                   </>
                 )}
               </div>
-              <span className="ml-auto text-[12px] text-[#94A3B8]">
+              <span className="ml-auto text-[12px] text-[color:var(--detail-text-faint,#94A3B8)]">
                 {gridRows.length} of {runs.length} deployment{runs.length === 1 ? '' : 's'}
               </span>
             </div>
@@ -573,18 +573,18 @@ export function AutomaticPatchTestPanel({
                              label on hover, so the row reads as something you can act on
                              rather than a static caption. */
                           className={`${th} group/th relative transition-colors ${
-                            sortable ? 'cursor-pointer hover:bg-[#F7F9FB] hover:text-[#364658]' : ''
-                          } ${active ? 'bg-[#F7F9FB] text-[#364658]' : 'bg-white'}`}
+                            sortable ? 'cursor-pointer hover:bg-[color:var(--detail-surface,#F7F9FB)] hover:text-[color:var(--detail-text,#364658)]' : ''
+                          } ${active ? 'bg-[color:var(--detail-surface,#F7F9FB)] text-[color:var(--detail-text,#364658)]' : 'bg-[color:var(--page-background-color,#fff)]'}`}
                         >
                           {/* Grip — the "this column is draggable" affordance, on hover. */}
-                          <GripVertical size={12} className="pointer-events-none absolute left-[3px] top-1/2 -translate-y-1/2 text-[#9CA3AF] opacity-0 transition-opacity group-hover/th:opacity-100" />
+                          <GripVertical size={12} className="pointer-events-none absolute left-[3px] top-1/2 -translate-y-1/2 text-[color:var(--detail-text-faint,#9CA3AF)] opacity-0 transition-opacity group-hover/th:opacity-100" />
                           <span className="flex items-center gap-0.5 overflow-hidden">
                             <span className="truncate">{c.label}</span>
                             {sortable && (
                               <span className={`flex h-5 flex-shrink-0 items-center justify-center rounded px-0.5 transition-all ${active ? '' : 'opacity-0 group-hover/th:opacity-100'}`}>
                                 {active
-                                  ? (sort!.dir === 'asc' ? <ArrowUp size={12} className="text-[#3D8BD0]" /> : <ArrowDown size={12} className="text-[#3D8BD0]" />)
-                                  : <ArrowUpDown size={12} className="text-[#9CA3AF]" />}
+                                  ? (sort!.dir === 'asc' ? <ArrowUp size={12} className="text-[color:var(--detail-accent,#3D8BD0)]" /> : <ArrowDown size={12} className="text-[color:var(--detail-accent,#3D8BD0)]" />)
+                                  : <ArrowUpDown size={12} className="text-[color:var(--detail-text-faint,#9CA3AF)]" />}
                               </span>
                             )}
                           </span>
@@ -596,7 +596,7 @@ export function AutomaticPatchTestPanel({
                             className="group/rz absolute right-0 top-0 z-10 flex h-full w-3 cursor-col-resize items-center justify-end"
                             title="Drag to resize column"
                           >
-                            <span className="h-full w-[2px] bg-transparent transition-colors group-hover/rz:bg-[#3D8BD0]" />
+                            <span className="h-full w-[2px] bg-transparent transition-colors group-hover/rz:bg-[color:var(--primary-button-bg,#3D8BD0)] group-hover/rz:[--on-fill:var(--primary-button-text,#fff)]" />
                           </span>
                         </th>
                       );
@@ -605,11 +605,11 @@ export function AutomaticPatchTestPanel({
                 </thead>
                 <tbody>
                   {gridRows.map((r) => (
-                    <tr key={r.id} className="border-b border-[#F0F2F5] transition-colors hover:bg-[#F9FAFB]">
+                    <tr key={r.id} className="border-b border-[color:var(--detail-border-soft,#F0F2F5)] transition-colors hover:bg-[color:var(--detail-surface,#F9FAFB)]">
                       <td className={`${td} whitespace-nowrap`}>{/* The listing grid's id pill, to the pixel — px-2 / 12px / semibold. It was a
                               smaller, lighter variant, so the same id read as two different things
                               on the two surfaces. */}
-                        <span className="inline-block whitespace-nowrap rounded bg-[#e8f4fd] px-2 py-0.5 text-[12px] font-semibold text-[#3D8BD0]">{r.id}</span></td>
+                        <span className="inline-block whitespace-nowrap rounded bg-[color:var(--detail-pill-bg,#e8f4fd)] px-2 py-0.5 text-[12px] font-semibold text-[color:var(--detail-accent,#3D8BD0)]">{r.id}</span></td>
                       <td className={td}><span className="block truncate">{r.name}</span></td>
                       {/* One line, always. "Partial Completed" wrapped onto two and made its
                           row taller than every other — a status that reflows is a status you
@@ -628,14 +628,14 @@ export function AutomaticPatchTestPanel({
                       </td>
                       <td className={`${td} whitespace-nowrap`}>{fmtGridDateTime(r.created)}</td>
                       <td className={`${td} whitespace-nowrap`}>
-                        {r.observationStart ? fmtGridDateTime(r.observationStart) : <span className="text-[#B6C0CC]">—</span>}
+                        {r.observationStart ? fmtGridDateTime(r.observationStart) : <span className="text-[color:var(--input-placeholder-color,#B6C0CC)]">—</span>}
                       </td>
                       <td className={td}>
                         {/* Only a run waiting on an approver has a clock; under a day it reads
                             amber, because that is the one worth acting on today. */}
                         {r.approvalHoursLeft === null
-                          ? <span className="text-[#B6C0CC]">—</span>
-                          : <span className={CHIP} style={r.approvalHoursLeft < 24 ? { backgroundColor: '#FEF3C7', color: '#B45309' } : undefined}>{fmtRemaining(r.approvalHoursLeft)}</span>}
+                          ? <span className="text-[color:var(--input-placeholder-color,#B6C0CC)]">—</span>
+                          : <span className={CHIP} style={r.approvalHoursLeft < 24 ? { backgroundColor: 'var(--detail-tag-warning-bg,#FEF3C7)', color: 'var(--orange-80,#B45309)' } : undefined}>{fmtRemaining(r.approvalHoursLeft)}</span>}
                       </td>
                       <td className="px-4 py-3">
                         {/* A cross, not a bin: this takes the deployment off THIS test — the
@@ -643,7 +643,7 @@ export function AutomaticPatchTestPanel({
                             tab's remove exactly: red at rest, the wash only on hover. */}
                         <Tooltip>
                           <TooltipTrigger asChild>
-                            <button className="flex size-7 items-center justify-center rounded text-[#EF4444] transition-colors hover:bg-[#FEE2E2]"><X size={15} /></button>
+                            <button className="flex size-7 items-center justify-center rounded text-[color:var(--red-60,#EF4444)] transition-colors hover:bg-[color:var(--detail-tag-danger-bg,#FEE2E2)]"><X size={15} /></button>
                           </TooltipTrigger>
                           <TooltipContent>Remove from this test</TooltipContent>
                         </Tooltip>
@@ -654,10 +654,10 @@ export function AutomaticPatchTestPanel({
               </table>
               {gridRows.length === 0 && (
                 <div className="flex flex-col items-center justify-center gap-1 py-20 text-center">
-                  <div className="text-[14px] font-medium text-[#364658]">
+                  <div className="text-[14px] font-medium text-[color:var(--detail-text,#364658)]">
                     {runs.length === 0 ? 'No deployments yet' : 'No deployments match'}
                   </div>
-                  <div className="text-[12px] text-[#94A3B8]">
+                  <div className="text-[12px] text-[color:var(--detail-text-faint,#94A3B8)]">
                     {runs.length === 0
                       ? 'This schedule has not run, so it has produced no patch deployments.'
                       : 'Try a different search or clear the status filter.'}
@@ -673,23 +673,23 @@ export function AutomaticPatchTestPanel({
               <div className="relative">
                 <button
                   onClick={() => setShowTf((v) => !v)}
-                  className="flex h-8 items-center gap-2 rounded border border-[#E5E7EB] bg-white px-3 text-[13px] text-[#364658] transition-colors hover:bg-[#F9FAFB]"
+                  className="flex h-8 items-center gap-2 rounded border border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)] px-3 text-[13px] text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F9FAFB)]"
                 >
                   {timeframe.label}
-                  <ChevronDown size={14} className="text-[#9CA3AF]" />
+                  <ChevronDown size={14} className="text-[color:var(--detail-text-faint,#9CA3AF)]" />
                 </button>
                 {showTf && (
                   <>
                     <div className="fixed inset-0 z-10" onClick={() => setShowTf(false)} />
-                    <div className="absolute right-0 top-full z-20 mt-1 w-[170px] rounded-lg border border-[#E5E7EB] bg-white py-1 shadow-lg">
+                    <div className="absolute right-0 top-full z-20 mt-1 w-[170px] rounded-lg border border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--dropdown-background,#fff)] py-1 shadow-lg">
                       {TIMEFRAMES.map((t) => (
                         <button
                           key={t.label}
                           onClick={() => { setTimeframe(t); setShowTf(false); }}
-                          className="flex w-full items-center gap-2 px-3 py-1.5 text-left text-[13px] text-[#364658] transition-colors hover:bg-[#F5F7FA]"
+                          className="flex w-full items-center gap-2 px-3 py-1.5 text-left text-[13px] text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]"
                         >
                           <span className="flex-1">{t.label}</span>
-                          <Check size={14} className={`text-[#3D8BD0] ${timeframe.label === t.label ? '' : 'invisible'}`} />
+                          <Check size={14} className={`text-[color:var(--detail-accent,#3D8BD0)] ${timeframe.label === t.label ? '' : 'invisible'}`} />
                         </button>
                       ))}
                     </div>
@@ -701,22 +701,22 @@ export function AutomaticPatchTestPanel({
             {/* Tiles — every one derived from the SAME runs the grid lists. */}
             <div className="grid grid-cols-3 gap-3">
               <Tile label="Patches Tested" value={scoped.length} sub="in this window" />
-              <Tile label="Successfully Tested" value={passed} color={passed ? '#22A06B' : undefined} sub="passed validation" />
-              <Tile label="Failed Tests" value={failed} color={failed ? '#DC2626' : undefined} sub="need investigation" />
-              <Tile label="In Progress Tests" value={running} color={running ? '#3D8BD0' : undefined} sub="still running" />
+              <Tile label="Successfully Tested" value={passed} color={passed ? 'var(--green-60,#22A06B)' : undefined} sub="passed validation" />
+              <Tile label="Failed Tests" value={failed} color={failed ? 'var(--red-60,#DC2626)' : undefined} sub="need investigation" />
+              <Tile label="In Progress Tests" value={running} color={running ? 'var(--blue-40,#3D8BD0)' : undefined} sub="still running" />
               <Tile
                 label="Auto Approved"
                 value={`${scoped.length ? Math.round((passed / scoped.length) * 100) : 0}%`}
-                color="#22A06B"
+                color="var(--green-60,#22A06B)"
                 sub="passed and cleared automatically"
               />
-              <Tile label="Active Tests" value={test.enabled ? 1 : 0} color={test.enabled ? '#3D8BD0' : '#94A3B8'} sub={test.enabled ? 'schedule is enabled' : 'schedule is switched off'} />
+              <Tile label="Active Tests" value={test.enabled ? 1 : 0} color={test.enabled ? 'var(--detail-accent,#3D8BD0)' : '#94A3B8'} sub={test.enabled ? 'schedule is enabled' : 'schedule is switched off'} />
             </div>
 
             {scoped.length === 0 ? (
-              <div className="flex flex-col items-center justify-center gap-1 rounded-lg border border-[#E5E7EB] bg-white py-20 text-center">
-                <div className="text-[14px] font-medium text-[#364658]">Nothing ran in this window</div>
-                <div className="text-[12px] text-[#94A3B8]">Widen the timeframe to see earlier results.</div>
+              <div className="flex flex-col items-center justify-center gap-1 rounded-lg border border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)] py-20 text-center">
+                <div className="text-[14px] font-medium text-[color:var(--detail-text,#364658)]">Nothing ran in this window</div>
+                <div className="text-[12px] text-[color:var(--detail-text-faint,#94A3B8)]">Widen the timeframe to see earlier results.</div>
               </div>
             ) : (
               <>
@@ -732,10 +732,10 @@ export function AutomaticPatchTestPanel({
         )}
 
         {/* Footer */}
-        <div className="flex justify-end border-t border-[#DFE5ED] px-5 py-3">
+        <div className="flex justify-end border-t border-[color:var(--detail-border,#DFE5ED)] px-5 py-3">
           <button
             onClick={onClose}
-            className="h-8 rounded border border-[#DFE5ED] bg-white px-4 text-[13px] font-medium text-[#364658] transition-colors hover:bg-[#F5F7FA]"
+            className="h-8 rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-4 text-[13px] font-medium text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]"
           >
             Done
           </button>

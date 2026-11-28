@@ -24,7 +24,7 @@ export const assetHealthOf = (id: string) => ({
 });
 
 /** Compliance grading for percentage KPIs — the SLA pills' thresholds. */
-export const pctGrade = (pct: number) => (pct >= 90 ? '#15803D' : pct >= 75 ? '#B45309' : '#B42318');
+export const pctGrade = (pct: number) => (pct >= 90 ? 'var(--green-70,#15803D)' : pct >= 75 ? 'var(--orange-80,#B45309)' : 'var(--detail-tag-danger-text,#B42318)');
 
 /** One KPI card in a listing stats strip — shared by every asset-module listing.
     Every card is the same shape (label → headline value → supporting line), so a
@@ -98,9 +98,9 @@ export function StatsCardsRow({
     if (onCardClick) return onCardClick(c);
     if (c.filter) onApplyFilter(on ? [] : c.filter.map((r, i) => ({ ...r, id: `kpi-${c.label}-${i}` })));
   };
-  const label = 'text-[12px] font-medium text-[#64748B]';
-  const valueCls = 'mt-1 text-[22px] font-semibold leading-7 text-[#1E293B] tabular-nums';
-  const subCls = 'mt-0.5 text-[11px] text-[#94A3B8]';
+  const label = 'text-[12px] font-medium text-[color:var(--detail-text-secondary,#64748B)]';
+  const valueCls = 'mt-1 text-[22px] font-semibold leading-7 text-[color:var(--page-text-color,#1E293B)] tabular-nums';
+  const subCls = 'mt-0.5 text-[11px] text-[color:var(--detail-text-faint,#94A3B8)]';
 
   return (
     <div className="relative">
@@ -129,9 +129,9 @@ export function StatsCardsRow({
               }}
               className={`flex ${fit ? (c.wide ? 'min-w-0 flex-[1.7_1_0]' : 'min-w-0 flex-[1_1_0]') : c.wide ? 'flex-[1.6_0_300px]' : 'flex-[1_0_196px]'} items-center justify-between gap-3 rounded-lg border px-4 py-3 transition-all ${
                 on
-                  ? 'border-[#3D8BD0] bg-[#F5FAFF] shadow-[0_1px_3px_rgba(61,139,208,0.15)]'
-                  : 'border-[#E5E7EB] bg-white'
-              } ${clickable(c) ? 'cursor-pointer hover:border-[#C9D4E0] hover:shadow-sm' : ''}`}
+                  ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--detail-surface,#F5FAFF)] shadow-[0_1px_3px_rgba(61,139,208,0.15)]'
+                  : 'border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)]'
+              } ${clickable(c) ? 'cursor-pointer hover:border-[color:var(--border-color-hover,#C9D4E0)] hover:shadow-sm' : ''}`}
             >
               <div className={c.body ? `min-w-0 flex-1 ${c.top ? 'self-start' : ''}` : undefined}>
                 <div className={label}>{c.label}</div>
@@ -148,8 +148,8 @@ export function StatsCardsRow({
           );
         })}
       </div>
-      {fadeL && <div className="pointer-events-none absolute inset-y-0 left-0 w-12 bg-gradient-to-r from-white to-transparent" />}
-      {fadeR && <div className="pointer-events-none absolute inset-y-0 right-0 w-12 bg-gradient-to-l from-white to-transparent" />}
+      {fadeL && <div className="pointer-events-none absolute inset-y-0 left-0 w-12 bg-gradient-to-r from-[color:var(--page-background-color,#fff)] to-transparent" />}
+      {fadeR && <div className="pointer-events-none absolute inset-y-0 right-0 w-12 bg-gradient-to-l from-[color:var(--page-background-color,#fff)] to-transparent" />}
     </div>
   );
 }
@@ -208,13 +208,13 @@ export function AssetStatsRow({
       sub: 'in repair · faulty · missing · theft',
       hint: 'Show assets needing attention',
       filter: [{ field: 'status', condition: 'is', values: ATTENTION }],
-      valueColor: attention > 0 ? '#B42318' : '#15803D',
+      valueColor: attention > 0 ? 'var(--detail-tag-danger-text,#B42318)' : 'var(--green-70,#15803D)',
     },
     {
       label: 'Warranty expiring',
       value: expSoon,
       sub: expired ? `within 30 days · ${expired} already expired` : 'within 30 days',
-      valueColor: expSoon > 0 ? '#B45309' : undefined,
+      valueColor: expSoon > 0 ? 'var(--orange-80,#B45309)' : undefined,
     },
     {
       label: 'Patch compliance',
@@ -226,13 +226,13 @@ export function AssetStatsRow({
       label: 'Unprotected',
       value: unprotectedAv,
       sub: 'no active antivirus',
-      valueColor: unprotectedAv > 0 ? '#B42318' : '#15803D',
+      valueColor: unprotectedAv > 0 ? 'var(--detail-tag-danger-text,#B42318)' : 'var(--green-70,#15803D)',
     },
     {
       label: 'Active incidents',
       value: openIncidents,
       sub: `open records on ${impacted} asset${impacted === 1 ? '' : 's'}`,
-      valueColor: openIncidents > 0 ? '#B42318' : undefined,
+      valueColor: openIncidents > 0 ? 'var(--detail-tag-danger-text,#B42318)' : undefined,
     },
   ];
 

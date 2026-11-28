@@ -33,7 +33,7 @@ interface IncidentDetailsTabV2Props {
   tags: string[]; setTags: (tags: string[]) => void;
 }
 
-const inputCls = 'w-full px-3 py-2 text-[13px] text-[#364658] border border-[#DFE5ED] rounded-md bg-white focus:outline-none focus:ring-2 focus:ring-[#3D8BD0] focus:border-transparent';
+const inputCls = 'w-full px-3 py-2 text-[13px] text-[color:var(--detail-text,#364658)] border border-[color:var(--detail-border,#DFE5ED)] rounded-md bg-[color:var(--page-background-color,#fff)] focus:outline-none focus:ring-2 focus:ring-[color:var(--detail-accent,#3D8BD0)] focus:border-transparent';
 const selectCls = `app-select ${inputCls}`;
 
 export function IncidentDetailsTabV2({
@@ -111,10 +111,10 @@ export function IncidentDetailsTabV2({
     const hasDot = options.some((o) => o.color);
     return (
       <div key={label}>
-        <label className="mb-1.5 block text-[13px] text-[#364658]">{label}</label>
+        <label className="mb-1.5 block text-[13px] text-[color:var(--detail-text,#364658)]">{label}</label>
         <div className="relative">
           {hasDot && (
-            <span className="pointer-events-none absolute left-3 top-1/2 z-10 size-2 -translate-y-1/2 rounded-full" style={{ backgroundColor: current?.color || '#CBD5E1' }} />
+            <span className="pointer-events-none absolute left-3 top-1/2 z-10 size-2 -translate-y-1/2 rounded-full" style={{ backgroundColor: current?.color || 'var(--border-color-hover,#CBD5E1)' }} />
           )}
           <select value={value} onChange={(e) => onChange(e.target.value)} className={`${selectCls} ${hasDot ? 'pl-7' : ''}`}>
             {options.map((o) => (
@@ -134,10 +134,10 @@ export function IncidentDetailsTabV2({
     const hasDot = options.some((o) => o.color);
     return (
       <div key={label}>
-        <label className="mb-1.5 block text-[13px] text-[#364658]">{label}</label>
+        <label className="mb-1.5 block text-[13px] text-[color:var(--detail-text,#364658)]">{label}</label>
         <div className="relative">
           {hasDot && (
-            <span className="pointer-events-none absolute left-3 top-1/2 z-10 size-2 -translate-y-1/2 rounded-full" style={{ backgroundColor: current?.color || '#CBD5E1' }} />
+            <span className="pointer-events-none absolute left-3 top-1/2 z-10 size-2 -translate-y-1/2 rounded-full" style={{ backgroundColor: current?.color || 'var(--border-color-hover,#CBD5E1)' }} />
           )}
           <select value={val(label)} onChange={(e) => setVal(label, e.target.value)} className={`${selectCls} ${hasDot ? 'pl-7' : ''}`}>
             {options.map((o) => (
@@ -181,7 +181,7 @@ export function IncidentDetailsTabV2({
   const anyAdditionalMatch = ADDITIONAL_LABELS.some((l) => show(l, valueFor(l))) || customGroups.length > 0;
 
   const noMatches = (
-    <div className="rounded-lg border border-[#E5E7EB] bg-white px-5 py-10 text-center text-[13px] text-[#9CA3AF]">
+    <div className="rounded-lg border border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)] px-5 py-10 text-center text-[13px] text-[color:var(--detail-text-faint,#9CA3AF)]">
       No fields match your search or filter.
     </div>
   );
@@ -212,12 +212,12 @@ export function IncidentDetailsTabV2({
       {/* Toolbar — sub-tab pills left (Relations-tab design, no counts), search + filter right.
           Sticky under the ~48px main tab strip while the field form scrolls (same treatment as
           the Conversation sub-tab row). */}
-      <div className="sticky top-[48px] z-30 -mx-6 flex flex-wrap items-center gap-2 bg-white px-6 py-3">
+      <div className="sticky top-[48px] z-30 -mx-6 flex flex-wrap items-center gap-2 bg-[color:var(--page-background-color,#fff)] px-6 py-3">
         {([['ticket', 'Request Fields'], ['additional', 'Additional Fields']] as const).map(([id, label]) => (
           <button
             key={id}
             onClick={() => scrollToSection(id)}
-            className={`inline-flex items-center px-2.5 py-1.5 rounded border text-[13px] font-medium transition-colors ${activeSection === id ? 'bg-[#EBF5FF] border-[#3D8BD0] text-[#3D8BD0]' : 'bg-white border-[#DFE5ED] text-[#364658] hover:bg-[#F5F7FA] hover:border-[#3D8BD0]'}`}
+            className={`inline-flex items-center px-2.5 py-1.5 rounded border text-[13px] font-medium transition-colors ${activeSection === id ? 'bg-[color:var(--detail-pill-bg,#EBF5FF)] border-[color:var(--detail-accent,#3D8BD0)] text-[color:var(--detail-accent,#3D8BD0)]' : 'bg-[color:var(--page-background-color,#fff)] border-[color:var(--detail-border,#DFE5ED)] text-[color:var(--detail-text,#364658)] hover:bg-[color:var(--detail-surface,#F5F7FA)] hover:border-[color:var(--detail-accent,#3D8BD0)]'}`}
           >
             {label}
           </button>
@@ -229,33 +229,33 @@ export function IncidentDetailsTabV2({
             onChange={(e) => setFieldSearch(e.target.value)}
             onKeyDown={(e) => { if (e.key === 'Escape') { setFieldSearch(''); e.currentTarget.blur(); } }}
             placeholder="Search fields..."
-            className="h-8 w-full rounded border border-[#d1d5db] bg-white pl-3 pr-9 text-[13px] text-[#364658] placeholder:text-[#9ca3af] focus:border-[#3D8BD0] focus:outline-none focus:ring-1 focus:ring-[#3D8BD0]"
+            className="h-8 w-full rounded border border-[color:var(--detail-border,#d1d5db)] bg-[color:var(--page-background-color,#fff)] pl-3 pr-9 text-[13px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9ca3af)] focus:border-[color:var(--detail-accent,#3D8BD0)] focus:outline-none focus:ring-1 focus:ring-[color:var(--detail-accent,#3D8BD0)]"
           />
           {fieldSearch ? (
-            <button onClick={() => setFieldSearch('')} className="absolute right-3 top-1/2 -translate-y-1/2 text-[#9ca3af] hover:text-[#364658]"><X size={16} /></button>
+            <button onClick={() => setFieldSearch('')} className="absolute right-3 top-1/2 -translate-y-1/2 text-[color:var(--detail-text-faint,#9ca3af)] hover:text-[color:var(--detail-text,#364658)]"><X size={16} /></button>
           ) : (
-            <Search className="absolute right-3 top-1/2 -translate-y-1/2 text-[#9ca3af]" size={16} />
+            <Search className="absolute right-3 top-1/2 -translate-y-1/2 text-[color:var(--detail-text-faint,#9ca3af)]" size={16} />
           )}
         </div>
         <div className="relative">
           <button
             onClick={() => setShowFieldFilter((v) => !v)}
-            className={`flex h-8 w-8 items-center justify-center rounded border transition-colors ${fieldFilter !== 'all' ? 'border-[#3D8BD0] bg-[#F0F8FF]' : 'border-[#DFE5ED] bg-white hover:bg-[#F5F7FA]'}`}
+            className={`flex h-8 w-8 items-center justify-center rounded border transition-colors ${fieldFilter !== 'all' ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--detail-pill-bg,#F0F8FF)]' : 'border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] hover:bg-[color:var(--detail-surface,#F5F7FA)]'}`}
           >
-            <Filter size={16} className={fieldFilter !== 'all' ? 'text-[#3D8BD0]' : 'text-[#7B8FA5]'} />
+            <Filter size={16} className={fieldFilter !== 'all' ? 'text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text-muted,#7B8FA5)]'} />
           </button>
           {showFieldFilter && (
             <>
               <div className="fixed inset-0 z-40" onClick={() => setShowFieldFilter(false)} />
-              <div className="absolute right-0 top-full z-50 mt-1 w-[180px] rounded-lg border border-[#DFE5ED] bg-white py-1 shadow-lg">
+              <div className="absolute right-0 top-full z-50 mt-1 w-[180px] rounded-lg border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--dropdown-background,#fff)] py-1 shadow-lg">
                 {([['all', 'All fields'], ['empty', 'Empty fields'], ['filled', 'Filled fields'], ['required', 'Required fields']] as const).map(([id, label]) => (
                   <button
                     key={id}
-                    className={`flex w-full items-center justify-between px-4 py-2 text-[13px] transition-colors hover:bg-[#F9FAFB] ${fieldFilter === id ? 'text-[#3D8BD0]' : 'text-[#364658]'}`}
+                    className={`flex w-full items-center justify-between px-4 py-2 text-[13px] transition-colors hover:bg-[color:var(--detail-surface,#F9FAFB)] ${fieldFilter === id ? 'text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text,#364658)]'}`}
                     onClick={() => { setFieldFilter(id); setShowFieldFilter(false); }}
                   >
                     <span>{label}</span>
-                    {fieldFilter === id && <Check size={14} className="text-[#3D8BD0]" />}
+                    {fieldFilter === id && <Check size={14} className="text-[color:var(--detail-accent,#3D8BD0)]" />}
                   </button>
                 ))}
               </div>
@@ -272,8 +272,8 @@ export function IncidentDetailsTabV2({
           scroll-mt clears the sticky tab strip + toolbar when a pill anchors here. */}
       {!anyTicketMatch && !anyAdditionalMatch && noMatches}
       {anyTicketMatch && (
-      <div ref={ticketSecRef} className="scroll-mt-[112px] rounded-lg border border-[#E5E7EB] bg-white p-5">
-        <h3 className="mb-4 text-[16px] font-semibold text-[#364658]">Request Fields</h3>
+      <div ref={ticketSecRef} className="scroll-mt-[112px] rounded-lg border border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)] p-5">
+        <h3 className="mb-4 text-[16px] font-semibold text-[color:var(--detail-text,#364658)]">Request Fields</h3>
         <div className="grid grid-cols-2 gap-x-5 gap-y-4">
           {controlledSelect('Status', selectedStatus, setSelectedStatus, statusOptions)}
           {controlledSelect('Priority', selectedPriority, setSelectedPriority, priorityOptions)}
@@ -285,17 +285,17 @@ export function IncidentDetailsTabV2({
               under Impact (mirrors the right panel's field order) */}
           {show('Tags', tags.join(',')) && (
           <div className="col-span-2">
-            <label className="mb-1.5 block text-[13px] text-[#364658]">Tags</label>
+            <label className="mb-1.5 block text-[13px] text-[color:var(--detail-text,#364658)]">Tags</label>
             {/* Clicking anywhere in the box (or "+ Add tag") focuses the inline input, so the
                 affordance always leads somewhere: type → Enter/comma commits the chip. */}
             <div
               onClick={() => tagInputRef.current?.focus()}
-              className="flex min-h-[38px] cursor-text flex-wrap items-center gap-1.5 rounded border border-[#DFE5ED] bg-white px-2 py-1.5 focus-within:ring-2 focus-within:ring-[#3D8BD0]"
+              className="flex min-h-[38px] cursor-text flex-wrap items-center gap-1.5 rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-2 py-1.5 focus-within:ring-2 focus-within:ring-[color:var(--detail-accent,#3D8BD0)]"
             >
               {tags.map((tag, i) => (
-                <span key={`${tag}-${i}`} className="inline-flex items-center gap-1 rounded bg-[#F1F5F9] px-2 py-0.5 text-[12px] text-[#364658]">
+                <span key={`${tag}-${i}`} className="inline-flex items-center gap-1 rounded bg-[color:var(--detail-segment-active-bg,#F1F5F9)] px-2 py-0.5 text-[12px] text-[color:var(--detail-text,#364658)]">
                   {tag}
-                  <button onClick={(e) => { e.stopPropagation(); setTags(tags.filter((_, x) => x !== i)); }} className="text-[#7B8FA5] transition-colors hover:text-[#364658]"><X size={12} /></button>
+                  <button onClick={(e) => { e.stopPropagation(); setTags(tags.filter((_, x) => x !== i)); }} className="text-[color:var(--detail-text-muted,#7B8FA5)] transition-colors hover:text-[color:var(--detail-text,#364658)]"><X size={12} /></button>
                 </span>
               ))}
               <input
@@ -306,11 +306,11 @@ export function IncidentDetailsTabV2({
                 onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ',') { e.preventDefault(); addTag(); } }}
                 onBlur={addTag}
                 placeholder={tags.length ? '' : 'Add tag...'}
-                className="min-w-[90px] flex-1 border-none bg-transparent text-[13px] text-[#364658] outline-none placeholder:text-[#9CA3AF]"
+                className="min-w-[90px] flex-1 border-none bg-transparent text-[13px] text-[color:var(--detail-text,#364658)] outline-none placeholder:text-[color:var(--detail-text-faint,#9CA3AF)]"
               />
               <button
                 onClick={(e) => { e.stopPropagation(); if (tagInput.trim()) addTag(); tagInputRef.current?.focus(); }}
-                className="inline-flex items-center gap-1 text-[12px] font-medium text-[#3D8BD0] hover:underline"
+                className="inline-flex items-center gap-1 text-[12px] font-medium text-[color:var(--page-link-color,#3D8BD0)] hover:underline"
               ><Plus size={12} /> Add tag</button>
             </div>
           </div>
@@ -326,8 +326,8 @@ export function IncidentDetailsTabV2({
         {/* System Fields — same card, split by a hairline (same separator treatment as the
             Additional Fields card's group sections). Hidden when the search matches none. */}
         {sysFields.length > 0 && (
-        <div className="mt-8 border-t border-[#EEF1F4] pt-6">
-          <div className="mb-3 text-[12px] font-semibold uppercase tracking-[0.08em] text-[#1E293B]">System Fields</div>
+        <div className="mt-8 border-t border-[color:var(--detail-border-soft,#EEF1F4)] pt-6">
+          <div className="mb-3 text-[12px] font-semibold uppercase tracking-[0.08em] text-[color:var(--page-text-color,#1E293B)]">System Fields</div>
           <SystemFieldsRenderer
             fields={sysFields}
             showMore
@@ -346,14 +346,14 @@ export function IncidentDetailsTabV2({
       {/* Additional Fields — built-in form fields + Description + grouped custom fields.
           Rendered in the SAME scroll as Request Fields; the pill anchors here. */}
       {anyAdditionalMatch && (
-      <div ref={additionalSecRef} className="scroll-mt-[112px] rounded-lg border border-[#E5E7EB] bg-white p-5">
-        <h3 className="mb-4 text-[16px] font-semibold text-[#364658]">Additional Fields</h3>
+      <div ref={additionalSecRef} className="scroll-mt-[112px] rounded-lg border border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)] p-5">
+        <h3 className="mb-4 text-[16px] font-semibold text-[color:var(--detail-text,#364658)]">Additional Fields</h3>
         <div className="grid grid-cols-2 gap-x-5 gap-y-4">
           {selectField('Project Name', projectNameOptions)}
           {selectField('Cost Center', costCenterOptions)}
           {show('Business Unit', val('Business Unit')) && (
           <div>
-            <label className="mb-1.5 block text-[13px] text-[#364658]">Business Unit</label>
+            <label className="mb-1.5 block text-[13px] text-[color:var(--detail-text,#364658)]">Business Unit</label>
             <input type="text" value={val('Business Unit')} onChange={(e) => setVal('Business Unit', e.target.value)} className={inputCls} />
           </div>
           )}
@@ -361,24 +361,24 @@ export function IncidentDetailsTabV2({
           {selectField('Request Channel', requestChannelOptions)}
           {show('Description', description) && (
           <div className="col-span-2">
-            <label className="mb-1.5 block text-[13px] text-[#364658]">Description</label>
+            <label className="mb-1.5 block text-[13px] text-[color:var(--detail-text,#364658)]">Description</label>
             <textarea
               value={description}
               onChange={(e) => setDescription(e.target.value)}
               placeholder="Description..."
-              className={`${inputCls} min-h-[84px] resize-y placeholder:text-[#9CA3AF]`}
+              className={`${inputCls} min-h-[84px] resize-y placeholder:text-[color:var(--detail-text-faint,#9CA3AF)]`}
             />
           </div>
           )}
         </div>
 
         {customGroups.map((g) => (
-          <div key={g.title} className="mt-8 border-t border-[#EEF1F4] pt-6">
-            <div className="mb-3 text-[12px] font-semibold uppercase tracking-[0.08em] text-[#1E293B]">{g.title}</div>
+          <div key={g.title} className="mt-8 border-t border-[color:var(--detail-border-soft,#EEF1F4)] pt-6">
+            <div className="mb-3 text-[12px] font-semibold uppercase tracking-[0.08em] text-[color:var(--page-text-color,#1E293B)]">{g.title}</div>
             <div className="grid grid-cols-2 gap-x-5 gap-y-4">
               {g.fields.map((f) => (
                 <div key={f.label}>
-                  <label className="mb-1.5 block text-[13px] text-[#364658]">{f.label}</label>
+                  <label className="mb-1.5 block text-[13px] text-[color:var(--detail-text,#364658)]">{f.label}</label>
                   <div className="relative">
                     {f.color && (
                       <span className="pointer-events-none absolute left-3 top-1/2 z-10 size-2 -translate-y-1/2 rounded-full" style={{ backgroundColor: f.color }} />

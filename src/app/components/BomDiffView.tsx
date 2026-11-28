@@ -18,9 +18,9 @@ interface Row {
 }
 
 const KIND_STYLE: Record<Exclude<DiffKind, 'same'>, { bg: string; bar: string; label: string; swatch: string }> = {
-  modified: { bg: '#FEF7E6', bar: '#F59E0B', label: 'Modified', swatch: '#F59E0B' },
-  inserted: { bg: '#ECFDF3', bar: '#22C55E', label: 'Inserted', swatch: '#22C55E' },
-  deleted: { bg: '#FEF3F2', bar: '#EF4444', label: 'Deleted', swatch: '#EF4444' },
+  modified: { bg: 'var(--detail-tag-warning-bg,#FEF7E6)', bar: 'var(--yellow-60,#F59E0B)', label: 'Modified', swatch: 'var(--yellow-60,#F59E0B)' },
+  inserted: { bg: 'var(--detail-tag-success-bg,#ECFDF3)', bar: 'var(--green-50,#22C55E)', label: 'Inserted', swatch: 'var(--green-50,#22C55E)' },
+  deleted: { bg: 'var(--detail-tag-danger-bg,#FEF3F2)', bar: 'var(--red-60,#EF4444)', label: 'Deleted', swatch: 'var(--red-60,#EF4444)' },
 };
 
 /** Longest-common-subsequence line diff, then adjacent delete/insert runs are paired into
@@ -133,24 +133,24 @@ export function BomDiffView({ endpointId, productKey, type, older, newer, spotli
 
   const Pane = ({ side }: { side: 'left' | 'right' }) => (
     <div className="flex min-w-0 flex-1 flex-col">
-      <div className="flex items-center gap-2 border-b border-[#E5E7EB] px-3 py-2">
-        <span className="text-[13px] font-medium text-[#364658]">v{side === 'left' ? older : newer}</span>
-        <span className="text-[12px] text-[#7B8FA5]">CycloneDX 1.6</span>
+      <div className="flex items-center gap-2 border-b border-[color:var(--detail-border,#E5E7EB)] px-3 py-2">
+        <span className="text-[13px] font-medium text-[color:var(--detail-text,#364658)]">v{side === 'left' ? older : newer}</span>
+        <span className="text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">CycloneDX 1.6</span>
         <div className="relative ml-auto w-[180px]">
           <input
             type="text"
             value={side === 'left' ? leftQ : rightQ}
             onChange={(e) => (side === 'left' ? setLeftQ : setRightQ)(e.target.value)}
             placeholder="Search"
-            className="h-7 w-full rounded border border-[#d1d5db] bg-white pl-2.5 pr-7 text-[12px] text-[#364658] placeholder:text-[#9ca3af] focus:border-[#3D8BD0] focus:outline-none focus:ring-1 focus:ring-[#3D8BD0]"
+            className="h-7 w-full rounded border border-[color:var(--detail-border,#d1d5db)] bg-[color:var(--page-background-color,#fff)] pl-2.5 pr-7 text-[12px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9ca3af)] focus:border-[color:var(--detail-accent,#3D8BD0)] focus:outline-none focus:ring-1 focus:ring-[color:var(--detail-accent,#3D8BD0)]"
           />
           {(side === 'left' ? leftQ : rightQ) ? (
             <button
               onClick={() => (side === 'left' ? setLeftQ : setRightQ)('')}
-              className="absolute right-2 top-1/2 -translate-y-1/2 text-[#9ca3af] hover:text-[#364658]"
+              className="absolute right-2 top-1/2 -translate-y-1/2 text-[color:var(--detail-text-faint,#9ca3af)] hover:text-[color:var(--detail-text,#364658)]"
             ><X size={13} /></button>
           ) : (
-            <Search className="absolute right-2 top-1/2 -translate-y-1/2 text-[#9ca3af]" size={13} />
+            <Search className="absolute right-2 top-1/2 -translate-y-1/2 text-[color:var(--detail-text-faint,#9ca3af)]" size={13} />
           )}
         </div>
       </div>
@@ -165,7 +165,7 @@ export function BomDiffView({ endpointId, productKey, type, older, newer, spotli
           <select
             value={kind}
             onChange={(e) => setKind(e.target.value as DiffKind | 'all')}
-            className="app-select h-8 rounded border border-[#DFE5ED] bg-white pl-2.5 pr-8 text-[13px] font-medium text-[#364658] focus:border-[#3D8BD0] focus:outline-none"
+            className="app-select h-8 rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] pl-2.5 pr-8 text-[13px] font-medium text-[color:var(--detail-text,#364658)] focus:border-[color:var(--detail-accent,#3D8BD0)] focus:outline-none"
           >
             <option value="all">All lines ({rows.length})</option>
             <option value="inserted">Inserted ({counts.inserted})</option>
@@ -178,16 +178,16 @@ export function BomDiffView({ endpointId, productKey, type, older, newer, spotli
             key={k}
             onClick={() => setKind(kind === k ? 'all' : k)}
             className={`inline-flex items-center gap-1.5 rounded px-1.5 py-0.5 transition-colors ${
-              kind === k ? 'bg-[#F1F5F9]' : 'hover:bg-[#F9FAFB]'
+              kind === k ? 'bg-[color:var(--detail-segment-active-bg,#F1F5F9)]' : 'hover:bg-[color:var(--detail-surface,#F9FAFB)]'
             }`}
           >
             <span className="size-2 rounded-sm" style={{ backgroundColor: KIND_STYLE[k].swatch }} />
-            <span className="text-[12px] text-[#7B8FA5]">{KIND_STYLE[k].label}</span>
-            <span className="text-[12px] font-semibold text-[#364658]">{counts[k]}</span>
+            <span className="text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">{KIND_STYLE[k].label}</span>
+            <span className="text-[12px] font-semibold text-[color:var(--detail-text,#364658)]">{counts[k]}</span>
           </button>
         ))}
         <div className="ml-auto flex items-center gap-1">
-          <span className="mr-1 text-[12px] text-[#7B8FA5]">
+          <span className="mr-1 text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">
             {targets.length
               ? `${cursor + 1} of ${targets.length}`
               : kind === 'all' ? 'no changes' : 'none'}
@@ -196,31 +196,31 @@ export function BomDiffView({ endpointId, productKey, type, older, newer, spotli
             onClick={() => jump(-1)}
             disabled={!targets.length}
             title="Previous change"
-            className="flex size-7 items-center justify-center rounded border border-[#DFE5ED] bg-white text-[#7B8FA5] transition-colors hover:bg-[#F5F7FA] hover:text-[#364658] disabled:cursor-not-allowed disabled:opacity-40"
+            className="flex size-7 items-center justify-center rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text-muted,#7B8FA5)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)] hover:text-[color:var(--detail-text,#364658)] disabled:cursor-not-allowed disabled:opacity-40"
           ><ChevronUp size={14} /></button>
           <button
             onClick={() => jump(1)}
             disabled={!targets.length}
             title="Next change"
-            className="flex size-7 items-center justify-center rounded border border-[#DFE5ED] bg-white text-[#7B8FA5] transition-colors hover:bg-[#F5F7FA] hover:text-[#364658] disabled:cursor-not-allowed disabled:opacity-40"
+            className="flex size-7 items-center justify-center rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text-muted,#7B8FA5)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)] hover:text-[color:var(--detail-text,#364658)] disabled:cursor-not-allowed disabled:opacity-40"
           ><ChevronDown size={14} /></button>
         </div>
       </div>
 
       {/* Pane headers */}
-      <div className="mx-5 flex overflow-hidden rounded-t-lg border border-b-0 border-[#E5E7EB] bg-[#F9FAFB]">
+      <div className="mx-5 flex overflow-hidden rounded-t-lg border border-b-0 border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--detail-surface,#F9FAFB)]">
         <Pane side="left" />
-        <div className="w-px bg-[#E5E7EB]" />
+        <div className="w-px bg-[color:var(--neutral-lighter,#E5E7EB)]" />
         <Pane side="right" />
       </div>
 
       {/* Aligned rows — one scroller, so the two sides can never drift apart */}
       <div
         ref={scrollRef}
-        className="mx-5 mb-4 min-h-0 flex-1 overflow-auto rounded-b-lg border border-[#E5E7EB] bg-white"
+        className="mx-5 mb-4 min-h-0 flex-1 overflow-auto rounded-b-lg border border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)]"
       >
         {!shown.length && (
-          <div className="px-4 py-10 text-center text-[13px] text-[#9CA3AF]">
+          <div className="px-4 py-10 text-center text-[13px] text-[color:var(--detail-text-faint,#9CA3AF)]">
             No {kind === 'all' ? '' : `${KIND_STYLE[kind as Exclude<DiffKind, 'same'>].label.toLowerCase()} `}lines between v{older} and v{newer}.
           </div>
         )}
@@ -232,11 +232,11 @@ export function BomDiffView({ endpointId, productKey, type, older, newer, spotli
               key={i}
               ref={(el) => { rowRefs.current[i] = el; }}
               className={`flex font-mono text-[12px] leading-[1.6] ${
-                isCursor ? 'ring-1 ring-inset ring-[#3D8BD0]' : ''
+                isCursor ? 'ring-1 ring-inset ring-[color:var(--detail-accent,#3D8BD0)]' : ''
               }`}
             >
               <Half cell={r.left} bg={r.kind === 'inserted' ? '#FAFBFC' : style?.bg} bar={r.kind === 'inserted' ? undefined : style?.bar} q={lq} hit={hit(r.left?.text, lq)} />
-              <div className="w-px flex-shrink-0 bg-[#E5E7EB]" />
+              <div className="w-px flex-shrink-0 bg-[color:var(--neutral-lighter,#E5E7EB)]" />
               <Half cell={r.right} bg={r.kind === 'deleted' ? '#FAFBFC' : style?.bg} bar={r.kind === 'deleted' ? undefined : style?.bar} q={rq} hit={hit(r.right?.text, rq)} />
             </div>
           );
@@ -250,12 +250,12 @@ export function BomDiffView({ endpointId, productKey, type, older, newer, spotli
  *  both columns stay aligned. */
 function Half({ cell, bg, bar, hit }: { cell?: { n: number; text: string }; bg?: string; bar?: string; q: string; hit: boolean }) {
   return (
-    <div className="flex min-w-0 flex-1" style={{ backgroundColor: hit ? '#FEF9C3' : bg }}>
-      <span className="w-[52px] flex-shrink-0 select-none border-r border-[#F0F2F5] px-2 text-right text-[11px] text-[#9CA3AF]">
+    <div className="flex min-w-0 flex-1" style={{ backgroundColor: hit ? 'var(--detail-tag-warning-bg,#FEF9C3)' : bg }}>
+      <span className="w-[52px] flex-shrink-0 select-none border-r border-[color:var(--detail-border-soft,#F0F2F5)] px-2 text-right text-[11px] text-[color:var(--detail-text-faint,#9CA3AF)]">
         {cell?.n ?? ''}
       </span>
       {bar && <span className="w-[2px] flex-shrink-0" style={{ backgroundColor: bar }} />}
-      <span className="min-w-0 flex-1 whitespace-pre px-2 text-[#364658]">{cell?.text ?? ''}</span>
+      <span className="min-w-0 flex-1 whitespace-pre px-2 text-[color:var(--detail-text,#364658)]">{cell?.text ?? ''}</span>
     </div>
   );
 }

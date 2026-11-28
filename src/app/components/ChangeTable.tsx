@@ -1,3 +1,4 @@
+import { avatarFill } from './appTheme';
 import { ArrowUpDown, Circle } from 'lucide-react';
 import type { Change } from './ChangeListPage';
 import { ChangeStatusBadge } from './ChangeStatusBadge';
@@ -41,62 +42,62 @@ export function ChangeTable({
   };
 
   const SortButton = ({ column, children }: { column: keyof Change; children: React.ReactNode }) => (
-    <button onClick={() => onSort(column)} className="flex items-center gap-1 hover:text-[#3D8BD0]">
+    <button onClick={() => onSort(column)} className="flex items-center gap-1 hover:text-[color:var(--detail-accent,#3D8BD0)]">
       {children}
-      <ArrowUpDown size={12} className={sortColumn === column ? 'text-[#3D8BD0]' : 'text-[#9ca3af]'} />
+      <ArrowUpDown size={12} className={sortColumn === column ? 'text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text-faint,#9ca3af)]'} />
     </button>
   );
 
   const riskColor = (risk: Change['changeRisk']) =>
-    risk === 'High' ? 'text-[#ef4444]' : risk === 'Medium' ? 'text-[#fb923c]' : 'text-[#22c55e]';
+    risk === 'High' ? 'text-[color:var(--red-60,#ef4444)]' : risk === 'Medium' ? 'text-[color:var(--orange-50,#fb923c)]' : 'text-[color:var(--green-50,#22c55e)]';
 
   return (
     <div className="overflow-x-auto">
       <table className="w-full min-w-[1200px]">
-        <thead className="border-b border-[#e5e7eb]">
-          <tr className="bg-white">
+        <thead className="border-b border-[color:var(--detail-border,#e5e7eb)]">
+          <tr className="bg-[color:var(--page-background-color,#fff)]">
             <th className="w-[40px] px-4 py-2.5 text-left">
               <input
                 type="checkbox"
                 checked={allSelected}
                 onChange={(e) => onSelectAll(e.target.checked)}
-                className="h-3.5 w-3.5 cursor-pointer rounded border-[#d1d5db] text-[#3D8BD0] focus:ring-[#3D8BD0] focus:ring-offset-0"
+                className="h-3.5 w-3.5 cursor-pointer rounded border-[color:var(--detail-border,#d1d5db)] text-[color:var(--detail-accent,#3D8BD0)] focus:ring-[color:var(--detail-accent,#3D8BD0)] focus:ring-offset-0"
               />
             </th>
-            <th className="px-4 py-2.5 text-left text-[12px] font-semibold text-[#364658]  tracking-wider">
+            <th className="px-4 py-2.5 text-left text-[12px] font-semibold text-[color:var(--detail-text,#364658)]  tracking-wider">
               <span className="whitespace-nowrap">ID</span>
             </th>
-            <th className="min-w-[280px] px-4 py-2.5 text-left text-[12px] font-semibold text-[#364658]  tracking-wider">
+            <th className="min-w-[280px] px-4 py-2.5 text-left text-[12px] font-semibold text-[color:var(--detail-text,#364658)]  tracking-wider">
               <span className="whitespace-nowrap">Subject</span>
             </th>
-            <th className="px-4 py-2.5 text-left text-[12px] font-semibold text-[#364658]  tracking-wider">
+            <th className="px-4 py-2.5 text-left text-[12px] font-semibold text-[color:var(--detail-text,#364658)]  tracking-wider">
               <span className="whitespace-nowrap">Requester</span>
             </th>
-            <th className="px-4 py-2.5 text-left text-[12px] font-semibold text-[#364658] tracking-wider">
+            <th className="px-4 py-2.5 text-left text-[12px] font-semibold text-[color:var(--detail-text,#364658)] tracking-wider">
               <span className="whitespace-nowrap">Created Date</span>
             </th>
-            <th className="px-4 py-2.5 text-left text-[12px] font-semibold text-[#364658] tracking-wider">
+            <th className="px-4 py-2.5 text-left text-[12px] font-semibold text-[color:var(--detail-text,#364658)] tracking-wider">
               <span className="whitespace-nowrap">Assignee</span>
             </th>
-            <th className="px-4 py-2.5 text-left text-[12px] font-semibold text-[#364658] tracking-wider">
+            <th className="px-4 py-2.5 text-left text-[12px] font-semibold text-[color:var(--detail-text,#364658)] tracking-wider">
               <span className="whitespace-nowrap">Status</span>
             </th>
-            <th className="px-4 py-2.5 text-left text-[12px] font-semibold text-[#364658] tracking-wider">
+            <th className="px-4 py-2.5 text-left text-[12px] font-semibold text-[color:var(--detail-text,#364658)] tracking-wider">
               <span className="whitespace-nowrap">Priority</span>
             </th>
-            <th className="px-4 py-2.5 text-left text-[12px] font-semibold text-[#364658] tracking-wider">
+            <th className="px-4 py-2.5 text-left text-[12px] font-semibold text-[color:var(--detail-text,#364658)] tracking-wider">
               <span className="whitespace-nowrap">Change Type</span>
             </th>
-            <th className="px-4 py-2.5 text-left text-[12px] font-semibold text-[#364658] tracking-wider">
+            <th className="px-4 py-2.5 text-left text-[12px] font-semibold text-[color:var(--detail-text,#364658)] tracking-wider">
               <span className="whitespace-nowrap">Change Risk</span>
             </th>
           </tr>
         </thead>
-        <tbody className="divide-y divide-[#e5e7eb] bg-white">
+        <tbody className="divide-y divide-[color:var(--detail-border,#e5e7eb)] bg-[color:var(--page-background-color,#fff)]">
           {changes.map((change) => (
             <tr
               key={change.id}
-              className="group hover:bg-[#f9fafb] transition-colors cursor-pointer"
+              className="group hover:bg-[color:var(--detail-surface,#f9fafb)] transition-colors cursor-pointer"
               onClick={() => onChangeClick(change)}
             >
               <td className="px-4 py-3">
@@ -105,12 +106,12 @@ export function ChangeTable({
                   checked={selectedChanges.has(change.id)}
                   onChange={(e) => onSelectChange(change.id, e.target.checked)}
                   onClick={(e) => e.stopPropagation()}
-                  className="h-3.5 w-3.5 cursor-pointer rounded border-[#d1d5db] text-[#3D8BD0] focus:ring-[#3D8BD0] focus:ring-offset-0"
+                  className="h-3.5 w-3.5 cursor-pointer rounded border-[color:var(--detail-border,#d1d5db)] text-[color:var(--detail-accent,#3D8BD0)] focus:ring-[color:var(--detail-accent,#3D8BD0)] focus:ring-offset-0"
                 />
               </td>
               <td className="px-4 py-3">
                 <span
-                  className="whitespace-nowrap inline-block rounded bg-[#e8f4fd] px-2 py-0.5 text-[12px] font-semibold text-[#3D8BD0] cursor-pointer hover:bg-[#d0e8f9] transition-colors"
+                  className="whitespace-nowrap inline-block rounded bg-[color:var(--detail-pill-bg,#e8f4fd)] px-2 py-0.5 text-[12px] font-semibold text-[color:var(--detail-accent,#3D8BD0)] cursor-pointer hover:bg-[color:var(--neutral-lighter,#d0e8f9)] transition-colors"
                   onClick={(e) => {
                     e.stopPropagation();
                     onChangeClick(change);
@@ -119,22 +120,22 @@ export function ChangeTable({
                   {change.id}
                 </span>
               </td>
-              <td className="px-4 py-3 text-[12px] text-[#364658]">
+              <td className="px-4 py-3 text-[12px] text-[color:var(--detail-text,#364658)]">
                 <span className="max-w-[350px] truncate font-medium inline-block">{change.subject}</span>
               </td>
-              <td className="px-4 py-3 text-[12px] text-[#364658] whitespace-nowrap">{change.requester}</td>
+              <td className="px-4 py-3 text-[12px] text-[color:var(--detail-text,#364658)] whitespace-nowrap">{change.requester}</td>
               <td className="px-4 py-3 whitespace-nowrap">
-                <span className="text-[12px] text-[#364658]">{formatDateTime(change.createdDate)}</span>
+                <span className="text-[12px] text-[color:var(--detail-text,#364658)]">{formatDateTime(change.createdDate)}</span>
               </td>
               <td className="px-4 py-3 whitespace-nowrap">
                 <span className="inline-flex items-center gap-2">
                   <span
-                    className="flex h-6 w-6 items-center justify-center rounded text-[10px] font-medium text-white"
-                    style={{ backgroundColor: change.assignee.color }}
+                    className="flex h-6 w-6 items-center justify-center rounded text-[10px] font-medium text-[color:var(--on-fill,#fff)]"
+                    style={avatarFill(change.assignee.color)}
                   >
                     {change.assignee.initials}
                   </span>
-                  <span className="text-[12px] text-[#364658]">{change.assignee.name}</span>
+                  <span className="text-[12px] text-[color:var(--detail-text,#364658)]">{change.assignee.name}</span>
                 </span>
               </td>
               <td className="px-4 py-3 whitespace-nowrap">
@@ -145,19 +146,19 @@ export function ChangeTable({
               </td>
               <td className="px-4 py-3 whitespace-nowrap">
                 {change.changeType ? (
-                  <span className="text-[12px] text-[#364658]">{change.changeType}</span>
+                  <span className="text-[12px] text-[color:var(--detail-text,#364658)]">{change.changeType}</span>
                 ) : (
-                  <span className="text-[12px] text-[#9ca3af]">---</span>
+                  <span className="text-[12px] text-[color:var(--detail-text-faint,#9ca3af)]">---</span>
                 )}
               </td>
               <td className="px-4 py-3 whitespace-nowrap">
                 {change.changeRisk ? (
                   <span className="inline-flex items-center gap-1.5">
                     <Circle size={8} className={riskColor(change.changeRisk)} fill="currentColor" />
-                    <span className="text-[12px] text-[#6b7280]">{change.changeRisk}</span>
+                    <span className="text-[12px] text-[color:var(--detail-text-secondary,#6b7280)]">{change.changeRisk}</span>
                   </span>
                 ) : (
-                  <span className="text-[12px] text-[#9ca3af]">---</span>
+                  <span className="text-[12px] text-[color:var(--detail-text-faint,#9ca3af)]">---</span>
                 )}
               </td>
             </tr>

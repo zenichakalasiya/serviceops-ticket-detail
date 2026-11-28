@@ -85,7 +85,7 @@ function HitIcon({ icon, size = 16 }: { icon: IconKey; size?: number }) {
 /** A key cap. Used in the pill, the footer legend and the shortcut hints. */
 function Kbd({ children }: { children: React.ReactNode }) {
   return (
-    <kbd className="inline-flex h-[18px] min-w-[18px] items-center justify-center rounded border border-[#DFE5ED] bg-[#F8FAFC] px-1 font-sans text-[10px] font-medium text-[#7B8FA5]">
+    <kbd className="inline-flex h-[18px] min-w-[18px] items-center justify-center rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--detail-surface,#F8FAFC)] px-1 font-sans text-[10px] font-medium text-[color:var(--detail-text-muted,#7B8FA5)]">
       {children}
     </kbd>
   );
@@ -105,10 +105,10 @@ export function GlobalSearchButton() {
     <button
       onClick={() => window.dispatchEvent(new CustomEvent('open-global-search'))}
       aria-keyshortcuts="Control+K /"
-      className="group mr-1 flex h-8 w-[260px] items-center gap-2 rounded border border-[#DFE5ED] bg-white px-2.5 text-left transition-colors hover:border-[#3D8BD0] hover:bg-[#F8FAFC]"
+      className="group mr-1 flex h-8 w-[260px] items-center gap-2 rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-2.5 text-left transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)] hover:bg-[color:var(--detail-surface,#F8FAFC)]"
     >
-      <Search size={15} className="flex-shrink-0 text-[#9CA3AF] transition-colors group-hover:text-[#3D8BD0]" />
-      <span className="flex-1 truncate text-[13px] text-[#9CA3AF]">Search ServiceOps</span>
+      <Search size={15} className="flex-shrink-0 text-[color:var(--detail-text-faint,#9CA3AF)] transition-colors group-hover:text-[color:var(--detail-accent,#3D8BD0)]" />
+      <span className="flex-1 truncate text-[13px] text-[color:var(--detail-text-faint,#9CA3AF)]">Search ServiceOps</span>
       <Kbd>{isMac ? '⌘K' : 'Ctrl K'}</Kbd>
     </button>
   );
@@ -135,7 +135,7 @@ function Highlight({ text, terms }: { text: string; terms: string[] }) {
     <>
       {parts.map((p, i) =>
         safe.some((s) => new RegExp(`^${s}$`, 'i').test(p))
-          ? <mark key={i} className="rounded-[2px] bg-[#FEF3C7] px-0 text-inherit">{p}</mark>
+          ? <mark key={i} className="rounded-[2px] bg-[color:var(--detail-tag-warning-bg,#FEF3C7)] px-0 text-inherit">{p}</mark>
           : <span key={i}>{p}</span>,
       )}
     </>
@@ -150,11 +150,11 @@ function ResultRow({ hit, active, onHover, onOpen, terms }: RowProps) {
       onMouseMove={onHover}
       onClick={(e) => onOpen(e.metaKey || e.ctrlKey)}
       className={`flex w-full items-center gap-3 rounded px-3 py-2 text-left transition-colors ${
-        active ? 'bg-[#EBF5FF]' : 'hover:bg-[#F8FAFC]'
+        active ? 'bg-[color:var(--detail-pill-bg,#EBF5FF)]' : 'hover:bg-[color:var(--detail-surface,#F8FAFC)]'
       }`}
     >
       <span className={`flex size-8 flex-shrink-0 items-center justify-center rounded ${
-        active ? 'bg-white text-[#3D8BD0]' : 'bg-[#F1F5F9] text-[#7B8FA5]'
+        active ? 'bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-accent,#3D8BD0)]' : 'bg-[color:var(--detail-segment-active-bg,#F1F5F9)] text-[color:var(--detail-text-muted,#7B8FA5)]'
       }`}>
         <HitIcon icon={hit.icon} />
       </span>
@@ -162,18 +162,18 @@ function ResultRow({ hit, active, onHover, onOpen, terms }: RowProps) {
       <span className="min-w-0 flex-1">
         <span className="flex items-baseline gap-2">
           {hit.id && (
-            <span className="flex-shrink-0 rounded bg-[#e8f4fd] px-1.5 py-px font-mono text-[11px] text-[#3D8BD0]">{hit.id}</span>
+            <span className="flex-shrink-0 rounded bg-[color:var(--detail-pill-bg,#e8f4fd)] px-1.5 py-px font-mono text-[11px] text-[color:var(--detail-accent,#3D8BD0)]">{hit.id}</span>
           )}
-          <span className="truncate text-[13px] font-medium text-[#364658]">
+          <span className="truncate text-[13px] font-medium text-[color:var(--detail-text,#364658)]">
             <Highlight text={hit.title} terms={terms} />
           </span>
         </span>
-        <span className="mt-0.5 flex items-center gap-1.5 text-[12px] text-[#7B8FA5]">
+        <span className="mt-0.5 flex items-center gap-1.5 text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">
           {/* Under a "Destinations" header the type would just repeat the header. */}
           {hit.group !== 'Destinations' && <span className="flex-shrink-0">{hit.type}</span>}
           {hit.fields.filter((f) => f.value && f.value !== '—').slice(0, 3).map((f, i) => (
             <span key={f.label || i} className="flex min-w-0 items-center gap-1.5">
-              {(i > 0 || hit.group !== 'Destinations') && <span className="text-[#CBD5E1]">·</span>}
+              {(i > 0 || hit.group !== 'Destinations') && <span className="text-[color:var(--input-placeholder-color,#CBD5E1)]">·</span>}
               {f.dot && <span className="size-1.5 flex-shrink-0 rounded-full" style={{ backgroundColor: f.dot }} />}
               <span className="truncate">{f.value}</span>
             </span>
@@ -182,7 +182,7 @@ function ResultRow({ hit, active, onHover, onOpen, terms }: RowProps) {
       </span>
 
       {active && (
-        <span className="flex flex-shrink-0 items-center gap-1 text-[11px] text-[#7B8FA5]">
+        <span className="flex flex-shrink-0 items-center gap-1 text-[11px] text-[color:var(--detail-text-muted,#7B8FA5)]">
           <Kbd><CornerDownLeft size={10} /></Kbd>
         </span>
       )}
@@ -200,36 +200,36 @@ function DominantRow({ hit, reason, active, onHover, onOpen }: Omit<RowProps, 't
       onMouseMove={onHover}
       onClick={(e) => onOpen(e.metaKey || e.ctrlKey)}
       className={`mb-1 flex w-full items-center gap-3 rounded border px-3 py-2.5 text-left transition-colors ${
-        active ? 'border-[#3D8BD0] bg-[#EBF5FF]' : 'border-[#DFE5ED] bg-white hover:bg-[#F8FAFC]'
+        active ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--detail-pill-bg,#EBF5FF)]' : 'border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] hover:bg-[color:var(--detail-surface,#F8FAFC)]'
       }`}
     >
-      <span className="flex size-9 flex-shrink-0 items-center justify-center rounded bg-[#3D8BD0] text-white">
+      <span className="flex size-9 flex-shrink-0 items-center justify-center rounded bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] text-[color:var(--on-fill,#fff)]">
         <HitIcon icon={hit.icon} size={18} />
       </span>
       <span className="min-w-0 flex-1">
         <span className="flex items-center gap-2">
-          <span className="text-[13px] font-semibold text-[#364658]">
+          <span className="text-[13px] font-semibold text-[color:var(--detail-text,#364658)]">
             {reason === 'id' ? `Go to ${hit.id}` : hit.title}
           </span>
-          <span className="rounded-sm bg-[#EBF5FF] px-1.5 py-px text-[10px] font-semibold uppercase tracking-wide text-[#3D8BD0]">
+          <span className="rounded-sm bg-[color:var(--detail-pill-bg,#EBF5FF)] px-1.5 py-px text-[10px] font-semibold uppercase tracking-wide text-[color:var(--detail-accent,#3D8BD0)]">
             {reason === 'id' ? 'Exact match' : 'Top result'}
           </span>
         </span>
-        <span className="mt-0.5 block truncate text-[12px] text-[#64748B]">
+        <span className="mt-0.5 block truncate text-[12px] text-[color:var(--detail-text-secondary,#64748B)]">
           {reason === 'id' ? hit.title : hit.id ? `${hit.type} · ${hit.id}` : hit.type}
         </span>
-        <span className="mt-1 flex items-center gap-1.5 text-[12px] text-[#7B8FA5]">
+        <span className="mt-1 flex items-center gap-1.5 text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">
           <span>{hit.type}</span>
           {hit.fields.filter((f) => f.value && f.value !== '—').slice(0, 3).map((f) => (
             <span key={f.label} className="flex items-center gap-1.5">
-              <span className="text-[#CBD5E1]">·</span>
+              <span className="text-[color:var(--input-placeholder-color,#CBD5E1)]">·</span>
               {f.dot && <span className="size-1.5 rounded-full" style={{ backgroundColor: f.dot }} />}
               <span>{f.value}</span>
             </span>
           ))}
         </span>
       </span>
-      <span className="flex flex-shrink-0 items-center gap-1.5 text-[11px] text-[#7B8FA5]">
+      <span className="flex flex-shrink-0 items-center gap-1.5 text-[11px] text-[color:var(--detail-text-muted,#7B8FA5)]">
         Enter <Kbd><CornerDownLeft size={10} /></Kbd>
       </span>
     </button>
@@ -239,7 +239,7 @@ function DominantRow({ hit, reason, active, onHover, onOpen }: Omit<RowProps, 't
 function GroupHeader({ label, right }: { label: string; right?: React.ReactNode }) {
   return (
     <div className="flex items-center justify-between px-3 pb-1 pt-3">
-      <span className="text-[11px] font-semibold uppercase tracking-wide text-[#7B8FA5]">{label}</span>
+      <span className="text-[11px] font-semibold uppercase tracking-wide text-[color:var(--detail-text-muted,#7B8FA5)]">{label}</span>
       {right}
     </div>
   );
@@ -252,10 +252,10 @@ function SkeletonGroup({ label, rows = 3 }: { label: string; rows?: number }) {
       <GroupHeader label={label} />
       {Array.from({ length: rows }).map((_, i) => (
         <div key={i} className="flex items-center gap-3 px-3 py-2">
-          <div className="size-8 flex-shrink-0 animate-pulse rounded bg-[#F1F5F9]" />
+          <div className="size-8 flex-shrink-0 animate-pulse rounded bg-[color:var(--detail-segment-active-bg,#F1F5F9)]" />
           <div className="min-w-0 flex-1">
-            <div className="h-3 w-[52%] animate-pulse rounded bg-[#F1F5F9]" />
-            <div className="mt-1.5 h-2.5 w-[34%] animate-pulse rounded bg-[#F5F7FA]" />
+            <div className="h-3 w-[52%] animate-pulse rounded bg-[color:var(--detail-segment-active-bg,#F1F5F9)]" />
+            <div className="mt-1.5 h-2.5 w-[34%] animate-pulse rounded bg-[color:var(--detail-surface,#F5F7FA)]" />
           </div>
         </div>
       ))}
@@ -627,8 +627,8 @@ export function GlobalSearch({ activePage, onNavigate }: GlobalSearchProps) {
         <button
           onMouseMove={() => setActiveIdx(i)}
           onClick={() => seeAll(group)}
-          className={`flex w-full items-center gap-1.5 rounded px-3 py-1.5 text-[12px] font-medium text-[#3D8BD0] transition-colors ${
-            i === activeIdx ? 'bg-[#EBF5FF]' : 'hover:bg-[#F8FAFC]'
+          className={`flex w-full items-center gap-1.5 rounded px-3 py-1.5 text-[12px] font-medium text-[color:var(--detail-accent,#3D8BD0)] transition-colors ${
+            i === activeIdx ? 'bg-[color:var(--detail-pill-bg,#EBF5FF)]' : 'hover:bg-[color:var(--detail-surface,#F8FAFC)]'
           }`}
         >
           See all {total} in {group} <ChevronRight size={13} />
@@ -647,15 +647,15 @@ export function GlobalSearch({ activePage, onNavigate }: GlobalSearchProps) {
     if (scenario === 'total-failure') {
       return (
         <>
-          <div className="mx-3 mt-3 flex items-start gap-2.5 rounded border border-[#FED7AA] bg-[#FFF7ED] px-3 py-2.5">
-            <WifiOff size={16} className="mt-px flex-shrink-0 text-[#EA580C]" />
+          <div className="mx-3 mt-3 flex items-start gap-2.5 rounded border border-[color:var(--orange-30,#FED7AA)] bg-[color:var(--detail-tag-warning-bg,#FFF7ED)] px-3 py-2.5">
+            <WifiOff size={16} className="mt-px flex-shrink-0 text-[color:var(--orange-65,#EA580C)]" />
             <div className="min-w-0">
-              <div className="text-[13px] font-medium text-[#9A3412]">Search is unavailable</div>
-              <div className="mt-0.5 text-[12px] text-[#C2410C]">
+              <div className="text-[13px] font-medium text-[color:var(--detail-tag-warning-text,#9A3412)]">Search is unavailable</div>
+              <div className="mt-0.5 text-[12px] text-[color:var(--detail-tag-warning-text,#C2410C)]">
                 We can’t reach the search service right now. Your recent records and destinations are still here.
               </div>
             </div>
-            <button onClick={() => setScenario('normal')} className="ml-auto flex flex-shrink-0 items-center gap-1 rounded border border-[#FED7AA] bg-white px-2 py-1 text-[12px] font-medium text-[#9A3412] transition-colors hover:bg-[#FFF7ED]">
+            <button onClick={() => setScenario('normal')} className="ml-auto flex flex-shrink-0 items-center gap-1 rounded border border-[color:var(--orange-30,#FED7AA)] bg-[color:var(--page-background-color,#fff)] px-2 py-1 text-[12px] font-medium text-[color:var(--detail-tag-warning-text,#9A3412)] transition-colors hover:bg-[color:var(--detail-tag-warning-bg,#FFF7ED)]">
               <RotateCw size={12} /> Retry
             </button>
           </div>
@@ -672,17 +672,17 @@ export function GlobalSearch({ activePage, onNavigate }: GlobalSearchProps) {
         <>
           {firstTime ? (
             <>
-              <div className="mx-3 mt-3 rounded border border-[#DFE5ED] bg-[#F8FAFC] px-3 py-2.5">
-                <div className="flex items-center gap-2 text-[13px] font-medium text-[#364658]">
-                  <Sparkles size={14} className="text-[#3D8BD0]" /> Search anything in ServiceOps
+              <div className="mx-3 mt-3 rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--detail-surface,#F8FAFC)] px-3 py-2.5">
+                <div className="flex items-center gap-2 text-[13px] font-medium text-[color:var(--detail-text,#364658)]">
+                  <Sparkles size={14} className="text-[color:var(--detail-accent,#3D8BD0)]" /> Search anything in ServiceOps
                 </div>
-                <div className="mt-1 text-[12px] leading-[1.6] text-[#64748B]">
-                  Type an ID like <code className="rounded bg-white px-1 font-mono text-[11px] text-[#3D8BD0]">INC-32</code> to jump
+                <div className="mt-1 text-[12px] leading-[1.6] text-[color:var(--detail-text-secondary,#64748B)]">
+                  Type an ID like <code className="rounded bg-[color:var(--page-background-color,#fff)] px-1 font-mono text-[11px] text-[color:var(--detail-accent,#3D8BD0)]">INC-32</code> to jump
                   straight to it, or a few words from a subject, host name or person.
                 </div>
                 <div className="mt-2.5 flex flex-wrap gap-1.5">
                   {EXAMPLE_QUERIES.map((q) => (
-                    <button key={q} onClick={() => setQuery(q)} className="rounded border border-[#DFE5ED] bg-white px-2 py-1 font-mono text-[11px] text-[#364658] transition-colors hover:border-[#3D8BD0] hover:text-[#3D8BD0]">
+                    <button key={q} onClick={() => setQuery(q)} className="rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-2 py-1 font-mono text-[11px] text-[color:var(--detail-text,#364658)] transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)] hover:text-[color:var(--detail-accent,#3D8BD0)]">
                       {q}
                     </button>
                   ))}
@@ -692,8 +692,8 @@ export function GlobalSearch({ activePage, onNavigate }: GlobalSearchProps) {
               <div className="px-3 pb-1">
                 {OPERATOR_HELP.map((o) => (
                   <div key={o.token} className="flex items-baseline gap-2.5 py-1">
-                    <code className="w-[112px] flex-shrink-0 font-mono text-[11px] text-[#3D8BD0]">{o.token}</code>
-                    <span className="text-[12px] text-[#7B8FA5]">{o.desc}</span>
+                    <code className="w-[112px] flex-shrink-0 font-mono text-[11px] text-[color:var(--detail-accent,#3D8BD0)]">{o.token}</code>
+                    <span className="text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">{o.desc}</span>
                   </div>
                 ))}
               </div>
@@ -705,15 +705,15 @@ export function GlobalSearch({ activePage, onNavigate }: GlobalSearchProps) {
                   <GroupHeader
                     label="Recent searches"
                     right={
-                      <button onClick={() => { clearSearchHistory(); setQuery(' '); setQuery(''); }} className="flex items-center gap-1 text-[11px] text-[#7B8FA5] transition-colors hover:text-[#DC2626]">
+                      <button onClick={() => { clearSearchHistory(); setQuery(' '); setQuery(''); }} className="flex items-center gap-1 text-[11px] text-[color:var(--detail-text-muted,#7B8FA5)] transition-colors hover:text-[color:var(--detail-tag-danger-text,#DC2626)]">
                         <Trash2 size={11} /> Clear
                       </button>
                     }
                   />
                   <div className="flex flex-wrap gap-1.5 px-3 pb-1">
                     {queries.map((q) => (
-                      <button key={q} onClick={() => setQuery(q)} className="flex items-center gap-1.5 rounded border border-[#DFE5ED] bg-white px-2 py-1 text-[12px] text-[#364658] transition-colors hover:border-[#3D8BD0] hover:text-[#3D8BD0]">
-                        <Clock size={11} className="text-[#9CA3AF]" /> {q}
+                      <button key={q} onClick={() => setQuery(q)} className="flex items-center gap-1.5 rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-2 py-1 text-[12px] text-[color:var(--detail-text,#364658)] transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)] hover:text-[color:var(--detail-accent,#3D8BD0)]">
+                        <Clock size={11} className="text-[color:var(--detail-text-faint,#9CA3AF)]" /> {q}
                       </button>
                     ))}
                   </div>
@@ -722,7 +722,7 @@ export function GlobalSearch({ activePage, onNavigate }: GlobalSearchProps) {
               {!!recents.length && <><GroupHeader label="Recent records" />{recents.map(row)}</>}
               {!!frequents.length && (
                 <>
-                  <GroupHeader label="Frequently opened" right={<span className="text-[11px] text-[#9CA3AF]">Based on how often you open them</span>} />
+                  <GroupHeader label="Frequently opened" right={<span className="text-[11px] text-[color:var(--detail-text-faint,#9CA3AF)]">Based on how often you open them</span>} />
                   {frequents.map(row)}
                 </>
               )}
@@ -738,8 +738,8 @@ export function GlobalSearch({ activePage, onNavigate }: GlobalSearchProps) {
     if (belowThreshold) {
       return (
         <>
-          <div className="mx-3 mt-3 flex items-center gap-2 rounded bg-[#F8FAFC] px-3 py-2 text-[12px] text-[#64748B]">
-            <Info size={13} className="flex-shrink-0 text-[#9CA3AF]" />
+          <div className="mx-3 mt-3 flex items-center gap-2 rounded bg-[color:var(--detail-surface,#F8FAFC)] px-3 py-2 text-[12px] text-[color:var(--detail-text-secondary,#64748B)]">
+            <Info size={13} className="flex-shrink-0 text-[color:var(--detail-text-faint,#9CA3AF)]" />
             Searching your recents and destinations — keep typing to search all of ServiceOps.
           </div>
           {localHits.length ? (
@@ -748,7 +748,7 @@ export function GlobalSearch({ activePage, onNavigate }: GlobalSearchProps) {
               {localHits.map(row)}
             </>
           ) : (
-            <div className="px-3 py-6 text-center text-[13px] text-[#7B8FA5]">
+            <div className="px-3 py-6 text-center text-[13px] text-[color:var(--detail-text-muted,#7B8FA5)]">
               Nothing local matches “{trimmed}”. Keep typing to search everything.
             </div>
           )}
@@ -760,15 +760,15 @@ export function GlobalSearch({ activePage, onNavigate }: GlobalSearchProps) {
     if (scenario === 'no-access-results') {
       return (
         <div className="flex flex-col items-center px-6 py-10 text-center">
-          <div className="mb-3 flex size-11 items-center justify-center rounded-full bg-[#F5F7FA]">
-            <Search size={20} className="text-[#9CA3AF]" />
+          <div className="mb-3 flex size-11 items-center justify-center rounded-full bg-[color:var(--detail-surface,#F5F7FA)]">
+            <Search size={20} className="text-[color:var(--detail-text-faint,#9CA3AF)]" />
           </div>
-          <div className="text-[14px] font-medium text-[#364658]">No results you have access to.</div>
-          <div className="mt-1 max-w-[420px] text-[13px] leading-[1.6] text-[#7B8FA5]">
+          <div className="text-[14px] font-medium text-[color:var(--detail-text,#364658)]">No results you have access to.</div>
+          <div className="mt-1 max-w-[420px] text-[13px] leading-[1.6] text-[color:var(--detail-text-muted,#7B8FA5)]">
             Try a different search, or ask the owner of the record to share it with you.
           </div>
-          <button onClick={askAi} className="mt-4 inline-flex items-center gap-1.5 rounded border border-[#DFE5ED] bg-white px-3 py-1.5 text-[13px] font-medium text-[#364658] transition-colors hover:border-[#3D8BD0] hover:text-[#3D8BD0]">
-            <Sparkles size={13} className="text-[#8B5CF6]" /> Ask AI about this
+          <button onClick={askAi} className="mt-4 inline-flex items-center gap-1.5 rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-3 py-1.5 text-[13px] font-medium text-[color:var(--detail-text,#364658)] transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)] hover:text-[color:var(--detail-accent,#3D8BD0)]">
+            <Sparkles size={13} className="text-[color:var(--purple-60,#8B5CF6)]" /> Ask AI about this
           </button>
         </div>
       );
@@ -789,44 +789,44 @@ export function GlobalSearch({ activePage, onNavigate }: GlobalSearchProps) {
       return (
         <div className="px-3 py-8">
           <div className="flex flex-col items-center text-center">
-            <div className="mb-3 flex size-11 items-center justify-center rounded-full bg-[#F5F7FA]">
-              <Search size={20} className="text-[#9CA3AF]" />
+            <div className="mb-3 flex size-11 items-center justify-center rounded-full bg-[color:var(--detail-surface,#F5F7FA)]">
+              <Search size={20} className="text-[color:var(--detail-text-faint,#9CA3AF)]" />
             </div>
-            <div className="text-[14px] font-medium text-[#364658]">No results for “{trimmed}”</div>
-            <div className="mt-1 max-w-[440px] text-[13px] leading-[1.6] text-[#7B8FA5]">
+            <div className="text-[14px] font-medium text-[color:var(--detail-text,#364658)]">No results for “{trimmed}”</div>
+            <div className="mt-1 max-w-[440px] text-[13px] leading-[1.6] text-[color:var(--detail-text-muted,#7B8FA5)]">
               Check the spelling, use fewer words, or drop a filter. Global Search looks across every
               module you have access to.
             </div>
           </div>
           <div className="mx-auto mt-5 grid max-w-[520px] grid-cols-1 gap-2 sm:grid-cols-2">
-            <button onClick={askAi} className="flex items-center gap-2.5 rounded border border-[#DFE5ED] bg-white p-2.5 text-left transition-colors hover:border-[#3D8BD0]">
-              <span className="flex size-7 flex-shrink-0 items-center justify-center rounded bg-[#F3E8FF] text-[#8B5CF6]"><Sparkles size={14} /></span>
+            <button onClick={askAi} className="flex items-center gap-2.5 rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] p-2.5 text-left transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)]">
+              <span className="flex size-7 flex-shrink-0 items-center justify-center rounded bg-[color:var(--purple-10,#F3E8FF)] text-[color:var(--purple-60,#8B5CF6)]"><Sparkles size={14} /></span>
               <span className="min-w-0">
-                <span className="block text-[13px] font-medium text-[#364658]">Ask AI about this</span>
-                <span className="block truncate text-[12px] text-[#7B8FA5]">Hand “{trimmed}” to ServiceOps AI</span>
+                <span className="block text-[13px] font-medium text-[color:var(--detail-text,#364658)]">Ask AI about this</span>
+                <span className="block truncate text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">Hand “{trimmed}” to ServiceOps AI</span>
               </span>
             </button>
-            <button onClick={() => setQuery(`type:knowledge ${trimmed}`)} className="flex items-center gap-2.5 rounded border border-[#DFE5ED] bg-white p-2.5 text-left transition-colors hover:border-[#3D8BD0]">
-              <span className="flex size-7 flex-shrink-0 items-center justify-center rounded bg-[#F1F5F9] text-[#7B8FA5]"><BookOpen size={14} /></span>
+            <button onClick={() => setQuery(`type:knowledge ${trimmed}`)} className="flex items-center gap-2.5 rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] p-2.5 text-left transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)]">
+              <span className="flex size-7 flex-shrink-0 items-center justify-center rounded bg-[color:var(--detail-segment-active-bg,#F1F5F9)] text-[color:var(--detail-text-muted,#7B8FA5)]"><BookOpen size={14} /></span>
               <span className="min-w-0">
-                <span className="block text-[13px] font-medium text-[#364658]">Search Knowledge</span>
-                <span className="block truncate text-[12px] text-[#7B8FA5]">Look for an article instead</span>
+                <span className="block text-[13px] font-medium text-[color:var(--detail-text,#364658)]">Search Knowledge</span>
+                <span className="block truncate text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">Look for an article instead</span>
               </span>
             </button>
             {!result.parsed.includeArchived && (
-              <button onClick={() => setQuery(`${query} include:archived`)} className="flex items-center gap-2.5 rounded border border-[#DFE5ED] bg-white p-2.5 text-left transition-colors hover:border-[#3D8BD0]">
-                <span className="flex size-7 flex-shrink-0 items-center justify-center rounded bg-[#F1F5F9] text-[#7B8FA5]"><Clock size={14} /></span>
+              <button onClick={() => setQuery(`${query} include:archived`)} className="flex items-center gap-2.5 rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] p-2.5 text-left transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)]">
+                <span className="flex size-7 flex-shrink-0 items-center justify-center rounded bg-[color:var(--detail-segment-active-bg,#F1F5F9)] text-[color:var(--detail-text-muted,#7B8FA5)]"><Clock size={14} /></span>
                 <span className="min-w-0">
-                  <span className="block text-[13px] font-medium text-[#364658]">Include archived</span>
-                  <span className="block truncate text-[12px] text-[#7B8FA5]">Also search closed and cancelled</span>
+                  <span className="block text-[13px] font-medium text-[color:var(--detail-text,#364658)]">Include archived</span>
+                  <span className="block truncate text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">Also search closed and cancelled</span>
                 </span>
               </button>
             )}
-            <button onClick={() => { closeSearch(); toast.success(`New request — “${trimmed}”`); }} className="flex items-center gap-2.5 rounded border border-[#DFE5ED] bg-white p-2.5 text-left transition-colors hover:border-[#3D8BD0]">
-              <span className="flex size-7 flex-shrink-0 items-center justify-center rounded bg-[#EBF5FF] text-[#3D8BD0]"><Plus size={14} /></span>
+            <button onClick={() => { closeSearch(); toast.success(`New request — “${trimmed}”`); }} className="flex items-center gap-2.5 rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] p-2.5 text-left transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)]">
+              <span className="flex size-7 flex-shrink-0 items-center justify-center rounded bg-[color:var(--detail-pill-bg,#EBF5FF)] text-[color:var(--detail-accent,#3D8BD0)]"><Plus size={14} /></span>
               <span className="min-w-0">
-                <span className="block text-[13px] font-medium text-[#364658]">Create a request</span>
-                <span className="block truncate text-[12px] text-[#7B8FA5]">Start a new record with this subject</span>
+                <span className="block text-[13px] font-medium text-[color:var(--detail-text,#364658)]">Create a request</span>
+                <span className="block truncate text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">Start a new record with this subject</span>
               </span>
             </button>
           </div>
@@ -842,11 +842,11 @@ export function GlobalSearch({ activePage, onNavigate }: GlobalSearchProps) {
       return (
         <div className="px-3 py-8">
           <div className="flex flex-col items-center text-center">
-            <div className="mb-3 flex size-11 items-center justify-center rounded-full bg-[#F5F7FA]">
-              <SlidersHorizontal size={19} className="text-[#9CA3AF]" />
+            <div className="mb-3 flex size-11 items-center justify-center rounded-full bg-[color:var(--detail-surface,#F5F7FA)]">
+              <SlidersHorizontal size={19} className="text-[color:var(--detail-text-faint,#9CA3AF)]" />
             </div>
-            <div className="text-[14px] font-medium text-[#364658]">No results match these filters</div>
-            <div className="mt-1 max-w-[440px] text-[13px] leading-[1.6] text-[#7B8FA5]">
+            <div className="text-[14px] font-medium text-[color:var(--detail-text,#364658)]">No results match these filters</div>
+            <div className="mt-1 max-w-[440px] text-[13px] leading-[1.6] text-[color:var(--detail-text-muted,#7B8FA5)]">
               “{trimmed}” matched {result.total} record{result.total === 1 ? '' : 's'}, but nothing in{' '}
               {filtered.emptiedGroups.join(', ')} passes the filters you set.
             </div>
@@ -860,7 +860,7 @@ export function GlobalSearch({ activePage, onNavigate }: GlobalSearchProps) {
                   <button
                     key={`${g}:${f.fieldId}`}
                     onClick={() => setGroupFilter(g, (groupFilters[g] ?? []).filter((x) => x.fieldId !== f.fieldId), { fieldId: f.fieldId, removed: true })}
-                    className="flex items-center gap-1 rounded border border-[#3D8BD0] bg-[#EBF5FF] px-2 py-0.5 text-[12px] font-medium text-[#3D8BD0] transition-colors hover:bg-[#DBEAFE]"
+                    className="flex items-center gap-1 rounded border border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--detail-pill-bg,#EBF5FF)] px-2 py-0.5 text-[12px] font-medium text-[color:var(--detail-accent,#3D8BD0)] transition-colors hover:bg-[color:var(--neutral-lighter,#DBEAFE)]"
                   >
                     {g} · {chipLabel(field, f.values)} <X size={11} />
                   </button>
@@ -871,12 +871,12 @@ export function GlobalSearch({ activePage, onNavigate }: GlobalSearchProps) {
           <div className="mt-4 flex justify-center gap-2">
             <button
               onClick={() => { setGroupFilters({}); trackFilter({ name: 'filters_cleared' }); }}
-              className="rounded bg-[#3D8BD0] px-3 py-1.5 text-[13px] font-medium text-white transition-colors hover:bg-[#3479b5]"
+              className="rounded bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] px-3 py-1.5 text-[13px] font-medium text-[color:var(--on-fill,#fff)] transition-colors hover:bg-[color:var(--primary-button-hover-bg,#3479b5)] hover:[--on-fill:var(--primary-button-text,#fff)]"
             >
               Clear all filters
             </button>
-            <button onClick={askAi} className="inline-flex items-center gap-1.5 rounded border border-[#DFE5ED] bg-white px-3 py-1.5 text-[13px] font-medium text-[#364658] transition-colors hover:border-[#3D8BD0]">
-              <Sparkles size={13} className="text-[#8B5CF6]" /> Ask AI about this
+            <button onClick={askAi} className="inline-flex items-center gap-1.5 rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-3 py-1.5 text-[13px] font-medium text-[color:var(--detail-text,#364658)] transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)]">
+              <Sparkles size={13} className="text-[color:var(--purple-60,#8B5CF6)]" /> Ask AI about this
             </button>
           </div>
         </div>
@@ -890,12 +890,12 @@ export function GlobalSearch({ activePage, onNavigate }: GlobalSearchProps) {
       <>
         {/* §15 — a very broad query says so out loud rather than truncating in silence. */}
         {result.capped && !anyActive(groupFilters) && (
-          <div className="mx-3 mt-3 flex flex-wrap items-center gap-2 rounded border border-[#DFE5ED] bg-[#F8FAFC] px-3 py-2 text-[12px] text-[#64748B]">
-            <Info size={13} className="flex-shrink-0 text-[#9CA3AF]" />
-            <span>Showing the top {totalShown} of <span className="font-semibold text-[#364658]">{result.total}</span> results — add a filter to narrow it down.</span>
+          <div className="mx-3 mt-3 flex flex-wrap items-center gap-2 rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--detail-surface,#F8FAFC)] px-3 py-2 text-[12px] text-[color:var(--detail-text-secondary,#64748B)]">
+            <Info size={13} className="flex-shrink-0 text-[color:var(--detail-text-faint,#9CA3AF)]" />
+            <span>Showing the top {totalShown} of <span className="font-semibold text-[color:var(--detail-text,#364658)]">{result.total}</span> results — add a filter to narrow it down.</span>
             <span className="ml-auto flex gap-1.5">
-              {!result.parsed.types.length && <button onClick={() => setQuery(`type:incident ${query}`)} className="rounded border border-[#DFE5ED] bg-white px-1.5 py-0.5 font-mono text-[11px] text-[#3D8BD0] transition-colors hover:border-[#3D8BD0]">type:incident</button>}
-              {!result.parsed.assignees.length && <button onClick={() => setQuery(`${query} assignee:me`)} className="rounded border border-[#DFE5ED] bg-white px-1.5 py-0.5 font-mono text-[11px] text-[#3D8BD0] transition-colors hover:border-[#3D8BD0]">assignee:me</button>}
+              {!result.parsed.types.length && <button onClick={() => setQuery(`type:incident ${query}`)} className="rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-1.5 py-0.5 font-mono text-[11px] text-[color:var(--detail-accent,#3D8BD0)] transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)]">type:incident</button>}
+              {!result.parsed.assignees.length && <button onClick={() => setQuery(`${query} assignee:me`)} className="rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-1.5 py-0.5 font-mono text-[11px] text-[color:var(--detail-accent,#3D8BD0)] transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)]">assignee:me</button>}
             </span>
           </div>
         )}
@@ -903,12 +903,12 @@ export function GlobalSearch({ activePage, onNavigate }: GlobalSearchProps) {
         {/* §26 — one group failing degrades that group only. The wording follows whether the
             group was being filtered, since "couldn't be filtered" is the more useful fact. */}
         {failedGroups.map((g) => (
-          <div key={g} className="mx-3 mt-3 flex items-center gap-2.5 rounded border border-[#FED7AA] bg-[#FFF7ED] px-3 py-2 text-[12px]">
-            <AlertTriangle size={14} className="flex-shrink-0 text-[#EA580C]" />
-            <span className="text-[#9A3412]">
+          <div key={g} className="mx-3 mt-3 flex items-center gap-2.5 rounded border border-[color:var(--orange-30,#FED7AA)] bg-[color:var(--detail-tag-warning-bg,#FFF7ED)] px-3 py-2 text-[12px]">
+            <AlertTriangle size={14} className="flex-shrink-0 text-[color:var(--orange-65,#EA580C)]" />
+            <span className="text-[color:var(--detail-tag-warning-text,#9A3412)]">
               <span className="font-medium">{g}</span> couldn’t be {activeCount(groupFilters[g]) ? 'filtered' : 'searched'}.
             </span>
-            <button onClick={() => { setFailedGroups([]); setScenario('normal'); }} className="ml-auto flex items-center gap-1 rounded border border-[#FED7AA] bg-white px-2 py-0.5 font-medium text-[#9A3412] transition-colors hover:bg-[#FFF7ED]">
+            <button onClick={() => { setFailedGroups([]); setScenario('normal'); }} className="ml-auto flex items-center gap-1 rounded border border-[color:var(--orange-30,#FED7AA)] bg-[color:var(--page-background-color,#fff)] px-2 py-0.5 font-medium text-[color:var(--detail-tag-warning-text,#9A3412)] transition-colors hover:bg-[color:var(--detail-tag-warning-bg,#FFF7ED)]">
               <RotateCw size={11} /> Retry
             </button>
           </div>
@@ -952,14 +952,14 @@ export function GlobalSearch({ activePage, onNavigate }: GlobalSearchProps) {
                         }}
                         aria-expanded={openFilterGroup === g.group}
                         className={`flex items-center gap-1 rounded px-1.5 py-0.5 text-[11px] font-medium transition-colors ${
-                          n ? 'bg-[#EBF5FF] text-[#3D8BD0]' : 'text-[#7B8FA5] hover:bg-[#F3F4F6]'
+                          n ? 'bg-[color:var(--detail-pill-bg,#EBF5FF)] text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text-muted,#7B8FA5)] hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)]'
                         }`}
                       >
                         <SlidersHorizontal size={11} />
                         {n ? `${n} filter${n === 1 ? '' : 's'}` : 'Filter'}
                       </button>
                     )}
-                    <span className="text-[11px] text-[#9CA3AF]">
+                    <span className="text-[11px] text-[color:var(--detail-text-faint,#9CA3AF)]">
                       {n && raw ? `${g.total} of ${raw.total}` : g.total}
                     </span>
                   </span>
@@ -976,14 +976,14 @@ export function GlobalSearch({ activePage, onNavigate }: GlobalSearchProps) {
                 />
               )}
               {g.total === 0 ? (
-                <div className="mx-3 mb-1 flex flex-wrap items-center gap-2 rounded bg-[#F8FAFC] px-3 py-2 text-[12px] text-[#64748B]">
-                  <SlidersHorizontal size={12} className="flex-shrink-0 text-[#9CA3AF]" />
+                <div className="mx-3 mb-1 flex flex-wrap items-center gap-2 rounded bg-[color:var(--detail-surface,#F8FAFC)] px-3 py-2 text-[12px] text-[color:var(--detail-text-secondary,#64748B)]">
+                  <SlidersHorizontal size={12} className="flex-shrink-0 text-[color:var(--detail-text-faint,#9CA3AF)]" />
                   <span>
                     None of the {raw?.total ?? 0} {g.group} match{(raw?.total ?? 0) === 1 ? 'es' : ''} these filters.
                   </span>
                   <button
                     onClick={() => setGroupFilter(g.group, [], { cleared: true })}
-                    className="ml-auto font-medium text-[#3D8BD0] hover:underline"
+                    className="ml-auto font-medium text-[color:var(--page-link-color,#3D8BD0)] hover:underline"
                   >
                     Clear {g.group} filters
                   </button>
@@ -1006,7 +1006,7 @@ export function GlobalSearch({ activePage, onNavigate }: GlobalSearchProps) {
 
   return (
     <div
-      className="fixed inset-0 z-[11000] flex items-start justify-center bg-[#0F172A]/40 px-4 pt-[10vh]"
+      className="fixed inset-0 z-[11000] flex items-start justify-center bg-[color:var(--tooltip-background-color,#0F172A)]/40 px-4 pt-[10vh]"
       onMouseDown={(e) => { if (e.target === e.currentTarget) closeSearch(); }}
     >
       <div
@@ -1014,11 +1014,11 @@ export function GlobalSearch({ activePage, onNavigate }: GlobalSearchProps) {
         aria-expanded
         aria-haspopup="listbox"
         aria-label="Search ServiceOps"
-        className="flex max-h-[76vh] w-full max-w-[720px] flex-col overflow-hidden rounded-xl border border-[#DFE5ED] bg-white shadow-[0_16px_48px_rgba(15,23,42,0.18)]"
+        className="flex max-h-[76vh] w-full max-w-[720px] flex-col overflow-hidden rounded-xl border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] shadow-[0_16px_48px_rgba(15,23,42,0.18)]"
       >
         {/* Input */}
-        <div className="flex items-center gap-2.5 border-b border-[#EEF2F6] px-4 py-3">
-          <Search size={17} className="flex-shrink-0 text-[#9CA3AF]" />
+        <div className="flex items-center gap-2.5 border-b border-[color:var(--detail-border-soft,#EEF2F6)] px-4 py-3">
+          <Search size={17} className="flex-shrink-0 text-[color:var(--detail-text-faint,#9CA3AF)]" />
           <input
             ref={inputRef}
             value={query}
@@ -1029,15 +1029,15 @@ export function GlobalSearch({ activePage, onNavigate }: GlobalSearchProps) {
             placeholder="Search requests, assets, people, settings…"
             aria-autocomplete="list"
             aria-controls="global-search-results"
-            className="min-w-0 flex-1 bg-transparent text-[15px] text-[#364658] placeholder:text-[#9CA3AF] focus:outline-none"
+            className="min-w-0 flex-1 bg-transparent text-[15px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:outline-none"
           />
-          {loading && <span className="size-3.5 flex-shrink-0 animate-spin rounded-full border-2 border-[#DFE5ED] border-t-[#3D8BD0]" />}
+          {loading && <span className="size-3.5 flex-shrink-0 animate-spin rounded-full border-2 border-[color:var(--detail-border,#DFE5ED)] border-t-[color:var(--detail-accent,#3D8BD0)]" />}
           {query && (
-            <button onClick={() => { setQuery(''); inputRef.current?.focus(); }} className="flex size-6 flex-shrink-0 items-center justify-center rounded text-[#9CA3AF] transition-colors hover:bg-[#F3F4F6] hover:text-[#364658]">
+            <button onClick={() => { setQuery(''); inputRef.current?.focus(); }} className="flex size-6 flex-shrink-0 items-center justify-center rounded text-[color:var(--detail-text-faint,#9CA3AF)] transition-colors hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)] hover:text-[color:var(--detail-text,#364658)]">
               <X size={14} />
             </button>
           )}
-          <button onClick={closeSearch} className="flex flex-shrink-0 items-center gap-1 rounded px-1.5 py-1 text-[11px] text-[#9CA3AF] transition-colors hover:bg-[#F3F4F6]">
+          <button onClick={closeSearch} className="flex flex-shrink-0 items-center gap-1 rounded px-1.5 py-1 text-[11px] text-[color:var(--detail-text-faint,#9CA3AF)] transition-colors hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)]">
             <Kbd>Esc</Kbd>
           </button>
         </div>
@@ -1045,13 +1045,13 @@ export function GlobalSearch({ activePage, onNavigate }: GlobalSearchProps) {
         {/* Scope + operator chips. Global is always the default — search never silently narrows
             itself to the module you happen to be standing in. */}
         {(scopeLabel || result?.parsed.chips.length || restored) && (
-          <div className="flex flex-wrap items-center gap-1.5 border-b border-[#EEF2F6] px-4 py-2">
+          <div className="flex flex-wrap items-center gap-1.5 border-b border-[color:var(--detail-border-soft,#EEF2F6)] px-4 py-2">
             {scopeLabel && (
               <>
                 <button
                   onClick={() => setScopeLocked(false)}
                   className={`rounded px-2 py-0.5 text-[12px] font-medium transition-colors ${
-                    !scopeLocked ? 'bg-[#EBF5FF] text-[#3D8BD0]' : 'text-[#7B8FA5] hover:bg-[#F3F4F6]'
+                    !scopeLocked ? 'bg-[color:var(--detail-pill-bg,#EBF5FF)] text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text-muted,#7B8FA5)] hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)]'
                   }`}
                 >
                   Global
@@ -1059,26 +1059,26 @@ export function GlobalSearch({ activePage, onNavigate }: GlobalSearchProps) {
                 <button
                   onClick={() => setScopeLocked(true)}
                   className={`flex items-center gap-1 rounded px-2 py-0.5 text-[12px] font-medium transition-colors ${
-                    scopeLocked ? 'bg-[#EBF5FF] text-[#3D8BD0]' : 'text-[#7B8FA5] hover:bg-[#F3F4F6]'
+                    scopeLocked ? 'bg-[color:var(--detail-pill-bg,#EBF5FF)] text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text-muted,#7B8FA5)] hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)]'
                   }`}
                 >
                   {scopeLabel}
                   {scopeLocked && <X size={11} onClick={(e) => { e.stopPropagation(); setScopeLocked(false); }} />}
                 </button>
-                {(result?.parsed.chips.length || restored) ? <span className="h-3 w-px bg-[#E5E7EB]" /> : null}
+                {(result?.parsed.chips.length || restored) ? <span className="h-3 w-px bg-[color:var(--neutral-lighter,#E5E7EB)]" /> : null}
               </>
             )}
             {result?.parsed.chips.map((c) => (
               <button
                 key={c.raw}
                 onClick={() => setQuery(query.replace(c.raw, '').replace(/\s+/g, ' ').trim())}
-                className="flex items-center gap-1 rounded bg-[#F1F5F9] px-2 py-0.5 text-[12px] text-[#364658] transition-colors hover:bg-[#E2E8F0]"
+                className="flex items-center gap-1 rounded bg-[color:var(--detail-segment-active-bg,#F1F5F9)] px-2 py-0.5 text-[12px] text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--neutral-lighter,#E2E8F0)]"
               >
-                {c.label} <X size={11} className="text-[#7B8FA5]" />
+                {c.label} <X size={11} className="text-[color:var(--detail-text-muted,#7B8FA5)]" />
               </button>
             ))}
             {restored && (
-              <span className="ml-auto flex items-center gap-1 text-[11px] text-[#7B8FA5]">
+              <span className="ml-auto flex items-center gap-1 text-[11px] text-[color:var(--detail-text-muted,#7B8FA5)]">
                 <Clock size={11} /> Restored your last search
               </span>
             )}
@@ -1087,9 +1087,9 @@ export function GlobalSearch({ activePage, onNavigate }: GlobalSearchProps) {
 
         {/* Operator autocomplete */}
         {!!suggestions.length && (
-          <div className="border-b border-[#EEF2F6] bg-[#F8FAFC] px-4 py-2">
+          <div className="border-b border-[color:var(--detail-border-soft,#EEF2F6)] bg-[color:var(--detail-surface,#F8FAFC)] px-4 py-2">
             <div className="flex flex-wrap items-center gap-1.5">
-              <span className="text-[11px] text-[#9CA3AF]">Filters</span>
+              <span className="text-[11px] text-[color:var(--detail-text-faint,#9CA3AF)]">Filters</span>
               {suggestions.map((s, i) => (
                 <button
                   key={s.insert}
@@ -1099,7 +1099,7 @@ export function GlobalSearch({ activePage, onNavigate }: GlobalSearchProps) {
                     setQuery(parts.join(' '));
                     inputRef.current?.focus();
                   }}
-                  className="flex items-center gap-1.5 rounded border border-[#DFE5ED] bg-white px-2 py-0.5 font-mono text-[11px] text-[#3D8BD0] transition-colors hover:border-[#3D8BD0]"
+                  className="flex items-center gap-1.5 rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-2 py-0.5 font-mono text-[11px] text-[color:var(--detail-accent,#3D8BD0)] transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)]"
                 >
                   {s.label}
                   {i === 0 && <Kbd>Tab</Kbd>}
@@ -1121,14 +1121,14 @@ export function GlobalSearch({ activePage, onNavigate }: GlobalSearchProps) {
         </div>
 
         {/* Footer */}
-        <div className="flex items-center gap-3 border-t border-[#EEF2F6] bg-[#FCFDFE] px-4 py-2 text-[11px] text-[#7B8FA5]">
+        <div className="flex items-center gap-3 border-t border-[color:var(--detail-border-soft,#EEF2F6)] bg-[color:var(--detail-surface,#FCFDFE)] px-4 py-2 text-[11px] text-[color:var(--detail-text-muted,#7B8FA5)]">
           <span className="flex items-center gap-1"><Kbd><ArrowUp size={9} /></Kbd><Kbd><ArrowDown size={9} /></Kbd> navigate</span>
           <span className="flex items-center gap-1"><Kbd><CornerDownLeft size={9} /></Kbd> open</span>
           <span className="hidden items-center gap-1 sm:flex"><Kbd>{MOD}</Kbd><Kbd><CornerDownLeft size={9} /></Kbd> new tab</span>
           <span className="flex items-center gap-1"><Kbd>Esc</Kbd> close</span>
 
           {trimmed && !belowThreshold && (
-            <button onClick={askAi} className="ml-auto flex items-center gap-1.5 rounded px-2 py-1 font-medium text-[#8B5CF6] transition-colors hover:bg-[#F3E8FF]">
+            <button onClick={askAi} className="ml-auto flex items-center gap-1.5 rounded px-2 py-1 font-medium text-[color:var(--purple-60,#8B5CF6)] transition-colors hover:bg-[color:var(--purple-10,#F3E8FF)]">
               <Sparkles size={12} /> Ask AI about this
             </button>
           )}
@@ -1139,7 +1139,7 @@ export function GlobalSearch({ activePage, onNavigate }: GlobalSearchProps) {
               onClick={() => setShowDemo((v) => !v)}
               title="Prototype state switcher"
               className={`flex items-center gap-1 rounded px-2 py-1 transition-colors ${
-                scenario !== 'normal' || role !== 'technician' ? 'bg-[#FEF3C7] text-[#92400E]' : 'text-[#9CA3AF] hover:bg-[#F3F4F6]'
+                scenario !== 'normal' || role !== 'technician' ? 'bg-[color:var(--detail-tag-warning-bg,#FEF3C7)] text-[color:var(--detail-tag-warning-text,#92400E)]' : 'text-[color:var(--detail-text-faint,#9CA3AF)] hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)]'
               }`}
             >
               <FlaskConical size={12} />
@@ -1148,58 +1148,58 @@ export function GlobalSearch({ activePage, onNavigate }: GlobalSearchProps) {
             {showDemo && (
               <>
                 <div className="fixed inset-0 z-40" onClick={() => setShowDemo(false)} />
-                <div className="absolute bottom-full right-0 z-50 mb-2 w-[300px] rounded-lg border border-[#DFE5ED] bg-white py-1.5 shadow-lg">
-                  <div className="px-3 pb-1 pt-1.5 text-[10px] font-semibold uppercase tracking-wide text-[#9CA3AF]">Role</div>
+                <div className="absolute bottom-full right-0 z-50 mb-2 w-[300px] rounded-lg border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--dropdown-background,#fff)] py-1.5 shadow-lg">
+                  <div className="px-3 pb-1 pt-1.5 text-[10px] font-semibold uppercase tracking-wide text-[color:var(--detail-text-faint,#9CA3AF)]">Role</div>
                   {ROLES.map((r) => (
                     <button
                       key={r.id}
                       onClick={() => { setSearchRole(r.id); setShowDemo(false); if (r.id === 'none') closeSearch(); }}
-                      className={`block w-full px-3 py-1.5 text-left transition-colors ${role === r.id ? 'bg-[#F5FAFF]' : 'hover:bg-[#F9FAFB]'}`}
+                      className={`block w-full px-3 py-1.5 text-left transition-colors ${role === r.id ? 'bg-[color:var(--detail-surface,#F5FAFF)]' : 'hover:bg-[color:var(--detail-surface,#F9FAFB)]'}`}
                     >
-                      <span className={`block text-[12px] font-medium ${role === r.id ? 'text-[#3D8BD0]' : 'text-[#364658]'}`}>{r.label}</span>
-                      <span className="block text-[11px] text-[#7B8FA5]">{r.desc}</span>
+                      <span className={`block text-[12px] font-medium ${role === r.id ? 'text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text,#364658)]'}`}>{r.label}</span>
+                      <span className="block text-[11px] text-[color:var(--detail-text-muted,#7B8FA5)]">{r.desc}</span>
                     </button>
                   ))}
-                  <div className="mt-1 border-t border-[#F0F2F5] px-3 pb-1 pt-2 text-[10px] font-semibold uppercase tracking-wide text-[#9CA3AF]">Scenario</div>
+                  <div className="mt-1 border-t border-[color:var(--detail-border-soft,#F0F2F5)] px-3 pb-1 pt-2 text-[10px] font-semibold uppercase tracking-wide text-[color:var(--detail-text-faint,#9CA3AF)]">Scenario</div>
                   {SCENARIOS.map((s) => (
                     <button
                       key={s.id}
                       onClick={() => { setScenario(s.id); setShowDemo(false); }}
-                      className={`block w-full px-3 py-1.5 text-left transition-colors ${scenario === s.id ? 'bg-[#F5FAFF]' : 'hover:bg-[#F9FAFB]'}`}
+                      className={`block w-full px-3 py-1.5 text-left transition-colors ${scenario === s.id ? 'bg-[color:var(--detail-surface,#F5FAFF)]' : 'hover:bg-[color:var(--detail-surface,#F9FAFB)]'}`}
                     >
-                      <span className={`block text-[12px] font-medium ${scenario === s.id ? 'text-[#3D8BD0]' : 'text-[#364658]'}`}>{s.label}</span>
-                      <span className="block text-[11px] text-[#7B8FA5]">{s.desc}</span>
+                      <span className={`block text-[12px] font-medium ${scenario === s.id ? 'text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text,#364658)]'}`}>{s.label}</span>
+                      <span className="block text-[11px] text-[color:var(--detail-text-muted,#7B8FA5)]">{s.desc}</span>
                     </button>
                   ))}
                   {/* The filter analytics the brief asks to instrument. A real build ships these
                       to a collector; here they are readable so the events can be verified. */}
-                  <div className="mt-1 border-t border-[#F0F2F5] pt-1">
+                  <div className="mt-1 border-t border-[color:var(--detail-border-soft,#F0F2F5)] pt-1">
                     <button
                       onClick={() => setShowAnalytics((v) => !v)}
-                      className="flex w-full items-center gap-1.5 px-3 py-1.5 text-left text-[12px] font-medium text-[#364658] transition-colors hover:bg-[#F9FAFB]"
+                      className="flex w-full items-center gap-1.5 px-3 py-1.5 text-left text-[12px] font-medium text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F9FAFB)]"
                     >
-                      <BarChart3 size={12} className="text-[#7B8FA5]" />
+                      <BarChart3 size={12} className="text-[color:var(--detail-text-muted,#7B8FA5)]" />
                       Filter analytics
-                      <ChevronRight size={12} className={`ml-auto text-[#9CA3AF] transition-transform ${showAnalytics ? 'rotate-90' : ''}`} />
+                      <ChevronRight size={12} className={`ml-auto text-[color:var(--detail-text-faint,#9CA3AF)] transition-transform ${showAnalytics ? 'rotate-90' : ''}`} />
                     </button>
                     {showAnalytics && (() => {
                       const a = filterAnalytics();
-                      if (!a.totals.length) return <div className="px-3 pb-2 text-[11px] text-[#9CA3AF]">No filter events yet — apply a filter.</div>;
+                      if (!a.totals.length) return <div className="px-3 pb-2 text-[11px] text-[color:var(--detail-text-faint,#9CA3AF)]">No filter events yet — apply a filter.</div>;
                       return (
                         <div className="px-3 pb-2">
                           {a.totals.map(([name, n]) => (
                             <div key={name} className="flex justify-between py-px text-[11px]">
-                              <span className="text-[#7B8FA5]">{name.replace(/_/g, ' ')}</span>
-                              <span className="font-semibold text-[#364658]">{n}</span>
+                              <span className="text-[color:var(--detail-text-muted,#7B8FA5)]">{name.replace(/_/g, ' ')}</span>
+                              <span className="font-semibold text-[color:var(--detail-text,#364658)]">{n}</span>
                             </div>
                           ))}
                           {!!a.topFields.length && (
                             <>
-                              <div className="mt-1.5 text-[10px] font-semibold uppercase tracking-wide text-[#9CA3AF]">Most-used filters</div>
+                              <div className="mt-1.5 text-[10px] font-semibold uppercase tracking-wide text-[color:var(--detail-text-faint,#9CA3AF)]">Most-used filters</div>
                               {a.topFields.map(([k, n]) => (
                                 <div key={k} className="flex justify-between py-px text-[11px]">
-                                  <span className="truncate text-[#7B8FA5]">{k}</span>
-                                  <span className="ml-2 font-semibold text-[#364658]">{n}</span>
+                                  <span className="truncate text-[color:var(--detail-text-muted,#7B8FA5)]">{k}</span>
+                                  <span className="ml-2 font-semibold text-[color:var(--detail-text,#364658)]">{n}</span>
                                 </div>
                               ))}
                             </>

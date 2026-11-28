@@ -99,17 +99,17 @@ export function dateRange(value: string, now = new Date()): { from: Date; to: Da
 // ── Shared option sets ─────────────────────────────────────────────────────
 
 const PRIORITY_DOTS: Record<string, string> = {
-  Urgent: '#EF4444', High: '#EF4444', P1: '#EF4444',
-  Medium: '#F59E0B', P2: '#F59E0B',
-  Low: '#22C55E', P3: '#3D8BD0', P4: '#22C55E',
+  Urgent: 'var(--red-60,#EF4444)', High: 'var(--red-60,#EF4444)', P1: 'var(--red-60,#EF4444)',
+  Medium: 'var(--yellow-60,#F59E0B)', P2: 'var(--yellow-60,#F59E0B)',
+  Low: 'var(--green-50,#22C55E)', P3: 'var(--detail-accent,#3D8BD0)', P4: 'var(--green-50,#22C55E)',
 };
 const SEVERITY_DOTS: Record<string, string> = {
-  Critical: '#DC2626', Important: '#EA580C', High: '#EA580C',
-  Moderate: '#F59E0B', Medium: '#F59E0B', Low: '#22C55E', Unspecified: '#94A3B8',
+  Critical: 'var(--red-60,#DC2626)', Important: 'var(--orange-65,#EA580C)', High: 'var(--orange-65,#EA580C)',
+  Moderate: 'var(--yellow-60,#F59E0B)', Medium: 'var(--yellow-60,#F59E0B)', Low: 'var(--green-50,#22C55E)', Unspecified: '#94A3B8',
 };
 const REQ_STATUS_DOTS: Record<string, string> = {
-  Open: '#3D8BD0', 'In Progress': '#F59E0B', Pending: '#F59E0B',
-  Completed: '#22C55E', Resolved: '#22C55E', Closed: '#94A3B8', Cancelled: '#94A3B8',
+  Open: 'var(--blue-40,#3D8BD0)', 'In Progress': 'var(--yellow-60,#F59E0B)', Pending: 'var(--yellow-60,#F59E0B)',
+  Completed: 'var(--green-50,#22C55E)', Resolved: 'var(--green-50,#22C55E)', Closed: '#94A3B8', Cancelled: '#94A3B8',
 };
 
 /* A ticket's "Due By Status" is the derived column the Requests list shows, not a stored field —
@@ -171,7 +171,7 @@ export const FILTER_SETS: Partial<Record<SearchGroup, GroupFilterSet>> = {
       assigneeField,
       requesterField,
       createdField,
-      { id: 'dueByStatus', label: 'Due By Status', kind: 'select', section: 'common', options: ['Overdue', 'Due today', 'On track', 'Closed'], dots: { Overdue: '#EF4444', 'Due today': '#F59E0B', 'On track': '#22C55E', Closed: '#94A3B8' }, get: dueByStatus },
+      { id: 'dueByStatus', label: 'Due By Status', kind: 'select', section: 'common', options: ['Overdue', 'Due today', 'On track', 'Closed'], dots: { Overdue: 'var(--red-60,#EF4444)', 'Due today': 'var(--yellow-60,#F59E0B)', 'On track': 'var(--green-50,#22C55E)', Closed: '#94A3B8' }, get: dueByStatus },
       { id: 'recordType', label: 'Request Type', kind: 'select', section: 'module', options: ['Incident', 'Service Request'], get: (h) => str(h.type) },
       ...customFields,
     ],
@@ -247,7 +247,7 @@ export const FILTER_SETS: Partial<Record<SearchGroup, GroupFilterSet>> = {
       { id: 'usedBy', label: 'Used By', kind: 'person', section: 'common', get: (h) => person(h.data?.usedBy) },
       { id: 'managedBy', label: 'Managed By', kind: 'person', section: 'common', get: (h) => person(h.data?.managedBy) },
       { id: 'managedByGroup', label: 'Managed By Group', kind: 'select', section: 'module', get: (h) => str(h.data?.managedByGroup) },
-      { id: 'health', label: 'System Health', kind: 'select', section: 'module', options: ['Healthy', 'Warning', 'Critical'], dots: { Healthy: '#22C55E', Warning: '#F59E0B', Critical: '#EF4444' }, get: (h) => str(h.data?.systemHealth) },
+      { id: 'health', label: 'System Health', kind: 'select', section: 'module', options: ['Healthy', 'Warning', 'Critical'], dots: { Healthy: 'var(--green-50,#22C55E)', Warning: 'var(--yellow-60,#F59E0B)', Critical: 'var(--red-60,#EF4444)' }, get: (h) => str(h.data?.systemHealth) },
       { id: 'remoteOffice', label: 'Remote Office', kind: 'select', section: 'module', get: (h) => str(h.data?.remoteOffice) },
     ],
   },
@@ -269,7 +269,7 @@ export const FILTER_SETS: Partial<Record<SearchGroup, GroupFilterSet>> = {
     tier1: ['severity', 'exploitStatus', 'patchAvailability', 'category', 'published'],
     fields: [
       { id: 'severity', label: 'Severity', kind: 'select', section: 'common', options: ['Critical', 'High', 'Medium', 'Low'], dots: SEVERITY_DOTS, get: (h) => str(h.data?.severity) },
-      { id: 'exploitStatus', label: 'Exploit Status', kind: 'select', section: 'module', options: ['Yes', 'No'], dots: { Yes: '#DC2626', No: '#94A3B8' }, get: (h) => (h.data?.exploitStatus ? str(h.data.exploitStatus) : h.data?.exploitedCves ? [h.data.exploitedCves.length ? 'Yes' : 'No'] : []) },
+      { id: 'exploitStatus', label: 'Exploit Status', kind: 'select', section: 'module', options: ['Yes', 'No'], dots: { Yes: 'var(--red-60,#DC2626)', No: '#94A3B8' }, get: (h) => (h.data?.exploitStatus ? str(h.data.exploitStatus) : h.data?.exploitedCves ? [h.data.exploitedCves.length ? 'Yes' : 'No'] : []) },
       { id: 'patchAvailability', label: 'Patch Availability', kind: 'select', section: 'module', options: ['Yes', 'No'], get: (h) => str(h.data?.patchAvailability) },
       { id: 'category', label: 'Category', kind: 'select', section: 'module', get: (h) => str(h.data?.category) },
       { id: 'published', label: 'Published Date', kind: 'date', section: 'common', get: (h) => dateVal(h.data?.publishedDate) },

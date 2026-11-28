@@ -1,4 +1,4 @@
-/* VENDORED from the upstream prototype (ronak-patel-motadata/ServiceOps-Ticket-Detail-, Oct 2026 sync).
+/* VENDORED from the upstream prototype (ronak-patel-motadata/ServiceOps-Ticket-Detail-, refreshed to f8e6271 on 27 Nov 2026).
    Used ONLY by the detail pages and listings brought in from upstream — this project's own detail
    pages keep their own version in ../. Do not edit to change our pages; edit ../ instead. */
 import { useEffect, useRef, useState } from 'react';
@@ -184,7 +184,7 @@ export function activeIssuesFor(name: string): ActiveIssues {
 /* -------------------- Hover-card details (deterministic mock) -------------------- */
 const HOVER_OWNERS = ['Tabrez Khan', 'Rohan Mehta', 'Neha Rao', 'Farah Shah', 'Vikram S.'];
 const HOVER_DEPTS = ['IT Operations', 'Finance', 'Engineering', 'HR', 'Sales'];
-const DOT = { green: '#22A06B', amber: '#F59E0B', red: '#EF4444', gray: '#9CA3AF' };
+const DOT = { green: 'var(--green-60,#22A06B)', amber: 'var(--yellow-60,#F59E0B)', red: 'var(--red-60,#EF4444)', gray: '#9CA3AF' };
 interface HoverRow { label: string; value: string; dot?: string }
 function hoverRowsFor(label: string, type: RelType): { id: string; rows: HoverRow[] } {
   const h = hash(label);
@@ -262,7 +262,7 @@ function CenterNode({ id, data }: NodeProps) {
   return (
     <div className="relative group">
       <div
-        className="flex items-center justify-center bg-[#3D8BD0] text-white shadow-lg"
+        className="flex items-center justify-center bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] text-[color:var(--on-fill,#fff)] shadow-lg"
         style={{ width: s, height: s, borderRadius: s / 4, boxShadow: `0 0 0 ${Math.round(s / 12)}px rgba(61,139,208,0.15), 0 10px 15px -3px rgba(0,0,0,0.1)` }}
       >
         <Monitor size={Math.round(s * 0.42)} />
@@ -272,14 +272,14 @@ function CenterNode({ id, data }: NodeProps) {
         <button
           onClick={(e) => { e.stopPropagation(); d.onAddRel?.(id); }}
           title="Add Relationship"
-          className="nodrag absolute -bottom-1 -right-1 flex size-5 cursor-pointer items-center justify-center rounded-full bg-white text-[#3D8BD0] shadow-sm ring-2 ring-[#3D8BD0] opacity-0 transition-opacity group-hover:opacity-100 hover:bg-[#EAF2FB]"
+          className="nodrag absolute -bottom-1 -right-1 flex size-5 cursor-pointer items-center justify-center rounded-full bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-accent,#3D8BD0)] shadow-sm ring-2 ring-[color:var(--detail-accent,#3D8BD0)] opacity-0 transition-opacity group-hover:opacity-100 hover:bg-[color:var(--detail-pill-bg,#EAF2FB)]"
         >
           <Plus size={13} strokeWidth={2.75} />
         </button>
       )}
       <div className="absolute top-full left-1/2 -translate-x-1/2 mt-1.5 w-[190px] text-center pointer-events-none">
-        <div className="text-[13px] font-semibold text-[#364658] truncate">{d.name}</div>
-        {d.id ? <div className="text-[11px] text-[#7B8FA5] truncate">{d.id}</div> : null}
+        <div className="text-[13px] font-semibold text-[color:var(--detail-text,#364658)] truncate">{d.name}</div>
+        {d.id ? <div className="text-[11px] text-[color:var(--detail-text-muted,#7B8FA5)] truncate">{d.id}</div> : null}
       </div>
       <Handle type="source" position={Position.Top} className={hiddenHandle} isConnectable={false} />
       <Handle type="target" position={Position.Bottom} className={hiddenHandle} isConnectable={false} />
@@ -297,10 +297,10 @@ function ItemNode({ id, data }: NodeProps) {
   const compact = useStore((s) => s.transform[2] < 0.45);
   // Assets with OPEN linked Request/Problem/Change records fill SOLID RED (any zoom).
   const nodeStyle = d.hasIssues
-    ? { backgroundColor: '#EF4444', borderColor: '#DC2626', color: '#FFFFFF', boxShadow: '0 0 0 4px rgba(239,68,68,0.15)' }
+    ? { backgroundColor: 'var(--red-60-fill,#EF4444)', borderColor: 'var(--red-60,#DC2626)', color: '#FFFFFF', boxShadow: '0 0 0 4px rgba(239,68,68,0.15)' }
     : compact
       ? { backgroundColor: d.color, borderColor: d.color, color: '#FFFFFF' }
-      : { backgroundColor: '#FFFFFF', borderColor: d.color, color: d.color };
+      : { backgroundColor: 'var(--page-background-color,#FFFFFF)', borderColor: d.color, color: d.color };
   return (
     <div className="relative group cursor-pointer">
       <div
@@ -312,12 +312,12 @@ function ItemNode({ id, data }: NodeProps) {
       {hasChildren && (
         d.expanded ? (
           // Expanded → minus badge; ONLY this collapses the node.
-          <button onClick={toggle} className="nodrag absolute -top-1 -right-1 flex size-[18px] cursor-pointer items-center justify-center rounded-full bg-[#64748B] text-white shadow-sm ring-2 ring-white transition-colors hover:bg-[#475569]" title="Collapse">
+          <button onClick={toggle} className="nodrag absolute -top-1 -right-1 flex size-[18px] cursor-pointer items-center justify-center rounded-full bg-[color:var(--neutral-light,#64748B)] text-[color:var(--on-fill,#fff)] shadow-sm ring-2 ring-[color:var(--page-background-color,#fff)] transition-colors hover:bg-[color:var(--tooltip-background-color,#475569)]" title="Collapse">
             <Minus size={12} strokeWidth={2.75} />
           </button>
         ) : (
           // Collapsed → count badge; ONLY this expands the node.
-          <button onClick={toggle} className="nodrag absolute -top-1 -right-1 flex min-w-[18px] h-[18px] cursor-pointer items-center justify-center rounded-full bg-[#334155] px-1 text-[10px] font-semibold text-white shadow-sm ring-2 ring-white transition-colors hover:bg-[#1E293B]" title="Expand">{d.childCount}</button>
+          <button onClick={toggle} className="nodrag absolute -top-1 -right-1 flex min-w-[18px] h-[18px] cursor-pointer items-center justify-center rounded-full bg-[color:var(--tooltip-background-color,#334155)] px-1 text-[10px] font-semibold text-[color:var(--on-fill,#fff)] shadow-sm ring-2 ring-[color:var(--page-background-color,#fff)] transition-colors hover:bg-[color:var(--tooltip-background-color,#1E293B)]" title="Expand">{d.childCount}</button>
         )
       )}
       {/* Hover "+" → Add Relationship panel for this node */}
@@ -325,12 +325,12 @@ function ItemNode({ id, data }: NodeProps) {
         <button
           onClick={(e) => { e.stopPropagation(); d.onAddRel?.(id); }}
           title="Add Relationship"
-          className="nodrag absolute -bottom-1 -right-1 flex size-[18px] cursor-pointer items-center justify-center rounded-full bg-[#3D8BD0] text-white shadow-sm ring-2 ring-white opacity-0 transition-opacity group-hover:opacity-100 hover:bg-[#2F7AB8]"
+          className="nodrag absolute -bottom-1 -right-1 flex size-[18px] cursor-pointer items-center justify-center rounded-full bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] text-[color:var(--on-fill,#fff)] shadow-sm ring-2 ring-[color:var(--page-background-color,#fff)] opacity-0 transition-opacity group-hover:opacity-100 hover:bg-[color:var(--primary-button-hover-bg,#2F7AB8)] hover:[--on-fill:var(--primary-button-text,#fff)]"
         >
           <Plus size={12} strokeWidth={2.75} />
         </button>
       )}
-      <div className="absolute top-full left-1/2 -translate-x-1/2 mt-1.5 text-center text-[12px] font-medium text-[#364658] truncate pointer-events-none" style={{ width: d.labelWidth ?? 150 }}>{d.label}</div>
+      <div className="absolute top-full left-1/2 -translate-x-1/2 mt-1.5 text-center text-[12px] font-medium text-[color:var(--detail-text,#364658)] truncate pointer-events-none" style={{ width: d.labelWidth ?? 150 }}>{d.label}</div>
       <Handle type="target" position={Position.Top} className={hiddenHandle} isConnectable={false} />
       <Handle type="source" position={Position.Bottom} className={hiddenHandle} isConnectable={false} />
     </div>
@@ -372,7 +372,7 @@ function FloatingEdge({ id, source, target, style, data }: EdgeProps) {
   }
   const st = d?.hl
     ? {
-        stroke: '#3D8BD0',
+        stroke: 'var(--detail-accent,#3D8BD0)',
         strokeWidth: 2,
         strokeDasharray: '7 5',
         animation: `${d.outward ? 'rel-dash-fwd' : 'rel-dash-rev'} 0.5s linear infinite`,
@@ -390,7 +390,7 @@ function FloatingEdge({ id, source, target, style, data }: EdgeProps) {
       <EdgeLabelRenderer>
         <div
           style={{ position: 'absolute', transform: `translate(-50%, -50%) translate(${mx}px, ${my}px) rotate(${angle}deg) translateY(-10px)`, pointerEvents: 'none' }}
-          className="text-[10px] font-medium text-[#3D8BD0] whitespace-nowrap"
+          className="text-[10px] font-medium text-[color:var(--detail-accent,#3D8BD0)] whitespace-nowrap"
         >
           {d.rel}
         </div>
@@ -493,7 +493,7 @@ function genChildren(parentId: string, depth: number, profile?: 'cmdb'): TreeNod
 /* Small keycap chip used by the shortcuts popup. */
 function Kbd({ children }: { children: React.ReactNode }) {
   return (
-    <kbd className="inline-flex min-w-[20px] h-[20px] items-center justify-center rounded border border-[#DFE5ED] bg-[#F8FAFC] px-1.5 text-[10px] font-semibold text-[#364658] shadow-[0_1px_0_#DFE5ED]">
+    <kbd className="inline-flex min-w-[20px] h-[20px] items-center justify-center rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--detail-surface,#F8FAFC)] px-1.5 text-[10px] font-semibold text-[color:var(--detail-text,#364658)] shadow-[0_1px_0_#DFE5ED]">
       {children}
     </kbd>
   );
@@ -503,7 +503,7 @@ function ShortcutRow({ keys, label }: { keys: React.ReactNode; label: string }) 
   return (
     <div className="flex items-center justify-between gap-3 py-[3px]">
       <span className="flex items-center gap-1">{keys}</span>
-      <span className="text-[12px] text-[#7B8FA5] whitespace-nowrap">{label}</span>
+      <span className="text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)] whitespace-nowrap">{label}</span>
     </div>
   );
 }
@@ -511,31 +511,31 @@ function ShortcutRow({ keys, label }: { keys: React.ReactNode; label: string }) 
 function CanvasControls({ panBy, showMap, setShowMap, legend, showLegend, setShowLegend }: { panBy: (dx: number, dy: number) => void; showMap: boolean; setShowMap: (v: boolean) => void; legend: { label: string; color: string }[]; showLegend: boolean; setShowLegend: (v: boolean) => void }) {
   const rf = useReactFlow();
   const [showKeys, setShowKeys] = useState(false);
-  const btn = 'inline-flex items-center justify-center size-7 text-[#6B7280] hover:bg-[#F5F7FA] transition-colors';
-  const padBtn = 'inline-flex items-center justify-center size-7 rounded-md border border-[#E5E7EB] bg-white shadow-sm text-[#6B7280] hover:bg-[#F5F7FA] transition-colors';
+  const btn = 'inline-flex items-center justify-center size-7 text-[color:var(--detail-text-secondary,#6B7280)] hover:bg-[color:var(--detail-surface,#F5F7FA)] transition-colors';
+  const padBtn = 'inline-flex items-center justify-center size-7 rounded-md border border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)] shadow-sm text-[color:var(--detail-text-secondary,#6B7280)] hover:bg-[color:var(--detail-surface,#F5F7FA)] transition-colors';
   return (
     <>
       {/* Top-right: keyboard shortcuts · fit & center · zoom in/out */}
       <div className="absolute top-3 right-3 z-20 flex flex-col gap-2">
-        <div className="flex flex-col rounded-lg border border-[#E5E7EB] bg-white shadow-sm overflow-hidden">
+        <div className="flex flex-col rounded-lg border border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)] shadow-sm overflow-hidden">
           <Tooltip>
             <TooltipTrigger asChild>
-              <button onClick={() => setShowKeys((v) => !v)} className={`${btn} ${showKeys ? 'bg-[#EAF2FB] text-[#3D8BD0]' : ''}`}><Keyboard size={14} /></button>
+              <button onClick={() => setShowKeys((v) => !v)} className={`${btn} ${showKeys ? 'bg-[color:var(--detail-pill-bg,#EAF2FB)] text-[color:var(--detail-accent,#3D8BD0)]' : ''}`}><Keyboard size={14} /></button>
             </TooltipTrigger>
             <TooltipContent side="left">Keyboard shortcuts</TooltipContent>
           </Tooltip>
           <Tooltip>
-            <TooltipTrigger asChild><button onClick={() => rf.fitView({ padding: 0.2, duration: 300 })} className={`${btn} border-t border-[#E5E7EB]`}><Maximize size={13} /></button></TooltipTrigger>
+            <TooltipTrigger asChild><button onClick={() => rf.fitView({ padding: 0.2, duration: 300 })} className={`${btn} border-t border-[color:var(--detail-border,#E5E7EB)]`}><Maximize size={13} /></button></TooltipTrigger>
             <TooltipContent side="left">Fit &amp; center</TooltipContent>
           </Tooltip>
         </div>
-        <div className="flex flex-col rounded-lg border border-[#E5E7EB] bg-white shadow-sm overflow-hidden">
+        <div className="flex flex-col rounded-lg border border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)] shadow-sm overflow-hidden">
           <Tooltip>
             <TooltipTrigger asChild><button onClick={() => rf.zoomIn({ duration: 150 })} className={btn}><Plus size={14} /></button></TooltipTrigger>
             <TooltipContent side="left">Zoom in</TooltipContent>
           </Tooltip>
           <Tooltip>
-            <TooltipTrigger asChild><button onClick={() => rf.zoomOut({ duration: 150 })} className={`${btn} border-t border-[#E5E7EB]`}><Minus size={14} /></button></TooltipTrigger>
+            <TooltipTrigger asChild><button onClick={() => rf.zoomOut({ duration: 150 })} className={`${btn} border-t border-[color:var(--detail-border,#E5E7EB)]`}><Minus size={14} /></button></TooltipTrigger>
             <TooltipContent side="left">Zoom out</TooltipContent>
           </Tooltip>
         </div>
@@ -543,28 +543,28 @@ function CanvasControls({ panBy, showMap, setShowMap, legend, showLegend, setSho
         {showKeys && (
           <>
             <div className="fixed inset-0" onClick={() => setShowKeys(false)} />
-            <div className="app-menu absolute right-9 top-0 w-[290px] rounded-lg border border-[#E5E7EB] bg-white shadow-xl" onClick={(e) => e.stopPropagation()}>
-              <div className="flex items-center justify-between px-3.5 py-2.5 border-b border-[#F0F1F3]">
-                <span className="inline-flex items-center gap-2 text-[13px] font-semibold text-[#364658]">
-                  <Keyboard size={14} className="text-[#6B7280]" /> Keyboard Shortcuts
+            <div className="app-menu absolute right-9 top-0 w-[290px] rounded-lg border border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--dropdown-background,#fff)] shadow-xl" onClick={(e) => e.stopPropagation()}>
+              <div className="flex items-center justify-between px-3.5 py-2.5 border-b border-[color:var(--detail-border-soft,#F0F1F3)]">
+                <span className="inline-flex items-center gap-2 text-[13px] font-semibold text-[color:var(--detail-text,#364658)]">
+                  <Keyboard size={14} className="text-[color:var(--detail-text-secondary,#6B7280)]" /> Keyboard Shortcuts
                 </span>
-                <button onClick={() => setShowKeys(false)} className="text-[#9CA3AF] hover:text-[#364658] transition-colors" title="Close">
+                <button onClick={() => setShowKeys(false)} className="text-[color:var(--detail-text-faint,#9CA3AF)] hover:text-[color:var(--detail-text,#364658)] transition-colors" title="Close">
                   <Minus size={14} />
                 </button>
               </div>
               <div className="px-3.5 py-2.5">
-                <div className="pb-1 text-[10px] font-semibold uppercase tracking-wider text-[#9CA3AF]">Navigation</div>
+                <div className="pb-1 text-[10px] font-semibold uppercase tracking-wider text-[color:var(--detail-text-faint,#9CA3AF)]">Navigation</div>
                 <ShortcutRow keys={<><Kbd>↑</Kbd><Kbd>↓</Kbd><Kbd>←</Kbd><Kbd>→</Kbd></>} label="Pan graph" />
-                <ShortcutRow keys={<><Kbd>+</Kbd><span className="text-[10px] text-[#9CA3AF]">/</span><Kbd>−</Kbd></>} label="Zoom in / out" />
+                <ShortcutRow keys={<><Kbd>+</Kbd><span className="text-[10px] text-[color:var(--detail-text-faint,#9CA3AF)]">/</span><Kbd>−</Kbd></>} label="Zoom in / out" />
                 <ShortcutRow keys={<Kbd>F</Kbd>} label="Fit & center all nodes" />
-                <div className="mt-2.5 border-t border-[#F0F1F3] pt-2 pb-1 text-[10px] font-semibold uppercase tracking-wider text-[#9CA3AF]">View</div>
-                <ShortcutRow keys={<><Kbd>1</Kbd><span className="text-[10px] text-[#9CA3AF]">/</span><Kbd>2</Kbd><span className="text-[10px] text-[#9CA3AF]">/</span><Kbd>3</Kbd></>} label="Full / Tree / Grid view" />
-                <ShortcutRow keys={<><Kbd>Ctrl</Kbd><span className="text-[10px] text-[#9CA3AF]">+</span><Kbd>Shift</Kbd><span className="text-[10px] text-[#9CA3AF]">+</span><Kbd>F</Kbd></>} label="Toggle fullscreen" />
-                <div className="mt-2.5 border-t border-[#F0F1F3] pt-2 pb-1 text-[10px] font-semibold uppercase tracking-wider text-[#9CA3AF]">UI</div>
+                <div className="mt-2.5 border-t border-[color:var(--detail-border-soft,#F0F1F3)] pt-2 pb-1 text-[10px] font-semibold uppercase tracking-wider text-[color:var(--detail-text-faint,#9CA3AF)]">View</div>
+                <ShortcutRow keys={<><Kbd>1</Kbd><span className="text-[10px] text-[color:var(--detail-text-faint,#9CA3AF)]">/</span><Kbd>2</Kbd><span className="text-[10px] text-[color:var(--detail-text-faint,#9CA3AF)]">/</span><Kbd>3</Kbd></>} label="Full / Tree / Grid view" />
+                <ShortcutRow keys={<><Kbd>Ctrl</Kbd><span className="text-[10px] text-[color:var(--detail-text-faint,#9CA3AF)]">+</span><Kbd>Shift</Kbd><span className="text-[10px] text-[color:var(--detail-text-faint,#9CA3AF)]">+</span><Kbd>F</Kbd></>} label="Toggle fullscreen" />
+                <div className="mt-2.5 border-t border-[color:var(--detail-border-soft,#F0F1F3)] pt-2 pb-1 text-[10px] font-semibold uppercase tracking-wider text-[color:var(--detail-text-faint,#9CA3AF)]">UI</div>
                 <ShortcutRow keys={<Kbd>M</Kbd>} label="Toggle minimap" />
                 <ShortcutRow keys={<Kbd>L</Kbd>} label="Toggle type legend" />
                 <ShortcutRow keys={<Kbd>R</Kbd>} label="Reset layout" />
-                <ShortcutRow keys={<><Kbd>Ctrl</Kbd><span className="text-[10px] text-[#9CA3AF]">+</span><Kbd>F</Kbd></>} label="Focus search" />
+                <ShortcutRow keys={<><Kbd>Ctrl</Kbd><span className="text-[10px] text-[color:var(--detail-text-faint,#9CA3AF)]">+</span><Kbd>F</Kbd></>} label="Focus search" />
                 <ShortcutRow keys={<Kbd>Escape</Kbd>} label="Clear search / deselect" />
               </div>
             </div>
@@ -595,28 +595,28 @@ function CanvasControls({ panBy, showMap, setShowMap, legend, showLegend, setSho
       {/* Bottom-right: legend (hidden by default, toggled by its icon) + minimap (collapsible) */}
       <div className="absolute bottom-3 right-3 z-20 flex flex-col items-end gap-2">
         {showLegend && (
-          <div className="w-[190px] rounded-xl border border-[#E5E7EB] bg-white shadow-lg px-4 py-3.5">
+          <div className="w-[190px] rounded-xl border border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)] shadow-lg px-4 py-3.5">
             <div className="mb-2.5 flex items-center justify-between">
-              <span className="text-[12.5px] font-semibold text-[#364658]">Types</span>
-              <button onClick={() => setShowLegend(false)} className="text-[#9CA3AF] transition-colors hover:text-[#364658]" title="Close">
+              <span className="text-[12.5px] font-semibold text-[color:var(--detail-text,#364658)]">Types</span>
+              <button onClick={() => setShowLegend(false)} className="text-[color:var(--detail-text-faint,#9CA3AF)] transition-colors hover:text-[color:var(--detail-text,#364658)]" title="Close">
                 <ChevronDown size={14} />
               </button>
             </div>
             <div className="space-y-2.5">
               {legend.map((g) => (
                 <div key={g.label} className="flex items-center gap-2.5">
-                  <span className="h-[18px] w-[18px] rounded-md border" style={{ backgroundColor: `${g.color}26`, borderColor: `${g.color}80` }} />
-                  <span className="text-[13px] text-[#364658]">{g.label}</span>
+                  <span className="h-[18px] w-[18px] rounded-md border" style={{ backgroundColor: `color-mix(in srgb, ${g.color} 15%, transparent)`, borderColor: `color-mix(in srgb, ${g.color} 50%, transparent)` }} />
+                  <span className="text-[13px] text-[color:var(--detail-text,#364658)]">{g.label}</span>
                 </div>
               ))}
             </div>
           </div>
         )}
         {showMap && (
-          <div className="w-[220px] rounded-lg border border-[#E5E7EB] bg-white shadow-md overflow-hidden">
-            <div className="flex items-center justify-between px-3 py-1.5 border-b border-[#F0F1F3]">
-              <span className="text-[12px] font-semibold text-[#364658]">Minimap</span>
-              <button onClick={() => setShowMap(false)} className="text-[#9CA3AF] hover:text-[#364658] transition-colors" title="Collapse">
+          <div className="w-[220px] rounded-lg border border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)] shadow-md overflow-hidden">
+            <div className="flex items-center justify-between px-3 py-1.5 border-b border-[color:var(--detail-border-soft,#F0F1F3)]">
+              <span className="text-[12px] font-semibold text-[color:var(--detail-text,#364658)]">Minimap</span>
+              <button onClick={() => setShowMap(false)} className="text-[color:var(--detail-text-faint,#9CA3AF)] hover:text-[color:var(--detail-text,#364658)] transition-colors" title="Collapse">
                 <ChevronDown size={14} />
               </button>
             </div>
@@ -626,7 +626,7 @@ function CanvasControls({ panBy, showMap, setShowMap, legend, showLegend, setSho
               pannable
               zoomable
               maskColor="rgba(148,163,184,0.12)"
-              nodeColor={(n) => (n.type === 'center' ? '#3D8BD0' : (n.data as { hasIssues?: boolean })?.hasIssues ? '#EF4444' : ((n.data as { color?: string })?.color ?? '#CBD5E1'))}
+              nodeColor={(n) => (n.type === 'center' ? 'var(--detail-accent,#3D8BD0)' : (n.data as { hasIssues?: boolean })?.hasIssues ? 'var(--red-60,#EF4444)' : ((n.data as { color?: string })?.color ?? '#CBD5E1'))}
               nodeStrokeWidth={2}
               nodeBorderRadius={999}
             />
@@ -637,7 +637,7 @@ function CanvasControls({ panBy, showMap, setShowMap, legend, showLegend, setSho
         <div className="flex items-center gap-2">
           <Tooltip>
             <TooltipTrigger asChild>
-              <button onClick={() => { const open = !showLegend; setShowLegend(open); if (open) setShowMap(false); }} className={`flex size-8 items-center justify-center rounded border shadow-sm transition-colors ${showLegend ? 'border-[#3D8BD0] bg-[#3D8BD0] text-white' : 'border-[#E5E7EB] bg-white text-[#6B7280] hover:bg-[#F5F7FA]'}`}>
+              <button onClick={() => { const open = !showLegend; setShowLegend(open); if (open) setShowMap(false); }} className={`flex size-8 items-center justify-center rounded border shadow-sm transition-colors ${showLegend ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] text-[color:var(--on-fill,#fff)]' : 'border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text-secondary,#6B7280)] hover:bg-[color:var(--detail-surface,#F5F7FA)]'}`}>
                 <List size={15} />
               </button>
             </TooltipTrigger>
@@ -645,7 +645,7 @@ function CanvasControls({ panBy, showMap, setShowMap, legend, showLegend, setSho
           </Tooltip>
           <Tooltip>
             <TooltipTrigger asChild>
-              <button onClick={() => { const open = !showMap; setShowMap(open); if (open) setShowLegend(false); }} className={`flex size-8 items-center justify-center rounded border shadow-sm transition-colors ${showMap ? 'border-[#3D8BD0] bg-[#3D8BD0] text-white' : 'border-[#E5E7EB] bg-white text-[#6B7280] hover:bg-[#F5F7FA]'}`}>
+              <button onClick={() => { const open = !showMap; setShowMap(open); if (open) setShowLegend(false); }} className={`flex size-8 items-center justify-center rounded border shadow-sm transition-colors ${showMap ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] text-[color:var(--on-fill,#fff)]' : 'border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text-secondary,#6B7280)] hover:bg-[color:var(--detail-surface,#F5F7FA)]'}`}>
                 <MapIcon size={15} />
               </button>
             </TooltipTrigger>
@@ -740,7 +740,7 @@ function RelationshipGraphInner({ mode, nodes: data, typeMeta, centerName, cente
       id: det.id,
       name,
       type: isCenter ? 'center' : (d.nodeType ?? 'asset'),
-      color: isCenter ? '#3D8BD0' : (d.color ?? '#64748B'),
+      color: isCenter ? 'var(--detail-accent,#3D8BD0)' : (d.color ?? '#64748B'),
       icon: isCenter ? <Monitor size={14} /> : d.icon,
       rows: det.rows,
       issues,
@@ -1459,7 +1459,7 @@ function RelationshipGraphInner({ mode, nodes: data, typeMeta, centerName, cente
         proOptions={{ hideAttribution: true }}
       >
         {/* Very light gray canvas backdrop behind the dotted grid */}
-        <Background variant={BackgroundVariant.Dots} gap={18} size={1.2} color="#DCE3EC" bgColor="#FAFBFC" />
+        <Background variant={BackgroundVariant.Dots} gap={18} size={1.2} color="#DCE3EC" bgColor="var(--detail-surface,#FAFBFC)" />
         {!(hideControls || previewMode) && <CanvasControls panBy={panBy} showMap={showMap} setShowMap={setShowMap} legend={legendGroups} showLegend={showLegend} setShowLegend={setShowLegend} />}
       </ReactFlow>
       {/* Rich node hover card — screen-space so it stays crisp at any zoom */}
@@ -1472,11 +1472,11 @@ function RelationshipGraphInner({ mode, nodes: data, typeMeta, centerName, cente
         >
           {/* Pointer above the card when the card sits BELOW the node */}
           {hoverCard.placement === 'below' && (
-            <div className="absolute size-2.5 rotate-45 border-t border-l border-[#E5E7EB] bg-white" style={{ left: hoverCard.arrowLeft - 5, top: -5 }} />
+            <div className="absolute size-2.5 rotate-45 border-t border-l border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)]" style={{ left: hoverCard.arrowLeft - 5, top: -5 }} />
           )}
-          <div className="w-[248px] rounded-lg border border-[#E5E7EB] bg-white px-3 py-2.5 shadow-[0_8px_24px_rgba(15,23,42,0.12)]">
+          <div className="w-[248px] rounded-lg border border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)] px-3 py-2.5 shadow-[0_8px_24px_rgba(15,23,42,0.12)]">
             <div className="flex items-start gap-2">
-              <span className="flex size-6 items-center justify-center rounded-md text-white flex-shrink-0 mt-0.5 [&_svg]:size-3.5" style={{ backgroundColor: hoverCard.color }}>{hoverCard.icon}</span>
+              <span className="flex size-6 items-center justify-center rounded-md text-[color:var(--on-fill,#fff)] flex-shrink-0 mt-0.5 [&_svg]:size-3.5" style={{ backgroundColor: hoverCard.color }}>{hoverCard.icon}</span>
               {onOpenNode && hoverCard.type !== 'center' && hoverCard.type !== 'user' ? (
                 // Two-line header (ID on top, subject below) — the whole block opens the record.
                 <Tooltip>
@@ -1486,28 +1486,28 @@ function RelationshipGraphInner({ mode, nodes: data, typeMeta, centerName, cente
                       className="group/hc flex min-w-0 flex-1 flex-col items-start gap-0.5 rounded text-left"
                     >
                       <span className="flex w-full items-center gap-1.5">
-                        {hoverCard.id && <span className="rounded bg-[#e8f4fd] px-1.5 py-0.5 text-[10px] font-semibold text-[#3D8BD0] flex-shrink-0">{hoverCard.id}</span>}
-                        <span className="ml-auto flex size-5 flex-shrink-0 items-center justify-center rounded text-[#7B8FA5] transition-colors group-hover/hc:bg-[#EAF2FB] group-hover/hc:text-[#3D8BD0]">
+                        {hoverCard.id && <span className="rounded bg-[color:var(--detail-pill-bg,#e8f4fd)] px-1.5 py-0.5 text-[10px] font-semibold text-[color:var(--detail-accent,#3D8BD0)] flex-shrink-0">{hoverCard.id}</span>}
+                        <span className="ml-auto flex size-5 flex-shrink-0 items-center justify-center rounded text-[color:var(--detail-text-muted,#7B8FA5)] transition-colors group-hover/hc:bg-[color:var(--detail-pill-bg,#EAF2FB)] group-hover/hc:text-[color:var(--detail-accent,#3D8BD0)]">
                           <ArrowUpRight size={13} />
                         </span>
                       </span>
-                      <span className="w-full break-words text-[12.5px] font-semibold leading-snug text-[#364658] transition-colors group-hover/hc:text-[#3D8BD0]">{hoverCard.name}</span>
+                      <span className="w-full break-words text-[12.5px] font-semibold leading-snug text-[color:var(--detail-text,#364658)] transition-colors group-hover/hc:text-[color:var(--detail-accent,#3D8BD0)]">{hoverCard.name}</span>
                     </button>
                   </TooltipTrigger>
                   <TooltipContent>Open record</TooltipContent>
                 </Tooltip>
               ) : (
                 <div className="flex min-w-0 flex-1 flex-col items-start gap-0.5">
-                  {hoverCard.id && <span className="rounded bg-[#e8f4fd] px-1.5 py-0.5 text-[10px] font-semibold text-[#3D8BD0] flex-shrink-0">{hoverCard.id}</span>}
-                  <span className="w-full break-words text-[12.5px] font-semibold leading-snug text-[#364658]">{hoverCard.name}</span>
+                  {hoverCard.id && <span className="rounded bg-[color:var(--detail-pill-bg,#e8f4fd)] px-1.5 py-0.5 text-[10px] font-semibold text-[color:var(--detail-accent,#3D8BD0)] flex-shrink-0">{hoverCard.id}</span>}
+                  <span className="w-full break-words text-[12.5px] font-semibold leading-snug text-[color:var(--detail-text,#364658)]">{hoverCard.name}</span>
                 </div>
               )}
             </div>
-            <div className="mt-2 space-y-1.5 border-t border-[#F0F1F3] pt-2">
+            <div className="mt-2 space-y-1.5 border-t border-[color:var(--detail-border-soft,#F0F1F3)] pt-2">
               {hoverCard.rows.map((r) => (
                 <div key={r.label} className="flex items-center justify-between gap-3 text-[11.5px]">
-                  <span className="text-[#7B8FA5] flex-shrink-0">{r.label}</span>
-                  <span className="flex min-w-0 items-center gap-1.5 font-medium text-[#364658]">
+                  <span className="text-[color:var(--detail-text-muted,#7B8FA5)] flex-shrink-0">{r.label}</span>
+                  <span className="flex min-w-0 items-center gap-1.5 font-medium text-[color:var(--detail-text,#364658)]">
                     {r.dot && <span className="size-1.5 rounded-full flex-shrink-0" style={{ backgroundColor: r.dot }} />}
                     <span className="truncate">{r.value}</span>
                   </span>
@@ -1518,7 +1518,7 @@ function RelationshipGraphInner({ mode, nodes: data, typeMeta, centerName, cente
             {onShowIssues && hoverCard.issues > 0 && (
               <button
                 onClick={() => { const info = { id: hoverCard.id, name: hoverCard.name }; setHoverCard(null); onShowIssues(info); }}
-                className="mt-2.5 flex w-full items-center gap-1.5 rounded-md bg-[#FEF2F2] px-2.5 py-1.5 text-[11.5px] font-medium text-[#DC2626] transition-colors hover:bg-[#FEE2E2]"
+                className="mt-2.5 flex w-full items-center gap-1.5 rounded-md bg-[color:var(--detail-tag-danger-bg,#FEF2F2)] px-2.5 py-1.5 text-[11.5px] font-medium text-[color:var(--detail-tag-danger-text,#DC2626)] transition-colors hover:bg-[color:var(--detail-tag-danger-bg,#FEE2E2)]"
               >
                 <AlertTriangle size={13} className="flex-shrink-0" />
                 {hoverCard.issues} active issue{hoverCard.issues > 1 ? 's' : ''} linked
@@ -1528,7 +1528,7 @@ function RelationshipGraphInner({ mode, nodes: data, typeMeta, centerName, cente
           </div>
           {/* Pointer below the card when the card sits ABOVE the node */}
           {hoverCard.placement === 'above' && (
-            <div className="absolute size-2.5 rotate-45 border-b border-r border-[#E5E7EB] bg-white" style={{ left: hoverCard.arrowLeft - 5, bottom: -5 }} />
+            <div className="absolute size-2.5 rotate-45 border-b border-r border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)]" style={{ left: hoverCard.arrowLeft - 5, bottom: -5 }} />
           )}
         </div>
       )}

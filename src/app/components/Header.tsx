@@ -55,77 +55,77 @@ export function MotadataLogo() {
         <defs>
           <linearGradient gradientUnits="userSpaceOnUse" id="paint0_linear_1_3107" x1="34.7424" x2="88.3066" y1="24.9025" y2="26.1903">
             <stop stopColor="#10122A" />
-            <stop offset="0.03" stopColor="#112849" />
-            <stop offset="0.09" stopColor="#14578B" />
-            <stop offset="0.14" stopColor="#1575B4" />
-            <stop offset="0.16" stopColor="#1680C4" />
-            <stop offset="0.35" stopColor="#1885C6" />
-            <stop offset="0.56" stopColor="#1F92CB" />
-            <stop offset="0.79" stopColor="#29A9D4" />
+            <stop offset="0.03" stopColor="var(--indigo-100,#112849)" />
+            <stop offset="0.09" stopColor="var(--cyan-80,#14578B)" />
+            <stop offset="0.14" stopColor="var(--cyan-70,#1575B4)" />
+            <stop offset="0.16" stopColor="var(--cyan-60,#1680C4)" />
+            <stop offset="0.35" stopColor="var(--cyan-60,#1885C6)" />
+            <stop offset="0.56" stopColor="var(--cyan-60,#1F92CB)" />
+            <stop offset="0.79" stopColor="var(--cyan-50,#29A9D4)" />
             <stop offset="0.92" stopColor="#31BADA" />
           </linearGradient>
           <linearGradient gradientUnits="userSpaceOnUse" id="paint1_linear_1_3107" x1="34.8391" x2="88.3674" y1="25.0435" y2="26.3329">
             <stop stopColor="#10122A" />
-            <stop offset="0.06" stopColor="#112240" />
-            <stop offset="0.2" stopColor="#134A79" />
-            <stop offset="0.35" stopColor="#1680C4" />
-            <stop offset="0.46" stopColor="#1C8DC9" />
-            <stop offset="0.65" stopColor="#2CB0D6" />
+            <stop offset="0.06" stopColor="var(--indigo-100,#112240)" />
+            <stop offset="0.2" stopColor="var(--cyan-90,#134A79)" />
+            <stop offset="0.35" stopColor="var(--cyan-60,#1680C4)" />
+            <stop offset="0.46" stopColor="var(--cyan-60,#1C8DC9)" />
+            <stop offset="0.65" stopColor="var(--cyan-50,#2CB0D6)" />
             <stop offset="0.7" stopColor="#31BADA" />
-            <stop offset="0.84" stopColor="#43BBAA" />
-            <stop offset="1" stopColor="#59BC6E" />
+            <stop offset="0.84" stopColor="var(--teal-60,#43BBAA)" />
+            <stop offset="1" stopColor="var(--green-50,#59BC6E)" />
           </linearGradient>
           <linearGradient gradientUnits="userSpaceOnUse" id="paint2_linear_1_3107" x1="34.3742" x2="87.916" y1="23.6192" y2="24.9146">
             <stop stopColor="#10122A" />
-            <stop offset="0.06" stopColor="#112240" />
-            <stop offset="0.2" stopColor="#134A79" />
-            <stop offset="0.35" stopColor="#1680C4" />
-            <stop offset="0.46" stopColor="#1C8DC9" />
-            <stop offset="0.65" stopColor="#2CB0D6" />
+            <stop offset="0.06" stopColor="var(--indigo-100,#112240)" />
+            <stop offset="0.2" stopColor="var(--cyan-90,#134A79)" />
+            <stop offset="0.35" stopColor="var(--cyan-60,#1680C4)" />
+            <stop offset="0.46" stopColor="var(--cyan-60,#1C8DC9)" />
+            <stop offset="0.65" stopColor="var(--cyan-50,#2CB0D6)" />
             <stop offset="0.7" stopColor="#31BADA" />
-            <stop offset="0.84" stopColor="#43BBAA" />
-            <stop offset="1" stopColor="#59BC6E" />
+            <stop offset="0.84" stopColor="var(--teal-60,#43BBAA)" />
+            <stop offset="1" stopColor="var(--green-50,#59BC6E)" />
           </linearGradient>
           <linearGradient gradientUnits="userSpaceOnUse" id="paint3_linear_1_3107" x1="33.0731" x2="86.9829" y1="20.4169" y2="21.715">
             <stop stopColor="#10122A" />
-            <stop offset="0.06" stopColor="#112240" />
-            <stop offset="0.2" stopColor="#134A79" />
-            <stop offset="0.35" stopColor="#1680C4" />
-            <stop offset="0.46" stopColor="#1C8DC9" />
-            <stop offset="0.65" stopColor="#2CB0D6" />
+            <stop offset="0.06" stopColor="var(--indigo-100,#112240)" />
+            <stop offset="0.2" stopColor="var(--cyan-90,#134A79)" />
+            <stop offset="0.35" stopColor="var(--cyan-60,#1680C4)" />
+            <stop offset="0.46" stopColor="var(--cyan-60,#1C8DC9)" />
+            <stop offset="0.65" stopColor="var(--cyan-50,#2CB0D6)" />
             <stop offset="0.7" stopColor="#31BADA" />
-            <stop offset="0.84" stopColor="#43BBAA" />
-            <stop offset="1" stopColor="#59BC6E" />
+            <stop offset="0.84" stopColor="var(--teal-60,#43BBAA)" />
+            <stop offset="1" stopColor="var(--green-50,#59BC6E)" />
           </linearGradient>
           <linearGradient gradientUnits="userSpaceOnUse" id="paint4_linear_1_3107" x1="25.4342" x2="79.3255" y1="15.0733" y2="16.3623">
             <stop stopColor="#10122A" />
-            <stop offset="0.06" stopColor="#112240" />
-            <stop offset="0.2" stopColor="#134A79" />
-            <stop offset="0.35" stopColor="#1680C4" />
-            <stop offset="0.46" stopColor="#1C8DC9" />
-            <stop offset="0.65" stopColor="#2CB0D6" />
+            <stop offset="0.06" stopColor="var(--indigo-100,#112240)" />
+            <stop offset="0.2" stopColor="var(--cyan-90,#134A79)" />
+            <stop offset="0.35" stopColor="var(--cyan-60,#1680C4)" />
+            <stop offset="0.46" stopColor="var(--cyan-60,#1C8DC9)" />
+            <stop offset="0.65" stopColor="var(--cyan-50,#2CB0D6)" />
             <stop offset="0.7" stopColor="#31BADA" />
-            <stop offset="0.84" stopColor="#43BBAA" />
-            <stop offset="1" stopColor="#59BC6E" />
+            <stop offset="0.84" stopColor="var(--teal-60,#43BBAA)" />
+            <stop offset="1" stopColor="var(--green-50,#59BC6E)" />
           </linearGradient>
           <linearGradient gradientUnits="userSpaceOnUse" id="paint5_linear_1_3107" x1="-15.7663" x2="105.969" y1="11.326" y2="28.979">
             <stop stopColor="#10122A" />
-            <stop offset="0.64" stopColor="#1680C4" />
-            <stop offset="0.77" stopColor="#1782C5" />
-            <stop offset="0.83" stopColor="#1B8AC8" />
-            <stop offset="0.88" stopColor="#2197CD" />
-            <stop offset="0.92" stopColor="#29AAD4" />
+            <stop offset="0.64" stopColor="var(--cyan-60,#1680C4)" />
+            <stop offset="0.77" stopColor="var(--cyan-60,#1782C5)" />
+            <stop offset="0.83" stopColor="var(--cyan-60,#1B8AC8)" />
+            <stop offset="0.88" stopColor="var(--cyan-60,#2197CD)" />
+            <stop offset="0.92" stopColor="var(--cyan-50,#29AAD4)" />
             <stop offset="0.95" stopColor="#31BADA" />
           </linearGradient>
           <linearGradient gradientUnits="userSpaceOnUse" id="paint6_linear_1_3107" x1="-16.1904" x2="105.383" y1="14.6839" y2="32.3007">
             <stop stopColor="#10122A" />
-            <stop offset="0.09" stopColor="#112849" />
-            <stop offset="0.31" stopColor="#14578B" />
-            <stop offset="0.47" stopColor="#1575B4" />
-            <stop offset="0.55" stopColor="#1680C4" />
-            <stop offset="0.64" stopColor="#1885C6" />
-            <stop offset="0.75" stopColor="#1F92CB" />
-            <stop offset="0.86" stopColor="#29A9D4" />
+            <stop offset="0.09" stopColor="var(--indigo-100,#112849)" />
+            <stop offset="0.31" stopColor="var(--cyan-80,#14578B)" />
+            <stop offset="0.47" stopColor="var(--cyan-70,#1575B4)" />
+            <stop offset="0.55" stopColor="var(--cyan-60,#1680C4)" />
+            <stop offset="0.64" stopColor="var(--cyan-60,#1885C6)" />
+            <stop offset="0.75" stopColor="var(--cyan-60,#1F92CB)" />
+            <stop offset="0.86" stopColor="var(--cyan-50,#29A9D4)" />
             <stop offset="0.92" stopColor="#31BADA" />
           </linearGradient>
         </defs>
@@ -202,7 +202,7 @@ function FormStudioUiSwitch() {
   if (BUILDERS.length < 2 || !hash.startsWith('#/admin/') || !(slug === 'request-form' || formModuleBySlug(slug))) return null;
   return (
     <div className="flex items-center gap-2">
-      <span className="text-[12px] text-[#7B8FA5]">Builder</span>
+      <span className="text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">Builder</span>
       <div className="pill-track" title="Form builder version">
         {BUILDERS.map((b) => <button key={b} type="button" title={BUILDER_TIPS[b]} aria-pressed={v === b} onClick={() => setFormStudioUi(b)}>{b.toUpperCase()}</button>)}
       </div>
@@ -278,7 +278,7 @@ function VmEpUiSwitch() {
   if (!hash.startsWith('#/vm-endpoints')) return null;
   return (
     <div className="flex items-center gap-2">
-      <span className="text-[11px] font-medium text-[#7B8FA5]">Dashboard</span>
+      <span className="text-[11px] font-medium text-[color:var(--detail-text-muted,#7B8FA5)]">Dashboard</span>
       <div className="pill-track" title="Endpoints dashboard options">
         {VM_EP_UIS.map((u) => <button key={u.id} type="button" title={`${u.name}: ${u.tip}`} aria-pressed={v === u.id} onClick={() => setVmEpUi(u.id)}>{u.id.toUpperCase()}</button>)}
       </div>
@@ -299,7 +299,7 @@ function VmCveUiSwitch() {
   const fn = useVmFunnelUi();
   const ec = useVmEpColUi();
   if (!hash.startsWith('#/vm-cves')) return null;
-  const cap = 'text-[11px] font-medium text-[#7B8FA5]';
+  const cap = 'text-[11px] font-medium text-[color:var(--detail-text-muted,#7B8FA5)]';
   return (
     <div className="flex items-center gap-2">
       <span className={cap}>Dashboard</span>
@@ -371,7 +371,7 @@ interface HeaderProps {
 
 export function Header({ selectedCount, onOpenAdmin }: HeaderProps) {
   return (
-    <header className="flex h-[56px] items-center justify-between border-b border-[#e5e7eb] bg-white px-6">
+    <header className="flex h-[56px] items-center justify-between border-b border-[color:var(--detail-border,#e5e7eb)] bg-[color:var(--page-background-color,#fff)] px-6">
       <div className="flex items-center gap-4">
         <MotadataLogo />
         {/* V3 is FINAL (Zeni, 12 Oct 2026): the switch is hidden; V1, V2 and V4 stay built.
@@ -400,29 +400,29 @@ export function Header({ selectedCount, onOpenAdmin }: HeaderProps) {
         {/* Global Search — before Calendar. Hides itself for a role with nothing to search. */}
         <GlobalSearchButton />
 
-        <button className="flex h-[32px] w-[32px] items-center justify-center rounded text-[#6b7280] hover:bg-[#f3f4f6]">
+        <button className="flex h-[32px] w-[32px] items-center justify-center rounded text-[color:var(--detail-text-secondary,#6b7280)] hover:bg-[color:var(--detail-segment-active-bg,#f3f4f6)]">
           <Calendar size={18} strokeWidth={2} />
         </button>
         
-        <button className="flex h-[32px] w-[32px] items-center justify-center rounded text-[#6b7280] hover:bg-[#f3f4f6]">
+        <button className="flex h-[32px] w-[32px] items-center justify-center rounded text-[color:var(--detail-text-secondary,#6b7280)] hover:bg-[color:var(--detail-segment-active-bg,#f3f4f6)]">
           <Bell size={18} strokeWidth={2} />
         </button>
         
         <button
           onClick={onOpenAdmin ?? (() => { window.location.hash = '#/admin'; })}
           title="Admin"
-          className="flex h-[32px] w-[32px] items-center justify-center rounded text-[#6b7280] hover:bg-[#f3f4f6]"
+          className="flex h-[32px] w-[32px] items-center justify-center rounded text-[color:var(--detail-text-secondary,#6b7280)] hover:bg-[color:var(--detail-segment-active-bg,#f3f4f6)]"
         >
           <Settings size={18} strokeWidth={2} />
         </button>
         
         {/* The GLOBAL Keyboard shortcuts panel — every module's keys, opened on the page you are on. */}
-        <button onClick={openGlobalShortcuts} title="Keyboard shortcuts (?)" aria-label="Keyboard shortcuts" className="flex h-[32px] w-[32px] items-center justify-center rounded text-[#6b7280] hover:bg-[#f3f4f6]">
+        <button onClick={openGlobalShortcuts} title="Keyboard shortcuts (?)" aria-label="Keyboard shortcuts" className="flex h-[32px] w-[32px] items-center justify-center rounded text-[color:var(--detail-text-secondary,#6b7280)] hover:bg-[color:var(--detail-segment-active-bg,#f3f4f6)]">
           <Keyboard size={18} strokeWidth={2} />
         </button>
         
         {/* The GLOBAL Help guide — opens on the guide for the module you are on. */}
-        <button onClick={() => window.dispatchEvent(new CustomEvent('open-global-help'))} title="Help guide" aria-label="Help guide" className="flex h-[32px] w-[32px] items-center justify-center rounded text-[#6b7280] hover:bg-[#f3f4f6]">
+        <button onClick={() => window.dispatchEvent(new CustomEvent('open-global-help'))} title="Help guide" aria-label="Help guide" className="flex h-[32px] w-[32px] items-center justify-center rounded text-[color:var(--detail-text-secondary,#6b7280)] hover:bg-[color:var(--detail-segment-active-bg,#f3f4f6)]">
           <Info size={18} strokeWidth={2} />
         </button>
         

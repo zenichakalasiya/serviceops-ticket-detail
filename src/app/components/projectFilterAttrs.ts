@@ -26,34 +26,34 @@ const o = (labels: string[]) => labels.map((label) => ({ label }));
 /* The six states a project moves through, in lifecycle order — and the same colours the
    module's own table has always used, so a dot means the same thing on both. */
 export const PROJECT_STATUS_OPTIONS = [
-  { label: 'Open', color: '#3D8BD0' },
-  { label: 'Planning', color: '#8B5CF6' },
-  { label: 'Implementation', color: '#22C55E' },
-  { label: 'On Hold', color: '#D97706' },
+  { label: 'Open', color: 'var(--blue-40,#3D8BD0)' },
+  { label: 'Planning', color: 'var(--purple-60,#8B5CF6)' },
+  { label: 'Implementation', color: 'var(--green-50,#22C55E)' },
+  { label: 'On Hold', color: 'var(--orange-50,#D97706)' },
   { label: 'Completed', color: '#94A3B8' },
-  { label: 'Cancelled', color: '#EF4444' },
+  { label: 'Cancelled', color: 'var(--red-60,#EF4444)' },
 ];
 
 export const PROJECT_PRIORITY_OPTIONS = [
-  { label: 'Critical', color: '#DC2626' },
-  { label: 'High', color: '#F97316' },
+  { label: 'Critical', color: 'var(--red-60,#DC2626)' },
+  { label: 'High', color: 'var(--orange-65,#F97316)' },
   { label: 'Medium', color: '#94A3B8' },
-  { label: 'Low', color: '#22C55E' },
+  { label: 'Low', color: 'var(--green-50,#22C55E)' },
 ];
 
 /* Health, not lifecycle — the product carries both. "Implementation" says where a project
    is; "At Risk" says whether it will land. */
 export const PROJECT_HEALTH_OPTIONS = [
-  { label: 'On Track', color: '#22C55E' },
-  { label: 'At Risk', color: '#F59E0B' },
-  { label: 'Delayed', color: '#EF4444' },
+  { label: 'On Track', color: 'var(--green-50,#22C55E)' },
+  { label: 'At Risk', color: 'var(--yellow-60,#F59E0B)' },
+  { label: 'Delayed', color: 'var(--red-60,#EF4444)' },
   { label: 'Delivered', color: '#94A3B8' },
 ];
 
 export const PROJECT_RISK_OPTIONS = [
-  { label: 'Low', color: '#22C55E' },
-  { label: 'Medium', color: '#F59E0B' },
-  { label: 'High', color: '#EF4444' },
+  { label: 'Low', color: 'var(--green-50,#22C55E)' },
+  { label: 'Medium', color: 'var(--yellow-60,#F59E0B)' },
+  { label: 'High', color: 'var(--red-60,#EF4444)' },
 ];
 
 export const PROJECT_TYPE_OPTIONS = o([
@@ -119,17 +119,17 @@ export const PROJECT_FILTER_ATTRS: Attr[] = [
      of the filter picker AND Manage columns — but the Due By column, the progress bar and
      the Overdue / Ending-in-30-days saved views all read them. */
   { key: 'x_dueBand', label: 'Due By', icon: Hourglass, type: 'select', hidden: true, options: [
-    { label: 'Overdue', color: '#EF4444' },
-    { label: 'Due soon', color: '#F59E0B' },
-    { label: 'On track', color: '#22C55E' },
+    { label: 'Overdue', color: 'var(--red-60,#EF4444)' },
+    { label: 'Due soon', color: 'var(--yellow-60,#F59E0B)' },
+    { label: 'On track', color: 'var(--green-50,#22C55E)' },
     { label: 'Met', color: '#94A3B8' },
   ] },
   { key: 'x_progressBand', label: 'Completion', icon: Percent, type: 'select', hidden: true, options: [
     { label: 'Not started', color: '#94A3B8' },
-    { label: 'Under 25%', color: '#EF4444' },
-    { label: '25–75%', color: '#F59E0B' },
-    { label: 'Over 75%', color: '#3D8BD0' },
-    { label: 'Complete', color: '#22C55E' },
+    { label: 'Under 25%', color: 'var(--red-60,#EF4444)' },
+    { label: '25–75%', color: 'var(--yellow-60,#F59E0B)' },
+    { label: 'Over 75%', color: 'var(--detail-accent,#3D8BD0)' },
+    { label: 'Complete', color: 'var(--green-50,#22C55E)' },
   ] },
   { key: 'x_tasks', label: 'Tasks', icon: ListChecks, type: 'text', hidden: true },
   { key: 'x_milestones', label: 'Milestones', icon: Milestone, type: 'text', hidden: true },
