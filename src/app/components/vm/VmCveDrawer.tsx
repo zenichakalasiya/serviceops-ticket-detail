@@ -6,6 +6,7 @@
  * then Key Information and Affected Software, collapsed. */
 import { alertKpiItems } from '../HeaderAlertPills';
 import { Fragment, useEffect, useMemo, useState } from 'react';
+import { NumLink } from '../NumLink';
 import { Tooltip, TooltipContent, TooltipTrigger } from '../ui/tooltip';
 import { HeaderCopyButton } from '../HeaderCopyButton';
 import { Paginated } from '../Paginated';
@@ -48,7 +49,7 @@ export function VmCveDrawer(stack: StackProps) {
   const tabs: ShellTab[] = [
     { id: 'overview', label: 'Overview' },
     { id: 'patches', label: 'Patches', count: patches.length },
-    { id: 'endpoints', label: 'Affected Assets', count: c?.endpoints ?? 0 },
+    { id: 'endpoints', label: 'Affected Targets', count: c?.endpoints ?? 0 },
     { id: 'remediation', label: 'Remediation History', count: c ? deployments.filter((d) => d.patches.some((p) => c.hits.some((h) => vmFixByKey(h.fixKey)?.id === p))).reduce((n, d) => n + d.eps.length, 0) : 0 },
     { id: 'audit', label: 'Audit Trail' },
   ];
@@ -97,8 +98,8 @@ export function VmCveDrawer(stack: StackProps) {
        L1 = Button      a "View software" / "View endpoints" button in a last Actions column.
        L2 = Count link  the count itself is the link ("8 ›").
        L3 = Whole row   the row opens it (an arrow at its end); the drawer steps Previous / Next. */
-  const [asUi, setAsUi] = useState<'l1' | 'l2' | 'l3'>(() => { try { const v = localStorage.getItem('vmAssetListUi'); return v === 'l2' || v === 'l3' ? v : 'l1'; } catch { return 'l1'; } });
-  const pickAsUi = (v: 'l1' | 'l2' | 'l3') => { setAsUi(v); try { localStorage.setItem('vmAssetListUi', v); } catch { /* private mode */ } };
+  /* L2 is FINAL (Zeni, 30 Nov 2026): the count is the link (NumLink); the L1 | L2 | L3 pill is gone. L1 / L3 stay built. */
+  const asUi = 'l2' as 'l1' | 'l2' | 'l3';
   /* Overview density: Focused folds the two reference sections (scores, references) into one-line
      rows; Detailed shows everything open. A choice to compare (Zeni, 25 Nov 2026); opens on Focused. */
   /* ⚠️ DETAILED IS FINAL (Zeni, 25 Nov 2026) — Focused put the two score cards inside a third card,
@@ -215,7 +216,7 @@ export function VmCveDrawer(stack: StackProps) {
   );
   /* how a list row offers its second level, per option */
   const countCell = (n: number, onOpen: () => void, tip: string) => (asUi === 'l2'
-    ? <button type="button" title={tip} onClick={(ev) => { ev.stopPropagation(); onOpen(); }} className="inline-flex h-6 items-center gap-0.5 rounded bg-[color:var(--detail-pill-bg,#EBF5FF)] pl-2 pr-1 text-[12px] font-semibold tabular-nums text-[color:var(--page-link-color,#3D8BD0)] transition-colors hover:bg-[color:var(--neutral-lighter,#D6E9FB)]">{n}<ChevronRight size={13} /></button>
+    ? <NumLink n={n} title={tip} onClick={onOpen} />
     : <span className="tabular-nums">{n}</span>);
   const lastHead = asUi === 'l1' ? ['Actions'] : asUi === 'l3' ? [''] : [];
   const lastCol = asUi === 'l1' ? <col className="w-[160px]" /> : asUi === 'l3' ? <col className="w-[44px]" /> : null;
@@ -534,7 +535,7 @@ export function VmCveDrawer(stack: StackProps) {
 
           {ovVer === 'o2' && (
             <>
-              <div className="grid grid-cols-1 items-stretch gap-4 @5xl:grid-cols-2"><EpssCard c={c} noInfo /><CvssCard c={c} /></div>
+              <div className="grid grid-cols-1 items-stretch gap-4 @5xl:grid-cols-2"><EpssCard c={c} noInfo /><CvssCard c={c} noInfo /></div>
               <div className="grid grid-cols-1 items-stretch gap-4 @5xl:grid-cols-2 [&>*]:h-full"><RiskIndicators c={c} panel /><AdvisoryCards c={c} /></div>
             </>
           )}
@@ -603,13 +604,13 @@ export function VmCveDrawer(stack: StackProps) {
                   </tr></thead>
                   <tbody className="divide-y divide-[color:var(--detail-border,#e5e7eb)]">
                     {can.map((p) => { const on = picked.includes(p.fix.id); return (
-                      <tr key={p.fix.id} onClick={() => open.fix(p.fix.id)} className={`cursor-pointer transition-colors ${on ? 'bg-[color:var(--detail-surface,#F5FAFF)]' : 'hover:bg-[color:var(--detail-surface,#f9fafb)]'}`}>
+                      <tr key={p.fix.id} onClick={() => open.fix(p.fix.id)} className={`group cursor-pointer transition-colors ${on ? 'bg-[color:var(--detail-surface,#F5FAFF)]' : 'hover:bg-[color:var(--detail-surface,#f9fafb)]'}`}>
                         <td className="px-4 py-3" onClick={(ev) => ev.stopPropagation()}><input type="checkbox" aria-label={`Select ${p.fix.id}`} className={box} checked={on} onChange={() => toggle(p.fix.id)} /></td>
                         <td className="px-4 py-3"><IdLink id={p.fix.id} onClick={() => open.fix(p.fix.id)} title="Open this patch" /></td>
                         <td className={`${td} truncate`} title={p.fix.title}>{p.fix.title}</td>
                         <td className={tdMuted}>{FIX_CATEGORY[p.fix.kind]}</td>
                         <td className={`${tdMuted} truncate ${mono}`} title={fixedIn(p)}>{fixedIn(p) || '—'}</td>
-                        <td className="px-4 py-2"><button type="button" title="Show these endpoints" onClick={(ev) => { ev.stopPropagation(); setEpList(p.fix.title); }} className="inline-flex h-6 min-w-6 items-center justify-center rounded bg-[color:var(--detail-pill-bg,#EBF5FF)] px-1.5 text-[12px] font-medium tabular-nums text-[color:var(--page-link-color,#3D8BD0)] transition-colors hover:bg-[color:var(--neutral-lighter,#D6E9FB)]">{p.eps.size}</button></td>
+                        <td className="px-4 py-2"><NumLink n={p.eps.size} title="Show these endpoints" onClick={() => setEpList(p.fix.title)} /></td>
                       </tr>
                     ); })}
                   </tbody>
@@ -624,10 +625,10 @@ export function VmCveDrawer(stack: StackProps) {
                   <thead><tr className="border-b border-[color:var(--detail-border,#e5e7eb)]">{['Name', 'Fixed Version', 'Endpoints'].map((h) => <th key={h} className={th}>{h}</th>)}</tr></thead>
                   <tbody className="divide-y divide-[color:var(--detail-border,#e5e7eb)]">
                     {manualRows.map((p) => (
-                      <tr key={p.fix.id} onClick={() => openVmFix({ kind: 'manual', fixId: p.fix.id })} title="Open the remediation steps" className="cursor-pointer transition-colors hover:bg-[color:var(--detail-surface,#f9fafb)]">
+                      <tr key={p.fix.id} onClick={() => openVmFix({ kind: 'manual', fixId: p.fix.id })} title="Open the remediation steps" className="group cursor-pointer transition-colors hover:bg-[color:var(--detail-surface,#f9fafb)]">
                         <td className={`${td} truncate font-medium`} title={p.fix.title}>{p.fix.title}</td>
                         <td className={`${tdMuted} truncate ${mono}`} title={fixedIn(p)}>{fixedIn(p) || '—'}</td>
-                        <td className="px-4 py-2"><button type="button" title="Show these endpoints" onClick={(ev) => { ev.stopPropagation(); setEpList(p.fix.title); }} className="inline-flex h-6 min-w-6 items-center justify-center rounded bg-[color:var(--detail-pill-bg,#EBF5FF)] px-1.5 text-[12px] font-medium tabular-nums text-[color:var(--page-link-color,#3D8BD0)] transition-colors hover:bg-[color:var(--neutral-lighter,#D6E9FB)]">{p.eps.size}</button></td>
+                        <td className="px-4 py-2"><NumLink n={p.eps.size} title="Show these endpoints" onClick={() => setEpList(p.fix.title)} /></td>
                       </tr>
                     ))}
                   </tbody>
@@ -656,17 +657,17 @@ export function VmCveDrawer(stack: StackProps) {
                 options={swTypes.map((t) => ({ value: t, n: new Set(hits.filter((h) => typeOf(h) === t).map((h) => h.component)).size }))} />
             )}
             <div className="ml-auto flex items-center gap-2">
-              {(by === 'software' || epView === 'list') && (
+              {false && (by === 'software' || epView === 'list') && (
                 <div className="pill-track w-fit" title="List options: how a row opens its second level">
-                  {([['l1', 'Button in an Actions column'], ['l2', 'The count is the link'], ['l3', 'The whole row opens it']] as const).map(([v, tip]) => <button key={v} type="button" title={tip} aria-pressed={asUi === v} onClick={() => pickAsUi(v)}>{v.toUpperCase()}</button>)}
+                  {([['l1', 'Button in an Actions column'], ['l2', 'The count is the link'], ['l3', 'The whole row opens it']] as const).map(([v, tip]) => <button key={v} type="button" title={tip} aria-pressed={asUi === v} onClick={() => {}}>{v.toUpperCase()}</button>)}
                 </div>
               )}
               {by === 'endpoint' && <ViewToggle value={epView} onChange={setEpView} />}
               {by === 'endpoint'
                 ? <GridExport name={`${c.id}-affected-endpoints`} title={`Endpoints affected by ${c.id}`} meta={[['CVE', c.id], ['Title', cveTitle(c)]]} columns={['ID', 'Host Name', 'IP Address', 'OS Name', 'OS Version', 'Affected Software', 'Discover Date']}
                     rows={() => epRows.map((r) => [r.ep.id, r.ep.name, r.ep.ip, r.ep.osName, r.ep.osVersion, new Set(r.xs.map((x) => x.component)).size, fmtDay(r.first)])} />
-                : <GridExport name={`${c.id}-affected-software`} title={`Software affected by ${c.id}`} meta={[['CVE', c.id], ['Title', cveTitle(c)]]} columns={['Software', 'Type', 'Versions Count', 'Priority', 'Endpoints']}
-                    rows={() => swRows.map((r) => [r.name, r.type, r.versions, r.top, r.eps])} />}
+                : <GridExport name={`${c.id}-affected-software`} title={`Software affected by ${c.id}`} meta={[['CVE', c.id], ['Title', cveTitle(c)]]} columns={['Software', 'Type', 'Versions Count', 'Endpoints']}
+                    rows={() => swRows.map((r) => [r.name, r.type, r.versions, r.eps])} />}
             </div>
           </div>
           <DeployBulkBar count={bulk.length} onClear={() => setBulk([])}
@@ -678,17 +679,16 @@ export function VmCveDrawer(stack: StackProps) {
             <Paginated rows={swRows} perPage={25}>
               {(page) => (
                 <div className="overflow-x-auto"><table className="w-full min-w-[900px] table-fixed">
-                  <colgroup><col className="w-[44px]" /><col /><col className="w-[160px]" /><col className="w-[140px]" /><col className="w-[100px]" /><col className="w-[110px]" />{lastCol}</colgroup>
-                  <thead><tr className="border-b border-[color:var(--detail-border,#e5e7eb)]">{checkHead(swRows.filter((r) => deployableOf(r.xs).length).map((r) => 'sw:' + r.name))}{['Software', 'Type', 'Versions Count', 'Priority', 'Endpoints', ...lastHead].map((h, i) => <th key={i} className={th}>{h}</th>)}</tr></thead>
+                  <colgroup><col className="w-[44px]" /><col /><col className="w-[160px]" /><col className="w-[140px]" /><col className="w-[110px]" />{lastCol}</colgroup>
+                  <thead><tr className="border-b border-[color:var(--detail-border,#e5e7eb)]">{checkHead(swRows.filter((r) => deployableOf(r.xs).length).map((r) => 'sw:' + r.name))}{['Software', 'Type', 'Versions Count', 'Endpoints', ...lastHead].map((h, i) => <th key={i} className={th}>{h}</th>)}</tr></thead>
                   <tbody className="divide-y divide-[color:var(--detail-border,#e5e7eb)]">
                     {page.map((r) => { const go = () => setSwOpen(r.name); return (
-                      <tr key={r.name} onClick={asUi === 'l3' ? go : undefined} className={`transition-colors hover:bg-[color:var(--detail-surface,#f9fafb)] ${asUi === 'l3' ? 'cursor-pointer' : ''}`}>
+                      <tr key={r.name} onClick={asUi === 'l3' ? go : undefined} className={`group transition-colors hover:bg-[color:var(--detail-surface,#f9fafb)] ${asUi === 'l3' ? 'cursor-pointer' : ''}`}>
                         {checkCell('sw:' + r.name, deployableOf(r.xs).length > 0, 'software')}
                         <td className={td}><span className="flex min-w-0 items-center gap-2"><span className="truncate font-medium" title={r.name}>{r.name}</span>
                           {r.xs.some((x) => hitAvail(x) === 'Manual Workaround') && <button type="button" title="View the mitigation steps" onClick={(ev) => { ev.stopPropagation(); setWorkload(true); }} className="inline-flex flex-shrink-0 items-center gap-0.5 whitespace-nowrap rounded-sm py-0.5 pl-1.5 pr-1 text-[11.5px] font-medium transition-shadow hover:shadow-[0_0_0_1px_var(--orange-50,#F79009)]" style={{ backgroundColor: AV_TONE['Manual Workaround'][0], color: AV_TONE['Manual Workaround'][1] }}>Manual Workaround<ChevronRight size={12} /></button>}</span></td>
                         <td className={`${tdMuted} truncate`}>{r.type}</td>
                         <td className={`${td} tabular-nums`}>{r.versions || '—'}</td>
-                        <td className="px-4 py-3"><PrioDot p={r.top} /></td>
                         <td className={td}>{countCell(r.eps, go, 'Show the endpoints with this software')}</td>
                         {lastCell('View endpoints', go)}
                       </tr>
@@ -729,7 +729,7 @@ export function VmCveDrawer(stack: StackProps) {
                   <thead><tr className="border-b border-[color:var(--detail-border,#e5e7eb)]">{checkHead(epRows.filter((r) => deployableOf(r.xs).length).map((r) => 'ep:' + r.ep.id))}{['ID', 'Host Name', 'IP Address', 'OS Name', 'OS Version', 'Affected Software', 'Discover Date', ...lastHead].map((h, i) => <th key={i} className={th}>{h}</th>)}</tr></thead>
                   <tbody className="divide-y divide-[color:var(--detail-border,#e5e7eb)]">
                     {page.map(({ ep, xs, top, first }) => { const go = () => setEpSoft(ep.id); return (
-                      <tr key={ep.id} onClick={asUi === 'l3' ? go : undefined} className={`transition-colors hover:bg-[color:var(--detail-surface,#f9fafb)] ${asUi === 'l3' ? 'cursor-pointer' : ''}`}>
+                      <tr key={ep.id} onClick={asUi === 'l3' ? go : undefined} className={`group transition-colors hover:bg-[color:var(--detail-surface,#f9fafb)] ${asUi === 'l3' ? 'cursor-pointer' : ''}`}>
                         {checkCell('ep:' + ep.id, deployableOf(xs).length > 0, 'endpoint')}
                         <td className="px-4 py-3" onClick={(ev) => ev.stopPropagation()}><IdLink id={ep.id} onClick={() => open.endpoint(ep.id)} title="Open endpoint details" /></td>
                         <td className={`${td} truncate font-medium`} title={ep.name}>{ep.name}</td>
@@ -757,7 +757,7 @@ export function VmCveDrawer(stack: StackProps) {
           <RemediationList
             keep={(d) => d.patches.some((p) => fixIds.has(p))}
             emptyTitle={patches.length > 0 ? 'No patch deployments for this CVE yet' : 'No patch to deploy yet'}
-            emptyText={patches.length > 0 ? 'Press Deploy Patch on one of its patches, or on an endpoint in Affected Assets, to create a deployment. It will be listed here.' : 'No vendor patch resolves this CVE yet. See How to fix it in the panel on the right.'}
+            emptyText={patches.length > 0 ? 'Press Deploy Patch on one of its patches, or on an endpoint in Affected Targets, to create a deployment. It will be listed here.' : 'No vendor patch resolves this CVE yet. See How to fix it in the panel on the right.'}
             emptyAction={patches.length > 0 ? <button type="button" onClick={() => setTab('patches')} className="inline-flex h-8 items-center rounded bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] px-3 text-[13px] font-medium text-[color:var(--on-fill,#fff)] transition-colors hover:bg-[color:var(--primary-button-hover-bg,#3478B5)] hover:[--on-fill:var(--primary-button-text,#fff)]">View {patches.length} patch{patches.length === 1 ? '' : 'es'}</button> : undefined}
           />
         </div>

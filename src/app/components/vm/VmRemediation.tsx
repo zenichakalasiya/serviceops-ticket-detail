@@ -9,7 +9,7 @@
  * Deployments live in vmDeployStore (this browser only; nothing is sent to an endpoint). */
 import { useEffect, useMemo, useState } from 'react';
 import { toast } from 'sonner';
-import { Hand, Search, ShieldAlert, Trash2, Wrench, X } from 'lucide-react';
+import { Copy, ExternalLink, Hand, Search, ShieldAlert, Trash2, Wrench, X } from 'lucide-react';
 import { Paginated } from '../Paginated';
 import { matchesSearch } from '../ComplianceTabFilter';
 import { Card, FactGrid, IdLink, mono, SevDot, StepList, td, tdMuted, th, VmPickGrid, VmSidePanel } from './VmShared';
@@ -107,18 +107,30 @@ export function FixAction({ fix, endpointId, after, onWorkload, picked }: { fix?
 }
 
 /* ── Manual Patch: a software upgrade is applied by hand, so it gets steps ──── */
-function ManualPanel({ fix, endpointId }: { fix: VmFix; endpointId?: string }) {
+function ManualPanel({ fix, endpointId, startTab }: { fix: VmFix; endpointId?: string; startTab?: 'remediation' | 'endpoints' }) {
   const open = useVmOpen();
-  const [tab, setTab] = useState<'remediation' | 'endpoints'>('remediation');
+  const [tab, setTab] = useState<'remediation' | 'endpoints'>(startTab ?? 'remediation');
   const hits = fix.hits.filter((h) => !endpointId || h.endpointId === endpointId);
   const all = hits.length ? hits : fix.hits;
   const sw = fix.software[0] || 'the software', to = fix.fixVersion || '';
   const versions = [...new Set(all.flatMap((h) => h.versions))];
+  /* The steps from Zeni's reference (30 Nov 2026): add the new version as a package, push it with a Package
+     Deployment, close the software, rescan. "Microsoft .NET Host - 8.0.32 (x64)" → product "Microsoft .NET Host",
+     package name "Microsoft .NET Host 8.0.33 (x64)".
+     ⚠️ Admin › Packages has no screen in this prototype: the link opens the Admin hub. */
+  const product = sw.replace(/\s+-\s+\d[\w.]*.*$/, '').trim() || sw;
+  const arch = (/\((x64|x86|arm64)\)/i.exec(sw) ?? [])[1];
+  const pkgName = `${product}${to ? ` ${to}` : ''}${arch ? ` (${arch})` : ''}`;
+  const epN = new Set(all.map((h) => h.endpointId)).size;
+  const link = (label: string, hash: string) => (
+    <a href={`${location.pathname}${hash}`} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 font-semibold text-[color:var(--detail-text,#364658)] hover:text-[color:var(--page-link-color,#3D8BD0)]">{label}<ExternalLink size={13} className="text-[color:var(--page-link-color,#3D8BD0)]" /></a>
+  );
   const steps = [
-    <>Get {sw} {to ? <><b className={`font-semibold ${mono}`}>{to}</b> or later</> : 'the fixed version'} from the vendor.</>,
-    <>Close {sw} on each endpoint, then run the installer for the new version.</>,
-    <>Restart {sw}, or the computer if the installer asks for it.</>,
-    <>Rescan the endpoint{all.length === 1 ? '' : 's'}: {fix.cves.length === 1 ? 'the CVE clears' : `the ${fix.cves.length.toLocaleString()} CVEs clear`} once {to ? `version ${to} or later` : 'the fixed version'} is found.</>,
+    <>Get {product} {to ? <><b className="font-semibold">{to}</b> or later</> : 'the fixed version'} from the vendor and add it as a package in {link('Admin › Packages', '#/admin')}. Name it <b className="font-semibold">{pkgName}</b>
+      <button type="button" title="Copy the package name" aria-label="Copy the package name" onClick={() => { navigator.clipboard?.writeText(pkgName).then(() => toast.success('Package name copied'), () => {}); }} className="ml-1 inline-flex size-5 translate-y-[3px] items-center justify-center rounded text-[color:var(--detail-text-muted,#7B8FA5)] hover:bg-[color:var(--detail-surface,#F1F5F9)] hover:text-[color:var(--page-link-color,#3D8BD0)]"><Copy size={12} /></button></>,
+    <>Create a {link('Package Deployment', '#/package-deployments')} with that package. The {epN === 1 ? 'endpoint that needs it is' : `${epN} endpoints that need it are`} already added: pick a deployment policy and publish.</>,
+    <>Close {product} on each endpoint so the old version can be replaced. Restart it, or the computer, if the installer asks.</>,
+    <>Rescan the endpoint{epN === 1 ? '' : 's'}: {fix.cves.length === 1 ? 'the CVE clears' : `the ${fix.cves.length.toLocaleString()} CVEs clear`} once {to ? `version ${to} or later` : 'the fixed version'} is found.</>,
   ];
   return (
     <VmSidePanel width={860} onClose={closeVmFix} title="Manual Patch" sub={fix.title}>
@@ -189,7 +201,7 @@ export function VmFixHost() {
   if (!req || !fix) return null;
   if (req.kind === 'workaround') return <WorkaroundPanel key={`w${fix.id}`} fix={fix} />;
   return req.kind === 'manual'
-    ? <ManualPanel key={`m${fix.id}${req.endpointId ?? ''}`} fix={fix} endpointId={req.endpointId} />
+    ? <ManualPanel key={`m${fix.id}${req.endpointId ?? ''}${req.tab ?? ''}`} fix={fix} endpointId={req.endpointId} startTab={req.tab} />
     : <DeployPanel key={`d${fix.id}${req.endpointId ?? ''}`} fix={fix} endpointId={req.endpointId} after={req.after} />;
 }
 

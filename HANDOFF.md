@@ -1,3 +1,40 @@
+# Handoff — 2026-11-30 (night): Vulnerability (New) — clickable number, priority boxes, KPI sets, renames
+
+> Sessions share this file. This top part is the newest; older notes follow.
+
+## Read first
+CLAUDE.md › "Vulnerability (New), 30 Nov 2026 (night, Zeni)" (just above "Not built from the reference").
+
+## What we worked on this session
+Zeni's follow-up list, done across two terminals: one clickable-number look product-wide, priority colours, KPI sets,
+CVE / endpoint page renames.
+
+## Completed (published)
+- `NumLink` = THE clickable number (gallery u4), in every Vm count column and the Patch module's Impacted Endpoints.
+- Priority column: tinted boxes P0–P4 (P0 critical deepest, P1 red, P2 orange, P3 yellow, P4 green).
+- Detected CVEs: KPI set pill Doc | Split (earlier split cards back; looks A/B/B1–B6/D on every dashboard version);
+  doc cards drawn like the Endpoints listing's KPIs.
+- CVE page: Affected Targets tab, no Priority column, L2 final, CVSS Score card + version dropdown.
+- Endpoint page: CVEs view pill, OS type tile first, S1 final, OS software first row.
+- Vulnerabilities listing: Deployable | Manual Patches tabs. Column Gallery u1–u4 columns.
+
+## In progress
+Nothing mid-flight.
+
+## Next steps
+- Zeni to pick the Doc vs Split KPI set and the KPI look.
+- Roll the approval pill out to every Approval Status column.
+- Still open: Software sub-tab "component level"; H1|H2, O1|O2; whether "no red" applies to the CVE Overview score tiles.
+
+## Decisions made
+- One clickable number everywhere (NumLink, u4); E1–E4 retired from the listing.
+- Priority map: P0 critical, P1 red, P2 high, P3 medium, P4 low.
+
+## Gotchas & notes
+- Two terminals edited the same files this round; the commit holds both. `scripts/build-vm-data.mjs` (reference key) stays out.
+
+---
+
 # Handoff — 2026-11-30 (evening): Vulnerability (New) rework round + Column Gallery
 
 > Sessions share this file. This top part is the newest; older notes follow.

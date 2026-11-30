@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { NumLink } from './NumLink';
 import { Search, X, ExternalLink, ChevronDown, Check } from 'lucide-react';
 import { toast } from 'sonner';
 import { Pagination } from './Pagination';
@@ -248,13 +249,7 @@ export function PatchVulnerabilitiesTab({ endpoints = INITIAL_COMPUTERS }: Patch
                 <td className="px-4 py-3 whitespace-nowrap text-[12px] text-[color:var(--detail-text,#364658)]">{v.vulnerabilityType}</td>
                 <td className="px-4 py-3 whitespace-nowrap text-[12px] text-[color:var(--detail-text,#364658)]">{v.patchAvailability}</td>
                 <td className="px-4 py-3 whitespace-nowrap text-[12px]">
-                  <button
-                    onClick={() => setEndpointsForVuln(v)}
-                    title="View impacted endpoints"
-                    className="inline-flex items-center justify-center min-w-[24px] rounded bg-[color:var(--detail-pill-bg,#e8f4fd)] px-2 py-0.5 text-[12px] font-semibold text-[color:var(--detail-accent,#3D8BD0)] hover:bg-[color:var(--neutral-lighter,#d0e8f9)] transition-colors"
-                  >
-                    {v.impactedEndpoints}
-                  </button>
+                  <NumLink n={Number(v.impactedEndpoints) || 0} title="View impacted endpoints" onClick={() => setEndpointsForVuln(v)} />
                 </td>
                 <td className="px-4 py-3 whitespace-nowrap text-[12px] font-medium text-[color:var(--detail-text,#364658)]">{v.cvssScore}</td>
                 <td className="px-4 py-3 whitespace-nowrap text-[12px] text-[color:var(--detail-text,#364658)]">{v.publishedDate}</td>

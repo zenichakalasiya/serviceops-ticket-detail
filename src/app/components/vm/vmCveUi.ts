@@ -100,6 +100,23 @@ export function useVmKpiUi(): VmKpiUi {
 }
 
 /**
+ * Which SET of KPI cards the Detected CVEs page shows (Zeni, 30 Nov 2026):
+ *   doc   = the five cards from her Word doc — Total by priority, then four plain counts with one line each.
+ *   split = her earlier cards, each split by its own filter (priority · exploited by time public · zero-days ·
+ *           fixes available · EPSS), drawn in the KPI looks A, B, B1–B6, D (B2–B6 show only the critical slices).
+ * Opens on doc.
+ */
+export type VmKpiSet = 'doc' | 'split';
+const SET_KEY = 'vmCveKpiSet', SET_EVENT = 'vm-cve-kpi-set';
+export const readVmKpiSet = (): VmKpiSet => { try { return localStorage.getItem(SET_KEY) === 'split' ? 'split' : 'doc'; } catch { return 'doc'; } };
+export function setVmKpiSet(v: VmKpiSet) { try { localStorage.setItem(SET_KEY, v); } catch { /* private mode */ } window.dispatchEvent(new Event(SET_EVENT)); }
+export function useVmKpiSet(): VmKpiSet {
+  const [v, setV] = useState(readVmKpiSet);
+  useEffect(() => { const on = () => setV(readVmKpiSet()); window.addEventListener(SET_EVENT, on); return () => window.removeEventListener(SET_EVENT, on); }, []);
+  return v;
+}
+
+/**
  * V3's funnel widget, in three drawings to compare (Zeni, 25 Nov 2026). Same five layers, each still a
  * door into the list. Picked from the "Funnel" pill beside the logo, shown only while the dashboard is V3.
  *   F1 = Funnel     centred bars that narrow, one per layer.

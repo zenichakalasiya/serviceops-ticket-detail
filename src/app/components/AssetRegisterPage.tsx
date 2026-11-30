@@ -86,6 +86,7 @@ export function AssetRegisterPage({
   primaryAction,
   primaryActionInTitle = false,
   titleExtra,
+  subTabs,
   layouts,
   defaultCardFields,
   showBarcodeTools = false,
@@ -148,6 +149,8 @@ export function AssetRegisterPage({
   primaryActionInTitle?: boolean;
   /** Anything to sit at the right of the TITLE line (e.g. Compliance's version menu). */
   titleExtra?: React.ReactNode;
+  /** A tab strip drawn right under the title bar (e.g. Deployable | Manual Patches). Opt-in. */
+  subTabs?: React.ReactNode;
   /** The layouts this module offers, in the picker's order. Defaults to List (+ Dashboard
       where the module builds one) — a register with no work-in-flight axis has no board. */
   layouts?: React.ComponentProps<typeof TicketGridToolbar>['layouts'];
@@ -483,6 +486,7 @@ export function AssetRegisterPage({
                 }
               />
             )}
+            {!drillFrom && subTabs}
             <main className="flex-1 overflow-hidden flex flex-col">
               {/* The board owns its own scrolling and has to FILL the area, or a collapsed
                   lane shrinks to the height of its own label. The grid keeps the page scroll.

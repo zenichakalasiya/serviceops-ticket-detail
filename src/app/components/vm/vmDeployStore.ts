@@ -18,7 +18,7 @@ export interface VmDeployment {
   patches: string[]; eps: string[];
   policy: string; notify: string; reboot: string; retries: number;
 }
-export type VmFixRequest = { kind: 'deploy' | 'manual' | 'workaround'; fixId: string; endpointId?: string; after?: () => void } | null;
+export type VmFixRequest = { kind: 'deploy' | 'manual' | 'workaround'; fixId: string; endpointId?: string; after?: () => void; /** the manual-patch drawer's first tab */ tab?: 'remediation' | 'endpoints' } | null;
 
 interface Store { list: VmDeployment[]; request: VmFixRequest; subs: Set<() => void> }
 const KEY = 'vmDeployments';

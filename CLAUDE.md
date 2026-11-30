@@ -3887,6 +3887,24 @@ at `http://10.20.40.92:8088` (key in `scripts/build-vm-data.mjs`) with OUR compo
 - **CVE Overview O1 | O2 (30 Nov 2026, Zeni):** a pill at the RIGHT END OF THE TAB ROW, shown on the Overview tab (`VmDetailShell tabsRight`; localStorage `vmCveOverviewVer`,
   opens on O1). **O1** = as before (section headings + ⓘ). **O2** = the same cards in the same order with NO section names
   and no ⓘ (EpssCard `noInfo`): EPSS | CVSS, then Risk indicators | Advisory details at EQUAL height (`[&>*]:h-full`); CWE information stays in the right panel in both versions (Zeni).
+- **Vulnerability (New), 30 Nov 2026 (night, Zeni):**
+  - **ONE clickable number, `NumLink`** (`components/NumLink.tsx`) = the gallery's u4: number in the primary colour with a
+    dotted underline at rest; on row hover a page-coloured pill with a 1px border and an arrow appears (room reserved,
+    nothing moves); 0 = a dash. Used by every count that opens a drawer or tab (Impacted Devices, the Affected Targets
+    counts, the Patch module's Impacted Endpoints). The E1–E4 Endpoints-col pill is retired; E/U looks stay in the Column Gallery.
+  - **Priority boxes** (`PRIO_BOX` in TicketTable, plain hex): every priority is a tinted box — P0 critical (deepest, bold),
+    P1 red, P2 high orange, P3 medium yellow, P4 low green.
+  - **Detected CVEs KPI set** pill beside the logo, **Doc | Split** (`useVmKpiSet`, localStorage `vmCveKpiSet`, opens on Doc):
+    Doc = the doc's five cards (the four plain ones drawn exactly like the Endpoints listing's KPIs — red #DC2626, orange
+    #EA580C, amber #B45309, faint 11px subtext); Split = the earlier split cards (Priority · Exploited by time public ·
+    Zero-days · Fixes Available · EPSS). The KPI looks pill (A, B, B1–B6, D) now applies on every dashboard version.
+  - CVE page: tab **Affected Targets** (was Affected Assets); its Software list has no Priority column; the L1|L2|L3 pill is
+    gone — **L2 final** (the count is the link). CVSS card = **CVSS Score** + info icon, version dropdown on the card's right.
+  - Endpoint page: the Vulnerabilities tab's first view pill reads **CVEs** (KPI "Total CVEs"); By Type tiles put the OS
+    type first; S1 software panel FINAL (S2 built, hidden); the OS software takes the first row.
+  - Vulnerabilities listing has a **Deployable | Manual Patches** tab strip (`AssetRegisterPage subTabs`, opt-in); Manual
+    Patches has no ID column and opens the manual patch drawer (`VmFixRequest.tab`).
+  - Sidebar flyout order: Dashboard · Vulnerabilities · Detected CVEs · Endpoints.
 - Not built from the reference: Scan Now, running a fix on the local computer (the link is view-only), History tab, Central server page.
 - Open with Zeni: "redirect to the listing page of that ID" was read as "open that record's page";   sidebar name/placement; whether this becomes a module version (NOT added to versions.json).
 

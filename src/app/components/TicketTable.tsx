@@ -1,6 +1,6 @@
 import { Fragment, cloneElement, isValidElement, useEffect, useLayoutEffect, useRef, useState, type ReactElement } from 'react';
 import { createPortal } from 'react-dom';
-import { Archive, ArchiveRestore, CalendarClock, Copy, History, Loader2, Play, MoreVertical, SquarePen, GitMerge, TriangleAlert, Armchair, ArrowDown, ArrowLeftRight, ArrowLeftToLine, ArrowRightToLine, ArrowUp, ArrowUpDown, Check, ChevronDown, CircleCheck, CornerUpLeft, AirVent, BatteryFull, Cable, Camera, Database, FileText, Headphones, Keyboard, MemoryStick, Mouse, Plug, Printer, SprayCan, Trash2, Usb, Lightbulb, MonitorCog, Smartphone, Server, AppWindow, Lock, ChevronLeft, ChevronRight, ExternalLink, EyeOff, Filter, Flag, RotateCw, GripVertical, Inbox, Layers, ListChecks, MessageSquare, Package, Pencil, Pin, Plus, Search, SearchX, ThumbsDown, ThumbsUp, UserCheck, X } from 'lucide-react';
+import { Archive, Hand, ArchiveRestore, CalendarClock, Copy, History, Loader2, Play, MoreVertical, SquarePen, GitMerge, TriangleAlert, Armchair, ArrowDown, ArrowLeftRight, ArrowLeftToLine, ArrowRightToLine, ArrowUp, ArrowUpDown, Check, ChevronDown, CircleCheck, CornerUpLeft, AirVent, BatteryFull, Cable, Camera, Database, FileText, Headphones, Keyboard, MemoryStick, Mouse, Plug, Printer, SprayCan, Trash2, Usb, Lightbulb, MonitorCog, Smartphone, Server, AppWindow, Lock, ChevronLeft, ChevronRight, ExternalLink, EyeOff, Filter, Flag, RotateCw, GripVertical, Inbox, Layers, ListChecks, MessageSquare, Package, Pencil, Pin, Plus, Search, SearchX, ThumbsDown, ThumbsUp, UserCheck, X } from 'lucide-react';
 import { IconAssetUpdate } from './SidebarIcons';
 import { toast } from 'sonner';
 import { AiSparkle } from './AiSparkle';
@@ -20,6 +20,7 @@ import { TEAM_FILTER_ATTRS, TEAM_STATUS_OPTIONS } from './teamFilterAttrs';
 import { PROJECT_FILTER_ATTRS, PROJECT_STATUS_OPTIONS } from './projectFilterAttrs';
 import { DEPLOY_STATUS_OPTIONS, PATCH_DEPLOY_FILTER_ATTRS, PATCH_FILTER_ATTRS } from './patchFilterAttrs';
 import { PACKAGE_DEPLOY_FILTER_ATTRS, REGISTRY_DEPLOY_FILTER_ATTRS } from './packageFilterAttrs';
+import { NumLink } from './NumLink';
 import { VM_CVE_FILTER_ATTRS, VM_ENDPOINT_FILTER_ATTRS, VM_FIX_FILTER_ATTRS, VM_PRIO_OPTIONS } from './vm/vmFilterAttrs';
 import { useVmEpColUi } from './vm/vmCveUi';
 import { POLICY_FILTER_ATTRS, POLICY_RESULT_OPTIONS, POLICY_STATUS_OPTIONS, POSTURE_OPTIONS, SCAN_STATUS_OPTIONS, VIZ_BENCHMARK_FILTER_ATTRS, VIZ_RESOURCE_FILTER_ATTRS, VIZ_RULE_FILTER_ATTRS } from './complianceFilterAttrs';
@@ -45,6 +46,11 @@ import { Tooltip, TooltipContent, TooltipTrigger } from './ui/tooltip';
    The KEYBOARD quick-peek (Space on the focused row, SHORTCUTS.md §5) is not
    affected by this flag and keeps working either way. */
 const ID_HOVER_PEEK = false;
+/** Vulnerability (New) priority boxes: [background, text]. All tinted; P0 is a deeper tint + bold (Zeni, 30 Nov 2026: the
+ *  solid red shouted, then no outline either). P1 red · P2 high · P3 medium · P4 low. */
+const PRIO_BOX: Record<string, [string, string]> = {
+  P0: ['#FEE4E2', '#912018'], P1: ['#FEF3F2', '#B42318'], P2: ['#FFEDD5', '#C2410C'], P3: ['#FEF9C3', '#A16207'], P4: ['#DCFCE7', '#15803D'],
+};
 
 /* The other half of the row's "Open in a new tab" link: the fresh tab lands with
    ?open=<id>, and the listing hands that row straight to its detail page.
@@ -732,7 +738,9 @@ export type RowAction =
   /* Compliance Policy: scan now. */
   | 'run'
   /* Compliance Policy: archive or unarchive (there is no delete). */
-  | 'archive';
+  | 'archive'
+  /* Vulnerabilities › Manual Patches: open the manual patch's remediation steps. */
+  | 'manual-patch';
 
 export const MONEY_COLS = new Set(['x_cost', 'x_totalCost', 'x_invoiceAmount', 'x_paymentAmount']);
 /** "500,000.00 INR" → "500,000.00" — the unit lives in the header. */
@@ -1640,7 +1648,7 @@ interface TicketTableProps {
       'asset' renders the Hardware Assets columns (Asset Type · Status · Host Name ·
       IP · Used By · Managed By Group · Managed By · Serial). Each module gets its
       own storage key, so request column prefs stay intact. */
-  moduleCols?: 'change' | 'release' | 'asset' | 'software' | 'meter' | 'cmdb' | 'knowledge' | 'report' | 'task' | 'team' | 'project' | 'vuln' | 'cve' | 'endpoint' | 'patch' | 'patch-deployment' | 'package-deployment' | 'registry-deployment' | 'compliance-policy' | 'cviz-benchmark' | 'cviz-rule' | 'cviz-resource' | 'vm-endpoint' | 'vm-cve' | 'vm-fix' | 'apt' | 'apd' | 'nonit' | 'consumable' | 'license' | 'contract' | 'purchase' | 'approval' | 'gallery';
+  moduleCols?: 'change' | 'release' | 'asset' | 'software' | 'meter' | 'cmdb' | 'knowledge' | 'report' | 'task' | 'team' | 'project' | 'vuln' | 'cve' | 'endpoint' | 'patch' | 'patch-deployment' | 'package-deployment' | 'registry-deployment' | 'compliance-policy' | 'cviz-benchmark' | 'cviz-rule' | 'cviz-resource' | 'vm-endpoint' | 'vm-cve' | 'vm-fix' | 'vm-manual' | 'apt' | 'apd' | 'nonit' | 'consumable' | 'license' | 'contract' | 'purchase' | 'approval' | 'gallery';
   /** Per-row actions — the Approvals grid's decisions, and the Reports grid's Action
       column. The module decides what each one does. */
   onRowAction?: (ticket: Ticket, action: RowAction) => void;
@@ -1897,6 +1905,10 @@ export function TicketTable({
         { key: 'g~consumable~x_availableQty', label: 'Count chip + tip · Consumables', w: 250 },
         { key: 'g~compliance-policy~x_endpoints~row', label: 'Link on row hover · Compliance', w: 250 },
         { key: 'g~vm-cve~x_impacted~e2', label: 'Link on hover (E2) · CVEs (New)', w: 257 },
+        { key: 'g~vm-cve~x_impacted~u1', label: 'Underline + arrow always · CVEs (New)', w: 272 },
+        { key: 'g~vm-cve~x_impacted~u2', label: 'Underline always, arrow on hover · CVEs (New)', w: 320 },
+        { key: 'g~vm-cve~x_impacted~u3', label: 'Pill + arrow on hover · CVEs (New)', w: 260 },
+        { key: 'g~vm-cve~x_impacted~u4', label: 'Underline + pill and arrow on hover · CVEs (New)', w: 330 },
         { key: 'g~knowledge~x_feedback', label: 'Thumbs counts · Knowledge', w: 214 },
         /* SCORES */
         { key: 'g~vm-cve~x_cvss', label: 'Score colour · CVEs (New)', w: 214 },
@@ -1904,7 +1916,7 @@ export function TicketTable({
         /* STATES */
         { key: 'g~~dueStatus', label: 'SLA status · Requests', w: 185 },
         { key: 'g~task~x_overdue', label: 'SLA hourglass · Tasks', w: 185 },
-        { key: 'g~vm-cve~x_prio', label: 'P0/P1 box, P2–P4 dot · CVEs (New)', w: 272 },
+        { key: 'g~vm-cve~x_prio', label: 'Priority box P0–P4 · CVEs (New)', w: 244 },
         { key: 'g~vm-cve~x_severity', label: 'Severity dot · CVEs (New)', w: 214 },
         { key: 'g~vm-cve~x_approval', label: 'Approval dot · CVEs (New)', w: 207 },
         { key: 'g~knowledge~x_approvalStatus', label: 'Tinted word · Knowledge', w: 200 },
@@ -2184,6 +2196,16 @@ export function TicketTable({
         { key: 'x_pubDate', label: 'Release Date', w: 150 },
         { key: 'x_impacted', label: 'Impacted Endpoints', w: 170 },
     ],
+    /* Vulnerabilities › Manual Patches (Zeni, 30 Nov 2026): a software upgrade applied by hand — NO ID column (a manual
+       patch has none). Patch Availability is the Manual Patch button that opens its remediation steps. */
+    'vm-manual': [
+        { key: 'subject', label: 'Name', flex: true, w: 360, maxW: 620 },
+        { key: 'x_category', label: 'Category', w: 170 },
+        { key: 'x_prio', label: 'Priority', w: 100 },
+        { key: 'x_fixedIn', label: 'Fixed In', w: 170 },
+        { key: 'x_impacted', label: 'Endpoints', w: 120 },
+        { key: 'x_manualAction', label: 'Patch Availability', w: 170 },
+    ],
     /* Automatic Patch Tests — the module's own columns. The three counts can be unknown on a
        schedule nobody has built out, so they go through NULLABLE_COUNT_COLS and print a dash
        rather than a 0 that would claim "no tests". */
@@ -2403,7 +2425,7 @@ export function TicketTable({
      the request extras. */
   /* Vulnerability (New) › Detected CVEs: the Impacted Endpoints look (E1 | E2 | E3) re-renders the grid when picked. */
   const vmEpColUi = useVmEpColUi();
-  const MODULE_ATTRS = moduleCols === 'asset' ? HARDWARE_FILTER_ATTRS : moduleCols === 'software' ? SOFTWARE_FILTER_ATTRS : moduleCols === 'nonit' ? NONIT_FILTER_ATTRS : moduleCols === 'consumable' ? CONSUMABLE_FILTER_ATTRS : moduleCols === 'license' ? LICENSE_FILTER_ATTRS : moduleCols === 'contract' ? CONTRACT_FILTER_ATTRS : moduleCols === 'purchase' ? PURCHASE_FILTER_ATTRS : moduleCols === 'meter' ? METER_FILTER_ATTRS : moduleCols === 'cmdb' ? CMDB_FILTER_ATTRS : moduleCols === 'knowledge' ? KNOWLEDGE_FILTER_ATTRS : moduleCols === 'report' ? REPORT_FILTER_ATTRS : moduleCols === 'task' ? TASK_FILTER_ATTRS : moduleCols === 'team' ? TEAM_FILTER_ATTRS : moduleCols === 'project' ? PROJECT_FILTER_ATTRS : moduleCols === 'vuln' ? VULN_FILTER_ATTRS : moduleCols === 'cve' ? CVE_FILTER_ATTRS : moduleCols === 'endpoint' ? ENDPOINT_FILTER_ATTRS : moduleCols === 'patch' ? PATCH_FILTER_ATTRS : moduleCols === 'patch-deployment' ? PATCH_DEPLOY_FILTER_ATTRS : moduleCols === 'package-deployment' ? PACKAGE_DEPLOY_FILTER_ATTRS : moduleCols === 'registry-deployment' ? REGISTRY_DEPLOY_FILTER_ATTRS : moduleCols === 'compliance-policy' ? POLICY_FILTER_ATTRS : moduleCols === 'cviz-benchmark' ? VIZ_BENCHMARK_FILTER_ATTRS : moduleCols === 'cviz-rule' ? VIZ_RULE_FILTER_ATTRS : moduleCols === 'cviz-resource' ? VIZ_RESOURCE_FILTER_ATTRS : moduleCols === 'apt' ? APT_FILTER_ATTRS : moduleCols === 'vm-endpoint' ? VM_ENDPOINT_FILTER_ATTRS : moduleCols === 'vm-cve' ? VM_CVE_FILTER_ATTRS : moduleCols === 'vm-fix' ? VM_FIX_FILTER_ATTRS : null;
+  const MODULE_ATTRS = moduleCols === 'asset' ? HARDWARE_FILTER_ATTRS : moduleCols === 'software' ? SOFTWARE_FILTER_ATTRS : moduleCols === 'nonit' ? NONIT_FILTER_ATTRS : moduleCols === 'consumable' ? CONSUMABLE_FILTER_ATTRS : moduleCols === 'license' ? LICENSE_FILTER_ATTRS : moduleCols === 'contract' ? CONTRACT_FILTER_ATTRS : moduleCols === 'purchase' ? PURCHASE_FILTER_ATTRS : moduleCols === 'meter' ? METER_FILTER_ATTRS : moduleCols === 'cmdb' ? CMDB_FILTER_ATTRS : moduleCols === 'knowledge' ? KNOWLEDGE_FILTER_ATTRS : moduleCols === 'report' ? REPORT_FILTER_ATTRS : moduleCols === 'task' ? TASK_FILTER_ATTRS : moduleCols === 'team' ? TEAM_FILTER_ATTRS : moduleCols === 'project' ? PROJECT_FILTER_ATTRS : moduleCols === 'vuln' ? VULN_FILTER_ATTRS : moduleCols === 'cve' ? CVE_FILTER_ATTRS : moduleCols === 'endpoint' ? ENDPOINT_FILTER_ATTRS : moduleCols === 'patch' ? PATCH_FILTER_ATTRS : moduleCols === 'patch-deployment' ? PATCH_DEPLOY_FILTER_ATTRS : moduleCols === 'package-deployment' ? PACKAGE_DEPLOY_FILTER_ATTRS : moduleCols === 'registry-deployment' ? REGISTRY_DEPLOY_FILTER_ATTRS : moduleCols === 'compliance-policy' ? POLICY_FILTER_ATTRS : moduleCols === 'cviz-benchmark' ? VIZ_BENCHMARK_FILTER_ATTRS : moduleCols === 'cviz-rule' ? VIZ_RULE_FILTER_ATTRS : moduleCols === 'cviz-resource' ? VIZ_RESOURCE_FILTER_ATTRS : moduleCols === 'apt' ? APT_FILTER_ATTRS : moduleCols === 'vm-endpoint' ? VM_ENDPOINT_FILTER_ATTRS : moduleCols === 'vm-cve' ? VM_CVE_FILTER_ATTRS : (moduleCols === 'vm-fix' || moduleCols === 'vm-manual') ? VM_FIX_FILTER_ATTRS : null;
   /* Managed By Group's menu, where the module's catalogue names its own teams. */
   const moduleGroupOptions: CellOption[] | null =
     MODULE_ATTRS?.find((a) => a.key === 'managedByGroup')?.options?.map((o) => ({ label: o.label })) ?? null;
@@ -2464,7 +2486,7 @@ export function TicketTable({
   // The stored value is the ordered VISIBLE set — removing a column persists too.
   /* A listing whose DEFAULT columns changed bumps its key here, or a browser holding the old saved
      set never shows the new columns (Compliance Policy, 15 Nov 2026: Enable + Compliance Result). */
-  const COL_KEY_VERSION: Record<string, string> = { 'compliance-policy': 'V6', 'cviz-rule': 'V3', 'cviz-resource': 'V4', 'vm-endpoint': 'V4', 'vm-cve': 'V9', 'vm-fix': 'V4' };
+  const COL_KEY_VERSION: Record<string, string> = { 'compliance-policy': 'V6', 'cviz-rule': 'V3', 'cviz-resource': 'V4', 'vm-endpoint': 'V4', 'vm-cve': 'V9', 'vm-fix': 'V4', gallery: 'V5' };
   const COL_ORDER_KEY = moduleCols ? `${moduleCols}ListColumns${COL_KEY_VERSION[moduleCols] ?? 'V2'}` : 'ticketListColumnsV2';
   const [colOrder, setColOrder] = useState<string[]>(() => {
     try {
@@ -3118,11 +3140,20 @@ export function TicketTable({
         : moduleCols === 'cviz-rule'
           ? <>{n} endpoint{n === 1 ? '' : 's'} checked for this rule<span className="mt-1 block text-[color:var(--on-fill,#fff)]/70">{n ? 'Click to see each result' : 'No audit runs this rule yet'}</span></>
           : <>{n} endpoint{n === 1 ? '' : 's'} in this audit<span className="mt-1 block text-[color:var(--on-fill,#fff)]/70">Click to open its Endpoints tab</span></>;
+      /* THE clickable number (NumLink, Zeni 30 Nov 2026); the Column Gallery's '~row' variant keeps its old look */
+      if (galleryVariant !== 'row') return (
+        <td className="px-4 py-3 whitespace-nowrap">
+          <Tooltip delayDuration={0}>
+            <TooltipTrigger asChild><span className="inline-flex"><NumLink n={n} zero onClick={() => openTicket(ticket)} /></span></TooltipTrigger>
+            <TooltipContent className="max-w-[280px] text-wrap">{tip}</TooltipContent>
+          </Tooltip>
+        </td>
+      );
       return (
         <td className="px-4 py-3 whitespace-nowrap">
           <Tooltip delayDuration={0}>
             <TooltipTrigger asChild>
-              <span role={n ? 'button' : undefined} onClick={(e) => { if (!n) return; e.stopPropagation(); openTicket(ticket); }} className={'inline-flex min-w-[28px] items-center rounded px-1.5 py-0.5 text-[13px] font-medium tabular-nums transition-colors ' + (n ? (galleryVariant === 'row' /* Column Gallery proposal: lights up on ROW hover */ ? 'cursor-pointer text-[color:var(--page-link-color,#3D8BD0)] group-hover:bg-[color:var(--detail-pill-bg,#EBF5FF)] group-hover:underline' : 'cursor-pointer text-[color:var(--page-link-color,#3D8BD0)] hover:bg-[color:var(--detail-pill-bg,#EBF5FF)] hover:underline') : 'text-[color:var(--detail-text-faint,#94A3B8)]')}>{n}</span>
+              <span role={n ? 'button' : undefined} onClick={(e) => { if (!n) return; e.stopPropagation(); openTicket(ticket); }} className={'inline-flex min-w-[28px] items-center rounded px-1.5 py-0.5 text-[13px] font-medium tabular-nums transition-colors ' + (n ? (galleryVariant === 'row' /* Column Gallery proposal: lights up on ROW hover */ ? 'cursor-pointer text-[color:var(--page-link-color,#3D8BD0)] group-hover:bg-[color:var(--detail-pill-bg,#EBF5FF)] group-hover:underline group-hover:decoration-dotted' : 'cursor-pointer text-[color:var(--page-link-color,#3D8BD0)] hover:bg-[color:var(--detail-pill-bg,#EBF5FF)] hover:underline hover:decoration-dotted') : 'text-[color:var(--detail-text-faint,#94A3B8)]')}>{n}</span>
             </TooltipTrigger>
             <TooltipContent className="max-w-[280px] text-wrap">{tip}</TooltipContent>
           </Tooltip>
@@ -3420,12 +3451,37 @@ export function TicketTable({
     }
     if (key === 'x_impacted' && onRowAction && moduleCols === 'vm-cve') {
       const n = Number((ticket as any).x_impacted ?? 0);
-      const ui = (galleryVariant as typeof vmEpColUi | undefined) || vmEpColUi;
+      /* the listing itself uses THE clickable number (NumLink, Zeni 30 Nov 2026); the E/U looks stay for the Column Gallery */
+      if (!galleryVariant) return <td className="overflow-hidden px-4 py-3 whitespace-nowrap"><NumLink n={n} title={'View the ' + n + ' impacted endpoint' + (n === 1 ? '' : 's')} onClick={() => onRowAction(ticket, 'impacted-endpoints')} /></td>;
+      const ui: string = galleryVariant;
       /* the number never moves: the arrow is placed OUTSIDE the tag (absolute), so nothing widens on hover */
       const arrow = <ChevronRight size={14} className="pointer-events-none absolute left-full top-1/2 ml-1 -translate-y-1/2 text-[color:var(--detail-accent,#3D8BD0)] opacity-0 transition-opacity duration-150 group-hover:opacity-100" />;
       /* E4 = E3 exactly (fills solid blue on row hover), with NO arrow (Zeni, 30 Nov 2026) */
+      /* Column Gallery proposals (Zeni, 30 Nov 2026): u1 = number underlined + arrow, both ALWAYS shown;
+         u2 = number always underlined, the arrow only on row hover. */
+      const link = 'relative inline-flex h-6 items-center text-[12px] font-medium tabular-nums text-[color:var(--page-link-color,#3D8BD0)] underline decoration-dotted underline-offset-2';
+      /* u3 (Zeni, 30 Nov 2026): at rest a plain number; on ROW hover (and on hovering the number) a light tinted pill
+         appears behind the number AND the arrow, which sits inside it. The pill's space is always reserved, so nothing moves. */
+      if (ui === 'u3' || ui === 'u4') { /* u4 = u3 with the number ALWAYS dotted-underlined (Zeni, 30 Nov 2026) */
+        return (
+          <td className="overflow-hidden px-4 py-3 whitespace-nowrap">
+            {n > 0
+              ? <button type="button" onClick={(ev) => { ev.stopPropagation(); onRowAction(ticket, 'impacted-endpoints'); }} title={'View the ' + n + ' impacted endpoint' + (n === 1 ? '' : 's')} className="-ml-1.5 inline-flex h-6 items-center gap-0.5 rounded pl-1.5 pr-1 text-[12px] font-medium tabular-nums text-[color:var(--page-link-color,#3D8BD0)] transition-colors group-hover:bg-[color:var(--page-background-color,#fff)] hover:bg-[color:var(--page-background-color,#fff)] group-hover:shadow-[inset_0_0_0_1px_var(--detail-border,#DFE5ED)] hover:shadow-[inset_0_0_0_1px_var(--detail-border,#DFE5ED)]">{ui === 'u4' ? <span className="underline decoration-dotted underline-offset-2">{n.toLocaleString()}</span> : n.toLocaleString()}<ChevronRight size={14} className="opacity-0 transition-opacity duration-150 group-hover:opacity-100" /></button>
+              : <span className="text-[12px] text-[color:var(--input-placeholder-color,#B6C0CC)]">—</span>}
+          </td>
+        );
+      }
+      if (ui === 'u1' || ui === 'u2') {
+        return (
+          <td className="overflow-hidden px-4 py-3 whitespace-nowrap">
+            {n > 0
+              ? <button type="button" onClick={(ev) => { ev.stopPropagation(); onRowAction(ticket, 'impacted-endpoints'); }} title={`View the ${n} impacted endpoint${n === 1 ? '' : 's'}`} className={link}>{n.toLocaleString()}<ChevronRight size={14} className={'pointer-events-none absolute left-full top-1/2 ml-0.5 -translate-y-1/2 text-[color:var(--page-link-color,#3D8BD0)] ' + (ui === 'u2' ? 'opacity-0 transition-opacity duration-150 group-hover:opacity-100' : '')} /></button>
+              : <span className="text-[12px] text-[color:var(--input-placeholder-color,#B6C0CC)]">—</span>}
+          </td>
+        );
+      }
       const cls = ui === 'e2'
-        ? 'relative inline-flex h-6 items-center text-[12px] tabular-nums text-[color:var(--detail-text-secondary,#4A5568)] transition-colors group-hover:text-[color:var(--page-link-color,#3D8BD0)] group-hover:underline group-hover:underline-offset-2'
+        ? 'relative inline-flex h-6 items-center text-[12px] tabular-nums text-[color:var(--detail-text-secondary,#4A5568)] transition-colors group-hover:text-[color:var(--page-link-color,#3D8BD0)] group-hover:underline group-hover:decoration-dotted group-hover:underline-offset-2'
         : ui === 'e3' || ui === 'e4'
           ? 'relative inline-flex h-6 min-w-6 items-center justify-center rounded bg-[color:var(--detail-pill-bg,#E8F4FD)] px-1.5 text-[12px] font-medium tabular-nums text-[color:var(--detail-accent,#3D8BD0)] transition-colors group-hover:bg-[color:var(--primary-button-hover-bg,#3D8BD0)] group-hover:[--on-fill:var(--primary-button-text,#fff)] group-hover:text-[color:var(--on-fill,#fff)]'
           : 'relative inline-flex h-6 min-w-6 items-center justify-center rounded bg-[color:var(--detail-pill-bg,#E8F4FD)] px-1.5 text-[12px] font-medium tabular-nums text-[color:var(--detail-accent,#3D8BD0)] transition-colors hover:bg-[color:var(--neutral-lighter,#D3E9FA)]';
@@ -3439,23 +3495,8 @@ export function TicketTable({
     }
     if (key === 'x_impacted' && onRowAction) {
       const n = Number((ticket as any).x_impacted ?? 0);
-      return (
-        <td className="overflow-hidden px-4 py-3 text-center whitespace-nowrap">
-          {n > 0 ? (
-            <button
-              onClick={(e) => { e.stopPropagation(); onRowAction(ticket, 'impacted-endpoints'); }}
-              title={`View the ${n} impacted endpoint${n === 1 ? '' : 's'}`}
-              /* The product's count-chip width (46px), so single and double digits sit on a
-                 common centre line instead of jittering column to column. */
-              className="inline-flex min-w-[46px] items-center justify-center rounded bg-[color:var(--detail-pill-bg,#E8F4FD)] px-2 py-0.5 text-[12px] font-medium tabular-nums text-[color:var(--detail-accent,#3D8BD0)] transition-colors hover:bg-[color:var(--neutral-lighter,#D3E9FA)]"
-            >
-              {n}
-            </button>
-          ) : (
-            <span className="text-[12px] text-[color:var(--input-placeholder-color,#B6C0CC)]">—</span>
-          )}
-        </td>
-      );
+      /* THE clickable number (NumLink, Zeni 30 Nov 2026) */
+      return <td className="overflow-hidden px-4 py-3 whitespace-nowrap"><NumLink n={n} title={`View the ${n} impacted endpoint${n === 1 ? '' : 's'}`} onClick={() => onRowAction(ticket, 'impacted-endpoints')} /></td>;
     }
     /* Severity — the Status/Priority treatment: a filled dot carries the grade, the word
        stays in the grid's own text colour. */
@@ -3485,13 +3526,23 @@ export function TicketTable({
     }
     /* Vulnerability (New): the P0–P4 priority, a dot in the tier's colour, and the two counts
        that should stop a reader — urgent and exploited — in red once they are above zero. */
+    /* Vulnerabilities › Manual Patches: the Manual Patch button (the same one every Vm patch grid shows) */
+    if (key === 'x_manualAction') {
+      return (
+        <td className="overflow-hidden px-4 py-2 whitespace-nowrap">
+          <button type="button" title="Manual patch: remediation steps" onClick={(e) => { e.stopPropagation(); onRowAction?.(ticket, 'manual-patch'); }}
+            className="inline-flex h-7 items-center gap-1.5 rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-2.5 text-[12px] font-medium text-[color:var(--detail-text,#364658)] transition-colors hover:border-[color:var(--border-color-hover,#B6C0CC)] hover:bg-[color:var(--detail-surface,#F9FAFB)]"><Hand size={13} />Manual Patch</button>
+        </td>
+      );
+    }
     if (key === 'x_prio') {
       const v = String((ticket as any).x_prio ?? '');
       return (
         <td className="overflow-hidden px-4 py-3 whitespace-nowrap">
-          {/* P0 and P1 read as a tinted box, like a count; P2–P4 keep the dot (Zeni, 27 Nov 2026). */}
-          {v === 'P0' || v === 'P1'
-            ? <span title={VM_PRIO_OPTIONS.find((o) => o.label === v)?.hint} className="inline-flex min-w-[32px] items-center justify-center rounded-sm px-1.5 py-0.5 text-[12px] font-medium" style={v === 'P0' ? { backgroundColor: 'var(--detail-tag-danger-bg,#FEE4E2)', color: 'var(--detail-tag-danger-text,#912018)' } : { backgroundColor: 'var(--detail-tag-danger-bg,#FEF3F2)', color: 'var(--detail-tag-danger-text,#B42318)' }}>{v}</span>
+          {/* Every priority is a tinted box (Zeni, 30 Nov 2026): P0 critical = SOLID red with white text (the most
+              highlighted), P1 red, P2 high orange, P3 medium yellow, P4 low green. Plain hex: the theme tokens resolve red. */}
+          {PRIO_BOX[v]
+            ? <span title={VM_PRIO_OPTIONS.find((o) => o.label === v)?.hint} className={`inline-flex min-w-[32px] items-center justify-center rounded-sm px-1.5 py-0.5 text-[12px] ${v === 'P0' ? 'font-semibold' : 'font-medium'}`} style={{ backgroundColor: PRIO_BOX[v][0], color: PRIO_BOX[v][1] }}>{v}</span>
             : (
               <span className="flex min-w-0 items-center gap-2" title={VM_PRIO_OPTIONS.find((o) => o.label === v)?.hint}>
                 <span className="size-2 flex-shrink-0 rounded-full" style={{ backgroundColor: VM_PRIO_OPTIONS.find((o) => o.label === v)?.color ?? 'var(--neutral-light,#94A3B8)' }} />

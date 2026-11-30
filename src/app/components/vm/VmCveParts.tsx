@@ -320,26 +320,27 @@ function cvssVersions(c: VmCve): { ver: string; score: number; vector: string; d
     vector: `AV:${v.AV === 'P' ? 'L' : v.AV}/AC:${v.AC === 'H' ? 'H' : 'L'}/Au:${v.PR === 'N' ? 'N' : 'S'}/C:${m(v.C)}/I:${m(v.I)}/A:${m(v.A)}` }); }
   return out;
 }
-export function CvssCard({ c }: { c: VmCve }) {
+const CVSS_INFO = 'CVSS rates how severe a vulnerability is, from 0 to 10, by how it can be attacked and what an attack can affect. Pick the CVSS version on the right.';
+export function CvssCard({ c, noInfo }: { c: VmCve; /** no ⓘ beside the title (Overview O2) */ noInfo?: boolean }) {
   const vers = useMemo(() => cvssVersions(c), [c]);
   /* it opens on 3.1, the version the header and the priority are built on */
   const [idx, setIdx] = useState(() => Math.max(0, vers.findIndex((x) => x.ver === '3.1')));
   useEffect(() => { setIdx(Math.max(0, vers.findIndex((x) => x.ver === '3.1'))); }, [vers]);
   const cur = vers[Math.min(idx, vers.length - 1)];
   const v = parseVec(cur.vector);
-  const worst = (k: string, x: string) => (['C', 'I', 'A', 'VC', 'VI', 'VA'].includes(k) ? x === 'H' || x === 'C' : k === 'S' ? x === 'C' : k === 'AC' ? x === 'L' : x === 'N');
   const sev = !cur.score ? '' : cur.score >= 9 && cur.ver !== '2.0' ? 'Critical' : cur.score >= 7 ? 'High' : cur.score >= 4 ? 'Medium' : 'Low';
   /* Critical red · High orange · Medium yellow · Low green (Zeni, 26 Nov 2026) — the EPSS tiles' four tones. */
   const tone = sev === 'Critical' ? { bg: 'var(--detail-tag-danger-bg,#FEF3F2)', fg: 'var(--detail-tag-danger-text,#B42318)' } : sev === 'High' ? { bg: 'var(--detail-tag-warning-bg,#FFF4ED)', fg: 'var(--detail-tag-danger-text,#C4320A)' } : sev === 'Medium' ? { bg: 'var(--detail-tag-warning-bg,#FEFBE8)', fg: 'var(--detail-tag-warning-text,#A15C07)' } : { bg: 'var(--detail-tag-success-bg,#ECFDF3)', fg: 'var(--detail-tag-success-text,#15803D)' };
   const arrow = 'flex size-7 items-center justify-center rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text-secondary,#64748B)] transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)] hover:text-[color:var(--detail-accent,#3D8BD0)]';
-  /* the versions are a dropdown BESIDE the name (Zeni, 30 Nov 2026) — they are different scoring systems, so you pick one */
+  /* Title "CVSS Score" with an ⓘ like EPSS; the VERSION is a dropdown on the card's RIGHT (Zeni, 30 Nov 2026).
+     With one version it is plain text — there is nothing to change to. */
   const [verOpen, setVerOpen] = useState(false);
-  const picker = vers.length > 1 && (
+  const picker = vers.length < 2 ? <span className="text-[12px] text-[color:var(--detail-text-secondary,#64748B)]">CVSS {cur.ver}</span> : (
     <Popover open={verOpen} onOpenChange={setVerOpen}>
       <PopoverTrigger asChild>
-        <button type="button" aria-label="Choose the CVSS version" title="Choose the CVSS version" className={`-ml-1 flex size-6 items-center justify-center rounded text-[color:var(--detail-text-secondary,#64748B)] transition-colors hover:bg-[color:var(--detail-surface,#F1F5F9)] hover:text-[color:var(--detail-accent,#3D8BD0)] ${verOpen ? 'bg-[color:var(--detail-surface,#F1F5F9)]' : ''}`}><ChevronDown size={16} className={verOpen ? 'rotate-180' : ''} /></button>
+        <button type="button" aria-label="Choose the CVSS version" className={`-my-1 flex h-7 items-center gap-1 rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] pl-2.5 pr-1.5 text-[12px] font-medium text-[color:var(--detail-text,#364658)] transition-colors hover:border-[color:var(--border-color-hover,#B6C0CC)] ${verOpen ? 'border-[color:var(--border-color-hover,#B6C0CC)]' : ''}`}>CVSS {cur.ver}<ChevronDown size={14} className={`text-[color:var(--detail-text-muted,#7B8FA5)] ${verOpen ? 'rotate-180' : ''}`} /></button>
       </PopoverTrigger>
-      <PopoverContent align="start" sideOffset={6} className="z-[10200] w-[220px] p-1">
+      <PopoverContent align="end" sideOffset={6} className="z-[10200] w-[200px] p-1">
         {vers.map((x, i) => (
           <button key={x.ver} type="button" onClick={() => { setIdx(i); setVerOpen(false); }} className={`flex w-full items-center justify-between gap-3 rounded px-3 py-2 text-left text-[13px] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)] ${i === idx ? 'font-medium text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text,#364658)]'}`}>
             <span>CVSS {x.ver}</span>
@@ -350,7 +351,8 @@ export function CvssCard({ c }: { c: VmCve }) {
     </Popover>
   );
   return (
-    <Card fill title={`CVSS ${cur.ver}`} titleExtra={picker || undefined}>
+    <Card fill title="CVSS Score" right={picker}
+      titleExtra={noInfo ? undefined : <Tooltip delayDuration={0}><TooltipTrigger asChild><button type="button" aria-label="What CVSS is" className="inline-flex text-[color:var(--detail-text-faint,#94A3B8)] hover:text-[color:var(--detail-accent,#3D8BD0)]"><Info size={14} /></button></TooltipTrigger><TooltipContent side="top" className="max-w-[300px] text-wrap">{CVSS_INFO}</TooltipContent></Tooltip>}>
       <div className="flex h-full flex-col">
       <div className={`${SCORE_TILE} !flex-row !justify-start items-center gap-4`} style={{ backgroundColor: cur.score ? tone.bg : 'var(--detail-surface,#F9FAFB)' }}>
         <div className="text-[34px] font-semibold leading-10 tabular-nums" style={{ color: cur.score ? tone.fg : 'var(--detail-text-muted,#7B8FA5)' }}>{cur.score ? cur.score.toFixed(1) : '—'}</div>
@@ -364,7 +366,7 @@ export function CvssCard({ c }: { c: VmCve }) {
           {cur.defs.filter(([k]) => v[k]).map(([k, name, vals]) => (
             <div key={k} className="flex flex-col justify-center rounded bg-[color:var(--detail-surface,#F9FAFB)] px-3 py-2">
               <div className="text-[11px] text-[color:var(--detail-text-secondary,#64748B)]">{name}</div>
-              <div className={`text-[13px] font-medium ${worst(k, v[k]) ? 'text-[color:var(--detail-tag-danger-text,#B42318)]' : 'text-[color:var(--detail-text,#364658)]'}`}>{vals[v[k]] ?? v[k]}</div>
+              <div className="text-[13px] font-medium text-[color:var(--detail-text,#364658)]">{vals[v[k]] ?? v[k]}</div>
             </div>
           ))}
         </div>
