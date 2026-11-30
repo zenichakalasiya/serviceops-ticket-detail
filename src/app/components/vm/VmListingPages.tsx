@@ -19,7 +19,7 @@ import { useVmCveUi, useVmEpUi, useVmFunnelUi, useVmKpiUi, VM_CVE_UIS, VM_EP_UIS
 import { VmEndpointDashboard } from './VmEndpointDashboard';
 import type { VmKpiUi } from './vmCveUi';
 import {
-  cveFixPath, cveTitle, EPSS_BANDS, epssBand, fixArrival, fixWeek, fmtDay, LATEST_TAG_DAYS, FIX_CATEGORY, PRIO_COLOR, PRIO_TONE, PRIOS, PUB_AGE_BANDS, pubAge, fixKb, fixReleased, fixSeverity, fmtPct, isExploitedWild, isZeroDay, sevLabel, toDate, VM_CVES, VM_ENDPOINTS, VM_NOW, VM_PATCHES,
+  cveFixPath, cveTitle, EPSS_BANDS, epssBand, fixArrival, fixWeek, fmtDay, LATEST_TAG_DAYS, FIX_CATEGORY, PRIO_COLOR, PRIO_TONE, PRIOS, PUB_AGE_BANDS, pubAge, fixKb, fixReleased, fixSeverity, fmtPct, isExploitedWild, isZeroDay, sevLabel, toDate, VM_CVES, VM_DATA_UPDATED, VM_ENDPOINTS, VM_NOW, VM_PATCHES,
 } from './vmData';
 import {
   takeVmDrill, VM_CVE_FILTER_ATTRS, VM_CVE_QUICK_FILTERS, VM_ENDPOINT_FILTER_ATTRS, VM_ENDPOINT_QUICK_FILTERS, VM_FIX_FILTER_ATTRS, VM_FIX_QUICK_FILTERS,
@@ -105,9 +105,23 @@ export function VmEndpointsPage({ onNavigate }: { onNavigate?: (page: string) =>
 }
 
 /* ── Detected CVEs ─────────────────────────────────────────────────────────── */
+/* ⚠️ SAMPLE (Zeni, 30 Nov 2026): the scan carries neither an NVD analysis status nor an approval decision, so both
+   are dealt deterministically from the CVE id — most CVEs Analyzed, a CVE published in the last two weeks still
+   Received / Awaiting Analysis; about one in sixteen Declined. Replace with the real fields when the backend has them. */
+const idHash = (s: string) => { let h = 2166136261; for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619); return h >>> 0; };
+const cveStatus = (c: { id: string; published: string }) => {
+  const h = idHash(c.id) % 100, pub = toDate(c.published);
+  if (pub && (VM_NOW.getTime() - pub.getTime()) / 864e5 < 14) return h < 50 ? 'Received' : h < 85 ? 'Awaiting Analysis' : 'Undergoing Analysis';
+  return h < 62 ? 'Analyzed' : h < 74 ? 'Modified' : h < 82 ? 'Awaiting Analysis' : h < 88 ? 'Undergoing Analysis' : h < 92 ? 'Received' : h < 95 ? 'Deferred' : h < 98 ? 'Unknown' : 'Rejected';
+};
+const cveApproval = (id: string) => (idHash(id + ':approval') % 16 === 0 ? 'Declined' : 'Approved');
+/* Updated Date = the newest entry in the CVE's Audit Trail (the same three events its Audit Trail tab lists:
+   data refresh, CISA KEV listing, first detection). */
+const cveUpdated = (c: { kevAdded?: string; firstFound: string }) => [VM_DATA_UPDATED, c.kevAdded, c.firstFound].map((t) => toDate(t)).filter(Boolean).sort((a, b) => b!.getTime() - a!.getTime())[0] ?? null;
 const cveRows = (): Ticket[] => VM_CVES.map((c) => {
   const published = toDate(c.published), fa = fixArrival(c);
   return row(c.id, cveTitle(c), published, {
+    x_cveStatus: cveStatus(c), x_approval: cveApproval(c.id), x_updatedDate: cveUpdated(c),
     x_prio: c.priority, x_severity: sevLabel(c.severity), x_cvss: c.cvss, x_epss: fmtPct(c.epss),
     x_exploit: yn(c.kev), x_impacted: c.endpoints, x_patchAvail: yn(c.fixAvailable), x_vulnType: c.type,
     x_pubDate: published, x_firstFound: toDate(c.firstFound), x_software: c.software.join(', '),
@@ -365,10 +379,28 @@ const cveGroups = (rows: Ticket[]): Group[] => {
   const band = (b: string) => of((t) => has(t, 'x_epssBand', b));
   const likely = band(EPSS_BANDS[0].label) + band(EPSS_BANDS[1].label);
   const RED = [['var(--red-30,#F4A6A0)', 'var(--detail-tag-danger-text,#7A271A)', 'var(--detail-tag-danger-text,#B42318)'], ['var(--red-20,#F8C4BF)', 'var(--detail-tag-danger-text,#912018)', 'var(--red-50,#E0584C)'], ['var(--red-20,#FBDAD7)', 'var(--detail-tag-danger-text,#B42318)', 'var(--red-40,#F0948B)'], ['var(--detail-tag-danger-bg,#FEECEA)', 'var(--detail-tag-danger-text,#B42318)', 'var(--red-20,#F8C4BF)']];
+  /* The five cards (Zeni, 30 Nov 2026): Total CVEs by priority keeps its split; the other four are a count and ONE
+     line saying what to do about it. */
+  const exploits = rows.filter((t) => has(t, 'x_hasExploits'));
+  const wildZd = wild.filter((t) => has(t, 'x_zd')).length, wildPatch = wild.filter((t) => has(t, 'x_patchAvail', 'Yes')).length;
+  const notWild = exploits.filter((t) => !has(t, 'x_wild')).length;
+  const urgentNoFix = noFix.filter((t) => has(t, 'x_urgentYN')).length;
+  const pl = (n: number, one: string, many: string) => `${n.toLocaleString()} ${n === 1 ? one : many}`;
   return [
-    { label: 'Distinct CVEs by Priority', value: rows.length, hint: 'Show every detected CVE',
+    { label: 'Total CVEs by Priority', value: rows.length, hint: 'Show every detected CVE',
       crit: (['P0', 'P1'] as const).map((p) => ({ label: p, n: of((t) => has(t, 'x_prio', p)), rules: [r1('x_prio', p)], bg: PRIO_TONE[p].bg, fg: PRIO_TONE[p].text, dot: PRIO_COLOR[p] })),
       blocks: PRIOS.map((p) => ({ label: p, n: of((t) => has(t, 'x_prio', p)), bg: PRIO_TONE[p].bg, fg: PRIO_TONE[p].text, c: PRIO_COLOR[p], rules: [r1('x_prio', p)] })) },
+    { label: 'Zero-days', value: zd, color: zd ? 'var(--red-60,#DC2626)' : undefined, hint: 'Show the zero-days', filter: [r1('x_zd', 'Yes')],
+      blocks: [], note: 'Exploited, no patch: mitigate now.' },
+    { label: 'Exploited in the Wild', value: wild.length, color: wild.length ? 'var(--red-60,#DC2626)' : undefined, hint: 'Show the CVEs being exploited', filter: [r1('x_wild', 'Yes')],
+      blocks: [], note: `${pl(wildZd, 'zero-day', 'zero-days')} · ${wildPatch.toLocaleString()} with a patch: patch now.` },
+    { label: 'Known Exploits', value: exploits.length, color: exploits.length ? 'var(--orange-80,#B45309)' : undefined, hint: 'Show the CVEs with public exploit code', filter: [r1('x_hasExploits', 'Yes')],
+      blocks: [], note: `Public exploit code · ${notWild.toLocaleString()} not yet exploited in the wild.` },
+    { label: 'No Fix Yet', value: noFix.length, color: noFix.length ? 'var(--orange-80,#B45309)' : undefined, hint: 'Show the CVEs with no fix yet', filter: [r1('x_patchAvail', 'No')],
+      blocks: [], note: `${urgentNoFix.toLocaleString()} urgent (P0–P2) need mitigation.` },
+  ];
+  /* ⬇ the previous four cards, kept for reference (not shown) */
+  return [
     { label: 'Exploited in the Wild, by Time Public', value: wild.length, color: wild.length ? 'var(--red-60,#DC2626)' : undefined, hint: 'Show the CVEs being exploited', filter: [r1('x_wild', 'Yes')],
       crit: [
         { label: '>90 days', n: wild.filter((t) => has(t, 'x_pubAge', PUB_AGE_BANDS[0])).length, rules: [r1('x_wild', 'Yes'), r1('x_pubAge', PUB_AGE_BANDS[0])], tip: 'Exploited, and public for more than 90 days', bg: 'var(--detail-tag-danger-bg,#FEE4E2)', fg: 'var(--detail-tag-danger-text,#912018)', dot: RED[0][2] },

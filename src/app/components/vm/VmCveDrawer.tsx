@@ -4,6 +4,7 @@
  * Patches (the fix actions that resolve it, when there are any) · Endpoints (where it was found).
  * Right panel (Zeni, 25 Nov 2026): How to fix it · Description (3 lines, View more) · Timeline, all open,
  * then Key Information and Affected Software, collapsed. */
+import { alertKpiItems } from '../HeaderAlertPills';
 import { Fragment, useEffect, useMemo, useState } from 'react';
 import { Tooltip, TooltipContent, TooltipTrigger } from '../ui/tooltip';
 import { HeaderCopyButton } from '../HeaderCopyButton';
@@ -252,11 +253,10 @@ export function VmCveDrawer(stack: StackProps) {
     kpi('sev', 'Severity', sevLabel(c.severity) || '—', undefined, sevLabel(c.severity) === 'Critical' || sevLabel(c.severity) === 'High' ? 'var(--detail-tag-danger-text,#B42318)' : undefined),
     kpi('cvss', 'CVSS 3.1 Score', <Cvss n={c.cvss} />, `CVSS 3.1 Score: ${c.cvss || '—'}`),
     kpi('epss', 'EPSS Score', fmtPct(c.epss), 'Probability of exploitation in the next 30 days (FIRST EPSS)'),
-    kpi('kev', 'Exploited (KEV)', c.kev ? 'Yes' : 'No', "Listed in CISA's Known Exploited Vulnerabilities catalog", c.kev ? 'var(--detail-tag-danger-text,#B42318)' : '#64748B'),
     kpi('fix', 'Fix Available', fixWord, 'Whether a fix exists on the endpoints it was found on', fixWord === 'Yes' ? 'var(--green-70,#15803D)' : 'var(--detail-tag-danger-text,#B42318)'),
-    kpi('xp', 'Known Exploits', Math.max(xs.length, c.exploitCount), 'Metasploit modules and Exploit-DB entries'),
-    kpi('eps', 'Impacted Endpoints', c.endpoints),
     kpi('type', 'Vulnerability Type', c.type),
+    /* Exploited (KEV) reads as an ALERT TAG at the end of the row, like the request page's SLA Overdue (Zeni, 30 Nov 2026) — shown only when it is */
+    ...(c.kev ? alertKpiItems([{ key: 'kev', label: 'Exploited (KEV)', tone: 'danger', icon: 'breach', tip: `Exploited (KEV): listed in CISA's Known Exploited Vulnerabilities catalog${c.kevAdded ? ' on ' + fmtDay(c.kevAdded) : ''}` }]) : []),
   ];
   const stepList = (n: number) => (
     <ol className="list-decimal space-y-2 pl-4 text-[13px] leading-[1.5] text-[color:var(--detail-text,#364658)]">{manual.slice(0, n).map((s, i) => <li key={i}>{s}</li>)}</ol>

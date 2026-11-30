@@ -704,7 +704,7 @@ const DATE_ONLY_COLS = new Set([
      no meaningful time of day, so printing one would imply a precision it does not have. */
   'x_expiryDate', 'x_requiredBy',
   /* Vulnerability (New): a CVE's publication day and the day it was first found. */
-  'x_pubDate', 'x_firstFound', 'x_fixArrived',
+  'x_pubDate', 'x_firstFound', 'x_fixArrived', 'x_updatedDate',
 ]);
 const fmtDayOnly = fmtGridDate;
 /* The chip itself — one class for every figure in the grid (counts AND money), so the
@@ -2126,14 +2126,18 @@ export function TicketTable({
         { key: 'subject', label: 'Title', flex: true, w: 230, maxW: 460 },
         { key: 'x_prio', label: 'Priority', w: 100 },
         { key: 'x_severity', label: 'Severity', w: 100 },
-        { key: 'x_cvss', label: 'CVSS 3.1 Score', w: 125 },
+        /* order per Zeni's doc (30 Nov 2026) */
         { key: 'x_epss', label: 'EPSS', w: 80 },
+        { key: 'x_cvss', label: 'CVSS 3.1 Score', w: 125 },
         { key: 'x_exploit', label: 'Exploited (KEV)', w: 130 },
-        { key: 'x_impacted', label: 'Impacted Endpoints', w: 155 },
-        { key: 'x_patchAvail', label: 'Patch Availability', w: 150 },
+        { key: 'x_impacted', label: 'Impacted Devices', w: 150 },
+        { key: 'x_patchAvail', label: 'Patch Available', w: 140 },
         { key: 'x_vulnType', label: 'Vulnerability Type', w: 160 },
-        { key: 'x_pubDate', label: 'Published Date', w: 130 },
-        { key: 'x_firstFound', label: 'First Found', w: 130 },
+        { key: 'x_pubDate', label: 'Publish Date', w: 130 },
+        { key: 'x_firstFound', label: 'Discover Date', w: 130 },
+        { key: 'x_updatedDate', label: 'Updated Date', w: 130 },
+        { key: 'x_cveStatus', label: 'Status', w: 170 },
+        { key: 'x_approval', label: 'Approval Status', w: 140 },
     ],
     /* The current Vulnerability module's "Detected Vulnerability Patches" columns; the two CVE
        columns are COUNTS here, not chip lists (Zeni, 25 Nov 2026). */
@@ -2428,7 +2432,7 @@ export function TicketTable({
   // The stored value is the ordered VISIBLE set — removing a column persists too.
   /* A listing whose DEFAULT columns changed bumps its key here, or a browser holding the old saved
      set never shows the new columns (Compliance Policy, 15 Nov 2026: Enable + Compliance Result). */
-  const COL_KEY_VERSION: Record<string, string> = { 'compliance-policy': 'V6', 'cviz-rule': 'V3', 'cviz-resource': 'V4', 'vm-endpoint': 'V4', 'vm-cve': 'V6', 'vm-fix': 'V4' };
+  const COL_KEY_VERSION: Record<string, string> = { 'compliance-policy': 'V6', 'cviz-rule': 'V3', 'cviz-resource': 'V4', 'vm-endpoint': 'V4', 'vm-cve': 'V7', 'vm-fix': 'V4' };
   const COL_ORDER_KEY = moduleCols ? `${moduleCols}ListColumns${COL_KEY_VERSION[moduleCols] ?? 'V2'}` : 'ticketListColumnsV2';
   const [colOrder, setColOrder] = useState<string[]>(() => {
     try {
@@ -3354,6 +3358,15 @@ export function TicketTable({
        a figure. Zero is not a pill — there is nothing to open. */
     /* Vulnerability (New) › Detected CVEs: the count opens the CVE on its Affected Assets tab. Three drawings
        (vmCveUi VM_EPCOL_UIS), each says "clickable" when the ROW is hovered (the row carries `group`). */
+    /* Detected CVEs › Approval Status: a coloured dot + the word, as in its filter */
+    if (key === 'x_approval' && moduleCols === 'vm-cve') {
+      const v = String((ticket as any).x_approval ?? '');
+      return (
+        <td className="overflow-hidden px-4 py-3 whitespace-nowrap">
+          <span className="inline-flex items-center gap-1.5 text-[12px] text-[color:var(--detail-text,#364658)]"><span className="size-2 rounded-full" style={{ backgroundColor: v === 'Declined' ? 'var(--red-60,#DC2626)' : 'var(--green-50,#22C55E)' }} />{v || '—'}</span>
+        </td>
+      );
+    }
     if (key === 'x_impacted' && onRowAction && moduleCols === 'vm-cve') {
       const n = Number((ticket as any).x_impacted ?? 0);
       const ui = vmEpColUi;

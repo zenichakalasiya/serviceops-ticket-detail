@@ -3828,6 +3828,20 @@ at `http://10.20.40.92:8088` (key in `scripts/build-vm-data.mjs`) with OUR compo
   stays built). **Impacted Endpoints (E1–E3)**: the tag is a 24px square-ish chip that never widens; the hover arrow sits
   outside it (absolute). **E4** (28 Nov 2026) = E3's square tag with NO arrow: on row hover only the tile's background
   deepens (#E8F4FD → #C7E1F7).
+- **CVE header (30 Nov 2026, Zeni):** Known Exploits and Impacted Endpoints left the KPI line; **Exploited (KEV)** is no
+  longer a label + Yes/No but a red alert TAG at the end of the line (alertKpiItems + AlertPill from HeaderAlertPills,
+  the request page's SLA Overdue tag), shown only for a KEV-listed CVE; hover gives the date it was listed.
+- **Detected CVEs listing per Zeni's doc (30 Nov 2026).** FIVE KPI cards: Total CVEs by Priority (the split rail) ·
+  Zero-days "Exploited, no patch: mitigate now." · Exploited in the Wild "N zero-days · N with a patch: patch now." ·
+  Known Exploits "Public exploit code · N not yet exploited in the wild." · No Fix Yet "N urgent (P0–P2) need
+  mitigation." — counts and lines computed from the rows; the KPI look switcher stays (the four line cards draw the
+  same in every look; the old Exploited-by-time / Fixes Available / EPSS cards are dead code after the `return`).
+  Columns (key V7): CVE ID · Title · Priority · Severity · EPSS · CVSS 3.1 Score · Exploited (KEV) · **Impacted
+  Devices** · **Patch Available** · Vulnerability Type · **Publish Date** · **Discover Date** (= first found) ·
+  **Updated Date** (newest Audit Trail entry: data refresh / KEV listing / first found) · **Status** (NVD analysis
+  status: Unknown · Analyzed · Awaiting Analysis · Undergoing Analysis · Rejected · Modified · Deferred · Received) ·
+  **Approval Status** (Approved / Declined, green / red dot). ⚠️ Status and Approval are SAMPLE values dealt from the
+  CVE id (`cveStatus` / `cveApproval` in VmListingPages) — the scan has neither. Both are filters too.
 - Not built from the reference: Scan Now, running a fix on the local computer (the link is view-only), History tab, Central server page.
 - Open with Zeni: "redirect to the listing page of that ID" was read as "open that record's page";   sidebar name/placement; whether this becomes a module version (NOT added to versions.json).
 

@@ -33,6 +33,11 @@ const YES_GOOD = [{ label: 'Yes', color: 'var(--green-50,#22C55E)' }, { label: '
 export const VM_CATEGORY_OPTIONS = o(['Security Updates', 'Software Upgrade', 'No Fix Yet', 'Restart', 'Configuration']);
 export const VM_OS_OPTIONS = o(['Windows', 'Linux', 'macOS']);
 export const VM_TYPE_OPTIONS = o(['OS', 'Software', 'OS and software']);
+/* A CVE's Status = its NVD analysis status (Zeni, 30 Nov 2026 — the product's own list). */
+export const VM_CVE_STATUSES = ['Unknown', 'Analyzed', 'Awaiting Analysis', 'Undergoing Analysis', 'Rejected', 'Modified', 'Deferred', 'Received'] as const;
+export const VM_CVE_STATUS_OPTIONS = o([...VM_CVE_STATUSES]);
+/* Approval Status: Approved or Declined only, with the product's dots (Zeni, 30 Nov 2026). */
+export const VM_APPROVAL_OPTIONS = [{ label: 'Approved', color: 'var(--green-50,#22C55E)' }, { label: 'Declined', color: 'var(--red-60,#DC2626)' }];
 const hidden = (key: string, label: string, options = YES_BAD): Attr => ({ key, label, icon: Flag, type: 'select', hidden: true, options });
 
 /* ── Endpoints ─────────────────────────────────────────────────────────────── */
@@ -73,11 +78,14 @@ export const VM_CVE_FILTER_ATTRS: Attr[] = [
   { key: 'x_newFix', label: 'Fix Just Arrived', icon: ShieldCheck, type: 'select', options: YES_GOOD },
   { key: 'x_fixArrived', label: 'Fix Arrived On', icon: CalendarDays, type: 'date' },
   { key: 'x_exploit', label: 'Exploited (KEV)', icon: Bug, type: 'select', options: YES_BAD },
-  { key: 'x_patchAvail', label: 'Patch Availability', icon: ShieldCheck, type: 'select', options: YES_GOOD },
+  { key: 'x_patchAvail', label: 'Patch Available', icon: ShieldCheck, type: 'select', options: YES_GOOD },
   { key: 'x_vulnType', label: 'Vulnerability Type', icon: Boxes, type: 'select', options: VM_TYPE_OPTIONS },
   { key: 'x_software', label: 'Affected Software', icon: Boxes, type: 'text' },
-  { key: 'x_pubDate', label: 'Published Date', icon: CalendarDays, type: 'date' },
-  { key: 'x_firstFound', label: 'First Found', icon: CalendarDays, type: 'date' },
+  { key: 'x_pubDate', label: 'Publish Date', icon: CalendarDays, type: 'date' },
+  { key: 'x_firstFound', label: 'Discover Date', icon: CalendarDays, type: 'date' },
+  { key: 'x_updatedDate', label: 'Updated Date', icon: CalendarDays, type: 'date' },
+  { key: 'x_cveStatus', label: 'Status', icon: Flag, type: 'select', options: VM_CVE_STATUS_OPTIONS },
+  { key: 'x_approval', label: 'Approval Status', icon: ShieldCheck, type: 'select', options: VM_APPROVAL_OPTIONS },
   hidden('x_urgentYN', 'Urgent (P0–P2)'), hidden('x_hasExploits', 'Has Known Exploits'), hidden('x_zd', 'Zero-day'), hidden('x_wild', 'Exploited in the Wild'), hidden('x_wasZd', 'Was a Zero-day'),
   { key: 'x_fixWeek', label: 'Patch Arrived', icon: ShieldCheck, type: 'select', hidden: true, options: o(['This week', 'Last week', '2 weeks ago', '3 weeks ago']) },
   { key: 'x_fixPath', label: 'Fixed By', icon: Wrench, type: 'select', hidden: true, options: o(['Deployable update', 'Manual patch', 'No fix yet']) },
@@ -87,7 +95,7 @@ export const VM_CVE_FILTER_ATTRS: Attr[] = [
    exploitation is, and severity. There is deliberately NO "next action" filter (Zeni, 25 Nov 2026). */
 export const VM_CVE_QUICK_FILTERS: QuickFilterDef[] = [
   { field: 'x_prio', icon: Flag, tip: 'Filter by priority', title: 'Priority is', width: 170, row: 'dot', options: VM_PRIO_OPTIONS },
-  { field: 'x_patchAvail', icon: ShieldCheck, tip: 'Filter by patch availability', title: 'Patch Availability is', width: 180, row: 'dot', options: YES_GOOD },
+  { field: 'x_patchAvail', icon: ShieldCheck, tip: 'Filter by patch availability', title: 'Patch Available is', width: 180, row: 'dot', options: YES_GOOD },
   { field: 'x_epssBand', icon: Gauge, tip: 'Filter by EPSS score', title: 'EPSS Score is', width: 240, row: 'dot', options: VM_EPSS_OPTIONS },
   { field: 'x_severity', icon: ShieldAlert, tip: 'Filter by severity', title: 'Severity is', width: 190, row: 'dot', options: VM_SEVERITY_OPTIONS },
 ];

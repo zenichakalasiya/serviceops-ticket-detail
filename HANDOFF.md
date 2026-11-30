@@ -1,3 +1,51 @@
+# Handoff — 2026-11-30: Vulnerability (New) — Detected CVEs listing per Zeni's doc
+
+> Sessions share this file. This top part is the newest; the colour-theme session's notes follow.
+
+## Read first
+CLAUDE.md › "Vulnerability (New)" — the last dated bullets ("CVE header (30 Nov 2026)", "Detected CVEs listing per
+Zeni's doc (30 Nov 2026)"). Zeni's change list is the Word doc `Downloads\Detected CVEs List Page  kpi cards.docx`
+(13 images); this session did ITS FIRST PART only (the Detected CVEs listing).
+
+## What we worked on this session
+Detected CVEs listing (five KPI cards, new columns), the CVE detail header, and the Impacted Endpoints E4 look.
+
+## Completed (published)
+- **Listing KPI cards (5):** Total CVEs by Priority (split rail) · Zero-days · Exploited in the Wild · Known Exploits ·
+  No Fix Yet, each a count + one line from Zeni's doc, computed from the rows. The KPI look switcher stays.
+- **Listing columns (key V7):** … Impacted Devices · Patch Available · Vulnerability Type · Publish Date · Discover Date
+  · Updated Date · Status (NVD statuses) · Approval Status (Approved / Declined dot). Status / Approval also filters.
+- **CVE detail header:** Known Exploits + Impacted Endpoints removed; Exploited (KEV) is a red alert tag (SLA Overdue
+  style, `alertKpiItems`).
+- **Impacted Endpoints E4:** E3's square tag, no arrow, background deepens on row hover.
+
+## In progress
+Nothing mid-flight.
+
+## Next steps (the rest of Zeni's doc)
+- CVE detail: header = Priority · Severity · Status · Patch Available · Vulnerability Type + KEV and Zero-day tags +
+  Approval Status with Approve / Decline (like the Patch page) — make Approval Status change the listing.
+- CVSS card: 3.1 vs 4.0 are different metrics, not "1 of 2 versions" — redesign. Rethink or remove Risk scores.
+- Patches tab → "Missing Patches": Name · Fixed Version · Endpoint · Actions; search; side drawer without PCH id and
+  Installed. Affected Assets tab rename (name TBD); Endpoints: no Priority, + OS Version, Discover Date, bulk Deploy
+  Patch; Software sub-tab at component level (needs Zeni). Remediation → "Remediation History". Right-panel Affected
+  Software when long.
+- Endpoint page: Patch Available column; CVE side drawer without the KPI line / "Why it is P1" / listed fields, CVE
+  link on top, Fix shown like Patches; software drawer header without Highest Priority / Urgent / KEV, no "Also on
+  other endpoints".
+- Still awaiting picks: Vulnerabilities widget W1–W3, software panel S1/S2, E1–E4, KPI look, Affected Assets L1–L3.
+
+## Decisions made
+- Status = NVD analysis status (Zeni's list); Approval = Approved / Declined only; Discover Date = first found;
+  Updated Date = newest Audit Trail entry.
+- Status and Approval are SAMPLE values dealt from the CVE id until the backend has them.
+
+## Gotchas & notes
+- The colour-theme session committed (6fee3cf) a sweep that included some of this session's vm files; that is fine.
+- `scripts/build-vm-data.mjs` holds the reference server's key — keep it out of git.
+
+---
+
 # Handoff — 2026-11-29
 
 ## Read first
