@@ -11,12 +11,12 @@ import { useEffect, useState } from 'react';
 import { Monitor, Search, X } from 'lucide-react';
 import { Paginated } from '../Paginated';
 import { matchesSearch, NoMatch } from '../ComplianceTabFilter';
-import { Cvss, EndpointCard, endpointCardGrid, IconQuickFilter, IdLink, mono, PrioDot, PrioPill, SevDot, TabSearch, Tag, td, tdMuted, th, ViewToggle } from './VmShared';
+import { DeployBulkBar, Cvss, EndpointCard, endpointCardGrid, IconQuickFilter, IdLink, mono, PrioDot, PrioPill, SevDot, TabSearch, Tag, td, tdMuted, th, ViewToggle } from './VmShared';
 import type { ListView } from './VmShared';
 import { useVmOpen } from './VmCveParts';
 import { cveTitle, fmtDay, fmtPct, isZeroDay, vmCve, vmEndpoint, vmFix } from './vmData';
 import type { VmFixHit } from './vmData';
-import { FixAction, fixActionOf, RemediationList, VmFixHost } from './VmRemediation';
+import { deployPatches, FixAction, fixActionOf, RemediationList, VmFixHost } from './VmRemediation';
 import { useVmDeployments } from './vmDeployStore';
 
 type View = 'all' | 'kev' | 'xp';
@@ -89,7 +89,9 @@ export function VmFixEndpointsTab({ id }: { id: string }) {
   const [q, setQ] = useState('');
   const [os, setOs] = useState<string[]>([]);
   const [view, setView] = useState<ListView>('card');
+  const [pick, setPick] = useState<string[]>([]);
   if (!f) return null;
+  const can = fixActionOf(f) === 'fix';
   const osOf = (h: VmFixHit) => vmEndpoint(h.endpointId)!.osName;
   const rows = f.hits.filter((h) => { const ep = vmEndpoint(h.endpointId)!; return matchesSearch(q, [ep.id, ep.name, ep.ip, ep.osName, ...h.components]) && (!os.length || os.includes(ep.osName)); });
   const fixedIn = (h: VmFixHit) => h.fixVersion || f.fixVersion || (f.kind === 'kb' ? f.key : '—');
@@ -108,7 +110,7 @@ export function VmFixEndpointsTab({ id }: { id: string }) {
             {(page) => (
               <div className={endpointCardGrid}>
                 {page.map((h) => { const ep = vmEndpoint(h.endpointId)!; return (
-                  <EndpointCard key={ep.id} id={ep.id} name={ep.name} osName={ep.osName} onOpen={() => open.endpoint(ep.id)} nameExtra={<PrioPill p={h.priority} />} top={<FixAction fix={f} endpointId={ep.id} />}
+                  <EndpointCard key={ep.id} id={ep.id} name={ep.name} osName={ep.osName} onOpen={() => open.endpoint(ep.id)} nameExtra={<PrioPill p={h.priority} />}
                     fields={[
                       ['IP Address', ep.ip || '—'], ['OS Name', <span key="o" title={ep.osName}>{ep.osName}</span>],
                       ['Software', <span key="s" title={h.components.join('\n')}>{h.components.slice(0, 2).join(', ')}{h.components.length > 2 ? ` +${h.components.length - 2}` : ''}</span>],
@@ -120,17 +122,19 @@ export function VmFixEndpointsTab({ id }: { id: string }) {
           </Paginated>
         </div>
       )}
+      {view === 'list' && can && <DeployBulkBar count={pick.length} onClear={() => setPick([])} onDeploy={() => { deployPatches([f], pick, f.id); setPick([]); }} />}
       {view === 'list' && (
       <Paginated rows={rows} perPage={25}>
         {(page) => (
           <div className="overflow-x-auto"><table className="w-full min-w-[1340px] table-fixed">
-            <colgroup><col className="w-[220px]" /><col className="w-[120px]" /><col className="w-[200px]" /><col /><col className="w-[130px]" /><col className="w-[130px]" /><col className="w-[70px]" /><col className="w-[100px]" /><col className="w-[150px]" /></colgroup>
-            <thead><tr className="border-b border-[color:var(--detail-border,#e5e7eb)]">{['Endpoint', 'IP Address', 'OS Name', 'Software', 'Installed Version', 'Fixed Version', 'CVEs', 'Priority', 'Patch Availability'].map((h) => <th key={h} className={th}>{h}</th>)}</tr></thead>
+            <colgroup>{can && <col className="w-[44px]" />}<col className="w-[220px]" /><col className="w-[120px]" /><col className="w-[200px]" /><col /><col className="w-[130px]" /><col className="w-[130px]" /><col className="w-[70px]" /><col className="w-[100px]" /></colgroup>
+            <thead><tr className="border-b border-[color:var(--detail-border,#e5e7eb)]">{can && <th className="px-4 py-2.5 text-left"><input type="checkbox" aria-label="Select every endpoint" className="size-4 cursor-pointer accent-[color:var(--detail-accent,#3D8BD0)]" checked={rows.length > 0 && rows.every((h) => pick.includes(h.endpointId))} onChange={() => setPick(rows.every((h) => pick.includes(h.endpointId)) ? [] : rows.map((h) => h.endpointId))} /></th>}{['Endpoint', 'IP Address', 'OS Name', 'Software', 'Installed Version', 'Fixed Version', 'CVEs', 'Priority'].map((h) => <th key={h} className={th}>{h}</th>)}</tr></thead>
             <tbody className="divide-y divide-[color:var(--detail-border,#e5e7eb)]">
               {page.map((h) => {
                 const ep = vmEndpoint(h.endpointId)!;
                 return (
                   <tr key={ep.id} onClick={() => open.endpoint(ep.id)} className="cursor-pointer transition-colors hover:bg-[color:var(--detail-surface,#f9fafb)]">
+                    {can && <td className="px-4 py-3" onClick={(ev) => ev.stopPropagation()}><input type="checkbox" aria-label={`Select ${ep.id}`} className="size-4 cursor-pointer accent-[color:var(--detail-accent,#3D8BD0)]" checked={pick.includes(ep.id)} onChange={() => setPick((s) => (s.includes(ep.id) ? s.filter((x) => x !== ep.id) : [...s, ep.id]))} /></td>}
                     <td className="px-4 py-3"><span className="flex min-w-0 items-center gap-2"><IdLink id={ep.id} onClick={() => open.endpoint(ep.id)} title="Open endpoint details" /><span className="truncate text-[13px] text-[color:var(--detail-text,#364658)]">{ep.name}</span></span></td>
                     <td className={`${tdMuted} tabular-nums`}>{ep.ip || '—'}</td>
                     <td className={`${tdMuted} truncate`} title={ep.osName}>{ep.osName}</td>
@@ -139,7 +143,6 @@ export function VmFixEndpointsTab({ id }: { id: string }) {
                     <td className={`${tdMuted} truncate ${mono}`}>{h.fixVersion || f.fixVersion || (f.kind === 'kb' ? f.key : '—')}</td>
                     <td className={`${td} tabular-nums`}>{h.cves.toLocaleString()}</td>
                     <td className="px-4 py-3"><PrioDot p={h.priority} /></td>
-                    <td className="px-4 py-2"><FixAction fix={f} endpointId={ep.id} /></td>
                   </tr>
                 );
               })}

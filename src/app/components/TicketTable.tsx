@@ -1640,7 +1640,7 @@ interface TicketTableProps {
       'asset' renders the Hardware Assets columns (Asset Type · Status · Host Name ·
       IP · Used By · Managed By Group · Managed By · Serial). Each module gets its
       own storage key, so request column prefs stay intact. */
-  moduleCols?: 'change' | 'release' | 'asset' | 'software' | 'meter' | 'cmdb' | 'knowledge' | 'report' | 'task' | 'team' | 'project' | 'vuln' | 'cve' | 'endpoint' | 'patch' | 'patch-deployment' | 'package-deployment' | 'registry-deployment' | 'compliance-policy' | 'cviz-benchmark' | 'cviz-rule' | 'cviz-resource' | 'vm-endpoint' | 'vm-cve' | 'vm-fix' | 'apt' | 'apd' | 'nonit' | 'consumable' | 'license' | 'contract' | 'purchase' | 'approval';
+  moduleCols?: 'change' | 'release' | 'asset' | 'software' | 'meter' | 'cmdb' | 'knowledge' | 'report' | 'task' | 'team' | 'project' | 'vuln' | 'cve' | 'endpoint' | 'patch' | 'patch-deployment' | 'package-deployment' | 'registry-deployment' | 'compliance-policy' | 'cviz-benchmark' | 'cviz-rule' | 'cviz-resource' | 'vm-endpoint' | 'vm-cve' | 'vm-fix' | 'apt' | 'apd' | 'nonit' | 'consumable' | 'license' | 'contract' | 'purchase' | 'approval' | 'gallery';
   /** Per-row actions — the Approvals grid's decisions, and the Reports grid's Action
       column. The module decides what each one does. */
   onRowAction?: (ticket: Ticket, action: RowAction) => void;
@@ -1889,6 +1889,39 @@ export function TicketTable({
      OWN classic table. `x_*` keys are generic text columns: the listing's row
      adapter pre-formats the value onto the Ticket row under the same key. */
   const MODULE_COL_DEFS: Partial<Record<string, ColDef[]>> = {
+    gallery: [
+        /* ── Column Gallery: every distinct column look, each drawn by the module it comes from ── */
+        { key: 'g~~id', label: 'ID pill · all', w: 128 },
+        { key: 'g~~subject', label: 'Subject · Requests', w: 164 },
+        /* NUMBERS */
+        { key: 'g~consumable~x_availableQty', label: 'Count chip + tip · Consumables', w: 250 },
+        { key: 'g~compliance-policy~x_endpoints~row', label: 'Link on row hover · Compliance', w: 250 },
+        { key: 'g~vm-cve~x_impacted~e2', label: 'Link on hover (E2) · CVEs (New)', w: 257 },
+        { key: 'g~knowledge~x_feedback', label: 'Thumbs counts · Knowledge', w: 214 },
+        /* SCORES */
+        { key: 'g~vm-cve~x_cvss', label: 'Score colour · CVEs (New)', w: 214 },
+        { key: 'g~compliance-policy~x_cpScore', label: 'Score bar · Compliance', w: 192 },
+        /* STATES */
+        { key: 'g~~dueStatus', label: 'SLA status · Requests', w: 185 },
+        { key: 'g~task~x_overdue', label: 'SLA hourglass · Tasks', w: 185 },
+        { key: 'g~vm-cve~x_prio', label: 'P0/P1 box, P2–P4 dot · CVEs (New)', w: 272 },
+        { key: 'g~vm-cve~x_severity', label: 'Severity dot · CVEs (New)', w: 214 },
+        { key: 'g~vm-cve~x_approval', label: 'Approval dot · CVEs (New)', w: 207 },
+        { key: 'g~knowledge~x_approvalStatus', label: 'Tinted word · Knowledge', w: 200 },
+        { key: 'g~approval~x_approvalState', label: 'Approval state dot · Approvals', w: 250 },
+        { key: 'g~~x_approvalPill', label: 'Approval pill · FINAL', w: 207 },
+        { key: 'g~compliance-policy~x_cpResult', label: 'Result dot · Compliance', w: 200 },
+        { key: 'g~cviz-resource~x_posture', label: 'Posture dot · Compliance', w: 207 },
+        { key: 'g~cviz-rule~x_profile', label: 'Profile tag · Compliance', w: 207 },
+        { key: 'g~endpoint~x_health', label: 'Health dot · Endpoints', w: 192 },
+        { key: 'g~compliance-policy~x_enabled', label: 'Switch · Compliance', w: 171 },
+        /* PEOPLE, LINKS, CHIPS, EDITABLE */
+        { key: 'g~~assignee', label: 'Assignee picker · Requests', w: 221 },
+        { key: 'g~team~x_name', label: 'Name + You/Leave chips · My Team', w: 264 },
+        { key: 'g~team~x_email', label: 'Email link · My Team', w: 178 },
+        { key: 'g~endpoint~x_tags', label: 'Tag chips + N · Endpoints', w: 214 },
+        { key: 'g~report~actions', label: 'Row actions · Reports', w: 185 },
+    ],
     asset: [
         { key: 'id', label: 'ID', w: 96 },
         { key: 'subject', label: 'Name', flex: true, w: 320 },
@@ -2131,10 +2164,9 @@ export function TicketTable({
         { key: 'x_cvss', label: 'CVSS 3.1 Score', w: 125 },
         { key: 'x_exploit', label: 'Exploited (KEV)', w: 130 },
         { key: 'x_impacted', label: 'Impacted Devices', w: 150 },
-        { key: 'x_patchAvail', label: 'Patch Available', w: 140 },
+        { key: 'x_fixAvail', label: 'Fix Available', w: 130 },
         { key: 'x_vulnType', label: 'Vulnerability Type', w: 160 },
         { key: 'x_pubDate', label: 'Publish Date', w: 130 },
-        { key: 'x_firstFound', label: 'Discover Date', w: 130 },
         { key: 'x_updatedDate', label: 'Updated Date', w: 130 },
         { key: 'x_cveStatus', label: 'Status', w: 170 },
         { key: 'x_approval', label: 'Approval Status', w: 140 },
@@ -2432,7 +2464,7 @@ export function TicketTable({
   // The stored value is the ordered VISIBLE set — removing a column persists too.
   /* A listing whose DEFAULT columns changed bumps its key here, or a browser holding the old saved
      set never shows the new columns (Compliance Policy, 15 Nov 2026: Enable + Compliance Result). */
-  const COL_KEY_VERSION: Record<string, string> = { 'compliance-policy': 'V6', 'cviz-rule': 'V3', 'cviz-resource': 'V4', 'vm-endpoint': 'V4', 'vm-cve': 'V7', 'vm-fix': 'V4' };
+  const COL_KEY_VERSION: Record<string, string> = { 'compliance-policy': 'V6', 'cviz-rule': 'V3', 'cviz-resource': 'V4', 'vm-endpoint': 'V4', 'vm-cve': 'V9', 'vm-fix': 'V4' };
   const COL_ORDER_KEY = moduleCols ? `${moduleCols}ListColumns${COL_KEY_VERSION[moduleCols] ?? 'V2'}` : 'ticketListColumnsV2';
   const [colOrder, setColOrder] = useState<string[]>(() => {
     try {
@@ -2720,10 +2752,29 @@ export function TicketTable({
 
   /* One renderer per column, so the body follows whatever order the header is dragged into. */
   const locked = (key: string) => !!lockedCells?.includes(key);
-  const renderCell = (key: string, ticket: Ticket) => {
+  const GALLERY_MC = moduleCols;
+  const renderCell = (rawKey: string, ticket: Ticket) => {
+    /* Column Gallery (ColumnGalleryPage): a key `g~<module>~<key>[~<variant>]` renders <key> EXACTLY as <module>
+       renders it — moduleCols is shadowed for this one cell. <variant> picks a look switch (the CVEs' E1–E4). */
+    const __g = rawKey.startsWith('g~') ? rawKey.split('~') : null;
+    const key = __g ? __g[2] : rawKey;
+    const moduleCols = (__g ? (__g[1] || undefined) : GALLERY_MC) as typeof GALLERY_MC;
+    const galleryVariant = __g?.[3];
     /* Generic module text column: any `x_<field>` key renders the row's own
        pre-formatted string — how the asset/procurement listings add module
        columns without new cell cases. */
+    /* PROPOSED approval-status look (Zeni, 30 Nov 2026) — a soft tinted pill, the word in the tint's dark shade.
+       Shown in the Column Gallery first; it will replace the Approval Status cells product-wide once agreed. */
+    if (key === 'x_approvalPill') {
+      const v = String((ticket as any).x_approvalPill ?? (ticket as any).x_approvalState ?? '');
+      const tone: Record<string, [string, string]> = { Approved: ['#DCFCE7', '#166534'], Pending: ['#FEF3C7', '#92400E'], 'Pending Approval': ['#FEF3C7', '#92400E'], Rejected: ['#FEE2E2', '#991B1B'], Declined: ['#FEE2E2', '#991B1B'], 'Referred Back': ['#EDE9FE', '#5B21B6'], 'Not Approved': ['#F1F5F9', '#475569'], Anyone: ['#EFF6FF', '#1E40AF'] };
+      const [bg, fg] = tone[v] ?? ['#F1F5F9', '#475569'];
+      return (
+        <td className="overflow-hidden px-4 py-3 whitespace-nowrap">
+          {v ? <span className="inline-flex items-center rounded-md px-2.5 py-1 text-[12px] font-medium leading-4" style={{ backgroundColor: bg, color: fg }}>{v}</span> : <span className="text-[12px] text-[color:var(--input-placeholder-color,#B6C0CC)]">—</span>}
+        </td>
+      );
+    }
     if (key === 'x_approvalState') {
       const v = String((ticket as any).x_approvalState ?? '');
       const dot = APPROVAL_STATE_OPTIONS.find((o) => o.label === v)?.color ?? '#94A3B8';
@@ -3071,7 +3122,7 @@ export function TicketTable({
         <td className="px-4 py-3 whitespace-nowrap">
           <Tooltip delayDuration={0}>
             <TooltipTrigger asChild>
-              <span role={n ? 'button' : undefined} onClick={(e) => { if (!n) return; e.stopPropagation(); openTicket(ticket); }} className={'inline-flex min-w-[28px] items-center rounded px-1.5 py-0.5 text-[13px] font-medium tabular-nums transition-colors ' + (n ? 'cursor-pointer text-[color:var(--page-link-color,#3D8BD0)] hover:bg-[color:var(--detail-pill-bg,#EBF5FF)] hover:underline' : 'text-[color:var(--detail-text-faint,#94A3B8)]')}>{n}</span>
+              <span role={n ? 'button' : undefined} onClick={(e) => { if (!n) return; e.stopPropagation(); openTicket(ticket); }} className={'inline-flex min-w-[28px] items-center rounded px-1.5 py-0.5 text-[13px] font-medium tabular-nums transition-colors ' + (n ? (galleryVariant === 'row' /* Column Gallery proposal: lights up on ROW hover */ ? 'cursor-pointer text-[color:var(--page-link-color,#3D8BD0)] group-hover:bg-[color:var(--detail-pill-bg,#EBF5FF)] group-hover:underline' : 'cursor-pointer text-[color:var(--page-link-color,#3D8BD0)] hover:bg-[color:var(--detail-pill-bg,#EBF5FF)] hover:underline') : 'text-[color:var(--detail-text-faint,#94A3B8)]')}>{n}</span>
             </TooltipTrigger>
             <TooltipContent className="max-w-[280px] text-wrap">{tip}</TooltipContent>
           </Tooltip>
@@ -3369,15 +3420,13 @@ export function TicketTable({
     }
     if (key === 'x_impacted' && onRowAction && moduleCols === 'vm-cve') {
       const n = Number((ticket as any).x_impacted ?? 0);
-      const ui = vmEpColUi;
+      const ui = (galleryVariant as typeof vmEpColUi | undefined) || vmEpColUi;
       /* the number never moves: the arrow is placed OUTSIDE the tag (absolute), so nothing widens on hover */
       const arrow = <ChevronRight size={14} className="pointer-events-none absolute left-full top-1/2 ml-1 -translate-y-1/2 text-[color:var(--detail-accent,#3D8BD0)] opacity-0 transition-opacity duration-150 group-hover:opacity-100" />;
-      const cls = ui === 'e4'
-        /* E4 = E3's square tag, no arrow: only the tile's background deepens on row hover */
-        ? 'relative inline-flex h-6 min-w-6 items-center justify-center rounded bg-[#E8F4FD] px-1.5 text-[12px] font-medium tabular-nums text-[color:var(--detail-accent,#3D8BD0)] transition-colors group-hover:bg-[#C7E1F7]'
-        : ui === 'e2'
+      /* E4 = E3 exactly (fills solid blue on row hover), with NO arrow (Zeni, 30 Nov 2026) */
+      const cls = ui === 'e2'
         ? 'relative inline-flex h-6 items-center text-[12px] tabular-nums text-[color:var(--detail-text-secondary,#4A5568)] transition-colors group-hover:text-[color:var(--page-link-color,#3D8BD0)] group-hover:underline group-hover:underline-offset-2'
-        : ui === 'e3'
+        : ui === 'e3' || ui === 'e4'
           ? 'relative inline-flex h-6 min-w-6 items-center justify-center rounded bg-[color:var(--detail-pill-bg,#E8F4FD)] px-1.5 text-[12px] font-medium tabular-nums text-[color:var(--detail-accent,#3D8BD0)] transition-colors group-hover:bg-[color:var(--primary-button-hover-bg,#3D8BD0)] group-hover:[--on-fill:var(--primary-button-text,#fff)] group-hover:text-[color:var(--on-fill,#fff)]'
           : 'relative inline-flex h-6 min-w-6 items-center justify-center rounded bg-[color:var(--detail-pill-bg,#E8F4FD)] px-1.5 text-[12px] font-medium tabular-nums text-[color:var(--detail-accent,#3D8BD0)] transition-colors hover:bg-[color:var(--neutral-lighter,#D3E9FA)]';
       return (
@@ -3468,7 +3517,7 @@ export function TicketTable({
         <td className="overflow-hidden px-4 py-3 whitespace-nowrap">
           {v ? (
             <span className="flex min-w-0 items-center gap-2">
-              <span className="size-2 flex-shrink-0 rounded-full" style={{ backgroundColor: SEVERITY_DOT[v] ?? 'var(--neutral-light,#94A3B8)' }} />
+              <span className="size-2 flex-shrink-0 rounded-full" style={{ backgroundColor: (String(moduleCols ?? '').startsWith('vm-') ? ({ Critical: '#D92D20', High: '#EA580C', Medium: '#EAB308', Low: '#16A34A' } as Record<string, string>)[v] : undefined) ?? SEVERITY_DOT[v] ?? 'var(--neutral-light,#94A3B8)' }} />
               <span className="truncate text-[12px] text-[color:var(--detail-text-secondary,#4A5568)]">{v}</span>
             </span>
           ) : (
@@ -3483,7 +3532,7 @@ export function TicketTable({
       const n = Number((ticket as any).x_cvss ?? 0);
       /* Vulnerability (New): the detail page's four tones — Critical red, High orange, Medium yellow, Low green. */
       const col = String(moduleCols ?? '').startsWith('vm-')
-        ? (n >= 9 ? 'var(--detail-tag-danger-text,#B42318)' : n >= 7 ? 'var(--detail-tag-danger-text,#C4320A)' : n >= 4 ? 'var(--orange-80,#A15C07)' : n > 0 ? 'var(--green-70,#15803D)' : '#94A3B8')
+        ? (n >= 9 ? '#D92D20' : n >= 7 ? '#EA580C' : n >= 4 ? '#CA8A04' : n > 0 ? '#16A34A' : '#94A3B8')
         : n >= 9 ? 'var(--detail-tag-danger-text,#B42318)' : n >= 7 ? 'var(--red-60,#DC2626)' : n >= 4 ? 'var(--orange-80,#B45309)' : n > 0 ? 'var(--green-70,#15803D)' : '#94A3B8';
       return (
         <td className="overflow-hidden px-4 py-3 whitespace-nowrap">
@@ -3495,7 +3544,7 @@ export function TicketTable({
     }
     /* A yes/no that MEANS something: "being exploited" and "no patch yet" are the two
        words on these screens that should stop a reader, so they read red. */
-    if (key === 'x_exploit' || key === 'x_reboot' || key === 'x_patchAvail') {
+    if (key === 'x_exploit' || key === 'x_reboot' || key === 'x_patchAvail' || key === 'x_fixAvail') {
       const v = String((ticket as any)[key] ?? '');
       /* ⚠️ "Reboot Required" is the same column NAME on two kinds of record and two
          different facts. On a PATCH or a vulnerability it is a property of the fix —
@@ -3531,8 +3580,8 @@ export function TicketTable({
       /* Vulnerability (New) › Detected CVEs: both yes / no columns are plain grey text (Zeni, 27 Nov 2026). A CVE
          whose patch has just arrived wears a "Latest" tag beside its Yes; hovering it says when the patch arrived
          and how long the tag stays. */
-      if (moduleCols === 'vm-cve' && (key === 'x_exploit' || key === 'x_patchAvail')) {
-        const tip = key === 'x_patchAvail' ? String((ticket as any).x_latestTip ?? '') : '';
+      if (moduleCols === 'vm-cve' && (key === 'x_exploit' || key === 'x_patchAvail' || key === 'x_fixAvail')) {
+        const tip = key !== 'x_exploit' ? String((ticket as any).x_latestTip ?? '') : '';
         return (
           <td className="overflow-hidden px-4 py-3 whitespace-nowrap">
             <span className="inline-flex items-center gap-1.5">

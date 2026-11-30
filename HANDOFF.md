@@ -1,3 +1,52 @@
+# Handoff — 2026-11-30 (evening): Vulnerability (New) rework round + Column Gallery
+
+> Sessions share this file. This top part is the newest; older notes follow.
+
+## Read first
+CLAUDE.md › "Vulnerability (New)" — the bullets dated 30 Nov 2026 (CVE pages, Fix Available, side drawers / bulk deploy,
+How to fix it H1|H2, Overview O1|O2) — and the **Column Gallery** bullet just above "Parked features".
+
+## What we worked on this session
+Zeni's change doc for Vulnerability (New) (CVE listing, CVE detail, endpoint page), then a product-wide Column Gallery.
+
+## Completed (published)
+- CVE listing: no Discover Date; **Fix Available** = Yes / Partly / No (`cveFixWord`); severity + CVSS four tones
+  (red · orange · yellow · green) fixed module-wide (a theme token had turned High red).
+- CVE page: header Priority · Severity · Fix Available · Vulnerability Type + KEV / Zero-day tags; no First Found anywhere
+  (it differs per endpoint); Key Information starts with Status; NVD card shows Status; CVSS version is a dropdown beside the
+  title; How to fix it **H1 | H2** (white card); Overview **O1 | O2** pill at the right of the tab row (O2 = no section
+  names, aligned cards); Remediation History; Patches › Deployable without Priority, Manual = Name · Fixed Version ·
+  Endpoints; Manual Patch panel = Remediation (steps, then details) | Endpoints.
+- ONE side-drawer list `VmPickGrid` (split pills + search/column filter + checkboxes only on deployable rows + the Patch
+  module's bulk bar `DeployBulkBar`). NO per-row Deploy Patch button anywhere in the module.
+- Endpoint page: Vulnerabilities widget W1 final (4 rows, no red); Fix Available column; CVE side drawer trimmed; software
+  drawer header trimmed, no "Also on other endpoints".
+- Impacted Devices E4 = E3 without arrow.
+- **Column Gallery** `#/column-gallery` — 25 columns, each drawn by the real grid (`g~module~key` keys). Approval PILL chosen.
+
+## In progress
+Nothing mid-flight.
+
+## Next steps
+- Roll the **approval pill** out to every Approval Status column (CVEs, Knowledge, Approvals…).
+- Decide the clickable-number look from the gallery (Link on hover vs Link on row hover vs E2); then apply product-wide.
+- Still awaiting Zeni: Affected Assets tab's new name; Software sub-tab "component level"; S1 | S2, H1 | H2, O1 | O2,
+  E1–E4, KPI looks; whether "no red" also applies to the CVE Overview score tiles.
+
+## Decisions made
+- Fix Available is Yes / Partly / No; Status = NVD analysis status (SAMPLE); Approval = Approved / Declined (SAMPLE).
+- Deploying is bulk-only (tick + Take Action); manual rows open their steps.
+- CWE information stays in the right panel in both Overview versions.
+
+## Gotchas & notes
+- ⚠️ A rejected tool call can still have run — this session a "rejected" node edit had already written TicketTable; check
+  the file before assuming nothing changed.
+- Theme tokens: `var(--detail-tag-danger-text, …)` resolves to red whatever the fallback — use plain hex where a colour
+  must not follow the theme (severity tones).
+- `scripts/build-vm-data.mjs` holds the reference server's key — never commit it.
+
+---
+
 # Handoff — 2026-11-30: Vulnerability (New) — Detected CVEs listing per Zeni's doc
 
 > Sessions share this file. This top part is the newest; the colour-theme session's notes follow.

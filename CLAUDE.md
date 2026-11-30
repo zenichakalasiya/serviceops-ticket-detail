@@ -2911,6 +2911,13 @@ A high-fidelity UI prototype of the Motadata ServiceOps ITSM product — list pa
   panel never reach V1. His Request design went into V2 only (alert pills, "via Email", Affected Items, Fields Suggestion).
   The vendored `components/upstream/` copy was refreshed to f8e6271 too. Pre-change originals: git history at 1f2d13e.
 
+- **Column Gallery (`#/column-gallery`, `ColumnGalleryPage.tsx`, 30 Nov 2026, Zeni)** — ONE listing showing every distinct column
+  look the product listings use (trimmed with Zeni to 25 columns, one per unique look; the approval PILL is the chosen Approval Status look, still to roll out product-wide; `g~compliance-policy~x_endpoints~row` is a gallery-only row-hover proposal), so a look can be
+  chosen by comparison (first use: the clickable-number UI). ⚠️ Nothing is copied: each column key is
+  `g~<module>~<key>[~<variant>]` and TicketTable's `renderCell` shadows `moduleCols` for that cell, so it is drawn EXACTLY as
+  that module draws it (`variant` overrides the CVEs' E1–E4 look). Columns live in `MODULE_COL_DEFS.gallery`; sample rows are
+  MOCK_TICKETS + x_ fields in ColumnGalleryPage; views store `gallery`. A new column look elsewhere should get a row here.
+
 ## Parked features
 Support Portal features that are BUILT-OR-PART-BUILT (incl. §6, the toolbar move arrows) AND SWITCHED OFF, with their full context in
 [future-tasks.md](future-tasks.md): **AI** (rail item commented out in `SupportPortalBuilder`; the
@@ -3826,8 +3833,7 @@ at `http://10.20.40.92:8088` (key in `scripts/build-vm-data.mjs`) with OUR compo
   to the list (tab / inner page kept). Lists are PLAIN grids (no card); Fixes is a grid too (ID · Fix · Priority · CVEs ·
   Patch Availability). **S2 = KPIs + Software details only** (the flow, best fix and other endpoints were removed; `SwFlow`
   stays built). **Impacted Endpoints (E1–E3)**: the tag is a 24px square-ish chip that never widens; the hover arrow sits
-  outside it (absolute). **E4** (28 Nov 2026) = E3's square tag with NO arrow: on row hover only the tile's background
-  deepens (#E8F4FD → #C7E1F7).
+  outside it (absolute). **E4** = E3 exactly (fills solid blue on row hover) with NO arrow (Zeni, 30 Nov 2026).
 - **CVE header (30 Nov 2026, Zeni):** Known Exploits and Impacted Endpoints left the KPI line; **Exploited (KEV)** is no
   longer a label + Yes/No but a red alert TAG at the end of the line (alertKpiItems + AlertPill from HeaderAlertPills,
   the request page's SLA Overdue tag), shown only for a KEV-listed CVE; hover gives the date it was listed.
@@ -3842,6 +3848,45 @@ at `http://10.20.40.92:8088` (key in `scripts/build-vm-data.mjs`) with OUR compo
   status: Unknown · Analyzed · Awaiting Analysis · Undergoing Analysis · Rejected · Modified · Deferred · Received) ·
   **Approval Status** (Approved / Declined, green / red dot). ⚠️ Status and Approval are SAMPLE values dealt from the
   CVE id (`cveStatus` / `cveApproval` in VmListingPages) — the scan has neither. Both are filters too.
+- **CVE pages, 30 Nov 2026 (Zeni) — supersedes the CVE-header and Discover Date notes above.** Listing: **no Discover
+  Date column / filter** (columns key V8). **"First Found" is gone from the CVE page** — it differs per endpoint — no
+  timeline event, no Key Information row; elsewhere in the module it reads **Discover Date** (endpoint lists, the
+  endpoint page's CVE drawer header + its timeline "Discovered on <host>"). **Header** = Priority · Severity · Patch
+  Available · Vulnerability Type + red **Exploited (KEV)** and **Zero-day** tags (zero-day = isZeroDay or P0, the
+  banner's rule). **Key Information** opens with **Status**; the NVD advisory card shows **Status** instead of CVSS.
+  `cveStatus` / `cveApproval` now live in vmData (one source for listing + page). **Patches › Manual** = Name · Fixed
+  Version · Endpoints · Actions (Deployable keeps its columns; last header reads Actions). **Manual Patch drawer**: no
+  PCH id, no Installed field. **Affected Assets**: Endpoints list/card = no Priority, + OS Version, Discover Date;
+  Software list = no Patch Availability column, a **Manual Workaround** tag beside the name (opens the mitigation).
+  Both lists have checkboxes enabled ONLY for rows with a Deploy Patch action, and the Patch module's bulk bar
+  (`DeployBulkBar` in VmShared — Take Action ▾ Deploy Patch · N records selected · Unselect all, copied from
+  PatchComputersTab) opens ONE Create Patch Deployment with their deployable patches + endpoints. Remediation tab =
+  **Remediation History**.
+- **Fix Available is back (30 Nov 2026, later, Zeni):** the CVE listing column (`x_fixAvail`, key V9), its filter and quick
+  filter, and the CVE header read **Fix Available = Yes / Partly / No** from ONE helper, `cveFixWord` in vmData (Yes =
+  every endpoint has a fix, Partly = some, No = none; a CVE with no detailed hits uses the reference flag). The old Yes/No
+  `x_patchAvail` stays as a hidden filter the dashboard and KPI cards drill on (Yes = any fix). Patches › Deployable
+  has NO Priority column.
+- **30 Nov 2026, later (Zeni) — side drawers, bulk deploy, CVSS versions.** ONE side-drawer list, `VmPickGrid` (VmShared):
+  Patch Availability split pills + ColumnFilterSearch + checkboxes ONLY on deployable rows + `DeployBulkBar`. There is NO
+  per-row Deploy Patch button anywhere in the module (CVE Patches, Affected Assets drawers, endpoint Patches tab, the
+  software panel Fixes, the patch page Endpoint tab); manual rows open their steps on click. CVE › Patches: the Endpoints
+  count opens an Endpoints drawer (+ OS Type, OS Version) pre-filtered by a removable "Patch is …" chip. Manual Patch
+  panel = tabs Remediation (steps, then details) | Endpoints. Steps everywhere = `StepList` (grey number + line). CVSS
+  card: the version is a DROPDOWN beside the title (Popover, z-[10200]) — no pager. How to fix it = highlighted card
+  (`PropCard accent`: light-blue border + wash). Endpoint Overview Vulnerabilities widget = W1 FINAL (pill gone), 4 rows
+  (top 3 + others), no red; trend chart P0/P1 lines and Deployments Failed are not red. Endpoint Vulnerabilities grid has
+  Fix Available. CVE side drawer (endpoint page): no KPI strip, no "Why it is P1", fields = Software · Installed · Fixed In
+  · Zero-day · Part Of · Other IDs · References; the CVE id opens the CVE. Software drawer header = Vulnerabilities · Fix
+  Available · Version · Endpoint; no "Also on other endpoints".
+- **How to fix it, 30 Nov 2026 (latest, Zeni) — supersedes "H4 FINAL" and the light-blue wash.** Two looks on an **H1 | H2**
+  pill beside the CVE Properties title (localStorage `vmHowToFixUi2`, opens on H2): **H1** = the sections (Patch
+  Availability · Manual Workaround · No fix yet), the Manual Workaround line is ONE sentence ("No patch yet for N software
+  on M endpoints: apply its mitigation."); **H2** = the filled cards (was H4). The card is WHITE with a light-blue border
+  (`PropCard accent`), the inner cards keep their light-grey fill.
+- **CVE Overview O1 | O2 (30 Nov 2026, Zeni):** a pill at the RIGHT END OF THE TAB ROW, shown on the Overview tab (`VmDetailShell tabsRight`; localStorage `vmCveOverviewVer`,
+  opens on O1). **O1** = as before (section headings + ⓘ). **O2** = the same cards in the same order with NO section names
+  and no ⓘ (EpssCard `noInfo`): EPSS | CVSS, then Risk indicators | Advisory details at EQUAL height (`[&>*]:h-full`); CWE information stays in the right panel in both versions (Zeni).
 - Not built from the reference: Scan Now, running a fix on the local computer (the link is view-only), History tab, Central server page.
 - Open with Zeni: "redirect to the listing page of that ID" was read as "open that record's page";   sidebar name/placement; whether this becomes a module version (NOT added to versions.json).
 

@@ -5,8 +5,9 @@
 import { useEffect, useMemo, useState } from 'react';
 import { AlertTriangle, Bug, CalendarClock, ChevronDown, ChevronLeft, ChevronRight, ExternalLink, Info, ShieldAlert, Skull } from 'lucide-react';
 import { Tooltip, TooltipContent, TooltipTrigger } from '../ui/tooltip';
+import { Popover, PopoverContent, PopoverTrigger } from '../ui/popover';
 import { Card, Empty, extLink, PropCard } from './VmShared';
-import { fmtDay, fmtPct, sevLabel, toDate, VM_DATA_UPDATED } from './vmData';
+import { cveStatus, fmtDay, fmtPct, sevLabel, toDate, VM_DATA_UPDATED } from './vmData';
 import type { VmCve, VmExploit } from './vmData';
 import { useDrawerStack } from '../DrawerStack';
 import { vmCve, vmEndpoint, vmFix, cveTitle, fixToPatchShape } from './vmData';
@@ -212,7 +213,7 @@ const EPSS_INFO = 'EPSS estimates the chance of exploitation attempts being obse
 /* The score's colour (Zeni, 26 Nov 2026): above 90% red, above 50% orange, above 10% yellow, else green. */
 const epssTone = (x: number) => (x > 0.9 ? { bg: 'var(--detail-tag-danger-bg,#FEF3F2)', fg: 'var(--detail-tag-danger-text,#B42318)' } : x > 0.5 ? { bg: 'var(--detail-tag-warning-bg,#FFF4ED)', fg: 'var(--detail-tag-danger-text,#C4320A)' } : x > 0.1 ? { bg: 'var(--detail-tag-warning-bg,#FEFBE8)', fg: 'var(--detail-tag-warning-text,#A15C07)' } : { bg: 'var(--detail-tag-success-bg,#ECFDF3)', fg: 'var(--detail-tag-success-text,#15803D)' });
 const SCORE_TILE = 'flex min-h-[88px] flex-col justify-center rounded-lg px-4 py-3';
-export function EpssCard({ c }: { c: VmCve }) {
+export function EpssCard({ c, noInfo }: { c: VmCve; /** no ⓘ beside the title (Overview O2) */ noInfo?: boolean }) {
   const series = c.epssSeries ?? [];
   const last = series[series.length - 1];
   const score = last ? last[1] : c.epss;
@@ -269,7 +270,7 @@ export function EpssCard({ c }: { c: VmCve }) {
   return (
     <Card fill title="EPSS Score"
       /* The likelihood tag is gone and the footnote moved into this info icon (Zeni, 26 Nov 2026). */
-      titleExtra={<Tooltip delayDuration={0}><TooltipTrigger asChild><button type="button" aria-label="What EPSS is" className="inline-flex text-[color:var(--detail-text-faint,#94A3B8)] hover:text-[color:var(--detail-accent,#3D8BD0)]"><Info size={14} /></button></TooltipTrigger><TooltipContent side="top" className="max-w-[300px] text-wrap">{EPSS_INFO}</TooltipContent></Tooltip>}>
+      titleExtra={noInfo ? undefined : <Tooltip delayDuration={0}><TooltipTrigger asChild><button type="button" aria-label="What EPSS is" className="inline-flex text-[color:var(--detail-text-faint,#94A3B8)] hover:text-[color:var(--detail-accent,#3D8BD0)]"><Info size={14} /></button></TooltipTrigger><TooltipContent side="top" className="max-w-[300px] text-wrap">{EPSS_INFO}</TooltipContent></Tooltip>}>
       <div className="flex items-stretch gap-3">
         <div className={`${SCORE_TILE} min-w-0 flex-1`} style={{ backgroundColor: epssTone(score).bg }}>
           <div className="text-[34px] font-semibold leading-10 tabular-nums" style={{ color: epssTone(score).fg }}>{pc(score)}</div>
@@ -331,15 +332,25 @@ export function CvssCard({ c }: { c: VmCve }) {
   /* Critical red · High orange · Medium yellow · Low green (Zeni, 26 Nov 2026) — the EPSS tiles' four tones. */
   const tone = sev === 'Critical' ? { bg: 'var(--detail-tag-danger-bg,#FEF3F2)', fg: 'var(--detail-tag-danger-text,#B42318)' } : sev === 'High' ? { bg: 'var(--detail-tag-warning-bg,#FFF4ED)', fg: 'var(--detail-tag-danger-text,#C4320A)' } : sev === 'Medium' ? { bg: 'var(--detail-tag-warning-bg,#FEFBE8)', fg: 'var(--detail-tag-warning-text,#A15C07)' } : { bg: 'var(--detail-tag-success-bg,#ECFDF3)', fg: 'var(--detail-tag-success-text,#15803D)' };
   const arrow = 'flex size-7 items-center justify-center rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text-secondary,#64748B)] transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)] hover:text-[color:var(--detail-accent,#3D8BD0)]';
-  const pager = vers.length > 1 && (
-    <span className="flex items-center gap-1.5">
-      <span className="mr-1 tabular-nums">{idx + 1} of {vers.length} versions</span>
-      {idx > 0 && <button type="button" aria-label={`Previous version: CVSS ${vers[idx - 1].ver}`} title={`CVSS ${vers[idx - 1].ver}`} onClick={() => setIdx(idx - 1)} className={arrow}><ChevronLeft size={15} /></button>}
-      {idx < vers.length - 1 && <button type="button" aria-label={`Next version: CVSS ${vers[idx + 1].ver}`} title={`CVSS ${vers[idx + 1].ver}`} onClick={() => setIdx(idx + 1)} className={arrow}><ChevronRight size={15} /></button>}
-    </span>
+  /* the versions are a dropdown BESIDE the name (Zeni, 30 Nov 2026) — they are different scoring systems, so you pick one */
+  const [verOpen, setVerOpen] = useState(false);
+  const picker = vers.length > 1 && (
+    <Popover open={verOpen} onOpenChange={setVerOpen}>
+      <PopoverTrigger asChild>
+        <button type="button" aria-label="Choose the CVSS version" title="Choose the CVSS version" className={`-ml-1 flex size-6 items-center justify-center rounded text-[color:var(--detail-text-secondary,#64748B)] transition-colors hover:bg-[color:var(--detail-surface,#F1F5F9)] hover:text-[color:var(--detail-accent,#3D8BD0)] ${verOpen ? 'bg-[color:var(--detail-surface,#F1F5F9)]' : ''}`}><ChevronDown size={16} className={verOpen ? 'rotate-180' : ''} /></button>
+      </PopoverTrigger>
+      <PopoverContent align="start" sideOffset={6} className="z-[10200] w-[220px] p-1">
+        {vers.map((x, i) => (
+          <button key={x.ver} type="button" onClick={() => { setIdx(i); setVerOpen(false); }} className={`flex w-full items-center justify-between gap-3 rounded px-3 py-2 text-left text-[13px] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)] ${i === idx ? 'font-medium text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text,#364658)]'}`}>
+            <span>CVSS {x.ver}</span>
+            <span className="tabular-nums text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">{x.score ? x.score.toFixed(1) : '—'}</span>
+          </button>
+        ))}
+      </PopoverContent>
+    </Popover>
   );
   return (
-    <Card fill title={`CVSS ${cur.ver}`} right={pager || undefined}>
+    <Card fill title={`CVSS ${cur.ver}`} titleExtra={picker || undefined}>
       <div className="flex h-full flex-col">
       <div className={`${SCORE_TILE} !flex-row !justify-start items-center gap-4`} style={{ backgroundColor: cur.score ? tone.bg : 'var(--detail-surface,#F9FAFB)' }}>
         <div className="text-[34px] font-semibold leading-10 tabular-nums" style={{ color: cur.score ? tone.fg : 'var(--detail-text-muted,#7B8FA5)' }}>{cur.score ? cur.score.toFixed(1) : '—'}</div>
@@ -391,7 +402,7 @@ export function AdvisoryCards({ c }: { c: VmCve }) {
   const cards: { name: string; url: string; kv: [string, string, boolean?][] }[] = [];
   if (c.kev) cards.push({ name: 'CISA-US', url: `https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=${c.id}`, kv: [['Added Date', fmtDay(c.kevAdded)], ['Due Date', fmtDay(c.kevDue), true]] });
   if (c.sources.includes('Microsoft')) cards.push({ name: 'Microsoft (MSRC)', url: `https://msrc.microsoft.com/update-guide/vulnerability/${c.id}`, kv: [['Published', fmtDay(c.published)]] });
-  cards.push({ name: 'NVD', url: `https://nvd.nist.gov/vuln/detail/${c.id}`, kv: [['Published', fmtDay(c.published)], ['CVSS', c.cvss ? c.cvss.toFixed(1) : '']] });
+  cards.push({ name: 'NVD', url: `https://nvd.nist.gov/vuln/detail/${c.id}`, kv: [['Published', fmtDay(c.published)], ['Status', cveStatus(c)]] });
   cards.push({ name: 'CVE.org', url: `https://www.cve.org/CVERecord?id=${c.id}`, kv: [['Published', fmtDay(c.published)]] });
   return (
     <Card fill title="Advisory details" count={cards.length}>

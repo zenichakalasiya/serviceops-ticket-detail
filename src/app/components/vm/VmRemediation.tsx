@@ -12,7 +12,7 @@ import { toast } from 'sonner';
 import { Hand, Search, ShieldAlert, Trash2, Wrench, X } from 'lucide-react';
 import { Paginated } from '../Paginated';
 import { matchesSearch } from '../ComplianceTabFilter';
-import { Card, FactGrid, IdLink, mono, SevDot, td, tdMuted, th, VmSidePanel } from './VmShared';
+import { Card, FactGrid, IdLink, mono, SevDot, StepList, td, tdMuted, th, VmPickGrid, VmSidePanel } from './VmShared';
 import { useVmOpen } from './VmCveParts';
 import { cveTitle, FIX_CATEGORY, fixKb, fixReleased, fixSeverity, fmtDay, fmtStamp, isListedPatch, VM_ENDPOINTS, VM_PATCHES, vmCve, vmEndpoint, vmFix } from './vmData';
 import type { VmFix } from './vmData';
@@ -109,6 +109,7 @@ export function FixAction({ fix, endpointId, after, onWorkload, picked }: { fix?
 /* ── Manual Patch: a software upgrade is applied by hand, so it gets steps ──── */
 function ManualPanel({ fix, endpointId }: { fix: VmFix; endpointId?: string }) {
   const open = useVmOpen();
+  const [tab, setTab] = useState<'remediation' | 'endpoints'>('remediation');
   const hits = fix.hits.filter((h) => !endpointId || h.endpointId === endpointId);
   const all = hits.length ? hits : fix.hits;
   const sw = fix.software[0] || 'the software', to = fix.fixVersion || '';
@@ -120,157 +121,46 @@ function ManualPanel({ fix, endpointId }: { fix: VmFix; endpointId?: string }) {
     <>Rescan the endpoint{all.length === 1 ? '' : 's'}: {fix.cves.length === 1 ? 'the CVE clears' : `the ${fix.cves.length.toLocaleString()} CVEs clear`} once {to ? `version ${to} or later` : 'the fixed version'} is found.</>,
   ];
   return (
-    <VmSidePanel width={720} onClose={closeVmFix} title={<>Manual Patch<IdLink id={fix.id} onClick={() => { closeVmFix(); open.fix(fix.id); }} title="Open this patch" /></>} sub={fix.title}>
-      <div className="space-y-4 p-5">
-        <FactGrid rows={[
-          ['Software', fix.software.join(', ')],
-          ['Installed', versions.length ? <span key="v" className={mono}>{versions.join(', ')}</span> : ''],
-          ['Upgrade To', to ? <span key="t"><span className={mono}>{to}</span> or later</span> : ''],
-          ['Resolves', <span key="r">{fix.cves.length.toLocaleString()} CVE{fix.cves.length === 1 ? '' : 's'}{fix.exploited.length > 0 && <span className="text-[color:var(--detail-tag-danger-text,#B42318)]"> · {fix.exploited.length} exploited</span>}</span>],
-          ['Source', fix.sources.join(', ')],
-        ]} />
-        <Card title="Remediation steps" count={steps.length}>
-          <ol className="list-decimal space-y-2 pl-4 text-[13px] leading-[1.55] text-[color:var(--detail-text,#364658)]">{steps.map((s, i) => <li key={i}>{s}</li>)}</ol>
-        </Card>
-        <Card title="Endpoints" count={all.length} flush>
-          <table className="w-full table-fixed">
-            <colgroup><col className="w-[100px]" /><col /><col className="w-[220px]" /></colgroup>
-            <thead><tr className="border-b border-[color:var(--detail-border,#e5e7eb)]">{['ID', 'Host Name', 'Installed'].map((h) => <th key={h} className={th}>{h}</th>)}</tr></thead>
-            <tbody className="divide-y divide-[color:var(--detail-border,#e5e7eb)]">
-              {all.map((h) => { const ep = vmEndpoint(h.endpointId)!; return (
-                <tr key={ep.id}>
-                  <td className="px-4 py-3"><IdLink id={ep.id} onClick={() => { closeVmFix(); open.endpoint(ep.id); }} title="Open endpoint details" /></td>
-                  <td className={td}><span className="font-medium">{ep.name}</span><span className="block text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">{ep.osName}</span></td>
-                  <td className={`${tdMuted} truncate ${mono}`} title={h.versions.join('\n')}>{h.versions.join(', ') || '—'}</td>
-                </tr>
-              ); })}
-            </tbody>
-          </table>
-        </Card>
+    <VmSidePanel width={860} onClose={closeVmFix} title="Manual Patch" sub={fix.title}>
+      <div className="sticky top-0 z-[2] flex gap-2.5 border-b border-[color:var(--detail-border,#e5e7eb)] bg-[color:var(--page-background-color,#fff)] px-5">
+        {(['remediation', 'endpoints'] as const).map((t) => (
+          <button key={t} type="button" onClick={() => setTab(t)} className={`whitespace-nowrap border-b-2 px-2 py-3 text-[14px] transition-colors ${tab === t ? 'border-[color:var(--detail-accent,#3D8BD0)] text-[color:var(--detail-accent,#3D8BD0)]' : 'border-transparent text-[color:var(--detail-text-secondary,#6b7280)] hover:border-[color:var(--border-color-hover,#CBD5E1)] hover:bg-[color:var(--detail-surface,#F5F7FA)]'}`}>
+            {t === 'remediation' ? 'Remediation' : <>Endpoints<span className="ml-1.5 rounded-full bg-[color:var(--detail-pill-bg,#EBF5FF)] px-1.5 text-[11px] font-semibold text-[color:var(--detail-accent,#3D8BD0)]">{all.length}</span></>}
+          </button>
+        ))}
       </div>
+      {tab === 'remediation' && (
+        /* the steps FIRST, the patch's details under them (Zeni, 30 Nov 2026) */
+        <div className="space-y-6 p-5">
+          <section><h3 className="mb-3 text-[14px] font-semibold text-[color:var(--detail-text,#364658)]">Remediation steps</h3><StepList steps={steps} /></section>
+          <section><h3 className="mb-3 text-[14px] font-semibold text-[color:var(--detail-text,#364658)]">Details</h3>
+            <FactGrid rows={[
+              ['Software', fix.software.join(', ')],
+              ['Upgrade To', to ? <span key="t"><span className={mono}>{to}</span> or later</span> : ''],
+              ['Resolves', <span key="r">{fix.cves.length.toLocaleString()} CVE{fix.cves.length === 1 ? '' : 's'}{fix.exploited.length > 0 && <span className="text-[color:var(--detail-tag-danger-text,#B42318)]"> · {fix.exploited.length} exploited</span>}</span>],
+              ['Source', fix.sources.join(', ')],
+            ]} />
+          </section>
+        </div>
+      )}
+      {tab === 'endpoints' && (
+        <VmPickGrid rows={all} rowKey={(h) => h.endpointId} what="endpoints" minW={640}
+          fields={[
+            { label: 'ID', get: (h) => h.endpointId }, { label: 'Host Name', get: (h) => vmEndpoint(h.endpointId)?.name ?? '' },
+            { label: 'OS Name', get: (h) => vmEndpoint(h.endpointId)?.osName ?? '' }, { label: 'IP Address', get: (h) => vmEndpoint(h.endpointId)?.ip ?? '' },
+            { label: 'Installed', get: (h) => h.versions },
+          ]}
+          cols={[
+            { label: 'ID', w: 'w-[100px]', cell: (h) => <IdLink id={h.endpointId} onClick={() => { closeVmFix(); open.endpoint(h.endpointId); }} title="Open endpoint details" /> },
+            { label: 'Host Name', cell: (h) => { const ep = vmEndpoint(h.endpointId)!; return <><span className="block truncate font-medium" title={ep.name}>{ep.name}</span><span className="block truncate text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]" title={ep.osName}>{ep.osName}</span></>; } },
+            { label: 'IP Address', w: 'w-[140px]', cell: (h) => <span className="tabular-nums text-[color:var(--detail-text-secondary,#64748B)]">{vmEndpoint(h.endpointId)?.ip || '—'}</span> },
+            { label: 'Installed', w: 'w-[200px]', cell: (h) => <span className={`block truncate text-[color:var(--detail-text-secondary,#64748B)] ${mono}`} title={h.versions.join('\n')}>{h.versions.join(', ') || '—'}</span> },
+          ]} />
+      )}
     </VmSidePanel>
   );
 }
 
-/* ── Fix it: Create Patch Deployment, filled from the patch and the endpoints that need it ── */
-const pad = (n: number) => String(n).padStart(2, '0');
-const localInput = (d: Date) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
-const field = 'h-9 w-full rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-3 text-[13px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:border-[color:var(--detail-accent,#3D8BD0)] focus:outline-none focus:ring-1 focus:ring-[color:var(--detail-accent,#3D8BD0)]';
-const label = 'mb-1.5 block text-[13px] font-medium text-[color:var(--detail-text,#364658)]';
-const iconBtn = 'flex size-7 items-center justify-center rounded text-[color:var(--detail-text-muted,#7B8FA5)] transition-colors hover:bg-[color:var(--detail-tag-danger-bg,#FEF3F2)] hover:text-[color:var(--detail-tag-danger-text,#B42318)]';
-
-function DeployPanel({ fix, endpointId, after }: { fix: VmFix; endpointId?: string; after?: () => void }) {
-  const now = useMemo(() => new Date(), []);
-  const [name, setName] = useState(`${fixKb(fix) || fix.software[0] || fix.title} · ${fmtDay(now.toISOString())}`);
-  const [installAfter, setInstallAfter] = useState(localInput(now));
-  const [expiry, setExpiry] = useState(localInput(new Date(now.getTime() + 15 * 864e5)));
-  const [cfg, setCfg] = useState<'Install' | 'Uninstall'>('Install');
-  const [patches, setPatches] = useState<string[]>([fix.id]);
-  const [eps, setEps] = useState<string[]>(fix.hits.filter((h) => !endpointId || h.endpointId === endpointId).map((h) => h.endpointId));
-  const [policy, setPolicy] = useState('Instant deployment');
-  const [notify, setNotify] = useState(''); const [reboot, setReboot] = useState('If required'); const [retries, setRetries] = useState(3);
-  const [err, setErr] = useState(''); const [pick, setPick] = useState<'' | 'patches' | 'eps'>('');
-  useEffect(() => { const k = (e: KeyboardEvent) => { if (e.key === 'Escape') closeVmFix(); }; window.addEventListener('keydown', k); return () => window.removeEventListener('keydown', k); }, []);
-  const days = Math.round((new Date(expiry).getTime() - Date.now()) / 864e5);
-  const morePatches = VM_PATCHES.filter((p) => !patches.includes(p.id));
-  const moreEps = VM_ENDPOINTS.filter((e) => !eps.includes(e.id));
-
-  const save = (draft: boolean) => {
-    const problem = !name.trim() ? 'Give the deployment a name.' : draft ? '' : !patches.length ? 'Add at least one patch.' : !eps.length ? 'Add at least one target endpoint.' : '';
-    if (problem) { setErr(problem); return; }
-    const d = addVmDeployment({ name: name.trim(), draft, installAfter: installAfter ? new Date(installAfter).toISOString() : '', expiry: expiry ? new Date(expiry).toISOString() : '', cfg, patches, eps, policy, notify, reboot, retries });
-    closeVmFix();
-    toast.success(draft ? `${d.id} saved as a draft` : `${d.id} published to ${eps.length} endpoint${eps.length === 1 ? '' : 's'}`);
-    after?.();
-  };
-  const addLink = (what: 'patches' | 'eps', text: string, n: number) => (
-    <button type="button" disabled={!n} onClick={() => setPick(pick === what ? '' : what)} className="text-[13px] font-medium text-[color:var(--page-link-color,#3D8BD0)] hover:underline disabled:cursor-default disabled:text-[color:var(--detail-text-faint,#94A3B8)] disabled:no-underline">{text}</button>
-  );
-  const picker = (what: 'patches' | 'eps') => pick === what && (
-    <div className="border-b border-[color:var(--detail-border,#e5e7eb)] bg-[color:var(--detail-surface,#F9FAFB)] px-4 py-2">
-      <div className="max-h-[168px] space-y-0.5 overflow-y-auto">
-        {what === 'patches'
-          ? morePatches.map((p) => <button key={p.id} type="button" onClick={() => setPatches([...patches, p.id])} className="flex w-full items-center gap-2 rounded px-2 py-1.5 text-left text-[13px] text-[color:var(--detail-text,#364658)] hover:bg-[color:var(--page-background-color,#fff)]"><IdLink id={p.id} /><span className="min-w-0 flex-1 truncate">{p.title}</span><span className="flex-shrink-0 text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">{p.endpoints} endpoint{p.endpoints === 1 ? '' : 's'}</span></button>)
-          : moreEps.map((e) => <button key={e.id} type="button" onClick={() => setEps([...eps, e.id])} className="flex w-full items-center gap-2 rounded px-2 py-1.5 text-left text-[13px] text-[color:var(--detail-text,#364658)] hover:bg-[color:var(--page-background-color,#fff)]"><IdLink id={e.id} /><span className="min-w-0 flex-1 truncate">{e.name}</span><span className="flex-shrink-0 truncate text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">{e.osName}</span></button>)}
-      </div>
-    </div>
-  );
-
-  return (
-    <VmSidePanel width={1040} onClose={closeVmFix} title="Create Patch Deployment" sub={<>Remediates <span className="font-medium text-[color:var(--detail-text,#364658)]">{fix.id}</span> · {fix.title}</>}>
-      <div className="flex min-h-full flex-col">
-        <div className="flex-1 space-y-5 p-5">
-          {err && <div className="rounded-lg border border-[color:var(--red-20,#FECDCA)] bg-[color:var(--detail-tag-danger-bg,#FEF3F2)] px-4 py-2.5 text-[13px] text-[color:var(--detail-tag-danger-text,#B42318)]">{err}</div>}
-          <div><label className={label}>Name <span className="text-[color:var(--detail-tag-danger-text,#DC2626)]">*</span></label><input className={field} value={name} onChange={(e) => { setName(e.target.value); setErr(''); }} placeholder="Name" /></div>
-          <div className="grid grid-cols-3 gap-4">
-            <div><label className={label}>Install After</label><input type="datetime-local" className={field} value={installAfter} onChange={(e) => setInstallAfter(e.target.value)} /></div>
-            <div><label className={label}>Expiry Date</label><input type="datetime-local" className={field} value={expiry} onChange={(e) => setExpiry(e.target.value)} /><span className="mt-1 block text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">{days > 0 ? `Expires in ${days} day${days === 1 ? '' : 's'}` : 'Already expired'}</span></div>
-            <div><label className={label}>Configuration Type</label><div className="pill-track w-fit">{(['Install', 'Uninstall'] as const).map((c) => <button key={c} type="button" aria-pressed={cfg === c} onClick={() => setCfg(c)}>{c}</button>)}</div></div>
-          </div>
-
-          <Card title="Patches" count={patches.length} right={addLink('patches', '+ Add Patches', morePatches.length)} flush>
-            {picker('patches')}
-            <div className="overflow-x-auto"><table className="w-full min-w-[900px] table-fixed">
-              <colgroup><col className="w-[110px]" /><col /><col className="w-[150px]" /><col className="w-[110px]" /><col className="w-[120px]" /><col className="w-[110px]" /><col className="w-[70px]" /><col className="w-[52px]" /></colgroup>
-              <thead><tr className="border-b border-[color:var(--detail-border,#e5e7eb)]">{['ID', 'Name', 'Patch Category', 'Severity', 'Release Date', 'KB Number', 'CVEs', ''].map((h, i) => <th key={i} className={th}>{h}</th>)}</tr></thead>
-              <tbody className="divide-y divide-[color:var(--detail-border,#e5e7eb)]">
-                {patches.map((id) => { const p = vmFix(id)!; return (
-                  <tr key={id}>
-                    <td className="px-4 py-3"><IdLink id={p.id} /></td>
-                    <td className={`${td} truncate`} title={p.title}>{p.title}</td>
-                    <td className={tdMuted}>{FIX_CATEGORY[p.kind] ?? p.kind}</td>
-                    <td className="px-4 py-3"><SevDot s={fixSeverity(p.maxCvss) === 'Important' ? 'High' : fixSeverity(p.maxCvss) === 'Moderate' ? 'Medium' : fixSeverity(p.maxCvss)} /></td>
-                    <td className={`${tdMuted} whitespace-nowrap`}>{fmtDay(fixReleased(p))}</td>
-                    <td className={`${tdMuted} ${mono}`}>{fixKb(p) || '—'}</td>
-                    <td className={`${td} tabular-nums`}>{p.cves.length.toLocaleString()}</td>
-                    <td className="px-2 py-2"><button type="button" aria-label="Remove patch" title="Remove" onClick={() => setPatches(patches.filter((x) => x !== id))} className={iconBtn}><Trash2 size={14} /></button></td>
-                  </tr>
-                ); })}
-                {!patches.length && <tr><td colSpan={8} className="px-4 py-6 text-center text-[13px] text-[color:var(--detail-text-faint,#9CA3AF)]">No patches: add at least one.</td></tr>}
-              </tbody>
-            </table></div>
-          </Card>
-
-          <Card title="Target Endpoints" count={eps.length} right={addLink('eps', '+ Add Endpoints', moreEps.length)} flush>
-            {picker('eps')}
-            <table className="w-full table-fixed">
-              <colgroup><col className="w-[110px]" /><col /><col className="w-[150px]" /><col /><col className="w-[52px]" /></colgroup>
-              <thead><tr className="border-b border-[color:var(--detail-border,#e5e7eb)]">{['Endpoint ID', 'Host Name', 'IP Address', 'OS Name', ''].map((h, i) => <th key={i} className={th}>{h}</th>)}</tr></thead>
-              <tbody className="divide-y divide-[color:var(--detail-border,#e5e7eb)]">
-                {eps.map((id) => { const e = vmEndpoint(id)!; return (
-                  <tr key={id}>
-                    <td className="px-4 py-3"><IdLink id={e.id} /></td>
-                    <td className={`${td} truncate font-medium`}>{e.name}</td>
-                    <td className={`${tdMuted} tabular-nums`}>{e.ip || '—'}</td>
-                    <td className={`${tdMuted} truncate`} title={e.osName}>{e.osName}</td>
-                    <td className="px-2 py-2"><button type="button" aria-label="Remove endpoint" title="Remove" onClick={() => setEps(eps.filter((x) => x !== id))} className={iconBtn}><Trash2 size={14} /></button></td>
-                  </tr>
-                ); })}
-                {!eps.length && <tr><td colSpan={5} className="px-4 py-6 text-center text-[13px] text-[color:var(--detail-text-faint,#9CA3AF)]">No endpoints: add at least one.</td></tr>}
-              </tbody>
-            </table>
-          </Card>
-
-          <Card title="Configuration Settings">
-            <div className="grid grid-cols-2 gap-4">
-              <div><label className={label}>Deployment Policy <span className="text-[color:var(--detail-tag-danger-text,#DC2626)]">*</span></label><select className={`${field} app-select`} value={policy} onChange={(e) => setPolicy(e.target.value)}>{['Instant deployment', 'Business hours (09:00–18:00)', 'Weekend maintenance window'].map((o) => <option key={o}>{o}</option>)}</select></div>
-              <div><label className={label}>Notify To</label><input className={field} value={notify} onChange={(e) => setNotify(e.target.value)} placeholder="Email addresses, comma separated" /></div>
-              <div><label className={label}>Reboot After Install</label><select className={`${field} app-select`} value={reboot} onChange={(e) => setReboot(e.target.value)}>{['If required', 'Always', 'Never'].map((o) => <option key={o}>{o}</option>)}</select></div>
-              <div><label className={label}>Retry Attempts</label><input type="number" min={0} max={5} className={field} value={retries} onChange={(e) => setRetries(Math.max(0, Math.min(5, Number(e.target.value) || 0)))} /></div>
-            </div>
-          </Card>
-        </div>
-        <div className="sticky bottom-0 flex flex-shrink-0 items-center justify-end gap-2 border-t border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-5 py-3">
-          <button type="button" onClick={closeVmFix} className="h-9 rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-4 text-[13px] font-medium text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F9FAFB)]">Cancel</button>
-          <button type="button" onClick={() => save(true)} className="h-9 rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-4 text-[13px] font-medium text-[color:var(--detail-text,#364658)] transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)] hover:text-[color:var(--detail-accent,#3D8BD0)]">Save as Draft</button>
-          <button type="button" onClick={() => save(false)} className="h-9 rounded bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] px-4 text-[13px] font-medium text-[color:var(--on-fill,#fff)] transition-colors hover:bg-[color:var(--primary-button-hover-bg,#3478B5)] hover:[--on-fill:var(--primary-button-text,#fff)]">Publish</button>
-        </div>
-      </div>
-    </VmSidePanel>
-  );
-}
-
-/** Draws whichever panel a FixAction asked for. One per surface. */
 /* ── Manual Workaround: the mitigations of a no-fix action, CVE by CVE ─────── */
 function WorkaroundPanel({ fix }: { fix: VmFix }) {
   const open = useVmOpen();
@@ -284,7 +174,7 @@ function WorkaroundPanel({ fix }: { fix: VmFix }) {
         {shown.map((id) => { const c = vmCve(id)!; return (
           <section key={id} className="rounded-lg border border-[color:var(--detail-border,#e5e7eb)] bg-[color:var(--page-background-color,#fff)]">
             <div className="flex min-w-0 items-center gap-2 border-b border-[color:var(--detail-border,#e5e7eb)] px-4 py-2.5"><IdLink id={id} onClick={() => { closeVmFix(); open.cve(id); }} title="Open this CVE" /><span className="min-w-0 truncate text-[13px] font-medium text-[color:var(--detail-text,#364658)]" title={cveTitle(c)}>{cveTitle(c)}</span></div>
-            <ol className="list-decimal space-y-2 px-4 py-3 pl-8 text-[13px] leading-[1.55] text-[color:var(--detail-text,#364658)]">{(c.mitigations ?? []).map((m, k) => <li key={k}>{m}</li>)}</ol>
+            <div className="px-4 py-3"><StepList steps={c.mitigations ?? []} /></div>
           </section>
         ); })}
         {ids.length > shown.length && <p className="text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">and {(ids.length - shown.length).toLocaleString()} more CVEs with a mitigation. Open a CVE to read its own.</p>}

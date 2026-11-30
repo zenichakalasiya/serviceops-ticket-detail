@@ -33,7 +33,7 @@ export const PRIO_TONE: Record<Prio, { bg: string; text: string }> = {
 };
 export const prioLabel = (p: Prio) => `${p} · ${PRIO_NAME[p]}`;
 export const PRIO_OPTIONS = PRIOS.map((p) => ({ label: prioLabel(p), color: PRIO_COLOR[p] }));
-export const SEVERITY_COLOR: Record<string, string> = { Critical: '#DC2626', High: '#EF4444', Medium: '#F59E0B', Low: '#22C55E' };
+export const SEVERITY_COLOR: Record<string, string> = { Critical: '#D92D20', High: '#EA580C', Medium: '#EAB308', Low: '#16A34A' }; /* red · orange · yellow · green (Zeni) */
 
 export interface VmSoftware {
   /** `${endpointId}:${index}` — a software row belongs to ONE endpoint. */
@@ -101,6 +101,23 @@ export const fmtPct = (x?: number) => (!x ? '—' : `${(x * 100).toFixed(x < 0.0
    not the wall clock, so "26 days ago" never drifts as the prototype ages. */
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 export const VM_NOW = new Date('2026-11-24T08:00:00Z');
+/* ⚠️ SAMPLE (Zeni, 30 Nov 2026): the scan carries neither an NVD analysis status nor an approval decision, so both
+   are dealt deterministically from the CVE id — most CVEs Analyzed, one published in the last two weeks still
+   Received / Awaiting Analysis; about one in sixteen Declined. ONE source for the listing and the detail page. */
+const idHash = (s: string) => { let h = 2166136261; for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619); return h >>> 0; };
+export const cveStatus = (c: { id: string; published: string }) => {
+  const h = idHash(c.id) % 100, pub = c.published ? new Date(c.published) : null;
+  if (pub && !isNaN(pub.getTime()) && (VM_NOW.getTime() - pub.getTime()) / 864e5 < 14) return h < 50 ? 'Received' : h < 85 ? 'Awaiting Analysis' : 'Undergoing Analysis';
+  return h < 62 ? 'Analyzed' : h < 74 ? 'Modified' : h < 82 ? 'Awaiting Analysis' : h < 88 ? 'Undergoing Analysis' : h < 92 ? 'Received' : h < 95 ? 'Deferred' : h < 98 ? 'Unknown' : 'Rejected';
+};
+/* Fix Available = Yes / Partly / No (Zeni, 30 Nov 2026): Yes when every endpoint it is on has a fix, Partly when
+   only some do, No when none does. A CVE outside the detailed cut (no hits) falls back to the reference's flag. */
+export const cveFixWord = (c: { hits: { fixKey?: string }[]; fixAvailable: boolean }): 'Yes' | 'Partly' | 'No' => {
+  if (!c.hits.length) return c.fixAvailable ? 'Yes' : 'No';
+  const none = c.hits.filter((h) => { const f = vmFixByKey(h.fixKey); return !f || f.kind === 'no_fix'; }).length;
+  return none === c.hits.length ? 'No' : none ? 'Partly' : 'Yes';
+};
+export const cveApproval = (id: string) => (idHash(id + ':approval') % 16 === 0 ? 'Declined' : 'Approved');
 const asDate = (t?: string) => { if (!t) return null; const d = new Date(/^\d{4}-\d\d-\d\d$/.test(t) ? `${t}T00:00:00` : t); return Number.isNaN(d.getTime()) || d.getFullYear() < 2000 ? null : d; };
 export const toDate = asDate;
 export const fmtDay = (t?: string) => { const d = asDate(t); return d ? `${String(d.getDate()).padStart(2, '0')} ${MONTHS[d.getMonth()]} ${d.getFullYear()}` : '—'; };

@@ -342,7 +342,7 @@ const ownedByMe = (v: TicketView) => !!v.custom && (v.owner ?? CURRENT_USER) ===
    and the default view never leak between the Request and Change listings. */
 export type ViewStore =
   | 'ticket' | 'change' | 'release' | 'problem' | 'hwasset'
-  | 'swasset' | 'meter' | 'cmdb' | 'knowledge' | 'report' | 'task' | 'team' | 'project' | 'vuln' | 'cve' | 'endpoint' | 'patch' | 'patchdeploy' | 'pkgdeploy' | 'regdeploy' | 'apt' | 'apd' | 'nonit' | 'consumable' | 'license' | 'contract' | 'purchase' | 'approval' | 'compliance' | 'cviz-benchmark' | 'cviz-rule' | 'cviz-resource' | 'vm-endpoint' | 'vm-cve' | 'vm-fix';
+  | 'swasset' | 'meter' | 'cmdb' | 'knowledge' | 'report' | 'task' | 'team' | 'project' | 'vuln' | 'cve' | 'endpoint' | 'patch' | 'patchdeploy' | 'pkgdeploy' | 'regdeploy' | 'apt' | 'apd' | 'nonit' | 'consumable' | 'license' | 'contract' | 'purchase' | 'approval' | 'compliance' | 'cviz-benchmark' | 'cviz-rule' | 'cviz-resource' | 'vm-endpoint' | 'vm-cve' | 'vm-fix' | 'gallery';
 const MODULE_BUILTINS: Partial<Record<ViewStore, TicketView[]>> = {
   swasset: SWASSET_VIEWS,
   meter: METER_VIEWS,
@@ -372,6 +372,7 @@ const MODULE_BUILTINS: Partial<Record<ViewStore, TicketView[]>> = {
   'cviz-resource': VIZ_RESOURCE_VIEWS,
   'vm-endpoint': VM_ENDPOINT_VIEWS,
   'vm-cve': VM_CVE_VIEWS,
+  gallery: [{ name: 'Every Column Look', rules: [] }],
   'vm-fix': VM_FIX_VIEWS,
 };
 const builtinsFor = (store: ViewStore) =>

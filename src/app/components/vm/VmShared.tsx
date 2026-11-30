@@ -6,8 +6,12 @@
  * Nothing here is new design: the shell is the Compliance detail page's, the side panel is the
  * "View rule results" panel's, the toolbar is ComplianceTabFilter. */
 import { useEffect, useRef, useState } from 'react';
+import { ColumnFilterSearch, useColumnFilter } from '../ColumnFilterSearch';
+import type { ColumnCondition, ColumnField } from '../ColumnFilterSearch';
+import { Paginated } from '../Paginated';
+import { NoMatch } from '../ComplianceTabFilter';
 import { createContext, useContext } from 'react';
-import { ArrowLeft, Check, ChevronDown, Eye, FileText, LayoutGrid, List as ListIcon, Search, X } from 'lucide-react';
+import { ArrowLeft, Check, ChevronDown, Eye, FileText, LayoutGrid, List as ListIcon, Search, Wrench, X } from 'lucide-react';
 import { OsBadge } from '../OsBadge';
 import type { LucideIcon } from 'lucide-react';
 import { Tooltip, TooltipContent, TooltipTrigger } from '../ui/tooltip';
@@ -50,7 +54,8 @@ export function SevDot({ s }: { s: string }) {
   );
 }
 /* The CVSS card's four tones: Critical red · High orange · Medium yellow · Low green. */
-export const cvssColor = (n: number) => (n >= 9 ? 'var(--detail-tag-danger-text,#B42318)' : n >= 7 ? 'var(--detail-tag-danger-text,#C4320A)' : n >= 4 ? 'var(--orange-80,#A15C07)' : n > 0 ? 'var(--green-70,#15803D)' : '#94A3B8');
+/* Critical red · High orange · Medium yellow · Low green (Zeni) — plain hex: a theme token for 'danger' turned High red too */
+export const cvssColor = (n: number) => (n >= 9 ? '#D92D20' : n >= 7 ? '#EA580C' : n >= 4 ? '#CA8A04' : n > 0 ? '#16A34A' : '#94A3B8');
 export function Cvss({ n }: { n: number }) {
   return <span className="text-[13px] font-semibold tabular-nums" style={{ color: cvssColor(n) }}>{n > 0 ? n.toFixed(1) : '—'}</span>;
 }
@@ -136,7 +141,7 @@ export function useShellTab<T extends string>(stack: StackProps, tabs: ShellTab[
 }
 
 export function VmDetailShell({
-  stack, idLabel, title, kpis, actions, tabs, tab, onTab, children, panelTitle, panelExtra, panel, overlay,
+  stack, idLabel, title, kpis, actions, tabs, tab, onTab, children, panelTitle, panelExtra, tabsRight, panel, overlay,
 }: {
   stack: StackProps;
   idLabel: string;
@@ -150,6 +155,8 @@ export function VmDetailShell({
   panelTitle: string;
   /** Something beside the panel's title, at its right (a layout switch). */
   panelExtra?: React.ReactNode;
+  /** Sits at the right end of the tab row (e.g. a version switch for the open tab). */
+  tabsRight?: React.ReactNode;
   panel: React.ReactNode;
   /** Side panels opened from this page — rendered outside the drawer so they sit over it. */
   overlay?: React.ReactNode;
@@ -205,6 +212,7 @@ export function VmDetailShell({
                   {t.count !== undefined && <span className="ml-1.5 rounded-full bg-[color:var(--detail-pill-bg,#EBF5FF)] px-1.5 text-[11px] font-semibold text-[color:var(--detail-accent,#3D8BD0)]">{t.count.toLocaleString()}</span>}
                 </button>
               ))}
+              {tabsRight && <div className="ml-auto flex items-center">{tabsRight}</div>}
             </div>
             <div className="@container min-h-0 flex-1 overflow-y-auto">{children}</div>
           </div>
@@ -251,7 +259,7 @@ export function PropCard({ title, rows, children, icon = true, defaultOpen = tru
   if (q && !titleHit && !shown.length) return null;
   const isOpen = open || !!q;
   return (
-    <div className="rounded-lg border border-[color:var(--detail-border,#DFE5ED)]">
+    <div className={`rounded-lg border ${accent ? 'border-[color:var(--detail-accent-border,#BFDBF5)] bg-[color:var(--page-background-color,#fff)]' : 'border-[color:var(--detail-border,#DFE5ED)]'}`}>
       <button type="button" onClick={() => setOpen((o) => !o)} className="flex w-full items-center justify-between rounded-lg p-4 text-left transition-colors hover:bg-[color:var(--detail-surface,#f9fafb)]/50">
         <span className="flex items-center gap-2 text-[13px] font-semibold text-[color:var(--detail-text,#364658)]">{accent
           ? <span className="flex size-7 flex-shrink-0 items-center justify-center rounded bg-[color:var(--detail-pill-bg,#EBF5FF)] text-[color:var(--detail-accent,#3D8BD0)]">{titleIcon}</span>
@@ -528,6 +536,114 @@ export function PatchEmpty({ title, text }: { title: string; text: string }) {
       </svg>
       <div className="mt-4 text-[15px] font-semibold text-[color:var(--detail-text,#364658)]">{title}</div>
       <p className="mt-1 max-w-[460px] text-[13px] leading-[1.5] text-[color:var(--detail-text-muted,#7B8FA5)]">{text}</p>
+    </div>
+  );
+}
+
+/** The Patch module's bulk bar (PatchComputersTab: a Take Action menu, the selected-count chip and Unselect all),
+ *  with Deploy Patch as its action — appears once a row is ticked (Zeni, 30 Nov 2026). */
+export function DeployBulkBar({ count, onDeploy, onClear }: { count: number; onDeploy: () => void; onClear: () => void }) {
+  const [open, setOpen] = useState(false);
+  if (!count) return null;
+  return (
+    <div className="animate-slide-up relative z-30 mb-3 flex flex-wrap items-center gap-3 rounded-md border border-[color:var(--detail-border,#E3E8EF)] bg-[color:var(--page-background-color,#fff)] px-3.5 py-2.5 shadow-[0_1px_2px_rgba(16,24,40,0.04),0_2px_6px_rgba(16,24,40,0.06)]">
+      <div className="relative">
+        <button type="button" onClick={() => setOpen((v) => !v)} className={`inline-flex h-8 items-center gap-1.5 rounded border bg-[color:var(--page-background-color,#fff)] px-3 text-[13px] font-medium text-[color:var(--detail-text,#364658)] transition-colors ${open ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--detail-surface,#F8FAFC)]' : 'border-[color:var(--detail-border,#DFE5ED)] hover:bg-[color:var(--detail-surface,#F5F7FA)]'}`}>
+          Take Action <ChevronDown size={14} className={`text-[color:var(--detail-text-muted,#7B8FA5)] transition-transform ${open ? 'rotate-180' : ''}`} />
+        </button>
+        {open && (
+          <>
+            <div className="fixed inset-0 z-40" onClick={() => setOpen(false)} />
+            <div className="app-menu absolute left-0 top-full z-50 mt-1 w-[220px] rounded-lg border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--dropdown-background,#fff)] py-1 shadow-lg">
+              <button type="button" onClick={() => { setOpen(false); onDeploy(); }} className="flex w-full items-center gap-2.5 px-4 py-2 text-left text-[13px] text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F9FAFB)]">
+                <span className="flex-shrink-0 text-[color:var(--detail-text-secondary,#6B7280)]"><Wrench size={15} /></span><span className="flex-1">Deploy Patch</span>
+              </button>
+            </div>
+          </>
+        )}
+      </div>
+      <div className="flex items-center gap-2 text-[13px]">
+        <span className="inline-flex h-[22px] min-w-[22px] items-center justify-center rounded-md bg-[color:var(--detail-pill-bg,#EAF2FB)] px-1.5 text-[12px] font-semibold tabular-nums text-[color:var(--detail-accent,#3D8BD0)]">{count}</span>
+        <span className="text-[color:var(--detail-text-secondary,#64748B)]">{count === 1 ? 'record' : 'records'} selected</span>
+        <span className="h-4 w-px bg-[color:var(--neutral-lighter,#E3E8EF)]" />
+        <button type="button" onClick={onClear} className="text-[12px] font-medium text-[color:var(--page-link-color,#3D8BD0)] hover:underline">Unselect all</button>
+      </div>
+    </div>
+  );
+}
+
+/** Steps, kept simple (Zeni, 30 Nov 2026): a small grey number beside each line, no card, no connecting line. */
+export function StepList({ steps }: { steps: React.ReactNode[] }) {
+  return (
+    <ol className="space-y-3">
+      {steps.map((s, i) => (
+        <li key={i} className="flex gap-3 text-[13px] leading-[1.55] text-[color:var(--detail-text,#364658)]">
+          <span className="mt-px flex size-5 flex-shrink-0 items-center justify-center rounded-full bg-[color:var(--detail-segment-active-bg,#EEF2F6)] text-[11px] font-semibold tabular-nums text-[color:var(--detail-text-secondary,#64748B)]">{i + 1}</span>
+          <span className="min-w-0">{s}</span>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
+/* ── The ONE list every Vulnerability (New) side drawer uses (Zeni, 30 Nov 2026) ──
+   · Patch Availability pills on top (All · Deploy Patch · Manual Patch · Manual Workaround · No fix yet — only the
+     kinds present), so deployable and manual rows are split in one drawer
+   · the product's search + column filter (ColumnFilterSearch, the BOM / Compliance drawers' control)
+   · a checkbox ONLY on rows that can be deployed, and the Patch module's bulk bar (Take Action ▾ Deploy Patch).
+     There is no per-row Deploy Patch button anywhere. */
+export const AVAIL_KINDS = ['Deploy Patch', 'Manual Patch', 'Manual Workaround', 'No fix yet'];
+export type PickCol<T> = { label: string; w?: string; cell: (r: T) => React.ReactNode };
+export function VmPickGrid<T>({ rows, rowKey, cols, fields, avail, canDeploy, onDeploy, onRow, initial, placeholder = 'Search, or filter by a column', perPage = 20, minW = 760, what = 'rows' }: {
+  rows: T[]; rowKey: (r: T) => string; cols: PickCol<T>[]; fields: ColumnField<T>[];
+  /** The row's Patch Availability — turns on the split pills. */ avail?: (r: T) => string;
+  /** Rows that can be ticked for a bulk Deploy Patch. Leave out for a list with no selection. */ canDeploy?: (r: T) => boolean;
+  onDeploy?: (picked: T[]) => void; onRow?: (r: T) => void;
+  /** Column conditions to open with (e.g. Patch is <name>) — shown as removable chips in the search. */ initial?: ColumnCondition[];
+  placeholder?: string; perPage?: number; minW?: number; what?: string;
+}) {
+  const kinds = avail ? AVAIL_KINDS.filter((k) => rows.some((r) => avail(r) === k)) : [];
+  const [kind, setKind] = useState('all');
+  const base = avail && kind !== 'all' ? rows.filter((r) => avail(r) === kind) : rows;
+  const cf = useColumnFilter(base, fields);
+  useEffect(() => { if (initial?.length) cf.setConditions(initial); /* eslint-disable-next-line react-hooks/exhaustive-deps */ }, []);
+  const [sel, setSel] = useState<string[]>([]);
+  const selectable = !!canDeploy;
+  const ok = (r: T) => !!canDeploy && canDeploy(r);
+  const shownOk = cf.filtered.filter(ok).map(rowKey);
+  const allOn = shownOk.length > 0 && shownOk.every((k) => sel.includes(k)), someOn = shownOk.some((k) => sel.includes(k));
+  const box = 'size-4 cursor-pointer rounded border-[color:var(--detail-border,#CBD5E1)] accent-[color:var(--detail-accent,#3D8BD0)] disabled:cursor-not-allowed disabled:opacity-40';
+  const thc = 'px-4 py-2.5 text-left text-[12px] font-semibold tracking-wider text-[color:var(--detail-text,#364658)] whitespace-nowrap';
+  return (
+    <div className="pb-5">
+      <div className="space-y-3 px-5 pb-3 pt-4">
+        {kinds.length > 1 && <ViewPills value={kind} onChange={(v) => { setKind(v); setSel([]); }} options={[{ value: 'all', label: 'All', n: rows.length }, ...kinds.map((k) => ({ value: k, label: k, n: rows.filter((r) => avail!(r) === k).length }))]} />}
+        <ColumnFilterSearch rows={base} fields={fields} query={cf.query} onQuery={cf.setQuery} conditions={cf.conditions} onConditions={cf.setConditions} placeholder={placeholder} />
+        {selectable && <DeployBulkBar count={sel.length} onClear={() => setSel([])} onDeploy={() => { onDeploy?.(rows.filter((r) => sel.includes(rowKey(r)))); setSel([]); }} />}
+      </div>
+      <Paginated rows={cf.filtered} perPage={perPage}>
+        {(page) => (
+          <div className="overflow-x-auto px-1"><table className="w-full table-fixed" style={{ minWidth: minW }}>
+            <colgroup>{selectable && <col className="w-[44px]" />}{cols.map((c, i) => <col key={i} className={c.w} />)}</colgroup>
+            <thead><tr className="border-b border-[color:var(--detail-border,#e5e7eb)]">
+              {selectable && <th className="px-4 py-2.5 text-left"><input type="checkbox" aria-label="Select every row that can be deployed" className={box} disabled={!shownOk.length} checked={allOn}
+                ref={(el) => { if (el) el.indeterminate = someOn && !allOn; }} onChange={() => setSel((s) => (allOn ? s.filter((k) => !shownOk.includes(k)) : [...new Set([...s, ...shownOk])]))} /></th>}
+              {cols.map((c, i) => <th key={i} className={thc}>{c.label}</th>)}
+            </tr></thead>
+            <tbody className="divide-y divide-[color:var(--detail-border,#e5e7eb)]">
+              {page.map((r) => { const k = rowKey(r), can = ok(r); return (
+                <tr key={k} onClick={onRow ? () => onRow(r) : undefined} className={`transition-colors ${sel.includes(k) ? 'bg-[color:var(--detail-surface,#F5FAFF)]' : 'hover:bg-[color:var(--detail-surface,#f9fafb)]'} ${onRow ? 'cursor-pointer' : ''}`}>
+                  {selectable && <td className="px-4 py-3" onClick={(ev) => ev.stopPropagation()}><input type="checkbox" aria-label={`Select ${k}`} className={box} disabled={!can}
+                    title={can ? undefined : 'Only a row with a deployable patch can be selected (this one needs a manual patch, a workaround, or has no fix)'}
+                    checked={sel.includes(k)} onChange={() => setSel((s) => (s.includes(k) ? s.filter((x) => x !== k) : [...s, k]))} /></td>}
+                  {cols.map((c, i) => <td key={i} className="min-w-0 px-4 py-3 text-[13px] text-[color:var(--detail-text,#364658)]">{c.cell(r)}</td>)}
+                </tr>
+              ); })}
+            </tbody>
+          </table></div>
+        )}
+      </Paginated>
+      {cf.filtered.length === 0 && <NoMatch what={what} onClear={() => { cf.reset(); setKind('all'); }} />}
     </div>
   );
 }

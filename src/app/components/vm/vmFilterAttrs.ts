@@ -18,7 +18,7 @@ export const VM_PRIO_OPTIONS = [
   { label: 'P4', color: '#94A3B8', hint: 'Other: lower severity or not applicable here' },
 ];
 export const VM_SEVERITY_OPTIONS = [
-  { label: 'Critical', color: 'var(--red-60,#DC2626)' }, { label: 'High', color: 'var(--red-60,#EF4444)' }, { label: 'Medium', color: 'var(--yellow-60,#F59E0B)' }, { label: 'Low', color: 'var(--green-50,#22C55E)' },
+  { label: 'Critical', color: '#D92D20' }, { label: 'High', color: '#EA580C' }, { label: 'Medium', color: '#EAB308' }, { label: 'Low', color: '#16A34A' },
 ];
 export const VM_PATCH_SEVERITY_OPTIONS = [
   { label: 'Critical', color: 'var(--red-60,#DC2626)' }, { label: 'Important', color: 'var(--orange-65,#F97316)' }, { label: 'Moderate', color: 'var(--yellow-60,#F59E0B)' }, { label: 'Low', color: 'var(--green-50,#22C55E)' }, { label: 'Unspecified', color: '#94A3B8' },
@@ -30,6 +30,7 @@ export const VM_EPSS_OPTIONS = [
 ];
 const YES_BAD = [{ label: 'Yes', color: 'var(--red-60,#DC2626)' }, { label: 'No', color: '#94A3B8' }];
 const YES_GOOD = [{ label: 'Yes', color: 'var(--green-50,#22C55E)' }, { label: 'No', color: 'var(--red-60,#DC2626)' }];
+const FIX_WORD = [{ label: 'Yes', color: 'var(--green-50,#22C55E)' }, { label: 'Partly', color: 'var(--orange-50,#F59E0B)' }, { label: 'No', color: 'var(--red-60,#DC2626)' }];
 export const VM_CATEGORY_OPTIONS = o(['Security Updates', 'Software Upgrade', 'No Fix Yet', 'Restart', 'Configuration']);
 export const VM_OS_OPTIONS = o(['Windows', 'Linux', 'macOS']);
 export const VM_TYPE_OPTIONS = o(['OS', 'Software', 'OS and software']);
@@ -78,11 +79,12 @@ export const VM_CVE_FILTER_ATTRS: Attr[] = [
   { key: 'x_newFix', label: 'Fix Just Arrived', icon: ShieldCheck, type: 'select', options: YES_GOOD },
   { key: 'x_fixArrived', label: 'Fix Arrived On', icon: CalendarDays, type: 'date' },
   { key: 'x_exploit', label: 'Exploited (KEV)', icon: Bug, type: 'select', options: YES_BAD },
-  { key: 'x_patchAvail', label: 'Patch Available', icon: ShieldCheck, type: 'select', options: YES_GOOD },
+  { key: 'x_fixAvail', label: 'Fix Available', icon: ShieldCheck, type: 'select', options: FIX_WORD },
+  /* the Yes / No flag the dashboard and KPI cards drill on (Yes = any fix) — not offered in the picker */
+  { key: 'x_patchAvail', label: 'Any Fix', icon: ShieldCheck, type: 'select', hidden: true, options: YES_GOOD },
   { key: 'x_vulnType', label: 'Vulnerability Type', icon: Boxes, type: 'select', options: VM_TYPE_OPTIONS },
   { key: 'x_software', label: 'Affected Software', icon: Boxes, type: 'text' },
   { key: 'x_pubDate', label: 'Publish Date', icon: CalendarDays, type: 'date' },
-  { key: 'x_firstFound', label: 'Discover Date', icon: CalendarDays, type: 'date' },
   { key: 'x_updatedDate', label: 'Updated Date', icon: CalendarDays, type: 'date' },
   { key: 'x_cveStatus', label: 'Status', icon: Flag, type: 'select', options: VM_CVE_STATUS_OPTIONS },
   { key: 'x_approval', label: 'Approval Status', icon: ShieldCheck, type: 'select', options: VM_APPROVAL_OPTIONS },
@@ -95,7 +97,7 @@ export const VM_CVE_FILTER_ATTRS: Attr[] = [
    exploitation is, and severity. There is deliberately NO "next action" filter (Zeni, 25 Nov 2026). */
 export const VM_CVE_QUICK_FILTERS: QuickFilterDef[] = [
   { field: 'x_prio', icon: Flag, tip: 'Filter by priority', title: 'Priority is', width: 170, row: 'dot', options: VM_PRIO_OPTIONS },
-  { field: 'x_patchAvail', icon: ShieldCheck, tip: 'Filter by patch availability', title: 'Patch Available is', width: 180, row: 'dot', options: YES_GOOD },
+  { field: 'x_fixAvail', icon: ShieldCheck, tip: 'Filter by fix availability', title: 'Fix Available is', width: 180, row: 'dot', options: FIX_WORD },
   { field: 'x_epssBand', icon: Gauge, tip: 'Filter by EPSS score', title: 'EPSS Score is', width: 240, row: 'dot', options: VM_EPSS_OPTIONS },
   { field: 'x_severity', icon: ShieldAlert, tip: 'Filter by severity', title: 'Severity is', width: 190, row: 'dot', options: VM_SEVERITY_OPTIONS },
 ];

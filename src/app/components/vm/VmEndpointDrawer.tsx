@@ -20,7 +20,7 @@ import type { ColumnField } from '../ColumnFilterSearch';
 import { BarListKpiCard, ColumnKpiCard } from '../OverviewKpiCards';
 import { Tooltip, TooltipContent, TooltipTrigger } from '../ui/tooltip';
 import { deployPatches, FixAction, fixActionOf, RemediationList, VmFixHost } from './VmRemediation';
-import { useVmDeployments, vmDepBuckets } from './vmDeployStore';
+import { openVmFix, useVmDeployments, vmDepBuckets } from './vmDeployStore';
 import { AuditTrailsTabContent } from '../AuditTrailsTabContent';
 import type { AuditEntry } from '../AuditTrailsTabContent';
 import { HeaderCopyButton } from '../HeaderCopyButton';
@@ -29,7 +29,7 @@ import { Paginated } from '../Paginated';
 import { cardActive, cardToggle, matchesFilter, matchesSearch, NoMatch, TabListToolbar } from '../ComplianceTabFilter';
 import type { StatCard } from '../AssetStatsRow';
 import type { FilterValue } from '../ComplianceTabFilter';
-import { cvssColor, GridExport, PatchEmpty, Card, Cvss, Empty, extLink, FactGrid, IconQuickFilter, IdLink, kpi, mono, PrioDot, PrioPill, PropCard, RowCta, RowIcon, TabSearch, Tag, td, tdMuted, th, useShellTab, ViewPills, VmDetailShell, VmSidePanel } from './VmShared';
+import { DeployBulkBar, cvssColor, GridExport, PatchEmpty, Card, Cvss, Empty, extLink, FactGrid, IconQuickFilter, IdLink, kpi, mono, PrioDot, PrioPill, PropCard, RowCta, RowIcon, TabSearch, Tag, td, tdMuted, th, useShellTab, ViewPills, VmDetailShell, VmSidePanel } from './VmShared';
 import type { ShellTab, StackProps } from './VmShared';
 import { CveTimeline, epssText, ExploitList, useVmOpen } from './VmCveParts';
 import {
@@ -193,8 +193,8 @@ const TREND_UIS: { id: TrendUi; name: string }[] = [
 type TrendKey = 'all' | Prio | 'kev' | 'xp' | 'fix';
 const TREND_SERIES: { key: TrendKey; label: string; color: string }[] = [
   { key: 'all', label: 'All Vulnerabilities', color: 'var(--indigo-40,#7FA8D6)' },
-  { key: 'P0', label: PRIO_NAME.P0, color: 'var(--red-40,#B4696F)' },
-  { key: 'P1', label: PRIO_NAME.P1, color: 'var(--red-40,#DE8F81)' },
+  { key: 'P0', label: PRIO_NAME.P0, color: 'var(--purple-40,#9B87C9)' },
+  { key: 'P1', label: PRIO_NAME.P1, color: 'var(--orange-40,#E89A6B)' },
   { key: 'P2', label: PRIO_NAME.P2, color: 'var(--orange-40,#E5B078)' },
   { key: 'P3', label: PRIO_NAME.P3, color: 'var(--yellow-20,#D3C489)' },
   { key: 'P4', label: PRIO_NAME.P4, color: '#B4BECB' },
@@ -511,14 +511,14 @@ function treemap(items: { n: number }[], x: number, y: number, w: number, h: num
     : [...treemap(items.slice(0, k), x, y, w, h * share), ...treemap(items.slice(k), x, y + h * share, w, h * (1 - share))];
 }
 function VulnWidget({ ep, onOpen, onSoftware }: { ep: VmEndpoint; onOpen: (view: 'vulns' | 'software') => void; onSoftware: (id: string) => void }) {
-  const [ui, setUi] = useState<VulnWUi>(() => { try { const v = localStorage.getItem('vmVulnWidgetUi3') as VulnWUi; return VULN_W_UIS.some((u) => u.id === v) ? v : 'w1'; } catch { return 'w1'; } });
-  const pick = (v: VulnWUi) => { setUi(v); try { localStorage.setItem('vmVulnWidgetUi3', v); } catch { /* private mode */ } };
+  const ui = 'w1' as VulnWUi; /* W2 (bars) and W3 (treemap) stay built, unoffered */
   const [hot, setHot] = useState<string | null>(null);
   const rows = useMemo(() => softwareRows(ep).map((r) => ({ id: r.sw.id, name: r.sw.name, n: r.findings.length })).filter((r) => r.n).sort((a, b) => b.n - a.n), [ep]);
   const total = rows.reduce((a, b) => a + b.n, 0);
   const swN = rows.length;
   /* the five largest by name, the rest as one "Other" part */
-  const TOP = ui === 'w2' ? 5 : 6;
+  /* W1 is FINAL (Zeni, 30 Nov 2026) and shows FOUR software: the three largest + the rest as one 'other' row */
+  const TOP = ui === 'w1' ? 4 : ui === 'w2' ? 5 : 6;
   const parts = rows.length > TOP
     ? [...rows.slice(0, TOP - 1).map((r, i) => ({ ...r, color: SW_COLORS[i] })), { id: '', name: `${rows.length - TOP + 1} other software`, n: rows.slice(TOP - 1).reduce((a, b) => a + b.n, 0), color: OTHER_COLOR }]
     : rows.map((r, i) => ({ ...r, color: SW_COLORS[i % SW_COLORS.length] }));
@@ -608,12 +608,9 @@ function VulnWidget({ ep, onOpen, onSoftware }: { ep: VmEndpoint; onOpen: (view:
   return (
     <div className="flex h-full flex-col rounded-lg border border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)] p-4">
       <div className="flex items-center gap-2">
-        <span className="flex size-7 flex-shrink-0 items-center justify-center rounded bg-[#EF44441A] text-[color:var(--red-60,#EF4444)]"><Bug size={15} /></span>
+        <span className="flex size-7 flex-shrink-0 items-center justify-center rounded bg-[color:var(--detail-pill-bg,#EBF5FF)] text-[color:var(--detail-accent,#3D8BD0)]"><Bug size={15} /></span>
         <span className="text-[13px] text-[color:var(--detail-text-secondary,#64748B)]">Vulnerabilities</span>
-        <div className="pill-track ml-auto !h-6 w-fit !p-0.5" title="Layout options for this widget">
-          {VULN_W_UIS.map((u) => <button key={u.id} type="button" title={u.name} aria-pressed={ui === u.id} onClick={() => pick(u.id)} className="!h-5 !px-1.5 !text-[10.5px]">{u.id.toUpperCase()}</button>)}
-        </div>
-        <button type="button" onClick={() => onOpen('vulns')} className="flex flex-shrink-0 items-center gap-1 text-[13px] font-medium text-[color:var(--page-link-color,#3D8BD0)] hover:underline">View more<ChevronRight size={14} /></button>
+        <button type="button" onClick={() => onOpen('vulns')} className="ml-auto flex flex-shrink-0 items-center gap-1 text-[13px] font-medium text-[color:var(--page-link-color,#3D8BD0)] hover:underline">View more<ChevronRight size={14} /></button>
       </div>
       {body}
     </div>
@@ -719,6 +716,7 @@ function EndpointPanel({ ep, start, onClose }: { ep: VmEndpoint; start: PanelVie
   const [swUi, setSwUi] = useState<'s1' | 's2'>(() => { try { return localStorage.getItem('vmSwPanelUi') === 's2' ? 's2' : 's1'; } catch { return 's1'; } });
   const pickSwUi = (v: 's1' | 's2') => { setSwUi(v); setInner(null); try { localStorage.setItem('vmSwPanelUi', v); } catch { /* private mode */ } };
   const [swTab, setSwTab] = useState<'overview' | 'vulns' | 'fixes'>('overview');
+  const [fxSel, setFxSel] = useState<string[]>([]);
   const [inner, setInner] = useState<null | { kind: 'vulns' | 'fixes'; sort?: 'cvss' | 'epss'; prio?: Prio; fix?: string }>(null);
   useEffect(() => { setSwTab('overview'); setInner(null); }, [stack[0].kind, stack[0].id]);
   /* a CVE opened from the software panel is its 3rd layer: its title is the breadcrumb back through it */
@@ -752,45 +750,24 @@ function EndpointPanel({ ep, start, onClose }: { ep: VmEndpoint; start: PanelVie
               epCrumb,
               { label: fromSw.name, title: fromSw.name, onClick: () => { setStack((s) => s.slice(0, -1)); setInner(null); setSwTab('overview'); } },
               { label: crumbLevel, onClick: () => setStack((s) => s.slice(0, -1)) },
-              { label: c.id, title: cveTitle(c) },
+              { label: c.id, title: `Open ${c.id}: ${cveTitle(c)}`, onClick: () => go(() => open.cve(c.id)) },
             ])
           : <><IdLink id={c.id} onClick={() => go(() => open.cve(c.id))} title="Open this CVE" /><span className="min-w-0 truncate" title={cveTitle(c)}>{cveTitle(c)}</span></>}
-        kpis={[
-          kpi('prio', 'Priority', <PrioPill p={f.priority} />, `${prioLabel(f.priority)}${f.reason ? `: ${f.reason}` : ''}`),
-          ...(isZeroDay(c) ? [kpi('zd', 'Zero-day', 'Yes', 'Exploited in the wild, and no fix exists yet', 'var(--detail-tag-danger-text,#912018)')] : []),
-          kpi('kev', 'Exploited (KEV)', c.kev ? 'Yes' : 'No', "Listed in CISA's Known Exploited Vulnerabilities catalog", c.kev ? RED : GREEN),
-          ...(c.kevDue ? [kpi('due', 'KEV Due Date', fmtDay(c.kevDue), "CISA's remediation deadline", RED)] : []),
-          kpi('sev', 'Severity', sevLabel(c.severity) || '—', undefined, ['Critical', 'High'].includes(sevLabel(c.severity)) ? RED : undefined),
-          kpi('cvss', 'CVSS 3.1 Score', <Cvss n={c.cvss} />, `CVSS 3.1 Score: ${c.cvss || '—'}`),
-          kpi('epss', 'EPSS Score', fmtPct(c.epss), 'Probability of exploitation in the next 30 days (FIRST EPSS)', c.epss >= 0.1 ? RED : c.epss >= 0.01 ? ORANGE : undefined),
-          kpi('xp', 'Known Exploits', Math.max(c.exploits?.length ?? 0, c.exploitCount), 'Metasploit modules and Exploit-DB entries', c.exploitCount || c.exploits?.length ? ORANGE : GREEN),
-          kpi('fix', 'Fix Available', fixState(f) === 'Fix available' ? 'Yes' : 'No', 'Whether a fix exists for it on this endpoint', fixState(f) === 'Fix available' ? GREEN : RED),
-          kpi('seen', 'First Found', fmtDay(f.firstSeen), `First found on this endpoint ${days(f.firstSeen)}`),
-          kpi('ep', 'Endpoint', `${ep.id} ${ep.name}`),
-        ]}
       >
         <div className="space-y-4 p-5">
-          {f.reason && <div className="rounded-lg border border-[color:var(--detail-border,#BFDBF5)] bg-[color:var(--detail-pill-bg,#EBF5FF)] px-4 py-2.5 text-[13px] text-[color:var(--detail-text,#364658)]"><b className="font-semibold">Why it is {f.priority} ({PRIO_NAME[f.priority]}):</b> {f.reason}</div>}
           <FactGrid rows={[
             ['Software', f.component],
             ['Installed Version', <span key="v" className={mono}>{f.version || '—'}</span>],
             ['Fixed In', f.fixedVersion ? <span key="f" className={mono}>{f.fixedVersion}</span> : 'No fixed version published'],
-            ['Update for this CVE', f.fixKb ? <span key="k" className={mono}>{f.fixKb}</span> : ''],
-            ['Status', f.status ? sevLabel(f.status) : ''],
-            ['Affected Range', f.affected ? <span key="a" className={mono}>{f.affected}</span> : ''],
-            ['CVSS 3.1', c.cvss ? <span key="c">{c.cvss.toFixed(1)} {sevLabel(c.severity)}<span className="block text-[11px] font-normal text-[color:var(--detail-text-muted,#7B8FA5)]">{c.vector}</span></span> : 'Not scored'],
-            ['EPSS', epssText(c)],
-            ['CISA KEV', c.kev ? `Exploited in the wild${c.kevProduct ? ` in ${c.kevProduct}` : ''} · listed ${fmtDay(c.kevAdded)}${c.ransom ? ' · used in ransomware' : ''}` : ''],
             ['Zero-day', zdLabel(c.zeroDay)],
             ['Part Of', sw && sw.name !== f.component ? `${sw.name} ${sw.version}` : ''],
-            ['Match Source', f.source ? `${f.source} · identifier confidence: ${f.confidence ?? '—'}` : ''],
             ['Other IDs', (c.aliases ?? []).join(', ')],
             ['References', <span key="r"><a className={extLink} href={`https://nvd.nist.gov/vuln/detail/${c.id}`} target="_blank" rel="noopener noreferrer">NVD</a> · <a className={extLink} href={`https://www.cve.org/CVERecord?id=${c.id}`} target="_blank" rel="noopener noreferrer">CVE.org</a></span>],
           ]} />
           {(c.mitigations ?? []).length > 0 && (
             <Card title="Mitigations"><ul className="list-disc space-y-1.5 pl-5 text-[13px] leading-[1.55] text-[color:var(--detail-text,#364658)]">{c.mitigations!.map((m, i) => <li key={i}>{m}</li>)}</ul></Card>
           )}
-          <CveTimeline c={c} seen={{ at: f.firstSeen, title: `First found on ${ep.name}` }} />
+          <CveTimeline c={c} seen={{ at: f.firstSeen, title: `Discovered on ${ep.name}` }} />
           {(c.exploits ?? []).length > 0 && <Card title="Known exploits" count={c.exploits!.length}><ExploitList xs={c.exploits!} /></Card>}
           {fix && <Card title="Fix"><FixRow fix={fix} onOpen={() => go(() => open.fix(fix.id))} /></Card>}
         </div>
@@ -825,22 +802,31 @@ function EndpointPanel({ ep, start, onClose }: { ep: VmEndpoint; start: PanelVie
       ['Matched On', sw.cpe ? <span key="c" className="text-[11px]">{sw.cpe}</span> : ''],
     ]} />
   );
+  const deployable = realFixes.filter((fx) => fixActionOf(fx) === 'fix').map((fx) => fx.id);
+  const fxAllOn = deployable.length > 0 && deployable.every((id) => fxSel.includes(id));
+  const fxBox = 'size-4 cursor-pointer rounded border-[color:var(--detail-border,#CBD5E1)] accent-[color:var(--detail-accent,#3D8BD0)] disabled:cursor-not-allowed disabled:opacity-40';
   const fixList = realFixes.length ? (
-    <table className="w-full table-fixed">
-      <colgroup><col className="w-[120px]" /><col /><col className="w-[90px]" /><col className="w-[80px]" /><col className="w-[160px]" /></colgroup>
-      <thead><tr className="border-b border-[color:var(--detail-border,#e5e7eb)]">{['ID', 'Fix', 'Priority', 'CVEs', 'Patch Availability'].map((h) => <th key={h} className={th}>{h}</th>)}</tr></thead>
-      <tbody className="divide-y divide-[color:var(--detail-border,#e5e7eb)]">
-        {realFixes.map((fx) => (
-          <tr key={fx.id} className="transition-colors hover:bg-[color:var(--detail-surface,#f9fafb)]">
-            <td className="px-4 py-3">{fixActionOf(fx) === 'fix' ? <IdLink id={fx.id} onClick={() => go(() => open.fix(fx.id))} title="Open this patch" /> : <span className="text-[12px] text-[color:var(--input-placeholder-color,#B6C0CC)]">—</span>}</td>
-            <td className={`${td} truncate`} title={fx.title}>{fx.title}</td>
-            <td className="px-4 py-3"><PrioDot p={fx.priority} /></td>
-            <td className={`${tdMuted} tabular-nums`}>{cvesOf(fx)}</td>
-            <td className="px-4 py-2"><FixAction fix={fx} endpointId={ep.id} /></td>
-          </tr>
-        ))}
-      </tbody>
-    </table>
+    <div>
+      <div className="px-4"><DeployBulkBar count={fxSel.length} onClear={() => setFxSel([])} onDeploy={() => { deployPatches(realFixes.filter((fx) => fxSel.includes(fx.id)), ep.id, `${ep.name} · ${sw.name}`); setFxSel([]); }} /></div>
+      <table className="w-full table-fixed">
+        <colgroup><col className="w-[44px]" /><col className="w-[120px]" /><col /><col className="w-[90px]" /><col className="w-[80px]" /></colgroup>
+        <thead><tr className="border-b border-[color:var(--detail-border,#e5e7eb)]">
+          <th className="px-4 py-2.5 text-left"><input type="checkbox" aria-label="Select every deployable fix" className={fxBox} disabled={!deployable.length} checked={fxAllOn} onChange={() => setFxSel(fxAllOn ? [] : deployable)} /></th>
+          {['ID', 'Fix', 'Priority', 'CVEs'].map((h) => <th key={h} className={th}>{h}</th>)}
+        </tr></thead>
+        <tbody className="divide-y divide-[color:var(--detail-border,#e5e7eb)]">
+          {realFixes.map((fx) => { const can = fixActionOf(fx) === 'fix'; return (
+            <tr key={fx.id} onClick={() => (can ? go(() => open.fix(fx.id)) : openVmFix({ kind: 'manual', fixId: fx.id, endpointId: ep.id }))} className="cursor-pointer transition-colors hover:bg-[color:var(--detail-surface,#f9fafb)]">
+              <td className="px-4 py-3" onClick={(ev) => ev.stopPropagation()}><input type="checkbox" aria-label={`Select ${fx.id}`} className={fxBox} disabled={!can} title={can ? undefined : 'A manual patch is applied by hand: click the row for its steps'} checked={fxSel.includes(fx.id)} onChange={() => setFxSel((s) => (s.includes(fx.id) ? s.filter((x) => x !== fx.id) : [...s, fx.id]))} /></td>
+              <td className="px-4 py-3">{can ? <IdLink id={fx.id} onClick={() => go(() => open.fix(fx.id))} title="Open this patch" /> : <span className="text-[12px] text-[color:var(--detail-text-faint,#B6C0CC)]">—</span>}</td>
+              <td className={`${td} truncate`} title={fx.title}>{fx.title}</td>
+              <td className="px-4 py-3"><PrioDot p={fx.priority} /></td>
+              <td className={`${tdMuted} tabular-nums`}>{cvesOf(fx)}</td>
+            </tr>
+          ); })}
+        </tbody>
+      </table>
+    </div>
   ) : <div className="px-4 text-[13px] text-[color:var(--detail-text-muted,#7B8FA5)]">No patch or upgrade fixes this software yet.</div>;
   const bestLine = best && best.n > 0 && (
     <div className="flex items-start gap-3 rounded-lg border border-[color:var(--green-20,#ABEFC6)] bg-[color:var(--detail-tag-success-bg,#F6FEF9)] px-4 py-3">
@@ -875,17 +861,12 @@ function EndpointPanel({ ep, start, onClose }: { ep: VmEndpoint; start: PanelVie
   );
   const s1Kpis = [
     kpi('n', 'Vulnerabilities', fs.length.toLocaleString(), 'Findings on this software, on this endpoint', TOTAL_COLOR[top]),
-    kpi('top', 'Highest Priority', <PrioPill p={top} />, prioLabel(top)),
-    kpi('urgent', 'Urgent (P0–P2)', urgentN, 'Zero-day, exploited or likely to be exploited', urgentN ? RED : GREEN),
-    kpi('kev', 'Exploited (KEV)', kevN, "CVEs in CISA's Known Exploited Vulnerabilities catalog", kevN ? RED : GREEN),
     kpi('fix', 'Fix Available', `${fixableN.toLocaleString()} of ${fs.length.toLocaleString()}`, 'Findings a patch or upgrade resolves', fixableN === fs.length ? GREEN : fixableN ? ORANGE : RED),
     kpi('ver', 'Version', sw.version || '—'),
     kpi('ep', 'Endpoint', `${ep.id} ${ep.name}`),
   ];
   /* S2 shows its numbers as KPIs below, so the strip keeps only what they do not say */
   const s2Kpis = [
-    kpi('top', 'Highest Priority', <PrioPill p={top} />, prioLabel(top)),
-    kpi('kev', 'Exploited (KEV)', kevN, "CVEs in CISA's Known Exploited Vulnerabilities catalog", kevN ? RED : GREEN),
     kpi('ver', 'Version', sw.version || '—'),
     kpi('ep', 'Endpoint', `${ep.id} ${ep.name}`),
   ];
@@ -913,7 +894,7 @@ function EndpointPanel({ ep, start, onClose }: { ep: VmEndpoint; start: PanelVie
       {swUi === 's1' && (
         <>
           <div className="sticky top-0 z-[2] flex gap-2.5 border-b border-[color:var(--detail-border,#e5e7eb)] bg-[color:var(--page-background-color,#fff)] px-5">{tabBtn('overview', 'Overview')}{tabBtn('vulns', 'Vulnerabilities', fs.length)}{tabBtn('fixes', 'Fixes', realFixes.length)}</div>
-          {swTab === 'overview' && <div className="space-y-4 p-5">{bestLine}{meta}{otherList}</div>}
+          {swTab === 'overview' && <div className="space-y-4 p-5">{bestLine}{meta}</div>}
           {swTab !== 'overview' && <div className="px-1 py-4">{swTab === 'vulns' ? vulnList(fs) : fixList}</div>}
         </>
       )}
@@ -1043,14 +1024,14 @@ export function VmEndpointDrawer(stack: StackProps) {
               <IconQuickFilter icon={Flag} label="Priority" align="left" value={flt.priority ?? []} onChange={(v) => setFlt({ ...flt, priority: v })} options={prioFilterOpts((p) => ep.findings.filter((x) => x.priority === p).length)} />
               <IconQuickFilter icon={ShieldCheck} label="Fix" align="left" value={flt.fix ?? []} onChange={(v) => setFlt({ ...flt, fix: v })} options={FIX_OPTS.map((o) => ({ ...o, n: ep.findings.filter((x) => fixState(x) === o.value).length }))} />
               <div className="ml-auto"><GridExport name={`${ep.id}-vulnerabilities`} title={`Vulnerabilities on ${ep.name}`} meta={[['Endpoint', `${ep.id} · ${ep.name}`], ['IP Address', ep.ip]]}
-                columns={['CVE ID', 'Priority', 'Software', 'Installed Version', 'Fixed In', 'CVSS', 'EPSS']}
-                rows={() => findings.map((x) => { const c = vmCve(x.cve)!; return [x.cve, x.priority, x.component, x.version, x.fixedVersion || x.fixKb, c.cvss ? c.cvss.toFixed(1) : '', fmtPct(c.epss)]; })} /></div>
+                columns={['CVE ID', 'Priority', 'Software', 'Installed Version', 'Fixed In', 'Fix Available', 'CVSS', 'EPSS']}
+                rows={() => findings.map((x) => { const c = vmCve(x.cve)!; return [x.cve, x.priority, x.component, x.version, x.fixedVersion || x.fixKb, fixState(x) === 'Fix available' ? 'Yes' : 'No', c.cvss ? c.cvss.toFixed(1) : '', fmtPct(c.epss)]; })} /></div>
             </div>
             <Paginated rows={findings} perPage={25}>
               {(page) => (
                 <div className="overflow-x-auto"><table className="w-full min-w-[1120px] table-fixed">
-                  <colgroup><col className="w-[230px]" /><col className="w-[165px]" /><col /><col className="w-[130px]" /><col className="w-[130px]" /><col className="w-[70px]" /><col className="w-[76px]" /><col className="w-[140px]" /></colgroup>
-                  <thead><tr className="border-b border-[color:var(--detail-border,#e5e7eb)]">{['CVE ID', 'Priority', 'Software', 'Installed Version', 'Fixed In', 'CVSS', 'EPSS', 'Actions'].map((h) => <th key={h} className={th}>{h}</th>)}</tr></thead>
+                  <colgroup><col className="w-[230px]" /><col className="w-[165px]" /><col /><col className="w-[130px]" /><col className="w-[130px]" /><col className="w-[110px]" /><col className="w-[70px]" /><col className="w-[76px]" /><col className="w-[140px]" /></colgroup>
+                  <thead><tr className="border-b border-[color:var(--detail-border,#e5e7eb)]">{['CVE ID', 'Priority', 'Software', 'Installed Version', 'Fixed In', 'Fix Available', 'CVSS', 'EPSS', 'Actions'].map((h) => <th key={h} className={th}>{h}</th>)}</tr></thead>
                   <tbody className="divide-y divide-[color:var(--detail-border,#e5e7eb)]">
                     {page.map((f) => {
                       const c = vmCve(f.cve)!;
@@ -1061,6 +1042,7 @@ export function VmEndpointDrawer(stack: StackProps) {
                           <td className={`${td} truncate`} title={f.component}>{f.component}</td>
                           <td className={`${tdMuted} truncate ${mono}`} title={f.version}>{f.version || '—'}</td>
                           <td className={`${tdMuted} truncate ${mono}`} title={[f.fixedVersion, f.fixKb].filter(Boolean).join(' · ')}>{f.fixedVersion || f.fixKb || '—'}</td>
+                          <td className={tdMuted}>{fixState(f) === 'Fix available' ? 'Yes' : 'No'}</td>
                           <td className="px-4 py-3"><Cvss n={c.cvss} /></td>
                           <td className={`${tdMuted} tabular-nums`}>{fmtPct(c.epss)}</td>
                           <td className="px-4 py-2"><RowIcon label="View details" onClick={() => setPanel({ kind: 'finding', id: f.id })} /></td>
@@ -1154,32 +1136,23 @@ export function VmEndpointDrawer(stack: StackProps) {
                     <IconQuickFilter icon={Flag} label="Priority" align="left" value={fxF.priority ?? []} onChange={(v) => setFxF({ ...fxF, priority: v })} options={PRIOS.filter((p) => mine.some((r) => r.hit.priority === p)).map((p) => ({ value: p as string, n: mine.filter((r) => r.hit.priority === p).length, dot: PRIO_COLOR[p] }))} />
                     <IconQuickFilter icon={Layers} label="Category" align="left" value={fxF.category ?? []} onChange={(v) => setFxF({ ...fxF, category: v })} options={[...new Set(mine.map((r) => FIX_CATEGORY[r.fix.kind]))].sort().map((v) => ({ value: v, n: mine.filter((r) => FIX_CATEGORY[r.fix.kind] === v).length }))} />
                     <div className="ml-auto flex items-center gap-2">
-                      {dep && (
-                        <>
-                          {sel.length > 0 && <span className="text-[12.5px] text-[color:var(--detail-text-secondary,#64748B)]"><b className="font-semibold text-[color:var(--detail-text,#364658)]">{sel.length}</b> of {can.length} selected <button type="button" onClick={() => setPicked([])} className="ml-1 text-[12px] font-medium text-[color:var(--page-link-color,#3D8BD0)] hover:underline">Clear</button></span>}
-                          <button type="button" disabled={!sel.length} title={sel.length ? 'Create one patch deployment for the selected patches, on this endpoint' : 'Tick one or more patches first'}
-                            onClick={() => deployPatches(sel.map((r) => r.fix), ep.id, ep.name)}
-                            className="inline-flex h-8 items-center gap-1.5 rounded bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] px-3 text-[13px] font-medium text-[color:var(--on-fill,#fff)] transition-colors hover:bg-[color:var(--primary-button-hover-bg,#3478B5)] hover:[--on-fill:var(--primary-button-text,#fff)] disabled:cursor-not-allowed disabled:bg-[color:var(--neutral-lighter,#E2E8F0)] disabled:text-[color:var(--detail-text-faint,#94A3B8)]">
-                            <Wrench size={14} />Deploy Patch{sel.length > 1 ? `es (${sel.length})` : sel.length === 1 ? ' (1)' : ''}
-                          </button>
-                        </>
-                      )}
                       <GridExport name={`${ep.id}-${dep ? 'deployable' : 'manual'}-patches`} title={`${dep ? 'Deployable' : 'Manual'} patches for ${ep.name}`} meta={[['Endpoint', `${ep.id} · ${ep.name}`], ['IP Address', ep.ip]]}
-                        columns={[...(dep ? ['ID'] : []), 'Name', 'Priority', 'Category', 'CVEs', 'Max CVSS', 'Affects', 'Patch Availability']}
-                        rows={() => list.map(({ fix, hit }) => [...(dep ? [fix.id] : []), fix.title, hit.priority, FIX_CATEGORY[fix.kind], hit.cves, fix.maxCvss ? fix.maxCvss.toFixed(1) : '', hit.components.join(', '), dep ? 'Deploy Patch' : 'Manual Patch'])} />
+                        columns={[...(dep ? ['ID'] : []), 'Name', 'Priority', 'Category', 'CVEs', 'Max CVSS', 'Affects']}
+                        rows={() => list.map(({ fix, hit }) => [...(dep ? [fix.id] : []), fix.title, hit.priority, FIX_CATEGORY[fix.kind], hit.cves, fix.maxCvss ? fix.maxCvss.toFixed(1) : '', hit.components.join(', ')])} />
                     </div>
                   </div>
+                  {dep && <DeployBulkBar count={sel.length} onClear={() => setPicked([])} onDeploy={() => { deployPatches(sel.map((r) => r.fix), ep.id, ep.name); setPicked([]); }} />}
                   <Paginated rows={list} perPage={25}>
                     {(page) => (
-                      <div className="overflow-x-auto"><table className={`w-full table-fixed ${dep ? 'min-w-[1160px]' : 'min-w-[1010px]'}`}>
-                        <colgroup>{dep && <><col className="w-[44px]" /><col className="w-[110px]" /></>}<col /><col className="w-[90px]" /><col className="w-[150px]" /><col className="w-[70px]" /><col className="w-[100px]" /><col className="w-[170px]" /><col className="w-[150px]" /></colgroup>
+                      <div className="overflow-x-auto"><table className={`w-full table-fixed ${dep ? 'min-w-[1010px]' : 'min-w-[860px]'}`}>
+                        <colgroup>{dep && <><col className="w-[44px]" /><col className="w-[110px]" /></>}<col /><col className="w-[90px]" /><col className="w-[150px]" /><col className="w-[70px]" /><col className="w-[100px]" /><col className="w-[170px]" /></colgroup>
                         <thead><tr className="border-b border-[color:var(--detail-border,#e5e7eb)]">
                           {dep && <th className="px-4 py-2.5"><input type="checkbox" aria-label="Select every patch shown" className={box} checked={allOn} ref={(el) => { if (el) el.indeterminate = !allOn && shownIds.some((id) => picked.includes(id)); }} onChange={() => setPicked((x) => (allOn ? x.filter((id) => !shownIds.includes(id)) : [...new Set([...x, ...shownIds])]))} /></th>}
-                          {[...(dep ? ['ID'] : []), 'Name', 'Priority', 'Category', 'CVEs', 'Max CVSS', 'Affects', 'Patch Availability'].map((h) => <th key={h} className={th}>{h}</th>)}
+                          {[...(dep ? ['ID'] : []), 'Name', 'Priority', 'Category', 'CVEs', 'Max CVSS', 'Affects'].map((h) => <th key={h} className={th}>{h}</th>)}
                         </tr></thead>
                         <tbody className="divide-y divide-[color:var(--detail-border,#e5e7eb)]">
                           {page.map(({ fix, hit }) => { const on = picked.includes(fix.id); return (
-                            <tr key={fix.id} onClick={dep ? () => open.fix(fix.id) : undefined} className={`transition-colors ${dep ? 'cursor-pointer' : ''} ${on ? 'bg-[color:var(--detail-surface,#F5FAFF)]' : 'hover:bg-[color:var(--detail-surface,#f9fafb)]'}`}>
+                            <tr key={fix.id} onClick={dep ? () => open.fix(fix.id) : () => openVmFix({ kind: 'manual', fixId: fix.id, endpointId: ep.id })} className={`transition-colors cursor-pointer ${on ? 'bg-[color:var(--detail-surface,#F5FAFF)]' : 'hover:bg-[color:var(--detail-surface,#f9fafb)]'}`}>
                               {dep && <td className="px-4 py-3" onClick={(ev) => ev.stopPropagation()}><input type="checkbox" aria-label={`Select ${fix.id}`} className={box} checked={on} onChange={() => toggle(fix.id)} /></td>}
                               {dep && <td className="px-4 py-3"><IdLink id={fix.id} onClick={() => open.fix(fix.id)} title="Open this patch" /></td>}
                               <td className="px-4 py-3"><span className="flex min-w-0 items-center gap-1.5"><span className={`truncate text-[13px] text-[color:var(--detail-text,#364658)] ${dep ? '' : 'font-medium'}`} title={fix.title}>{fix.title}</span>{fixKb(fix) && <Tag tone="grey">{fix.key}</Tag>}{fix.exploited.length > 0 && <Tag>{fix.exploited.length} exploited</Tag>}</span></td>
@@ -1188,7 +1161,6 @@ export function VmEndpointDrawer(stack: StackProps) {
                               <td className={`${td} tabular-nums`}>{hit.cves}</td>
                               <td className="px-4 py-3"><Cvss n={fix.maxCvss} /></td>
                               <td className={`${tdMuted} truncate`} title={hit.components.join(', ')}>{hit.components.join(', ')}</td>
-                              <td className="px-4 py-2"><FixAction fix={fix} endpointId={ep.id} picked={on} after={() => setTab('deployment')} /></td>
                             </tr>
                           ); })}
                         </tbody>
@@ -1217,7 +1189,7 @@ export function VmEndpointDrawer(stack: StackProps) {
                   <BarListKpiCard label="Patches" icon={Package} color="var(--detail-accent,#3D8BD0)" total={pk('fix') + pk('manual')} onClick={() => setTab('fixes')}
                     segments={[{ label: 'Deployable', value: pk('fix'), color: 'var(--green-50,#22C55E)' }, { label: 'Manual', value: pk('manual'), color: 'var(--blue-50,#3D8BD0)' }]} />
                   <ColumnKpiCard label="Deployments" icon={Download} color="var(--purple-60,#8B5CF6)" total={b.success + b.failed + b.progress + b.others} onClick={() => setTab('deployment')}
-                    segments={[{ label: 'Success', value: b.success, color: 'var(--green-50,#22C55E)' }, { label: 'Failed', value: b.failed, color: 'var(--red-60,#EF4444)' }, { label: 'In Progress', value: b.progress, color: 'var(--yellow-60,#F59E0B)' }, { label: 'Others', value: b.others, color: '#94A3B8' }]} />
+                    segments={[{ label: 'Success', value: b.success, color: 'var(--green-50,#22C55E)' }, { label: 'Failed', value: b.failed, color: 'var(--orange-50,#F79009)' }, { label: 'In Progress', value: b.progress, color: 'var(--yellow-60,#F59E0B)' }, { label: 'Others', value: b.others, color: '#94A3B8' }]} />
                 </>
               );
             })()}

@@ -19,7 +19,7 @@ import { useVmCveUi, useVmEpUi, useVmFunnelUi, useVmKpiUi, VM_CVE_UIS, VM_EP_UIS
 import { VmEndpointDashboard } from './VmEndpointDashboard';
 import type { VmKpiUi } from './vmCveUi';
 import {
-  cveFixPath, cveTitle, EPSS_BANDS, epssBand, fixArrival, fixWeek, fmtDay, LATEST_TAG_DAYS, FIX_CATEGORY, PRIO_COLOR, PRIO_TONE, PRIOS, PUB_AGE_BANDS, pubAge, fixKb, fixReleased, fixSeverity, fmtPct, isExploitedWild, isZeroDay, sevLabel, toDate, VM_CVES, VM_DATA_UPDATED, VM_ENDPOINTS, VM_NOW, VM_PATCHES,
+  cveFixPath, cveTitle, EPSS_BANDS, epssBand, fixArrival, fixWeek, fmtDay, LATEST_TAG_DAYS, FIX_CATEGORY, PRIO_COLOR, PRIO_TONE, PRIOS, PUB_AGE_BANDS, pubAge, fixKb, fixReleased, fixSeverity, fmtPct, isExploitedWild, isZeroDay, sevLabel, toDate, VM_CVES, VM_DATA_UPDATED, VM_ENDPOINTS, VM_NOW, cveStatus, cveApproval, cveFixWord, VM_PATCHES,
 } from './vmData';
 import {
   takeVmDrill, VM_CVE_FILTER_ATTRS, VM_CVE_QUICK_FILTERS, VM_ENDPOINT_FILTER_ATTRS, VM_ENDPOINT_QUICK_FILTERS, VM_FIX_FILTER_ATTRS, VM_FIX_QUICK_FILTERS,
@@ -108,13 +108,6 @@ export function VmEndpointsPage({ onNavigate }: { onNavigate?: (page: string) =>
 /* ⚠️ SAMPLE (Zeni, 30 Nov 2026): the scan carries neither an NVD analysis status nor an approval decision, so both
    are dealt deterministically from the CVE id — most CVEs Analyzed, a CVE published in the last two weeks still
    Received / Awaiting Analysis; about one in sixteen Declined. Replace with the real fields when the backend has them. */
-const idHash = (s: string) => { let h = 2166136261; for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619); return h >>> 0; };
-const cveStatus = (c: { id: string; published: string }) => {
-  const h = idHash(c.id) % 100, pub = toDate(c.published);
-  if (pub && (VM_NOW.getTime() - pub.getTime()) / 864e5 < 14) return h < 50 ? 'Received' : h < 85 ? 'Awaiting Analysis' : 'Undergoing Analysis';
-  return h < 62 ? 'Analyzed' : h < 74 ? 'Modified' : h < 82 ? 'Awaiting Analysis' : h < 88 ? 'Undergoing Analysis' : h < 92 ? 'Received' : h < 95 ? 'Deferred' : h < 98 ? 'Unknown' : 'Rejected';
-};
-const cveApproval = (id: string) => (idHash(id + ':approval') % 16 === 0 ? 'Declined' : 'Approved');
 /* Updated Date = the newest entry in the CVE's Audit Trail (the same three events its Audit Trail tab lists:
    data refresh, CISA KEV listing, first detection). */
 const cveUpdated = (c: { kevAdded?: string; firstFound: string }) => [VM_DATA_UPDATED, c.kevAdded, c.firstFound].map((t) => toDate(t)).filter(Boolean).sort((a, b) => b!.getTime() - a!.getTime())[0] ?? null;
@@ -123,7 +116,7 @@ const cveRows = (): Ticket[] => VM_CVES.map((c) => {
   return row(c.id, cveTitle(c), published, {
     x_cveStatus: cveStatus(c), x_approval: cveApproval(c.id), x_updatedDate: cveUpdated(c),
     x_prio: c.priority, x_severity: sevLabel(c.severity), x_cvss: c.cvss, x_epss: fmtPct(c.epss),
-    x_exploit: yn(c.kev), x_impacted: c.endpoints, x_patchAvail: yn(c.fixAvailable), x_vulnType: c.type,
+    x_exploit: yn(c.kev), x_impacted: c.endpoints, x_patchAvail: yn(c.fixAvailable), x_fixAvail: cveFixWord(c), x_vulnType: c.type,
     x_pubDate: published, x_firstFound: toDate(c.firstFound), x_software: c.software.join(', '),
     x_urgentYN: yn(['P0', 'P1', 'P2'].includes(c.priority)), x_hasExploits: yn(c.exploitCount), x_zd: yn(isZeroDay(c)),
     x_detections: c.endpoints, x_wild: yn(isExploitedWild(c)),
