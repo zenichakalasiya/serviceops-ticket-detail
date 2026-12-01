@@ -210,6 +210,26 @@
       ]
     },
     {
+      "id": "vulnerability-new",
+      "name": "Vulnerability (New)",
+      "area": "Endpoint Management",
+      "route": "#/vm-dashboard",
+      "versions": [
+        {
+          "version": "v1",
+          "date": "2026-12-01",
+          "commit": "a67a70c",
+          "changes": [
+            "Dashboard V2: the whole module on one board (KPIs, open CVEs over time, priority / severity / type, risk matrix, fix availability, top CVEs and patches, endpoints at risk, vulnerable software).",
+            "Detected CVEs: dashboard + listing with KPI looks; CVE page with How to fix it (H1), No fix available, EPSS and CVSS cards, Affected Targets, Remediation History.",
+            "Vulnerabilities: Deployable | Manual Patches, CVE ID filter, Exploited CVEs drawer, bulk Deploy Patch.",
+            "Endpoints: dashboard + listing; endpoint page with Vulnerabilities, Patches, Deployment and trend chart.",
+            "Lighter listing row hover (#FBFCFD) so ID pills and number tints read clearly."
+          ]
+        }
+      ]
+    },
+    {
       "id": "bom",
       "name": "BOM",
       "area": "Endpoint Management",

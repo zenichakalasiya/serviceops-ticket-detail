@@ -3933,7 +3933,7 @@ at `http://10.20.40.92:8088` (key in `scripts/build-vm-data.mjs`) with OUR compo
   with one kind. **Listing row hover is `--grid-row-hover` (#FBFCFD)**, lighter than #F9FAFB so the ID pill and number
   tint read on it. Priority column options for P0: https://claude.ai/artifact/9NmrmigD1r31ekCXpeT1wP (awaiting pick).
 - Not built from the reference: Scan Now, running a fix on the local computer (the link is view-only), History tab, Central server page.
-- Open with Zeni: "redirect to the listing page of that ID" was read as "open that record's page";   sidebar name/placement; whether this becomes a module version (NOT added to versions.json).
+- Open with Zeni: "redirect to the listing page of that ID" was read as "open that record's page";   sidebar name/placement; module version: "Vulnerability (New)" v1 at a67a70c (1 Dec 2026).
 
 ## Colour themes — Blue and Black (28–29 Nov 2026, Zeni)
 The product has TWO colour themes, picked in the profile popup (avatar, top right): **Colour theme Blue | Black**, and
