@@ -6,8 +6,12 @@
  * Columns and KPI cards follow the reference build one for one. */
 import { useEffect, useMemo, useState } from 'react';
 import { AssetRegisterPage } from '../AssetRegisterPage';
-import { openOnTab } from './VmShared';
-import { VmFixHost } from './VmRemediation';
+import { IdLink, openOnTab, PrioDot, SevDot, Cvss, ViewPills, VmPickGrid, VmSidePanel } from './VmShared';
+import { deployPatches, VmFixHost } from './VmRemediation';
+import { Bug, Wrench } from 'lucide-react';
+import { LIST_FIELDS } from '../TicketFilterBar';
+import type { QuickFilterDef, Attr } from '../TicketFilterBar';
+import { vmCve, vmFix } from './vmData';
 import { closeVmFix, openVmFix } from './vmDeployStore';
 import type { StatCard } from '../AssetStatsRow';
 import type { Ticket } from '../TicketListPage';
@@ -684,7 +688,7 @@ const fixRows = (): Ticket[] => VM_PATCHES.map((f) => {
     x_category: FIX_CATEGORY[f.kind] ?? f.kind, x_cvss: f.maxCvss, x_cvssBand: cvssBand(f.maxCvss), x_impacted: f.endpoints,
     x_prio: f.priority, x_totalCves: f.cves.length,
     x_software: f.software.slice(0, 2).join(', ') + (f.software.length > 2 ? ` +${f.software.length - 2}` : ''),
-    x_pubDate: released, x_kb: fixKb(f) || '—', x_cveList: f.cves.join(' '),
+    x_pubDate: released, x_kb: fixKb(f) || '—', x_cveList: f.cves.join(' '), x_cveIds: f.cves.join(' '),
     x_urgentYN: yn(['P0', 'P1', 'P2'].includes(f.priority)), x_hasKev: yn(f.exploited.length), x_hasExploits: yn(f.exploited.length || f.withExploits.length),
   });
 });
@@ -712,7 +716,7 @@ const manualRows = (): Ticket[] => VM_FIXES.filter((f) => f.kind === 'upgrade').
    (from the cards) and below (to the toolbar). */
 function PatchTabs({ tab, onTab, n }: { tab: 'deployable' | 'manual'; onTab: (t: 'deployable' | 'manual') => void; n: Record<'deployable' | 'manual', number> }) {
   return (
-    <div className="mx-6 mb-3 mt-2 flex flex-shrink-0 gap-6 border-b border-[color:var(--detail-border,#E5E7EB)]" role="tablist">
+    <div className="mx-6 mb-5 mt-2 flex flex-shrink-0 gap-6 border-b border-[color:var(--detail-border,#E5E7EB)]" role="tablist">
       {([['deployable', 'Deployable Patches'], ['manual', 'Manual Patches']] as const).map(([id, label]) => (
         <button key={id} type="button" role="tab" aria-selected={tab === id} onClick={() => onTab(id)}
           className={`-mb-px flex items-center gap-2 border-b-2 pb-2.5 pt-1 text-[14px] transition-colors ${tab === id ? 'border-[color:var(--page-text-color,#1E293B)] font-medium text-[color:var(--page-text-color,#1E293B)]' : 'border-transparent text-[color:var(--detail-text-secondary,#64748B)] hover:text-[color:var(--detail-text,#364658)]'}`}>
@@ -723,7 +727,46 @@ function PatchTabs({ tab, onTab, n }: { tab: 'deployable' | 'manual'; onTab: (t:
     </div>
   );
 }
+/* The CVE ID quick filter (Zeni, 1 Dec 2026): every CVE ID the patches fix, in a searchable popup. Picking one keeps
+   the patches that fix it, so the CVE is resolved from here (tick the patch, Deploy Patch). x_cveIds is a LIST field. */
+LIST_FIELDS.add('x_cveIds');
+const CVE_ID_ATTR: Attr = { key: 'x_cveIds', label: 'CVE ID', icon: Bug, type: 'select', hidden: true };
+let cveIdQuick: QuickFilterDef | null = null;
+const fixQuick = (): QuickFilterDef[] => {
+  cveIdQuick ??= { field: 'x_cveIds', icon: Bug, tip: 'Filter by CVE ID', title: 'CVE ID is', width: 260, row: 'plain', limit: 80,
+    options: [...new Set(VM_PATCHES.flatMap((f) => f.cves))].sort().reverse().map((label) => ({ label })) };
+  return [cveIdQuick, ...VM_FIX_QUICK_FILTERS];
+};
+
+/* Vulnerabilities › the Exploited CVEs count: the patch's CVEs in a side drawer, search + column filter (Zeni, 1 Dec 2026). */
+function FixCvesPanel({ fixId, onClose }: { fixId: string; onClose: () => void }) {
+  const f = vmFix(fixId);
+  const open = useVmOpen();
+  const [which, setWhich] = useState<'kev' | 'all'>('kev');
+  if (!f) return null;
+  const kev = new Set(f.exploited);
+  const rows = (which === 'kev' ? f.exploited : f.cves).map((id) => vmCve(id)!).filter(Boolean);
+  return (
+    <VmSidePanel width={1080} title={<>Exploited CVEs<IdLink id={f.id} /></>} sub={f.title} onClose={onClose}>
+      <div className="px-5 pt-4"><ViewPills value={which} onChange={setWhich} options={[{ value: 'kev', label: 'Exploited (CISA KEV)', n: f.exploited.length }, { value: 'all', label: 'All CVEs', n: f.cves.length }]} /></div>
+      <VmPickGrid key={which} rows={rows} rowKey={(c) => c.id} what="CVEs" minW={980} placeholder="Search CVE ID or title, or filter by a column"
+        onRow={(c) => { onClose(); open.cve(c.id); }}
+        fields={[{ label: 'CVE ID', get: (c) => c.id }, { label: 'Title', get: (c) => cveTitle(c) }, { label: 'Priority', get: (c) => c.priority }, { label: 'Severity', get: (c) => sevLabel(c.severity) }, { label: 'Exploited (KEV)', get: (c) => (kev.has(c.id) ? 'Yes' : 'No') }]}
+        cols={[
+          { label: 'CVE ID', w: 'w-[170px]', cell: (c) => <IdLink id={c.id} onClick={() => { onClose(); open.cve(c.id); }} title="Open this CVE" /> },
+          { label: 'Title', cell: (c) => <span className="block truncate" title={cveTitle(c)}>{cveTitle(c)}</span> },
+          { label: 'Priority', w: 'w-[90px]', cell: (c) => <PrioDot p={c.priority} /> },
+          { label: 'Severity', w: 'w-[110px]', cell: (c) => <SevDot s={c.severity} /> },
+          { label: 'CVSS 3.1', w: 'w-[90px]', cell: (c) => <Cvss n={c.cvss} /> },
+          { label: 'EPSS', w: 'w-[80px]', cell: (c) => <span className="tabular-nums text-[color:var(--detail-text-secondary,#64748B)]">{fmtPct(c.epss)}</span> },
+          { label: 'Published', w: 'w-[110px]', cell: (c) => <span className="whitespace-nowrap text-[color:var(--detail-text-secondary,#64748B)]">{fmtDay(c.published)}</span> },
+        ]} />
+    </VmSidePanel>
+  );
+}
+
 export function VmVulnerabilitiesPage({ onNavigate }: { onNavigate?: (page: string) => void }) {
+  const [cvesOf, setCvesOf] = useState<string | null>(null);
   const rows = useMemo(fixRows, []);
   const manual = useMemo(manualRows, []);
   const open = useVmOpen();
@@ -746,13 +789,19 @@ export function VmVulnerabilitiesPage({ onNavigate }: { onNavigate?: (page: stri
     </>
   );
   return (
+    <>
     <AssetRegisterPage key="deployable" subTabs={tabs}
       activePage="vm-vulnerabilities" stackModule="vm-vulnerabilities" viewsStore="vm-fix" noun="vulnerability" moduleCols="vm-fix"
       defaultViewName="Detected Vulnerability Patches" footerNoun="vulnerabilities" rows={rows} recordOf={() => null} initialFilters={drill}
-      filterAttrs={VM_FIX_FILTER_ATTRS} quickFilters={VM_FIX_QUICK_FILTERS}
+      filterAttrs={[CVE_ID_ATTR, ...VM_FIX_FILTER_ATTRS]} quickFilters={fixQuick()}
       layouts={['list-kpi']} buildCards={fixCards}
       searchFields={['x_kb', 'x_software', 'x_category', 'x_severity', 'x_cveList']}
-      hideSelection moreActions={[]} onOpenRow={(t) => open.fix(t.id)} onNavigate={onNavigate}
+      /* every row here is deployable: tick and Deploy Patch in one deployment (Zeni, 1 Dec 2026) */
+      bulkActions={[{ label: 'Deploy Patch', icon: <Wrench size={13} />, onClick: (ids) => deployPatches(ids.map((id) => vmFix(id)!).filter(Boolean)) }]}
+      moreActions={[]} onOpenRow={(t) => open.fix(t.id)} onNavigate={onNavigate}
+      onRowAction={(t, a) => { if (a === 'exploited-cves') setCvesOf(t.id); }}
     />
+    {cvesOf && <FixCvesPanel fixId={cvesOf} onClose={() => setCvesOf(null)} />}
+    </>
   );
 }

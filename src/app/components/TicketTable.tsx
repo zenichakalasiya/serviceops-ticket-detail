@@ -735,6 +735,8 @@ export type RowAction =
   | 'out-of-office'
   /* The Vulnerability modules' Impacted Endpoints count: list the machines behind it. */
   | 'impacted-endpoints'
+  /* Vulnerabilities: the Exploited CVEs count opens those CVEs in a side drawer */
+  | 'exploited-cves'
   /* Compliance Policy: scan now. */
   | 'run'
   /* Compliance Policy: archive or unarchive (there is no delete). */
@@ -2201,7 +2203,6 @@ export function TicketTable({
     'vm-manual': [
         { key: 'subject', label: 'Name', flex: true, w: 360, maxW: 620 },
         { key: 'x_category', label: 'Category', w: 170 },
-        { key: 'x_prio', label: 'Priority', w: 100 },
         { key: 'x_fixedIn', label: 'Fixed In', w: 170 },
         { key: 'x_impacted', label: 'Endpoints', w: 120 },
         { key: 'x_manualAction', label: 'Patch Availability', w: 170 },
@@ -2486,7 +2487,7 @@ export function TicketTable({
   // The stored value is the ordered VISIBLE set — removing a column persists too.
   /* A listing whose DEFAULT columns changed bumps its key here, or a browser holding the old saved
      set never shows the new columns (Compliance Policy, 15 Nov 2026: Enable + Compliance Result). */
-  const COL_KEY_VERSION: Record<string, string> = { 'compliance-policy': 'V6', 'cviz-rule': 'V3', 'cviz-resource': 'V4', 'vm-endpoint': 'V4', 'vm-cve': 'V9', 'vm-fix': 'V4', gallery: 'V5' };
+  const COL_KEY_VERSION: Record<string, string> = { 'compliance-policy': 'V6', 'cviz-rule': 'V3', 'cviz-resource': 'V4', 'vm-endpoint': 'V4', 'vm-cve': 'V9', 'vm-fix': 'V4', 'vm-manual': 'V2', gallery: 'V5' };
   const COL_ORDER_KEY = moduleCols ? `${moduleCols}ListColumns${COL_KEY_VERSION[moduleCols] ?? 'V2'}` : 'ticketListColumnsV2';
   const [colOrder, setColOrder] = useState<string[]>(() => {
     try {
@@ -2770,7 +2771,7 @@ export function TicketTable({
      through — so they take the row's unread tint (--row-tint, white when unset)
      rather than hard white, or a tinted row would go stripey once a column is frozen. */
   const frozenCellCls = (i: number, picked: boolean, kbFocus = false) =>
-    `sticky z-20 ${kbFocus ? 'bg-[color:var(--detail-surface,#F5FAFF)]' : picked ? 'bg-[color:var(--detail-surface,#f9fafb)]' : 'bg-[var(--row-tint,#fff)] group-hover:bg-[color:var(--detail-surface,#f9fafb)]'}`;
+    `sticky z-20 ${kbFocus ? 'bg-[color:var(--detail-surface,#F5FAFF)]' : picked ? 'bg-[color:var(--detail-surface,#f9fafb)]' : 'bg-[var(--row-tint,#fff)] group-hover:bg-[color:var(--grid-row-hover,#FBFCFD)]'}`;
 
   /* One renderer per column, so the body follows whatever order the header is dragged into. */
   const locked = (key: string) => !!lockedCells?.includes(key);
@@ -3554,6 +3555,13 @@ export function TicketTable({
     }
     if ((key === 'x_urgent' || key === 'x_kevCount') && (moduleCols === 'vm-endpoint' || moduleCols === 'vm-fix')) {
       const n = Number((ticket as any)[key] ?? 0);
+      /* Vulnerabilities: the Exploited CVEs count is clickable — it opens those CVEs in a side drawer (Zeni, 1 Dec 2026) */
+      if (key === 'x_kevCount' && moduleCols === 'vm-fix' && n > 0 && onRowAction) return (
+        <td className="overflow-hidden px-4 py-3 whitespace-nowrap">
+          <button type="button" title={`View the ${n} exploited CVE${n === 1 ? '' : 's'}`} onClick={(e) => { e.stopPropagation(); onRowAction(ticket, 'exploited-cves'); }}
+            className="inline-flex min-w-[32px] items-center justify-center gap-0.5 rounded-sm bg-[color:var(--detail-tag-danger-bg,#FEF3F2)] px-1.5 py-0.5 text-[12px] font-medium tabular-nums text-[color:var(--detail-tag-danger-text,#B42318)] underline decoration-dotted underline-offset-2 transition-shadow hover:shadow-[0_0_0_1px_var(--detail-tag-danger-text,#B42318)]">{n}</button>
+        </td>
+      );
       return (
         <td className="overflow-hidden px-4 py-3 whitespace-nowrap">
           {n > 0
@@ -4599,9 +4607,9 @@ export function TicketTable({
               key={ticket.id}
               data-row-id={ticket.id}
               style={unreadColor ? ({ ['--row-tint' as string]: `color-mix(in srgb, ${unreadColor} 5%, transparent)` } as React.CSSProperties) : undefined}
-              className={`group scroll-mt-11 scroll-mb-1 border-b border-[color:var(--detail-border-soft,#F1F5F9)] transition-colors ${kbFocus ? 'bg-[color:var(--detail-surface,#F5FAFF)] [outline:1px_solid_var(--detail-accent,#3D8BD0)] [outline-offset:-1px]' : picked ? 'bg-[color:var(--detail-surface,#f9fafb)]' : `${tinted ? 'bg-[var(--row-tint)]' : ''} hover:bg-[color:var(--detail-surface,#f9fafb)]`}`}
+              className={`group scroll-mt-11 scroll-mb-1 border-b border-[color:var(--detail-border-soft,#F1F5F9)] transition-colors ${kbFocus ? 'bg-[color:var(--detail-surface,#F5FAFF)] [outline:1px_solid_var(--detail-accent,#3D8BD0)] [outline-offset:-1px]' : picked ? 'bg-[color:var(--detail-surface,#f9fafb)]' : `${tinted ? 'bg-[var(--row-tint)]' : ''} hover:bg-[color:var(--grid-row-hover,#FBFCFD)]`}`}
             >
-              <td className={`relative py-3 ${GUTTER_PAD} ${frozenIdx >= 0 ? `sticky left-0 z-20 ${kbFocus ? 'bg-[color:var(--detail-surface,#F5FAFF)]' : picked ? 'bg-[color:var(--detail-surface,#f9fafb)]' : 'bg-[var(--row-tint,#fff)] group-hover:bg-[color:var(--detail-surface,#f9fafb)]'}` : ''}`}>
+              <td className={`relative py-3 ${GUTTER_PAD} ${frozenIdx >= 0 ? `sticky left-0 z-20 ${kbFocus ? 'bg-[color:var(--detail-surface,#F5FAFF)]' : picked ? 'bg-[color:var(--detail-surface,#f9fafb)]' : 'bg-[var(--row-tint,#fff)] group-hover:bg-[color:var(--grid-row-hover,#FBFCFD)]'}` : ''}`}>
                 {/* Left accent — keeps a picked row obvious while scanning down the grid. */}
                 {picked && <span className="absolute inset-y-0 left-0 w-[3px] bg-[color:var(--neutral-lighter,#DFE5ED)]" />}
                 {/* Unread dot — the row has new replies waiting. It sits in the gutter

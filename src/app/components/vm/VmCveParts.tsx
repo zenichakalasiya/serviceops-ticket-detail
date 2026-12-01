@@ -2,7 +2,7 @@
  * the EPSS card with its 30-day trend, the CVSS 3.1 breakdown, weaknesses (CWE), advisories and
  * known exploits. The CVE detail page and the endpoint's "View details" side panel both read
  * these, so a CVE says the same thing wherever it is opened. */
-import { useEffect, useMemo, useState } from 'react';
+import { Fragment, useEffect, useMemo, useState } from 'react';
 import { AlertTriangle, Bug, CalendarClock, ChevronDown, ChevronLeft, ChevronRight, ExternalLink, Info, ShieldAlert, Skull } from 'lucide-react';
 import { Tooltip, TooltipContent, TooltipTrigger } from '../ui/tooltip';
 import { Popover, PopoverContent, PopoverTrigger } from '../ui/popover';
@@ -213,6 +213,10 @@ const EPSS_INFO = 'EPSS estimates the chance of exploitation attempts being obse
 /* The score's colour (Zeni, 26 Nov 2026): above 90% red, above 50% orange, above 10% yellow, else green. */
 const epssTone = (x: number) => (x > 0.9 ? { bg: 'var(--detail-tag-danger-bg,#FEF3F2)', fg: 'var(--detail-tag-danger-text,#B42318)' } : x > 0.5 ? { bg: 'var(--detail-tag-warning-bg,#FFF4ED)', fg: 'var(--detail-tag-danger-text,#C4320A)' } : x > 0.1 ? { bg: 'var(--detail-tag-warning-bg,#FEFBE8)', fg: 'var(--detail-tag-warning-text,#A15C07)' } : { bg: 'var(--detail-tag-success-bg,#ECFDF3)', fg: 'var(--detail-tag-success-text,#15803D)' });
 const SCORE_TILE = 'flex min-h-[88px] flex-col justify-center rounded-lg px-4 py-3';
+/* The score to two decimals ("99.93%"), and its likelihood word (Zeni, 1 Dec 2026). */
+const pc2 = (x: number) => (x >= 0.0001 ? `${(x * 100).toFixed(2)}%` : pc(x));
+const epssWord = (x: number) => (x > 0.9 ? 'Very high' : x > 0.5 ? 'High' : x > 0.1 ? 'Medium' : 'Low');
+const dayMon = (s: string) => { const d = toDate(s); return d ? `${String(d.getDate()).padStart(2, '0')} ${['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][d.getMonth()]}` : s; };
 export function EpssCard({ c, noInfo }: { c: VmCve; /** no ⓘ beside the title (Overview O2) */ noInfo?: boolean }) {
   const series = c.epssSeries ?? [];
   const last = series[series.length - 1];
@@ -233,7 +237,7 @@ export function EpssCard({ c, noInfo }: { c: VmCve; /** no ⓘ beside the title 
     chart = (
       <div className="mt-4">
         <div className="mb-11 flex items-baseline justify-between text-[12px]">
-          <span className="font-semibold text-[color:var(--detail-text,#364658)]">30-day trend</span>
+          <span className="font-semibold text-[color:var(--detail-text,#364658)]">Score history</span>
           <span className={Math.abs(diff) < 0.00005 ? 'text-[color:var(--detail-text-muted,#7B8FA5)]' : diff > 0 ? 'text-[color:var(--detail-tag-danger-text,#B42318)]' : 'text-[color:var(--detail-tag-success-text,#15803D)]'}>
             {Math.abs(diff) < 0.00005 ? 'unchanged' : `${diff > 0 ? '▲ up' : '▼ down'} ${(Math.abs(diff) * 100).toFixed(2)} points`} since {shortDay(series[0][0])}
           </span>
@@ -258,12 +262,15 @@ export function EpssCard({ c, noInfo }: { c: VmCve; /** no ⓘ beside the title 
             </>
           ); })()}
           {hover !== null && (
-            <span className="pointer-events-none absolute bottom-full z-10 mb-1.5 -translate-x-1/2 whitespace-nowrap rounded bg-[color:var(--tooltip-background-color,#111827)] px-2 py-1 text-[11px] text-[color:var(--on-fill,#fff)]" style={{ left: `${(at / (series.length - 1)) * 100}%` }}>
-              <b>{pc(series[at][1])}</b> · {shortDay(series[at][0])}
+            <span className={`pointer-events-none absolute bottom-full z-10 mb-1.5 whitespace-nowrap ${at / (series.length - 1) > 0.85 ? "-translate-x-full" : at / (series.length - 1) < 0.15 ? "" : "-translate-x-1/2"} rounded bg-[color:var(--tooltip-background-color,#111827)] px-2 py-1 text-[11px] text-[color:var(--on-fill,#fff)]`} style={{ left: `${(at / (series.length - 1)) * 100}%` }}>
+              <b>{pc2(series[at][1])}</b> · {at === series.length - 1 ? `Today, ${shortDay(series[at][0])}` : shortDay(series[at][0])}
             </span>
           )}
         </div>
-        <div className="ml-11 mt-1 flex justify-between text-[10px] text-[color:var(--detail-text-faint,#94A3B8)]"><span>{shortDay(series[0][0])}</span><span>{shortDay(last[0])}</span></div>
+        {/* six dates along the axis; the last point is TODAY (Zeni, 1 Dec 2026) */}
+        <div className="relative ml-11 mt-1 h-4 text-[10px] text-[color:var(--detail-text-faint,#94A3B8)]">
+          {[0, 1, 2, 3, 4, 5].map((k) => { const i = Math.round((k / 5) * (series.length - 1)); return <span key={k} className={`absolute top-0 whitespace-nowrap ${k === 0 ? '' : k === 5 ? '-translate-x-full font-medium text-[color:var(--detail-text-secondary,#64748B)]' : '-translate-x-1/2'}`} style={{ left: `${(i / (series.length - 1)) * 100}%` }}>{k === 5 ? 'Today' : dayMon(series[i][0])}</span>; })}
+        </div>
       </div>
     );
   }
@@ -273,8 +280,9 @@ export function EpssCard({ c, noInfo }: { c: VmCve; /** no ⓘ beside the title 
       titleExtra={noInfo ? undefined : <Tooltip delayDuration={0}><TooltipTrigger asChild><button type="button" aria-label="What EPSS is" className="inline-flex text-[color:var(--detail-text-faint,#94A3B8)] hover:text-[color:var(--detail-accent,#3D8BD0)]"><Info size={14} /></button></TooltipTrigger><TooltipContent side="top" className="max-w-[300px] text-wrap">{EPSS_INFO}</TooltipContent></Tooltip>}>
       <div className="flex items-stretch gap-3">
         <div className={`${SCORE_TILE} min-w-0 flex-1`} style={{ backgroundColor: epssTone(score).bg }}>
-          <div className="text-[34px] font-semibold leading-10 tabular-nums" style={{ color: epssTone(score).fg }}>{pc(score)}</div>
-          <div className="mt-0.5 text-[12px] text-[color:var(--detail-text-secondary,#64748B)]">chance of exploitation in the next 30 days</div>
+          <div className="text-[12px] text-[color:var(--detail-text-secondary,#64748B)]">Next 30 days</div>
+          <div className="flex items-center gap-2"><span className="text-[34px] font-semibold leading-10 tabular-nums" style={{ color: epssTone(score).fg }}>{pc2(score)}</span><span className="inline-flex rounded-sm bg-[color:var(--page-background-color,#fff)] px-2 py-0.5 text-[12px] font-semibold" style={{ color: epssTone(score).fg }}>{epssWord(score)}</span></div>
+          <div className="text-[12px] text-[color:var(--detail-text-secondary,#64748B)]">chance of exploitation</div>
         </div>
       </div>
       {chart}
@@ -361,16 +369,27 @@ export function CvssCard({ c, noInfo }: { c: VmCve; /** no ⓘ beside the title 
           {cur.vector && <div className="mt-1 break-all text-[11px] text-[color:var(--detail-text-secondary,#64748B)]">{cur.vector}</div>}
         </div>
       </div>
-      {Object.keys(v).length > 1 && (
-        <div className="mt-8 grid flex-1 auto-rows-fr grid-cols-3 gap-3">
-          {cur.defs.filter(([k]) => v[k]).map(([k, name, vals]) => (
-            <div key={k} className="flex flex-col justify-center rounded bg-[color:var(--detail-surface,#F9FAFB)] px-3 py-2">
-              <div className="text-[11px] text-[color:var(--detail-text-secondary,#64748B)]">{name}</div>
-              <div className="text-[13px] font-medium text-[color:var(--detail-text,#364658)]">{vals[v[k]] ?? v[k]}</div>
-            </div>
-          ))}
-        </div>
-      )}
+      {/* SIX metrics (Zeni, 1 Dec 2026): Attack Vector · Attack Complexity · Privileges Required · User Interaction ·
+          Scope · Impact (C · I · A in one cell). Plain label over value, no boxes; a value that makes the attack
+          easier or the damage worse reads in the severity colour. The grid fills the card's height. */}
+      {Object.keys(v).length > 1 && (() => {
+        const IMPACT = ['C', 'I', 'A', 'VC', 'VI', 'VA'];
+        const worse = (k: string, x: string) => (k === 'AV' && x === 'N') || (k === 'AC' && x === 'L') || ((k === 'PR' || k === 'Au') && x === 'N') || (k === 'UI' && x === 'N') || (k === 'AT' && x === 'N') || (k === 'S' && x === 'C') || (IMPACT.includes(k) && (x === 'H' || x === 'C'));
+        const col = (k: string, x: string) => (cur.score && worse(k, x) ? tone.fg : 'var(--detail-text,#364658)');
+        const cells = cur.defs.filter(([k]) => v[k] && !IMPACT.includes(k)).map(([k, name, vals]) => ({ k, name, val: <span style={{ color: col(k, v[k]) }}>{vals[v[k]] ?? v[k]}</span> }));
+        const imp = cur.defs.filter(([k]) => v[k] && IMPACT.includes(k));
+        if (imp.length) cells.push({ k: 'impact', name: 'Impact', val: <>{imp.map(([k, , vals], i) => <Fragment key={k}>{i > 0 && <span className="px-1 text-[color:var(--detail-text-faint,#94A3B8)]">·</span>}<span className="text-[color:var(--detail-text-secondary,#64748B)]">{k.slice(-1)}:</span> <span style={{ color: col(k, v[k]) }}>{vals[v[k]] ?? v[k]}</span></Fragment>)}</> });
+        return (
+          <div className="mt-2 grid flex-1 grid-cols-3 content-evenly gap-x-5 gap-y-6 px-1">
+            {cells.slice(0, 6).map((m) => (
+              <div key={m.k} className="min-w-0">
+                <div className="text-[12px] text-[color:var(--detail-text-secondary,#64748B)]">{m.name}</div>
+                <div className="mt-1 text-[14px] font-semibold leading-5">{m.val}</div>
+              </div>
+            ))}
+          </div>
+        );
+      })()}
       </div>
     </Card>
   );

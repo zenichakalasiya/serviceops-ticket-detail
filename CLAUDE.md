@@ -3922,6 +3922,16 @@ at `http://10.20.40.92:8088` (key in `scripts/build-vm-data.mjs`) with OUR compo
 - **Detected CVEs KPI looks (1 Dec 2026):** the pill offers only B2 · B3 · B4 · B9 · B10 (mini columns) · B11 (critical
   total + share bar) · B12 (waffle) · B13 (critical panel); the rest stay built (`VM_KPI_ALL`), and a stored hidden pick
   falls back to B9. Awaiting Zeni's pick.
+- **1 Dec 2026 (later, Zeni):** Vulnerabilities listing — tabs 20px above the toolbar; the Exploited CVEs count opens
+  `FixCvesPanel` (KEV | All pills + VmPickGrid); a **CVE ID** quick filter (`x_cveIds`, a LIST field registered in
+  `LIST_FIELDS` in TicketFilterBar — "is X" matches one item of a space-separated list; `QuickFilterDef.limit` caps a long
+  popup); Deployable Patches has checkboxes + a Deploy Patch bulk action; Manual Patches has no Priority (key V2).
+  CVE page — EPSS tile "Next 30 days · 99.93% Very high", "Score history", six axis dates ending **Today**; CVSS = six
+  metrics (Impact = C · I · A in one cell); **How to fix it H1 FINAL** (plain icon, rows "5 [Deploy Patch]" + endpoint
+  icon, everything aligned to the section titles); a CVE with no patch and no workaround reads **No fix available**
+  (summary + blue "View best practices" link → "Best practices" panel); VmPickGrid's Patch Availability pills show even
+  with one kind. **Listing row hover is `--grid-row-hover` (#FBFCFD)**, lighter than #F9FAFB so the ID pill and number
+  tint read on it. Priority column options for P0: https://claude.ai/artifact/9NmrmigD1r31ekCXpeT1wP (awaiting pick).
 - Not built from the reference: Scan Now, running a fix on the local computer (the link is view-only), History tab, Central server page.
 - Open with Zeni: "redirect to the listing page of that ID" was read as "open that record's page";   sidebar name/placement; whether this becomes a module version (NOT added to versions.json).
 

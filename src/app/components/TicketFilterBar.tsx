@@ -317,6 +317,7 @@ export function applyFilters(tickets: Ticket[], rules: FilterRule[]): Ticket[] {
         case 'is not':
           return !r.values.some((v) => val.toLowerCase() === v.toLowerCase());
         default:
+          if (LIST_FIELDS.has(r.field)) { const items = val.toLowerCase().split(/\s+/); return r.values.some((v) => items.includes(v.toLowerCase())); }
           return r.values.some((v) => val.toLowerCase() === v.toLowerCase());
       }
     }),
@@ -625,7 +626,13 @@ export interface QuickFilterDef {
   /** A THRESHOLD filter instead of a value list (Zeni, 19 Nov 2026 — scores): Less than / Greater
       than, preset lines and a custom number. `noun` names the records in the hint. `options` is unused. */
   threshold?: { presets: number[]; unit: string; noun: string };
+  /** A very long list (every CVE ID): draw at most this many rows; the search narrows the rest. */
+  limit?: number;
 }
+
+/** Fields whose value is a space-separated LIST (a patch's CVE IDs): "is X" matches when X is one of the items.
+ *  A page registers its own list field here (Vulnerability (New), 1 Dec 2026). */
+export const LIST_FIELDS = new Set<string>();
 
 const DEFAULT_QUICK: QuickFilterDef[] = [
   { field: 'assignedTo', icon: UserRound, tip: 'Filter by assignee', title: 'Assigned to', width: 232, row: 'avatar', youFirst: true, options: [YOU, ...ASSIGNEES].map((label) => ({ label })) },
@@ -869,10 +876,11 @@ function QuickFilters({ rules, setRules, filters = DEFAULT_QUICK }: { rules: Fil
             <div className="max-h-[320px] overflow-y-auto">
             {(() => {
               const query = q.trim().toLowerCase();
-              const shown = query ? f.options.filter((o) => o.label.toLowerCase().includes(query)) : f.options;
+              const all = query ? f.options.filter((o) => o.label.toLowerCase().includes(query)) : f.options;
+              const shown = f.limit ? all.slice(0, f.limit) : all;
               if (!shown.length)
                 return <div className="px-3 py-4 text-center text-[12px] text-[color:var(--detail-text-faint,#94A3B8)]">No match for “{q}”.</div>;
-              return shown.map((o, i) => {
+              return <>{shown.map((o, i) => {
               const on = valuesOf(f.field).includes(o.label);
               return (
                 <Fragment key={o.label}>
@@ -901,7 +909,9 @@ function QuickFilters({ rules, setRules, filters = DEFAULT_QUICK }: { rules: Fil
                   {f.youFirst && i === 0 && <div className="my-1 border-t border-[color:var(--detail-border-soft,#F1F5F9)]" />}
                 </Fragment>
               );
-              });
+              })}
+              {all.length > shown.length && <div className="px-3 pb-1 pt-2 text-[11px] text-[color:var(--detail-text-muted,#7B8FA5)]">Showing {shown.length} of {all.length.toLocaleString()}. Type to find the rest.</div>}
+              </>;
             })()}
             </div>
           </div>

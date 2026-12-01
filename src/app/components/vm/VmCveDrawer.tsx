@@ -77,8 +77,8 @@ export function VmCveDrawer(stack: StackProps) {
      joins them (under Risk indicators, beside Advisory details) — it leaves the right panel in O2. */
   const [ovVer, setOvVerS] = useState<'o1' | 'o2'>(() => { try { return localStorage.getItem('vmCveOverviewVer') === 'o2' ? 'o2' : 'o1'; } catch { return 'o1'; } });
   const setOvVer = (v: 'o1' | 'o2') => { setOvVerS(v); try { localStorage.setItem('vmCveOverviewVer', v); } catch { /* private mode */ } };
-  const [fixUi, setFixUiS] = useState<'h1' | 'h2' | 'h3' | 'h4'>(() => { try { return localStorage.getItem('vmHowToFixUi2') === 'h1' ? 'h1' : 'h4'; } catch { return 'h4'; } });
-  const setFixUi = (v: 'h1' | 'h4') => { setFixUiS(v); try { localStorage.setItem('vmHowToFixUi2', v); } catch { /* private mode */ } };
+  /* ⚠️ H1 (the sections) is FINAL (Zeni, 1 Dec 2026): the H1 | H2 pill is gone; H2–H4 stay built. */
+  const fixUi = 'h1' as 'h1' | 'h2' | 'h3' | 'h4';
   /* Affected Assets (by endpoint): Card | List, cards first — the product's Endpoint tab. */
   const [epView, setEpView] = useState<'card' | 'list'>('list');
   /* Affected Assets is two levels: a row opens the level under it (an endpoint's software, a
@@ -309,6 +309,11 @@ export function VmCveDrawer(stack: StackProps) {
   const remBtn = 'mt-2.5 inline-flex h-8 items-center gap-1 rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-3 text-[13px] font-medium text-[color:var(--detail-text,#364658)] transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)] hover:text-[color:var(--detail-accent,#3D8BD0)] disabled:cursor-not-allowed disabled:border-[color:var(--detail-border,#E5E7EB)] disabled:bg-[color:var(--detail-surface,#F9FAFB)] disabled:text-[color:var(--detail-text-faint,#98A2B3)]';
   const remHead = 'flex items-center gap-1.5 text-[13px] font-semibold leading-5 text-[color:var(--detail-text,#364658)]';
   const remRow = 'flex items-center justify-between gap-3 text-[12.5px] text-[color:var(--detail-text-secondary,#64748B)]';
+  /* the No fix link (a blue text link, not a button) and its name (Zeni, 1 Dec 2026) */
+  const remLink = 'mt-2 inline-flex items-center gap-0.5 text-[13px] font-medium text-[color:var(--page-link-color,#3D8BD0)] hover:underline';
+  const BEST = 'View best practices';
+  const noFixAtAll = rNone.eps > 0 && !rDeploy.patches && !rManual.patches && !rWork.eps;
+  const epCount = (n: number) => <Tooltip delayDuration={0}><TooltipTrigger asChild><span tabIndex={0} className="flex cursor-default items-center gap-1 tabular-nums text-[color:var(--detail-text,#364658)]"><Monitor size={13} className="text-[color:var(--detail-text-muted,#7B8FA5)]" />{n}</span></TooltipTrigger><TooltipContent side="left">{nEp(n)}</TooltipContent></Tooltip>;
   /* H2 / H3: what each kind of fix is, as one clickable item — the tag, the count, one line, where it opens. */
   const goPatches = (sub: 'deploy' | 'manual') => { setPSub(sub); setTab('patches'); };
   const fixItems = [
@@ -351,11 +356,10 @@ export function VmCveDrawer(stack: StackProps) {
       actions={<HeaderCopyButton linkIcon variant="link" value={`/vm-cves?open=${c.id}`} label="Copy CVE URL" />}
       panelTitle="CVE Properties"
       tabsRight={tab === 'overview' ? <span className="pill-track w-fit !h-7 !p-0.5" title="Overview: two versions">{([['o1', 'O1', 'With section headings'], ['o2', 'O2', 'Cards only, aligned']] as const).map(([v, l, t]) => <button key={v} type="button" title={t} aria-pressed={ovVer === v} onClick={() => setOvVer(v)} className="!h-6 !px-2 !text-[11px]">{l}</button>)}</span> : undefined}
-      panelExtra={c.hits.length > 0 ? <span className="pill-track ml-auto w-fit !h-7 !p-0.5" title="How to fix it: two looks">{([['h1', 'H1', 'Sections'], ['h4', 'H2', 'Cards']] as const).map(([v, l, t]) => <button key={v} type="button" title={t} aria-pressed={fixUi === v} onClick={() => setFixUi(v)} className="!h-6 !px-2 !text-[11px]">{l}</button>)}</span> : undefined}
       /* the How to fix it card's three looks, switched from beside the panel title (Zeni, 27 Nov 2026) */
       panel={<>
         {c.hits.length > 0 && (
-          <PropCard title="How to fix it" accent titleIcon={<Wrench size={15} />}>
+          <PropCard title={noFixAtAll ? 'No fix available' : 'How to fix it'} accent titleIcon={noFixAtAll ? <Ban size={16} className="text-[color:var(--detail-text,#364658)]" /> : <Wrench size={16} className="text-[color:var(--detail-text,#364658)]" />}>
             {(fixUi === 'h2' || fixUi === 'h4') && (
               <div className="space-y-2">
                 {fixItems.map((it) => (
@@ -381,35 +385,52 @@ export function VmCveDrawer(stack: StackProps) {
                 ); })}
               </div>
             )}
-            {fixUi === 'h1' && <div className="divide-y divide-[color:var(--detail-border-soft,#E8EEF4)] [&>div]:py-3.5 [&>div:first-child]:pt-0 [&>div:last-child]:pb-0">
+            {/* H1 (Zeni, 1 Dec 2026): every line under a section starts at its TITLE's left edge (not the icon's), a row
+                reads "5 [Deploy Patch]" with the endpoints as an icon + number on the right, and the buttons sit on the
+                same edge. A CVE with no fix anywhere is titled "No fix available": a summary and one blue link. */}
+            {fixUi === 'h1' && noFixAtAll && (
+              <div>
+                <p className="text-[12.5px] leading-[1.5] text-[color:var(--detail-text-secondary,#64748B)]">No vendor patch and no mitigation exist for this CVE yet.</p>
+                <dl className="mt-3 space-y-2 text-[12.5px]">
+                  {([['Endpoints exposed', <><Monitor size={13} className="text-[color:var(--detail-text-muted,#7B8FA5)]" />{rNone.eps}</>], ['Software affected', <><Package size={13} className="text-[color:var(--detail-text-muted,#7B8FA5)]" />{rNone.sw}</>], ...(exposedDays !== null ? [['Exposed for', `${exposedDays} day${exposedDays === 1 ? '' : 's'}`]] : []), ['Exploited in the wild', c.kev ? 'Yes' : 'No']] as [string, React.ReactNode][]).map(([k, val]) => (
+                    <div key={k} className="flex items-center justify-between gap-3"><dt className="text-[color:var(--detail-text-secondary,#64748B)]">{k}</dt><dd className="flex items-center gap-1.5 font-semibold tabular-nums text-[color:var(--detail-text,#364658)]">{val}</dd></div>
+                  ))}
+                </dl>
+                <button type="button" onClick={() => setSteps(true)} className={remLink}>{BEST}<ChevronRight size={14} /></button>
+              </div>
+            )}
+            {fixUi === 'h1' && !noFixAtAll && <div className="divide-y divide-[color:var(--detail-border-soft,#E8EEF4)] [&>div]:py-3.5 [&>div:first-child]:pt-0 [&>div:last-child]:pb-0">
               {(rDeploy.patches > 0 || rManual.patches > 0) && (
                 <div>
                   <div className={remHead}><ShieldCheck size={14} className="text-[color:var(--green-60,#16A34A)]" />Patch Availability</div>
-                  <div className="mt-2 space-y-1.5">
-                    {rDeploy.patches > 0 && <div className={remRow}><span className="flex items-center gap-1.5">{availTag('Deploy Patch')}<b className="font-semibold tabular-nums text-[color:var(--detail-text,#364658)]">{rDeploy.patches}</b> patch{rDeploy.patches === 1 ? '' : 'es'}</span><span>{nEp(rDeploy.eps)}</span></div>}
-                    {rManual.patches > 0 && <div className={remRow}><span className="flex items-center gap-1.5">{availTag('Manual Patch')}<b className="font-semibold tabular-nums text-[color:var(--detail-text,#364658)]">{rManual.patches}</b> patch{rManual.patches === 1 ? '' : 'es'}</span><span>{nEp(rManual.eps)}</span></div>}
+                  <div className="mt-2 space-y-1.5 pl-5">
+                    {rDeploy.patches > 0 && <div className={remRow}><span className="flex items-center gap-1.5"><b className="font-semibold tabular-nums text-[color:var(--detail-text,#364658)]">{rDeploy.patches}</b>{availTag('Deploy Patch')}</span>{epCount(rDeploy.eps)}</div>}
+                    {rManual.patches > 0 && <div className={remRow}><span className="flex items-center gap-1.5"><b className="font-semibold tabular-nums text-[color:var(--detail-text,#364658)]">{rManual.patches}</b>{availTag('Manual Patch')}</span>{epCount(rManual.eps)}</div>}
                   </div>
-                  <Tooltip delayDuration={0}><TooltipTrigger asChild><span className="inline-block">
+                  <div className="pl-5"><Tooltip delayDuration={0}><TooltipTrigger asChild><span className="inline-block">
                     <button type="button" disabled={tab === 'patches'} onClick={() => setTab('patches')} className={remBtn}>View patches<ChevronRight size={14} /></button>
-                  </span></TooltipTrigger>{tab === 'patches' && <TooltipContent side="bottom">You are on the Patches tab</TooltipContent>}</Tooltip>
+                  </span></TooltipTrigger>{tab === 'patches' && <TooltipContent side="bottom">You are on the Patches tab</TooltipContent>}</Tooltip></div>
                 </div>
               )}
               {rWork.eps > 0 && (
                 <div>
                   <div className={remHead}><ShieldAlert size={14} className="text-[color:var(--orange-50,#D97706)]" />Manual Workaround</div>
-                  <p className="mt-1.5 text-[12.5px] leading-[1.5] text-[color:var(--detail-text-secondary,#64748B)]">No patch yet for <b className="font-semibold text-[color:var(--detail-text,#364658)]">{rWork.sw}</b> software on {nEp(rWork.eps)}: apply its mitigation.</p>
-                  <Tooltip delayDuration={0}><TooltipTrigger asChild><span className="inline-block">
-                    <button type="button" disabled={onSoftware('Manual Workaround')} onClick={() => goSoftware('Manual Workaround')} className={remBtn}>View software<ChevronRight size={14} /></button>
-                  </span></TooltipTrigger>{onSoftware('Manual Workaround') && <TooltipContent side="bottom">You are on this software list</TooltipContent>}</Tooltip>
+                  <div className="pl-5">
+                    <p className="mt-1.5 text-[12.5px] leading-[1.5] text-[color:var(--detail-text-secondary,#64748B)]">No patch yet for <b className="font-semibold text-[color:var(--detail-text,#364658)]">{rWork.sw}</b> software on {nEp(rWork.eps)}: apply its mitigation.</p>
+                    <Tooltip delayDuration={0}><TooltipTrigger asChild><span className="inline-block">
+                      <button type="button" disabled={onSoftware('Manual Workaround')} onClick={() => goSoftware('Manual Workaround')} className={remBtn}>View software<ChevronRight size={14} /></button>
+                    </span></TooltipTrigger>{onSoftware('Manual Workaround') && <TooltipContent side="bottom">You are on this software list</TooltipContent>}</Tooltip>
+                  </div>
                 </div>
               )}
-              {/* ⚠️ Manual Workaround shows ONLY when some software has no patch (Zeni, 26 Nov 2026): a CVE whose
-                     software all has a patch never shows mitigation steps, even if the vendor lists some. */}
+              {/* ⚠️ Manual Workaround shows ONLY when some software has no patch (Zeni, 26 Nov 2026). */}
               {rNone.eps > 0 && (
                 <div>
                   <div className={remHead}><Ban size={14} className="text-[color:var(--detail-tag-danger-text,#DC2626)]" />No fix yet</div>
-                  <p className="mt-1.5 text-[12.5px] leading-[1.5] text-[color:var(--detail-text-secondary,#64748B)]">This vulnerability has no fix on {nEp(rNone.eps)}: no patch and no mitigation. Follow the common steps to lower the risk.</p>
-                  <button type="button" onClick={() => setSteps(true)} className={remBtn}>View steps<ChevronRight size={14} /></button>
+                  <div className="pl-5">
+                    <p className="mt-1.5 text-[12.5px] leading-[1.5] text-[color:var(--detail-text-secondary,#64748B)]">No patch and no mitigation on {nEp(rNone.eps)}.</p>
+                    <button type="button" onClick={() => setSteps(true)} className={remLink}>{BEST}<ChevronRight size={14} /></button>
+                  </div>
                 </div>
               )}
             </div>}
@@ -463,7 +484,7 @@ export function VmCveDrawer(stack: StackProps) {
           return (
             <VmSidePanel width={1040} title="Affected endpoints" sub={`${r.name} · ${r.eps} endpoint${r.eps === 1 ? '' : 's'} with ${c.id}`} onClose={() => setSwOpen(null)}>
               {stepper(i, swRows.length, (d) => setSwOpen(swRows[i + d].name))}
-              <VmPickGrid key={r.name} rows={r.xs} rowKey={(h) => h.id} what="endpoints" minW={880} avail={hitAvail} canDeploy={(h) => hitAvail(h) === 'Deploy Patch'}
+              <VmPickGrid key={r.name} rows={r.xs} rowKey={(h) => h.id} what="endpoints" minW={1000} avail={hitAvail} canDeploy={(h) => hitAvail(h) === 'Deploy Patch'}
                 onDeploy={(xs) => runBulk([xs], `${c.id} · ${r.name}`)}
                 fields={[{ label: 'ID', get: (h) => h.endpointId }, { label: 'Host Name', get: (h) => vmEndpoint(h.endpointId)?.name ?? '' }, { label: 'OS Name', get: (h) => vmEndpoint(h.endpointId)?.osName ?? '' }, { label: 'IP Address', get: (h) => vmEndpoint(h.endpointId)?.ip ?? '' }, { label: 'Installed', get: (h) => h.version || '' }, { label: 'Patch Availability', get: hitAvail }]}
                 cols={[
@@ -473,6 +494,7 @@ export function VmCveDrawer(stack: StackProps) {
                   { label: 'Installed', w: 'w-[130px]', cell: (h) => <span className={`block truncate text-[color:var(--detail-text-secondary,#64748B)] ${mono}`}>{h.version || '—'}</span> },
                   { label: 'Fixed In', w: 'w-[130px]', cell: (h) => fixedIn(h) },
                   { label: 'Discover Date', w: 'w-[130px]', cell: (h) => <span className={`block truncate text-[color:var(--detail-text-secondary,#64748B)]`}>{fmtDay(h.firstSeen)}</span> },
+                  { label: 'Patch Availability', w: 'w-[160px]', cell: (h) => availTag(hitAvail(h)) },
                 ]} />
             </VmSidePanel>
           );
@@ -505,7 +527,7 @@ export function VmCveDrawer(stack: StackProps) {
           </VmSidePanel>
         )}
         {steps && (
-          <VmSidePanel width={620} title={<>No fix yet<IdLink id={c.id} /></>} sub={`Common steps for ${nEp(rNone.eps)} with no patch and no mitigation`} onClose={() => setSteps(false)}>
+          <VmSidePanel width={620} title={<>Best practices<IdLink id={c.id} /></>} sub={`Lower the risk on ${nEp(rNone.eps)} until a patch or mitigation is published`} onClose={() => setSteps(false)}>
             <div className="p-5"><StepList steps={handSteps} /></div>
           </VmSidePanel>
         )}

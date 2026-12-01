@@ -968,6 +968,8 @@ html[data-palette='mono'] {
   --detail-border-soft: #ecf1f9;
   --border-color-hover: #cad3e2;
   --detail-surface: #f6f9fc;
+  /* listing row hover — a light shade so the ID pill and number tint read on it (Zeni, 1 Dec 2026) */
+  --grid-row-hover: #fbfcfd;
   --detail-segment-active-bg: #ecf1f9;
   --detail-pill-bg: #ecf1f9;
   --detail-pill-text: var(--primary);
@@ -1011,6 +1013,7 @@ html[data-palette='mono'][data-theme='dark-theme'] {
   --detail-border-soft: #172336;
   --border-color-hover: #485975;
   --detail-surface: #172336;
+  --grid-row-hover: #111c2c;
   --detail-segment-active-bg: #1d2a3e;
   --detail-pill-bg: #1d2a3e;
   --detail-tag-danger-bg: rgba(192, 57, 43, 0.24);

@@ -261,9 +261,7 @@ export function PropCard({ title, rows, children, icon = true, defaultOpen = tru
   return (
     <div className={`rounded-lg border ${accent ? 'border-[color:var(--detail-accent-border,#BFDBF5)] bg-[color:var(--page-background-color,#fff)]' : 'border-[color:var(--detail-border,#DFE5ED)]'}`}>
       <button type="button" onClick={() => setOpen((o) => !o)} className="flex w-full items-center justify-between rounded-lg p-4 text-left transition-colors hover:bg-[color:var(--detail-surface,#f9fafb)]/50">
-        <span className="flex items-center gap-2 text-[13px] font-semibold text-[color:var(--detail-text,#364658)]">{accent
-          ? <span className="flex size-7 flex-shrink-0 items-center justify-center rounded bg-[color:var(--detail-pill-bg,#EBF5FF)] text-[color:var(--detail-accent,#3D8BD0)]">{titleIcon}</span>
-          : titleIcon ?? (icon && <FileText size={16} className="text-[color:var(--detail-text,#364658)]" />)}{title}</span>
+        <span className="flex items-center gap-2 text-[13px] font-semibold text-[color:var(--detail-text,#364658)]">{/* the icon is plain on every card, the highlighted one too (Zeni, 1 Dec 2026) */}{titleIcon ?? (icon && <FileText size={16} className="text-[color:var(--detail-text,#364658)]" />)}{title}</span>
         <ChevronDown size={16} className={`text-[color:var(--detail-text-muted,#7B8FA5)] transition-transform ${isOpen ? 'rotate-180' : ''}`} />
       </button>
       {isOpen && (
@@ -617,7 +615,7 @@ export function VmPickGrid<T>({ rows, rowKey, cols, fields, avail, canDeploy, on
   return (
     <div className="pb-5">
       <div className="space-y-3 px-5 pb-3 pt-4">
-        {kinds.length > 1 && <ViewPills value={kind} onChange={(v) => { setKind(v); setSel([]); }} options={[{ value: 'all', label: 'All', n: rows.length }, ...kinds.map((k) => ({ value: k, label: k, n: rows.filter((r) => avail!(r) === k).length }))]} />}
+        {/* shown even with ONE kind, so every drawer offers the same filter (Zeni, 1 Dec 2026) */}{kinds.length > 0 && <ViewPills value={kind} onChange={(v) => { setKind(v); setSel([]); }} options={[{ value: 'all', label: 'All', n: rows.length }, ...kinds.map((k) => ({ value: k, label: k, n: rows.filter((r) => avail!(r) === k).length }))]} />}
         <ColumnFilterSearch rows={base} fields={fields} query={cf.query} onQuery={cf.setQuery} conditions={cf.conditions} onConditions={cf.setConditions} placeholder={placeholder} />
         {selectable && <DeployBulkBar count={sel.length} onClear={() => setSel([])} onDeploy={() => { onDeploy?.(rows.filter((r) => sel.includes(rowKey(r)))); setSel([]); }} />}
       </div>

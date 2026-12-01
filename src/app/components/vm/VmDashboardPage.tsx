@@ -68,7 +68,7 @@ export function VmDashboardPage({ onNavigate }: { onNavigate?: (page: string) =>
           <div className="flex items-center gap-3"><h1 className="text-[17px] font-semibold text-[color:var(--page-text-color,#1E293B)]">Vulnerability Dashboard</h1><div className="pill-track w-fit">{(["v1", "v2"] as const).map((v) => <button key={v} type="button" aria-pressed={ver === v} onClick={() => pick(v)}>{v.toUpperCase()}</button>)}</div></div>
           <span className="text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">All endpoints · vulnerability data updated {fmtStamp(VM_DATA_UPDATED)} ({ago(VM_DATA_UPDATED)})</span>
         </div>
-        {ver === "v2" ? <div className="min-h-0 flex-1 overflow-y-auto bg-[color:var(--detail-surface,#F6F8FB)]"><VmDashboardV2 onNavigate={onNavigate} /></div> : <div className="min-h-0 flex-1 overflow-y-auto bg-[color:var(--detail-surface,#F6F8FB)] pb-6 pt-4">
+        {ver === "v2" ? <div className="min-h-0 flex-1 overflow-y-auto bg-[color:var(--page-background-color,#fff)]"><VmDashboardV2 onNavigate={onNavigate} /></div> : <div className="min-h-0 flex-1 overflow-y-auto bg-[color:var(--detail-surface,#F6F8FB)] pb-6 pt-4">
           <StatsCardsRow
             rules={[]} onApplyFilter={() => {}} fit
             onCardClick={(c) => cards.find((x) => x.label === c.label)?.to()}
