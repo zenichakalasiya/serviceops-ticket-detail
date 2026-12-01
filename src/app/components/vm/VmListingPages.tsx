@@ -878,7 +878,7 @@ export function VmVulnerabilitiesPage({ onNavigate }: { onNavigate?: (page: stri
       /* every row here is deployable: tick and Deploy Patch in one deployment (Zeni, 1 Dec 2026) */
       bulkActions={[{ label: 'Deploy Patch', icon: <Wrench size={13} />, onClick: (ids) => deployPatches(ids.map((id) => vmFix(id)!).filter(Boolean)) }]}
       moreActions={[]} onOpenRow={(t) => open.fix(t.id)} onNavigate={onNavigate}
-      onRowAction={(t, a) => { if (a === 'exploited-cves') setCvesOf(t.id); }}
+      onRowAction={(t, a) => { if (a === 'exploited-cves') setCvesOf(t.id); else if (a === 'deploy-patch') { const f = vmFix(t.id); if (f) deployPatches([f]); } }}
     />
     {cvesOf && <FixCvesPanel fixId={cvesOf} onClose={() => setCvesOf(null)} />}
     </>

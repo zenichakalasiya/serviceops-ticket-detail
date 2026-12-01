@@ -1310,11 +1310,11 @@ export function VmEndpointDrawer(stack: StackProps) {
                   {dep && <DeployBulkBar count={sel.length} onClear={() => setPicked([])} onDeploy={() => { deployPatches(sel.map((r) => r.fix), ep.id, ep.name); setPicked([]); }} />}
                   <Paginated rows={list} perPage={25}>
                     {(page) => (
-                      <div className="overflow-x-auto"><table className={`w-full table-fixed ${dep ? 'min-w-[1010px]' : 'min-w-[860px]'}`}>
-                        <colgroup>{dep && <><col className="w-[44px]" /><col className="w-[110px]" /></>}<col /><col className="w-[150px]" /><col className="w-[70px]" /><col className="w-[100px]" /><col className="w-[170px]" />{!dep && <col className="w-[160px]" />}</colgroup>
+                      <div className="overflow-x-auto"><table className={`w-full table-fixed ${dep ? 'min-w-[1170px]' : 'min-w-[1010px]'}`}>
+                        <colgroup>{dep && <><col className="w-[44px]" /><col className="w-[110px]" /></>}<col /><col className="w-[150px]" /><col className="w-[70px]" /><col className="w-[100px]" /><col className="w-[170px]" /><col className="w-[160px]" /></colgroup>
                         <thead><tr className="border-b border-[color:var(--detail-border,#e5e7eb)]">
                           {dep && <th className="px-4 py-2.5"><input type="checkbox" aria-label="Select every patch shown" className={box} checked={allOn} ref={(el) => { if (el) el.indeterminate = !allOn && shownIds.some((id) => picked.includes(id)); }} onChange={() => setPicked((x) => (allOn ? x.filter((id) => !shownIds.includes(id)) : [...new Set([...x, ...shownIds])]))} /></th>}
-                          {[...(dep ? ['ID'] : []), 'Name', 'Category', 'CVEs', 'Max CVSS', 'Affects', ...(dep ? [] : ['Actions'])].map((h) => <th key={h} className={th}>{h}</th>)}
+                          {[...(dep ? ['ID'] : []), 'Name', 'Category', 'CVEs', 'Max CVSS', 'Affects', 'Actions'].map((h) => <th key={h} className={th}>{h}</th>)}
                         </tr></thead>
                         <tbody className="divide-y divide-[color:var(--detail-border,#e5e7eb)]">
                           {page.map(({ fix, hit }) => { const on = picked.includes(fix.id); return (
@@ -1327,7 +1327,7 @@ export function VmEndpointDrawer(stack: StackProps) {
                               <td className="px-4 py-3"><Cvss n={fix.maxCvss} /></td>
                               <td className={`${tdMuted} truncate`} title={hit.components.join(', ')}>{hit.components.join(', ')}</td>
                               {/* no Priority column; manual rows get their Manual Patch CTA (Zeni, 1 Dec 2026) */}
-                              {!dep && <td className="px-4 py-2"><FixAction fix={fix} endpointId={ep.id} /></td>}
+                              <td className="px-4 py-2" onClick={(ev) => ev.stopPropagation()}><FixAction fix={fix} endpointId={ep.id} picked={dep && on} /></td>
                             </tr>
                           ); })}
                         </tbody>

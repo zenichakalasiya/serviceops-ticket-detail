@@ -83,7 +83,8 @@ export const patchAvailability = (fix?: VmFix, hasMitigation?: boolean) => {
   return k === 'fix' ? 'Deploy Patch' : k === 'manual' ? 'Manual Patch' : (hasMitigation ?? fixWorkarounds(fix).length > 0) ? 'Manual Workaround' : 'No fix yet';
 };
 /* `picked` (Zeni, 26 Nov 2026): the row is ticked for the bulk Deploy Patch at the top right, so its own Deploy Patch is disabled. */
-export function FixAction({ fix, endpointId, after, onWorkload, picked }: { fix?: VmFix; endpointId?: string; after?: () => void; onWorkload?: () => void; picked?: boolean }) {
+export function FixAction({ fix, endpointId: epArg, after, onWorkload, picked }: { fix?: VmFix; /** one endpoint, or every endpoint the deployment should target */ endpointId?: string | string[]; after?: () => void; onWorkload?: () => void; picked?: boolean }) {
+  const endpointId = typeof epArg === 'string' ? epArg : undefined;
   const kind = fixActionOf(fix);
   const own = !onWorkload && fix && kind === 'none' && fixWorkarounds(fix).length > 0;
   if ((kind === 'none' || !fix) && (onWorkload || own)) {
@@ -101,8 +102,8 @@ export function FixAction({ fix, endpointId, after, onWorkload, picked }: { fix?
     );
   }
   return (
-    <button type="button" disabled={picked} title={picked ? 'Selected: deploy it with the Deploy Patch button at the top right' : 'Create a patch deployment for this fix (opens Patch Deployments)'} onClick={(e) => { e.stopPropagation(); if (!picked) fixWithDeployment(fix, endpointId); }}
-      className={`${base} bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] text-[color:var(--on-fill,#fff)] enabled:hover:bg-[color:var(--primary-button-hover-bg,#3478B5)] enabled:hover:[--on-fill:var(--primary-button-text,#fff)] disabled:cursor-not-allowed disabled:opacity-45`}><Wrench size={13} />Deploy Patch</button>
+    <button type="button" disabled={picked} title={picked ? 'Selected: deploy it with the Deploy Patch button at the top right' : 'Create a patch deployment for this fix (opens Patch Deployments)'} onClick={(e) => { e.stopPropagation(); if (!picked) deployPatches([fix], epArg); }}
+      className={`${base} border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text,#364658)] enabled:hover:border-[color:var(--detail-accent,#3D8BD0)] enabled:hover:text-[color:var(--detail-accent,#3D8BD0)] disabled:cursor-not-allowed disabled:opacity-45`}><Wrench size={13} />Deploy Patch</button>
   );
 }
 

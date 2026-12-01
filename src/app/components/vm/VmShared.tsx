@@ -6,6 +6,7 @@
  * Nothing here is new design: the shell is the Compliance detail page's, the side panel is the
  * "View rule results" panel's, the toolbar is ComplianceTabFilter. */
 import { useEffect, useRef, useState } from 'react';
+import { PrioBars } from './PrioBars';
 import { ColumnFilterSearch, useColumnFilter } from '../ColumnFilterSearch';
 import type { ColumnCondition, ColumnField } from '../ColumnFilterSearch';
 import { Paginated } from '../Paginated';
@@ -33,15 +34,9 @@ export function PrioPill({ p, short }: { p: Prio; short?: boolean }) {
     </span>
   );
 }
+/* Priority = the V6 signal bars everywhere in the module (Zeni, 1 Dec 2026) — see PrioBars. */
 export function PrioDot({ p }: { p: Prio }) {
-  /* P0 and P1 read as a tinted box, like a count; P2–P4 keep the dot (Zeni, 27 Nov 2026). */
-  if (p === 'P0' || p === 'P1') return <span className="inline-flex min-w-[32px] items-center justify-center whitespace-nowrap rounded-sm px-1.5 py-0.5 text-[12px] font-medium" style={{ backgroundColor: PRIO_TONE[p].bg, color: PRIO_TONE[p].text }} title={`${p} · ${PRIO_NAME[p]}`}>{p}</span>;
-  return (
-    <span className="inline-flex min-w-0 items-center gap-2" title={`${p} · ${PRIO_NAME[p]}`}>
-      <span className="size-2 flex-shrink-0 rounded-full" style={{ backgroundColor: PRIO_COLOR[p] }} />
-      <span className="truncate text-[13px] text-[color:var(--detail-text-secondary,#4A5568)]">{p}</span>
-    </span>
-  );
+  return <PrioBars p={p} title={`${p} · ${PRIO_NAME[p]}`} />;
 }
 export function SevDot({ s }: { s: string }) {
   const l = sevLabel(s);
@@ -259,7 +254,7 @@ export function PropCard({ title, rows, children, icon = true, defaultOpen = tru
   if (q && !titleHit && !shown.length) return null;
   const isOpen = open || !!q;
   return (
-    <div className={`rounded-lg border ${accent ? 'border-[color:var(--detail-accent-border,#BFDBF5)] bg-[color:var(--blue-05,#F3F8FE)]' : 'border-[color:var(--detail-border,#DFE5ED)]'}`}>
+    <div className={`rounded-lg border ${accent ? 'border-[color:var(--detail-accent-border,#BFDBF5)] bg-[color-mix(in_srgb,var(--blue-05,#F3F8FE)_50%,var(--page-background-color,#fff))]' : 'border-[color:var(--detail-border,#DFE5ED)]'}`}>
       <button type="button" onClick={() => setOpen((o) => !o)} className="flex w-full items-center justify-between rounded-lg p-4 text-left transition-colors hover:bg-[color:var(--detail-surface,#f9fafb)]/50">
         <span className="flex items-center gap-2 text-[13px] font-semibold text-[color:var(--detail-text,#364658)]">{/* the icon is plain on every card, the highlighted one too (Zeni, 1 Dec 2026) */}{titleIcon ?? (icon && <FileText size={16} className="text-[color:var(--detail-text,#364658)]" />)}{title}</span>
         <ChevronDown size={16} className={`text-[color:var(--detail-text-muted,#7B8FA5)] transition-transform ${isOpen ? 'rotate-180' : ''}`} />

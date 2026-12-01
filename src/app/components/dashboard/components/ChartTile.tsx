@@ -424,7 +424,7 @@ export function ChartTile({
         type: 'group', id: 'donut-total', left: 'center', top: 'middle', silent: true,
         children: [
           { type: 'text', left: 'center', top: -15, style: { text: String(trueTotal), fill: t.ink, font: '700 26px ' + t.font, textAlign: 'center' } },
-          { type: 'text', left: 'center', top: 16, style: { text: 'Total', fill: t.muted, font: '500 12px ' + t.font, textAlign: 'center' } },
+          { type: 'text', left: 'center', top: 16, style: { text: 'Total', fill: t.ink2, font: '500 12px ' + t.font, textAlign: 'center' } },
         ],
       };
       return {

@@ -618,11 +618,11 @@ export function VmCveDrawer(stack: StackProps) {
               : (
                 <>
                 <DeployBulkBar count={sel.length} onClear={() => setPicked([])} onDeploy={() => { deployPatches(sel.map((p) => p.fix), undefined, c.id); setPicked([]); }} />
-                <div className="overflow-x-auto"><table className="w-full min-w-[880px] table-fixed">
-                  <colgroup><col className="w-[44px]" /><col className="w-[110px]" /><col /><col className="w-[170px]" /><col className="w-[150px]" /><col className="w-[110px]" /></colgroup>
+                <div className="overflow-x-auto"><table className="w-full min-w-[1040px] table-fixed">
+                  <colgroup><col className="w-[44px]" /><col className="w-[110px]" /><col /><col className="w-[170px]" /><col className="w-[150px]" /><col className="w-[110px]" /><col className="w-[160px]" /></colgroup>
                   <thead><tr className="border-b border-[color:var(--detail-border,#e5e7eb)]">
                     <th className="px-4 py-2.5"><input type="checkbox" aria-label="Select every deployable patch" className={box} checked={allOn} ref={(el) => { if (el) el.indeterminate = sel.length > 0 && !allOn; }} onChange={() => setPicked(allOn ? [] : can.map((p) => p.fix.id))} /></th>
-                    {['ID', 'Name', 'Category', 'Fixed In', 'Endpoints'].map((h) => <th key={h} className={th}>{h}</th>)}
+                    {['ID', 'Name', 'Category', 'Fixed In', 'Endpoints', 'Actions'].map((h) => <th key={h} className={th}>{h}</th>)}
                   </tr></thead>
                   <tbody className="divide-y divide-[color:var(--detail-border,#e5e7eb)]">
                     {can.map((p) => { const on = picked.includes(p.fix.id); return (
@@ -633,6 +633,8 @@ export function VmCveDrawer(stack: StackProps) {
                         <td className={tdMuted}>{FIX_CATEGORY[p.fix.kind]}</td>
                         <td className={`${tdMuted} truncate ${mono}`} title={fixedIn(p)}>{fixedIn(p) || '—'}</td>
                         <td className="px-4 py-2"><NumLink n={p.eps.size} title="Show these endpoints" onClick={() => setEpList(p.fix.title)} /></td>
+                        {/* the row's own Deploy Patch (Zeni, 1 Dec 2026), on this CVE's endpoints; ticked rows go through the bulk bar */}
+                        <td className="px-4 py-2"><FixAction fix={p.fix} endpointId={[...p.eps]} picked={on} /></td>
                       </tr>
                     ); })}
                   </tbody>

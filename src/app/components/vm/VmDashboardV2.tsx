@@ -34,6 +34,7 @@ import { DataTable } from '../dashboard/components/DataTable';
 import { Tooltip, TooltipContent, TooltipTrigger } from '../ui/tooltip';
 import { resolveCssColor, useAppPalette, useAppTheme } from '../appTheme';
 import { useVmOpen } from './VmCveParts';
+import { PrioBars } from './PrioBars';
 import {
   cveFixWord, EPSS_BANDS, epssBand, isExploitedWild, isZeroDay, PRIO_COLOR, PRIO_HINT, PRIO_ORDER, PRIOS,
   pubAge, PUB_AGE_BANDS, sevLabel, VM_CVES, VM_ENDPOINTS, VM_FIXES, VM_NOW, VM_PATCHES,
@@ -99,6 +100,8 @@ const tip = (t: ReturnType<typeof useTokens>) => ({
   extraCssText: 'box-shadow: 0 8px 28px rgba(27,28,46,.18); border-radius: 4px;', textStyle: { color: t.ink2, fontSize: 12, fontFamily: t.font },
 });
 const col = (c: string) => resolveCssColor(c) || c;
+/* axis dates and counts: the secondary text colour, so they read on the card (they were blending in — Zeni, 1 Dec 2026) */
+const AXIS = resolveCssColor('var(--detail-text-secondary,#64748B)') || '#64748B';
 function EChart({ option, height, onClick }: { option: any; height: number; onClick?: (p: any) => void }) {
   const el = useRef<HTMLDivElement>(null);
   const inst = useRef<any>(null);
@@ -160,10 +163,17 @@ export function VmDashboardV2({ onNavigate }: { onNavigate?: (page: string) => v
     const paths = FIX_PATHS.map((p) => C.filter((c) => cveFixPath(c) === p).length);
     const ageAll = [...PUB_AGE_BANDS, 'Unknown'].map((b) => C.filter((c) => pubAge(c) === b).length);
     const manual = VM_FIXES.filter((f) => f.kind === 'upgrade');
+    /* Most Vulnerable Software (Zeni, 1 Dec 2026): each program's CVEs and the endpoints it is on */
+    const swMap = new Map<string, { cves: Set<string>; eps: Set<string> }>();
+    for (const c of C) for (const h of c.hits) { const r = swMap.get(h.component) ?? { cves: new Set<string>(), eps: new Set<string>() }; r.cves.add(c.id); r.eps.add(h.endpointId); swMap.set(h.component, r); }
+    const swTop = [...swMap.entries()].map(([name, r]) => ({ name, cves: r.cves.size, eps: r.eps.size })).sort((a, b) => b.cves - a.cves || b.eps - a.eps).slice(0, 20);
+    /* Vulnerability Age Matrix: how long each CVE has been public (rows) × priority (columns) */
+    const AGE_ROWS = [...PUB_AGE_BANDS, 'Unknown'];
+    const ageMatrix = Object.fromEntries(AGE_ROWS.map((b) => [b, PRIOS.map((p) => C.filter((c) => c.priority === p && (pubAge(c) || 'Unknown') === b).length)])) as Record<string, number[]>;
     const topPatches = [...VM_PATCHES].sort((a, b) => b.exploited.length - a.exploited.length || PRIO_ORDER[a.priority] - PRIO_ORDER[b.priority] || b.cves.length - a.cves.length).slice(0, 6);
     const scatter = C.filter((c) => c.cvss > 0 && c.epss >= 0.0005 && c.priority !== 'P4');
     return {
-      C, E, byP, wild, zd, kev, xp, noFix, perDayKey, sev, paths, ageAll, manual, topPatches, matrix, fixWord, software, days, dayKeys, stale, osOf, fixes, first, scatter,
+      swTop, ageMatrix, AGE_ROWS, C, E, byP, wild, zd, kev, xp, noFix, perDayKey, sev, paths, ageAll, manual, topPatches, matrix, fixWord, software, days, dayKeys, stale, osOf, fixes, first, scatter,
       findings: E.reduce((n, e) => n + e.total, 0),
       atRisk: E.filter((e) => e.kev || e.zeroDays).length,
       exploitedCleared: new Set(VM_PATCHES.flatMap((f) => f.exploited)).size,
@@ -211,8 +221,8 @@ export function VmDashboardV2({ onNavigate }: { onNavigate?: (page: string) => v
     return {
       tooltip: { ...tip(t), trigger: 'axis' },
       grid: { left: 6, right: 16, top: 14, bottom: 4, containLabel: true },
-      xAxis: { type: 'category', boundaryGap: false, data: days.map(fmt), axisLine: { show: false }, axisTick: { show: false }, axisLabel: { color: t.muted, fontSize: 11 } },
-      yAxis: { type: 'value', axisLine: { show: false }, axisTick: { show: false }, axisLabel: { color: t.muted, fontSize: 11 }, splitLine: { lineStyle: { color: t.border, type: 'dashed', opacity: 0.7 } } },
+      xAxis: { type: 'category', boundaryGap: false, data: days.map(fmt), axisLine: { show: false }, axisTick: { show: false }, axisLabel: { color: AXIS, fontSize: 11 } },
+      yAxis: { type: 'value', axisLine: { show: false }, axisTick: { show: false }, axisLabel: { color: AXIS, fontSize: 11 }, splitLine: { lineStyle: { color: t.border, type: 'dashed', opacity: 0.7 } } },
       series: sel.map((x) => { let run = before(x.k); return {
         name: x.name, type: 'line', smooth: 0.25, symbol: 'circle', symbolSize: 5, showSymbol: rangeDays <= 31, lineStyle: { width: 2, color: x.c }, itemStyle: { color: x.c },
         areaStyle: { color: x.c, opacity: sel.length > 1 ? 0.06 : 0.14 },
@@ -229,7 +239,7 @@ export function VmDashboardV2({ onNavigate }: { onNavigate?: (page: string) => v
       option: {
         tooltip: { ...tip(t), trigger: 'axis', axisPointer: { type: 'shadow' }, formatter: (ps: any[]) => { const e = eps[ps[0].dataIndex]; return `<b style="color:${t.ink}">${e.name}</b> · ${e.id}<br/>${ps.map((p) => `${p.marker}${p.seriesName}: <b>${p.value}</b>`).join('<br/>')}<br/><span style="color:${t.muted}">${e.total.toLocaleString()} vulnerabilities in all</span>`; } },
         grid: { left: 6, right: 40, top: 6, bottom: 4, containLabel: true },
-        xAxis: { type: 'value', axisLine: { show: false }, axisTick: { show: false }, axisLabel: { color: t.muted, fontSize: 11 }, splitLine: { lineStyle: { color: t.border, type: 'dashed', opacity: 0.7 } } },
+        xAxis: { type: 'value', axisLine: { show: false }, axisTick: { show: false }, axisLabel: { color: AXIS, fontSize: 11 }, splitLine: { lineStyle: { color: t.border, type: 'dashed', opacity: 0.7 } } },
         yAxis: { type: 'category', inverse: true, data: eps.map((e) => e.name), axisLine: { show: false }, axisTick: { show: false }, axisLabel: { color: t.ink2, fontSize: 11.5, width: 150, overflow: 'truncate' } },
         series: (['P0', 'P1', 'P2'] as Prio[]).map((p, i) => ({
           name: p, type: 'bar', stack: 'risk', barMaxWidth: 16, data: eps.map((e) => e.byPriority[p]), itemStyle: { color: col(PRIO_COLOR[p]), borderRadius: i === 2 ? [0, 3, 3, 0] : 0 },
@@ -239,14 +249,20 @@ export function VmDashboardV2({ onNavigate }: { onNavigate?: (page: string) => v
     };
   }, [t.ink]);
 
+  /* ONE accent, the product blue, in shades (Zeni, 1 Dec 2026): size = how many CVEs the software carries, shade = how
+     many endpoints it is on (darker = more widespread). No priority colours. */
+  /* the palette's Purple ramp, 20 → 90 (Zeni, 1 Dec 2026) */
+  const SW_SHADES = ['#E6CCFF', '#D9B3FF', '#CC99FF', '#B366FF', '#A64DFF', '#8033CC', '#6626A6'];
+  const epMax = Math.max(1, ...d.swTop.map((x) => x.eps));
+  const swShade = (n: number) => SW_SHADES[Math.min(SW_SHADES.length - 1, Math.floor((n / epMax) * (SW_SHADES.length - 1) + 0.0001))];
   const treemap = useMemo(() => ({
-    tooltip: { ...tip(t), formatter: (p: any) => `<b style="color:${t.ink}">${p.name}</b><br/>${p.value.toLocaleString()} CVEs · worst ${p.data.top} (${PRIO_HINT[p.data.top as Prio]})` },
+    tooltip: { ...tip(t), formatter: (p: any) => `<b style="color:${t.ink}">${p.name}</b><br/>on <b>${p.data.eps}</b> endpoint${p.data.eps === 1 ? '' : 's'} · ${p.value.toLocaleString()} CVEs` },
     series: [{
       type: 'treemap', roam: false, nodeClick: false, breadcrumb: { show: false }, left: 0, right: 0, top: 0, bottom: 0,
       itemStyle: { borderColor: t.surface, borderWidth: 2, gapWidth: 2 },
-      label: { show: true, color: '#fff', fontSize: 11.5, fontFamily: t.font, formatter: (p: any) => `${p.name}\n{n|${p.value.toLocaleString()}}`, rich: { n: { fontSize: 12, fontWeight: 600, color: '#fff', lineHeight: 18 } }, overflow: 'truncate' },
+      label: { show: true, fontSize: 11.5, fontFamily: t.font, overflow: 'truncate', formatter: (p: any) => `${p.name}\n{n|${p.data.eps} endpoint${p.data.eps === 1 ? '' : 's'}}`, rich: { n: { fontSize: 12, fontWeight: 600, lineHeight: 18 } } },
       upperLabel: { show: false },
-      data: d.software.map(([name, r]) => ({ name, value: r.n, top: r.top, itemStyle: { color: col(PRIO_COLOR[r.top]) } })),
+      data: d.swTop.map((x) => { const c = swShade(x.eps), dark = SW_SHADES.indexOf(c) >= 3; return { name: x.name, value: x.cves, eps: x.eps, itemStyle: { color: c }, label: { color: dark ? '#fff' : '#402060', rich: { n: { color: dark ? '#fff' : '#402060' } } } }; }),
     }],
   }), [t.ink]);
 
@@ -262,6 +278,8 @@ export function VmDashboardV2({ onNavigate }: { onNavigate?: (page: string) => v
     })),
   }), [t.ink]);
 
+  const aMax = Math.max(1, ...Object.values(d.ageMatrix).flat());
+  const aShade = (n: number) => (n ? 0.08 + 0.82 * (Math.log(n + 1) / Math.log(aMax + 1)) : 0);
   /* ── Matrix shading: one hue, stronger with the count (log), critical-high corner reads hottest ── */
   const mMax = Math.max(1, ...Object.values(d.matrix).flat());
   const shade = (n: number) => (n ? 0.08 + 0.82 * (Math.log(n + 1) / Math.log(mMax + 1)) : 0);
@@ -283,7 +301,7 @@ export function VmDashboardV2({ onNavigate }: { onNavigate?: (page: string) => v
       const act = value.startsWith('CVE-') ? () => open.cve(value) : value.startsWith('PCH-') ? () => open.fix(value) : () => open.endpoint(value);
       return <button type="button" onClick={act} className="whitespace-nowrap rounded bg-[color:var(--detail-pill-bg,#e8f4fd)] px-2 py-0.5 text-[12px] font-semibold text-[color:var(--page-link-color,#3D8BD0)] hover:underline">{value}</button>;
     }
-    if (typeof value === 'string' && /^P[0-4]$/.test(value)) return <span className="inline-flex items-center gap-1.5"><span className="size-2 rounded-full" style={{ backgroundColor: PRIO_COLOR[value as Prio] }} />{value}</span>;
+    if (typeof value === 'string' && /^P[0-4]$/.test(value)) return <PrioBars p={value} />;
     return value;
   };
 
@@ -318,64 +336,7 @@ export function VmDashboardV2({ onNavigate }: { onNavigate?: (page: string) => v
         </Widget>
         </div>
 
-        {/* R1 · risk, two-thirds + one-third */}
-        <Widget title="Risk Matrix: Severity × Likelihood" span={8} height={H_WIDE} info="Rows are CVSS severity (how bad), columns are EPSS (how likely to be exploited in 30 days). The top-left corner is where to start. Click a cell to open those CVEs.">
-          <div className="flex flex-1 flex-col justify-center">
-            <div className="grid gap-[3px]" style={{ gridTemplateColumns: '88px repeat(5, minmax(0,1fr))' }}>
-              <span />
-              {EPSS_SHORT.map((h) => <span key={h} className="pb-1 text-center text-[11px] text-[color:var(--detail-text-muted,#7B8FA5)]">EPSS {h}</span>)}
-              {SEVS.map((s) => (
-                <div key={s} className="contents">
-                  <span className="flex items-center gap-1.5 text-[12px] text-[color:var(--detail-text,#364658)]"><span className="size-2 rounded-full" style={{ backgroundColor: SEV_COLOR[s] }} />{s}</span>
-                  {d.matrix[s].map((n, i) => {
-                    const a = shade(n), hot = a > 0.55;
-                    return (
-                      <button key={i} type="button" disabled={!n} title={`${s} severity, EPSS ${EPSS_SHORT[i]}: ${n.toLocaleString()} CVEs`} onClick={cves([sevRule(s), epssRule(i)])}
-                        className="h-[38px] rounded-[4px] text-[12px] font-semibold tabular-nums transition-shadow enabled:hover:shadow-[0_0_0_1.5px_var(--detail-accent,#3D8BD0)] disabled:cursor-default"
-                        style={{ backgroundColor: n ? `rgba(220,38,38,${a.toFixed(2)})` : 'var(--detail-surface,#F5F7FA)', color: n ? (hot ? '#fff' : 'var(--detail-text,#364658)') : 'var(--detail-text-faint,#B6C0CC)' }}>
-                        {n ? n.toLocaleString() : '—'}
-                      </button>
-                    );
-                  })}
-                </div>
-              ))}
-            </div>
-          </div>
-        </Widget>
-        <Widget title="Threat Signals" span={4} height={H_WIDE} info="Evidence that a CVE is being, or is about to be, exploited. One CVE can carry several signals.">
-          <div className="flex flex-1 flex-col justify-center gap-1.5">
-            {signals.map((s) => (
-              <button key={s.label} type="button" title={s.tip} onClick={cves(s.rules)} className="group -mx-2 flex flex-col gap-1 rounded px-2 py-1.5 text-left transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]">
-                <span className="flex items-baseline text-[12.5px]">
-                  <span className="text-[color:var(--detail-text,#364658)] group-hover:text-[color:var(--page-link-color,#3D8BD0)]">{s.label}</span>
-                  <b className="ml-auto font-semibold tabular-nums" style={{ color: s.c }}>{s.n.toLocaleString()}</b>
-                </span>
-                <span className="h-1.5 overflow-hidden rounded-full bg-[color:var(--detail-segment-active-bg,#EEF2F6)]"><span className="block h-full rounded-full" style={{ width: `${Math.max(2, (s.n / sigMax) * 100)}%`, backgroundColor: s.c }} /></span>
-              </button>
-            ))}
-          </div>
-        </Widget>
-
-        {/* R2 · endpoint lens, two-thirds + one-third */}
-        <Widget title="Endpoints Most at Risk" span={8} height={H_WIDE} info="Each endpoint's high-risk CVEs (P0 zero-day, P1 exploited, P2 likely exploited), worst first. Click a bar to open that endpoint." extra={legend((['P0', 'P1', 'P2'] as Prio[]).map((p) => ({ label: p, c: PRIO_COLOR[p] })))}>
-          <EChart option={epRisk.option} height={280} onClick={(p) => { const e = epRisk.eps[p.dataIndex]; if (e) open.endpoint(e.id); }} />
-        </Widget>
-        <Widget title="Endpoints by OS" span={4} height={H_WIDE} info="Scanned endpoints by OS platform, and how fresh their last scan is.">
-          <ChartTile chart={osDonut} height={226} onPick={(l: string) => go('vm-endpoints', [is('x_os', l)])} />
-          <button type="button" onClick={() => go('vm-endpoints', [is('x_stale', 'Yes')])} className="mt-2 flex w-full items-center justify-between gap-3 rounded-md bg-[color:var(--detail-surface,#F5F7FA)] px-3 py-2 text-left text-[12px] hover:bg-[color:var(--detail-segment-active-bg,#EEF2F6)]">
-            <span className="text-[color:var(--detail-text-secondary,#64748B)]">Not scanned in the last 7 days</span>
-            <b className="font-semibold tabular-nums" style={{ color: d.stale.length ? AMBER : GREEN }}>{d.stale.length} of {d.E.length}</b>
-          </button>
-        </Widget>
-
-        {/* R3 · software + how CVEs get fixed, two-thirds + one-third */}
-        <Widget title="Most Vulnerable Software" span={8} height={340} info="The software carrying the most CVEs. Size is the CVE count, colour is its worst priority. Click a block to open its CVEs." extra={legend(PRIOS.map((p) => ({ label: p, c: PRIO_COLOR[p] })))}>
-          <EChart option={treemap} height={290} onClick={(p) => p.name && go('vm-cves', [{ field: 'x_software', condition: 'contains', values: [p.name] }])} />
-        </Widget>
-        <Widget title="Fix Availability" span={4} height={340} info="How each CVE gets fixed: a patch the product can deploy, a manual upgrade, or nothing yet.">
-          {donut(fixDonut, (l) => go('vm-cves', [is('x_fixPath', l)]))}
-        </Widget>
-        {/* R4 · the trend, full width */}
+        {/* R1 · the trend, full width */}
         <Widget title="Open CVEs Over Time" span={12} height={340} info="Running total of CVEs found on the endpoints, by the day they were first found. Tick a series on the right to draw it."
           extra={<span className="flex items-center gap-2"><span className="text-[12px] text-[color:var(--detail-text-secondary,#64748B)]">{rangeLabel}</span>
             <button ref={dfBtn} type="button" title={`Date range: ${rangeLabel}`} className={`ti df-btn ${dfRect || rangeLabel !== 'Last 30 days' ? 'on' : ''}`} onClick={(e) => { e.stopPropagation(); setDfRect(dfRect ? null : rectOf(dfBtn.current!)); }}><Icon name="calendar" size={13} /></button></span>}>
@@ -396,22 +357,55 @@ export function VmDashboardV2({ onNavigate }: { onNavigate?: (page: string) => v
             </div>
           </div>
         </Widget>
-
-        {/* R5 · CVE lens, two equal */}
-        <Widget title="CVEs by Priority" span={6} height={H_DONUT} info="P0 zero-day · P1 exploited · P2 EPSS 10%+ · P3 CVSS 7+ · P4 the rest. Click a slice to open those CVEs.">
-          {donut(prioDonut, (p) => go('vm-cves', [is('x_prio', p)]))}
+        {/* R3 · Vulnerability Age Matrix (2/3) + Fix Availability (1/3): rows = days since the CVE went public, columns = priority */}
+        <Widget title="Vulnerability Age Matrix: Age × Priority" span={8} height={H_WIDE} info="Rows are how long each CVE has been public; columns are its priority. Old, high-priority CVEs (top-left) have been open the longest. Click a cell to open those CVEs.">
+          <div className="flex flex-1 flex-col justify-center">
+            <div className="grid gap-[3px]" style={{ gridTemplateColumns: '120px repeat(5, minmax(0,1fr))' }}>
+              <span />
+              {PRIOS.map((p) => <span key={p} className="pb-1 text-center text-[12px] font-medium text-[color:var(--detail-text-secondary,#64748B)]">{p}</span>)}
+              {d.AGE_ROWS.map((band) => (
+                <div key={band} className="contents">
+                  <span className="flex items-center text-[12px] text-[color:var(--detail-text,#364658)]">{band}</span>
+                  {d.ageMatrix[band].map((n, i) => {
+                    const a = aShade(n), hot = a > 0.55;
+                    return (
+                      <button key={i} type="button" disabled={!n} title={`${PRIOS[i]}, public ${band.toLowerCase()}: ${n.toLocaleString()} CVEs`} onClick={cves([is('x_prio', PRIOS[i]), is('x_pubAge', band)])}
+                        className="h-[38px] rounded-[4px] text-[12px] font-semibold tabular-nums transition-shadow enabled:hover:shadow-[0_0_0_1.5px_var(--detail-accent,#3D8BD0)] disabled:cursor-default"
+                        style={{ backgroundColor: n ? `rgba(220,38,38,${a.toFixed(2)})` : 'var(--detail-surface,#F5F7FA)', color: n ? (hot ? '#fff' : 'var(--detail-text,#364658)') : 'var(--detail-text-faint,#B6C0CC)' }}>
+                        {n ? n.toLocaleString() : '—'}
+                      </button>
+                    );
+                  })}
+                </div>
+              ))}
+            </div>
+          </div>
         </Widget>
-        <Widget title="Vulnerability Type" span={6} height={H_DONUT} info="Where the CVEs sit: the operating system, installed software, or both.">
+        <Widget title="Fix Availability" span={4} height={H_WIDE} info="How each CVE gets fixed: a patch the product can deploy, a manual upgrade, or nothing yet.">
+          {donut(fixDonut, (l) => go('vm-cves', [is('x_fixPath', l)]))}
+        </Widget>
+
+        {/* R4 · endpoints, two-thirds + one-third */}
+        <Widget title="Endpoints Most at Risk" span={8} height={H_WIDE} info="Each endpoint's high-risk CVEs (P0 zero-day, P1 exploited, P2 likely exploited), worst first. Click a bar to open that endpoint." extra={legend((['P0', 'P1', 'P2'] as Prio[]).map((p) => ({ label: p, c: PRIO_COLOR[p] })))}>
+          <EChart option={epRisk.option} height={280} onClick={(p) => { const e = epRisk.eps[p.dataIndex]; if (e) open.endpoint(e.id); }} />
+        </Widget>
+        <Widget title="Endpoints by OS" span={4} height={H_WIDE} info="Scanned endpoints by OS platform, and how fresh their last scan is.">
+          <ChartTile chart={osDonut} height={226} onPick={(l: string) => go('vm-endpoints', [is('x_os', l)])} />
+          <button type="button" onClick={() => go('vm-endpoints', [is('x_stale', 'Yes')])} className="mt-2 flex w-full items-center justify-between gap-3 rounded-md bg-[color:var(--detail-surface,#F5F7FA)] px-3 py-2 text-left text-[12px] hover:bg-[color:var(--detail-segment-active-bg,#EEF2F6)]">
+            <span className="text-[color:var(--detail-text-secondary,#64748B)]">Not scanned in the last 7 days</span>
+            <b className="font-semibold tabular-nums" style={{ color: d.stale.length ? AMBER : GREEN }}>{d.stale.length} of {d.E.length}</b>
+          </button>
+        </Widget>
+
+        {/* R5 · software, two-thirds + one-third */}
+        <Widget title="Most Vulnerable Software" span={8} height={340} info="The software carrying the most CVEs. Size is its CVE count, shade is how many endpoints it is on (darker = on more endpoints). Click a block to open its CVEs." extra={<span className="inline-flex items-center gap-1.5 px-1 pt-1 text-[11.5px] text-[color:var(--detail-text-secondary,#64748B)]">Fewer<span className="inline-flex">{SW_SHADES.map((c) => <span key={c} className="h-2 w-3" style={{ backgroundColor: c }} />)}</span>More endpoints</span>}>
+          <EChart option={treemap} height={290} onClick={(p) => p.name && go('vm-cves', [{ field: 'x_software', condition: 'contains', values: [p.name] }])} />
+        </Widget>
+        <Widget title="Vulnerability Type" span={4} height={340} info="Where the CVEs sit: the operating system, installed software, or both.">
           {donut(typeDonut, (l) => go('vm-cves', [is('x_vulnType', l)]))}
         </Widget>
-        {/* R6 · fix progress, two equal */}
-        <Widget title="Remediation Status" span={6} height={H_DONUT} info="Patches by type, and whether a published patch deployment already carries them.">
-          {donut(remDonut, () => go('vm-vulnerabilities'))}
-        </Widget>
-        <Widget title="CVE Age" span={6} height={H_DONUT} info="How long each CVE has been public. Unknown: no publish date in the scan.">
-          {donut(ageDonut, (l) => go('vm-cves', [is('x_pubAge', l)]))}
-        </Widget>
-        {/* R7 · action lists, two equal tables */}
+
+        {/* R6 · action lists, two equal tables */}
         <Widget title="Top CVEs to Fix" span={6} flush info="Highest priority first, then the most endpoints, then the highest EPSS. Click an ID to open it.">
           <DataTable columns={['CVE', 'Priority', 'CVSS', 'EPSS', 'Endpoints']} slotCell={cell}
             rows={d.first.slice(0, 6).map((c) => [c.id, c.priority, c.cvss || '—', c.epss ? `${(c.epss * 100).toFixed(1)}%` : '—', c.endpoints])} />

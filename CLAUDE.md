@@ -3943,6 +3943,22 @@ at `http://10.20.40.92:8088` (key in `scripts/build-vm-data.mjs`) with OUR compo
   no CVEs by Severity, no CVSS × EPSS scatter; order = KPIs · Risk Matrix | Threat Signals · Endpoints Most at Risk |
   Endpoints by OS · Most Vulnerable Software | Fix Availability · Open CVEs Over Time (the dashboard's calendar icon +
   TimeRangePopover, measured from VM_NOW) · Priority | Type · Remediation Status | CVE Age · the two tables.
+- **1 Dec 2026 (night, Zeni) — supersedes the dashboard order above.**
+  - **Priority = V6 signal bars everywhere in the module** (`vm/PrioBars.tsx`, no vmData import so TicketTable can use
+    it): four bars, P0 all four red + bold red code, P1 three, P2 two orange, P3 one grey, P4 none. `PrioDot` and the
+    `x_prio` cell both render it.
+  - **Deploy Patch CTA in every deployable-patches grid** (Vulnerabilities listing `x_deployAction` column + row action
+    `deploy-patch`; CVE › Patches › Deployable targets that CVE's endpoints; Endpoint › Patches › Deployable) — SAME
+    secondary look as Manual Patch (white, grey border, wrench). A ticked row's button is disabled (bulk bar takes it).
+    `FixAction endpointId` accepts a string or an array.
+  - Vulnerabilities: Exploited CVEs = `NumLink tone="danger"` (red, dotted underline; light red pill + arrow on hover);
+    **Total CVEs** replaced Non Exploited CVEs (that one is now an optional column; key V6).
+  - How to fix it card bg = `color-mix` 50% of `--blue-05` with the page colour (lighter).
+  - Dashboard V2 order: KPIs · Open CVEs Over Time · **Vulnerability Age Matrix** (public-age bands × P0–P4, header codes
+    only, 2/3) | Fix Availability · Endpoints Most at Risk (2/3) | Endpoints by OS · Most Vulnerable Software (2/3,
+    size = CVEs, shade = endpoints, palette **Purple 20→90**) | Vulnerability Type · the two tables. Removed: Threat
+    Signals, Risk Matrix (severity × EPSS), Priority / Remediation Status / CVE Age donuts. Chart axis text = `AXIS`
+    (secondary text colour). Shared `ChartTile` donut "Total" label now `t.ink2` (was invisible).
 - Not built from the reference: Scan Now, running a fix on the local computer (the link is view-only), History tab, Central server page.
 - Open with Zeni: "redirect to the listing page of that ID" was read as "open that record's page";   sidebar name/placement; module version: "Vulnerability (New)" v1 at a67a70c (1 Dec 2026).
 

@@ -1,3 +1,47 @@
+# Handoff — 2026-12-01 18:08: Vulnerability (New) — CVE lookup, Deploy Patch CTAs, Priority bars, dashboard rework
+
+> Sessions share this file. This top part is the newest; older notes follow.
+
+## Read first
+CLAUDE.md › Vulnerability (New) — the three bullets dated 1 Dec 2026 (later / evening / night).
+
+## What we worked on this session
+Zeni's review rounds on Vulnerability (New): the Vulnerabilities listing, the CVE page, the endpoint page and Dashboard V2.
+
+## Completed
+- Vulnerabilities: inline CVE lookup beside Filters (`CveLookup`), KPIs on both tabs, Exploited CVEs red NumLink → CVEs
+  drawer, Deploy Patch column, Total CVEs column, bulk Deploy Patch.
+- CVE page: EPSS (Next 30 days tile, Score history, Today), CVSS six grey tiles, How to fix it H1 final + No fix
+  available, Manual Patch CTA + one-page Manual Patch panel, Deploy Patch column, Patch Availability pills in the software drawer.
+- Endpoint page › Patches: no Priority, Deploy Patch / Manual Patch columns.
+- Priority = V6 signal bars module-wide (`vm/PrioBars.tsx`). Lighter listing row hover (`--grid-row-hover` #FBFCFD).
+- Dashboard V2 reordered (see CLAUDE.md): Vulnerability Age Matrix, purple software treemap, dashboard date filter on the trend.
+- Vulnerability (New) v1 added to the versions page.
+
+## In progress
+- Zeni's message "make another same version of this page, in which I want you to…" was cut off. Ask what the second
+  version of the Vulnerabilities page should change (suggested: a V1 | V2 pill beside the title).
+
+## Next steps
+- Get the rest of that message, then build the page's V2.
+- Zeni to pick dashboard charts from the suggestions: Patch impact (Pareto), CISA KEV due-date tracker, Fixability per
+  endpoint, OS platform comparison, Top vendors by exploited CVEs, New vs fixed per week (sample data).
+- The age matrix uses PUBLIC age (`x_pubAge`); switch to first-found age if Zeni prefers (needs a new listing filter).
+- The empty tab when a CVE is picked still reads "No manual patchs yet" (typo, generic).
+
+## Decisions made
+- CVE lookup is inline beside Filters, not a quick filter and not a full banner (the banner was rejected as too loud).
+- Deploy Patch CTA uses the Manual Patch (secondary) look, never primary blue.
+- Most Vulnerable Software: one accent (palette Purple), no priority colours.
+
+## Gotchas & notes
+- Git Bash strips backslashes in `node -e` / heredocs — write scripts with the Write tool.
+- tsc stops at `CatalogItemDetailsModal.tsx` (TS1127) before checking anything — verify in the browser instead.
+- Opening a record headlessly: `?page=vm-cves&open=<id>` (no hash) opens its drawer directly.
+- `scripts/build-vm-data.mjs` (reference key) must never be committed.
+
+---
+
 # Handoff — 2026-12-01: Vulnerability (New) — Dashboard V2 + more KPI chart looks
 
 > Sessions share this file. This top part is the newest; older notes follow.

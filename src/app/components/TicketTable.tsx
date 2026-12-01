@@ -1,6 +1,7 @@
+import { PrioBars } from './vm/PrioBars';
 import { Fragment, cloneElement, isValidElement, useEffect, useLayoutEffect, useRef, useState, type ReactElement } from 'react';
 import { createPortal } from 'react-dom';
-import { Archive, Hand, ArchiveRestore, CalendarClock, Copy, History, Loader2, Play, MoreVertical, SquarePen, GitMerge, TriangleAlert, Armchair, ArrowDown, ArrowLeftRight, ArrowLeftToLine, ArrowRightToLine, ArrowUp, ArrowUpDown, Check, ChevronDown, CircleCheck, CornerUpLeft, AirVent, BatteryFull, Cable, Camera, Database, FileText, Headphones, Keyboard, MemoryStick, Mouse, Plug, Printer, SprayCan, Trash2, Usb, Lightbulb, MonitorCog, Smartphone, Server, AppWindow, Lock, ChevronLeft, ChevronRight, ExternalLink, EyeOff, Filter, Flag, RotateCw, GripVertical, Inbox, Layers, ListChecks, MessageSquare, Package, Pencil, Pin, Plus, Search, SearchX, ThumbsDown, ThumbsUp, UserCheck, X } from 'lucide-react';
+import { Archive, Hand, ArchiveRestore, CalendarClock, Copy, History, Loader2, Play, MoreVertical, SquarePen, GitMerge, TriangleAlert, Armchair, ArrowDown, ArrowLeftRight, ArrowLeftToLine, ArrowRightToLine, ArrowUp, ArrowUpDown, Check, ChevronDown, CircleCheck, CornerUpLeft, AirVent, BatteryFull, Cable, Camera, Database, FileText, Headphones, Keyboard, MemoryStick, Mouse, Plug, Printer, SprayCan, Trash2, Usb, Lightbulb, MonitorCog, Smartphone, Server, AppWindow, Lock, ChevronLeft, ChevronRight, ExternalLink, EyeOff, Filter, Flag, RotateCw, GripVertical, Inbox, Layers, ListChecks, MessageSquare, Package, Pencil, Pin, Plus, Search, SearchX, ThumbsDown, ThumbsUp, UserCheck, Wrench, X } from 'lucide-react';
 import { IconAssetUpdate } from './SidebarIcons';
 import { toast } from 'sonner';
 import { AiSparkle } from './AiSparkle';
@@ -737,6 +738,8 @@ export type RowAction =
   | 'impacted-endpoints'
   /* Vulnerabilities: the Exploited CVEs count opens those CVEs in a side drawer */
   | 'exploited-cves'
+  /* Vulnerabilities › Deployable Patches: the row's Deploy Patch CTA */
+  | 'deploy-patch'
   /* Compliance Policy: scan now. */
   | 'run'
   /* Compliance Policy: archive or unarchive (there is no delete). */
@@ -2192,11 +2195,12 @@ export function TicketTable({
         { key: 'subject', label: 'Title', flex: true, w: 300, maxW: 520 },
         { key: 'x_severity', label: 'Severity', w: 130 },
         { key: 'x_kevCount', label: 'Exploited CVEs', w: 150 },
-        { key: 'x_otherCount', label: 'Non Exploited CVEs', w: 170 },
+        { key: 'x_totalCves', label: 'Total CVEs', w: 130 },
         { key: 'x_category', label: 'Patch Category', w: 170 },
         { key: 'x_cvss', label: 'CVSS 3.1 Score', w: 150 },
         { key: 'x_pubDate', label: 'Release Date', w: 150 },
         { key: 'x_impacted', label: 'Impacted Endpoints', w: 170 },
+        { key: 'x_deployAction', label: 'Actions', w: 160 },
     ],
     /* Vulnerabilities › Manual Patches (Zeni, 30 Nov 2026): a software upgrade applied by hand — NO ID column (a manual
        patch has none). Patch Availability is the Manual Patch button that opens its remediation steps. */
@@ -2458,7 +2462,7 @@ export function TicketTable({
     ],
     'vm-fix': [
       { key: 'x_prio', label: 'Priority', w: 100 },
-      { key: 'x_totalCves', label: 'Total CVEs', w: 110 },
+      { key: 'x_otherCount', label: 'Non Exploited CVEs', w: 170 },
       { key: 'x_software', label: 'Software', flex: true, w: 220, maxW: 320 },
       { key: 'x_kb', label: 'KB Number', w: 120 },
     ],
@@ -2487,7 +2491,7 @@ export function TicketTable({
   // The stored value is the ordered VISIBLE set — removing a column persists too.
   /* A listing whose DEFAULT columns changed bumps its key here, or a browser holding the old saved
      set never shows the new columns (Compliance Policy, 15 Nov 2026: Enable + Compliance Result). */
-  const COL_KEY_VERSION: Record<string, string> = { 'compliance-policy': 'V6', 'cviz-rule': 'V3', 'cviz-resource': 'V4', 'vm-endpoint': 'V4', 'vm-cve': 'V9', 'vm-fix': 'V4', 'vm-manual': 'V2', gallery: 'V5' };
+  const COL_KEY_VERSION: Record<string, string> = { 'compliance-policy': 'V6', 'cviz-rule': 'V3', 'cviz-resource': 'V4', 'vm-endpoint': 'V4', 'vm-cve': 'V9', 'vm-fix': 'V6', 'vm-manual': 'V2', gallery: 'V5' };
   const COL_ORDER_KEY = moduleCols ? `${moduleCols}ListColumns${COL_KEY_VERSION[moduleCols] ?? 'V2'}` : 'ticketListColumnsV2';
   const [colOrder, setColOrder] = useState<string[]>(() => {
     try {
@@ -3527,6 +3531,15 @@ export function TicketTable({
     }
     /* Vulnerability (New): the P0–P4 priority, a dot in the tier's colour, and the two counts
        that should stop a reader — urgent and exploited — in red once they are above zero. */
+    /* Vulnerabilities › Deployable Patches: the Deploy Patch CTA (the one every Vm patch grid shows; Zeni, 1 Dec 2026) */
+    if (key === 'x_deployAction') {
+      return (
+        <td className="overflow-hidden px-4 py-2 whitespace-nowrap">
+          <button type="button" title="Create a patch deployment for this patch (opens Patch Deployments)" onClick={(e) => { e.stopPropagation(); onRowAction?.(ticket, 'deploy-patch'); }}
+            className="inline-flex h-7 items-center gap-1.5 rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text,#364658)] hover:border-[color:var(--detail-accent,#3D8BD0)] hover:text-[color:var(--detail-accent,#3D8BD0)] px-2.5 text-[12px] font-medium transition-colors"><Wrench size={13} />Deploy Patch</button>
+        </td>
+      );
+    }
     /* Vulnerabilities › Manual Patches: the Manual Patch button (the same one every Vm patch grid shows) */
     if (key === 'x_manualAction') {
       return (
@@ -3540,16 +3553,8 @@ export function TicketTable({
       const v = String((ticket as any).x_prio ?? '');
       return (
         <td className="overflow-hidden px-4 py-3 whitespace-nowrap">
-          {/* Every priority is a tinted box (Zeni, 30 Nov 2026): P0 critical = SOLID red with white text (the most
-              highlighted), P1 red, P2 high orange, P3 medium yellow, P4 low green. Plain hex: the theme tokens resolve red. */}
-          {PRIO_BOX[v]
-            ? <span title={VM_PRIO_OPTIONS.find((o) => o.label === v)?.hint} className={`inline-flex min-w-[32px] items-center justify-center rounded-sm px-1.5 py-0.5 text-[12px] ${v === 'P0' ? 'font-semibold' : 'font-medium'}`} style={{ backgroundColor: PRIO_BOX[v][0], color: PRIO_BOX[v][1] }}>{v}</span>
-            : (
-              <span className="flex min-w-0 items-center gap-2" title={VM_PRIO_OPTIONS.find((o) => o.label === v)?.hint}>
-                <span className="size-2 flex-shrink-0 rounded-full" style={{ backgroundColor: VM_PRIO_OPTIONS.find((o) => o.label === v)?.color ?? 'var(--neutral-light,#94A3B8)' }} />
-                <span className="truncate text-[12px] text-[color:var(--detail-text-secondary,#4A5568)]">{v || '—'}</span>
-              </span>
-            )}
+          {/* V6 signal bars (Zeni, 1 Dec 2026): four bars, P0 all four in red, P4 none */}
+          <PrioBars p={v} title={VM_PRIO_OPTIONS.find((o) => o.label === v)?.hint} />
         </td>
       );
     }
@@ -3557,10 +3562,7 @@ export function TicketTable({
       const n = Number((ticket as any)[key] ?? 0);
       /* Vulnerabilities: the Exploited CVEs count is clickable — it opens those CVEs in a side drawer (Zeni, 1 Dec 2026) */
       if (key === 'x_kevCount' && moduleCols === 'vm-fix' && n > 0 && onRowAction) return (
-        <td className="overflow-hidden px-4 py-3 whitespace-nowrap">
-          <button type="button" title={`View the ${n} exploited CVE${n === 1 ? '' : 's'}`} onClick={(e) => { e.stopPropagation(); onRowAction(ticket, 'exploited-cves'); }}
-            className="inline-flex min-w-[32px] items-center justify-center gap-0.5 rounded-sm bg-[color:var(--detail-tag-danger-bg,#FEF3F2)] px-1.5 py-0.5 text-[12px] font-medium tabular-nums text-[color:var(--detail-tag-danger-text,#B42318)] underline decoration-dotted underline-offset-2 transition-shadow hover:shadow-[0_0_0_1px_var(--detail-tag-danger-text,#B42318)]">{n}</button>
-        </td>
+        <td className="overflow-hidden px-4 py-3 whitespace-nowrap"><NumLink n={n} tone="danger" title={`View the ${n} exploited CVE${n === 1 ? '' : 's'}`} onClick={() => onRowAction(ticket, 'exploited-cves')} /></td>
       );
       return (
         <td className="overflow-hidden px-4 py-3 whitespace-nowrap">
