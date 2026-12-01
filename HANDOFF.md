@@ -10,6 +10,7 @@ CLAUDE.md › Vulnerability (New) — the "1 Dec 2026 (late night)" bullet.
 - Vulnerabilities V1 | V2 (V2 = CVEs column with hover list).
 - Manual Patch drawer reordered with endpoint checkboxes; accordion chevrons on the right.
 - Dashboard age matrix / treemap palette shades.
+- Endpoint CVE drawer: Vulnerability details + Mitigations as `FoldBox` (chevron right); software drawer list lost its Actions column.
 
 ## Next steps
 - Zeni to check the dashboard (her cut-off line "also from dashboard and…").

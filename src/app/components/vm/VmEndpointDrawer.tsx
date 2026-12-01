@@ -32,6 +32,7 @@ import type { FilterValue } from '../ComplianceTabFilter';
 import { BulkMenuBar } from '../AssetRegisterPage';
 import { VmExceptionPanel } from './VmExceptionPanel';
 import { endpointsOf, exceptedPairs, removeVmException, useVmExceptions, validityOf } from './vmExceptions';
+import { FoldBox } from './VmShared';
 import { DeployBulkBar, cvssColor, GridExport, PatchEmpty, Card, Cvss, Empty, extLink, FactGrid, IconQuickFilter, IdLink, kpi, mono, PrioDot, PrioPill, PropCard, RowCta, RowIcon, TabSearch, Tag, td, tdMuted, th, useShellTab, ViewPills, VmDetailShell, VmSidePanel } from './VmShared';
 import type { ShellTab, StackProps } from './VmShared';
 import { CveTimeline, epssText, ExploitList, useVmOpen } from './VmCveParts';
@@ -568,19 +569,18 @@ function SoftwareVulns({ rows: raw, onCve, onDetails, sort }: { rows: VmFinding[
       <Paginated rows={cf.filtered} perPage={20}>
         {(page) => (
           <table className="w-full table-fixed">
-            <colgroup><col className="w-[200px]" /><col /><col className="w-[150px]" /><col className="w-[80px]" /><col className="w-[86px]" /><col className="w-[120px]" /></colgroup>
-            <thead><tr className="border-b border-[color:var(--detail-border,#e5e7eb)]">{['CVE ID', 'Installed Version', 'Fixed In', 'CVSS', 'EPSS', 'Actions'].map((h) => <th key={h} className={th}>{h}</th>)}</tr></thead>
+            <colgroup><col className="w-[200px]" /><col /><col className="w-[150px]" /><col className="w-[80px]" /><col className="w-[86px]" /></colgroup>
+            <thead><tr className="border-b border-[color:var(--detail-border,#e5e7eb)]">{['CVE ID', 'Installed Version', 'Fixed In', 'CVSS', 'EPSS'].map((h) => <th key={h} className={th}>{h}</th>)}</tr></thead>
             <tbody className="divide-y divide-[color:var(--detail-border,#e5e7eb)]">
               {page.map((x) => {
                 const c = vmCve(x.cve)!;
                 return (
-                  <tr key={x.id} className={`transition-colors ${x.id === topId ? 'bg-[color:var(--detail-tag-warning-bg,#FFFBEB)]' : 'hover:bg-[color:var(--detail-surface,#f9fafb)]'}`}>
+                  <tr key={x.id} onClick={() => onDetails(x.id)} title="View details" className={`cursor-pointer transition-colors ${x.id === topId ? 'bg-[color:var(--detail-tag-warning-bg,#FFFBEB)]' : 'hover:bg-[color:var(--detail-surface,#f9fafb)]'}`}>
                     <td className="px-4 py-3"><span className="flex items-center gap-1.5"><IdLink id={c.id} onClick={() => onCve(c.id)} title="Open this CVE" />{c.kev && <Tag>KEV</Tag>}</span></td>
                     <td className={`${tdMuted} truncate ${mono}`} title={x.version}>{x.version || '—'}</td>
                     <td className={`${tdMuted} truncate ${mono}`} title={x.fixedVersion}>{x.fixedVersion || x.fixKb || '—'}</td>
                     <td className="px-4 py-3"><Cvss n={c.cvss} /></td>
                     <td className={`${tdMuted} tabular-nums`}>{fmtPct(c.epss)}</td>
-                    <td className="px-4 py-2"><RowIcon label="View details" onClick={() => onDetails(x.id)} /></td>
                   </tr>
                 );
               })}
@@ -937,7 +937,7 @@ function EndpointPanel({ ep, start, onClose }: { ep: VmEndpoint; start: PanelVie
           : <><IdLink id={c.id} onClick={() => go(() => open.cve(c.id))} title="Open this CVE" /><span className="min-w-0 truncate" title={cveTitle(c)}>{cveTitle(c)}</span></>}
       >
         <div className="space-y-4 p-5">
-          <FactGrid rows={[
+          <FoldBox grey title="Vulnerability details"><FactGrid rows={[
             ['Software', f.component],
             ['Installed Version', <span key="v" className={mono}>{f.version || '—'}</span>],
             ['Fixed In', f.fixedVersion ? <span key="f" className={mono}>{f.fixedVersion}</span> : 'No fixed version published'],
@@ -945,9 +945,9 @@ function EndpointPanel({ ep, start, onClose }: { ep: VmEndpoint; start: PanelVie
             ['Part Of', sw && sw.name !== f.component ? `${sw.name} ${sw.version}` : ''],
             ['Other IDs', (c.aliases ?? []).join(', ')],
             ['References', <span key="r"><a className={extLink} href={`https://nvd.nist.gov/vuln/detail/${c.id}`} target="_blank" rel="noopener noreferrer">NVD</a> · <a className={extLink} href={`https://www.cve.org/CVERecord?id=${c.id}`} target="_blank" rel="noopener noreferrer">CVE.org</a></span>],
-          ]} />
+          ]} /></FoldBox>
           {(c.mitigations ?? []).length > 0 && (
-            <Card title="Mitigations"><ul className="list-disc space-y-1.5 pl-5 text-[13px] leading-[1.55] text-[color:var(--detail-text,#364658)]">{c.mitigations!.map((m, i) => <li key={i}>{m}</li>)}</ul></Card>
+            <FoldBox title="Mitigations"><ul className="list-disc space-y-1.5 pl-5 text-[13px] leading-[1.55] text-[color:var(--detail-text,#364658)]">{c.mitigations!.map((m, i) => <li key={i}>{m}</li>)}</ul></FoldBox>
           )}
           <CveTimeline c={c} seen={{ at: f.firstSeen, title: `Discovered on ${ep.name}` }} />
           {(c.exploits ?? []).length > 0 && <Card title="Known exploits" count={c.exploits!.length}><ExploitList xs={c.exploits!} /></Card>}
