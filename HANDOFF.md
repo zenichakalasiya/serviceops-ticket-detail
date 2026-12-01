@@ -1,3 +1,28 @@
+# Handoff — 2026-12-01 (late): Vulnerability (New) — Exceptions, Vulnerabilities V2, Manual Patch drawer
+
+> Sessions share this file. This top part is the newest; older notes follow.
+
+## Read first
+CLAUDE.md › Vulnerability (New) — the "1 Dec 2026 (late night)" bullet.
+
+## Completed
+- Exceptions sub-module + Add exception drawer (Detected CVEs and endpoint page, CVEs and Software views).
+- Vulnerabilities V1 | V2 (V2 = CVEs column with hover list).
+- Manual Patch drawer reordered with endpoint checkboxes; accordion chevrons on the right.
+- Dashboard age matrix / treemap palette shades.
+
+## Next steps
+- Zeni to check the dashboard (her cut-off line "also from dashboard and…").
+- Endpoint header "Total Vulnerabilities" still counts excepted CVEs — ask whether to drop them.
+- Exceptions are per-browser (localStorage).
+- Versions page: Vulnerability (New) v1 still at 91b2d57 — ask v1 update vs v2.
+
+## Gotchas
+- Take Action bar must sit above the sticky toolbar (z-[46]) or its menu can't be clicked.
+- Shell escaping: write node scripts with the Write tool.
+
+---
+
 # Handoff — 2026-12-01 18:08: Vulnerability (New) — CVE lookup, Deploy Patch CTAs, Priority bars, dashboard rework
 
 > Sessions share this file. This top part is the newest; older notes follow.

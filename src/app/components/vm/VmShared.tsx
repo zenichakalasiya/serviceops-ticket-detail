@@ -71,7 +71,7 @@ export function RowIcon({ label, onClick }: { label: string; onClick: () => void
   return (
     <Tooltip delayDuration={0}>
       <TooltipTrigger asChild>
-        <button type="button" aria-label={label} onClick={(ev) => { ev.stopPropagation(); onClick(); }} className="inline-flex size-7 items-center justify-center rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text-secondary,#64748B)] transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)] hover:text-[color:var(--detail-accent,#3D8BD0)]"><Eye size={14} /></button>
+        <button type="button" aria-label={label} onClick={(ev) => { ev.stopPropagation(); onClick(); }} className="inline-flex size-7 items-center justify-center rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text-secondary,#64748B)] transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)] hover:text-[color:var(--detail-accent,#3D8BD0)]"><Eye size={14} /></button>
       </TooltipTrigger>
       <TooltipContent side="left">{label}</TooltipContent>
     </Tooltip>
@@ -79,7 +79,7 @@ export function RowIcon({ label, onClick }: { label: string; onClick: () => void
 }
 export function RowCta({ children, onClick }: { children: React.ReactNode; onClick: () => void }) {
   return (
-    <button type="button" onClick={(e) => { e.stopPropagation(); onClick(); }} className="inline-flex h-7 items-center gap-1.5 whitespace-nowrap rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-2.5 text-[12px] font-medium text-[color:var(--detail-text,#364658)] transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)] hover:text-[color:var(--detail-accent,#3D8BD0)]">
+    <button type="button" onClick={(e) => { e.stopPropagation(); onClick(); }} className="inline-flex h-7 items-center gap-1.5 whitespace-nowrap rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-2.5 text-[12px] font-medium text-[color:var(--detail-text,#364658)] transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)] hover:text-[color:var(--detail-accent,#3D8BD0)]">
       {children}
     </button>
   );
@@ -169,7 +169,7 @@ export function VmDetailShell({
       <div className={`fixed right-0 top-0 z-50 flex h-screen flex-col bg-[color:var(--page-background-color,#fff)] shadow-2xl ${full ? '' : 'border-l border-[color:var(--detail-border,#e5e7eb)]'}`} style={{ width: full ? '100vw' : 1080 }} data-drawer>
         <div className="flex items-center border-b border-[color:var(--detail-border,#e5e7eb)] bg-[color:var(--detail-surface,#f9fafb)]">
           <DrawerTabStrip items={items} activeId={activeAssetId} onSelect={(id) => onTabChange?.(id)} onClose={(id) => onCloseTab?.(id)} />
-          <button onClick={() => onStackMinimizedChange?.(true)} className="border-l border-[color:var(--detail-border,#e5e7eb)] p-2 hover:bg-[color:var(--neutral-lighter,#e5e7eb)]" title="Minimize">
+          <button onClick={() => onStackMinimizedChange?.(true)} className="border-l border-[color:var(--default-button-border,#e5e7eb)] p-2 hover:bg-[color:var(--neutral-lighter,#e5e7eb)]" title="Minimize">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 12h14" stroke="#364658" strokeWidth="2" strokeLinecap="round" /></svg>
           </button>
           <button onClick={toggleFull} className="p-2 hover:bg-[color:var(--neutral-lighter,#e5e7eb)]" title={full ? 'Switch to small view' : 'Switch to full view'}>
@@ -201,7 +201,7 @@ export function VmDetailShell({
                   key={t.id}
                   type="button"
                   onClick={() => onTab(t.id)}
-                  className={`-mb-px whitespace-nowrap border-b-2 px-2 py-3 text-[14px] font-medium transition-colors ${tab === t.id ? 'border-[color:var(--detail-accent,#3D8BD0)] text-[color:var(--detail-accent,#3D8BD0)]' : 'border-transparent text-[color:var(--detail-text-secondary,#6b7280)] hover:border-[color:var(--detail-border,#CBD5E1)] hover:bg-[color:var(--detail-surface,#F5F7FA)]'}`}
+                  className={`-mb-px whitespace-nowrap border-b-2 px-2 py-3 text-[14px] font-medium transition-colors ${tab === t.id ? 'border-[color:var(--detail-accent,#3D8BD0)] text-[color:var(--detail-accent,#3D8BD0)]' : 'border-transparent text-[color:var(--detail-text-secondary,#6b7280)] hover:border-[color:var(--default-button-border,#CBD5E1)] hover:bg-[color:var(--detail-surface,#F5F7FA)]'}`}
                 >
                   {t.label}
                   {t.count !== undefined && <span className="ml-1.5 rounded-full bg-[color:var(--detail-pill-bg,#EBF5FF)] px-1.5 text-[11px] font-semibold text-[color:var(--detail-accent,#3D8BD0)]">{t.count.toLocaleString()}</span>}
@@ -351,7 +351,7 @@ export function SubTabChips({ label, value, onChange, options }: { label?: strin
         const on = value === o.value;
         return (
           <button key={o.value || 'all'} type="button" aria-pressed={on} onClick={() => onChange(o.value)}
-            className={`inline-flex h-8 items-center gap-1.5 whitespace-nowrap rounded border px-3 text-[13px] font-medium transition-colors ${on ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--detail-pill-bg,#EBF5FF)] text-[color:var(--detail-accent,#3D8BD0)]' : 'border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text,#364658)] hover:border-[color:var(--detail-accent,#3D8BD0)] hover:text-[color:var(--detail-accent,#3D8BD0)]'}`}>
+            className={`inline-flex h-8 items-center gap-1.5 whitespace-nowrap rounded border px-3 text-[13px] font-medium transition-colors ${on ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--detail-pill-bg,#EBF5FF)] text-[color:var(--detail-accent,#3D8BD0)]' : 'border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text,#364658)] hover:border-[color:var(--detail-accent,#3D8BD0)] hover:text-[color:var(--detail-accent,#3D8BD0)]'}`}>
             {o.dot && <span className="size-2 flex-shrink-0 rounded-full" style={{ backgroundColor: o.dot }} />}
             <span className="leading-none">{o.label}</span><span className={`text-[13px] font-normal leading-none tabular-nums ${on ? 'text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text-muted,#7B8FA5)]'}`}>{o.n.toLocaleString()}</span>
           </button>
@@ -387,7 +387,7 @@ export function IconQuickFilter({ icon: Icon, label, options, value, onChange, a
         <Tooltip delayDuration={200}>
           <TooltipTrigger asChild>
             <button type="button" aria-label={label} onClick={() => setOpen((o) => !o)}
-              className={`inline-flex size-8 items-center justify-center rounded border bg-[color:var(--page-background-color,#fff)] transition-colors ${open ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--detail-pill-bg,#EBF5FF)] text-[color:var(--detail-accent,#3D8BD0)]' : 'border-[color:var(--detail-border,#DFE5ED)] text-[color:var(--detail-text-secondary,#64748B)] hover:bg-[color:var(--detail-surface,#F5F7FA)] hover:text-[color:var(--detail-text,#364658)]'}`}>
+              className={`inline-flex size-8 items-center justify-center rounded border bg-[color:var(--page-background-color,#fff)] transition-colors ${open ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--detail-pill-bg,#EBF5FF)] text-[color:var(--detail-accent,#3D8BD0)]' : 'border-[color:var(--default-button-border,#DFE5ED)] text-[color:var(--detail-text-secondary,#64748B)] hover:bg-[color:var(--detail-surface,#F5F7FA)] hover:text-[color:var(--detail-text,#364658)]'}`}>
               <Icon size={15} />
             </button>
           </TooltipTrigger>
@@ -422,7 +422,7 @@ export function TabSearch({ value, onChange, placeholder, compact }: { value: st
       <div className="relative w-[260px] flex-shrink-0">
         <Search className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[color:var(--detail-text-faint,#9ca3af)]" size={15} />
         <input type="text" value={value} onChange={(ev) => onChange(ev.target.value)} placeholder={placeholder} title={placeholder}
-          className="h-8 w-full rounded border border-[color:var(--detail-border,#d1d5db)] bg-[color:var(--page-background-color,#fff)] pl-9 pr-8 text-[13px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9ca3af)] focus:border-[color:var(--detail-accent,#3D8BD0)] focus:outline-none focus:ring-1 focus:ring-[color:var(--detail-accent,#3D8BD0)]" />
+          className="h-8 w-full rounded border border-[color:var(--field-border-color,#d1d5db)] bg-[color:var(--page-background-color,#fff)] pl-9 pr-8 text-[13px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9ca3af)] focus:border-[color:var(--detail-accent,#3D8BD0)] focus:outline-none focus:ring-1 focus:ring-[color:var(--detail-accent,#3D8BD0)]" />
         {value && <button type="button" aria-label="Clear search" onClick={() => onChange('')} className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[color:var(--detail-text-faint,#9ca3af)] hover:text-[color:var(--detail-text,#364658)]"><X size={15} /></button>}
       </div>
     );
@@ -430,7 +430,7 @@ export function TabSearch({ value, onChange, placeholder, compact }: { value: st
   return (
     <div className="relative min-w-[200px] flex-1">
       <input type="text" value={value} onChange={(ev) => onChange(ev.target.value)} placeholder={placeholder}
-        className="h-8 w-full rounded border border-[color:var(--detail-border,#d1d5db)] bg-[color:var(--page-background-color,#fff)] pl-3 pr-10 text-[13px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9ca3af)] focus:border-[color:var(--detail-accent,#3D8BD0)] focus:outline-none focus:ring-1 focus:ring-[color:var(--detail-accent,#3D8BD0)]" />
+        className="h-8 w-full rounded border border-[color:var(--field-border-color,#d1d5db)] bg-[color:var(--page-background-color,#fff)] pl-3 pr-10 text-[13px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9ca3af)] focus:border-[color:var(--detail-accent,#3D8BD0)] focus:outline-none focus:ring-1 focus:ring-[color:var(--detail-accent,#3D8BD0)]" />
       {value
         ? <button type="button" aria-label="Clear search" onClick={() => onChange('')} className="absolute right-3 top-1/2 -translate-y-1/2 text-[color:var(--detail-text-faint,#9ca3af)] hover:text-[color:var(--detail-text,#364658)]"><X size={16} /></button>
         : <Search className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-[color:var(--detail-text-faint,#9ca3af)]" size={16} />}
@@ -447,7 +447,7 @@ export function ViewToggle({ value, onChange }: { value: ListView; onChange: (v:
         <Tooltip key={v.key}>
           <TooltipTrigger asChild>
             <button type="button" aria-label={v.tip} aria-pressed={value === v.key} onClick={() => onChange(v.key)}
-              className={`flex h-8 w-9 items-center justify-center transition-colors ${i > 0 ? 'border-l border-[color:var(--detail-border,#DFE5ED)]' : ''} ${value === v.key ? 'bg-[color:var(--detail-pill-bg,#EBF5FF)] text-[color:var(--detail-accent,#3D8BD0)]' : 'bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text,#364658)] hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)]'}`}>{v.icon}</button>
+              className={`flex h-8 w-9 items-center justify-center transition-colors ${i > 0 ? 'border-l border-[color:var(--default-button-border,#DFE5ED)]' : ''} ${value === v.key ? 'bg-[color:var(--detail-pill-bg,#EBF5FF)] text-[color:var(--detail-accent,#3D8BD0)]' : 'bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text,#364658)] hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)]'}`}>{v.icon}</button>
           </TooltipTrigger>
           <TooltipContent>{v.tip}</TooltipContent>
         </Tooltip>
@@ -493,7 +493,7 @@ export function ViewPills<T extends string>({ value, onChange, options }: { valu
         const on = value === o.value;
         return (
           <button key={o.value} type="button" aria-pressed={on} onClick={() => onChange(o.value)}
-            className={`inline-flex h-8 items-center gap-1.5 whitespace-nowrap rounded border px-3 text-[13px] font-medium transition-colors ${on ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--detail-pill-bg,#EBF5FF)] text-[color:var(--detail-accent,#3D8BD0)]' : 'border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text,#364658)] hover:border-[color:var(--detail-accent,#3D8BD0)] hover:text-[color:var(--detail-accent,#3D8BD0)]'}`}>
+            className={`inline-flex h-8 items-center gap-1.5 whitespace-nowrap rounded border px-3 text-[13px] font-medium transition-colors ${on ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--detail-pill-bg,#EBF5FF)] text-[color:var(--detail-accent,#3D8BD0)]' : 'border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text,#364658)] hover:border-[color:var(--detail-accent,#3D8BD0)] hover:text-[color:var(--detail-accent,#3D8BD0)]'}`}>
             <span className="leading-none">{o.label}</span>
             <span className={`inline-flex h-[18px] min-w-[18px] items-center justify-center rounded-full px-1 text-[11px] font-semibold leading-none tabular-nums ${on ? 'bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] text-[color:var(--on-fill,#fff)]' : 'bg-[color:var(--detail-segment-active-bg,#EEF2F6)] text-[color:var(--detail-text-secondary,#64748B)]'} ${o.n === undefined ? '!hidden' : ''}`}>{(o.n ?? 0).toLocaleString()}</span>
           </button>
@@ -535,13 +535,13 @@ export function PatchEmpty({ title, text }: { title: string; text: string }) {
 
 /** The Patch module's bulk bar (PatchComputersTab: a Take Action menu, the selected-count chip and Unselect all),
  *  with Deploy Patch as its action — appears once a row is ticked (Zeni, 30 Nov 2026). */
-export function DeployBulkBar({ count, onDeploy, onClear }: { count: number; onDeploy: () => void; onClear: () => void }) {
+export function DeployBulkBar({ count, onDeploy, onClear, label = 'Deploy Patch' }: { count: number; onDeploy: () => void; onClear: () => void; /** the Take Action item (default Deploy Patch) */ label?: string }) {
   const [open, setOpen] = useState(false);
   if (!count) return null;
   return (
     <div className="animate-slide-up relative z-30 mb-3 flex flex-wrap items-center gap-3 rounded-md border border-[color:var(--detail-border,#E3E8EF)] bg-[color:var(--page-background-color,#fff)] px-3.5 py-2.5 shadow-[0_1px_2px_rgba(16,24,40,0.04),0_2px_6px_rgba(16,24,40,0.06)]">
       <div className="relative">
-        <button type="button" onClick={() => setOpen((v) => !v)} className={`inline-flex h-8 items-center gap-1.5 rounded border bg-[color:var(--page-background-color,#fff)] px-3 text-[13px] font-medium text-[color:var(--detail-text,#364658)] transition-colors ${open ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--detail-surface,#F8FAFC)]' : 'border-[color:var(--detail-border,#DFE5ED)] hover:bg-[color:var(--detail-surface,#F5F7FA)]'}`}>
+        <button type="button" onClick={() => setOpen((v) => !v)} className={`inline-flex h-8 items-center gap-1.5 rounded border bg-[color:var(--page-background-color,#fff)] px-3 text-[13px] font-medium text-[color:var(--detail-text,#364658)] transition-colors ${open ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--detail-surface,#F8FAFC)]' : 'border-[color:var(--default-button-border,#DFE5ED)] hover:bg-[color:var(--detail-surface,#F5F7FA)]'}`}>
           Take Action <ChevronDown size={14} className={`text-[color:var(--detail-text-muted,#7B8FA5)] transition-transform ${open ? 'rotate-180' : ''}`} />
         </button>
         {open && (
@@ -549,7 +549,7 @@ export function DeployBulkBar({ count, onDeploy, onClear }: { count: number; onD
             <div className="fixed inset-0 z-40" onClick={() => setOpen(false)} />
             <div className="app-menu absolute left-0 top-full z-50 mt-1 w-[220px] rounded-lg border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--dropdown-background,#fff)] py-1 shadow-lg">
               <button type="button" onClick={() => { setOpen(false); onDeploy(); }} className="flex w-full items-center gap-2.5 px-4 py-2 text-left text-[13px] text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F9FAFB)]">
-                <span className="flex-shrink-0 text-[color:var(--detail-text-secondary,#6B7280)]"><Wrench size={15} /></span><span className="flex-1">Deploy Patch</span>
+                <span className="flex-shrink-0 text-[color:var(--detail-text-secondary,#6B7280)]"><Wrench size={15} /></span><span className="flex-1">{label}</span>
               </button>
             </div>
           </>
@@ -587,7 +587,8 @@ export function StepList({ steps }: { steps: React.ReactNode[] }) {
      There is no per-row Deploy Patch button anywhere. */
 export const AVAIL_KINDS = ['Deploy Patch', 'Manual Patch', 'Manual Workaround', 'No fix yet'];
 export type PickCol<T> = { label: string; w?: string; cell: (r: T) => React.ReactNode };
-export function VmPickGrid<T>({ rows, rowKey, cols, fields, avail, canDeploy, onDeploy, onRow, initial, placeholder = 'Search, or filter by a column', perPage = 20, minW = 760, what = 'rows' }: {
+export function VmPickGrid<T>({ rows, rowKey, cols, fields, avail, canDeploy, onDeploy, onRow, initial, placeholder = 'Search, or filter by a column', perPage = 20, minW = 760, what = 'rows', bulkLabel }: {
+  /** the Take Action item for ticked rows (default Deploy Patch) */ bulkLabel?: string;
   rows: T[]; rowKey: (r: T) => string; cols: PickCol<T>[]; fields: ColumnField<T>[];
   /** The row's Patch Availability — turns on the split pills. */ avail?: (r: T) => string;
   /** Rows that can be ticked for a bulk Deploy Patch. Leave out for a list with no selection. */ canDeploy?: (r: T) => boolean;
@@ -612,7 +613,7 @@ export function VmPickGrid<T>({ rows, rowKey, cols, fields, avail, canDeploy, on
       <div className="space-y-3 px-5 pb-3 pt-4">
         {/* shown even with ONE kind, so every drawer offers the same filter (Zeni, 1 Dec 2026) */}{kinds.length > 0 && <ViewPills value={kind} onChange={(v) => { setKind(v); setSel([]); }} options={[{ value: 'all', label: 'All', n: rows.length }, ...kinds.map((k) => ({ value: k, label: k, n: rows.filter((r) => avail!(r) === k).length }))]} />}
         <ColumnFilterSearch rows={base} fields={fields} query={cf.query} onQuery={cf.setQuery} conditions={cf.conditions} onConditions={cf.setConditions} placeholder={placeholder} />
-        {selectable && <DeployBulkBar count={sel.length} onClear={() => setSel([])} onDeploy={() => { onDeploy?.(rows.filter((r) => sel.includes(rowKey(r)))); setSel([]); }} />}
+        {selectable && <DeployBulkBar label={bulkLabel} count={sel.length} onClear={() => setSel([])} onDeploy={() => { onDeploy?.(rows.filter((r) => sel.includes(rowKey(r)))); setSel([]); }} />}
       </div>
       <Paginated rows={cf.filtered} perPage={perPage}>
         {(page) => (

@@ -49,6 +49,7 @@ const VmEndpointsPage = page(() => import('./components/vm/VmListingPages'), 'Vm
 const VmCvesPage = page(() => import('./components/vm/VmListingPages'), 'VmCvesPage');
 const ColumnGalleryPage = page(() => import('./components/ColumnGalleryPage'), 'ColumnGalleryPage');
 const VmVulnerabilitiesPage = page(() => import('./components/vm/VmListingPages'), 'VmVulnerabilitiesPage');
+const VmExceptionsPage = page(() => import('./components/vm/VmExceptionsPage'), 'VmExceptionsPage');
 const VulnerabilitiesListingPage = page(() => import('./components/VulnerabilitiesListingPage'), 'VulnerabilitiesListingPage');
 const DetectedCvesListingPage = page(() => import('./components/DetectedCvesListingPage'), 'DetectedCvesListingPage');
 const BomInventoryListPage = page(() => import('./components/BomInventoryListPage'), 'BomInventoryListPage');
@@ -176,6 +177,7 @@ export default function App() {
       {activePage === 'vm-cves' && <VmCvesPage onNavigate={navigate} />}
       {activePage === 'column-gallery' && <ColumnGalleryPage onNavigate={navigate} />}
       {activePage === 'vm-vulnerabilities' && <VmVulnerabilitiesPage onNavigate={navigate} />}
+      {activePage === 'vm-exceptions' && <VmExceptionsPage onNavigate={navigate} />}
       {activePage === 'detected-cves' && <DetectedCvesListingPage onNavigate={navigate} />}
       {activePage === 'portal' && <RequesterPortalPage onBack={() => window.history.length > 1 ? window.history.back() : navigate('request')} />}
       {activePage === 'bom' && <BomInventoryListPage onNavigate={navigate} />}

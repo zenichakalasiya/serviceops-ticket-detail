@@ -147,3 +147,19 @@ type Rule = { field: string; condition: 'is' | 'is not'; values: string[] };
 let pending: { page: string; rules: Rule[] } | null = null;
 export const setVmDrill = (page: string, rules: Rule[]) => { pending = { page, rules }; };
 export const takeVmDrill = (page: string) => { if (pending?.page !== page) return undefined; const r = pending.rules; pending = null; return r; };
+
+/* Exceptions (Zeni, 1 Dec 2026) */
+export const VM_EXC_TYPE_OPTIONS = [{ label: 'False positive', color: '#7C3AED' }, { label: 'Accepted risk', color: '#D97706' }];
+export const VM_EXC_VALIDITY_OPTIONS = [{ label: 'Permanent', color: '#64748B' }, { label: 'Temporary', color: '#3D8BD0' }, { label: 'Expired', color: '#B6C0CC' }];
+export const VM_EXC_FILTER_ATTRS: Attr[] = [
+  { key: 'subject', label: 'Exception', icon: Bug, type: 'text' },
+  { key: 'x_excType', label: 'Type', icon: ShieldCheck, type: 'select', options: VM_EXC_TYPE_OPTIONS },
+  { key: 'x_validity', label: 'Validity', icon: CalendarDays, type: 'select', options: VM_EXC_VALIDITY_OPTIONS },
+  { key: 'x_excEndpoint', label: 'Endpoint', icon: Monitor, type: 'text' },
+  { key: 'x_excGroup', label: 'Endpoint Group', icon: Network, type: 'text' },
+  { key: 'x_reason', label: 'Reason', icon: AlignLeft, type: 'text' },
+];
+export const VM_EXC_QUICK_FILTERS: QuickFilterDef[] = [
+  { field: 'x_excType', icon: ShieldCheck, tip: 'Filter by type', title: 'Type is', width: 200, row: 'dot', options: VM_EXC_TYPE_OPTIONS },
+  { field: 'x_validity', icon: CalendarDays, tip: 'Filter by validity', title: 'Validity is', width: 190, row: 'dot', options: VM_EXC_VALIDITY_OPTIONS },
+];

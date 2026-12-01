@@ -252,7 +252,7 @@ export function VmDashboardV2({ onNavigate }: { onNavigate?: (page: string) => v
   /* ONE accent, the product blue, in shades (Zeni, 1 Dec 2026): size = how many CVEs the software carries, shade = how
      many endpoints it is on (darker = more widespread). No priority colours. */
   /* the palette's Purple ramp, 20 → 90 (Zeni, 1 Dec 2026) */
-  const SW_SHADES = ['#E6CCFF', '#D9B3FF', '#CC99FF', '#B366FF', '#A64DFF', '#8033CC', '#6626A6'];
+  const SW_SHADES = ['#FAF5FF', '#F2E5FF', '#E6CCFF', '#D9B3FF', '#CC99FF', '#BF80FF']; /* Purple 05 → 50, never darker (Zeni, 1 Dec 2026) */
   const epMax = Math.max(1, ...d.swTop.map((x) => x.eps));
   const swShade = (n: number) => SW_SHADES[Math.min(SW_SHADES.length - 1, Math.floor((n / epMax) * (SW_SHADES.length - 1) + 0.0001))];
   const treemap = useMemo(() => ({
@@ -262,7 +262,7 @@ export function VmDashboardV2({ onNavigate }: { onNavigate?: (page: string) => v
       itemStyle: { borderColor: t.surface, borderWidth: 2, gapWidth: 2 },
       label: { show: true, fontSize: 11.5, fontFamily: t.font, overflow: 'truncate', formatter: (p: any) => `${p.name}\n{n|${p.data.eps} endpoint${p.data.eps === 1 ? '' : 's'}}`, rich: { n: { fontSize: 12, fontWeight: 600, lineHeight: 18 } } },
       upperLabel: { show: false },
-      data: d.swTop.map((x) => { const c = swShade(x.eps), dark = SW_SHADES.indexOf(c) >= 3; return { name: x.name, value: x.cves, eps: x.eps, itemStyle: { color: c }, label: { color: dark ? '#fff' : '#402060', rich: { n: { color: dark ? '#fff' : '#402060' } } } }; }),
+      data: d.swTop.map((x) => { const c = swShade(x.eps), dark = false; return { name: x.name, value: x.cves, eps: x.eps, itemStyle: { color: c }, label: { color: dark ? '#fff' : '#402060', rich: { n: { color: dark ? '#fff' : '#402060' } } } }; }),
     }],
   }), [t.ink]);
 
@@ -279,7 +279,10 @@ export function VmDashboardV2({ onNavigate }: { onNavigate?: (page: string) => v
   }), [t.ink]);
 
   const aMax = Math.max(1, ...Object.values(d.ageMatrix).flat());
-  const aShade = (n: number) => (n ? 0.08 + 0.82 * (Math.log(n + 1) / Math.log(aMax + 1)) : 0);
+  /* the palette's Red 05 → 50 (Zeni, 1 Dec 2026): a cell takes the step of its count (log scale), never darker than 50 */
+  /* non-empty cells start at Red 20 so even 1 CVE stands apart from an empty cell (empty = white, dashed) */
+  const RED_STEPS = ['#FCCFCF', '#F6B1B1', '#F58A8A', '#EC5B5B'];
+  const aStep = (n: number) => (n ? RED_STEPS[Math.min(RED_STEPS.length - 1, Math.max(0, Math.ceil((Math.log(n + 1) / Math.log(aMax + 1)) * RED_STEPS.length) - 1))] : '');
   /* ── Matrix shading: one hue, stronger with the count (log), critical-high corner reads hottest ── */
   const mMax = Math.max(1, ...Object.values(d.matrix).flat());
   const shade = (n: number) => (n ? 0.08 + 0.82 * (Math.log(n + 1) / Math.log(mMax + 1)) : 0);
@@ -367,11 +370,11 @@ export function VmDashboardV2({ onNavigate }: { onNavigate?: (page: string) => v
                 <div key={band} className="contents">
                   <span className="flex items-center text-[12px] text-[color:var(--detail-text,#364658)]">{band}</span>
                   {d.ageMatrix[band].map((n, i) => {
-                    const a = aShade(n), hot = a > 0.55;
+                    const bg = aStep(n);
                     return (
                       <button key={i} type="button" disabled={!n} title={`${PRIOS[i]}, public ${band.toLowerCase()}: ${n.toLocaleString()} CVEs`} onClick={cves([is('x_prio', PRIOS[i]), is('x_pubAge', band)])}
                         className="h-[38px] rounded-[4px] text-[12px] font-semibold tabular-nums transition-shadow enabled:hover:shadow-[0_0_0_1.5px_var(--detail-accent,#3D8BD0)] disabled:cursor-default"
-                        style={{ backgroundColor: n ? `rgba(220,38,38,${a.toFixed(2)})` : 'var(--detail-surface,#F5F7FA)', color: n ? (hot ? '#fff' : 'var(--detail-text,#364658)') : 'var(--detail-text-faint,#B6C0CC)' }}>
+                        style={{ backgroundColor: n ? bg : 'var(--page-background-color,#fff)', border: n ? undefined : '1px dashed var(--detail-border,#DFE5ED)', color: n ? '#4B0B0B' : 'var(--detail-text-faint,#B6C0CC)' }}>
                         {n ? n.toLocaleString() : '—'}
                       </button>
                     );

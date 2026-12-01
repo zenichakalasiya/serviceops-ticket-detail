@@ -120,7 +120,7 @@ export function VmDashboardPage({ onNavigate }: { onNavigate?: (page: string) =>
               const n = d.byP[p], on = d.eps.filter((e) => e.byPriority[p]).length;
               const share = d.cves.length ? (n / d.cves.length) * 100 : 0;
               return (
-                <button key={p} type="button" title={PRIO_HINT[p]} onClick={() => go('vm-cves', is('x_prio', p))} className="rounded-lg border border-[color:var(--detail-border,#e5e7eb)] bg-[color:var(--page-background-color,#fff)] p-4 text-left transition-shadow hover:border-[color:var(--detail-border,#CBD5E1)] hover:shadow-sm">
+                <button key={p} type="button" title={PRIO_HINT[p]} onClick={() => go('vm-cves', is('x_prio', p))} className="rounded-lg border border-[color:var(--default-button-border,#e5e7eb)] bg-[color:var(--page-background-color,#fff)] p-4 text-left transition-shadow hover:border-[color:var(--default-button-border,#CBD5E1)] hover:shadow-sm">
                   <span className="flex items-center gap-2 text-[13px] text-[color:var(--detail-text,#364658)]"><span className="size-2 rounded-full" style={{ backgroundColor: PRIO_COLOR[p] }} />{prioLabel(p)}</span>
                   <span className="mt-2 block text-[22px] font-semibold tabular-nums text-[color:var(--page-text-color,#1E293B)]">{n.toLocaleString()}</span>
                   <span className="mt-1 block text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">{share.toFixed(n && share < 1 ? 2 : 0)}% of CVEs · on {on} endpoint{on === 1 ? '' : 's'}</span>

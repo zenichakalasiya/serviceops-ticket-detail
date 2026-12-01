@@ -3959,6 +3959,21 @@ at `http://10.20.40.92:8088` (key in `scripts/build-vm-data.mjs`) with OUR compo
     size = CVEs, shade = endpoints, palette **Purple 20→90**) | Vulnerability Type · the two tables. Removed: Threat
     Signals, Risk Matrix (severity × EPSS), Priority / Remediation Status / CVE Age donuts. Chart axis text = `AXIS`
     (secondary text colour). Shared `ChartTile` donut "Total" label now `t.ink2` (was invisible).
+- **1 Dec 2026 (late night, Zeni).**
+  - **Exceptions sub-module** `#/vm-exceptions` (`VmExceptionsPage`, store `vmExceptions.ts` = globalThis + localStorage
+    `vmExceptions`, one record PER CVE; `ENDPOINT_GROUPS` mirror Admin › Deployment Management › Endpoint Groups).
+    KPIs All · False positive · Accepted risk; quick filters Type · Validity; columns Exception (CVE id) · Type · Endpoint ·
+    Endpoint Group · Found on · Reason · Validity · Added · Remove. Active exceptions HIDE their CVE × endpoint pairs from
+    Detected CVEs (CVE drops when all its endpoints are excepted) and the endpoint page; expired ones stop hiding.
+  - **Add exception drawer** `VmExceptionPanel`: type cards (radio) · Reason* · Validity Permanent/Temporary(+date) ·
+    sub-tabs Endpoints | Endpoint Groups (search + column filter + checkboxes). Opened from Detected CVEs (checkboxes +
+    `AssetRegisterPage bulkMenu` = Take Action bar, `BulkMenuBar` exported) and the endpoint page (CVEs and Affected
+    Software views have checkboxes; endpoint pre-selected; a third pill "Exceptions" lists this endpoint's).
+  - Vulnerabilities page **V1 | V2** pill (localStorage `vmVulnPageVer`): V2 = `vm-fix2` columns with a CVEs column
+    (`CveIdsCell`: first id + "+N" hover card, View more/less in its header).
+  - Manual Patch drawer: Patch details grey accordion (chevron on the RIGHT, also on Software details) → Remediation
+    steps → Endpoints with checkboxes → Take Action › Create Package Deployment.
+  - Dashboard: Age matrix = Red 20→50 (empty cells white + dashed); software treemap = Purple 05→50.
 - Not built from the reference: Scan Now, running a fix on the local computer (the link is view-only), History tab, Central server page.
 - Open with Zeni: "redirect to the listing page of that ID" was read as "open that record's page";   sidebar name/placement; module version: "Vulnerability (New)" v1 at a67a70c (1 Dec 2026).
 

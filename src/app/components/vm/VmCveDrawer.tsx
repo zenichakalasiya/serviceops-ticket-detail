@@ -227,8 +227,8 @@ export function VmCveDrawer(stack: StackProps) {
   const stepper = (i: number, n: number, go: (d: number) => void) => asUi === 'l3' && n > 1 && (
     <div className="flex items-center gap-1 border-b border-[color:var(--detail-border-soft,#EEF2F6)] px-5 py-2 text-[12px] text-[color:var(--detail-text-secondary,#64748B)]">
       <span className="tabular-nums">{i + 1} of {n}</span>
-      <button type="button" aria-label="Previous" title="Previous" disabled={i <= 0} onClick={() => go(-1)} className="ml-auto flex size-7 items-center justify-center rounded border border-[color:var(--detail-border,#DFE5ED)] text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)] disabled:cursor-not-allowed disabled:opacity-40"><ChevronRight size={14} className="rotate-180" /></button>
-      <button type="button" aria-label="Next" title="Next" disabled={i >= n - 1} onClick={() => go(1)} className="flex size-7 items-center justify-center rounded border border-[color:var(--detail-border,#DFE5ED)] text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)] disabled:cursor-not-allowed disabled:opacity-40"><ChevronRight size={14} /></button>
+      <button type="button" aria-label="Previous" title="Previous" disabled={i <= 0} onClick={() => go(-1)} className="ml-auto flex size-7 items-center justify-center rounded border border-[color:var(--default-button-border,#DFE5ED)] text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)] disabled:cursor-not-allowed disabled:opacity-40"><ChevronRight size={14} className="rotate-180" /></button>
+      <button type="button" aria-label="Next" title="Next" disabled={i >= n - 1} onClick={() => go(1)} className="flex size-7 items-center justify-center rounded border border-[color:var(--default-button-border,#DFE5ED)] text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)] disabled:cursor-not-allowed disabled:opacity-40"><ChevronRight size={14} /></button>
     </div>
   );
   /* Affected Assets, grouped by software: each program once, with the endpoints it is on. */
@@ -274,7 +274,7 @@ export function VmCveDrawer(stack: StackProps) {
   /* `fix` = "the endpoints with no patch": whichever of Manual Workaround / No fix yet this CVE has. */
   const goEndpoints = (fix?: string) => { setQ(''); setFlt(fix ? { fix: ['Manual Workaround', 'No fix yet'].filter((v) => c.hits.some((h) => hitAvail(h) === v)) } : {}); setTab('endpoints'); };
   const tile = 'rounded-lg border border-[color:var(--detail-border,#e5e7eb)] bg-[color:var(--page-background-color,#fff)] px-4 py-3 text-left';
-  const tileBtn = `${tile} transition-shadow hover:border-[color:var(--detail-border,#CBD5E1)] hover:shadow-sm`;
+  const tileBtn = `${tile} transition-shadow hover:border-[color:var(--default-button-border,#CBD5E1)] hover:shadow-sm`;
   const tLabel = 'text-[12px] text-[color:var(--detail-text-secondary,#64748B)]';
   const tValue = 'mt-1 text-[22px] font-semibold leading-7 tabular-nums';
   const tSub = 'mt-0.5 text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]';
@@ -306,7 +306,7 @@ export function VmCveDrawer(stack: StackProps) {
   const rDeploy = rem('Deploy Patch'), rManual = rem('Manual Patch'), rWork = rem('Manual Workaround'), rNone = rem('No fix yet');
   const goSoftware = (v: string) => { setQ(''); setTypeF([]); setFlt({ fix: [v] }); setBy('software'); setTab('endpoints'); };
   const onSoftware = (v: string) => tab === 'endpoints' && by === 'software' && (flt.fix ?? []).length === 1 && flt.fix![0] === v;
-  const remBtn = 'mt-2.5 inline-flex h-8 items-center gap-1 rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-3 text-[13px] font-medium text-[color:var(--detail-text,#364658)] transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)] hover:text-[color:var(--detail-accent,#3D8BD0)] disabled:cursor-not-allowed disabled:border-[color:var(--detail-border,#E5E7EB)] disabled:bg-[color:var(--detail-surface,#F9FAFB)] disabled:text-[color:var(--detail-text-faint,#98A2B3)]';
+  const remBtn = 'mt-2.5 inline-flex h-8 items-center gap-1 rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-3 text-[13px] font-medium text-[color:var(--detail-text,#364658)] transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)] hover:text-[color:var(--detail-accent,#3D8BD0)] disabled:cursor-not-allowed disabled:border-[color:var(--default-button-border,#E5E7EB)] disabled:bg-[color:var(--detail-surface,#F9FAFB)] disabled:text-[color:var(--detail-text-faint,#98A2B3)]';
   const remHead = 'flex items-center gap-1.5 text-[13px] font-semibold leading-5 text-[color:var(--detail-text,#364658)]';
   const remRow = 'flex items-center justify-between gap-3 text-[12.5px] text-[color:var(--detail-text-secondary,#64748B)]';
   /* the No fix link (a blue text link, not a button) and its name (Zeni, 1 Dec 2026) */
@@ -363,7 +363,7 @@ export function VmCveDrawer(stack: StackProps) {
             {(fixUi === 'h2' || fixUi === 'h4') && (
               <div className="space-y-2">
                 {fixItems.map((it) => (
-                  <button key={it.key} type="button" onClick={it.go} className={`group block w-full rounded-lg px-3 py-2.5 text-left transition-colors ${fixUi === 'h4' ? 'bg-[color:var(--detail-surface,#F9FAFC)] hover:bg-[color:var(--detail-segment-active-bg,#F1F5F9)]' : 'border border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)] hover:border-[color:var(--detail-accent,#3D8BD0)] hover:bg-[color:var(--detail-surface,#F8FBFE)]'}`}>
+                  <button key={it.key} type="button" onClick={it.go} className={`group block w-full rounded-lg px-3 py-2.5 text-left transition-colors ${fixUi === 'h4' ? 'bg-[color:var(--detail-surface,#F9FAFC)] hover:bg-[color:var(--detail-segment-active-bg,#F1F5F9)]' : 'border border-[color:var(--default-button-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)] hover:border-[color:var(--detail-accent,#3D8BD0)] hover:bg-[color:var(--detail-surface,#F8FBFE)]'}`}>
                     <span className="flex items-center gap-2">
                       {availTag(it.key)}
                       <span className="ml-auto flex items-baseline gap-1"><b className="text-[16px] font-semibold leading-5 tabular-nums text-[color:var(--page-text-color,#1E293B)]">{it.n}</b><span className="text-[12px] text-[color:var(--detail-text-secondary,#64748B)]">{it.unit}</span></span>
@@ -733,7 +733,7 @@ export function VmCveDrawer(stack: StackProps) {
                   <div className={endpointCardGrid}>
                     {page.map(({ ep, xs, top, first }) => (
                       <EndpointCard key={ep.id} id={ep.id} name={ep.name} osName={ep.osName} onOpen={() => open.endpoint(ep.id)} wide={['Patch Availability']}
-                        top={<button type="button" onClick={() => setEpSoft(ep.id)} title="Show the software this CVE was found in" className="inline-flex h-7 items-center gap-1 whitespace-nowrap rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-2.5 text-[12px] font-medium text-[color:var(--detail-text,#364658)] transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)] hover:text-[color:var(--detail-accent,#3D8BD0)]">View software<ChevronRight size={13} /></button>}
+                        top={<button type="button" onClick={() => setEpSoft(ep.id)} title="Show the software this CVE was found in" className="inline-flex h-7 items-center gap-1 whitespace-nowrap rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-2.5 text-[12px] font-medium text-[color:var(--detail-text,#364658)] transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)] hover:text-[color:var(--detail-accent,#3D8BD0)]">View software<ChevronRight size={13} /></button>}
                         fields={[
                           ['IP Address', ep.ip || '—'], ['OS Name', <span key="o" title={ep.osName}>{ep.osName}</span>], ['OS Version', ep.osVersion || '—'],
                           ['Affected Software', <b key="n" className="font-semibold tabular-nums">{xs.length}</b>], ['Discover Date', fmtDay(first)],

@@ -83,6 +83,7 @@ export function AssetRegisterPage({
   quickFilters,
   moreActions,
   bulkActions,
+  bulkMenu,
   primaryAction,
   primaryActionInTitle = false,
   titleExtra,
@@ -212,6 +213,9 @@ export function AssetRegisterPage({
   onUpdateRow?: (id: string, patch: Partial<Ticket>) => void;
   /** Actions on the ticked rows, in a bar over the grid while any are ticked (Compliance Policy). */
   bulkActions?: { label: string; icon?: React.ReactNode; danger?: boolean; onClick: (ids: string[]) => void }[];
+  /** Draw the bulk actions as the Patch module's bar: a "Take Action" menu, the selected-count chip, Unselect all
+      (Vulnerability (New) › Detected CVEs, Zeni 1 Dec 2026). */
+  bulkMenu?: boolean;
   /** Takes over what a row CLICK opens. Registers open their record's detail drawer through
       the shared stack; a module whose rows are not records with a detail page (My Team's
       people) handles the click itself and shows its own panel. */
@@ -625,13 +629,14 @@ export function AssetRegisterPage({
                   overview
                 ) : (
                 <>
-                {bulkActions && selectedTickets.size > 0 && (
+                {bulkActions && bulkMenu && selectedTickets.size > 0 && <BulkMenuBar count={selectedTickets.size} actions={bulkActions} onRun={(a) => { a.onClick([...selectedTickets]); setSelectedTickets(new Set()); }} onClear={() => setSelectedTickets(new Set())} />}
+                {bulkActions && !bulkMenu && selectedTickets.size > 0 && (
                   <div className="mx-6 mb-2 flex items-center gap-2 rounded-lg border border-[color:var(--detail-border,#D6E6F5)] bg-[color:var(--detail-surface,#F3F8FD)] px-3 py-1.5">
                     <span className="text-[13px] font-medium text-[color:var(--detail-text,#364658)]">{selectedTickets.size} selected</span>
                     <span className="mx-1 h-4 w-px bg-[color:var(--neutral-lighter,#D6E6F5)]" />
                     {bulkActions.map((a) => (
                       <button key={a.label} type="button" onClick={() => { a.onClick([...selectedTickets]); setSelectedTickets(new Set()); }}
-                        className={'inline-flex h-7 items-center gap-1.5 rounded border bg-[color:var(--page-background-color,#fff)] px-2.5 text-[12px] font-medium transition-colors ' + (a.danger ? 'border-[color:var(--red-20,#F5C2C2)] text-[color:var(--detail-tag-danger-text,#B42318)] hover:bg-[color:var(--detail-tag-danger-bg,#FEF3F2)]' : 'border-[color:var(--detail-border,#DFE5ED)] text-[color:var(--detail-text,#364658)] hover:bg-[color:var(--detail-surface,#F5F7FA)]')}>{a.icon}{a.label}</button>
+                        className={'inline-flex h-7 items-center gap-1.5 rounded border bg-[color:var(--page-background-color,#fff)] px-2.5 text-[12px] font-medium transition-colors ' + (a.danger ? 'border-[color:var(--red-20,#F5C2C2)] text-[color:var(--detail-tag-danger-text,#B42318)] hover:bg-[color:var(--detail-tag-danger-bg,#FEF3F2)]' : 'border-[color:var(--default-button-border,#DFE5ED)] text-[color:var(--detail-text,#364658)] hover:bg-[color:var(--detail-surface,#F5F7FA)]')}>{a.icon}{a.label}</button>
                     ))}
                     <button type="button" onClick={() => setSelectedTickets(new Set())} className="ml-auto text-[12px] font-medium text-[color:var(--page-link-color,#3D8BD0)] hover:underline">Clear selection</button>
                   </div>
@@ -704,7 +709,7 @@ export function AssetRegisterPage({
                             setJumpOpen((v) => !v);
                             setJumpQuery('');
                           }}
-                          className="inline-flex h-7 items-center gap-1.5 rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-2.5 text-[12px] font-medium text-[color:var(--detail-text,#364658)] transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)] hover:bg-[color:var(--detail-surface,#F5FAFF)]"
+                          className="inline-flex h-7 items-center gap-1.5 rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-2.5 text-[12px] font-medium text-[color:var(--detail-text,#364658)] transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)] hover:bg-[color:var(--detail-surface,#F5FAFF)]"
                         >
                           Jump to group
                           <ChevronUp size={13} className={`text-[color:var(--detail-text-faint,#9CA3AF)] transition-transform ${jumpOpen ? 'rotate-180' : ''}`} />
@@ -721,7 +726,7 @@ export function AssetRegisterPage({
                                 }}
                                 onBlur={() => setJumpOpen(false)}
                                 placeholder={'Search ' + (footerGroup.label ?? '').toLowerCase() + '...'}
-                                className="h-8 w-full rounded border border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--detail-surface,#F9FAFB)] px-2.5 text-[12px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:border-[color:var(--detail-accent,#3D8BD0)] focus:bg-[color:var(--page-background-color,#fff)] focus:outline-none"
+                                className="h-8 w-full rounded border border-[color:var(--field-border-color,#E5E7EB)] bg-[color:var(--detail-surface,#F9FAFB)] px-2.5 text-[12px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:border-[color:var(--detail-accent,#3D8BD0)] focus:bg-[color:var(--page-background-color,#fff)] focus:outline-none"
                               />
                             </div>
                             <div className="max-h-[300px] overflow-y-auto pb-1">
@@ -771,6 +776,38 @@ export function AssetRegisterPage({
       <div className="flex flex-1 flex-col overflow-hidden">
         <Header selectedCount={selectedTickets.size} />
         {body}
+      </div>
+    </div>
+  );
+}
+
+/* The Patch module's bulk bar (PatchComputersTab): Take Action ▾ · "N records selected" · Unselect all. */
+export function BulkMenuBar({ count, actions, onRun, onClear, className = 'mx-6 mb-2' }: { className?: string; count: number; actions: { label: string; icon?: React.ReactNode; danger?: boolean; onClick: (ids: string[]) => void }[]; onRun: (a: { onClick: (ids: string[]) => void }) => void; onClear: () => void }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <div className={`relative z-[46] ${className} flex flex-wrap items-center gap-3 rounded-md border border-[color:var(--detail-border,#E3E8EF)] bg-[color:var(--page-background-color,#fff)] px-3.5 py-2 shadow-[0_1px_2px_rgba(16,24,40,0.04),0_2px_6px_rgba(16,24,40,0.06)]`}>
+      <div className="relative">
+        <button type="button" onClick={() => setOpen((v) => !v)} aria-expanded={open} className={`inline-flex h-8 items-center gap-1.5 rounded border bg-[color:var(--page-background-color,#fff)] px-3 text-[13px] font-medium text-[color:var(--detail-text,#364658)] transition-colors ${open ? 'border-[color:var(--detail-accent,#3D8BD0)]' : 'border-[color:var(--default-button-border,#DFE5ED)] hover:bg-[color:var(--detail-surface,#F5F7FA)]'}`}>
+          Take Action <ChevronUp size={14} className={`text-[color:var(--detail-text-muted,#7B8FA5)] transition-transform ${open ? '' : 'rotate-180'}`} />
+        </button>
+        {open && (
+          <>
+            <div className="fixed inset-0 z-40" onClick={() => setOpen(false)} />
+            <div className="app-menu absolute left-0 top-full z-50 mt-1 w-[220px] rounded-lg border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--dropdown-background,#fff)] py-1 shadow-lg">
+              {actions.map((a) => (
+                <button key={a.label} type="button" onClick={() => { setOpen(false); onRun(a); }} className={`flex w-full items-center gap-2.5 px-4 py-2 text-left text-[13px] transition-colors hover:bg-[color:var(--detail-surface,#F9FAFB)] ${a.danger ? 'text-[color:var(--detail-tag-danger-text,#B42318)]' : 'text-[color:var(--detail-text,#364658)]'}`}>
+                  {a.icon && <span className="flex-shrink-0 text-[color:var(--detail-text-secondary,#6B7280)]">{a.icon}</span>}<span className="flex-1">{a.label}</span>
+                </button>
+              ))}
+            </div>
+          </>
+        )}
+      </div>
+      <div className="flex items-center gap-2 text-[13px]">
+        <span className="inline-flex h-[22px] min-w-[22px] items-center justify-center rounded-md bg-[color:var(--detail-pill-bg,#EAF2FB)] px-1.5 text-[12px] font-semibold tabular-nums text-[color:var(--detail-accent,#3D8BD0)]">{count}</span>
+        <span className="text-[color:var(--detail-text-secondary,#64748B)]">{count === 1 ? 'record' : 'records'} selected</span>
+        <span className="h-4 w-px bg-[color:var(--neutral-lighter,#E3E8EF)]" />
+        <button type="button" onClick={onClear} className="text-[12px] font-medium text-[color:var(--page-link-color,#3D8BD0)] hover:underline">Unselect all</button>
       </div>
     </div>
   );

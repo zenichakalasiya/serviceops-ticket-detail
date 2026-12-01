@@ -1,4 +1,5 @@
 import { PrioBars } from './vm/PrioBars';
+import { CveIdsCell } from './vm/CveIdsCell';
 import { Fragment, cloneElement, isValidElement, useEffect, useLayoutEffect, useRef, useState, type ReactElement } from 'react';
 import { createPortal } from 'react-dom';
 import { Archive, Hand, ArchiveRestore, CalendarClock, Copy, History, Loader2, Play, MoreVertical, SquarePen, GitMerge, TriangleAlert, Armchair, ArrowDown, ArrowLeftRight, ArrowLeftToLine, ArrowRightToLine, ArrowUp, ArrowUpDown, Check, ChevronDown, CircleCheck, CornerUpLeft, AirVent, BatteryFull, Cable, Camera, Database, FileText, Headphones, Keyboard, MemoryStick, Mouse, Plug, Printer, SprayCan, Trash2, Usb, Lightbulb, MonitorCog, Smartphone, Server, AppWindow, Lock, ChevronLeft, ChevronRight, ExternalLink, EyeOff, Filter, Flag, RotateCw, GripVertical, Inbox, Layers, ListChecks, MessageSquare, Package, Pencil, Pin, Plus, Search, SearchX, ThumbsDown, ThumbsUp, UserCheck, Wrench, X } from 'lucide-react';
@@ -22,7 +23,7 @@ import { PROJECT_FILTER_ATTRS, PROJECT_STATUS_OPTIONS } from './projectFilterAtt
 import { DEPLOY_STATUS_OPTIONS, PATCH_DEPLOY_FILTER_ATTRS, PATCH_FILTER_ATTRS } from './patchFilterAttrs';
 import { PACKAGE_DEPLOY_FILTER_ATTRS, REGISTRY_DEPLOY_FILTER_ATTRS } from './packageFilterAttrs';
 import { NumLink } from './NumLink';
-import { VM_CVE_FILTER_ATTRS, VM_ENDPOINT_FILTER_ATTRS, VM_FIX_FILTER_ATTRS, VM_PRIO_OPTIONS } from './vm/vmFilterAttrs';
+import { VM_CVE_FILTER_ATTRS, VM_ENDPOINT_FILTER_ATTRS, VM_FIX_FILTER_ATTRS, VM_EXC_FILTER_ATTRS, VM_PRIO_OPTIONS } from './vm/vmFilterAttrs';
 import { useVmEpColUi } from './vm/vmCveUi';
 import { POLICY_FILTER_ATTRS, POLICY_RESULT_OPTIONS, POLICY_STATUS_OPTIONS, POSTURE_OPTIONS, SCAN_STATUS_OPTIONS, VIZ_BENCHMARK_FILTER_ATTRS, VIZ_RESOURCE_FILTER_ATTRS, VIZ_RULE_FILTER_ATTRS } from './complianceFilterAttrs';
 import { APT_FILTER_ATTRS } from './automaticPatchTests';
@@ -93,7 +94,7 @@ function InlineSelect({
   onPick,
   menuWidth,
   user,
-  accent = 'var(--detail-accent,#3D8BD0)',
+  accent = 'var(--blue-60-fill,#3D8BD0)',
   showUnassigned = true,
   searchable,
   searchPlaceholder = 'Search for users...',
@@ -163,7 +164,7 @@ function InlineSelect({
       <button
         ref={btnRef}
         onClick={toggle}
-        className={`flex h-12 w-full items-center gap-1.5 rounded-md border px-2 text-left transition-colors ${open ? 'border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)]' : 'border-transparent hover:border-[color:var(--detail-border,#DFE5ED)] hover:bg-[color:var(--detail-surface,#F9FAFB)]'}`}
+        className={`flex h-12 w-full items-center gap-1.5 rounded-md border px-2 text-left transition-colors ${open ? 'border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)]' : 'border-transparent hover:border-[color:var(--default-button-border,#DFE5ED)] hover:bg-[color:var(--detail-surface,#F9FAFB)]'}`}
       >
         <span className="min-w-0 truncate">{children}</span>
         <ChevronDown
@@ -191,14 +192,14 @@ function InlineSelect({
                       placeholder={searchPlaceholder}
                       value={query}
                       onChange={(e) => setQuery(e.target.value)}
-                      className="w-full rounded border border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--detail-surface,#F9FAFB)] py-2 pl-9 pr-3 text-[13px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:border-transparent focus:outline-none focus:ring-2 focus:ring-[color:var(--detail-accent,#3D8BD0)]"
+                      className="w-full rounded border border-[color:var(--field-border-color,#E5E7EB)] bg-[color:var(--detail-surface,#F9FAFB)] py-2 pl-9 pr-3 text-[13px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:border-transparent focus:outline-none focus:ring-2 focus:ring-[color:var(--detail-accent,#3D8BD0)]"
                     />
                   </div>
                 </div>
                 {showUnassigned && (
                   <button
                     onClick={(e) => { e.stopPropagation(); onPick('Unassigned'); setOpen(false); }}
-                    className={`flex w-full items-center gap-3 border-b border-[color:var(--detail-border,#E5E7EB)] px-3 py-2 text-left transition-colors ${value === 'Unassigned' ? 'bg-[color:var(--detail-pill-bg,#EBF5FF)]' : 'hover:bg-[color:var(--detail-surface,#F5F7FA)]'}`}
+                    className={`flex w-full items-center gap-3 border-b border-[color:var(--default-button-border,#E5E7EB)] px-3 py-2 text-left transition-colors ${value === 'Unassigned' ? 'bg-[color:var(--detail-pill-bg,#EBF5FF)]' : 'hover:bg-[color:var(--detail-surface,#F5F7FA)]'}`}
                   >
                     <span className="size-5 flex-shrink-0 rounded-full border-2 border-dashed border-[color:var(--border-color-hover,#9CA3AF)]" />
                     <span className={`min-w-0 flex-1 truncate text-[13px] ${value === 'Unassigned' ? 'font-medium text-[color:var(--page-text-color,#1E293B)]' : 'text-[color:var(--detail-text,#364658)]'}`}>Unassigned</span>
@@ -251,7 +252,7 @@ function InlineSelect({
                       onChange={(e) => setQuery(e.target.value)}
                       onKeyDown={(e) => e.key === 'Escape' && setQuery('')}
                       placeholder={searchPlaceholder}
-                      className="h-8 w-full rounded border border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--detail-surface,#F9FAFB)] pl-8 pr-2 text-[13px] text-[color:var(--detail-text,#364658)] outline-none placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:border-[color:var(--detail-accent,#3D8BD0)] focus:bg-[color:var(--page-background-color,#fff)]"
+                      className="h-8 w-full rounded border border-[color:var(--field-border-color,#E5E7EB)] bg-[color:var(--detail-surface,#F9FAFB)] pl-8 pr-2 text-[13px] text-[color:var(--detail-text,#364658)] outline-none placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:border-[color:var(--detail-accent,#3D8BD0)] focus:bg-[color:var(--page-background-color,#fff)]"
                     />
                   </div>
                 </div>
@@ -344,7 +345,7 @@ function MultiUserSelect({
   options,
   values,
   onChange,
-  accent = 'var(--orange-50,#E67E22)',
+  accent = 'var(--orange-65-fill,#E67E22)',
   searchPlaceholder = 'Search users and groups...',
   children,
 }: {
@@ -398,7 +399,7 @@ function MultiUserSelect({
       <button
         ref={btnRef}
         onClick={toggle}
-        className={`flex h-12 w-full items-center gap-1.5 rounded-md border px-2 text-left transition-colors ${open ? 'border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)]' : 'border-transparent hover:border-[color:var(--detail-border,#DFE5ED)] hover:bg-[color:var(--detail-surface,#F9FAFB)]'}`}
+        className={`flex h-12 w-full items-center gap-1.5 rounded-md border px-2 text-left transition-colors ${open ? 'border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)]' : 'border-transparent hover:border-[color:var(--default-button-border,#DFE5ED)] hover:bg-[color:var(--detail-surface,#F9FAFB)]'}`}
       >
         <span className="min-w-0 truncate">{children}</span>
         <ChevronDown
@@ -424,7 +425,7 @@ function MultiUserSelect({
                   placeholder={searchPlaceholder}
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
-                  className="w-full rounded border border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--detail-surface,#F9FAFB)] py-2 pl-9 pr-3 text-[13px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:border-transparent focus:outline-none focus:ring-2 focus:ring-[color:var(--detail-accent,#3D8BD0)]"
+                  className="w-full rounded border border-[color:var(--field-border-color,#E5E7EB)] bg-[color:var(--detail-surface,#F9FAFB)] py-2 pl-9 pr-3 text-[13px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:border-transparent focus:outline-none focus:ring-2 focus:ring-[color:var(--detail-accent,#3D8BD0)]"
                 />
               </div>
             </div>
@@ -452,7 +453,7 @@ function MultiUserSelect({
                       type="checkbox"
                       checked={active}
                       readOnly
-                      className="pointer-events-none h-3.5 w-3.5 flex-shrink-0 rounded border-[color:var(--detail-border,#d1d5db)] text-[color:var(--detail-accent,#3D8BD0)] focus:ring-0"
+                      className="pointer-events-none h-3.5 w-3.5 flex-shrink-0 rounded border-[color:var(--field-border-color,#d1d5db)] text-[color:var(--detail-accent,#3D8BD0)] focus:ring-0"
                     />
                     <span
                       className={`flex size-5 flex-shrink-0 items-center justify-center rounded text-[9px] font-semibold text-[color:var(--on-fill,#fff)] ${active ? 'ring-2 ring-[color:var(--detail-accent,#3D8BD0)]/30' : ''}`}
@@ -740,6 +741,10 @@ export type RowAction =
   | 'exploited-cves'
   /* Vulnerabilities › Deployable Patches: the row's Deploy Patch CTA */
   | 'deploy-patch'
+  /* Vulnerabilities V2 › CVEs: open one CVE from the list (the id rides on the row as x_openCve) */
+  | 'open-cve'
+  /* Vulnerability (New) › Exceptions: remove one */
+  | 'remove-exception'
   /* Compliance Policy: scan now. */
   | 'run'
   /* Compliance Policy: archive or unarchive (there is no delete). */
@@ -804,7 +809,7 @@ const ASSIGNEE_OPTIONS: CellOption[] = [
 const requesterAvatar = (name: string) => {
   const clean = name?.trim() || '';
   const initials = clean.split(' ').filter(Boolean).map((p) => p[0]).join('').slice(0, 2).toUpperCase();
-  return { initials, color: 'var(--detail-accent,#3D8BD0)' };
+  return { initials, color: 'var(--blue-60-fill,#3D8BD0)' };
 };
 /* Task names shown in the hover card, themed by subject — the same mapping idea the
    detail page's seedTasksFor/TASK_THEMES uses, so both screens tell one story. */
@@ -1269,7 +1274,7 @@ function HeaderMenu({
                   onChange={(e) => setCq(e.target.value)}
                   onKeyDown={(e) => { if (e.key === 'Escape') { setView('root'); setCq(''); } }}
                   placeholder="Search columns..."
-                  className="w-full rounded border border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--detail-surface,#F9FAFB)] py-1.5 pl-9 pr-3 text-[13px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:border-transparent focus:outline-none focus:ring-2 focus:ring-[color:var(--detail-accent,#3D8BD0)]"
+                  className="w-full rounded border border-[color:var(--field-border-color,#E5E7EB)] bg-[color:var(--detail-surface,#F9FAFB)] py-1.5 pl-9 pr-3 text-[13px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:border-transparent focus:outline-none focus:ring-2 focus:ring-[color:var(--detail-accent,#3D8BD0)]"
                 />
               </div>
             </div>
@@ -1393,7 +1398,7 @@ export function ColumnManager({
               value={q}
               onChange={(e) => setQ(e.target.value)}
               placeholder={searchPlaceholder}
-              className="w-full rounded border border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--detail-surface,#F9FAFB)] py-2 pl-9 pr-3 text-[13px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:border-transparent focus:outline-none focus:ring-2 focus:ring-[color:var(--detail-accent,#3D8BD0)]"
+              className="w-full rounded border border-[color:var(--field-border-color,#E5E7EB)] bg-[color:var(--detail-surface,#F9FAFB)] py-2 pl-9 pr-3 text-[13px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:border-transparent focus:outline-none focus:ring-2 focus:ring-[color:var(--detail-accent,#3D8BD0)]"
             />
           </div>
         </div>
@@ -1504,7 +1509,7 @@ const SLA_TONE: Record<SlaTone, { bg: string; fg: string; flip?: boolean }> = {
   breached: { bg: 'var(--detail-tag-danger-bg,#FFEBEE)', fg: 'var(--red-65,#E74C3C)', flip: true },
   due: { bg: 'var(--detail-tag-warning-bg,#FFF3E0)', fg: 'var(--orange-50,#F39C12)' },
   ok: { bg: 'var(--detail-tag-success-bg,#E8F5E9)', fg: 'var(--green-50,#27AE60)' },
-  done: { bg: 'var(--detail-segment-active-bg,#F1F5F9)', fg: '#64748B' },
+  done: { bg: 'var(--detail-segment-active-bg,#F1F5F9)', fg: 'var(--detail-text-muted,#64748B)' },
 };
 /** The grid's SLA pill (flipped hourglass when breached) — also used by the Kanban cards. */
 export function DueByPill({
@@ -1653,7 +1658,7 @@ interface TicketTableProps {
       'asset' renders the Hardware Assets columns (Asset Type · Status · Host Name ·
       IP · Used By · Managed By Group · Managed By · Serial). Each module gets its
       own storage key, so request column prefs stay intact. */
-  moduleCols?: 'change' | 'release' | 'asset' | 'software' | 'meter' | 'cmdb' | 'knowledge' | 'report' | 'task' | 'team' | 'project' | 'vuln' | 'cve' | 'endpoint' | 'patch' | 'patch-deployment' | 'package-deployment' | 'registry-deployment' | 'compliance-policy' | 'cviz-benchmark' | 'cviz-rule' | 'cviz-resource' | 'vm-endpoint' | 'vm-cve' | 'vm-fix' | 'vm-manual' | 'apt' | 'apd' | 'nonit' | 'consumable' | 'license' | 'contract' | 'purchase' | 'approval' | 'gallery';
+  moduleCols?: 'change' | 'release' | 'asset' | 'software' | 'meter' | 'cmdb' | 'knowledge' | 'report' | 'task' | 'team' | 'project' | 'vuln' | 'cve' | 'endpoint' | 'patch' | 'patch-deployment' | 'package-deployment' | 'registry-deployment' | 'compliance-policy' | 'cviz-benchmark' | 'cviz-rule' | 'cviz-resource' | 'vm-endpoint' | 'vm-cve' | 'vm-fix' | 'vm-fix2' | 'vm-manual' | 'vm-exception' | 'apt' | 'apd' | 'nonit' | 'consumable' | 'license' | 'contract' | 'purchase' | 'approval' | 'gallery';
   /** Per-row actions — the Approvals grid's decisions, and the Reports grid's Action
       column. The module decides what each one does. */
   onRowAction?: (ticket: Ticket, action: RowAction) => void;
@@ -2202,6 +2207,31 @@ export function TicketTable({
         { key: 'x_impacted', label: 'Impacted Endpoints', w: 170 },
         { key: 'x_deployAction', label: 'Actions', w: 160 },
     ],
+    /* Vulnerability (New) › Exceptions (Zeni, 1 Dec 2026) — Exception is the CVE id only; Endpoint Group = names only */
+    'vm-exception': [
+        { key: 'subject', label: 'Exception', w: 170 },
+        { key: 'x_excType', label: 'Type', w: 150 },
+        { key: 'x_excEndpoint', label: 'Endpoint', w: 230 },
+        { key: 'x_excGroup', label: 'Endpoint Group', w: 200 },
+        { key: 'x_foundOn', label: 'Found on', w: 130 },
+        { key: 'x_reason', label: 'Reason', flex: true, w: 240, maxW: 420 },
+        { key: 'x_validity', label: 'Validity', w: 170 },
+        { key: 'x_added', label: 'Added', w: 130 },
+        { key: 'x_excAction', label: 'Actions', w: 110 },
+    ],
+    /* Vulnerabilities V2 (Zeni, 1 Dec 2026): Total CVEs becomes a CVEs column — the first ID, "+N" lists them all */
+    'vm-fix2': [
+        { key: 'id', label: 'ID', w: 104 },
+        { key: 'subject', label: 'Title', flex: true, w: 300, maxW: 520 },
+        { key: 'x_severity', label: 'Severity', w: 130 },
+        { key: 'x_kevCount', label: 'Exploited CVEs', w: 150 },
+        { key: 'x_cveIdsCol', label: 'CVEs', w: 230 },
+        { key: 'x_category', label: 'Patch Category', w: 170 },
+        { key: 'x_cvss', label: 'CVSS 3.1 Score', w: 150 },
+        { key: 'x_pubDate', label: 'Release Date', w: 150 },
+        { key: 'x_impacted', label: 'Impacted Endpoints', w: 170 },
+        { key: 'x_deployAction', label: 'Actions', w: 160 },
+    ],
     /* Vulnerabilities › Manual Patches (Zeni, 30 Nov 2026): a software upgrade applied by hand — NO ID column (a manual
        patch has none). Patch Availability is the Manual Patch button that opens its remediation steps. */
     'vm-manual': [
@@ -2430,7 +2460,7 @@ export function TicketTable({
      the request extras. */
   /* Vulnerability (New) › Detected CVEs: the Impacted Endpoints look (E1 | E2 | E3) re-renders the grid when picked. */
   const vmEpColUi = useVmEpColUi();
-  const MODULE_ATTRS = moduleCols === 'asset' ? HARDWARE_FILTER_ATTRS : moduleCols === 'software' ? SOFTWARE_FILTER_ATTRS : moduleCols === 'nonit' ? NONIT_FILTER_ATTRS : moduleCols === 'consumable' ? CONSUMABLE_FILTER_ATTRS : moduleCols === 'license' ? LICENSE_FILTER_ATTRS : moduleCols === 'contract' ? CONTRACT_FILTER_ATTRS : moduleCols === 'purchase' ? PURCHASE_FILTER_ATTRS : moduleCols === 'meter' ? METER_FILTER_ATTRS : moduleCols === 'cmdb' ? CMDB_FILTER_ATTRS : moduleCols === 'knowledge' ? KNOWLEDGE_FILTER_ATTRS : moduleCols === 'report' ? REPORT_FILTER_ATTRS : moduleCols === 'task' ? TASK_FILTER_ATTRS : moduleCols === 'team' ? TEAM_FILTER_ATTRS : moduleCols === 'project' ? PROJECT_FILTER_ATTRS : moduleCols === 'vuln' ? VULN_FILTER_ATTRS : moduleCols === 'cve' ? CVE_FILTER_ATTRS : moduleCols === 'endpoint' ? ENDPOINT_FILTER_ATTRS : moduleCols === 'patch' ? PATCH_FILTER_ATTRS : moduleCols === 'patch-deployment' ? PATCH_DEPLOY_FILTER_ATTRS : moduleCols === 'package-deployment' ? PACKAGE_DEPLOY_FILTER_ATTRS : moduleCols === 'registry-deployment' ? REGISTRY_DEPLOY_FILTER_ATTRS : moduleCols === 'compliance-policy' ? POLICY_FILTER_ATTRS : moduleCols === 'cviz-benchmark' ? VIZ_BENCHMARK_FILTER_ATTRS : moduleCols === 'cviz-rule' ? VIZ_RULE_FILTER_ATTRS : moduleCols === 'cviz-resource' ? VIZ_RESOURCE_FILTER_ATTRS : moduleCols === 'apt' ? APT_FILTER_ATTRS : moduleCols === 'vm-endpoint' ? VM_ENDPOINT_FILTER_ATTRS : moduleCols === 'vm-cve' ? VM_CVE_FILTER_ATTRS : (moduleCols === 'vm-fix' || moduleCols === 'vm-manual') ? VM_FIX_FILTER_ATTRS : null;
+  const MODULE_ATTRS = moduleCols === 'asset' ? HARDWARE_FILTER_ATTRS : moduleCols === 'software' ? SOFTWARE_FILTER_ATTRS : moduleCols === 'nonit' ? NONIT_FILTER_ATTRS : moduleCols === 'consumable' ? CONSUMABLE_FILTER_ATTRS : moduleCols === 'license' ? LICENSE_FILTER_ATTRS : moduleCols === 'contract' ? CONTRACT_FILTER_ATTRS : moduleCols === 'purchase' ? PURCHASE_FILTER_ATTRS : moduleCols === 'meter' ? METER_FILTER_ATTRS : moduleCols === 'cmdb' ? CMDB_FILTER_ATTRS : moduleCols === 'knowledge' ? KNOWLEDGE_FILTER_ATTRS : moduleCols === 'report' ? REPORT_FILTER_ATTRS : moduleCols === 'task' ? TASK_FILTER_ATTRS : moduleCols === 'team' ? TEAM_FILTER_ATTRS : moduleCols === 'project' ? PROJECT_FILTER_ATTRS : moduleCols === 'vuln' ? VULN_FILTER_ATTRS : moduleCols === 'cve' ? CVE_FILTER_ATTRS : moduleCols === 'endpoint' ? ENDPOINT_FILTER_ATTRS : moduleCols === 'patch' ? PATCH_FILTER_ATTRS : moduleCols === 'patch-deployment' ? PATCH_DEPLOY_FILTER_ATTRS : moduleCols === 'package-deployment' ? PACKAGE_DEPLOY_FILTER_ATTRS : moduleCols === 'registry-deployment' ? REGISTRY_DEPLOY_FILTER_ATTRS : moduleCols === 'compliance-policy' ? POLICY_FILTER_ATTRS : moduleCols === 'cviz-benchmark' ? VIZ_BENCHMARK_FILTER_ATTRS : moduleCols === 'cviz-rule' ? VIZ_RULE_FILTER_ATTRS : moduleCols === 'cviz-resource' ? VIZ_RESOURCE_FILTER_ATTRS : moduleCols === 'apt' ? APT_FILTER_ATTRS : moduleCols === 'vm-endpoint' ? VM_ENDPOINT_FILTER_ATTRS : moduleCols === 'vm-cve' ? VM_CVE_FILTER_ATTRS : (moduleCols === 'vm-fix' || moduleCols === 'vm-fix2' || moduleCols === 'vm-manual') ? VM_FIX_FILTER_ATTRS : moduleCols === 'vm-exception' ? VM_EXC_FILTER_ATTRS : null;
   /* Managed By Group's menu, where the module's catalogue names its own teams. */
   const moduleGroupOptions: CellOption[] | null =
     MODULE_ATTRS?.find((a) => a.key === 'managedByGroup')?.options?.map((o) => ({ label: o.label })) ?? null;
@@ -2466,6 +2496,12 @@ export function TicketTable({
       { key: 'x_software', label: 'Software', flex: true, w: 220, maxW: 320 },
       { key: 'x_kb', label: 'KB Number', w: 120 },
     ],
+    'vm-fix2': [
+      { key: 'x_prio', label: 'Priority', w: 100 },
+      { key: 'x_otherCount', label: 'Non Exploited CVEs', w: 170 },
+      { key: 'x_software', label: 'Software', flex: true, w: 220, maxW: 320 },
+      { key: 'x_kb', label: 'KB Number', w: 120 },
+    ],
     'cviz-rule': [
       { key: 'x_profile', label: 'Profile', w: 80 },
       { key: 'x_assessment', label: 'Assessment', w: 120 },
@@ -2491,7 +2527,7 @@ export function TicketTable({
   // The stored value is the ordered VISIBLE set — removing a column persists too.
   /* A listing whose DEFAULT columns changed bumps its key here, or a browser holding the old saved
      set never shows the new columns (Compliance Policy, 15 Nov 2026: Enable + Compliance Result). */
-  const COL_KEY_VERSION: Record<string, string> = { 'compliance-policy': 'V6', 'cviz-rule': 'V3', 'cviz-resource': 'V4', 'vm-endpoint': 'V4', 'vm-cve': 'V9', 'vm-fix': 'V6', 'vm-manual': 'V2', gallery: 'V5' };
+  const COL_KEY_VERSION: Record<string, string> = { 'compliance-policy': 'V6', 'cviz-rule': 'V3', 'cviz-resource': 'V4', 'vm-endpoint': 'V4', 'vm-cve': 'V9', 'vm-fix': 'V6', 'vm-fix2': 'V1', 'vm-manual': 'V2', gallery: 'V5' };
   const COL_ORDER_KEY = moduleCols ? `${moduleCols}ListColumns${COL_KEY_VERSION[moduleCols] ?? 'V2'}` : 'ticketListColumnsV2';
   const [colOrder, setColOrder] = useState<string[]>(() => {
     try {
@@ -3026,7 +3062,7 @@ export function TicketTable({
           onClick={() => openTicket(ticket)}
         >
           <span className="flex min-w-0 items-center gap-2">
-            <span className="flex h-5 w-5 flex-shrink-0 items-center justify-center rounded bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] text-[9px] font-medium text-[color:var(--on-fill,#fff)]">
+            <span className="flex h-5 w-5 flex-shrink-0 items-center justify-center rounded bg-[color:var(--blue-60-fill,#3D8BD0)] text-[9px] font-medium text-[color:var(--on-fill,#fff)]">
               {requesterAvatar(name).initials}
             </span>
             <span className="truncate text-[12px] font-medium text-[color:var(--detail-text,#364658)] decoration-[color:var(--detail-text-faint,#94A3B8)] decoration-dotted underline-offset-[3px] group-hover:underline">{name}</span>
@@ -3218,7 +3254,7 @@ export function TicketTable({
         <td className="overflow-hidden px-4 py-3 whitespace-nowrap">
           <span className="flex min-w-0 items-center gap-2">
             {human && (
-              <span className="flex h-5 w-5 flex-shrink-0 items-center justify-center rounded bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] text-[9px] font-medium text-[color:var(--on-fill,#fff)]">
+              <span className="flex h-5 w-5 flex-shrink-0 items-center justify-center rounded bg-[color:var(--blue-60-fill,#3D8BD0)] text-[9px] font-medium text-[color:var(--on-fill,#fff)]">
                 {requesterAvatar(who).initials}
               </span>
             )}
@@ -3532,11 +3568,38 @@ export function TicketTable({
     /* Vulnerability (New): the P0–P4 priority, a dot in the tier's colour, and the two counts
        that should stop a reader — urgent and exploited — in red once they are above zero. */
     /* Vulnerabilities › Deployable Patches: the Deploy Patch CTA (the one every Vm patch grid shows; Zeni, 1 Dec 2026) */
+    /* Exceptions: the type as a tag, validity as words, and the Remove action */
+    if (key === 'x_excType' && moduleCols === 'vm-exception') {
+      const v = String((ticket as any).x_excType ?? '');
+      const fp = v === 'False positive';
+      return <td className="overflow-hidden px-4 py-3 whitespace-nowrap"><span className="inline-flex rounded-sm px-1.5 py-0.5 text-[12px] font-medium" style={{ backgroundColor: fp ? '#F4EBFF' : '#FFFAEB', color: fp ? '#6941C6' : '#B54708' }}>{v}</span></td>;
+    }
+    if (key === 'x_validity' && moduleCols === 'vm-exception') {
+      const v = String((ticket as any).x_validity ?? '');
+      return <td className="overflow-hidden px-4 py-3 whitespace-nowrap text-[13px]" style={{ color: v === 'Expired' ? '#98A2B3' : 'var(--detail-text,#364658)' }}>{String((ticket as any).x_validityText ?? v)}</td>;
+    }
+    if (key === 'x_excEndpoint' && moduleCols === 'vm-exception') {
+      return <td className="overflow-hidden px-4 py-3 whitespace-nowrap text-[13px] text-[color:var(--detail-text,#364658)]" title={String((ticket as any).x_excEndpointAll ?? '')}><span className="block truncate">{String((ticket as any).x_excEndpoint ?? '—')}</span></td>;
+    }
+    if (key === 'x_excAction') {
+      return (
+        <td className="overflow-hidden px-4 py-2 whitespace-nowrap">
+          <button type="button" title="Remove this exception: the CVE comes back in Detected CVEs" aria-label="Remove exception" onClick={(e) => { e.stopPropagation(); onRowAction?.(ticket, 'remove-exception'); }}
+            className="inline-flex size-7 items-center justify-center rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--red-60,#DC2626)] transition-colors hover:bg-[color:var(--detail-tag-danger-bg,#FEF3F2)]"><Trash2 size={14} /></button>
+        </td>
+      );
+    }
+    /* Vulnerabilities V2 › CVEs: the first ID and a "+N" hover list (CveIdsCell) */
+    if (key === 'x_cveIdsCol') {
+      const ids = String((ticket as any).x_cveOrdered ?? '').split(' ').filter(Boolean);
+      const kev = new Set(String((ticket as any).x_kevIds ?? '').split(' ').filter(Boolean));
+      return <td className="overflow-hidden px-4 py-2 whitespace-nowrap"><CveIdsCell ids={ids} kev={kev} onOpen={(id) => onRowAction?.({ ...ticket, x_openCve: id } as any, 'open-cve')} /></td>;
+    }
     if (key === 'x_deployAction') {
       return (
         <td className="overflow-hidden px-4 py-2 whitespace-nowrap">
           <button type="button" title="Create a patch deployment for this patch (opens Patch Deployments)" onClick={(e) => { e.stopPropagation(); onRowAction?.(ticket, 'deploy-patch'); }}
-            className="inline-flex h-7 items-center gap-1.5 rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text,#364658)] hover:border-[color:var(--detail-accent,#3D8BD0)] hover:text-[color:var(--detail-accent,#3D8BD0)] px-2.5 text-[12px] font-medium transition-colors"><Wrench size={13} />Deploy Patch</button>
+            className="inline-flex h-7 items-center gap-1.5 rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text,#364658)] hover:border-[color:var(--detail-accent,#3D8BD0)] hover:text-[color:var(--detail-accent,#3D8BD0)] px-2.5 text-[12px] font-medium transition-colors"><Wrench size={13} />Deploy Patch</button>
         </td>
       );
     }
@@ -3545,7 +3608,7 @@ export function TicketTable({
       return (
         <td className="overflow-hidden px-4 py-2 whitespace-nowrap">
           <button type="button" title="Manual patch: remediation steps" onClick={(e) => { e.stopPropagation(); onRowAction?.(ticket, 'manual-patch'); }}
-            className="inline-flex h-7 items-center gap-1.5 rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-2.5 text-[12px] font-medium text-[color:var(--detail-text,#364658)] transition-colors hover:border-[color:var(--border-color-hover,#B6C0CC)] hover:bg-[color:var(--detail-surface,#F9FAFB)]"><Hand size={13} />Manual Patch</button>
+            className="inline-flex h-7 items-center gap-1.5 rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-2.5 text-[12px] font-medium text-[color:var(--detail-text,#364658)] transition-colors hover:border-[color:var(--border-color-hover,#B6C0CC)] hover:bg-[color:var(--detail-surface,#F9FAFB)]"><Hand size={13} />Manual Patch</button>
         </td>
       );
     }
@@ -3558,10 +3621,10 @@ export function TicketTable({
         </td>
       );
     }
-    if ((key === 'x_urgent' || key === 'x_kevCount') && (moduleCols === 'vm-endpoint' || moduleCols === 'vm-fix')) {
+    if ((key === 'x_urgent' || key === 'x_kevCount') && (moduleCols === 'vm-endpoint' || moduleCols === 'vm-fix' || moduleCols === 'vm-fix2')) {
       const n = Number((ticket as any)[key] ?? 0);
       /* Vulnerabilities: the Exploited CVEs count is clickable — it opens those CVEs in a side drawer (Zeni, 1 Dec 2026) */
-      if (key === 'x_kevCount' && moduleCols === 'vm-fix' && n > 0 && onRowAction) return (
+      if (key === 'x_kevCount' && (moduleCols === 'vm-fix' || moduleCols === 'vm-fix2') && n > 0 && onRowAction) return (
         <td className="overflow-hidden px-4 py-3 whitespace-nowrap"><NumLink n={n} tone="danger" title={`View the ${n} exploited CVE${n === 1 ? '' : 's'}`} onClick={() => onRowAction(ticket, 'exploited-cves')} /></td>
       );
       return (
@@ -3945,7 +4008,7 @@ export function TicketTable({
           return (
               <td className="overflow-hidden px-4 py-3 text-[12px] text-[color:var(--detail-text,#364658)] whitespace-nowrap">
                 <span className="flex min-w-0 items-center gap-2">
-                  <span className="flex h-5 w-5 flex-shrink-0 items-center justify-center rounded bg-[color:var(--orange-50,#E67E22)] text-[9px] font-medium text-[color:var(--on-fill,#fff)]">
+                  <span className="flex h-5 w-5 flex-shrink-0 items-center justify-center rounded bg-[color:var(--orange-65-fill,#E67E22)] text-[9px] font-medium text-[color:var(--on-fill,#fff)]">
                     {requesterAvatar(ticket.requester).initials}
                   </span>
                   <span className="truncate">{ticket.requester}</span>
@@ -3956,7 +4019,7 @@ export function TicketTable({
               <td className="px-2 py-0 text-[12px] text-[color:var(--detail-text,#364658)] whitespace-nowrap">
                 <InlineSelect
                   user
-                  accent="var(--orange-50,#E67E22)"
+                  accent="var(--orange-65-fill,#E67E22)"
                   showUnassigned={false}
                   searchPlaceholder="Search requesters..."
                   options={REQUESTER_OPTIONS}
@@ -3964,7 +4027,7 @@ export function TicketTable({
                   onPick={(label) => onUpdateTicket?.(ticket.id, { requester: label })}
                 >
                   <span className="flex min-w-0 items-center gap-2">
-                    <span className="flex h-5 w-5 flex-shrink-0 items-center justify-center rounded bg-[color:var(--orange-50,#E67E22)] text-[9px] font-medium text-[color:var(--on-fill,#fff)]">
+                    <span className="flex h-5 w-5 flex-shrink-0 items-center justify-center rounded bg-[color:var(--orange-65-fill,#E67E22)] text-[9px] font-medium text-[color:var(--on-fill,#fff)]">
                       {requesterAvatar(ticket.requester).initials}
                     </span>
                     <span className="truncate text-[12px] text-[color:var(--detail-text,#364658)]">{ticket.requester}</span>
@@ -3978,7 +4041,7 @@ export function TicketTable({
             {ticket.assignedTo.name === 'Unassigned' ? (
               <span className="size-5 flex-shrink-0 rounded-full border-2 border-dashed border-[color:var(--border-color-hover,#9CA3AF)]" />
             ) : (
-              <span className="flex h-5 w-5 flex-shrink-0 items-center justify-center rounded bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] text-[9px] font-medium text-[color:var(--on-fill,#fff)]">
+              <span className="flex h-5 w-5 flex-shrink-0 items-center justify-center rounded bg-[color:var(--blue-60-fill,#3D8BD0)] text-[9px] font-medium text-[color:var(--on-fill,#fff)]">
                 {ticket.assignedTo.initials}
               </span>
             )}
@@ -4375,7 +4438,7 @@ export function TicketTable({
       return <span className={`inline-flex items-center gap-1.5 ${text}`}><span className="size-2 rounded-full" style={{ backgroundColor: priorityColor(value) }} />{label}</span>;
     }
     if (colKey === 'assignee' || colKey === 'requester' || colKey === 'closedBy' || colKey === 'resolvedBy' || colKey === 'lastUpdatedBy' || colKey === 'createdByUser') {
-      const accent = colKey === 'requester' ? 'var(--orange-50,#E67E22)' : 'var(--detail-accent,#3D8BD0)';
+      const accent = colKey === 'requester' ? 'var(--orange-65-fill,#E67E22)' : 'var(--blue-60-fill,#3D8BD0)';
       return (
         <span className={`inline-flex items-center gap-1.5 ${text}`}>
           <span className="flex h-5 w-5 flex-shrink-0 items-center justify-center rounded text-[9px] font-medium text-[color:var(--on-fill,#fff)]" style={{ backgroundColor: accent }}>
@@ -4582,7 +4645,7 @@ export function TicketTable({
         {emptyFiltered && onClearFilters && (
           <button
             onClick={onClearFilters}
-            className="inline-flex items-center gap-2 rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-3 py-2 text-sm font-medium text-[color:var(--detail-text,#364658)] transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)] hover:bg-[color:var(--detail-surface,#F5F7FA)]"
+            className="inline-flex items-center gap-2 rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-3 py-2 text-sm font-medium text-[color:var(--detail-text,#364658)] transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)] hover:bg-[color:var(--detail-surface,#F5F7FA)]"
           >
             <X size={15} />
             Clear search & filters
@@ -4600,8 +4663,8 @@ export function TicketTable({
        and keyboard focus still win — they are about what you are doing now. */
     const unreadColor = ticket.unread
       ? !ticket.lastMsg?.from || ticket.lastMsg.from === ticket.requester
-        ? 'var(--orange-50,#E67E22)'
-        : 'var(--detail-accent,#3D8BD0)'
+        ? 'var(--orange-65-fill,#E67E22)'
+        : 'var(--blue-60-fill,#3D8BD0)'
       : null;
     const tinted = !!unreadColor && !picked && !kbFocus;
     return (
@@ -4623,7 +4686,7 @@ export function TicketTable({
                 {!!ticket.unread && (() => {
                   const from = ticket.lastMsg?.from;
                   const fromRequester = !from || from === ticket.requester;
-                  const color = fromRequester ? 'var(--orange-50,#E67E22)' : 'var(--detail-accent,#3D8BD0)';
+                  const color = fromRequester ? 'var(--orange-65-fill,#E67E22)' : 'var(--blue-60-fill,#3D8BD0)';
                   return (
                     <Tooltip delayDuration={200}>
                       <TooltipTrigger asChild>
@@ -4652,7 +4715,7 @@ export function TicketTable({
                     checked={picked}
                     onChange={(e) => onSelectTicket(ticket.id, e.target.checked)}
                     onClick={(e) => e.stopPropagation()}
-                    className="cursor-pointer rounded border-[color:var(--detail-border,#d1d5db)] accent-[color:var(--detail-accent,#3D8BD0)] focus:ring-[color:var(--detail-accent,#3D8BD0)] focus:ring-offset-0"
+                    className="cursor-pointer rounded border-[color:var(--field-border-color,#d1d5db)] accent-[color:var(--detail-accent,#3D8BD0)] focus:ring-[color:var(--detail-accent,#3D8BD0)] focus:ring-offset-0"
                   />
                 )}
               </td>
@@ -4716,7 +4779,7 @@ export function TicketTable({
                   type="checkbox"
                   checked={allSelected}
                   onChange={(e) => onSelectAll(e.target.checked)}
-                  className="h-3.5 w-3.5 cursor-pointer rounded border-[color:var(--detail-border,#d1d5db)] accent-[color:var(--detail-accent,#3D8BD0)] focus:ring-[color:var(--detail-accent,#3D8BD0)] focus:ring-offset-0"
+                  className="h-3.5 w-3.5 cursor-pointer rounded border-[color:var(--field-border-color,#d1d5db)] accent-[color:var(--detail-accent,#3D8BD0)] focus:ring-[color:var(--detail-accent,#3D8BD0)] focus:ring-offset-0"
                 />
               )}
             </th>
@@ -4916,7 +4979,7 @@ export function TicketTable({
                             onChange={(e) => g.all.forEach((t) => onSelectTicket(t.id, e.target.checked))}
                             onClick={(e) => e.stopPropagation()}
                             title="Select all in this group"
-                            className="h-3.5 w-3.5 cursor-pointer rounded border-[color:var(--detail-border,#d1d5db)] accent-[color:var(--detail-accent,#3D8BD0)]"
+                            className="h-3.5 w-3.5 cursor-pointer rounded border-[color:var(--field-border-color,#d1d5db)] accent-[color:var(--detail-accent,#3D8BD0)]"
                           />
                         )}
                       </th>
@@ -5095,7 +5158,7 @@ export function TicketTable({
                   onChange={(e) => setPhQ(e.target.value)}
                   onKeyDown={(e) => { if (e.key === 'Escape') setInsertAt(null); }}
                   placeholder="Search columns..."
-                  className="w-full rounded border border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--detail-surface,#F9FAFB)] py-2 pl-9 pr-3 text-[13px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:border-transparent focus:outline-none focus:ring-2 focus:ring-[color:var(--detail-accent,#3D8BD0)]"
+                  className="w-full rounded border border-[color:var(--field-border-color,#E5E7EB)] bg-[color:var(--detail-surface,#F9FAFB)] py-2 pl-9 pr-3 text-[13px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:border-transparent focus:outline-none focus:ring-2 focus:ring-[color:var(--detail-accent,#3D8BD0)]"
                 />
               </div>
             </div>
@@ -5170,7 +5233,7 @@ export function TicketTable({
             <div className="mt-4 flex justify-end gap-2">
               <button
                 onClick={() => setConfirmDel(null)}
-                className="h-8 rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-3 text-[13px] font-medium text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]"
+                className="h-8 rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-3 text-[13px] font-medium text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]"
               >
                 Cancel
               </button>
@@ -5295,7 +5358,7 @@ export function TicketPeekCard({
             {/* Corner avatar, calendar-card style — name lives in its tooltip. */}
             <Tooltip delayDuration={200}>
               <TooltipTrigger asChild>
-                <span className={`flex size-5 flex-shrink-0 items-center justify-center rounded text-[9px] font-semibold text-[color:var(--on-fill,#fff)] ${t.assignedTo.name ? 'bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)]' : 'bg-[color:var(--neutral-light,#9CA3AF)]'}`}>
+                <span className={`flex size-5 flex-shrink-0 items-center justify-center rounded text-[9px] font-semibold text-[color:var(--on-fill,#fff)] ${t.assignedTo.name ? 'bg-[color:var(--blue-60-fill,#3D8BD0)]' : 'bg-[color:var(--neutral-light,#9CA3AF)]'}`}>
                   {t.assignedTo.initials || 'UA'}
                 </span>
               </TooltipTrigger>
@@ -5338,7 +5401,7 @@ export function TicketPeekCard({
         ) : (
           <>
         <div className="mt-3 flex items-center gap-2">
-          <span className="flex size-5 flex-shrink-0 items-center justify-center rounded bg-[color:var(--orange-50,#E67E22)] text-[9px] font-semibold text-[color:var(--on-fill,#fff)]">{requesterAvatar(t.requester).initials || '–'}</span>
+          <span className="flex size-5 flex-shrink-0 items-center justify-center rounded bg-[color:var(--orange-65-fill,#E67E22)] text-[9px] font-semibold text-[color:var(--on-fill,#fff)]">{requesterAvatar(t.requester).initials || '–'}</span>
           <span className="text-[12px] font-semibold text-[color:var(--detail-text,#364658)]">{t.requester || 'Unknown requester'}</span>
           <span className="min-w-0 truncate text-[12px] text-[color:var(--detail-text-secondary,#6b7280)]">
             Created at {createdStr} ({daysAgo} days ago) via <span className="font-medium text-[color:var(--detail-text,#364658)]">Email</span>

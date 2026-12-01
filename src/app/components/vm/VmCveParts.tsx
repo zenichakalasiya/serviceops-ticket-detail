@@ -343,7 +343,7 @@ export function CvssCard({ c, noInfo }: { c: VmCve; /** no ⓘ beside the title 
   const picker = vers.length < 2 ? <span className="text-[12px] text-[color:var(--detail-text-secondary,#64748B)]">CVSS {cur.ver}</span> : (
     <Popover open={verOpen} onOpenChange={setVerOpen}>
       <PopoverTrigger asChild>
-        <button type="button" aria-label="Choose the CVSS version" className={`-my-1 flex h-7 items-center gap-1 rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] pl-2.5 pr-1.5 text-[12px] font-medium text-[color:var(--detail-text,#364658)] transition-colors hover:border-[color:var(--border-color-hover,#B6C0CC)] ${verOpen ? 'border-[color:var(--border-color-hover,#B6C0CC)]' : ''}`}>CVSS {cur.ver}<ChevronDown size={14} className={`text-[color:var(--detail-text-muted,#7B8FA5)] ${verOpen ? 'rotate-180' : ''}`} /></button>
+        <button type="button" aria-label="Choose the CVSS version" className={`-my-1 flex h-7 items-center gap-1 rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] pl-2.5 pr-1.5 text-[12px] font-medium text-[color:var(--detail-text,#364658)] transition-colors hover:border-[color:var(--border-color-hover,#B6C0CC)] ${verOpen ? 'border-[color:var(--border-color-hover,#B6C0CC)]' : ''}`}>CVSS {cur.ver}<ChevronDown size={14} className={`text-[color:var(--detail-text-muted,#7B8FA5)] ${verOpen ? 'rotate-180' : ''}`} /></button>
       </PopoverTrigger>
       <PopoverContent align="end" sideOffset={6} className="z-[10200] w-[200px] p-1">
         {vers.map((x, i) => (

@@ -17,7 +17,7 @@ import {
   IconMyTeam,
   IconBom,
 } from './SidebarIcons';
-import { Shapes, ShieldCheck, LayoutTemplate, Cpu, AppWindow, Boxes, Recycle, KeyRound, Gauge, FileText, ShoppingCart, Rocket, Monitor, ClipboardCheck, Settings, LayoutDashboard, ListChecks, ScrollText } from 'lucide-react';
+import { Shapes, ShieldCheck, LayoutTemplate, Cpu, AppWindow, Boxes, Recycle, KeyRound, Gauge, FileText, ShoppingCart, Rocket, Monitor, ClipboardCheck, Settings, LayoutDashboard, ListChecks, ScrollText, ShieldOff } from 'lucide-react';
 import { Tooltip, TooltipTrigger, TooltipContent } from './ui/tooltip';
 
 // Asset sub-modules surfaced in the hover flyout (grouped with dividers).
@@ -131,6 +131,7 @@ const VM_NEW_ITEMS: { icon: React.ReactNode; label: string; page: string }[] = [
   { icon: <IconPatch size={16} />, label: 'Vulnerabilities', page: 'vm-vulnerabilities' },
   { icon: <IconVulnerability size={16} />, label: 'Detected CVEs', page: 'vm-cves' },
   { icon: <Monitor size={16} />, label: 'Endpoints', page: 'vm-endpoints' },
+  { icon: <ShieldOff size={16} />, label: 'Exceptions', page: 'vm-exceptions' },
 ];
 function VulnerabilityNewNavItem({ activePage, onNavigate }: { activePage?: string; onNavigate?: (page: string) => void }) {
   const sectionActive = VM_NEW_ITEMS.some((i) => i.page === activePage);

@@ -9,7 +9,7 @@
  * Deployments live in vmDeployStore (this browser only; nothing is sent to an endpoint). */
 import { useEffect, useMemo, useState, useRef } from 'react';
 import { toast } from 'sonner';
-import { Copy, ExternalLink, Hand, Search, ShieldAlert, Trash2, Wrench, X } from 'lucide-react';
+import { Copy, ExternalLink, Hand, Search, ShieldAlert, Trash2, Wrench, X, ChevronDown } from 'lucide-react';
 import { Paginated } from '../Paginated';
 import { matchesSearch } from '../ComplianceTabFilter';
 import { Card, FactGrid, IdLink, mono, SevDot, StepList, td, tdMuted, th, VmPickGrid, VmSidePanel } from './VmShared';
@@ -98,12 +98,12 @@ export function FixAction({ fix, endpointId: epArg, after, onWorkload, picked }:
   if (kind === 'manual') {
     return (
       <button type="button" title="Manual patch: remediation steps" onClick={(e) => { e.stopPropagation(); openVmFix({ kind: 'manual', fixId: fix.id, endpointId }); }}
-        className={`${base} border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text,#364658)] hover:border-[color:var(--detail-accent,#3D8BD0)] hover:text-[color:var(--detail-accent,#3D8BD0)]`}><Hand size={13} />Manual Patch</button>
+        className={`${base} border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text,#364658)] hover:border-[color:var(--detail-accent,#3D8BD0)] hover:text-[color:var(--detail-accent,#3D8BD0)]`}><Hand size={13} />Manual Patch</button>
     );
   }
   return (
     <button type="button" disabled={picked} title={picked ? 'Selected: deploy it with the Deploy Patch button at the top right' : 'Create a patch deployment for this fix (opens Patch Deployments)'} onClick={(e) => { e.stopPropagation(); if (!picked) deployPatches([fix], epArg); }}
-      className={`${base} border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text,#364658)] enabled:hover:border-[color:var(--detail-accent,#3D8BD0)] enabled:hover:text-[color:var(--detail-accent,#3D8BD0)] disabled:cursor-not-allowed disabled:opacity-45`}><Wrench size={13} />Deploy Patch</button>
+      className={`${base} border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text,#364658)] enabled:hover:border-[color:var(--detail-accent,#3D8BD0)] enabled:hover:text-[color:var(--detail-accent,#3D8BD0)] disabled:cursor-not-allowed disabled:opacity-45`}><Wrench size={13} />Deploy Patch</button>
   );
 }
 
@@ -113,6 +113,7 @@ function ManualPanel({ fix, endpointId, startTab }: { fix: VmFix; endpointId?: s
   /* ONE scrolling page, no tabs (Zeni, 1 Dec 2026): Remediation steps, then Details, then Endpoints. Opened on the
      endpoints (from a count) it scrolls to that section. */
   const epRef = useRef<HTMLElement>(null);
+  const [metaOpen, setMetaOpen] = useState(true);
   useEffect(() => { if (startTab === 'endpoints') requestAnimationFrame(() => epRef.current?.scrollIntoView({ block: 'start' })); }, [startTab, fix.id]);
   const hits = fix.hits.filter((h) => !endpointId || h.endpointId === endpointId);
   const all = hits.length ? hits : fix.hits;
@@ -139,21 +140,30 @@ function ManualPanel({ fix, endpointId, startTab }: { fix: VmFix; endpointId?: s
   return (
     <VmSidePanel width={860} onClose={closeVmFix} title="Manual Patch" sub={fix.title}>
       {(
+        /* Order (Zeni, 1 Dec 2026): the patch's details FIRST, as the software drawer's grey accordion (chevron, opens and
+           closes), then the remediation steps, then the endpoints (ticked for one package deployment). */
         <div className="space-y-6 p-5 pb-2">
-          <section><h3 className="mb-3 text-[14px] font-semibold text-[color:var(--detail-text,#364658)]">Remediation steps</h3><StepList steps={steps} /></section>
-          <section><h3 className="mb-3 text-[14px] font-semibold text-[color:var(--detail-text,#364658)]">Details</h3>
+          <div className="rounded-lg bg-[color:var(--detail-surface,#F9FAFB)]">
+            <button type="button" aria-expanded={metaOpen} onClick={() => setMetaOpen((o) => !o)} className="flex w-full items-center gap-2 px-4 py-3 text-left text-[14px] font-semibold text-[color:var(--detail-text,#364658)]">
+              <span className="flex-1">Patch details</span><ChevronDown size={16} className={`flex-shrink-0 text-[color:var(--detail-text-muted,#7B8FA5)] transition-transform ${metaOpen ? 'rotate-180' : ''}`} />
+            </button>
+            {metaOpen && <div className="-mt-2 [&>dl]:pt-2">
             <FactGrid rows={[
               ['Software', fix.software.join(', ')],
               ['Upgrade To', to ? <span key="t"><span className={mono}>{to}</span> or later</span> : ''],
               ['Resolves', <span key="r">{fix.cves.length.toLocaleString()} CVE{fix.cves.length === 1 ? '' : 's'}{fix.exploited.length > 0 && <span className="text-[color:var(--detail-tag-danger-text,#B42318)]"> · {fix.exploited.length} exploited</span>}</span>],
               ['Source', fix.sources.join(', ')],
             ]} />
-          </section>
+            </div>}
+          </div>
+          <section><h3 className="mb-3 text-[14px] font-semibold text-[color:var(--detail-text,#364658)]">Remediation steps</h3><StepList steps={steps} /></section>
         </div>
       )}
       <section ref={epRef} className="scroll-mt-0">
-        <h3 className="flex items-center gap-2 px-5 pt-4 text-[14px] font-semibold text-[color:var(--detail-text,#364658)]">Endpoints<span className="rounded-full bg-[color:var(--detail-pill-bg,#EBF5FF)] px-1.5 text-[11px] font-semibold text-[color:var(--detail-accent,#3D8BD0)]">{all.length}</span></h3>
+        <h3 className="flex items-center gap-2 px-5 pt-6 text-[14px] font-semibold text-[color:var(--detail-text,#364658)]">Endpoints<span className="rounded-full bg-[color:var(--detail-pill-bg,#EBF5FF)] px-1.5 text-[11px] font-semibold text-[color:var(--detail-accent,#3D8BD0)]">{all.length}</span></h3>
         <VmPickGrid rows={all} rowKey={(h) => h.endpointId} what="endpoints" minW={640}
+          canDeploy={() => true} bulkLabel="Create Package Deployment"
+          onDeploy={(picked) => { location.hash = '#/package-deployments'; toast.success(`Create a package deployment for ${pkgName} on ${picked.length} endpoint${picked.length === 1 ? '' : 's'}: ${picked.map((h) => h.endpointId).join(', ')}`); closeVmFix(); }}
           fields={[
             { label: 'ID', get: (h) => h.endpointId }, { label: 'Host Name', get: (h) => vmEndpoint(h.endpointId)?.name ?? '' },
             { label: 'OS Name', get: (h) => vmEndpoint(h.endpointId)?.osName ?? '' }, { label: 'IP Address', get: (h) => vmEndpoint(h.endpointId)?.ip ?? '' },

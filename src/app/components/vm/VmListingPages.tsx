@@ -8,7 +8,9 @@ import { useEffect, useMemo, useState } from 'react';
 import { AssetRegisterPage } from '../AssetRegisterPage';
 import { IdLink, openOnTab, PrioDot, SevDot, Cvss, ViewPills, VmPickGrid, VmSidePanel } from './VmShared';
 import { deployPatches, VmFixHost } from './VmRemediation';
-import { Bug, Search, Wrench, X } from 'lucide-react';
+import { Bug, Search, ShieldOff, Wrench, X } from 'lucide-react';
+import { VmExceptionPanel } from './VmExceptionPanel';
+import { exceptedPairs, useVmExceptions } from './vmExceptions';
 import { LIST_FIELDS } from '../TicketFilterBar';
 import type { QuickFilterDef, Attr } from '../TicketFilterBar';
 import { vmCve, vmFix } from './vmData';
@@ -631,8 +633,25 @@ const cveCards = (rows: Ticket[], onPick: Pick, look: VmKpiUi, set: VmKpiSet = '
    before a table of 18,732 rows. Dashboard | List sits beside the title on both; every number on
    the dashboard opens the list already filtered, and both views open with the same split KPI cards. The list itself carries NO next-action chips,
    column or filter (Zeni, 25 Nov 2026) — actions live on the dashboard only. */
+/* Exceptions hide their CVE × endpoint pairs (Zeni, 1 Dec 2026): a CVE drops out once every endpoint it is on is
+   excepted; otherwise its endpoint counts shrink by the excepted ones. */
+function withoutExceptions(base: Ticket[], pairs: Set<string>): Ticket[] {
+  if (!pairs.size) return base;
+  const out: Ticket[] = [];
+  for (const t of base) {
+    const c = vmCve(t.id);
+    const gone = new Set((c?.hits ?? []).filter((h) => pairs.has(`${t.id}|${h.endpointId}`)).map((h) => h.endpointId)).size;
+    if (!gone) { out.push(t); continue; }
+    const left = (c?.endpoints ?? 0) - gone;
+    if (left > 0) out.push({ ...t, x_impacted: left, x_detections: left } as Ticket);
+  }
+  return out;
+}
 export function VmCvesPage({ onNavigate }: { onNavigate?: (page: string) => void }) {
-  const rows = useMemo(cveRows, []);
+  const base = useMemo(cveRows, []);
+  const exc = useVmExceptions();
+  const rows = useMemo(() => withoutExceptions(base, exceptedPairs(exc)), [base, exc]);
+  const [excFor, setExcFor] = useState<string[] | null>(null);
   const open = useVmOpen();
   const ui = useVmCveUi();
   const kpi = useVmKpiUi();
@@ -666,6 +685,7 @@ export function VmCvesPage({ onNavigate }: { onNavigate?: (page: string) => void
     );
   }
   return (
+    <>
     <AssetRegisterPage
       key={JSON.stringify(drill ?? []) + kpi + kpiSet}
       activePage="vm-cves" stackModule="vm-cves" viewsStore="vm-cve" noun="CVE" moduleCols="vm-cve"
@@ -673,9 +693,13 @@ export function VmCvesPage({ onNavigate }: { onNavigate?: (page: string) => void
       filterAttrs={VM_CVE_FILTER_ATTRS} quickFilters={VM_CVE_QUICK_FILTERS}
       layouts={['list-kpi']} buildCards={() => cards} titleExtra={switcher}
       searchFields={['x_software', 'x_prio', 'x_severity']}
-      hideSelection moreActions={[]} onOpenRow={(t) => open.cve(t.id)} onNavigate={onNavigate}
+      /* tick CVEs → Take Action › Add exception (Zeni, 1 Dec 2026) */
+      bulkMenu bulkActions={[{ label: 'Add exception', icon: <ShieldOff size={15} />, onClick: (ids) => setExcFor(ids) }]}
+      moreActions={[]} onOpenRow={(t) => open.cve(t.id)} onNavigate={onNavigate}
       onRowAction={(t, a) => { if (a === 'impacted-endpoints') { openOnTab(t.id, 'endpoints'); open.cve(t.id); } }}
     />
+    {excFor && <VmExceptionPanel cveIds={excFor} onClose={() => setExcFor(null)} />}
+    </>
   );
 }
 
@@ -689,6 +713,8 @@ const fixRows = (): Ticket[] => VM_PATCHES.map((f) => {
     x_prio: f.priority, x_totalCves: f.cves.length,
     x_software: f.software.slice(0, 2).join(', ') + (f.software.length > 2 ? ` +${f.software.length - 2}` : ''),
     x_pubDate: released, x_kb: fixKb(f) || '—', x_cveList: f.cves.join(' '), x_cveIds: f.cves.join(' '),
+    /* V2's CVEs column: exploited first, then the rest */
+    x_cveOrdered: [...f.exploited, ...f.cves.filter((id) => !f.exploited.includes(id))].join(' '), x_kevIds: f.exploited.join(' '),
     x_urgentYN: yn(['P0', 'P1', 'P2'].includes(f.priority)), x_hasKev: yn(f.exploited.length), x_hasExploits: yn(f.exploited.length || f.withExploits.length),
   });
 });
@@ -820,7 +846,7 @@ function CveLookup({ value, onPick, onClear }: { value: CveHit | null; onPick: (
           else if (e.key === 'Escape') setQ('');
         }}
         placeholder="Find patches by CVE ID" aria-label="CVE ID" title="Type or paste a CVE ID to see the patches that fix it"
-        className="h-8 w-full rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] pl-8 pr-2 text-[13px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:border-[color:var(--detail-accent,#3D8BD0)] focus:outline-none" />
+        className="h-8 w-full rounded border border-[color:var(--field-border-color,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] pl-8 pr-2 text-[13px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:border-[color:var(--detail-accent,#3D8BD0)] focus:outline-none" />
       {focus && query.length >= 3 && (
         <div className="app-menu absolute left-0 top-full z-50 mt-1 max-h-[320px] w-[340px] overflow-y-auto rounded-lg border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--dropdown-background,#fff)] py-1 shadow-xl">
           {hits.length === 0 && <div className="px-3 py-3 text-[12.5px] text-[color:var(--detail-text-muted,#7B8FA5)]">No patch here fixes a CVE matching “{q.trim()}”.</div>}
@@ -850,13 +876,17 @@ export function VmVulnerabilitiesPage({ onNavigate }: { onNavigate?: (page: stri
   /* the manual-patch drawer belongs to this page: close it when the page goes */
   useEffect(() => () => closeVmFix(), []);
   const [cveHit, setCveHit] = useState<CveHit | null>(null);
+  /* V1 | V2 (Zeni, 1 Dec 2026): V2 shows a CVEs column (first ID + "+N" hover list) in Total CVEs' place */
+  const [ver, setVerS] = useState<'v1' | 'v2'>(() => { try { return localStorage.getItem('vmVulnPageVer') === 'v2' ? 'v2' : 'v1'; } catch { return 'v1'; } });
+  const setVer = (v: 'v1' | 'v2') => { setVerS(v); try { localStorage.setItem('vmVulnPageVer', v); } catch { /* private mode */ } };
+  const verPill = <div className="pill-track w-fit">{(['v1', 'v2'] as const).map((v) => <button key={v} type="button" aria-pressed={ver === v} onClick={() => setVer(v)}>{v.toUpperCase()}</button>)}</div>;
   const rowsShown = useMemo(() => (cveHit ? rows.filter((r) => cveHit.deploy.includes(r.id)) : rows), [rows, cveHit]);
   const manualShown = useMemo(() => (cveHit ? manual.filter((r) => cveHit.manual.includes(r.id)) : manual), [manual, cveHit]);
   const tabs = <PatchTabs tab={tab} onTab={setTab} n={{ deployable: rowsShown.length, manual: manualShown.length }} />;
   const lookup = <CveLookup value={cveHit} onPick={(h) => { setCveHit(h); if (!h.deploy.length && h.manual.length) setTab('manual'); else if (h.deploy.length) setTab('deployable'); }} onClear={() => setCveHit(null)} />;
   if (tab === 'manual') return (
     <>
-    <AssetRegisterPage key="manual"
+    <AssetRegisterPage key="manual" titleExtra={verPill}
       activePage="vm-vulnerabilities" stackModule="vm-vulnerabilities" viewsStore="vm-manual" noun="manual patch" moduleCols="vm-manual"
       defaultViewName="Detected Vulnerability Patches" footerNoun="manual patches" rows={manualShown} recordOf={() => null}
       filterAttrs={VM_FIX_FILTER_ATTRS} quickFilters={VM_FIX_QUICK_FILTERS} layouts={['list-kpi']} buildCards={() => staticCards(fixCards(rows))} subTabs={tabs} filterExtra={lookup}
@@ -869,8 +899,8 @@ export function VmVulnerabilitiesPage({ onNavigate }: { onNavigate?: (page: stri
   );
   return (
     <>
-    <AssetRegisterPage key="deployable" subTabs={tabs} filterExtra={lookup}
-      activePage="vm-vulnerabilities" stackModule="vm-vulnerabilities" viewsStore="vm-fix" noun="vulnerability" moduleCols="vm-fix"
+    <AssetRegisterPage key={`deployable-${ver}`} subTabs={tabs} filterExtra={lookup} titleExtra={verPill}
+      activePage="vm-vulnerabilities" stackModule="vm-vulnerabilities" viewsStore="vm-fix" noun="vulnerability" moduleCols={ver === 'v2' ? 'vm-fix2' : 'vm-fix'}
       defaultViewName="Detected Vulnerability Patches" footerNoun="vulnerabilities" rows={rowsShown} recordOf={() => null} initialFilters={drill}
       filterAttrs={VM_FIX_FILTER_ATTRS} quickFilters={VM_FIX_QUICK_FILTERS}
       layouts={['list-kpi']} buildCards={() => fixCards(rows)}
@@ -878,7 +908,7 @@ export function VmVulnerabilitiesPage({ onNavigate }: { onNavigate?: (page: stri
       /* every row here is deployable: tick and Deploy Patch in one deployment (Zeni, 1 Dec 2026) */
       bulkActions={[{ label: 'Deploy Patch', icon: <Wrench size={13} />, onClick: (ids) => deployPatches(ids.map((id) => vmFix(id)!).filter(Boolean)) }]}
       moreActions={[]} onOpenRow={(t) => open.fix(t.id)} onNavigate={onNavigate}
-      onRowAction={(t, a) => { if (a === 'exploited-cves') setCvesOf(t.id); else if (a === 'deploy-patch') { const f = vmFix(t.id); if (f) deployPatches([f]); } }}
+      onRowAction={(t, a) => { if (a === 'exploited-cves') setCvesOf(t.id); else if (a === 'open-cve') open.cve((t as any).x_openCve); else if (a === 'deploy-patch') { const f = vmFix(t.id); if (f) deployPatches([f]); } }}
     />
     {cvesOf && <FixCvesPanel fixId={cvesOf} onClose={() => setCvesOf(null)} />}
     </>

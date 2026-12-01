@@ -11,7 +11,7 @@
  * CVE's own page from this list. */
 import { useEffect, useMemo, useState } from 'react';
 import { toast } from 'sonner';
-import { ArrowLeft, Bug, CalendarDays, Check, ChevronDown, ChevronLeft, ChevronRight, Download, Eye, Flag, Info, Layers, Package, Play, Puzzle, ShieldCheck, Wrench } from 'lucide-react';
+import { ArrowLeft, Bug, CalendarDays, Check, ChevronDown, ChevronLeft, ChevronRight, Download, Eye, Flag, Info, Layers, Package, Play, Puzzle, ShieldCheck, ShieldOff, Trash2, Wrench } from 'lucide-react';
 /* the Dashboard module's quick ranges and range maths; From / To use the product's own DateField */
 import { QUICK, windowFor } from '../dashboard/data/timeRanges.js';
 import { DateField } from '../DateField';
@@ -29,6 +29,9 @@ import { Paginated } from '../Paginated';
 import { cardActive, cardToggle, matchesFilter, matchesSearch, NoMatch, TabListToolbar } from '../ComplianceTabFilter';
 import type { StatCard } from '../AssetStatsRow';
 import type { FilterValue } from '../ComplianceTabFilter';
+import { BulkMenuBar } from '../AssetRegisterPage';
+import { VmExceptionPanel } from './VmExceptionPanel';
+import { endpointsOf, exceptedPairs, removeVmException, useVmExceptions, validityOf } from './vmExceptions';
 import { DeployBulkBar, cvssColor, GridExport, PatchEmpty, Card, Cvss, Empty, extLink, FactGrid, IconQuickFilter, IdLink, kpi, mono, PrioDot, PrioPill, PropCard, RowCta, RowIcon, TabSearch, Tag, td, tdMuted, th, useShellTab, ViewPills, VmDetailShell, VmSidePanel } from './VmShared';
 import type { ShellTab, StackProps } from './VmShared';
 import { CveTimeline, epssText, ExploitList, useVmOpen } from './VmCveParts';
@@ -219,7 +222,7 @@ function TrendRange({ value, onPick }: { value: string; onPick: (v: string) => v
   return (
     <div className="relative ml-auto">
       <button type="button" title="Change the date range" aria-haspopup="dialog" aria-expanded={open} onClick={() => { setErr(''); setOpen((o) => !o); }}
-        className={`inline-flex h-8 items-center gap-1.5 rounded border bg-[color:var(--page-background-color,#fff)] px-2.5 text-[13px] text-[color:var(--detail-text,#364658)] transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)] ${open ? 'border-[color:var(--detail-accent,#3D8BD0)]' : 'border-[color:var(--detail-border,#DFE5ED)]'}`}>
+        className={`inline-flex h-8 items-center gap-1.5 rounded border bg-[color:var(--page-background-color,#fff)] px-2.5 text-[13px] text-[color:var(--detail-text,#364658)] transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)] ${open ? 'border-[color:var(--detail-accent,#3D8BD0)]' : 'border-[color:var(--default-button-border,#DFE5ED)]'}`}>
         <CalendarDays size={14} className="text-[color:var(--detail-text-muted,#7B8FA5)]" />{value}<ChevronDown size={14} className="text-[color:var(--detail-text-muted,#7B8FA5)]" />
       </button>
       {open && (
@@ -234,7 +237,7 @@ function TrendRange({ value, onPick }: { value: string; onPick: (v: string) => v
               </div>
               {err && <p className="mt-2 text-[12px] text-[color:var(--detail-tag-danger-text,#B42318)]">{err}</p>}
               <div className="mt-4 flex items-center justify-end gap-2 border-t border-[color:var(--detail-border-soft,#F0F1F3)] pt-3">
-                <button type="button" onClick={() => { setFrom(''); setTo(''); setErr(''); }} className="rounded border border-[color:var(--detail-border,#DFE5ED)] px-3 py-1.5 text-[13px] font-medium text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]">Clear</button>
+                <button type="button" onClick={() => { setFrom(''); setTo(''); setErr(''); }} className="rounded border border-[color:var(--default-button-border,#DFE5ED)] px-3 py-1.5 text-[13px] font-medium text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]">Clear</button>
                 <button type="button" onClick={apply} className="rounded bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] px-3 py-1.5 text-[13px] font-medium text-[color:var(--on-fill,#fff)] transition-colors hover:bg-[color:var(--primary-button-hover-bg,#2F7AB8)] hover:[--on-fill:var(--primary-button-text,#fff)]">Apply</button>
               </div>
             </div>
@@ -1026,7 +1029,7 @@ function EndpointPanel({ ep, start, onClose }: { ep: VmEndpoint; start: PanelVie
     kpi('ep', 'Endpoint', `${ep.id} ${ep.name}`),
   ];
   const tabBtn = (id: 'overview' | 'vulns' | 'fixes' | 'components', label: string, n?: number) => (
-    <button key={id} type="button" onClick={() => setSwTab(id)} className={`whitespace-nowrap border-b-2 px-2 py-3 text-[14px] transition-colors ${swTab === id ? 'border-[color:var(--detail-accent,#3D8BD0)] text-[color:var(--detail-accent,#3D8BD0)]' : 'border-transparent text-[color:var(--detail-text-secondary,#6b7280)] hover:border-[color:var(--detail-border,#CBD5E1)] hover:bg-[color:var(--detail-surface,#F5F7FA)]'}`}>
+    <button key={id} type="button" onClick={() => setSwTab(id)} className={`whitespace-nowrap border-b-2 px-2 py-3 text-[14px] transition-colors ${swTab === id ? 'border-[color:var(--detail-accent,#3D8BD0)] text-[color:var(--detail-accent,#3D8BD0)]' : 'border-transparent text-[color:var(--detail-text-secondary,#6b7280)] hover:border-[color:var(--default-button-border,#CBD5E1)] hover:bg-[color:var(--detail-surface,#F5F7FA)]'}`}>
       {label}{n !== undefined && <span className="ml-1.5 rounded-full bg-[color:var(--detail-pill-bg,#EBF5FF)] px-1.5 text-[11px] font-semibold text-[color:var(--detail-accent,#3D8BD0)]">{n.toLocaleString()}</span>}
     </button>
   );
@@ -1052,7 +1055,7 @@ function EndpointPanel({ ep, start, onClose }: { ep: VmEndpoint; start: PanelVie
           <div className="px-5 pt-5">
             <div className="rounded-lg bg-[color:var(--detail-surface,#F9FAFB)]">
               <button type="button" aria-expanded={metaOpen} onClick={() => setMetaOpen((o) => !o)} className="flex w-full items-center gap-2 px-4 py-3 text-left text-[14px] font-semibold text-[color:var(--detail-text,#364658)]">
-                <ChevronDown size={16} className={`flex-shrink-0 text-[color:var(--detail-text-muted,#7B8FA5)] transition-transform ${metaOpen ? '' : '-rotate-90'}`} />Software details
+                <span className="flex-1">Software details</span><ChevronDown size={16} className={`flex-shrink-0 text-[color:var(--detail-text-muted,#7B8FA5)] transition-transform ${metaOpen ? 'rotate-180' : ''}`} />
               </button>
               {metaOpen && <div className="-mt-2 [&>dl]:pt-2">{meta}</div>}
             </div>
@@ -1092,7 +1095,15 @@ export function VmEndpointDrawer(stack: StackProps) {
   ];
   const [tab, setTab] = useShellTab<Tab>(stack, tabs, 'overview');
   /* The Vulnerabilities tab lists the findings one by one, or grouped by the software they are in. */
-  const [sub, setSub] = useState<'vulns' | 'software'>('vulns');
+  const [sub, setSub] = useState<'vulns' | 'software' | 'exceptions'>('vulns');
+  /* Exceptions (Zeni, 1 Dec 2026): excepted CVEs are hidden here; tick CVEs → Take Action › Add exception, with this
+     endpoint pre-selected; the third view lists the exceptions that cover this endpoint. */
+  const excList = useVmExceptions();
+  const [excSel, setExcSel] = useState<string[]>([]);
+  const [excOpen, setExcOpen] = useState(false);
+  /* Affected Software has the same checkboxes (Zeni, 1 Dec 2026): a ticked program adds an exception for its CVEs here */
+  const [swSel, setSwSel] = useState<string[]>([]);
+  const [excCves, setExcCves] = useState<string[]>([]);
   const deployments = useVmDeployments();
   const [panel, setPanel] = useState<PanelView | null>(null);
   const [q, setQ] = useState(''); const [flt, setFlt] = useState<FilterValue>({});
@@ -1101,11 +1112,14 @@ export function VmEndpointDrawer(stack: StackProps) {
   /* Patches tab: Deployable patches | Manual patches, and the deployable ones ticked for one deployment. */
   const [pSub, setPSub] = useState<'deploy' | 'manual'>('deploy');
   const [picked, setPicked] = useState<string[]>([]);
-  useEffect(() => { setQ(''); setFlt({}); setSwQ(''); setSwF({}); setFxQ(''); setFxF({}); setPanel(null); setSub('vulns'); }, [stack.activeAssetId]);
+  useEffect(() => { setQ(''); setFlt({}); setSwQ(''); setSwF({}); setFxQ(''); setFxF({}); setPanel(null); setSub('vulns'); setExcSel([]); setExcOpen(false); setSwSel([]); }, [stack.activeAssetId]);
   if (!ep) return null;
 
   const present = PRIOS.filter((p) => ep.byPriority[p]);
-  const findings = ep.findings.filter((f) => {
+  const excPairs = exceptedPairs(excList);
+  const visible = ep.findings.filter((f) => !excPairs.has(`${f.cve}|${ep.id}`));
+  const excHere = excList.filter((e) => endpointsOf(e).includes(ep.id));
+  const findings = visible.filter((f) => {
     const c = vmCve(f.cve)!;
     return matchesSearch(q, [f.cve, f.component, c.title, ...(c.aliases ?? [])]) && matchesFilter(flt, (k) => (k === 'priority' ? f.priority : fixState(f)));
   });
@@ -1135,7 +1149,7 @@ export function VmEndpointDrawer(stack: StackProps) {
   /* The tab's two views, as pills with counts (Zeni, 26 Nov 2026). */
   const subToggle = (
     <div className="mb-3 px-6">
-      <ViewPills value={sub} onChange={setSub} options={[{ value: 'vulns', label: 'CVEs' }, { value: 'software', label: 'Affected Software' }]} />
+      <ViewPills value={sub} onChange={setSub} options={[{ value: 'vulns', label: 'CVEs' }, { value: 'software', label: 'Affected Software' }, { value: 'exceptions', label: 'Exceptions', n: excHere.length }]} />
     </div>
   );
   /* Four KPI cards for either view: Total · P0 · P1 · Fix Available. A card filters the list under it;
@@ -1148,7 +1162,7 @@ export function VmEndpointDrawer(stack: StackProps) {
   ];
   const kpiActive = (v: FilterValue, total: string) => { const p = cardActive(v, 'priority'); return p === 'P0' || p === 'P1' ? prioLabel(p as Prio) : cardActive(v, 'fix') === 'Fix available' ? 'Fix Available' : !Object.values(v).some((x) => x?.length) ? total : null; };
   const kpiClick = (v: FilterValue, set: (x: FilterValue) => void, total: string) => (c: StatCard) => set(c.label === total ? {} : c.label === 'Fix Available' ? cardToggle(v, 'fix', 'Fix available') : cardToggle(v, 'priority', c.label.slice(0, 2)));
-  const vulnFixed = ep.findings.filter((x) => fixState(x) === 'Fix available').length;
+  const vulnFixed = visible.filter((x) => fixState(x) === 'Fix available').length;
   const swFixed = sw.filter((r) => swFix(r) === 'Fix available').length;
   const prioFilterOpts = (count: (p: Prio) => number) => PRIOS.filter((p) => count(p)).map((p) => ({ value: p, n: count(p), dot: PRIO_COLOR[p] }));
   const catCount = (kind: (k: string) => boolean) => fixes.filter((r) => kind(r.fix.kind)).length;
@@ -1177,33 +1191,35 @@ export function VmEndpointDrawer(stack: StackProps) {
           ['Data Updated', `${fmtStamp(VM_DATA_UPDATED)} (${ago(VM_DATA_UPDATED)})`],
         ]} />
       </>}
-      overlay={<>{panel && <EndpointPanel key={`${panel.kind}|${panel.id}`} ep={ep} start={panel} onClose={() => setPanel(null)} />}<VmFixHost /></>}
+      overlay={<>{panel && <EndpointPanel key={`${panel.kind}|${panel.id}`} ep={ep} start={panel} onClose={() => setPanel(null)} />}<VmFixHost />{excOpen && <VmExceptionPanel cveIds={excCves} preselect={[ep.id]} onClose={() => setExcOpen(false)} onDone={() => { setExcSel([]); setSwSel([]); }} />}</>}
     >
       {/* ── Vulnerabilities: every finding on this endpoint ── */}
       {tab === 'findings' && sub === 'vulns' && (
         <div className="pb-6 pt-4">
           {subToggle}
           <StatsCardsRow rules={[]} onApplyFilter={() => {}} fit activeLabel={kpiActive(flt, 'Total CVEs')} onCardClick={kpiClick(flt, setFlt, 'Total CVEs')}
-            cards={kpiCards('Total CVEs', ep.findings.length, (p) => ep.findings.filter((x) => x.priority === p).length, vulnFixed, 'on this endpoint')} />
+            cards={kpiCards('Total CVEs', visible.length, (p) => visible.filter((x) => x.priority === p).length, vulnFixed, 'on this endpoint')} />
           <div className="px-6">
             <div className="mb-3 flex flex-wrap items-center gap-2">
               <TabSearch compact value={q} onChange={setQ} placeholder="Search CVE or software" />
-              <IconQuickFilter icon={Flag} label="Priority" align="left" value={flt.priority ?? []} onChange={(v) => setFlt({ ...flt, priority: v })} options={prioFilterOpts((p) => ep.findings.filter((x) => x.priority === p).length)} />
-              <IconQuickFilter icon={ShieldCheck} label="Fix" align="left" value={flt.fix ?? []} onChange={(v) => setFlt({ ...flt, fix: v })} options={FIX_OPTS.map((o) => ({ ...o, n: ep.findings.filter((x) => fixState(x) === o.value).length }))} />
+              <IconQuickFilter icon={Flag} label="Priority" align="left" value={flt.priority ?? []} onChange={(v) => setFlt({ ...flt, priority: v })} options={prioFilterOpts((p) => visible.filter((x) => x.priority === p).length)} />
+              <IconQuickFilter icon={ShieldCheck} label="Fix" align="left" value={flt.fix ?? []} onChange={(v) => setFlt({ ...flt, fix: v })} options={FIX_OPTS.map((o) => ({ ...o, n: visible.filter((x) => fixState(x) === o.value).length }))} />
               <div className="ml-auto"><GridExport name={`${ep.id}-vulnerabilities`} title={`CVEs on ${ep.name}`} meta={[['Endpoint', `${ep.id} · ${ep.name}`], ['IP Address', ep.ip]]}
                 columns={['CVE ID', 'Priority', 'Software', 'Installed Version', 'Fixed In', 'Fix Available', 'CVSS', 'EPSS']}
                 rows={() => findings.map((x) => { const c = vmCve(x.cve)!; return [x.cve, x.priority, x.component, x.version, x.fixedVersion || x.fixKb, fixState(x) === 'Fix available' ? 'Yes' : 'No', c.cvss ? c.cvss.toFixed(1) : '', fmtPct(c.epss)]; })} /></div>
             </div>
+            {excSel.length > 0 && <BulkMenuBar className="mb-3" count={excSel.length} actions={[{ label: 'Add exception', icon: <ShieldOff size={15} />, onClick: () => {} }]} onRun={() => { setExcCves(excSel); setExcOpen(true); }} onClear={() => setExcSel([])} />}
             <Paginated rows={findings} perPage={25}>
-              {(page) => (
-                <div className="overflow-x-auto"><table className="w-full min-w-[1120px] table-fixed">
-                  <colgroup><col className="w-[230px]" /><col className="w-[165px]" /><col /><col className="w-[130px]" /><col className="w-[130px]" /><col className="w-[110px]" /><col className="w-[70px]" /><col className="w-[76px]" /><col className="w-[140px]" /></colgroup>
-                  <thead><tr className="border-b border-[color:var(--detail-border,#e5e7eb)]">{['CVE ID', 'Priority', 'Software', 'Installed Version', 'Fixed In', 'Fix Available', 'CVSS', 'EPSS', 'Actions'].map((h) => <th key={h} className={th}>{h}</th>)}</tr></thead>
+              {(page) => { const ids = [...new Set(page.map((f) => f.cve))], allOn = ids.length > 0 && ids.every((id) => excSel.includes(id)), someOn = ids.some((id) => excSel.includes(id)); return (
+                <div className="overflow-x-auto"><table className="w-full min-w-[1164px] table-fixed">
+                  <colgroup><col className="w-[44px]" /><col className="w-[230px]" /><col className="w-[165px]" /><col /><col className="w-[130px]" /><col className="w-[130px]" /><col className="w-[110px]" /><col className="w-[70px]" /><col className="w-[76px]" /><col className="w-[140px]" /></colgroup>
+                  <thead><tr className="border-b border-[color:var(--detail-border,#e5e7eb)]"><th className="px-4 py-2.5 text-left"><input type="checkbox" aria-label="Select every CVE on this page" className="size-4 cursor-pointer rounded accent-[color:var(--detail-accent,#3D8BD0)]" checked={allOn} ref={(el) => { if (el) el.indeterminate = someOn && !allOn; }} onChange={() => setExcSel((x) => (allOn ? x.filter((id) => !ids.includes(id)) : [...new Set([...x, ...ids])]))} /></th>{['CVE ID', 'Priority', 'Software', 'Installed Version', 'Fixed In', 'Fix Available', 'CVSS', 'EPSS', 'Actions'].map((h) => <th key={h} className={th}>{h}</th>)}</tr></thead>
                   <tbody className="divide-y divide-[color:var(--detail-border,#e5e7eb)]">
                     {page.map((f) => {
                       const c = vmCve(f.cve)!;
                       return (
-                        <tr key={f.id} onClick={() => setPanel({ kind: 'finding', id: f.id })} className="cursor-pointer transition-colors hover:bg-[color:var(--detail-surface,#f9fafb)]">
+                        <tr key={f.id} onClick={() => setPanel({ kind: 'finding', id: f.id })} className={`cursor-pointer transition-colors ${excSel.includes(f.cve) ? 'bg-[color:var(--detail-surface,#F5FAFF)]' : 'hover:bg-[color:var(--detail-surface,#f9fafb)]'}`}>
+                          <td className="px-4 py-3" onClick={(ev) => ev.stopPropagation()}><input type="checkbox" aria-label={`Select ${f.cve}`} className="size-4 cursor-pointer rounded accent-[color:var(--detail-accent,#3D8BD0)]" checked={excSel.includes(f.cve)} onChange={() => setExcSel((x) => (x.includes(f.cve) ? x.filter((y) => y !== f.cve) : [...x, f.cve]))} /></td>
                           <td className="px-4 py-3">{cveCell(f)}</td>
                           <td className="px-4 py-3"><PrioDot p={f.priority} /></td>
                           <td className={`${td} truncate`} title={f.component}>{f.component}</td>
@@ -1218,9 +1234,39 @@ export function VmEndpointDrawer(stack: StackProps) {
                     })}
                   </tbody>
                 </table></div>
-              )}
+              ); }}
             </Paginated>
             {findings.length === 0 && <NoMatch what="vulnerabilities" onClear={() => { setQ(''); setFlt({}); }} />}
+          </div>
+        </div>
+      )}
+
+      {/* ── Exceptions that cover this endpoint ── */}
+      {tab === 'findings' && sub === 'exceptions' && (
+        <div className="pb-6 pt-4">
+          {subToggle}
+          <div className="px-6">
+            {excHere.length === 0 ? (
+              <PatchEmpty title="No exceptions on this endpoint" text="Tick CVEs in the CVEs view and choose Take Action › Add exception to mark them as a false positive or an accepted risk." />
+            ) : (
+              <div className="overflow-x-auto"><table className="w-full min-w-[960px] table-fixed">
+                <colgroup><col className="w-[180px]" /><col className="w-[150px]" /><col /><col className="w-[170px]" /><col className="w-[130px]" /><col className="w-[90px]" /></colgroup>
+                <thead><tr className="border-b border-[color:var(--detail-border,#e5e7eb)]">{['Exception', 'Type', 'Reason', 'Validity', 'Added', 'Actions'].map((h) => <th key={h} className={th}>{h}</th>)}</tr></thead>
+                <tbody className="divide-y divide-[color:var(--detail-border,#e5e7eb)]">
+                  {excHere.map((e) => { const fp = e.type === 'False positive', v = validityOf(e); return (
+                    <tr key={e.id} className="transition-colors hover:bg-[color:var(--grid-row-hover,#FBFCFD)]">
+                      <td className="px-4 py-3"><IdLink id={e.name} onClick={() => open.cve(e.name)} title="Open this CVE" /></td>
+                      <td className="px-4 py-3"><span className="inline-flex rounded-sm px-1.5 py-0.5 text-[12px] font-medium" style={{ backgroundColor: fp ? '#F4EBFF' : '#FFFAEB', color: fp ? '#6941C6' : '#B54708' }}>{e.type}</span></td>
+                      <td className={`${td} truncate`} title={e.reason}>{e.reason}</td>
+                      <td className={tdMuted}>{v === 'Permanent' ? 'Permanent' : `${v === 'Expired' ? 'Expired' : 'Until'} ${fmtDay(e.until!)}`}</td>
+                      <td className={tdMuted}>{fmtDay(e.created)}</td>
+                      <td className="px-4 py-2"><button type="button" aria-label="Remove exception" title="Remove this exception: the CVE comes back on this endpoint" onClick={() => { removeVmException(e.id); toast.success(`Exception removed. ${e.name} is back on ${ep.name}.`); }}
+                        className="inline-flex size-7 items-center justify-center rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--red-60,#DC2626)] hover:bg-[color:var(--detail-tag-danger-bg,#FEF3F2)]"><Trash2 size={14} /></button></td>
+                    </tr>
+                  ); })}
+                </tbody>
+              </table></div>
+            )}
           </div>
         </div>
       )}
@@ -1242,14 +1288,17 @@ export function VmEndpointDrawer(stack: StackProps) {
               columns={['Software', 'Version', 'Type', 'Publisher', 'Highest Priority', 'Vulnerabilities']}
               rows={() => swShown.map((r) => [r.sw.name, r.sw.version, r.sw.type, r.sw.publisher, r.top, r.findings.length])} /></div>
           </div>
+          {swSel.length > 0 && <BulkMenuBar className="mb-3" count={swSel.length} actions={[{ label: 'Add exception', icon: <ShieldOff size={15} />, onClick: () => {} }]}
+            onRun={() => { const ids = [...new Set(sw.filter((r) => swSel.includes(r.sw.id)).flatMap((r) => r.findings.map((f) => f.cve)).filter((cve) => !excPairs.has(`${cve}|${ep.id}`)))]; if (!ids.length) { toast.error('These programs have no CVEs left to except on this endpoint.'); return; } setExcCves(ids); setExcOpen(true); }} onClear={() => setSwSel([])} />}
           <Paginated rows={swShown} perPage={25}>
-            {(page) => (
-              <div className="overflow-x-auto"><table className="w-full min-w-[1100px] table-fixed">
-                <colgroup><col /><col className="w-[160px]" /><col className="w-[160px]" /><col className="w-[190px]" /><col className="w-[150px]" /><col className="w-[200px]" /></colgroup>
-                <thead><tr className="border-b border-[color:var(--detail-border,#e5e7eb)]">{['Software', 'Version', 'Type', 'Publisher', 'Vulnerabilities', 'Actions'].map((h) => <th key={h} className={th}>{h}</th>)}</tr></thead>
+            {(page) => { const ids = page.map((r) => r.sw.id), allOn = ids.length > 0 && ids.every((id) => swSel.includes(id)), someOn = ids.some((id) => swSel.includes(id)); return (
+              <div className="overflow-x-auto"><table className="w-full min-w-[1144px] table-fixed">
+                <colgroup><col className="w-[44px]" /><col /><col className="w-[160px]" /><col className="w-[160px]" /><col className="w-[190px]" /><col className="w-[150px]" /><col className="w-[200px]" /></colgroup>
+                <thead><tr className="border-b border-[color:var(--detail-border,#e5e7eb)]"><th className="px-4 py-2.5 text-left"><input type="checkbox" aria-label="Select every software on this page" className="size-4 cursor-pointer rounded accent-[color:var(--detail-accent,#3D8BD0)]" checked={allOn} ref={(el) => { if (el) el.indeterminate = someOn && !allOn; }} onChange={() => setSwSel((x) => (allOn ? x.filter((id) => !ids.includes(id)) : [...new Set([...x, ...ids])]))} /></th>{['Software', 'Version', 'Type', 'Publisher', 'Vulnerabilities', 'Actions'].map((h) => <th key={h} className={th}>{h}</th>)}</tr></thead>
                 <tbody className="divide-y divide-[color:var(--detail-border,#e5e7eb)]">
                   {page.map((r) => (
-                    <tr key={r.sw.id} onClick={() => setPanel({ kind: 'software', id: r.sw.id })} className="cursor-pointer transition-colors hover:bg-[color:var(--detail-surface,#f9fafb)]">
+                    <tr key={r.sw.id} onClick={() => setPanel({ kind: 'software', id: r.sw.id })} className={`cursor-pointer transition-colors ${swSel.includes(r.sw.id) ? 'bg-[color:var(--detail-surface,#F5FAFF)]' : 'hover:bg-[color:var(--detail-surface,#f9fafb)]'}`}>
+                      <td className="px-4 py-3" onClick={(ev) => ev.stopPropagation()}><input type="checkbox" aria-label={`Select ${r.sw.name}`} className="size-4 cursor-pointer rounded accent-[color:var(--detail-accent,#3D8BD0)]" checked={swSel.includes(r.sw.id)} onChange={() => setSwSel((x) => (x.includes(r.sw.id) ? x.filter((y) => y !== r.sw.id) : [...x, r.sw.id]))} /></td>
                       <td className="px-4 py-3">
                         <span className="flex min-w-0 items-center gap-1.5">
                           <span className="truncate text-[13px] font-medium text-[color:var(--detail-text,#364658)]" title={r.sw.name}>{r.sw.name}</span>
@@ -1266,7 +1315,7 @@ export function VmEndpointDrawer(stack: StackProps) {
                   ))}
                 </tbody>
               </table></div>
-            )}
+            ); }}
           </Paginated>
           {swShown.length === 0 && <NoMatch what="software" onClear={() => { setSwQ(''); setSwF({}); }} />}
           </div>
