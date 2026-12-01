@@ -259,7 +259,7 @@ export function PropCard({ title, rows, children, icon = true, defaultOpen = tru
   if (q && !titleHit && !shown.length) return null;
   const isOpen = open || !!q;
   return (
-    <div className={`rounded-lg border ${accent ? 'border-[color:var(--detail-accent-border,#BFDBF5)] bg-[color:var(--page-background-color,#fff)]' : 'border-[color:var(--detail-border,#DFE5ED)]'}`}>
+    <div className={`rounded-lg border ${accent ? 'border-[color:var(--detail-accent-border,#BFDBF5)] bg-[color:var(--blue-05,#F3F8FE)]' : 'border-[color:var(--detail-border,#DFE5ED)]'}`}>
       <button type="button" onClick={() => setOpen((o) => !o)} className="flex w-full items-center justify-between rounded-lg p-4 text-left transition-colors hover:bg-[color:var(--detail-surface,#f9fafb)]/50">
         <span className="flex items-center gap-2 text-[13px] font-semibold text-[color:var(--detail-text,#364658)]">{/* the icon is plain on every card, the highlighted one too (Zeni, 1 Dec 2026) */}{titleIcon ?? (icon && <FileText size={16} className="text-[color:var(--detail-text,#364658)]" />)}{title}</span>
         <ChevronDown size={16} className={`text-[color:var(--detail-text-muted,#7B8FA5)] transition-transform ${isOpen ? 'rotate-180' : ''}`} />

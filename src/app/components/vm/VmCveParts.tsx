@@ -238,9 +238,6 @@ export function EpssCard({ c, noInfo }: { c: VmCve; /** no ⓘ beside the title 
       <div className="mt-4">
         <div className="mb-11 flex items-baseline justify-between text-[12px]">
           <span className="font-semibold text-[color:var(--detail-text,#364658)]">Score history</span>
-          <span className={Math.abs(diff) < 0.00005 ? 'text-[color:var(--detail-text-muted,#7B8FA5)]' : diff > 0 ? 'text-[color:var(--detail-tag-danger-text,#B42318)]' : 'text-[color:var(--detail-tag-success-text,#15803D)]'}>
-            {Math.abs(diff) < 0.00005 ? 'unchanged' : `${diff > 0 ? '▲ up' : '▼ down'} ${(Math.abs(diff) * 100).toFixed(2)} points`} since {shortDay(series[0][0])}
-          </span>
         </div>
         <div className="relative ml-11 h-[156px] border-b border-[color:var(--detail-border,#E5E7EB)]"
           onMouseMove={(e) => { const r = e.currentTarget.getBoundingClientRect(); setHover(Math.max(0, Math.min(series.length - 1, Math.round(((e.clientX - r.left) / r.width) * (series.length - 1))))); }}
@@ -375,16 +372,17 @@ export function CvssCard({ c, noInfo }: { c: VmCve; /** no ⓘ beside the title 
       {Object.keys(v).length > 1 && (() => {
         const IMPACT = ['C', 'I', 'A', 'VC', 'VI', 'VA'];
         const worse = (k: string, x: string) => (k === 'AV' && x === 'N') || (k === 'AC' && x === 'L') || ((k === 'PR' || k === 'Au') && x === 'N') || (k === 'UI' && x === 'N') || (k === 'AT' && x === 'N') || (k === 'S' && x === 'C') || (IMPACT.includes(k) && (x === 'H' || x === 'C'));
-        const col = (k: string, x: string) => (cur.score && worse(k, x) ? tone.fg : 'var(--detail-text,#364658)');
+        const col = (_k: string, _x: string) => 'var(--detail-text,#364658)';
         const cells = cur.defs.filter(([k]) => v[k] && !IMPACT.includes(k)).map(([k, name, vals]) => ({ k, name, val: <span style={{ color: col(k, v[k]) }}>{vals[v[k]] ?? v[k]}</span> }));
         const imp = cur.defs.filter(([k]) => v[k] && IMPACT.includes(k));
         if (imp.length) cells.push({ k: 'impact', name: 'Impact', val: <>{imp.map(([k, , vals], i) => <Fragment key={k}>{i > 0 && <span className="px-1 text-[color:var(--detail-text-faint,#94A3B8)]">·</span>}<span className="text-[color:var(--detail-text-secondary,#64748B)]">{k.slice(-1)}:</span> <span style={{ color: col(k, v[k]) }}>{vals[v[k]] ?? v[k]}</span></Fragment>)}</> });
         return (
-          <div className="mt-2 grid flex-1 grid-cols-3 content-evenly gap-x-5 gap-y-6 px-1">
+          /* the tiles are back (Zeni, 1 Dec 2026): six grey tiles filling the card's height */
+          <div className="mt-8 grid flex-1 auto-rows-fr grid-cols-3 gap-3">
             {cells.slice(0, 6).map((m) => (
-              <div key={m.k} className="min-w-0">
-                <div className="text-[12px] text-[color:var(--detail-text-secondary,#64748B)]">{m.name}</div>
-                <div className="mt-1 text-[14px] font-semibold leading-5">{m.val}</div>
+              <div key={m.k} className="flex min-w-0 flex-col justify-center rounded bg-[color:var(--detail-surface,#F9FAFB)] px-3 py-2">
+                <div className="text-[11px] text-[color:var(--detail-text-secondary,#64748B)]">{m.name}</div>
+                <div className="text-[13px] font-medium">{m.val}</div>
               </div>
             ))}
           </div>

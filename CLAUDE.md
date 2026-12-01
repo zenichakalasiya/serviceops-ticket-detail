@@ -3932,6 +3932,17 @@ at `http://10.20.40.92:8088` (key in `scripts/build-vm-data.mjs`) with OUR compo
   (summary + blue "View best practices" link → "Best practices" panel); VmPickGrid's Patch Availability pills show even
   with one kind. **Listing row hover is `--grid-row-hover` (#FBFCFD)**, lighter than #F9FAFB so the ID pill and number
   tint read on it. Priority column options for P0: https://claude.ai/artifact/9NmrmigD1r31ekCXpeT1wP (awaiting pick).
+- **1 Dec 2026 (evening, Zeni) — supersedes the CVE ID quick filter above.** Vulnerabilities: the CVE lookup is
+  `CveLookup`, INLINE right after the Filters pill (new opt-in `filterExtra` prop: AssetRegisterPage → TicketGridToolbar →
+  TicketFilterBar). A box "Find patches by CVE ID" with suggestions (n deployable · n manual); picked = a light-blue chip
+  (CVE link · counts · Deploy N · ✕) and BOTH tabs narrow to that CVE's patches (tab counts follow). A full-width banner
+  version was rejected as too loud. KPI cards show on both tabs (read-only on Manual). CVE page: CVSS back to six grey
+  tiles; no "▲ up N points" line; How to fix it card on `--blue-05`, patch counts 16px; Manual Patches tab has an Actions
+  column (Manual Patch CTA); the Manual Patch panel is ONE page — Remediation steps · Details · Endpoints (no tabs).
+  Endpoint › Patches: no Priority column / filter, Manual Patch CTA column. Dashboard V2: no Manual Patches KPI (five KPIs),
+  no CVEs by Severity, no CVSS × EPSS scatter; order = KPIs · Risk Matrix | Threat Signals · Endpoints Most at Risk |
+  Endpoints by OS · Most Vulnerable Software | Fix Availability · Open CVEs Over Time (the dashboard's calendar icon +
+  TimeRangePopover, measured from VM_NOW) · Priority | Type · Remediation Status | CVE Age · the two tables.
 - Not built from the reference: Scan Now, running a fix on the local computer (the link is view-only), History tab, Central server page.
 - Open with Zeni: "redirect to the listing page of that ID" was read as "open that record's page";   sidebar name/placement; module version: "Vulnerability (New)" v1 at a67a70c (1 Dec 2026).
 

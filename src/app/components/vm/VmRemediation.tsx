@@ -7,7 +7,7 @@
  *   RemediationList  the patch deployments that touch a record, one row per deployment + endpoint,
  *                    with the drawn empty state when there are none.
  * Deployments live in vmDeployStore (this browser only; nothing is sent to an endpoint). */
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState, useRef } from 'react';
 import { toast } from 'sonner';
 import { Copy, ExternalLink, Hand, Search, ShieldAlert, Trash2, Wrench, X } from 'lucide-react';
 import { Paginated } from '../Paginated';
@@ -109,7 +109,10 @@ export function FixAction({ fix, endpointId, after, onWorkload, picked }: { fix?
 /* ── Manual Patch: a software upgrade is applied by hand, so it gets steps ──── */
 function ManualPanel({ fix, endpointId, startTab }: { fix: VmFix; endpointId?: string; startTab?: 'remediation' | 'endpoints' }) {
   const open = useVmOpen();
-  const [tab, setTab] = useState<'remediation' | 'endpoints'>(startTab ?? 'remediation');
+  /* ONE scrolling page, no tabs (Zeni, 1 Dec 2026): Remediation steps, then Details, then Endpoints. Opened on the
+     endpoints (from a count) it scrolls to that section. */
+  const epRef = useRef<HTMLElement>(null);
+  useEffect(() => { if (startTab === 'endpoints') requestAnimationFrame(() => epRef.current?.scrollIntoView({ block: 'start' })); }, [startTab, fix.id]);
   const hits = fix.hits.filter((h) => !endpointId || h.endpointId === endpointId);
   const all = hits.length ? hits : fix.hits;
   const sw = fix.software[0] || 'the software', to = fix.fixVersion || '';
@@ -134,16 +137,8 @@ function ManualPanel({ fix, endpointId, startTab }: { fix: VmFix; endpointId?: s
   ];
   return (
     <VmSidePanel width={860} onClose={closeVmFix} title="Manual Patch" sub={fix.title}>
-      <div className="sticky top-0 z-[2] flex gap-2.5 border-b border-[color:var(--detail-border,#e5e7eb)] bg-[color:var(--page-background-color,#fff)] px-5">
-        {(['remediation', 'endpoints'] as const).map((t) => (
-          <button key={t} type="button" onClick={() => setTab(t)} className={`whitespace-nowrap border-b-2 px-2 py-3 text-[14px] transition-colors ${tab === t ? 'border-[color:var(--detail-accent,#3D8BD0)] text-[color:var(--detail-accent,#3D8BD0)]' : 'border-transparent text-[color:var(--detail-text-secondary,#6b7280)] hover:border-[color:var(--border-color-hover,#CBD5E1)] hover:bg-[color:var(--detail-surface,#F5F7FA)]'}`}>
-            {t === 'remediation' ? 'Remediation' : <>Endpoints<span className="ml-1.5 rounded-full bg-[color:var(--detail-pill-bg,#EBF5FF)] px-1.5 text-[11px] font-semibold text-[color:var(--detail-accent,#3D8BD0)]">{all.length}</span></>}
-          </button>
-        ))}
-      </div>
-      {tab === 'remediation' && (
-        /* the steps FIRST, the patch's details under them (Zeni, 30 Nov 2026) */
-        <div className="space-y-6 p-5">
+      {(
+        <div className="space-y-6 p-5 pb-2">
           <section><h3 className="mb-3 text-[14px] font-semibold text-[color:var(--detail-text,#364658)]">Remediation steps</h3><StepList steps={steps} /></section>
           <section><h3 className="mb-3 text-[14px] font-semibold text-[color:var(--detail-text,#364658)]">Details</h3>
             <FactGrid rows={[
@@ -155,7 +150,8 @@ function ManualPanel({ fix, endpointId, startTab }: { fix: VmFix; endpointId?: s
           </section>
         </div>
       )}
-      {tab === 'endpoints' && (
+      <section ref={epRef} className="scroll-mt-0">
+        <h3 className="flex items-center gap-2 px-5 pt-4 text-[14px] font-semibold text-[color:var(--detail-text,#364658)]">Endpoints<span className="rounded-full bg-[color:var(--detail-pill-bg,#EBF5FF)] px-1.5 text-[11px] font-semibold text-[color:var(--detail-accent,#3D8BD0)]">{all.length}</span></h3>
         <VmPickGrid rows={all} rowKey={(h) => h.endpointId} what="endpoints" minW={640}
           fields={[
             { label: 'ID', get: (h) => h.endpointId }, { label: 'Host Name', get: (h) => vmEndpoint(h.endpointId)?.name ?? '' },
@@ -168,7 +164,7 @@ function ManualPanel({ fix, endpointId, startTab }: { fix: VmFix; endpointId?: s
             { label: 'IP Address', w: 'w-[140px]', cell: (h) => <span className="tabular-nums text-[color:var(--detail-text-secondary,#64748B)]">{vmEndpoint(h.endpointId)?.ip || '—'}</span> },
             { label: 'Installed', w: 'w-[200px]', cell: (h) => <span className={`block truncate text-[color:var(--detail-text-secondary,#64748B)] ${mono}`} title={h.versions.join('\n')}>{h.versions.join(', ') || '—'}</span> },
           ]} />
-      )}
+      </section>
     </VmSidePanel>
   );
 }

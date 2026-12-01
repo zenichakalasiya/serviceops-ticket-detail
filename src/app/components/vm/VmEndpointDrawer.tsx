@@ -1300,22 +1300,21 @@ export function VmEndpointDrawer(stack: StackProps) {
                 <>
                   <div className="mb-3 flex flex-wrap items-center gap-2">
                     <TabSearch compact value={fxQ} onChange={setFxQ} placeholder={dep ? 'Search ID, name, KB or software' : 'Search name or software'} />
-                    <IconQuickFilter icon={Flag} label="Priority" align="left" value={fxF.priority ?? []} onChange={(v) => setFxF({ ...fxF, priority: v })} options={PRIOS.filter((p) => mine.some((r) => r.hit.priority === p)).map((p) => ({ value: p as string, n: mine.filter((r) => r.hit.priority === p).length, dot: PRIO_COLOR[p] }))} />
                     <IconQuickFilter icon={Layers} label="Category" align="left" value={fxF.category ?? []} onChange={(v) => setFxF({ ...fxF, category: v })} options={[...new Set(mine.map((r) => FIX_CATEGORY[r.fix.kind]))].sort().map((v) => ({ value: v, n: mine.filter((r) => FIX_CATEGORY[r.fix.kind] === v).length }))} />
                     <div className="ml-auto flex items-center gap-2">
                       <GridExport name={`${ep.id}-${dep ? 'deployable' : 'manual'}-patches`} title={`${dep ? 'Deployable' : 'Manual'} patches for ${ep.name}`} meta={[['Endpoint', `${ep.id} · ${ep.name}`], ['IP Address', ep.ip]]}
-                        columns={[...(dep ? ['ID'] : []), 'Name', 'Priority', 'Category', 'CVEs', 'Max CVSS', 'Affects']}
-                        rows={() => list.map(({ fix, hit }) => [...(dep ? [fix.id] : []), fix.title, hit.priority, FIX_CATEGORY[fix.kind], hit.cves, fix.maxCvss ? fix.maxCvss.toFixed(1) : '', hit.components.join(', ')])} />
+                        columns={[...(dep ? ['ID'] : []), 'Name', 'Category', 'CVEs', 'Max CVSS', 'Affects']}
+                        rows={() => list.map(({ fix, hit }) => [...(dep ? [fix.id] : []), fix.title, FIX_CATEGORY[fix.kind], hit.cves, fix.maxCvss ? fix.maxCvss.toFixed(1) : '', hit.components.join(', ')])} />
                     </div>
                   </div>
                   {dep && <DeployBulkBar count={sel.length} onClear={() => setPicked([])} onDeploy={() => { deployPatches(sel.map((r) => r.fix), ep.id, ep.name); setPicked([]); }} />}
                   <Paginated rows={list} perPage={25}>
                     {(page) => (
                       <div className="overflow-x-auto"><table className={`w-full table-fixed ${dep ? 'min-w-[1010px]' : 'min-w-[860px]'}`}>
-                        <colgroup>{dep && <><col className="w-[44px]" /><col className="w-[110px]" /></>}<col /><col className="w-[90px]" /><col className="w-[150px]" /><col className="w-[70px]" /><col className="w-[100px]" /><col className="w-[170px]" /></colgroup>
+                        <colgroup>{dep && <><col className="w-[44px]" /><col className="w-[110px]" /></>}<col /><col className="w-[150px]" /><col className="w-[70px]" /><col className="w-[100px]" /><col className="w-[170px]" />{!dep && <col className="w-[160px]" />}</colgroup>
                         <thead><tr className="border-b border-[color:var(--detail-border,#e5e7eb)]">
                           {dep && <th className="px-4 py-2.5"><input type="checkbox" aria-label="Select every patch shown" className={box} checked={allOn} ref={(el) => { if (el) el.indeterminate = !allOn && shownIds.some((id) => picked.includes(id)); }} onChange={() => setPicked((x) => (allOn ? x.filter((id) => !shownIds.includes(id)) : [...new Set([...x, ...shownIds])]))} /></th>}
-                          {[...(dep ? ['ID'] : []), 'Name', 'Priority', 'Category', 'CVEs', 'Max CVSS', 'Affects'].map((h) => <th key={h} className={th}>{h}</th>)}
+                          {[...(dep ? ['ID'] : []), 'Name', 'Category', 'CVEs', 'Max CVSS', 'Affects', ...(dep ? [] : ['Actions'])].map((h) => <th key={h} className={th}>{h}</th>)}
                         </tr></thead>
                         <tbody className="divide-y divide-[color:var(--detail-border,#e5e7eb)]">
                           {page.map(({ fix, hit }) => { const on = picked.includes(fix.id); return (
@@ -1323,11 +1322,12 @@ export function VmEndpointDrawer(stack: StackProps) {
                               {dep && <td className="px-4 py-3" onClick={(ev) => ev.stopPropagation()}><input type="checkbox" aria-label={`Select ${fix.id}`} className={box} checked={on} onChange={() => toggle(fix.id)} /></td>}
                               {dep && <td className="px-4 py-3"><IdLink id={fix.id} onClick={() => open.fix(fix.id)} title="Open this patch" /></td>}
                               <td className="px-4 py-3"><span className="flex min-w-0 items-center gap-1.5"><span className={`truncate text-[13px] text-[color:var(--detail-text,#364658)] ${dep ? '' : 'font-medium'}`} title={fix.title}>{fix.title}</span>{fixKb(fix) && <Tag tone="grey">{fix.key}</Tag>}{fix.exploited.length > 0 && <Tag>{fix.exploited.length} exploited</Tag>}</span></td>
-                              <td className="px-4 py-3"><PrioDot p={hit.priority} /></td>
                               <td className={tdMuted}>{FIX_CATEGORY[fix.kind]}</td>
                               <td className={`${td} tabular-nums`}>{hit.cves}</td>
                               <td className="px-4 py-3"><Cvss n={fix.maxCvss} /></td>
                               <td className={`${tdMuted} truncate`} title={hit.components.join(', ')}>{hit.components.join(', ')}</td>
+                              {/* no Priority column; manual rows get their Manual Patch CTA (Zeni, 1 Dec 2026) */}
+                              {!dep && <td className="px-4 py-2"><FixAction fix={fix} endpointId={ep.id} /></td>}
                             </tr>
                           ); })}
                         </tbody>

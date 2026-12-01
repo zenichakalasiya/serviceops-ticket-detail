@@ -974,6 +974,7 @@ function ThresholdPopup({ def, rule, onApply }: {
 }
 
 export function TicketFilterBar({
+  filterExtra,
   rules,
   setRules,
   noun = 'request',
@@ -982,6 +983,7 @@ export function TicketFilterBar({
   quickFilters,
   attrs,
 }: {
+  filterExtra?: React.ReactNode;
   rules: FilterRule[];
   setRules: (r: FilterRule[]) => void;
   /** What one record is called — the Change listing renders this bar as "changes". */
@@ -1066,6 +1068,8 @@ export function TicketFilterBar({
       </div>
       )}
 
+      {/* a module's own control beside the Filters pill (Vulnerabilities: the CVE lookup) */}
+      {filterExtra}
       {showQuickFilters && <QuickFilters rules={rules} setRules={setRules} filters={quickFilters} />}
 
       {rules.length > 0 && (

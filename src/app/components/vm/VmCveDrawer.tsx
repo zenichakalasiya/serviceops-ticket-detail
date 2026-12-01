@@ -404,8 +404,8 @@ export function VmCveDrawer(stack: StackProps) {
                 <div>
                   <div className={remHead}><ShieldCheck size={14} className="text-[color:var(--green-60,#16A34A)]" />Patch Availability</div>
                   <div className="mt-2 space-y-1.5 pl-5">
-                    {rDeploy.patches > 0 && <div className={remRow}><span className="flex items-center gap-1.5"><b className="font-semibold tabular-nums text-[color:var(--detail-text,#364658)]">{rDeploy.patches}</b>{availTag('Deploy Patch')}</span>{epCount(rDeploy.eps)}</div>}
-                    {rManual.patches > 0 && <div className={remRow}><span className="flex items-center gap-1.5"><b className="font-semibold tabular-nums text-[color:var(--detail-text,#364658)]">{rManual.patches}</b>{availTag('Manual Patch')}</span>{epCount(rManual.eps)}</div>}
+                    {rDeploy.patches > 0 && <div className={remRow}><span className="flex items-center gap-1.5"><b className="min-w-[14px] text-[16px] font-semibold leading-5 tabular-nums text-[color:var(--page-text-color,#1E293B)]">{rDeploy.patches}</b>{availTag('Deploy Patch')}</span>{epCount(rDeploy.eps)}</div>}
+                    {rManual.patches > 0 && <div className={remRow}><span className="flex items-center gap-1.5"><b className="min-w-[14px] text-[16px] font-semibold leading-5 tabular-nums text-[color:var(--page-text-color,#1E293B)]">{rManual.patches}</b>{availTag('Manual Patch')}</span>{epCount(rManual.eps)}</div>}
                   </div>
                   <div className="pl-5"><Tooltip delayDuration={0}><TooltipTrigger asChild><span className="inline-block">
                     <button type="button" disabled={tab === 'patches'} onClick={() => setTab('patches')} className={remBtn}>View patches<ChevronRight size={14} /></button>
@@ -643,14 +643,16 @@ export function VmCveDrawer(stack: StackProps) {
               ? <PatchEmpty title="No manual patches" text="Every patch for this CVE can be deployed from here. Nothing has to be applied by hand." />
               : (
                 <div className="overflow-x-auto"><table className="w-full min-w-[760px] table-fixed">
-                  <colgroup><col /><col className="w-[200px]" /><col className="w-[120px]" /></colgroup>
-                  <thead><tr className="border-b border-[color:var(--detail-border,#e5e7eb)]">{['Name', 'Fixed Version', 'Endpoints'].map((h) => <th key={h} className={th}>{h}</th>)}</tr></thead>
+                  <colgroup><col /><col className="w-[200px]" /><col className="w-[120px]" /><col className="w-[170px]" /></colgroup>
+                  <thead><tr className="border-b border-[color:var(--detail-border,#e5e7eb)]">{['Name', 'Fixed Version', 'Endpoints', 'Actions'].map((h) => <th key={h} className={th}>{h}</th>)}</tr></thead>
                   <tbody className="divide-y divide-[color:var(--detail-border,#e5e7eb)]">
                     {manualRows.map((p) => (
                       <tr key={p.fix.id} onClick={() => openVmFix({ kind: 'manual', fixId: p.fix.id })} title="Open the remediation steps" className="group cursor-pointer transition-colors hover:bg-[color:var(--detail-surface,#f9fafb)]">
                         <td className={`${td} truncate font-medium`} title={p.fix.title}>{p.fix.title}</td>
                         <td className={`${tdMuted} truncate ${mono}`} title={fixedIn(p)}>{fixedIn(p) || '—'}</td>
                         <td className="px-4 py-2"><NumLink n={p.eps.size} title="Show these endpoints" onClick={() => setEpList(p.fix.title)} /></td>
+                        {/* the Manual Patch CTA is back (Zeni, 1 Dec 2026): it opens the remediation steps */}
+                        <td className="px-4 py-2"><FixAction fix={p.fix} /></td>
                       </tr>
                     ))}
                   </tbody>

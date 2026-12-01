@@ -105,6 +105,7 @@ export function TicketGridToolbar({
   showFilterBuilder = true,
   allowColumnEdit = true,
   quickFilters,
+  filterExtra,
   filterAttrs,
   setDashScope,
   showCalendar = false,
@@ -153,6 +154,8 @@ export function TicketGridToolbar({
   /** false drops the gear menu's Columns row and its reset — for a listing whose column
       set is fixed by the module rather than chosen by the reader. */
   allowColumnEdit?: boolean;
+  /** A module's own control drawn right after the Filters pill. */
+  filterExtra?: React.ReactNode;
   /** The module's own quick filters — see QuickFilterDef in TicketFilterBar. */
   quickFilters?: React.ComponentProps<typeof TicketFilterBar>['quickFilters'];
   /** The module's filter attribute catalog (defaults to the request set). */
@@ -485,7 +488,7 @@ export function TicketGridToolbar({
           })}
         </div>
       ) : (
-        <TicketFilterBar rules={rules} setRules={setRules} noun={noun} showQuickFilters={showQuickFilters} showFilterBuilder={showFilterBuilder} quickFilters={quickFilters} attrs={filterAttrs} />
+        <TicketFilterBar filterExtra={filterExtra} rules={rules} setRules={setRules} noun={noun} showQuickFilters={showQuickFilters} showFilterBuilder={showFilterBuilder} quickFilters={quickFilters} attrs={filterAttrs} />
       )}
 
       {saveOpen &&
