@@ -486,7 +486,6 @@ export function AssetRegisterPage({
                 }
               />
             )}
-            {!drillFrom && subTabs}
             <main className="flex-1 overflow-hidden flex flex-col">
               {/* The board owns its own scrolling and has to FILL the area, or a collapsed
                   lane shrinks to the height of its own label. The grid keeps the page scroll.
@@ -512,6 +511,8 @@ export function AssetRegisterPage({
                   )}
                 </div>
                 <div ref={stickyRef} className="sticky left-0 top-0 z-[45] bg-[color:var(--page-background-color,#fff)] pt-0.5">
+                  {/* the sub tabs sit directly above search + quick filters, under the KPI cards (Zeni, 30 Nov 2026) */}
+                  {!drillFrom && subTabs}
                   <TicketGridToolbar
                     noun={noun}
                     viewsStore={viewsStore}

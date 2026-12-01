@@ -135,7 +135,7 @@ const cveRows = (): Ticket[] => VM_CVES.map((c) => {
    decides on — priority, zero-day, fix availability, EPSS — plus what is being exploited. */
 type Pick = (rules: Rule[]) => void;
 /** One slice of a card: `bg`/`fg` tint a count block, `c` is its solid colour in a bar or ring. */
-type Block = { label: string; n: number; bg: string; fg: string; c: string; rules: Rule[]; tip?: string };
+type Block = { label: string; n: number; bg: string; fg: string; c: string; rules: Rule[]; tip?: string; /** a critical slice — B8 / B9 draw it in colour, the rest in grey */ hot?: boolean };
 type Group = { label: string; value: number; color?: string; blocks: Block[]; filter?: Rule[]; hint: string; /** A card with no slices says this under its number. */ note?: string; /** Look B2 draws this card as progress: `done` of `all` have a fix. */ fix?: { done: number; all: number; label: string; doneRules: Rule[] };
   /** Look B2: the only slices written under the rail — the critical ones, as words and a number. */ crit?: { label: string; n: number; rules: Rule[]; tip?: string; /** chip tint and figure colour (B3 / B4) */ bg?: string; fg?: string; /** the slice's own colour, as a dot before its name (B2) */ dot?: string }[] };
 
@@ -145,6 +145,190 @@ const tipOf = (b: Block) => b.tip ?? `Show these ${b.n.toLocaleString()} CVEs`;
 const total = (g: Group) => <div className="mt-1 text-[22px] font-semibold leading-7 tabular-nums text-[color:var(--page-text-color,#1E293B)]" style={g.color ? { color: g.color } : undefined}>{g.value.toLocaleString()}</div>;
 /** A share that keeps a tiny slice visible beside a huge one (5 next to 10,017). */
 const share = (b: Block, all: Block[]) => { const sum = all.reduce((n, x) => n + x.n, 0) || 1; return b.n ? Math.max(b.n / sum, 0.06) : 0; };
+
+/* B7 · B8 · B9 (Zeni, 30 Nov 2026): CRITICAL FIRST. The critical figures are the headline (P0 · P1, exploited
+   and public 30+ days, EPSS 50%+), each a door; the total is a small "of N" under them; a CHART on the right
+   draws every slice — critical ones in their own colour, the rest faded — and each slice filters the list.
+   Hovering a slice names it in the chart's centre, so no tooltip covers the card.
+     B7 = donut · B8 = half-donut (gauge arc) · B9 = slim bar */
+/** One filter for several slices: rules of the same shape, their values joined (P0 + P1 → P0, P1). */
+const mergeRules = (sets: Rule[][]): Rule[] => {
+  if (!sets.length) return [];
+  return sets[0].map((r, i) => ({ ...r, values: [...new Set(sets.flatMap((s) => s[i]?.field === r.field ? s[i].values : []))] }));
+};
+const compact = (n: number) => (n >= 10000 ? `${Math.round(n / 1000)}k` : n >= 1000 ? `${(n / 1000).toFixed(1)}k` : n.toLocaleString());
+function LeadKpi({ g, look, onPick }: { g: Group; look: VmKpiUi; onPick: Pick }) {
+  const [hov, setHov] = useState<Block | null>(null);
+  const go = (rules: Rule[]) => (e: React.MouseEvent) => { e.stopPropagation(); onPick(rules); };
+  const live = g.blocks.filter((b) => b.n);
+  const sum = live.reduce((n, b) => n + share(b, g.blocks), 0) || 1;
+  /* every slice in its own colour; the non-critical ones faded so the eye lands on the critical ones */
+  const fade = (b: Block) => (b.hot ? 1 : hov === b ? 0.8 : 0.32);
+  const figs = (
+    <div className="flex min-w-0 items-end gap-5">
+      {(g.crit ?? []).map((k) => (
+        <button key={k.label} type="button" disabled={!k.n} title={k.tip ?? `Show these ${k.n.toLocaleString()} CVEs`} onClick={go(k.rules)} {...stop} className="group text-left disabled:cursor-default disabled:opacity-60">
+          <b className="block text-[22px] font-semibold leading-7 tabular-nums" style={{ color: k.fg ?? 'var(--page-text-color,#1E293B)' }}>{k.n.toLocaleString()}</b>
+          <span className="flex items-center gap-1 whitespace-nowrap text-[11px] leading-[14px] text-[color:var(--detail-text-secondary,#64748B)] group-enabled:group-hover:text-[color:var(--detail-accent,#3D8BD0)]"><span className="size-1.5 rounded-full" style={{ backgroundColor: k.dot ?? k.fg }} />{k.label}</span>
+        </button>
+      ))}
+    </div>
+  );
+  const ofTotal = (
+    <button type="button" title={g.hint} onClick={go(g.filter ?? [])} {...stop} className="group mt-1.5 block whitespace-nowrap text-left text-[11.5px] leading-4 text-[color:var(--detail-text-muted,#7B8FA5)]">
+      of <span className="font-medium tabular-nums text-[color:var(--detail-text,#364658)] group-hover:text-[color:var(--page-link-color,#3D8BD0)] group-hover:underline">{g.value.toLocaleString()}</span> total
+    </button>
+  );
+  /* centre / caption of the chart: the hovered slice, else how much of the total is critical */
+  const critN = (g.crit ?? []).reduce((n, k) => n + k.n, 0);
+  const critPct = g.value ? `${(critN / g.value * 100) < 1 ? (critN / g.value * 100).toFixed(1) : Math.round(critN / g.value * 100)}%` : '0%';
+  const readout = (
+    <span className="pointer-events-none flex flex-col items-center leading-none">
+      <b className="text-[12px] font-semibold tabular-nums text-[color:var(--page-text-color,#1E293B)]">{hov ? compact(hov.n) : critPct}</b>
+      <span className="mt-0.5 max-w-[52px] truncate text-[9px] text-[color:var(--detail-text-muted,#7B8FA5)]">{hov ? hov.label : 'critical'}</span>
+    </span>
+  );
+  const seg = (b: Block, i: number, acc: number, len: number, d: string | null) => {
+    const common = {
+      key: b.label, fill: 'none', stroke: b.c, strokeWidth: 7, pathLength: 100, opacity: fade(b),
+      strokeDasharray: `${Math.max(len - 1.2, 0.8)} 100`, strokeDashoffset: -acc,
+      className: 'cursor-pointer transition-opacity',
+      onMouseEnter: () => setHov(b), onMouseLeave: () => setHov(null), onClick: go(b.rules),
+      'aria-label': `${b.label}: ${b.n.toLocaleString()}`,
+    } as const;
+    return d ? <path {...common} d={d} /> : <circle {...common} cx="32" cy="32" r="26" />;
+  };
+  const sliceProps = (b: Block) => ({
+    type: 'button' as const, disabled: !b.n, 'aria-label': `${b.label}: ${b.n.toLocaleString()}`, onClick: go(b.rules),
+    onMouseEnter: () => setHov(b), onMouseLeave: () => setHov(null), onFocus: () => setHov(b), onBlur: () => setHov(null), ...stop,
+  });
+  /* a slim bar of every slice — B9's, reused by B11 and B13 */
+  const slimBar = (h = 'h-2') => (
+    <div className={`flex ${h} gap-[2px] overflow-hidden rounded-full`}>
+      {live.map((b) => <button key={b.label} {...sliceProps(b)} style={{ flex: share(b, g.blocks), backgroundColor: b.c, opacity: fade(b) }} className="h-full min-w-[5px] transition-opacity" />)}
+    </div>
+  );
+  /* B11: ONE critical number leads (the sum of the critical slices), its parts on the line under it */
+  if (look === 'b11') {
+    const merged = mergeRules((g.crit ?? []).filter((k) => k.n).map((k) => k.rules));
+    const lead = g.crit?.[0];
+    return (
+      <div className="mt-1.5 flex h-[64px] flex-col justify-center">
+        <div className="flex items-baseline justify-between gap-3">
+          <button type="button" disabled={!critN} title={`Show the ${critN.toLocaleString()} critical CVEs`} onClick={go(merged)} {...stop} className="group flex items-baseline gap-1.5 text-left disabled:cursor-default">
+            <b className="text-[22px] font-semibold leading-7 tabular-nums" style={{ color: lead?.fg ?? 'var(--page-text-color,#1E293B)' }}>{critN.toLocaleString()}</b>
+            <span className="text-[12px] text-[color:var(--detail-text-secondary,#64748B)] group-enabled:group-hover:text-[color:var(--page-link-color,#3D8BD0)] group-enabled:group-hover:underline">critical</span>
+          </button>
+          <span className="whitespace-nowrap text-[11.5px] text-[color:var(--detail-text-muted,#7B8FA5)]">{hov ? <><b className="font-semibold tabular-nums text-[color:var(--detail-text,#364658)]">{hov.n.toLocaleString()}</b> {hov.label}</> : <>{critPct} of <button type="button" title={g.hint} onClick={go(g.filter ?? [])} {...stop} className="font-medium tabular-nums text-[color:var(--detail-text,#364658)] hover:text-[color:var(--page-link-color,#3D8BD0)] hover:underline">{g.value.toLocaleString()}</button></>}</span>
+        </div>
+        <div className="mb-2 mt-0.5 flex gap-3">
+          {(g.crit ?? []).map((k) => (
+            <button key={k.label} type="button" disabled={!k.n} title={k.tip ?? `Show these ${k.n.toLocaleString()} CVEs`} onClick={go(k.rules)} {...stop} className="group flex items-center gap-1 whitespace-nowrap text-[11.5px] disabled:cursor-default disabled:opacity-60">
+              <span className="size-1.5 rounded-full" style={{ backgroundColor: k.dot ?? k.fg }} />
+              <span className="text-[color:var(--detail-text-secondary,#64748B)] group-enabled:group-hover:text-[color:var(--page-link-color,#3D8BD0)]">{k.label}</span>
+              <b className="font-semibold tabular-nums text-[color:var(--detail-text,#364658)]">{k.n.toLocaleString()}</b>
+            </button>
+          ))}
+        </div>
+        {slimBar()}
+      </div>
+    );
+  }
+  /* B13: the critical figures in a tinted panel on the left; the total and a bar of every slice on the right */
+  if (look === 'b13') {
+    return (
+      <div className="mt-1.5 flex h-[64px] items-stretch gap-3">
+        <div className="flex flex-shrink-0 items-center rounded-md bg-[color:var(--detail-tag-danger-bg,#FEF3F2)] px-3">{figs}</div>
+        <div className="flex min-w-0 flex-1 flex-col justify-center">
+          <div className="mb-1.5 flex items-baseline justify-between gap-2">
+            <button type="button" title={g.hint} onClick={go(g.filter ?? [])} {...stop} className="group flex items-baseline gap-1 text-left">
+              <b className="text-[15px] font-semibold leading-5 tabular-nums text-[color:var(--page-text-color,#1E293B)] group-hover:text-[color:var(--page-link-color,#3D8BD0)]">{g.value.toLocaleString()}</b>
+              <span className="text-[11px] text-[color:var(--detail-text-muted,#7B8FA5)]">total</span>
+            </button>
+            <span className="truncate text-[11px] text-[color:var(--detail-text-muted,#7B8FA5)]">{hov ? <><b className="font-semibold tabular-nums text-[color:var(--detail-text,#364658)]">{compact(hov.n)}</b> {hov.label}</> : `${critPct} critical`}</span>
+          </div>
+          {slimBar()}
+        </div>
+      </div>
+    );
+  }
+  let chart: React.ReactNode;
+  if (look === 'b10') {
+    /* B10: one small column per slice, log-scaled so 5 beside 10,017 still shows; critical columns in colour */
+    const max = Math.max(1, ...live.map((b) => b.n));
+    const colH = (n: number) => (n ? Math.max(3, (Math.log(n + 1) / Math.log(max + 1)) * 32) : 0);
+    chart = (
+      <div className="flex flex-col items-end">
+        <div className="mb-1 h-[12px]">{hov && <span className="text-[10.5px] leading-3 text-[color:var(--detail-text-muted,#7B8FA5)]"><b className="font-semibold tabular-nums text-[color:var(--detail-text,#364658)]">{hov.n.toLocaleString()}</b> {hov.label}</span>}</div>
+        <div className="flex items-end gap-1">
+          {g.blocks.map((b) => (
+            <button key={b.label} {...sliceProps(b)} className="flex flex-col items-center gap-1 disabled:cursor-default">
+              <span className="flex h-[32px] w-[14px] items-end rounded-[3px] bg-[color:var(--detail-segment-active-bg,#F1F5F9)]">
+                <i className="block w-full rounded-[3px] transition-opacity" style={{ height: colH(b.n), backgroundColor: b.c, opacity: fade(b) }} />
+              </span>
+              <span className={`whitespace-nowrap text-[9px] leading-none ${b.hot ? 'font-medium text-[color:var(--detail-text,#364658)]' : 'text-[color:var(--detail-text-faint,#94A3B8)]'}`}>{b.label}</span>
+            </button>
+          ))}
+        </div>
+      </div>
+    );
+  } else if (look === 'b12') {
+    /* B12: a waffle — 40 squares (10 × 4), each 2.5% of the total; every slice keeps at least one square */
+    const N = 40, tot = live.reduce((n, b) => n + b.n, 0) || 1;
+    const alloc = live.map((b) => ({ b, k: Math.max(1, Math.floor((b.n / tot) * N)), r: ((b.n / tot) * N) % 1 }));
+    let used = alloc.reduce((n, a) => n + a.k, 0);
+    for (const a of [...alloc].sort((x, y) => y.r - x.r)) { if (used >= N) break; a.k++; used++; }
+    while (used > N) { const big = alloc.reduce((m, a) => (a.k > m.k ? a : m)); big.k--; used--; }
+    const cells = alloc.flatMap((a) => Array.from({ length: a.k }, () => a.b));
+    chart = (
+      <div className="flex flex-col items-end">
+        <div className="mb-1 h-[12px]">{hov && <span className="text-[10.5px] leading-3 text-[color:var(--detail-text-muted,#7B8FA5)]"><b className="font-semibold tabular-nums text-[color:var(--detail-text,#364658)]">{hov.n.toLocaleString()}</b> {hov.label}</span>}</div>
+        <div className="grid grid-flow-col grid-rows-4 gap-[2px]">
+          {cells.map((b, i) => <button key={i} {...sliceProps(b)} tabIndex={cells.indexOf(b) === i ? 0 : -1} style={{ backgroundColor: b.c, opacity: fade(b) }} className="size-[7px] rounded-[1.5px] transition-opacity" />)}
+        </div>
+      </div>
+    );
+  } else if (look === 'b9') {
+    chart = (
+      <div className="flex w-[150px] flex-col justify-center">
+        <div className="mb-1.5 flex h-[26px] items-end justify-end">{readout}</div>
+        <div className="flex h-2 gap-[2px] overflow-hidden rounded-full">
+          {live.map((b) => (
+            <button key={b.label} type="button" aria-label={`${b.label}: ${b.n.toLocaleString()}`} onClick={go(b.rules)} onMouseEnter={() => setHov(b)} onMouseLeave={() => setHov(null)} {...stop}
+              style={{ flex: share(b, g.blocks), backgroundColor: b.c, opacity: fade(b) }} className="h-full min-w-[5px] transition-opacity" />
+          ))}
+        </div>
+      </div>
+    );
+  } else {
+    let acc = 0;
+    const half = look === 'b8';
+    const segs = live.map((b, i) => { const len = (share(b, g.blocks) / sum) * 100; const el = seg(b, i, acc, len, half ? 'M 7 44 A 37 37 0 0 1 81 44' : null); acc += len; return el; });
+    chart = half ? (
+      <div className="relative h-[52px] w-[88px]">
+        <svg viewBox="0 0 88 48" className="h-[48px] w-[88px] overflow-visible">
+          <path d="M 7 44 A 37 37 0 0 1 81 44" fill="none" stroke="var(--detail-segment-active-bg,#EEF2F6)" strokeWidth="7" />
+          {segs}
+        </svg>
+        <span className="absolute inset-x-0 bottom-0.5 flex justify-center">{readout}</span>
+      </div>
+    ) : (
+      <div className="relative size-[64px]">
+        <svg viewBox="0 0 64 64" className="size-[64px] -rotate-90">
+          <circle cx="32" cy="32" r="26" fill="none" stroke="var(--detail-segment-active-bg,#EEF2F6)" strokeWidth="7" />
+          {segs}
+        </svg>
+        <span className="absolute inset-0 flex items-center justify-center">{readout}</span>
+      </div>
+    );
+  }
+  return (
+    <div className="mt-1.5 flex h-[64px] items-center justify-between gap-3">
+      <div className="min-w-0">{figs}{ofTotal}</div>
+      <div className="flex-shrink-0">{chart}</div>
+    </div>
+  );
+}
 
 function KpiBody({ g, look, onPick }: { g: Group; look: VmKpiUi; onPick: Pick }) {
   const pick = (b: Block) => (e: React.MouseEvent) => { e.stopPropagation(); onPick(b.rules); };
@@ -165,7 +349,9 @@ function KpiBody({ g, look, onPick }: { g: Group; look: VmKpiUi; onPick: Pick })
   /* ALIGNMENT (Zeni, 27 Nov 2026): every card is title → number row → rail row → what is under it, on the
      same lines across the strip. The number row is one fixed height per look (taller where figures sit
      beside the total), and the card pins its content to the top (`StatCard.top`). */
-  const beside = look === 'b4' || look === 'b5' || look === 'b6';
+  /* B7–B9: the critical figures LEAD the card and the total shrinks to "of N" */
+  const lead = look === 'b7' || look === 'b8' || look === 'b9' || look === 'b10' || look === 'b11' || look === 'b12' || look === 'b13';
+  const beside = look === 'b4' || look === 'b5' || look === 'b6' || lead;
   const numRow = (left: React.ReactNode, right?: React.ReactNode) => <div className={`flex items-end justify-between gap-3 ${beside ? 'mt-1.5 h-[44px]' : ''}`}>{left}{right}</div>;
   /* A card with nothing to divide (Zero-days): the number, and one plain line where the others have their rail. */
   if (!g.blocks.length && look !== 'd') {
@@ -207,10 +393,10 @@ function KpiBody({ g, look, onPick }: { g: Group; look: VmKpiUi; onPick: Pick })
   );
   /* B4 = bare figures split by a hairline · B5 = filled tiles · B6 = outlined boxes */
   const figs = (list: Fig[]) => {
-    const cls = look === 'b4' ? 'px-3 text-right first:pl-0 last:pr-0'
+    const cls = look === 'b4' || lead ? 'px-3 text-right first:pl-0 last:pr-0'
       : `min-w-[58px] rounded-md px-2.5 py-1 text-center transition-shadow enabled:hover:shadow-[0_0_0_1.5px_var(--detail-accent,#3D8BD0)] ${look === 'b6' ? 'border border-[color:var(--detail-border,#E2E8F0)] bg-[color:var(--page-background-color,#fff)]' : ''}`;
     return (
-      <div className={`flex items-end ${look === 'b4' ? 'divide-x divide-[color:var(--detail-border,#E5E7EB)]' : 'gap-1.5'}`}>
+      <div className={`flex items-end ${look === 'b4' || lead ? 'divide-x divide-[color:var(--detail-border,#E5E7EB)]' : 'gap-1.5'}`}>
         {list.map((k) => figBtn(k, cls, <><b className="block text-[15px] font-semibold leading-5 tabular-nums" style={{ color: k.fg ?? 'var(--page-text-color,#1E293B)' }}>{k.n.toLocaleString()}</b><span className="block whitespace-nowrap text-[10.5px] leading-[14px] text-[color:var(--detail-text-secondary,#64748B)] group-enabled:group-hover:text-[color:var(--detail-accent,#3D8BD0)]">{k.label}</span></>, look === 'b5' ? { backgroundColor: k.bg ?? 'var(--detail-segment-active-bg,#F1F5F9)' } : undefined))}
       </div>
     );
@@ -269,6 +455,7 @@ function KpiBody({ g, look, onPick }: { g: Group; look: VmKpiUi; onPick: Pick })
       </>
     );
   }
+  if (lead) return <LeadKpi g={g} look={look} onPick={onPick} />;
   if (beside) {
     return (
       <>
@@ -387,7 +574,7 @@ const cveGroups = (rows: Ticket[], set: VmKpiSet): Group[] => {
      orange #EA580C = high risk, amber #B45309 = needs attention, green = fixed. */
   const priorityCard: Group = { label: 'Total CVEs by Priority', value: rows.length, hint: 'Show every detected CVE',
     crit: (['P0', 'P1'] as const).map((p) => ({ label: p, n: of((t) => has(t, 'x_prio', p)), rules: [r1('x_prio', p)], bg: PRIO_TONE[p].bg, fg: PRIO_TONE[p].text, dot: PRIO_COLOR[p] })),
-    blocks: PRIOS.map((p) => ({ label: p, n: of((t) => has(t, 'x_prio', p)), bg: PRIO_TONE[p].bg, fg: PRIO_TONE[p].text, c: PRIO_COLOR[p], rules: [r1('x_prio', p)] })) };
+    blocks: PRIOS.map((p) => ({ label: p, n: of((t) => has(t, 'x_prio', p)), bg: PRIO_TONE[p].bg, fg: PRIO_TONE[p].text, c: PRIO_COLOR[p], rules: [r1('x_prio', p)], hot: p === 'P0' || p === 'P1' })) };
   if (set === 'doc') return [
     priorityCard,
     { label: 'Zero-days', value: zd, hint: 'Show the zero-days', filter: [r1('x_zd', 'Yes')],
@@ -407,7 +594,7 @@ const cveGroups = (rows: Ticket[], set: VmKpiSet): Group[] => {
         { label: '>90 days', n: wild.filter((t) => has(t, 'x_pubAge', PUB_AGE_BANDS[0])).length, rules: [r1('x_wild', 'Yes'), r1('x_pubAge', PUB_AGE_BANDS[0])], tip: 'Exploited, and public for more than 90 days', bg: 'var(--detail-tag-danger-bg,#FEE4E2)', fg: 'var(--detail-tag-danger-text,#912018)', dot: RED[0][2] },
         { label: '30–90 days', n: wild.filter((t) => has(t, 'x_pubAge', PUB_AGE_BANDS[1]) || has(t, 'x_pubAge', PUB_AGE_BANDS[2])).length, rules: [r1('x_wild', 'Yes'), r1('x_pubAge', PUB_AGE_BANDS[1], PUB_AGE_BANDS[2])], tip: 'Exploited, and public for 30 to 90 days', bg: 'var(--detail-tag-danger-bg,#FEF3F2)', fg: 'var(--detail-tag-danger-text,#B42318)', dot: RED[1][2] },
       ],
-      blocks: PUB_AGE_BANDS.map((b, i) => ({ label: ['>90d', '60–90d', '30–60d', '<30d'][i], n: wild.filter((t) => has(t, 'x_pubAge', b)).length, bg: RED[i][0], fg: RED[i][1], c: RED[i][2], rules: [r1('x_wild', 'Yes'), r1('x_pubAge', b)], tip: `Exploited, and public for ${b.toLowerCase()}` })) },
+      blocks: PUB_AGE_BANDS.map((b, i) => ({ label: ['>90d', '60–90d', '30–60d', '<30d'][i], n: wild.filter((t) => has(t, 'x_pubAge', b)).length, bg: RED[i][0], fg: RED[i][1], c: RED[i][2], rules: [r1('x_wild', 'Yes'), r1('x_pubAge', b)], tip: `Exploited, and public for ${b.toLowerCase()}`, hot: i < 3 })) },
     { label: 'Zero-days', value: zd, hint: 'Show the zero-days', filter: [r1('x_zd', 'Yes')],
       /* ⚠️ No split (Zeni, 26 Nov 2026): a zero-day is one count. The card shows the number and one line. */
       blocks: [], note: 'Exploited in the wild, with no patch yet' },
@@ -420,7 +607,7 @@ const cveGroups = (rows: Ticket[], set: VmKpiSet): Group[] => {
       ] },
     { label: 'Likely Exploited (EPSS 10%+)', value: likely, hint: 'Show the CVEs with an EPSS score of 10% or more', filter: [r1('x_epssBand', EPSS_BANDS[0].label, EPSS_BANDS[1].label)],
       crit: [{ label: 'EPSS 50%+', n: band(EPSS_BANDS[0].label), rules: [r1('x_epssBand', EPSS_BANDS[0].label)], tip: 'EPSS score of 50% or more', bg: 'var(--detail-tag-danger-bg,#FEE4E2)', fg: 'var(--detail-tag-danger-text,#912018)', dot: 'var(--detail-tag-danger-text,#B42318)' }],
-      blocks: EPSS_BANDS.map((b, i) => ({ label: ['50%+', '10–50%', '1–10%', '<1%'][i], n: band(b.label), bg: ['var(--red-20,#F8C4BF)', 'var(--red-20,#FBDAD7)', 'var(--detail-tag-warning-bg,#FFEAD5)', '#F2F4F7'][i], fg: ['var(--detail-tag-danger-text,#912018)', 'var(--detail-tag-danger-text,#B42318)', 'var(--detail-tag-danger-text,#C4320A)', '#475467'][i], c: ['var(--detail-tag-danger-text,#B42318)', 'var(--orange-65,#EF6820)', 'var(--yellow-60,#F5B041)', '#CBD5E1'][i], rules: [r1('x_epssBand', b.label)], tip: `EPSS: ${b.label.toLowerCase()}` })) },
+      blocks: EPSS_BANDS.map((b, i) => ({ label: ['50%+', '10–50%', '1–10%', '<1%'][i], n: band(b.label), bg: ['var(--red-20,#F8C4BF)', 'var(--red-20,#FBDAD7)', 'var(--detail-tag-warning-bg,#FFEAD5)', '#F2F4F7'][i], fg: ['var(--detail-tag-danger-text,#912018)', 'var(--detail-tag-danger-text,#B42318)', 'var(--detail-tag-danger-text,#C4320A)', '#475467'][i], c: ['var(--detail-tag-danger-text,#B42318)', 'var(--orange-65,#EF6820)', 'var(--yellow-60,#F5B041)', '#CBD5E1'][i], rules: [r1('x_epssBand', b.label)], tip: `EPSS: ${b.label.toLowerCase()}`, hot: i === 0 })) },
   ];
 };
 /* Split KPI cards: each card is a TOTAL plus the slices it divides into, and both are doors — the
@@ -520,13 +707,15 @@ const manualRows = (): Ticket[] => VM_FIXES.filter((f) => f.kind === 'upgrade').
   x_software: f.software.slice(0, 2).join(', ') + (f.software.length > 2 ? ` +${f.software.length - 2}` : ''), x_cveList: f.cves.join(' '),
   x_urgentYN: yn(['P0', 'P1', 'P2'].includes(f.priority)), x_hasKev: yn(f.exploited.length), x_hasExploits: yn(f.exploited.length || f.withExploits.length),
 }));
-/* The tab strip (the product's underline tabs with a count pill, Zeni's reference) — under the title bar. */
+/* The tab strip (the product's underline tabs with a count pill, Zeni's reference) — directly ABOVE search + quick
+   filters, under the KPI cards (Zeni, 30 Nov 2026). Its hairline runs on the content's 24px edges, with room above
+   (from the cards) and below (to the toolbar). */
 function PatchTabs({ tab, onTab, n }: { tab: 'deployable' | 'manual'; onTab: (t: 'deployable' | 'manual') => void; n: Record<'deployable' | 'manual', number> }) {
   return (
-    <div className="flex flex-shrink-0 gap-6 border-b border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)] px-6" role="tablist">
+    <div className="mx-6 mb-3 mt-2 flex flex-shrink-0 gap-6 border-b border-[color:var(--detail-border,#E5E7EB)]" role="tablist">
       {([['deployable', 'Deployable Patches'], ['manual', 'Manual Patches']] as const).map(([id, label]) => (
         <button key={id} type="button" role="tab" aria-selected={tab === id} onClick={() => onTab(id)}
-          className={`-mb-px flex items-center gap-2 border-b-2 py-3 text-[14px] transition-colors ${tab === id ? 'border-[color:var(--page-text-color,#1E293B)] font-medium text-[color:var(--page-text-color,#1E293B)]' : 'border-transparent text-[color:var(--detail-text-secondary,#64748B)] hover:text-[color:var(--detail-text,#364658)]'}`}>
+          className={`-mb-px flex items-center gap-2 border-b-2 pb-2.5 pt-1 text-[14px] transition-colors ${tab === id ? 'border-[color:var(--page-text-color,#1E293B)] font-medium text-[color:var(--page-text-color,#1E293B)]' : 'border-transparent text-[color:var(--detail-text-secondary,#64748B)] hover:text-[color:var(--detail-text,#364658)]'}`}>
           {label}
           <span className={`rounded-full px-2 py-px text-[12px] font-semibold tabular-nums ${tab === id ? 'bg-[color:var(--detail-segment-active-bg,#E9EDF3)] text-[color:var(--page-text-color,#1E293B)]' : 'bg-[color:var(--detail-segment-active-bg,#EEF2F7)] text-[color:var(--detail-text-secondary,#64748B)]'}`}>{n[id].toLocaleString()}</span>
         </button>

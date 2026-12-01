@@ -1,3 +1,36 @@
+# Handoff — 2026-12-01: Vulnerability (New) — Dashboard V2 + more KPI chart looks
+
+> Sessions share this file. This top part is the newest; older notes follow.
+
+## Read first
+CLAUDE.md › "Vulnerability (New) Dashboard V2" and "Detected CVEs KPI looks (1 Dec 2026)".
+
+## What we worked on this session
+A whole-module Vulnerability dashboard (researched against ManageEngine, Tenable, Qualys, Mobbin and Zeni's analyst
+reference, layout approved row by row), and four more KPI chart looks for the Detected CVEs cards.
+
+## Completed
+- `vm/VmDashboardV2.tsx`: the approved layout (rows in CLAUDE.md); V1 | V2 pill on `#/vm-dashboard`.
+- KPI pill trimmed to B2 / B3 / B4 / B9 plus new B10–B13.
+- Earlier this session: NumLink tint hover, Vulnerabilities tabs above search, B7–B9 looks.
+
+## In progress
+Nothing mid-flight.
+
+## Next steps
+- Zeni to pick a KPI look (B2–B4, B9–B13).
+- Click-test every dashboard drill (render verified only, no page errors).
+- Open questions: treemap colour (worst priority vs urgent count); "Endpoints at Risk" = exploited or zero-day?
+
+## Decisions made
+- Dashboard rows are 1, 3 equal, 2 equal, or 2/3 + 1/3; no widget header actions; Endpoints Most at Risk stays a bar chart.
+- Sankey removed: a priority is not fixed, a vulnerability is.
+
+## Gotchas & notes
+- `scripts/build-vm-data.mjs` (reference key) must never be committed.
+
+---
+
 # Handoff — 2026-11-30 (night): Vulnerability (New) — clickable number, priority boxes, KPI sets, renames
 
 > Sessions share this file. This top part is the newest; older notes follow.

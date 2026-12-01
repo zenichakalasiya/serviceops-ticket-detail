@@ -63,8 +63,11 @@ export function useVmEpColUi(): VmEpColUi {
   return v;
 }
 
-export type VmKpiUi = 'a' | 'b' | 'b1' | 'b2' | 'b3' | 'b4' | 'b5' | 'b6' | 'c' | 'd' | 'e';
-export const VM_KPI_UIS: { id: VmKpiUi; name: string; tip: string }[] = [
+export type VmKpiUi = 'a' | 'b' | 'b1' | 'b2' | 'b3' | 'b4' | 'b5' | 'b6' | 'b7' | 'b8' | 'b9' | 'b10' | 'b11' | 'b12' | 'b13' | 'c' | 'd' | 'e';
+/* ⚠️ OFFERED (Zeni, 30 Nov 2026): B2, B3, B4 and B9 stay; B10–B13 are new chart looks to compare beside them.
+   A, B, B1, B5–B8 and D stay BUILT (`VM_KPI_ALL`) but leave the pill; a stored pick of one falls back to B9. */
+const KPI_OFFERED: VmKpiUi[] = ['b2', 'b3', 'b4', 'b9', 'b10', 'b11', 'b12', 'b13'];
+export const VM_KPI_ALL: { id: VmKpiUi; name: string; tip: string }[] = [
   { id: 'a', name: 'Blocks', tip: 'A total over a row of count blocks' },
   { id: 'b', name: 'Split bar', tip: 'A total over one proportional bar, with a legend' },
   /* B1 (Zeni, 26 Nov 2026): B without the counts underneath — the bar alone; a slice names itself and its count on hover. */
@@ -77,13 +80,24 @@ export const VM_KPI_UIS: { id: VmKpiUi; name: string; tip: string }[] = [
   /* B5 / B6 (Zeni, 27 Nov 2026): B4's figures as tiles. */
   { id: 'b5', name: 'Split bar + critical tiles', tip: 'The critical slices as small filled tiles beside the total, over the bar' },
   { id: 'b6', name: 'Split bar + critical boxes', tip: 'The critical slices as small outlined boxes beside the total, over the bar' },
+  /* B7–B9 (Zeni, 30 Nov 2026): the CRITICAL figures lead the card (P0 · P1, exploited 30+ days, EPSS 50%+);
+     the total is a small "of N", and every slice is still on show and filters the list. */
+  { id: 'b7', name: 'Critical first + donut', tip: 'The critical figures lead, the total is small under them, a donut of every slice beside them' },
+  { id: 'b8', name: 'Critical first + half-donut', tip: 'The critical figures lead, with a gauge arc of every slice beside them' },
+  { id: 'b9', name: 'Critical first + slim bar', tip: 'The critical figures lead, with a slim bar of every slice beside them' },
+  /* B10–B13 (Zeni, 30 Nov 2026): more chart types for "critical first, total quiet, every slice a door". */
+  { id: 'b10', name: 'Critical first + mini columns', tip: 'The critical figures lead, with a small column per slice (log scale) beside them' },
+  { id: 'b11', name: 'Critical total + share bar', tip: 'One critical number leads, its parts under it, and a bar of every slice with the critical ones in colour' },
+  { id: 'b12', name: 'Critical first + waffle', tip: 'The critical figures lead, with a 40-square grid of every slice beside them' },
+  { id: 'b13', name: 'Critical panel + total', tip: 'The critical figures in a tinted panel; the total and a bar of every slice beside it' },
   { id: 'd', name: 'Ring', tip: 'A ring chart beside its legend' },
 ];
+export const VM_KPI_UIS = VM_KPI_ALL.filter((u) => KPI_OFFERED.includes(u.id));
 export const VM_KPI_REJECTED: VmKpiUi[] = ['c', 'e'];
 const KPI_KEY = 'vmCveKpiUi';
 const KPI_EVENT = 'vm-cve-kpi-ui';
 export function readVmKpiUi(): VmKpiUi {
-  try { const v = localStorage.getItem(KPI_KEY); return v === 'a' || v === 'd' || v === 'b1' || v === 'b2' || v === 'b3' || v === 'b4' || v === 'b5' || v === 'b6' ? v : 'b'; } catch { return 'b'; }
+  try { const v = localStorage.getItem(KPI_KEY) as VmKpiUi | null; return v && KPI_OFFERED.includes(v) ? v : 'b9'; } catch { return 'b9'; }
 }
 export function setVmKpiUi(v: VmKpiUi) {
   try { localStorage.setItem(KPI_KEY, v); } catch { /* private mode */ }

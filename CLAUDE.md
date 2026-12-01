@@ -3905,6 +3905,23 @@ at `http://10.20.40.92:8088` (key in `scripts/build-vm-data.mjs`) with OUR compo
   - Vulnerabilities listing has a **Deployable | Manual Patches** tab strip (`AssetRegisterPage subTabs`, opt-in); Manual
     Patches has no ID column and opens the manual patch drawer (`VmFixRequest.tab`).
   - Sidebar flyout order: Dashboard · Vulnerabilities · Detected CVEs · Endpoints.
+- **Vulnerability (New) Dashboard V2 (1 Dec 2026, Zeni) — `vm/VmDashboardV2.tsx`, the whole module on one board.**
+  `#/vm-dashboard` opens on V2; a V1 | V2 pill beside the title (localStorage `vmDashVer`) keeps the first board.
+  Built from the dashboard module's widget card (`.dc-WidgetCard`, NO action menu and no ↗ — Zeni), `ChartTile`,
+  `DataTable`, plus a small ECharts host for treemap / scatter / stacked bars. ⚠️ Import
+  `dashboard/components/WidgetCard.css`, or the card titles sit flush to the edge.
+  **Layout rule (Zeni): every row is 1 full, 3 equal, 2 equal, or 2/3 + 1/3 — never 4.** Rows: KPIs ×6 (Endpoints ·
+  Detected CVEs · Exploited CVEs · Zero-days · Deployable Patches · Manual Patches) · Open CVEs Over Time (full width;
+  running total by first-found day, Last 7/30/60 days, series tick list) · Priority | Severity | Vulnerability Type
+  donuts · Risk Matrix (severity × EPSS) 2/3 + Threat Signals · Fix Availability | Remediation Status | CVE Age donuts ·
+  Top CVEs to Fix | Top Patches to Deploy tables · Endpoints Most at Risk bars 2/3 + Endpoints by OS (+ not scanned 7d) ·
+  Most Vulnerable Software treemap | CVSS × EPSS scatter. Every slice / cell / bar / dot / ID opens a filtered listing
+  (`setVmDrill`) or the record. ⚠️ REMOVED on request: the priority → fix-path sankey ("a priority is not fixed, a
+  vulnerability is"), the fix gauge, new-CVEs-per-day bars, exploited-by-time bars. Remediation Status counts a patch
+  deployed only when a published deployment in `vmDeployStore` carries it (0% until someone deploys).
+- **Detected CVEs KPI looks (1 Dec 2026):** the pill offers only B2 · B3 · B4 · B9 · B10 (mini columns) · B11 (critical
+  total + share bar) · B12 (waffle) · B13 (critical panel); the rest stay built (`VM_KPI_ALL`), and a stored hidden pick
+  falls back to B9. Awaiting Zeni's pick.
 - Not built from the reference: Scan Now, running a fix on the local computer (the link is view-only), History tab, Central server page.
 - Open with Zeni: "redirect to the listing page of that ID" was read as "open that record's page";   sidebar name/placement; whether this becomes a module version (NOT added to versions.json).
 

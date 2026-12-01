@@ -3,7 +3,8 @@
  *   · a KPI card or a priority tile → the Endpoints / Detected CVEs / Vulnerabilities listing,
  *     opened already filtered (setVmDrill, read once on arrival);
  *   · a row of "Endpoints most at risk" / "Most urgent CVEs" → that record's detail page. */
-import { useMemo } from 'react';
+import { useMemo, useState } from 'react';
+import { VmDashboardV2 } from './VmDashboardV2';
 import { Sidebar } from '../Sidebar';
 import { Header } from '../Header';
 import { StatsCardsRow } from '../AssetStatsRow';
@@ -29,6 +30,9 @@ function Panel({ title, link, onLink, children }: { title: string; link: string;
 
 export function VmDashboardPage({ onNavigate }: { onNavigate?: (page: string) => void }) {
   const open = useVmOpen();
+  /* V2 (Zeni, 1 Dec 2026) is the whole-module board; V1 is the first dashboard, kept to compare. */
+  const [ver, setVer] = useState<'v1' | 'v2'>(() => { try { return localStorage.getItem('vmDashVer') === 'v1' ? 'v1' : 'v2'; } catch { return 'v2'; } });
+  const pick = (v: 'v1' | 'v2') => { setVer(v); try { localStorage.setItem('vmDashVer', v); } catch { /* private mode */ } };
   const go = (page: string, rules?: Rule[]) => { if (rules?.length) setVmDrill(page, rules); onNavigate?.(page); };
   const d = useMemo(() => {
     const cves = VM_CVES, eps = VM_ENDPOINTS;
@@ -61,10 +65,10 @@ export function VmDashboardPage({ onNavigate }: { onNavigate?: (page: string) =>
       <div className="flex min-w-0 flex-1 flex-col overflow-hidden">
         <Header selectedCount={0} />
         <div className="flex flex-shrink-0 items-center justify-between border-b border-[color:var(--detail-border,#e5e7eb)] bg-[color:var(--page-background-color,#fff)] px-6 py-3">
-          <h1 className="text-[17px] font-semibold text-[color:var(--page-text-color,#1E293B)]">Vulnerability Dashboard</h1>
+          <div className="flex items-center gap-3"><h1 className="text-[17px] font-semibold text-[color:var(--page-text-color,#1E293B)]">Vulnerability Dashboard</h1><div className="pill-track w-fit">{(["v1", "v2"] as const).map((v) => <button key={v} type="button" aria-pressed={ver === v} onClick={() => pick(v)}>{v.toUpperCase()}</button>)}</div></div>
           <span className="text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">All endpoints · vulnerability data updated {fmtStamp(VM_DATA_UPDATED)} ({ago(VM_DATA_UPDATED)})</span>
         </div>
-        <div className="min-h-0 flex-1 overflow-y-auto bg-[color:var(--detail-surface,#F6F8FB)] pb-6 pt-4">
+        {ver === "v2" ? <div className="min-h-0 flex-1 overflow-y-auto bg-[color:var(--detail-surface,#F6F8FB)]"><VmDashboardV2 onNavigate={onNavigate} /></div> : <div className="min-h-0 flex-1 overflow-y-auto bg-[color:var(--detail-surface,#F6F8FB)] pb-6 pt-4">
           <StatsCardsRow
             rules={[]} onApplyFilter={() => {}} fit
             onCardClick={(c) => cards.find((x) => x.label === c.label)?.to()}
@@ -125,7 +129,7 @@ export function VmDashboardPage({ onNavigate }: { onNavigate?: (page: string) =>
               );
             })}
           </div>
-        </div>
+        </div>}
       </div>
     </div>
   );
