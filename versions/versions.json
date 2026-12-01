@@ -218,12 +218,12 @@
         {
           "version": "v1",
           "date": "2026-12-01",
-          "commit": "a67a70c",
+          "commit": "91b2d57",
           "changes": [
-            "Dashboard V2: the whole module on one board (KPIs, open CVEs over time, priority / severity / type, risk matrix, fix availability, top CVEs and patches, endpoints at risk, vulnerable software).",
-            "Detected CVEs: dashboard + listing with KPI looks; CVE page with How to fix it (H1), No fix available, EPSS and CVSS cards, Affected Targets, Remediation History.",
-            "Vulnerabilities: Deployable | Manual Patches, CVE ID filter, Exploited CVEs drawer, bulk Deploy Patch.",
-            "Endpoints: dashboard + listing; endpoint page with Vulnerabilities, Patches, Deployment and trend chart.",
+            "Dashboard V2: five KPIs, Risk Matrix | Threat Signals, Endpoints Most at Risk | Endpoints by OS, Most Vulnerable Software | Fix Availability, Open CVEs Over Time with the dashboard date filter, Priority | Type, Remediation Status | CVE Age, top CVEs and patches.",
+            "Detected CVEs: dashboard + listing with KPI looks; CVE page with How to fix it, No fix available, EPSS and CVSS cards, Manual Patch CTA and one-page Manual Patch panel, Affected Targets, Remediation History.",
+            "Vulnerabilities: KPIs on both tabs, inline CVE lookup beside Filters, Exploited CVEs drawer, bulk Deploy Patch.",
+            "Endpoints: dashboard + listing; endpoint page with Vulnerabilities, Patches (Manual Patch CTA), Deployment and trend chart.",
             "Lighter listing row hover (#FBFCFD) so ID pills and number tints read clearly."
           ]
         }
