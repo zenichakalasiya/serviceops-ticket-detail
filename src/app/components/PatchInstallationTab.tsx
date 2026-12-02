@@ -428,7 +428,7 @@ export function PatchInstallationTab({ installations, showTopology = false, pack
                     <td className="px-4 py-3 whitespace-nowrap text-[12px] text-[color:var(--detail-text,#364658)]"><span className="block max-w-[170px] truncate">{r.taskType}</span></td>
                   )}
                   <td className="px-4 py-3 whitespace-nowrap">
-                    <button onClick={() => setConfigFor(r)} className="inline-block rounded bg-[color:var(--detail-pill-bg,#e8f4fd)] px-3 py-1.5 text-[12px] font-medium text-[color:var(--page-link-color,#3D8BD0)] hover:bg-[color:var(--neutral-lighter,#d0e8f9)] transition-colors">View Configuration</button>
+                    <button onClick={() => setConfigFor(r)} className="inline-block rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-3 py-1.5 text-[12px] font-medium text-[color:var(--default-button-text,#364658)] transition-colors hover:border-[color:var(--border-color-hover,#C9D4E0)] hover:bg-[color:var(--detail-surface,#F6F9FC)]">View Configuration</button>
                   </td>
                 </tr>
               ))}
@@ -451,7 +451,7 @@ export function PatchInstallationTab({ installations, showTopology = false, pack
                   <div className="flex items-center gap-2">
                     <span className="inline-block whitespace-nowrap rounded bg-[color:var(--detail-pill-bg,#e8f4fd)] px-1.5 py-0.5 text-[11px] font-semibold text-[color:var(--detail-accent,#3D8BD0)]">{r.agentId}</span>
                   </div>
-                  <button className="block mt-1 text-[13px] font-semibold text-[color:var(--page-link-color,#3D8BD0)] hover:underline truncate text-left max-w-full" title={r.hostName}>{r.hostName}</button>
+                  <button className="block mt-1 max-w-full truncate text-left text-[13px] font-semibold text-[color:var(--page-text-color,#1E293B)] decoration-dotted underline-offset-[3px] hover:underline" title={r.hostName}>{r.hostName}</button>
                 </div>
                 <span className="flex-shrink-0"><StatusPill status={r.installationStatus} /></span>
               </div>
@@ -487,7 +487,7 @@ export function PatchInstallationTab({ installations, showTopology = false, pack
               </div>
 
               <div className="mt-3">
-                <button onClick={() => setConfigFor(r)} className="w-full rounded bg-[color:var(--detail-pill-bg,#e8f4fd)] px-3 py-1.5 text-[12px] font-medium text-[color:var(--page-link-color,#3D8BD0)] hover:bg-[color:var(--neutral-lighter,#d0e8f9)] transition-colors">View Configuration</button>
+                <button onClick={() => setConfigFor(r)} className="w-full rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-3 py-1.5 text-[12px] font-medium text-[color:var(--default-button-text,#364658)] transition-colors hover:border-[color:var(--border-color-hover,#C9D4E0)] hover:bg-[color:var(--detail-surface,#F6F9FC)]">View Configuration</button>
               </div>
             </div>
           ))}

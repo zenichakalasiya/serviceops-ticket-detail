@@ -644,15 +644,15 @@ export function VmPickGrid<T>({ rows, rowKey, cols, fields, avail, canDeploy, on
 
 /** A titled section that opens and closes, the arrow on the RIGHT of its header (Zeni, 1 Dec 2026) — the module's
  *  one accordion look. `grey` = the metadata tile (grey fill, no border); otherwise a bordered white card. */
-export function FoldBox({ title, children, grey, defaultOpen = true }: { title: string; children: React.ReactNode; grey?: boolean; defaultOpen?: boolean }) {
+export function FoldBox({ title, children, grey, defaultOpen = true, count, flush }: { title: string; children: React.ReactNode; grey?: boolean; defaultOpen?: boolean; /** a small count beside the title */ count?: number; /** body with no padding (a table that runs edge to edge) */ flush?: boolean }) {
   const [open, setOpen] = useState(defaultOpen);
   return (
     <div className={grey ? 'rounded-lg bg-[color:var(--detail-surface,#F9FAFB)]' : 'rounded-lg border border-[color:var(--detail-border,#e5e7eb)] bg-[color:var(--page-background-color,#fff)]'}>
       <button type="button" aria-expanded={open} onClick={() => setOpen((o) => !o)} className="flex w-full items-center gap-2 px-4 py-3 text-left text-[14px] font-semibold text-[color:var(--detail-text,#364658)]">
-        <span className="flex-1">{title}</span>
+        <span className="flex flex-1 items-center gap-1.5">{title}{count != null && <span className="rounded bg-[color:var(--detail-pill-bg,#ECF1F9)] px-1.5 text-[11px] font-medium tabular-nums text-[color:var(--detail-text-secondary,#64748B)]">{count}</span>}</span>
         <ChevronDown size={16} className={`flex-shrink-0 text-[color:var(--detail-text-muted,#7B8FA5)] transition-transform ${open ? 'rotate-180' : ''}`} />
       </button>
-      {open && <div className={grey ? '-mt-2 [&>dl]:pt-2' : 'border-t border-[color:var(--detail-border,#e5e7eb)] p-4'}>{children}</div>}
+      {open && <div className={grey ? '-mt-2 [&>dl]:pt-2' : `border-t border-[color:var(--detail-border,#e5e7eb)] ${flush ? '' : 'p-4'}`}>{children}</div>}
     </div>
   );
 }

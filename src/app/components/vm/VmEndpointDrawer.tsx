@@ -949,9 +949,9 @@ function EndpointPanel({ ep, start, onClose }: { ep: VmEndpoint; start: PanelVie
           {(c.mitigations ?? []).length > 0 && (
             <FoldBox title="Mitigations"><ul className="list-disc space-y-1.5 pl-5 text-[13px] leading-[1.55] text-[color:var(--detail-text,#364658)]">{c.mitigations!.map((m, i) => <li key={i}>{m}</li>)}</ul></FoldBox>
           )}
-          <CveTimeline c={c} seen={{ at: f.firstSeen, title: `Discovered on ${ep.name}` }} />
-          {(c.exploits ?? []).length > 0 && <Card title="Known exploits" count={c.exploits!.length}><ExploitList xs={c.exploits!} /></Card>}
-          {fix && <Card title="Fix" flush><FixGrid fix={fix} fixedIn={f.fixedVersion || f.fixKb} endpointId={ep.id} onOpen={() => go(() => open.fix(fix.id))} /></Card>}
+          {fix && <FoldBox title="Fix" flush><FixGrid fix={fix} fixedIn={f.fixedVersion || f.fixKb} endpointId={ep.id} onOpen={() => go(() => open.fix(fix.id))} /></FoldBox>}
+          <CveTimeline fold c={c} seen={{ at: f.firstSeen, title: `Discovered on ${ep.name}` }} />
+          {(c.exploits ?? []).length > 0 && <FoldBox title="Known exploits" count={c.exploits!.length}><ExploitList xs={c.exploits!} /></FoldBox>}
         </div>
       </VmSidePanel>
     );

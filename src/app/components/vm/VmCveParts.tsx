@@ -6,7 +6,7 @@ import { Fragment, useEffect, useMemo, useState } from 'react';
 import { AlertTriangle, Bug, CalendarClock, ChevronDown, ChevronLeft, ChevronRight, ExternalLink, Info, ShieldAlert, Skull } from 'lucide-react';
 import { Tooltip, TooltipContent, TooltipTrigger } from '../ui/tooltip';
 import { Popover, PopoverContent, PopoverTrigger } from '../ui/popover';
-import { Card, Empty, extLink, PropCard } from './VmShared';
+import { Card, Empty, extLink, FoldBox, PropCard } from './VmShared';
 import { cveStatus, fmtDay, fmtPct, sevLabel, toDate, VM_DATA_UPDATED } from './vmData';
 import type { VmCve, VmExploit } from './vmData';
 import { useDrawerStack } from '../DrawerStack';
@@ -164,8 +164,8 @@ export function ExploitList({ xs }: { xs: VmExploit[] }) {
 }
 
 /* ── Timeline: the CVE's dated events, oldest first ────────────────────────── */
-export function CveTimeline({ c, seen, inPanel }: { c: VmCve; seen?: { at?: string; title: string }; /** in a properties panel: the panel's own card */ inPanel?: boolean }) {
-  const Box = inPanel ? ({ children }: { children: React.ReactNode }) => <PropCard title="Timeline" titleIcon={<CalendarClock size={16} className="text-[color:var(--detail-text,#364658)]" />}>{children}</PropCard> : ({ children }: { children: React.ReactNode }) => <Card title="Timeline">{children}</Card>;
+export function CveTimeline({ c, seen, inPanel, fold }: { c: VmCve; seen?: { at?: string; title: string }; /** in a properties panel: the panel's own card */ inPanel?: boolean; /** an accordion (the endpoint page's CVE drawer) */ fold?: boolean }) {
+  const Box = fold ? ({ children }: { children: React.ReactNode }) => <FoldBox title="Timeline">{children}</FoldBox> : inPanel ? ({ children }: { children: React.ReactNode }) => <PropCard title="Timeline" titleIcon={<CalendarClock size={16} className="text-[color:var(--detail-text,#364658)]" />}>{children}</PropCard> : ({ children }: { children: React.ReactNode }) => <Card title="Timeline">{children}</Card>;
   const ev: { t: Date; o: number; tone: 'bad' | 'base' | 'here'; title: string; text: string }[] = [];
   const x0 = (c.exploits ?? []).filter((x) => x.date).sort((a, b) => a.date.localeCompare(b.date))[0];
   const d = (s?: string) => toDate(s);
@@ -236,9 +236,7 @@ export function EpssCard({ c, noInfo }: { c: VmCve; /** no ⓘ beside the title 
     const at = hover ?? series.length - 1;
     chart = (
       <div className="mt-4">
-        <div className="mb-11 flex items-baseline justify-between text-[12px]">
-          <span className="font-semibold text-[color:var(--detail-text,#364658)]">Score history</span>
-        </div>
+        <div className="mb-11" />
         <div className="relative ml-11 h-[156px] border-b border-[color:var(--detail-border,#E5E7EB)]"
           onMouseMove={(e) => { const r = e.currentTarget.getBoundingClientRect(); setHover(Math.max(0, Math.min(series.length - 1, Math.round(((e.clientX - r.left) / r.width) * (series.length - 1))))); }}
           onMouseLeave={() => setHover(null)}>
@@ -375,14 +373,14 @@ export function CvssCard({ c, noInfo }: { c: VmCve; /** no ⓘ beside the title 
         const col = (_k: string, _x: string) => 'var(--detail-text,#364658)';
         const cells = cur.defs.filter(([k]) => v[k] && !IMPACT.includes(k)).map(([k, name, vals]) => ({ k, name, val: <span style={{ color: col(k, v[k]) }}>{vals[v[k]] ?? v[k]}</span> }));
         const imp = cur.defs.filter(([k]) => v[k] && IMPACT.includes(k));
-        if (imp.length) cells.push({ k: 'impact', name: 'Impact', val: <>{imp.map(([k, , vals], i) => <Fragment key={k}>{i > 0 && <span className="px-1 text-[color:var(--detail-text-faint,#94A3B8)]">·</span>}<span className="text-[color:var(--detail-text-secondary,#64748B)]">{k.slice(-1)}:</span> <span style={{ color: col(k, v[k]) }}>{vals[v[k]] ?? v[k]}</span></Fragment>)}</> });
+        if (imp.length) cells.push({ k: 'impact', name: 'Impact', val: <>{imp.map(([k, , vals], i) => <Fragment key={k}>{i === 2 && <span className="px-1 text-[color:var(--detail-text-faint,#94A3B8)]">·</span>}{i === 2 && <br />}{i === 1 && <span className="px-1 text-[color:var(--detail-text-faint,#94A3B8)]">·</span>}<span className="text-[color:var(--detail-text-secondary,#64748B)]">{k.slice(-1)}:</span> <span style={{ color: col(k, v[k]) }}>{vals[v[k]] ?? v[k]}</span></Fragment>)}</> });
         return (
-          /* the tiles are back (Zeni, 1 Dec 2026): six grey tiles filling the card's height */
-          <div className="mt-8 grid flex-1 auto-rows-fr grid-cols-3 gap-3">
+          /* six grey tiles sized to their text (Zeni, 2 Dec 2026): no stretching, free space stays under them */
+          <div className="mt-8 grid grid-cols-3 gap-3">
             {cells.slice(0, 6).map((m) => (
-              <div key={m.k} className="flex min-w-0 flex-col justify-center rounded bg-[color:var(--detail-surface,#F9FAFB)] px-3 py-2">
-                <div className="text-[11px] text-[color:var(--detail-text-secondary,#64748B)]">{m.name}</div>
-                <div className="text-[13px] font-medium">{m.val}</div>
+              <div key={m.k} className="flex min-w-0 flex-col gap-1 rounded bg-[color:var(--detail-surface,#F9FAFB)] px-3 py-2.5">
+                <div className="text-[12px] text-[color:var(--detail-text-secondary,#64748B)]">{m.name}</div>
+                <div className="text-[14px] font-medium">{m.val}</div>
               </div>
             ))}
           </div>

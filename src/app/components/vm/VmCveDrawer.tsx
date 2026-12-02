@@ -75,7 +75,8 @@ export function VmCveDrawer(stack: StackProps) {
   /* Overview: TWO versions to compare (Zeni, 30 Nov 2026), on an O1 | O2 pill at the top right of the tab —
      O1 = with the section headings; O2 = the same cards in the same order, NO section names and no ⓘ, and the CWE card
      joins them (under Risk indicators, beside Advisory details) — it leaves the right panel in O2. */
-  const [ovVer, setOvVerS] = useState<'o1' | 'o2'>(() => { try { return localStorage.getItem('vmCveOverviewVer') === 'o2' ? 'o2' : 'o1'; } catch { return 'o1'; } });
+  /* O1 is FINAL (Zeni, 2 Dec 2026): the O1 | O2 pill is gone; O2 stays built, unreached */
+  const [ovVer, setOvVerS] = useState<'o1' | 'o2'>('o1');
   const setOvVer = (v: 'o1' | 'o2') => { setOvVerS(v); try { localStorage.setItem('vmCveOverviewVer', v); } catch { /* private mode */ } };
   /* ⚠️ H1 (the sections) is FINAL (Zeni, 1 Dec 2026): the H1 | H2 pill is gone; H2–H4 stay built. */
   const fixUi = 'h1' as 'h1' | 'h2' | 'h3' | 'h4';
@@ -355,7 +356,7 @@ export function VmCveDrawer(stack: StackProps) {
       stack={stack} idLabel={c.id} title={cveTitle(c)} kpis={kpis} tabs={tabs} tab={tab} onTab={(t) => setTab(t as Tab)}
       actions={<HeaderCopyButton linkIcon variant="link" value={`/vm-cves?open=${c.id}`} label="Copy CVE URL" />}
       panelTitle="CVE Properties"
-      tabsRight={tab === 'overview' ? <span className="pill-track w-fit !h-7 !p-0.5" title="Overview: two versions">{([['o1', 'O1', 'With section headings'], ['o2', 'O2', 'Cards only, aligned']] as const).map(([v, l, t]) => <button key={v} type="button" title={t} aria-pressed={ovVer === v} onClick={() => setOvVer(v)} className="!h-6 !px-2 !text-[11px]">{l}</button>)}</span> : undefined}
+      tabsRight={false && tab === 'overview' ? <span className="pill-track w-fit !h-7 !p-0.5" title="Overview: two versions">{([['o1', 'O1', 'With section headings'], ['o2', 'O2', 'Cards only, aligned']] as const).map(([v, l, t]) => <button key={v} type="button" title={t} aria-pressed={ovVer === v} onClick={() => setOvVer(v)} className="!h-6 !px-2 !text-[11px]">{l}</button>)}</span> : undefined}
       /* the How to fix it card's three looks, switched from beside the panel title (Zeni, 27 Nov 2026) */
       panel={<>
         {c.hits.length > 0 && (
@@ -403,7 +404,7 @@ export function VmCveDrawer(stack: StackProps) {
               {(rDeploy.patches > 0 || rManual.patches > 0) && (
                 <div>
                   <div className={remHead}><ShieldCheck size={14} className="text-[color:var(--green-60,#16A34A)]" />Patch Availability</div>
-                  <div className="mt-2 space-y-1.5 pl-5">
+                  <div className="mt-3.5 space-y-1 pl-5">
                     {rDeploy.patches > 0 && <div className={remRow}><span className="flex items-center gap-1.5"><b className="min-w-[14px] text-[16px] font-semibold leading-5 tabular-nums text-[color:var(--page-text-color,#1E293B)]">{rDeploy.patches}</b>{availTag('Deploy Patch')}</span>{epCount(rDeploy.eps)}</div>}
                     {rManual.patches > 0 && <div className={remRow}><span className="flex items-center gap-1.5"><b className="min-w-[14px] text-[16px] font-semibold leading-5 tabular-nums text-[color:var(--page-text-color,#1E293B)]">{rManual.patches}</b>{availTag('Manual Patch')}</span>{epCount(rManual.eps)}</div>}
                   </div>

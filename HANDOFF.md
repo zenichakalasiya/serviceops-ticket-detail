@@ -39,6 +39,8 @@ Nothing mid-flight.
 - Detected CVEs KPIs: Doc + B10 final; one-line P0/P1 without dots; footed card layout; waffle hover fixed. Dashboard switches removed from CVEs/Endpoints listings and header.
 - VM dashboard: software map software-only + centred labels; Vulnerability Type without "OS and software".
 - Over Time chart: options page https://claude.ai/artifact/DEKsMBokzsBSyUfhRNJMNw (found vs closed · weekly waterfall · backlog + in/out strip). **Awaiting Zeni's pick** before building it on the dashboard.
+- Later: CVE Overview O1 final; CVSS tiles compact; endpoint CVE drawer accordions (Fix above Timeline); deployment card colours.
+- Open: row-hover colour — asked Zeni (a) keep #FBFCFD / #091323 everywhere incl. detail-page tables, or (b) palette Neutral 05 / Neutral 100.
 - Open: Vulnerabilities listing V1 | V2 pill kept (ask if it should go); versions page not touched.
 
 ---
