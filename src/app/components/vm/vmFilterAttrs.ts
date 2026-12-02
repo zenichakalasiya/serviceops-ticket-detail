@@ -102,7 +102,7 @@ export const VM_CVE_QUICK_FILTERS: QuickFilterDef[] = [
   { field: 'x_severity', icon: ShieldAlert, tip: 'Filter by severity', title: 'Severity is', width: 190, row: 'dot', options: VM_SEVERITY_OPTIONS },
 ];
 export const VM_CVE_VIEWS: TicketView[] = [
-  { name: 'Detected Vulnerabilities', rules: [] },
+  { name: 'Vulnerabilities', rules: [] },
   { name: 'Zero-day Vulnerabilities', rules: [{ field: 'x_zd', condition: 'is', values: ['Yes'] }] },
   { name: 'Fixes That Just Arrived', rules: [{ field: 'x_newFix', condition: 'is', values: ['Yes'] }] },
   { name: 'Urgent (P1–P2)', rules: [{ field: 'x_prio', condition: 'is', values: ['P1', 'P2'] }] },
@@ -134,7 +134,7 @@ export const VM_FIX_QUICK_FILTERS: QuickFilterDef[] = [
   { field: 'x_category', icon: Wrench, tip: 'Filter by patch category', title: 'Patch Category is', width: 200, row: 'plain', options: VM_CATEGORY_OPTIONS },
 ];
 export const VM_FIX_VIEWS: TicketView[] = [
-  { name: 'Detected Vulnerability Patches', rules: [] },
+  { name: 'Remediation', rules: [] },
   { name: 'Urgent (P0–P2)', rules: [{ field: 'x_urgentYN', condition: 'is', values: ['Yes'] }] },
   { name: 'With Exploited CVEs', rules: [{ field: 'x_hasKev', condition: 'is', values: ['Yes'] }] },
   { name: 'With Known Exploits', rules: [{ field: 'x_hasExploits', condition: 'is', values: ['Yes'] }] },

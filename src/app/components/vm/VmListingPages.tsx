@@ -700,7 +700,7 @@ export function VmCvesPage({ onNavigate }: { onNavigate?: (page: string) => void
         <div className="flex min-w-0 flex-1 flex-col overflow-hidden">
           <Header selectedCount={0} />
           <div className="flex flex-shrink-0 items-center gap-3 border-b border-[color:var(--detail-border,#e5e7eb)] bg-[color:var(--page-background-color,#fff)] px-6 py-3">
-            <h1 className="text-[17px] font-semibold text-[color:var(--page-text-color,#1E293B)]">Detected Vulnerabilities</h1>
+            <h1 className="text-[17px] font-semibold text-[color:var(--page-text-color,#1E293B)]">Vulnerabilities</h1>
             {switcher}
             <span className="ml-auto text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">{VM_CVE_UIS.find((u) => u.id === ui)?.name} · {rows.length.toLocaleString()} CVEs on {VM_ENDPOINTS.length} endpoints</span>
           </div>
@@ -716,7 +716,7 @@ export function VmCvesPage({ onNavigate }: { onNavigate?: (page: string) => void
     <AssetRegisterPage
       key={JSON.stringify(drill ?? []) + kpi + kpiSet}
       activePage="vm-cves" stackModule="vm-cves" viewsStore="vm-cve" noun="CVE" moduleCols="vm-cve"
-      defaultViewName="Detected Vulnerabilities" footerNoun="CVEs" rows={rows} recordOf={() => null} initialFilters={drill}
+      defaultViewName="Vulnerabilities" footerNoun="CVEs" rows={rows} recordOf={() => null} initialFilters={drill}
       filterAttrs={VM_CVE_FILTER_ATTRS} quickFilters={VM_CVE_QUICK_FILTERS}
       layouts={['list-kpi']} buildCards={() => cards} 
       searchFields={['x_software', 'x_prio', 'x_severity']}
@@ -915,7 +915,7 @@ export function VmVulnerabilitiesPage({ onNavigate }: { onNavigate?: (page: stri
     <>
     <AssetRegisterPage key="manual" titleExtra={verPill}
       activePage="vm-vulnerabilities" stackModule="vm-vulnerabilities" viewsStore="vm-manual" noun="manual patch" moduleCols="vm-manual"
-      defaultViewName="Detected Vulnerability Patches" footerNoun="manual patches" rows={manualShown} recordOf={() => null}
+      defaultViewName="Remediation" footerNoun="manual patches" rows={manualShown} recordOf={() => null}
       filterAttrs={VM_FIX_FILTER_ATTRS} quickFilters={VM_FIX_QUICK_FILTERS} layouts={['list-kpi']} buildCards={() => staticCards(fixCards(rows))} subTabs={tabs} filterExtra={lookup}
       searchFields={['x_software', 'x_category', 'x_fixedIn', 'x_cveList']}
       hideSelection moreActions={[]} onOpenRow={(t) => openVmFix({ kind: 'manual', fixId: t.id })}
@@ -928,7 +928,7 @@ export function VmVulnerabilitiesPage({ onNavigate }: { onNavigate?: (page: stri
     <>
     <AssetRegisterPage key={`deployable-${ver}`} subTabs={tabs} filterExtra={lookup} titleExtra={verPill}
       activePage="vm-vulnerabilities" stackModule="vm-vulnerabilities" viewsStore="vm-fix" noun="vulnerability" moduleCols={ver === 'v2' ? 'vm-fix2' : 'vm-fix'}
-      defaultViewName="Detected Vulnerability Patches" footerNoun="vulnerabilities" rows={rowsShown} recordOf={() => null} initialFilters={drill}
+      defaultViewName="Remediation" footerNoun="vulnerabilities" rows={rowsShown} recordOf={() => null} initialFilters={drill}
       filterAttrs={VM_FIX_FILTER_ATTRS} quickFilters={VM_FIX_QUICK_FILTERS}
       layouts={['list-kpi']} buildCards={() => fixCards(rows)}
       searchFields={['x_kb', 'x_software', 'x_category', 'x_severity', 'x_cveList']}

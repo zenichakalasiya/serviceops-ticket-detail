@@ -43,6 +43,7 @@ import type { Prio } from './vmData';
 import { setVmDrill } from './vmFilterAttrs';
 import { useVmDeployments } from './vmDeployStore';
 import { cveFixPath, FIX_PATHS, vmSoftware } from './vmData';
+import { useVmExceptions } from './vmExceptions';
 
 (echarts as any).use([CanvasRenderer, BarChart, GaugeChart, ScatterChart, TreemapChart, GridComponent, MarkLineComponent, TooltipComponent]);
 
@@ -256,6 +257,56 @@ export function VmDashboardV2({ onNavigate }: { onNavigate?: (page: string) => v
         data: days.map((day) => (run += d.perDayKey.get(day)?.[x.k] ?? 0)) }; }),
     };
   }, [rangeDays, rangeEnd, shown.join(), t.ink]);
+  const excList = useVmExceptions();
+  /* V1 = three lines · V2 = open line + New / Resolved as side-by-side columns (Zeni, 2 Dec 2026) */
+  const [otVer, setOtVerS] = useState<'v1' | 'v2'>(() => { try { return localStorage.getItem('vmOverTimeVer') === 'v2' ? 'v2' : 'v1'; } catch { return 'v1'; } });
+  const setOtVer = (v: 'v1' | 'v2') => { setOtVerS(v); try { localStorage.setItem('vmOverTimeVer', v); } catch { /* private mode */ } };
+  const overTime = useMemo(() => {
+    const end = rangeEnd, days = Array.from({ length: rangeDays }, (_, i) => new Date(end - (rangeDays - 1 - i) * 864e5).toISOString().slice(0, 10));
+    const idx = new Map(days.map((k, i) => [k, i]));
+    const z = () => days.map(() => 0);
+    const NEW = z(), EXC = z(), KEV = z(), ZD = z();
+    const firstHit = new Map<string, string>();
+    for (const cv of d.C) {
+      const day = (cv.firstFound || '').slice(0, 10);
+      if (idx.has(day)) { NEW[idx.get(day)!]++; if (isZeroDay(cv)) ZD[idx.get(day)!]++; }
+      const kd = (cv.kevAdded || '').slice(0, 10); if (idx.has(kd)) KEV[idx.get(kd)!]++;
+      for (const h of cv.hits) { const hd = ((h as any).firstSeen || cv.firstFound || '').slice(0, 10); if (hd && (!firstHit.has(h.endpointId) || hd < firstHit.get(h.endpointId)!)) firstHit.set(h.endpointId, hd); }
+    }
+    for (const e of excList) { const day = (e.created || '').slice(0, 10); if (idx.has(day)) EXC[idx.get(day)!] += e.cves.length; }
+    /* ⚠️ SAMPLE: the scan has no "resolved on" date, so resolved is dealt from the day's new count until the backend sends it */
+    const RES = NEW.map((n, i) => Math.round(n * (0.45 + (((i * 7919) % 97) / 97) * 0.7)));
+    const EP = days.map((day) => [...firstHit.values()].filter((v) => v <= day).length);
+    const fmt = (k: string) => { const [, m, dd] = k.split('-'); return `${dd} ${['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][+m - 1]}`; };
+    const cNew = col('var(--red-50,#E5484D)'), cRes = col('var(--green-60,#16A34A)'), cExc = col('var(--detail-text-faint,#94A3B8)'), cEp = col('var(--blue-50,#3D8BD0)'), cKev = col('var(--red-80,#912018)'), cZd = col(t.ink);
+    /* SIMPLE (Zeni, 2 Dec 2026): three lines only — open vulnerabilities (blue, right axis), newly arrived (red) and resolved (green) per day */
+    const before = d.C.filter((cv) => (cv.firstFound || '').slice(0, 10) < days[0]).length;
+    let open = before; const OPEN = NEW.map((n, k) => (open += n - RES[k]));
+    const line = (name: string, data: number[], color: string, axis = 0) => ({ name, type: 'line', yAxisIndex: axis, data, smooth: 0.25, symbol: 'circle', symbolSize: 5, showSymbol: false, lineStyle: { width: 2, color }, itemStyle: { color } });
+    return {
+      tooltip: { ...tip(t), trigger: 'axis', formatter: (ps: any[]) => { const k = ps[0].dataIndex;
+        /* tooltip (Zeni, 2 Dec 2026): the date with "(Vulnerabilities)", then one aligned row per series — dot, name, figure */
+        const row = (c: string, label: string, n: number, note = '') => `<div style="display:flex;align-items:center;gap:8px;margin-top:6px"><span style="width:8px;height:8px;border-radius:2px;background:${c};flex-shrink:0"></span><span style="flex:1;opacity:.85">${label}${note}</span><b style="font-variant-numeric:tabular-nums;font-weight:600">${n.toLocaleString()}</b></div>`;
+        const [y, m, dd] = days[k].split('-');
+        const date = `${+dd} ${['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][+m - 1]} ${y}`;
+        return `<div style="min-width:200px"><div style="font-weight:600">${date} <span style="font-weight:400;opacity:.6">(Vulnerabilities)</span></div>`
+          + row(cEp, 'Open', OPEN[k]) + row(cNew, 'Newly found', NEW[k]) + row(cRes, 'Resolved', RES[k], ' <span style="opacity:.55">· sample</span>') + '</div>'; } },
+      legend: otVer === 'v1' ? { top: 0, left: 0, itemWidth: 14, itemHeight: 2, icon: 'rect', textStyle: { color: AXIS, fontSize: 12 } } : { top: 0, left: 0, itemWidth: 12, itemHeight: 8, textStyle: { color: AXIS, fontSize: 12 } },
+      grid: { left: 6, right: 6, top: 40, bottom: 4, containLabel: true },
+      xAxis: { type: 'category', boundaryGap: otVer === 'v2', data: days.map(fmt), axisLine: { show: false }, axisTick: { show: false }, axisLabel: { color: AXIS, fontSize: 11 } },
+      yAxis: [
+        { type: 'value', axisLine: { show: false }, axisTick: { show: false }, axisLabel: { color: AXIS, fontSize: 11 }, splitLine: { lineStyle: { color: t.rule, type: 'dashed' } } },
+        { type: 'value', show: false }, /* the right-hand axis is gone (Zeni, 2 Dec 2026): Open shares the left scale */
+      ],
+      series: otVer === 'v1'
+        ? [line('Open vulnerabilities', OPEN, cEp, 0), line('New', NEW, cNew), line('Resolved', RES, cRes)]
+        : [
+            { name: 'New', type: 'bar', data: NEW, barGap: '10%', barMaxWidth: 14, itemStyle: { color: cNew, borderRadius: [2, 2, 0, 0] } },
+            { name: 'Resolved', type: 'bar', data: RES, barMaxWidth: 14, itemStyle: { color: cRes, borderRadius: [2, 2, 0, 0] } },
+            { ...line('Open vulnerabilities', OPEN, cEp, 0), z: 3 },
+          ],
+    };
+  }, [rangeDays, rangeEnd, excList, t.ink, otVer]);
   const typeDonut = { kind: 'donut', labels: ['OS', 'Software'], series: [{ name: 'CVEs', values: d.type }], colors: { OS: 'var(--blue-50,#3D8BD0)', Software: '#7C4DDB' } }; /* no "OS and software" (Zeni, 2 Dec 2026) */
   const osDonut = { kind: 'donut', labels: ['Windows', 'Linux', 'macOS'], series: [{ name: 'Endpoints', values: d.os }], colors: { Windows: 'var(--blue-50,#3D8BD0)', Linux: 'var(--yellow-60,#F59E0B)', macOS: 'var(--detail-text-muted,#64748B)' } };
 
@@ -367,10 +418,12 @@ export function VmDashboardV2({ onNavigate }: { onNavigate?: (page: string) => v
         </div>
 
         {/* R1 · the trend, full width */}
-        <Widget title="Open CVEs Over Time" span={12} height={340} info="Running total of CVEs found on the endpoints, by the day they were first found. Tick a series on the right to draw it."
-          extra={<span className="flex items-center gap-2"><span className="text-[12px] text-[color:var(--detail-text-secondary,#64748B)]">{rangeLabel}</span>
+        <Widget title="Vulnerabilities Over Time" span={12} height={340} info="Blue: open vulnerabilities. Red: new CVEs found that day. Green: CVEs resolved that day (sample data until the backend sends it)."
+          extra={<span className="flex items-center gap-2"><span className="pill-track w-fit !h-7 !p-0.5" title="Chart versions">{(['v1', 'v2'] as const).map((v) => <button key={v} type="button" aria-pressed={otVer === v} onClick={() => setOtVer(v)} title={v === 'v1' ? 'Three lines' : 'Open line, New and Resolved as columns'} className="!h-6 !px-2 !text-[11px]">{v.toUpperCase()}</button>)}</span><span className="text-[12px] text-[color:var(--detail-text-secondary,#64748B)]">{rangeLabel}</span>
             <button ref={dfBtn} type="button" title={`Date range: ${rangeLabel}`} className={`ti df-btn ${dfRect || rangeLabel !== 'Last 30 days' ? 'on' : ''}`} onClick={(e) => { e.stopPropagation(); setDfRect(dfRect ? null : rectOf(dfBtn.current!)); }}><Icon name="calendar" size={13} /></button></span>}>
-          <div className="flex min-h-0 flex-1 gap-4">
+          {/* B4 (Zeni, 2 Dec 2026); the old running-total chart and its series list are kept below, hidden */}
+          <EChart option={overTime} height={280} />
+          {false && <div className="flex min-h-0 flex-1 gap-4">
             <div className="min-w-0 flex-1"><EChart option={trend} height={270} /></div>
             <div className="w-[230px] flex-shrink-0 border-l border-[color:var(--detail-border,#E5E7EB)] pl-4">
               {SERIES.map((x) => {
@@ -385,8 +438,28 @@ export function VmDashboardV2({ onNavigate }: { onNavigate?: (page: string) => v
                 );
               })}
             </div>
-          </div>
+          </div>}
         </Widget>
+        {/* R5 · software, two-thirds + one-third */}
+        <Widget title="Most Vulnerable Software" span={8} height={340} info="The software carrying the most CVEs. Size is its CVE count, shade is how many endpoints it is on (darker = on more endpoints). Click a block to open its CVEs." extra={<span className="inline-flex items-center gap-1.5 px-1 pt-1 text-[11.5px] text-[color:var(--detail-text-secondary,#64748B)]">Fewer<span className="inline-flex">{SW_SHADES.map((c) => <span key={c} className="h-2 w-3" style={{ backgroundColor: c }} />)}</span>More endpoints</span>}>
+          <EChart option={treemap} height={290} onClick={(p) => p.name && go('vm-cves', [{ field: 'x_software', condition: 'contains', values: [p.name] }])} />
+        </Widget>
+        <Widget title="Vulnerability Type" span={4} height={340} info="Where the CVEs sit: the operating system, installed software, or both.">
+          {donut(typeDonut, (l) => go('vm-cves', [is('x_vulnType', l)]))}
+        </Widget>
+
+        {/* R4 · endpoints, two-thirds + one-third */}
+        <Widget title="Endpoints Most at Risk" span={8} height={H_WIDE} info="Each endpoint's high-risk CVEs (P0 zero-day, P1 exploited, P2 likely exploited), worst first. Click a bar to open that endpoint." extra={legend((['P0', 'P1', 'P2'] as Prio[]).map((p) => ({ label: p, c: PRIO_COLOR[p] })))}>
+          <EChart option={epRisk.option} height={280} onClick={(p) => { const e = epRisk.eps[p.dataIndex]; if (e) open.endpoint(e.id); }} />
+        </Widget>
+        <Widget title="Endpoints by OS" span={4} height={H_WIDE} info="Scanned endpoints by OS platform, and how fresh their last scan is.">
+          <ChartTile chart={osDonut} height={226} onPick={(l: string) => go('vm-endpoints', [is('x_os', l)])} />
+          <button type="button" onClick={() => go('vm-endpoints', [is('x_stale', 'Yes')])} className="mt-2 flex w-full items-center justify-between gap-3 rounded-md bg-[color:var(--detail-surface,#F5F7FA)] px-3 py-2 text-left text-[12px] hover:bg-[color:var(--detail-segment-active-bg,#EEF2F6)]">
+            <span className="text-[color:var(--detail-text-secondary,#64748B)]">Not scanned in the last 7 days</span>
+            <b className="font-semibold tabular-nums" style={{ color: d.stale.length ? AMBER : GREEN }}>{d.stale.length} of {d.E.length}</b>
+          </button>
+        </Widget>
+
         {/* R3 · Vulnerability Age Matrix (2/3) + Fix Availability (1/3): rows = days since the CVE went public, columns = priority */}
         <Widget title="Vulnerability Age Matrix: Age × Priority" span={8} height={H_WIDE} info="Rows are how long each CVE has been public; columns are its priority. Old, high-priority CVEs (top-left) have been open the longest. Click a cell to open those CVEs.">
           <div className="flex flex-1 flex-col justify-center">
@@ -413,26 +486,6 @@ export function VmDashboardV2({ onNavigate }: { onNavigate?: (page: string) => v
         </Widget>
         <Widget title="Fix Availability" span={4} height={H_WIDE} info="How each CVE gets fixed: a patch the product can deploy, a manual upgrade, or nothing yet.">
           {donut(fixDonut, (l) => go('vm-cves', [is('x_fixPath', l)]))}
-        </Widget>
-
-        {/* R4 · endpoints, two-thirds + one-third */}
-        <Widget title="Endpoints Most at Risk" span={8} height={H_WIDE} info="Each endpoint's high-risk CVEs (P0 zero-day, P1 exploited, P2 likely exploited), worst first. Click a bar to open that endpoint." extra={legend((['P0', 'P1', 'P2'] as Prio[]).map((p) => ({ label: p, c: PRIO_COLOR[p] })))}>
-          <EChart option={epRisk.option} height={280} onClick={(p) => { const e = epRisk.eps[p.dataIndex]; if (e) open.endpoint(e.id); }} />
-        </Widget>
-        <Widget title="Endpoints by OS" span={4} height={H_WIDE} info="Scanned endpoints by OS platform, and how fresh their last scan is.">
-          <ChartTile chart={osDonut} height={226} onPick={(l: string) => go('vm-endpoints', [is('x_os', l)])} />
-          <button type="button" onClick={() => go('vm-endpoints', [is('x_stale', 'Yes')])} className="mt-2 flex w-full items-center justify-between gap-3 rounded-md bg-[color:var(--detail-surface,#F5F7FA)] px-3 py-2 text-left text-[12px] hover:bg-[color:var(--detail-segment-active-bg,#EEF2F6)]">
-            <span className="text-[color:var(--detail-text-secondary,#64748B)]">Not scanned in the last 7 days</span>
-            <b className="font-semibold tabular-nums" style={{ color: d.stale.length ? AMBER : GREEN }}>{d.stale.length} of {d.E.length}</b>
-          </button>
-        </Widget>
-
-        {/* R5 · software, two-thirds + one-third */}
-        <Widget title="Most Vulnerable Software" span={8} height={340} info="The software carrying the most CVEs. Size is its CVE count, shade is how many endpoints it is on (darker = on more endpoints). Click a block to open its CVEs." extra={<span className="inline-flex items-center gap-1.5 px-1 pt-1 text-[11.5px] text-[color:var(--detail-text-secondary,#64748B)]">Fewer<span className="inline-flex">{SW_SHADES.map((c) => <span key={c} className="h-2 w-3" style={{ backgroundColor: c }} />)}</span>More endpoints</span>}>
-          <EChart option={treemap} height={290} onClick={(p) => p.name && go('vm-cves', [{ field: 'x_software', condition: 'contains', values: [p.name] }])} />
-        </Widget>
-        <Widget title="Vulnerability Type" span={4} height={340} info="Where the CVEs sit: the operating system, installed software, or both.">
-          {donut(typeDonut, (l) => go('vm-cves', [is('x_vulnType', l)]))}
         </Widget>
 
         {/* R6 · action lists, two equal tables */}

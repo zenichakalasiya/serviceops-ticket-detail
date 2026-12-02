@@ -128,8 +128,8 @@ function VulnerabilityNavItem({ activePage, onNavigate }: { activePage?: string;
    The small blue dot on the icon is what tells the two shields apart at a glance. */
 const VM_NEW_ITEMS: { icon: React.ReactNode; label: string; page: string }[] = [
   { icon: <LayoutDashboard size={16} />, label: 'Dashboard', page: 'vm-dashboard' },
-  { icon: <IconPatch size={16} />, label: 'Vulnerabilities', page: 'vm-vulnerabilities' },
-  { icon: <IconVulnerability size={16} />, label: 'Detected CVEs', page: 'vm-cves' },
+  { icon: <IconPatch size={16} />, label: 'Remediation', page: 'vm-vulnerabilities' },
+  { icon: <IconVulnerability size={16} />, label: 'Vulnerabilities', page: 'vm-cves' },
   { icon: <Monitor size={16} />, label: 'Endpoints', page: 'vm-endpoints' },
   { icon: <ShieldOff size={16} />, label: 'Exceptions', page: 'vm-exceptions' },
 ];
