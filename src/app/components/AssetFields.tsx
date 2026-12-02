@@ -445,7 +445,7 @@ const SearchBox = ({ value, onChange }: { value: string; onChange: (v: string) =
         autoFocus
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className="w-full pl-3 pr-9 py-2 text-[13px] text-[color:var(--detail-text,#364658)] bg-[color:var(--detail-surface,#F9FAFB)] border border-[color:var(--detail-border,#E5E7EB)] rounded placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:outline-none focus:ring-2 focus:ring-[color:var(--detail-accent,#3D8BD0)] focus:border-transparent"
+        className="w-full pl-3 pr-9 py-2 text-[13px] text-[color:var(--detail-text,#364658)] bg-[color:var(--detail-surface,#F9FAFB)] border border-[color:var(--field-border-color,#E5E7EB)] rounded placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:outline-none focus:ring-2 focus:ring-[color:var(--focus-color,#3D8BD0)] focus:border-transparent"
       />
       <Search size={14} className="absolute right-3 top-1/2 -translate-y-1/2 text-[color:var(--detail-text-faint,#9CA3AF)]" />
     </div>
@@ -598,7 +598,7 @@ export function AssetFields({ state, pinnedFields, togglePinField, propertiesSea
           onChange={(e) => updateExtra(label, e.target.value)}
           onBlur={() => setEditingField(null)}
           onKeyDown={(e) => { if (e.key === 'Enter') setEditingField(null); }}
-          className="w-full px-3 py-2 text-[13px] text-[color:var(--detail-text,#364658)] bg-[color:var(--detail-surface,#F9FAFB)] border border-[color:var(--detail-border,#E5E7EB)] rounded focus:outline-none focus:ring-2 focus:ring-[color:var(--detail-accent,#3D8BD0)] focus:border-transparent"
+          className="w-full px-3 py-2 text-[13px] text-[color:var(--detail-text,#364658)] bg-[color:var(--detail-surface,#F9FAFB)] border border-[color:var(--field-border-color,#E5E7EB)] rounded focus:outline-none focus:ring-2 focus:ring-[color:var(--focus-color,#3D8BD0)] focus:border-transparent"
         />
       ) : (
         <div className="group/edit relative flex items-center">
@@ -708,7 +708,7 @@ export function AssetFields({ state, pinnedFields, togglePinField, propertiesSea
             setShowTagInput(false);
           }}
           autoFocus
-          className="w-full px-3 py-2 text-[13px] text-[color:var(--detail-text,#364658)] bg-[color:var(--detail-segment-active-bg,#F3F4F6)] border border-[color:var(--detail-border,#E5E7EB)] rounded placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:outline-none focus:ring-2 focus:ring-[color:var(--detail-accent,#3D8BD0)] focus:border-transparent"
+          className="w-full px-3 py-2 text-[13px] text-[color:var(--detail-text,#364658)] bg-[color:var(--detail-segment-active-bg,#F3F4F6)] border border-[color:var(--field-border-color,#E5E7EB)] rounded placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:outline-none focus:ring-2 focus:ring-[color:var(--focus-color,#3D8BD0)] focus:border-transparent"
         />
       )}
     </div>
@@ -1012,7 +1012,7 @@ export function AssetFields({ state, pinnedFields, togglePinField, propertiesSea
                           autoFocus
                           value={ownerSearch}
                           onChange={(e) => setOwnerSearch(e.target.value)}
-                          className="w-full pl-3 pr-9 py-2 text-[13px] text-[color:var(--detail-text,#364658)] bg-[color:var(--detail-surface,#F9FAFB)] border border-[color:var(--detail-border,#E5E7EB)] rounded placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:outline-none focus:ring-2 focus:ring-[color:var(--detail-accent,#3D8BD0)] focus:border-transparent"
+                          className="w-full pl-3 pr-9 py-2 text-[13px] text-[color:var(--detail-text,#364658)] bg-[color:var(--detail-surface,#F9FAFB)] border border-[color:var(--field-border-color,#E5E7EB)] rounded placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:outline-none focus:ring-2 focus:ring-[color:var(--focus-color,#3D8BD0)] focus:border-transparent"
                         />
                         <Search size={14} className="absolute right-3 top-1/2 -translate-y-1/2 text-[color:var(--detail-text-faint,#9CA3AF)]" />
                       </div>
@@ -1123,7 +1123,7 @@ export function AssetFields({ state, pinnedFields, togglePinField, propertiesSea
                 type="text"
                 value={f.value}
                 onChange={(e) => onTaskValueChange?.(f.label, e.target.value)}
-                className="w-full px-3 py-2 text-[13px] text-[color:var(--detail-text,#364658)] bg-transparent rounded hover:bg-[color:var(--detail-surface,#F5F7FA)] focus:outline-none focus:ring-2 focus:ring-[color:var(--detail-accent,#3D8BD0)] focus:bg-[color:var(--page-background-color,#fff)] transition-colors"
+                className="w-full px-3 py-2 text-[13px] text-[color:var(--detail-text,#364658)] bg-transparent rounded hover:bg-[color:var(--detail-surface,#F5F7FA)] focus:outline-none focus:ring-2 focus:ring-[color:var(--focus-color,#3D8BD0)] focus:bg-[color:var(--page-background-color,#fff)] transition-colors"
               />
             </div>
           </div>
@@ -1234,7 +1234,7 @@ export function AssetFields({ state, pinnedFields, togglePinField, propertiesSea
               onChange={(e) => updateExtra(label, e.target.value)}
               onBlur={() => setEditingField(null)}
               onKeyDown={(e) => { if (e.key === 'Enter') setEditingField(null); }}
-              className="w-full px-3 py-2 text-[13px] text-[color:var(--detail-text,#364658)] bg-[color:var(--detail-surface,#F9FAFB)] border border-[color:var(--detail-border,#E5E7EB)] rounded focus:outline-none focus:ring-2 focus:ring-[color:var(--detail-accent,#3D8BD0)] focus:border-transparent"
+              className="w-full px-3 py-2 text-[13px] text-[color:var(--detail-text,#364658)] bg-[color:var(--detail-surface,#F9FAFB)] border border-[color:var(--field-border-color,#E5E7EB)] rounded focus:outline-none focus:ring-2 focus:ring-[color:var(--focus-color,#3D8BD0)] focus:border-transparent"
             />
           ) : (
             <div className="group/edit relative flex items-center">
@@ -1324,7 +1324,7 @@ export function AssetFields({ state, pinnedFields, togglePinField, propertiesSea
                           autoFocus
                           value={ownerSearch}
                           onChange={(e) => setOwnerSearch(e.target.value)}
-                          className="w-full pl-3 pr-9 py-2 text-[13px] text-[color:var(--detail-text,#364658)] bg-[color:var(--detail-surface,#F9FAFB)] border border-[color:var(--detail-border,#E5E7EB)] rounded placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:outline-none focus:ring-2 focus:ring-[color:var(--detail-accent,#3D8BD0)] focus:border-transparent"
+                          className="w-full pl-3 pr-9 py-2 text-[13px] text-[color:var(--detail-text,#364658)] bg-[color:var(--detail-surface,#F9FAFB)] border border-[color:var(--field-border-color,#E5E7EB)] rounded placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:outline-none focus:ring-2 focus:ring-[color:var(--focus-color,#3D8BD0)] focus:border-transparent"
                         />
                         <Search size={14} className="absolute right-3 top-1/2 -translate-y-1/2 text-[color:var(--detail-text-faint,#9CA3AF)]" />
                       </div>
@@ -1417,7 +1417,7 @@ export function AssetFields({ state, pinnedFields, togglePinField, propertiesSea
               onChange={(e) => updateExtra(label, e.target.value)}
               onBlur={() => setEditingField(null)}
               onKeyDown={(e) => { if (e.key === 'Enter') setEditingField(null); }}
-              className="w-full px-3 py-2 text-[13px] text-[color:var(--detail-text,#364658)] bg-[color:var(--detail-surface,#F9FAFB)] border border-[color:var(--detail-border,#E5E7EB)] rounded focus:outline-none focus:ring-2 focus:ring-[color:var(--detail-accent,#3D8BD0)] focus:border-transparent"
+              className="w-full px-3 py-2 text-[13px] text-[color:var(--detail-text,#364658)] bg-[color:var(--detail-surface,#F9FAFB)] border border-[color:var(--field-border-color,#E5E7EB)] rounded focus:outline-none focus:ring-2 focus:ring-[color:var(--focus-color,#3D8BD0)] focus:border-transparent"
             />
           ) : (
             <div className="group/edit relative flex items-center">
@@ -1518,7 +1518,7 @@ export function AssetFields({ state, pinnedFields, togglePinField, propertiesSea
                           autoFocus
                           value={ownerSearch}
                           onChange={(e) => setOwnerSearch(e.target.value)}
-                          className="w-full pl-3 pr-9 py-2 text-[13px] text-[color:var(--detail-text,#364658)] bg-[color:var(--detail-surface,#F9FAFB)] border border-[color:var(--detail-border,#E5E7EB)] rounded placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:outline-none focus:ring-2 focus:ring-[color:var(--detail-accent,#3D8BD0)] focus:border-transparent"
+                          className="w-full pl-3 pr-9 py-2 text-[13px] text-[color:var(--detail-text,#364658)] bg-[color:var(--detail-surface,#F9FAFB)] border border-[color:var(--field-border-color,#E5E7EB)] rounded placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:outline-none focus:ring-2 focus:ring-[color:var(--focus-color,#3D8BD0)] focus:border-transparent"
                         />
                         <Search size={14} className="absolute right-3 top-1/2 -translate-y-1/2 text-[color:var(--detail-text-faint,#9CA3AF)]" />
                       </div>
@@ -1756,11 +1756,11 @@ export function AssetFields({ state, pinnedFields, togglePinField, propertiesSea
                     autoFocus
                     value={managerSearch}
                     onChange={(e) => setManagerSearch(e.target.value)}
-                    className="w-full pl-3 pr-9 py-2 text-[13px] text-[color:var(--detail-text,#364658)] bg-[color:var(--detail-surface,#F9FAFB)] border border-[color:var(--detail-border,#E5E7EB)] rounded placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:outline-none focus:ring-2 focus:ring-[color:var(--detail-accent,#3D8BD0)] focus:border-transparent"
+                    className="w-full pl-3 pr-9 py-2 text-[13px] text-[color:var(--detail-text,#364658)] bg-[color:var(--detail-surface,#F9FAFB)] border border-[color:var(--field-border-color,#E5E7EB)] rounded placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:outline-none focus:ring-2 focus:ring-[color:var(--focus-color,#3D8BD0)] focus:border-transparent"
                   />
                   <Search size={14} className="absolute right-3 top-1/2 -translate-y-1/2 text-[color:var(--detail-text-faint,#9CA3AF)]" />
                 </div>
-                <button className="flex-shrink-0 size-8 flex items-center justify-center rounded border border-[color:var(--detail-border,#E5E7EB)] text-[color:var(--page-link-color,#3D8BD0)] hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)]" title="Filter">
+                <button className="flex-shrink-0 size-8 flex items-center justify-center rounded border border-[color:var(--default-button-border,#E5E7EB)] text-[color:var(--page-link-color,#3D8BD0)] hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)]" title="Filter">
                   <Filter size={14} />
                 </button>
               </div>

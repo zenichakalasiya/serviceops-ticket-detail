@@ -21,7 +21,7 @@ import {
 /* ── shared chrome ───────────────────────────────────────────────────────── */
 
 export const inputCls =
-  'h-9 w-full rounded border border-[color:var(--detail-border,#d1d5db)] bg-[color:var(--page-background-color,#fff)] px-3 text-[13px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9ca3af)] focus:border-[color:var(--detail-accent,#3D8BD0)] focus:outline-none focus:ring-1 focus:ring-[color:var(--detail-accent,#3D8BD0)]';
+  'h-9 w-full rounded border border-[color:var(--detail-border,#d1d5db)] bg-[color:var(--page-background-color,#fff)] px-3 text-[13px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9ca3af)] focus:border-[color:var(--focus-color,#3D8BD0)] focus:outline-none focus:ring-1 focus:ring-[color:var(--focus-color,#3D8BD0)]';
 
 export function Field({ label, help, info, children, action, divider, tight }: {
   label?: string; help?: string; children: ReactNode; action?: ReactNode;
@@ -377,7 +377,7 @@ export function RichText({ value, onChange, placeholder }: {
   ];
 
   return (
-    <div className="rounded border border-[color:var(--detail-border,#d1d5db)] focus-within:border-[color:var(--detail-accent,#3D8BD0)] focus-within:ring-1 focus-within:ring-[color:var(--detail-accent,#3D8BD0)]">
+    <div className="rounded border border-[color:var(--detail-border,#d1d5db)] focus-within:border-[color:var(--focus-color,#3D8BD0)] focus-within:ring-1 focus-within:ring-[color:var(--focus-color,#3D8BD0)]">
       {/* ── Font style, full width, on top ──────────────────────────────────────
           It is the only control here that changes what a line IS rather than how it looks, and the
           only one that needs to show its current value in words — so it gets the width to say
@@ -514,7 +514,7 @@ export function SliderRow({ value, onChange, min = 0, max = 100, step = 1, unit 
           max={max}
           value={value}
           onChange={(e) => onChange(Math.max(min, Math.min(max, Number(e.target.value) || 0)))}
-          className="h-8 w-full rounded border border-[color:var(--detail-border,#d1d5db)] pl-2 pr-6 text-[12px] text-[color:var(--detail-text,#364658)] focus:border-[color:var(--detail-accent,#3D8BD0)] focus:outline-none [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none"
+          className="h-8 w-full rounded border border-[color:var(--field-border-color,#d1d5db)] pl-2 pr-6 text-[12px] text-[color:var(--detail-text,#364658)] focus:border-[color:var(--focus-color,#3D8BD0)] focus:outline-none [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none"
         />
         <span className="pointer-events-none absolute right-1.5 top-1/2 -translate-y-1/2 text-[10px] text-[color:var(--detail-text-faint,#9CA3AF)]">{unit}</span>
       </div>
@@ -616,7 +616,7 @@ export function Segmented<T extends string | number | boolean>({ value, options,
             onClick={() => onChange(o.value)}
             title={o.title ?? o.label}
             className={`flex h-8 flex-1 items-center justify-center gap-1.5 rounded border px-2 text-[12px] font-medium transition-colors ${
-              on ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--detail-pill-bg,#EBF5FF)] text-[color:var(--detail-accent,#3D8BD0)]' : 'border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text-secondary,#64748B)] hover:bg-[color:var(--detail-surface,#F5F7FA)]'
+              on ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--detail-pill-bg,#EBF5FF)] text-[color:var(--detail-accent,#3D8BD0)]' : 'border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text-secondary,#64748B)] hover:bg-[color:var(--detail-surface,#F5F7FA)]'
             }`}
           >{o.icon}{o.label && <span className="truncate">{o.label}</span>}</button>
         );
@@ -711,7 +711,7 @@ export function MultiSelect<T extends string>({ value, options, onChange, placeh
       <button
         onClick={() => setOpen((o) => !o)}
         className={`flex h-9 w-full items-center gap-2 rounded border bg-[color:var(--page-background-color,#fff)] px-2.5 text-left transition-colors ${
-          open ? 'border-[color:var(--detail-accent,#3D8BD0)] ring-1 ring-[color:var(--detail-accent,#3D8BD0)]' : 'border-[color:var(--detail-border,#d1d5db)] hover:border-[color:var(--detail-accent,#3D8BD0)]'
+          open ? 'border-[color:var(--detail-accent,#3D8BD0)] ring-1 ring-[color:var(--detail-accent,#3D8BD0)]' : 'border-[color:var(--default-button-border,#d1d5db)] hover:border-[color:var(--detail-accent,#3D8BD0)]'
         }`}
       >
         <span className={`min-w-0 flex-1 truncate text-[13px] ${value.length ? 'text-[color:var(--detail-text,#364658)]' : 'text-[color:var(--detail-text-faint,#9ca3af)]'}`}>{label}</span>
@@ -757,7 +757,7 @@ export function Chips<T extends string>({ value, options, onChange }: {
             key={o}
             onClick={() => onChange(on ? value.filter((x) => x !== o) : [...value, o])}
             className={`h-7 rounded px-2.5 text-[12px] font-medium transition-colors ${
-              on ? 'bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] text-[color:var(--on-fill,#fff)]' : 'border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text-secondary,#64748B)] hover:bg-[color:var(--detail-surface,#F5F7FA)]'
+              on ? 'bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] text-[color:var(--on-fill,#fff)]' : 'border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text-secondary,#64748B)] hover:bg-[color:var(--detail-surface,#F5F7FA)]'
             }`}
           >{o}</button>
         );
@@ -828,7 +828,7 @@ export function GridPicker({ rows, cols, onChange, max = 10 }: {
                   onMouseEnter={() => setHover({ r: ri + 1, c: ci + 1 })}
                   onClick={() => onChange(ri + 1, ci + 1)}
                   className={`size-[14px] rounded-[2px] border transition-colors ${
-                    on ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)]' : 'border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)]'
+                    on ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)]' : 'border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)]'
                   }`}
                 />
               );
@@ -936,7 +936,7 @@ export function VideoSource({ value, onChange }: { value?: string; onChange: (v:
         <button
           type="button"
           onClick={() => { setDraft(isFile ? '' : value); setLinking(false); onChange(''); }}
-          className="mt-2.5 w-full rounded border border-[color:var(--detail-border,#DFE5ED)] py-1.5 text-[12px] font-medium text-[color:var(--detail-text,#364658)] transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)] hover:text-[color:var(--detail-accent,#3D8BD0)]"
+          className="mt-2.5 w-full rounded border border-[color:var(--default-button-border,#DFE5ED)] py-1.5 text-[12px] font-medium text-[color:var(--default-button-text,#364658)] transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)] hover:text-[color:var(--detail-accent,#3D8BD0)]"
         >Replace video</button>
       </div>
     );
@@ -951,7 +951,7 @@ export function VideoSource({ value, onChange }: { value?: string; onChange: (v:
       <button
         type="button"
         onClick={() => file.current?.click()}
-        className="mt-3 rounded border border-[color:var(--detail-border,#DFE5ED)] px-3 py-1.5 text-[12px] font-medium text-[color:var(--detail-text,#364658)] transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)] hover:text-[color:var(--detail-accent,#3D8BD0)]"
+        className="mt-3 rounded border border-[color:var(--default-button-border,#DFE5ED)] px-3 py-1.5 text-[12px] font-medium text-[color:var(--default-button-text,#364658)] transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)] hover:text-[color:var(--detail-accent,#3D8BD0)]"
       >Upload video</button>
       <p className="mt-2 text-[11px] text-[color:var(--detail-text-faint,#9CA3AF)]">Upload an MP4 video up to {VIDEO_MAX_MB} MB.</p>
       {error && <p className="mt-1 text-[11px] text-[color:var(--detail-tag-danger-text,#DC2626)]">{error}</p>}
@@ -1023,11 +1023,11 @@ export function ImageUploadZone({
           e.preventDefault(); e.stopPropagation(); setOver(false);
           take(e.dataTransfer.files?.[0]);
         }}
-        className={`flex w-full flex-col items-center justify-center rounded-[8px] border border-dashed transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--detail-accent,#3D8BD0)] focus-visible:ring-offset-1 ${z.pad} ${z.min} ${
-          disabled ? 'cursor-not-allowed border-[color:var(--detail-border,#D9E0EA)] bg-[color:var(--page-background-color,#fff)] opacity-50'
+        className={`flex w-full flex-col items-center justify-center rounded-[8px] border border-dashed transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--focus-color,#3D8BD0)] focus-visible:ring-offset-1 ${z.pad} ${z.min} ${
+          disabled ? 'cursor-not-allowed border-[color:var(--default-button-border,#D9E0EA)] bg-[color:var(--page-background-color,#fff)] opacity-50'
             : over ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--detail-pill-bg,#EBF5FF)]'
               : err ? 'border-[#EF4444] bg-[color:var(--page-background-color,#fff)]'
-                : 'group border-[color:var(--detail-border,#D9E0EA)] bg-[color:var(--page-background-color,#fff)] hover:border-[color:var(--detail-accent,#3D8BD0)]'
+                : 'group border-[color:var(--default-button-border,#D9E0EA)] bg-[color:var(--page-background-color,#fff)] hover:border-[color:var(--detail-accent,#3D8BD0)]'
         }`}
       >
         {/* ⚠️ TWO layers, not one glyph — an outlined file with a filled badge straddling its lower
@@ -1194,12 +1194,12 @@ export function UploadZone({ value, onChange, accept = 'image/*', label, gallery
             <button
               ref={chooseRef}
               onClick={() => gallery(chooseRef.current!.getBoundingClientRect(), () => ref.current?.click())}
-              className="inline-flex h-8 flex-1 items-center justify-center gap-1.5 rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] text-[12px] font-medium text-[color:var(--detail-text,#364658)] transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)] hover:text-[color:var(--detail-accent,#3D8BD0)]"
+              className="inline-flex h-8 flex-1 items-center justify-center gap-1.5 rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] text-[12px] font-medium text-[color:var(--default-button-text,#364658)] transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)] hover:text-[color:var(--detail-accent,#3D8BD0)]"
             ><Images size={13} /> Choose</button>
           )}
           <button
             onClick={() => ref.current?.click()}
-            className="inline-flex h-8 flex-1 items-center justify-center gap-1.5 rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] text-[12px] font-medium text-[color:var(--detail-text,#364658)] transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)] hover:text-[color:var(--detail-accent,#3D8BD0)]"
+            className="inline-flex h-8 flex-1 items-center justify-center gap-1.5 rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] text-[12px] font-medium text-[color:var(--default-button-text,#364658)] transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)] hover:text-[color:var(--detail-accent,#3D8BD0)]"
           ><Upload size={13} /> {noun ? `Replace ${noun}` : 'Replace'}</button>
           {/* ⚠️ No Remove. Every one of these slots is filled because something has to be there — a
               logo, a banner, an icon — so swapping is the whole job and a destructive button sat
@@ -1218,7 +1218,7 @@ export function UploadZone({ value, onChange, accept = 'image/*', label, gallery
         <button
           ref={chooseRef}
           onClick={() => gallery(chooseRef.current!.getBoundingClientRect(), () => ref.current?.click())}
-          className="mb-2 inline-flex h-8 w-full items-center justify-center gap-1.5 rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] text-[12px] font-medium text-[color:var(--detail-text,#364658)] transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)] hover:text-[color:var(--detail-accent,#3D8BD0)]"
+          className="mb-2 inline-flex h-8 w-full items-center justify-center gap-1.5 rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] text-[12px] font-medium text-[color:var(--default-button-text,#364658)] transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)] hover:text-[color:var(--detail-accent,#3D8BD0)]"
         ><Images size={13} /> Choose a ready-made banner</button>
       )}
       {/* ⚠️ The ONE zone. This used to be its own dashed box with its own icon and its own

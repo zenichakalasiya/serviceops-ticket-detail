@@ -50,7 +50,7 @@ export function SevDot({ s }: { s: string }) {
 }
 /* The CVSS card's four tones: Critical red · High orange · Medium yellow · Low green. */
 /* Critical red · High orange · Medium yellow · Low green (Zeni) — plain hex: a theme token for 'danger' turned High red too */
-export const cvssColor = (n: number) => (n >= 9 ? '#D92D20' : n >= 7 ? '#EA580C' : n >= 4 ? '#CA8A04' : n > 0 ? '#16A34A' : '#94A3B8');
+export const cvssColor = (n: number) => (n >= 9 ? 'var(--red-60,#D92D20)' : n >= 7 ? 'var(--orange-65,#EA580C)' : n >= 4 ? 'var(--yellow-70,#CA8A04)' : n > 0 ? 'var(--green-60,#16A34A)' : 'var(--detail-text-faint,#94A3B8)');
 export function Cvss({ n }: { n: number }) {
   return <span className="text-[13px] font-semibold tabular-nums" style={{ color: cvssColor(n) }}>{n > 0 ? n.toFixed(1) : '—'}</span>;
 }
@@ -79,7 +79,7 @@ export function RowIcon({ label, onClick }: { label: string; onClick: () => void
 }
 export function RowCta({ children, onClick }: { children: React.ReactNode; onClick: () => void }) {
   return (
-    <button type="button" onClick={(e) => { e.stopPropagation(); onClick(); }} className="inline-flex h-7 items-center gap-1.5 whitespace-nowrap rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-2.5 text-[12px] font-medium text-[color:var(--detail-text,#364658)] transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)] hover:text-[color:var(--detail-accent,#3D8BD0)]">
+    <button type="button" onClick={(e) => { e.stopPropagation(); onClick(); }} className="inline-flex h-7 items-center gap-1.5 whitespace-nowrap rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-2.5 text-[12px] font-medium text-[color:var(--default-button-text,#364658)] transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)] hover:text-[color:var(--detail-accent,#3D8BD0)]">
       {children}
     </button>
   );
@@ -170,13 +170,13 @@ export function VmDetailShell({
         <div className="flex items-center border-b border-[color:var(--detail-border,#e5e7eb)] bg-[color:var(--detail-surface,#f9fafb)]">
           <DrawerTabStrip items={items} activeId={activeAssetId} onSelect={(id) => onTabChange?.(id)} onClose={(id) => onCloseTab?.(id)} />
           <button onClick={() => onStackMinimizedChange?.(true)} className="border-l border-[color:var(--default-button-border,#e5e7eb)] p-2 hover:bg-[color:var(--neutral-lighter,#e5e7eb)]" title="Minimize">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 12h14" stroke="#364658" strokeWidth="2" strokeLinecap="round" /></svg>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 12h14" stroke="var(--detail-text,#364658)" strokeWidth="2" strokeLinecap="round" /></svg>
           </button>
           <button onClick={toggleFull} className="p-2 hover:bg-[color:var(--neutral-lighter,#e5e7eb)]" title={full ? 'Switch to small view' : 'Switch to full view'}>
             {full ? (
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><rect x="4" y="8" width="12" height="12" rx="1.5" stroke="#364658" strokeWidth="2" /><path d="M8 8V6.5A1.5 1.5 0 0 1 9.5 5H18A1.5 1.5 0 0 1 19.5 6.5V15A1.5 1.5 0 0 1 18 16.5H16" stroke="#364658" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><rect x="4" y="8" width="12" height="12" rx="1.5" stroke="var(--detail-text,#364658)" strokeWidth="2" /><path d="M8 8V6.5A1.5 1.5 0 0 1 9.5 5H18A1.5 1.5 0 0 1 19.5 6.5V15A1.5 1.5 0 0 1 18 16.5H16" stroke="var(--detail-text,#364658)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
             ) : (
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><rect x="5" y="5" width="14" height="14" rx="1.5" stroke="#364658" strokeWidth="2" /></svg>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><rect x="5" y="5" width="14" height="14" rx="1.5" stroke="var(--detail-text,#364658)" strokeWidth="2" /></svg>
             )}
           </button>
           <button onClick={onClose} className="p-2 hover:bg-[color:var(--neutral-lighter,#e5e7eb)]" title="Close"><X size={18} className="text-[color:var(--detail-text,#364658)]" /></button>
@@ -201,7 +201,7 @@ export function VmDetailShell({
                   key={t.id}
                   type="button"
                   onClick={() => onTab(t.id)}
-                  className={`-mb-px whitespace-nowrap border-b-2 px-2 py-3 text-[14px] font-medium transition-colors ${tab === t.id ? 'border-[color:var(--detail-accent,#3D8BD0)] text-[color:var(--detail-accent,#3D8BD0)]' : 'border-transparent text-[color:var(--detail-text-secondary,#6b7280)] hover:border-[color:var(--default-button-border,#CBD5E1)] hover:bg-[color:var(--detail-surface,#F5F7FA)]'}`}
+                  className={`-mb-px whitespace-nowrap border-b-2 px-2 py-3 text-[14px] font-medium transition-colors ${tab === t.id ? 'border-[color:var(--tab-active-color,#3D8BD0)] text-[color:var(--tab-active-color,#3D8BD0)]' : 'border-transparent text-[color:var(--tab-inactive-color,#6b7280)] hover:border-[color:var(--default-button-border,#CBD5E1)] hover:bg-[color:var(--detail-surface,#F5F7FA)]'}`}
                 >
                   {t.label}
                   {t.count !== undefined && <span className="ml-1.5 rounded-full bg-[color:var(--detail-pill-bg,#EBF5FF)] px-1.5 text-[11px] font-semibold text-[color:var(--detail-accent,#3D8BD0)]">{t.count.toLocaleString()}</span>}
@@ -233,7 +233,7 @@ function PanelBody({ title, extra, children }: { title: string; extra?: React.Re
     <div className="min-h-0 flex-1 overflow-y-auto px-4 pb-8">
       <div className="sticky top-0 z-[5] bg-[color:var(--page-background-color,#fff)] pb-3 pt-3">
         <div className="mb-1.5 flex items-center justify-between gap-3"><h2 className="text-[15px] font-semibold text-[color:var(--detail-text,#364658)]">{title}</h2>{extra}</div>
-        <div className="flex items-center gap-2 rounded border border-[color:var(--detail-border,#DFE5ED)] px-2 py-1.5 focus-within:border-[color:var(--detail-accent,#3D8BD0)]">
+        <div className="flex items-center gap-2 rounded border border-[color:var(--detail-border,#DFE5ED)] px-2 py-1.5 focus-within:border-[color:var(--focus-color,#3D8BD0)]">
           <Search size={16} className="flex-shrink-0 text-[color:var(--detail-text-muted,#7B8FA5)]" />
           <input type="text" value={q} onChange={(ev) => setQ(ev.target.value)} placeholder="Search fields..." className="min-w-0 flex-1 bg-transparent text-[13px] text-[color:var(--detail-text,#364658)] outline-none placeholder:text-[color:var(--detail-text-muted,#7B8FA5)]" />
           {q && <button type="button" aria-label="Clear search" onClick={() => setQ('')} className="text-[color:var(--detail-text-muted,#7B8FA5)] hover:text-[color:var(--detail-text,#364658)]"><X size={14} /></button>}
@@ -351,7 +351,7 @@ export function SubTabChips({ label, value, onChange, options }: { label?: strin
         const on = value === o.value;
         return (
           <button key={o.value || 'all'} type="button" aria-pressed={on} onClick={() => onChange(o.value)}
-            className={`inline-flex h-8 items-center gap-1.5 whitespace-nowrap rounded border px-3 text-[13px] font-medium transition-colors ${on ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--detail-pill-bg,#EBF5FF)] text-[color:var(--detail-accent,#3D8BD0)]' : 'border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text,#364658)] hover:border-[color:var(--detail-accent,#3D8BD0)] hover:text-[color:var(--detail-accent,#3D8BD0)]'}`}>
+            className={`inline-flex h-8 items-center gap-1.5 whitespace-nowrap rounded border px-3 text-[13px] font-medium transition-colors ${on ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--detail-pill-bg,#EBF5FF)] text-[color:var(--detail-accent,#3D8BD0)]' : 'border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--default-button-text,#364658)] hover:border-[color:var(--detail-accent,#3D8BD0)] hover:text-[color:var(--detail-accent,#3D8BD0)]'}`}>
             {o.dot && <span className="size-2 flex-shrink-0 rounded-full" style={{ backgroundColor: o.dot }} />}
             <span className="leading-none">{o.label}</span><span className={`text-[13px] font-normal leading-none tabular-nums ${on ? 'text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text-muted,#7B8FA5)]'}`}>{o.n.toLocaleString()}</span>
           </button>
@@ -422,7 +422,7 @@ export function TabSearch({ value, onChange, placeholder, compact }: { value: st
       <div className="relative w-[260px] flex-shrink-0">
         <Search className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[color:var(--detail-text-faint,#9ca3af)]" size={15} />
         <input type="text" value={value} onChange={(ev) => onChange(ev.target.value)} placeholder={placeholder} title={placeholder}
-          className="h-8 w-full rounded border border-[color:var(--field-border-color,#d1d5db)] bg-[color:var(--page-background-color,#fff)] pl-9 pr-8 text-[13px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9ca3af)] focus:border-[color:var(--detail-accent,#3D8BD0)] focus:outline-none focus:ring-1 focus:ring-[color:var(--detail-accent,#3D8BD0)]" />
+          className="h-8 w-full rounded border border-[color:var(--field-border-color,#d1d5db)] bg-[color:var(--page-background-color,#fff)] pl-9 pr-8 text-[13px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9ca3af)] focus:border-[color:var(--focus-color,#3D8BD0)] focus:outline-none focus:ring-1 focus:ring-[color:var(--focus-color,#3D8BD0)]" />
         {value && <button type="button" aria-label="Clear search" onClick={() => onChange('')} className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[color:var(--detail-text-faint,#9ca3af)] hover:text-[color:var(--detail-text,#364658)]"><X size={15} /></button>}
       </div>
     );
@@ -430,7 +430,7 @@ export function TabSearch({ value, onChange, placeholder, compact }: { value: st
   return (
     <div className="relative min-w-[200px] flex-1">
       <input type="text" value={value} onChange={(ev) => onChange(ev.target.value)} placeholder={placeholder}
-        className="h-8 w-full rounded border border-[color:var(--field-border-color,#d1d5db)] bg-[color:var(--page-background-color,#fff)] pl-3 pr-10 text-[13px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9ca3af)] focus:border-[color:var(--detail-accent,#3D8BD0)] focus:outline-none focus:ring-1 focus:ring-[color:var(--detail-accent,#3D8BD0)]" />
+        className="h-8 w-full rounded border border-[color:var(--field-border-color,#d1d5db)] bg-[color:var(--page-background-color,#fff)] pl-3 pr-10 text-[13px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9ca3af)] focus:border-[color:var(--focus-color,#3D8BD0)] focus:outline-none focus:ring-1 focus:ring-[color:var(--focus-color,#3D8BD0)]" />
       {value
         ? <button type="button" aria-label="Clear search" onClick={() => onChange('')} className="absolute right-3 top-1/2 -translate-y-1/2 text-[color:var(--detail-text-faint,#9ca3af)] hover:text-[color:var(--detail-text,#364658)]"><X size={16} /></button>
         : <Search className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-[color:var(--detail-text-faint,#9ca3af)]" size={16} />}
@@ -447,7 +447,7 @@ export function ViewToggle({ value, onChange }: { value: ListView; onChange: (v:
         <Tooltip key={v.key}>
           <TooltipTrigger asChild>
             <button type="button" aria-label={v.tip} aria-pressed={value === v.key} onClick={() => onChange(v.key)}
-              className={`flex h-8 w-9 items-center justify-center transition-colors ${i > 0 ? 'border-l border-[color:var(--default-button-border,#DFE5ED)]' : ''} ${value === v.key ? 'bg-[color:var(--detail-pill-bg,#EBF5FF)] text-[color:var(--detail-accent,#3D8BD0)]' : 'bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text,#364658)] hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)]'}`}>{v.icon}</button>
+              className={`flex h-8 w-9 items-center justify-center transition-colors ${i > 0 ? 'border-l border-[color:var(--default-button-border,#DFE5ED)]' : ''} ${value === v.key ? 'bg-[color:var(--detail-pill-bg,#EBF5FF)] text-[color:var(--detail-accent,#3D8BD0)]' : 'bg-[color:var(--page-background-color,#fff)] text-[color:var(--default-button-text,#364658)] hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)]'}`}>{v.icon}</button>
           </TooltipTrigger>
           <TooltipContent>{v.tip}</TooltipContent>
         </Tooltip>
@@ -493,7 +493,7 @@ export function ViewPills<T extends string>({ value, onChange, options }: { valu
         const on = value === o.value;
         return (
           <button key={o.value} type="button" aria-pressed={on} onClick={() => onChange(o.value)}
-            className={`inline-flex h-8 items-center gap-1.5 whitespace-nowrap rounded border px-3 text-[13px] font-medium transition-colors ${on ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--detail-pill-bg,#EBF5FF)] text-[color:var(--detail-accent,#3D8BD0)]' : 'border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text,#364658)] hover:border-[color:var(--detail-accent,#3D8BD0)] hover:text-[color:var(--detail-accent,#3D8BD0)]'}`}>
+            className={`inline-flex h-8 items-center gap-1.5 whitespace-nowrap rounded border px-3 text-[13px] font-medium transition-colors ${on ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--detail-pill-bg,#EBF5FF)] text-[color:var(--detail-accent,#3D8BD0)]' : 'border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--default-button-text,#364658)] hover:border-[color:var(--detail-accent,#3D8BD0)] hover:text-[color:var(--detail-accent,#3D8BD0)]'}`}>
             <span className="leading-none">{o.label}</span>
             <span className={`inline-flex h-[18px] min-w-[18px] items-center justify-center rounded-full px-1 text-[11px] font-semibold leading-none tabular-nums ${on ? 'bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] text-[color:var(--on-fill,#fff)]' : 'bg-[color:var(--detail-segment-active-bg,#EEF2F6)] text-[color:var(--detail-text-secondary,#64748B)]'} ${o.n === undefined ? '!hidden' : ''}`}>{(o.n ?? 0).toLocaleString()}</span>
           </button>
@@ -519,13 +519,13 @@ export function PatchEmpty({ title, text }: { title: string; text: string }) {
   return (
     <div className="flex flex-col items-center px-6 py-14 text-center">
       <svg width="168" height="112" viewBox="0 0 168 112" fill="none" aria-hidden="true">
-        <ellipse cx="84" cy="100" rx="64" ry="6" fill="#F1F5F9" />
-        <rect x="44" y="26" width="80" height="60" rx="7" fill="#fff" stroke="#CBD5E1" strokeWidth="1.5" strokeDasharray="5 4" />
-        <path d="M44 42h80" stroke="#E2E8F0" strokeWidth="1.5" />
-        <circle cx="54" cy="34" r="2" fill="#CBD5E1" /><rect x="60" y="32.5" width="26" height="3" rx="1.5" fill="#E2E8F0" />
-        <rect x="56" y="54" width="38" height="4" rx="2" fill="#EEF2F6" /><rect x="56" y="64" width="26" height="4" rx="2" fill="#F1F5F9" />
-        <circle cx="122" cy="80" r="15" fill="#fff" stroke="#94A3B8" strokeWidth="1.5" />
-        <path d="M112 90l20-20" stroke="#94A3B8" strokeWidth="1.5" strokeLinecap="round" />
+        <ellipse cx="84" cy="100" rx="64" ry="6" fill="var(--detail-border-soft,#F1F5F9)" />
+        <rect x="44" y="26" width="80" height="60" rx="7" fill="#fff" stroke="var(--border-color-hover,#CBD5E1)" strokeWidth="1.5" strokeDasharray="5 4" />
+        <path d="M44 42h80" stroke="var(--detail-border-soft,#E2E8F0)" strokeWidth="1.5" />
+        <circle cx="54" cy="34" r="2" fill="var(--border-color-hover,#CBD5E1)" /><rect x="60" y="32.5" width="26" height="3" rx="1.5" fill="var(--detail-border-soft,#E2E8F0)" />
+        <rect x="56" y="54" width="38" height="4" rx="2" fill="var(--detail-border-soft,#EEF2F6)" /><rect x="56" y="64" width="26" height="4" rx="2" fill="var(--detail-border-soft,#F1F5F9)" />
+        <circle cx="122" cy="80" r="15" fill="#fff" stroke="var(--detail-text-faint,#94A3B8)" strokeWidth="1.5" />
+        <path d="M112 90l20-20" stroke="var(--detail-text-faint,#94A3B8)" strokeWidth="1.5" strokeLinecap="round" />
       </svg>
       <div className="mt-4 text-[15px] font-semibold text-[color:var(--detail-text,#364658)]">{title}</div>
       <p className="mt-1 max-w-[460px] text-[13px] leading-[1.5] text-[color:var(--detail-text-muted,#7B8FA5)]">{text}</p>
@@ -541,7 +541,7 @@ export function DeployBulkBar({ count, onDeploy, onClear, label = 'Deploy Patch'
   return (
     <div className="animate-slide-up relative z-30 mb-3 flex flex-wrap items-center gap-3 rounded-md border border-[color:var(--detail-border,#E3E8EF)] bg-[color:var(--page-background-color,#fff)] px-3.5 py-2.5 shadow-[0_1px_2px_rgba(16,24,40,0.04),0_2px_6px_rgba(16,24,40,0.06)]">
       <div className="relative">
-        <button type="button" onClick={() => setOpen((v) => !v)} className={`inline-flex h-8 items-center gap-1.5 rounded border bg-[color:var(--page-background-color,#fff)] px-3 text-[13px] font-medium text-[color:var(--detail-text,#364658)] transition-colors ${open ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--detail-surface,#F8FAFC)]' : 'border-[color:var(--default-button-border,#DFE5ED)] hover:bg-[color:var(--detail-surface,#F5F7FA)]'}`}>
+        <button type="button" onClick={() => setOpen((v) => !v)} className={`inline-flex h-8 items-center gap-1.5 rounded border bg-[color:var(--page-background-color,#fff)] px-3 text-[13px] font-medium text-[color:var(--default-button-text,#364658)] transition-colors ${open ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--detail-surface,#F8FAFC)]' : 'border-[color:var(--default-button-border,#DFE5ED)] hover:bg-[color:var(--detail-surface,#F5F7FA)]'}`}>
           Take Action <ChevronDown size={14} className={`text-[color:var(--detail-text-muted,#7B8FA5)] transition-transform ${open ? 'rotate-180' : ''}`} />
         </button>
         {open && (

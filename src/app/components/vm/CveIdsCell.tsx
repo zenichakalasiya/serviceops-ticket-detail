@@ -17,7 +17,7 @@ export function CveIdsCell({ ids, kev, onOpen }: { ids: string[]; kev: Set<strin
       className={onDark
         ? 'inline-flex items-center gap-1.5 rounded px-1.5 py-0.5 text-left text-[12px] tabular-nums text-white/90 hover:bg-white/10 hover:text-white'
         : 'inline-flex items-center rounded bg-[color:var(--detail-pill-bg,#EBF5FF)] px-1.5 py-0.5 text-[12px] font-medium tabular-nums text-[color:var(--detail-accent,#3D8BD0)] hover:underline'}>
-      {onDark && <span className={`size-1.5 flex-shrink-0 rounded-full ${kev.has(id) ? 'bg-[#F97066]' : 'bg-white/30'}`} />}{id}
+      {onDark && <span className={`size-1.5 flex-shrink-0 rounded-full ${kev.has(id) ? 'bg-[color:var(--red-40,#F97066)]' : 'bg-white/30'}`} />}{id}
     </button>
   );
   return (
@@ -37,7 +37,7 @@ export function CveIdsCell({ ids, kev, onOpen }: { ids: string[]; kev: Set<strin
             <div className="flex items-baseline justify-between gap-2 px-3 pt-2.5 text-[12px]">
               <span className="font-semibold">CVE IDs</span>
               {ids.length > SHOW && (
-                <button type="button" onClick={(e) => { e.stopPropagation(); setMore((m) => !m); }} className="text-[12px] font-medium text-[#84CAFF] hover:underline">
+                <button type="button" onClick={(e) => { e.stopPropagation(); setMore((m) => !m); }} className="text-[12px] font-medium text-[color:var(--blue-40,#84CAFF)] hover:underline">
                   {more ? 'View less' : `View more (${(ids.length - SHOW).toLocaleString()})`}
                 </button>
               )}

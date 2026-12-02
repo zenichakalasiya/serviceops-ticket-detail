@@ -94,7 +94,7 @@ export function ServiceRequestItems({
                       Edit
                     </button>
                     <button
-                      className="w-full px-4 py-2 text-left text-[13px] text-[color:var(--red-60,#EF4444)] hover:bg-[color:var(--detail-tag-danger-bg,#FEF2F2)] flex items-center gap-2 transition-colors"
+                      className="w-full px-4 py-2 text-left text-[13px] text-[color:var(--detail-tag-danger-text,#EF4444)] hover:bg-[color:var(--detail-tag-danger-bg,#FEF2F2)] flex items-center gap-2 transition-colors"
                       onClick={(e) => {
                         e.stopPropagation();
                         setShowMenu(null);

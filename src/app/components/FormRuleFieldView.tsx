@@ -103,7 +103,7 @@ export function FormRuleFieldView({
                         key={f.id}
                         type="button"
                         onClick={() => setSelected(on ? null : f.id)}
-                        className={`group flex flex-col gap-1.5 rounded-lg border bg-[color:var(--page-background-color,#fff)] p-2.5 text-left transition-all ${f.width === 'full' ? 'col-span-2' : ''} ${on ? 'border-[color:var(--detail-accent,#3D8BD0)] ring-1 ring-[color:var(--detail-accent,#3D8BD0)]' : clashes.length ? 'border-[color:var(--red-30,#FCA5A5)]' : 'border-[color:var(--detail-border,#E5E7EB)] hover:border-[color:var(--detail-border,#CBD5E1)]'}`}
+                        className={`group flex flex-col gap-1.5 rounded-lg border bg-[color:var(--page-background-color,#fff)] p-2.5 text-left transition-all ${f.width === 'full' ? 'col-span-2' : ''} ${on ? 'border-[color:var(--detail-accent,#3D8BD0)] ring-1 ring-[color:var(--detail-accent,#3D8BD0)]' : clashes.length ? 'border-[color:var(--red-30,#FCA5A5)]' : 'border-[color:var(--default-button-border,#E5E7EB)] hover:border-[color:var(--default-button-border,#CBD5E1)]'}`}
                       >
                         <div className="flex items-center gap-1.5">
                           <span className={`truncate text-[12px] font-medium ${hidden ? 'text-[color:var(--detail-text-faint,#98A2B3)] line-through' : 'text-[color:var(--detail-text,#364658)]'}`}>{f.label}</span>

@@ -37,10 +37,10 @@ export const jobPct = (j: UploadJob) => (j.fileSize ? Math.min(100, (j.loaded / 
 /** One colour per upload state, shared by the listing column, the detail header and the activity
  *  panel — so the same state never renders two different ways. */
 export const UPLOAD_TONE: Record<OsUploadStatus, { fg: string; bg: string; dot: string }> = {
-  'Uploaded': { fg: 'var(--green-60,#22A06B)', bg: 'var(--detail-tag-success-bg,#ECFDF3)', dot: 'var(--green-50,#22C55E)' },
+  'Uploaded': { fg: 'var(--detail-tag-success-text,#22A06B)', bg: 'var(--detail-tag-success-bg,#ECFDF3)', dot: 'var(--detail-tag-success-text,#22C55E)' },
   'In Progress': { fg: 'var(--detail-accent,#3D8BD0)', bg: 'var(--detail-pill-bg,#EBF5FF)', dot: 'var(--blue-40,#3D8BD0)' },
-  'Paused': { fg: 'var(--detail-tag-warning-text,#B45309)', bg: 'var(--detail-tag-warning-bg,#FFFAEB)', dot: 'var(--yellow-60,#F59E0B)' },
-  'Failed': { fg: 'var(--detail-tag-danger-text,#DC2626)', bg: 'var(--detail-tag-danger-bg,#FEF3F2)', dot: 'var(--red-60,#EF4444)' },
+  'Paused': { fg: 'var(--detail-tag-warning-text,#B45309)', bg: 'var(--detail-tag-warning-bg,#FFFAEB)', dot: 'var(--detail-tag-warning-text,#F59E0B)' },
+  'Failed': { fg: 'var(--detail-tag-danger-text,#DC2626)', bg: 'var(--detail-tag-danger-bg,#FEF3F2)', dot: 'var(--detail-tag-danger-text,#EF4444)' },
   'Cancelled': { fg: 'var(--detail-text-secondary,#64748B)', bg: 'var(--detail-segment-active-bg,#F1F5F9)', dot: '#94A3B8' },
   'Not Uploaded': { fg: 'var(--detail-text-secondary,#64748B)', bg: 'var(--detail-segment-active-bg,#F1F5F9)', dot: '#CBD5E1' },
 };
@@ -54,7 +54,7 @@ export function UploadStatusPill({ status }: { status: OsUploadStatus }) {
   );
 }
 
-const btnSecondary = 'inline-flex h-8 items-center gap-1.5 rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-3 text-[13px] font-medium text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]';
+const btnSecondary = 'inline-flex h-8 items-center gap-1.5 rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-3 text-[13px] font-medium text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]';
 const btnPrimary = 'inline-flex h-8 items-center gap-1.5 rounded bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] px-3 text-[13px] font-medium text-[color:var(--on-fill,#fff)] transition-colors hover:bg-[color:var(--primary-button-hover-bg,#3479b5)] hover:[--on-fill:var(--primary-button-text,#fff)] disabled:cursor-not-allowed disabled:bg-[color:var(--border-color-hover,#CBD5E1)]';
 const iconBtn = 'flex size-8 items-center justify-center rounded text-[color:var(--detail-text-muted,#7B8FA5)] transition-colors hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)] hover:text-[color:var(--detail-text,#364658)]';
 
@@ -76,7 +76,7 @@ function FileChip({ name, size, onRemove }: { name: string; size: string; onRemo
         <div className="text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">{size}</div>
       </div>
       {onRemove && (
-        <button onClick={onRemove} title="Remove file" className="flex size-8 flex-shrink-0 items-center justify-center rounded text-[color:var(--red-60,#EF4444)] transition-colors hover:bg-[color:var(--detail-tag-danger-bg,#FEF3F2)]">
+        <button onClick={onRemove} title="Remove file" className="flex size-8 flex-shrink-0 items-center justify-center rounded text-[color:var(--detail-tag-danger-text,#EF4444)] transition-colors hover:bg-[color:var(--detail-tag-danger-bg,#FEF3F2)]">
           <Trash2 size={15} />
         </button>
       )}
@@ -177,7 +177,7 @@ export function UploadIsoModal({ image, job, onClose, onMinimize, onStart, onPau
             <div className="rounded border border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)] px-3.5 py-3">
               <div className="flex items-center gap-2.5">
                 <span className={`flex size-8 flex-shrink-0 items-center justify-center rounded ${
-                  job.status === 'done' ? 'bg-[color:var(--detail-tag-success-bg,#ECFDF3)] text-[color:var(--green-60,#22A06B)]' : job.status === 'failed' ? 'bg-[color:var(--detail-tag-danger-bg,#FEF3F2)] text-[color:var(--detail-tag-danger-text,#DC2626)]' : 'bg-[color:var(--detail-pill-bg,#EBF5FF)] text-[color:var(--detail-accent,#3D8BD0)]'
+                  job.status === 'done' ? 'bg-[color:var(--detail-tag-success-bg,#ECFDF3)] text-[color:var(--detail-tag-success-text,#22A06B)]' : job.status === 'failed' ? 'bg-[color:var(--detail-tag-danger-bg,#FEF3F2)] text-[color:var(--detail-tag-danger-text,#DC2626)]' : 'bg-[color:var(--detail-pill-bg,#EBF5FF)] text-[color:var(--detail-accent,#3D8BD0)]'
                 }`}>
                   {job.status === 'done' ? <CheckCircle2 size={16} /> : job.status === 'failed' ? <AlertCircle size={16} /> : <Paperclip size={15} />}
                 </span>

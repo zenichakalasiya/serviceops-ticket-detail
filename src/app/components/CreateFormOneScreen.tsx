@@ -46,7 +46,7 @@ export function SummaryAside({ groups, onJump, cta, onCreate, secondary, onSecon
       {tab === 'summary' && <div className="flex flex-shrink-0 items-center gap-2 px-4 pb-3 pt-3.5">
         <span className="h-[18px] w-[3px] flex-shrink-0 rounded-full bg-[color:var(--tooltip-background-color,#1D2A3E)]" />
         <h2 className="min-w-0 flex-1 truncate text-[16px] font-medium text-[color:var(--page-text-color,#1D2A3E)]">{noun} summary</h2>
-        {guide && <button type="button" onClick={() => setCreateGuideHidden(false)} className="inline-flex h-7 flex-shrink-0 items-center gap-1 rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-2 text-[12px] font-medium text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F9FAFB)]">Show guide</button>}
+        {guide && <button type="button" onClick={() => setCreateGuideHidden(false)} className="inline-flex h-7 flex-shrink-0 items-center gap-1 rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-2 text-[12px] font-medium text-[color:var(--default-button-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F9FAFB)]">Show guide</button>}
       </div>}
 
       {tab === 'guide' && guide ? (
@@ -63,7 +63,7 @@ export function SummaryAside({ groups, onJump, cta, onCreate, secondary, onSecon
                 <li key={g.title} className="rounded-lg bg-[color:var(--detail-surface,#F7F9FC)] px-3 py-2.5">
                   <button type="button" onClick={() => onJump(i)} className="group flex w-full items-center gap-2 text-left">
                     <span className={'flex size-5 flex-shrink-0 items-center justify-center rounded-full text-[10.5px] font-semibold tabular-nums '
-                      + (g.optional && !g.lines.length ? 'bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text-faint,#94A3B8)] ring-1 ring-[color:var(--detail-border,#DFE5ED)]' : done ? 'bg-[color:var(--detail-tag-success-bg,#E7F6EC)] text-[color:var(--green-60,#16A34A)]' : 'bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text-secondary,#64748B)] ring-1 ring-[color:var(--detail-border,#DFE5ED)]')}>
+                      + (g.optional && !g.lines.length ? 'bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text-faint,#94A3B8)] ring-1 ring-[color:var(--detail-border,#DFE5ED)]' : done ? 'bg-[color:var(--detail-tag-success-bg,#E7F6EC)] text-[color:var(--detail-tag-success-text,#16A34A)]' : 'bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text-secondary,#64748B)] ring-1 ring-[color:var(--detail-border,#DFE5ED)]')}>
                       {done && (!g.optional || g.lines.length) ? <Check size={12} strokeWidth={2.5} /> : i + 1}
                     </span>
                     <span className="min-w-0 flex-1 truncate text-[13px] font-semibold text-[color:var(--detail-text,#364658)] group-hover:text-[color:var(--detail-accent,#3D8BD0)]">{g.title}</span>
@@ -105,7 +105,7 @@ export function SummaryAside({ groups, onJump, cta, onCreate, secondary, onSecon
             : <span className="font-medium text-[color:var(--green-60,#16A34A)]">Everything required is filled in</span>}
         </p>
         {split ? <SplitCta options={split} up full /> : <div className="flex gap-2">
-          {secondary && <button type="button" onClick={onSecondary} className="h-8 rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-3 text-[12px] font-medium text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F9FAFB)]">{secondary}</button>}
+          {secondary && <button type="button" onClick={onSecondary} className="h-8 rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-3 text-[12px] font-medium text-[color:var(--default-button-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F9FAFB)]">{secondary}</button>}
           <button type="button" onClick={onCreate} className="h-8 flex-1 rounded bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] px-3 text-[12px] font-medium text-[color:var(--on-fill,#fff)] transition-colors hover:bg-[color:var(--primary-button-hover-bg,#3478B5)] hover:[--on-fill:var(--primary-button-text,#fff)]">{cta}</button>
         </div>}
       </div>

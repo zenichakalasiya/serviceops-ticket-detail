@@ -293,7 +293,7 @@ export function RelationsTabContent({ ticketId, externalRelations = [], initialT
             <div className="relative @2xl:hidden" ref={sortDropdownRef}>
               <button
                 onClick={() => setShowTaskSortMenu(!showTaskSortMenu)}
-                className="inline-flex items-center gap-1.5 px-2.5 py-1.5 bg-[color:var(--page-background-color,#fff)] border border-[color:var(--detail-border,#DFE5ED)] rounded hover:bg-[color:var(--detail-surface,#F5F7FA)] hover:border-[color:var(--detail-accent,#3D8BD0)] transition-colors text-[13px] font-medium text-[color:var(--detail-text,#364658)]"
+                className="inline-flex items-center gap-1.5 px-2.5 py-1.5 bg-[color:var(--page-background-color,#fff)] border border-[color:var(--default-button-border,#DFE5ED)] rounded hover:bg-[color:var(--detail-surface,#F5F7FA)] hover:border-[color:var(--detail-accent,#3D8BD0)] transition-colors text-[13px] font-medium text-[color:var(--default-button-text,#364658)]"
                 title="Filter by type"
               >
                 <Filter size={14} className="text-[color:var(--detail-text-secondary,#6b7280)]" />
@@ -334,7 +334,7 @@ export function RelationsTabContent({ ticketId, externalRelations = [], initialT
                   key={type}
                   // Sub-tab behaviour: selecting switches, it never deselects to an empty state.
                   onClick={() => setTypeFilter(type)}
-                  className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded border text-[13px] font-medium transition-colors ${typeFilter === type ? 'bg-[color:var(--detail-pill-bg,#EBF5FF)] border-[color:var(--detail-accent,#3D8BD0)] text-[color:var(--detail-accent,#3D8BD0)]' : 'bg-[color:var(--page-background-color,#fff)] border-[color:var(--detail-border,#DFE5ED)] text-[color:var(--detail-text,#364658)] hover:bg-[color:var(--detail-surface,#F5F7FA)] hover:border-[color:var(--detail-accent,#3D8BD0)]'}`}
+                  className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded border text-[13px] font-medium transition-colors ${typeFilter === type ? 'bg-[color:var(--detail-pill-bg,#EBF5FF)] border-[color:var(--detail-accent,#3D8BD0)] text-[color:var(--detail-accent,#3D8BD0)]' : 'bg-[color:var(--page-background-color,#fff)] border-[color:var(--default-button-border,#DFE5ED)] text-[color:var(--default-button-text,#364658)] hover:bg-[color:var(--detail-surface,#F5F7FA)] hover:border-[color:var(--detail-accent,#3D8BD0)]'}`}
                 >
                   {type}
                   <span className={`inline-flex items-center justify-center min-w-[18px] h-[18px] px-1 rounded-full text-[11px] font-semibold ${typeFilter === type ? 'bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] text-[color:var(--on-fill,#fff)]' : 'bg-[color:var(--detail-segment-active-bg,#EEF2F6)] text-[color:var(--detail-text-secondary,#64748B)]'}`}>
@@ -347,7 +347,7 @@ export function RelationsTabContent({ ticketId, externalRelations = [], initialT
             <div className="flex items-center gap-2">
               <button
                 onClick={() => {/* TODO: Implement create and relate functionality */}}
-                className="inline-flex items-center gap-1 px-2.5 py-1.5 bg-[color:var(--page-background-color,#fff)] border border-[color:var(--detail-border,#DFE5ED)] text-[color:var(--detail-text,#364658)] text-[13px] font-medium rounded hover:bg-[color:var(--detail-surface,#F5F7FA)] hover:border-[color:var(--detail-accent,#3D8BD0)] transition-colors whitespace-nowrap"
+                className="inline-flex items-center gap-1 px-2.5 py-1.5 bg-[color:var(--page-background-color,#fff)] border border-[color:var(--default-button-border,#DFE5ED)] text-[color:var(--default-button-text,#364658)] text-[13px] font-medium rounded hover:bg-[color:var(--detail-surface,#F5F7FA)] hover:border-[color:var(--detail-accent,#3D8BD0)] transition-colors whitespace-nowrap"
               >
                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
                   <path d="M10.8619 1.52925C11.1223 1.2689 11.5444 1.2689 11.8047 1.52925L14.4714 4.19591C14.7318 4.45626 14.7318 4.87837 14.4714 5.13872L5.80474 13.8054C5.67971 13.9304 5.51014 14.0007 5.33333 14.0007H2.66667C2.29848 14.0007 2 13.7022 2 13.334V10.6673C2 10.4905 2.07024 10.3209 2.19526 10.1959L8.86179 3.52939L10.8619 1.52925ZM9.33333 4.94346L3.33333 10.9435V12.6673H5.05719L11.0572 6.66732L9.33333 4.94346ZM12 5.72451L13.0572 4.66732L11.3333 2.94346L10.2761 4.00065L12 5.72451Z" fill="#7B8FA5"/>
@@ -356,7 +356,7 @@ export function RelationsTabContent({ ticketId, externalRelations = [], initialT
               </button>
               <button
                 onClick={() => setShowAddRelationDropdown(!showAddRelationDropdown)}
-                className="inline-flex items-center gap-1 px-2.5 py-1.5 bg-[color:var(--page-background-color,#fff)] border border-[color:var(--detail-border,#DFE5ED)] text-[color:var(--detail-text,#364658)] text-[13px] font-medium rounded hover:bg-[color:var(--detail-surface,#F5F7FA)] hover:border-[color:var(--detail-accent,#3D8BD0)] transition-colors whitespace-nowrap"
+                className="inline-flex items-center gap-1 px-2.5 py-1.5 bg-[color:var(--page-background-color,#fff)] border border-[color:var(--default-button-border,#DFE5ED)] text-[color:var(--default-button-text,#364658)] text-[13px] font-medium rounded hover:bg-[color:var(--detail-surface,#F5F7FA)] hover:border-[color:var(--detail-accent,#3D8BD0)] transition-colors whitespace-nowrap"
               >
                 <Plus size={16} />
                 Add Relation
@@ -395,7 +395,7 @@ export function RelationsTabContent({ ticketId, externalRelations = [], initialT
               <div className="relative" ref={typeDropdownRef}>
                 <button
                   onClick={() => setShowTypeDropdown(!showTypeDropdown)}
-                  className="w-full px-3 py-2 bg-[color:var(--page-background-color,#fff)] border border-[color:var(--detail-border,#DFE5ED)] rounded-lg text-[13px] text-left flex items-center justify-between hover:border-[color:var(--detail-accent,#3D8BD0)] transition-colors"
+                  className="w-full px-3 py-2 bg-[color:var(--page-background-color,#fff)] border border-[color:var(--default-button-border,#DFE5ED)] rounded-lg text-[13px] text-left flex items-center justify-between hover:border-[color:var(--detail-accent,#3D8BD0)] transition-colors"
                 >
                   <span className={selectedType ? 'text-[color:var(--detail-text,#364658)]' : 'text-[color:var(--detail-text-faint,#9CA3AF)]'}>
                     {selectedType || 'Select type...'}
@@ -433,7 +433,7 @@ export function RelationsTabContent({ ticketId, externalRelations = [], initialT
                   value={searchTicket}
                   onChange={(e) => setSearchTicket(e.target.value)}
                   placeholder="Enter request ID or search..."
-                  className="w-full pl-10 pr-3 py-2 bg-[color:var(--page-background-color,#fff)] border border-[color:var(--detail-border,#DFE5ED)] rounded text-[13px] placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:outline-none focus:border-[color:var(--detail-accent,#3D8BD0)] transition-colors"
+                  className="w-full pl-10 pr-3 py-2 bg-[color:var(--page-background-color,#fff)] border border-[color:var(--field-border-color,#DFE5ED)] rounded text-[13px] placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:outline-none focus:border-[color:var(--focus-color,#3D8BD0)] transition-colors"
                 />
               </div>
             </div>
@@ -445,7 +445,7 @@ export function RelationsTabContent({ ticketId, externalRelations = [], initialT
                   setSelectedType('');
                   setSearchTicket('');
                 }}
-                className="px-4 py-2 bg-[color:var(--page-background-color,#fff)] border border-[color:var(--detail-border,#DFE5ED)] text-[color:var(--detail-text,#364658)] text-[13px] font-medium rounded hover:bg-[color:var(--detail-surface,#F5F7FA)] transition-colors"
+                className="px-4 py-2 bg-[color:var(--page-background-color,#fff)] border border-[color:var(--default-button-border,#DFE5ED)] text-[color:var(--default-button-text,#364658)] text-[13px] font-medium rounded hover:bg-[color:var(--detail-surface,#F5F7FA)] transition-colors"
               >
                 Cancel
               </button>
@@ -477,7 +477,7 @@ export function RelationsTabContent({ ticketId, externalRelations = [], initialT
             <div className="flex items-center justify-center gap-2">
               <button
                 onClick={() => {/* TODO: Implement create and relate functionality */}}
-                className="inline-flex items-center gap-1 px-2.5 py-1.5 bg-[color:var(--page-background-color,#fff)] border border-[color:var(--detail-border,#DFE5ED)] text-[color:var(--detail-text,#364658)] text-[13px] font-medium rounded hover:bg-[color:var(--detail-surface,#F5F7FA)] hover:border-[color:var(--detail-accent,#3D8BD0)] transition-colors whitespace-nowrap"
+                className="inline-flex items-center gap-1 px-2.5 py-1.5 bg-[color:var(--page-background-color,#fff)] border border-[color:var(--default-button-border,#DFE5ED)] text-[color:var(--default-button-text,#364658)] text-[13px] font-medium rounded hover:bg-[color:var(--detail-surface,#F5F7FA)] hover:border-[color:var(--detail-accent,#3D8BD0)] transition-colors whitespace-nowrap"
               >
                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
                   <path d="M10.8619 1.52925C11.1223 1.2689 11.5444 1.2689 11.8047 1.52925L14.4714 4.19591C14.7318 4.45626 14.7318 4.87837 14.4714 5.13872L5.80474 13.8054C5.67971 13.9304 5.51014 14.0007 5.33333 14.0007H2.66667C2.29848 14.0007 2 13.7022 2 13.334V10.6673C2 10.4905 2.07024 10.3209 2.19526 10.1959L8.86179 3.52939L10.8619 1.52925ZM9.33333 4.94346L3.33333 10.9435V12.6673H5.05719L11.0572 6.66732L9.33333 4.94346ZM12 5.72451L13.0572 4.66732L11.3333 2.94346L10.2761 4.00065L12 5.72451Z" fill="#7B8FA5"/>
@@ -487,7 +487,7 @@ export function RelationsTabContent({ ticketId, externalRelations = [], initialT
               <div className="relative inline-block">
                 <button
                   onClick={() => setShowAddRelationDropdown(!showAddRelationDropdown)}
-                  className="inline-flex items-center gap-1 px-2.5 py-1.5 bg-[color:var(--page-background-color,#fff)] border border-[color:var(--detail-border,#DFE5ED)] text-[color:var(--detail-text,#364658)] text-[13px] font-medium rounded hover:bg-[color:var(--detail-surface,#F5F7FA)] hover:border-[color:var(--detail-accent,#3D8BD0)] transition-colors whitespace-nowrap"
+                  className="inline-flex items-center gap-1 px-2.5 py-1.5 bg-[color:var(--page-background-color,#fff)] border border-[color:var(--default-button-border,#DFE5ED)] text-[color:var(--default-button-text,#364658)] text-[13px] font-medium rounded hover:bg-[color:var(--detail-surface,#F5F7FA)] hover:border-[color:var(--detail-accent,#3D8BD0)] transition-colors whitespace-nowrap"
                 >
                   <Plus size={16} />
                   Add Relation
@@ -617,7 +617,7 @@ export function RelationsTabContent({ ticketId, externalRelations = [], initialT
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Search requests..."
-                  className="w-full pl-10 pr-3 py-2 bg-[color:var(--page-background-color,#fff)] border border-[color:var(--detail-border,#DFE5ED)] rounded text-[13px] placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:outline-none focus:border-[color:var(--detail-accent,#3D8BD0)] transition-colors"
+                  className="w-full pl-10 pr-3 py-2 bg-[color:var(--page-background-color,#fff)] border border-[color:var(--field-border-color,#DFE5ED)] rounded text-[13px] placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:outline-none focus:border-[color:var(--focus-color,#3D8BD0)] transition-colors"
                 />
               </div>
 
@@ -634,7 +634,7 @@ export function RelationsTabContent({ ticketId, externalRelations = [], initialT
                         type="checkbox"
                         checked={selectedTickets.length === filteredTickets.length && filteredTickets.length > 0}
                         onChange={handleToggleAll}
-                        className="size-4 rounded border-[color:var(--detail-border,#DFE5ED)] text-[color:var(--detail-accent,#3D8BD0)] focus:ring-[color:var(--detail-accent,#3D8BD0)] cursor-pointer"
+                        className="size-4 rounded border-[color:var(--field-border-color,#DFE5ED)] text-[color:var(--detail-accent,#3D8BD0)] focus:ring-[color:var(--focus-color,#3D8BD0)] cursor-pointer"
                       />
                     </th>
                     <th className="px-6 py-3 text-left text-[12px] font-semibold text-[color:var(--detail-text-secondary,#6B7280)] uppercase tracking-wider">
@@ -664,7 +664,7 @@ export function RelationsTabContent({ ticketId, externalRelations = [], initialT
                           checked={selectedTickets.includes(ticket.id)}
                           onChange={() => handleToggleTicket(ticket.id)}
                           onClick={(e) => e.stopPropagation()}
-                          className="size-4 rounded border-[color:var(--detail-border,#DFE5ED)] text-[color:var(--detail-accent,#3D8BD0)] focus:ring-[color:var(--detail-accent,#3D8BD0)] cursor-pointer"
+                          className="size-4 rounded border-[color:var(--field-border-color,#DFE5ED)] text-[color:var(--detail-accent,#3D8BD0)] focus:ring-[color:var(--focus-color,#3D8BD0)] cursor-pointer"
                         />
                       </td>
                       <td className="px-6 py-4">
@@ -707,7 +707,7 @@ export function RelationsTabContent({ ticketId, externalRelations = [], initialT
                     setSelectedTickets([]);
                     setSelectedType('');
                   }}
-                  className="px-4 py-2 bg-[color:var(--page-background-color,#fff)] border border-[color:var(--detail-border,#DFE5ED)] text-[color:var(--detail-text,#364658)] text-[13px] font-medium rounded hover:bg-[color:var(--detail-surface,#F5F7FA)] transition-colors"
+                  className="px-4 py-2 bg-[color:var(--page-background-color,#fff)] border border-[color:var(--default-button-border,#DFE5ED)] text-[color:var(--default-button-text,#364658)] text-[13px] font-medium rounded hover:bg-[color:var(--detail-surface,#F5F7FA)] transition-colors"
                 >
                   Cancel
                 </button>

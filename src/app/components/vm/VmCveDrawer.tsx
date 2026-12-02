@@ -227,8 +227,8 @@ export function VmCveDrawer(stack: StackProps) {
   const stepper = (i: number, n: number, go: (d: number) => void) => asUi === 'l3' && n > 1 && (
     <div className="flex items-center gap-1 border-b border-[color:var(--detail-border-soft,#EEF2F6)] px-5 py-2 text-[12px] text-[color:var(--detail-text-secondary,#64748B)]">
       <span className="tabular-nums">{i + 1} of {n}</span>
-      <button type="button" aria-label="Previous" title="Previous" disabled={i <= 0} onClick={() => go(-1)} className="ml-auto flex size-7 items-center justify-center rounded border border-[color:var(--default-button-border,#DFE5ED)] text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)] disabled:cursor-not-allowed disabled:opacity-40"><ChevronRight size={14} className="rotate-180" /></button>
-      <button type="button" aria-label="Next" title="Next" disabled={i >= n - 1} onClick={() => go(1)} className="flex size-7 items-center justify-center rounded border border-[color:var(--default-button-border,#DFE5ED)] text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)] disabled:cursor-not-allowed disabled:opacity-40"><ChevronRight size={14} /></button>
+      <button type="button" aria-label="Previous" title="Previous" disabled={i <= 0} onClick={() => go(-1)} className="ml-auto flex size-7 items-center justify-center rounded border border-[color:var(--default-button-border,#DFE5ED)] text-[color:var(--default-button-text,#364658)] transition-colors hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)] disabled:cursor-not-allowed disabled:opacity-40"><ChevronRight size={14} className="rotate-180" /></button>
+      <button type="button" aria-label="Next" title="Next" disabled={i >= n - 1} onClick={() => go(1)} className="flex size-7 items-center justify-center rounded border border-[color:var(--default-button-border,#DFE5ED)] text-[color:var(--default-button-text,#364658)] transition-colors hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)] disabled:cursor-not-allowed disabled:opacity-40"><ChevronRight size={14} /></button>
     </div>
   );
   /* Affected Assets, grouped by software: each program once, with the endpoints it is on. */
@@ -249,10 +249,10 @@ export function VmCveDrawer(stack: StackProps) {
   const fixIds = new Set(c.hits.map((h) => vmFixByKey(h.fixKey)?.id).filter(Boolean) as string[]);
   const remCount = deployments.filter((d) => d.patches.some((p) => fixIds.has(p))).reduce((n, d) => n + d.eps.length, 0);
   const audit: AuditEntry[] = [
-    { id: 'u', timestamp: auditStamp(VM_DATA_UPDATED), user: 'System', userInitials: 'SY', userColor: '#64748B', action: 'Vulnerability Data Updated', details: `Scores refreshed from NVD, CISA KEV and FIRST EPSS. EPSS is ${fmtPct(c.epss)}.`, changes: [] },
-    ...(c.kevAdded ? [{ id: 'k', timestamp: auditStamp(c.kevAdded), user: 'System', userInitials: 'SY', userColor: '#64748B', action: 'Listed as Exploited', details: "Added to CISA's Known Exploited Vulnerabilities catalog.", changes: [{ field: 'Exploited (KEV)', oldValue: 'No', newValue: 'Yes' }] }] : []),
-    { id: 'p', timestamp: auditStamp(c.firstFound), user: 'System', userInitials: 'SY', userColor: '#64748B', action: 'Priority Assigned', details: `Priority set from exploitation, EPSS and CVSS.`, changes: [{ field: 'Priority', oldValue: '—', newValue: prioLabel(c.priority) }] },
-    { id: 'd', timestamp: auditStamp(c.firstFound), user: 'System', userInitials: 'SY', userColor: '#64748B', action: 'CVE Detected', details: `First found by a vulnerability scan. It is on ${nEp(c.endpoints)} today.`, changes: [] },
+    { id: 'u', timestamp: auditStamp(VM_DATA_UPDATED), user: 'System', userInitials: 'SY', userColor: 'var(--detail-text-muted,#64748B)', action: 'Vulnerability Data Updated', details: `Scores refreshed from NVD, CISA KEV and FIRST EPSS. EPSS is ${fmtPct(c.epss)}.`, changes: [] },
+    ...(c.kevAdded ? [{ id: 'k', timestamp: auditStamp(c.kevAdded), user: 'System', userInitials: 'SY', userColor: 'var(--detail-text-muted,#64748B)', action: 'Listed as Exploited', details: "Added to CISA's Known Exploited Vulnerabilities catalog.", changes: [{ field: 'Exploited (KEV)', oldValue: 'No', newValue: 'Yes' }] }] : []),
+    { id: 'p', timestamp: auditStamp(c.firstFound), user: 'System', userInitials: 'SY', userColor: 'var(--detail-text-muted,#64748B)', action: 'Priority Assigned', details: `Priority set from exploitation, EPSS and CVSS.`, changes: [{ field: 'Priority', oldValue: '—', newValue: prioLabel(c.priority) }] },
+    { id: 'd', timestamp: auditStamp(c.firstFound), user: 'System', userInitials: 'SY', userColor: 'var(--detail-text-muted,#64748B)', action: 'CVE Detected', details: `First found by a vulnerability scan. It is on ${nEp(c.endpoints)} today.`, changes: [] },
   ];
   /* Overview: the verdict for this priority, and the numbers that say how exposed we are. */
   const sev = sevLabel(c.severity);
@@ -280,7 +280,7 @@ export function VmCveDrawer(stack: StackProps) {
   const tSub = 'mt-0.5 text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]';
   const kpis = [
     kpi('prio', 'Priority', <PrioPill p={c.priority} />, prioLabel(c.priority)),
-    kpi('sev', 'Severity', sevLabel(c.severity) || '—', undefined, ({ Critical: '#D92D20', High: '#EA580C', Medium: '#CA8A04', Low: '#16A34A' } as Record<string, string>)[sevLabel(c.severity)]),
+    kpi('sev', 'Severity', sevLabel(c.severity) || '—', undefined, ({ Critical: 'var(--red-60,#D92D20)', High: 'var(--orange-65,#EA580C)', Medium: 'var(--yellow-70,#CA8A04)', Low: 'var(--green-60,#16A34A)' } as Record<string, string>)[sevLabel(c.severity)]),
     kpi('fix', 'Fix Available', fixWord, 'Yes: every endpoint it is on has a fix · Partly: only some do · No: none does', fixWord === 'Yes' ? 'var(--green-70,#15803D)' : fixWord === 'Partly' ? 'var(--orange-80,#B45309)' : 'var(--detail-tag-danger-text,#B42318)'),
     kpi('type', 'Vulnerability Type', c.type),
     /* Exploited (KEV) reads as an ALERT TAG at the end of the row, like the request page's SLA Overdue (Zeni, 30 Nov 2026) — shown only when it is */
@@ -324,7 +324,7 @@ export function VmCveDrawer(stack: StackProps) {
   ] as { key: string; n: number; unit: string; line: string; go: () => void; wide?: boolean }[];
   const zeroDay = isZeroDay(c) || c.priority === 'P0';
   const sevOf = (n: number) => fixSeverity(n);
-  const SEV_C: Record<string, string> = { Critical: 'var(--red-60,#EF4444)', Important: 'var(--yellow-60,#F59E0B)', Moderate: 'var(--yellow-60,#EAB308)', Low: 'var(--green-50,#22C55E)', Unspecified: '#94A3B8' };
+  const SEV_C: Record<string, string> = { Critical: 'var(--red-60,#EF4444)', Important: 'var(--yellow-60,#F59E0B)', Moderate: 'var(--yellow-60,#EAB308)', Low: 'var(--green-50,#22C55E)', Unspecified: 'var(--detail-text-faint,#94A3B8)' };
   const patchSev = ['Critical', 'Important', 'Moderate', 'Low', 'Unspecified'].map((s) => ({ label: s, value: patches.filter((p) => sevOf(p.fix.maxCvss) === s).length, color: SEV_C[s] })).filter((s) => s.value);
   const epList = [...new Map(c.hits.map((h) => [h.endpointId, h])).values()];
   const descText = c.desc || `${c.title ? `${c.title}. ` : ''}No description available.`;
@@ -577,13 +577,13 @@ export function VmCveDrawer(stack: StackProps) {
         <div className="flex flex-col items-center px-6 py-16 text-center">
           {/* a patch box with nothing in it */}
           <svg width="168" height="112" viewBox="0 0 168 112" fill="none" aria-hidden="true">
-            <ellipse cx="84" cy="100" rx="64" ry="6" fill="#F1F5F9" />
-            <rect x="44" y="26" width="80" height="60" rx="7" fill="#fff" stroke="#CBD5E1" strokeWidth="1.5" strokeDasharray="5 4" />
-            <path d="M44 42h80" stroke="#E2E8F0" strokeWidth="1.5" />
-            <circle cx="54" cy="34" r="2" fill="#CBD5E1" /><rect x="60" y="32.5" width="26" height="3" rx="1.5" fill="#E2E8F0" />
-            <rect x="56" y="54" width="38" height="4" rx="2" fill="#EEF2F6" /><rect x="56" y="64" width="26" height="4" rx="2" fill="#F1F5F9" />
-            <circle cx="122" cy="80" r="15" fill="#fff" stroke="#94A3B8" strokeWidth="1.5" />
-            <path d="M112 90l20-20" stroke="#94A3B8" strokeWidth="1.5" strokeLinecap="round" />
+            <ellipse cx="84" cy="100" rx="64" ry="6" fill="var(--detail-border-soft,#F1F5F9)" />
+            <rect x="44" y="26" width="80" height="60" rx="7" fill="#fff" stroke="var(--border-color-hover,#CBD5E1)" strokeWidth="1.5" strokeDasharray="5 4" />
+            <path d="M44 42h80" stroke="var(--detail-border-soft,#E2E8F0)" strokeWidth="1.5" />
+            <circle cx="54" cy="34" r="2" fill="var(--border-color-hover,#CBD5E1)" /><rect x="60" y="32.5" width="26" height="3" rx="1.5" fill="var(--detail-border-soft,#E2E8F0)" />
+            <rect x="56" y="54" width="38" height="4" rx="2" fill="var(--detail-border-soft,#EEF2F6)" /><rect x="56" y="64" width="26" height="4" rx="2" fill="var(--detail-border-soft,#F1F5F9)" />
+            <circle cx="122" cy="80" r="15" fill="#fff" stroke="var(--detail-text-faint,#94A3B8)" strokeWidth="1.5" />
+            <path d="M112 90l20-20" stroke="var(--detail-text-faint,#94A3B8)" strokeWidth="1.5" strokeLinecap="round" />
           </svg>
           <div className="mt-4 text-[15px] font-semibold text-[color:var(--detail-text,#364658)]">No patches available</div>
           <p className="mt-1 max-w-[440px] text-[13px] leading-[1.5] text-[color:var(--detail-text-muted,#7B8FA5)]">No patch has been published for this CVE yet.</p>
@@ -733,7 +733,7 @@ export function VmCveDrawer(stack: StackProps) {
                   <div className={endpointCardGrid}>
                     {page.map(({ ep, xs, top, first }) => (
                       <EndpointCard key={ep.id} id={ep.id} name={ep.name} osName={ep.osName} onOpen={() => open.endpoint(ep.id)} wide={['Patch Availability']}
-                        top={<button type="button" onClick={() => setEpSoft(ep.id)} title="Show the software this CVE was found in" className="inline-flex h-7 items-center gap-1 whitespace-nowrap rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-2.5 text-[12px] font-medium text-[color:var(--detail-text,#364658)] transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)] hover:text-[color:var(--detail-accent,#3D8BD0)]">View software<ChevronRight size={13} /></button>}
+                        top={<button type="button" onClick={() => setEpSoft(ep.id)} title="Show the software this CVE was found in" className="inline-flex h-7 items-center gap-1 whitespace-nowrap rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-2.5 text-[12px] font-medium text-[color:var(--default-button-text,#364658)] transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)] hover:text-[color:var(--detail-accent,#3D8BD0)]">View software<ChevronRight size={13} /></button>}
                         fields={[
                           ['IP Address', ep.ip || '—'], ['OS Name', <span key="o" title={ep.osName}>{ep.osName}</span>], ['OS Version', ep.osVersion || '—'],
                           ['Affected Software', <b key="n" className="font-semibold tabular-nums">{xs.length}</b>], ['Discover Date', fmtDay(first)],

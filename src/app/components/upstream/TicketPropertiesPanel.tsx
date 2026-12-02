@@ -2159,7 +2159,7 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
                 <span className="flex-1 text-[13px] font-semibold text-[color:var(--detail-text,#364658)]">Fields Suggestion</span>
                 <span
                   className="rounded-full px-1.5 py-px text-[10px] font-semibold text-[color:var(--detail-text,#364658)]"
-                  style={{ background: 'linear-gradient(90deg, rgba(76, 177, 254, 0.12) 0%, rgba(115, 30, 251, 0.12) 41.49%, rgba(249, 17, 227, 0.12$1, var(--page-background-color,#fff)' }}
+                  style={{ background: 'linear-gradient(90deg, rgba(76, 177, 254, 0.12) 0%, rgba(115, 30, 251, 0.12) 41.49%, rgba(249, 17, 227, 0.12) 100%), var(--page-background-color,#fff)' }}
                 >
                   {ACTIVE.length}
                 </span>

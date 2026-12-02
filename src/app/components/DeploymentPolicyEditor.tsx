@@ -33,7 +33,7 @@ import type { DeploymentPolicy, IntervalKey, Prompt, ScriptRow, Week } from './d
 type P = DeploymentPolicy;
 type SetP = (patch: Partial<P>) => void;
 
-const numCls = 'h-8 w-[64px] rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-2 text-center text-[13px] tabular-nums text-[color:var(--detail-text,#364658)] focus:border-[color:var(--detail-accent,#3D8BD0)] focus:outline-none focus:ring-1 focus:ring-[color:var(--detail-accent,#3D8BD0)]';
+const numCls = 'h-8 w-[64px] rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-2 text-center text-[13px] tabular-nums text-[color:var(--detail-text,#364658)] focus:border-[color:var(--focus-color,#3D8BD0)] focus:outline-none focus:ring-1 focus:ring-[color:var(--focus-color,#3D8BD0)]';
 const linkBtn = 'inline-flex items-center gap-1 text-[12px] font-medium text-[color:var(--page-link-color,#3D8BD0)] hover:underline';
 const sel = '!rounded';
 
@@ -153,7 +153,7 @@ function MessageDialog({ label, title, message, vars, onClose, onSave }: { label
           <div className="space-y-3">
             <FormField label="Title" required><input className={inputCls} value={t} maxLength={80} onChange={(e) => setT(e.target.value)} /></FormField>
             <FormField label="Message" required>
-              <textarea ref={area} value={m} maxLength={300} onChange={(e) => setM(e.target.value)} rows={4} className="w-full rounded border border-[color:var(--detail-border,#DFE5ED)] px-3 py-2 text-[12px] text-[color:var(--detail-text,#364658)] focus:border-[color:var(--detail-accent,#3D8BD0)] focus:outline-none focus:ring-1 focus:ring-[color:var(--detail-accent,#3D8BD0)]" />
+              <textarea ref={area} value={m} maxLength={300} onChange={(e) => setM(e.target.value)} rows={4} className="w-full rounded border border-[color:var(--field-border-color,#DFE5ED)] px-3 py-2 text-[12px] text-[color:var(--detail-text,#364658)] focus:border-[color:var(--focus-color,#3D8BD0)] focus:outline-none focus:ring-1 focus:ring-[color:var(--focus-color,#3D8BD0)]" />
             </FormField>
             <div className="flex flex-wrap items-center gap-1.5">
               <span className="text-[11px] text-[color:var(--detail-text-muted,#7B8FA5)]">Insert</span>
@@ -173,7 +173,7 @@ function MessageDialog({ label, title, message, vars, onClose, onSave }: { label
           </div>
         </div>
         <div className="flex justify-end gap-2 border-t border-[color:var(--detail-border-soft,#EEF2F6)] px-5 py-3">
-          <button type="button" onClick={onClose} className="h-8 rounded border border-[color:var(--detail-border,#DFE5ED)] px-3 text-[12px] font-medium text-[color:var(--detail-text,#364658)] hover:bg-[color:var(--detail-surface,#F9FAFB)]">Cancel</button>
+          <button type="button" onClick={onClose} className="h-8 rounded border border-[color:var(--default-button-border,#DFE5ED)] px-3 text-[12px] font-medium text-[color:var(--default-button-text,#364658)] hover:bg-[color:var(--detail-surface,#F9FAFB)]">Cancel</button>
           <button type="button" disabled={!t.trim() || !m.trim()} onClick={() => onSave(t, m)} className="h-8 rounded bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] px-3 text-[12px] font-medium text-[color:var(--on-fill,#fff)] hover:bg-[color:var(--primary-button-hover-bg,#3478B5)] hover:[--on-fill:var(--primary-button-text,#fff)] disabled:opacity-50">Save message</button>
         </div>
       </div>
@@ -206,7 +206,7 @@ function PtGrid({ offsets, onChange }: { offsets: number[]; onChange: (o: number
             const off = w * 7 + c; const d = addDays(cyc, off); const on = offsets.includes(off);
             return (
               <button key={off} type="button" aria-pressed={on} onClick={() => onChange(on ? offsets.filter((x) => x !== off) : [...offsets, off])}
-                className={'grid place-items-center rounded border py-1 leading-tight transition-colors ' + (on ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--detail-pill-bg,#EBF5FF)]' : off === 0 ? 'border-dashed border-[color:var(--detail-border,#DFE5ED)] hover:border-[color:var(--border-color-hover,#B9D3EA)]' : 'border-[color:var(--detail-border,#DFE5ED)] hover:border-[color:var(--border-color-hover,#B9D3EA)]')}>
+                className={'grid place-items-center rounded border py-1 leading-tight transition-colors ' + (on ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--detail-pill-bg,#EBF5FF)]' : off === 0 ? 'border-dashed border-[color:var(--default-button-border,#DFE5ED)] hover:border-[color:var(--border-color-hover,#B9D3EA)]' : 'border-[color:var(--default-button-border,#DFE5ED)] hover:border-[color:var(--border-color-hover,#B9D3EA)]')}>
                 <b className={'text-[12px] font-semibold ' + (on ? 'text-[color:var(--detail-accent,#3D8BD0)]' : off === 0 ? 'text-[color:var(--detail-tag-warning-text,#B45F06)]' : 'text-[color:var(--detail-text,#364658)]')}>{off === 0 ? 'PT' : `+${off}`}</b>
                 <small className={'text-[10px] ' + (on ? 'text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text-muted,#7B8FA5)]')}>{d.getDate()} {MON_SHORT[d.getMonth()]}</small>
               </button>
@@ -316,7 +316,7 @@ function ScheduleFields({ p, set, err, calendar }: { p: P; set: SetP; err: Err; 
                 <span className="text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">to</span>
                 <input type="time" value={s.to} onChange={(e) => set({ slots: p.slots.map((x, i) => (i === k ? { ...x, to: e.target.value } : x)) })} className={inputCls + ' !w-[140px]'} />
                 {s.from && s.to && s.to <= s.from && <span className="rounded-full bg-[color:var(--detail-segment-active-bg,#F1F5F9)] px-2 py-0.5 text-[11px] text-[color:var(--detail-text-secondary,#64748B)]">ends next day</span>}
-                {p.slots.length > 1 && <button type="button" title="Remove time slot" onClick={() => set({ slots: p.slots.filter((_, i) => i !== k) })} className="flex size-7 items-center justify-center rounded text-[color:var(--detail-text-faint,#9CA3AF)] hover:bg-[color:var(--detail-tag-danger-bg,#FEF3F2)] hover:text-[color:var(--red-60,#EF4444)]"><Trash2 size={14} /></button>}
+                {p.slots.length > 1 && <button type="button" title="Remove time slot" onClick={() => set({ slots: p.slots.filter((_, i) => i !== k) })} className="flex size-7 items-center justify-center rounded text-[color:var(--detail-text-faint,#9CA3AF)] hover:bg-[color:var(--detail-tag-danger-bg,#FEF3F2)] hover:text-[color:var(--detail-tag-danger-text,#EF4444)]"><Trash2 size={14} /></button>}
               </div>
             ))}
             {p.slots.length < 3 && <button type="button" onClick={() => set({ slots: [...p.slots, { from: '12:00', to: '14:00' }] })} className={linkBtn}><Plus size={13} />Add time slot</button>}
@@ -359,7 +359,7 @@ function Scripts({ list, onChange, kind, error }: { list: ScriptRow[]; onChange:
             <div className="ml-auto flex items-center gap-1">
               <span className="text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">{s.action === 'install' ? 'Install' : 'Uninstall'}{s.cmd ? ` · ${s.cmd}` : ''}</span>
               <button type="button" title={open === s.id ? 'Hide options' : 'Options'} onClick={() => setOpen(open === s.id ? null : s.id)} className="flex size-7 items-center justify-center rounded text-[color:var(--detail-text-secondary,#64748B)] hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)]"><ChevronDown size={15} className={open === s.id ? 'rotate-180' : ''} /></button>
-              <button type="button" title="Remove script" onClick={() => onChange(list.filter((x) => x.id !== s.id))} className="flex size-7 items-center justify-center rounded text-[color:var(--detail-text-faint,#9CA3AF)] hover:bg-[color:var(--detail-tag-danger-bg,#FEF3F2)] hover:text-[color:var(--red-60,#EF4444)]"><Trash2 size={14} /></button>
+              <button type="button" title="Remove script" onClick={() => onChange(list.filter((x) => x.id !== s.id))} className="flex size-7 items-center justify-center rounded text-[color:var(--detail-text-faint,#9CA3AF)] hover:bg-[color:var(--detail-tag-danger-bg,#FEF3F2)] hover:text-[color:var(--detail-tag-danger-text,#EF4444)]"><Trash2 size={14} /></button>
             </div>
           </div>
           {open === s.id && (
@@ -384,7 +384,7 @@ function DetailsFields({ p, set, err }: { p: P; set: SetP; err: Err }) {
   return (
     <div className="space-y-4">
       <div className="max-w-[520px]"><FormField label="Policy Name" required error={err.name}><input className={inputCls + (err.name ? ' !border-[var(--red-50,#F25C4E)]' : '')} value={p.name} maxLength={80} placeholder="e.g. Servers – Weekend after Patch Tuesday" onChange={(e) => set({ name: e.target.value })} /></FormField></div>
-      <FormField label="Description"><textarea value={p.desc} maxLength={500} rows={2} placeholder="Who this policy is for and why" onChange={(e) => set({ desc: e.target.value })} className="w-full rounded border border-[color:var(--detail-border,#DFE5ED)] px-3 py-2 text-[12px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text,#364658)]/60 focus:border-[color:var(--detail-accent,#3D8BD0)] focus:outline-none focus:ring-1 focus:ring-[color:var(--detail-accent,#3D8BD0)]" /></FormField>
+      <FormField label="Description"><textarea value={p.desc} maxLength={500} rows={2} placeholder="Who this policy is for and why" onChange={(e) => set({ desc: e.target.value })} className="w-full rounded border border-[color:var(--field-border-color,#DFE5ED)] px-3 py-2 text-[12px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text,#364658)]/60 focus:border-[color:var(--focus-color,#3D8BD0)] focus:outline-none focus:ring-1 focus:ring-[color:var(--focus-color,#3D8BD0)]" /></FormField>
     </div>
   );
 }
@@ -720,7 +720,7 @@ export function DeploymentPolicyEditor({ policy, onClose, onSaved }: { policy?: 
           <div className="mt-4 grid grid-cols-2 gap-3">
             {PRESETS.map((pr) => (
               <button key={pr.id} type="button" onClick={() => { setPolicy({ ...blankPolicy(), ...pr.build(), name: pr.name, desc: pr.for }); setPreset(pr.id); }}
-                className="group rounded-lg border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] p-4 text-left transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)] hover:bg-[color:var(--detail-surface,#F7FBFF)]">
+                className="group rounded-lg border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] p-4 text-left transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)] hover:bg-[color:var(--detail-surface,#F7FBFF)]">
                 <div className="flex items-start gap-2.5">
                   <span className="flex size-7 flex-shrink-0 items-center justify-center rounded bg-[color:var(--detail-pill-bg,#EBF5FF)] text-[color:var(--detail-accent,#3D8BD0)]"><Sparkles size={14} /></span>
                   <div className="min-w-0">
@@ -734,7 +734,7 @@ export function DeploymentPolicyEditor({ policy, onClose, onSaved }: { policy?: 
               </button>
             ))}
             <button type="button" onClick={() => setPreset('blank')}
-              className="col-span-2 flex items-center justify-center gap-2 rounded-lg border border-dashed border-[color:var(--detail-border,#CBD5E1)] py-4 text-[13px] font-medium text-[color:var(--detail-text-secondary,#475569)] transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)] hover:text-[color:var(--detail-accent,#3D8BD0)]">
+              className="col-span-2 flex items-center justify-center gap-2 rounded-lg border border-dashed border-[color:var(--default-button-border,#CBD5E1)] py-4 text-[13px] font-medium text-[color:var(--detail-text-secondary,#475569)] transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)] hover:text-[color:var(--detail-accent,#3D8BD0)]">
               <Plus size={15} />Start from scratch
             </button>
           </div>

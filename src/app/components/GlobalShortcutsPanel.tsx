@@ -52,7 +52,7 @@ const POLICY_LINKS = [
 
 function Kbd({ children, hit }: { children: string; hit?: boolean }) {
   return (
-    <kbd className={`inline-flex h-[22px] min-w-[22px] items-center justify-center rounded-[5px] border px-1.5 font-sans text-[11px] font-medium shadow-[0_1px_0_#E2E8F0] ${
+    <kbd className={`inline-flex h-[22px] min-w-[22px] items-center justify-center rounded-[5px] border px-1.5 font-sans text-[11px] font-medium shadow-[0_1px_0_var(--detail-border-soft,#E2E8F0)] ${
       hit ? 'border-[color:var(--yellow-40,#F5C26B)] bg-[color:var(--detail-tag-warning-bg,#FEF0C7)] text-[color:var(--page-text-color,#1E293B)]' : 'border-[color:var(--detail-border,#E2E8F0)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text,#364658)]'
     }`}>
       {children}
@@ -359,7 +359,7 @@ function NotionView({ modules, hereIds, focusedId, rank, ui, onUi, onClose }: {
 
           <div className="ml-auto flex-shrink-0">
             {searchOpen ? (
-              <label className="flex h-9 w-[260px] items-center gap-2 rounded-md bg-[color:var(--detail-surface,#F5F7FA)] px-2.5 focus-within:ring-1 focus-within:ring-[color:var(--detail-accent,#3D8BD0)]">
+              <label className="flex h-9 w-[260px] items-center gap-2 rounded-md bg-[color:var(--detail-surface,#F5F7FA)] px-2.5 focus-within:ring-1 focus-within:ring-[color:var(--focus-color,#3D8BD0)]">
                 <Search size={15} className="flex-shrink-0 text-[color:var(--detail-text-muted,#7B8FA5)]" />
                 <input ref={inputRef} value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search…"
                   className="min-w-0 flex-1 bg-transparent text-[13px] text-[color:var(--page-text-color,#1E293B)] outline-none placeholder:text-[color:var(--detail-text-faint,#9CA3AF)]" />
@@ -537,7 +537,7 @@ export function GlobalShortcutsPanel({ page }: { page: Page }) {
               <p className="mt-0.5 truncate text-[11.5px] text-[color:var(--detail-text-muted,#7B8FA5)]">Press <Kbd>?</Kbd> anywhere to open or close. Keys don’t fire while you type in a field.</p>
             </div>
           </div>
-          <label className="ml-auto flex h-8 w-[280px] flex-shrink items-center gap-2 rounded border border-[color:var(--detail-border,#DFE5ED)] px-2.5 focus-within:border-[color:var(--detail-accent,#3D8BD0)]">
+          <label className="ml-auto flex h-8 w-[280px] flex-shrink items-center gap-2 rounded border border-[color:var(--detail-border,#DFE5ED)] px-2.5 focus-within:border-[color:var(--focus-color,#3D8BD0)]">
             <Search size={14} className="flex-shrink-0 text-[color:var(--detail-text-faint,#9CA3AF)]" />
             <input
               ref={searchRef}

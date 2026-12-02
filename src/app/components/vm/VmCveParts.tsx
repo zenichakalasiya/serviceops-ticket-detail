@@ -51,7 +51,7 @@ export function RiskIndicators({ c, panel }: { c: VmCve; /** the right panel's s
   type Item = { key: string; icon: React.ReactNode; title: string; sub: string; n?: number; bd: string; bg: string; chip: string; fg: string; expand?: boolean };
   const items: Item[] = [
     ...(exploited ? [{ key: 'ex', icon: <AlertTriangle size={15} />, title: 'Actively exploited', sub: c.kev ? `CISA KEV${c.kevAdded ? ` · listed ${fmtDay(c.kevAdded)}` : ''}` : 'Reported by Microsoft', bd: 'var(--red-20,#FECDCA)', bg: 'var(--detail-tag-danger-bg,#FEF3F2)', chip: 'var(--red-10,#FEE4E2)', fg: 'var(--detail-tag-danger-text,#D92D20)' }] : []),
-    ...(c.ransom ? [{ key: 'rw', icon: <Skull size={15} />, title: 'Used in ransomware campaigns', sub: 'CISA KEV', bd: 'var(--yellow-30,#FEDF89)', bg: 'var(--detail-tag-warning-bg,#FFFAEB)', chip: 'var(--detail-tag-warning-bg,#FEF0C7)', fg: 'var(--orange-65,#DC6803)' }] : []),
+    ...(c.ransom ? [{ key: 'rw', icon: <Skull size={15} />, title: 'Used in ransomware campaigns', sub: 'CISA KEV', bd: 'var(--yellow-30,#FEDF89)', bg: 'var(--detail-tag-warning-bg,#FFFAEB)', chip: 'var(--detail-tag-warning-bg,#FEF0C7)', fg: 'var(--detail-tag-warning-text,#DC6803)' }] : []),
     ...(xpN ? [{ key: 'xp', icon: <Bug size={15} />, title: 'Known exploits', n: xpN, sub: 'Metasploit, Exploit-DB', bd: 'var(--indigo-20,#D9D6FE)', bg: 'var(--detail-pill-bg,#F4F3FF)', chip: '#EBE9FE', fg: 'var(--purple-70,#6938EF)', expand: xs.length > 0 }] : []),
   ];
   const list = open && xs.length > 0 && <div className="mt-2 rounded-lg border border-[color:var(--border-color-hover,#D9D6FE)] bg-[color:var(--detail-pill-bg,#F4F3FF)] px-4 py-3"><ExploitList xs={xs} /></div>;
@@ -245,7 +245,7 @@ export function EpssCard({ c, noInfo }: { c: VmCve; /** no ⓘ beside the title 
           <span className="absolute -left-11 top-0 w-9 -translate-y-1/2 text-left text-[10px] text-[color:var(--detail-text-faint,#94A3B8)]">{pc(top)}</span>
           <span className="absolute -left-11 top-full w-9 -translate-y-1/2 text-left text-[10px] text-[color:var(--detail-text-faint,#94A3B8)]">{pc(bot)}</span>
           <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" className="absolute inset-0 size-full overflow-visible" aria-hidden="true">
-            <line x1="0" x2={W} y1={H / 2} y2={H / 2} stroke="#E5E7EB" strokeDasharray="3 3" vectorEffect="non-scaling-stroke" />
+            <line x1="0" x2={W} y1={H / 2} y2={H / 2} stroke="var(--detail-border-soft,#E5E7EB)" strokeDasharray="3 3" vectorEffect="non-scaling-stroke" />
             <path d={`${line}L${W},${H}L0,${H}Z`} fill="var(--blue-50,#3D8BD0)" opacity="0.1" />
             <path d={line} fill="none" stroke="var(--blue-50,#3D8BD0)" strokeWidth="2" vectorEffect="non-scaling-stroke" strokeLinejoin="round" />
           </svg>
@@ -343,7 +343,7 @@ export function CvssCard({ c, noInfo }: { c: VmCve; /** no ⓘ beside the title 
   const picker = vers.length < 2 ? <span className="text-[12px] text-[color:var(--detail-text-secondary,#64748B)]">CVSS {cur.ver}</span> : (
     <Popover open={verOpen} onOpenChange={setVerOpen}>
       <PopoverTrigger asChild>
-        <button type="button" aria-label="Choose the CVSS version" className={`-my-1 flex h-7 items-center gap-1 rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] pl-2.5 pr-1.5 text-[12px] font-medium text-[color:var(--detail-text,#364658)] transition-colors hover:border-[color:var(--border-color-hover,#B6C0CC)] ${verOpen ? 'border-[color:var(--border-color-hover,#B6C0CC)]' : ''}`}>CVSS {cur.ver}<ChevronDown size={14} className={`text-[color:var(--detail-text-muted,#7B8FA5)] ${verOpen ? 'rotate-180' : ''}`} /></button>
+        <button type="button" aria-label="Choose the CVSS version" className={`-my-1 flex h-7 items-center gap-1 rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] pl-2.5 pr-1.5 text-[12px] font-medium text-[color:var(--default-button-text,#364658)] transition-colors hover:border-[color:var(--border-color-hover,#B6C0CC)] ${verOpen ? 'border-[color:var(--border-color-hover,#B6C0CC)]' : ''}`}>CVSS {cur.ver}<ChevronDown size={14} className={`text-[color:var(--detail-text-muted,#7B8FA5)] ${verOpen ? 'rotate-180' : ''}`} /></button>
       </PopoverTrigger>
       <PopoverContent align="end" sideOffset={6} className="z-[10200] w-[200px] p-1">
         {vers.map((x, i) => (

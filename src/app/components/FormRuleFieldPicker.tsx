@@ -34,7 +34,7 @@ const BIG_H = 500;
 const CHIPS = 5;
 
 const ROW = 'flex h-8 w-full flex-shrink-0 items-center rounded-md px-1.5 text-left text-[12px] text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F4F6FA)]';
-const ICON_BTN = 'flex size-7 flex-shrink-0 items-center justify-center rounded-[5px] border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text-secondary,#64748B)] transition-colors hover:bg-[color:var(--detail-surface,#F4F6FA)] disabled:cursor-not-allowed disabled:opacity-50';
+const ICON_BTN = 'flex size-7 flex-shrink-0 items-center justify-center rounded-[5px] border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text-secondary,#64748B)] transition-colors hover:bg-[color:var(--detail-surface,#F4F6FA)] disabled:cursor-not-allowed disabled:opacity-50';
 const COUNT = 'text-[11px] font-medium text-[color:var(--detail-text-muted,#7D95AF)]';
 
 export function FieldPicker({ value, options, onChange, placeholder = 'Fields', invalid = false, title = 'Select fields' }: {
@@ -108,7 +108,7 @@ export function FieldPicker({ value, options, onChange, placeholder = 'Fields', 
   /* ── the trigger: the rule row's own field (first choice + "+N") ── */
   const trigger = (
     <button ref={btn} type="button" onClick={() => setView((v) => (v === 'closed' ? 'menu' : 'closed'))}
-      className={`flex h-[30px] w-full min-w-0 items-center gap-1 rounded-md border bg-[color:var(--page-background-color,#fff)] px-2 text-left text-[12px] font-medium transition-colors ${invalid ? 'border-[color:var(--red-50,#F25C4E)]' : open ? 'border-[color:var(--detail-accent,#3D8BD0)] ring-1 ring-[color:var(--detail-accent,#3D8BD0)]' : 'border-[color:var(--detail-border,#DFE5ED)] hover:border-[color:var(--detail-border,#CBD5E1)]'}`}>
+      className={`flex h-[30px] w-full min-w-0 items-center gap-1 rounded-md border bg-[color:var(--page-background-color,#fff)] px-2 text-left text-[12px] font-medium transition-colors ${invalid ? 'border-[color:var(--red-50,#F25C4E)]' : open ? 'border-[color:var(--detail-accent,#3D8BD0)] ring-1 ring-[color:var(--detail-accent,#3D8BD0)]' : 'border-[color:var(--default-button-border,#DFE5ED)] hover:border-[color:var(--default-button-border,#CBD5E1)]'}`}>
       {chosen[0] ? (
         <span className="flex min-w-0 flex-1 items-center gap-2">
           <span className="truncate text-[color:var(--detail-text,#364658)]">{chosen[0].label}</span>
@@ -130,7 +130,7 @@ export function FieldPicker({ value, options, onChange, placeholder = 'Fields', 
         <div className="relative min-w-0 flex-1">
           <Search size={12} className="absolute left-2.5 top-1/2 -translate-y-1/2 text-[color:var(--detail-text-muted,#7B8FA5)]" />
           <input autoFocus value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search"
-            className="h-7 w-full rounded-[5px] border border-[color:var(--detail-border,#DFE5ED)] pl-7 pr-2 text-[12px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-muted,#7B8FA5)] focus:border-[color:var(--detail-accent,#3D8BD0)] focus:outline-none" />
+            className="h-7 w-full rounded-[5px] border border-[color:var(--field-border-color,#DFE5ED)] pl-7 pr-2 text-[12px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-muted,#7B8FA5)] focus:border-[color:var(--focus-color,#3D8BD0)] focus:outline-none" />
         </div>
         <button type="button" onClick={expand} title="Expand" aria-label="Expand" className={ICON_BTN}><Expand size={15} /></button>
       </div>
@@ -146,7 +146,7 @@ export function FieldPicker({ value, options, onChange, placeholder = 'Fields', 
           ))}
           {chosen.length > CHIPS && (
             <button type="button" onClick={expand} title="See every selected field"
-              className="rounded-md border-[0.5px] border-[color:var(--detail-border,#E2E5ED)] bg-[color:var(--neutral-lighter,#E2E5ED)] px-1 py-0.5 text-[11px] text-[color:var(--page-text-color,#202A35)] hover:bg-[color:var(--border-color-hover,#D5DAE4)]">+{chosen.length - CHIPS}</button>
+              className="rounded-md border-[0.5px] border-[color:var(--default-button-border,#E2E5ED)] bg-[color:var(--neutral-lighter,#E2E5ED)] px-1 py-0.5 text-[11px] text-[color:var(--page-text-color,#202A35)] hover:bg-[color:var(--border-color-hover,#D5DAE4)]">+{chosen.length - CHIPS}</button>
           )}
         </div>
       )}
@@ -189,9 +189,9 @@ export function FieldPicker({ value, options, onChange, placeholder = 'Fields', 
       <div className="flex min-h-0 flex-1">
         {/* available */}
         <div className="flex min-w-0 flex-1 flex-col gap-3 border-r border-[color:var(--detail-border,#DFE5ED)] pt-3">
-          <div className="relative mx-3 flex h-[30px] flex-shrink-0 items-stretch rounded-[7px] border border-[color:var(--detail-border,#E2E8F0)] bg-[color:var(--page-background-color,#fff)] focus-within:border-[color:var(--detail-accent,#3D8BD0)]">
+          <div className="relative mx-3 flex h-[30px] flex-shrink-0 items-stretch rounded-[7px] border border-[color:var(--detail-border,#E2E8F0)] bg-[color:var(--page-background-color,#fff)] focus-within:border-[color:var(--focus-color,#3D8BD0)]">
             <button type="button" onClick={() => setModeOpen((o) => !o)}
-              className="flex flex-shrink-0 items-center gap-1 rounded-l-[6px] border-r border-[color:var(--detail-border,#DFE5ED)] pl-2 pr-1.5 text-[11px] text-[color:var(--page-text-color,#18181B)] hover:bg-[color:var(--detail-surface,#F8FAFC)]">
+              className="flex flex-shrink-0 items-center gap-1 rounded-l-[6px] border-r border-[color:var(--default-button-border,#DFE5ED)] pl-2 pr-1.5 text-[11px] text-[color:var(--page-text-color,#18181B)] hover:bg-[color:var(--detail-surface,#F8FAFC)]">
               {matchLabel(mode)} <ChevronDown size={12} className="text-[color:var(--detail-text-muted,#7B8FA5)]" />
             </button>
             <input autoFocus value={kw} onChange={(e) => setKw(e.target.value)} placeholder="Search by keyword"
@@ -227,7 +227,7 @@ export function FieldPicker({ value, options, onChange, placeholder = 'Fields', 
             <div className="relative min-w-0 flex-1">
               <Search size={13} className="absolute left-2 top-1/2 -translate-y-1/2 text-[color:var(--detail-text-faint,#94A3B8)]" />
               <input value={selQ} onChange={(e) => setSelQ(e.target.value)} placeholder="Search your selection"
-                className="h-[30px] w-full rounded-[7px] border border-[color:var(--detail-border,#E2E8F0)] pl-7 pr-2 text-[11px] text-[color:var(--page-text-color,#18181B)] placeholder:text-[color:var(--detail-text-faint,#94A3B8)] focus:border-[color:var(--detail-accent,#3D8BD0)] focus:outline-none" />
+                className="h-[30px] w-full rounded-[7px] border border-[color:var(--field-border-color,#E2E8F0)] pl-7 pr-2 text-[11px] text-[color:var(--page-text-color,#18181B)] placeholder:text-[color:var(--detail-text-faint,#94A3B8)] focus:border-[color:var(--focus-color,#3D8BD0)] focus:outline-none" />
             </div>
             <button type="button" onClick={download} disabled={draft.length === 0} title="Download the selected fields (CSV)" aria-label="Download the selected fields" className={ICON_BTN}><Download size={15} /></button>
           </div>
@@ -253,7 +253,7 @@ export function FieldPicker({ value, options, onChange, placeholder = 'Fields', 
 
       <div className="flex flex-shrink-0 items-center justify-end gap-2 border-t border-[color:var(--detail-border,#DFE5ED)] px-3 py-3">
         <button type="button" onClick={() => setView('closed')}
-          className="h-[30px] rounded-md border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-3 text-[12px] font-medium text-[color:var(--detail-text-muted,#7B8FA5)] transition-colors hover:bg-[color:var(--detail-surface,#F8FAFC)] hover:text-[color:var(--detail-text,#364658)]">Cancel</button>
+          className="h-[30px] rounded-md border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-3 text-[12px] font-medium text-[color:var(--detail-text-muted,#7B8FA5)] transition-colors hover:bg-[color:var(--detail-surface,#F8FAFC)] hover:text-[color:var(--detail-text,#364658)]">Cancel</button>
         <button type="button" disabled={!changed} onClick={() => { onChange(draft); setView('closed'); }}
           className="h-[30px] rounded-md bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] px-3 text-[12px] font-medium text-[color:var(--on-fill,#fff)] transition-colors hover:bg-[color:var(--primary-button-hover-bg,#3378B8)] hover:[--on-fill:var(--primary-button-text,#fff)] disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-[color:var(--primary-button-hover-bg,#3D8BD0)] disabled:hover:[--on-fill:var(--primary-button-text,#fff)]">Apply Fields</button>
       </div>

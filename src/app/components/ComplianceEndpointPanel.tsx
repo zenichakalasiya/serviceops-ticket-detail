@@ -260,14 +260,14 @@ export function ExportButton({ title = 'Export', onExport, className = '', forma
                 <label className="mb-1.5 block text-[13px] text-[color:var(--detail-text-muted,#7B8FA5)]">Attachment Password <span className="text-[color:var(--red-60,#EF4444)]">*</span></label>
                 <div className="relative">
                   <Lock size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-[color:var(--detail-text-faint,#9CA3AF)]" />
-                  <input type={showPw ? 'text' : 'password'} value={password} onChange={(e) => setPassword(e.target.value)} placeholder="Attachment Password" className="w-full rounded border border-[color:var(--detail-border,#DFE5ED)] py-2 pl-9 pr-9 text-[13px] text-[color:var(--detail-text,#364658)] outline-none placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:border-[color:var(--detail-accent,#3D8BD0)] focus:ring-1 focus:ring-[color:var(--detail-accent,#3D8BD0)]" />
+                  <input type={showPw ? 'text' : 'password'} value={password} onChange={(e) => setPassword(e.target.value)} placeholder="Attachment Password" className="w-full rounded border border-[color:var(--field-border-color,#DFE5ED)] py-2 pl-9 pr-9 text-[13px] text-[color:var(--detail-text,#364658)] outline-none placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:border-[color:var(--focus-color,#3D8BD0)] focus:ring-1 focus:ring-[color:var(--focus-color,#3D8BD0)]" />
                   <button type="button" onClick={() => setShowPw((v) => !v)} className="absolute right-3 top-1/2 -translate-y-1/2 text-[color:var(--detail-text-faint,#9CA3AF)] hover:text-[color:var(--detail-text,#364658)]">{showPw ? <EyeOff size={14} /> : <Eye size={14} />}</button>
                 </div>
               </div>
             )}
             <div className="mt-4 flex items-center justify-end gap-2 border-t border-[color:var(--detail-border-soft,#F0F1F3)] pt-3">
               <button type="button" onClick={run} className="rounded bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] px-3 py-1.5 text-[13px] font-medium text-[color:var(--on-fill,#fff)] transition-colors hover:bg-[color:var(--primary-button-hover-bg,#2F7AB8)] hover:[--on-fill:var(--primary-button-text,#fff)]">{word}</button>
-              <button type="button" onClick={() => setOpen(false)} className="rounded border border-[color:var(--detail-border,#DFE5ED)] px-3 py-1.5 text-[13px] font-medium text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]">Cancel</button>
+              <button type="button" onClick={() => setOpen(false)} className="rounded border border-[color:var(--default-button-border,#DFE5ED)] px-3 py-1.5 text-[13px] font-medium text-[color:var(--default-button-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]">Cancel</button>
             </div>
           </div>
         </>
@@ -463,7 +463,7 @@ export function ComplianceEndpointPanel({ endpointId, ruleId, policyId, onClose,
                           return (
                             <button key={sv} type="button" aria-pressed={bdSev === sv} disabled={!n && bdSev !== sv} onClick={() => setBdSev((x) => (x === sv ? null : sv))}
                               title={bdSev === sv ? 'Show all rules' : n ? `Show only the ${sv} rules that failed` : `No ${sv} rules failed`}
-                              className={'mr-1.5 inline-flex h-7 items-center gap-1.5 whitespace-nowrap rounded border px-2 text-[13px] transition-colors disabled:cursor-default ' + (bdSev === sv ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--detail-pill-bg,#EBF5FF)]' : n ? 'border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] hover:border-[color:var(--detail-accent,#3D8BD0)] hover:bg-[color:var(--detail-surface,#F5F9FE)]' : 'border-transparent opacity-60')}>
+                              className={'mr-1.5 inline-flex h-7 items-center gap-1.5 whitespace-nowrap rounded border px-2 text-[13px] transition-colors disabled:cursor-default ' + (bdSev === sv ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--detail-pill-bg,#EBF5FF)]' : n ? 'border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] hover:border-[color:var(--detail-accent,#3D8BD0)] hover:bg-[color:var(--detail-surface,#F5F9FE)]' : 'border-transparent opacity-60')}>
                               <span className="size-2 flex-shrink-0 rounded-full" style={{ backgroundColor: SEVERITY_PILL[sv].bar }} />
                               <span className="text-[color:var(--detail-text-muted,#7B8FA5)]">{sv}</span>
                               <span className="font-semibold tabular-nums" style={{ color: n ? SEVERITY_PILL[sv].text : 'var(--detail-text-faint,#94A3B8)' }}>{n}</span>
@@ -483,7 +483,7 @@ export function ComplianceEndpointPanel({ endpointId, ruleId, policyId, onClose,
                         <Tooltip delayDuration={0}>
                           <TooltipTrigger asChild>
                             <button type="button" aria-label="Search rules" onClick={() => setBdSearchOpen(true)}
-                              className="ml-auto flex size-8 flex-shrink-0 items-center justify-center rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text-secondary,#64748B)] transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)] hover:text-[color:var(--detail-accent,#3D8BD0)]"><Search size={15} /></button>
+                              className="ml-auto flex size-8 flex-shrink-0 items-center justify-center rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text-secondary,#64748B)] transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)] hover:text-[color:var(--detail-accent,#3D8BD0)]"><Search size={15} /></button>
                           </TooltipTrigger>
                           <TooltipContent>Search rules</TooltipContent>
                         </Tooltip>
@@ -492,7 +492,7 @@ export function ComplianceEndpointPanel({ endpointId, ruleId, policyId, onClose,
                         <Tooltip delayDuration={0}>
                           <TooltipTrigger asChild>
                             <button type="button" aria-label={bdExp.allOpen ? 'Collapse all' : 'Expand all'} onClick={bdExp.toggle}
-                              className="flex size-8 flex-shrink-0 items-center justify-center rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text-secondary,#64748B)] transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)] hover:text-[color:var(--detail-accent,#3D8BD0)]">
+                              className="flex size-8 flex-shrink-0 items-center justify-center rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text-secondary,#64748B)] transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)] hover:text-[color:var(--detail-accent,#3D8BD0)]">
                               {bdExp.allOpen ? <ChevronsDownUp size={15} /> : <ChevronsUpDown size={15} />}
                             </button>
                           </TooltipTrigger>
@@ -1063,7 +1063,7 @@ function ExceptionForm({ policy, endpoint, rule, onCancel, onDone }: {
         </div>
       </div>
       <div className="flex flex-shrink-0 justify-end gap-2 border-t border-[color:var(--detail-border,#DFE5ED)] px-5 py-3">
-        <button type="button" onClick={onCancel} className="h-8 rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-4 text-[13px] font-medium text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F9FAFB)]">Cancel</button>
+        <button type="button" onClick={onCancel} className="h-8 rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-4 text-[13px] font-medium text-[color:var(--default-button-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F9FAFB)]">Cancel</button>
         <button type="button" onClick={submit} className="h-8 rounded bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] px-4 text-[13px] font-medium text-[color:var(--on-fill,#fff)] transition-colors hover:bg-[color:var(--primary-button-hover-bg,#3478B5)] hover:[--on-fill:var(--primary-button-text,#fff)]">Request</button>
       </div>
     </div>

@@ -351,7 +351,7 @@ export function KnowledgeArticleContent({ articleId, title, centered = false, ma
                     <TooltipTrigger asChild>
                       <button
                         onClick={() => window.print()}
-                        className="inline-flex h-8 w-8 items-center justify-center rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]"
+                        className="inline-flex h-8 w-8 items-center justify-center rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]"
                       >
                         <Printer size={16} className="text-[color:var(--detail-text-secondary,#6b7280)]" />
                       </button>
@@ -371,7 +371,7 @@ export function KnowledgeArticleContent({ articleId, title, centered = false, ma
         {review?.assigned && (
           review.count === 0 ? (
             <div className="mb-8 flex flex-wrap items-center gap-3 rounded-lg border border-[color:var(--yellow-20,#F0DDB4)] bg-[color:var(--detail-tag-warning-bg,#FFFBF2)] px-4 py-3">
-              <span className="flex size-9 flex-shrink-0 items-center justify-center rounded-lg bg-[color:var(--detail-tag-warning-bg,#FCEFD5)] text-[color:var(--orange-80,#B4690E)]">
+              <span className="flex size-9 flex-shrink-0 items-center justify-center rounded-lg bg-[color:var(--detail-tag-warning-bg,#FCEFD5)] text-[color:var(--detail-tag-warning-text,#B4690E)]">
                 <ClipboardCheck size={18} />
               </span>
               <div className="min-w-0 flex-1">
@@ -395,7 +395,7 @@ export function KnowledgeArticleContent({ articleId, title, centered = false, ma
             /* Done — confirm it and get out of the way, but keep a route back to the thread. */
             <button
               onClick={review.onOpen}
-              className="mb-8 flex w-full flex-wrap items-center gap-3 rounded-lg border border-[color:var(--detail-border,#BFE3D1)] bg-[color:var(--detail-tag-success-bg,#F2FBF6)] px-4 py-3 text-left transition-colors hover:border-[color:var(--green-50,#12B76A)]"
+              className="mb-8 flex w-full flex-wrap items-center gap-3 rounded-lg border border-[color:var(--default-button-border,#BFE3D1)] bg-[color:var(--detail-tag-success-bg,#F2FBF6)] px-4 py-3 text-left transition-colors hover:border-[color:var(--green-50,#12B76A)]"
             >
               <span className="flex size-9 flex-shrink-0 items-center justify-center rounded-lg bg-[color:var(--detail-tag-success-bg,#DCF5E7)] text-[color:var(--detail-tag-success-text,#067647)]">
                 <CheckCircle size={18} />
@@ -468,7 +468,7 @@ export function KnowledgeArticleContent({ articleId, title, centered = false, ma
                 <figure key={i} className="mb-5 mt-1">
                   <button
                     onClick={() => setLightbox({ caption: b.caption, art: b.art })}
-                    className="group relative block w-full overflow-hidden rounded-lg border border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--detail-surface,#F8FAFC)] transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)]"
+                    className="group relative block w-full overflow-hidden rounded-lg border border-[color:var(--default-button-border,#E5E7EB)] bg-[color:var(--detail-surface,#F8FAFC)] transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)]"
                     aria-label="Open image"
                   >
                     <ScreenshotArt variant={b.art ?? 'client'} />
@@ -517,7 +517,7 @@ export function KnowledgeArticleContent({ articleId, title, centered = false, ma
               className={`inline-flex items-center gap-1.5 rounded border px-3.5 py-2 text-[13px] font-medium transition-colors ${
                 vote === 'up'
                   ? 'border-[color:var(--green-50,#12B76A)] bg-[color:var(--detail-tag-success-bg,#ECFDF3)] text-[color:var(--detail-tag-success-text,#067647)]'
-                  : 'border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text,#364658)] hover:border-[color:var(--green-50,#12B76A)] hover:bg-[color:var(--detail-tag-success-bg,#ECFDF3)] hover:text-[color:var(--detail-tag-success-text,#067647)]'
+                  : 'border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--default-button-text,#364658)] hover:border-[color:var(--green-50,#12B76A)] hover:bg-[color:var(--detail-tag-success-bg,#ECFDF3)] hover:text-[color:var(--detail-tag-success-text,#067647)]'
               }`}
             >
               <ThumbsUp size={15} />
@@ -528,7 +528,7 @@ export function KnowledgeArticleContent({ articleId, title, centered = false, ma
               className={`inline-flex items-center gap-1.5 rounded border px-3.5 py-2 text-[13px] font-medium transition-colors ${
                 vote === 'down'
                   ? 'border-[color:var(--red-60,#F04438)] bg-[color:var(--detail-tag-danger-bg,#FEF3F2)] text-[color:var(--detail-tag-danger-text,#B42318)]'
-                  : 'border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text,#364658)] hover:border-[color:var(--red-60,#F04438)] hover:bg-[color:var(--detail-tag-danger-bg,#FEF3F2)] hover:text-[color:var(--detail-tag-danger-text,#B42318)]'
+                  : 'border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--default-button-text,#364658)] hover:border-[color:var(--red-60,#F04438)] hover:bg-[color:var(--detail-tag-danger-bg,#FEF3F2)] hover:text-[color:var(--detail-tag-danger-text,#B42318)]'
               }`}
             >
               <ThumbsDown size={15} />

@@ -694,7 +694,7 @@ export function TicketListPage({ onNavigate }: { onNavigate?: (page: string) => 
                           setJumpOpen((v) => !v);
                           setJumpQuery('');
                         }}
-                        className="inline-flex h-7 items-center gap-1.5 rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-2.5 text-[12px] font-medium text-[color:var(--detail-text,#364658)] transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)] hover:bg-[color:var(--detail-surface,#F5FAFF)]"
+                        className="inline-flex h-7 items-center gap-1.5 rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-2.5 text-[12px] font-medium text-[color:var(--default-button-text,#364658)] transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)] hover:bg-[color:var(--detail-surface,#F5FAFF)]"
                       >
                         Jump to group
                         <ChevronUp size={13} className={`text-[color:var(--detail-text-faint,#9CA3AF)] transition-transform ${jumpOpen ? 'rotate-180' : ''}`} />
@@ -711,7 +711,7 @@ export function TicketListPage({ onNavigate }: { onNavigate?: (page: string) => 
                               }}
                               onBlur={() => setJumpOpen(false)}
                               placeholder={'Search ' + footerGroup.label.toLowerCase() + '...'}
-                              className="h-8 w-full rounded border border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--detail-surface,#F9FAFB)] px-2.5 text-[12px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:border-[color:var(--detail-accent,#3D8BD0)] focus:bg-[color:var(--page-background-color,#fff)] focus:outline-none"
+                              className="h-8 w-full rounded border border-[color:var(--field-border-color,#E5E7EB)] bg-[color:var(--detail-surface,#F9FAFB)] px-2.5 text-[12px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:border-[color:var(--focus-color,#3D8BD0)] focus:bg-[color:var(--page-background-color,#fff)] focus:outline-none"
                             />
                           </div>
                           {/* onMouseDown beats the input blur so the pick lands. */}

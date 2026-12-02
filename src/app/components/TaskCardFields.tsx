@@ -282,14 +282,14 @@ export function TaskCardFields({ task, statusColors, priorityColors, onUpdateTas
                     value={assigneeSearchQuery}
                     onChange={(e) => setAssigneeSearchQuery(e.target.value)}
                     onClick={(e) => e.stopPropagation()}
-                    className="w-full pl-9 pr-3 py-1.5 text-[13px] text-[color:var(--detail-text,#364658)] bg-[color:var(--detail-surface,#F9FAFB)] border border-[color:var(--detail-border,#E5E7EB)] rounded placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:outline-none focus:ring-2 focus:ring-[color:var(--detail-accent,#3D8BD0)] focus:border-transparent"
+                    className="w-full pl-9 pr-3 py-1.5 text-[13px] text-[color:var(--detail-text,#364658)] bg-[color:var(--detail-surface,#F9FAFB)] border border-[color:var(--field-border-color,#E5E7EB)] rounded placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:outline-none focus:ring-2 focus:ring-[color:var(--focus-color,#3D8BD0)] focus:border-transparent"
                   />
                 </div>
               </div>
               
               {/* Unassigned Option */}
               <button
-                className="w-full flex items-center justify-between px-4 py-2.5 hover:bg-[color:var(--detail-surface,#F9FAFB)] text-left transition-colors border-b border-[color:var(--detail-border,#E5E7EB)]"
+                className="w-full flex items-center justify-between px-4 py-2.5 hover:bg-[color:var(--detail-surface,#F9FAFB)] text-left transition-colors border-b border-[color:var(--default-button-border,#E5E7EB)]"
                 onClick={(e) => {
                   e.stopPropagation();
                   onUpdateTask({ ...task, assignee: 'Unassigned' });

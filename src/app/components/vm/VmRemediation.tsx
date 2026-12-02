@@ -98,12 +98,12 @@ export function FixAction({ fix, endpointId: epArg, after, onWorkload, picked }:
   if (kind === 'manual') {
     return (
       <button type="button" title="Manual patch: remediation steps" onClick={(e) => { e.stopPropagation(); openVmFix({ kind: 'manual', fixId: fix.id, endpointId }); }}
-        className={`${base} border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text,#364658)] hover:border-[color:var(--detail-accent,#3D8BD0)] hover:text-[color:var(--detail-accent,#3D8BD0)]`}><Hand size={13} />Manual Patch</button>
+        className={`${base} border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--default-button-text,#364658)] hover:border-[color:var(--detail-accent,#3D8BD0)] hover:text-[color:var(--detail-accent,#3D8BD0)]`}><Hand size={13} />Manual Patch</button>
     );
   }
   return (
     <button type="button" disabled={picked} title={picked ? 'Selected: deploy it with the Deploy Patch button at the top right' : 'Create a patch deployment for this fix (opens Patch Deployments)'} onClick={(e) => { e.stopPropagation(); if (!picked) deployPatches([fix], epArg); }}
-      className={`${base} border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text,#364658)] enabled:hover:border-[color:var(--detail-accent,#3D8BD0)] enabled:hover:text-[color:var(--detail-accent,#3D8BD0)] disabled:cursor-not-allowed disabled:opacity-45`}><Wrench size={13} />Deploy Patch</button>
+      className={`${base} border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--default-button-text,#364658)] enabled:hover:border-[color:var(--detail-accent,#3D8BD0)] enabled:hover:text-[color:var(--detail-accent,#3D8BD0)] disabled:cursor-not-allowed disabled:opacity-45`}><Wrench size={13} />Deploy Patch</button>
   );
 }
 
@@ -221,18 +221,18 @@ const TONE: Record<DepTone, string> = {
 export function RemediationArt() {
   return (
     <svg width="208" height="112" viewBox="0 0 208 112" fill="none" aria-hidden="true">
-      <ellipse cx="104" cy="100" rx="84" ry="6" fill="#F1F5F9" />
+      <ellipse cx="104" cy="100" rx="84" ry="6" fill="var(--detail-border-soft,#F1F5F9)" />
       {/* the patch */}
-      <rect x="14" y="34" width="52" height="44" rx="6" fill="#fff" stroke="#CBD5E1" strokeWidth="1.5" />
-      <path d="M14 48h52" stroke="#CBD5E1" strokeWidth="1.5" />
-      <rect x="22" y="56" width="26" height="4" rx="2" fill="#DFE5ED" /><rect x="22" y="64" width="18" height="4" rx="2" fill="#EEF2F6" />
+      <rect x="14" y="34" width="52" height="44" rx="6" fill="#fff" stroke="var(--border-color-hover,#CBD5E1)" strokeWidth="1.5" />
+      <path d="M14 48h52" stroke="var(--border-color-hover,#CBD5E1)" strokeWidth="1.5" />
+      <rect x="22" y="56" width="26" height="4" rx="2" fill="var(--detail-border-soft,#DFE5ED)" /><rect x="22" y="64" width="18" height="4" rx="2" fill="var(--detail-border-soft,#EEF2F6)" />
       <circle cx="22" cy="41" r="2" fill="var(--blue-50,#3D8BD0)" /><rect x="28" y="39.5" width="22" height="3" rx="1.5" fill="#BFDBF5" />
       {/* on its way */}
       <path d="M72 56h44" stroke="var(--blue-50,#3D8BD0)" strokeWidth="1.5" strokeDasharray="4 4" strokeLinecap="round" />
       <path d="M112 51l6 5-6 5" stroke="var(--blue-50,#3D8BD0)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
       {/* the endpoint */}
-      <rect x="124" y="28" width="68" height="46" rx="5" fill="#fff" stroke="#94A3B8" strokeWidth="1.5" />
-      <path d="M146 84h24M158 74v10" stroke="#94A3B8" strokeWidth="1.5" strokeLinecap="round" />
+      <rect x="124" y="28" width="68" height="46" rx="5" fill="#fff" stroke="var(--detail-text-faint,#94A3B8)" strokeWidth="1.5" />
+      <path d="M146 84h24M158 74v10" stroke="var(--detail-text-faint,#94A3B8)" strokeWidth="1.5" strokeLinecap="round" />
       {/* cleared */}
       <path d="M158 36l14 5v9c0 8-6 13-14 16-8-3-14-8-14-16v-9l14-5z" fill="var(--green-05,#ECFDF3)" stroke="var(--green-50,#22C55E)" strokeWidth="1.5" strokeLinejoin="round" />
       <path d="M152 51l4.5 4.5L165 47" stroke="var(--green-60,#16A34A)" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />

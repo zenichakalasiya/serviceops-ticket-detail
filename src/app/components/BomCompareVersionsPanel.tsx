@@ -13,9 +13,9 @@ import type { DetectedCve } from './DetectedCvesListPage';
  * diff), then Added / Updated / Removed / Unchanged as their own sections. */
 
 const KIND_META: Record<BomDiffEntry['kind'], { color: string; bg: string; text: string; Icon: typeof CirclePlus }> = {
-  Added: { color: 'var(--green-50,#22C55E)', bg: 'var(--detail-tag-success-bg,#ECFDF3)', text: 'var(--green-60,#22A06B)', Icon: CirclePlus },
-  Updated: { color: 'var(--yellow-60,#F59E0B)', bg: 'var(--detail-tag-warning-bg,#FEF7E6)', text: 'var(--orange-50,#D97706)', Icon: RefreshCw },
-  Removed: { color: 'var(--red-60,#EF4444)', bg: 'var(--detail-tag-danger-bg,#FEF3F2)', text: 'var(--detail-tag-danger-text,#DC2626)', Icon: CircleMinus },
+  Added: { color: 'var(--detail-tag-success-text,#22C55E)', bg: 'var(--detail-tag-success-bg,#ECFDF3)', text: 'var(--detail-tag-success-text,#22A06B)', Icon: CirclePlus },
+  Updated: { color: 'var(--detail-tag-warning-text,#F59E0B)', bg: 'var(--detail-tag-warning-bg,#FEF7E6)', text: 'var(--detail-tag-warning-text,#D97706)', Icon: RefreshCw },
+  Removed: { color: 'var(--detail-tag-danger-text,#EF4444)', bg: 'var(--detail-tag-danger-bg,#FEF3F2)', text: 'var(--detail-tag-danger-text,#DC2626)', Icon: CircleMinus },
   Unchanged: { color: '#94A3B8', bg: 'var(--detail-segment-active-bg,#F1F5F9)', text: 'var(--detail-text-secondary,#64748B)', Icon: CircleDashed },
 };
 
@@ -72,7 +72,7 @@ function VersionBox({
     <div className="relative w-[220px] flex-shrink-0">
       <button
         onClick={() => setOpen((v) => !v)}
-        className="inline-flex h-9 w-full items-center justify-between gap-2 rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-3 text-left text-[13px] transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)]"
+        className="inline-flex h-9 w-full items-center justify-between gap-2 rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-3 text-left text-[13px] transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)]"
       >
         <span className="truncate">{label(value)}</span>
         <ChevronDown size={15} className={`flex-shrink-0 text-[color:var(--detail-text-muted,#7B8FA5)] transition-transform ${open ? 'rotate-180' : ''}`} />
@@ -405,7 +405,7 @@ export function BomCompareVersionsPanel({
               key={t.key}
               onClick={() => setTab(t.key)}
               className={`flex items-center gap-1.5 whitespace-nowrap border-b-2 px-2 py-3 text-[14px] font-medium transition-colors ${
-                tab === t.key ? 'border-[color:var(--detail-accent,#3D8BD0)] text-[color:var(--detail-accent,#3D8BD0)]' : 'border-transparent text-[color:var(--detail-text-secondary,#6b7280)] hover:border-[color:var(--detail-border,#CBD5E1)] hover:bg-[color:var(--detail-surface,#F5F7FA)] hover:text-[color:var(--detail-text,#364658)]'
+                tab === t.key ? 'border-[color:var(--detail-accent,#3D8BD0)] text-[color:var(--detail-accent,#3D8BD0)]' : 'border-transparent text-[color:var(--detail-text-secondary,#6b7280)] hover:border-[color:var(--default-button-border,#CBD5E1)] hover:bg-[color:var(--detail-surface,#F5F7FA)] hover:text-[color:var(--detail-text,#364658)]'
               }`}
             >
               {t.key}
@@ -422,7 +422,7 @@ export function BomCompareVersionsPanel({
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search components..."
-              className="h-8 w-full rounded border border-[color:var(--detail-border,#d1d5db)] bg-[color:var(--page-background-color,#fff)] pl-3 pr-10 text-[13px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9ca3af)] focus:border-[color:var(--detail-accent,#3D8BD0)] focus:outline-none focus:ring-1 focus:ring-[color:var(--detail-accent,#3D8BD0)]"
+              className="h-8 w-full rounded border border-[color:var(--field-border-color,#d1d5db)] bg-[color:var(--page-background-color,#fff)] pl-3 pr-10 text-[13px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9ca3af)] focus:border-[color:var(--focus-color,#3D8BD0)] focus:outline-none focus:ring-1 focus:ring-[color:var(--focus-color,#3D8BD0)]"
             />
             {search ? (
               <button onClick={() => setSearch('')} className="absolute right-3 top-1/2 -translate-y-1/2 text-[color:var(--detail-text-faint,#9ca3af)] hover:text-[color:var(--detail-text,#364658)]"><X size={16} /></button>
@@ -437,7 +437,7 @@ export function BomCompareVersionsPanel({
               className={`flex h-8 items-center gap-1.5 rounded border px-2.5 transition-colors ${
                 activeFilters > 0 || showFilter
                   ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--detail-pill-bg,#EBF5FF)] text-[color:var(--detail-accent,#3D8BD0)]'
-                  : 'border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text-muted,#7B8FA5)] hover:bg-[color:var(--detail-surface,#F5F7FA)] hover:text-[color:var(--detail-text,#364658)]'
+                  : 'border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text-muted,#7B8FA5)] hover:bg-[color:var(--detail-surface,#F5F7FA)] hover:text-[color:var(--detail-text,#364658)]'
               }`}
             >
               <SlidersHorizontal size={16} />

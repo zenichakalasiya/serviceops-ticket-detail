@@ -80,7 +80,7 @@ export function DescriptionExpandModal({ isOpen, onClose, value, onChange }: Des
           </button>
           <button
             onClick={onClose}
-            className="px-4 py-1.5 border border-[color:var(--detail-border,#DFE5ED)] text-[color:var(--detail-text,#364658)] text-[13px] font-medium rounded hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)] transition-colors"
+            className="px-4 py-1.5 border border-[color:var(--default-button-border,#DFE5ED)] text-[color:var(--default-button-text,#364658)] text-[13px] font-medium rounded hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)] transition-colors"
           >
             Cancel
           </button>

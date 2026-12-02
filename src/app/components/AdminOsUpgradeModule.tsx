@@ -24,7 +24,7 @@ const secondsFor = (bytes: number) => Math.min(40, Math.max(16, (bytes / 1024 **
 const FAIL_MSG = 'Checksum verification failed — the ISO appears to be corrupted.';
 const scriptedFailure = (name: string) => (/fail|corrupt/i.test(name) ? 0.62 : undefined);
 
-const inputCls = 'h-9 w-full rounded border border-[color:var(--detail-border,#d1d5db)] bg-[color:var(--page-background-color,#fff)] pl-9 pr-8 text-[13px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9ca3af)] focus:border-[color:var(--detail-accent,#3D8BD0)] focus:outline-none focus:ring-1 focus:ring-[color:var(--detail-accent,#3D8BD0)]';
+const inputCls = 'h-9 w-full rounded border border-[color:var(--field-border-color,#d1d5db)] bg-[color:var(--page-background-color,#fff)] pl-9 pr-8 text-[13px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9ca3af)] focus:border-[color:var(--focus-color,#3D8BD0)] focus:outline-none focus:ring-1 focus:ring-[color:var(--focus-color,#3D8BD0)]';
 
 /* No exit prop: with both breadcrumbs gone, leaving the module is the sidebar's job (its nav
  * rows and "Back to app"), and the detail page's back arrow only returns to the listing. */
@@ -376,7 +376,7 @@ export function AdminOsUpgradeModule() {
                               <button
                                 onClick={() => stopUpload(job)}
                                 title="Stop upload"
-                                className="flex size-8 items-center justify-center rounded text-[color:var(--red-60,#EF4444)] transition-colors hover:bg-[color:var(--detail-tag-danger-bg,#FEF3F2)]"
+                                className="flex size-8 items-center justify-center rounded text-[color:var(--detail-tag-danger-text,#EF4444)] transition-colors hover:bg-[color:var(--detail-tag-danger-bg,#FEF3F2)]"
                               ><Square size={14} /></button>
                             </>
                           ) : (
@@ -532,7 +532,7 @@ function UploadActivityPanel({ image, job, attempts, onClose, onDelete }: {
                             <button
                               onClick={onDelete}
                               title="Delete this ISO"
-                              className="flex size-8 items-center justify-center rounded text-[color:var(--red-60,#EF4444)] transition-colors hover:bg-[color:var(--detail-tag-danger-bg,#FEF3F2)]"
+                              className="flex size-8 items-center justify-center rounded text-[color:var(--detail-tag-danger-text,#EF4444)] transition-colors hover:bg-[color:var(--detail-tag-danger-bg,#FEF3F2)]"
                             ><Trash2 size={15} /></button>
                           )}
                         </td>
@@ -546,7 +546,7 @@ function UploadActivityPanel({ image, job, attempts, onClose, onDelete }: {
         </div>
 
         <div className="flex items-center justify-end border-t border-[color:var(--detail-border,#DFE5ED)] px-5 py-3">
-          <button onClick={onClose} className="inline-flex h-8 items-center gap-1.5 rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-3 text-[13px] font-medium text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]">Close</button>
+          <button onClick={onClose} className="inline-flex h-8 items-center gap-1.5 rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-3 text-[13px] font-medium text-[color:var(--default-button-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]">Close</button>
         </div>
       </div>
     </div>

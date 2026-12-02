@@ -50,8 +50,8 @@ export function BomScanRunsPanel({ isOpen, onClose, title, subtitle, runs }: Bom
                     <span
                       className="inline-block rounded-sm px-2 py-0.5 text-[12px] font-medium"
                       style={r.result === 'Success'
-                        ? { backgroundColor: 'var(--detail-tag-success-bg,#ECFDF3)', color: 'var(--green-60,#22A06B)' }
-                        : { backgroundColor: 'var(--detail-tag-danger-bg,#FEF3F2)', color: 'var(--red-60,#DC2626)' }}
+                        ? { backgroundColor: 'var(--detail-tag-success-bg,#ECFDF3)', color: 'var(--detail-tag-success-text,#22A06B)' }
+                        : { backgroundColor: 'var(--detail-tag-danger-bg,#FEF3F2)', color: 'var(--detail-tag-danger-text,#DC2626)' }}
                     >{r.result}</span>
                   </td>
                   <td className="whitespace-nowrap px-3 py-3 font-mono text-[13px] text-[color:var(--detail-text-muted,#7B8FA5)]">{r.outcome}</td>
@@ -63,7 +63,7 @@ export function BomScanRunsPanel({ isOpen, onClose, title, subtitle, runs }: Bom
 
         {/* Footer */}
         <div className="flex items-center justify-end border-t border-[color:var(--detail-border,#DFE5ED)] px-5 py-3">
-          <button onClick={onClose} className="inline-flex h-8 items-center rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-4 text-[13px] font-medium text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]">
+          <button onClick={onClose} className="inline-flex h-8 items-center rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-4 text-[13px] font-medium text-[color:var(--default-button-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]">
             Close
           </button>
         </div>

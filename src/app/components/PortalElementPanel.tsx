@@ -39,7 +39,7 @@ interface Props {
 
 /* ── shared field chrome ─────────────────────────────────────────────────── */
 
-const inputCls = 'h-9 w-full rounded border border-[color:var(--detail-border,#d1d5db)] bg-[color:var(--page-background-color,#fff)] px-3 text-[13px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9ca3af)] focus:border-[color:var(--detail-accent,#3D8BD0)] focus:outline-none focus:ring-1 focus:ring-[color:var(--detail-accent,#3D8BD0)]';
+const inputCls = 'h-9 w-full rounded border border-[color:var(--field-border-color,#d1d5db)] bg-[color:var(--page-background-color,#fff)] px-3 text-[13px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9ca3af)] focus:border-[color:var(--focus-color,#3D8BD0)] focus:outline-none focus:ring-1 focus:ring-[color:var(--focus-color,#3D8BD0)]';
 
 const Field = ({ label, children }: { label: string; children: ReactNode }) => (
   <div className="mt-4 first:mt-0">
@@ -62,7 +62,7 @@ function Check({ label, on, onChange }: { label: string; on: boolean; onChange: 
         type="checkbox"
         checked={on}
         onChange={(e) => onChange(e.target.checked)}
-        className="size-4 cursor-pointer rounded border-[color:var(--detail-border,#d1d5db)] text-[color:var(--detail-accent,#3D8BD0)] focus:ring-[color:var(--detail-accent,#3D8BD0)] focus:ring-offset-0"
+        className="size-4 cursor-pointer rounded border-[color:var(--field-border-color,#d1d5db)] text-[color:var(--detail-accent,#3D8BD0)] focus:ring-[color:var(--focus-color,#3D8BD0)] focus:ring-offset-0"
       />
       <span className="text-[13px] text-[color:var(--detail-text,#364658)]">{label}</span>
     </label>
@@ -263,7 +263,7 @@ export function PortalElementPanel({ nodeId, content, setContent, styles, setSty
                 <button
                   key={card.id}
                   onClick={() => onSelect(card.id)}
-                  className="flex w-full items-center justify-between rounded border border-[color:var(--detail-border,#E5E7EB)] px-3 py-2 text-left transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)]"
+                  className="flex w-full items-center justify-between rounded border border-[color:var(--default-button-border,#E5E7EB)] px-3 py-2 text-left transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)]"
                 >
                   <span className="truncate text-[13px] text-[color:var(--detail-text,#364658)]">{card.title}</span>
                   <ChevronRight size={14} className="flex-shrink-0 text-[color:var(--detail-text-faint,#9CA3AF)]" />
@@ -428,7 +428,7 @@ function ColumnsField({ value, onChange }: { value: number; onChange: (n: number
             onClick={() => onChange(n)}
             title={`${n} column${n > 1 ? 's' : ''}`}
             className={`flex h-9 flex-1 items-center justify-center gap-[3px] rounded border px-2 transition-colors ${
-              value === n ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--detail-pill-bg,#EBF5FF)]' : 'border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] hover:bg-[color:var(--detail-surface,#F5F7FA)]'
+              value === n ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--detail-pill-bg,#EBF5FF)]' : 'border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] hover:bg-[color:var(--detail-surface,#F5F7FA)]'
             }`}
           >
             {Array.from({ length: n }).map((_, i) => (
@@ -456,7 +456,7 @@ function RadiusControl({ style, onChange }: { style: NodeStyle; onChange: (p: Pa
   };
   const val = (key: 'tl' | 'tr' | 'br' | 'bl') => c?.[key] ?? all;
 
-  const box = 'h-8 w-full rounded border border-[color:var(--detail-border,#d1d5db)] px-2 text-center text-[12px] text-[color:var(--detail-text,#364658)] focus:border-[color:var(--detail-accent,#3D8BD0)] focus:outline-none [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none';
+  const box = 'h-8 w-full rounded border border-[color:var(--detail-border,#d1d5db)] px-2 text-center text-[12px] text-[color:var(--detail-text,#364658)] focus:border-[color:var(--focus-color,#3D8BD0)] focus:outline-none [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none';
 
   return (
     <div>
@@ -513,7 +513,7 @@ function BorderControl({ style, onChange }: { style: NodeStyle; onChange: (p: Pa
         <input
           aria-label="Border width" type="number" min={0} max={12} value={w}
           onChange={(e) => onChange({ borderWidth: Math.max(0, Math.min(12, Number(e.target.value) || 0)) })}
-          className="h-9 w-[62px] flex-shrink-0 rounded border border-[color:var(--detail-border,#d1d5db)] px-2 text-center text-[13px] text-[color:var(--detail-text,#364658)] focus:border-[color:var(--detail-accent,#3D8BD0)] focus:outline-none [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none"
+          className="h-9 w-[62px] flex-shrink-0 rounded border border-[color:var(--field-border-color,#d1d5db)] px-2 text-center text-[13px] text-[color:var(--detail-text,#364658)] focus:border-[color:var(--focus-color,#3D8BD0)] focus:outline-none [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none"
         />
         {/* No Border style (7 Oct 2026, Zeni). */}
         <span className="min-w-0 flex-1">

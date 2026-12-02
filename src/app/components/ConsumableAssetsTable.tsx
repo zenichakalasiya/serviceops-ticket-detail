@@ -53,7 +53,7 @@ export function ConsumableAssetsTable({
                 type="checkbox"
                 checked={allSelected}
                 onChange={(e) => onSelectAll(e.target.checked)}
-                className="h-3.5 w-3.5 cursor-pointer rounded border-[color:var(--detail-border,#d1d5db)] text-[color:var(--detail-accent,#3D8BD0)] focus:ring-[color:var(--detail-accent,#3D8BD0)] focus:ring-offset-0"
+                className="h-3.5 w-3.5 cursor-pointer rounded border-[color:var(--field-border-color,#d1d5db)] text-[color:var(--detail-accent,#3D8BD0)] focus:ring-[color:var(--focus-color,#3D8BD0)] focus:ring-offset-0"
               />
             </th>
             <Th>ID</Th>
@@ -78,7 +78,7 @@ export function ConsumableAssetsTable({
                   type="checkbox"
                   checked={selected.has(a.id)}
                   onChange={(e) => onSelect(a.id, e.target.checked)}
-                  className="h-3.5 w-3.5 cursor-pointer rounded border-[color:var(--detail-border,#d1d5db)] text-[color:var(--detail-accent,#3D8BD0)] focus:ring-[color:var(--detail-accent,#3D8BD0)] focus:ring-offset-0"
+                  className="h-3.5 w-3.5 cursor-pointer rounded border-[color:var(--field-border-color,#d1d5db)] text-[color:var(--detail-accent,#3D8BD0)] focus:ring-[color:var(--focus-color,#3D8BD0)] focus:ring-offset-0"
                 />
               </td>
 

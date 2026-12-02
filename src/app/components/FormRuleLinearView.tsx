@@ -129,7 +129,7 @@ function StepMenu({ anchor, onPick, onClose }: { anchor: DOMRect; onPick: (p: Pi
             <span className="text-[11px] text-[color:var(--detail-text-faint,#98A2B3)]">Quick</span>
             {QUICK.map((c) => (
               <button key={c.type} type="button" onClick={() => onPick({ what: 'action', type: c.type })}
-                className="inline-flex h-7 items-center gap-1 rounded-full border border-[color:var(--detail-border,#DFE5ED)] px-2.5 text-[12px] font-medium text-[color:var(--detail-text,#364658)] hover:bg-[color:var(--detail-surface,#F5F7FA)]">
+                className="inline-flex h-7 items-center gap-1 rounded-full border border-[color:var(--default-button-border,#DFE5ED)] px-2.5 text-[12px] font-medium text-[color:var(--default-button-text,#364658)] hover:bg-[color:var(--detail-surface,#F5F7FA)]">
                 {c.icon}{c.label}
               </button>
             ))}
@@ -139,7 +139,7 @@ function StepMenu({ anchor, onPick, onClose }: { anchor: DOMRect; onPick: (p: Pi
         {items.map((m) => {
           const head = m.section !== last ? m.section : null;
           last = m.section;
-          const tone = m.pick.what === 'condition' ? 'bg-[color:var(--detail-tag-warning-bg,#FDEFD9)] text-[color:var(--orange-50,#D97706)]' : 'bg-[color:var(--detail-tag-success-bg,#E7F4D9)] text-[color:var(--lime-70,#4D8A1A)]';
+          const tone = m.pick.what === 'condition' ? 'bg-[color:var(--detail-tag-warning-bg,#FDEFD9)] text-[color:var(--detail-tag-warning-text,#D97706)]' : 'bg-[color:var(--detail-tag-success-bg,#E7F4D9)] text-[color:var(--lime-70,#4D8A1A)]';
           return (
             <div key={m.key}>
               {head && <div className="px-1.5 pb-1 pt-2 text-[11px] font-medium text-[color:var(--detail-text-faint,#98A2B3)]">{head}</div>}
@@ -248,7 +248,7 @@ export function FormRuleLinearView({ api, side }: { api: LinearApi; side: React.
     return (
       <input value={v} onChange={(e) => onChange([e.target.value])} placeholder="type a value" size={Math.max(10, v.length + 1)}
         type={f.kind === 'number' ? 'number' : f.kind === 'date' ? 'date' : 'text'}
-        className={'border-b border-dashed bg-transparent align-baseline text-[15px] font-medium leading-7 text-[color:var(--page-text-color,#1D2A3E)] placeholder:font-normal placeholder:text-[color:var(--detail-text-faint,#98A2B3)] focus:border-solid focus:outline-none ' + (invalid ? 'border-[color:var(--red-50,#F25C4E)]' : 'border-[color:var(--border-color-hover,#A5BAD0)] focus:border-[color:var(--detail-accent,#3D8BD0)]')} />
+        className={'border-b border-dashed bg-transparent align-baseline text-[15px] font-medium leading-7 text-[color:var(--page-text-color,#1D2A3E)] placeholder:font-normal placeholder:text-[color:var(--detail-text-faint,#98A2B3)] focus:border-solid focus:outline-none ' + (invalid ? 'border-[color:var(--red-50,#F25C4E)]' : 'border-[color:var(--border-color-hover,#A5BAD0)] focus:border-[color:var(--focus-color,#3D8BD0)]')} />
     );
   };
 

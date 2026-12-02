@@ -61,7 +61,7 @@ export function HardwareAssetActionsMenu({ onOpenApprovalPopup, onOpenAddBarcode
 
   return (
     <div className="relative" ref={ref}>
-      <button onClick={() => setOpen(!open)} className="inline-flex items-center justify-center h-8 w-8 bg-[color:var(--page-background-color,#fff)] border border-[color:var(--detail-border,#DFE5ED)] rounded hover:bg-[color:var(--detail-surface,#F5F7FA)]">
+      <button onClick={() => setOpen(!open)} className="inline-flex items-center justify-center h-8 w-8 bg-[color:var(--page-background-color,#fff)] border border-[color:var(--default-button-border,#DFE5ED)] rounded hover:bg-[color:var(--detail-surface,#F5F7FA)]">
         <MoreVertical size={16} className="text-[color:var(--detail-text-secondary,#6b7280)]" />
       </button>
 

@@ -327,7 +327,7 @@ const edgeTypes = { elbow: ElbowEdge };
 /* Small keycap chip used by the shortcuts popup (same design as the CMDB map). */
 function Kbd({ children }: { children: React.ReactNode }) {
   return (
-    <kbd className="inline-flex h-[20px] min-w-[20px] items-center justify-center rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--detail-surface,#F8FAFC)] px-1.5 text-[10px] font-semibold text-[color:var(--detail-text,#364658)] shadow-[0_1px_0_#DFE5ED]">
+    <kbd className="inline-flex h-[20px] min-w-[20px] items-center justify-center rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--detail-surface,#F8FAFC)] px-1.5 text-[10px] font-semibold text-[color:var(--detail-text,#364658)] shadow-[0_1px_0_var(--detail-border-soft,#DFE5ED)]">
       {children}
     </kbd>
   );
@@ -350,7 +350,7 @@ function CanvasControls({ isFull, onToggleFull }: { isFull?: boolean; onToggleFu
     rf.setViewport({ x: vp.x + dx, y: vp.y + dy, zoom: vp.zoom }, { duration: 150 });
   };
   const btn = 'inline-flex items-center justify-center size-7 text-[color:var(--detail-text-secondary,#6B7280)] hover:bg-[color:var(--detail-surface,#F5F7FA)] transition-colors';
-  const padBtn = 'inline-flex items-center justify-center size-7 rounded-md border border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)] shadow-sm text-[color:var(--detail-text-secondary,#6B7280)] hover:bg-[color:var(--detail-surface,#F5F7FA)] transition-colors';
+  const padBtn = 'inline-flex items-center justify-center size-7 rounded-md border border-[color:var(--default-button-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)] shadow-sm text-[color:var(--detail-text-secondary,#6B7280)] hover:bg-[color:var(--detail-surface,#F5F7FA)] transition-colors';
   return (
     <>
       {/* Top-right: full screen · keyboard shortcuts · fit & center · zoom in/out */}
@@ -368,12 +368,12 @@ function CanvasControls({ isFull, onToggleFull }: { isFull?: boolean; onToggleFu
           )}
           <Tooltip>
             <TooltipTrigger asChild>
-              <button onClick={() => setShowKeys((v) => !v)} className={`${btn} ${onToggleFull ? 'border-t border-[color:var(--detail-border,#E5E7EB)]' : ''} ${showKeys ? 'bg-[color:var(--detail-pill-bg,#EAF2FB)] text-[color:var(--detail-accent,#3D8BD0)]' : ''}`}><Keyboard size={14} /></button>
+              <button onClick={() => setShowKeys((v) => !v)} className={`${btn} ${onToggleFull ? 'border-t border-[color:var(--default-button-border,#E5E7EB)]' : ''} ${showKeys ? 'bg-[color:var(--detail-pill-bg,#EAF2FB)] text-[color:var(--detail-accent,#3D8BD0)]' : ''}`}><Keyboard size={14} /></button>
             </TooltipTrigger>
             <TooltipContent side="left">Keyboard shortcuts</TooltipContent>
           </Tooltip>
           <Tooltip>
-            <TooltipTrigger asChild><button onClick={() => rf.fitView({ padding: 0.2, duration: 300 })} className={`${btn} border-t border-[color:var(--detail-border,#E5E7EB)]`}><Maximize size={13} /></button></TooltipTrigger>
+            <TooltipTrigger asChild><button onClick={() => rf.fitView({ padding: 0.2, duration: 300 })} className={`${btn} border-t border-[color:var(--default-button-border,#E5E7EB)]`}><Maximize size={13} /></button></TooltipTrigger>
             <TooltipContent side="left">Fit &amp; center</TooltipContent>
           </Tooltip>
         </div>
@@ -408,7 +408,7 @@ function CanvasControls({ isFull, onToggleFull }: { isFull?: boolean; onToggleFu
             <TooltipContent side="left">Zoom in</TooltipContent>
           </Tooltip>
           <Tooltip>
-            <TooltipTrigger asChild><button onClick={() => rf.zoomOut({ duration: 150 })} className={`${btn} border-t border-[color:var(--detail-border,#E5E7EB)]`}><Minus size={14} /></button></TooltipTrigger>
+            <TooltipTrigger asChild><button onClick={() => rf.zoomOut({ duration: 150 })} className={`${btn} border-t border-[color:var(--default-button-border,#E5E7EB)]`}><Minus size={14} /></button></TooltipTrigger>
             <TooltipContent side="left">Zoom out</TooltipContent>
           </Tooltip>
         </div>

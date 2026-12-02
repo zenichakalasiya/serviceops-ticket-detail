@@ -13,7 +13,7 @@ export type AlertTone = 'danger' | 'warning' | 'info' | 'success';
 
 const TONE: Record<AlertTone, { bg: string; text: string }> = {
   danger: { bg: 'var(--detail-tag-danger-bg,#FDECEA)', text: 'var(--detail-tag-danger-text,#C0392B)' },
-  warning: { bg: 'var(--detail-tag-warning-bg,#FEF6E7)', text: 'var(--orange-80,#B4690E)' },
+  warning: { bg: 'var(--detail-tag-warning-bg,#FEF6E7)', text: 'var(--detail-tag-warning-text,#B4690E)' },
   info: { bg: 'var(--detail-pill-bg,#EAF3FB)', text: 'var(--detail-accent,#2E6FA8)' },
   success: { bg: 'var(--detail-tag-success-bg,#E8F5EE)', text: 'var(--detail-tag-success-text,#1B7A54)' },
 };

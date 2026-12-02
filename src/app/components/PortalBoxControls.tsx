@@ -15,7 +15,7 @@ import { Info, Settings2 } from 'lucide-react';
 import { shadowString } from './portalStyleResolver';
 import { ColorField } from './PortalColorPicker';
 
-const num = 'h-8 w-[54px] rounded-l border border-[color:var(--detail-border,#d1d5db)] px-2 text-center text-[12px] text-[color:var(--detail-text,#364658)] focus:border-[color:var(--detail-accent,#3D8BD0)] focus:outline-none [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none';
+const num = 'h-8 w-[54px] rounded-l border border-[color:var(--detail-border,#d1d5db)] px-2 text-center text-[12px] text-[color:var(--detail-text,#364658)] focus:border-[color:var(--focus-color,#3D8BD0)] focus:outline-none [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none';
 const unitBox = 'flex h-8 items-center rounded-r border border-l-0 border-[color:var(--detail-border,#d1d5db)] bg-[color:var(--detail-surface,#F9FAFB)] px-2 text-[11px] text-[color:var(--detail-text-muted,#7B8FA5)]';
 
 function Head({ label, gear, onGear }: { label: string; gear?: boolean; onGear?: () => void }) {

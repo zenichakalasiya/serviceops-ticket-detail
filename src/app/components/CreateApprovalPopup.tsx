@@ -148,8 +148,8 @@ export function CreateApprovalPopup({ isOpen, onClose, approval }: CreateApprova
                     onClick={() => setSelectedStage(stage)}
                     className={`w-full px-3 py-2 rounded-lg text-left transition-colors ${
                       selectedStage === stage
-                        ? 'bg-[color:var(--primary-button-bg,#3D8BD0)]/10 text-[color:var(--detail-text,#364658)] border border-[color:var(--detail-accent,#3D8BD0)]'
-                        : 'bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text,#364658)] border border-[color:var(--detail-border,#DFE5ED)] hover:border-[color:var(--detail-accent,#3D8BD0)]'
+                        ? 'bg-[color:var(--primary-button-bg,#3D8BD0)]/10 text-[color:var(--default-button-text,#364658)] border border-[color:var(--detail-accent,#3D8BD0)]'
+                        : 'bg-[color:var(--page-background-color,#fff)] text-[color:var(--default-button-text,#364658)] border border-[color:var(--default-button-border,#DFE5ED)] hover:border-[color:var(--detail-accent,#3D8BD0)]'
                     }`}
                   >
                     <div className={`text-[12px] font-medium ${selectedStage === stage ? 'text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text,#364658)]'}`}>Stage {stage}</div>
@@ -216,7 +216,7 @@ export function CreateApprovalPopup({ isOpen, onClose, approval }: CreateApprova
                 <div className="relative mb-3" ref={approversDropdownRef}>
                   <button
                     onClick={() => setShowApproversDropdown(!showApproversDropdown)}
-                    className="w-full px-3 pr-8 py-2 text-sm text-[color:var(--detail-text,#364658)] bg-[color:var(--page-background-color,#fff)] border border-[color:var(--detail-border,#DFE5ED)] rounded hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)] focus:outline-none focus:border-[color:var(--detail-accent,#3D8BD0)] transition-colors text-left"
+                    className="w-full px-3 pr-8 py-2 text-sm text-[color:var(--default-button-text,#364658)] bg-[color:var(--page-background-color,#fff)] border border-[color:var(--default-button-border,#DFE5ED)] rounded hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)] focus:outline-none focus:border-[color:var(--focus-color,#3D8BD0)] transition-colors text-left"
                   >
                     {selectedApprovers.length > 0 
                       ? `${selectedApprovers.length} approver${selectedApprovers.length > 1 ? 's' : ''} selected` 
@@ -252,7 +252,7 @@ export function CreateApprovalPopup({ isOpen, onClose, approval }: CreateApprova
                           {/* Back button */}
                           <button
                             onClick={() => setExpandedCategory(null)}
-                            className="w-full px-4 py-2.5 hover:bg-[color:var(--detail-surface,#F9FAFB)] text-left transition-colors flex items-center gap-2 border-b border-[color:var(--detail-border,#E5E7EB)] mb-2"
+                            className="w-full px-4 py-2.5 hover:bg-[color:var(--detail-surface,#F9FAFB)] text-left transition-colors flex items-center gap-2 border-b border-[color:var(--default-button-border,#E5E7EB)] mb-2"
                           >
                             <ChevronRight size={14} className="text-[color:var(--detail-accent,#3D8BD0)] rotate-180" />
                             <span className="text-[13px] text-[color:var(--detail-accent,#3D8BD0)] font-medium">
@@ -267,7 +267,7 @@ export function CreateApprovalPopup({ isOpen, onClose, approval }: CreateApprova
                               value={searchQuery}
                               onChange={(e) => setSearchQuery(e.target.value)}
                               placeholder={expandedCategory === 'users' ? 'Search users' : 'Search groups'}
-                              className="w-full px-3 py-2 border border-[color:var(--detail-border,#DFE5ED)] rounded text-[13px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:outline-none focus:border-[color:var(--detail-accent,#3D8BD0)]"
+                              className="w-full px-3 py-2 border border-[color:var(--field-border-color,#DFE5ED)] rounded text-[13px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:outline-none focus:border-[color:var(--focus-color,#3D8BD0)]"
                             />
                           </div>
 
@@ -288,7 +288,7 @@ export function CreateApprovalPopup({ isOpen, onClose, approval }: CreateApprova
                                         type="checkbox"
                                         checked={selected}
                                         onChange={() => {}}
-                                        className="size-4 rounded border-[color:var(--detail-border,#DFE5ED)] text-[color:var(--detail-accent,#3D8BD0)] focus:ring-[color:var(--detail-accent,#3D8BD0)]"
+                                        className="size-4 rounded border-[color:var(--field-border-color,#DFE5ED)] text-[color:var(--detail-accent,#3D8BD0)] focus:ring-[color:var(--focus-color,#3D8BD0)]"
                                       />
                                       <span className="text-[13px] text-[color:var(--detail-text,#364658)]">{option}</span>
                                     </button>
@@ -310,7 +310,7 @@ export function CreateApprovalPopup({ isOpen, onClose, approval }: CreateApprova
                                         type="checkbox"
                                         checked={selected}
                                         onChange={() => {}}
-                                        className="size-4 rounded border-[color:var(--detail-border,#DFE5ED)] text-[color:var(--detail-accent,#3D8BD0)] focus:ring-[color:var(--detail-accent,#3D8BD0)]"
+                                        className="size-4 rounded border-[color:var(--field-border-color,#DFE5ED)] text-[color:var(--detail-accent,#3D8BD0)] focus:ring-[color:var(--focus-color,#3D8BD0)]"
                                       />
                                       <span className="text-[13px] text-[color:var(--detail-text,#364658)]">{option}</span>
                                     </button>
@@ -332,7 +332,7 @@ export function CreateApprovalPopup({ isOpen, onClose, approval }: CreateApprova
                                         type="checkbox"
                                         checked={selected}
                                         onChange={() => {}}
-                                        className="size-4 rounded border-[color:var(--detail-border,#DFE5ED)] text-[color:var(--detail-accent,#3D8BD0)] focus:ring-[color:var(--detail-accent,#3D8BD0)]"
+                                        className="size-4 rounded border-[color:var(--field-border-color,#DFE5ED)] text-[color:var(--detail-accent,#3D8BD0)] focus:ring-[color:var(--focus-color,#3D8BD0)]"
                                       />
                                       <span className="text-[13px] text-[color:var(--detail-text,#364658)]">{option}</span>
                                     </button>
@@ -372,7 +372,7 @@ export function CreateApprovalPopup({ isOpen, onClose, approval }: CreateApprova
                       type="checkbox"
                       checked={requestersManager}
                       onChange={(e) => setRequestersManager(e.target.checked)}
-                      className="size-4 rounded border-[color:var(--detail-border,#DFE5ED)] text-[color:var(--detail-accent,#3D8BD0)] focus:ring-[color:var(--detail-accent,#3D8BD0)]"
+                      className="size-4 rounded border-[color:var(--field-border-color,#DFE5ED)] text-[color:var(--detail-accent,#3D8BD0)] focus:ring-[color:var(--focus-color,#3D8BD0)]"
                     />
                     <span className="text-[13px] text-[color:var(--detail-text,#364658)]">Requester's Manager</span>
                   </label>
@@ -381,7 +381,7 @@ export function CreateApprovalPopup({ isOpen, onClose, approval }: CreateApprova
                       type="checkbox"
                       checked={assigneesManager}
                       onChange={(e) => setAssigneesManager(e.target.checked)}
-                      className="size-4 rounded border-[color:var(--detail-border,#DFE5ED)] text-[color:var(--detail-accent,#3D8BD0)] focus:ring-[color:var(--detail-accent,#3D8BD0)]"
+                      className="size-4 rounded border-[color:var(--field-border-color,#DFE5ED)] text-[color:var(--detail-accent,#3D8BD0)] focus:ring-[color:var(--focus-color,#3D8BD0)]"
                     />
                     <span className="text-[13px] text-[color:var(--detail-text,#364658)]">Assignee's Manager</span>
                   </label>
@@ -390,7 +390,7 @@ export function CreateApprovalPopup({ isOpen, onClose, approval }: CreateApprova
                       type="checkbox"
                       checked={departmentHead}
                       onChange={(e) => setDepartmentHead(e.target.checked)}
-                      className="size-4 rounded border-[color:var(--detail-border,#DFE5ED)] text-[color:var(--detail-accent,#3D8BD0)] focus:ring-[color:var(--detail-accent,#3D8BD0)]"
+                      className="size-4 rounded border-[color:var(--field-border-color,#DFE5ED)] text-[color:var(--detail-accent,#3D8BD0)] focus:ring-[color:var(--focus-color,#3D8BD0)]"
                     />
                     <span className="text-[13px] text-[color:var(--detail-text,#364658)]">Department Head</span>
                   </label>
@@ -411,7 +411,7 @@ export function CreateApprovalPopup({ isOpen, onClose, approval }: CreateApprova
                     <div className="relative" ref={stageTechGroupRef}>
                       <button
                         onClick={() => setShowStageTechGroupDropdown(!showStageTechGroupDropdown)}
-                        className="w-full px-3 pr-8 py-2 text-sm text-[color:var(--detail-text,#364658)] bg-[color:var(--page-background-color,#fff)] border border-[color:var(--detail-border,#DFE5ED)] rounded hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)] focus:outline-none focus:border-[color:var(--detail-accent,#3D8BD0)] transition-colors text-left"
+                        className="w-full px-3 pr-8 py-2 text-sm text-[color:var(--default-button-text,#364658)] bg-[color:var(--page-background-color,#fff)] border border-[color:var(--default-button-border,#DFE5ED)] rounded hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)] focus:outline-none focus:border-[color:var(--focus-color,#3D8BD0)] transition-colors text-left"
                       >
                         {stageTechGroup}
                       </button>
@@ -443,7 +443,7 @@ export function CreateApprovalPopup({ isOpen, onClose, approval }: CreateApprova
                     <div className="relative" ref={stageTechnicianRef}>
                       <button
                         onClick={() => setShowStageTechnicianDropdown(!showStageTechnicianDropdown)}
-                        className="w-full px-3 pr-8 py-2 text-sm text-[color:var(--detail-text-muted,#7B8FA5)] bg-[color:var(--page-background-color,#fff)] border border-[color:var(--detail-border,#DFE5ED)] rounded hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)] focus:outline-none focus:border-[color:var(--detail-accent,#3D8BD0)] transition-colors text-left"
+                        className="w-full px-3 pr-8 py-2 text-sm text-[color:var(--detail-text-muted,#7B8FA5)] bg-[color:var(--page-background-color,#fff)] border border-[color:var(--default-button-border,#DFE5ED)] rounded hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)] focus:outline-none focus:border-[color:var(--focus-color,#3D8BD0)] transition-colors text-left"
                       >
                         {stageTechnician}
                       </button>
@@ -480,7 +480,7 @@ export function CreateApprovalPopup({ isOpen, onClose, approval }: CreateApprova
                   value={subject}
                   onChange={(e) => setSubject(e.target.value)}
                   placeholder="Approval Required for - TSR-00812237"
-                  className="w-full px-3 py-2 border border-[color:var(--detail-border,#DFE5ED)] rounded text-[13px] text-[color:var(--detail-text,#364658)] focus:outline-none focus:border-[color:var(--detail-accent,#3D8BD0)]"
+                  className="w-full px-3 py-2 border border-[color:var(--field-border-color,#DFE5ED)] rounded text-[13px] text-[color:var(--detail-text,#364658)] focus:outline-none focus:border-[color:var(--focus-color,#3D8BD0)]"
                 />
               </div>
 
@@ -628,7 +628,7 @@ export function CreateApprovalPopup({ isOpen, onClose, approval }: CreateApprova
               type="checkbox"
               checked={runOnCreate}
               onChange={(e) => setRunOnCreate(e.target.checked)}
-              className="size-4 rounded border-[color:var(--detail-border,#DFE5ED)] text-[color:var(--detail-accent,#3D8BD0)] focus:ring-[color:var(--detail-accent,#3D8BD0)]"
+              className="size-4 rounded border-[color:var(--field-border-color,#DFE5ED)] text-[color:var(--detail-accent,#3D8BD0)] focus:ring-[color:var(--focus-color,#3D8BD0)]"
             />
             <span className="text-[13px] text-[color:var(--detail-text,#364658)]">Run Approval Workflow on Create</span>
           </label>
@@ -636,7 +636,7 @@ export function CreateApprovalPopup({ isOpen, onClose, approval }: CreateApprova
           <div className="flex items-center gap-2">
             <button
               onClick={onClose}
-              className="px-4 py-2 text-[13px] font-medium text-[color:var(--detail-text,#364658)] border border-[color:var(--detail-border,#DFE5ED)] rounded hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)] transition-colors"
+              className="px-4 py-2 text-[13px] font-medium text-[color:var(--default-button-text,#364658)] border border-[color:var(--default-button-border,#DFE5ED)] rounded hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)] transition-colors"
             >
               Cancel
             </button>

@@ -1382,9 +1382,134 @@ html[data-palette='mono'][data-theme='dark-theme'] {
   --red-60: #ec5b5b; --red-65: #ec5b5b;
   --blue-55: #337eff; --blue-60: #337eff; --blue-65: #337eff;
   --indigo-60: #7a83d1;
+  /* Status tags: all three sit on the SAME depth of tint (the 05 step), so no pill is heavier than its neighbours. */
+  --detail-tag-danger-bg: var(--red-05); --detail-tag-warning-bg: var(--orange-05); --detail-tag-success-bg: var(--green-05);
+  --tooltip-background-color: #2b394f; --tooltip-text-color: #e3e8f2;
 }
 html[data-palette='mono'] .dash-root[data-theme='dark'] { --green: #2ba66b; --amber: #e66300; --red: #ec5b5b; }
 
 /* CHARTS use the palette's ACCENT colours only — never the neutral ramp. */
 html[data-palette='mono'] .dash-root { --chart-8: #31bfb0; --chart-other: #9fa6df; }
 html[data-palette='mono'] .dash-root[data-theme='dark'] { --chart-8: #64cec3; --chart-other: #7a83d1; }
+
+/* Borders matched to the OneOps product (Zeni, 1 Dec 2026). One border token became four, by component,
+   under the dev's own names: panels and dividers (--detail-border), fields (--field-border-color),
+   bordered buttons (--default-button-border) and KPI cards (--widget-border-color). */
+html[data-palette='mono'] {
+  --detail-border: #ecf1f9;
+  --field-border-color: #e3e8f2; --default-button-border: #e3e8f2; --widget-border-color: #e3e8f2;
+  --tooltip-background-color: #1d2a3e;
+  --dropdown-hover-background: #f6f9fc;
+}
+html[data-palette='mono'][data-theme='dark-theme'] {
+  --detail-border: #1d2a3e; --detail-border-soft: #1d2a3e;
+  --field-border-color: #172336; --default-button-border: #172336; --widget-border-color: #172336;
+  --grid-row-hover: #091323;
+  --tooltip-background-color: #2b394f;
+  --dropdown-hover-background: #2b394f;
+}
+
+/* Text, sidebar, surfaces and popups matched to the OneOps product (Zeni, 2 Dec 2026). Our variable names are kept. */
+html[data-palette='mono'] {
+  --detail-text: #1d2a3e;
+  --detail-text-muted: #7c88a2;
+  --page-link-color: #0262de;
+  --nav-panel-bg: #f6f9fc; --nav-selected-bg: #ecf1f9; --nav-selected-text: #07101f;
+}
+html[data-palette='mono'][data-theme='dark-theme'] {
+  --detail-text-muted: #7186a8;
+  --tooltip-text-color: #cad3e2;
+  --nav-panel-bg: #0b1627; --nav-selected-bg: #1d2a3e; --nav-selected-text: #e3e8f2;
+  --detail-surface: #1d2a3e;
+  --dropdown-background: #111c2c;
+  --dropdown-hover-background: #172336;
+}
+
+/* Buttons, tabs, focus ring, avatars and solid status colours matched to the OneOps product (Zeni, 2 Dec 2026). */
+html[data-palette='mono'] {
+  --primary-button-hover-bg: #1d2a3e;
+  --default-button-text: #516381;
+  --tab-active-color: #07101f; --tab-inactive-color: #8e9fbc;
+  --focus-color: #0262de;
+  --avatar-technician-bg: #0262de; --avatar-technician-text: #fff;
+  --green-50: #34a853; --green-50-fill: #34a853;
+  --orange-50: #fdb13f; --orange-50-fill: #fdb13f;
+  --blue-50: #0262de; --blue-50-fill: #0262de;
+}
+html[data-palette='mono'][data-theme='dark-theme'] {
+  --primary-button-bg: #ecf1f9; --primary-button-text: #0b1627; --primary-button-hover-bg: #f6f9fc;
+  --default-button-text: #8e9fbc;
+  --tab-active-color: #ecf1f9; --tab-inactive-color: #6a7fa0;
+  --focus-color: #7186a8;
+  --avatar-technician-bg: #008cff; --avatar-technician-text: #0b1627;
+  --green-50: #36d576; --orange-50: #fad100; --blue-50: #008cff;
+}
+html[data-palette='mono'] :is([class*="bg-[color:var(--avatar-technician-bg"], [style*="--avatar-technician-bg"]) { --on-fill: var(--avatar-technician-text, #fff); }
+
+/* Status tags and accent tiles matched to the OneOps product (Zeni, 2 Dec 2026).
+   Light: only the tile and text steps a tag uses. Dark: tiles (05-30) are the accent blended into the dark
+   page and text (70-100) is the soft tone; the mid steps (40-65) keep our own values. */
+html[data-palette='mono'] {
+  --red-10: #fce3e6; --red-10-fill: #fce3e6; --red-70: #b51225; --red-70-fill: #b51225;
+  --green-10: #dcf4e4; --green-10-fill: #dcf4e4; --green-80: #21823a; --green-80-fill: #21823a;
+  --blue-10: #f0f6fe; --blue-10-fill: #f0f6fe; --blue-60: #0262de; --blue-60-fill: #0262de;
+  --purple-10: #f4eefc; --purple-10-fill: #f4eefc;
+  --detail-tag-danger-bg: #fce3e6; --detail-tag-danger-text: #b51225;
+  --detail-tag-success-bg: #dcf4e4; --detail-tag-success-text: #21823a;
+  --detail-tag-warning-bg: #fff3db; --detail-tag-warning-text: #9f6404;
+}
+html[data-palette='mono'][data-theme='dark-theme'] {
+  --red-05: #402833; --red-10: #402833; --red-20: #632d31; --red-30: #492b36; --red-70: #f17a73; --red-80: #fccfcf; --red-90: #fccfcf; --red-100: #fccfcf;
+  --orange-05: #40352c; --orange-10: #40352c; --orange-20: #4d3f3c; --orange-30: #4f3b33; --orange-70: #e3a44a; --orange-80: #e3a44a; --orange-90: #e3a44a; --orange-100: #ffe3cc;
+  --yellow-05: #4f4d39; --yellow-10: #4f4d39; --yellow-20: #4f4d39; --yellow-30: #4f4d39; --yellow-70: #ffe48a; --yellow-80: #ffedb3; --yellow-90: #ffedb3; --yellow-100: #ffedb3;
+  --green-05: #154748; --green-10: #154748; --green-20: #146758; --green-30: #1f4948; --green-70: #5ed6a8; --green-80: #5ed6a8; --green-90: #a4e5c4; --green-100: #a4e5c4;
+  --blue-05: #1d3754; --blue-10: #1d3754; --blue-20: #214569; --blue-30: #1e3966; --blue-60: #7fb2e0; --blue-70: #85baff; --blue-80: #a3cdff; --blue-90: #a3cdff; --blue-100: #a3cdff;
+  --purple-05: #2e2b55; --purple-10: #2e2b55; --purple-20: #3f3966; --purple-30: #3f3966; --purple-70: #d9b3ff; --purple-80: #e6ccff; --purple-90: #e6ccff; --purple-100: #e6ccff;
+  --detail-tag-danger-bg: #402833; --detail-tag-danger-text: #f17a73;
+  --detail-tag-success-bg: #154748; --detail-tag-success-text: #5ed6a8;
+  --detail-tag-warning-bg: #40352c; --detail-tag-warning-text: #e3a44a;
+}
+
+/* DASHBOARD MODULE (also the Vulnerability dashboard) follows the same matched colours (Zeni, 2 Dec 2026). */
+html[data-palette='mono'] .dash-root {
+  --bg: #ffffff; --surface: #ffffff; --surface-2: #f6f9fc; --row-hover: #fbfcfd;
+  --sidebar: #f6f9fc; --sidebar-border: #ecf1f9;
+  --border: #ecf1f9; --border-control: #e3e8f2; --tile-border: #e3e8f2; --border-hairline: #ecf1f9; --rule: #ecf1f9;
+  --ink: #1d2a3e; --muted: #7c88a2;
+  --sel-hover: #1d2a3e;
+  --green: #21823a; --green-dot: #34a853; --green-soft: #dcf4e4;
+  --amber: #9f6404; --amber-dot: #fdb13f; --amber-soft: #fff3db;
+  --red: #b51225; --red-soft: #fce3e6;
+  --blue: #0262de; --blue-soft: #f0f6fe;
+  --chart-1: #0262de; --chart-2: #34a853; --chart-3: #fdb13f; --chart-4: #db132a; --chart-5: #6c2ed1;
+}
+html[data-palette='mono'] .dash-root[data-theme='dark'] {
+  --bg: #07101f; --surface: #07101f; --surface-2: #1d2a3e; --picker-bg: #1d2a3e; --group-bg: #1d2a3e; --row-hover: #091323;
+  --sidebar: #0b1627; --sidebar-hover: #1d2a3e; --sidebar-border: #1d2a3e;
+  --border: #1d2a3e; --border-control: #172336; --tile-border: #1d2a3e; --border-hairline: #1d2a3e; --rule: #1d2a3e;
+  --ink: #cad3e2; --muted: #7186a8;
+  --sel: #ecf1f9; --sel-hover: #f6f9fc; --sel-ink: #0b1627;
+  --green-dot: #36d576; --green-soft: #154748; --amber-dot: #fad100; --amber-soft: #40352c; --red-soft: #402833;
+  --blue: #7fb2e0; --blue-soft: #1d3754; --note-bg: #4f4d39; --note-line: #665500;
+  --chart-1: #008cff; --chart-2: #36d576; --chart-3: #fad100; --chart-4: #ec5b5b; --chart-5: #a855f7;
+}
+
+/* 2 Dec 2026 (Zeni). Orange/50 is the palette's orange again; heat and shade scales have a Light and a Dark
+   set; the five accent families the OneOps product has no colours for get the same kind of Dark tile. */
+html[data-palette='mono'] {
+  --orange-50: #ff8629; --orange-50-fill: #ff8629;
+  --heat-red-1: #fccfcf; --heat-red-2: #f6b1b1; --heat-red-3: #f58a8a; --heat-red-4: #ec5b5b; --heat-red-text: #4b0b0b;
+  --shade-purple-1: #faf5ff; --shade-purple-2: #f2e5ff; --shade-purple-3: #e6ccff; --shade-purple-4: #d9b3ff; --shade-purple-5: #cc99ff; --shade-purple-6: #bf80ff; --shade-purple-text: #402060;
+}
+html[data-palette='mono'][data-theme='dark-theme'] {
+  --orange-50: #ff8629;
+  --heat-red-1: #4b0b0b; --heat-red-2: #730c0c; --heat-red-3: #ac1111; --heat-red-4: #c72323; --heat-red-text: #fccfcf;
+  --shade-purple-1: #402060; --shade-purple-2: #6626a6; --shade-purple-3: #8033cc; --shade-purple-4: #a64dff; --shade-purple-5: #b366ff; --shade-purple-6: #b366ff; --shade-purple-text: #ffffff;
+  --indigo-05: #2b3655; --indigo-10: #2b3655; --indigo-20: #39446b; --indigo-30: #323d60; --indigo-70: #9fa6df; --indigo-80: #bfc4ed; --indigo-90: #bfc4ed; --indigo-100: #bfc4ed;
+  --teal-05: #264552; --teal-10: #264552; --teal-20: #315d66; --teal-30: #2c515c; --teal-70: #9edbd5; --teal-80: #c8eae7; --teal-90: #c8eae7; --teal-100: #c8eae7;
+  --magenta-05: #402d4d; --magenta-10: #402d4d; --magenta-20: #5c345c; --magenta-30: #4e3055; --magenta-70: #ea85bd; --magenta-80: #f4a9d1; --magenta-90: #f4a9d1; --magenta-100: #f4a9d1;
+  --cyan-05: #1b4059; --cyan-10: #1b4059; --cyan-20: #1e5571; --cyan-30: #1c4a65; --cyan-70: #6cc7e5; --cyan-80: #9bd9ee; --cyan-90: #9bd9ee; --cyan-100: #9bd9ee;
+  --lime-05: #2d4437; --lime-10: #2d4437; --lime-20: #3d5b38; --lime-30: #355038; --lime-70: #a9d378; --lime-80: #c4e2a2; --lime-90: #c4e2a2; --lime-100: #c4e2a2;
+}
+html[data-palette='mono'] .dash-root { --amber-dot: #ff8629; --chart-3: #ff8629; }
+html[data-palette='mono'] .dash-root[data-theme='dark'] { --amber-dot: #ff8629; --chart-3: #ffb67a; }

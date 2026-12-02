@@ -432,7 +432,7 @@ export function CmdbCategoryRail({
         <TooltipTrigger asChild>
           <button
             onClick={() => { setCollapsed(false); onExpand?.(); }}
-            className="group/strip flex w-[48px] flex-shrink-0 flex-col items-center border-r border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)] py-3 text-left transition-colors hover:bg-[color:var(--detail-surface,#F7F9FC)]"
+            className="group/strip flex w-[48px] flex-shrink-0 flex-col items-center border-r border-[color:var(--default-button-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)] py-3 text-left transition-colors hover:bg-[color:var(--detail-surface,#F7F9FC)]"
           >
             {/* Boxed like the panel button it restores, and sitting at the same height as
                 the title row beside it. */}
@@ -466,7 +466,7 @@ export function CmdbCategoryRail({
           <TooltipTrigger asChild>
             <button
               onClick={() => setCollapsed(true)}
-              className="inline-flex h-8 w-8 flex-shrink-0 items-center justify-center rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text-secondary,#6b7280)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)] hover:text-[color:var(--detail-text,#364658)]"
+              className="inline-flex h-8 w-8 flex-shrink-0 items-center justify-center rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text-secondary,#6b7280)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)] hover:text-[color:var(--detail-text,#364658)]"
             >
               <PanelLeftClose size={16} />
             </button>
@@ -481,7 +481,7 @@ export function CmdbCategoryRail({
             value={q}
             onChange={(e) => setQ(e.target.value)}
             placeholder="Search classes"
-            className="h-8 w-full rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] pl-8 pr-7 text-[13px] text-[color:var(--detail-text,#364658)] outline-none transition-colors placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:border-[color:var(--detail-accent,#3D8BD0)]"
+            className="h-8 w-full rounded border border-[color:var(--field-border-color,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] pl-8 pr-7 text-[13px] text-[color:var(--detail-text,#364658)] outline-none transition-colors placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:border-[color:var(--focus-color,#3D8BD0)]"
           />
           {q && (
             <button

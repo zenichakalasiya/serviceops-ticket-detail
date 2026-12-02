@@ -33,7 +33,7 @@ function Check({ checked, onChange, disabled, children }: { checked: boolean; on
         checked={checked}
         disabled={disabled}
         onCheckedChange={(v) => onChange(v === true)}
-        className="flex size-4 flex-shrink-0 items-center justify-center rounded-[4px] border border-[color:var(--detail-border,#CBD5E1)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--on-fill,#fff)] transition-colors data-[state=checked]:border-[color:var(--detail-accent,#3D8BD0)] data-[state=checked]:bg-[color:var(--primary-button-bg,#3D8BD0)] data-[state=checked]:[--on-fill:var(--primary-button-text,#fff)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--detail-accent,#3D8BD0)]/30"
+        className="flex size-4 flex-shrink-0 items-center justify-center rounded-[4px] border border-[color:var(--detail-border,#CBD5E1)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--on-fill,#fff)] transition-colors data-[state=checked]:border-[color:var(--detail-accent,#3D8BD0)] data-[state=checked]:bg-[color:var(--primary-button-bg,#3D8BD0)] data-[state=checked]:[--on-fill:var(--primary-button-text,#fff)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--focus-color,#3D8BD0)]/30"
       >
         <CheckboxPrimitive.Indicator><CheckIcon className="size-3" strokeWidth={3} /></CheckboxPrimitive.Indicator>
       </CheckboxPrimitive.Root>
@@ -288,7 +288,7 @@ export function FormFieldEditPanel({ field, onClose, onUpdate }: {
               </div>
               <div className="mt-3 space-y-1.5">
                 {tree.length ? renderTree(tree, 0) : (
-                  <button type="button" onClick={() => addOption(null)} className="flex h-16 w-full items-center justify-center gap-1.5 rounded border border-dashed border-[color:var(--detail-border,#CBD5E1)] text-[13px] text-[color:var(--detail-text-muted,#7B8FA5)] transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)] hover:text-[color:var(--detail-accent,#3D8BD0)]">
+                  <button type="button" onClick={() => addOption(null)} className="flex h-16 w-full items-center justify-center gap-1.5 rounded border border-dashed border-[color:var(--default-button-border,#CBD5E1)] text-[13px] text-[color:var(--detail-text-muted,#7B8FA5)] transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)] hover:text-[color:var(--detail-accent,#3D8BD0)]">
                     <Plus size={14} /> Add the first option
                   </button>
                 )}
@@ -325,7 +325,7 @@ export function FormFieldEditPanel({ field, onClose, onUpdate }: {
         </div>
 
         <div className="flex items-center justify-end gap-2 border-t border-[color:var(--detail-border,#E5E7EB)] px-5 py-3">
-          <button type="button" onClick={onClose} className="h-9 rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-4 text-[13px] font-medium text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F9FAFB)]">Cancel</button>
+          <button type="button" onClick={onClose} className="h-9 rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-4 text-[13px] font-medium text-[color:var(--default-button-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F9FAFB)]">Cancel</button>
           <button type="button" onClick={update} className="h-9 rounded bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] px-4 text-[13px] font-medium text-[color:var(--on-fill,#fff)] transition-colors hover:bg-[color:var(--primary-button-hover-bg,#3478B5)] hover:[--on-fill:var(--primary-button-text,#fff)]">Update</button>
         </div>
       </div>

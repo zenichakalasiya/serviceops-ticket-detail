@@ -119,14 +119,14 @@ function Composer({ onPost }: { onPost: (text: string) => void }) {
           onFocus={() => setOpen(true)}
           rows={open ? 3 : 1}
           placeholder="Add a comment…"
-          className="w-full resize-none rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-3 py-2 text-[13px] leading-relaxed text-[color:var(--detail-text,#364658)] transition-all placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:border-[color:var(--detail-accent,#3D8BD0)] focus:outline-none focus:ring-1 focus:ring-[color:var(--detail-accent,#3D8BD0)]/30"
+          className="w-full resize-none rounded border border-[color:var(--field-border-color,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-3 py-2 text-[13px] leading-relaxed text-[color:var(--detail-text,#364658)] transition-all placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:border-[color:var(--focus-color,#3D8BD0)] focus:outline-none focus:ring-1 focus:ring-[color:var(--focus-color,#3D8BD0)]/30"
         />
         {/* Actions appear once the field is engaged — at rest this is a single quiet line. */}
         {open && (
           <div className="mt-2 flex items-center justify-end gap-2">
             <button
               onClick={() => { setDraft(''); setOpen(false); }}
-              className="rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-3 py-1.5 text-[12px] font-medium text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]"
+              className="rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-3 py-1.5 text-[12px] font-medium text-[color:var(--default-button-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]"
             >
               Cancel
             </button>
@@ -204,7 +204,7 @@ export function ArticleComments({ articleId, comments: controlled, onCommentsCha
       {comments.length > 3 && (
         <button
           onClick={() => setShowAll(true)}
-          className="mt-5 inline-flex items-center gap-1 rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-3 py-1.5 text-[12px] font-medium text-[color:var(--detail-accent,#3D8BD0)] transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)] hover:bg-[color:var(--detail-surface,#F5F9FD)]"
+          className="mt-5 inline-flex items-center gap-1 rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-3 py-1.5 text-[12px] font-medium text-[color:var(--detail-accent,#3D8BD0)] transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)] hover:bg-[color:var(--detail-surface,#F5F9FD)]"
         >
           View all {comments.length} comments
           <ChevronRight size={14} />
@@ -232,7 +232,7 @@ export function ArticleComments({ articleId, comments: controlled, onCommentsCha
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
                   placeholder="Search comments"
-                  className="h-9 w-full rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] pl-9 pr-3 text-[13px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:border-[color:var(--detail-accent,#3D8BD0)] focus:outline-none"
+                  className="h-9 w-full rounded border border-[color:var(--field-border-color,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] pl-9 pr-3 text-[13px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:border-[color:var(--focus-color,#3D8BD0)] focus:outline-none"
                 />
               </div>
             </div>

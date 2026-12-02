@@ -18,9 +18,9 @@ const STATUS_FILTER_OPTIONS = [
 // Clean status-badge palette (soft tint bg + strong text + dot) per installation status.
 const STATUS_META: Record<InstallationStatus, { bg: string; text: string; dot: string }> = {
   'Yet to Receive': { bg: 'var(--detail-segment-active-bg,#F2F4F7)', text: 'var(--detail-text-secondary,#475467)', dot: '#667085' },
-  'In Progress': { bg: 'var(--detail-tag-warning-bg,#FFF8EB)', text: 'var(--detail-tag-warning-text,#B54708)', dot: 'var(--orange-50,#F79009)' },
-  'Success': { bg: 'var(--detail-tag-success-bg,#ECFDF3)', text: 'var(--detail-tag-success-text,#067647)', dot: 'var(--green-50,#12B76A)' },
-  'Failed': { bg: 'var(--detail-tag-danger-bg,#FEF3F2)', text: 'var(--detail-tag-danger-text,#B42318)', dot: 'var(--red-60,#F04438)' },
+  'In Progress': { bg: 'var(--detail-tag-warning-bg,#FFF8EB)', text: 'var(--detail-tag-warning-text,#B54708)', dot: 'var(--detail-tag-warning-text,#F79009)' },
+  'Success': { bg: 'var(--detail-tag-success-bg,#ECFDF3)', text: 'var(--detail-tag-success-text,#067647)', dot: 'var(--detail-tag-success-text,#12B76A)' },
+  'Failed': { bg: 'var(--detail-tag-danger-bg,#FEF3F2)', text: 'var(--detail-tag-danger-text,#B42318)', dot: 'var(--detail-tag-danger-text,#F04438)' },
 };
 
 function StatusPill({ status }: { status: InstallationStatus }) {
@@ -151,7 +151,7 @@ export function PatchInstallationTab({ installations, showTopology = false, pack
                 onChange={(e) => setSearch(e.target.value)}
                 onKeyDown={(e) => { if (e.key === 'Escape') { setSearch(''); e.currentTarget.blur(); } }}
                 placeholder="Search...   Ctrl + F | Esc to clear"
-                className="h-8 w-full rounded border border-[color:var(--detail-border,#DFE5ED)] pl-9 pr-8 text-[13px] text-[color:var(--detail-text,#364658)] outline-none placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:border-[color:var(--detail-accent,#3D8BD0)] focus:ring-1 focus:ring-[color:var(--detail-accent,#3D8BD0)]"
+                className="h-8 w-full rounded border border-[color:var(--field-border-color,#DFE5ED)] pl-9 pr-8 text-[13px] text-[color:var(--detail-text,#364658)] outline-none placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:border-[color:var(--focus-color,#3D8BD0)] focus:ring-1 focus:ring-[color:var(--focus-color,#3D8BD0)]"
               />
               {search && (
                 <button onClick={() => setSearch('')} className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[color:var(--detail-text-faint,#9ca3af)] hover:text-[color:var(--detail-text,#364658)]"><X size={15} /></button>
@@ -165,7 +165,7 @@ export function PatchInstallationTab({ installations, showTopology = false, pack
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Select field to search..."
-            className="h-8 w-full rounded border border-[color:var(--detail-border,#d1d5db)] bg-[color:var(--page-background-color,#fff)] pl-3 pr-10 text-[13px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9ca3af)] focus:border-[color:var(--detail-accent,#3D8BD0)] focus:outline-none focus:ring-1 focus:ring-[color:var(--detail-accent,#3D8BD0)]"
+            className="h-8 w-full rounded border border-[color:var(--field-border-color,#d1d5db)] bg-[color:var(--page-background-color,#fff)] pl-3 pr-10 text-[13px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9ca3af)] focus:border-[color:var(--focus-color,#3D8BD0)] focus:outline-none focus:ring-1 focus:ring-[color:var(--focus-color,#3D8BD0)]"
           />
           {search ? (
             <button onClick={() => setSearch('')} className="absolute right-3 top-1/2 -translate-y-1/2 text-[color:var(--detail-text-faint,#9ca3af)] hover:text-[color:var(--detail-text,#364658)]"><X size={16} /></button>
@@ -182,7 +182,7 @@ export function PatchInstallationTab({ installations, showTopology = false, pack
               setFilterOpen((v) => !v);
             }}
             title="Filter by status"
-            className={`inline-flex h-8 items-center gap-1.5 rounded border px-3 text-[13px] font-medium transition-colors ${filterActive ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--detail-pill-bg,#F0F8FF)] text-[color:var(--detail-accent,#3D8BD0)]' : 'border-[color:var(--detail-border,#DFE5ED)] text-[color:var(--detail-text,#364658)] hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)]'}`}
+            className={`inline-flex h-8 items-center gap-1.5 rounded border px-3 text-[13px] font-medium transition-colors ${filterActive ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--detail-pill-bg,#F0F8FF)] text-[color:var(--detail-accent,#3D8BD0)]' : 'border-[color:var(--default-button-border,#DFE5ED)] text-[color:var(--default-button-text,#364658)] hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)]'}`}
           >
             <Filter size={15} className={filterActive ? 'text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text-muted,#7B8FA5)]'} />
             <span className="max-w-[160px] truncate">{filterLabel}</span>
@@ -216,14 +216,14 @@ export function PatchInstallationTab({ installations, showTopology = false, pack
                   <div className="flex border-b border-[color:var(--detail-border-soft,#EEF1F4)]">
                     <button
                       onClick={() => setFilterTab('status')}
-                      className={`flex-1 flex items-center justify-center gap-1.5 py-2.5 text-[13px] font-medium border-b-2 -mb-px transition-colors ${filterTab === 'status' ? 'border-[color:var(--detail-accent,#3D8BD0)] text-[color:var(--detail-accent,#3D8BD0)]' : 'border-transparent text-[color:var(--detail-text-secondary,#64748B)] hover:text-[color:var(--detail-text,#364658)]'}`}
+                      className={`flex-1 flex items-center justify-center gap-1.5 py-2.5 text-[13px] font-medium border-b-2 -mb-px transition-colors ${filterTab === 'status' ? 'border-[color:var(--tab-active-color,#3D8BD0)] text-[color:var(--tab-active-color,#3D8BD0)]' : 'border-transparent text-[color:var(--tab-inactive-color,#64748B)] hover:text-[color:var(--detail-text,#364658)]'}`}
                     >
                       Status
                       {statusFilter.length > 0 && <span className="size-1.5 rounded-full bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)]" />}
                     </button>
                     <button
                       onClick={() => setFilterTab('patch')}
-                      className={`flex-1 flex items-center justify-center gap-1.5 py-2.5 text-[13px] font-medium border-b-2 -mb-px transition-colors ${filterTab === 'patch' ? 'border-[color:var(--detail-accent,#3D8BD0)] text-[color:var(--detail-accent,#3D8BD0)]' : 'border-transparent text-[color:var(--detail-text-secondary,#64748B)] hover:text-[color:var(--detail-text,#364658)]'}`}
+                      className={`flex-1 flex items-center justify-center gap-1.5 py-2.5 text-[13px] font-medium border-b-2 -mb-px transition-colors ${filterTab === 'patch' ? 'border-[color:var(--tab-active-color,#3D8BD0)] text-[color:var(--tab-active-color,#3D8BD0)]' : 'border-transparent text-[color:var(--tab-inactive-color,#64748B)] hover:text-[color:var(--detail-text,#364658)]'}`}
                     >
                       {registryMode ? 'Registry Template' : packageMode ? 'Package' : 'Patch'}
                       {patchFilter.length > 0 && <span className="size-1.5 rounded-full bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)]" />}
@@ -311,7 +311,7 @@ export function PatchInstallationTab({ installations, showTopology = false, pack
               <TooltipTrigger asChild>
                 <button
                   onClick={() => { setView(v.key); setSearch(''); clearFilters(); }}
-                  className={`flex h-8 w-9 items-center justify-center transition-colors ${i > 0 ? 'border-l border-[color:var(--detail-border,#DFE5ED)]' : ''} ${view === v.key ? 'bg-[color:var(--detail-pill-bg,#EBF5FF)] text-[color:var(--detail-accent,#3D8BD0)]' : 'bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text,#364658)] hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)]'}`}
+                  className={`flex h-8 w-9 items-center justify-center transition-colors ${i > 0 ? 'border-l border-[color:var(--default-button-border,#DFE5ED)]' : ''} ${view === v.key ? 'bg-[color:var(--detail-pill-bg,#EBF5FF)] text-[color:var(--detail-accent,#3D8BD0)]' : 'bg-[color:var(--page-background-color,#fff)] text-[color:var(--default-button-text,#364658)] hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)]'}`}
                 >
                   {v.icon}
                 </button>

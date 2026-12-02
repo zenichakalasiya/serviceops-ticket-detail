@@ -19,7 +19,7 @@ import { onWflHost, wflToFrame } from './wflBridge';
 /* The builder is the whole source app — keep it out of the admin chunk. */
 const LinearBuilder = lazy(() => import('./linear/LinearBuilder'));
 
-const inputCls = 'h-9 w-full rounded border border-[color:var(--detail-border,#d1d5db)] bg-[color:var(--page-background-color,#fff)] pl-9 pr-8 text-[13px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9ca3af)] focus:border-[color:var(--detail-accent,#3D8BD0)] focus:outline-none focus:ring-1 focus:ring-[color:var(--detail-accent,#3D8BD0)]';
+const inputCls = 'h-9 w-full rounded border border-[color:var(--field-border-color,#d1d5db)] bg-[color:var(--page-background-color,#fff)] pl-9 pr-8 text-[13px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9ca3af)] focus:border-[color:var(--focus-color,#3D8BD0)] focus:outline-none focus:ring-1 focus:ring-[color:var(--focus-color,#3D8BD0)]';
 const iconBtn = 'flex size-8 items-center justify-center rounded text-[color:var(--detail-text-secondary,#64748B)] transition-colors hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)] hover:text-[color:var(--detail-text,#364658)]';
 
 const STATUS_TONE: Record<WorkflowRecord['status'], string> = {
@@ -263,7 +263,7 @@ function WorkflowEditor({ record, onClose, onOpen }: { record: WorkflowRecord; o
             )}
           </div>
           <div className="relative">
-            <button type="button" aria-label="More actions" onClick={() => setMenu(menu === 'more' ? null : 'more')} className="flex size-8 items-center justify-center rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text-secondary,#64748B)] transition-colors hover:bg-[color:var(--detail-surface,#F9FAFB)]"><MoreVertical size={15} /></button>
+            <button type="button" aria-label="More actions" onClick={() => setMenu(menu === 'more' ? null : 'more')} className="flex size-8 items-center justify-center rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text-secondary,#64748B)] transition-colors hover:bg-[color:var(--detail-surface,#F9FAFB)]"><MoreVertical size={15} /></button>
             {menu === 'more' && (
               <Menu>
                 <MenuItem icon={<Copy size={15} />} title="Duplicate workflow" onClick={() => { setMenu(null); const c = workflowStore.duplicate(record.id); if (c) { toast.success(`Duplicated as “${c.name}”`); onOpen(c.id); } }} />

@@ -4,7 +4,7 @@
  * ⚠️ No imports from vmData: TicketTable draws this, and must not pull the scan data into the main bundle.
  * Plain hex on purpose — the theme's danger tokens resolve to one red for every tier. */
 const LIT: Record<string, number> = { P0: 4, P1: 3, P2: 2, P3: 1, P4: 0 };
-const COL: Record<string, string> = { P0: '#B42318', P1: '#F04438', P2: '#F79009', P3: '#98A2B3', P4: '#98A2B3' };
+const COL: Record<string, string> = { P0: 'var(--red-70,#B42318)', P1: 'var(--red-50,#F04438)', P2: 'var(--orange-60,#F79009)', P3: 'var(--detail-text-faint,#98A2B3)', P4: 'var(--detail-text-faint,#98A2B3)' };
 const HEIGHTS = [5, 8, 11, 14];
 
 export function PrioBars({ p, title }: { p: string; title?: string }) {

@@ -85,7 +85,7 @@ function Toolbar({ q, setQ, filter, setFilter, count, placeholder }: {
       <div className="relative min-w-[200px] flex-1">
         <Search size={15} className="absolute left-3 top-1/2 -translate-y-1/2 text-[color:var(--detail-text-faint,#9CA3AF)]" />
         <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={placeholder}
-          className="h-8 w-full rounded border border-[color:var(--detail-border,#d1d5db)] bg-[color:var(--page-background-color,#fff)] pl-9 pr-8 text-[13px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9ca3af)] focus:border-[color:var(--detail-accent,#3D8BD0)] focus:outline-none focus:ring-1 focus:ring-[color:var(--detail-accent,#3D8BD0)]" />
+          className="h-8 w-full rounded border border-[color:var(--field-border-color,#d1d5db)] bg-[color:var(--page-background-color,#fff)] pl-9 pr-8 text-[13px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9ca3af)] focus:border-[color:var(--focus-color,#3D8BD0)] focus:outline-none focus:ring-1 focus:ring-[color:var(--focus-color,#3D8BD0)]" />
         {q && <button type="button" onClick={() => setQ('')} className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[color:var(--detail-text-faint,#9ca3af)] hover:text-[color:var(--detail-text,#364658)]"><X size={14} /></button>}
       </div>
       <div className="pill-track">
@@ -117,7 +117,7 @@ function FilterMenu({ filter, setFilter, count }: { filter: Filter; setFilter: (
   return (
     <div className="relative flex-shrink-0">
       <button type="button" onClick={() => setOpen((o) => !o)}
-        className={'inline-flex h-10 items-center gap-1.5 rounded-md border bg-[color:var(--page-background-color,#fff)] px-3 text-[14px] text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F9FAFB)] ' + (open || filter !== 'all' ? 'border-[color:var(--detail-accent,#3D8BD0)]' : 'border-[color:var(--detail-border,#DFE5ED)]')}>
+        className={'inline-flex h-10 items-center gap-1.5 rounded-md border bg-[color:var(--page-background-color,#fff)] px-3 text-[14px] text-[color:var(--default-button-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F9FAFB)] ' + (open || filter !== 'all' ? 'border-[color:var(--detail-accent,#3D8BD0)]' : 'border-[color:var(--default-button-border,#DFE5ED)]')}>
         {FILTERS.find((f) => f.id === filter)!.label} <FilterIcon size={15} className="text-[color:var(--detail-text-secondary,#64748B)]" />
       </button>
       {open && (
@@ -154,7 +154,7 @@ export function FieldConfigurePanel({ field, rules, onClose, onCreate, onReuse }
     <div className="fixed inset-0 z-[10000] flex justify-end bg-black/30" onMouseDown={onClose}>
       <div className="flex h-full w-[840px] max-w-full flex-col bg-[color:var(--page-background-color,#fff)] shadow-xl" onMouseDown={(e) => e.stopPropagation()}>
         <div className="flex items-start gap-3 border-b border-[color:var(--detail-border,#E5E7EB)] px-5 py-4">
-          <button type="button" onClick={onClose} title="Back" className="mt-0.5 flex size-7 flex-shrink-0 items-center justify-center rounded border border-[color:var(--detail-border,#DFE5ED)] text-[color:var(--detail-text-secondary,#64748B)] transition-colors hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)]"><ChevronLeft size={16} /></button>
+          <button type="button" onClick={onClose} title="Back" className="mt-0.5 flex size-7 flex-shrink-0 items-center justify-center rounded border border-[color:var(--default-button-border,#DFE5ED)] text-[color:var(--detail-text-secondary,#64748B)] transition-colors hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)]"><ChevronLeft size={16} /></button>
           <div className="min-w-0 flex-1">
             <h2 className="text-[20px] font-medium leading-7 text-[color:var(--page-text-color,#1D2A3E)]">Configure {field.label}</h2>
             <p className="mt-1 text-[14px] text-[color:var(--detail-text-muted,#7B8FA5)]">Create a new rule or add this condition to an existing rule that already uses the {field.label} field. <DocLink /></p>
@@ -172,7 +172,7 @@ export function FieldConfigurePanel({ field, rules, onClose, onCreate, onReuse }
           <h3 className="mb-3 mt-7 text-[16px] font-medium text-[color:var(--page-text-color,#1D2A3E)]">Reuse an existing rule that already uses condition or action logic for {field.label}</h3>
           <div className="flex items-center gap-2.5">
             <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Select by rule name..."
-              className="h-10 min-w-0 flex-1 rounded-md border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-3.5 text-[14px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#98A2B3)] focus:border-[color:var(--detail-accent,#3D8BD0)] focus:outline-none focus:ring-1 focus:ring-[color:var(--detail-accent,#3D8BD0)]" />
+              className="h-10 min-w-0 flex-1 rounded-md border border-[color:var(--field-border-color,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-3.5 text-[14px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#98A2B3)] focus:border-[color:var(--focus-color,#3D8BD0)] focus:outline-none focus:ring-1 focus:ring-[color:var(--focus-color,#3D8BD0)]" />
             <FilterMenu filter={filter} setFilter={setFilter} count={count} />
           </div>
 

@@ -108,7 +108,7 @@ function EditMenu({ onDetails, onCustomize }: { onDetails: () => void; onCustomi
         aria-expanded={open}
         title="Edit"
         className={`flex h-8 items-center gap-0.5 rounded border px-2 transition-colors ${
-          open ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--detail-pill-bg,#EAF3FB)] text-[color:var(--detail-accent,#3D8BD0)]' : 'border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text-secondary,#64748B)] hover:border-[color:var(--border-color-hover,#C3CBD6)] hover:text-[color:var(--detail-accent,#3D8BD0)]'
+          open ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--detail-pill-bg,#EAF3FB)] text-[color:var(--detail-accent,#3D8BD0)]' : 'border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text-secondary,#64748B)] hover:border-[color:var(--border-color-hover,#C3CBD6)] hover:text-[color:var(--detail-accent,#3D8BD0)]'
         }`}
       >
         <Pencil size={14} />
@@ -158,7 +158,7 @@ function PortalCard({ p, url, href, isDefault, on, onToggle, onCustomize, onEdit
       <button
         onClick={onCustomize}
         title={`Edit ${p.name}`}
-        className="relative h-[124px] w-[220px] flex-shrink-0 overflow-hidden rounded-lg border border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--detail-surface,#F4F6FA)] transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)]"
+        className="relative h-[124px] w-[220px] flex-shrink-0 overflow-hidden rounded-lg border border-[color:var(--default-button-border,#E5E7EB)] bg-[color:var(--detail-surface,#F4F6FA)] transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)]"
       >
         {thumb.kind === 'default' && <PortalThumb />}
         {thumb.kind === 'template' && <TemplateArt layout={thumb.template.layout} accent={thumb.template.accent} />}
@@ -180,7 +180,7 @@ function PortalCard({ p, url, href, isDefault, on, onToggle, onCustomize, onEdit
               title={`Edit ${p.name}`}
               className="min-w-0 truncate text-left text-[15px] font-semibold text-[color:var(--page-text-color,#1F2937)] transition-colors hover:text-[color:var(--detail-accent,#3D8BD0)]"
             >{p.name}</button>
-            <span className={`flex-shrink-0 rounded-sm px-1.5 py-0.5 text-[11px] font-semibold ${published ? 'bg-[color:var(--detail-tag-success-bg,#ECFDF3)] text-[color:var(--green-60,#22A06B)]' : 'bg-[color:var(--detail-segment-active-bg,#F1F5F9)] text-[color:var(--detail-text-secondary,#64748B)]'}`}>{p.status}</span>
+            <span className={`flex-shrink-0 rounded-sm px-1.5 py-0.5 text-[11px] font-semibold ${published ? 'bg-[color:var(--detail-tag-success-bg,#ECFDF3)] text-[color:var(--detail-tag-success-text,#22A06B)]' : 'bg-[color:var(--detail-segment-active-bg,#F1F5F9)] text-[color:var(--detail-text-secondary,#64748B)]'}`}>{p.status}</span>
             {isDefault && <span className="flex-shrink-0 rounded-sm bg-[color:var(--detail-pill-bg,#e8f4fd)] px-1.5 py-0.5 text-[11px] font-semibold text-[color:var(--detail-accent,#3D8BD0)]">Default</span>}
           </div>
 
@@ -250,7 +250,7 @@ function PortalCard({ p, url, href, isDefault, on, onToggle, onCustomize, onEdit
 
 const CURRENT_USER = 'Aarti Shah';
 
-const inputCls = 'h-9 w-full rounded border border-[color:var(--detail-border,#d1d5db)] bg-[color:var(--page-background-color,#fff)] pl-9 pr-8 text-[13px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9ca3af)] focus:border-[color:var(--detail-accent,#3D8BD0)] focus:outline-none focus:ring-1 focus:ring-[color:var(--detail-accent,#3D8BD0)]';
+const inputCls = 'h-9 w-full rounded border border-[color:var(--field-border-color,#d1d5db)] bg-[color:var(--page-background-color,#fff)] pl-9 pr-8 text-[13px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9ca3af)] focus:border-[color:var(--focus-color,#3D8BD0)] focus:outline-none focus:ring-1 focus:ring-[color:var(--focus-color,#3D8BD0)]';
 
 const accentFor = (page: PortalPage) => PORTAL_TEMPLATES.find((t) => t.name === page.source)?.accent;
 
@@ -346,7 +346,7 @@ function ConfirmDelete({ page, onCancel, onConfirm }: { page: PortalPage; onCanc
             : 'This draft has never been published, so nothing changes for requesters.'}
         </p>
         <div className="flex justify-end gap-2 border-t border-[color:var(--detail-border,#e5e7eb)] px-5 py-3">
-          <button onClick={onCancel} className="inline-flex h-8 items-center rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-3.5 text-[13px] font-medium text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]">Cancel</button>
+          <button onClick={onCancel} className="inline-flex h-8 items-center rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-3.5 text-[13px] font-medium text-[color:var(--default-button-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]">Cancel</button>
           <button onClick={onConfirm} className="inline-flex h-8 items-center rounded bg-[color:var(--red-60-fill,#DC2626)] px-3.5 text-[13px] font-medium text-[color:var(--on-fill,#fff)] transition-colors hover:bg-[color:var(--red-70-fill,#B91C1C)]">Delete page</button>
         </div>
       </div>

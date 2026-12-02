@@ -142,7 +142,7 @@ export function TaskFormPanel({ task, onClose, onSave }: TaskFormPanelProps) {
                 value={formData.subject}
                 onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
                 placeholder="Enter task subject"
-                className="w-full px-3 py-2 text-sm border border-[color:var(--detail-border,#DFE5ED)] rounded focus:outline-none focus:border-[color:var(--detail-accent,#3D8BD0)] transition-colors"
+                className="w-full px-3 py-2 text-sm border border-[color:var(--field-border-color,#DFE5ED)] rounded focus:outline-none focus:border-[color:var(--focus-color,#3D8BD0)] transition-colors"
               />
             </div>
 
@@ -153,7 +153,7 @@ export function TaskFormPanel({ task, onClose, onSave }: TaskFormPanelProps) {
                 <div className="group relative" ref={userGroupRef}>
                   <button
                     onClick={() => setShowUserGroupDropdown(!showUserGroupDropdown)}
-                    className="w-full px-3 pr-8 py-2 text-sm text-[color:var(--detail-text,#364658)] bg-[color:var(--page-background-color,#fff)] border border-[color:var(--detail-border,#DFE5ED)] rounded hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)] focus:outline-none focus:border-[color:var(--detail-accent,#3D8BD0)] transition-colors text-left"
+                    className="w-full px-3 pr-8 py-2 text-sm text-[color:var(--default-button-text,#364658)] bg-[color:var(--page-background-color,#fff)] border border-[color:var(--default-button-border,#DFE5ED)] rounded hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)] focus:outline-none focus:border-[color:var(--focus-color,#3D8BD0)] transition-colors text-left"
                   >
                     {formData.userGroup}
                   </button>
@@ -183,7 +183,7 @@ export function TaskFormPanel({ task, onClose, onSave }: TaskFormPanelProps) {
                 <div className="group relative" ref={assigneeRef}>
                   <button
                     onClick={() => setShowAssigneeDropdown(!showAssigneeDropdown)}
-                    className="w-full px-3 pr-8 py-2 text-sm text-[color:var(--detail-text,#364658)] bg-[color:var(--page-background-color,#fff)] border border-[color:var(--detail-border,#DFE5ED)] rounded hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)] focus:outline-none focus:border-[color:var(--detail-accent,#3D8BD0)] transition-colors text-left"
+                    className="w-full px-3 pr-8 py-2 text-sm text-[color:var(--default-button-text,#364658)] bg-[color:var(--page-background-color,#fff)] border border-[color:var(--default-button-border,#DFE5ED)] rounded hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)] focus:outline-none focus:border-[color:var(--focus-color,#3D8BD0)] transition-colors text-left"
                   >
                     {formData.assignee}
                   </button>
@@ -215,7 +215,7 @@ export function TaskFormPanel({ task, onClose, onSave }: TaskFormPanelProps) {
               <div className="group relative" ref={taskTypeRef}>
                 <button
                   onClick={() => setShowTaskTypeDropdown(!showTaskTypeDropdown)}
-                  className="w-full px-3 pr-8 py-2 text-sm text-[color:var(--detail-text,#364658)] bg-[color:var(--page-background-color,#fff)] border border-[color:var(--detail-border,#DFE5ED)] rounded hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)] focus:outline-none focus:border-[color:var(--detail-accent,#3D8BD0)] transition-colors text-left"
+                  className="w-full px-3 pr-8 py-2 text-sm text-[color:var(--default-button-text,#364658)] bg-[color:var(--page-background-color,#fff)] border border-[color:var(--default-button-border,#DFE5ED)] rounded hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)] focus:outline-none focus:border-[color:var(--focus-color,#3D8BD0)] transition-colors text-left"
                 >
                   {formData.taskType}
                 </button>
@@ -262,7 +262,7 @@ export function TaskFormPanel({ task, onClose, onSave }: TaskFormPanelProps) {
                 <div className="group relative" ref={statusRef}>
                   <button
                     onClick={() => setShowStatusDropdown(!showStatusDropdown)}
-                    className="w-full px-3 pr-8 py-2 text-sm text-[color:var(--detail-text,#364658)] bg-[color:var(--page-background-color,#fff)] border border-[color:var(--detail-border,#DFE5ED)] rounded hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)] focus:outline-none focus:border-[color:var(--detail-accent,#3D8BD0)] transition-colors text-left"
+                    className="w-full px-3 pr-8 py-2 text-sm text-[color:var(--default-button-text,#364658)] bg-[color:var(--page-background-color,#fff)] border border-[color:var(--default-button-border,#DFE5ED)] rounded hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)] focus:outline-none focus:border-[color:var(--focus-color,#3D8BD0)] transition-colors text-left"
                   >
                     {formData.status}
                   </button>
@@ -296,7 +296,7 @@ export function TaskFormPanel({ task, onClose, onSave }: TaskFormPanelProps) {
                 <div className="group relative" ref={priorityRef}>
                   <button
                     onClick={() => setShowPriorityDropdown(!showPriorityDropdown)}
-                    className="w-full px-3 pr-8 py-2 text-sm text-[color:var(--detail-text,#364658)] bg-[color:var(--page-background-color,#fff)] border border-[color:var(--detail-border,#DFE5ED)] rounded hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)] focus:outline-none focus:border-[color:var(--detail-accent,#3D8BD0)] transition-colors text-left"
+                    className="w-full px-3 pr-8 py-2 text-sm text-[color:var(--default-button-text,#364658)] bg-[color:var(--page-background-color,#fff)] border border-[color:var(--default-button-border,#DFE5ED)] rounded hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)] focus:outline-none focus:border-[color:var(--focus-color,#3D8BD0)] transition-colors text-left"
                   >
                     {formData.priority}
                   </button>
@@ -334,13 +334,13 @@ export function TaskFormPanel({ task, onClose, onSave }: TaskFormPanelProps) {
                   type="number"
                   value={formData.notifyBefore}
                   onChange={(e) => setFormData({ ...formData, notifyBefore: e.target.value })}
-                  className="w-20 px-3 py-2 text-sm border border-r-0 border-[color:var(--detail-border,#DFE5ED)] rounded-l focus:outline-none focus:border-[color:var(--detail-accent,#3D8BD0)] transition-colors"
+                  className="w-20 px-3 py-2 text-sm border border-r-0 border-[color:var(--field-border-color,#DFE5ED)] rounded-l focus:outline-none focus:border-[color:var(--focus-color,#3D8BD0)] transition-colors"
                   min="0"
                 />
                 <div className="group relative flex-1" ref={notifyUnitRef}>
                   <button
                     onClick={() => setShowNotifyUnitDropdown(!showNotifyUnitDropdown)}
-                    className="w-full px-3 pr-8 py-2 text-sm text-[color:var(--detail-text,#364658)] bg-[color:var(--page-background-color,#fff)] border border-[color:var(--detail-border,#DFE5ED)] rounded-r hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)] focus:outline-none focus:border-[color:var(--detail-accent,#3D8BD0)] transition-colors text-left"
+                    className="w-full px-3 pr-8 py-2 text-sm text-[color:var(--default-button-text,#364658)] bg-[color:var(--page-background-color,#fff)] border border-[color:var(--default-button-border,#DFE5ED)] rounded-r hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)] focus:outline-none focus:border-[color:var(--focus-color,#3D8BD0)] transition-colors text-left"
                   >
                     {formData.notifyUnit}
                   </button>
@@ -374,14 +374,14 @@ export function TaskFormPanel({ task, onClose, onSave }: TaskFormPanelProps) {
                 onChange={(e) => setFormData({ ...formData, description: e.target.value })}
                 placeholder="Description"
                 rows={6}
-                className="w-full px-3 py-2 text-sm border border-[color:var(--detail-border,#DFE5ED)] rounded focus:outline-none focus:border-[color:var(--detail-accent,#3D8BD0)] transition-colors resize-none"
+                className="w-full px-3 py-2 text-sm border border-[color:var(--field-border-color,#DFE5ED)] rounded focus:outline-none focus:border-[color:var(--focus-color,#3D8BD0)] transition-colors resize-none"
               />
             </div>
 
             {/* Attachment */}
             <div>
               <label className="block text-xs text-[color:var(--detail-text-muted,#7B8FA5)] mb-1.5">Attachment</label>
-              <button className="px-4 py-2 text-sm bg-[color:var(--page-background-color,#fff)] border border-[color:var(--detail-border,#DFE5ED)] text-[color:var(--detail-text,#364658)] rounded hover:bg-[color:var(--detail-surface,#F5F7FA)] hover:border-[color:var(--detail-accent,#3D8BD0)] transition-colors flex items-center gap-2">
+              <button className="px-4 py-2 text-sm bg-[color:var(--page-background-color,#fff)] border border-[color:var(--default-button-border,#DFE5ED)] text-[color:var(--default-button-text,#364658)] rounded hover:bg-[color:var(--detail-surface,#F5F7FA)] hover:border-[color:var(--detail-accent,#3D8BD0)] transition-colors flex items-center gap-2">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                   <path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48" />
                 </svg>

@@ -477,13 +477,13 @@ export function ProjectPlanningTab({ project, drawerWidth }: { project: Project 
         value={draft.name}
         onChange={(e) => setDraft((d) => ({ ...d, name: e.target.value }))}
         placeholder={i.kind === 'summary' ? 'Summary task name...' : i.kind === 'milestone' ? 'Milestone name...' : 'Task name...'}
-        className="h-8 min-w-[160px] flex-1 rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-2.5 text-[13px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:border-transparent focus:outline-none focus:ring-2 focus:ring-[color:var(--detail-accent,#3D8BD0)]"
+        className="h-8 min-w-[160px] flex-1 rounded border border-[color:var(--field-border-color,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-2.5 text-[13px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:border-transparent focus:outline-none focus:ring-2 focus:ring-[color:var(--focus-color,#3D8BD0)]"
       />
       {i.kind !== 'summary' && (
         <select
           value={draft.assignee}
           onChange={(e) => setDraft((d) => ({ ...d, assignee: e.target.value }))}
-          className="app-select h-8 cursor-pointer rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] pl-2 text-[12px] text-[color:var(--detail-text,#364658)] focus:border-[color:var(--detail-accent,#3D8BD0)] focus:outline-none"
+          className="app-select h-8 cursor-pointer rounded border border-[color:var(--field-border-color,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] pl-2 text-[12px] text-[color:var(--detail-text,#364658)] focus:border-[color:var(--focus-color,#3D8BD0)] focus:outline-none"
         >
           <option value="">Unassigned</option>
           {ASSIGNEES.map((a) => (
@@ -496,7 +496,7 @@ export function ProjectPlanningTab({ project, drawerWidth }: { project: Project 
           <select
             value={draft.status}
             onChange={(e) => setDraft((d) => ({ ...d, status: e.target.value }))}
-            className="app-select h-8 cursor-pointer rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] pl-2 text-[12px] text-[color:var(--detail-text,#364658)] focus:border-[color:var(--detail-accent,#3D8BD0)] focus:outline-none"
+            className="app-select h-8 cursor-pointer rounded border border-[color:var(--field-border-color,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] pl-2 text-[12px] text-[color:var(--detail-text,#364658)] focus:border-[color:var(--focus-color,#3D8BD0)] focus:outline-none"
           >
             {Object.keys(PLAN_STATUS_DOT).map((o) => (
               <option key={o}>{o}</option>
@@ -505,7 +505,7 @@ export function ProjectPlanningTab({ project, drawerWidth }: { project: Project 
           <select
             value={draft.priority}
             onChange={(e) => setDraft((d) => ({ ...d, priority: e.target.value }))}
-            className="app-select h-8 cursor-pointer rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] pl-2 text-[12px] text-[color:var(--detail-text,#364658)] focus:border-[color:var(--detail-accent,#3D8BD0)] focus:outline-none"
+            className="app-select h-8 cursor-pointer rounded border border-[color:var(--field-border-color,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] pl-2 text-[12px] text-[color:var(--detail-text,#364658)] focus:border-[color:var(--focus-color,#3D8BD0)] focus:outline-none"
           >
             {Object.keys(PLAN_PRIORITY_DOT).map((o) => (
               <option key={o}>{o}</option>
@@ -517,7 +517,7 @@ export function ProjectPlanningTab({ project, drawerWidth }: { project: Project 
         type="date"
         value={draft.start}
         onChange={(e) => setDraft((d) => ({ ...d, start: e.target.value }))}
-        className="h-8 rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-2 text-[12px] text-[color:var(--detail-text,#364658)] focus:border-[color:var(--detail-accent,#3D8BD0)] focus:outline-none"
+        className="h-8 rounded border border-[color:var(--field-border-color,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-2 text-[12px] text-[color:var(--detail-text,#364658)] focus:border-[color:var(--focus-color,#3D8BD0)] focus:outline-none"
       />
       {i.kind !== 'milestone' && (
         <>
@@ -526,7 +526,7 @@ export function ProjectPlanningTab({ project, drawerWidth }: { project: Project 
             type="date"
             value={draft.end}
             onChange={(e) => setDraft((d) => ({ ...d, end: e.target.value }))}
-            className="h-8 rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-2 text-[12px] text-[color:var(--detail-text,#364658)] focus:border-[color:var(--detail-accent,#3D8BD0)] focus:outline-none"
+            className="h-8 rounded border border-[color:var(--field-border-color,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-2 text-[12px] text-[color:var(--detail-text,#364658)] focus:border-[color:var(--focus-color,#3D8BD0)] focus:outline-none"
           />
         </>
       )}
@@ -538,7 +538,7 @@ export function ProjectPlanningTab({ project, drawerWidth }: { project: Project 
             max={100}
             value={draft.progress}
             onChange={(e) => setDraft((d) => ({ ...d, progress: e.target.value }))}
-            className="h-8 w-[58px] rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-2 text-[12px] tabular-nums text-[color:var(--detail-text,#364658)] focus:border-[color:var(--detail-accent,#3D8BD0)] focus:outline-none"
+            className="h-8 w-[58px] rounded border border-[color:var(--field-border-color,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-2 text-[12px] tabular-nums text-[color:var(--detail-text,#364658)] focus:border-[color:var(--focus-color,#3D8BD0)] focus:outline-none"
           />
           <span className="text-[11px] text-[color:var(--detail-text-muted,#7B8FA5)]">%</span>
         </span>
@@ -547,7 +547,7 @@ export function ProjectPlanningTab({ project, drawerWidth }: { project: Project 
         <button onClick={saveEdit} title="Save" className="flex size-8 items-center justify-center rounded bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] text-[color:var(--on-fill,#fff)] transition-colors hover:bg-[color:var(--primary-button-hover-bg,#2F7AB8)] hover:[--on-fill:var(--primary-button-text,#fff)]">
           <Check size={15} />
         </button>
-        <button onClick={cancelEdit} title="Cancel" className="flex size-8 items-center justify-center rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text-secondary,#64748B)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]">
+        <button onClick={cancelEdit} title="Cancel" className="flex size-8 items-center justify-center rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text-secondary,#64748B)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]">
           <X size={15} />
         </button>
       </span>
@@ -664,7 +664,7 @@ export function ProjectPlanningTab({ project, drawerWidth }: { project: Project 
               onChange={(e) => toggleDone(i, e.target.checked)}
               onClick={(e) => e.stopPropagation()}
               title={i.status === 'Closed' ? 'Reopen' : 'Mark as done'}
-              className="h-3.5 w-3.5 flex-shrink-0 cursor-pointer rounded border-[color:var(--detail-border,#d1d5db)] text-[color:var(--detail-accent,#3D8BD0)] focus:ring-[color:var(--detail-accent,#3D8BD0)] focus:ring-offset-0"
+              className="h-3.5 w-3.5 flex-shrink-0 cursor-pointer rounded border-[color:var(--field-border-color,#d1d5db)] text-[color:var(--detail-accent,#3D8BD0)] focus:ring-[color:var(--focus-color,#3D8BD0)] focus:ring-offset-0"
             />
             <span className="whitespace-nowrap rounded bg-[color:var(--detail-pill-bg,#e8f4fd)] px-1.5 py-0.5 text-[11px] font-semibold text-[color:var(--detail-accent,#3D8BD0)]">{i.id}</span>
             <span className={`min-w-0 truncate text-[13px] font-medium ${i.status === 'Closed' ? 'text-[color:var(--detail-text-faint,#94A3B8)] line-through' : 'text-[color:var(--detail-text,#364658)]'}`}>{i.name}</span>
@@ -675,7 +675,7 @@ export function ProjectPlanningTab({ project, drawerWidth }: { project: Project 
               return (
                 <span
                   title="Sub tasks"
-                  className={`inline-flex flex-shrink-0 items-center gap-1 rounded-sm px-1.5 py-0.5 text-[10px] font-semibold tabular-nums ${done === subs.length ? 'bg-[color:var(--detail-tag-success-bg,#E7F6EE)] text-[color:var(--green-60,#16A34A)]' : 'bg-[color:var(--detail-segment-active-bg,#F1F5F9)] text-[color:var(--detail-text-secondary,#64748B)]'}`}
+                  className={`inline-flex flex-shrink-0 items-center gap-1 rounded-sm px-1.5 py-0.5 text-[10px] font-semibold tabular-nums ${done === subs.length ? 'bg-[color:var(--detail-tag-success-bg,#E7F6EE)] text-[color:var(--detail-tag-success-text,#16A34A)]' : 'bg-[color:var(--detail-segment-active-bg,#F1F5F9)] text-[color:var(--detail-text-secondary,#64748B)]'}`}
                 >
                   <ListTree size={11} />
                   {done}/{subs.length}
@@ -852,7 +852,7 @@ export function ProjectPlanningTab({ project, drawerWidth }: { project: Project 
                                 const end = i.kind === 'milestone' ? start : i.end.getTime() < start.getTime() ? start : i.end;
                                 setField(i.id, { start, end });
                               }}
-                              className="h-8 w-full rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-2 text-[12px] text-[color:var(--detail-text,#364658)] focus:border-[color:var(--detail-accent,#3D8BD0)] focus:outline-none"
+                              className="h-8 w-full rounded border border-[color:var(--field-border-color,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-2 text-[12px] text-[color:var(--detail-text,#364658)] focus:border-[color:var(--focus-color,#3D8BD0)] focus:outline-none"
                             />
                           </label>
                           {i.kind !== 'milestone' && (
@@ -866,7 +866,7 @@ export function ProjectPlanningTab({ project, drawerWidth }: { project: Project 
                                   if (end.getTime() < i.start.getTime()) end = i.start;
                                   setField(i.id, { end });
                                 }}
-                                className="h-8 w-full rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-2 text-[12px] text-[color:var(--detail-text,#364658)] focus:border-[color:var(--detail-accent,#3D8BD0)] focus:outline-none"
+                                className="h-8 w-full rounded border border-[color:var(--field-border-color,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-2 text-[12px] text-[color:var(--detail-text,#364658)] focus:border-[color:var(--focus-color,#3D8BD0)] focus:outline-none"
                               />
                             </label>
                           )}
@@ -1085,7 +1085,7 @@ export function ProjectPlanningTab({ project, drawerWidth }: { project: Project 
               <button
                 onClick={() => setSearchOpen(true)}
                 title="Search"
-                className="flex size-8 items-center justify-center rounded border border-[color:var(--detail-border,#DFE5ED)] text-[color:var(--detail-text-muted,#7B8FA5)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)] hover:text-[color:var(--detail-text,#364658)]"
+                className="flex size-8 items-center justify-center rounded border border-[color:var(--default-button-border,#DFE5ED)] text-[color:var(--detail-text-muted,#7B8FA5)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)] hover:text-[color:var(--detail-text,#364658)]"
               >
                 <Search size={16} />
               </button>
@@ -1104,7 +1104,7 @@ export function ProjectPlanningTab({ project, drawerWidth }: { project: Project 
             className={`flex size-8 items-center justify-center rounded border transition-colors ${
               planFilter !== 'all'
                 ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--detail-pill-bg,#EAF2FB)] text-[color:var(--detail-accent,#3D8BD0)]'
-                : 'border-[color:var(--detail-border,#DFE5ED)] text-[color:var(--detail-text-muted,#7B8FA5)] hover:bg-[color:var(--detail-surface,#F5F7FA)] hover:text-[color:var(--detail-text,#364658)]'
+                : 'border-[color:var(--default-button-border,#DFE5ED)] text-[color:var(--detail-text-muted,#7B8FA5)] hover:bg-[color:var(--detail-surface,#F5F7FA)] hover:text-[color:var(--detail-text,#364658)]'
             }`}
           >
             <Filter size={16} />
@@ -1171,7 +1171,7 @@ export function ProjectPlanningTab({ project, drawerWidth }: { project: Project 
                 className={`flex size-8 items-center justify-center rounded border transition-colors ${
                   view === id
                     ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--detail-pill-bg,#EAF2FB)] text-[color:var(--detail-accent,#3D8BD0)]'
-                    : 'border-[color:var(--detail-border,#DFE5ED)] text-[color:var(--detail-text-muted,#7B8FA5)] hover:bg-[color:var(--detail-surface,#F5F7FA)] hover:text-[color:var(--detail-text,#364658)]'
+                    : 'border-[color:var(--default-button-border,#DFE5ED)] text-[color:var(--detail-text-muted,#7B8FA5)] hover:bg-[color:var(--detail-surface,#F5F7FA)] hover:text-[color:var(--detail-text,#364658)]'
                 }`}
               >
                 <Icon size={15} />

@@ -309,7 +309,7 @@ export function AdminFormBuilder({ fields, onFields, rules = NO_RULES, onCreateR
               <span className="text-[color:var(--detail-text,#364658)]">{rulesUsing(pendingRemove.id).map((r) => r.name).join(', ')}</span>. They will stop matching it.
             </p>
             <div className="mt-5 flex justify-end gap-2">
-              <button type="button" onClick={() => setPendingRemove(null)} className="h-9 rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-4 text-[13px] font-medium text-[color:var(--detail-text,#364658)] hover:bg-[color:var(--detail-surface,#F9FAFB)]">Keep field</button>
+              <button type="button" onClick={() => setPendingRemove(null)} className="h-9 rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-4 text-[13px] font-medium text-[color:var(--default-button-text,#364658)] hover:bg-[color:var(--detail-surface,#F9FAFB)]">Keep field</button>
               <button type="button" onClick={() => remove(pendingRemove, true)} className="h-9 rounded bg-[color:var(--red-60-fill,#DC2626)] px-4 text-[13px] font-medium text-[color:var(--on-fill,#fff)] hover:bg-[color:var(--red-70-fill,#B91C1C)]">Remove field</button>
             </div>
           </div>

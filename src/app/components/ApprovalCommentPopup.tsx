@@ -130,7 +130,7 @@ export function ApprovalCommentPopup({ isOpen, onClose, approvalId, approvalSubj
             <button
               onClick={() => setSortNewestFirst((s) => !s)}
               title={sortNewestFirst ? 'Newest first' : 'Oldest first'}
-              className="size-8 flex items-center justify-center border border-[color:var(--detail-border,#DFE5ED)] rounded text-[color:var(--detail-text-muted,#7B8FA5)] hover:bg-[color:var(--detail-surface,#F5F7FA)] hover:text-[color:var(--detail-text,#364658)] transition-colors flex-shrink-0"
+              className="size-8 flex items-center justify-center border border-[color:var(--default-button-border,#DFE5ED)] rounded text-[color:var(--detail-text-muted,#7B8FA5)] hover:bg-[color:var(--detail-surface,#F5F7FA)] hover:text-[color:var(--detail-text,#364658)] transition-colors flex-shrink-0"
             >
               <ArrowUpDown size={16} />
             </button>

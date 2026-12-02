@@ -246,7 +246,7 @@ export function SupportPortalTemplateGallery({ onClose, onUse, onStartBlank }: G
                         onClick={() => setSelectedId(t.id)}
                         onDoubleClick={() => onUse(t)}
                         className={`group flex flex-col overflow-hidden rounded-lg border text-left transition-all ${
-                          on ? 'border-[#3D8BD0] shadow-[0_0_0_1px_#3D8BD0]' : 'border-[#E5E7EB] hover:border-[#3D8BD0]'
+                          on ? 'border-[#3D8BD0] shadow-[0_0_0_1px_var(--detail-accent,#3D8BD0)]' : 'border-[#E5E7EB] hover:border-[#3D8BD0]'
                         }`}
                       >
                         <span className="relative block h-[150px] w-full overflow-hidden border-b border-[#E5E7EB] bg-[#F7F9FC]">

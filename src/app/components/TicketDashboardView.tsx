@@ -139,7 +139,7 @@ function Tile({
 }) {
   const body = (
     <div
-      className={`flex items-start gap-3 rounded-lg border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] p-3.5 text-left transition-all ${
+      className={`flex items-start gap-3 rounded-lg border border-[color:var(--widget-border-color,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] p-3.5 text-left transition-all ${
         onClick ? 'cursor-pointer hover:border-[color:var(--border-color-hover,#C9D4E0)] hover:shadow-[0_2px_10px_rgba(16,24,40,0.07)]' : ''
       }`}
     >
@@ -1139,7 +1139,7 @@ export function TicketDashboardView({
                     ].map((c) => (
                       <th
                         key={c.k}
-                        className={`${c.cls} whitespace-nowrap bg-[color:var(--page-background-color,#fff)] py-1.5 text-left text-[11px] font-semibold uppercase tracking-wide text-[color:var(--detail-text-secondary,#64748B)] shadow-[inset_0_-1px_0_#E5E7EB]`}
+                        className={`${c.cls} whitespace-nowrap bg-[color:var(--page-background-color,#fff)] py-1.5 text-left text-[11px] font-semibold uppercase tracking-wide text-[color:var(--detail-text-secondary,#64748B)] shadow-[inset_0_-1px_0_var(--detail-border-soft,#E5E7EB)]`}
                       >
                         {c.label}
                       </th>

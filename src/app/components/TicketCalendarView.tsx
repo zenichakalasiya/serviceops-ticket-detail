@@ -26,9 +26,9 @@ const MONTHS = [
 /** SLA tone drives the chip colour — the same rule the grid's Due By pill uses.
     Exported with the helpers below: the Gantt view speaks this same vocabulary. */
 export const TONE: Record<string, { dot: string; bg: string; fg: string }> = {
-  breached: { dot: 'var(--red-60,#EF4444)', bg: 'var(--detail-tag-danger-bg,#FEF2F2)', fg: 'var(--detail-tag-danger-text,#B42318)' },
-  due: { dot: 'var(--yellow-60,#F59E0B)', bg: 'var(--detail-tag-warning-bg,#FFFAEB)', fg: 'var(--detail-tag-warning-text,#B54708)' },
-  ok: { dot: 'var(--green-50,#22C55E)', bg: 'var(--detail-tag-success-bg,#F0FDF4)', fg: 'var(--detail-tag-success-text,#15803D)' },
+  breached: { dot: 'var(--detail-tag-danger-text,#EF4444)', bg: 'var(--detail-tag-danger-bg,#FEF2F2)', fg: 'var(--detail-tag-danger-text,#B42318)' },
+  due: { dot: 'var(--detail-tag-warning-text,#F59E0B)', bg: 'var(--detail-tag-warning-bg,#FFFAEB)', fg: 'var(--detail-tag-warning-text,#B54708)' },
+  ok: { dot: 'var(--detail-tag-success-text,#22C55E)', bg: 'var(--detail-tag-success-bg,#F0FDF4)', fg: 'var(--detail-tag-success-text,#15803D)' },
   done: { dot: '#94A3B8', bg: 'var(--detail-surface,#F8FAFC)', fg: 'var(--detail-text-secondary,#64748B)' },
 };
 
@@ -422,9 +422,9 @@ export const readinessOf = (
   const sp = stageProgress(t);
   if (!sp) return null;
   const pct = Math.round((sp.n / sp.m) * 100);
-  const red = { color: 'var(--red-60,#EF4444)', bg: 'var(--detail-tag-danger-bg,#FEF2F2)', fg: 'var(--detail-tag-danger-text,#B42318)' };
-  const amber = { color: 'var(--yellow-60,#F59E0B)', bg: 'var(--detail-tag-warning-bg,#FFFAEB)', fg: 'var(--detail-tag-warning-text,#B54708)' };
-  const green = { color: 'var(--green-50,#22C55E)', bg: 'var(--detail-tag-success-bg,#F0FDF4)', fg: 'var(--detail-tag-success-text,#15803D)' };
+  const red = { color: 'var(--detail-tag-danger-text,#EF4444)', bg: 'var(--detail-tag-danger-bg,#FEF2F2)', fg: 'var(--detail-tag-danger-text,#B42318)' };
+  const amber = { color: 'var(--detail-tag-warning-text,#F59E0B)', bg: 'var(--detail-tag-warning-bg,#FFFAEB)', fg: 'var(--detail-tag-warning-text,#B54708)' };
+  const green = { color: 'var(--detail-tag-success-text,#22C55E)', bg: 'var(--detail-tag-success-bg,#F0FDF4)', fg: 'var(--detail-tag-success-text,#15803D)' };
   const gray = { color: '#94A3B8', bg: 'var(--detail-surface,#F8FAFC)', fg: 'var(--detail-text-secondary,#64748B)' };
   if (/completed|closed/i.test(st)) return { pct: 100, ...green };
   if (/review: failed/i.test(st)) return { pct, ...red, note: 'blocked' };
@@ -655,7 +655,7 @@ export function TicketCalendarView({
           <div className="flex items-center overflow-hidden rounded border border-[color:var(--detail-border,#DFE5ED)]">
             <button
               onClick={() => step(-1)}
-              className="inline-flex h-8 w-8 items-center justify-center border-r border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text-secondary,#6b7280)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)] hover:text-[color:var(--detail-text,#364658)]"
+              className="inline-flex h-8 w-8 items-center justify-center border-r border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text-secondary,#6b7280)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)] hover:text-[color:var(--detail-text,#364658)]"
             >
               <ChevronLeft size={15} />
             </button>

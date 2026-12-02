@@ -22,7 +22,7 @@ const TYPE_TONES: { match: string[]; bg: string; text: string }[] = [
   { match: ['xls', 'xlsx', 'csv'], bg: 'var(--detail-tag-success-bg,#ECFDF3)', text: 'var(--detail-tag-success-text,#067647)' },
   { match: ['ppt', 'pptx'], bg: 'var(--detail-tag-warning-bg,#FFF4ED)', text: 'var(--detail-tag-danger-text,#B93815)' },
   { match: ['png', 'jpg', 'jpeg', 'gif', 'webp', 'svg', 'bmp'], bg: 'var(--detail-pill-bg,#F4F3FF)', text: 'var(--purple-80,#5925DC)' },
-  { match: ['zip', 'rar', '7z', 'tar', 'gz'], bg: 'var(--detail-tag-warning-bg,#FEF6E7)', text: 'var(--orange-80,#B4690E)' },
+  { match: ['zip', 'rar', '7z', 'tar', 'gz'], bg: 'var(--detail-tag-warning-bg,#FEF6E7)', text: 'var(--detail-tag-warning-text,#B4690E)' },
   { match: ['msg', 'eml'], bg: 'var(--purple-05,#FDF2FA)', text: 'var(--detail-tag-danger-text,#C11574)' },
 ];
 const DEFAULT_TONE = { bg: 'var(--detail-segment-active-bg,#F1F5F9)', text: 'var(--detail-text-secondary,#475467)' };
@@ -95,7 +95,7 @@ export function DescriptionAttachments({
           {total > 0 && <span className="text-[11px] text-[color:var(--detail-text-faint,#94A3B8)]">{formatBytes(total)}</span>}
           <button
             onClick={() => toast.success(`Downloading ${live.length} attachments`)}
-            className="ml-auto inline-flex items-center gap-1.5 rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-2 py-1 text-[11px] font-medium text-[color:var(--detail-text,#364658)] transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)] hover:bg-[color:var(--detail-surface,#F5F9FD)] hover:text-[color:var(--detail-accent,#3D8BD0)]"
+            className="ml-auto inline-flex items-center gap-1.5 rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-2 py-1 text-[11px] font-medium text-[color:var(--default-button-text,#364658)] transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)] hover:bg-[color:var(--detail-surface,#F5F9FD)] hover:text-[color:var(--detail-accent,#3D8BD0)]"
           >
             <Download size={12} />
             Download all

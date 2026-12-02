@@ -102,8 +102,8 @@ const AVATAR_TONES = ['var(--detail-accent,#3D8BD0)', 'var(--purple-60,#8B5CF6)'
 const initials = (n: string) => n.split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]).join('').toUpperCase();
 const toneFor = (n: string) => AVATAR_TONES[[...n].reduce((a, c) => a + c.charCodeAt(0), 0) % AVATAR_TONES.length];
 
-const inputCls = 'h-9 w-full rounded border border-[color:var(--detail-border,#d1d5db)] bg-[color:var(--page-background-color,#fff)] pl-9 pr-8 text-[13px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9ca3af)] focus:border-[color:var(--detail-accent,#3D8BD0)] focus:outline-none focus:ring-1 focus:ring-[color:var(--detail-accent,#3D8BD0)]';
-const iconBtn = 'flex size-9 items-center justify-center rounded border border-[color:var(--detail-border,#d1d5db)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text-secondary,#64748B)] transition-colors hover:bg-[color:var(--detail-surface,#F9FAFB)] hover:text-[color:var(--detail-text,#364658)]';
+const inputCls = 'h-9 w-full rounded border border-[color:var(--field-border-color,#d1d5db)] bg-[color:var(--page-background-color,#fff)] pl-9 pr-8 text-[13px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9ca3af)] focus:border-[color:var(--focus-color,#3D8BD0)] focus:outline-none focus:ring-1 focus:ring-[color:var(--focus-color,#3D8BD0)]';
+const iconBtn = 'flex size-9 items-center justify-center rounded border border-[color:var(--default-button-border,#d1d5db)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text-secondary,#64748B)] transition-colors hover:bg-[color:var(--detail-surface,#F9FAFB)] hover:text-[color:var(--detail-text,#364658)]';
 
 function ViewMenu({ view, onView, pinned, onPin }: {
   view: SurveyView;
@@ -124,7 +124,7 @@ function ViewMenu({ view, onView, pinned, onPin }: {
       <button
         type="button"
         onClick={() => setOpen((o) => !o)}
-        className="inline-flex h-9 max-w-[280px] items-center gap-2 rounded border border-[color:var(--detail-border,#d1d5db)] bg-[color:var(--page-background-color,#fff)] px-3 text-[13px] text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F9FAFB)]"
+        className="inline-flex h-9 max-w-[280px] items-center gap-2 rounded border border-[color:var(--default-button-border,#d1d5db)] bg-[color:var(--page-background-color,#fff)] px-3 text-[13px] text-[color:var(--default-button-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F9FAFB)]"
       >
         <ListFilter size={15} className="flex-shrink-0 text-[color:var(--detail-text-secondary,#64748B)]" />
         <span className="truncate">{view.label}</span>
@@ -140,7 +140,7 @@ function ViewMenu({ view, onView, pinned, onPin }: {
                 value={q}
                 onChange={(e) => setQ(e.target.value)}
                 placeholder="Search"
-                className="h-9 w-full rounded border border-[color:var(--detail-border,#E5E7EB)] px-3 text-[13px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:border-[color:var(--detail-accent,#3D8BD0)] focus:outline-none focus:ring-1 focus:ring-[color:var(--detail-accent,#3D8BD0)]"
+                className="h-9 w-full rounded border border-[color:var(--field-border-color,#E5E7EB)] px-3 text-[13px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:border-[color:var(--focus-color,#3D8BD0)] focus:outline-none focus:ring-1 focus:ring-[color:var(--focus-color,#3D8BD0)]"
               />
             </div>
             <div className="max-h-[300px] overflow-y-auto">
@@ -249,7 +249,7 @@ export function AdminUserSurveyModule() {
           <button
             type="button"
             onClick={() => setImporting(true)}
-            className="inline-flex h-9 items-center gap-1.5 rounded border border-[color:var(--detail-border,#d1d5db)] bg-[color:var(--page-background-color,#fff)] px-3.5 text-[13px] font-medium text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F9FAFB)]"
+            className="inline-flex h-9 items-center gap-1.5 rounded border border-[color:var(--default-button-border,#d1d5db)] bg-[color:var(--page-background-color,#fff)] px-3.5 text-[13px] font-medium text-[color:var(--default-button-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F9FAFB)]"
           >
             <Upload size={15} /> Import
           </button>

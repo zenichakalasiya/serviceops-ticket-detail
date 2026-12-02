@@ -142,7 +142,7 @@ export function CreateFormHelpPanel({ help, onOpen, available, bare }: {
   const hidden = useCreateGuideHidden();
   const handle = (
     <button type="button" onClick={() => setCreateGuideHidden(!hidden)} title={hidden ? 'Show guide' : 'Hide guide'} aria-label={hidden ? 'Show guide' : 'Hide guide'} aria-expanded={!hidden}
-      className={'absolute top-[16px] z-20 flex size-5 items-center justify-center rounded-full border border-[color:var(--detail-border,#CBD5E1)] bg-[color:var(--dropdown-background,#fff)] text-[color:var(--detail-text-secondary,#475569)] shadow-[0_1px_3px_rgba(15,23,42,0.12)] transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)] hover:bg-[color:var(--detail-pill-bg,#EBF5FF)] hover:text-[color:var(--detail-accent,#3D8BD0)] ' + (hidden ? '-left-8' : '-left-2.5')}>
+      className={'absolute top-[16px] z-20 flex size-5 items-center justify-center rounded-full border border-[color:var(--default-button-border,#CBD5E1)] bg-[color:var(--dropdown-background,#fff)] text-[color:var(--detail-text-secondary,#475569)] shadow-[0_1px_3px_rgba(15,23,42,0.12)] transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)] hover:bg-[color:var(--detail-pill-bg,#EBF5FF)] hover:text-[color:var(--detail-accent,#3D8BD0)] ' + (hidden ? '-left-8' : '-left-2.5')}>
       {hidden ? <ChevronLeft size={12} /> : <ChevronRight size={12} />}
     </button>
   );

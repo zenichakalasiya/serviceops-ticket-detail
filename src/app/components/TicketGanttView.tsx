@@ -361,7 +361,7 @@ export function TicketGanttView({
             className={`inline-flex h-8 flex-shrink-0 items-center rounded border px-2.5 text-[12px] font-medium transition-colors ${
               todayPct !== null
                 ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--detail-pill-bg,#EBF5FF)] text-[color:var(--detail-accent,#3D8BD0)]'
-                : 'border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text-secondary,#64748B)] hover:bg-[color:var(--detail-surface,#F5F7FA)] hover:text-[color:var(--detail-text,#364658)]'
+                : 'border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text-secondary,#64748B)] hover:bg-[color:var(--detail-surface,#F5F7FA)] hover:text-[color:var(--detail-text,#364658)]'
             }`}
           >
             Today
@@ -369,7 +369,7 @@ export function TicketGanttView({
           <div className="flex items-center overflow-hidden rounded border border-[color:var(--detail-border,#DFE5ED)]">
             <button
               onClick={() => step(-1)}
-              className="inline-flex h-8 w-8 items-center justify-center border-r border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text-secondary,#6b7280)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)] hover:text-[color:var(--detail-text,#364658)]"
+              className="inline-flex h-8 w-8 items-center justify-center border-r border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text-secondary,#6b7280)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)] hover:text-[color:var(--detail-text,#364658)]"
             >
               <ChevronLeft size={15} />
             </button>
@@ -411,7 +411,7 @@ export function TicketGanttView({
           </button>
           {/* Expanded: the input overlays the whole title cell (Tasks-tab recipe). */}
           {railSearchOpen && (
-            <div className="absolute inset-0 z-10 flex items-center gap-2 border-r border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--dropdown-background,#fff)] pl-4 pr-3 shadow-[inset_0_-2px_0_#3D8BD0]">
+            <div className="absolute inset-0 z-10 flex items-center gap-2 border-r border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--dropdown-background,#fff)] pl-4 pr-3 shadow-[inset_0_-2px_0_var(--detail-accent,#3D8BD0)]">
               <Search size={14} className="flex-shrink-0 text-[color:var(--detail-accent,#3D8BD0)]" />
               <input
                 ref={railSearchRef}
@@ -547,7 +547,7 @@ export function TicketGanttView({
               <div key={t.id} className="group relative flex h-[76px] items-center border-b border-[color:var(--detail-border-soft,#F5F7FA)] transition-colors hover:bg-[color:var(--neutral-light,#64748B)]/[0.05]">
                 <button
                   onClick={() => onTicketClick(t)}
-                  className="sticky left-0 z-20 flex h-full flex-shrink-0 flex-col justify-center border-r border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)] px-4 text-left transition-colors group-hover:bg-[color:var(--detail-segment-active-bg,#F3F5F8)]"
+                  className="sticky left-0 z-20 flex h-full flex-shrink-0 flex-col justify-center border-r border-[color:var(--default-button-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)] px-4 text-left transition-colors group-hover:bg-[color:var(--detail-segment-active-bg,#F3F5F8)]"
                   style={{ width: RAIL_W }}
                 >
                   {(() => {

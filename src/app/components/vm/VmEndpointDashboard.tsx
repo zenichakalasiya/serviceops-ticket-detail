@@ -25,7 +25,7 @@ const n = (x: number) => x.toLocaleString();
 const card = 'rounded-lg border border-[color:var(--detail-border,#e5e7eb)] bg-[color:var(--page-background-color,#fff)]';
 const h2 = 'text-[14px] font-semibold text-[color:var(--detail-text,#364658)]';
 const sub = 'text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]';
-const RED = 'var(--red-60,#DC2626)', ORANGE = 'var(--orange-65,#EA580C)', AMBER = 'var(--orange-50,#D97706)', GREEN = 'var(--green-60,#16A34A)', GREY = '#94A3B8';
+const RED = 'var(--red-60,#DC2626)', ORANGE = 'var(--orange-65,#EA580C)', AMBER = 'var(--orange-50,#D97706)', GREEN = 'var(--green-60,#16A34A)', GREY = 'var(--detail-text-faint,#94A3B8)';
 const OS_LABEL: Record<string, string> = { windows: 'Windows', linux: 'Linux', darwin: 'macOS' };
 
 /** The one ranking every option uses: exploited CVEs, then zero-days, then high-risk CVEs. */

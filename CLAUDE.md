@@ -4015,3 +4015,33 @@ for Black a **Mode Light | Dark**. Code: `src/app/components/appTheme.ts` + the 
 - Accent audit (old colour → palette colour): https://claude.ai/artifact/5ADF4nVDRLNHm8o2Beuvok
 - Dashboard: `.dash-root .dc-AiInsightChip .ai-pop { position: absolute }` (dashboard.css) — the shared `.aic` shell had
   been forcing the AI insights popup into the header's flow.
+
+## Colour themes — matched to the OneOps product (1–2 Dec 2026, Zeni)
+Continues "Colour themes — Blue and Black". The Black theme's colours were matched, component by component, to
+the newer product at https://next-gen-a2c.pages.dev (its demo sign-in needs no password; tokens are `--mdt-*`).
+The comparison, with Same / Near / Different tags Zeni wants KEPT, is https://claude.ai/artifact/4uKX7uNEiFyHNc4BUMJTpN
+(source in the session scratchpad — rebuild from this section if lost). Section 8 of it is the dev handoff list.
+- **Black + Dark is the DEFAULT now** (`DEFAULT_PALETTE = 'black'`, `DEFAULT_THEME = 'dark'` in `appTheme.ts`). A stored choice still wins.
+- **All overrides are APPENDED blocks at the foot of `src/styles/theme.css`**, newest last, so the last one wins. Read from the bottom up.
+- **One border variable became four** (dev names): `--detail-border` panels / top bar (#ecf1f9 / #1d2a3e) · `--detail-border-soft`
+  grid line, hairline (#ecf1f9 / #1d2a3e) · `--field-border-color` inputs · `--default-button-border` buttons · `--widget-border-color`
+  KPI cards (all three #e3e8f2 / #172336). KPI cards live in `AssetStatsRow`, `TicketStatsRow`, `OverviewKpiCards`, `TicketDashboardView`.
+- **New / repointed variables:** `--nav-panel-bg` (sidebar, technician AND admin: #f6f9fc / #0b1627), `--nav-selected-bg` / `--nav-selected-text`
+  (soft tile, no longer a solid block), `--tab-active-color` / `--tab-inactive-color` (lines with `border-b-2`), `--focus-color`
+  (#0262de / #7186a8), `--default-button-text`, `--avatar-technician-bg` / `-text` (listing grid only), `--heat-red-1…4` + `--heat-red-text`,
+  `--shade-purple-1…6` + `--shade-purple-text` (Vulnerability dashboard matrix and software map).
+- **Status tags are a PAIR:** tile = `--detail-tag-{danger|success|warning}-bg`, text = the matching `-text`. Never pair a tag tile with a
+  loose ramp step (that left amber text unreadable). Light values are theirs; Dark tiles are the accent blended into the dark page.
+- **Dark accent ramps:** steps 05–30 (tiles, borders) and 70–100 (text) of Red, Orange, Yellow, Green, Blue, Purple are THEIR values;
+  40–65 are ours. Indigo, Teal, Magenta, Cyan, Lime tiles in Dark are OURS (accent mixed 20% into #172336, palette 40 as text).
+- ⚠️ `--green-50` and `--blue-50` hold THEIR success / info colours, not the palette step. `--orange-50` is back on the palette (#ff8629)
+  by Zeni's decision, so "Warning solid" stays Different on purpose.
+- ⚠️ `--detail-surface` Dark is #1d2a3e — the same as borders and `--detail-pill-bg`. A border or pill on a grey box can vanish; watch for it.
+- Not palette steps (taken from their product on request): #7c88a2, #0262de, #111c2c, #091323 and every Dark tag tile.
+- Fixed-colour line shadows (`shadow-[inset_0_-1px_0_#E5E7EB…]`) now read `var(--detail-border-soft,…)` — that was the bright grid header line in Dark.
+- `ui/tooltip.tsx` reads `--tooltip-background-color` / `--tooltip-text-color` (fallback `--primary`).
+- `VmDashboardV2 useTokens()` reads dashboard tokens off a hidden `.dash-root` PROBE — on first render the real one is not mounted and
+  `<html>` returned dark / unrelated values. Dashboard `--bg` is the page colour now; card border Dark #1d2a3e.
+- **Open:** neutral tag shares `--detail-pill-bg` with the ID pill / tab track (theirs differ: #f7fafc / #2a3546); 20 fixed colours left in
+  `vm/` are listed in the artifact's section 7 with suggested variables, not applied; technician avatars on DETAIL pages still use the primary.
+- ⚠️ A codemod that uses `$1` in a replacement string once wrote a literal `$1` into 20 AI-gradient backgrounds. Repaired; grep for `\$1,` after any regex sweep.

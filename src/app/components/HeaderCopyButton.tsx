@@ -43,7 +43,7 @@ export function HeaderCopyButton({
       <TooltipTrigger asChild>
         <button
           onClick={handleCopy}
-          className={`inline-flex items-center justify-center h-8 w-8 bg-[color:var(--page-background-color,#fff)] border rounded transition-colors ${copied ? 'border-[color:var(--green-60,#22A06B)] bg-[color:var(--detail-tag-success-bg,#E9F7EF)]' : 'border-[color:var(--detail-border,#DFE5ED)] hover:bg-[color:var(--detail-surface,#F5F7FA)]'}`}
+          className={`inline-flex items-center justify-center h-8 w-8 bg-[color:var(--page-background-color,#fff)] border rounded transition-colors ${copied ? 'border-[color:var(--green-60,#22A06B)] bg-[color:var(--detail-tag-success-bg,#E9F7EF)]' : 'border-[color:var(--default-button-border,#DFE5ED)] hover:bg-[color:var(--detail-surface,#F5F7FA)]'}`}
         >
           {copied ? (
             <Check size={16} className="text-[color:var(--green-60,#22A06B)]" />

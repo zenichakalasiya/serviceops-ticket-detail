@@ -22,9 +22,9 @@ import type { Targeting } from './AdminBomTargeting';
 
 export type BomAdminScreen = 'landing' | 'licensing' | 'scheduler' | 'retention';
 
-const btnSecondary = 'inline-flex h-8 items-center gap-1.5 rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-3 text-[13px] font-medium text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]';
+const btnSecondary = 'inline-flex h-8 items-center gap-1.5 rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-3 text-[13px] font-medium text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]';
 const btnPrimary = 'inline-flex h-8 items-center gap-1.5 rounded bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] px-3 text-[13px] font-medium text-[color:var(--on-fill,#fff)] transition-colors hover:bg-[color:var(--primary-button-hover-bg,#3479b5)] hover:[--on-fill:var(--primary-button-text,#fff)]';
-const inputCls = 'h-9 w-full rounded border border-[color:var(--detail-border,#d1d5db)] bg-[color:var(--page-background-color,#fff)] px-3 text-[13px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9ca3af)] focus:border-[color:var(--detail-accent,#3D8BD0)] focus:outline-none focus:ring-1 focus:ring-[color:var(--detail-accent,#3D8BD0)]';
+const inputCls = 'h-9 w-full rounded border border-[color:var(--field-border-color,#d1d5db)] bg-[color:var(--page-background-color,#fff)] px-3 text-[13px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9ca3af)] focus:border-[color:var(--focus-color,#3D8BD0)] focus:outline-none focus:ring-1 focus:ring-[color:var(--focus-color,#3D8BD0)]';
 
 /** "Daily" → "day", so the helper line reads "Run every day", not "Run every dai". */
 const FREQ_NOUN: Record<string, string> = { Daily: 'day', Weekly: 'week', Monthly: 'month' };
@@ -90,7 +90,7 @@ function Select({ value, options, onChange, width = 'w-[150px]' }: { value: stri
     <div className={`relative ${width} flex-shrink-0`}>
       <button
         onClick={() => setOpen((v) => !v)}
-        className="inline-flex h-9 w-full items-center justify-between gap-2 rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-3 text-left text-[13px] text-[color:var(--detail-text,#364658)] transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)]"
+        className="inline-flex h-9 w-full items-center justify-between gap-2 rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-3 text-left text-[13px] text-[color:var(--default-button-text,#364658)] transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)]"
       >
         <span className="truncate">{value}</span>
         <ChevronDown size={15} className={`flex-shrink-0 text-[color:var(--detail-text-muted,#7B8FA5)] transition-transform ${open ? 'rotate-180' : ''}`} />
@@ -247,7 +247,7 @@ function Licensing({ go }: { go: (s: BomAdminScreen) => void }) {
                 key={id}
                 onClick={() => setTab(id)}
                 className={`flex items-center gap-1.5 whitespace-nowrap border-b-2 px-2 py-3 text-[14px] font-medium transition-colors ${
-                  tab === id ? 'border-[color:var(--detail-accent,#3D8BD0)] text-[color:var(--detail-accent,#3D8BD0)]' : 'border-transparent text-[color:var(--detail-text-secondary,#6b7280)] hover:border-[color:var(--detail-border,#CBD5E1)] hover:text-[color:var(--detail-text,#364658)]'
+                  tab === id ? 'border-[color:var(--detail-accent,#3D8BD0)] text-[color:var(--detail-accent,#3D8BD0)]' : 'border-transparent text-[color:var(--detail-text-secondary,#6b7280)] hover:border-[color:var(--default-button-border,#CBD5E1)] hover:text-[color:var(--detail-text,#364658)]'
                 }`}
               >
                 {label}
@@ -257,7 +257,7 @@ function Licensing({ go }: { go: (s: BomAdminScreen) => void }) {
           </div>
           <div className="flex flex-wrap items-center gap-2 py-2">
             <div className="relative w-[220px]">
-              <input type="text" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search CIs..." className="h-8 w-full rounded border border-[color:var(--detail-border,#d1d5db)] bg-[color:var(--page-background-color,#fff)] pl-8 pr-3 text-[13px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9ca3af)] focus:border-[color:var(--detail-accent,#3D8BD0)] focus:outline-none focus:ring-1 focus:ring-[color:var(--detail-accent,#3D8BD0)]" />
+              <input type="text" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search CIs..." className="h-8 w-full rounded border border-[color:var(--field-border-color,#d1d5db)] bg-[color:var(--page-background-color,#fff)] pl-8 pr-3 text-[13px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9ca3af)] focus:border-[color:var(--focus-color,#3D8BD0)] focus:outline-none focus:ring-1 focus:ring-[color:var(--focus-color,#3D8BD0)]" />
               <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 text-[color:var(--detail-text-faint,#9ca3af)]" size={15} />
             </div>
             <button className={btnSecondary}><Filter size={15} className="text-[color:var(--detail-text-muted,#7B8FA5)]" /> Filter</button>
@@ -296,7 +296,7 @@ function Licensing({ go }: { go: (s: BomAdminScreen) => void }) {
             <thead className="border-b border-[color:var(--detail-border,#e5e7eb)]">
               <tr>
                 <th className="w-[40px] px-4 py-2.5 text-left">
-                  <input type="checkbox" className="h-3.5 w-3.5 cursor-pointer rounded border-[color:var(--detail-border,#d1d5db)] text-[color:var(--detail-accent,#3D8BD0)] focus:ring-[color:var(--detail-accent,#3D8BD0)] focus:ring-offset-0" />
+                  <input type="checkbox" className="h-3.5 w-3.5 cursor-pointer rounded border-[color:var(--field-border-color,#d1d5db)] text-[color:var(--detail-accent,#3D8BD0)] focus:ring-[color:var(--focus-color,#3D8BD0)] focus:ring-offset-0" />
                 </th>
                 {['CI ID', 'Host Name', 'CI Type', 'IP Address', 'Origin', 'Status', 'Last seen', 'Actions'].map((h) => (
                   <th key={h} className="whitespace-nowrap px-4 py-2.5 text-left text-[12px] font-semibold tracking-wider text-[color:var(--detail-text,#364658)]">{h}</th>
@@ -309,7 +309,7 @@ function Licensing({ go }: { go: (s: BomAdminScreen) => void }) {
               ) : rows.map((c) => (
                 <tr key={c.id} className="transition-colors hover:bg-[color:var(--detail-surface,#f9fafb)]">
                   <td className="px-4 py-3">
-                    <input type="checkbox" className="h-3.5 w-3.5 cursor-pointer rounded border-[color:var(--detail-border,#d1d5db)] text-[color:var(--detail-accent,#3D8BD0)] focus:ring-[color:var(--detail-accent,#3D8BD0)] focus:ring-offset-0" />
+                    <input type="checkbox" className="h-3.5 w-3.5 cursor-pointer rounded border-[color:var(--field-border-color,#d1d5db)] text-[color:var(--detail-accent,#3D8BD0)] focus:ring-[color:var(--focus-color,#3D8BD0)] focus:ring-offset-0" />
                   </td>
                   <td className="whitespace-nowrap px-4 py-3 text-[13px] font-medium text-[color:var(--detail-text,#364658)]">{c.id}</td>
                   <td className="px-4 py-3">
@@ -393,7 +393,7 @@ function AddCisDrawer({ isOpen, onClose, seats, onAdd }: { isOpen: boolean; onCl
               {UNENROLLED_CIS.map((c) => (
                 <tr key={c.id} className="cursor-pointer transition-colors hover:bg-[color:var(--detail-surface,#f9fafb)]" onClick={() => setPicked((p) => p.includes(c.id) ? p.filter((x) => x !== c.id) : [...p, c.id])}>
                   <td className="px-3 py-3">
-                    <input type="checkbox" checked={picked.includes(c.id)} onChange={() => {}} className="h-3.5 w-3.5 cursor-pointer rounded border-[color:var(--detail-border,#d1d5db)] text-[color:var(--detail-accent,#3D8BD0)] focus:ring-[color:var(--detail-accent,#3D8BD0)] focus:ring-offset-0" />
+                    <input type="checkbox" checked={picked.includes(c.id)} onChange={() => {}} className="h-3.5 w-3.5 cursor-pointer rounded border-[color:var(--field-border-color,#d1d5db)] text-[color:var(--detail-accent,#3D8BD0)] focus:ring-[color:var(--focus-color,#3D8BD0)] focus:ring-offset-0" />
                   </td>
                   <td className="whitespace-nowrap px-3 py-3 text-[13px] font-medium text-[color:var(--detail-text,#364658)]">{c.id}</td>
                   <td className="px-3 py-3">
@@ -540,7 +540,7 @@ function Scheduler({ go }: { go: (s: BomAdminScreen) => void }) {
           <div>
             <div className="flex items-center gap-2">
               <span className="text-[14px] font-semibold text-[color:var(--detail-text,#364658)]">Automatic BOM Generation</span>
-              <span className={`rounded-sm px-2 py-0.5 text-[12px] font-medium ${autoOn ? 'bg-[color:var(--detail-tag-success-bg,#ECFDF3)] text-[color:var(--green-60,#22A06B)]' : 'bg-[color:var(--detail-segment-active-bg,#F1F5F9)] text-[color:var(--detail-text-secondary,#64748B)]'}`}>
+              <span className={`rounded-sm px-2 py-0.5 text-[12px] font-medium ${autoOn ? 'bg-[color:var(--detail-tag-success-bg,#ECFDF3)] text-[color:var(--detail-tag-success-text,#22A06B)]' : 'bg-[color:var(--detail-segment-active-bg,#F1F5F9)] text-[color:var(--detail-text-secondary,#64748B)]'}`}>
                 {autoOn ? 'Enabled' : 'Disabled'}
               </span>
             </div>
@@ -561,7 +561,7 @@ function Scheduler({ go }: { go: (s: BomAdminScreen) => void }) {
         </div>
         <div className="flex items-center gap-2">
           <div className="relative w-[220px]">
-            <input type="text" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search policies..." className="h-8 w-full rounded border border-[color:var(--detail-border,#d1d5db)] bg-[color:var(--page-background-color,#fff)] pl-8 pr-3 text-[13px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9ca3af)] focus:border-[color:var(--detail-accent,#3D8BD0)] focus:outline-none focus:ring-1 focus:ring-[color:var(--detail-accent,#3D8BD0)]" />
+            <input type="text" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search policies..." className="h-8 w-full rounded border border-[color:var(--field-border-color,#d1d5db)] bg-[color:var(--page-background-color,#fff)] pl-8 pr-3 text-[13px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9ca3af)] focus:border-[color:var(--focus-color,#3D8BD0)] focus:outline-none focus:ring-1 focus:ring-[color:var(--focus-color,#3D8BD0)]" />
             <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 text-[color:var(--detail-text-faint,#9ca3af)]" size={15} />
           </div>
           <button className={btnSecondary}><Filter size={15} className="text-[color:var(--detail-text-muted,#7B8FA5)]" /> Filter</button>
@@ -604,7 +604,7 @@ function Scheduler({ go }: { go: (s: BomAdminScreen) => void }) {
                       <button onClick={() => toast.success(`Editing ${p.name}`)} className={btnSecondary}>Edit</button>
                       <button
                         onClick={() => setPolicies((ps) => ps.map((x) => (x.id === p.id ? { ...x, status: x.status === 'Active' ? 'Disabled' : 'Active' } : x)))}
-                        className="flex size-8 items-center justify-center rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text-muted,#7B8FA5)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)] hover:text-[color:var(--detail-text,#364658)]"
+                        className="flex size-8 items-center justify-center rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text-muted,#7B8FA5)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)] hover:text-[color:var(--detail-text,#364658)]"
                         title={p.status === 'Active' ? 'Disable' : 'Enable'}
                       ><MoreVertical size={15} /></button>
                     </div>
@@ -795,7 +795,7 @@ function Retention({ go }: { go: (s: BomAdminScreen) => void }) {
                       <button onClick={() => toast.success(`Editing ${e.name}`)} className={btnSecondary}>Edit</button>
                       <button
                         onClick={() => { setExceptions((xs) => xs.filter((x) => x.id !== e.id)); toast.error(`${e.name} deleted`); }}
-                        className="flex size-8 items-center justify-center rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-tag-danger-text,#DC2626)] transition-colors hover:bg-[color:var(--detail-tag-danger-bg,#FEF3F2)]"
+                        className="flex size-8 items-center justify-center rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-tag-danger-text,#DC2626)] transition-colors hover:bg-[color:var(--detail-tag-danger-bg,#FEF3F2)]"
                         title="Delete"
                       ><Trash2 size={15} /></button>
                     </div>

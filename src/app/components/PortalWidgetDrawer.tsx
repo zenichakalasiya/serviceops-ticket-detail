@@ -216,7 +216,7 @@ function TableContentField({ rows, onChange }: { rows: string[][]; onChange: (g:
     <>
       <button
         onClick={() => setOpen(true)}
-        className="flex h-9 w-full items-center justify-between rounded border border-[color:var(--detail-border,#d1d5db)] bg-[color:var(--page-background-color,#fff)] px-3 text-left text-[13px] text-[color:var(--detail-text,#364658)] transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)]"
+        className="flex h-9 w-full items-center justify-between rounded border border-[color:var(--default-button-border,#d1d5db)] bg-[color:var(--page-background-color,#fff)] px-3 text-left text-[13px] text-[color:var(--default-button-text,#364658)] transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)]"
       >
         <span>Manage table content</span>
         <span className="text-[12px] text-[color:var(--detail-text-faint,#9CA3AF)]">{filled ? `${filled} rows` : 'Empty'}</span>
@@ -248,7 +248,7 @@ function NinePoint({ value, onChange }: { value: string; onChange: (v: string) =
           onClick={() => onChange(p)}
           title={p}
           className={`size-6 rounded border transition-colors ${
-            value === p ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)]' : 'border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] hover:border-[color:var(--detail-accent,#3D8BD0)]'
+            value === p ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)]' : 'border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] hover:border-[color:var(--detail-accent,#3D8BD0)]'
           }`}
         />
       ))}
@@ -662,7 +662,7 @@ function TableSizeField({ rows, cols, onPick }: { rows: number; cols: number; on
       <button
         type="button"
         onClick={(e) => { setAt((e.currentTarget as HTMLElement).getBoundingClientRect()); setOpen(true); }}
-        className="flex h-9 w-full items-center gap-2 rounded border border-[color:var(--detail-border,#d1d5db)] bg-[color:var(--page-background-color,#fff)] px-3 text-left text-[13px] text-[color:var(--detail-text,#364658)] transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)]"
+        className="flex h-9 w-full items-center gap-2 rounded border border-[color:var(--default-button-border,#d1d5db)] bg-[color:var(--page-background-color,#fff)] px-3 text-left text-[13px] text-[color:var(--default-button-text,#364658)] transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)]"
       >
         <TableIcon size={15} className="flex-shrink-0 text-[color:var(--detail-text-muted,#7B8FA5)]" />
         <span className="flex-1">{rows} × {cols}</span>
@@ -934,7 +934,7 @@ export function PortalWidgetDrawer(props: WidgetDrawerProps) {
         return <TextField value={(v as string) ?? ''} onChange={(x) => set(f.key, x)} />;
       case 'textarea':
         return <textarea rows={3} value={(v as string) ?? ''} onChange={(e) => set(f.key, e.target.value)}
-          className="h-auto w-full rounded border border-[color:var(--detail-border,#d1d5db)] px-3 py-2 text-[13px] leading-[1.5] text-[color:var(--detail-text,#364658)] focus:border-[color:var(--detail-accent,#3D8BD0)] focus:outline-none focus:ring-1 focus:ring-[color:var(--detail-accent,#3D8BD0)]" />;
+          className="h-auto w-full rounded border border-[color:var(--field-border-color,#d1d5db)] px-3 py-2 text-[13px] leading-[1.5] text-[color:var(--detail-text,#364658)] focus:border-[color:var(--focus-color,#3D8BD0)] focus:outline-none focus:ring-1 focus:ring-[color:var(--focus-color,#3D8BD0)]" />;
       case 'rich':
         return <RichText value={(v as string) ?? ''} onChange={(x) => set(f.key, x)} placeholder="Write something…" />;
       case 'number':
@@ -1169,7 +1169,7 @@ export function PortalWidgetDrawer(props: WidgetDrawerProps) {
                 key={o.value}
                 onClick={() => set(f.key, o.value)}
                 title={o.label}
-                className={`flex h-8 w-10 items-center justify-center transition-colors ${i > 0 ? 'border-l border-[color:var(--detail-border,#DFE5ED)]' : ''} ${String(v) === o.value ? 'bg-[color:var(--detail-pill-bg,#EBF5FF)]' : 'bg-[color:var(--page-background-color,#fff)] hover:bg-[color:var(--detail-surface,#F5F7FA)]'}`}
+                className={`flex h-8 w-10 items-center justify-center transition-colors ${i > 0 ? 'border-l border-[color:var(--default-button-border,#DFE5ED)]' : ''} ${String(v) === o.value ? 'bg-[color:var(--detail-pill-bg,#EBF5FF)]' : 'bg-[color:var(--page-background-color,#fff)] hover:bg-[color:var(--detail-surface,#F5F7FA)]'}`}
               >{mark(o.value)}</button>
             ))}
           </span>
@@ -1300,7 +1300,7 @@ export function PortalWidgetDrawer(props: WidgetDrawerProps) {
             type="button"
             onClick={() => onChangeBanner?.()}
             title="Choose a different banner layout"
-            className="group flex w-full items-center gap-3 rounded-lg border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] p-2 text-left transition-all hover:border-[color:var(--detail-accent,#3D8BD0)] hover:shadow-[0_1px_2px_rgba(16,24,40,0.04),0_2px_8px_rgba(16,24,40,0.06)]"
+            className="group flex w-full items-center gap-3 rounded-lg border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] p-2 text-left transition-all hover:border-[color:var(--detail-accent,#3D8BD0)] hover:shadow-[0_1px_2px_rgba(16,24,40,0.04),0_2px_8px_rgba(16,24,40,0.06)]"
           >
             <BannerMiniPreview id={cur} vertical={vertical} />
             <span className="flex min-w-0 flex-1 flex-col gap-1">
@@ -1420,7 +1420,7 @@ export function PortalWidgetDrawer(props: WidgetDrawerProps) {
                 key={o.value}
                 onClick={() => set(f.key, o.value)}
                 className={`h-7 rounded-full px-3 text-[12px] font-medium transition-colors ${
-                  String(v) === o.value ? 'bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] text-[color:var(--on-fill,#fff)]' : 'border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text-secondary,#64748B)] hover:bg-[color:var(--detail-surface,#F5F7FA)]'
+                  String(v) === o.value ? 'bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] text-[color:var(--on-fill,#fff)]' : 'border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text-secondary,#64748B)] hover:bg-[color:var(--detail-surface,#F5F7FA)]'
                 }`}
               >{o.label}</button>
             ))}
@@ -1436,7 +1436,7 @@ export function PortalWidgetDrawer(props: WidgetDrawerProps) {
                    silently lose the font someone chose (§7.22). */
                 onClick={() => viewSet({ primary: p.primary, secondary: p.secondary, neutral: p.neutral })}
                 title={p.name}
-                className="flex h-9 items-center justify-center gap-1 rounded border border-[color:var(--detail-border,#DFE5ED)] transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)]"
+                className="flex h-9 items-center justify-center gap-1 rounded border border-[color:var(--default-button-border,#DFE5ED)] transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)]"
               >
                 {[p.primary, p.secondary, p.neutral].map((c) => (
                   <span key={c} className="size-3.5 rounded-full" style={{ background: c }} />
@@ -1687,7 +1687,7 @@ export function PortalWidgetDrawer(props: WidgetDrawerProps) {
                         <button
                           key={ct.type}
                           onClick={() => addItem({ type: ct.type })}
-                          className="h-7 flex-1 rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] text-[12px] font-medium text-[color:var(--detail-text,#364658)] transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)] hover:text-[color:var(--detail-accent,#3D8BD0)]"
+                          className="h-7 flex-1 rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] text-[12px] font-medium text-[color:var(--default-button-text,#364658)] transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)] hover:text-[color:var(--detail-accent,#3D8BD0)]"
                         >+ {ct.label}</button>
                       ))}
                     </div>

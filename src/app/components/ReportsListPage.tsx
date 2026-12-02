@@ -223,14 +223,14 @@ export function ReportsListPage({ onNavigate }: { onNavigate: (page: string) => 
           <div className="flex items-center gap-3 border-b border-[color:var(--detail-border,#e5e7eb)] px-6 py-3">
             <h1 className="flex-shrink-0 text-[16px] font-semibold text-[color:var(--detail-text,#364658)]">Reports</h1>
             <div className="ml-auto flex flex-shrink-0 items-center gap-2">
-              <button className="inline-flex h-8 items-center gap-1.5 rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-3 text-[13px] font-medium text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]">
+              <button className="inline-flex h-8 items-center gap-1.5 rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-3 text-[13px] font-medium text-[color:var(--default-button-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]">
                 <History size={14} />
                 View History
               </button>
               <button className="inline-flex h-8 items-center rounded bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] px-4 text-[13px] font-medium text-[color:var(--on-fill,#fff)] transition-colors hover:bg-[color:var(--primary-button-hover-bg,#2F7AB8)] hover:[--on-fill:var(--primary-button-text,#fff)]">
                 Create
               </button>
-              <button title="Report settings" className="inline-flex h-8 w-8 items-center justify-center rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text-secondary,#6b7280)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]">
+              <button title="Report settings" className="inline-flex h-8 w-8 items-center justify-center rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text-secondary,#6b7280)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]">
                 <Settings size={15} />
               </button>
             </div>
@@ -269,7 +269,7 @@ export function ReportsListPage({ onNavigate }: { onNavigate: (page: string) => 
                     placeholder="Search"
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
-                    className="h-9 w-full rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] pl-9 pr-8 text-[13px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:border-transparent focus:outline-none focus:ring-2 focus:ring-[color:var(--detail-accent,#3D8BD0)]"
+                    className="h-9 w-full rounded border border-[color:var(--field-border-color,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] pl-9 pr-8 text-[13px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:border-transparent focus:outline-none focus:ring-2 focus:ring-[color:var(--focus-color,#3D8BD0)]"
                   />
                   {searchQuery && (
                     <button onClick={() => setSearchQuery('')} className="absolute right-1.5 top-1/2 flex size-6 -translate-y-1/2 items-center justify-center rounded hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)]">
@@ -277,7 +277,7 @@ export function ReportsListPage({ onNavigate }: { onNavigate: (page: string) => 
                     </button>
                   )}
                 </div>
-                <button title="Filter" className="flex size-9 items-center justify-center rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text-muted,#7B8FA5)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)] hover:text-[color:var(--detail-text,#364658)]">
+                <button title="Filter" className="flex size-9 items-center justify-center rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text-muted,#7B8FA5)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)] hover:text-[color:var(--detail-text,#364658)]">
                   <Filter size={16} />
                 </button>
               </div>

@@ -46,7 +46,7 @@ export function NotificationsPanel({ recordId, notifications, onSend, showSendEm
             </p>
             <button
               onClick={() => setShowSendEmail(true)}
-              className="inline-flex items-center gap-1.5 px-4 py-2 bg-[color:var(--page-background-color,#fff)] border border-[color:var(--detail-border,#DFE5ED)] text-[color:var(--detail-text,#364658)] text-[13px] font-medium rounded hover:bg-[color:var(--detail-surface,#F5F7FA)] hover:border-[color:var(--detail-accent,#3D8BD0)] transition-colors"
+              className="inline-flex items-center gap-1.5 px-4 py-2 bg-[color:var(--page-background-color,#fff)] border border-[color:var(--default-button-border,#DFE5ED)] text-[color:var(--default-button-text,#364658)] text-[13px] font-medium rounded hover:bg-[color:var(--detail-surface,#F5F7FA)] hover:border-[color:var(--detail-accent,#3D8BD0)] transition-colors"
             >
               <Mail size={15} />
               Send Email

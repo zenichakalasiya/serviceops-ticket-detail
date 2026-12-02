@@ -14,9 +14,9 @@ interface TicketTransitionModalProps {
 function ticketStatusStyle(status: string) {
   const s = status.toLowerCase();
   if (/closed/.test(s)) return { bg: 'var(--detail-segment-active-bg,#F3F4F6)', text: 'var(--detail-text-secondary,#4B5563)', dot: '#6B7280' };
-  if (/resolved|completed/.test(s)) return { bg: 'var(--detail-tag-success-bg,#ECFDF5)', text: 'var(--green-70,#059669)', dot: 'var(--green-50,#10B981)' };
-  if (/in progress/.test(s)) return { bg: 'var(--detail-tag-warning-bg,#FFFBEB)', text: 'var(--orange-50,#D97706)', dot: 'var(--yellow-60,#F59E0B)' };
-  if (/on hold/.test(s)) return { bg: 'var(--detail-tag-warning-bg,#FFF7ED)', text: 'var(--orange-65,#EA580C)', dot: 'var(--orange-65,#F97316)' };
+  if (/resolved|completed/.test(s)) return { bg: 'var(--detail-tag-success-bg,#ECFDF5)', text: 'var(--detail-tag-success-text,#059669)', dot: 'var(--detail-tag-success-text,#10B981)' };
+  if (/in progress/.test(s)) return { bg: 'var(--detail-tag-warning-bg,#FFFBEB)', text: 'var(--detail-tag-warning-text,#D97706)', dot: 'var(--detail-tag-warning-text,#F59E0B)' };
+  if (/on hold/.test(s)) return { bg: 'var(--detail-tag-warning-bg,#FFF7ED)', text: 'var(--detail-tag-warning-text,#EA580C)', dot: 'var(--detail-tag-warning-text,#F97316)' };
   if (/pending/.test(s)) return { bg: 'var(--detail-pill-bg,#F5F3FF)', text: 'var(--purple-70,#7C3AED)', dot: 'var(--purple-60,#8B5CF6)' };
   return { bg: 'var(--detail-pill-bg,#EFF8FF)', text: 'var(--detail-accent,#175CD3)', dot: 'var(--blue-40,#3D8BD0)' }; // Open / default
 }
@@ -270,7 +270,7 @@ export function TicketTransitionModal({ isOpen, onClose, ticketId, penaltyAmount
             <button
               key={key}
               onClick={() => setTab(key)}
-              className={`px-1 py-3 text-[14px] font-medium whitespace-nowrap ${tab === key ? 'text-[color:var(--detail-accent,#3D8BD0)] border-b-2 border-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text-secondary,#6b7280)] hover:text-[color:var(--detail-text,#364658)]'}`}
+              className={`px-1 py-3 text-[14px] font-medium whitespace-nowrap ${tab === key ? 'text-[color:var(--tab-active-color,#3D8BD0)] border-b-2 border-[color:var(--tab-active-color,#3D8BD0)]' : 'text-[color:var(--detail-text-secondary,#6b7280)] hover:text-[color:var(--detail-text,#364658)]'}`}
             >
               {label}
             </button>
@@ -366,7 +366,7 @@ export function TicketTransitionModal({ isOpen, onClose, ticketId, penaltyAmount
 
         {/* Footer */}
         <div className="flex items-center justify-end px-6 py-3 border-t border-[color:var(--detail-border,#E5E7EB)] flex-shrink-0">
-          <button onClick={onClose} className="px-4 py-1.5 text-[13px] font-medium text-[color:var(--detail-text,#364658)] border border-[color:var(--detail-border,#DFE5ED)] rounded hover:bg-[color:var(--detail-surface,#F5F7FA)] transition-colors">Done</button>
+          <button onClick={onClose} className="px-4 py-1.5 text-[13px] font-medium text-[color:var(--default-button-text,#364658)] border border-[color:var(--default-button-border,#DFE5ED)] rounded hover:bg-[color:var(--detail-surface,#F5F7FA)] transition-colors">Done</button>
         </div>
       </div>
     </>

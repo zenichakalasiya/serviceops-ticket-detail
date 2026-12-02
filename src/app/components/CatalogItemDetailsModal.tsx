@@ -321,7 +321,7 @@ export const CatalogItemDetailsModal: React.FC<CatalogItemDetailsModalProps> = (
                   const value = parseInt(e.target.value) || 1;
                   setCatalogItemQuantity(Math.max(1, value));
                 }}
-                className=\"w-20 text-center px-3 py-2 border border-[color:var(--detail-border,#E5E7EB)] rounded text-[13px] text-[color:var(--detail-text,#364658)] focus:outline-none focus:border-[color:var(--detail-accent,#3D8BD0)] focus:ring-1 focus:ring-[color:var(--detail-accent,#3D8BD0)]\"
+                className=\"w-20 text-center px-3 py-2 border border-[color:var(--detail-border,#E5E7EB)] rounded text-[13px] text-[color:var(--detail-text,#364658)] focus:outline-none focus:border-[color:var(--focus-color,#3D8BD0)] focus:ring-1 focus:ring-[color:var(--focus-color,#3D8BD0)]\"
               />
               <button
                 onClick={() => setCatalogItemQuantity(catalogItemQuantity + 1)}

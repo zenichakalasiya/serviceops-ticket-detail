@@ -101,7 +101,7 @@ function ChainControls() {
   const rf = useReactFlow();
   const btn = 'inline-flex items-center justify-center size-7 text-[color:var(--detail-text-secondary,#6B7280)] hover:bg-[color:var(--detail-surface,#F5F7FA)] transition-colors';
   const card = 'flex flex-col overflow-hidden rounded-lg border border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)] shadow-sm';
-  const padBtn = 'inline-flex items-center justify-center size-7 rounded-md border border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)] shadow-sm text-[color:var(--detail-text-secondary,#6B7280)] hover:bg-[color:var(--detail-surface,#F5F7FA)] transition-colors';
+  const padBtn = 'inline-flex items-center justify-center size-7 rounded-md border border-[color:var(--default-button-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)] shadow-sm text-[color:var(--detail-text-secondary,#6B7280)] hover:bg-[color:var(--detail-surface,#F5F7FA)] transition-colors';
   const panBy = (dx: number, dy: number) => {
     const v = rf.getViewport();
     rf.setViewport({ ...v, x: v.x + dx, y: v.y + dy }, { duration: 120 });
@@ -114,7 +114,7 @@ function ChainControls() {
         </div>
         <div className={card}>
           <Tooltip><TooltipTrigger asChild><button onClick={() => rf.zoomIn({ duration: 150 })} className={btn}><Plus size={14} /></button></TooltipTrigger><TooltipContent side="left">Zoom in</TooltipContent></Tooltip>
-          <Tooltip><TooltipTrigger asChild><button onClick={() => rf.zoomOut({ duration: 150 })} className={`${btn} border-t border-[color:var(--detail-border,#E5E7EB)]`}><Minus size={14} /></button></TooltipTrigger><TooltipContent side="left">Zoom out</TooltipContent></Tooltip>
+          <Tooltip><TooltipTrigger asChild><button onClick={() => rf.zoomOut({ duration: 150 })} className={`${btn} border-t border-[color:var(--default-button-border,#E5E7EB)]`}><Minus size={14} /></button></TooltipTrigger><TooltipContent side="left">Zoom out</TooltipContent></Tooltip>
         </div>
         <div className={card}>
           <Tooltip><TooltipTrigger asChild><button onClick={() => rf.fitView({ padding: 0.22, duration: 300 })} className={btn}><RotateCcw size={13} /></button></TooltipTrigger><TooltipContent side="left">Reset view</TooltipContent></Tooltip>

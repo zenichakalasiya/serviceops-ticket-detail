@@ -451,7 +451,7 @@ export function AutomaticPatchTestPanel({
      sticky header, so rows scrolled underneath showed straight through the headings. The
      inset shadow draws the bottom hairline, because a border-collapse border is dropped on a
      sticky cell. Same recipe as the listing grid. */
-  const th = 'sticky top-0 z-20 whitespace-nowrap px-4 py-2.5 text-left text-[12px] font-semibold tracking-wide text-[color:var(--detail-text-secondary,#64748B)] shadow-[inset_0_-1px_0_#E5E7EB,0_2px_4px_rgba(16,24,40,0.06)]';
+  const th = 'sticky top-0 z-20 whitespace-nowrap px-4 py-2.5 text-left text-[12px] font-semibold tracking-wide text-[color:var(--detail-text-secondary,#64748B)] shadow-[inset_0_-1px_0_var(--detail-border-soft,#E5E7EB),0_2px_4px_rgba(16,24,40,0.06)]';
   const td = 'overflow-hidden px-4 py-3 text-[12px] text-[color:var(--detail-text,#364658)]';
 
   return (
@@ -480,7 +480,7 @@ export function AutomaticPatchTestPanel({
               className={`px-2 py-3 text-[13px] font-medium whitespace-nowrap border-b-2 transition-colors ${
                 tab === key
                   ? 'border-[color:var(--detail-accent,#3D8BD0)] text-[color:var(--detail-accent,#3D8BD0)]'
-                  : 'border-transparent text-[color:var(--detail-text-secondary,#64748B)] hover:border-[color:var(--detail-border,#CBD5E1)] hover:bg-[color:var(--detail-surface,#F9FAFB)] hover:text-[color:var(--detail-text,#364658)]'
+                  : 'border-transparent text-[color:var(--detail-text-secondary,#64748B)] hover:border-[color:var(--default-button-border,#CBD5E1)] hover:bg-[color:var(--detail-surface,#F9FAFB)] hover:text-[color:var(--detail-text,#364658)]'
               }`}
             >
               {label}
@@ -498,7 +498,7 @@ export function AutomaticPatchTestPanel({
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
                   placeholder="Search"
-                  className="h-8 w-[260px] rounded border border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)] pl-9 pr-3 text-[13px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:border-[color:var(--detail-accent,#3D8BD0)] focus:outline-none"
+                  className="h-8 w-[260px] rounded border border-[color:var(--field-border-color,#E5E7EB)] bg-[color:var(--page-background-color,#fff)] pl-9 pr-3 text-[13px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:border-[color:var(--focus-color,#3D8BD0)] focus:outline-none"
                 />
               </div>
               <div className="relative">
@@ -507,7 +507,7 @@ export function AutomaticPatchTestPanel({
                   className={`flex h-8 items-center gap-1.5 rounded border px-2.5 text-[13px] transition-colors ${
                     statusFilter.length
                       ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--detail-pill-bg,#EBF5FF)] text-[color:var(--detail-accent,#3D8BD0)]'
-                      : 'border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text-secondary,#64748B)] hover:bg-[color:var(--detail-surface,#F9FAFB)]'
+                      : 'border-[color:var(--default-button-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text-secondary,#64748B)] hover:bg-[color:var(--detail-surface,#F9FAFB)]'
                   }`}
                 >
                   <Funnel size={14} />
@@ -635,7 +635,7 @@ export function AutomaticPatchTestPanel({
                             amber, because that is the one worth acting on today. */}
                         {r.approvalHoursLeft === null
                           ? <span className="text-[color:var(--input-placeholder-color,#B6C0CC)]">—</span>
-                          : <span className={CHIP} style={r.approvalHoursLeft < 24 ? { backgroundColor: 'var(--detail-tag-warning-bg,#FEF3C7)', color: 'var(--orange-80,#B45309)' } : undefined}>{fmtRemaining(r.approvalHoursLeft)}</span>}
+                          : <span className={CHIP} style={r.approvalHoursLeft < 24 ? { backgroundColor: 'var(--detail-tag-warning-bg,#FEF3C7)', color: 'var(--detail-tag-warning-text,#B45309)' } : undefined}>{fmtRemaining(r.approvalHoursLeft)}</span>}
                       </td>
                       <td className="px-4 py-3">
                         {/* A cross, not a bin: this takes the deployment off THIS test — the
@@ -643,7 +643,7 @@ export function AutomaticPatchTestPanel({
                             tab's remove exactly: red at rest, the wash only on hover. */}
                         <Tooltip>
                           <TooltipTrigger asChild>
-                            <button className="flex size-7 items-center justify-center rounded text-[color:var(--red-60,#EF4444)] transition-colors hover:bg-[color:var(--detail-tag-danger-bg,#FEE2E2)]"><X size={15} /></button>
+                            <button className="flex size-7 items-center justify-center rounded text-[color:var(--detail-tag-danger-text,#EF4444)] transition-colors hover:bg-[color:var(--detail-tag-danger-bg,#FEE2E2)]"><X size={15} /></button>
                           </TooltipTrigger>
                           <TooltipContent>Remove from this test</TooltipContent>
                         </Tooltip>
@@ -673,7 +673,7 @@ export function AutomaticPatchTestPanel({
               <div className="relative">
                 <button
                   onClick={() => setShowTf((v) => !v)}
-                  className="flex h-8 items-center gap-2 rounded border border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)] px-3 text-[13px] text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F9FAFB)]"
+                  className="flex h-8 items-center gap-2 rounded border border-[color:var(--default-button-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)] px-3 text-[13px] text-[color:var(--default-button-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F9FAFB)]"
                 >
                   {timeframe.label}
                   <ChevronDown size={14} className="text-[color:var(--detail-text-faint,#9CA3AF)]" />
@@ -735,7 +735,7 @@ export function AutomaticPatchTestPanel({
         <div className="flex justify-end border-t border-[color:var(--detail-border,#DFE5ED)] px-5 py-3">
           <button
             onClick={onClose}
-            className="h-8 rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-4 text-[13px] font-medium text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]"
+            className="h-8 rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-4 text-[13px] font-medium text-[color:var(--default-button-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]"
           >
             Done
           </button>

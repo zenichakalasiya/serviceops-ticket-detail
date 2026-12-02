@@ -170,7 +170,7 @@ export function EditorSendActions({ onSend, onSaveDraft, showSaveDraft = true }:
       {showSaveDraft && (
         <Tooltip>
           <TooltipTrigger asChild>
-            <button onClick={onSaveDraft} className="flex size-8 items-center justify-center rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text-muted,#7B8FA5)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)] hover:text-[color:var(--detail-text,#364658)]">
+            <button onClick={onSaveDraft} className="flex size-8 items-center justify-center rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text-muted,#7B8FA5)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)] hover:text-[color:var(--detail-text,#364658)]">
               <Save size={15} />
             </button>
           </TooltipTrigger>

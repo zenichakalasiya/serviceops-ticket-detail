@@ -65,7 +65,7 @@ export function HelpDocGuide({ onWatch, start = null }: { onWatch?: () => void; 
         <div className="relative">
           <Search size={14} className="absolute left-2.5 top-1/2 -translate-y-1/2 text-[color:var(--detail-text-faint,#98A2B3)]" />
           <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search help — e.g. hide, mandatory, not working"
-            className="h-8 w-full rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] pl-8 pr-8 text-[12.5px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#98A2B3)] focus:border-[color:var(--detail-accent,#3D8BD0)] focus:outline-none focus:ring-1 focus:ring-[color:var(--detail-accent,#3D8BD0)]" />
+            className="h-8 w-full rounded border border-[color:var(--field-border-color,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] pl-8 pr-8 text-[12.5px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#98A2B3)] focus:border-[color:var(--focus-color,#3D8BD0)] focus:outline-none focus:ring-1 focus:ring-[color:var(--focus-color,#3D8BD0)]" />
           {q && (
             <button type="button" onClick={() => setQ('')} aria-label="Clear search"
               className="absolute right-1 top-1/2 flex size-6 -translate-y-1/2 items-center justify-center rounded text-[color:var(--detail-text-faint,#98A2B3)] hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)]"><X size={13} /></button>
@@ -126,7 +126,7 @@ function Home({ onOpen, onWatch }: { onOpen: (id: string) => void; onWatch?: () 
                 return (
                   <li key={a.id}>
                     <button type="button" onClick={() => onOpen(a.id)}
-                      className="group flex w-full items-center gap-3 rounded-lg border border-[color:var(--detail-border-soft,#E8EDF3)] bg-[color:var(--detail-surface,#F8FAFC)] px-3 py-3 text-left transition-colors hover:border-[color:var(--detail-border,#C9DDF1)] hover:bg-[color:var(--detail-surface,#F3F8FD)]">
+                      className="group flex w-full items-center gap-3 rounded-lg border border-[color:var(--detail-border-soft,#E8EDF3)] bg-[color:var(--detail-surface,#F8FAFC)] px-3 py-3 text-left transition-colors hover:border-[color:var(--default-button-border,#C9DDF1)] hover:bg-[color:var(--detail-surface,#F3F8FD)]">
                       <span className="flex size-8 flex-shrink-0 items-center justify-center rounded-md bg-[color:var(--detail-pill-bg,#EBF5FF)] text-[color:var(--detail-accent,#3D8BD0)]"><I size={15} /></span>
                       <span className="min-w-0 flex-1">
                         <span className="block truncate text-[13px] font-medium text-[color:var(--page-text-color,#1D2A3E)]">{a.title}</span>
@@ -205,7 +205,7 @@ function ArticleView({ a, onBack, onOpen, scroller }: { a: HelpArticle; onBack: 
           <div className="flex flex-wrap gap-1.5">
             {heads.map((h) => (
               <button key={h.text} type="button" onClick={() => goTo(h.text)}
-                className="rounded-full border border-[color:var(--detail-border,#E2E8F0)] bg-[color:var(--page-background-color,#fff)] px-2.5 py-0.5 text-[11.5px] text-[color:var(--detail-text-secondary,#475569)] transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)] hover:text-[color:var(--detail-accent,#3D8BD0)]">{h.text}</button>
+                className="rounded-full border border-[color:var(--default-button-border,#E2E8F0)] bg-[color:var(--page-background-color,#fff)] px-2.5 py-0.5 text-[11.5px] text-[color:var(--detail-text-secondary,#475569)] transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)] hover:text-[color:var(--detail-accent,#3D8BD0)]">{h.text}</button>
             ))}
           </div>
         </div>
@@ -219,9 +219,9 @@ function ArticleView({ a, onBack, onOpen, scroller }: { a: HelpArticle; onBack: 
         <span className="text-[12.5px] text-[color:var(--detail-text-secondary,#475569)]">{voted ? 'Thanks for telling us.' : 'Was this helpful?'}</span>
         {!voted && (<>
           <button type="button" onClick={() => { setVoted('up'); toast.success('Thanks — glad it helped'); }} aria-label="Yes"
-            className="flex size-7 items-center justify-center rounded border border-[color:var(--detail-border,#DFE5ED)] text-[color:var(--detail-text-secondary,#64748B)] hover:border-[color:var(--detail-accent,#3D8BD0)] hover:text-[color:var(--detail-accent,#3D8BD0)]"><ThumbsUp size={13} /></button>
+            className="flex size-7 items-center justify-center rounded border border-[color:var(--default-button-border,#DFE5ED)] text-[color:var(--detail-text-secondary,#64748B)] hover:border-[color:var(--detail-accent,#3D8BD0)] hover:text-[color:var(--detail-accent,#3D8BD0)]"><ThumbsUp size={13} /></button>
           <button type="button" onClick={() => { setVoted('down'); toast.success('Thanks — we will improve this topic'); }} aria-label="No"
-            className="flex size-7 items-center justify-center rounded border border-[color:var(--detail-border,#DFE5ED)] text-[color:var(--detail-text-secondary,#64748B)] hover:border-[color:var(--detail-accent,#3D8BD0)] hover:text-[color:var(--detail-accent,#3D8BD0)]"><ThumbsDown size={13} /></button>
+            className="flex size-7 items-center justify-center rounded border border-[color:var(--default-button-border,#DFE5ED)] text-[color:var(--detail-text-secondary,#64748B)] hover:border-[color:var(--detail-accent,#3D8BD0)] hover:text-[color:var(--detail-accent,#3D8BD0)]"><ThumbsDown size={13} /></button>
         </>)}
       </div>
       <div className="mt-3 grid grid-cols-2 gap-2">

@@ -105,7 +105,7 @@ export function GlobalSearchButton() {
     <button
       onClick={() => window.dispatchEvent(new CustomEvent('open-global-search'))}
       aria-keyshortcuts="Control+K /"
-      className="group mr-1 flex h-8 w-[260px] items-center gap-2 rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-2.5 text-left transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)] hover:bg-[color:var(--detail-surface,#F8FAFC)]"
+      className="group mr-1 flex h-8 w-[260px] items-center gap-2 rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-2.5 text-left transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)] hover:bg-[color:var(--detail-surface,#F8FAFC)]"
     >
       <Search size={15} className="flex-shrink-0 text-[color:var(--detail-text-faint,#9CA3AF)] transition-colors group-hover:text-[color:var(--detail-accent,#3D8BD0)]" />
       <span className="flex-1 truncate text-[13px] text-[color:var(--detail-text-faint,#9CA3AF)]">Search ServiceOps</span>
@@ -200,7 +200,7 @@ function DominantRow({ hit, reason, active, onHover, onOpen }: Omit<RowProps, 't
       onMouseMove={onHover}
       onClick={(e) => onOpen(e.metaKey || e.ctrlKey)}
       className={`mb-1 flex w-full items-center gap-3 rounded border px-3 py-2.5 text-left transition-colors ${
-        active ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--detail-pill-bg,#EBF5FF)]' : 'border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] hover:bg-[color:var(--detail-surface,#F8FAFC)]'
+        active ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--detail-pill-bg,#EBF5FF)]' : 'border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] hover:bg-[color:var(--detail-surface,#F8FAFC)]'
       }`}
     >
       <span className="flex size-9 flex-shrink-0 items-center justify-center rounded bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] text-[color:var(--on-fill,#fff)]">
@@ -682,7 +682,7 @@ export function GlobalSearch({ activePage, onNavigate }: GlobalSearchProps) {
                 </div>
                 <div className="mt-2.5 flex flex-wrap gap-1.5">
                   {EXAMPLE_QUERIES.map((q) => (
-                    <button key={q} onClick={() => setQuery(q)} className="rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-2 py-1 font-mono text-[11px] text-[color:var(--detail-text,#364658)] transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)] hover:text-[color:var(--detail-accent,#3D8BD0)]">
+                    <button key={q} onClick={() => setQuery(q)} className="rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-2 py-1 font-mono text-[11px] text-[color:var(--default-button-text,#364658)] transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)] hover:text-[color:var(--detail-accent,#3D8BD0)]">
                       {q}
                     </button>
                   ))}
@@ -712,7 +712,7 @@ export function GlobalSearch({ activePage, onNavigate }: GlobalSearchProps) {
                   />
                   <div className="flex flex-wrap gap-1.5 px-3 pb-1">
                     {queries.map((q) => (
-                      <button key={q} onClick={() => setQuery(q)} className="flex items-center gap-1.5 rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-2 py-1 text-[12px] text-[color:var(--detail-text,#364658)] transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)] hover:text-[color:var(--detail-accent,#3D8BD0)]">
+                      <button key={q} onClick={() => setQuery(q)} className="flex items-center gap-1.5 rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-2 py-1 text-[12px] text-[color:var(--default-button-text,#364658)] transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)] hover:text-[color:var(--detail-accent,#3D8BD0)]">
                         <Clock size={11} className="text-[color:var(--detail-text-faint,#9CA3AF)]" /> {q}
                       </button>
                     ))}
@@ -767,7 +767,7 @@ export function GlobalSearch({ activePage, onNavigate }: GlobalSearchProps) {
           <div className="mt-1 max-w-[420px] text-[13px] leading-[1.6] text-[color:var(--detail-text-muted,#7B8FA5)]">
             Try a different search, or ask the owner of the record to share it with you.
           </div>
-          <button onClick={askAi} className="mt-4 inline-flex items-center gap-1.5 rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-3 py-1.5 text-[13px] font-medium text-[color:var(--detail-text,#364658)] transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)] hover:text-[color:var(--detail-accent,#3D8BD0)]">
+          <button onClick={askAi} className="mt-4 inline-flex items-center gap-1.5 rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-3 py-1.5 text-[13px] font-medium text-[color:var(--default-button-text,#364658)] transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)] hover:text-[color:var(--detail-accent,#3D8BD0)]">
             <Sparkles size={13} className="text-[color:var(--purple-60,#8B5CF6)]" /> Ask AI about this
           </button>
         </div>
@@ -799,14 +799,14 @@ export function GlobalSearch({ activePage, onNavigate }: GlobalSearchProps) {
             </div>
           </div>
           <div className="mx-auto mt-5 grid max-w-[520px] grid-cols-1 gap-2 sm:grid-cols-2">
-            <button onClick={askAi} className="flex items-center gap-2.5 rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] p-2.5 text-left transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)]">
+            <button onClick={askAi} className="flex items-center gap-2.5 rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] p-2.5 text-left transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)]">
               <span className="flex size-7 flex-shrink-0 items-center justify-center rounded bg-[color:var(--purple-10,#F3E8FF)] text-[color:var(--purple-60,#8B5CF6)]"><Sparkles size={14} /></span>
               <span className="min-w-0">
                 <span className="block text-[13px] font-medium text-[color:var(--detail-text,#364658)]">Ask AI about this</span>
                 <span className="block truncate text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">Hand “{trimmed}” to ServiceOps AI</span>
               </span>
             </button>
-            <button onClick={() => setQuery(`type:knowledge ${trimmed}`)} className="flex items-center gap-2.5 rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] p-2.5 text-left transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)]">
+            <button onClick={() => setQuery(`type:knowledge ${trimmed}`)} className="flex items-center gap-2.5 rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] p-2.5 text-left transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)]">
               <span className="flex size-7 flex-shrink-0 items-center justify-center rounded bg-[color:var(--detail-segment-active-bg,#F1F5F9)] text-[color:var(--detail-text-muted,#7B8FA5)]"><BookOpen size={14} /></span>
               <span className="min-w-0">
                 <span className="block text-[13px] font-medium text-[color:var(--detail-text,#364658)]">Search Knowledge</span>
@@ -814,7 +814,7 @@ export function GlobalSearch({ activePage, onNavigate }: GlobalSearchProps) {
               </span>
             </button>
             {!result.parsed.includeArchived && (
-              <button onClick={() => setQuery(`${query} include:archived`)} className="flex items-center gap-2.5 rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] p-2.5 text-left transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)]">
+              <button onClick={() => setQuery(`${query} include:archived`)} className="flex items-center gap-2.5 rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] p-2.5 text-left transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)]">
                 <span className="flex size-7 flex-shrink-0 items-center justify-center rounded bg-[color:var(--detail-segment-active-bg,#F1F5F9)] text-[color:var(--detail-text-muted,#7B8FA5)]"><Clock size={14} /></span>
                 <span className="min-w-0">
                   <span className="block text-[13px] font-medium text-[color:var(--detail-text,#364658)]">Include archived</span>
@@ -822,7 +822,7 @@ export function GlobalSearch({ activePage, onNavigate }: GlobalSearchProps) {
                 </span>
               </button>
             )}
-            <button onClick={() => { closeSearch(); toast.success(`New request — “${trimmed}”`); }} className="flex items-center gap-2.5 rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] p-2.5 text-left transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)]">
+            <button onClick={() => { closeSearch(); toast.success(`New request — “${trimmed}”`); }} className="flex items-center gap-2.5 rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] p-2.5 text-left transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)]">
               <span className="flex size-7 flex-shrink-0 items-center justify-center rounded bg-[color:var(--detail-pill-bg,#EBF5FF)] text-[color:var(--detail-accent,#3D8BD0)]"><Plus size={14} /></span>
               <span className="min-w-0">
                 <span className="block text-[13px] font-medium text-[color:var(--detail-text,#364658)]">Create a request</span>
@@ -875,7 +875,7 @@ export function GlobalSearch({ activePage, onNavigate }: GlobalSearchProps) {
             >
               Clear all filters
             </button>
-            <button onClick={askAi} className="inline-flex items-center gap-1.5 rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-3 py-1.5 text-[13px] font-medium text-[color:var(--detail-text,#364658)] transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)]">
+            <button onClick={askAi} className="inline-flex items-center gap-1.5 rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-3 py-1.5 text-[13px] font-medium text-[color:var(--default-button-text,#364658)] transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)]">
               <Sparkles size={13} className="text-[color:var(--purple-60,#8B5CF6)]" /> Ask AI about this
             </button>
           </div>
@@ -894,8 +894,8 @@ export function GlobalSearch({ activePage, onNavigate }: GlobalSearchProps) {
             <Info size={13} className="flex-shrink-0 text-[color:var(--detail-text-faint,#9CA3AF)]" />
             <span>Showing the top {totalShown} of <span className="font-semibold text-[color:var(--detail-text,#364658)]">{result.total}</span> results — add a filter to narrow it down.</span>
             <span className="ml-auto flex gap-1.5">
-              {!result.parsed.types.length && <button onClick={() => setQuery(`type:incident ${query}`)} className="rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-1.5 py-0.5 font-mono text-[11px] text-[color:var(--detail-accent,#3D8BD0)] transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)]">type:incident</button>}
-              {!result.parsed.assignees.length && <button onClick={() => setQuery(`${query} assignee:me`)} className="rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-1.5 py-0.5 font-mono text-[11px] text-[color:var(--detail-accent,#3D8BD0)] transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)]">assignee:me</button>}
+              {!result.parsed.types.length && <button onClick={() => setQuery(`type:incident ${query}`)} className="rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-1.5 py-0.5 font-mono text-[11px] text-[color:var(--detail-accent,#3D8BD0)] transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)]">type:incident</button>}
+              {!result.parsed.assignees.length && <button onClick={() => setQuery(`${query} assignee:me`)} className="rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-1.5 py-0.5 font-mono text-[11px] text-[color:var(--detail-accent,#3D8BD0)] transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)]">assignee:me</button>}
             </span>
           </div>
         )}
@@ -1099,7 +1099,7 @@ export function GlobalSearch({ activePage, onNavigate }: GlobalSearchProps) {
                     setQuery(parts.join(' '));
                     inputRef.current?.focus();
                   }}
-                  className="flex items-center gap-1.5 rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-2 py-0.5 font-mono text-[11px] text-[color:var(--detail-accent,#3D8BD0)] transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)]"
+                  className="flex items-center gap-1.5 rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-2 py-0.5 font-mono text-[11px] text-[color:var(--detail-accent,#3D8BD0)] transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)]"
                 >
                   {s.label}
                   {i === 0 && <Kbd>Tab</Kbd>}

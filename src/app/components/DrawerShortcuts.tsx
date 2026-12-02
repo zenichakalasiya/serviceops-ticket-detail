@@ -77,7 +77,7 @@ function cycleContentTab(dir: 1 | -1) {
   // The ACTIVE tab is the one with the blue underline. Every tab now carries `border-b-2`
   // (transparent when inactive) for the hover treatment, so match the blue colour instead —
   // and require a word boundary so `hover:border-[color:var(--detail-accent,#3D8BD0)]` never counts as active.
-  let idx = tabs.findIndex((b) => /(^|\s)border-\[(color:var\(--detail-accent,)?var(--detail-accent,#3D8BD0)/.test(b.className));
+  let idx = tabs.findIndex((b) => /(^|\s)border-\[(color:var\(--(detail-accent|tab-active-color),)?#3D8BD0/.test(b.className));
   if (idx < 0) idx = 0;
   const next = tabs[(idx + dir + tabs.length) % tabs.length];
   (next as HTMLElement)?.click();

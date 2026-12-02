@@ -282,7 +282,7 @@ function AiSuggestHint({ label, coach }: { label: string; coach?: boolean }) {
     <span
       ref={iconRef}
       className="pointer-events-auto relative flex size-5 cursor-default items-center justify-center rounded"
-      style={{ background: 'linear-gradient(90deg, rgba(76, 177, 254, 0.10) 0%, rgba(115, 30, 251, 0.10) 41.49%, rgba(249, 17, 227, 0.10$1, var(--page-background-color,#fff)' }}
+      style={{ background: 'linear-gradient(90deg, rgba(76, 177, 254, 0.10) 0%, rgba(115, 30, 251, 0.10) 41.49%, rgba(249, 17, 227, 0.10) 100%), var(--page-background-color,#fff)' }}
     >
       {/* Soft pulse draws the eye to the sparkle while the coach is up. */}
       {showCoach && <span className="absolute inset-0 animate-ping rounded bg-[#731EFB]/20" />}
@@ -346,7 +346,7 @@ function SuggestedSection({
       {/* Tinted band — the AI Summary gradient behind the whole suggested block. */}
       <div
         className="-mt-2 border-b border-[color:var(--indigo-10,#EFE9FA)] px-3 pb-2.5 pt-2.5"
-        style={{ background: 'linear-gradient(90deg, rgba(76, 177, 254, 0.05) 0%, rgba(115, 30, 251, 0.05) 41.49%, rgba(249, 17, 227, 0.05$1, var(--page-background-color,#fff)' }}
+        style={{ background: 'linear-gradient(90deg, rgba(76, 177, 254, 0.05) 0%, rgba(115, 30, 251, 0.05) 41.49%, rgba(249, 17, 227, 0.05) 100%), var(--page-background-color,#fff)' }}
       >
         <div className="flex items-center gap-1.5 pb-1.5">
           <span className="flex-1 text-[11px] font-semibold uppercase tracking-wide text-[color:var(--detail-text-muted,#7B8FA5)]">AI Suggested</span>
@@ -1219,7 +1219,7 @@ export function TicketFieldsAccordion(props: TicketFieldsAccordionProps) {
                     {!tagInputValue.trim() && AI_SUGGESTED.tags.some((t) => !tags.includes(t)) && (
                       <div
                         className="border-t border-[color:var(--indigo-10,#EFE9FA)] px-3 pb-2.5 pt-2"
-                        style={{ background: 'linear-gradient(90deg, rgba(76, 177, 254, 0.05) 0%, rgba(115, 30, 251, 0.05) 41.49%, rgba(249, 17, 227, 0.05$1, var(--page-background-color,#fff)' }}
+                        style={{ background: 'linear-gradient(90deg, rgba(76, 177, 254, 0.05) 0%, rgba(115, 30, 251, 0.05) 41.49%, rgba(249, 17, 227, 0.05) 100%), var(--page-background-color,#fff)' }}
                       >
                         <div className="flex items-center gap-1.5 pb-1.5">
                           <span className="flex-1 text-[11px] font-semibold uppercase tracking-wide text-[color:var(--detail-text-muted,#7B8FA5)]">AI Suggested</span>
@@ -1248,7 +1248,7 @@ export function TicketFieldsAccordion(props: TicketFieldsAccordionProps) {
                               <span className="min-w-0 flex-1 truncate text-[13px] font-medium text-[color:var(--detail-text,#364658)]">{t}</span>
                               <span
                                 className="flex size-5 flex-shrink-0 items-center justify-center rounded transition-shadow group-hover/tag:shadow-[0_1px_5px_rgba(115,30,251,0.20)]"
-                                style={{ background: 'linear-gradient(90deg, rgba(76, 177, 254, 0.12) 0%, rgba(115, 30, 251, 0.12) 41.49%, rgba(249, 17, 227, 0.12$1, var(--page-background-color,#fff)' }}
+                                style={{ background: 'linear-gradient(90deg, rgba(76, 177, 254, 0.12) 0%, rgba(115, 30, 251, 0.12) 41.49%, rgba(249, 17, 227, 0.12) 100%), var(--page-background-color,#fff)' }}
                               >
                                 <Plus size={12} className="text-[color:var(--purple-90,#731EFB)]" />
                               </span>

@@ -903,7 +903,7 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
     r === 'Project Manager'
       ? 'bg-[color:var(--detail-pill-bg,#EBF5FF)] text-[color:var(--detail-accent,#3D8BD0)]'
       : r === 'Contributor'
-        ? 'bg-[color:var(--detail-tag-success-bg,#E7F6EE)] text-[color:var(--green-60,#22A06B)]'
+        ? 'bg-[color:var(--detail-tag-success-bg,#E7F6EE)] text-[color:var(--detail-tag-success-text,#22A06B)]'
         : r === 'Reviewer'
           ? 'bg-[color:var(--detail-tag-warning-bg,#FEF6E6)] text-[color:var(--detail-tag-warning-text,#B54708)]'
           : 'bg-[color:var(--detail-segment-active-bg,#F1F5F9)] text-[color:var(--detail-text-secondary,#64748B)]';
@@ -1874,8 +1874,8 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
           const tone = expired
             ? { bg: 'var(--detail-tag-danger-bg,#FEF2F2)', border: 'var(--red-20,#FECACA)', text: 'var(--detail-tag-danger-text,#DC2626)', Icon: ShieldX }
             : soon
-              ? { bg: 'var(--detail-tag-warning-bg,#FFF7ED)', border: 'var(--orange-20,#FDE4C8)', text: 'var(--orange-50,#D97706)', Icon: ShieldAlert }
-              : { bg: 'var(--detail-tag-success-bg,#ECFDF5)', border: 'var(--green-10,#C7EBD9)', text: 'var(--green-60,#22A06B)', Icon: ShieldCheck };
+              ? { bg: 'var(--detail-tag-warning-bg,#FFF7ED)', border: 'var(--orange-20,#FDE4C8)', text: 'var(--detail-tag-warning-text,#D97706)', Icon: ShieldAlert }
+              : { bg: 'var(--detail-tag-success-bg,#ECFDF5)', border: 'var(--green-10,#C7EBD9)', text: 'var(--detail-tag-success-text,#22A06B)', Icon: ShieldCheck };
           const label = expired
             ? `Warranty expired ${Math.abs(warranty.daysLeft)} days ago`
             : warranty.daysLeft === 0
@@ -1900,8 +1900,8 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
           const tone = expired
             ? { bg: 'var(--detail-tag-danger-bg,#FEF2F2)', border: 'var(--red-20,#FECACA)', text: 'var(--detail-tag-danger-text,#DC2626)', Icon: KeyRound }
             : soon
-              ? { bg: 'var(--detail-tag-warning-bg,#FFF7ED)', border: 'var(--orange-20,#FDE4C8)', text: 'var(--orange-50,#D97706)', Icon: KeyRound }
-              : { bg: 'var(--detail-tag-success-bg,#ECFDF5)', border: 'var(--green-10,#C7EBD9)', text: 'var(--green-60,#22A06B)', Icon: BadgeCheck };
+              ? { bg: 'var(--detail-tag-warning-bg,#FFF7ED)', border: 'var(--orange-20,#FDE4C8)', text: 'var(--detail-tag-warning-text,#D97706)', Icon: KeyRound }
+              : { bg: 'var(--detail-tag-success-bg,#ECFDF5)', border: 'var(--green-10,#C7EBD9)', text: 'var(--detail-tag-success-text,#22A06B)', Icon: BadgeCheck };
           const label = expired
             ? `License expired ${Math.abs(licenseExpiry.daysLeft)} days ago`
             : licenseExpiry.daysLeft === 0
@@ -1928,7 +1928,7 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
           knowledgeReviews.length === 0 ? (
             <button
               onClick={() => setShowReviewsPanel(true)}
-              className="flex w-full items-center gap-3 rounded-lg border border-dashed border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--detail-surface,#F9FAFB)] p-3 text-left transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)] hover:bg-[color:var(--detail-surface,#F5F9FD)]"
+              className="flex w-full items-center gap-3 rounded-lg border border-dashed border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--detail-surface,#F9FAFB)] p-3 text-left transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)] hover:bg-[color:var(--detail-surface,#F5F9FD)]"
             >
               <span className="flex size-10 flex-shrink-0 items-center justify-center rounded-lg bg-[color:var(--detail-pill-bg,#EAF3FB)] text-[color:var(--detail-accent,#3D8BD0)]"><MessageSquare size={18} /></span>
               <span className="min-w-0 flex-1">
@@ -1963,7 +1963,7 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
             <div className="group relative flex items-center gap-3 rounded-lg bg-[color:var(--detail-surface,#F9FAFB)] p-3">
               <button
                 title="Scan now"
-                className="absolute top-2 right-2 inline-flex items-center gap-1 rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-2 py-1 text-[11px] font-medium text-[color:var(--detail-accent,#3D8BD0)] opacity-0 group-hover:opacity-100 transition-opacity hover:bg-[color:var(--detail-pill-bg,#EAF3FB)] hover:border-[color:var(--detail-accent,#3D8BD0)]"
+                className="absolute top-2 right-2 inline-flex items-center gap-1 rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-2 py-1 text-[11px] font-medium text-[color:var(--detail-accent,#3D8BD0)] opacity-0 group-hover:opacity-100 transition-opacity hover:bg-[color:var(--detail-pill-bg,#EAF3FB)] hover:border-[color:var(--detail-accent,#3D8BD0)]"
               >
                 <ScanLine size={12} />
                 Scan now
@@ -2170,7 +2170,7 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
                 <span className="flex-1 text-[13px] font-semibold text-[color:var(--detail-text,#364658)]">Fields Suggestion</span>
                 <span
                   className="rounded-full px-1.5 py-px text-[10px] font-semibold text-[color:var(--detail-text,#364658)]"
-                  style={{ background: 'linear-gradient(90deg, rgba(76, 177, 254, 0.12) 0%, rgba(115, 30, 251, 0.12) 41.49%, rgba(249, 17, 227, 0.12$1, var(--page-background-color,#fff)' }}
+                  style={{ background: 'linear-gradient(90deg, rgba(76, 177, 254, 0.12) 0%, rgba(115, 30, 251, 0.12) 41.49%, rgba(249, 17, 227, 0.12) 100%), var(--page-background-color,#fff)' }}
                 >
                   {ACTIVE.length}
                 </span>
@@ -2227,7 +2227,7 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
                           onChange={() =>
                             setSuggestChecked(pickedCount === ACTIVE.length ? new Set() : new Set(ACTIVE.map((sg) => sg.key)))
                           }
-                          className="h-3.5 w-3.5 flex-shrink-0 cursor-pointer rounded border-[color:var(--detail-border,#d1d5db)] accent-[color:var(--detail-accent,#3D8BD0)]"
+                          className="h-3.5 w-3.5 flex-shrink-0 cursor-pointer rounded border-[color:var(--field-border-color,#d1d5db)] accent-[color:var(--detail-accent,#3D8BD0)]"
                         />
                         <span className="text-[12px] font-medium text-[color:var(--detail-text,#364658)]">Select all</span>
                       </label>
@@ -2242,7 +2242,7 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
                               type="checkbox"
                               checked={suggestChecked.has(sg.key)}
                               onChange={() => toggleSuggest(sg.key)}
-                              className="h-3.5 w-3.5 flex-shrink-0 cursor-pointer rounded border-[color:var(--detail-border,#d1d5db)] accent-[color:var(--detail-accent,#3D8BD0)]"
+                              className="h-3.5 w-3.5 flex-shrink-0 cursor-pointer rounded border-[color:var(--field-border-color,#d1d5db)] accent-[color:var(--detail-accent,#3D8BD0)]"
                             />
                             <span className="flex flex-shrink-0 items-center gap-1 whitespace-nowrap text-[12px] text-[color:var(--detail-text-secondary,#4A5568)]">
                               {sg.label}
@@ -2467,7 +2467,7 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
               {/* SLA History Link */}
               <button
                 onClick={() => setShowSLAHistory(true)}
-                className="flex items-center gap-2 px-3 py-1.5 mt-2 text-[12px] text-[color:var(--detail-accent,#3D8BD0)] hover:bg-[color:var(--detail-pill-bg,#EBF5FF)] font-medium rounded-md border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] transition-colors w-full justify-center"
+                className="flex items-center gap-2 px-3 py-1.5 mt-2 text-[12px] text-[color:var(--detail-accent,#3D8BD0)] hover:bg-[color:var(--detail-pill-bg,#EBF5FF)] font-medium rounded-md border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] transition-colors w-full justify-center"
               >
                 <Clock size={14} />
                 SLA History
@@ -2706,7 +2706,7 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
                 <div className="pt-1">
                   <button
                     onClick={() => onOpenRequesterProfile?.()}
-                    className="flex items-center gap-2 px-3 py-2 text-[13px] text-[color:var(--detail-accent,#3D8BD0)] hover:bg-[color:var(--detail-pill-bg,#EBF5FF)] font-medium rounded-md border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] transition-colors w-full justify-center"
+                    className="flex items-center gap-2 px-3 py-2 text-[13px] text-[color:var(--detail-accent,#3D8BD0)] hover:bg-[color:var(--detail-pill-bg,#EBF5FF)] font-medium rounded-md border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] transition-colors w-full justify-center"
                   >
                     <User size={14} />
                     View more details
@@ -3093,7 +3093,7 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
                                 <div className="absolute -top-1.5 right-2.5 size-3 bg-[color:var(--page-background-color,#fff)] border-l border-t border-[color:var(--detail-border,#DFE5ED)] rotate-45" />
                                 <p className="relative text-[12px] text-[color:var(--detail-text,#364658)]">Are you sure, you want to stop timer?</p>
                                 <div className="relative mt-2.5 flex items-center justify-end gap-2">
-                                  <button onClick={() => setConfirmStopId(null)} className="px-2.5 py-1 border border-[color:var(--detail-border,#DFE5ED)] text-[color:var(--detail-text,#364658)] text-[12px] font-medium rounded hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)] transition-colors">Cancel</button>
+                                  <button onClick={() => setConfirmStopId(null)} className="px-2.5 py-1 border border-[color:var(--default-button-border,#DFE5ED)] text-[color:var(--default-button-text,#364658)] text-[12px] font-medium rounded hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)] transition-colors">Cancel</button>
                                   <button onClick={() => { stopTrackerTask(t.id); setConfirmStopId(null); }} className="px-2.5 py-1 bg-[color:var(--red-65-fill,#E74C3C)] text-[color:var(--on-fill,#fff)] text-[12px] font-medium rounded hover:bg-[color:var(--red-65-fill,#C0392B)] transition-colors">Stop</button>
                                 </div>
                               </div>
@@ -3136,7 +3136,7 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
             <div className="mt-2">
               <button
                 onClick={() => setShowWorkHistory(true)}
-                className="flex items-center gap-2 px-3 py-1.5 text-[12px] text-[color:var(--detail-accent,#3D8BD0)] hover:bg-[color:var(--detail-pill-bg,#EBF5FF)] font-medium rounded-md border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] transition-colors w-full justify-center"
+                className="flex items-center gap-2 px-3 py-1.5 text-[12px] text-[color:var(--detail-accent,#3D8BD0)] hover:bg-[color:var(--detail-pill-bg,#EBF5FF)] font-medium rounded-md border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] transition-colors w-full justify-center"
               >
                 <Clock size={14} />
                 Work History
@@ -3154,7 +3154,7 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
                         <button
                           type="button"
                           onClick={() => setTrackerTechOpen((o) => !o)}
-                          className="w-full flex items-center justify-between gap-2 px-3 py-2 bg-[color:var(--page-background-color,#fff)] border border-[color:var(--detail-border,#E5E7EB)] rounded-md hover:border-[color:var(--detail-accent,#3D8BD0)] transition-colors"
+                          className="w-full flex items-center justify-between gap-2 px-3 py-2 bg-[color:var(--page-background-color,#fff)] border border-[color:var(--default-button-border,#E5E7EB)] rounded-md hover:border-[color:var(--detail-accent,#3D8BD0)] transition-colors"
                         >
                           <span className="flex items-center gap-2 min-w-0">
                             <span className="size-6 rounded-[4px] flex items-center justify-center text-[color:var(--on-fill,#fff)] text-[10px] font-semibold flex-shrink-0" style={avatarFill(trackerTechnician.color)}>{trackerTechnician.initials}</span>
@@ -3183,7 +3183,7 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
                       value={newTaskDesc}
                       onChange={(e) => setNewTaskDesc(e.target.value)}
                       placeholder="Description your work here"
-                      className="w-full h-24 px-3 py-2 text-[13px] text-[color:var(--detail-text,#364658)] bg-[color:var(--page-background-color,#fff)] border border-[color:var(--detail-border,#E5E7EB)] rounded placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] resize-none focus:outline-none focus:ring-2 focus:ring-[color:var(--detail-accent,#3D8BD0)] focus:border-transparent"
+                      className="w-full h-24 px-3 py-2 text-[13px] text-[color:var(--detail-text,#364658)] bg-[color:var(--page-background-color,#fff)] border border-[color:var(--field-border-color,#E5E7EB)] rounded placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] resize-none focus:outline-none focus:ring-2 focus:ring-[color:var(--focus-color,#3D8BD0)] focus:border-transparent"
                     />
                     <button
                       onClick={startNewTrackerTask}
@@ -3404,7 +3404,7 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
                         {showMembers ? (
                           <span className={`text-[10px] font-semibold px-1.5 py-0.5 rounded flex-shrink-0 ${memberRoleTint(memberRoleOf(u.name))}`}>{memberRoleOf(u.name)}</span>
                         ) : (
-                          <span className={`text-[10px] font-semibold px-1.5 py-0.5 rounded flex-shrink-0 ${u.disabled ? 'bg-[color:var(--detail-tag-danger-bg,#FDECEC)] text-[color:var(--detail-tag-danger-text,#DC2626)]' : 'bg-[color:var(--detail-tag-success-bg,#E7F6EE)] text-[color:var(--green-60,#22A06B)]'}`}>{u.disabled ? 'Disabled' : 'Active'}</span>
+                          <span className={`text-[10px] font-semibold px-1.5 py-0.5 rounded flex-shrink-0 ${u.disabled ? 'bg-[color:var(--detail-tag-danger-bg,#FDECEC)] text-[color:var(--detail-tag-danger-text,#DC2626)]' : 'bg-[color:var(--detail-tag-success-bg,#E7F6EE)] text-[color:var(--detail-tag-success-text,#22A06B)]'}`}>{u.disabled ? 'Disabled' : 'Active'}</span>
                         )}
                         <div className="ml-auto flex items-center gap-1 flex-shrink-0">
                           {/* Icons live in an always-rendered INVISIBLE slot (not hidden) so the
@@ -3444,7 +3444,7 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
                                 value={memberRoleOf(u.name)}
                                 onClick={(e) => e.stopPropagation()}
                                 onChange={(e) => setMemberRoles((prev) => ({ ...prev, [u.name]: e.target.value }))}
-                                className="app-select h-7 min-w-0 flex-1 cursor-pointer rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] pl-2 text-[12px] text-[color:var(--detail-text,#364658)] focus:border-[color:var(--detail-accent,#3D8BD0)] focus:outline-none focus:ring-1 focus:ring-[color:var(--detail-accent,#3D8BD0)]"
+                                className="app-select h-7 min-w-0 flex-1 cursor-pointer rounded border border-[color:var(--field-border-color,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] pl-2 text-[12px] text-[color:var(--detail-text,#364658)] focus:border-[color:var(--focus-color,#3D8BD0)] focus:outline-none focus:ring-1 focus:ring-[color:var(--focus-color,#3D8BD0)]"
                               >
                                 {MEMBER_ROLES.map((r) => (
                                   <option key={r}>{r}</option>
@@ -3510,8 +3510,8 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
               const pri = it.priority === 'High' || it.priority === 'Urgent'
                 ? 'bg-[color:var(--detail-tag-danger-bg,#FDECEC)] text-[color:var(--detail-tag-danger-text,#DC2626)]'
                 : it.priority === 'Low'
-                ? 'bg-[color:var(--detail-tag-success-bg,#E7F6EE)] text-[color:var(--green-60,#22A06B)]'
-                : 'bg-[color:var(--detail-tag-warning-bg,#FEF3E2)] text-[color:var(--orange-50,#D97706)]';
+                ? 'bg-[color:var(--detail-tag-success-bg,#E7F6EE)] text-[color:var(--detail-tag-success-text,#22A06B)]'
+                : 'bg-[color:var(--detail-tag-warning-bg,#FEF3E2)] text-[color:var(--detail-tag-warning-text,#D97706)]';
               return (
                 <div className="group relative rounded-[10px] bg-[color:var(--detail-surface,#F9FAFB)]">
                   <div
@@ -3562,7 +3562,7 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
               <div className="flex size-14 items-center justify-center rounded-full bg-[color:var(--detail-segment-active-bg,#F3F4F6)] mb-4"><Blocks size={24} className="text-[color:var(--detail-text-faint,#9CA3AF)]" /></div>
               <div className="text-[15px] font-semibold text-[color:var(--detail-text,#364658)] mb-1">No Integration Yet</div>
               <div className="text-[13px] text-[color:var(--detail-text-muted,#7B8FA5)] mb-5 max-w-[240px]">Get started by linking a Jira issue to this record.</div>
-              <button onClick={() => setShowAddIntegration(true)} className="inline-flex items-center gap-2 px-4 py-2 border border-[color:var(--detail-border,#DFE5ED)] rounded text-[13px] font-medium text-[color:var(--detail-text,#364658)] hover:bg-[color:var(--detail-surface,#F5F7FA)] transition-colors">
+              <button onClick={() => setShowAddIntegration(true)} className="inline-flex items-center gap-2 px-4 py-2 border border-[color:var(--default-button-border,#DFE5ED)] rounded text-[13px] font-medium text-[color:var(--default-button-text,#364658)] hover:bg-[color:var(--detail-surface,#F5F7FA)] transition-colors">
                 <Plus size={15} /> Add Integration
               </button>
             </div>
@@ -3680,7 +3680,7 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
                 <div className="flex size-14 items-center justify-center rounded-full bg-[color:var(--detail-segment-active-bg,#F3F4F6)] mb-4"><Files size={24} className="text-[color:var(--detail-text-faint,#9CA3AF)]" /></div>
                 <div className="text-[15px] font-semibold text-[color:var(--detail-text,#364658)] mb-1">No Files Yet</div>
                 <div className="text-[13px] text-[color:var(--detail-text-muted,#7B8FA5)] mb-5 max-w-[240px]">This patch has no files attached. Upload a file to get started.</div>
-                <button onClick={() => fileInputRef.current?.click()} className="inline-flex items-center gap-2 px-4 py-2 border border-[color:var(--detail-border,#DFE5ED)] rounded text-[13px] font-medium text-[color:var(--detail-text,#364658)] hover:bg-[color:var(--detail-surface,#F5F7FA)] transition-colors">
+                <button onClick={() => fileInputRef.current?.click()} className="inline-flex items-center gap-2 px-4 py-2 border border-[color:var(--default-button-border,#DFE5ED)] rounded text-[13px] font-medium text-[color:var(--default-button-text,#364658)] hover:bg-[color:var(--detail-surface,#F5F7FA)] transition-colors">
                   <Plus size={15} /> Upload File
                 </button>
               </div>
@@ -3727,7 +3727,7 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
                     className={`inline-flex items-center gap-1 px-2.5 py-1 rounded text-[11px] font-medium border transition-colors ${
                       similarFilter === f
                         ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--detail-pill-bg,#EBF5FF)] text-[color:var(--detail-accent,#3D8BD0)]'
-                        : 'border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text-muted,#7B8FA5)] hover:bg-[color:var(--detail-surface,#F5F7FA)]'
+                        : 'border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text-muted,#7B8FA5)] hover:bg-[color:var(--detail-surface,#F5F7FA)]'
                     }`}
                   >
                     {f}
@@ -3888,7 +3888,7 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
             {/* View all Knowledge */}
             <button
               onClick={() => setShowKnowledgeModal(true)}
-              className="flex items-center gap-2 px-3 py-1.5 mt-3 text-[12px] text-[color:var(--detail-accent,#3D8BD0)] hover:bg-[color:var(--detail-pill-bg,#EBF5FF)] font-medium rounded-md border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] transition-colors w-full justify-center"
+              className="flex items-center gap-2 px-3 py-1.5 mt-3 text-[12px] text-[color:var(--detail-accent,#3D8BD0)] hover:bg-[color:var(--detail-pill-bg,#EBF5FF)] font-medium rounded-md border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] transition-colors w-full justify-center"
             >
               <BookOpen size={14} />
               View all Knowledge
@@ -3943,7 +3943,7 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
                   </p>
                   <button
                     onClick={startNewChat}
-                    className="inline-flex items-center gap-1.5 rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-4 py-2 text-[13px] font-medium text-[color:var(--detail-text,#364658)] transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)] hover:bg-[color:var(--detail-surface,#F5F7FA)]"
+                    className="inline-flex items-center gap-1.5 rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-4 py-2 text-[13px] font-medium text-[color:var(--default-button-text,#364658)] transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)] hover:bg-[color:var(--detail-surface,#F5F7FA)]"
                   >
                     <SquarePen size={15} />
                     Start New Chat
@@ -3999,7 +3999,7 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
                 {/* Footer action so a new chat is always one click away */}
                 <button
                   onClick={startNewChat}
-                  className="mt-1 flex w-full items-center justify-center gap-1.5 rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-3 py-2 text-[13px] font-medium text-[color:var(--detail-text,#364658)] transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)] hover:bg-[color:var(--detail-surface,#F5F7FA)]"
+                  className="mt-1 flex w-full items-center justify-center gap-1.5 rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-3 py-2 text-[13px] font-medium text-[color:var(--default-button-text,#364658)] transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)] hover:bg-[color:var(--detail-surface,#F5F7FA)]"
                 >
                   <SquarePen size={15} />
                   Start New Chat
@@ -4311,7 +4311,7 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
                             }, 2500);
                           }}
                           disabled={isRegeneratingSummary}
-                          className="flex items-center gap-1.5 px-2.5 py-1 bg-[color:var(--page-background-color,#fff)] border border-[color:var(--detail-border,#E5E7EB)] rounded hover:border-[color:var(--detail-accent,#3D8BD0)] hover:bg-[color:var(--detail-surface,#F9FAFB)] transition-all text-[11px] text-[color:var(--detail-text-muted,#7B8FA5)] hover:text-[color:var(--detail-accent,#3D8BD0)] font-medium disabled:opacity-70 disabled:cursor-not-allowed"
+                          className="flex items-center gap-1.5 px-2.5 py-1 bg-[color:var(--page-background-color,#fff)] border border-[color:var(--default-button-border,#E5E7EB)] rounded hover:border-[color:var(--detail-accent,#3D8BD0)] hover:bg-[color:var(--detail-surface,#F9FAFB)] transition-all text-[11px] text-[color:var(--detail-text-muted,#7B8FA5)] hover:text-[color:var(--detail-accent,#3D8BD0)] font-medium disabled:opacity-70 disabled:cursor-not-allowed"
                         >
                           <RefreshCw size={12} className={isRegeneratingSummary ? 'animate-spin' : ''} />
                           {isRegeneratingSummary ? 'Generating Summary...' : 'Regenerate summary'}
@@ -4326,14 +4326,14 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
                         onClick={() => {
                           navigator.clipboard.writeText(aiSummaryContent);
                         }}
-                        className="px-2 py-1 bg-[color:var(--page-background-color,#fff)] border border-[color:var(--detail-border,#E5E7EB)] rounded hover:border-[color:var(--detail-accent,#3D8BD0)] hover:bg-[color:var(--detail-surface,#F9FAFB)] transition-all text-[11px] text-[color:var(--detail-text,#364658)] font-medium flex items-center gap-1"
+                        className="px-2 py-1 bg-[color:var(--page-background-color,#fff)] border border-[color:var(--default-button-border,#E5E7EB)] rounded hover:border-[color:var(--detail-accent,#3D8BD0)] hover:bg-[color:var(--detail-surface,#F9FAFB)] transition-all text-[11px] text-[color:var(--default-button-text,#364658)] font-medium flex items-center gap-1"
                         title="Copy to clipboard"
                       >
                         <Copy size={11} className="text-[color:var(--detail-text-muted,#7B8FA5)]" />
                       </button>
                       <button 
                         onClick={() => onChatbotAddAsNote?.(aiSummaryContent)}
-                        className="px-2.5 py-1 bg-[color:var(--page-background-color,#fff)] border border-[color:var(--detail-border,#E5E7EB)] rounded hover:border-[color:var(--detail-accent,#3D8BD0)] hover:bg-[color:var(--detail-surface,#F9FAFB)] transition-all text-[11px] text-[color:var(--detail-text,#364658)] font-medium flex items-center gap-1"
+                        className="px-2.5 py-1 bg-[color:var(--page-background-color,#fff)] border border-[color:var(--default-button-border,#E5E7EB)] rounded hover:border-[color:var(--detail-accent,#3D8BD0)] hover:bg-[color:var(--detail-surface,#F9FAFB)] transition-all text-[11px] text-[color:var(--default-button-text,#364658)] font-medium flex items-center gap-1"
                       >
                         <StickyNote size={11} className="text-[color:var(--detail-text-muted,#7B8FA5)]" />
                         Add as Note
@@ -4350,14 +4350,14 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
                             document.execCommand('copy');
                             document.body.removeChild(textarea);
                           }}
-                          className="p-1.5 hover:bg-[color:var(--page-background-color,#fff)] rounded transition-colors border border-[color:var(--detail-border,#E5E7EB)] hover:border-[color:var(--detail-accent,#3D8BD0)]"
+                          className="p-1.5 hover:bg-[color:var(--page-background-color,#fff)] rounded transition-colors border border-[color:var(--default-button-border,#E5E7EB)] hover:border-[color:var(--detail-accent,#3D8BD0)]"
                           title="Copy"
                         >
                           <Copy size={14} className="text-[color:var(--detail-text-muted,#7B8FA5)]" />
                         </button>
                         <button 
                           onClick={() => onChatbotAddAsNote?.(aiSummaryContent)}
-                          className="px-2.5 py-1.5 bg-[color:var(--page-background-color,#fff)] border border-[color:var(--detail-border,#E5E7EB)] rounded hover:border-[color:var(--detail-accent,#3D8BD0)] hover:bg-[color:var(--detail-surface,#F9FAFB)] transition-all text-[11px] text-[color:var(--detail-text,#364658)] font-medium flex items-center gap-1.5"
+                          className="px-2.5 py-1.5 bg-[color:var(--page-background-color,#fff)] border border-[color:var(--default-button-border,#E5E7EB)] rounded hover:border-[color:var(--detail-accent,#3D8BD0)] hover:bg-[color:var(--detail-surface,#F9FAFB)] transition-all text-[11px] text-[color:var(--default-button-text,#364658)] font-medium flex items-center gap-1.5"
                         >
                           <StickyNote size={12} className="text-[color:var(--detail-text-muted,#7B8FA5)]" />
                           Add as Note
@@ -4640,7 +4640,7 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
               </div>
               )}
 
-              <div className="flex items-center gap-2 p-2 bg-[color:var(--page-background-color,#fff)] rounded-lg border border-[color:var(--detail-border,#E5E7EB)] focus-within:border-[color:var(--detail-accent,#3D8BD0)] transition-colors shadow-sm">
+              <div className="flex items-center gap-2 p-2 bg-[color:var(--page-background-color,#fff)] rounded-lg border border-[color:var(--detail-border,#E5E7EB)] focus-within:border-[color:var(--focus-color,#3D8BD0)] transition-colors shadow-sm">
                 <button className="p-1.5 hover:bg-[color:var(--page-background-color,#fff)] rounded transition-colors">
                   <Paperclip size={16} className="text-[color:var(--detail-text-muted,#7B8FA5)]" />
                 </button>
@@ -4739,7 +4739,7 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
               className={`size-8 flex items-center justify-center rounded border transition-all ${
                 activeGroup === 'properties'
                   ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--detail-pill-bg,#EBF5FF)] text-[color:var(--detail-accent,#3D8BD0)]'
-                  : 'border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] hover:bg-[color:var(--detail-surface,#F9FAFB)] hover:border-[color:var(--detail-accent,#3D8BD0)] text-[color:var(--detail-text,#364658)]'
+                  : 'border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] hover:bg-[color:var(--detail-surface,#F9FAFB)] hover:border-[color:var(--detail-accent,#3D8BD0)] text-[color:var(--default-button-text,#364658)]'
               }`}
             >
               <FileText size={16} className={activeGroup === 'properties' ? 'text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text,#364658)]'} />
@@ -4762,7 +4762,7 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
                 className={`size-8 flex items-center justify-center rounded border transition-all ${
                   activeGroup === 'users'
                     ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--detail-pill-bg,#EBF5FF)] text-[color:var(--detail-accent,#3D8BD0)]'
-                    : 'border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] hover:bg-[color:var(--detail-surface,#F9FAFB)] hover:border-[color:var(--detail-accent,#3D8BD0)] text-[color:var(--detail-text,#364658)]'
+                    : 'border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] hover:bg-[color:var(--detail-surface,#F9FAFB)] hover:border-[color:var(--detail-accent,#3D8BD0)] text-[color:var(--default-button-text,#364658)]'
                 }`}
               >
                 <Users size={16} className={activeGroup === 'users' ? 'text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text,#364658)]'} />
@@ -4789,7 +4789,7 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
                 className={`size-8 flex items-center justify-center rounded border transition-all ${
                   activeGroup === 'users'
                     ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--detail-pill-bg,#EBF5FF)] text-[color:var(--detail-accent,#3D8BD0)]'
-                    : 'border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] hover:bg-[color:var(--detail-surface,#F9FAFB)] hover:border-[color:var(--detail-accent,#3D8BD0)] text-[color:var(--detail-text,#364658)]'
+                    : 'border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] hover:bg-[color:var(--detail-surface,#F9FAFB)] hover:border-[color:var(--detail-accent,#3D8BD0)] text-[color:var(--default-button-text,#364658)]'
                 }`}
               >
                 <Users size={16} className={activeGroup === 'users' ? 'text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text,#364658)]'} />
@@ -4814,7 +4814,7 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
                 className={`size-8 flex items-center justify-center rounded border transition-all ${
                   activeGroup === 'notes'
                     ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--detail-pill-bg,#EBF5FF)] text-[color:var(--detail-accent,#3D8BD0)]'
-                    : 'border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] hover:bg-[color:var(--detail-surface,#F9FAFB)] hover:border-[color:var(--detail-accent,#3D8BD0)] text-[color:var(--detail-text,#364658)]'
+                    : 'border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] hover:bg-[color:var(--detail-surface,#F9FAFB)] hover:border-[color:var(--detail-accent,#3D8BD0)] text-[color:var(--default-button-text,#364658)]'
                 }`}
               >
                 <StickyNote size={16} className={activeGroup === 'notes' ? 'text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text,#364658)]'} />
@@ -4838,7 +4838,7 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
                 className={`size-8 flex items-center justify-center rounded border transition-all ${
                   activeGroup === 'affected-products'
                     ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--detail-pill-bg,#EBF5FF)] text-[color:var(--detail-accent,#3D8BD0)]'
-                    : 'border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] hover:bg-[color:var(--detail-surface,#F9FAFB)] hover:border-[color:var(--detail-accent,#3D8BD0)] text-[color:var(--detail-text,#364658)]'
+                    : 'border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] hover:bg-[color:var(--detail-surface,#F9FAFB)] hover:border-[color:var(--detail-accent,#3D8BD0)] text-[color:var(--default-button-text,#364658)]'
                 }`}
               >
                 <Layers size={16} className={activeGroup === 'affected-products' ? 'text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text,#364658)]'} />
@@ -4864,7 +4864,7 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
               className={`size-8 flex items-center justify-center rounded border transition-all ${
                 activeGroup === 'activity'
                   ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--detail-pill-bg,#EBF5FF)] text-[color:var(--detail-accent,#3D8BD0)]'
-                  : 'border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] hover:bg-[color:var(--detail-surface,#F9FAFB)] hover:border-[color:var(--detail-accent,#3D8BD0)] text-[color:var(--detail-text,#364658)]'
+                  : 'border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] hover:bg-[color:var(--detail-surface,#F9FAFB)] hover:border-[color:var(--detail-accent,#3D8BD0)] text-[color:var(--default-button-text,#364658)]'
               }`}
             >
               {assetMode && !taskMode
@@ -4890,7 +4890,7 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
               className={`size-8 flex items-center justify-center rounded border transition-all ${
                 activeGroup === 'file-details'
                   ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--detail-pill-bg,#EBF5FF)] text-[color:var(--detail-accent,#3D8BD0)]'
-                  : 'border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] hover:bg-[color:var(--detail-surface,#F9FAFB)] hover:border-[color:var(--detail-accent,#3D8BD0)] text-[color:var(--detail-text,#364658)]'
+                  : 'border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] hover:bg-[color:var(--detail-surface,#F9FAFB)] hover:border-[color:var(--detail-accent,#3D8BD0)] text-[color:var(--default-button-text,#364658)]'
               }`}
             >
               <Files size={16} className={activeGroup === 'file-details' ? 'text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text,#364658)]'} />
@@ -4914,7 +4914,7 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
               className={`size-8 flex items-center justify-center rounded border transition-all relative ${
                 activeGroup === 'suggestions'
                   ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--detail-pill-bg,#EBF5FF)] text-[color:var(--detail-accent,#3D8BD0)]'
-                  : 'border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] hover:bg-[color:var(--detail-surface,#F9FAFB)] hover:border-[color:var(--detail-accent,#3D8BD0)] text-[color:var(--detail-text,#364658)]'
+                  : 'border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] hover:bg-[color:var(--detail-surface,#F9FAFB)] hover:border-[color:var(--detail-accent,#3D8BD0)] text-[color:var(--default-button-text,#364658)]'
               }`}
             >
               <Lightbulb size={16} className={activeGroup === 'suggestions' ? 'text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text,#364658)]'} />
@@ -4942,7 +4942,7 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
               className={`size-8 flex items-center justify-center rounded border transition-all relative ${
                 activeGroup === 'notifications'
                   ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--detail-pill-bg,#EBF5FF)] text-[color:var(--detail-accent,#3D8BD0)]'
-                  : 'border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] hover:bg-[color:var(--detail-surface,#F9FAFB)] hover:border-[color:var(--detail-accent,#3D8BD0)] text-[color:var(--detail-text,#364658)]'
+                  : 'border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] hover:bg-[color:var(--detail-surface,#F9FAFB)] hover:border-[color:var(--detail-accent,#3D8BD0)] text-[color:var(--default-button-text,#364658)]'
               }`}
             >
               <svg
@@ -4982,7 +4982,7 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
               className={`size-8 flex items-center justify-center rounded border transition-all relative ${
                 activeGroup === 'integration'
                   ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--detail-pill-bg,#EBF5FF)] text-[color:var(--detail-accent,#3D8BD0)]'
-                  : 'border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] hover:bg-[color:var(--detail-surface,#F9FAFB)] hover:border-[color:var(--detail-accent,#3D8BD0)] text-[color:var(--detail-text,#364658)]'
+                  : 'border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] hover:bg-[color:var(--detail-surface,#F9FAFB)] hover:border-[color:var(--detail-accent,#3D8BD0)] text-[color:var(--default-button-text,#364658)]'
               }`}
             >
               <Blocks size={16} className={activeGroup === 'integration' ? 'text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text,#364658)]'} />
@@ -5001,7 +5001,7 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
               <button
                 onClick={onOpenGuide}
                 data-onboarding="user-guide"
-                className="mt-auto size-8 flex items-center justify-center rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] hover:bg-[color:var(--detail-surface,#F9FAFB)] hover:border-[color:var(--detail-accent,#3D8BD0)] text-[color:var(--detail-text,#364658)] transition-all relative"
+                className="mt-auto size-8 flex items-center justify-center rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] hover:bg-[color:var(--detail-surface,#F9FAFB)] hover:border-[color:var(--detail-accent,#3D8BD0)] text-[color:var(--default-button-text,#364658)] transition-all relative"
               >
                 <BookOpen size={16} className="text-[color:var(--detail-text,#364658)]" />
                 <span className="absolute -top-0.5 -right-0.5 size-2 rounded-full bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] ring-2 ring-[color:var(--detail-border-soft,#F8F9FB)]" />
@@ -5016,7 +5016,7 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
           <TooltipTrigger asChild>
             <button
               onClick={() => window.dispatchEvent(new CustomEvent('open-drawer-shortcuts'))}
-              className={`${onOpenGuide ? '' : 'mt-auto'} size-8 flex items-center justify-center rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] hover:bg-[color:var(--detail-surface,#F9FAFB)] hover:border-[color:var(--detail-accent,#3D8BD0)] text-[color:var(--detail-text,#364658)] transition-all`}
+              className={`${onOpenGuide ? '' : 'mt-auto'} size-8 flex items-center justify-center rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] hover:bg-[color:var(--detail-surface,#F9FAFB)] hover:border-[color:var(--detail-accent,#3D8BD0)] text-[color:var(--default-button-text,#364658)] transition-all`}
             >
               <Keyboard size={16} className="text-[color:var(--detail-text,#364658)]" />
             </button>
@@ -5044,7 +5044,7 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
                   type="text"
                   value={intgSubject}
                   onChange={(e) => setIntgSubject(e.target.value)}
-                  className="w-full px-3 py-2 text-[13px] text-[color:var(--detail-text,#364658)] border border-[color:var(--detail-border,#DFE5ED)] rounded placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:outline-none focus:ring-2 focus:ring-[color:var(--detail-accent,#3D8BD0)] focus:border-transparent"
+                  className="w-full px-3 py-2 text-[13px] text-[color:var(--detail-text,#364658)] border border-[color:var(--field-border-color,#DFE5ED)] rounded placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:outline-none focus:ring-2 focus:ring-[color:var(--focus-color,#3D8BD0)] focus:border-transparent"
                 />
               </div>
               <div>
@@ -5053,26 +5053,26 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
               </div>
               <div>
                 <label className="block text-[13px] text-[color:var(--detail-text,#364658)] mb-1.5">Project <span className="text-[color:var(--detail-tag-danger-text,#DC2626)]">*</span></label>
-                <select value={intgProject} onChange={(e) => setIntgProject(e.target.value)} className="app-select w-full px-3 py-2 text-[13px] text-[color:var(--detail-text,#364658)] border border-[color:var(--detail-border,#DFE5ED)] rounded bg-[color:var(--page-background-color,#fff)] focus:outline-none focus:ring-2 focus:ring-[color:var(--detail-accent,#3D8BD0)] focus:border-transparent">
+                <select value={intgProject} onChange={(e) => setIntgProject(e.target.value)} className="app-select w-full px-3 py-2 text-[13px] text-[color:var(--detail-text,#364658)] border border-[color:var(--field-border-color,#DFE5ED)] rounded bg-[color:var(--page-background-color,#fff)] focus:outline-none focus:ring-2 focus:ring-[color:var(--focus-color,#3D8BD0)] focus:border-transparent">
                   {['JIRA-TESTING', 'Service Desk', 'Infrastructure', 'Product Backlog'].map((o) => <option key={o} value={o}>{o}</option>)}
                 </select>
               </div>
               <div>
                 <label className="block text-[13px] text-[color:var(--detail-text,#364658)] mb-1.5">Issue Type <span className="text-[color:var(--detail-tag-danger-text,#DC2626)]">*</span></label>
-                <select value={intgIssueType} onChange={(e) => setIntgIssueType(e.target.value)} className="app-select w-full px-3 py-2 text-[13px] text-[color:var(--detail-text,#364658)] border border-[color:var(--detail-border,#DFE5ED)] rounded bg-[color:var(--page-background-color,#fff)] focus:outline-none focus:ring-2 focus:ring-[color:var(--detail-accent,#3D8BD0)] focus:border-transparent">
+                <select value={intgIssueType} onChange={(e) => setIntgIssueType(e.target.value)} className="app-select w-full px-3 py-2 text-[13px] text-[color:var(--detail-text,#364658)] border border-[color:var(--field-border-color,#DFE5ED)] rounded bg-[color:var(--page-background-color,#fff)] focus:outline-none focus:ring-2 focus:ring-[color:var(--focus-color,#3D8BD0)] focus:border-transparent">
                   {['Bug', 'Task', 'Story', 'Incident', 'Epic'].map((o) => <option key={o} value={o}>{o}</option>)}
                 </select>
               </div>
               <div>
                 <label className="block text-[13px] text-[color:var(--detail-text,#364658)] mb-1.5">Priority <span className="text-[color:var(--detail-tag-danger-text,#DC2626)]">*</span></label>
-                <select value={intgPriority} onChange={(e) => setIntgPriority(e.target.value)} className="app-select w-full px-3 py-2 text-[13px] text-[color:var(--detail-text,#364658)] border border-[color:var(--detail-border,#DFE5ED)] rounded bg-[color:var(--page-background-color,#fff)] focus:outline-none focus:ring-2 focus:ring-[color:var(--detail-accent,#3D8BD0)] focus:border-transparent">
+                <select value={intgPriority} onChange={(e) => setIntgPriority(e.target.value)} className="app-select w-full px-3 py-2 text-[13px] text-[color:var(--detail-text,#364658)] border border-[color:var(--field-border-color,#DFE5ED)] rounded bg-[color:var(--page-background-color,#fff)] focus:outline-none focus:ring-2 focus:ring-[color:var(--focus-color,#3D8BD0)] focus:border-transparent">
                   {['Low', 'Medium', 'High', 'Urgent'].map((o) => <option key={o} value={o}>{o}</option>)}
                 </select>
               </div>
             </div>
             <div className="flex items-center justify-end gap-2 px-6 py-4 border-t border-[color:var(--detail-border,#E5E7EB)] flex-shrink-0">
               <button onClick={saveIntegration} disabled={!intgSubject.trim()} className="px-4 py-2 rounded bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] text-[color:var(--on-fill,#fff)] text-[13px] font-medium hover:bg-[color:var(--primary-button-hover-bg,#3578B5)] hover:[--on-fill:var(--primary-button-text,#fff)] disabled:opacity-50 disabled:cursor-not-allowed transition-colors">Add</button>
-              <button onClick={() => setShowAddIntegration(false)} className="px-4 py-2 rounded border border-[color:var(--detail-border,#DFE5ED)] text-[color:var(--detail-text,#364658)] text-[13px] font-medium hover:bg-[color:var(--detail-surface,#F5F7FA)] transition-colors">Cancel</button>
+              <button onClick={() => setShowAddIntegration(false)} className="px-4 py-2 rounded border border-[color:var(--default-button-border,#DFE5ED)] text-[color:var(--default-button-text,#364658)] text-[13px] font-medium hover:bg-[color:var(--detail-surface,#F5F7FA)] transition-colors">Cancel</button>
             </div>
           </div>
         </>
@@ -5109,7 +5109,7 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
                   value={noteName}
                   onChange={(e) => setNoteName(e.target.value)}
                   placeholder="Name"
-                  className="w-full px-3 py-2 text-[13px] text-[color:var(--detail-text,#364658)] border border-[color:var(--detail-border,#DFE5ED)] rounded placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:outline-none focus:ring-2 focus:ring-[color:var(--detail-accent,#3D8BD0)] focus:border-transparent"
+                  className="w-full px-3 py-2 text-[13px] text-[color:var(--detail-text,#364658)] border border-[color:var(--field-border-color,#DFE5ED)] rounded placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:outline-none focus:ring-2 focus:ring-[color:var(--focus-color,#3D8BD0)] focus:border-transparent"
                 />
               </div>
               <div>
@@ -5120,7 +5120,7 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
                   value={noteDesc}
                   onChange={(e) => setNoteDesc(e.target.value)}
                   placeholder="Description"
-                  className="w-full min-h-[110px] px-3 py-2 text-[13px] text-[color:var(--detail-text,#364658)] border border-[color:var(--detail-border,#DFE5ED)] rounded resize-y placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:outline-none focus:ring-2 focus:ring-[color:var(--detail-accent,#3D8BD0)] focus:border-transparent"
+                  className="w-full min-h-[110px] px-3 py-2 text-[13px] text-[color:var(--detail-text,#364658)] border border-[color:var(--field-border-color,#DFE5ED)] rounded resize-y placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:outline-none focus:ring-2 focus:ring-[color:var(--focus-color,#3D8BD0)] focus:border-transparent"
                 />
               </div>
             </div>
@@ -5135,7 +5135,7 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
               </button>
               <button
                 onClick={cancelAddNote}
-                className="px-4 py-2 rounded border border-[color:var(--detail-border,#DFE5ED)] text-[color:var(--detail-text,#364658)] text-[13px] font-medium hover:bg-[color:var(--detail-surface,#F5F7FA)] transition-colors"
+                className="px-4 py-2 rounded border border-[color:var(--default-button-border,#DFE5ED)] text-[color:var(--default-button-text,#364658)] text-[13px] font-medium hover:bg-[color:var(--detail-surface,#F5F7FA)] transition-colors"
               >
                 Cancel
               </button>
@@ -5191,7 +5191,7 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
                     value={newUser.name}
                     onChange={(e) => setNewUser((u) => ({ ...u, name: e.target.value }))}
                     placeholder="User Name"
-                    className="w-full px-3 py-2 text-[13px] text-[color:var(--detail-text,#364658)] border border-[color:var(--detail-border,#DFE5ED)] rounded placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:outline-none focus:ring-2 focus:ring-[color:var(--detail-accent,#3D8BD0)] focus:border-transparent"
+                    className="w-full px-3 py-2 text-[13px] text-[color:var(--detail-text,#364658)] border border-[color:var(--field-border-color,#DFE5ED)] rounded placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:outline-none focus:ring-2 focus:ring-[color:var(--focus-color,#3D8BD0)] focus:border-transparent"
                   />
                 </div>
                 <div>
@@ -5199,7 +5199,7 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
                   <select
                     value={newUser.accountType}
                     onChange={(e) => setNewUser((u) => ({ ...u, accountType: e.target.value }))}
-                    className={`app-select w-full px-3 py-2 text-[13px] border border-[color:var(--detail-border,#DFE5ED)] rounded bg-[color:var(--page-background-color,#fff)] focus:outline-none focus:ring-2 focus:ring-[color:var(--detail-accent,#3D8BD0)] focus:border-transparent ${newUser.accountType ? 'text-[color:var(--detail-text,#364658)]' : 'text-[color:var(--detail-text-faint,#9CA3AF)]'}`}
+                    className={`app-select w-full px-3 py-2 text-[13px] border border-[color:var(--field-border-color,#DFE5ED)] rounded bg-[color:var(--page-background-color,#fff)] focus:outline-none focus:ring-2 focus:ring-[color:var(--focus-color,#3D8BD0)] focus:border-transparent ${newUser.accountType ? 'text-[color:var(--detail-text,#364658)]' : 'text-[color:var(--detail-text-faint,#9CA3AF)]'}`}
                   >
                     <option value="">Select</option>
                     <option>Normal Account</option>
@@ -5215,7 +5215,7 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
                     value={newUser.domain}
                     onChange={(e) => setNewUser((u) => ({ ...u, domain: e.target.value }))}
                     placeholder="Domain"
-                    className="w-full px-3 py-2 text-[13px] text-[color:var(--detail-text,#364658)] border border-[color:var(--detail-border,#DFE5ED)] rounded placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:outline-none focus:ring-2 focus:ring-[color:var(--detail-accent,#3D8BD0)] focus:border-transparent"
+                    className="w-full px-3 py-2 text-[13px] text-[color:var(--detail-text,#364658)] border border-[color:var(--field-border-color,#DFE5ED)] rounded placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:outline-none focus:ring-2 focus:ring-[color:var(--focus-color,#3D8BD0)] focus:border-transparent"
                   />
                 </div>
                 <div>
@@ -5223,7 +5223,7 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
                   <select
                     value={newUser.disabled}
                     onChange={(e) => setNewUser((u) => ({ ...u, disabled: e.target.value }))}
-                    className={`app-select w-full px-3 py-2 text-[13px] border border-[color:var(--detail-border,#DFE5ED)] rounded bg-[color:var(--page-background-color,#fff)] focus:outline-none focus:ring-2 focus:ring-[color:var(--detail-accent,#3D8BD0)] focus:border-transparent ${newUser.disabled ? 'text-[color:var(--detail-text,#364658)]' : 'text-[color:var(--detail-text-faint,#9CA3AF)]'}`}
+                    className={`app-select w-full px-3 py-2 text-[13px] border border-[color:var(--field-border-color,#DFE5ED)] rounded bg-[color:var(--page-background-color,#fff)] focus:outline-none focus:ring-2 focus:ring-[color:var(--focus-color,#3D8BD0)] focus:border-transparent ${newUser.disabled ? 'text-[color:var(--detail-text,#364658)]' : 'text-[color:var(--detail-text-faint,#9CA3AF)]'}`}
                   >
                     <option value="">Select</option>
                     <option>No</option>
@@ -5237,7 +5237,7 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
                     value={newUser.sid}
                     onChange={(e) => setNewUser((u) => ({ ...u, sid: e.target.value }))}
                     placeholder="Security ID"
-                    className="w-full px-3 py-2 text-[13px] text-[color:var(--detail-text,#364658)] border border-[color:var(--detail-border,#DFE5ED)] rounded placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:outline-none focus:ring-2 focus:ring-[color:var(--detail-accent,#3D8BD0)] focus:border-transparent"
+                    className="w-full px-3 py-2 text-[13px] text-[color:var(--detail-text,#364658)] border border-[color:var(--field-border-color,#DFE5ED)] rounded placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:outline-none focus:ring-2 focus:ring-[color:var(--focus-color,#3D8BD0)] focus:border-transparent"
                   />
                 </div>
                 <div>
@@ -5246,7 +5246,7 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
                     value={newUser.description}
                     onChange={(e) => setNewUser((u) => ({ ...u, description: e.target.value }))}
                     placeholder="Description"
-                    className="w-full min-h-[110px] px-3 py-2 text-[13px] text-[color:var(--detail-text,#364658)] border border-[color:var(--detail-border,#DFE5ED)] rounded resize-y placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:outline-none focus:ring-2 focus:ring-[color:var(--detail-accent,#3D8BD0)] focus:border-transparent"
+                    className="w-full min-h-[110px] px-3 py-2 text-[13px] text-[color:var(--detail-text,#364658)] border border-[color:var(--field-border-color,#DFE5ED)] rounded resize-y placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:outline-none focus:ring-2 focus:ring-[color:var(--focus-color,#3D8BD0)] focus:border-transparent"
                   />
                 </div>
               </div>
@@ -5262,7 +5262,7 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
               </button>
               <button
                 onClick={cancelAddUser}
-                className="px-4 py-2 rounded border border-[color:var(--detail-border,#DFE5ED)] text-[color:var(--detail-text,#364658)] text-[13px] font-medium hover:bg-[color:var(--detail-surface,#F5F7FA)] transition-colors"
+                className="px-4 py-2 rounded border border-[color:var(--default-button-border,#DFE5ED)] text-[color:var(--default-button-text,#364658)] text-[13px] font-medium hover:bg-[color:var(--detail-surface,#F5F7FA)] transition-colors"
               >
                 Cancel
               </button>

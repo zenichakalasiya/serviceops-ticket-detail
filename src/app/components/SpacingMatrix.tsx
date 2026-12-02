@@ -174,7 +174,7 @@ function SideField({ value, own, unit, max, lead, onSet, onHover, placeholder }:
   };
   return (
     <label
-      className="flex h-8 min-w-0 flex-1 items-center overflow-hidden rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] transition-colors focus-within:border-[color:var(--detail-accent,#3D8BD0)] focus-within:ring-2 focus-within:ring-[color:var(--detail-accent,#3D8BD0)]/15 hover:border-[color:var(--border-color-hover,#C3CBD6)]"
+      className="flex h-8 min-w-0 flex-1 items-center overflow-hidden rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] transition-colors focus-within:border-[color:var(--focus-color,#3D8BD0)] focus-within:ring-2 focus-within:ring-[color:var(--focus-color,#3D8BD0)]/15 hover:border-[color:var(--border-color-hover,#C3CBD6)]"
       onPointerEnter={() => onHover?.(true)}
       onPointerLeave={() => onHover?.(false)}
     >

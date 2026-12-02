@@ -136,14 +136,14 @@ export function ResolutionTabContent({
             <div className="flex items-center justify-center gap-3">
               <button 
                 onClick={() => setHasDiagnosis(true)}
-                className="px-4 py-2.5 bg-[color:var(--page-background-color,#fff)] border border-[color:var(--detail-border,#DFE5ED)] text-[color:var(--detail-text,#364658)] text-sm font-medium rounded hover:bg-[color:var(--detail-surface,#F5F7FA)] hover:border-[color:var(--detail-accent,#3D8BD0)] transition-colors flex items-center gap-2"
+                className="px-4 py-2.5 bg-[color:var(--page-background-color,#fff)] border border-[color:var(--default-button-border,#DFE5ED)] text-[color:var(--default-button-text,#364658)] text-sm font-medium rounded hover:bg-[color:var(--detail-surface,#F5F7FA)] hover:border-[color:var(--detail-accent,#3D8BD0)] transition-colors flex items-center gap-2"
               >
                 <Stethoscope className="size-4" />
                 Add Diagnosis
               </button>
               <button 
                 onClick={() => setHasSolution(true)}
-                className="px-4 py-2.5 bg-[color:var(--page-background-color,#fff)] border border-[color:var(--detail-border,#DFE5ED)] text-[color:var(--detail-text,#364658)] text-sm font-medium rounded hover:bg-[color:var(--detail-surface,#F5F7FA)] hover:border-[color:var(--detail-accent,#3D8BD0)] transition-colors flex items-center gap-2"
+                className="px-4 py-2.5 bg-[color:var(--page-background-color,#fff)] border border-[color:var(--default-button-border,#DFE5ED)] text-[color:var(--default-button-text,#364658)] text-sm font-medium rounded hover:bg-[color:var(--detail-surface,#F5F7FA)] hover:border-[color:var(--detail-accent,#3D8BD0)] transition-colors flex items-center gap-2"
               >
                 <Lightbulb className="size-4" />
                 Add Solution
@@ -711,7 +711,7 @@ export function ResolutionTabContent({
               {!hasDiagnosis && !diagnosisData && (
                 <button 
                   onClick={() => setHasDiagnosis(true)}
-                  className="px-4 py-2.5 bg-[color:var(--page-background-color,#fff)] border border-[color:var(--detail-border,#DFE5ED)] text-[color:var(--detail-text,#364658)] text-sm font-medium rounded hover:bg-[color:var(--detail-surface,#F5F7FA)] hover:border-[color:var(--detail-accent,#3D8BD0)] transition-colors flex items-center gap-2"
+                  className="px-4 py-2.5 bg-[color:var(--page-background-color,#fff)] border border-[color:var(--default-button-border,#DFE5ED)] text-[color:var(--default-button-text,#364658)] text-sm font-medium rounded hover:bg-[color:var(--detail-surface,#F5F7FA)] hover:border-[color:var(--detail-accent,#3D8BD0)] transition-colors flex items-center gap-2"
                 >
                   <Stethoscope className="size-4" />
                   Add Diagnosis
@@ -720,7 +720,7 @@ export function ResolutionTabContent({
               {!hasSolution && !solutionData && (
                 <button 
                   onClick={() => setHasSolution(true)}
-                  className="px-4 py-2.5 bg-[color:var(--page-background-color,#fff)] border border-[color:var(--detail-border,#DFE5ED)] text-[color:var(--detail-text,#364658)] text-sm font-medium rounded hover:bg-[color:var(--detail-surface,#F5F7FA)] hover:border-[color:var(--detail-accent,#3D8BD0)] transition-colors flex items-center gap-2"
+                  className="px-4 py-2.5 bg-[color:var(--page-background-color,#fff)] border border-[color:var(--default-button-border,#DFE5ED)] text-[color:var(--default-button-text,#364658)] text-sm font-medium rounded hover:bg-[color:var(--detail-surface,#F5F7FA)] hover:border-[color:var(--detail-accent,#3D8BD0)] transition-colors flex items-center gap-2"
                 >
                   <Lightbulb className="size-4" />
                   Add Solution

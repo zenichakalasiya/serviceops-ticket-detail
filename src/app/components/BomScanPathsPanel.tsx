@@ -12,8 +12,8 @@ import type { BomProduct } from './bomData';
  * Exclusions are per product (shown in their own column), not host-wide. */
 
 const STATUS_STYLE: Record<BomProduct['status'], { bg: string; text: string; icon: typeof ShieldCheck }> = {
-  Scanned: { bg: 'var(--detail-tag-success-bg,#ECFDF3)', text: 'var(--green-60,#22A06B)', icon: ShieldCheck },
-  Pending: { bg: 'var(--detail-tag-warning-bg,#FEF7E6)', text: 'var(--orange-50,#D97706)', icon: Clock },
+  Scanned: { bg: 'var(--detail-tag-success-bg,#ECFDF3)', text: 'var(--detail-tag-success-text,#22A06B)', icon: ShieldCheck },
+  Pending: { bg: 'var(--detail-tag-warning-bg,#FEF7E6)', text: 'var(--detail-tag-warning-text,#D97706)', icon: Clock },
   Failed: { bg: 'var(--detail-tag-danger-bg,#FEF3F2)', text: 'var(--detail-tag-danger-text,#DC2626)', icon: TriangleAlert },
 };
 
@@ -114,7 +114,7 @@ export function BomScanPathsPanel({ isOpen, onClose, endpointId, hostName, produ
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Search products..."
-                className="h-8 w-full rounded border border-[color:var(--detail-border,#d1d5db)] bg-[color:var(--page-background-color,#fff)] pl-3 pr-10 text-[13px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9ca3af)] focus:border-[color:var(--detail-accent,#3D8BD0)] focus:outline-none focus:ring-1 focus:ring-[color:var(--detail-accent,#3D8BD0)]"
+                className="h-8 w-full rounded border border-[color:var(--field-border-color,#d1d5db)] bg-[color:var(--page-background-color,#fff)] pl-3 pr-10 text-[13px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9ca3af)] focus:border-[color:var(--focus-color,#3D8BD0)] focus:outline-none focus:ring-1 focus:ring-[color:var(--focus-color,#3D8BD0)]"
               />
               {search ? (
                 <button onClick={() => setSearch('')} className="absolute right-3 top-1/2 -translate-y-1/2 text-[color:var(--detail-text-faint,#9ca3af)] hover:text-[color:var(--detail-text,#364658)]"><X size={16} /></button>
@@ -209,7 +209,7 @@ export function BomScanPathsPanel({ isOpen, onClose, endpointId, hostName, produ
                                 <div className="mt-3 flex items-center justify-end gap-2">
                                   <button
                                     onClick={() => setConfirmDelete(null)}
-                                    className="inline-flex h-7 items-center rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-2.5 text-[12px] font-medium text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]"
+                                    className="inline-flex h-7 items-center rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-2.5 text-[12px] font-medium text-[color:var(--default-button-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]"
                                   >Cancel</button>
                                   <button
                                     onClick={() => { removeProduct(r.key, r.name); setConfirmDelete(null); }}
@@ -231,7 +231,7 @@ export function BomScanPathsPanel({ isOpen, onClose, endpointId, hostName, produ
 
         {/* Footer */}
         <div className="flex items-center justify-end gap-2 border-t border-[color:var(--detail-border,#DFE5ED)] px-5 py-3">
-          <button onClick={onClose} className="inline-flex h-8 items-center rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-4 text-[13px] font-medium text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]">
+          <button onClick={onClose} className="inline-flex h-8 items-center rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-4 text-[13px] font-medium text-[color:var(--default-button-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]">
             Cancel
           </button>
           <button

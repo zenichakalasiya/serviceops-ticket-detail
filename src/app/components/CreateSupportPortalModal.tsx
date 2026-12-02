@@ -91,7 +91,7 @@ const COMPANIES = ['Acme Corporation', 'Acme EMEA', 'Acme Manufacturing', 'North
 const IDPS = ['None — use ServiceOps login', 'Azure AD', 'Okta', 'Google Workspace', 'SAML 2.0'];
 
 const label = 'mb-1 block text-[13px] text-[color:var(--detail-text-muted,#7B8FA5)]';
-const input = 'h-9 w-full rounded border border-[color:var(--detail-border,#d1d5db)] px-2.5 text-[13px] text-[color:var(--detail-text,#364658)] outline-none transition-colors focus:border-[color:var(--detail-accent,#3D8BD0)]';
+const input = 'h-9 w-full rounded border border-[color:var(--field-border-color,#d1d5db)] px-2.5 text-[13px] text-[color:var(--detail-text,#364658)] outline-none transition-colors focus:border-[color:var(--focus-color,#3D8BD0)]';
 
 const Req = () => <span className="text-[color:var(--red-60,#EF4444)]"> *</span>;
 
@@ -197,7 +197,7 @@ export function EditPortalDetailsModal({ title, subtitle, initial, onClose, onSa
         </div>
         <div className="min-h-0 flex-1 overflow-y-auto px-5 py-5"><PortalDetailsFields value={d} onChange={setD} stacked /></div>
         <div className="flex flex-shrink-0 justify-end gap-2 border-t border-[color:var(--detail-border,#E5E7EB)] px-5 py-3">
-          <button onClick={onClose} className="inline-flex h-9 items-center rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-4 text-[13px] font-medium text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]">Cancel</button>
+          <button onClick={onClose} className="inline-flex h-9 items-center rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-4 text-[13px] font-medium text-[color:var(--default-button-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]">Cancel</button>
           <button
             onClick={() => ready && onSave(d)}
             disabled={!ready}
@@ -341,7 +341,7 @@ function TemplateCard({ art, name, meta, badge, industries = [], onPreview, onUs
         <div className="absolute inset-0 flex items-center justify-center gap-2 bg-[color:var(--tooltip-background-color,#0F172A)]/[0.12] opacity-0 transition-opacity duration-150 group-hover/tpl:opacity-100 group-focus-within/tpl:opacity-100">
           <button
             onClick={onPreview}
-            className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-3.5 text-[13px] font-medium text-[color:var(--page-text-color,#1E293B)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]"
+            className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-3.5 text-[13px] font-medium text-[color:var(--page-text-color,#1E293B)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]"
           ><Eye size={15} /> Preview</button>
           <button
             onClick={onUse}
@@ -416,7 +416,7 @@ export function CreateSupportPortalModal({ onClose, onSaveDetails, onScratch, on
             </div>
 
             <div className="flex flex-shrink-0 justify-end gap-2 border-t border-[color:var(--detail-border,#E5E7EB)] px-5 py-3">
-              <button onClick={onClose} className="inline-flex h-9 items-center rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-4 text-[13px] font-medium text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]">Cancel</button>
+              <button onClick={onClose} className="inline-flex h-9 items-center rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-4 text-[13px] font-medium text-[color:var(--default-button-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]">Cancel</button>
               {/* ⚠️ The label CHANGES once the portal exists. The first Save creates a Draft; every
                   later one edits that same record — so a button still reading "Save" would be doing
                   something different from what it says, and the old behaviour (a second Save made a
@@ -448,7 +448,7 @@ export function CreateSupportPortalModal({ onClose, onSaveDetails, onScratch, on
               <h3 className="text-[15px] font-semibold text-[color:var(--detail-text,#364658)]">Create your own portal</h3>
               <button
                 onClick={onScratch}
-                className="mt-3 flex w-full items-center gap-3.5 rounded-lg border border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)] p-4 text-left transition-all hover:border-[color:var(--detail-accent,#3D8BD0)] hover:shadow-[0_4px_12px_rgba(16,24,40,0.06)]"
+                className="mt-3 flex w-full items-center gap-3.5 rounded-lg border border-[color:var(--default-button-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)] p-4 text-left transition-all hover:border-[color:var(--detail-accent,#3D8BD0)] hover:shadow-[0_4px_12px_rgba(16,24,40,0.06)]"
               >
                 <span className="flex size-11 flex-shrink-0 items-center justify-center rounded-lg bg-[color:var(--detail-pill-bg,#EBF5FF)] text-[color:var(--detail-accent,#3D8BD0)]"><PenLine size={20} /></span>
                 <span className="min-w-0 flex-1">
@@ -501,7 +501,7 @@ export function CreateSupportPortalModal({ onClose, onSaveDetails, onScratch, on
             <div className="flex flex-shrink-0 items-center border-t border-[color:var(--detail-border,#E5E7EB)] px-6 py-3">
               <button
                 onClick={() => setStep(1)}
-                className="inline-flex h-9 items-center gap-1.5 rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-3.5 text-[13px] font-medium text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]"
+                className="inline-flex h-9 items-center gap-1.5 rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-3.5 text-[13px] font-medium text-[color:var(--default-button-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]"
               ><ArrowLeft size={15} /> Back</button>
             </div>
           </>

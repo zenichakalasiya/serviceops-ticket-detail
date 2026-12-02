@@ -24,7 +24,7 @@ interface Parsed {
 }
 
 const btnPrimary = 'inline-flex h-8 items-center gap-1.5 rounded bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] px-3.5 text-[13px] font-medium text-[color:var(--on-fill,#fff)] transition-colors hover:bg-[color:var(--primary-button-hover-bg,#3478B5)] hover:[--on-fill:var(--primary-button-text,#fff)] disabled:cursor-not-allowed disabled:bg-[color:var(--border-color-hover,#CBD5E1)]';
-const btnSecondary = 'inline-flex h-8 items-center gap-1.5 rounded border border-[color:var(--detail-border,#d1d5db)] bg-[color:var(--page-background-color,#fff)] px-3.5 text-[13px] font-medium text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F9FAFB)]';
+const btnSecondary = 'inline-flex h-8 items-center gap-1.5 rounded border border-[color:var(--default-button-border,#d1d5db)] bg-[color:var(--page-background-color,#fff)] px-3.5 text-[13px] font-medium text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F9FAFB)]';
 const iconBtn = 'flex size-8 items-center justify-center rounded text-[color:var(--detail-text-secondary,#64748B)] transition-colors hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)] hover:text-[color:var(--detail-text,#364658)]';
 
 /** Minimal CSV reader: handles quoted cells and CRLF, which is all a list of emails needs. */
@@ -67,7 +67,7 @@ function downloadSample(_type: FileType) {
 /* ── Notices — one component, three tones, so info / warning / error read as one family. ── */
 const TONES = {
   info: { box: 'border-[color:var(--border-color-hover,#BFDBFE)] bg-[color:var(--detail-pill-bg,#EFF6FF)] text-[color:var(--detail-accent,#1E3A8A)]', icon: 'text-[color:var(--detail-accent,#3D8BD0)]', Icon: Info },
-  warning: { box: 'border-[color:var(--yellow-30,#FDE68A)] bg-[color:var(--detail-tag-warning-bg,#FFFBEB)] text-[color:var(--detail-tag-warning-text,#92400E)]', icon: 'text-[color:var(--yellow-60,#F59E0B)]', Icon: AlertTriangle },
+  warning: { box: 'border-[color:var(--yellow-30,#FDE68A)] bg-[color:var(--detail-tag-warning-bg,#FFFBEB)] text-[color:var(--detail-tag-warning-text,#92400E)]', icon: 'text-[color:var(--detail-tag-warning-text,#F59E0B)]', Icon: AlertTriangle },
   error: { box: 'border-[color:var(--red-20,#FECACA)] bg-[color:var(--detail-tag-danger-bg,#FEF2F2)] text-[color:var(--detail-tag-danger-text,#991B1B)]', icon: 'text-[color:var(--detail-tag-danger-text,#DC2626)]', Icon: AlertCircle },
 } as const;
 
@@ -97,7 +97,7 @@ function Stepper({ step }: { step: 1 | 2 }) {
     return (
       <div className="flex items-center gap-2">
         <span className={`flex size-6 flex-shrink-0 items-center justify-center rounded-full text-[12px] font-semibold ${
-          done ? 'bg-[color:var(--detail-tag-success-bg,#ECFDF3)] text-[color:var(--green-60,#16A34A)]' : active ? 'bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] text-[color:var(--on-fill,#fff)]' : 'border border-[color:var(--detail-border,#CBD5E1)] text-[color:var(--detail-text-muted,#7B8FA5)]'
+          done ? 'bg-[color:var(--detail-tag-success-bg,#ECFDF3)] text-[color:var(--detail-tag-success-text,#16A34A)]' : active ? 'bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] text-[color:var(--on-fill,#fff)]' : 'border border-[color:var(--detail-border,#CBD5E1)] text-[color:var(--detail-text-muted,#7B8FA5)]'
         }`}>{done ? <Check size={13} strokeWidth={3} /> : n}</span>
         <span className={`text-[13px] ${active ? 'font-semibold text-[color:var(--detail-text,#364658)]' : done ? 'font-medium text-[color:var(--detail-text,#364658)]' : 'text-[color:var(--detail-text-muted,#7B8FA5)]'}`}>{label}</span>
       </div>
@@ -304,13 +304,13 @@ export function ImportEmailsPanel({ manualCount, onClose, onImport }: {
               <div className="grid grid-cols-2 gap-4">
                 <label className="block">
                   <span className="mb-1.5 block text-[12px] font-medium text-[color:var(--detail-text-secondary,#64748B)]">Email <span className="text-[color:var(--detail-tag-danger-text,#DC2626)]">*</span></span>
-                  <select value={emailCol} onChange={(e) => setEmailCol(+e.target.value)} className="app-select h-9 w-full rounded border border-[color:var(--detail-border,#d1d5db)] bg-[color:var(--page-background-color,#fff)] px-3 text-[13px] text-[color:var(--detail-text,#364658)]">
+                  <select value={emailCol} onChange={(e) => setEmailCol(+e.target.value)} className="app-select h-9 w-full rounded border border-[color:var(--field-border-color,#d1d5db)] bg-[color:var(--page-background-color,#fff)] px-3 text-[13px] text-[color:var(--detail-text,#364658)]">
                     {file.headers.map((h, i) => <option key={i} value={i}>{h}</option>)}
                   </select>
                 </label>
                 <label className="block">
                   <span className="mb-1.5 block text-[12px] font-medium text-[color:var(--detail-text-secondary,#64748B)]">Name</span>
-                  <select value={nameCol} onChange={(e) => setNameCol(+e.target.value)} className="app-select h-9 w-full rounded border border-[color:var(--detail-border,#d1d5db)] bg-[color:var(--page-background-color,#fff)] px-3 text-[13px] text-[color:var(--detail-text,#364658)]">
+                  <select value={nameCol} onChange={(e) => setNameCol(+e.target.value)} className="app-select h-9 w-full rounded border border-[color:var(--field-border-color,#d1d5db)] bg-[color:var(--page-background-color,#fff)] px-3 text-[13px] text-[color:var(--detail-text,#364658)]">
                     <option value={-1}>Don’t import</option>
                     {file.headers.map((h, i) => <option key={i} value={i}>{h}</option>)}
                   </select>

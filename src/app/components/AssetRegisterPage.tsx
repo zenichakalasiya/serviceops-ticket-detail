@@ -636,7 +636,7 @@ export function AssetRegisterPage({
                     <span className="mx-1 h-4 w-px bg-[color:var(--neutral-lighter,#D6E6F5)]" />
                     {bulkActions.map((a) => (
                       <button key={a.label} type="button" onClick={() => { a.onClick([...selectedTickets]); setSelectedTickets(new Set()); }}
-                        className={'inline-flex h-7 items-center gap-1.5 rounded border bg-[color:var(--page-background-color,#fff)] px-2.5 text-[12px] font-medium transition-colors ' + (a.danger ? 'border-[color:var(--red-20,#F5C2C2)] text-[color:var(--detail-tag-danger-text,#B42318)] hover:bg-[color:var(--detail-tag-danger-bg,#FEF3F2)]' : 'border-[color:var(--default-button-border,#DFE5ED)] text-[color:var(--detail-text,#364658)] hover:bg-[color:var(--detail-surface,#F5F7FA)]')}>{a.icon}{a.label}</button>
+                        className={'inline-flex h-7 items-center gap-1.5 rounded border bg-[color:var(--page-background-color,#fff)] px-2.5 text-[12px] font-medium transition-colors ' + (a.danger ? 'border-[color:var(--red-20,#F5C2C2)] text-[color:var(--detail-tag-danger-text,#B42318)] hover:bg-[color:var(--detail-tag-danger-bg,#FEF3F2)]' : 'border-[color:var(--default-button-border,#DFE5ED)] text-[color:var(--default-button-text,#364658)] hover:bg-[color:var(--detail-surface,#F5F7FA)]')}>{a.icon}{a.label}</button>
                     ))}
                     <button type="button" onClick={() => setSelectedTickets(new Set())} className="ml-auto text-[12px] font-medium text-[color:var(--page-link-color,#3D8BD0)] hover:underline">Clear selection</button>
                   </div>
@@ -709,7 +709,7 @@ export function AssetRegisterPage({
                             setJumpOpen((v) => !v);
                             setJumpQuery('');
                           }}
-                          className="inline-flex h-7 items-center gap-1.5 rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-2.5 text-[12px] font-medium text-[color:var(--detail-text,#364658)] transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)] hover:bg-[color:var(--detail-surface,#F5FAFF)]"
+                          className="inline-flex h-7 items-center gap-1.5 rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-2.5 text-[12px] font-medium text-[color:var(--default-button-text,#364658)] transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)] hover:bg-[color:var(--detail-surface,#F5FAFF)]"
                         >
                           Jump to group
                           <ChevronUp size={13} className={`text-[color:var(--detail-text-faint,#9CA3AF)] transition-transform ${jumpOpen ? 'rotate-180' : ''}`} />
@@ -726,7 +726,7 @@ export function AssetRegisterPage({
                                 }}
                                 onBlur={() => setJumpOpen(false)}
                                 placeholder={'Search ' + (footerGroup.label ?? '').toLowerCase() + '...'}
-                                className="h-8 w-full rounded border border-[color:var(--field-border-color,#E5E7EB)] bg-[color:var(--detail-surface,#F9FAFB)] px-2.5 text-[12px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:border-[color:var(--detail-accent,#3D8BD0)] focus:bg-[color:var(--page-background-color,#fff)] focus:outline-none"
+                                className="h-8 w-full rounded border border-[color:var(--field-border-color,#E5E7EB)] bg-[color:var(--detail-surface,#F9FAFB)] px-2.5 text-[12px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:border-[color:var(--focus-color,#3D8BD0)] focus:bg-[color:var(--page-background-color,#fff)] focus:outline-none"
                               />
                             </div>
                             <div className="max-h-[300px] overflow-y-auto pb-1">
@@ -787,7 +787,7 @@ export function BulkMenuBar({ count, actions, onRun, onClear, className = 'mx-6 
   return (
     <div className={`relative z-[46] ${className} flex flex-wrap items-center gap-3 rounded-md border border-[color:var(--detail-border,#E3E8EF)] bg-[color:var(--page-background-color,#fff)] px-3.5 py-2 shadow-[0_1px_2px_rgba(16,24,40,0.04),0_2px_6px_rgba(16,24,40,0.06)]`}>
       <div className="relative">
-        <button type="button" onClick={() => setOpen((v) => !v)} aria-expanded={open} className={`inline-flex h-8 items-center gap-1.5 rounded border bg-[color:var(--page-background-color,#fff)] px-3 text-[13px] font-medium text-[color:var(--detail-text,#364658)] transition-colors ${open ? 'border-[color:var(--detail-accent,#3D8BD0)]' : 'border-[color:var(--default-button-border,#DFE5ED)] hover:bg-[color:var(--detail-surface,#F5F7FA)]'}`}>
+        <button type="button" onClick={() => setOpen((v) => !v)} aria-expanded={open} className={`inline-flex h-8 items-center gap-1.5 rounded border bg-[color:var(--page-background-color,#fff)] px-3 text-[13px] font-medium text-[color:var(--default-button-text,#364658)] transition-colors ${open ? 'border-[color:var(--detail-accent,#3D8BD0)]' : 'border-[color:var(--default-button-border,#DFE5ED)] hover:bg-[color:var(--detail-surface,#F5F7FA)]'}`}>
           Take Action <ChevronUp size={14} className={`text-[color:var(--detail-text-muted,#7B8FA5)] transition-transform ${open ? '' : 'rotate-180'}`} />
         </button>
         {open && (

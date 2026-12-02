@@ -138,7 +138,7 @@ export function KnowledgeHome({ rows }: { rows: Ticket[] }) {
               {COLS.map((c) => <col key={c.key} style={c.w ? { width: c.w } : undefined} />)}
             </colgroup>
             <thead>
-              <tr className="bg-[color:var(--page-background-color,#fff)] shadow-[inset_0_-1px_0_#E5E7EB,inset_0_1px_0_#E5E7EB]">
+              <tr className="bg-[color:var(--page-background-color,#fff)] shadow-[inset_0_-1px_0_var(--detail-border-soft,#E5E7EB),inset_0_1px_0_var(--detail-border-soft,#E5E7EB)]">
                 {COLS.map((c) => {
                   const on = sort.key === c.key;
                   return (

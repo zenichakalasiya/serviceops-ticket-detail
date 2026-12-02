@@ -493,7 +493,7 @@ export function ProjectGanttView({ items }: { items: PlanItem[] }) {
           <div className="flex items-center overflow-hidden rounded border border-[color:var(--detail-border,#DFE5ED)]">
             <button
               onClick={() => step(-1)}
-              className="inline-flex h-8 w-8 items-center justify-center border-r border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text-secondary,#6b7280)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)] hover:text-[color:var(--detail-text,#364658)]"
+              className="inline-flex h-8 w-8 items-center justify-center border-r border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text-secondary,#6b7280)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)] hover:text-[color:var(--detail-text,#364658)]"
             >
               <ChevronLeft size={15} />
             </button>
@@ -531,7 +531,7 @@ export function ProjectGanttView({ items }: { items: PlanItem[] }) {
                 <Search size={14} />
               </button>
               {railSearchOpen && (
-                <div className="absolute inset-0 z-10 flex items-center gap-2 border-r border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--dropdown-background,#fff)] pl-4 pr-3 shadow-[inset_0_-2px_0_#3D8BD0]">
+                <div className="absolute inset-0 z-10 flex items-center gap-2 border-r border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--dropdown-background,#fff)] pl-4 pr-3 shadow-[inset_0_-2px_0_var(--detail-accent,#3D8BD0)]">
                   <Search size={14} className="flex-shrink-0 text-[color:var(--detail-accent,#3D8BD0)]" />
                   <input
                     ref={railSearchRef}
@@ -657,7 +657,7 @@ export function ProjectGanttView({ items }: { items: PlanItem[] }) {
                     <button
                       onClick={() => toggleCollapse(it.id)}
                       title={isCollapsed ? 'Expand phase' : 'Collapse phase'}
-                      className="sticky left-0 z-20 flex h-full flex-shrink-0 items-center gap-2 border-r border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--detail-surface,#F8FAFC)] px-3 text-left transition-colors group-hover:bg-[color:var(--detail-segment-active-bg,#F3F5F8)]"
+                      className="sticky left-0 z-20 flex h-full flex-shrink-0 items-center gap-2 border-r border-[color:var(--default-button-border,#E5E7EB)] bg-[color:var(--detail-surface,#F8FAFC)] px-3 text-left transition-colors group-hover:bg-[color:var(--detail-segment-active-bg,#F3F5F8)]"
                       style={{ width: RAIL_W }}
                     >
                       <ChevronDown
@@ -694,7 +694,7 @@ export function ProjectGanttView({ items }: { items: PlanItem[] }) {
                 >
                   <button
                     onClick={clickable ? () => openTask(it) : undefined}
-                    className={`sticky left-0 z-20 flex h-full flex-shrink-0 flex-col justify-center border-r border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)] px-4 text-left transition-colors group-hover:bg-[color:var(--detail-segment-active-bg,#F3F5F8)] ${
+                    className={`sticky left-0 z-20 flex h-full flex-shrink-0 flex-col justify-center border-r border-[color:var(--default-button-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)] px-4 text-left transition-colors group-hover:bg-[color:var(--detail-segment-active-bg,#F3F5F8)] ${
                       clickable ? '' : 'cursor-default'
                     }`}
                     style={{ width: RAIL_W, paddingLeft: 16 + row.depth * 14 }}

@@ -112,7 +112,7 @@ export function VmExceptionPanel({ cveIds, preselect = [], onClose, onDone }: { 
           <section>
             <label htmlFor="exc-reason" className={label}>Reason <span className="text-[color:var(--red-60,#DC2626)]">*</span></label>
             <textarea id="exc-reason" value={reason} onChange={(e) => setReason(e.target.value)} rows={3} placeholder={type === 'False positive' ? 'e.g. The vendor backported the fix to this build.' : 'e.g. No patch exists yet; the server is isolated from the internet.'}
-              className={`w-full resize-y rounded border bg-[color:var(--page-background-color,#fff)] px-3 py-2 text-[13px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:outline-none ${tried && errs.reason ? 'border-[color:var(--red-60,#DC2626)]' : 'border-[color:var(--field-border-color,#DFE5ED)] focus:border-[color:var(--detail-accent,#3D8BD0)]'}`} />
+              className={`w-full resize-y rounded border bg-[color:var(--page-background-color,#fff)] px-3 py-2 text-[13px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:outline-none ${tried && errs.reason ? 'border-[color:var(--red-60,#DC2626)]' : 'border-[color:var(--field-border-color,#DFE5ED)] focus:border-[color:var(--focus-color,#3D8BD0)]'}`} />
             {tried && errs.reason && <div className={err}>{errs.reason}</div>}
           </section>
 
@@ -128,7 +128,7 @@ export function VmExceptionPanel({ cveIds, preselect = [], onClose, onDone }: { 
               {valid === 'temporary' && (
                 <span className="flex items-center gap-2 text-[13px] text-[color:var(--detail-text-secondary,#64748B)]">valid until
                   <input type="date" aria-label="Valid until" min={tomorrow()} value={until} onChange={(e) => setUntil(e.target.value)}
-                    className={`h-8 rounded border bg-[color:var(--page-background-color,#fff)] px-2 text-[13px] text-[color:var(--detail-text,#364658)] focus:outline-none ${tried && errs.until ? 'border-[color:var(--red-60,#DC2626)]' : 'border-[color:var(--field-border-color,#DFE5ED)] focus:border-[color:var(--detail-accent,#3D8BD0)]'}`} />
+                    className={`h-8 rounded border bg-[color:var(--page-background-color,#fff)] px-2 text-[13px] text-[color:var(--detail-text,#364658)] focus:outline-none ${tried && errs.until ? 'border-[color:var(--red-60,#DC2626)]' : 'border-[color:var(--field-border-color,#DFE5ED)] focus:border-[color:var(--focus-color,#3D8BD0)]'}`} />
                 </span>
               )}
             </div>
@@ -198,7 +198,7 @@ export function VmExceptionPanel({ cveIds, preselect = [], onClose, onDone }: { 
           )}
         </div>
         <div className="sticky bottom-0 flex items-center justify-end gap-2 border-t border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-5 py-3">
-          <button type="button" onClick={onClose} className="inline-flex h-8 items-center rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-3 text-[13px] font-medium text-[color:var(--detail-text,#364658)] hover:bg-[color:var(--detail-surface,#F5F7FA)]">Cancel</button>
+          <button type="button" onClick={onClose} className="inline-flex h-8 items-center rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-3 text-[13px] font-medium text-[color:var(--default-button-text,#364658)] hover:bg-[color:var(--detail-surface,#F5F7FA)]">Cancel</button>
           <button type="button" onClick={save} className="inline-flex h-8 items-center rounded bg-[color:var(--primary-button-bg,#3D8BD0)] px-3 text-[13px] font-medium text-[color:var(--primary-button-text,#fff)] hover:bg-[color:var(--primary-button-hover-bg,#3478B5)]">Add exception</button>
         </div>
       </div>

@@ -376,7 +376,7 @@ function AttrPicker({
             onChange={(e) => setQ(e.target.value)}
             onKeyDown={(e) => e.key === 'Escape' && onClose()}
             placeholder="Search attributes..."
-            className="h-8 w-full rounded border border-[color:var(--field-border-color,#E5E7EB)] bg-[color:var(--detail-surface,#F9FAFB)] pl-7 pr-2 text-[13px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:border-[color:var(--detail-accent,#3D8BD0)] focus:bg-[color:var(--page-background-color,#fff)] focus:outline-none"
+            className="h-8 w-full rounded border border-[color:var(--field-border-color,#E5E7EB)] bg-[color:var(--detail-surface,#F9FAFB)] pl-7 pr-2 text-[13px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:border-[color:var(--focus-color,#3D8BD0)] focus:bg-[color:var(--page-background-color,#fff)] focus:outline-none"
           />
         </div>
       </div>
@@ -500,7 +500,7 @@ function Chip({
                     onChange={(e) => onChange({ ...rule, values: e.target.value ? [e.target.value] : [] })}
                     onKeyDown={(e) => e.key === 'Enter' && setValOpen(false)}
                     placeholder="0 – 100"
-                    className="h-8 w-full rounded border border-[color:var(--field-border-color,#E5E7EB)] bg-[color:var(--detail-surface,#F9FAFB)] px-2.5 text-[13px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:border-[color:var(--detail-accent,#3D8BD0)] focus:bg-[color:var(--page-background-color,#fff)] focus:outline-none"
+                    className="h-8 w-full rounded border border-[color:var(--field-border-color,#E5E7EB)] bg-[color:var(--detail-surface,#F9FAFB)] px-2.5 text-[13px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:border-[color:var(--focus-color,#3D8BD0)] focus:bg-[color:var(--page-background-color,#fff)] focus:outline-none"
                   />
                   {attr.unit && <span className="text-[13px] text-[color:var(--detail-text-secondary,#64748B)]">{attr.unit}</span>}
                 </div>
@@ -512,7 +512,7 @@ function Chip({
                     onChange={(e) => onChange({ ...rule, values: e.target.value ? [e.target.value] : [] })}
                     onKeyDown={(e) => e.key === 'Enter' && setValOpen(false)}
                     placeholder={`Enter ${attr.label.toLowerCase()}...`}
-                    className="h-8 w-full rounded border border-[color:var(--field-border-color,#E5E7EB)] bg-[color:var(--detail-surface,#F9FAFB)] px-2.5 text-[13px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:border-[color:var(--detail-accent,#3D8BD0)] focus:bg-[color:var(--page-background-color,#fff)] focus:outline-none"
+                    className="h-8 w-full rounded border border-[color:var(--field-border-color,#E5E7EB)] bg-[color:var(--detail-surface,#F9FAFB)] px-2.5 text-[13px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:border-[color:var(--focus-color,#3D8BD0)] focus:bg-[color:var(--page-background-color,#fff)] focus:outline-none"
                   />
                 </div>
               ) : (
@@ -523,7 +523,7 @@ function Chip({
                       value={q}
                       onChange={(e) => setQ(e.target.value)}
                       placeholder="Search..."
-                      className="h-8 w-full rounded border border-[color:var(--field-border-color,#E5E7EB)] bg-[color:var(--detail-surface,#F9FAFB)] px-2.5 text-[13px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:border-[color:var(--detail-accent,#3D8BD0)] focus:bg-[color:var(--page-background-color,#fff)] focus:outline-none"
+                      className="h-8 w-full rounded border border-[color:var(--field-border-color,#E5E7EB)] bg-[color:var(--detail-surface,#F9FAFB)] px-2.5 text-[13px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:border-[color:var(--focus-color,#3D8BD0)] focus:bg-[color:var(--page-background-color,#fff)] focus:outline-none"
                     />
                   </div>
                   <div className="max-h-[260px] overflow-y-auto py-1">
@@ -584,7 +584,7 @@ function Chip({
             </button>
             <button
               onClick={onRemove}
-              className="flex w-full items-center gap-2 px-3 py-1.5 text-left text-[13px] text-[color:var(--red-60,#EF4444)] transition-colors hover:bg-[color:var(--detail-tag-danger-bg,#FEF2F2)]"
+              className="flex w-full items-center gap-2 px-3 py-1.5 text-left text-[13px] text-[color:var(--detail-tag-danger-text,#EF4444)] transition-colors hover:bg-[color:var(--detail-tag-danger-bg,#FEF2F2)]"
             >
               <Trash2 size={13} />
               Delete filter
@@ -847,7 +847,7 @@ function QuickFilters({ rules, setRules, filters = DEFAULT_QUICK }: { rules: Fil
                     onChange={(e) => setQ(e.target.value)}
                     onKeyDown={(e) => e.key === 'Escape' && (q ? setQ('') : setOpen(null))}
                     placeholder="Search..."
-                    className="h-8 w-full rounded border border-[color:var(--field-border-color,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] pl-8 pr-2 text-[13px] text-[color:var(--detail-text,#364658)] outline-none transition-colors placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:border-[color:var(--detail-accent,#3D8BD0)]"
+                    className="h-8 w-full rounded border border-[color:var(--field-border-color,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] pl-8 pr-2 text-[13px] text-[color:var(--detail-text,#364658)] outline-none transition-colors placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:border-[color:var(--focus-color,#3D8BD0)]"
                   />
                 </div>
               </div>
@@ -948,7 +948,7 @@ function ThresholdPopup({ def, rule, onApply }: {
           const on = cur === String(p);
           return (
             <button key={p} type="button" onClick={() => onApply(op, [String(p)])}
-              className={'h-8 rounded border text-[13px] tabular-nums transition-colors ' + (on ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--detail-pill-bg,#EBF5FF)] font-medium text-[color:var(--detail-accent,#3D8BD0)]' : 'border-[color:var(--default-button-border,#DFE5ED)] text-[color:var(--detail-text,#364658)] hover:border-[color:var(--detail-accent,#3D8BD0)] hover:bg-[color:var(--detail-surface,#F5F9FE)]')}>
+              className={'h-8 rounded border text-[13px] tabular-nums transition-colors ' + (on ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--detail-pill-bg,#EBF5FF)] font-medium text-[color:var(--detail-accent,#3D8BD0)]' : 'border-[color:var(--default-button-border,#DFE5ED)] text-[color:var(--default-button-text,#364658)] hover:border-[color:var(--detail-accent,#3D8BD0)] hover:bg-[color:var(--detail-surface,#F5F9FE)]')}>
               {p}{t.unit}
             </button>
           );
@@ -959,7 +959,7 @@ function ThresholdPopup({ def, rule, onApply }: {
           <input type="number" min={0} max={100} value={custom} onChange={(e) => setCustom(e.target.value)}
             onKeyDown={(e) => { if (e.key === 'Enter' && ok) onApply(op, [String(n)]); }}
             placeholder="Enter a score"
-            className="h-8 w-full rounded border border-[color:var(--field-border-color,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] pl-2.5 pr-7 text-[13px] [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none text-[color:var(--detail-text,#364658)] outline-none placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:border-[color:var(--detail-accent,#3D8BD0)]" />
+            className="h-8 w-full rounded border border-[color:var(--field-border-color,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] pl-2.5 pr-7 text-[13px] [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none text-[color:var(--detail-text,#364658)] outline-none placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:border-[color:var(--focus-color,#3D8BD0)]" />
           <span className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-[12px] text-[color:var(--detail-text-faint,#94A3B8)]">{t.unit}</span>
         </div>
         <button type="button" disabled={!ok} onClick={() => onApply(op, [String(n)])}
@@ -1050,7 +1050,7 @@ export function TicketFilterBar({
         {rules.length === 0 ? (
           <button
             onClick={() => setPickerOpen((v) => !v)}
-            className="inline-flex h-8 items-center gap-1.5 rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-2.5 text-[13px] font-medium text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]"
+            className="inline-flex h-8 items-center gap-1.5 rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-2.5 text-[13px] font-medium text-[color:var(--default-button-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]"
           >
             <Filter size={14} />
             Filters

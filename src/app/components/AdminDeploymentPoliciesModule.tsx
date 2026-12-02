@@ -67,10 +67,10 @@ export function AdminDeploymentPoliciesModule({ onEditor }: { onEditor?: (open: 
         <div className="relative w-[280px]">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-[color:var(--detail-text-faint,#9ca3af)]" size={15} />
           <input value={search} onChange={(e) => { setSearch(e.target.value); setPage(1); }} placeholder="Search"
-            className="h-8 w-full rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] pl-9 pr-8 text-[13px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:border-[color:var(--detail-accent,#3D8BD0)] focus:outline-none focus:ring-1 focus:ring-[color:var(--detail-accent,#3D8BD0)]" />
+            className="h-8 w-full rounded border border-[color:var(--field-border-color,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] pl-9 pr-8 text-[13px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:border-[color:var(--focus-color,#3D8BD0)] focus:outline-none focus:ring-1 focus:ring-[color:var(--focus-color,#3D8BD0)]" />
           {search && <button onClick={() => { setSearch(''); setPage(1); }} className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[color:var(--detail-text-faint,#9ca3af)] hover:text-[color:var(--detail-text,#364658)]"><X size={15} /></button>}
         </div>
-        <button title="Refresh" onClick={() => toast.success('Policies refreshed')} className={iconBtn + ' border border-[color:var(--detail-border,#DFE5ED)]'}><RotateCw size={15} /></button>
+        <button title="Refresh" onClick={() => toast.success('Policies refreshed')} className={iconBtn + ' border border-[color:var(--default-button-border,#DFE5ED)]'}><RotateCw size={15} /></button>
         <button onClick={() => setEditing(0)} className="ml-auto inline-flex h-8 items-center gap-1.5 rounded bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] px-3 text-[12px] font-medium text-[color:var(--on-fill,#fff)] transition-colors hover:bg-[color:var(--primary-button-hover-bg,#3478B5)] hover:[--on-fill:var(--primary-button-text,#fff)]">
           <Plus size={14} />Create Deployment Policy
         </button>
@@ -108,7 +108,7 @@ export function AdminDeploymentPoliciesModule({ onEditor }: { onEditor?: (open: 
                       {/* A disabled button swallows the pointer, so its reason sits on a wrapper. */}
                       <span title={p.applied ? `Used by ${p.applied} deployment${p.applied === 1 ? '' : 's'} — remove it from them first` : 'Delete'}>
                         <button disabled={!!p.applied} onClick={() => remove(p)} aria-label="Delete"
-                          className="flex size-8 items-center justify-center rounded text-[color:var(--red-60,#EF4444)] transition-colors hover:bg-[color:var(--detail-tag-danger-bg,#FEF3F2)] disabled:pointer-events-none disabled:text-[color:var(--input-placeholder-color,#CBD5E1)]"><Trash2 size={15} /></button>
+                          className="flex size-8 items-center justify-center rounded text-[color:var(--detail-tag-danger-text,#EF4444)] transition-colors hover:bg-[color:var(--detail-tag-danger-bg,#FEF3F2)] disabled:pointer-events-none disabled:text-[color:var(--input-placeholder-color,#CBD5E1)]"><Trash2 size={15} /></button>
                       </span>
                     </div>
                   </td>

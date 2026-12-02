@@ -164,7 +164,7 @@ export function AuditTrailsTabContent({ ticketId, entries }: AuditTrailsTabConte
     g.items.push(a);
   }
 
-  const iconBtn = 'size-8 flex items-center justify-center border border-[color:var(--detail-border,#DFE5ED)] rounded text-[color:var(--detail-text-muted,#7B8FA5)] hover:bg-[color:var(--detail-surface,#F5F7FA)] hover:text-[color:var(--detail-text,#364658)] transition-colors';
+  const iconBtn = 'size-8 flex items-center justify-center border border-[color:var(--default-button-border,#DFE5ED)] rounded text-[color:var(--detail-text-muted,#7B8FA5)] hover:bg-[color:var(--detail-surface,#F5F7FA)] hover:text-[color:var(--detail-text,#364658)] transition-colors';
 
   return (
     <div className="px-6 py-5">
@@ -228,7 +228,7 @@ export function AuditTrailsTabContent({ ticketId, entries }: AuditTrailsTabConte
                             value={dlPassword}
                             onChange={(e) => setDlPassword(e.target.value)}
                             placeholder="Attachment Password"
-                            className="w-full pl-9 pr-9 py-2 border border-[color:var(--detail-border,#DFE5ED)] rounded text-[13px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] outline-none focus:border-[color:var(--detail-accent,#3D8BD0)] focus:ring-1 focus:ring-[color:var(--detail-accent,#3D8BD0)]"
+                            className="w-full pl-9 pr-9 py-2 border border-[color:var(--field-border-color,#DFE5ED)] rounded text-[13px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] outline-none focus:border-[color:var(--focus-color,#3D8BD0)] focus:ring-1 focus:ring-[color:var(--focus-color,#3D8BD0)]"
                           />
                           <button onClick={() => setShowPw((v) => !v)} className="absolute right-3 top-1/2 -translate-y-1/2 text-[color:var(--detail-text-faint,#9CA3AF)] hover:text-[color:var(--detail-text,#364658)]">
                             {showPw ? <EyeOff size={14} /> : <Eye size={14} />}
@@ -239,7 +239,7 @@ export function AuditTrailsTabContent({ ticketId, entries }: AuditTrailsTabConte
 
                     <div className="flex items-center justify-end gap-2 mt-4 pt-3 border-t border-[color:var(--detail-border-soft,#F0F1F3)]">
                       <button onClick={() => setShowDownload(false)} className="px-3 py-1.5 text-[13px] font-medium text-[color:var(--on-fill,#fff)] bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] rounded hover:bg-[color:var(--primary-button-hover-bg,#2F7AB8)] hover:[--on-fill:var(--primary-button-text,#fff)] transition-colors">Download</button>
-                      <button onClick={() => setShowDownload(false)} className="px-3 py-1.5 text-[13px] font-medium text-[color:var(--detail-text,#364658)] border border-[color:var(--detail-border,#DFE5ED)] rounded hover:bg-[color:var(--detail-surface,#F5F7FA)] transition-colors">Cancel</button>
+                      <button onClick={() => setShowDownload(false)} className="px-3 py-1.5 text-[13px] font-medium text-[color:var(--default-button-text,#364658)] border border-[color:var(--default-button-border,#DFE5ED)] rounded hover:bg-[color:var(--detail-surface,#F5F7FA)] transition-colors">Cancel</button>
                     </div>
                   </div>
                 </>
@@ -383,7 +383,7 @@ export function DateRangeFilter({ from, to, onChange, onOpen }: {
   const isFiltered = !!(from || to);
   const fmtDate = (d: string) => new Date(d + 'T00:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
   const rangeLabel = from && to ? `${fmtDate(from)} – ${fmtDate(to)}` : from ? `From ${fmtDate(from)}` : to ? `Until ${fmtDate(to)}` : '';
-  const iconBtn = 'size-8 flex items-center justify-center border border-[color:var(--detail-border,#DFE5ED)] rounded text-[color:var(--detail-text-muted,#7B8FA5)] hover:bg-[color:var(--detail-surface,#F5F7FA)] hover:text-[color:var(--detail-text,#364658)] transition-colors';
+  const iconBtn = 'size-8 flex items-center justify-center border border-[color:var(--default-button-border,#DFE5ED)] rounded text-[color:var(--detail-text-muted,#7B8FA5)] hover:bg-[color:var(--detail-surface,#F5F7FA)] hover:text-[color:var(--detail-text,#364658)] transition-colors';
   return (
     <>
       {/* Applied date range chip (left of the filter icon) */}
@@ -416,7 +416,7 @@ export function DateRangeFilter({ from, to, onChange, onOpen }: {
                 </div>
               </div>
               <div className="flex items-center justify-end gap-2 mt-4 pt-3 border-t border-[color:var(--detail-border-soft,#F0F1F3)]">
-                <button onClick={clearFilter} className="px-3 py-1.5 text-[13px] font-medium text-[color:var(--detail-text,#364658)] border border-[color:var(--detail-border,#DFE5ED)] rounded hover:bg-[color:var(--detail-surface,#F5F7FA)] transition-colors">Clear</button>
+                <button onClick={clearFilter} className="px-3 py-1.5 text-[13px] font-medium text-[color:var(--default-button-text,#364658)] border border-[color:var(--default-button-border,#DFE5ED)] rounded hover:bg-[color:var(--detail-surface,#F5F7FA)] transition-colors">Clear</button>
                 <button onClick={applyFilter} className="px-3 py-1.5 text-[13px] font-medium text-[color:var(--on-fill,#fff)] bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] rounded hover:bg-[color:var(--primary-button-hover-bg,#2F7AB8)] hover:[--on-fill:var(--primary-button-text,#fff)] transition-colors">Apply</button>
               </div>
             </div>

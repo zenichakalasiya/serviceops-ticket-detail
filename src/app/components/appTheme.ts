@@ -9,7 +9,9 @@ import { useSyncExternalStore } from 'react';
 
 export type AppPalette = 'blue' | 'black';
 export type AppTheme = 'light' | 'dark';
-export const DEFAULT_PALETTE: AppPalette = 'blue';
+export const DEFAULT_PALETTE: AppPalette = 'black';
+/* Black + Dark is the FINAL theme (Zeni, 2 Dec 2026): a visitor who has never picked one lands on it. */
+export const DEFAULT_THEME: AppTheme = 'dark';
 const P_KEY = 'appPalette';
 const T_KEY = 'appTheme';
 const EVT = 'app-theme';
@@ -29,7 +31,7 @@ export const MONO_PAGES = new Set<string>([
 const get = (k: string) => { try { return localStorage.getItem(k); } catch { return null; } };
 const put = (k: string, v: string) => { try { localStorage.setItem(k, v); } catch { /* private mode */ } window.dispatchEvent(new Event(EVT)); };
 const readPalette = (): AppPalette => { const v = get(P_KEY); return v === 'black' || v === 'blue' ? v : DEFAULT_PALETTE; };
-const readTheme = (): AppTheme => (get(T_KEY) === 'dark' ? 'dark' : 'light');
+const readTheme = (): AppTheme => { const v = get(T_KEY); return v === 'dark' || v === 'light' ? v : DEFAULT_THEME; };
 export const setAppPalette = (p: AppPalette) => put(P_KEY, p);
 export const setAppTheme = (t: AppTheme) => put(T_KEY, t);
 const sub = (f: () => void) => { window.addEventListener(EVT, f); window.addEventListener('storage', f); return () => { window.removeEventListener(EVT, f); window.removeEventListener('storage', f); }; };

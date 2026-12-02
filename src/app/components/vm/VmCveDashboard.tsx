@@ -45,7 +45,7 @@ function FixArrived({ onDrill }: { onDrill: (r: Rule[]) => void }) {
   const top = Math.max(1, ...weeks.map((w) => w.n));
   return (
     <section className="mx-6 mb-4 flex flex-wrap items-center gap-x-3 gap-y-2 rounded-lg border border-[color:var(--green-20,#ABEFC6)] bg-[color:var(--detail-tag-success-bg,#F6FEF9)] px-4 py-3">
-      <span className="flex size-8 flex-shrink-0 items-center justify-center rounded bg-[color:var(--detail-tag-success-bg,#DCFAE6)] text-[color:var(--green-60,#079455)]"><BellRing size={16} /></span>
+      <span className="flex size-8 flex-shrink-0 items-center justify-center rounded bg-[color:var(--detail-tag-success-bg,#DCFAE6)] text-[color:var(--detail-tag-success-text,#079455)]"><BellRing size={16} /></span>
       <p className="min-w-0 flex-1 text-[14px] leading-[1.5] text-[color:var(--detail-text,#364658)]">
         This week a patch arrived for <b className="font-semibold">{n(rows.length)} CVE{rows.length === 1 ? '' : 's'}</b> that had no fix
         {zd.length > 0 && (
@@ -248,7 +248,7 @@ function FinalCves({ rows }: { rows: VmCve[] }) {
     <div onScroll={grow.onScroll} className="min-h-0 flex-1 overflow-auto">
       <table className="w-full min-w-[760px] table-fixed">
         <colgroup><col className="w-[178px]" /><col /><col className="w-[84px]" /><col className="w-[80px]" /><col className="w-[110px]" /><col className="w-[96px]" /></colgroup>
-        <thead className="sticky top-0 z-[1] bg-[color:var(--page-background-color,#fff)]"><tr className="shadow-[inset_0_-1px_0_#e5e7eb]">{['CVE ID', 'Title', 'Priority', 'EPSS', 'Fix Available', 'Endpoints'].map((x) => <th key={x} className={fth}>{x}</th>)}</tr></thead>
+        <thead className="sticky top-0 z-[1] bg-[color:var(--page-background-color,#fff)]"><tr className="shadow-[inset_0_-1px_0_var(--detail-border-soft,#e5e7eb)]">{['CVE ID', 'Title', 'Priority', 'EPSS', 'Fix Available', 'Endpoints'].map((x) => <th key={x} className={fth}>{x}</th>)}</tr></thead>
         <tbody className="divide-y divide-[color:var(--detail-border,#e5e7eb)]">
           {rows.slice(0, grow.shown).map((c) => (
             <tr key={c.id} onClick={() => open.cve(c.id)} className="cursor-pointer transition-colors hover:bg-[color:var(--detail-surface,#f9fafb)]">
@@ -272,7 +272,7 @@ function FinalEndpoints() {
     <div className="min-h-0 flex-1 overflow-auto">
       <table className="w-full min-w-[560px] table-fixed">
         <colgroup><col className="w-[84px]" /><col /><col className="w-[84px]" /><col className="w-[96px]" /><col className="w-[80px]" /></colgroup>
-        <thead className="sticky top-0 z-[1] bg-[color:var(--page-background-color,#fff)]"><tr className="shadow-[inset_0_-1px_0_#e5e7eb]">{['ID', 'Host Name', 'Urgent', 'Exploited', 'Total'].map((x) => <th key={x} className={fth}>{x}</th>)}</tr></thead>
+        <thead className="sticky top-0 z-[1] bg-[color:var(--page-background-color,#fff)]"><tr className="shadow-[inset_0_-1px_0_var(--detail-border-soft,#e5e7eb)]">{['ID', 'Host Name', 'Urgent', 'Exploited', 'Total'].map((x) => <th key={x} className={fth}>{x}</th>)}</tr></thead>
         <tbody className="divide-y divide-[color:var(--detail-border,#e5e7eb)]">
           {eps.map((ep) => (
             <tr key={ep.id} onClick={() => open.endpoint(ep.id)} className="cursor-pointer transition-colors hover:bg-[color:var(--detail-surface,#f9fafb)]">

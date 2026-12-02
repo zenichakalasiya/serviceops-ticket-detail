@@ -45,7 +45,7 @@ type Screen = { kind: 'list'; open?: string } | { kind: 'form'; id?: string; fro
 
 const iconBtn = 'flex size-8 items-center justify-center rounded text-[color:var(--detail-text-secondary,#64748B)] transition-colors hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)] hover:text-[color:var(--detail-text,#364658)] disabled:pointer-events-none disabled:opacity-40 disabled:hover:bg-transparent';
 /** The drawer header's boxed icon button (ticket header: Watch, Edit). */
-const boxedBtn = 'inline-flex h-8 w-8 items-center justify-center rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text-secondary,#6b7280)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)] disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-[color:var(--page-background-color,#fff)]';
+const boxedBtn = 'inline-flex h-8 w-8 items-center justify-center rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text-secondary,#6b7280)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)] disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-[color:var(--page-background-color,#fff)]';
 const inputCls = formInputCls.replace('rounded-md', 'rounded');
 const typeOptions = COMPLIANCE_TYPES.map((t) => ({ value: t, label: t }));
 
@@ -184,7 +184,7 @@ export function AdminComplianceBenchmarkModule({ benchmarks, onChange, onEditor 
             <h3 className="text-[15px] font-semibold text-[color:var(--detail-text,#364658)]">Delete “{pendingDelete.name}”?</h3>
             <p className="mt-1.5 text-[13px] leading-[1.6] text-[color:var(--detail-text-secondary,#64748B)]">The benchmark is removed. Its rules stay in the catalogue.</p>
             <div className="mt-5 flex justify-end gap-2">
-              <button type="button" onClick={() => setPendingDelete(null)} className="h-9 rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-4 text-[13px] font-medium text-[color:var(--detail-text,#364658)] hover:bg-[color:var(--detail-surface,#F9FAFB)]">Cancel</button>
+              <button type="button" onClick={() => setPendingDelete(null)} className="h-9 rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-4 text-[13px] font-medium text-[color:var(--default-button-text,#364658)] hover:bg-[color:var(--detail-surface,#F9FAFB)]">Cancel</button>
               <button
                 type="button"
                 onClick={() => {
@@ -270,7 +270,7 @@ function BenchmarkList({ benchmarks, onOpen, onCreate, onEdit, onClone, onDelete
             value={search}
             onChange={(e) => { setSearch(e.target.value); setPage(1); }}
             placeholder="Search"
-            className="h-9 w-full rounded border border-[color:var(--detail-border,#d1d5db)] bg-[color:var(--page-background-color,#fff)] pl-9 pr-8 text-[13px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9ca3af)] focus:border-[color:var(--detail-accent,#3D8BD0)] focus:outline-none focus:ring-1 focus:ring-[color:var(--detail-accent,#3D8BD0)]"
+            className="h-9 w-full rounded border border-[color:var(--field-border-color,#d1d5db)] bg-[color:var(--page-background-color,#fff)] pl-9 pr-8 text-[13px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9ca3af)] focus:border-[color:var(--focus-color,#3D8BD0)] focus:outline-none focus:ring-1 focus:ring-[color:var(--focus-color,#3D8BD0)]"
           />
           {search && (
             <button type="button" onClick={() => { setSearch(''); setPage(1); }} className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[color:var(--detail-text-faint,#9ca3af)] hover:text-[color:var(--detail-text,#364658)]"><X size={15} /></button>
@@ -381,7 +381,7 @@ function BenchmarkHistoryPanel({ benchmark, onClose }: { benchmark: Benchmark; o
   const invalid = !from || !to || from > to;
   const rows = all.filter((e) => e.at.slice(0, 16) >= range.from && e.at.slice(0, 16) <= range.to);
   const pageRows = rows.slice((page - 1) * perPage, page * perPage);
-  const dateCls = 'h-9 w-[230px] rounded border border-[color:var(--detail-border,#d1d5db)] bg-[color:var(--page-background-color,#fff)] px-3 text-[13px] text-[color:var(--detail-text,#364658)] focus:border-[color:var(--detail-accent,#3D8BD0)] focus:outline-none focus:ring-1 focus:ring-[color:var(--detail-accent,#3D8BD0)]';
+  const dateCls = 'h-9 w-[230px] rounded border border-[color:var(--detail-border,#d1d5db)] bg-[color:var(--page-background-color,#fff)] px-3 text-[13px] text-[color:var(--detail-text,#364658)] focus:border-[color:var(--focus-color,#3D8BD0)] focus:outline-none focus:ring-1 focus:ring-[color:var(--focus-color,#3D8BD0)]';
 
   return createPortal(
     <div className="fixed inset-0 z-[10050] flex justify-end bg-black/30" onMouseDown={onClose}>
@@ -518,7 +518,7 @@ function GroupName({ value, placeholder, onChange, invalid, small }: { value: st
         onChange={(e) => onChange(e.target.value)}
         placeholder={placeholder}
         size={1}
-        className={`col-start-1 row-start-1 h-8 w-full min-w-[60px] rounded border bg-transparent px-2 ${text} text-[color:var(--detail-text,#364658)] placeholder:font-normal placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] hover:border-[color:var(--detail-border,#DFE5ED)] hover:bg-[color:var(--page-background-color,#fff)] focus:border-[color:var(--detail-accent,#3D8BD0)] focus:bg-[color:var(--page-background-color,#fff)] focus:outline-none ${invalid ? 'border-[color:var(--red-50,#F25C4E)]' : 'border-transparent'}`}
+        className={`col-start-1 row-start-1 h-8 w-full min-w-[60px] rounded border bg-transparent px-2 ${text} text-[color:var(--detail-text,#364658)] placeholder:font-normal placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] hover:border-[color:var(--field-border-color,#DFE5ED)] hover:bg-[color:var(--page-background-color,#fff)] focus:border-[color:var(--focus-color,#3D8BD0)] focus:bg-[color:var(--page-background-color,#fff)] focus:outline-none ${invalid ? 'border-[color:var(--red-50,#F25C4E)]' : 'border-transparent'}`}
       />
     </span>
   );
@@ -683,7 +683,7 @@ function GroupNode({ g, number, depth, ops, siblingNext }: { g: RuleGroup; numbe
             onKeyDown={(e) => { if (ops.onNameKey) ops.onNameKey(g.id, e); else if (e.key === 'Enter') ops.onSaveName?.(g.id); }}
             placeholder="Enter Name"
             title="Enter: save the name · Tab: make it a sub-group · Shift+Tab: move it out"
-            className={`h-8 min-w-0 flex-1 rounded border bg-[color:var(--page-background-color,#fff)] px-2 text-[13px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:border-[color:var(--detail-accent,#3D8BD0)] focus:outline-none ${ops.showErrors && blank ? 'border-[color:var(--red-50,#F25C4E)]' : 'border-[color:var(--detail-border,#DFE5ED)]'}`}
+            className={`h-8 min-w-0 flex-1 rounded border bg-[color:var(--page-background-color,#fff)] px-2 text-[13px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:border-[color:var(--focus-color,#3D8BD0)] focus:outline-none ${ops.showErrors && blank ? 'border-[color:var(--red-50,#F25C4E)]' : 'border-[color:var(--field-border-color,#DFE5ED)]'}`}
           />
         ) : (
           <span className={`min-w-0 truncate text-[13px] text-[color:var(--detail-text,#364658)] ${depth ? 'font-medium' : 'font-semibold'}`} title={g.name}>{g.name || <span className="font-normal text-[color:var(--detail-text-faint,#9CA3AF)]">Untitled group</span>}</span>
@@ -900,7 +900,7 @@ function GroupExplorer({ groups, setGroups, rootName, naming, setNaming, expande
               onChange={(e) => setGroups((gs) => mapGroup(gs, g.id, (x) => ({ ...x, name: e.target.value })))}
               onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); saveName(g.id); } if (e.key === 'Escape') { e.preventDefault(); cancelName(g.id); } }}
               placeholder="Enter Name"
-              className={`h-7 min-w-0 flex-1 rounded border bg-[color:var(--page-background-color,#fff)] px-2 text-[13px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:border-[color:var(--detail-accent,#3D8BD0)] focus:outline-none ${showErrors && blank ? 'border-[color:var(--red-50,#F25C4E)]' : 'border-[color:var(--detail-border,#DFE5ED)]'}`}
+              className={`h-7 min-w-0 flex-1 rounded border bg-[color:var(--page-background-color,#fff)] px-2 text-[13px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:border-[color:var(--focus-color,#3D8BD0)] focus:outline-none ${showErrors && blank ? 'border-[color:var(--red-50,#F25C4E)]' : 'border-[color:var(--field-border-color,#DFE5ED)]'}`}
             />
           ) : (
             <span className={`min-w-0 truncate text-[13px] text-[color:var(--detail-text,#364658)] ${depth ? 'font-medium' : 'font-semibold'} ${blank ? (showErrors ? 'italic !text-[var(--red-50,#F25C4E)]' : 'italic !text-[color:var(--detail-text-faint,#9CA3AF)]') : ''}`} title={g.name}>{g.name || 'Untitled group'}</span>
@@ -964,7 +964,7 @@ function GroupExplorer({ groups, setGroups, rootName, naming, setNaming, expande
       <button
         type="button"
         onClick={() => addInside({ kind: 'root' })}
-        className="flex h-11 w-full items-center justify-center gap-1.5 rounded-lg border border-dashed border-[color:var(--detail-border,#CBD5E1)] text-[13px] font-medium text-[color:var(--detail-accent,#3D8BD0)] transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)] hover:bg-[color:var(--detail-surface,#F5FAFF)]"
+        className="flex h-11 w-full items-center justify-center gap-1.5 rounded-lg border border-dashed border-[color:var(--default-button-border,#CBD5E1)] text-[13px] font-medium text-[color:var(--detail-accent,#3D8BD0)] transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)] hover:bg-[color:var(--detail-surface,#F5FAFF)]"
       ><Plus size={15} /> Add rule group</button>
       {ctx && createPortal(
         <>
@@ -1391,7 +1391,7 @@ function BenchmarkForm({ editing, source, names, onCancel, onSave }: {
         {/* The page's actions live with its title; a blocked Save always says why, beside it. */}
         <div className="ml-auto flex flex-shrink-0 items-center gap-2.5">
           {tried && reason && <span className="text-[12px] text-[color:var(--red-50,#F25C4E)]">{reason}</span>}
-          <button type="button" onClick={onCancel} className="rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-3 py-1.5 text-[12px] font-medium text-[color:var(--detail-text-muted,#7B8FA5)] transition-colors hover:bg-[color:var(--detail-surface,#F9FAFB)] hover:text-[color:var(--detail-text,#364658)]">Cancel</button>
+          <button type="button" onClick={onCancel} className="rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-3 py-1.5 text-[12px] font-medium text-[color:var(--detail-text-muted,#7B8FA5)] transition-colors hover:bg-[color:var(--detail-surface,#F9FAFB)] hover:text-[color:var(--detail-text,#364658)]">Cancel</button>
           <button type="button" onClick={save} className="rounded bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] px-3 py-1.5 text-[12px] font-medium text-[color:var(--on-fill,#fff)] transition-colors hover:bg-[color:var(--primary-button-hover-bg,#3478B5)] hover:[--on-fill:var(--primary-button-text,#fff)]">{editing ? 'Update Benchmark' : 'Create Benchmark'}</button>
         </div>
       </div>
@@ -1520,7 +1520,7 @@ function BenchmarkForm({ editing, source, names, onCancel, onSave }: {
             <button
               type="button"
               onClick={() => { const g = newGroup(''); setGroups((gs) => [...gs, g]); setExpanded((s) => new Set(s).add(g.id)); setNaming((s) => new Set(s).add(g.id)); }}
-              className="flex h-11 w-full items-center justify-center gap-1.5 rounded-lg border border-dashed border-[color:var(--detail-border,#CBD5E1)] text-[13px] font-medium text-[color:var(--detail-accent,#3D8BD0)] transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)] hover:bg-[color:var(--detail-surface,#F5FAFF)]"
+              className="flex h-11 w-full items-center justify-center gap-1.5 rounded-lg border border-dashed border-[color:var(--default-button-border,#CBD5E1)] text-[13px] font-medium text-[color:var(--detail-accent,#3D8BD0)] transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)] hover:bg-[color:var(--detail-surface,#F5FAFF)]"
             ><Plus size={15} /> Add rule group</button>
           </div>
           )}
@@ -1565,7 +1565,7 @@ function BenchmarkForm({ editing, source, names, onCancel, onSave }: {
               Its {allGroups(confirmGroup.children ?? []).length} sub-group{allGroups(confirmGroup.children ?? []).length === 1 ? '' : 's'} and {groupRuleIds(confirmGroup).length} attached rule{groupRuleIds(confirmGroup).length === 1 ? '' : 's'} go with it. The rules stay in the catalogue.
             </p>
             <div className="mt-5 flex justify-end gap-2">
-              <button type="button" onClick={() => setConfirmGroup(null)} className="h-9 rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-4 text-[13px] font-medium text-[color:var(--detail-text,#364658)] hover:bg-[color:var(--detail-surface,#F9FAFB)]">Cancel</button>
+              <button type="button" onClick={() => setConfirmGroup(null)} className="h-9 rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-4 text-[13px] font-medium text-[color:var(--default-button-text,#364658)] hover:bg-[color:var(--detail-surface,#F9FAFB)]">Cancel</button>
               <button type="button" onClick={() => { const id = confirmGroup.id; setGroups((gs) => dropGroup(gs, id)); setConfirmGroup(null); }} className="h-9 rounded bg-[color:var(--red-60-fill,#DC2626)] px-4 text-[13px] font-medium text-[color:var(--on-fill,#fff)] hover:bg-[color:var(--red-70-fill,#B91C1C)]">Delete group</button>
             </div>
           </div>

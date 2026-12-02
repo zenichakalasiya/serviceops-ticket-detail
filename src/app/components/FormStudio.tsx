@@ -126,7 +126,7 @@ function parseTree(text: string): OptionNode[] {
   return root;
 }
 /* ── Small shared bits ── */
-const btn2 = 'h-8 rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-3 text-[12px] font-medium text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F9FAFB)] disabled:cursor-not-allowed disabled:opacity-50';
+const btn2 = 'h-8 rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-3 text-[12px] font-medium text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F9FAFB)] disabled:cursor-not-allowed disabled:opacity-50';
 const btn1 = 'h-8 rounded bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] px-3 text-[12px] font-medium text-[color:var(--on-fill,#fff)] transition-colors hover:bg-[color:var(--primary-button-hover-bg,#3478B5)] hover:[--on-fill:var(--primary-button-text,#fff)]';
 const Lbl = ({ children, htmlFor }: { children: React.ReactNode; htmlFor?: string }) => <label htmlFor={htmlFor} className="mb-1.5 block text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">{children}</label>;
 const Help = ({ children }: { children: React.ReactNode }) => <p className="mt-1 text-[12px] leading-[1.45] text-[color:var(--detail-text-muted,#7B8FA5)]">{children}</p>;
@@ -211,7 +211,7 @@ function OptionsEditor({ tree, nested, onChange, fileName }: { tree: OptionNode[
             : <span className="w-5 flex-shrink-0" />)}
           <input value={x.label} autoFocus={fresh === x.id} placeholder="Option" aria-label="Option name" onChange={(e) => onChange(mapTree(tree, x.id, (v) => ({ ...v, label: e.target.value })))}
             onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); add(); } }}
-            className="h-7 min-w-0 flex-1 rounded border border-transparent bg-transparent px-1.5 text-[13px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--input-placeholder-color,#B0BAC7)] hover:border-[color:var(--detail-border,#DFE5ED)] focus:border-[color:var(--detail-accent,#3D8BD0)] focus:bg-[color:var(--page-background-color,#fff)] focus:outline-none" />
+            className="h-7 min-w-0 flex-1 rounded border border-transparent bg-transparent px-1.5 text-[13px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--input-placeholder-color,#B0BAC7)] hover:border-[color:var(--field-border-color,#DFE5ED)] focus:border-[color:var(--focus-color,#3D8BD0)] focus:bg-[color:var(--page-background-color,#fff)] focus:outline-none" />
           {nested && <button type="button" title="Add an option under this one" aria-label="Add an option under this one" onClick={() => add(x.id)} className="flex size-6 flex-shrink-0 items-center justify-center rounded text-[color:var(--detail-text-secondary,#64748B)] opacity-0 transition-opacity hover:bg-[color:var(--page-background-color,#fff)] hover:text-[color:var(--detail-accent,#3D8BD0)] group-hover/o:opacity-100 focus:opacity-100"><Plus size={14} /></button>}
           <button type="button" title="Delete" aria-label="Delete option" onClick={() => onChange(mapTree(tree, x.id, () => null))} className="flex size-6 flex-shrink-0 items-center justify-center rounded text-[color:var(--detail-text-secondary,#64748B)] opacity-0 transition-opacity hover:bg-[color:var(--page-background-color,#fff)] hover:text-[color:var(--detail-tag-danger-text,#DC2626)] group-hover/o:opacity-100 focus:opacity-100"><X size={14} /></button>
         </div>
@@ -714,7 +714,7 @@ export function FormStudio({ title, noun, fields, onFields, rulesUsing, toolbarS
         </div>
       )}
       <button type="button" aria-expanded={guide} onClick={() => setGuide(!guide)}
-        className={'pointer-events-auto inline-flex h-8 items-center gap-1.5 rounded-full border px-3 text-[12px] font-medium shadow-[0_2px_8px_rgba(15,23,42,0.10)] transition-colors ' + (guide ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--detail-pill-bg,#EBF5FF)] text-[color:var(--detail-accent,#2F6FAE)]' : 'border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text,#364658)] hover:bg-[color:var(--detail-surface,#F9FAFB)]')}>
+        className={'pointer-events-auto inline-flex h-8 items-center gap-1.5 rounded-full border px-3 text-[12px] font-medium shadow-[0_2px_8px_rgba(15,23,42,0.10)] transition-colors ' + (guide ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--detail-pill-bg,#EBF5FF)] text-[color:var(--detail-accent,#2F6FAE)]' : 'border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--default-button-text,#364658)] hover:bg-[color:var(--detail-surface,#F9FAFB)]')}>
         <CircleHelp size={14} className="text-[color:var(--detail-accent,#3D8BD0)]" />Help
       </button>
     </div>
@@ -754,7 +754,7 @@ export function FormStudio({ title, noun, fields, onFields, rulesUsing, toolbarS
         <button type="button" onClick={() => select({ kind: 'field', id: f.id })} draggable
           onDragStart={(e) => { e.dataTransfer.setData('text/form-field', f.id); e.dataTransfer.effectAllowed = 'move'; }}
           onDragEnd={() => setDropAt(null)}
-          className={'group flex w-full flex-col gap-1.5 rounded-lg border px-3 py-2.5 text-left transition-colors ' + (on ? 'border-[color:var(--detail-accent,#3D8BD0)] ring-2 ring-[color:var(--detail-border-soft,#EBF5FF)]' : 'border-[color:var(--detail-border,#DFE5ED)] hover:border-[color:var(--border-color-hover,#94A3B8)]') + (reqModeOf(f) === 'hidden' ? ' bg-[color:var(--detail-surface,#FAFBFC)]' : ' bg-[color:var(--page-background-color,#fff)]')}>
+          className={'group flex w-full flex-col gap-1.5 rounded-lg border px-3 py-2.5 text-left transition-colors ' + (on ? 'border-[color:var(--detail-accent,#3D8BD0)] ring-2 ring-[color:var(--detail-border-soft,#EBF5FF)]' : 'border-[color:var(--default-button-border,#DFE5ED)] hover:border-[color:var(--border-color-hover,#94A3B8)]') + (reqModeOf(f) === 'hidden' ? ' bg-[color:var(--detail-surface,#FAFBFC)]' : ' bg-[color:var(--page-background-color,#fff)]')}>
           <span className="flex items-center gap-1.5">
             <span className="min-w-0 truncate text-[13px] font-medium text-[color:var(--page-text-color,#1D2A3E)]">{f.label}</span>
             {f.kind !== 'label' && (f.required || reqModeOf(f) === 'required') && <span className="text-[color:var(--red-50,#F25C4E)]">*</span>}
@@ -786,7 +786,7 @@ export function FormStudio({ title, noun, fields, onFields, rulesUsing, toolbarS
     </div>
   );
   const addSectionCard = (cls = '') => (
-    <button type="button" data-pick onClick={addSection} className={'flex flex-col items-center gap-2 rounded-lg border border-dashed border-[color:var(--detail-border,#CBD5E1)] px-4 py-4 text-center transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)] hover:bg-[color:var(--detail-surface,#F8FBFF)] ' + cls}>
+    <button type="button" data-pick onClick={addSection} className={'flex flex-col items-center gap-2 rounded-lg border border-dashed border-[color:var(--default-button-border,#CBD5E1)] px-4 py-4 text-center transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)] hover:bg-[color:var(--detail-surface,#F8FBFF)] ' + cls}>
       <SectionGlyph />
       <span><span className="block text-[13px] font-medium text-[color:var(--detail-accent,#3D8BD0)]">Add a section</span><span className="mt-0.5 block text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">A heading with its own fields, columns and visibility.</span></span>
     </button>
@@ -811,7 +811,7 @@ export function FormStudio({ title, noun, fields, onFields, rulesUsing, toolbarS
                 <div className={'group/plus relative grid h-4 place-items-center ' + (menu === key ? 'z-30' : '')}>
                   <span className={'absolute inset-x-0 top-1/2 h-px bg-[color:var(--border-color-hover,#CBD5E1)] transition-opacity ' + (menu === key ? 'opacity-100' : 'opacity-0 group-hover/plus:opacity-100')} />
                   <button type="button" aria-label="Add a field here" onClick={() => { setMenu(key); setQ(''); }}
-                    className={'relative z-[1] grid size-[22px] place-items-center rounded-full border border-[color:var(--detail-border,#CBD5E1)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-accent,#3D8BD0)] transition-opacity ' + (menu === key ? 'opacity-100' : 'opacity-0 group-hover/plus:opacity-100 focus:opacity-100')}><Plus size={13} /></button>
+                    className={'relative z-[1] grid size-[22px] place-items-center rounded-full border border-[color:var(--default-button-border,#CBD5E1)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-accent,#3D8BD0)] transition-opacity ' + (menu === key ? 'opacity-100' : 'opacity-0 group-hover/plus:opacity-100 focus:opacity-100')}><Plus size={13} /></button>
                   {menu === key && <AddMenu grouped={ui === 'v3'} query={q} onQuery={setQ} onClose={() => setMenu(null)} onPick={(k) => addAt(after, k)} />}
                 </div>
               </div>
@@ -819,7 +819,7 @@ export function FormStudio({ title, noun, fields, onFields, rulesUsing, toolbarS
           })}
           <div className="relative">
             {g.items.length === 0 ? emptySection(g, <button type="button" onClick={() => { setMenu(`${gi}:end`); setQ(''); }} className={btn2}>+ Add a field</button>) :
-            <button type="button" onClick={() => { setMenu(`${gi}:end`); setQ(''); }} className="w-full rounded-lg border border-dashed border-[color:var(--detail-border,#CBD5E1)] py-2 text-[12.5px] font-medium text-[color:var(--detail-accent,#3D8BD0)] transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)] hover:bg-[color:var(--detail-surface,#F8FBFF)]">
+            <button type="button" onClick={() => { setMenu(`${gi}:end`); setQ(''); }} className="w-full rounded-lg border border-dashed border-[color:var(--default-button-border,#CBD5E1)] py-2 text-[12.5px] font-medium text-[color:var(--detail-accent,#3D8BD0)] transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)] hover:bg-[color:var(--detail-surface,#F8FBFF)]">
               + Add a field{g.sec ? ` to ${g.sec.label}` : ''}
             </button>}
             {menu === `${gi}:end` && <AddMenu below grouped={ui === 'v3'} query={q} onQuery={setQ} onClose={() => setMenu(null)} onPick={(k) => addAt(g.end, k)} />}
@@ -860,7 +860,7 @@ export function FormStudio({ title, noun, fields, onFields, rulesUsing, toolbarS
         <button type="button" data-pick data-field={f.id} aria-pressed={on} onClick={() => select(on ? { kind: 'form' } : { kind: 'field', id: f.id })} draggable
           onDragStart={(e) => { e.dataTransfer.setData('text/form-field', f.id); e.dataTransfer.effectAllowed = 'move'; }} onDragEnd={() => setDropAt(null)}
           className={'group/f flex w-full flex-col gap-1.5 rounded-lg border px-3 py-2.5 text-left transition-all duration-150 '
-            + (on ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--page-background-color,#fff)] shadow-[0_0_0_3px_#EBF5FF]' : 'border-transparent hover:border-[color:var(--detail-border,#DFE5ED)] hover:bg-[color:var(--detail-surface,#FAFBFC)]')
+            + (on ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--page-background-color,#fff)] shadow-[0_0_0_3px_var(--detail-pill-bg,#EBF5FF)]' : 'border-transparent hover:border-[color:var(--default-button-border,#DFE5ED)] hover:bg-[color:var(--detail-surface,#FAFBFC)]')
             + (focusing && !on ? ' opacity-40 hover:opacity-100' : '')}>
           <span className="flex h-[18px] items-center gap-1.5">
             <span className={'min-w-0 truncate text-[12px] ' + (on ? 'font-medium text-[color:var(--page-text-color,#1D2A3E)]' : 'text-[color:var(--detail-text-secondary,#64748B)]')}>{f.label}</span>
@@ -880,7 +880,7 @@ export function FormStudio({ title, noun, fields, onFields, rulesUsing, toolbarS
           const gi = groups.findIndex((x) => x.sec?.id === g.sec!.id);
           return (
             <div data-pick className={'group/sec flex items-center gap-1 rounded-lg border pr-1.5 transition-all duration-150 '
-              + (on ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--page-background-color,#fff)] shadow-[0_0_0_3px_#EBF5FF]' : 'border-transparent hover:border-[color:var(--detail-border,#DFE5ED)] hover:bg-[color:var(--detail-surface,#FAFBFC)]') + (focusing ? ' opacity-40 hover:opacity-100' : '')}>
+              + (on ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--page-background-color,#fff)] shadow-[0_0_0_3px_var(--detail-pill-bg,#EBF5FF)]' : 'border-transparent hover:border-[color:var(--detail-border,#DFE5ED)] hover:bg-[color:var(--detail-surface,#FAFBFC)]') + (focusing ? ' opacity-40 hover:opacity-100' : '')}>
               <button type="button" aria-pressed={!!on} onClick={() => select(on ? { kind: 'form' } : { kind: 'section', id: g.sec!.id })} className="flex min-w-0 flex-1 items-center gap-2 py-1.5 pl-3 text-left">
                 <span className="truncate text-[14px] font-semibold text-[color:var(--page-text-color,#1D2A3E)]">{g.sec.label}</span>
                 {g.sec.techOnly && <Chip tone="amber">Technicians only</Chip>}
@@ -928,7 +928,7 @@ export function FormStudio({ title, noun, fields, onFields, rulesUsing, toolbarS
                     <TooltipTrigger asChild>
                       <button type="button" draggable onDragStart={(e) => { e.dataTransfer.setData('text/form-kind', k); e.dataTransfer.effectAllowed = 'copy'; }} onDragEnd={() => setDropAt(null)}
                         onClick={() => addFromPalette(k)}
-                        className="group/p flex h-10 w-full cursor-grab items-center gap-2.5 rounded-lg border border-transparent px-2 text-left transition-colors hover:border-[color:var(--detail-border,#DFE5ED)] hover:bg-[color:var(--detail-surface,#F8FAFC)] active:cursor-grabbing">
+                        className="group/p flex h-10 w-full cursor-grab items-center gap-2.5 rounded-lg border border-transparent px-2 text-left transition-colors hover:border-[color:var(--default-button-border,#DFE5ED)] hover:bg-[color:var(--detail-surface,#F8FAFC)] active:cursor-grabbing">
                         <span className="grid size-7 flex-shrink-0 place-items-center rounded-md bg-[color:var(--detail-segment-active-bg,#F1F5F9)] text-[color:var(--detail-text-secondary,#475569)] transition-colors group-hover/p:bg-[color:var(--detail-pill-bg,#EBF5FF)] group-hover/p:text-[color:var(--detail-accent,#3D8BD0)]">{KIND_ICON[k]}</span>
                         <span className="min-w-0 flex-1 truncate text-[13px] text-[color:var(--page-text-color,#1D2A3E)]">{kindLabel(k)}</span>
                         <span className="grid size-6 flex-shrink-0 place-items-center rounded bg-[color:var(--detail-segment-active-bg,#F1F5F9)] text-[color:var(--detail-accent,#3D8BD0)] opacity-0 transition-opacity group-hover/p:opacity-100"><Plus size={14} /></span>

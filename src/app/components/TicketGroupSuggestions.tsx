@@ -408,7 +408,7 @@ function AddRecordButton({
               }}
               onBlur={() => setOpen(false)}
               placeholder={placeholder}
-              className="h-9 w-full rounded border border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--detail-surface,#F9FAFB)] px-3 text-[13px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:border-[color:var(--detail-accent,#3D8BD0)] focus:bg-[color:var(--page-background-color,#fff)] focus:outline-none"
+              className="h-9 w-full rounded border border-[color:var(--field-border-color,#E5E7EB)] bg-[color:var(--detail-surface,#F9FAFB)] px-3 text-[13px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:border-[color:var(--focus-color,#3D8BD0)] focus:bg-[color:var(--page-background-color,#fff)] focus:outline-none"
             />
           </div>
           {/* onMouseDown beats the input blur, so the picker stays open for multi-add. */}
@@ -638,7 +638,7 @@ export function TicketGroupSuggestions({
                     const whyBand = (
                       <div
                         className={detailV4 ? '' : 'rounded-lg border border-[color:var(--indigo-10,#EFE9FA)] px-3.5 py-3'}
-                        style={detailV4 ? undefined : { background: 'linear-gradient(90deg, rgba(76, 177, 254, 0.05) 0%, rgba(115, 30, 251, 0.05) 41.49%, rgba(249, 17, 227, 0.05$1, var(--page-background-color,#fff)' }}
+                        style={detailV4 ? undefined : { background: 'linear-gradient(90deg, rgba(76, 177, 254, 0.05) 0%, rgba(115, 30, 251, 0.05) 41.49%, rgba(249, 17, 227, 0.05) 100%), var(--page-background-color,#fff)' }}
                       >
                         <div className="flex items-center gap-1.5 pb-1">
                           <AiSparkle size={12} />
@@ -817,7 +817,7 @@ export function TicketGroupSuggestions({
                                       altActions
                                         ? {
                                             background:
-                                              'linear-gradient(90deg, rgba(76, 177, 254, 0.12) 0%, rgba(115, 30, 251, 0.12) 41.49%, rgba(249, 17, 227, 0.12$1, var(--page-background-color,#fff)',
+                                              'linear-gradient(90deg, rgba(76, 177, 254, 0.12) 0%, rgba(115, 30, 251, 0.12) 41.49%, rgba(249, 17, 227, 0.12) 100%), var(--page-background-color,#fff)',
                                           }
                                         : {
                                             background: 'linear-gradient(var(--page-background-color,#fff), var(--page-background-color,#fff)) padding-box, linear-gradient(90deg, #4CB1FE 0%, #731EFB 41.49%, #F911E3 100%) border-box',
@@ -895,7 +895,7 @@ export function TicketGroupSuggestions({
                                 className={`inline-flex items-center gap-1 rounded border px-2.5 py-1 text-[11px] font-medium transition-colors ${
                                   itemTypeFilter === fl
                                     ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--detail-pill-bg,#EBF5FF)] text-[color:var(--detail-accent,#3D8BD0)]'
-                                    : 'border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text-muted,#7B8FA5)] hover:bg-[color:var(--detail-surface,#F5F7FA)]'
+                                    : 'border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text-muted,#7B8FA5)] hover:bg-[color:var(--detail-surface,#F5F7FA)]'
                                 }`}
                               >
                                 {fl}
@@ -1081,7 +1081,7 @@ export function TicketGroupSuggestions({
       {/* Banner — bare gradient sparkle + title row; description, triage stat and actions share row 2. */}
       <div
         className="rounded-lg border border-[color:var(--detail-border,#DFE5ED)] px-4 py-3"
-        style={{ background: 'linear-gradient(90deg, rgba(76, 177, 254, 0.04) 0%, rgba(115, 30, 251, 0.04) 41.49%, rgba(249, 17, 227, 0.04$1, var(--page-background-color,#fff)' }}
+        style={{ background: 'linear-gradient(90deg, rgba(76, 177, 254, 0.04) 0%, rgba(115, 30, 251, 0.04) 41.49%, rgba(249, 17, 227, 0.04) 100%), var(--page-background-color,#fff)' }}
       >
         <div className="flex items-center gap-2">
           <AiSparkle size={16} className="flex-shrink-0" />
@@ -1090,7 +1090,7 @@ export function TicketGroupSuggestions({
           </span>
           <span
             className="rounded-sm px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-[color:var(--purple-90,#731EFB)]"
-            style={{ background: 'linear-gradient(90deg, rgba(76, 177, 254, 0.12) 0%, rgba(115, 30, 251, 0.12) 41.49%, rgba(249, 17, 227, 0.12$1, var(--page-background-color,#fff)' }}
+            style={{ background: 'linear-gradient(90deg, rgba(76, 177, 254, 0.12) 0%, rgba(115, 30, 251, 0.12) 41.49%, rgba(249, 17, 227, 0.12) 100%), var(--page-background-color,#fff)' }}
           >
             Beta
           </span>

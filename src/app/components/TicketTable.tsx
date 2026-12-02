@@ -94,7 +94,7 @@ function InlineSelect({
   onPick,
   menuWidth,
   user,
-  accent = 'var(--blue-60-fill,#3D8BD0)',
+  accent = 'var(--avatar-technician-bg,#3D8BD0)',
   showUnassigned = true,
   searchable,
   searchPlaceholder = 'Search for users...',
@@ -192,7 +192,7 @@ function InlineSelect({
                       placeholder={searchPlaceholder}
                       value={query}
                       onChange={(e) => setQuery(e.target.value)}
-                      className="w-full rounded border border-[color:var(--field-border-color,#E5E7EB)] bg-[color:var(--detail-surface,#F9FAFB)] py-2 pl-9 pr-3 text-[13px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:border-transparent focus:outline-none focus:ring-2 focus:ring-[color:var(--detail-accent,#3D8BD0)]"
+                      className="w-full rounded border border-[color:var(--field-border-color,#E5E7EB)] bg-[color:var(--detail-surface,#F9FAFB)] py-2 pl-9 pr-3 text-[13px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:border-transparent focus:outline-none focus:ring-2 focus:ring-[color:var(--focus-color,#3D8BD0)]"
                     />
                   </div>
                 </div>
@@ -252,7 +252,7 @@ function InlineSelect({
                       onChange={(e) => setQuery(e.target.value)}
                       onKeyDown={(e) => e.key === 'Escape' && setQuery('')}
                       placeholder={searchPlaceholder}
-                      className="h-8 w-full rounded border border-[color:var(--field-border-color,#E5E7EB)] bg-[color:var(--detail-surface,#F9FAFB)] pl-8 pr-2 text-[13px] text-[color:var(--detail-text,#364658)] outline-none placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:border-[color:var(--detail-accent,#3D8BD0)] focus:bg-[color:var(--page-background-color,#fff)]"
+                      className="h-8 w-full rounded border border-[color:var(--field-border-color,#E5E7EB)] bg-[color:var(--detail-surface,#F9FAFB)] pl-8 pr-2 text-[13px] text-[color:var(--detail-text,#364658)] outline-none placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:border-[color:var(--focus-color,#3D8BD0)] focus:bg-[color:var(--page-background-color,#fff)]"
                     />
                   </div>
                 </div>
@@ -425,7 +425,7 @@ function MultiUserSelect({
                   placeholder={searchPlaceholder}
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
-                  className="w-full rounded border border-[color:var(--field-border-color,#E5E7EB)] bg-[color:var(--detail-surface,#F9FAFB)] py-2 pl-9 pr-3 text-[13px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:border-transparent focus:outline-none focus:ring-2 focus:ring-[color:var(--detail-accent,#3D8BD0)]"
+                  className="w-full rounded border border-[color:var(--field-border-color,#E5E7EB)] bg-[color:var(--detail-surface,#F9FAFB)] py-2 pl-9 pr-3 text-[13px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:border-transparent focus:outline-none focus:ring-2 focus:ring-[color:var(--focus-color,#3D8BD0)]"
                 />
               </div>
             </div>
@@ -809,7 +809,7 @@ const ASSIGNEE_OPTIONS: CellOption[] = [
 const requesterAvatar = (name: string) => {
   const clean = name?.trim() || '';
   const initials = clean.split(' ').filter(Boolean).map((p) => p[0]).join('').slice(0, 2).toUpperCase();
-  return { initials, color: 'var(--blue-60-fill,#3D8BD0)' };
+  return { initials, color: 'var(--avatar-technician-bg,#3D8BD0)' };
 };
 /* Task names shown in the hover card, themed by subject — the same mapping idea the
    detail page's seedTasksFor/TASK_THEMES uses, so both screens tell one story. */
@@ -1274,7 +1274,7 @@ function HeaderMenu({
                   onChange={(e) => setCq(e.target.value)}
                   onKeyDown={(e) => { if (e.key === 'Escape') { setView('root'); setCq(''); } }}
                   placeholder="Search columns..."
-                  className="w-full rounded border border-[color:var(--field-border-color,#E5E7EB)] bg-[color:var(--detail-surface,#F9FAFB)] py-1.5 pl-9 pr-3 text-[13px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:border-transparent focus:outline-none focus:ring-2 focus:ring-[color:var(--detail-accent,#3D8BD0)]"
+                  className="w-full rounded border border-[color:var(--field-border-color,#E5E7EB)] bg-[color:var(--detail-surface,#F9FAFB)] py-1.5 pl-9 pr-3 text-[13px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:border-transparent focus:outline-none focus:ring-2 focus:ring-[color:var(--focus-color,#3D8BD0)]"
                 />
               </div>
             </div>
@@ -1398,7 +1398,7 @@ export function ColumnManager({
               value={q}
               onChange={(e) => setQ(e.target.value)}
               placeholder={searchPlaceholder}
-              className="w-full rounded border border-[color:var(--field-border-color,#E5E7EB)] bg-[color:var(--detail-surface,#F9FAFB)] py-2 pl-9 pr-3 text-[13px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:border-transparent focus:outline-none focus:ring-2 focus:ring-[color:var(--detail-accent,#3D8BD0)]"
+              className="w-full rounded border border-[color:var(--field-border-color,#E5E7EB)] bg-[color:var(--detail-surface,#F9FAFB)] py-2 pl-9 pr-3 text-[13px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:border-transparent focus:outline-none focus:ring-2 focus:ring-[color:var(--focus-color,#3D8BD0)]"
             />
           </div>
         </div>
@@ -1463,7 +1463,7 @@ export function ColumnManager({
                   <button
                     onClick={() => draft.length > 1 && setDraft((d) => d.filter((k) => k !== c.key))}
                     title={draft.length > 1 ? 'Remove from table' : 'At least one column must stay'}
-                    className={`flex size-5 flex-shrink-0 items-center justify-center rounded text-[color:var(--detail-text-faint,#9CA3AF)] opacity-0 transition-all group-hover/sh:opacity-100 ${draft.length > 1 ? 'hover:bg-[color:var(--detail-tag-danger-bg,#FEE2E2)] hover:text-[color:var(--red-60,#EF4444)]' : 'cursor-not-allowed'}`}
+                    className={`flex size-5 flex-shrink-0 items-center justify-center rounded text-[color:var(--detail-text-faint,#9CA3AF)] opacity-0 transition-all group-hover/sh:opacity-100 ${draft.length > 1 ? 'hover:bg-[color:var(--detail-tag-danger-bg,#FEE2E2)] hover:text-[color:var(--detail-tag-danger-text,#EF4444)]' : 'cursor-not-allowed'}`}
                   >
                     <X size={13} />
                   </button>
@@ -1506,9 +1506,9 @@ const statusColor = (v: string) => STATUS_OPTIONS.find((o) => o.label === v)?.co
    deadline is amber, anything comfortable is green. Closed rows have nothing left to run. */
 type SlaTone = 'breached' | 'due' | 'ok' | 'done';
 const SLA_TONE: Record<SlaTone, { bg: string; fg: string; flip?: boolean }> = {
-  breached: { bg: 'var(--detail-tag-danger-bg,#FFEBEE)', fg: 'var(--red-65,#E74C3C)', flip: true },
-  due: { bg: 'var(--detail-tag-warning-bg,#FFF3E0)', fg: 'var(--orange-50,#F39C12)' },
-  ok: { bg: 'var(--detail-tag-success-bg,#E8F5E9)', fg: 'var(--green-50,#27AE60)' },
+  breached: { bg: 'var(--detail-tag-danger-bg,#FFEBEE)', fg: 'var(--detail-tag-danger-text,#E74C3C)', flip: true },
+  due: { bg: 'var(--detail-tag-warning-bg,#FFF3E0)', fg: 'var(--detail-tag-warning-text,#F39C12)' },
+  ok: { bg: 'var(--detail-tag-success-bg,#E8F5E9)', fg: 'var(--detail-tag-success-text,#27AE60)' },
   done: { bg: 'var(--detail-segment-active-bg,#F1F5F9)', fg: 'var(--detail-text-muted,#64748B)' },
 };
 /** The grid's SLA pill (flipped hourglass when breached) — also used by the Kanban cards. */
@@ -1897,7 +1897,7 @@ export function TicketTable({
       <span className="h-full w-[2px] bg-transparent transition-colors group-hover/rz:bg-[color:var(--primary-button-bg,#3D8BD0)] group-hover/rz:[--on-fill:var(--primary-button-text,#fff)]" />
     </span>
   );
-  const TH = 'group/th sticky top-[var(--tb,0px)] z-30 cursor-grab select-none whitespace-nowrap shadow-[inset_0_-1px_0_#E5E7EB,0_2px_4px_rgba(16,24,40,0.06)] px-4 py-2.5 text-left text-[11px] font-semibold uppercase text-[color:var(--detail-text-secondary,#64748B)] tracking-wide transition-colors hover:bg-[color:var(--detail-surface,#F7F9FB)] hover:text-[color:var(--detail-text,#364658)]';
+  const TH = 'group/th sticky top-[var(--tb,0px)] z-30 cursor-grab select-none whitespace-nowrap shadow-[inset_0_-1px_0_var(--detail-border-soft,#E5E7EB),0_2px_4px_rgba(16,24,40,0.06)] px-4 py-2.5 text-left text-[11px] font-semibold uppercase text-[color:var(--detail-text-secondary,#64748B)] tracking-wide transition-colors hover:bg-[color:var(--detail-surface,#F7F9FB)] hover:text-[color:var(--detail-text,#364658)]';
   /* Columns are drag-to-reorder from the header (tab-strip DnD recipe: dimmed source,
      blue left drop indicator); the order persists like the Customize Layout sections.
      `flex` columns share out leftover width; the rest hold the width they were given. */
@@ -3062,7 +3062,7 @@ export function TicketTable({
           onClick={() => openTicket(ticket)}
         >
           <span className="flex min-w-0 items-center gap-2">
-            <span className="flex h-5 w-5 flex-shrink-0 items-center justify-center rounded bg-[color:var(--blue-60-fill,#3D8BD0)] text-[9px] font-medium text-[color:var(--on-fill,#fff)]">
+            <span className="flex h-5 w-5 flex-shrink-0 items-center justify-center rounded bg-[color:var(--avatar-technician-bg,#3D8BD0)] text-[9px] font-medium text-[color:var(--on-fill,#fff)]">
               {requesterAvatar(name).initials}
             </span>
             <span className="truncate text-[12px] font-medium text-[color:var(--detail-text,#364658)] decoration-[color:var(--detail-text-faint,#94A3B8)] decoration-dotted underline-offset-[3px] group-hover:underline">{name}</span>
@@ -3254,7 +3254,7 @@ export function TicketTable({
         <td className="overflow-hidden px-4 py-3 whitespace-nowrap">
           <span className="flex min-w-0 items-center gap-2">
             {human && (
-              <span className="flex h-5 w-5 flex-shrink-0 items-center justify-center rounded bg-[color:var(--blue-60-fill,#3D8BD0)] text-[9px] font-medium text-[color:var(--on-fill,#fff)]">
+              <span className="flex h-5 w-5 flex-shrink-0 items-center justify-center rounded bg-[color:var(--avatar-technician-bg,#3D8BD0)] text-[9px] font-medium text-[color:var(--on-fill,#fff)]">
                 {requesterAvatar(who).initials}
               </span>
             )}
@@ -3585,7 +3585,7 @@ export function TicketTable({
       return (
         <td className="overflow-hidden px-4 py-2 whitespace-nowrap">
           <button type="button" title="Remove this exception: the CVE comes back in Detected CVEs" aria-label="Remove exception" onClick={(e) => { e.stopPropagation(); onRowAction?.(ticket, 'remove-exception'); }}
-            className="inline-flex size-7 items-center justify-center rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--red-60,#DC2626)] transition-colors hover:bg-[color:var(--detail-tag-danger-bg,#FEF3F2)]"><Trash2 size={14} /></button>
+            className="inline-flex size-7 items-center justify-center rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-tag-danger-text,#DC2626)] transition-colors hover:bg-[color:var(--detail-tag-danger-bg,#FEF3F2)]"><Trash2 size={14} /></button>
         </td>
       );
     }
@@ -3599,7 +3599,7 @@ export function TicketTable({
       return (
         <td className="overflow-hidden px-4 py-2 whitespace-nowrap">
           <button type="button" title="Create a patch deployment for this patch (opens Patch Deployments)" onClick={(e) => { e.stopPropagation(); onRowAction?.(ticket, 'deploy-patch'); }}
-            className="inline-flex h-7 items-center gap-1.5 rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text,#364658)] hover:border-[color:var(--detail-accent,#3D8BD0)] hover:text-[color:var(--detail-accent,#3D8BD0)] px-2.5 text-[12px] font-medium transition-colors"><Wrench size={13} />Deploy Patch</button>
+            className="inline-flex h-7 items-center gap-1.5 rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--default-button-text,#364658)] hover:border-[color:var(--detail-accent,#3D8BD0)] hover:text-[color:var(--detail-accent,#3D8BD0)] px-2.5 text-[12px] font-medium transition-colors"><Wrench size={13} />Deploy Patch</button>
         </td>
       );
     }
@@ -3608,7 +3608,7 @@ export function TicketTable({
       return (
         <td className="overflow-hidden px-4 py-2 whitespace-nowrap">
           <button type="button" title="Manual patch: remediation steps" onClick={(e) => { e.stopPropagation(); onRowAction?.(ticket, 'manual-patch'); }}
-            className="inline-flex h-7 items-center gap-1.5 rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-2.5 text-[12px] font-medium text-[color:var(--detail-text,#364658)] transition-colors hover:border-[color:var(--border-color-hover,#B6C0CC)] hover:bg-[color:var(--detail-surface,#F9FAFB)]"><Hand size={13} />Manual Patch</button>
+            className="inline-flex h-7 items-center gap-1.5 rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-2.5 text-[12px] font-medium text-[color:var(--default-button-text,#364658)] transition-colors hover:border-[color:var(--border-color-hover,#B6C0CC)] hover:bg-[color:var(--detail-surface,#F9FAFB)]"><Hand size={13} />Manual Patch</button>
         </td>
       );
     }
@@ -3985,7 +3985,7 @@ export function TicketTable({
                     tooltip to measure, so Radix positioned its card at the top-left corner of
                     the window the first time you hovered. visibility:hidden keeps the rect
                     (and still blocks hit-testing) so the card opens on the icon. */}
-                <span className={`pointer-events-none invisible absolute inset-y-[2px] right-0 flex items-center pl-10 pr-4 group-hover:visible ${ticket.id === kbFocusId ? 'bg-gradient-to-l from-[color:var(--detail-surface,#F5FAFF)] via-[color:var(--detail-surface,#F5FAFF)] via-70% to-transparent' : 'bg-gradient-to-l from-[color:var(--detail-surface,#f9fafb)] via-[color:var(--detail-surface,#f9fafb)] via-70% to-transparent'}`}>
+                <span className={`pointer-events-none invisible absolute inset-y-[2px] right-0 flex items-center pl-10 pr-4 group-hover:visible ${ticket.id === kbFocusId ? 'bg-gradient-to-l from-[color:var(--detail-surface,#F5FAFF)] via-[color:var(--detail-surface,#F5FAFF)] via-70% to-transparent' : 'bg-gradient-to-l from-[color:var(--grid-row-hover,#f9fafb)] via-[color:var(--grid-row-hover,#f9fafb)] via-70% to-transparent'}`}>
                   <Tooltip delayDuration={300}>
                     <TooltipTrigger asChild>
                       <a
@@ -4041,7 +4041,7 @@ export function TicketTable({
             {ticket.assignedTo.name === 'Unassigned' ? (
               <span className="size-5 flex-shrink-0 rounded-full border-2 border-dashed border-[color:var(--border-color-hover,#9CA3AF)]" />
             ) : (
-              <span className="flex h-5 w-5 flex-shrink-0 items-center justify-center rounded bg-[color:var(--blue-60-fill,#3D8BD0)] text-[9px] font-medium text-[color:var(--on-fill,#fff)]">
+              <span className="flex h-5 w-5 flex-shrink-0 items-center justify-center rounded bg-[color:var(--avatar-technician-bg,#3D8BD0)] text-[9px] font-medium text-[color:var(--on-fill,#fff)]">
                 {ticket.assignedTo.initials}
               </span>
             )}
@@ -4438,7 +4438,7 @@ export function TicketTable({
       return <span className={`inline-flex items-center gap-1.5 ${text}`}><span className="size-2 rounded-full" style={{ backgroundColor: priorityColor(value) }} />{label}</span>;
     }
     if (colKey === 'assignee' || colKey === 'requester' || colKey === 'closedBy' || colKey === 'resolvedBy' || colKey === 'lastUpdatedBy' || colKey === 'createdByUser') {
-      const accent = colKey === 'requester' ? 'var(--orange-65-fill,#E67E22)' : 'var(--blue-60-fill,#3D8BD0)';
+      const accent = colKey === 'requester' ? 'var(--orange-65-fill,#E67E22)' : 'var(--avatar-technician-bg,#3D8BD0)';
       return (
         <span className={`inline-flex items-center gap-1.5 ${text}`}>
           <span className="flex h-5 w-5 flex-shrink-0 items-center justify-center rounded text-[9px] font-medium text-[color:var(--on-fill,#fff)]" style={{ backgroundColor: accent }}>
@@ -4645,7 +4645,7 @@ export function TicketTable({
         {emptyFiltered && onClearFilters && (
           <button
             onClick={onClearFilters}
-            className="inline-flex items-center gap-2 rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-3 py-2 text-sm font-medium text-[color:var(--detail-text,#364658)] transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)] hover:bg-[color:var(--detail-surface,#F5F7FA)]"
+            className="inline-flex items-center gap-2 rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-3 py-2 text-sm font-medium text-[color:var(--default-button-text,#364658)] transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)] hover:bg-[color:var(--detail-surface,#F5F7FA)]"
           >
             <X size={15} />
             Clear search & filters
@@ -4664,7 +4664,7 @@ export function TicketTable({
     const unreadColor = ticket.unread
       ? !ticket.lastMsg?.from || ticket.lastMsg.from === ticket.requester
         ? 'var(--orange-65-fill,#E67E22)'
-        : 'var(--blue-60-fill,#3D8BD0)'
+        : 'var(--avatar-technician-bg,#3D8BD0)'
       : null;
     const tinted = !!unreadColor && !picked && !kbFocus;
     return (
@@ -4686,7 +4686,7 @@ export function TicketTable({
                 {!!ticket.unread && (() => {
                   const from = ticket.lastMsg?.from;
                   const fromRequester = !from || from === ticket.requester;
-                  const color = fromRequester ? 'var(--orange-65-fill,#E67E22)' : 'var(--blue-60-fill,#3D8BD0)';
+                  const color = fromRequester ? 'var(--orange-65-fill,#E67E22)' : 'var(--avatar-technician-bg,#3D8BD0)';
                   return (
                     <Tooltip delayDuration={200}>
                       <TooltipTrigger asChild>
@@ -4715,7 +4715,7 @@ export function TicketTable({
                     checked={picked}
                     onChange={(e) => onSelectTicket(ticket.id, e.target.checked)}
                     onClick={(e) => e.stopPropagation()}
-                    className="cursor-pointer rounded border-[color:var(--field-border-color,#d1d5db)] accent-[color:var(--detail-accent,#3D8BD0)] focus:ring-[color:var(--detail-accent,#3D8BD0)] focus:ring-offset-0"
+                    className="cursor-pointer rounded border-[color:var(--field-border-color,#d1d5db)] accent-[color:var(--detail-accent,#3D8BD0)] focus:ring-[color:var(--focus-color,#3D8BD0)] focus:ring-offset-0"
                   />
                 )}
               </td>
@@ -4773,20 +4773,20 @@ export function TicketTable({
         {!groupBy && (
         <thead>
           <tr className="bg-[color:var(--page-background-color,#fff)]">
-            <th className={`sticky top-[var(--tb,0px)] z-30 shadow-[inset_0_-1px_0_#E5E7EB,0_2px_4px_rgba(16,24,40,0.06)] bg-[color:var(--page-background-color,#fff)] py-2.5 ${GUTTER_PAD} text-left ${frozenIdx >= 0 ? 'left-0 z-[35]' : ''}`}>
+            <th className={`sticky top-[var(--tb,0px)] z-30 shadow-[inset_0_-1px_0_var(--detail-border-soft,#E5E7EB),0_2px_4px_rgba(16,24,40,0.06)] bg-[color:var(--page-background-color,#fff)] py-2.5 ${GUTTER_PAD} text-left ${frozenIdx >= 0 ? 'left-0 z-[35]' : ''}`}>
               {!hideSelection && (
                 <input
                   type="checkbox"
                   checked={allSelected}
                   onChange={(e) => onSelectAll(e.target.checked)}
-                  className="h-3.5 w-3.5 cursor-pointer rounded border-[color:var(--field-border-color,#d1d5db)] accent-[color:var(--detail-accent,#3D8BD0)] focus:ring-[color:var(--detail-accent,#3D8BD0)] focus:ring-offset-0"
+                  className="h-3.5 w-3.5 cursor-pointer rounded border-[color:var(--field-border-color,#d1d5db)] accent-[color:var(--detail-accent,#3D8BD0)] focus:ring-[color:var(--focus-color,#3D8BD0)] focus:ring-offset-0"
                 />
               )}
             </th>
             {displayMeta.map((m) => {
               if (!m.col) {
                 return (
-                  <th key="__ph" id="ph-col-th" className="sticky top-[var(--tb,0px)] z-30 shadow-[inset_0_-1px_0_#E5E7EB,0_2px_4px_rgba(16,24,40,0.06)] bg-[color:var(--detail-surface,#F8FAFC)] px-4 py-2.5 text-left">
+                  <th key="__ph" id="ph-col-th" className="sticky top-[var(--tb,0px)] z-30 shadow-[inset_0_-1px_0_var(--detail-border-soft,#E5E7EB),0_2px_4px_rgba(16,24,40,0.06)] bg-[color:var(--detail-surface,#F8FAFC)] px-4 py-2.5 text-left">
                     <span className="text-[12px] font-medium italic text-[color:var(--detail-text-faint,#94A3B8)]">New column</span>
                   </th>
                 );
@@ -4953,7 +4953,7 @@ export function TicketTable({
                           }}
                           style={{
                             background:
-                              'linear-gradient(90deg, rgba(76, 177, 254, 0.08) 0%, rgba(115, 30, 251, 0.08) 41.49%, rgba(249, 17, 227, 0.08$1, var(--page-background-color,#fff)',
+                              'linear-gradient(90deg, rgba(76, 177, 254, 0.08) 0%, rgba(115, 30, 251, 0.08) 41.49%, rgba(249, 17, 227, 0.08) 100%), var(--page-background-color,#fff)',
                           }}
                           className="inline-flex h-8 items-center gap-1.5 rounded px-3 text-[12px] font-medium text-[color:var(--detail-text,#364658)] transition-all duration-200 hover:text-[color:var(--detail-accent,#3D8BD0)] hover:shadow-sm"
                         >
@@ -4971,7 +4971,7 @@ export function TicketTable({
                   {/* The group header sticks just under the title (h-12 = 48px). */}
                   <thead>
                     <tr>
-                      <th className={`sticky top-[calc(var(--tb,0px)+48px)] shadow-[inset_0_-1px_0_#E5E7EB,0_2px_4px_rgba(16,24,40,0.06)] bg-[color:var(--page-background-color,#fff)] py-1.5 ${GUTTER_PAD} text-left ${frozenIdx >= 0 ? 'left-0 z-30' : 'z-20'}`}>
+                      <th className={`sticky top-[calc(var(--tb,0px)+48px)] shadow-[inset_0_-1px_0_var(--detail-border-soft,#E5E7EB),0_2px_4px_rgba(16,24,40,0.06)] bg-[color:var(--page-background-color,#fff)] py-1.5 ${GUTTER_PAD} text-left ${frozenIdx >= 0 ? 'left-0 z-30' : 'z-20'}`}>
                         {!hideSelection && (
                           <input
                             type="checkbox"
@@ -5018,7 +5018,7 @@ export function TicketTable({
                               setMenuCol({ key: m.col!.key, left: r.left, bottom: r.bottom });
                             }}
                             title={m.col.label}
-                            className={`group/gh sticky top-[calc(var(--tb,0px)+48px)] shadow-[inset_0_-1px_0_#E5E7EB,0_2px_4px_rgba(16,24,40,0.06)] cursor-grab select-none whitespace-nowrap px-4 py-1.5 text-left text-[11px] font-semibold uppercase tracking-wide text-[color:var(--detail-text-secondary,#64748B)] transition-colors hover:bg-[color:var(--detail-surface,#F7F9FB)] hover:text-[color:var(--detail-text,#364658)] ${m.col.align === 'right' ? 'text-right' : m.col.align === 'center' ? 'text-center' : ''} ${m.ri >= 0 && m.ri <= frozenIdx ? 'z-30' : 'z-20'} ${dragCol === m.col.key ? 'opacity-40' : ''} ${dragCol && dragCol !== m.col.key && dragOver?.key === m.col.key ? 'bg-[color:var(--detail-pill-bg,#EBF5FF)]' : menuCol?.key === m.col.key ? 'bg-[color:var(--detail-segment-active-bg,#F1F5F9)]' : 'bg-[color:var(--page-background-color,#fff)]'}`}
+                            className={`group/gh sticky top-[calc(var(--tb,0px)+48px)] shadow-[inset_0_-1px_0_var(--detail-border-soft,#E5E7EB),0_2px_4px_rgba(16,24,40,0.06)] cursor-grab select-none whitespace-nowrap px-4 py-1.5 text-left text-[11px] font-semibold uppercase tracking-wide text-[color:var(--detail-text-secondary,#64748B)] transition-colors hover:bg-[color:var(--detail-surface,#F7F9FB)] hover:text-[color:var(--detail-text,#364658)] ${m.col.align === 'right' ? 'text-right' : m.col.align === 'center' ? 'text-center' : ''} ${m.ri >= 0 && m.ri <= frozenIdx ? 'z-30' : 'z-20'} ${dragCol === m.col.key ? 'opacity-40' : ''} ${dragCol && dragCol !== m.col.key && dragOver?.key === m.col.key ? 'bg-[color:var(--detail-pill-bg,#EBF5FF)]' : menuCol?.key === m.col.key ? 'bg-[color:var(--detail-segment-active-bg,#F1F5F9)]' : 'bg-[color:var(--page-background-color,#fff)]'}`}
                           >
                             <GripVertical size={12} className="pointer-events-none absolute left-[3px] top-1/2 -translate-y-1/2 text-[color:var(--detail-text-faint,#9CA3AF)] opacity-0 transition-opacity group-hover/gh:opacity-100" />
                             <span className={`flex items-center gap-0.5 overflow-hidden ${m.col.align === 'right' ? 'justify-end' : m.col.align === 'center' ? 'justify-center' : ''}`}>
@@ -5029,12 +5029,12 @@ export function TicketTable({
                             </span>
                           </th>
                         ) : (
-                          <th key="__ph" data-ph-col className="sticky top-[calc(var(--tb,0px)+48px)] z-20 shadow-[inset_0_-1px_0_#E5E7EB,0_2px_4px_rgba(16,24,40,0.06)] whitespace-nowrap bg-[color:var(--page-background-color,#fff)] px-4 py-1.5 text-left text-[11px] font-medium italic text-[color:var(--detail-text-faint,#94A3B8)]">
+                          <th key="__ph" data-ph-col className="sticky top-[calc(var(--tb,0px)+48px)] z-20 shadow-[inset_0_-1px_0_var(--detail-border-soft,#E5E7EB),0_2px_4px_rgba(16,24,40,0.06)] whitespace-nowrap bg-[color:var(--page-background-color,#fff)] px-4 py-1.5 text-left text-[11px] font-medium italic text-[color:var(--detail-text-faint,#94A3B8)]">
                             New column
                           </th>
                         ),
                       )}
-                      <th className="sticky top-[calc(var(--tb,0px)+48px)] z-20 shadow-[inset_0_-1px_0_#E5E7EB,0_2px_4px_rgba(16,24,40,0.06)] bg-[color:var(--page-background-color,#fff)]" />
+                      <th className="sticky top-[calc(var(--tb,0px)+48px)] z-20 shadow-[inset_0_-1px_0_var(--detail-border-soft,#E5E7EB),0_2px_4px_rgba(16,24,40,0.06)] bg-[color:var(--page-background-color,#fff)]" />
                     </tr>
                   </thead>
                   <tbody>{g.slice.map((t) => renderTicketRow(t))}</tbody>
@@ -5055,7 +5055,7 @@ export function TicketTable({
                         <select
                           value={groupPageSize}
                           onChange={(e) => { setGroupPageSize(Number(e.target.value)); setGroupPages({}); }}
-                          className="app-select h-8 cursor-pointer rounded border border-transparent bg-[color:var(--detail-surface,#F7F9FB)] pl-2.5 text-[12px] font-medium text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--detail-segment-active-bg,#F1F5F9)] focus:border-[color:var(--detail-accent,#3D8BD0)] focus:outline-none focus:ring-1 focus:ring-[color:var(--detail-accent,#3D8BD0)]"
+                          className="app-select h-8 cursor-pointer rounded border border-transparent bg-[color:var(--detail-surface,#F7F9FB)] pl-2.5 text-[12px] font-medium text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--detail-segment-active-bg,#F1F5F9)] focus:border-[color:var(--focus-color,#3D8BD0)] focus:outline-none focus:ring-1 focus:ring-[color:var(--focus-color,#3D8BD0)]"
                         >
                           {[5, 10, 15, 25].map((n) => (
                             <option key={n} value={n}>{n}</option>
@@ -5158,7 +5158,7 @@ export function TicketTable({
                   onChange={(e) => setPhQ(e.target.value)}
                   onKeyDown={(e) => { if (e.key === 'Escape') setInsertAt(null); }}
                   placeholder="Search columns..."
-                  className="w-full rounded border border-[color:var(--field-border-color,#E5E7EB)] bg-[color:var(--detail-surface,#F9FAFB)] py-2 pl-9 pr-3 text-[13px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:border-transparent focus:outline-none focus:ring-2 focus:ring-[color:var(--detail-accent,#3D8BD0)]"
+                  className="w-full rounded border border-[color:var(--field-border-color,#E5E7EB)] bg-[color:var(--detail-surface,#F9FAFB)] py-2 pl-9 pr-3 text-[13px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:border-transparent focus:outline-none focus:ring-2 focus:ring-[color:var(--focus-color,#3D8BD0)]"
                 />
               </div>
             </div>
@@ -5233,7 +5233,7 @@ export function TicketTable({
             <div className="mt-4 flex justify-end gap-2">
               <button
                 onClick={() => setConfirmDel(null)}
-                className="h-8 rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-3 text-[13px] font-medium text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]"
+                className="h-8 rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-3 text-[13px] font-medium text-[color:var(--default-button-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]"
               >
                 Cancel
               </button>
@@ -5358,7 +5358,7 @@ export function TicketPeekCard({
             {/* Corner avatar, calendar-card style — name lives in its tooltip. */}
             <Tooltip delayDuration={200}>
               <TooltipTrigger asChild>
-                <span className={`flex size-5 flex-shrink-0 items-center justify-center rounded text-[9px] font-semibold text-[color:var(--on-fill,#fff)] ${t.assignedTo.name ? 'bg-[color:var(--blue-60-fill,#3D8BD0)]' : 'bg-[color:var(--neutral-light,#9CA3AF)]'}`}>
+                <span className={`flex size-5 flex-shrink-0 items-center justify-center rounded text-[9px] font-semibold text-[color:var(--on-fill,#fff)] ${t.assignedTo.name ? 'bg-[color:var(--avatar-technician-bg,#3D8BD0)]' : 'bg-[color:var(--neutral-light,#9CA3AF)]'}`}>
                   {t.assignedTo.initials || 'UA'}
                 </span>
               </TooltipTrigger>

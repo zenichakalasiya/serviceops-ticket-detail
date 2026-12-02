@@ -73,7 +73,7 @@ function NotesTab() {
       : [{ id: Date.now(), name, text, author: 'You', initials: 'YO', color: 'var(--detail-accent,#3D8BD0)', time: 'Just now' }, ...prev]));
     setForm(null);
   };
-  const input = 'w-full rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-3 text-[13px] text-[color:var(--detail-text,#364658)] outline-none placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:border-[color:var(--detail-accent,#3D8BD0)]';
+  const input = 'w-full rounded border border-[color:var(--field-border-color,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-3 text-[13px] text-[color:var(--detail-text,#364658)] outline-none placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:border-[color:var(--focus-color,#3D8BD0)]';
   return (
     <div className="px-6 py-4">
       <div className="mb-3 flex items-center justify-between">
@@ -89,7 +89,7 @@ function NotesTab() {
           <input autoFocus value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} placeholder="Note name" className={`${input} h-8`} />
           <textarea value={form.text} onChange={(e) => setForm({ ...form, text: e.target.value })} placeholder="Write the note" rows={3} className={`${input} resize-none py-2`} />
           <div className="flex justify-end gap-2">
-            <button type="button" onClick={() => setForm(null)} className="h-8 rounded border border-[color:var(--detail-border,#DFE5ED)] px-3 text-[13px] text-[color:var(--detail-text,#364658)] hover:bg-[color:var(--detail-surface,#F9FAFB)]">Cancel</button>
+            <button type="button" onClick={() => setForm(null)} className="h-8 rounded border border-[color:var(--default-button-border,#DFE5ED)] px-3 text-[13px] text-[color:var(--default-button-text,#364658)] hover:bg-[color:var(--detail-surface,#F9FAFB)]">Cancel</button>
             <button type="button" disabled={!form.name.trim() || !form.text.trim()} onClick={save} className="h-8 rounded bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] px-3 text-[13px] font-medium text-[color:var(--on-fill,#fff)] hover:bg-[color:var(--primary-button-hover-bg,#3478B5)] hover:[--on-fill:var(--primary-button-text,#fff)] disabled:opacity-50">{form.id != null ? 'Update' : 'Add'}</button>
           </div>
         </div>
@@ -258,7 +258,7 @@ export function ComplianceEndpointDrawer({
       <div className={`fixed right-0 top-0 z-50 flex h-screen flex-col bg-[color:var(--page-background-color,#fff)] shadow-2xl ${full ? '' : 'border-l border-[color:var(--detail-border,#e5e7eb)]'}`} style={{ width: full ? '100vw' : 1080 }} data-drawer>
         <div className="flex items-center border-b border-[color:var(--detail-border,#e5e7eb)] bg-[color:var(--detail-surface,#f9fafb)]">
           <DrawerTabStrip items={tabs} activeId={activeAssetId} onSelect={(id) => onTabChange?.(id)} onClose={(id) => onCloseTab?.(id)} />
-          <button onClick={() => onStackMinimizedChange?.(true)} className="border-l border-[color:var(--detail-border,#e5e7eb)] p-2 hover:bg-[color:var(--neutral-lighter,#e5e7eb)]" title="Minimize">
+          <button onClick={() => onStackMinimizedChange?.(true)} className="border-l border-[color:var(--default-button-border,#e5e7eb)] p-2 hover:bg-[color:var(--neutral-lighter,#e5e7eb)]" title="Minimize">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 12h14" stroke="#364658" strokeWidth="2" strokeLinecap="round" /></svg>
           </button>
           <button onClick={toggleFull} className="p-2 hover:bg-[color:var(--neutral-lighter,#e5e7eb)]" title={full ? 'Switch to small view' : 'Switch to full view'}>
@@ -303,7 +303,7 @@ export function ComplianceEndpointDrawer({
                   key={id}
                   type="button"
                   onClick={() => setTab(id)}
-                  className={`-mb-px whitespace-nowrap border-b-2 px-2 py-3 text-[14px] font-medium transition-colors ${tab === id ? 'border-[color:var(--detail-accent,#3D8BD0)] text-[color:var(--detail-accent,#3D8BD0)]' : 'border-transparent text-[color:var(--detail-text-secondary,#6b7280)] hover:border-[color:var(--detail-border,#CBD5E1)] hover:bg-[color:var(--detail-surface,#F5F7FA)]'}`}
+                  className={`-mb-px whitespace-nowrap border-b-2 px-2 py-3 text-[14px] font-medium transition-colors ${tab === id ? 'border-[color:var(--tab-active-color,#3D8BD0)] text-[color:var(--tab-active-color,#3D8BD0)]' : 'border-transparent text-[color:var(--tab-inactive-color,#6b7280)] hover:border-[color:var(--default-button-border,#CBD5E1)] hover:bg-[color:var(--detail-surface,#F5F7FA)]'}`}
                 >
                   {label}
                   {id === 'policies' && <span className="ml-1.5 rounded-full bg-[color:var(--detail-pill-bg,#EBF5FF)] px-1.5 text-[11px] font-semibold text-[color:var(--detail-accent,#3D8BD0)]">{mine.length}</span>}

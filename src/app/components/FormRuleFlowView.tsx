@@ -97,7 +97,7 @@ export function FormRuleFlowView({
       type="button"
       data-flow={id}
       onClick={() => setOpen(panel)}
-      className={`relative z-[1] w-[230px] rounded-lg border bg-[color:var(--page-background-color,#fff)] p-3 text-left shadow-[0_1px_2px_rgba(15,23,42,0.06)] transition-all hover:shadow-md ${open === panel ? 'border-[color:var(--detail-accent,#3D8BD0)] ring-1 ring-[color:var(--detail-accent,#3D8BD0)]' : 'border-[color:var(--detail-border,#DFE5ED)]'} ${extra}`}
+      className={`relative z-[1] w-[230px] rounded-lg border bg-[color:var(--page-background-color,#fff)] p-3 text-left shadow-[0_1px_2px_rgba(15,23,42,0.06)] transition-all hover:shadow-md ${open === panel ? 'border-[color:var(--detail-accent,#3D8BD0)] ring-1 ring-[color:var(--detail-accent,#3D8BD0)]' : 'border-[color:var(--default-button-border,#DFE5ED)]'} ${extra}`}
     >
       <div className="mb-1.5 flex items-center gap-1.5">
         <span className="flex size-5 items-center justify-center rounded-full" style={{ backgroundColor: `color-mix(in srgb, ${tone} 10%, transparent)`, color: tone }}>{icon}</span>
@@ -109,7 +109,7 @@ export function FormRuleFlowView({
 
   const addNode = (id: string, text: string, panel: Panel) => (
     <button type="button" data-flow={id} onClick={() => setOpen(panel)}
-      className="relative z-[1] flex w-[230px] items-center justify-center gap-1 rounded-lg border border-dashed border-[color:var(--detail-border,#CBD5E1)] bg-[color:var(--page-background-color,#fff)]/60 py-2.5 text-[12px] font-medium text-[color:var(--detail-text-muted,#7B8FA5)] transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)] hover:text-[color:var(--detail-accent,#3D8BD0)]">
+      className="relative z-[1] flex w-[230px] items-center justify-center gap-1 rounded-lg border border-dashed border-[color:var(--default-button-border,#CBD5E1)] bg-[color:var(--page-background-color,#fff)]/60 py-2.5 text-[12px] font-medium text-[color:var(--detail-text-muted,#7B8FA5)] transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)] hover:text-[color:var(--detail-accent,#3D8BD0)]">
       <Plus size={13} /> {text}
     </button>
   );

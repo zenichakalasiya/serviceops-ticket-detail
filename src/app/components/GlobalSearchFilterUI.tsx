@@ -71,9 +71,9 @@ function ValuePicker({ group, field, values, hits, onChange, onClose }: {
         <div className="mt-1 border-t border-[color:var(--detail-border-soft,#F0F2F5)] px-2.5 pb-1 pt-2">
           <div className="mb-1.5 text-[11px] font-semibold uppercase tracking-wide text-[color:var(--detail-text-faint,#9CA3AF)]">Custom range</div>
           <div className="flex items-center gap-1.5">
-            <input type="date" value={customFrom} onChange={(e) => setCustomFrom(e.target.value)} className="h-8 min-w-0 flex-1 rounded border border-[color:var(--detail-border,#DFE5ED)] px-2 text-[12px] text-[color:var(--detail-text,#364658)] focus:border-[color:var(--detail-accent,#3D8BD0)] focus:outline-none" />
+            <input type="date" value={customFrom} onChange={(e) => setCustomFrom(e.target.value)} className="h-8 min-w-0 flex-1 rounded border border-[color:var(--field-border-color,#DFE5ED)] px-2 text-[12px] text-[color:var(--detail-text,#364658)] focus:border-[color:var(--focus-color,#3D8BD0)] focus:outline-none" />
             <span className="text-[12px] text-[color:var(--detail-text-faint,#9CA3AF)]">to</span>
-            <input type="date" value={customTo} onChange={(e) => setCustomTo(e.target.value)} className="h-8 min-w-0 flex-1 rounded border border-[color:var(--detail-border,#DFE5ED)] px-2 text-[12px] text-[color:var(--detail-text,#364658)] focus:border-[color:var(--detail-accent,#3D8BD0)] focus:outline-none" />
+            <input type="date" value={customTo} onChange={(e) => setCustomTo(e.target.value)} className="h-8 min-w-0 flex-1 rounded border border-[color:var(--field-border-color,#DFE5ED)] px-2 text-[12px] text-[color:var(--detail-text,#364658)] focus:border-[color:var(--focus-color,#3D8BD0)] focus:outline-none" />
           </div>
           <button
             disabled={!customFrom && !customTo}
@@ -99,7 +99,7 @@ function ValuePicker({ group, field, values, hits, onChange, onClose }: {
           onChange={(e) => setQ(e.target.value)}
           onKeyDown={(e) => { if (e.key === 'Enter' && q.trim()) { onChange([q.trim()]); onClose(); } }}
           placeholder={`${field.label} contains…`}
-          className="h-8 w-full rounded border border-[color:var(--detail-border,#DFE5ED)] px-2.5 text-[13px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:border-[color:var(--detail-accent,#3D8BD0)] focus:outline-none"
+          className="h-8 w-full rounded border border-[color:var(--field-border-color,#DFE5ED)] px-2.5 text-[13px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:border-[color:var(--focus-color,#3D8BD0)] focus:outline-none"
         />
         <button
           disabled={!q.trim()}
@@ -126,7 +126,7 @@ function ValuePicker({ group, field, values, hits, onChange, onClose }: {
               value={q}
               onChange={(e) => setQ(e.target.value)}
               placeholder={field.kind === 'person' ? 'Search people…' : 'Search…'}
-              className="h-7 w-full rounded border border-[color:var(--detail-border,#DFE5ED)] pl-7 pr-2 text-[12px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:border-[color:var(--detail-accent,#3D8BD0)] focus:outline-none"
+              className="h-7 w-full rounded border border-[color:var(--field-border-color,#DFE5ED)] pl-7 pr-2 text-[12px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:border-[color:var(--focus-color,#3D8BD0)] focus:outline-none"
             />
           </div>
         </div>
@@ -215,7 +215,7 @@ function Tier2Picker({ group, active, onPick, onClose }: {
             value={q}
             onChange={(e) => setQ(e.target.value)}
             placeholder="Search filters..."
-            className="h-7 w-full rounded border border-[color:var(--detail-border,#DFE5ED)] pl-7 pr-2 text-[12px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:border-[color:var(--detail-accent,#3D8BD0)] focus:outline-none"
+            className="h-7 w-full rounded border border-[color:var(--field-border-color,#DFE5ED)] pl-7 pr-2 text-[12px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:border-[color:var(--focus-color,#3D8BD0)] focus:outline-none"
           />
         </div>
       </div>
@@ -385,7 +385,7 @@ export function GroupFilterBar({ group, filters, hits, expanded, onToggleExpande
         <div className="relative">
           <button
             onClick={() => setShowPicker((v) => !v)}
-            className="flex items-center gap-1 rounded border border-dashed border-[color:var(--detail-border,#CBD5E1)] px-2 py-0.5 text-[12px] text-[color:var(--detail-text-secondary,#64748B)] transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)] hover:text-[color:var(--detail-accent,#3D8BD0)]"
+            className="flex items-center gap-1 rounded border border-dashed border-[color:var(--default-button-border,#CBD5E1)] px-2 py-0.5 text-[12px] text-[color:var(--detail-text-secondary,#64748B)] transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)] hover:text-[color:var(--detail-accent,#3D8BD0)]"
           >
             <Plus size={11} /> Filter
           </button>

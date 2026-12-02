@@ -70,7 +70,7 @@ export function AdminLifecycleSyncModule() {
           <button key={t.id} type="button" onClick={() => setTab(t.id)}
             className={'-mb-px border-b-2 px-2 py-3 text-[14px] transition-colors ' + (tab === t.id
               ? 'border-[color:var(--detail-accent,#3D8BD0)] font-medium text-[color:var(--detail-accent,#3D8BD0)]'
-              : 'border-transparent text-[color:var(--detail-text-secondary,#6b7280)] hover:border-[color:var(--detail-border,#CBD5E1)] hover:bg-[color:var(--detail-surface,#F5F7FA)]')}>{t.label}</button>
+              : 'border-transparent text-[color:var(--detail-text-secondary,#6b7280)] hover:border-[color:var(--default-button-border,#CBD5E1)] hover:bg-[color:var(--detail-surface,#F5F7FA)]')}>{t.label}</button>
         ))}
       </div>
       {/* Both stay mounted so switching tabs never drops saved credentials or an unsaved schedule. */}
@@ -182,7 +182,7 @@ function VendorCard({ v, connected, onCredentials }: { v: Vendor; connected: boo
       </div>
       {v.needsCredentials && !waiting && (
         <button type="button" onClick={onCredentials} title="Edit credentials" aria-label="Edit credentials"
-          className="flex size-8 flex-shrink-0 items-center justify-center rounded border border-[color:var(--detail-border,#DFE5ED)] text-[color:var(--detail-text-secondary,#64748B)] transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)] hover:text-[color:var(--detail-accent,#3D8BD0)]"><KeyRound size={15} /></button>
+          className="flex size-8 flex-shrink-0 items-center justify-center rounded border border-[color:var(--default-button-border,#DFE5ED)] text-[color:var(--detail-text-secondary,#64748B)] transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)] hover:text-[color:var(--detail-accent,#3D8BD0)]"><KeyRound size={15} /></button>
       )}
     </div>
   );
@@ -252,7 +252,7 @@ function CredentialsPanel({ vendor, initialId, onClose, onSave }: { vendor: Vend
           </div>
         </div>
         <div className="flex items-center justify-end gap-2 border-t border-[color:var(--detail-border,#E5E7EB)] px-5 py-3">
-          <button type="button" onClick={onClose} className="h-9 rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-4 text-[13px] font-medium text-[color:var(--detail-text,#364658)] hover:bg-[color:var(--detail-surface,#F9FAFB)]">Cancel</button>
+          <button type="button" onClick={onClose} className="h-9 rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-4 text-[13px] font-medium text-[color:var(--default-button-text,#364658)] hover:bg-[color:var(--detail-surface,#F9FAFB)]">Cancel</button>
           <button type="button" onClick={save} disabled={saving}
             className="inline-flex h-9 items-center gap-1.5 rounded bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] px-4 text-[13px] font-medium text-[color:var(--on-fill,#fff)] hover:bg-[color:var(--primary-button-hover-bg,#2d6ca0)] hover:[--on-fill:var(--primary-button-text,#fff)] disabled:opacity-70">
             {saving && <Loader2 size={14} className="animate-spin" />} {saving ? 'Connecting…' : 'Save & connect'}
@@ -329,7 +329,7 @@ function EoslTab() {
         )}
         <div className="flex items-center justify-end gap-2 border-t border-[color:var(--detail-border-soft,#EEF2F6)] px-5 py-3">
           <button type="button" onClick={() => toast.success('EOSL sync started')}
-            className="inline-flex h-8 items-center gap-1.5 rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-3 text-[13px] font-medium text-[color:var(--detail-text,#364658)] hover:bg-[color:var(--detail-surface,#F9FAFB)]"><RefreshCw size={14} /> Sync now</button>
+            className="inline-flex h-8 items-center gap-1.5 rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-3 text-[13px] font-medium text-[color:var(--default-button-text,#364658)] hover:bg-[color:var(--detail-surface,#F9FAFB)]"><RefreshCw size={14} /> Sync now</button>
           <button type="button" disabled={!dirty} onClick={() => { setDirty(false); toast.success('EOSL sync schedule saved'); }}
             className="h-8 rounded bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] px-3.5 text-[13px] font-medium text-[color:var(--on-fill,#fff)] hover:bg-[color:var(--primary-button-hover-bg,#2d6ca0)] hover:[--on-fill:var(--primary-button-text,#fff)] disabled:opacity-50">Save</button>
         </div>

@@ -138,7 +138,7 @@ export function DateTimePickerPopup({
             type="time"
             value={`${pad(sel.getHours())}:${pad(sel.getMinutes())}`}
             onChange={(e) => { const [h, m] = e.target.value.split(':').map(Number); const d = new Date(sel); d.setHours(h || 0, m || 0); setSel(d); }}
-            className="border border-[color:var(--detail-border,#DFE5ED)] rounded px-3 py-1.5 text-[13px] text-[color:var(--detail-text,#364658)] outline-none focus:border-[color:var(--detail-accent,#3D8BD0)]"
+            className="border border-[color:var(--field-border-color,#DFE5ED)] rounded px-3 py-1.5 text-[13px] text-[color:var(--detail-text,#364658)] outline-none focus:border-[color:var(--focus-color,#3D8BD0)]"
           />
         </div>
       )}

@@ -56,12 +56,12 @@ const Dash = () => <span className="text-[12px] text-[color:var(--detail-text-fa
 const BUCKETS: CompatStatus[] = ['Compatible', 'Incompatible'];
 
 const COMPAT_TONE: Record<CompatStatus, { fg: string; bg: string }> = {
-  Compatible: { fg: 'var(--green-60,#22A06B)', bg: 'var(--detail-tag-success-bg,#ECFDF3)' },
+  Compatible: { fg: 'var(--detail-tag-success-text,#22A06B)', bg: 'var(--detail-tag-success-bg,#ECFDF3)' },
   Incompatible: { fg: 'var(--detail-tag-danger-text,#DC2626)', bg: 'var(--detail-tag-danger-bg,#FEF3F2)' },
 };
 
 const btnPrimary = 'inline-flex h-8 items-center gap-1.5 rounded bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] px-3.5 text-[13px] font-medium text-[color:var(--on-fill,#fff)] transition-colors hover:bg-[color:var(--primary-button-hover-bg,#2d6ca0)] hover:[--on-fill:var(--primary-button-text,#fff)]';
-const btnSecondary = 'inline-flex h-8 items-center gap-1.5 rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-3.5 text-[13px] font-medium text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]';
+const btnSecondary = 'inline-flex h-8 items-center gap-1.5 rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-3.5 text-[13px] font-medium text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]';
 
 /* The ISO itself — one card covering every state an upload passes through.
  *
@@ -178,7 +178,7 @@ function IsoFileCard({ image, status, job, latestAttempt, onStart, onHistory, on
                   <button
                     onClick={() => { setFile(null); setError(null); }}
                     title="Remove file"
-                    className="flex size-8 flex-shrink-0 items-center justify-center rounded text-[color:var(--red-60,#EF4444)] transition-colors hover:bg-[color:var(--detail-tag-danger-bg,#FEF3F2)]"
+                    className="flex size-8 flex-shrink-0 items-center justify-center rounded text-[color:var(--detail-tag-danger-text,#EF4444)] transition-colors hover:bg-[color:var(--detail-tag-danger-bg,#FEF3F2)]"
                   ><Trash2 size={15} /></button>
                 </div>
                 <div className="mt-4 flex flex-wrap items-center gap-2">
@@ -238,7 +238,7 @@ function IsoFileCard({ image, status, job, latestAttempt, onStart, onHistory, on
           /* ── Landed ── */
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex min-w-0 items-center gap-3">
-              <span className="flex size-9 flex-shrink-0 items-center justify-center rounded bg-[color:var(--detail-tag-success-bg,#ECFDF3)] text-[color:var(--green-60,#22A06B)]"><CheckCircle2 size={18} /></span>
+              <span className="flex size-9 flex-shrink-0 items-center justify-center rounded bg-[color:var(--detail-tag-success-bg,#ECFDF3)] text-[color:var(--detail-tag-success-text,#22A06B)]"><CheckCircle2 size={18} /></span>
               <div className="min-w-0">
                 <div className="truncate text-[13px] font-medium text-[color:var(--detail-text,#364658)]" title={image.fileName}>{image.fileName}</div>
                 <div className="mt-0.5 text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">
@@ -251,7 +251,7 @@ function IsoFileCard({ image, status, job, latestAttempt, onStart, onHistory, on
             <button
               onClick={onDelete}
               title="Delete ISO"
-              className="flex size-8 flex-shrink-0 items-center justify-center rounded text-[color:var(--red-60,#EF4444)] transition-colors hover:bg-[color:var(--detail-tag-danger-bg,#FEF3F2)]"
+              className="flex size-8 flex-shrink-0 items-center justify-center rounded text-[color:var(--detail-tag-danger-text,#EF4444)] transition-colors hover:bg-[color:var(--detail-tag-danger-bg,#FEF3F2)]"
             ><Trash2 size={16} /></button>
           </div>
         ) : (
@@ -398,7 +398,7 @@ export function AdminOsUpgradeDetail({ image, status, onBack, job, latestAttempt
               key={id}
               onClick={() => setTab(id)}
               className={`whitespace-nowrap border-b-2 px-2 py-3 text-[14px] font-medium transition-colors ${
-                tab === id ? 'border-[color:var(--detail-accent,#3D8BD0)] text-[color:var(--detail-accent,#3D8BD0)]' : 'border-transparent text-[color:var(--detail-text-secondary,#6b7280)] hover:border-[color:var(--detail-border,#CBD5E1)] hover:text-[color:var(--detail-text,#364658)]'
+                tab === id ? 'border-[color:var(--detail-accent,#3D8BD0)] text-[color:var(--detail-accent,#3D8BD0)]' : 'border-transparent text-[color:var(--detail-text-secondary,#6b7280)] hover:border-[color:var(--default-button-border,#CBD5E1)] hover:text-[color:var(--detail-text,#364658)]'
               }`}
             >{label}</button>
           ))}
@@ -498,7 +498,7 @@ export function AdminOsUpgradeDetail({ image, status, onBack, job, latestAttempt
                   key={b}
                   onClick={() => setBucket(b)}
                   className={`inline-flex items-center gap-1.5 rounded border px-2.5 py-1.5 text-[13px] font-medium transition-colors ${
-                    bucket === b ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--detail-pill-bg,#EBF5FF)] text-[color:var(--detail-accent,#3D8BD0)]' : 'border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text,#364658)] hover:border-[color:var(--detail-accent,#3D8BD0)] hover:bg-[color:var(--detail-surface,#F5F7FA)]'
+                    bucket === b ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--detail-pill-bg,#EBF5FF)] text-[color:var(--detail-accent,#3D8BD0)]' : 'border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--default-button-text,#364658)] hover:border-[color:var(--detail-accent,#3D8BD0)] hover:bg-[color:var(--detail-surface,#F5F7FA)]'
                   }`}
                 >
                   {b}
@@ -515,7 +515,7 @@ export function AdminOsUpgradeDetail({ image, status, onBack, job, latestAttempt
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Select field to search..."
-                className="h-8 w-full rounded border border-[color:var(--detail-border,#d1d5db)] bg-[color:var(--page-background-color,#fff)] pl-3 pr-10 text-[13px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9ca3af)] focus:border-[color:var(--detail-accent,#3D8BD0)] focus:outline-none focus:ring-1 focus:ring-[color:var(--detail-accent,#3D8BD0)]"
+                className="h-8 w-full rounded border border-[color:var(--field-border-color,#d1d5db)] bg-[color:var(--page-background-color,#fff)] pl-3 pr-10 text-[13px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9ca3af)] focus:border-[color:var(--focus-color,#3D8BD0)] focus:outline-none focus:ring-1 focus:ring-[color:var(--focus-color,#3D8BD0)]"
               />
               {search ? (
                 <button onClick={() => setSearch('')} className="absolute right-3 top-1/2 -translate-y-1/2 text-[color:var(--detail-text-faint,#9ca3af)] hover:text-[color:var(--detail-text,#364658)]"><X size={16} /></button>

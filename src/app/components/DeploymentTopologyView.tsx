@@ -712,7 +712,7 @@ function TopoNodeCard({ data }: NodeProps) {
       {d.hasKids && (
         <button
           onClick={(e) => { e.stopPropagation(); d.onToggle?.(d.id); }}
-          className={`absolute ${(d as any).orient === 'vertical' ? '-bottom-2.5 left-1/2 -translate-x-1/2' : '-right-2.5 top-1/2 -translate-y-1/2'} flex size-5 items-center justify-center rounded-full border text-[9px] font-semibold shadow-sm transition-colors ${d.collapsed ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] text-[color:var(--on-fill,#fff)] hover:bg-[color:var(--primary-button-hover-bg,#2d6ca0)] hover:[--on-fill:var(--primary-button-text,#fff)]' : 'border-[color:var(--detail-border,#CBD5E1)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text-secondary,#64748B)] hover:border-[color:var(--detail-accent,#3D8BD0)] hover:text-[color:var(--detail-accent,#3D8BD0)]'}`}
+          className={`absolute ${(d as any).orient === 'vertical' ? '-bottom-2.5 left-1/2 -translate-x-1/2' : '-right-2.5 top-1/2 -translate-y-1/2'} flex size-5 items-center justify-center rounded-full border text-[9px] font-semibold shadow-sm transition-colors ${d.collapsed ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] text-[color:var(--on-fill,#fff)] hover:bg-[color:var(--primary-button-hover-bg,#2d6ca0)] hover:[--on-fill:var(--primary-button-text,#fff)]' : 'border-[color:var(--default-button-border,#CBD5E1)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text-secondary,#64748B)] hover:border-[color:var(--detail-accent,#3D8BD0)] hover:text-[color:var(--detail-accent,#3D8BD0)]'}`}
         >
           {d.collapsed ? d.hiddenCount : <Minus size={10} />}
         </button>
@@ -949,7 +949,7 @@ function GroupEndpointsPanel({ groups, initialGroup, onClose }: { groups: TopoNo
               <button
                 key={k}
                 onClick={() => setStatusFilter(k)}
-                className={`inline-flex items-center gap-1.5 rounded border px-2.5 py-1.5 text-[13px] font-medium transition-colors ${statusFilter === k ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--detail-pill-bg,#EBF5FF)] text-[color:var(--detail-accent,#3D8BD0)]' : 'border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text,#364658)] hover:border-[color:var(--detail-accent,#3D8BD0)] hover:bg-[color:var(--detail-surface,#F5F7FA)]'}`}
+                className={`inline-flex items-center gap-1.5 rounded border px-2.5 py-1.5 text-[13px] font-medium transition-colors ${statusFilter === k ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--detail-pill-bg,#EBF5FF)] text-[color:var(--detail-accent,#3D8BD0)]' : 'border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--default-button-text,#364658)] hover:border-[color:var(--detail-accent,#3D8BD0)] hover:bg-[color:var(--detail-surface,#F5F7FA)]'}`}
               >
                 {k}
                 {k !== 'All' && (
@@ -1027,7 +1027,7 @@ function GroupEndpointsPanel({ groups, initialGroup, onClose }: { groups: TopoNo
 
 function Kbd({ children }: { children: React.ReactNode }) {
   return (
-    <kbd className="inline-flex h-[20px] min-w-[20px] items-center justify-center rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--detail-surface,#F8FAFC)] px-1.5 text-[10px] font-semibold text-[color:var(--detail-text,#364658)] shadow-[0_1px_0_#DFE5ED]">
+    <kbd className="inline-flex h-[20px] min-w-[20px] items-center justify-center rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--detail-surface,#F8FAFC)] px-1.5 text-[10px] font-semibold text-[color:var(--detail-text,#364658)] shadow-[0_1px_0_var(--detail-border-soft,#DFE5ED)]">
       {children}
     </kbd>
   );
@@ -1051,7 +1051,7 @@ function CanvasControls({ onReset, orient, onOrientChange, fullscreen, onToggleF
   };
   // Same d-pad recipe as the CMDB Dependency Map: free-standing size-7 rounded-md buttons,
   // Up on top and a Left · Down · Right row, each with a Radix tooltip.
-  const padBtn = 'inline-flex items-center justify-center size-7 rounded-md border border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)] shadow-sm text-[color:var(--detail-text-secondary,#6B7280)] hover:bg-[color:var(--detail-surface,#F5F7FA)] transition-colors';
+  const padBtn = 'inline-flex items-center justify-center size-7 rounded-md border border-[color:var(--default-button-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)] shadow-sm text-[color:var(--detail-text-secondary,#6B7280)] hover:bg-[color:var(--detail-surface,#F5F7FA)] transition-colors';
   const card = 'flex flex-col overflow-hidden rounded-lg border border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)] shadow-sm';
   const [showKeys, setShowKeys] = useState(false);
 
@@ -1106,7 +1106,7 @@ function CanvasControls({ onReset, orient, onOrientChange, fullscreen, onToggleF
             </TooltipTrigger>
             <TooltipContent side="left">Keyboard shortcuts</TooltipContent>
           </Tooltip>
-          <Tooltip><TooltipTrigger asChild><button onClick={() => rf.fitView({ padding: 0.25, duration: 300 })} className={`${btn} border-t border-[color:var(--detail-border,#E5E7EB)]`}><Maximize size={13} /></button></TooltipTrigger><TooltipContent side="left">Fit &amp; center</TooltipContent></Tooltip>
+          <Tooltip><TooltipTrigger asChild><button onClick={() => rf.fitView({ padding: 0.25, duration: 300 })} className={`${btn} border-t border-[color:var(--default-button-border,#E5E7EB)]`}><Maximize size={13} /></button></TooltipTrigger><TooltipContent side="left">Fit &amp; center</TooltipContent></Tooltip>
         </div>
         {/* Keyboard shortcuts popup */}
         {showKeys && (
@@ -1137,7 +1137,7 @@ function CanvasControls({ onReset, orient, onOrientChange, fullscreen, onToggleF
         )}
         <div className={card}>
           <Tooltip><TooltipTrigger asChild><button onClick={() => rf.zoomIn({ duration: 150 })} className={btn}><Plus size={14} /></button></TooltipTrigger><TooltipContent side="left">Zoom in</TooltipContent></Tooltip>
-          <Tooltip><TooltipTrigger asChild><button onClick={() => rf.zoomOut({ duration: 150 })} className={`${btn} border-t border-[color:var(--detail-border,#E5E7EB)]`}><Minus size={14} /></button></TooltipTrigger><TooltipContent side="left">Zoom out</TooltipContent></Tooltip>
+          <Tooltip><TooltipTrigger asChild><button onClick={() => rf.zoomOut({ duration: 150 })} className={`${btn} border-t border-[color:var(--default-button-border,#E5E7EB)]`}><Minus size={14} /></button></TooltipTrigger><TooltipContent side="left">Zoom out</TooltipContent></Tooltip>
         </div>
         {/* Reset + flow-direction TOGGLE share one card. The toggle shows the orientation you'd
             SWITCH TO (not the current one); clicking flips the layout and the icon. */}
@@ -1145,7 +1145,7 @@ function CanvasControls({ onReset, orient, onOrientChange, fullscreen, onToggleF
           <Tooltip><TooltipTrigger asChild><button onClick={onReset} className={btn}><RotateCcw size={13} /></button></TooltipTrigger><TooltipContent side="left">Reset view</TooltipContent></Tooltip>
           <Tooltip>
             <TooltipTrigger asChild>
-              <button onClick={() => onOrientChange(orient === 'horizontal' ? 'vertical' : 'horizontal')} className={`${btn} border-t border-[color:var(--detail-border,#E5E7EB)]`}>
+              <button onClick={() => onOrientChange(orient === 'horizontal' ? 'vertical' : 'horizontal')} className={`${btn} border-t border-[color:var(--default-button-border,#E5E7EB)]`}>
                 {orient === 'horizontal' ? <MoveVertical size={14} /> : <MoveHorizontal size={14} />}
               </button>
             </TooltipTrigger>
@@ -1339,7 +1339,7 @@ export function DeploymentTopologyView({ search = '', statusFilter = [], patchFi
         <div className="relative flex-shrink-0">
           <button
             onClick={() => setShowScenarioMenu((v) => !v)}
-            className="inline-flex items-center gap-1.5 rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-2.5 py-1.5 text-[13px] font-medium text-[color:var(--detail-text,#364658)] transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)] hover:bg-[color:var(--detail-surface,#F5F7FA)]"
+            className="inline-flex items-center gap-1.5 rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-2.5 py-1.5 text-[13px] font-medium text-[color:var(--default-button-text,#364658)] transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)] hover:bg-[color:var(--detail-surface,#F5F7FA)]"
           >
             <span className="text-[11px] uppercase tracking-wide text-[color:var(--detail-text-muted,#7B8FA5)]">Scenario</span>
             {scenario.label}
@@ -1444,7 +1444,7 @@ export function DeploymentTopologyView({ search = '', statusFilter = [], patchFi
               <TooltipTrigger asChild>
                 <button
                   onClick={() => setShowLegend((v) => !v)}
-                  className={`flex size-8 items-center justify-center rounded border shadow-sm transition-colors ${showLegend ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] text-[color:var(--on-fill,#fff)]' : 'border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text-secondary,#6B7280)] hover:bg-[color:var(--detail-surface,#F5F7FA)]'}`}
+                  className={`flex size-8 items-center justify-center rounded border shadow-sm transition-colors ${showLegend ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] text-[color:var(--on-fill,#fff)]' : 'border-[color:var(--default-button-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text-secondary,#6B7280)] hover:bg-[color:var(--detail-surface,#F5F7FA)]'}`}
                 >
                   <List size={15} />
                 </button>

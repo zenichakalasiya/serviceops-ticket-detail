@@ -159,7 +159,7 @@ export function NotifyPicker({ value, onChange, placeholder = 'Search technician
               <div className="px-4 pb-2">
                 <div className="relative">
                   <input value={sideQ} onChange={(e) => setSideQ(e.target.value)} placeholder="Search selected"
-                    className="h-8 w-full rounded-md border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] pl-3 pr-8 text-[13px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:border-[color:var(--detail-accent,#3D8BD0)] focus:outline-none" />
+                    className="h-8 w-full rounded-md border border-[color:var(--field-border-color,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] pl-3 pr-8 text-[13px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:border-[color:var(--focus-color,#3D8BD0)] focus:outline-none" />
                   <Search size={14} className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-[color:var(--detail-text-faint,#9CA3AF)]" />
                 </div>
               </div>
@@ -195,7 +195,7 @@ export function NotifyPicker({ value, onChange, placeholder = 'Search technician
             <div className="flex-shrink-0 px-4 pb-1 pt-3">
               <div className="relative">
                 <input ref={inRef} value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search" aria-label={placeholder}
-                  className="h-9 w-full rounded-md border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] pl-3 pr-9 text-[13px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:border-[color:var(--detail-accent,#3D8BD0)] focus:outline-none" />
+                  className="h-9 w-full rounded-md border border-[color:var(--field-border-color,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] pl-3 pr-9 text-[13px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:border-[color:var(--focus-color,#3D8BD0)] focus:outline-none" />
                 <Search size={15} className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-[color:var(--detail-text-faint,#9CA3AF)]" />
               </div>
             </div>

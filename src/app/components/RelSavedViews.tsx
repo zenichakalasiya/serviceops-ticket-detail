@@ -130,7 +130,7 @@ export function RelSavedViews({ storageKey, capture, apply, reset }: RelSavedVie
         <TooltipTrigger asChild>
           <button
             onClick={() => setOpen((v) => !v)}
-            className={`inline-flex h-8 items-center gap-1.5 rounded border px-2.5 text-[13px] font-medium transition-colors ${activeView ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--detail-pill-bg,#EAF2FB)] text-[color:var(--detail-accent,#3D8BD0)]' : 'bg-[color:var(--page-background-color,#fff)] border-[color:var(--detail-border,#DFE5ED)] text-[color:var(--detail-text,#364658)] hover:bg-[color:var(--detail-surface,#F5F7FA)] hover:border-[color:var(--detail-accent,#3D8BD0)]'}`}
+            className={`inline-flex h-8 items-center gap-1.5 rounded border px-2.5 text-[13px] font-medium transition-colors ${activeView ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--detail-pill-bg,#EAF2FB)] text-[color:var(--detail-accent,#3D8BD0)]' : 'bg-[color:var(--page-background-color,#fff)] border-[color:var(--default-button-border,#DFE5ED)] text-[color:var(--default-button-text,#364658)] hover:bg-[color:var(--detail-surface,#F5F7FA)] hover:border-[color:var(--detail-accent,#3D8BD0)]'}`}
           >
             <Bookmark size={14} className={activeView ? 'text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text-secondary,#6b7280)]'} />
             <span className="max-w-[140px] truncate">{activeView?.name ?? 'Views'}</span>
@@ -172,7 +172,7 @@ export function RelSavedViews({ storageKey, capture, apply, reset }: RelSavedVie
                       <TooltipTrigger asChild>
                         <button
                           onClick={() => setDefaultId((p) => (p === v.id ? null : v.id))}
-                          className={`flex size-6 flex-shrink-0 items-center justify-center rounded transition-colors ${defaultId === v.id ? 'text-[color:var(--yellow-60,#F59E0B)] hover:bg-[color:var(--detail-tag-warning-bg,#FEF3E2)]' : 'invisible group-hover:visible text-[color:var(--detail-text-muted,#7B8FA5)] hover:text-[color:var(--yellow-60,#F59E0B)] hover:bg-[color:var(--detail-tag-warning-bg,#FEF3E2)]'}`}
+                          className={`flex size-6 flex-shrink-0 items-center justify-center rounded transition-colors ${defaultId === v.id ? 'text-[color:var(--detail-tag-warning-text,#F59E0B)] hover:bg-[color:var(--detail-tag-warning-bg,#FEF3E2)]' : 'invisible group-hover:visible text-[color:var(--detail-text-muted,#7B8FA5)] hover:text-[color:var(--detail-tag-warning-text,#F59E0B)] hover:bg-[color:var(--detail-tag-warning-bg,#FEF3E2)]'}`}
                         >
                           <Star size={13} fill={defaultId === v.id ? 'currentColor' : 'none'} />
                         </button>
@@ -217,7 +217,7 @@ export function RelSavedViews({ storageKey, capture, apply, reset }: RelSavedVie
                     onChange={(e) => setName(e.target.value)}
                     onKeyDown={(e) => { if (e.key === 'Enter') saveCurrent(); }}
                     placeholder="View name..."
-                    className="flex-1 min-w-0 px-2.5 py-1.5 text-[13px] text-[color:var(--detail-text,#364658)] border border-[color:var(--detail-border,#DFE5ED)] rounded placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:outline-none focus:border-[color:var(--detail-accent,#3D8BD0)]"
+                    className="flex-1 min-w-0 px-2.5 py-1.5 text-[13px] text-[color:var(--detail-text,#364658)] border border-[color:var(--field-border-color,#DFE5ED)] rounded placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:outline-none focus:border-[color:var(--focus-color,#3D8BD0)]"
                   />
                   <button
                     onClick={saveCurrent}

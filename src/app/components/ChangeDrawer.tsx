@@ -295,7 +295,7 @@ function CustomGroupBlock({
             value={group.name}
             onChange={(e) => onUpdateName(e.target.value)}
             placeholder="Group name"
-            className="flex-1 min-w-0 text-[14px] font-semibold text-[color:var(--detail-text,#364658)] bg-transparent border-b border-transparent hover:border-[color:var(--detail-border,#DFE5ED)] focus:border-[color:var(--detail-accent,#3D8BD0)] focus:outline-none placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] placeholder:font-normal"
+            className="flex-1 min-w-0 text-[14px] font-semibold text-[color:var(--detail-text,#364658)] bg-transparent border-b border-transparent hover:border-[color:var(--field-border-color,#DFE5ED)] focus:border-[color:var(--focus-color,#3D8BD0)] focus:outline-none placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] placeholder:font-normal"
           />
         </div>
         <button onClick={onRemoveGroup} title="Remove group" className="flex-shrink-0 text-[color:var(--detail-text-muted,#7B8FA5)] hover:text-[color:var(--red-50,#E5484D)] hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)] rounded p-1 transition-colors">
@@ -312,7 +312,7 @@ function CustomGroupBlock({
               value={it.name}
               onChange={(e) => onUpdateItem(it.id, { name: e.target.value })}
               placeholder={`${addLabel} ${i + 1}`}
-              className="flex-1 min-w-0 text-[13px] font-medium text-[color:var(--detail-text,#364658)] bg-transparent border-b border-transparent hover:border-[color:var(--detail-border,#DFE5ED)] focus:border-[color:var(--detail-accent,#3D8BD0)] focus:outline-none placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] placeholder:font-normal"
+              className="flex-1 min-w-0 text-[13px] font-medium text-[color:var(--detail-text,#364658)] bg-transparent border-b border-transparent hover:border-[color:var(--field-border-color,#DFE5ED)] focus:border-[color:var(--focus-color,#3D8BD0)] focus:outline-none placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] placeholder:font-normal"
             />
             <button onClick={() => onRemoveItem(it.id)} className="flex-shrink-0 text-[color:var(--detail-text-muted,#7B8FA5)] hover:text-[color:var(--red-50,#E5484D)] hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)] rounded p-1 transition-colors" title="Remove">
               <XCircle size={15} />
@@ -346,7 +346,7 @@ function CustomGroupBlock({
               value={draft.name}
               onChange={(e) => setDraft((d) => ({ ...d, name: e.target.value }))}
               placeholder={suggestedName}
-              className="w-full px-3 py-2 text-[13px] text-[color:var(--detail-text,#364658)] border border-[color:var(--detail-border,#DFE5ED)] rounded focus:outline-none focus:border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--page-background-color,#fff)] placeholder:text-[color:var(--detail-text-faint,#9CA3AF)]"
+              className="w-full px-3 py-2 text-[13px] text-[color:var(--detail-text,#364658)] border border-[color:var(--field-border-color,#DFE5ED)] rounded focus:outline-none focus:border-[color:var(--focus-color,#3D8BD0)] bg-[color:var(--page-background-color,#fff)] placeholder:text-[color:var(--detail-text-faint,#9CA3AF)]"
             />
           </div>
           <div className={`grid grid-cols-2 ${gridGap}`}>
@@ -359,7 +359,7 @@ function CustomGroupBlock({
               value={draft.description}
               onChange={(e) => setDraft((d) => ({ ...d, description: e.target.value }))}
               placeholder="Description..."
-              className="w-full min-h-[72px] px-3 py-2 text-[13px] text-[color:var(--detail-text,#364658)] border border-[color:var(--detail-border,#DFE5ED)] rounded focus:outline-none focus:border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--page-background-color,#fff)] resize-y placeholder:text-[color:var(--detail-text-faint,#9CA3AF)]"
+              className="w-full min-h-[72px] px-3 py-2 text-[13px] text-[color:var(--detail-text,#364658)] border border-[color:var(--field-border-color,#DFE5ED)] rounded focus:outline-none focus:border-[color:var(--focus-color,#3D8BD0)] bg-[color:var(--page-background-color,#fff)] resize-y placeholder:text-[color:var(--detail-text-faint,#9CA3AF)]"
             />
           </div>
           <div className="mt-4 flex items-center gap-2">
@@ -380,7 +380,7 @@ function CustomGroupBlock({
                   setShowForm(false);
                 }
               }}
-              className="px-3 py-2 bg-[color:var(--page-background-color,#fff)] border border-[color:var(--detail-border,#DFE5ED)] text-[color:var(--detail-text,#364658)] text-[13px] font-medium rounded hover:bg-[color:var(--detail-surface,#F5F7FA)] transition-colors"
+              className="px-3 py-2 bg-[color:var(--page-background-color,#fff)] border border-[color:var(--default-button-border,#DFE5ED)] text-[color:var(--default-button-text,#364658)] text-[13px] font-medium rounded hover:bg-[color:var(--detail-surface,#F5F7FA)] transition-colors"
             >
               Cancel
             </button>
@@ -475,7 +475,7 @@ function DownTimesSection({ drawerWidth, onScheduleEntriesChange }: { drawerWidt
           value={draft.description}
           onChange={(e) => setDraft((d) => ({ ...d, description: e.target.value }))}
           placeholder="Description..."
-          className="w-full min-h-[72px] px-3 py-2 text-[13px] text-[color:var(--detail-text,#364658)] border border-[color:var(--detail-border,#DFE5ED)] rounded focus:outline-none focus:border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--page-background-color,#fff)] resize-y placeholder:text-[color:var(--detail-text-faint,#9CA3AF)]"
+          className="w-full min-h-[72px] px-3 py-2 text-[13px] text-[color:var(--detail-text,#364658)] border border-[color:var(--field-border-color,#DFE5ED)] rounded focus:outline-none focus:border-[color:var(--focus-color,#3D8BD0)] bg-[color:var(--page-background-color,#fff)] resize-y placeholder:text-[color:var(--detail-text-faint,#9CA3AF)]"
         />
       </div>
     </>
@@ -499,7 +499,7 @@ function DownTimesSection({ drawerWidth, onScheduleEntriesChange }: { drawerWidt
         </button>
         <button
           onClick={cancelDownTimeForm}
-          className="px-3 py-2 bg-[color:var(--page-background-color,#fff)] border border-[color:var(--detail-border,#DFE5ED)] text-[color:var(--detail-text,#364658)] text-[13px] font-medium rounded hover:bg-[color:var(--detail-surface,#F5F7FA)] transition-colors"
+          className="px-3 py-2 bg-[color:var(--page-background-color,#fff)] border border-[color:var(--default-button-border,#DFE5ED)] text-[color:var(--default-button-text,#364658)] text-[13px] font-medium rounded hover:bg-[color:var(--detail-surface,#F5F7FA)] transition-colors"
         >
           Cancel
         </button>
@@ -520,7 +520,7 @@ function DownTimesSection({ drawerWidth, onScheduleEntriesChange }: { drawerWidt
   const customButton = (
     <button
       onClick={addCustomGroup}
-      className="px-3 py-2 bg-[color:var(--page-background-color,#fff)] border border-[color:var(--detail-border,#DFE5ED)] text-[color:var(--detail-text,#364658)] text-[13px] font-medium rounded hover:bg-[color:var(--detail-surface,#F5F7FA)] hover:border-[color:var(--detail-accent,#3D8BD0)] transition-colors flex items-center gap-1.5"
+      className="px-3 py-2 bg-[color:var(--page-background-color,#fff)] border border-[color:var(--default-button-border,#DFE5ED)] text-[color:var(--default-button-text,#364658)] text-[13px] font-medium rounded hover:bg-[color:var(--detail-surface,#F5F7FA)] hover:border-[color:var(--detail-accent,#3D8BD0)] transition-colors flex items-center gap-1.5"
     >
       <Settings2 className="size-3.5" />
       Custom
@@ -629,7 +629,7 @@ function DownTimesSection({ drawerWidth, onScheduleEntriesChange }: { drawerWidt
             {items.length === 0 && (
               <button
                 onClick={openDownTimeForm}
-                className="px-3 py-2 bg-[color:var(--page-background-color,#fff)] border border-[color:var(--detail-border,#DFE5ED)] text-[color:var(--detail-text,#364658)] text-[13px] font-medium rounded hover:bg-[color:var(--detail-surface,#F5F7FA)] hover:border-[color:var(--detail-accent,#3D8BD0)] transition-colors flex items-center gap-1.5"
+                className="px-3 py-2 bg-[color:var(--page-background-color,#fff)] border border-[color:var(--default-button-border,#DFE5ED)] text-[color:var(--default-button-text,#364658)] text-[13px] font-medium rounded hover:bg-[color:var(--detail-surface,#F5F7FA)] hover:border-[color:var(--detail-accent,#3D8BD0)] transition-colors flex items-center gap-1.5"
               >
                 <Clock className="size-3.5" />
                 Down Time
@@ -1200,10 +1200,10 @@ onStackActiveGroupChange,
   const getStatusBadgeColors = () => {
     const statusColorMap: Record<string, { bg: string; border: string; dot: string; text: string }> = {
       'Open': { bg: 'var(--detail-pill-bg,#EFF8FF)', border: 'var(--cyan-30,#B2DDFF)', dot: 'var(--blue-40,#3D8BD0)', text: 'var(--detail-accent,#175CD3)' },
-      'In Progress': { bg: 'var(--detail-tag-warning-bg,#FFFBEB)', border: 'var(--orange-30,#FED7AA)', dot: 'var(--yellow-60,#F59E0B)', text: 'var(--orange-50,#D97706)' },
+      'In Progress': { bg: 'var(--detail-tag-warning-bg,#FFFBEB)', border: 'var(--orange-30,#FED7AA)', dot: 'var(--detail-tag-warning-text,#F59E0B)', text: 'var(--detail-tag-warning-text,#D97706)' },
       'Pending': { bg: 'var(--detail-pill-bg,#F5F3FF)', border: 'var(--indigo-20,#DDD6FE)', dot: 'var(--purple-60,#8B5CF6)', text: 'var(--purple-70,#7C3AED)' },
-      'On Hold': { bg: 'var(--detail-tag-warning-bg,#FFF7ED)', border: 'var(--orange-30,#FED7AA)', dot: 'var(--orange-65,#F97316)', text: 'var(--orange-65,#EA580C)' },
-      'Resolved': { bg: 'var(--detail-tag-success-bg,#ECFDF5)', border: 'var(--green-20,#A7F3D0)', dot: 'var(--green-50,#10B981)', text: 'var(--green-70,#059669)' },
+      'On Hold': { bg: 'var(--detail-tag-warning-bg,#FFF7ED)', border: 'var(--orange-30,#FED7AA)', dot: 'var(--detail-tag-warning-text,#F97316)', text: 'var(--detail-tag-warning-text,#EA580C)' },
+      'Resolved': { bg: 'var(--detail-tag-success-bg,#ECFDF5)', border: 'var(--green-20,#A7F3D0)', dot: 'var(--detail-tag-success-text,#10B981)', text: 'var(--detail-tag-success-text,#059669)' },
       'Closed': { bg: 'var(--detail-surface,#F9FAFB)', border: '#E5E7EB', dot: '#6B7280', text: 'var(--detail-text-secondary,#4B5563)' },
     };
     return statusColorMap[selectedStatus] || statusColorMap['Open'];
@@ -1213,9 +1213,9 @@ onStackActiveGroupChange,
   const getPriorityBadgeColors = () => {
     const priorityColorMap: Record<string, { bg: string; border: string; barColor: string; text: string }> = {
       'Urgent': { bg: 'var(--detail-tag-danger-bg,#FEF2F2)', border: 'var(--red-10,#FEE2E2)', barColor: 'rgb(239, 68, 68)', text: 'var(--detail-tag-danger-text,#DC2626)' },
-      'High': { bg: 'var(--detail-tag-warning-bg,#FFFBEB)', border: 'var(--orange-30,#FED7AA)', barColor: 'rgb(245, 158, 11)', text: 'var(--orange-50,#D97706)' },
+      'High': { bg: 'var(--detail-tag-warning-bg,#FFFBEB)', border: 'var(--orange-30,#FED7AA)', barColor: 'rgb(245, 158, 11)', text: 'var(--detail-tag-warning-text,#D97706)' },
       'Medium': { bg: 'var(--detail-pill-bg,#EFF8FF)', border: 'var(--cyan-30,#B2DDFF)', barColor: 'rgb(61, 139, 208)', text: 'var(--detail-accent,#175CD3)' },
-      'Low': { bg: 'var(--detail-tag-success-bg,#ECFDF5)', border: 'var(--green-20,#A7F3D0)', barColor: 'rgb(16, 185, 129)', text: 'var(--green-70,#059669)' },
+      'Low': { bg: 'var(--detail-tag-success-bg,#ECFDF5)', border: 'var(--green-20,#A7F3D0)', barColor: 'rgb(16, 185, 129)', text: 'var(--detail-tag-success-text,#059669)' },
     };
     return priorityColorMap[selectedPriority] || priorityColorMap['Medium'];
   };
@@ -2866,7 +2866,7 @@ onStackActiveGroupChange,
           onClose={onCloseTab}
           maxVisible={drawerWidth > 1080 ? 8 : 3}
         />
-        <button onClick={() => setMinimized(true)} title="Minimize panel" className="flex-shrink-0 p-2 hover:bg-[color:var(--neutral-lighter,#e5e7eb)] border-l border-[color:var(--detail-border,#e5e7eb)]"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 12h14" stroke="#6b7280" strokeWidth="2" strokeLinecap="round"/></svg></button>
+        <button onClick={() => setMinimized(true)} title="Minimize panel" className="flex-shrink-0 p-2 hover:bg-[color:var(--neutral-lighter,#e5e7eb)] border-l border-[color:var(--default-button-border,#e5e7eb)]"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 12h14" stroke="#6b7280" strokeWidth="2" strokeLinecap="round"/></svg></button>
         <button
           onClick={toggleDrawerView}
           className="p-2 hover:bg-[color:var(--neutral-lighter,#e5e7eb)]"
@@ -2978,21 +2978,21 @@ onStackActiveGroupChange,
           {approvalMode && approvalHeader}
           <div className={`flex items-center gap-2 flex-shrink-0${approvalMode ? ' hidden' : ''}`}>
             <HeaderCopyButton variant="link" value={activeChange?.id ?? ''} label="Copy Change URL" />
-            <button title="Edit" className="inline-flex items-center justify-center h-8 w-8 bg-[color:var(--page-background-color,#fff)] border border-[color:var(--detail-border,#DFE5ED)] rounded hover:bg-[color:var(--detail-surface,#F5F7FA)]">
+            <button title="Edit" className="inline-flex items-center justify-center h-8 w-8 bg-[color:var(--page-background-color,#fff)] border border-[color:var(--default-button-border,#DFE5ED)] rounded hover:bg-[color:var(--detail-surface,#F5F7FA)]">
               <Edit size={16} className="text-[color:var(--detail-text-secondary,#6b7280)]" />
             </button>
             <div className="relative">
               <div className="inline-flex items-stretch h-8">
                 <button
                   onClick={() => { setRelationMode('existing'); setShowRelationModeMenu(false); setShowPropertiesRelationDropdown(true); }}
-                  className="flex items-center px-4 bg-[color:var(--page-background-color,#fff)] border border-[color:var(--detail-border,#DFE5ED)] border-r-0 text-[color:var(--detail-text,#364658)] text-[12px] font-medium rounded-l hover:bg-[color:var(--detail-surface,#F5F7FA)]"
+                  className="flex items-center px-4 bg-[color:var(--page-background-color,#fff)] border border-[color:var(--default-button-border,#DFE5ED)] border-r-0 text-[color:var(--default-button-text,#364658)] text-[12px] font-medium rounded-l hover:bg-[color:var(--detail-surface,#F5F7FA)]"
                 >
                   Add Relation
                 </button>
                 <button
                   onClick={() => { setShowPropertiesRelationDropdown(false); setShowRelationModeMenu((v) => !v); }}
                   title="Relation options"
-                  className="flex items-center px-1.5 bg-[color:var(--page-background-color,#fff)] border border-[color:var(--detail-border,#DFE5ED)] rounded-r hover:bg-[color:var(--detail-surface,#F5F7FA)]"
+                  className="flex items-center px-1.5 bg-[color:var(--page-background-color,#fff)] border border-[color:var(--default-button-border,#DFE5ED)] rounded-r hover:bg-[color:var(--detail-surface,#F5F7FA)]"
                 >
                   <ChevronDown size={14} className="text-[color:var(--detail-text-secondary,#6b7280)]" />
                 </button>
@@ -3042,7 +3042,7 @@ onStackActiveGroupChange,
                 </button>
                 <button
                   onClick={() => setShowHeaderStatusDropdown((v) => !v)}
-                  className={`flex items-center px-1.5 border-l hover:bg-[color:var(--detail-surface,#F9FAFB)] transition-colors ${showHeaderStatusDropdown ? 'border-[color:var(--detail-accent,#3D8BD0)]' : 'border-[color:var(--detail-border,#D0D5DD)]'}`}
+                  className={`flex items-center px-1.5 border-l hover:bg-[color:var(--detail-surface,#F9FAFB)] transition-colors ${showHeaderStatusDropdown ? 'border-[color:var(--detail-accent,#3D8BD0)]' : 'border-[color:var(--default-button-border,#D0D5DD)]'}`}
                   title="Update status"
                 >
                   <ChevronDown size={14} className={`text-[color:var(--detail-text-muted,#7B8FA5)] transition-transform ${showHeaderStatusDropdown ? 'rotate-180' : ''}`} />
@@ -3274,7 +3274,7 @@ onStackActiveGroupChange,
                     <div className="relative" ref={badgeAssigneeDropdownRef}>
                       <button
                         onClick={() => setShowBadgeAssigneeDropdown(!showBadgeAssigneeDropdown)}
-                        className="flex items-center gap-1.5 px-2.5 py-1 bg-[color:var(--detail-segment-active-bg,#F3F4F6)] border border-[color:var(--detail-border,#E5E7EB)] rounded hover:opacity-80 transition-opacity h-[26px]"
+                        className="flex items-center gap-1.5 px-2.5 py-1 bg-[color:var(--detail-segment-active-bg,#F3F4F6)] border border-[color:var(--default-button-border,#E5E7EB)] rounded hover:opacity-80 transition-opacity h-[26px]"
                       >
                         {selectedAssignee === 'Unassigned' ? (
                           <>
@@ -3306,14 +3306,14 @@ onStackActiveGroupChange,
                             placeholder="Search for users..."
                             value={assigneeSearchQuery}
                             onChange={(e) => setAssigneeSearchQuery(e.target.value)}
-                            className="w-full pl-9 pr-3 py-2 text-[13px] text-[color:var(--detail-text,#364658)] bg-[color:var(--detail-surface,#F9FAFB)] border border-[color:var(--detail-border,#E5E7EB)] rounded placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:outline-none focus:ring-2 focus:ring-[color:var(--detail-accent,#3D8BD0)] focus:border-transparent"
+                            className="w-full pl-9 pr-3 py-2 text-[13px] text-[color:var(--detail-text,#364658)] bg-[color:var(--detail-surface,#F9FAFB)] border border-[color:var(--field-border-color,#E5E7EB)] rounded placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:outline-none focus:ring-2 focus:ring-[color:var(--focus-color,#3D8BD0)] focus:border-transparent"
                           />
                         </div>
                       </div>
                       
                       {/* Unassigned Option */}
                       <button
-                        className="w-full flex items-center justify-between px-4 py-2.5 hover:bg-[color:var(--detail-surface,#F9FAFB)] text-left transition-colors border-b border-[color:var(--detail-border,#E5E7EB)]"
+                        className="w-full flex items-center justify-between px-4 py-2.5 hover:bg-[color:var(--detail-surface,#F9FAFB)] text-left transition-colors border-b border-[color:var(--default-button-border,#E5E7EB)]"
                         onClick={() => {
                           setSelectedAssignee('Unassigned');
                           setShowBadgeAssigneeDropdown(false);
@@ -3509,7 +3509,7 @@ onStackActiveGroupChange,
                   {isDescriptionExpanded && (
                     <button 
                       onClick={() => setIsDescriptionExpanded(false)}
-                      className="mt-3 inline-flex items-center gap-1 px-2.5 py-1 rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--detail-surface,#F5F9FD)] text-[13px] font-semibold text-[color:var(--detail-accent,#3D8BD0)] hover:bg-[color:var(--detail-pill-bg,#EBF3FB)] hover:border-[color:var(--detail-accent,#3D8BD0)] transition-colors"
+                      className="mt-3 inline-flex items-center gap-1 px-2.5 py-1 rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--detail-surface,#F5F9FD)] text-[13px] font-semibold text-[color:var(--detail-accent,#3D8BD0)] hover:bg-[color:var(--detail-pill-bg,#EBF3FB)] hover:border-[color:var(--detail-accent,#3D8BD0)] transition-colors"
                     >
                       View less
                       <ChevronUp size={14} />
@@ -3860,7 +3860,7 @@ onStackActiveGroupChange,
                   const renderTab = (tabId: string) => (
                     <button 
                       key={tabId}
-                      className={`px-2 py-3 text-[14px] font-medium whitespace-nowrap flex items-center gap-1.5 border-b-2 transition-colors ${activeMainTab === tabId ? 'text-[color:var(--detail-accent,#3D8BD0)] border-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text-secondary,#6b7280)] border-transparent hover:bg-[color:var(--detail-surface,#F5F7FA)] hover:text-[color:var(--detail-text,#364658)] hover:border-[color:var(--detail-border,#CBD5E1)]'}`}
+                      className={`px-2 py-3 text-[14px] font-medium whitespace-nowrap flex items-center gap-1.5 border-b-2 transition-colors ${activeMainTab === tabId ? 'text-[color:var(--tab-active-color,#3D8BD0)] border-[color:var(--tab-active-color,#3D8BD0)]' : 'text-[color:var(--tab-inactive-color,#6b7280)] border-transparent hover:bg-[color:var(--detail-surface,#F5F7FA)] hover:text-[color:var(--detail-text,#364658)] hover:border-[color:var(--default-button-border,#CBD5E1)]'}`}
                       onClick={() => setActiveMainTab(tabId as any)}
                     >
                       {tabLabels[tabId]}
@@ -3891,7 +3891,7 @@ onStackActiveGroupChange,
                       {hasOverflow && (
                         <div className="relative" ref={moreDropdownRef}>
                           <button
-                            className={`px-1 py-3 text-[14px] font-medium whitespace-nowrap flex items-center gap-1 ${filteredOverflowTabs.includes(activeMainTab) ? 'text-[color:var(--detail-accent,#3D8BD0)] border-b-2 border-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text-secondary,#6b7280)] hover:text-[color:var(--detail-text,#364658)]'}`}
+                            className={`px-1 py-3 text-[14px] font-medium whitespace-nowrap flex items-center gap-1 ${filteredOverflowTabs.includes(activeMainTab) ? 'text-[color:var(--tab-active-color,#3D8BD0)] border-b-2 border-[color:var(--tab-active-color,#3D8BD0)]' : 'text-[color:var(--detail-text-secondary,#6b7280)] hover:text-[color:var(--detail-text,#364658)]'}`}
                             onClick={() => setShowMoreTabsDropdown(!showMoreTabsDropdown)}
                           >
                             {filteredOverflowTabs.includes(activeMainTab) ? tabLabels[activeMainTab] : 'More'}
@@ -3955,7 +3955,7 @@ onStackActiveGroupChange,
                   <div className="flex items-center gap-2 relative">
                     {!showSubTabSearch ? (
                       <button 
-                        className="size-8 flex items-center justify-center border border-[color:var(--detail-border,#DFE5ED)] rounded hover:bg-[color:var(--detail-surface,#F5F7FA)] transition-colors"
+                        className="size-8 flex items-center justify-center border border-[color:var(--default-button-border,#DFE5ED)] rounded hover:bg-[color:var(--detail-surface,#F5F7FA)] transition-colors"
                         onClick={() => setShowSubTabSearch(true)}
                       >
                         <Search size={16} className="text-[color:var(--detail-text-secondary,#6b7280)]" />
@@ -3982,11 +3982,11 @@ onStackActiveGroupChange,
                         </button>
                       </div>
                     )}
-                    <button className="size-8 flex items-center justify-center border border-[color:var(--detail-border,#DFE5ED)] rounded hover:bg-[color:var(--detail-surface,#F5F7FA)] transition-colors">
+                    <button className="size-8 flex items-center justify-center border border-[color:var(--default-button-border,#DFE5ED)] rounded hover:bg-[color:var(--detail-surface,#F5F7FA)] transition-colors">
                       <Filter size={16} className="text-[color:var(--detail-text-secondary,#6b7280)]" />
                     </button>
                     <button 
-                      className="size-8 flex items-center justify-center border border-[color:var(--detail-border,#DFE5ED)] rounded hover:bg-[color:var(--detail-surface,#F5F7FA)] transition-colors"
+                      className="size-8 flex items-center justify-center border border-[color:var(--default-button-border,#DFE5ED)] rounded hover:bg-[color:var(--detail-surface,#F5F7FA)] transition-colors"
                       onClick={() => setIsSortedFromTop(!isSortedFromTop)}
                       title={isSortedFromTop ? 'Sort from bottom' : 'Sort from top'}
                     >
@@ -4004,7 +4004,7 @@ onStackActiveGroupChange,
                     <div className="flex-1 h-px rounded-sm" style={{ background: 'linear-gradient(90deg, rgba(223, 229, 237, 0.00) 0%, rgba(223, 229, 237, 0.40) 100%)' }} />
                     <button
                       onClick={() => setShowOldMessages(!showOldMessages)}
-                      className="flex items-center gap-1.5 px-3 py-1.5 bg-[color:var(--page-background-color,#fff)] hover:bg-[color:var(--detail-surface,#F5F7FA)] text-[color:var(--detail-text-secondary,#6b7280)] border border-[color:var(--detail-border,#DFE5ED)] rounded transition-colors"
+                      className="flex items-center gap-1.5 px-3 py-1.5 bg-[color:var(--page-background-color,#fff)] hover:bg-[color:var(--detail-surface,#F5F7FA)] text-[color:var(--detail-text-secondary,#6b7280)] border border-[color:var(--default-button-border,#DFE5ED)] rounded transition-colors"
                     >
                       {/* Overlapping Profile Icons */}
                       <div className="flex -space-x-2">
@@ -5598,7 +5598,7 @@ onStackActiveGroupChange,
                         Start building your service request by adding items from the catalog. Browse and select the products or services you need.
                       </p>
                       <button 
-                        className="px-4 py-2.5 bg-[color:var(--page-background-color,#fff)] border border-[color:var(--detail-border,#DFE5ED)] text-[color:var(--detail-text,#364658)] text-sm font-medium rounded hover:bg-[color:var(--detail-surface,#F5F7FA)] hover:border-[color:var(--detail-accent,#3D8BD0)] transition-colors flex items-center gap-2"
+                        className="px-4 py-2.5 bg-[color:var(--page-background-color,#fff)] border border-[color:var(--default-button-border,#DFE5ED)] text-[color:var(--default-button-text,#364658)] text-sm font-medium rounded hover:bg-[color:var(--detail-surface,#F5F7FA)] hover:border-[color:var(--detail-accent,#3D8BD0)] transition-colors flex items-center gap-2"
                         onClick={() => {
                           setShowServiceCatalog(true);
                         }}
@@ -5721,7 +5721,7 @@ onStackActiveGroupChange,
                                 Edit
                               </button>
                               <button
-                                className="w-full px-4 py-2 text-left text-[13px] text-[color:var(--red-60,#EF4444)] hover:bg-[color:var(--detail-tag-danger-bg,#FEF2F2)] flex items-center gap-2 transition-colors"
+                                className="w-full px-4 py-2 text-left text-[13px] text-[color:var(--detail-tag-danger-text,#EF4444)] hover:bg-[color:var(--detail-tag-danger-bg,#FEF2F2)] flex items-center gap-2 transition-colors"
                                 onClick={(e) => {
                                   e.stopPropagation();
                                   setShowServiceRequestMenu(null);
@@ -5795,7 +5795,7 @@ onStackActiveGroupChange,
                       
                       {/* Add Item Button */}
                       <button 
-                        className="hidden mt-4 px-2.5 py-1.5 bg-[color:var(--page-background-color,#fff)] border border-[color:var(--detail-border,#DFE5ED)] text-[color:var(--detail-text,#364658)] text-[13px] font-medium rounded hover:bg-[color:var(--detail-surface,#F5F7FA)] hover:border-[color:var(--detail-accent,#3D8BD0)] transition-colors flex items-center gap-1"
+                        className="hidden mt-4 px-2.5 py-1.5 bg-[color:var(--page-background-color,#fff)] border border-[color:var(--default-button-border,#DFE5ED)] text-[color:var(--default-button-text,#364658)] text-[13px] font-medium rounded hover:bg-[color:var(--detail-surface,#F5F7FA)] hover:border-[color:var(--detail-accent,#3D8BD0)] transition-colors flex items-center gap-1"
                         onClick={() => {
                           setShowServiceCatalog(true);
                         }}
@@ -5826,20 +5826,20 @@ onStackActiveGroupChange,
                 <div className="flex items-center gap-2 p-2">
                   {/* Profile Icon */}
                   <button
-                    className="size-6 rounded overflow-hidden border border-[color:var(--detail-border,#DEE5ED)] hover:border-[color:var(--detail-accent,#3D8BD0)] transition-colors flex-shrink-0"
+                    className="size-6 rounded overflow-hidden border border-[color:var(--default-button-border,#DEE5ED)] hover:border-[color:var(--detail-accent,#3D8BD0)] transition-colors flex-shrink-0"
                     style={{ borderRadius: '4px' }}
                   >
                     <div className="size-[24px] rounded bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] flex items-center justify-center text-[color:var(--on-fill,#fff)] text-xs font-semibold">SJ</div>
                   </button>
 
-                  <button className="flex items-center gap-1.5 px-3 py-1.5 bg-[color:var(--page-background-color,#fff)] border border-[color:var(--detail-border,#DEE5ED)] rounded hover:bg-[color:var(--detail-surface,#F9FAFB)] text-xs font-medium text-[color:var(--detail-text,#364658)]"
+                  <button className="flex items-center gap-1.5 px-3 py-1.5 bg-[color:var(--page-background-color,#fff)] border border-[color:var(--default-button-border,#DEE5ED)] rounded hover:bg-[color:var(--detail-surface,#F9FAFB)] text-xs font-medium text-[color:var(--default-button-text,#364658)]"
                           onClick={handleCollaborate}>
                     <MessageSquare size={14} className="text-[color:var(--detail-text-muted,#7B8FA5)]" />
                     <span>Collaborate</span>
                   </button>
 
                   <button
-                    className="flex items-center gap-1.5 px-3 py-1.5 bg-[color:var(--page-background-color,#fff)] border border-[color:var(--detail-border,#DEE5ED)] rounded hover:bg-[color:var(--detail-surface,#F9FAFB)] text-xs font-medium text-[color:var(--detail-text,#364658)]"
+                    className="flex items-center gap-1.5 px-3 py-1.5 bg-[color:var(--page-background-color,#fff)] border border-[color:var(--default-button-border,#DEE5ED)] rounded hover:bg-[color:var(--detail-surface,#F9FAFB)] text-xs font-medium text-[color:var(--default-button-text,#364658)]"
                     onClick={handleNote}
                   >
                     <StickyNote size={14} className="text-[color:var(--detail-text-muted,#7B8FA5)]" />
@@ -6173,7 +6173,7 @@ onStackActiveGroupChange,
                     placeholder="Search for a service item"
                     value={catalogSearchQuery}
                     onChange={(e) => setCatalogSearchQuery(e.target.value)}
-                    className="w-full pl-10 pr-4 py-2 border border-[color:var(--detail-border,#DFE5ED)] rounded text-[13px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:outline-none focus:border-[color:var(--detail-accent,#3D8BD0)] focus:ring-1 focus:ring-[color:var(--detail-accent,#3D8BD0)]"
+                    className="w-full pl-10 pr-4 py-2 border border-[color:var(--field-border-color,#DFE5ED)] rounded text-[13px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:outline-none focus:border-[color:var(--focus-color,#3D8BD0)] focus:ring-1 focus:ring-[color:var(--focus-color,#3D8BD0)]"
                   />
                 </div>
               </div>
@@ -6396,7 +6396,7 @@ onStackActiveGroupChange,
                         <div className="relative" ref={processorDropdownRef}>
                           <button
                             onClick={() => setShowProcessorDropdown(!showProcessorDropdown)}
-                            className="w-full flex items-center justify-between px-3 py-2 text-[13px] text-[color:var(--detail-text,#364658)] font-medium border border-[color:var(--detail-border,#E5E7EB)] rounded hover:border-[color:var(--detail-accent,#3D8BD0)] transition-colors"
+                            className="w-full flex items-center justify-between px-3 py-2 text-[13px] text-[color:var(--default-button-text,#364658)] font-medium border border-[color:var(--default-button-border,#E5E7EB)] rounded hover:border-[color:var(--detail-accent,#3D8BD0)] transition-colors"
                           >
                             <span>{selectedProcessor}</span>
                             <ChevronDown className={`size-4 text-[color:var(--detail-text-secondary,#6B7280)] transition-transform ${showProcessorDropdown ? 'rotate-180' : ''}`} />
@@ -6427,7 +6427,7 @@ onStackActiveGroupChange,
                         <div className="relative" ref={ramDropdownRef}>
                           <button
                             onClick={() => setShowRAMDropdown(!showRAMDropdown)}
-                            className="w-full flex items-center justify-between px-3 py-2 text-[13px] text-[color:var(--detail-text,#364658)] font-medium border border-[color:var(--detail-border,#E5E7EB)] rounded hover:border-[color:var(--detail-accent,#3D8BD0)] transition-colors"
+                            className="w-full flex items-center justify-between px-3 py-2 text-[13px] text-[color:var(--default-button-text,#364658)] font-medium border border-[color:var(--default-button-border,#E5E7EB)] rounded hover:border-[color:var(--detail-accent,#3D8BD0)] transition-colors"
                           >
                             <span>{selectedRAM}</span>
                             <ChevronDown className={`size-4 text-[color:var(--detail-text-secondary,#6B7280)] transition-transform ${showRAMDropdown ? 'rotate-180' : ''}`} />
@@ -6458,7 +6458,7 @@ onStackActiveGroupChange,
                         <div className="relative" ref={storageDropdownRef}>
                           <button
                             onClick={() => setShowStorageDropdown(!showStorageDropdown)}
-                            className="w-full flex items-center justify-between px-3 py-2 text-[13px] text-[color:var(--detail-text,#364658)] font-medium border border-[color:var(--detail-border,#E5E7EB)] rounded hover:border-[color:var(--detail-accent,#3D8BD0)] transition-colors"
+                            className="w-full flex items-center justify-between px-3 py-2 text-[13px] text-[color:var(--default-button-text,#364658)] font-medium border border-[color:var(--default-button-border,#E5E7EB)] rounded hover:border-[color:var(--detail-accent,#3D8BD0)] transition-colors"
                           >
                             <span>{selectedStorage}</span>
                             <ChevronDown className={`size-4 text-[color:var(--detail-text-secondary,#6B7280)] transition-transform ${showStorageDropdown ? 'rotate-180' : ''}`} />
@@ -6489,7 +6489,7 @@ onStackActiveGroupChange,
                         <div className="relative" ref={displayDropdownRef}>
                           <button
                             onClick={() => setShowDisplayDropdown(!showDisplayDropdown)}
-                            className="w-full flex items-center justify-between px-3 py-2 text-[13px] text-[color:var(--detail-text,#364658)] font-medium border border-[color:var(--detail-border,#E5E7EB)] rounded hover:border-[color:var(--detail-accent,#3D8BD0)] transition-colors"
+                            className="w-full flex items-center justify-between px-3 py-2 text-[13px] text-[color:var(--default-button-text,#364658)] font-medium border border-[color:var(--default-button-border,#E5E7EB)] rounded hover:border-[color:var(--detail-accent,#3D8BD0)] transition-colors"
                           >
                             <span>{selectedDisplay}</span>
                             <ChevronDown className={`size-4 text-[color:var(--detail-text-secondary,#6B7280)] transition-transform ${showDisplayDropdown ? 'rotate-180' : ''}`} />
@@ -6520,7 +6520,7 @@ onStackActiveGroupChange,
                         <div className="relative" ref={graphicsDropdownRef}>
                           <button
                             onClick={() => setShowGraphicsDropdown(!showGraphicsDropdown)}
-                            className="w-full flex items-center justify-between px-3 py-2 text-[13px] text-[color:var(--detail-text,#364658)] font-medium border border-[color:var(--detail-border,#E5E7EB)] rounded hover:border-[color:var(--detail-accent,#3D8BD0)] transition-colors"
+                            className="w-full flex items-center justify-between px-3 py-2 text-[13px] text-[color:var(--default-button-text,#364658)] font-medium border border-[color:var(--default-button-border,#E5E7EB)] rounded hover:border-[color:var(--detail-accent,#3D8BD0)] transition-colors"
                           >
                             <span>{selectedGraphics}</span>
                             <ChevronDown className={`size-4 text-[color:var(--detail-text-secondary,#6B7280)] transition-transform ${showGraphicsDropdown ? 'rotate-180' : ''}`} />
@@ -6551,7 +6551,7 @@ onStackActiveGroupChange,
                         <div className="relative" ref={colorDropdownRef}>
                           <button
                             onClick={() => setShowColorDropdown(!showColorDropdown)}
-                            className="w-full flex items-center justify-between px-3 py-2 text-[13px] text-[color:var(--detail-text,#364658)] font-medium border border-[color:var(--detail-border,#E5E7EB)] rounded hover:border-[color:var(--detail-accent,#3D8BD0)] transition-colors"
+                            className="w-full flex items-center justify-between px-3 py-2 text-[13px] text-[color:var(--default-button-text,#364658)] font-medium border border-[color:var(--default-button-border,#E5E7EB)] rounded hover:border-[color:var(--detail-accent,#3D8BD0)] transition-colors"
                           >
                             <span>{selectedColor}</span>
                             <ChevronDown className={`size-4 text-[color:var(--detail-text-secondary,#6B7280)] transition-transform ${showColorDropdown ? 'rotate-180' : ''}`} />
@@ -6615,14 +6615,14 @@ onStackActiveGroupChange,
                               <div className="flex items-center justify-center gap-2">
                                 <button
                                   onClick={() => setCatalogItemQuantity(Math.max(1, catalogItemQuantity - 1))}
-                                  className="w-7 h-7 flex items-center justify-center border border-[color:var(--detail-border,#DFE5ED)] rounded hover:border-[color:var(--detail-accent,#3D8BD0)] hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)] transition-colors"
+                                  className="w-7 h-7 flex items-center justify-center border border-[color:var(--default-button-border,#DFE5ED)] rounded hover:border-[color:var(--detail-accent,#3D8BD0)] hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)] transition-colors"
                                 >
                                   <Minus className="size-3 text-[color:var(--detail-text,#364658)]" />
                                 </button>
                                 <span className="text-[13px] text-[color:var(--detail-text,#364658)] font-medium w-8 text-center">{catalogItemQuantity}</span>
                                 <button
                                   onClick={() => setCatalogItemQuantity(catalogItemQuantity + 1)}
-                                  className="w-7 h-7 flex items-center justify-center border border-[color:var(--detail-border,#DFE5ED)] rounded hover:border-[color:var(--detail-accent,#3D8BD0)] hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)] transition-colors"
+                                  className="w-7 h-7 flex items-center justify-center border border-[color:var(--default-button-border,#DFE5ED)] rounded hover:border-[color:var(--detail-accent,#3D8BD0)] hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)] transition-colors"
                                 >
                                   <Plus className="size-3 text-[color:var(--detail-text,#364658)]" />
                                 </button>
@@ -6655,7 +6655,7 @@ onStackActiveGroupChange,
                       setShowCatalogItemDetails(false);
                       setSelectedCatalogItem(null);
                     }}
-                    className="flex-1 px-4 py-2.5 border border-[color:var(--detail-border,#DFE5ED)] rounded text-[14px] font-medium text-[color:var(--detail-text,#364658)] hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)] transition-colors"
+                    className="flex-1 px-4 py-2.5 border border-[color:var(--default-button-border,#DFE5ED)] rounded text-[14px] font-medium text-[color:var(--default-button-text,#364658)] hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)] transition-colors"
                   >
                     Cancel
                   </button>
@@ -6828,7 +6828,7 @@ onStackActiveGroupChange,
                     value={propertiesRelationSearchQuery}
                     onChange={(e) => setPropertiesRelationSearchQuery(e.target.value)}
                     placeholder="Search tickets..."
-                    className="w-full pl-10 pr-3 py-2 bg-[color:var(--page-background-color,#fff)] border border-[color:var(--detail-border,#DFE5ED)] rounded text-[13px] placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:outline-none focus:border-[color:var(--detail-accent,#3D8BD0)] transition-colors"
+                    className="w-full pl-10 pr-3 py-2 bg-[color:var(--page-background-color,#fff)] border border-[color:var(--field-border-color,#DFE5ED)] rounded text-[13px] placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:outline-none focus:border-[color:var(--focus-color,#3D8BD0)] transition-colors"
                   />
                 </div>
               </div>
@@ -6843,7 +6843,7 @@ onStackActiveGroupChange,
                           type="checkbox"
                           checked={selectedPropertiesRelationTickets.length === filteredTickets.length && filteredTickets.length > 0}
                           onChange={() => handlePropertiesRelationToggleAll(filteredTickets)}
-                          className="size-4 rounded border-[color:var(--detail-border,#DFE5ED)] text-[color:var(--detail-accent,#3D8BD0)] focus:ring-[color:var(--detail-accent,#3D8BD0)] cursor-pointer"
+                          className="size-4 rounded border-[color:var(--field-border-color,#DFE5ED)] text-[color:var(--detail-accent,#3D8BD0)] focus:ring-[color:var(--focus-color,#3D8BD0)] cursor-pointer"
                         />
                       </th>
                       <th className="px-6 py-3 text-left text-[12px] font-semibold text-[color:var(--detail-text-secondary,#6B7280)] uppercase tracking-wider">
@@ -6873,7 +6873,7 @@ onStackActiveGroupChange,
                             checked={selectedPropertiesRelationTickets.includes(ticket.id)}
                             onChange={() => handlePropertiesRelationToggleTicket(ticket.id)}
                             onClick={(e) => e.stopPropagation()}
-                            className="size-4 rounded border-[color:var(--detail-border,#DFE5ED)] text-[color:var(--detail-accent,#3D8BD0)] focus:ring-[color:var(--detail-accent,#3D8BD0)] cursor-pointer"
+                            className="size-4 rounded border-[color:var(--field-border-color,#DFE5ED)] text-[color:var(--detail-accent,#3D8BD0)] focus:ring-[color:var(--focus-color,#3D8BD0)] cursor-pointer"
                           />
                         </td>
                         <td className="px-6 py-4">
@@ -6910,11 +6910,11 @@ onStackActiveGroupChange,
                 <div className="max-w-[640px] space-y-4">
                   <div>
                     <label className="block text-[12px] font-medium text-[color:var(--detail-text-secondary,#6B7280)] mb-1.5">Subject / Name <span className="text-[color:var(--detail-tag-danger-text,#DC2626)]">*</span></label>
-                    <input value={relationCreateSubject} onChange={(e) => setRelationCreateSubject(e.target.value)} placeholder={`Enter ${propertiesRelationType.toLowerCase()} subject`} className="w-full px-3 py-2 border border-[color:var(--detail-border,#DFE5ED)] rounded text-[13px] placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:outline-none focus:border-[color:var(--detail-accent,#3D8BD0)] transition-colors" />
+                    <input value={relationCreateSubject} onChange={(e) => setRelationCreateSubject(e.target.value)} placeholder={`Enter ${propertiesRelationType.toLowerCase()} subject`} className="w-full px-3 py-2 border border-[color:var(--field-border-color,#DFE5ED)] rounded text-[13px] placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:outline-none focus:border-[color:var(--focus-color,#3D8BD0)] transition-colors" />
                   </div>
                   <div>
                     <label className="block text-[12px] font-medium text-[color:var(--detail-text-secondary,#6B7280)] mb-1.5">Description</label>
-                    <textarea value={relationCreateDesc} onChange={(e) => setRelationCreateDesc(e.target.value)} rows={5} placeholder="Add a short description..." className="w-full px-3 py-2 border border-[color:var(--detail-border,#DFE5ED)] rounded text-[13px] placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:outline-none focus:border-[color:var(--detail-accent,#3D8BD0)] transition-colors resize-none" />
+                    <textarea value={relationCreateDesc} onChange={(e) => setRelationCreateDesc(e.target.value)} rows={5} placeholder="Add a short description..." className="w-full px-3 py-2 border border-[color:var(--field-border-color,#DFE5ED)] rounded text-[13px] placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:outline-none focus:border-[color:var(--focus-color,#3D8BD0)] transition-colors resize-none" />
                   </div>
                   <p className="text-[12px] text-[color:var(--detail-text-faint,#9CA3AF)]">A new {propertiesRelationType.toLowerCase()} will be created and linked to this record.</p>
                 </div>
@@ -6933,7 +6933,7 @@ onStackActiveGroupChange,
                       setPropertiesRelationType('');
                       setPropertiesRelationSearchQuery(''); setRelationMode('existing'); setRelationCreateSubject(''); setRelationCreateDesc('');
                     }}
-                    className="px-4 py-2 bg-[color:var(--page-background-color,#fff)] border border-[color:var(--detail-border,#DFE5ED)] text-[color:var(--detail-text,#364658)] text-[13px] font-medium rounded hover:bg-[color:var(--detail-surface,#F5F7FA)] transition-colors"
+                    className="px-4 py-2 bg-[color:var(--page-background-color,#fff)] border border-[color:var(--default-button-border,#DFE5ED)] text-[color:var(--default-button-text,#364658)] text-[13px] font-medium rounded hover:bg-[color:var(--detail-surface,#F5F7FA)] transition-colors"
                   >
                     Cancel
                   </button>

@@ -61,7 +61,7 @@ export function AiFieldSuggest({
         className="inline-flex size-5 items-center justify-center rounded transition-all hover:shadow-[0_1px_6px_rgba(115,30,251,0.22)]"
         style={{
           background:
-            'linear-gradient(90deg, rgba(76, 177, 254, 0.10) 0%, rgba(115, 30, 251, 0.10) 41.49%, rgba(249, 17, 227, 0.10$1, var(--page-background-color,#fff)',
+            'linear-gradient(90deg, rgba(76, 177, 254, 0.10) 0%, rgba(115, 30, 251, 0.10) 41.49%, rgba(249, 17, 227, 0.10) 100%), var(--page-background-color,#fff)',
         }}
       >
         <AiSparkle size={12} />
@@ -97,7 +97,7 @@ export function AiFieldSuggest({
                     className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-[12px] font-medium transition-colors ${
                       on
                         ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--detail-pill-bg,#EBF5FF)] text-[color:var(--detail-accent,#3D8BD0)]'
-                        : 'border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text-secondary,#64748B)] hover:border-[color:var(--detail-border,#CBD5E1)]'
+                        : 'border-[color:var(--default-button-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text-secondary,#64748B)] hover:border-[color:var(--default-button-border,#CBD5E1)]'
                     }`}
                   >
                     {on && <Check size={12} />}

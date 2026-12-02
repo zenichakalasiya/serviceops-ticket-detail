@@ -98,7 +98,7 @@ export function AffectedItemsRow({
             <TooltipTrigger asChild>
               <button
                 onClick={() => onOpenType(t.type)}
-                className="inline-flex items-center gap-1.5 rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-2.5 py-1 text-[12px] font-medium text-[color:var(--detail-text,#364658)] transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)] hover:bg-[color:var(--detail-surface,#F9FBFD)]"
+                className="inline-flex items-center gap-1.5 rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-2.5 py-1 text-[12px] font-medium text-[color:var(--default-button-text,#364658)] transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)] hover:bg-[color:var(--detail-surface,#F9FBFD)]"
               >
                 {/* One muted grey for every type — the pills are a set, so per-type colour made
                     the row read as six unrelated badges. The icon carries the type, not the hue. */}

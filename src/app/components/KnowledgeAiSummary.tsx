@@ -50,7 +50,7 @@ export function KnowledgeAiSummary({
               onClick={generate}
               disabled={refreshing}
               className="flex items-center gap-1.5 rounded px-3 py-1.5 text-xs font-medium text-[color:var(--detail-text,#364658)] transition-opacity hover:opacity-80 disabled:opacity-60"
-              style={{ background: 'linear-gradient(90deg, rgba(76, 177, 254, 0.12) 0%, rgba(115, 30, 251, 0.12) 41.49%, rgba(249, 17, 227, 0.12$1, var(--page-background-color,#fff)' }}
+              style={{ background: 'linear-gradient(90deg, rgba(76, 177, 254, 0.12) 0%, rgba(115, 30, 251, 0.12) 41.49%, rgba(249, 17, 227, 0.12) 100%), var(--page-background-color,#fff)' }}
             >
               {refreshing ? 'Summarising…' : 'Summarise KB'}
             </button>

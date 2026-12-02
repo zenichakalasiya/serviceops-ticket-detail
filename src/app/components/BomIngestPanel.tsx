@@ -99,7 +99,7 @@ export function BomIngestPanel({ isOpen, onClose, onIngest }: BomIngestPanelProp
       {children}
     </div>
   );
-  const input = 'h-9 w-full rounded border border-[color:var(--detail-border,#d1d5db)] bg-[color:var(--page-background-color,#fff)] px-3 text-[13px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9ca3af)] focus:border-[color:var(--detail-accent,#3D8BD0)] focus:outline-none focus:ring-1 focus:ring-[color:var(--detail-accent,#3D8BD0)]';
+  const input = 'h-9 w-full rounded border border-[color:var(--field-border-color,#d1d5db)] bg-[color:var(--page-background-color,#fff)] px-3 text-[13px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9ca3af)] focus:border-[color:var(--focus-color,#3D8BD0)] focus:outline-none focus:ring-1 focus:ring-[color:var(--focus-color,#3D8BD0)]';
 
   return (
     <div className="fixed inset-0 z-[9999] flex items-center justify-end bg-black/50">
@@ -251,7 +251,7 @@ export function BomIngestPanel({ isOpen, onClose, onIngest }: BomIngestPanelProp
                 <button
                   onClick={() => apiUrl.trim() && toast.success('Fetched the document from the endpoint')}
                   disabled={!apiUrl.trim()}
-                  className="inline-flex h-9 flex-shrink-0 items-center rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-3 text-[13px] font-medium text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)] disabled:cursor-not-allowed disabled:text-[color:var(--detail-text-faint,#9CA3AF)]"
+                  className="inline-flex h-9 flex-shrink-0 items-center rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-3 text-[13px] font-medium text-[color:var(--default-button-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)] disabled:cursor-not-allowed disabled:text-[color:var(--detail-text-faint,#9CA3AF)]"
                 >Fetch</button>
               </div>
             </Field>
@@ -264,7 +264,7 @@ export function BomIngestPanel({ isOpen, onClose, onIngest }: BomIngestPanelProp
             {!ciId ? 'Pick a CI to map the components to.' : !hasSource ? 'Add a file or an API endpoint.' : 'Ready to ingest.'}
           </span>
           <div className="flex items-center gap-2">
-            <button onClick={onClose} className="inline-flex h-8 items-center rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-4 text-[13px] font-medium text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]">
+            <button onClick={onClose} className="inline-flex h-8 items-center rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-4 text-[13px] font-medium text-[color:var(--default-button-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]">
               Cancel
             </button>
             <button
@@ -324,7 +324,7 @@ export function BomIngestPanel({ isOpen, onClose, onIngest }: BomIngestPanelProp
             <div className="flex items-center justify-end gap-2 border-t border-[color:var(--detail-border,#DFE5ED)] px-5 py-3">
               <button
                 onClick={() => { setAdding(false); setNewTouched(false); }}
-                className="inline-flex h-8 items-center rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-4 text-[13px] font-medium text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]"
+                className="inline-flex h-8 items-center rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-4 text-[13px] font-medium text-[color:var(--default-button-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]"
               >Cancel</button>
               <button
                 onClick={saveNewCi}

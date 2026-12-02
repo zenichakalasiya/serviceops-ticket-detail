@@ -425,7 +425,7 @@ export function TicketGridToolbar({
               }
             }}
             placeholder={`Search ${ns}...`}
-            className="h-8 w-[260px] rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] pl-8 pr-7 text-[13px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:border-[color:var(--detail-accent,#3D8BD0)] focus:outline-none"
+            className="h-8 w-[260px] rounded border border-[color:var(--field-border-color,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] pl-8 pr-7 text-[13px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:border-[color:var(--focus-color,#3D8BD0)] focus:outline-none"
           />
           {searchQuery && (
             <button
@@ -507,7 +507,7 @@ export function TicketGridToolbar({
               onChange={(e) => setSaveName(e.target.value)}
               onKeyDown={(e) => e.key === 'Enter' && saveName.trim() && commitView('saveAs')}
               placeholder="Name"
-              className="mb-4 h-9 w-full rounded border border-[color:var(--detail-border,#DFE5ED)] px-2.5 text-[13px] text-[color:var(--detail-text,#364658)] outline-none placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:border-[color:var(--detail-accent,#3D8BD0)] focus:ring-1 focus:ring-[color:var(--detail-accent,#3D8BD0)]"
+              className="mb-4 h-9 w-full rounded border border-[color:var(--field-border-color,#DFE5ED)] px-2.5 text-[13px] text-[color:var(--detail-text,#364658)] outline-none placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:border-[color:var(--focus-color,#3D8BD0)] focus:ring-1 focus:ring-[color:var(--focus-color,#3D8BD0)]"
             />
             <label className="mb-1.5 block text-[13px] text-[color:var(--detail-text-muted,#7B8FA5)]">Visibility</label>
             <div className="mb-4 flex flex-wrap items-center gap-x-5 gap-y-2">
@@ -535,7 +535,7 @@ export function TicketGridToolbar({
                 <select
                   value={saveGroup}
                   onChange={(e) => setSaveGroup(e.target.value)}
-                  className="app-select h-9 w-full rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] pl-2.5 text-[13px] text-[color:var(--detail-text,#364658)] outline-none focus:border-[color:var(--detail-accent,#3D8BD0)] focus:ring-1 focus:ring-[color:var(--detail-accent,#3D8BD0)]"
+                  className="app-select h-9 w-full rounded border border-[color:var(--field-border-color,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] pl-2.5 text-[13px] text-[color:var(--detail-text,#364658)] outline-none focus:border-[color:var(--focus-color,#3D8BD0)] focus:ring-1 focus:ring-[color:var(--focus-color,#3D8BD0)]"
                 >
                   <option value="">Select group</option>
                   {TECH_GROUPS.map((g) => (
@@ -556,7 +556,7 @@ export function TicketGridToolbar({
               </button>
               <button
                 onClick={() => setSaveOpen(false)}
-                className="rounded border border-[color:var(--detail-border,#DFE5ED)] px-3 py-1.5 text-[13px] font-medium text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]"
+                className="rounded border border-[color:var(--default-button-border,#DFE5ED)] px-3 py-1.5 text-[13px] font-medium text-[color:var(--default-button-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]"
               >
                 Cancel
               </button>
@@ -575,7 +575,7 @@ export function TicketGridToolbar({
               ref={saveBtnRef}
               onClick={() => setSaveMenuOpen((v) => !v)}
               className={`inline-flex h-8 flex-shrink-0 items-center gap-1.5 rounded border px-2.5 text-[13px] font-medium transition-colors ${
-                saveMenuOpen ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--detail-pill-bg,#EBF5FF)] text-[color:var(--detail-accent,#3D8BD0)]' : 'border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text,#364658)] hover:bg-[color:var(--detail-surface,#F5F7FA)]'
+                saveMenuOpen ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--detail-pill-bg,#EBF5FF)] text-[color:var(--detail-accent,#3D8BD0)]' : 'border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--default-button-text,#364658)] hover:bg-[color:var(--detail-surface,#F5F7FA)]'
               }`}
             >
               <Bookmark size={14} />
@@ -655,7 +655,7 @@ export function TicketGridToolbar({
                   <button
                     key={t}
                     onClick={() => setExpTab(t)}
-                    className={`border-b-2 px-2 py-2.5 text-[13px] font-medium transition-colors ${expTab === t ? 'border-[color:var(--detail-accent,#3D8BD0)] text-[color:var(--detail-accent,#3D8BD0)]' : 'border-transparent text-[color:var(--detail-text-secondary,#64748B)] hover:border-[color:var(--detail-border,#CBD5E1)] hover:bg-[color:var(--detail-surface,#F9FAFB)]'}`}
+                    className={`border-b-2 px-2 py-2.5 text-[13px] font-medium transition-colors ${expTab === t ? 'border-[color:var(--tab-active-color,#3D8BD0)] text-[color:var(--tab-active-color,#3D8BD0)]' : 'border-transparent text-[color:var(--tab-inactive-color,#64748B)] hover:border-[color:var(--default-button-border,#CBD5E1)] hover:bg-[color:var(--detail-surface,#F9FAFB)]'}`}
                   >
                     {t === 'download' ? 'Download' : 'Export'}
                   </button>
@@ -692,7 +692,7 @@ export function TicketGridToolbar({
                             onChange={(e) => setExpQuery(e.target.value)}
                             onKeyDown={(e) => e.key === 'Escape' && setExpQuery('')}
                             placeholder="Search fields..."
-                            className="h-8 w-full rounded border border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--detail-surface,#F9FAFB)] pl-7 pr-2 text-[13px] text-[color:var(--detail-text,#364658)] outline-none placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:border-[color:var(--detail-accent,#3D8BD0)] focus:bg-[color:var(--page-background-color,#fff)]"
+                            className="h-8 w-full rounded border border-[color:var(--field-border-color,#E5E7EB)] bg-[color:var(--detail-surface,#F9FAFB)] pl-7 pr-2 text-[13px] text-[color:var(--detail-text,#364658)] outline-none placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:border-[color:var(--focus-color,#3D8BD0)] focus:bg-[color:var(--page-background-color,#fff)]"
                           />
                         </div>
                       </div>
@@ -760,7 +760,7 @@ export function TicketGridToolbar({
                         value={expPassword}
                         onChange={(e) => setExpPassword(e.target.value)}
                         placeholder="Attachment Password"
-                        className="w-full rounded border border-[color:var(--detail-border,#DFE5ED)] py-2 pl-9 pr-9 text-[13px] text-[color:var(--detail-text,#364658)] outline-none placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:border-[color:var(--detail-accent,#3D8BD0)] focus:ring-1 focus:ring-[color:var(--detail-accent,#3D8BD0)]"
+                        className="w-full rounded border border-[color:var(--field-border-color,#DFE5ED)] py-2 pl-9 pr-9 text-[13px] text-[color:var(--detail-text,#364658)] outline-none placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:border-[color:var(--focus-color,#3D8BD0)] focus:ring-1 focus:ring-[color:var(--focus-color,#3D8BD0)]"
                       />
                       <button onClick={() => setExpShowPw((v) => !v)} className="absolute right-3 top-1/2 -translate-y-1/2 text-[color:var(--detail-text-faint,#9CA3AF)] hover:text-[color:var(--detail-text,#364658)]">
                         {expShowPw ? <EyeOff size={14} /> : <Eye size={14} />}
@@ -786,7 +786,7 @@ export function TicketGridToolbar({
                   </button>
                   <button
                     onClick={() => setExpOpen(false)}
-                    className="rounded border border-[color:var(--detail-border,#DFE5ED)] px-3 py-1.5 text-[13px] font-medium text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]"
+                    className="rounded border border-[color:var(--default-button-border,#DFE5ED)] px-3 py-1.5 text-[13px] font-medium text-[color:var(--default-button-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]"
                   >
                     Cancel
                   </button>
@@ -894,7 +894,7 @@ export function TicketGridToolbar({
                           onChange={(e) => setSortQuery(e.target.value)}
                           onKeyDown={(e) => e.key === 'Escape' && setSortQuery('')}
                           placeholder="Search columns..."
-                          className="h-8 w-full rounded border border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--detail-surface,#F9FAFB)] pl-7 pr-2 text-[13px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:border-[color:var(--detail-accent,#3D8BD0)] focus:bg-[color:var(--page-background-color,#fff)] focus:outline-none"
+                          className="h-8 w-full rounded border border-[color:var(--field-border-color,#E5E7EB)] bg-[color:var(--detail-surface,#F9FAFB)] pl-7 pr-2 text-[13px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:border-[color:var(--focus-color,#3D8BD0)] focus:bg-[color:var(--page-background-color,#fff)] focus:outline-none"
                         />
                       </div>
                     </div>
@@ -1215,7 +1215,7 @@ export function TicketGridToolbar({
                         value={groupQuery}
                         onChange={(e) => setGroupQuery(e.target.value)}
                         placeholder="Search columns..."
-                        className="h-8 w-full rounded border border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--detail-surface,#F9FAFB)] px-2.5 text-[13px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:border-[color:var(--detail-accent,#3D8BD0)] focus:bg-[color:var(--page-background-color,#fff)] focus:outline-none"
+                        className="h-8 w-full rounded border border-[color:var(--field-border-color,#E5E7EB)] bg-[color:var(--detail-surface,#F9FAFB)] px-2.5 text-[13px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:border-[color:var(--focus-color,#3D8BD0)] focus:bg-[color:var(--page-background-color,#fff)] focus:outline-none"
                       />
                     </div>
                   )}
@@ -1240,7 +1240,7 @@ export function TicketGridToolbar({
                         {noun === 'request' && AI_GROUP_MENU.some((o) => o.label.toLowerCase().includes(groupQuery.trim().toLowerCase())) && (
                           <div
                             className="mx-1.5 my-1 overflow-hidden rounded-md pb-1"
-                            style={{ background: 'linear-gradient(90deg, rgba(76, 177, 254, 0.04) 0%, rgba(115, 30, 251, 0.04) 41.49%, rgba(249, 17, 227, 0.04$1, var(--page-background-color,#fff)' }}
+                            style={{ background: 'linear-gradient(90deg, rgba(76, 177, 254, 0.04) 0%, rgba(115, 30, 251, 0.04) 41.49%, rgba(249, 17, 227, 0.04) 100%), var(--page-background-color,#fff)' }}
                           >
                             <div className="flex items-center gap-1.5 px-3 pb-1 pt-2 text-[11px] font-semibold uppercase tracking-wide text-[color:var(--detail-text-muted,#7B8FA5)]">
                               <AiSparkle size={12} className="flex-shrink-0" />

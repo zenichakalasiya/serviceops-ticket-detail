@@ -40,7 +40,7 @@ export function VmFixCvesTab({ id }: { id: string }) {
       {ownUpdate && <div className="mb-3 rounded-lg bg-[color:var(--detail-surface,#F9FAFB)] px-4 py-2.5 text-[13px] text-[color:var(--detail-text,#364658)]">{f.key} is cumulative: it includes the updates Microsoft lists for each CVE (the CVE's Own Update column). Install {f.package ? `${f.package} (contains ${f.key})` : f.key} rather than those older updates.</div>}
       <div className="relative mb-2.5 w-[320px] max-w-full">
         <Search className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[color:var(--detail-text-faint,#9ca3af)]" size={15} />
-        <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search CVE ID or title" className="h-8 w-full rounded border border-[color:var(--field-border-color,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] pl-9 pr-8 text-[13px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:border-[color:var(--detail-accent,#3D8BD0)] focus:outline-none" />
+        <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search CVE ID or title" className="h-8 w-full rounded border border-[color:var(--field-border-color,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] pl-9 pr-8 text-[13px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:border-[color:var(--focus-color,#3D8BD0)] focus:outline-none" />
         {q && <button type="button" aria-label="Clear search" onClick={() => setQ('')} className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[color:var(--detail-text-faint,#9ca3af)] hover:text-[color:var(--detail-text,#364658)]"><X size={15} /></button>}
       </div>
       <div className="mb-3 flex flex-wrap items-center gap-2">
@@ -48,7 +48,7 @@ export function VmFixCvesTab({ id }: { id: string }) {
           const on = view === v;
           return (
             <button key={v} type="button" aria-pressed={on} disabled={!n && v !== 'all'} onClick={() => setView(v)}
-              className={`inline-flex h-8 items-center gap-1.5 rounded border px-3 text-[13px] font-medium transition-colors disabled:cursor-default disabled:opacity-50 ${on ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--detail-pill-bg,#EBF5FF)] text-[color:var(--detail-accent,#3D8BD0)]' : 'border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text,#364658)] enabled:hover:border-[color:var(--detail-accent,#3D8BD0)] enabled:hover:text-[color:var(--detail-accent,#3D8BD0)]'}`}>
+              className={`inline-flex h-8 items-center gap-1.5 rounded border px-3 text-[13px] font-medium transition-colors disabled:cursor-default disabled:opacity-50 ${on ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--detail-pill-bg,#EBF5FF)] text-[color:var(--detail-accent,#3D8BD0)]' : 'border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--default-button-text,#364658)] enabled:hover:border-[color:var(--detail-accent,#3D8BD0)] enabled:hover:text-[color:var(--detail-accent,#3D8BD0)]'}`}>
               {label}<span className={`text-[12px] tabular-nums ${on ? 'text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text-muted,#7B8FA5)]'}`}>{n.toLocaleString()}</span>
             </button>
           );

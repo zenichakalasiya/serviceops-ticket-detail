@@ -10,13 +10,13 @@ import { SplitCta } from './CreateFormKit';
 export type StepState = 'done' | 'error' | 'todo';
 export interface StepItem { title: string; sub: string; state: StepState }
 
-const btn2 = 'h-8 rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-3 text-[12px] font-medium text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F9FAFB)]';
+const btn2 = 'h-8 rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-3 text-[12px] font-medium text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F9FAFB)]';
 const btn1 = 'h-8 rounded bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] px-3 text-[12px] font-medium text-[color:var(--on-fill,#fff)] transition-colors hover:bg-[color:var(--primary-button-hover-bg,#3478B5)] hover:[--on-fill:var(--primary-button-text,#fff)]';
 
 function Badge({ n, state, current }: { n: number; state: StepState; current: boolean }) {
   const cls = state === 'error' ? 'bg-[color:var(--detail-tag-danger-bg,#FEF3F2)] text-[color:var(--detail-tag-danger-text,#D92D20)] ring-1 ring-[color:var(--red-20,#F5C2C2)]'
     : current ? 'bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] text-[color:var(--on-fill,#fff)]'
-      : state === 'done' ? 'bg-[color:var(--detail-tag-success-bg,#E7F6EC)] text-[color:var(--green-60,#16A34A)]'
+      : state === 'done' ? 'bg-[color:var(--detail-tag-success-bg,#E7F6EC)] text-[color:var(--detail-tag-success-text,#16A34A)]'
         : 'bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text-secondary,#64748B)] ring-1 ring-[color:var(--detail-border,#DFE5ED)]';
   return (
     <span className={'flex size-6 flex-shrink-0 items-center justify-center rounded-full text-[11.5px] font-semibold tabular-nums ' + cls}>
@@ -61,8 +61,8 @@ export function SteppedPageShell({ title, onBack, error, secondary, final, split
         <h1 className="truncate text-[16px] font-medium text-[color:var(--detail-text,#364658)]">{title}</h1>
         <div className="ml-auto flex flex-shrink-0 items-center gap-2.5">
           {error && <span className="text-[12px] text-[color:var(--red-50,#F25C4E)]">{error}</span>}
-          <button type="button" onClick={onBack} className="rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-3 py-1.5 text-[12px] font-medium text-[color:var(--detail-text-muted,#7B8FA5)] transition-colors hover:bg-[color:var(--detail-surface,#F9FAFB)] hover:text-[color:var(--detail-text,#364658)]">Cancel</button>
-          {secondary && !split && !secondaryBeside && <button type="button" onClick={secondary.onClick} className="rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-3 py-1.5 text-[12px] font-medium text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F9FAFB)]">{secondary.label}</button>}
+          <button type="button" onClick={onBack} className="rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-3 py-1.5 text-[12px] font-medium text-[color:var(--detail-text-muted,#7B8FA5)] transition-colors hover:bg-[color:var(--detail-surface,#F9FAFB)] hover:text-[color:var(--detail-text,#364658)]">Cancel</button>
+          {secondary && !split && !secondaryBeside && <button type="button" onClick={secondary.onClick} className="rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-3 py-1.5 text-[12px] font-medium text-[color:var(--default-button-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F9FAFB)]">{secondary.label}</button>}
         </div>
       </div>
       <div className="flex min-h-0 flex-1">

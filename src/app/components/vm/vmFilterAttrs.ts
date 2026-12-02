@@ -15,20 +15,20 @@ export const VM_PRIO_OPTIONS = [
   { label: 'P1', color: 'var(--red-60,#EF4444)', hint: 'Exploited in the wild (CISA KEV, Microsoft)' },
   { label: 'P2', color: 'var(--orange-65,#F97316)', hint: 'Likely exploited: EPSS 10% or more' },
   { label: 'P3', color: 'var(--yellow-60,#F59E0B)', hint: 'Serious: CVSS 7.0 or more' },
-  { label: 'P4', color: '#94A3B8', hint: 'Other: lower severity or not applicable here' },
+  { label: 'P4', color: 'var(--detail-text-faint,#94A3B8)', hint: 'Other: lower severity or not applicable here' },
 ];
 export const VM_SEVERITY_OPTIONS = [
-  { label: 'Critical', color: '#D92D20' }, { label: 'High', color: '#EA580C' }, { label: 'Medium', color: '#EAB308' }, { label: 'Low', color: '#16A34A' },
+  { label: 'Critical', color: 'var(--red-60,#D92D20)' }, { label: 'High', color: 'var(--orange-65,#EA580C)' }, { label: 'Medium', color: 'var(--yellow-60,#EAB308)' }, { label: 'Low', color: 'var(--green-60,#16A34A)' },
 ];
 export const VM_PATCH_SEVERITY_OPTIONS = [
-  { label: 'Critical', color: 'var(--red-60,#DC2626)' }, { label: 'Important', color: 'var(--orange-65,#F97316)' }, { label: 'Moderate', color: 'var(--yellow-60,#F59E0B)' }, { label: 'Low', color: 'var(--green-50,#22C55E)' }, { label: 'Unspecified', color: '#94A3B8' },
+  { label: 'Critical', color: 'var(--red-60,#DC2626)' }, { label: 'Important', color: 'var(--orange-65,#F97316)' }, { label: 'Moderate', color: 'var(--yellow-60,#F59E0B)' }, { label: 'Low', color: 'var(--green-50,#22C55E)' }, { label: 'Unspecified', color: 'var(--detail-text-faint,#94A3B8)' },
 ];
 /* The same words vmData's EPSS_BANDS use (this file must not import vmData). */
 export const VM_EPSS_OPTIONS = [
   { label: 'Very high (50% or more)', color: 'var(--detail-tag-danger-text,#B42318)' }, { label: 'High (10% to 50%)', color: 'var(--red-60,#DC2626)' }, { label: 'Elevated (1% to 10%)', color: 'var(--orange-65,#F97316)' },
-  { label: 'Low (under 1%)', color: '#94A3B8' }, { label: 'Not scored', color: '#CBD5E1' },
+  { label: 'Low (under 1%)', color: 'var(--detail-text-faint,#94A3B8)' }, { label: 'Not scored', color: 'var(--border-color-hover,#CBD5E1)' },
 ];
-const YES_BAD = [{ label: 'Yes', color: 'var(--red-60,#DC2626)' }, { label: 'No', color: '#94A3B8' }];
+const YES_BAD = [{ label: 'Yes', color: 'var(--red-60,#DC2626)' }, { label: 'No', color: 'var(--detail-text-faint,#94A3B8)' }];
 const YES_GOOD = [{ label: 'Yes', color: 'var(--green-50,#22C55E)' }, { label: 'No', color: 'var(--red-60,#DC2626)' }];
 const FIX_WORD = [{ label: 'Yes', color: 'var(--green-50,#22C55E)' }, { label: 'Partly', color: 'var(--orange-50,#F59E0B)' }, { label: 'No', color: 'var(--red-60,#DC2626)' }];
 export const VM_CATEGORY_OPTIONS = o(['Security Updates', 'Software Upgrade', 'No Fix Yet', 'Restart', 'Configuration']);
@@ -149,8 +149,8 @@ export const setVmDrill = (page: string, rules: Rule[]) => { pending = { page, r
 export const takeVmDrill = (page: string) => { if (pending?.page !== page) return undefined; const r = pending.rules; pending = null; return r; };
 
 /* Exceptions (Zeni, 1 Dec 2026) */
-export const VM_EXC_TYPE_OPTIONS = [{ label: 'False positive', color: '#7C3AED' }, { label: 'Accepted risk', color: '#D97706' }];
-export const VM_EXC_VALIDITY_OPTIONS = [{ label: 'Permanent', color: '#64748B' }, { label: 'Temporary', color: '#3D8BD0' }, { label: 'Expired', color: '#B6C0CC' }];
+export const VM_EXC_TYPE_OPTIONS = [{ label: 'False positive', color: 'var(--purple-80,#7C3AED)' }, { label: 'Accepted risk', color: '#D97706' }];
+export const VM_EXC_VALIDITY_OPTIONS = [{ label: 'Permanent', color: 'var(--detail-text-muted,#64748B)' }, { label: 'Temporary', color: 'var(--blue-50,#3D8BD0)' }, { label: 'Expired', color: '#B6C0CC' }];
 export const VM_EXC_FILTER_ATTRS: Attr[] = [
   { key: 'subject', label: 'Exception', icon: Bug, type: 'text' },
   { key: 'x_excType', label: 'Type', icon: ShieldCheck, type: 'select', options: VM_EXC_TYPE_OPTIONS },

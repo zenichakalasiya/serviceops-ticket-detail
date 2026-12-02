@@ -18,9 +18,9 @@ interface Row {
 }
 
 const KIND_STYLE: Record<Exclude<DiffKind, 'same'>, { bg: string; bar: string; label: string; swatch: string }> = {
-  modified: { bg: 'var(--detail-tag-warning-bg,#FEF7E6)', bar: 'var(--yellow-60,#F59E0B)', label: 'Modified', swatch: 'var(--yellow-60,#F59E0B)' },
-  inserted: { bg: 'var(--detail-tag-success-bg,#ECFDF3)', bar: 'var(--green-50,#22C55E)', label: 'Inserted', swatch: 'var(--green-50,#22C55E)' },
-  deleted: { bg: 'var(--detail-tag-danger-bg,#FEF3F2)', bar: 'var(--red-60,#EF4444)', label: 'Deleted', swatch: 'var(--red-60,#EF4444)' },
+  modified: { bg: 'var(--detail-tag-warning-bg,#FEF7E6)', bar: 'var(--detail-tag-warning-text,#F59E0B)', label: 'Modified', swatch: 'var(--detail-tag-warning-text,#F59E0B)' },
+  inserted: { bg: 'var(--detail-tag-success-bg,#ECFDF3)', bar: 'var(--detail-tag-success-text,#22C55E)', label: 'Inserted', swatch: 'var(--detail-tag-success-text,#22C55E)' },
+  deleted: { bg: 'var(--detail-tag-danger-bg,#FEF3F2)', bar: 'var(--detail-tag-danger-text,#EF4444)', label: 'Deleted', swatch: 'var(--detail-tag-danger-text,#EF4444)' },
 };
 
 /** Longest-common-subsequence line diff, then adjacent delete/insert runs are paired into
@@ -142,7 +142,7 @@ export function BomDiffView({ endpointId, productKey, type, older, newer, spotli
             value={side === 'left' ? leftQ : rightQ}
             onChange={(e) => (side === 'left' ? setLeftQ : setRightQ)(e.target.value)}
             placeholder="Search"
-            className="h-7 w-full rounded border border-[color:var(--detail-border,#d1d5db)] bg-[color:var(--page-background-color,#fff)] pl-2.5 pr-7 text-[12px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9ca3af)] focus:border-[color:var(--detail-accent,#3D8BD0)] focus:outline-none focus:ring-1 focus:ring-[color:var(--detail-accent,#3D8BD0)]"
+            className="h-7 w-full rounded border border-[color:var(--field-border-color,#d1d5db)] bg-[color:var(--page-background-color,#fff)] pl-2.5 pr-7 text-[12px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9ca3af)] focus:border-[color:var(--focus-color,#3D8BD0)] focus:outline-none focus:ring-1 focus:ring-[color:var(--focus-color,#3D8BD0)]"
           />
           {(side === 'left' ? leftQ : rightQ) ? (
             <button
@@ -165,7 +165,7 @@ export function BomDiffView({ endpointId, productKey, type, older, newer, spotli
           <select
             value={kind}
             onChange={(e) => setKind(e.target.value as DiffKind | 'all')}
-            className="app-select h-8 rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] pl-2.5 pr-8 text-[13px] font-medium text-[color:var(--detail-text,#364658)] focus:border-[color:var(--detail-accent,#3D8BD0)] focus:outline-none"
+            className="app-select h-8 rounded border border-[color:var(--field-border-color,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] pl-2.5 pr-8 text-[13px] font-medium text-[color:var(--detail-text,#364658)] focus:border-[color:var(--focus-color,#3D8BD0)] focus:outline-none"
           >
             <option value="all">All lines ({rows.length})</option>
             <option value="inserted">Inserted ({counts.inserted})</option>
@@ -196,13 +196,13 @@ export function BomDiffView({ endpointId, productKey, type, older, newer, spotli
             onClick={() => jump(-1)}
             disabled={!targets.length}
             title="Previous change"
-            className="flex size-7 items-center justify-center rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text-muted,#7B8FA5)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)] hover:text-[color:var(--detail-text,#364658)] disabled:cursor-not-allowed disabled:opacity-40"
+            className="flex size-7 items-center justify-center rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text-muted,#7B8FA5)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)] hover:text-[color:var(--detail-text,#364658)] disabled:cursor-not-allowed disabled:opacity-40"
           ><ChevronUp size={14} /></button>
           <button
             onClick={() => jump(1)}
             disabled={!targets.length}
             title="Next change"
-            className="flex size-7 items-center justify-center rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text-muted,#7B8FA5)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)] hover:text-[color:var(--detail-text,#364658)] disabled:cursor-not-allowed disabled:opacity-40"
+            className="flex size-7 items-center justify-center rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text-muted,#7B8FA5)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)] hover:text-[color:var(--detail-text,#364658)] disabled:cursor-not-allowed disabled:opacity-40"
           ><ChevronDown size={14} /></button>
         </div>
       </div>

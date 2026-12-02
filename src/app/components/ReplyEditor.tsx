@@ -302,21 +302,21 @@ export function ReplyEditor({
                     placeholder="KB ID (e.g., KB-1234)"
                     value={newKbId}
                     onChange={(e) => setNewKbId(e.target.value)}
-                    className="w-full px-2 py-1 text-xs border border-[color:var(--detail-border,#DFE5ED)] rounded focus:outline-none focus:border-[color:var(--detail-accent,#3D8BD0)]"
+                    className="w-full px-2 py-1 text-xs border border-[color:var(--field-border-color,#DFE5ED)] rounded focus:outline-none focus:border-[color:var(--focus-color,#3D8BD0)]"
                   />
                   <input
                     type="text"
                     placeholder="Title (e.g., KB-1234: Troubleshooting Guide)"
                     value={newKbTitle}
                     onChange={(e) => setNewKbTitle(e.target.value)}
-                    className="w-full px-2 py-1 text-xs border border-[color:var(--detail-border,#DFE5ED)] rounded focus:outline-none focus:border-[color:var(--detail-accent,#3D8BD0)]"
+                    className="w-full px-2 py-1 text-xs border border-[color:var(--field-border-color,#DFE5ED)] rounded focus:outline-none focus:border-[color:var(--focus-color,#3D8BD0)]"
                   />
                   <input
                     type="text"
                     placeholder="URL (e.g., https://kb.motadata.com/article/1234)"
                     value={newKbUrl}
                     onChange={(e) => setNewKbUrl(e.target.value)}
-                    className="w-full px-2 py-1 text-xs border border-[color:var(--detail-border,#DFE5ED)] rounded focus:outline-none focus:border-[color:var(--detail-accent,#3D8BD0)]"
+                    className="w-full px-2 py-1 text-xs border border-[color:var(--field-border-color,#DFE5ED)] rounded focus:outline-none focus:border-[color:var(--focus-color,#3D8BD0)]"
                   />
                   <div className="flex gap-2">
                     <button

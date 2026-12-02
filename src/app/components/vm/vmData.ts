@@ -23,7 +23,7 @@ export const PRIO_HINT: Record<Prio, string> = {
   P3: 'CVSS 7.0 or more',
   P4: 'Lower severity or not applicable here',
 };
-export const PRIO_COLOR: Record<Prio, string> = { P0: 'var(--detail-tag-danger-text,#912018)', P1: '#EF4444', P2: '#F97316', P3: '#F59E0B', P4: '#94A3B8' };
+export const PRIO_COLOR: Record<Prio, string> = { P0: 'var(--detail-tag-danger-text,#912018)', P1: 'var(--red-50,#EF4444)', P2: 'var(--orange-60,#F97316)', P3: 'var(--yellow-60,#F59E0B)', P4: 'var(--detail-text-faint,#94A3B8)' };
 export const PRIO_TONE: Record<Prio, { bg: string; text: string }> = {
   P0: { bg: 'var(--detail-tag-danger-bg,#FEE4E2)', text: 'var(--detail-tag-danger-text,#912018)' },
   P1: { bg: 'var(--detail-tag-danger-bg,#FEF3F2)', text: 'var(--detail-tag-danger-text,#B42318)' },
@@ -33,7 +33,7 @@ export const PRIO_TONE: Record<Prio, { bg: string; text: string }> = {
 };
 export const prioLabel = (p: Prio) => `${p} · ${PRIO_NAME[p]}`;
 export const PRIO_OPTIONS = PRIOS.map((p) => ({ label: prioLabel(p), color: PRIO_COLOR[p] }));
-export const SEVERITY_COLOR: Record<string, string> = { Critical: '#D92D20', High: '#EA580C', Medium: '#EAB308', Low: '#16A34A' }; /* red · orange · yellow · green (Zeni) */
+export const SEVERITY_COLOR: Record<string, string> = { Critical: 'var(--red-60,#D92D20)', High: 'var(--orange-65,#EA580C)', Medium: 'var(--yellow-60,#EAB308)', Low: 'var(--green-60,#16A34A)' }; /* red · orange · yellow · green (Zeni) */
 
 export interface VmSoftware {
   /** `${endpointId}:${index}` — a software row belongs to ONE endpoint. */

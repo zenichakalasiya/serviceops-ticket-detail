@@ -106,7 +106,7 @@ export function AddWorkLogModal({ isOpen, onClose, onAdd, editingLog, onUpdate }
               <div className="relative">
                 <button
                   onClick={() => setShowTechDropdown((v) => !v)}
-                  className="w-full flex items-center justify-between gap-2 px-3 py-2 border border-[color:var(--detail-border,#DFE5ED)] rounded-lg hover:border-[color:var(--detail-accent,#3D8BD0)] focus:outline-none focus:border-[color:var(--detail-accent,#3D8BD0)] transition-colors"
+                  className="w-full flex items-center justify-between gap-2 px-3 py-2 border border-[color:var(--default-button-border,#DFE5ED)] rounded-lg hover:border-[color:var(--detail-accent,#3D8BD0)] focus:outline-none focus:border-[color:var(--focus-color,#3D8BD0)] transition-colors"
                 >
                   <span className="flex items-center gap-2 min-w-0">
                     <span
@@ -173,7 +173,7 @@ export function AddWorkLogModal({ isOpen, onClose, onAdd, editingLog, onUpdate }
               onChange={(e) => setDescription(e.target.value)}
               rows={6}
               placeholder="Description"
-              className="w-full px-3 py-2 border border-[color:var(--detail-border,#DFE5ED)] rounded text-[13px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:outline-none focus:border-[color:var(--detail-accent,#3D8BD0)] resize-none transition-colors"
+              className="w-full px-3 py-2 border border-[color:var(--field-border-color,#DFE5ED)] rounded text-[13px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:outline-none focus:border-[color:var(--focus-color,#3D8BD0)] resize-none transition-colors"
             />
           </div>
         </div>
@@ -188,7 +188,7 @@ export function AddWorkLogModal({ isOpen, onClose, onAdd, editingLog, onUpdate }
           </button>
           <button
             onClick={handleClose}
-            className="px-5 py-2 border border-[color:var(--detail-border,#DFE5ED)] text-[color:var(--detail-text,#364658)] text-[14px] font-medium rounded hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)] transition-colors"
+            className="px-5 py-2 border border-[color:var(--default-button-border,#DFE5ED)] text-[color:var(--default-button-text,#364658)] text-[14px] font-medium rounded hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)] transition-colors"
           >
             Cancel
           </button>

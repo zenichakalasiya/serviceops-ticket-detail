@@ -491,7 +491,7 @@ function genChildren(parentId: string, depth: number, profile?: 'cmdb'): TreeNod
 /* Small keycap chip used by the shortcuts popup. */
 function Kbd({ children }: { children: React.ReactNode }) {
   return (
-    <kbd className="inline-flex min-w-[20px] h-[20px] items-center justify-center rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--detail-surface,#F8FAFC)] px-1.5 text-[10px] font-semibold text-[color:var(--detail-text,#364658)] shadow-[0_1px_0_#DFE5ED]">
+    <kbd className="inline-flex min-w-[20px] h-[20px] items-center justify-center rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--detail-surface,#F8FAFC)] px-1.5 text-[10px] font-semibold text-[color:var(--detail-text,#364658)] shadow-[0_1px_0_var(--detail-border-soft,#DFE5ED)]">
       {children}
     </kbd>
   );
@@ -510,7 +510,7 @@ function CanvasControls({ panBy, showMap, setShowMap, legend, showLegend, setSho
   const rf = useReactFlow();
   const [showKeys, setShowKeys] = useState(false);
   const btn = 'inline-flex items-center justify-center size-7 text-[color:var(--detail-text-secondary,#6B7280)] hover:bg-[color:var(--detail-surface,#F5F7FA)] transition-colors';
-  const padBtn = 'inline-flex items-center justify-center size-7 rounded-md border border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)] shadow-sm text-[color:var(--detail-text-secondary,#6B7280)] hover:bg-[color:var(--detail-surface,#F5F7FA)] transition-colors';
+  const padBtn = 'inline-flex items-center justify-center size-7 rounded-md border border-[color:var(--default-button-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)] shadow-sm text-[color:var(--detail-text-secondary,#6B7280)] hover:bg-[color:var(--detail-surface,#F5F7FA)] transition-colors';
   return (
     <>
       {/* Top-right: keyboard shortcuts · fit & center · zoom in/out */}
@@ -523,7 +523,7 @@ function CanvasControls({ panBy, showMap, setShowMap, legend, showLegend, setSho
             <TooltipContent side="left">Keyboard shortcuts</TooltipContent>
           </Tooltip>
           <Tooltip>
-            <TooltipTrigger asChild><button onClick={() => rf.fitView({ padding: 0.2, duration: 300 })} className={`${btn} border-t border-[color:var(--detail-border,#E5E7EB)]`}><Maximize size={13} /></button></TooltipTrigger>
+            <TooltipTrigger asChild><button onClick={() => rf.fitView({ padding: 0.2, duration: 300 })} className={`${btn} border-t border-[color:var(--default-button-border,#E5E7EB)]`}><Maximize size={13} /></button></TooltipTrigger>
             <TooltipContent side="left">Fit &amp; center</TooltipContent>
           </Tooltip>
         </div>
@@ -533,7 +533,7 @@ function CanvasControls({ panBy, showMap, setShowMap, legend, showLegend, setSho
             <TooltipContent side="left">Zoom in</TooltipContent>
           </Tooltip>
           <Tooltip>
-            <TooltipTrigger asChild><button onClick={() => rf.zoomOut({ duration: 150 })} className={`${btn} border-t border-[color:var(--detail-border,#E5E7EB)]`}><Minus size={14} /></button></TooltipTrigger>
+            <TooltipTrigger asChild><button onClick={() => rf.zoomOut({ duration: 150 })} className={`${btn} border-t border-[color:var(--default-button-border,#E5E7EB)]`}><Minus size={14} /></button></TooltipTrigger>
             <TooltipContent side="left">Zoom out</TooltipContent>
           </Tooltip>
         </div>
@@ -635,7 +635,7 @@ function CanvasControls({ panBy, showMap, setShowMap, legend, showLegend, setSho
         <div className="flex items-center gap-2">
           <Tooltip>
             <TooltipTrigger asChild>
-              <button onClick={() => { const open = !showLegend; setShowLegend(open); if (open) setShowMap(false); }} className={`flex size-8 items-center justify-center rounded border shadow-sm transition-colors ${showLegend ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] text-[color:var(--on-fill,#fff)]' : 'border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text-secondary,#6B7280)] hover:bg-[color:var(--detail-surface,#F5F7FA)]'}`}>
+              <button onClick={() => { const open = !showLegend; setShowLegend(open); if (open) setShowMap(false); }} className={`flex size-8 items-center justify-center rounded border shadow-sm transition-colors ${showLegend ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] text-[color:var(--on-fill,#fff)]' : 'border-[color:var(--default-button-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text-secondary,#6B7280)] hover:bg-[color:var(--detail-surface,#F5F7FA)]'}`}>
                 <List size={15} />
               </button>
             </TooltipTrigger>
@@ -643,7 +643,7 @@ function CanvasControls({ panBy, showMap, setShowMap, legend, showLegend, setSho
           </Tooltip>
           <Tooltip>
             <TooltipTrigger asChild>
-              <button onClick={() => { const open = !showMap; setShowMap(open); if (open) setShowLegend(false); }} className={`flex size-8 items-center justify-center rounded border shadow-sm transition-colors ${showMap ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] text-[color:var(--on-fill,#fff)]' : 'border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text-secondary,#6B7280)] hover:bg-[color:var(--detail-surface,#F5F7FA)]'}`}>
+              <button onClick={() => { const open = !showMap; setShowMap(open); if (open) setShowLegend(false); }} className={`flex size-8 items-center justify-center rounded border shadow-sm transition-colors ${showMap ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] text-[color:var(--on-fill,#fff)]' : 'border-[color:var(--default-button-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text-secondary,#6B7280)] hover:bg-[color:var(--detail-surface,#F5F7FA)]'}`}>
                 <MapIcon size={15} />
               </button>
             </TooltipTrigger>

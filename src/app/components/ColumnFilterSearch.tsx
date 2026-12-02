@@ -181,7 +181,7 @@ export function ColumnFilterSearch<T>({ rows, fields, query, onQuery, conditions
                   onChange={(e) => setValueQ(e.target.value)}
                   onKeyDown={(e) => { if (e.key === 'Enter') add(isListOp(step.op!) && values.length === 1 ? values[0] : valueQ); }}
                   placeholder={isListOp(step.op) ? 'Search values...' : 'Type a value, then Enter'}
-                  className="h-8 w-full rounded border border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--detail-surface,#F9FAFB)] px-3 text-[13px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:border-transparent focus:outline-none focus:ring-2 focus:ring-[color:var(--detail-accent,#3D8BD0)]"
+                  className="h-8 w-full rounded border border-[color:var(--field-border-color,#E5E7EB)] bg-[color:var(--detail-surface,#F9FAFB)] px-3 text-[13px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:border-transparent focus:outline-none focus:ring-2 focus:ring-[color:var(--focus-color,#3D8BD0)]"
                 />
               </div>
               {isListOp(step.op) && (

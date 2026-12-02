@@ -482,7 +482,7 @@ export function ProblemListingPage({ onNavigate }: { onNavigate?: (page: string)
               onClick={openSuggestedGroup}
               onKeyDown={(e) => e.key === 'Enter' && openSuggestedGroup()}
               className="cursor-pointer border-b border-[color:var(--purple-10,#EFE4FE)] transition-shadow hover:shadow-[inset_0_0_0_1px_rgba(115,30,251,0.25)]"
-              style={{ background: 'linear-gradient(90deg, rgba(76,177,254,0.05) 0%, rgba(115,30,251,0.05) 41.49%, rgba(249,17,227,0.05$1, var(--page-background-color,#fff)' }}
+              style={{ background: 'linear-gradient(90deg, rgba(76,177,254,0.05) 0%, rgba(115,30,251,0.05) 41.49%, rgba(249,17,227,0.05) 100%), var(--page-background-color,#fff)' }}
             >
               <div className="flex min-w-0 items-center gap-3 px-6 py-2">
                 <span
@@ -615,7 +615,7 @@ export function ProblemListingPage({ onNavigate }: { onNavigate?: (page: string)
                           setJumpOpen((v) => !v);
                           setJumpQuery('');
                         }}
-                        className="inline-flex h-7 items-center gap-1.5 rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-2.5 text-[12px] font-medium text-[color:var(--detail-text,#364658)] transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)] hover:bg-[color:var(--detail-surface,#F5FAFF)]"
+                        className="inline-flex h-7 items-center gap-1.5 rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-2.5 text-[12px] font-medium text-[color:var(--default-button-text,#364658)] transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)] hover:bg-[color:var(--detail-surface,#F5FAFF)]"
                       >
                         Jump to group
                         <ChevronUp size={13} className={`text-[color:var(--detail-text-faint,#9CA3AF)] transition-transform ${jumpOpen ? 'rotate-180' : ''}`} />
@@ -632,7 +632,7 @@ export function ProblemListingPage({ onNavigate }: { onNavigate?: (page: string)
                               }}
                               onBlur={() => setJumpOpen(false)}
                               placeholder={'Search ' + footerGroup.label.toLowerCase() + '...'}
-                              className="h-8 w-full rounded border border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--detail-surface,#F9FAFB)] px-2.5 text-[12px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:border-[color:var(--detail-accent,#3D8BD0)] focus:bg-[color:var(--page-background-color,#fff)] focus:outline-none"
+                              className="h-8 w-full rounded border border-[color:var(--field-border-color,#E5E7EB)] bg-[color:var(--detail-surface,#F9FAFB)] px-2.5 text-[12px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:border-[color:var(--focus-color,#3D8BD0)] focus:bg-[color:var(--page-background-color,#fff)] focus:outline-none"
                             />
                           </div>
                           {/* onMouseDown beats the input blur so the pick lands. */}

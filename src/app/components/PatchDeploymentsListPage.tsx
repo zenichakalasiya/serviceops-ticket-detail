@@ -160,7 +160,7 @@ function PatchDeploymentsToolbar({ searchQuery, setSearchQuery, view, onView, on
                       value={viewQuery}
                       onChange={(e) => setViewQuery(e.target.value)}
                       placeholder="Search"
-                      className="h-9 w-full rounded border border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)] px-3 text-[13px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:border-[color:var(--detail-accent,#3D8BD0)] focus:outline-none focus:ring-1 focus:ring-[color:var(--detail-accent,#3D8BD0)]"
+                      className="h-9 w-full rounded border border-[color:var(--field-border-color,#E5E7EB)] bg-[color:var(--page-background-color,#fff)] px-3 text-[13px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:border-[color:var(--focus-color,#3D8BD0)] focus:outline-none focus:ring-1 focus:ring-[color:var(--focus-color,#3D8BD0)]"
                     />
                   </div>
                   <div className="max-h-[300px] overflow-y-auto">
@@ -240,7 +240,7 @@ function PatchDeploymentsToolbar({ searchQuery, setSearchQuery, view, onView, on
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Select field to search..."
-            className="h-[36px] w-full rounded border border-[color:var(--detail-border,#d1d5db)] bg-[color:var(--page-background-color,#fff)] pl-3 pr-10 text-[13px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9ca3af)] focus:border-[color:var(--detail-accent,#3D8BD0)] focus:outline-none focus:ring-1 focus:ring-[color:var(--detail-accent,#3D8BD0)]"
+            className="h-[36px] w-full rounded border border-[color:var(--field-border-color,#d1d5db)] bg-[color:var(--page-background-color,#fff)] pl-3 pr-10 text-[13px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9ca3af)] focus:border-[color:var(--focus-color,#3D8BD0)] focus:outline-none focus:ring-1 focus:ring-[color:var(--focus-color,#3D8BD0)]"
           />
           {searchQuery ? (
             <button

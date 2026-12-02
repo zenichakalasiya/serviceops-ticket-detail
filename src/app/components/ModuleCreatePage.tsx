@@ -627,7 +627,7 @@ export function ModuleCreatePage({ spec, target, onClose, embedded }: { spec: Mo
         const net = items.reduce((s, it) => s + (Number(it.qty) || 0) * (Number(it.price) || 0), 0);
         const tax = items.reduce((s, it) => s + (Number(it.qty) || 0) * (Number(it.price) || 0) * ((Number(it.tax) || 0) / 100), 0);
         const cur = String(v.currency ?? 'INR');
-        const cell = 'h-8 w-full rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-2 text-right text-[12px] tabular-nums text-[color:var(--detail-text,#364658)] focus:border-[color:var(--detail-accent,#3D8BD0)] focus:outline-none focus:ring-1 focus:ring-[color:var(--detail-accent,#3D8BD0)]';
+        const cell = 'h-8 w-full rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-2 text-right text-[12px] tabular-nums text-[color:var(--detail-text,#364658)] focus:border-[color:var(--focus-color,#3D8BD0)] focus:outline-none focus:ring-1 focus:ring-[color:var(--focus-color,#3D8BD0)]';
         return (
           <TargetBox title="Items" count={items.length} addLabel="Add Items" onAdd={() => setPicker('items')} addReason={!v.vendor || !v.currency ? 'Choose the vendor and currency first' : undefined} emptyArt={<EmptyItemsArt />} emptyText={!v.vendor || !v.currency ? 'Choose the vendor and currency above first — the products listed are that vendor’s.' : 'No items yet — add what you are buying. Quantity, price and tax can be changed on each line.'}>
             <BoxTable heads={['Product', 'Quantity', `Price (${cur})`, 'Tax (%)', `Amount (${cur})`, '']} widths={['', '11%', '17%', '11%', '17%', '48px']} minW={760}>
@@ -854,7 +854,7 @@ export function ModuleCreatePage({ spec, target, onClose, embedded }: { spec: Mo
               <div className="flex flex-wrap gap-2">
                 {extra.filter((p) => !moreOpen.includes(p.g.title)).map((p) => (
                   <button key={p.g.title} type="button" onClick={() => toggle(p.g.title)} title={p.g.sub}
-                    className="flex h-8 items-center gap-1.5 rounded border border-dashed border-[color:var(--detail-border,#CBD5E1)] px-3 text-[12px] font-medium text-[color:var(--detail-text,#364658)] transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)] hover:text-[color:var(--detail-accent,#3D8BD0)]">
+                    className="flex h-8 items-center gap-1.5 rounded border border-dashed border-[color:var(--default-button-border,#CBD5E1)] px-3 text-[12px] font-medium text-[color:var(--default-button-text,#364658)] transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)] hover:text-[color:var(--detail-accent,#3D8BD0)]">
                     <Plus size={13} />{p.g.title}
                   </button>
                 ))}

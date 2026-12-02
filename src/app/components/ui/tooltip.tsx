@@ -74,7 +74,7 @@ function TooltipTrigger({
 
 function TooltipContent({
   className,
-  arrowClassName = "bg-primary fill-primary",
+  arrowClassName = "bg-[color:var(--tooltip-background-color,var(--primary))] fill-[color:var(--tooltip-background-color,var(--primary))]",
   hideArrow = false,
   sideOffset = 0,
   children,
@@ -92,7 +92,7 @@ function TooltipContent({
         data-slot="tooltip-content"
         sideOffset={sideOffset}
         className={cn(
-          "bg-primary text-primary-foreground animate-in fade-in-0 zoom-in-95 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 z-[10200] w-fit origin-(--radix-tooltip-content-transform-origin) rounded-md px-3 py-1.5 text-xs text-balance",
+          "bg-[color:var(--tooltip-background-color,var(--primary))] text-[color:var(--tooltip-text-color,var(--primary-foreground))] animate-in fade-in-0 zoom-in-95 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 z-[10200] w-fit origin-(--radix-tooltip-content-transform-origin) rounded-md px-3 py-1.5 text-xs text-balance",
           className,
         )}
         {...filterFigmaProps(props)}

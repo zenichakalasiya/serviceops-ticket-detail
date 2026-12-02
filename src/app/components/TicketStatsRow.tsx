@@ -183,7 +183,7 @@ export function TicketStatsRow({
           className={`flex flex-[1_0_196px] items-center justify-between gap-3 rounded-lg border px-4 py-3 transition-all ${
             on
               ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--detail-surface,#F5FAFF)] shadow-[0_1px_3px_rgba(61,139,208,0.15)]'
-              : 'border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)]'
+              : 'border-[color:var(--widget-border-color,#E5E7EB)] bg-[color:var(--page-background-color,#fff)]'
           } ${c.filter ? 'cursor-pointer hover:border-[color:var(--border-color-hover,#C9D4E0)] hover:shadow-sm' : ''}`}
         >
           <div>

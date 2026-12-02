@@ -131,7 +131,7 @@ function PickerField({
       <button
         type="button"
         onClick={() => { setOpen((o) => !o); setQ(''); }}
-        className={`flex w-full items-center justify-between gap-2 rounded border bg-[color:var(--page-background-color,#fff)] px-3 py-2 text-left text-[13px] transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)] focus:border-[color:var(--detail-accent,#3D8BD0)] focus:outline-none ${invalid ? 'border-[color:var(--red-65,#E74C3C)]' : 'border-[color:var(--detail-border,#DFE5ED)]'}`}
+        className={`flex w-full items-center justify-between gap-2 rounded border bg-[color:var(--page-background-color,#fff)] px-3 py-2 text-left text-[13px] transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)] focus:border-[color:var(--focus-color,#3D8BD0)] focus:outline-none ${invalid ? 'border-[color:var(--red-65,#E74C3C)]' : 'border-[color:var(--default-button-border,#DFE5ED)]'}`}
       >
         <span className={`min-w-0 truncate ${shownValue ? 'text-[color:var(--detail-text,#364658)]' : 'text-[color:var(--detail-text-faint,#9CA3AF)]'}`}>{shownValue || placeholder}</span>
         <ChevronDown size={14} className="flex-shrink-0 text-[color:var(--detail-text-muted,#7B8FA5)]" />
@@ -147,7 +147,7 @@ function PickerField({
                   value={q}
                   onChange={(e) => setQ(e.target.value)}
                   placeholder={searchPlaceholder}
-                  className="w-full rounded border border-[color:var(--detail-border,#DFE5ED)] py-1.5 pl-7 pr-2 text-[12px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:border-[color:var(--detail-accent,#3D8BD0)] focus:outline-none"
+                  className="w-full rounded border border-[color:var(--field-border-color,#DFE5ED)] py-1.5 pl-7 pr-2 text-[12px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:border-[color:var(--focus-color,#3D8BD0)] focus:outline-none"
                 />
               </div>
             </div>
@@ -361,7 +361,7 @@ export function MarkLeavePanel({
                 onChange={(e) => setRemarks(e.target.value)}
                 rows={4}
                 placeholder="Anything the team should know while they are away"
-                className="w-full resize-none rounded border border-[color:var(--detail-border,#DFE5ED)] px-3 py-2 text-[13px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] transition-colors focus:border-[color:var(--detail-accent,#3D8BD0)] focus:outline-none"
+                className="w-full resize-none rounded border border-[color:var(--field-border-color,#DFE5ED)] px-3 py-2 text-[13px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] transition-colors focus:border-[color:var(--focus-color,#3D8BD0)] focus:outline-none"
               />
             </div>
 
@@ -491,7 +491,7 @@ export function MarkLeavePanel({
           <div className="flex items-center gap-2">
             <button
               onClick={onClose}
-              className="h-9 rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-4 text-[13px] font-medium text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]"
+              className="h-9 rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-4 text-[13px] font-medium text-[color:var(--default-button-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]"
             >
               Cancel
             </button>

@@ -63,7 +63,7 @@ export function CommonTriggerCard({ count, eventText, execution, applies, groups
               ? <span className="flex flex-wrap items-center gap-1.5">
                   {groups.map((g, gi) => (
                     <span key={gi} className="contents">
-                      {gi > 0 && <span className="rounded bg-[color:var(--detail-tag-warning-bg,#FFF1E3)] px-1.5 py-px text-[10px] font-semibold uppercase tracking-wide text-[color:var(--orange-70,#C2620E)]">{g.join === 'Or' ? 'Or' : 'And'}</span>}
+                      {gi > 0 && <span className="rounded bg-[color:var(--detail-tag-warning-bg,#FFF1E3)] px-1.5 py-px text-[10px] font-semibold uppercase tracking-wide text-[color:var(--detail-tag-warning-text,#C2620E)]">{g.join === 'Or' ? 'Or' : 'And'}</span>}
                       <span className="inline-flex flex-wrap items-center gap-1 rounded-md border border-[color:var(--detail-border,#E2E8F0)] bg-[color:var(--detail-surface,#F9FAFB)] px-2 py-1 text-[12px] text-[color:var(--detail-text,#364658)]">
                         {g.conds.map((x, ci) => <span key={ci} className="contents">{ci > 0 && joinWord(x.join)}<span>{x.text}</span></span>)}
                       </span>

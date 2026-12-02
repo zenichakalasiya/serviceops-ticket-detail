@@ -456,7 +456,7 @@ function KpiBody({ g, look, onPick }: { g: Group; look: VmKpiUi; onPick: Pick })
         {total(g)}
         {rail(true)}
         <div className="mt-2.5 flex flex-wrap gap-1.5">
-          {crit.map((k) => critBtn(k, 'inline-flex h-6 items-center gap-1.5 whitespace-nowrap rounded-sm px-2 text-[11.5px] font-medium transition-shadow enabled:hover:shadow-[0_0_0_1.5px_var(--detail-accent,#3D8BD0)]', <>{k.label}<b className="text-[12.5px] font-semibold tabular-nums">{k.n.toLocaleString()}</b></>, { backgroundColor: k.bg ?? '#F1F5F9', color: k.fg ?? 'var(--detail-text,#364658)' }))}
+          {crit.map((k) => critBtn(k, 'inline-flex h-6 items-center gap-1.5 whitespace-nowrap rounded-sm px-2 text-[11.5px] font-medium transition-shadow enabled:hover:shadow-[0_0_0_1.5px_var(--detail-accent,#3D8BD0)]', <>{k.label}<b className="text-[12.5px] font-semibold tabular-nums">{k.n.toLocaleString()}</b></>, { backgroundColor: k.bg ?? 'var(--detail-border-soft,#F1F5F9)', color: k.fg ?? 'var(--detail-text,#364658)' }))}
         </div>
       </>
     );
@@ -511,7 +511,7 @@ function KpiBody({ g, look, onPick }: { g: Group; look: VmKpiUi; onPick: Pick })
       <div className="mt-2 flex min-h-[108px] items-center gap-4">
         <div className="relative size-[68px] flex-shrink-0">
           <svg viewBox="0 0 40 40" className="size-[68px] -rotate-90">
-            <circle cx="20" cy="20" r="15" fill="none" stroke="#EEF2F6" strokeWidth="6" />
+            <circle cx="20" cy="20" r="15" fill="none" stroke="var(--detail-border-soft,#EEF2F6)" strokeWidth="6" />
             {live.map((b) => { const len = (share(b, g.blocks) / sum) * R, off = -acc; acc += len; return <circle key={b.label} cx="20" cy="20" r="15" fill="none" stroke={b.c} strokeWidth="6" strokeDasharray={`${Math.max(len - 0.6, 0.6)} ${R}`} strokeDashoffset={off} className="cursor-pointer transition-opacity hover:opacity-75" onClick={pick(b)}><title>{`${b.label}: ${b.n.toLocaleString()}`}</title></circle>; })}
           </svg>
           <span className="pointer-events-none absolute inset-0 flex items-center justify-center text-[13px] font-semibold tabular-nums" style={{ color: g.color ?? 'var(--page-text-color,#1E293B)' }}>{g.value >= 10000 ? `${(g.value / 1000).toFixed(1)}k` : g.value.toLocaleString()}</span>
@@ -568,7 +568,7 @@ const cveGroups = (rows: Ticket[], set: VmKpiSet): Group[] => {
   const zd = of((t) => has(t, 'x_zd')), zdFixed = of((t) => has(t, 'x_wasZd'));
   const band = (b: string) => of((t) => has(t, 'x_epssBand', b));
   const likely = band(EPSS_BANDS[0].label) + band(EPSS_BANDS[1].label);
-  const RED = [['var(--red-30,#F4A6A0)', 'var(--detail-tag-danger-text,#7A271A)', 'var(--detail-tag-danger-text,#B42318)'], ['var(--red-20,#F8C4BF)', 'var(--detail-tag-danger-text,#912018)', 'var(--red-50,#E0584C)'], ['var(--red-20,#FBDAD7)', 'var(--detail-tag-danger-text,#B42318)', 'var(--red-40,#F0948B)'], ['var(--detail-tag-danger-bg,#FEECEA)', 'var(--detail-tag-danger-text,#B42318)', 'var(--red-20,#F8C4BF)']];
+  const RED = [['var(--red-30,#F4A6A0)', 'var(--detail-tag-danger-text,#7A271A)', 'var(--detail-tag-danger-text,#B42318)'], ['var(--red-20,#F8C4BF)', 'var(--detail-tag-danger-text,#912018)', 'var(--detail-tag-danger-text,#E0584C)'], ['var(--red-20,#FBDAD7)', 'var(--detail-tag-danger-text,#B42318)', 'var(--red-40,#F0948B)'], ['var(--detail-tag-danger-bg,#FEECEA)', 'var(--detail-tag-danger-text,#B42318)', 'var(--red-20,#F8C4BF)']];
   /* The five cards (Zeni, 30 Nov 2026): Total CVEs by priority keeps its split; the other four are a count and ONE
      line saying what to do about it. */
   const exploits = rows.filter((t) => has(t, 'x_hasExploits'));
@@ -607,13 +607,13 @@ const cveGroups = (rows: Ticket[], set: VmKpiSet): Group[] => {
     { label: 'No Fix Yet, by Priority', value: noFix.length, hint: 'Show the CVEs with no fix yet', filter: [r1('x_patchAvail', 'No')],
       fix: { done: rows.length - noFix.length, all: rows.length, label: 'have a fix', doneRules: [r1('x_patchAvail', 'Yes')] },
       blocks: [
-        { label: 'P0–P2', n: noFix.filter((t) => has(t, 'x_urgentYN')).length, bg: 'var(--detail-tag-danger-bg,#FEE4E2)', fg: 'var(--detail-tag-danger-text,#912018)', c: 'var(--red-60,#DC2626)', rules: [r1('x_patchAvail', 'No'), r1('x_prio', 'P0', 'P1', 'P2')], tip: 'Urgent and nothing to deploy: needs mitigation' },
+        { label: 'P0–P2', n: noFix.filter((t) => has(t, 'x_urgentYN')).length, bg: 'var(--detail-tag-danger-bg,#FEE4E2)', fg: 'var(--detail-tag-danger-text,#912018)', c: 'var(--detail-tag-danger-text,#DC2626)', rules: [r1('x_patchAvail', 'No'), r1('x_prio', 'P0', 'P1', 'P2')], tip: 'Urgent and nothing to deploy: needs mitigation' },
         { label: 'P3', n: noFix.filter((t) => has(t, 'x_prio', 'P3')).length, bg: PRIO_TONE.P3.bg, fg: PRIO_TONE.P3.text, c: PRIO_COLOR.P3, rules: [r1('x_patchAvail', 'No'), r1('x_prio', 'P3')] },
         { label: 'P4', n: noFix.filter((t) => has(t, 'x_prio', 'P4')).length, bg: PRIO_TONE.P4.bg, fg: PRIO_TONE.P4.text, c: PRIO_COLOR.P4, rules: [r1('x_patchAvail', 'No'), r1('x_prio', 'P4')] },
       ] },
     { label: 'Likely Exploited (EPSS 10%+)', value: likely, hint: 'Show the CVEs with an EPSS score of 10% or more', filter: [r1('x_epssBand', EPSS_BANDS[0].label, EPSS_BANDS[1].label)],
       crit: [{ label: 'EPSS 50%+', n: band(EPSS_BANDS[0].label), rules: [r1('x_epssBand', EPSS_BANDS[0].label)], tip: 'EPSS score of 50% or more', bg: 'var(--detail-tag-danger-bg,#FEE4E2)', fg: 'var(--detail-tag-danger-text,#912018)', dot: 'var(--detail-tag-danger-text,#B42318)' }],
-      blocks: EPSS_BANDS.map((b, i) => ({ label: ['50%+', '10–50%', '1–10%', '<1%'][i], n: band(b.label), bg: ['var(--red-20,#F8C4BF)', 'var(--red-20,#FBDAD7)', 'var(--detail-tag-warning-bg,#FFEAD5)', '#F2F4F7'][i], fg: ['var(--detail-tag-danger-text,#912018)', 'var(--detail-tag-danger-text,#B42318)', 'var(--detail-tag-danger-text,#C4320A)', '#475467'][i], c: ['var(--detail-tag-danger-text,#B42318)', 'var(--orange-65,#EF6820)', 'var(--yellow-60,#F5B041)', '#CBD5E1'][i], rules: [r1('x_epssBand', b.label)], tip: `EPSS: ${b.label.toLowerCase()}`, hot: i === 0 })) },
+      blocks: EPSS_BANDS.map((b, i) => ({ label: ['50%+', '10–50%', '1–10%', '<1%'][i], n: band(b.label), bg: ['var(--red-20,#F8C4BF)', 'var(--red-20,#FBDAD7)', 'var(--detail-tag-warning-bg,#FFEAD5)', '#F2F4F7'][i], fg: ['var(--detail-tag-danger-text,#912018)', 'var(--detail-tag-danger-text,#B42318)', 'var(--detail-tag-danger-text,#C4320A)', '#475467'][i], c: ['var(--detail-tag-danger-text,#B42318)', 'var(--detail-tag-warning-text,#EF6820)', 'var(--detail-tag-warning-text,#F5B041)', 'var(--border-color-hover,#CBD5E1)'][i], rules: [r1('x_epssBand', b.label)], tip: `EPSS: ${b.label.toLowerCase()}`, hot: i === 0 })) },
   ];
 };
 /* Split KPI cards: each card is a TOTAL plus the slices it divides into, and both are doors — the
@@ -745,7 +745,7 @@ function PatchTabs({ tab, onTab, n }: { tab: 'deployable' | 'manual'; onTab: (t:
     <div className="mx-6 mb-5 mt-2 flex flex-shrink-0 gap-6 border-b border-[color:var(--detail-border,#E5E7EB)]" role="tablist">
       {([['deployable', 'Deployable Patches'], ['manual', 'Manual Patches']] as const).map(([id, label]) => (
         <button key={id} type="button" role="tab" aria-selected={tab === id} onClick={() => onTab(id)}
-          className={`-mb-px flex items-center gap-2 border-b-2 pb-2.5 pt-1 text-[14px] transition-colors ${tab === id ? 'border-[color:var(--page-text-color,#1E293B)] font-medium text-[color:var(--page-text-color,#1E293B)]' : 'border-transparent text-[color:var(--detail-text-secondary,#64748B)] hover:text-[color:var(--detail-text,#364658)]'}`}>
+          className={`-mb-px flex items-center gap-2 border-b-2 pb-2.5 pt-1 text-[14px] transition-colors ${tab === id ? 'border-[color:var(--page-text-color,#1E293B)] font-medium text-[color:var(--page-text-color,#1E293B)]' : 'border-transparent text-[color:var(--tab-inactive-color,#64748B)] hover:text-[color:var(--detail-text,#364658)]'}`}>
           {label}
           <span className={`rounded-full px-2 py-px text-[12px] font-semibold tabular-nums ${tab === id ? 'bg-[color:var(--detail-segment-active-bg,#E9EDF3)] text-[color:var(--page-text-color,#1E293B)]' : 'bg-[color:var(--detail-segment-active-bg,#EEF2F7)] text-[color:var(--detail-text-secondary,#64748B)]'}`}>{n[id].toLocaleString()}</span>
         </button>
@@ -846,7 +846,7 @@ function CveLookup({ value, onPick, onClear }: { value: CveHit | null; onPick: (
           else if (e.key === 'Escape') setQ('');
         }}
         placeholder="Find patches by CVE ID" aria-label="CVE ID" title="Type or paste a CVE ID to see the patches that fix it"
-        className="h-8 w-full rounded border border-[color:var(--field-border-color,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] pl-8 pr-2 text-[13px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:border-[color:var(--detail-accent,#3D8BD0)] focus:outline-none" />
+        className="h-8 w-full rounded border border-[color:var(--field-border-color,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] pl-8 pr-2 text-[13px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:border-[color:var(--focus-color,#3D8BD0)] focus:outline-none" />
       {focus && query.length >= 3 && (
         <div className="app-menu absolute left-0 top-full z-50 mt-1 max-h-[320px] w-[340px] overflow-y-auto rounded-lg border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--dropdown-background,#fff)] py-1 shadow-xl">
           {hits.length === 0 && <div className="px-3 py-3 text-[12.5px] text-[color:var(--detail-text-muted,#7B8FA5)]">No patch here fixes a CVE matching “{q.trim()}”.</div>}

@@ -83,7 +83,7 @@ export function CreatePageShell({ title, onBack, error, actions, split, children
         <h1 className="truncate text-[16px] font-medium text-[color:var(--detail-text,#364658)]">{title}</h1>
         <div className="ml-auto flex flex-shrink-0 items-center gap-2.5">
           {error && <span className="text-[12px] text-[color:var(--red-50,#F25C4E)]">{error}</span>}
-          <button type="button" onClick={onBack} className="rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-3 py-1.5 text-[12px] font-medium text-[color:var(--detail-text-muted,#7B8FA5)] transition-colors hover:bg-[color:var(--detail-surface,#F9FAFB)] hover:text-[color:var(--detail-text,#364658)]">Cancel</button>
+          <button type="button" onClick={onBack} className="rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-3 py-1.5 text-[12px] font-medium text-[color:var(--detail-text-muted,#7B8FA5)] transition-colors hover:bg-[color:var(--detail-surface,#F9FAFB)] hover:text-[color:var(--detail-text,#364658)]">Cancel</button>
           {actions.map((a) => (
             <button
               key={a.label}
@@ -91,7 +91,7 @@ export function CreatePageShell({ title, onBack, error, actions, split, children
               onClick={a.onClick}
               className={a.primary
                 ? 'rounded bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] px-3 py-1.5 text-[12px] font-medium text-[color:var(--on-fill,#fff)] transition-colors hover:bg-[color:var(--primary-button-hover-bg,#3478B5)] hover:[--on-fill:var(--primary-button-text,#fff)]'
-                : 'rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-3 py-1.5 text-[12px] font-medium text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F9FAFB)]'}
+                : 'rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-3 py-1.5 text-[12px] font-medium text-[color:var(--default-button-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F9FAFB)]'}
             >{a.label}</button>
           ))}
           {split && <SplitCta options={split} />}
@@ -163,7 +163,7 @@ export function Pills<T extends string>({ value, options, onChange, disabled }: 
 /** Description-style text: the composer's own formatting row over its rich typing surface. */
 export function RichTextField({ value, onChange, placeholder, tall, invalid }: { value: string; onChange: (v: string) => void; placeholder?: string; tall?: boolean; invalid?: boolean }) {
   return (
-    <div className={`rounded border bg-[color:var(--page-background-color,#fff)] focus-within:border-[color:var(--detail-accent,#3D8BD0)] focus-within:ring-1 focus-within:ring-[color:var(--detail-accent,#3D8BD0)] ${invalid ? 'border-[color:var(--red-50,#F25C4E)]' : 'border-[color:var(--detail-border,#DFE5ED)]'}`}>
+    <div className={`rounded border bg-[color:var(--page-background-color,#fff)] focus-within:border-[color:var(--focus-color,#3D8BD0)] focus-within:ring-1 focus-within:ring-[color:var(--focus-color,#3D8BD0)] ${invalid ? 'border-[color:var(--red-50,#F25C4E)]' : 'border-[color:var(--detail-border,#DFE5ED)]'}`}>
       <EditorFormattingRow className="relative flex flex-wrap items-center gap-0.5 rounded-t border-b border-[color:var(--detail-border-soft,#EEF1F4)] bg-[color:var(--detail-surface,#F9FAFB)] px-2 py-1" />
       <div className={`px-3 py-2 ${tall ? '[&>div]:!min-h-[320px]' : '[&>div]:!min-h-[96px]'}`}>
         <RichComposerArea value={value} onChange={onChange} placeholder={placeholder ?? 'Write a description'} />
@@ -193,7 +193,7 @@ export function FilesField({ files, onChange, invalid }: { files: PickedFile[]; 
         onDragOver={(e) => { e.preventDefault(); setOver(true); }}
         onDragLeave={() => setOver(false)}
         onDrop={(e) => { e.preventDefault(); setOver(false); add(e.dataTransfer.files); }}
-        className={`flex w-full items-center justify-center gap-2 rounded border border-dashed px-3 py-3 text-[12px] transition-colors ${over ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--detail-pill-bg,#EBF5FF)] text-[color:var(--detail-accent,#3D8BD0)]' : invalid ? 'border-[color:var(--red-50,#F25C4E)] text-[color:var(--detail-text-secondary,#64748B)]' : 'border-[color:var(--detail-border,#CBD5E1)] text-[color:var(--detail-text-secondary,#64748B)] hover:border-[color:var(--detail-accent,#3D8BD0)] hover:bg-[color:var(--detail-surface,#F8FBFE)]'}`}
+        className={`flex w-full items-center justify-center gap-2 rounded border border-dashed px-3 py-3 text-[12px] transition-colors ${over ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--detail-pill-bg,#EBF5FF)] text-[color:var(--detail-accent,#3D8BD0)]' : invalid ? 'border-[color:var(--red-50,#F25C4E)] text-[color:var(--detail-text-secondary,#64748B)]' : 'border-[color:var(--default-button-border,#CBD5E1)] text-[color:var(--detail-text-secondary,#64748B)] hover:border-[color:var(--detail-accent,#3D8BD0)] hover:bg-[color:var(--detail-surface,#F8FBFE)]'}`}
       >
         <Upload size={15} className="text-[color:var(--detail-text-muted,#7B8FA5)]" />
         Drop files here or <span className="font-medium text-[color:var(--detail-accent,#3D8BD0)]">browse</span>
@@ -226,7 +226,7 @@ export function TargetBox({ title, count, addLabel, onAdd, addReason, invalid, e
       <div className="flex min-h-[48px] items-center gap-3 border-b border-[color:var(--detail-border-soft,#EEF1F4)] bg-[color:var(--detail-surface,#F6F9FC)] px-4 py-2">
         <span className="text-[13px] font-semibold text-[color:var(--detail-text,#364658)]">{title}{required && <span className="text-[color:var(--red-50,#F25C4E)]"> *</span>} <span className="ml-1 rounded-sm bg-[color:var(--detail-segment-active-bg,#EEF2F6)] px-1.5 py-0.5 text-[11px] font-medium text-[color:var(--detail-text-secondary,#64748B)]">{count}</span></span>
         {count > 0 && (
-          <button type="button" onClick={onAdd} className="ml-auto inline-flex h-8 items-center gap-1.5 rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-3 text-[13px] font-medium text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]"><Plus size={14} /> {addLabel}</button>
+          <button type="button" onClick={onAdd} className="ml-auto inline-flex h-8 items-center gap-1.5 rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-3 text-[13px] font-medium text-[color:var(--default-button-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]"><Plus size={14} /> {addLabel}</button>
         )}
       </div>
       {count === 0 ? (

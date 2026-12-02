@@ -295,7 +295,7 @@ function CodeBox({ value, label }: { value: string; label: string }) {
         type="button"
         onClick={() => { navigator.clipboard?.writeText(value).then(() => toast.success(`${label} copied`), () => {}); }}
         title={`Copy ${label.toLowerCase()}`}
-        className="absolute right-2 top-2 flex size-7 items-center justify-center rounded border border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text-muted,#7B8FA5)] opacity-0 transition-opacity hover:text-[color:var(--detail-accent,#3D8BD0)] group-hover/code:opacity-100 focus:opacity-100"
+        className="absolute right-2 top-2 flex size-7 items-center justify-center rounded border border-[color:var(--default-button-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text-muted,#7B8FA5)] opacity-0 transition-opacity hover:text-[color:var(--detail-accent,#3D8BD0)] group-hover/code:opacity-100 focus:opacity-100"
       ><Copy size={13} /></button>
       <pre className="overflow-x-auto whitespace-pre-wrap px-3.5 py-3 pr-12 font-mono text-[12px] leading-[1.65] text-[color:var(--detail-text,#364658)]">{value}</pre>
     </div>
@@ -397,7 +397,7 @@ export function RuleDetailBody({ rule, usedIn, lead, firstTab }: {
                 key={id}
                 type="button"
                 onClick={() => setTab(id)}
-                className={`whitespace-nowrap border-b-2 px-2 py-3 text-[14px] font-medium transition-colors ${tab === id ? 'border-[color:var(--detail-accent,#3D8BD0)] text-[color:var(--detail-accent,#3D8BD0)]' : 'border-transparent text-[color:var(--detail-text-secondary,#6b7280)] hover:border-[color:var(--detail-border,#CBD5E1)] hover:bg-[color:var(--detail-surface,#F5F7FA)] hover:text-[color:var(--detail-text,#364658)]'}`}
+                className={`whitespace-nowrap border-b-2 px-2 py-3 text-[14px] font-medium transition-colors ${tab === id ? 'border-[color:var(--tab-active-color,#3D8BD0)] text-[color:var(--tab-active-color,#3D8BD0)]' : 'border-transparent text-[color:var(--tab-inactive-color,#6b7280)] hover:border-[color:var(--default-button-border,#CBD5E1)] hover:bg-[color:var(--detail-surface,#F5F7FA)] hover:text-[color:var(--detail-text,#364658)]'}`}
               >{label}</button>
             ))}
           </div>

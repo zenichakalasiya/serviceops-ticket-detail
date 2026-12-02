@@ -23,9 +23,9 @@ type Mode = 'rule' | 'field';
 const KINDS: ConflictKind[] = ['Opposite', 'Override', 'Blocking'];
 
 const KIND: Record<ConflictKind, { fg: string; bg: string; ring: string; bar: string; icon: React.ReactNode; hint: string }> = {
-  Opposite: { fg: 'var(--detail-tag-danger-text,#DC2626)', bg: 'var(--detail-tag-danger-bg,#FEF2F2)', ring: 'var(--red-20,#FECACA)', bar: 'var(--red-50,#F87171)', icon: <ArrowLeftRight size={13} />, hint: 'The two rules do the reverse to this field' },
-  Override: { fg: 'var(--detail-tag-warning-text,#C2410C)', bg: 'var(--detail-tag-warning-bg,#FFF4E5)', ring: 'var(--orange-30,#FED7AA)', bar: 'var(--orange-50,#FB923C)', icon: <RefreshCw size={12} />, hint: 'Both set this field — whichever runs last wins' },
-  Blocking: { fg: 'var(--detail-tag-danger-text,#9F1239)', bg: 'var(--detail-tag-danger-bg,#FFE4E9)', ring: 'var(--red-20,#FECDD3)', bar: 'var(--red-60,#E11D48)', icon: <Ban size={13} />, hint: 'Mandatory but hidden or read-only — the form can’t be submitted' },
+  Opposite: { fg: 'var(--detail-tag-danger-text,#DC2626)', bg: 'var(--detail-tag-danger-bg,#FEF2F2)', ring: 'var(--red-20,#FECACA)', bar: 'var(--detail-tag-danger-text,#F87171)', icon: <ArrowLeftRight size={13} />, hint: 'The two rules do the reverse to this field' },
+  Override: { fg: 'var(--detail-tag-warning-text,#C2410C)', bg: 'var(--detail-tag-warning-bg,#FFF4E5)', ring: 'var(--orange-30,#FED7AA)', bar: 'var(--detail-tag-warning-text,#FB923C)', icon: <RefreshCw size={12} />, hint: 'Both set this field — whichever runs last wins' },
+  Blocking: { fg: 'var(--detail-tag-danger-text,#9F1239)', bg: 'var(--detail-tag-danger-bg,#FFE4E9)', ring: 'var(--red-20,#FECDD3)', bar: 'var(--detail-tag-danger-text,#E11D48)', icon: <Ban size={13} />, hint: 'Mandatory but hidden or read-only — the form can’t be submitted' },
 };
 
 const PALETTE = ['var(--detail-accent,#3D8BD0)', 'var(--purple-60,#8B5CF6)', 'var(--teal-70,#0E9384)', 'var(--orange-50,#D97706)', 'var(--magenta-60,#DB2777)', 'var(--blue-60,#4F46E5)', 'var(--green-70,#059669)', 'var(--orange-65,#EA580C)'];
@@ -410,7 +410,7 @@ export function FormRuleConflictReview({ conflicts, rules, fieldLabel, onJump, o
           <div className="relative ml-auto w-[180px] flex-shrink-0">
             <Search size={13} className="absolute left-2.5 top-1/2 -translate-y-1/2 text-[color:var(--detail-text-faint,#98A2B3)]" />
             <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={mode === 'rule' ? 'Search rules...' : 'Search fields...'}
-              className="h-8 w-full rounded-md border border-[color:var(--detail-border,#E2E8F0)] bg-[color:var(--page-background-color,#fff)] pl-8 pr-2.5 text-[12px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#98A2B3)] focus:border-[color:var(--detail-accent,#3D8BD0)] focus:outline-none focus:ring-1 focus:ring-[color:var(--detail-accent,#3D8BD0)]" />
+              className="h-8 w-full rounded-md border border-[color:var(--field-border-color,#E2E8F0)] bg-[color:var(--page-background-color,#fff)] pl-8 pr-2.5 text-[12px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#98A2B3)] focus:border-[color:var(--focus-color,#3D8BD0)] focus:outline-none focus:ring-1 focus:ring-[color:var(--focus-color,#3D8BD0)]" />
           </div>
         )}
         {!sidebar && !accordion && <div className="grid w-full grid-cols-4 gap-2 @[640px]:ml-auto @[640px]:flex @[640px]:w-auto">
@@ -423,7 +423,7 @@ export function FormRuleConflictReview({ conflicts, rules, fieldLabel, onJump, o
             return (
               <button key={t.id} type="button" disabled={off} aria-pressed={on} title={t.id === 'all' ? 'Show every conflict' : 'Show only ' + t.label}
                 onClick={() => setKinds(t.id === 'all' ? [] : [t.id])}
-                className={'min-w-0 @[640px]:w-[96px] rounded-lg border bg-[color:var(--page-background-color,#fff)] px-3 py-1.5 text-left transition-colors disabled:cursor-not-allowed disabled:opacity-45 ' + (on ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--detail-surface,#F5F9FE)]' : 'border-[color:var(--detail-border-soft,#E8EDF3)] hover:border-[color:var(--detail-border,#CBD5E1)]')}>
+                className={'min-w-0 @[640px]:w-[96px] rounded-lg border bg-[color:var(--page-background-color,#fff)] px-3 py-1.5 text-left transition-colors disabled:cursor-not-allowed disabled:opacity-45 ' + (on ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--detail-surface,#F5F9FE)]' : 'border-[color:var(--detail-border-soft,#E8EDF3)] hover:border-[color:var(--default-button-border,#CBD5E1)]')}>
                 <div className="text-[17px] font-semibold leading-6 tabular-nums" style={{ color: t.n ? t.fg : 'var(--detail-text-faint,#98A2B3)' }}>{t.n}</div>
                 <div className="truncate text-[11px] text-[color:var(--detail-text-muted,#7B8FA5)]">{t.id === 'all' ? <><span className="@[640px]:hidden">All</span><span className="hidden @[640px]:inline">All conflicts</span></> : t.label}</div>
               </button>
@@ -439,7 +439,7 @@ export function FormRuleConflictReview({ conflicts, rules, fieldLabel, onJump, o
             <div className="relative mb-2 flex-shrink-0">
               <Search size={13} className="absolute left-2.5 top-1/2 -translate-y-1/2 text-[color:var(--detail-text-faint,#98A2B3)]" />
               <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={mode === 'rule' ? 'Search rules...' : 'Search fields...'}
-                className="h-8 w-full rounded-md border border-[color:var(--detail-border,#E2E8F0)] bg-[color:var(--page-background-color,#fff)] pl-8 pr-2.5 text-[12px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#98A2B3)] focus:border-[color:var(--detail-accent,#3D8BD0)] focus:outline-none focus:ring-1 focus:ring-[color:var(--detail-accent,#3D8BD0)]" />
+                className="h-8 w-full rounded-md border border-[color:var(--field-border-color,#E2E8F0)] bg-[color:var(--page-background-color,#fff)] pl-8 pr-2.5 text-[12px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#98A2B3)] focus:border-[color:var(--focus-color,#3D8BD0)] focus:outline-none focus:ring-1 focus:ring-[color:var(--focus-color,#3D8BD0)]" />
             </div>
             <div className="flex min-h-0 flex-1 flex-col gap-0.5 overflow-y-auto">
               {shownList.length === 0 && <div className="px-3 py-6 text-center text-[12px] text-[color:var(--detail-text-faint,#98A2B3)]">Nothing matches “{q}”</div>}
@@ -466,7 +466,7 @@ export function FormRuleConflictReview({ conflicts, rules, fieldLabel, onJump, o
       {!resolveCard && helpProminent && (
         <div className="flex-shrink-0 border-t border-[color:var(--detail-border-soft,#EEF2F6)] p-3">
           <button type="button" onClick={() => setHelpOpen(true)}
-            className="group flex w-full items-center gap-3 rounded-lg border border-[color:var(--detail-border,#BFDBF7)] bg-[color:var(--detail-pill-bg,#EBF5FF)] px-3 py-2.5 text-left transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)] hover:bg-[color:var(--neutral-lighter,#DCEBFA)]">
+            className="group flex w-full items-center gap-3 rounded-lg border border-[color:var(--default-button-border,#BFDBF7)] bg-[color:var(--detail-pill-bg,#EBF5FF)] px-3 py-2.5 text-left transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)] hover:bg-[color:var(--neutral-lighter,#DCEBFA)]">
             <span className="flex size-9 flex-shrink-0 items-center justify-center rounded-lg bg-[color:var(--page-background-color,#fff)]">
               <Lightbulb size={18} className="text-[color:var(--yellow-60,#F59E0B)]" />
             </span>
@@ -532,7 +532,7 @@ function ResolveCard({ onReadMore }: { onReadMore: () => void }) {
               const on = i === pick;
               return (
                 <button key={x.title} type="button" onClick={() => setPick(i)} aria-pressed={on}
-                  className={'flex items-start gap-2 rounded-md border px-2.5 py-2 text-left transition-colors ' + (on ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--page-background-color,#fff)] shadow-[0_1px_3px_rgba(61,139,208,0.18)]' : 'border-[color:var(--detail-border,#DCE7F2)] bg-[color:var(--page-background-color,#fff)]/70 hover:border-[color:var(--detail-accent,#9FC3E6)] hover:bg-[color:var(--page-background-color,#fff)]')}>
+                  className={'flex items-start gap-2 rounded-md border px-2.5 py-2 text-left transition-colors ' + (on ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--page-background-color,#fff)] shadow-[0_1px_3px_rgba(61,139,208,0.18)]' : 'border-[color:var(--default-button-border,#DCE7F2)] bg-[color:var(--page-background-color,#fff)]/70 hover:border-[color:var(--detail-accent,#9FC3E6)] hover:bg-[color:var(--page-background-color,#fff)]')}>
                   <span className={'flex size-5 flex-shrink-0 items-center justify-center rounded-full text-[11px] font-semibold ' + (on ? 'bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] text-[color:var(--on-fill,#fff)]' : 'bg-[color:var(--detail-pill-bg,#EBF5FF)] text-[color:var(--detail-accent,#3D8BD0)]')}>{i + 1}</span>
                   <span className={'min-w-0 text-[12.5px] leading-[1.4] ' + (on ? 'font-semibold text-[color:var(--page-text-color,#1D2A3E)]' : 'font-medium text-[color:var(--detail-text,#364658)]')}>{x.title}</span>
                 </button>

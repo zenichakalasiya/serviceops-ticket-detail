@@ -390,7 +390,7 @@ export function ApprovalsTabContent({
                               onClick={() => { if (!locked) setSelectedLevels((p) => ({ ...p, [approval.id]: level.level })); }}
                               disabled={locked}
                               title={locked ? 'Complete the previous level to unlock this level' : undefined}
-                              className={`relative inline-flex items-center gap-2 px-3.5 pt-2 pb-2.5 -mb-px rounded-t-lg text-[12px] font-medium border border-b-0 transition-colors flex-shrink-0 ${locked ? 'border-transparent opacity-50 cursor-not-allowed' : active ? 'bg-[color:var(--page-background-color,#fff)] border-[color:var(--detail-border,#E5E7EB)] shadow-[0_-2px_6px_rgba(31,42,61,0.05)] z-10' : 'border-transparent hover:bg-[color:var(--page-background-color,#fff)]/60'}`}
+                              className={`relative inline-flex items-center gap-2 px-3.5 pt-2 pb-2.5 -mb-px rounded-t-lg text-[12px] font-medium border border-b-0 transition-colors flex-shrink-0 ${locked ? 'border-transparent opacity-50 cursor-not-allowed' : active ? 'bg-[color:var(--page-background-color,#fff)] border-[color:var(--default-button-border,#E5E7EB)] shadow-[0_-2px_6px_rgba(31,42,61,0.05)] z-10' : 'border-transparent hover:bg-[color:var(--page-background-color,#fff)]/60'}`}
                             >
                               <span className={`size-5 rounded-md flex items-center justify-center text-[10px] font-bold ${complete ? 'bg-[color:var(--green-60-fill,#16A34A)] text-[color:var(--on-fill,#fff)]' : active && !locked ? 'bg-gradient-to-br from-[color:var(--primary-button-bg,#4F93FF)] [--on-fill:var(--primary-button-text,#fff)] to-[color:var(--primary-button-bg,#2F6FED)] [--on-fill:var(--primary-button-text,#fff)] text-[color:var(--on-fill,#fff)]' : 'bg-[color:var(--page-background-color,#fff)] border border-[color:var(--detail-border,#CBD5E1)] text-[color:var(--detail-text-secondary,#475569)]'}`}>
                                 {complete ? <Check size={11} /> : level.level}
@@ -501,7 +501,7 @@ export function ApprovalsTabContent({
                                             Remind
                                           </button>
                                           <button
-                                            className="w-full px-3 py-2 text-left text-[13px] text-[color:var(--red-60,#EF4444)] hover:bg-[color:var(--detail-tag-danger-bg,#FEE2E2)] transition-colors"
+                                            className="w-full px-3 py-2 text-left text-[13px] text-[color:var(--detail-tag-danger-text,#EF4444)] hover:bg-[color:var(--detail-tag-danger-bg,#FEE2E2)] transition-colors"
                                             onClick={() => setOpenDropdownId(null)}
                                           >
                                             Delete
@@ -525,7 +525,7 @@ export function ApprovalsTabContent({
         })}
       </div>
       <button
-        className="mt-4 inline-flex items-center gap-1 px-2.5 py-1.5 bg-[color:var(--page-background-color,#fff)] border border-[color:var(--detail-border,#DFE5ED)] text-[color:var(--detail-text,#364658)] text-[13px] font-medium rounded hover:bg-[color:var(--detail-surface,#F5F7FA)] hover:border-[color:var(--detail-accent,#3D8BD0)] transition-colors whitespace-nowrap"
+        className="mt-4 inline-flex items-center gap-1 px-2.5 py-1.5 bg-[color:var(--page-background-color,#fff)] border border-[color:var(--default-button-border,#DFE5ED)] text-[color:var(--default-button-text,#364658)] text-[13px] font-medium rounded hover:bg-[color:var(--detail-surface,#F5F7FA)] hover:border-[color:var(--detail-accent,#3D8BD0)] transition-colors whitespace-nowrap"
         onClick={handleOpenPopup}
       >
         <Plus size={16} />

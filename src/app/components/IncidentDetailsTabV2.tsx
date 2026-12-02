@@ -33,7 +33,7 @@ interface IncidentDetailsTabV2Props {
   tags: string[]; setTags: (tags: string[]) => void;
 }
 
-const inputCls = 'w-full px-3 py-2 text-[13px] text-[color:var(--detail-text,#364658)] border border-[color:var(--detail-border,#DFE5ED)] rounded-md bg-[color:var(--page-background-color,#fff)] focus:outline-none focus:ring-2 focus:ring-[color:var(--detail-accent,#3D8BD0)] focus:border-transparent';
+const inputCls = 'w-full px-3 py-2 text-[13px] text-[color:var(--detail-text,#364658)] border border-[color:var(--field-border-color,#DFE5ED)] rounded-md bg-[color:var(--page-background-color,#fff)] focus:outline-none focus:ring-2 focus:ring-[color:var(--focus-color,#3D8BD0)] focus:border-transparent';
 const selectCls = `app-select ${inputCls}`;
 
 export function IncidentDetailsTabV2({
@@ -217,7 +217,7 @@ export function IncidentDetailsTabV2({
           <button
             key={id}
             onClick={() => scrollToSection(id)}
-            className={`inline-flex items-center px-2.5 py-1.5 rounded border text-[13px] font-medium transition-colors ${activeSection === id ? 'bg-[color:var(--detail-pill-bg,#EBF5FF)] border-[color:var(--detail-accent,#3D8BD0)] text-[color:var(--detail-accent,#3D8BD0)]' : 'bg-[color:var(--page-background-color,#fff)] border-[color:var(--detail-border,#DFE5ED)] text-[color:var(--detail-text,#364658)] hover:bg-[color:var(--detail-surface,#F5F7FA)] hover:border-[color:var(--detail-accent,#3D8BD0)]'}`}
+            className={`inline-flex items-center px-2.5 py-1.5 rounded border text-[13px] font-medium transition-colors ${activeSection === id ? 'bg-[color:var(--detail-pill-bg,#EBF5FF)] border-[color:var(--detail-accent,#3D8BD0)] text-[color:var(--detail-accent,#3D8BD0)]' : 'bg-[color:var(--page-background-color,#fff)] border-[color:var(--default-button-border,#DFE5ED)] text-[color:var(--default-button-text,#364658)] hover:bg-[color:var(--detail-surface,#F5F7FA)] hover:border-[color:var(--detail-accent,#3D8BD0)]'}`}
           >
             {label}
           </button>
@@ -229,7 +229,7 @@ export function IncidentDetailsTabV2({
             onChange={(e) => setFieldSearch(e.target.value)}
             onKeyDown={(e) => { if (e.key === 'Escape') { setFieldSearch(''); e.currentTarget.blur(); } }}
             placeholder="Search fields..."
-            className="h-8 w-full rounded border border-[color:var(--detail-border,#d1d5db)] bg-[color:var(--page-background-color,#fff)] pl-3 pr-9 text-[13px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9ca3af)] focus:border-[color:var(--detail-accent,#3D8BD0)] focus:outline-none focus:ring-1 focus:ring-[color:var(--detail-accent,#3D8BD0)]"
+            className="h-8 w-full rounded border border-[color:var(--field-border-color,#d1d5db)] bg-[color:var(--page-background-color,#fff)] pl-3 pr-9 text-[13px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9ca3af)] focus:border-[color:var(--focus-color,#3D8BD0)] focus:outline-none focus:ring-1 focus:ring-[color:var(--focus-color,#3D8BD0)]"
           />
           {fieldSearch ? (
             <button onClick={() => setFieldSearch('')} className="absolute right-3 top-1/2 -translate-y-1/2 text-[color:var(--detail-text-faint,#9ca3af)] hover:text-[color:var(--detail-text,#364658)]"><X size={16} /></button>
@@ -240,7 +240,7 @@ export function IncidentDetailsTabV2({
         <div className="relative">
           <button
             onClick={() => setShowFieldFilter((v) => !v)}
-            className={`flex h-8 w-8 items-center justify-center rounded border transition-colors ${fieldFilter !== 'all' ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--detail-pill-bg,#F0F8FF)]' : 'border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] hover:bg-[color:var(--detail-surface,#F5F7FA)]'}`}
+            className={`flex h-8 w-8 items-center justify-center rounded border transition-colors ${fieldFilter !== 'all' ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--detail-pill-bg,#F0F8FF)]' : 'border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] hover:bg-[color:var(--detail-surface,#F5F7FA)]'}`}
           >
             <Filter size={16} className={fieldFilter !== 'all' ? 'text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text-muted,#7B8FA5)]'} />
           </button>
@@ -290,7 +290,7 @@ export function IncidentDetailsTabV2({
                 affordance always leads somewhere: type → Enter/comma commits the chip. */}
             <div
               onClick={() => tagInputRef.current?.focus()}
-              className="flex min-h-[38px] cursor-text flex-wrap items-center gap-1.5 rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-2 py-1.5 focus-within:ring-2 focus-within:ring-[color:var(--detail-accent,#3D8BD0)]"
+              className="flex min-h-[38px] cursor-text flex-wrap items-center gap-1.5 rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-2 py-1.5 focus-within:ring-2 focus-within:ring-[color:var(--focus-color,#3D8BD0)]"
             >
               {tags.map((tag, i) => (
                 <span key={`${tag}-${i}`} className="inline-flex items-center gap-1 rounded bg-[color:var(--detail-segment-active-bg,#F1F5F9)] px-2 py-0.5 text-[12px] text-[color:var(--detail-text,#364658)]">

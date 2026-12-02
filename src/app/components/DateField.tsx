@@ -59,7 +59,7 @@ export function DateField({
   const parsed = parseValue(value);
   void min;
 
-  const base = 'w-full flex items-center justify-between gap-2 border border-[color:var(--detail-border,#DFE5ED)] rounded-md px-3 py-2 text-[13px] text-left bg-[color:var(--page-background-color,#fff)] hover:border-[color:var(--detail-accent,#3D8BD0)] focus:outline-none focus:border-[color:var(--detail-accent,#3D8BD0)] transition-colors';
+  const base = 'w-full flex items-center justify-between gap-2 border border-[color:var(--detail-border,#DFE5ED)] rounded-md px-3 py-2 text-[13px] text-left bg-[color:var(--page-background-color,#fff)] hover:border-[color:var(--detail-accent,#3D8BD0)] focus:outline-none focus:border-[color:var(--focus-color,#3D8BD0)] transition-colors';
 
   return (
     <>

@@ -157,13 +157,13 @@ export function RuleCheckEmpty({ compact = false }: { compact?: boolean } = {}) 
 export const RULE_CHECK_INTRO_KEY = 'formRuleCheckIntroSeen';
 const INTRO: Record<IntroKind, { color: string; tint: string; title: string; text: string; todo: string }> = {
   conflicts: {
-    color: 'var(--red-60,#DC2626)', tint: 'var(--detail-tag-danger-bg,#FEF4F4)',
+    color: 'var(--detail-tag-danger-text,#DC2626)', tint: 'var(--detail-tag-danger-bg,#FEF4F4)',
     title: 'This rule clashes with other rules',
     text: 'Another rule’s action works on the same field in the opposite way — for example, this rule hides Status while that one shows it.',
     todo: 'Open the card to see each clash and fix it, so the form behaves one clear way.',
   },
   similar: {
-    color: 'var(--orange-80,#B45309)', tint: 'var(--detail-tag-warning-bg,#FFF9E8)',
+    color: 'var(--detail-tag-warning-text,#B45309)', tint: 'var(--detail-tag-warning-bg,#FFF9E8)',
     title: 'Rules like this already exist',
     text: 'Other rules already run on this trigger with these conditions.',
     todo: 'Open the card to compare them — updating one is often better than adding another rule.',
@@ -441,7 +441,7 @@ export function SimilarRulesView({ similar, fields, draft, conditionLines, condi
           <div className="relative mb-2 flex-shrink-0">
             <Search size={13} className="absolute left-2.5 top-1/2 -translate-y-1/2 text-[color:var(--detail-text-faint,#98A2B3)]" />
             <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search rules..."
-              className="h-8 w-full rounded-md border border-[color:var(--detail-border,#E2E8F0)] bg-[color:var(--page-background-color,#fff)] pl-8 pr-2.5 text-[12px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#98A2B3)] focus:border-[color:var(--detail-accent,#3D8BD0)] focus:outline-none focus:ring-1 focus:ring-[color:var(--detail-accent,#3D8BD0)]" />
+              className="h-8 w-full rounded-md border border-[color:var(--field-border-color,#E2E8F0)] bg-[color:var(--page-background-color,#fff)] pl-8 pr-2.5 text-[12px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#98A2B3)] focus:border-[color:var(--focus-color,#3D8BD0)] focus:outline-none focus:ring-1 focus:ring-[color:var(--focus-color,#3D8BD0)]" />
           </div>
           <div className="flex min-h-0 flex-1 flex-col gap-0.5 overflow-y-auto">
             {shown.length === 0 && <div className="px-3 py-6 text-center text-[12px] text-[color:var(--detail-text-faint,#98A2B3)]">Nothing matches “{q}”</div>}

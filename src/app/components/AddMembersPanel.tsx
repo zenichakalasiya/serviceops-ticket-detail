@@ -141,7 +141,7 @@ export function AddMembersPanel({ existingNames, onClose, onAdd }: AddMembersPan
                 setPage(1);
               }}
               placeholder="Search by name, email or logon name..."
-              className="w-full rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] py-2 pl-9 pr-3 text-[13px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:border-transparent focus:outline-none focus:ring-2 focus:ring-[color:var(--detail-accent,#3D8BD0)]"
+              className="w-full rounded border border-[color:var(--field-border-color,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] py-2 pl-9 pr-3 text-[13px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:border-transparent focus:outline-none focus:ring-2 focus:ring-[color:var(--focus-color,#3D8BD0)]"
             />
           </div>
         </div>
@@ -161,7 +161,7 @@ export function AddMembersPanel({ existingNames, onClose, onAdd }: AddMembersPan
           ) : (
             <table className="w-full">
               <thead>
-                <tr className="sticky top-0 z-10 bg-[color:var(--page-background-color,#fff)] shadow-[inset_0_-1px_0_#E5E7EB]">
+                <tr className="sticky top-0 z-10 bg-[color:var(--page-background-color,#fff)] shadow-[inset_0_-1px_0_var(--detail-border-soft,#E5E7EB)]">
                   <th className="w-[44px] px-4 py-2.5 text-left">
                     <input
                       type="checkbox"
@@ -174,7 +174,7 @@ export function AddMembersPanel({ existingNames, onClose, onAdd }: AddMembersPan
                           return next;
                         })
                       }
-                      className="h-3.5 w-3.5 cursor-pointer rounded border-[color:var(--detail-border,#d1d5db)] text-[color:var(--detail-accent,#3D8BD0)] focus:ring-[color:var(--detail-accent,#3D8BD0)] focus:ring-offset-0"
+                      className="h-3.5 w-3.5 cursor-pointer rounded border-[color:var(--field-border-color,#d1d5db)] text-[color:var(--detail-accent,#3D8BD0)] focus:ring-[color:var(--focus-color,#3D8BD0)] focus:ring-offset-0"
                     />
                   </th>
                   <th className="px-4 py-2.5 text-left text-[12px] font-semibold tracking-wider text-[color:var(--detail-text,#364658)]">Name</th>
@@ -202,7 +202,7 @@ export function AddMembersPanel({ existingNames, onClose, onAdd }: AddMembersPan
                           disabled={isMember}
                           onChange={() => toggle(u.name)}
                           onClick={(e) => e.stopPropagation()}
-                          className="h-3.5 w-3.5 cursor-pointer rounded border-[color:var(--detail-border,#d1d5db)] text-[color:var(--detail-accent,#3D8BD0)] focus:ring-[color:var(--detail-accent,#3D8BD0)] focus:ring-offset-0 disabled:cursor-default"
+                          className="h-3.5 w-3.5 cursor-pointer rounded border-[color:var(--field-border-color,#d1d5db)] text-[color:var(--detail-accent,#3D8BD0)] focus:ring-[color:var(--focus-color,#3D8BD0)] focus:ring-offset-0 disabled:cursor-default"
                         />
                       </td>
                       <td className="whitespace-nowrap px-4 py-2.5">
@@ -215,7 +215,7 @@ export function AddMembersPanel({ existingNames, onClose, onAdd }: AddMembersPan
                           </span>
                           {u.name}
                           {isMember && (
-                            <span className="rounded-sm bg-[color:var(--detail-tag-success-bg,#DCFCE7)] px-1.5 py-0.5 text-[10px] font-medium text-[color:var(--green-60,#16A34A)]">Added</span>
+                            <span className="rounded-sm bg-[color:var(--detail-tag-success-bg,#DCFCE7)] px-1.5 py-0.5 text-[10px] font-medium text-[color:var(--detail-tag-success-text,#16A34A)]">Added</span>
                           )}
                         </span>
                       </td>
@@ -255,7 +255,7 @@ export function AddMembersPanel({ existingNames, onClose, onAdd }: AddMembersPan
           <div className="flex items-center gap-2">
             <button
               onClick={onClose}
-              className="h-9 rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-4 text-[13px] font-medium text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]"
+              className="h-9 rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-4 text-[13px] font-medium text-[color:var(--default-button-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]"
             >
               Cancel
             </button>

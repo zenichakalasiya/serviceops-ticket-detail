@@ -623,7 +623,7 @@ function ElementPicker({ mode, onPick, onClose, only, allow, anchorRef, targetId
                 value={q}
                 onChange={(e) => setQ(e.target.value)}
                 placeholder={mode === 'replace' ? 'Replace with…' : 'Search elements'}
-                className="h-8 w-full rounded border border-[color:var(--detail-border,#DFE5ED)] px-2.5 text-[12px] outline-none focus:border-[color:var(--detail-accent,#3D8BD0)]"
+                className="h-8 w-full rounded border border-[color:var(--field-border-color,#DFE5ED)] px-2.5 text-[12px] outline-none focus:border-[color:var(--focus-color,#3D8BD0)]"
               />
             </div>
             {groups.map(({ group, items }) => (
@@ -950,7 +950,7 @@ function BorderMenu({ id }: { id: string }) {
                 <button
                   ref={swatchRef}
                   onClick={() => setAt(at ? null : swatchRef.current!.getBoundingClientRect())}
-                  className="flex h-8 w-full items-center gap-2 rounded border border-[color:var(--detail-border,#DFE5ED)] px-2 text-left text-[12px] text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]"
+                  className="flex h-8 w-full items-center gap-2 rounded border border-[color:var(--default-button-border,#DFE5ED)] px-2 text-left text-[12px] text-[color:var(--default-button-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]"
                 >
                   <span className="size-4 flex-shrink-0 rounded-[3px] border border-[color:var(--detail-border,#CBD5E1)]" style={{ background: color }} />
                   <span className="truncate">{color}</span>
@@ -1043,7 +1043,7 @@ function IconMenu({ id }: { id: string }) {
       <button
         ref={ref}
         onClick={() => setAt(at?.key === key ? null : { rect: ref.current!.getBoundingClientRect(), key })}
-        className="mb-3 flex h-8 w-full items-center gap-2 rounded border border-[color:var(--detail-border,#DFE5ED)] px-2 text-left text-[12px] text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]"
+        className="mb-3 flex h-8 w-full items-center gap-2 rounded border border-[color:var(--default-button-border,#DFE5ED)] px-2 text-left text-[12px] text-[color:var(--default-button-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]"
       >
         <span className="size-4 flex-shrink-0 rounded-[3px] border border-[color:var(--detail-border,#CBD5E1)]" style={{ background: value }} />
         <span className="truncate">{value}</span>
@@ -1516,17 +1516,17 @@ function AddItemMenu({ id, type }: { id: string; type: string }) {
               /* Enter commits from the first field only — in the second it would fight the fact that
                  an answer is often more than one line. */
               onKeyDown={(e) => { if (e.key === 'Enter') commit(); }}
-              className="mb-2 h-8 w-full rounded border border-[color:var(--detail-border,#d1d5db)] px-2 text-[12px] text-[color:var(--detail-text,#364658)] focus:border-[color:var(--detail-accent,#3D8BD0)] focus:outline-none focus:ring-1 focus:ring-[color:var(--detail-accent,#3D8BD0)]"
+              className="mb-2 h-8 w-full rounded border border-[color:var(--field-border-color,#d1d5db)] px-2 text-[12px] text-[color:var(--detail-text,#364658)] focus:border-[color:var(--focus-color,#3D8BD0)] focus:outline-none focus:ring-1 focus:ring-[color:var(--focus-color,#3D8BD0)]"
             />
             <label className="mb-1 block text-[11px] font-medium text-[color:var(--detail-text-muted,#7B8FA5)]">{spec.labels[1]}</label>
             <textarea
               rows={3}
               value={b}
               onChange={(e) => setB(e.target.value)}
-              className="mb-2.5 w-full rounded border border-[color:var(--detail-border,#d1d5db)] px-2 py-1.5 text-[12px] leading-[1.5] text-[color:var(--detail-text,#364658)] focus:border-[color:var(--detail-accent,#3D8BD0)] focus:outline-none focus:ring-1 focus:ring-[color:var(--detail-accent,#3D8BD0)]"
+              className="mb-2.5 w-full rounded border border-[color:var(--field-border-color,#d1d5db)] px-2 py-1.5 text-[12px] leading-[1.5] text-[color:var(--detail-text,#364658)] focus:border-[color:var(--focus-color,#3D8BD0)] focus:outline-none focus:ring-1 focus:ring-[color:var(--focus-color,#3D8BD0)]"
             />
             <div className="flex justify-end gap-2">
-              <button onClick={() => setOpen(false)} className="inline-flex h-7 items-center rounded border border-[color:var(--detail-border,#DFE5ED)] px-2.5 text-[12px] font-medium text-[color:var(--detail-text,#364658)] hover:bg-[color:var(--detail-surface,#F5F7FA)]">Cancel</button>
+              <button onClick={() => setOpen(false)} className="inline-flex h-7 items-center rounded border border-[color:var(--default-button-border,#DFE5ED)] px-2.5 text-[12px] font-medium text-[color:var(--default-button-text,#364658)] hover:bg-[color:var(--detail-surface,#F5F7FA)]">Cancel</button>
               <button
                 onClick={commit}
                 disabled={!a.trim()}
@@ -1571,12 +1571,12 @@ function CaptionMenu({ id }: { id: string }) {
               onChange={(e) => setV(e.target.value)}
               placeholder="What this picture shows"
               onKeyDown={(e) => { if (e.key === 'Enter') { setCfg(id, { caption: v }); setOpen(false); } }}
-              className="mb-2.5 h-8 w-full rounded border border-[color:var(--detail-border,#d1d5db)] px-2 text-[12px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:border-[color:var(--detail-accent,#3D8BD0)] focus:outline-none focus:ring-1 focus:ring-[color:var(--detail-accent,#3D8BD0)]"
+              className="mb-2.5 h-8 w-full rounded border border-[color:var(--field-border-color,#d1d5db)] px-2 text-[12px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:border-[color:var(--focus-color,#3D8BD0)] focus:outline-none focus:ring-1 focus:ring-[color:var(--focus-color,#3D8BD0)]"
             />
             <div className="flex justify-end gap-2">
               {/* Clearing is how a caption is REMOVED — an empty value is the absence of one, so a
                   separate delete would be a second control for the same state. */}
-              <button onClick={() => setOpen(false)} className="inline-flex h-7 items-center rounded border border-[color:var(--detail-border,#DFE5ED)] px-2.5 text-[12px] font-medium text-[color:var(--detail-text,#364658)] hover:bg-[color:var(--detail-surface,#F5F7FA)]">Cancel</button>
+              <button onClick={() => setOpen(false)} className="inline-flex h-7 items-center rounded border border-[color:var(--default-button-border,#DFE5ED)] px-2.5 text-[12px] font-medium text-[color:var(--default-button-text,#364658)] hover:bg-[color:var(--detail-surface,#F5F7FA)]">Cancel</button>
               <button
                 onClick={() => { setCfg(id, { caption: v }); setOpen(false); }}
                 className="inline-flex h-7 items-center rounded bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] px-3 text-[12px] font-medium text-[color:var(--on-fill,#fff)] hover:bg-[color:var(--primary-button-hover-bg,#3480c4)] hover:[--on-fill:var(--primary-button-text,#fff)]"
@@ -3058,7 +3058,7 @@ function LinkPopover({ anchor, onClose }: { anchor: DOMRect; onClose: () => void
   const [url, setUrl] = useState('');
   const [label, setLabel] = useState('');
   const [blank, setBlank] = useState(false);
-  const inp = 'h-9 w-full rounded border border-[color:var(--detail-border,#d1d5db)] px-2.5 text-[13px] text-[color:var(--detail-text,#364658)] outline-none focus:border-[color:var(--detail-accent,#3D8BD0)] focus:ring-1 focus:ring-[color:var(--detail-accent,#3D8BD0)]';
+  const inp = 'h-9 w-full rounded border border-[color:var(--detail-border,#d1d5db)] px-2.5 text-[13px] text-[color:var(--detail-text,#364658)] outline-none focus:border-[color:var(--focus-color,#3D8BD0)] focus:ring-1 focus:ring-[color:var(--focus-color,#3D8BD0)]';
   return (
     <>
       {createPortal(<span className="fixed inset-0 z-[10000]" onClick={onClose} />, document.body)}
@@ -3113,7 +3113,7 @@ function PlaceholderPopover({ anchor, onPick, onClose }: { anchor: DOMRect; onPi
         <div className="px-3 pt-2.5">
           <input
             autoFocus value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search"
-            className="h-8 w-full rounded border border-[color:var(--detail-border,#d1d5db)] px-2.5 text-[12px] outline-none focus:border-[color:var(--detail-accent,#3D8BD0)]"
+            className="h-8 w-full rounded border border-[color:var(--field-border-color,#d1d5db)] px-2.5 text-[12px] outline-none focus:border-[color:var(--focus-color,#3D8BD0)]"
           />
         </div>
         {groups.map((g) => (
@@ -3354,14 +3354,14 @@ function BannerToolbar() {
                       />
                       <div className="mt-1.5 flex gap-2">
                         <button
-                          className="h-7 flex-1 rounded border border-[color:var(--detail-border,#DFE5ED)] text-[12px] font-medium text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]"
+                          className="h-7 flex-1 rounded border border-[color:var(--default-button-border,#DFE5ED)] text-[12px] font-medium text-[color:var(--default-button-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]"
                           onClick={() => fileRef.current?.click()}
                         >Replace image</button>
                         {/* ⚠️ Removing the picture leaves `bgKind` alone: a banner with no image and no
                             colour chosen is a blank band, and the Colour tab beside this one is where
                             that choice lives. Clearing one thing must not answer a second question. */}
                         <button
-                          className="flex size-7 items-center justify-center rounded border border-[color:var(--detail-border,#DFE5ED)] text-[#EF4444] transition-colors hover:bg-[color:var(--detail-tag-danger-bg,#FEF3F2)]"
+                          className="flex size-7 items-center justify-center rounded border border-[color:var(--default-button-border,#DFE5ED)] text-[#EF4444] transition-colors hover:bg-[color:var(--detail-tag-danger-bg,#FEF3F2)]"
                           title="Remove the image"
                           onClick={() => { setCfg?.('hero', { bannerImage: '' }); toast.success('Banner image removed'); }}
                         ><Trash2 size={13} /></button>
@@ -3369,7 +3369,7 @@ function BannerToolbar() {
                     </div>
                   ) : (
                     <button
-                      className="flex h-[76px] w-full flex-col items-center justify-center gap-1 rounded border border-dashed border-[color:var(--detail-border,#CBD5E1)] bg-[color:var(--detail-surface,#F8FAFC)] text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)] transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)] hover:text-[color:var(--detail-accent,#3D8BD0)]"
+                      className="flex h-[76px] w-full flex-col items-center justify-center gap-1 rounded border border-dashed border-[color:var(--default-button-border,#CBD5E1)] bg-[color:var(--detail-surface,#F8FAFC)] text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)] transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)] hover:text-[color:var(--detail-accent,#3D8BD0)]"
                       onClick={() => fileRef.current?.click()}
                     ><ImagePlus size={18} /> Choose a picture<span className="text-[11px] text-[color:var(--detail-text-faint,#9CA3AF)]">1600 × 400 works well</span></button>
                   )}
@@ -3467,7 +3467,7 @@ function BannerEdgeMenus() {
                   <p className="mb-1 text-[11px] text-[color:var(--detail-text-muted,#7B8FA5)]">Colour</p>
                   <button ref={swatchRef}
                     onClick={() => setAt(at ? null : swatchRef.current!.getBoundingClientRect())}
-                    className="flex h-8 w-full items-center gap-2 rounded border border-[color:var(--detail-border,#DFE5ED)] px-2 text-left text-[12px] text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]"
+                    className="flex h-8 w-full items-center gap-2 rounded border border-[color:var(--default-button-border,#DFE5ED)] px-2 text-left text-[12px] text-[color:var(--default-button-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]"
                   >
                     <span className="size-4 flex-shrink-0 rounded-[3px] border border-[color:var(--detail-border,#CBD5E1)]" style={{ background: color }} />
                     <span className="truncate">{color}</span>
@@ -4928,12 +4928,12 @@ export function DesignQuickSections({ id, part }: { id: string; part?: 'lead' | 
                     <div>
                       <span className="block h-[88px] w-full rounded border border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--detail-surface,#F8FAFC)] bg-cover bg-center" style={{ backgroundImage: `url(${String(hero.bannerImage)})` }} />
                       <div className="mt-2 flex gap-2">
-                        <button className="h-8 flex-1 rounded border border-[color:var(--detail-border,#DFE5ED)] text-[12px] font-medium text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]" onClick={() => fileRef.current?.click()}>Replace image</button>
-                        <button className="flex size-8 items-center justify-center rounded border border-[color:var(--detail-border,#DFE5ED)] text-[#EF4444] transition-colors hover:bg-[color:var(--detail-tag-danger-bg,#FEF3F2)]" title="Remove the image" onClick={() => { set({ bannerImage: '' }); toast.success('Banner image removed'); }}><Trash2 size={14} /></button>
+                        <button className="h-8 flex-1 rounded border border-[color:var(--default-button-border,#DFE5ED)] text-[12px] font-medium text-[color:var(--default-button-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]" onClick={() => fileRef.current?.click()}>Replace image</button>
+                        <button className="flex size-8 items-center justify-center rounded border border-[color:var(--default-button-border,#DFE5ED)] text-[#EF4444] transition-colors hover:bg-[color:var(--detail-tag-danger-bg,#FEF3F2)]" title="Remove the image" onClick={() => { set({ bannerImage: '' }); toast.success('Banner image removed'); }}><Trash2 size={14} /></button>
                       </div>
                     </div>
                   ) : (
-                    <button className="flex h-[88px] w-full flex-col items-center justify-center gap-1 rounded border border-dashed border-[color:var(--detail-border,#CBD5E1)] bg-[color:var(--detail-surface,#F8FAFC)] text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)] transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)] hover:text-[color:var(--detail-accent,#3D8BD0)]" onClick={() => fileRef.current?.click()}>
+                    <button className="flex h-[88px] w-full flex-col items-center justify-center gap-1 rounded border border-dashed border-[color:var(--default-button-border,#CBD5E1)] bg-[color:var(--detail-surface,#F8FAFC)] text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)] transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)] hover:text-[color:var(--detail-accent,#3D8BD0)]" onClick={() => fileRef.current?.click()}>
                       <ImagePlus size={18} /> Choose a picture<span className="text-[11px] text-[color:var(--detail-text-faint,#9CA3AF)]">1600 × 400 works well</span>
                     </button>
                   )}

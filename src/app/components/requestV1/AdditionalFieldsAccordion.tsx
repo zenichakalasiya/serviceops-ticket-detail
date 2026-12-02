@@ -388,7 +388,7 @@ export function AdditionalFieldsAccordion(props: AdditionalFieldsAccordionProps)
                   type="text"
                   value={companyValue}
                   onChange={(e) => setCompanyValue(e.target.value)}
-                  className="flex-1 px-3 py-2 text-[13px] text-[color:var(--detail-text,#364658)] rounded hover:bg-[color:var(--detail-surface,#F5F7FA)] focus:outline-none focus:ring-2 focus:ring-[color:var(--detail-accent,#3D8BD0)] focus:border-transparent focus:bg-[color:var(--page-background-color,#fff)]"
+                  className="flex-1 px-3 py-2 text-[13px] text-[color:var(--detail-text,#364658)] rounded hover:bg-[color:var(--detail-surface,#F5F7FA)] focus:outline-none focus:ring-2 focus:ring-[color:var(--focus-color,#3D8BD0)] focus:border-transparent focus:bg-[color:var(--page-background-color,#fff)]"
                 />
               </div>
               )}
@@ -416,7 +416,7 @@ export function AdditionalFieldsAccordion(props: AdditionalFieldsAccordionProps)
                 </div>
                 <div className="group relative flex-1" ref={buildingDropdownRef}>
                   <button
-                    className="w-full pl-3 pr-8 py-2 text-[13px] text-[color:var(--detail-text,#364658)] rounded-md hover:bg-[color:var(--detail-surface,#F5F7FA)] focus:outline-none focus:ring-2 focus:ring-[color:var(--detail-accent,#3D8BD0)] focus:border-transparent focus:bg-[color:var(--page-background-color,#fff)] text-left"
+                    className="w-full pl-3 pr-8 py-2 text-[13px] text-[color:var(--detail-text,#364658)] rounded-md hover:bg-[color:var(--detail-surface,#F5F7FA)] focus:outline-none focus:ring-2 focus:ring-[color:var(--focus-color,#3D8BD0)] focus:border-transparent focus:bg-[color:var(--page-background-color,#fff)] text-left"
                     onClick={() => setShowBuildingDropdown(!showBuildingDropdown)}
                   >
                     {selectedBuilding}
@@ -577,7 +577,7 @@ export function AdditionalFieldsAccordion(props: AdditionalFieldsAccordionProps)
                             type="text"
                             value={customVal(f.label, f.value)}
                             onChange={(e) => setCustomVal(f.label, e.target.value)}
-                            className={`w-full ${f.color ? 'pl-6' : 'pl-3'} pr-3 py-2 text-[13px] text-[color:var(--detail-text,#364658)] bg-transparent rounded hover:bg-[color:var(--detail-surface,#F5F7FA)] focus:outline-none focus:ring-2 focus:ring-[color:var(--detail-accent,#3D8BD0)] focus:border-transparent focus:bg-[color:var(--page-background-color,#fff)] transition-colors`}
+                            className={`w-full ${f.color ? 'pl-6' : 'pl-3'} pr-3 py-2 text-[13px] text-[color:var(--detail-text,#364658)] bg-transparent rounded hover:bg-[color:var(--detail-surface,#F5F7FA)] focus:outline-none focus:ring-2 focus:ring-[color:var(--focus-color,#3D8BD0)] focus:border-transparent focus:bg-[color:var(--page-background-color,#fff)] transition-colors`}
                           />
                         </div>
                       </div>
@@ -642,7 +642,7 @@ export function AdditionalFieldsAccordion(props: AdditionalFieldsAccordionProps)
                     <select
                       value={draftFields['Project Name'] ?? selectedProjectName}
                       onChange={(e) => setDraft('Project Name', e.target.value)}
-                      className="app-select w-full pl-7 pr-3 py-2 text-[13px] text-[color:var(--detail-text,#364658)] border border-[color:var(--detail-border,#DFE5ED)] rounded bg-[color:var(--page-background-color,#fff)] focus:outline-none focus:ring-2 focus:ring-[color:var(--detail-accent,#3D8BD0)] focus:border-transparent"
+                      className="app-select w-full pl-7 pr-3 py-2 text-[13px] text-[color:var(--detail-text,#364658)] border border-[color:var(--field-border-color,#DFE5ED)] rounded bg-[color:var(--page-background-color,#fff)] focus:outline-none focus:ring-2 focus:ring-[color:var(--focus-color,#3D8BD0)] focus:border-transparent"
                     >
                       {projectNameOptions.map((o) => (
                         <option key={o.label} value={o.label}>{o.label}</option>
@@ -657,7 +657,7 @@ export function AdditionalFieldsAccordion(props: AdditionalFieldsAccordionProps)
                     <select
                       value={draftFields['Cost Center'] ?? selectedCostCenter}
                       onChange={(e) => setDraft('Cost Center', e.target.value)}
-                      className="app-select w-full pl-7 pr-3 py-2 text-[13px] text-[color:var(--detail-text,#364658)] border border-[color:var(--detail-border,#DFE5ED)] rounded bg-[color:var(--page-background-color,#fff)] focus:outline-none focus:ring-2 focus:ring-[color:var(--detail-accent,#3D8BD0)] focus:border-transparent"
+                      className="app-select w-full pl-7 pr-3 py-2 text-[13px] text-[color:var(--detail-text,#364658)] border border-[color:var(--field-border-color,#DFE5ED)] rounded bg-[color:var(--page-background-color,#fff)] focus:outline-none focus:ring-2 focus:ring-[color:var(--focus-color,#3D8BD0)] focus:border-transparent"
                     >
                       {costCenterOptions.map((o) => (
                         <option key={o.label} value={o.label}>{o.label}</option>
@@ -671,7 +671,7 @@ export function AdditionalFieldsAccordion(props: AdditionalFieldsAccordionProps)
                     type="text"
                     value={draftFields['Business Unit'] ?? companyValue}
                     onChange={(e) => setDraft('Business Unit', e.target.value)}
-                    className="w-full px-3 py-2 text-[13px] text-[color:var(--detail-text,#364658)] border border-[color:var(--detail-border,#DFE5ED)] rounded bg-[color:var(--page-background-color,#fff)] focus:outline-none focus:ring-2 focus:ring-[color:var(--detail-accent,#3D8BD0)] focus:border-transparent"
+                    className="w-full px-3 py-2 text-[13px] text-[color:var(--detail-text,#364658)] border border-[color:var(--field-border-color,#DFE5ED)] rounded bg-[color:var(--page-background-color,#fff)] focus:outline-none focus:ring-2 focus:ring-[color:var(--focus-color,#3D8BD0)] focus:border-transparent"
                   />
                 </div>
                 <div>
@@ -679,7 +679,7 @@ export function AdditionalFieldsAccordion(props: AdditionalFieldsAccordionProps)
                   <select
                     value={draftFields['Building'] ?? selectedBuilding}
                     onChange={(e) => setDraft('Building', e.target.value)}
-                    className="app-select w-full px-3 py-2 text-[13px] text-[color:var(--detail-text,#364658)] border border-[color:var(--detail-border,#DFE5ED)] rounded bg-[color:var(--page-background-color,#fff)] focus:outline-none focus:ring-2 focus:ring-[color:var(--detail-accent,#3D8BD0)] focus:border-transparent"
+                    className="app-select w-full px-3 py-2 text-[13px] text-[color:var(--detail-text,#364658)] border border-[color:var(--field-border-color,#DFE5ED)] rounded bg-[color:var(--page-background-color,#fff)] focus:outline-none focus:ring-2 focus:ring-[color:var(--focus-color,#3D8BD0)] focus:border-transparent"
                   >
                     {buildingOptions.map((o) => (
                       <option key={o.label} value={o.label}>{o.label}</option>
@@ -693,7 +693,7 @@ export function AdditionalFieldsAccordion(props: AdditionalFieldsAccordionProps)
                     <select
                       value={draftFields['Request Channel'] ?? selectedRequestChannel}
                       onChange={(e) => setDraft('Request Channel', e.target.value)}
-                      className="app-select w-full pl-7 pr-3 py-2 text-[13px] text-[color:var(--detail-text,#364658)] border border-[color:var(--detail-border,#DFE5ED)] rounded bg-[color:var(--page-background-color,#fff)] focus:outline-none focus:ring-2 focus:ring-[color:var(--detail-accent,#3D8BD0)] focus:border-transparent"
+                      className="app-select w-full pl-7 pr-3 py-2 text-[13px] text-[color:var(--detail-text,#364658)] border border-[color:var(--field-border-color,#DFE5ED)] rounded bg-[color:var(--page-background-color,#fff)] focus:outline-none focus:ring-2 focus:ring-[color:var(--focus-color,#3D8BD0)] focus:border-transparent"
                     >
                       {requestChannelOptions.map((o) => (
                         <option key={o.label} value={o.label}>{o.label}</option>
@@ -708,7 +708,7 @@ export function AdditionalFieldsAccordion(props: AdditionalFieldsAccordionProps)
                       value={draftFields['Description'] ?? descriptionValue}
                       onChange={(e) => setDraft('Description', e.target.value)}
                       placeholder="Description..."
-                      className="w-full min-h-[84px] px-3 py-2 text-[13px] text-[color:var(--detail-text,#364658)] border border-[color:var(--detail-border,#DFE5ED)] rounded bg-[color:var(--page-background-color,#fff)] resize-y focus:outline-none focus:ring-2 focus:ring-[color:var(--detail-accent,#3D8BD0)] focus:border-transparent placeholder:text-[color:var(--detail-text-faint,#9CA3AF)]"
+                      className="w-full min-h-[84px] px-3 py-2 text-[13px] text-[color:var(--detail-text,#364658)] border border-[color:var(--field-border-color,#DFE5ED)] rounded bg-[color:var(--page-background-color,#fff)] resize-y focus:outline-none focus:ring-2 focus:ring-[color:var(--focus-color,#3D8BD0)] focus:border-transparent placeholder:text-[color:var(--detail-text-faint,#9CA3AF)]"
                     />
                   </div>
                 )}
@@ -737,7 +737,7 @@ export function AdditionalFieldsAccordion(props: AdditionalFieldsAccordionProps)
                               type="text"
                               value={draftFields[f.label] ?? customVal(f.label, f.value)}
                               onChange={(e) => setDraft(f.label, e.target.value)}
-                              className={`w-full ${f.color ? 'pl-7' : 'pl-3'} pr-3 py-2 text-[13px] text-[color:var(--detail-text,#364658)] border border-[color:var(--detail-border,#DFE5ED)] rounded bg-[color:var(--page-background-color,#fff)] focus:outline-none focus:ring-2 focus:ring-[color:var(--detail-accent,#3D8BD0)] focus:border-transparent`}
+                              className={`w-full ${f.color ? 'pl-7' : 'pl-3'} pr-3 py-2 text-[13px] text-[color:var(--detail-text,#364658)] border border-[color:var(--field-border-color,#DFE5ED)] rounded bg-[color:var(--page-background-color,#fff)] focus:outline-none focus:ring-2 focus:ring-[color:var(--focus-color,#3D8BD0)] focus:border-transparent`}
                             />
                           </div>
                         </div>
@@ -758,7 +758,7 @@ export function AdditionalFieldsAccordion(props: AdditionalFieldsAccordionProps)
               </button>
               <button
                 onClick={() => setShowExpandFields(false)}
-                className="px-4 py-1.5 border border-[color:var(--detail-border,#DFE5ED)] text-[color:var(--detail-text,#364658)] text-[13px] font-medium rounded hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)] transition-colors"
+                className="px-4 py-1.5 border border-[color:var(--default-button-border,#DFE5ED)] text-[color:var(--default-button-text,#364658)] text-[13px] font-medium rounded hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)] transition-colors"
               >
                 Cancel
               </button>

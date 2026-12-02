@@ -18,7 +18,7 @@ function CardShell({ label, icon: Icon, color, onClick, children }: {
   children: ReactNode;
 }) {
   return (
-    <div className="flex h-full flex-col rounded-lg border border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)] p-4">
+    <div className="flex h-full flex-col rounded-lg border border-[color:var(--widget-border-color,#E5E7EB)] bg-[color:var(--page-background-color,#fff)] p-4">
       <div className="flex items-center gap-2">
         <span className="flex size-7 flex-shrink-0 items-center justify-center rounded" style={{ backgroundColor: `color-mix(in srgb, ${color} 10%, transparent)`, color }}>
           <Icon size={15} />

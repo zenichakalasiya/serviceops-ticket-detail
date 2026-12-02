@@ -81,7 +81,7 @@ function SearchRow({ value, onChange, placeholder }: { value: string; onChange: 
         value={value}
         onChange={(e) => onChange(e.target.value)}
         placeholder={placeholder}
-        className="h-7 w-full rounded border border-[color:var(--detail-border,#d1d5db)] pl-7 pr-2 text-[12px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:border-[color:var(--detail-accent,#3D8BD0)] focus:outline-none"
+        className="h-7 w-full rounded border border-[color:var(--field-border-color,#d1d5db)] pl-7 pr-2 text-[12px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:border-[color:var(--focus-color,#3D8BD0)] focus:outline-none"
       />
     </div>
   );
@@ -117,7 +117,7 @@ function ValueCell({ field, cond, onChange }: {
         value={cond.values[0] ?? ''}
         onChange={(e) => onChange({ ...cond, values: e.target.value ? [e.target.value] : [] })}
         placeholder={field.kind === 'number' ? '0' : 'Value'}
-        className="h-8 min-w-0 flex-1 rounded-md border border-[color:var(--detail-border,#E5E7EB)] px-2.5 text-[12.5px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:border-[color:var(--detail-accent,#3D8BD0)] focus:outline-none focus:ring-1 focus:ring-[color:var(--detail-accent,#3D8BD0)]"
+        className="h-8 min-w-0 flex-1 rounded-md border border-[color:var(--field-border-color,#E5E7EB)] px-2.5 text-[12.5px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:border-[color:var(--focus-color,#3D8BD0)] focus:outline-none focus:ring-1 focus:ring-[color:var(--focus-color,#3D8BD0)]"
       />
     );
   }
@@ -280,7 +280,7 @@ function JoinCell({ index, join, onToggle }: { index: number; join: FilterJoin; 
         type="button"
         onClick={onToggle}
         title={`Switch this group to ${join === 'and' ? 'Or' : 'And'}`}
-        className="flex h-8 w-[74px] flex-shrink-0 items-center gap-1.5 rounded-md border border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)] px-2.5 text-[12.5px] font-medium text-[color:var(--detail-text,#364658)] transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)] hover:text-[color:var(--detail-accent,#3D8BD0)]"
+        className="flex h-8 w-[74px] flex-shrink-0 items-center gap-1.5 rounded-md border border-[color:var(--default-button-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)] px-2.5 text-[12.5px] font-medium text-[color:var(--default-button-text,#364658)] transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)] hover:text-[color:var(--detail-accent,#3D8BD0)]"
       >{word}<Repeat2 size={13} className="text-[color:var(--detail-text-faint,#9CA3AF)]" /></button>
     );
   }
@@ -459,7 +459,7 @@ export function PortalConditionBuilder({ anchor, moduleKey, statuses, seed, seed
         <button
           type="button"
           onClick={() => addRow([])}
-          className="mt-1 inline-flex items-center gap-1.5 rounded-md border border-[color:var(--detail-border,#E5E7EB)] px-2.5 py-1.5 text-[12.5px] font-medium text-[color:var(--detail-text,#364658)] transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)] hover:text-[color:var(--detail-accent,#3D8BD0)]"
+          className="mt-1 inline-flex items-center gap-1.5 rounded-md border border-[color:var(--default-button-border,#E5E7EB)] px-2.5 py-1.5 text-[12.5px] font-medium text-[color:var(--default-button-text,#364658)] transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)] hover:text-[color:var(--detail-accent,#3D8BD0)]"
         ><Plus size={13} /> Add filter</button>
       </div>
 
@@ -467,7 +467,7 @@ export function PortalConditionBuilder({ anchor, moduleKey, statuses, seed, seed
         <button
           type="button"
           onClick={() => setTree(emptyGroup('and'))}
-          className="inline-flex h-8 items-center rounded-md border border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)] px-3 text-[12.5px] font-medium text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]"
+          className="inline-flex h-8 items-center rounded-md border border-[color:var(--default-button-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)] px-3 text-[12.5px] font-medium text-[color:var(--default-button-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]"
         >Clear all</button>
         <button
           type="button"

@@ -237,7 +237,7 @@ export function MultiPickField({ value, options, onChange, placeholder = 'Select
               onKeyDown={onKey}
               placeholder={searchPh}
               aria-label="Search"
-              className={`h-8 w-full rounded border bg-[color:var(--detail-surface,#F9FAFB)] pl-3 pr-8 text-[12px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text,#364658)]/60 focus:bg-[color:var(--page-background-color,#fff)] focus:outline-none focus:ring-1 ${error ? 'border-[color:var(--red-50,#F25C4E)] focus:border-[color:var(--red-50,#F25C4E)] focus:ring-[color:var(--red-50,#F25C4E)]' : 'border-[color:var(--detail-border,#DFE5ED)] focus:border-[color:var(--detail-accent,#3D8BD0)] focus:ring-[color:var(--detail-accent,#3D8BD0)]'}`}
+              className={`h-8 w-full rounded border bg-[color:var(--detail-surface,#F9FAFB)] pl-3 pr-8 text-[12px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text,#364658)]/60 focus:bg-[color:var(--page-background-color,#fff)] focus:outline-none focus:ring-1 ${error ? 'border-[color:var(--red-50,#F25C4E)] focus:border-[color:var(--red-50,#F25C4E)] focus:ring-[color:var(--red-50,#F25C4E)]' : 'border-[color:var(--field-border-color,#DFE5ED)] focus:border-[color:var(--focus-color,#3D8BD0)] focus:ring-[color:var(--focus-color,#3D8BD0)]'}`}
             />
             {q
               ? <button type="button" aria-label="Clear search" onClick={() => setQ('')} className="absolute right-1.5 top-1/2 flex size-5 -translate-y-1/2 items-center justify-center rounded text-[color:var(--detail-text-muted,#7B8FA5)] hover:bg-[color:var(--detail-segment-active-bg,#EEF2F6)]"><X size={13} /></button>
@@ -339,7 +339,7 @@ export function MultiPickField({ value, options, onChange, placeholder = 'Select
           </div>
           <div className="relative flex-shrink-0 px-3 pb-1 pt-2.5">
             <input value={sq} onChange={(e) => { setSq(e.target.value); setConfirm(null); }} placeholder="Search selected" aria-label="Search selected"
-              className="h-8 w-full rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] pl-3 pr-8 text-[12px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text,#364658)]/60 focus:border-[color:var(--detail-accent,#3D8BD0)] focus:outline-none focus:ring-1 focus:ring-[color:var(--detail-accent,#3D8BD0)]" />
+              className="h-8 w-full rounded border border-[color:var(--field-border-color,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] pl-3 pr-8 text-[12px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text,#364658)]/60 focus:border-[color:var(--focus-color,#3D8BD0)] focus:outline-none focus:ring-1 focus:ring-[color:var(--focus-color,#3D8BD0)]" />
             <Search size={14} className="pointer-events-none absolute right-5 top-1/2 mt-[3px] -translate-y-1/2 text-[color:var(--detail-text-faint,#9CA3AF)]" />
           </div>
           <div className="min-h-0 flex-1 overflow-y-auto px-3 pb-2 pt-1">

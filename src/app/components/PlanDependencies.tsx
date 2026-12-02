@@ -127,7 +127,7 @@ export function DepPickerPanel({
               value={q}
               onChange={(e) => setQ(e.target.value)}
               placeholder="Search tasks..."
-              className="w-full rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] py-2 pl-9 pr-3 text-[13px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:border-transparent focus:outline-none focus:ring-2 focus:ring-[color:var(--detail-accent,#3D8BD0)]"
+              className="w-full rounded border border-[color:var(--field-border-color,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] py-2 pl-9 pr-3 text-[13px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:border-transparent focus:outline-none focus:ring-2 focus:ring-[color:var(--focus-color,#3D8BD0)]"
             />
           </div>
         </div>
@@ -162,12 +162,12 @@ export function DepPickerPanel({
                         return n;
                       })
                     }
-                    className="h-3.5 w-3.5 flex-shrink-0 cursor-pointer rounded border-[color:var(--detail-border,#d1d5db)] text-[color:var(--detail-accent,#3D8BD0)] focus:ring-[color:var(--detail-accent,#3D8BD0)] focus:ring-offset-0"
+                    className="h-3.5 w-3.5 flex-shrink-0 cursor-pointer rounded border-[color:var(--field-border-color,#d1d5db)] text-[color:var(--detail-accent,#3D8BD0)] focus:ring-[color:var(--focus-color,#3D8BD0)] focus:ring-offset-0"
                   />
                   <span className="flex-shrink-0 whitespace-nowrap rounded bg-[color:var(--detail-pill-bg,#e8f4fd)] px-1.5 py-0.5 text-[10px] font-semibold text-[color:var(--detail-accent,#3D8BD0)]">{c.id}</span>
                   <span className="min-w-0 flex-1 truncate text-[13px] text-[color:var(--detail-text,#364658)]">{c.name}</span>
                   {linked && (
-                    <span className="flex-shrink-0 rounded-sm bg-[color:var(--detail-tag-success-bg,#DCFCE7)] px-1.5 py-0.5 text-[10px] font-medium text-[color:var(--green-60,#16A34A)]">Linked</span>
+                    <span className="flex-shrink-0 rounded-sm bg-[color:var(--detail-tag-success-bg,#DCFCE7)] px-1.5 py-0.5 text-[10px] font-medium text-[color:var(--detail-tag-success-text,#16A34A)]">Linked</span>
                   )}
                 </label>
               );
@@ -183,7 +183,7 @@ export function DepPickerPanel({
           <div className="flex items-center gap-2">
             <button
               onClick={onClose}
-              className="h-9 rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-4 text-[13px] font-medium text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]"
+              className="h-9 rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-4 text-[13px] font-medium text-[color:var(--default-button-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]"
             >
               Cancel
             </button>
@@ -234,7 +234,7 @@ function DepNode({ data }: NodeProps) {
           <TooltipTrigger asChild>
             <button
               onClick={(e) => { e.stopPropagation(); d.onRemove?.(); }}
-              className="absolute -right-2 -top-2 z-10 flex size-5 items-center justify-center rounded-full border border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text-faint,#94A3B8)] opacity-0 shadow-sm transition-all group-hover:opacity-100 hover:border-[color:var(--red-30,#FCA5A5)] hover:bg-[color:var(--detail-tag-danger-bg,#FEF2F2)] hover:text-[color:var(--detail-tag-danger-text,#DC2626)]"
+              className="absolute -right-2 -top-2 z-10 flex size-5 items-center justify-center rounded-full border border-[color:var(--default-button-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text-faint,#94A3B8)] opacity-0 shadow-sm transition-all group-hover:opacity-100 hover:border-[color:var(--red-30,#FCA5A5)] hover:bg-[color:var(--detail-tag-danger-bg,#FEF2F2)] hover:text-[color:var(--detail-tag-danger-text,#DC2626)]"
             >
               <X size={11} />
             </button>
@@ -270,7 +270,7 @@ function DepCanvasControls({ onEscape }: { onEscape?: () => void }) {
   const rf = useReactFlow();
   const btn = 'inline-flex items-center justify-center size-7 text-[color:var(--detail-text-secondary,#6B7280)] hover:bg-[color:var(--detail-surface,#F5F7FA)] transition-colors';
   const card = 'flex flex-col overflow-hidden rounded-lg border border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)] shadow-sm';
-  const padBtn = 'inline-flex items-center justify-center size-7 rounded-md border border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)] shadow-sm text-[color:var(--detail-text-secondary,#6B7280)] hover:bg-[color:var(--detail-surface,#F5F7FA)] transition-colors';
+  const padBtn = 'inline-flex items-center justify-center size-7 rounded-md border border-[color:var(--default-button-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)] shadow-sm text-[color:var(--detail-text-secondary,#6B7280)] hover:bg-[color:var(--detail-surface,#F5F7FA)] transition-colors';
   const panBy = (dx: number, dy: number) => {
     const v = rf.getViewport();
     rf.setViewport({ ...v, x: v.x + dx, y: v.y + dy }, { duration: 120 });
@@ -317,7 +317,7 @@ function DepCanvasControls({ onEscape }: { onEscape?: () => void }) {
         </div>
         <div className={card}>
           <Tooltip><TooltipTrigger asChild><button onClick={() => rf.zoomIn({ duration: 150 })} className={btn}><Plus size={14} /></button></TooltipTrigger><TooltipContent side="left">Zoom in (+)</TooltipContent></Tooltip>
-          <Tooltip><TooltipTrigger asChild><button onClick={() => rf.zoomOut({ duration: 150 })} className={`${btn} border-t border-[color:var(--detail-border,#E5E7EB)]`}><Minus size={14} /></button></TooltipTrigger><TooltipContent side="left">Zoom out (−)</TooltipContent></Tooltip>
+          <Tooltip><TooltipTrigger asChild><button onClick={() => rf.zoomOut({ duration: 150 })} className={`${btn} border-t border-[color:var(--default-button-border,#E5E7EB)]`}><Minus size={14} /></button></TooltipTrigger><TooltipContent side="left">Zoom out (−)</TooltipContent></Tooltip>
         </div>
         <div className={card}>
           <Tooltip><TooltipTrigger asChild><button onClick={() => rf.fitView({ padding: 0.3, duration: 300 })} className={btn}><RotateCcw size={13} /></button></TooltipTrigger><TooltipContent side="left">Reset view (R)</TooltipContent></Tooltip>

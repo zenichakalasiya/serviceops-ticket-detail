@@ -45,7 +45,7 @@ function SearchBox({ value, onChange, placeholder }: {
         value={value}
         onChange={(e) => onChange(e.target.value)}
         placeholder={placeholder}
-        className="h-8 w-full rounded border border-[color:var(--detail-border,#d1d5db)] pl-7 pr-2 text-[12px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:border-[color:var(--detail-accent,#3D8BD0)] focus:outline-none focus:ring-1 focus:ring-[color:var(--detail-accent,#3D8BD0)]"
+        className="h-8 w-full rounded border border-[color:var(--field-border-color,#d1d5db)] pl-7 pr-2 text-[12px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:border-[color:var(--focus-color,#3D8BD0)] focus:outline-none focus:ring-1 focus:ring-[color:var(--focus-color,#3D8BD0)]"
       />
     </div>
   );
@@ -126,7 +126,7 @@ function ConditionEditor({ field, draft, onChange, onDone, onBack }: {
       <select
         value={draft.op}
         onChange={(e) => onChange({ ...draft, op: e.target.value })}
-        className="app-select mb-2.5 h-8 w-full rounded border border-[color:var(--detail-border,#d1d5db)] px-2.5 text-[12px] text-[color:var(--detail-text,#364658)] focus:border-[color:var(--detail-accent,#3D8BD0)] focus:outline-none"
+        className="app-select mb-2.5 h-8 w-full rounded border border-[color:var(--field-border-color,#d1d5db)] px-2.5 text-[12px] text-[color:var(--detail-text,#364658)] focus:border-[color:var(--focus-color,#3D8BD0)] focus:outline-none"
       >
         {ops.map((o) => <option key={o} value={o}>{o}</option>)}
       </select>
@@ -137,7 +137,7 @@ function ConditionEditor({ field, draft, onChange, onDone, onBack }: {
           value={draft.values[0] ?? ''}
           onChange={(e) => onChange({ ...draft, values: e.target.value ? [e.target.value] : [] })}
           placeholder={field.label}
-          className="h-8 w-full rounded border border-[color:var(--detail-border,#d1d5db)] px-2.5 text-[12px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:border-[color:var(--detail-accent,#3D8BD0)] focus:outline-none focus:ring-1 focus:ring-[color:var(--detail-accent,#3D8BD0)]"
+          className="h-8 w-full rounded border border-[color:var(--field-border-color,#d1d5db)] px-2.5 text-[12px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:border-[color:var(--focus-color,#3D8BD0)] focus:outline-none focus:ring-1 focus:ring-[color:var(--focus-color,#3D8BD0)]"
         />
       )}
 
@@ -459,7 +459,7 @@ export function RecordFilterField({ value, moduleKey, statuses, onChange }: {
               <button
                 type="button"
                 onClick={() => { setPicking(true); setQ(''); }}
-                className="mt-2 flex w-full items-center gap-1.5 rounded border border-dashed border-[color:var(--detail-border,#CBD5E1)] px-2.5 py-1.5 text-[12px] font-medium text-[color:var(--detail-accent,#3D8BD0)] hover:border-[color:var(--detail-accent,#3D8BD0)] hover:bg-[color:var(--detail-surface,#F8FBFE)]"
+                className="mt-2 flex w-full items-center gap-1.5 rounded border border-dashed border-[color:var(--default-button-border,#CBD5E1)] px-2.5 py-1.5 text-[12px] font-medium text-[color:var(--detail-accent,#3D8BD0)] hover:border-[color:var(--detail-accent,#3D8BD0)] hover:bg-[color:var(--detail-surface,#F8FBFE)]"
               ><Plus size={12} /> Add condition</button>
             )}
           </div>
@@ -506,7 +506,7 @@ export function RecordFilterField({ value, moduleKey, statuses, onChange }: {
         type="button"
         onClick={() => { setOpen(!open); setView(chosen || conds.length === 0 ? 'list' : 'build'); setQ(''); setPicking(false); }}
         className={`flex h-9 w-full items-center gap-2 rounded border bg-[color:var(--page-background-color,#fff)] px-2.5 text-left text-[13px] transition-colors ${
-          open ? 'border-[color:var(--detail-accent,#3D8BD0)] ring-1 ring-[color:var(--detail-accent,#3D8BD0)]' : 'border-[color:var(--detail-border,#d1d5db)] hover:border-[color:var(--border-color-hover,#9CA3AF)]'
+          open ? 'border-[color:var(--detail-accent,#3D8BD0)] ring-1 ring-[color:var(--detail-accent,#3D8BD0)]' : 'border-[color:var(--default-button-border,#d1d5db)] hover:border-[color:var(--border-color-hover,#9CA3AF)]'
         }`}
       >
         <ListFilter size={14} className="flex-shrink-0 text-[color:var(--detail-text-muted,#7B8FA5)]" />

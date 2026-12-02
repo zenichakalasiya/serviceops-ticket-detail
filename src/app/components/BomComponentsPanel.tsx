@@ -11,19 +11,19 @@ import type { BomType } from './bomData';
  * another select to the toolbar. */
 
 const ORIGIN_STYLE: Record<string, { bg: string; text: string }> = {
-  'Open-source': { bg: 'var(--detail-tag-success-bg,#ECFDF3)', text: 'var(--green-60,#22A06B)' },
+  'Open-source': { bg: 'var(--detail-tag-success-bg,#ECFDF3)', text: 'var(--detail-tag-success-text,#22A06B)' },
   Proprietary: { bg: 'var(--detail-pill-bg,#EFF6FF)', text: 'var(--detail-accent,#3D8BD0)' },
-  'Third-party': { bg: 'var(--detail-tag-warning-bg,#FEF7E6)', text: 'var(--orange-50,#D97706)' },
+  'Third-party': { bg: 'var(--detail-tag-warning-bg,#FEF7E6)', text: 'var(--detail-tag-warning-text,#D97706)' },
 };
 const COMPLIANCE_STYLE: Record<string, { bg: string; text: string }> = {
-  Compliant: { bg: 'var(--detail-tag-success-bg,#ECFDF3)', text: 'var(--green-60,#22A06B)' },
-  Deprecated: { bg: 'var(--detail-tag-warning-bg,#FEF7E6)', text: 'var(--orange-50,#D97706)' },
+  Compliant: { bg: 'var(--detail-tag-success-bg,#ECFDF3)', text: 'var(--detail-tag-success-text,#22A06B)' },
+  Deprecated: { bg: 'var(--detail-tag-warning-bg,#FEF7E6)', text: 'var(--detail-tag-warning-text,#D97706)' },
   'Quantum-vulnerable': { bg: 'var(--detail-tag-danger-bg,#FEF3F2)', text: 'var(--detail-tag-danger-text,#DC2626)' },
 };
 /** What this version did to a component — the listing leads with these before the unchanged bulk. */
 const CHANGE_STYLE: Record<string, { bg: string; text: string }> = {
-  Added: { bg: 'var(--detail-tag-success-bg,#ECFDF3)', text: 'var(--green-60,#22A06B)' },
-  Updated: { bg: 'var(--detail-tag-warning-bg,#FEF7E6)', text: 'var(--orange-50,#D97706)' },
+  Added: { bg: 'var(--detail-tag-success-bg,#ECFDF3)', text: 'var(--detail-tag-success-text,#22A06B)' },
+  Updated: { bg: 'var(--detail-tag-warning-bg,#FEF7E6)', text: 'var(--detail-tag-warning-text,#D97706)' },
   Removed: { bg: 'var(--detail-tag-danger-bg,#FEF3F2)', text: 'var(--detail-tag-danger-text,#DC2626)' },
   Unchanged: { bg: 'var(--detail-segment-active-bg,#F1F5F9)', text: 'var(--detail-text-secondary,#64748B)' },
 };
@@ -281,7 +281,7 @@ export function BomComponentsPanel({
                 className={`flex items-center gap-1.5 border-b-2 px-2 py-3 text-[13px] transition-colors ${
                   on
                     ? 'border-[color:var(--detail-accent,#3D8BD0)] font-medium text-[color:var(--detail-accent,#3D8BD0)]'
-                    : 'border-transparent text-[color:var(--detail-text-secondary,#64748B)] hover:border-[color:var(--detail-border,#CBD5E1)] hover:bg-[color:var(--detail-surface,#F9FAFB)]'
+                    : 'border-transparent text-[color:var(--detail-text-secondary,#64748B)] hover:border-[color:var(--default-button-border,#CBD5E1)] hover:bg-[color:var(--detail-surface,#F9FAFB)]'
                 }`}
               >
                 {t === 'CVEs' && <ShieldAlert size={13} className={risk ? 'text-[color:var(--detail-tag-danger-text,#DC2626)]' : 'text-[color:var(--detail-text-faint,#9CA3AF)]'} />}
@@ -376,7 +376,7 @@ export function BomComponentsPanel({
                           onChange={(e) => setValueQuery(e.target.value)}
                           onKeyDown={(e) => { if (e.key === 'Enter') addCondition(valueQuery); }}
                           placeholder={isListOperator(builder.op) ? 'Search values...' : 'Type a value, then Enter'}
-                          className="h-8 w-full rounded border border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--detail-surface,#F9FAFB)] px-3 text-[13px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:border-transparent focus:outline-none focus:ring-2 focus:ring-[color:var(--detail-accent,#3D8BD0)]"
+                          className="h-8 w-full rounded border border-[color:var(--field-border-color,#E5E7EB)] bg-[color:var(--detail-surface,#F9FAFB)] px-3 text-[13px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:border-transparent focus:outline-none focus:ring-2 focus:ring-[color:var(--focus-color,#3D8BD0)]"
                         />
                       </div>
                       {isListOperator(builder.op) && (
@@ -408,12 +408,12 @@ export function BomComponentsPanel({
           {conditions.length > 0 && (
             <button
               onClick={() => setConditions([])}
-              className="inline-flex h-8 flex-shrink-0 items-center gap-1.5 rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-2.5 text-[13px] font-medium text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]"
+              className="inline-flex h-8 flex-shrink-0 items-center gap-1.5 rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-2.5 text-[13px] font-medium text-[color:var(--default-button-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]"
             >
               <Filter size={14} className="text-[color:var(--detail-text-muted,#7B8FA5)]" /> Clear all
             </button>
           )}
-          <button className="flex size-8 flex-shrink-0 items-center justify-center rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text-muted,#7B8FA5)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)] hover:text-[color:var(--detail-text,#364658)]" title="Columns">
+          <button className="flex size-8 flex-shrink-0 items-center justify-center rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text-muted,#7B8FA5)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)] hover:text-[color:var(--detail-text,#364658)]" title="Columns">
             <Columns3 size={16} />
           </button>
           {/* Export sits with the controls that decide WHAT gets exported — the tab, the search
@@ -454,7 +454,7 @@ export function BomComponentsPanel({
                         return n;
                       });
                     }}
-                    className="h-3.5 w-3.5 cursor-pointer rounded border-[color:var(--detail-border,#d1d5db)] text-[color:var(--detail-accent,#3D8BD0)] focus:ring-[color:var(--detail-accent,#3D8BD0)] focus:ring-offset-0"
+                    className="h-3.5 w-3.5 cursor-pointer rounded border-[color:var(--field-border-color,#d1d5db)] text-[color:var(--detail-accent,#3D8BD0)] focus:ring-[color:var(--focus-color,#3D8BD0)] focus:ring-offset-0"
                   />
                 </th>
                 {headers.map((h) => (
@@ -472,7 +472,7 @@ export function BomComponentsPanel({
                       type="checkbox"
                       checked={selected.has(r.id)}
                       onChange={(e) => toggleRow(r.id, e.target.checked)}
-                      className="h-3.5 w-3.5 cursor-pointer rounded border-[color:var(--detail-border,#d1d5db)] text-[color:var(--detail-accent,#3D8BD0)] focus:ring-[color:var(--detail-accent,#3D8BD0)] focus:ring-offset-0"
+                      className="h-3.5 w-3.5 cursor-pointer rounded border-[color:var(--field-border-color,#d1d5db)] text-[color:var(--detail-accent,#3D8BD0)] focus:ring-[color:var(--focus-color,#3D8BD0)] focus:ring-offset-0"
                     />
                   </td>
                   {r.cells.map((c, ci) => (

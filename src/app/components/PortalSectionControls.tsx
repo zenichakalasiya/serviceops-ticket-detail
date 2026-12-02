@@ -82,7 +82,7 @@ export function KpiLayoutPicker({ value, onChange }: { value: string; onChange: 
             onClick={() => onChange(t.value)}
             title={t.title}
             aria-pressed={on}
-            className={`flex h-[64px] flex-1 items-center justify-center rounded-lg border-2 bg-[color:var(--page-background-color,#fff)] transition-colors ${on ? 'border-[color:var(--detail-accent,#3D8BD0)]' : 'border-[color:var(--detail-border,#E5E7EB)] hover:border-[color:var(--border-color-hover,#C3CBD6)]'}`}
+            className={`flex h-[64px] flex-1 items-center justify-center rounded-lg border-2 bg-[color:var(--page-background-color,#fff)] transition-colors ${on ? 'border-[color:var(--detail-accent,#3D8BD0)]' : 'border-[color:var(--default-button-border,#E5E7EB)] hover:border-[color:var(--border-color-hover,#C3CBD6)]'}`}
           >
             {t.value === 'inline' ? (
               <span className="flex items-end gap-1.5">
@@ -118,7 +118,7 @@ export function BannerShapePicker({ value, options, onChange }: {
             onClick={() => { if (!on) onChange(s.id); }}
             aria-pressed={on}
             title={s.note}
-            className={`flex flex-col gap-1.5 rounded-lg border-2 bg-[color:var(--page-background-color,#fff)] p-1.5 text-left transition-colors ${on ? 'border-[color:var(--detail-accent,#3D8BD0)]' : 'border-[color:var(--detail-border,#E5E7EB)] hover:border-[color:var(--border-color-hover,#C3CBD6)]'}`}
+            className={`flex flex-col gap-1.5 rounded-lg border-2 bg-[color:var(--page-background-color,#fff)] p-1.5 text-left transition-colors ${on ? 'border-[color:var(--detail-accent,#3D8BD0)]' : 'border-[color:var(--default-button-border,#E5E7EB)] hover:border-[color:var(--border-color-hover,#C3CBD6)]'}`}
           >
             <span className="relative block h-[64px] w-full">
               <ShapeArt s={s} />
@@ -170,7 +170,7 @@ export function TemplatePicker({ value, onChange, only }: {
             onClick={() => onChange(t.value)}
             title={t.title}
             className={`flex h-[64px] flex-1 items-center justify-center rounded-lg border-2 bg-[color:var(--page-background-color,#fff)] transition-colors ${
-              on ? 'border-[color:var(--detail-accent,#3D8BD0)]' : 'border-[color:var(--detail-border,#E5E7EB)] hover:border-[color:var(--border-color-hover,#C3CBD6)]'
+              on ? 'border-[color:var(--detail-accent,#3D8BD0)]' : 'border-[color:var(--default-button-border,#E5E7EB)] hover:border-[color:var(--border-color-hover,#C3CBD6)]'
             }`}
           >
             {/* The tile is drawn from the same shape the section produces, so it can never promise
@@ -518,7 +518,7 @@ export function BannerLayoutPicker({ value, options, onChange }: {
         key={l.id}
         onClick={() => { onChange(l.id); setOpen(false); }}
         className={`group flex flex-col gap-2 rounded-lg border-2 bg-[color:var(--page-background-color,#fff)] p-2 text-left transition-colors ${
-          on ? 'border-[color:var(--detail-accent,#3D8BD0)]' : 'border-[color:var(--detail-border,#E5E7EB)] hover:border-[color:var(--border-color-hover,#C3CBD6)]'
+          on ? 'border-[color:var(--detail-accent,#3D8BD0)]' : 'border-[color:var(--default-button-border,#E5E7EB)] hover:border-[color:var(--border-color-hover,#C3CBD6)]'
         }`}
       >
         <span className="relative block h-[74px] w-full">
@@ -551,7 +551,7 @@ export function BannerLayoutPicker({ value, options, onChange }: {
           read "Choose banner layout" would hide the answer to the question it is next to. */}
       <button
         onClick={() => setOpen(true)}
-        className="flex w-full items-center gap-2.5 rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] p-1.5 text-left transition-colors hover:border-[color:var(--border-color-hover,#C3CBD6)]"
+        className="flex w-full items-center gap-2.5 rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] p-1.5 text-left transition-colors hover:border-[color:var(--border-color-hover,#C3CBD6)]"
       >
         <span className="block h-9 w-[52px] flex-none"><LayoutArt l={cur} /></span>
         <span className="min-w-0 flex-1">

@@ -113,7 +113,7 @@ function SearchSelect({ label, value, options, onSelect, width }: { label: strin
       <div className="mb-1.5 text-[13px] font-medium text-[color:var(--detail-text-secondary,#64748B)]">{label} <span className="text-[color:var(--red-60,#EF4444)]">*</span></div>
       <button
         onClick={() => { setOpen((v) => !v); setQ(''); }}
-        className={`flex h-9 w-full items-center justify-between rounded-md border px-3 text-[13px] transition-colors ${open ? 'border-[color:var(--detail-accent,#3D8BD0)] ring-1 ring-[color:var(--detail-accent,#3D8BD0)]' : 'border-[color:var(--detail-border,#DFE5ED)] hover:border-[color:var(--border-color-hover,#B9C4D4)]'} ${value ? 'text-[color:var(--detail-text,#364658)]' : 'text-[color:var(--detail-text-faint,#9CA3AF)]'}`}
+        className={`flex h-9 w-full items-center justify-between rounded-md border px-3 text-[13px] transition-colors ${open ? 'border-[color:var(--detail-accent,#3D8BD0)] ring-1 ring-[color:var(--detail-accent,#3D8BD0)]' : 'border-[color:var(--default-button-border,#DFE5ED)] hover:border-[color:var(--border-color-hover,#B9C4D4)]'} ${value ? 'text-[color:var(--default-button-text,#364658)]' : 'text-[color:var(--detail-text-faint,#9CA3AF)]'}`}
       >
         {value ?? 'Select'}
         <ChevronDown size={15} className={`text-[color:var(--detail-text-muted,#7B8FA5)] transition-transform ${open ? 'rotate-180' : ''}`} />
@@ -128,7 +128,7 @@ function SearchSelect({ label, value, options, onSelect, width }: { label: strin
                 value={q}
                 onChange={(e) => setQ(e.target.value)}
                 placeholder="Search"
-                className="h-8 w-full rounded border border-[color:var(--detail-border,#DFE5ED)] pl-3 pr-8 text-[13px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] outline-none focus:border-[color:var(--detail-accent,#3D8BD0)] focus:ring-1 focus:ring-[color:var(--detail-accent,#3D8BD0)]"
+                className="h-8 w-full rounded border border-[color:var(--field-border-color,#DFE5ED)] pl-3 pr-8 text-[13px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] outline-none focus:border-[color:var(--focus-color,#3D8BD0)] focus:ring-1 focus:ring-[color:var(--focus-color,#3D8BD0)]"
               />
               <Search size={13} className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[color:var(--detail-text-faint,#9CA3AF)]" />
             </div>
@@ -227,7 +227,7 @@ export function AddRelationshipPanel({ sourceName, onClose, onAdd }: { sourceNam
                 value={q}
                 onChange={(e) => { setQ(e.target.value); setPage(1); }}
                 placeholder="Select field or enter a keyword to search..."
-                className="mb-3 h-9 w-full rounded border border-[color:var(--detail-border,#DFE5ED)] px-3 text-[13px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] outline-none focus:border-[color:var(--detail-accent,#3D8BD0)] focus:ring-1 focus:ring-[color:var(--detail-accent,#3D8BD0)]"
+                className="mb-3 h-9 w-full rounded border border-[color:var(--field-border-color,#DFE5ED)] px-3 text-[13px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] outline-none focus:border-[color:var(--focus-color,#3D8BD0)] focus:ring-1 focus:ring-[color:var(--focus-color,#3D8BD0)]"
               />
               <table className="w-full text-left text-[12px]">
                 <thead className="bg-[color:var(--page-background-color,#fff)] border-b border-[color:var(--detail-border,#e5e7eb)]">
@@ -274,13 +274,13 @@ export function AddRelationshipPanel({ sourceName, onClose, onAdd }: { sourceNam
                     <button
                       key={p}
                       onClick={() => setPage(p)}
-                      className={`min-w-[28px] rounded border px-1.5 py-1 text-[12.5px] transition-colors ${cur === p ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--detail-pill-bg,#EAF2FB)] text-[color:var(--detail-accent,#3D8BD0)] font-medium' : 'border-[color:var(--detail-border,#DFE5ED)] text-[color:var(--detail-text-secondary,#64748B)] hover:bg-[color:var(--detail-surface,#F5F7FA)]'}`}
+                      className={`min-w-[28px] rounded border px-1.5 py-1 text-[12.5px] transition-colors ${cur === p ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--detail-pill-bg,#EAF2FB)] text-[color:var(--detail-accent,#3D8BD0)] font-medium' : 'border-[color:var(--default-button-border,#DFE5ED)] text-[color:var(--detail-text-secondary,#64748B)] hover:bg-[color:var(--detail-surface,#F5F7FA)]'}`}
                     >
                       {p}
                     </button>
                   ))}
                 </div>
-                <select value={perPage} onChange={(e) => { setPerPage(+e.target.value); setPage(1); }} className="h-7 rounded border border-[color:var(--detail-border,#DFE5ED)] px-1.5 text-[12.5px] text-[color:var(--detail-text,#364658)] outline-none">
+                <select value={perPage} onChange={(e) => { setPerPage(+e.target.value); setPage(1); }} className="h-7 rounded border border-[color:var(--field-border-color,#DFE5ED)] px-1.5 text-[12.5px] text-[color:var(--detail-text,#364658)] outline-none">
                   {[25, 50, 100].map((n) => <option key={n} value={n}>{n}</option>)}
                 </select>
                 <span>Items Per Page</span>
@@ -293,7 +293,7 @@ export function AddRelationshipPanel({ sourceName, onClose, onAdd }: { sourceNam
         {/* Footer */}
         <div className="flex flex-shrink-0 items-center justify-end gap-2 border-t border-[color:var(--detail-border,#E5E7EB)] px-6 py-4">
           <span className="mr-auto text-[12.5px] text-[color:var(--detail-text-muted,#7B8FA5)]">{selected.size ? `${selected.size} selected` : ''}</span>
-          <button onClick={onClose} className="rounded border border-[color:var(--detail-border,#DFE5ED)] px-4 py-2 text-[13px] font-medium text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]">Cancel</button>
+          <button onClick={onClose} className="rounded border border-[color:var(--default-button-border,#DFE5ED)] px-4 py-2 text-[13px] font-medium text-[color:var(--default-button-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]">Cancel</button>
           <button
             onClick={doAdd}
             disabled={!relation || !target || !selected.size}

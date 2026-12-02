@@ -47,7 +47,7 @@ const SELECT_4PX = '!rounded';
 
 const EMAIL_RE = /^[^\s@,;]+@[^\s@,;]+\.[^\s@,;]+$/;
 const btnPrimary = 'inline-flex h-8 items-center gap-1.5 rounded bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] px-3.5 text-[13px] font-medium text-[color:var(--on-fill,#fff)] transition-colors hover:bg-[color:var(--primary-button-hover-bg,#3478B5)] hover:[--on-fill:var(--primary-button-text,#fff)] disabled:cursor-not-allowed disabled:bg-[color:var(--border-color-hover,#CBD5E1)]';
-const btnSecondary = 'inline-flex h-8 items-center gap-1.5 rounded border border-[color:var(--detail-border,#d1d5db)] bg-[color:var(--page-background-color,#fff)] px-3.5 text-[13px] font-medium text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F9FAFB)]';
+const btnSecondary = 'inline-flex h-8 items-center gap-1.5 rounded border border-[color:var(--default-button-border,#d1d5db)] bg-[color:var(--page-background-color,#fff)] px-3.5 text-[13px] font-medium text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F9FAFB)]';
 const iconBtn = 'flex size-8 items-center justify-center rounded text-[color:var(--detail-text-secondary,#64748B)] transition-colors hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)] hover:text-[color:var(--detail-text,#364658)]';
 
 /* ── Emails field ─────────────────────────────────────────────────────────────────────────────── */
@@ -244,7 +244,7 @@ function EmailsField({ emails, onChange, invalid }: { emails: string[]; onChange
         onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setOpen(true); } }}
         style={{ cursor: 'text' }}
         className={`flex h-8 w-full items-center gap-1.5 overflow-hidden rounded border bg-[color:var(--page-background-color,#fff)] px-1.5 text-[12px] outline-none transition-colors ${
-          invalid && !open ? 'border-[color:var(--red-50,#F25C4E)]' : open ? 'border-[color:var(--detail-border,#DFE5ED)]' : 'border-[color:var(--detail-border,#DFE5ED)] hover:border-[color:var(--detail-border,#CBD5E1)] focus-visible:border-[color:var(--detail-accent,#3D8BD0)]'
+          invalid && !open ? 'border-[color:var(--red-50,#F25C4E)]' : open ? 'border-[color:var(--detail-border,#DFE5ED)]' : 'border-[color:var(--detail-border,#DFE5ED)] hover:border-[color:var(--detail-border,#CBD5E1)] focus-visible:border-[color:var(--focus-color,#3D8BD0)]'
         }`}
       >
         {emails.length === 0 ? (
@@ -424,7 +424,7 @@ export function CreateUserSurveyPanel({ onClose, onCreate }: { onClose: () => vo
                     disabled={emails.length >= AUDIENCE_LIMIT}
                     title={emails.length >= AUDIENCE_LIMIT ? `The audience already holds ${AUDIENCE_LIMIT} emails` : `Add up to ${AUDIENCE_LIMIT - emails.length} emails from a CSV file`}
                     onClick={() => setImporting(true)}
-                    className="inline-flex h-6 items-center gap-1 rounded border border-[color:var(--detail-border,#d1d5db)] bg-[color:var(--page-background-color,#fff)] px-2 text-[12px] font-medium text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)] disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-[color:var(--page-background-color,#fff)]"
+                    className="inline-flex h-6 items-center gap-1 rounded border border-[color:var(--default-button-border,#d1d5db)] bg-[color:var(--page-background-color,#fff)] px-2 text-[12px] font-medium text-[color:var(--default-button-text,#364658)] transition-colors hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)] disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-[color:var(--page-background-color,#fff)]"
                   >
                     <Upload size={12} /> Import values
                   </button>

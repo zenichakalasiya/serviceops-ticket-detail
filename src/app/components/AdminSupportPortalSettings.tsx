@@ -223,7 +223,7 @@ export function AdminSupportPortalSettings({ compact = false }: {
           <input
             value={values[r.key]}
             onChange={(e) => setValues((s) => ({ ...s, [r.key]: e.target.value.replace(/[^0-9]/g, '') }))}
-            className="h-9 w-[280px] rounded border border-[color:var(--detail-border,#d1d5db)] px-2.5 text-[13px] text-[color:var(--detail-text,#364658)] outline-none focus:border-[color:var(--detail-accent,#3D8BD0)] focus:ring-1 focus:ring-[color:var(--detail-accent,#3D8BD0)]"
+            className="h-9 w-[280px] rounded border border-[color:var(--field-border-color,#d1d5db)] px-2.5 text-[13px] text-[color:var(--detail-text,#364658)] outline-none focus:border-[color:var(--focus-color,#3D8BD0)] focus:ring-1 focus:ring-[color:var(--focus-color,#3D8BD0)]"
           />
         </div>
       );
@@ -268,7 +268,7 @@ export function AdminSupportPortalSettings({ compact = false }: {
             value={q}
             onChange={(e) => setQ(e.target.value)}
             placeholder="Search"
-            className="h-9 w-full rounded border border-[color:var(--detail-border,#d1d5db)] pl-8 pr-2.5 text-[13px] text-[color:var(--detail-text,#364658)] outline-none focus:border-[color:var(--detail-accent,#3D8BD0)]"
+            className="h-9 w-full rounded border border-[color:var(--field-border-color,#d1d5db)] pl-8 pr-2.5 text-[13px] text-[color:var(--detail-text,#364658)] outline-none focus:border-[color:var(--focus-color,#3D8BD0)]"
           />
         </div>
 

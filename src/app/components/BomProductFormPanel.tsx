@@ -89,7 +89,7 @@ export function BomProductFormPanel({ isOpen, onClose, editing, onSave }: BomPro
   );
   const field = (err: boolean) =>
     `h-9 w-full rounded border bg-[color:var(--page-background-color,#fff)] px-3 text-[13px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9ca3af)] focus:outline-none focus:ring-1 ${
-      err ? 'border-[color:var(--red-60,#DC2626)] focus:border-[color:var(--red-60,#DC2626)] focus:ring-[color:var(--red-60,#DC2626)]' : 'border-[color:var(--detail-border,#d1d5db)] focus:border-[color:var(--detail-accent,#3D8BD0)] focus:ring-[color:var(--detail-accent,#3D8BD0)]'
+      err ? 'border-[color:var(--red-60,#DC2626)] focus:border-[color:var(--red-60,#DC2626)] focus:ring-[color:var(--red-60,#DC2626)]' : 'border-[color:var(--detail-border,#d1d5db)] focus:border-[color:var(--focus-color,#3D8BD0)] focus:ring-[color:var(--focus-color,#3D8BD0)]'
     }`;
 
   return (
@@ -151,7 +151,7 @@ export function BomProductFormPanel({ isOpen, onClose, editing, onSave }: BomPro
               onChange={(e) => setExcludes(e.target.value)}
               rows={2}
               placeholder="Exclude here (optional, comma-sep)"
-              className="w-full resize-none overflow-hidden rounded border border-[color:var(--detail-border,#d1d5db)] bg-[color:var(--page-background-color,#fff)] px-3 py-2 font-mono text-[13px] leading-[1.6] text-[color:var(--detail-text,#364658)] placeholder:font-mono placeholder:text-[color:var(--detail-text-faint,#9ca3af)] focus:border-[color:var(--detail-accent,#3D8BD0)] focus:outline-none focus:ring-1 focus:ring-[color:var(--detail-accent,#3D8BD0)]"
+              className="w-full resize-none overflow-hidden rounded border border-[color:var(--field-border-color,#d1d5db)] bg-[color:var(--page-background-color,#fff)] px-3 py-2 font-mono text-[13px] leading-[1.6] text-[color:var(--detail-text,#364658)] placeholder:font-mono placeholder:text-[color:var(--detail-text-faint,#9ca3af)] focus:border-[color:var(--focus-color,#3D8BD0)] focus:outline-none focus:ring-1 focus:ring-[color:var(--focus-color,#3D8BD0)]"
             />
             <p className="mt-1.5 text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">
               Scoped to this product — these globs are skipped only under the path above.
@@ -163,7 +163,7 @@ export function BomProductFormPanel({ isOpen, onClose, editing, onSave }: BomPro
                 type="checkbox"
                 checked={useDefaults}
                 onChange={(e) => setDefaultPaths(e.target.checked ? DEFAULT_EXCLUDE_PATHS : [])}
-                className="mt-0.5 h-3.5 w-3.5 flex-shrink-0 cursor-pointer rounded border-[color:var(--detail-border,#d1d5db)] text-[color:var(--detail-accent,#3D8BD0)] focus:ring-[color:var(--detail-accent,#3D8BD0)] focus:ring-offset-0"
+                className="mt-0.5 h-3.5 w-3.5 flex-shrink-0 cursor-pointer rounded border-[color:var(--field-border-color,#d1d5db)] text-[color:var(--detail-accent,#3D8BD0)] focus:ring-[color:var(--focus-color,#3D8BD0)] focus:ring-offset-0"
               />
               <span className="min-w-0">
                 <span className="block text-[13px] text-[color:var(--detail-text,#364658)]">Add the default exclude paths</span>
@@ -199,7 +199,7 @@ export function BomProductFormPanel({ isOpen, onClose, editing, onSave }: BomPro
                 type="checkbox"
                 checked={isDefault}
                 onChange={(e) => setIsDefault(e.target.checked)}
-                className="mt-0.5 h-3.5 w-3.5 flex-shrink-0 cursor-pointer rounded border-[color:var(--detail-border,#d1d5db)] text-[color:var(--detail-accent,#3D8BD0)] focus:ring-[color:var(--detail-accent,#3D8BD0)] focus:ring-offset-0"
+                className="mt-0.5 h-3.5 w-3.5 flex-shrink-0 cursor-pointer rounded border-[color:var(--field-border-color,#d1d5db)] text-[color:var(--detail-accent,#3D8BD0)] focus:ring-[color:var(--focus-color,#3D8BD0)] focus:ring-offset-0"
               />
               <span className="min-w-0">
                 <span className="block text-[13px] font-medium text-[color:var(--detail-text,#364658)]">Make this the default product</span>
@@ -214,7 +214,7 @@ export function BomProductFormPanel({ isOpen, onClose, editing, onSave }: BomPro
 
         {/* Footer */}
         <div className="flex items-center justify-end gap-2 border-t border-[color:var(--detail-border,#DFE5ED)] px-5 py-3">
-          <button onClick={onClose} className="inline-flex h-8 items-center rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-4 text-[13px] font-medium text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]">
+          <button onClick={onClose} className="inline-flex h-8 items-center rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-4 text-[13px] font-medium text-[color:var(--default-button-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]">
             Cancel
           </button>
           <button

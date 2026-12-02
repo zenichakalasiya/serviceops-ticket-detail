@@ -50,7 +50,7 @@ type Rule = { field: string; condition: 'is' | 'is not' | 'contains'; values: st
 const is = (field: string, ...values: string[]): Rule => ({ field, condition: 'is', values });
 const RED = 'var(--red-60,#DC2626)', DARK_RED = 'var(--detail-tag-danger-text,#912018)', ORANGE = 'var(--orange-65,#EA580C)', AMBER = 'var(--orange-80,#B45309)', GREEN = 'var(--green-60,#16A34A)';
 const SEVS = ['Critical', 'High', 'Medium', 'Low', 'Not rated'] as const;
-const SEV_COLOR: Record<string, string> = { Critical: '#D92D20', High: '#EA580C', Medium: '#EAB308', Low: '#16A34A', 'Not rated': '#94A3B8' };
+const SEV_COLOR: Record<string, string> = { Critical: 'var(--red-60,#D92D20)', High: 'var(--orange-65,#EA580C)', Medium: 'var(--yellow-60,#EAB308)', Low: 'var(--green-60,#16A34A)', 'Not rated': 'var(--detail-text-faint,#94A3B8)' };
 const EPSS_SHORT = ['50%+', '10–50%', '1–10%', '<1%', 'Not scored'];
 const PRIO_HINT_SHORT: Record<string, string> = { P0: 'Zero-day', P1: 'Exploited', P2: 'Likely exploited', P3: 'Serious', P4: 'Other' };
 const sevOf = (s: string) => { const l = sevLabel(s); return (SEVS as readonly string[]).includes(l) ? l : 'Not rated'; };
@@ -91,9 +91,17 @@ function Kpi({ value, color, sub }: { value: React.ReactNode; color?: string; su
 
 /* ── A plain ECharts host for the types ChartTile does not draw ──────────── */
 function useTokens() {
-  const host = () => (document.querySelector('.dash-root') ?? document.documentElement) as Element;
-  const v = (n: string, f: string) => getComputedStyle(host()).getPropertyValue(n).trim() || f;
-  return { ink: v('--ink', '#364658'), ink2: v('--ink-2', '#4f6075'), muted: v('--muted', '#7b8fa5'), border: v('--border', '#dfe5ed'), surface: v('--surface', '#ffffff'), font: v('--font', 'Inter, sans-serif') };
+  /* Read the tokens off a probe that carries the dashboard's own class and theme: on the first render the
+     real .dash-root is not on the page yet, and <html> answers with unrelated values (a dark grid line,
+     a black gap between the software blocks). */
+  const palette = useAppPalette(), theme = useAppTheme();
+  const probe = document.createElement('div'); probe.className = 'dash-root'; probe.setAttribute('data-theme', palette === 'black' && theme === 'dark' ? 'dark' : 'light'); probe.style.display = 'none';
+  document.body.appendChild(probe);
+  const cs = getComputedStyle(probe);
+  const v = (n: string, f: string) => cs.getPropertyValue(n).trim() || f;
+  const out = { ink: v('--ink', '#364658'), ink2: v('--ink-2', '#4f6075'), muted: v('--muted', '#7b8fa5'), border: v('--border', '#dfe5ed'), surface: v('--surface', '#ffffff'), font: v('--font', 'Inter, sans-serif'), rule: v('--border-hairline', '#eef2f6') };
+  probe.remove();
+  return out;
 }
 const tip = (t: ReturnType<typeof useTokens>) => ({
   backgroundColor: t.surface, borderColor: t.border, borderWidth: 1, padding: [6, 10],
@@ -101,7 +109,7 @@ const tip = (t: ReturnType<typeof useTokens>) => ({
 });
 const col = (c: string) => resolveCssColor(c) || c;
 /* axis dates and counts: the secondary text colour, so they read on the card (they were blending in — Zeni, 1 Dec 2026) */
-const AXIS = resolveCssColor('var(--detail-text-secondary,#64748B)') || '#64748B';
+const AXIS = resolveCssColor('var(--detail-text-secondary,#64748B)') || 'var(--detail-text-muted,#64748B)';
 function EChart({ option, height, onClick }: { option: any; height: number; onClick?: (p: any) => void }) {
   const el = useRef<HTMLDivElement>(null);
   const inst = useRef<any>(null);
@@ -187,15 +195,15 @@ export function VmDashboardV2({ onNavigate }: { onNavigate?: (page: string) => v
   /* ── Charts ─────────────────────────────────────────────────────────────── */
   const prioDonut = { kind: 'donut', labels: PRIOS, series: [{ name: 'CVEs', values: PRIOS.map((p) => d.byP[p]) }], colors: Object.fromEntries(PRIOS.map((p) => [p, PRIO_COLOR[p]])) };
   const sevDonut = { kind: 'donut', labels: [...SEVS], series: [{ name: 'CVEs', values: d.sev }], colors: SEV_COLOR };
-  const fixDonut = { kind: 'donut', labels: [...FIX_PATHS], series: [{ name: 'CVEs', values: d.paths }], colors: { 'Deployable update': '#16A34A', 'Manual patch': '#3D8BD0', 'No fix yet': '#DC2626' } };
+  const fixDonut = { kind: 'donut', labels: [...FIX_PATHS], series: [{ name: 'CVEs', values: d.paths }], colors: { 'Deployable update': 'var(--green-60,#16A34A)', 'Manual patch': 'var(--blue-50,#3D8BD0)', 'No fix yet': 'var(--red-60,#DC2626)' } };
   const AGE_LABELS = ['Over 90 days', '60 to 90 days', '30 to 60 days', 'Under 30 days', 'Unknown'];
-  const ageDonut = { kind: 'donut', labels: AGE_LABELS, series: [{ name: 'CVEs', values: d.ageAll }], colors: { 'Over 90 days': '#1E5FA0', '60 to 90 days': '#3D8BD0', '30 to 60 days': '#7FB3E3', 'Under 30 days': '#BFD9F2', Unknown: '#E2E8F0' } };
+  const ageDonut = { kind: 'donut', labels: AGE_LABELS, series: [{ name: 'CVEs', values: d.ageAll }], colors: { 'Over 90 days': 'var(--blue-70,#1E5FA0)', '60 to 90 days': 'var(--blue-50,#3D8BD0)', '30 to 60 days': '#7FB3E3', 'Under 30 days': '#BFD9F2', Unknown: 'var(--detail-border-soft,#E2E8F0)' } };
   /* Remediation: a patch counts as deployed once a published (non-draft) deployment carries it */
   const deployments = useVmDeployments();
   const deployed = new Set(deployments.filter((x) => !x.draft).flatMap((x) => x.patches));
   const REM = ['Deployable, deployed', 'Deployable, pending', 'Manual, deployed', 'Manual, pending'];
   const remVals = [VM_PATCHES.filter((f) => deployed.has(f.id)).length, VM_PATCHES.filter((f) => !deployed.has(f.id)).length, d.manual.filter((f) => deployed.has(f.id)).length, d.manual.filter((f) => !deployed.has(f.id)).length];
-  const remDonut = { kind: 'donut', labels: REM, series: [{ name: 'Patches', values: remVals }], colors: { 'Deployable, deployed': '#16A34A', 'Deployable, pending': '#F59E0B', 'Manual, deployed': '#0E8FA0', 'Manual, pending': '#FBBF24' } };
+  const remDonut = { kind: 'donut', labels: REM, series: [{ name: 'Patches', values: remVals }], colors: { 'Deployable, deployed': 'var(--green-60,#16A34A)', 'Deployable, pending': 'var(--yellow-60,#F59E0B)', 'Manual, deployed': '#0E8FA0', 'Manual, pending': '#FBBF24' } };
 
   /* Open CVEs Over Time — running total of CVEs found, per ticked series, over the chosen range (the data's own clock) */
   /* the dashboard's own date filter (icon + two-pane popover), replacing the Last 7 / 30 / 60 tabs (Zeni, 1 Dec 2026).
@@ -210,8 +218,8 @@ export function VmDashboardV2({ onNavigate }: { onNavigate?: (page: string) => v
   })();
   const [shown, setShown] = useState<string[]>(['all']);
   const SERIES = [
-    { k: 'all', name: 'All CVEs', c: '#3D8BD0', n: d.C.length }, ...PRIOS.map((p) => ({ k: p, name: `${p} · ${PRIO_HINT_SHORT[p]}`, c: col(PRIO_COLOR[p]), n: d.byP[p] })),
-    { k: 'kev', name: 'Exploited (KEV)', c: '#912018', n: d.kev.length }, { k: 'xp', name: 'Known exploits', c: '#EA580C', n: d.xp.length }, { k: 'fix', name: 'Fix available', c: '#16A34A', n: d.C.length - d.noFix.length },
+    { k: 'all', name: 'All CVEs', c: col('var(--blue-50,#3D8BD0)'), n: d.C.length }, ...PRIOS.map((p) => ({ k: p, name: `${p} · ${PRIO_HINT_SHORT[p]}`, c: col(PRIO_COLOR[p]), n: d.byP[p] })),
+    { k: 'kev', name: 'Exploited (KEV)', c: col('var(--red-80,#912018)'), n: d.kev.length }, { k: 'xp', name: 'Known exploits', c: col('var(--orange-65,#EA580C)'), n: d.xp.length }, { k: 'fix', name: 'Fix available', c: col('var(--green-60,#16A34A)'), n: d.C.length - d.noFix.length },
   ];
   const trend = useMemo(() => {
     const end = rangeEnd, days = Array.from({ length: rangeDays }, (_, i) => new Date(end - (rangeDays - 1 - i) * 864e5).toISOString().slice(0, 10));
@@ -222,15 +230,15 @@ export function VmDashboardV2({ onNavigate }: { onNavigate?: (page: string) => v
       tooltip: { ...tip(t), trigger: 'axis' },
       grid: { left: 6, right: 16, top: 14, bottom: 4, containLabel: true },
       xAxis: { type: 'category', boundaryGap: false, data: days.map(fmt), axisLine: { show: false }, axisTick: { show: false }, axisLabel: { color: AXIS, fontSize: 11 } },
-      yAxis: { type: 'value', axisLine: { show: false }, axisTick: { show: false }, axisLabel: { color: AXIS, fontSize: 11 }, splitLine: { lineStyle: { color: t.border, type: 'dashed', opacity: 0.7 } } },
+      yAxis: { type: 'value', axisLine: { show: false }, axisTick: { show: false }, axisLabel: { color: AXIS, fontSize: 11 }, splitLine: { lineStyle: { color: t.rule, type: 'dashed' } } },
       series: sel.map((x) => { let run = before(x.k); return {
         name: x.name, type: 'line', smooth: 0.25, symbol: 'circle', symbolSize: 5, showSymbol: rangeDays <= 31, lineStyle: { width: 2, color: x.c }, itemStyle: { color: x.c },
         areaStyle: { color: x.c, opacity: sel.length > 1 ? 0.06 : 0.14 },
         data: days.map((day) => (run += d.perDayKey.get(day)?.[x.k] ?? 0)) }; }),
     };
   }, [rangeDays, rangeEnd, shown.join(), t.ink]);
-  const typeDonut = { kind: 'donut', labels: ['OS', 'Software', 'OS and software'], series: [{ name: 'CVEs', values: d.type }], colors: { OS: '#3D8BD0', Software: '#7C4DDB', 'OS and software': '#0E8FA0' } };
-  const osDonut = { kind: 'donut', labels: ['Windows', 'Linux', 'macOS'], series: [{ name: 'Endpoints', values: d.os }], colors: { Windows: '#3D8BD0', Linux: '#F59E0B', macOS: '#64748B' } };
+  const typeDonut = { kind: 'donut', labels: ['OS', 'Software', 'OS and software'], series: [{ name: 'CVEs', values: d.type }], colors: { OS: 'var(--blue-50,#3D8BD0)', Software: '#7C4DDB', 'OS and software': '#0E8FA0' } };
+  const osDonut = { kind: 'donut', labels: ['Windows', 'Linux', 'macOS'], series: [{ name: 'Endpoints', values: d.os }], colors: { Windows: 'var(--blue-50,#3D8BD0)', Linux: 'var(--yellow-60,#F59E0B)', macOS: 'var(--detail-text-muted,#64748B)' } };
 
   const epRisk = useMemo(() => {
     const eps = [...d.E].sort((a, b) => (b.byPriority.P0 + b.byPriority.P1) - (a.byPriority.P0 + a.byPriority.P1) || b.urgent - a.urgent || b.total - a.total).slice(0, 10);
@@ -239,7 +247,7 @@ export function VmDashboardV2({ onNavigate }: { onNavigate?: (page: string) => v
       option: {
         tooltip: { ...tip(t), trigger: 'axis', axisPointer: { type: 'shadow' }, formatter: (ps: any[]) => { const e = eps[ps[0].dataIndex]; return `<b style="color:${t.ink}">${e.name}</b> · ${e.id}<br/>${ps.map((p) => `${p.marker}${p.seriesName}: <b>${p.value}</b>`).join('<br/>')}<br/><span style="color:${t.muted}">${e.total.toLocaleString()} vulnerabilities in all</span>`; } },
         grid: { left: 6, right: 40, top: 6, bottom: 4, containLabel: true },
-        xAxis: { type: 'value', axisLine: { show: false }, axisTick: { show: false }, axisLabel: { color: AXIS, fontSize: 11 }, splitLine: { lineStyle: { color: t.border, type: 'dashed', opacity: 0.7 } } },
+        xAxis: { type: 'value', axisLine: { show: false }, axisTick: { show: false }, axisLabel: { color: AXIS, fontSize: 11 }, splitLine: { lineStyle: { color: t.rule, type: 'dashed' } } },
         yAxis: { type: 'category', inverse: true, data: eps.map((e) => e.name), axisLine: { show: false }, axisTick: { show: false }, axisLabel: { color: t.ink2, fontSize: 11.5, width: 150, overflow: 'truncate' } },
         series: (['P0', 'P1', 'P2'] as Prio[]).map((p, i) => ({
           name: p, type: 'bar', stack: 'risk', barMaxWidth: 16, data: eps.map((e) => e.byPriority[p]), itemStyle: { color: col(PRIO_COLOR[p]), borderRadius: i === 2 ? [0, 3, 3, 0] : 0 },
@@ -252,7 +260,7 @@ export function VmDashboardV2({ onNavigate }: { onNavigate?: (page: string) => v
   /* ONE accent, the product blue, in shades (Zeni, 1 Dec 2026): size = how many CVEs the software carries, shade = how
      many endpoints it is on (darker = more widespread). No priority colours. */
   /* the palette's Purple ramp, 20 → 90 (Zeni, 1 Dec 2026) */
-  const SW_SHADES = ['#FAF5FF', '#F2E5FF', '#E6CCFF', '#D9B3FF', '#CC99FF', '#BF80FF']; /* Purple 05 → 50, never darker (Zeni, 1 Dec 2026) */
+  const SW_SHADES = ['var(--shade-purple-1,#FAF5FF)', 'var(--shade-purple-2,#F2E5FF)', 'var(--shade-purple-3,#E6CCFF)', 'var(--shade-purple-4,#D9B3FF)', 'var(--shade-purple-5,#CC99FF)', 'var(--shade-purple-6,#BF80FF)'].map(col); /* Purple 05 → 50, never darker (Zeni, 1 Dec 2026) */
   const epMax = Math.max(1, ...d.swTop.map((x) => x.eps));
   const swShade = (n: number) => SW_SHADES[Math.min(SW_SHADES.length - 1, Math.floor((n / epMax) * (SW_SHADES.length - 1) + 0.0001))];
   const treemap = useMemo(() => ({
@@ -262,15 +270,15 @@ export function VmDashboardV2({ onNavigate }: { onNavigate?: (page: string) => v
       itemStyle: { borderColor: t.surface, borderWidth: 2, gapWidth: 2 },
       label: { show: true, fontSize: 11.5, fontFamily: t.font, overflow: 'truncate', formatter: (p: any) => `${p.name}\n{n|${p.data.eps} endpoint${p.data.eps === 1 ? '' : 's'}}`, rich: { n: { fontSize: 12, fontWeight: 600, lineHeight: 18 } } },
       upperLabel: { show: false },
-      data: d.swTop.map((x) => { const c = swShade(x.eps), dark = false; return { name: x.name, value: x.cves, eps: x.eps, itemStyle: { color: c }, label: { color: dark ? '#fff' : '#402060', rich: { n: { color: dark ? '#fff' : '#402060' } } } }; }),
+      data: d.swTop.map((x) => { const c = swShade(x.eps), dark = false; return { name: x.name, value: x.cves, eps: x.eps, itemStyle: { color: c }, label: { color: dark ? '#fff' : col('var(--shade-purple-text,#402060)'), rich: { n: { color: dark ? '#fff' : col('var(--shade-purple-text,#402060)') } } } }; }),
     }],
   }), [t.ink]);
 
   const scatter = useMemo(() => ({
     tooltip: { ...tip(t), trigger: 'item', formatter: (p: any) => `<b style="color:${t.ink}">${p.data.id}</b> · ${p.data.prio}<br/>CVSS <b>${p.data.value[0]}</b> · EPSS <b>${(p.data.value[1] * 100).toFixed(1)}%</b><br/><span style="color:${t.muted}">on ${p.data.eps} endpoint${p.data.eps === 1 ? '' : 's'} · click to open</span>` },
     grid: { left: 6, right: 16, top: 14, bottom: 6, containLabel: true },
-    xAxis: { type: 'value', name: 'CVSS', nameLocation: 'end', nameTextStyle: { color: t.muted, fontSize: 10 }, min: 0, max: 10, axisLine: { show: false }, axisTick: { show: false }, axisLabel: { color: t.muted, fontSize: 11 }, splitLine: { lineStyle: { color: t.border, type: 'dashed', opacity: 0.6 } } },
-    yAxis: { type: 'log', name: 'EPSS', nameTextStyle: { color: t.muted, fontSize: 10 }, min: 0.0005, max: 1, axisLine: { show: false }, axisTick: { show: false }, axisLabel: { color: t.muted, fontSize: 11, formatter: (v: number) => `${+(v * 100).toFixed(2)}%` }, splitLine: { lineStyle: { color: t.border, type: 'dashed', opacity: 0.6 } } },
+    xAxis: { type: 'value', name: 'CVSS', nameLocation: 'end', nameTextStyle: { color: t.muted, fontSize: 10 }, min: 0, max: 10, axisLine: { show: false }, axisTick: { show: false }, axisLabel: { color: t.muted, fontSize: 11 }, splitLine: { lineStyle: { color: t.rule, type: 'dashed' } } },
+    yAxis: { type: 'log', name: 'EPSS', nameTextStyle: { color: t.muted, fontSize: 10 }, min: 0.0005, max: 1, axisLine: { show: false }, axisTick: { show: false }, axisLabel: { color: t.muted, fontSize: 11, formatter: (v: number) => `${+(v * 100).toFixed(2)}%` }, splitLine: { lineStyle: { color: t.rule, type: 'dashed' } } },
     series: (['P3', 'P2', 'P1', 'P0'] as Prio[]).map((p) => ({
       name: p, type: 'scatter', large: true, largeThreshold: 3000, symbolSize: p === 'P3' ? 4 : 7, itemStyle: { color: col(PRIO_COLOR[p]), opacity: p === 'P3' ? 0.45 : 0.9 },
       data: d.scatter.filter((c) => c.priority === p).map((c) => ({ id: c.id, prio: p, eps: c.endpoints, value: [c.cvss, Math.max(c.epss, 0.0005)] })),
@@ -281,7 +289,7 @@ export function VmDashboardV2({ onNavigate }: { onNavigate?: (page: string) => v
   const aMax = Math.max(1, ...Object.values(d.ageMatrix).flat());
   /* the palette's Red 05 → 50 (Zeni, 1 Dec 2026): a cell takes the step of its count (log scale), never darker than 50 */
   /* non-empty cells start at Red 20 so even 1 CVE stands apart from an empty cell (empty = white, dashed) */
-  const RED_STEPS = ['#FCCFCF', '#F6B1B1', '#F58A8A', '#EC5B5B'];
+  const RED_STEPS = ['var(--heat-red-1,#FCCFCF)', 'var(--heat-red-2,#F6B1B1)', 'var(--heat-red-3,#F58A8A)', 'var(--heat-red-4,#EC5B5B)'];
   const aStep = (n: number) => (n ? RED_STEPS[Math.min(RED_STEPS.length - 1, Math.max(0, Math.ceil((Math.log(n + 1) / Math.log(aMax + 1)) * RED_STEPS.length) - 1))] : '');
   /* ── Matrix shading: one hue, stronger with the count (log), critical-high corner reads hottest ── */
   const mMax = Math.max(1, ...Object.values(d.matrix).flat());
@@ -374,7 +382,7 @@ export function VmDashboardV2({ onNavigate }: { onNavigate?: (page: string) => v
                     return (
                       <button key={i} type="button" disabled={!n} title={`${PRIOS[i]}, public ${band.toLowerCase()}: ${n.toLocaleString()} CVEs`} onClick={cves([is('x_prio', PRIOS[i]), is('x_pubAge', band)])}
                         className="h-[38px] rounded-[4px] text-[12px] font-semibold tabular-nums transition-shadow enabled:hover:shadow-[0_0_0_1.5px_var(--detail-accent,#3D8BD0)] disabled:cursor-default"
-                        style={{ backgroundColor: n ? bg : 'var(--page-background-color,#fff)', border: n ? undefined : '1px dashed var(--detail-border,#DFE5ED)', color: n ? '#4B0B0B' : 'var(--detail-text-faint,#B6C0CC)' }}>
+                        style={{ backgroundColor: n ? bg : 'var(--page-background-color,#fff)', border: n ? undefined : '1px dashed var(--detail-border,#DFE5ED)', color: n ? 'var(--heat-red-text,#4B0B0B)' : 'var(--detail-text-faint,#B6C0CC)' }}>
                         {n ? n.toLocaleString() : '—'}
                       </button>
                     );

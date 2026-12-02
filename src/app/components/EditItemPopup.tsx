@@ -141,7 +141,7 @@ export function EditItemPopup({
                   <label className="text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)] mb-1 block">Processor</label>
                   <button
                     onClick={() => setShowEditProcessorDropdown(!showEditProcessorDropdown)}
-                    className="w-full px-3 py-2 bg-[color:var(--page-background-color,#fff)] border border-[color:var(--detail-border,#DFE5ED)] rounded-lg text-[14px] text-[color:var(--detail-text,#364658)] hover:border-[color:var(--detail-accent,#3D8BD0)] transition-colors flex items-center justify-between"
+                    className="w-full px-3 py-2 bg-[color:var(--page-background-color,#fff)] border border-[color:var(--default-button-border,#DFE5ED)] rounded-lg text-[14px] text-[color:var(--default-button-text,#364658)] hover:border-[color:var(--detail-accent,#3D8BD0)] transition-colors flex items-center justify-between"
                   >
                     <span>{editProcessor}</span>
                     <ChevronDown className="size-4 text-[color:var(--detail-text-muted,#7B8FA5)]" />
@@ -169,7 +169,7 @@ export function EditItemPopup({
                   <label className="text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)] mb-1 block">RAM</label>
                   <button
                     onClick={() => setShowEditRAMDropdown(!showEditRAMDropdown)}
-                    className="w-full px-3 py-2 bg-[color:var(--page-background-color,#fff)] border border-[color:var(--detail-border,#DFE5ED)] rounded-lg text-[14px] text-[color:var(--detail-text,#364658)] hover:border-[color:var(--detail-accent,#3D8BD0)] transition-colors flex items-center justify-between"
+                    className="w-full px-3 py-2 bg-[color:var(--page-background-color,#fff)] border border-[color:var(--default-button-border,#DFE5ED)] rounded-lg text-[14px] text-[color:var(--default-button-text,#364658)] hover:border-[color:var(--detail-accent,#3D8BD0)] transition-colors flex items-center justify-between"
                   >
                     <span>{editRAM}</span>
                     <ChevronDown className="size-4 text-[color:var(--detail-text-muted,#7B8FA5)]" />
@@ -197,7 +197,7 @@ export function EditItemPopup({
                   <label className="text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)] mb-1 block">Storage</label>
                   <button
                     onClick={() => setShowEditStorageDropdown(!showEditStorageDropdown)}
-                    className="w-full px-3 py-2 bg-[color:var(--page-background-color,#fff)] border border-[color:var(--detail-border,#DFE5ED)] rounded-lg text-[14px] text-[color:var(--detail-text,#364658)] hover:border-[color:var(--detail-accent,#3D8BD0)] transition-colors flex items-center justify-between"
+                    className="w-full px-3 py-2 bg-[color:var(--page-background-color,#fff)] border border-[color:var(--default-button-border,#DFE5ED)] rounded-lg text-[14px] text-[color:var(--default-button-text,#364658)] hover:border-[color:var(--detail-accent,#3D8BD0)] transition-colors flex items-center justify-between"
                   >
                     <span>{editStorage}</span>
                     <ChevronDown className="size-4 text-[color:var(--detail-text-muted,#7B8FA5)]" />
@@ -225,7 +225,7 @@ export function EditItemPopup({
                   <label className="text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)] mb-1 block">Display</label>
                   <button
                     onClick={() => setShowEditDisplayDropdown(!showEditDisplayDropdown)}
-                    className="w-full px-3 py-2 bg-[color:var(--page-background-color,#fff)] border border-[color:var(--detail-border,#DFE5ED)] rounded-lg text-[14px] text-[color:var(--detail-text,#364658)] hover:border-[color:var(--detail-accent,#3D8BD0)] transition-colors flex items-center justify-between"
+                    className="w-full px-3 py-2 bg-[color:var(--page-background-color,#fff)] border border-[color:var(--default-button-border,#DFE5ED)] rounded-lg text-[14px] text-[color:var(--default-button-text,#364658)] hover:border-[color:var(--detail-accent,#3D8BD0)] transition-colors flex items-center justify-between"
                   >
                     <span>{editDisplay}</span>
                     <ChevronDown className="size-4 text-[color:var(--detail-text-muted,#7B8FA5)]" />
@@ -253,7 +253,7 @@ export function EditItemPopup({
                   <label className="text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)] mb-1 block">Graphics</label>
                   <button
                     onClick={() => setShowEditGraphicsDropdown(!showEditGraphicsDropdown)}
-                    className="w-full px-3 py-2 bg-[color:var(--page-background-color,#fff)] border border-[color:var(--detail-border,#DFE5ED)] rounded-lg text-[14px] text-[color:var(--detail-text,#364658)] hover:border-[color:var(--detail-accent,#3D8BD0)] transition-colors flex items-center justify-between"
+                    className="w-full px-3 py-2 bg-[color:var(--page-background-color,#fff)] border border-[color:var(--default-button-border,#DFE5ED)] rounded-lg text-[14px] text-[color:var(--default-button-text,#364658)] hover:border-[color:var(--detail-accent,#3D8BD0)] transition-colors flex items-center justify-between"
                   >
                     <span>{editGraphics}</span>
                     <ChevronDown className="size-4 text-[color:var(--detail-text-muted,#7B8FA5)]" />
@@ -281,7 +281,7 @@ export function EditItemPopup({
                   <label className="text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)] mb-1 block">Color</label>
                   <button
                     onClick={() => setShowEditColorDropdown(!showEditColorDropdown)}
-                    className="w-full px-3 py-2 bg-[color:var(--page-background-color,#fff)] border border-[color:var(--detail-border,#DFE5ED)] rounded-lg text-[14px] text-[color:var(--detail-text,#364658)] hover:border-[color:var(--detail-accent,#3D8BD0)] transition-colors flex items-center justify-between"
+                    className="w-full px-3 py-2 bg-[color:var(--page-background-color,#fff)] border border-[color:var(--default-button-border,#DFE5ED)] rounded-lg text-[14px] text-[color:var(--default-button-text,#364658)] hover:border-[color:var(--detail-accent,#3D8BD0)] transition-colors flex items-center justify-between"
                   >
                     <span>{editColor}</span>
                     <ChevronDown className="size-4 text-[color:var(--detail-text-muted,#7B8FA5)]" />
@@ -344,14 +344,14 @@ export function EditItemPopup({
                         <div className="flex items-center gap-2 w-fit">
                           <button
                             onClick={() => setEditItemQuantity(Math.max(1, editItemQuantity - 1))}
-                            className="size-7 flex items-center justify-center border border-[color:var(--detail-border,#DFE5ED)] rounded hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)] transition-colors"
+                            className="size-7 flex items-center justify-center border border-[color:var(--default-button-border,#DFE5ED)] rounded hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)] transition-colors"
                           >
                             <Minus className="size-3 text-[color:var(--detail-text-secondary,#6B7280)]" />
                           </button>
                           <span className="text-[14px] text-[color:var(--detail-text,#364658)] font-medium w-8 text-center">{editItemQuantity}</span>
                           <button
                             onClick={() => setEditItemQuantity(editItemQuantity + 1)}
-                            className="size-7 flex items-center justify-center border border-[color:var(--detail-border,#DFE5ED)] rounded hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)] transition-colors"
+                            className="size-7 flex items-center justify-center border border-[color:var(--default-button-border,#DFE5ED)] rounded hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)] transition-colors"
                           >
                             <Plus className="size-3 text-[color:var(--detail-text-secondary,#6B7280)]" />
                           </button>
@@ -378,7 +378,7 @@ export function EditItemPopup({
         <div className="px-6 py-4 border-t border-[color:var(--detail-border,#E5E7EB)] flex gap-3 flex-shrink-0">
           <button
             onClick={onClose}
-            className="flex-1 px-4 py-2.5 bg-[color:var(--page-background-color,#fff)] border border-[color:var(--detail-border,#DFE5ED)] rounded text-[14px] font-medium text-[color:var(--detail-text,#364658)] hover:bg-[color:var(--detail-surface,#F5F7FA)] transition-colors"
+            className="flex-1 px-4 py-2.5 bg-[color:var(--page-background-color,#fff)] border border-[color:var(--default-button-border,#DFE5ED)] rounded text-[14px] font-medium text-[color:var(--default-button-text,#364658)] hover:bg-[color:var(--detail-surface,#F5F7FA)] transition-colors"
           >
             Cancel
           </button>

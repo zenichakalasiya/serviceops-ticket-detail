@@ -74,7 +74,7 @@ export const targetingSummary = (t: Targeting): string => {
   return parts.join(' · ') || 'No conditions yet';
 };
 
-const btnSecondary = 'inline-flex h-8 items-center gap-1.5 rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-3 text-[13px] font-medium text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]';
+const btnSecondary = 'inline-flex h-8 items-center gap-1.5 rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-3 text-[13px] font-medium text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]';
 const btnPrimary = 'inline-flex h-8 items-center gap-1.5 rounded bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] px-4 text-[13px] font-medium text-[color:var(--on-fill,#fff)] transition-colors hover:bg-[color:var(--primary-button-hover-bg,#3479b5)] hover:[--on-fill:var(--primary-button-text,#fff)]';
 
 /** Small select used across the condition rows. */
@@ -86,7 +86,7 @@ function MiniSelect({ value, placeholder, options, onChange, width = 'w-[190px]'
     <div className={`relative ${width} flex-shrink-0`}>
       <button
         onClick={() => setOpen((v) => !v)}
-        className="inline-flex h-9 w-full items-center justify-between gap-2 rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-3 text-left text-[13px] transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)]"
+        className="inline-flex h-9 w-full items-center justify-between gap-2 rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-3 text-left text-[13px] transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)]"
       >
         <span className={`truncate ${value ? 'text-[color:var(--detail-text,#364658)]' : 'text-[color:var(--detail-text-faint,#9ca3af)]'}`}>{value || placeholder}</span>
         <ChevronDown size={15} className={`flex-shrink-0 text-[color:var(--detail-text-muted,#7B8FA5)] transition-transform ${open ? 'rotate-180' : ''}`} />
@@ -142,7 +142,7 @@ export function ChooseCisDrawer({ isOpen, onClose, selected, onApply }: {
             <input
               type="text" value={q} onChange={(e) => setQ(e.target.value)}
               placeholder="Search enrolled CIs..."
-              className="h-8 w-full rounded border border-[color:var(--detail-border,#d1d5db)] bg-[color:var(--page-background-color,#fff)] pl-3 pr-10 text-[13px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9ca3af)] focus:border-[color:var(--detail-accent,#3D8BD0)] focus:outline-none focus:ring-1 focus:ring-[color:var(--detail-accent,#3D8BD0)]"
+              className="h-8 w-full rounded border border-[color:var(--field-border-color,#d1d5db)] bg-[color:var(--page-background-color,#fff)] pl-3 pr-10 text-[13px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9ca3af)] focus:border-[color:var(--focus-color,#3D8BD0)] focus:outline-none focus:ring-1 focus:ring-[color:var(--focus-color,#3D8BD0)]"
             />
             <Search className="absolute right-3 top-1/2 -translate-y-1/2 text-[color:var(--detail-text-faint,#9ca3af)]" size={16} />
           </div>
@@ -157,7 +157,7 @@ export function ChooseCisDrawer({ isOpen, onClose, selected, onApply }: {
                     type="checkbox"
                     checked={rows.length > 0 && rows.every((r) => picked.includes(r.id))}
                     onChange={(e) => setPicked(e.target.checked ? Array.from(new Set([...picked, ...rows.map((r) => r.id)])) : picked.filter((id) => !rows.some((r) => r.id === id)))}
-                    className="h-3.5 w-3.5 cursor-pointer rounded border-[color:var(--detail-border,#d1d5db)] text-[color:var(--detail-accent,#3D8BD0)] focus:ring-[color:var(--detail-accent,#3D8BD0)] focus:ring-offset-0"
+                    className="h-3.5 w-3.5 cursor-pointer rounded border-[color:var(--field-border-color,#d1d5db)] text-[color:var(--detail-accent,#3D8BD0)] focus:ring-[color:var(--focus-color,#3D8BD0)] focus:ring-offset-0"
                   />
                 </th>
                 {['CI ID', 'Host Name', 'CI Type', 'IP Address'].map((h) => (
@@ -172,7 +172,7 @@ export function ChooseCisDrawer({ isOpen, onClose, selected, onApply }: {
                     <input
                       type="checkbox" checked={picked.includes(c.id)} onChange={() => toggle(c.id)}
                       onClick={(e) => e.stopPropagation()}
-                      className="h-3.5 w-3.5 cursor-pointer rounded border-[color:var(--detail-border,#d1d5db)] text-[color:var(--detail-accent,#3D8BD0)] focus:ring-[color:var(--detail-accent,#3D8BD0)] focus:ring-offset-0"
+                      className="h-3.5 w-3.5 cursor-pointer rounded border-[color:var(--field-border-color,#d1d5db)] text-[color:var(--detail-accent,#3D8BD0)] focus:ring-[color:var(--focus-color,#3D8BD0)] focus:ring-offset-0"
                     />
                   </td>
                   <td className="whitespace-nowrap px-3 py-3 text-[13px] font-medium text-[color:var(--detail-text,#364658)]">{c.id}</td>

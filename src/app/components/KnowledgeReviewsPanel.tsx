@@ -181,7 +181,7 @@ export function KnowledgeReviewsPanel({
                     setComposerExpanded(true);
                     setTimeout(() => reviewContentRef.current?.focus(), 50);
                   }}
-                  className="w-full rounded-lg border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-4 py-2.5 text-left text-sm text-[color:var(--detail-text-faint,#9CA3AF)] transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)] hover:bg-[color:var(--detail-surface,#F9FBFD)]"
+                  className="w-full rounded-lg border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-4 py-2.5 text-left text-sm text-[color:var(--detail-text-faint,#9CA3AF)] transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)] hover:bg-[color:var(--detail-surface,#F9FBFD)]"
                 >
                   {reviewDraft.replace(/<[^>]*>/g, ' ').trim()
                     ? <span className="block truncate text-[color:var(--detail-text,#364658)]">{reviewDraft.replace(/<[^>]*>/g, ' ').trim()}</span>

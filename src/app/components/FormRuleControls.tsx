@@ -10,10 +10,10 @@ import { Check, ChevronDown, List, Plus, Search, X } from 'lucide-react';
 /* Sizes and colours from the Form-rule Figma (node 1663:17995): 32px form fields at 12px on a
    #DFE5ED border with a 6px radius, grey #7B8FA5 labels, a var(--red-50,#F25C4E) required star. */
 export const inputCls =
-  'h-8 w-full rounded-md border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-3 text-[12px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text,#364658)]/60 focus:border-[color:var(--detail-accent,#3D8BD0)] focus:outline-none focus:ring-1 focus:ring-[color:var(--detail-accent,#3D8BD0)]';
+  'h-8 w-full rounded-md border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-3 text-[12px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text,#364658)]/60 focus:border-[color:var(--focus-color,#3D8BD0)] focus:outline-none focus:ring-1 focus:ring-[color:var(--focus-color,#3D8BD0)]';
 /** The 30px controls inside a condition or action row. */
 export const rowInputCls =
-  'h-[30px] w-full rounded-md border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-2 text-[12px] font-medium text-[color:var(--detail-text,#364658)] placeholder:font-normal placeholder:text-[color:var(--detail-text,#364658)]/60 focus:border-[color:var(--detail-accent,#3D8BD0)] focus:outline-none focus:ring-1 focus:ring-[color:var(--detail-accent,#3D8BD0)]';
+  'h-[30px] w-full rounded-md border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-2 text-[12px] font-medium text-[color:var(--detail-text,#364658)] placeholder:font-normal placeholder:text-[color:var(--detail-text,#364658)]/60 focus:border-[color:var(--focus-color,#3D8BD0)] focus:outline-none focus:ring-1 focus:ring-[color:var(--focus-color,#3D8BD0)]';
 export const labelCls = 'mb-1.5 block text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]';
 
 export const Required = () => <span className="text-[color:var(--red-50,#F25C4E)]">*</span>;
@@ -131,7 +131,7 @@ export function RuleSelect({
       style={open && !invalid ? { borderColor: token, color: token } : undefined}
       /* Text, not a chip (the linear-workflow-builder reference): a value is a word in the
          sentence with a dashed underline that says "click me"; unset it is a grey prompt. */
-      className={`inline-flex max-w-full items-baseline border-b border-dashed align-baseline text-[15px] leading-7 transition-colors ${first ? 'border-[color:var(--border-color-hover,#A5BAD0)] font-medium text-[color:var(--page-text-color,#1D2A3E)] hover:border-solid' : 'border-[color:var(--detail-border,#CBD5E1)] font-normal text-[color:var(--detail-text-faint,#98A2B3)] hover:text-[color:var(--detail-text-secondary,#64748B)]'} ${invalid ? '!border-[var(--red-50,#F25C4E)] !text-[color:var(--detail-tag-danger-text,#DC2626)]' : ''} ${wavy ? '!border-transparent underline decoration-[color:var(--detail-tag-danger-text,#DC2626)] decoration-wavy decoration-[1.5px] underline-offset-[5px]' : ''} ${className}`}
+      className={`inline-flex max-w-full items-baseline border-b border-dashed align-baseline text-[15px] leading-7 transition-colors ${first ? 'border-[color:var(--border-color-hover,#A5BAD0)] font-medium text-[color:var(--page-text-color,#1D2A3E)] hover:border-solid' : 'border-[color:var(--default-button-border,#CBD5E1)] font-normal text-[color:var(--detail-text-faint,#98A2B3)] hover:text-[color:var(--detail-text-secondary,#64748B)]'} ${invalid ? '!border-[var(--red-50,#F25C4E)] !text-[color:var(--detail-tag-danger-text,#DC2626)]' : ''} ${wavy ? '!border-transparent underline decoration-[color:var(--detail-tag-danger-text,#DC2626)] decoration-wavy decoration-[1.5px] underline-offset-[5px]' : ''} ${className}`}
     >
       <span className="truncate">{tokenLabel}</span>
     </button>
@@ -145,7 +145,7 @@ export function RuleSelect({
         type="button"
         disabled={disabled}
         onClick={() => setOpen((o) => !o)}
-        className={`flex w-full min-w-0 items-center gap-1 rounded-md border bg-[color:var(--page-background-color,#fff)] text-left text-[12px] transition-colors disabled:cursor-not-allowed disabled:bg-[color:var(--detail-surface,#F9FAFB)] disabled:opacity-60 ${compact ? 'h-[30px] px-2 font-medium' : 'h-8 pl-3 pr-2.5'} ${invalid ? 'border-[color:var(--red-50,#F25C4E)]' : open ? 'border-[color:var(--detail-accent,#3D8BD0)] ring-1 ring-[color:var(--detail-accent,#3D8BD0)]' : 'border-[color:var(--detail-border,#DFE5ED)] hover:border-[color:var(--detail-border,#CBD5E1)]'} ${className}`}
+        className={`flex w-full min-w-0 items-center gap-1 rounded-md border bg-[color:var(--page-background-color,#fff)] text-left text-[12px] transition-colors disabled:cursor-not-allowed disabled:bg-[color:var(--detail-surface,#F9FAFB)] disabled:opacity-60 ${compact ? 'h-[30px] px-2 font-medium' : 'h-8 pl-3 pr-2.5'} ${invalid ? 'border-[color:var(--red-50,#F25C4E)]' : open ? 'border-[color:var(--detail-accent,#3D8BD0)] ring-1 ring-[color:var(--detail-accent,#3D8BD0)]' : 'border-[color:var(--default-button-border,#DFE5ED)] hover:border-[color:var(--default-button-border,#CBD5E1)]'} ${className}`}
       >
         {first ? (
           <span className="flex min-w-0 flex-1 items-center gap-2">
@@ -187,7 +187,7 @@ export function RuleSelect({
                   value={q}
                   onChange={(e) => setQ(e.target.value)}
                   placeholder="Search..."
-                  className="w-full rounded border border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--detail-surface,#F9FAFB)] py-2 pl-9 pr-3 text-[13px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:border-transparent focus:outline-none focus:ring-2 focus:ring-[color:var(--detail-accent,#3D8BD0)]"
+                  className="w-full rounded border border-[color:var(--field-border-color,#E5E7EB)] bg-[color:var(--detail-surface,#F9FAFB)] py-2 pl-9 pr-3 text-[13px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] focus:border-transparent focus:outline-none focus:ring-2 focus:ring-[color:var(--focus-color,#3D8BD0)]"
                 />
               </div>
             </div>
@@ -301,7 +301,7 @@ export function TagEditor({ tags, onChange, invalid, addLabel = 'Add tag', place
           }}
           onBlur={() => { commit(); setAdding(false); }}
           placeholder={placeholder}
-          className="h-7 w-[180px] rounded border border-[color:var(--detail-border,#d1d5db)] px-2 text-[12px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9ca3af)] focus:border-[color:var(--detail-accent,#3D8BD0)] focus:outline-none focus:ring-1 focus:ring-[color:var(--detail-accent,#3D8BD0)]"
+          className="h-7 w-[180px] rounded border border-[color:var(--field-border-color,#d1d5db)] px-2 text-[12px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9ca3af)] focus:border-[color:var(--focus-color,#3D8BD0)] focus:outline-none focus:ring-1 focus:ring-[color:var(--focus-color,#3D8BD0)]"
         />
       ) : (
         <button
@@ -326,7 +326,7 @@ export function StatusToggle({ on, onChange, disabled, title }: { on: boolean; o
       disabled={disabled}
       title={title}
       onClick={() => onChange(!on)}
-      className="relative h-5 w-[47px] flex-shrink-0 rounded-full border border-[color:var(--detail-border,#DEE5ED)] bg-[color:var(--page-background-color,#fff)] transition-colors disabled:cursor-not-allowed disabled:opacity-50"
+      className="relative h-5 w-[47px] flex-shrink-0 rounded-full border border-[color:var(--default-button-border,#DEE5ED)] bg-[color:var(--page-background-color,#fff)] transition-colors disabled:cursor-not-allowed disabled:opacity-50"
     >
       <span className={`absolute top-1/2 -translate-y-1/2 text-[10px] leading-none text-[color:var(--input-placeholder-color,#A5BAD0)] ${on ? 'left-[7px]' : 'right-[6px]'}`}>{on ? 'ON' : 'OFF'}</span>
       <span className={`absolute top-[2px] size-[14px] rounded-full shadow-[0_2px_2px_rgba(0,0,0,0.1)] transition-all ${on ? 'left-[29px] bg-[color:var(--lime-50,#89C540)]' : 'left-[3px] bg-[color:var(--border-color-hover,#A5BAD0)]'}`} />

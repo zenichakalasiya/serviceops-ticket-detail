@@ -10,8 +10,8 @@ import type { BomRecord, BomStatus } from './bomData';
 const Dash = () => <span className="text-[12px] text-[color:var(--detail-text-faint,#9ca3af)]">—</span>;
 
 const STATUS_STYLE: Record<BomStatus, { bg: string; text: string; icon: typeof ShieldCheck }> = {
-  Generated: { bg: 'var(--detail-tag-success-bg,#ECFDF3)', text: 'var(--green-60,#22A06B)', icon: ShieldCheck },
-  Partial: { bg: 'var(--detail-tag-warning-bg,#FEF7E6)', text: 'var(--orange-50,#D97706)', icon: RefreshCw },
+  Generated: { bg: 'var(--detail-tag-success-bg,#ECFDF3)', text: 'var(--detail-tag-success-text,#22A06B)', icon: ShieldCheck },
+  Partial: { bg: 'var(--detail-tag-warning-bg,#FEF7E6)', text: 'var(--detail-tag-warning-text,#D97706)', icon: RefreshCw },
   'Not Generated': { bg: 'var(--detail-segment-active-bg,#F1F5F9)', text: 'var(--detail-text-secondary,#64748B)', icon: MinusCircle },
 };
 
@@ -50,7 +50,7 @@ export function BomInventoryTable({ rows, selected, allSelected, onSelectAll, on
                 type="checkbox"
                 checked={allSelected}
                 onChange={(e) => onSelectAll(e.target.checked)}
-                className="h-3.5 w-3.5 cursor-pointer rounded border-[color:var(--detail-border,#d1d5db)] text-[color:var(--detail-accent,#3D8BD0)] focus:ring-[color:var(--detail-accent,#3D8BD0)] focus:ring-offset-0"
+                className="h-3.5 w-3.5 cursor-pointer rounded border-[color:var(--field-border-color,#d1d5db)] text-[color:var(--detail-accent,#3D8BD0)] focus:ring-[color:var(--focus-color,#3D8BD0)] focus:ring-offset-0"
               />
             </th>
             {[
@@ -74,7 +74,7 @@ export function BomInventoryTable({ rows, selected, allSelected, onSelectAll, on
                   type="checkbox"
                   checked={selected.has(e.id)}
                   onChange={(ev) => onSelect(e.id, ev.target.checked)}
-                  className="h-3.5 w-3.5 cursor-pointer rounded border-[color:var(--detail-border,#d1d5db)] text-[color:var(--detail-accent,#3D8BD0)] focus:ring-[color:var(--detail-accent,#3D8BD0)] focus:ring-offset-0"
+                  className="h-3.5 w-3.5 cursor-pointer rounded border-[color:var(--field-border-color,#d1d5db)] text-[color:var(--detail-accent,#3D8BD0)] focus:ring-[color:var(--focus-color,#3D8BD0)] focus:ring-offset-0"
                 />
               </td>
               <td className="px-4 py-3 whitespace-nowrap">

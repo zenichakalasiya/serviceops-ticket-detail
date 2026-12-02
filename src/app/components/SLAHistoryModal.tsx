@@ -27,9 +27,9 @@ export function SLAHistoryModal({ isOpen, onClose, penaltyAmount = 0 }: SLAHisto
   const toggle = (i: number) => setExpanded((prev) => { const n = new Set(prev); n.has(i) ? n.delete(i) : n.add(i); return n; });
 
   const statusStyle = (status: string) =>
-    status === 'Breached' ? { bg: 'var(--detail-tag-danger-bg,#FEE2E2)', text: 'var(--detail-tag-danger-text,#DC2626)', dot: 'var(--red-60,#DC2626)' }
-    : status === 'Running' ? { bg: 'var(--detail-tag-warning-bg,#FEF3C7)', text: 'var(--detail-tag-warning-text,#B45309)', dot: 'var(--yellow-60,#F59E0B)' }
-    : status === 'Met' || status === 'Completed' ? { bg: 'var(--detail-tag-success-bg,#DCFCE7)', text: 'var(--green-60,#16A34A)', dot: 'var(--green-60,#16A34A)' }
+    status === 'Breached' ? { bg: 'var(--detail-tag-danger-bg,#FEE2E2)', text: 'var(--detail-tag-danger-text,#DC2626)', dot: 'var(--detail-tag-danger-text,#DC2626)' }
+    : status === 'Running' ? { bg: 'var(--detail-tag-warning-bg,#FEF3C7)', text: 'var(--detail-tag-warning-text,#B45309)', dot: 'var(--detail-tag-warning-text,#F59E0B)' }
+    : status === 'Met' || status === 'Completed' ? { bg: 'var(--detail-tag-success-bg,#DCFCE7)', text: 'var(--detail-tag-success-text,#16A34A)', dot: 'var(--detail-tag-success-text,#16A34A)' }
     : { bg: 'var(--detail-segment-active-bg,#F3F4F6)', text: 'var(--detail-text-secondary,#6B7280)', dot: '#9CA3AF' };
 
   const barColor = (item: { status: string; slaPercentage: number }) =>

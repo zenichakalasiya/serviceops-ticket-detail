@@ -123,7 +123,7 @@ export function SendEmailModal({ isOpen, onClose, recordId, onSend }: SendEmailM
           {/* Send Email To — type an email and press Enter or comma to add (multiple supported) */}
           <div>
             <label className="block text-[13px] text-[color:var(--detail-text-secondary,#4A5568)] mb-1.5">Send Email To</label>
-            <div className="flex flex-wrap items-center gap-1.5 rounded border border-[color:var(--detail-border,#DFE5ED)] px-2 py-1.5 focus-within:border-[color:var(--detail-accent,#3D8BD0)] transition-colors">
+            <div className="flex flex-wrap items-center gap-1.5 rounded border border-[color:var(--detail-border,#DFE5ED)] px-2 py-1.5 focus-within:border-[color:var(--focus-color,#3D8BD0)] transition-colors">
               {recipients.map((em, i) => (
                 <span key={i} className="inline-flex items-center gap-1 rounded bg-[color:var(--detail-segment-active-bg,#EFF3F8)] text-[color:var(--detail-text,#364658)] text-[12px] pl-2 pr-1 py-1">
                   {em}
@@ -163,7 +163,7 @@ export function SendEmailModal({ isOpen, onClose, recordId, onSend }: SendEmailM
                 <select
                   value={techGroup}
                   onChange={(e) => setTechGroup(e.target.value)}
-                  className="w-full appearance-none px-3 py-2 border border-[color:var(--detail-border,#DFE5ED)] rounded text-[13px] text-[color:var(--detail-text,#364658)] focus:outline-none focus:border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--page-background-color,#fff)]"
+                  className="w-full appearance-none px-3 py-2 border border-[color:var(--field-border-color,#DFE5ED)] rounded text-[13px] text-[color:var(--detail-text,#364658)] focus:outline-none focus:border-[color:var(--focus-color,#3D8BD0)] bg-[color:var(--page-background-color,#fff)]"
                 >
                   <option value="">Select</option>
                   {TECH_GROUPS.map((g) => <option key={g} value={g}>{g}</option>)}
@@ -177,7 +177,7 @@ export function SendEmailModal({ isOpen, onClose, recordId, onSend }: SendEmailM
                 <select
                   value={reqGroup}
                   onChange={(e) => setReqGroup(e.target.value)}
-                  className="w-full appearance-none px-3 py-2 border border-[color:var(--detail-border,#DFE5ED)] rounded text-[13px] text-[color:var(--detail-text,#364658)] focus:outline-none focus:border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--page-background-color,#fff)]"
+                  className="w-full appearance-none px-3 py-2 border border-[color:var(--field-border-color,#DFE5ED)] rounded text-[13px] text-[color:var(--detail-text,#364658)] focus:outline-none focus:border-[color:var(--focus-color,#3D8BD0)] bg-[color:var(--page-background-color,#fff)]"
                 >
                   <option value="">Select</option>
                   {REQ_GROUPS.map((g) => <option key={g} value={g}>{g}</option>)}
@@ -196,7 +196,7 @@ export function SendEmailModal({ isOpen, onClose, recordId, onSend }: SendEmailM
               type="text"
               value={subject}
               onChange={(e) => setSubject(e.target.value)}
-              className="w-full px-3 py-2 border border-[color:var(--detail-border,#DFE5ED)] rounded text-[13px] text-[color:var(--detail-text,#364658)] focus:outline-none focus:border-[color:var(--detail-accent,#3D8BD0)]"
+              className="w-full px-3 py-2 border border-[color:var(--field-border-color,#DFE5ED)] rounded text-[13px] text-[color:var(--detail-text,#364658)] focus:outline-none focus:border-[color:var(--focus-color,#3D8BD0)]"
             />
           </div>
 
@@ -205,7 +205,7 @@ export function SendEmailModal({ isOpen, onClose, recordId, onSend }: SendEmailM
             <label className="block text-[13px] text-[color:var(--detail-text-secondary,#4A5568)] mb-1.5">
               Email content <span className="text-[color:var(--red-60,#EF4444)]">*</span>
             </label>
-            <div className="border border-[color:var(--detail-border,#DFE5ED)] rounded-lg overflow-hidden focus-within:border-[color:var(--detail-accent,#3D8BD0)]">
+            <div className="border border-[color:var(--detail-border,#DFE5ED)] rounded-lg overflow-hidden focus-within:border-[color:var(--focus-color,#3D8BD0)]">
               <textarea
                 value={content}
                 onChange={(e) => setContent(e.target.value)}
@@ -282,7 +282,7 @@ export function SendEmailModal({ isOpen, onClose, recordId, onSend }: SendEmailM
                     </div>
                     <button
                       onClick={() => setAttachments((prev) => prev.filter((_, idx) => idx !== i))}
-                      className="p-1 rounded text-[color:var(--red-65,#E74C3C)] hover:bg-[color:var(--detail-tag-danger-bg,#FEF2F2)]"
+                      className="p-1 rounded text-[color:var(--detail-tag-danger-text,#E74C3C)] hover:bg-[color:var(--detail-tag-danger-bg,#FEF2F2)]"
                       title="Remove"
                     >
                       <X size={13} />
@@ -304,7 +304,7 @@ export function SendEmailModal({ isOpen, onClose, recordId, onSend }: SendEmailM
           </button>
           <button
             onClick={onClose}
-            className="px-5 py-2 border border-[color:var(--detail-border,#DFE5ED)] text-[color:var(--detail-text,#364658)] text-[14px] font-medium rounded hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)] transition-colors"
+            className="px-5 py-2 border border-[color:var(--default-button-border,#DFE5ED)] text-[color:var(--default-button-text,#364658)] text-[14px] font-medium rounded hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)] transition-colors"
           >
             Cancel
           </button>

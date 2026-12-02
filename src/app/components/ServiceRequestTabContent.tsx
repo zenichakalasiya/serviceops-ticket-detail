@@ -71,7 +71,7 @@ export function ServiceRequestTabContent({
               Start building your service request by adding items from the catalog. Browse and select the products or services you need.
             </p>
             <button 
-              className="px-4 py-2.5 bg-[color:var(--page-background-color,#fff)] border border-[color:var(--detail-border,#DFE5ED)] text-[color:var(--detail-text,#364658)] text-sm font-medium rounded hover:bg-[color:var(--detail-surface,#F5F7FA)] hover:border-[color:var(--detail-accent,#3D8BD0)] transition-colors flex items-center gap-2"
+              className="px-4 py-2.5 bg-[color:var(--page-background-color,#fff)] border border-[color:var(--default-button-border,#DFE5ED)] text-[color:var(--default-button-text,#364658)] text-sm font-medium rounded hover:bg-[color:var(--detail-surface,#F5F7FA)] hover:border-[color:var(--detail-accent,#3D8BD0)] transition-colors flex items-center gap-2"
               onClick={() => setShowServiceCatalog(true)}
             >
               <Plus className="size-4" />
@@ -192,7 +192,7 @@ export function ServiceRequestTabContent({
                             Edit
                           </button>
                           <button
-                            className="w-full px-4 py-2 text-left text-[13px] text-[color:var(--red-60,#EF4444)] hover:bg-[color:var(--detail-tag-danger-bg,#FEF2F2)] flex items-center gap-2 transition-colors"
+                            className="w-full px-4 py-2 text-left text-[13px] text-[color:var(--detail-tag-danger-text,#EF4444)] hover:bg-[color:var(--detail-tag-danger-bg,#FEF2F2)] flex items-center gap-2 transition-colors"
                             onClick={(e) => {
                               e.stopPropagation();
                               setShowServiceRequestMenu(null);
@@ -266,7 +266,7 @@ export function ServiceRequestTabContent({
 
             {/* Add Item Button */}
             <button 
-              className="w-full px-4 py-3 bg-[color:var(--page-background-color,#fff)] border-2 border-dashed border-[color:var(--detail-border,#DFE5ED)] text-[color:var(--detail-text-muted,#7B8FA5)] text-sm font-medium rounded-lg hover:bg-[color:var(--detail-surface,#F9FAFB)] hover:border-[color:var(--detail-accent,#3D8BD0)] hover:text-[color:var(--detail-accent,#3D8BD0)] transition-colors flex items-center justify-center gap-2"
+              className="w-full px-4 py-3 bg-[color:var(--page-background-color,#fff)] border-2 border-dashed border-[color:var(--default-button-border,#DFE5ED)] text-[color:var(--detail-text-muted,#7B8FA5)] text-sm font-medium rounded-lg hover:bg-[color:var(--detail-surface,#F9FAFB)] hover:border-[color:var(--detail-accent,#3D8BD0)] hover:text-[color:var(--detail-accent,#3D8BD0)] transition-colors flex items-center justify-center gap-2"
               onClick={() => setShowServiceCatalog(true)}
             >
               <Plus className="size-4" />

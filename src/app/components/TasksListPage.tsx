@@ -204,7 +204,7 @@ export function TasksListPage({ onNavigate }: { onNavigate: (page: string) => vo
 
           {/* Search row, with the view's own filter shown as a removable chip inside it. */}
           <div className="px-6 pb-3">
-            <div className="flex h-[36px] items-center gap-2 rounded border border-[color:var(--detail-border,#d1d5db)] bg-[color:var(--page-background-color,#fff)] px-2 focus-within:border-[color:var(--detail-accent,#3D8BD0)] focus-within:ring-1 focus-within:ring-[color:var(--detail-accent,#3D8BD0)]">
+            <div className="flex h-[36px] items-center gap-2 rounded border border-[color:var(--detail-border,#d1d5db)] bg-[color:var(--page-background-color,#fff)] px-2 focus-within:border-[color:var(--focus-color,#3D8BD0)] focus-within:ring-1 focus-within:ring-[color:var(--focus-color,#3D8BD0)]">
               <Star size={15} className="flex-shrink-0 fill-[color:var(--detail-accent,#3D8BD0)] text-[color:var(--detail-accent,#3D8BD0)]" />
               {view.chip && (
                 <span className="inline-flex flex-shrink-0 items-center gap-1 rounded bg-[color:var(--detail-segment-active-bg,#EEF2F6)] py-0.5 pl-2 pr-1 text-[12px] text-[color:var(--detail-text,#364658)]">

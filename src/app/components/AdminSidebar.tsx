@@ -51,7 +51,7 @@ export function AdminSidebar({ active, activeCard, onSelect, onBackToApp }: Admi
   const overviewVisible = !q || 'overview'.includes(q);
 
   return (
-    <aside className="flex h-full w-[268px] flex-shrink-0 flex-col border-r border-[color:var(--detail-border,#e5e7eb)] bg-[color:var(--page-background-color,#fff)]">
+    <aside className="flex h-full w-[268px] flex-shrink-0 flex-col border-r border-[color:var(--detail-border,#e5e7eb)] bg-[color:var(--nav-panel-bg,#fff)]">
       {/* Back to app */}
       <button
         onClick={onBackToApp}
@@ -70,7 +70,7 @@ export function AdminSidebar({ active, activeCard, onSelect, onBackToApp }: Admi
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search settings..."
-            className="h-9 w-full rounded border border-[color:var(--detail-border,#d1d5db)] bg-[color:var(--page-background-color,#fff)] pl-9 pr-8 text-[13px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9ca3af)] focus:border-[color:var(--detail-accent,#3D8BD0)] focus:outline-none focus:ring-1 focus:ring-[color:var(--detail-accent,#3D8BD0)]"
+            className="h-9 w-full rounded border border-[color:var(--field-border-color,#d1d5db)] bg-[color:var(--page-background-color,#fff)] pl-9 pr-8 text-[13px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9ca3af)] focus:border-[color:var(--focus-color,#3D8BD0)] focus:outline-none focus:ring-1 focus:ring-[color:var(--focus-color,#3D8BD0)]"
           />
           {query && (
             <button

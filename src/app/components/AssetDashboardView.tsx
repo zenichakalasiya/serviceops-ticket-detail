@@ -356,7 +356,7 @@ function GeoMap({
             <button
               key={s.label}
               onClick={s.filter ? () => onPick(s) : undefined}
-              className="flex items-center gap-1.5 rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)]/95 px-2 py-1 text-[11px] font-medium text-[color:var(--detail-text,#364658)] shadow-sm transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)]"
+              className="flex items-center gap-1.5 rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)]/95 px-2 py-1 text-[11px] font-medium text-[color:var(--default-button-text,#364658)] shadow-sm transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)]"
             >
               {s.label}
               <span className="font-semibold tabular-nums text-[color:var(--detail-accent,#3D8BD0)]">{s.value}</span>
