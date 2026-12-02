@@ -3977,6 +3977,7 @@ at `http://10.20.40.92:8088` (key in `scripts/build-vm-data.mjs`) with OUR compo
   - **`FoldBox`** (VmShared) = the module's ONE accordion: title left, chevron RIGHT; `grey` = metadata tile. Used by the
     endpoint CVE drawer (Vulnerability details, Mitigations); Patch/Software details use the same look inline. The
     software drawer's vulnerability list has no Actions column (row click opens details).
+  - **Dashboard: V2 only (2 Dec 2026)** — the V1 | V2 pill on `#/vm-dashboard` is gone (`ver` is a constant in VmDashboardPage; V1 stays built, unreached).
 - Not built from the reference: Scan Now, running a fix on the local computer (the link is view-only), History tab, Central server page.
 - Open with Zeni: "redirect to the listing page of that ID" was read as "open that record's page";   sidebar name/placement; module version: "Vulnerability (New)" v1 at a67a70c (1 Dec 2026).
 
