@@ -63,12 +63,12 @@ export function ComplianceDashboardPage({ onNavigate }: { onNavigate?: (page: st
           <h1 className="text-[17px] font-semibold text-[color:var(--page-text-color,#1E293B)]">Compliance Dashboard</h1>
           <div className="flex items-center gap-3">
             <span className="text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">
-              {v.stats.filter((s) => s.score !== null).length} of {v.stats.length} policies scanned · latest results
+              {v.stats.filter((s) => s.score !== null).length} of {v.stats.length} audits scanned · latest results
             </span>
             <ComplianceVersionMenu />
           </div>
         </div>
-        <div className="min-h-0 flex-1 overflow-y-auto bg-[color:var(--detail-surface,#F6F8FB)]">
+        <div className="min-h-0 flex-1 overflow-y-auto bg-[color:var(--page-background-color,#fff)]">
           <ComplianceVizOverview onOpenPolicy={openPolicy} onOpenEndpoint={(id) => openEndpoint(id)} onDrill={onDrill} />
         </div>
       </div>

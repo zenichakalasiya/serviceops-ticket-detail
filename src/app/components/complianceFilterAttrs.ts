@@ -14,7 +14,9 @@ const drillStore: Record<string, DrillRules> = ((globalThis as any).__compliance
 export function setComplianceDrill(page: string, rules: DrillRules) { drillStore[page] = rules; }
 export function takeComplianceDrill(page: string): DrillRules | undefined {
   const r = drillStore[page];
-  delete drillStore[page];
+  /* Cleared a moment later, not at once: the page can mount twice on arrival (lazy load,
+     StrictMode), and the second mount must still find the filter. */
+  if (r) setTimeout(() => { if (drillStore[page] === r) delete drillStore[page]; }, 1500);
   return r;
 }
 

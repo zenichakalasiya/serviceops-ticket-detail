@@ -258,7 +258,7 @@ export function vizSnapshot(policies: CompliancePolicy[]): VizSnapshot {
 
 /** A believable month of daily scores that ends exactly on today's — climbing slowly, with
  *  the odd dip where a new policy or a regression landed. Deterministic. */
-function trendTo(today: number) {
+export function trendTo(today: number) {
   const out: { day: string; score: number }[] = [];
   const start = Math.max(20, today - 9);
   for (let i = 29; i >= 0; i--) {

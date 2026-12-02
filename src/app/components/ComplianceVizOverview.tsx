@@ -16,15 +16,18 @@ import { useAppPalette, useAppTheme } from './appTheme';
 import { useMemo } from 'react';
 import { Info } from 'lucide-react';
 import './dashboard/dashboard.css';
+import './dashboard/components/WidgetCard.css';
 import { ChartTile } from './dashboard/components/ChartTile';
 import { DataTable } from './dashboard/components/DataTable';
 import { Tooltip, TooltipContent, TooltipTrigger } from './ui/tooltip';
-import { SEVERITIES } from './complianceData';
+import { osVersionOf, ruleById, SEVERITIES } from './complianceData';
 import type { Severity } from './complianceData';
-import { usePolicies } from './compliancePolicyData';
-import { POSTURES, scoreColor, SEVERITY_COLOR, TARGET_SCORE, vizSnapshot } from './complianceVizData';
+import { resultOf, runStatusOf, scoreOf, usePolicies } from './compliancePolicyData';
+import { ruleEndpointResults, ruleScore, scoreColor, SEVERITY_COLOR, trendTo, vizSnapshot } from './complianceVizData';
 
 const TOP_N = 10;
+/* Axis dates and counts in the secondary text colour, as on the Vulnerability dashboard — the muted one blended into the card. */
+const AXIS = 'var(--detail-text-secondary,#64748B)';
 
 /** The dashboard's widget card, minus the board's authoring actions. */
 function Widget({ title, info, span, height, flush, onClick, hint, children }: {
@@ -63,9 +66,9 @@ function Widget({ title, info, span, height, flush, onClick, hint, children }: {
 /** The dashboard KPI tile's number, with an optional line under it. */
 function Kpi({ value, unit, color, sub }: { value: React.ReactNode; unit?: string; color?: string; sub?: React.ReactNode }) {
   return (
-    <div className="kpi" style={{ padding: '10px 12px' }}>
-      <div className="kpinum" style={{ color, fontSize: 40 }}>{value}{unit && <span className="unit">{unit}</span>}</div>
-      {sub && <div className="mt-2 text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">{sub}</div>}
+    <div className="kpi" style={{ padding: '6px 12px 10px' }}>
+      <div className="kpinum" style={{ color, fontSize: 32 }}>{value}{unit && <span className="unit">{unit}</span>}</div>
+      {sub && <div className="mt-1.5 text-[12px] leading-4 text-[color:var(--detail-text-muted,#7B8FA5)]">{sub}</div>}
     </div>
   );
 }
@@ -77,8 +80,8 @@ export type ComplianceDrill =
   | { to: 'rules'; title: string; rules: { field: string; condition: string; values: string[] }[] }
   | { to: 'rule'; ruleId: string };
 
-export function ComplianceVizOverview({ onOpenPolicy, onOpenEndpoint, onDrill }: {
-  onOpenPolicy: (policyId: string) => void;
+export function ComplianceVizOverview({ onOpenEndpoint, onDrill }: {
+  onOpenPolicy?: (policyId: string) => void;
   onOpenEndpoint: (endpointId: string) => void;
   onDrill?: (d: ComplianceDrill) => void;
 }) {
@@ -86,63 +89,67 @@ export function ComplianceVizOverview({ onOpenPolicy, onOpenEndpoint, onDrill }:
   const policies = usePolicies();
   const v = useMemo(() => vizSnapshot(policies), [policies]);
 
-  const scanned = v.endpoints.filter((e) => e.score !== null);
-  const notReached = v.endpoints.filter((e) => e.notReached);
+  /* Zeni's spec, 2 Dec 2026. An ACTIVE audit is one that is switched on and not archived. */
+  const active = policies.filter((p) => p.enabled && !p.archived);
+  const compliant = active.filter((p) => resultOf(p) === 'Compliant').length;
+  const nonCompliant = active.filter((p) => resultOf(p) === 'Non-Compliant').length;
+  /* Overall score = the average of every COMPLETED audit's compliance %. */
+  const done = policies
+    .filter((p) => !p.archived && runStatusOf(p) === 'Completed')
+    .map((p) => scoreOf(p.lastScan))
+    .filter((s): s is number => s !== null);
+  const overall = done.length ? Math.round(done.reduce((a, b) => a + b, 0) / done.length) : null;
+  const onFilter = { field: 'x_enabled', condition: 'is', values: ['Enabled'] };
 
-  const trendChart = useMemo(() => ({
+  const trend = useMemo(() => trendTo(overall ?? 0), [overall]);
+  const trendChart = {
     kind: 'line',
-    labels: v.trend.map((t) => t.day),
-    series: [
-      { name: 'Compliance %', values: v.trend.map((t) => t.score) },
-      { name: `Target ${TARGET_SCORE}%`, values: v.trend.map(() => TARGET_SCORE) },
-    ],
-    colors: { 'Compliance %': 'var(--blue-50,#3D8BD0)', [`Target ${TARGET_SCORE}%`]: 'var(--indigo-40,#B6C0CC)' },
-  }), [v]);
+    labels: trend.map((t) => t.day),
+    series: [{ name: 'Average compliance %', values: trend.map((t) => t.score) }],
+    colors: { 'Average compliance %': 'var(--blue-50,#3D8BD0)' },
+    axisColor: AXIS,
+  };
 
+  /* A rule PASSES when it passes on every endpoint it was checked on; it FAILS when it fails on at least one. */
+  const passedRules = v.rules.filter((r) => r.failing === 0).length;
+  const failedRules = v.rules.filter((r) => r.failing > 0).length;
   const resultChart = {
-    kind: 'donut', labels: ['Passed', 'Failed'], series: [{ name: 'Checks', values: [v.passed, v.failed] }],
+    kind: 'donut', labels: ['Passed', 'Failed'], series: [{ name: 'Rules', values: [passedRules, failedRules] }],
     colors: { Passed: 'var(--green-50,#22C55E)', Failed: 'var(--red-60,#DC2626)' },
   };
 
-  const postureChart = useMemo(() => {
-    const counts = POSTURES.map((p) => scanned.filter((e) => e.posture === p.label).length);
-    return {
-      kind: 'donut',
-      labels: [...POSTURES.map((p) => p.label), 'Not reached'],
-      series: [{ name: 'Endpoints', values: [...counts, notReached.length] }],
-      colors: { ...Object.fromEntries(POSTURES.map((p) => [p.label, p.color])), 'Not reached': 'var(--indigo-40,#94A3B8)' },
-    };
-  }, [v]);
+  /* Top 10 failed rules = the lowest Rule Score (endpoints passing ÷ endpoints checked), the
+     same score the Rules page shows. */
+  const topRules = useMemo(() => v.rules
+    .filter((r) => r.failing > 0)
+    .map((r) => ({ rule: r.rule, score: ruleScore(ruleEndpointResults(r.rule.id, policies)) }))
+    .filter((r) => r.score !== null)
+    .sort((a, b) => (a.score! - b.score!) || a.rule.name.localeCompare(b.rule.name))
+    .slice(0, TOP_N), [v, policies]);
 
-  /* Lowest first — the reason to read this widget is "which policy is worst". */
-  const policyRows = v.stats.filter((s) => s.score !== null).sort((a, b) => (a.score ?? 0) - (b.score ?? 0)).slice(0, 8);
-
-  const topEndpoints = [...scanned].sort((a, b) => b.failed - a.failed || (a.score ?? 0) - (b.score ?? 0)).slice(0, TOP_N);
+  const topEndpoints = v.endpoints
+    .filter((e) => e.score !== null)
+    .sort((a, b) => b.failed - a.failed || (a.score ?? 0) - (b.score ?? 0))
+    .slice(0, TOP_N);
   const topEndpointChart = {
     kind: 'bar',
     labels: topEndpoints.map((e) => e.endpoint.hostName),
     series: [{ name: 'Failed checks', values: topEndpoints.map((e) => e.failed) }],
     colors: { 'Failed checks': 'var(--orange-65,#F97316)' },
+    axisColor: AXIS,
   };
 
-  const newFailures = scanned.filter((e) => e.newFailures > 0).sort((a, b) => b.newFailures - a.newFailures).slice(0, TOP_N);
-  const topRules = v.rules.filter((r) => r.failing > 0).sort((a, b) => b.failing - a.failing || (a.score ?? 0) - (b.score ?? 0)).slice(0, TOP_N);
-
-  /* DataTable hands every cell to this slot: an endpoint id becomes the product's id pill
-     (it opens that endpoint's results), a severity gets its dot, the rest prints plain. */
-  const ruleByName = new Map(topRules.map((r) => [r.rule.name, r.rule.id]));
+  /* DataTable cells: a rule (passed as "rule:<id>" — the same CIS rule exists once per OS
+     version, so the name alone is not unique) opens its details and shows its OS version;
+     a severity gets its dot, a score its colour. */
   const cell = ({ value }: { value: any }) => {
-    if (typeof value === 'string' && ruleByName.has(value) && onDrill) {
+    if (typeof value === 'string' && value.startsWith('rule:')) {
+      const r = ruleById(value.slice(5));
+      if (!r) return value;
       return (
-        <button type="button" onClick={() => onDrill({ to: 'rule', ruleId: ruleByName.get(value)! })} className="text-left text-[color:var(--detail-text,#364658)] hover:text-[color:var(--page-link-color,#3D8BD0)] hover:underline">
-          {value}
-        </button>
-      );
-    }
-    if (typeof value === 'string' && /^EP-\d+$/.test(value)) {
-      return (
-        <button type="button" onClick={() => onOpenEndpoint(value)} className="rounded bg-[color:var(--detail-pill-bg,#e8f4fd)] px-2 py-0.5 text-[12px] font-semibold text-[color:var(--page-link-color,#3D8BD0)] hover:bg-[color:var(--neutral-lighter,#d0e8f9)]">
-          {value}
+        <button type="button" onClick={() => onDrill?.({ to: 'rule', ruleId: r.id })} title={r.name} className="flex min-w-0 max-w-full items-baseline gap-2 text-left">
+          <span className="truncate text-[color:var(--detail-text,#364658)] hover:text-[color:var(--page-link-color,#3D8BD0)] hover:underline">{r.name}</span>
+          <span className="flex-shrink-0 text-[11px] text-[color:var(--detail-text-secondary,#64748B)]">{osVersionOf(r)}</span>
         </button>
       );
     }
@@ -154,11 +161,13 @@ export function ComplianceVizOverview({ onOpenPolicy, onOpenEndpoint, onDrill }:
         </span>
       );
     }
+    if (typeof value === 'string' && /^\d+%$/.test(value)) {
+      return <span className="font-semibold tabular-nums" style={{ color: scoreColor(parseInt(value, 10)) }}>{value}</span>;
+    }
     return value;
   };
 
   const sevTotal = Math.max(1, v.failed);
-  /* The dashboard widgets carry their own light / dark tokens; they follow the product's theme. */
   const appPalette = useAppPalette();
   const appTheme = useAppTheme();
   const dashTheme = appPalette === 'black' && appTheme === 'dark' ? 'dark' : 'light';
@@ -167,40 +176,40 @@ export function ComplianceVizOverview({ onOpenPolicy, onOpenEndpoint, onDrill }:
     <div className="dash-root" data-theme={dashTheme} style={{ background: 'transparent' }}>
       <div className="grid grid-cols-12 gap-3 px-6 pb-8 pt-4">
         {/* ── KPIs ─────────────────────────────────────────────────────────── */}
-        <Widget title="Compliance Score" span={3} onClick={drill({ to: 'policies' })} hint="Open Compliance Audit" info="Checks passed of checks run, across every endpoint every policy assessed on its last scan.">
-          <Kpi value={v.score ?? '—'} unit={v.score === null ? undefined : '%'} color={scoreColor(v.score)} sub={`Target ${TARGET_SCORE}%`} />
+        <Widget title="Overall Compliance Score" span={3} info="The average compliance % of every completed compliance audit.">
+          <Kpi value={overall ?? '—'} unit={overall === null ? undefined : '%'} color={scoreColor(overall)} sub={`across ${done.length} completed audit${done.length === 1 ? '' : 's'}`} />
         </Widget>
-        <Widget title="Endpoints Assessed" span={3} onClick={drill({ to: 'endpoints', rules: [{ field: 'x_scanStatus', condition: 'is', values: ['Success'] }] })} hint="Open the endpoints scanned" info="Endpoints at least one policy scanned on its last run.">
-          <Kpi value={scanned.length} sub={`of ${v.endpoints.length} in scope`} />
+        <Widget title="Active Audits" span={3} onClick={drill({ to: 'policies', rules: [onFilter] })} hint="Open the enabled audits" info="Compliance audits that are enabled.">
+          <Kpi value={active.length} sub={`of ${policies.filter((p) => !p.archived).length} audits`} />
         </Widget>
-        <Widget title="Failed Checks" span={3} onClick={drill({ to: 'policies', rules: [{ field: 'x_cpResult', condition: 'is', values: ['Non-Compliant'] }] })} hint="Open Non-Compliant policies" info="Rule checks that failed on the last scan, across every policy.">
-          <Kpi value={v.failed.toLocaleString('en-US')} color={v.failed ? 'var(--red-60,#DC2626)' : undefined} sub={`of ${(v.passed + v.failed).toLocaleString('en-US')} run`} />
+        <Widget title="Compliant Audits" span={3} onClick={drill({ to: 'policies', rules: [onFilter, { field: 'x_cpResult', condition: 'is', values: ['Compliant'] }] })} hint="Open the compliant audits" info="Active audits whose last scan is Compliant.">
+          <Kpi value={compliant} color={compliant ? 'var(--green-70,#15803D)' : undefined} sub="active audits" />
         </Widget>
-        <Widget title="Endpoints Not Reached" span={3} onClick={drill({ to: 'endpoints', rules: [{ field: 'x_scanStatus', condition: 'is', values: ['Not reached'] }] })} hint="Open the endpoints not reached" info="Endpoints whose agent was offline — counted in scope, never scored.">
-          <Kpi value={notReached.length} color={notReached.length ? 'var(--orange-80,#B45309)' : undefined} sub={notReached.length ? notReached.slice(0, 2).map((e) => e.endpoint.hostName).join(', ') + (notReached.length > 2 ? ` +${notReached.length - 2}` : '') : 'Every agent answered'} />
+        <Widget title="Non-Compliant Audits" span={3} onClick={drill({ to: 'policies', rules: [onFilter, { field: 'x_cpResult', condition: 'is', values: ['Non-Compliant'] }] })} hint="Open the non-compliant audits" info="Active audits whose last scan is Non-Compliant.">
+          <Kpi value={nonCompliant} color={nonCompliant ? 'var(--red-60,#DC2626)' : undefined} sub="active audits" />
         </Widget>
 
-        {/* ── trend + results ──────────────────────────────────────────────── */}
-        <Widget title="Compliance Trend" span={8} height={290} info={`Daily compliance score for the last 30 days, against the ${TARGET_SCORE}% target.`}>
-          <ChartTile chart={trendChart} height={232} />
+        {/* ── trend + rule results ─────────────────────────────────────────── */}
+        <Widget title="Compliance Trend" span={8} height={290} info="The average compliance % of the audits, day by day, for the last 30 days.">
+          <ChartTile chart={trendChart} height={232} legend={false} />
         </Widget>
-        <Widget title="Rule Assessment Results" span={4} height={290} info="Every check run on the last scan — passed or failed.">
+        <Widget title="Rule Assessment Results" span={4} height={290} info="Passed = the rule passes on every endpoint. Failed = the rule fails on at least one endpoint.">
           <ChartTile chart={resultChart} height={232} onPick={onDrill ? (l: string) => onDrill(l === 'Failed'
-            ? { to: 'rules', title: 'Failing Rules', rules: [{ field: 'x_result', condition: 'is', values: ['Failing'] }] }
-            : { to: 'rules', title: 'Passing Rules', rules: [{ field: 'x_result', condition: 'is', values: ['All passing'] }] }) : undefined} />
+            ? { to: 'rules', title: 'Failed Rules', rules: [{ field: 'x_result', condition: 'is', values: ['Failing'] }] }
+            : { to: 'rules', title: 'Passed Rules', rules: [{ field: 'x_result', condition: 'is', values: ['All passing'] }] }) : undefined} />
         </Widget>
 
-        {/* ── severity + policies ──────────────────────────────────────────── */}
-        <Widget title="Failed by Severity" span={4} height={300} info="Failed checks by the severity of the rule they broke.">
-          <div className="flex flex-1 flex-col justify-center gap-0.5">
+        {/* ── severity + top rules ─────────────────────────────────────────── */}
+        <Widget title="Failed by Severity" span={4} height={300} info="Failed checks by the severity of the rule they broke, with each one's share of all failed checks.">
+          <div className="flex flex-1 flex-col gap-1 pt-1">
             {SEVERITIES.map((s) => {
               const n = v.failedBySeverity[s];
               return (
                 <button
                   key={s}
                   type="button"
-                  title={`Open the failing ${s} rules`}
-                  onClick={drill({ to: 'rules', title: `Failing ${s} Rules`, rules: [{ field: 'x_result', condition: 'is', values: ['Failing'] }, { field: 'x_severity', condition: 'is', values: [s] }] })}
+                  title={`Open the failed ${s} rules`}
+                  onClick={drill({ to: 'rules', title: `Failed ${s} Rules`, rules: [{ field: 'x_result', condition: 'is', values: ['Failing'] }, { field: 'x_severity', condition: 'is', values: [s] }] })}
                   className="-mx-2 flex items-center gap-3 rounded px-2 py-1 text-left transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]"
                 >
                   <span className="flex w-[78px] items-center gap-2 text-[12px] text-[color:var(--detail-text,#364658)]">
@@ -209,61 +218,28 @@ export function ComplianceVizOverview({ onOpenPolicy, onOpenEndpoint, onDrill }:
                   <span className="h-2 flex-1 overflow-hidden rounded-full bg-[color:var(--detail-segment-active-bg,#EEF2F6)]">
                     <span className="block h-full rounded-full" style={{ width: `${(n / sevTotal) * 100}%`, backgroundColor: SEVERITY_COLOR[s] }} />
                   </span>
-                  <span className="w-[34px] text-right text-[13px] font-semibold tabular-nums text-[color:var(--detail-text,#364658)]">{n}</span>
-                  <span className="w-[34px] text-right text-[11px] tabular-nums text-[color:var(--detail-text-muted,#7B8FA5)]">{Math.round((n / sevTotal) * 100)}%</span>
+                  <span className="w-[44px] text-right text-[13px] font-semibold tabular-nums text-[color:var(--detail-text,#364658)]">{n.toLocaleString('en-US')}</span>
+                  <span className="w-[34px] text-right text-[11px] tabular-nums text-[color:var(--detail-text-secondary,#64748B)]">{Math.round((n / sevTotal) * 100)}%</span>
                 </button>
               );
             })}
           </div>
         </Widget>
-        <Widget title="Policy Scores" span={8} height={300} info="Each scanned policy's compliance, lowest first. Click one to open it.">
-          <div className="flex flex-1 flex-col justify-center gap-1">
-            {policyRows.map((s) => (
-              <button
-                key={s.policy.id}
-                type="button"
-                onClick={() => onOpenPolicy(s.policy.id)}
-                className="group flex flex-col gap-1 rounded px-2 py-1 text-left transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]"
-              >
-                <span className="flex items-baseline gap-2 text-[12.5px]">
-                  <span className="truncate font-medium text-[color:var(--detail-text,#364658)] group-hover:text-[color:var(--detail-accent,#3D8BD0)]">{s.policy.name}</span>
-                  <span className="flex-shrink-0 text-[11px] text-[color:var(--detail-text-faint,#9CA3AF)]">{s.endpoints} endpoints</span>
-                  <span className="ml-auto flex-shrink-0 font-semibold tabular-nums" style={{ color: scoreColor(s.score) }}>{s.score}%</span>
-                </span>
-                <span className="h-1.5 w-full overflow-hidden rounded-full bg-[color:var(--detail-segment-active-bg,#EEF2F6)]">
-                  <span className="block h-full rounded-full" style={{ width: `${s.score}%`, backgroundColor: scoreColor(s.score) }} />
-                </span>
-              </button>
-            ))}
-          </div>
-        </Widget>
-
-        {/* ── posture + top endpoints ──────────────────────────────────────── */}
-        <Widget title="Endpoint Posture" span={4} height={300} info="Endpoints by how many of their checks pass: Secure 90%+, Moderate 70–89%, Poor 50–69%, Vulnerable under 50%.">
-          <ChartTile chart={postureChart} height={240} onPick={onDrill ? (l: string) => onDrill({ to: 'endpoints', rules: [l === 'Not reached'
-            ? { field: 'x_scanStatus', condition: 'is', values: ['Not reached'] }
-            : { field: 'x_posture', condition: 'is', values: [l] }] }) : undefined} />
-        </Widget>
-        <Widget title={`Top ${TOP_N} Endpoints Failed in Last Scan`} span={8} height={300} info="Endpoints with the most failed checks on their last scan.">
-          <ChartTile chart={topEndpointChart} height={240} legend={false} onPick={(host: string) => { const e = topEndpoints.find((x) => x.endpoint.hostName === host); if (e) onOpenEndpoint(e.endpoint.id); }} />
-        </Widget>
-
-        {/* ── tables ───────────────────────────────────────────────────────── */}
-        <Widget title={`Top ${TOP_N} Endpoints with New Failures`} span={6} flush info="Checks that passed on the previous scan and fail now — counted check by check, so an endpoint that broke rules and fixed as many still shows.">
+        <Widget title={`Top ${TOP_N} Failed Rules`} span={8} height={300} flush info="The rules with the lowest Rule Score (endpoints passing ÷ endpoints checked). Click a rule for its details.">
+          {/* first / last column at the card title's 12px inset, so the table lines up with its title */}
+          <div className="min-w-0 [&_td:first-child]:!pl-3 [&_td:last-child]:!pr-3 [&_th:first-child]:!pl-3 [&_th:last-child]:!pr-3">
           <DataTable
-            columns={['Endpoint', 'Host Name', 'Previous Scan', 'Last Scan', 'New Failures']}
-            rows={newFailures.map((e) => [e.endpoint.id, e.endpoint.hostName, `${e.prevPassed} pass · ${e.prevFailed} fail`, `${e.passed} pass · ${e.failed} fail`, e.newFailures])}
-            emptyText="No endpoint has a new failure"
-            slotCell={cell}
-          />
-        </Widget>
-        <Widget title={`Top ${TOP_N} Failed Rules`} span={6} flush info="Rules failing on the most endpoints.">
-          <DataTable
-            columns={['Rule', 'Severity', 'Failing On']}
-            rows={topRules.map((r) => [r.rule.name, r.rule.severity, `${r.failing} of ${r.checked}`])}
+            columns={['Rule', 'Severity', 'Rule Score']}
+            rows={topRules.map((r) => [`rule:${r.rule.id}`, r.rule.severity, `${r.score}%`])}
             emptyText="No rule is failing"
             slotCell={cell}
           />
+          </div>
+        </Widget>
+
+        {/* ── top endpoints ────────────────────────────────────────────────── */}
+        <Widget title={`Top ${TOP_N} Endpoints Failed in Last Scan`} span={12} height={300} info="Endpoints with the most failed checks on their last scan. Click a bar to open the endpoint.">
+          <ChartTile chart={topEndpointChart} height={240} legend={false} onPick={(host: string) => { const e = topEndpoints.find((x) => x.endpoint.hostName === host); if (e) onOpenEndpoint(e.endpoint.id); }} />
         </Widget>
       </div>
     </div>

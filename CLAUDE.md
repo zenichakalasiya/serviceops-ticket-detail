@@ -3433,6 +3433,25 @@ The **Builder** pill beside the logo (every admin form page; `formStudioUi.ts`, 
   - **Admin benchmark detail header:** Link · Edit · Clone · Download · **Delete** (red icon, upfront — no ⋮); disabled with its reason on hover (predefined / "Used by N audits").
   - **Compliance Audit Tiles view (`PolicyTile`, redesigned 23 Nov 2026):** ID + run status · result tag (Compliant / Non-Compliant / Not assessed) → name (one line) → benchmark → OS platform · version → three metrics Compliance Score · Endpoints · Failed Checks → "Last scan …". No chips, no posture words.
   - **Admin benchmark rule-group rows:** grip→arrow and arrow→number gaps widened to a visible ~4px each (1px read as touching) by moving the grip and arrow LEFT — the number stays in line with its rules.
+- **Compliance Dashboard is ON again (2 Dec 2026, Zeni) — supersedes "Dashboard (disabled)".** First row of the Compliance flyout
+  (Dashboard · Rules · Compliance Audit · Endpoints). `ComplianceVizOverview.tsx` holds exactly Zeni's spec:
+  - **KPIs:** Overall Compliance Score = average % of every COMPLETED audit (`runStatusOf`, not archived) · Active Audits = enabled,
+    not archived · Compliant / Non-Compliant Audits = active audits by `resultOf`. Clicks open Compliance Audit filtered
+    (Enable = Enabled, plus Compliance Result for the two result cards, so the count matches the card).
+  - **Charts:** Compliance Trend (line, `trendTo(overall)` — now exported, still SYNTHETIC history) · Rule Assessment Results donut
+    (Passed = rule passes on every endpoint, Failed = fails on at least one; slices open the rule list) · Failed by Severity (count +
+    share of failed checks; a row opens that severity's failing rules) · Top 10 Failed Rules (lowest `ruleScore`; Rule · Severity ·
+    Rule Score; a rule opens RuleDetailPanel; rows pass `rule:<id>` because one CIS rule exists once per OS version, so the OS
+    version shows beside the name) · Top 10 Endpoints Failed in Last Scan (bar → endpoint page).
+  - **Look = the Vulnerability (New) dashboard:** imports `dashboard/components/WidgetCard.css` (without it the titles sit flush),
+    KPI 32px with `6px 12px 10px` padding, page behind the cards = `--page-background-color` (on the grey surface the card borders
+    vanish), axis text = `--detail-text-secondary` via the new opt-in `chart.axisColor` on the shared `ChartTile`, and the table's
+    first / last cells inset to 12px so table text lines up with the card title.
+  - ⚠️ Demo data: every scanned audit has a failing endpoint, so Compliant Audits = 0, ~99% of rules fail and the Top 10 scores are 0%.
+- **Drill hand-off fix:** `takeComplianceDrill` clears the stored filter 1.5s AFTER reading it (it used to delete at once, and a page
+  that mounted twice on arrival lost the filter — dashboard clicks landed unfiltered).
+- **Admin › Benchmark form › Attach Rules drawer** gained **Benchmark** (benchmarks already using the rule, from `BENCHMARKS_SEED`;
+  first name in a 200px truncated cell + "+N" instant tooltip) and **Assessment Type** (Automated / Manual) after Rule Name.
 
 ## Vulnerability (New) — the reworked module, beside the current one (24 Nov 2026, Zeni)
 The current Vulnerability module (sidebar shield: Vulnerabilities · Detected CVEs · Endpoint) is UNTOUCHED. A second

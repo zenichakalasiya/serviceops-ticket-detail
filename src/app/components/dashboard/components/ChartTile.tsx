@@ -379,7 +379,8 @@ export function ChartTile({
     };
     const axis = {
       axisLine: { show: false }, axisTick: { show: false },
-      axisLabel: { color: t.muted, fontSize: 11, fontFamily: t.font },
+      /* chart.axisColor (opt-in): a host page can ask for stronger axis text — the Compliance and Vulnerability boards use the secondary text colour. */
+      axisLabel: { color: (chart?.axisColor && resolveCssColor(chart.axisColor)) || t.muted, fontSize: 11, fontFamily: t.font },
     };
     /* ---- Entrance animation ------------------------------------------------------
      * Each type draws itself in the way its own geometry implies, slowly enough to

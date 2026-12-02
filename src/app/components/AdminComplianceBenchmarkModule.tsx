@@ -23,7 +23,7 @@ import { TicketFilterBar } from './TicketFilterBar';
 import type { FilterRule, QuickFilterDef } from './TicketFilterBar';
 import { Tooltip, TooltipContent, TooltipTrigger } from './ui/tooltip';
 import {
-  benchmarkCreated, benchmarkGroups, ruleCode, ruleNumbers, benchmarkRuleIds, benchmarkUpdated, platformOf, benchmarksUsingRule, COMPLIANCE_TYPES, OS_VERSIONS, fmtDate, groupRuleIds, osVersionOf, osVersionsFor, RULES, ruleById,
+  benchmarkCreated, benchmarkGroups, ruleCode, ruleNumbers, benchmarkRuleIds, benchmarkUpdated, platformOf, benchmarksUsingRule, BENCHMARKS_SEED, COMPLIANCE_TYPES, OS_VERSIONS, fmtDate, groupRuleIds, osVersionOf, osVersionsFor, RULES, ruleById,
   PROFILES, profileAllows, profileLabel, profileLevels, profileOf, SEVERITIES, SEVERITY_PILL,
 } from './complianceData';
 import type { Benchmark, BenchmarkProfile, ComplianceRule, ComplianceType, Profile, RuleGroup } from './complianceData';
@@ -1371,6 +1371,27 @@ function BenchmarkForm({ editing, source, names, onCancel, onSave }: {
         );
       },
     },
+    {
+      /* Which benchmarks already use this rule (admin saves are written back into BENCHMARKS_SEED). */
+      header: 'Benchmark', cell: (r) => {
+        const used = benchmarksUsingRule(BENCHMARKS_SEED, r.id).map((b) => b.name);
+        if (!used.length) return <span className="text-[13px] text-[color:var(--detail-text-faint,#94A3B8)]">—</span>;
+        return (
+          <span className="flex w-[200px] min-w-0 items-center gap-1.5">
+            <span className="min-w-0 truncate text-[13px]" title={used[0]}>{used[0]}</span>
+            {used.length > 1 && (
+              <Tooltip delayDuration={0}>
+                <TooltipTrigger asChild>
+                  <span className="flex-shrink-0 cursor-help rounded bg-[color:var(--detail-pill-bg,#F1F5F9)] px-1.5 py-0.5 text-[11px] text-[color:var(--detail-text-secondary,#64748B)]">+{used.length - 1}</span>
+                </TooltipTrigger>
+                <TooltipContent className="max-w-[320px] text-wrap">{used.slice(1).join(', ')}</TooltipContent>
+              </Tooltip>
+            )}
+          </span>
+        );
+      },
+    },
+    { header: 'Assessment Type', cell: (r) => <span className="whitespace-nowrap text-[13px]">{r.assessment}</span> },
     { header: 'Profile', cell: (r) => <ProfileChip profile={r.profile} /> },
     { header: 'Severity', cell: (r) => <SeverityPill severity={r.severity} /> },
   ];

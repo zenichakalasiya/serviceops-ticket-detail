@@ -1,3 +1,39 @@
+# Handoff — 2026-12-02 14:57
+
+## Read first
+CLAUDE.md › the Compliance bullets at the end of "Compliance (Oct 2026)" (the newest is "Compliance Dashboard is ON again").
+The colour-theme session from earlier today is kept below this one.
+
+## What we worked on this session
+Compliance: two new columns in the admin Attach Rules drawer, and the technician Compliance Dashboard rebuilt to Zeni's spec,
+switched on, made to look like the Vulnerability (New) dashboard, and moved to the top of the Compliance menu.
+
+## Completed
+- Attach Rules drawer: Benchmark + Assessment Type columns (Profile and Severity still fit).
+- Compliance Dashboard: 4 KPIs, Compliance Trend, Rule Assessment Results, Failed by Severity, Top 10 Failed Rules, Top 10 Endpoints;
+  every click goes where the spec says. Verified in a headless browser, no page errors, typecheck clean.
+- Layout fixes: title padding, KPI size, card borders, readable axis text, table text aligned with titles.
+- Dashboard clicks now land on a filtered listing (drill hand-off bug fixed).
+- Dashboard is first in the Compliance flyout.
+
+## In progress
+Nothing mid-flight.
+
+## Next steps
+- Ask Zeni: does this go into Compliance v2 (versions page) or a new version? It is published live on main.
+- Ask Zeni: keep Enable = Enabled on the Compliant / Non-Compliant drills, or Compliance Result only?
+- Rename Create Audit "Policy Details / Policy Name" to "Audit…"? (still open from earlier).
+
+## Decisions made
+- KPI drills add Enable = Enabled so the listing count equals the card.
+- Axis colour is an opt-in on ChartTile (`chart.axisColor`) so no other dashboard changes.
+
+## Gotchas & notes
+- Git Bash heredocs choke on some JSX/regex text — write scripts with the Write tool and run them with node.
+- The Attach Rules button in the benchmark V2 explorer is an icon; tests reach it through the right-click menu.
+
+---
+
 # Handoff — 2026-12-02 (later): CVE KPIs final, dashboard tweaks
 
 - Detected CVEs KPIs: Doc + B10 final; one-line P0/P1 without dots; footed card layout; waffle hover fixed. Dashboard switches removed from CVEs/Endpoints listings and header.
