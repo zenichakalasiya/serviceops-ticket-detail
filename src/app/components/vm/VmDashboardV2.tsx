@@ -42,7 +42,7 @@ import {
 import type { Prio } from './vmData';
 import { setVmDrill } from './vmFilterAttrs';
 import { useVmDeployments } from './vmDeployStore';
-import { cveFixPath, FIX_PATHS } from './vmData';
+import { cveFixPath, FIX_PATHS, vmSoftware } from './vmData';
 
 (echarts as any).use([CanvasRenderer, BarChart, GaugeChart, ScatterChart, TreemapChart, GridComponent, MarkLineComponent, TooltipComponent]);
 
@@ -120,7 +120,24 @@ function EChart({ option, height, onClick }: { option: any; height: number; onCl
     const ro = new ResizeObserver(() => { if (!i.isDisposed()) i.resize(); }); ro.observe(el.current!);
     return () => { ro.disconnect(); i.dispose(); };
   }, []);
-  useEffect(() => { inst.current?.setOption(option, true); }, [option]);
+  useEffect(() => {
+    const i = inst.current; if (!i) return;
+    i.setOption(option, true);
+    if (option?.series?.[0]?.type !== 'treemap') return;
+    /* centre each label in its block (Zeni, 2 Dec 2026): ECharts sizes a treemap label to the whole block and draws the
+     * text at its TOP, so once the blocks are laid out each label gets a top padding of half the spare height. */
+    const centre = () => {
+      i.getZr().storage.getDisplayList().forEach((el: any) => {
+        const t = el.getTextContent?.(); if (!t || !el.shape || el.shape.height == null) return;
+        const lines = String(t.style.text ?? '').split('\n').length, lineH = 17;
+        const top = Math.max(0, Math.round((el.shape.height - lines * lineH) / 2));
+        const pad = t.style.padding as number[] | undefined;
+        if (!pad || pad[0] !== top) { t.setStyle({ padding: [top, 4, 0, 4] }); }
+      });
+    };
+    i.on('finished', centre);
+    return () => { if (!i.isDisposed()) i.off('finished', centre); };
+  }, [option]);
   return <div ref={el} style={{ height, width: '100%' }} />;
 }
 
@@ -173,7 +190,9 @@ export function VmDashboardV2({ onNavigate }: { onNavigate?: (page: string) => v
     const manual = VM_FIXES.filter((f) => f.kind === 'upgrade');
     /* Most Vulnerable Software (Zeni, 1 Dec 2026): each program's CVEs and the endpoints it is on */
     const swMap = new Map<string, { cves: Set<string>; eps: Set<string> }>();
-    for (const c of C) for (const h of c.hits) { const r = swMap.get(h.component) ?? { cves: new Set<string>(), eps: new Set<string>() }; r.cves.add(c.id); r.eps.add(h.endpointId); swMap.set(h.component, r); }
+    /* software only — no operating systems (Zeni, 2 Dec 2026) */
+    const isOs = (h: { softwareId: string }) => /^(os|operating system)$/i.test((vmSoftware(h.softwareId)?.type ?? '').trim());
+    for (const c of C) for (const h of c.hits) { if (isOs(h)) continue; const r = swMap.get(h.component) ?? { cves: new Set<string>(), eps: new Set<string>() }; r.cves.add(c.id); r.eps.add(h.endpointId); swMap.set(h.component, r); }
     const swTop = [...swMap.entries()].map(([name, r]) => ({ name, cves: r.cves.size, eps: r.eps.size })).sort((a, b) => b.cves - a.cves || b.eps - a.eps).slice(0, 20);
     /* Vulnerability Age Matrix: how long each CVE has been public (rows) × priority (columns) */
     const AGE_ROWS = [...PUB_AGE_BANDS, 'Unknown'];
@@ -187,7 +206,7 @@ export function VmDashboardV2({ onNavigate }: { onNavigate?: (page: string) => v
       exploitedCleared: new Set(VM_PATCHES.flatMap((f) => f.exploited)).size,
       urgentNoFix: noFix.filter((c) => ['P0', 'P1', 'P2'].includes(c.priority)).length,
       age: PUB_AGE_BANDS.map((b) => wild.filter((c) => pubAge(c) === b).length),
-      type: ['OS', 'Software', 'OS and software'].map((x) => C.filter((c) => c.type === x).length),
+      type: ['OS', 'Software'].map((x) => C.filter((c) => c.type === x).length),
       os: ['Windows', 'Linux', 'macOS'].map((x) => E.filter((e) => osOf(e) === x).length),
     };
   }, []);
@@ -237,7 +256,7 @@ export function VmDashboardV2({ onNavigate }: { onNavigate?: (page: string) => v
         data: days.map((day) => (run += d.perDayKey.get(day)?.[x.k] ?? 0)) }; }),
     };
   }, [rangeDays, rangeEnd, shown.join(), t.ink]);
-  const typeDonut = { kind: 'donut', labels: ['OS', 'Software', 'OS and software'], series: [{ name: 'CVEs', values: d.type }], colors: { OS: 'var(--blue-50,#3D8BD0)', Software: '#7C4DDB', 'OS and software': '#0E8FA0' } };
+  const typeDonut = { kind: 'donut', labels: ['OS', 'Software'], series: [{ name: 'CVEs', values: d.type }], colors: { OS: 'var(--blue-50,#3D8BD0)', Software: '#7C4DDB' } }; /* no "OS and software" (Zeni, 2 Dec 2026) */
   const osDonut = { kind: 'donut', labels: ['Windows', 'Linux', 'macOS'], series: [{ name: 'Endpoints', values: d.os }], colors: { Windows: 'var(--blue-50,#3D8BD0)', Linux: 'var(--yellow-60,#F59E0B)', macOS: 'var(--detail-text-muted,#64748B)' } };
 
   const epRisk = useMemo(() => {

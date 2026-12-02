@@ -133,7 +133,7 @@ export function StatsCardsRow({
                   : 'border-[color:var(--widget-border-color,#E5E7EB)] bg-[color:var(--page-background-color,#fff)]'
               } ${clickable(c) ? 'cursor-pointer hover:border-[color:var(--border-color-hover,#C9D4E0)] hover:shadow-sm' : ''}`}
             >
-              <div className={c.body ? `min-w-0 flex-1 ${c.top ? 'self-start' : ''}` : undefined}>
+              <div className={c.body ? `min-w-0 flex-1 ${c.top ? 'flex flex-col self-stretch' : ''}` : undefined}>
                 <div className={label}>{c.label}</div>
                 {c.body ?? (
                   <>

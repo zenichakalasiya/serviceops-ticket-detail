@@ -3978,6 +3978,8 @@ at `http://10.20.40.92:8088` (key in `scripts/build-vm-data.mjs`) with OUR compo
     endpoint CVE drawer (Vulnerability details, Mitigations); Patch/Software details use the same look inline. The
     software drawer's vulnerability list has no Actions column (row click opens details).
   - **Dashboard: V2 only (2 Dec 2026)** — the V1 | V2 pill on `#/vm-dashboard` is gone (`ver` is a constant in VmDashboardPage; V1 stays built, unreached).
+  - **Detected CVEs KPIs FINAL = Doc set + B10 (2 Dec 2026, Zeni)** — `FINAL_KPI` in vmCveUi.ts (null brings the KPI set / look pills back). Every KPI card: title on top, data at the card foot (`StatCard.top` now = flex column, body `mt-auto pt-4`), equal top/bottom padding. Critical figures read "P0 5 · P1 97" on one line, NO dots, dotted underline on hover. B12 waffle: 11px squares, Radix tooltip per square (pointer-events-none, sideOffset 8), hovered slice lit / others faded. Exploited-in-the-wild card shows only >90 days. Dashboard V1/V2/V3 pills and the Dashboard | List switch on the CVEs and Endpoints listings are removed (both open on the list).
+  - **VM Dashboard V2 software map** = software only (no OS), labels centred via a post-layout padding pass in `EChart` (treemap text is top-pinned by ECharts); Vulnerability Type donut = OS · Software only.
 - Not built from the reference: Scan Now, running a fix on the local computer (the link is view-only), History tab, Central server page.
 - Open with Zeni: "redirect to the listing page of that ID" was read as "open that record's page";   sidebar name/placement; module version: "Vulnerability (New)" v1 at a67a70c (1 Dec 2026).
 

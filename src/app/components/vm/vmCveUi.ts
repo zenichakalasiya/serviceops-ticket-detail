@@ -96,7 +96,10 @@ export const VM_KPI_UIS = VM_KPI_ALL.filter((u) => KPI_OFFERED.includes(u.id));
 export const VM_KPI_REJECTED: VmKpiUi[] = ['c', 'e'];
 const KPI_KEY = 'vmCveKpiUi';
 const KPI_EVENT = 'vm-cve-kpi-ui';
+/** FINAL (Zeni, 2 Dec 2026): Doc set + B10. Set to null to bring the KPI pills back. */
+export const FINAL_KPI: VmKpiUi | null = 'b10';
 export function readVmKpiUi(): VmKpiUi {
+  if (FINAL_KPI) return FINAL_KPI;
   try { const v = localStorage.getItem(KPI_KEY) as VmKpiUi | null; return v && KPI_OFFERED.includes(v) ? v : 'b9'; } catch { return 'b9'; }
 }
 export function setVmKpiUi(v: VmKpiUi) {
@@ -122,7 +125,7 @@ export function useVmKpiUi(): VmKpiUi {
  */
 export type VmKpiSet = 'doc' | 'split';
 const SET_KEY = 'vmCveKpiSet', SET_EVENT = 'vm-cve-kpi-set';
-export const readVmKpiSet = (): VmKpiSet => { try { return localStorage.getItem(SET_KEY) === 'split' ? 'split' : 'doc'; } catch { return 'doc'; } };
+export const readVmKpiSet = (): VmKpiSet => { if (FINAL_KPI) return 'doc'; try { return localStorage.getItem(SET_KEY) === 'split' ? 'split' : 'doc'; } catch { return 'doc'; } };
 export function setVmKpiSet(v: VmKpiSet) { try { localStorage.setItem(SET_KEY, v); } catch { /* private mode */ } window.dispatchEvent(new Event(SET_EVENT)); }
 export function useVmKpiSet(): VmKpiSet {
   const [v, setV] = useState(readVmKpiSet);

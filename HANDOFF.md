@@ -1,3 +1,12 @@
+# Handoff — 2026-12-02 (later): CVE KPIs final, dashboard tweaks
+
+- Detected CVEs KPIs: Doc + B10 final; one-line P0/P1 without dots; footed card layout; waffle hover fixed. Dashboard switches removed from CVEs/Endpoints listings and header.
+- VM dashboard: software map software-only + centred labels; Vulnerability Type without "OS and software".
+- Over Time chart: options page https://claude.ai/artifact/DEKsMBokzsBSyUfhRNJMNw (found vs closed · weekly waterfall · backlog + in/out strip). **Awaiting Zeni's pick** before building it on the dashboard.
+- Open: Vulnerabilities listing V1 | V2 pill kept (ask if it should go); versions page not touched.
+
+---
+
 # Handoff — 2 Dec 2026
 
 ## What this session did

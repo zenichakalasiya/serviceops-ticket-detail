@@ -14,7 +14,7 @@ import { setRelease, useFormRuleRelease } from './formRuleRelease';
 import { setComplianceRuleUi, useComplianceRuleUi } from './complianceRuleUi';
 import { setLifecycleSyncUi, useLifecycleSyncUi } from './lifecycleSyncUi';
 import { setUncheckedRuleUi, useUncheckedRuleUi } from './complianceUncheckedRuleUi';
-import { setVmCveUi, setVmEpColUi, setVmEpUi, setVmFunnelUi, setVmKpiUi, setVmKpiSet, useVmKpiSet, useVmCveUi, useVmEpColUi, useVmEpUi, useVmFunnelUi, useVmKpiUi, VM_CVE_UIS, VM_EPCOL_UIS, VM_EP_UIS, VM_FUNNEL_UIS, VM_KPI_UIS } from './vm/vmCveUi';
+import { setVmCveUi, setVmEpColUi, setVmEpUi, setVmFunnelUi, setVmKpiUi, setVmKpiSet, useVmKpiSet, useVmCveUi, useVmEpColUi, useVmEpUi, useVmFunnelUi, useVmKpiUi, VM_CVE_UIS, VM_EPCOL_UIS, VM_EP_UIS, VM_FUNNEL_UIS, VM_KPI_UIS, FINAL_KPI } from './vm/vmCveUi';
 import { BUILDERS, setFormStudioUi, useFormStudioUi } from './formStudioUi';
 import { formModuleBySlug } from './formStudioData';
 import { DEPLOY_POLICY_UI_TIPS, setDeployPolicyUi, useDeployPolicyUi } from './deploymentPolicyUi';
@@ -275,7 +275,7 @@ function VmEpUiSwitch() {
     window.addEventListener('hashchange', on);
     return () => window.removeEventListener('hashchange', on);
   }, []);
-  if (!hash.startsWith('#/vm-endpoints')) return null;
+  if (true || !hash.startsWith('#/vm-endpoints')) return null; /* dashboard options removed (Zeni, 2 Dec 2026) */
   return (
     <div className="flex items-center gap-2">
       <span className="text-[11px] font-medium text-[color:var(--detail-text-muted,#7B8FA5)]">Dashboard</span>
@@ -303,11 +303,11 @@ function VmCveUiSwitch() {
   const cap = 'text-[11px] font-medium text-[color:var(--detail-text-muted,#7B8FA5)]';
   return (
     <div className="flex items-center gap-2">
-      <span className={cap}>Dashboard</span>
+      {false && <><span className={cap}>Dashboard</span>
       <div className="pill-track" title="Detected CVEs dashboard options">
         {VM_CVE_UIS.map((u) => <button key={u.id} type="button" title={`${u.name}: ${u.tip}`} aria-pressed={v === u.id} onClick={() => setVmCveUi(u.id)}>{u.id.toUpperCase()}</button>)}
-      </div>
-      <span className={`${cap} ml-1`}>KPI set</span>
+      </div></>}
+      {!FINAL_KPI && <><span className={cap}>KPI set</span>
       <div className="pill-track" title="Which KPI cards: the doc's five, or the earlier split cards">
         <button type="button" title="The five cards from the doc" aria-pressed={ks === 'doc'} onClick={() => setVmKpiSet('doc')}>Doc</button>
         <button type="button" title="The earlier cards, each split by its own filter" aria-pressed={ks === 'split'} onClick={() => setVmKpiSet('split')}>Split</button>
@@ -315,7 +315,7 @@ function VmCveUiSwitch() {
       <span className={`${cap} ml-1`}>KPI</span>
       <div className="pill-track" title="KPI strip looks">
         {VM_KPI_UIS.map((u) => <button key={u.id} type="button" title={`${u.name}: ${u.tip}`} aria-pressed={k === u.id} onClick={() => setVmKpiUi(u.id)}>{u.id.toUpperCase()}</button>)}
-      </div>
+      </div></>}
       {/* Endpoints col E1–E4 is retired: every clickable count now uses NumLink (Zeni, 30 Nov 2026) */}
       {false && <><span className={`${cap} ml-1`}>Endpoints col</span>
       <div className="pill-track" title="Impacted Endpoints column: how the count reads as clickable">

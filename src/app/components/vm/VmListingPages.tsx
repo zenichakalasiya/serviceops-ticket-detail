@@ -102,7 +102,7 @@ export function VmEndpointsPage({ onNavigate }: { onNavigate?: (page: string) =>
   }
   return (
     <AssetRegisterPage
-      key={JSON.stringify(drill ?? [])} titleExtra={switcher}
+      key={JSON.stringify(drill ?? [])} 
       activePage="vm-endpoints" stackModule="vm-endpoints" viewsStore="vm-endpoint" noun="endpoint" moduleCols="vm-endpoint"
       defaultViewName="All Endpoints" footerNoun="endpoints" rows={rows} recordOf={() => null} initialFilters={drill}
       filterAttrs={VM_ENDPOINT_FILTER_ATTRS} quickFilters={VM_ENDPOINT_QUICK_FILTERS}
@@ -170,7 +170,17 @@ function LeadKpi({ g, look, onPick }: { g: Group; look: VmKpiUi; onPick: Pick })
   const sum = live.reduce((n, b) => n + share(b, g.blocks), 0) || 1;
   /* every slice in its own colour; the non-critical ones faded so the eye lands on the critical ones */
   const fade = (b: Block) => (b.hot ? 1 : hov === b ? 0.8 : 0.32);
-  const figs = (
+  const figs = true ? (
+    /* B12 (Zeni, 2 Dec 2026): each critical figure reads "● P0  5" on one line — label first, count beside it */
+    <div className="flex min-w-0 items-center gap-4">
+      {(g.crit ?? []).map((k) => (
+        <button key={k.label} type="button" disabled={!k.n} title={k.tip ?? `Show these ${k.n.toLocaleString()} CVEs`} onClick={go(k.rules)} {...stop} className="group flex items-center gap-1 text-left disabled:cursor-default disabled:opacity-60">
+          <span className="mr-0.5 whitespace-nowrap text-[12px] font-medium text-[color:var(--detail-text-secondary,#64748B)] group-enabled:group-hover:text-[color:var(--detail-accent,#3D8BD0)]">{k.label}</span>
+          <b className="text-[14px] font-semibold leading-5 tabular-nums decoration-dotted underline-offset-[3px] group-enabled:group-hover:underline" style={{ color: k.fg ?? 'var(--page-text-color,#1E293B)' }}>{k.n.toLocaleString()}</b>
+        </button>
+      ))}
+    </div>
+  ) : (
     <div className="flex min-w-0 items-end gap-5">
       {(g.crit ?? []).map((k) => (
         <button key={k.label} type="button" disabled={!k.n} title={k.tip ?? `Show these ${k.n.toLocaleString()} CVEs`} onClick={go(k.rules)} {...stop} className="group text-left disabled:cursor-default disabled:opacity-60">
@@ -182,7 +192,7 @@ function LeadKpi({ g, look, onPick }: { g: Group; look: VmKpiUi; onPick: Pick })
   );
   const ofTotal = (
     <button type="button" title={g.hint} onClick={go(g.filter ?? [])} {...stop} className="group mt-1.5 block whitespace-nowrap text-left text-[11.5px] leading-4 text-[color:var(--detail-text-muted,#7B8FA5)]">
-      of <span className="font-medium tabular-nums text-[color:var(--detail-text,#364658)] group-hover:text-[color:var(--page-link-color,#3D8BD0)] group-hover:underline">{g.value.toLocaleString()}</span> total
+      of <span className="font-medium tabular-nums text-[color:var(--detail-text,#364658)] decoration-dotted underline-offset-[3px] group-hover:underline">{g.value.toLocaleString()}</span> total
     </button>
   );
   /* centre / caption of the chart: the hovered slice, else how much of the total is critical */
@@ -219,7 +229,7 @@ function LeadKpi({ g, look, onPick }: { g: Group; look: VmKpiUi; onPick: Pick })
     const merged = mergeRules((g.crit ?? []).filter((k) => k.n).map((k) => k.rules));
     const lead = g.crit?.[0];
     return (
-      <div className="mt-1.5 flex h-[64px] flex-col justify-center">
+      <div className="flex flex-col">
         <div className="flex items-baseline justify-between gap-3">
           <button type="button" disabled={!critN} title={`Show the ${critN.toLocaleString()} critical CVEs`} onClick={go(merged)} {...stop} className="group flex items-baseline gap-1.5 text-left disabled:cursor-default">
             <b className="text-[22px] font-semibold leading-7 tabular-nums" style={{ color: lead?.fg ?? 'var(--page-text-color,#1E293B)' }}>{critN.toLocaleString()}</b>
@@ -243,7 +253,7 @@ function LeadKpi({ g, look, onPick }: { g: Group; look: VmKpiUi; onPick: Pick })
   /* B13: the critical figures in a tinted panel on the left; the total and a bar of every slice on the right */
   if (look === 'b13') {
     return (
-      <div className="mt-1.5 flex h-[64px] items-stretch gap-3">
+      <div className="flex items-stretch gap-3">
         <div className="flex flex-shrink-0 items-center rounded-md bg-[color:var(--detail-tag-danger-bg,#FEF3F2)] px-3">{figs}</div>
         <div className="flex min-w-0 flex-1 flex-col justify-center">
           <div className="mb-1.5 flex items-baseline justify-between gap-2">
@@ -286,12 +296,27 @@ function LeadKpi({ g, look, onPick }: { g: Group; look: VmKpiUi; onPick: Pick })
     for (const a of [...alloc].sort((x, y) => y.r - x.r)) { if (used >= N) break; a.k++; used++; }
     while (used > N) { const big = alloc.reduce((m, a) => (a.k > m.k ? a : m)); big.k--; used--; }
     const cells = alloc.flatMap((a) => Array.from({ length: a.k }, () => a.b));
+    /* hover (Zeni, 2 Dec 2026): the hovered slice's squares stay full and lift, every other square fades back,
+       and a tooltip names the slice with its count and share of the total */
+    const wOp = (b: Block) => (hov ? (hov === b ? 1 : 0.18) : fade(b));
+    const pct = (n: number) => { const p = (n / tot) * 100; return p < 1 ? `${p.toFixed(1)}%` : `${Math.round(p)}%`; };
     chart = (
-      <div className="flex flex-col items-end">
-        <div className="mb-1 h-[12px]">{hov && <span className="text-[10.5px] leading-3 text-[color:var(--detail-text-muted,#7B8FA5)]"><b className="font-semibold tabular-nums text-[color:var(--detail-text,#364658)]">{hov.n.toLocaleString()}</b> {hov.label}</span>}</div>
-        <div className="grid grid-flow-col grid-rows-4 gap-[2px]">
-          {cells.map((b, i) => <button key={i} {...sliceProps(b)} tabIndex={cells.indexOf(b) === i ? 0 : -1} style={{ backgroundColor: b.c, opacity: fade(b) }} className="size-[7px] rounded-[1.5px] transition-opacity" />)}
-        </div>
+      <div className="grid grid-flow-col grid-rows-4 gap-[3px]" onMouseLeave={() => setHov(null)}>
+        {cells.map((b, i) => (
+          <Tooltip key={i} delayDuration={0}>
+            <TooltipTrigger asChild>
+              <button {...sliceProps(b)} onMouseLeave={undefined} tabIndex={cells.indexOf(b) === i ? 0 : -1}
+                style={{ backgroundColor: b.c, opacity: wOp(b), transform: hov === b ? 'scale(1.18)' : undefined, boxShadow: hov === b ? '0 0 0 1px var(--page-background-color,#fff)' : undefined }}
+                className="size-[11px] rounded-[2.5px] transition-[opacity,transform] duration-150" />
+            </TooltipTrigger>
+            <TooltipContent side="top" sideOffset={8} className="pointer-events-none text-wrap">
+              <span className="flex flex-col gap-0.5 py-0.5">
+                <span className="flex items-center gap-1.5"><span className="size-2 rounded-full" style={{ backgroundColor: b.c }} /><b className="font-semibold">{b.label}</b><span className="tabular-nums">{b.n.toLocaleString()} CVEs</span></span>
+                <span className="text-[11px] opacity-80">{pct(b.n)} of {g.value.toLocaleString()} · click to filter</span>
+              </span>
+            </TooltipContent>
+          </Tooltip>
+        ))}
       </div>
     );
   } else if (look === 'b9') {
@@ -329,7 +354,8 @@ function LeadKpi({ g, look, onPick }: { g: Group; look: VmKpiUi; onPick: Pick })
     );
   }
   return (
-    <div className="mt-1.5 flex h-[64px] items-center justify-between gap-3">
+    /* B12 sits at the card FOOT (Zeni, 2 Dec 2026): title on top, data at the bottom, equal padding top and bottom */
+    <div className="flex items-end justify-between gap-3">
       <div className="min-w-0">{figs}{ofTotal}</div>
       <div className="flex-shrink-0">{chart}</div>
     </div>
@@ -403,7 +429,7 @@ function KpiBody({ g, look, onPick }: { g: Group; look: VmKpiUi; onPick: Pick })
       : `min-w-[58px] rounded-md px-2.5 py-1 text-center transition-shadow enabled:hover:shadow-[0_0_0_1.5px_var(--detail-accent,#3D8BD0)] ${look === 'b6' ? 'border border-[color:var(--detail-border,#E2E8F0)] bg-[color:var(--page-background-color,#fff)]' : ''}`;
     return (
       <div className={`flex items-end ${look === 'b4' || lead ? 'divide-x divide-[color:var(--detail-border,#E5E7EB)]' : 'gap-1.5'}`}>
-        {list.map((k) => figBtn(k, cls, <><b className="block text-[15px] font-semibold leading-5 tabular-nums" style={{ color: k.fg ?? 'var(--page-text-color,#1E293B)' }}>{k.n.toLocaleString()}</b><span className="block whitespace-nowrap text-[10.5px] leading-[14px] text-[color:var(--detail-text-secondary,#64748B)] group-enabled:group-hover:text-[color:var(--detail-accent,#3D8BD0)]">{k.label}</span></>, look === 'b5' ? { backgroundColor: k.bg ?? 'var(--detail-segment-active-bg,#F1F5F9)' } : undefined))}
+        {list.map((k) => figBtn(k, cls, <span className="flex items-center gap-1 whitespace-nowrap"><span className="mr-0.5 text-[12px] font-medium text-[color:var(--detail-text-secondary,#64748B)] group-enabled:group-hover:text-[color:var(--detail-accent,#3D8BD0)]">{k.label}</span><b className="text-[14px] font-semibold leading-5 tabular-nums decoration-dotted underline-offset-[3px] group-enabled:group-hover:underline" style={{ color: k.fg ?? 'var(--page-text-color,#1E293B)' }}>{k.n.toLocaleString()}</b></span>, look === 'b5' ? { backgroundColor: k.bg ?? 'var(--detail-segment-active-bg,#F1F5F9)' } : undefined))}
       </div>
     );
   };
@@ -412,9 +438,9 @@ function KpiBody({ g, look, onPick }: { g: Group; look: VmKpiUi; onPick: Pick })
     return (
       <>
         {numRow(
-          <div className="mt-1 flex items-baseline gap-1.5">
+          <div className="mt-1 flex min-w-0 items-baseline gap-1.5 whitespace-nowrap">
             <span className="text-[22px] font-semibold leading-7 tabular-nums text-[color:var(--page-text-color,#1E293B)]">{f.done.toLocaleString()}</span>
-            <span className="text-[12.5px] tabular-nums text-[color:var(--detail-text-muted,#7B8FA5)]">of {f.all.toLocaleString()}</span>
+            <span className="whitespace-nowrap text-[12.5px] tabular-nums text-[color:var(--detail-text-muted,#7B8FA5)]">of {f.all.toLocaleString()}</span>
           </div>,
           /* B4–B6: "with no fix" is the figure beside the total, so the card ends at its bar like the others */
           beside ? figs([{ label: 'with no fix', n: none, rules: g.filter ?? [], tip: `Show the ${none.toLocaleString()} CVEs with no fix`, bg: 'var(--detail-tag-warning-bg,#FFFAEB)', fg: 'var(--detail-tag-warning-text,#B45309)' }]) : undefined,
@@ -598,7 +624,6 @@ const cveGroups = (rows: Ticket[], set: VmKpiSet): Group[] => {
     { label: 'Exploited in the Wild, by Time Public', value: wild.length, hint: 'Show the CVEs being exploited', filter: [r1('x_wild', 'Yes')],
       crit: [
         { label: '>90 days', n: wild.filter((t) => has(t, 'x_pubAge', PUB_AGE_BANDS[0])).length, rules: [r1('x_wild', 'Yes'), r1('x_pubAge', PUB_AGE_BANDS[0])], tip: 'Exploited, and public for more than 90 days', bg: 'var(--detail-tag-danger-bg,#FEE4E2)', fg: 'var(--detail-tag-danger-text,#912018)', dot: RED[0][2] },
-        { label: '30–90 days', n: wild.filter((t) => has(t, 'x_pubAge', PUB_AGE_BANDS[1]) || has(t, 'x_pubAge', PUB_AGE_BANDS[2])).length, rules: [r1('x_wild', 'Yes'), r1('x_pubAge', PUB_AGE_BANDS[1], PUB_AGE_BANDS[2])], tip: 'Exploited, and public for 30 to 90 days', bg: 'var(--detail-tag-danger-bg,#FEF3F2)', fg: 'var(--detail-tag-danger-text,#B42318)', dot: RED[1][2] },
       ],
       blocks: PUB_AGE_BANDS.map((b, i) => ({ label: ['>90d', '60–90d', '30–60d', '<30d'][i], n: wild.filter((t) => has(t, 'x_pubAge', b)).length, bg: RED[i][0], fg: RED[i][1], c: RED[i][2], rules: [r1('x_wild', 'Yes'), r1('x_pubAge', b)], tip: `Exploited, and public for ${b.toLowerCase()}`, hot: i < 3 })) },
     { label: 'Zero-days', value: zd, hint: 'Show the zero-days', filter: [r1('x_zd', 'Yes')],
@@ -624,8 +649,10 @@ const cveCards = (rows: Ticket[], onPick: Pick, look: VmKpiUi, set: VmKpiSet = '
   if (look === 'e') return [{ label: 'Detected vulnerabilities at a glance', value: '', sub: '', static: true, body: <KpiStrip groups={groups} onPick={onPick} /> }];
   return groups.map((g) => (set === 'doc' && !g.blocks.length && !g.fix
     /* the doc's plain cards are drawn EXACTLY like the Endpoints listing's KPIs: number in its colour, grey line under it */
-    ? { label: g.label, value: g.value.toLocaleString(), sub: g.note ?? '', valueColor: g.color, hint: g.hint, filter: g.filter }
-    : { label: g.fix ? 'Fixes Available' : g.label, value: g.value, sub: '', hint: g.hint, filter: g.filter, top: look !== 'd' && look !== 'a', body: <KpiBody g={g} look={look} onPick={onPick} /> }));
+    ? { label: g.label, value: g.value.toLocaleString(), sub: g.note ?? '', valueColor: g.color, hint: g.hint, filter: g.filter, top: true,
+        /* title on top, 12px to the number, the line under it (Zeni, 2 Dec 2026) */
+        body: <div className="mt-auto pt-4"><div className="text-[22px] font-semibold leading-7 tabular-nums text-[color:var(--page-text-color,#1E293B)]" style={g.color ? { color: g.color } : undefined}>{g.value.toLocaleString()}</div><div className="mt-1 whitespace-nowrap text-[11px] leading-[1.3] text-[color:var(--detail-text-faint,#94A3B8)]">{g.note}</div></div> }
+    : { label: g.fix ? 'Fixes Available' : g.label, value: g.value, sub: '', hint: g.hint, filter: g.filter, top: look !== 'd' && look !== 'a', body: <div className="mt-auto pt-4 [&>*:first-child]:mt-0"><KpiBody g={g} look={look} onPick={onPick} /></div> }));
 
 };
 
@@ -691,7 +718,7 @@ export function VmCvesPage({ onNavigate }: { onNavigate?: (page: string) => void
       activePage="vm-cves" stackModule="vm-cves" viewsStore="vm-cve" noun="CVE" moduleCols="vm-cve"
       defaultViewName="Detected Vulnerabilities" footerNoun="CVEs" rows={rows} recordOf={() => null} initialFilters={drill}
       filterAttrs={VM_CVE_FILTER_ATTRS} quickFilters={VM_CVE_QUICK_FILTERS}
-      layouts={['list-kpi']} buildCards={() => cards} titleExtra={switcher}
+      layouts={['list-kpi']} buildCards={() => cards} 
       searchFields={['x_software', 'x_prio', 'x_severity']}
       /* tick CVEs → Take Action › Add exception (Zeni, 1 Dec 2026) */
       bulkMenu bulkActions={[{ label: 'Add exception', icon: <ShieldOff size={15} />, onClick: (ids) => setExcFor(ids) }]}
