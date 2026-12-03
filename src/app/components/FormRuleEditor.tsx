@@ -1848,12 +1848,6 @@ export function FormRuleEditor({ rule, rules, fields, onCancel, onSave, onOpenRu
         </button>
         <div className="flex min-w-0 flex-col gap-0.5">
           <h1 className="truncate text-[16px] font-medium text-[color:var(--detail-text,#364658)]">{version === 'P' && draft.name.trim() && introDone ? draft.name : rule ? 'Edit Rule' : 'Add Rule'}</h1>
-          <p className="flex items-center gap-1 text-[11px] text-[color:var(--detail-text-muted,#7B8FA5)]">
-            Automate this form - show, hide, require or set fields based on conditions you choose.
-            <button type="button" onClick={() => toast.success('Opening the form rule documentation')} className="inline-flex items-center gap-1 text-[11px] text-[color:var(--page-link-color,#3D8BD0)] underline">
-              Doc <ExternalLink size={12} className="no-underline" />
-            </button>
-          </p>
         </div>
         {/* The page's actions live with its title — no footer bar. The status chip rides with them. */}
         <div className="ml-auto flex flex-shrink-0 items-center gap-2.5">

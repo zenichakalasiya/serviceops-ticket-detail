@@ -35,6 +35,12 @@ interface Move { t: number; from: [number, number]; to: [number, number] }
 interface Slide { ch: number; total: number; defs: string; layers: Layer[]; moves: Move[]; presses: { t: number; at: [number, number] }[]; start: [number, number] }
 
 const stripSvg = (m: string) => m.replace(/^<svg[^>]*>/, '').replace(/<\/svg>$/, '');
+/** The scene paints through the product's colour variables; a file has none. Each var() is resolved against the
+ *  theme that is ON now (Zeni, 2 Dec 2026: the slides follow the theme, like the video), falling back to its hex. */
+const plainHex = (m: string) => {
+  const css = getComputedStyle(document.documentElement);
+  return m.replace(/var\((--[\w-]+),\s*((?:[^()]|\([^()]*\))*)\)/g, (_, name: string, fb: string) => css.getPropertyValue(name).trim() || fb);
+};
 
 function slideModel(ch: number): Slide {
   const frames = FRAMES.filter((f) => f.ch === ch);
@@ -45,7 +51,7 @@ function slideModel(ch: number): Slide {
   let t = 0;
   frames.forEach((f: GFrame, i) => {
     const html = renderToStaticMarkup(<GuideScene f={f} n={i} noCursor />);
-    const inner = stripSvg(html);
+    const inner = stripSvg(plainHex(html));
     const d = /<defs>[\s\S]*?<\/defs>/.exec(inner)?.[0] ?? '';
     if (!defs) defs = d;
     const body = inner.replace(d, '');

@@ -4,7 +4,9 @@ import { toast } from 'sonner';
 import { ConflictArt, RuleCheckArt } from './FormRuleRelatedView';
 import { PLAY_ICON_COLOR, PLAY_ICON_PATH, PlayIcon, NoFieldRulesArt, ReverseActionArt, SimilarRuleArt } from './FormRuleArt';
 import { GUIDE_CHAPTERS } from './FormRuleGuide';
+import { NO_FIELD_RULES_LAYERS, type ArtLayer } from './noFieldRulesArt';
 import { animatedSvg, slideGif, slideLength } from './formRuleGuideExport';
+import { useAppPalette, useAppTheme } from './appTheme';
 
 /**
  * Form Rule illustrations — #/admin/request-form-rules/illustrations (Zeni, 19 Oct 2026).
@@ -27,6 +29,8 @@ type Item = {
   /** The file's size in px, padding included. */
   size: string;
   art: React.ReactNode;
+  /** A flattened drawing: one path per colour, each with its own Copy path (dev handoff). */
+  layers?: ArtLayer[];
 };
 
 const ITEMS: Item[] = [
@@ -34,7 +38,7 @@ const ITEMS: Item[] = [
   { id: 'conflict', name: 'Conflict', usedIn: 'Conflicts popup and the guide’s Conflict example', bg: '#F4F6FA', pad: 0, size: '300 × 112', art: <ConflictArt /> },
   { id: 'similar-rule-example', name: 'Similar rule example', usedIn: 'Form Rules Guide › Similar Rule', bg: '#FFFFFF', pad: 12, size: '464 × 102', art: <SimilarRuleArt /> },
   { id: 'reverse-action-example', name: 'Reverse action example', usedIn: 'Form Rules Guide › Reverse Action', bg: '#FFFFFF', pad: 12, size: '464 × 102', art: <ReverseActionArt /> },
-  { id: 'no-field-rules', name: 'No rules on a field (empty state)', usedIn: 'Form Builder › Show Rules sidebar', bg: '#FFFFFF', pad: 12, size: '220 × 132', art: <NoFieldRulesArt className="block h-auto w-full" /> },
+  { id: 'no-field-rules', name: 'No rules on a field (empty state)', usedIn: 'Form Builder › Show Rules sidebar', bg: '#FFFFFF', pad: 0, size: '220 × 132', art: <NoFieldRulesArt className="block h-auto w-full" />, layers: NO_FIELD_RULES_LAYERS },
 ];
 
 const FONT = "Inter, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif";
@@ -89,13 +93,12 @@ function save(blob: Blob, name: string) {
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 }
 
-async function downloadPng(svg: SVGSVGElement, bg: string, pad: number, name: string) {
+async function downloadPng(svg: SVGSVGElement, bg: string, pad: number, name: string, scale = 2) {
   const { node, w, h } = buildSvg(svg, bg, pad);
   try { await embedInter(node); } catch { /* offline: falls back to a system font */ }
   const url = URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(node)], { type: 'image/svg+xml' }));
   const img = new Image();
   await new Promise<void>((res, rej) => { img.onload = () => res(); img.onerror = () => rej(); img.src = url; });
-  const scale = 2;
   const canvas = document.createElement('canvas');
   canvas.width = w * scale;
   canvas.height = h * scale;
@@ -113,7 +116,7 @@ function IllustrationCard({ item }: { item: Item }) {
   const file = `form-rule-${item.id}`;
 
   const onSvg = () => { const s = svg(); if (s) save(new Blob([buildSvg(s, item.bg, item.pad).markup], { type: 'image/svg+xml' }), `${file}.svg`); };
-  const onPng = () => { const s = svg(); if (s) downloadPng(s, item.bg, item.pad, `${file}@2x.png`).catch(() => toast.error('Could not make the PNG')); };
+  const onPng = (scale: number) => { const s = svg(); if (s) downloadPng(s, item.bg, item.pad, scale === 1 ? `${file}.png` : `${file}@2x.png`, scale).catch(() => toast.error('Could not make the PNG')); };
   const onCopy = async () => {
     const s = svg(); if (!s) return;
     try {
@@ -138,9 +141,36 @@ function IllustrationCard({ item }: { item: Item }) {
         </div>
         <div className="flex flex-shrink-0 items-center gap-2">
           <button type="button" onClick={onSvg} className={BTN}><Download size={14} /> SVG</button>
-          <button type="button" onClick={onPng} className={BTN}><Download size={14} /> PNG @2x</button>
+          {item.layers && <button type="button" onClick={() => onPng(1)} className={BTN}><Download size={14} /> PNG</button>}
+          <button type="button" onClick={() => onPng(2)} className={BTN}><Download size={14} /> PNG @2x</button>
           <button type="button" onClick={onCopy} className={BTN}>{copied ? <Check size={14} className="text-[#16A34A]" /> : <Copy size={14} />} Copy SVG</button>
         </div>
+      </div>
+      {item.layers && <LayerList layers={item.layers} />}
+    </div>
+  );
+}
+
+/** A flattened drawing's layers: one path per colour, each copyable on its own (Zeni, 2 Dec 2026). */
+function LayerList({ layers }: { layers: ArtLayer[] }) {
+  const [copied, setCopied] = useState<string | null>(null);
+  const copy = async (l: ArtLayer) => {
+    try { await navigator.clipboard.writeText(l.d); setCopied(l.id); toast.success(`${l.name}: path copied`); setTimeout(() => setCopied((c) => (c === l.id ? null : c)), 1600); }
+    catch { toast.error('Could not copy — your browser blocked the clipboard'); }
+  };
+  return (
+    <div className="border-t border-[#E5E9F0] px-4 pb-4 pt-3">
+      <div className="mb-2 text-[12px] text-[#64748B]">Flattened: {layers.length} paths, one per colour, outlines only (no strokes, no text). Paint them in this order.</div>
+      <div className="divide-y divide-[#EEF2F6] rounded border border-[#E5E9F0]">
+        {layers.map((l, i) => (
+          <div key={l.id} className="flex items-center gap-3 px-3 py-2">
+            <span className="w-4 text-[11px] tabular-nums text-[#94A3B8]">{i + 1}</span>
+            <span className="size-4 flex-shrink-0 rounded border border-[#DFE5ED]" style={{ background: l.color }} />
+            <span className="min-w-0 flex-1 truncate text-[13px] text-[#364658]">{l.name}</span>
+            <span className="font-mono text-[11px] text-[#7B8FA5]">{l.color}</span>
+            <button type="button" onClick={() => copy(l)} className={`${BTN} h-7 px-2.5`}>{copied === l.id ? <Check size={13} className="text-[#16A34A]" /> : <Copy size={13} />} Copy path</button>
+          </div>
+        ))}
       </div>
     </div>
   );
@@ -214,11 +244,18 @@ function SlideCard({ ch }: { ch: number }) {
   const [gif, setGif] = useState<Blob | null>(null);
   const [busy, setBusy] = useState<number | null>(null);
   const [copied, setCopied] = useState(false);
+  /* The slide follows the product theme, so it is rebuilt (and any GIF made for the old theme dropped) when it changes. */
+  const palette = useAppPalette();
+  const theme = useAppTheme();
   useEffect(() => {
     let live = true; let u = '';
-    animatedSvg(ch).then((m) => { if (!live) return; u = URL.createObjectURL(new Blob([m], { type: 'image/svg+xml' })); setSvg(m); setUrl(u); });
-    return () => { live = false; if (u) URL.revokeObjectURL(u); };
-  }, [ch]);
+    setGif(null);
+    /* next frame: <html> takes the new theme's variables before the slide reads them */
+    const raf = requestAnimationFrame(() => {
+      animatedSvg(ch).then((m) => { if (!live) return; u = URL.createObjectURL(new Blob([m], { type: 'image/svg+xml' })); setSvg(m); setUrl(u); });
+    });
+    return () => { live = false; cancelAnimationFrame(raf); if (u) URL.revokeObjectURL(u); };
+  }, [ch, palette, theme]);
   const onSvg = () => { if (svg) save(new Blob([svg], { type: 'image/svg+xml' }), `${file}.svg`); };
   const onGif = async () => {
     if (gif) { save(gif, `${file}.gif`); return; }
@@ -266,8 +303,8 @@ export function FormRuleIllustrations({ onBack }: { onBack: () => void }) {
           <ArrowLeft size={18} />
         </button>
         <div className="min-w-0">
-          <h1 className="text-[16px] font-semibold text-[#1D2A3E]">Form Rule illustrations</h1>
-          <p className="mt-0.5 text-[12px] text-[#64748B]">The pictures in the rule check popups and the Form Rules Guide. Download them as SVG or PNG, or copy the SVG code.</p>
+          <h1 className="text-[16px] font-semibold text-[#1D2A3E]">Request Form vectors &amp; icons</h1>
+          <p className="mt-0.5 text-[12px] text-[#64748B]">The pictures in the rule check popups, the Form Rules Guide and the Form Builder. Download them as SVG or PNG, or copy the SVG code.</p>
         </div>
       </div>
       <div className="min-h-0 flex-1 overflow-y-auto px-4 pb-6">

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { AlertTriangle, Copy, ExternalLink, Filter, GripVertical, Loader2, Pencil, Plus, Search, Trash2, X } from 'lucide-react';
+import { AlertTriangle, Copy, ExternalLink, Filter, GripVertical, Images, Loader2, Pencil, Plus, Search, Trash2, X } from 'lucide-react';
 import { toast } from 'sonner';
 import { Tooltip, TooltipContent, TooltipTrigger } from './ui/tooltip';
 import { DEFAULT_FORM_FIELDS, EVENT_OPTIONS, SEED_RULES, holdsValue, uid } from './formRuleData';
@@ -256,6 +256,16 @@ export function AdminRequestFormModule({ tab, onTab, onEditor, openRuleId }: {
           </button>
         </p>
         </div>
+        {/* Vectors & icons gallery, for the dev handoff (Zeni, 2 Dec 2026) — the same page the rule editor opens. */}
+        <Tooltip>
+          <TooltipTrigger asChild>
+            <button type="button" onClick={openIllus} aria-label="Vectors and icons"
+              className="flex size-8 flex-shrink-0 items-center justify-center rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text-muted,#7B8FA5)] transition-colors hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] hover:text-[color:var(--detail-text,#364658)]">
+              <Images size={15} />
+            </button>
+          </TooltipTrigger>
+          <TooltipContent side="bottom">Vectors &amp; icons — SVG, PNG, copy SVG / path</TooltipContent>
+        </Tooltip>
         <div ref={setToolbarSlot} className="flex-shrink-0" />
       </div>
 

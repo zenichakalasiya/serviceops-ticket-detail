@@ -9,47 +9,21 @@
  * box width on the illustrations page.
  */
 
+import { NO_FIELD_RULES_H, NO_FIELD_RULES_LAYERS, NO_FIELD_RULES_W } from './noFieldRulesArt';
+
 const LABEL = '#94A3B8';
 
 /**
  * "No rules on this field" — the Form Builder's rules sidebar empty state (Zeni, 2 Dec 2026).
- * A form field with two dashed lines branching to EMPTY rule slots (If / Then): the field is ready,
- * nothing checks or changes it yet. Thin 1px lines, product greys, one blue joint.
+ * A form field with two dashed lines branching to EMPTY rule slots (If / Then). FLATTENED for the dev
+ * handoff: one filled path per colour (noFieldRulesArt.ts), so each layer copies as a single path.
  * `themed` paints through the product's colour variables (the sidebar, so Dark mode reads); without it
  * every colour is a plain hex, which is what the illustrations page downloads.
  */
 export function NoFieldRulesArt({ className = 'block h-auto w-[220px]', themed = false }: { className?: string; themed?: boolean }) {
-  const c = (v: string, hex: string) => (themed ? `var(${v},${hex})` : hex);
-  const card = c('--page-background-color', '#FFFFFF');
-  const line = c('--detail-border', '#DFE5ED');
-  const soft = themed ? 'color-mix(in srgb, var(--detail-text-muted,#7B8FA5) 45%, transparent)' : '#CBD5E1';
-  const fill = c('--detail-surface', '#F8FAFC');
-  const bar = c('--detail-pill-bg', '#E2E8F0');
-  const word = c('--detail-text-muted', '#7B8FA5');
-  const blue = c('--detail-accent', '#3D8BD0');
   return (
-    <svg viewBox="0 0 220 132" className={className} fill="none" aria-hidden="true">
-      <ellipse cx="110" cy="122" rx="92" ry="6" style={{ fill: c('--detail-surface', '#F1F4F8') }} />
-      {/* the field */}
-      <rect x="12.5" y="40.5" width="98" height="54" rx="6" style={{ fill: card, stroke: line }} />
-      <rect x="24" y="52" width="38" height="5" rx="2.5" style={{ fill: soft }} />
-      <rect x="66" y="52" width="4" height="5" rx="2" fill="#F5A3A3" />
-      <rect x="24.5" y="63.5" width="74" height="19" rx="3" style={{ fill, stroke: soft }} />
-      <rect x="30" y="71" width="30" height="4" rx="2" style={{ fill: bar }} />
-      <path d="M87 71l3 3 3-3" style={{ stroke: word }} strokeLinecap="round" strokeLinejoin="round" />
-      {/* the two dashed branches */}
-      <path d="M111 67.5C126 67.5 124 39.5 140 39.5" style={{ stroke: soft }} strokeDasharray="3 3" />
-      <path d="M111 67.5C126 67.5 124 95.5 140 95.5" style={{ stroke: soft }} strokeDasharray="3 3" />
-      <circle cx="111" cy="67.5" r="3.5" style={{ fill: card, stroke: blue }} strokeWidth="1.5" />
-      {/* empty rule slots */}
-      <rect x="140.5" y="22.5" width="68" height="34" rx="6" style={{ fill, stroke: soft }} strokeDasharray="4 3" />
-      <rect x="149" y="33" width="15" height="12" rx="3" style={{ fill: bar }} />
-      <text x="156.5" y="42" textAnchor="middle" fontSize="8" fontWeight="600" style={{ fill: word }} fontFamily="Inter, sans-serif">If</text>
-      <rect x="169" y="37" width="30" height="4" rx="2" style={{ fill: bar }} />
-      <rect x="140.5" y="78.5" width="68" height="34" rx="6" style={{ fill, stroke: soft }} strokeDasharray="4 3" />
-      <rect x="149" y="89" width="25" height="12" rx="3" style={{ fill: bar }} />
-      <text x="161.5" y="98" textAnchor="middle" fontSize="8" fontWeight="600" style={{ fill: word }} fontFamily="Inter, sans-serif">Then</text>
-      <rect x="178" y="93" width="21" height="4" rx="2" style={{ fill: bar }} />
+    <svg viewBox={`0 0 ${NO_FIELD_RULES_W} ${NO_FIELD_RULES_H}`} className={className} fill="none" aria-hidden="true">
+      {NO_FIELD_RULES_LAYERS.map((l) => <path key={l.id} d={l.d} fill={themed ? undefined : l.color} style={themed ? { fill: l.themed } : undefined} />)}
     </svg>
   );
 }
