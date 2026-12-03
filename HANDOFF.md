@@ -36,3 +36,23 @@ default. Details: CLAUDE.md › "Black Final theme + palette audit".
 - New colour changes go into Black Final only. After a Light value, read it back in Black Final Dark.
 - Before any versions-page change, ask "new version, or update the current one?" (not touched this session).
 - Colour comparisons go in an artifact, not chat tables. Replies short and plain.
+
+---
+
+# Form Rules / Request Form (3 Dec 2026, separate session)
+
+Details: CLAUDE.md › "Request Form — old builder back, Show Rules everywhere, vectors gallery, themed video". All live
+(commits d3074ba and 4039c6e).
+
+## Done
+- Request form always uses the old Form Builder; Show Rules on every value field; rules sidebar has Include disabled
+  rules and a drawn empty state; Form Rules listing has no pagination.
+- No-rules vector flattened to 9 single paths (one per colour), in the gallery with SVG / PNG / PNG @2x / Copy SVG /
+  Copy path; gallery icon at the right of the Request Form Management header.
+- Rule editor one-liner removed; guide video and its gallery slides follow the colour theme; video headings match the
+  editor; full-screen button removed.
+
+## Awaiting Zeni
+- Muted text as Neutral-50: it LOWERS contrast (Light 2.68:1, Dark 4.67:1 vs 3.56 / 5.15 today). Not changed.
+- Rules sidebar: add a Trigger tab like the product screenshot?
+- Should the video's dark outer frame follow the theme too?
