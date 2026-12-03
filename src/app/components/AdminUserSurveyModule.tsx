@@ -103,7 +103,7 @@ const initials = (n: string) => n.split(/\s+/).filter(Boolean).slice(0, 2).map((
 const toneFor = (n: string) => AVATAR_TONES[[...n].reduce((a, c) => a + c.charCodeAt(0), 0) % AVATAR_TONES.length];
 
 const inputCls = 'h-9 w-full rounded border border-[color:var(--field-border-color,#d1d5db)] bg-[color:var(--page-background-color,#fff)] pl-9 pr-8 text-[13px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9ca3af)] focus:border-[color:var(--focus-color,#3D8BD0)] focus:outline-none focus:ring-1 focus:ring-[color:var(--focus-color,#3D8BD0)]';
-const iconBtn = 'flex size-9 items-center justify-center rounded border border-[color:var(--default-button-border,#d1d5db)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text-secondary,#64748B)] transition-colors hover:bg-[color:var(--detail-surface,#F9FAFB)] hover:text-[color:var(--detail-text,#364658)]';
+const iconBtn = 'flex size-9 items-center justify-center rounded border border-[color:var(--default-button-border,#d1d5db)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text-secondary,#64748B)] transition-colors hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] hover:text-[color:var(--detail-text,#364658)]';
 
 function ViewMenu({ view, onView, pinned, onPin }: {
   view: SurveyView;
@@ -124,7 +124,7 @@ function ViewMenu({ view, onView, pinned, onPin }: {
       <button
         type="button"
         onClick={() => setOpen((o) => !o)}
-        className="inline-flex h-9 max-w-[280px] items-center gap-2 rounded border border-[color:var(--default-button-border,#d1d5db)] bg-[color:var(--page-background-color,#fff)] px-3 text-[13px] text-[color:var(--default-button-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F9FAFB)]"
+        className="inline-flex h-9 max-w-[280px] items-center gap-2 rounded border border-[color:var(--default-button-border,#d1d5db)] bg-[color:var(--page-background-color,#fff)] px-3 text-[13px] text-[color:var(--default-button-text,#364658)] transition-colors hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)]"
       >
         <ListFilter size={15} className="flex-shrink-0 text-[color:var(--detail-text-secondary,#64748B)]" />
         <span className="truncate">{view.label}</span>
@@ -150,7 +150,7 @@ function ViewMenu({ view, onView, pinned, onPin }: {
                 const active = v.id === view.id;
                 const isPinned = pinned.has(v.id);
                 return (
-                  <div key={v.id} className={`group flex items-center gap-2 px-4 py-2 transition-colors ${active ? 'bg-[color:var(--detail-pill-bg,#EBF5FF)]' : 'hover:bg-[color:var(--detail-surface,#F9FAFB)]'}`}>
+                  <div key={v.id} className={`group flex items-center gap-2 px-4 py-2 transition-colors ${active ? 'bg-[color:var(--detail-pill-bg,#EBF5FF)]' : 'hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)]'}`}>
                     <button
                       type="button"
                       onClick={() => { onView(v); close(); }}
@@ -249,7 +249,7 @@ export function AdminUserSurveyModule() {
           <button
             type="button"
             onClick={() => setImporting(true)}
-            className="inline-flex h-9 items-center gap-1.5 rounded border border-[color:var(--default-button-border,#d1d5db)] bg-[color:var(--page-background-color,#fff)] px-3.5 text-[13px] font-medium text-[color:var(--default-button-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F9FAFB)]"
+            className="inline-flex h-9 items-center gap-1.5 rounded border border-[color:var(--default-button-border,#d1d5db)] bg-[color:var(--page-background-color,#fff)] px-3.5 text-[13px] font-medium text-[color:var(--default-button-text,#364658)] transition-colors hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)]"
           >
             <Upload size={15} /> Import
           </button>
@@ -301,7 +301,7 @@ export function AdminUserSurveyModule() {
                 {search ? 'No surveys match your search.' : `No surveys in “${view.label}”.`}
               </td></tr>
             ) : pageRows.map((s) => (
-              <tr key={s.id} className="transition-colors hover:bg-[color:var(--detail-surface,#f9fafb)]">
+              <tr key={s.id} className="transition-colors hover:bg-[color:var(--dropdown-hover-background,#f9fafb)]">
                 <td className="whitespace-nowrap px-4 py-3">
                   <span className="rounded bg-[color:var(--detail-pill-bg,#e8f4fd)] px-1.5 py-0.5 text-[12px] font-medium text-[color:var(--detail-accent,#3D8BD0)]">{s.id}</span>
                 </td>

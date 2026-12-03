@@ -1482,7 +1482,7 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
                   {showPropertiesFilter && (
                     <div className="absolute right-0 top-full mt-1 w-[180px] bg-[color:var(--dropdown-background,#fff)] rounded-lg shadow-lg border border-[color:var(--detail-border,#DFE5ED)] py-1 z-50">
                       <button
-                        className={`w-full flex items-center justify-between px-4 py-2 text-[13px] hover:bg-[color:var(--detail-surface,#F9FAFB)] transition-colors ${
+                        className={`w-full flex items-center justify-between px-4 py-2 text-[13px] hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] transition-colors ${
                           selectedFilter === 'all' ? 'text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text,#364658)]'
                         }`}
                         onClick={() => {
@@ -1494,7 +1494,7 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
                         {selectedFilter === 'all' && <Check size={14} className="text-[color:var(--detail-accent,#3D8BD0)]" />}
                       </button>
                       <button
-                        className={`w-full flex items-center justify-between px-4 py-2 text-[13px] hover:bg-[color:var(--detail-surface,#F9FAFB)] transition-colors ${
+                        className={`w-full flex items-center justify-between px-4 py-2 text-[13px] hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] transition-colors ${
                           selectedFilter === 'empty' ? 'text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text,#364658)]'
                         }`}
                         onClick={() => {
@@ -1506,7 +1506,7 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
                         {selectedFilter === 'empty' && <Check size={14} className="text-[color:var(--detail-accent,#3D8BD0)]" />}
                       </button>
                       <button
-                        className={`w-full flex items-center justify-between px-4 py-2 text-[13px] hover:bg-[color:var(--detail-surface,#F9FAFB)] transition-colors ${
+                        className={`w-full flex items-center justify-between px-4 py-2 text-[13px] hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] transition-colors ${
                           selectedFilter === 'filled' ? 'text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text,#364658)]'
                         }`}
                         onClick={() => {
@@ -1518,7 +1518,7 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
                         {selectedFilter === 'filled' && <Check size={14} className="text-[color:var(--detail-accent,#3D8BD0)]" />}
                       </button>
                       <button
-                        className={`w-full flex items-center justify-between px-4 py-2 text-[13px] hover:bg-[color:var(--detail-surface,#F9FAFB)] transition-colors ${
+                        className={`w-full flex items-center justify-between px-4 py-2 text-[13px] hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] transition-colors ${
                           selectedFilter === 'required' ? 'text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text,#364658)]'
                         }`}
                         onClick={() => {
@@ -1662,7 +1662,7 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
         {showSla && hasSLAMatch() && (
         <div className="border border-[color:var(--detail-border,#DFE5ED)] rounded-lg" ref={slaStatusRef}>
           <div 
-            className="flex items-center justify-between p-4 cursor-pointer hover:bg-[color:var(--detail-surface,#f9fafb)]/50 transition-colors"
+            className="flex items-center justify-between p-4 cursor-pointer hover:bg-[color:var(--dropdown-hover-background,#f9fafb)]/50 transition-colors"
             onClick={() => setSlaStatusExpanded(!slaStatusExpanded)}
           >
             <div className="flex items-center gap-2">
@@ -1975,7 +1975,7 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
         <div key="requester-info" className="border border-[color:var(--detail-border,#DFE5ED)] rounded-lg" ref={requesterInfoRef}>
           <button
             onClick={() => setRequesterInfoExpanded(!requesterInfoExpanded)}
-            className="w-full p-4 flex items-center justify-between hover:bg-[color:var(--detail-surface,#F8F9FB)] transition-colors rounded-lg"
+            className="w-full p-4 flex items-center justify-between hover:bg-[color:var(--dropdown-hover-background,#F8F9FB)] transition-colors rounded-lg"
           >
             <div className="flex items-center gap-2">
               <User size={16} className="text-[color:var(--detail-text,#364658)]" />
@@ -2179,7 +2179,7 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
         <div className="border border-[color:var(--detail-border,#DFE5ED)] rounded-lg">
           <button
             onClick={() => setWorkTrackerExpanded(!workTrackerExpanded)}
-            className="w-full p-4 flex items-center justify-between hover:bg-[color:var(--detail-surface,#F9FAFB)] transition-colors rounded-lg"
+            className="w-full p-4 flex items-center justify-between hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] transition-colors rounded-lg"
           >
             <div className="flex items-center gap-2">
               <Play size={16} className="text-[color:var(--detail-text,#364658)]" />
@@ -2331,7 +2331,7 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
                               <button
                                 key={tech.name}
                                 onClick={() => { setTrackerTechnician(tech); setTrackerTechOpen(false); }}
-                                className={`w-full flex items-center gap-2 px-3 py-2 text-left hover:bg-[color:var(--detail-surface,#F9FAFB)] transition-colors ${tech.name === trackerTechnician.name ? 'bg-[color:var(--detail-pill-bg,#EAF2FB)]' : ''}`}
+                                className={`w-full flex items-center gap-2 px-3 py-2 text-left hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] transition-colors ${tech.name === trackerTechnician.name ? 'bg-[color:var(--detail-pill-bg,#EAF2FB)]' : ''}`}
                               >
                                 <span className="size-6 rounded-[4px] flex items-center justify-center text-[color:var(--on-fill,#fff)] text-[10px] font-semibold flex-shrink-0" style={avatarFill(tech.color)}>{tech.initials}</span>
                                 <span className="text-[13px] font-medium text-[color:var(--detail-text,#364658)] truncate">{tech.name}</span>
@@ -2368,7 +2368,7 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
         <div id="attachments-section" className="border border-[color:var(--detail-border,#DFE5ED)] rounded-lg">
           <button
             onClick={() => setAttachmentsExpanded(!attachmentsExpanded)}
-            className="w-full p-4 flex items-center justify-between hover:bg-[color:var(--detail-surface,#F9FAFB)] transition-colors rounded-lg"
+            className="w-full p-4 flex items-center justify-between hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] transition-colors rounded-lg"
           >
             <div className="flex items-center gap-2">
               <Paperclip size={16} className="text-[color:var(--detail-text,#364658)]" />
@@ -2413,7 +2413,7 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
                   className={`py-3 transition-all px-2 -mx-2 rounded group ${
                     highlightAttachments 
                       ? 'bg-[color:var(--detail-pill-bg,#EBF5FF)] border border-[color:var(--detail-accent,#3D8BD0)] shadow-sm' 
-                      : 'hover:bg-[color:var(--detail-surface,#F9FAFB)]'
+                      : 'hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)]'
                   }`}
                   onMouseEnter={() => setHoveredAttachmentId(attachment.id)}
                   onMouseLeave={() => setHoveredAttachmentId(null)}
@@ -2685,7 +2685,7 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
               <div className="flex size-14 items-center justify-center rounded-full bg-[color:var(--detail-segment-active-bg,#F3F4F6)] mb-4"><Blocks size={24} className="text-[color:var(--detail-text-faint,#9CA3AF)]" /></div>
               <div className="text-[15px] font-semibold text-[color:var(--detail-text,#364658)] mb-1">No Integration Yet</div>
               <div className="text-[13px] text-[color:var(--detail-text-muted,#7B8FA5)] mb-5 max-w-[240px]">Get started by linking a Jira issue to this record.</div>
-              <button onClick={() => setShowAddIntegration(true)} className="inline-flex items-center gap-2 px-4 py-2 border border-[color:var(--default-button-border,#DFE5ED)] rounded text-[13px] font-medium text-[color:var(--default-button-text,#364658)] hover:bg-[color:var(--detail-surface,#F5F7FA)] transition-colors">
+              <button onClick={() => setShowAddIntegration(true)} className="inline-flex items-center gap-2 px-4 py-2 border border-[color:var(--default-button-border,#DFE5ED)] rounded text-[13px] font-medium text-[color:var(--default-button-text,#364658)] hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)] transition-colors">
                 <Plus size={15} /> Add Integration
               </button>
             </div>
@@ -2791,7 +2791,7 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
                 <div className="flex size-14 items-center justify-center rounded-full bg-[color:var(--detail-segment-active-bg,#F3F4F6)] mb-4"><Files size={24} className="text-[color:var(--detail-text-faint,#9CA3AF)]" /></div>
                 <div className="text-[15px] font-semibold text-[color:var(--detail-text,#364658)] mb-1">No Files Yet</div>
                 <div className="text-[13px] text-[color:var(--detail-text-muted,#7B8FA5)] mb-5 max-w-[240px]">This patch has no files attached. Upload a file to get started.</div>
-                <button onClick={() => fileInputRef.current?.click()} className="inline-flex items-center gap-2 px-4 py-2 border border-[color:var(--default-button-border,#DFE5ED)] rounded text-[13px] font-medium text-[color:var(--default-button-text,#364658)] hover:bg-[color:var(--detail-surface,#F5F7FA)] transition-colors">
+                <button onClick={() => fileInputRef.current?.click()} className="inline-flex items-center gap-2 px-4 py-2 border border-[color:var(--default-button-border,#DFE5ED)] rounded text-[13px] font-medium text-[color:var(--default-button-text,#364658)] hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)] transition-colors">
                   <Plus size={15} /> Upload File
                 </button>
               </div>
@@ -2807,7 +2807,7 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
         <div className="mb-3 bg-[color:var(--page-background-color,#fff)] rounded-[10px] border border-[color:var(--detail-border,#DFE5ED)] overflow-hidden">
           <button
             onClick={() => setSimilarTicketExpanded(!similarTicketExpanded)}
-            className="w-full flex items-center justify-between p-4 hover:bg-[color:var(--detail-surface,#F9FAFB)] transition-colors"
+            className="w-full flex items-center justify-between p-4 hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] transition-colors"
           >
             <div className="flex items-center gap-2">
               <TicketIcon size={16} className="text-[color:var(--detail-text-muted,#7B8FA5)]" />
@@ -2838,7 +2838,7 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
                     className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-sm text-[11px] font-medium border transition-colors ${
                       similarFilter === f
                         ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--detail-pill-bg,#EBF5FF)] text-[color:var(--detail-accent,#3D8BD0)]'
-                        : 'border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text-muted,#7B8FA5)] hover:bg-[color:var(--detail-surface,#F5F7FA)]'
+                        : 'border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text-muted,#7B8FA5)] hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)]'
                     }`}
                   >
                     {f}
@@ -2853,7 +2853,7 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
               {availableSimilarTickets.filter((t) => similarFilter === 'All' || t.type === similarFilter).map((ticket) => (
                 <div
                   key={ticket.id}
-                  className="py-3 hover:bg-[color:var(--detail-surface,#F9FAFB)] transition-colors cursor-pointer relative group"
+                  className="py-3 hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] transition-colors cursor-pointer relative group"
                   onMouseEnter={() => setHoveredTicketId(ticket.id)}
                   onMouseLeave={() => setHoveredTicketId(null)}
                   onClick={() => onOpenRelation?.({ id: ticket.id, type: ticket.type ?? 'Request', ticketId: ticket.id, subject: ticket.title, status: ticket.status, priority: 'Medium', assignedTo: { name: ticket.assignee } })}
@@ -2910,7 +2910,7 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
         <div className="border border-[color:var(--detail-border,#DFE5ED)] rounded-lg">
           <button
             onClick={() => setSuggestedKnowledgeExpanded(!suggestedKnowledgeExpanded)}
-            className="w-full p-4 flex items-center justify-between hover:bg-[color:var(--detail-surface,#F9FAFB)] transition-colors rounded-t-lg"
+            className="w-full p-4 flex items-center justify-between hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] transition-colors rounded-t-lg"
           >
             <div className="flex items-center gap-2">
               <Lightbulb size={16} className="text-[color:var(--detail-text,#364658)]" />
@@ -2933,7 +2933,7 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
             {/* Knowledge Cards */}
             <div className="divide-y divide-[color:var(--detail-border-soft,#F0F1F3)]">
               {/* Card 1 */}
-              <div className="py-3 hover:bg-[color:var(--detail-surface,#F9FAFB)] transition-colors cursor-pointer">
+              <div className="py-3 hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] transition-colors cursor-pointer">
                 <div className="flex items-start justify-between gap-2 mb-2">
                   <div className="flex-1">
                     <span className="inline-block px-2 py-0.5 rounded text-[10px] font-medium bg-[color:var(--detail-pill-bg,#EBF5FF)] text-[color:var(--detail-accent,#3D8BD0)] mb-1">
@@ -2954,7 +2954,7 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
               </div>
 
               {/* Card 2 */}
-              <div className="py-3 hover:bg-[color:var(--detail-surface,#F9FAFB)] transition-colors cursor-pointer">
+              <div className="py-3 hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] transition-colors cursor-pointer">
                 <div className="flex items-start justify-between gap-2 mb-2">
                   <div className="flex-1">
                     <span className="inline-block px-2 py-0.5 rounded text-[10px] font-medium bg-[color:var(--detail-pill-bg,#EBF5FF)] text-[color:var(--detail-accent,#3D8BD0)] mb-1">
@@ -2975,7 +2975,7 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
               </div>
 
               {/* Card 3 */}
-              <div className="py-3 hover:bg-[color:var(--detail-surface,#F9FAFB)] transition-colors cursor-pointer">
+              <div className="py-3 hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] transition-colors cursor-pointer">
                 <div className="flex items-start justify-between gap-2 mb-2">
                   <div className="flex-1">
                     <span className="inline-block px-2 py-0.5 rounded text-[10px] font-medium bg-[color:var(--detail-pill-bg,#EBF5FF)] text-[color:var(--detail-accent,#3D8BD0)] mb-1">
@@ -3129,7 +3129,7 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
                                   onChatbotAddAsNote?.(aiSummaryContent);
                                   setShowAISummaryMenu(false);
                                 }}
-                                className="w-full px-3 py-2 text-left text-[13px] text-[color:var(--detail-text,#364658)] hover:bg-[color:var(--detail-surface,#F9FAFB)] flex items-center gap-2"
+                                className="w-full px-3 py-2 text-left text-[13px] text-[color:var(--detail-text,#364658)] hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] flex items-center gap-2"
                               >
                                 <StickyNote size={14} className="text-[color:var(--detail-text-muted,#7B8FA5)]" />
                                 Add as Note
@@ -3139,7 +3139,7 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
                                   onChatbotAddAsCollaborate?.(aiSummaryContent);
                                   setShowAISummaryMenu(false);
                                 }}
-                                className="w-full px-3 py-2 text-left text-[13px] text-[color:var(--detail-text,#364658)] hover:bg-[color:var(--detail-surface,#F9FAFB)] flex items-center gap-2"
+                                className="w-full px-3 py-2 text-left text-[13px] text-[color:var(--detail-text,#364658)] hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] flex items-center gap-2"
                               >
                                 <Users size={14} className="text-[color:var(--detail-text-muted,#7B8FA5)]" />
                                 Add as Collaborate
@@ -3150,7 +3150,7 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
                                   onChatbotReply?.(aiSummaryContent);
                                   setShowAISummaryMenu(false);
                                 }}
-                                className="w-full px-3 py-2 text-left text-[13px] text-[color:var(--detail-text,#364658)] hover:bg-[color:var(--detail-surface,#F9FAFB)] flex items-center gap-2"
+                                className="w-full px-3 py-2 text-left text-[13px] text-[color:var(--detail-text,#364658)] hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] flex items-center gap-2"
                               >
                                 <CornerUpRight size={14} className="text-[color:var(--detail-text-muted,#7B8FA5)]" />
                                 Reply
@@ -3160,13 +3160,13 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
                                   onChatbotForward?.(aiSummaryContent);
                                   setShowAISummaryMenu(false);
                                 }}
-                                className="w-full px-3 py-2 text-left text-[13px] text-[color:var(--detail-text,#364658)] hover:bg-[color:var(--detail-surface,#F9FAFB)] flex items-center gap-2"
+                                className="w-full px-3 py-2 text-left text-[13px] text-[color:var(--detail-text,#364658)] hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] flex items-center gap-2"
                               >
                                 <Mail size={14} className="text-[color:var(--detail-text-muted,#7B8FA5)]" />
                                 Forward
                               </button>
                               <div className="my-1 h-px bg-[color:var(--neutral-lighter,#E5E7EB)]"></div>
-                              <button className="w-full px-3 py-2 text-left text-[13px] text-[color:var(--detail-text,#364658)] hover:bg-[color:var(--detail-surface,#F9FAFB)] flex items-center gap-2">
+                              <button className="w-full px-3 py-2 text-left text-[13px] text-[color:var(--detail-text,#364658)] hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] flex items-center gap-2">
                                 <Copy size={14} className="text-[color:var(--detail-text-muted,#7B8FA5)]" />
                                 Copy
                               </button>
@@ -3312,7 +3312,7 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
                             }, 2500);
                           }}
                           disabled={isRegeneratingSummary}
-                          className="flex items-center gap-1.5 px-2.5 py-1 bg-[color:var(--page-background-color,#fff)] border border-[color:var(--detail-accent,#3D8BD0)] rounded hover:bg-[color:var(--detail-surface,#F9FAFB)] transition-all text-[11px] text-[color:var(--detail-accent,#3D8BD0)] font-medium flex-shrink-0 disabled:opacity-70 disabled:cursor-not-allowed"
+                          className="flex items-center gap-1.5 px-2.5 py-1 bg-[color:var(--page-background-color,#fff)] border border-[color:var(--detail-accent,#3D8BD0)] rounded hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] transition-all text-[11px] text-[color:var(--detail-accent,#3D8BD0)] font-medium flex-shrink-0 disabled:opacity-70 disabled:cursor-not-allowed"
                         >
                           <RefreshCw size={12} className={`text-[color:var(--detail-accent,#3D8BD0)] ${isRegeneratingSummary ? 'animate-spin' : ''}`} />
                           {isRegeneratingSummary ? 'Generating Summary...' : 'Regenerate'}
@@ -3328,7 +3328,7 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
                             }, 2500);
                           }}
                           disabled={isRegeneratingSummary}
-                          className="flex items-center gap-1.5 px-2.5 py-1 bg-[color:var(--page-background-color,#fff)] border border-[color:var(--default-button-border,#E5E7EB)] rounded hover:border-[color:var(--detail-accent,#3D8BD0)] hover:bg-[color:var(--detail-surface,#F9FAFB)] transition-all text-[11px] text-[color:var(--detail-text-muted,#7B8FA5)] hover:text-[color:var(--detail-accent,#3D8BD0)] font-medium disabled:opacity-70 disabled:cursor-not-allowed"
+                          className="flex items-center gap-1.5 px-2.5 py-1 bg-[color:var(--page-background-color,#fff)] border border-[color:var(--default-button-border,#E5E7EB)] rounded hover:border-[color:var(--detail-accent,#3D8BD0)] hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] transition-all text-[11px] text-[color:var(--detail-text-muted,#7B8FA5)] hover:text-[color:var(--detail-accent,#3D8BD0)] font-medium disabled:opacity-70 disabled:cursor-not-allowed"
                         >
                           <RefreshCw size={12} className={isRegeneratingSummary ? 'animate-spin' : ''} />
                           {isRegeneratingSummary ? 'Generating Summary...' : 'Regenerate summary'}
@@ -3343,14 +3343,14 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
                         onClick={() => {
                           navigator.clipboard.writeText(aiSummaryContent);
                         }}
-                        className="px-2 py-1 bg-[color:var(--page-background-color,#fff)] border border-[color:var(--default-button-border,#E5E7EB)] rounded hover:border-[color:var(--detail-accent,#3D8BD0)] hover:bg-[color:var(--detail-surface,#F9FAFB)] transition-all text-[11px] text-[color:var(--default-button-text,#364658)] font-medium flex items-center gap-1"
+                        className="px-2 py-1 bg-[color:var(--page-background-color,#fff)] border border-[color:var(--default-button-border,#E5E7EB)] rounded hover:border-[color:var(--detail-accent,#3D8BD0)] hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] transition-all text-[11px] text-[color:var(--default-button-text,#364658)] font-medium flex items-center gap-1"
                         title="Copy to clipboard"
                       >
                         <Copy size={11} className="text-[color:var(--detail-text-muted,#7B8FA5)]" />
                       </button>
                       <button 
                         onClick={() => onChatbotAddAsNote?.(aiSummaryContent)}
-                        className="px-2.5 py-1 bg-[color:var(--page-background-color,#fff)] border border-[color:var(--default-button-border,#E5E7EB)] rounded hover:border-[color:var(--detail-accent,#3D8BD0)] hover:bg-[color:var(--detail-surface,#F9FAFB)] transition-all text-[11px] text-[color:var(--default-button-text,#364658)] font-medium flex items-center gap-1"
+                        className="px-2.5 py-1 bg-[color:var(--page-background-color,#fff)] border border-[color:var(--default-button-border,#E5E7EB)] rounded hover:border-[color:var(--detail-accent,#3D8BD0)] hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] transition-all text-[11px] text-[color:var(--default-button-text,#364658)] font-medium flex items-center gap-1"
                       >
                         <StickyNote size={11} className="text-[color:var(--detail-text-muted,#7B8FA5)]" />
                         Add as Note
@@ -3374,7 +3374,7 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
                         </button>
                         <button 
                           onClick={() => onChatbotAddAsNote?.(aiSummaryContent)}
-                          className="px-2.5 py-1.5 bg-[color:var(--page-background-color,#fff)] border border-[color:var(--default-button-border,#E5E7EB)] rounded hover:border-[color:var(--detail-accent,#3D8BD0)] hover:bg-[color:var(--detail-surface,#F9FAFB)] transition-all text-[11px] text-[color:var(--default-button-text,#364658)] font-medium flex items-center gap-1.5"
+                          className="px-2.5 py-1.5 bg-[color:var(--page-background-color,#fff)] border border-[color:var(--default-button-border,#E5E7EB)] rounded hover:border-[color:var(--detail-accent,#3D8BD0)] hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] transition-all text-[11px] text-[color:var(--default-button-text,#364658)] font-medium flex items-center gap-1.5"
                         >
                           <StickyNote size={12} className="text-[color:var(--detail-text-muted,#7B8FA5)]" />
                           Add as Note
@@ -3759,7 +3759,7 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
               className={`size-8 flex items-center justify-center rounded border transition-all ${
                 activeGroup === 'properties'
                   ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--detail-pill-bg,#EBF5FF)] text-[color:var(--detail-accent,#3D8BD0)]'
-                  : 'border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] hover:bg-[color:var(--detail-surface,#F9FAFB)] hover:border-[color:var(--detail-accent,#3D8BD0)] text-[color:var(--default-button-text,#364658)]'
+                  : 'border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] hover:border-[color:var(--detail-accent,#3D8BD0)] text-[color:var(--default-button-text,#364658)]'
               }`}
             >
               <FileText size={16} className={activeGroup === 'properties' ? 'text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text,#364658)]'} />
@@ -3785,7 +3785,7 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
                 className={`size-8 flex items-center justify-center rounded border transition-all ${
                   activeGroup === 'users'
                     ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--detail-pill-bg,#EBF5FF)] text-[color:var(--detail-accent,#3D8BD0)]'
-                    : 'border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] hover:bg-[color:var(--detail-surface,#F9FAFB)] hover:border-[color:var(--detail-accent,#3D8BD0)] text-[color:var(--default-button-text,#364658)]'
+                    : 'border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] hover:border-[color:var(--detail-accent,#3D8BD0)] text-[color:var(--default-button-text,#364658)]'
                 }`}
               >
                 <Users size={16} className={activeGroup === 'users' ? 'text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text,#364658)]'} />
@@ -3810,7 +3810,7 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
                 className={`size-8 flex items-center justify-center rounded border transition-all ${
                   activeGroup === 'notes'
                     ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--detail-pill-bg,#EBF5FF)] text-[color:var(--detail-accent,#3D8BD0)]'
-                    : 'border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] hover:bg-[color:var(--detail-surface,#F9FAFB)] hover:border-[color:var(--detail-accent,#3D8BD0)] text-[color:var(--default-button-text,#364658)]'
+                    : 'border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] hover:border-[color:var(--detail-accent,#3D8BD0)] text-[color:var(--default-button-text,#364658)]'
                 }`}
               >
                 <StickyNote size={16} className={activeGroup === 'notes' ? 'text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text,#364658)]'} />
@@ -3834,7 +3834,7 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
                 className={`size-8 flex items-center justify-center rounded border transition-all ${
                   activeGroup === 'affected-products'
                     ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--detail-pill-bg,#EBF5FF)] text-[color:var(--detail-accent,#3D8BD0)]'
-                    : 'border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] hover:bg-[color:var(--detail-surface,#F9FAFB)] hover:border-[color:var(--detail-accent,#3D8BD0)] text-[color:var(--default-button-text,#364658)]'
+                    : 'border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] hover:border-[color:var(--detail-accent,#3D8BD0)] text-[color:var(--default-button-text,#364658)]'
                 }`}
               >
                 <Layers size={16} className={activeGroup === 'affected-products' ? 'text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text,#364658)]'} />
@@ -3860,7 +3860,7 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
               className={`size-8 flex items-center justify-center rounded border transition-all ${
                 activeGroup === 'activity'
                   ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--detail-pill-bg,#EBF5FF)] text-[color:var(--detail-accent,#3D8BD0)]'
-                  : 'border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] hover:bg-[color:var(--detail-surface,#F9FAFB)] hover:border-[color:var(--detail-accent,#3D8BD0)] text-[color:var(--default-button-text,#364658)]'
+                  : 'border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] hover:border-[color:var(--detail-accent,#3D8BD0)] text-[color:var(--default-button-text,#364658)]'
               }`}
             >
               {assetMode
@@ -3886,7 +3886,7 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
               className={`size-8 flex items-center justify-center rounded border transition-all ${
                 activeGroup === 'file-details'
                   ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--detail-pill-bg,#EBF5FF)] text-[color:var(--detail-accent,#3D8BD0)]'
-                  : 'border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] hover:bg-[color:var(--detail-surface,#F9FAFB)] hover:border-[color:var(--detail-accent,#3D8BD0)] text-[color:var(--default-button-text,#364658)]'
+                  : 'border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] hover:border-[color:var(--detail-accent,#3D8BD0)] text-[color:var(--default-button-text,#364658)]'
               }`}
             >
               <Files size={16} className={activeGroup === 'file-details' ? 'text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text,#364658)]'} />
@@ -3910,7 +3910,7 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
               className={`size-8 flex items-center justify-center rounded border transition-all relative ${
                 activeGroup === 'suggestions'
                   ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--detail-pill-bg,#EBF5FF)] text-[color:var(--detail-accent,#3D8BD0)]'
-                  : 'border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] hover:bg-[color:var(--detail-surface,#F9FAFB)] hover:border-[color:var(--detail-accent,#3D8BD0)] text-[color:var(--default-button-text,#364658)]'
+                  : 'border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] hover:border-[color:var(--detail-accent,#3D8BD0)] text-[color:var(--default-button-text,#364658)]'
               }`}
             >
               <Lightbulb size={16} className={activeGroup === 'suggestions' ? 'text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text,#364658)]'} />
@@ -3938,7 +3938,7 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
               className={`size-8 flex items-center justify-center rounded border transition-all relative ${
                 activeGroup === 'notifications'
                   ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--detail-pill-bg,#EBF5FF)] text-[color:var(--detail-accent,#3D8BD0)]'
-                  : 'border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] hover:bg-[color:var(--detail-surface,#F9FAFB)] hover:border-[color:var(--detail-accent,#3D8BD0)] text-[color:var(--default-button-text,#364658)]'
+                  : 'border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] hover:border-[color:var(--detail-accent,#3D8BD0)] text-[color:var(--default-button-text,#364658)]'
               }`}
             >
               <svg
@@ -3978,7 +3978,7 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
               className={`size-8 flex items-center justify-center rounded border transition-all relative ${
                 activeGroup === 'integration'
                   ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--detail-pill-bg,#EBF5FF)] text-[color:var(--detail-accent,#3D8BD0)]'
-                  : 'border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] hover:bg-[color:var(--detail-surface,#F9FAFB)] hover:border-[color:var(--detail-accent,#3D8BD0)] text-[color:var(--default-button-text,#364658)]'
+                  : 'border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] hover:border-[color:var(--detail-accent,#3D8BD0)] text-[color:var(--default-button-text,#364658)]'
               }`}
             >
               <Blocks size={16} className={activeGroup === 'integration' ? 'text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text,#364658)]'} />
@@ -3993,7 +3993,7 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
           <TooltipTrigger asChild>
             <button
               onClick={() => window.dispatchEvent(new CustomEvent('open-drawer-shortcuts'))}
-              className="mt-auto size-8 flex items-center justify-center rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] hover:bg-[color:var(--detail-surface,#F9FAFB)] hover:border-[color:var(--detail-accent,#3D8BD0)] text-[color:var(--default-button-text,#364658)] transition-all"
+              className="mt-auto size-8 flex items-center justify-center rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] hover:border-[color:var(--detail-accent,#3D8BD0)] text-[color:var(--default-button-text,#364658)] transition-all"
             >
               <Keyboard size={16} className="text-[color:var(--detail-text,#364658)]" />
             </button>
@@ -4049,7 +4049,7 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
             </div>
             <div className="flex items-center justify-end gap-2 px-6 py-4 border-t border-[color:var(--detail-border,#E5E7EB)] flex-shrink-0">
               <button onClick={saveIntegration} disabled={!intgSubject.trim()} className="px-4 py-2 rounded bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] text-[color:var(--on-fill,#fff)] text-[13px] font-medium hover:bg-[color:var(--primary-button-hover-bg,#3578B5)] hover:[--on-fill:var(--primary-button-text,#fff)] disabled:opacity-50 disabled:cursor-not-allowed transition-colors">Add</button>
-              <button onClick={() => setShowAddIntegration(false)} className="px-4 py-2 rounded border border-[color:var(--default-button-border,#DFE5ED)] text-[color:var(--default-button-text,#364658)] text-[13px] font-medium hover:bg-[color:var(--detail-surface,#F5F7FA)] transition-colors">Cancel</button>
+              <button onClick={() => setShowAddIntegration(false)} className="px-4 py-2 rounded border border-[color:var(--default-button-border,#DFE5ED)] text-[color:var(--default-button-text,#364658)] text-[13px] font-medium hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)] transition-colors">Cancel</button>
             </div>
           </div>
         </>
@@ -4112,7 +4112,7 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
               </button>
               <button
                 onClick={cancelAddNote}
-                className="px-4 py-2 rounded border border-[color:var(--default-button-border,#DFE5ED)] text-[color:var(--default-button-text,#364658)] text-[13px] font-medium hover:bg-[color:var(--detail-surface,#F5F7FA)] transition-colors"
+                className="px-4 py-2 rounded border border-[color:var(--default-button-border,#DFE5ED)] text-[color:var(--default-button-text,#364658)] text-[13px] font-medium hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)] transition-colors"
               >
                 Cancel
               </button>
@@ -4214,7 +4214,7 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
               </button>
               <button
                 onClick={cancelAddUser}
-                className="px-4 py-2 rounded border border-[color:var(--default-button-border,#DFE5ED)] text-[color:var(--default-button-text,#364658)] text-[13px] font-medium hover:bg-[color:var(--detail-surface,#F5F7FA)] transition-colors"
+                className="px-4 py-2 rounded border border-[color:var(--default-button-border,#DFE5ED)] text-[color:var(--default-button-text,#364658)] text-[13px] font-medium hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)] transition-colors"
               >
                 Cancel
               </button>
@@ -4338,7 +4338,7 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
             <div className="flex items-center justify-end gap-2 px-6 py-4 border-t border-[color:var(--detail-border,#E5E7EB)]">
               <button
                 onClick={() => setSectionOrder(defaultSectionOrder)}
-                className="px-4 py-2 text-[13px] text-[color:var(--detail-text-secondary,#6B7280)] hover:text-[color:var(--page-text-color,#111827)] hover:bg-[color:var(--detail-surface,#F9FAFB)] rounded transition-colors"
+                className="px-4 py-2 text-[13px] text-[color:var(--detail-text-secondary,#6B7280)] hover:text-[color:var(--page-text-color,#111827)] hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] rounded transition-colors"
               >
                 Reset to Default
               </button>

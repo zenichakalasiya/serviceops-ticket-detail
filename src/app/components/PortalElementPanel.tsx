@@ -428,7 +428,7 @@ function ColumnsField({ value, onChange }: { value: number; onChange: (n: number
             onClick={() => onChange(n)}
             title={`${n} column${n > 1 ? 's' : ''}`}
             className={`flex h-9 flex-1 items-center justify-center gap-[3px] rounded border px-2 transition-colors ${
-              value === n ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--detail-pill-bg,#EBF5FF)]' : 'border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] hover:bg-[color:var(--detail-surface,#F5F7FA)]'
+              value === n ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--detail-pill-bg,#EBF5FF)]' : 'border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)]'
             }`}
           >
             {Array.from({ length: n }).map((_, i) => (

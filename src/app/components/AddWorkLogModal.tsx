@@ -130,7 +130,7 @@ export function AddWorkLogModal({ isOpen, onClose, onAdd, editingLog, onUpdate }
                           setTechnician(t);
                           setShowTechDropdown(false);
                         }}
-                        className="w-full flex items-center gap-2 px-3 py-2 hover:bg-[color:var(--detail-surface,#F9FAFB)] text-left transition-colors"
+                        className="w-full flex items-center gap-2 px-3 py-2 hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] text-left transition-colors"
                       >
                         <span
                           className="size-6 rounded flex items-center justify-center text-[10px] font-semibold text-[color:var(--on-fill,#fff)] flex-shrink-0"

@@ -122,7 +122,7 @@ export function ApprovalCommentPopup({ isOpen, onClose, approvalId, approvalSubj
                 className="outline-none text-sm bg-transparent placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] text-[color:var(--detail-text,#364658)] flex-1 min-w-0"
               />
               {commentSearch && (
-                <button className="p-0.5 hover:bg-[color:var(--detail-surface,#F5F7FA)] rounded flex-shrink-0" onClick={() => setCommentSearch('')}>
+                <button className="p-0.5 hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)] rounded flex-shrink-0" onClick={() => setCommentSearch('')}>
                   <X size={14} className="text-[color:var(--detail-text-muted,#7B8FA5)]" />
                 </button>
               )}
@@ -130,7 +130,7 @@ export function ApprovalCommentPopup({ isOpen, onClose, approvalId, approvalSubj
             <button
               onClick={() => setSortNewestFirst((s) => !s)}
               title={sortNewestFirst ? 'Newest first' : 'Oldest first'}
-              className="size-8 flex items-center justify-center border border-[color:var(--default-button-border,#DFE5ED)] rounded text-[color:var(--detail-text-muted,#7B8FA5)] hover:bg-[color:var(--detail-surface,#F5F7FA)] hover:text-[color:var(--detail-text,#364658)] transition-colors flex-shrink-0"
+              className="size-8 flex items-center justify-center border border-[color:var(--default-button-border,#DFE5ED)] rounded text-[color:var(--detail-text-muted,#7B8FA5)] hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)] hover:text-[color:var(--detail-text,#364658)] transition-colors flex-shrink-0"
             >
               <ArrowUpDown size={16} />
             </button>
@@ -236,7 +236,7 @@ export function ApprovalCommentPopup({ isOpen, onClose, approvalId, approvalSubj
                           
                           {/* Rephrase */}
                           <button 
-                            className="w-full flex items-center gap-2 px-3 py-2 hover:bg-[color:var(--detail-surface,#F9FAFB)] transition-colors text-left"
+                            className="w-full flex items-center gap-2 px-3 py-2 hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] transition-colors text-left"
                             onClick={() => {
                               setShowAIAssistMenu(false);
                               // Handle rephrase action
@@ -248,7 +248,7 @@ export function ApprovalCommentPopup({ isOpen, onClose, approvalId, approvalSubj
                           
                           {/* Make longer */}
                           <button 
-                            className="w-full flex items-center gap-2 px-3 py-2 hover:bg-[color:var(--detail-surface,#F9FAFB)] transition-colors text-left"
+                            className="w-full flex items-center gap-2 px-3 py-2 hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] transition-colors text-left"
                             onClick={() => {
                               setShowAIAssistMenu(false);
                               // Handle make longer action
@@ -260,7 +260,7 @@ export function ApprovalCommentPopup({ isOpen, onClose, approvalId, approvalSubj
                           
                           {/* Make shorter */}
                           <button 
-                            className="w-full flex items-center gap-2 px-3 py-2 hover:bg-[color:var(--detail-surface,#F9FAFB)] transition-colors text-left"
+                            className="w-full flex items-center gap-2 px-3 py-2 hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] transition-colors text-left"
                             onClick={() => {
                               setShowAIAssistMenu(false);
                               // Handle make shorter action
@@ -273,7 +273,7 @@ export function ApprovalCommentPopup({ isOpen, onClose, approvalId, approvalSubj
                           {/* Change tone */}
                           <div className="relative">
                             <button 
-                              className="w-full flex items-center gap-2 px-3 py-2 hover:bg-[color:var(--detail-surface,#F9FAFB)] transition-colors text-left justify-between"
+                              className="w-full flex items-center gap-2 px-3 py-2 hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] transition-colors text-left justify-between"
                               onClick={() => {
                                 setShowToneSubmenu(!showToneSubmenu);
                               }}
@@ -290,7 +290,7 @@ export function ApprovalCommentPopup({ isOpen, onClose, approvalId, approvalSubj
                               <div className="absolute left-full bottom-0 ml-1 w-[160px] bg-[color:var(--dropdown-background,#fff)] border border-[color:var(--detail-border,#DFE5ED)] rounded-lg shadow-lg z-50">
                                 <div className="py-2">
                                   <button 
-                                    className="w-full flex items-center gap-2 px-3 py-2 hover:bg-[color:var(--detail-surface,#F9FAFB)] transition-colors text-left"
+                                    className="w-full flex items-center gap-2 px-3 py-2 hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] transition-colors text-left"
                                     onClick={() => {
                                       setShowToneSubmenu(false);
                                       setShowAIAssistMenu(false);
@@ -301,7 +301,7 @@ export function ApprovalCommentPopup({ isOpen, onClose, approvalId, approvalSubj
                                   </button>
                                   
                                   <button 
-                                    className="w-full flex items-center gap-2 px-3 py-2 hover:bg-[color:var(--detail-surface,#F9FAFB)] transition-colors text-left"
+                                    className="w-full flex items-center gap-2 px-3 py-2 hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] transition-colors text-left"
                                     onClick={() => {
                                       setShowToneSubmenu(false);
                                       setShowAIAssistMenu(false);
@@ -312,7 +312,7 @@ export function ApprovalCommentPopup({ isOpen, onClose, approvalId, approvalSubj
                                   </button>
                                   
                                   <button 
-                                    className="w-full flex items-center gap-2 px-3 py-2 hover:bg-[color:var(--detail-surface,#F9FAFB)] transition-colors text-left"
+                                    className="w-full flex items-center gap-2 px-3 py-2 hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] transition-colors text-left"
                                     onClick={() => {
                                       setShowToneSubmenu(false);
                                       setShowAIAssistMenu(false);
@@ -323,7 +323,7 @@ export function ApprovalCommentPopup({ isOpen, onClose, approvalId, approvalSubj
                                   </button>
                                   
                                   <button 
-                                    className="w-full flex items-center gap-2 px-3 py-2 hover:bg-[color:var(--detail-surface,#F9FAFB)] transition-colors text-left"
+                                    className="w-full flex items-center gap-2 px-3 py-2 hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] transition-colors text-left"
                                     onClick={() => {
                                       setShowToneSubmenu(false);
                                       setShowAIAssistMenu(false);
@@ -334,7 +334,7 @@ export function ApprovalCommentPopup({ isOpen, onClose, approvalId, approvalSubj
                                   </button>
                                   
                                   <button 
-                                    className="w-full flex items-center gap-2 px-3 py-2 hover:bg-[color:var(--detail-surface,#F9FAFB)] transition-colors text-left"
+                                    className="w-full flex items-center gap-2 px-3 py-2 hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] transition-colors text-left"
                                     onClick={() => {
                                       setShowToneSubmenu(false);
                                       setShowAIAssistMenu(false);

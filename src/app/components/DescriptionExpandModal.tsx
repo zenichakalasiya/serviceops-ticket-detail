@@ -25,7 +25,7 @@ export function DescriptionExpandModal({ isOpen, onClose, value, onChange }: Des
     onClose();
   };
 
-  const toolBtn = 'size-[30px] flex items-center justify-center hover:bg-[color:var(--detail-surface,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)] transition-colors';
+  const toolBtn = 'size-[30px] flex items-center justify-center hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)] transition-colors';
 
   return (
     <div className="fixed inset-0 z-[10002] flex items-center justify-center p-6">

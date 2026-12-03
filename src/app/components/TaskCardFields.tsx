@@ -112,7 +112,7 @@ export function TaskCardFields({ task, statusColors, priorityColors, onUpdateTas
               setShowStatusDropdown(!showStatusDropdown);
             }}
             title="Status"
-            className="inline-flex items-center gap-1.5 -ml-1.5 px-1.5 py-0.5 rounded hover:bg-[color:var(--detail-surface,#F5F7FA)] transition-colors"
+            className="inline-flex items-center gap-1.5 -ml-1.5 px-1.5 py-0.5 rounded hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)] transition-colors"
           >
             <div
               className="w-2 h-2 rounded-full flex-shrink-0"
@@ -127,7 +127,7 @@ export function TaskCardFields({ task, statusColors, priorityColors, onUpdateTas
               {statusOptions.map((option) => (
                 <button
                   key={option.label}
-                  className="w-full flex items-center gap-3 px-4 py-2.5 hover:bg-[color:var(--detail-surface,#F9FAFB)] text-left transition-colors whitespace-nowrap"
+                  className="w-full flex items-center gap-3 px-4 py-2.5 hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] text-left transition-colors whitespace-nowrap"
                   onClick={(e) => {
                     e.stopPropagation();
                     onUpdateTask({ 
@@ -157,7 +157,7 @@ export function TaskCardFields({ task, statusColors, priorityColors, onUpdateTas
               setShowPriorityDropdown(!showPriorityDropdown);
             }}
             title="Priority"
-            className="inline-flex items-center gap-1.5 -ml-1.5 px-1.5 py-0.5 rounded hover:bg-[color:var(--detail-surface,#F5F7FA)] transition-colors"
+            className="inline-flex items-center gap-1.5 -ml-1.5 px-1.5 py-0.5 rounded hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)] transition-colors"
           >
             <div
               className="w-2 h-2 rounded-full flex-shrink-0"
@@ -172,7 +172,7 @@ export function TaskCardFields({ task, statusColors, priorityColors, onUpdateTas
               {priorityOptions.map((option) => (
                 <button
                   key={option.label}
-                  className="w-full flex items-center gap-3 px-4 py-2.5 hover:bg-[color:var(--detail-surface,#F9FAFB)] text-left transition-colors"
+                  className="w-full flex items-center gap-3 px-4 py-2.5 hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] text-left transition-colors"
                   onClick={(e) => {
                     e.stopPropagation();
                     onUpdateTask({ ...task, priority: option.label });
@@ -195,7 +195,7 @@ export function TaskCardFields({ task, statusColors, priorityColors, onUpdateTas
           <button
             onClick={(e) => { e.stopPropagation(); setShowTaskTypeDropdown(!showTaskTypeDropdown); }}
             title="Task Type"
-            className="flex w-full items-center gap-1.5 -ml-1.5 px-1.5 py-0.5 rounded-md hover:bg-[color:var(--detail-surface,#F5F7FA)] transition-colors"
+            className="flex w-full items-center gap-1.5 -ml-1.5 px-1.5 py-0.5 rounded-md hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)] transition-colors"
           >
             <Tag size={13} className="text-[color:var(--detail-text-muted,#7B8FA5)] flex-shrink-0" />
             <span className="text-[13px] font-medium text-[color:var(--detail-text,#364658)] truncate flex-1 text-left">{task.taskType || '—'}</span>
@@ -206,7 +206,7 @@ export function TaskCardFields({ task, statusColors, priorityColors, onUpdateTas
               {taskTypeOptions.map((opt) => (
                 <button
                   key={opt}
-                  className="w-full flex items-center gap-2 px-4 py-2 hover:bg-[color:var(--detail-surface,#F9FAFB)] text-left transition-colors"
+                  className="w-full flex items-center gap-2 px-4 py-2 hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] text-left transition-colors"
                   onClick={(e) => { e.stopPropagation(); onUpdateTask({ ...task, taskType: opt }); setShowTaskTypeDropdown(false); }}
                 >
                   <Tag size={13} className="text-[color:var(--detail-text-muted,#7B8FA5)] flex-shrink-0" />
@@ -223,7 +223,7 @@ export function TaskCardFields({ task, statusColors, priorityColors, onUpdateTas
           <button
             onClick={(e) => { e.stopPropagation(); setShowUserGroupDropdown(!showUserGroupDropdown); }}
             title="User Group"
-            className="flex w-full items-center gap-1.5 -ml-1.5 px-1.5 py-0.5 rounded-md hover:bg-[color:var(--detail-surface,#F5F7FA)] transition-colors"
+            className="flex w-full items-center gap-1.5 -ml-1.5 px-1.5 py-0.5 rounded-md hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)] transition-colors"
           >
             <Users size={13} className="text-[color:var(--detail-text-muted,#7B8FA5)] flex-shrink-0" />
             <span className={`text-[13px] font-medium truncate flex-1 text-left ${task.userGroup && task.userGroup !== 'Unassigned' ? 'text-[color:var(--detail-text,#364658)]' : 'text-[color:var(--detail-text-faint,#9CA3AF)]'}`}>{task.userGroup || 'Unassigned'}</span>
@@ -234,7 +234,7 @@ export function TaskCardFields({ task, statusColors, priorityColors, onUpdateTas
               {userGroupOptions.map((opt) => (
                 <button
                   key={opt}
-                  className="w-full flex items-center gap-2 px-4 py-2 hover:bg-[color:var(--detail-surface,#F9FAFB)] text-left transition-colors"
+                  className="w-full flex items-center gap-2 px-4 py-2 hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] text-left transition-colors"
                   onClick={(e) => { e.stopPropagation(); onUpdateTask({ ...task, userGroup: opt }); setShowUserGroupDropdown(false); }}
                 >
                   <Users size={13} className="text-[color:var(--detail-text-muted,#7B8FA5)] flex-shrink-0" />
@@ -254,7 +254,7 @@ export function TaskCardFields({ task, statusColors, priorityColors, onUpdateTas
               setShowAssigneeDropdown(!showAssigneeDropdown);
             }}
             title="Assignee"
-            className="inline-flex items-center gap-1.5 -ml-1.5 px-1.5 py-0.5 rounded hover:bg-[color:var(--detail-surface,#F5F7FA)] transition-colors max-w-[180px]"
+            className="inline-flex items-center gap-1.5 -ml-1.5 px-1.5 py-0.5 rounded hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)] transition-colors max-w-[180px]"
           >
             {task.assignee === 'Unassigned' ? (
               <div className="size-[16px] rounded-full border border-dashed border-[color:var(--border-color-hover,#9CA3AF)] flex-shrink-0"></div>
@@ -289,7 +289,7 @@ export function TaskCardFields({ task, statusColors, priorityColors, onUpdateTas
               
               {/* Unassigned Option */}
               <button
-                className="w-full flex items-center justify-between px-4 py-2.5 hover:bg-[color:var(--detail-surface,#F9FAFB)] text-left transition-colors border-b border-[color:var(--default-button-border,#E5E7EB)]"
+                className="w-full flex items-center justify-between px-4 py-2.5 hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] text-left transition-colors border-b border-[color:var(--default-button-border,#E5E7EB)]"
                 onClick={(e) => {
                   e.stopPropagation();
                   onUpdateTask({ ...task, assignee: 'Unassigned' });
@@ -312,7 +312,7 @@ export function TaskCardFields({ task, statusColors, priorityColors, onUpdateTas
                 .map((option) => (
                   <button
                     key={option.label}
-                    className="w-full flex items-center justify-between px-4 py-2.5 hover:bg-[color:var(--detail-surface,#F9FAFB)] text-left transition-colors"
+                    className="w-full flex items-center justify-between px-4 py-2.5 hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] text-left transition-colors"
                     onClick={(e) => {
                       e.stopPropagation();
                       onUpdateTask({ ...task, assignee: option.label });
@@ -352,7 +352,7 @@ export function TaskCardFields({ task, statusColors, priorityColors, onUpdateTas
               setShowDateDropdown(!showDateDropdown);
             }}
             title="Start Date – Due Date"
-            className="inline-flex items-center gap-1.5 -ml-1.5 px-1.5 py-0.5 rounded hover:bg-[color:var(--detail-surface,#F5F7FA)] transition-colors"
+            className="inline-flex items-center gap-1.5 -ml-1.5 px-1.5 py-0.5 rounded hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)] transition-colors"
           >
             <Calendar size={13} className="text-[color:var(--detail-text-muted,#7B8FA5)] flex-shrink-0" />
             <span className={`text-[13px] font-medium whitespace-nowrap ${task.startDate || task.endDate ? 'text-[color:var(--detail-text,#364658)]' : 'text-[color:var(--detail-text-faint,#9CA3AF)]'}`}>

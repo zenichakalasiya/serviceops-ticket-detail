@@ -1169,7 +1169,7 @@ export function PortalWidgetDrawer(props: WidgetDrawerProps) {
                 key={o.value}
                 onClick={() => set(f.key, o.value)}
                 title={o.label}
-                className={`flex h-8 w-10 items-center justify-center transition-colors ${i > 0 ? 'border-l border-[color:var(--default-button-border,#DFE5ED)]' : ''} ${String(v) === o.value ? 'bg-[color:var(--detail-pill-bg,#EBF5FF)]' : 'bg-[color:var(--page-background-color,#fff)] hover:bg-[color:var(--detail-surface,#F5F7FA)]'}`}
+                className={`flex h-8 w-10 items-center justify-center transition-colors ${i > 0 ? 'border-l border-[color:var(--default-button-border,#DFE5ED)]' : ''} ${String(v) === o.value ? 'bg-[color:var(--detail-pill-bg,#EBF5FF)]' : 'bg-[color:var(--page-background-color,#fff)] hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)]'}`}
               >{mark(o.value)}</button>
             ))}
           </span>
@@ -1420,7 +1420,7 @@ export function PortalWidgetDrawer(props: WidgetDrawerProps) {
                 key={o.value}
                 onClick={() => set(f.key, o.value)}
                 className={`h-7 rounded-full px-3 text-[12px] font-medium transition-colors ${
-                  String(v) === o.value ? 'bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] text-[color:var(--on-fill,#fff)]' : 'border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text-secondary,#64748B)] hover:bg-[color:var(--detail-surface,#F5F7FA)]'
+                  String(v) === o.value ? 'bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] text-[color:var(--on-fill,#fff)]' : 'border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text-secondary,#64748B)] hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)]'
                 }`}
               >{o.label}</button>
             ))}

@@ -61,7 +61,7 @@ const COMPAT_TONE: Record<CompatStatus, { fg: string; bg: string }> = {
 };
 
 const btnPrimary = 'inline-flex h-8 items-center gap-1.5 rounded bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] px-3.5 text-[13px] font-medium text-[color:var(--on-fill,#fff)] transition-colors hover:bg-[color:var(--primary-button-hover-bg,#2d6ca0)] hover:[--on-fill:var(--primary-button-text,#fff)]';
-const btnSecondary = 'inline-flex h-8 items-center gap-1.5 rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-3.5 text-[13px] font-medium text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]';
+const btnSecondary = 'inline-flex h-8 items-center gap-1.5 rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-3.5 text-[13px] font-medium text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)]';
 
 /* The ISO itself — one card covering every state an upload passes through.
  *
@@ -498,7 +498,7 @@ export function AdminOsUpgradeDetail({ image, status, onBack, job, latestAttempt
                   key={b}
                   onClick={() => setBucket(b)}
                   className={`inline-flex items-center gap-1.5 rounded border px-2.5 py-1.5 text-[13px] font-medium transition-colors ${
-                    bucket === b ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--detail-pill-bg,#EBF5FF)] text-[color:var(--detail-accent,#3D8BD0)]' : 'border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--default-button-text,#364658)] hover:border-[color:var(--detail-accent,#3D8BD0)] hover:bg-[color:var(--detail-surface,#F5F7FA)]'
+                    bucket === b ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--detail-pill-bg,#EBF5FF)] text-[color:var(--detail-accent,#3D8BD0)]' : 'border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--default-button-text,#364658)] hover:border-[color:var(--detail-accent,#3D8BD0)] hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)]'
                   }`}
                 >
                   {b}
@@ -545,7 +545,7 @@ export function AdminOsUpgradeDetail({ image, status, onBack, job, latestAttempt
                     </td>
                   </tr>
                 ) : pageRows.map((c) => (
-                  <tr key={c.endpointId} className="transition-colors hover:bg-[color:var(--detail-surface,#f9fafb)]">
+                  <tr key={c.endpointId} className="transition-colors hover:bg-[color:var(--dropdown-hover-background,#f9fafb)]">
                     <td className="whitespace-nowrap px-4 py-3">
                       <span className="rounded bg-[color:var(--detail-pill-bg,#e8f4fd)] px-2 py-0.5 text-[12px] font-semibold text-[color:var(--detail-accent,#3D8BD0)]">{c.endpointId}</span>
                     </td>

@@ -192,7 +192,7 @@ export function FormRuleCheckPanel({ tab, onTab, ready, conflicts, similar, fiel
           const on = tab === t.id;
           return (
             <button key={t.id} type="button" onClick={() => onTab(t.id)} aria-selected={on} role="tab"
-              className={'flex items-center gap-1.5 border-b-2 px-2 py-3 text-[13px] transition-colors ' + (on ? 'border-[color:var(--tab-active-color,#3D8BD0)] font-medium text-[color:var(--tab-active-color,#3D8BD0)]' : 'border-transparent text-[color:var(--tab-inactive-color,#6b7280)] hover:border-[color:var(--default-button-border,#CBD5E1)] hover:bg-[color:var(--detail-surface,#F5F7FA)]')}>
+              className={'flex items-center gap-1.5 border-b-2 px-2 py-3 text-[13px] transition-colors ' + (on ? 'border-[color:var(--tab-active-color,#3D8BD0)] font-medium text-[color:var(--tab-active-color,#3D8BD0)]' : 'border-transparent text-[color:var(--tab-inactive-color,#6b7280)] hover:border-[color:var(--default-button-border,#CBD5E1)] hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)]')}>
               {t.label}
               {t.n !== undefined && (
                 <span className={'rounded-full px-1.5 text-[11px] font-semibold tabular-nums ' + (t.n === 0 ? 'bg-[color:var(--detail-segment-active-bg,#F1F5F9)] text-[color:var(--detail-text-faint,#98A2B3)]' : t.tone === 'red' ? 'bg-[color:var(--detail-tag-danger-bg,#FEF2F2)] text-[color:var(--detail-tag-danger-text,#DC2626)]' : 'bg-[color:var(--detail-tag-warning-bg,#FFF7E6)] text-[color:var(--detail-tag-warning-text,#B45309)]')}>{t.n}</span>
@@ -303,7 +303,7 @@ export function FormRuleCheckPanel({ tab, onTab, ready, conflicts, similar, fiel
           {/* V1's foot bar: how to resolve, with the ⓘ for "what is a conflict" on its right. */}
           <div className="flex flex-shrink-0 items-center border-t border-[color:var(--detail-border-soft,#EEF2F6)]">
             <button type="button" onClick={() => { setResolveOpen(true); setInfoOpen(false); }}
-              className="flex min-w-0 flex-1 items-center gap-2 px-4 py-3 text-left text-[13px] text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F7F9FB)]">
+              className="flex min-w-0 flex-1 items-center gap-2 px-4 py-3 text-left text-[13px] text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--dropdown-hover-background,#F7F9FB)]">
               <Lightbulb size={15} className="flex-shrink-0 text-[color:var(--yellow-60,#F59E0B)]" />
               <span className="truncate">How do I resolve these conflicts?</span>
               <ChevronRight size={15} className="flex-shrink-0 text-[color:var(--detail-text-faint,#98A2B3)]" />

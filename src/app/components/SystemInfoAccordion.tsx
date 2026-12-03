@@ -39,7 +39,7 @@ export function SystemInfoAccordion({
       <div className="sticky z-40 rounded-t-lg bg-[color:var(--page-background-color,#fff)]" style={{ top: 'var(--panel-header-h, 86px)' }}>
         <button
           onClick={() => setExpanded(!expanded)}
-          className="flex w-full items-center gap-2 rounded-lg p-4 text-left transition-colors hover:bg-[color:var(--detail-surface,#F9FAFB)]"
+          className="flex w-full items-center gap-2 rounded-lg p-4 text-left transition-colors hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)]"
         >
           <Info size={16} className="flex-shrink-0 text-[color:var(--detail-text-secondary,#4A5568)]" />
           <span className="text-[13px] font-semibold text-[color:var(--detail-text,#364658)]">System Information</span>

@@ -159,7 +159,7 @@ export function DrawerTabStrip({
                   <div
                     key={t.id}
                     onClick={() => { onSelect(t.id); setShowMore(false); }}
-                    className={`group/mt flex items-center gap-2 px-3 py-2 cursor-pointer ${active ? 'bg-[color:var(--detail-pill-bg,#EAF2FB)]' : 'hover:bg-[color:var(--detail-surface,#f9fafb)]'}`}
+                    className={`group/mt flex items-center gap-2 px-3 py-2 cursor-pointer ${active ? 'bg-[color:var(--detail-pill-bg,#EAF2FB)]' : 'hover:bg-[color:var(--dropdown-hover-background,#f9fafb)]'}`}
                   >
                     <span className={`text-[12px] font-semibold whitespace-nowrap ${active ? 'text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text-secondary,#6b7280)]'}`}>{t.displayId ?? t.id}</span>
                     <span className="text-[12px] text-[color:var(--detail-text,#364658)] truncate flex-1">{t.subject}</span>

@@ -86,7 +86,7 @@ export function AdminSidebar({ active, activeCard, onSelect, onBackToApp }: Admi
           <button
             onClick={() => onSelect('Overview')}
             className={`mb-1 flex w-full items-center gap-2.5 rounded px-3 py-2 text-left text-[13px] transition-colors ${
-              active === 'Overview' ? 'bg-[color:var(--detail-pill-bg,#EBF5FF)] font-medium text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text,#364658)] hover:bg-[color:var(--detail-surface,#F5F7FA)]'
+              active === 'Overview' ? 'bg-[color:var(--detail-pill-bg,#EBF5FF)] font-medium text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text,#364658)] hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)]'
             }`}
           >
             <House size={16} className={active === 'Overview' ? 'text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text-muted,#7B8FA5)]'} />
@@ -122,7 +122,7 @@ export function AdminSidebar({ active, activeCard, onSelect, onBackToApp }: Admi
                     }}
                     aria-expanded={tree ? open : undefined}
                     className={`flex w-full items-center gap-2.5 rounded px-3 py-2 text-left text-[13px] transition-colors ${
-                      isActive ? 'bg-[color:var(--detail-pill-bg,#EBF5FF)] font-medium text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text,#364658)] hover:bg-[color:var(--detail-surface,#F5F7FA)]'
+                      isActive ? 'bg-[color:var(--detail-pill-bg,#EBF5FF)] font-medium text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text,#364658)] hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)]'
                     }`}
                   >
                     <Icon size={16} className={`flex-shrink-0 ${isActive ? 'text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text-muted,#7B8FA5)]'}`} />
@@ -153,7 +153,7 @@ export function AdminSidebar({ active, activeCard, onSelect, onBackToApp }: Admi
                               <button
                                 onClick={() => onSelect(title, c.title)}
                                 className={`flex w-full items-center gap-2.5 rounded py-2 pl-9 pr-3 text-left text-[13px] transition-colors ${
-                                  on ? 'bg-[color:var(--detail-pill-bg,#EBF5FF)] font-medium text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text,#364658)] hover:bg-[color:var(--detail-surface,#F5F7FA)]'
+                                  on ? 'bg-[color:var(--detail-pill-bg,#EBF5FF)] font-medium text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text,#364658)] hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)]'
                                 }`}
                               >
                                 <CardIcon size={15} className={`flex-shrink-0 ${on ? 'text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text-muted,#7B8FA5)]'}`} />
@@ -174,7 +174,7 @@ export function AdminSidebar({ active, activeCard, onSelect, onBackToApp }: Admi
                                         className={`-ml-px flex w-full items-center rounded-r border-l-2 py-1.5 pl-6 pr-3 text-left text-[13px] transition-colors ${
                                           subOn
                                             ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--detail-pill-bg,#EBF5FF)] font-medium text-[color:var(--detail-accent,#3D8BD0)]'
-                                            : 'border-transparent text-[color:var(--detail-text-secondary,#64748B)] hover:border-[color:var(--detail-accent,#3D8BD0)] hover:bg-[color:var(--detail-surface,#F5F7FA)] hover:text-[color:var(--detail-text,#364658)]'
+                                            : 'border-transparent text-[color:var(--detail-text-secondary,#64748B)] hover:border-[color:var(--detail-accent,#3D8BD0)] hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)] hover:text-[color:var(--detail-text,#364658)]'
                                         }`}
                                       >
                                         <span className="truncate">{sub.title}</span>

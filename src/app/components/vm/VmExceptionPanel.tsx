@@ -198,7 +198,7 @@ export function VmExceptionPanel({ cveIds, preselect = [], onClose, onDone }: { 
           )}
         </div>
         <div className="sticky bottom-0 flex items-center justify-end gap-2 border-t border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-5 py-3">
-          <button type="button" onClick={onClose} className="inline-flex h-8 items-center rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-3 text-[13px] font-medium text-[color:var(--default-button-text,#364658)] hover:bg-[color:var(--detail-surface,#F5F7FA)]">Cancel</button>
+          <button type="button" onClick={onClose} className="inline-flex h-8 items-center rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-3 text-[13px] font-medium text-[color:var(--default-button-text,#364658)] hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)]">Cancel</button>
           <button type="button" onClick={save} className="inline-flex h-8 items-center rounded bg-[color:var(--primary-button-bg,#3D8BD0)] px-3 text-[13px] font-medium text-[color:var(--primary-button-text,#fff)] hover:bg-[color:var(--primary-button-hover-bg,#3478B5)]">Add exception</button>
         </div>
       </div>

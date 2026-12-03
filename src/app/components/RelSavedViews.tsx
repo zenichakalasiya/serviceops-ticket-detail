@@ -130,7 +130,7 @@ export function RelSavedViews({ storageKey, capture, apply, reset }: RelSavedVie
         <TooltipTrigger asChild>
           <button
             onClick={() => setOpen((v) => !v)}
-            className={`inline-flex h-8 items-center gap-1.5 rounded border px-2.5 text-[13px] font-medium transition-colors ${activeView ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--detail-pill-bg,#EAF2FB)] text-[color:var(--detail-accent,#3D8BD0)]' : 'bg-[color:var(--page-background-color,#fff)] border-[color:var(--default-button-border,#DFE5ED)] text-[color:var(--default-button-text,#364658)] hover:bg-[color:var(--detail-surface,#F5F7FA)] hover:border-[color:var(--detail-accent,#3D8BD0)]'}`}
+            className={`inline-flex h-8 items-center gap-1.5 rounded border px-2.5 text-[13px] font-medium transition-colors ${activeView ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--detail-pill-bg,#EAF2FB)] text-[color:var(--detail-accent,#3D8BD0)]' : 'bg-[color:var(--page-background-color,#fff)] border-[color:var(--default-button-border,#DFE5ED)] text-[color:var(--default-button-text,#364658)] hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)] hover:border-[color:var(--detail-accent,#3D8BD0)]'}`}
           >
             <Bookmark size={14} className={activeView ? 'text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text-secondary,#6b7280)]'} />
             <span className="max-w-[140px] truncate">{activeView?.name ?? 'Views'}</span>
@@ -151,7 +151,7 @@ export function RelSavedViews({ storageKey, capture, apply, reset }: RelSavedVie
                 {/* Default view — deselects the applied saved view and resets the canvas */}
                 <button
                   onClick={() => { setActiveId(null); reset?.(); setOpen(false); }}
-                  className={`w-full flex items-center gap-2 px-2 py-2 rounded-md text-left transition-colors ${!activeId ? 'bg-[color:var(--detail-pill-bg,#EAF2FB)]' : 'hover:bg-[color:var(--detail-surface,#F5F7FA)]'}`}
+                  className={`w-full flex items-center gap-2 px-2 py-2 rounded-md text-left transition-colors ${!activeId ? 'bg-[color:var(--detail-pill-bg,#EAF2FB)]' : 'hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)]'}`}
                 >
                   <RotateCcw size={13} className={!activeId ? 'text-[color:var(--detail-accent,#3D8BD0)] flex-shrink-0' : 'text-[color:var(--detail-text-faint,#9CA3AF)] flex-shrink-0'} />
                   <span className={`text-[13px] truncate ${!activeId ? 'text-[color:var(--detail-accent,#3D8BD0)] font-medium' : 'text-[color:var(--detail-text,#364658)]'}`}>Default view</span>
@@ -160,7 +160,7 @@ export function RelSavedViews({ storageKey, capture, apply, reset }: RelSavedVie
                   /* Selected row = filled active background (like the filter dropdowns). The action
                      rail keeps FIXED size-6 slots (Star · Delete) — hidden icons stay `invisible`
                      (space reserved) so nothing shifts on hover. */
-                  <div key={v.id} className={`group flex items-center rounded-md transition-colors ${activeId === v.id ? 'bg-[color:var(--detail-pill-bg,#EAF2FB)]' : 'hover:bg-[color:var(--detail-surface,#F5F7FA)]'}`}>
+                  <div key={v.id} className={`group flex items-center rounded-md transition-colors ${activeId === v.id ? 'bg-[color:var(--detail-pill-bg,#EAF2FB)]' : 'hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)]'}`}>
                     <button
                       onClick={() => { if (activeId === v.id) { setActiveId(null); reset?.(); } else { apply(v); setActiveId(v.id); } setOpen(false); }}
                       className="flex-1 min-w-0 flex items-center gap-2 px-2 py-2 text-left"

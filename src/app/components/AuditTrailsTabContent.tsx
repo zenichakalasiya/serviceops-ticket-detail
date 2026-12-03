@@ -164,7 +164,7 @@ export function AuditTrailsTabContent({ ticketId, entries }: AuditTrailsTabConte
     g.items.push(a);
   }
 
-  const iconBtn = 'size-8 flex items-center justify-center border border-[color:var(--default-button-border,#DFE5ED)] rounded text-[color:var(--detail-text-muted,#7B8FA5)] hover:bg-[color:var(--detail-surface,#F5F7FA)] hover:text-[color:var(--detail-text,#364658)] transition-colors';
+  const iconBtn = 'size-8 flex items-center justify-center border border-[color:var(--default-button-border,#DFE5ED)] rounded text-[color:var(--detail-text-muted,#7B8FA5)] hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)] hover:text-[color:var(--detail-text,#364658)] transition-colors';
 
   return (
     <div className="px-6 py-5">
@@ -196,7 +196,7 @@ export function AuditTrailsTabContent({ ticketId, entries }: AuditTrailsTabConte
                           <button
                             key={f}
                             onClick={() => setDlFormat(f)}
-                            className={`px-4 py-1.5 text-[13px] font-medium transition-colors ${dlFormat === f ? 'bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] text-[color:var(--on-fill,#fff)]' : 'bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text,#364658)] hover:bg-[color:var(--detail-surface,#F5F7FA)]'}`}
+                            className={`px-4 py-1.5 text-[13px] font-medium transition-colors ${dlFormat === f ? 'bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] text-[color:var(--on-fill,#fff)]' : 'bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text,#364658)] hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)]'}`}
                           >
                             {f}
                           </button>
@@ -239,7 +239,7 @@ export function AuditTrailsTabContent({ ticketId, entries }: AuditTrailsTabConte
 
                     <div className="flex items-center justify-end gap-2 mt-4 pt-3 border-t border-[color:var(--detail-border-soft,#F0F1F3)]">
                       <button onClick={() => setShowDownload(false)} className="px-3 py-1.5 text-[13px] font-medium text-[color:var(--on-fill,#fff)] bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] rounded hover:bg-[color:var(--primary-button-hover-bg,#2F7AB8)] hover:[--on-fill:var(--primary-button-text,#fff)] transition-colors">Download</button>
-                      <button onClick={() => setShowDownload(false)} className="px-3 py-1.5 text-[13px] font-medium text-[color:var(--default-button-text,#364658)] border border-[color:var(--default-button-border,#DFE5ED)] rounded hover:bg-[color:var(--detail-surface,#F5F7FA)] transition-colors">Cancel</button>
+                      <button onClick={() => setShowDownload(false)} className="px-3 py-1.5 text-[13px] font-medium text-[color:var(--default-button-text,#364658)] border border-[color:var(--default-button-border,#DFE5ED)] rounded hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)] transition-colors">Cancel</button>
                     </div>
                   </div>
                 </>
@@ -275,7 +275,7 @@ export function AuditTrailsTabContent({ ticketId, entries }: AuditTrailsTabConte
               {/* Entries for the day */}
               <div className="relative">
                 {group.items.map((audit, index, arr) => (
-                  <div key={audit.id} className="relative flex gap-3 py-3.5 px-2 -mx-2 rounded-lg hover:bg-[color:var(--detail-surface,#F9FAFB)] transition-colors">
+                  <div key={audit.id} className="relative flex gap-3 py-3.5 px-2 -mx-2 rounded-lg hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] transition-colors">
                     {/* Connecting line */}
                     {index !== arr.length - 1 && (
                       <div className="absolute left-[22px] top-[44px] bottom-[-2px] w-px bg-[color:var(--detail-segment-active-bg,#EEF1F5)]" />
@@ -383,7 +383,7 @@ export function DateRangeFilter({ from, to, onChange, onOpen }: {
   const isFiltered = !!(from || to);
   const fmtDate = (d: string) => new Date(d + 'T00:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
   const rangeLabel = from && to ? `${fmtDate(from)} – ${fmtDate(to)}` : from ? `From ${fmtDate(from)}` : to ? `Until ${fmtDate(to)}` : '';
-  const iconBtn = 'size-8 flex items-center justify-center border border-[color:var(--default-button-border,#DFE5ED)] rounded text-[color:var(--detail-text-muted,#7B8FA5)] hover:bg-[color:var(--detail-surface,#F5F7FA)] hover:text-[color:var(--detail-text,#364658)] transition-colors';
+  const iconBtn = 'size-8 flex items-center justify-center border border-[color:var(--default-button-border,#DFE5ED)] rounded text-[color:var(--detail-text-muted,#7B8FA5)] hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)] hover:text-[color:var(--detail-text,#364658)] transition-colors';
   return (
     <>
       {/* Applied date range chip (left of the filter icon) */}
@@ -416,7 +416,7 @@ export function DateRangeFilter({ from, to, onChange, onOpen }: {
                 </div>
               </div>
               <div className="flex items-center justify-end gap-2 mt-4 pt-3 border-t border-[color:var(--detail-border-soft,#F0F1F3)]">
-                <button onClick={clearFilter} className="px-3 py-1.5 text-[13px] font-medium text-[color:var(--default-button-text,#364658)] border border-[color:var(--default-button-border,#DFE5ED)] rounded hover:bg-[color:var(--detail-surface,#F5F7FA)] transition-colors">Clear</button>
+                <button onClick={clearFilter} className="px-3 py-1.5 text-[13px] font-medium text-[color:var(--default-button-text,#364658)] border border-[color:var(--default-button-border,#DFE5ED)] rounded hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)] transition-colors">Clear</button>
                 <button onClick={applyFilter} className="px-3 py-1.5 text-[13px] font-medium text-[color:var(--on-fill,#fff)] bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] rounded hover:bg-[color:var(--primary-button-hover-bg,#2F7AB8)] hover:[--on-fill:var(--primary-button-text,#fff)] transition-colors">Apply</button>
               </div>
             </div>

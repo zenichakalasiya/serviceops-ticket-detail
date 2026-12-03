@@ -150,7 +150,7 @@ export function RuleResults({ ruleId, policies, onOpenEndpoint }: {
         </thead>
         <tbody className="divide-y divide-[color:var(--detail-border,#e5e7eb)]">
           {rows.map(({ f, p }) => (
-            <tr key={`${p.id}-${f.endpointId}`} className="cursor-pointer hover:bg-[color:var(--detail-surface,#f9fafb)]" onClick={() => onOpenEndpoint(f.endpointId)}>
+            <tr key={`${p.id}-${f.endpointId}`} className="cursor-pointer hover:bg-[color:var(--dropdown-hover-background,#f9fafb)]" onClick={() => onOpenEndpoint(f.endpointId)}>
               <td className="px-3 py-2.5"><span className="rounded bg-[color:var(--detail-pill-bg,#e8f4fd)] px-2 py-0.5 text-[12px] font-semibold text-[color:var(--detail-accent,#3D8BD0)]">{f.endpointId}</span></td>
               <td className="truncate px-3 py-2.5 text-[13px] text-[color:var(--detail-text,#364658)]">{complianceEndpoint(f.endpointId)?.hostName}</td>
               <td className="truncate px-3 py-2.5 text-[13px] text-[color:var(--detail-text,#364658)]" title={p.name}>{p.name}</td>

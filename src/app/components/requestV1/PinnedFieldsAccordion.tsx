@@ -208,7 +208,7 @@ export function PinnedFieldsAccordion(props: PinnedFieldsAccordionProps) {
     <div className="border border-[color:var(--detail-border,#DFE5ED)] rounded-lg">
       <button
         onClick={() => setPinnedFieldsExpanded(!pinnedFieldsExpanded)}
-        className="w-full p-4 flex items-center justify-between hover:bg-[color:var(--detail-surface,#F8F9FB)] transition-colors rounded-lg"
+        className="w-full p-4 flex items-center justify-between hover:bg-[color:var(--dropdown-hover-background,#F8F9FB)] transition-colors rounded-lg"
       >
         <div className="flex items-center gap-2">
           <PinIcon size={16} className="text-[color:var(--detail-accent,#3D8BD0)]" />

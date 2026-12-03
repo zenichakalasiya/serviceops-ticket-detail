@@ -89,7 +89,7 @@ export function KnowledgeFolderRail({
     const on = active === id;
     const acts = edit || del;
     return (
-      <div key={id} className={`${SHELL} ${on ? 'bg-[color:var(--detail-pill-bg,#EBF5FF)]' : 'hover:bg-[color:var(--detail-surface,#F5F7FA)]'}`}>
+      <div key={id} className={`${SHELL} ${on ? 'bg-[color:var(--detail-pill-bg,#EBF5FF)]' : 'hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)]'}`}>
         <button onClick={() => onSelect(id)} className={`${LABEL} ${on ? 'font-medium text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text,#364658)]'}`}>
           <span className={`flex-shrink-0 ${on ? 'text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text-muted,#7B8FA5)]'}`}>{icon}</span>
           <span className="truncate">{label}</span>
@@ -148,7 +148,7 @@ export function KnowledgeFolderRail({
         <TooltipTrigger asChild>
           <button
             onClick={() => { setCollapsed(false); onExpand?.(); }}
-            className="group/strip flex w-[48px] flex-shrink-0 flex-col items-center border-r border-[color:var(--default-button-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)] py-3 text-left transition-colors hover:bg-[color:var(--detail-surface,#F7F9FC)]"
+            className="group/strip flex w-[48px] flex-shrink-0 flex-col items-center border-r border-[color:var(--default-button-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)] py-3 text-left transition-colors hover:bg-[color:var(--dropdown-hover-background,#F7F9FC)]"
           >
             <span className="inline-flex h-8 w-8 flex-shrink-0 items-center justify-center rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text-secondary,#6b7280)] transition-colors group-hover/strip:border-[color:var(--detail-accent,#3D8BD0)] group-hover/strip:bg-[color:var(--detail-pill-bg,#EBF5FF)] group-hover/strip:text-[color:var(--detail-accent,#3D8BD0)]">
               <PanelLeftOpen size={16} />
@@ -174,7 +174,7 @@ export function KnowledgeFolderRail({
           <TooltipTrigger asChild>
             <button
               onClick={() => toast('New folder — coming soon')}
-              className="inline-flex h-8 w-8 flex-shrink-0 items-center justify-center rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text-secondary,#6b7280)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)] hover:text-[color:var(--detail-text,#364658)]"
+              className="inline-flex h-8 w-8 flex-shrink-0 items-center justify-center rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text-secondary,#6b7280)] transition-colors hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)] hover:text-[color:var(--detail-text,#364658)]"
             >
               <Plus size={16} />
             </button>
@@ -185,7 +185,7 @@ export function KnowledgeFolderRail({
           <TooltipTrigger asChild>
             <button
               onClick={() => setCollapsed(true)}
-              className="inline-flex h-8 w-8 flex-shrink-0 items-center justify-center rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text-secondary,#6b7280)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)] hover:text-[color:var(--detail-text,#364658)]"
+              className="inline-flex h-8 w-8 flex-shrink-0 items-center justify-center rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text-secondary,#6b7280)] transition-colors hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)] hover:text-[color:var(--detail-text,#364658)]"
             >
               <PanelLeftClose size={16} />
             </button>
@@ -257,7 +257,7 @@ export function KnowledgeFolderRail({
             <div className="mt-4 flex justify-end gap-2">
               <button
                 onClick={() => setConfirm(null)}
-                className="h-8 rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-3 text-[13px] font-medium text-[color:var(--default-button-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]"
+                className="h-8 rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-3 text-[13px] font-medium text-[color:var(--default-button-text,#364658)] transition-colors hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)]"
               >
                 Cancel
               </button>

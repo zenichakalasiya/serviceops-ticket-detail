@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { ArrowLeft, Check, Copy, Download, Loader2 } from 'lucide-react';
 import { toast } from 'sonner';
 import { ConflictArt, RuleCheckArt } from './FormRuleRelatedView';
-import { PLAY_ICON_COLOR, PLAY_ICON_PATH, PlayIcon, ReverseActionArt, SimilarRuleArt } from './FormRuleArt';
+import { PLAY_ICON_COLOR, PLAY_ICON_PATH, PlayIcon, NoFieldRulesArt, ReverseActionArt, SimilarRuleArt } from './FormRuleArt';
 import { GUIDE_CHAPTERS } from './FormRuleGuide';
 import { animatedSvg, slideGif, slideLength } from './formRuleGuideExport';
 
@@ -34,6 +34,7 @@ const ITEMS: Item[] = [
   { id: 'conflict', name: 'Conflict', usedIn: 'Conflicts popup and the guide’s Conflict example', bg: '#F4F6FA', pad: 0, size: '300 × 112', art: <ConflictArt /> },
   { id: 'similar-rule-example', name: 'Similar rule example', usedIn: 'Form Rules Guide › Similar Rule', bg: '#FFFFFF', pad: 12, size: '464 × 102', art: <SimilarRuleArt /> },
   { id: 'reverse-action-example', name: 'Reverse action example', usedIn: 'Form Rules Guide › Reverse Action', bg: '#FFFFFF', pad: 12, size: '464 × 102', art: <ReverseActionArt /> },
+  { id: 'no-field-rules', name: 'No rules on a field (empty state)', usedIn: 'Form Builder › Show Rules sidebar', bg: '#FFFFFF', pad: 12, size: '220 × 132', art: <NoFieldRulesArt className="block h-auto w-full" /> },
 ];
 
 const FONT = "Inter, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif";

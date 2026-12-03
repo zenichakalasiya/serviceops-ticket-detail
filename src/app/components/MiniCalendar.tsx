@@ -88,7 +88,7 @@ export function MiniCalendar({ events = [], title = 'Change Calendar' }: MiniCal
     <div className="border border-[color:var(--detail-border,#DFE5ED)] rounded-lg">
       {/* Header */}
       <div
-        className="flex items-center justify-between p-4 cursor-pointer hover:bg-[color:var(--detail-surface,#f9fafb)]/50 transition-colors"
+        className="flex items-center justify-between p-4 cursor-pointer hover:bg-[color:var(--dropdown-hover-background,#f9fafb)]/50 transition-colors"
         onClick={() => setExpanded(!expanded)}
       >
         <div className="flex items-center gap-2">

@@ -149,7 +149,7 @@ export function DepPickerPanel({
                 <label
                   key={c.id}
                   className={`flex cursor-pointer items-center gap-2.5 rounded px-3 py-2 transition-colors ${
-                    isChecked ? 'bg-[color:var(--detail-surface,#F5FAFF)]' : 'hover:bg-[color:var(--detail-surface,#F9FAFB)]'
+                    isChecked ? 'bg-[color:var(--detail-surface,#F5FAFF)]' : 'hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)]'
                   }`}
                 >
                   <input
@@ -183,7 +183,7 @@ export function DepPickerPanel({
           <div className="flex items-center gap-2">
             <button
               onClick={onClose}
-              className="h-9 rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-4 text-[13px] font-medium text-[color:var(--default-button-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]"
+              className="h-9 rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-4 text-[13px] font-medium text-[color:var(--default-button-text,#364658)] transition-colors hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)]"
             >
               Cancel
             </button>
@@ -268,9 +268,9 @@ const depNodeTypes = { dep: DepNode };
  * document-level listener works without click-to-focus. */
 function DepCanvasControls({ onEscape }: { onEscape?: () => void }) {
   const rf = useReactFlow();
-  const btn = 'inline-flex items-center justify-center size-7 text-[color:var(--detail-text-secondary,#6B7280)] hover:bg-[color:var(--detail-surface,#F5F7FA)] transition-colors';
+  const btn = 'inline-flex items-center justify-center size-7 text-[color:var(--detail-text-secondary,#6B7280)] hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)] transition-colors';
   const card = 'flex flex-col overflow-hidden rounded-lg border border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)] shadow-sm';
-  const padBtn = 'inline-flex items-center justify-center size-7 rounded-md border border-[color:var(--default-button-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)] shadow-sm text-[color:var(--detail-text-secondary,#6B7280)] hover:bg-[color:var(--detail-surface,#F5F7FA)] transition-colors';
+  const padBtn = 'inline-flex items-center justify-center size-7 rounded-md border border-[color:var(--default-button-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)] shadow-sm text-[color:var(--detail-text-secondary,#6B7280)] hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)] transition-colors';
   const panBy = (dx: number, dy: number) => {
     const v = rf.getViewport();
     rf.setViewport({ ...v, x: v.x + dx, y: v.y + dy }, { duration: 120 });

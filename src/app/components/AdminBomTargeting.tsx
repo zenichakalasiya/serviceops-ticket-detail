@@ -74,7 +74,7 @@ export const targetingSummary = (t: Targeting): string => {
   return parts.join(' · ') || 'No conditions yet';
 };
 
-const btnSecondary = 'inline-flex h-8 items-center gap-1.5 rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-3 text-[13px] font-medium text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]';
+const btnSecondary = 'inline-flex h-8 items-center gap-1.5 rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-3 text-[13px] font-medium text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)]';
 const btnPrimary = 'inline-flex h-8 items-center gap-1.5 rounded bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] px-4 text-[13px] font-medium text-[color:var(--on-fill,#fff)] transition-colors hover:bg-[color:var(--primary-button-hover-bg,#3479b5)] hover:[--on-fill:var(--primary-button-text,#fff)]';
 
 /** Small select used across the condition rows. */
@@ -100,7 +100,7 @@ function MiniSelect({ value, placeholder, options, onChange, width = 'w-[190px]'
                 key={o}
                 onClick={() => { onChange(o); setOpen(false); }}
                 className={`flex w-full items-center justify-between gap-2 px-3 py-2 text-left text-[13px] transition-colors ${
-                  o === value ? 'bg-[color:var(--detail-surface,#F5FAFF)] font-medium text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text,#364658)] hover:bg-[color:var(--detail-surface,#F9FAFB)]'
+                  o === value ? 'bg-[color:var(--detail-surface,#F5FAFF)] font-medium text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text,#364658)] hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)]'
                 }`}
               >
                 <span className="truncate">{o}</span>
@@ -167,7 +167,7 @@ export function ChooseCisDrawer({ isOpen, onClose, selected, onApply }: {
             </thead>
             <tbody className="divide-y divide-[color:var(--detail-border,#e5e7eb)]">
               {rows.map((c) => (
-                <tr key={c.id} className="cursor-pointer transition-colors hover:bg-[color:var(--detail-surface,#f9fafb)]" onClick={() => toggle(c.id)}>
+                <tr key={c.id} className="cursor-pointer transition-colors hover:bg-[color:var(--dropdown-hover-background,#f9fafb)]" onClick={() => toggle(c.id)}>
                   <td className="px-3 py-3">
                     <input
                       type="checkbox" checked={picked.includes(c.id)} onChange={() => toggle(c.id)}
@@ -249,7 +249,7 @@ export function ConditionsDrawer({ isOpen, onClose, value, onApply }: {
                 <div className="flex items-center gap-1">
                   <button
                     onClick={() => setGroups((gs) => [...gs, { ...g, id: uid(), rows: g.rows.map((r) => ({ ...r, id: uid() })) }])}
-                    className="inline-flex h-7 items-center gap-1.5 rounded px-2 text-[12px] font-medium text-[color:var(--page-link-color,#3D8BD0)] transition-colors hover:bg-[color:var(--detail-surface,#F5FAFF)]"
+                    className="inline-flex h-7 items-center gap-1.5 rounded px-2 text-[12px] font-medium text-[color:var(--page-link-color,#3D8BD0)] transition-colors hover:bg-[color:var(--dropdown-hover-background,#F5FAFF)]"
                   ><Copy size={13} /> Duplicate group</button>
                   <button
                     onClick={() => setGroups((gs) => gs.filter((x) => x.id !== g.id))}
@@ -275,7 +275,7 @@ export function ConditionsDrawer({ isOpen, onClose, value, onApply }: {
 
               <button
                 onClick={() => setGroups((gs) => gs.map((x) => (x.id === g.id ? { ...x, rows: [...x.rows, { id: uid(), field: '', op: '', value: '' }] } : x)))}
-                className="mt-1 inline-flex h-7 items-center gap-1.5 rounded px-2 text-[12px] font-medium text-[color:var(--page-link-color,#3D8BD0)] transition-colors hover:bg-[color:var(--detail-surface,#F5FAFF)]"
+                className="mt-1 inline-flex h-7 items-center gap-1.5 rounded px-2 text-[12px] font-medium text-[color:var(--page-link-color,#3D8BD0)] transition-colors hover:bg-[color:var(--dropdown-hover-background,#F5FAFF)]"
               ><Plus size={13} /> Add Condition</button>
             </div>
           ))}

@@ -36,7 +36,7 @@ export function ReportsTable({ reports, onReportClick }: { reports: ReportRow[];
           {reports.length === 0 ? (
             <tr><td colSpan={5} className="px-4 py-12 text-center text-[13px] text-[color:var(--detail-text-faint,#9CA3AF)]">No reports in this category yet.</td></tr>
           ) : reports.map((r) => (
-            <tr key={r.id} className="group transition-colors hover:bg-[color:var(--detail-surface,#f9fafb)]">
+            <tr key={r.id} className="group transition-colors hover:bg-[color:var(--dropdown-hover-background,#f9fafb)]">
               <td className="px-4 py-3">
                 <button onClick={() => onReportClick?.(r)} className="max-w-[420px] truncate text-left text-[12px] font-medium text-[color:var(--page-link-color,#3D8BD0)] hover:underline" title={r.name}>
                   {r.name}

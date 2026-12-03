@@ -47,7 +47,7 @@ const SELECT_4PX = '!rounded';
 
 const EMAIL_RE = /^[^\s@,;]+@[^\s@,;]+\.[^\s@,;]+$/;
 const btnPrimary = 'inline-flex h-8 items-center gap-1.5 rounded bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] px-3.5 text-[13px] font-medium text-[color:var(--on-fill,#fff)] transition-colors hover:bg-[color:var(--primary-button-hover-bg,#3478B5)] hover:[--on-fill:var(--primary-button-text,#fff)] disabled:cursor-not-allowed disabled:bg-[color:var(--border-color-hover,#CBD5E1)]';
-const btnSecondary = 'inline-flex h-8 items-center gap-1.5 rounded border border-[color:var(--default-button-border,#d1d5db)] bg-[color:var(--page-background-color,#fff)] px-3.5 text-[13px] font-medium text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F9FAFB)]';
+const btnSecondary = 'inline-flex h-8 items-center gap-1.5 rounded border border-[color:var(--default-button-border,#d1d5db)] bg-[color:var(--page-background-color,#fff)] px-3.5 text-[13px] font-medium text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)]';
 const iconBtn = 'flex size-8 items-center justify-center rounded text-[color:var(--detail-text-secondary,#64748B)] transition-colors hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)] hover:text-[color:var(--detail-text,#364658)]';
 
 /* ── Emails field ─────────────────────────────────────────────────────────────────────────────── */
@@ -209,7 +209,7 @@ function EmailsPopup({ anchor, emails, onChange, onClose }: {
             {complete ? 'Not added yet — press Enter or + to add it.' : `No added email matches “${typed}”.`}
           </div>
         ) : shown.map((e) => (
-          <div key={e} className="group flex h-8 items-center gap-2 px-3 transition-colors hover:bg-[color:var(--detail-surface,#F9FAFB)]">
+          <div key={e} className="group flex h-8 items-center gap-2 px-3 transition-colors hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)]">
             <span className="min-w-0 flex-1 truncate text-[12px] text-[color:var(--detail-text,#364658)]" title={e}>{marked(e)}</span>
             <button
               type="button"

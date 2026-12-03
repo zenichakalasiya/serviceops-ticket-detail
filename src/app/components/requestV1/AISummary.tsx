@@ -241,7 +241,7 @@ export function AISummary({
                       if (option.onClick) option.onClick();
                       setShowMenu(false);
                     }}
-                    className={`w-full flex items-center gap-3 px-4 py-1.5 hover:bg-[color:var(--detail-surface,#F9FAFB)] text-left transition-colors ${option.className || ''}`}
+                    className={`w-full flex items-center gap-3 px-4 py-1.5 hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] text-left transition-colors ${option.className || ''}`}
                   >
                     <option.icon size={16} className={option.className || 'text-[color:var(--detail-text-muted,#7B8FA5)]'} />
                     <span className="text-[13px] text-[color:var(--detail-text,#364658)]">{option.label}</span>

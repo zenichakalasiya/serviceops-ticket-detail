@@ -164,7 +164,7 @@ export function TaskFormPanel({ task, onClose, onSave }: TaskFormPanelProps) {
                       {userGroupOptions.map((option) => (
                         <button
                           key={option}
-                          className="w-full px-4 py-2.5 hover:bg-[color:var(--detail-surface,#F9FAFB)] text-left transition-colors"
+                          className="w-full px-4 py-2.5 hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] text-left transition-colors"
                           onClick={() => {
                             setFormData({ ...formData, userGroup: option });
                             setShowUserGroupDropdown(false);
@@ -194,7 +194,7 @@ export function TaskFormPanel({ task, onClose, onSave }: TaskFormPanelProps) {
                       {assigneeOptions.map((option) => (
                         <button
                           key={option.label}
-                          className="w-full px-4 py-2.5 hover:bg-[color:var(--detail-surface,#F9FAFB)] text-left transition-colors"
+                          className="w-full px-4 py-2.5 hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] text-left transition-colors"
                           onClick={() => {
                             setFormData({ ...formData, assignee: option.label });
                             setShowAssigneeDropdown(false);
@@ -226,7 +226,7 @@ export function TaskFormPanel({ task, onClose, onSave }: TaskFormPanelProps) {
                     {taskTypeOptions.map((option) => (
                       <button
                         key={option}
-                        className="w-full px-4 py-2.5 hover:bg-[color:var(--detail-surface,#F9FAFB)] text-left transition-colors"
+                        className="w-full px-4 py-2.5 hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] text-left transition-colors"
                         onClick={() => {
                           setFormData({ ...formData, taskType: option });
                           setShowTaskTypeDropdown(false);
@@ -273,7 +273,7 @@ export function TaskFormPanel({ task, onClose, onSave }: TaskFormPanelProps) {
                       {statusOptions.map((option) => (
                         <button
                           key={option.label}
-                          className="w-full flex items-center gap-3 px-4 py-2.5 hover:bg-[color:var(--detail-surface,#F9FAFB)] text-left transition-colors"
+                          className="w-full flex items-center gap-3 px-4 py-2.5 hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] text-left transition-colors"
                           onClick={() => {
                             setFormData({ ...formData, status: option.label });
                             setShowStatusDropdown(false);
@@ -307,7 +307,7 @@ export function TaskFormPanel({ task, onClose, onSave }: TaskFormPanelProps) {
                       {priorityOptions.map((option) => (
                         <button
                           key={option.label}
-                          className="w-full flex items-center gap-3 px-4 py-2.5 hover:bg-[color:var(--detail-surface,#F9FAFB)] text-left transition-colors"
+                          className="w-full flex items-center gap-3 px-4 py-2.5 hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] text-left transition-colors"
                           onClick={() => {
                             setFormData({ ...formData, priority: option.label });
                             setShowPriorityDropdown(false);
@@ -351,7 +351,7 @@ export function TaskFormPanel({ task, onClose, onSave }: TaskFormPanelProps) {
                       {['Hours', 'Days', 'Minutes'].map((option) => (
                         <button
                           key={option}
-                          className="w-full px-4 py-2.5 hover:bg-[color:var(--detail-surface,#F9FAFB)] text-left transition-colors"
+                          className="w-full px-4 py-2.5 hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] text-left transition-colors"
                           onClick={() => {
                             setFormData({ ...formData, notifyUnit: option });
                             setShowNotifyUnitDropdown(false);
@@ -381,7 +381,7 @@ export function TaskFormPanel({ task, onClose, onSave }: TaskFormPanelProps) {
             {/* Attachment */}
             <div>
               <label className="block text-xs text-[color:var(--detail-text-muted,#7B8FA5)] mb-1.5">Attachment</label>
-              <button className="px-4 py-2 text-sm bg-[color:var(--page-background-color,#fff)] border border-[color:var(--default-button-border,#DFE5ED)] text-[color:var(--default-button-text,#364658)] rounded hover:bg-[color:var(--detail-surface,#F5F7FA)] hover:border-[color:var(--detail-accent,#3D8BD0)] transition-colors flex items-center gap-2">
+              <button className="px-4 py-2 text-sm bg-[color:var(--page-background-color,#fff)] border border-[color:var(--default-button-border,#DFE5ED)] text-[color:var(--default-button-text,#364658)] rounded hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)] hover:border-[color:var(--detail-accent,#3D8BD0)] transition-colors flex items-center gap-2">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                   <path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48" />
                 </svg>
@@ -396,7 +396,7 @@ export function TaskFormPanel({ task, onClose, onSave }: TaskFormPanelProps) {
         <div className="flex items-center justify-end gap-2 px-6 py-4 border-t border-[color:var(--detail-border,#DFE5ED)]">
           <button
             onClick={onClose}
-            className="px-4 py-2 text-sm text-[color:var(--detail-text-muted,#7B8FA5)] hover:bg-[color:var(--detail-surface,#F5F7FA)] rounded transition-colors"
+            className="px-4 py-2 text-sm text-[color:var(--detail-text-muted,#7B8FA5)] hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)] rounded transition-colors"
           >
             Cancel
           </button>

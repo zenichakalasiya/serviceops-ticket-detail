@@ -45,12 +45,12 @@ type Screen = { kind: 'list'; open?: string } | { kind: 'form'; id?: string; fro
 
 const iconBtn = 'flex size-8 items-center justify-center rounded text-[color:var(--detail-text-secondary,#64748B)] transition-colors hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)] hover:text-[color:var(--detail-text,#364658)] disabled:pointer-events-none disabled:opacity-40 disabled:hover:bg-transparent';
 /** The drawer header's boxed icon button (ticket header: Watch, Edit). */
-const boxedBtn = 'inline-flex h-8 w-8 items-center justify-center rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text-secondary,#6b7280)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)] disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-[color:var(--page-background-color,#fff)]';
+const boxedBtn = 'inline-flex h-8 w-8 items-center justify-center rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text-secondary,#6b7280)] transition-colors hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)] disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-[color:var(--page-background-color,#fff)]';
 const inputCls = formInputCls.replace('rounded-md', 'rounded');
 const typeOptions = COMPLIANCE_TYPES.map((t) => ({ value: t, label: t }));
 
 /* The product's secondary outlined CTA (the listings' Filters button, OS Upgrade's outlined CTAs): white, #DFE5ED border, 13px. */
-const SECONDARY_CTA = 'inline-flex h-8 items-center gap-1.5 rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-3 text-[13px] font-medium text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]';
+const SECONDARY_CTA = 'inline-flex h-8 items-center gap-1.5 rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-3 text-[13px] font-medium text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)]';
 
 const DEFAULT_READ_ONLY = 'A Predefined benchmark is read only — clone it to make an editable copy';
 /** How a benchmark's origin reads on screen: the stored 'Default' shows as "Predefined" (Zeni, 17 Nov 2026). */
@@ -184,7 +184,7 @@ export function AdminComplianceBenchmarkModule({ benchmarks, onChange, onEditor 
             <h3 className="text-[15px] font-semibold text-[color:var(--detail-text,#364658)]">Delete “{pendingDelete.name}”?</h3>
             <p className="mt-1.5 text-[13px] leading-[1.6] text-[color:var(--detail-text-secondary,#64748B)]">The benchmark is removed. Its rules stay in the catalogue.</p>
             <div className="mt-5 flex justify-end gap-2">
-              <button type="button" onClick={() => setPendingDelete(null)} className="h-9 rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-4 text-[13px] font-medium text-[color:var(--default-button-text,#364658)] hover:bg-[color:var(--detail-surface,#F9FAFB)]">Cancel</button>
+              <button type="button" onClick={() => setPendingDelete(null)} className="h-9 rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-4 text-[13px] font-medium text-[color:var(--default-button-text,#364658)] hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)]">Cancel</button>
               <button
                 type="button"
                 onClick={() => {
@@ -305,7 +305,7 @@ function BenchmarkList({ benchmarks, onOpen, onCreate, onEdit, onClone, onDelete
             {pageRows.length === 0 ? (
               <tr><td colSpan={7} className="px-4 py-12 text-center text-[13px] text-[color:var(--detail-text-faint,#9CA3AF)]">No benchmark matches these filters.</td></tr>
             ) : pageRows.map((b) => (
-              <tr key={b.id} onClick={() => onOpen(b.id)} className="cursor-pointer transition-colors hover:bg-[color:var(--detail-surface,#f9fafb)]">
+              <tr key={b.id} onClick={() => onOpen(b.id)} className="cursor-pointer transition-colors hover:bg-[color:var(--dropdown-hover-background,#f9fafb)]">
                 <td className="whitespace-nowrap px-4 py-3"><span className="rounded bg-[color:var(--detail-pill-bg,#e8f4fd)] px-1.5 py-px text-[12px] font-medium text-[color:var(--detail-accent,#3D8BD0)]">{b.id}</span></td>
                 <td className="px-4 py-3">
                   <span className="line-clamp-2 break-words text-[13px] font-medium text-[color:var(--detail-text,#364658)] hover:text-[color:var(--detail-accent,#3D8BD0)]" title={b.name}>{b.name}</span>
@@ -605,7 +605,7 @@ function GroupNode({ g, number, depth, ops, siblingNext }: { g: RuleGroup; numbe
     const r = ruleById(id);
     if (!r) return null;
     return (
-      <div key={id} onClick={() => ops.onOpenRule?.(id)} style={{ paddingLeft: pad + 28 }} className={`group/row flex items-center gap-3 border-t border-[color:var(--detail-border-soft,#EEF1F4)] py-2 pr-3 transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)] ${ops.onOpenRule ? 'cursor-pointer' : ''}`}>
+      <div key={id} onClick={() => ops.onOpenRule?.(id)} style={{ paddingLeft: pad + 28 }} className={`group/row flex items-center gap-3 border-t border-[color:var(--detail-border-soft,#EEF1F4)] py-2 pr-3 transition-colors hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)] ${ops.onOpenRule ? 'cursor-pointer' : ''}`}>
         <span className="h-4 w-[3px] flex-shrink-0 rounded-full" style={{ backgroundColor: SEVERITY_PILL[r.severity].bar }} title={r.severity} />
         <span className="flex-shrink-0 text-[12px] tabular-nums text-[color:var(--detail-text-muted,#7B8FA5)]">{n}</span>
         <span className="line-clamp-2 min-w-0 flex-1 break-words text-[13px] text-[color:var(--detail-text,#364658)] decoration-[color:var(--detail-text-faint,#94A3B8)] decoration-dotted underline-offset-[3px] group-hover/row:underline" title={r.name}>{r.name}</span>
@@ -642,7 +642,7 @@ function GroupNode({ g, number, depth, ops, siblingNext }: { g: RuleGroup; numbe
                     onMouseEnter={() => ops.setPreview?.({ at: g.id, mode })}
                     onMouseLeave={() => ops.setPreview?.(null)}
                     onClick={() => { closeMenu(); fn(); }}
-                    className="flex w-full items-center gap-2.5 px-3 py-2 text-left text-[13px] text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)] disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-transparent"
+                    className="flex w-full items-center gap-2.5 px-3 py-2 text-left text-[13px] text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)] disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-transparent"
                   >
                     <span className="text-[color:var(--detail-text-muted,#7B8FA5)]">{icon}</span>{label}
                   </button>
@@ -664,7 +664,7 @@ function GroupNode({ g, number, depth, ops, siblingNext }: { g: RuleGroup; numbe
       <div
         onClick={(e) => { if (!(e.target as HTMLElement).closest('input,button')) ops.onToggle(g.id); }}
         style={{ paddingLeft: pad }}
-        className={`group/gr flex min-h-[44px] cursor-pointer items-center gap-2 py-1.5 pr-3 transition-colors ${depth ? 'border-t border-[color:var(--detail-border-soft,#EEF1F4)] bg-[color:var(--detail-surface,#FAFBFC)] hover:bg-[color:var(--detail-surface,#F5F7FA)]' : 'bg-[color:var(--detail-surface,#F6F9FC)]'} ${ops.showErrors && blank && depth ? 'ring-1 ring-inset ring-[color:var(--red-50,#F25C4E)]' : ''}`}
+        className={`group/gr flex min-h-[44px] cursor-pointer items-center gap-2 py-1.5 pr-3 transition-colors ${depth ? 'border-t border-[color:var(--detail-border-soft,#EEF1F4)] bg-[color:var(--detail-surface,#FAFBFC)] hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)]' : 'bg-[color:var(--detail-surface,#F6F9FC)]'} ${ops.showErrors && blank && depth ? 'ring-1 ring-inset ring-[color:var(--red-50,#F25C4E)]' : ''}`}
       >
         <button type="button" onClick={() => ops.onToggle(g.id)} aria-label={isOpen ? 'Collapse group' : 'Expand group'} aria-expanded={isOpen} className="flex size-5 flex-shrink-0 items-center justify-center rounded text-[color:var(--detail-text-muted,#7B8FA5)] hover:bg-[color:var(--detail-segment-active-bg,#EEF2F6)] hover:text-[color:var(--detail-text,#364658)]">
           <ChevronRight size={14} className={`transition-transform ${isOpen ? 'rotate-90' : ''}`} />
@@ -964,7 +964,7 @@ function GroupExplorer({ groups, setGroups, rootName, naming, setNaming, expande
       <button
         type="button"
         onClick={() => addInside({ kind: 'root' })}
-        className="flex h-11 w-full items-center justify-center gap-1.5 rounded-lg border border-dashed border-[color:var(--default-button-border,#CBD5E1)] text-[13px] font-medium text-[color:var(--detail-accent,#3D8BD0)] transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)] hover:bg-[color:var(--detail-surface,#F5FAFF)]"
+        className="flex h-11 w-full items-center justify-center gap-1.5 rounded-lg border border-dashed border-[color:var(--default-button-border,#CBD5E1)] text-[13px] font-medium text-[color:var(--detail-accent,#3D8BD0)] transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)] hover:bg-[color:var(--dropdown-hover-background,#F5FAFF)]"
       ><Plus size={15} /> Add rule group</button>
       {ctx && createPortal(
         <>
@@ -977,7 +977,7 @@ function GroupExplorer({ groups, setGroups, rootName, naming, setNaming, expande
                 disabled={!!reason}
                 title={reason ? textOf(reason) : undefined}
                 onClick={() => { setCtx(null); fn(); }}
-                className={`flex w-full items-center gap-2.5 px-3 py-2 text-left text-[13px] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)] disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-transparent ${label === 'Delete' ? 'text-[color:var(--detail-tag-danger-text,#DC2626)]' : 'text-[color:var(--detail-text,#364658)]'}`}
+                className={`flex w-full items-center gap-2.5 px-3 py-2 text-left text-[13px] transition-colors hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)] disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-transparent ${label === 'Delete' ? 'text-[color:var(--detail-tag-danger-text,#DC2626)]' : 'text-[color:var(--detail-text,#364658)]'}`}
               >
                 <span className={label === 'Delete' ? 'text-[color:var(--detail-tag-danger-text,#DC2626)]' : 'text-[color:var(--detail-text-muted,#7B8FA5)]'}>{icon}</span>{label}
               </button>
@@ -1412,7 +1412,7 @@ function BenchmarkForm({ editing, source, names, onCancel, onSave }: {
         {/* The page's actions live with its title; a blocked Save always says why, beside it. */}
         <div className="ml-auto flex flex-shrink-0 items-center gap-2.5">
           {tried && reason && <span className="text-[12px] text-[color:var(--red-50,#F25C4E)]">{reason}</span>}
-          <button type="button" onClick={onCancel} className="rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-3 py-1.5 text-[12px] font-medium text-[color:var(--detail-text-muted,#7B8FA5)] transition-colors hover:bg-[color:var(--detail-surface,#F9FAFB)] hover:text-[color:var(--detail-text,#364658)]">Cancel</button>
+          <button type="button" onClick={onCancel} className="rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-3 py-1.5 text-[12px] font-medium text-[color:var(--detail-text-muted,#7B8FA5)] transition-colors hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] hover:text-[color:var(--detail-text,#364658)]">Cancel</button>
           <button type="button" onClick={save} className="rounded bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] px-3 py-1.5 text-[12px] font-medium text-[color:var(--on-fill,#fff)] transition-colors hover:bg-[color:var(--primary-button-hover-bg,#3478B5)] hover:[--on-fill:var(--primary-button-text,#fff)]">{editing ? 'Update Benchmark' : 'Create Benchmark'}</button>
         </div>
       </div>
@@ -1541,7 +1541,7 @@ function BenchmarkForm({ editing, source, names, onCancel, onSave }: {
             <button
               type="button"
               onClick={() => { const g = newGroup(''); setGroups((gs) => [...gs, g]); setExpanded((s) => new Set(s).add(g.id)); setNaming((s) => new Set(s).add(g.id)); }}
-              className="flex h-11 w-full items-center justify-center gap-1.5 rounded-lg border border-dashed border-[color:var(--default-button-border,#CBD5E1)] text-[13px] font-medium text-[color:var(--detail-accent,#3D8BD0)] transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)] hover:bg-[color:var(--detail-surface,#F5FAFF)]"
+              className="flex h-11 w-full items-center justify-center gap-1.5 rounded-lg border border-dashed border-[color:var(--default-button-border,#CBD5E1)] text-[13px] font-medium text-[color:var(--detail-accent,#3D8BD0)] transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)] hover:bg-[color:var(--dropdown-hover-background,#F5FAFF)]"
             ><Plus size={15} /> Add rule group</button>
           </div>
           )}
@@ -1586,7 +1586,7 @@ function BenchmarkForm({ editing, source, names, onCancel, onSave }: {
               Its {allGroups(confirmGroup.children ?? []).length} sub-group{allGroups(confirmGroup.children ?? []).length === 1 ? '' : 's'} and {groupRuleIds(confirmGroup).length} attached rule{groupRuleIds(confirmGroup).length === 1 ? '' : 's'} go with it. The rules stay in the catalogue.
             </p>
             <div className="mt-5 flex justify-end gap-2">
-              <button type="button" onClick={() => setConfirmGroup(null)} className="h-9 rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-4 text-[13px] font-medium text-[color:var(--default-button-text,#364658)] hover:bg-[color:var(--detail-surface,#F9FAFB)]">Cancel</button>
+              <button type="button" onClick={() => setConfirmGroup(null)} className="h-9 rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-4 text-[13px] font-medium text-[color:var(--default-button-text,#364658)] hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)]">Cancel</button>
               <button type="button" onClick={() => { const id = confirmGroup.id; setGroups((gs) => dropGroup(gs, id)); setConfirmGroup(null); }} className="h-9 rounded bg-[color:var(--red-60-fill,#DC2626)] px-4 text-[13px] font-medium text-[color:var(--on-fill,#fff)] hover:bg-[color:var(--red-70-fill,#B91C1C)]">Delete group</button>
             </div>
           </div>

@@ -1,24 +1,27 @@
-# Handoff — 2026-12-02
+# Handoff — 2026-12-03
 
 ## Read first
-CLAUDE.md › "Vulnerability (New)" section (latest bullets at the foot).
+CLAUDE.md › "Vulnerability (New)" and its last bullet (3 Dec 2026).
 
 ## What we worked on this session
-Vulnerability (New) dashboard Over Time chart, row order, and sub-module renames.
+Vulnerability (New) dashboard and listing polish.
 
 ## Completed
-- Over Time chart: V1 (three lines) | V2 (open line + columns), shared axis, cleaner tooltip.
-- Swapped Most Vulnerable Software row with Age Matrix row.
-- Renamed Detected CVEs → Vulnerabilities, Vulnerabilities → Remediation.
+- Old checkbox "Vulnerabilities Over Time" chart restored; V1|V2 pill removed.
+- Sidebar order: Dashboard · Vulnerabilities · Remediation · Endpoints · Exceptions.
+- Fixes Arrived widget (full width) with 10 chart looks A–J + 7/15/30 day switch; all verified in browser, no errors.
+- Instant tooltip on P0–P4 columns of the Vulnerabilities priority KPI.
 
 ## In progress
-Nothing mid-flight.
+Zeni to pick ONE Fixes Arrived look; then delete the rest and the A–J pill (`FA_LOOKS` in VmDashboardV2.tsx).
 
-## Next steps (awaiting Zeni)
-- Row-hover colour choice; which Patches sub-grid needs Deploy/Manual CTAs; How-to-fix variant V1–V6; Over Time V1 or V2 final; Daily|Weekly switch?
+## Next steps
+- Remove unpicked looks once chosen.
+- Drill from 15/30-day views uses the 7-day `x_newFix` filter — add a matching filter if needed.
 
 ## Decisions made
-- Routes kept (`vm-cves`, `vm-vulnerabilities`) so links still work.
+- Endpoints = all endpoints carrying the newly fixed CVEs (Zeni).
+- Sample arrival dates accepted (Zeni).
 
 ## Gotchas & notes
-- Resolved-per-day is sample data. Saved views in localStorage may keep old view names.
+- Sankey animates in; screenshot after ~2.5s or it looks cut off.

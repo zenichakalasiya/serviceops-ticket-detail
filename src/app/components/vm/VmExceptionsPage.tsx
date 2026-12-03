@@ -59,7 +59,7 @@ export function VmExceptionsPage({ onNavigate }: { onNavigate?: (page: string) =
             <h3 className="text-[16px] font-semibold text-[color:var(--detail-text,#364658)]">Remove this exception?</h3>
             <p className="mt-2 text-[13px] leading-[1.55] text-[color:var(--detail-text-secondary,#64748B)]">{target.name} comes back in Detected CVEs on {endpointsOf(target).length} endpoint{endpointsOf(target).length === 1 ? '' : 's'}.</p>
             <div className="mt-5 flex justify-end gap-2">
-              <button type="button" onClick={() => setConfirm(null)} className="inline-flex h-8 items-center rounded border border-[color:var(--default-button-border,#DFE5ED)] px-3 text-[13px] font-medium text-[color:var(--default-button-text,#364658)] hover:bg-[color:var(--detail-surface,#F5F7FA)]">Cancel</button>
+              <button type="button" onClick={() => setConfirm(null)} className="inline-flex h-8 items-center rounded border border-[color:var(--default-button-border,#DFE5ED)] px-3 text-[13px] font-medium text-[color:var(--default-button-text,#364658)] hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)]">Cancel</button>
               <button type="button" onClick={() => { removeVmException(target.id); setConfirm(null); toast.success(`Exception removed. ${target.name} is back in Detected CVEs.`); }} className="inline-flex h-8 items-center rounded bg-[color:var(--red-60-fill,#DC2626)] px-3 text-[13px] font-medium text-white hover:opacity-90">Remove</button>
             </div>
           </div>

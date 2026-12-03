@@ -126,7 +126,7 @@ function Composer({ onPost }: { onPost: (text: string) => void }) {
           <div className="mt-2 flex items-center justify-end gap-2">
             <button
               onClick={() => { setDraft(''); setOpen(false); }}
-              className="rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-3 py-1.5 text-[12px] font-medium text-[color:var(--default-button-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]"
+              className="rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-3 py-1.5 text-[12px] font-medium text-[color:var(--default-button-text,#364658)] transition-colors hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)]"
             >
               Cancel
             </button>
@@ -204,7 +204,7 @@ export function ArticleComments({ articleId, comments: controlled, onCommentsCha
       {comments.length > 3 && (
         <button
           onClick={() => setShowAll(true)}
-          className="mt-5 inline-flex items-center gap-1 rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-3 py-1.5 text-[12px] font-medium text-[color:var(--detail-accent,#3D8BD0)] transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)] hover:bg-[color:var(--detail-surface,#F5F9FD)]"
+          className="mt-5 inline-flex items-center gap-1 rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-3 py-1.5 text-[12px] font-medium text-[color:var(--detail-accent,#3D8BD0)] transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)] hover:bg-[color:var(--dropdown-hover-background,#F5F9FD)]"
         >
           View all {comments.length} comments
           <ChevronRight size={14} />

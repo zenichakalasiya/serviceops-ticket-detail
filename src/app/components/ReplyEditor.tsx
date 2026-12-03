@@ -375,7 +375,7 @@ export function ReplyEditor({
                     
                     {/* Acknowledge */}
                     <button 
-                      className="w-full flex items-center gap-2 px-3 py-2 hover:bg-[color:var(--detail-surface,#F9FAFB)] transition-colors text-left"
+                      className="w-full flex items-center gap-2 px-3 py-2 hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] transition-colors text-left"
                       onClick={() => {
                         setShowAIAssistMenu(false);
                         handleReplyWithAI('Acknowledge');
@@ -387,7 +387,7 @@ export function ReplyEditor({
                     
                     {/* Request Additional Details */}
                     <button 
-                      className="w-full flex items-center gap-2 px-3 py-2 hover:bg-[color:var(--detail-surface,#F9FAFB)] transition-colors text-left"
+                      className="w-full flex items-center gap-2 px-3 py-2 hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] transition-colors text-left"
                       onClick={() => {
                         setShowAIAssistMenu(false);
                         handleReplyWithAI('Request Additional Details');
@@ -399,7 +399,7 @@ export function ReplyEditor({
                     
                     {/* Follow up */}
                     <button 
-                      className="w-full flex items-center gap-2 px-3 py-2 hover:bg-[color:var(--detail-surface,#F9FAFB)] transition-colors text-left"
+                      className="w-full flex items-center gap-2 px-3 py-2 hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] transition-colors text-left"
                       onClick={() => {
                         setShowAIAssistMenu(false);
                         handleReplyWithAI('Follow up');
@@ -411,7 +411,7 @@ export function ReplyEditor({
                     
                     {/* Request Closure Confirmation */}
                     <button 
-                      className="w-full flex items-center gap-2 px-3 py-2 hover:bg-[color:var(--detail-surface,#F9FAFB)] transition-colors text-left"
+                      className="w-full flex items-center gap-2 px-3 py-2 hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] transition-colors text-left"
                       onClick={() => {
                         setShowAIAssistMenu(false);
                         handleReplyWithAI('Request Closure\nConfirmation');
@@ -431,7 +431,7 @@ export function ReplyEditor({
                     
                     {/* Rephrase */}
                     <button 
-                      className="w-full flex items-center gap-2 px-3 py-2 hover:bg-[color:var(--detail-surface,#F9FAFB)] transition-colors text-left"
+                      className="w-full flex items-center gap-2 px-3 py-2 hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] transition-colors text-left"
                       onClick={() => setShowAIAssistMenu(false)}
                     >
                       <RefreshCw size={14} className="text-[color:var(--detail-text,#364658)]" />
@@ -440,7 +440,7 @@ export function ReplyEditor({
                     
                     {/* Make longer */}
                     <button 
-                      className="w-full flex items-center gap-2 px-3 py-2 hover:bg-[color:var(--detail-surface,#F9FAFB)] transition-colors text-left"
+                      className="w-full flex items-center gap-2 px-3 py-2 hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] transition-colors text-left"
                       onClick={() => setShowAIAssistMenu(false)}
                     >
                       <TextCursorInput size={14} className="text-[color:var(--detail-text,#364658)]" />
@@ -449,7 +449,7 @@ export function ReplyEditor({
                     
                     {/* Make shorter */}
                     <button 
-                      className="w-full flex items-center gap-2 px-3 py-2 hover:bg-[color:var(--detail-surface,#F9FAFB)] transition-colors text-left"
+                      className="w-full flex items-center gap-2 px-3 py-2 hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] transition-colors text-left"
                       onClick={() => setShowAIAssistMenu(false)}
                     >
                       <Minimize2 size={14} className="text-[color:var(--detail-text,#364658)]" />
@@ -459,7 +459,7 @@ export function ReplyEditor({
                     {/* Change tone - with submenu */}
                     <div className="relative">
                       <button 
-                        className="w-full flex items-center gap-2 px-3 py-2 hover:bg-[color:var(--detail-surface,#F9FAFB)] transition-colors text-left justify-between"
+                        className="w-full flex items-center gap-2 px-3 py-2 hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] transition-colors text-left justify-between"
                         onClick={() => setShowToneSubmenu(!showToneSubmenu)}
                       >
                         <div className="flex items-center gap-2">
@@ -474,7 +474,7 @@ export function ReplyEditor({
                         <div className="absolute left-full bottom-0 ml-1 w-[160px] bg-[color:var(--dropdown-background,#fff)] border border-[color:var(--detail-border,#DFE5ED)] rounded-lg shadow-lg z-50">
                           <div className="py-2">
                             <button 
-                              className="w-full flex items-center gap-2 px-3 py-2 hover:bg-[color:var(--detail-surface,#F9FAFB)] transition-colors text-left"
+                              className="w-full flex items-center gap-2 px-3 py-2 hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] transition-colors text-left"
                               onClick={() => {
                                 setShowToneSubmenu(false);
                                 setShowAIAssistMenu(false);
@@ -485,7 +485,7 @@ export function ReplyEditor({
                             </button>
                             
                             <button 
-                              className="w-full flex items-center gap-2 px-3 py-2 hover:bg-[color:var(--detail-surface,#F9FAFB)] transition-colors text-left"
+                              className="w-full flex items-center gap-2 px-3 py-2 hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] transition-colors text-left"
                               onClick={() => {
                                 setShowToneSubmenu(false);
                                 setShowAIAssistMenu(false);
@@ -496,7 +496,7 @@ export function ReplyEditor({
                             </button>
                             
                             <button 
-                              className="w-full flex items-center gap-2 px-3 py-2 hover:bg-[color:var(--detail-surface,#F9FAFB)] transition-colors text-left"
+                              className="w-full flex items-center gap-2 px-3 py-2 hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] transition-colors text-left"
                               onClick={() => {
                                 setShowToneSubmenu(false);
                                 setShowAIAssistMenu(false);
@@ -507,7 +507,7 @@ export function ReplyEditor({
                             </button>
                             
                             <button 
-                              className="w-full flex items-center gap-2 px-3 py-2 hover:bg-[color:var(--detail-surface,#F9FAFB)] transition-colors text-left"
+                              className="w-full flex items-center gap-2 px-3 py-2 hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] transition-colors text-left"
                               onClick={() => {
                                 setShowToneSubmenu(false);
                                 setShowAIAssistMenu(false);
@@ -518,7 +518,7 @@ export function ReplyEditor({
                             </button>
                             
                             <button 
-                              className="w-full flex items-center gap-2 px-3 py-2 hover:bg-[color:var(--detail-surface,#F9FAFB)] transition-colors text-left"
+                              className="w-full flex items-center gap-2 px-3 py-2 hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] transition-colors text-left"
                               onClick={() => {
                                 setShowToneSubmenu(false);
                                 setShowAIAssistMenu(false);

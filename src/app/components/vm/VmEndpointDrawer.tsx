@@ -238,14 +238,14 @@ function TrendRange({ value, onPick }: { value: string; onPick: (v: string) => v
               </div>
               {err && <p className="mt-2 text-[12px] text-[color:var(--detail-tag-danger-text,#B42318)]">{err}</p>}
               <div className="mt-4 flex items-center justify-end gap-2 border-t border-[color:var(--detail-border-soft,#F0F1F3)] pt-3">
-                <button type="button" onClick={() => { setFrom(''); setTo(''); setErr(''); }} className="rounded border border-[color:var(--default-button-border,#DFE5ED)] px-3 py-1.5 text-[13px] font-medium text-[color:var(--default-button-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]">Clear</button>
+                <button type="button" onClick={() => { setFrom(''); setTo(''); setErr(''); }} className="rounded border border-[color:var(--default-button-border,#DFE5ED)] px-3 py-1.5 text-[13px] font-medium text-[color:var(--default-button-text,#364658)] transition-colors hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)]">Clear</button>
                 <button type="button" onClick={apply} className="rounded bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] px-3 py-1.5 text-[13px] font-medium text-[color:var(--on-fill,#fff)] transition-colors hover:bg-[color:var(--primary-button-hover-bg,#2F7AB8)] hover:[--on-fill:var(--primary-button-text,#fff)]">Apply</button>
               </div>
             </div>
             <div className="w-[190px] flex-shrink-0 border-l border-[color:var(--detail-border-soft,#F0F1F3)] p-2">
               <div className="px-2 pb-1 pt-1.5 text-[11px] font-semibold uppercase tracking-wider text-[color:var(--detail-text-muted,#7B8FA5)]">Quick ranges</div>
               {DAY_RANGES.map((q) => (
-                <button key={q.k} type="button" onClick={() => { onPick(q.label); setOpen(false); }} className={`flex w-full items-center justify-between rounded px-2 py-1.5 text-left text-[13px] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)] ${value === q.label ? 'bg-[color:var(--detail-surface,#F5FAFF)] font-medium text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text,#364658)]'}`}>
+                <button key={q.k} type="button" onClick={() => { onPick(q.label); setOpen(false); }} className={`flex w-full items-center justify-between rounded px-2 py-1.5 text-left text-[13px] transition-colors hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)] ${value === q.label ? 'bg-[color:var(--detail-surface,#F5FAFF)] font-medium text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text,#364658)]'}`}>
                   {q.label}{value === q.label && <Check size={14} />}
                 </button>
               ))}
@@ -427,7 +427,7 @@ function VulnTrend({ ep }: { ep: VmEndpoint }) {
           {TREND_SERIES.map((sr) => {
             const checked = on.includes(sr.key), total = data.cum[sr.key][last];
             return (
-              <label key={sr.key} className="flex cursor-pointer items-center gap-2 rounded px-2 py-[5px] text-[12.5px] text-[color:var(--detail-text,#364658)] hover:bg-[color:var(--detail-surface,#F7F9FB)]">
+              <label key={sr.key} className="flex cursor-pointer items-center gap-2 rounded px-2 py-[5px] text-[12.5px] text-[color:var(--detail-text,#364658)] hover:bg-[color:var(--dropdown-hover-background,#F7F9FB)]">
                 <input type="checkbox" checked={checked} onChange={() => setOn((v) => (checked ? v.filter((k) => k !== sr.key) : [...v, sr.key]))} className="sr-only" />
                 <span className="flex size-3.5 flex-shrink-0 items-center justify-center rounded-[3px] border" style={{ borderColor: checked ? sr.color : 'var(--detail-border,#CBD5E1)', backgroundColor: checked ? sr.color : '#fff' }}>{checked && <svg viewBox="0 0 12 12" className="size-2.5"><path d="M2.5 6.2l2.3 2.3 4.7-5" fill="none" stroke="#fff" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>}</span>
                 <span className={`min-w-0 flex-1 truncate ${checked ? '' : 'text-[color:var(--detail-text-muted,#7B8FA5)]'}`}>{sr.label}</span>
@@ -494,7 +494,7 @@ function SoftwareComponents({ rows, sw }: { rows: VmComponent[]; sw: VmSoftware 
             <thead><tr className="border-b border-[color:var(--detail-border,#e5e7eb)]">{['Component', 'Version', 'Kind', 'Location'].map((h) => <th key={h} className={th}>{h}</th>)}</tr></thead>
             <tbody className="divide-y divide-[color:var(--detail-border,#e5e7eb)]">
               {page.map((x) => (
-                <tr key={`${x.name}@${x.version}`} className="transition-colors hover:bg-[color:var(--detail-surface,#f9fafb)]">
+                <tr key={`${x.name}@${x.version}`} className="transition-colors hover:bg-[color:var(--dropdown-hover-background,#f9fafb)]">
                   <td className={`${td} truncate font-medium`} title={x.name}>{x.name}</td>
                   <td className={`${tdMuted} truncate ${mono}`} title={x.version}>{x.version || '—'}</td>
                   <td className={`${tdMuted} truncate`}>{x.kind}</td>
@@ -535,7 +535,7 @@ function SoftwareFixes({ fixes, cvesOf, onOpen, onDeploy }: { fixes: VmFix[]; cv
         </tr></thead>
         <tbody className="divide-y divide-[color:var(--detail-border,#e5e7eb)]">
           {cf.filtered.map((fx) => { const can = fixActionOf(fx) === 'fix'; return (
-            <tr key={fx.id} onClick={() => onOpen(fx)} className="cursor-pointer transition-colors hover:bg-[color:var(--detail-surface,#f9fafb)]">
+            <tr key={fx.id} onClick={() => onOpen(fx)} className="cursor-pointer transition-colors hover:bg-[color:var(--dropdown-hover-background,#f9fafb)]">
               <td className="px-4 py-3" onClick={(ev) => ev.stopPropagation()}><input type="checkbox" aria-label={`Select ${fx.id}`} className={box} disabled={!can} title={can ? undefined : 'A manual patch is applied by hand: click the row for its steps'} checked={sel.includes(fx.id)} onChange={() => setSel((s) => (s.includes(fx.id) ? s.filter((x) => x !== fx.id) : [...s, fx.id]))} /></td>
               <td className="px-4 py-3">{can ? <IdLink id={fx.id} onClick={() => onOpen(fx)} title="Open this patch" /> : <span className="text-[12px] text-[color:var(--detail-text-faint,#B6C0CC)]">—</span>}</td>
               <td className={`${td} truncate`} title={fx.title}>{fx.title}</td>
@@ -575,7 +575,7 @@ function SoftwareVulns({ rows: raw, onCve, onDetails, sort }: { rows: VmFinding[
               {page.map((x) => {
                 const c = vmCve(x.cve)!;
                 return (
-                  <tr key={x.id} onClick={() => onDetails(x.id)} title="View details" className={`cursor-pointer transition-colors ${x.id === topId ? 'bg-[color:var(--detail-tag-warning-bg,#FFFBEB)]' : 'hover:bg-[color:var(--detail-surface,#f9fafb)]'}`}>
+                  <tr key={x.id} onClick={() => onDetails(x.id)} title="View details" className={`cursor-pointer transition-colors ${x.id === topId ? 'bg-[color:var(--detail-tag-warning-bg,#FFFBEB)]' : 'hover:bg-[color:var(--dropdown-hover-background,#f9fafb)]'}`}>
                     <td className="px-4 py-3"><span className="flex items-center gap-1.5"><IdLink id={c.id} onClick={() => onCve(c.id)} title="Open this CVE" />{c.kev && <Tag>KEV</Tag>}</span></td>
                     <td className={`${tdMuted} truncate ${mono}`} title={x.version}>{x.version || '—'}</td>
                     <td className={`${tdMuted} truncate ${mono}`} title={x.fixedVersion}>{x.fixedVersion || x.fixKb || '—'}</td>
@@ -644,7 +644,7 @@ function VulnWidget({ ep, onOpen, onSoftware }: { ep: VmEndpoint; onOpen: (view:
       {parts.map((p) => (
         <li key={p.name}>
           <button type="button" onClick={() => openPart(p)} onMouseEnter={() => setHot(p.name)} onMouseLeave={() => setHot(null)} title={tip(p)}
-            className={`flex w-full items-center gap-2 rounded px-1 py-0.5 text-left text-[12px] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)] ${hot && hot !== p.name ? 'opacity-50' : ''}`}>
+            className={`flex w-full items-center gap-2 rounded px-1 py-0.5 text-left text-[12px] transition-colors hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)] ${hot && hot !== p.name ? 'opacity-50' : ''}`}>
             <span className="size-2 flex-shrink-0 rounded-full" style={{ background: p.color }} />
             <span className="min-w-0 flex-1 truncate text-[color:var(--detail-text-secondary,#4A5568)]">{p.name}</span>
             <span className="flex-shrink-0 tabular-nums font-medium text-[color:var(--detail-text,#364658)]">{p.n.toLocaleString()}</span>
@@ -665,7 +665,7 @@ function VulnWidget({ ep, onOpen, onSoftware }: { ep: VmEndpoint; onOpen: (view:
                 opacity={hot && hot !== p.name ? 0.3 : 1} className="cursor-pointer transition-opacity" onMouseEnter={() => setHot(p.name)} onMouseLeave={() => setHot(null)} onClick={() => openPart(p)}><title>{tip(p)}</title></circle>
             ); off += len; return el; })}
           </svg>
-          <button type="button" onClick={() => onOpen('vulns')} title="Open the vulnerabilities" className="absolute inset-[22px] flex flex-col items-center justify-center rounded-full hover:bg-[color:var(--detail-surface,#F7F9FB)]">
+          <button type="button" onClick={() => onOpen('vulns')} title="Open the vulnerabilities" className="absolute inset-[22px] flex flex-col items-center justify-center rounded-full hover:bg-[color:var(--dropdown-hover-background,#F7F9FB)]">
             <b className="text-[18px] font-semibold leading-none tabular-nums text-[color:var(--page-text-color,#1E293B)]">{total.toLocaleString()}</b>
             <span className="mt-1 text-[10px] leading-tight text-[color:var(--detail-text-muted,#7B8FA5)]">vulnerabilities</span>
           </button>
@@ -752,7 +752,7 @@ function PatchesWidget({ deployable, manual, onOpen }: { deployable: number; man
                   opacity={hot && hot !== p.name ? 0.3 : 1} className="cursor-pointer transition-opacity" onMouseEnter={() => setHot(p.name)} onMouseLeave={() => setHot(null)} onClick={onOpen}><title>{`${p.name}: ${p.n}`}</title></circle>
               ); off += len; return el; })}
             </svg>
-            <button type="button" onClick={onOpen} title="Open the patches" className="absolute inset-[22px] flex flex-col items-center justify-center rounded-full hover:bg-[color:var(--detail-surface,#F7F9FB)]">
+            <button type="button" onClick={onOpen} title="Open the patches" className="absolute inset-[22px] flex flex-col items-center justify-center rounded-full hover:bg-[color:var(--dropdown-hover-background,#F7F9FB)]">
               <b className="text-[18px] font-semibold leading-none tabular-nums text-[color:var(--page-text-color,#1E293B)]">{total.toLocaleString()}</b>
               <span className="mt-1 text-[10px] leading-tight text-[color:var(--detail-text-muted,#7B8FA5)]">patches</span>
             </button>
@@ -761,7 +761,7 @@ function PatchesWidget({ deployable, manual, onOpen }: { deployable: number; man
             {parts.map((p) => (
               <li key={p.name}>
                 <button type="button" onClick={onOpen} onMouseEnter={() => setHot(p.name)} onMouseLeave={() => setHot(null)} title={p.hint}
-                  className={`flex w-full items-center gap-2 rounded px-1 py-0.5 text-left text-[12px] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)] ${hot && hot !== p.name ? 'opacity-50' : ''}`}>
+                  className={`flex w-full items-center gap-2 rounded px-1 py-0.5 text-left text-[12px] transition-colors hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)] ${hot && hot !== p.name ? 'opacity-50' : ''}`}>
                   <span className="size-2 flex-shrink-0 rounded-full" style={{ background: p.color }} />
                   <span className="min-w-0 flex-1 truncate text-[color:var(--detail-text-secondary,#4A5568)]">{p.name}</span>
                   <span className="flex-shrink-0 tabular-nums font-medium text-[color:var(--detail-text,#364658)]">{p.n.toLocaleString()}</span>
@@ -845,7 +845,7 @@ function FixGrid({ fix, fixedIn, endpointId, onOpen }: { fix: VmFix; fixedIn?: s
       <colgroup><col className="w-[96px]" /><col /><col className="w-[156px]" /><col className="w-[110px]" /><col className="w-[64px]" /><col className="w-[150px]" /></colgroup>
       <thead><tr className="border-b border-[color:var(--detail-border,#e5e7eb)]">{['ID', 'Fix', 'Category', 'Fixed In', 'CVEs', 'Patch Availability'].map((h) => <th key={h} className={th}>{h}</th>)}</tr></thead>
       <tbody>
-        <tr className="transition-colors hover:bg-[color:var(--detail-surface,#f9fafb)]">
+        <tr className="transition-colors hover:bg-[color:var(--dropdown-hover-background,#f9fafb)]">
           <td className="px-4 py-3">{can ? <IdLink id={fix.id} onClick={onOpen} title="Open this patch" /> : <span className="text-[12px] text-[color:var(--detail-text-faint,#B6C0CC)]">—</span>}</td>
           <td className={`${td} truncate`} title={fix.title}>{fix.title}</td>
           <td className={`${tdMuted} truncate`}>{FIX_CATEGORY[fix.kind] ?? fix.kind}</td>
@@ -1000,7 +1000,7 @@ function EndpointPanel({ ep, start, onClose }: { ep: VmEndpoint; start: PanelVie
     <Card title="Also on other endpoints" count={others.length} flush>
       <div className="divide-y divide-[color:var(--detail-border-soft,#EEF1F5)]">
         {others.slice(0, 6).map(({ e, s2, n }) => (
-          <button key={e.id} type="button" onClick={() => go(() => open.endpoint(e.id))} className="flex w-full items-center gap-3 px-4 py-2.5 text-left transition-colors hover:bg-[color:var(--detail-surface,#F9FAFB)]">
+          <button key={e.id} type="button" onClick={() => go(() => open.endpoint(e.id))} className="flex w-full items-center gap-3 px-4 py-2.5 text-left transition-colors hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)]">
             <IdLink id={e.id} /><span className="min-w-0 flex-1 truncate text-[13px] text-[color:var(--detail-text,#364658)]" title={e.name}>{e.name}</span>
             <span className={`w-[150px] flex-shrink-0 truncate text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)] ${mono}`} title={s2.version}>{s2.version || '—'}</span>
             <span className="w-[110px] flex-shrink-0 text-right text-[12.5px] text-[color:var(--detail-text-secondary,#64748B)]"><b className="font-semibold tabular-nums text-[color:var(--detail-text,#364658)]">{n.toLocaleString()}</b> vulnerabilit{n === 1 ? 'y' : 'ies'}</span>
@@ -1029,7 +1029,7 @@ function EndpointPanel({ ep, start, onClose }: { ep: VmEndpoint; start: PanelVie
     kpi('ep', 'Endpoint', `${ep.id} ${ep.name}`),
   ];
   const tabBtn = (id: 'overview' | 'vulns' | 'fixes' | 'components', label: string, n?: number) => (
-    <button key={id} type="button" onClick={() => setSwTab(id)} className={`whitespace-nowrap border-b-2 px-2 py-3 text-[14px] transition-colors ${swTab === id ? 'border-[color:var(--tab-active-color,#3D8BD0)] text-[color:var(--tab-active-color,#3D8BD0)]' : 'border-transparent text-[color:var(--tab-inactive-color,#6b7280)] hover:border-[color:var(--default-button-border,#CBD5E1)] hover:bg-[color:var(--detail-surface,#F5F7FA)]'}`}>
+    <button key={id} type="button" onClick={() => setSwTab(id)} className={`whitespace-nowrap border-b-2 px-2 py-3 text-[14px] transition-colors ${swTab === id ? 'border-[color:var(--tab-active-color,#3D8BD0)] text-[color:var(--tab-active-color,#3D8BD0)]' : 'border-transparent text-[color:var(--tab-inactive-color,#6b7280)] hover:border-[color:var(--default-button-border,#CBD5E1)] hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)]'}`}>
       {label}{n !== undefined && <span className="ml-1.5 rounded-full bg-[color:var(--detail-pill-bg,#EBF5FF)] px-1.5 text-[11px] font-semibold text-[color:var(--detail-accent,#3D8BD0)]">{n.toLocaleString()}</span>}
     </button>
   );
@@ -1218,7 +1218,7 @@ export function VmEndpointDrawer(stack: StackProps) {
                     {page.map((f) => {
                       const c = vmCve(f.cve)!;
                       return (
-                        <tr key={f.id} onClick={() => setPanel({ kind: 'finding', id: f.id })} className={`cursor-pointer transition-colors ${excSel.includes(f.cve) ? 'bg-[color:var(--detail-surface,#F5FAFF)]' : 'hover:bg-[color:var(--detail-surface,#f9fafb)]'}`}>
+                        <tr key={f.id} onClick={() => setPanel({ kind: 'finding', id: f.id })} className={`cursor-pointer transition-colors ${excSel.includes(f.cve) ? 'bg-[color:var(--detail-surface,#F5FAFF)]' : 'hover:bg-[color:var(--dropdown-hover-background,#f9fafb)]'}`}>
                           <td className="px-4 py-3" onClick={(ev) => ev.stopPropagation()}><input type="checkbox" aria-label={`Select ${f.cve}`} className="size-4 cursor-pointer rounded accent-[color:var(--detail-accent,#3D8BD0)]" checked={excSel.includes(f.cve)} onChange={() => setExcSel((x) => (x.includes(f.cve) ? x.filter((y) => y !== f.cve) : [...x, f.cve]))} /></td>
                           <td className="px-4 py-3">{cveCell(f)}</td>
                           <td className="px-4 py-3"><PrioDot p={f.priority} /></td>
@@ -1297,7 +1297,7 @@ export function VmEndpointDrawer(stack: StackProps) {
                 <thead><tr className="border-b border-[color:var(--detail-border,#e5e7eb)]"><th className="px-4 py-2.5 text-left"><input type="checkbox" aria-label="Select every software on this page" className="size-4 cursor-pointer rounded accent-[color:var(--detail-accent,#3D8BD0)]" checked={allOn} ref={(el) => { if (el) el.indeterminate = someOn && !allOn; }} onChange={() => setSwSel((x) => (allOn ? x.filter((id) => !ids.includes(id)) : [...new Set([...x, ...ids])]))} /></th>{['Software', 'Version', 'Type', 'Publisher', 'Vulnerabilities', 'Actions'].map((h) => <th key={h} className={th}>{h}</th>)}</tr></thead>
                 <tbody className="divide-y divide-[color:var(--detail-border,#e5e7eb)]">
                   {page.map((r) => (
-                    <tr key={r.sw.id} onClick={() => setPanel({ kind: 'software', id: r.sw.id })} className={`cursor-pointer transition-colors ${swSel.includes(r.sw.id) ? 'bg-[color:var(--detail-surface,#F5FAFF)]' : 'hover:bg-[color:var(--detail-surface,#f9fafb)]'}`}>
+                    <tr key={r.sw.id} onClick={() => setPanel({ kind: 'software', id: r.sw.id })} className={`cursor-pointer transition-colors ${swSel.includes(r.sw.id) ? 'bg-[color:var(--detail-surface,#F5FAFF)]' : 'hover:bg-[color:var(--dropdown-hover-background,#f9fafb)]'}`}>
                       <td className="px-4 py-3" onClick={(ev) => ev.stopPropagation()}><input type="checkbox" aria-label={`Select ${r.sw.name}`} className="size-4 cursor-pointer rounded accent-[color:var(--detail-accent,#3D8BD0)]" checked={swSel.includes(r.sw.id)} onChange={() => setSwSel((x) => (x.includes(r.sw.id) ? x.filter((y) => y !== r.sw.id) : [...x, r.sw.id]))} /></td>
                       <td className="px-4 py-3">
                         <span className="flex min-w-0 items-center gap-1.5">
@@ -1367,7 +1367,7 @@ export function VmEndpointDrawer(stack: StackProps) {
                         </tr></thead>
                         <tbody className="divide-y divide-[color:var(--detail-border,#e5e7eb)]">
                           {page.map(({ fix, hit }) => { const on = picked.includes(fix.id); return (
-                            <tr key={fix.id} onClick={dep ? () => open.fix(fix.id) : () => openVmFix({ kind: 'manual', fixId: fix.id, endpointId: ep.id })} className={`transition-colors cursor-pointer ${on ? 'bg-[color:var(--detail-surface,#F5FAFF)]' : 'hover:bg-[color:var(--detail-surface,#f9fafb)]'}`}>
+                            <tr key={fix.id} onClick={dep ? () => open.fix(fix.id) : () => openVmFix({ kind: 'manual', fixId: fix.id, endpointId: ep.id })} className={`transition-colors cursor-pointer ${on ? 'bg-[color:var(--detail-surface,#F5FAFF)]' : 'hover:bg-[color:var(--dropdown-hover-background,#f9fafb)]'}`}>
                               {dep && <td className="px-4 py-3" onClick={(ev) => ev.stopPropagation()}><input type="checkbox" aria-label={`Select ${fix.id}`} className={box} checked={on} onChange={() => toggle(fix.id)} /></td>}
                               {dep && <td className="px-4 py-3"><IdLink id={fix.id} onClick={() => open.fix(fix.id)} title="Open this patch" /></td>}
                               <td className="px-4 py-3"><span className="flex min-w-0 items-center gap-1.5"><span className={`truncate text-[13px] text-[color:var(--detail-text,#364658)] ${dep ? '' : 'font-medium'}`} title={fix.title}>{fix.title}</span>{fixKb(fix) && <Tag tone="grey">{fix.key}</Tag>}{fix.exploited.length > 0 && <Tag>{fix.exploited.length} exploited</Tag>}</span></td>

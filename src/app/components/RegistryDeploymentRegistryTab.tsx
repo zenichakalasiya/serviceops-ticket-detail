@@ -100,7 +100,7 @@ export function RegistryDeploymentRegistryTab() {
             {rows.length === 0 ? (
               <tr><td colSpan={headers.length} className="px-4 py-12 text-center text-[13px] text-[color:var(--detail-text-faint,#9CA3AF)]">No registry configurations match your search.</td></tr>
             ) : rows.map((r) => (
-              <tr key={r.name} className="transition-colors hover:bg-[color:var(--detail-surface,#f9fafb)]">
+              <tr key={r.name} className="transition-colors hover:bg-[color:var(--dropdown-hover-background,#f9fafb)]">
                 <td className="w-1/2 px-4 py-3 text-[12px] text-[color:var(--detail-text,#364658)]"><span className="block max-w-[420px] truncate" title={r.name}>{r.name}</span></td>
                 <td className="px-4 py-3 text-[12px] text-[color:var(--detail-text,#364658)]"><span className="block max-w-[520px] truncate" title={r.description}>{r.description}</span></td>
               </tr>

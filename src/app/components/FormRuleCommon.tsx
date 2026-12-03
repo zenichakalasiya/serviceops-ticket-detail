@@ -39,7 +39,7 @@ export function CommonTriggerCard({ count, eventText, execution, applies, groups
   return (
     <div className={'flex-shrink-0 border-b border-[color:var(--detail-border-soft,#EEF2F6)] ' + className}>
       <button type="button" onClick={() => setOpen((o) => !o)} aria-expanded={open}
-        className="flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-left transition-colors hover:bg-[color:var(--detail-surface,#F9FAFB)]">
+        className="flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-left transition-colors hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)]">
         <ChevronRight size={15} className={'flex-shrink-0 text-[color:var(--detail-text-muted,#7B8FA5)] transition-transform ' + (open ? 'rotate-90' : '')} />
         <span className="flex min-w-0 flex-wrap items-baseline gap-x-2">
           <span className="text-[13px] font-semibold text-[color:var(--page-text-color,#1D2A3E)]">Common trigger &amp; conditions</span>

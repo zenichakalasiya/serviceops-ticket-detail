@@ -415,7 +415,7 @@ export function ProjectPlanningTab({ project, drawerWidth }: { project: Project 
                     setOpenMenu(null);
                     action?.();
                   }}
-                  className="flex w-full items-center gap-2.5 px-3.5 py-2 text-left transition-colors hover:bg-[color:var(--detail-surface,#F9FAFB)]"
+                  className="flex w-full items-center gap-2.5 px-3.5 py-2 text-left transition-colors hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)]"
                 >
                   <Icon size={14} className="flex-shrink-0 text-[color:var(--detail-text-muted,#7B8FA5)]" />
                   <span className="text-[13px] text-[color:var(--detail-text,#364658)]">{label}</span>
@@ -547,7 +547,7 @@ export function ProjectPlanningTab({ project, drawerWidth }: { project: Project 
         <button onClick={saveEdit} title="Save" className="flex size-8 items-center justify-center rounded bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] text-[color:var(--on-fill,#fff)] transition-colors hover:bg-[color:var(--primary-button-hover-bg,#2F7AB8)] hover:[--on-fill:var(--primary-button-text,#fff)]">
           <Check size={15} />
         </button>
-        <button onClick={cancelEdit} title="Cancel" className="flex size-8 items-center justify-center rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text-secondary,#64748B)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]">
+        <button onClick={cancelEdit} title="Cancel" className="flex size-8 items-center justify-center rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text-secondary,#64748B)] transition-colors hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)]">
           <X size={15} />
         </button>
       </span>
@@ -725,7 +725,7 @@ export function ProjectPlanningTab({ project, drawerWidth }: { project: Project 
                     <button
                       onClick={(e) => { e.stopPropagation(); toggleMenu('assignee'); }}
                       title="Assignee"
-                      className="-ml-1.5 flex w-full items-center gap-1.5 rounded px-1.5 py-0.5 transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]"
+                      className="-ml-1.5 flex w-full items-center gap-1.5 rounded px-1.5 py-0.5 transition-colors hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)]"
                     >
                       {i.assignee ? (
                         <span className="flex size-4 flex-shrink-0 items-center justify-center rounded text-[8px] font-semibold text-[color:var(--on-fill,#fff)]" style={{ backgroundColor: avatarColor(i.assignee) }}>
@@ -741,7 +741,7 @@ export function ProjectPlanningTab({ project, drawerWidth }: { project: Project 
                       menuShell(
                         <>
                           <button
-                            className="flex w-full items-center gap-3 px-4 py-2.5 text-left transition-colors hover:bg-[color:var(--detail-surface,#F9FAFB)]"
+                            className="flex w-full items-center gap-3 px-4 py-2.5 text-left transition-colors hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)]"
                             onClick={(e) => { e.stopPropagation(); setField(i.id, { assignee: null }); setOpenMenu(null); }}
                           >
                             <span className="flex size-5 flex-shrink-0 items-center justify-center rounded bg-[color:var(--detail-segment-active-bg,#f3f4f6)] text-[color:var(--detail-text-faint,#9ca3af)]"><User size={11} /></span>
@@ -751,7 +751,7 @@ export function ProjectPlanningTab({ project, drawerWidth }: { project: Project 
                           {ASSIGNEES.map((a) => (
                             <button
                               key={a}
-                              className="flex w-full items-center gap-3 whitespace-nowrap px-4 py-2.5 text-left transition-colors hover:bg-[color:var(--detail-surface,#F9FAFB)]"
+                              className="flex w-full items-center gap-3 whitespace-nowrap px-4 py-2.5 text-left transition-colors hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)]"
                               onClick={(e) => { e.stopPropagation(); setField(i.id, { assignee: a }); setOpenMenu(null); }}
                             >
                               <span className="flex size-5 flex-shrink-0 items-center justify-center rounded text-[9px] font-semibold text-[color:var(--on-fill,#fff)]" style={{ backgroundColor: avatarColor(a) }}>
@@ -770,7 +770,7 @@ export function ProjectPlanningTab({ project, drawerWidth }: { project: Project 
                     <button
                       onClick={(e) => { e.stopPropagation(); toggleMenu('status'); }}
                       title="Status"
-                      className="-ml-1.5 inline-flex items-center gap-1.5 rounded px-1.5 py-0.5 transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]"
+                      className="-ml-1.5 inline-flex items-center gap-1.5 rounded px-1.5 py-0.5 transition-colors hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)]"
                     >
                       <span className="size-2 flex-shrink-0 rounded-full" style={{ backgroundColor: PLAN_STATUS_DOT[i.status] }} />
                       <span className="text-[13px] font-medium text-[color:var(--detail-text,#364658)]">{i.status}</span>
@@ -781,7 +781,7 @@ export function ProjectPlanningTab({ project, drawerWidth }: { project: Project 
                         (Object.keys(PLAN_STATUS_DOT) as PlanItem['status'][]).map((o) => (
                           <button
                             key={o}
-                            className="flex w-full items-center gap-3 whitespace-nowrap px-4 py-2.5 text-left transition-colors hover:bg-[color:var(--detail-surface,#F9FAFB)]"
+                            className="flex w-full items-center gap-3 whitespace-nowrap px-4 py-2.5 text-left transition-colors hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)]"
                             onClick={(e) => {
                               e.stopPropagation();
                               setField(i.id, o === 'Closed' ? { status: o, progress: 100 } : { status: o });
@@ -800,7 +800,7 @@ export function ProjectPlanningTab({ project, drawerWidth }: { project: Project 
                     <button
                       onClick={(e) => { e.stopPropagation(); toggleMenu('priority'); }}
                       title="Priority"
-                      className="-ml-1.5 inline-flex items-center gap-1.5 rounded px-1.5 py-0.5 transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]"
+                      className="-ml-1.5 inline-flex items-center gap-1.5 rounded px-1.5 py-0.5 transition-colors hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)]"
                     >
                       <span className="size-2 flex-shrink-0 rounded-full" style={{ backgroundColor: PLAN_PRIORITY_DOT[i.priority] }} />
                       <span className="text-[13px] font-medium text-[color:var(--detail-text,#364658)]">{i.priority}</span>
@@ -811,7 +811,7 @@ export function ProjectPlanningTab({ project, drawerWidth }: { project: Project 
                         (Object.keys(PLAN_PRIORITY_DOT) as PlanItem['priority'][]).map((o) => (
                           <button
                             key={o}
-                            className="flex w-full items-center gap-3 px-4 py-2.5 text-left transition-colors hover:bg-[color:var(--detail-surface,#F9FAFB)]"
+                            className="flex w-full items-center gap-3 px-4 py-2.5 text-left transition-colors hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)]"
                             onClick={(e) => {
                               e.stopPropagation();
                               setField(i.id, { priority: o });
@@ -831,7 +831,7 @@ export function ProjectPlanningTab({ project, drawerWidth }: { project: Project 
                     <button
                       onClick={(e) => { e.stopPropagation(); toggleMenu('dates'); }}
                       title={i.kind === 'milestone' ? 'Date' : 'Start – End'}
-                      className="-ml-1.5 inline-flex items-center gap-1.5 rounded px-1.5 py-0.5 transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]"
+                      className="-ml-1.5 inline-flex items-center gap-1.5 rounded px-1.5 py-0.5 transition-colors hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)]"
                     >
                       <Calendar size={13} className="flex-shrink-0 text-[color:var(--detail-text-muted,#7B8FA5)]" />
                       <span className="text-[13px] font-medium text-[color:var(--detail-text,#364658)]">
@@ -1071,7 +1071,7 @@ export function ProjectPlanningTab({ project, drawerWidth }: { project: Project 
                   setSearchOpen(false);
                   setQ('');
                 }}
-                className="rounded p-0.5 transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]"
+                className="rounded p-0.5 transition-colors hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)]"
               >
                 <X size={14} className="text-[color:var(--detail-text-muted,#7B8FA5)]" />
               </button>
@@ -1085,7 +1085,7 @@ export function ProjectPlanningTab({ project, drawerWidth }: { project: Project 
               <button
                 onClick={() => setSearchOpen(true)}
                 title="Search"
-                className="flex size-8 items-center justify-center rounded border border-[color:var(--default-button-border,#DFE5ED)] text-[color:var(--detail-text-muted,#7B8FA5)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)] hover:text-[color:var(--detail-text,#364658)]"
+                className="flex size-8 items-center justify-center rounded border border-[color:var(--default-button-border,#DFE5ED)] text-[color:var(--detail-text-muted,#7B8FA5)] transition-colors hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)] hover:text-[color:var(--detail-text,#364658)]"
               >
                 <Search size={16} />
               </button>
@@ -1104,7 +1104,7 @@ export function ProjectPlanningTab({ project, drawerWidth }: { project: Project 
             className={`flex size-8 items-center justify-center rounded border transition-colors ${
               planFilter !== 'all'
                 ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--detail-pill-bg,#EAF2FB)] text-[color:var(--detail-accent,#3D8BD0)]'
-                : 'border-[color:var(--default-button-border,#DFE5ED)] text-[color:var(--detail-text-muted,#7B8FA5)] hover:bg-[color:var(--detail-surface,#F5F7FA)] hover:text-[color:var(--detail-text,#364658)]'
+                : 'border-[color:var(--default-button-border,#DFE5ED)] text-[color:var(--detail-text-muted,#7B8FA5)] hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)] hover:text-[color:var(--detail-text,#364658)]'
             }`}
           >
             <Filter size={16} />
@@ -1128,7 +1128,7 @@ export function ProjectPlanningTab({ project, drawerWidth }: { project: Project 
                       setPlanFilter(id);
                       setShowFilterMenu(false);
                     }}
-                    className={`flex w-full items-center justify-between px-4 py-2 text-left text-sm text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)] ${
+                    className={`flex w-full items-center justify-between px-4 py-2 text-left text-sm text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)] ${
                       planFilter === id ? 'bg-[color:var(--detail-pill-bg,#F0F7FF)] text-[color:var(--detail-accent,#3D8BD0)]' : ''
                     }`}
                   >
@@ -1171,7 +1171,7 @@ export function ProjectPlanningTab({ project, drawerWidth }: { project: Project 
                 className={`flex size-8 items-center justify-center rounded border transition-colors ${
                   view === id
                     ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--detail-pill-bg,#EAF2FB)] text-[color:var(--detail-accent,#3D8BD0)]'
-                    : 'border-[color:var(--default-button-border,#DFE5ED)] text-[color:var(--detail-text-muted,#7B8FA5)] hover:bg-[color:var(--detail-surface,#F5F7FA)] hover:text-[color:var(--detail-text,#364658)]'
+                    : 'border-[color:var(--default-button-border,#DFE5ED)] text-[color:var(--detail-text-muted,#7B8FA5)] hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)] hover:text-[color:var(--detail-text,#364658)]'
                 }`}
               >
                 <Icon size={15} />
@@ -1202,7 +1202,7 @@ export function ProjectPlanningTab({ project, drawerWidth }: { project: Project 
                     <button
                       key={kind}
                       onClick={() => setShowAddMenu(false)}
-                      className="flex w-full flex-col items-start px-3 py-1.5 text-left transition-colors hover:bg-[color:var(--detail-surface,#F9FAFB)]"
+                      className="flex w-full flex-col items-start px-3 py-1.5 text-left transition-colors hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)]"
                     >
                       <span className="text-[13px] font-medium text-[color:var(--detail-text,#364658)]">{label}</span>
                       <span className="text-[11px] text-[color:var(--detail-text-muted,#7B8FA5)]">{hint}</span>

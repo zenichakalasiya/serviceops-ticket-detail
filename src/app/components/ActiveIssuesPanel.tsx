@@ -59,7 +59,7 @@ export function ActiveIssuesPanel({ assetName, onClose, onOpenIssue }: { assetNa
           <div className="mb-4 flex flex-wrap items-center gap-2">
             <button
               onClick={() => setTab('All')}
-              className={`inline-flex items-center px-2.5 py-1.5 rounded border text-[13px] font-medium transition-colors ${tab === 'All' ? 'bg-[color:var(--detail-pill-bg,#EBF5FF)] border-[color:var(--detail-accent,#3D8BD0)] text-[color:var(--detail-accent,#3D8BD0)]' : 'bg-[color:var(--page-background-color,#fff)] border-[color:var(--default-button-border,#DFE5ED)] text-[color:var(--default-button-text,#364658)] hover:bg-[color:var(--detail-surface,#F5F7FA)] hover:border-[color:var(--detail-accent,#3D8BD0)]'}`}
+              className={`inline-flex items-center px-2.5 py-1.5 rounded border text-[13px] font-medium transition-colors ${tab === 'All' ? 'bg-[color:var(--detail-pill-bg,#EBF5FF)] border-[color:var(--detail-accent,#3D8BD0)] text-[color:var(--detail-accent,#3D8BD0)]' : 'bg-[color:var(--page-background-color,#fff)] border-[color:var(--default-button-border,#DFE5ED)] text-[color:var(--default-button-text,#364658)] hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)] hover:border-[color:var(--detail-accent,#3D8BD0)]'}`}
             >
               All
             </button>
@@ -68,7 +68,7 @@ export function ActiveIssuesPanel({ assetName, onClose, onOpenIssue }: { assetNa
               <button
                 key={k}
                 onClick={() => setTab(k)}
-                className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded border text-[13px] font-medium transition-colors ${tab === k ? 'bg-[color:var(--detail-pill-bg,#EBF5FF)] border-[color:var(--detail-accent,#3D8BD0)] text-[color:var(--detail-accent,#3D8BD0)]' : 'bg-[color:var(--page-background-color,#fff)] border-[color:var(--default-button-border,#DFE5ED)] text-[color:var(--default-button-text,#364658)] hover:bg-[color:var(--detail-surface,#F5F7FA)] hover:border-[color:var(--detail-accent,#3D8BD0)]'}`}
+                className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded border text-[13px] font-medium transition-colors ${tab === k ? 'bg-[color:var(--detail-pill-bg,#EBF5FF)] border-[color:var(--detail-accent,#3D8BD0)] text-[color:var(--detail-accent,#3D8BD0)]' : 'bg-[color:var(--page-background-color,#fff)] border-[color:var(--default-button-border,#DFE5ED)] text-[color:var(--default-button-text,#364658)] hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)] hover:border-[color:var(--detail-accent,#3D8BD0)]'}`}
               >
                 {k}
                 <span className={`inline-flex items-center justify-center min-w-[18px] h-[18px] px-1 rounded-full text-[11px] font-semibold ${tab === k ? 'bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] text-[color:var(--on-fill,#fff)]' : 'bg-[color:var(--detail-segment-active-bg,#EEF2F6)] text-[color:var(--detail-text-secondary,#64748B)]'}`}>
@@ -114,7 +114,7 @@ export function ActiveIssuesPanel({ assetName, onClose, onOpenIssue }: { assetNa
                 <tr
                   key={r.issue.id}
                   onClick={() => onOpenIssue?.(r.issue, r.kind)}
-                  className="cursor-pointer transition-colors hover:bg-[color:var(--detail-surface,#F9FAFB)]"
+                  className="cursor-pointer transition-colors hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)]"
                 >
                   <td className="px-4 py-2.5">
                     <span className="inline-flex max-w-full items-center gap-2">

@@ -205,7 +205,7 @@ export function NotifyPicker({ value, onChange, placeholder = 'Search technician
                 const isOpen = openByQuery || expanded.has(g);
                 return (
                   <div key={g}>
-                    <div className="flex h-9 items-center gap-1 rounded-md pr-2 hover:bg-[color:var(--detail-surface,#F5F7FA)]">
+                    <div className="flex h-9 items-center gap-1 rounded-md pr-2 hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)]">
                       <button type="button" aria-label={isOpen ? `Collapse ${g}` : `Expand ${g}`} onMouseDown={(e) => e.preventDefault()}
                         onClick={() => setExpanded((s) => { const n = new Set(s); if (n.has(g)) n.delete(g); else n.add(g); return n; })}
                         className="flex size-6 flex-shrink-0 items-center justify-center rounded text-[color:var(--detail-text-muted,#7B8FA5)] hover:bg-[color:var(--detail-segment-active-bg,#EEF2F6)]">
@@ -218,7 +218,7 @@ export function NotifyPicker({ value, onChange, placeholder = 'Search technician
                     </div>
                     {isOpen && people.map((t) => (
                       <button key={t} type="button" role="option" aria-selected={has(t)} onMouseDown={(e) => e.preventDefault()} onClick={() => toggle(t)}
-                        className="flex h-9 w-full items-center gap-2 rounded-md pl-8 pr-2 text-left hover:bg-[color:var(--detail-surface,#F5F7FA)]">
+                        className="flex h-9 w-full items-center gap-2 rounded-md pl-8 pr-2 text-left hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)]">
                         <span className="min-w-0 flex-1 truncate text-[13px] text-[color:var(--detail-text,#364658)]"><Mark text={t} q={ql} /></span>
                         <Box on={has(t)} />
                       </button>

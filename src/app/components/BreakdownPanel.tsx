@@ -135,7 +135,7 @@ export function BreakdownPanel({
                   <tr
                     key={r.label}
                     onClick={onPick ? () => onPick(r.label) : undefined}
-                    className={`transition-colors ${onPick ? 'cursor-pointer hover:bg-[color:var(--detail-surface,#f9fafb)]' : ''}`}
+                    className={`transition-colors ${onPick ? 'cursor-pointer hover:bg-[color:var(--dropdown-hover-background,#f9fafb)]' : ''}`}
                   >
                     <td className="px-3 py-2.5 text-[12px] font-medium text-[color:var(--detail-text,#364658)]">{r.label}</td>
                     <td className="whitespace-nowrap px-3 py-2.5 text-right text-[12px] font-semibold tabular-nums text-[color:var(--detail-text,#364658)]">

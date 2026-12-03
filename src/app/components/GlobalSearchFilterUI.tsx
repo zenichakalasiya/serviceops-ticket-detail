@@ -61,7 +61,7 @@ function ValuePicker({ group, field, values, hits, onChange, onClose }: {
             key={p}
             onClick={() => toggle(p)}
             className={`flex w-full items-center justify-between rounded px-2.5 py-1.5 text-left text-[13px] transition-colors ${
-              values.includes(p) ? 'bg-[color:var(--detail-surface,#F5FAFF)] font-medium text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text,#364658)] hover:bg-[color:var(--detail-surface,#F9FAFB)]'
+              values.includes(p) ? 'bg-[color:var(--detail-surface,#F5FAFF)] font-medium text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text,#364658)] hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)]'
             }`}
           >
             {p}
@@ -140,7 +140,7 @@ function ValuePicker({ group, field, values, hits, onChange, onClose }: {
               key={o}
               onClick={() => toggle(o)}
               className={`flex w-full items-center gap-2 rounded px-2 py-1.5 text-left text-[13px] transition-colors ${
-                on ? 'bg-[color:var(--detail-surface,#F5FAFF)] font-medium text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text,#364658)] hover:bg-[color:var(--detail-surface,#F9FAFB)]'
+                on ? 'bg-[color:var(--detail-surface,#F5FAFF)] font-medium text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text,#364658)] hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)]'
               }`}
             >
               <span className={`flex size-4 flex-shrink-0 items-center justify-center rounded-[3px] border ${on ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] text-[color:var(--on-fill,#fff)]' : 'border-[color:var(--detail-border,#CBD5E1)]'}`}>
@@ -234,7 +234,7 @@ function Tier2Picker({ group, active, onPick, onClose }: {
                   onMouseMove={() => setCursor(i)}
                   onClick={() => { onPick(f.id); onClose(); }}
                   className={`flex w-full items-center justify-between gap-2 rounded px-2 py-1.5 text-left text-[13px] transition-colors ${
-                    i === cursor ? 'bg-[color:var(--detail-pill-bg,#EBF5FF)]' : 'hover:bg-[color:var(--detail-surface,#F9FAFB)]'
+                    i === cursor ? 'bg-[color:var(--detail-pill-bg,#EBF5FF)]' : 'hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)]'
                   } ${on ? 'text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text,#364658)]'}`}
                 >
                   <span className="truncate">{f.label}</span>

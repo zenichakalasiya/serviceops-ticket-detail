@@ -294,7 +294,7 @@ export function ApprovalsTabContent({
               {/* Collapsed Header */}
               <div 
                 onClick={() => toggleAccordion(approval.id)}
-                className="w-full px-4 py-3 flex items-center justify-between hover:bg-[color:var(--detail-surface,#F9FAFB)] transition-colors rounded-lg cursor-pointer"
+                className="w-full px-4 py-3 flex items-center justify-between hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] transition-colors rounded-lg cursor-pointer"
               >
                 <div className="flex-1 flex flex-col items-start gap-1">
                   <div className="flex items-center gap-2">
@@ -525,7 +525,7 @@ export function ApprovalsTabContent({
         })}
       </div>
       <button
-        className="mt-4 inline-flex items-center gap-1 px-2.5 py-1.5 bg-[color:var(--page-background-color,#fff)] border border-[color:var(--default-button-border,#DFE5ED)] text-[color:var(--default-button-text,#364658)] text-[13px] font-medium rounded hover:bg-[color:var(--detail-surface,#F5F7FA)] hover:border-[color:var(--detail-accent,#3D8BD0)] transition-colors whitespace-nowrap"
+        className="mt-4 inline-flex items-center gap-1 px-2.5 py-1.5 bg-[color:var(--page-background-color,#fff)] border border-[color:var(--default-button-border,#DFE5ED)] text-[color:var(--default-button-text,#364658)] text-[13px] font-medium rounded hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)] hover:border-[color:var(--detail-accent,#3D8BD0)] transition-colors whitespace-nowrap"
         onClick={handleOpenPopup}
       >
         <Plus size={16} />

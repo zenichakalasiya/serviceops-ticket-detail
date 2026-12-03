@@ -128,7 +128,7 @@ function RuleEndpointsTab({ results, onOpened }: { results: RuleEndpointResult[]
         <thead><tr className="border-b border-[color:var(--detail-border,#e5e7eb)]">{['Endpoint', 'OS Type', 'IP Address', 'Remote Office', 'Audits', 'Result'].map((h) => <th key={h} className={th}>{h}</th>)}</tr></thead>
         <tbody className="divide-y divide-[color:var(--detail-border,#e5e7eb)]">
           {shown.map((r) => (
-            <tr key={r.endpoint.id} onClick={() => openEndpoint(r.endpoint.id)} className="group/row cursor-pointer transition-colors hover:bg-[color:var(--detail-surface,#f9fafb)]">
+            <tr key={r.endpoint.id} onClick={() => openEndpoint(r.endpoint.id)} className="group/row cursor-pointer transition-colors hover:bg-[color:var(--dropdown-hover-background,#f9fafb)]">
               <td className="px-4 py-3">
                 <span className="flex min-w-0 items-center gap-2"><IdPill id={r.endpoint.id} /><span className="truncate text-[13px] text-[color:var(--detail-text,#364658)] group-hover/row:text-[color:var(--detail-accent,#3D8BD0)]">{r.endpoint.hostName}</span></span>
               </td>

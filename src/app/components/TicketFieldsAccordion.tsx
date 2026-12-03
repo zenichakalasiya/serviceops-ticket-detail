@@ -204,7 +204,7 @@ function ProblemFieldRow({
             {options.map((opt) => (
               <button
                 key={opt}
-                className="w-full flex items-center gap-3 px-4 py-2.5 hover:bg-[color:var(--detail-surface,#F9FAFB)] text-left transition-colors"
+                className="w-full flex items-center gap-3 px-4 py-2.5 hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] text-left transition-colors"
                 onClick={() => { setValue(opt); setOpen(false); }}
               >
                 <span className="text-[13px] text-[color:var(--detail-text,#364658)] truncate">{opt}</span>
@@ -638,7 +638,7 @@ export function TicketFieldsAccordion(props: TicketFieldsAccordionProps) {
       ) : (
       <button
         onClick={() => setTicketFieldsExpanded(!ticketFieldsExpanded)}
-        className="w-full p-4 flex items-center justify-between hover:bg-[color:var(--detail-surface,#F8F9FB)] transition-colors rounded-lg"
+        className="w-full p-4 flex items-center justify-between hover:bg-[color:var(--dropdown-hover-background,#F8F9FB)] transition-colors rounded-lg"
       >
         <div className="flex items-center gap-2">
           <FileText size={16} className="text-[color:var(--detail-text,#364658)]" />
@@ -740,7 +740,7 @@ export function TicketFieldsAccordion(props: TicketFieldsAccordionProps) {
                   {statusOptions.map((option) => (
                     <button
                       key={option.label}
-                      className="w-full flex items-center gap-3 px-4 py-2.5 hover:bg-[color:var(--detail-surface,#F9FAFB)] text-left transition-colors"
+                      className="w-full flex items-center gap-3 px-4 py-2.5 hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] text-left transition-colors"
                       onClick={() => {
                         setSelectedStatus(option.label);
                         setShowStatusDropdown(false);
@@ -825,7 +825,7 @@ export function TicketFieldsAccordion(props: TicketFieldsAccordionProps) {
                   {priorityOptions.map((option) => (
                     <button
                       key={option.label}
-                      className="w-full flex items-center gap-3 px-4 py-2.5 hover:bg-[color:var(--detail-surface,#F9FAFB)] text-left transition-colors"
+                      className="w-full flex items-center gap-3 px-4 py-2.5 hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] text-left transition-colors"
                       onClick={() => {
                         setSelectedPriority(option.label);
                         setShowPriorityDropdown(false);
@@ -907,7 +907,7 @@ export function TicketFieldsAccordion(props: TicketFieldsAccordionProps) {
                   
                   {/* Unassigned Option */}
                   <button
-                    className="w-full flex items-center justify-between px-4 py-2.5 hover:bg-[color:var(--detail-surface,#F9FAFB)] text-left transition-colors border-b border-[color:var(--default-button-border,#E5E7EB)]"
+                    className="w-full flex items-center justify-between px-4 py-2.5 hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] text-left transition-colors border-b border-[color:var(--default-button-border,#E5E7EB)]"
                     onClick={() => {
                       setSelectedAssignee('Unassigned');
                       setShowAssigneeDropdown(false);
@@ -924,7 +924,7 @@ export function TicketFieldsAccordion(props: TicketFieldsAccordionProps) {
                   {filteredAssigneeOptions.map((option) => (
                     <button
                       key={option.label}
-                      className="w-full flex items-center justify-between px-4 py-2.5 hover:bg-[color:var(--detail-surface,#F9FAFB)] text-left transition-colors"
+                      className="w-full flex items-center justify-between px-4 py-2.5 hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] text-left transition-colors"
                       onClick={() => {
                         setSelectedAssignee(option.label);
                         setShowAssigneeDropdown(false);
@@ -1012,7 +1012,7 @@ export function TicketFieldsAccordion(props: TicketFieldsAccordionProps) {
                     .map((option) => (
                     <button
                       key={option.label}
-                      className="w-full flex items-center gap-3 px-4 py-2.5 hover:bg-[color:var(--detail-surface,#F9FAFB)] text-left transition-colors"
+                      className="w-full flex items-center gap-3 px-4 py-2.5 hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] text-left transition-colors"
                       onClick={() => {
                         setSelectedTechGroup(option.label);
                         setShowTechGroupDropdown(false);
@@ -1072,7 +1072,7 @@ export function TicketFieldsAccordion(props: TicketFieldsAccordionProps) {
                       {urgencyOptions.map((option) => (
                         <button
                           key={option.label}
-                          className="w-full flex items-center gap-3 px-4 py-2.5 hover:bg-[color:var(--detail-surface,#F9FAFB)] text-left transition-colors"
+                          className="w-full flex items-center gap-3 px-4 py-2.5 hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] text-left transition-colors"
                           onClick={() => {
                             setSelectedUrgency(option.label);
                             setShowUrgencyDropdown(false);
@@ -1134,7 +1134,7 @@ export function TicketFieldsAccordion(props: TicketFieldsAccordionProps) {
                       {impactOptions.map((option) => (
                         <button
                           key={option.label}
-                          className="w-full flex items-center gap-3 px-4 py-2.5 hover:bg-[color:var(--detail-surface,#F9FAFB)] text-left transition-colors"
+                          className="w-full flex items-center gap-3 px-4 py-2.5 hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] text-left transition-colors"
                           onClick={() => {
                             setSelectedImpact(option.label);
                             setShowImpactDropdown(false);
@@ -1279,7 +1279,7 @@ export function TicketFieldsAccordion(props: TicketFieldsAccordionProps) {
                                     setTags((prev) => (prev.includes(t) ? prev : [...prev, t]));
                                     setTagInputValue('');
                                   }}
-                                  className="group/used flex w-full items-center gap-1.5 rounded px-1.5 py-1.5 text-left transition-colors hover:bg-[color:var(--detail-surface,#F9FAFB)]"
+                                  className="group/used flex w-full items-center gap-1.5 rounded px-1.5 py-1.5 text-left transition-colors hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)]"
                                 >
                                   <Tag size={12} className="flex-shrink-0 text-[color:var(--detail-text-faint,#9CA3AF)]" />
                                   <span className="min-w-0 flex-1 truncate text-[13px] font-medium text-[color:var(--detail-text,#364658)]">{t}</span>
@@ -1356,7 +1356,7 @@ export function TicketFieldsAccordion(props: TicketFieldsAccordionProps) {
                       {categoryOptions.map((option) => (
                         <button
                           key={option.label}
-                          className="w-full flex items-center gap-3 px-4 py-2.5 hover:bg-[color:var(--detail-surface,#F9FAFB)] text-left transition-colors"
+                          className="w-full flex items-center gap-3 px-4 py-2.5 hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] text-left transition-colors"
                           onClick={() => {
                             setSelectedCategory(option.label);
                             setShowCategoryDropdown(false);
@@ -1424,7 +1424,7 @@ export function TicketFieldsAccordion(props: TicketFieldsAccordionProps) {
                         .map((option) => (
                         <button
                           key={option.label}
-                          className="w-full flex items-center gap-3 px-4 py-2.5 hover:bg-[color:var(--detail-surface,#F9FAFB)] text-left transition-colors"
+                          className="w-full flex items-center gap-3 px-4 py-2.5 hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] text-left transition-colors"
                           onClick={() => {
                             setSelectedDepartment(option.label);
                             setShowDepartmentDropdown(false);
@@ -1477,7 +1477,7 @@ export function TicketFieldsAccordion(props: TicketFieldsAccordionProps) {
                       {sourceOptions.map((option) => (
                         <button
                           key={option.label}
-                          className="w-full flex items-center gap-3 px-4 py-2.5 hover:bg-[color:var(--detail-surface,#F9FAFB)] text-left transition-colors"
+                          className="w-full flex items-center gap-3 px-4 py-2.5 hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] text-left transition-colors"
                           onClick={() => {
                             setSelectedSource(option.label);
                             setShowSourceDropdown(false);
@@ -1530,7 +1530,7 @@ export function TicketFieldsAccordion(props: TicketFieldsAccordionProps) {
                       {locationOptions.map((option) => (
                         <button
                           key={option.label}
-                          className="w-full flex items-center gap-3 px-4 py-2.5 hover:bg-[color:var(--detail-surface,#F9FAFB)] text-left transition-colors"
+                          className="w-full flex items-center gap-3 px-4 py-2.5 hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] text-left transition-colors"
                           onClick={() => {
                             setSelectedLocation(option.label);
                             setShowLocationDropdown(false);
@@ -1583,7 +1583,7 @@ export function TicketFieldsAccordion(props: TicketFieldsAccordionProps) {
                       {vendorOptions.map((option) => (
                         <button
                           key={option.label}
-                          className="w-full flex items-center gap-3 px-4 py-2.5 hover:bg-[color:var(--detail-surface,#F9FAFB)] text-left transition-colors"
+                          className="w-full flex items-center gap-3 px-4 py-2.5 hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] text-left transition-colors"
                           onClick={() => {
                             setSelectedVendor(option.label);
                             setShowVendorDropdown(false);
@@ -1636,7 +1636,7 @@ export function TicketFieldsAccordion(props: TicketFieldsAccordionProps) {
                       {supportLevelOptions.map((option) => (
                         <button
                           key={option.label}
-                          className="w-full flex items-center gap-3 px-4 py-2.5 hover:bg-[color:var(--detail-surface,#F9FAFB)] text-left transition-colors"
+                          className="w-full flex items-center gap-3 px-4 py-2.5 hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] text-left transition-colors"
                           onClick={() => {
                             setSelectedSupportLevel(option.label);
                             setShowSupportLevelDropdown(false);

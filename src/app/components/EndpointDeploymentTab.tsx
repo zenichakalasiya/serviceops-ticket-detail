@@ -154,7 +154,7 @@ export function EndpointDeploymentTab() {
           <button
             key={s}
             onClick={() => setSection(s)}
-            className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded border text-[13px] font-medium transition-colors ${section === s ? 'bg-[color:var(--detail-pill-bg,#EBF5FF)] border-[color:var(--detail-accent,#3D8BD0)] text-[color:var(--detail-accent,#3D8BD0)]' : 'bg-[color:var(--page-background-color,#fff)] border-[color:var(--default-button-border,#DFE5ED)] text-[color:var(--default-button-text,#364658)] hover:bg-[color:var(--detail-surface,#F5F7FA)] hover:border-[color:var(--detail-accent,#3D8BD0)]'}`}
+            className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded border text-[13px] font-medium transition-colors ${section === s ? 'bg-[color:var(--detail-pill-bg,#EBF5FF)] border-[color:var(--detail-accent,#3D8BD0)] text-[color:var(--detail-accent,#3D8BD0)]' : 'bg-[color:var(--page-background-color,#fff)] border-[color:var(--default-button-border,#DFE5ED)] text-[color:var(--default-button-text,#364658)] hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)] hover:border-[color:var(--detail-accent,#3D8BD0)]'}`}
           >
             {s}
             <span className={`inline-flex items-center justify-center min-w-[18px] h-[18px] px-1 rounded-full text-[11px] font-semibold ${section === s ? 'bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] text-[color:var(--on-fill,#fff)]' : 'bg-[color:var(--detail-segment-active-bg,#EEF2F6)] text-[color:var(--detail-text-secondary,#64748B)]'}`}>
@@ -216,7 +216,7 @@ export function EndpointDeploymentTab() {
               {patchRows.length === 0 ? (
                 <tr><td colSpan={10} className="px-4 py-12 text-center text-[13px] text-[color:var(--detail-text-faint,#9CA3AF)]">No patch deployments found.</td></tr>
               ) : slice(patchRows).map((r) => (
-                <tr key={r.id} className="hover:bg-[color:var(--detail-surface,#f9fafb)] transition-colors">
+                <tr key={r.id} className="hover:bg-[color:var(--dropdown-hover-background,#f9fafb)] transition-colors">
                   <td className="px-4 py-3 whitespace-nowrap">
                     <button className="inline-block rounded bg-[color:var(--detail-pill-bg,#e8f4fd)] px-2 py-0.5 text-[12px] font-semibold text-[color:var(--page-link-color,#3D8BD0)] hover:bg-[color:var(--neutral-lighter,#d0e8f9)] transition-colors">{r.id}</button>
                   </td>
@@ -287,7 +287,7 @@ export function EndpointDeploymentTab() {
               {packageRows.length === 0 ? (
                 <tr><td colSpan={11} className="px-4 py-12 text-center text-[13px] text-[color:var(--detail-text-faint,#9CA3AF)]">No package deployments found.</td></tr>
               ) : slice(packageRows).map((r) => (
-                <tr key={r.id} className="hover:bg-[color:var(--detail-surface,#f9fafb)] transition-colors">
+                <tr key={r.id} className="hover:bg-[color:var(--dropdown-hover-background,#f9fafb)] transition-colors">
                   <td className="px-4 py-3 whitespace-nowrap">
                     <button className="inline-block rounded bg-[color:var(--detail-pill-bg,#e8f4fd)] px-2 py-0.5 text-[12px] font-semibold text-[color:var(--page-link-color,#3D8BD0)] hover:bg-[color:var(--neutral-lighter,#d0e8f9)] transition-colors">{r.id}</button>
                   </td>
@@ -355,7 +355,7 @@ export function EndpointDeploymentTab() {
               {registryRows.length === 0 ? (
                 <tr><td colSpan={7} className="px-4 py-12 text-center text-[13px] text-[color:var(--detail-text-faint,#9CA3AF)]">No registry deployments found.</td></tr>
               ) : slice(registryRows).map((r) => (
-                <tr key={r.name} className="hover:bg-[color:var(--detail-surface,#f9fafb)] transition-colors">
+                <tr key={r.name} className="hover:bg-[color:var(--dropdown-hover-background,#f9fafb)] transition-colors">
                   <td className={tdCls}>{r.name}</td>
                   <td className={tdCls}>{r.configType ?? <Dash />}</td>
                   <td className={tdCls}>{r.deploymentDate ?? <Dash />}</td>

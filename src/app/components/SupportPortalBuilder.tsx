@@ -3165,7 +3165,7 @@ export function SupportPortalBuilder({ page, accent, onRename, onPublish, onSave
         <div className="flex justify-end gap-2 border-t border-[color:var(--detail-border,#e5e7eb)] px-5 py-3">
           <button
             onClick={() => setPendingLayout(null)}
-            className="inline-flex h-8 items-center rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-3.5 text-[13px] font-medium text-[color:var(--default-button-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]"
+            className="inline-flex h-8 items-center rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-3.5 text-[13px] font-medium text-[color:var(--default-button-text,#364658)] transition-colors hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)]"
           >Cancel</button>
           <button
             onClick={() => { runBannerLayout(pendingLayout); setPendingLayout(null); }}
@@ -3213,7 +3213,7 @@ export function SupportPortalBuilder({ page, accent, onRename, onPublish, onSave
           <Tooltip delayDuration={0}><TooltipTrigger asChild>
           <button
             onClick={() => setPreview(false)}
-            className="inline-flex h-8 items-center gap-1.5 rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-3.5 text-[13px] font-medium text-[color:var(--default-button-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]"
+            className="inline-flex h-8 items-center gap-1.5 rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-3.5 text-[13px] font-medium text-[color:var(--default-button-text,#364658)] transition-colors hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)]"
           ><X size={14} /> Exit preview</button>
           </TooltipTrigger><TooltipContent><TipKeys label="Back to editing" keys={chromeKeys('exitPreview')} /></TooltipContent></Tooltip>
         </div>
@@ -3269,7 +3269,7 @@ export function SupportPortalBuilder({ page, accent, onRename, onPublish, onSave
             <button
               onClick={() => setEditing(true)}
               title="Rename page"
-              className="group/title flex min-w-0 items-center gap-1.5 rounded px-2 py-1 transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]"
+              className="group/title flex min-w-0 items-center gap-1.5 rounded px-2 py-1 transition-colors hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)]"
             >
               <span className="truncate text-[14px] font-medium text-[color:var(--detail-text,#364658)]">{page.name}</span>
               <Pencil size={13} className="flex-shrink-0 text-[color:var(--detail-text-faint,#9CA3AF)] opacity-0 transition-opacity group-hover/title:opacity-100" />
@@ -3333,7 +3333,7 @@ export function SupportPortalBuilder({ page, accent, onRename, onPublish, onSave
           <button
             onClick={() => setResetAsk(true)}
             title="Put every block, style and setting back to the page's default"
-            className="ml-1 inline-flex h-8 items-center rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-3 text-[13px] font-medium text-[color:var(--default-button-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]"
+            className="ml-1 inline-flex h-8 items-center rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-3 text-[13px] font-medium text-[color:var(--default-button-text,#364658)] transition-colors hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)]"
           >Reset to default</button>
           {resetAsk && (
             <div className="fixed inset-0 z-[10001] flex items-center justify-center bg-black/40 p-6" onMouseDown={(e) => { if (e.target === e.currentTarget) setResetAsk(false); }}>
@@ -3344,7 +3344,7 @@ export function SupportPortalBuilder({ page, accent, onRename, onPublish, onSave
                 </div>
                 <p className="px-5 pb-5 text-[13px] leading-[1.6] text-[color:var(--detail-text-secondary,#64748B)]">Every block, style and setting you changed on this page goes back to the default. You can undo it with Ctrl+Z.</p>
                 <div className="flex justify-end gap-2 border-t border-[color:var(--detail-border,#e5e7eb)] px-5 py-3">
-                  <button onClick={() => setResetAsk(false)} className="inline-flex h-8 items-center rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-3.5 text-[13px] font-medium text-[color:var(--default-button-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]">Cancel</button>
+                  <button onClick={() => setResetAsk(false)} className="inline-flex h-8 items-center rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-3.5 text-[13px] font-medium text-[color:var(--default-button-text,#364658)] transition-colors hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)]">Cancel</button>
                   <button onClick={() => { setResetAsk(false); resetPage(); }} className="inline-flex h-8 items-center rounded bg-[#DC2626] px-3.5 text-[13px] font-medium text-[color:var(--on-fill,#fff)] transition-colors hover:bg-[#B91C1C]">Reset to default</button>
                 </div>
               </div>
@@ -3361,7 +3361,7 @@ export function SupportPortalBuilder({ page, accent, onRename, onPublish, onSave
           <Tooltip delayDuration={0}><TooltipTrigger asChild>
           <button
             onClick={() => setPreview(true)}
-            className="inline-flex h-8 items-center rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-3 text-[13px] font-medium text-[color:var(--default-button-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]"
+            className="inline-flex h-8 items-center rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-3 text-[13px] font-medium text-[color:var(--default-button-text,#364658)] transition-colors hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)]"
           >Preview</button>
           </TooltipTrigger><TooltipContent><TipKeys label="Preview as a requester" keys={chromeKeys('preview')} /></TooltipContent></Tooltip>
           {/* ── The primary action, and the one alternative to it ──────────────────────────────
@@ -3421,7 +3421,7 @@ export function SupportPortalBuilder({ page, accent, onRename, onPublish, onSave
                            draft is saved from here; the button is always the live action. */
                         if (m === 'draft') onSaveDraft?.(); else onPublish();
                       }}
-                      className="flex w-full items-center gap-2 rounded px-2.5 py-2 text-left text-[13px] font-medium text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]"
+                      className="flex w-full items-center gap-2 rounded px-2.5 py-2 text-left text-[13px] font-medium text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)]"
                     >
                       {pubMode === m
                         ? <Check size={14} className="flex-shrink-0 text-[color:var(--detail-accent,#3D8BD0)]" />
@@ -3671,7 +3671,7 @@ export function SupportPortalBuilder({ page, accent, onRename, onPublish, onSave
                       : 'border-[color:var(--default-button-border,#EDE9FE)] bg-gradient-to-b from-[color:var(--detail-pill-bg,#F5F3FF)] to-[#FDF2F8] text-[#7C3AED] hover:border-[#C4B5FD] hover:shadow-[0_0_0_3px_rgba(124,58,237,0.08)]'
                     : on
                       ? 'bg-[color:var(--detail-pill-bg,#EBF5FF)] text-[color:var(--detail-accent,#3D8BD0)]'
-                      : 'text-[color:var(--detail-text-secondary,#64748B)] hover:bg-[color:var(--detail-surface,#F5F7FA)] hover:text-[color:var(--detail-text,#364658)]'
+                      : 'text-[color:var(--detail-text-secondary,#64748B)] hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)] hover:text-[color:var(--detail-text,#364658)]'
                 }`}
               >
                 {r.icon(on)}
@@ -3692,7 +3692,7 @@ export function SupportPortalBuilder({ page, accent, onRename, onPublish, onSave
           {false && <Tooltip delayDuration={0}><TooltipTrigger asChild>
             <button
               onClick={() => setKeys((v) => !v)}
-              className={`mt-auto flex w-[60px] flex-col items-center gap-1.5 rounded py-2 transition-all ${keys ? 'bg-[color:var(--detail-pill-bg,#EBF5FF)] text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text-secondary,#64748B)] hover:bg-[color:var(--detail-surface,#F5F7FA)] hover:text-[color:var(--detail-text,#364658)]'}`}
+              className={`mt-auto flex w-[60px] flex-col items-center gap-1.5 rounded py-2 transition-all ${keys ? 'bg-[color:var(--detail-pill-bg,#EBF5FF)] text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text-secondary,#64748B)] hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)] hover:text-[color:var(--detail-text,#364658)]'}`}
             >
               <Keyboard size={18} />
               <span className="text-[11px] font-medium leading-none">Shortcuts</span>

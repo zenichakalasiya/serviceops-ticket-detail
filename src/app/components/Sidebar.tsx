@@ -69,7 +69,7 @@ function AssetsNavItem({ activePage, onNavigate }: { activePage?: string; onNavi
                     key={item.label}
                     onClick={() => page && onNavigate?.(page)}
                     className={`w-full px-3 py-2 text-[13px] text-left transition-colors flex items-center gap-2.5 ${
-                      isActive ? 'bg-[color:var(--nav-selected-bg,#3D8BD0)] [--on-fill:var(--nav-selected-text,#fff)] text-[color:var(--on-fill,#fff)]' : 'hover:bg-[color:var(--detail-surface,#F5F7FA)] text-[color:var(--detail-text,#364658)]'
+                      isActive ? 'bg-[color:var(--nav-selected-bg,#3D8BD0)] [--on-fill:var(--nav-selected-text,#fff)] text-[color:var(--on-fill,#fff)]' : 'hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)] text-[color:var(--detail-text,#364658)]'
                     }`}
                   >
                     <span className={`flex-shrink-0 ${isActive ? 'text-[color:var(--on-fill,#fff)]' : 'text-[color:var(--detail-text-secondary,#6B7280)]'}`}>{item.icon}</span>
@@ -109,7 +109,7 @@ function VulnerabilityNavItem({ activePage, onNavigate }: { activePage?: string;
                 key={item.label}
                 onClick={() => item.page && onNavigate?.(item.page)}
                 className={`w-full px-3 py-2 text-[13px] text-left transition-colors flex items-center gap-2.5 whitespace-nowrap ${
-                  isActive ? 'bg-[color:var(--nav-selected-bg,#3D8BD0)] [--on-fill:var(--nav-selected-text,#fff)] text-[color:var(--on-fill,#fff)]' : 'hover:bg-[color:var(--detail-surface,#F5F7FA)] text-[color:var(--detail-text,#364658)]'
+                  isActive ? 'bg-[color:var(--nav-selected-bg,#3D8BD0)] [--on-fill:var(--nav-selected-text,#fff)] text-[color:var(--on-fill,#fff)]' : 'hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)] text-[color:var(--detail-text,#364658)]'
                 }`}
               >
                 <span className={`flex-shrink-0 ${isActive ? 'text-[color:var(--on-fill,#fff)]' : 'text-[color:var(--detail-text-secondary,#6B7280)]'}`}>{item.icon}</span>
@@ -128,8 +128,8 @@ function VulnerabilityNavItem({ activePage, onNavigate }: { activePage?: string;
    The small blue dot on the icon is what tells the two shields apart at a glance. */
 const VM_NEW_ITEMS: { icon: React.ReactNode; label: string; page: string }[] = [
   { icon: <LayoutDashboard size={16} />, label: 'Dashboard', page: 'vm-dashboard' },
-  { icon: <IconPatch size={16} />, label: 'Remediation', page: 'vm-vulnerabilities' },
   { icon: <IconVulnerability size={16} />, label: 'Vulnerabilities', page: 'vm-cves' },
+  { icon: <IconPatch size={16} />, label: 'Remediation', page: 'vm-vulnerabilities' },
   { icon: <Monitor size={16} />, label: 'Endpoints', page: 'vm-endpoints' },
   { icon: <ShieldOff size={16} />, label: 'Exceptions', page: 'vm-exceptions' },
 ];
@@ -147,7 +147,7 @@ function VulnerabilityNewNavItem({ activePage, onNavigate }: { activePage?: stri
               <button
                 key={item.label}
                 onClick={() => onNavigate?.(item.page)}
-                className={`w-full px-3 py-2 text-[13px] text-left transition-colors flex items-center gap-2.5 whitespace-nowrap ${isActive ? 'bg-[color:var(--nav-selected-bg,#3D8BD0)] [--on-fill:var(--nav-selected-text,#fff)] text-[color:var(--on-fill,#fff)]' : 'hover:bg-[color:var(--detail-surface,#F5F7FA)] text-[color:var(--detail-text,#364658)]'}`}
+                className={`w-full px-3 py-2 text-[13px] text-left transition-colors flex items-center gap-2.5 whitespace-nowrap ${isActive ? 'bg-[color:var(--nav-selected-bg,#3D8BD0)] [--on-fill:var(--nav-selected-text,#fff)] text-[color:var(--on-fill,#fff)]' : 'hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)] text-[color:var(--detail-text,#364658)]'}`}
               >
                 <span className={`flex-shrink-0 ${isActive ? 'text-[color:var(--on-fill,#fff)]' : 'text-[color:var(--detail-text-secondary,#6B7280)]'}`}>{item.icon}</span>
                 <span>{item.label}</span>
@@ -186,7 +186,7 @@ function PatchNavItem({ activePage, onNavigate }: { activePage?: string; onNavig
                 key={item.label}
                 onClick={() => item.page && onNavigate?.(item.page)}
                 className={`w-full px-3 py-2 text-[13px] text-left transition-colors flex items-center gap-2.5 whitespace-nowrap ${
-                  isActive ? 'bg-[color:var(--nav-selected-bg,#3D8BD0)] [--on-fill:var(--nav-selected-text,#fff)] text-[color:var(--on-fill,#fff)]' : 'hover:bg-[color:var(--detail-surface,#F5F7FA)] text-[color:var(--detail-text,#364658)]'
+                  isActive ? 'bg-[color:var(--nav-selected-bg,#3D8BD0)] [--on-fill:var(--nav-selected-text,#fff)] text-[color:var(--on-fill,#fff)]' : 'hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)] text-[color:var(--detail-text,#364658)]'
                 }`}
               >
                 <span className={`flex-shrink-0 ${isActive ? 'text-[color:var(--on-fill,#fff)]' : 'text-[color:var(--detail-text-secondary,#6B7280)]'}`}>{item.icon}</span>
@@ -225,7 +225,7 @@ function PackageNavItem({ activePage, onNavigate }: { activePage?: string; onNav
                 key={item.label}
                 onClick={() => item.page && onNavigate?.(item.page)}
                 className={`w-full px-3 py-2 text-[13px] text-left transition-colors flex items-center gap-2.5 whitespace-nowrap ${
-                  isActive ? 'bg-[color:var(--nav-selected-bg,#3D8BD0)] [--on-fill:var(--nav-selected-text,#fff)] text-[color:var(--on-fill,#fff)]' : 'hover:bg-[color:var(--detail-surface,#F5F7FA)] text-[color:var(--detail-text,#364658)]'
+                  isActive ? 'bg-[color:var(--nav-selected-bg,#3D8BD0)] [--on-fill:var(--nav-selected-text,#fff)] text-[color:var(--on-fill,#fff)]' : 'hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)] text-[color:var(--detail-text,#364658)]'
                 }`}
               >
                 <span className={`flex-shrink-0 ${isActive ? 'text-[color:var(--on-fill,#fff)]' : 'text-[color:var(--detail-text-secondary,#6B7280)]'}`}>{item.icon}</span>
@@ -270,7 +270,7 @@ function ComplianceNavItem({ activePage, onNavigate }: { activePage?: string; on
                 title={item.disabled ? 'Not available yet' : undefined}
                 onClick={() => !item.disabled && onNavigate?.(item.page)}
                 className={`w-full px-3 py-2 text-[13px] text-left transition-colors flex items-center gap-2.5 whitespace-nowrap ${
-                  item.disabled ? 'cursor-not-allowed text-[color:var(--detail-text-faint,#A0AEC0)] opacity-60' : isActive ? 'bg-[color:var(--nav-selected-bg,#3D8BD0)] [--on-fill:var(--nav-selected-text,#fff)] text-[color:var(--on-fill,#fff)]' : 'hover:bg-[color:var(--detail-surface,#F5F7FA)] text-[color:var(--detail-text,#364658)]'
+                  item.disabled ? 'cursor-not-allowed text-[color:var(--detail-text-faint,#A0AEC0)] opacity-60' : isActive ? 'bg-[color:var(--nav-selected-bg,#3D8BD0)] [--on-fill:var(--nav-selected-text,#fff)] text-[color:var(--on-fill,#fff)]' : 'hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)] text-[color:var(--detail-text,#364658)]'
                 }`}
               >
                 <span className={`flex-shrink-0 ${isActive ? 'text-[color:var(--on-fill,#fff)]' : 'text-[color:var(--detail-text-secondary,#6B7280)]'}`}>{item.icon}</span>

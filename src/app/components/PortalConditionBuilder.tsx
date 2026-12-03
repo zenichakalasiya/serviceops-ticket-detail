@@ -168,7 +168,7 @@ function ValueCell({ field, cond, onChange }: {
                   /* ⚠️ A DATE is one value, so picking replaces rather than adds — "due today or
                      tomorrow" is not a question Equals asks. */
                   onClick={() => (field.kind === 'date' ? onChange({ ...cond, values: [o] }) : toggle(o))}
-                  className="flex w-full items-center gap-2 rounded px-1.5 py-1.5 text-left hover:bg-[color:var(--detail-surface,#F5F7FA)]"
+                  className="flex w-full items-center gap-2 rounded px-1.5 py-1.5 text-left hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)]"
                 >
                   <span className="flex size-3.5 flex-shrink-0 items-center justify-center">
                     {on && <Check size={12} className="text-[color:var(--detail-accent,#3D8BD0)]" />}
@@ -183,7 +183,7 @@ function ValueCell({ field, cond, onChange }: {
             {shown.length === 0 && <p className="px-1.5 py-2 text-[12px] text-[color:var(--detail-text-faint,#9CA3AF)]">Nothing matches “{q}”.</p>}
             {field.kind === 'tags' && q && !options.includes(q) && (
               <button type="button" onClick={() => { toggle(q); setQ(''); }}
-                className="flex w-full items-center gap-1.5 rounded px-1.5 py-1.5 text-left text-[12px] text-[color:var(--detail-accent,#3D8BD0)] hover:bg-[color:var(--detail-surface,#F5F7FA)]">
+                className="flex w-full items-center gap-1.5 rounded px-1.5 py-1.5 text-left text-[12px] text-[color:var(--detail-accent,#3D8BD0)] hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)]">
                 <Plus size={11} /> Add “{q}”
               </button>
             )}
@@ -219,7 +219,7 @@ function PickCell({ label, placeholder, options, value, onPick, width, searchabl
                 key={o.key}
                 type="button"
                 onClick={() => { onPick(o.key); setAnchor(null); setQ(''); }}
-                className="flex w-full items-center gap-2 rounded px-1.5 py-1.5 text-left hover:bg-[color:var(--detail-surface,#F5F7FA)]"
+                className="flex w-full items-center gap-2 rounded px-1.5 py-1.5 text-left hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)]"
               >
                 <span className="flex size-3.5 flex-shrink-0 items-center justify-center">
                   {o.key === value && <Check size={12} className="text-[color:var(--detail-accent,#3D8BD0)]" />}
@@ -255,7 +255,7 @@ function RowMenu({ canGroup, onGroup, onDelete }: { canGroup: boolean; onGroup: 
               the same rule the canvas toolbars follow. */}
           {canGroup && (
             <button type="button" onClick={() => { setAnchor(null); onGroup(); }}
-              className="block w-full rounded px-2 py-1.5 text-left text-[12px] text-[color:var(--detail-text,#364658)] hover:bg-[color:var(--detail-surface,#F5F7FA)]">Turn into a group</button>
+              className="block w-full rounded px-2 py-1.5 text-left text-[12px] text-[color:var(--detail-text,#364658)] hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)]">Turn into a group</button>
           )}
           <button type="button" onClick={() => { setAnchor(null); onDelete(); }}
             className="block w-full rounded px-2 py-1.5 text-left text-[12px] text-[color:var(--detail-tag-danger-text,#DC2626)] hover:bg-[color:var(--detail-tag-danger-bg,#FEF2F2)]">Delete</button>
@@ -467,7 +467,7 @@ export function PortalConditionBuilder({ anchor, moduleKey, statuses, seed, seed
         <button
           type="button"
           onClick={() => setTree(emptyGroup('and'))}
-          className="inline-flex h-8 items-center rounded-md border border-[color:var(--default-button-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)] px-3 text-[12.5px] font-medium text-[color:var(--default-button-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]"
+          className="inline-flex h-8 items-center rounded-md border border-[color:var(--default-button-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)] px-3 text-[12.5px] font-medium text-[color:var(--default-button-text,#364658)] transition-colors hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)]"
         >Clear all</button>
         <button
           type="button"

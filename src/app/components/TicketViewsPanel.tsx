@@ -524,7 +524,7 @@ function RowMenu({
                   setOpen(false);
                   it.run();
                 }}
-                className={`flex w-full items-center gap-2.5 px-3 py-2 text-left text-[13px] transition-colors hover:bg-[color:var(--detail-surface,#F9FAFB)] ${it.danger ? 'text-[color:var(--detail-tag-danger-text,#DC2626)]' : 'text-[color:var(--detail-text,#364658)]'}`}
+                className={`flex w-full items-center gap-2.5 px-3 py-2 text-left text-[13px] transition-colors hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] ${it.danger ? 'text-[color:var(--detail-tag-danger-text,#DC2626)]' : 'text-[color:var(--detail-text,#364658)]'}`}
               >
                 <it.icon size={14} className={`flex-shrink-0 ${it.danger ? 'text-[color:var(--detail-tag-danger-text,#DC2626)]' : 'text-[color:var(--detail-text-secondary,#64748B)]'}`} />
                 <span className="flex-1 whitespace-nowrap">{it.label}</span>
@@ -556,7 +556,7 @@ function ViewGroup({
     <div className="pb-1">
       <button
         onClick={() => setOpen((v) => !v)}
-        className="mx-2 flex w-[calc(100%-1rem)] items-center gap-1.5 rounded px-1.5 py-2 text-left transition-colors hover:bg-[color:var(--detail-surface,#F9FAFB)]"
+        className="mx-2 flex w-[calc(100%-1rem)] items-center gap-1.5 rounded px-1.5 py-2 text-left transition-colors hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)]"
       >
         {open ? <ChevronDown size={14} className="flex-shrink-0 text-[color:var(--detail-text-faint,#94A3B8)]" /> : <ChevronRight size={14} className="flex-shrink-0 text-[color:var(--detail-text-faint,#94A3B8)]" />}
         {icon}
@@ -703,7 +703,7 @@ export function TicketViewsSidebar({
       <div
         key={v.name}
         onClick={() => onSelect(v)}
-        className={`group mx-2 flex cursor-pointer items-center gap-0 rounded py-1.5 pl-1.5 pr-1.5 transition-colors ${isActive ? 'bg-[color:var(--detail-pill-bg,#EBF5FF)]' : 'hover:bg-[color:var(--detail-surface,#F9FAFB)]'}`}
+        className={`group mx-2 flex cursor-pointer items-center gap-0 rounded py-1.5 pl-1.5 pr-1.5 transition-colors ${isActive ? 'bg-[color:var(--detail-pill-bg,#EBF5FF)]' : 'hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)]'}`}
       >
         {/* Leading status slot — what this view IS: Home for the one the listing opens
             on, else an amber star for a favourite. Default wins the slot when a view is
@@ -791,7 +791,7 @@ export function TicketViewsSidebar({
           <button
             key={key}
             onClick={() => setTab(key)}
-            className={`border-b-2 px-2 py-2 text-[12.5px] font-medium whitespace-nowrap transition-colors ${tab === key ? 'border-[color:var(--tab-active-color,#3D8BD0)] text-[color:var(--tab-active-color,#3D8BD0)]' : 'border-transparent text-[color:var(--tab-inactive-color,#6b7280)] hover:border-[color:var(--default-button-border,#CBD5E1)] hover:bg-[color:var(--detail-surface,#F5F7FA)] hover:text-[color:var(--detail-text,#364658)]'}`}
+            className={`border-b-2 px-2 py-2 text-[12.5px] font-medium whitespace-nowrap transition-colors ${tab === key ? 'border-[color:var(--tab-active-color,#3D8BD0)] text-[color:var(--tab-active-color,#3D8BD0)]' : 'border-transparent text-[color:var(--tab-inactive-color,#6b7280)] hover:border-[color:var(--default-button-border,#CBD5E1)] hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)] hover:text-[color:var(--detail-text,#364658)]'}`}
           >
             {label}
           </button>

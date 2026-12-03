@@ -307,7 +307,7 @@ function OfficeCard({ trend }: { trend: TrendRow[] }) {
                 onMouseEnter={() => setActive(s.key)}
                 onFocus={() => setActive(s.key)}
                 onBlur={() => setActive(null)}
-                className={`flex cursor-default items-center gap-2 rounded px-2 py-0.5 text-[12px] transition-all duration-150 hover:bg-[color:var(--detail-surface,#F5F7FA)] ${
+                className={`flex cursor-default items-center gap-2 rounded px-2 py-0.5 text-[12px] transition-all duration-150 hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)] ${
                   dim ? 'opacity-40' : ''
                 } ${active === s.key ? 'bg-[color:var(--detail-surface,#F5F7FA)]' : ''}`}
               >
@@ -483,7 +483,7 @@ export function AutomaticPatchDeploymentPanel({
               className={`px-2 py-3 text-[13px] font-medium whitespace-nowrap border-b-2 transition-colors ${
                 tab === key
                   ? 'border-[color:var(--detail-accent,#3D8BD0)] text-[color:var(--detail-accent,#3D8BD0)]'
-                  : 'border-transparent text-[color:var(--detail-text-secondary,#64748B)] hover:border-[color:var(--default-button-border,#CBD5E1)] hover:bg-[color:var(--detail-surface,#F9FAFB)] hover:text-[color:var(--detail-text,#364658)]'
+                  : 'border-transparent text-[color:var(--detail-text-secondary,#64748B)] hover:border-[color:var(--default-button-border,#CBD5E1)] hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] hover:text-[color:var(--detail-text,#364658)]'
               }`}
             >
               {label}
@@ -510,7 +510,7 @@ export function AutomaticPatchDeploymentPanel({
                   className={`flex h-8 items-center gap-1.5 rounded border px-2.5 text-[13px] transition-colors ${
                     statusFilter.length
                       ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--detail-pill-bg,#EBF5FF)] text-[color:var(--detail-accent,#3D8BD0)]'
-                      : 'border-[color:var(--default-button-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text-secondary,#64748B)] hover:bg-[color:var(--detail-surface,#F9FAFB)]'
+                      : 'border-[color:var(--default-button-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text-secondary,#64748B)] hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)]'
                   }`}
                 >
                   <Funnel size={14} />
@@ -528,7 +528,7 @@ export function AutomaticPatchDeploymentPanel({
                           <button
                             key={s}
                             onClick={() => setStatusFilter((prev) => (on ? prev.filter((x) => x !== s) : [...prev, s]))}
-                            className="flex w-full items-center gap-2 px-3 py-1.5 text-left text-[13px] text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]"
+                            className="flex w-full items-center gap-2 px-3 py-1.5 text-left text-[13px] text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)]"
                           >
                             <Dot color={RUN_STATUS_COLOR[s]} />
                             <span className="flex-1 truncate">{s}</span>
@@ -539,7 +539,7 @@ export function AutomaticPatchDeploymentPanel({
                       {statusFilter.length > 0 && (
                         <button
                           onClick={() => { setStatusFilter([]); setShowStatus(false); }}
-                          className="mt-1 w-full border-t border-[color:var(--detail-border-soft,#F0F2F5)] px-3 py-1.5 text-left text-[12px] text-[color:var(--detail-text-secondary,#64748B)] hover:bg-[color:var(--detail-surface,#F5F7FA)]"
+                          className="mt-1 w-full border-t border-[color:var(--detail-border-soft,#F0F2F5)] px-3 py-1.5 text-left text-[12px] text-[color:var(--detail-text-secondary,#64748B)] hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)]"
                         >
                           Clear all
                         </button>
@@ -574,7 +574,7 @@ export function AutomaticPatchDeploymentPanel({
                           /* The listing grid's header recipe: a light-grey wash and a darker
                              label on hover, so the row reads as something you can act on
                              rather than a static caption. */
-                          className={`${th} group/th relative cursor-pointer transition-colors hover:bg-[color:var(--detail-surface,#F7F9FB)] hover:text-[color:var(--detail-text,#364658)] ${
+                          className={`${th} group/th relative cursor-pointer transition-colors hover:bg-[color:var(--dropdown-hover-background,#F7F9FB)] hover:text-[color:var(--detail-text,#364658)] ${
                             active ? 'bg-[color:var(--detail-surface,#F7F9FB)] text-[color:var(--detail-text,#364658)]' : 'bg-[color:var(--page-background-color,#fff)]'
                           }`}
                         >
@@ -605,7 +605,7 @@ export function AutomaticPatchDeploymentPanel({
                 </thead>
                 <tbody>
                   {gridRows.map((r) => (
-                    <tr key={r.id} className="border-b border-[color:var(--detail-border-soft,#F0F2F5)] transition-colors hover:bg-[color:var(--detail-surface,#F9FAFB)]">
+                    <tr key={r.id} className="border-b border-[color:var(--detail-border-soft,#F0F2F5)] transition-colors hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)]">
                       {/* The listing grid's id pill, to the pixel — px-2 / 12px / semibold, so
                           the same id does not read as two different things on two surfaces. */}
                       <td className={`${td} whitespace-nowrap`}>
@@ -652,7 +652,7 @@ export function AutomaticPatchDeploymentPanel({
               <div className="relative">
                 <button
                   onClick={() => setShowTf((v) => !v)}
-                  className="flex h-8 items-center gap-2 rounded border border-[color:var(--default-button-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)] px-3 text-[13px] text-[color:var(--default-button-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F9FAFB)]"
+                  className="flex h-8 items-center gap-2 rounded border border-[color:var(--default-button-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)] px-3 text-[13px] text-[color:var(--default-button-text,#364658)] transition-colors hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)]"
                 >
                   {timeframe.label}
                   <ChevronDown size={14} className="text-[color:var(--detail-text-faint,#9CA3AF)]" />
@@ -665,7 +665,7 @@ export function AutomaticPatchDeploymentPanel({
                         <button
                           key={t.label}
                           onClick={() => { setTimeframe(t); setShowTf(false); }}
-                          className="flex w-full items-center gap-2 px-3 py-1.5 text-left text-[13px] text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]"
+                          className="flex w-full items-center gap-2 px-3 py-1.5 text-left text-[13px] text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)]"
                         >
                           <span className="flex-1">{t.label}</span>
                           <Check size={14} className={`text-[color:var(--detail-accent,#3D8BD0)] ${timeframe.label === t.label ? '' : 'invisible'}`} />
@@ -716,7 +716,7 @@ export function AutomaticPatchDeploymentPanel({
         <div className="flex justify-end border-t border-[color:var(--detail-border,#DFE5ED)] px-5 py-3">
           <button
             onClick={onClose}
-            className="h-8 rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-4 text-[13px] font-medium text-[color:var(--default-button-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]"
+            className="h-8 rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-4 text-[13px] font-medium text-[color:var(--default-button-text,#364658)] transition-colors hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)]"
           >
             Done
           </button>

@@ -89,7 +89,7 @@ export function AdminDeploymentPoliciesModule({ onEditor }: { onEditor?: (open: 
             ) : pageRows.map((p) => {
               const reboot = rebootText(p);
               return (
-                <tr key={p.id} className={'transition-colors hover:bg-[color:var(--detail-surface,#f9fafb)] ' + (p.id === fresh ? 'bg-[color:var(--detail-surface,#F5FAFF)]' : '')}>
+                <tr key={p.id} className={'transition-colors hover:bg-[color:var(--dropdown-hover-background,#f9fafb)] ' + (p.id === fresh ? 'bg-[color:var(--detail-surface,#F5FAFF)]' : '')}>
                   <td className="px-4 py-3">
                     <button onClick={() => setEditing(p.id)} className="block max-w-full truncate text-left text-[13px] font-medium text-[color:var(--detail-text,#364658)] hover:text-[color:var(--detail-accent,#3D8BD0)]" title={p.name}>{p.name}</button>
                     {p.desc && <div className="truncate text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]" title={p.desc}>{p.desc}</div>}

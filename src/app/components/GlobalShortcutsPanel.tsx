@@ -306,7 +306,7 @@ function NotionView({ modules, hereIds, focusedId, rank, ui, onUi, onClose }: {
   }, [moreOpen]);
 
   const tabCls = (on: boolean) => `inline-flex h-8 flex-shrink-0 items-center gap-1.5 whitespace-nowrap rounded-md px-2.5 text-[13px] transition-colors ${
-    on ? 'bg-[color:var(--detail-pill-bg,#EBF5FF)] font-medium text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text-secondary,#64748B)] hover:bg-[color:var(--detail-surface,#F5F7FA)] hover:text-[color:var(--page-text-color,#1E293B)]'
+    on ? 'bg-[color:var(--detail-pill-bg,#EBF5FF)] font-medium text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text-secondary,#64748B)] hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)] hover:text-[color:var(--page-text-color,#1E293B)]'
   }`;
   const tab = (s: Section, on: boolean, onClick?: () => void) => {
     const Icon = s.icon;
@@ -347,7 +347,7 @@ function NotionView({ modules, hereIds, focusedId, rank, ui, onUi, onClose }: {
                   {hidden.map((s) => {
                     const Icon = s.icon;
                     return (
-                      <button key={s.id} onClick={() => go(s.id)} className={`flex w-full items-center gap-2 rounded-md px-2.5 py-2 text-left text-[13px] ${s.id === active ? 'bg-[color:var(--detail-pill-bg,#EBF5FF)] font-medium text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text,#364658)] hover:bg-[color:var(--detail-surface,#F5F7FA)]'}`}>
+                      <button key={s.id} onClick={() => go(s.id)} className={`flex w-full items-center gap-2 rounded-md px-2.5 py-2 text-left text-[13px] ${s.id === active ? 'bg-[color:var(--detail-pill-bg,#EBF5FF)] font-medium text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text,#364658)] hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)]'}`}>
                         <Icon size={14} className="flex-shrink-0" />{s.name}
                       </button>
                     );
@@ -369,7 +369,7 @@ function NotionView({ modules, hereIds, focusedId, rank, ui, onUi, onClose }: {
                 </button>
               </label>
             ) : (
-              <button onClick={() => setSearchOpen(true)} aria-label="Search shortcuts" className="flex size-9 items-center justify-center rounded-md text-[color:var(--detail-text-secondary,#64748B)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)] hover:text-[color:var(--page-text-color,#1E293B)]"><Search size={17} /></button>
+              <button onClick={() => setSearchOpen(true)} aria-label="Search shortcuts" className="flex size-9 items-center justify-center rounded-md text-[color:var(--detail-text-secondary,#64748B)] transition-colors hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)] hover:text-[color:var(--page-text-color,#1E293B)]"><Search size={17} /></button>
             )}
           </div>
         </div>

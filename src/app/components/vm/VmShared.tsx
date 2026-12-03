@@ -201,7 +201,7 @@ export function VmDetailShell({
                   key={t.id}
                   type="button"
                   onClick={() => onTab(t.id)}
-                  className={`-mb-px whitespace-nowrap border-b-2 px-2 py-3 text-[14px] font-medium transition-colors ${tab === t.id ? 'border-[color:var(--tab-active-color,#3D8BD0)] text-[color:var(--tab-active-color,#3D8BD0)]' : 'border-transparent text-[color:var(--tab-inactive-color,#6b7280)] hover:border-[color:var(--default-button-border,#CBD5E1)] hover:bg-[color:var(--detail-surface,#F5F7FA)]'}`}
+                  className={`-mb-px whitespace-nowrap border-b-2 px-2 py-3 text-[14px] font-medium transition-colors ${tab === t.id ? 'border-[color:var(--tab-active-color,#3D8BD0)] text-[color:var(--tab-active-color,#3D8BD0)]' : 'border-transparent text-[color:var(--tab-inactive-color,#6b7280)] hover:border-[color:var(--default-button-border,#CBD5E1)] hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)]'}`}
                 >
                   {t.label}
                   {t.count !== undefined && <span className="ml-1.5 rounded-full bg-[color:var(--detail-pill-bg,#EBF5FF)] px-1.5 text-[11px] font-semibold text-[color:var(--detail-accent,#3D8BD0)]">{t.count.toLocaleString()}</span>}
@@ -255,7 +255,7 @@ export function PropCard({ title, rows, children, icon = true, defaultOpen = tru
   const isOpen = open || !!q;
   return (
     <div className={`rounded-lg border ${accent ? 'border-[color:var(--detail-accent-border,#BFDBF5)] bg-[color-mix(in_srgb,var(--blue-05,#F3F8FE)_50%,var(--page-background-color,#fff))]' : 'border-[color:var(--detail-border,#DFE5ED)]'}`}>
-      <button type="button" onClick={() => setOpen((o) => !o)} className="flex w-full items-center justify-between rounded-lg p-4 text-left transition-colors hover:bg-[color:var(--detail-surface,#f9fafb)]/50">
+      <button type="button" onClick={() => setOpen((o) => !o)} className="flex w-full items-center justify-between rounded-lg p-4 text-left transition-colors hover:bg-[color:var(--dropdown-hover-background,#f9fafb)]/50">
         <span className="flex items-center gap-2 text-[13px] font-semibold text-[color:var(--detail-text,#364658)]">{/* the icon is plain on every card, the highlighted one too (Zeni, 1 Dec 2026) */}{titleIcon ?? (icon && <FileText size={16} className="text-[color:var(--detail-text,#364658)]" />)}{title}</span>
         <ChevronDown size={16} className={`text-[color:var(--detail-text-muted,#7B8FA5)] transition-transform ${isOpen ? 'rotate-180' : ''}`} />
       </button>
@@ -387,7 +387,7 @@ export function IconQuickFilter({ icon: Icon, label, options, value, onChange, a
         <Tooltip delayDuration={200}>
           <TooltipTrigger asChild>
             <button type="button" aria-label={label} onClick={() => setOpen((o) => !o)}
-              className={`inline-flex size-8 items-center justify-center rounded border bg-[color:var(--page-background-color,#fff)] transition-colors ${open ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--detail-pill-bg,#EBF5FF)] text-[color:var(--detail-accent,#3D8BD0)]' : 'border-[color:var(--default-button-border,#DFE5ED)] text-[color:var(--detail-text-secondary,#64748B)] hover:bg-[color:var(--detail-surface,#F5F7FA)] hover:text-[color:var(--detail-text,#364658)]'}`}>
+              className={`inline-flex size-8 items-center justify-center rounded border bg-[color:var(--page-background-color,#fff)] transition-colors ${open ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--detail-pill-bg,#EBF5FF)] text-[color:var(--detail-accent,#3D8BD0)]' : 'border-[color:var(--default-button-border,#DFE5ED)] text-[color:var(--detail-text-secondary,#64748B)] hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)] hover:text-[color:var(--detail-text,#364658)]'}`}>
               <Icon size={15} />
             </button>
           </TooltipTrigger>
@@ -401,7 +401,7 @@ export function IconQuickFilter({ icon: Icon, label, options, value, onChange, a
             {options.map((o) => {
               const on = value.includes(o.value);
               return (
-                <button key={o.value} type="button" onClick={() => toggle(o.value)} className={`flex w-full items-center gap-2 px-3 py-1.5 text-left text-[13px] transition-colors ${on ? 'bg-[color:var(--detail-surface,#F8FAFC)] font-medium text-[color:var(--detail-text,#364658)]' : 'text-[color:var(--detail-text,#364658)] hover:bg-[color:var(--detail-surface,#F9FAFB)]'}`}>
+                <button key={o.value} type="button" onClick={() => toggle(o.value)} className={`flex w-full items-center gap-2 px-3 py-1.5 text-left text-[13px] transition-colors ${on ? 'bg-[color:var(--detail-surface,#F8FAFC)] font-medium text-[color:var(--detail-text,#364658)]' : 'text-[color:var(--detail-text,#364658)] hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)]'}`}>
                   {o.dot && <span className="size-2 flex-shrink-0 rounded-full" style={{ backgroundColor: o.dot }} />}
                   <span className="min-w-0 flex-1 truncate">{o.value}</span>
                   {o.n !== undefined && <span className="text-[12px] tabular-nums text-[color:var(--detail-text-muted,#7B8FA5)]">{o.n}</span>}
@@ -509,7 +509,7 @@ export function ViewPills<T extends string>({ value, onChange, options }: { valu
 export function GridExport({ name, title, columns, rows, meta = [] }: { name: string; title: string; columns: string[]; rows: () => (string | number | undefined | null)[][]; meta?: string[][] }) {
   return (
     <ExportButton title="Export this list" formats={['PDF', 'CSV']}
-      iconClass="flex size-8 items-center justify-center rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text-muted,#7B8FA5)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)] hover:text-[color:var(--detail-text,#364658)]"
+      iconClass="flex size-8 items-center justify-center rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text-muted,#7B8FA5)] transition-colors hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)] hover:text-[color:var(--detail-text,#364658)]"
       onExport={(format) => exportTable({ format, name: name.replace(/[^\w.-]+/g, '-'), title, head: meta, columns, rows: rows().map((r) => r.map((v) => (v === undefined || v === null || v === '' ? '—' : String(v)))) })} />
   );
 }
@@ -541,14 +541,14 @@ export function DeployBulkBar({ count, onDeploy, onClear, label = 'Deploy Patch'
   return (
     <div className="animate-slide-up relative z-30 mb-3 flex flex-wrap items-center gap-3 rounded-md border border-[color:var(--detail-border,#E3E8EF)] bg-[color:var(--page-background-color,#fff)] px-3.5 py-2.5 shadow-[0_1px_2px_rgba(16,24,40,0.04),0_2px_6px_rgba(16,24,40,0.06)]">
       <div className="relative">
-        <button type="button" onClick={() => setOpen((v) => !v)} className={`inline-flex h-8 items-center gap-1.5 rounded border bg-[color:var(--page-background-color,#fff)] px-3 text-[13px] font-medium text-[color:var(--default-button-text,#364658)] transition-colors ${open ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--detail-surface,#F8FAFC)]' : 'border-[color:var(--default-button-border,#DFE5ED)] hover:bg-[color:var(--detail-surface,#F5F7FA)]'}`}>
+        <button type="button" onClick={() => setOpen((v) => !v)} className={`inline-flex h-8 items-center gap-1.5 rounded border bg-[color:var(--page-background-color,#fff)] px-3 text-[13px] font-medium text-[color:var(--default-button-text,#364658)] transition-colors ${open ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--detail-surface,#F8FAFC)]' : 'border-[color:var(--default-button-border,#DFE5ED)] hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)]'}`}>
           Take Action <ChevronDown size={14} className={`text-[color:var(--detail-text-muted,#7B8FA5)] transition-transform ${open ? 'rotate-180' : ''}`} />
         </button>
         {open && (
           <>
             <div className="fixed inset-0 z-40" onClick={() => setOpen(false)} />
             <div className="app-menu absolute left-0 top-full z-50 mt-1 w-[220px] rounded-lg border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--dropdown-background,#fff)] py-1 shadow-lg">
-              <button type="button" onClick={() => { setOpen(false); onDeploy(); }} className="flex w-full items-center gap-2.5 px-4 py-2 text-left text-[13px] text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F9FAFB)]">
+              <button type="button" onClick={() => { setOpen(false); onDeploy(); }} className="flex w-full items-center gap-2.5 px-4 py-2 text-left text-[13px] text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)]">
                 <span className="flex-shrink-0 text-[color:var(--detail-text-secondary,#6B7280)]"><Wrench size={15} /></span><span className="flex-1">{label}</span>
               </button>
             </div>
@@ -626,7 +626,7 @@ export function VmPickGrid<T>({ rows, rowKey, cols, fields, avail, canDeploy, on
             </tr></thead>
             <tbody className="divide-y divide-[color:var(--detail-border,#e5e7eb)]">
               {page.map((r) => { const k = rowKey(r), can = ok(r); return (
-                <tr key={k} onClick={onRow ? () => onRow(r) : undefined} className={`transition-colors ${sel.includes(k) ? 'bg-[color:var(--detail-surface,#F5FAFF)]' : 'hover:bg-[color:var(--detail-surface,#f9fafb)]'} ${onRow ? 'cursor-pointer' : ''}`}>
+                <tr key={k} onClick={onRow ? () => onRow(r) : undefined} className={`transition-colors ${sel.includes(k) ? 'bg-[color:var(--detail-surface,#F5FAFF)]' : 'hover:bg-[color:var(--dropdown-hover-background,#f9fafb)]'} ${onRow ? 'cursor-pointer' : ''}`}>
                   {selectable && <td className="px-4 py-3" onClick={(ev) => ev.stopPropagation()}><input type="checkbox" aria-label={`Select ${k}`} className={box} disabled={!can}
                     title={can ? undefined : 'Only a row with a deployable patch can be selected (this one needs a manual patch, a workaround, or has no fix)'}
                     checked={sel.includes(k)} onChange={() => setSel((s) => (s.includes(k) ? s.filter((x) => x !== k) : [...s, k]))} /></td>}

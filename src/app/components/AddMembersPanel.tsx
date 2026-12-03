@@ -192,7 +192,7 @@ export function AddMembersPanel({ existingNames, onClose, onAdd }: AddMembersPan
                       key={u.name}
                       onClick={() => toggle(u.name)}
                       className={`transition-colors ${
-                        isMember ? 'opacity-60' : isSel ? 'cursor-pointer bg-[color:var(--detail-surface,#F5FAFF)]' : 'cursor-pointer hover:bg-[color:var(--detail-surface,#f9fafb)]'
+                        isMember ? 'opacity-60' : isSel ? 'cursor-pointer bg-[color:var(--detail-surface,#F5FAFF)]' : 'cursor-pointer hover:bg-[color:var(--dropdown-hover-background,#f9fafb)]'
                       }`}
                     >
                       <td className="px-4 py-2.5">
@@ -255,7 +255,7 @@ export function AddMembersPanel({ existingNames, onClose, onAdd }: AddMembersPan
           <div className="flex items-center gap-2">
             <button
               onClick={onClose}
-              className="h-9 rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-4 text-[13px] font-medium text-[color:var(--default-button-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]"
+              className="h-9 rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-4 text-[13px] font-medium text-[color:var(--default-button-text,#364658)] transition-colors hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)]"
             >
               Cancel
             </button>

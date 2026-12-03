@@ -50,7 +50,7 @@ const OUTCOME_TONE: Record<EndpointOutcome, { bg: string; text: string }> = {
   'Not Scanned': { bg: 'var(--detail-segment-active-bg,#F1F5F9)', text: 'var(--detail-text-secondary,#64748B)' },
 };
 const statusColor = (s: string) => POLICY_STATUS_OPTIONS.find((o) => o.label === s)?.color ?? '#94A3B8';
-const boxedBtn = 'inline-flex h-8 w-8 items-center justify-center rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text-secondary,#6b7280)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)] disabled:cursor-not-allowed disabled:opacity-50';
+const boxedBtn = 'inline-flex h-8 w-8 items-center justify-center rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text-secondary,#6b7280)] transition-colors hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)] disabled:cursor-not-allowed disabled:opacity-50';
 const AXIS_LABEL = { endpoint: 'Endpoint', office: 'Remote Office', tag: 'Tag' } as const;
 
 function kpi(key: string, label: string, value: React.ReactNode, tip: string, dot?: string): HeaderKpiItem {
@@ -296,14 +296,14 @@ export function CompliancePolicyDrawer({
                       ['Clone', <Copy size={15} />, () => openPolicyEditor({ mode: 'clone', id: p.id })],
                       ...(p.scanning ? [['Cancel scan', <CircleStop size={15} />, () => { policyStore.cancel(p.id); toast.success(`Scan of “${p.name}” cancelled`); }]] : []),
                     ] as [string, React.ReactNode, () => void][]).map(([label, icon, fn]) => (
-                      <button key={label} type="button" onClick={() => { setMenu(false); fn(); }} className="flex w-full items-center gap-2.5 px-3 py-2 text-left text-[13px] text-[color:var(--detail-text,#364658)] hover:bg-[color:var(--detail-surface,#F5F7FA)]">
+                      <button key={label} type="button" onClick={() => { setMenu(false); fn(); }} className="flex w-full items-center gap-2.5 px-3 py-2 text-left text-[13px] text-[color:var(--detail-text,#364658)] hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)]">
                         <span className="text-[color:var(--detail-text-muted,#7B8FA5)]">{icon}</span>{label}
                       </button>
                     ))}
                     <div className="my-1 border-t border-[color:var(--detail-border-soft,#F1F5F9)]" />
                     {p.archived
-                      ? <button type="button" onClick={() => { setMenu(false); policyStore.archive(p.id, false); toast.success(`“${p.name}” unarchived`); }} className="flex w-full items-center gap-2.5 px-3 py-2 text-left text-[13px] text-[color:var(--detail-text,#364658)] hover:bg-[color:var(--detail-surface,#F5F7FA)]"><span className="text-[color:var(--detail-text-muted,#7B8FA5)]"><ArchiveRestore size={15} /></span>Unarchive</button>
-                      : <button type="button" onClick={() => { setMenu(false); setConfirmDelete(true); }} className="flex w-full items-center gap-2.5 px-3 py-2 text-left text-[13px] text-[color:var(--detail-text,#364658)] hover:bg-[color:var(--detail-surface,#F5F7FA)]"><span className="text-[color:var(--detail-text-muted,#7B8FA5)]"><Archive size={15} /></span>Archive</button>}
+                      ? <button type="button" onClick={() => { setMenu(false); policyStore.archive(p.id, false); toast.success(`“${p.name}” unarchived`); }} className="flex w-full items-center gap-2.5 px-3 py-2 text-left text-[13px] text-[color:var(--detail-text,#364658)] hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)]"><span className="text-[color:var(--detail-text-muted,#7B8FA5)]"><ArchiveRestore size={15} /></span>Unarchive</button>
+                      : <button type="button" onClick={() => { setMenu(false); setConfirmDelete(true); }} className="flex w-full items-center gap-2.5 px-3 py-2 text-left text-[13px] text-[color:var(--detail-text,#364658)] hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)]"><span className="text-[color:var(--detail-text-muted,#7B8FA5)]"><Archive size={15} /></span>Archive</button>}
                   </div>
                 </>
               )}
@@ -319,7 +319,7 @@ export function CompliancePolicyDrawer({
                   key={id}
                   type="button"
                   onClick={() => setTab(id)}
-                  className={`-mb-px whitespace-nowrap border-b-2 px-2 py-3 text-[14px] font-medium transition-colors ${tab === id ? 'border-[color:var(--tab-active-color,#3D8BD0)] text-[color:var(--tab-active-color,#3D8BD0)]' : 'border-transparent text-[color:var(--tab-inactive-color,#6b7280)] hover:border-[color:var(--default-button-border,#CBD5E1)] hover:bg-[color:var(--detail-surface,#F5F7FA)]'}`}
+                  className={`-mb-px whitespace-nowrap border-b-2 px-2 py-3 text-[14px] font-medium transition-colors ${tab === id ? 'border-[color:var(--tab-active-color,#3D8BD0)] text-[color:var(--tab-active-color,#3D8BD0)]' : 'border-transparent text-[color:var(--tab-inactive-color,#6b7280)] hover:border-[color:var(--default-button-border,#CBD5E1)] hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)]'}`}
                 >
                   {label}
                   {id === 'endpoints' && <span className="ml-1.5 rounded-full bg-[color:var(--detail-pill-bg,#EBF5FF)] px-1.5 text-[11px] font-semibold text-[color:var(--detail-accent,#3D8BD0)]">{results.length}</span>}
@@ -357,7 +357,7 @@ export function CompliancePolicyDrawer({
                       <thead><tr className="border-b border-[color:var(--detail-border,#e5e7eb)]">{['Endpoint', 'IP Address', 'Remote Office', 'Result', 'Execution Status', 'Compliance Score', 'Actions'].map((h) => <th key={h} className="px-4 py-2.5 text-left text-[12px] font-semibold tracking-wider text-[color:var(--detail-text,#364658)]">{h}</th>)}</tr></thead>
                       <tbody className="divide-y divide-[color:var(--detail-border,#e5e7eb)]">
                         {shownResults.map((r) => (
-                          <tr key={r.endpoint.id} onClick={() => setResultsFor(r.endpoint.id)} className="group/row cursor-pointer transition-colors hover:bg-[color:var(--detail-surface,#f9fafb)]">
+                          <tr key={r.endpoint.id} onClick={() => setResultsFor(r.endpoint.id)} className="group/row cursor-pointer transition-colors hover:bg-[color:var(--dropdown-hover-background,#f9fafb)]">
                             <td className="px-4 py-3">
                               <span className="flex min-w-0 items-center gap-2">
                                 <span className={`size-2 flex-shrink-0 rounded-full ${r.endpoint.agentOnline ? 'bg-[color:var(--green-50,#22C55E)]' : 'bg-[color:var(--yellow-60-fill,#F59E0B)]'}`} title={r.endpoint.agentOnline ? 'Agent online' : 'Agent offline'} />
@@ -412,7 +412,7 @@ export function CompliancePolicyDrawer({
                         <thead><tr className="border-b border-[color:var(--detail-border,#e5e7eb)]">{['Run ID', 'Scan Date', 'Triggered By', 'Duration', 'Endpoints', 'Compliance', 'Status'].map((h) => <th key={h} className="px-4 py-2.5 text-left text-[12px] font-semibold tracking-wider text-[color:var(--detail-text,#364658)]">{h}</th>)}</tr></thead>
                         <tbody className="divide-y divide-[color:var(--detail-border,#e5e7eb)]">
                           {runs.map((r) => (
-                            <tr key={r.id} className="transition-colors hover:bg-[color:var(--detail-surface,#f9fafb)]">
+                            <tr key={r.id} className="transition-colors hover:bg-[color:var(--dropdown-hover-background,#f9fafb)]">
                               <td className="px-4 py-3"><span className="rounded bg-[color:var(--detail-pill-bg,#e8f4fd)] px-1.5 py-0.5 text-[11px] font-medium text-[color:var(--detail-accent,#3D8BD0)]">{r.id}</span></td>
                               <td className="whitespace-nowrap px-4 py-3 text-[13px] text-[color:var(--detail-text,#364658)]">{fmtStamp(r.at)}</td>
                               <td className="px-4 py-3 text-[13px] text-[color:var(--detail-text-secondary,#64748B)]">{r.trigger}</td>
@@ -488,7 +488,7 @@ export function CompliancePolicyDrawer({
             <h3 className="text-[15px] font-semibold text-[color:var(--detail-text,#364658)]">Archive “{p.name}”?</h3>
             <p className="mt-1.5 text-[13px] leading-[1.6] text-[color:var(--detail-text-secondary,#64748B)]">It stops running and moves to the Archived Audits view. Its scan results stay, and you can unarchive it from there.</p>
             <div className="mt-5 flex justify-end gap-2">
-              <button type="button" onClick={() => setConfirmDelete(false)} className="h-9 rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-4 text-[13px] font-medium text-[color:var(--default-button-text,#364658)] hover:bg-[color:var(--detail-surface,#F9FAFB)]">Cancel</button>
+              <button type="button" onClick={() => setConfirmDelete(false)} className="h-9 rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-4 text-[13px] font-medium text-[color:var(--default-button-text,#364658)] hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)]">Cancel</button>
               <button type="button" onClick={() => { setConfirmDelete(false); policyStore.archive(p.id); toast.success(`“${p.name}” archived`); }} className="h-9 rounded bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] px-4 text-[13px] font-medium text-[color:var(--on-fill,#fff)] hover:bg-[color:var(--primary-button-hover-bg,#3478B5)] hover:[--on-fill:var(--primary-button-text,#fff)]">Archive policy</button>
             </div>
           </div>

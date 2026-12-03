@@ -236,7 +236,7 @@ export function PatchInstallationTab({ installations, showTopology = false, pack
                       {/* "All" clears this tab's filter */}
                       <button
                         onClick={() => setStatusFilter([])}
-                        className={`w-full flex items-center justify-between px-3 py-2 text-[13px] text-left transition-colors ${statusFilter.length === 0 ? 'bg-[color:var(--detail-segment-active-bg,#F1F5F9)]' : 'hover:bg-[color:var(--detail-surface,#F9FAFB)]'}`}
+                        className={`w-full flex items-center justify-between px-3 py-2 text-[13px] text-left transition-colors ${statusFilter.length === 0 ? 'bg-[color:var(--detail-segment-active-bg,#F1F5F9)]' : 'hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)]'}`}
                       >
                         <span className="text-[color:var(--detail-text,#364658)]">All</span>
                         {statusFilter.length === 0 && <Check size={15} className="text-[color:var(--detail-accent,#3D8BD0)] flex-shrink-0" />}
@@ -247,7 +247,7 @@ export function PatchInstallationTab({ installations, showTopology = false, pack
                           <button
                             key={opt}
                             onClick={() => toggleStatus(opt)}
-                            className={`w-full flex items-center justify-between px-3 py-2 text-[13px] text-left transition-colors ${on ? 'bg-[color:var(--detail-segment-active-bg,#F1F5F9)]' : 'hover:bg-[color:var(--detail-surface,#F9FAFB)]'}`}
+                            className={`w-full flex items-center justify-between px-3 py-2 text-[13px] text-left transition-colors ${on ? 'bg-[color:var(--detail-segment-active-bg,#F1F5F9)]' : 'hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)]'}`}
                           >
                             <span className="text-[color:var(--detail-text,#364658)]">{opt}</span>
                             {on && <Check size={15} className="text-[color:var(--detail-accent,#3D8BD0)] flex-shrink-0" />}
@@ -261,7 +261,7 @@ export function PatchInstallationTab({ installations, showTopology = false, pack
                           picking a patch shows only the endpoints it was deployed to */}
                       <button
                         onClick={() => setPatchFilter([])}
-                        className={`w-full flex items-center justify-between px-3 py-2 text-[13px] text-left transition-colors ${patchFilter.length === 0 ? 'bg-[color:var(--detail-segment-active-bg,#F1F5F9)]' : 'hover:bg-[color:var(--detail-surface,#F9FAFB)]'}`}
+                        className={`w-full flex items-center justify-between px-3 py-2 text-[13px] text-left transition-colors ${patchFilter.length === 0 ? 'bg-[color:var(--detail-segment-active-bg,#F1F5F9)]' : 'hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)]'}`}
                       >
                         <span className="text-[color:var(--detail-text,#364658)]">All</span>
                         {patchFilter.length === 0 && <Check size={15} className="text-[color:var(--detail-accent,#3D8BD0)] flex-shrink-0" />}
@@ -272,7 +272,7 @@ export function PatchInstallationTab({ installations, showTopology = false, pack
                           <button
                             key={p.id}
                             onClick={() => togglePatch(p.id)}
-                            className={`w-full flex items-center gap-2 px-3 py-2 text-left transition-colors ${on ? 'bg-[color:var(--detail-segment-active-bg,#F1F5F9)]' : 'hover:bg-[color:var(--detail-surface,#F9FAFB)]'}`}
+                            className={`w-full flex items-center gap-2 px-3 py-2 text-left transition-colors ${on ? 'bg-[color:var(--detail-segment-active-bg,#F1F5F9)]' : 'hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)]'}`}
                           >
                             <span className="size-2 rounded-full flex-shrink-0" style={{ backgroundColor: sevDot(p.severity) }} />
                             <span className="inline-block flex-shrink-0 rounded bg-[color:var(--detail-pill-bg,#e8f4fd)] px-1.5 py-0.5 text-[11px] font-semibold text-[color:var(--detail-accent,#3D8BD0)]">{p.id}</span>
@@ -371,7 +371,7 @@ export function PatchInstallationTab({ installations, showTopology = false, pack
               {rows.length === 0 ? (
                 <tr><td colSpan={hasPatchCols ? (registryMode ? 8 : packageMode ? 10 : 11) : 10} className="px-4 py-12 text-center text-[13px] text-[color:var(--detail-text-faint,#9CA3AF)]">No deployments match your search.</td></tr>
               ) : pageRows.map((r) => (
-                <tr key={r.id} className="hover:bg-[color:var(--detail-surface,#f9fafb)] transition-colors">
+                <tr key={r.id} className="hover:bg-[color:var(--dropdown-hover-background,#f9fafb)] transition-colors">
                   {/* Endpoint / Agent ID with health dot */}
                   <td className="px-4 py-3 whitespace-nowrap">
                     <span className="inline-flex items-center gap-2">
@@ -428,7 +428,7 @@ export function PatchInstallationTab({ installations, showTopology = false, pack
                     <td className="px-4 py-3 whitespace-nowrap text-[12px] text-[color:var(--detail-text,#364658)]"><span className="block max-w-[170px] truncate">{r.taskType}</span></td>
                   )}
                   <td className="px-4 py-3 whitespace-nowrap">
-                    <button onClick={() => setConfigFor(r)} className="inline-block rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-3 py-1.5 text-[12px] font-medium text-[color:var(--default-button-text,#364658)] transition-colors hover:border-[color:var(--border-color-hover,#C9D4E0)] hover:bg-[color:var(--detail-surface,#F6F9FC)]">View Configuration</button>
+                    <button onClick={() => setConfigFor(r)} className="inline-block rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-3 py-1.5 text-[12px] font-medium text-[color:var(--default-button-text,#364658)] transition-colors hover:border-[color:var(--border-color-hover,#C9D4E0)] hover:bg-[color:var(--dropdown-hover-background,#F6F9FC)]">View Configuration</button>
                   </td>
                 </tr>
               ))}
@@ -487,7 +487,7 @@ export function PatchInstallationTab({ installations, showTopology = false, pack
               </div>
 
               <div className="mt-3">
-                <button onClick={() => setConfigFor(r)} className="w-full rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-3 py-1.5 text-[12px] font-medium text-[color:var(--default-button-text,#364658)] transition-colors hover:border-[color:var(--border-color-hover,#C9D4E0)] hover:bg-[color:var(--detail-surface,#F6F9FC)]">View Configuration</button>
+                <button onClick={() => setConfigFor(r)} className="w-full rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-3 py-1.5 text-[12px] font-medium text-[color:var(--default-button-text,#364658)] transition-colors hover:border-[color:var(--border-color-hover,#C9D4E0)] hover:bg-[color:var(--dropdown-hover-background,#F6F9FC)]">View Configuration</button>
               </div>
             </div>
           ))}

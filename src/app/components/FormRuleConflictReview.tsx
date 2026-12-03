@@ -482,7 +482,7 @@ export function FormRuleConflictReview({ conflicts, rules, fieldLabel, onJump, o
       )}
       {!resolveCard && !helpProminent && <div className="flex flex-shrink-0 items-center border-t border-[color:var(--detail-border-soft,#EEF2F6)]">
         <button type="button" onClick={() => setHelpOpen(true)}
-          className="flex min-w-0 flex-1 items-center gap-2 px-3 py-3 text-left text-[13px] text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F7F9FB)]">
+          className="flex min-w-0 flex-1 items-center gap-2 px-3 py-3 text-left text-[13px] text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--dropdown-hover-background,#F7F9FB)]">
           <Lightbulb size={15} className="text-[color:var(--yellow-60,#F59E0B)]" />
           How do I resolve these conflicts?
           <ChevronRight size={15} className="text-[color:var(--detail-text-faint,#98A2B3)]" />

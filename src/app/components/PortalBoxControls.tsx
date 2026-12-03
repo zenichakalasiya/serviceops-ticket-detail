@@ -181,7 +181,7 @@ export function BorderRow({ width, color, sides, onWidth, onColor, onSides, colo
                 onClick={() => onStroke(k)}
                 title={k}
                 className={`flex h-6 w-10 items-center justify-center rounded transition-colors ${
-                  (stroke ?? 'solid') === k ? 'bg-[color:var(--detail-pill-bg,#EBF5FF)]' : 'hover:bg-[color:var(--detail-surface,#F5F7FA)]'
+                  (stroke ?? 'solid') === k ? 'bg-[color:var(--detail-pill-bg,#EBF5FF)]' : 'hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)]'
                 }`}
               >
                 {/* The stroke drawn, not named — a dotted line says "dotted" better than the word. */}

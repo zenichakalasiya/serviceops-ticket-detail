@@ -31,7 +31,7 @@ import {
   cveFixPath, cveTitle, EPSS_BANDS, epssBand, fixArrival, fixWeek, fmtDay, LATEST_TAG_DAYS, FIX_CATEGORY, PRIO_COLOR, PRIO_TONE, PRIOS, PUB_AGE_BANDS, pubAge, fixKb, fixReleased, fixSeverity, fmtPct, isExploitedWild, isZeroDay, sevLabel, toDate, VM_CVES, VM_DATA_UPDATED, VM_ENDPOINTS, VM_NOW, cveStatus, cveApproval, cveFixWord, VM_PATCHES, VM_FIXES,
 } from './vmData';
 import {
-  takeVmDrill, VM_CVE_FILTER_ATTRS, VM_CVE_QUICK_FILTERS, VM_ENDPOINT_FILTER_ATTRS, VM_ENDPOINT_QUICK_FILTERS, VM_FIX_FILTER_ATTRS, VM_FIX_QUICK_FILTERS,
+  takeVmDrill, VM_PRIO_OPTIONS, VM_CVE_FILTER_ATTRS, VM_CVE_QUICK_FILTERS, VM_ENDPOINT_FILTER_ATTRS, VM_ENDPOINT_QUICK_FILTERS, VM_FIX_FILTER_ATTRS, VM_FIX_QUICK_FILTERS,
 } from './vmFilterAttrs';
 
 const yn = (b: unknown) => (b ? 'Yes' : 'No');
@@ -275,15 +275,20 @@ function LeadKpi({ g, look, onPick }: { g: Group; look: VmKpiUi; onPick: Pick })
     const colH = (n: number) => (n ? Math.max(3, (Math.log(n + 1) / Math.log(max + 1)) * 32) : 0);
     chart = (
       <div className="flex flex-col items-end">
-        <div className="mb-1 h-[12px]">{hov && <span className="text-[10.5px] leading-3 text-[color:var(--detail-text-muted,#7B8FA5)]"><b className="font-semibold tabular-nums text-[color:var(--detail-text,#364658)]">{hov.n.toLocaleString()}</b> {hov.label}</span>}</div>
         <div className="flex items-end gap-1">
           {g.blocks.map((b) => (
-            <button key={b.label} {...sliceProps(b)} className="flex flex-col items-center gap-1 disabled:cursor-default">
+            <Tooltip key={b.label} delayDuration={0}><TooltipTrigger asChild>
+            <button {...sliceProps(b)} className="flex flex-col items-center gap-1 disabled:cursor-default">
               <span className="flex h-[32px] w-[14px] items-end rounded-[3px] bg-[color:var(--detail-segment-active-bg,#F1F5F9)]">
                 <i className="block w-full rounded-[3px] transition-opacity" style={{ height: colH(b.n), backgroundColor: b.c, opacity: fade(b) }} />
               </span>
               <span className={`whitespace-nowrap text-[9px] leading-none ${b.hot ? 'font-medium text-[color:var(--detail-text,#364658)]' : 'text-[color:var(--detail-text-faint,#94A3B8)]'}`}>{b.label}</span>
-            </button>
+            </button></TooltipTrigger>
+            {/* instant, clean tip (Zeni, 3 Dec 2026): code · count · share, then what the code means */}
+            <TooltipContent side="bottom" className="text-wrap max-w-[240px] px-3 py-2">
+              <div className="flex items-baseline justify-between gap-4"><b className="font-semibold">{b.label}</b><span className="tabular-nums"><b className="font-semibold">{b.n.toLocaleString()}</b> CVEs · {(() => { const pc = (b.n / Math.max(1, g.blocks.reduce((n, x) => n + x.n, 0))) * 100; return pc > 0 && pc < 0.1 ? 'under 0.1%' : `${pc.toFixed(1)}%`; })()}</span></div>
+              {VM_PRIO_OPTIONS.find((p) => p.label === b.label) && <div className="mt-1 opacity-80">{VM_PRIO_OPTIONS.find((p) => p.label === b.label)!.hint}</div>}
+            </TooltipContent></Tooltip>
           ))}
         </div>
       </div>
@@ -520,7 +525,7 @@ function KpiBody({ g, look, onPick }: { g: Group; look: VmKpiUi; onPick: Pick })
         {total(g)}
         <div className="mt-2 min-h-[116px] space-y-1">
           {g.blocks.map((b) => (
-            <button key={b.label} type="button" disabled={!b.n} title={tipOf(b)} onClick={pick(b)} {...stop} className="group flex w-full items-center gap-2 rounded px-1 py-0.5 text-left transition-colors enabled:hover:bg-[color:var(--detail-surface,#F5F7FA)] disabled:cursor-default disabled:opacity-50">
+            <button key={b.label} type="button" disabled={!b.n} title={tipOf(b)} onClick={pick(b)} {...stop} className="group flex w-full items-center gap-2 rounded px-1 py-0.5 text-left transition-colors enabled:hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)] disabled:cursor-default disabled:opacity-50">
               <span className="w-[76px] flex-shrink-0 whitespace-nowrap text-[11.5px] text-[color:var(--detail-text-secondary,#64748B)]">{b.label}</span>
               <span className="h-1.5 min-w-0 flex-1 overflow-hidden rounded-full bg-[color:var(--detail-segment-active-bg,#EEF2F6)]"><i className="block h-full rounded-full" style={{ width: `${b.n ? Math.max(4, (Math.log(b.n + 1) / Math.log(max + 1)) * 100) : 0}%`, backgroundColor: b.c }} /></span>
               <span className="w-[46px] flex-shrink-0 text-right text-[12px] font-semibold tabular-nums text-[color:var(--detail-text,#364658)]">{b.n.toLocaleString()}</span>

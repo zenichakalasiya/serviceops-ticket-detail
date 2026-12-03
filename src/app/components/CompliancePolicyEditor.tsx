@@ -122,7 +122,7 @@ function OfficePreviewDrawer({ office, rows, osVersion, onClose }: { office: str
                   <thead><tr className="border-b border-[color:var(--detail-border-soft,#EEF1F4)]">{['Endpoint', 'IP Address', 'Operating System'].map((h) => <th key={h} className="whitespace-nowrap px-5 py-2 text-left text-[12px] font-semibold tracking-wider text-[color:var(--detail-text,#364658)]">{h}</th>)}</tr></thead>
                   <tbody className="divide-y divide-[color:var(--detail-border-soft,#EEF1F4)]">
                     {page.map((e) => (
-                      <tr key={e.id} className="hover:bg-[color:var(--detail-surface,#f9fafb)]">
+                      <tr key={e.id} className="hover:bg-[color:var(--dropdown-hover-background,#f9fafb)]">
                         <td className="px-5 py-2.5">
                           <span className="flex min-w-0 items-center gap-2">
                             <span className={`size-2 flex-shrink-0 rounded-full ${e.agentOnline ? 'bg-[color:var(--green-50,#22C55E)]' : 'bg-[color:var(--yellow-60-fill,#F59E0B)]'}`} title={e.agentOnline ? 'Agent online' : 'Agent offline'} />
@@ -280,7 +280,7 @@ export function PolicyScheduleDrawer({ policyId, onClose }: { policyId: string; 
         </div>
         <div className="min-h-0 flex-1 overflow-y-auto px-5 py-5"><ScheduleFields value={draft} onChange={setDraft} /></div>
         <div className="flex justify-end gap-2 border-t border-[color:var(--detail-border,#e5e7eb)] px-5 py-3">
-          <button type="button" onClick={onClose} className="h-8 rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-4 text-[13px] font-medium text-[color:var(--default-button-text,#364658)] hover:bg-[color:var(--detail-surface,#F9FAFB)]">Cancel</button>
+          <button type="button" onClick={onClose} className="h-8 rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-4 text-[13px] font-medium text-[color:var(--default-button-text,#364658)] hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)]">Cancel</button>
           <button
             type="button"
             disabled={incomplete}
@@ -535,7 +535,7 @@ function CompliancePolicyForm({ mode, sourceId, onClose }: { mode: 'create' | 'e
                 <td className="px-4 py-2.5"><AgentSplit online={o.online} offline={o.offline} /></td>
                 <td className={`px-2 py-1.5 ${STICKY_END}`}>
                   <span className="flex items-center justify-end gap-1">
-                    <button type="button" onClick={() => setPreviewOffice(o.id)} className="inline-flex h-7 items-center gap-1.5 rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-2.5 text-[12px] font-medium text-[color:var(--default-button-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]"><Eye size={13} /> Preview</button>
+                    <button type="button" onClick={() => setPreviewOffice(o.id)} className="inline-flex h-7 items-center gap-1.5 rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-2.5 text-[12px] font-medium text-[color:var(--default-button-text,#364658)] transition-colors hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)]"><Eye size={13} /> Preview</button>
                     <RemoveBtn onClick={() => set({ offices: d.offices.filter((x) => x !== o.id) })} />
                   </span>
                 </td>

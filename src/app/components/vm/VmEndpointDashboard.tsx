@@ -72,7 +72,7 @@ function PlatformCard({ eps, onDrill }: { eps: VmEndpoint[]; onDrill: (r: Rule[]
         <thead><tr className="text-left text-[11px] font-semibold uppercase tracking-wide text-[color:var(--detail-text-muted,#7B8FA5)]">{['Platform', 'Endpoints', 'Exploited', 'High-risk', 'Fixes'].map((h, i) => <th key={h} className={`whitespace-nowrap px-3 py-2 ${i ? 'text-right' : ''}`}>{h}</th>)}</tr></thead>
         <tbody className="divide-y divide-[color:var(--detail-border-soft,#F1F5F9)]">
           {rows.map((r) => (
-            <tr key={r.os} onClick={() => onDrill([{ field: 'x_os', condition: 'is', values: [OS_LABEL[r.os]] }])} className="cursor-pointer text-[13px] transition-colors hover:bg-[color:var(--detail-surface,#F9FAFB)]">
+            <tr key={r.os} onClick={() => onDrill([{ field: 'x_os', condition: 'is', values: [OS_LABEL[r.os]] }])} className="cursor-pointer text-[13px] transition-colors hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)]">
               <td className="px-3 py-2.5 font-medium text-[color:var(--detail-text,#364658)]">{OS_LABEL[r.os]}</td>
               <td className="px-3 py-2.5 text-right tabular-nums text-[color:var(--detail-text,#364658)]">{r.xs.length}</td>
               <td className="px-3 py-2.5 text-right font-semibold tabular-nums" style={{ color: r.kev ? RED : GREY }}>{n(r.kev)}</td>
@@ -128,7 +128,7 @@ function PriorityList({ eps, onDrill }: { eps: VmEndpoint[]; onDrill: (r: Rule[]
             <thead><tr className="border-b border-[color:var(--detail-border,#e5e7eb)] text-left text-[11px] font-semibold uppercase tracking-wide text-[color:var(--detail-text-muted,#7B8FA5)]">{['#', 'Endpoint', 'Risk', 'Exploited', 'Zero-days', 'High-risk', 'Fixes available', 'Total'].map((h) => <th key={h} className="px-3 py-2.5">{h}</th>)}</tr></thead>
             <tbody className="divide-y divide-[color:var(--detail-border-soft,#F1F5F9)]">
               {eps.map((e, i) => (
-                <tr key={e.id} onClick={() => open.endpoint(e.id)} className="cursor-pointer transition-colors hover:bg-[color:var(--detail-surface,#F9FAFB)]">
+                <tr key={e.id} onClick={() => open.endpoint(e.id)} className="cursor-pointer transition-colors hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)]">
                   <td className="px-3 py-2.5 text-[12px] tabular-nums text-[color:var(--detail-text-faint,#94A3B8)]">{i + 1}</td>
                   <td className="px-3 py-2.5"><span className="flex min-w-0 items-center gap-2"><IdLink id={e.id} onClick={() => open.endpoint(e.id)} title="Open endpoint details" /><span className="min-w-0"><span className="block truncate text-[13px] font-medium text-[color:var(--detail-text,#364658)]" title={e.name}>{e.name}</span><span className="block truncate text-[11px] text-[color:var(--detail-text-muted,#7B8FA5)]">{e.osName}</span></span></span></td>
                   <td className="px-3 py-2.5"><BandTag e={e} /></td>

@@ -86,7 +86,7 @@ function VersionBox({
                 key={o}
                 onClick={() => { onChange(o); setOpen(false); }}
                 className={`flex w-full items-center justify-between gap-2 px-3 py-2 text-left text-[13px] transition-colors ${
-                  o === value ? 'bg-[color:var(--detail-surface,#F5FAFF)]' : 'hover:bg-[color:var(--detail-surface,#F9FAFB)]'
+                  o === value ? 'bg-[color:var(--detail-surface,#F5FAFF)]' : 'hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)]'
                 }`}
               >
                 <span className="truncate">{label(o)}</span>
@@ -117,7 +117,7 @@ function DiffRow({ e, showKindPill, onOpenCve, defaultOpen = false }: RowProps) 
   return (
     // Colour-coded left edge — the fastest way to scan a long mixed list.
     <div className="overflow-hidden rounded border border-[color:var(--detail-border,#E5E7EB)] border-l-[3px] bg-[color:var(--page-background-color,#fff)]" style={{ borderLeftColor: meta.color }}>
-      <button onClick={() => setOpen((v) => !v)} className="flex w-full items-center gap-2.5 px-3 py-2.5 text-left transition-colors hover:bg-[color:var(--detail-surface,#F9FAFB)]">
+      <button onClick={() => setOpen((v) => !v)} className="flex w-full items-center gap-2.5 px-3 py-2.5 text-left transition-colors hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)]">
         {/* Icon repeats the colour for anyone who cannot rely on the edge alone */}
         {!showKindPill && <meta.Icon size={15} className="flex-shrink-0" style={{ color: meta.color }} />}
         <span className="truncate font-mono text-[13px] font-semibold text-[color:var(--detail-text,#364658)]">{e.name}</span>
@@ -353,7 +353,7 @@ export function BomCompareVersionsPanel({
             <div className="relative">
               <button
                 onClick={() => setShowScopes((v) => !v)}
-                className={`inline-flex items-center gap-1.5 rounded px-1.5 py-1 text-[13px] font-medium text-[color:var(--detail-accent,#3D8BD0)] transition-colors hover:bg-[color:var(--detail-surface,#F5FAFF)] ${showScopes ? 'bg-[color:var(--detail-surface,#F5FAFF)]' : ''}`}
+                className={`inline-flex items-center gap-1.5 rounded px-1.5 py-1 text-[13px] font-medium text-[color:var(--detail-accent,#3D8BD0)] transition-colors hover:bg-[color:var(--dropdown-hover-background,#F5FAFF)] ${showScopes ? 'bg-[color:var(--detail-surface,#F5FAFF)]' : ''}`}
               >
                 <Repeat size={14} /> Change path
               </button>
@@ -367,7 +367,7 @@ export function BomCompareVersionsPanel({
                         key={p.key}
                         onClick={() => { setScopeKey(p.key); setShowScopes(false); }}
                         className={`flex w-full items-center justify-between gap-2 px-3 py-2 text-left text-[13px] transition-colors ${
-                          p.key === scopeKey ? 'bg-[color:var(--detail-surface,#F5FAFF)] font-medium text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text,#364658)] hover:bg-[color:var(--detail-surface,#F9FAFB)]'
+                          p.key === scopeKey ? 'bg-[color:var(--detail-surface,#F5FAFF)] font-medium text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text,#364658)] hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)]'
                         }`}
                       >
                         <span className="truncate">{p.name}{p.version && <span className="ml-1.5 text-[color:var(--detail-text-muted,#7B8FA5)]">{p.version}</span>}</span>
@@ -388,7 +388,7 @@ export function BomCompareVersionsPanel({
                 key={v}
                 onClick={() => setView(v)}
                 className={`inline-flex h-7 items-center gap-1.5 rounded px-2.5 text-[13px] font-medium transition-colors ${
-                  view === v ? 'bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] text-[color:var(--on-fill,#fff)]' : 'text-[color:var(--detail-text,#364658)] hover:bg-[color:var(--detail-surface,#F5F7FA)]'
+                  view === v ? 'bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] text-[color:var(--on-fill,#fff)]' : 'text-[color:var(--detail-text,#364658)] hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)]'
                 }`}
               >
                 {v === 'list' ? <ListIcon size={14} /> : <Columns2 size={14} />}
@@ -405,7 +405,7 @@ export function BomCompareVersionsPanel({
               key={t.key}
               onClick={() => setTab(t.key)}
               className={`flex items-center gap-1.5 whitespace-nowrap border-b-2 px-2 py-3 text-[14px] font-medium transition-colors ${
-                tab === t.key ? 'border-[color:var(--detail-accent,#3D8BD0)] text-[color:var(--detail-accent,#3D8BD0)]' : 'border-transparent text-[color:var(--detail-text-secondary,#6b7280)] hover:border-[color:var(--default-button-border,#CBD5E1)] hover:bg-[color:var(--detail-surface,#F5F7FA)] hover:text-[color:var(--detail-text,#364658)]'
+                tab === t.key ? 'border-[color:var(--detail-accent,#3D8BD0)] text-[color:var(--detail-accent,#3D8BD0)]' : 'border-transparent text-[color:var(--detail-text-secondary,#6b7280)] hover:border-[color:var(--default-button-border,#CBD5E1)] hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)] hover:text-[color:var(--detail-text,#364658)]'
               }`}
             >
               {t.key}
@@ -437,7 +437,7 @@ export function BomCompareVersionsPanel({
               className={`flex h-8 items-center gap-1.5 rounded border px-2.5 transition-colors ${
                 activeFilters > 0 || showFilter
                   ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--detail-pill-bg,#EBF5FF)] text-[color:var(--detail-accent,#3D8BD0)]'
-                  : 'border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text-muted,#7B8FA5)] hover:bg-[color:var(--detail-surface,#F5F7FA)] hover:text-[color:var(--detail-text,#364658)]'
+                  : 'border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text-muted,#7B8FA5)] hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)] hover:text-[color:var(--detail-text,#364658)]'
               }`}
             >
               <SlidersHorizontal size={16} />
@@ -454,7 +454,7 @@ export function BomCompareVersionsPanel({
                     <button
                       key={k}
                       onClick={() => toggle(kindFilter, setKindFilter, k)}
-                      className="flex w-full items-center justify-between gap-2 px-3 py-2 text-left text-[13px] text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F9FAFB)]"
+                      className="flex w-full items-center justify-between gap-2 px-3 py-2 text-left text-[13px] text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)]"
                     >
                       <span className="inline-flex items-center gap-2">
                         <span className="size-2 rounded-full" style={{ backgroundColor: KIND_META[k].color }} />
@@ -467,7 +467,7 @@ export function BomCompareVersionsPanel({
                   <div className="my-1 border-t border-[color:var(--detail-border-soft,#F0F2F5)]" />
                   <button
                     onClick={() => setCveOnly((v) => !v)}
-                    className="flex w-full items-center justify-between gap-2 px-3 py-2 text-left text-[13px] text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F9FAFB)]"
+                    className="flex w-full items-center justify-between gap-2 px-3 py-2 text-left text-[13px] text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)]"
                   >
                     <span className="inline-flex items-center gap-2"><ShieldAlert size={14} className="text-[color:var(--detail-tag-danger-text,#DC2626)]" />With vulnerabilities</span>
                     {cveOnly && <Check size={15} className="text-[color:var(--detail-accent,#3D8BD0)]" />}
@@ -482,7 +482,7 @@ export function BomCompareVersionsPanel({
                           <button
                             key={eco}
                             onClick={() => toggle(ecoFilter, setEcoFilter, eco)}
-                            className="flex w-full items-center justify-between gap-2 px-3 py-2 text-left text-[13px] text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F9FAFB)]"
+                            className="flex w-full items-center justify-between gap-2 px-3 py-2 text-left text-[13px] text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)]"
                           >
                             <span className="truncate">{eco}</span>
                             {ecoFilter.includes(eco) && <Check size={15} className="flex-shrink-0 text-[color:var(--detail-accent,#3D8BD0)]" />}

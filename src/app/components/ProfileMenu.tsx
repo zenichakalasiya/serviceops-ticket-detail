@@ -54,7 +54,7 @@ export function ProfileMenu() {
   /* On the Black theme one Mode switch drives everything, the Dashboard's own tokens included. */
   const setTheme = (t: 'light' | 'dark') => { if (onMono) { setAppTheme(t); store.ui.theme = t; } else store.ui.theme = t; };
   useEffect(() => { if (onMono && onDashboard && store.ui.theme !== appTheme) store.ui.theme = appTheme; }, [onMono, onDashboard, appTheme]);
-  const row = 'flex w-full items-center gap-2.5 rounded px-3 py-2 text-left text-[13px] text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]';
+  const row = 'flex w-full items-center gap-2.5 rounded px-3 py-2 text-left text-[13px] text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)]';
 
   return (
     <>

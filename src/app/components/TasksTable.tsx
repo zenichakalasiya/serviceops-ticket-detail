@@ -61,7 +61,7 @@ export function TasksTable({ tasks, selected, allSelected, onSelectAll, onSelect
           {tasks.length === 0 ? (
             <tr><td colSpan={8} className="px-4 py-12 text-center text-[13px] text-[color:var(--detail-text-faint,#9CA3AF)]">No tasks match this view.</td></tr>
           ) : tasks.map((t) => (
-            <tr key={t.id} className="group transition-colors hover:bg-[color:var(--detail-surface,#f9fafb)]">
+            <tr key={t.id} className="group transition-colors hover:bg-[color:var(--dropdown-hover-background,#f9fafb)]">
               <td className="px-4 py-3">
                 <input
                   type="checkbox"

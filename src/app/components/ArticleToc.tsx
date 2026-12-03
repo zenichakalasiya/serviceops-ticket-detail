@@ -129,7 +129,7 @@ export function ArticleToc({ sections }: { sections: TocSection[] }) {
               <div className="my-1.5 border-t border-[color:var(--detail-border-soft,#EEF1F4)]" />
               <button
                 onClick={() => goTo(i)}
-                className={`flex w-full items-center gap-2 px-3 py-1.5 text-left text-[12px] leading-snug transition-colors hover:bg-[color:var(--detail-surface,#F5F9FD)] ${
+                className={`flex w-full items-center gap-2 px-3 py-1.5 text-left text-[12px] leading-snug transition-colors hover:bg-[color:var(--dropdown-hover-background,#F5F9FD)] ${
                   i === active ? 'font-medium text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text-secondary,#64748B)]'
                 }`}
               >
@@ -146,7 +146,7 @@ export function ArticleToc({ sections }: { sections: TocSection[] }) {
             <button
               key={s.id}
               onClick={() => goTo(i)}
-              className={`flex w-full items-center gap-2 px-3 py-1.5 text-left text-[12px] leading-snug transition-colors hover:bg-[color:var(--detail-surface,#F5F9FD)] ${
+              className={`flex w-full items-center gap-2 px-3 py-1.5 text-left text-[12px] leading-snug transition-colors hover:bg-[color:var(--dropdown-hover-background,#F5F9FD)] ${
                 i === active ? 'font-medium text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text-secondary,#64748B)]'
               }`}
             >

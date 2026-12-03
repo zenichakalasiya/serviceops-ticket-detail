@@ -81,7 +81,7 @@ export function VmDashboardPage({ onNavigate }: { onNavigate?: (page: string) =>
                 <thead><tr className="border-b border-[color:var(--detail-border,#e5e7eb)]">{['ID', 'Host Name', 'OS Name', 'Urgent', 'Exploited', 'Total'].map((h) => <th key={h} className={th}>{h}</th>)}</tr></thead>
                 <tbody className="divide-y divide-[color:var(--detail-border,#e5e7eb)]">
                   {d.topEps.map((e) => (
-                    <tr key={e.id} onClick={() => open.endpoint(e.id)} className="cursor-pointer transition-colors hover:bg-[color:var(--detail-surface,#f9fafb)]">
+                    <tr key={e.id} onClick={() => open.endpoint(e.id)} className="cursor-pointer transition-colors hover:bg-[color:var(--dropdown-hover-background,#f9fafb)]">
                       <td className="px-4 py-3"><IdLink id={e.id} onClick={() => open.endpoint(e.id)} title="Open endpoint details" /></td>
                       <td className={`${td} truncate`} title={e.name}>{e.name}</td>
                       <td className={`${tdMuted} truncate`} title={e.osName}>{e.osName}</td>
@@ -99,7 +99,7 @@ export function VmDashboardPage({ onNavigate }: { onNavigate?: (page: string) =>
                 <thead><tr className="border-b border-[color:var(--detail-border,#e5e7eb)]">{['CVE ID', 'Affected Software', 'Priority', 'Endpoints'].map((h) => <th key={h} className={th}>{h}</th>)}</tr></thead>
                 <tbody className="divide-y divide-[color:var(--detail-border,#e5e7eb)]">
                   {d.topCves.map((c) => (
-                    <tr key={c.id} onClick={() => open.cve(c.id)} className="cursor-pointer transition-colors hover:bg-[color:var(--detail-surface,#f9fafb)]">
+                    <tr key={c.id} onClick={() => open.cve(c.id)} className="cursor-pointer transition-colors hover:bg-[color:var(--dropdown-hover-background,#f9fafb)]">
                       <td className="px-4 py-3"><IdLink id={c.id} onClick={() => open.cve(c.id)} title="Open this CVE" /></td>
                       <td className={`${tdMuted} truncate`} title={c.software.join(', ')}>{c.software.join(', ')}</td>
                       <td className="px-4 py-3"><PrioDot p={c.priority} /></td>

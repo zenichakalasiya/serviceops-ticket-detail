@@ -171,7 +171,7 @@ function PatchDeploymentsToolbar({ searchQuery, setSearchQuery, view, onView, on
                       return (
                         <div
                           key={v.id}
-                          className={`group flex items-center gap-2 px-4 py-2 transition-colors ${active ? 'bg-[color:var(--detail-pill-bg,#EBF5FF)]' : 'hover:bg-[color:var(--detail-surface,#F9FAFB)]'}`}
+                          className={`group flex items-center gap-2 px-4 py-2 transition-colors ${active ? 'bg-[color:var(--detail-pill-bg,#EBF5FF)]' : 'hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)]'}`}
                         >
                           <button
                             onClick={() => { onView(v); closeMenu(); }}

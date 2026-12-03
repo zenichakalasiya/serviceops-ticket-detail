@@ -114,7 +114,7 @@ function Overview({ onDrill }: { onDrill: (r: Rule[]) => void }) {
           <thead><tr className="border-b border-[color:var(--detail-border,#e5e7eb)]">{['CVE ID', 'Title', 'Priority', 'EPSS', 'Fix Available', 'Endpoints'].map((x) => <th key={x} className={th}>{x}</th>)}</tr></thead>
           <tbody className="divide-y divide-[color:var(--detail-border,#e5e7eb)]">
             {d.top.map((c) => (
-              <tr key={c.id} onClick={() => open.cve(c.id)} className="cursor-pointer transition-colors hover:bg-[color:var(--detail-surface,#f9fafb)]">
+              <tr key={c.id} onClick={() => open.cve(c.id)} className="cursor-pointer transition-colors hover:bg-[color:var(--dropdown-hover-background,#f9fafb)]">
                 <td className="px-4 py-2.5"><IdLink id={c.id} onClick={() => open.cve(c.id)} title="Open this CVE" /></td>
                 <td className={td}><span className="flex min-w-0 items-center gap-1.5">{isZeroDay(c) && <Tag tone="dark">Zero-day</Tag>}<span className="truncate" title={cveTitle(c)}>{cveTitle(c)}</span></span></td>
                 <td className="px-4 py-2.5"><PrioPill p={c.priority} /></td>
@@ -133,7 +133,7 @@ function Overview({ onDrill }: { onDrill: (r: Rule[]) => void }) {
           <thead><tr className="border-b border-[color:var(--detail-border,#e5e7eb)]">{['ID', 'Host Name', 'Urgent', 'Exploited', 'Total'].map((x) => <th key={x} className={th}>{x}</th>)}</tr></thead>
           <tbody className="divide-y divide-[color:var(--detail-border,#e5e7eb)]">
             {d.eps.map((ep) => (
-              <tr key={ep.id} onClick={() => open.endpoint(ep.id)} className="cursor-pointer transition-colors hover:bg-[color:var(--detail-surface,#f9fafb)]">
+              <tr key={ep.id} onClick={() => open.endpoint(ep.id)} className="cursor-pointer transition-colors hover:bg-[color:var(--dropdown-hover-background,#f9fafb)]">
                 <td className="px-4 py-2.5"><IdLink id={ep.id} onClick={() => open.endpoint(ep.id)} title="Open endpoint details" /></td>
                 <td className={`${td} truncate`} title={ep.name}>{ep.name}</td>
                 <td className={`${td} font-medium tabular-nums`} style={{ color: ep.urgent ? 'var(--detail-tag-danger-text,#B42318)' : 'var(--detail-tag-success-text,#15803D)' }}>{ep.urgent}</td>
@@ -251,7 +251,7 @@ function FinalCves({ rows }: { rows: VmCve[] }) {
         <thead className="sticky top-0 z-[1] bg-[color:var(--page-background-color,#fff)]"><tr className="shadow-[inset_0_-1px_0_var(--detail-border-soft,#e5e7eb)]">{['CVE ID', 'Title', 'Priority', 'EPSS', 'Fix Available', 'Endpoints'].map((x) => <th key={x} className={fth}>{x}</th>)}</tr></thead>
         <tbody className="divide-y divide-[color:var(--detail-border,#e5e7eb)]">
           {rows.slice(0, grow.shown).map((c) => (
-            <tr key={c.id} onClick={() => open.cve(c.id)} className="cursor-pointer transition-colors hover:bg-[color:var(--detail-surface,#f9fafb)]">
+            <tr key={c.id} onClick={() => open.cve(c.id)} className="cursor-pointer transition-colors hover:bg-[color:var(--dropdown-hover-background,#f9fafb)]">
               <td className="px-4 py-2.5"><IdLink id={c.id} onClick={() => open.cve(c.id)} title="Open this CVE" /></td>
               <td className={ftd}><span className="flex min-w-0 items-center gap-1.5">{isZeroDay(c) && <Tag tone="dark">Zero-day</Tag>}<span className="truncate" title={cveTitle(c)}>{cveTitle(c)}</span></span></td>
               <td className="px-4 py-2.5"><PrioPill p={c.priority} /></td>
@@ -275,7 +275,7 @@ function FinalEndpoints() {
         <thead className="sticky top-0 z-[1] bg-[color:var(--page-background-color,#fff)]"><tr className="shadow-[inset_0_-1px_0_var(--detail-border-soft,#e5e7eb)]">{['ID', 'Host Name', 'Urgent', 'Exploited', 'Total'].map((x) => <th key={x} className={fth}>{x}</th>)}</tr></thead>
         <tbody className="divide-y divide-[color:var(--detail-border,#e5e7eb)]">
           {eps.map((ep) => (
-            <tr key={ep.id} onClick={() => open.endpoint(ep.id)} className="cursor-pointer transition-colors hover:bg-[color:var(--detail-surface,#f9fafb)]">
+            <tr key={ep.id} onClick={() => open.endpoint(ep.id)} className="cursor-pointer transition-colors hover:bg-[color:var(--dropdown-hover-background,#f9fafb)]">
               <td className="px-4 py-2.5"><IdLink id={ep.id} onClick={() => open.endpoint(ep.id)} title="Open endpoint details" /></td>
               <td className={`${ftd} truncate`} title={ep.name}>{ep.name}</td>
               <td className={`${ftd} font-medium tabular-nums`} style={{ color: ep.urgent ? 'var(--detail-tag-danger-text,#B42318)' : 'var(--detail-tag-success-text,#15803D)' }}>{ep.urgent}</td>
@@ -348,7 +348,7 @@ function FunnelWidget({ look, onDrill }: { look: VmFunnelUi; onDrill: (r: Rule[]
         {head('Each layer is inside the one above it. The bar shows how much of the layer a patch can clear.')}
         <div className="divide-y divide-[color:var(--detail-border-soft,#F1F5F9)]">
           {rows.map((r, i) => (
-            <div key={r.label} role="button" tabIndex={0} title={`Open these ${n(r.total)} CVEs`} onClick={() => onDrill(r.rules)} onKeyDown={(e) => { if (e.key === 'Enter') onDrill(r.rules); }} className="flex cursor-pointer items-center gap-4 rounded px-2 py-2.5 transition-colors hover:bg-[color:var(--detail-surface,#F9FAFB)]">
+            <div key={r.label} role="button" tabIndex={0} title={`Open these ${n(r.total)} CVEs`} onClick={() => onDrill(r.rules)} onKeyDown={(e) => { if (e.key === 'Enter') onDrill(r.rules); }} className="flex cursor-pointer items-center gap-4 rounded px-2 py-2.5 transition-colors hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)]">
               <span className="flex size-6 flex-shrink-0 items-center justify-center rounded-full text-[11px] font-semibold text-[color:var(--on-fill,#fff)]" style={{ backgroundColor: r.solid }}>{i + 1}</span>
               <div className="w-[190px] flex-shrink-0"><div className="text-[13px] font-medium text-[color:var(--detail-text,#364658)]">{r.label}</div><div className="truncate text-[11px] text-[color:var(--detail-text-muted,#7B8FA5)]">{r.why}</div></div>
               <div className="min-w-0 flex-1"><div style={{ width: `${Math.max(10, log(r.total) * 100)}%` }}>{split(r, 'h-2.5')}</div><div className="mt-1 text-[11px] text-[color:var(--detail-text-muted,#7B8FA5)]">{n(r.fix)} fixable · <span className={r.total - r.fix ? 'font-medium text-[color:var(--detail-tag-danger-text,#B42318)]' : ''}>{n(r.total - r.fix)} with no fix</span></div></div>
@@ -413,7 +413,7 @@ function FixPathCard({ onDrill, fill }: { onDrill: (r: Rule[]) => void; fill?: b
       <div className="border-b border-[color:var(--detail-border,#e5e7eb)] px-4 py-3"><h2 className={h2}>How the exploited CVEs get fixed</h2><p className={sub}>{n(d.total)} CVEs exploited in the wild, by what clears them</p></div>
       <div className={`flex-1 divide-y divide-[color:var(--detail-border,#e5e7eb)] ${fill ? 'min-h-0 overflow-auto' : ''}`}>
         {d.rows.map((r) => (
-          <button key={r.p} type="button" disabled={!r.cves} onClick={() => onDrill([is('x_wild', 'Yes'), is('x_fixPath', r.p)])} title={r.cves ? `Open these ${n(r.cves)} CVEs` : undefined} className="flex w-full items-center gap-4 px-4 py-3.5 text-left transition-colors enabled:hover:bg-[color:var(--detail-surface,#F9FAFB)] disabled:cursor-default">
+          <button key={r.p} type="button" disabled={!r.cves} onClick={() => onDrill([is('x_wild', 'Yes'), is('x_fixPath', r.p)])} title={r.cves ? `Open these ${n(r.cves)} CVEs` : undefined} className="flex w-full items-center gap-4 px-4 py-3.5 text-left transition-colors enabled:hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] disabled:cursor-default">
             <span className="w-[56px] flex-shrink-0 text-[24px] font-semibold leading-8 tabular-nums" style={{ color: r.cves ? META[r.p].color : 'var(--detail-text-faint,#94A3B8)' }}>{n(r.cves)}</span>
             <span className="min-w-0 flex-1">
               <span className="block text-[13px] font-semibold text-[color:var(--detail-text,#364658)]">{r.p}</span>

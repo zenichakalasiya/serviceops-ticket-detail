@@ -52,7 +52,7 @@ const COLS: {
 /* The grid's own heading and cell recipes, lifted from TicketTable so the two tables cannot
    drift apart. The type is restated on the sort button because theme.css's global `button`
    rule sets its own font-size/weight — a heading inside one does NOT inherit the row's. */
-const TH = 'group/th px-4 py-2.5 text-left text-[11px] font-semibold uppercase tracking-wide text-[color:var(--detail-text-secondary,#64748B)] whitespace-nowrap cursor-pointer select-none transition-colors hover:bg-[color:var(--detail-surface,#F7F9FB)] hover:text-[color:var(--detail-text,#364658)]';
+const TH = 'group/th px-4 py-2.5 text-left text-[11px] font-semibold uppercase tracking-wide text-[color:var(--detail-text-secondary,#64748B)] whitespace-nowrap cursor-pointer select-none transition-colors hover:bg-[color:var(--dropdown-hover-background,#F7F9FB)] hover:text-[color:var(--detail-text,#364658)]';
 const TD = 'overflow-hidden px-4 py-3 whitespace-nowrap';
 
 /* The house format, like every other listing — see dateFormat.ts. Date AND time, because
@@ -121,7 +121,7 @@ export function KnowledgeHome({ rows }: { rows: Ticket[] }) {
                   setSort({ key: c.key, dir: 'desc' });
                 }}
                 className={`rounded px-3 py-1.5 text-[13px] font-medium transition-colors ${
-                  rank === tab.key ? 'bg-[color:var(--detail-pill-bg,#EBF5FF)] text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text-secondary,#64748B)] hover:bg-[color:var(--detail-surface,#F5F7FA)] hover:text-[color:var(--detail-text,#364658)]'
+                  rank === tab.key ? 'bg-[color:var(--detail-pill-bg,#EBF5FF)] text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text-secondary,#64748B)] hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)] hover:text-[color:var(--detail-text,#364658)]'
                 }`}
               >
                 {tab.label}
@@ -180,7 +180,7 @@ export function KnowledgeHome({ rows }: { rows: Ticket[] }) {
                   <tr
                     key={row.id}
                     onClick={() => openArticle(row)}
-                    className="group cursor-pointer border-b border-[color:var(--detail-border-soft,#F1F5F9)] transition-colors last:border-b-0 hover:bg-[color:var(--detail-surface,#f9fafb)]"
+                    className="group cursor-pointer border-b border-[color:var(--detail-border-soft,#F1F5F9)] transition-colors last:border-b-0 hover:bg-[color:var(--dropdown-hover-background,#f9fafb)]"
                   >
                     <td className={`${TD} overflow-visible`}>
                       <span className="inline-block whitespace-nowrap rounded bg-[color:var(--detail-pill-bg,#e8f4fd)] px-2 py-0.5 text-[12px] font-semibold text-[color:var(--detail-accent,#3D8BD0)]">

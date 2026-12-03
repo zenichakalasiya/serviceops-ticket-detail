@@ -119,7 +119,7 @@ export function PatchDeploymentPatchesTab() {
             {rows.length === 0 ? (
               <tr><td colSpan={headers.length} className="px-4 py-12 text-center text-[13px] text-[color:var(--detail-text-faint,#9CA3AF)]">No patches match your search.</td></tr>
             ) : rows.map((p) => (
-              <tr key={p.id} className="transition-colors hover:bg-[color:var(--detail-surface,#f9fafb)]">
+              <tr key={p.id} className="transition-colors hover:bg-[color:var(--dropdown-hover-background,#f9fafb)]">
                 <td className="px-4 py-3 whitespace-nowrap">
                   <span className="inline-block rounded bg-[color:var(--detail-pill-bg,#e8f4fd)] px-2 py-0.5 text-[12px] font-semibold text-[color:var(--detail-accent,#3D8BD0)]">{p.id}</span>
                 </td>

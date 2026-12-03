@@ -15,7 +15,7 @@ import type { DeploymentType, PatchDeployment } from './PatchDeploymentsListPage
  * payload picker to the OS image catalogue. */
 
 const btnPrimary = 'inline-flex h-8 items-center gap-1.5 rounded bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] px-3.5 text-[13px] font-medium text-[color:var(--on-fill,#fff)] transition-colors hover:bg-[color:var(--primary-button-hover-bg,#2d6ca0)] hover:[--on-fill:var(--primary-button-text,#fff)] disabled:cursor-not-allowed disabled:bg-[color:var(--border-color-hover,#CBD5E1)]';
-const btnSecondary = 'inline-flex h-8 items-center gap-1.5 rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-3.5 text-[13px] font-medium text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]';
+const btnSecondary = 'inline-flex h-8 items-center gap-1.5 rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-3.5 text-[13px] font-medium text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)]';
 const inputCls = 'h-9 w-full rounded border border-[color:var(--field-border-color,#d1d5db)] bg-[color:var(--page-background-color,#fff)] px-3 text-[13px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9ca3af)] focus:border-[color:var(--focus-color,#3D8BD0)] focus:outline-none focus:ring-1 focus:ring-[color:var(--focus-color,#3D8BD0)]';
 const labelCls = 'mb-1.5 block text-[13px] text-[color:var(--detail-text-secondary,#64748B)]';
 const addLinkCls = 'inline-flex items-center gap-1.5 text-[13px] font-medium text-[color:var(--page-link-color,#3D8BD0)] transition-colors hover:underline';
@@ -149,7 +149,7 @@ export function PickerDrawer<T extends { id: string }>({ isOpen, title, subtitle
                     key={r.id}
                     onClick={() => { if (!locked) toggle(r.id); }}
                     title={locked ? 'Unselect the chosen image to pick a different one' : undefined}
-                    className={`transition-colors ${locked ? 'cursor-not-allowed opacity-45' : 'cursor-pointer hover:bg-[color:var(--detail-surface,#f9fafb)]'}`}
+                    className={`transition-colors ${locked ? 'cursor-not-allowed opacity-45' : 'cursor-pointer hover:bg-[color:var(--dropdown-hover-background,#f9fafb)]'}`}
                   >
                     <td className="px-4 py-3">
                       <input
@@ -336,7 +336,7 @@ export function CreatePatchDeployment({ onCancel, onCreate }: CreatePatchDeploym
                     {chosenImages.length === 0 ? (
                       <EmptyRow colSpan={9} text="No OS upgrade patch selected yet — add the one this run should install." />
                     ) : chosenImages.map((i) => (
-                      <tr key={i.id} className="transition-colors hover:bg-[color:var(--detail-surface,#f9fafb)]">
+                      <tr key={i.id} className="transition-colors hover:bg-[color:var(--dropdown-hover-background,#f9fafb)]">
                         <td className="whitespace-nowrap px-4 py-3"><span className="rounded bg-[color:var(--detail-pill-bg,#e8f4fd)] px-2 py-0.5 text-[12px] font-semibold text-[color:var(--detail-accent,#3D8BD0)]">{i.id}</span></td>
                         <td className="px-4 py-3 text-[12px] text-[color:var(--detail-text,#364658)]"><span className="block max-w-[320px] truncate" title={i.title}>{i.title}</span></td>
                         <td className="whitespace-nowrap px-4 py-3 text-[12px] text-[color:var(--detail-text,#364658)]">{i.platform}</td>
@@ -363,7 +363,7 @@ export function CreatePatchDeployment({ onCancel, onCreate }: CreatePatchDeploym
                     {chosenPatches.length === 0 ? (
                       <EmptyRow colSpan={11} text="No patches selected yet — add the patches this run should deploy." />
                     ) : chosenPatches.map((p) => (
-                      <tr key={p.id} className="transition-colors hover:bg-[color:var(--detail-surface,#f9fafb)]">
+                      <tr key={p.id} className="transition-colors hover:bg-[color:var(--dropdown-hover-background,#f9fafb)]">
                         <td className="whitespace-nowrap px-4 py-3"><span className="rounded bg-[color:var(--detail-segment-active-bg,#EEF2F6)] px-2 py-0.5 text-[12px] font-semibold text-[color:var(--detail-text,#364658)]">{p.id}</span></td>
                         <td className="px-4 py-3 text-[12px] text-[color:var(--detail-text,#364658)]"><span className="block max-w-[280px] truncate" title={p.name}>{p.name}</span></td>
                         <td className="whitespace-nowrap px-4 py-3 text-[12px] text-[color:var(--detail-text,#364658)]">{p.category}</td>
@@ -408,7 +408,7 @@ export function CreatePatchDeployment({ onCancel, onCreate }: CreatePatchDeploym
                   {officeNames.length === 0 ? (
                     <EmptyRow colSpan={3} text="No remote offices added." />
                   ) : officeNames.map((o) => (
-                    <tr key={o} className="transition-colors hover:bg-[color:var(--detail-surface,#f9fafb)]">
+                    <tr key={o} className="transition-colors hover:bg-[color:var(--dropdown-hover-background,#f9fafb)]">
                       <td className="px-4 py-3 text-[12px] text-[color:var(--detail-text,#364658)]">{o}</td>
                       <td className="px-4 py-3 text-[12px] text-[color:var(--detail-text-faint,#9ca3af)]">---</td>
                       <td className="px-4 py-3">
@@ -435,7 +435,7 @@ export function CreatePatchDeployment({ onCancel, onCreate }: CreatePatchDeploym
                   {chosenEndpoints.length === 0 ? (
                     <EmptyRow colSpan={11} text="No endpoints added — target them directly, or by remote office above." />
                   ) : chosenEndpoints.map((c) => (
-                    <tr key={c.id} className="transition-colors hover:bg-[color:var(--detail-surface,#f9fafb)]">
+                    <tr key={c.id} className="transition-colors hover:bg-[color:var(--dropdown-hover-background,#f9fafb)]">
                       <td className="whitespace-nowrap px-4 py-3"><span className="rounded bg-[color:var(--detail-pill-bg,#e8f4fd)] px-2 py-0.5 text-[12px] font-semibold text-[color:var(--detail-accent,#3D8BD0)]">{c.id}</span></td>
                       <td className="whitespace-nowrap px-4 py-3 text-[12px] text-[color:var(--detail-text,#364658)]">{c.hostName}</td>
                       <td className="whitespace-nowrap px-4 py-3 text-[12px] text-[color:var(--detail-text,#364658)]">{c.ipAddress}</td>

@@ -197,7 +197,7 @@ export function EditPortalDetailsModal({ title, subtitle, initial, onClose, onSa
         </div>
         <div className="min-h-0 flex-1 overflow-y-auto px-5 py-5"><PortalDetailsFields value={d} onChange={setD} stacked /></div>
         <div className="flex flex-shrink-0 justify-end gap-2 border-t border-[color:var(--detail-border,#E5E7EB)] px-5 py-3">
-          <button onClick={onClose} className="inline-flex h-9 items-center rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-4 text-[13px] font-medium text-[color:var(--default-button-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]">Cancel</button>
+          <button onClick={onClose} className="inline-flex h-9 items-center rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-4 text-[13px] font-medium text-[color:var(--default-button-text,#364658)] transition-colors hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)]">Cancel</button>
           <button
             onClick={() => ready && onSave(d)}
             disabled={!ready}
@@ -240,7 +240,7 @@ function Steps({ step, canGoBack, onBack }: { step: 1 | 2; canGoBack: boolean; o
               disabled={!clickable}
               className={`rounded px-1.5 py-0.5 text-[13px] transition-colors ${
                 on ? 'font-semibold text-[color:var(--detail-accent,#3D8BD0)]'
-                  : clickable ? 'cursor-pointer text-[color:var(--detail-text-muted,#7B8FA5)] hover:bg-[color:var(--detail-surface,#F5F7FA)] hover:text-[color:var(--detail-text,#364658)]'
+                  : clickable ? 'cursor-pointer text-[color:var(--detail-text-muted,#7B8FA5)] hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)] hover:text-[color:var(--detail-text,#364658)]'
                     : 'cursor-default text-[color:var(--input-placeholder-color,#C3CBD6)]'
               }`}
             >{r.title}</button>
@@ -341,7 +341,7 @@ function TemplateCard({ art, name, meta, badge, industries = [], onPreview, onUs
         <div className="absolute inset-0 flex items-center justify-center gap-2 bg-[color:var(--tooltip-background-color,#0F172A)]/[0.12] opacity-0 transition-opacity duration-150 group-hover/tpl:opacity-100 group-focus-within/tpl:opacity-100">
           <button
             onClick={onPreview}
-            className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-3.5 text-[13px] font-medium text-[color:var(--page-text-color,#1E293B)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]"
+            className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-3.5 text-[13px] font-medium text-[color:var(--page-text-color,#1E293B)] transition-colors hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)]"
           ><Eye size={15} /> Preview</button>
           <button
             onClick={onUse}
@@ -416,7 +416,7 @@ export function CreateSupportPortalModal({ onClose, onSaveDetails, onScratch, on
             </div>
 
             <div className="flex flex-shrink-0 justify-end gap-2 border-t border-[color:var(--detail-border,#E5E7EB)] px-5 py-3">
-              <button onClick={onClose} className="inline-flex h-9 items-center rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-4 text-[13px] font-medium text-[color:var(--default-button-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]">Cancel</button>
+              <button onClick={onClose} className="inline-flex h-9 items-center rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-4 text-[13px] font-medium text-[color:var(--default-button-text,#364658)] transition-colors hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)]">Cancel</button>
               {/* ⚠️ The label CHANGES once the portal exists. The first Save creates a Draft; every
                   later one edits that same record — so a button still reading "Save" would be doing
                   something different from what it says, and the old behaviour (a second Save made a
@@ -501,7 +501,7 @@ export function CreateSupportPortalModal({ onClose, onSaveDetails, onScratch, on
             <div className="flex flex-shrink-0 items-center border-t border-[color:var(--detail-border,#E5E7EB)] px-6 py-3">
               <button
                 onClick={() => setStep(1)}
-                className="inline-flex h-9 items-center gap-1.5 rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-3.5 text-[13px] font-medium text-[color:var(--default-button-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]"
+                className="inline-flex h-9 items-center gap-1.5 rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-3.5 text-[13px] font-medium text-[color:var(--default-button-text,#364658)] transition-colors hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)]"
               ><ArrowLeft size={15} /> Back</button>
             </div>
           </>

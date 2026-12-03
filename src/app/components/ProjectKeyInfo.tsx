@@ -105,7 +105,7 @@ function FieldSelect({
                 onChange(o.label);
                 setOpen(false);
               }}
-              className="flex w-full items-center gap-3 px-4 py-2.5 text-left transition-colors hover:bg-[color:var(--detail-surface,#F9FAFB)]"
+              className="flex w-full items-center gap-3 px-4 py-2.5 text-left transition-colors hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)]"
             >
               {o.color && <div className="size-2 flex-shrink-0 rounded-full" style={{ backgroundColor: o.color }} />}
               <span className="truncate text-[13px] text-[color:var(--detail-text,#364658)]">{o.label}</span>
@@ -158,7 +158,7 @@ export function ProjectKeyInfo({ project, title = 'Key Information' }: { project
     <div className="rounded-lg border border-[color:var(--detail-border,#DFE5ED)]">
       <button
         onClick={() => setExpanded((v) => !v)}
-        className="flex w-full items-center justify-between rounded-lg p-4 transition-colors hover:bg-[color:var(--detail-surface,#F8F9FB)]"
+        className="flex w-full items-center justify-between rounded-lg p-4 transition-colors hover:bg-[color:var(--dropdown-hover-background,#F8F9FB)]"
       >
         <span className="text-[13px] font-medium text-[color:var(--detail-text,#364658)]">{title}</span>
         {expanded ? <ChevronUp size={16} className="text-[color:var(--detail-text-muted,#7B8FA5)]" /> : <ChevronDown size={16} className="text-[color:var(--detail-text-muted,#7B8FA5)]" />}

@@ -259,7 +259,7 @@ function Legend({
             onFocus={onHover ? () => onHover(s.label) : undefined}
             onBlur={onHover ? () => onHover(null) : undefined}
             className={`flex w-full items-center gap-2 rounded px-1 py-0.5 text-[12px] transition-all duration-150 ${
-              onPick ? 'hover:bg-[color:var(--detail-surface,#F5F7FA)]' : 'cursor-default'
+              onPick ? 'hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)]' : 'cursor-default'
             } ${dim ? 'opacity-40' : ''} ${active === s.label ? 'bg-[color:var(--detail-surface,#F5F7FA)]' : ''}`}
           >
             <span className="size-2 flex-shrink-0 rounded-full" style={{ backgroundColor: s.color }} />
@@ -345,7 +345,7 @@ function BarRow({
     <button
       onClick={onClick}
       className={`flex w-full items-center gap-2.5 rounded px-1 py-1 text-[12px] ${
-        onClick ? 'transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]' : 'cursor-default'
+        onClick ? 'transition-colors hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)]' : 'cursor-default'
       }`}
     >
       {lead}
@@ -651,7 +651,7 @@ export function TicketDashboardView({
                 <button
                   key={t.id}
                   onClick={onTicketClick ? () => onTicketClick(t) : undefined}
-                  className="flex w-full items-center gap-2 rounded px-1 py-1 text-left transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]"
+                  className="flex w-full items-center gap-2 rounded px-1 py-1 text-left transition-colors hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)]"
                 >
                   <span className="flex-shrink-0 rounded bg-[color:var(--detail-pill-bg,#e8f4fd)] px-1.5 py-0.5 text-[11px] font-semibold text-[color:var(--detail-accent,#3D8BD0)]">
                     {t.id}
@@ -995,7 +995,7 @@ export function TicketDashboardView({
                   <TooltipTrigger asChild>
                     <button
                       onClick={onTicketClick ? () => onTicketClick(t) : undefined}
-                      className="flex w-full items-center gap-2 rounded px-1 py-1 transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]"
+                      className="flex w-full items-center gap-2 rounded px-1 py-1 transition-colors hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)]"
                     >
                       <span className="flex-shrink-0 rounded bg-[color:var(--detail-pill-bg,#e8f4fd)] px-1.5 py-0.5 text-[11px] font-semibold text-[color:var(--detail-accent,#3D8BD0)]">
                         {t.id}
@@ -1051,7 +1051,7 @@ export function TicketDashboardView({
                   key={n}
                   onClick={() => setFlowDays(n)}
                   className={`rounded px-2 py-0.5 text-[11px] font-medium transition-colors ${
-                    flowDays === n ? 'bg-[color:var(--detail-pill-bg,#EBF5FF)] text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text-secondary,#64748B)] hover:bg-[color:var(--detail-surface,#F5F7FA)]'
+                    flowDays === n ? 'bg-[color:var(--detail-pill-bg,#EBF5FF)] text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text-secondary,#64748B)] hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)]'
                   }`}
                 >
                   {n}d
@@ -1151,7 +1151,7 @@ export function TicketDashboardView({
                     <tr
                       key={t.id}
                       onClick={onTicketClick ? () => onTicketClick(t) : undefined}
-                      className="group cursor-pointer border-b border-[color:var(--detail-border-soft,#F1F5F9)] transition-colors last:border-b-0 hover:bg-[color:var(--detail-surface,#F9FAFB)]"
+                      className="group cursor-pointer border-b border-[color:var(--detail-border-soft,#F1F5F9)] transition-colors last:border-b-0 hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)]"
                     >
                       <td className="py-2.5 pl-4 pr-3">
                         <span className="rounded bg-[color:var(--detail-pill-bg,#e8f4fd)] px-2 py-0.5 text-[11px] font-semibold text-[color:var(--detail-accent,#3D8BD0)]">{t.id}</span>

@@ -531,7 +531,7 @@ export function TicketKanban({
                   style={{ boxShadow: lastPinned ? '10px 0 14px -10px rgba(16,24,40,0.16)' : undefined }}
                   className={`mt-4 flex ${
                     scroll ? 'min-h-0 flex-1' : 'min-h-[140px] flex-1'
-                  } flex-col items-center gap-2.5 rounded-lg border border-[color:var(--detail-border-soft,#EEF1F4)] bg-[color:var(--page-background-color,#fff)] py-3 transition-colors hover:border-[color:var(--default-button-border,#DFE5ED)] hover:bg-[color:var(--detail-surface,#FBFCFD)] ${
+                  } flex-col items-center gap-2.5 rounded-lg border border-[color:var(--detail-border-soft,#EEF1F4)] bg-[color:var(--page-background-color,#fff)] py-3 transition-colors hover:border-[color:var(--default-button-border,#DFE5ED)] hover:bg-[color:var(--dropdown-hover-background,#FBFCFD)] ${
                     isOver ? '!border-[color:var(--detail-accent,#3D8BD0)] !bg-[color:var(--detail-pill-bg,#EBF5FF)]' : ''
                   }`}
                 >
@@ -853,7 +853,7 @@ export function TicketKanban({
                 <button
                   onClick={() => toggleLane(lane)}
                   className={`flex items-center gap-2 rounded px-1 py-1.5 text-left transition-colors ${
-                    flashLane === lane ? 'bg-[color:var(--detail-pill-bg,#EBF5FF)]' : 'hover:bg-[color:var(--detail-surface,#F5F7FA)]'
+                    flashLane === lane ? 'bg-[color:var(--detail-pill-bg,#EBF5FF)]' : 'hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)]'
                   }`}
                 >
                   <ChevronDown
@@ -936,7 +936,7 @@ export function TicketKanban({
               <div className="flex justify-end gap-2 border-t border-[color:var(--detail-border-soft,#F0F2F5)] px-5 py-3">
                 <button
                   onClick={() => setDescTicket(null)}
-                  className="rounded border border-[color:var(--default-button-border,#DFE5ED)] px-3 py-1.5 text-[13px] font-medium text-[color:var(--default-button-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]"
+                  className="rounded border border-[color:var(--default-button-border,#DFE5ED)] px-3 py-1.5 text-[13px] font-medium text-[color:var(--default-button-text,#364658)] transition-colors hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)]"
                 >
                   Close
                 </button>

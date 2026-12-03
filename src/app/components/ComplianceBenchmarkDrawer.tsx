@@ -215,7 +215,7 @@ export function ComplianceBenchmarkDrawer({
                   key={id}
                   type="button"
                   onClick={() => setTab(id)}
-                  className={`-mb-px whitespace-nowrap border-b-2 px-2 py-3 text-[14px] font-medium transition-colors ${tab === id ? 'border-[color:var(--tab-active-color,#3D8BD0)] text-[color:var(--tab-active-color,#3D8BD0)]' : 'border-transparent text-[color:var(--tab-inactive-color,#6b7280)] hover:border-[color:var(--default-button-border,#CBD5E1)] hover:bg-[color:var(--detail-surface,#F5F7FA)]'}`}
+                  className={`-mb-px whitespace-nowrap border-b-2 px-2 py-3 text-[14px] font-medium transition-colors ${tab === id ? 'border-[color:var(--tab-active-color,#3D8BD0)] text-[color:var(--tab-active-color,#3D8BD0)]' : 'border-transparent text-[color:var(--tab-inactive-color,#6b7280)] hover:border-[color:var(--default-button-border,#CBD5E1)] hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)]'}`}
                 >
                   {label}
                   {id === 'rules' && <span className="ml-1.5 rounded-full bg-[color:var(--detail-pill-bg,#EBF5FF)] px-1.5 text-[11px] font-semibold text-[color:var(--detail-accent,#3D8BD0)]">{ruleIds.length}</span>}
@@ -247,7 +247,7 @@ export function ComplianceBenchmarkDrawer({
                       <tbody className="divide-y divide-[color:var(--detail-border,#e5e7eb)]">
                         {shownEndpoints.map((e) => {
                           return (
-                            <tr key={e.endpoint.id} onClick={() => openEndpoint(e.endpoint.id)} className="group/row cursor-pointer transition-colors hover:bg-[color:var(--detail-surface,#f9fafb)]">
+                            <tr key={e.endpoint.id} onClick={() => openEndpoint(e.endpoint.id)} className="group/row cursor-pointer transition-colors hover:bg-[color:var(--dropdown-hover-background,#f9fafb)]">
                               <td className="px-4 py-3"><span className="flex min-w-0 items-center gap-2"><IdPill id={e.endpoint.id} /><span className="truncate text-[13px] text-[color:var(--detail-text,#364658)] group-hover/row:text-[color:var(--detail-accent,#3D8BD0)]">{e.endpoint.hostName}</span></span></td>
                               <td className="px-4 py-3 text-[13px] tabular-nums text-[color:var(--detail-text-secondary,#64748B)]">{e.endpoint.ip}</td>
                               <td className="px-4 py-3"><span className="block truncate text-[13px] text-[color:var(--detail-text-secondary,#64748B)]">{e.endpoint.office}</span></td>
@@ -289,7 +289,7 @@ export function ComplianceBenchmarkDrawer({
                             {shownPolicies.map((p) => {
                               const st = statusOf(p);
                               return (
-                                <tr key={p.id} onClick={() => openPolicy(p.id)} className="group/row cursor-pointer transition-colors hover:bg-[color:var(--detail-surface,#f9fafb)]">
+                                <tr key={p.id} onClick={() => openPolicy(p.id)} className="group/row cursor-pointer transition-colors hover:bg-[color:var(--dropdown-hover-background,#f9fafb)]">
                                   <td className="px-4 py-3"><span className="flex min-w-0 items-center gap-2"><IdPill id={p.id} /><span className="truncate text-[13px] text-[color:var(--detail-text,#364658)] group-hover/row:text-[color:var(--detail-accent,#3D8BD0)]">{p.name}</span></span></td>
                                   <td className="px-4 py-3"><span className="flex items-center gap-2 text-[13px] text-[color:var(--detail-text,#364658)]"><span className="size-2 rounded-full" style={{ backgroundColor: statusColor(st) }} />{st}</span></td>
                                   <td className="px-4 py-3 text-[13px] tabular-nums text-[color:var(--detail-text-secondary,#64748B)]">{endpointResults(p).length}</td>

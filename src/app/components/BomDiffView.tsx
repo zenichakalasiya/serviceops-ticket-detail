@@ -178,7 +178,7 @@ export function BomDiffView({ endpointId, productKey, type, older, newer, spotli
             key={k}
             onClick={() => setKind(kind === k ? 'all' : k)}
             className={`inline-flex items-center gap-1.5 rounded px-1.5 py-0.5 transition-colors ${
-              kind === k ? 'bg-[color:var(--detail-segment-active-bg,#F1F5F9)]' : 'hover:bg-[color:var(--detail-surface,#F9FAFB)]'
+              kind === k ? 'bg-[color:var(--detail-segment-active-bg,#F1F5F9)]' : 'hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)]'
             }`}
           >
             <span className="size-2 rounded-sm" style={{ backgroundColor: KIND_STYLE[k].swatch }} />
@@ -196,13 +196,13 @@ export function BomDiffView({ endpointId, productKey, type, older, newer, spotli
             onClick={() => jump(-1)}
             disabled={!targets.length}
             title="Previous change"
-            className="flex size-7 items-center justify-center rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text-muted,#7B8FA5)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)] hover:text-[color:var(--detail-text,#364658)] disabled:cursor-not-allowed disabled:opacity-40"
+            className="flex size-7 items-center justify-center rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text-muted,#7B8FA5)] transition-colors hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)] hover:text-[color:var(--detail-text,#364658)] disabled:cursor-not-allowed disabled:opacity-40"
           ><ChevronUp size={14} /></button>
           <button
             onClick={() => jump(1)}
             disabled={!targets.length}
             title="Next change"
-            className="flex size-7 items-center justify-center rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text-muted,#7B8FA5)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)] hover:text-[color:var(--detail-text,#364658)] disabled:cursor-not-allowed disabled:opacity-40"
+            className="flex size-7 items-center justify-center rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text-muted,#7B8FA5)] transition-colors hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)] hover:text-[color:var(--detail-text,#364658)] disabled:cursor-not-allowed disabled:opacity-40"
           ><ChevronDown size={14} /></button>
         </div>
       </div>

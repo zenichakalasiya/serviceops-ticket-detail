@@ -61,7 +61,7 @@ export function VmFixCvesTab({ id }: { id: string }) {
             <thead><tr className="border-b border-[color:var(--detail-border,#e5e7eb)]">{cols.map((h) => <th key={h} className={th}>{h}</th>)}</tr></thead>
             <tbody className="divide-y divide-[color:var(--detail-border,#e5e7eb)]">
               {page.map((c) => (
-                <tr key={c.id} onClick={() => open.cve(c.id)} className="cursor-pointer transition-colors hover:bg-[color:var(--detail-surface,#f9fafb)]">
+                <tr key={c.id} onClick={() => open.cve(c.id)} className="cursor-pointer transition-colors hover:bg-[color:var(--dropdown-hover-background,#f9fafb)]">
                   <td className="px-4 py-3"><span className="flex items-center gap-1.5"><IdLink id={c.id} onClick={() => open.cve(c.id)} title="Open this CVE" />{isZeroDay(c) && <Tag tone="dark">Zero-day</Tag>}</span></td>
                   <td className={`${td} truncate`} title={cveTitle(c)}>{cveTitle(c)}</td>
                   <td className="px-4 py-3"><PrioDot p={c.priority} /></td>
@@ -133,7 +133,7 @@ export function VmFixEndpointsTab({ id }: { id: string }) {
               {page.map((h) => {
                 const ep = vmEndpoint(h.endpointId)!;
                 return (
-                  <tr key={ep.id} onClick={() => open.endpoint(ep.id)} className="cursor-pointer transition-colors hover:bg-[color:var(--detail-surface,#f9fafb)]">
+                  <tr key={ep.id} onClick={() => open.endpoint(ep.id)} className="cursor-pointer transition-colors hover:bg-[color:var(--dropdown-hover-background,#f9fafb)]">
                     {can && <td className="px-4 py-3" onClick={(ev) => ev.stopPropagation()}><input type="checkbox" aria-label={`Select ${ep.id}`} className="size-4 cursor-pointer accent-[color:var(--detail-accent,#3D8BD0)]" checked={pick.includes(ep.id)} onChange={() => setPick((s) => (s.includes(ep.id) ? s.filter((x) => x !== ep.id) : [...s, ep.id]))} /></td>}
                     <td className="px-4 py-3"><span className="flex min-w-0 items-center gap-2"><IdLink id={ep.id} onClick={() => open.endpoint(ep.id)} title="Open endpoint details" /><span className="truncate text-[13px] text-[color:var(--detail-text,#364658)]">{ep.name}</span></span></td>
                     <td className={`${tdMuted} tabular-nums`}>{ep.ip || '—'}</td>

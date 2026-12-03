@@ -163,7 +163,7 @@ function PickerField({
                 /* Multi keeps the menu OPEN — ticking three record types should not cost
                    three trips back into the dropdown. */
                 onClick={() => { if (multi) onToggle?.(o); else { onPick?.(o); setOpen(false); } }}
-                className={`flex w-full items-center gap-2 px-3 py-2 text-left transition-colors hover:bg-[color:var(--detail-surface,#F9FAFB)] ${picked(o) ? 'bg-[color:var(--detail-pill-bg,#EBF5FF)]' : ''}`}
+                className={`flex w-full items-center gap-2 px-3 py-2 text-left transition-colors hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] ${picked(o) ? 'bg-[color:var(--detail-pill-bg,#EBF5FF)]' : ''}`}
               >
                 {multi && (
                   <span className={`flex size-4 flex-shrink-0 items-center justify-center rounded border ${picked(o) ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)]' : 'border-[color:var(--detail-border,#CBD5E1)] bg-[color:var(--page-background-color,#fff)]'}`}>
@@ -491,7 +491,7 @@ export function MarkLeavePanel({
           <div className="flex items-center gap-2">
             <button
               onClick={onClose}
-              className="h-9 rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-4 text-[13px] font-medium text-[color:var(--default-button-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]"
+              className="h-9 rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-4 text-[13px] font-medium text-[color:var(--default-button-text,#364658)] transition-colors hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)]"
             >
               Cancel
             </button>

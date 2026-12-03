@@ -164,7 +164,7 @@ export function TasksListPage({ onNavigate }: { onNavigate: (page: string) => vo
             <div className="relative flex-shrink-0">
               <button
                 onClick={() => setShowViewMenu(!showViewMenu)}
-                className="flex items-center gap-1.5 rounded px-2 py-1 text-[14px] text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]"
+                className="flex items-center gap-1.5 rounded px-2 py-1 text-[14px] text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)]"
               >
                 {view.label}
                 <ChevronDown size={15} className="text-[color:var(--detail-text-secondary,#6b7280)]" />
@@ -177,7 +177,7 @@ export function TasksListPage({ onNavigate }: { onNavigate: (page: string) => vo
                       <button
                         key={v.id}
                         onClick={() => { setViewId(v.id); setShowViewMenu(false); }}
-                        className={`w-full px-4 py-2 text-left text-[13px] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)] ${viewId === v.id ? 'font-medium text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text,#364658)]'}`}
+                        className={`w-full px-4 py-2 text-left text-[13px] transition-colors hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)] ${viewId === v.id ? 'font-medium text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text,#364658)]'}`}
                       >{v.label}</button>
                     ))}
                   </div>

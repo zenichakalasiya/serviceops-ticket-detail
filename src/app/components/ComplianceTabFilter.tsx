@@ -129,7 +129,7 @@ export function TabListToolbar({ search, onSearch, groups, value, onChange, plac
                   <button
                     type="button"
                     onClick={() => onChange({ ...value, [current.key]: [] })}
-                    className={`flex w-full items-center justify-between px-3 py-2 text-left text-[13px] transition-colors ${sel(current.key).length === 0 ? 'bg-[color:var(--detail-segment-active-bg,#F1F5F9)]' : 'hover:bg-[color:var(--detail-surface,#F9FAFB)]'}`}
+                    className={`flex w-full items-center justify-between px-3 py-2 text-left text-[13px] transition-colors ${sel(current.key).length === 0 ? 'bg-[color:var(--detail-segment-active-bg,#F1F5F9)]' : 'hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)]'}`}
                   >
                     <span className="text-[color:var(--detail-text,#364658)]">All</span>
                     {sel(current.key).length === 0 && <Check size={15} className="flex-shrink-0 text-[color:var(--detail-accent,#3D8BD0)]" />}
@@ -141,7 +141,7 @@ export function TabListToolbar({ search, onSearch, groups, value, onChange, plac
                         key={o.value}
                         type="button"
                         onClick={() => toggle(current.key, o.value)}
-                        className={`flex w-full items-center gap-2 px-3 py-2 text-left text-[13px] transition-colors ${on ? 'bg-[color:var(--detail-segment-active-bg,#F1F5F9)]' : 'hover:bg-[color:var(--detail-surface,#F9FAFB)]'}`}
+                        className={`flex w-full items-center gap-2 px-3 py-2 text-left text-[13px] transition-colors ${on ? 'bg-[color:var(--detail-segment-active-bg,#F1F5F9)]' : 'hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)]'}`}
                       >
                         {o.dot && <span className="size-2 flex-shrink-0 rounded-full" style={{ backgroundColor: o.dot }} />}
                         <span className="min-w-0 flex-1 truncate text-[color:var(--detail-text,#364658)]" title={o.label ?? o.value}>{o.label ?? o.value}</span>

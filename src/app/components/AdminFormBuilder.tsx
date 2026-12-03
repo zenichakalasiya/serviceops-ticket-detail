@@ -186,7 +186,7 @@ export function AdminFormBuilder({ fields, onFields, rules = NO_RULES, onCreateR
                 draggable
                 onDragStart={(e) => { e.dataTransfer.setData('text/form-kind', k); e.dataTransfer.effectAllowed = 'copy'; }}
                 onClick={() => insert(k, null)}
-                className="group flex h-8 w-full items-center gap-2.5 rounded px-2 text-left text-[13px] text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]"
+                className="group flex h-8 w-full items-center gap-2.5 rounded px-2 text-left text-[13px] text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)]"
               >
                 <span className="flex-shrink-0 text-[color:var(--detail-accent,#3D8BD0)]">{KIND_ICON[k]}</span>
                 <span className="flex-1 truncate">{kindLabel(k)}</span>
@@ -215,7 +215,6 @@ export function AdminFormBuilder({ fields, onFields, rules = NO_RULES, onCreateR
         ) : (
           <div className="grid grid-cols-2 gap-x-2 gap-y-2 pt-10">
             {fields.map((f) => {
-              const used = holdsValue(f) ? rulesUsing(f.id).length : 0;
               const full = f.width === 'full' || f.kind === 'section';
               const over = overId === f.id && dragId !== f.id;
               return (
@@ -235,9 +234,9 @@ export function AdminFormBuilder({ fields, onFields, rules = NO_RULES, onCreateR
 
                   {/* Hover toolbar — two tabs sitting on the outline's top edge, right-aligned. */}
                   <div className="pointer-events-none absolute bottom-full right-4 z-10 flex items-end gap-2 opacity-0 transition-opacity group-hover:pointer-events-auto group-hover:opacity-100 group-focus-within:pointer-events-auto group-focus-within:opacity-100">
-                    {/* Show Rules replaced Create Rule and the "N Rules" chip (Zeni, 23 Oct 2026): it only
-                        appears on a field some rule uses, and it opens the read-only rules sidebar. */}
-                    {used > 0 && (
+                    {/* Show Rules on EVERY field that can hold a value (Zeni, 2 Dec 2026): nobody can tell from
+                        the form which fields have rules, so a field with none opens the sidebar's empty state. */}
+                    {holdsValue(f) && (
                       <button type="button" onClick={() => setPanel({ id: f.id, kind: 'rules' })}
                         className={`${TAB} gap-2 !px-4 text-[14px] text-[color:var(--page-text-color,#1D2A3E)] transition-colors hover:bg-[color:var(--neutral-lighter,#DCEBFA)]`}>
                         <Settings size={16} fill="currentColor" stroke="#EAF2FB" strokeWidth={1.5} /> Show Rules
@@ -309,7 +308,7 @@ export function AdminFormBuilder({ fields, onFields, rules = NO_RULES, onCreateR
               <span className="text-[color:var(--detail-text,#364658)]">{rulesUsing(pendingRemove.id).map((r) => r.name).join(', ')}</span>. They will stop matching it.
             </p>
             <div className="mt-5 flex justify-end gap-2">
-              <button type="button" onClick={() => setPendingRemove(null)} className="h-9 rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-4 text-[13px] font-medium text-[color:var(--default-button-text,#364658)] hover:bg-[color:var(--detail-surface,#F9FAFB)]">Keep field</button>
+              <button type="button" onClick={() => setPendingRemove(null)} className="h-9 rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-4 text-[13px] font-medium text-[color:var(--default-button-text,#364658)] hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)]">Keep field</button>
               <button type="button" onClick={() => remove(pendingRemove, true)} className="h-9 rounded bg-[color:var(--red-60-fill,#DC2626)] px-4 text-[13px] font-medium text-[color:var(--on-fill,#fff)] hover:bg-[color:var(--red-70-fill,#B91C1C)]">Remove field</button>
             </div>
           </div>

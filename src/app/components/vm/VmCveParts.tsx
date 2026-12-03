@@ -345,7 +345,7 @@ export function CvssCard({ c, noInfo }: { c: VmCve; /** no ⓘ beside the title 
       </PopoverTrigger>
       <PopoverContent align="end" sideOffset={6} className="z-[10200] w-[200px] p-1">
         {vers.map((x, i) => (
-          <button key={x.ver} type="button" onClick={() => { setIdx(i); setVerOpen(false); }} className={`flex w-full items-center justify-between gap-3 rounded px-3 py-2 text-left text-[13px] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)] ${i === idx ? 'font-medium text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text,#364658)]'}`}>
+          <button key={x.ver} type="button" onClick={() => { setIdx(i); setVerOpen(false); }} className={`flex w-full items-center justify-between gap-3 rounded px-3 py-2 text-left text-[13px] transition-colors hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)] ${i === idx ? 'font-medium text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text,#364658)]'}`}>
             <span>CVSS {x.ver}</span>
             <span className="tabular-nums text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">{x.score ? x.score.toFixed(1) : '—'}</span>
           </button>

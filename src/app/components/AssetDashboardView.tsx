@@ -148,7 +148,7 @@ export function Legend({
             onFocus={onHover ? () => onHover(s.label) : undefined}
             onBlur={onHover ? () => onHover(null) : undefined}
             className={`flex w-full items-center gap-2 rounded px-1 py-0.5 text-[12px] transition-all duration-150 ${
-              clickable ? 'hover:bg-[color:var(--detail-surface,#F5F7FA)]' : 'cursor-default'
+              clickable ? 'hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)]' : 'cursor-default'
             } ${dim ? 'opacity-40' : ''} ${active === s.label ? 'bg-[color:var(--detail-surface,#F5F7FA)]' : ''}`}
           >
             <span className="size-2 flex-shrink-0 rounded-full" style={{ backgroundColor: s.color }} />
@@ -177,7 +177,7 @@ function BarRow({ seg, max, onClick }: { seg: DashSeg; max: number; onClick?: ()
   return (
     <button
       onClick={onClick}
-      className={`flex w-full items-center gap-2.5 rounded px-1 py-1 text-[12px] ${onClick ? 'transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]' : 'cursor-default'}`}
+      className={`flex w-full items-center gap-2.5 rounded px-1 py-1 text-[12px] ${onClick ? 'transition-colors hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)]' : 'cursor-default'}`}
     >
       <span className="w-[128px] flex-shrink-0 truncate text-left text-[color:var(--detail-text-secondary,#64748B)]">{seg.label}</span>
       <span className="h-1.5 min-w-0 flex-1 overflow-hidden rounded-full bg-[color:var(--detail-segment-active-bg,#F1F5F9)]">

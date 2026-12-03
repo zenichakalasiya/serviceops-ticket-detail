@@ -97,7 +97,7 @@ export function ChangeTable({
           {changes.map((change) => (
             <tr
               key={change.id}
-              className="group hover:bg-[color:var(--detail-surface,#f9fafb)] transition-colors cursor-pointer"
+              className="group hover:bg-[color:var(--dropdown-hover-background,#f9fafb)] transition-colors cursor-pointer"
               onClick={() => onChangeClick(change)}
             >
               <td className="px-4 py-3">

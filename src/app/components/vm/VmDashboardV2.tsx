@@ -22,8 +22,8 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { Info } from 'lucide-react';
 import * as echarts from 'echarts/core';
 import { CanvasRenderer } from 'echarts/renderers';
-import { BarChart, GaugeChart, ScatterChart, TreemapChart } from 'echarts/charts';
-import { GridComponent, MarkLineComponent, TooltipComponent } from 'echarts/components';
+import { BarChart, GaugeChart, HeatmapChart, LineChart, SankeyChart, ScatterChart, SunburstChart, TreemapChart } from 'echarts/charts';
+import { GridComponent, LegendComponent, MarkLineComponent, TooltipComponent, VisualMapComponent } from 'echarts/components';
 import '../dashboard/dashboard.css';
 import '../dashboard/components/WidgetCard.css';
 import { ChartTile } from '../dashboard/components/ChartTile';
@@ -36,7 +36,7 @@ import { resolveCssColor, useAppPalette, useAppTheme } from '../appTheme';
 import { useVmOpen } from './VmCveParts';
 import { PrioBars } from './PrioBars';
 import {
-  cveFixWord, EPSS_BANDS, epssBand, isExploitedWild, isZeroDay, PRIO_COLOR, PRIO_HINT, PRIO_ORDER, PRIOS,
+  cveFixWord, EPSS_BANDS, fixArrival, epssBand, isExploitedWild, isZeroDay, PRIO_COLOR, PRIO_HINT, PRIO_ORDER, PRIOS,
   pubAge, PUB_AGE_BANDS, sevLabel, VM_CVES, VM_ENDPOINTS, VM_FIXES, VM_NOW, VM_PATCHES,
 } from './vmData';
 import type { Prio } from './vmData';
@@ -45,7 +45,7 @@ import { useVmDeployments } from './vmDeployStore';
 import { cveFixPath, FIX_PATHS, vmSoftware } from './vmData';
 import { useVmExceptions } from './vmExceptions';
 
-(echarts as any).use([CanvasRenderer, BarChart, GaugeChart, ScatterChart, TreemapChart, GridComponent, MarkLineComponent, TooltipComponent]);
+(echarts as any).use([CanvasRenderer, BarChart, GaugeChart, HeatmapChart, LineChart, SankeyChart, ScatterChart, SunburstChart, TreemapChart, GridComponent, LegendComponent, MarkLineComponent, TooltipComponent, VisualMapComponent]);
 
 type Rule = { field: string; condition: 'is' | 'is not' | 'contains'; values: string[] };
 const is = (field: string, ...values: string[]): Rule => ({ field, condition: 'is', values });
@@ -418,18 +418,17 @@ export function VmDashboardV2({ onNavigate }: { onNavigate?: (page: string) => v
         </div>
 
         {/* R1 · the trend, full width */}
-        <Widget title="Vulnerabilities Over Time" span={12} height={340} info="Blue: open vulnerabilities. Red: new CVEs found that day. Green: CVEs resolved that day (sample data until the backend sends it)."
-          extra={<span className="flex items-center gap-2"><span className="pill-track w-fit !h-7 !p-0.5" title="Chart versions">{(['v1', 'v2'] as const).map((v) => <button key={v} type="button" aria-pressed={otVer === v} onClick={() => setOtVer(v)} title={v === 'v1' ? 'Three lines' : 'Open line, New and Resolved as columns'} className="!h-6 !px-2 !text-[11px]">{v.toUpperCase()}</button>)}</span><span className="text-[12px] text-[color:var(--detail-text-secondary,#64748B)]">{rangeLabel}</span>
+        <Widget title="Vulnerabilities Over Time" span={12} height={340} info="Running total of CVEs found, per series. Tick a series on the right to draw it."
+          extra={<span className="flex items-center gap-2"><span className="text-[12px] text-[color:var(--detail-text-secondary,#64748B)]">{rangeLabel}</span>
             <button ref={dfBtn} type="button" title={`Date range: ${rangeLabel}`} className={`ti df-btn ${dfRect || rangeLabel !== 'Last 30 days' ? 'on' : ''}`} onClick={(e) => { e.stopPropagation(); setDfRect(dfRect ? null : rectOf(dfBtn.current!)); }}><Icon name="calendar" size={13} /></button></span>}>
           {/* B4 (Zeni, 2 Dec 2026); the old running-total chart and its series list are kept below, hidden */}
-          <EChart option={overTime} height={280} />
-          {false && <div className="flex min-h-0 flex-1 gap-4">
+          <div className="flex min-h-0 flex-1 gap-4">
             <div className="min-w-0 flex-1"><EChart option={trend} height={270} /></div>
             <div className="w-[230px] flex-shrink-0 border-l border-[color:var(--detail-border,#E5E7EB)] pl-4">
               {SERIES.map((x) => {
                 const on = shown.includes(x.k);
                 return (
-                  <label key={x.k} className="flex cursor-pointer items-center gap-2 rounded px-1 py-[5px] text-[12.5px] hover:bg-[color:var(--detail-surface,#F5F7FA)]">
+                  <label key={x.k} className="flex cursor-pointer items-center gap-2 rounded px-1 py-[5px] text-[12.5px] hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)]">
                     <input type="checkbox" checked={on} onChange={() => setShown(on ? (shown.length > 1 ? shown.filter((k) => k !== x.k) : shown) : [...shown, x.k])} className="size-3.5 accent-[color:var(--detail-accent,#3D8BD0)]" />
                     <span className="size-2 flex-shrink-0 rounded-full" style={{ backgroundColor: x.c }} />
                     <span className="flex-1 truncate text-[color:var(--detail-text,#364658)]">{x.name}</span>
@@ -438,8 +437,10 @@ export function VmDashboardV2({ onNavigate }: { onNavigate?: (page: string) => v
                 );
               })}
             </div>
-          </div>}
+          </div>
         </Widget>
+        {/* Fixes Arrived, full width (Zeni, 3 Dec 2026) */}
+        <FixArrivedWidget go={go} t={t} />
         {/* R5 · software, two-thirds + one-third */}
         <Widget title="Most Vulnerable Software" span={8} height={340} info="The software carrying the most CVEs. Size is its CVE count, shade is how many endpoints it is on (darker = on more endpoints). Click a block to open its CVEs." extra={<span className="inline-flex items-center gap-1.5 px-1 pt-1 text-[11.5px] text-[color:var(--detail-text-secondary,#64748B)]">Fewer<span className="inline-flex">{SW_SHADES.map((c) => <span key={c} className="h-2 w-3" style={{ backgroundColor: c }} />)}</span>More endpoints</span>}>
           <EChart option={treemap} height={290} onClick={(p) => p.name && go('vm-cves', [{ field: 'x_software', condition: 'contains', values: [p.name] }])} />
@@ -501,5 +502,201 @@ export function VmDashboardV2({ onNavigate }: { onNavigate?: (page: string) => v
       </div>
       {dfRect && <TimeRangePopover value={rangeLabel} rect={dfRect} note="Open CVEs Over Time" onPick={(r: string) => { setRangeLabel(r); setDfRect(null); }} onClear={() => { setRangeLabel('Last 30 days'); setDfRect(null); }} onClose={() => setDfRect(null)} />}
     </div>
+  );
+}
+
+/* ── Fixes Arrived (Zeni, 3 Dec 2026): CVEs that went from "no fix" to "fix available" in the last 7 / 15 / 30 days,
+   the zero-days among them (P0 → P1 now that a fix exists), and every endpoint that carries those CVEs.
+   Four looks on an A | B | C | D pill so one can be picked. ⚠️ Arrival dates are SAMPLE (`fixArrival`). */
+const FA_LOOKS = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j'] as const;
+type FaLook = typeof FA_LOOKS[number];
+const FA_RANGES = [7, 15, 30] as const;
+const FA_LOOK_NAME: Record<FaLook, string> = { a: 'Numbers + daily bars', b: 'Step-down', c: 'Before → after', d: 'Bars + endpoints line', e: 'Sankey flow', f: 'Cumulative area', g: 'Day heatmap', h: 'Bubble timeline (one dot per CVE)', i: 'Radial gauge + numbers', j: 'Sunburst' };
+const FA_RED = 'var(--red-60,#DC2626)', FA_GREY = 'var(--detail-text-faint,#94A3B8)', FA_BLUE = 'var(--blue-50,#3D8BD0)', FA_GREEN = 'var(--green-60,#16A34A)';
+const epsOf = (c: any): string[] => (c.hits?.length ? [...new Set<string>(c.hits.map((h: any) => h.endpointId))] : []);
+
+function FixArrivedWidget({ go, t }: { go: (page: string, rules?: Rule[]) => void; t: ReturnType<typeof useTokens> }) {
+  const open = useVmOpen();
+  const [look, setLookS] = useState<FaLook>(() => { try { const v = localStorage.getItem('vmFixArrivedUi') as FaLook; return FA_LOOKS.includes(v) ? v : 'a'; } catch { return 'a'; } });
+  const setLook = (v: FaLook) => { setLookS(v); try { localStorage.setItem('vmFixArrivedUi', v); } catch { /* private mode */ } };
+  const [range, setRange] = useState<number>(30);
+  const d = useMemo(() => {
+    const days = Array.from({ length: range }, (_, i) => range - 1 - i); // daysAgo, oldest first
+    const per = days.map(() => ({ all: 0, zd: 0, eps: new Set<string>() }));
+    const eps = new Set<string>(); let all = 0, zd = 0, epCountFallback = 0; const list: { id: string; daysAgo: number; zd: boolean; eps: number; path: string; title: string }[] = [];
+    for (const c of VM_CVES) {
+      const a = fixArrival(c); if (!a || a.daysAgo >= range) continue;
+      const slot = per[range - 1 - a.daysAgo];
+      const ids = epsOf(c);
+      list.push({ id: c.id, daysAgo: a.daysAgo, zd: a.wasZeroDay, eps: ids.length || c.endpoints || 0, path: cveFixPath(c), title: (c as any).title || c.id }); slot.all++; all++; if (a.wasZeroDay) { slot.zd++; zd++; }
+      if (ids.length) ids.forEach((id) => { eps.add(id); slot.eps.add(id); }); else epCountFallback += c.endpoints || 0;
+    }
+    const fmt = (n: number) => { const dt = new Date(VM_NOW.getTime() - n * 864e5); return `${dt.getDate()} ${['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][dt.getMonth()]}`; };
+    return { labels: days.map(fmt), per, all, zd, other: all - zd, endpoints: eps.size + epCountFallback, list };
+  }, [range]);
+  const drill = () => go('vm-cves', [{ field: 'x_newFix', condition: 'is', values: ['Yes'] }]);
+  const ink = 'var(--detail-text,#364658)', muted = 'var(--detail-text-secondary,#64748B)';
+  const Num = ({ n, label, c, sub }: { n: number; label: string; c?: string; sub?: string }) => (
+    <button type="button" onClick={drill} className="flex min-w-0 flex-1 flex-col items-start rounded-lg border border-[color:var(--widget-border-color,#E3E8F2)] px-4 py-3 text-left hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)]">
+      <span className="text-[12px] text-[color:var(--detail-text-secondary,#64748B)]">{label}</span>
+      <span className="mt-1 text-[26px] font-semibold leading-none tabular-nums" style={{ color: c ?? ink }}>{n.toLocaleString()}</span>
+      {sub && <span className="mt-1.5 text-[11.5px] text-[color:var(--detail-text-muted,#7B8FA5)]">{sub}</span>}
+    </button>
+  );
+  const bars = (withLine: boolean) => ({
+    tooltip: { ...tip(t), trigger: 'axis', axisPointer: { type: 'shadow' } },
+    legend: { top: 0, left: 0, itemWidth: 10, itemHeight: 8, textStyle: { color: AXIS, fontSize: 12 } },
+    grid: { left: 6, right: 6, top: 30, bottom: 4, containLabel: true },
+    xAxis: { type: 'category', data: d.labels, axisLine: { show: false }, axisTick: { show: false }, axisLabel: { color: AXIS, fontSize: 11 } },
+    yAxis: [
+      { type: 'value', minInterval: 1, axisLine: { show: false }, axisTick: { show: false }, axisLabel: { color: AXIS, fontSize: 11 }, splitLine: { lineStyle: { color: t.rule, type: 'dashed' } } },
+      ...(withLine ? [{ type: 'value', minInterval: 1, position: 'right', axisLine: { show: false }, axisTick: { show: false }, axisLabel: { color: AXIS, fontSize: 11 }, splitLine: { show: false } }] : []),
+    ],
+    series: [
+      { name: 'Zero-days (P0 → P1)', type: 'bar', stack: 'f', barMaxWidth: 16, data: d.per.map((p) => p.zd), itemStyle: { color: resolveCssColor(FA_RED) } },
+      { name: 'Other CVEs', type: 'bar', stack: 'f', barMaxWidth: 16, data: d.per.map((p) => p.all - p.zd), itemStyle: { color: resolveCssColor(FA_GREY), borderRadius: [2, 2, 0, 0] } },
+      ...(withLine ? [{ name: 'Endpoints', type: 'line', yAxisIndex: 1, smooth: 0.25, symbol: 'circle', symbolSize: 5, data: d.per.map((p) => p.eps.size), lineStyle: { width: 2, color: resolveCssColor(FA_BLUE) }, itemStyle: { color: resolveCssColor(FA_BLUE) } }] : []),
+    ],
+  });
+  /* E–J (Zeni, 3 Dec 2026): more chart types to compare, Highcharts-gallery style */
+  const C = (v: string) => resolveCssColor(v);
+  const paths = ['Deployable update', 'Manual patch'] as const;
+  const cnt = (zd: boolean, p?: string) => d.list.filter((x) => x.zd === zd && (!p || x.path === p)).length;
+  const sankey = {
+    tooltip: { ...tip(t), trigger: 'item' },
+    series: [{ type: 'sankey', left: 10, right: 160, top: 10, bottom: 10, nodeWidth: 14, nodeGap: 14, draggable: false,
+      label: { color: AXIS, fontSize: 12 }, lineStyle: { color: 'gradient', opacity: 0.35, curveness: 0.5 },
+      data: [
+        { name: 'No fix before', itemStyle: { color: C(FA_GREY) } },
+        { name: 'Zero-days (P0 → P1)', itemStyle: { color: C(FA_RED) } },
+        { name: 'Other CVEs', itemStyle: { color: C('var(--orange-65,#F97316)') } },
+        { name: 'Deployable update', itemStyle: { color: C(FA_GREEN) } },
+        { name: 'Manual patch', itemStyle: { color: C(FA_BLUE) } },
+      ],
+      links: [
+        { source: 'No fix before', target: 'Zero-days (P0 → P1)', value: d.zd },
+        { source: 'No fix before', target: 'Other CVEs', value: d.other },
+        ...paths.flatMap((p) => [{ source: 'Zero-days (P0 → P1)', target: p, value: cnt(true, p) }, { source: 'Other CVEs', target: p, value: cnt(false, p) }]),
+      ].filter((l) => l.value > 0),
+    }],
+  };
+  let ra = 0, rz = 0; const runAll = d.per.map((p) => (ra += p.all - p.zd)), runZd = d.per.map((p) => (rz += p.zd));
+  const epsSeen = new Set<string>(); /* running endpoints = per-day sets unioned */
+  const runEps = d.per.map((p) => { p.eps.forEach((e) => epsSeen.add(e)); return epsSeen.size; });
+  const cumulative = {
+    tooltip: { ...tip(t), trigger: 'axis' },
+    legend: { top: 0, left: 0, itemWidth: 10, itemHeight: 8, textStyle: { color: AXIS, fontSize: 12 } },
+    grid: { left: 6, right: 6, top: 30, bottom: 4, containLabel: true },
+    xAxis: { type: 'category', boundaryGap: false, data: d.labels, axisLine: { show: false }, axisTick: { show: false }, axisLabel: { color: AXIS, fontSize: 11 } },
+    yAxis: [{ type: 'value', minInterval: 1, axisLabel: { color: AXIS, fontSize: 11 }, splitLine: { lineStyle: { color: t.rule, type: 'dashed' } } },
+      { type: 'value', minInterval: 1, position: 'right', axisLabel: { color: AXIS, fontSize: 11 }, splitLine: { show: false } }],
+    series: [
+      { name: 'Zero-days (P0 → P1)', type: 'line', stack: 'c', smooth: 0.3, symbol: 'none', data: runZd, lineStyle: { width: 1.5, color: C(FA_RED) }, itemStyle: { color: C(FA_RED) }, areaStyle: { color: C(FA_RED), opacity: 0.25 } },
+      { name: 'Other CVEs', type: 'line', stack: 'c', smooth: 0.3, symbol: 'none', data: runAll, lineStyle: { width: 1.5, color: C(FA_GREY) }, itemStyle: { color: C(FA_GREY) }, areaStyle: { color: C(FA_GREY), opacity: 0.2 } },
+      { name: 'Endpoints (running)', type: 'line', step: 'end', yAxisIndex: 1, symbol: 'none', data: runEps, lineStyle: { width: 2, color: C(FA_BLUE), type: 'dashed' }, itemStyle: { color: C(FA_BLUE) } },
+    ],
+  };
+  const ROWS = ['Endpoints', 'Other CVEs', 'Zero-days (P0 → P1)'];
+  const cells = d.per.flatMap((p, i) => [[i, 2, p.zd], [i, 1, p.all - p.zd], [i, 0, p.eps.size]]);
+  const heat = {
+    tooltip: { ...tip(t), formatter: (p: any) => `${d.labels[p.value[0]]}<br/>${ROWS[p.value[1]]}: <b>${p.value[2]}</b>` },
+    grid: { left: 6, right: 6, top: 6, bottom: 40, containLabel: true },
+    xAxis: { type: 'category', data: d.labels, splitArea: { show: false }, axisLine: { show: false }, axisTick: { show: false }, axisLabel: { color: AXIS, fontSize: 11 } },
+    yAxis: { type: 'category', data: ROWS, axisLine: { show: false }, axisTick: { show: false }, axisLabel: { color: AXIS, fontSize: 12 } },
+    visualMap: { min: 0, max: Math.max(1, ...cells.map((c) => c[2] as number)), orient: 'horizontal', left: 'center', bottom: 0, itemHeight: 120, itemWidth: 10, text: ['More', 'Less'], textStyle: { color: AXIS, fontSize: 11 }, inRange: { color: [C('var(--red-05,#FEF3F2)'), C('var(--red-30,#FDA29B)'), C('var(--red-70,#B42318)')] } },
+    series: [{ type: 'heatmap', data: cells, itemStyle: { borderColor: C('var(--page-background-color,#FFFFFF)'), borderWidth: 2, borderRadius: 3 }, label: { show: range <= 15, color: '#fff', fontSize: 10, formatter: (p: any) => (p.value[2] || '') } }],
+  };
+  const bubbles = {
+    tooltip: { ...tip(t), trigger: 'item', formatter: (p: any) => `<b>${p.data.id}</b><br/>${p.data.when}<br/>${p.data.zd ? 'Zero-day: P0 → P1' : 'Fix arrived'}<br/>On <b>${p.data.eps}</b> endpoint${p.data.eps === 1 ? '' : 's'}<br/><span style="opacity:.6">Click to open</span>` },
+    grid: { left: 6, right: 20, top: 16, bottom: 4, containLabel: true },
+    xAxis: { type: 'category', data: d.labels, axisLine: { show: false }, axisTick: { show: false }, axisLabel: { color: AXIS, fontSize: 11 }, splitLine: { show: true, lineStyle: { color: t.rule, type: 'dashed' } } },
+    yAxis: { type: 'category', data: ['Other CVEs', 'Zero-days (P0 → P1)'], axisLine: { show: false }, axisTick: { show: false }, axisLabel: { color: AXIS, fontSize: 12 } },
+    series: [{ type: 'scatter', symbolSize: (v: any, p: any) => 8 + Math.sqrt(p.data.eps) * 6,
+      data: d.list.map((x, i) => ({ value: [range - 1 - x.daysAgo, x.zd ? 1 : 0], id: x.id, eps: x.eps, zd: x.zd, when: d.labels[range - 1 - x.daysAgo], itemStyle: { color: C(x.zd ? FA_RED : FA_GREY), opacity: 0.75, borderColor: '#fff', borderWidth: 1 }, symbolOffset: [0, ((i % 5) - 2) * 6] })) }],
+  };
+  const share = d.all ? Math.round((d.zd / d.all) * 100) : 0;
+  const gauge = {
+    series: [{ type: 'gauge', startAngle: 220, endAngle: -40, min: 0, max: 100, radius: '92%', progress: { show: true, roundCap: true, width: 16, itemStyle: { color: C(FA_RED) } },
+      axisLine: { roundCap: true, lineStyle: { width: 16, color: [[1, C('var(--detail-segment-active-bg,#F1F5F9)')]] } }, axisTick: { show: false }, splitLine: { show: false }, axisLabel: { show: false }, pointer: { show: false }, anchor: { show: false },
+      title: { offsetCenter: [0, '30%'], color: AXIS, fontSize: 12 }, detail: { offsetCenter: [0, '-5%'], valueAnimation: true, formatter: '{value}%', fontSize: 30, fontWeight: 600, color: C('var(--detail-text,#364658)') },
+      data: [{ value: share, name: 'were zero-days' }] }],
+  };
+  const sunburst = {
+    tooltip: { ...tip(t), trigger: 'item' },
+    series: [{ type: 'sunburst', radius: ['18%', '92%'], sort: undefined, label: { color: '#fff', fontSize: 11, minAngle: 12 }, itemStyle: { borderColor: C('var(--page-background-color,#FFFFFF)'), borderWidth: 2 },
+      data: [
+        { name: 'Zero-days', value: d.zd, itemStyle: { color: C(FA_RED) }, children: paths.map((p) => ({ name: p === 'Deployable update' ? 'Deployable' : 'Manual', value: cnt(true, p), itemStyle: { color: C(p === 'Deployable update' ? 'var(--red-40,#F87171)' : 'var(--red-30,#FDA29B)') } })).filter((x) => x.value) },
+        { name: 'Other', value: d.other, itemStyle: { color: C(FA_GREY) }, children: paths.map((p) => ({ name: p === 'Deployable update' ? 'Deployable' : 'Manual', value: cnt(false, p), itemStyle: { color: C(p === 'Deployable update' ? 'var(--slate-40,#B4C0CF)' : 'var(--slate-30,#CBD5E1)') } })).filter((x) => x.value) },
+      ] }],
+  };
+  const max = Math.max(1, d.all, d.endpoints);
+  const Step = ({ label, n, c, unit }: { label: string; n: number; c: string; unit: string }) => (
+    <button type="button" onClick={drill} className="grid w-full grid-cols-[200px_1fr_110px] items-center gap-3 rounded px-1 py-2 text-left hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)]">
+      <span className="text-[13px] text-[color:var(--detail-text,#364658)]">{label}</span>
+      <span className="h-6 rounded" style={{ width: `${Math.max(2, (n / max) * 100)}%`, backgroundColor: c }} />
+      <span className="text-right text-[13px] tabular-nums"><b className="font-semibold">{n.toLocaleString()}</b> <span style={{ color: muted }}>{unit}</span></span>
+    </button>
+  );
+  return (
+    <Widget title="Fixes Arrived" span={12} height={340}
+      info="CVEs that had no fix and now have one, in the chosen period. Zero-days among them move from P0 to P1 once a fix exists. Endpoints = every endpoint that carries those CVEs. Arrival dates are sample data."
+      extra={<span className="flex items-center gap-2">
+        <span className="pill-track w-fit !h-7 !p-0.5" title="Chart options">{FA_LOOKS.map((v) => <button key={v} type="button" aria-pressed={look === v} onClick={() => setLook(v)} title={FA_LOOK_NAME[v]} className="!h-6 !px-2 !text-[11px]">{v.toUpperCase()}</button>)}</span>
+        <span className="pill-track w-fit !h-7 !p-0.5" title="Period">{FA_RANGES.map((r) => <button key={r} type="button" aria-pressed={range === r} onClick={() => setRange(r)} className="!h-6 !px-2 !text-[11px]">Last {r} days</button>)}</span>
+      </span>}>
+      {look === 'a' && <div className="flex flex-col gap-3">
+        <div className="flex gap-3">
+          <Num n={d.all} label="CVEs now fixable" sub="had no fix before" />
+          <Num n={d.zd} label="Zero-days now P1" c={FA_RED} sub="were P0, a fix now exists" />
+          <Num n={d.endpoints} label="Endpoints carrying them" c={FA_BLUE} sub="can now be patched" />
+        </div>
+        <EChart option={bars(false)} height={190} onClick={drill} />
+      </div>}
+      {look === 'b' && <div className="flex flex-col justify-center gap-1 py-4">
+        <Step label="No fix → Fix available" n={d.all} c={resolveCssColor(FA_GREEN)} unit="CVEs" />
+        <Step label="of which zero-days (P0 → P1)" n={d.zd} c={resolveCssColor(FA_RED)} unit="CVEs" />
+        <Step label="Endpoints carrying them" n={d.endpoints} c={resolveCssColor(FA_BLUE)} unit="endpoints" />
+        <p className="mt-3 px-1 text-[12px]" style={{ color: muted }}>Bars share one scale, so CVEs and endpoints compare by length only.</p>
+      </div>}
+      {look === 'c' && <div className="flex h-full items-center gap-6 py-6">
+        <div className="flex flex-1 items-center justify-center gap-4">
+          <button type="button" onClick={drill} className="rounded-xl border-2 px-6 py-4 text-center" style={{ borderColor: resolveCssColor(FA_RED) }}>
+            <div className="text-[12px]" style={{ color: muted }}>Before · no fix</div>
+            <div className="mt-1 text-[13px] font-semibold" style={{ color: FA_RED }}>P0 Zero-day</div>
+            <div className="mt-1 text-[30px] font-semibold tabular-nums" style={{ color: ink }}>{d.zd}</div>
+          </button>
+          <span className="text-[26px]" style={{ color: muted }}>→</span>
+          <button type="button" onClick={drill} className="rounded-xl border-2 px-6 py-4 text-center" style={{ borderColor: resolveCssColor('var(--red-40,#F87171)') }}>
+            <div className="text-[12px]" style={{ color: muted }}>After · fix arrived</div>
+            <div className="mt-1 text-[13px] font-semibold" style={{ color: 'var(--red-60,#EF4444)' }}>P1 Exploited</div>
+            <div className="mt-1 text-[30px] font-semibold tabular-nums" style={{ color: ink }}>{d.zd}</div>
+          </button>
+        </div>
+        <div className="flex w-[320px] flex-col gap-3 border-l border-[color:var(--detail-border,#E5E7EB)] pl-6">
+          <Num n={d.all} label="All CVEs now fixable" sub={`${d.other.toLocaleString()} were not zero-days`} />
+          <Num n={d.endpoints} label="Endpoints carrying them" c={FA_BLUE} />
+        </div>
+      </div>}
+      {look === 'd' && <EChart option={bars(true)} height={270} onClick={drill} />}
+      {look === 'e' && <EChart option={sankey} height={270} onClick={drill} />}
+      {look === 'f' && <EChart option={cumulative} height={270} onClick={drill} />}
+      {look === 'g' && <EChart option={heat} height={200} onClick={drill} />}
+      {look === 'h' && <EChart option={bubbles} height={270} onClick={(p) => p.data?.id && open.cve(p.data.id)} />}
+      {look === 'i' && <div className="flex items-center gap-6">
+        <div className="w-[300px] flex-shrink-0"><EChart option={gauge} height={250} onClick={drill} /></div>
+        <div className="flex flex-1 gap-3">
+          <Num n={d.all} label="CVEs now fixable" sub="had no fix before" />
+          <Num n={d.zd} label="Zero-days now P1" c={FA_RED} sub="were P0" />
+          <Num n={d.endpoints} label="Endpoints carrying them" c={FA_BLUE} />
+        </div>
+      </div>}
+      {look === 'j' && <div className="flex items-center gap-6">
+        <div className="w-[320px] flex-shrink-0"><EChart option={sunburst} height={270} onClick={drill} /></div>
+        <div className="flex flex-1 flex-col gap-3">
+          <Num n={d.all} label="CVEs now fixable" sub={`${d.zd} zero-days (P0 → P1) · ${d.other} other`} />
+          <Num n={d.endpoints} label="Endpoints carrying them" c={FA_BLUE} />
+        </div>
+      </div>}
+    </Widget>
   );
 }

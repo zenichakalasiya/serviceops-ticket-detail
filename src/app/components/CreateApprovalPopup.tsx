@@ -229,19 +229,19 @@ export function CreateApprovalPopup({ isOpen, onClose, approval }: CreateApprova
                       {!expandedCategory ? (
                         <div className="space-y-1">
                           <button
-                            className="w-full px-4 py-2.5 hover:bg-[color:var(--detail-surface,#F9FAFB)] text-left transition-colors"
+                            className="w-full px-4 py-2.5 hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] text-left transition-colors"
                             onClick={() => setExpandedCategory('users')}
                           >
                             <span className="text-[13px] text-[color:var(--detail-text,#364658)]">Users</span>
                           </button>
                           <button
-                            className="w-full px-4 py-2.5 hover:bg-[color:var(--detail-surface,#F9FAFB)] text-left transition-colors"
+                            className="w-full px-4 py-2.5 hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] text-left transition-colors"
                             onClick={() => setExpandedCategory('agentGroups')}
                           >
                             <span className="text-[13px] text-[color:var(--detail-text,#364658)]">Agent groups</span>
                           </button>
                           <button
-                            className="w-full px-4 py-2.5 hover:bg-[color:var(--detail-surface,#F9FAFB)] text-left transition-colors"
+                            className="w-full px-4 py-2.5 hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] text-left transition-colors"
                             onClick={() => setExpandedCategory('requesterGroups')}
                           >
                             <span className="text-[13px] text-[color:var(--detail-text,#364658)]">Requester groups</span>
@@ -252,7 +252,7 @@ export function CreateApprovalPopup({ isOpen, onClose, approval }: CreateApprova
                           {/* Back button */}
                           <button
                             onClick={() => setExpandedCategory(null)}
-                            className="w-full px-4 py-2.5 hover:bg-[color:var(--detail-surface,#F9FAFB)] text-left transition-colors flex items-center gap-2 border-b border-[color:var(--default-button-border,#E5E7EB)] mb-2"
+                            className="w-full px-4 py-2.5 hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] text-left transition-colors flex items-center gap-2 border-b border-[color:var(--default-button-border,#E5E7EB)] mb-2"
                           >
                             <ChevronRight size={14} className="text-[color:var(--detail-accent,#3D8BD0)] rotate-180" />
                             <span className="text-[13px] text-[color:var(--detail-accent,#3D8BD0)] font-medium">
@@ -281,7 +281,7 @@ export function CreateApprovalPopup({ isOpen, onClose, approval }: CreateApprova
                                   return (
                                     <button
                                       key={option}
-                                      className={`w-full px-4 py-2.5 hover:bg-[color:var(--detail-surface,#F9FAFB)] text-left transition-colors flex items-center gap-2 ${selected ? 'bg-[color:var(--detail-pill-bg,#EFF6FF)]' : ''}`}
+                                      className={`w-full px-4 py-2.5 hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] text-left transition-colors flex items-center gap-2 ${selected ? 'bg-[color:var(--detail-pill-bg,#EFF6FF)]' : ''}`}
                                       onClick={() => handleToggleApprover(option, 'users')}
                                     >
                                       <input
@@ -303,7 +303,7 @@ export function CreateApprovalPopup({ isOpen, onClose, approval }: CreateApprova
                                   return (
                                     <button
                                       key={option}
-                                      className={`w-full px-4 py-2.5 hover:bg-[color:var(--detail-surface,#F9FAFB)] text-left transition-colors flex items-center gap-2 ${selected ? 'bg-[color:var(--detail-pill-bg,#EFF6FF)]' : ''}`}
+                                      className={`w-full px-4 py-2.5 hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] text-left transition-colors flex items-center gap-2 ${selected ? 'bg-[color:var(--detail-pill-bg,#EFF6FF)]' : ''}`}
                                       onClick={() => handleToggleApprover(option, 'agentGroups')}
                                     >
                                       <input
@@ -325,7 +325,7 @@ export function CreateApprovalPopup({ isOpen, onClose, approval }: CreateApprova
                                   return (
                                     <button
                                       key={option}
-                                      className={`w-full px-4 py-2.5 hover:bg-[color:var(--detail-surface,#F9FAFB)] text-left transition-colors flex items-center gap-2 ${selected ? 'bg-[color:var(--detail-pill-bg,#EFF6FF)]' : ''}`}
+                                      className={`w-full px-4 py-2.5 hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] text-left transition-colors flex items-center gap-2 ${selected ? 'bg-[color:var(--detail-pill-bg,#EFF6FF)]' : ''}`}
                                       onClick={() => handleToggleApprover(option, 'requesterGroups')}
                                     >
                                       <input
@@ -422,7 +422,7 @@ export function CreateApprovalPopup({ isOpen, onClose, approval }: CreateApprova
                           {groupOptions.map((option) => (
                             <button
                               key={option}
-                              className="w-full px-4 py-2.5 hover:bg-[color:var(--detail-surface,#F9FAFB)] text-left transition-colors"
+                              className="w-full px-4 py-2.5 hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] text-left transition-colors"
                               onClick={() => {
                                 setStageTechGroup(option);
                                 setShowStageTechGroupDropdown(false);
@@ -454,7 +454,7 @@ export function CreateApprovalPopup({ isOpen, onClose, approval }: CreateApprova
                           {technicianOptions.map((option) => (
                             <button
                               key={option}
-                              className="w-full px-4 py-2.5 hover:bg-[color:var(--detail-surface,#F9FAFB)] text-left transition-colors"
+                              className="w-full px-4 py-2.5 hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] text-left transition-colors"
                               onClick={() => {
                                 setStageTechnician(option);
                                 setShowStageTechnicianDropdown(false);

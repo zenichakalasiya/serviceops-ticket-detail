@@ -42,7 +42,7 @@ export function SplitCta({ options, up, full }: { options: ShellAction[]; /** Op
           <div className={'absolute right-0 z-[9999] w-[200px] rounded-lg border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--dropdown-background,#fff)] py-1 shadow-lg ' + (up ? 'bottom-full mb-1' : 'top-full mt-1')}>
             {options.map((o, i) => (
               <button key={o.label} type="button" onClick={() => { setPick(i); setOpen(false); }}
-                className="flex w-full items-center gap-2 px-3 py-2 text-left text-[13px] text-[color:var(--detail-text,#364658)] hover:bg-[color:var(--detail-surface,#F5F7FA)]">
+                className="flex w-full items-center gap-2 px-3 py-2 text-left text-[13px] text-[color:var(--detail-text,#364658)] hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)]">
                 <span className="min-w-0 flex-1">{o.label}</span>
                 {i === pick && <Check size={14} className="text-[color:var(--detail-accent,#3D8BD0)]" />}
               </button>
@@ -83,7 +83,7 @@ export function CreatePageShell({ title, onBack, error, actions, split, children
         <h1 className="truncate text-[16px] font-medium text-[color:var(--detail-text,#364658)]">{title}</h1>
         <div className="ml-auto flex flex-shrink-0 items-center gap-2.5">
           {error && <span className="text-[12px] text-[color:var(--red-50,#F25C4E)]">{error}</span>}
-          <button type="button" onClick={onBack} className="rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-3 py-1.5 text-[12px] font-medium text-[color:var(--detail-text-muted,#7B8FA5)] transition-colors hover:bg-[color:var(--detail-surface,#F9FAFB)] hover:text-[color:var(--detail-text,#364658)]">Cancel</button>
+          <button type="button" onClick={onBack} className="rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-3 py-1.5 text-[12px] font-medium text-[color:var(--detail-text-muted,#7B8FA5)] transition-colors hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] hover:text-[color:var(--detail-text,#364658)]">Cancel</button>
           {actions.map((a) => (
             <button
               key={a.label}
@@ -91,7 +91,7 @@ export function CreatePageShell({ title, onBack, error, actions, split, children
               onClick={a.onClick}
               className={a.primary
                 ? 'rounded bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] px-3 py-1.5 text-[12px] font-medium text-[color:var(--on-fill,#fff)] transition-colors hover:bg-[color:var(--primary-button-hover-bg,#3478B5)] hover:[--on-fill:var(--primary-button-text,#fff)]'
-                : 'rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-3 py-1.5 text-[12px] font-medium text-[color:var(--default-button-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F9FAFB)]'}
+                : 'rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-3 py-1.5 text-[12px] font-medium text-[color:var(--default-button-text,#364658)] transition-colors hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)]'}
             >{a.label}</button>
           ))}
           {split && <SplitCta options={split} />}
@@ -193,7 +193,7 @@ export function FilesField({ files, onChange, invalid }: { files: PickedFile[]; 
         onDragOver={(e) => { e.preventDefault(); setOver(true); }}
         onDragLeave={() => setOver(false)}
         onDrop={(e) => { e.preventDefault(); setOver(false); add(e.dataTransfer.files); }}
-        className={`flex w-full items-center justify-center gap-2 rounded border border-dashed px-3 py-3 text-[12px] transition-colors ${over ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--detail-pill-bg,#EBF5FF)] text-[color:var(--detail-accent,#3D8BD0)]' : invalid ? 'border-[color:var(--red-50,#F25C4E)] text-[color:var(--detail-text-secondary,#64748B)]' : 'border-[color:var(--default-button-border,#CBD5E1)] text-[color:var(--detail-text-secondary,#64748B)] hover:border-[color:var(--detail-accent,#3D8BD0)] hover:bg-[color:var(--detail-surface,#F8FBFE)]'}`}
+        className={`flex w-full items-center justify-center gap-2 rounded border border-dashed px-3 py-3 text-[12px] transition-colors ${over ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--detail-pill-bg,#EBF5FF)] text-[color:var(--detail-accent,#3D8BD0)]' : invalid ? 'border-[color:var(--red-50,#F25C4E)] text-[color:var(--detail-text-secondary,#64748B)]' : 'border-[color:var(--default-button-border,#CBD5E1)] text-[color:var(--detail-text-secondary,#64748B)] hover:border-[color:var(--detail-accent,#3D8BD0)] hover:bg-[color:var(--dropdown-hover-background,#F8FBFE)]'}`}
       >
         <Upload size={15} className="text-[color:var(--detail-text-muted,#7B8FA5)]" />
         Drop files here or <span className="font-medium text-[color:var(--detail-accent,#3D8BD0)]">browse</span>
@@ -226,7 +226,7 @@ export function TargetBox({ title, count, addLabel, onAdd, addReason, invalid, e
       <div className="flex min-h-[48px] items-center gap-3 border-b border-[color:var(--detail-border-soft,#EEF1F4)] bg-[color:var(--detail-surface,#F6F9FC)] px-4 py-2">
         <span className="text-[13px] font-semibold text-[color:var(--detail-text,#364658)]">{title}{required && <span className="text-[color:var(--red-50,#F25C4E)]"> *</span>} <span className="ml-1 rounded-sm bg-[color:var(--detail-segment-active-bg,#EEF2F6)] px-1.5 py-0.5 text-[11px] font-medium text-[color:var(--detail-text-secondary,#64748B)]">{count}</span></span>
         {count > 0 && (
-          <button type="button" onClick={onAdd} className="ml-auto inline-flex h-8 items-center gap-1.5 rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-3 text-[13px] font-medium text-[color:var(--default-button-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]"><Plus size={14} /> {addLabel}</button>
+          <button type="button" onClick={onAdd} className="ml-auto inline-flex h-8 items-center gap-1.5 rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-3 text-[13px] font-medium text-[color:var(--default-button-text,#364658)] transition-colors hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)]"><Plus size={14} /> {addLabel}</button>
         )}
       </div>
       {count === 0 ? (

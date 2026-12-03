@@ -217,7 +217,7 @@ export function IncidentDetailsTabV2({
           <button
             key={id}
             onClick={() => scrollToSection(id)}
-            className={`inline-flex items-center px-2.5 py-1.5 rounded border text-[13px] font-medium transition-colors ${activeSection === id ? 'bg-[color:var(--detail-pill-bg,#EBF5FF)] border-[color:var(--detail-accent,#3D8BD0)] text-[color:var(--detail-accent,#3D8BD0)]' : 'bg-[color:var(--page-background-color,#fff)] border-[color:var(--default-button-border,#DFE5ED)] text-[color:var(--default-button-text,#364658)] hover:bg-[color:var(--detail-surface,#F5F7FA)] hover:border-[color:var(--detail-accent,#3D8BD0)]'}`}
+            className={`inline-flex items-center px-2.5 py-1.5 rounded border text-[13px] font-medium transition-colors ${activeSection === id ? 'bg-[color:var(--detail-pill-bg,#EBF5FF)] border-[color:var(--detail-accent,#3D8BD0)] text-[color:var(--detail-accent,#3D8BD0)]' : 'bg-[color:var(--page-background-color,#fff)] border-[color:var(--default-button-border,#DFE5ED)] text-[color:var(--default-button-text,#364658)] hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)] hover:border-[color:var(--detail-accent,#3D8BD0)]'}`}
           >
             {label}
           </button>
@@ -240,7 +240,7 @@ export function IncidentDetailsTabV2({
         <div className="relative">
           <button
             onClick={() => setShowFieldFilter((v) => !v)}
-            className={`flex h-8 w-8 items-center justify-center rounded border transition-colors ${fieldFilter !== 'all' ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--detail-pill-bg,#F0F8FF)]' : 'border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] hover:bg-[color:var(--detail-surface,#F5F7FA)]'}`}
+            className={`flex h-8 w-8 items-center justify-center rounded border transition-colors ${fieldFilter !== 'all' ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--detail-pill-bg,#F0F8FF)]' : 'border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)]'}`}
           >
             <Filter size={16} className={fieldFilter !== 'all' ? 'text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text-muted,#7B8FA5)]'} />
           </button>
@@ -251,7 +251,7 @@ export function IncidentDetailsTabV2({
                 {([['all', 'All fields'], ['empty', 'Empty fields'], ['filled', 'Filled fields'], ['required', 'Required fields']] as const).map(([id, label]) => (
                   <button
                     key={id}
-                    className={`flex w-full items-center justify-between px-4 py-2 text-[13px] transition-colors hover:bg-[color:var(--detail-surface,#F9FAFB)] ${fieldFilter === id ? 'text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text,#364658)]'}`}
+                    className={`flex w-full items-center justify-between px-4 py-2 text-[13px] transition-colors hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] ${fieldFilter === id ? 'text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text,#364658)]'}`}
                     onClick={() => { setFieldFilter(id); setShowFieldFilter(false); }}
                   >
                     <span>{label}</span>

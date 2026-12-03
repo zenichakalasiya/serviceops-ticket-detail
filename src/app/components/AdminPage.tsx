@@ -202,7 +202,7 @@ export function AdminPage({ onNavigate, moduleSlug, onModuleChange, portalSlug, 
   const sidebarEl = <AdminSidebar active={active} activeCard={activeCard} onSelect={select} onBackToApp={() => onNavigate('request')} />;
 
   return (
-    <div className="flex h-screen flex-col bg-[color:var(--detail-surface,#F7F9FC)]">
+    <div className="flex h-screen flex-col bg-[color:var(--page-background-color,#F7F9FC)]">
       {/* The product header STAYS while the builder is open — the logo, global search and the
           account menu are the app, not the admin section, and losing them made the builder feel
           like a different product. Only the admin sidebar gives way: a canvas competing with a
@@ -224,7 +224,7 @@ export function AdminPage({ onNavigate, moduleSlug, onModuleChange, portalSlug, 
         ) : sidebarEl)}
         <div data-admin-scroll className="flex min-h-0 flex-1 flex-col overflow-hidden">
           {module === 'BOM Management' ? (
-            <div className="min-h-0 flex-1 overflow-y-auto bg-[color:var(--detail-surface,#F7F9FC)]">
+            <div className="min-h-0 flex-1 overflow-y-auto bg-[color:var(--page-background-color,#F7F9FC)]">
               {/* The module's own navigation (its landing cards, its breadcrumb) reports back so
                   the nav highlight follows — the sidebar must never say you are somewhere you
                   have already navigated away from. */}

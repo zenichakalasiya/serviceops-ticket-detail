@@ -351,7 +351,7 @@ export function KnowledgeArticleContent({ articleId, title, centered = false, ma
                     <TooltipTrigger asChild>
                       <button
                         onClick={() => window.print()}
-                        className="inline-flex h-8 w-8 items-center justify-center rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]"
+                        className="inline-flex h-8 w-8 items-center justify-center rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] transition-colors hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)]"
                       >
                         <Printer size={16} className="text-[color:var(--detail-text-secondary,#6b7280)]" />
                       </button>

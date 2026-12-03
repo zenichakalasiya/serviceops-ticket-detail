@@ -137,7 +137,7 @@ function SearchSelect({ label, value, options, onSelect, width }: { label: strin
                 <button
                   key={o}
                   onClick={() => { onSelect(o); setOpen(false); }}
-                  className={`flex w-full items-center justify-between px-3.5 py-2 text-left text-[13px] transition-colors ${value === o ? 'bg-[color:var(--detail-pill-bg,#EAF2FB)] text-[color:var(--detail-accent,#3D8BD0)] font-medium' : 'text-[color:var(--detail-text,#364658)] hover:bg-[color:var(--detail-surface,#F9FAFB)]'}`}
+                  className={`flex w-full items-center justify-between px-3.5 py-2 text-left text-[13px] transition-colors ${value === o ? 'bg-[color:var(--detail-pill-bg,#EAF2FB)] text-[color:var(--detail-accent,#3D8BD0)] font-medium' : 'text-[color:var(--detail-text,#364658)] hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)]'}`}
                 >
                   {o}
                   {value === o && <Check size={14} className="text-[color:var(--detail-accent,#3D8BD0)]" />}
@@ -244,7 +244,7 @@ export function AddRelationshipPanel({ sourceName, onClose, onAdd }: { sourceNam
                     <tr
                       key={r.id}
                       onClick={() => setSelected((p) => { const n = new Set(p); if (n.has(r.id)) n.delete(r.id); else n.add(r.id); return n; })}
-                      className={`cursor-pointer transition-colors ${selected.has(r.id) ? 'bg-[color:var(--detail-pill-bg,#EAF2FB)]/60' : 'hover:bg-[color:var(--detail-surface,#F9FAFB)]'}`}
+                      className={`cursor-pointer transition-colors ${selected.has(r.id) ? 'bg-[color:var(--detail-pill-bg,#EAF2FB)]/60' : 'hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)]'}`}
                     >
                       <td className="px-3 py-2.5"><input type="checkbox" checked={selected.has(r.id)} onChange={() => {}} className="size-3.5 accent-[color:var(--detail-accent,#3D8BD0)]" /></td>
                       <td className="px-4 py-2.5">
@@ -274,7 +274,7 @@ export function AddRelationshipPanel({ sourceName, onClose, onAdd }: { sourceNam
                     <button
                       key={p}
                       onClick={() => setPage(p)}
-                      className={`min-w-[28px] rounded border px-1.5 py-1 text-[12.5px] transition-colors ${cur === p ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--detail-pill-bg,#EAF2FB)] text-[color:var(--detail-accent,#3D8BD0)] font-medium' : 'border-[color:var(--default-button-border,#DFE5ED)] text-[color:var(--detail-text-secondary,#64748B)] hover:bg-[color:var(--detail-surface,#F5F7FA)]'}`}
+                      className={`min-w-[28px] rounded border px-1.5 py-1 text-[12.5px] transition-colors ${cur === p ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--detail-pill-bg,#EAF2FB)] text-[color:var(--detail-accent,#3D8BD0)] font-medium' : 'border-[color:var(--default-button-border,#DFE5ED)] text-[color:var(--detail-text-secondary,#64748B)] hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)]'}`}
                     >
                       {p}
                     </button>
@@ -293,7 +293,7 @@ export function AddRelationshipPanel({ sourceName, onClose, onAdd }: { sourceNam
         {/* Footer */}
         <div className="flex flex-shrink-0 items-center justify-end gap-2 border-t border-[color:var(--detail-border,#E5E7EB)] px-6 py-4">
           <span className="mr-auto text-[12.5px] text-[color:var(--detail-text-muted,#7B8FA5)]">{selected.size ? `${selected.size} selected` : ''}</span>
-          <button onClick={onClose} className="rounded border border-[color:var(--default-button-border,#DFE5ED)] px-4 py-2 text-[13px] font-medium text-[color:var(--default-button-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]">Cancel</button>
+          <button onClick={onClose} className="rounded border border-[color:var(--default-button-border,#DFE5ED)] px-4 py-2 text-[13px] font-medium text-[color:var(--default-button-text,#364658)] transition-colors hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)]">Cancel</button>
           <button
             onClick={doAdd}
             disabled={!relation || !target || !selected.size}

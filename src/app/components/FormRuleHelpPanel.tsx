@@ -126,7 +126,7 @@ function Home({ onOpen, onWatch }: { onOpen: (id: string) => void; onWatch?: () 
                 return (
                   <li key={a.id}>
                     <button type="button" onClick={() => onOpen(a.id)}
-                      className="group flex w-full items-center gap-3 rounded-lg border border-[color:var(--detail-border-soft,#E8EDF3)] bg-[color:var(--detail-surface,#F8FAFC)] px-3 py-3 text-left transition-colors hover:border-[color:var(--default-button-border,#C9DDF1)] hover:bg-[color:var(--detail-surface,#F3F8FD)]">
+                      className="group flex w-full items-center gap-3 rounded-lg border border-[color:var(--detail-border-soft,#E8EDF3)] bg-[color:var(--detail-surface,#F8FAFC)] px-3 py-3 text-left transition-colors hover:border-[color:var(--default-button-border,#C9DDF1)] hover:bg-[color:var(--dropdown-hover-background,#F3F8FD)]">
                       <span className="flex size-8 flex-shrink-0 items-center justify-center rounded-md bg-[color:var(--detail-pill-bg,#EBF5FF)] text-[color:var(--detail-accent,#3D8BD0)]"><I size={15} /></span>
                       <span className="min-w-0 flex-1">
                         <span className="block truncate text-[13px] font-medium text-[color:var(--page-text-color,#1D2A3E)]">{a.title}</span>
@@ -157,7 +157,7 @@ function SearchResults({ q, results, onOpen }: { q: string; results: { a: HelpAr
       <ul className="flex flex-col gap-2">
         {results.map(({ a, snip, at }) => (
           <li key={a.id}>
-            <button type="button" onClick={() => onOpen(a.id)} className="w-full rounded-lg border border-[color:var(--detail-border-soft,#E8EDF3)] px-3 py-2.5 text-left transition-colors hover:border-[color:var(--detail-accent,#9FC3E6)] hover:bg-[color:var(--detail-surface,#F8FAFC)]">
+            <button type="button" onClick={() => onOpen(a.id)} className="w-full rounded-lg border border-[color:var(--detail-border-soft,#E8EDF3)] px-3 py-2.5 text-left transition-colors hover:border-[color:var(--detail-accent,#9FC3E6)] hover:bg-[color:var(--dropdown-hover-background,#F8FAFC)]">
               <div className="text-[11px] text-[color:var(--detail-text-muted,#7B8FA5)]">{a.group}</div>
               <div className="text-[13px] font-semibold text-[color:var(--page-text-color,#1D2A3E)]">{a.title}</div>
               <p className="mt-1 text-[12px] leading-[1.5] text-[color:var(--detail-text-secondary,#475569)]">
@@ -459,7 +459,7 @@ function Faq({ items }: { items: { q: string; a: string }[] }) {
       {items.map((it, i) => (
         <div key={it.q}>
           <button type="button" onClick={() => setOpen(open === i ? null : i)} aria-expanded={open === i}
-            className="flex w-full items-center gap-2 px-3 py-2.5 text-left hover:bg-[color:var(--detail-surface,#F8FAFC)]">
+            className="flex w-full items-center gap-2 px-3 py-2.5 text-left hover:bg-[color:var(--dropdown-hover-background,#F8FAFC)]">
             <span className="min-w-0 flex-1 text-[13px] font-medium text-[color:var(--page-text-color,#1D2A3E)]">{it.q}</span>
             <ChevronDown size={15} className={'flex-shrink-0 text-[color:var(--detail-text-faint,#98A2B3)] transition-transform ' + (open === i ? 'rotate-180' : '')} />
           </button>

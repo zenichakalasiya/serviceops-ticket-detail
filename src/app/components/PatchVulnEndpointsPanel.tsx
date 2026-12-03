@@ -91,7 +91,7 @@ export function PatchVulnEndpointsPanel({ isOpen, onClose, cveId, endpoints }: P
                 <button
                   onClick={() => setShowOffice((v) => !v)}
                   title="Filter by group"
-                  className={`inline-flex h-8 items-center gap-1.5 rounded border px-3 text-[13px] font-medium transition-colors ${office !== ALL_OFFICES ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--detail-pill-bg,#F0F8FF)] text-[color:var(--detail-accent,#3D8BD0)]' : 'border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--default-button-text,#364658)] hover:bg-[color:var(--detail-surface,#F5F7FA)]'}`}
+                  className={`inline-flex h-8 items-center gap-1.5 rounded border px-3 text-[13px] font-medium transition-colors ${office !== ALL_OFFICES ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--detail-pill-bg,#F0F8FF)] text-[color:var(--detail-accent,#3D8BD0)]' : 'border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--default-button-text,#364658)] hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)]'}`}
                 >
                   <Building2 size={14} className={office !== ALL_OFFICES ? 'text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text-muted,#7B8FA5)]'} />
                   <span className="max-w-[150px] truncate">{office}</span>
@@ -105,7 +105,7 @@ export function PatchVulnEndpointsPanel({ isOpen, onClose, cveId, endpoints }: P
                         <button
                           key={o}
                           onClick={() => { setOffice(o); setShowOffice(false); }}
-                          className={`flex w-full items-center justify-between gap-2 px-4 py-2 text-left text-[13px] transition-colors ${office === o ? 'bg-[color:var(--detail-segment-active-bg,#F1F5F9)] text-[color:var(--detail-text,#364658)]' : 'text-[color:var(--detail-text,#364658)] hover:bg-[color:var(--detail-surface,#F9FAFB)]'}`}
+                          className={`flex w-full items-center justify-between gap-2 px-4 py-2 text-left text-[13px] transition-colors ${office === o ? 'bg-[color:var(--detail-segment-active-bg,#F1F5F9)] text-[color:var(--detail-text,#364658)]' : 'text-[color:var(--detail-text,#364658)] hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)]'}`}
                         >
                           <span className="truncate">{o}</span>
                           {office === o && <Check size={15} className="flex-shrink-0 text-[color:var(--detail-accent,#3D8BD0)]" />}
@@ -130,7 +130,7 @@ export function PatchVulnEndpointsPanel({ isOpen, onClose, cveId, endpoints }: P
                   {rows.length === 0 ? (
                     <tr><td colSpan={headers.length} className="px-4 py-12 text-center text-[13px] text-[color:var(--detail-text-faint,#9CA3AF)]">No endpoints match your search.</td></tr>
                   ) : rows.map((c) => (
-                    <tr key={c.id} className="transition-colors hover:bg-[color:var(--detail-surface,#f9fafb)]">
+                    <tr key={c.id} className="transition-colors hover:bg-[color:var(--dropdown-hover-background,#f9fafb)]">
                       <td className="px-4 py-3 whitespace-nowrap">
                         <span className="inline-flex items-center gap-2">
                           <span className="size-2 flex-shrink-0 rounded-full bg-[color:var(--yellow-60-fill,#EAB308)]" />

@@ -300,7 +300,7 @@ export function AdminOsUpgradeModule() {
                      panel does instead of restating it in the row and pushing it to two lines. */
                   const reason = history.find((a) => a.status === status)?.detail;
                   return (
-                    <tr key={img.id} className="transition-colors hover:bg-[color:var(--detail-surface,#f9fafb)]">
+                    <tr key={img.id} className="transition-colors hover:bg-[color:var(--dropdown-hover-background,#f9fafb)]">
                       <td className="whitespace-nowrap px-4 py-3">
                         <button
                           onClick={() => setDetailId(img.id)}
@@ -501,7 +501,7 @@ function UploadActivityPanel({ image, job, attempts, onClose, onDelete }: {
                       >{a.status}</span>
                     );
                     return (
-                      <tr key={a.id} className="transition-colors hover:bg-[color:var(--detail-surface,#f9fafb)]">
+                      <tr key={a.id} className="transition-colors hover:bg-[color:var(--dropdown-hover-background,#f9fafb)]">
                         <td className="py-3 pr-4">
                           <span className="flex min-w-0 items-center gap-2">
                             <span className="truncate text-[13px] text-[color:var(--detail-text,#364658)]" title={a.fileName}>{a.fileName}</span>
@@ -546,7 +546,7 @@ function UploadActivityPanel({ image, job, attempts, onClose, onDelete }: {
         </div>
 
         <div className="flex items-center justify-end border-t border-[color:var(--detail-border,#DFE5ED)] px-5 py-3">
-          <button onClick={onClose} className="inline-flex h-8 items-center gap-1.5 rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-3 text-[13px] font-medium text-[color:var(--default-button-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]">Close</button>
+          <button onClick={onClose} className="inline-flex h-8 items-center gap-1.5 rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-3 text-[13px] font-medium text-[color:var(--default-button-text,#364658)] transition-colors hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)]">Close</button>
         </div>
       </div>
     </div>

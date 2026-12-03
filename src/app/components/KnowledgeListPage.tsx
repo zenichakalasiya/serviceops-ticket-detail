@@ -137,7 +137,7 @@ export function KnowledgeListPage({ onNavigate }: { onNavigate: (page: string) =
       <button
         onClick={() => setActiveFolder(id)}
         className={`flex w-full items-center gap-2 rounded px-3 py-2 text-left text-[13px] transition-colors ${
-          active ? 'bg-[color:var(--detail-pill-bg,#EBF5FF)] font-medium text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text,#364658)] hover:bg-[color:var(--detail-surface,#F5F7FA)]'
+          active ? 'bg-[color:var(--detail-pill-bg,#EBF5FF)] font-medium text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text,#364658)] hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)]'
         }`}
       >
         <span className={`flex-shrink-0 ${active ? 'text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text-muted,#7B8FA5)]'}`}>{icon}</span>
@@ -177,7 +177,7 @@ export function KnowledgeListPage({ onNavigate }: { onNavigate: (page: string) =
                 <Search className="absolute right-3 top-1/2 -translate-y-1/2 text-[color:var(--detail-text-faint,#9ca3af)]" size={16} />
               )}
             </div>
-            <button className="flex h-[36px] flex-shrink-0 items-center gap-1.5 rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-3 text-[13px] font-medium text-[color:var(--default-button-text,#364658)] hover:bg-[color:var(--detail-surface,#F5F7FA)]">
+            <button className="flex h-[36px] flex-shrink-0 items-center gap-1.5 rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-3 text-[13px] font-medium text-[color:var(--default-button-text,#364658)] hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)]">
               All
               <ChevronDown size={15} className="text-[color:var(--detail-text-secondary,#6b7280)]" />
             </button>

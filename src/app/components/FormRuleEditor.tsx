@@ -162,7 +162,7 @@ const Panel = ({ children, invalid }: { children: React.ReactNode; invalid?: boo
 /** The white bordered button with a plus — the empty-state CTA and "Add Condition Group". */
 function OutlineAdd({ children, onClick }: { children: React.ReactNode; onClick: () => void }) {
   return (
-    <button type="button" onClick={onClick} className="inline-flex items-center gap-1.5 rounded-md border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] py-1.5 pl-2 pr-3 text-[12px] font-medium text-[color:var(--default-button-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F9FAFB)]">
+    <button type="button" onClick={onClick} className="inline-flex items-center gap-1.5 rounded-md border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] py-1.5 pl-2 pr-3 text-[12px] font-medium text-[color:var(--default-button-text,#364658)] transition-colors hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)]">
       <Plus size={16} strokeWidth={1.75} /> {children}
     </button>
   );
@@ -861,7 +861,7 @@ export function FormRuleEditor({ rule, rules, fields, onCancel, onSave, onOpenRu
                                       {clashFields.map((f) => (
                                         <li key={f}>
                                           <button type="button" onClick={() => focusConflict(f)}
-                                            className="flex w-full items-center gap-2 rounded px-1.5 py-1 text-left text-[12px] text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]">
+                                            className="flex w-full items-center gap-2 rounded px-1.5 py-1 text-left text-[12px] text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)]">
                                             <span className="size-1.5 flex-shrink-0 rounded-full bg-[color:var(--red-60-fill,#F04438)]" />
                                             <span className="min-w-0 flex-1 truncate">{fieldById(f)?.label ?? f}</span>
                                             <span className="text-[11px] text-[color:var(--detail-text-muted,#7B8FA5)]">{clashes.filter((x) => x.fieldId === f).length} rule{clashes.filter((x) => x.fieldId === f).length === 1 ? '' : 's'}</span>
@@ -1191,7 +1191,7 @@ export function FormRuleEditor({ rule, rules, fields, onCancel, onSave, onOpenRu
       <div className="flex flex-shrink-0 gap-2.5 border-b border-[color:var(--detail-border,#DFE5ED)] px-4">
         {([['details', 'Rule details'], ['check', 'Rule check']] as const).map(([id, label]) => (
           <button key={id} type="button" onClick={() => setITab(id)}
-            className={`flex items-center gap-1.5 whitespace-nowrap border-b-2 px-2 py-2.5 text-[13px] font-medium transition-colors ${iTab === id ? 'border-[color:var(--tab-active-color,#3D8BD0)] text-[color:var(--tab-active-color,#3D8BD0)]' : 'border-transparent text-[color:var(--tab-inactive-color,#6b7280)] hover:border-[color:var(--default-button-border,#CBD5E1)] hover:bg-[color:var(--detail-surface,#F5F7FA)] hover:text-[color:var(--detail-text,#364658)]'}`}>
+            className={`flex items-center gap-1.5 whitespace-nowrap border-b-2 px-2 py-2.5 text-[13px] font-medium transition-colors ${iTab === id ? 'border-[color:var(--tab-active-color,#3D8BD0)] text-[color:var(--tab-active-color,#3D8BD0)]' : 'border-transparent text-[color:var(--tab-inactive-color,#6b7280)] hover:border-[color:var(--default-button-border,#CBD5E1)] hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)] hover:text-[color:var(--detail-text,#364658)]'}`}>
             {label}
             {id === 'details' && (err('name') || err('tags')) && <span className="size-1.5 rounded-full bg-[color:var(--red-50,#F25C4E)]" title="Needs attention" />}
             {id === 'check' && ready && conflicts.length > 0 && <span className="rounded-sm bg-[color:var(--detail-tag-danger-bg,#FEF2F2)] px-1.5 text-[11px] font-semibold text-[color:var(--detail-tag-danger-text,#DC2626)]">{conflicts.length}</span>}
@@ -1286,7 +1286,7 @@ export function FormRuleEditor({ rule, rules, fields, onCancel, onSave, onOpenRu
                     style={{ top: on ? 'calc(100% + 2px)' : 37, bottom: step === i + 1 ? -22 : -33 }} />
                 )}
                 <button type="button" onClick={() => setStep(i)}
-                  className={`flex w-full items-start gap-2.5 rounded-md p-2.5 text-left transition-colors ${on ? 'bg-[color:var(--detail-pill-bg,#EBF5FF)]' : 'hover:bg-[color:var(--detail-surface,#F5F7FA)]'}`}>
+                  className={`flex w-full items-start gap-2.5 rounded-md p-2.5 text-left transition-colors ${on ? 'bg-[color:var(--detail-pill-bg,#EBF5FF)]' : 'hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)]'}`}>
                   <span className={`mt-px flex size-6 flex-shrink-0 items-center justify-center rounded-full text-[11px] font-semibold ${done ? 'bg-[color:var(--lime-50,#89C540)] text-[color:var(--on-fill,#fff)]' : on ? 'bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] text-[color:var(--on-fill,#fff)]' : 'bg-[color:var(--neutral-lighter,#E2E8F0)] text-[color:var(--detail-text-secondary,#64748B)]'}`}>
                     {done ? <Check size={12} strokeWidth={3} /> : i + 1}
                   </span>
@@ -1335,7 +1335,7 @@ export function FormRuleEditor({ rule, rules, fields, onCancel, onSave, onOpenRu
           <li key={s.label} className="flex items-center gap-3">
             {i > 0 && <span className={`h-px w-10 ${STEPS[i - 1].done ? 'bg-[color:var(--lime-50,#89C540)]' : 'bg-[color:var(--neutral-lighter,#DFE5ED)]'}`} />}
             <button type="button" onClick={() => setStep(i)}
-              className={`flex items-start gap-2.5 rounded-md p-2.5 text-left transition-colors ${on ? 'bg-[color:var(--detail-pill-bg,#EBF5FF)]' : 'hover:bg-[color:var(--detail-surface,#F5F7FA)]'}`}>
+              className={`flex items-start gap-2.5 rounded-md p-2.5 text-left transition-colors ${on ? 'bg-[color:var(--detail-pill-bg,#EBF5FF)]' : 'hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)]'}`}>
               <span className={`mt-px flex size-6 flex-shrink-0 items-center justify-center rounded-full text-[11px] font-semibold ${done ? 'bg-[color:var(--lime-50,#89C540)] text-[color:var(--on-fill,#fff)]' : on ? 'bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] text-[color:var(--on-fill,#fff)]' : 'bg-[color:var(--neutral-lighter,#E2E8F0)] text-[color:var(--detail-text-secondary,#64748B)]'}`}>
                 {done ? <Check size={12} strokeWidth={3} /> : i + 1}
               </span>
@@ -1522,7 +1522,7 @@ export function FormRuleEditor({ rule, rules, fields, onCancel, onSave, onOpenRu
             return (
               <li key={r.key} className="border-b border-[color:var(--detail-border-soft,#F1F5F9)] last:border-b-0">
                 <button type="button" onClick={() => (r.edit ? setRcOpenKey(open ? null : r.key) : r.onGo?.())}
-                  className="flex w-full items-start gap-3 rounded-md px-2 py-2.5 text-left transition-colors hover:bg-[color:var(--detail-surface,#F7F9FB)]">
+                  className="flex w-full items-start gap-3 rounded-md px-2 py-2.5 text-left transition-colors hover:bg-[color:var(--dropdown-hover-background,#F7F9FB)]">
                   <span className={'mt-0.5 flex size-5 flex-shrink-0 items-center justify-center rounded-full text-[11px] font-bold ' + (r.done ? 'bg-[color:var(--detail-tag-success-bg,#ECFDF3)] text-[color:var(--detail-tag-success-text,#12B76A)]' : bad ? 'bg-[color:var(--detail-tag-danger-bg,#FEF2F2)] text-[color:var(--detail-tag-danger-text,#DC2626)]' : r.warn ? 'bg-[color:var(--detail-tag-warning-bg,#FFFBEB)] text-[color:var(--detail-tag-warning-text,#B45309)]' : 'bg-[color:var(--detail-segment-active-bg,#F1F5F9)] text-[color:var(--detail-text-faint,#98A2B3)]')}>
                     {r.done ? <Check size={12} strokeWidth={3} /> : bad ? '!' : r.warn ? '!' : ''}
                   </span>
@@ -1627,7 +1627,7 @@ export function FormRuleEditor({ rule, rules, fields, onCancel, onSave, onOpenRu
         <div key={s.label} className="flex items-center gap-3">
           {i > 0 && <span className={`h-px w-12 ${B2_STEPS[i - 1].done ? 'bg-[color:var(--lime-50,#89C540)]' : 'bg-[color:var(--neutral-lighter,#DFE5ED)]'}`} />}
           <button type="button" disabled={s.locked} onClick={() => setStep3(i)} title={s.locked ? 'Choose when the rule runs first' : undefined}
-            className={`flex items-center gap-2 rounded-md px-2 py-1 transition-colors disabled:cursor-not-allowed disabled:opacity-45 ${step3 === i ? 'bg-[color:var(--detail-pill-bg,#EBF5FF)]' : 'hover:bg-[color:var(--detail-surface,#F5F7FA)]'}`}>
+            className={`flex items-center gap-2 rounded-md px-2 py-1 transition-colors disabled:cursor-not-allowed disabled:opacity-45 ${step3 === i ? 'bg-[color:var(--detail-pill-bg,#EBF5FF)]' : 'hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)]'}`}>
             <span className={`flex size-6 items-center justify-center rounded-full text-[11px] font-semibold ${s.done && step3 !== i ? 'bg-[color:var(--lime-50,#89C540)] text-[color:var(--on-fill,#fff)]' : step3 === i ? 'bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] text-[color:var(--on-fill,#fff)]' : 'bg-[color:var(--neutral-lighter,#E2E8F0)] text-[color:var(--detail-text-secondary,#64748B)]'}`}>
               {s.done && step3 !== i ? <Check size={12} strokeWidth={3} /> : i + 1}
             </span>
@@ -1637,7 +1637,7 @@ export function FormRuleEditor({ rule, rules, fields, onCancel, onSave, onOpenRu
         </div>
       ))}
       <div className="ml-auto flex items-center gap-2">
-        {step3 > 0 && <button type="button" onClick={() => setStep3(step3 - 1)} className="rounded-md border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-3 py-1.5 text-[12px] font-medium text-[color:var(--default-button-text,#364658)] hover:bg-[color:var(--detail-surface,#F9FAFB)]">Back</button>}
+        {step3 > 0 && <button type="button" onClick={() => setStep3(step3 - 1)} className="rounded-md border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-3 py-1.5 text-[12px] font-medium text-[color:var(--default-button-text,#364658)] hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)]">Back</button>}
       </div>
     </div>
   );
@@ -1688,7 +1688,7 @@ export function FormRuleEditor({ rule, rules, fields, onCancel, onSave, onOpenRu
       {sideRail(<>
         <div className="flex-shrink-0">
           <button type="button" onClick={() => setPDetailsOpen((o) => !o)}
-            className="flex w-full items-center gap-2 px-4 py-3 text-left transition-colors hover:bg-[color:var(--detail-surface,#F9FAFB)]">
+            className="flex w-full items-center gap-2 px-4 py-3 text-left transition-colors hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)]">
             <span className="text-[13px] font-medium text-[color:var(--detail-text,#364658)]">Rule details</span>
             {!pDetailsOpen && draft.name && <span className="min-w-0 truncate text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">· {draft.name}</span>}
             {(err('name') || err('tags')) && <span className="size-1.5 flex-shrink-0 rounded-full bg-[color:var(--red-50,#F25C4E)]" title="Needs attention" />}
@@ -1728,7 +1728,7 @@ export function FormRuleEditor({ rule, rules, fields, onCancel, onSave, onOpenRu
           </div>
         </div>
         <div className="flex justify-end gap-2 border-t border-[color:var(--detail-border-soft,#EEF2F6)] px-5 py-3">
-          <button type="button" onClick={onCancel} className="rounded-md border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-3 py-1.5 text-[12px] font-medium text-[color:var(--default-button-text,#364658)] hover:bg-[color:var(--detail-surface,#F9FAFB)]">Cancel</button>
+          <button type="button" onClick={onCancel} className="rounded-md border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-3 py-1.5 text-[12px] font-medium text-[color:var(--default-button-text,#364658)] hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)]">Cancel</button>
           <button type="button" onClick={() => { setIntroTried(true); if (introOk) setIntroDone(true); }}
             className="rounded-md bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] px-3 py-1.5 text-[12px] font-medium text-[color:var(--on-fill,#fff)] hover:bg-[color:var(--primary-button-hover-bg,#3478B5)] hover:[--on-fill:var(--primary-button-text,#fff)]">Continue</button>
         </div>
@@ -1828,7 +1828,7 @@ export function FormRuleEditor({ rule, rules, fields, onCancel, onSave, onOpenRu
     <button
       type="button"
       onClick={() => showCheck('conflicts')}
-      className="inline-flex items-center gap-2 rounded-md border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-2.5 py-1 text-[12px] text-[color:var(--default-button-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F9FAFB)]"
+      className="inline-flex items-center gap-2 rounded-md border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-2.5 py-1 text-[12px] text-[color:var(--default-button-text,#364658)] transition-colors hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)]"
     >
       <span className={`size-1.5 rounded-full ${conflicts.length ? 'bg-[color:var(--red-50,#F43F5E)]' : 'bg-[color:var(--lime-50,#89C540)]'}`} />
       {conflicts.length ? conflicts.length + ' conflict' + (conflicts.length > 1 ? 's' : '') : 'No conflicts'}
@@ -1869,14 +1869,14 @@ export function FormRuleEditor({ rule, rules, fields, onCancel, onSave, onOpenRu
             <Tooltip>
               <TooltipTrigger asChild>
                 <button type="button" onClick={onOpenIllustrations} aria-label="Illustrations for developers"
-                  className="flex size-8 items-center justify-center rounded-md border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text-muted,#7B8FA5)] transition-colors hover:bg-[color:var(--detail-surface,#F9FAFB)] hover:text-[color:var(--detail-text,#364658)]">
+                  className="flex size-8 items-center justify-center rounded-md border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text-muted,#7B8FA5)] transition-colors hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] hover:text-[color:var(--detail-text,#364658)]">
                   <Images size={15} />
                 </button>
               </TooltipTrigger>
               <TooltipContent side="bottom">Illustrations — download SVG / PNG</TooltipContent>
             </Tooltip>
           )}
-          <button type="button" onClick={leave} className="rounded-md border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-3 py-1.5 text-[12px] font-medium text-[color:var(--detail-text-muted,#7B8FA5)] transition-colors hover:bg-[color:var(--detail-surface,#F9FAFB)] hover:text-[color:var(--detail-text,#364658)]">Cancel</button>
+          <button type="button" onClick={leave} className="rounded-md border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-3 py-1.5 text-[12px] font-medium text-[color:var(--detail-text-muted,#7B8FA5)] transition-colors hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] hover:text-[color:var(--detail-text,#364658)]">Cancel</button>
           <button type="button" onClick={() => save()} className="rounded-md bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] px-3 py-1.5 text-[12px] font-medium text-[color:var(--on-fill,#fff)] transition-colors hover:bg-[color:var(--primary-button-hover-bg,#3478B5)] hover:[--on-fill:var(--primary-button-text,#fff)]">Save Rule</button>
         </div>
       </div>
@@ -1913,7 +1913,7 @@ export function FormRuleEditor({ rule, rules, fields, onCancel, onSave, onOpenRu
             <div className="mb-3 flex flex-shrink-0 gap-2.5 border-b border-[color:var(--detail-border,#DFE5ED)] px-3">
               {([['conflicts', 'Conflicts', conflicts.length], ['similar', 'Similar rules', similar.length], ['order', 'Run order', null]] as const).map(([id, text, n]) => (
                 <button key={id} type="button" onClick={() => setTab(id)}
-                  className={'flex items-center gap-1.5 whitespace-nowrap border-b-2 px-2 py-2.5 text-[13px] font-medium transition-colors ' + (tab === id ? 'border-[color:var(--tab-active-color,#3D8BD0)] text-[color:var(--tab-active-color,#3D8BD0)]' : 'border-transparent text-[color:var(--tab-inactive-color,#6b7280)] hover:border-[color:var(--default-button-border,#CBD5E1)] hover:bg-[color:var(--detail-surface,#F5F7FA)] hover:text-[color:var(--detail-text,#364658)]')}>
+                  className={'flex items-center gap-1.5 whitespace-nowrap border-b-2 px-2 py-2.5 text-[13px] font-medium transition-colors ' + (tab === id ? 'border-[color:var(--tab-active-color,#3D8BD0)] text-[color:var(--tab-active-color,#3D8BD0)]' : 'border-transparent text-[color:var(--tab-inactive-color,#6b7280)] hover:border-[color:var(--default-button-border,#CBD5E1)] hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)] hover:text-[color:var(--detail-text,#364658)]')}>
                   {text}
                   {n !== null && <span className={'rounded-sm px-1.5 text-[11px] font-semibold ' + (n > 0 ? (id === 'conflicts' ? 'bg-[color:var(--detail-tag-danger-bg,#FEF2F2)] text-[color:var(--detail-tag-danger-text,#DC2626)]' : 'bg-[color:var(--detail-tag-warning-bg,#FFF4E5)] text-[color:var(--detail-tag-warning-text,#B45309)]') : 'bg-[color:var(--detail-segment-active-bg,#F1F5F9)] text-[color:var(--detail-text-secondary,#64748B)]')}>{n}</span>}
                 </button>
@@ -1928,7 +1928,7 @@ export function FormRuleEditor({ rule, rules, fields, onCancel, onSave, onOpenRu
             </div>
             {review === 'save' && (
               <div className="flex flex-shrink-0 justify-end gap-2 border-t border-[color:var(--detail-border,#DFE5ED)] px-3 py-3">
-                <button type="button" onClick={() => setReview(null)} className="rounded-md border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-3 py-1.5 text-[12px] font-medium text-[color:var(--default-button-text,#364658)] hover:bg-[color:var(--detail-surface,#F9FAFB)]">Go back and fix</button>
+                <button type="button" onClick={() => setReview(null)} className="rounded-md border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-3 py-1.5 text-[12px] font-medium text-[color:var(--default-button-text,#364658)] hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)]">Go back and fix</button>
                 <button type="button" onClick={() => { setReview(null); save(true); }} className="rounded-md bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] px-3 py-1.5 text-[12px] font-medium text-[color:var(--on-fill,#fff)] hover:bg-[color:var(--primary-button-hover-bg,#3478B5)] hover:[--on-fill:var(--primary-button-text,#fff)]">Save anyway</button>
               </div>
             )}
@@ -1953,7 +1953,7 @@ export function FormRuleEditor({ rule, rules, fields, onCancel, onSave, onOpenRu
             </div>
             {review === 'save' && (
               <div className="flex flex-shrink-0 justify-end gap-2 border-t border-[color:var(--detail-border,#DFE5ED)] px-5 py-3">
-                <button type="button" onClick={() => setReview(null)} className="rounded-md border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-3 py-1.5 text-[12px] font-medium text-[color:var(--default-button-text,#364658)] hover:bg-[color:var(--detail-surface,#F9FAFB)]">Go back and fix</button>
+                <button type="button" onClick={() => setReview(null)} className="rounded-md border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-3 py-1.5 text-[12px] font-medium text-[color:var(--default-button-text,#364658)] hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)]">Go back and fix</button>
                 <button type="button" onClick={() => { setReview(null); save(true); }} className="rounded-md bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] px-3 py-1.5 text-[12px] font-medium text-[color:var(--on-fill,#fff)] hover:bg-[color:var(--primary-button-hover-bg,#3478B5)] hover:[--on-fill:var(--primary-button-text,#fff)]">Save anyway</button>
               </div>
             )}
@@ -1967,7 +1967,7 @@ export function FormRuleEditor({ rule, rules, fields, onCancel, onSave, onOpenRu
             <h3 className="text-[15px] font-semibold text-[color:var(--detail-text,#364658)]">Discard your changes?</h3>
             <p className="mt-1.5 text-[13px] leading-[1.6] text-[color:var(--detail-text-secondary,#64748B)]">This rule has edits that haven't been saved. Leaving now loses them.</p>
             <div className="mt-5 flex justify-end gap-2">
-              <button type="button" onClick={() => setConfirmLeave(false)} className="h-9 rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-4 text-[13px] font-medium text-[color:var(--default-button-text,#364658)] hover:bg-[color:var(--detail-surface,#F9FAFB)]">Keep editing</button>
+              <button type="button" onClick={() => setConfirmLeave(false)} className="h-9 rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-4 text-[13px] font-medium text-[color:var(--default-button-text,#364658)] hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)]">Keep editing</button>
               <button type="button" onClick={() => (confirmLeave === 'list' ? onCancel() : onOpenRule(confirmLeave as string))} className="h-9 rounded bg-[color:var(--red-60-fill,#DC2626)] px-4 text-[13px] font-medium text-[color:var(--on-fill,#fff)] hover:bg-[color:var(--red-70-fill,#B91C1C)]">Discard</button>
             </div>
           </div>

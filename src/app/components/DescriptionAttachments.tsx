@@ -95,7 +95,7 @@ export function DescriptionAttachments({
           {total > 0 && <span className="text-[11px] text-[color:var(--detail-text-faint,#94A3B8)]">{formatBytes(total)}</span>}
           <button
             onClick={() => toast.success(`Downloading ${live.length} attachments`)}
-            className="ml-auto inline-flex items-center gap-1.5 rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-2 py-1 text-[11px] font-medium text-[color:var(--default-button-text,#364658)] transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)] hover:bg-[color:var(--detail-surface,#F5F9FD)] hover:text-[color:var(--detail-accent,#3D8BD0)]"
+            className="ml-auto inline-flex items-center gap-1.5 rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-2 py-1 text-[11px] font-medium text-[color:var(--default-button-text,#364658)] transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)] hover:bg-[color:var(--dropdown-hover-background,#F5F9FD)] hover:text-[color:var(--detail-accent,#3D8BD0)]"
           >
             <Download size={12} />
             Download all

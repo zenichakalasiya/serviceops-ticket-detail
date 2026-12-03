@@ -199,7 +199,7 @@ function FormStudioUiSwitch() {
     return () => { window.removeEventListener('hashchange', on); window.clearInterval(t); };
   }, []);
   const slug = hash.slice('#/admin/'.length).split('/')[0];
-  if (BUILDERS.length < 2 || !hash.startsWith('#/admin/') || !(slug === 'request-form' || formModuleBySlug(slug))) return null;
+  if (BUILDERS.length < 2 || !hash.startsWith('#/admin/') || slug.startsWith('request-form') || !formModuleBySlug(slug)) return null; // the Request form always uses the old builder (2 Dec 2026)
   return (
     <div className="flex items-center gap-2">
       <span className="text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">Builder</span>

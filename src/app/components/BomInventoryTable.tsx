@@ -68,7 +68,7 @@ export function BomInventoryTable({ rows, selected, allSelected, onSelectAll, on
           {rows.length === 0 ? (
             <tr><td colSpan={12} className="px-4 py-12 text-center text-[13px] text-[color:var(--detail-text-faint,#9CA3AF)]">No CIs match your search.</td></tr>
           ) : rows.map(({ endpoint: e, bom }) => (
-            <tr key={e.id} className="group hover:bg-[color:var(--detail-surface,#f9fafb)] transition-colors">
+            <tr key={e.id} className="group hover:bg-[color:var(--dropdown-hover-background,#f9fafb)] transition-colors">
               <td className="px-4 py-3">
                 <input
                   type="checkbox"

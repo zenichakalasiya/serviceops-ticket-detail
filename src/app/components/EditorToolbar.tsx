@@ -170,7 +170,7 @@ export function EditorSendActions({ onSend, onSaveDraft, showSaveDraft = true }:
       {showSaveDraft && (
         <Tooltip>
           <TooltipTrigger asChild>
-            <button onClick={onSaveDraft} className="flex size-8 items-center justify-center rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text-muted,#7B8FA5)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)] hover:text-[color:var(--detail-text,#364658)]">
+            <button onClick={onSaveDraft} className="flex size-8 items-center justify-center rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text-muted,#7B8FA5)] transition-colors hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)] hover:text-[color:var(--detail-text,#364658)]">
               <Save size={15} />
             </button>
           </TooltipTrigger>
@@ -313,7 +313,7 @@ export function EditorFormattingRow({ className }: { className?: string } = {}) 
 
   const menuBase = 'absolute left-0 bottom-full mb-1 bg-[color:var(--dropdown-background,#fff)] border border-[color:var(--detail-border,#DFE5ED)] rounded-lg shadow-lg py-1 z-50';
   const menuCls = `${menuBase} min-w-[150px]`;
-  const itemCls = (sel: boolean) => `w-full flex items-center gap-2 px-3 py-1.5 text-left text-[13px] transition-colors ${sel ? 'bg-[color:var(--detail-segment-active-bg,#F1F5F9)] text-[color:var(--detail-text,#364658)] font-medium' : 'text-[color:var(--detail-text,#364658)] hover:bg-[color:var(--detail-surface,#F9FAFB)]'}`;
+  const itemCls = (sel: boolean) => `w-full flex items-center gap-2 px-3 py-1.5 text-left text-[13px] transition-colors ${sel ? 'bg-[color:var(--detail-segment-active-bg,#F1F5F9)] text-[color:var(--detail-text,#364658)] font-medium' : 'text-[color:var(--detail-text,#364658)] hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)]'}`;
   const Divider = () => <span className="mx-1 h-4 w-px flex-shrink-0 bg-[color:var(--neutral-lighter,#E5E7EB)]" />;
   const swallow = (e: React.MouseEvent) => e.preventDefault(); // keep the editor selection alive
   const AlignIcon = ALIGNS.find((a) => a.key === align)!.icon;

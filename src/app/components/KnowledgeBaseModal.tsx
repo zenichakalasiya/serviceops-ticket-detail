@@ -93,7 +93,7 @@ export function KnowledgeBaseModal({ isOpen, onClose }: KnowledgeBaseModalProps)
               placeholder="Select field or enter a keyword to search..."
               className="outline-none text-sm bg-transparent placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] text-[color:var(--detail-text,#364658)] flex-1 min-w-0"
             />
-            {query && <button onClick={() => setQuery('')} className="p-0.5 hover:bg-[color:var(--detail-surface,#F5F7FA)] rounded"><X size={14} className="text-[color:var(--detail-text-muted,#7B8FA5)]" /></button>}
+            {query && <button onClick={() => setQuery('')} className="p-0.5 hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)] rounded"><X size={14} className="text-[color:var(--detail-text-muted,#7B8FA5)]" /></button>}
           </div>
         </div>
 
@@ -111,7 +111,7 @@ export function KnowledgeBaseModal({ isOpen, onClose }: KnowledgeBaseModalProps)
           ) : paged.map((a) => {
             const ss = statusStyle(a.status);
             return (
-              <div key={a.id} className="flex items-center px-6 py-3 border-b border-[color:var(--detail-border-soft,#F3F4F6)] hover:bg-[color:var(--detail-surface,#F9FAFB)] transition-colors cursor-pointer">
+              <div key={a.id} className="flex items-center px-6 py-3 border-b border-[color:var(--detail-border-soft,#F3F4F6)] hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] transition-colors cursor-pointer">
                 <div className="flex-1 min-w-0 pr-4">
                   <div className="flex items-center gap-2">
                     <span className="inline-flex items-center rounded bg-[color:var(--detail-pill-bg,#EBF5FF)] px-2 py-0.5 text-[11px] font-semibold text-[color:var(--detail-accent,#3D8BD0)] flex-shrink-0">{a.id}</span>

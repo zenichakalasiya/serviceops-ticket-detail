@@ -421,7 +421,7 @@ function AddRecordButton({
                     e.preventDefault();
                     onAdd(t);
                   }}
-                  className="group/cand flex w-full items-center gap-2.5 px-3 py-2 text-left transition-colors hover:bg-[color:var(--detail-surface,#F9FAFB)]"
+                  className="group/cand flex w-full items-center gap-2.5 px-3 py-2 text-left transition-colors hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)]"
                 >
                   <span className="flex-shrink-0 rounded bg-[color:var(--detail-pill-bg,#e8f4fd)] px-1.5 py-0.5 text-[11px] font-semibold text-[color:var(--detail-accent,#3D8BD0)]">{t.id}</span>
                   <span className="min-w-0 flex-1 truncate text-[13px] text-[color:var(--detail-text,#364658)]">{t.subject}</span>
@@ -895,7 +895,7 @@ export function TicketGroupSuggestions({
                                 className={`inline-flex items-center gap-1 rounded border px-2.5 py-1 text-[11px] font-medium transition-colors ${
                                   itemTypeFilter === fl
                                     ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--detail-pill-bg,#EBF5FF)] text-[color:var(--detail-accent,#3D8BD0)]'
-                                    : 'border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text-muted,#7B8FA5)] hover:bg-[color:var(--detail-surface,#F5F7FA)]'
+                                    : 'border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text-muted,#7B8FA5)] hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)]'
                                 }`}
                               >
                                 {fl}

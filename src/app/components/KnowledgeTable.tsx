@@ -60,7 +60,7 @@ export function KnowledgeTable({
           {articles.length === 0 ? (
             <tr><td colSpan={6} className="px-4 py-12 text-center text-[13px] text-[color:var(--detail-text-faint,#9CA3AF)]">No articles found in this folder.</td></tr>
           ) : articles.map((a) => (
-            <tr key={a.id} className="group transition-colors hover:bg-[color:var(--detail-surface,#f9fafb)]">
+            <tr key={a.id} className="group transition-colors hover:bg-[color:var(--dropdown-hover-background,#f9fafb)]">
               <td className="px-4 py-3">
                 <input
                   type="checkbox"

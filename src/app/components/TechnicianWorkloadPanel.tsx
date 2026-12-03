@@ -132,7 +132,7 @@ export function TechnicianWorkloadPanel({
                 </tr>
               ) : (
                 pageRows.map((r) => (
-                  <tr key={r.name} onClick={() => onPick(r.name)} className="cursor-pointer transition-colors hover:bg-[color:var(--detail-surface,#f9fafb)]">
+                  <tr key={r.name} onClick={() => onPick(r.name)} className="cursor-pointer transition-colors hover:bg-[color:var(--dropdown-hover-background,#f9fafb)]">
                     <td className="whitespace-nowrap px-3 py-2.5">
                       <span className="inline-flex items-center gap-2">
                         <span className="flex size-5 flex-shrink-0 items-center justify-center rounded bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] text-[9px] font-semibold text-[color:var(--on-fill,#fff)]">

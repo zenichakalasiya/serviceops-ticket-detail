@@ -861,7 +861,7 @@ function StoreItemsPanel({ flavor, source, items, onClose }: { flavor: 'packages
               {pageRows.length === 0 ? (
                 <tr><td colSpan={cols.length} className="px-3 py-12 text-center text-[13px] text-[color:var(--detail-text-faint,#9CA3AF)]">No {flavor} match your search.</td></tr>
               ) : pageRows.map((it) => (
-                <tr key={`${it.id}-${it.version ?? ''}`} className="transition-colors hover:bg-[color:var(--detail-surface,#f9fafb)]">
+                <tr key={`${it.id}-${it.version ?? ''}`} className="transition-colors hover:bg-[color:var(--dropdown-hover-background,#f9fafb)]">
                   {(isPkg || isPatch) && (
                     <td className="px-3 py-3 whitespace-nowrap">
                       <span className="inline-block rounded bg-[color:var(--detail-pill-bg,#e8f4fd)] px-2 py-0.5 text-[12px] font-semibold text-[color:var(--detail-accent,#3D8BD0)]">{it.id}</span>
@@ -949,7 +949,7 @@ function GroupEndpointsPanel({ groups, initialGroup, onClose }: { groups: TopoNo
               <button
                 key={k}
                 onClick={() => setStatusFilter(k)}
-                className={`inline-flex items-center gap-1.5 rounded border px-2.5 py-1.5 text-[13px] font-medium transition-colors ${statusFilter === k ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--detail-pill-bg,#EBF5FF)] text-[color:var(--detail-accent,#3D8BD0)]' : 'border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--default-button-text,#364658)] hover:border-[color:var(--detail-accent,#3D8BD0)] hover:bg-[color:var(--detail-surface,#F5F7FA)]'}`}
+                className={`inline-flex items-center gap-1.5 rounded border px-2.5 py-1.5 text-[13px] font-medium transition-colors ${statusFilter === k ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--detail-pill-bg,#EBF5FF)] text-[color:var(--detail-accent,#3D8BD0)]' : 'border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--default-button-text,#364658)] hover:border-[color:var(--detail-accent,#3D8BD0)] hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)]'}`}
               >
                 {k}
                 {k !== 'All' && (
@@ -995,7 +995,7 @@ function GroupEndpointsPanel({ groups, initialGroup, onClose }: { groups: TopoNo
               {rows.length === 0 ? (
                 <tr><td colSpan={6} className="px-3 py-12 text-center text-[13px] text-[color:var(--detail-text-faint,#9CA3AF)]">No endpoints match.</td></tr>
               ) : rows.map((e) => (
-                <tr key={`${e.group}-${e.id}`} className="hover:bg-[color:var(--detail-surface,#f9fafb)] transition-colors">
+                <tr key={`${e.group}-${e.id}`} className="hover:bg-[color:var(--dropdown-hover-background,#f9fafb)] transition-colors">
                   <td className="px-3 py-3 whitespace-nowrap">
                     <span className="inline-block rounded bg-[color:var(--detail-pill-bg,#e8f4fd)] px-2 py-0.5 text-[12px] font-semibold text-[color:var(--detail-accent,#3D8BD0)]">{e.id}</span>
                   </td>
@@ -1044,14 +1044,14 @@ function ShortcutRow({ keys, label }: { keys: React.ReactNode; label: string }) 
 
 function CanvasControls({ onReset, orient, onOrientChange, fullscreen, onToggleFullscreen }: { onReset: () => void; orient: Orientation; onOrientChange: (o: Orientation) => void; fullscreen?: boolean; onToggleFullscreen?: () => void }) {
   const rf = useReactFlow();
-  const btn = 'inline-flex items-center justify-center size-7 text-[color:var(--detail-text-secondary,#6B7280)] hover:bg-[color:var(--detail-surface,#F5F7FA)] transition-colors';
+  const btn = 'inline-flex items-center justify-center size-7 text-[color:var(--detail-text-secondary,#6B7280)] hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)] transition-colors';
   const panBy = (dx: number, dy: number) => {
     const v = rf.getViewport();
     rf.setViewport({ ...v, x: v.x + dx, y: v.y + dy }, { duration: 120 });
   };
   // Same d-pad recipe as the CMDB Dependency Map: free-standing size-7 rounded-md buttons,
   // Up on top and a Left · Down · Right row, each with a Radix tooltip.
-  const padBtn = 'inline-flex items-center justify-center size-7 rounded-md border border-[color:var(--default-button-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)] shadow-sm text-[color:var(--detail-text-secondary,#6B7280)] hover:bg-[color:var(--detail-surface,#F5F7FA)] transition-colors';
+  const padBtn = 'inline-flex items-center justify-center size-7 rounded-md border border-[color:var(--default-button-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)] shadow-sm text-[color:var(--detail-text-secondary,#6B7280)] hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)] transition-colors';
   const card = 'flex flex-col overflow-hidden rounded-lg border border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)] shadow-sm';
   const [showKeys, setShowKeys] = useState(false);
 
@@ -1339,7 +1339,7 @@ export function DeploymentTopologyView({ search = '', statusFilter = [], patchFi
         <div className="relative flex-shrink-0">
           <button
             onClick={() => setShowScenarioMenu((v) => !v)}
-            className="inline-flex items-center gap-1.5 rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-2.5 py-1.5 text-[13px] font-medium text-[color:var(--default-button-text,#364658)] transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)] hover:bg-[color:var(--detail-surface,#F5F7FA)]"
+            className="inline-flex items-center gap-1.5 rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-2.5 py-1.5 text-[13px] font-medium text-[color:var(--default-button-text,#364658)] transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)] hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)]"
           >
             <span className="text-[11px] uppercase tracking-wide text-[color:var(--detail-text-muted,#7B8FA5)]">Scenario</span>
             {scenario.label}
@@ -1353,7 +1353,7 @@ export function DeploymentTopologyView({ search = '', statusFilter = [], patchFi
                   <button
                     key={s.key}
                     onClick={() => selectScenario(s.key)}
-                    className={`flex w-full items-center justify-between gap-2 px-4 py-2 text-left text-[13px] transition-colors ${scenarioKey === s.key ? 'bg-[color:var(--detail-segment-active-bg,#F1F5F9)] text-[color:var(--detail-text,#364658)]' : 'text-[color:var(--detail-text,#364658)] hover:bg-[color:var(--detail-surface,#F9FAFB)]'}`}
+                    className={`flex w-full items-center justify-between gap-2 px-4 py-2 text-left text-[13px] transition-colors ${scenarioKey === s.key ? 'bg-[color:var(--detail-segment-active-bg,#F1F5F9)] text-[color:var(--detail-text,#364658)]' : 'text-[color:var(--detail-text,#364658)] hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)]'}`}
                   >
                     <span className="truncate"><span className="mr-1.5 text-[color:var(--detail-text-muted,#7B8FA5)]">{i + 1}.</span>{s.label}</span>
                     {scenarioKey === s.key && <Check size={15} className="flex-shrink-0 text-[color:var(--detail-accent,#3D8BD0)]" />}
@@ -1444,7 +1444,7 @@ export function DeploymentTopologyView({ search = '', statusFilter = [], patchFi
               <TooltipTrigger asChild>
                 <button
                   onClick={() => setShowLegend((v) => !v)}
-                  className={`flex size-8 items-center justify-center rounded border shadow-sm transition-colors ${showLegend ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] text-[color:var(--on-fill,#fff)]' : 'border-[color:var(--default-button-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text-secondary,#6B7280)] hover:bg-[color:var(--detail-surface,#F5F7FA)]'}`}
+                  className={`flex size-8 items-center justify-center rounded border shadow-sm transition-colors ${showLegend ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] text-[color:var(--on-fill,#fff)]' : 'border-[color:var(--default-button-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text-secondary,#6B7280)] hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)]'}`}
                 >
                   <List size={15} />
                 </button>

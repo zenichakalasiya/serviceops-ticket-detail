@@ -245,7 +245,7 @@ export function ExportButton({ title = 'Export', onExport, className = '', forma
               <label className="mb-1.5 block text-[13px] text-[color:var(--detail-text-muted,#7B8FA5)]">Format</label>
               <div className="inline-flex overflow-hidden rounded border border-[color:var(--detail-border,#DFE5ED)]">
                 {formats.map((fm) => (
-                  <button key={fm} type="button" onClick={() => setFormat(fm)} className={`px-4 py-1.5 text-[13px] font-medium transition-colors ${format === fm ? 'bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] text-[color:var(--on-fill,#fff)]' : 'bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text,#364658)] hover:bg-[color:var(--detail-surface,#F5F7FA)]'}`}>{fm}</button>
+                  <button key={fm} type="button" onClick={() => setFormat(fm)} className={`px-4 py-1.5 text-[13px] font-medium transition-colors ${format === fm ? 'bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] text-[color:var(--on-fill,#fff)]' : 'bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text,#364658)] hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)]'}`}>{fm}</button>
                 ))}
               </div>
             </div>
@@ -267,7 +267,7 @@ export function ExportButton({ title = 'Export', onExport, className = '', forma
             )}
             <div className="mt-4 flex items-center justify-end gap-2 border-t border-[color:var(--detail-border-soft,#F0F1F3)] pt-3">
               <button type="button" onClick={run} className="rounded bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] px-3 py-1.5 text-[13px] font-medium text-[color:var(--on-fill,#fff)] transition-colors hover:bg-[color:var(--primary-button-hover-bg,#2F7AB8)] hover:[--on-fill:var(--primary-button-text,#fff)]">{word}</button>
-              <button type="button" onClick={() => setOpen(false)} className="rounded border border-[color:var(--default-button-border,#DFE5ED)] px-3 py-1.5 text-[13px] font-medium text-[color:var(--default-button-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]">Cancel</button>
+              <button type="button" onClick={() => setOpen(false)} className="rounded border border-[color:var(--default-button-border,#DFE5ED)] px-3 py-1.5 text-[13px] font-medium text-[color:var(--default-button-text,#364658)] transition-colors hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)]">Cancel</button>
             </div>
           </div>
         </>
@@ -463,7 +463,7 @@ export function ComplianceEndpointPanel({ endpointId, ruleId, policyId, onClose,
                           return (
                             <button key={sv} type="button" aria-pressed={bdSev === sv} disabled={!n && bdSev !== sv} onClick={() => setBdSev((x) => (x === sv ? null : sv))}
                               title={bdSev === sv ? 'Show all rules' : n ? `Show only the ${sv} rules that failed` : `No ${sv} rules failed`}
-                              className={'mr-1.5 inline-flex h-7 items-center gap-1.5 whitespace-nowrap rounded border px-2 text-[13px] transition-colors disabled:cursor-default ' + (bdSev === sv ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--detail-pill-bg,#EBF5FF)]' : n ? 'border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] hover:border-[color:var(--detail-accent,#3D8BD0)] hover:bg-[color:var(--detail-surface,#F5F9FE)]' : 'border-transparent opacity-60')}>
+                              className={'mr-1.5 inline-flex h-7 items-center gap-1.5 whitespace-nowrap rounded border px-2 text-[13px] transition-colors disabled:cursor-default ' + (bdSev === sv ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--detail-pill-bg,#EBF5FF)]' : n ? 'border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] hover:border-[color:var(--detail-accent,#3D8BD0)] hover:bg-[color:var(--dropdown-hover-background,#F5F9FE)]' : 'border-transparent opacity-60')}>
                               <span className="size-2 flex-shrink-0 rounded-full" style={{ backgroundColor: SEVERITY_PILL[sv].bar }} />
                               <span className="text-[color:var(--detail-text-muted,#7B8FA5)]">{sv}</span>
                               <span className="font-semibold tabular-nums" style={{ color: n ? SEVERITY_PILL[sv].text : 'var(--detail-text-faint,#94A3B8)' }}>{n}</span>
@@ -673,7 +673,7 @@ export function RuleGroupTree({ benchmark, resultOf = () => null, right, onRule,
       <button
         type="button"
         onClick={() => toggle(key)}
-        className={`flex w-full items-center gap-2 py-2.5 pr-4 text-left transition-colors ${scoreHeads && !depth ? 'bg-[color:var(--detail-surface,#F4F7FB)] hover:bg-[color:var(--detail-segment-active-bg,#EDF2F8)]' : 'hover:bg-[color:var(--detail-surface,#F9FAFB)]'} ${depth ? 'pl-9' : 'pl-4'}`}
+        className={`flex w-full items-center gap-2 py-2.5 pr-4 text-left transition-colors ${scoreHeads && !depth ? 'bg-[color:var(--detail-surface,#F4F7FB)] hover:bg-[color:var(--detail-segment-active-bg,#EDF2F8)]' : 'hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)]'} ${depth ? 'pl-9' : 'pl-4'}`}
       >
         <ChevronRight size={15} className={`flex-shrink-0 text-[color:var(--detail-text-muted,#7B8FA5)] transition-transform ${open.has(key) ? 'rotate-90' : ''}`} />
         <span className="w-[40px] flex-shrink-0 text-[13px] font-semibold tabular-nums text-[color:var(--detail-text,#364658)]"><Hl text={number} q={query} /></span>
@@ -716,7 +716,7 @@ export function RuleGroupTree({ benchmark, resultOf = () => null, right, onRule,
         key={r.id}
         type="button"
         onClick={() => onRule(r.id)}
-        className={`group/rule flex w-full items-center gap-3 py-2 pr-4 text-left transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)] ${depth === 2 ? 'pl-[84px]' : 'pl-[60px]'}`}
+        className={`group/rule flex w-full items-center gap-3 py-2 pr-4 text-left transition-colors hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)] ${depth === 2 ? 'pl-[84px]' : 'pl-[60px]'}`}
       >
         {!plain && <span className="h-4 w-[3px] flex-shrink-0 rounded-full" style={{ backgroundColor: SEVERITY_COLOR[r.severity] }} title={r.severity} />}
         <span className="w-[44px] flex-shrink-0 text-[12px] tabular-nums text-[color:var(--detail-text-muted,#7B8FA5)]"><Hl text={nr.number} q={query} /></span>
@@ -885,7 +885,7 @@ function RuleView({ rule, endpoints, findings, scanned, onEndpoint }: {
         {rows.map((e) => {
           const f = byEp.get(e.id);
           return (
-            <tr key={e.id} onClick={() => onEndpoint(e.id)} className="group/row cursor-pointer transition-colors hover:bg-[color:var(--detail-surface,#f9fafb)]">
+            <tr key={e.id} onClick={() => onEndpoint(e.id)} className="group/row cursor-pointer transition-colors hover:bg-[color:var(--dropdown-hover-background,#f9fafb)]">
               <td className="px-3 py-3">
                 <span className="flex min-w-0 items-center gap-2">
                   <span className={`size-2 flex-shrink-0 rounded-full ${e.agentOnline ? 'bg-[color:var(--green-50,#22C55E)]' : 'bg-[color:var(--yellow-60-fill,#F59E0B)]'}`} />
@@ -1063,7 +1063,7 @@ function ExceptionForm({ policy, endpoint, rule, onCancel, onDone }: {
         </div>
       </div>
       <div className="flex flex-shrink-0 justify-end gap-2 border-t border-[color:var(--detail-border,#DFE5ED)] px-5 py-3">
-        <button type="button" onClick={onCancel} className="h-8 rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-4 text-[13px] font-medium text-[color:var(--default-button-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F9FAFB)]">Cancel</button>
+        <button type="button" onClick={onCancel} className="h-8 rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-4 text-[13px] font-medium text-[color:var(--default-button-text,#364658)] transition-colors hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)]">Cancel</button>
         <button type="button" onClick={submit} className="h-8 rounded bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] px-4 text-[13px] font-medium text-[color:var(--on-fill,#fff)] transition-colors hover:bg-[color:var(--primary-button-hover-bg,#3478B5)] hover:[--on-fill:var(--primary-button-text,#fff)]">Request</button>
       </div>
     </div>

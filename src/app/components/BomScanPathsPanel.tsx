@@ -147,7 +147,7 @@ export function BomScanPathsPanel({ isOpen, onClose, endpointId, hostName, produ
                 const Icon = s.icon;
                 const comps = componentCount(endpointId, r.key, 'SBOM');
                 return (
-                  <tr key={r.key} className="transition-colors hover:bg-[color:var(--detail-surface,#f9fafb)]">
+                  <tr key={r.key} className="transition-colors hover:bg-[color:var(--dropdown-hover-background,#f9fafb)]">
                     <td className="px-3 py-3 text-[13px] font-medium text-[color:var(--detail-text,#364658)]">
                       <span className="inline-flex items-center gap-1.5">
                         <span className="block max-w-[140px] truncate" title={r.name}>{r.name}</span>
@@ -209,7 +209,7 @@ export function BomScanPathsPanel({ isOpen, onClose, endpointId, hostName, produ
                                 <div className="mt-3 flex items-center justify-end gap-2">
                                   <button
                                     onClick={() => setConfirmDelete(null)}
-                                    className="inline-flex h-7 items-center rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-2.5 text-[12px] font-medium text-[color:var(--default-button-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]"
+                                    className="inline-flex h-7 items-center rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-2.5 text-[12px] font-medium text-[color:var(--default-button-text,#364658)] transition-colors hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)]"
                                   >Cancel</button>
                                   <button
                                     onClick={() => { removeProduct(r.key, r.name); setConfirmDelete(null); }}
@@ -231,7 +231,7 @@ export function BomScanPathsPanel({ isOpen, onClose, endpointId, hostName, produ
 
         {/* Footer */}
         <div className="flex items-center justify-end gap-2 border-t border-[color:var(--detail-border,#DFE5ED)] px-5 py-3">
-          <button onClick={onClose} className="inline-flex h-8 items-center rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-4 text-[13px] font-medium text-[color:var(--default-button-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]">
+          <button onClick={onClose} className="inline-flex h-8 items-center rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-4 text-[13px] font-medium text-[color:var(--default-button-text,#364658)] transition-colors hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)]">
             Cancel
           </button>
           <button

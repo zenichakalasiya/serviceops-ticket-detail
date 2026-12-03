@@ -203,7 +203,7 @@ export function VmCveDrawer(stack: StackProps) {
       <thead><tr className="border-b border-[color:var(--detail-border,#e5e7eb)]">{['Software', 'Type', 'Installed Version', 'Fixed In', 'Discover Date', 'Patch Availability'].map((x) => <th key={x} className={th}>{x}</th>)}</tr></thead>
       <tbody className="divide-y divide-[color:var(--detail-border,#e5e7eb)]">
         {xs.map((h) => (
-          <tr key={h.id} className="transition-colors hover:bg-[color:var(--detail-surface,#f9fafb)]">
+          <tr key={h.id} className="transition-colors hover:bg-[color:var(--dropdown-hover-background,#f9fafb)]">
             <td className={`${td} truncate font-medium`} title={h.component}>{h.component}</td>
             <td className={`${tdMuted} truncate`} title={typeOf(h)}>{typeOf(h)}</td>
             <td className={`${tdMuted} truncate ${mono}`} title={h.version}>{h.version || '—'}</td>
@@ -364,7 +364,7 @@ export function VmCveDrawer(stack: StackProps) {
             {(fixUi === 'h2' || fixUi === 'h4') && (
               <div className="space-y-2">
                 {fixItems.map((it) => (
-                  <button key={it.key} type="button" onClick={it.go} className={`group block w-full rounded-lg px-3 py-2.5 text-left transition-colors ${fixUi === 'h4' ? 'bg-[color:var(--detail-surface,#F9FAFC)] hover:bg-[color:var(--detail-segment-active-bg,#F1F5F9)]' : 'border border-[color:var(--default-button-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)] hover:border-[color:var(--detail-accent,#3D8BD0)] hover:bg-[color:var(--detail-surface,#F8FBFE)]'}`}>
+                  <button key={it.key} type="button" onClick={it.go} className={`group block w-full rounded-lg px-3 py-2.5 text-left transition-colors ${fixUi === 'h4' ? 'bg-[color:var(--detail-surface,#F9FAFC)] hover:bg-[color:var(--detail-segment-active-bg,#F1F5F9)]' : 'border border-[color:var(--default-button-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)] hover:border-[color:var(--detail-accent,#3D8BD0)] hover:bg-[color:var(--dropdown-hover-background,#F8FBFE)]'}`}>
                     <span className="flex items-center gap-2">
                       {availTag(it.key)}
                       <span className="ml-auto flex items-baseline gap-1"><b className="text-[16px] font-semibold leading-5 tabular-nums text-[color:var(--page-text-color,#1E293B)]">{it.n}</b><span className="text-[12px] text-[color:var(--detail-text-secondary,#64748B)]">{it.unit}</span></span>
@@ -627,7 +627,7 @@ export function VmCveDrawer(stack: StackProps) {
                   </tr></thead>
                   <tbody className="divide-y divide-[color:var(--detail-border,#e5e7eb)]">
                     {can.map((p) => { const on = picked.includes(p.fix.id); return (
-                      <tr key={p.fix.id} onClick={() => open.fix(p.fix.id)} className={`group cursor-pointer transition-colors ${on ? 'bg-[color:var(--detail-surface,#F5FAFF)]' : 'hover:bg-[color:var(--detail-surface,#f9fafb)]'}`}>
+                      <tr key={p.fix.id} onClick={() => open.fix(p.fix.id)} className={`group cursor-pointer transition-colors ${on ? 'bg-[color:var(--detail-surface,#F5FAFF)]' : 'hover:bg-[color:var(--dropdown-hover-background,#f9fafb)]'}`}>
                         <td className="px-4 py-3" onClick={(ev) => ev.stopPropagation()}><input type="checkbox" aria-label={`Select ${p.fix.id}`} className={box} checked={on} onChange={() => toggle(p.fix.id)} /></td>
                         <td className="px-4 py-3"><IdLink id={p.fix.id} onClick={() => open.fix(p.fix.id)} title="Open this patch" /></td>
                         <td className={`${td} truncate`} title={p.fix.title}>{p.fix.title}</td>
@@ -650,7 +650,7 @@ export function VmCveDrawer(stack: StackProps) {
                   <thead><tr className="border-b border-[color:var(--detail-border,#e5e7eb)]">{['Name', 'Fixed Version', 'Endpoints', 'Actions'].map((h) => <th key={h} className={th}>{h}</th>)}</tr></thead>
                   <tbody className="divide-y divide-[color:var(--detail-border,#e5e7eb)]">
                     {manualRows.map((p) => (
-                      <tr key={p.fix.id} onClick={() => openVmFix({ kind: 'manual', fixId: p.fix.id })} title="Open the remediation steps" className="group cursor-pointer transition-colors hover:bg-[color:var(--detail-surface,#f9fafb)]">
+                      <tr key={p.fix.id} onClick={() => openVmFix({ kind: 'manual', fixId: p.fix.id })} title="Open the remediation steps" className="group cursor-pointer transition-colors hover:bg-[color:var(--dropdown-hover-background,#f9fafb)]">
                         <td className={`${td} truncate font-medium`} title={p.fix.title}>{p.fix.title}</td>
                         <td className={`${tdMuted} truncate ${mono}`} title={fixedIn(p)}>{fixedIn(p) || '—'}</td>
                         <td className="px-4 py-2"><NumLink n={p.eps.size} title="Show these endpoints" onClick={() => setEpList(p.fix.title)} /></td>
@@ -710,7 +710,7 @@ export function VmCveDrawer(stack: StackProps) {
                   <thead><tr className="border-b border-[color:var(--detail-border,#e5e7eb)]">{checkHead(swRows.filter((r) => deployableOf(r.xs).length).map((r) => 'sw:' + r.name))}{['Software', 'Type', 'Versions Count', 'Endpoints', ...lastHead].map((h, i) => <th key={i} className={th}>{h}</th>)}</tr></thead>
                   <tbody className="divide-y divide-[color:var(--detail-border,#e5e7eb)]">
                     {page.map((r) => { const go = () => setSwOpen(r.name); return (
-                      <tr key={r.name} onClick={asUi === 'l3' ? go : undefined} className={`group transition-colors hover:bg-[color:var(--detail-surface,#f9fafb)] ${asUi === 'l3' ? 'cursor-pointer' : ''}`}>
+                      <tr key={r.name} onClick={asUi === 'l3' ? go : undefined} className={`group transition-colors hover:bg-[color:var(--dropdown-hover-background,#f9fafb)] ${asUi === 'l3' ? 'cursor-pointer' : ''}`}>
                         {checkCell('sw:' + r.name, deployableOf(r.xs).length > 0, 'software')}
                         <td className={td}><span className="flex min-w-0 items-center gap-2"><span className="truncate font-medium" title={r.name}>{r.name}</span>
                           {r.xs.some((x) => hitAvail(x) === 'Manual Workaround') && <button type="button" title="View the mitigation steps" onClick={(ev) => { ev.stopPropagation(); setWorkload(true); }} className="inline-flex flex-shrink-0 items-center gap-0.5 whitespace-nowrap rounded-sm py-0.5 pl-1.5 pr-1 text-[11.5px] font-medium transition-shadow hover:shadow-[0_0_0_1px_var(--orange-50,#F79009)]" style={{ backgroundColor: AV_TONE['Manual Workaround'][0], color: AV_TONE['Manual Workaround'][1] }}>Manual Workaround<ChevronRight size={12} /></button>}</span></td>
@@ -756,7 +756,7 @@ export function VmCveDrawer(stack: StackProps) {
                   <thead><tr className="border-b border-[color:var(--detail-border,#e5e7eb)]">{checkHead(epRows.filter((r) => deployableOf(r.xs).length).map((r) => 'ep:' + r.ep.id))}{['ID', 'Host Name', 'IP Address', 'OS Name', 'OS Version', 'Affected Software', 'Discover Date', ...lastHead].map((h, i) => <th key={i} className={th}>{h}</th>)}</tr></thead>
                   <tbody className="divide-y divide-[color:var(--detail-border,#e5e7eb)]">
                     {page.map(({ ep, xs, top, first }) => { const go = () => setEpSoft(ep.id); return (
-                      <tr key={ep.id} onClick={asUi === 'l3' ? go : undefined} className={`group transition-colors hover:bg-[color:var(--detail-surface,#f9fafb)] ${asUi === 'l3' ? 'cursor-pointer' : ''}`}>
+                      <tr key={ep.id} onClick={asUi === 'l3' ? go : undefined} className={`group transition-colors hover:bg-[color:var(--dropdown-hover-background,#f9fafb)] ${asUi === 'l3' ? 'cursor-pointer' : ''}`}>
                         {checkCell('ep:' + ep.id, deployableOf(xs).length > 0, 'endpoint')}
                         <td className="px-4 py-3" onClick={(ev) => ev.stopPropagation()}><IdLink id={ep.id} onClick={() => open.endpoint(ep.id)} title="Open endpoint details" /></td>
                         <td className={`${td} truncate font-medium`} title={ep.name}>{ep.name}</td>

@@ -209,7 +209,7 @@ export function TasksTabContent({ tasks, onAddTask, onEditTask, onUpdateTask, on
             </p>
             <button
               onClick={onAddTask}
-              className="inline-flex items-center gap-2 px-3 py-2 bg-[color:var(--page-background-color,#fff)] border border-[color:var(--default-button-border,#DFE5ED)] text-[color:var(--default-button-text,#364658)] text-sm font-medium rounded hover:bg-[color:var(--detail-surface,#F5F7FA)] hover:border-[color:var(--detail-accent,#3D8BD0)] transition-colors"
+              className="inline-flex items-center gap-2 px-3 py-2 bg-[color:var(--page-background-color,#fff)] border border-[color:var(--default-button-border,#DFE5ED)] text-[color:var(--default-button-text,#364658)] text-sm font-medium rounded hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)] hover:border-[color:var(--detail-accent,#3D8BD0)] transition-colors"
             >
               <Plus size={16} />
               Add Task
@@ -228,7 +228,7 @@ export function TasksTabContent({ tasks, onAddTask, onEditTask, onUpdateTask, on
         {/* Search Block */}
         {!isTaskSearchExpanded ? (
           <button
-            className="size-8 flex items-center justify-center border border-[color:var(--default-button-border,#DFE5ED)] rounded text-[color:var(--detail-text-muted,#7B8FA5)] hover:bg-[color:var(--detail-surface,#F5F7FA)] hover:text-[color:var(--detail-text,#364658)] transition-colors"
+            className="size-8 flex items-center justify-center border border-[color:var(--default-button-border,#DFE5ED)] rounded text-[color:var(--detail-text-muted,#7B8FA5)] hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)] hover:text-[color:var(--detail-text,#364658)] transition-colors"
             title="Search"
             onClick={() => setIsTaskSearchExpanded(true)}
           >
@@ -246,7 +246,7 @@ export function TasksTabContent({ tasks, onAddTask, onEditTask, onUpdateTask, on
               autoFocus
             />
             <button 
-              className="p-0.5 hover:bg-[color:var(--detail-surface,#F5F7FA)] rounded transition-colors"
+              className="p-0.5 hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)] rounded transition-colors"
               onClick={() => {
                 setIsTaskSearchExpanded(false);
                 setTaskSearchQuery('');
@@ -261,7 +261,7 @@ export function TasksTabContent({ tasks, onAddTask, onEditTask, onUpdateTask, on
         <div className="relative task-sort-menu-container" ref={sortMenuRef}>
           <button
             onClick={() => setShowTaskSortMenu(!showTaskSortMenu)}
-            className={`size-8 flex items-center justify-center border rounded transition-colors ${taskFilter !== 'all' ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--detail-pill-bg,#EAF2FB)] text-[color:var(--detail-accent,#3D8BD0)]' : 'border-[color:var(--default-button-border,#DFE5ED)] text-[color:var(--detail-text-muted,#7B8FA5)] hover:bg-[color:var(--detail-surface,#F5F7FA)] hover:text-[color:var(--detail-text,#364658)]'}`}
+            className={`size-8 flex items-center justify-center border rounded transition-colors ${taskFilter !== 'all' ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--detail-pill-bg,#EAF2FB)] text-[color:var(--detail-accent,#3D8BD0)]' : 'border-[color:var(--default-button-border,#DFE5ED)] text-[color:var(--detail-text-muted,#7B8FA5)] hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)] hover:text-[color:var(--detail-text,#364658)]'}`}
             title="Filter tasks"
           >
             <Filter size={16} />
@@ -273,7 +273,7 @@ export function TasksTabContent({ tasks, onAddTask, onEditTask, onUpdateTask, on
                   setTaskFilter('unresolved');
                   setShowTaskSortMenu(false);
                 }}
-                className={`w-full px-4 py-2 text-left text-sm text-[color:var(--detail-text,#364658)] hover:bg-[color:var(--detail-surface,#F5F7FA)] transition-colors flex items-center justify-between ${
+                className={`w-full px-4 py-2 text-left text-sm text-[color:var(--detail-text,#364658)] hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)] transition-colors flex items-center justify-between ${
                   taskFilter === 'unresolved' ? 'bg-[color:var(--detail-pill-bg,#F0F7FF)] text-[color:var(--detail-accent,#3D8BD0)]' : ''
                 }`}
               >
@@ -285,7 +285,7 @@ export function TasksTabContent({ tasks, onAddTask, onEditTask, onUpdateTask, on
                   setTaskFilter('closed');
                   setShowTaskSortMenu(false);
                 }}
-                className={`w-full px-4 py-2 text-left text-sm text-[color:var(--detail-text,#364658)] hover:bg-[color:var(--detail-surface,#F5F7FA)] transition-colors flex items-center justify-between ${
+                className={`w-full px-4 py-2 text-left text-sm text-[color:var(--detail-text,#364658)] hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)] transition-colors flex items-center justify-between ${
                   taskFilter === 'closed' ? 'bg-[color:var(--detail-pill-bg,#F0F7FF)] text-[color:var(--detail-accent,#3D8BD0)]' : ''
                 }`}
               >
@@ -297,7 +297,7 @@ export function TasksTabContent({ tasks, onAddTask, onEditTask, onUpdateTask, on
                   setTaskFilter('all');
                   setShowTaskSortMenu(false);
                 }}
-                className={`w-full px-4 py-2 text-left text-sm text-[color:var(--detail-text,#364658)] hover:bg-[color:var(--detail-surface,#F5F7FA)] transition-colors flex items-center justify-between ${
+                className={`w-full px-4 py-2 text-left text-sm text-[color:var(--detail-text,#364658)] hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)] transition-colors flex items-center justify-between ${
                   taskFilter === 'all' ? 'bg-[color:var(--detail-pill-bg,#F0F7FF)] text-[color:var(--detail-accent,#3D8BD0)]' : ''
                 }`}
               >
@@ -311,7 +311,7 @@ export function TasksTabContent({ tasks, onAddTask, onEditTask, onUpdateTask, on
         {/* Sort Icon (toggle task order, same icon as the Conversation tab) */}
         <button
           onClick={() => setTaskSortDesc((v) => !v)}
-          className="size-8 flex items-center justify-center border border-[color:var(--default-button-border,#DFE5ED)] rounded text-[color:var(--detail-text-muted,#7B8FA5)] hover:bg-[color:var(--detail-surface,#F5F7FA)] hover:text-[color:var(--detail-text,#364658)] transition-colors"
+          className="size-8 flex items-center justify-center border border-[color:var(--default-button-border,#DFE5ED)] rounded text-[color:var(--detail-text-muted,#7B8FA5)] hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)] hover:text-[color:var(--detail-text,#364658)] transition-colors"
           title={taskSortDesc ? 'Sort ascending' : 'Sort descending'}
         >
           <ArrowUpDown size={16} />
@@ -330,7 +330,7 @@ export function TasksTabContent({ tasks, onAddTask, onEditTask, onUpdateTask, on
         {/* Add Task Button */}
         <button
           onClick={onAddTask}
-          className="ml-auto inline-flex items-center gap-1 px-2.5 py-1.5 bg-[color:var(--page-background-color,#fff)] border border-[color:var(--default-button-border,#DFE5ED)] text-[color:var(--default-button-text,#364658)] text-[13px] font-medium rounded hover:bg-[color:var(--detail-surface,#F5F7FA)] hover:border-[color:var(--detail-accent,#3D8BD0)] transition-colors whitespace-nowrap"
+          className="ml-auto inline-flex items-center gap-1 px-2.5 py-1.5 bg-[color:var(--page-background-color,#fff)] border border-[color:var(--default-button-border,#DFE5ED)] text-[color:var(--default-button-text,#364658)] text-[13px] font-medium rounded hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)] hover:border-[color:var(--detail-accent,#3D8BD0)] transition-colors whitespace-nowrap"
         >
           <Plus size={16} />
           Add Task
@@ -343,7 +343,7 @@ export function TasksTabContent({ tasks, onAddTask, onEditTask, onUpdateTask, on
           <div className="bg-[color:var(--page-background-color,#fff)] border border-[color:var(--detail-border,#DFE5ED)] rounded-lg">
             <div
               onClick={() => setTasksGroupOpen((o) => !o)}
-              className="px-4 py-3 flex items-center justify-between gap-3 hover:bg-[color:var(--detail-surface,#F9FAFB)] transition-colors rounded-lg cursor-pointer"
+              className="px-4 py-3 flex items-center justify-between gap-3 hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] transition-colors rounded-lg cursor-pointer"
             >
               <div className="flex items-center gap-2 min-w-0">
                 <CheckSquare size={16} className="text-[color:var(--detail-accent,#3D8BD0)] flex-shrink-0" />

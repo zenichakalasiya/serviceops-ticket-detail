@@ -98,7 +98,7 @@ function EditMenu({ onDetails, onCustomize }: { onDetails: () => void; onCustomi
     };
   }, [open]);
 
-  const row = 'flex w-full items-start gap-2.5 rounded px-2.5 py-2 text-left transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]';
+  const row = 'flex w-full items-start gap-2.5 rounded px-2.5 py-2 text-left transition-colors hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)]';
   return (
     <>
       <button
@@ -313,7 +313,7 @@ function NewPageMenu({ onScratch, onTemplate, size = 'default' }: {
             <button
               key={o.key}
               onClick={() => { setOpen(false); o.run(); }}
-              className="group flex w-full items-start gap-3 px-3 py-2.5 text-left transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]"
+              className="group flex w-full items-start gap-3 px-3 py-2.5 text-left transition-colors hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)]"
             >
               <span className="mt-px flex size-8 flex-shrink-0 items-center justify-center rounded bg-[color:var(--detail-segment-active-bg,#F1F5F9)] text-[color:var(--detail-text-muted,#7B8FA5)] transition-colors group-hover:bg-[color:var(--detail-pill-bg,#EBF5FF)] group-hover:text-[color:var(--detail-accent,#3D8BD0)]">
                 <o.Icon size={16} />
@@ -346,7 +346,7 @@ function ConfirmDelete({ page, onCancel, onConfirm }: { page: PortalPage; onCanc
             : 'This draft has never been published, so nothing changes for requesters.'}
         </p>
         <div className="flex justify-end gap-2 border-t border-[color:var(--detail-border,#e5e7eb)] px-5 py-3">
-          <button onClick={onCancel} className="inline-flex h-8 items-center rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-3.5 text-[13px] font-medium text-[color:var(--default-button-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]">Cancel</button>
+          <button onClick={onCancel} className="inline-flex h-8 items-center rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-3.5 text-[13px] font-medium text-[color:var(--default-button-text,#364658)] transition-colors hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)]">Cancel</button>
           <button onClick={onConfirm} className="inline-flex h-8 items-center rounded bg-[color:var(--red-60-fill,#DC2626)] px-3.5 text-[13px] font-medium text-[color:var(--on-fill,#fff)] transition-colors hover:bg-[color:var(--red-70-fill,#B91C1C)]">Delete page</button>
         </div>
       </div>

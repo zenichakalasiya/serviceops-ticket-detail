@@ -70,7 +70,7 @@ export function AdminLifecycleSyncModule() {
           <button key={t.id} type="button" onClick={() => setTab(t.id)}
             className={'-mb-px border-b-2 px-2 py-3 text-[14px] transition-colors ' + (tab === t.id
               ? 'border-[color:var(--detail-accent,#3D8BD0)] font-medium text-[color:var(--detail-accent,#3D8BD0)]'
-              : 'border-transparent text-[color:var(--detail-text-secondary,#6b7280)] hover:border-[color:var(--default-button-border,#CBD5E1)] hover:bg-[color:var(--detail-surface,#F5F7FA)]')}>{t.label}</button>
+              : 'border-transparent text-[color:var(--detail-text-secondary,#6b7280)] hover:border-[color:var(--default-button-border,#CBD5E1)] hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)]')}>{t.label}</button>
         ))}
       </div>
       {/* Both stay mounted so switching tabs never drops saved credentials or an unsaved schedule. */}
@@ -252,7 +252,7 @@ function CredentialsPanel({ vendor, initialId, onClose, onSave }: { vendor: Vend
           </div>
         </div>
         <div className="flex items-center justify-end gap-2 border-t border-[color:var(--detail-border,#E5E7EB)] px-5 py-3">
-          <button type="button" onClick={onClose} className="h-9 rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-4 text-[13px] font-medium text-[color:var(--default-button-text,#364658)] hover:bg-[color:var(--detail-surface,#F9FAFB)]">Cancel</button>
+          <button type="button" onClick={onClose} className="h-9 rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-4 text-[13px] font-medium text-[color:var(--default-button-text,#364658)] hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)]">Cancel</button>
           <button type="button" onClick={save} disabled={saving}
             className="inline-flex h-9 items-center gap-1.5 rounded bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] px-4 text-[13px] font-medium text-[color:var(--on-fill,#fff)] hover:bg-[color:var(--primary-button-hover-bg,#2d6ca0)] hover:[--on-fill:var(--primary-button-text,#fff)] disabled:opacity-70">
             {saving && <Loader2 size={14} className="animate-spin" />} {saving ? 'Connecting…' : 'Save & connect'}
@@ -329,7 +329,7 @@ function EoslTab() {
         )}
         <div className="flex items-center justify-end gap-2 border-t border-[color:var(--detail-border-soft,#EEF2F6)] px-5 py-3">
           <button type="button" onClick={() => toast.success('EOSL sync started')}
-            className="inline-flex h-8 items-center gap-1.5 rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-3 text-[13px] font-medium text-[color:var(--default-button-text,#364658)] hover:bg-[color:var(--detail-surface,#F9FAFB)]"><RefreshCw size={14} /> Sync now</button>
+            className="inline-flex h-8 items-center gap-1.5 rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-3 text-[13px] font-medium text-[color:var(--default-button-text,#364658)] hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)]"><RefreshCw size={14} /> Sync now</button>
           <button type="button" disabled={!dirty} onClick={() => { setDirty(false); toast.success('EOSL sync schedule saved'); }}
             className="h-8 rounded bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] px-3.5 text-[13px] font-medium text-[color:var(--on-fill,#fff)] hover:bg-[color:var(--primary-button-hover-bg,#2d6ca0)] hover:[--on-fill:var(--primary-button-text,#fff)] disabled:opacity-50">Save</button>
         </div>
@@ -345,7 +345,7 @@ function EoslTab() {
           </thead>
           <tbody className="divide-y divide-[color:var(--detail-border,#e5e7eb)] bg-[color:var(--page-background-color,#fff)]">
             {RUNS.map((r) => (
-              <tr key={r.at} className="hover:bg-[color:var(--detail-surface,#f9fafb)]">
+              <tr key={r.at} className="hover:bg-[color:var(--dropdown-hover-background,#f9fafb)]">
                 <td className="px-4 py-3 text-[13px] text-[color:var(--detail-text,#364658)]">{r.at}</td>
                 <td className="px-4 py-3 text-[13px] text-[color:var(--detail-text,#364658)]">{r.trigger}</td>
                 <td className="px-4 py-3 text-[13px] text-[color:var(--detail-text,#364658)]">{r.checked ? r.checked.toLocaleString() : '—'}</td>

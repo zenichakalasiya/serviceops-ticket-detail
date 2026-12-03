@@ -378,7 +378,7 @@ export function EditItemPopup({
         <div className="px-6 py-4 border-t border-[color:var(--detail-border,#E5E7EB)] flex gap-3 flex-shrink-0">
           <button
             onClick={onClose}
-            className="flex-1 px-4 py-2.5 bg-[color:var(--page-background-color,#fff)] border border-[color:var(--default-button-border,#DFE5ED)] rounded text-[14px] font-medium text-[color:var(--default-button-text,#364658)] hover:bg-[color:var(--detail-surface,#F5F7FA)] transition-colors"
+            className="flex-1 px-4 py-2.5 bg-[color:var(--page-background-color,#fff)] border border-[color:var(--default-button-border,#DFE5ED)] rounded text-[14px] font-medium text-[color:var(--default-button-text,#364658)] hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)] transition-colors"
           >
             Cancel
           </button>

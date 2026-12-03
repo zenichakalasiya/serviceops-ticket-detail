@@ -54,7 +54,7 @@ export function DetectedCvesTable({
         </thead>
         <tbody className="divide-y divide-[color:var(--detail-border,#e5e7eb)] bg-[color:var(--page-background-color,#fff)]">
           {cves.map((c) => (
-            <tr key={c.id} className="group hover:bg-[color:var(--detail-surface,#f9fafb)] transition-colors">
+            <tr key={c.id} className="group hover:bg-[color:var(--dropdown-hover-background,#f9fafb)] transition-colors">
               <td className="px-4 py-3">
                 <input
                   type="checkbox"

@@ -89,7 +89,7 @@ function NotesTab() {
           <input autoFocus value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} placeholder="Note name" className={`${input} h-8`} />
           <textarea value={form.text} onChange={(e) => setForm({ ...form, text: e.target.value })} placeholder="Write the note" rows={3} className={`${input} resize-none py-2`} />
           <div className="flex justify-end gap-2">
-            <button type="button" onClick={() => setForm(null)} className="h-8 rounded border border-[color:var(--default-button-border,#DFE5ED)] px-3 text-[13px] text-[color:var(--default-button-text,#364658)] hover:bg-[color:var(--detail-surface,#F9FAFB)]">Cancel</button>
+            <button type="button" onClick={() => setForm(null)} className="h-8 rounded border border-[color:var(--default-button-border,#DFE5ED)] px-3 text-[13px] text-[color:var(--default-button-text,#364658)] hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)]">Cancel</button>
             <button type="button" disabled={!form.name.trim() || !form.text.trim()} onClick={save} className="h-8 rounded bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] px-3 text-[13px] font-medium text-[color:var(--on-fill,#fff)] hover:bg-[color:var(--primary-button-hover-bg,#3478B5)] hover:[--on-fill:var(--primary-button-text,#fff)] disabled:opacity-50">{form.id != null ? 'Update' : 'Add'}</button>
           </div>
         </div>
@@ -303,7 +303,7 @@ export function ComplianceEndpointDrawer({
                   key={id}
                   type="button"
                   onClick={() => setTab(id)}
-                  className={`-mb-px whitespace-nowrap border-b-2 px-2 py-3 text-[14px] font-medium transition-colors ${tab === id ? 'border-[color:var(--tab-active-color,#3D8BD0)] text-[color:var(--tab-active-color,#3D8BD0)]' : 'border-transparent text-[color:var(--tab-inactive-color,#6b7280)] hover:border-[color:var(--default-button-border,#CBD5E1)] hover:bg-[color:var(--detail-surface,#F5F7FA)]'}`}
+                  className={`-mb-px whitespace-nowrap border-b-2 px-2 py-3 text-[14px] font-medium transition-colors ${tab === id ? 'border-[color:var(--tab-active-color,#3D8BD0)] text-[color:var(--tab-active-color,#3D8BD0)]' : 'border-transparent text-[color:var(--tab-inactive-color,#6b7280)] hover:border-[color:var(--default-button-border,#CBD5E1)] hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)]'}`}
                 >
                   {label}
                   {id === 'policies' && <span className="ml-1.5 rounded-full bg-[color:var(--detail-pill-bg,#EBF5FF)] px-1.5 text-[11px] font-semibold text-[color:var(--detail-accent,#3D8BD0)]">{mine.length}</span>}
@@ -336,7 +336,7 @@ export function ComplianceEndpointDrawer({
                     <thead><tr className="border-b border-[color:var(--detail-border,#e5e7eb)]">{['Audit', 'Benchmark', 'Compliance Score', 'Result', 'Last Scan'].map((h) => <th key={h} className={th}>{h}</th>)}</tr></thead>
                     <tbody className="divide-y divide-[color:var(--detail-border,#e5e7eb)]">
                       {shownMine.map(({ policy, result }) => (
-                        <tr key={policy.id} onClick={() => setPolicyDrawer(policy.id)} className="group/row cursor-pointer transition-colors hover:bg-[color:var(--detail-surface,#f9fafb)]">
+                        <tr key={policy.id} onClick={() => setPolicyDrawer(policy.id)} className="group/row cursor-pointer transition-colors hover:bg-[color:var(--dropdown-hover-background,#f9fafb)]">
                           <td className="px-4 py-3"><span className="flex min-w-0 items-center gap-2"><IdPill id={policy.id} /><span className="truncate text-[13px] text-[color:var(--detail-text,#364658)] group-hover/row:text-[color:var(--detail-accent,#3D8BD0)]">{policy.name}</span></span></td>
                           <td className="px-4 py-3"><span className="block truncate text-[13px] text-[color:var(--detail-text-secondary,#64748B)]" title={benchmarkOf(policy.benchmarkId)?.name}>{benchmarkOf(policy.benchmarkId)?.name ?? '—'}</span></td>
                           {/* This endpoint's score for the audit, 3rd column (Zeni, 17 Nov 2026). */}

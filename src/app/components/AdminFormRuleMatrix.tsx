@@ -87,7 +87,7 @@ export function AdminFormRuleMatrix({ rules, fields, onEditRule }: {
             )}
             {rows.map((f) => (
               <tr key={f.id} className="group">
-                <td className="sticky left-0 z-10 border-b border-r border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)] px-4 py-2 font-medium text-[color:var(--detail-text,#364658)] group-hover:bg-[color:var(--detail-surface,#F9FAFB)]">{f.label}</td>
+                <td className="sticky left-0 z-10 border-b border-r border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)] px-4 py-2 font-medium text-[color:var(--detail-text,#364658)] group-hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)]">{f.label}</td>
                 {cols.map(({ r }) => {
                   const eff = cell(r, f.id);
                   const cs = clashes.get(`${r.id}|${f.id}`);
@@ -104,7 +104,7 @@ export function AdminFormRuleMatrix({ rules, fields, onEditRule }: {
                     </div>
                   );
                   return (
-                    <td key={r.id} className={`border-b border-r border-[color:var(--detail-border,#E5E7EB)] px-2 py-1.5 align-middle ${cs ? 'bg-[color:var(--detail-tag-danger-bg,#FEF6F6)]' : 'group-hover:bg-[color:var(--detail-surface,#F9FAFB)]'}`}>
+                    <td key={r.id} className={`border-b border-r border-[color:var(--detail-border,#E5E7EB)] px-2 py-1.5 align-middle ${cs ? 'bg-[color:var(--detail-tag-danger-bg,#FEF6F6)]' : 'group-hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)]'}`}>
                       {eff.length === 0 ? <span className="text-[color:var(--input-placeholder-color,#E2E8F0)]">·</span> : cs ? (
                         <Tooltip>
                           <TooltipTrigger asChild>

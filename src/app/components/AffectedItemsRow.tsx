@@ -98,7 +98,7 @@ export function AffectedItemsRow({
             <TooltipTrigger asChild>
               <button
                 onClick={() => onOpenType(t.type)}
-                className="inline-flex items-center gap-1.5 rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-2.5 py-1 text-[12px] font-medium text-[color:var(--default-button-text,#364658)] transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)] hover:bg-[color:var(--detail-surface,#F9FBFD)]"
+                className="inline-flex items-center gap-1.5 rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-2.5 py-1 text-[12px] font-medium text-[color:var(--default-button-text,#364658)] transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)] hover:bg-[color:var(--dropdown-hover-background,#F9FBFD)]"
               >
                 {/* One muted grey for every type — the pills are a set, so per-type colour made
                     the row read as six unrelated badges. The icon carries the type, not the hue. */}
@@ -114,7 +114,7 @@ export function AffectedItemsRow({
                   <button
                     key={r.ticketId}
                     onClick={() => onOpenRelation?.({ ticketId: r.ticketId, subject: r.subject, type: r.type, status: r.status, priority: r.priority, assignedTo: { name: r.assignedTo.name } })}
-                    className="w-full cursor-pointer border-t border-[color:var(--detail-border-soft,#F0F2F5)] px-3 py-2 text-left transition-colors first:border-t-0 hover:bg-[color:var(--detail-surface,#F9FAFB)]"
+                    className="w-full cursor-pointer border-t border-[color:var(--detail-border-soft,#F0F2F5)] px-3 py-2 text-left transition-colors first:border-t-0 hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)]"
                   >
                     <div className="flex min-w-0 items-center gap-2">
                       <span className="flex-shrink-0 rounded bg-[color:var(--detail-pill-bg,#e8f4fd)] px-1.5 py-0.5 text-[11px] font-semibold text-[color:var(--detail-accent,#3D8BD0)]">{r.ticketId}</span>
@@ -130,7 +130,7 @@ export function AffectedItemsRow({
                 ))}
               </div>
               {t.count > 3 && (
-                <button onClick={() => onOpenType(t.type)} className="w-full cursor-pointer border-t border-[color:var(--detail-border-soft,#F0F2F5)] px-3 py-2.5 text-left text-[12px] font-medium text-[color:var(--page-link-color,#3D8BD0)] transition-colors hover:bg-[color:var(--detail-surface,#F9FAFB)]">View all {t.count}</button>
+                <button onClick={() => onOpenType(t.type)} className="w-full cursor-pointer border-t border-[color:var(--detail-border-soft,#F0F2F5)] px-3 py-2.5 text-left text-[12px] font-medium text-[color:var(--page-link-color,#3D8BD0)] transition-colors hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)]">View all {t.count}</button>
               )}
             </TooltipContent>
           </Tooltip>

@@ -260,7 +260,7 @@ export function MultiPickField({ value, options, onChange, placeholder = 'Select
                   </span>
                 ))}
                 {value.length > MAX_CHIPS && (
-                  <button type="button" onClick={() => { setSide(true); setConfirm(null); }} className="h-6 rounded px-1.5 text-[12px] font-medium text-[color:var(--page-link-color,#3D8BD0)] hover:bg-[color:var(--detail-surface,#F6F9FC)]">
+                  <button type="button" onClick={() => { setSide(true); setConfirm(null); }} className="h-6 rounded px-1.5 text-[12px] font-medium text-[color:var(--page-link-color,#3D8BD0)] hover:bg-[color:var(--dropdown-hover-background,#F6F9FC)]">
                     +{value.length - MAX_CHIPS} more
                   </button>
                 )}

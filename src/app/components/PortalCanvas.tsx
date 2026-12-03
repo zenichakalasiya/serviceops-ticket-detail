@@ -605,7 +605,7 @@ function ElementPicker({ mode, onPick, onClose, only, allow, anchorRef, targetId
                 <button
                   key={ct.type}
                   onClick={() => onPick(ct.type)}
-                  className="flex w-full items-center gap-2 rounded px-2 py-1.5 text-left text-[13px] text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]"
+                  className="flex w-full items-center gap-2 rounded px-2 py-1.5 text-left text-[13px] text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)]"
                 >
                   <span className="flex size-6 flex-shrink-0 items-center justify-center rounded bg-[color:var(--detail-segment-active-bg,#F1F5F9)] text-[color:var(--detail-text-secondary,#64748B)]">
                     {def ? elementIcon(def.icon) : <Plus size={13} className="text-[color:var(--detail-text-faint,#9CA3AF)]" />}
@@ -633,7 +633,7 @@ function ElementPicker({ mode, onPick, onClose, only, allow, anchorRef, targetId
                   <button
                     key={el.id}
                     onClick={() => onPick(el.id)}
-                    className="flex w-full items-center gap-2 px-3 py-1.5 text-left text-[12px] text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F5F9FD)]"
+                    className="flex w-full items-center gap-2 px-3 py-1.5 text-left text-[12px] text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--dropdown-hover-background,#F5F9FD)]"
                   >
                     <span className="flex size-6 flex-shrink-0 items-center justify-center rounded bg-[color:var(--detail-segment-active-bg,#F1F5F9)] text-[color:var(--detail-text-secondary,#64748B)]">
                       {elementIcon(el.icon)}
@@ -950,7 +950,7 @@ function BorderMenu({ id }: { id: string }) {
                 <button
                   ref={swatchRef}
                   onClick={() => setAt(at ? null : swatchRef.current!.getBoundingClientRect())}
-                  className="flex h-8 w-full items-center gap-2 rounded border border-[color:var(--default-button-border,#DFE5ED)] px-2 text-left text-[12px] text-[color:var(--default-button-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]"
+                  className="flex h-8 w-full items-center gap-2 rounded border border-[color:var(--default-button-border,#DFE5ED)] px-2 text-left text-[12px] text-[color:var(--default-button-text,#364658)] transition-colors hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)]"
                 >
                   <span className="size-4 flex-shrink-0 rounded-[3px] border border-[color:var(--detail-border,#CBD5E1)]" style={{ background: color }} />
                   <span className="truncate">{color}</span>
@@ -1043,7 +1043,7 @@ function IconMenu({ id }: { id: string }) {
       <button
         ref={ref}
         onClick={() => setAt(at?.key === key ? null : { rect: ref.current!.getBoundingClientRect(), key })}
-        className="mb-3 flex h-8 w-full items-center gap-2 rounded border border-[color:var(--default-button-border,#DFE5ED)] px-2 text-left text-[12px] text-[color:var(--default-button-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]"
+        className="mb-3 flex h-8 w-full items-center gap-2 rounded border border-[color:var(--default-button-border,#DFE5ED)] px-2 text-left text-[12px] text-[color:var(--default-button-text,#364658)] transition-colors hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)]"
       >
         <span className="size-4 flex-shrink-0 rounded-[3px] border border-[color:var(--detail-border,#CBD5E1)]" style={{ background: value }} />
         <span className="truncate">{value}</span>
@@ -1318,7 +1318,7 @@ function useEscapeClose(open: boolean, close: () => void) {
 function SplitMenu({ tip, onPick }: { tip: string; onPick: (dir: 'row' | 'column') => void }) {
   const [open, setOpen] = useState(false);
   useEscapeClose(open, () => setOpen(false));
-  const item = 'flex h-8 w-full items-center gap-2.5 rounded px-2 text-left text-[13px] text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]';
+  const item = 'flex h-8 w-full items-center gap-2.5 rounded px-2 text-left text-[13px] text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)]';
   return (
     <div className="relative">
       <button className={open ? btnOn : btn} data-tip={tip} onClick={() => setOpen((v) => !v)}>
@@ -1449,7 +1449,7 @@ function ButtonStyleMenu({ id }: { id: string }) {
               <button
                 key={v}
                 onClick={() => { setCfg(id, { style: v }); setOpen(false); }}
-                className="flex w-full items-center gap-2 rounded px-2 py-1.5 text-left text-[12px] text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]"
+                className="flex w-full items-center gap-2 rounded px-2 py-1.5 text-left text-[12px] text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)]"
               >
                 <span className="flex size-3.5 flex-shrink-0 items-center justify-center">
                   {v === current && <Check size={12} className="text-[color:var(--detail-accent,#3D8BD0)]" />}
@@ -1526,7 +1526,7 @@ function AddItemMenu({ id, type }: { id: string; type: string }) {
               className="mb-2.5 w-full rounded border border-[color:var(--field-border-color,#d1d5db)] px-2 py-1.5 text-[12px] leading-[1.5] text-[color:var(--detail-text,#364658)] focus:border-[color:var(--focus-color,#3D8BD0)] focus:outline-none focus:ring-1 focus:ring-[color:var(--focus-color,#3D8BD0)]"
             />
             <div className="flex justify-end gap-2">
-              <button onClick={() => setOpen(false)} className="inline-flex h-7 items-center rounded border border-[color:var(--default-button-border,#DFE5ED)] px-2.5 text-[12px] font-medium text-[color:var(--default-button-text,#364658)] hover:bg-[color:var(--detail-surface,#F5F7FA)]">Cancel</button>
+              <button onClick={() => setOpen(false)} className="inline-flex h-7 items-center rounded border border-[color:var(--default-button-border,#DFE5ED)] px-2.5 text-[12px] font-medium text-[color:var(--default-button-text,#364658)] hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)]">Cancel</button>
               <button
                 onClick={commit}
                 disabled={!a.trim()}
@@ -1576,7 +1576,7 @@ function CaptionMenu({ id }: { id: string }) {
             <div className="flex justify-end gap-2">
               {/* Clearing is how a caption is REMOVED — an empty value is the absence of one, so a
                   separate delete would be a second control for the same state. */}
-              <button onClick={() => setOpen(false)} className="inline-flex h-7 items-center rounded border border-[color:var(--default-button-border,#DFE5ED)] px-2.5 text-[12px] font-medium text-[color:var(--default-button-text,#364658)] hover:bg-[color:var(--detail-surface,#F5F7FA)]">Cancel</button>
+              <button onClick={() => setOpen(false)} className="inline-flex h-7 items-center rounded border border-[color:var(--default-button-border,#DFE5ED)] px-2.5 text-[12px] font-medium text-[color:var(--default-button-text,#364658)] hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)]">Cancel</button>
               <button
                 onClick={() => { setCfg(id, { caption: v }); setOpen(false); }}
                 className="inline-flex h-7 items-center rounded bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] px-3 text-[12px] font-medium text-[color:var(--on-fill,#fff)] hover:bg-[color:var(--primary-button-hover-bg,#3480c4)] hover:[--on-fill:var(--primary-button-text,#fff)]"
@@ -2825,7 +2825,7 @@ function TextToolbar({ id, editing = false, scope = 'full' }: { id: string; edit
   /* A list opens ABOVE the bar (the bar already sits above the words) unless there is no room there — then below. */
   const [menuUp, setMenuUp] = useState(true);
   const listCls = `absolute left-0 z-[61] rounded-lg border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--dropdown-background,#fff)] py-1 shadow-lg ${menuUp ? 'bottom-full mb-1.5' : 'top-full mt-1.5'}`;
-  const itemCls = (on: boolean) => `flex w-full items-center gap-2 px-3 py-1.5 text-left text-[13px] text-[color:var(--detail-text,#364658)] transition-colors ${on ? 'bg-[color:var(--detail-segment-active-bg,#F1F5F9)] font-medium' : 'hover:bg-[color:var(--detail-surface,#F9FAFB)]'}`;
+  const itemCls = (on: boolean) => `flex w-full items-center gap-2 px-3 py-1.5 text-left text-[13px] text-[color:var(--detail-text,#364658)] transition-colors ${on ? 'bg-[color:var(--detail-segment-active-bg,#F1F5F9)] font-medium' : 'hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)]'}`;
   const toggle = (m: 'style' | 'font' | 'size' | 'align', e?: React.MouseEvent) => {
     if (e) setMenuUp((e.currentTarget as HTMLElement).getBoundingClientRect().top > 310);
     setMenu((cur) => (cur === m ? null : m));
@@ -3354,7 +3354,7 @@ function BannerToolbar() {
                       />
                       <div className="mt-1.5 flex gap-2">
                         <button
-                          className="h-7 flex-1 rounded border border-[color:var(--default-button-border,#DFE5ED)] text-[12px] font-medium text-[color:var(--default-button-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]"
+                          className="h-7 flex-1 rounded border border-[color:var(--default-button-border,#DFE5ED)] text-[12px] font-medium text-[color:var(--default-button-text,#364658)] transition-colors hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)]"
                           onClick={() => fileRef.current?.click()}
                         >Replace image</button>
                         {/* ⚠️ Removing the picture leaves `bgKind` alone: a banner with no image and no
@@ -3467,7 +3467,7 @@ function BannerEdgeMenus() {
                   <p className="mb-1 text-[11px] text-[color:var(--detail-text-muted,#7B8FA5)]">Colour</p>
                   <button ref={swatchRef}
                     onClick={() => setAt(at ? null : swatchRef.current!.getBoundingClientRect())}
-                    className="flex h-8 w-full items-center gap-2 rounded border border-[color:var(--default-button-border,#DFE5ED)] px-2 text-left text-[12px] text-[color:var(--default-button-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]"
+                    className="flex h-8 w-full items-center gap-2 rounded border border-[color:var(--default-button-border,#DFE5ED)] px-2 text-left text-[12px] text-[color:var(--default-button-text,#364658)] transition-colors hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)]"
                   >
                     <span className="size-4 flex-shrink-0 rounded-[3px] border border-[color:var(--detail-border,#CBD5E1)]" style={{ background: color }} />
                     <span className="truncate">{color}</span>
@@ -4928,7 +4928,7 @@ export function DesignQuickSections({ id, part }: { id: string; part?: 'lead' | 
                     <div>
                       <span className="block h-[88px] w-full rounded border border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--detail-surface,#F8FAFC)] bg-cover bg-center" style={{ backgroundImage: `url(${String(hero.bannerImage)})` }} />
                       <div className="mt-2 flex gap-2">
-                        <button className="h-8 flex-1 rounded border border-[color:var(--default-button-border,#DFE5ED)] text-[12px] font-medium text-[color:var(--default-button-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]" onClick={() => fileRef.current?.click()}>Replace image</button>
+                        <button className="h-8 flex-1 rounded border border-[color:var(--default-button-border,#DFE5ED)] text-[12px] font-medium text-[color:var(--default-button-text,#364658)] transition-colors hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)]" onClick={() => fileRef.current?.click()}>Replace image</button>
                         <button className="flex size-8 items-center justify-center rounded border border-[color:var(--default-button-border,#DFE5ED)] text-[#EF4444] transition-colors hover:bg-[color:var(--detail-tag-danger-bg,#FEF3F2)]" title="Remove the image" onClick={() => { set({ bannerImage: '' }); toast.success('Banner image removed'); }}><Trash2 size={14} /></button>
                       </div>
                     </div>

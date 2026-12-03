@@ -4,6 +4,7 @@ import { toast } from 'sonner';
 import { Tooltip, TooltipContent, TooltipTrigger } from './ui/tooltip';
 import { APPLIES_OPTIONS, EVENT_OPTIONS, NO_VALUE } from './formRuleData';
 import type { ActionType, Condition, FormField, FormRule } from './formRuleData';
+import { NoFieldRulesArt } from './FormRuleArt';
 
 /* Two side panels for one Form Builder field (Zeni, 21 Oct 2026):
  *
@@ -117,7 +118,7 @@ function FilterMenu({ filter, setFilter, count }: { filter: Filter; setFilter: (
   return (
     <div className="relative flex-shrink-0">
       <button type="button" onClick={() => setOpen((o) => !o)}
-        className={'inline-flex h-10 items-center gap-1.5 rounded-md border bg-[color:var(--page-background-color,#fff)] px-3 text-[14px] text-[color:var(--default-button-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F9FAFB)] ' + (open || filter !== 'all' ? 'border-[color:var(--detail-accent,#3D8BD0)]' : 'border-[color:var(--default-button-border,#DFE5ED)]')}>
+        className={'inline-flex h-10 items-center gap-1.5 rounded-md border bg-[color:var(--page-background-color,#fff)] px-3 text-[14px] text-[color:var(--default-button-text,#364658)] transition-colors hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] ' + (open || filter !== 'all' ? 'border-[color:var(--detail-accent,#3D8BD0)]' : 'border-[color:var(--default-button-border,#DFE5ED)]')}>
         {FILTERS.find((f) => f.id === filter)!.label} <FilterIcon size={15} className="text-[color:var(--detail-text-secondary,#64748B)]" />
       </button>
       {open && (
@@ -126,7 +127,7 @@ function FilterMenu({ filter, setFilter, count }: { filter: Filter; setFilter: (
           <div className="absolute right-0 top-full z-20 mt-1 w-[180px] rounded-md border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--dropdown-background,#fff)] py-1 shadow-lg">
             {FILTERS.map((f) => (
               <button key={f.id} type="button" disabled={f.id !== 'all' && !count(f.id)} onClick={() => { setFilter(f.id); setOpen(false); }}
-                className="flex w-full items-center justify-between px-3 py-2 text-left text-[13px] text-[color:var(--detail-text,#364658)] hover:bg-[color:var(--detail-surface,#F5F7FA)] disabled:cursor-not-allowed disabled:opacity-40">
+                className="flex w-full items-center justify-between px-3 py-2 text-left text-[13px] text-[color:var(--detail-text,#364658)] hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)] disabled:cursor-not-allowed disabled:opacity-40">
                 <span className={filter === f.id ? 'font-medium text-[color:var(--detail-accent,#3D8BD0)]' : ''}>{f.label}</span>
                 <span className="tabular-nums text-[color:var(--detail-text-faint,#98A2B3)]">{count(f.id)}</span>
               </button>
@@ -294,10 +295,14 @@ function RuleBody({ rule, field, fields }: { rule: FormRule; field: FormField; f
 export function FieldRulesPanel({ field, fields, rules, onClose, onCreate, onReuse }: {
   field: FormField; fields: FormField[]; rules: FormRule[]; onClose: () => void; onCreate?: () => void; onReuse?: (ruleId: string) => void;
 }) {
-  const using = useRulesFor(field, rules);
+  const allUsing = useRulesFor(field, rules);
+  /* "Include disabled rules" (Zeni, 2 Dec 2026, from the product's screen) — on by default. */
+  const [withDisabled, setWithDisabled] = useState(true);
+  const using = withDisabled ? allUsing : allUsing.filter((x) => x.r.enabled);
+  const hiddenDisabled = allUsing.length - using.length;
   const [q, setQ] = useState('');
   const [filter, setFilter] = useState<Filter>('all');
-  const [open, setOpen] = useState<Set<string>>(() => new Set(using[0] ? [using[0].r.id] : []));
+  const [open, setOpen] = useState<Set<string>>(() => new Set(allUsing[0] ? [allUsing[0].r.id] : []));
   const toggle = (id: string) => setOpen((s) => { const n = new Set(s); if (n.has(id)) n.delete(id); else n.add(id); return n; });
   const count = (f: Filter) => (f === 'all' ? using.length : using.filter((x) => x.use === f).length);
   const term = q.trim().toLowerCase();
@@ -312,7 +317,24 @@ export function FieldRulesPanel({ field, fields, rules, onClose, onCreate, onReu
     <Sheet title={`Rules on ${field.label}`} onClose={onClose} sub={`${using.length} rule${using.length === 1 ? '' : 's'} check or change this field.`}>
       {onCreate && <CreateCta onCreate={onCreate} />}
       <div className={onCreate ? 'mt-6' : ''}><Toolbar q={q} setQ={setQ} filter={filter} setFilter={setFilter} count={count} placeholder="Search rules" /></div>
-      {shown.length === 0 && <p className="py-12 text-center text-[13px] text-[color:var(--detail-text-faint,#9CA3AF)]">{using.length ? 'No rules match your search.' : `No rule uses ${field.label} yet.`}</p>}
+      <label className="mt-3 inline-flex cursor-pointer select-none items-center gap-2 text-[13px] text-[color:var(--detail-text,#364658)]">
+        <input type="checkbox" checked={withDisabled} onChange={(e) => setWithDisabled(e.target.checked)}
+          className="size-4 cursor-pointer rounded border-[color:var(--field-border-color,#CBD5E1)] accent-[color:var(--primary-button-bg,#3D8BD0)]" />
+        Include disabled rules
+      </label>
+      {shown.length === 0 && (using.length ? (
+        <p className="py-12 text-center text-[13px] text-[color:var(--detail-text-faint,#9CA3AF)]">No rules match your search.</p>
+      ) : (
+        <div className="flex flex-col items-center px-6 pb-6 pt-14 text-center">
+          <NoFieldRulesArt themed />
+          <p className="mt-5 text-[15px] font-semibold text-[color:var(--page-text-color,#1D2A3E)]">No rules on {field.label}</p>
+          <p className="mt-1.5 max-w-[340px] text-[13px] leading-[1.5] text-[color:var(--detail-text-muted,#7B8FA5)]">
+            {hiddenDisabled
+              ? `${hiddenDisabled} disabled rule${hiddenDisabled === 1 ? ' uses' : 's use'} this field. Tick Include disabled rules to see ${hiddenDisabled === 1 ? 'it' : 'them'}.`
+              : 'No form rule checks or changes this field yet. Rules that use it as a condition or an action will show here.'}
+          </p>
+        </div>
+      ))}
 
       {SECTIONS.map((s) => {
         const list = shown.filter((x) => x.use === s.use);

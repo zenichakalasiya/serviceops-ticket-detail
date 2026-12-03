@@ -10,7 +10,7 @@ import { SplitCta } from './CreateFormKit';
 export type StepState = 'done' | 'error' | 'todo';
 export interface StepItem { title: string; sub: string; state: StepState }
 
-const btn2 = 'h-8 rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-3 text-[12px] font-medium text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F9FAFB)]';
+const btn2 = 'h-8 rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-3 text-[12px] font-medium text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)]';
 const btn1 = 'h-8 rounded bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] px-3 text-[12px] font-medium text-[color:var(--on-fill,#fff)] transition-colors hover:bg-[color:var(--primary-button-hover-bg,#3478B5)] hover:[--on-fill:var(--primary-button-text,#fff)]';
 
 function Badge({ n, state, current }: { n: number; state: StepState; current: boolean }) {
@@ -61,8 +61,8 @@ export function SteppedPageShell({ title, onBack, error, secondary, final, split
         <h1 className="truncate text-[16px] font-medium text-[color:var(--detail-text,#364658)]">{title}</h1>
         <div className="ml-auto flex flex-shrink-0 items-center gap-2.5">
           {error && <span className="text-[12px] text-[color:var(--red-50,#F25C4E)]">{error}</span>}
-          <button type="button" onClick={onBack} className="rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-3 py-1.5 text-[12px] font-medium text-[color:var(--detail-text-muted,#7B8FA5)] transition-colors hover:bg-[color:var(--detail-surface,#F9FAFB)] hover:text-[color:var(--detail-text,#364658)]">Cancel</button>
-          {secondary && !split && !secondaryBeside && <button type="button" onClick={secondary.onClick} className="rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-3 py-1.5 text-[12px] font-medium text-[color:var(--default-button-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F9FAFB)]">{secondary.label}</button>}
+          <button type="button" onClick={onBack} className="rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-3 py-1.5 text-[12px] font-medium text-[color:var(--detail-text-muted,#7B8FA5)] transition-colors hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] hover:text-[color:var(--detail-text,#364658)]">Cancel</button>
+          {secondary && !split && !secondaryBeside && <button type="button" onClick={secondary.onClick} className="rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-3 py-1.5 text-[12px] font-medium text-[color:var(--default-button-text,#364658)] transition-colors hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)]">{secondary.label}</button>}
         </div>
       </div>
       <div className="flex min-h-0 flex-1">
@@ -76,7 +76,7 @@ export function SteppedPageShell({ title, onBack, error, secondary, final, split
                 <li key={s.title} className="relative">
                   {i < steps.length - 1 && <span className={'absolute bottom-[-8px] left-[23px] top-[38px] w-px ' + (s.state === 'done' ? 'bg-[color:var(--green-30,#86CFA0)]' : 'bg-[color:var(--neutral-lighter,#E2E8F0)]')} />}
                   <button type="button" onClick={() => onStep(i)} aria-current={on ? 'step' : undefined}
-                    className={'relative flex w-full items-start gap-2.5 rounded-lg px-3 py-2.5 text-left transition-colors ' + (on ? 'bg-[color:var(--detail-pill-bg,#EBF5FF)]' : 'hover:bg-[color:var(--detail-surface,#F7F9FC)]')}>
+                    className={'relative flex w-full items-start gap-2.5 rounded-lg px-3 py-2.5 text-left transition-colors ' + (on ? 'bg-[color:var(--detail-pill-bg,#EBF5FF)]' : 'hover:bg-[color:var(--dropdown-hover-background,#F7F9FC)]')}>
                     <Badge n={i + 1} state={s.state} current={on} />
                     <span className="min-w-0 flex-1">
                       <span className={'block text-[13px] ' + (on ? 'font-semibold text-[color:var(--page-text-color,#1D2A3E)]' : 'font-medium text-[color:var(--detail-text,#364658)]')}>{s.title}</span>
@@ -133,7 +133,7 @@ export function SteppedDrawerShell({ title, onBack, error, secondary, final, spl
                 return (
                   <div key={s.title} className="flex min-w-0 items-center gap-2">
                     <button type="button" onClick={() => onStep(i)} aria-current={on ? 'step' : undefined}
-                      className={'flex items-center gap-2 rounded-full py-1 pl-1 pr-3 transition-colors ' + (on ? 'bg-[color:var(--detail-pill-bg,#EBF5FF)]' : 'hover:bg-[color:var(--detail-surface,#F7F9FC)]')}>
+                      className={'flex items-center gap-2 rounded-full py-1 pl-1 pr-3 transition-colors ' + (on ? 'bg-[color:var(--detail-pill-bg,#EBF5FF)]' : 'hover:bg-[color:var(--dropdown-hover-background,#F7F9FC)]')}>
                       <Badge n={i + 1} state={s.state} current={on} />
                       <span className={'whitespace-nowrap text-[13px] ' + (on ? 'font-semibold text-[color:var(--page-text-color,#1D2A3E)]' : 'font-medium text-[color:var(--detail-text-secondary,#475569)]')}>{s.title}</span>
                     </button>

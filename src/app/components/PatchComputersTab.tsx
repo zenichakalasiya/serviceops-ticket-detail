@@ -291,7 +291,7 @@ export function PatchComputersTab({ computers, setComputers, onInstall, hideBuck
         <div className="relative flex-shrink-0">
           <button
             onClick={() => setShowOffice((v) => !v)}
-            className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded border text-[13px] font-medium transition-colors ${office !== ALL_ENDPOINTS ? 'bg-[color:var(--detail-pill-bg,#EBF5FF)] border-[color:var(--detail-accent,#3D8BD0)] text-[color:var(--detail-accent,#3D8BD0)]' : 'bg-[color:var(--page-background-color,#fff)] border-[color:var(--default-button-border,#DFE5ED)] text-[color:var(--default-button-text,#364658)] hover:bg-[color:var(--detail-surface,#F5F7FA)] hover:border-[color:var(--detail-accent,#3D8BD0)]'}`}
+            className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded border text-[13px] font-medium transition-colors ${office !== ALL_ENDPOINTS ? 'bg-[color:var(--detail-pill-bg,#EBF5FF)] border-[color:var(--detail-accent,#3D8BD0)] text-[color:var(--detail-accent,#3D8BD0)]' : 'bg-[color:var(--page-background-color,#fff)] border-[color:var(--default-button-border,#DFE5ED)] text-[color:var(--default-button-text,#364658)] hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)] hover:border-[color:var(--detail-accent,#3D8BD0)]'}`}
           >
             <Building2 size={14} className={office !== ALL_ENDPOINTS ? 'text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text-muted,#7B8FA5)]'} />
             {office}
@@ -322,7 +322,7 @@ export function PatchComputersTab({ computers, setComputers, onInstall, hideBuck
                     <button
                       key={o}
                       onClick={() => { setOffice(o); closeOfficeMenu(); setSelected(new Set()); }}
-                      className={`w-full px-4 py-2 text-[13px] text-left transition-colors flex items-center justify-between gap-2 ${office === o ? 'bg-[color:var(--detail-segment-active-bg,#F1F5F9)] text-[color:var(--detail-text,#364658)]' : 'text-[color:var(--detail-text,#364658)] hover:bg-[color:var(--detail-surface,#F9FAFB)]'}`}
+                      className={`w-full px-4 py-2 text-[13px] text-left transition-colors flex items-center justify-between gap-2 ${office === o ? 'bg-[color:var(--detail-segment-active-bg,#F1F5F9)] text-[color:var(--detail-text,#364658)]' : 'text-[color:var(--detail-text,#364658)] hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)]'}`}
                     >
                       <span className="truncate">{o}</span>
                       {office === o && <Check size={15} className="text-[color:var(--detail-accent,#3D8BD0)] flex-shrink-0" />}
@@ -348,7 +348,7 @@ export function PatchComputersTab({ computers, setComputers, onInstall, hideBuck
             <button
               key={b}
               onClick={() => setBucket(b)}
-              className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded border text-[13px] font-medium transition-colors ${bucket === b ? 'bg-[color:var(--detail-pill-bg,#EBF5FF)] border-[color:var(--detail-accent,#3D8BD0)] text-[color:var(--detail-accent,#3D8BD0)]' : 'bg-[color:var(--page-background-color,#fff)] border-[color:var(--default-button-border,#DFE5ED)] text-[color:var(--default-button-text,#364658)] hover:bg-[color:var(--detail-surface,#F5F7FA)] hover:border-[color:var(--detail-accent,#3D8BD0)]'}`}
+              className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded border text-[13px] font-medium transition-colors ${bucket === b ? 'bg-[color:var(--detail-pill-bg,#EBF5FF)] border-[color:var(--detail-accent,#3D8BD0)] text-[color:var(--detail-accent,#3D8BD0)]' : 'bg-[color:var(--page-background-color,#fff)] border-[color:var(--default-button-border,#DFE5ED)] text-[color:var(--default-button-text,#364658)] hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)] hover:border-[color:var(--detail-accent,#3D8BD0)]'}`}
             >
               {b}
               <span className={`inline-flex items-center justify-center min-w-[18px] h-[18px] px-1 rounded-full text-[11px] font-semibold ${bucket === b ? 'bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] text-[color:var(--on-fill,#fff)]' : 'bg-[color:var(--detail-segment-active-bg,#EEF2F6)] text-[color:var(--detail-text-secondary,#64748B)]'}`}>
@@ -415,7 +415,7 @@ export function PatchComputersTab({ computers, setComputers, onInstall, hideBuck
           <div className="relative">
             <button
               onClick={() => setShowMore((v) => !v)}
-              className={`inline-flex h-8 items-center gap-1.5 rounded border bg-[color:var(--page-background-color,#fff)] px-3 text-[13px] font-medium text-[color:var(--default-button-text,#364658)] transition-colors ${showMore ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--detail-surface,#F8FAFC)]' : 'border-[color:var(--default-button-border,#DFE5ED)] hover:bg-[color:var(--detail-surface,#F5F7FA)]'}`}
+              className={`inline-flex h-8 items-center gap-1.5 rounded border bg-[color:var(--page-background-color,#fff)] px-3 text-[13px] font-medium text-[color:var(--default-button-text,#364658)] transition-colors ${showMore ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--detail-surface,#F8FAFC)]' : 'border-[color:var(--default-button-border,#DFE5ED)] hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)]'}`}
             >
               Take Action <ChevronDown size={14} className={`text-[color:var(--detail-text-muted,#7B8FA5)] transition-transform ${showMore ? 'rotate-180' : ''}`} />
             </button>
@@ -428,7 +428,7 @@ export function PatchComputersTab({ computers, setComputers, onInstall, hideBuck
                       {a.tone === 'danger' && <div className="my-1 border-t border-[color:var(--detail-border-soft,#F0F2F5)]" />}
                       <button
                         onClick={() => { a.run(); setShowMore(false); }}
-                        className={`w-full px-4 py-2 text-[13px] text-left transition-colors flex items-center gap-2.5 ${a.tone === 'danger' ? 'text-[color:var(--detail-tag-danger-text,#DC2626)] hover:bg-[color:var(--detail-tag-danger-bg,#FEF3F2)]' : 'text-[color:var(--detail-text,#364658)] hover:bg-[color:var(--detail-surface,#F9FAFB)]'}`}
+                        className={`w-full px-4 py-2 text-[13px] text-left transition-colors flex items-center gap-2.5 ${a.tone === 'danger' ? 'text-[color:var(--detail-tag-danger-text,#DC2626)] hover:bg-[color:var(--detail-tag-danger-bg,#FEF3F2)]' : 'text-[color:var(--detail-text,#364658)] hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)]'}`}
                       >
                         <span className={`flex-shrink-0 ${a.tone === 'danger' ? 'text-[color:var(--detail-tag-danger-text,#DC2626)]' : 'text-[color:var(--detail-text-secondary,#6B7280)]'}`}><a.icon size={15} /></span>
                         <span className="flex-1">{a.label}</span>
@@ -553,7 +553,7 @@ export function PatchComputersTab({ computers, setComputers, onInstall, hideBuck
             {pageRows.length === 0 ? (
               <tr><td colSpan={(slimColumns ? 8 : packageColumns ? 12 : hideActions ? 13 : 14) - (hideBulkSelect ? 1 : 0)} className="px-4 py-12 text-center text-[13px] text-[color:var(--detail-text-faint,#9CA3AF)]">No {bucket.toLowerCase()} endpoints found.</td></tr>
             ) : pageRows.map((c) => (
-              <tr key={c.id} className="hover:bg-[color:var(--detail-surface,#f9fafb)] transition-colors">
+              <tr key={c.id} className="hover:bg-[color:var(--dropdown-hover-background,#f9fafb)] transition-colors">
                 {!hideBulkSelect && (
                   <td className="px-4 py-3">
                     <input

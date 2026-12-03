@@ -174,7 +174,7 @@ export function RequesterProfilePanel({ isOpen, onClose, requesterName, role = '
               <button
                 key={t.id}
                 onClick={() => setTab(t.id)}
-                className={`px-2 py-3 text-[14px] font-medium whitespace-nowrap flex items-center gap-1.5 border-b-2 transition-colors ${tab === t.id ? 'text-[color:var(--tab-active-color,#3D8BD0)] border-[color:var(--tab-active-color,#3D8BD0)]' : 'text-[color:var(--tab-inactive-color,#6b7280)] border-transparent hover:bg-[color:var(--detail-surface,#F5F7FA)] hover:text-[color:var(--detail-text,#364658)] hover:border-[color:var(--default-button-border,#CBD5E1)]'}`}
+                className={`px-2 py-3 text-[14px] font-medium whitespace-nowrap flex items-center gap-1.5 border-b-2 transition-colors ${tab === t.id ? 'text-[color:var(--tab-active-color,#3D8BD0)] border-[color:var(--tab-active-color,#3D8BD0)]' : 'text-[color:var(--tab-inactive-color,#6b7280)] border-transparent hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)] hover:text-[color:var(--detail-text,#364658)] hover:border-[color:var(--default-button-border,#CBD5E1)]'}`}
               >
                 {t.label}
               </button>

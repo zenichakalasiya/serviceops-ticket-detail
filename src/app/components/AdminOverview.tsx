@@ -38,7 +38,7 @@ export function AdminOverview({ openKeys, onToggle, query, onQuery, registerSect
   const hits = sections.reduce((n, s) => n + s.visibleCards.length, 0);
 
   return (
-    <div className="min-h-0 flex-1 overflow-y-auto bg-[color:var(--detail-surface,#F7F9FC)]">
+    <div className="min-h-0 flex-1 overflow-y-auto bg-[color:var(--page-background-color,#F7F9FC)]">
       <div className="mx-auto max-w-[1400px] px-4 py-6">
         {/* Page head */}
         <div className="flex flex-wrap items-start justify-between gap-4">
@@ -93,7 +93,7 @@ export function AdminOverview({ openKeys, onToggle, query, onQuery, registerSect
               >
                 <button
                   onClick={() => onToggle(s.key)}
-                  className="flex w-full items-center gap-3 px-4 py-3.5 text-left transition-colors hover:bg-[color:var(--detail-surface,#F9FAFB)]"
+                  className="flex w-full items-center gap-3 px-4 py-3.5 text-left transition-colors hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)]"
                 >
                   <span className="flex size-9 flex-shrink-0 items-center justify-center rounded-lg bg-[color:var(--detail-segment-active-bg,#F1F5F9)] text-[color:var(--detail-text,#364658)]">
                     <SectionIcon size={18} />

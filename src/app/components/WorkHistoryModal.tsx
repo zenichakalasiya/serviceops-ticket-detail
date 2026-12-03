@@ -87,7 +87,7 @@ export function WorkHistoryModal({ isOpen, onClose, logs, onDelete, onEdit }: Wo
               </thead>
               <tbody>
                 {logs.map((log) => (
-                  <tr key={log.id} className="border-b border-[color:var(--detail-border-soft,#F3F4F6)] hover:bg-[color:var(--detail-surface,#F9FAFB)] transition-colors">
+                  <tr key={log.id} className="border-b border-[color:var(--detail-border-soft,#F3F4F6)] hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] transition-colors">
                     <td className="py-3 pr-4 whitespace-nowrap">
                       <div className="flex items-center gap-2">
                         <span

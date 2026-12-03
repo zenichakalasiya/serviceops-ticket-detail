@@ -281,7 +281,7 @@ export function BomComponentsPanel({
                 className={`flex items-center gap-1.5 border-b-2 px-2 py-3 text-[13px] transition-colors ${
                   on
                     ? 'border-[color:var(--detail-accent,#3D8BD0)] font-medium text-[color:var(--detail-accent,#3D8BD0)]'
-                    : 'border-transparent text-[color:var(--detail-text-secondary,#64748B)] hover:border-[color:var(--default-button-border,#CBD5E1)] hover:bg-[color:var(--detail-surface,#F9FAFB)]'
+                    : 'border-transparent text-[color:var(--detail-text-secondary,#64748B)] hover:border-[color:var(--default-button-border,#CBD5E1)] hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)]'
                 }`}
               >
                 {t === 'CVEs' && <ShieldAlert size={13} className={risk ? 'text-[color:var(--detail-tag-danger-text,#DC2626)]' : 'text-[color:var(--detail-text-faint,#9CA3AF)]'} />}
@@ -341,7 +341,7 @@ export function BomComponentsPanel({
                           <button
                             key={f}
                             onClick={() => setBuilder({ field: f })}
-                            className="flex w-full items-center justify-between gap-2 px-3 py-2 text-left text-[13px] text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F9FAFB)]"
+                            className="flex w-full items-center justify-between gap-2 px-3 py-2 text-left text-[13px] text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)]"
                           >
                             {f}<ChevronRight size={14} className="text-[color:var(--detail-text-faint,#9CA3AF)]" />
                           </button>
@@ -357,7 +357,7 @@ export function BomComponentsPanel({
                         <button
                           key={op}
                           onClick={() => { setBuilder({ ...builder, op }); setValueQuery(''); setTimeout(() => valueInputRef.current?.focus(), 0); }}
-                          className="flex w-full items-center justify-between gap-2 px-3 py-2 text-left text-[13px] text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F9FAFB)]"
+                          className="flex w-full items-center justify-between gap-2 px-3 py-2 text-left text-[13px] text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)]"
                         >
                           {op}<ChevronRight size={14} className="text-[color:var(--detail-text-faint,#9CA3AF)]" />
                         </button>
@@ -387,7 +387,7 @@ export function BomComponentsPanel({
                               <button
                                 key={v}
                                 onClick={() => addCondition(v)}
-                                className="flex w-full items-center justify-between gap-2 px-3 py-2 text-left text-[13px] text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F9FAFB)]"
+                                className="flex w-full items-center justify-between gap-2 px-3 py-2 text-left text-[13px] text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)]"
                               >
                                 <span className="truncate">{v}</span>
                                 <Check size={14} className="flex-shrink-0 text-transparent" />
@@ -408,12 +408,12 @@ export function BomComponentsPanel({
           {conditions.length > 0 && (
             <button
               onClick={() => setConditions([])}
-              className="inline-flex h-8 flex-shrink-0 items-center gap-1.5 rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-2.5 text-[13px] font-medium text-[color:var(--default-button-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]"
+              className="inline-flex h-8 flex-shrink-0 items-center gap-1.5 rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-2.5 text-[13px] font-medium text-[color:var(--default-button-text,#364658)] transition-colors hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)]"
             >
               <Filter size={14} className="text-[color:var(--detail-text-muted,#7B8FA5)]" /> Clear all
             </button>
           )}
-          <button className="flex size-8 flex-shrink-0 items-center justify-center rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text-muted,#7B8FA5)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)] hover:text-[color:var(--detail-text,#364658)]" title="Columns">
+          <button className="flex size-8 flex-shrink-0 items-center justify-center rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text-muted,#7B8FA5)] transition-colors hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)] hover:text-[color:var(--detail-text,#364658)]" title="Columns">
             <Columns3 size={16} />
           </button>
           {/* Export sits with the controls that decide WHAT gets exported — the tab, the search
@@ -466,7 +466,7 @@ export function BomComponentsPanel({
               {pageRows.length === 0 ? (
                 <tr><td colSpan={headers.length + 1} className="px-4 py-12 text-center text-[13px] text-[color:var(--detail-text-faint,#9CA3AF)]">No {noun} match your filters.</td></tr>
               ) : pageRows.map((r) => (
-                <tr key={r.id} className="transition-colors hover:bg-[color:var(--detail-surface,#f9fafb)]">
+                <tr key={r.id} className="transition-colors hover:bg-[color:var(--dropdown-hover-background,#f9fafb)]">
                   <td className="px-4 py-3">
                     <input
                       type="checkbox"

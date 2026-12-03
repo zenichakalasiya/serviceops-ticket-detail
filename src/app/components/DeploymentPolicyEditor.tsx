@@ -173,7 +173,7 @@ function MessageDialog({ label, title, message, vars, onClose, onSave }: { label
           </div>
         </div>
         <div className="flex justify-end gap-2 border-t border-[color:var(--detail-border-soft,#EEF2F6)] px-5 py-3">
-          <button type="button" onClick={onClose} className="h-8 rounded border border-[color:var(--default-button-border,#DFE5ED)] px-3 text-[12px] font-medium text-[color:var(--default-button-text,#364658)] hover:bg-[color:var(--detail-surface,#F9FAFB)]">Cancel</button>
+          <button type="button" onClick={onClose} className="h-8 rounded border border-[color:var(--default-button-border,#DFE5ED)] px-3 text-[12px] font-medium text-[color:var(--default-button-text,#364658)] hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)]">Cancel</button>
           <button type="button" disabled={!t.trim() || !m.trim()} onClick={() => onSave(t, m)} className="h-8 rounded bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] px-3 text-[12px] font-medium text-[color:var(--on-fill,#fff)] hover:bg-[color:var(--primary-button-hover-bg,#3478B5)] hover:[--on-fill:var(--primary-button-text,#fff)] disabled:opacity-50">Save message</button>
         </div>
       </div>
@@ -351,7 +351,7 @@ function Scripts({ list, onChange, kind, error }: { list: ScriptRow[]; onChange:
               <span className="inline-flex min-w-0 items-center gap-1.5 rounded bg-[color:var(--detail-surface,#F9FAFB)] px-2 py-1 text-[12px] text-[color:var(--detail-text,#364658)]"><FileCode2 size={13} className="text-[color:var(--detail-text-muted,#7B8FA5)]" /><span className="truncate">{s.file}</span>
                 <button type="button" title="Remove file" onClick={() => upd(s.id, { file: '' })} className="text-[color:var(--detail-text-faint,#9CA3AF)] hover:text-[color:var(--red-60,#EF4444)]"><X size={12} /></button></span>
             ) : (
-              <label className="inline-flex h-7 cursor-pointer items-center gap-1.5 rounded border border-[color:var(--detail-border,#DFE5ED)] px-2.5 text-[12px] font-medium text-[color:var(--detail-text,#364658)] hover:bg-[color:var(--detail-surface,#F9FAFB)]">
+              <label className="inline-flex h-7 cursor-pointer items-center gap-1.5 rounded border border-[color:var(--detail-border,#DFE5ED)] px-2.5 text-[12px] font-medium text-[color:var(--detail-text,#364658)] hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)]">
                 <Upload size={13} />Attach file
                 <input type="file" hidden accept=".ps1,.bat,.cmd,.vbs,.sh,.exe,.msi" onChange={(e) => e.target.files?.[0] && upd(s.id, { file: e.target.files[0].name })} />
               </label>
@@ -720,7 +720,7 @@ export function DeploymentPolicyEditor({ policy, onClose, onSaved }: { policy?: 
           <div className="mt-4 grid grid-cols-2 gap-3">
             {PRESETS.map((pr) => (
               <button key={pr.id} type="button" onClick={() => { setPolicy({ ...blankPolicy(), ...pr.build(), name: pr.name, desc: pr.for }); setPreset(pr.id); }}
-                className="group rounded-lg border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] p-4 text-left transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)] hover:bg-[color:var(--detail-surface,#F7FBFF)]">
+                className="group rounded-lg border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] p-4 text-left transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)] hover:bg-[color:var(--dropdown-hover-background,#F7FBFF)]">
                 <div className="flex items-start gap-2.5">
                   <span className="flex size-7 flex-shrink-0 items-center justify-center rounded bg-[color:var(--detail-pill-bg,#EBF5FF)] text-[color:var(--detail-accent,#3D8BD0)]"><Sparkles size={14} /></span>
                   <div className="min-w-0">
@@ -834,7 +834,7 @@ function SummaryRows({ p, set, err, tried, errs, presetName, onChangePreset }: {
             const bad = tried && r.bad;
             return (
               <div key={r.id} data-row={r.id} className="scroll-mt-4">
-                <button type="button" onClick={() => setOpen(on ? null : r.id)} aria-expanded={on} className={'flex w-full items-start gap-3 px-4 py-3 text-left transition-colors ' + (on ? 'bg-[color:var(--detail-surface,#F7F9FC)]' : 'hover:bg-[color:var(--detail-surface,#F9FAFB)]')}>
+                <button type="button" onClick={() => setOpen(on ? null : r.id)} aria-expanded={on} className={'flex w-full items-start gap-3 px-4 py-3 text-left transition-colors ' + (on ? 'bg-[color:var(--detail-surface,#F7F9FC)]' : 'hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)]')}>
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-2 text-[13px] font-semibold text-[color:var(--page-text-color,#1D2A3E)]">{r.title}{bad && <span className="rounded-sm bg-[color:var(--detail-tag-danger-bg,#FEF3F2)] px-1.5 text-[11px] font-medium text-[color:var(--detail-tag-danger-text,#D92D20)]">Needs attention</span>}</div>
                     {!on && <div className="mt-0.5 text-[12.5px] text-[color:var(--detail-text-secondary,#64748B)]">{r.summary}</div>}

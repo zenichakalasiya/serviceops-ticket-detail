@@ -62,7 +62,7 @@ export function CreateMenuButton() {
                   setOpen(false);
                   openCreatePage(item.open(parseHash(window.location.hash).page));
                 }}
-                className="flex w-full items-center gap-2.5 px-3 py-2 text-left text-[13px] text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F9FAFB)] disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-transparent"
+                className="flex w-full items-center gap-2.5 px-3 py-2 text-left text-[13px] text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-transparent"
               >
                 <span className="flex size-4 flex-shrink-0 items-center justify-center text-[color:var(--detail-text-muted,#7B8FA5)]">{ICONS[item.icon]}</span>
                 {item.label}

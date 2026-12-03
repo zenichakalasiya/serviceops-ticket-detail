@@ -433,7 +433,7 @@ export function AssetValueDisplay({ field, state }: { field: string; state: Asse
 }
 
 const menuClass = 'app-menu absolute top-full right-0 mt-1 w-full min-w-[260px] bg-[color:var(--dropdown-background,#fff)] rounded-lg shadow-lg border border-[color:var(--detail-border,#DFE5ED)] py-2 z-50';
-const optionClass = 'w-full flex items-center justify-between px-4 py-2.5 hover:bg-[color:var(--detail-surface,#F9FAFB)] text-left transition-colors';
+const optionClass = 'w-full flex items-center justify-between px-4 py-2.5 hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] text-left transition-colors';
 const triggerClass = 'w-full pr-8 py-2 text-[13px] text-[color:var(--detail-text,#364658)] bg-transparent border-none rounded-md cursor-pointer hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)] focus:outline-none focus:bg-[color:var(--detail-segment-active-bg,#F3F4F6)] transition-colors text-left truncate';
 
 const SearchBox = ({ value, onChange }: { value: string; onChange: (v: string) => void }) => (
@@ -1019,7 +1019,7 @@ export function AssetFields({ state, pinnedFields, togglePinField, propertiesSea
                     </div>
                     <div className="max-h-[300px] overflow-y-auto">
                       <button
-                        className="w-full flex items-center justify-between px-4 py-2.5 hover:bg-[color:var(--detail-surface,#F9FAFB)] text-left transition-colors"
+                        className="w-full flex items-center justify-between px-4 py-2.5 hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] text-left transition-colors"
                         onClick={() => { onTaskValueChange?.('Assignee', 'Unassigned'); setOpen(null); setOwnerSearch(''); }}
                       >
                         <span className="flex items-center gap-3 min-w-0">
@@ -1123,7 +1123,7 @@ export function AssetFields({ state, pinnedFields, togglePinField, propertiesSea
                 type="text"
                 value={f.value}
                 onChange={(e) => onTaskValueChange?.(f.label, e.target.value)}
-                className="w-full px-3 py-2 text-[13px] text-[color:var(--detail-text,#364658)] bg-transparent rounded hover:bg-[color:var(--detail-surface,#F5F7FA)] focus:outline-none focus:ring-2 focus:ring-[color:var(--focus-color,#3D8BD0)] focus:bg-[color:var(--page-background-color,#fff)] transition-colors"
+                className="w-full px-3 py-2 text-[13px] text-[color:var(--detail-text,#364658)] bg-transparent rounded hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)] focus:outline-none focus:ring-2 focus:ring-[color:var(--focus-color,#3D8BD0)] focus:bg-[color:var(--page-background-color,#fff)] transition-colors"
               />
             </div>
           </div>
@@ -1331,7 +1331,7 @@ export function AssetFields({ state, pinnedFields, togglePinField, propertiesSea
                     </div>
                     <div className="max-h-[300px] overflow-y-auto">
                       <button
-                        className="w-full flex items-center justify-between px-4 py-2.5 hover:bg-[color:var(--detail-surface,#F9FAFB)] text-left transition-colors"
+                        className="w-full flex items-center justify-between px-4 py-2.5 hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] text-left transition-colors"
                         onClick={() => { setOwner(null); setOpen(null); setOwnerSearch(''); }}
                       >
                         <span className="flex items-center gap-3 min-w-0">
@@ -1525,7 +1525,7 @@ export function AssetFields({ state, pinnedFields, togglePinField, propertiesSea
                     </div>
                     <div className="max-h-[300px] overflow-y-auto">
                       <button
-                        className="w-full flex items-center justify-between px-4 py-2.5 hover:bg-[color:var(--detail-surface,#F9FAFB)] text-left transition-colors"
+                        className="w-full flex items-center justify-between px-4 py-2.5 hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] text-left transition-colors"
                         onClick={() => { setOwner(null); setOpen(null); setOwnerSearch(''); }}
                       >
                         <span className="flex items-center gap-3 min-w-0">
@@ -1612,7 +1612,7 @@ export function AssetFields({ state, pinnedFields, togglePinField, propertiesSea
                   : TYPE_TREE.map((g) => (
                       <div key={g.label}>
                         <button
-                          className="w-full flex items-center gap-2 px-3 py-2 hover:bg-[color:var(--detail-surface,#F9FAFB)] text-left transition-colors"
+                          className="w-full flex items-center gap-2 px-3 py-2 hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] text-left transition-colors"
                           onClick={() => setExpanded((s) => { const n = new Set(s); n.has(g.label) ? n.delete(g.label) : n.add(g.label); return n; })}
                         >
                           {expanded.has(g.label) ? <ChevronDown size={14} className="text-[color:var(--detail-text-muted,#7B8FA5)] flex-shrink-0" /> : <ChevronRight size={14} className="text-[color:var(--detail-text-muted,#7B8FA5)] flex-shrink-0" />}
@@ -1766,7 +1766,7 @@ export function AssetFields({ state, pinnedFields, togglePinField, propertiesSea
               </div>
               <div className="max-h-[300px] overflow-y-auto">
                 <button
-                  className="w-full flex items-center justify-between px-4 py-2.5 hover:bg-[color:var(--detail-surface,#F9FAFB)] text-left transition-colors"
+                  className="w-full flex items-center justify-between px-4 py-2.5 hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] text-left transition-colors"
                   onClick={() => { setManagedBy({ name: 'Unassigned' }); setOpen(null); setManagerSearch(''); }}
                 >
                   <span className="flex items-center gap-3 min-w-0">

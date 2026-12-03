@@ -136,14 +136,14 @@ export function ResolutionTabContent({
             <div className="flex items-center justify-center gap-3">
               <button 
                 onClick={() => setHasDiagnosis(true)}
-                className="px-4 py-2.5 bg-[color:var(--page-background-color,#fff)] border border-[color:var(--default-button-border,#DFE5ED)] text-[color:var(--default-button-text,#364658)] text-sm font-medium rounded hover:bg-[color:var(--detail-surface,#F5F7FA)] hover:border-[color:var(--detail-accent,#3D8BD0)] transition-colors flex items-center gap-2"
+                className="px-4 py-2.5 bg-[color:var(--page-background-color,#fff)] border border-[color:var(--default-button-border,#DFE5ED)] text-[color:var(--default-button-text,#364658)] text-sm font-medium rounded hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)] hover:border-[color:var(--detail-accent,#3D8BD0)] transition-colors flex items-center gap-2"
               >
                 <Stethoscope className="size-4" />
                 Add Diagnosis
               </button>
               <button 
                 onClick={() => setHasSolution(true)}
-                className="px-4 py-2.5 bg-[color:var(--page-background-color,#fff)] border border-[color:var(--default-button-border,#DFE5ED)] text-[color:var(--default-button-text,#364658)] text-sm font-medium rounded hover:bg-[color:var(--detail-surface,#F5F7FA)] hover:border-[color:var(--detail-accent,#3D8BD0)] transition-colors flex items-center gap-2"
+                className="px-4 py-2.5 bg-[color:var(--page-background-color,#fff)] border border-[color:var(--default-button-border,#DFE5ED)] text-[color:var(--default-button-text,#364658)] text-sm font-medium rounded hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)] hover:border-[color:var(--detail-accent,#3D8BD0)] transition-colors flex items-center gap-2"
               >
                 <Lightbulb className="size-4" />
                 Add Solution
@@ -208,7 +208,7 @@ export function ResolutionTabContent({
                             </div>
                             
                             <button 
-                              className="w-full flex items-center gap-2 px-3 py-2 hover:bg-[color:var(--detail-surface,#F9FAFB)] transition-colors text-left"
+                              className="w-full flex items-center gap-2 px-3 py-2 hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] transition-colors text-left"
                               onClick={() => setShowAIAssistMenuDiagnosis(false)}
                             >
                               <RefreshCw size={14} className="text-[color:var(--detail-text,#364658)]" />
@@ -216,7 +216,7 @@ export function ResolutionTabContent({
                             </button>
                             
                             <button 
-                              className="w-full flex items-center gap-2 px-3 py-2 hover:bg-[color:var(--detail-surface,#F9FAFB)] transition-colors text-left"
+                              className="w-full flex items-center gap-2 px-3 py-2 hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] transition-colors text-left"
                               onClick={() => setShowAIAssistMenuDiagnosis(false)}
                             >
                               <TextCursorInput size={14} className="text-[color:var(--detail-text,#364658)]" />
@@ -224,7 +224,7 @@ export function ResolutionTabContent({
                             </button>
                             
                             <button 
-                              className="w-full flex items-center gap-2 px-3 py-2 hover:bg-[color:var(--detail-surface,#F9FAFB)] transition-colors text-left"
+                              className="w-full flex items-center gap-2 px-3 py-2 hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] transition-colors text-left"
                               onClick={() => setShowAIAssistMenuDiagnosis(false)}
                             >
                               <Minimize2 size={14} className="text-[color:var(--detail-text,#364658)]" />
@@ -233,7 +233,7 @@ export function ResolutionTabContent({
                             
                             <div className="relative">
                               <button 
-                                className="w-full flex items-center gap-2 px-3 py-2 hover:bg-[color:var(--detail-surface,#F9FAFB)] transition-colors text-left justify-between"
+                                className="w-full flex items-center gap-2 px-3 py-2 hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] transition-colors text-left justify-between"
                                 onClick={() => setShowToneSubmenuDiagnosis(!showToneSubmenuDiagnosis)}
                               >
                                 <div className="flex items-center gap-2">
@@ -248,7 +248,7 @@ export function ResolutionTabContent({
                                 <div className="absolute left-full bottom-0 ml-1 w-[160px] bg-[color:var(--dropdown-background,#fff)] border border-[color:var(--detail-border,#DFE5ED)] rounded-lg shadow-lg z-50">
                                   <div className="py-2">
                                     <button 
-                                      className="w-full flex items-center gap-2 px-3 py-2 hover:bg-[color:var(--detail-surface,#F9FAFB)] transition-colors text-left"
+                                      className="w-full flex items-center gap-2 px-3 py-2 hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] transition-colors text-left"
                                       onClick={() => {
                                         setShowToneSubmenuDiagnosis(false);
                                         setShowAIAssistMenuDiagnosis(false);
@@ -259,7 +259,7 @@ export function ResolutionTabContent({
                                     </button>
                                     
                                     <button 
-                                      className="w-full flex items-center gap-2 px-3 py-2 hover:bg-[color:var(--detail-surface,#F9FAFB)] transition-colors text-left"
+                                      className="w-full flex items-center gap-2 px-3 py-2 hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] transition-colors text-left"
                                       onClick={() => {
                                         setShowToneSubmenuDiagnosis(false);
                                         setShowAIAssistMenuDiagnosis(false);
@@ -270,7 +270,7 @@ export function ResolutionTabContent({
                                     </button>
                                     
                                     <button 
-                                      className="w-full flex items-center gap-2 px-3 py-2 hover:bg-[color:var(--detail-surface,#F9FAFB)] transition-colors text-left"
+                                      className="w-full flex items-center gap-2 px-3 py-2 hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] transition-colors text-left"
                                       onClick={() => {
                                         setShowToneSubmenuDiagnosis(false);
                                         setShowAIAssistMenuDiagnosis(false);
@@ -281,7 +281,7 @@ export function ResolutionTabContent({
                                     </button>
                                     
                                     <button 
-                                      className="w-full flex items-center gap-2 px-3 py-2 hover:bg-[color:var(--detail-surface,#F9FAFB)] transition-colors text-left"
+                                      className="w-full flex items-center gap-2 px-3 py-2 hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] transition-colors text-left"
                                       onClick={() => {
                                         setShowToneSubmenuDiagnosis(false);
                                         setShowAIAssistMenuDiagnosis(false);
@@ -292,7 +292,7 @@ export function ResolutionTabContent({
                                     </button>
                                     
                                     <button 
-                                      className="w-full flex items-center gap-2 px-3 py-2 hover:bg-[color:var(--detail-surface,#F9FAFB)] transition-colors text-left"
+                                      className="w-full flex items-center gap-2 px-3 py-2 hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] transition-colors text-left"
                                       onClick={() => {
                                         setShowToneSubmenuDiagnosis(false);
                                         setShowAIAssistMenuDiagnosis(false);
@@ -312,21 +312,21 @@ export function ResolutionTabContent({
 
                     {/* Formatting Tools */}
                     <div className="relative flex items-center gap-1" ref={formattingMenuDiagnosisRef}>
-                      <button className="size-[30px] flex items-center justify-center hover:bg-[color:var(--detail-surface,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]" title="Attach File">
+                      <button className="size-[30px] flex items-center justify-center hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]" title="Attach File">
                         <Paperclip size={16} />
                       </button>
-                      <button className="size-[30px] flex items-center justify-center hover:bg-[color:var(--detail-surface,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]" title="Insert Image">
+                      <button className="size-[30px] flex items-center justify-center hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]" title="Insert Image">
                         <Image size={16} />
                       </button>
-                      <button className="size-[30px] flex items-center justify-center hover:bg-[color:var(--detail-surface,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]" title="Insert Link">
+                      <button className="size-[30px] flex items-center justify-center hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]" title="Insert Link">
                         <Link2 size={16} />
                       </button>
-                      <button className="size-[30px] flex items-center justify-center hover:bg-[color:var(--detail-surface,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]" title="Insert Emoji">
+                      <button className="size-[30px] flex items-center justify-center hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]" title="Insert Emoji">
                         <Smile size={16} />
                       </button>
                       
                       <button 
-                        className="size-[30px] flex items-center justify-center hover:bg-[color:var(--detail-surface,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]"
+                        className="size-[30px] flex items-center justify-center hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]"
                         onClick={() => setShowFormattingMenuDiagnosis(!showFormattingMenuDiagnosis)}
                       >
                         <Type size={16} />
@@ -336,53 +336,53 @@ export function ResolutionTabContent({
                       {showFormattingMenuDiagnosis && (
                         <div className="absolute left-0 bottom-full mb-2 bg-[color:var(--dropdown-background,#fff)] border border-[color:var(--detail-border,#DFE5ED)] rounded-lg shadow-lg z-50 px-3 py-2">
                           <div className="flex items-center gap-1">
-                            <button className="size-[30px] flex items-center justify-center hover:bg-[color:var(--detail-surface,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]" title="Bold">
+                            <button className="size-[30px] flex items-center justify-center hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]" title="Bold">
                               <Bold size={16} />
                             </button>
-                            <button className="size-[30px] flex items-center justify-center hover:bg-[color:var(--detail-surface,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]" title="Italic">
+                            <button className="size-[30px] flex items-center justify-center hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]" title="Italic">
                               <Italic size={16} />
                             </button>
-                            <button className="size-[30px] flex items-center justify-center hover:bg-[color:var(--detail-surface,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]" title="Underline">
+                            <button className="size-[30px] flex items-center justify-center hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]" title="Underline">
                               <Underline size={16} />
                             </button>
-                            <button className="size-[30px] flex items-center justify-center hover:bg-[color:var(--detail-surface,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]" title="Bulleted List">
+                            <button className="size-[30px] flex items-center justify-center hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]" title="Bulleted List">
                               <List size={16} />
                             </button>
-                            <button className="size-[30px] flex items-center justify-center hover:bg-[color:var(--detail-surface,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]" title="Numbered List">
+                            <button className="size-[30px] flex items-center justify-center hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]" title="Numbered List">
                               <ListOrdered size={16} />
                             </button>
-                            <button className="size-[30px] flex items-center justify-center hover:bg-[color:var(--detail-surface,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]" title="Heading 1">
+                            <button className="size-[30px] flex items-center justify-center hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]" title="Heading 1">
                               <Heading1 size={16} />
                             </button>
-                            <button className="size-[30px] flex items-center justify-center hover:bg-[color:var(--detail-surface,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]" title="Heading 2">
+                            <button className="size-[30px] flex items-center justify-center hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]" title="Heading 2">
                               <Heading2 size={16} />
                             </button>
-                            <button className="size-[30px] flex items-center justify-center hover:bg-[color:var(--detail-surface,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]" title="Heading 3">
+                            <button className="size-[30px] flex items-center justify-center hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]" title="Heading 3">
                               <Heading3 size={16} />
                             </button>
-                            <button className="size-[30px] flex items-center justify-center hover:bg-[color:var(--detail-surface,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]" title="Align Left">
+                            <button className="size-[30px] flex items-center justify-center hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]" title="Align Left">
                               <AlignLeft size={16} />
                             </button>
-                            <button className="size-[30px] flex items-center justify-center hover:bg-[color:var(--detail-surface,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]" title="Align Center">
+                            <button className="size-[30px] flex items-center justify-center hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]" title="Align Center">
                               <AlignCenter size={16} />
                             </button>
-                            <button className="size-[30px] flex items-center justify-center hover:bg-[color:var(--detail-surface,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]" title="Align Right">
+                            <button className="size-[30px] flex items-center justify-center hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]" title="Align Right">
                               <AlignRight size={16} />
                             </button>
-                            <button className="size-[30px] flex items-center justify-center hover:bg-[color:var(--detail-surface,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]" title="Align Justify">
+                            <button className="size-[30px] flex items-center justify-center hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]" title="Align Justify">
                               <AlignJustify size={16} />
                             </button>
-                            <button className="size-[30px] flex items-center justify-center hover:bg-[color:var(--detail-surface,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]" title="Code">
+                            <button className="size-[30px] flex items-center justify-center hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]" title="Code">
                               <Code size={16} />
                             </button>
-                            <button className="size-[30px] flex items-center justify-center hover:bg-[color:var(--detail-surface,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]" title="Link">
+                            <button className="size-[30px] flex items-center justify-center hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]" title="Link">
                               <Link2 size={16} />
                             </button>
-                            <button className="size-[30px] flex items-center justify-center hover:bg-[color:var(--detail-surface,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]" title="Video">
+                            <button className="size-[30px] flex items-center justify-center hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]" title="Video">
                               <Video size={16} />
                             </button>
                             <button 
-                              className="size-[30px] flex items-center justify-center hover:bg-[color:var(--detail-surface,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]" 
+                              className="size-[30px] flex items-center justify-center hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]" 
                               title="Close"
                               onClick={() => setShowFormattingMenuDiagnosis(false)}
                             >
@@ -484,7 +484,7 @@ export function ResolutionTabContent({
                             </div>
                             
                             <button 
-                              className="w-full flex items-center gap-2 px-3 py-2 hover:bg-[color:var(--detail-surface,#F9FAFB)] transition-colors text-left"
+                              className="w-full flex items-center gap-2 px-3 py-2 hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] transition-colors text-left"
                               onClick={() => setShowAIAssistMenuSolution(false)}
                             >
                               <RefreshCw size={14} className="text-[color:var(--detail-text,#364658)]" />
@@ -492,7 +492,7 @@ export function ResolutionTabContent({
                             </button>
                             
                             <button 
-                              className="w-full flex items-center gap-2 px-3 py-2 hover:bg-[color:var(--detail-surface,#F9FAFB)] transition-colors text-left"
+                              className="w-full flex items-center gap-2 px-3 py-2 hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] transition-colors text-left"
                               onClick={() => setShowAIAssistMenuSolution(false)}
                             >
                               <TextCursorInput size={14} className="text-[color:var(--detail-text,#364658)]" />
@@ -500,7 +500,7 @@ export function ResolutionTabContent({
                             </button>
                             
                             <button 
-                              className="w-full flex items-center gap-2 px-3 py-2 hover:bg-[color:var(--detail-surface,#F9FAFB)] transition-colors text-left"
+                              className="w-full flex items-center gap-2 px-3 py-2 hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] transition-colors text-left"
                               onClick={() => setShowAIAssistMenuSolution(false)}
                             >
                               <Minimize2 size={14} className="text-[color:var(--detail-text,#364658)]" />
@@ -509,7 +509,7 @@ export function ResolutionTabContent({
                             
                             <div className="relative">
                               <button 
-                                className="w-full flex items-center gap-2 px-3 py-2 hover:bg-[color:var(--detail-surface,#F9FAFB)] transition-colors text-left justify-between"
+                                className="w-full flex items-center gap-2 px-3 py-2 hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] transition-colors text-left justify-between"
                                 onClick={() => setShowToneSubmenuSolution(!showToneSubmenuSolution)}
                               >
                                 <div className="flex items-center gap-2">
@@ -524,7 +524,7 @@ export function ResolutionTabContent({
                                 <div className="absolute left-full bottom-0 ml-1 w-[160px] bg-[color:var(--dropdown-background,#fff)] border border-[color:var(--detail-border,#DFE5ED)] rounded-lg shadow-lg z-50">
                                   <div className="py-2">
                                     <button 
-                                      className="w-full flex items-center gap-2 px-3 py-2 hover:bg-[color:var(--detail-surface,#F9FAFB)] transition-colors text-left"
+                                      className="w-full flex items-center gap-2 px-3 py-2 hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] transition-colors text-left"
                                       onClick={() => {
                                         setShowToneSubmenuSolution(false);
                                         setShowAIAssistMenuSolution(false);
@@ -535,7 +535,7 @@ export function ResolutionTabContent({
                                     </button>
                                     
                                     <button 
-                                      className="w-full flex items-center gap-2 px-3 py-2 hover:bg-[color:var(--detail-surface,#F9FAFB)] transition-colors text-left"
+                                      className="w-full flex items-center gap-2 px-3 py-2 hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] transition-colors text-left"
                                       onClick={() => {
                                         setShowToneSubmenuSolution(false);
                                         setShowAIAssistMenuSolution(false);
@@ -546,7 +546,7 @@ export function ResolutionTabContent({
                                     </button>
                                     
                                     <button 
-                                      className="w-full flex items-center gap-2 px-3 py-2 hover:bg-[color:var(--detail-surface,#F9FAFB)] transition-colors text-left"
+                                      className="w-full flex items-center gap-2 px-3 py-2 hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] transition-colors text-left"
                                       onClick={() => {
                                         setShowToneSubmenuSolution(false);
                                         setShowAIAssistMenuSolution(false);
@@ -557,7 +557,7 @@ export function ResolutionTabContent({
                                     </button>
                                     
                                     <button 
-                                      className="w-full flex items-center gap-2 px-3 py-2 hover:bg-[color:var(--detail-surface,#F9FAFB)] transition-colors text-left"
+                                      className="w-full flex items-center gap-2 px-3 py-2 hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] transition-colors text-left"
                                       onClick={() => {
                                         setShowToneSubmenuSolution(false);
                                         setShowAIAssistMenuSolution(false);
@@ -568,7 +568,7 @@ export function ResolutionTabContent({
                                     </button>
                                     
                                     <button 
-                                      className="w-full flex items-center gap-2 px-3 py-2 hover:bg-[color:var(--detail-surface,#F9FAFB)] transition-colors text-left"
+                                      className="w-full flex items-center gap-2 px-3 py-2 hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] transition-colors text-left"
                                       onClick={() => {
                                         setShowToneSubmenuSolution(false);
                                         setShowAIAssistMenuSolution(false);
@@ -588,21 +588,21 @@ export function ResolutionTabContent({
 
                     {/* Formatting Tools */}
                     <div className="relative flex items-center gap-1" ref={formattingMenuSolutionRef}>
-                      <button className="size-[30px] flex items-center justify-center hover:bg-[color:var(--detail-surface,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]" title="Attach File">
+                      <button className="size-[30px] flex items-center justify-center hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]" title="Attach File">
                         <Paperclip size={16} />
                       </button>
-                      <button className="size-[30px] flex items-center justify-center hover:bg-[color:var(--detail-surface,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]" title="Insert Image">
+                      <button className="size-[30px] flex items-center justify-center hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]" title="Insert Image">
                         <Image size={16} />
                       </button>
-                      <button className="size-[30px] flex items-center justify-center hover:bg-[color:var(--detail-surface,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]" title="Insert Link">
+                      <button className="size-[30px] flex items-center justify-center hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]" title="Insert Link">
                         <Link2 size={16} />
                       </button>
-                      <button className="size-[30px] flex items-center justify-center hover:bg-[color:var(--detail-surface,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]" title="Insert Emoji">
+                      <button className="size-[30px] flex items-center justify-center hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]" title="Insert Emoji">
                         <Smile size={16} />
                       </button>
                       
                       <button 
-                        className="size-[30px] flex items-center justify-center hover:bg-[color:var(--detail-surface,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]"
+                        className="size-[30px] flex items-center justify-center hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]"
                         onClick={() => setShowFormattingMenuSolution(!showFormattingMenuSolution)}
                       >
                         <Type size={16} />
@@ -612,53 +612,53 @@ export function ResolutionTabContent({
                       {showFormattingMenuSolution && (
                         <div className="absolute left-0 bottom-full mb-2 bg-[color:var(--dropdown-background,#fff)] border border-[color:var(--detail-border,#DFE5ED)] rounded-lg shadow-lg z-50 px-3 py-2">
                           <div className="flex items-center gap-1">
-                            <button className="size-[30px] flex items-center justify-center hover:bg-[color:var(--detail-surface,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]" title="Bold">
+                            <button className="size-[30px] flex items-center justify-center hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]" title="Bold">
                               <Bold size={16} />
                             </button>
-                            <button className="size-[30px] flex items-center justify-center hover:bg-[color:var(--detail-surface,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]" title="Italic">
+                            <button className="size-[30px] flex items-center justify-center hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]" title="Italic">
                               <Italic size={16} />
                             </button>
-                            <button className="size-[30px] flex items-center justify-center hover:bg-[color:var(--detail-surface,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]" title="Underline">
+                            <button className="size-[30px] flex items-center justify-center hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]" title="Underline">
                               <Underline size={16} />
                             </button>
-                            <button className="size-[30px] flex items-center justify-center hover:bg-[color:var(--detail-surface,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]" title="Bulleted List">
+                            <button className="size-[30px] flex items-center justify-center hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]" title="Bulleted List">
                               <List size={16} />
                             </button>
-                            <button className="size-[30px] flex items-center justify-center hover:bg-[color:var(--detail-surface,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]" title="Numbered List">
+                            <button className="size-[30px] flex items-center justify-center hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]" title="Numbered List">
                               <ListOrdered size={16} />
                             </button>
-                            <button className="size-[30px] flex items-center justify-center hover:bg-[color:var(--detail-surface,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]" title="Heading 1">
+                            <button className="size-[30px] flex items-center justify-center hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]" title="Heading 1">
                               <Heading1 size={16} />
                             </button>
-                            <button className="size-[30px] flex items-center justify-center hover:bg-[color:var(--detail-surface,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]" title="Heading 2">
+                            <button className="size-[30px] flex items-center justify-center hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]" title="Heading 2">
                               <Heading2 size={16} />
                             </button>
-                            <button className="size-[30px] flex items-center justify-center hover:bg-[color:var(--detail-surface,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]" title="Heading 3">
+                            <button className="size-[30px] flex items-center justify-center hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]" title="Heading 3">
                               <Heading3 size={16} />
                             </button>
-                            <button className="size-[30px] flex items-center justify-center hover:bg-[color:var(--detail-surface,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]" title="Align Left">
+                            <button className="size-[30px] flex items-center justify-center hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]" title="Align Left">
                               <AlignLeft size={16} />
                             </button>
-                            <button className="size-[30px] flex items-center justify-center hover:bg-[color:var(--detail-surface,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]" title="Align Center">
+                            <button className="size-[30px] flex items-center justify-center hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]" title="Align Center">
                               <AlignCenter size={16} />
                             </button>
-                            <button className="size-[30px] flex items-center justify-center hover:bg-[color:var(--detail-surface,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]" title="Align Right">
+                            <button className="size-[30px] flex items-center justify-center hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]" title="Align Right">
                               <AlignRight size={16} />
                             </button>
-                            <button className="size-[30px] flex items-center justify-center hover:bg-[color:var(--detail-surface,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]" title="Align Justify">
+                            <button className="size-[30px] flex items-center justify-center hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]" title="Align Justify">
                               <AlignJustify size={16} />
                             </button>
-                            <button className="size-[30px] flex items-center justify-center hover:bg-[color:var(--detail-surface,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]" title="Code">
+                            <button className="size-[30px] flex items-center justify-center hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]" title="Code">
                               <Code size={16} />
                             </button>
-                            <button className="size-[30px] flex items-center justify-center hover:bg-[color:var(--detail-surface,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]" title="Link">
+                            <button className="size-[30px] flex items-center justify-center hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]" title="Link">
                               <Link2 size={16} />
                             </button>
-                            <button className="size-[30px] flex items-center justify-center hover:bg-[color:var(--detail-surface,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]" title="Video">
+                            <button className="size-[30px] flex items-center justify-center hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]" title="Video">
                               <Video size={16} />
                             </button>
                             <button 
-                              className="size-[30px] flex items-center justify-center hover:bg-[color:var(--detail-surface,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]" 
+                              className="size-[30px] flex items-center justify-center hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]" 
                               title="Close"
                               onClick={() => setShowFormattingMenuSolution(false)}
                             >
@@ -711,7 +711,7 @@ export function ResolutionTabContent({
               {!hasDiagnosis && !diagnosisData && (
                 <button 
                   onClick={() => setHasDiagnosis(true)}
-                  className="px-4 py-2.5 bg-[color:var(--page-background-color,#fff)] border border-[color:var(--default-button-border,#DFE5ED)] text-[color:var(--default-button-text,#364658)] text-sm font-medium rounded hover:bg-[color:var(--detail-surface,#F5F7FA)] hover:border-[color:var(--detail-accent,#3D8BD0)] transition-colors flex items-center gap-2"
+                  className="px-4 py-2.5 bg-[color:var(--page-background-color,#fff)] border border-[color:var(--default-button-border,#DFE5ED)] text-[color:var(--default-button-text,#364658)] text-sm font-medium rounded hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)] hover:border-[color:var(--detail-accent,#3D8BD0)] transition-colors flex items-center gap-2"
                 >
                   <Stethoscope className="size-4" />
                   Add Diagnosis
@@ -720,7 +720,7 @@ export function ResolutionTabContent({
               {!hasSolution && !solutionData && (
                 <button 
                   onClick={() => setHasSolution(true)}
-                  className="px-4 py-2.5 bg-[color:var(--page-background-color,#fff)] border border-[color:var(--default-button-border,#DFE5ED)] text-[color:var(--default-button-text,#364658)] text-sm font-medium rounded hover:bg-[color:var(--detail-surface,#F5F7FA)] hover:border-[color:var(--detail-accent,#3D8BD0)] transition-colors flex items-center gap-2"
+                  className="px-4 py-2.5 bg-[color:var(--page-background-color,#fff)] border border-[color:var(--default-button-border,#DFE5ED)] text-[color:var(--default-button-text,#364658)] text-sm font-medium rounded hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)] hover:border-[color:var(--detail-accent,#3D8BD0)] transition-colors flex items-center gap-2"
                 >
                   <Lightbulb className="size-4" />
                   Add Solution

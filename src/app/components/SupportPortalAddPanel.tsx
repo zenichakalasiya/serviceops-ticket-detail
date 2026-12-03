@@ -287,7 +287,7 @@ export function SupportPortalAddPanel({ onAdd, placed }: Props) {
                    Everything else about the recipe is identical. */
                 className={`flex-shrink-0 whitespace-nowrap border-b-2 px-2 py-3 text-[13px] font-medium transition-colors ${
                   on ? 'border-[color:var(--detail-accent,#3D8BD0)] text-[color:var(--detail-accent,#3D8BD0)]'
-                    : 'border-transparent text-[color:var(--detail-text-secondary,#6b7280)] hover:border-[color:var(--default-button-border,#CBD5E1)] hover:bg-[color:var(--detail-surface,#F5F7FA)] hover:text-[color:var(--detail-text,#364658)]'
+                    : 'border-transparent text-[color:var(--detail-text-secondary,#6b7280)] hover:border-[color:var(--default-button-border,#CBD5E1)] hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)] hover:text-[color:var(--detail-text,#364658)]'
                 }`}
               >{group}</button>
             );
@@ -327,7 +327,7 @@ export function SupportPortalAddPanel({ onAdd, placed }: Props) {
                     onClick={() => toggleAdded(group)}
                     aria-expanded={open}
                     title={open ? 'Hide the widgets already on this page' : 'Show the widgets already on this page'}
-                    className="flex items-center gap-1 rounded px-1 py-0.5 text-[11px] font-medium normal-case tracking-normal text-[color:var(--detail-text-muted,#7B8FA5)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)] hover:text-[color:var(--detail-text,#364658)]"
+                    className="flex items-center gap-1 rounded px-1 py-0.5 text-[11px] font-medium normal-case tracking-normal text-[color:var(--detail-text-muted,#7B8FA5)] transition-colors hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)] hover:text-[color:var(--detail-text,#364658)]"
                   >
                     {n} on this page
                     {open ? <ChevronDown size={13} /> : <ChevronRight size={13} />}

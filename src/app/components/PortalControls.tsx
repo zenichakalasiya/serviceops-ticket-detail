@@ -97,7 +97,7 @@ export function Group({ title, open, onToggle, badge, children, bodyClass = '' }
         onClick={onToggle}
         data-acc=""
         aria-expanded={open}
-        className="flex w-full items-center gap-3 px-4 py-2.5 text-left transition-colors hover:bg-[color:var(--detail-surface,#F9FAFB)]"
+        className="flex w-full items-center gap-3 px-4 py-2.5 text-left transition-colors hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)]"
       >
         <span className="text-[13px] font-medium text-[color:var(--detail-text,#364658)]">{title}</span>
         {badge}
@@ -300,7 +300,7 @@ function BlockFormat({ onPick, wide }: { onPick: (tag: string) => void; wide?: b
               onMouseDown={(e) => e.preventDefault()}
               onClick={() => { onPick(b.tag); setOpen(false); }}
               className={`flex w-full items-center justify-between gap-3 px-3 py-1.5 text-left transition-colors ${
-                current === b.label ? 'bg-[color:var(--detail-pill-bg,#EBF5FF)]' : 'hover:bg-[color:var(--detail-surface,#F5F7FA)]'
+                current === b.label ? 'bg-[color:var(--detail-pill-bg,#EBF5FF)]' : 'hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)]'
               }`}
             >
               {/* Each row is SET in the style it applies — the preview is the label. */}
@@ -616,7 +616,7 @@ export function Segmented<T extends string | number | boolean>({ value, options,
             onClick={() => onChange(o.value)}
             title={o.title ?? o.label}
             className={`flex h-8 flex-1 items-center justify-center gap-1.5 rounded border px-2 text-[12px] font-medium transition-colors ${
-              on ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--detail-pill-bg,#EBF5FF)] text-[color:var(--detail-accent,#3D8BD0)]' : 'border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text-secondary,#64748B)] hover:bg-[color:var(--detail-surface,#F5F7FA)]'
+              on ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--detail-pill-bg,#EBF5FF)] text-[color:var(--detail-accent,#3D8BD0)]' : 'border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text-secondary,#64748B)] hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)]'
             }`}
           >{o.icon}{o.label && <span className="truncate">{o.label}</span>}</button>
         );
@@ -721,7 +721,7 @@ export function MultiSelect<T extends string>({ value, options, onChange, placeh
         <div className="absolute left-0 right-0 top-[calc(100%+4px)] z-[71] rounded-lg border border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--dropdown-background,#fff)] py-1 shadow-[0_12px_24px_-6px_rgba(16,24,40,0.18)]">
           <button
             onClick={() => onChange(all ? [] : [...options])}
-            className="flex w-full items-center gap-2 border-b border-[color:var(--detail-border-soft,#F0F2F5)] px-3 py-1.5 text-left text-[12px] font-medium text-[color:var(--page-link-color,#3D8BD0)] transition-colors hover:bg-[color:var(--detail-surface,#F5F9FD)]"
+            className="flex w-full items-center gap-2 border-b border-[color:var(--detail-border-soft,#F0F2F5)] px-3 py-1.5 text-left text-[12px] font-medium text-[color:var(--page-link-color,#3D8BD0)] transition-colors hover:bg-[color:var(--dropdown-hover-background,#F5F9FD)]"
           >{all ? 'Clear all' : 'Select all'}</button>
           {options.map((o) => {
             const on = value.includes(o);
@@ -729,7 +729,7 @@ export function MultiSelect<T extends string>({ value, options, onChange, placeh
               <button
                 key={o}
                 onClick={() => onChange(on ? value.filter((x) => x !== o) : [...value, o])}
-                className="flex w-full items-center gap-2 px-3 py-1.5 text-left transition-colors hover:bg-[color:var(--detail-surface,#F5F9FD)]"
+                className="flex w-full items-center gap-2 px-3 py-1.5 text-left transition-colors hover:bg-[color:var(--dropdown-hover-background,#F5F9FD)]"
               >
                 {/* A real checkbox shape: the one control everyone already reads as "many of these". */}
                 <span className={`flex size-4 flex-shrink-0 items-center justify-center rounded-[3px] border ${
@@ -757,7 +757,7 @@ export function Chips<T extends string>({ value, options, onChange }: {
             key={o}
             onClick={() => onChange(on ? value.filter((x) => x !== o) : [...value, o])}
             className={`h-7 rounded px-2.5 text-[12px] font-medium transition-colors ${
-              on ? 'bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] text-[color:var(--on-fill,#fff)]' : 'border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text-secondary,#64748B)] hover:bg-[color:var(--detail-surface,#F5F7FA)]'
+              on ? 'bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] text-[color:var(--on-fill,#fff)]' : 'border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text-secondary,#64748B)] hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)]'
             }`}
           >{o}</button>
         );

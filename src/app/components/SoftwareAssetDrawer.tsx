@@ -326,7 +326,7 @@ onStackMinimizedChange,
                   <button
                     key={opt}
                     onClick={() => { setConsolidatedTypes((p) => ({ ...p, [rowKey]: opt })); setOpenTypeRow(null); }}
-                    className={`w-full flex items-center justify-between gap-4 px-3 py-1.5 text-left text-[12px] hover:bg-[color:var(--detail-surface,#F5F7FA)] transition-colors ${sel ? 'text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text,#364658)]'}`}
+                    className={`w-full flex items-center justify-between gap-4 px-3 py-1.5 text-left text-[12px] hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)] transition-colors ${sel ? 'text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text,#364658)]'}`}
                   >
                     {opt}{sel && <Check size={14} className="text-[color:var(--detail-accent,#3D8BD0)]" />}
                   </button>
@@ -2183,7 +2183,7 @@ onStackMinimizedChange,
             >
               <button
                 onClick={() => setShowBarcodeMenu((v) => !v)}
-                className="inline-flex items-center justify-center h-8 w-8 bg-[color:var(--page-background-color,#fff)] border border-[color:var(--default-button-border,#DFE5ED)] rounded hover:bg-[color:var(--detail-surface,#F5F7FA)]"
+                className="inline-flex items-center justify-center h-8 w-8 bg-[color:var(--page-background-color,#fff)] border border-[color:var(--default-button-border,#DFE5ED)] rounded hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)]"
               >
                 <Barcode size={16} className="text-[color:var(--detail-text-secondary,#6b7280)]" />
               </button>
@@ -2206,19 +2206,19 @@ onStackMinimizedChange,
                   <div className="my-1 border-t border-[color:var(--detail-border-soft,#F0F2F5)]" />
 
                   {/* Options */}
-                  <button className="w-full px-4 py-2 text-[13px] text-left hover:bg-[color:var(--detail-surface,#F9FAFB)] text-[color:var(--detail-text,#364658)] flex items-center gap-2.5">
+                  <button className="w-full px-4 py-2 text-[13px] text-left hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] text-[color:var(--detail-text,#364658)] flex items-center gap-2.5">
                     <Printer size={15} className="text-[color:var(--detail-text-secondary,#6B7280)] flex-shrink-0" />
                     <span>Print Barcode</span>
                   </button>
-                  <button className="w-full px-4 py-2 text-[13px] text-left hover:bg-[color:var(--detail-surface,#F9FAFB)] text-[color:var(--detail-text,#364658)] flex items-center gap-2.5">
+                  <button className="w-full px-4 py-2 text-[13px] text-left hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] text-[color:var(--detail-text,#364658)] flex items-center gap-2.5">
                     <Copy size={15} className="text-[color:var(--detail-text-secondary,#6B7280)] flex-shrink-0" />
                     <span>Copy UPC Code</span>
                   </button>
-                  <button className="w-full px-4 py-2 text-[13px] text-left hover:bg-[color:var(--detail-surface,#F9FAFB)] text-[color:var(--detail-text,#364658)] flex items-center gap-2.5">
+                  <button className="w-full px-4 py-2 text-[13px] text-left hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] text-[color:var(--detail-text,#364658)] flex items-center gap-2.5">
                     <Settings2 size={15} className="text-[color:var(--detail-text-secondary,#6B7280)] flex-shrink-0" />
                     <span>Settings</span>
                   </button>
-                  <button className="w-full px-4 py-2 text-[13px] text-left hover:bg-[color:var(--detail-surface,#F9FAFB)] text-[color:var(--detail-tag-danger-text,#DC2626)] flex items-center gap-2.5">
+                  <button className="w-full px-4 py-2 text-[13px] text-left hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] text-[color:var(--detail-tag-danger-text,#DC2626)] flex items-center gap-2.5">
                     <Trash2 size={15} className="text-[color:var(--detail-tag-danger-text,#DC2626)] flex-shrink-0" />
                     <span>Remove Barcode</span>
                   </button>
@@ -2233,7 +2233,7 @@ onStackMinimizedChange,
             >
               <button
                 onClick={() => setShowQrMenu((v) => !v)}
-                className="inline-flex items-center justify-center h-8 w-8 bg-[color:var(--page-background-color,#fff)] border border-[color:var(--default-button-border,#DFE5ED)] rounded hover:bg-[color:var(--detail-surface,#F5F7FA)]"
+                className="inline-flex items-center justify-center h-8 w-8 bg-[color:var(--page-background-color,#fff)] border border-[color:var(--default-button-border,#DFE5ED)] rounded hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)]"
               >
                 <QrCode size={16} className="text-[color:var(--detail-text-secondary,#6b7280)]" />
               </button>
@@ -2276,7 +2276,7 @@ onStackMinimizedChange,
                     <div className="my-1 border-t border-[color:var(--detail-border-soft,#F0F2F5)]" />
 
                     {/* Option */}
-                    <button className="w-full px-4 py-2 text-[13px] text-left hover:bg-[color:var(--detail-surface,#F9FAFB)] text-[color:var(--detail-text,#364658)] flex items-center gap-2.5">
+                    <button className="w-full px-4 py-2 text-[13px] text-left hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] text-[color:var(--detail-text,#364658)] flex items-center gap-2.5">
                       <Printer size={15} className="text-[color:var(--detail-text-secondary,#6B7280)] flex-shrink-0" />
                       <span>Print QR Code</span>
                     </button>
@@ -2284,21 +2284,21 @@ onStackMinimizedChange,
                 </div>
               )}
             </div>
-            <button title="Edit" className="inline-flex items-center justify-center h-8 w-8 bg-[color:var(--page-background-color,#fff)] border border-[color:var(--default-button-border,#DFE5ED)] rounded hover:bg-[color:var(--detail-surface,#F5F7FA)]">
+            <button title="Edit" className="inline-flex items-center justify-center h-8 w-8 bg-[color:var(--page-background-color,#fff)] border border-[color:var(--default-button-border,#DFE5ED)] rounded hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)]">
               <Edit size={16} className="text-[color:var(--detail-text-secondary,#6b7280)]" />
             </button>
             <div className="relative">
               <div className="inline-flex items-stretch h-8">
                 <button
                   onClick={() => { setRelationMode('existing'); setShowRelationModeMenu(false); setShowPropertiesRelationDropdown(true); }}
-                  className="flex items-center px-4 bg-[color:var(--page-background-color,#fff)] border border-[color:var(--default-button-border,#DFE5ED)] border-r-0 text-[color:var(--default-button-text,#364658)] text-[12px] font-medium rounded-l hover:bg-[color:var(--detail-surface,#F5F7FA)]"
+                  className="flex items-center px-4 bg-[color:var(--page-background-color,#fff)] border border-[color:var(--default-button-border,#DFE5ED)] border-r-0 text-[color:var(--default-button-text,#364658)] text-[12px] font-medium rounded-l hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)]"
                 >
                   Add Relation
                 </button>
                 <button
                   onClick={() => { setShowPropertiesRelationDropdown(false); setShowRelationModeMenu((v) => !v); }}
                   title="Relation options"
-                  className="flex items-center px-1.5 bg-[color:var(--page-background-color,#fff)] border border-[color:var(--default-button-border,#DFE5ED)] rounded-r hover:bg-[color:var(--detail-surface,#F5F7FA)]"
+                  className="flex items-center px-1.5 bg-[color:var(--page-background-color,#fff)] border border-[color:var(--default-button-border,#DFE5ED)] rounded-r hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)]"
                 >
                   <ChevronDown size={14} className="text-[color:var(--detail-text-secondary,#6b7280)]" />
                 </button>
@@ -2307,8 +2307,8 @@ onStackMinimizedChange,
                 <>
                   <div className="fixed inset-0 z-[9998]" onClick={() => setShowRelationModeMenu(false)} />
                   <div className="app-menu absolute top-full right-0 mt-1 bg-[color:var(--dropdown-background,#fff)] border border-[color:var(--detail-border,#E5E7EB)] rounded-lg shadow-lg py-1 z-[9999] w-[160px]">
-                    <button onClick={() => { setRelationMode('existing'); setShowRelationModeMenu(false); setShowPropertiesRelationDropdown(true); }} className="w-full px-3 py-2 text-[13px] text-left hover:bg-[color:var(--detail-surface,#F9FAFB)] text-[color:var(--detail-text,#364658)] transition-colors">Link Existing</button>
-                    <button onClick={() => { setRelationMode('create'); setShowRelationModeMenu(false); setShowPropertiesRelationDropdown(true); }} className="w-full px-3 py-2 text-[13px] text-left hover:bg-[color:var(--detail-surface,#F9FAFB)] text-[color:var(--detail-text,#364658)] transition-colors">Create New</button>
+                    <button onClick={() => { setRelationMode('existing'); setShowRelationModeMenu(false); setShowPropertiesRelationDropdown(true); }} className="w-full px-3 py-2 text-[13px] text-left hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] text-[color:var(--detail-text,#364658)] transition-colors">Link Existing</button>
+                    <button onClick={() => { setRelationMode('create'); setShowRelationModeMenu(false); setShowPropertiesRelationDropdown(true); }} className="w-full px-3 py-2 text-[13px] text-left hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] text-[color:var(--detail-text,#364658)] transition-colors">Create New</button>
                   </div>
                 </>
               )}
@@ -2327,7 +2327,7 @@ onStackMinimizedChange,
                         setShowPropertiesRelationDropdown(false);
                         setShowPropertiesRelationModal(true);
                       }}
-                      className="w-full px-3 py-2 text-[13px] text-left hover:bg-[color:var(--detail-surface,#F9FAFB)] text-[color:var(--detail-text,#364658)] transition-colors"
+                      className="w-full px-3 py-2 text-[13px] text-left hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] text-[color:var(--detail-text,#364658)] transition-colors"
                     >
                       {type}
                     </button>
@@ -2384,7 +2384,7 @@ onStackMinimizedChange,
                           {statusOptions.map((option) => (
                             <button
                               key={option.label}
-                              className="w-full flex items-center gap-3 px-4 py-2.5 hover:bg-[color:var(--detail-surface,#F9FAFB)] text-left transition-colors"
+                              className="w-full flex items-center gap-3 px-4 py-2.5 hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] text-left transition-colors"
                               onClick={() => {
                                 setSelectedStatus(option.label);
                                 setShowBadgeStatusDropdown(false);
@@ -2463,7 +2463,7 @@ onStackMinimizedChange,
                           {priorityOptions.map((option) => (
                             <button
                               key={option.label}
-                              className="w-full flex items-center gap-3 px-4 py-2.5 hover:bg-[color:var(--detail-surface,#F9FAFB)] text-left transition-colors"
+                              className="w-full flex items-center gap-3 px-4 py-2.5 hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] text-left transition-colors"
                               onClick={() => {
                                 setSelectedPriority(option.label);
                                 setShowBadgePriorityDropdown(false);
@@ -2555,7 +2555,7 @@ onStackMinimizedChange,
                       
                       {/* Unassigned Option */}
                       <button
-                        className="w-full flex items-center justify-between px-4 py-2.5 hover:bg-[color:var(--detail-surface,#F9FAFB)] text-left transition-colors border-b border-[color:var(--default-button-border,#E5E7EB)]"
+                        className="w-full flex items-center justify-between px-4 py-2.5 hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] text-left transition-colors border-b border-[color:var(--default-button-border,#E5E7EB)]"
                         onClick={() => {
                           setSelectedAssignee('Unassigned');
                           setShowBadgeAssigneeDropdown(false);
@@ -2572,7 +2572,7 @@ onStackMinimizedChange,
                       {filteredAssigneeOptions.map((option) => (
                         <button
                           key={option.label}
-                          className="w-full flex items-center justify-between px-4 py-2.5 hover:bg-[color:var(--detail-surface,#F9FAFB)] text-left transition-colors"
+                          className="w-full flex items-center justify-between px-4 py-2.5 hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] text-left transition-colors"
                           onClick={() => {
                             setSelectedAssignee(option.label);
                             setShowBadgeAssigneeDropdown(false);
@@ -2678,7 +2678,7 @@ onStackMinimizedChange,
                   const renderTab = (tabId: string) => (
                     <button 
                       key={tabId}
-                      className={`px-2 py-3 text-[14px] font-medium whitespace-nowrap flex items-center gap-1.5 border-b-2 transition-colors ${activeMainTab === tabId ? 'text-[color:var(--tab-active-color,#3D8BD0)] border-[color:var(--tab-active-color,#3D8BD0)]' : 'text-[color:var(--tab-inactive-color,#6b7280)] border-transparent hover:bg-[color:var(--detail-surface,#F5F7FA)] hover:text-[color:var(--detail-text,#364658)] hover:border-[color:var(--default-button-border,#CBD5E1)]'}`}
+                      className={`px-2 py-3 text-[14px] font-medium whitespace-nowrap flex items-center gap-1.5 border-b-2 transition-colors ${activeMainTab === tabId ? 'text-[color:var(--tab-active-color,#3D8BD0)] border-[color:var(--tab-active-color,#3D8BD0)]' : 'text-[color:var(--tab-inactive-color,#6b7280)] border-transparent hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)] hover:text-[color:var(--detail-text,#364658)] hover:border-[color:var(--default-button-border,#CBD5E1)]'}`}
                       onClick={() => setActiveMainTab(tabId as any)}
                     >
                       {tabLabels[tabId]}
@@ -2826,7 +2826,7 @@ onStackMinimizedChange,
                                     
                                     <div className="max-h-[260px] overflow-y-auto">
                                       {recs.map((r) => (
-                                        <button key={r.id} onClick={() => onOpenRelation?.({ ticketId: r.id, subject: r.subject, type: (l === 'Incident' ? 'Request' : String(l)), status: r.status, priority: r.priority, assignedTo: { name: r.assignee } })} className="w-full text-left px-3 py-2 border-t border-[color:var(--detail-border-soft,#F0F2F5)] first:border-t-0 hover:bg-[color:var(--detail-surface,#F9FAFB)] transition-colors cursor-pointer">
+                                        <button key={r.id} onClick={() => onOpenRelation?.({ ticketId: r.id, subject: r.subject, type: (l === 'Incident' ? 'Request' : String(l)), status: r.status, priority: r.priority, assignedTo: { name: r.assignee } })} className="w-full text-left px-3 py-2 border-t border-[color:var(--detail-border-soft,#F0F2F5)] first:border-t-0 hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] transition-colors cursor-pointer">
                                           <div className="flex items-center gap-2 min-w-0">
                                             <span className="rounded bg-[color:var(--detail-pill-bg,#e8f4fd)] px-1.5 py-0.5 text-[11px] font-semibold text-[color:var(--detail-accent,#3D8BD0)] flex-shrink-0">{r.id}</span>
                                             <span className="text-[12px] font-medium text-[color:var(--detail-text,#364658)] truncate flex-1 hover:text-[color:var(--blue-50,#3D8BD0)]">{r.subject}</span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" className="text-[color:var(--detail-text-faint,#9CA3AF)] flex-shrink-0"><path d="M7 17L17 7M17 7H8M17 7V16" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg>
@@ -2840,7 +2840,7 @@ onStackMinimizedChange,
                                       ))}
                                     </div>
                                     {Number(n) > 3 && (
-                                      <button onClick={() => { setRelationsInitialFilter(l === 'Incident' ? 'Request' : String(l)); setActiveMainTab('relations'); }} className="w-full text-left px-3 py-2.5 border-t border-[color:var(--detail-border-soft,#F0F2F5)] text-[12px] font-medium text-[color:var(--detail-accent,#3D8BD0)] hover:bg-[color:var(--detail-surface,#F9FAFB)] transition-colors cursor-pointer">View all {n}</button>
+                                      <button onClick={() => { setRelationsInitialFilter(l === 'Incident' ? 'Request' : String(l)); setActiveMainTab('relations'); }} className="w-full text-left px-3 py-2.5 border-t border-[color:var(--detail-border-soft,#F0F2F5)] text-[12px] font-medium text-[color:var(--detail-accent,#3D8BD0)] hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] transition-colors cursor-pointer">View all {n}</button>
                                     )}
                                   </TooltipContent>
                                 </Tooltip>
@@ -3463,7 +3463,7 @@ onStackMinimizedChange,
                       document.getElementById(`hw-section-${c.id}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
                     }
                   }}
-                  className="w-full flex items-center gap-2 text-left px-4 py-2 text-[13px] text-[color:var(--detail-text,#364658)] hover:bg-[color:var(--detail-surface,#F5F7FA)] transition-colors"
+                  className="w-full flex items-center gap-2 text-left px-4 py-2 text-[13px] text-[color:var(--detail-text,#364658)] hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)] transition-colors"
                 >
                   {iconFor[c.id]}
                   {c.label}
@@ -3578,7 +3578,7 @@ onStackMinimizedChange,
                                     section.items.forEach((_, idx) => next.delete(`${section.id}:${idx}`));
                                     return next;
                                   })}
-                                  className="inline-flex items-center gap-2 px-3 py-2 bg-[color:var(--page-background-color,#fff)] border border-[color:var(--default-button-border,#DFE5ED)] text-[color:var(--default-button-text,#364658)] text-sm font-medium rounded hover:bg-[color:var(--detail-surface,#F5F7FA)] hover:border-[color:var(--detail-accent,#3D8BD0)] transition-colors"
+                                  className="inline-flex items-center gap-2 px-3 py-2 bg-[color:var(--page-background-color,#fff)] border border-[color:var(--default-button-border,#DFE5ED)] text-[color:var(--default-button-text,#364658)] text-sm font-medium rounded hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)] hover:border-[color:var(--detail-accent,#3D8BD0)] transition-colors"
                                 >
                                   <Plus size={16} />
                                   Add {section.label}
@@ -3674,7 +3674,7 @@ onStackMinimizedChange,
                         {shown.length === 0 ? (
                           <tr><td colSpan={headers.length} className="px-4 py-10 text-center text-[color:var(--detail-text-faint,#9CA3AF)]">No consolidated software.</td></tr>
                         ) : shown.map((r, idx) => (
-                          <tr key={r.id} className="hover:bg-[color:var(--detail-surface,#F9FAFB)] transition-colors">
+                          <tr key={r.id} className="hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] transition-colors">
                             <td className="px-4 py-3 whitespace-nowrap">
                               <span className="inline-flex items-center gap-2">
                                 <span className="inline-block rounded bg-[color:var(--detail-pill-bg,#e8f4fd)] px-2 py-0.5 text-[12px] font-semibold text-[color:var(--detail-accent,#3D8BD0)]">{r.id}</span>
@@ -3770,7 +3770,7 @@ onStackMinimizedChange,
                         {rows.length === 0 ? (
                           <tr><td colSpan={headers.length} className="px-4 py-10 text-center text-[color:var(--detail-text-faint,#9CA3AF)]">No installations found.</td></tr>
                         ) : rows.map((r) => (
-                          <tr key={r.id} className="hover:bg-[color:var(--detail-surface,#F9FAFB)] transition-colors">
+                          <tr key={r.id} className="hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] transition-colors">
                             <td className="px-4 py-3 whitespace-nowrap">
                               <span className="inline-flex items-center gap-2">
                                 <span className="inline-block rounded bg-[color:var(--detail-pill-bg,#e8f4fd)] px-2 py-0.5 text-[12px] font-semibold text-[color:var(--detail-accent,#3D8BD0)]">{r.id}</span>
@@ -3862,7 +3862,7 @@ onStackMinimizedChange,
                       </thead>
                       <tbody className="divide-y divide-[color:var(--detail-border,#e5e7eb)] bg-[color:var(--page-background-color,#fff)]">
                         {rows.map((r) => (
-                          <tr key={r.id} className="hover:bg-[color:var(--detail-surface,#F9FAFB)] transition-colors">
+                          <tr key={r.id} className="hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] transition-colors">
                             <td className="px-4 py-3 whitespace-nowrap">
                               <span className="inline-flex items-center gap-2">
                                 <span className="inline-block rounded bg-[color:var(--detail-pill-bg,#e8f4fd)] px-2 py-0.5 text-[12px] font-semibold text-[color:var(--detail-accent,#3D8BD0)]">{r.id}</span>
@@ -3945,7 +3945,7 @@ onStackMinimizedChange,
                         <p className="text-[13px] text-[color:var(--detail-text-muted,#7B8FA5)] max-w-md mb-4">Get started by adding software to this asset.</p>
                         <button
                           onClick={() => setRemovedSoftware(new Set())}
-                          className="inline-flex items-center gap-2 px-3 py-2 bg-[color:var(--page-background-color,#fff)] border border-[color:var(--default-button-border,#DFE5ED)] text-[color:var(--default-button-text,#364658)] text-sm font-medium rounded hover:bg-[color:var(--detail-surface,#F5F7FA)] hover:border-[color:var(--detail-accent,#3D8BD0)] transition-colors"
+                          className="inline-flex items-center gap-2 px-3 py-2 bg-[color:var(--page-background-color,#fff)] border border-[color:var(--default-button-border,#DFE5ED)] text-[color:var(--default-button-text,#364658)] text-sm font-medium rounded hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)] hover:border-[color:var(--detail-accent,#3D8BD0)] transition-colors"
                         >
                           <Plus size={16} />
                           Add Software
@@ -3994,7 +3994,7 @@ onStackMinimizedChange,
                                   next.has(c.key) ? next.delete(c.key) : next.add(c.key);
                                   return next;
                                 })}
-                                className="w-full flex items-center gap-2.5 px-3 py-2 text-[13px] text-[color:var(--detail-text,#364658)] hover:bg-[color:var(--detail-surface,#F5F7FA)] transition-colors text-left"
+                                className="w-full flex items-center gap-2.5 px-3 py-2 text-[13px] text-[color:var(--detail-text,#364658)] hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)] transition-colors text-left"
                               >
                                 <span className={`size-4 flex-shrink-0 rounded border flex items-center justify-center ${visibleSoftwareCols.has(c.key) ? 'bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] border-[color:var(--detail-accent,#3D8BD0)]' : 'border-[color:var(--detail-border,#CBD5E1)]'}`}>
                                   {visibleSoftwareCols.has(c.key) && <Check size={12} className="text-[color:var(--on-fill,#fff)]" />}
@@ -4036,7 +4036,7 @@ onStackMinimizedChange,
                         {visible.length === 0 ? (
                           <tr><td colSpan={cols.length} className="px-4 py-10 text-center text-[color:var(--detail-text-faint,#9CA3AF)]">No software found.</td></tr>
                         ) : visible.map(({ s, i }) => (
-                          <tr key={i} className="hover:bg-[color:var(--detail-surface,#F9FAFB)] transition-colors">
+                          <tr key={i} className="hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] transition-colors">
                             {cols.map((c) => (
                               <td key={c.key} className="px-4 py-3 whitespace-nowrap text-[color:var(--detail-text,#364658)]">{c.cell(s, i)}</td>
                             ))}
@@ -4131,7 +4131,7 @@ onStackMinimizedChange,
                         {baselines.length === 0 ? (
                           <tr><td colSpan={5} className="px-4 py-10 text-center text-[color:var(--detail-text-faint,#9CA3AF)]"><span className="inline-flex items-center gap-2"><Info size={16} /> No Data Found</span></td></tr>
                         ) : baselines.map((b) => (
-                          <tr key={b.id} className="hover:bg-[color:var(--detail-surface,#F9FAFB)] transition-colors">
+                          <tr key={b.id} className="hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] transition-colors">
                             <td className="px-4 py-3 whitespace-nowrap text-[color:var(--detail-text,#364658)]">{b.id}</td>
                             <td className="px-4 py-3 whitespace-nowrap text-[color:var(--detail-text,#364658)]">{b.name}</td>
                             <td className="px-4 py-3 whitespace-nowrap text-[color:var(--detail-text,#364658)]">{b.createdOn}</td>
@@ -4237,7 +4237,7 @@ onStackMinimizedChange,
                       <TooltipTrigger asChild>
                         <button
                           onClick={() => { setShowRelFilter((v) => !v); setRelConnSearch(''); setRelFilterTab(relConnFilter.length && !relFilter.length ? 'connection' : 'type'); }}
-                          className={`inline-flex h-8 items-center gap-1.5 rounded border px-2.5 text-[13px] font-medium transition-colors ${relFilter.length || relConnFilter.length ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--detail-pill-bg,#EAF2FB)] text-[color:var(--detail-accent,#3D8BD0)]' : 'bg-[color:var(--page-background-color,#fff)] border-[color:var(--default-button-border,#DFE5ED)] text-[color:var(--default-button-text,#364658)] hover:bg-[color:var(--detail-surface,#F5F7FA)] hover:border-[color:var(--detail-accent,#3D8BD0)]'}`}
+                          className={`inline-flex h-8 items-center gap-1.5 rounded border px-2.5 text-[13px] font-medium transition-colors ${relFilter.length || relConnFilter.length ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--detail-pill-bg,#EAF2FB)] text-[color:var(--detail-accent,#3D8BD0)]' : 'bg-[color:var(--page-background-color,#fff)] border-[color:var(--default-button-border,#DFE5ED)] text-[color:var(--default-button-text,#364658)] hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)] hover:border-[color:var(--detail-accent,#3D8BD0)]'}`}
                         >
                           <Filter size={14} className={relFilter.length || relConnFilter.length ? 'text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text-secondary,#6b7280)]'} />
                           <span className="max-w-[200px] truncate">{[relFilter.length ? (relFilter.length === 1 ? relFilter[0] : `${relFilter[0]} +${relFilter.length - 1}`) : null, relConnFilter.length ? (relConnFilter.length === 1 ? relConnFilter[0] : `${relConnFilter[0]} +${relConnFilter.length - 1}`) : null].filter(Boolean).join(' · ') || 'All'}</span>
@@ -4288,7 +4288,7 @@ onStackMinimizedChange,
                             <div className="overflow-y-auto py-1 max-h-[320px]">
                               <button
                                 onClick={() => setRelFilter([])}
-                                className={`w-full flex items-center justify-between px-4 py-2 text-[13px] text-left transition-colors ${!relFilter.length ? 'bg-[color:var(--detail-segment-active-bg,#F1F5F9)] text-[color:var(--detail-text,#364658)] font-medium' : 'text-[color:var(--detail-text,#364658)] hover:bg-[color:var(--detail-surface,#F9FAFB)]'}`}
+                                className={`w-full flex items-center justify-between px-4 py-2 text-[13px] text-left transition-colors ${!relFilter.length ? 'bg-[color:var(--detail-segment-active-bg,#F1F5F9)] text-[color:var(--detail-text,#364658)] font-medium' : 'text-[color:var(--detail-text,#364658)] hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)]'}`}
                               >
                                 All
                                 {!relFilter.length && <Check size={14} className="text-[color:var(--detail-accent,#3D8BD0)]" />}
@@ -4297,7 +4297,7 @@ onStackMinimizedChange,
                                 <button
                                   key={opt}
                                   onClick={() => setRelFilter((p) => (p.includes(opt) ? p.filter((x) => x !== opt) : [...p, opt]))}
-                                  className={`w-full flex items-center justify-between px-4 py-2 text-[13px] text-left transition-colors ${relFilter.includes(opt) ? 'bg-[color:var(--detail-segment-active-bg,#F1F5F9)] text-[color:var(--detail-text,#364658)] font-medium' : 'text-[color:var(--detail-text,#364658)] hover:bg-[color:var(--detail-surface,#F9FAFB)]'}`}
+                                  className={`w-full flex items-center justify-between px-4 py-2 text-[13px] text-left transition-colors ${relFilter.includes(opt) ? 'bg-[color:var(--detail-segment-active-bg,#F1F5F9)] text-[color:var(--detail-text,#364658)] font-medium' : 'text-[color:var(--detail-text,#364658)] hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)]'}`}
                                 >
                                   {opt === 'Active Issues' ? (<span className="flex items-center gap-2"><span className="size-2 rounded-full bg-[color:var(--red-60-fill,#EF4444)] flex-shrink-0" />{opt}</span>) : opt}
                                   {relFilter.includes(opt) && <Check size={14} className="text-[color:var(--detail-accent,#3D8BD0)]" />}
@@ -4319,7 +4319,7 @@ onStackMinimizedChange,
                               <div className="overflow-y-auto py-1">
                                 <button
                                   onClick={() => setRelConnFilter([])}
-                                  className={`w-full flex items-center justify-between px-4 py-2 text-[13px] text-left transition-colors ${!relConnFilter.length ? 'bg-[color:var(--detail-segment-active-bg,#F1F5F9)] text-[color:var(--detail-text,#364658)] font-medium' : 'text-[color:var(--detail-text,#364658)] hover:bg-[color:var(--detail-surface,#F9FAFB)]'}`}
+                                  className={`w-full flex items-center justify-between px-4 py-2 text-[13px] text-left transition-colors ${!relConnFilter.length ? 'bg-[color:var(--detail-segment-active-bg,#F1F5F9)] text-[color:var(--detail-text,#364658)] font-medium' : 'text-[color:var(--detail-text,#364658)] hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)]'}`}
                                 >
                                   All
                                   {!relConnFilter.length && <Check size={14} className="text-[color:var(--detail-accent,#3D8BD0)]" />}
@@ -4328,7 +4328,7 @@ onStackMinimizedChange,
                                   <button
                                     key={opt}
                                     onClick={() => setRelConnFilter((p) => (p.includes(opt) ? p.filter((x) => x !== opt) : [...p, opt]))}
-                                    className={`w-full flex items-center justify-between px-4 py-2 text-[13px] text-left transition-colors ${relConnFilter.includes(opt) ? 'bg-[color:var(--detail-segment-active-bg,#F1F5F9)] text-[color:var(--detail-text,#364658)] font-medium' : 'text-[color:var(--detail-text,#364658)] hover:bg-[color:var(--detail-surface,#F9FAFB)]'}`}
+                                    className={`w-full flex items-center justify-between px-4 py-2 text-[13px] text-left transition-colors ${relConnFilter.includes(opt) ? 'bg-[color:var(--detail-segment-active-bg,#F1F5F9)] text-[color:var(--detail-text,#364658)] font-medium' : 'text-[color:var(--detail-text,#364658)] hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)]'}`}
                                   >
                                     {opt}
                                     {relConnFilter.includes(opt) && <Check size={14} className="text-[color:var(--detail-accent,#3D8BD0)]" />}
@@ -4393,7 +4393,7 @@ onStackMinimizedChange,
                     {viewBtns.map((b) => (
                       <Tooltip key={b.key}>
                         <TooltipTrigger asChild>
-                          <button onClick={() => setRelView(b.key)} className={`inline-flex items-center justify-center size-7 rounded transition-colors ${relView === b.key ? 'bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] text-[color:var(--on-fill,#fff)]' : 'text-[color:var(--detail-text-secondary,#6B7280)] hover:bg-[color:var(--detail-surface,#F5F7FA)]'}`}>{b.icon}</button>
+                          <button onClick={() => setRelView(b.key)} className={`inline-flex items-center justify-center size-7 rounded transition-colors ${relView === b.key ? 'bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] text-[color:var(--on-fill,#fff)]' : 'text-[color:var(--detail-text-secondary,#6B7280)] hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)]'}`}>{b.icon}</button>
                         </TooltipTrigger>
                         <TooltipContent>{b.title}</TooltipContent>
                       </Tooltip>
@@ -4407,7 +4407,7 @@ onStackMinimizedChange,
                           if (relAllExpanded) { setRelCollapseKey((k) => k + 1); setRelAllExpanded(false); }
                           else { setRelExpandKey((k) => k + 1); setRelAllExpanded(true); }
                         }}
-                        className="inline-flex items-center justify-center h-8 w-8 bg-[color:var(--page-background-color,#fff)] border border-[color:var(--default-button-border,#DFE5ED)] rounded hover:bg-[color:var(--detail-surface,#F5F7FA)]"
+                        className="inline-flex items-center justify-center h-8 w-8 bg-[color:var(--page-background-color,#fff)] border border-[color:var(--default-button-border,#DFE5ED)] rounded hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)]"
                       >
                         {relAllExpanded ? <ChevronsDownUp size={15} className="text-[color:var(--detail-text-secondary,#6b7280)]" /> : <ChevronsUpDown size={15} className="text-[color:var(--detail-text-secondary,#6b7280)]" />}
                       </button>
@@ -4417,7 +4417,7 @@ onStackMinimizedChange,
                   {/* Refresh */}
                   <Tooltip>
                     <TooltipTrigger asChild>
-                      <button onClick={() => setRelKey((k) => k + 1)} className="inline-flex items-center justify-center h-8 w-8 bg-[color:var(--page-background-color,#fff)] border border-[color:var(--default-button-border,#DFE5ED)] rounded hover:bg-[color:var(--detail-surface,#F5F7FA)]"><RefreshCw size={15} className="text-[color:var(--detail-text-secondary,#6b7280)]" /></button>
+                      <button onClick={() => setRelKey((k) => k + 1)} className="inline-flex items-center justify-center h-8 w-8 bg-[color:var(--page-background-color,#fff)] border border-[color:var(--default-button-border,#DFE5ED)] rounded hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)]"><RefreshCw size={15} className="text-[color:var(--detail-text-secondary,#6b7280)]" /></button>
                     </TooltipTrigger>
                     <TooltipContent>Refresh</TooltipContent>
                   </Tooltip>
@@ -4425,7 +4425,7 @@ onStackMinimizedChange,
                   <div className="relative">
                     <Tooltip>
                       <TooltipTrigger asChild>
-                        <button onClick={() => setShowRelDownload((v) => !v)} className="inline-flex items-center justify-center h-8 w-8 bg-[color:var(--page-background-color,#fff)] border border-[color:var(--default-button-border,#DFE5ED)] rounded hover:bg-[color:var(--detail-surface,#F5F7FA)]"><Download size={15} className="text-[color:var(--detail-text-secondary,#6b7280)]" /></button>
+                        <button onClick={() => setShowRelDownload((v) => !v)} className="inline-flex items-center justify-center h-8 w-8 bg-[color:var(--page-background-color,#fff)] border border-[color:var(--default-button-border,#DFE5ED)] rounded hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)]"><Download size={15} className="text-[color:var(--detail-text-secondary,#6b7280)]" /></button>
                       </TooltipTrigger>
                       <TooltipContent>Download</TooltipContent>
                     </Tooltip>
@@ -4439,7 +4439,7 @@ onStackMinimizedChange,
                             <label className="text-[13px] text-[color:var(--detail-text-muted,#7B8FA5)] mb-1.5 block">Format</label>
                             <div className="inline-flex rounded border border-[color:var(--detail-border,#DFE5ED)] overflow-hidden">
                               {(['PDF', 'Excel', 'CSV', 'PNG'] as const).map((f) => (
-                                <button key={f} onClick={() => setRelDlFormat(f)} className={`px-4 py-1.5 text-[13px] font-medium transition-colors ${relDlFormat === f ? 'bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] text-[color:var(--on-fill,#fff)]' : 'bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text,#364658)] hover:bg-[color:var(--detail-surface,#F5F7FA)]'}`}>{f}</button>
+                                <button key={f} onClick={() => setRelDlFormat(f)} className={`px-4 py-1.5 text-[13px] font-medium transition-colors ${relDlFormat === f ? 'bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] text-[color:var(--on-fill,#fff)]' : 'bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text,#364658)] hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)]'}`}>{f}</button>
                               ))}
                             </div>
                           </div>
@@ -4463,7 +4463,7 @@ onStackMinimizedChange,
                           )}
                           <div className="flex items-center justify-end gap-2 mt-4 pt-3 border-t border-[color:var(--detail-border-soft,#F0F1F3)]">
                             <button onClick={() => setShowRelDownload(false)} className="px-3 py-1.5 text-[13px] font-medium text-[color:var(--on-fill,#fff)] bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] rounded hover:bg-[color:var(--primary-button-hover-bg,#2F7AB8)] hover:[--on-fill:var(--primary-button-text,#fff)] transition-colors">Download</button>
-                            <button onClick={() => setShowRelDownload(false)} className="px-3 py-1.5 text-[13px] font-medium text-[color:var(--default-button-text,#364658)] border border-[color:var(--default-button-border,#DFE5ED)] rounded hover:bg-[color:var(--detail-surface,#F5F7FA)] transition-colors">Cancel</button>
+                            <button onClick={() => setShowRelDownload(false)} className="px-3 py-1.5 text-[13px] font-medium text-[color:var(--default-button-text,#364658)] border border-[color:var(--default-button-border,#DFE5ED)] rounded hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)] transition-colors">Cancel</button>
                           </div>
                         </div>
                       </>
@@ -4472,14 +4472,14 @@ onStackMinimizedChange,
                   {/* Settings → Advanced Configuration side panel */}
                   <Tooltip>
                     <TooltipTrigger asChild>
-                      <button onClick={() => { setRelDraft(relConfig); setShowRelSettings(true); }} className={`inline-flex items-center justify-center h-8 w-8 rounded border transition-colors ${showRelSettings ? 'bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] text-[color:var(--on-fill,#fff)] border-[color:var(--detail-accent,#3D8BD0)]' : 'bg-[color:var(--page-background-color,#fff)] border-[color:var(--default-button-border,#DFE5ED)] text-[color:var(--detail-text-secondary,#6b7280)] hover:bg-[color:var(--detail-surface,#F5F7FA)]'}`}><Settings2 size={15} /></button>
+                      <button onClick={() => { setRelDraft(relConfig); setShowRelSettings(true); }} className={`inline-flex items-center justify-center h-8 w-8 rounded border transition-colors ${showRelSettings ? 'bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] text-[color:var(--on-fill,#fff)] border-[color:var(--detail-accent,#3D8BD0)]' : 'bg-[color:var(--page-background-color,#fff)] border-[color:var(--default-button-border,#DFE5ED)] text-[color:var(--detail-text-secondary,#6b7280)] hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)]'}`}><Settings2 size={15} /></button>
                     </TooltipTrigger>
                     <TooltipContent>Settings</TooltipContent>
                   </Tooltip>
                   {/* Full screen */}
                   <Tooltip>
                     <TooltipTrigger asChild>
-                      <button onClick={() => setRelFull((v) => !v)} className={`inline-flex items-center justify-center h-8 w-8 rounded border transition-colors ${relFull ? 'bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] text-[color:var(--on-fill,#fff)] border-[color:var(--detail-accent,#3D8BD0)]' : 'bg-[color:var(--page-background-color,#fff)] border-[color:var(--default-button-border,#DFE5ED)] text-[color:var(--detail-text-secondary,#6b7280)] hover:bg-[color:var(--detail-surface,#F5F7FA)]'}`}>{relFull ? <Minimize2 size={15} /> : <Maximize2 size={15} />}</button>
+                      <button onClick={() => setRelFull((v) => !v)} className={`inline-flex items-center justify-center h-8 w-8 rounded border transition-colors ${relFull ? 'bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] text-[color:var(--on-fill,#fff)] border-[color:var(--detail-accent,#3D8BD0)]' : 'bg-[color:var(--page-background-color,#fff)] border-[color:var(--default-button-border,#DFE5ED)] text-[color:var(--detail-text-secondary,#6b7280)] hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)]'}`}>{relFull ? <Minimize2 size={15} /> : <Maximize2 size={15} />}</button>
                     </TooltipTrigger>
                     <TooltipContent>{relFull ? 'Exit full screen' : 'Full screen'}</TooltipContent>
                   </Tooltip>
@@ -4615,7 +4615,7 @@ onStackMinimizedChange,
                       </div>
                     </div>
                     <div className="flex items-center justify-end gap-2 px-6 py-4 border-t border-[color:var(--detail-border,#E5E7EB)] flex-shrink-0">
-                      <button onClick={() => setRelDraft(DEFAULT_REL_GRAPH_CONFIG)} className="px-4 py-2 text-[13px] font-medium text-[color:var(--default-button-text,#364658)] border border-[color:var(--default-button-border,#DFE5ED)] rounded hover:bg-[color:var(--detail-surface,#F5F7FA)] transition-colors">Reset to Defaults</button>
+                      <button onClick={() => setRelDraft(DEFAULT_REL_GRAPH_CONFIG)} className="px-4 py-2 text-[13px] font-medium text-[color:var(--default-button-text,#364658)] border border-[color:var(--default-button-border,#DFE5ED)] rounded hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)] transition-colors">Reset to Defaults</button>
                       <button onClick={() => { setRelConfig(relDraft); setShowRelSettings(false); }} className="px-4 py-2 text-[13px] font-medium text-[color:var(--on-fill,#fff)] bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] rounded hover:bg-[color:var(--primary-button-hover-bg,#2F7AB8)] hover:[--on-fill:var(--primary-button-text,#fff)] transition-colors">Apply</button>
                     </div>
                   </div>
@@ -4909,7 +4909,7 @@ onStackMinimizedChange,
                     >
                       Add
                     </button>
-                    <button onClick={() => setShowAddCost(false)} className="px-4 py-2 rounded border border-[color:var(--default-button-border,#DFE5ED)] text-[color:var(--default-button-text,#364658)] text-[13px] font-medium hover:bg-[color:var(--detail-surface,#F5F7FA)] transition-colors">Cancel</button>
+                    <button onClick={() => setShowAddCost(false)} className="px-4 py-2 rounded border border-[color:var(--default-button-border,#DFE5ED)] text-[color:var(--default-button-text,#364658)] text-[13px] font-medium hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)] transition-colors">Cancel</button>
                   </div>
                 </div>
               </>
@@ -4988,7 +4988,7 @@ onStackMinimizedChange,
                   </div>
                   <div className="flex items-center justify-end gap-2 px-6 py-4 border-t border-[color:var(--detail-border,#E5E7EB)] flex-shrink-0">
                     <button onClick={() => setShowConfigDepr(false)} className="px-4 py-2 rounded bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] text-[color:var(--on-fill,#fff)] text-[13px] font-medium hover:bg-[color:var(--primary-button-hover-bg,#3578B5)] hover:[--on-fill:var(--primary-button-text,#fff)] transition-colors">Update</button>
-                    <button onClick={() => setShowConfigDepr(false)} className="px-4 py-2 rounded border border-[color:var(--default-button-border,#DFE5ED)] text-[color:var(--default-button-text,#364658)] text-[13px] font-medium hover:bg-[color:var(--detail-surface,#F5F7FA)] transition-colors">Cancel</button>
+                    <button onClick={() => setShowConfigDepr(false)} className="px-4 py-2 rounded border border-[color:var(--default-button-border,#DFE5ED)] text-[color:var(--default-button-text,#364658)] text-[13px] font-medium hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)] transition-colors">Cancel</button>
                   </div>
                 </div>
               </>
@@ -5041,7 +5041,7 @@ onStackMinimizedChange,
                         </thead>
                         <tbody className="divide-y divide-[color:var(--detail-border,#e5e7eb)]">
                           {rows.map((b) => (
-                            <tr key={b.id} className="hover:bg-[color:var(--detail-surface,#F9FAFB)] cursor-pointer" onClick={() => setSelectedBaselineId((cur) => (cur === b.id ? null : b.id))}>
+                            <tr key={b.id} className="hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] cursor-pointer" onClick={() => setSelectedBaselineId((cur) => (cur === b.id ? null : b.id))}>
                               <td className="px-2 py-3">
                                 <input type="checkbox" checked={selectedBaselineId === b.id} onChange={() => setSelectedBaselineId((cur) => (cur === b.id ? null : b.id))} onClick={(e) => e.stopPropagation()} className="h-3.5 w-3.5 cursor-pointer rounded border-[color:var(--field-border-color,#d1d5db)] text-[color:var(--detail-accent,#3D8BD0)] focus:ring-[color:var(--focus-color,#3D8BD0)]" />
                               </td>
@@ -5067,7 +5067,7 @@ onStackMinimizedChange,
                     <div className="px-6 py-3 text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)] border-t border-[color:var(--detail-border,#E5E7EB)] flex-shrink-0">Showing 1-{rows.length} of {rows.length} items</div>
                     <div className="flex items-center justify-end gap-2 px-6 py-4 border-t border-[color:var(--detail-border,#E5E7EB)] flex-shrink-0">
                       <button onClick={confirmAdd} disabled={!selectedBaselineId} className="px-4 py-2 rounded bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] text-[color:var(--on-fill,#fff)] text-[13px] font-medium hover:bg-[color:var(--primary-button-hover-bg,#3578B5)] hover:[--on-fill:var(--primary-button-text,#fff)] disabled:opacity-50 disabled:cursor-not-allowed transition-colors">Add</button>
-                      <button onClick={() => setShowAddBaseline(false)} className="px-4 py-2 rounded border border-[color:var(--default-button-border,#DFE5ED)] text-[color:var(--default-button-text,#364658)] text-[13px] font-medium hover:bg-[color:var(--detail-surface,#F5F7FA)] transition-colors">Cancel</button>
+                      <button onClick={() => setShowAddBaseline(false)} className="px-4 py-2 rounded border border-[color:var(--default-button-border,#DFE5ED)] text-[color:var(--default-button-text,#364658)] text-[13px] font-medium hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)] transition-colors">Cancel</button>
                     </div>
                   </div>
                 </>
@@ -5121,7 +5121,7 @@ onStackMinimizedChange,
                   <div className="flex items-center gap-2 relative">
                     {!showSubTabSearch ? (
                       <button 
-                        className="p-1.5 hover:bg-[color:var(--detail-surface,#f9fafb)] rounded"
+                        className="p-1.5 hover:bg-[color:var(--dropdown-hover-background,#f9fafb)] rounded"
                         onClick={() => setShowSubTabSearch(true)}
                       >
                         <Search size={16} className="text-[color:var(--detail-text-secondary,#6b7280)]" />
@@ -5138,7 +5138,7 @@ onStackMinimizedChange,
                           autoFocus
                         />
                         <button 
-                          className="p-0.5 hover:bg-[color:var(--detail-surface,#F5F7FA)] rounded transition-colors"
+                          className="p-0.5 hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)] rounded transition-colors"
                           onClick={() => {
                             setShowSubTabSearch(false);
                             setSearchQuery('');
@@ -5148,11 +5148,11 @@ onStackMinimizedChange,
                         </button>
                       </div>
                     )}
-                    <button className="p-1.5 hover:bg-[color:var(--detail-surface,#f9fafb)] rounded">
+                    <button className="p-1.5 hover:bg-[color:var(--dropdown-hover-background,#f9fafb)] rounded">
                       <Filter size={16} className="text-[color:var(--detail-text-secondary,#6b7280)]" />
                     </button>
                     <button 
-                      className="p-1.5 hover:bg-[color:var(--detail-surface,#f9fafb)] rounded"
+                      className="p-1.5 hover:bg-[color:var(--dropdown-hover-background,#f9fafb)] rounded"
                       onClick={() => setIsSortedFromTop(!isSortedFromTop)}
                       title={isSortedFromTop ? 'Sort from bottom' : 'Sort from top'}
                     >
@@ -5170,7 +5170,7 @@ onStackMinimizedChange,
                     <div className="flex-1 h-px rounded-sm" style={{ background: 'linear-gradient(90deg, rgba(223, 229, 237, 0.00) 0%, rgba(223, 229, 237, 0.40) 100%)' }} />
                     <button
                       onClick={() => setShowOldMessages(!showOldMessages)}
-                      className="flex items-center gap-1.5 px-3 py-1.5 bg-[color:var(--page-background-color,#fff)] hover:bg-[color:var(--detail-surface,#F5F7FA)] text-[color:var(--detail-text-secondary,#6b7280)] border border-[color:var(--default-button-border,#DFE5ED)] rounded transition-colors"
+                      className="flex items-center gap-1.5 px-3 py-1.5 bg-[color:var(--page-background-color,#fff)] hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)] text-[color:var(--detail-text-secondary,#6b7280)] border border-[color:var(--default-button-border,#DFE5ED)] rounded transition-colors"
                     >
                       {/* Overlapping Profile Icons */}
                       <div className="flex -space-x-2">
@@ -6012,7 +6012,7 @@ onStackMinimizedChange,
                                 
                                 {/* Rephrase */}
                                 <button 
-                                  className="w-full flex items-center gap-2 px-3 py-2 hover:bg-[color:var(--detail-surface,#F9FAFB)] transition-colors text-left"
+                                  className="w-full flex items-center gap-2 px-3 py-2 hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] transition-colors text-left"
                                   onClick={() => setShowAIAssistMenuForward(false)}
                                 >
                                   <RefreshCw size={14} className="text-[color:var(--detail-text,#364658)]" />
@@ -6021,7 +6021,7 @@ onStackMinimizedChange,
                                 
                                 {/* Make longer */}
                                 <button 
-                                  className="w-full flex items-center gap-2 px-3 py-2 hover:bg-[color:var(--detail-surface,#F9FAFB)] transition-colors text-left"
+                                  className="w-full flex items-center gap-2 px-3 py-2 hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] transition-colors text-left"
                                   onClick={() => setShowAIAssistMenuForward(false)}
                                 >
                                   <TextCursorInput size={14} className="text-[color:var(--detail-text,#364658)]" />
@@ -6030,7 +6030,7 @@ onStackMinimizedChange,
                                 
                                 {/* Make shorter */}
                                 <button 
-                                  className="w-full flex items-center gap-2 px-3 py-2 hover:bg-[color:var(--detail-surface,#F9FAFB)] transition-colors text-left"
+                                  className="w-full flex items-center gap-2 px-3 py-2 hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] transition-colors text-left"
                                   onClick={() => setShowAIAssistMenuForward(false)}
                                 >
                                   <Minimize2 size={14} className="text-[color:var(--detail-text,#364658)]" />
@@ -6040,7 +6040,7 @@ onStackMinimizedChange,
                                 {/* Change tone */}
                                 <div className="relative">
                                   <button 
-                                    className="w-full flex items-center gap-2 px-3 py-2 hover:bg-[color:var(--detail-surface,#F9FAFB)] transition-colors text-left justify-between"
+                                    className="w-full flex items-center gap-2 px-3 py-2 hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] transition-colors text-left justify-between"
                                     onClick={() => setShowToneSubmenuForward(!showToneSubmenuForward)}
                                   >
                                     <div className="flex items-center gap-2">
@@ -6055,7 +6055,7 @@ onStackMinimizedChange,
                                     <div className="app-menu absolute left-full bottom-0 ml-1 w-[160px] bg-[color:var(--dropdown-background,#fff)] border border-[color:var(--detail-border,#DFE5ED)] rounded-lg shadow-lg z-50">
                                       <div className="py-2">
                                         <button 
-                                          className="w-full flex items-center gap-2 px-3 py-2 hover:bg-[color:var(--detail-surface,#F9FAFB)] transition-colors text-left"
+                                          className="w-full flex items-center gap-2 px-3 py-2 hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] transition-colors text-left"
                                           onClick={() => {
                                             setShowToneSubmenuForward(false);
                                             setShowAIAssistMenuForward(false);
@@ -6066,7 +6066,7 @@ onStackMinimizedChange,
                                         </button>
                                         
                                         <button 
-                                          className="w-full flex items-center gap-2 px-3 py-2 hover:bg-[color:var(--detail-surface,#F9FAFB)] transition-colors text-left"
+                                          className="w-full flex items-center gap-2 px-3 py-2 hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] transition-colors text-left"
                                           onClick={() => {
                                             setShowToneSubmenuForward(false);
                                             setShowAIAssistMenuForward(false);
@@ -6077,7 +6077,7 @@ onStackMinimizedChange,
                                         </button>
                                         
                                         <button 
-                                          className="w-full flex items-center gap-2 px-3 py-2 hover:bg-[color:var(--detail-surface,#F9FAFB)] transition-colors text-left"
+                                          className="w-full flex items-center gap-2 px-3 py-2 hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] transition-colors text-left"
                                           onClick={() => {
                                             setShowToneSubmenuForward(false);
                                             setShowAIAssistMenuForward(false);
@@ -6088,7 +6088,7 @@ onStackMinimizedChange,
                                         </button>
                                         
                                         <button 
-                                          className="w-full flex items-center gap-2 px-3 py-2 hover:bg-[color:var(--detail-surface,#F9FAFB)] transition-colors text-left"
+                                          className="w-full flex items-center gap-2 px-3 py-2 hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] transition-colors text-left"
                                           onClick={() => {
                                             setShowToneSubmenuForward(false);
                                             setShowAIAssistMenuForward(false);
@@ -6099,7 +6099,7 @@ onStackMinimizedChange,
                                         </button>
                                         
                                         <button 
-                                          className="w-full flex items-center gap-2 px-3 py-2 hover:bg-[color:var(--detail-surface,#F9FAFB)] transition-colors text-left"
+                                          className="w-full flex items-center gap-2 px-3 py-2 hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] transition-colors text-left"
                                           onClick={() => {
                                             setShowToneSubmenuForward(false);
                                             setShowAIAssistMenuForward(false);
@@ -6180,7 +6180,7 @@ onStackMinimizedChange,
                           
                           {/* Rephrase */}
                           <button 
-                            className="w-full flex items-center gap-2 px-3 py-2 hover:bg-[color:var(--detail-surface,#F9FAFB)] transition-colors text-left"
+                            className="w-full flex items-center gap-2 px-3 py-2 hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] transition-colors text-left"
                             onClick={() => {
                               setShowAIAssistMenuCollaborate(false);
                               // Handle rephrase action
@@ -6192,7 +6192,7 @@ onStackMinimizedChange,
                           
                           {/* Make longer */}
                           <button 
-                            className="w-full flex items-center gap-2 px-3 py-2 hover:bg-[color:var(--detail-surface,#F9FAFB)] transition-colors text-left"
+                            className="w-full flex items-center gap-2 px-3 py-2 hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] transition-colors text-left"
                             onClick={() => {
                               setShowAIAssistMenuCollaborate(false);
                               // Handle make longer action
@@ -6204,7 +6204,7 @@ onStackMinimizedChange,
                           
                           {/* Make shorter */}
                           <button 
-                            className="w-full flex items-center gap-2 px-3 py-2 hover:bg-[color:var(--detail-surface,#F9FAFB)] transition-colors text-left"
+                            className="w-full flex items-center gap-2 px-3 py-2 hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] transition-colors text-left"
                             onClick={() => {
                               setShowAIAssistMenuCollaborate(false);
                               // Handle make shorter action
@@ -6217,7 +6217,7 @@ onStackMinimizedChange,
                           {/* Change tone */}
                           <div className="relative">
                             <button 
-                              className="w-full flex items-center gap-2 px-3 py-2 hover:bg-[color:var(--detail-surface,#F9FAFB)] transition-colors text-left justify-between"
+                              className="w-full flex items-center gap-2 px-3 py-2 hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] transition-colors text-left justify-between"
                               onClick={() => {
                                 setShowToneSubmenuCollaborate(!showToneSubmenuCollaborate);
                                 // Handle change tone action
@@ -6235,7 +6235,7 @@ onStackMinimizedChange,
                               <div className="app-menu absolute left-full bottom-0 ml-1 w-[160px] bg-[color:var(--dropdown-background,#fff)] border border-[color:var(--detail-border,#DFE5ED)] rounded-lg shadow-lg z-50">
                                 <div className="py-2">
                                   <button 
-                                    className="w-full flex items-center gap-2 px-3 py-2 hover:bg-[color:var(--detail-surface,#F9FAFB)] transition-colors text-left"
+                                    className="w-full flex items-center gap-2 px-3 py-2 hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] transition-colors text-left"
                                     onClick={() => {
                                       setShowToneSubmenuCollaborate(false);
                                       setShowAIAssistMenuCollaborate(false);
@@ -6247,7 +6247,7 @@ onStackMinimizedChange,
                                   </button>
                                   
                                   <button 
-                                    className="w-full flex items-center gap-2 px-3 py-2 hover:bg-[color:var(--detail-surface,#F9FAFB)] transition-colors text-left"
+                                    className="w-full flex items-center gap-2 px-3 py-2 hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] transition-colors text-left"
                                     onClick={() => {
                                       setShowToneSubmenuCollaborate(false);
                                       setShowAIAssistMenuCollaborate(false);
@@ -6259,7 +6259,7 @@ onStackMinimizedChange,
                                   </button>
                                   
                                   <button 
-                                    className="w-full flex items-center gap-2 px-3 py-2 hover:bg-[color:var(--detail-surface,#F9FAFB)] transition-colors text-left"
+                                    className="w-full flex items-center gap-2 px-3 py-2 hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] transition-colors text-left"
                                     onClick={() => {
                                       setShowToneSubmenuCollaborate(false);
                                       setShowAIAssistMenuCollaborate(false);
@@ -6271,7 +6271,7 @@ onStackMinimizedChange,
                                   </button>
                                   
                                   <button 
-                                    className="w-full flex items-center gap-2 px-3 py-2 hover:bg-[color:var(--detail-surface,#F9FAFB)] transition-colors text-left"
+                                    className="w-full flex items-center gap-2 px-3 py-2 hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] transition-colors text-left"
                                     onClick={() => {
                                       setShowToneSubmenuCollaborate(false);
                                       setShowAIAssistMenuCollaborate(false);
@@ -6283,7 +6283,7 @@ onStackMinimizedChange,
                                   </button>
                                   
                                   <button 
-                                    className="w-full flex items-center gap-2 px-3 py-2 hover:bg-[color:var(--detail-surface,#F9FAFB)] transition-colors text-left"
+                                    className="w-full flex items-center gap-2 px-3 py-2 hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] transition-colors text-left"
                                     onClick={() => {
                                       setShowToneSubmenuCollaborate(false);
                                       setShowAIAssistMenuCollaborate(false);
@@ -6311,53 +6311,53 @@ onStackMinimizedChange,
                     {showFormattingMenuCollaborate && (
                       <div className="app-menu absolute left-0 bottom-full mb-2 bg-[color:var(--dropdown-background,#fff)] border border-[color:var(--detail-border,#DFE5ED)] rounded-lg shadow-lg z-50 px-3 py-2">
                         <div className="flex items-center gap-1">
-                          <button className="size-[30px] flex items-center justify-center hover:bg-[color:var(--detail-surface,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]" title="Bold">
+                          <button className="size-[30px] flex items-center justify-center hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]" title="Bold">
                             <Bold size={16} />
                           </button>
-                          <button className="size-[30px] flex items-center justify-center hover:bg-[color:var(--detail-surface,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]" title="Italic">
+                          <button className="size-[30px] flex items-center justify-center hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]" title="Italic">
                             <Italic size={16} />
                           </button>
-                          <button className="size-[30px] flex items-center justify-center hover:bg-[color:var(--detail-surface,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]" title="Underline">
+                          <button className="size-[30px] flex items-center justify-center hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]" title="Underline">
                             <Underline size={16} />
                           </button>
-                          <button className="size-[30px] flex items-center justify-center hover:bg-[color:var(--detail-surface,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]" title="Bulleted List">
+                          <button className="size-[30px] flex items-center justify-center hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]" title="Bulleted List">
                             <List size={16} />
                           </button>
-                          <button className="size-[30px] flex items-center justify-center hover:bg-[color:var(--detail-surface,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]" title="Numbered List">
+                          <button className="size-[30px] flex items-center justify-center hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]" title="Numbered List">
                             <ListOrdered size={16} />
                           </button>
-                          <button className="size-[30px] flex items-center justify-center hover:bg-[color:var(--detail-surface,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]" title="Heading 1">
+                          <button className="size-[30px] flex items-center justify-center hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]" title="Heading 1">
                             <Heading1 size={16} />
                           </button>
-                          <button className="size-[30px] flex items-center justify-center hover:bg-[color:var(--detail-surface,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]" title="Heading 2">
+                          <button className="size-[30px] flex items-center justify-center hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]" title="Heading 2">
                             <Heading2 size={16} />
                           </button>
-                          <button className="size-[30px] flex items-center justify-center hover:bg-[color:var(--detail-surface,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]" title="Heading 3">
+                          <button className="size-[30px] flex items-center justify-center hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]" title="Heading 3">
                             <Heading3 size={16} />
                           </button>
-                          <button className="size-[30px] flex items-center justify-center hover:bg-[color:var(--detail-surface,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]" title="Align Left">
+                          <button className="size-[30px] flex items-center justify-center hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]" title="Align Left">
                             <AlignLeft size={16} />
                           </button>
-                          <button className="size-[30px] flex items-center justify-center hover:bg-[color:var(--detail-surface,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]" title="Align Center">
+                          <button className="size-[30px] flex items-center justify-center hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]" title="Align Center">
                             <AlignCenter size={16} />
                           </button>
-                          <button className="size-[30px] flex items-center justify-center hover:bg-[color:var(--detail-surface,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]" title="Align Right">
+                          <button className="size-[30px] flex items-center justify-center hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]" title="Align Right">
                             <AlignRight size={16} />
                           </button>
-                          <button className="size-[30px] flex items-center justify-center hover:bg-[color:var(--detail-surface,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]" title="Align Justify">
+                          <button className="size-[30px] flex items-center justify-center hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]" title="Align Justify">
                             <AlignJustify size={16} />
                           </button>
-                          <button className="size-[30px] flex items-center justify-center hover:bg-[color:var(--detail-surface,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]" title="Code">
+                          <button className="size-[30px] flex items-center justify-center hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]" title="Code">
                             <Code size={16} />
                           </button>
-                          <button className="size-[30px] flex items-center justify-center hover:bg-[color:var(--detail-surface,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]" title="Link">
+                          <button className="size-[30px] flex items-center justify-center hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]" title="Link">
                             <Link2 size={16} />
                           </button>
-                          <button className="size-[30px] flex items-center justify-center hover:bg-[color:var(--detail-surface,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]" title="Video">
+                          <button className="size-[30px] flex items-center justify-center hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]" title="Video">
                             <Video size={16} />
                           </button>
                           <button 
-                            className="size-[30px] flex items-center justify-center hover:bg-[color:var(--detail-surface,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]" 
+                            className="size-[30px] flex items-center justify-center hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]" 
                             title="Close"
                             onClick={() => setShowFormattingMenuCollaborate(false)}
                           >
@@ -6429,7 +6429,7 @@ onStackMinimizedChange,
                           
                           {/* Rephrase */}
                           <button 
-                            className="w-full flex items-center gap-2 px-3 py-2 hover:bg-[color:var(--detail-surface,#F9FAFB)] transition-colors text-left"
+                            className="w-full flex items-center gap-2 px-3 py-2 hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] transition-colors text-left"
                             onClick={() => {
                               setShowAIAssistMenuNote(false);
                               // Handle rephrase action
@@ -6441,7 +6441,7 @@ onStackMinimizedChange,
                           
                           {/* Make longer */}
                           <button 
-                            className="w-full flex items-center gap-2 px-3 py-2 hover:bg-[color:var(--detail-surface,#F9FAFB)] transition-colors text-left"
+                            className="w-full flex items-center gap-2 px-3 py-2 hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] transition-colors text-left"
                             onClick={() => {
                               setShowAIAssistMenuNote(false);
                               // Handle make longer action
@@ -6453,7 +6453,7 @@ onStackMinimizedChange,
                           
                           {/* Make shorter */}
                           <button 
-                            className="w-full flex items-center gap-2 px-3 py-2 hover:bg-[color:var(--detail-surface,#F9FAFB)] transition-colors text-left"
+                            className="w-full flex items-center gap-2 px-3 py-2 hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] transition-colors text-left"
                             onClick={() => {
                               setShowAIAssistMenuNote(false);
                               // Handle make shorter action
@@ -6466,7 +6466,7 @@ onStackMinimizedChange,
                           {/* Change tone */}
                           <div className="relative">
                             <button 
-                              className="w-full flex items-center gap-2 px-3 py-2 hover:bg-[color:var(--detail-surface,#F9FAFB)] transition-colors text-left justify-between"
+                              className="w-full flex items-center gap-2 px-3 py-2 hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] transition-colors text-left justify-between"
                               onClick={() => {
                                 setShowToneSubmenuNote(!showToneSubmenuNote);
                                 // Handle change tone action
@@ -6484,7 +6484,7 @@ onStackMinimizedChange,
                               <div className="app-menu absolute left-full bottom-0 ml-1 w-[160px] bg-[color:var(--dropdown-background,#fff)] border border-[color:var(--detail-border,#DFE5ED)] rounded-lg shadow-lg z-50">
                                 <div className="py-2">
                                   <button 
-                                    className="w-full flex items-center gap-2 px-3 py-2 hover:bg-[color:var(--detail-surface,#F9FAFB)] transition-colors text-left"
+                                    className="w-full flex items-center gap-2 px-3 py-2 hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] transition-colors text-left"
                                     onClick={() => {
                                       setShowToneSubmenuNote(false);
                                       setShowAIAssistMenuNote(false);
@@ -6496,7 +6496,7 @@ onStackMinimizedChange,
                                   </button>
                                   
                                   <button 
-                                    className="w-full flex items-center gap-2 px-3 py-2 hover:bg-[color:var(--detail-surface,#F9FAFB)] transition-colors text-left"
+                                    className="w-full flex items-center gap-2 px-3 py-2 hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] transition-colors text-left"
                                     onClick={() => {
                                       setShowToneSubmenuNote(false);
                                       setShowAIAssistMenuNote(false);
@@ -6508,7 +6508,7 @@ onStackMinimizedChange,
                                   </button>
                                   
                                   <button 
-                                    className="w-full flex items-center gap-2 px-3 py-2 hover:bg-[color:var(--detail-surface,#F9FAFB)] transition-colors text-left"
+                                    className="w-full flex items-center gap-2 px-3 py-2 hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] transition-colors text-left"
                                     onClick={() => {
                                       setShowToneSubmenuNote(false);
                                       setShowAIAssistMenuNote(false);
@@ -6520,7 +6520,7 @@ onStackMinimizedChange,
                                   </button>
                                   
                                   <button 
-                                    className="w-full flex items-center gap-2 px-3 py-2 hover:bg-[color:var(--detail-surface,#F9FAFB)] transition-colors text-left"
+                                    className="w-full flex items-center gap-2 px-3 py-2 hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] transition-colors text-left"
                                     onClick={() => {
                                       setShowToneSubmenuNote(false);
                                       setShowAIAssistMenuNote(false);
@@ -6532,7 +6532,7 @@ onStackMinimizedChange,
                                   </button>
                                   
                                   <button 
-                                    className="w-full flex items-center gap-2 px-3 py-2 hover:bg-[color:var(--detail-surface,#F9FAFB)] transition-colors text-left"
+                                    className="w-full flex items-center gap-2 px-3 py-2 hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] transition-colors text-left"
                                     onClick={() => {
                                       setShowToneSubmenuNote(false);
                                       setShowAIAssistMenuNote(false);
@@ -6560,53 +6560,53 @@ onStackMinimizedChange,
                     {showFormattingMenuNote && (
                       <div className="app-menu absolute left-0 bottom-full mb-2 bg-[color:var(--dropdown-background,#fff)] border border-[color:var(--detail-border,#DFE5ED)] rounded-lg shadow-lg z-50 px-3 py-2">
                         <div className="flex items-center gap-1">
-                          <button className="size-[30px] flex items-center justify-center hover:bg-[color:var(--detail-surface,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]" title="Bold">
+                          <button className="size-[30px] flex items-center justify-center hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]" title="Bold">
                             <Bold size={16} />
                           </button>
-                          <button className="size-[30px] flex items-center justify-center hover:bg-[color:var(--detail-surface,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]" title="Italic">
+                          <button className="size-[30px] flex items-center justify-center hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]" title="Italic">
                             <Italic size={16} />
                           </button>
-                          <button className="size-[30px] flex items-center justify-center hover:bg-[color:var(--detail-surface,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]" title="Underline">
+                          <button className="size-[30px] flex items-center justify-center hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]" title="Underline">
                             <Underline size={16} />
                           </button>
-                          <button className="size-[30px] flex items-center justify-center hover:bg-[color:var(--detail-surface,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]" title="Bulleted List">
+                          <button className="size-[30px] flex items-center justify-center hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]" title="Bulleted List">
                             <List size={16} />
                           </button>
-                          <button className="size-[30px] flex items-center justify-center hover:bg-[color:var(--detail-surface,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]" title="Numbered List">
+                          <button className="size-[30px] flex items-center justify-center hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]" title="Numbered List">
                             <ListOrdered size={16} />
                           </button>
-                          <button className="size-[30px] flex items-center justify-center hover:bg-[color:var(--detail-surface,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]" title="Heading 1">
+                          <button className="size-[30px] flex items-center justify-center hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]" title="Heading 1">
                             <Heading1 size={16} />
                           </button>
-                          <button className="size-[30px] flex items-center justify-center hover:bg-[color:var(--detail-surface,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]" title="Heading 2">
+                          <button className="size-[30px] flex items-center justify-center hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]" title="Heading 2">
                             <Heading2 size={16} />
                           </button>
-                          <button className="size-[30px] flex items-center justify-center hover:bg-[color:var(--detail-surface,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]" title="Heading 3">
+                          <button className="size-[30px] flex items-center justify-center hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]" title="Heading 3">
                             <Heading3 size={16} />
                           </button>
-                          <button className="size-[30px] flex items-center justify-center hover:bg-[color:var(--detail-surface,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]" title="Align Left">
+                          <button className="size-[30px] flex items-center justify-center hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]" title="Align Left">
                             <AlignLeft size={16} />
                           </button>
-                          <button className="size-[30px] flex items-center justify-center hover:bg-[color:var(--detail-surface,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]" title="Align Center">
+                          <button className="size-[30px] flex items-center justify-center hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]" title="Align Center">
                             <AlignCenter size={16} />
                           </button>
-                          <button className="size-[30px] flex items-center justify-center hover:bg-[color:var(--detail-surface,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]" title="Align Right">
+                          <button className="size-[30px] flex items-center justify-center hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]" title="Align Right">
                             <AlignRight size={16} />
                           </button>
-                          <button className="size-[30px] flex items-center justify-center hover:bg-[color:var(--detail-surface,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]" title="Align Justify">
+                          <button className="size-[30px] flex items-center justify-center hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]" title="Align Justify">
                             <AlignJustify size={16} />
                           </button>
-                          <button className="size-[30px] flex items-center justify-center hover:bg-[color:var(--detail-surface,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]" title="Code">
+                          <button className="size-[30px] flex items-center justify-center hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]" title="Code">
                             <Code size={16} />
                           </button>
-                          <button className="size-[30px] flex items-center justify-center hover:bg-[color:var(--detail-surface,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]" title="Link">
+                          <button className="size-[30px] flex items-center justify-center hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]" title="Link">
                             <Link2 size={16} />
                           </button>
-                          <button className="size-[30px] flex items-center justify-center hover:bg-[color:var(--detail-surface,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]" title="Video">
+                          <button className="size-[30px] flex items-center justify-center hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]" title="Video">
                             <Video size={16} />
                           </button>
                           <button 
-                            className="size-[30px] flex items-center justify-center hover:bg-[color:var(--detail-surface,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]" 
+                            className="size-[30px] flex items-center justify-center hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]" 
                             title="Close"
                             onClick={() => setShowFormattingMenuNote(false)}
                           >
@@ -6765,7 +6765,7 @@ onStackMinimizedChange,
                       {showHistoryMenu && (
                         <div className="app-menu absolute top-full left-0 mt-1 z-50 w-[230px] bg-[color:var(--dropdown-background,#fff)] border border-[color:var(--detail-border,#E5E7EB)] rounded-lg shadow-lg py-1">
                           {categories.map((c) => (
-                            <button key={c.id} onClick={() => { setHistoryCategory(c.id); setShowHistoryMenu(false); }} className={`w-full text-left px-4 py-2 text-[13px] hover:bg-[color:var(--detail-surface,#F5F7FA)] transition-colors ${historyCategory === c.id ? 'text-[color:var(--detail-accent,#3D8BD0)] font-medium' : 'text-[color:var(--detail-text,#364658)]'}`}>{c.label}</button>
+                            <button key={c.id} onClick={() => { setHistoryCategory(c.id); setShowHistoryMenu(false); }} className={`w-full text-left px-4 py-2 text-[13px] hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)] transition-colors ${historyCategory === c.id ? 'text-[color:var(--detail-accent,#3D8BD0)] font-medium' : 'text-[color:var(--detail-text,#364658)]'}`}>{c.label}</button>
                           ))}
                         </div>
                       )}
@@ -6784,7 +6784,7 @@ onStackMinimizedChange,
                                 <div><label className="text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)] mb-1 block">To</label><DateField value={histDraftTo} min={histDraftFrom || undefined} onChange={setHistDraftTo} /></div>
                               </div>
                               <div className="flex items-center justify-end gap-2 mt-4 pt-3 border-t border-[color:var(--detail-border-soft,#F0F1F3)]">
-                                <button onClick={() => { setHistFrom(''); setHistTo(''); setHistDraftFrom(''); setHistDraftTo(''); setHistFilterOpen(false); }} className="px-3 py-1.5 text-[13px] font-medium text-[color:var(--default-button-text,#364658)] border border-[color:var(--default-button-border,#DFE5ED)] rounded hover:bg-[color:var(--detail-surface,#F5F7FA)] transition-colors">Clear</button>
+                                <button onClick={() => { setHistFrom(''); setHistTo(''); setHistDraftFrom(''); setHistDraftTo(''); setHistFilterOpen(false); }} className="px-3 py-1.5 text-[13px] font-medium text-[color:var(--default-button-text,#364658)] border border-[color:var(--default-button-border,#DFE5ED)] rounded hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)] transition-colors">Clear</button>
                                 <button onClick={() => { setHistFrom(histDraftFrom); setHistTo(histDraftTo); setHistFilterOpen(false); }} className="px-3 py-1.5 text-[13px] font-medium text-[color:var(--on-fill,#fff)] bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] rounded hover:bg-[color:var(--primary-button-hover-bg,#2F7AB8)] hover:[--on-fill:var(--primary-button-text,#fff)] transition-colors">Apply</button>
                               </div>
                             </div>
@@ -6798,10 +6798,10 @@ onStackMinimizedChange,
                             <div className="fixed inset-0 z-40" onClick={() => setHistDownloadOpen(false)} />
                             <div className="app-menu absolute right-0 top-full mt-2 w-[300px] bg-[color:var(--dropdown-background,#fff)] border border-[color:var(--detail-border,#E5E7EB)] rounded-lg shadow-lg p-4 z-50 text-left">
                               <h4 className="text-[15px] font-semibold text-[color:var(--detail-accent,#3D8BD0)] mb-3">Download</h4>
-                              <div className="mb-4"><label className="text-[13px] text-[color:var(--detail-text-muted,#7B8FA5)] mb-1.5 block">Format</label><div className="inline-flex rounded border border-[color:var(--detail-border,#DFE5ED)] overflow-hidden">{['PDF', 'Excel', 'CSV'].map((ff) => (<button key={ff} onClick={() => setHistDlFormat(ff)} className={`px-4 py-1.5 text-[13px] font-medium transition-colors ${histDlFormat === ff ? 'bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] text-[color:var(--on-fill,#fff)]' : 'bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text,#364658)] hover:bg-[color:var(--detail-surface,#F5F7FA)]'}`}>{ff}</button>))}</div></div>
+                              <div className="mb-4"><label className="text-[13px] text-[color:var(--detail-text-muted,#7B8FA5)] mb-1.5 block">Format</label><div className="inline-flex rounded border border-[color:var(--detail-border,#DFE5ED)] overflow-hidden">{['PDF', 'Excel', 'CSV'].map((ff) => (<button key={ff} onClick={() => setHistDlFormat(ff)} className={`px-4 py-1.5 text-[13px] font-medium transition-colors ${histDlFormat === ff ? 'bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] text-[color:var(--on-fill,#fff)]' : 'bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text,#364658)] hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)]'}`}>{ff}</button>))}</div></div>
                               <div className="mb-3"><label className="text-[13px] text-[color:var(--detail-text-muted,#7B8FA5)] mb-1.5 block">Password Protected</label><button onClick={() => setHistDlPw((v) => !v)} role="switch" aria-checked={histDlPw} className={`relative inline-flex h-[22px] w-10 flex-shrink-0 items-center rounded-full transition-colors duration-200 ease-in-out ${histDlPw ? 'bg-[color:var(--green-50,#22C55E)]' : 'bg-[color:var(--border-color-hover,#D1D5DB)] hover:bg-[color:var(--border-color-hover,#C4C9D0)]'}`}><span className={`inline-block size-[18px] rounded-full bg-[color:var(--page-background-color,#fff)] shadow-sm ring-1 ring-black/[0.04] transition-transform duration-200 ease-in-out ${histDlPw ? 'translate-x-[20px]' : 'translate-x-[2px]'}`} /></button></div>
                               {histDlPw && (<div className="mb-1"><label className="text-[13px] text-[color:var(--detail-text-muted,#7B8FA5)] mb-1.5 block">Attachment Password <span className="text-[color:var(--red-60,#EF4444)]">*</span></label><div className="relative"><Lock size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-[color:var(--detail-text-faint,#9CA3AF)]" /><input type={histShowPw ? 'text' : 'password'} value={histDlPassword} onChange={(e) => setHistDlPassword(e.target.value)} placeholder="Attachment Password" className="w-full pl-9 pr-9 py-2 border border-[color:var(--field-border-color,#DFE5ED)] rounded text-[13px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] outline-none focus:border-[color:var(--focus-color,#3D8BD0)] focus:ring-1 focus:ring-[color:var(--focus-color,#3D8BD0)]" /><button onClick={() => setHistShowPw((v) => !v)} className="absolute right-3 top-1/2 -translate-y-1/2 text-[color:var(--detail-text-faint,#9CA3AF)] hover:text-[color:var(--detail-text,#364658)]">{histShowPw ? <EyeOff size={14} /> : <Eye size={14} />}</button></div></div>)}
-                              <div className="flex items-center justify-end gap-2 mt-4 pt-3 border-t border-[color:var(--detail-border-soft,#F0F1F3)]"><button onClick={() => setHistDownloadOpen(false)} className="px-3 py-1.5 text-[13px] font-medium text-[color:var(--on-fill,#fff)] bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] rounded hover:bg-[color:var(--primary-button-hover-bg,#2F7AB8)] hover:[--on-fill:var(--primary-button-text,#fff)] transition-colors">Download</button><button onClick={() => setHistDownloadOpen(false)} className="px-3 py-1.5 text-[13px] font-medium text-[color:var(--default-button-text,#364658)] border border-[color:var(--default-button-border,#DFE5ED)] rounded hover:bg-[color:var(--detail-surface,#F5F7FA)] transition-colors">Cancel</button></div>
+                              <div className="flex items-center justify-end gap-2 mt-4 pt-3 border-t border-[color:var(--detail-border-soft,#F0F1F3)]"><button onClick={() => setHistDownloadOpen(false)} className="px-3 py-1.5 text-[13px] font-medium text-[color:var(--on-fill,#fff)] bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] rounded hover:bg-[color:var(--primary-button-hover-bg,#2F7AB8)] hover:[--on-fill:var(--primary-button-text,#fff)] transition-colors">Download</button><button onClick={() => setHistDownloadOpen(false)} className="px-3 py-1.5 text-[13px] font-medium text-[color:var(--default-button-text,#364658)] border border-[color:var(--default-button-border,#DFE5ED)] rounded hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)] transition-colors">Cancel</button></div>
                             </div>
                           </>
                         )}
@@ -6829,7 +6829,7 @@ onStackMinimizedChange,
                               <div className="flex items-center gap-3 mb-3"><span className="text-[12px] font-semibold text-[color:var(--detail-text-muted,#7B8FA5)] flex-shrink-0">{group.label}</span><div className="flex-1 h-px bg-[color:var(--detail-segment-active-bg,#EEF1F5)]" /></div>
                               <div className="relative">
                                 {group.items.map((e, index, arr) => (
-                                  <div key={index} className="relative flex gap-3 py-3.5 px-2 -mx-2 rounded-lg hover:bg-[color:var(--detail-surface,#F9FAFB)] transition-colors">
+                                  <div key={index} className="relative flex gap-3 py-3.5 px-2 -mx-2 rounded-lg hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] transition-colors">
                                     {index !== arr.length - 1 && <div className="absolute left-[22px] top-[44px] bottom-[-2px] w-px bg-[color:var(--detail-segment-active-bg,#EEF1F5)]" />}
                                     <div className="size-[26px] rounded-[6px] flex items-center justify-center text-[10px] font-semibold text-[color:var(--on-fill,#fff)] flex-shrink-0 relative z-10" style={{ backgroundColor: e.color }}>{e.initials}</div>
                                     <div className="flex-1 min-w-0">
@@ -6864,7 +6864,7 @@ onStackMinimizedChange,
                           const ini = c.by === 'Agent' ? 'AG' : c.by.split(' ').map((w) => w[0]).join('').slice(0, 2).toUpperCase();
                           const color = c.by === 'Agent' ? 'var(--green-50,#10B981)' : 'var(--detail-accent,#3D8BD0)';
                           return (
-                            <div key={index} className="relative flex gap-3 mb-4 p-3 -mx-3 rounded-lg hover:bg-[color:var(--detail-surface,#F9FAFB)] transition-colors">
+                            <div key={index} className="relative flex gap-3 mb-4 p-3 -mx-3 rounded-lg hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] transition-colors">
                               {index !== array.length - 1 && <div className="absolute left-[24px] top-[24px] bottom-[-24px] w-[1px] bg-[color:var(--neutral-lighter,#E5E7EB)]" />}
                               <div className="size-[24px] rounded-[4px] flex items-center justify-center text-[10px] font-semibold text-[color:var(--on-fill,#fff)] flex-shrink-0 relative z-10" style={{ backgroundColor: color }}>{ini}</div>
                               <div className="flex-1 min-w-0">
@@ -6892,7 +6892,7 @@ onStackMinimizedChange,
                     {historyCategory === 'scan' && (
                       <div className="relative">
                         {scanHistory.map((t, index, array) => (
-                          <div key={index} className="relative flex gap-3 mb-4 p-3 -mx-3 rounded-lg hover:bg-[color:var(--detail-surface,#F9FAFB)] transition-colors">
+                          <div key={index} className="relative flex gap-3 mb-4 p-3 -mx-3 rounded-lg hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] transition-colors">
                             {index !== array.length - 1 && <div className="absolute left-[24px] top-[24px] bottom-[-24px] w-[1px] bg-[color:var(--neutral-lighter,#E5E7EB)]" />}
                             <div className="size-[24px] rounded-[4px] flex items-center justify-center text-[10px] font-semibold text-[color:var(--on-fill,#fff)] flex-shrink-0 relative z-10" style={{ backgroundColor: 'var(--green-50,#10B981)' }}>AG</div>
                             <div className="flex-1 min-w-0">
@@ -6927,7 +6927,7 @@ onStackMinimizedChange,
                           </thead>
                           <tbody className="divide-y divide-[color:var(--detail-border,#e5e7eb)] bg-[color:var(--page-background-color,#fff)]">
                             {utilization.map((row, i) => (
-                              <tr key={i} className="hover:bg-[color:var(--detail-surface,#F9FAFB)] transition-colors">
+                              <tr key={i} className="hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] transition-colors">
                                 {row.map((cell, j) => <td key={j} className={`px-4 py-3 whitespace-nowrap ${cell === '---' ? 'text-[color:var(--detail-text-faint,#9CA3AF)]' : 'text-[color:var(--detail-text,#364658)]'}`}>{cell}</td>)}
                               </tr>
                             ))}
@@ -6947,7 +6947,7 @@ onStackMinimizedChange,
                           </thead>
                           <tbody className="divide-y divide-[color:var(--detail-border,#e5e7eb)] bg-[color:var(--page-background-color,#fff)]">
                             {baselineHistory.map((b, i) => (
-                              <tr key={i} className="hover:bg-[color:var(--detail-surface,#F9FAFB)] transition-colors">
+                              <tr key={i} className="hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] transition-colors">
                                 <td className="px-4 py-3"><input type="checkbox" className="h-3.5 w-3.5 cursor-pointer rounded border-[color:var(--field-border-color,#d1d5db)] text-[color:var(--detail-accent,#3D8BD0)] focus:ring-[color:var(--focus-color,#3D8BD0)]" /></td>
                                 <td className="px-4 py-3 whitespace-nowrap text-[color:var(--detail-accent,#3D8BD0)] font-medium">{b.id}</td>
                                 <td className="px-4 py-3 whitespace-nowrap text-[color:var(--detail-text,#364658)]">{b.by}</td>
@@ -6988,14 +6988,14 @@ onStackMinimizedChange,
                       <div className="flex items-center justify-center gap-3">
                         <button 
                           onClick={() => setHasDiagnosis(true)}
-                          className="px-4 py-2.5 bg-[color:var(--page-background-color,#fff)] border border-[color:var(--default-button-border,#DFE5ED)] text-[color:var(--default-button-text,#364658)] text-sm font-medium rounded hover:bg-[color:var(--detail-surface,#F5F7FA)] hover:border-[color:var(--detail-accent,#3D8BD0)] transition-colors flex items-center gap-2"
+                          className="px-4 py-2.5 bg-[color:var(--page-background-color,#fff)] border border-[color:var(--default-button-border,#DFE5ED)] text-[color:var(--default-button-text,#364658)] text-sm font-medium rounded hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)] hover:border-[color:var(--detail-accent,#3D8BD0)] transition-colors flex items-center gap-2"
                         >
                           <Stethoscope className="size-4" />
                           Add Diagnosis
                         </button>
                         <button 
                           onClick={() => setHasSolution(true)}
-                          className="px-4 py-2.5 bg-[color:var(--page-background-color,#fff)] border border-[color:var(--default-button-border,#DFE5ED)] text-[color:var(--default-button-text,#364658)] text-sm font-medium rounded hover:bg-[color:var(--detail-surface,#F5F7FA)] hover:border-[color:var(--detail-accent,#3D8BD0)] transition-colors flex items-center gap-2"
+                          className="px-4 py-2.5 bg-[color:var(--page-background-color,#fff)] border border-[color:var(--default-button-border,#DFE5ED)] text-[color:var(--default-button-text,#364658)] text-sm font-medium rounded hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)] hover:border-[color:var(--detail-accent,#3D8BD0)] transition-colors flex items-center gap-2"
                         >
                           <Lightbulb className="size-4" />
                           Add Solution
@@ -7062,7 +7062,7 @@ onStackMinimizedChange,
                                       
                                       {/* Rephrase */}
                                       <button 
-                                        className="w-full flex items-center gap-2 px-3 py-2 hover:bg-[color:var(--detail-surface,#F9FAFB)] transition-colors text-left"
+                                        className="w-full flex items-center gap-2 px-3 py-2 hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] transition-colors text-left"
                                         onClick={() => {
                                           setShowAIAssistMenuDiagnosis(false);
                                         }}
@@ -7073,7 +7073,7 @@ onStackMinimizedChange,
                                       
                                       {/* Make longer */}
                                       <button 
-                                        className="w-full flex items-center gap-2 px-3 py-2 hover:bg-[color:var(--detail-surface,#F9FAFB)] transition-colors text-left"
+                                        className="w-full flex items-center gap-2 px-3 py-2 hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] transition-colors text-left"
                                         onClick={() => {
                                           setShowAIAssistMenuDiagnosis(false);
                                         }}
@@ -7084,7 +7084,7 @@ onStackMinimizedChange,
                                       
                                       {/* Make shorter */}
                                       <button 
-                                        className="w-full flex items-center gap-2 px-3 py-2 hover:bg-[color:var(--detail-surface,#F9FAFB)] transition-colors text-left"
+                                        className="w-full flex items-center gap-2 px-3 py-2 hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] transition-colors text-left"
                                         onClick={() => {
                                           setShowAIAssistMenuDiagnosis(false);
                                         }}
@@ -7096,7 +7096,7 @@ onStackMinimizedChange,
                                       {/* Change tone */}
                                       <div className="relative">
                                         <button 
-                                          className="w-full flex items-center gap-2 px-3 py-2 hover:bg-[color:var(--detail-surface,#F9FAFB)] transition-colors text-left justify-between"
+                                          className="w-full flex items-center gap-2 px-3 py-2 hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] transition-colors text-left justify-between"
                                           onClick={() => {
                                             setShowToneSubmenuDiagnosis(!showToneSubmenuDiagnosis);
                                           }}
@@ -7113,7 +7113,7 @@ onStackMinimizedChange,
                                           <div className="app-menu absolute left-full bottom-0 ml-1 w-[160px] bg-[color:var(--dropdown-background,#fff)] border border-[color:var(--detail-border,#DFE5ED)] rounded-lg shadow-lg z-50">
                                             <div className="py-2">
                                               <button 
-                                                className="w-full flex items-center gap-2 px-3 py-2 hover:bg-[color:var(--detail-surface,#F9FAFB)] transition-colors text-left"
+                                                className="w-full flex items-center gap-2 px-3 py-2 hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] transition-colors text-left"
                                                 onClick={() => {
                                                   setShowToneSubmenuDiagnosis(false);
                                                   setShowAIAssistMenuDiagnosis(false);
@@ -7124,7 +7124,7 @@ onStackMinimizedChange,
                                               </button>
                                               
                                               <button 
-                                                className="w-full flex items-center gap-2 px-3 py-2 hover:bg-[color:var(--detail-surface,#F9FAFB)] transition-colors text-left"
+                                                className="w-full flex items-center gap-2 px-3 py-2 hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] transition-colors text-left"
                                                 onClick={() => {
                                                   setShowToneSubmenuDiagnosis(false);
                                                   setShowAIAssistMenuDiagnosis(false);
@@ -7135,7 +7135,7 @@ onStackMinimizedChange,
                                               </button>
                                               
                                               <button 
-                                                className="w-full flex items-center gap-2 px-3 py-2 hover:bg-[color:var(--detail-surface,#F9FAFB)] transition-colors text-left"
+                                                className="w-full flex items-center gap-2 px-3 py-2 hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] transition-colors text-left"
                                                 onClick={() => {
                                                   setShowToneSubmenuDiagnosis(false);
                                                   setShowAIAssistMenuDiagnosis(false);
@@ -7146,7 +7146,7 @@ onStackMinimizedChange,
                                               </button>
                                               
                                               <button 
-                                                className="w-full flex items-center gap-2 px-3 py-2 hover:bg-[color:var(--detail-surface,#F9FAFB)] transition-colors text-left"
+                                                className="w-full flex items-center gap-2 px-3 py-2 hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] transition-colors text-left"
                                                 onClick={() => {
                                                   setShowToneSubmenuDiagnosis(false);
                                                   setShowAIAssistMenuDiagnosis(false);
@@ -7157,7 +7157,7 @@ onStackMinimizedChange,
                                               </button>
                                               
                                               <button 
-                                                className="w-full flex items-center gap-2 px-3 py-2 hover:bg-[color:var(--detail-surface,#F9FAFB)] transition-colors text-left"
+                                                className="w-full flex items-center gap-2 px-3 py-2 hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] transition-colors text-left"
                                                 onClick={() => {
                                                   setShowToneSubmenuDiagnosis(false);
                                                   setShowAIAssistMenuDiagnosis(false);
@@ -7184,53 +7184,53 @@ onStackMinimizedChange,
                                 {showFormattingMenuDiagnosis && (
                                   <div className="app-menu absolute left-0 bottom-full mb-2 bg-[color:var(--dropdown-background,#fff)] border border-[color:var(--detail-border,#DFE5ED)] rounded-lg shadow-lg z-50 px-3 py-2">
                                     <div className="flex items-center gap-1">
-                                      <button className="size-[30px] flex items-center justify-center hover:bg-[color:var(--detail-surface,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]" title="Bold">
+                                      <button className="size-[30px] flex items-center justify-center hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]" title="Bold">
                                         <Bold size={16} />
                                       </button>
-                                      <button className="size-[30px] flex items-center justify-center hover:bg-[color:var(--detail-surface,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]" title="Italic">
+                                      <button className="size-[30px] flex items-center justify-center hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]" title="Italic">
                                         <Italic size={16} />
                                       </button>
-                                      <button className="size-[30px] flex items-center justify-center hover:bg-[color:var(--detail-surface,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]" title="Underline">
+                                      <button className="size-[30px] flex items-center justify-center hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]" title="Underline">
                                         <Underline size={16} />
                                       </button>
-                                      <button className="size-[30px] flex items-center justify-center hover:bg-[color:var(--detail-surface,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]" title="Bulleted List">
+                                      <button className="size-[30px] flex items-center justify-center hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]" title="Bulleted List">
                                         <List size={16} />
                                       </button>
-                                      <button className="size-[30px] flex items-center justify-center hover:bg-[color:var(--detail-surface,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]" title="Numbered List">
+                                      <button className="size-[30px] flex items-center justify-center hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]" title="Numbered List">
                                         <ListOrdered size={16} />
                                       </button>
-                                      <button className="size-[30px] flex items-center justify-center hover:bg-[color:var(--detail-surface,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]" title="Heading 1">
+                                      <button className="size-[30px] flex items-center justify-center hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]" title="Heading 1">
                                         <Heading1 size={16} />
                                       </button>
-                                      <button className="size-[30px] flex items-center justify-center hover:bg-[color:var(--detail-surface,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]" title="Heading 2">
+                                      <button className="size-[30px] flex items-center justify-center hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]" title="Heading 2">
                                         <Heading2 size={16} />
                                       </button>
-                                      <button className="size-[30px] flex items-center justify-center hover:bg-[color:var(--detail-surface,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]" title="Heading 3">
+                                      <button className="size-[30px] flex items-center justify-center hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]" title="Heading 3">
                                         <Heading3 size={16} />
                                       </button>
-                                      <button className="size-[30px] flex items-center justify-center hover:bg-[color:var(--detail-surface,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]" title="Align Left">
+                                      <button className="size-[30px] flex items-center justify-center hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]" title="Align Left">
                                         <AlignLeft size={16} />
                                       </button>
-                                      <button className="size-[30px] flex items-center justify-center hover:bg-[color:var(--detail-surface,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]" title="Align Center">
+                                      <button className="size-[30px] flex items-center justify-center hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]" title="Align Center">
                                         <AlignCenter size={16} />
                                       </button>
-                                      <button className="size-[30px] flex items-center justify-center hover:bg-[color:var(--detail-surface,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]" title="Align Right">
+                                      <button className="size-[30px] flex items-center justify-center hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]" title="Align Right">
                                         <AlignRight size={16} />
                                       </button>
-                                      <button className="size-[30px] flex items-center justify-center hover:bg-[color:var(--detail-surface,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]" title="Align Justify">
+                                      <button className="size-[30px] flex items-center justify-center hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]" title="Align Justify">
                                         <AlignJustify size={16} />
                                       </button>
-                                      <button className="size-[30px] flex items-center justify-center hover:bg-[color:var(--detail-surface,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]" title="Code">
+                                      <button className="size-[30px] flex items-center justify-center hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]" title="Code">
                                         <Code size={16} />
                                       </button>
-                                      <button className="size-[30px] flex items-center justify-center hover:bg-[color:var(--detail-surface,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]" title="Link">
+                                      <button className="size-[30px] flex items-center justify-center hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]" title="Link">
                                         <Link2 size={16} />
                                       </button>
-                                      <button className="size-[30px] flex items-center justify-center hover:bg-[color:var(--detail-surface,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]" title="Video">
+                                      <button className="size-[30px] flex items-center justify-center hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]" title="Video">
                                         <Video size={16} />
                                       </button>
                                       <button 
-                                        className="size-[30px] flex items-center justify-center hover:bg-[color:var(--detail-surface,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]" 
+                                        className="size-[30px] flex items-center justify-center hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]" 
                                         title="Close"
                                         onClick={() => setShowFormattingMenuDiagnosis(false)}
                                       >
@@ -7333,7 +7333,7 @@ onStackMinimizedChange,
                                     
                                     {/* Rephrase */}
                                     <button 
-                                      className="w-full flex items-center gap-2 px-3 py-2 hover:bg-[color:var(--detail-surface,#F9FAFB)] transition-colors text-left"
+                                      className="w-full flex items-center gap-2 px-3 py-2 hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] transition-colors text-left"
                                       onClick={() => {
                                         setShowAIAssistMenuSolution(false);
                                         // Handle rephrase action
@@ -7345,7 +7345,7 @@ onStackMinimizedChange,
                                     
                                     {/* Make longer */}
                                     <button 
-                                      className="w-full flex items-center gap-2 px-3 py-2 hover:bg-[color:var(--detail-surface,#F9FAFB)] transition-colors text-left"
+                                      className="w-full flex items-center gap-2 px-3 py-2 hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] transition-colors text-left"
                                       onClick={() => {
                                         setShowAIAssistMenuSolution(false);
                                         // Handle make longer action
@@ -7357,7 +7357,7 @@ onStackMinimizedChange,
                                     
                                     {/* Make shorter */}
                                     <button 
-                                      className="w-full flex items-center gap-2 px-3 py-2 hover:bg-[color:var(--detail-surface,#F9FAFB)] transition-colors text-left"
+                                      className="w-full flex items-center gap-2 px-3 py-2 hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] transition-colors text-left"
                                       onClick={() => {
                                         setShowAIAssistMenuSolution(false);
                                         // Handle make shorter action
@@ -7370,7 +7370,7 @@ onStackMinimizedChange,
                                     {/* Change tone */}
                                     <div className="relative">
                                       <button 
-                                        className="w-full flex items-center gap-2 px-3 py-2 hover:bg-[color:var(--detail-surface,#F9FAFB)] transition-colors text-left justify-between"
+                                        className="w-full flex items-center gap-2 px-3 py-2 hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] transition-colors text-left justify-between"
                                         onClick={() => {
                                           setShowToneSubmenuSolution(!showToneSubmenuSolution);
                                         }}
@@ -7387,7 +7387,7 @@ onStackMinimizedChange,
                                         <div className="app-menu absolute left-full bottom-0 ml-1 w-[160px] bg-[color:var(--dropdown-background,#fff)] border border-[color:var(--detail-border,#DFE5ED)] rounded-lg shadow-lg z-50">
                                           <div className="py-2">
                                             <button 
-                                              className="w-full flex items-center gap-2 px-3 py-2 hover:bg-[color:var(--detail-surface,#F9FAFB)] transition-colors text-left"
+                                              className="w-full flex items-center gap-2 px-3 py-2 hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] transition-colors text-left"
                                               onClick={() => {
                                                 setShowToneSubmenuSolution(false);
                                                 setShowAIAssistMenuSolution(false);
@@ -7399,7 +7399,7 @@ onStackMinimizedChange,
                                             </button>
                                             
                                             <button 
-                                              className="w-full flex items-center gap-2 px-3 py-2 hover:bg-[color:var(--detail-surface,#F9FAFB)] transition-colors text-left"
+                                              className="w-full flex items-center gap-2 px-3 py-2 hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] transition-colors text-left"
                                               onClick={() => {
                                                 setShowToneSubmenuSolution(false);
                                                 setShowAIAssistMenuSolution(false);
@@ -7411,7 +7411,7 @@ onStackMinimizedChange,
                                             </button>
                                             
                                             <button 
-                                              className="w-full flex items-center gap-2 px-3 py-2 hover:bg-[color:var(--detail-surface,#F9FAFB)] transition-colors text-left"
+                                              className="w-full flex items-center gap-2 px-3 py-2 hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] transition-colors text-left"
                                               onClick={() => {
                                                 setShowToneSubmenuSolution(false);
                                                 setShowAIAssistMenuSolution(false);
@@ -7423,7 +7423,7 @@ onStackMinimizedChange,
                                             </button>
                                             
                                             <button 
-                                              className="w-full flex items-center gap-2 px-3 py-2 hover:bg-[color:var(--detail-surface,#F9FAFB)] transition-colors text-left"
+                                              className="w-full flex items-center gap-2 px-3 py-2 hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] transition-colors text-left"
                                               onClick={() => {
                                                 setShowToneSubmenuSolution(false);
                                                 setShowAIAssistMenuSolution(false);
@@ -7435,7 +7435,7 @@ onStackMinimizedChange,
                                             </button>
                                             
                                             <button 
-                                              className="w-full flex items-center gap-2 px-3 py-2 hover:bg-[color:var(--detail-surface,#F9FAFB)] transition-colors text-left"
+                                              className="w-full flex items-center gap-2 px-3 py-2 hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] transition-colors text-left"
                                               onClick={() => {
                                                 setShowToneSubmenuSolution(false);
                                                 setShowAIAssistMenuSolution(false);
@@ -7463,53 +7463,53 @@ onStackMinimizedChange,
                               {showFormattingMenuSolution && (
                                 <div className="app-menu absolute left-0 bottom-full mb-2 bg-[color:var(--dropdown-background,#fff)] border border-[color:var(--detail-border,#DFE5ED)] rounded-lg shadow-lg z-50 px-3 py-2">
                                   <div className="flex items-center gap-1">
-                                    <button className="size-[30px] flex items-center justify-center hover:bg-[color:var(--detail-surface,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]" title="Bold">
+                                    <button className="size-[30px] flex items-center justify-center hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]" title="Bold">
                                       <Bold size={16} />
                                     </button>
-                                    <button className="size-[30px] flex items-center justify-center hover:bg-[color:var(--detail-surface,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]" title="Italic">
+                                    <button className="size-[30px] flex items-center justify-center hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]" title="Italic">
                                       <Italic size={16} />
                                     </button>
-                                    <button className="size-[30px] flex items-center justify-center hover:bg-[color:var(--detail-surface,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]" title="Underline">
+                                    <button className="size-[30px] flex items-center justify-center hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]" title="Underline">
                                       <Underline size={16} />
                                     </button>
-                                    <button className="size-[30px] flex items-center justify-center hover:bg-[color:var(--detail-surface,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]" title="Bulleted List">
+                                    <button className="size-[30px] flex items-center justify-center hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]" title="Bulleted List">
                                       <List size={16} />
                                     </button>
-                                    <button className="size-[30px] flex items-center justify-center hover:bg-[color:var(--detail-surface,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]" title="Numbered List">
+                                    <button className="size-[30px] flex items-center justify-center hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]" title="Numbered List">
                                       <ListOrdered size={16} />
                                     </button>
-                                    <button className="size-[30px] flex items-center justify-center hover:bg-[color:var(--detail-surface,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]" title="Heading 1">
+                                    <button className="size-[30px] flex items-center justify-center hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]" title="Heading 1">
                                       <Heading1 size={16} />
                                     </button>
-                                    <button className="size-[30px] flex items-center justify-center hover:bg-[color:var(--detail-surface,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]" title="Heading 2">
+                                    <button className="size-[30px] flex items-center justify-center hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]" title="Heading 2">
                                       <Heading2 size={16} />
                                     </button>
-                                    <button className="size-[30px] flex items-center justify-center hover:bg-[color:var(--detail-surface,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]" title="Heading 3">
+                                    <button className="size-[30px] flex items-center justify-center hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]" title="Heading 3">
                                       <Heading3 size={16} />
                                     </button>
-                                    <button className="size-[30px] flex items-center justify-center hover:bg-[color:var(--detail-surface,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]" title="Align Left">
+                                    <button className="size-[30px] flex items-center justify-center hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]" title="Align Left">
                                       <AlignLeft size={16} />
                                     </button>
-                                    <button className="size-[30px] flex items-center justify-center hover:bg-[color:var(--detail-surface,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]" title="Align Center">
+                                    <button className="size-[30px] flex items-center justify-center hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]" title="Align Center">
                                       <AlignCenter size={16} />
                                     </button>
-                                    <button className="size-[30px] flex items-center justify-center hover:bg-[color:var(--detail-surface,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]" title="Align Right">
+                                    <button className="size-[30px] flex items-center justify-center hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]" title="Align Right">
                                       <AlignRight size={16} />
                                     </button>
-                                    <button className="size-[30px] flex items-center justify-center hover:bg-[color:var(--detail-surface,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]" title="Align Justify">
+                                    <button className="size-[30px] flex items-center justify-center hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]" title="Align Justify">
                                       <AlignJustify size={16} />
                                     </button>
-                                    <button className="size-[30px] flex items-center justify-center hover:bg-[color:var(--detail-surface,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]" title="Code">
+                                    <button className="size-[30px] flex items-center justify-center hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]" title="Code">
                                       <Code size={16} />
                                     </button>
-                                    <button className="size-[30px] flex items-center justify-center hover:bg-[color:var(--detail-surface,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]" title="Link">
+                                    <button className="size-[30px] flex items-center justify-center hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]" title="Link">
                                       <Link2 size={16} />
                                     </button>
-                                    <button className="size-[30px] flex items-center justify-center hover:bg-[color:var(--detail-surface,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]" title="Video">
+                                    <button className="size-[30px] flex items-center justify-center hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]" title="Video">
                                       <Video size={16} />
                                     </button>
                                     <button 
-                                      className="size-[30px] flex items-center justify-center hover:bg-[color:var(--detail-surface,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]" 
+                                      className="size-[30px] flex items-center justify-center hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] rounded text-[color:var(--detail-text-muted,#7B8FA5)]" 
                                       title="Close"
                                       onClick={() => setShowFormattingMenuSolution(false)}
                                     >
@@ -7565,7 +7565,7 @@ onStackMinimizedChange,
                         {!hasDiagnosis && !diagnosisData && (
                           <button 
                             onClick={() => setHasDiagnosis(true)}
-                            className="px-4 py-2.5 bg-[color:var(--page-background-color,#fff)] border border-[color:var(--default-button-border,#DFE5ED)] text-[color:var(--default-button-text,#364658)] text-sm font-medium rounded hover:bg-[color:var(--detail-surface,#F5F7FA)] hover:border-[color:var(--detail-accent,#3D8BD0)] transition-colors flex items-center gap-2"
+                            className="px-4 py-2.5 bg-[color:var(--page-background-color,#fff)] border border-[color:var(--default-button-border,#DFE5ED)] text-[color:var(--default-button-text,#364658)] text-sm font-medium rounded hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)] hover:border-[color:var(--detail-accent,#3D8BD0)] transition-colors flex items-center gap-2"
                           >
                             <Stethoscope className="size-4" />
                             Add Diagnosis
@@ -7574,7 +7574,7 @@ onStackMinimizedChange,
                         {!hasSolution && !solutionData && (
                           <button 
                             onClick={() => setHasSolution(true)}
-                            className="px-4 py-2.5 bg-[color:var(--page-background-color,#fff)] border border-[color:var(--default-button-border,#DFE5ED)] text-[color:var(--default-button-text,#364658)] text-sm font-medium rounded hover:bg-[color:var(--detail-surface,#F5F7FA)] hover:border-[color:var(--detail-accent,#3D8BD0)] transition-colors flex items-center gap-2"
+                            className="px-4 py-2.5 bg-[color:var(--page-background-color,#fff)] border border-[color:var(--default-button-border,#DFE5ED)] text-[color:var(--default-button-text,#364658)] text-sm font-medium rounded hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)] hover:border-[color:var(--detail-accent,#3D8BD0)] transition-colors flex items-center gap-2"
                           >
                             <Lightbulb className="size-4" />
                             Add Solution
@@ -7602,7 +7602,7 @@ onStackMinimizedChange,
                         Start building your service request by adding items from the catalog. Browse and select the products or services you need.
                       </p>
                       <button 
-                        className="px-4 py-2.5 bg-[color:var(--page-background-color,#fff)] border border-[color:var(--default-button-border,#DFE5ED)] text-[color:var(--default-button-text,#364658)] text-sm font-medium rounded hover:bg-[color:var(--detail-surface,#F5F7FA)] hover:border-[color:var(--detail-accent,#3D8BD0)] transition-colors flex items-center gap-2"
+                        className="px-4 py-2.5 bg-[color:var(--page-background-color,#fff)] border border-[color:var(--default-button-border,#DFE5ED)] text-[color:var(--default-button-text,#364658)] text-sm font-medium rounded hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)] hover:border-[color:var(--detail-accent,#3D8BD0)] transition-colors flex items-center gap-2"
                         onClick={() => {
                           setShowServiceCatalog(true);
                         }}
@@ -7799,7 +7799,7 @@ onStackMinimizedChange,
                       
                       {/* Add Item Button */}
                       <button 
-                        className="hidden mt-4 px-2.5 py-1.5 bg-[color:var(--page-background-color,#fff)] border border-[color:var(--default-button-border,#DFE5ED)] text-[color:var(--default-button-text,#364658)] text-[13px] font-medium rounded hover:bg-[color:var(--detail-surface,#F5F7FA)] hover:border-[color:var(--detail-accent,#3D8BD0)] transition-colors flex items-center gap-1"
+                        className="hidden mt-4 px-2.5 py-1.5 bg-[color:var(--page-background-color,#fff)] border border-[color:var(--default-button-border,#DFE5ED)] text-[color:var(--default-button-text,#364658)] text-[13px] font-medium rounded hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)] hover:border-[color:var(--detail-accent,#3D8BD0)] transition-colors flex items-center gap-1"
                         onClick={() => {
                           setShowServiceCatalog(true);
                         }}
@@ -7871,7 +7871,7 @@ onStackMinimizedChange,
                         {aiOptions.map((option, index) => (
                           <button
                             key={index}
-                            className="w-full flex items-start gap-3 px-4 py-2.5 hover:bg-[color:var(--detail-surface,#F9FAFB)] text-left transition-colors"
+                            className="w-full flex items-start gap-3 px-4 py-2.5 hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] text-left transition-colors"
                             onClick={(e) => {
                               e.stopPropagation();
                               setShowAiDropdown(false);
@@ -7887,26 +7887,26 @@ onStackMinimizedChange,
                   </div>
 
                   {/* Secondary Actions */}
-                  <button className="flex items-center gap-1.5 px-3 py-1.5 bg-[color:var(--page-background-color,#fff)] border border-[color:var(--default-button-border,#DEE5ED)] rounded hover:bg-[color:var(--detail-surface,#F9FAFB)] text-xs font-medium text-[color:var(--default-button-text,#364658)]"
+                  <button className="flex items-center gap-1.5 px-3 py-1.5 bg-[color:var(--page-background-color,#fff)] border border-[color:var(--default-button-border,#DEE5ED)] rounded hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] text-xs font-medium text-[color:var(--default-button-text,#364658)]"
                           onClick={handleReply}>
                     <Reply size={14} className="text-[color:var(--detail-text-muted,#7B8FA5)]" />
                     <span>Reply</span>
                   </button>
 
-                  <button className="flex items-center gap-1.5 px-3 py-1.5 bg-[color:var(--page-background-color,#fff)] border border-[color:var(--default-button-border,#DEE5ED)] rounded hover:bg-[color:var(--detail-surface,#F9FAFB)] text-xs font-medium text-[color:var(--default-button-text,#364658)]"
+                  <button className="flex items-center gap-1.5 px-3 py-1.5 bg-[color:var(--page-background-color,#fff)] border border-[color:var(--default-button-border,#DEE5ED)] rounded hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] text-xs font-medium text-[color:var(--default-button-text,#364658)]"
                           onClick={handleForward}>
                     <Forward size={14} className="text-[color:var(--detail-text-muted,#7B8FA5)]" />
                     <span>Forward</span>
                   </button>
 
-                  <button className="flex items-center gap-1.5 px-3 py-1.5 bg-[color:var(--page-background-color,#fff)] border border-[color:var(--default-button-border,#DEE5ED)] rounded hover:bg-[color:var(--detail-surface,#F9FAFB)] text-xs font-medium text-[color:var(--default-button-text,#364658)]"
+                  <button className="flex items-center gap-1.5 px-3 py-1.5 bg-[color:var(--page-background-color,#fff)] border border-[color:var(--default-button-border,#DEE5ED)] rounded hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] text-xs font-medium text-[color:var(--default-button-text,#364658)]"
                           onClick={handleCollaborate}>
                     <MessageSquare size={14} className="text-[color:var(--detail-text-muted,#7B8FA5)]" />
                     <span>Collaborate</span>
                   </button>
 
                   <button 
-                    className="flex items-center gap-1.5 px-3 py-1.5 bg-[color:var(--page-background-color,#fff)] border border-[color:var(--default-button-border,#DEE5ED)] rounded hover:bg-[color:var(--detail-surface,#F9FAFB)] text-xs font-medium text-[color:var(--default-button-text,#364658)]"
+                    className="flex items-center gap-1.5 px-3 py-1.5 bg-[color:var(--page-background-color,#fff)] border border-[color:var(--default-button-border,#DEE5ED)] rounded hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] text-xs font-medium text-[color:var(--default-button-text,#364658)]"
                     onClick={handleNote}
                   >
                     <StickyNote size={14} className="text-[color:var(--detail-text-muted,#7B8FA5)]" />
@@ -8854,7 +8854,7 @@ onStackMinimizedChange,
           >
             <h3 className="text-[15px] font-semibold text-[color:var(--detail-text,#364658)] mb-4">Add Barcode</h3>
 
-            <button className="w-full py-2.5 border border-[color:var(--default-button-border,#DFE5ED)] rounded-lg text-[13px] font-medium text-[color:var(--default-button-text,#364658)] hover:bg-[color:var(--detail-surface,#F9FAFB)] transition-colors">
+            <button className="w-full py-2.5 border border-[color:var(--default-button-border,#DFE5ED)] rounded-lg text-[13px] font-medium text-[color:var(--default-button-text,#364658)] hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] transition-colors">
               Generate New Barcode
             </button>
 
@@ -8966,7 +8966,7 @@ onStackMinimizedChange,
                     {filteredTickets.map((ticket) => (
                       <tr
                         key={ticket.id}
-                        className="hover:bg-[color:var(--detail-surface,#F9FAFB)] cursor-pointer transition-colors"
+                        className="hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] cursor-pointer transition-colors"
                         onClick={() => handlePropertiesRelationToggleTicket(ticket.id)}
                       >
                         <td className="px-6 py-4">
@@ -9035,7 +9035,7 @@ onStackMinimizedChange,
                       setPropertiesRelationType('');
                       setPropertiesRelationSearchQuery(''); setRelationMode('existing'); setRelationCreateSubject(''); setRelationCreateDesc('');
                     }}
-                    className="px-4 py-2 bg-[color:var(--page-background-color,#fff)] border border-[color:var(--default-button-border,#DFE5ED)] text-[color:var(--default-button-text,#364658)] text-[13px] font-medium rounded hover:bg-[color:var(--detail-surface,#F5F7FA)] transition-colors"
+                    className="px-4 py-2 bg-[color:var(--page-background-color,#fff)] border border-[color:var(--default-button-border,#DFE5ED)] text-[color:var(--default-button-text,#364658)] text-[13px] font-medium rounded hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)] transition-colors"
                   >
                     Cancel
                   </button>

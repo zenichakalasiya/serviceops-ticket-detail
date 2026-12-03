@@ -118,7 +118,7 @@ export function DateTimePickerPopup({
             onClick={() => pickDay(c.day, c.m)}
             className={`h-8 text-[13px] rounded flex items-center justify-center transition-colors ${
               c.m !== 0
-                ? 'text-[color:var(--input-placeholder-color,#CBD5E1)] hover:bg-[color:var(--detail-surface,#F5F7FA)]'
+                ? 'text-[color:var(--input-placeholder-color,#CBD5E1)] hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)]'
                 : isSel(c.day, c.m)
                 ? 'bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] text-[color:var(--on-fill,#fff)] font-semibold'
                 : isToday(c.day, c.m)

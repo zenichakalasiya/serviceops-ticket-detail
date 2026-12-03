@@ -1,0 +1,112 @@
+{
+  "projectId": "9353ab90-fbb3-4f2a-9cb4-7513e015d2b0",
+  "shape": "package",
+  "pkg": "@figma/my-make-file",
+  "globalName": "ServiceOpsDS",
+  "srcDir": "src",
+  "cssEntry": ".design-sync/.cache/compiled.css",
+  "componentSrcMap": {
+    "AssetAiSummary": "src/app/components/AssetAiSummary.tsx",
+    "AssetsToolbar": "src/app/components/AssetsToolbar.tsx",
+    "CopyableEmails": "src/app/components/CopyableEmails.tsx",
+    "DrawerTabStrip": "src/app/components/DrawerTabStrip.tsx",
+    "EditorFormattingRow": "src/app/components/EditorToolbar.tsx",
+    "EditorQuickActions": "src/app/components/EditorToolbar.tsx",
+    "EditorSendActions": "src/app/components/EditorToolbar.tsx",
+    "EditorToolbarActions": "src/app/components/EditorToolbar.tsx",
+    "IconAssets": "src/app/components/SidebarIcons.tsx",
+    "IconBom": "src/app/components/SidebarIcons.tsx",
+    "IconCMDB": "src/app/components/SidebarIcons.tsx",
+    "IconChange": "src/app/components/SidebarIcons.tsx",
+    "IconDashboard": "src/app/components/SidebarIcons.tsx",
+    "IconKnowledge": "src/app/components/SidebarIcons.tsx",
+    "IconMyApproval": "src/app/components/SidebarIcons.tsx",
+    "IconMyTeam": "src/app/components/SidebarIcons.tsx",
+    "IconPackage": "src/app/components/SidebarIcons.tsx",
+    "IconPatch": "src/app/components/SidebarIcons.tsx",
+    "IconProblem": "src/app/components/SidebarIcons.tsx",
+    "IconProject": "src/app/components/SidebarIcons.tsx",
+    "IconRelease": "src/app/components/SidebarIcons.tsx",
+    "IconReport": "src/app/components/SidebarIcons.tsx",
+    "IconRequest": "src/app/components/SidebarIcons.tsx",
+    "IconTask": "src/app/components/SidebarIcons.tsx",
+    "IconVulnerability": "src/app/components/SidebarIcons.tsx",
+    "MinimizedDrawerRail": "src/app/components/MinimizedDrawerRail.tsx",
+    "Paginated": "src/app/components/Paginated.tsx",
+    "Pagination": "src/app/components/Pagination.tsx",
+    "RichComposerArea": "src/app/components/EditorToolbar.tsx",
+    "Sidebar": "src/app/components/Sidebar.tsx",
+    "Tooltip": "src/app/components/ui/tooltip.tsx",
+    "TooltipContent": "src/app/components/ui/tooltip.tsx",
+    "TooltipProvider": "src/app/components/ui/tooltip.tsx",
+    "TooltipTrigger": "src/app/components/ui/tooltip.tsx"
+  },
+  "dtsPropsFor": {
+    "AssetAiSummary": "summary: string;\npoints?: string[];\n/** Suggested fix/resolve actions derived from the issues in the summary. */\nactions?: { label: string; question?: string; answer?: string }[];\n/** Invoked when a suggested action is clicked (wire to the AI chat handler). */\nonAction?: (question: string, answer: string) => void;",
+    "CopyableEmails": "text: string;",
+    "DrawerTabStrip": "items: {\n  id: string;\n  /** Shown instead of id where a module addresses the record differently (BOM uses CI ids). Selection and closing still key off id. */\n  displayId?: string;\n  subject?: string;\n  status?: string;\n  priority?: string;\n  technician?: string;\n}[];\nactiveId?: string | null;\nonSelect: (id: string) => void;\nonClose: (id: string) => void;\nmaxVisible?: number;",
+    "EditorFormattingRow": "className?: string;",
+    "EditorQuickActions": "formattingOpen: boolean;\nonToggleFormatting: () => void;",
+    "EditorSendActions": "onSend?: () => void;\nonSaveDraft?: () => void;\nshowSaveDraft?: boolean;",
+    "EditorToolbarActions": "className?: string;",
+    "IconAssets": "size?: number;",
+    "IconBom": "size?: number;",
+    "IconCMDB": "size?: number;",
+    "IconChange": "size?: number;",
+    "IconDashboard": "size?: number;",
+    "IconKnowledge": "size?: number;",
+    "IconMyApproval": "size?: number;",
+    "IconMyTeam": "size?: number;",
+    "IconPackage": "size?: number;",
+    "IconPatch": "size?: number;",
+    "IconProblem": "size?: number;",
+    "IconProject": "size?: number;",
+    "IconRelease": "size?: number;",
+    "IconReport": "size?: number;",
+    "IconRequest": "size?: number;",
+    "IconTask": "size?: number;",
+    "IconVulnerability": "size?: number;",
+    "MinimizedDrawerRail": "items: { id: string; subject?: string }[];\nactiveId?: string | null;\nonSelect: (id: string) => void;\nonRestore: () => void;",
+    "RichComposerArea": "value: string;\nonChange: (v: string) => void;\nplaceholder?: string;",
+    "Tooltip": "children?: React.ReactNode;\nopen?: boolean;\ndefaultOpen?: boolean;\nonOpenChange?: (open: boolean) => void;\ndelayDuration?: number;",
+    "TooltipContent": "children?: React.ReactNode;\nclassName?: string;\n/** Class applied to the arrow element. */\narrowClassName?: string;\n/** Render without the pointing arrow. */\nhideArrow?: boolean;\nsideOffset?: number;\nside?: 'top' | 'right' | 'bottom' | 'left';\nalign?: 'start' | 'center' | 'end';",
+    "TooltipProvider": "children?: React.ReactNode;\n/** Milliseconds before a tooltip opens. This product's default is 700. */\ndelayDuration?: number;\nskipDelayDuration?: number;",
+    "TooltipTrigger": "children?: React.ReactNode;\n/** Render the child element directly instead of a wrapper button. */\nasChild?: boolean;",
+    "Paginated": "rows: unknown[];\n/** Rows per page (default 20). */\nperPage?: number;\n/** Pin the pager to the bottom of the scroll viewport. */\nsticky?: boolean;\n/** Negative margins so a sticky pager can span its container's padding, e.g. '-mx-6 -mb-6'. */\nbleed?: string;\nchildren: (pageRows: never[]) => React.ReactNode;"
+  },
+  "overrides": {
+    "AssetsToolbar": {
+      "cardMode": "column"
+    },
+    "EditorToolbarActions": {
+      "cardMode": "column"
+    },
+    "Paginated": {
+      "cardMode": "column"
+    },
+    "Pagination": {
+      "cardMode": "column"
+    },
+    "MinimizedDrawerRail": {
+      "cardMode": "single",
+      "primaryStory": "Default"
+    },
+    "Tooltip": {
+      "cardMode": "single",
+      "primaryStory": "Open"
+    },
+    "TooltipContent": {
+      "cardMode": "single",
+      "primaryStory": "Default"
+    },
+    "TooltipProvider": {
+      "cardMode": "single",
+      "primaryStory": "Default"
+    },
+    "TooltipTrigger": {
+      "cardMode": "single",
+      "primaryStory": "AsChild"
+    }
+  },
+  "readmeHeader": ".design-sync/conventions.md"
+}

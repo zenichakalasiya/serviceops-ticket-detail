@@ -615,7 +615,7 @@ export function ProblemListingPage({ onNavigate }: { onNavigate?: (page: string)
                           setJumpOpen((v) => !v);
                           setJumpQuery('');
                         }}
-                        className="inline-flex h-7 items-center gap-1.5 rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-2.5 text-[12px] font-medium text-[color:var(--default-button-text,#364658)] transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)] hover:bg-[color:var(--detail-surface,#F5FAFF)]"
+                        className="inline-flex h-7 items-center gap-1.5 rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-2.5 text-[12px] font-medium text-[color:var(--default-button-text,#364658)] transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)] hover:bg-[color:var(--dropdown-hover-background,#F5FAFF)]"
                       >
                         Jump to group
                         <ChevronUp size={13} className={`text-[color:var(--detail-text-faint,#9CA3AF)] transition-transform ${jumpOpen ? 'rotate-180' : ''}`} />
@@ -649,7 +649,7 @@ export function ProblemListingPage({ onNavigate }: { onNavigate?: (page: string)
                                     window.dispatchEvent(new CustomEvent('jump-to-group', { detail: g.key }));
                                     setJumpOpen(false);
                                   }}
-                                  className="flex w-full items-center justify-between gap-2 px-3 py-2 text-left transition-colors hover:bg-[color:var(--detail-surface,#F9FAFB)]"
+                                  className="flex w-full items-center justify-between gap-2 px-3 py-2 text-left transition-colors hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)]"
                                 >
                                   <span className="min-w-0 flex-1 truncate text-[13px] text-[color:var(--detail-text,#364658)]">{g.key}</span>
                                   <span className="flex-shrink-0 rounded-sm bg-[color:var(--detail-segment-active-bg,#F1F5F9)] px-1.5 py-0.5 text-[11px] font-medium tabular-nums text-[color:var(--detail-text-secondary,#64748B)]">{g.count}</span>

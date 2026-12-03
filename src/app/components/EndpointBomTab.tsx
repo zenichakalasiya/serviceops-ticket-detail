@@ -50,7 +50,7 @@ function DownloadPopover({ version, type, productLabel, count, onClose }: Downlo
               key={o.id}
               onClick={() => setFormat(o.id)}
               className={`flex w-full items-start gap-2.5 rounded border p-3 text-left transition-colors ${
-                format === o.id ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--detail-surface,#F5FAFF)]' : 'border-[color:var(--default-button-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)] hover:bg-[color:var(--detail-surface,#F9FAFB)]'
+                format === o.id ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--detail-surface,#F5FAFF)]' : 'border-[color:var(--default-button-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)] hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)]'
               }`}
             >
               <span className={`mt-0.5 flex size-4 flex-shrink-0 items-center justify-center rounded-full border-2 ${format === o.id ? 'border-[color:var(--detail-accent,#3D8BD0)]' : 'border-[color:var(--detail-border,#CBD5E1)]'}`}>
@@ -64,7 +64,7 @@ function DownloadPopover({ version, type, productLabel, count, onClose }: Downlo
           ))}
         </div>
         <div className="mt-4 flex items-center justify-end gap-2">
-          <button onClick={onClose} className="inline-flex h-8 items-center rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-3 text-[13px] font-medium text-[color:var(--default-button-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]">
+          <button onClick={onClose} className="inline-flex h-8 items-center rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-3 text-[13px] font-medium text-[color:var(--default-button-text,#364658)] transition-colors hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)]">
             Cancel
           </button>
           <button
@@ -165,7 +165,7 @@ function VersionDateSearch({ value, onChange }: { value: DateFilter; onChange: (
               ? 'w-[220px] justify-between border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--page-background-color,#fff)] px-2.5 text-[color:var(--detail-text-muted,#7B8FA5)]'
               : active
                 ? 'size-8 justify-center border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--detail-pill-bg,#EBF5FF)] text-[color:var(--detail-accent,#3D8BD0)]'
-                : 'size-8 justify-center border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text-muted,#7B8FA5)] hover:bg-[color:var(--detail-surface,#F5F7FA)] hover:text-[color:var(--detail-text,#364658)]'
+                : 'size-8 justify-center border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text-muted,#7B8FA5)] hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)] hover:text-[color:var(--detail-text,#364658)]'
           }`}
         >
           {step && <span className="truncate text-[13px] text-[color:var(--detail-text-faint,#9ca3af)]">Search versions by date...</span>}
@@ -182,7 +182,7 @@ function VersionDateSearch({ value, onChange }: { value: DateFilter; onChange: (
                 <div className="px-3 pb-1 pt-2 text-[11px] font-semibold uppercase tracking-wide text-[color:var(--detail-text-muted,#7B8FA5)]">Filter by field</div>
                 <button
                   onClick={() => setStep({ field: 'Date' })}
-                  className="flex w-full items-center justify-between gap-2 px-3 py-2 text-left text-[13px] text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F9FAFB)]"
+                  className="flex w-full items-center justify-between gap-2 px-3 py-2 text-left text-[13px] text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)]"
                 >
                   <span className="inline-flex items-center gap-2"><CalendarDays size={14} className="text-[color:var(--detail-text-muted,#7B8FA5)]" />Date</span>
                   <ChevronRight size={14} className="text-[color:var(--detail-text-faint,#9CA3AF)]" />
@@ -198,7 +198,7 @@ function VersionDateSearch({ value, onChange }: { value: DateFilter; onChange: (
                   <button
                     key={op}
                     onClick={() => { setStep({ ...step, op }); setD1(''); setD2(''); }}
-                    className="flex w-full items-center justify-between gap-2 px-3 py-2 text-left text-[13px] text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F9FAFB)]"
+                    className="flex w-full items-center justify-between gap-2 px-3 py-2 text-left text-[13px] text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)]"
                   >
                     {op}<ChevronRight size={14} className="text-[color:var(--detail-text-faint,#9CA3AF)]" />
                   </button>
@@ -215,7 +215,7 @@ function VersionDateSearch({ value, onChange }: { value: DateFilter; onChange: (
                     key={p.label}
                     onClick={() => apply({ kind: 'within', label: p.label, days: p.days })}
                     className={`flex w-full items-center justify-between gap-2 px-3 py-2 text-left text-[13px] transition-colors ${
-                      value.kind === 'within' && value.label === p.label ? 'bg-[color:var(--detail-surface,#F5FAFF)] font-medium text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text,#364658)] hover:bg-[color:var(--detail-surface,#F9FAFB)]'
+                      value.kind === 'within' && value.label === p.label ? 'bg-[color:var(--detail-surface,#F5FAFF)] font-medium text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text,#364658)] hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)]'
                     }`}
                   >
                     {p.label}
@@ -225,7 +225,7 @@ function VersionDateSearch({ value, onChange }: { value: DateFilter; onChange: (
                 <div className="my-1 border-t border-[color:var(--detail-border-soft,#F0F2F5)]" />
                 <button
                   onClick={() => setStep({ ...step, op: 'is between' })}
-                  className="flex w-full items-center justify-between gap-2 px-3 py-2 text-left text-[13px] text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F9FAFB)]"
+                  className="flex w-full items-center justify-between gap-2 px-3 py-2 text-left text-[13px] text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)]"
                 >
                   Custom range…<ChevronRight size={14} className="text-[color:var(--detail-text-faint,#9CA3AF)]" />
                 </button>
@@ -237,7 +237,7 @@ function VersionDateSearch({ value, onChange }: { value: DateFilter; onChange: (
                 <div className="mb-1.5 text-[11px] font-semibold uppercase tracking-wide text-[color:var(--detail-text-muted,#7B8FA5)]">Date</div>
                 <input type="date" value={d1} onChange={(e) => setD1(e.target.value)} className={dateInput} />
                 <div className="mt-2 flex items-center justify-end gap-2">
-                  <button onClick={close} className="inline-flex h-7 items-center rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-2.5 text-[12px] font-medium text-[color:var(--default-button-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]">Cancel</button>
+                  <button onClick={close} className="inline-flex h-7 items-center rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-2.5 text-[12px] font-medium text-[color:var(--default-button-text,#364658)] transition-colors hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)]">Cancel</button>
                   <button
                     onClick={() => d1 && apply(step.op === 'is before' ? { kind: 'before', date: d1 } : { kind: 'after', date: d1 })}
                     disabled={!d1}
@@ -256,7 +256,7 @@ function VersionDateSearch({ value, onChange }: { value: DateFilter; onChange: (
                   <input type="date" value={d2} onChange={(e) => setD2(e.target.value)} className={dateInput} />
                 </div>
                 <div className="mt-2 flex items-center justify-end gap-2">
-                  <button onClick={close} className="inline-flex h-7 items-center rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-2.5 text-[12px] font-medium text-[color:var(--default-button-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]">Cancel</button>
+                  <button onClick={close} className="inline-flex h-7 items-center rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-2.5 text-[12px] font-medium text-[color:var(--default-button-text,#364658)] transition-colors hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)]">Cancel</button>
                   <button
                     onClick={() => (d1 || d2) && apply({ kind: 'between', from: d1, to: d2 })}
                     disabled={!d1 && !d2}
@@ -396,7 +396,7 @@ export function EndpointBomTab({ endpointId, hostName }: EndpointBomTabProps) {
                     key={t}
                     onClick={() => { setType(t); setShowTypes(false); setComponentsFor(null); }}
                     className={`flex w-full items-center justify-between gap-2 px-3 py-2 text-left text-[13px] transition-colors ${
-                      t === type ? 'bg-[color:var(--detail-surface,#F5FAFF)] font-medium text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text,#364658)] hover:bg-[color:var(--detail-surface,#F9FAFB)]'
+                      t === type ? 'bg-[color:var(--detail-surface,#F5FAFF)] font-medium text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text,#364658)] hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)]'
                     }`}
                   >
                     {t}
@@ -440,7 +440,7 @@ export function EndpointBomTab({ endpointId, hostName }: EndpointBomTabProps) {
                       key={p.key}
                       onClick={() => { setProductKey(p.key); setShowProducts(false); setComponentsFor(null); }}
                       className={`flex w-full items-center justify-between gap-2 px-3 py-2 text-left text-[13px] transition-colors ${
-                        p.key === productKey ? 'bg-[color:var(--detail-surface,#F5FAFF)] font-medium text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text,#364658)] hover:bg-[color:var(--detail-surface,#F9FAFB)]'
+                        p.key === productKey ? 'bg-[color:var(--detail-surface,#F5FAFF)] font-medium text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text,#364658)] hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)]'
                       }`}
                     >
                       <span className="truncate">
@@ -464,7 +464,7 @@ export function EndpointBomTab({ endpointId, hostName }: EndpointBomTabProps) {
         <button
           onClick={() => setShowPaths(true)}
           title="Manage scan paths"
-          className="flex size-9 flex-shrink-0 items-center justify-center rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text-muted,#7B8FA5)] transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)] hover:bg-[color:var(--detail-surface,#F5F7FA)] hover:text-[color:var(--detail-accent,#3D8BD0)]"
+          className="flex size-9 flex-shrink-0 items-center justify-center rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text-muted,#7B8FA5)] transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)] hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)] hover:text-[color:var(--detail-accent,#3D8BD0)]"
         >
           <Settings size={16} />
         </button>
@@ -492,7 +492,7 @@ export function EndpointBomTab({ endpointId, hostName }: EndpointBomTabProps) {
           <button
             onClick={() => setShowCompare(true)}
             disabled={versions.length < 2}
-            className="inline-flex h-8 flex-shrink-0 items-center gap-1.5 rounded border border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--page-background-color,#fff)] px-3 text-[13px] font-medium text-[color:var(--detail-accent,#3D8BD0)] transition-colors hover:bg-[color:var(--detail-surface,#F5FAFF)] disabled:cursor-not-allowed disabled:border-[color:var(--default-button-border,#DFE5ED)] disabled:text-[color:var(--detail-text-faint,#9CA3AF)] disabled:hover:bg-[color:var(--page-background-color,#fff)]"
+            className="inline-flex h-8 flex-shrink-0 items-center gap-1.5 rounded border border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--page-background-color,#fff)] px-3 text-[13px] font-medium text-[color:var(--detail-accent,#3D8BD0)] transition-colors hover:bg-[color:var(--dropdown-hover-background,#F5FAFF)] disabled:cursor-not-allowed disabled:border-[color:var(--default-button-border,#DFE5ED)] disabled:text-[color:var(--detail-text-faint,#9CA3AF)] disabled:hover:bg-[color:var(--page-background-color,#fff)]"
             title={versions.length < 2 ? 'Needs at least two versions to compare' : undefined}
           >
             <Columns3 size={15} /> Compare versions
@@ -625,7 +625,7 @@ export function EndpointBomTab({ endpointId, hostName }: EndpointBomTabProps) {
                   <div className="relative">
                     <button
                       onClick={() => setDownloadFor(downloadFor === v.v ? null : v.v)}
-                      className="flex size-8 items-center justify-center rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text-muted,#7B8FA5)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)] hover:text-[color:var(--detail-text,#364658)]"
+                      className="flex size-8 items-center justify-center rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text-muted,#7B8FA5)] transition-colors hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)] hover:text-[color:var(--detail-text,#364658)]"
                       title={`Download v${v.v}`}
                     ><Download size={15} /></button>
                     {downloadFor === v.v && (
@@ -640,7 +640,7 @@ export function EndpointBomTab({ endpointId, hostName }: EndpointBomTabProps) {
                   </div>
                   <button
                     onClick={() => { setComponentsCveFirst(false); setComponentsTab('All'); setComponentsFor(v.v); }}
-                    className="inline-flex h-8 items-center gap-1 rounded px-2 text-[13px] font-medium text-[color:var(--page-link-color,#3D8BD0)] transition-colors hover:bg-[color:var(--detail-surface,#F5FAFF)]"
+                    className="inline-flex h-8 items-center gap-1 rounded px-2 text-[13px] font-medium text-[color:var(--page-link-color,#3D8BD0)] transition-colors hover:bg-[color:var(--dropdown-hover-background,#F5FAFF)]"
                   >
                     {viewLabel(type)} · {count}
                     <ChevronRight size={14} />

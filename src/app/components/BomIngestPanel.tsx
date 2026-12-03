@@ -149,7 +149,7 @@ export function BomIngestPanel({ isOpen, onClose, onIngest }: BomIngestPanelProp
                         <button
                           onClick={() => { setCiId(o.id); setShowCiMenu(false); }}
                           className={`flex w-full items-center justify-between gap-2 px-3 py-2 text-left text-[13px] transition-colors ${
-                            o.id === ciId ? 'bg-[color:var(--detail-surface,#F5FAFF)] font-medium text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text,#364658)] hover:bg-[color:var(--detail-surface,#F9FAFB)]'
+                            o.id === ciId ? 'bg-[color:var(--detail-surface,#F5FAFF)] font-medium text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text,#364658)] hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)]'
                           }`}
                         >
                           <span className="min-w-0 truncate">
@@ -251,7 +251,7 @@ export function BomIngestPanel({ isOpen, onClose, onIngest }: BomIngestPanelProp
                 <button
                   onClick={() => apiUrl.trim() && toast.success('Fetched the document from the endpoint')}
                   disabled={!apiUrl.trim()}
-                  className="inline-flex h-9 flex-shrink-0 items-center rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-3 text-[13px] font-medium text-[color:var(--default-button-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)] disabled:cursor-not-allowed disabled:text-[color:var(--detail-text-faint,#9CA3AF)]"
+                  className="inline-flex h-9 flex-shrink-0 items-center rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-3 text-[13px] font-medium text-[color:var(--default-button-text,#364658)] transition-colors hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)] disabled:cursor-not-allowed disabled:text-[color:var(--detail-text-faint,#9CA3AF)]"
                 >Fetch</button>
               </div>
             </Field>
@@ -264,7 +264,7 @@ export function BomIngestPanel({ isOpen, onClose, onIngest }: BomIngestPanelProp
             {!ciId ? 'Pick a CI to map the components to.' : !hasSource ? 'Add a file or an API endpoint.' : 'Ready to ingest.'}
           </span>
           <div className="flex items-center gap-2">
-            <button onClick={onClose} className="inline-flex h-8 items-center rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-4 text-[13px] font-medium text-[color:var(--default-button-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]">
+            <button onClick={onClose} className="inline-flex h-8 items-center rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-4 text-[13px] font-medium text-[color:var(--default-button-text,#364658)] transition-colors hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)]">
               Cancel
             </button>
             <button
@@ -324,7 +324,7 @@ export function BomIngestPanel({ isOpen, onClose, onIngest }: BomIngestPanelProp
             <div className="flex items-center justify-end gap-2 border-t border-[color:var(--detail-border,#DFE5ED)] px-5 py-3">
               <button
                 onClick={() => { setAdding(false); setNewTouched(false); }}
-                className="inline-flex h-8 items-center rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-4 text-[13px] font-medium text-[color:var(--default-button-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]"
+                className="inline-flex h-8 items-center rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-4 text-[13px] font-medium text-[color:var(--default-button-text,#364658)] transition-colors hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)]"
               >Cancel</button>
               <button
                 onClick={saveNewCi}

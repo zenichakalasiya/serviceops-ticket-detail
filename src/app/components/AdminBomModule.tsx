@@ -22,7 +22,7 @@ import type { Targeting } from './AdminBomTargeting';
 
 export type BomAdminScreen = 'landing' | 'licensing' | 'scheduler' | 'retention';
 
-const btnSecondary = 'inline-flex h-8 items-center gap-1.5 rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-3 text-[13px] font-medium text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]';
+const btnSecondary = 'inline-flex h-8 items-center gap-1.5 rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-3 text-[13px] font-medium text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)]';
 const btnPrimary = 'inline-flex h-8 items-center gap-1.5 rounded bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] px-3 text-[13px] font-medium text-[color:var(--on-fill,#fff)] transition-colors hover:bg-[color:var(--primary-button-hover-bg,#3479b5)] hover:[--on-fill:var(--primary-button-text,#fff)]';
 const inputCls = 'h-9 w-full rounded border border-[color:var(--field-border-color,#d1d5db)] bg-[color:var(--page-background-color,#fff)] px-3 text-[13px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9ca3af)] focus:border-[color:var(--focus-color,#3D8BD0)] focus:outline-none focus:ring-1 focus:ring-[color:var(--focus-color,#3D8BD0)]';
 
@@ -104,7 +104,7 @@ function Select({ value, options, onChange, width = 'w-[150px]' }: { value: stri
                 key={o}
                 onClick={() => { onChange(o); setOpen(false); }}
                 className={`flex w-full items-center justify-between gap-2 px-3 py-2 text-left text-[13px] transition-colors ${
-                  o === value ? 'bg-[color:var(--detail-surface,#F5FAFF)] font-medium text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text,#364658)] hover:bg-[color:var(--detail-surface,#F9FAFB)]'
+                  o === value ? 'bg-[color:var(--detail-surface,#F5FAFF)] font-medium text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text,#364658)] hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)]'
                 }`}
               >
                 <span className="truncate">{o}</span>
@@ -307,7 +307,7 @@ function Licensing({ go }: { go: (s: BomAdminScreen) => void }) {
               {rows.length === 0 ? (
                 <tr><td colSpan={9} className="px-4 py-12 text-center text-[13px] text-[color:var(--detail-text-faint,#9CA3AF)]">No CIs in this list.</td></tr>
               ) : rows.map((c) => (
-                <tr key={c.id} className="transition-colors hover:bg-[color:var(--detail-surface,#f9fafb)]">
+                <tr key={c.id} className="transition-colors hover:bg-[color:var(--dropdown-hover-background,#f9fafb)]">
                   <td className="px-4 py-3">
                     <input type="checkbox" className="h-3.5 w-3.5 cursor-pointer rounded border-[color:var(--field-border-color,#d1d5db)] text-[color:var(--detail-accent,#3D8BD0)] focus:ring-[color:var(--focus-color,#3D8BD0)] focus:ring-offset-0" />
                   </td>
@@ -391,7 +391,7 @@ function AddCisDrawer({ isOpen, onClose, seats, onAdd }: { isOpen: boolean; onCl
             </thead>
             <tbody className="divide-y divide-[color:var(--detail-border,#e5e7eb)]">
               {UNENROLLED_CIS.map((c) => (
-                <tr key={c.id} className="cursor-pointer transition-colors hover:bg-[color:var(--detail-surface,#f9fafb)]" onClick={() => setPicked((p) => p.includes(c.id) ? p.filter((x) => x !== c.id) : [...p, c.id])}>
+                <tr key={c.id} className="cursor-pointer transition-colors hover:bg-[color:var(--dropdown-hover-background,#f9fafb)]" onClick={() => setPicked((p) => p.includes(c.id) ? p.filter((x) => x !== c.id) : [...p, c.id])}>
                   <td className="px-3 py-3">
                     <input type="checkbox" checked={picked.includes(c.id)} onChange={() => {}} className="h-3.5 w-3.5 cursor-pointer rounded border-[color:var(--field-border-color,#d1d5db)] text-[color:var(--detail-accent,#3D8BD0)] focus:ring-[color:var(--focus-color,#3D8BD0)] focus:ring-offset-0" />
                   </td>
@@ -581,7 +581,7 @@ function Scheduler({ go }: { go: (s: BomAdminScreen) => void }) {
             </thead>
             <tbody className="divide-y divide-[color:var(--detail-border,#e5e7eb)]">
               {rows.map((p) => (
-                <tr key={p.id} className="transition-colors hover:bg-[color:var(--detail-surface,#f9fafb)]">
+                <tr key={p.id} className="transition-colors hover:bg-[color:var(--dropdown-hover-background,#f9fafb)]">
                   <td className="px-4 py-3">
                     <div className={`text-[13px] font-medium ${p.status === 'Disabled' ? 'text-[color:var(--detail-text-muted,#7B8FA5)]' : 'text-[color:var(--detail-text,#364658)]'}`}>{p.name}</div>
                     <div className="font-mono text-[11px] text-[color:var(--detail-text-faint,#9CA3AF)]">{p.id}</div>
@@ -604,7 +604,7 @@ function Scheduler({ go }: { go: (s: BomAdminScreen) => void }) {
                       <button onClick={() => toast.success(`Editing ${p.name}`)} className={btnSecondary}>Edit</button>
                       <button
                         onClick={() => setPolicies((ps) => ps.map((x) => (x.id === p.id ? { ...x, status: x.status === 'Active' ? 'Disabled' : 'Active' } : x)))}
-                        className="flex size-8 items-center justify-center rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text-muted,#7B8FA5)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)] hover:text-[color:var(--detail-text,#364658)]"
+                        className="flex size-8 items-center justify-center rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text-muted,#7B8FA5)] transition-colors hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)] hover:text-[color:var(--detail-text,#364658)]"
                         title={p.status === 'Active' ? 'Disable' : 'Enable'}
                       ><MoreVertical size={15} /></button>
                     </div>
@@ -772,7 +772,7 @@ function Retention({ go }: { go: (s: BomAdminScreen) => void }) {
               {exceptions.length === 0 ? (
                 <tr><td colSpan={5} className="px-4 py-12 text-center text-[13px] text-[color:var(--detail-text-faint,#9CA3AF)]">No exceptions — every CI follows the default policy.</td></tr>
               ) : exceptions.map((e) => (
-                <tr key={e.id} className="transition-colors hover:bg-[color:var(--detail-surface,#f9fafb)]">
+                <tr key={e.id} className="transition-colors hover:bg-[color:var(--dropdown-hover-background,#f9fafb)]">
                   <td className="px-4 py-3">
                     <div className="text-[13px] font-medium text-[color:var(--detail-text,#364658)]">{e.name}</div>
                     <div className="font-mono text-[11px] text-[color:var(--detail-text-faint,#9CA3AF)]">{e.id} · overrides default</div>

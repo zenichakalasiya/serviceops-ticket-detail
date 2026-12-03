@@ -387,7 +387,7 @@ function AttrPicker({
             <button
               key={a.key}
               onClick={() => onPick(a.key)}
-              className="flex w-full items-center px-3 py-2 text-left text-[13px] text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F9FAFB)]"
+              className="flex w-full items-center px-3 py-2 text-left text-[13px] text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)]"
             >
               {a.label}
             </button>
@@ -461,7 +461,7 @@ function Chip({
                   onChange({ ...rule, condition: c, values: NEEDS_VALUE(c) ? rule.values : [] });
                   setCondOpen(false);
                 }}
-                className="flex w-full items-center justify-between gap-2 px-3 py-1.5 text-left text-[13px] text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F9FAFB)]"
+                className="flex w-full items-center justify-between gap-2 px-3 py-1.5 text-left text-[13px] text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)]"
               >
                 {c}
                 {rule.condition === c && <Check size={13} className="text-[color:var(--detail-accent,#3D8BD0)]" />}
@@ -535,7 +535,7 @@ function Chip({
                           <button
                             key={o.label}
                             onClick={() => toggleValue(o.label)}
-                            className="flex w-full items-center gap-2.5 px-3 py-1.5 text-left transition-colors hover:bg-[color:var(--detail-surface,#F9FAFB)]"
+                            className="flex w-full items-center gap-2.5 px-3 py-1.5 text-left transition-colors hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)]"
                           >
                             <input type="checkbox" readOnly checked={on} tabIndex={-1} className="pointer-events-none" />
                             {attr.people ? (
@@ -577,7 +577,7 @@ function Chip({
           <div className={`${POPUP} right-0 top-full mt-1 w-[160px] py-1`}>
             <button
               onClick={() => onChange({ ...rule, values: [] })}
-              className="flex w-full items-center gap-2 px-3 py-1.5 text-left text-[13px] text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F9FAFB)]"
+              className="flex w-full items-center gap-2 px-3 py-1.5 text-left text-[13px] text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)]"
             >
               <X size={13} className="text-[color:var(--detail-text-muted,#7B8FA5)]" />
               Clear value
@@ -800,7 +800,7 @@ function QuickFilters({ rules, setRules, filters = DEFAULT_QUICK }: { rules: Fil
     if (active) return null;
     const tone = open === field
       ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--detail-pill-bg,#EBF5FF)] text-[color:var(--detail-accent,#3D8BD0)]'
-      : 'border-[color:var(--detail-border,#DFE5ED)] text-[color:var(--detail-text-secondary,#64748B)] hover:bg-[color:var(--detail-surface,#F5F7FA)] hover:text-[color:var(--detail-text,#364658)]';
+      : 'border-[color:var(--detail-border,#DFE5ED)] text-[color:var(--detail-text-secondary,#64748B)] hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)] hover:text-[color:var(--detail-text,#364658)]';
     return (
       <Tooltip delayDuration={200}>
         <TooltipTrigger asChild>
@@ -861,7 +861,7 @@ function QuickFilters({ rules, setRules, filters = DEFAULT_QUICK }: { rules: Fil
                   <button
                     onClick={() => { setOpen(null); setRules(rules.filter((r) => r.field !== f.field)); }}
                     className={`flex w-full items-center gap-2 px-3 py-1.5 text-left text-[13px] transition-colors ${
-                      none ? 'bg-[color:var(--detail-pill-bg,#EBF5FF)] font-medium text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text,#364658)] hover:bg-[color:var(--detail-surface,#F9FAFB)]'
+                      none ? 'bg-[color:var(--detail-pill-bg,#EBF5FF)] font-medium text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text,#364658)] hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)]'
                     }`}
                   >
                     <span className="min-w-0 flex-1 truncate">{f.allLabel}</span>
@@ -887,7 +887,7 @@ function QuickFilters({ rules, setRules, filters = DEFAULT_QUICK }: { rules: Fil
                   <button
                     onClick={() => toggle(f.field, o.label)}
                     className={`flex w-full items-center gap-2 px-3 py-1.5 text-left text-[13px] transition-colors ${
-                      on ? 'bg-[color:var(--detail-pill-bg,#EBF5FF)] font-medium text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text,#364658)] hover:bg-[color:var(--detail-surface,#F9FAFB)]'
+                      on ? 'bg-[color:var(--detail-pill-bg,#EBF5FF)] font-medium text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text,#364658)] hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)]'
                     }`}
                   >
                     {f.iconOf ? (
@@ -948,7 +948,7 @@ function ThresholdPopup({ def, rule, onApply }: {
           const on = cur === String(p);
           return (
             <button key={p} type="button" onClick={() => onApply(op, [String(p)])}
-              className={'h-8 rounded border text-[13px] tabular-nums transition-colors ' + (on ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--detail-pill-bg,#EBF5FF)] font-medium text-[color:var(--detail-accent,#3D8BD0)]' : 'border-[color:var(--default-button-border,#DFE5ED)] text-[color:var(--default-button-text,#364658)] hover:border-[color:var(--detail-accent,#3D8BD0)] hover:bg-[color:var(--detail-surface,#F5F9FE)]')}>
+              className={'h-8 rounded border text-[13px] tabular-nums transition-colors ' + (on ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--detail-pill-bg,#EBF5FF)] font-medium text-[color:var(--detail-accent,#3D8BD0)]' : 'border-[color:var(--default-button-border,#DFE5ED)] text-[color:var(--default-button-text,#364658)] hover:border-[color:var(--detail-accent,#3D8BD0)] hover:bg-[color:var(--dropdown-hover-background,#F5F9FE)]')}>
               {p}{t.unit}
             </button>
           );
@@ -1050,7 +1050,7 @@ export function TicketFilterBar({
         {rules.length === 0 ? (
           <button
             onClick={() => setPickerOpen((v) => !v)}
-            className="inline-flex h-8 items-center gap-1.5 rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-2.5 text-[13px] font-medium text-[color:var(--default-button-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]"
+            className="inline-flex h-8 items-center gap-1.5 rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-2.5 text-[13px] font-medium text-[color:var(--default-button-text,#364658)] transition-colors hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)]"
           >
             <Filter size={14} />
             Filters

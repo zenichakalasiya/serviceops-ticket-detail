@@ -34,7 +34,7 @@ const flip = (j: 'And' | 'Or'): 'And' | 'Or' => (j === 'And' ? 'Or' : 'And');
 type Kind = 'when' | 'if' | 'then';
 const TINT: Record<Kind, { row: string; badge: string }> = {
   /* Written out whole: Tailwind only generates classes it can read literally in the source. */
-  when: { row: 'group-hover/block:bg-[color:var(--detail-surface,#F2F8FD)]', badge: 'bg-[color:var(--detail-segment-active-bg,#E2EDF5)] text-[color:var(--detail-accent,#2F74B5)]' },
+  when: { row: 'group-hover/block:bg-[color:var(--dropdown-hover-background,#F2F8FD)]', badge: 'bg-[color:var(--detail-segment-active-bg,#E2EDF5)] text-[color:var(--detail-accent,#2F74B5)]' },
   if: { row: 'group-hover/block:bg-[color:var(--detail-tag-warning-bg,#FFFAF2)]', badge: 'bg-[color:var(--detail-tag-warning-bg,#FDEFD9)] text-[color:var(--detail-tag-warning-text,#B45309)]' },
   then: { row: 'group-hover/block:bg-[color:var(--detail-tag-success-bg,#F6FBF1)]', badge: 'bg-[color:var(--detail-tag-success-bg,#E7F4D9)] text-[color:var(--lime-70,#4D8A1A)]' },
 };
@@ -129,7 +129,7 @@ function StepMenu({ anchor, onPick, onClose }: { anchor: DOMRect; onPick: (p: Pi
             <span className="text-[11px] text-[color:var(--detail-text-faint,#98A2B3)]">Quick</span>
             {QUICK.map((c) => (
               <button key={c.type} type="button" onClick={() => onPick({ what: 'action', type: c.type })}
-                className="inline-flex h-7 items-center gap-1 rounded-full border border-[color:var(--default-button-border,#DFE5ED)] px-2.5 text-[12px] font-medium text-[color:var(--default-button-text,#364658)] hover:bg-[color:var(--detail-surface,#F5F7FA)]">
+                className="inline-flex h-7 items-center gap-1 rounded-full border border-[color:var(--default-button-border,#DFE5ED)] px-2.5 text-[12px] font-medium text-[color:var(--default-button-text,#364658)] hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)]">
                 {c.icon}{c.label}
               </button>
             ))}
@@ -144,7 +144,7 @@ function StepMenu({ anchor, onPick, onClose }: { anchor: DOMRect; onPick: (p: Pi
             <div key={m.key}>
               {head && <div className="px-1.5 pb-1 pt-2 text-[11px] font-medium text-[color:var(--detail-text-faint,#98A2B3)]">{head}</div>}
               <button type="button" onMouseEnter={() => setHover(m)} onMouseLeave={() => setHover(null)} onClick={() => onPick(m.pick)}
-                className="flex w-full items-center gap-3 rounded-lg px-2 py-2 text-left transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]">
+                className="flex w-full items-center gap-3 rounded-lg px-2 py-2 text-left transition-colors hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)]">
                 <span className={'flex size-8 flex-shrink-0 items-center justify-center rounded-lg ' + tone}>{m.icon}</span>
                 <span className="min-w-0 flex-1">
                   <span className="block text-[13px] font-medium text-[color:var(--detail-text,#364658)]">{m.label}</span>

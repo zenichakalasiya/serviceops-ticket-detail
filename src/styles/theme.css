@@ -1513,3 +1513,26 @@ html[data-palette='mono'][data-theme='dark-theme'] {
 }
 html[data-palette='mono'] .dash-root { --amber-dot: #ff8629; --chart-3: #ff8629; }
 html[data-palette='mono'] .dash-root[data-theme='dark'] { --amber-dot: #ff8629; --chart-3: #ffb67a; }
+
+/* CHECKBOX matched to the OneOps product (Zeni, 3 Dec 2026): a clear box with a grey outline; ticked, it fills
+   with the primary colour and the tick takes the primary's text colour. A native checkbox cannot colour its
+   own outline, so on the Black theme it is drawn here. Size is left as each screen set it. */
+html[data-palette='mono'] input[type='checkbox'] {
+  -webkit-appearance: none; appearance: none; flex-shrink: 0;
+  border: 1px solid var(--border-color-hover, #cad3e2); border-radius: 3px;
+  background: transparent center / 100% 100% no-repeat;
+}
+html[data-palette='mono'] input[type='checkbox']:checked, html[data-palette='mono'] input[type='checkbox']:indeterminate {
+  background-color: var(--primary-button-bg, #07101f); border-color: var(--primary-button-bg, #07101f);
+}
+html[data-palette='mono'] input[type='checkbox']:checked { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23ffffff' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 8.4l2.6 2.6L12 5.4'/%3E%3C/svg%3E"); }
+html[data-palette='mono'] input[type='checkbox']:indeterminate { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23ffffff' stroke-width='1.9' stroke-linecap='round'%3E%3Cpath d='M4.5 8h7'/%3E%3C/svg%3E"); }
+html[data-palette='mono'][data-theme='dark-theme'] input[type='checkbox']:checked { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%230b1627' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 8.4l2.6 2.6L12 5.4'/%3E%3C/svg%3E"); }
+html[data-palette='mono'][data-theme='dark-theme'] input[type='checkbox']:indeterminate { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%230b1627' stroke-width='1.9' stroke-linecap='round'%3E%3Cpath d='M4.5 8h7'/%3E%3C/svg%3E"); }
+html[data-palette='mono'] input[type='checkbox']:disabled { opacity: 0.5; }
+html[data-palette='mono'] input[type='checkbox']:focus-visible { outline: 2px solid var(--focus-color, #0262de); outline-offset: 1px; }
+/* The drawn checkbox keeps the native 13px unless a screen gives it a size (in the base layer, so any size class wins). */
+@layer base { html[data-palette='mono'] input[type='checkbox'] { width: 13px; height: 13px; } }
+/* A selected or keyboard-focused grid row has its own fill (their --tbl-selected), so pills on it stay visible. */
+html[data-palette='mono'] { --grid-row-selected: #f6f9fc; }
+html[data-palette='mono'][data-theme='dark-theme'] { --grid-row-selected: #0b1627; }

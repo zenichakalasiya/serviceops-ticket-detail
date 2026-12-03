@@ -126,7 +126,7 @@ function WorkflowListing({ rows, loaded, onOpen }: { rows: WorkflowRecord[]; loa
             ) : pageRows.map((r) => {
               const mod = workflowModule(r.doc);
               return (
-                <tr key={r.id} className="transition-colors hover:bg-[color:var(--detail-surface,#f9fafb)]">
+                <tr key={r.id} className="transition-colors hover:bg-[color:var(--dropdown-hover-background,#f9fafb)]">
                   <td className="whitespace-nowrap px-4 py-3">
                     <span className="rounded bg-[color:var(--detail-pill-bg,#e8f4fd)] px-1.5 py-0.5 text-[12px] font-medium text-[color:var(--detail-accent,#3D8BD0)]">{r.id}</span>
                   </td>
@@ -263,7 +263,7 @@ function WorkflowEditor({ record, onClose, onOpen }: { record: WorkflowRecord; o
             )}
           </div>
           <div className="relative">
-            <button type="button" aria-label="More actions" onClick={() => setMenu(menu === 'more' ? null : 'more')} className="flex size-8 items-center justify-center rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text-secondary,#64748B)] transition-colors hover:bg-[color:var(--detail-surface,#F9FAFB)]"><MoreVertical size={15} /></button>
+            <button type="button" aria-label="More actions" onClick={() => setMenu(menu === 'more' ? null : 'more')} className="flex size-8 items-center justify-center rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text-secondary,#64748B)] transition-colors hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)]"><MoreVertical size={15} /></button>
             {menu === 'more' && (
               <Menu>
                 <MenuItem icon={<Copy size={15} />} title="Duplicate workflow" onClick={() => { setMenu(null); const c = workflowStore.duplicate(record.id); if (c) { toast.success(`Duplicated as “${c.name}”`); onOpen(c.id); } }} />
@@ -310,7 +310,7 @@ function Menu({ children }: { children: React.ReactNode }) {
 
 function MenuItem({ title, sub, icon, danger, onClick }: { title: string; sub?: string; icon?: React.ReactNode; danger?: boolean; onClick: () => void }) {
   return (
-    <button type="button" onClick={onClick} className={`flex w-full items-start gap-2.5 rounded px-2.5 py-2 text-left transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)] ${danger ? 'text-[color:var(--detail-tag-danger-text,#DC2626)]' : 'text-[color:var(--detail-text,#364658)]'}`}>
+    <button type="button" onClick={onClick} className={`flex w-full items-start gap-2.5 rounded px-2.5 py-2 text-left transition-colors hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)] ${danger ? 'text-[color:var(--detail-tag-danger-text,#DC2626)]' : 'text-[color:var(--detail-text,#364658)]'}`}>
       {icon && <span className="mt-0.5 flex-shrink-0">{icon}</span>}
       <span className="min-w-0">
         <span className="block text-[13px] font-medium">{title}</span>

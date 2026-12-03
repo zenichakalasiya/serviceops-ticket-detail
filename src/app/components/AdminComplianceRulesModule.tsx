@@ -108,7 +108,7 @@ export function AdminComplianceRulesModule({ benchmarks = BENCHMARKS_SEED }: { b
             {pageRows.length === 0 ? (
               <tr><td colSpan={7} className="px-4 py-12 text-center text-[13px] text-[color:var(--detail-text-faint,#9CA3AF)]">No rule matches these filters.</td></tr>
             ) : pageRows.map((r) => (
-              <tr key={r.id} onClick={() => setOpenId(r.id)} className="cursor-pointer transition-colors hover:bg-[color:var(--detail-surface,#f9fafb)]">
+              <tr key={r.id} onClick={() => setOpenId(r.id)} className="cursor-pointer transition-colors hover:bg-[color:var(--dropdown-hover-background,#f9fafb)]">
                 <td className="px-4 py-3"><span className="inline-block whitespace-nowrap rounded bg-[color:var(--detail-pill-bg,#e8f4fd)] px-2 py-0.5 text-[12px] font-semibold text-[color:var(--detail-accent,#3D8BD0)]">{ruleCode(r.id)}</span></td>
                 <td className="px-4 py-3"><span className="line-clamp-2 break-words text-[13px] text-[color:var(--detail-text,#364658)]" title={r.name}>{r.name}</span></td>
                 {/* The technician listing's severity cell: a dot and the word. */}

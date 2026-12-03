@@ -44,7 +44,7 @@ export function TicketActionsMenu({ onOpenApprovalPopup, onRestartOnboarding, on
   }) => (
     <button
       onClick={() => { onClick?.(); close(); }}
-      className="w-full px-4 py-2 text-[13px] text-left hover:bg-[color:var(--detail-surface,#F9FAFB)] text-[color:var(--detail-text,#364658)] transition-colors flex items-center gap-2"
+      className="w-full px-4 py-2 text-[13px] text-left hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] text-[color:var(--detail-text,#364658)] transition-colors flex items-center gap-2"
     >
       <span className="text-[color:var(--detail-text-secondary,#6B7280)] flex-shrink-0">{icon}</span>
       <span className="flex-1 whitespace-nowrap">{label}</span>
@@ -62,7 +62,7 @@ export function TicketActionsMenu({ onOpenApprovalPopup, onRestartOnboarding, on
     <div className="relative" ref={actionsMenuRef}>
       <button
         onClick={() => setShowActionsMenu(!showActionsMenu)}
-        className="inline-flex items-center justify-center h-8 w-8 bg-[color:var(--page-background-color,#fff)] border border-[color:var(--default-button-border,#DFE5ED)] rounded hover:bg-[color:var(--detail-surface,#F5F7FA)]"
+        className="inline-flex items-center justify-center h-8 w-8 bg-[color:var(--page-background-color,#fff)] border border-[color:var(--default-button-border,#DFE5ED)] rounded hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)]"
       >
         <MoreVertical size={16} className="text-[color:var(--detail-text-secondary,#6b7280)]" />
       </button>

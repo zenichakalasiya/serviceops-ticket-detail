@@ -261,7 +261,7 @@ export function AdditionalFieldsAccordion(props: AdditionalFieldsAccordionProps)
       <div className="sticky z-40 rounded-t-lg bg-[color:var(--page-background-color,#fff)]" style={{ top: 'var(--panel-header-h, 86px)' }}>
         <div
           onClick={() => setAdditionalFieldsExpanded(!additionalFieldsExpanded)}
-          className="w-full p-4 flex items-center justify-between hover:bg-[color:var(--detail-surface,#F8F9FB)] transition-colors rounded-lg cursor-pointer"
+          className="w-full p-4 flex items-center justify-between hover:bg-[color:var(--dropdown-hover-background,#F8F9FB)] transition-colors rounded-lg cursor-pointer"
         >
           <div className="flex items-center gap-2">
             <Tag size={16} className="text-[color:var(--detail-text,#364658)]" />
@@ -332,7 +332,7 @@ export function AdditionalFieldsAccordion(props: AdditionalFieldsAccordionProps)
                       {projectNameOptions.map((option) => (
                         <button
                           key={option.label}
-                          className="w-full flex items-center gap-3 px-4 py-2.5 hover:bg-[color:var(--detail-surface,#F9FAFB)] text-left transition-colors"
+                          className="w-full flex items-center gap-3 px-4 py-2.5 hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] text-left transition-colors"
                           onClick={() => {
                             setSelectedProjectName(option.label);
                             setShowProjectNameDropdown(false);
@@ -390,7 +390,7 @@ export function AdditionalFieldsAccordion(props: AdditionalFieldsAccordionProps)
                       {costCenterOptions.map((option) => (
                         <button
                           key={option.label}
-                          className="w-full flex items-center gap-3 px-4 py-2.5 hover:bg-[color:var(--detail-surface,#F9FAFB)] text-left transition-colors"
+                          className="w-full flex items-center gap-3 px-4 py-2.5 hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] text-left transition-colors"
                           onClick={() => {
                             setSelectedCostCenter(option.label);
                             setShowCostCenterDropdown(false);
@@ -434,7 +434,7 @@ export function AdditionalFieldsAccordion(props: AdditionalFieldsAccordionProps)
                   type="text"
                   value={companyValue}
                   onChange={(e) => setCompanyValue(e.target.value)}
-                  className="flex-1 px-3 py-2 text-[13px] text-[color:var(--detail-text,#364658)] rounded hover:bg-[color:var(--detail-surface,#F5F7FA)] focus:outline-none focus:ring-2 focus:ring-[color:var(--focus-color,#3D8BD0)] focus:border-transparent focus:bg-[color:var(--page-background-color,#fff)]"
+                  className="flex-1 px-3 py-2 text-[13px] text-[color:var(--detail-text,#364658)] rounded hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)] focus:outline-none focus:ring-2 focus:ring-[color:var(--focus-color,#3D8BD0)] focus:border-transparent focus:bg-[color:var(--page-background-color,#fff)]"
                 />
               </div>
               )}
@@ -462,7 +462,7 @@ export function AdditionalFieldsAccordion(props: AdditionalFieldsAccordionProps)
                 </div>
                 <div className="group relative flex-1" ref={buildingDropdownRef}>
                   <button
-                    className="w-full pl-3 pr-8 py-2 text-[13px] text-[color:var(--detail-text,#364658)] rounded-md hover:bg-[color:var(--detail-surface,#F5F7FA)] focus:outline-none focus:ring-2 focus:ring-[color:var(--focus-color,#3D8BD0)] focus:border-transparent focus:bg-[color:var(--page-background-color,#fff)] text-left"
+                    className="w-full pl-3 pr-8 py-2 text-[13px] text-[color:var(--detail-text,#364658)] rounded-md hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)] focus:outline-none focus:ring-2 focus:ring-[color:var(--focus-color,#3D8BD0)] focus:border-transparent focus:bg-[color:var(--page-background-color,#fff)] text-left"
                     onClick={() => setShowBuildingDropdown(!showBuildingDropdown)}
                   >
                     {selectedBuilding}
@@ -474,7 +474,7 @@ export function AdditionalFieldsAccordion(props: AdditionalFieldsAccordionProps)
                       {buildingOptions.map((option) => (
                         <button
                           key={option.label}
-                          className="w-full flex items-center gap-3 px-4 py-2.5 hover:bg-[color:var(--detail-surface,#F9FAFB)] text-left transition-colors"
+                          className="w-full flex items-center gap-3 px-4 py-2.5 hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] text-left transition-colors"
                           onClick={() => {
                             setSelectedBuilding(option.label);
                             setShowBuildingDropdown(false);
@@ -528,7 +528,7 @@ export function AdditionalFieldsAccordion(props: AdditionalFieldsAccordionProps)
                       {requestChannelOptions.map((option) => (
                         <button
                           key={option.label}
-                          className="w-full flex items-center gap-3 px-4 py-2.5 hover:bg-[color:var(--detail-surface,#F9FAFB)] text-left transition-colors"
+                          className="w-full flex items-center gap-3 px-4 py-2.5 hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] text-left transition-colors"
                           onClick={() => {
                             setSelectedRequestChannel(option.label);
                             setShowRequestChannelDropdown(false);
@@ -554,7 +554,7 @@ export function AdditionalFieldsAccordion(props: AdditionalFieldsAccordionProps)
                     <TooltipTrigger asChild>
                       <button
                         onClick={() => setShowDescriptionExpand(true)}
-                        className="flex-1 min-w-0 flex items-center justify-between gap-2 px-3 py-2 text-[13px] rounded hover:bg-[color:var(--detail-surface,#F5F7FA)] transition-colors text-left"
+                        className="flex-1 min-w-0 flex items-center justify-between gap-2 px-3 py-2 text-[13px] rounded hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)] transition-colors text-left"
                       >
                         <span className={`truncate ${descriptionValue ? 'text-[color:var(--detail-text,#364658)]' : 'text-[color:var(--detail-text-faint,#9CA3AF)]'}`}>
                           {descriptionValue || 'Add description'}
@@ -627,7 +627,7 @@ export function AdditionalFieldsAccordion(props: AdditionalFieldsAccordionProps)
                             type="text"
                             value={customVal(f.label, f.value)}
                             onChange={(e) => setCustomVal(f.label, e.target.value)}
-                            className={`w-full ${f.color ? 'pl-6' : 'pl-3'} pr-3 py-2 text-[13px] text-[color:var(--detail-text,#364658)] bg-transparent rounded hover:bg-[color:var(--detail-surface,#F5F7FA)] focus:outline-none focus:ring-2 focus:ring-[color:var(--focus-color,#3D8BD0)] focus:border-transparent focus:bg-[color:var(--page-background-color,#fff)] transition-colors`}
+                            className={`w-full ${f.color ? 'pl-6' : 'pl-3'} pr-3 py-2 text-[13px] text-[color:var(--detail-text,#364658)] bg-transparent rounded hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)] focus:outline-none focus:ring-2 focus:ring-[color:var(--focus-color,#3D8BD0)] focus:border-transparent focus:bg-[color:var(--page-background-color,#fff)] transition-colors`}
                           />
                         </div>
                       </div>

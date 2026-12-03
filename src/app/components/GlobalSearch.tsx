@@ -105,7 +105,7 @@ export function GlobalSearchButton() {
     <button
       onClick={() => window.dispatchEvent(new CustomEvent('open-global-search'))}
       aria-keyshortcuts="Control+K /"
-      className="group mr-1 flex h-8 w-[260px] items-center gap-2 rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-2.5 text-left transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)] hover:bg-[color:var(--detail-surface,#F8FAFC)]"
+      className="group mr-1 flex h-8 w-[260px] items-center gap-2 rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-2.5 text-left transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)] hover:bg-[color:var(--dropdown-hover-background,#F8FAFC)]"
     >
       <Search size={15} className="flex-shrink-0 text-[color:var(--detail-text-faint,#9CA3AF)] transition-colors group-hover:text-[color:var(--detail-accent,#3D8BD0)]" />
       <span className="flex-1 truncate text-[13px] text-[color:var(--detail-text-faint,#9CA3AF)]">Search ServiceOps</span>
@@ -150,7 +150,7 @@ function ResultRow({ hit, active, onHover, onOpen, terms }: RowProps) {
       onMouseMove={onHover}
       onClick={(e) => onOpen(e.metaKey || e.ctrlKey)}
       className={`flex w-full items-center gap-3 rounded px-3 py-2 text-left transition-colors ${
-        active ? 'bg-[color:var(--detail-pill-bg,#EBF5FF)]' : 'hover:bg-[color:var(--detail-surface,#F8FAFC)]'
+        active ? 'bg-[color:var(--detail-pill-bg,#EBF5FF)]' : 'hover:bg-[color:var(--dropdown-hover-background,#F8FAFC)]'
       }`}
     >
       <span className={`flex size-8 flex-shrink-0 items-center justify-center rounded ${
@@ -200,7 +200,7 @@ function DominantRow({ hit, reason, active, onHover, onOpen }: Omit<RowProps, 't
       onMouseMove={onHover}
       onClick={(e) => onOpen(e.metaKey || e.ctrlKey)}
       className={`mb-1 flex w-full items-center gap-3 rounded border px-3 py-2.5 text-left transition-colors ${
-        active ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--detail-pill-bg,#EBF5FF)]' : 'border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] hover:bg-[color:var(--detail-surface,#F8FAFC)]'
+        active ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--detail-pill-bg,#EBF5FF)]' : 'border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] hover:bg-[color:var(--dropdown-hover-background,#F8FAFC)]'
       }`}
     >
       <span className="flex size-9 flex-shrink-0 items-center justify-center rounded bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] text-[color:var(--on-fill,#fff)]">
@@ -628,7 +628,7 @@ export function GlobalSearch({ activePage, onNavigate }: GlobalSearchProps) {
           onMouseMove={() => setActiveIdx(i)}
           onClick={() => seeAll(group)}
           className={`flex w-full items-center gap-1.5 rounded px-3 py-1.5 text-[12px] font-medium text-[color:var(--detail-accent,#3D8BD0)] transition-colors ${
-            i === activeIdx ? 'bg-[color:var(--detail-pill-bg,#EBF5FF)]' : 'hover:bg-[color:var(--detail-surface,#F8FAFC)]'
+            i === activeIdx ? 'bg-[color:var(--detail-pill-bg,#EBF5FF)]' : 'hover:bg-[color:var(--dropdown-hover-background,#F8FAFC)]'
           }`}
         >
           See all {total} in {group} <ChevronRight size={13} />
@@ -1154,7 +1154,7 @@ export function GlobalSearch({ activePage, onNavigate }: GlobalSearchProps) {
                     <button
                       key={r.id}
                       onClick={() => { setSearchRole(r.id); setShowDemo(false); if (r.id === 'none') closeSearch(); }}
-                      className={`block w-full px-3 py-1.5 text-left transition-colors ${role === r.id ? 'bg-[color:var(--detail-surface,#F5FAFF)]' : 'hover:bg-[color:var(--detail-surface,#F9FAFB)]'}`}
+                      className={`block w-full px-3 py-1.5 text-left transition-colors ${role === r.id ? 'bg-[color:var(--detail-surface,#F5FAFF)]' : 'hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)]'}`}
                     >
                       <span className={`block text-[12px] font-medium ${role === r.id ? 'text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text,#364658)]'}`}>{r.label}</span>
                       <span className="block text-[11px] text-[color:var(--detail-text-muted,#7B8FA5)]">{r.desc}</span>
@@ -1165,7 +1165,7 @@ export function GlobalSearch({ activePage, onNavigate }: GlobalSearchProps) {
                     <button
                       key={s.id}
                       onClick={() => { setScenario(s.id); setShowDemo(false); }}
-                      className={`block w-full px-3 py-1.5 text-left transition-colors ${scenario === s.id ? 'bg-[color:var(--detail-surface,#F5FAFF)]' : 'hover:bg-[color:var(--detail-surface,#F9FAFB)]'}`}
+                      className={`block w-full px-3 py-1.5 text-left transition-colors ${scenario === s.id ? 'bg-[color:var(--detail-surface,#F5FAFF)]' : 'hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)]'}`}
                     >
                       <span className={`block text-[12px] font-medium ${scenario === s.id ? 'text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text,#364658)]'}`}>{s.label}</span>
                       <span className="block text-[11px] text-[color:var(--detail-text-muted,#7B8FA5)]">{s.desc}</span>
@@ -1176,7 +1176,7 @@ export function GlobalSearch({ activePage, onNavigate }: GlobalSearchProps) {
                   <div className="mt-1 border-t border-[color:var(--detail-border-soft,#F0F2F5)] pt-1">
                     <button
                       onClick={() => setShowAnalytics((v) => !v)}
-                      className="flex w-full items-center gap-1.5 px-3 py-1.5 text-left text-[12px] font-medium text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F9FAFB)]"
+                      className="flex w-full items-center gap-1.5 px-3 py-1.5 text-left text-[12px] font-medium text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)]"
                     >
                       <BarChart3 size={12} className="text-[color:var(--detail-text-muted,#7B8FA5)]" />
                       Filter analytics

@@ -47,7 +47,7 @@ export function HardwareAssetActionsMenu({ onOpenApprovalPopup, onOpenAddBarcode
   const Item = ({ onClick, icon, label }: { onClick?: () => void; icon: React.ReactNode; label: string }) => (
     <button
       onClick={() => { onClick?.(); close(); }}
-      className="w-full px-4 py-2 text-[13px] text-left hover:bg-[color:var(--detail-surface,#F9FAFB)] text-[color:var(--detail-text,#364658)] transition-colors flex items-center gap-2.5"
+      className="w-full px-4 py-2 text-[13px] text-left hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] text-[color:var(--detail-text,#364658)] transition-colors flex items-center gap-2.5"
     >
       <span className="text-[color:var(--detail-text-secondary,#6B7280)] flex-shrink-0">{icon}</span>
       <span className="flex-1">{label}</span>
@@ -61,7 +61,7 @@ export function HardwareAssetActionsMenu({ onOpenApprovalPopup, onOpenAddBarcode
 
   return (
     <div className="relative" ref={ref}>
-      <button onClick={() => setOpen(!open)} className="inline-flex items-center justify-center h-8 w-8 bg-[color:var(--page-background-color,#fff)] border border-[color:var(--default-button-border,#DFE5ED)] rounded hover:bg-[color:var(--detail-surface,#F5F7FA)]">
+      <button onClick={() => setOpen(!open)} className="inline-flex items-center justify-center h-8 w-8 bg-[color:var(--page-background-color,#fff)] border border-[color:var(--default-button-border,#DFE5ED)] rounded hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)]">
         <MoreVertical size={16} className="text-[color:var(--detail-text-secondary,#6b7280)]" />
       </button>
 
@@ -121,7 +121,7 @@ export function HardwareAssetActionsMenu({ onOpenApprovalPopup, onOpenAddBarcode
               type="button"
               disabled={!!pauseDisabledReason}
               onClick={() => { onTogglePause?.(); close(); }}
-              className="w-full px-4 py-2 text-[13px] text-left text-[color:var(--detail-text,#364658)] transition-colors flex items-center gap-2.5 enabled:hover:bg-[color:var(--detail-surface,#F9FAFB)] disabled:pointer-events-none disabled:opacity-50"
+              className="w-full px-4 py-2 text-[13px] text-left text-[color:var(--detail-text,#364658)] transition-colors flex items-center gap-2.5 enabled:hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] disabled:pointer-events-none disabled:opacity-50"
             >
               <span className="text-[color:var(--detail-text-secondary,#6B7280)] flex-shrink-0"><Pause size={15} /></span>
               <span className="flex-1">Pause Deployment</span>

@@ -509,8 +509,8 @@ function ShortcutRow({ keys, label }: { keys: React.ReactNode; label: string }) 
 function CanvasControls({ panBy, showMap, setShowMap, legend, showLegend, setShowLegend }: { panBy: (dx: number, dy: number) => void; showMap: boolean; setShowMap: (v: boolean) => void; legend: { label: string; color: string }[]; showLegend: boolean; setShowLegend: (v: boolean) => void }) {
   const rf = useReactFlow();
   const [showKeys, setShowKeys] = useState(false);
-  const btn = 'inline-flex items-center justify-center size-7 text-[color:var(--detail-text-secondary,#6B7280)] hover:bg-[color:var(--detail-surface,#F5F7FA)] transition-colors';
-  const padBtn = 'inline-flex items-center justify-center size-7 rounded-md border border-[color:var(--default-button-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)] shadow-sm text-[color:var(--detail-text-secondary,#6B7280)] hover:bg-[color:var(--detail-surface,#F5F7FA)] transition-colors';
+  const btn = 'inline-flex items-center justify-center size-7 text-[color:var(--detail-text-secondary,#6B7280)] hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)] transition-colors';
+  const padBtn = 'inline-flex items-center justify-center size-7 rounded-md border border-[color:var(--default-button-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)] shadow-sm text-[color:var(--detail-text-secondary,#6B7280)] hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)] transition-colors';
   return (
     <>
       {/* Top-right: keyboard shortcuts · fit & center · zoom in/out */}
@@ -635,7 +635,7 @@ function CanvasControls({ panBy, showMap, setShowMap, legend, showLegend, setSho
         <div className="flex items-center gap-2">
           <Tooltip>
             <TooltipTrigger asChild>
-              <button onClick={() => { const open = !showLegend; setShowLegend(open); if (open) setShowMap(false); }} className={`flex size-8 items-center justify-center rounded border shadow-sm transition-colors ${showLegend ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] text-[color:var(--on-fill,#fff)]' : 'border-[color:var(--default-button-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text-secondary,#6B7280)] hover:bg-[color:var(--detail-surface,#F5F7FA)]'}`}>
+              <button onClick={() => { const open = !showLegend; setShowLegend(open); if (open) setShowMap(false); }} className={`flex size-8 items-center justify-center rounded border shadow-sm transition-colors ${showLegend ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] text-[color:var(--on-fill,#fff)]' : 'border-[color:var(--default-button-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text-secondary,#6B7280)] hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)]'}`}>
                 <List size={15} />
               </button>
             </TooltipTrigger>
@@ -643,7 +643,7 @@ function CanvasControls({ panBy, showMap, setShowMap, legend, showLegend, setSho
           </Tooltip>
           <Tooltip>
             <TooltipTrigger asChild>
-              <button onClick={() => { const open = !showMap; setShowMap(open); if (open) setShowLegend(false); }} className={`flex size-8 items-center justify-center rounded border shadow-sm transition-colors ${showMap ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] text-[color:var(--on-fill,#fff)]' : 'border-[color:var(--default-button-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text-secondary,#6B7280)] hover:bg-[color:var(--detail-surface,#F5F7FA)]'}`}>
+              <button onClick={() => { const open = !showMap; setShowMap(open); if (open) setShowLegend(false); }} className={`flex size-8 items-center justify-center rounded border shadow-sm transition-colors ${showMap ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] text-[color:var(--on-fill,#fff)]' : 'border-[color:var(--default-button-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text-secondary,#6B7280)] hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)]'}`}>
                 <MapIcon size={15} />
               </button>
             </TooltipTrigger>

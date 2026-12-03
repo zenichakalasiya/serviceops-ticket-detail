@@ -109,7 +109,7 @@ export function ColumnFilterSearch<T>({ rows, fields, query, onQuery, conditions
   const values = step?.field ? valuesFor(step.field).filter((v) => !vq || v.toLowerCase().includes(vq)) : [];
 
   const head = 'px-3 pb-1 pt-2 text-[11px] font-semibold uppercase tracking-wide text-[color:var(--detail-text-muted,#7B8FA5)]';
-  const item = 'flex w-full items-center justify-between gap-2 px-3 py-2 text-left text-[13px] text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--detail-surface,#F9FAFB)]';
+  const item = 'flex w-full items-center justify-between gap-2 px-3 py-2 text-left text-[13px] text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)]';
   const back = (to: Step) => (
     <button type="button" onClick={() => setStep(to)} className="flex size-5 items-center justify-center rounded text-[color:var(--detail-text-muted,#7B8FA5)] hover:bg-[color:var(--detail-segment-active-bg,#EEF2F6)] hover:text-[color:var(--detail-text,#364658)]" title="Back"><ChevronLeft size={14} /></button>
   );

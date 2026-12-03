@@ -24,7 +24,7 @@ export function ConversationEmptyState({ onAcknowledge }: ConversationEmptyState
       </p>
       {showButton && (
         <button
-          className="flex items-center gap-1.5 px-4 py-2 bg-[color:var(--page-background-color,#fff)] border border-[color:var(--default-button-border,#DFE5ED)] text-[color:var(--default-button-text,#364658)] rounded hover:bg-[color:var(--detail-surface,#F5F7FA)] hover:border-[color:var(--detail-accent,#3D8BD0)] transition-colors text-sm font-medium hidden"
+          className="flex items-center gap-1.5 px-4 py-2 bg-[color:var(--page-background-color,#fff)] border border-[color:var(--default-button-border,#DFE5ED)] text-[color:var(--default-button-text,#364658)] rounded hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)] hover:border-[color:var(--detail-accent,#3D8BD0)] transition-colors text-sm font-medium hidden"
           onClick={handleAcknowledge}
         >
           Acknowledge

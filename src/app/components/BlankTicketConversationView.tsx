@@ -74,7 +74,7 @@ export function BlankTicketConversationView({
         <div className="flex items-center gap-2 relative">
           {!showSubTabSearch ? (
             <button 
-              className="p-1.5 hover:bg-[color:var(--detail-surface,#f9fafb)] rounded"
+              className="p-1.5 hover:bg-[color:var(--dropdown-hover-background,#f9fafb)] rounded"
               onClick={() => setShowSubTabSearch(true)}
             >
               <Search size={16} className="text-[color:var(--detail-text-secondary,#6b7280)]" />
@@ -91,7 +91,7 @@ export function BlankTicketConversationView({
                 autoFocus
               />
               <button 
-                className="p-0.5 hover:bg-[color:var(--detail-surface,#F5F7FA)] rounded transition-colors"
+                className="p-0.5 hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)] rounded transition-colors"
                 onClick={() => {
                   setShowSubTabSearch(false);
                   setSearchQuery('');
@@ -101,11 +101,11 @@ export function BlankTicketConversationView({
               </button>
             </div>
           )}
-          <button className="p-1.5 hover:bg-[color:var(--detail-surface,#f9fafb)] rounded">
+          <button className="p-1.5 hover:bg-[color:var(--dropdown-hover-background,#f9fafb)] rounded">
             <Filter size={16} className="text-[color:var(--detail-text-secondary,#6b7280)]" />
           </button>
           <button 
-            className="p-1.5 hover:bg-[color:var(--detail-surface,#f9fafb)] rounded"
+            className="p-1.5 hover:bg-[color:var(--dropdown-hover-background,#f9fafb)] rounded"
             onClick={() => setIsSortedFromTop(!isSortedFromTop)}
             title={isSortedFromTop ? 'Sort from bottom' : 'Sort from top'}
           >

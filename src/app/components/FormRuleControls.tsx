@@ -205,7 +205,7 @@ export function RuleSelect({
                   onClick={() => pick(o.value)}
                   onMouseEnter={(e) => setTip(o.tip ? { o, y: e.currentTarget.getBoundingClientRect().top } : null)}
                   onMouseLeave={() => setTip(null)}
-                  className={`flex w-full items-center gap-3 px-4 py-2 text-left transition-colors hover:bg-[color:var(--detail-surface,#F9FAFB)] ${on ? 'bg-[color:var(--detail-surface,#F8FAFC)]' : ''}`}
+                  className={`flex w-full items-center gap-3 px-4 py-2 text-left transition-colors hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] ${on ? 'bg-[color:var(--detail-surface,#F8FAFC)]' : ''}`}
                 >
                   {multi && (
                     <span className={`flex size-4 flex-shrink-0 items-center justify-center rounded border ${on ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)]' : 'border-[color:var(--detail-border,#CBD5E1)]'}`}>

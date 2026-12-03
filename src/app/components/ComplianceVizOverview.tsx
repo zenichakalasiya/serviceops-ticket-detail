@@ -210,7 +210,7 @@ export function ComplianceVizOverview({ onOpenEndpoint, onDrill }: {
                   type="button"
                   title={`Open the failed ${s} rules`}
                   onClick={drill({ to: 'rules', title: `Failed ${s} Rules`, rules: [{ field: 'x_result', condition: 'is', values: ['Failing'] }, { field: 'x_severity', condition: 'is', values: [s] }] })}
-                  className="-mx-2 flex items-center gap-3 rounded px-2 py-1 text-left transition-colors hover:bg-[color:var(--detail-surface,#F5F7FA)]"
+                  className="-mx-2 flex items-center gap-3 rounded px-2 py-1 text-left transition-colors hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)]"
                 >
                   <span className="flex w-[78px] items-center gap-2 text-[12px] text-[color:var(--detail-text,#364658)]">
                     <span className="size-2 rounded-full" style={{ backgroundColor: SEVERITY_COLOR[s] }} />{s}

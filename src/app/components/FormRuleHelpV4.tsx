@@ -60,7 +60,7 @@ function SectionHead({ title, sub }: { title: string; sub?: string }) {
 function Resource({ icon, title, sub, onClick, external }: { icon: React.ReactNode; title: string; sub: string; onClick: () => void; external?: boolean }) {
   return (
     <button type="button" onClick={onClick}
-      className="group flex min-w-0 flex-col rounded-lg border border-[color:var(--detail-border-soft,#E8EDF3)] p-3 text-left transition-colors hover:border-[color:var(--default-button-border,#C9DDF1)] hover:bg-[color:var(--detail-surface,#F3F8FD)]">
+      className="group flex min-w-0 flex-col rounded-lg border border-[color:var(--detail-border-soft,#E8EDF3)] p-3 text-left transition-colors hover:border-[color:var(--default-button-border,#C9DDF1)] hover:bg-[color:var(--dropdown-hover-background,#F3F8FD)]">
       <span className="flex items-center justify-between">
         <span className="flex size-8 items-center justify-center rounded-md bg-[color:var(--detail-pill-bg,#EBF5FF)] text-[color:var(--detail-accent,#3D8BD0)]">{icon}</span>
         {external
@@ -214,7 +214,7 @@ export function FormRuleHelpMinimal({ onWatch }: { onWatch: () => void }) {
       <div className="mt-3 grid grid-cols-2 gap-2">
         {learn.map(([icon, label, go, ext]) => (
           <button key={label} type="button" onClick={go}
-            className="group flex min-w-0 items-center gap-2 rounded-lg border border-[color:var(--detail-border-soft,#EEF2F6)] px-3 py-2.5 text-left transition-colors hover:border-[color:var(--default-button-border,#DFE5ED)] hover:bg-[color:var(--detail-surface,#F8FAFC)]">
+            className="group flex min-w-0 items-center gap-2 rounded-lg border border-[color:var(--detail-border-soft,#EEF2F6)] px-3 py-2.5 text-left transition-colors hover:border-[color:var(--default-button-border,#DFE5ED)] hover:bg-[color:var(--dropdown-hover-background,#F8FAFC)]">
             <span className="flex-shrink-0 text-[color:var(--detail-text-secondary,#64748B)] group-hover:text-[color:var(--detail-accent,#3D8BD0)]">{icon}</span>
             <span className="min-w-0 flex-1 text-[12.5px] font-medium leading-snug text-[color:var(--page-text-color,#1D2A3E)]">{label}</span>
             {ext ? <ArrowUpRight size={14} className="flex-shrink-0 text-[color:var(--detail-text-faint,#98A2B3)]" /> : <ChevronRight size={14} className="flex-shrink-0 text-[color:var(--detail-text-faint,#98A2B3)]" />}

@@ -130,7 +130,7 @@ function TimeDistribution({ segments, selected, onSelect }: { segments: Seg[]; s
             </>
           );
           return interactive ? (
-            <button key={i} onClick={() => onSelect!(s.label)} className={`flex items-center justify-between gap-3 text-left rounded -mx-1 px-1 py-1 hover:bg-[color:var(--detail-surface,#F9FAFB)] transition-all ${dim(s.label)}`}>{content}</button>
+            <button key={i} onClick={() => onSelect!(s.label)} className={`flex items-center justify-between gap-3 text-left rounded -mx-1 px-1 py-1 hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] transition-all ${dim(s.label)}`}>{content}</button>
           ) : (
             <div key={i} className="flex items-center justify-between gap-3 py-0.5">{content}</div>
           );
@@ -366,7 +366,7 @@ export function TicketTransitionModal({ isOpen, onClose, ticketId, penaltyAmount
 
         {/* Footer */}
         <div className="flex items-center justify-end px-6 py-3 border-t border-[color:var(--detail-border,#E5E7EB)] flex-shrink-0">
-          <button onClick={onClose} className="px-4 py-1.5 text-[13px] font-medium text-[color:var(--default-button-text,#364658)] border border-[color:var(--default-button-border,#DFE5ED)] rounded hover:bg-[color:var(--detail-surface,#F5F7FA)] transition-colors">Done</button>
+          <button onClick={onClose} className="px-4 py-1.5 text-[13px] font-medium text-[color:var(--default-button-text,#364658)] border border-[color:var(--default-button-border,#DFE5ED)] rounded hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)] transition-colors">Done</button>
         </div>
       </div>
     </>

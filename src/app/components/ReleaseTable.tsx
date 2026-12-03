@@ -90,7 +90,7 @@ export function ReleaseTable({
           {releases.map((release) => (
             <tr
               key={release.id}
-              className="group hover:bg-[color:var(--detail-surface,#f9fafb)] transition-colors cursor-pointer"
+              className="group hover:bg-[color:var(--dropdown-hover-background,#f9fafb)] transition-colors cursor-pointer"
               onClick={() => onReleaseClick(release)}
             >
               <td className="px-4 py-3">
