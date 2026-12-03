@@ -178,7 +178,7 @@ export function SystemFieldsRenderer({
               : 'text-[color:var(--detail-text,#364658)]'
           }`}>
             {isUserField(field) && (
-              <div className="w-5 h-5 rounded bg-[color:var(--primary-button-bg,#3B82F6)] [--on-fill:var(--primary-button-text,#fff)] flex items-center justify-center text-[color:var(--on-fill,#fff)] text-[10px] font-medium flex-shrink-0">
+              <div className="w-5 h-5 rounded bg-[color:var(--avatar-technician-bg,#3B82F6)] flex items-center justify-center text-[color:var(--on-fill,#fff)] text-[10px] font-medium flex-shrink-0">
                 {getUserInitials(field)}
               </div>
             )}

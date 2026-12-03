@@ -1,3 +1,4 @@
+import { ApprovalPill } from './ApprovalPill';
 import type { Patch } from './PatchesListPage';
 
 interface PatchesTableProps {
@@ -109,10 +110,7 @@ export function PatchesTable({
 
               {/* Approval Status */}
               <td className="px-4 py-3 whitespace-nowrap">
-                <span className="inline-flex items-center gap-1.5 text-[12px] text-[color:var(--detail-text,#364658)]">
-                  <span className="size-2 rounded-full flex-shrink-0" style={{ backgroundColor: p.approvalStatus === 'Approved' ? 'var(--green-50,#22C55E)' : 'var(--yellow-60,#F59E0B)' }} />
-                  {p.approvalStatus}
-                </span>
+                <ApprovalPill value={p.approvalStatus} />
               </td>
             </tr>
           ))}

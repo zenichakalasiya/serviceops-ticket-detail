@@ -6,7 +6,7 @@
 .kit-row, :scope:is(.kit-row) { display: flex; align-items: center; gap: 6px; }
 .kit-l, :scope:is(.kit-l) { flex: 1; min-width: 0; display: flex; flex-direction: column; }
 .kit-l b, :scope:is(.kit-l) b { font-size: 12px; font-weight: 600; color: var(--ink); }
-.kit-l span, .kit-l code, :scope:is(.kit-l) span, :scope:is(.kit-l) code { font-size: 11px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.kit-l span, .kit-l code, :scope:is(.kit-l) span, :scope:is(.kit-l) code { font-size: 11px; color: var(--dash-text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .kit-l code, :scope:is(.kit-l) code { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
 .kit-b, :scope:is(.kit-b) { flex: none; display: inline-flex; align-items: center; gap: 4px; height: 26px; padding: 0 8px; border: 1px solid var(--border); border-radius: var(--r-sm); background: var(--surface); color: var(--ink-2); font-size: 11px; font-weight: 600; cursor: pointer; }
 .kit-b:hover, :scope:is(.kit-b:hover) { color: var(--ink); border-color: var(--border-strong); }

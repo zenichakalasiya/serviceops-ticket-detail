@@ -144,7 +144,7 @@ export function BreakdownPanel({
                     <td className="px-3 py-2.5">
                       <span className="flex items-center gap-2">
                         <span className="flex h-1.5 w-[130px] overflow-hidden rounded-full bg-[color:var(--detail-segment-active-bg,#F1F5F9)]">
-                          <span className="block h-full rounded-full bg-[color:var(--blue-50-fill,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)]" style={{ width: `${(r.value / max) * 100}%` }} />
+                          <span className="block h-full rounded-full bg-[color:var(--chart-blue,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)]" style={{ width: `${(r.value / max) * 100}%` }} />
                         </span>
                         <span className="w-9 text-right text-[11px] tabular-nums text-[color:var(--detail-text-faint,#94A3B8)]">
                           {total ? Math.round((r.value / total) * 100) : 0}%

@@ -44,7 +44,7 @@ export function NoConflictsArt() {
       <circle cx="74" cy="46" r="13" fill="var(--lime-10,#F3F9EC)" stroke="#fff" strokeWidth="3" />
       <path d="M68 46.5l4 4 8-8.5" stroke="var(--lime-50,#89C540)" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
       <circle cx="126" cy="14" r="2.5" fill="var(--lime-50,#89C540)" opacity=".5" />
-      <circle cx="10" cy="72" r="2" fill="var(--blue-50,#3D8BD0)" opacity=".35" />
+      <circle cx="10" cy="72" r="2" fill="var(--chart-blue,#3D8BD0)" opacity=".35" />
       <path d="M118 88h8M122 84v8" stroke="#CBD5E1" strokeWidth="1.5" strokeLinecap="round" />
     </svg>
   );
@@ -68,7 +68,7 @@ export function SimilarRulesArt() {
       <path d="M94 54h12M100 48v12" stroke="var(--yellow-60,#FBBF24)" strokeWidth="1.6" strokeLinecap="round" opacity=".55" />
       <path d="M110 64l9 9" stroke="var(--yellow-60,#F59E0B)" strokeWidth="3.2" strokeLinecap="round" />
       <circle cx="122" cy="16" r="2.5" fill="var(--yellow-60,#F59E0B)" opacity=".45" />
-      <circle cx="16" cy="40" r="2" fill="var(--blue-50,#3D8BD0)" opacity=".35" />
+      <circle cx="16" cy="40" r="2" fill="var(--chart-blue,#3D8BD0)" opacity=".35" />
       <path d="M126 32h8M130 28v8" stroke="#CBD5E1" strokeWidth="1.5" strokeLinecap="round" />
     </svg>
   );
@@ -79,7 +79,7 @@ export function SimilarRulesArt() {
 function RunOrderArt() {
   const row = (y: number, n: number, self: boolean) => (
     <g key={n}>
-      <circle cx="34" cy={y + 9} r="8" fill={self ? 'var(--blue-50,#3D8BD0)' : '#EEF2F6'} stroke="#fff" strokeWidth="2" />
+      <circle cx="34" cy={y + 9} r="8" fill={self ? 'var(--chart-blue,#3D8BD0)' : '#EEF2F6'} stroke="#fff" strokeWidth="2" />
       <text x="34" y={y + 12.5} textAnchor="middle" fontSize="9" fontWeight="600" fill={self ? '#fff' : '#64748B'} fontFamily="Inter, sans-serif">{n}</text>
       <rect x="48" y={y} width="72" height="18" rx="5" fill={self ? '#F5F9FD' : '#fff'} stroke={self ? '#CFE3F5' : '#DFE5ED'} />
       <rect x="56" y={y + 7} width={self ? 34 : 28} height="4" rx="2" fill={self ? 'var(--blue-20,#9CC4E8)' : '#CBD5E1'} />
@@ -95,7 +95,7 @@ function RunOrderArt() {
       {row(57, 3, false)}
       <path d="M132 22v40" stroke="#CBD5E1" strokeWidth="1.6" strokeLinecap="round" />
       <path d="M128 57l4 5 4-5" stroke="#CBD5E1" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-      <circle cx="14" cy="24" r="2" fill="var(--blue-50,#3D8BD0)" opacity=".35" />
+      <circle cx="14" cy="24" r="2" fill="var(--chart-blue,#3D8BD0)" opacity=".35" />
       <circle cx="138" cy="12" r="2.5" fill="var(--lime-50,#89C540)" opacity=".45" />
     </svg>
   );

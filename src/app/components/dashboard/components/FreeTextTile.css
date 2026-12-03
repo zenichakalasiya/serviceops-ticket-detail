@@ -4,5 +4,5 @@
   .ftx, :scope:is(.ftx) { flex: 1 1 auto; align-self: stretch; min-height: 0; height: 100%; width: 100%; display: flex; overflow: auto; }
   /* full width, so the box's text-align has something to act on */
   .ftx-in, :scope:is(.ftx-in) { width: 100%; min-width: 0; }
-  .ftx-empty, :scope:is(.ftx-empty) { color: var(--muted); margin: 0; }
+  .ftx-empty, :scope:is(.ftx-empty) { color: var(--dash-text-muted); margin: 0; }
 }

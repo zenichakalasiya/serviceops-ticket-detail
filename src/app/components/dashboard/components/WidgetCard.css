@@ -22,7 +22,7 @@
   /* Only the ⋯, and plain — it appears with the hover like every other widget's actions. */
   .tile.note .ractions, :scope:is(.tile.note) .ractions { opacity: 0; cursor: default; }
   .tile.note:hover .ractions, .tile.note.acting .ractions, :scope:is(.tile.note:hover) .ractions, :scope:is(.tile.note.acting) .ractions { opacity: 1; }
-  .tile.note .mwrap .ti, :scope:is(.tile.note) .mwrap .ti { width: 24px; height: 24px; display: grid; place-items: center; background: transparent; border: none; color: var(--muted); border-radius: var(--r); }
+  .tile.note .mwrap .ti, :scope:is(.tile.note) .mwrap .ti { width: 24px; height: 24px; display: grid; place-items: center; background: transparent; border: none; color: var(--dash-text-muted); border-radius: var(--r); }
   .tile.note .mwrap .ti:hover, :scope:is(.tile.note) .mwrap .ti:hover { background: color-mix(in srgb, var(--ink) 8%, transparent); color: var(--ink); }
   /* No inset: the note's background is a setting, so it has to reach the card's edges. */
   .tile.note .tbody, :scope:is(.tile.note) .tbody { padding: 0; }
@@ -36,8 +36,8 @@
   .title, :scope:is(.title) { font-weight: 600; font-size: var(--tile-title, 13.5px); }
 
   /* the schedule badge is always on — it reports a fact, it is not a hover action */
-  .sch-mark, :scope:is(.sch-mark) { flex: none; width: 20px; height: 20px; border: none; background: transparent; color: var(--green); border-radius: 4px; display: grid; place-items: center; }
-  .sch-mark:hover, :scope:is(.sch-mark:hover) { background: var(--green-soft); }
+  .sch-mark, :scope:is(.sch-mark) { flex: none; width: 20px; height: 20px; border: none; background: transparent; color: var(--dash-success-text); border-radius: 4px; display: grid; place-items: center; }
+  .sch-mark:hover, :scope:is(.sch-mark:hover) { background: var(--dash-success-bg); }
   .info, :scope:is(.info) { position: relative; color: var(--muted-2); display: inline-grid; place-items: center; cursor: help; opacity: 0; }
   /* left-side extras appear with the header hover */
   .thead:hover .info, :scope:is(.thead:hover) .info { opacity: 1; }
@@ -56,8 +56,8 @@
   .ti.df-btn.on .ico, :scope:is(.ti.df-btn.on) .ico { color: var(--df); }
   /* .own / .group filled the same way; .none a plain grey action */
   .ti.df-btn.own, .ti.df-btn.group, :scope:is(.ti.df-btn.own), :scope:is(.ti.df-btn.group) { background: var(--df-soft); color: var(--df-ink); }
-  .ti.df-btn.none, :scope:is(.ti.df-btn.none) { color: var(--muted); }
-  .ti.df-btn.none .ico, :scope:is(.ti.df-btn.none) .ico { color: var(--muted); }
+  .ti.df-btn.none, :scope:is(.ti.df-btn.none) { color: var(--dash-text-muted); }
+  .ti.df-btn.none .ico, :scope:is(.ti.df-btn.none) .ico { color: var(--dash-text-muted); }
   .ti.df-btn.none:hover, :scope:is(.ti.df-btn.none:hover) { background: var(--surface); color: var(--ink); }
   .ti.df-btn.none:hover .ico, :scope:is(.ti.df-btn.none:hover) .ico { color: var(--ink); }
   /* the date icon's tooltip — range name, resolved window, then its source */
@@ -70,7 +70,7 @@
     .right, .lrev, :scope:is(.right), :scope:is(.lrev) { transition: none; }
   }
   /* padding 0: the UA's 1px 6px leaves a 22px button a 10px content box */
-  .ti, :scope:is(.ti) { width: 28px; height: 28px; padding: 0; border-radius: 4px; border: none; background: transparent; color: var(--muted); display: grid; place-items: center; }
+  .ti, :scope:is(.ti) { width: 28px; height: 28px; padding: 0; border-radius: 4px; border: none; background: transparent; color: var(--dash-text-muted); display: grid; place-items: center; }
   /* hover uses the card surface (white) so it reads against the neutral header band */
   .ti:hover, :scope:is(.ti:hover) { background: var(--surface); color: var(--ink); }
   .ti.on, :scope:is(.ti.on) { background: var(--primary-soft); color: var(--primary-700); }
@@ -97,9 +97,9 @@
   .mv-row, :scope:is(.mv-row) { gap: 8px; }
   .mv-dot, :scope:is(.mv-dot) { width: 6px; height: 6px; border-radius: 50%; flex: none; background: transparent; }
   .mv-nm, :scope:is(.mv-nm) { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .mv-n, :scope:is(.mv-n) { flex: none; font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .mv-n, :scope:is(.mv-n) { flex: none; font-size: 12px; color: var(--dash-text-muted); font-variant-numeric: tabular-nums; }
   :scope .menu-item.mv-row.cur { font-weight: 600; cursor: default; }
-  .mv-row.cur .mv-dot, :scope:is(.mv-row.cur) .mv-dot { background: var(--sel); }
+  .mv-row.cur .mv-dot, :scope:is(.mv-row.cur) .mv-dot { background: var(--dash-primary-button-bg); }
   .mv-row.cur .mv-n, :scope:is(.mv-row.cur) .mv-n { color: var(--ink); font-weight: 600; }
   :scope .menu-item.mv-row.cur:hover { background: transparent; }
   /* AI action, when it has collapsed into the ⋯ menu on a small tile */
@@ -107,12 +107,12 @@
   .menu-item.ai .ico, :scope:is(.menu-item.ai) .ico { color: var(--ai); }
   :scope .menu-item.ai:hover { background: var(--ai-softer); }
   /* the chevron is chrome, not AI — keep it the same muted grey as the other submenus */
-  .menu-item.ai .mi-c .ico, .menu-item.ai .mi-c, .menu-item.ai .ico.mi-c, :scope:is(.menu-item.ai) .mi-c .ico, :scope:is(.menu-item.ai) .mi-c, :scope:is(.menu-item.ai) .ico.mi-c { color: var(--muted); }
+  .menu-item.ai .mi-c .ico, .menu-item.ai .mi-c, .menu-item.ai .ico.mi-c, :scope:is(.menu-item.ai) .mi-c .ico, :scope:is(.menu-item.ai) .mi-c, :scope:is(.menu-item.ai) .ico.mi-c { color: var(--dash-text-muted); }
   /* the AI flyout is a CARD — it carries the same summary + two CTAs as the header sparkle's */
   .submenu.ai-sub, :scope:is(.submenu.ai-sub) { width: 384px; min-width: 384px; padding: 12px 13px; border-color: var(--ai-border); }
   .menu-item.sub, :scope:is(.menu-item.sub) { justify-content: space-between; position: relative; }
   .mi-l, :scope:is(.mi-l) { display: flex; align-items: center; gap: 10px; }
-  .mi-c, :scope:is(.mi-c) { color: var(--muted); }
+  .mi-c, :scope:is(.mi-c) { color: var(--dash-text-muted); }
   .submenu, :scope:is(.submenu) { position: absolute; top: -7px; right: 100%; min-width: 124px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-lg); box-shadow: var(--sh-pop); padding: 6px; animation: dc-WidgetCard-fade .12s ease; }
   /* near the left edge there is no room to fly out leftwards — go right instead */
   .tile-menu.sub-right .submenu, :scope:is(.tile-menu.sub-right) .submenu { right: auto; left: 100%; }
@@ -137,25 +137,25 @@
   /* No hover fill behind the number — hovering a KPI does nothing. */
   .kpi, :scope:is(.kpi) { display: flex; flex-direction: column; justify-content: center; align-items: center; flex: 1; text-align: center; padding: 18px 16px; }
   .kpinum, :scope:is(.kpinum) { font-size: 46px; font-weight: 500; letter-spacing: -1px; line-height: 1; }
-  .kpinum .unit, :scope:is(.kpinum) .unit { font-size: 20px; font-weight: 600; color: var(--muted); margin-left: 3px; }
+  .kpinum .unit, :scope:is(.kpinum) .unit { font-size: 20px; font-weight: 600; color: var(--dash-text-muted); margin-left: 3px; }
   .stbl, :scope:is(.stbl) { flex: 1; display: flex; flex-direction: column; min-height: 0; }
   .stbl-scroll, :scope:is(.stbl-scroll) { flex: 1; overflow: auto; min-height: 0; max-height: 200px; }
   /* margin-top: auto pins it to the tile's bottom edge whatever the table's height */
   .sfoot, :scope:is(.sfoot) { flex: none; margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 10px; border-top: 1px solid var(--border); }
-  .sfoot-t, :scope:is(.sfoot-t) { font-size: 12px; color: var(--muted); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .sfoot-t, :scope:is(.sfoot-t) { font-size: 12px; color: var(--dash-text-muted); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .sfoot-a, :scope:is(.sfoot-a) { flex: none; display: inline-flex; align-items: center; gap: 2px; border: none; background: transparent; padding: 0; font-size: 13px; font-weight: 500; color: var(--primary-700); cursor: pointer; }
   .sfoot-a:hover, :scope:is(.sfoot-a:hover) { text-decoration: underline; }
   table, :scope:is(table) { font-size: 13px; }
   /* §7.3 status badge — 2px, NOT a pill: a state badge, not a clickable chip. */
   .pill, :scope:is(.pill) { display: inline-flex; align-items: center; height: 20px; padding: 0 8px; border-radius: var(--r-sm); font-size: 11px; font-weight: 500; white-space: nowrap; }
-  .pill-blue, :scope:is(.pill-blue) { background: var(--blue-soft); color: var(--blue); }
-  .pill-amber, :scope:is(.pill-amber) { background: var(--amber-soft); color: var(--amber); }
-  .pill-green, :scope:is(.pill-green) { background: var(--green-soft); color: var(--green); }
-  .pill-red, :scope:is(.pill-red) { background: var(--red-soft); color: var(--red); }
-  .pill-p1, :scope:is(.pill-p1) { background: var(--red-soft); color: var(--red); }
-  .pill-p2, :scope:is(.pill-p2) { background: var(--amber-soft); color: var(--amber); }
-  .pill-p3, :scope:is(.pill-p3) { background: var(--blue-soft); color: var(--blue); }
-  .pill-p4, :scope:is(.pill-p4) { background: var(--surface-2); color: var(--muted); }
+  .pill-blue, :scope:is(.pill-blue) { background: var(--dash-info-bg); color: var(--dash-info-text); }
+  .pill-amber, :scope:is(.pill-amber) { background: var(--dash-warning-bg); color: var(--dash-warning-text); }
+  .pill-green, :scope:is(.pill-green) { background: var(--dash-success-bg); color: var(--dash-success-text); }
+  .pill-red, :scope:is(.pill-red) { background: var(--dash-danger-bg); color: var(--dash-danger-text); }
+  .pill-p1, :scope:is(.pill-p1) { background: var(--dash-danger-bg); color: var(--dash-danger-text); }
+  .pill-p2, :scope:is(.pill-p2) { background: var(--dash-warning-bg); color: var(--dash-warning-text); }
+  .pill-p3, :scope:is(.pill-p3) { background: var(--dash-info-bg); color: var(--dash-info-text); }
+  .pill-p4, :scope:is(.pill-p4) { background: var(--surface-2); color: var(--dash-text-muted); }
   /* explorable record ID (task 12) */
   .id-link, :scope:is(.id-link) { border: none; background: transparent; color: var(--primary-700); font: inherit; font-weight: 600; padding: 0; cursor: pointer; }
   .id-link:hover, :scope:is(.id-link:hover) { text-decoration: underline; }

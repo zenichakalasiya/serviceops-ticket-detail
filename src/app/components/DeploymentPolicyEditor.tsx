@@ -167,7 +167,7 @@ function MessageDialog({ label, title, message, vars, onClose, onSave }: { label
               <p className="mt-1.5 text-[11.5px] leading-[1.5] text-[color:var(--detail-text-secondary,#475569)]">{fill(m) || 'Message'}</p>
               <div className="mt-3 flex justify-end gap-1.5">
                 <span className="rounded border border-[color:var(--detail-border,#DFE5ED)] px-2 py-0.5 text-[10.5px] text-[color:var(--detail-text-secondary,#475569)]">Postpone</span>
-                <span className="rounded bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] px-2 py-0.5 text-[10.5px] text-[color:var(--on-fill,#fff)]">OK</span>
+                <span className="rounded bg-[color:var(--avatar-technician-bg,#3D8BD0)] px-2 py-0.5 text-[10.5px] text-[color:var(--on-fill,#fff)]">OK</span>
               </div>
             </div>
           </div>

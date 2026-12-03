@@ -150,7 +150,7 @@ export const takeVmDrill = (page: string) => { if (pending?.page !== page) retur
 
 /* Exceptions (Zeni, 1 Dec 2026) */
 export const VM_EXC_TYPE_OPTIONS = [{ label: 'False positive', color: 'var(--purple-80,#7C3AED)' }, { label: 'Accepted risk', color: '#D97706' }];
-export const VM_EXC_VALIDITY_OPTIONS = [{ label: 'Permanent', color: 'var(--detail-text-muted,#64748B)' }, { label: 'Temporary', color: 'var(--blue-50,#3D8BD0)' }, { label: 'Expired', color: '#B6C0CC' }];
+export const VM_EXC_VALIDITY_OPTIONS = [{ label: 'Permanent', color: 'var(--detail-text-muted,#64748B)' }, { label: 'Temporary', color: 'var(--info-color,#3D8BD0)' }, { label: 'Expired', color: '#B6C0CC' }];
 export const VM_EXC_FILTER_ATTRS: Attr[] = [
   { key: 'subject', label: 'Exception', icon: Bug, type: 'text' },
   { key: 'x_excType', label: 'Type', icon: ShieldCheck, type: 'select', options: VM_EXC_TYPE_OPTIONS },

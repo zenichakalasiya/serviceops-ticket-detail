@@ -17,13 +17,13 @@ export interface DemoCustomField {
 
 export const DEMO_CUSTOM_FORM_FIELDS: DemoCustomField[] = [
   // — Requester Details —
-  { group: 'Requester Details', label: 'Requester Department', value: 'Information Technology', color: 'var(--blue-50,#3D8BD0)' },
+  { group: 'Requester Details', label: 'Requester Department', value: 'Information Technology', color: 'var(--chart-blue,#3D8BD0)' },
   { group: 'Requester Details', label: 'Sub-Department', value: 'Network Operations' },
   { group: 'Requester Details', label: 'Employee ID', value: 'EMP-100245' },
   { group: 'Requester Details', label: 'Reporting Manager', value: 'Rakesh Rathod' },
   { group: 'Requester Details', label: 'Manager Email', value: 'rakesh.rathod@motadata.com' },
-  { group: 'Requester Details', label: 'Reporting Group', value: 'Infrastructure', color: 'var(--blue-50,#3D8BD0)' },
-  { group: 'Requester Details', label: 'Account Type', value: 'Domain', color: 'var(--blue-50,#3D8BD0)' },
+  { group: 'Requester Details', label: 'Reporting Group', value: 'Infrastructure', color: 'var(--chart-blue,#3D8BD0)' },
+  { group: 'Requester Details', label: 'Account Type', value: 'Domain', color: 'var(--chart-blue,#3D8BD0)' },
   { group: 'Requester Details', label: 'Security Group', value: 'IT-Network-Admins' },
   // — Location & Workplace —
   { group: 'Location & Workplace', label: 'Office Location', value: 'Bengaluru, IN', color: 'var(--teal-70,#0D9488)' },
@@ -53,7 +53,7 @@ export const DEMO_CUSTOM_FORM_FIELDS: DemoCustomField[] = [
   { group: 'Asset & Network', label: 'Patch Compliance', value: '98%', color: 'var(--yellow-60,#F59E0B)' },
   { group: 'Asset & Network', label: 'Last Hardware Scan', value: '02 Mar 2025, 08:42' },
   // — Service Details —
-  { group: 'Service Details', label: 'Service Category', value: 'Network & Connectivity', color: 'var(--blue-50,#3D8BD0)' },
+  { group: 'Service Details', label: 'Service Category', value: 'Network & Connectivity', color: 'var(--chart-blue,#3D8BD0)' },
   { group: 'Service Details', label: 'Service Sub-Category', value: 'Wired / Wireless' },
   { group: 'Service Details', label: 'SLA Plan', value: 'Gold', color: 'var(--yellow-60,#F59E0B)' },
   { group: 'Service Details', label: 'Operational Hours', value: '24 x 7' },
@@ -71,7 +71,7 @@ export const DEMO_CUSTOM_FORM_FIELDS: DemoCustomField[] = [
   { group: 'Finance & Procurement', label: 'Project Code', value: 'PRJ-NET-2025' },
   { group: 'Finance & Procurement', label: 'Billing Type', value: 'Internal', color: '#94A3B8' },
   // — Contact Preferences —
-  { group: 'Contact Preferences', label: 'Preferred Contact', value: 'Email', color: 'var(--blue-50,#3D8BD0)' },
+  { group: 'Contact Preferences', label: 'Preferred Contact', value: 'Email', color: 'var(--chart-blue,#3D8BD0)' },
   { group: 'Contact Preferences', label: 'Alternate Contact', value: '+91 98765 43221' },
   { group: 'Contact Preferences', label: 'Preferred Language', value: 'English' },
   { group: 'Contact Preferences', label: 'Remote Work Eligible', value: 'Yes', color: 'var(--green-60,#22A06B)' },

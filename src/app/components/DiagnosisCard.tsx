@@ -12,7 +12,7 @@ export function DiagnosisCard({ content, timestamp, onEdit, onDelete }: Diagnosi
   return (
     <div className="flex gap-3 group relative">
       <div className="flex flex-col items-center">
-        <div className="size-[24px] rounded bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] flex items-center justify-center text-[color:var(--on-fill,#fff)] text-xs font-semibold flex-shrink-0">
+        <div className="size-[24px] rounded bg-[color:var(--avatar-technician-bg,#3D8BD0)] flex items-center justify-center text-[color:var(--on-fill,#fff)] text-xs font-semibold flex-shrink-0">
           JC
         </div>
       </div>

@@ -20,7 +20,7 @@
 /* title row with a close (skip) icon beside the title */
 .tt-head, :scope:is(.tt-head) { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 6px; }
 .tt-title, :scope:is(.tt-title) { flex: 1; margin: 0; font-size: 15px; font-weight: 700; letter-spacing: -.01em; color: var(--ink); }
-.tt-x, :scope:is(.tt-x) { flex: none; width: 26px; height: 26px; margin: -2px -4px 0 0; border: none; background: transparent; color: var(--muted); border-radius: 4px; display: grid; place-items: center; }
+.tt-x, :scope:is(.tt-x) { flex: none; width: 26px; height: 26px; margin: -2px -4px 0 0; border: none; background: transparent; color: var(--dash-text-muted); border-radius: 4px; display: grid; place-items: center; }
 .tt-x:hover, :scope:is(.tt-x:hover) { background: var(--surface-2); color: var(--ink); }
 .tt-anim, :scope:is(.tt-anim) { margin: 6px 0 10px; }
 .tt-body, :scope:is(.tt-body) { margin: 0; font-size: 13px; line-height: 1.5; color: var(--ink-2); }
@@ -31,7 +31,7 @@
 
 .tt-foot, :scope:is(.tt-foot) { display: flex; align-items: center; gap: 10px; margin-top: 14px; }
 /* progress as a number, not dots */
-.tt-num, :scope:is(.tt-num) { flex: 1; font-size: 12px; font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; letter-spacing: .03em; }
+.tt-num, :scope:is(.tt-num) { flex: 1; font-size: 12px; font-weight: 700; color: var(--dash-text-muted); font-variant-numeric: tabular-nums; letter-spacing: .03em; }
 .tt-btns, :scope:is(.tt-btns) { display: flex; align-items: center; gap: 7px; flex: none; }
 .tb, :scope:is(.tb) { height: 32px; padding: 0 15px; border-radius: 4px; font-size: 13px; font-weight: 600; border: 1px solid var(--border); background: var(--surface); color: var(--ink-2); }
 .tb.ghost:hover, :scope:is(.tb.ghost:hover) { background: var(--surface-2); color: var(--ink); }

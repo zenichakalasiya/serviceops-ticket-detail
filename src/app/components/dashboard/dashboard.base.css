@@ -21,12 +21,12 @@
 
   /* Status — §1.3. Each has a TEXT hex, a DOT hex (one step brighter, because a 8px
      dot needs more saturation than a word to read at the same weight) and a TINT. */
-  --green: #22a06b;  --green-dot: #22c55e;  --green-soft: #f0fdf4;
-  --amber: #d97706;  --amber-dot: #f59e0b;  --amber-soft: #fff7ed;
-  --red: #dc2626;    --red-dot: #ef4444;    --red-soft: #fef3f2;
+  --dash-success-text: #22a06b;  --dash-success-dot: #22c55e;  --dash-success-bg: #f0fdf4;
+  --dash-warning-text: #d97706;  --dash-warning-dot: #f59e0b;  --dash-warning-bg: #fff7ed;
+  --dash-danger-text: #dc2626;    --dash-danger-dot: #ef4444;    --dash-danger-bg: #fef3f2;
   --orange: #ea580c;                        /* Important / high severity */
   --neutral: #64748b; --neutral-dot: #94a3b8; --neutral-soft: #f1f5f9;
-  --blue: #3d8bd0;   --blue-soft: #ebf5ff;
+  --dash-info-text: #3d8bd0;   --dash-info-bg: #ebf5ff;
 
   /* ── Chart palette ──────────────────────────────────────────────────────────
      Theme-aware on purpose. The same hex that reads well on white blooms on the
@@ -126,7 +126,7 @@
   --ink-2: #64748b;            /* Secondary grey — toolbar text, meta rows, footers */
   --ink-3: #6b7280;            /* Tertiary grey — inactive tab labels, icon rail */
   --strong: #111827;           /* Large stat numbers only. Rare. */
-  --muted: #7b8fa5;            /* Muted — field labels, captions, inactive icons */
+  --dash-text-muted: #7b8fa5;            /* Muted — field labels, captions, inactive icons */
   --placeholder: #9ca3af;      /* Placeholder / disabled / empty values */
   --muted-2: #9ca3af;          /* legacy alias of --placeholder; same role */
 
@@ -135,14 +135,14 @@
      this, not the blue (per the "Change UI by given instructions" Figma). Blue stays for
      links, focus and charts. Dark inverts it, as the Figma variables do: a light chip
      with near-black text. */
-  --sel: #07101f;
-  --sel-hover: #1d2a3e;
+  --dash-primary-button-bg: #07101f;
+  --dash-primary-button-hover-bg: #1d2a3e;
   /* the widget builder sidebar (2026-09-29, user's values): section titles and the rest of its text */
   --cfg-title: #07101f;
   --cfg-text: #1d2a3e;
   /* …and its grey one-line descriptions (hints, toggle notes, the access note) */
   --cfg-sub: #516381;
-  --sel-ink: #ffffff;
+  --dash-primary-button-text: #ffffff;
   /* every widget tile's edge — one value on the board, in or out of a group (2026-09-24) */
   --tile-border: #dfe5ee;
   /* a GROUP's default header band; its body is this at 10% (see data/groups.js) */
@@ -193,9 +193,9 @@
   --primary-tint: #10293a;
   --primary-softer: #0c2937;
 
-  --green-soft: #133227; --amber-soft: #332811; --red-soft: #3a1f1d; --blue-soft: #122844;
+  --dash-success-bg: #133227; --dash-warning-bg: #332811; --dash-danger-bg: #3a1f1d; --dash-info-bg: #122844;
   /* dots stay bright on dark — a status dot is the one mark that must not recede */
-  --green-dot: #34d399; --amber-dot: #fbbf24; --red-dot: #f87171;
+  --dash-success-dot: #34d399; --dash-warning-dot: #fbbf24; --dash-danger-dot: #f87171;
   --orange: #fb923c;
   --neutral: #8e90a6; --neutral-dot: #6b7280; --neutral-soft: #25252f;
 
@@ -260,16 +260,16 @@
   --ink-2: #c4c5d4;
   --ink-3: #a8aabb;
   --strong: #ffffff;
-  --muted: #8e90a6;
+  --dash-text-muted: #8e90a6;
   --muted-2: #6a6c80;
   --placeholder: #8a8ca2;
 
-  --sel: #e3e8f2;
+  --dash-primary-button-bg: #e3e8f2;
   --cfg-title: var(--ink);
   --cfg-text: var(--ink-2);
-  --cfg-sub: var(--muted);
-  --sel-hover: #cad3e2;
-  --sel-ink: #07101f;
+  --cfg-sub: var(--dash-text-muted);
+  --dash-primary-button-hover-bg: #cad3e2;
+  --dash-primary-button-text: #07101f;
   --seg-track: #25252f;
   --label: #8e90a6;
   --tile-border: #34343f;
@@ -326,12 +326,12 @@
 }
 .dash-root .btn:hover { background: var(--surface-2); }
 
-/* §4.1 Primary — the design system's near-black (--sel), per the 2026-09-24 Figma. Every
+/* §4.1 Primary — the design system's near-black (--dash-primary-button-bg), per the 2026-09-24 Figma. Every
    Create / Update / Save / New in the product reads it. Disabled is a GREY FILL, not
    reduced opacity — opacity leaves the label unreadable on a washed-out fill. */
-.dash-root .btn-primary { background: var(--sel); border-color: var(--sel); color: var(--sel-ink); box-shadow: none; }
-.dash-root .btn-primary:hover { background: var(--sel-hover); border-color: var(--sel-hover); }
-.dash-root .btn-primary:active { background: var(--sel); border-color: var(--sel); }
+.dash-root .btn-primary { background: var(--dash-primary-button-bg); border-color: var(--dash-primary-button-bg); color: var(--dash-primary-button-text); box-shadow: none; }
+.dash-root .btn-primary:hover { background: var(--dash-primary-button-hover-bg); border-color: var(--dash-primary-button-hover-bg); }
+.dash-root .btn-primary:active { background: var(--dash-primary-button-bg); border-color: var(--dash-primary-button-bg); }
 .dash-root .btn-primary:disabled { background: #cbd5e1; border-color: #cbd5e1; color: #fff; opacity: 1; }
 
 /* §4.3 Tertiary (text / link) */
@@ -339,13 +339,13 @@
 .dash-root .btn-ghost:hover { background: #f5faff; color: var(--primary-700); }
 
 /* §4.4 Destructive */
-.dash-root .btn-danger { border-color: transparent; background: transparent; color: var(--red); }
-.dash-root .btn-danger:hover { background: var(--red-soft); }
+.dash-root .btn-danger { border-color: transparent; background: transparent; color: var(--dash-danger-text); }
+.dash-root .btn-danger:hover { background: var(--dash-danger-bg); }
 
 .dash-root .btn-sm { height: 32px; padding: 0 12px; font-size: 13px; }
 /* §4.5 Icon button — bare inside content areas, boxed where it sits beside bordered
    controls (add `.btn` alongside for the boxed variant). */
-.dash-root .btn-icon { width: 32px; height: 32px; padding: 0; justify-content: center; border-color: transparent; background: transparent; color: var(--muted); }
+.dash-root .btn-icon { width: 32px; height: 32px; padding: 0; justify-content: center; border-color: transparent; background: transparent; color: var(--dash-text-muted); }
 .dash-root .btn-icon:hover { background: var(--icon-hover); color: var(--ink); border-color: transparent; }
 .dash-root .btn:disabled { opacity: .5; cursor: not-allowed; }
 
@@ -358,9 +358,9 @@
   border: 1px solid var(--border);
 }
 .dash-root .chip-primary { background: var(--primary-soft); color: var(--primary-700); border-color: transparent; }
-.dash-root .chip-green { background: var(--green-soft); color: var(--green); border-color: transparent; }
-.dash-root .chip-amber { background: var(--amber-soft); color: var(--amber); border-color: transparent; }
-.dash-root .chip-blue { background: var(--blue-soft); color: var(--blue); border-color: transparent; }
+.dash-root .chip-green { background: var(--dash-success-bg); color: var(--dash-success-text); border-color: transparent; }
+.dash-root .chip-amber { background: var(--dash-warning-bg); color: var(--dash-warning-text); border-color: transparent; }
+.dash-root .chip-blue { background: var(--dash-info-bg); color: var(--dash-info-text); border-color: transparent; }
 
 /* §7.3 Status badge — `--r-sm` (2px) is deliberate: it is what separates a state badge
    from a control. Do not round this to 4px. */
@@ -388,7 +388,7 @@
 
 .dash-root .divider { height: 1px; background: var(--border); border: none; margin: 0; }
 
-.dash-root .muted { color: var(--muted); }
+.dash-root .muted { color: var(--dash-text-muted); }
 .dash-root .tip { position: relative; }
 
 /* §11 Dropdowns, popovers, menus — a floating SURFACE: 8px, control border, shadow-lg */
@@ -404,8 +404,8 @@
 }
 .dash-root .menu-item:hover { background: var(--row-hover); }
 .dash-root .menu-item.on { background: #f5faff; color: var(--primary); font-weight: 500; }
-.dash-root .menu-item.danger { color: var(--red); }
-.dash-root .menu-item.danger:hover { background: var(--red-soft); }
+.dash-root .menu-item.danger { color: var(--dash-danger-text); }
+.dash-root .menu-item.danger:hover { background: var(--dash-danger-bg); }
 .dash-root .menu-sep { height: 1px; background: var(--border-hairline); margin: 4px 0; }
 /* §11: a section label inside a menu */
 .dash-root .menu-label { padding: 6px 12px 4px; font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; color: var(--placeholder); }
@@ -415,7 +415,7 @@
 .dash-root .tabs { display: inline-flex; gap: 3px; background: var(--seg-track); padding: 4px; border-radius: 8px; border: none; }
 .dash-root .tab { height: 24px; padding: 0 12px; border-radius: 5px; border: none; background: transparent; font-weight: 400; font-size: 12px; color: var(--ink); }
 .dash-root .tab:hover { background: color-mix(in srgb, var(--surface) 70%, transparent); }
-.dash-root .tab.active { background: var(--sel); color: var(--sel-ink); font-weight: 500; box-shadow: none; }
+.dash-root .tab.active { background: var(--dash-primary-button-bg); color: var(--dash-primary-button-text); font-weight: 500; box-shadow: none; }
 
 /* §14 Modal — a surface (8px), shadow-xl, scrim per §3.4 */
 .dash-root .overlay { position: fixed; inset: 0; background: rgba(0,0,0,.4); z-index: 100; display: grid; place-items: center; padding: 24px; }
@@ -500,7 +500,7 @@
 .dash-root .note-body h4 { font-size: 1.1em; font-weight: 600; color: var(--ink); margin: 12px 0 5px; }
 .dash-root .note-body ul, .dash-root .note-body ol { margin: 0 0 8px; padding-left: 20px; }
 .dash-root .note-body li { margin: 3px 0; }
-.dash-root .note-body blockquote { margin: 8px 0; padding: 2px 0 2px 12px; border-left: 2px solid var(--border-strong); color: var(--muted); font-style: italic; }
+.dash-root .note-body blockquote { margin: 8px 0; padding: 2px 0 2px 12px; border-left: 2px solid var(--border-strong); color: var(--dash-text-muted); font-style: italic; }
 .dash-root .note-body code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .92em; background: var(--surface-2); border: 1px solid var(--border); border-radius: 4px; padding: 1px 5px; }
 .dash-root .note-body mark { background: var(--note-mark); color: inherit; border-radius: 2px; padding: 0 2px; }
 .dash-root .note-body a { color: var(--primary-700); border-bottom: 1px solid var(--primary-soft); }
@@ -598,7 +598,7 @@
      --primary-soft and --primary-700 are both defined per theme and resolve on their own. */
 /* 2026-09-24: a TRACK again, per the "Change UI by given instructions" Figma — a grey
    track (4px inset, 8px corners), borderless segments (5px corners, 12px type) and the
-   chosen one filled near-black (--sel). This supersedes the 2026-09-07 blue-pill note
+   chosen one filled near-black (--dash-primary-button-bg). This supersedes the 2026-09-07 blue-pill note
    above: the design system now owns the choice, and it is one definition product-wide —
    the builder's type tabs, access level, Manual/Query, Top/Bottom/All, Manage's tabs. */
 .dash-root .seg {
@@ -616,8 +616,8 @@
 .dash-root .seg-b .ico { color: currentColor; }
 /* :not(.on) so hover can never out-specify the active rule */
 .dash-root .seg-b:not(.on):not(:disabled):hover { background: color-mix(in srgb, var(--surface) 70%, transparent); }
-.dash-root .seg-b.on { background: var(--sel); color: var(--sel-ink); font-weight: 500; }
-.dash-root .seg-b.on .ico { color: var(--sel-ink); }
+.dash-root .seg-b.on { background: var(--dash-primary-button-bg); color: var(--dash-primary-button-text); font-weight: 500; }
+.dash-root .seg-b.on .ico { color: var(--dash-primary-button-text); }
 .dash-root .seg-b:disabled { opacity: .45; cursor: not-allowed; }
 .dash-root .seg-b.on:disabled { opacity: 1; }
 /* equal-width segments filling their column — the Figma's access switch: 28px segments,
@@ -627,7 +627,7 @@
 /* compact, for a popover */
 .dash-root .seg.sm .seg-b { height: 22px; font-size: 11px; padding: 0 10px; }
 /* read-only: still says which one is in force, without looking pressable */
-.dash-root .seg.ro .seg-b { cursor: default; color: var(--muted); }
+.dash-root .seg.ro .seg-b { cursor: default; color: var(--dash-text-muted); }
 .dash-root .seg.ro .seg-b:hover { background: transparent; }
 .dash-root .seg.ro .seg-b.on { background: var(--surface); color: var(--ink); box-shadow: 0 0 4px rgba(54,70,88,.08); }
 .dash-root .seg.ro .seg-b.on .ico { color: var(--ink); }
@@ -654,7 +654,7 @@
    reads as floating text rather than as the control that dismisses the panel. */
 .dash-root .dlg-x {
   width: 30px; height: 30px; flex: none; padding: 0; border: none;
-  background: var(--surface-2); color: var(--muted);
+  background: var(--surface-2); color: var(--dash-text-muted);
   border-radius: var(--r); display: grid; place-items: center;
   transition: background .15s, color .15s;
 }

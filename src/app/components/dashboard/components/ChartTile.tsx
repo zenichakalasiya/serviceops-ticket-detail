@@ -316,7 +316,7 @@ export function ChartTile({
   /* --- theme: chart text/surface tokens. Repaints via themeTick. --- */
   const tokens = useMemo(() => ({
     ink: cssVar('--ink', '#364658'), ink2: cssVar('--ink-2', '#4f6075'),
-    muted: cssVar('--muted', '#7b8fa5'), border: cssVar('--border', '#dfe5ed'),
+    muted: cssVar('--dash-text-muted', '#7b8fa5'), border: cssVar('--border', '#dfe5ed'),
     surface: cssVar('--surface', '#ffffff'), font: cssVar('--font', 'Poppins, sans-serif'),
     primary: cssVar('--chart-1', '#3d8bd0'),   /* a chart's own blue, never the theme's dark primary */
   }), [themeTick]);

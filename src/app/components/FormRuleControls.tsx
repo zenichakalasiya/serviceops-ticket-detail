@@ -1,3 +1,4 @@
+import { avatarFill } from './appTheme';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Check, ChevronDown, List, Plus, Search, X } from 'lucide-react';
@@ -157,7 +158,7 @@ export function RuleSelect({
             ) : (
               <span className="flex min-w-0 items-center gap-1">
                 {first.avatar && (
-                  <span className="flex size-[18px] flex-shrink-0 items-center justify-center rounded text-[9px] font-semibold text-[color:var(--on-fill,#fff)]" style={{ backgroundColor: first.avatar.color }}>{first.avatar.initials}</span>
+                  <span className="flex size-[18px] flex-shrink-0 items-center justify-center rounded text-[9px] font-semibold text-[color:var(--on-fill,#fff)]" style={{ ...avatarFill(first.avatar.color)}}>{first.avatar.initials}</span>
                 )}
                 <span className="truncate text-[color:var(--detail-text,#364658)]">{first.label}</span>
               </span>
@@ -213,7 +214,7 @@ export function RuleSelect({
                     </span>
                   )}
                   {o.avatar && (
-                    <span className="flex size-6 flex-shrink-0 items-center justify-center rounded text-[10px] font-semibold text-[color:var(--on-fill,#fff)]" style={{ backgroundColor: o.avatar.color }}>{o.avatar.initials}</span>
+                    <span className="flex size-6 flex-shrink-0 items-center justify-center rounded text-[10px] font-semibold text-[color:var(--on-fill,#fff)]" style={{ ...avatarFill(o.avatar.color)}}>{o.avatar.initials}</span>
                   )}
                   <span className="min-w-0 flex-1">
                     <span className="block truncate text-[13px] text-[color:var(--detail-text,#364658)]">{o.label}</span>

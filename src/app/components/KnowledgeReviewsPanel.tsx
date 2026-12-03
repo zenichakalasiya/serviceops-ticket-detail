@@ -1,3 +1,4 @@
+import { avatarFill } from './appTheme';
 import { useState, useRef, useEffect } from 'react';
 import { X, MessageSquare, Lock, Trash2, SquarePen } from 'lucide-react';
 import { toast } from 'sonner';
@@ -97,7 +98,7 @@ export function KnowledgeReviewsPanel({
                     <div key={r.id ?? i} className="group/review">
                       {/* Header row — author, time, type pill, hover actions (note-block pattern) */}
                       <div className="mb-1.5 flex items-center gap-2">
-                        <span className="flex size-6 flex-shrink-0 items-center justify-center rounded text-[10px] font-semibold text-[color:var(--on-fill,#fff)]" style={{ backgroundColor: r.color }}>{r.initials}</span>
+                        <span className="flex size-6 flex-shrink-0 items-center justify-center rounded text-[10px] font-semibold text-[color:var(--on-fill,#fff)]" style={{ ...avatarFill(r.color)}}>{r.initials}</span>
                         <span className="text-[13px] font-semibold text-[color:var(--detail-text,#364658)]">{r.author}</span>
                         <span className="text-[12px] text-[color:var(--detail-text-faint,#9CA3AF)]">{r.when}</span>
                         {r.role !== 'requester' && (

@@ -194,7 +194,7 @@ function CardFieldValue({ t, k }: { t: Ticket; k: string }) {
   if (k === 'requester') {
     return (
       <span className="inline-flex min-w-0 items-center gap-1.5">
-        <span className="flex size-4 flex-shrink-0 items-center justify-center rounded bg-[color:var(--orange-50,#E67E22)] text-[8px] font-semibold text-[color:var(--on-fill,#fff)]">
+        <span className="flex size-4 flex-shrink-0 items-center justify-center rounded bg-[color:var(--avatar-requester-bg,#E67E22)] text-[8px] font-semibold text-[color:var(--on-fill,#fff)]">
           {initialsOf(v)}
         </span>
         <span className="truncate">{v}</span>
@@ -695,7 +695,7 @@ export function TicketKanban({
                               /* The grid's ownerless mark — dashed circle, not an empty blue box. */
                               <span className="ml-auto size-5 flex-shrink-0 rounded-full border-2 border-dashed border-[color:var(--border-color-hover,#9CA3AF)]" />
                             ) : (
-                              <span className="ml-auto flex size-5 flex-shrink-0 items-center justify-center rounded bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] text-[9px] font-semibold text-[color:var(--on-fill,#fff)]">
+                              <span className="ml-auto flex size-5 flex-shrink-0 items-center justify-center rounded bg-[color:var(--avatar-technician-bg,#3D8BD0)] text-[9px] font-semibold text-[color:var(--on-fill,#fff)]">
                                 {t.assignedTo.initials}
                               </span>
                             )}
@@ -907,7 +907,7 @@ export function TicketKanban({
                   <span className="h-3 w-px flex-shrink-0 bg-[color:var(--neutral-lighter,#E5E7EB)]" />
                   <Tip text={`Assignee: ${descTicket.assignedTo.name || 'Unassigned'}`}>
                     <span className="inline-flex min-w-0 items-center gap-1.5 text-[12px] font-medium text-[color:var(--detail-text,#364658)]">
-                      <span className="flex size-5 flex-shrink-0 items-center justify-center rounded bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] text-[9px] font-semibold text-[color:var(--on-fill,#fff)]">
+                      <span className="flex size-5 flex-shrink-0 items-center justify-center rounded bg-[color:var(--avatar-technician-bg,#3D8BD0)] text-[9px] font-semibold text-[color:var(--on-fill,#fff)]">
                         {descTicket.assignedTo.initials || 'UA'}
                       </span>
                       <span className="truncate">{descTicket.assignedTo.name || 'Unassigned'}</span>

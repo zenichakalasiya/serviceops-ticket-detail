@@ -47,8 +47,8 @@
    shrinks (its label ellipsing) so the two always sit beside each other, even when the
    widget is narrowed. */
 .ls-foot, :scope:is(.ls-foot) { flex: none; display: flex; flex-wrap: nowrap; align-items: center; gap: 6px; }
-.ls-pager, :scope:is(.ls-pager) { flex: none; display: flex; align-items: center; justify-content: center; gap: 1px; height: 22px; font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; }
-.ls-pager button, :scope:is(.ls-pager) button { width: 16px; height: 16px; border: none; background: transparent; color: var(--muted); border-radius: 4px; display: grid; place-items: center; }
+.ls-pager, :scope:is(.ls-pager) { flex: none; display: flex; align-items: center; justify-content: center; gap: 1px; height: 22px; font-size: 11px; color: var(--dash-text-muted); font-variant-numeric: tabular-nums; }
+.ls-pager button, :scope:is(.ls-pager) button { width: 16px; height: 16px; border: none; background: transparent; color: var(--dash-text-muted); border-radius: 4px; display: grid; place-items: center; }
 .ls-pager button:hover:not(:disabled), :scope:is(.ls-pager) button:hover:not(:disabled) { background: var(--surface-2); color: var(--ink); }
 .ls-pager button:disabled, :scope:is(.ls-pager) button:disabled { opacity: .3; cursor: not-allowed; }
 /* The pill takes the row's spare width and its label ellipses rather than pushing
@@ -64,7 +64,7 @@
 .lg-wrap, :scope:is(.lg-wrap) { flex: 1; min-width: 0; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 4px 12px; }
 /* revealing all 63 legends must not shove the chart out of the tile */
 .lg-wrap.scroller, :scope:is(.lg-wrap.scroller) { max-height: 74px; overflow-y: auto; padding: 1px 2px; }
-.lg, :scope:is(.lg) { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; color: var(--muted); cursor: pointer; transition: opacity .12s; user-select: none; }
+.lg, :scope:is(.lg) { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; color: var(--dash-text-muted); cursor: pointer; transition: opacity .12s; user-select: none; }
 .lg.faded, :scope:is(.lg.faded) { opacity: .4; }
 .lg i, :scope:is(.lg) i { width: 9px; height: 9px; border-radius: 3px; flex: none; }
 .lg b, :scope:is(.lg) b { color: var(--ink-2); }
@@ -93,12 +93,12 @@
 /* No rule under the title. The gap alone groups it away from the controls (Gestalt:
    proximity), and a divider two rows above another divider read as a boxed-in header. */
 .mp-h, :scope:is(.mp-h) { display: flex; align-items: center; justify-content: space-between; flex: none; font-size: 14px; font-weight: 500; color: var(--ink); margin-bottom: -6px; }
-.mp-x, :scope:is(.mp-x) { border: none; background: transparent; color: var(--muted); display: grid; place-items: center; padding: 2px; border-radius: 4px; }
+.mp-x, :scope:is(.mp-x) { border: none; background: transparent; color: var(--dash-text-muted); display: grid; place-items: center; padding: 2px; border-radius: 4px; }
 .mp-x:hover, :scope:is(.mp-x:hover) { background: var(--surface-2); color: var(--ink); }
 
 /* ② the "Other" residue, spelled out */
 .census, :scope:is(.census) { display: flex; align-items: center; justify-content: center; gap: 10px; padding: 7px 2px 0; flex: none; flex-wrap: wrap; }
-.cs-note, :scope:is(.cs-note) { display: inline-flex; align-items: center; gap: 5px; font-size: 11px; color: var(--muted); }
+.cs-note, :scope:is(.cs-note) { display: inline-flex; align-items: center; gap: 5px; font-size: 11px; color: var(--dash-text-muted); }
 .cs-note i, :scope:is(.cs-note) i { width: 9px; height: 9px; border-radius: 3px; }
 
 /* the rank pill — first item in the legend row */
@@ -115,12 +115,12 @@
 /* a 30px field with the up/down affordance drawn over a native select */
 .rp-selw, :scope:is(.rp-selw) { position: relative; }
 .rp-sel, :scope:is(.rp-sel) { width: 100%; height: 30px; border: 1px solid var(--border-control); border-radius: var(--r); background: var(--surface); color: var(--ink); font: inherit; font-size: 12px; padding: 0 28px 0 12px; appearance: none; -webkit-appearance: none; }
-.rp-sel:focus, :scope:is(.rp-sel:focus) { outline: none; border-color: var(--sel); }
+.rp-sel:focus, :scope:is(.rp-sel:focus) { outline: none; border-color: var(--dash-primary-button-bg); }
 .rp-sel:disabled, :scope:is(.rp-sel:disabled) { opacity: .5; cursor: not-allowed; }
 .rp-chev, :scope:is(.rp-chev) { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); color: var(--label); pointer-events: none; }
-.rp-field, :scope:is(.rp-field) { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; min-height: 30px; padding-bottom: 7px; border-bottom: 1px solid var(--border); font-size: 12px; color: var(--muted); }
+.rp-field, :scope:is(.rp-field) { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; min-height: 30px; padding-bottom: 7px; border-bottom: 1px solid var(--border); font-size: 12px; color: var(--dash-text-muted); }
 .rp-field label, :scope:is(.rp-field) label { font-size: 12px; color: var(--ink-2); font-weight: 500; }
 .rp-n, :scope:is(.rp-n) { width: 56px; height: 26px; border: 1px solid var(--border); border-radius: 4px; background: var(--surface); color: var(--ink); font: inherit; font-size: 12px; font-weight: 600; text-align: center; }
 .rp-n:focus, :scope:is(.rp-n:focus) { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-soft); }
-.rp-d, :scope:is(.rp-d) { color: var(--muted); font-size: 12px; }
+.rp-d, :scope:is(.rp-d) { color: var(--dash-text-muted); font-size: 12px; }
 }

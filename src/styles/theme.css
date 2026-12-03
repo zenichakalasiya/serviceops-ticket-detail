@@ -1334,11 +1334,11 @@ html[data-palette='mono'] [style*="background-color: var(--detail-accent"], html
 html[data-palette='mono'] .dash-root {
   --primary: #07101f; --primary-600: #1d2a3e; --primary-700: #07101f;
   --primary-soft: #ecf1f9; --primary-tint: #ecf1f9; --primary-softer: #f6f9fc; --accent: #1d2a3e;
-  --sel: #07101f; --sel-hover: #1d2a3e; --sel-ink: #ffffff;
-  --green: #228756; --green-dot: #37c37f; --green-soft: #ebf9f2;
-  --amber: #cc5800; --amber-dot: #ff8629; --amber-soft: #fdf4ec;
-  --red: #db132a; --red-dot: #ec5b5b; --red-soft: #fef6f6;
-  --orange: #e66300; --blue: #337eff; --blue-soft: #ebf4ff;
+  --dash-primary-button-bg: #07101f; --dash-primary-button-hover-bg: #1d2a3e; --dash-primary-button-text: #ffffff;
+  --dash-success-text: #228756; --dash-success-dot: #37c37f; --dash-success-bg: #ebf9f2;
+  --dash-warning-text: #cc5800; --dash-warning-dot: #ff8629; --dash-warning-bg: #fdf4ec;
+  --dash-danger-text: #db132a; --dash-danger-dot: #ec5b5b; --dash-danger-bg: #fef6f6;
+  --orange: #e66300; --dash-info-text: #337eff; --dash-info-bg: #ebf4ff;
   --neutral: #516381; --neutral-dot: #8e9fbc; --neutral-soft: #ecf1f9;
   --chart-1: #337eff; --chart-2: #2ba66b; --chart-3: #cc5800; --chart-4: #ec5b5b; --chart-5: #8033cc;
   --chart-6: #0f91bd; --chart-7: #e02495; --chart-8: #5a6d8c; --chart-9: #588820; --chart-10: #e66300; --chart-other: #8e9fbc;
@@ -1349,16 +1349,16 @@ html[data-palette='mono'] .dash-root {
   --sidebar: #ecf1f9; --sidebar-hover: #e3e8f2; --sidebar-border: #e3e8f2;
   --border: #e3e8f2; --border-control: #e3e8f2; --border-strong: #cad3e2; --border-hairline: #ecf1f9; --rule: #ecf1f9;
   --tile-border: #e3e8f2; --seg-track: #ecf1f9; --grp-head: #ecf1f9;
-  --ink: #2b394f; --ink-2: #516381; --ink-3: #516381; --strong: #111c2c; --muted: #6a7fa0; --placeholder: #8e9fbc; --muted-2: #8e9fbc; --label: #8e9fbc;
+  --ink: #2b394f; --ink-2: #516381; --ink-3: #516381; --strong: #111c2c; --dash-text-muted: #6a7fa0; --placeholder: #8e9fbc; --muted-2: #8e9fbc; --label: #8e9fbc;
 }
 html[data-palette='mono'] .dash-root[data-theme='dark'] {
   --primary: #e3e8f2; --primary-600: #cad3e2; --primary-700: #e3e8f2;
   --primary-soft: #1d2a3e; --primary-tint: #1d2a3e; --primary-softer: #172336; --accent: #cad3e2;
-  --sel: #e3e8f2; --sel-hover: #cad3e2; --sel-ink: #07101f;
-  --green: #79d8a8; --green-dot: #37c37f; --green-soft: #0a2417;
-  --amber: #ffb67a; --amber-dot: #ff8629; --amber-soft: #331600;
-  --red: #f58a8a; --red-dot: #ec5b5b; --red-soft: #310c0c;
-  --orange: #ff8629; --blue: #61a3ff; --blue-soft: #001333;
+  --dash-primary-button-bg: #e3e8f2; --dash-primary-button-hover-bg: #cad3e2; --dash-primary-button-text: #07101f;
+  --dash-success-text: #79d8a8; --dash-success-dot: #37c37f; --dash-success-bg: #0a2417;
+  --dash-warning-text: #ffb67a; --dash-warning-dot: #ff8629; --dash-warning-bg: #331600;
+  --dash-danger-text: #f58a8a; --dash-danger-dot: #ec5b5b; --dash-danger-bg: #310c0c;
+  --orange: #ff8629; --dash-info-text: #61a3ff; --dash-info-bg: #001333;
   --neutral: #8e9fbc; --neutral-dot: #6a7fa0; --neutral-soft: #1d2a3e;
   --chart-1: #61a3ff; --chart-2: #4ccd8e; --chart-3: #ffb67a; --chart-4: #f58a8a; --chart-5: #bf80ff;
   --chart-6: #2bb5e3; --chart-7: #e354a7; --chart-8: #8e9fbc; --chart-9: #a9d378; --chart-10: #ff8629; --chart-other: #6a7fa0;
@@ -1369,11 +1369,11 @@ html[data-palette='mono'] .dash-root[data-theme='dark'] {
   --sidebar: #07101f; --sidebar-hover: #172336; --sidebar-border: #2b394f;
   --border: #2b394f; --border-control: #2b394f; --border-strong: #485975; --border-hairline: #1d2a3e; --rule: #1d2a3e;
   --tile-border: #2b394f; --seg-track: #1d2a3e; --grp-head: #1d2a3e;
-  --ink: #cad3e2; --ink-2: #8e9fbc; --ink-3: #6a7fa0; --strong: #e3e8f2; --muted: #7186a8; --placeholder: #6a7fa0; --muted-2: #6a7fa0; --label: #6a7fa0;
+  --ink: #cad3e2; --ink-2: #8e9fbc; --ink-3: #6a7fa0; --strong: #e3e8f2; --dash-text-muted: #7186a8; --placeholder: #6a7fa0; --muted-2: #6a7fa0; --label: #6a7fa0;
 }
-html[data-palette='mono'] .dash-root .btn-primary { background: var(--sel); border-color: var(--sel); color: var(--sel-ink); }
-html[data-palette='mono'] .dash-root .btn-primary:hover, html[data-palette='mono'] .dash-root .btn-primary:active { background: var(--sel-hover); border-color: var(--sel-hover); }
-html[data-palette='mono'] .dash-root .input:focus { border-color: var(--sel); box-shadow: 0 0 0 1px var(--sel); }
+html[data-palette='mono'] .dash-root .btn-primary { background: var(--dash-primary-button-bg); border-color: var(--dash-primary-button-bg); color: var(--dash-primary-button-text); }
+html[data-palette='mono'] .dash-root .btn-primary:hover, html[data-palette='mono'] .dash-root .btn-primary:active { background: var(--dash-primary-button-hover-bg); border-color: var(--dash-primary-button-hover-bg); }
+html[data-palette='mono'] .dash-root .input:focus { border-color: var(--dash-primary-button-bg); box-shadow: 0 0 0 1px var(--dash-primary-button-bg); }
 /* Dark mode: a block filled from data with a deep accent shade turns light, so the text on it turns dark. */
 html[data-palette='mono'][data-theme='dark-theme'] :is([style*="background-color: var(--"], [style*="background: var(--"]):is([style*="-70,#"], [style*="-80,#"], [style*="-90,#"], [style*="-100,#"]):not([style*="-fill,#"]) { --on-fill: #07101f; }
 /* Dark-mode tuning after the sweep. Shades that are both text and solid fills stay mid-tone:
@@ -1386,7 +1386,7 @@ html[data-palette='mono'][data-theme='dark-theme'] {
   --detail-tag-danger-bg: var(--red-05); --detail-tag-warning-bg: var(--orange-05); --detail-tag-success-bg: var(--green-05);
   --tooltip-background-color: #2b394f; --tooltip-text-color: #e3e8f2;
 }
-html[data-palette='mono'] .dash-root[data-theme='dark'] { --green: #2ba66b; --amber: #e66300; --red: #ec5b5b; }
+html[data-palette='mono'] .dash-root[data-theme='dark'] { --dash-success-text: #2ba66b; --dash-warning-text: #e66300; --dash-danger-text: #ec5b5b; }
 
 /* CHARTS use the palette's ACCENT colours only — never the neutral ramp. */
 html[data-palette='mono'] .dash-root { --chart-8: #31bfb0; --chart-other: #9fa6df; }
@@ -1475,22 +1475,22 @@ html[data-palette='mono'] .dash-root {
   --bg: #ffffff; --surface: #ffffff; --surface-2: #f6f9fc; --row-hover: #fbfcfd;
   --sidebar: #f6f9fc; --sidebar-border: #ecf1f9;
   --border: #ecf1f9; --border-control: #e3e8f2; --tile-border: #e3e8f2; --border-hairline: #ecf1f9; --rule: #ecf1f9;
-  --ink: #1d2a3e; --muted: #7c88a2;
-  --sel-hover: #1d2a3e;
-  --green: #21823a; --green-dot: #34a853; --green-soft: #dcf4e4;
-  --amber: #9f6404; --amber-dot: #fdb13f; --amber-soft: #fff3db;
-  --red: #b51225; --red-soft: #fce3e6;
-  --blue: #0262de; --blue-soft: #f0f6fe;
+  --ink: #1d2a3e; --dash-text-muted: #7c88a2;
+  --dash-primary-button-hover-bg: #1d2a3e;
+  --dash-success-text: #21823a; --dash-success-dot: #34a853; --dash-success-bg: #dcf4e4;
+  --dash-warning-text: #9f6404; --dash-warning-dot: #fdb13f; --dash-warning-bg: #fff3db;
+  --dash-danger-text: #b51225; --dash-danger-bg: #fce3e6;
+  --dash-info-text: #0262de; --dash-info-bg: #f0f6fe;
   --chart-1: #0262de; --chart-2: #34a853; --chart-3: #fdb13f; --chart-4: #db132a; --chart-5: #6c2ed1;
 }
 html[data-palette='mono'] .dash-root[data-theme='dark'] {
   --bg: #07101f; --surface: #07101f; --surface-2: #1d2a3e; --picker-bg: #1d2a3e; --group-bg: #1d2a3e; --row-hover: #091323;
   --sidebar: #0b1627; --sidebar-hover: #1d2a3e; --sidebar-border: #1d2a3e;
   --border: #1d2a3e; --border-control: #172336; --tile-border: #1d2a3e; --border-hairline: #1d2a3e; --rule: #1d2a3e;
-  --ink: #cad3e2; --muted: #7186a8;
-  --sel: #ecf1f9; --sel-hover: #f6f9fc; --sel-ink: #0b1627;
-  --green-dot: #36d576; --green-soft: #154748; --amber-dot: #fad100; --amber-soft: #40352c; --red-soft: #402833;
-  --blue: #7fb2e0; --blue-soft: #1d3754; --note-bg: #4f4d39; --note-line: #665500;
+  --ink: #cad3e2; --dash-text-muted: #7186a8;
+  --dash-primary-button-bg: #ecf1f9; --dash-primary-button-hover-bg: #f6f9fc; --dash-primary-button-text: #0b1627;
+  --dash-success-dot: #36d576; --dash-success-bg: #154748; --dash-warning-dot: #fad100; --dash-warning-bg: #40352c; --dash-danger-bg: #402833;
+  --dash-info-text: #7fb2e0; --dash-info-bg: #1d3754; --note-bg: #4f4d39; --note-line: #665500;
   --chart-1: #008cff; --chart-2: #36d576; --chart-3: #fad100; --chart-4: #ec5b5b; --chart-5: #a855f7;
 }
 
@@ -1511,8 +1511,8 @@ html[data-palette='mono'][data-theme='dark-theme'] {
   --cyan-05: #1b4059; --cyan-10: #1b4059; --cyan-20: #1e5571; --cyan-30: #1c4a65; --cyan-70: #6cc7e5; --cyan-80: #9bd9ee; --cyan-90: #9bd9ee; --cyan-100: #9bd9ee;
   --lime-05: #2d4437; --lime-10: #2d4437; --lime-20: #3d5b38; --lime-30: #355038; --lime-70: #a9d378; --lime-80: #c4e2a2; --lime-90: #c4e2a2; --lime-100: #c4e2a2;
 }
-html[data-palette='mono'] .dash-root { --amber-dot: #ff8629; --chart-3: #ff8629; }
-html[data-palette='mono'] .dash-root[data-theme='dark'] { --amber-dot: #ff8629; --chart-3: #ffb67a; }
+html[data-palette='mono'] .dash-root { --dash-warning-dot: #ff8629; --chart-3: #ff8629; }
+html[data-palette='mono'] .dash-root[data-theme='dark'] { --dash-warning-dot: #ff8629; --chart-3: #ffb67a; }
 
 /* CHECKBOX matched to the OneOps product (Zeni, 3 Dec 2026): a clear box with a grey outline; ticked, it fills
    with the primary colour and the tick takes the primary's text colour. A native checkbox cannot colour its
@@ -1536,3 +1536,94 @@ html[data-palette='mono'] input[type='checkbox']:focus-visible { outline: 2px so
 /* A selected or keyboard-focused grid row has its own fill (their --tbl-selected), so pills on it stay visible. */
 html[data-palette='mono'] { --grid-row-selected: #f6f9fc; }
 html[data-palette='mono'][data-theme='dark-theme'] { --grid-row-selected: #0b1627; }
+
+/* ═══ BLACK FINAL (Zeni, 3 Dec 2026) ═══════════════════════════════════════════════════════════════
+   A third theme in the profile popup. It is the Black theme plus the blocks below; Black stays as it was.
+   ⚠️ From now on every new colour change goes HERE, not into the Black blocks above.
+   Primary colour: Light Neutral/140 #172336 (was #07101f; #0b1628 was tried first), Dark Neutral/40 #cad3e2 (was #ecf1f9). */
+html[data-palette='mono'][data-variant='final'] {
+  --primary: #172336;
+  --primary-button-bg: #172336;
+  --detail-accent: #172336; --detail-pill-text: #172336;
+  --tab-active-color: #172336;
+  --nav-selected-text: #172336;
+  --primary-button-hover-bg: #243147;
+}
+html[data-palette='mono'][data-variant='final'][data-theme='dark-theme'] {
+  --primary: #cad3e2;
+  --primary-button-bg: #cad3e2; --primary-button-hover-bg: #e3e8f2;
+  --detail-accent: #e3e8f2; --detail-pill-text: #e3e8f2;
+  --tab-active-color: #cad3e2;
+  --nav-selected-text: #e3e8f2;
+}
+html[data-palette='mono'][data-variant='final'] .dash-root { --primary: #172336; --primary-700: #172336; --dash-primary-button-bg: #172336; --dash-primary-button-hover-bg: #243147; }
+html[data-palette='mono'][data-variant='final'] .dash-root[data-theme='dark'] { --primary: #cad3e2; --primary-700: #cad3e2; --dash-primary-button-bg: #cad3e2; --dash-primary-button-hover-bg: #e3e8f2; }
+
+/* AVATARS (Zeni, 3 Dec 2026): two variables for the whole product. A technician / assignee / owner is
+   --avatar-technician-bg, a requester (or the person an asset is used by) is --avatar-requester-bg. */
+html[data-palette='mono'] { --avatar-requester-bg: #e66300; --avatar-requester-text: #fff; }
+html[data-palette='mono'] :is([class*="bg-[color:var(--avatar-requester-bg"], [style*="--avatar-requester-bg"]) { --on-fill: var(--avatar-requester-text, #fff); }
+
+/* BLACK FINAL — avatars (Zeni, 3 Dec 2026): palette shades. Technician Blue/50, requester Orange/50, same in both modes. */
+html[data-palette='mono'][data-variant='final'], html[data-palette='mono'][data-variant='final'][data-theme='dark-theme'] {
+  --avatar-technician-bg: #337eff; --avatar-technician-text: #fff;
+  --avatar-requester-bg: #ff8629; --avatar-requester-text: #fff;
+}
+
+/* BLACK FINAL — Zeni's decisions of 3 Dec 2026 (second pass). The log of who decided what is the
+   "Change log" tab of https://claude.ai/artifact/E5GD1R1M9Txzi4u3dA1jAi .
+   Primary: Light Neutral/130 #1d2b3e, Dark Neutral/20 #ecf1f9. Primary BUTTON in Light: Neutral/150 #111c2c. */
+html[data-palette='mono'][data-variant='final'] {
+  --primary: #1d2b3e;
+  --detail-accent: #1d2b3e; --detail-pill-text: #1d2b3e;
+  --tab-active-color: #1d2b3e; --nav-selected-text: #1d2b3e;
+  --primary-button-bg: #111c2c; --primary-button-hover-bg: #1d2b3e;
+  --page-link-color: #2474ff;
+  --detail-tag-danger-text: #ac1111;  --detail-tag-danger-bg: #fef6f6;
+  --detail-tag-warning-text: #994200; --detail-tag-warning-bg: #fcf6f3;
+  --detail-tag-success-text: #228756; --detail-tag-success-bg: #ebf9f2;
+  --green-50: #2ba66b; --green-50-fill: #2ba66b;
+  --blue-50: #337eff; --blue-50-fill: #337eff;
+  /* Blue has two named jobs: info pills and dots, and the blue chart series. */
+  --info-color: #2474ff; --chart-blue: #2474ff;
+  --red-70: #ac1111; --red-70-fill: #ac1111;
+  --blue-60: #2474ff; --blue-60-fill: #2474ff;
+  --red-05: #fef6f6; --green-05: #ebf9f2; --purple-05: #faf5ff;
+}
+html[data-palette='mono'][data-variant='final'][data-theme='dark-theme'] {
+  --primary: #ecf1f9;
+  --detail-accent: #ecf1f9; --detail-pill-text: #ecf1f9;
+  --tab-active-color: #ecf1f9; --nav-selected-text: #ecf1f9;
+  --primary-button-bg: #ecf1f9; --primary-button-hover-bg: #f7fafc; --primary-button-text: #0b1628;
+  --page-link-color: #337eff;
+  --detail-tag-danger-text: #f58a8a;  --detail-tag-danger-bg: #310c0c;
+  --detail-tag-warning-text: #ffb67a;
+  --detail-tag-success-text: #79d8a8; --detail-tag-success-bg: #154742;
+  --green-50: #37c37f;
+  --blue-50: #337eff;
+  --info-color: #337eff; --chart-blue: #337eff;
+  --red-70: #f58a8a;
+  --blue-60: #a3cdff;
+  --red-05: #310c0c;
+}
+/* The two named blues exist on the Black theme too (same value it had as --blue-50), so nothing moves there. */
+html[data-palette='mono']:not([data-variant='final']) { --info-color: #0262de; --chart-blue: #0262de; }
+html[data-palette='mono']:not([data-variant='final'])[data-theme='dark-theme'] { --info-color: #008cff; --chart-blue: #008cff; }
+/* Dashboard module: every colour that was off the palette takes its nearest palette shade. */
+html[data-palette='mono'][data-variant='final'] .dash-root { --dash-text-muted: #7186a8; --dash-danger-text: #ac1111; --dash-warning-text: #994200; --dash-success-text: #228756; --dash-danger-bg: #fdecec; --dash-info-text: #2474ff; --dash-success-bg: #d4f2e3; --chart-1: #2474ff; --chart-2: #2ba66b;
+  --primary: #1d2b3e; --primary-700: #1d2b3e; --dash-primary-button-bg: #111c2c; --dash-primary-button-hover-bg: #1d2b3e; --chart-1: #2474ff; }
+html[data-palette='mono'][data-variant='final'] .dash-root[data-theme='dark'] { --dash-danger-bg: #310c0c; --dash-warning-bg: #331600; --dash-info-text: #a3cdff; --dash-info-bg: #2b3950; --chart-1: #337eff; --chart-2: #37c37f;
+  --primary: #ecf1f9; --primary-700: #ecf1f9; --dash-primary-button-bg: #ecf1f9; --dash-primary-button-hover-bg: #f7fafc; --dash-primary-button-text: #0b1628; --chart-1: #337eff; }
+/* Black Final, Dark: the tiles keep their DARK values. (The Light block above comes later in the file than
+   Black's own dark block, so every Light override needs its Dark partner stated here.) */
+html[data-palette='mono'][data-variant='final'][data-theme='dark-theme'] {
+  --detail-tag-warning-bg: #40352c;
+  --green-05: #154742; --purple-05: #2e2b55;
+  --green-50-fill: #2ba66b; --blue-50-fill: #337eff; --red-70-fill: #ac1111; --blue-60-fill: #2474ff;
+}
+/* Black Final Dark, Dashboard: Dark partners of the Light values above (Black's own Dark values). */
+html[data-palette='mono'][data-variant='final'] .dash-root[data-theme='dark'] { --dash-danger-text: #ec5b5b; --dash-warning-text: #e66300; --dash-success-text: #2ba66b; --dash-success-bg: #154748; }
+
+/* BLACK FINAL (Zeni, 3 Dec 2026, later): the primary BUTTON in Light is the primary colour itself, #1d2b3e. */
+html[data-palette='mono'][data-variant='final']:not([data-theme='dark-theme']) { --primary-button-bg: #1d2b3e; --primary-button-hover-bg: #243147; }
+html[data-palette='mono'][data-variant='final'] .dash-root:not([data-theme='dark']) { --dash-primary-button-bg: #1d2b3e; --dash-primary-button-hover-bg: #243147; }

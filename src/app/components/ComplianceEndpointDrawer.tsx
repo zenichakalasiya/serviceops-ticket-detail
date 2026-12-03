@@ -1,3 +1,4 @@
+import { avatarFill } from './appTheme';
 import { useEffect, useMemo, useState } from 'react';
 import { toast } from 'sonner';
 import { Edit, Loader2, Play, Plus, Trash2, X } from 'lucide-react';
@@ -98,7 +99,7 @@ function NotesTab() {
         {notes.map((n) => (
           <div key={n.id} className="group relative rounded-[10px] bg-[color:var(--detail-tag-warning-bg,#FFFBEB)] p-3">
             <div className="mb-1.5 flex items-center gap-2">
-              <span className="flex size-6 flex-shrink-0 items-center justify-center rounded-sm text-[10px] font-semibold text-[color:var(--on-fill,#fff)]" style={{ backgroundColor: n.color }}>{n.initials}</span>
+              <span className="flex size-6 flex-shrink-0 items-center justify-center rounded-sm text-[10px] font-semibold text-[color:var(--on-fill,#fff)]" style={{ ...avatarFill(n.color)}}>{n.initials}</span>
               <span className="text-[12px] font-medium text-[color:var(--detail-text,#364658)]">{n.author}</span>
               <span className="ml-auto text-[11px] text-[color:var(--detail-text-faint,#9CA3AF)] transition-[margin] duration-150 group-hover:mr-14">{n.time}</span>
             </div>

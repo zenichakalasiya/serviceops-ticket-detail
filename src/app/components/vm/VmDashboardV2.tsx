@@ -96,11 +96,11 @@ function useTokens() {
      real .dash-root is not on the page yet, and <html> answers with unrelated values (a dark grid line,
      a black gap between the software blocks). */
   const palette = useAppPalette(), theme = useAppTheme();
-  const probe = document.createElement('div'); probe.className = 'dash-root'; probe.setAttribute('data-theme', palette === 'black' && theme === 'dark' ? 'dark' : 'light'); probe.style.display = 'none';
+  const probe = document.createElement('div'); probe.className = 'dash-root'; probe.setAttribute('data-theme', palette !== 'blue' && theme === 'dark' ? 'dark' : 'light'); probe.style.display = 'none';
   document.body.appendChild(probe);
   const cs = getComputedStyle(probe);
   const v = (n: string, f: string) => cs.getPropertyValue(n).trim() || f;
-  const out = { ink: v('--ink', '#364658'), ink2: v('--ink-2', '#4f6075'), muted: v('--muted', '#7b8fa5'), border: v('--border', '#dfe5ed'), surface: v('--surface', '#ffffff'), font: v('--font', 'Inter, sans-serif'), rule: v('--border-hairline', '#eef2f6') };
+  const out = { ink: v('--ink', '#364658'), ink2: v('--ink-2', '#4f6075'), muted: v('--dash-text-muted', '#7b8fa5'), border: v('--border', '#dfe5ed'), surface: v('--surface', '#ffffff'), font: v('--font', 'Inter, sans-serif'), rule: v('--border-hairline', '#eef2f6') };
   probe.remove();
   return out;
 }
@@ -111,13 +111,14 @@ const tip = (t: ReturnType<typeof useTokens>) => ({
 const col = (c: string) => resolveCssColor(c) || c;
 /* axis dates and counts: the secondary text colour, so they read on the card (they were blending in — Zeni, 1 Dec 2026) */
 const AXIS = resolveCssColor('var(--detail-text-secondary,#64748B)') || 'var(--detail-text-muted,#64748B)';
-function EChart({ option, height, onClick }: { option: any; height: number; onClick?: (p: any) => void }) {
+function EChart({ option, height, onClick, onReady }: { option: any; height: number; onClick?: (p: any) => void; onReady?: (i: any) => void }) {
   const el = useRef<HTMLDivElement>(null);
   const inst = useRef<any>(null);
   const click = useRef(onClick); click.current = onClick;
   useEffect(() => {
     const i = echarts.init(el.current!, null, { renderer: 'canvas' }); inst.current = i;
     i.on('click', (p: any) => click.current?.(p));
+    onReady?.(i);
     const ro = new ResizeObserver(() => { if (!i.isDisposed()) i.resize(); }); ro.observe(el.current!);
     return () => { ro.disconnect(); i.dispose(); };
   }, []);
@@ -149,7 +150,7 @@ export function VmDashboardV2({ onNavigate }: { onNavigate?: (page: string) => v
   const cves = (rules: Rule[] = []) => () => go('vm-cves', rules);
   const t = useTokens();
   const palette = useAppPalette(), theme = useAppTheme();
-  const dashTheme = palette === 'black' && theme === 'dark' ? 'dark' : 'light';
+  const dashTheme = palette !== 'blue' && theme === 'dark' ? 'dark' : 'light';
 
   const d = useMemo(() => {
     const C = VM_CVES, E = VM_ENDPOINTS;
@@ -215,9 +216,9 @@ export function VmDashboardV2({ onNavigate }: { onNavigate?: (page: string) => v
   /* ── Charts ─────────────────────────────────────────────────────────────── */
   const prioDonut = { kind: 'donut', labels: PRIOS, series: [{ name: 'CVEs', values: PRIOS.map((p) => d.byP[p]) }], colors: Object.fromEntries(PRIOS.map((p) => [p, PRIO_COLOR[p]])) };
   const sevDonut = { kind: 'donut', labels: [...SEVS], series: [{ name: 'CVEs', values: d.sev }], colors: SEV_COLOR };
-  const fixDonut = { kind: 'donut', labels: [...FIX_PATHS], series: [{ name: 'CVEs', values: d.paths }], colors: { 'Deployable update': 'var(--green-60,#16A34A)', 'Manual patch': 'var(--blue-50,#3D8BD0)', 'No fix yet': 'var(--red-60,#DC2626)' } };
+  const fixDonut = { kind: 'donut', labels: [...FIX_PATHS], series: [{ name: 'CVEs', values: d.paths }], colors: { 'Deployable update': 'var(--green-60,#16A34A)', 'Manual patch': 'var(--chart-blue,#3D8BD0)', 'No fix yet': 'var(--red-60,#DC2626)' } };
   const AGE_LABELS = ['Over 90 days', '60 to 90 days', '30 to 60 days', 'Under 30 days', 'Unknown'];
-  const ageDonut = { kind: 'donut', labels: AGE_LABELS, series: [{ name: 'CVEs', values: d.ageAll }], colors: { 'Over 90 days': 'var(--blue-70,#1E5FA0)', '60 to 90 days': 'var(--blue-50,#3D8BD0)', '30 to 60 days': '#7FB3E3', 'Under 30 days': '#BFD9F2', Unknown: 'var(--detail-border-soft,#E2E8F0)' } };
+  const ageDonut = { kind: 'donut', labels: AGE_LABELS, series: [{ name: 'CVEs', values: d.ageAll }], colors: { 'Over 90 days': 'var(--blue-70,#1E5FA0)', '60 to 90 days': 'var(--chart-blue,#3D8BD0)', '30 to 60 days': '#7FB3E3', 'Under 30 days': '#BFD9F2', Unknown: 'var(--detail-border-soft,#E2E8F0)' } };
   /* Remediation: a patch counts as deployed once a published (non-draft) deployment carries it */
   const deployments = useVmDeployments();
   const deployed = new Set(deployments.filter((x) => !x.draft).flatMap((x) => x.patches));
@@ -236,9 +237,9 @@ export function VmDashboardV2({ onNavigate }: { onNavigate?: (page: string) => v
     const n = Math.max(1, Math.round((w.end.getTime() - w.start.getTime()) / 864e5));
     return { days: n, last: abs ? w.end.getTime() : VM_NOW.getTime() };
   })();
-  const [shown, setShown] = useState<string[]>(['all']);
+  const [shown, setShown] = useState<string[]>(['P0', 'P1', 'kev']); /* opens on what matters most: P0, P1 and exploited (Zeni, 3 Dec 2026); All CVEs stays one tick away */
   const SERIES = [
-    { k: 'all', name: 'All CVEs', c: col('var(--blue-50,#3D8BD0)'), n: d.C.length }, ...PRIOS.map((p) => ({ k: p, name: `${p} · ${PRIO_HINT_SHORT[p]}`, c: col(PRIO_COLOR[p]), n: d.byP[p] })),
+    { k: 'all', name: 'All CVEs', c: col('var(--neutral-light,#94A3B8)'), n: d.C.length }, ...PRIOS.map((p) => ({ k: p, name: `${p} · ${PRIO_HINT_SHORT[p]}`, c: col(PRIO_COLOR[p]), n: d.byP[p] })),
     { k: 'kev', name: 'Exploited (KEV)', c: col('var(--red-80,#912018)'), n: d.kev.length }, { k: 'xp', name: 'Known exploits', c: col('var(--orange-65,#EA580C)'), n: d.xp.length }, { k: 'fix', name: 'Fix available', c: col('var(--green-60,#16A34A)'), n: d.C.length - d.noFix.length },
   ];
   const trend = useMemo(() => {
@@ -278,7 +279,7 @@ export function VmDashboardV2({ onNavigate }: { onNavigate?: (page: string) => v
     const RES = NEW.map((n, i) => Math.round(n * (0.45 + (((i * 7919) % 97) / 97) * 0.7)));
     const EP = days.map((day) => [...firstHit.values()].filter((v) => v <= day).length);
     const fmt = (k: string) => { const [, m, dd] = k.split('-'); return `${dd} ${['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][+m - 1]}`; };
-    const cNew = col('var(--red-50,#E5484D)'), cRes = col('var(--green-60,#16A34A)'), cExc = col('var(--detail-text-faint,#94A3B8)'), cEp = col('var(--blue-50,#3D8BD0)'), cKev = col('var(--red-80,#912018)'), cZd = col(t.ink);
+    const cNew = col('var(--red-50,#E5484D)'), cRes = col('var(--green-60,#16A34A)'), cExc = col('var(--detail-text-faint,#94A3B8)'), cEp = col('var(--chart-blue,#3D8BD0)'), cKev = col('var(--red-80,#912018)'), cZd = col(t.ink);
     /* SIMPLE (Zeni, 2 Dec 2026): three lines only — open vulnerabilities (blue, right axis), newly arrived (red) and resolved (green) per day */
     const before = d.C.filter((cv) => (cv.firstFound || '').slice(0, 10) < days[0]).length;
     let open = before; const OPEN = NEW.map((n, k) => (open += n - RES[k]));
@@ -307,8 +308,8 @@ export function VmDashboardV2({ onNavigate }: { onNavigate?: (page: string) => v
           ],
     };
   }, [rangeDays, rangeEnd, excList, t.ink, otVer]);
-  const typeDonut = { kind: 'donut', labels: ['OS', 'Software'], series: [{ name: 'CVEs', values: d.type }], colors: { OS: 'var(--blue-50,#3D8BD0)', Software: '#7C4DDB' } }; /* no "OS and software" (Zeni, 2 Dec 2026) */
-  const osDonut = { kind: 'donut', labels: ['Windows', 'Linux', 'macOS'], series: [{ name: 'Endpoints', values: d.os }], colors: { Windows: 'var(--blue-50,#3D8BD0)', Linux: 'var(--yellow-60,#F59E0B)', macOS: 'var(--detail-text-muted,#64748B)' } };
+  const typeDonut = { kind: 'donut', labels: ['OS', 'Software'], series: [{ name: 'CVEs', values: d.type }], colors: { OS: 'var(--chart-blue,#3D8BD0)', Software: '#7C4DDB' } }; /* no "OS and software" (Zeni, 2 Dec 2026) */
+  const osDonut = { kind: 'donut', labels: ['Windows', 'Linux', 'macOS'], series: [{ name: 'Endpoints', values: d.os }], colors: { Windows: 'var(--chart-blue,#3D8BD0)', Linux: 'var(--yellow-60,#F59E0B)', macOS: 'var(--detail-text-muted,#64748B)' } };
 
   const epRisk = useMemo(() => {
     const eps = [...d.E].sort((a, b) => (b.byPriority.P0 + b.byPriority.P1) - (a.byPriority.P0 + a.byPriority.P1) || b.urgent - a.urgent || b.total - a.total).slice(0, 10);
@@ -508,16 +509,17 @@ export function VmDashboardV2({ onNavigate }: { onNavigate?: (page: string) => v
 /* ── Fixes Arrived (Zeni, 3 Dec 2026): CVEs that went from "no fix" to "fix available" in the last 7 / 15 / 30 days,
    the zero-days among them (P0 → P1 now that a fix exists), and every endpoint that carries those CVEs.
    Four looks on an A | B | C | D pill so one can be picked. ⚠️ Arrival dates are SAMPLE (`fixArrival`). */
-const FA_LOOKS = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j'] as const;
+const FA_LOOKS = ['d', 'f', 'g', 'h', 'i'] as const; /* A, B, C, E, J removed (Zeni, 3 Dec 2026); their render blocks stay, unreachable */
 type FaLook = typeof FA_LOOKS[number];
 const FA_RANGES = [7, 15, 30] as const;
 const FA_LOOK_NAME: Record<FaLook, string> = { a: 'Numbers + daily bars', b: 'Step-down', c: 'Before → after', d: 'Bars + endpoints line', e: 'Sankey flow', f: 'Cumulative area', g: 'Day heatmap', h: 'Bubble timeline (one dot per CVE)', i: 'Radial gauge + numbers', j: 'Sunburst' };
-const FA_RED = 'var(--red-60,#DC2626)', FA_GREY = 'var(--detail-text-faint,#94A3B8)', FA_BLUE = 'var(--blue-50,#3D8BD0)', FA_GREEN = 'var(--green-60,#16A34A)';
+/* a fix arriving is GOOD news, so both kinds are green (Zeni, 3 Dec 2026): dark green = zero-days, light green = other CVEs (names kept) */
+const FA_RED = 'var(--green-70-fill,#067647)', FA_GREY = 'var(--green-30-fill,#75E0A7)', FA_BLUE = 'var(--chart-blue,#3D8BD0)', FA_GREEN = 'var(--green-60-fill,#16A34A)';
 const epsOf = (c: any): string[] => (c.hits?.length ? [...new Set<string>(c.hits.map((h: any) => h.endpointId))] : []);
 
 function FixArrivedWidget({ go, t }: { go: (page: string, rules?: Rule[]) => void; t: ReturnType<typeof useTokens> }) {
   const open = useVmOpen();
-  const [look, setLookS] = useState<FaLook>(() => { try { const v = localStorage.getItem('vmFixArrivedUi') as FaLook; return FA_LOOKS.includes(v) ? v : 'a'; } catch { return 'a'; } });
+  const [look, setLookS] = useState<FaLook>(() => { try { const v = localStorage.getItem('vmFixArrivedUi') as FaLook; return FA_LOOKS.includes(v) ? v : 'd'; } catch { return 'd'; } });
   const setLook = (v: FaLook) => { setLookS(v); try { localStorage.setItem('vmFixArrivedUi', v); } catch { /* private mode */ } };
   const [range, setRange] = useState<number>(30);
   const d = useMemo(() => {
@@ -599,12 +601,14 @@ function FixArrivedWidget({ go, t }: { go: (page: string, rules?: Rule[]) => voi
   const ROWS = ['Endpoints', 'Other CVEs', 'Zero-days (P0 → P1)'];
   const cells = d.per.flatMap((p, i) => [[i, 2, p.zd], [i, 1, p.all - p.zd], [i, 0, p.eps.size]]);
   const heat = {
-    tooltip: { ...tip(t), formatter: (p: any) => `${d.labels[p.value[0]]}<br/>${ROWS[p.value[1]]}: <b>${p.value[2]}</b>` },
-    grid: { left: 6, right: 6, top: 6, bottom: 40, containLabel: true },
-    xAxis: { type: 'category', data: d.labels, splitArea: { show: false }, axisLine: { show: false }, axisTick: { show: false }, axisLabel: { color: AXIS, fontSize: 11 } },
+    /* one day = one column (Zeni, 3 Dec 2026): hovering any tile lights the whole column and lists all three rows in one popup */
+    tooltip: { ...tip(t), trigger: 'item', formatter: (p: any) => { const x = p.value[0], pp = d.per[x]; const rowL = (c: string, l: string, n: number) => `<div style="display:flex;align-items:center;gap:8px;margin-top:6px"><span style="width:8px;height:8px;border-radius:2px;background:${c}"></span><span style="flex:1;opacity:.85">${l}</span><b style="font-variant-numeric:tabular-nums">${n}</b></div>`; return `<div style="min-width:190px"><b>${d.labels[x]}</b>` + rowL(C(FA_RED), 'Zero-days (P0 → P1)', pp.zd) + rowL(C(FA_GREY), 'Other CVEs', pp.all - pp.zd) + rowL(C('var(--blue-30-fill,#84CAFF)'), 'Endpoints', pp.eps.size) + '</div>'; } },
+    grid: { left: 6, right: 6, top: 6, bottom: 4, containLabel: true },
+    xAxis: { type: 'category', data: d.labels, splitArea: { show: false }, axisPointer: { show: true, type: 'line', triggerTooltip: false, z: 10, label: { show: false }, lineStyle: { color: C('var(--detail-text-faint,#94A3B8)'), width: 1, type: 'dashed' } } /* one thin dashed line through the day's centre, like the Over Time chart (Zeni) */, axisLine: { show: false }, axisTick: { show: false }, axisLabel: { color: AXIS, fontSize: 11 } },
     yAxis: { type: 'category', data: ROWS, axisLine: { show: false }, axisTick: { show: false }, axisLabel: { color: AXIS, fontSize: 12 } },
-    visualMap: { min: 0, max: Math.max(1, ...cells.map((c) => c[2] as number)), orient: 'horizontal', left: 'center', bottom: 0, itemHeight: 120, itemWidth: 10, text: ['More', 'Less'], textStyle: { color: AXIS, fontSize: 11 }, inRange: { color: [C('var(--red-05,#FEF3F2)'), C('var(--red-30,#FDA29B)'), C('var(--red-70,#B42318)')] } },
-    series: [{ type: 'heatmap', data: cells, itemStyle: { borderColor: C('var(--page-background-color,#FFFFFF)'), borderWidth: 2, borderRadius: 3 }, label: { show: range <= 15, color: '#fff', fontSize: 10, formatter: (p: any) => (p.value[2] || '') } }],
+    visualMap: { show: false, min: 0, max: 1, inRange: { opacity: 1 } }, /* ECharts' heatmap refuses to draw without one; per-cell colours below win */
+    /* G colours (Zeni, 3 Dec 2026): a 0 cell is grey; a fix arriving is GOOD, so zero-day and other-CVE tiles are green, deeper as the count grows; endpoint tiles are one fixed blue. Every tile carries its number. */
+    series: [{ type: 'heatmap', data: cells.map(([x, y, v]) => { const n = v as number; const top = Math.max(1, ...cells.filter((c) => c[1] === y).map((c) => c[2] as number)); const ramp = y === 2 ? ['var(--green-50-fill,#17B26A)', 'var(--green-60-fill,#079455)', 'var(--green-70-fill,#067647)', 'var(--green-80-fill,#085D3A)'] : ['var(--green-20-fill,#ABEFC6)', 'var(--green-30-fill,#75E0A7)', 'var(--green-40-fill,#47CD89)', 'var(--green-50-fill,#17B26A)']; const g = ramp[Math.min(3, Math.floor((n / top) * 3.999))]; return { value: [x, y, n], itemStyle: { color: C(!n ? 'var(--detail-segment-active-bg,#E2E8F0)' : y === 0 ? 'var(--blue-30-fill,#84CAFF)' : g), opacity: n ? 1 : 0.45 }, label: { color: !n ? C('var(--detail-text-faint,#94A3B8)') : y === 1 && n / top < 0.75 ? C('var(--green-90-fill,#074D31)') : '#fff' } }; }), itemStyle: { borderColor: C('var(--page-background-color,#FFFFFF)'), borderWidth: 2, borderRadius: 3 }, emphasis: { disabled: true }, label: { show: false /* counts on hover only (Zeni, 3 Dec 2026) */, fontSize: range > 15 ? 9 : 11, formatter: (p: any) => (p.value[2] ? String(p.value[2]) : '') } }], /* no number on an empty day (Zeni) */
   };
   const bubbles = {
     tooltip: { ...tip(t), trigger: 'item', formatter: (p: any) => `<b>${p.data.id}</b><br/>${p.data.when}<br/>${p.data.zd ? 'Zero-day: P0 → P1' : 'Fix arrived'}<br/>On <b>${p.data.eps}</b> endpoint${p.data.eps === 1 ? '' : 's'}<br/><span style="opacity:.6">Click to open</span>` },
@@ -628,6 +632,13 @@ function FixArrivedWidget({ go, t }: { go: (page: string, rules?: Rule[]) => voi
         { name: 'Zero-days', value: d.zd, itemStyle: { color: C(FA_RED) }, children: paths.map((p) => ({ name: p === 'Deployable update' ? 'Deployable' : 'Manual', value: cnt(true, p), itemStyle: { color: C(p === 'Deployable update' ? 'var(--red-40,#F87171)' : 'var(--red-30,#FDA29B)') } })).filter((x) => x.value) },
         { name: 'Other', value: d.other, itemStyle: { color: C(FA_GREY) }, children: paths.map((p) => ({ name: p === 'Deployable update' ? 'Deployable' : 'Manual', value: cnt(false, p), itemStyle: { color: C(p === 'Deployable update' ? 'var(--slate-40,#B4C0CF)' : 'var(--slate-30,#CBD5E1)') } })).filter((x) => x.value) },
       ] }],
+  };
+  /* G: hovering a tile outlines its whole day column, so the three tiles read as one (Zeni, 3 Dec 2026) */
+  const bindColumn = (i: any) => {
+    let cur = -1;
+    const off = () => { if (cur < 0) return; i.dispatchAction({ type: 'downplay', seriesIndex: 0 }); cur = -1; };
+    i.on('mouseover', (p: any) => { const x = p.value?.[0]; if (x == null || x === cur) return; off(); cur = x; i.dispatchAction({ type: 'highlight', seriesIndex: 0, dataIndex: [x * 3, x * 3 + 1, x * 3 + 2] }); });
+    i.on('globalout', off);
   };
   const max = Math.max(1, d.all, d.endpoints);
   const Step = ({ label, n, c, unit }: { label: string; n: number; c: string; unit: string }) => (

@@ -1,3 +1,4 @@
+import { avatarFill } from './appTheme';
 import { useState } from 'react';
 import { MessageSquare, X, Trash2, ChevronRight, Search } from 'lucide-react';
 import { toast } from 'sonner';
@@ -69,7 +70,7 @@ function CommentItem({ c, onDelete }: { c: ArticleComment; onDelete?: (id: strin
   return (
     <div className="group/comment">
       <div className="flex items-center gap-2">
-        <span className="flex size-6 flex-shrink-0 items-center justify-center rounded text-[10px] font-semibold text-[color:var(--on-fill,#fff)]" style={{ backgroundColor: c.color }}>
+        <span className="flex size-6 flex-shrink-0 items-center justify-center rounded text-[10px] font-semibold text-[color:var(--on-fill,#fff)]" style={{ ...avatarFill(c.color) }}>
           {c.initials}
         </span>
         <span className="text-[13px] font-semibold text-[color:var(--page-text-color,#1E293B)]">{c.author}</span>
@@ -111,7 +112,7 @@ function Composer({ onPost }: { onPost: (text: string) => void }) {
 
   return (
     <div className="flex gap-2.5">
-      <span className="flex size-6 flex-shrink-0 items-center justify-center rounded bg-[color:var(--green-60-fill,#22A06B)] text-[10px] font-semibold text-[color:var(--on-fill,#fff)]">SJ</span>
+      <span className="flex size-6 flex-shrink-0 items-center justify-center rounded bg-[color:var(--avatar-technician-bg,#22A06B)] text-[10px] font-semibold text-[color:var(--on-fill,#fff)]">SJ</span>
       <div className="min-w-0 flex-1">
         <textarea
           value={draft}

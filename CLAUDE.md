@@ -4091,3 +4091,50 @@ The comparison, with Same / Near / Different tags Zeni wants KEPT, is https://cl
 - **Renamed (2 Dec 2026, Zeni):** in Vulnerability (New), sub-module "Detected CVEs" → **Vulnerabilities** (`#/vm-cves`) and "Vulnerabilities" → **Remediation** (`#/vm-vulnerabilities`) — sidebar, tab titles, headings, default view names. Routes unchanged. The CVE page's tab reads Remediation History.
 - **VM Dashboard V2 (2 Dec 2026):** "Vulnerabilities Over Time" = V1 three lines (Open blue, New red, Resolved green — resolved is SAMPLE) | V2 Open line + New/Resolved columns (pill, localStorage `vmOverTimeVer`), one shared left axis. Rows: KPIs · Over Time · Most Vulnerable Software | Type · Endpoints · Age Matrix | Fix Availability · tables.
 - **3 Dec 2026 (Zeni):** VM Dashboard "Vulnerabilities Over Time" is the OLD running-total chart with the checkbox series list again (V1|V2 pill gone; `overTime` stays built, unrendered). Sidebar order: Dashboard · Vulnerabilities · Remediation · Endpoints · Exceptions. New full-width **Fixes Arrived** widget (`FixArrivedWidget` at the foot of VmDashboardV2.tsx): CVEs that went no fix → fix in Last 7/15/30 days, zero-days among them (P0 → P1), endpoints carrying them; TEN looks on an A–J pill (localStorage `vmFixArrivedUi`) awaiting Zeni's pick — A numbers+bars · B step-down · C before→after · D bars+endpoints line · E sankey · F cumulative area · G day heatmap · H bubble timeline · I gauge · J sunburst. ⚠️ arrival dates are SAMPLE (`fixArrival`). Vulnerabilities listing priority KPI (B10 columns): instant tooltip per column = code · count · share ("under 0.1%") · meaning.
+
+## Black Final theme + palette audit (3 Dec 2026, Zeni)
+Continues "Colour themes — matched to the OneOps product". **Three themes now: Blue · Black · Black Final**
+(profile popup). `appTheme.ts`: `AppPalette = 'blue' | 'black' | 'black-final'`, `isMono()`, and
+**`DEFAULT_PALETTE = 'black-final'`, Dark** — a new visitor lands on Black Final Dark.
+- ⚠️ **Every new colour change goes into Black Final ONLY.** Black is frozen for comparison. Black Final =
+  `<html data-palette="mono" data-variant="final">`; its blocks are `html[data-palette='mono'][data-variant='final']…`
+  at the foot of `theme.css`.
+- ⚠️ **Specificity trap, hit three times:** a Black Final LIGHT block comes later in the file than Black's DARK
+  block and has the same weight, so any variable set in final-Light LEAKS INTO DARK unless its Dark partner is
+  restated in a `[data-variant='final'][data-theme='dark-theme']` block (Dashboard: `.dash-root[data-theme='dark']`).
+  After adding a Light value, always read the variable back in Black Final Dark.
+- **The palette = the NextGen Storybook**, 141 shades in 12 families:
+  https://niravbhatt1317.github.io/nextgen-design-system/?path=/story/foundation-colors--palette . A colour is
+  accepted when it is a palette shade or 1–2 letters away (≤6 per channel). The OneOps product itself is OFF this
+  palette in 47 colours, so "match OneOps" and "palette only" conflict — the palette wins in Black Final.
+- **Audit artifact (keep, Zeni works from it):** https://claude.ai/artifact/E5GD1R1M9Txzi4u3dA1jAi — tabs:
+  Colours outside the palette · Primary colour · OneOps product · ServiceOps code (with a Status column) ·
+  **Change log** (old → new per variable, Light and Dark, who decided, remark). Tick a row as resolved by adding
+  it to the `LOG` array in the generator. Generator and scan scripts are in the session scratchpad (lost on
+  reboot): rebuild from this section.
+- **Black Final values (Light / Dark):** primary and primary button `#1d2b3e` / `#ecf1f9` (button hover `#243147` /
+  `#f7fafc`, Dark button text `#0b1628`); `--detail-accent`, `--detail-pill-text`, `--tab-active-color`,
+  `--nav-selected-text` follow the primary; links `#2474ff` / `#337eff`; danger tag text `#ac1111` / `#f58a8a`, tile
+  `#fef6f6` / `#310c0c`; warning text `#994200` / `#ffb67a`, tile `#fcf6f3` (Orange/05, Zeni confirmed) / `#40352c`;
+  success text `#228756` / `#79d8a8`, tile `#ebf9f2` / `#154742`; `--green-50` `#2ba66b` / `#37c37f`;
+  `--red-70` `#ac1111` / `#f58a8a`; `--blue-60` `#2474ff` / `#a3cdff`.
+- **Avatars — two variables for the whole product:** `--avatar-technician-bg` `#337eff` (technician, assignee,
+  owner, the profile avatar in the top bar) and `--avatar-requester-bg` `#ff8629` (requester, asset "used by"),
+  white initials, same in both modes. Code: `avatarFill(color)` / `requesterFill(color)` in `appTheme.ts`, or the
+  class `bg-[color:var(--avatar-technician-bg,#…)]`. ~40 avatars still on other colours (Project owner/members,
+  Task comment authors, Patch/Knowledge "RR", Hardware/Software "Managed By" in the header, Admin › Workflow listing).
+- **Renamed in the code (all themes):** `--red-10` → `--red-05`, `--green-10` → `--green-05`, `--purple-10` →
+  `--purple-05`; `--blue-50` split into `--info-color` (pills, dots) and `--chart-blue` (charts) by a heuristic,
+  so some places may carry the wrong one of the two (same colour, Zeni accepted).
+- **Dashboard variables are named by place** (452 places, 46 files; `scripts/build-dashboard-css.mjs` applies the
+  same names on regeneration): `--dash-{success|warning|danger|info}-{text|dot|bg}`,
+  `--dash-primary-button-{bg|hover-bg|text}`, `--dash-text-muted` (were `--green/--amber/--red/--blue[-dot|-soft]`,
+  `--sel[-hover|-ink]`, `--muted`). ⚠️ The page's own `--muted` (shadcn, `:root`) is a different variable.
+- **Checkbox on Black / Black Final is DRAWN in theme.css** (`appearance:none`, outline `--border-color-hover`,
+  ticked = `--primary-button-bg`, 13px default in `@layer base` so a size class wins).
+- **Hover fills use `--dropdown-hover-background`**, never `--detail-surface` — the surface equals the pill colour
+  in Dark, so pills vanished on hover. Selected / keyboard-focused grid rows use `--grid-row-selected`.
+- Admin page background is the page colour; form-builder field mocks are white with `--field-border-color`.
+- **Open:** focus ring `--focus-color` (Light `#0262de` is off-palette, nearest Blue/55); Dark green and purple
+  tiles (nearest shade is in another family); neutral tag variable; 20 fixed colours in `vm/`; the 743 fixed
+  colours listed in the artifact's ServiceOps code tab.

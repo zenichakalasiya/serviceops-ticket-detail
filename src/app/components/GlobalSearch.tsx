@@ -800,7 +800,7 @@ export function GlobalSearch({ activePage, onNavigate }: GlobalSearchProps) {
           </div>
           <div className="mx-auto mt-5 grid max-w-[520px] grid-cols-1 gap-2 sm:grid-cols-2">
             <button onClick={askAi} className="flex items-center gap-2.5 rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] p-2.5 text-left transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)]">
-              <span className="flex size-7 flex-shrink-0 items-center justify-center rounded bg-[color:var(--purple-10,#F3E8FF)] text-[color:var(--purple-60,#8B5CF6)]"><Sparkles size={14} /></span>
+              <span className="flex size-7 flex-shrink-0 items-center justify-center rounded bg-[color:var(--purple-05,#F3E8FF)] text-[color:var(--purple-60,#8B5CF6)]"><Sparkles size={14} /></span>
               <span className="min-w-0">
                 <span className="block text-[13px] font-medium text-[color:var(--detail-text,#364658)]">Ask AI about this</span>
                 <span className="block truncate text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">Hand “{trimmed}” to ServiceOps AI</span>
@@ -1128,7 +1128,7 @@ export function GlobalSearch({ activePage, onNavigate }: GlobalSearchProps) {
           <span className="flex items-center gap-1"><Kbd>Esc</Kbd> close</span>
 
           {trimmed && !belowThreshold && (
-            <button onClick={askAi} className="ml-auto flex items-center gap-1.5 rounded px-2 py-1 font-medium text-[color:var(--purple-60,#8B5CF6)] transition-colors hover:bg-[color:var(--purple-10,#F3E8FF)]">
+            <button onClick={askAi} className="ml-auto flex items-center gap-1.5 rounded px-2 py-1 font-medium text-[color:var(--purple-60,#8B5CF6)] transition-colors hover:bg-[color:var(--purple-05,#F3E8FF)]">
               <Sparkles size={12} /> Ask AI about this
             </button>
           )}

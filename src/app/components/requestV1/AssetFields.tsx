@@ -1,6 +1,7 @@
 /* FROZEN COPY for the V1 Request detail page (TicketDrawer.tsx), taken 27 Nov 2026 before the
    shared panel moved to ronak-patel's design. V1 is final: do not edit, and do not import this from
    any other page. */
+import { avatarFill } from '../appTheme';
 import { useState, useRef, useEffect, Fragment } from 'react';
 import { DateField } from '../DateField';
 import { ChevronDown, ChevronUp, ChevronRight, Check, Search, Filter, Laptop, Server, Monitor as MonitorIcon, HardDrive, User, Pin as PinIcon, Edit, Calendar as CalendarIcon, X, Plus, Clock, CheckCircle } from 'lucide-react';
@@ -286,7 +287,7 @@ export function AssetValueDisplay({ field, state }: { field: string; state: Asse
       return (
         <div className="flex items-center gap-2">
           {state.managedBy.initials ? (
-            <span className="flex size-5 items-center justify-center rounded text-[10px] font-semibold text-[color:var(--on-fill,#fff)]" style={{ backgroundColor: state.managedBy.color || 'var(--neutral-light,#9CA3AF)' }}>{state.managedBy.initials}</span>
+            <span className="flex size-5 items-center justify-center rounded text-[10px] font-semibold text-[color:var(--on-fill,#fff)]" style={{ ...avatarFill(state.managedBy.color || 'var(--neutral-light,#9CA3AF)')}}>{state.managedBy.initials}</span>
           ) : (
             <span className="flex size-5 items-center justify-center rounded bg-[color:var(--detail-segment-active-bg,#F1F5F9)] text-[color:var(--detail-text-faint,#9CA3AF)]"><User size={12} /></span>
           )}
@@ -905,7 +906,7 @@ export function AssetFields({ patchFieldValues, state, pinnedFields, togglePinFi
               <div className="group relative">
                 <span className="absolute left-2 top-1/2 -translate-y-1/2 pointer-events-none z-10">
                   {owner ? (
-                    <span className="flex size-5 items-center justify-center rounded text-[10px] font-semibold text-[color:var(--on-fill,#fff)]" style={{ backgroundColor: owner.color }}>{owner.initials}</span>
+                    <span className="flex size-5 items-center justify-center rounded text-[10px] font-semibold text-[color:var(--on-fill,#fff)]" style={{ ...avatarFill(owner.color)}}>{owner.initials}</span>
                   ) : (
                     <span className="flex size-5 items-center justify-center rounded bg-[color:var(--detail-segment-active-bg,#F1F5F9)] text-[color:var(--detail-text-faint,#9CA3AF)]"><User size={12} /></span>
                   )}
@@ -941,7 +942,7 @@ export function AssetFields({ patchFieldValues, state, pinnedFields, togglePinFi
                       {OWNER_OPTIONS.filter((o) => o.name.toLowerCase().includes(ownerSearch.toLowerCase())).map((o) => (
                         <button key={o.name} className={optionClass} onClick={() => { setOwner(o); setOpen(null); setOwnerSearch(''); }}>
                           <span className="flex items-center gap-3 min-w-0 flex-1">
-                            <span className="size-6 rounded flex items-center justify-center text-[10px] font-semibold text-[color:var(--on-fill,#fff)] flex-shrink-0" style={{ backgroundColor: o.color }}>{o.initials}</span>
+                            <span className="size-6 rounded flex items-center justify-center text-[10px] font-semibold text-[color:var(--on-fill,#fff)] flex-shrink-0" style={{ ...avatarFill(o.color)}}>{o.initials}</span>
                             <span className="text-[13px] text-[color:var(--detail-text,#364658)] truncate">{o.name}</span>
                           </span>
                           <span className="flex items-center gap-2 flex-shrink-0">
@@ -1100,7 +1101,7 @@ export function AssetFields({ patchFieldValues, state, pinnedFields, togglePinFi
               <div className="group relative">
                 <span className="absolute left-2 top-1/2 -translate-y-1/2 pointer-events-none z-10">
                   {owner ? (
-                    <span className="flex size-5 items-center justify-center rounded text-[10px] font-semibold text-[color:var(--on-fill,#fff)]" style={{ backgroundColor: owner.color }}>{owner.initials}</span>
+                    <span className="flex size-5 items-center justify-center rounded text-[10px] font-semibold text-[color:var(--on-fill,#fff)]" style={{ ...avatarFill(owner.color)}}>{owner.initials}</span>
                   ) : (
                     <span className="flex size-5 items-center justify-center rounded bg-[color:var(--detail-segment-active-bg,#F1F5F9)] text-[color:var(--detail-text-faint,#9CA3AF)]"><User size={12} /></span>
                   )}
@@ -1136,7 +1137,7 @@ export function AssetFields({ patchFieldValues, state, pinnedFields, togglePinFi
                       {OWNER_OPTIONS.filter((o) => o.name.toLowerCase().includes(ownerSearch.toLowerCase())).map((o) => (
                         <button key={o.name} className={optionClass} onClick={() => { setOwner(o); setOpen(null); setOwnerSearch(''); }}>
                           <span className="flex items-center gap-3 min-w-0 flex-1">
-                            <span className="size-6 rounded flex items-center justify-center text-[10px] font-semibold text-[color:var(--on-fill,#fff)] flex-shrink-0" style={{ backgroundColor: o.color }}>{o.initials}</span>
+                            <span className="size-6 rounded flex items-center justify-center text-[10px] font-semibold text-[color:var(--on-fill,#fff)] flex-shrink-0" style={{ ...avatarFill(o.color)}}>{o.initials}</span>
                             <span className="text-[13px] text-[color:var(--detail-text,#364658)] truncate">{o.name}</span>
                           </span>
                           <span className="flex items-center gap-2 flex-shrink-0">
@@ -1339,7 +1340,7 @@ export function AssetFields({ patchFieldValues, state, pinnedFields, togglePinFi
         <div className="group relative">
           <span className="absolute left-2 top-1/2 -translate-y-1/2 pointer-events-none z-10">
             {managedBy.initials ? (
-              <span className="flex size-5 items-center justify-center rounded text-[10px] font-semibold text-[color:var(--on-fill,#fff)]" style={{ backgroundColor: managedBy.color || 'var(--neutral-light,#9CA3AF)' }}>{managedBy.initials}</span>
+              <span className="flex size-5 items-center justify-center rounded text-[10px] font-semibold text-[color:var(--on-fill,#fff)]" style={{ ...avatarFill(managedBy.color || 'var(--neutral-light,#9CA3AF)')}}>{managedBy.initials}</span>
             ) : (
               <span className="flex size-5 items-center justify-center rounded bg-[color:var(--detail-segment-active-bg,#F1F5F9)] text-[color:var(--detail-text-faint,#9CA3AF)]"><User size={12} /></span>
             )}
@@ -1382,7 +1383,7 @@ export function AssetFields({ patchFieldValues, state, pinnedFields, togglePinFi
                     onClick={() => { setManagedBy({ name: o.name, initials: o.initials, color: o.color }); setOpen(null); setManagerSearch(''); }}
                   >
                     <span className="flex items-center gap-3 min-w-0 flex-1">
-                      <span className="size-6 rounded flex items-center justify-center text-[10px] font-semibold text-[color:var(--on-fill,#fff)] flex-shrink-0" style={{ backgroundColor: o.color }}>{o.initials}</span>
+                      <span className="size-6 rounded flex items-center justify-center text-[10px] font-semibold text-[color:var(--on-fill,#fff)] flex-shrink-0" style={{ ...avatarFill(o.color)}}>{o.initials}</span>
                       <span className="text-[13px] text-[color:var(--detail-text,#364658)] truncate">{o.name} ({o.email})</span>
                     </span>
                     {managedBy.name === o.name && <Check size={14} className="text-[color:var(--detail-accent,#3D8BD0)] flex-shrink-0" />}

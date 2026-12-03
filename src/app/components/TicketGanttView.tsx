@@ -664,7 +664,7 @@ export function TicketGanttView({
                           <TooltipContent side="top" sideOffset={8} className={SEG_TIP} arrowClassName={SEG_ARROW}>
                             <div className="w-[272px] px-3 py-2.5">
                               <div className="flex items-center gap-2">
-                                <span className="size-2 flex-shrink-0 rounded-full bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)]" />
+                                <span className="size-2 flex-shrink-0 rounded-full bg-[color:var(--avatar-technician-bg,#3D8BD0)]" />
                                 <span className="text-[12px] font-semibold text-[color:var(--page-text-color,#1E293B)]">Planned Rollout</span>
                                 <span className="ml-auto text-[11px] font-medium text-[color:var(--detail-text-faint,#94A3B8)]">{t.id}</span>
                               </div>

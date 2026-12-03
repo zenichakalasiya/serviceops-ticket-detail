@@ -25,8 +25,8 @@
 .in-srch .fm-btn:hover, :scope:is(.in-srch) .fm-btn:hover { background: var(--surface-2); }
 .mchip, :scope:is(.mchip) { display: inline-flex; align-items: center; gap: 4px; flex: none; max-width: 220px; height: 22px; padding: 0 4px 0 8px; border-radius: 4px; background: var(--surface-2); border: 1px solid var(--border); font-size: 12px; color: var(--ink-2); white-space: nowrap; }
 .mchip b, :scope:is(.mchip) b { font-weight: 600; color: var(--ink); overflow: hidden; text-overflow: ellipsis; }
-.mchip em, :scope:is(.mchip) em { font-style: normal; color: var(--muted); }
-.mchip button, :scope:is(.mchip) button { flex: none; width: 15px; height: 15px; border: none; background: transparent; color: var(--muted); border-radius: 4px; display: grid; place-items: center; }
+.mchip em, :scope:is(.mchip) em { font-style: normal; color: var(--dash-text-muted); }
+.mchip button, :scope:is(.mchip) button { flex: none; width: 15px; height: 15px; border: none; background: transparent; color: var(--dash-text-muted); border-radius: 4px; display: grid; place-items: center; }
 .mchip button:hover, :scope:is(.mchip) button:hover { background: var(--border); color: var(--ink); }
 .fsel, :scope:is(.fsel) { height: 34px; border: 1px solid var(--border-strong); background: var(--surface); border-radius: 4px; padding: 0 10px; font-size: 13px; color: var(--ink-2); }
 .colbtn, :scope:is(.colbtn) { display: inline-flex; align-items: center; gap: 6px; font-weight: 500; }
@@ -41,8 +41,8 @@
 /* bulk bar */
 .bulkbar, :scope:is(.bulkbar) { display: flex; align-items: center; gap: 8px; padding: 8px 12px; margin-bottom: 10px; background: var(--primary-softer); border: 1px solid var(--primary-soft); border-radius: 4px; }
 .bb-n, :scope:is(.bb-n) { font-weight: 600; font-size: 13px; color: var(--primary-700); }
-.btn.danger, :scope:is(.btn.danger) { color: var(--red); border-color: var(--red-soft); }
-.btn.danger:hover, :scope:is(.btn.danger:hover) { background: var(--red-soft); }
+.btn.danger, :scope:is(.btn.danger) { color: var(--dash-danger-text); border-color: var(--dash-danger-bg); }
+.btn.danger:hover, :scope:is(.btn.danger:hover) { background: var(--dash-danger-bg); }
 /* table */
 .tbl-wrap, :scope:is(.tbl-wrap) { flex: 1; overflow: auto; border: 0; border-radius: 0; background: transparent; }
 .appearance-pane, :scope:is(.appearance-pane) { flex: 1; overflow: auto; padding: 4px 2px 24px; min-height: 0; }
@@ -113,14 +113,14 @@
 .ia:disabled, :scope:is(.ia:disabled) { color: var(--muted-2); cursor: not-allowed; }
 .ia:disabled:hover, :scope:is(.ia:disabled:hover) { background: transparent; }
 .ia:hover, :scope:is(.ia:hover) { background: var(--icon-hover); color: var(--ink); }
-.ia.del, :scope:is(.ia.del) { color: var(--red); }
-.ia.del:hover, :scope:is(.ia.del:hover) { color: var(--red); background: var(--red-soft); }
+.ia.del, :scope:is(.ia.del) { color: var(--dash-danger-text); }
+.ia.del:hover, :scope:is(.ia.del:hover) { color: var(--dash-danger-text); background: var(--dash-danger-bg); }
 /* holds the delete slot's width open on a row that has no delete action */
 .ia-blank, :scope:is(.ia-blank) { display: block; width: 20px; height: 20px; }
 .del-wrap, :scope:is(.del-wrap) { position: relative; }
 .cfm-back, :scope:is(.cfm-back) { position: fixed; inset: 0; z-index: 45; }
 .cfm, :scope:is(.cfm) { position: absolute; top: 50%; right: calc(100% + 6px); transform: translateY(-50%); z-index: 46; display: flex; align-items: center; gap: 6px; white-space: nowrap; background: var(--surface); border: 1px solid var(--border); border-radius: 4px; box-shadow: var(--sh-pop); padding: 7px 10px; font-size: 13px; color: var(--ink-2); }
-.empty, :scope:is(.empty) { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 44px; color: var(--muted); }
+.empty, :scope:is(.empty) { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 44px; color: var(--dash-text-muted); }
 .ellip, :scope:is(.ellip) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 }
 /* ── Port: the product's admin-listing look (Workflow / TicketTable) where it differs ──

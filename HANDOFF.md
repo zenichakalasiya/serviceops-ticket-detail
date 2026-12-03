@@ -1,53 +1,35 @@
-# Handoff — 2026-12-03 (Form Rules / Request Form)
+# Handoff — 3 Dec 2026
 
-## What we worked on
-Request Form Management: old builder back, Show Rules + empty state, a flattened vector for the dev handoff, and the
-guide video and its gallery slides following the colour theme. Details: CLAUDE.md › "Request Form — old builder back…".
+## What this session did
+Added a third theme, **Black Final**, moved its colours onto the NextGen Storybook palette, and made it the
+default. Details: CLAUDE.md › "Black Final theme + palette audit".
 
-## Completed
-- Old Form Builder on the Request form only; Show Rules on every value field; Include disabled rules; no-rules empty state.
-- Form Rules listing pagination removed.
-- No-rules vector flattened to 9 single paths (one per colour), in the gallery with SVG / PNG / PNG @2x / Copy SVG / Copy path.
-- Gallery icon in the Request Form Management header.
-- Rule editor one-liner removed; guide video themed, calmer headings, no full-screen button; gallery slides themed.
-- The first batch was swept into another session's commit d3074ba; the rest is in the Form Rules commit after it.
+- Palette: https://niravbhatt1317.github.io/nextgen-design-system/?path=/story/foundation-colors--palette
+- Audit and change log (Zeni works from this): https://claude.ai/artifact/E5GD1R1M9Txzi4u3dA1jAi
 
-## Next steps (awaiting Zeni)
-- Muted text colour: Zeni wanted Neutral-50, but measured it gives LESS contrast (Light 2.68:1, Dark 4.67:1 vs today
-  3.56 / 5.15). Options given: neutral-50 anyway, palette neutral-60 (#7186a8), or darker neutral-70/80. Not changed.
-- Rules sidebar tabs: the product screenshot had All / Conditions / Trigger / Actions; ours has no Trigger tab.
-- The video's outer dark card does not follow the theme (left as a player frame) — ask if it should.
+## Done
+- Black Final theme in the profile popup; default for new visitors (Dark).
+- Primary and primary button `#1d2b3e` Light / `#ecf1f9` Dark; links, status tags, success, info and chart blue,
+  red and blue tile text all moved to palette shades. Each change is in the artifact's Change log with who decided.
+- Two avatar variables for the product: technician `#337eff`, requester `#ff8629`. Profile avatar is technician blue.
+- Dashboard variables renamed by place; three tile variables renamed to step 05; `--blue-50` split in two names.
+- Checkbox drawn to match OneOps; selected-row and hover fills no longer hide pills in Dark.
+- Admin page background white; form-builder fields visible on hover.
+- Palette audit of ServiceOps (screens and code) and of the OneOps product, with filters by result, mode and area.
 
-## Gotchas
-- Downloaded slides in Dark keep the dark ground; switch to a light theme before handing files to devs.
-- Bash strips backticks / `${}` in heredoc and `node -e` scripts — write scripts to a file or use Edit.
+## Open questions for Zeni
+1. Focus ring colour (`--focus-color`): Light is `#0262de`, off the palette. Which colour?
+2. Dark green and purple tiles: nearest shade is Teal/100 and Indigo/100. Keep, or use Green/100 and Purple/100?
+3. About 40 avatars are still on other colours (list in CLAUDE.md). Finish them?
+4. Neutral tag: which elements count as one? It shares a variable with the ID pill and tab track.
+5. Primary button hover is my choice (`#243147` Light). OK?
 
----
+## Not verified
+- After the last changes I checked Requests (listing, detail) and the Dashboards. Other modules share the code but
+  were not opened one by one; popups, forms and Dashboard popups were not opened.
+- The avatar and rename changes are in the code, so they also show in the Black theme.
 
-# Handoff — 2026-12-03 (Vulnerability)
-
-## Read first
-CLAUDE.md › "Vulnerability (New)" and its last bullet (3 Dec 2026).
-
-## What we worked on this session
-Vulnerability (New) dashboard and listing polish.
-
-## Completed
-- Old checkbox "Vulnerabilities Over Time" chart restored; V1|V2 pill removed.
-- Sidebar order: Dashboard · Vulnerabilities · Remediation · Endpoints · Exceptions.
-- Fixes Arrived widget (full width) with 10 chart looks A–J + 7/15/30 day switch; all verified in browser, no errors.
-- Instant tooltip on P0–P4 columns of the Vulnerabilities priority KPI.
-
-## In progress
-Zeni to pick ONE Fixes Arrived look; then delete the rest and the A–J pill (`FA_LOOKS` in VmDashboardV2.tsx).
-
-## Next steps
-- Remove unpicked looks once chosen.
-- Drill from 15/30-day views uses the 7-day `x_newFix` filter — add a matching filter if needed.
-
-## Decisions made
-- Endpoints = all endpoints carrying the newly fixed CVEs (Zeni).
-- Sample arrival dates accepted (Zeni).
-
-## Gotchas & notes
-- Sankey animates in; screenshot after ~2.5s or it looks cut off.
+## Rules still standing
+- New colour changes go into Black Final only. After a Light value, read it back in Black Final Dark.
+- Before any versions-page change, ask "new version, or update the current one?" (not touched this session).
+- Colour comparisons go in an artifact, not chat tables. Replies short and plain.

@@ -180,7 +180,7 @@ const SOLUTION_FALLBACK =
 
 const STATUS_DOT: Record<string, string> = {
   Open: 'var(--blue-40,#3D8BD0)',
-  'In Progress': 'var(--blue-50,#3B82F6)',
+  'In Progress': 'var(--info-color,#3B82F6)',
   Pending: 'var(--yellow-60,#F59E0B)',
   Completed: 'var(--green-50,#22C55E)',
   Closed: '#94A3B8',
@@ -287,7 +287,7 @@ function RowMeta({ t }: { t: GroupTicket }) {
       <Tooltip delayDuration={200}>
         <TooltipTrigger asChild>
           <span className="inline-flex w-[128px] items-center gap-1.5">
-            <span className="flex size-[18px] flex-shrink-0 items-center justify-center rounded bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] text-[8px] font-medium text-[color:var(--on-fill,#fff)]">
+            <span className="flex size-[18px] flex-shrink-0 items-center justify-center rounded bg-[color:var(--avatar-technician-bg,#3D8BD0)] text-[8px] font-medium text-[color:var(--on-fill,#fff)]">
               {initialsOf(t.assignee)}
             </span>
             <span className="min-w-0 truncate text-[12px] text-[color:var(--detail-text-secondary,#64748B)]">{t.assignee}</span>

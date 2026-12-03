@@ -1,3 +1,4 @@
+import { avatarFill } from './appTheme';
 import { Clock, ArrowRight, Filter, Download, Lock, Eye, EyeOff, Calendar, X } from 'lucide-react';
 import { DateField } from './DateField';
 import { useState } from 'react';
@@ -284,7 +285,7 @@ export function AuditTrailsTabContent({ ticketId, entries }: AuditTrailsTabConte
                     {/* Avatar */}
                     <div
                       className="size-[26px] rounded-[6px] flex items-center justify-center text-[10px] font-semibold text-[color:var(--on-fill,#fff)] flex-shrink-0 relative z-10"
-                      style={{ backgroundColor: audit.userColor }}
+                      style={{ ...avatarFill(audit.userColor) }}
                     >
                       {audit.userInitials}
                     </div>

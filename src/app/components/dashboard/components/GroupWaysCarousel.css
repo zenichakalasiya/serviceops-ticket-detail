@@ -19,7 +19,7 @@
 .shift .t2, :scope:is(.shift) .t2 { left: 110px; animation: dc-GroupWaysCarousel-sh-s2 5s ease-in-out infinite; }
 .shift .t3, :scope:is(.shift) .t3 { left: 204px; }
 .shift .grp, :scope:is(.shift) .grp { left: 8px; top: 30px; width: 192px; height: 84px; animation: dc-GroupWaysCarousel-sh-grp 5s ease-in-out infinite; }
-.shift .kbd, :scope:is(.shift) .kbd { position: absolute; left: 12px; bottom: 10px; font-size: 10px; font-weight: 700; color: var(--muted); background: var(--surface); border: 1px solid var(--border); border-radius: 4px; padding: 2px 7px; animation: dc-GroupWaysCarousel-sh-kbd 5s ease-in-out infinite; }
+.shift .kbd, :scope:is(.shift) .kbd { position: absolute; left: 12px; bottom: 10px; font-size: 10px; font-weight: 700; color: var(--dash-text-muted); background: var(--surface); border: 1px solid var(--border); border-radius: 4px; padding: 2px 7px; animation: dc-GroupWaysCarousel-sh-kbd 5s ease-in-out infinite; }
 .shift .cur, :scope:is(.shift) .cur { left: 14px; top: 30px; animation: dc-GroupWaysCarousel-sh-cur 5s ease-in-out infinite; }
 
 
@@ -30,7 +30,7 @@
 /* ── 3 · empty group at the end ── */
 .endg .e1, :scope:is(.endg) .e1 { left: 16px; top: 14px; width: 82px; height: 46px; }
 .endg .e2, :scope:is(.endg) .e2 { left: 110px; top: 14px; width: 82px; height: 46px; }
-.endg .bar, :scope:is(.endg) .bar { position: absolute; left: 16px; top: 74px; width: 176px; height: 34px; border: 1.5px dashed var(--border-strong, #c9d2de); border-radius: 4px; display: grid; place-items: center; color: var(--muted); font-size: 11px; font-weight: 600; animation: dc-GroupWaysCarousel-en-bar 5s ease-in-out infinite; }
+.endg .bar, :scope:is(.endg) .bar { position: absolute; left: 16px; top: 74px; width: 176px; height: 34px; border: 1.5px dashed var(--border-strong, #c9d2de); border-radius: 4px; display: grid; place-items: center; color: var(--dash-text-muted); font-size: 11px; font-weight: 600; animation: dc-GroupWaysCarousel-en-bar 5s ease-in-out infinite; }
 .endg .gbox, :scope:is(.endg) .gbox { left: 12px; top: 70px; width: 184px; height: 44px; animation: dc-GroupWaysCarousel-en-grp 5s ease-in-out infinite; }
 .endg .cur, :scope:is(.endg) .cur { left: 40px; top: 40px; animation: dc-GroupWaysCarousel-en-cur 5s ease-in-out infinite; }
 
@@ -44,7 +44,7 @@
 .addw .np-tabs span, :scope:is(.addw) .np-tabs span { color: var(--muted-2); }
 .addw .np-lab, :scope:is(.addw) .np-lab { font-size: 8px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: var(--muted-2); margin: 6px 0 4px; }
 .addw .np-row, :scope:is(.addw) .np-row { display: flex; gap: 7px; }
-.addw .np-t, :scope:is(.addw) .np-t { width: 36px; height: 26px; border: 1px solid var(--border); border-radius: 4px; display: grid; place-items: center; color: var(--muted); }
+.addw .np-t, :scope:is(.addw) .np-t { width: 36px; height: 26px; border: 1px solid var(--border); border-radius: 4px; display: grid; place-items: center; color: var(--dash-text-muted); }
 .addw .np-t .ico, :scope:is(.addw) .np-t .ico { color: inherit; }
 .addw .np-t.wide, :scope:is(.addw) .np-t.wide { width: auto; padding: 0 11px; height: 28px; display: inline-flex; align-items: center; gap: 7px; font-size: 11px; font-weight: 600; color: var(--ink-2); }
 .addw .np-t.hot, :scope:is(.addw) .np-t.hot { animation: dc-GroupWaysCarousel-aw-hot 5s ease-in-out infinite; }
@@ -59,7 +59,7 @@
 .gwc-nav, :scope:is(.gwc-nav) { display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 10px; }
 .gwc-arrow, :scope:is(.gwc-arrow) { width: 28px; height: 28px; border: 1px solid var(--border); background: var(--surface); color: var(--ink-2); border-radius: 4px; display: grid; place-items: center; }
 .gwc-arrow:hover, :scope:is(.gwc-arrow:hover) { background: var(--surface-2); color: var(--ink); border-color: var(--ai, #6d28d9); }
-.gwc-num, :scope:is(.gwc-num) { font-size: 12px; font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; min-width: 40px; text-align: center; }
+.gwc-num, :scope:is(.gwc-num) { font-size: 12px; font-weight: 700; color: var(--dash-text-muted); font-variant-numeric: tabular-nums; min-width: 40px; text-align: center; }
 
 @media (prefers-reduced-motion: reduce) {
   .wa *, :scope:is(.wa) * { animation: none !important; }
@@ -80,7 +80,7 @@
 @keyframes dc-GroupWaysCarousel-sh-s1 { 0%, 20% { } 24%, 90% { border-color: var(--ai, #6d28d9); background: color-mix(in srgb, var(--ai, #6d28d9) 10%, var(--surface)); } 100% { } }
 @keyframes dc-GroupWaysCarousel-sh-s2 { 0%, 46% { } 50%, 90% { border-color: var(--ai, #6d28d9); background: color-mix(in srgb, var(--ai, #6d28d9) 10%, var(--surface)); } 100% { } }
 @keyframes dc-GroupWaysCarousel-sh-grp { 0%, 60% { opacity: 0; } 68%, 90% { opacity: 1; } 100% { opacity: 0; } }
-@keyframes dc-GroupWaysCarousel-sh-kbd { 0%, 12% { color: var(--muted); } 16%, 84% { color: var(--ai, #6d28d9); border-color: var(--ai-border, #d9c9f5); } 100% { color: var(--muted); } }
+@keyframes dc-GroupWaysCarousel-sh-kbd { 0%, 12% { color: var(--dash-text-muted); } 16%, 84% { color: var(--ai, #6d28d9); border-color: var(--ai-border, #d9c9f5); } 100% { color: var(--dash-text-muted); } }
 @keyframes dc-GroupWaysCarousel-en-cur {
   0%, 8% { left: 40px; top: 40px; transform: scale(1); }
   30% { left: 104px; top: 90px; transform: scale(1); }

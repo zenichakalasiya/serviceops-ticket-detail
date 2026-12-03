@@ -166,7 +166,7 @@ export function UploadIsoModal({ image, job, onClose, onMinimize, onStart, onPau
           {!job && file && <FileChip name={file.name} size={formatBytes(file.size)} onRemove={() => { setFile(null); setError(null); }} />}
 
           {error && (
-            <div className="mt-2 flex items-start gap-2 rounded border border-[color:var(--red-10,#FEE4E2)] bg-[color:var(--detail-surface,#FFFBFA)] px-3 py-2 text-[12px] text-[color:var(--detail-tag-danger-text,#DC2626)]">
+            <div className="mt-2 flex items-start gap-2 rounded border border-[color:var(--red-05,#FEE4E2)] bg-[color:var(--detail-surface,#FFFBFA)] px-3 py-2 text-[12px] text-[color:var(--detail-tag-danger-text,#DC2626)]">
               <AlertCircle size={14} className="mt-px flex-shrink-0" />
               <span>{error}</span>
             </div>
@@ -201,7 +201,7 @@ export function UploadIsoModal({ image, job, onClose, onMinimize, onStart, onPau
               </div>
 
               {job.status === 'failed' && job.error && (
-                <div className="mt-2.5 flex items-start gap-2 rounded border border-[color:var(--red-10,#FEE4E2)] bg-[color:var(--detail-surface,#FFFBFA)] px-3 py-2 text-[12px] text-[color:var(--detail-tag-danger-text,#DC2626)]">
+                <div className="mt-2.5 flex items-start gap-2 rounded border border-[color:var(--red-05,#FEE4E2)] bg-[color:var(--detail-surface,#FFFBFA)] px-3 py-2 text-[12px] text-[color:var(--detail-tag-danger-text,#DC2626)]">
                   <AlertCircle size={14} className="mt-px flex-shrink-0" />
                   <span>{job.error}</span>
                 </div>
@@ -214,7 +214,7 @@ export function UploadIsoModal({ image, job, onClose, onMinimize, onStart, onPau
                     <button onClick={job.status === 'paused' ? onResume : onPause} className={btnSecondary}>
                       {job.status === 'paused' ? <><Play size={14} /> Resume</> : <><Pause size={14} /> Pause</>}
                     </button>
-                    <button onClick={onStop} className="inline-flex h-8 items-center gap-1.5 rounded border border-[color:var(--red-10,#FEE4E2)] bg-[color:var(--page-background-color,#fff)] px-3 text-[13px] font-medium text-[color:var(--detail-tag-danger-text,#DC2626)] transition-colors hover:bg-[color:var(--detail-tag-danger-bg,#FEF3F2)]">
+                    <button onClick={onStop} className="inline-flex h-8 items-center gap-1.5 rounded border border-[color:var(--red-05,#FEE4E2)] bg-[color:var(--page-background-color,#fff)] px-3 text-[13px] font-medium text-[color:var(--detail-tag-danger-text,#DC2626)] transition-colors hover:bg-[color:var(--detail-tag-danger-bg,#FEF3F2)]">
                       <Square size={13} /> Stop
                     </button>
                     <span className="ml-auto text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">Close this — the list keeps showing progress</span>

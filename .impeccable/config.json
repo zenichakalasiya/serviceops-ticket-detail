@@ -35,6 +35,15 @@
         ],
         "createdAt": "2026-10-23T07:55:54.805Z",
         "reason": "Claude: the uppercase text is 11-12px section kickers, table column headers and box labels of 1-3 words, the short-label use the rule itself permits; no body passage is uppercase"
+      },
+      {
+        "rule": "broken-image",
+        "value": "*",
+        "files": [
+          "src/app/components/FormRuleIllustrations.tsx"
+        ],
+        "createdAt": "2026-12-03T09:39:07.430Z",
+        "reason": "Claude: flagged lines are comments mentioning <img>; the one real <img> has a runtime blob src and renders only when set"
       }
     ]
   }

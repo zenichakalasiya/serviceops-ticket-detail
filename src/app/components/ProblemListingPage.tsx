@@ -481,7 +481,7 @@ export function ProblemListingPage({ onNavigate }: { onNavigate?: (page: string)
               tabIndex={0}
               onClick={openSuggestedGroup}
               onKeyDown={(e) => e.key === 'Enter' && openSuggestedGroup()}
-              className="cursor-pointer border-b border-[color:var(--purple-10,#EFE4FE)] transition-shadow hover:shadow-[inset_0_0_0_1px_rgba(115,30,251,0.25)]"
+              className="cursor-pointer border-b border-[color:var(--purple-05,#EFE4FE)] transition-shadow hover:shadow-[inset_0_0_0_1px_rgba(115,30,251,0.25)]"
               style={{ background: 'linear-gradient(90deg, rgba(76,177,254,0.05) 0%, rgba(115,30,251,0.05) 41.49%, rgba(249,17,227,0.05) 100%), var(--page-background-color,#fff)' }}
             >
               <div className="flex min-w-0 items-center gap-3 px-6 py-2">

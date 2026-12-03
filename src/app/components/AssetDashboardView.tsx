@@ -243,7 +243,7 @@ function ColumnsChart({ rows, onPick }: { rows: DashSeg[]; onPick: (s: DashSeg) 
   );
 }
 
-function AreaTrend({ points, color = 'var(--blue-50,#3D8BD0)', id }: { points: { label: string; value: number }[]; color?: string; id: string }) {
+function AreaTrend({ points, color = 'var(--chart-blue,#3D8BD0)', id }: { points: { label: string; value: number }[]; color?: string; id: string }) {
   return (
     <div className="h-[224px] w-full">
       <ResponsiveContainer width="100%" height="100%">

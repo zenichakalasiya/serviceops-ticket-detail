@@ -106,7 +106,7 @@ export function ComplianceVizOverview({ onOpenEndpoint, onDrill }: {
     kind: 'line',
     labels: trend.map((t) => t.day),
     series: [{ name: 'Average compliance %', values: trend.map((t) => t.score) }],
-    colors: { 'Average compliance %': 'var(--blue-50,#3D8BD0)' },
+    colors: { 'Average compliance %': 'var(--chart-blue,#3D8BD0)' },
     axisColor: AXIS,
   };
 
@@ -170,7 +170,7 @@ export function ComplianceVizOverview({ onOpenEndpoint, onDrill }: {
   const sevTotal = Math.max(1, v.failed);
   const appPalette = useAppPalette();
   const appTheme = useAppTheme();
-  const dashTheme = appPalette === 'black' && appTheme === 'dark' ? 'dark' : 'light';
+  const dashTheme = appPalette !== 'blue' && appTheme === 'dark' ? 'dark' : 'light';
 
   return (
     <div className="dash-root" data-theme={dashTheme} style={{ background: 'transparent' }}>

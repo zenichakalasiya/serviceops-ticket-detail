@@ -28,7 +28,7 @@
 /* `align-items: flex-start` not center: the sentence wraps to two lines at this width,
    and a vertically-centred icon would float in the middle of the paragraph */
 .oneliner, :scope:is(.oneliner) { display: flex; align-items: flex-start; gap: 8px; margin: 10px 0 0; padding: 9px 11px; background: var(--surface-2); border-radius: 4px; font-size: 13px; line-height: 1.5; color: var(--ink-2); }
-.oneliner .ico, :scope:is(.oneliner) .ico { color: var(--muted); flex: none; margin-top: 2px; }
+.oneliner .ico, :scope:is(.oneliner) .ico { color: var(--dash-text-muted); flex: none; margin-top: 2px; }
 .oneliner b, :scope:is(.oneliner) b { font-weight: 600; color: var(--ink); }
 
 /* ── the controls ─────────────────────────────────────────────────────────────── */
@@ -64,7 +64,7 @@
 /* the S · M · L stops. `margin-right` is the chip's 46px plus the row's 10px gap, so
    the marks sit under the TRACK rather than under the track-plus-chip — the first and
    last land on the thumb's actual end positions. */
-.la-scale, :scope:is(.la-scale) { display: flex; justify-content: space-between; margin: 2px 56px 0 0; font-size: 11px; color: var(--muted); }
+.la-scale, :scope:is(.la-scale) { display: flex; justify-content: space-between; margin: 2px 56px 0 0; font-size: 11px; color: var(--dash-text-muted); }
 
 /* ── the footer ───────────────────────────────────────────────────────────────── */
 /* Reset holds the left edge; `margin-right: auto` on it is what pushes the commit
@@ -84,7 +84,7 @@
 .la-foot .btn, :scope:is(.la-foot) .btn { height: 32px; }
 
 /* ── the preview ──────────────────────────────────────────────────────────────── */
-.la-pv-cap, :scope:is(.la-pv-cap) { display: block; font-size: 12px; font-weight: 500; color: var(--muted); margin-bottom: 8px; }
+.la-pv-cap, :scope:is(.la-pv-cap) { display: block; font-size: 12px; font-weight: 500; color: var(--dash-text-muted); margin-bottom: 8px; }
 /* WHITE, not the board's grey ground. The preview is a figure on the panel, not a
    miniature of the canvas, and a grey frame put a third surface behind cards that are
    already sitting on one. */

@@ -123,7 +123,7 @@ function FixProgress({ done, all }: { done: number; all: number }) {
    One count tile per type — FINAL (it was T3 of three drawings; the split bar and the two-column
    list were dropped). A tile is a button: it filters the list to that type. The tiles wrap onto a
    second row before a name is ever cut. */
-const TYPE_COLORS = ['var(--blue-50,#3D8BD0)', 'var(--purple-60,#8B5CF6)', 'var(--orange-50,#D97706)', 'var(--teal-70,#0D9488)', 'var(--detail-text-muted,#64748B)', 'var(--magenta-60,#DB2777)', 'var(--lime-60,#65A30D)'];
+const TYPE_COLORS = ['var(--info-color,#3D8BD0)', 'var(--purple-60,#8B5CF6)', 'var(--orange-50,#D97706)', 'var(--teal-70,#0D9488)', 'var(--detail-text-muted,#64748B)', 'var(--magenta-60,#DB2777)', 'var(--lime-60,#65A30D)'];
 function TypeKpi({ types, value, onPick }: { types: { name: string; n: number }[]; value: string[]; onPick: (t: string) => void }) {
   const on = (t: string) => value.includes(t);
   /* up to four types share the card's width; more show THREE at a time with an arrow to the next three (no scroll,
@@ -603,7 +603,7 @@ function SoftwareVulns({ rows: raw, onCve, onDetails, sort }: { rows: VmFinding[
    The total opens the Vulnerabilities view, "N software" the Affected Software view, a part that software. */
 type VulnWUi = 'w1' | 'w2' | 'w3';
 const VULN_W_UIS: { id: VulnWUi; name: string }[] = [{ id: 'w1', name: 'Donut by software' }, { id: 'w2', name: 'Bars by software' }, { id: 'w3', name: 'Treemap by software' }];
-const SW_COLORS = ['var(--blue-50,#3D8BD0)', 'var(--purple-60,#8B5CF6)', 'var(--yellow-60,#F59E0B)', 'var(--teal-60,#14B8A6)', 'var(--magenta-50,#EC4899)', 'var(--lime-50,#84CC16)', 'var(--orange-65,#F97316)', 'var(--blue-65,#6366F1)'];
+const SW_COLORS = ['var(--info-color,#3D8BD0)', 'var(--purple-60,#8B5CF6)', 'var(--yellow-60,#F59E0B)', 'var(--teal-60,#14B8A6)', 'var(--magenta-50,#EC4899)', 'var(--lime-50,#84CC16)', 'var(--orange-65,#F97316)', 'var(--blue-65,#6366F1)'];
 const OTHER_COLOR = 'var(--border-color-hover,#CBD5E1)';
 /* a treemap: split the list where the two halves are closest in weight, along the longer side */
 function treemap(items: { n: number }[], x: number, y: number, w: number, h: number): { x: number; y: number; w: number; h: number }[] {
@@ -730,7 +730,7 @@ function VulnWidget({ ep, onOpen, onSoftware }: { ep: VmEndpoint; onOpen: (view:
 function PatchesWidget({ deployable, manual, onOpen }: { deployable: number; manual: number; onOpen: () => void }) {
   const parts = [
     { name: 'Deployable', n: deployable, color: 'var(--green-50,#22C55E)', hint: 'In the Patches list: deploy from here' },
-    { name: 'Manual', n: manual, color: 'var(--blue-50,#3D8BD0)', hint: 'Applied by hand: open a patch for its steps' },
+    { name: 'Manual', n: manual, color: 'var(--info-color,#3D8BD0)', hint: 'Applied by hand: open a patch for its steps' },
   ];
   const total = deployable + manual;
   const [hot, setHot] = useState<string | null>(null);
@@ -780,7 +780,7 @@ function PatchesWidget({ deployable, manual, onOpen }: { deployable: number; man
    (P1 can be partly Deploy Patch and partly Manual Patch), so a band's width is the count of that pair. Node
    heights follow the counts with a floor, so 3 beside 700 stays visible. A band opens the matching list. */
 const FIX_KINDS = ['Deploy Patch', 'Manual Patch', 'Manual Workaround', 'No fix yet'] as const;
-const FIX_KIND_COLOR: Record<string, string> = { 'Deploy Patch': 'var(--green-60,#16A34A)', 'Manual Patch': 'var(--blue-50,#3D8BD0)', 'Manual Workaround': 'var(--orange-50,#D97706)', 'No fix yet': 'var(--red-60,#DC2626)' };
+const FIX_KIND_COLOR: Record<string, string> = { 'Deploy Patch': 'var(--green-60,#16A34A)', 'Manual Patch': 'var(--info-color,#3D8BD0)', 'Manual Workaround': 'var(--orange-50,#D97706)', 'No fix yet': 'var(--red-60,#DC2626)' };
 const fixKindOf = (x: VmFinding) => { const k = fixActionOf(vmFixByKey(x.fixKey)); return k === 'fix' ? 'Deploy Patch' : k === 'manual' ? 'Manual Patch' : (vmCve(x.cve)?.mitigations?.length ? 'Manual Workaround' : 'No fix yet'); };
 function SwFlow({ rows, onPick }: { rows: VmFinding[]; onPick: (prio?: Prio, kind?: string) => void }) {
   const [hot, setHot] = useState<string | null>(null);

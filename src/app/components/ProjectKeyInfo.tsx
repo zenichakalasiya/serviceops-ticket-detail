@@ -204,7 +204,7 @@ export function ProjectKeyInfo({ project, title = 'Key Information' }: { project
               <span className="block h-[4px] w-24 overflow-hidden rounded-full bg-[color:var(--detail-segment-active-bg,#EEF1F4)]">
                 <span
                   className="block h-full rounded-full"
-                  style={{ width: `${completion}%`, backgroundColor: completion === 100 ? 'var(--green-60-fill,#16A34A)' : 'var(--blue-50-fill,#3D8BD0)' }}
+                  style={{ width: `${completion}%`, backgroundColor: completion === 100 ? 'var(--green-60-fill,#16A34A)' : 'var(--chart-blue,#3D8BD0)' }}
                 />
               </span>
               <span className="text-[13px] font-medium tabular-nums text-[color:var(--detail-text,#364658)]">{completion}%</span>

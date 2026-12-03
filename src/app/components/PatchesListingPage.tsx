@@ -184,7 +184,7 @@ const buildDashboard = (rows: Ticket[]): DashConfig => {
       { icon: ShieldAlert, color: 'var(--red-60,#DC2626)', label: 'Critical severity', value: by((t) => sevOf(t) === 'Critical'), sub: `of ${rows.length} patches`, filter: [{ field: 'x_severity', condition: 'is', values: ['Critical'] }] },
       { icon: ShieldCheck, color: 'var(--yellow-60,#F59E0B)', label: 'Awaiting approval', value: rows.length - approved, sub: 'blocked on a decision', filter: [{ field: 'x_approvalStatus', condition: 'is', values: ['Not Approved'] }] },
       { icon: Download, color: 'var(--green-50,#22C55E)', label: 'Ready to deploy', value: deployable, sub: 'approved and downloaded', filter: [{ field: 'x_deployable', condition: 'is', values: ['Yes'] }] },
-      { icon: Monitor, color: 'var(--blue-50,#3D8BD0)', label: 'Endpoints missing', value: rows.reduce((a, t) => a + missingOf(t), 0), sub: 'summed across patches' },
+      { icon: Monitor, color: 'var(--chart-blue,#3D8BD0)', label: 'Endpoints missing', value: rows.reduce((a, t) => a + missingOf(t), 0), sub: 'summed across patches' },
       { icon: RefreshCw, color: 'var(--purple-60,#8B5CF6)', label: 'Needs a reboot', value: by((t) => (t as any).x_needsReboot === 'Yes'), sub: 'maintenance window', filter: [{ field: 'x_needsReboot', condition: 'is', values: ['Yes'] }] },
     ],
     sections: [

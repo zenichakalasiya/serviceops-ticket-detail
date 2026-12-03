@@ -20,11 +20,11 @@ export const GRP_BGS = [
   // header is sticky and a truly transparent one would show widgets scrolling under it.
   { id: 'Transparent', css: 'var(--surface)', ink: 'var(--ink)' },
   { id: 'Gray', css: 'var(--surface-2)', ink: 'var(--ink)' },
-  { id: 'Green', css: 'var(--green)', ink: '#fff' },
+  { id: 'Green', css: 'var(--dash-success-text)', ink: '#fff' },
   { id: 'Blue', css: 'var(--primary)', ink: '#fff' },
-  { id: 'Yellow', css: 'var(--amber-dot)', ink: '#1a1405' },
+  { id: 'Yellow', css: 'var(--dash-warning-dot)', ink: '#1a1405' },
   { id: 'Orange', css: 'var(--orange)', ink: '#fff' },
-  { id: 'Red', css: 'var(--red)', ink: '#fff' },
+  { id: 'Red', css: 'var(--dash-danger-text)', ink: '#fff' },
 ]
 
 // the same size scale Free Text offers, so "Auto" and "24px" mean one thing everywhere

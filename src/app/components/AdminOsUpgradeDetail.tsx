@@ -158,7 +158,7 @@ function IsoFileCard({ image, status, job, latestAttempt, onStart, onHistory, on
               <button onClick={job.status === 'paused' ? onResume : onPause} className={btnSecondary}>
                 {job.status === 'paused' ? <><Play size={14} /> Resume</> : <><Pause size={14} /> Pause</>}
               </button>
-              <button onClick={onStop} className="inline-flex h-8 items-center gap-1.5 rounded border border-[color:var(--red-10,#FEE4E2)] bg-[color:var(--page-background-color,#fff)] px-3.5 text-[13px] font-medium text-[color:var(--detail-tag-danger-text,#DC2626)] transition-colors hover:bg-[color:var(--detail-tag-danger-bg,#FEF3F2)]">
+              <button onClick={onStop} className="inline-flex h-8 items-center gap-1.5 rounded border border-[color:var(--red-05,#FEE4E2)] bg-[color:var(--page-background-color,#fff)] px-3.5 text-[13px] font-medium text-[color:var(--detail-tag-danger-text,#DC2626)] transition-colors hover:bg-[color:var(--detail-tag-danger-bg,#FEF3F2)]">
                 <Square size={13} /> Stop
               </button>
             </div>
@@ -218,7 +218,7 @@ function IsoFileCard({ image, status, job, latestAttempt, onStart, onHistory, on
 
             <div className="flex flex-col gap-2">
               {error && (
-                <div className="flex items-start gap-2 rounded border border-[color:var(--red-10,#FEE4E2)] bg-[color:var(--detail-surface,#FFFBFA)] px-3 py-2 text-[12px] text-[color:var(--detail-tag-danger-text,#DC2626)]">
+                <div className="flex items-start gap-2 rounded border border-[color:var(--red-05,#FEE4E2)] bg-[color:var(--detail-surface,#FFFBFA)] px-3 py-2 text-[12px] text-[color:var(--detail-tag-danger-text,#DC2626)]">
                   <AlertCircle size={14} className="mt-px flex-shrink-0" />
                   <span>{error}</span>
                 </div>

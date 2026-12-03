@@ -10,12 +10,12 @@
 .ac-spark .ico, :scope:is(.ac-spark) .ico { stroke: url(#ai-grad); color: var(--ai); }
 .ac-title, :scope:is(.ac-title) { font-size: 14px; font-weight: 600; color: var(--ink); }
 .ac-meta, :scope:is(.ac-meta) { margin-left: auto; font-size: 11px; color: var(--muted-2); white-space: nowrap; }
-.ac-arrow, :scope:is(.ac-arrow) { flex: none; width: 22px; height: 22px; display: grid; place-items: center; color: var(--muted); border-radius: var(--r); }
+.ac-arrow, :scope:is(.ac-arrow) { flex: none; width: 22px; height: 22px; display: grid; place-items: center; color: var(--dash-text-muted); border-radius: var(--r); }
 .ac-head:hover .ac-arrow, :scope:is(.ac-head:hover) .ac-arrow { background: var(--surface-2); color: var(--ink); }
 
 .ac-body, :scope:is(.ac-body) { position: relative; padding: 0 24px 16px; animation: dc-AiSummaryCard-acx .16s ease; }
 .ac-summary, :scope:is(.ac-summary) { margin: 0 0 16px; font-size: 13px; line-height: 1.6; color: var(--ink); max-width: 90ch; }
-.ac-kp, :scope:is(.ac-kp) { font-size: 11px; font-weight: 600; color: var(--muted); margin-bottom: 8px; }
+.ac-kp, :scope:is(.ac-kp) { font-size: 11px; font-weight: 600; color: var(--dash-text-muted); margin-bottom: 8px; }
 .ac-points, :scope:is(.ac-points) { list-style: none; margin: 0; padding: 0; }
 .ac-points li, :scope:is(.ac-points) li { display: flex; gap: 8px; margin-bottom: 12px; font-size: 13px; line-height: 1.5; color: var(--ink); }
 .ac-dot, :scope:is(.ac-dot) { flex: none; width: 4px; height: 4px; margin-top: 7px; border-radius: 50%; background: var(--ai); }

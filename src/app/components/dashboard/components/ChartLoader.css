@@ -4,7 +4,7 @@
 /* SMALL on purpose (2026-09-24): a loader sits quietly in the widget body, it does not
    fill it — 76px wide at most, with a smaller caption under it */
 .cl-svg, :scope:is(.cl-svg) { width: 100%; max-width: var(--cl-w, 76px); height: auto; max-height: calc(100% - 24px); overflow: visible; display: block; }
-.cl-cap, :scope:is(.cl-cap) { margin: 0; font-size: 11px; font-weight: 500; color: var(--muted); letter-spacing: .01em; }
+.cl-cap, :scope:is(.cl-cap) { margin: 0; font-size: 11px; font-weight: 500; color: var(--dash-text-muted); letter-spacing: .01em; }
 /* Vue <transition> → the caption remounts on each new line (keyed) and fades up in */
 .cl-cap, :scope:is(.cl-cap) { animation: dc-ChartLoader-capIn .16s ease both; }
 
@@ -61,7 +61,7 @@
 .or-seg, :scope:is(.or-seg) { stroke-width: 11; stroke-linecap: round; stroke-dasharray: 0 var(--circ); stroke-dashoffset: var(--off); animation: dc-ChartLoader-orGrow calc(2.4s / var(--spd)) cubic-bezier(.34, 1.2, .64, 1) var(--dl) infinite; }
 
 .or-num, :scope:is(.or-num) { fill: var(--ink); font-size: 17px; font-weight: 700; text-anchor: middle; font-variant-numeric: tabular-nums; }
-.or-pct, :scope:is(.or-pct) { font-size: 10px; font-weight: 600; fill: var(--muted); }
+.or-pct, :scope:is(.or-pct) { font-size: 10px; font-weight: 600; fill: var(--dash-text-muted); }
 
 /* ── slices ── */
 .sl, :scope:is(.sl) { transform-box: view-box; transform-origin: 80px 50px; animation: dc-ChartLoader-slFly calc(2.8s / var(--spd)) cubic-bezier(.34, 1.35, .64, 1) var(--dl) infinite; }

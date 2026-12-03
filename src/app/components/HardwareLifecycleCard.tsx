@@ -57,7 +57,7 @@ const span = (a: Date, b: Date) => {
   return [y && `${y} year${y === 1 ? '' : 's'}`, m && `${m} month${m === 1 ? '' : 's'}`].filter(Boolean).join(' ');
 };
 
-const GREEN = 'var(--green-50,#22C55E)', AMBER = 'var(--yellow-60,#F59E0B)', RED = 'var(--red-60,#DC2626)', BLUE = 'var(--blue-50,#3D8BD0)', GREY = '#94A3B8';
+const GREEN = 'var(--green-50,#22C55E)', AMBER = 'var(--yellow-60,#F59E0B)', RED = 'var(--red-60,#DC2626)', BLUE = 'var(--chart-blue,#3D8BD0)', GREY = '#94A3B8';
 /** Time spent past an end date — soft red, as the reference image draws it. */
 const RED_TAIL = 'var(--red-30,#F0A59D)';
 const TEXT = { green: 'var(--green-70,#15803D)', amber: 'var(--orange-80,#B45309)', red: 'var(--detail-tag-danger-text,#B42318)', slate: '#475569' };

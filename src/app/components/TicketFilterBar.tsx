@@ -895,7 +895,7 @@ function QuickFilters({ rules, setRules, filters = DEFAULT_QUICK }: { rules: Fil
                     ) : (
                       <>
                         {f.row === 'avatar' && (
-                          <span className="flex size-5 flex-shrink-0 items-center justify-center rounded bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] text-[9px] font-semibold text-[color:var(--on-fill,#fff)]">{initials(o.label)}</span>
+                          <span className="flex size-5 flex-shrink-0 items-center justify-center rounded bg-[color:var(--avatar-technician-bg,#3D8BD0)] text-[9px] font-semibold text-[color:var(--on-fill,#fff)]">{initials(o.label)}</span>
                         )}
                         {f.row === 'flag' && <Flag size={13} className="flex-shrink-0" fill="currentColor" style={{ color: o.color }} />}
                         {f.row !== 'avatar' && f.row !== 'flag' && f.row !== 'plain' && (

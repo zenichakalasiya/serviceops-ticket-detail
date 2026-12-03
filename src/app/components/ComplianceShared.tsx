@@ -95,7 +95,7 @@ const TONES = {
   neutral: 'border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--detail-surface,#F8FAFC)] text-[color:var(--detail-text,#364658)]',
   blue: 'border-[color:var(--detail-border,#CFE3F6)] bg-[color:var(--detail-pill-bg,#EBF5FF)] text-[color:var(--detail-accent,#2F74B5)]',
   violet: 'border-[color:var(--indigo-20,#E4D9FB)] bg-[color:var(--purple-05,#F3EEFF)] text-[color:var(--purple-80,#6D28D9)]',
-  green: 'border-[color:var(--green-10,#C9EBD6)] bg-[color:var(--detail-tag-success-bg,#ECFDF3)] text-[color:var(--detail-tag-success-text,#15803D)]',
+  green: 'border-[color:var(--green-05,#C9EBD6)] bg-[color:var(--detail-tag-success-bg,#ECFDF3)] text-[color:var(--detail-tag-success-text,#15803D)]',
   amber: 'border-[color:var(--yellow-20,#F6DFB0)] bg-[color:var(--detail-tag-warning-bg,#FFFAEB)] text-[color:var(--detail-tag-warning-text,#B54708)]',
   red: 'border-[color:var(--red-20,#F5C2C2)] bg-[color:var(--detail-tag-danger-bg,#FEF3F2)] text-[color:var(--detail-tag-danger-text,#B42318)]',
 } as const;

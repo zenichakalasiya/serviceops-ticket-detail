@@ -663,7 +663,7 @@ export function FormRuleEditor({ rule, rules, fields, onCancel, onSave, onOpenRu
   </>);
   /** WHO — a step like When, so the column starts on the same icon rail. */
   const whoEl = (
-    <Step icon={<Users size={12} />} tone="var(--indigo-60,#7C5CC4)" badge="var(--purple-10,#ECE6F7)" lead="Who" rest="this rule applies to">
+    <Step icon={<Users size={12} />} tone="var(--indigo-60,#7C5CC4)" badge="var(--purple-05,#ECE6F7)" lead="Who" rest="this rule applies to">
       <Panel>
         <div className="grid grid-cols-2 gap-4">
           <div>

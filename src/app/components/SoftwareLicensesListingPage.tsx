@@ -161,7 +161,7 @@ const buildDashboard = (tickets: Ticket[]): DashConfig => {
   const utilPct = purchased ? Math.min(Math.round((allocated / purchased) * 100), 100) : 0;
   return {
     tiles: [
-      { icon: KeyRound, color: 'var(--blue-50,#3D8BD0)', label: 'Total licenses', value: t.length, sub: 'in the estate' },
+      { icon: KeyRound, color: 'var(--chart-blue,#3D8BD0)', label: 'Total licenses', value: t.length, sub: 'in the estate' },
       { icon: Users, color: 'var(--green-50,#22C55E)', label: 'Purchased seats', value: purchased.toLocaleString('en-IN'), sub: `${allocated.toLocaleString('en-IN')} allocated` },
       {
         icon: AlertTriangle, color: 'var(--red-60,#DC2626)', label: 'Over-utilized', value: n((x) => x.x_compliance === 'Over-utilized'),

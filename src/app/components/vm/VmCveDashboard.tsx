@@ -61,7 +61,7 @@ function FixArrived({ onDrill }: { onDrill: (r: Rule[]) => void }) {
         )}. Replace the mitigation with the patch.
       </p>
       {/* the four weekly bars: green = patches that arrived, the dark cap = the zero-days among them */}
-      <div className="flex flex-shrink-0 items-end gap-2 border-l border-[color:var(--green-10,#D1FADF)] pl-4" aria-label="Patches arrived per week">
+      <div className="flex flex-shrink-0 items-end gap-2 border-l border-[color:var(--green-05,#D1FADF)] pl-4" aria-label="Patches arrived per week">
         {weeks.map((w) => (
           <Tooltip key={w.w} delayDuration={0}>
             <TooltipTrigger asChild>

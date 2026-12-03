@@ -3,11 +3,11 @@
 .rte, :scope:is(.rte) { position: relative; display: flex; flex-direction: column; border: 1px solid var(--border-control); border-radius: var(--r); background: var(--surface); transition: border-color .15s; }
 .rte.focus, :scope:is(.rte.focus) { border-color: var(--primary); }
 .rte-area, :scope:is(.rte-area) { position: relative; }
-/* layout cards — a grey card holding a white thumbnail, the chosen one edged in --sel */
+/* layout cards — a grey card holding a white thumbnail, the chosen one edged in --dash-primary-button-bg */
 .rte-lay, :scope:is(.rte-lay) { display: flex; gap: 8px; padding: 8px; border-bottom: 1px solid var(--border); }
-.rte-lc, :scope:is(.rte-lc) { flex: 1; max-width: 132px; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 8px 8px 6px; border: 1px solid transparent; border-radius: var(--r-lg); background: var(--surface-2); color: var(--muted); font-size: 12px; cursor: pointer; transition: border-color .15s, background .15s; }
+.rte-lc, :scope:is(.rte-lc) { flex: 1; max-width: 132px; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 8px 8px 6px; border: 1px solid transparent; border-radius: var(--r-lg); background: var(--surface-2); color: var(--dash-text-muted); font-size: 12px; cursor: pointer; transition: border-color .15s, background .15s; }
 .rte-lc:hover, :scope:is(.rte-lc:hover) { border-color: var(--border-strong); }
-.rte-lc.on, :scope:is(.rte-lc.on) { border-color: var(--sel); background: color-mix(in srgb, var(--primary) 6%, var(--surface-2)); color: var(--ink); font-weight: 600; }
+.rte-lc.on, :scope:is(.rte-lc.on) { border-color: var(--dash-primary-button-bg); background: color-mix(in srgb, var(--primary) 6%, var(--surface-2)); color: var(--ink); font-weight: 600; }
 .rte-lc-art, :scope:is(.rte-lc-art) { width: 100%; height: 26px; border-radius: 4px; background: var(--surface); display: flex; flex-direction: column; justify-content: center; gap: 3px; padding: 0 8px; box-shadow: 0 0 0 1px var(--border); }
 .rte-lc-art i, :scope:is(.rte-lc-art) i { display: block; height: 3px; border-radius: 2px; background: var(--muted-2); }
 .rte-lc-art.lc-header, :scope:is(.rte-lc-art.lc-header) { align-items: center; }
@@ -43,7 +43,7 @@
 .rte-scroll, :scope:is(.rte-scroll) { min-width: 110px; max-height: 240px; overflow: auto; }
 .rte-mi, :scope:is(.rte-mi) { display: flex; align-items: center; gap: 10px; width: 100%; padding: 7px 12px; border: none; border-radius: 6px; background: transparent; color: var(--ink); font-size: 13px; text-align: left; cursor: pointer; }
 .rte-mi:hover, .rte-mi.on, :scope:is(.rte-mi:hover), :scope:is(.rte-mi.on) { background: var(--row-hover, var(--surface-2)); }
-.rte-mi-ic .ico, :scope:is(.rte-mi-ic) .ico { color: var(--muted); }
+.rte-mi-ic .ico, :scope:is(.rte-mi-ic) .ico { color: var(--dash-text-muted); }
 /* the block menu shows each style at its own size */
 .rte-mi.bk-h1, :scope:is(.rte-mi.bk-h1) { font-size: 20px; font-weight: 600; }
 .rte-mi.bk-h2, :scope:is(.rte-mi.bk-h2) { font-size: 17px; font-weight: 600; }
@@ -52,8 +52,8 @@
 .rte-lbl, :scope:is(.rte-lbl) { font-size: 12px; color: var(--ink-2); }
 .rte-ins .input, :scope:is(.rte-ins) .input { height: 30px; font-size: 12px; }
 .rte-ins-row, :scope:is(.rte-ins-row) { display: flex; gap: 6px; margin-top: 4px; }
-.rte-count, :scope:is(.rte-count) { font-size: 12px; color: var(--muted); }
-.rte-count.full, :scope:is(.rte-count.full) { color: var(--red); }
+.rte-count, :scope:is(.rte-count) { font-size: 12px; color: var(--dash-text-muted); }
+.rte-count.full, :scope:is(.rte-count.full) { color: var(--dash-danger-text); }
 .grow, :scope:is(.grow) { flex: 1; }
 }
 

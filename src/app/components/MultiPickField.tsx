@@ -168,7 +168,7 @@ export function MultiPickField({ value, options, onChange, placeholder = 'Select
   };
   const badge = (o?: PickOption) => o?.kind === 'group'
     ? <span className="flex size-6 flex-shrink-0 items-center justify-center rounded bg-[color:var(--detail-segment-active-bg,#EEF2F6)] text-[color:var(--detail-text-secondary,#64748B)]"><Users size={13} /></span>
-    : <span className="flex size-6 flex-shrink-0 items-center justify-center rounded bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] text-[10px] font-semibold text-[color:var(--on-fill,#fff)]">{o?.initials ?? labelOf(o?.value ?? '').slice(0, 2).toUpperCase()}</span>;
+    : <span className="flex size-6 flex-shrink-0 items-center justify-center rounded bg-[color:var(--avatar-technician-bg,#3D8BD0)] text-[10px] font-semibold text-[color:var(--on-fill,#fff)]">{o?.initials ?? labelOf(o?.value ?? '').slice(0, 2).toUpperCase()}</span>;
 
   const clearAll = (where: 'chips' | 'side', onDone?: () => void) => (confirm === where ? (
     <span className="flex items-center gap-2 text-[11px]">

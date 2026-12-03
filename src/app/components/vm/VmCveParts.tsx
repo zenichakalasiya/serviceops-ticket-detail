@@ -50,7 +50,7 @@ export function RiskIndicators({ c, panel }: { c: VmCve; /** the right panel's s
   if (!exploited && !c.ransom && !xpN) return panel ? <Card fill title="Risk indicators"><span className="text-[13px] text-[color:var(--detail-text-muted,#7B8FA5)]">No sign of exploitation: it is not in CISA KEV and has no known public exploit.</span></Card> : null;
   type Item = { key: string; icon: React.ReactNode; title: string; sub: string; n?: number; bd: string; bg: string; chip: string; fg: string; expand?: boolean };
   const items: Item[] = [
-    ...(exploited ? [{ key: 'ex', icon: <AlertTriangle size={15} />, title: 'Actively exploited', sub: c.kev ? `CISA KEV${c.kevAdded ? ` · listed ${fmtDay(c.kevAdded)}` : ''}` : 'Reported by Microsoft', bd: 'var(--red-20,#FECDCA)', bg: 'var(--detail-tag-danger-bg,#FEF3F2)', chip: 'var(--red-10,#FEE4E2)', fg: 'var(--detail-tag-danger-text,#D92D20)' }] : []),
+    ...(exploited ? [{ key: 'ex', icon: <AlertTriangle size={15} />, title: 'Actively exploited', sub: c.kev ? `CISA KEV${c.kevAdded ? ` · listed ${fmtDay(c.kevAdded)}` : ''}` : 'Reported by Microsoft', bd: 'var(--red-20,#FECDCA)', bg: 'var(--detail-tag-danger-bg,#FEF3F2)', chip: 'var(--red-05,#FEE4E2)', fg: 'var(--detail-tag-danger-text,#D92D20)' }] : []),
     ...(c.ransom ? [{ key: 'rw', icon: <Skull size={15} />, title: 'Used in ransomware campaigns', sub: 'CISA KEV', bd: 'var(--yellow-30,#FEDF89)', bg: 'var(--detail-tag-warning-bg,#FFFAEB)', chip: 'var(--detail-tag-warning-bg,#FEF0C7)', fg: 'var(--detail-tag-warning-text,#DC6803)' }] : []),
     ...(xpN ? [{ key: 'xp', icon: <Bug size={15} />, title: 'Known exploits', n: xpN, sub: 'Metasploit, Exploit-DB', bd: 'var(--indigo-20,#D9D6FE)', bg: 'var(--detail-pill-bg,#F4F3FF)', chip: '#EBE9FE', fg: 'var(--purple-70,#6938EF)', expand: xs.length > 0 }] : []),
   ];
@@ -244,8 +244,8 @@ export function EpssCard({ c, noInfo }: { c: VmCve; /** no ⓘ beside the title 
           <span className="absolute -left-11 top-full w-9 -translate-y-1/2 text-left text-[10px] text-[color:var(--detail-text-faint,#94A3B8)]">{pc(bot)}</span>
           <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" className="absolute inset-0 size-full overflow-visible" aria-hidden="true">
             <line x1="0" x2={W} y1={H / 2} y2={H / 2} stroke="var(--detail-border-soft,#E5E7EB)" strokeDasharray="3 3" vectorEffect="non-scaling-stroke" />
-            <path d={`${line}L${W},${H}L0,${H}Z`} fill="var(--blue-50,#3D8BD0)" opacity="0.1" />
-            <path d={line} fill="none" stroke="var(--blue-50,#3D8BD0)" strokeWidth="2" vectorEffect="non-scaling-stroke" strokeLinejoin="round" />
+            <path d={`${line}L${W},${H}L0,${H}Z`} fill="var(--chart-blue,#3D8BD0)" opacity="0.1" />
+            <path d={line} fill="none" stroke="var(--chart-blue,#3D8BD0)" strokeWidth="2" vectorEffect="non-scaling-stroke" strokeLinejoin="round" />
           </svg>
           {hover !== null && <span className="pointer-events-none absolute inset-y-0 w-px bg-[color:var(--border-color-hover,#CBD5E1)]" style={{ left: `${(at / (series.length - 1)) * 100}%` }} />}
           <span className="pointer-events-none absolute size-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] ring-2 ring-[color:var(--page-background-color,#fff)]" style={{ left: `${(at / (series.length - 1)) * 100}%`, top: `${(y(series[at][1]) / H) * 100}%` }} />

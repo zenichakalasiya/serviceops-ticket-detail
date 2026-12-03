@@ -1,3 +1,4 @@
+import { avatarFill } from './appTheme';
 import { ChevronDown, Database, AppWindow, Laptop, Server, Network, HardDrive, Smartphone, User } from 'lucide-react';
 import type { Ci } from './CmdbListPage';
 
@@ -140,7 +141,7 @@ export function CmdbTable({
               <td className="px-4 py-3 whitespace-nowrap text-[12px]">
                 {c.managedBy ? (
                   <span className="inline-flex items-center gap-2 text-[color:var(--detail-text,#364658)]">
-                    <span className="flex size-5 items-center justify-center rounded text-[9px] font-semibold text-[color:var(--on-fill,#fff)] flex-shrink-0" style={{ backgroundColor: c.managedBy.color || 'var(--neutral-light,#9CA3AF)' }}>{c.managedBy.initials}</span>
+                    <span className="flex size-5 items-center justify-center rounded text-[9px] font-semibold text-[color:var(--on-fill,#fff)] flex-shrink-0" style={{ ...avatarFill(c.managedBy.color || 'var(--neutral-light,#9CA3AF)')}}>{c.managedBy.initials}</span>
                     {c.managedBy.name}
                   </span>
                 ) : (

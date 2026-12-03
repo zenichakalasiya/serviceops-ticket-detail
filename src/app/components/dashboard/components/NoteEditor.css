@@ -15,7 +15,7 @@
 
 .ne-link, :scope:is(.ne-link) { display: flex; align-items: center; gap: 7px; padding: 8px 10px; border-bottom: 1px solid var(--border); background: var(--primary-softer); }
 .ne-link .input, :scope:is(.ne-link) .input { flex: 1; height: 30px; font-size: 13px; }
-.nel-ic, :scope:is(.nel-ic) { color: var(--muted); flex: none; }
+.nel-ic, :scope:is(.nel-ic) { color: var(--dash-text-muted); flex: none; }
 
 .ne-wrap, :scope:is(.ne-wrap) { position: relative; }
 .ne-in, :scope:is(.ne-in) { padding: 12px 14px; outline: none; min-height: inherit; }

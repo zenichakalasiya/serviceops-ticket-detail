@@ -1,3 +1,4 @@
+import { ApprovalPill } from './ApprovalPill';
 import { CreateFormHelp, hasFormHelp } from './CreateFormHelp';
 import { SteppedDrawerShell, SteppedPageShell } from './CreateFormStepped';
 import { SummaryAside } from './CreateFormOneScreen';
@@ -167,7 +168,7 @@ const PATCH_COLS: Col<PatchRow>[] = [
   { h: 'Name', w: '300px', c: (p) => <span className="text-[13px] text-[color:var(--detail-text,#364658)]">{clip(p.name, 290)}</span> },
   { h: 'Patch Category', w: '140px', c: (p) => nowrap(p.category) },
   { h: 'Severity', w: '110px', c: (p) => <span className="inline-flex items-center gap-1.5 whitespace-nowrap"><span className="size-2 rounded-full" style={{ backgroundColor: sevDot(p.severity) }} />{p.severity}</span> },
-  { h: 'Approval Status', w: '130px', c: (p) => <span className="inline-flex items-center gap-1.5 whitespace-nowrap"><span className="size-2 rounded-full" style={{ backgroundColor: p.approval === 'Approved' ? 'var(--green-50,#22C55E)' : 'var(--neutral-light,#94A3B8)' }} />{p.approval}</span> },
+  { h: 'Approval Status', w: '130px', c: (p) => <ApprovalPill value={p.approval} /> },
   { h: 'Application', w: '190px', c: (p) => clip(p.application, 180) },
   { h: 'Release Date', w: '190px', c: (p) => nowrap(p.releaseDate) },
   { h: 'KB Number', w: '100px', c: (p) => <span className="tabular-nums">{p.kb}</span> },

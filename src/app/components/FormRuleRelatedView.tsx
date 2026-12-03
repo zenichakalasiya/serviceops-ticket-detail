@@ -139,7 +139,7 @@ export function RuleCheckEmpty({ compact = false }: { compact?: boolean } = {}) 
       <svg viewBox="0 0 48 48" className={'flex-shrink-0 transition-[width,height] duration-300 ' + (compact ? 'size-8' : 'size-12')} aria-hidden="true">
         <circle cx="24" cy="24" r="22" fill="#F4F6FA" />
         <path d="M24 11.5l10 3.6v7.6c0 6.6-4.2 11.6-10 13.8-5.8-2.2-10-7.2-10-13.8v-7.6z" fill="#FFFFFF" stroke="#98A2B3" strokeWidth="1.6" strokeLinejoin="round" />
-        <path d="M19.3 24.2l3.4 3.3 6.2-6.6" fill="none" stroke="var(--blue-50,#3D8BD0)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+        <path d="M19.3 24.2l3.4 3.3 6.2-6.6" fill="none" stroke="var(--chart-blue,#3D8BD0)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
       </svg>
       <div className="min-w-0">
         <div className="text-[13px] font-semibold text-[color:var(--page-text-color,#1D2A3E)]">All clear so far</div>
@@ -269,7 +269,7 @@ export function RuleCheckArt({ conflicts, similar }: { conflicts: boolean; simil
       <g>
         <rect x="40" y="30" width="96" height="56" rx="8" fill="#FFFFFF" stroke="#BCD7F0" />
         <rect x="52" y="42" width="20" height="20" rx="5" fill="#EBF5FF" />
-        <path d="M57 52.5l3 3 6-6" fill="none" stroke="var(--blue-50,#3D8BD0)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+        <path d="M57 52.5l3 3 6-6" fill="none" stroke="var(--chart-blue,#3D8BD0)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
         <rect x="78" y="45" width="44" height="5" rx="2.5" fill="#CBD5E1" />
         <rect x="78" y="55" width="30" height="4" rx="2" fill="#E2E8F0" />
         <rect x="52" y="70" width="70" height="4" rx="2" fill="#E2E8F0" />

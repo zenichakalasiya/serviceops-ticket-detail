@@ -12,7 +12,7 @@
 .bh-left, :scope:is(.bh-left) { display: flex; align-items: center; gap: 8px; min-width: 0; flex: 1; }
 .listing-toggle, :scope:is(.listing-toggle) { width: 34px; height: 32px; border: 1px solid var(--border); background: var(--surface); color: var(--ink-2); border-radius: 4px; display: grid; place-items: center; flex: none; }
 .listing-toggle:hover, :scope:is(.listing-toggle:hover) { background: var(--surface-2); color: var(--ink); border-color: var(--border-strong); }
-.star, :scope:is(.star) { width: 34px; height: 32px; border-radius: 4px; border: none; background: transparent; color: var(--muted); display: grid; place-items: center; }
+.star, :scope:is(.star) { width: 34px; height: 32px; border-radius: 4px; border: none; background: transparent; color: var(--dash-text-muted); display: grid; place-items: center; }
 .star:hover, .star.on, :scope:is(.star:hover), :scope:is(.star.on) { color: #f5a623; }
 .titles, :scope:is(.titles) { min-width: 0; }
 .t-row, :scope:is(.t-row) { display: flex; align-items: center; gap: 9px; }
@@ -31,17 +31,17 @@
 /* the pill now appears on every board, so it carries the access level's own colour —
    the glyph alone (globe / lock / people) is what has to say which one this is */
 /* Restricted is the only access level that shows a pill, so it carries that one hue */
-.restrict-ic, :scope:is(.restrict-ic) { display: inline-grid; place-items: center; width: 28px; height: 26px; border: 1px solid var(--border-strong); background: var(--surface); border-radius: 4px; color: var(--amber); cursor: pointer; }
-.restrict-ic:hover, :scope:is(.restrict-ic:hover) { border-color: transparent; background: var(--amber-soft); }
+.restrict-ic, :scope:is(.restrict-ic) { display: inline-grid; place-items: center; width: 28px; height: 26px; border: 1px solid var(--border-strong); background: var(--surface); border-radius: 4px; color: var(--dash-warning-text); cursor: pointer; }
+.restrict-ic:hover, :scope:is(.restrict-ic:hover) { border-color: transparent; background: var(--dash-warning-bg); }
 .restrict-pop, :scope:is(.restrict-pop) { position: absolute; top: 34px; left: 0; z-index: 60; width: 300px; padding: 14px; display: flex; flex-direction: column; gap: 12px; }
 .backdrop, :scope:is(.backdrop) { position: fixed; inset: 0; z-index: 55; }
 .ap-h, :scope:is(.ap-h) { display: flex; align-items: center; gap: 7px; font-weight: 600; font-size: 13px; }
 /* the one-line answer sits directly under the heading, before the lists that back it up */
 /* the recipient count, on the heading */
 .ap-n, :scope:is(.ap-n) { margin-left: auto; min-width: 20px; height: 18px; padding: 0 6px; display: inline-grid; place-items: center; background: var(--inset); color: var(--ink-2); border-radius: var(--r-sm); font-size: 11px; font-weight: 600; }
-.ap-locked, :scope:is(.ap-locked) { display: flex; align-items: center; gap: 6px; margin: 0; font-size: 12px; color: var(--muted); }
-.ap-none, :scope:is(.ap-none) { margin: 0; font-size: 12px; line-height: 1.5; color: var(--muted); }
-.ap-sec label, :scope:is(.ap-sec) label { display: block; font-size: 11px; text-transform: uppercase; letter-spacing: .4px; color: var(--muted); font-weight: 600; margin-bottom: 7px; }
+.ap-locked, :scope:is(.ap-locked) { display: flex; align-items: center; gap: 6px; margin: 0; font-size: 12px; color: var(--dash-text-muted); }
+.ap-none, :scope:is(.ap-none) { margin: 0; font-size: 12px; line-height: 1.5; color: var(--dash-text-muted); }
+.ap-sec label, :scope:is(.ap-sec) label { display: block; font-size: 11px; text-transform: uppercase; letter-spacing: .4px; color: var(--dash-text-muted); font-weight: 600; margin-bottom: 7px; }
 /* Named ROWS, not chips: a person is shown the way people are shown everywhere else in
    the product — an avatar and a full name on one line. Chips wrapped mid-name and read
    as removable filters rather than as a list of who can open the board. */
@@ -70,30 +70,30 @@
 .gnav-cur, :scope:is(.gnav-cur) { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .gnav-chev, :scope:is(.gnav-chev) { flex: none; }
 .gnav-pop, :scope:is(.gnav-pop) { top: calc(100% + 6px); left: 0; width: 290px; padding: 4px 0 0; display: flex; flex-direction: column; max-height: min(440px, 70vh); }
-.gnav-search, :scope:is(.gnav-search) { display: flex; align-items: center; gap: 6px; margin: 6px 8px 2px; height: 30px; padding: 0 8px; border: 1px solid var(--border-control); border-radius: var(--r); color: var(--muted); }
+.gnav-search, :scope:is(.gnav-search) { display: flex; align-items: center; gap: 6px; margin: 6px 8px 2px; height: 30px; padding: 0 8px; border: 1px solid var(--border-control); border-radius: var(--r); color: var(--dash-text-muted); }
 .gnav-search input, :scope:is(.gnav-search) input { flex: 1; min-width: 0; border: none; outline: none; background: transparent; font-size: 13px; color: var(--ink); }
 .gnav-list, :scope:is(.gnav-list) { flex: 1; min-height: 0; overflow: auto; padding-bottom: 4px; }
 .gnav-row, :scope:is(.gnav-row) { gap: 8px; }
 .gnav-dot, :scope:is(.gnav-dot) { width: 6px; height: 6px; border-radius: 50%; flex: none; }
 .gnav-nm, :scope:is(.gnav-nm) { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.gnav-n, :scope:is(.gnav-n) { flex: none; font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.gnav-n, :scope:is(.gnav-n) { flex: none; font-size: 12px; color: var(--dash-text-muted); font-variant-numeric: tabular-nums; }
 /* the loose widgets are a section too, but not a group — set in italic-free muted ink */
 .gnav-row.ug .gnav-nm, :scope:is(.gnav-row.ug) .gnav-nm { color: var(--ink-2); }
 .gnav-row.cur, :scope:is(.gnav-row.cur) { font-weight: 600; }
-.gnav-row.cur .gnav-dot, :scope:is(.gnav-row.cur) .gnav-dot { background: var(--sel); }
+.gnav-row.cur .gnav-dot, :scope:is(.gnav-row.cur) .gnav-dot { background: var(--dash-primary-button-bg); }
 .gnav-row.cur .gnav-nm, :scope:is(.gnav-row.cur) .gnav-nm { color: var(--ink); }
 .gnav-row.cur .gnav-n, :scope:is(.gnav-row.cur) .gnav-n { color: var(--ink); font-weight: 600; }
-.gnav-none, :scope:is(.gnav-none) { padding: 10px 12px; font-size: 12px; color: var(--muted); }
+.gnav-none, :scope:is(.gnav-none) { padding: 10px 12px; font-size: 12px; color: var(--dash-text-muted); }
 .gnav-foot, :scope:is(.gnav-foot) { display: flex; align-items: center; gap: 4px; padding: 6px 8px; border-top: 1px solid var(--border-hairline); }
 .gnav-act, :scope:is(.gnav-act) { display: inline-flex; align-items: center; gap: 4px; height: 26px; padding: 0 8px; border: none; border-radius: var(--r); background: transparent; color: var(--ink-2); font-size: 12px; font-weight: 500; }
 .gnav-act:hover, :scope:is(.gnav-act:hover) { background: var(--surface-2); color: var(--ink); }
 .gnav-keys, :scope:is(.gnav-keys) { margin-left: auto; display: inline-flex; gap: 4px; }
-.gnav-keys kbd, :scope:is(.gnav-keys) kbd { font-family: inherit; font-size: 10px; color: var(--muted); border: 1px solid var(--border); border-radius: 3px; padding: 0 4px; line-height: 16px; }
+.gnav-keys kbd, :scope:is(.gnav-keys) kbd { font-family: inherit; font-size: 10px; color: var(--dash-text-muted); border: 1px solid var(--border); border-radius: 3px; padding: 0 4px; line-height: 16px; }
 .btn.ico-only, :scope:is(.btn.ico-only) { width: 38px; padding: 0; justify-content: center; }
 .btn.ico-only.on, :scope:is(.btn.ico-only.on) { background: var(--primary-soft); color: var(--primary-700); border-color: transparent; }
 .pop-wrap, :scope:is(.pop-wrap) { position: relative; }
 .editbar, :scope:is(.editbar) { display: flex; align-items: center; gap: 9px; padding: 9px 24px; background: var(--primary-softer); border-bottom: 1px solid var(--primary-soft); color: var(--primary-700); font-size: 13px; }
-.unsaved, :scope:is(.unsaved) { color: var(--amber); font-weight: 600; font-size: 12px; }
+.unsaved, :scope:is(.unsaved) { color: var(--dash-warning-text); font-weight: 600; font-size: 12px; }
 /* the canvas is white: tiles are --surface too, so the separation comes from their
    borders and shadow rather than a tinted ground */
 .bbody, :scope:is(.bbody) { flex: 1; padding: 16px 24px 28px; background: var(--surface); }
@@ -246,20 +246,20 @@
    speak one language — see WidgetEmpty.vue for why --icon-hover and not --surface-2 */
 /* the empty group's illustration (EmptyGroupArt) — painted in the chart-artwork slate */
 .ge-art, :scope:is(.ge-art) { color: var(--picker-ico); margin-bottom: 6px; }
-.ge-sub, :scope:is(.ge-sub) { margin: 0; font-size: 13px; line-height: 1.45; color: var(--muted); max-width: 320px; }
+.ge-sub, :scope:is(.ge-sub) { margin: 0; font-size: 13px; line-height: 1.45; color: var(--dash-text-muted); max-width: 320px; }
 .grp-empty .btn, :scope:is(.grp-empty) .btn { margin-top: 8px; }
 .grp-menu, :scope:is(.grp-menu) { position: fixed; z-index: 140; min-width: 188px; }
 /* arrival: the outline glows once, softly — a light slate ring and a faint halo, not the
    solid near-black it started as (that read as an error/selection, not "you are here") */
 .group.g-flash, :scope:is(.group.g-flash) { animation: dc-DashboardView-gflash 1.2s ease-out; }
 
-@media (prefers-reduced-motion: reduce) { .group.g-flash, :scope:is(.group.g-flash) { animation: none; box-shadow: 0 0 0 2px color-mix(in srgb, var(--sel) 22%, transparent); } }
+@media (prefers-reduced-motion: reduce) { .group.g-flash, :scope:is(.group.g-flash) { animation: none; box-shadow: 0 0 0 2px color-mix(in srgb, var(--dash-primary-button-bg) 22%, transparent); } }
 /* grouping-style demo switcher */
 .gstyle-bar, :scope:is(.gstyle-bar) { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding: 8px 12px; margin-bottom: 14px; background: var(--surface); border: 1px dashed var(--border-strong); border-radius: 4px; }
-.legend-bar .gsb-label em, :scope:is(.legend-bar) .gsb-label em { font-style: normal; font-weight: 500; color: var(--muted); font-size: 11px; margin-left: 4px; }
-.gsb-label, :scope:is(.gsb-label) { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; color: var(--muted); }
+.legend-bar .gsb-label em, :scope:is(.legend-bar) .gsb-label em { font-style: normal; font-weight: 500; color: var(--dash-text-muted); font-size: 11px; margin-left: 4px; }
+.gsb-label, :scope:is(.gsb-label) { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; color: var(--dash-text-muted); }
 .gsb-seg, :scope:is(.gsb-seg) { display: inline-flex; gap: 3px; background: var(--surface-2); padding: 3px; border-radius: 4px; border: 1px solid var(--border); }
-.gsb-b, :scope:is(.gsb-b) { border: none; background: transparent; padding: 5px 11px; border-radius: 4px; font-size: 13px; font-weight: 500; color: var(--muted); display: inline-flex; align-items: center; gap: 5px; }
+.gsb-b, :scope:is(.gsb-b) { border: none; background: transparent; padding: 5px 11px; border-radius: 4px; font-size: 13px; font-weight: 500; color: var(--dash-text-muted); display: inline-flex; align-items: center; gap: 5px; }
 .gsb-b:hover, :scope:is(.gsb-b:hover) { color: var(--ink); }
 .gsb-b.on, :scope:is(.gsb-b.on) { background: var(--surface); color: var(--primary-700); box-shadow: var(--sh-sm); font-weight: 600; }
 .gsb-n, :scope:is(.gsb-n) { font-size: 13px; }
@@ -285,11 +285,11 @@
 .an-spark, :scope:is(.an-spark) { flex: none; width: 32px; height: 32px; border-radius: 4px; display: grid; place-items: center; background: var(--ai-grad); color: #fff; }
 .an-txt, :scope:is(.an-txt) { flex: 1; font-size: 13px; color: var(--ink-2); line-height: 1.45; }
 .an-txt b, :scope:is(.an-txt) b { color: var(--ink); }
-.an-sub, :scope:is(.an-sub) { display: flex; align-items: center; gap: 4px; margin-top: 3px; font-size: 12px; color: var(--muted); }
+.an-sub, :scope:is(.an-sub) { display: flex; align-items: center; gap: 4px; margin-top: 3px; font-size: 12px; color: var(--dash-text-muted); }
 .an-sub .ico, :scope:is(.an-sub) .ico { color: var(--ai); }
 .an-try, :scope:is(.an-try) { flex: none; height: 32px; padding: 0 12px; border: none; border-radius: var(--r); background: var(--ai-grad); color: #fff; font-weight: 500; font-size: 13px; }
 .an-try:hover, :scope:is(.an-try:hover) { filter: brightness(1.06); }
-.an-x, :scope:is(.an-x) { flex: none; width: 28px; height: 28px; border: none; background: transparent; color: var(--muted); border-radius: 4px; display: grid; place-items: center; }
+.an-x, :scope:is(.an-x) { flex: none; width: 28px; height: 28px; border: none; background: transparent; color: var(--dash-text-muted); border-radius: 4px; display: grid; place-items: center; }
 .an-x:hover, :scope:is(.an-x:hover) { background: var(--ai-soft); color: var(--ai-ink); }
 
 /* docked assistant panel */
@@ -300,7 +300,7 @@
 .bg-toolbar, :scope:is(.bg-toolbar) { display: flex; align-items: center; justify-content: flex-end; gap: 12px; }
 /* ⑨ auto-group: segmented "Group by" control */
 .auto-seg, :scope:is(.auto-seg) { display: inline-flex; gap: 3px; background: var(--surface-2); padding: 3px; border-radius: 4px; border: 1px solid var(--border); }
-.auto-b, :scope:is(.auto-b) { border: none; background: transparent; padding: 4px 12px; border-radius: 4px; font-size: 13px; font-weight: 500; color: var(--muted); }
+.auto-b, :scope:is(.auto-b) { border: none; background: transparent; padding: 4px 12px; border-radius: 4px; font-size: 13px; font-weight: 500; color: var(--dash-text-muted); }
 .auto-b.on, :scope:is(.auto-b.on) { background: var(--surface); color: var(--primary-700); box-shadow: var(--sh-sm); font-weight: 600; }
 /* ⑧ sections / ⑨ auto: render groups as borderless headings instead of boxed containers */
 .group.as-section, :scope:is(.group.as-section) { border: none; background: transparent; padding: 0; box-shadow: none; margin-bottom: 6px; }
@@ -347,23 +347,23 @@
 /* illustration — a small cluster of the three tile types */
 /* the illustration paints in the slate the empty-group art uses (#7186A8) */
 .empty-ill, :scope:is(.empty-ill) { color: var(--picker-ico); margin-bottom: 18px; }
-.empty h3, :scope:is(.empty) h3 { margin: 0; font-size: 18px; } .empty p, :scope:is(.empty) p { margin: 0 0 6px; color: var(--muted); }
+.empty h3, :scope:is(.empty) h3 { margin: 0; font-size: 18px; } .empty p, :scope:is(.empty) p { margin: 0 0 6px; color: var(--dash-text-muted); }
 .empty p b, :scope:is(.empty) p b { color: var(--ink-2); font-weight: 600; }
 .big-cta, :scope:is(.big-cta) { height: 40px; padding: 0 20px; font-size: 14px; }
-:scope.missing { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 90px; color: var(--muted); }
+:scope.missing { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 90px; color: var(--dash-text-muted); }
 /* The Figma's near-black square that shows + and turns to ×, enlarged 32 → 42px on
    2026-09-24; the pills above scale with it (28 → 36px, 12 → 13px type, 14 → 18px glyphs) */
 .fab-wrap, :scope:is(.fab-wrap) { position: fixed; right: 26px; bottom: 26px; z-index: 40; display: flex; flex-direction: column; align-items: flex-end; gap: 16px; }
 .fab-backdrop, :scope:is(.fab-backdrop) { position: fixed; inset: 0; z-index: -1; }
-.fab, :scope:is(.fab) { position: relative; width: 42px; height: 42px; padding: 0; border-radius: 8px; border: none; background: var(--sel); color: var(--sel-ink); display: grid; place-items: center; box-shadow: 0 4px 12px rgba(7,16,31,.22); transition: background .15s, box-shadow .15s; }
-.fab:hover, :scope:is(.fab:hover) { background: var(--sel-hover); box-shadow: 0 6px 16px rgba(7,16,31,.28); }
+.fab, :scope:is(.fab) { position: relative; width: 42px; height: 42px; padding: 0; border-radius: 8px; border: none; background: var(--dash-primary-button-bg); color: var(--dash-primary-button-text); display: grid; place-items: center; box-shadow: 0 4px 12px rgba(7,16,31,.22); transition: background .15s, box-shadow .15s; }
+.fab:hover, :scope:is(.fab:hover) { background: var(--dash-primary-button-hover-bg); box-shadow: 0 6px 16px rgba(7,16,31,.28); }
 /* ③/⑩ live inside this menu — tint it AI-purple and pulse so the entry is findable */
 .fab.ai-hint, :scope:is(.fab.ai-hint) { background: var(--ai-grad); box-shadow: 0 4px 12px rgba(139,92,246,.42); animation: dc-DashboardView-fabpulse 2.2s ease-in-out infinite; }
 
 @media (prefers-reduced-motion: reduce) { .fab.ai-hint, :scope:is(.fab.ai-hint) { animation: none; } }
 /* slide-up menu above the FAB */
 .fab-menu, :scope:is(.fab-menu) { display: flex; flex-direction: column; gap: 14px; align-items: flex-end; }
-.fab-opt, :scope:is(.fab-opt) { display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 14px 0 11px; border: 1px solid var(--sel); background: var(--surface); color: var(--sel); border-radius: 8px; font-weight: 500; font-size: 13px; white-space: nowrap; box-shadow: var(--sh-sm); }
+.fab-opt, :scope:is(.fab-opt) { display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 14px 0 11px; border: 1px solid var(--dash-primary-button-bg); background: var(--surface); color: var(--dash-primary-button-bg); border-radius: 8px; font-weight: 500; font-size: 13px; white-space: nowrap; box-shadow: var(--sh-sm); }
 .fab-opt:hover, :scope:is(.fab-opt:hover) { background: var(--surface-2); }
 /* Generate With AI — the gradient edge (blue→purple→pink) and the violet label */
 .fab-opt.ai, :scope:is(.fab-opt.ai) { padding-left: 10px; border: 1px solid transparent; background: linear-gradient(var(--surface), var(--surface)) padding-box, var(--ai-grad-line) border-box; color: #7d1dfa; }
@@ -383,7 +383,7 @@
 @keyframes dc-DashboardView-cellReveal { from { opacity: 0; transform: translateY(10px) scale(.99); } to { opacity: 1; transform: none; } }
 @keyframes dc-DashboardView-gflash {
   0%   { box-shadow: 0 0 0 0 transparent; }
-  20%  { box-shadow: 0 0 0 2px color-mix(in srgb, var(--sel) 22%, transparent), 0 0 0 7px color-mix(in srgb, var(--sel) 6%, transparent); }
+  20%  { box-shadow: 0 0 0 2px color-mix(in srgb, var(--dash-primary-button-bg) 22%, transparent), 0 0 0 7px color-mix(in srgb, var(--dash-primary-button-bg) 6%, transparent); }
   100% { box-shadow: 0 0 0 0 transparent; }
 }
 @keyframes dc-DashboardView-fabpulse { 0%, 100% { box-shadow: 0 4px 12px rgba(139,92,246,.42), 0 0 0 0 rgba(139,92,246,.35); } 50% { box-shadow: 0 4px 12px rgba(139,92,246,.42), 0 0 0 9px rgba(139,92,246,0); } }
@@ -394,7 +394,7 @@
 .askai, :scope:is(.askai) { display: flex; align-items: center; gap: 6px; height: 36px; padding: 0 12px; border-radius: var(--r); border: 1.5px solid transparent; background: linear-gradient(var(--surface), var(--surface)) padding-box, var(--ai-grad-line) border-box; color: var(--ai-ink); font-weight: 500; font-size: 13px; white-space: nowrap; flex: none; }
 .askai .ico, :scope:is(.askai) .ico { color: var(--ai); }
 .askai:hover, :scope:is(.askai:hover) { background: linear-gradient(var(--ai-soft), var(--ai-soft)) padding-box, var(--ai-grad-line) border-box; }
-.ic, :scope:is(.ic) { width: 36px; height: 36px; border: none; background: transparent; color: var(--muted); border-radius: 4px; display: grid; place-items: center; flex: none; }
+.ic, :scope:is(.ic) { width: 36px; height: 36px; border: none; background: transparent; color: var(--dash-text-muted); border-radius: 4px; display: grid; place-items: center; flex: none; }
 .ic:hover, :scope:is(.ic:hover) { background: var(--surface-2); color: var(--ink); }
 /* the FAB menu's slide-up (Vue's fabpop enter transition) */
 .fab-in, :scope:is(.fab-in) { animation: dc-DashboardView-fabin .22s cubic-bezier(.2,.8,.2,1); }

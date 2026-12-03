@@ -23,6 +23,7 @@ import { PROJECT_FILTER_ATTRS, PROJECT_STATUS_OPTIONS } from './projectFilterAtt
 import { DEPLOY_STATUS_OPTIONS, PATCH_DEPLOY_FILTER_ATTRS, PATCH_FILTER_ATTRS } from './patchFilterAttrs';
 import { PACKAGE_DEPLOY_FILTER_ATTRS, REGISTRY_DEPLOY_FILTER_ATTRS } from './packageFilterAttrs';
 import { NumLink } from './NumLink';
+import { ApprovalPill } from './ApprovalPill';
 import { VM_CVE_FILTER_ATTRS, VM_ENDPOINT_FILTER_ATTRS, VM_FIX_FILTER_ATTRS, VM_EXC_FILTER_ATTRS, VM_PRIO_OPTIONS } from './vm/vmFilterAttrs';
 import { useVmEpColUi } from './vm/vmCveUi';
 import { POLICY_FILTER_ATTRS, POLICY_RESULT_OPTIONS, POLICY_STATUS_OPTIONS, POSTURE_OPTIONS, SCAN_STATUS_OPTIONS, VIZ_BENCHMARK_FILTER_ATTRS, VIZ_RESOURCE_FILTER_ATTRS, VIZ_RULE_FILTER_ATTRS } from './complianceFilterAttrs';
@@ -345,7 +346,7 @@ function MultiUserSelect({
   options,
   values,
   onChange,
-  accent = 'var(--orange-65-fill,#E67E22)',
+  accent = 'var(--avatar-requester-bg,#E67E22)',
   searchPlaceholder = 'Search users and groups...',
   children,
 }: {
@@ -2831,24 +2832,12 @@ export function TicketTable({
     if (key === 'x_approvalPill') {
       const v = String((ticket as any).x_approvalPill ?? (ticket as any).x_approvalState ?? '');
       const tone: Record<string, [string, string]> = { Approved: ['#DCFCE7', '#166534'], Pending: ['#FEF3C7', '#92400E'], 'Pending Approval': ['#FEF3C7', '#92400E'], Rejected: ['#FEE2E2', '#991B1B'], Declined: ['#FEE2E2', '#991B1B'], 'Referred Back': ['#EDE9FE', '#5B21B6'], 'Not Approved': ['#F1F5F9', '#475569'], Anyone: ['#EFF6FF', '#1E40AF'] };
-      const [bg, fg] = tone[v] ?? ['#F1F5F9', '#475569'];
-      return (
-        <td className="overflow-hidden px-4 py-3 whitespace-nowrap">
-          {v ? <span className="inline-flex items-center rounded-md px-2.5 py-1 text-[12px] font-medium leading-4" style={{ backgroundColor: bg, color: fg }}>{v}</span> : <span className="text-[12px] text-[color:var(--input-placeholder-color,#B6C0CC)]">—</span>}
-        </td>
-      );
+      void tone;
+      return <td className="overflow-hidden px-4 py-3 whitespace-nowrap"><ApprovalPill value={v} /></td>;
     }
     if (key === 'x_approvalState') {
       const v = String((ticket as any).x_approvalState ?? '');
-      const dot = APPROVAL_STATE_OPTIONS.find((o) => o.label === v)?.color ?? '#94A3B8';
-      return (
-        <td className="overflow-hidden px-4 py-3 whitespace-nowrap">
-          <span className="flex min-w-0 items-center gap-2">
-            <span className="size-2 flex-shrink-0 rounded-full" style={{ backgroundColor: dot }} />
-            <span className="truncate text-[12px] text-[color:var(--detail-text-secondary,#4A5568)]">{v || '—'}</span>
-          </span>
-        </td>
-      );
+      return <td className="overflow-hidden px-4 py-3 whitespace-nowrap"><ApprovalPill value={v} /></td>;
     }
     /* Software Type is editable in the grid — the same Asset Type treatment the hardware
        register has, icon and all, because reclassifying a discovered app as Managed is
@@ -2857,14 +2846,7 @@ export function TicketTable({
        published article is the row's most important fact and a grey dot would bury it. */
     if (key === 'x_approvalStatus') {
       const v = (ticket as any).x_approvalStatus as string | undefined;
-      const tone =
-        v === 'Approved' ? 'text-[color:var(--detail-tag-success-text,#15803D)]' : v === 'Rejected' ? 'text-[color:var(--detail-tag-danger-text,#B42318)]'
-          : v === 'Pending Approval' || v === 'Not Approved' ? 'text-[color:var(--detail-tag-warning-text,#B45309)]' : 'text-[color:var(--detail-text-secondary,#64748B)]';
-      return (
-        <td className="overflow-hidden px-4 py-3 whitespace-nowrap">
-          <span className={`truncate text-[12px] ${tone}`}>{v || '—'}</span>
-        </td>
-      );
+      return <td className="overflow-hidden px-4 py-3 whitespace-nowrap"><ApprovalPill value={v} /></td>;
     }
     /* Per-row actions. FIVE actions is too many icons to park in every row, so the two a
        reader reaches for — change the report, schedule its delivery — stay inline and the
@@ -3228,7 +3210,7 @@ export function TicketTable({
             <span className="h-1.5 w-full max-w-[104px] flex-shrink overflow-hidden rounded-full bg-[color:var(--detail-segment-active-bg,#EEF2F6)]">
               <span
                 className="block h-full rounded-full"
-                style={{ width: `${pct}%`, backgroundColor: done ? 'var(--green-50,#22C55E)' : 'var(--blue-50-fill,#3D8BD0)' }}
+                style={{ width: `${pct}%`, backgroundColor: done ? 'var(--green-50,#22C55E)' : 'var(--chart-blue,#3D8BD0)' }}
               />
             </span>
             <span className={`flex-shrink-0 text-[12px] tabular-nums ${done ? 'font-medium text-[color:var(--detail-tag-success-text,#15803D)]' : 'text-[color:var(--detail-text,#364658)]'}`}>
@@ -3485,9 +3467,7 @@ export function TicketTable({
     if (key === 'x_approval' && moduleCols === 'vm-cve') {
       const v = String((ticket as any).x_approval ?? '');
       return (
-        <td className="overflow-hidden px-4 py-3 whitespace-nowrap">
-          <span className="inline-flex items-center gap-1.5 text-[12px] text-[color:var(--detail-text,#364658)]"><span className="size-2 rounded-full" style={{ backgroundColor: v === 'Declined' ? 'var(--red-60,#DC2626)' : 'var(--green-50,#22C55E)' }} />{v || '—'}</span>
-        </td>
+        <td className="overflow-hidden px-4 py-3 whitespace-nowrap"><ApprovalPill value={v} /></td>
       );
     }
     if (key === 'x_impacted' && onRowAction && moduleCols === 'vm-cve') {
@@ -4008,7 +3988,7 @@ export function TicketTable({
           return (
               <td className="overflow-hidden px-4 py-3 text-[12px] text-[color:var(--detail-text,#364658)] whitespace-nowrap">
                 <span className="flex min-w-0 items-center gap-2">
-                  <span className="flex h-5 w-5 flex-shrink-0 items-center justify-center rounded bg-[color:var(--orange-65-fill,#E67E22)] text-[9px] font-medium text-[color:var(--on-fill,#fff)]">
+                  <span className="flex h-5 w-5 flex-shrink-0 items-center justify-center rounded bg-[color:var(--avatar-requester-bg,#E67E22)] text-[9px] font-medium text-[color:var(--on-fill,#fff)]">
                     {requesterAvatar(ticket.requester).initials}
                   </span>
                   <span className="truncate">{ticket.requester}</span>
@@ -4019,7 +3999,7 @@ export function TicketTable({
               <td className="px-2 py-0 text-[12px] text-[color:var(--detail-text,#364658)] whitespace-nowrap">
                 <InlineSelect
                   user
-                  accent="var(--orange-65-fill,#E67E22)"
+                  accent="var(--avatar-requester-bg,#E67E22)"
                   showUnassigned={false}
                   searchPlaceholder="Search requesters..."
                   options={REQUESTER_OPTIONS}
@@ -4027,7 +4007,7 @@ export function TicketTable({
                   onPick={(label) => onUpdateTicket?.(ticket.id, { requester: label })}
                 >
                   <span className="flex min-w-0 items-center gap-2">
-                    <span className="flex h-5 w-5 flex-shrink-0 items-center justify-center rounded bg-[color:var(--orange-65-fill,#E67E22)] text-[9px] font-medium text-[color:var(--on-fill,#fff)]">
+                    <span className="flex h-5 w-5 flex-shrink-0 items-center justify-center rounded bg-[color:var(--avatar-requester-bg,#E67E22)] text-[9px] font-medium text-[color:var(--on-fill,#fff)]">
                       {requesterAvatar(ticket.requester).initials}
                     </span>
                     <span className="truncate text-[12px] text-[color:var(--detail-text,#364658)]">{ticket.requester}</span>
@@ -4354,6 +4334,7 @@ export function TicketTable({
       default: {
         // Optional catalog columns — plain text, dashes dimmed.
         const v = extraValue(key, ticket);
+        if (key === 'approvalStatus') return <td className="overflow-hidden px-4 py-3 whitespace-nowrap"><ApprovalPill value={v} /></td>;
         return (
           <td className="overflow-hidden truncate whitespace-nowrap px-4 py-3 text-[12px]">
             <span className={v === '---' ? 'text-[color:var(--input-placeholder-color,#B6C2D1)]' : 'text-[color:var(--detail-text-secondary,#4A5568)]'}>{v}</span>
@@ -4438,7 +4419,7 @@ export function TicketTable({
       return <span className={`inline-flex items-center gap-1.5 ${text}`}><span className="size-2 rounded-full" style={{ backgroundColor: priorityColor(value) }} />{label}</span>;
     }
     if (colKey === 'assignee' || colKey === 'requester' || colKey === 'closedBy' || colKey === 'resolvedBy' || colKey === 'lastUpdatedBy' || colKey === 'createdByUser') {
-      const accent = colKey === 'requester' ? 'var(--orange-65-fill,#E67E22)' : 'var(--avatar-technician-bg,#3D8BD0)';
+      const accent = colKey === 'requester' ? 'var(--avatar-requester-bg,#E67E22)' : 'var(--avatar-technician-bg,#3D8BD0)';
       return (
         <span className={`inline-flex items-center gap-1.5 ${text}`}>
           <span className="flex h-5 w-5 flex-shrink-0 items-center justify-center rounded text-[9px] font-medium text-[color:var(--on-fill,#fff)]" style={{ backgroundColor: accent }}>
@@ -4663,7 +4644,7 @@ export function TicketTable({
        and keyboard focus still win — they are about what you are doing now. */
     const unreadColor = ticket.unread
       ? !ticket.lastMsg?.from || ticket.lastMsg.from === ticket.requester
-        ? 'var(--orange-65-fill,#E67E22)'
+        ? 'var(--avatar-requester-bg,#E67E22)'
         : 'var(--avatar-technician-bg,#3D8BD0)'
       : null;
     const tinted = !!unreadColor && !picked && !kbFocus;
@@ -4686,7 +4667,7 @@ export function TicketTable({
                 {!!ticket.unread && (() => {
                   const from = ticket.lastMsg?.from;
                   const fromRequester = !from || from === ticket.requester;
-                  const color = fromRequester ? 'var(--orange-65-fill,#E67E22)' : 'var(--avatar-technician-bg,#3D8BD0)';
+                  const color = fromRequester ? 'var(--avatar-requester-bg,#E67E22)' : 'var(--avatar-technician-bg,#3D8BD0)';
                   return (
                     <Tooltip delayDuration={200}>
                       <TooltipTrigger asChild>
@@ -5401,7 +5382,7 @@ export function TicketPeekCard({
         ) : (
           <>
         <div className="mt-3 flex items-center gap-2">
-          <span className="flex size-5 flex-shrink-0 items-center justify-center rounded bg-[color:var(--orange-65-fill,#E67E22)] text-[9px] font-semibold text-[color:var(--on-fill,#fff)]">{requesterAvatar(t.requester).initials || '–'}</span>
+          <span className="flex size-5 flex-shrink-0 items-center justify-center rounded bg-[color:var(--avatar-requester-bg,#E67E22)] text-[9px] font-semibold text-[color:var(--on-fill,#fff)]">{requesterAvatar(t.requester).initials || '–'}</span>
           <span className="text-[12px] font-semibold text-[color:var(--detail-text,#364658)]">{t.requester || 'Unknown requester'}</span>
           <span className="min-w-0 truncate text-[12px] text-[color:var(--detail-text-secondary,#6b7280)]">
             Created at {createdStr} ({daysAgo} days ago) via <span className="font-medium text-[color:var(--detail-text,#364658)]">Email</span>

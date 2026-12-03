@@ -376,7 +376,7 @@ function AddCisDrawer({ isOpen, onClose, seats, onAdd }: { isOpen: boolean; onCl
         </div>
         <div className="min-h-0 flex-1 overflow-y-auto px-5 py-4">
           {over && (
-            <div className="mb-3 rounded border border-[color:var(--red-10,#FEE4E2)] bg-[color:var(--detail-surface,#FFFBFA)] px-3 py-2 text-[13px] text-[color:var(--detail-tag-danger-text,#DC2626)]">
+            <div className="mb-3 rounded border border-[color:var(--red-05,#FEE4E2)] bg-[color:var(--detail-surface,#FFFBFA)] px-3 py-2 text-[13px] text-[color:var(--detail-tag-danger-text,#DC2626)]">
               {picked.length} selected but only {seats} seat{seats === 1 ? '' : 's'} available — remove some, or free seats first.
             </div>
           )}

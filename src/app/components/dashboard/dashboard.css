@@ -10,11 +10,11 @@
 @import './dashboard.base.css';
 
 .dash-root {
-  /* --sel was the prototype's near-black "selected / primary". Here it is the product blue, which
+  /* --dash-primary-button-bg was the prototype's near-black "selected / primary". Here it is the product blue, which
      also makes a selected tile edge and a chosen chart type read in the product's colour. */
-  --sel: #3d8bd0;
-  --sel-hover: #2f7ab8;
-  --sel-ink: #ffffff;
+  --dash-primary-button-bg: #3d8bd0;
+  --dash-primary-button-hover-bg: #2f7ab8;
+  --dash-primary-button-text: #ffffff;
   font-family: var(--font);
   background: var(--bg);
   color: var(--ink);
@@ -39,9 +39,9 @@
  *   Text/Heading #E3E8F2 · Text/Para #CAD3E2 · Text/Subdued #8E9FBC
  * Light mode is untouched — it stays the product's own colours (Zeni: dark only). */
 .dash-root[data-theme='dark'] {
-  --sel: #3d8bd0;
-  --sel-hover: #5a9fdc;
-  --sel-ink: #ffffff;
+  --dash-primary-button-bg: #3d8bd0;
+  --dash-primary-button-hover-bg: #5a9fdc;
+  --dash-primary-button-text: #ffffff;
 
   --surface: #07101f;
   --sidebar: #07101f;
@@ -69,7 +69,7 @@
   --ink: #cad3e2;
   --ink-2: #8e9fbc;
   --ink-3: #6a7fa0;
-  --muted: #7186a8;
+  --dash-text-muted: #7186a8;
   --neutral: #7186a8;
   --muted-2: #6a7fa0;
   --placeholder: #6a7fa0;

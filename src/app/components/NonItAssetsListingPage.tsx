@@ -153,7 +153,7 @@ const buildDashboard = (tickets: Ticket[]): DashConfig => {
   });
   return {
     tiles: [
-      { icon: Boxes, color: 'var(--blue-50,#3D8BD0)', label: 'Total assets', value: t.length, sub: 'in the register' },
+      { icon: Boxes, color: 'var(--chart-blue,#3D8BD0)', label: 'Total assets', value: t.length, sub: 'in the register' },
       {
         icon: CheckCircle2, color: 'var(--green-50,#22C55E)', label: 'In Use', value: n((x) => x.status === 'In Use'),
         sub: 'allocated and working', filter: ruleIs('status', 'In Use'), hint: 'Show assets in use',

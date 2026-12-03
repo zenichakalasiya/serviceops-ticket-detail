@@ -1,3 +1,4 @@
+import { avatarFill } from './appTheme';
 import { useMemo, useState } from 'react';
 import { toast } from 'sonner';
 import { ChevronDown, ExternalLink, Pin, Plus, RefreshCw, Search, Star, Upload, User, X, ListFilter } from 'lucide-react';
@@ -321,7 +322,7 @@ export function AdminUserSurveyModule() {
                 <td className="whitespace-nowrap px-4 py-3">
                   {s.owner ? (
                     <span className="inline-flex max-w-[180px] items-center gap-2 text-[13px] text-[color:var(--detail-text,#364658)]">
-                      <span className="flex size-6 flex-shrink-0 items-center justify-center rounded-full text-[10px] font-semibold text-[color:var(--on-fill,#fff)]" style={{ backgroundColor: toneFor(s.owner) }}>{initials(s.owner)}</span>
+                      <span className="flex size-6 flex-shrink-0 items-center justify-center rounded-full text-[10px] font-semibold text-[color:var(--on-fill,#fff)]" style={{ ...avatarFill(toneFor(s.owner))}}>{initials(s.owner)}</span>
                       <span className="truncate">{s.owner}</span>
                     </span>
                   ) : (

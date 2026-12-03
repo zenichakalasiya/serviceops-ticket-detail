@@ -190,7 +190,7 @@ const buildDashboard = (tickets: Ticket[]): DashConfig => {
   });
   return {
     tiles: [
-      { icon: AppWindow, color: 'var(--blue-50,#3D8BD0)', label: 'Total software', value: t.length, sub: 'in the catalog' },
+      { icon: AppWindow, color: 'var(--chart-blue,#3D8BD0)', label: 'Total software', value: t.length, sub: 'in the catalog' },
       {
         icon: ShieldCheck, color: 'var(--green-50,#22C55E)', label: 'Managed', value: n((x) => x.origin !== 'Agent Scan'),
         sub: 'under IT control', filter: ruleIs('origin', 'Purchased'), hint: 'Show managed software',

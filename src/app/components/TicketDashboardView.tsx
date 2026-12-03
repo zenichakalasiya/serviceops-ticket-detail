@@ -511,7 +511,7 @@ export function TicketDashboardView({
   const deptTop = deptRows.slice(0, DEPT_TOP);
   const deptRest = deptRows.slice(DEPT_TOP);
   const deptChart = [
-    ...deptTop.map((d) => ({ ...d, name: d.label, color: 'var(--blue-50,#3D8BD0)' })),
+    ...deptTop.map((d) => ({ ...d, name: d.label, color: 'var(--chart-blue,#3D8BD0)' })),
     ...(deptRest.length
       ? [
           {
@@ -677,7 +677,7 @@ export function TicketDashboardView({
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-6">
         <Tile
           icon={Inbox}
-          color="var(--blue-50,#3D8BD0)"
+          color="var(--chart-blue,#3D8BD0)"
           label={`Open ${ns}`}
           value={open.length}
           sub={`${total} total`}
@@ -731,7 +731,7 @@ export function TicketDashboardView({
         {mine ? (
           <Tile
             icon={MessageSquare}
-            color="var(--blue-50,#3D8BD0)"
+            color="var(--chart-blue,#3D8BD0)"
             label="Unread replies"
             value={unreadTotal}
             sub={unreadTotal === 0 ? 'all caught up' : `across ${unread.length} ${unread.length === 1 ? noun : ns}`}
@@ -874,9 +874,9 @@ export function TicketDashboardView({
                 label={name}
                 value={v.open}
                 max={maxTech}
-                color={v.breached ? 'var(--red-60,#EF4444)' : 'var(--blue-50,#3D8BD0)'}
+                color={v.breached ? 'var(--red-60,#EF4444)' : 'var(--chart-blue,#3D8BD0)'}
                 lead={
-                  <span className="flex size-5 flex-shrink-0 items-center justify-center rounded bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] text-[9px] font-semibold text-[color:var(--on-fill,#fff)]">
+                  <span className="flex size-5 flex-shrink-0 items-center justify-center rounded bg-[color:var(--avatar-technician-bg,#3D8BD0)] text-[9px] font-semibold text-[color:var(--on-fill,#fff)]">
                     {initialsOf(name)}
                   </span>
                 }
@@ -1037,7 +1037,7 @@ export function TicketDashboardView({
           <div className="flex flex-shrink-0 items-center gap-3">
             <span className="hidden items-center gap-3 text-[11px] text-[color:var(--detail-text-secondary,#64748B)] sm:flex">
               <span className="inline-flex items-center gap-1.5">
-                <span className="size-2 rounded-full bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)]" />
+                <span className="size-2 rounded-full bg-[color:var(--avatar-technician-bg,#3D8BD0)]" />
                 Received
               </span>
               <span className="inline-flex items-center gap-1.5">
@@ -1080,7 +1080,7 @@ export function TicketDashboardView({
                 tickLine={false}
               />
               <RTooltip cursor={{ fill: '#F8FAFC' }} content={<ChartTip />} />
-              <Bar dataKey="created" name="Received" fill="var(--blue-50,#3D8BD0)" radius={[4, 4, 0, 0]} barSize={22} />
+              <Bar dataKey="created" name="Received" fill="var(--chart-blue,#3D8BD0)" radius={[4, 4, 0, 0]} barSize={22} />
               <Area
                 type="monotone"
                 dataKey="closed"
@@ -1168,7 +1168,7 @@ export function TicketDashboardView({
                                avatar with nobody's initials in it. */
                             <span className="size-5 flex-shrink-0 rounded-full border-2 border-dashed border-[color:var(--border-color-hover,#9CA3AF)]" />
                           ) : (
-                            <span className="flex size-5 flex-shrink-0 items-center justify-center rounded bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] text-[9px] font-semibold text-[color:var(--on-fill,#fff)]">
+                            <span className="flex size-5 flex-shrink-0 items-center justify-center rounded bg-[color:var(--avatar-technician-bg,#3D8BD0)] text-[9px] font-semibold text-[color:var(--on-fill,#fff)]">
                               {t.assignedTo.initials}
                             </span>
                           )}
@@ -1237,7 +1237,7 @@ export function TicketDashboardView({
                     className={onDrillDown ? 'cursor-pointer' : ''}
                   >
                     {deptChart.map((d) => (
-                      <Cell key={d.label} fill={(d as any).other ? '#CBD5E1' : 'var(--blue-50,#3D8BD0)'} />
+                      <Cell key={d.label} fill={(d as any).other ? '#CBD5E1' : 'var(--chart-blue,#3D8BD0)'} />
                     ))}
                     <LabelList
                       dataKey="value"
@@ -1264,7 +1264,7 @@ export function TicketDashboardView({
                   max={maxRequester}
                   color="var(--orange-50,#E67E22)"
                   lead={
-                    <span className="flex size-5 flex-shrink-0 items-center justify-center rounded bg-[color:var(--orange-50,#E67E22)] text-[9px] font-semibold text-[color:var(--on-fill,#fff)]">
+                    <span className="flex size-5 flex-shrink-0 items-center justify-center rounded bg-[color:var(--avatar-requester-bg,#E67E22)] text-[9px] font-semibold text-[color:var(--on-fill,#fff)]">
                       {initialsOf(name)}
                     </span>
                   }

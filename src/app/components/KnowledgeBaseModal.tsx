@@ -1,3 +1,4 @@
+import { avatarFill } from './appTheme';
 import { useState } from 'react';
 import { X, Search, BookOpen } from 'lucide-react';
 import { Pagination } from './Pagination';
@@ -120,7 +121,7 @@ export function KnowledgeBaseModal({ isOpen, onClose }: KnowledgeBaseModalProps)
                   <div className="text-[11px] text-[color:var(--detail-accent,#3D8BD0)] mt-1">{a.date}</div>
                 </div>
                 <div className="w-[200px] flex-shrink-0 flex items-center gap-2">
-                  <span className="size-6 rounded flex items-center justify-center text-[color:var(--on-fill,#fff)] text-[10px] font-semibold flex-shrink-0" style={{ backgroundColor: a.authorColor }}>{initials(a.author)}</span>
+                  <span className="size-6 rounded flex items-center justify-center text-[color:var(--on-fill,#fff)] text-[10px] font-semibold flex-shrink-0" style={{ ...avatarFill(a.authorColor)}}>{initials(a.author)}</span>
                   <span className="text-[13px] text-[color:var(--detail-text,#364658)] truncate">{a.author}</span>
                 </div>
                 <div className="w-[120px] flex-shrink-0">

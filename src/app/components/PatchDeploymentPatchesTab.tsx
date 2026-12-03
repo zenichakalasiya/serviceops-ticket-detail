@@ -1,3 +1,4 @@
+import { ApprovalPill } from './ApprovalPill';
 import { useState } from 'react';
 import { Search, X } from 'lucide-react';
 import type { PatchInstallation, InstallationStatus } from './PatchComputersTab';
@@ -132,10 +133,7 @@ export function PatchDeploymentPatchesTab() {
                   </span>
                 </td>
                 <td className="px-4 py-3 whitespace-nowrap text-[12px]">
-                  <span className="inline-flex items-center gap-1.5 text-[color:var(--detail-text,#364658)]">
-                    <span className="size-2 flex-shrink-0 rounded-full" style={{ backgroundColor: p.approvalStatus === 'Approved' ? 'var(--green-60,#22A06B)' : 'var(--yellow-60,#F59E0B)' }} />
-                    {p.approvalStatus}
-                  </span>
+                  <ApprovalPill value={p.approvalStatus} />
                 </td>
                 <td className="px-4 py-3 whitespace-nowrap text-[12px] text-[color:var(--detail-text,#364658)]">[{p.application}]</td>
                 <td className="px-4 py-3 whitespace-nowrap text-[12px] text-[color:var(--detail-text,#364658)]"><span className="block max-w-[170px] truncate" title={p.releaseDate}>{p.releaseDate}</span></td>

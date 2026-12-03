@@ -153,7 +153,7 @@ const buildDashboard = (rows: Ticket[]): DashConfig => {
 
   const policyRows = [...new Set(rows.map((t) => String((t as any).x_policy)))]
     .map((label) => ({
-      label, value: by((t) => (t as any).x_policy === label), color: 'var(--blue-50,#3D8BD0)',
+      label, value: by((t) => (t as any).x_policy === label), color: 'var(--chart-blue,#3D8BD0)',
       filter: [{ field: 'x_policy', condition: 'is' as const, values: [label] }],
     }))
     .sort((a, b) => b.value - a.value);

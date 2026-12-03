@@ -14,7 +14,7 @@
    is open, so it is the one that should be the quietest. */
 .aw, :scope:is(.aw) { width: 640px; max-width: 96vw; height: 100%; background: var(--surface); box-shadow: var(--sh-lg); display: flex; flex-direction: column; overflow: hidden; animation: dc-AddWidgetModal-slideIn .22s cubic-bezier(.2,.8,.2,1); }
 
-.ic, :scope:is(.ic) { width: 34px; height: 32px; border: none; background: transparent; color: var(--muted); border-radius: 4px; display: grid; place-items: center; }
+.ic, :scope:is(.ic) { width: 34px; height: 32px; border: none; background: transparent; color: var(--dash-text-muted); border-radius: 4px; display: grid; place-items: center; }
 .ic:hover, :scope:is(.ic:hover) { background: var(--surface-2); color: var(--ink); }
 /* five labels are wider than the drawer, so the strip scrolls sideways rather than
    clipping the last tab — same treatment as the dashboard listing's tabs */
@@ -31,13 +31,13 @@
 .aw-tabs, :scope:is(.aw-tabs) { display: flex; padding: 4px 16px 12px; border-bottom: 1px solid var(--border); overflow-x: auto; overflow-y: hidden; scrollbar-width: none; -ms-overflow-style: none; }
 .aw-tabs .pill-track, :scope:is(.aw-tabs) .pill-track { flex: none; }
 .aw-tabs::-webkit-scrollbar, :scope:is(.aw-tabs)::-webkit-scrollbar { display: none; }
-.awt-count, :scope:is(.awt-count) { font-size: 11px; font-weight: 700; background: var(--red-soft); color: var(--red); border-radius: 999px; padding: 0 6px; }
+.awt-count, :scope:is(.awt-count) { font-size: 11px; font-weight: 700; background: var(--dash-danger-bg); color: var(--dash-danger-text); border-radius: 999px; padding: 0 6px; }
 /* More air above the search box than below it: it needs to read as its own band under
    the tab strip's border, while the type pills right below already carry their own
    12px top padding — stacking two generous gaps there would double the space the two
    controls need to read as adjacent, not separate. */
 .aw-search, :scope:is(.aw-search) { padding: 18px 16px 4px; }
-.srch-x, :scope:is(.srch-x) { width: 20px; height: 20px; border: none; background: transparent; color: var(--muted); border-radius: 4px; display: grid; place-items: center; flex: none; }
+.srch-x, :scope:is(.srch-x) { width: 20px; height: 20px; border: none; background: transparent; color: var(--dash-text-muted); border-radius: 4px; display: grid; place-items: center; flex: none; }
 .srch-x:hover, :scope:is(.srch-x:hover) { background: var(--surface-2); color: var(--ink); }
 .srch, :scope:is(.srch) { display: flex; align-items: center; gap: 8px; background: var(--surface); border: 1px solid var(--border-control); border-radius: var(--r); padding: 0 11px; height: 36px; flex: 1; }
 .srch input, :scope:is(.srch) input { border: none; outline: none; background: transparent; width: 100%; font-size: 13px; }
@@ -68,7 +68,7 @@
 .type-tabs .pill-track button[aria-pressed="true"] .ttab-c, :scope:is(.type-tabs) .pill-track button[aria-pressed="true"] .ttab-c { background: var(--primary); color: #fff; padding: 2px 3px; }
 .aw-body, :scope:is(.aw-body) { flex: 1; overflow: auto; padding: 16px; }
 .cat, :scope:is(.cat) { margin-bottom: 18px; }
-.cat-h, :scope:is(.cat-h) { font-size: 13px; color: var(--muted); font-weight: 500; margin: 6px 0 10px; }
+.cat-h, :scope:is(.cat-h) { font-size: 13px; color: var(--dash-text-muted); font-weight: 500; margin: 6px 0 10px; }
 /* fixed-width cards (see .tc) — as many per row as the drawer fits, no stretching */
 .cards, :scope:is(.cards) { display: grid; grid-template-columns: repeat(auto-fill, 114px); gap: 12px; }
 /* §9.2 clickable / module card. Three things follow from that section:
@@ -78,7 +78,7 @@
      one clickable card in the app still wearing a control's corner;
    · hover is a primary border plus the guide's lift shadow, not a colour wash. The
      wash tinted the whole card blue and the icon lost its own contrast against it.
-   The icon keeps --muted at rest and takes the primary on hover, per §5. */
+   The icon keeps --dash-text-muted at rest and takes the primary on hover, per §5. */
 /* White card, hairline border, on the sunken ground. The fill and the ground were the
    other way round — a tinted card on a near-white panel — which gave the grid very little
    separation, since the two surfaces were four steps apart. A white card against
@@ -114,7 +114,7 @@
    it is decoration and can sit back at --picker-ico */
 .tc-label, :scope:is(.tc-label) { font-size: 13px; font-weight: 500; color: var(--ink); }
 
-.res-h, :scope:is(.res-h) { font-size: 13px; color: var(--muted); margin: 0 0 12px; }
+.res-h, :scope:is(.res-h) { font-size: 13px; color: var(--dash-text-muted); margin: 0 0 12px; }
 .lst, :scope:is(.lst) { display: flex; flex-direction: column; gap: 12px; }
 /* A row is two lines now (title + description), so it is a card-sized object rather than
    a line of text — hence the white surface and the hairline, matching the type cards on
@@ -145,10 +145,10 @@
 .lt-name, :scope:is(.lt-name) { flex: 0 1 auto; min-width: 0; }
 /* the description, one line and clipped. It is context, not content — a wrapping
    description would make rows of different heights out of a list you scan by rhythm. */
-.lt-desc, :scope:is(.lt-desc) { font-size: 12px; color: var(--muted); margin-top: 1px; line-height: 1.45; }
+.lt-desc, :scope:is(.lt-desc) { font-size: 12px; color: var(--dash-text-muted); margin-top: 1px; line-height: 1.45; }
 .row-tag, :scope:is(.row-tag) { flex: none; font-size: 11px; font-weight: 500; border-radius: var(--r-sm); padding: 1px 6px; white-space: nowrap; }
 /* A minimal chip: the badge radius (--r-sm, 2px per the guide), the quiet fill, no border. */
-.row-tag.mod, :scope:is(.row-tag.mod) { background: var(--surface-2); color: var(--muted); border-radius: var(--r-sm); }
+.row-tag.mod, :scope:is(.row-tag.mod) { background: var(--surface-2); color: var(--dash-text-muted); border-radius: var(--r-sm); }
 /* the row tooltip and its arrow were deleted here — see the note by TYPE_LABEL */
 /* surface, padding and colour come from .tt now — only the placement is local */
 
@@ -179,8 +179,8 @@
    step to read as a control on it. */
 .la, :scope:is(.la) { width: 28px; height: 28px; border: none; background: var(--surface-2); color: var(--ink-2); border-radius: var(--r); display: grid; place-items: center; transition: background .12s, color .12s; }
 .la:hover, :scope:is(.la:hover) { color: var(--primary-700); background: var(--primary-softer); }
-.la.del, :scope:is(.la.del) { color: var(--red); }
-.la.del:hover, :scope:is(.la.del:hover) { color: var(--red); background: var(--red-soft); }
+.la.del, :scope:is(.la.del) { color: var(--dash-danger-text); }
+.la.del:hover, :scope:is(.la.del:hover) { color: var(--dash-danger-text); background: var(--dash-danger-bg); }
 /* Add is the one action this whole list exists for, so it reads primary at rest rather
    than only on hover like Duplicate/Edit — and it sits first, leftmost of the group. */
 .la-add, :scope:is(.la-add) { color: var(--primary-700); background: var(--primary-softer); }
@@ -188,20 +188,20 @@
 /* The "already added" mark replaces the whole action group for a placed row. It is static
    (no button, no hover state) and stays visible via `.lt-acts.always` — the old ticked
    checkbox's job, now done without a checkbox. */
-.la-added, :scope:is(.la-added) { width: 28px; height: 28px; background: var(--green-soft); color: var(--green); border-radius: var(--r); display: grid; place-items: center; }
+.la-added, :scope:is(.la-added) { width: 28px; height: 28px; background: var(--dash-success-bg); color: var(--dash-success-text); border-radius: var(--r); display: grid; place-items: center; }
 /* delete confirmation modal */
 .cf-overlay, :scope:is(.cf-overlay) { position: fixed; inset: 0; background: rgba(20,21,38,.5); backdrop-filter: blur(2px); z-index: 130; display: grid; place-items: center; padding: 24px; }
 .cf, :scope:is(.cf) { width: min(400px, 92vw); background: var(--surface); border-radius: var(--r-xl); box-shadow: var(--sh-lg); padding: 24px; text-align: center; }
-.cf-ico, :scope:is(.cf-ico) { width: 48px; height: 48px; border-radius: 50%; background: var(--red-soft); color: var(--red); display: grid; place-items: center; margin: 0 auto 14px; }
+.cf-ico, :scope:is(.cf-ico) { width: 48px; height: 48px; border-radius: 50%; background: var(--dash-danger-bg); color: var(--dash-danger-text); display: grid; place-items: center; margin: 0 auto 14px; }
 .cf h4, :scope:is(.cf) h4 { margin: 0 0 6px; font-size: 16px; }
-.cf p, :scope:is(.cf) p { margin: 0 0 18px; font-size: 13px; color: var(--muted); line-height: 1.5; }
+.cf p, :scope:is(.cf) p { margin: 0 0 18px; font-size: 13px; color: var(--dash-text-muted); line-height: 1.5; }
 .cf-btns, :scope:is(.cf-btns) { display: flex; justify-content: center; gap: 10px; }
-.cf-del, :scope:is(.cf-del) { background: var(--red); border-color: var(--red); color: #fff; }
+.cf-del, :scope:is(.cf-del) { background: var(--dash-danger-text); border-color: var(--dash-danger-text); color: #fff; }
 .cf-del:hover, :scope:is(.cf-del:hover) { background: #c73f34; border-color: #c73f34; }
 .fbtns, :scope:is(.fbtns) { display: flex; gap: 10px; }
 .none, :scope:is(.none) { display: flex; flex-direction: column; align-items: center; gap: 6px; color: var(--muted-2); padding: 54px 20px; text-align: center; }
 .none-t, :scope:is(.none-t) { margin: 4px 0 0; font-size: 14px; font-weight: 600; color: var(--ink-2); }
-.none-h, :scope:is(.none-h) { font-size: 13px; color: var(--muted); max-width: 300px; }
+.none-h, :scope:is(.none-h) { font-size: 13px; color: var(--dash-text-muted); max-width: 300px; }
 .ellip, :scope:is(.ellip) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 }
 @keyframes dc-AddWidgetModal-slideIn { from { transform: translateX(30px); opacity: .4; } to { transform: translateX(0); opacity: 1; } }

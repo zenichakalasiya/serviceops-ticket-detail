@@ -83,7 +83,7 @@ export const TASK_CUSTOM_FORM_FIELDS: TaskCustomField[] = [
   // --- Ownership ---
   { label: 'Reporting Manager', value: 'Rakesh Rathod', group: 'Ownership' },
   { label: 'Technician Group', value: 'End User Computing', color: 'var(--blue-40,#3D8BD0)', group: 'Ownership' },
-  { label: 'Cost Center', value: 'CC-1001', color: 'var(--blue-50,#3D8BD0)', group: 'Ownership' },
+  { label: 'Cost Center', value: 'CC-1001', color: 'var(--chart-blue,#3D8BD0)', group: 'Ownership' },
 
   // --- Verification ---
   { label: 'Verification Method', value: 'Peer review', group: 'Verification' },

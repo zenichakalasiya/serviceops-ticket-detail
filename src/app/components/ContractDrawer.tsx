@@ -11,6 +11,7 @@
  * but it does not affect functionality. Utilities have been extracted to TicketDrawerUtils.tsx
  * to help reduce the file size where possible.
  */
+import { avatarFill } from './appTheme';
 import { X, ChevronLeft, ChevronRight, Star, Share2, Eye, EyeOff, MoreHorizontal, MoreVertical, Paperclip, Clock, Search, Filter, ArrowUpDown, Reply, Forward, Sparkles, MessageSquare, StickyNote, ChevronDown, ChevronUp, CheckCircle, Mail, XCircle, Maximize2, RefreshCw, TextCursorInput, Minimize2, Wand2, Briefcase, Heart, Zap, SmilePlus, Image, Link2, Smile, Type, Bold, Italic, Underline, List, ListOrdered, Heading1, Heading2, Heading3, AlignLeft, AlignCenter, AlignRight, AlignJustify, Code, Video, User, FileText, Download, Trash2, Tag, Folder, Activity, Lightbulb, Pin as PinIcon, PinOff, Plus, Minus, Check, Play, Pause, Square, Link, Ticket as TicketIcon, Lock, Stethoscope, Edit, CheckSquare, Info, HardDrive, Monitor, Cpu, MemoryStick, Network, CircuitBoard, Keyboard, Mouse, Usb, Disc, Columns3, Package, MapPin, Settings2, Barcode, QrCode, Printer, Copy, LayoutGrid, List as ListIcon, Unlink, Laptop, Gauge, AppWindow, ShieldCheck, Bell, CircleDollarSign, ShoppingCart } from 'lucide-react';
 import { AiSparkle } from './AiSparkle';
 import { FileTypeBadge } from './DescriptionAttachments';
@@ -822,7 +823,7 @@ onStackMinimizedChange,
   // Get badge colors based on selected priority
   const getPriorityBadgeColors = () => {
     const priorityColorMap: Record<string, { bg: string; border: string; barColor: string; text: string }> = {
-      'Urgent': { bg: 'var(--detail-tag-danger-bg,#FEF2F2)', border: 'var(--red-10,#FEE2E2)', barColor: 'rgb(239, 68, 68)', text: 'var(--detail-tag-danger-text,#DC2626)' },
+      'Urgent': { bg: 'var(--detail-tag-danger-bg,#FEF2F2)', border: 'var(--red-05,#FEE2E2)', barColor: 'rgb(239, 68, 68)', text: 'var(--detail-tag-danger-text,#DC2626)' },
       'High': { bg: 'var(--detail-tag-warning-bg,#FFFBEB)', border: 'var(--orange-30,#FED7AA)', barColor: 'rgb(245, 158, 11)', text: 'var(--detail-tag-warning-text,#D97706)' },
       'Medium': { bg: 'var(--detail-pill-bg,#EFF8FF)', border: 'var(--cyan-30,#B2DDFF)', barColor: 'rgb(61, 139, 208)', text: 'var(--detail-accent,#175CD3)' },
       'Low': { bg: 'var(--detail-tag-success-bg,#ECFDF5)', border: 'var(--green-20,#A7F3D0)', barColor: 'rgb(16, 185, 129)', text: 'var(--detail-tag-success-text,#059669)' },
@@ -2042,7 +2043,7 @@ onStackMinimizedChange,
                   </TooltipTrigger>
                   <TooltipContent side="bottom">
                     <div className="flex items-center gap-2">
-                      <span className="size-6 rounded flex items-center justify-center text-[color:var(--on-fill,#fff)] text-[10px] font-semibold flex-shrink-0" style={{ backgroundColor: creator.color }}>{creator.initials}</span>
+                      <span className="size-6 rounded flex items-center justify-center text-[color:var(--on-fill,#fff)] text-[10px] font-semibold flex-shrink-0" style={{ ...avatarFill(creator.color)}}>{creator.initials}</span>
                       <div className="leading-tight">
                         <div className="text-[10px] text-[color:var(--on-fill,#fff)]/60">Created by</div>
                         <div className="text-[12px] font-medium text-[color:var(--on-fill,#fff)]">{creator.name}</div>
@@ -2079,7 +2080,7 @@ onStackMinimizedChange,
               items.push({ key: 'owner', tip: `Owner: ${owner.name}`, node: (
                 <span className="inline-flex items-center gap-1.5 min-w-0">
                             <span className="text-[11px] text-[color:var(--detail-text-muted,#7B8FA5)] flex-shrink-0">Owner</span>
-                  <span className="size-4 rounded flex items-center justify-center text-[color:var(--on-fill,#fff)] text-[8px] font-semibold flex-shrink-0" style={{ backgroundColor: owner.color }}>{owner.initials}</span>
+                  <span className="size-4 rounded flex items-center justify-center text-[color:var(--on-fill,#fff)] text-[8px] font-semibold flex-shrink-0" style={{ ...avatarFill(owner.color)}}>{owner.initials}</span>
                   <span className="text-[12px] font-medium text-[color:var(--detail-text,#364658)] truncate max-w-[140px]">{owner.name}</span>
                 </span>
               ) });
@@ -2154,7 +2155,7 @@ onStackMinimizedChange,
                               <button onClick={() => setShowReminderTechDropdown((v) => !v)} className="w-full h-[36px] flex items-center justify-between rounded-md border border-[color:var(--default-button-border,#DFE5ED)] px-3 text-[13px] text-[color:var(--default-button-text,#364658)] hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)]">
                                 {sel ? (
                                   <span className="flex items-center gap-2 min-w-0">
-                                    <span className="size-5 rounded flex items-center justify-center text-[10px] font-semibold text-[color:var(--on-fill,#fff)] flex-shrink-0" style={{ backgroundColor: sel.color }}>{sel.initials}</span>
+                                    <span className="size-5 rounded flex items-center justify-center text-[10px] font-semibold text-[color:var(--on-fill,#fff)] flex-shrink-0" style={{ ...avatarFill(sel.color)}}>{sel.initials}</span>
                                     <span className="truncate">{sel.name}</span>
                                   </span>
                                 ) : <span className="text-[color:var(--detail-text-faint,#9CA3AF)]">Select</span>}
@@ -2181,7 +2182,7 @@ onStackMinimizedChange,
                                 {TECHNICIAN_OPTIONS.filter((o) => o.name.toLowerCase().includes(reminderTechSearch.toLowerCase())).map((o) => (
                                   <button key={o.name} onClick={() => { setReminderTechnician(o.name); setShowReminderTechDropdown(false); setReminderTechSearch(''); }} className="w-full flex items-center justify-between px-3 py-2 hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] text-left transition-colors">
                                     <span className="flex items-center gap-2.5 min-w-0">
-                                      <span className="size-6 rounded flex items-center justify-center text-[10px] font-semibold text-[color:var(--on-fill,#fff)] flex-shrink-0" style={{ backgroundColor: o.color }}>{o.initials}</span>
+                                      <span className="size-6 rounded flex items-center justify-center text-[10px] font-semibold text-[color:var(--on-fill,#fff)] flex-shrink-0" style={{ ...avatarFill(o.color)}}>{o.initials}</span>
                                       <span className="text-[13px] text-[color:var(--detail-text,#364658)] truncate">{o.name}</span>
                                     </span>
                                     <span className="flex items-center gap-2 flex-shrink-0">
@@ -2463,7 +2464,7 @@ onStackMinimizedChange,
                           <>
                             <div 
                               className="flex h-4 w-4 items-center justify-center rounded text-[9px] font-medium text-[color:var(--on-fill,#fff)]"
-                              style={{ backgroundColor: assigneeOptions.find(o => o.label === selectedAssignee)?.color || 'var(--primary-button-bg,#3D8BD0)' }}
+                              style={{ ...avatarFill(assigneeOptions.find(o => o.label === selectedAssignee)?.color || '#3D8BD0') }}
                             >
                               {assigneeOptions.find(o => o.label === selectedAssignee)?.initials || 'NA'}
                             </div>
@@ -2950,7 +2951,7 @@ onStackMinimizedChange,
                       return { value: String(days), unit: 'days', color, days };
                     })();
                     return [
-                    { label: 'Contract Type', value: activeContract?.contractType ?? '---', sub: 'Contract type', color: 'var(--blue-50,#3D8BD0)', icon: FileText },
+                    { label: 'Contract Type', value: activeContract?.contractType ?? '---', sub: 'Contract type', color: 'var(--chart-blue,#3D8BD0)', icon: FileText },
                     { label: 'Cost', value: activeContract?.cost ?? '---', sub: 'Total cost', color: 'var(--green-60,#22A06B)', icon: CircleDollarSign },
                     { label: 'Vendor', value: activeContract?.vendor ?? '---', sub: 'Supplier', color: 'var(--purple-60,#8B5CF6)', icon: Briefcase, isText: true },
                     { label: 'Contract Expires', value: expCard.value, unit: expCard.unit, sub: 'Until expiry', color: expCard.color, icon: Clock,
@@ -2998,7 +2999,7 @@ onStackMinimizedChange,
                                         <button key={r.id} onClick={() => onOpenRelation?.({ ticketId: r.id, subject: r.subject, type: (l === 'Incident' ? 'Request' : String(l)), status: r.status, priority: r.priority, assignedTo: { name: r.assignee } })} className="w-full text-left px-3 py-2 border-t border-[color:var(--detail-border-soft,#F0F2F5)] first:border-t-0 hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] transition-colors cursor-pointer">
                                           <div className="flex items-center gap-2 min-w-0">
                                             <span className="rounded bg-[color:var(--detail-pill-bg,#e8f4fd)] px-1.5 py-0.5 text-[11px] font-semibold text-[color:var(--detail-accent,#3D8BD0)] flex-shrink-0">{r.id}</span>
-                                            <span className="text-[12px] font-medium text-[color:var(--detail-text,#364658)] truncate flex-1 hover:text-[color:var(--blue-50,#3D8BD0)]">{r.subject}</span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" className="text-[color:var(--detail-text-faint,#9CA3AF)] flex-shrink-0"><path d="M7 17L17 7M17 7H8M17 7V16" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg>
+                                            <span className="text-[12px] font-medium text-[color:var(--detail-text,#364658)] truncate flex-1 hover:text-[color:var(--chart-blue,#3D8BD0)]">{r.subject}</span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" className="text-[color:var(--detail-text-faint,#9CA3AF)] flex-shrink-0"><path d="M7 17L17 7M17 7H8M17 7V16" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg>
                                           </div>
                                           <div className="flex items-center gap-3 mt-1.5 text-[11px] text-[color:var(--detail-text-muted,#7B8FA5)]">
                                             <span className="inline-flex items-center gap-1"><User size={11} />{r.assignee}</span>
@@ -3405,7 +3406,7 @@ onStackMinimizedChange,
                             {section.addable && (
                               <button
                                 title={`Add ${section.label}`}
-                                className="size-8 rounded bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] text-[color:var(--on-fill,#fff)] flex items-center justify-center hover:bg-[color:var(--primary-button-hover-bg,#2F7AB8)] hover:[--on-fill:var(--primary-button-text,#fff)] transition-colors"
+                                className="size-8 rounded bg-[color:var(--avatar-technician-bg,#3D8BD0)] text-[color:var(--on-fill,#fff)] flex items-center justify-center hover:bg-[color:var(--primary-button-hover-bg,#2F7AB8)] hover:[--on-fill:var(--primary-button-text,#fff)] transition-colors"
                               >
                                 <Plus size={16} />
                               </button>
@@ -3519,7 +3520,7 @@ onStackMinimizedChange,
                             <td className="px-4 py-3 whitespace-nowrap">
                               <span className="inline-flex items-center gap-2">
                                 {r.managedBy.initials ? (
-                                  <span className="flex h-6 w-6 items-center justify-center rounded text-[10px] font-medium text-[color:var(--on-fill,#fff)]" style={{ backgroundColor: r.managedBy.color }}>{r.managedBy.initials}</span>
+                                  <span className="flex h-6 w-6 items-center justify-center rounded text-[10px] font-medium text-[color:var(--on-fill,#fff)]" style={{ ...avatarFill(r.managedBy.color)}}>{r.managedBy.initials}</span>
                                 ) : (
                                   <span className="flex h-6 w-6 items-center justify-center rounded bg-[color:var(--detail-segment-active-bg,#F1F5F9)] text-[color:var(--detail-text-faint,#9CA3AF)]"><User size={13} /></span>
                                 )}
@@ -3586,7 +3587,7 @@ onStackMinimizedChange,
                             <td className="px-4 py-3 whitespace-nowrap text-[color:var(--detail-text,#364658)]">{r.group}</td>
                             <td className="px-4 py-3 whitespace-nowrap">
                               <span className="inline-flex items-center gap-2">
-                                <span className="flex h-6 w-6 items-center justify-center rounded text-[10px] font-medium text-[color:var(--on-fill,#fff)]" style={{ backgroundColor: r.managedBy.color }}>{r.managedBy.initials}</span>
+                                <span className="flex h-6 w-6 items-center justify-center rounded text-[10px] font-medium text-[color:var(--on-fill,#fff)]" style={{ ...avatarFill(r.managedBy.color)}}>{r.managedBy.initials}</span>
                                 <span className="text-[color:var(--detail-text,#364658)]">{r.managedBy.name}</span>
                               </span>
                             </td>
@@ -3792,7 +3793,7 @@ onStackMinimizedChange,
 
                       <button
                         title="Add Software"
-                        className="size-8 flex-shrink-0 rounded bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] text-[color:var(--on-fill,#fff)] flex items-center justify-center hover:bg-[color:var(--primary-button-hover-bg,#2F7AB8)] hover:[--on-fill:var(--primary-button-text,#fff)] transition-colors"
+                        className="size-8 flex-shrink-0 rounded bg-[color:var(--avatar-technician-bg,#3D8BD0)] text-[color:var(--on-fill,#fff)] flex items-center justify-center hover:bg-[color:var(--primary-button-hover-bg,#2F7AB8)] hover:[--on-fill:var(--primary-button-text,#fff)] transition-colors"
                       >
                         <Plus size={16} />
                       </button>
@@ -3890,7 +3891,7 @@ onStackMinimizedChange,
                       title="Add Baseline"
                       disabled={baselines.length >= 1}
                       onClick={() => { setSelectedBaselineId(null); setBaselineSearch(''); setShowAddBaseline(true); }}
-                      className="size-8 flex-shrink-0 rounded bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] text-[color:var(--on-fill,#fff)] flex items-center justify-center hover:bg-[color:var(--primary-button-hover-bg,#2F7AB8)] hover:[--on-fill:var(--primary-button-text,#fff)] transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                      className="size-8 flex-shrink-0 rounded bg-[color:var(--avatar-technician-bg,#3D8BD0)] text-[color:var(--on-fill,#fff)] flex items-center justify-center hover:bg-[color:var(--primary-button-hover-bg,#2F7AB8)] hover:[--on-fill:var(--primary-button-text,#fff)] transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                     >
                       <Plus size={16} />
                     </button>
@@ -4003,7 +4004,7 @@ onStackMinimizedChange,
                       return (
                         <div key={n.label} className="absolute z-10" style={{ left: `${n.x}%`, top: `${n.y}%`, transform: 'translate(-50%,-50%)' }}>
                           <div className="flex items-center gap-2 px-3 py-2 rounded-lg bg-[color:var(--page-background-color,#fff)] border border-[color:var(--detail-border,#E5E7EB)] shadow-sm max-w-[180px]">
-                            <span className="flex size-6 items-center justify-center rounded-md text-[color:var(--on-fill,#fff)] flex-shrink-0" style={{ backgroundColor: m.color }}>{m.icon}</span>
+                            <span className="flex size-6 items-center justify-center rounded-md text-[color:var(--on-fill,#fff)] flex-shrink-0" style={{ ...avatarFill(m.color) }}>{m.icon}</span>
                             <span className="text-[12px] font-medium text-[color:var(--detail-text,#364658)] truncate">{n.label}</span>
                           </div>
                         </div>
@@ -4129,10 +4130,10 @@ onStackMinimizedChange,
                           <text x={padL + plotW / 2} y={H - 6} textAnchor="middle" fontSize="10" fill="#7B8FA5">Months in service</text>
                           <text x={16} y={padT + plotH / 2} textAnchor="middle" fontSize="10" fill="#7B8FA5" transform={`rotate(-90 16 ${padT + plotH / 2})`}>Book Value (ATS)</text>
                           {/* Series */}
-                          <polygon points={areaPts} fill="var(--blue-50,#3D8BD0)" opacity={0.08} />
-                          <polyline points={linePts} fill="none" stroke="var(--blue-50,#3D8BD0)" strokeWidth={2} />
+                          <polygon points={areaPts} fill="var(--chart-blue,#3D8BD0)" opacity={0.08} />
+                          <polyline points={linePts} fill="none" stroke="var(--chart-blue,#3D8BD0)" strokeWidth={2} />
                           {configured && (
-                            <circle cx={px((elapsed / lifeMonths) * 12)} cy={py(currentBV)} r={4} fill="var(--blue-50,#3D8BD0)" stroke="#fff" strokeWidth={2} />
+                            <circle cx={px((elapsed / lifeMonths) * 12)} cy={py(currentBV)} r={4} fill="var(--chart-blue,#3D8BD0)" stroke="#fff" strokeWidth={2} />
                           )}
                         </svg>
                         <div className="flex flex-wrap gap-2 mt-3">
@@ -4443,7 +4444,7 @@ onStackMinimizedChange,
                               <td className="px-3 py-3 whitespace-nowrap text-[color:var(--detail-text,#364658)] max-w-[160px] truncate">{b.desc}</td>
                               <td className="px-3 py-3 whitespace-nowrap">
                                 <span className="inline-flex items-center gap-2">
-                                  <span className="flex size-5 items-center justify-center rounded-sm text-[9px] font-semibold text-[color:var(--on-fill,#fff)]" style={{ backgroundColor: b.color }}>{b.initials}</span>
+                                  <span className="flex size-5 items-center justify-center rounded-sm text-[9px] font-semibold text-[color:var(--on-fill,#fff)]" style={{ ...avatarFill(b.color)}}>{b.initials}</span>
                                   <span className="text-[color:var(--detail-text,#364658)] max-w-[120px] truncate">{b.by}</span>
                                 </span>
                               </td>
@@ -4567,13 +4568,13 @@ onStackMinimizedChange,
                     >
                       {/* Overlapping Profile Icons */}
                       <div className="flex -space-x-2">
-                        <div className="size-5 rounded bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] flex items-center justify-center text-[color:var(--on-fill,#fff)] text-[10px] font-semibold border-2 border-[color:var(--page-background-color,#fff)]">
+                        <div className="size-5 rounded bg-[color:var(--avatar-technician-bg,#3D8BD0)] flex items-center justify-center text-[color:var(--on-fill,#fff)] text-[10px] font-semibold border-2 border-[color:var(--page-background-color,#fff)]">
                           SA
                         </div>
-                        <div className="size-5 rounded bg-[color:var(--green-50,#10B981)] flex items-center justify-center text-[color:var(--on-fill,#fff)] text-[10px] font-semibold border-2 border-[color:var(--page-background-color,#fff)]">
+                        <div className="size-5 rounded bg-[color:var(--avatar-technician-bg,#10B981)] flex items-center justify-center text-[color:var(--on-fill,#fff)] text-[10px] font-semibold border-2 border-[color:var(--page-background-color,#fff)]">
                           AD
                         </div>
-                        <div className="size-5 rounded bg-[color:var(--yellow-60-fill,#F59E0B)] flex items-center justify-center text-[color:var(--on-fill,#fff)] text-[10px] font-semibold border-2 border-[color:var(--page-background-color,#fff)]">
+                        <div className="size-5 rounded bg-[color:var(--avatar-technician-bg,#F59E0B)] flex items-center justify-center text-[color:var(--on-fill,#fff)] text-[10px] font-semibold border-2 border-[color:var(--page-background-color,#fff)]">
                           MP
                         </div>
                       </div>
@@ -4597,7 +4598,7 @@ onStackMinimizedChange,
                     {/* Comment */}
                     <div className="flex gap-3 group relative">
                   <div className="flex flex-col items-center">
-                    <div className="size-[24px] rounded bg-[color:var(--yellow-60-fill,#fbbf24)] flex items-center justify-center text-[color:var(--on-fill,#fff)] text-xs font-semibold flex-shrink-0">
+                    <div className="size-[24px] rounded bg-[color:var(--avatar-technician-bg,#fbbf24)] flex items-center justify-center text-[color:var(--on-fill,#fff)] text-xs font-semibold flex-shrink-0">
                       MT
                     </div>
                   </div>
@@ -4647,7 +4648,7 @@ onStackMinimizedChange,
                 ) : (
                 <div className="flex gap-3 group relative">
                   <div className="flex flex-col items-center">
-                    <div className="size-[24px] rounded bg-[color:var(--orange-50,#E67E22)] flex items-center justify-center text-[color:var(--on-fill,#fff)] text-xs font-semibold flex-shrink-0">
+                    <div className="size-[24px] rounded bg-[color:var(--avatar-requester-bg,#E67E22)] flex items-center justify-center text-[color:var(--on-fill,#fff)] text-xs font-semibold flex-shrink-0">
                       AD
                     </div>
                   </div>
@@ -4825,7 +4826,7 @@ onStackMinimizedChange,
                 ) : (
                   <div className="flex gap-3 group relative">
                     <div className="flex flex-col items-center">
-                      <div className="size-[24px] rounded bg-[color:var(--orange-50,#E67E22)] flex items-center justify-center text-[color:var(--on-fill,#fff)] text-xs font-semibold flex-shrink-0">
+                      <div className="size-[24px] rounded bg-[color:var(--avatar-requester-bg,#E67E22)] flex items-center justify-center text-[color:var(--on-fill,#fff)] text-xs font-semibold flex-shrink-0">
                         AD
                       </div>
                     </div>
@@ -4939,7 +4940,7 @@ onStackMinimizedChange,
                 {/* Arnav Desai Note */}
                 <div className="flex gap-3 group relative">
                   <div className="flex flex-col items-center">
-                    <div className="size-[24px] rounded bg-[color:var(--orange-50,#E67E22)] flex items-center justify-center text-[color:var(--on-fill,#fff)] text-xs font-semibold flex-shrink-0">
+                    <div className="size-[24px] rounded bg-[color:var(--avatar-requester-bg,#E67E22)] flex items-center justify-center text-[color:var(--on-fill,#fff)] text-xs font-semibold flex-shrink-0">
                       AD
                     </div>
                   </div>
@@ -5016,7 +5017,7 @@ onStackMinimizedChange,
                 ) : (
                 <div className="flex gap-3 group relative">
                   <div className="flex flex-col items-center">
-                    <div className="size-[24px] rounded bg-[color:var(--orange-50,#E67E22)] flex items-center justify-center text-[color:var(--on-fill,#fff)] text-xs font-semibold flex-shrink-0">AD</div>
+                    <div className="size-[24px] rounded bg-[color:var(--avatar-requester-bg,#E67E22)] flex items-center justify-center text-[color:var(--on-fill,#fff)] text-xs font-semibold flex-shrink-0">AD</div>
                   </div>
                   <div className="flex-1 pb-6">
                     <div className="flex items-center gap-2">
@@ -5088,7 +5089,7 @@ onStackMinimizedChange,
                     <div className="flex flex-col items-center">
                       <div 
                         className="size-[24px] rounded flex items-center justify-center text-[color:var(--on-fill,#fff)] text-xs font-semibold flex-shrink-0"
-                        style={{ backgroundColor: conversation.authorColor }}
+                        style={{ ...avatarFill(conversation.authorColor) }}
                       >
                         {conversation.authorInitials}
                       </div>
@@ -6289,7 +6290,7 @@ onStackMinimizedChange,
                                 {group.items.map((e, index, arr) => (
                                   <div key={index} className="relative flex gap-3 py-3.5 px-2 -mx-2 rounded-lg hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] transition-colors">
                                     {index !== arr.length - 1 && <div className="absolute left-[22px] top-[44px] bottom-[-2px] w-px bg-[color:var(--detail-segment-active-bg,#EEF1F5)]" />}
-                                    <div className="size-[26px] rounded-[6px] flex items-center justify-center text-[10px] font-semibold text-[color:var(--on-fill,#fff)] flex-shrink-0 relative z-10" style={{ backgroundColor: e.color }}>{e.initials}</div>
+                                    <div className="size-[26px] rounded-[6px] flex items-center justify-center text-[10px] font-semibold text-[color:var(--on-fill,#fff)] flex-shrink-0 relative z-10" style={{ ...avatarFill(e.color)}}>{e.initials}</div>
                                     <div className="flex-1 min-w-0">
                                       <div className="flex items-center gap-2 flex-wrap">
                                         <span className="text-[13px] font-semibold text-[color:var(--detail-text,#364658)]">{e.user}</span>
@@ -7292,7 +7293,7 @@ onStackMinimizedChange,
                     style={{ borderRadius: '4px' }}
                   >
                     <div className="flex flex-col items-center">
-                    <div className="size-[24px] rounded bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] flex items-center justify-center text-[color:var(--on-fill,#fff)] text-xs font-semibold flex-shrink-0">SJ</div>
+                    <div className="size-[24px] rounded bg-[color:var(--avatar-technician-bg,#3D8BD0)] flex items-center justify-center text-[color:var(--on-fill,#fff)] text-xs font-semibold flex-shrink-0">SJ</div>
                   </div>
                   </button>
 

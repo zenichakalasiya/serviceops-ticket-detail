@@ -1,3 +1,4 @@
+import { ApprovalPill } from './ApprovalPill';
 import { useState, useEffect } from 'react';
 import type { Dispatch, SetStateAction } from 'react';
 import { Search, X, Trash2, Download, RotateCcw, EyeOff, FileDown, ChevronDown, Check, Layers } from 'lucide-react';
@@ -323,10 +324,7 @@ export function EndpointPatchesTab({ patches, setPatches }: EndpointPatchesTabPr
                   </span>
                 </td>
                 <td className="px-4 py-3 whitespace-nowrap text-[12px]">
-                  <span className="inline-flex items-center gap-1.5" style={{ color: APPROVAL_COLORS[p.approvalStatus].text }}>
-                    <span className="size-2 rounded-full flex-shrink-0" style={{ backgroundColor: APPROVAL_COLORS[p.approvalStatus].dot }} />
-                    {p.approvalStatus}
-                  </span>
+                  <ApprovalPill value={p.approvalStatus} />
                 </td>
                 <td className="px-4 py-3 whitespace-nowrap text-[12px] text-[color:var(--detail-text,#364658)]">{p.application ?? <Dash />}</td>
                 <td className="px-4 py-3 whitespace-nowrap text-[12px] text-[color:var(--detail-text,#364658)]">{p.releaseDate}</td>

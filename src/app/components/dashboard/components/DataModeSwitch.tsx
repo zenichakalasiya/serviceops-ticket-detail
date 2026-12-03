@@ -6,7 +6,7 @@
  * Two replacements, both the user's picks, switchable from the builder's demo pill:
  *
  *   A · cards  — two option cards, icon + title + one line saying what you'll get. The
- *                chosen card is edged in --sel with a check.
+ *                chosen card is edged in --dash-primary-button-bg with a check.
  *   D · banner — the mode as a STATE: a tinted strip naming the mode you are in and what
  *                it means for the fields below, with one action to switch.
  *   pill       — the product's segmented track (`.pill-track`, the same control as the

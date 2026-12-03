@@ -143,7 +143,7 @@ const buildDashboard = (rows: Ticket[]): DashConfig => {
     .filter((s) => s.value > 0);
 
   const osRows = [...new Set(rows.map((t) => String((t as any).x_osFamily)))]
-    .map((label) => ({ label, value: by((t) => (t as any).x_osFamily === label), color: 'var(--blue-50,#3D8BD0)' }))
+    .map((label) => ({ label, value: by((t) => (t as any).x_osFamily === label), color: 'var(--chart-blue,#3D8BD0)' }))
     .sort((a, b) => b.value - a.value);
 
   const officeRows = [...new Set(rows.map((t) => String((t as any).x_office)).filter(Boolean))]
@@ -157,7 +157,7 @@ const buildDashboard = (rows: Ticket[]): DashConfig => {
   const reboot = by((t) => (t as any).x_reboot === 'Yes');
   return {
     tiles: [
-      { icon: Monitor, color: 'var(--blue-50,#3D8BD0)', label: 'Managed endpoints', value: rows.length, sub: 'in the fleet' },
+      { icon: Monitor, color: 'var(--chart-blue,#3D8BD0)', label: 'Managed endpoints', value: rows.length, sub: 'in the fleet' },
       { icon: WifiOff, color: 'var(--orange-80,#B45309)', label: 'Agents offline', value: rows.length - online, sub: 'not reporting', filter: [{ field: 'x_agent', condition: 'is', values: ['Offline'] }] },
       { icon: AlertTriangle, color: 'var(--red-60,#DC2626)', label: 'Health warnings', value: by((t) => healthOf(t) === 'Warning' || healthOf(t) === 'Critical'), sub: 'warning or critical', filter: [{ field: 'x_health', condition: 'is', values: ['Warning', 'Critical'] }] },
       { icon: RefreshCw, color: 'var(--orange-65,#F97316)', label: 'Reboot required', value: reboot, sub: 'patching unfinished', filter: [{ field: 'x_reboot', condition: 'is', values: ['Yes'] }] },

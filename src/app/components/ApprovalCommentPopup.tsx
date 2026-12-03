@@ -1,3 +1,4 @@
+import { avatarFill } from './appTheme';
 import { X, Lock, ChevronDown, RefreshCw, TextCursorInput, Minimize2, Wand2, ChevronRight, Briefcase, Heart, Zap, FileText, SmilePlus, MessageSquare, Search, ArrowUpDown } from 'lucide-react';
 import { AiSparkle } from './AiSparkle';
 import { EditorQuickActions, EditorFormattingRow, EditorSendActions } from './EditorToolbar';
@@ -152,7 +153,7 @@ export function ApprovalCommentPopup({ isOpen, onClose, approvalId, approvalSubj
             <div className="space-y-5">
               {visibleComments.map((c) => (
                 <div key={c.id} className="flex gap-3">
-                  <div className="size-[26px] rounded flex items-center justify-center text-[color:var(--on-fill,#fff)] text-xs font-semibold flex-shrink-0" style={{ backgroundColor: c.color }}>
+                  <div className="size-[26px] rounded flex items-center justify-center text-[color:var(--on-fill,#fff)] text-xs font-semibold flex-shrink-0" style={{ ...avatarFill(c.color) }}>
                     {c.initials}
                   </div>
                   <div className="flex-1 min-w-0">

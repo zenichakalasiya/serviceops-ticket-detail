@@ -206,7 +206,7 @@ function PillRow({ activeIndex, sub, compact }: VariantProps) {
         if (done) {
           return (
             <StageTip key={stage.key} done={done} date={stage.date}>
-              <span className={`inline-flex items-center gap-1.5 rounded-full bg-[color:var(--detail-tag-success-bg,#E6F6EF)] text-[color:var(--detail-tag-success-text,#1F8A5B)] border border-[color:var(--green-10,#BFE6D2)] cursor-default ${compact ? 'px-2.5 py-1 text-[11px]' : 'px-3 py-1.5 text-[12px]'} font-medium`}>
+              <span className={`inline-flex items-center gap-1.5 rounded-full bg-[color:var(--detail-tag-success-bg,#E6F6EF)] text-[color:var(--detail-tag-success-text,#1F8A5B)] border border-[color:var(--green-05,#BFE6D2)] cursor-default ${compact ? 'px-2.5 py-1 text-[11px]' : 'px-3 py-1.5 text-[12px]'} font-medium`}>
                 <Check style={{ width: iconPx, height: iconPx }} />
                 <span>{stage.label}</span>
               </span>

@@ -784,7 +784,7 @@ onStackActiveGroupChange,
   // Get badge colors based on selected priority
   const getPriorityBadgeColors = () => {
     const priorityColorMap: Record<string, { bg: string; border: string; barColor: string; text: string }> = {
-      'Urgent': { bg: 'var(--detail-tag-danger-bg,#FEF2F2)', border: 'var(--red-10,#FEE2E2)', barColor: 'rgb(239, 68, 68)', text: 'var(--detail-tag-danger-text,#DC2626)' },
+      'Urgent': { bg: 'var(--detail-tag-danger-bg,#FEF2F2)', border: 'var(--red-05,#FEE2E2)', barColor: 'rgb(239, 68, 68)', text: 'var(--detail-tag-danger-text,#DC2626)' },
       'High': { bg: 'var(--detail-tag-warning-bg,#FFFBEB)', border: 'var(--orange-30,#FED7AA)', barColor: 'rgb(245, 158, 11)', text: 'var(--detail-tag-warning-text,#D97706)' },
       'Medium': { bg: 'var(--detail-pill-bg,#EFF8FF)', border: 'var(--cyan-30,#B2DDFF)', barColor: 'rgb(61, 139, 208)', text: 'var(--detail-accent,#175CD3)' },
       'Low': { bg: 'var(--detail-tag-success-bg,#ECFDF5)', border: 'var(--green-20,#A7F3D0)', barColor: 'rgb(16, 185, 129)', text: 'var(--detail-tag-success-text,#059669)' },
@@ -2542,7 +2542,7 @@ onStackActiveGroupChange,
                           <>
                             <div 
                               className="flex h-4 w-4 items-center justify-center rounded text-[9px] font-medium text-[color:var(--on-fill,#fff)]"
-                              style={{ backgroundColor: assigneeOptions.find(o => o.label === selectedAssignee)?.color || 'var(--primary-button-bg,#3D8BD0)' }}
+                              style={{ ...avatarFill(assigneeOptions.find(o => o.label === selectedAssignee)?.color || '#3D8BD0') }}
                             >
                               {assigneeOptions.find(o => o.label === selectedAssignee)?.initials || 'NA'}
                             </div>
@@ -2652,7 +2652,7 @@ onStackActiveGroupChange,
             {/* Description Section with Requester Info */}
             <div className="px-6 py-4 bg-[color:var(--page-background-color,#fff)]">
               <div className="flex items-start gap-3">
-                <div className="flex h-6 w-6 items-center justify-center rounded bg-[color:var(--orange-50,#E67E22)] text-[12px] font-medium text-[color:var(--on-fill,#fff)]">
+                <div className="flex h-6 w-6 items-center justify-center rounded bg-[color:var(--avatar-requester-bg,#E67E22)] text-[12px] font-medium text-[color:var(--on-fill,#fff)]">
                   {activeTicket?.id === 'INC-35' ? 'AD' : activeTicket.requester.split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase()}
                 </div>
                 <div className="flex-1">
@@ -3339,13 +3339,13 @@ onStackActiveGroupChange,
                     >
                       {/* Overlapping Profile Icons */}
                       <div className="flex -space-x-2">
-                        <div className="size-5 rounded bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] flex items-center justify-center text-[color:var(--on-fill,#fff)] text-[10px] font-semibold border-2 border-[color:var(--page-background-color,#fff)]">
+                        <div className="size-5 rounded bg-[color:var(--avatar-technician-bg,#3D8BD0)] flex items-center justify-center text-[color:var(--on-fill,#fff)] text-[10px] font-semibold border-2 border-[color:var(--page-background-color,#fff)]">
                           SA
                         </div>
-                        <div className="size-5 rounded bg-[color:var(--green-50,#10B981)] flex items-center justify-center text-[color:var(--on-fill,#fff)] text-[10px] font-semibold border-2 border-[color:var(--page-background-color,#fff)]">
+                        <div className="size-5 rounded bg-[color:var(--avatar-technician-bg,#10B981)] flex items-center justify-center text-[color:var(--on-fill,#fff)] text-[10px] font-semibold border-2 border-[color:var(--page-background-color,#fff)]">
                           AD
                         </div>
-                        <div className="size-5 rounded bg-[color:var(--yellow-60-fill,#F59E0B)] flex items-center justify-center text-[color:var(--on-fill,#fff)] text-[10px] font-semibold border-2 border-[color:var(--page-background-color,#fff)]">
+                        <div className="size-5 rounded bg-[color:var(--avatar-technician-bg,#F59E0B)] flex items-center justify-center text-[color:var(--on-fill,#fff)] text-[10px] font-semibold border-2 border-[color:var(--page-background-color,#fff)]">
                           MP
                         </div>
                       </div>
@@ -3370,7 +3370,7 @@ onStackActiveGroupChange,
                     {activeConversationTab !== 'requester' && (
                     <div className="flex gap-3 group relative">
                   <div className="flex flex-col items-center">
-                    <div className="size-[24px] rounded bg-[color:var(--yellow-60-fill,#fbbf24)] flex items-center justify-center text-[color:var(--on-fill,#fff)] text-xs font-semibold flex-shrink-0">
+                    <div className="size-[24px] rounded bg-[color:var(--avatar-technician-bg,#fbbf24)] flex items-center justify-center text-[color:var(--on-fill,#fff)] text-xs font-semibold flex-shrink-0">
                       MT
                     </div>
                   </div>
@@ -3421,7 +3421,7 @@ onStackActiveGroupChange,
                 ) : (
                 <div className="flex gap-3 group relative">
                   <div className="flex flex-col items-center">
-                    <div className="size-[24px] rounded bg-[color:var(--orange-50,#E67E22)] flex items-center justify-center text-[color:var(--on-fill,#fff)] text-xs font-semibold flex-shrink-0">
+                    <div className="size-[24px] rounded bg-[color:var(--avatar-requester-bg,#E67E22)] flex items-center justify-center text-[color:var(--on-fill,#fff)] text-xs font-semibold flex-shrink-0">
                       AD
                     </div>
                   </div>
@@ -3599,7 +3599,7 @@ onStackActiveGroupChange,
                 ) : (
                   <div className="flex gap-3 group relative">
                     <div className="flex flex-col items-center">
-                      <div className="size-[24px] rounded bg-[color:var(--orange-50,#E67E22)] flex items-center justify-center text-[color:var(--on-fill,#fff)] text-xs font-semibold flex-shrink-0">
+                      <div className="size-[24px] rounded bg-[color:var(--avatar-requester-bg,#E67E22)] flex items-center justify-center text-[color:var(--on-fill,#fff)] text-xs font-semibold flex-shrink-0">
                         AD
                       </div>
                     </div>
@@ -3714,7 +3714,7 @@ onStackActiveGroupChange,
                 {/* Arnav Desai Note */}
                 <div className="flex gap-3 group relative">
                   <div className="flex flex-col items-center">
-                    <div className="size-[24px] rounded bg-[color:var(--orange-50,#E67E22)] flex items-center justify-center text-[color:var(--on-fill,#fff)] text-xs font-semibold flex-shrink-0">
+                    <div className="size-[24px] rounded bg-[color:var(--avatar-requester-bg,#E67E22)] flex items-center justify-center text-[color:var(--on-fill,#fff)] text-xs font-semibold flex-shrink-0">
                       AD
                     </div>
                   </div>
@@ -3792,7 +3792,7 @@ onStackActiveGroupChange,
                 ) : (
                 <div className="flex gap-3 group relative">
                   <div className="flex flex-col items-center">
-                    <div className="size-[24px] rounded bg-[color:var(--orange-50,#E67E22)] flex items-center justify-center text-[color:var(--on-fill,#fff)] text-xs font-semibold flex-shrink-0">AD</div>
+                    <div className="size-[24px] rounded bg-[color:var(--avatar-requester-bg,#E67E22)] flex items-center justify-center text-[color:var(--on-fill,#fff)] text-xs font-semibold flex-shrink-0">AD</div>
                   </div>
                   <div className="flex-1 pb-6">
                     <div className="flex items-center gap-2">
@@ -3864,7 +3864,7 @@ onStackActiveGroupChange,
                     <div className="flex flex-col items-center">
                       <div 
                         className="size-[24px] rounded flex items-center justify-center text-[color:var(--on-fill,#fff)] text-xs font-semibold flex-shrink-0"
-                        style={{ backgroundColor: conversation.authorColor }}
+                        style={{ ...avatarFill(conversation.authorColor) }}
                       >
                         {conversation.authorInitials}
                       </div>
@@ -5760,7 +5760,7 @@ onStackActiveGroupChange,
                     style={{ borderRadius: '4px' }}
                   >
                     <div className="flex flex-col items-center">
-                    <div className="size-[24px] rounded bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] flex items-center justify-center text-[color:var(--on-fill,#fff)] text-xs font-semibold flex-shrink-0">SJ</div>
+                    <div className="size-[24px] rounded bg-[color:var(--avatar-technician-bg,#3D8BD0)] flex items-center justify-center text-[color:var(--on-fill,#fff)] text-xs font-semibold flex-shrink-0">SJ</div>
                   </div>
                   </button>
 

@@ -155,7 +155,7 @@ const buildDashboard = (rows: Ticket[]): DashConfig => {
       { icon: ShieldAlert, color: 'var(--red-60,#EF4444)', label: 'High or critical', value: by((t) => sevOf(t) === 'High' || sevOf(t) === 'Critical'), sub: `of ${rows.length} CVEs`, filter: [{ field: 'x_severity', condition: 'is', values: ['High', 'Critical'] }] },
       { icon: ShieldCheck, color: 'var(--red-60,#DC2626)', label: 'No patch available', value: rows.length - patched, sub: 'nothing to deploy yet', filter: [{ field: 'x_patchAvail', condition: 'is', values: ['No'] }] },
       { icon: Gauge, color: 'var(--orange-65,#F97316)', label: 'CVSS 9.0+', value: by((t) => Number((t as any).x_cvss ?? 0) >= 9), sub: 'critical-scored', filter: [{ field: 'x_cvssBand', condition: 'is', values: ['Critical (9.0+)'] }] },
-      { icon: Monitor, color: 'var(--blue-50,#3D8BD0)', label: 'Endpoints affected', value: rows.reduce((a, t) => a + Number((t as any).x_impacted ?? 0), 0), sub: 'summed across CVEs' },
+      { icon: Monitor, color: 'var(--chart-blue,#3D8BD0)', label: 'Endpoints affected', value: rows.reduce((a, t) => a + Number((t as any).x_impacted ?? 0), 0), sub: 'summed across CVEs' },
     ],
     sections: [
       { kind: 'donut', title: 'By severity', sub: 'How bad they are', centerLabel: 'CVEs', segs: sevSegs },

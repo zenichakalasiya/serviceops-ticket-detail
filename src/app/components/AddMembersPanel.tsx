@@ -1,3 +1,4 @@
+import { avatarFill } from './appTheme';
 import { useMemo, useState } from 'react';
 import { Search, SearchX, X } from 'lucide-react';
 import { toast } from 'sonner';
@@ -209,7 +210,7 @@ export function AddMembersPanel({ existingNames, onClose, onAdd }: AddMembersPan
                         <span className="inline-flex items-center gap-2 text-[12px] font-medium text-[color:var(--detail-text,#364658)]">
                           <span
                             className="flex size-5 flex-shrink-0 items-center justify-center rounded text-[9px] font-semibold text-[color:var(--on-fill,#fff)]"
-                            style={{ backgroundColor: memberAvatarColor(u.name) }}
+                            style={{ ...avatarFill(memberAvatarColor(u.name)) }}
                           >
                             {memberInitials(u.name)}
                           </span>

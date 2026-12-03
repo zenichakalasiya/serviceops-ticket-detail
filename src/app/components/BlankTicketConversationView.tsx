@@ -1,3 +1,4 @@
+import { avatarFill } from './appTheme';
 import { Search, Filter, ArrowUpDown, X, Reply, Forward, Trash2, FileText, Lock } from 'lucide-react';
 import { Tooltip, TooltipContent, TooltipTrigger } from './ui/tooltip';
 
@@ -121,7 +122,7 @@ export function BlankTicketConversationView({
             <div className="flex flex-col items-center">
               <div
                 className="size-[24px] rounded flex items-center justify-center text-[color:var(--on-fill,#fff)] text-xs font-semibold flex-shrink-0"
-                style={{ backgroundColor: conversation.authorColor }}
+                style={{ ...avatarFill(conversation.authorColor) }}
               >
                 {conversation.authorInitials}
               </div>

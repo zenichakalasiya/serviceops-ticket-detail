@@ -1,3 +1,4 @@
+import { ApprovalPill } from './ApprovalPill';
 import { useEffect, useMemo, useState } from 'react';
 import { ChevronLeft, CirclePlus, Trash2, X, Search, Check } from 'lucide-react';
 import { toast } from 'sonner';
@@ -373,9 +374,7 @@ export function CreatePatchDeployment({ onCancel, onCreate }: CreatePatchDeploym
                           </span>
                         </td>
                         <td className="whitespace-nowrap px-4 py-3 text-[12px]">
-                          <span className="inline-flex items-center gap-1.5 text-[color:var(--detail-text,#364658)]">
-                            <span className="size-2 flex-shrink-0 rounded-full" style={{ backgroundColor: p.approvalStatus === 'Approved' ? 'var(--green-50,#22C55E)' : 'var(--neutral-light,#94A3B8)' }} />{p.approvalStatus}
-                          </span>
+                          <ApprovalPill value={p.approvalStatus} />
                         </td>
                         <td className="px-4 py-3 text-[12px] text-[color:var(--detail-text,#364658)]"><span className="block max-w-[180px] truncate" title={p.application}>{p.application}</span></td>
                         <td className="whitespace-nowrap px-4 py-3 text-[12px] text-[color:var(--detail-text,#364658)]">{p.releaseDate}</td>

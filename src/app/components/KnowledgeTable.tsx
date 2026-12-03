@@ -1,3 +1,4 @@
+import { ApprovalPill } from './ApprovalPill';
 import { ThumbsUp, ThumbsDown } from 'lucide-react';
 import type { KnowledgeArticle } from './KnowledgeListPage';
 
@@ -97,7 +98,7 @@ export function KnowledgeTable({
                   {a.status}
                 </span>
               </td>
-              <td className="px-4 py-3 whitespace-nowrap text-[12px]" style={{ color: approvalTone(a.approvalStatus) }}>{a.approvalStatus}</td>
+              <td className="px-4 py-3 whitespace-nowrap text-[12px]"><ApprovalPill value={a.approvalStatus} /></td>
               <td className="px-4 py-3 whitespace-nowrap text-right text-[12px]">
                 <span className="inline-flex items-center gap-3 text-[color:var(--detail-text-secondary,#64748B)]">
                   <span className="inline-flex items-center gap-1" title={`${a.likes} helpful`}>

@@ -140,7 +140,7 @@ export const getPriorityDotColor = (priority: string) => {
 
 // Dropdown Options Data
 export const statusOptions = [
-  { label: 'Open', color: 'var(--blue-50,#3B82F6)' },
+  { label: 'Open', color: 'var(--info-color,#3B82F6)' },
   { label: 'In Progress', color: 'var(--yellow-60,#F59E0B)' },
   { label: 'Pending', color: 'var(--purple-60,#8B5CF6)' },
   { label: 'On Hold', color: 'var(--orange-65,#F97316)' },
@@ -318,7 +318,7 @@ export const getGroupTitle = (activeGroup: string) => {
 };
 
 export const getCurrentStatusColor = (selectedStatus: string) => {
-  return statusOptions.find(s => s.label === selectedStatus)?.color || 'var(--blue-50,#3B82F6)';
+  return statusOptions.find(s => s.label === selectedStatus)?.color || 'var(--info-color,#3B82F6)';
 };
 
 export const getCurrentPriorityColor = (selectedPriority: string) => {

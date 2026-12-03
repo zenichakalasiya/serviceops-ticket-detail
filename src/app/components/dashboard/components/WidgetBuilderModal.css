@@ -6,7 +6,7 @@
 .bhead, :scope:is(.bhead) { display: flex; align-items: center; justify-content: space-between; height: 46px; padding: 0 8px 0 12px; border-bottom: 1px solid var(--border); flex: none; }
 .btitle, :scope:is(.btitle) { margin: 0; font-size: 16px; font-weight: 500; }
 .hacts, :scope:is(.hacts) { display: flex; gap: 2px; }
-.ic, :scope:is(.ic) { width: 34px; height: 32px; border: none; background: transparent; color: var(--muted); border-radius: 4px; display: grid; place-items: center; }
+.ic, :scope:is(.ic) { width: 34px; height: 32px; border: none; background: transparent; color: var(--dash-text-muted); border-radius: 4px; display: grid; place-items: center; }
 .ic:hover, :scope:is(.ic:hover) { background: var(--surface-2); color: var(--ink); }
 .bbody, :scope:is(.bbody) { flex: 1; display: flex; min-height: 0; }
 /* Nothing divides the preview from the config panel — no rule AND no colour change.
@@ -50,7 +50,7 @@
 .pv-top .pill-track button, .config .pill-track button, :scope:is(.pv-top) .pill-track button, :scope:is(.config) .pill-track button { display: inline-flex; align-items: center; gap: 5px; }
 /* in the card's top-right corner, over the canvas — the same place and size the action
    occupies on a placed widget, so the preview behaves like the thing it previews */
-.pv-refresh, :scope:is(.pv-refresh) { position: absolute; top: 10px; right: 10px; z-index: 2; width: 32px; height: 32px; display: grid; place-items: center; border: 1px solid var(--border-control); background: var(--surface); color: var(--muted); border-radius: var(--r); }
+.pv-refresh, :scope:is(.pv-refresh) { position: absolute; top: 10px; right: 10px; z-index: 2; width: 32px; height: 32px; display: grid; place-items: center; border: 1px solid var(--border-control); background: var(--surface); color: var(--dash-text-muted); border-radius: var(--r); }
 .pv-refresh:hover, :scope:is(.pv-refresh:hover) { background: var(--surface-2); color: var(--ink); }
 /* The family switcher was `.pv-tab`, a fifth private copy of the segmented control — its
    own track, its own 30px button, its own near-black active state. It is `.seg` now, and
@@ -76,7 +76,7 @@
 .kind, :scope:is(.kind) { flex: none; display: grid; place-items: center; width: 56px; height: 50px; padding: 0; border: 1px solid var(--border-control); background: var(--surface); color: var(--picker-ico); border-radius: var(--r-lg); transition: border-color .15s, color .15s, background .15s; }
 .kind:hover, :scope:is(.kind:hover) { border-color: var(--muted-2); }
 /* selected: a near-black edge on a faint fill, the artwork darkening with it */
-.kind.on, :scope:is(.kind.on) { border-color: var(--sel); background: var(--surface-2); color: var(--ink); }
+.kind.on, :scope:is(.kind.on) { border-color: var(--dash-primary-button-bg); background: var(--surface-2); color: var(--ink); }
 .pv-card, :scope:is(.pv-card) { position: relative; flex: 1; margin: 0 12px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-lg); box-shadow: var(--sh-sm); display: flex; flex-direction: column; overflow: hidden; }
 .pv-canvas, :scope:is(.pv-canvas) { flex: 1; display: grid; place-items: center; padding: 22px; min-height: 0; }
 .pv-canvas > *, :scope:is(.pv-canvas) > * { width: 100%; }
@@ -94,11 +94,11 @@
 .pv-empty-art, :scope:is(.pv-empty-art) { color: var(--picker-ico); margin-bottom: 10px; }
 .pv-empty-t, :scope:is(.pv-empty-t) { font-size: 14px; font-weight: 600; color: var(--ink); }
 /* two lines, never more — the same copy and width as /preview-states */
-.pv-empty-s, :scope:is(.pv-empty-s) { margin: 0; max-width: 300px; font-size: 13px; line-height: 1.5; color: var(--muted);
+.pv-empty-s, :scope:is(.pv-empty-s) { margin: 0; max-width: 300px; font-size: 13px; line-height: 1.5; color: var(--dash-text-muted);
   display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .pv-kpi, :scope:is(.pv-kpi) { font-size: 72px; font-weight: 500; letter-spacing: -2px; text-align: center; }
 .pv-tbl, :scope:is(.pv-tbl) { width: 100%; border-collapse: collapse; font-size: 13px; align-self: start; }
-.pv-tbl th, :scope:is(.pv-tbl) th { text-align: left; color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: .4px; padding: 7px 10px; border-bottom: 1px solid var(--border); }
+.pv-tbl th, :scope:is(.pv-tbl) th { text-align: left; color: var(--dash-text-muted); font-size: 11px; text-transform: uppercase; letter-spacing: .4px; padding: 7px 10px; border-bottom: 1px solid var(--border); }
 .pv-tbl td, :scope:is(.pv-tbl) td { padding: 9px 10px; border-bottom: 1px solid var(--border); }
 /* The line does the separating, so the panel no longer pays for a second gutter on top
    of the preview's own right padding — the two together read as an undivided drift
@@ -149,10 +149,10 @@
    but not which one you are looking at */
 .tgl, :scope:is(.tgl) { flex: none; width: 58px; height: 24px; padding: 0; border: 1px solid var(--border-strong); border-radius: 999px; background: var(--surface-2); position: relative; transition: background .15s, border-color .15s; }
 .tgl i, :scope:is(.tgl) i { position: absolute; top: 2px; left: 2px; width: 18px; height: 18px; border-radius: 50%; background: var(--muted-2); box-shadow: var(--sh-sm); transition: left .15s, background .15s; }
-.tgl b, :scope:is(.tgl) b { position: absolute; top: 0; right: 8px; line-height: 22px; font-size: 10px; font-weight: 700; letter-spacing: .4px; color: var(--muted); transition: color .15s; }
-.tgl.on, :scope:is(.tgl.on) { background: var(--green-soft); border-color: color-mix(in srgb, var(--green) 40%, transparent); }
-.tgl.on i, :scope:is(.tgl.on) i { left: 38px; background: var(--green); }
-.tgl.on b, :scope:is(.tgl.on) b { right: auto; left: 9px; color: var(--green); }
+.tgl b, :scope:is(.tgl) b { position: absolute; top: 0; right: 8px; line-height: 22px; font-size: 10px; font-weight: 700; letter-spacing: .4px; color: var(--dash-text-muted); transition: color .15s; }
+.tgl.on, :scope:is(.tgl.on) { background: var(--dash-success-bg); border-color: color-mix(in srgb, var(--dash-success-text) 40%, transparent); }
+.tgl.on i, :scope:is(.tgl.on) i { left: 38px; background: var(--dash-success-text); }
+.tgl.on b, :scope:is(.tgl.on) b { right: auto; left: 9px; color: var(--dash-success-text); }
 
 /* the predefined info line — Figma: a quiet grey band at the top of the panel, info glyph,
    ink text with the two facts in bold, 20px above the first section */
@@ -166,10 +166,10 @@
  * align-items: flex-start keeps the icon at the top-left when the text wraps to
  * two lines, instead of the icon drifting to the vertical centre. */
 /* Duplicate name reads as a WARNING, not an error — amber, not red. */
-.dup-warn, :scope:is(.dup-warn) { display: flex; align-items: flex-start; gap: 7px; font-size: 12px; line-height: 1.45; color: var(--amber); background: var(--amber-soft); border-radius: 4px; padding: 8px 10px; margin: -6px 0 10px; }
+.dup-warn, :scope:is(.dup-warn) { display: flex; align-items: flex-start; gap: 7px; font-size: 12px; line-height: 1.45; color: var(--dash-warning-text); background: var(--dash-warning-bg); border-radius: 4px; padding: 8px 10px; margin: -6px 0 10px; }
 .dup-warn .ico, :scope:is(.dup-warn) .ico { flex: none; margin-top: 1px; }   /* optical-align with the first text line */
-.dup-warn b, :scope:is(.dup-warn) b { font-weight: 600; color: var(--amber); }
-.input.bad, :scope:is(.input.bad) { border-color: var(--amber); }
+.dup-warn b, :scope:is(.dup-warn) b { font-weight: 600; color: var(--dash-warning-text); }
+.input.bad, :scope:is(.input.bad) { border-color: var(--dash-warning-text); }
 /* NO :last-child exception. The Display section is the last child of its <fieldset> while
    Highlights sits outside it, so ":last-child" zeroed the gap on a section that was not
    last on screen — the heading landed straight under the previous field's helper text.
@@ -201,10 +201,10 @@
 .fld:last-child, :scope:is(.fld:last-child) { margin-bottom: 0; }
 /* Figma: field labels are the subdued 12px, 4px over their field */
 .fld label, :scope:is(.fld) label { font-size: 12px; font-weight: 400; color: var(--cfg-text); margin-bottom: 4px; }
-.fld label i, :scope:is(.fld) label i { color: var(--red); font-style: normal; }
+.fld label i, :scope:is(.fld) label i { color: var(--dash-danger-text); font-style: normal; }
 .selw, :scope:is(.selw) { position: relative; }
 .selw select, :scope:is(.selw) select { appearance: none; padding-right: 30px; cursor: pointer; }
-.chev, :scope:is(.chev) { position: absolute; right: 11px; top: 12px; color: var(--muted); pointer-events: none; }
+.chev, :scope:is(.chev) { position: absolute; right: 11px; top: 12px; color: var(--dash-text-muted); pointer-events: none; }
 /* Manual / Query, and Manage Legend's All / Highest / Lowest. No bottom margin — what
    follows a segmented control is the configuration it governs, so it belongs against it. */
 /* No top margin. A hint is the DESCRIPTION of the heading above it, not a paragraph in
@@ -215,7 +215,7 @@
 .acc-lbl, :scope:is(.acc-lbl) { display: block; font-size: 12px; font-weight: 400; color: var(--cfg-text); margin-bottom: 4px; }
 .acc-seg, :scope:is(.acc-seg) { width: 276px; max-width: 100%; }
 .acc-seg button, :scope:is(.acc-seg) button { flex: 1; }
-.acc-lbl i, :scope:is(.acc-lbl) i { color: var(--red); font-style: normal; }
+.acc-lbl i, :scope:is(.acc-lbl) i { color: var(--dash-danger-text); font-style: normal; }
 
 /* Read-only, on a predefined widget. The value stays legible — showing WHAT it is set
    to is the entire reason these fields are rendered instead of hidden — so only the
@@ -249,7 +249,7 @@
 /* the Black pill is a slim 36px track, so the field under it sits 4px closer still (user) */
 .sec:has(> .dm-seg), :scope:is(.sec:has(> .dm-seg)) { padding-bottom: 14px; }
 /* the prototype's demo pill for comparing the two designs — dashed, so it never reads as UI */
-.dm-demo, :scope:is(.dm-demo) { display: flex; align-items: center; gap: 4px; margin: 0 0 8px; padding: 4px 6px; border: 1px dashed var(--border-strong); border-radius: var(--r); font-size: 11px; color: var(--muted); width: fit-content; }
+.dm-demo, :scope:is(.dm-demo) { display: flex; align-items: center; gap: 4px; margin: 0 0 8px; padding: 4px 6px; border: 1px dashed var(--border-strong); border-radius: var(--r); font-size: 11px; color: var(--dash-text-muted); width: fit-content; }
 .dm-demo span, :scope:is(.dm-demo) span { margin-right: 4px; }
 /* the demo switch is the product pill-track, kept small — it is prototype chrome */
 .dm-demo-track, :scope:is(.dm-demo-track) { transform: scale(.85); transform-origin: left center; }
@@ -263,16 +263,16 @@
 .sw i, :scope:is(.sw) i { position: absolute; top: 2px; left: 2px; width: 18px; height: 18px; border-radius: 50%; background: #fff; transition: left .15s; box-shadow: var(--sh-sm); }
 .sw.on, :scope:is(.sw.on) { background: var(--primary); } .sw.on i, :scope:is(.sw.on) i { left: 18px; }
 /* Figma "+ Add Highlights": an outlined button edged in the near-black */
-.add-line, :scope:is(.add-line) { display: inline-flex; align-items: center; gap: 4px; height: 26px; border: 1px solid var(--sel); background: var(--surface); border-radius: var(--r); padding: 0 8px; font-size: 12px; font-weight: 500; color: var(--sel); }
+.add-line, :scope:is(.add-line) { display: inline-flex; align-items: center; gap: 4px; height: 26px; border: 1px solid var(--dash-primary-button-bg); background: var(--surface); border-radius: var(--r); padding: 0 8px; font-size: 12px; font-weight: 500; color: var(--dash-primary-button-bg); }
 .add-line:hover, :scope:is(.add-line:hover) { background: var(--surface-2); }
-.sec-h .req, :scope:is(.sec-h) .req { color: var(--red); font-style: normal; }
+.sec-h .req, :scope:is(.sec-h) .req { color: var(--dash-danger-text); font-style: normal; }
 /* the derived-title note under the editor — states what the note will be filed as, so
    the missing Name field never reads as something that was forgotten */
 .note-name-hint, :scope:is(.note-name-hint) { display: flex; align-items: flex-start; gap: 6px; margin-top: 10px; }
 .note-name-hint b, :scope:is(.note-name-hint) b { color: var(--ink-2); font-weight: 600; }
 .sql, :scope:is(.sql) { font-family: 'Consolas', ui-monospace, monospace; font-size: 13px; line-height: 1.55; background: var(--surface-2); color: var(--ink); }
 .sql::placeholder, :scope:is(.sql)::placeholder { color: var(--muted-2); opacity: 1; }
-.pv-kpi .u, :scope:is(.pv-kpi) .u { font-size: 28px; font-weight: 600; color: var(--muted); margin-left: 4px; }
+.pv-kpi .u, :scope:is(.pv-kpi) .u { font-size: 28px; font-weight: 600; color: var(--dash-text-muted); margin-left: 4px; }
 .spin, :scope:is(.spin) { animation: dc-WidgetBuilderModal-bsp .7s linear infinite; } 
 .qrow, :scope:is(.qrow) { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 9px; }
 /* Footer — Figma: 30px buttons, 12px medium labels; both creates are the global primary

@@ -603,7 +603,7 @@ function TopoNodeCard({ data }: NodeProps) {
 
   if (d.kind === 'internet' || d.kind === 'shareddir') {
     return (
-      <div className={`relative flex w-[200px] items-center gap-2.5 rounded-lg border border-[color:var(--green-10,#D1E9D6)] bg-[color:var(--page-background-color,#fff)] px-3 py-2.5 shadow-sm transition-opacity ${dimCls}`} style={{ height: KIND_H.internet }}>
+      <div className={`relative flex w-[200px] items-center gap-2.5 rounded-lg border border-[color:var(--green-05,#D1E9D6)] bg-[color:var(--page-background-color,#fff)] px-3 py-2.5 shadow-sm transition-opacity ${dimCls}`} style={{ height: KIND_H.internet }}>
         {/* Internet source: Bottom (horizontal layout) or Right (vertical layout) */}
         <Handle type="source" position={Position.Bottom} id="nd" className={hiddenHandle} />
         <Handle type="source" position={Position.Right} id="nr" className={hiddenHandle} />

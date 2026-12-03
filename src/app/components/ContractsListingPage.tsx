@@ -157,7 +157,7 @@ const buildDashboard = (tickets: Ticket[]): DashConfig => {
   });
   return {
     tiles: [
-      { icon: FileText, color: 'var(--blue-50,#3D8BD0)', label: 'Total contracts', value: t.length, sub: 'in the portfolio' },
+      { icon: FileText, color: 'var(--chart-blue,#3D8BD0)', label: 'Total contracts', value: t.length, sub: 'in the portfolio' },
       {
         icon: CheckCircle2, color: 'var(--green-50,#22C55E)', label: 'Active', value: n((x) => x.status === 'Active'),
         sub: 'currently in force', filter: ruleIs('status', 'Active'), hint: 'Show active contracts',

@@ -389,7 +389,7 @@ function Callout({ tone, text }: { tone: 'tip' | 'warn'; text: string }) {
 
 function DoDont({ dos, donts }: { dos: string[]; donts: string[] }) {
   const col = (title: string, items: string[], good: boolean) => (
-    <div className={'rounded-lg border p-3 ' + (good ? 'border-[color:var(--green-10,#CDEBD3)] bg-[color:var(--detail-tag-success-bg,#F4FBF5)]' : 'border-[color:var(--detail-border,#F7D4D4)] bg-[color:var(--detail-tag-danger-bg,#FEF6F6)]')}>
+    <div className={'rounded-lg border p-3 ' + (good ? 'border-[color:var(--green-05,#CDEBD3)] bg-[color:var(--detail-tag-success-bg,#F4FBF5)]' : 'border-[color:var(--detail-border,#F7D4D4)] bg-[color:var(--detail-tag-danger-bg,#FEF6F6)]')}>
       <div className={'mb-2 text-[12px] font-semibold ' + (good ? 'text-[color:var(--detail-tag-success-text,#2F7D3B)]' : 'text-[color:var(--detail-tag-danger-text,#B42318)]')}>{title}</div>
       <ul className="flex flex-col gap-2">
         {items.map((t) => (
@@ -410,7 +410,7 @@ function Checklist({ items }: { items: { q: string; a: string }[] }) {
     <div>
       <div className="mb-2 flex items-center gap-2">
         <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-[color:var(--detail-segment-active-bg,#EEF2F6)]">
-          <div className="h-full rounded-full bg-[color:var(--blue-50-fill,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] transition-all" style={{ width: (done.length / items.length) * 100 + '%' }} />
+          <div className="h-full rounded-full bg-[color:var(--info-color,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] transition-all" style={{ width: (done.length / items.length) * 100 + '%' }} />
         </div>
         <span className="text-[11.5px] text-[color:var(--detail-text-muted,#7B8FA5)]">{done.length} of {items.length} checked</span>
       </div>

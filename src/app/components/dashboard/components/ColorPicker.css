@@ -6,7 +6,7 @@
 .cp-btn:hover, :scope:is(.cp-btn:hover) { border-color: var(--muted-2); }
 .cp-lbl, :scope:is(.cp-lbl) { flex: 1; text-align: left; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .cp-hex, :scope:is(.cp-hex) { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11px; color: var(--muted-2); }
-.cp-chev, :scope:is(.cp-chev) { color: var(--muted); flex: none; }
+.cp-chev, :scope:is(.cp-chev) { color: var(--dash-text-muted); flex: none; }
 /* the chip carries a hairline: Transparent and a white Default have nothing to show
    against the field otherwise */
 .cp-sw, :scope:is(.cp-sw) { width: 14px; height: 14px; flex: none; border-radius: 3px; border: 1px solid var(--border-strong); }

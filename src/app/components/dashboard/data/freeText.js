@@ -78,8 +78,8 @@ const SAFE_IMG_DATA = /^data:image\/(png|jpe?g|gif|webp);base64,[a-z0-9+/=\s]+$/
 
 /* The ONLY inline styles a note keeps, each with a value pattern it must match. A colour
    is a literal (#hex / rgb / rgba — the editor's Custom) or one of the editor's NAMED
-   colours, stored as a theme token so it follows light/dark: `var(--red)`, or a highlight
-   wash `color-mix(in srgb, var(--red) 24%, transparent)`. Only these tokens pass. */
+   colours, stored as a theme token so it follows light/dark: `var(--dash-danger-text)`, or a highlight
+   wash `color-mix(in srgb, var(--dash-danger-text) 24%, transparent)`. Only these tokens pass. */
 const COLOR_RE = /^(#[0-9a-f]{3,8}|rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0|1|0?\.\d+)\s*)?\)|var\(--(ink|muted|green|primary|amber|orange|red)\)|color-mix\(in srgb, var\(--(muted|green|primary|amber|orange|red)\) \d{1,2}%, transparent\))$/i
 const INLINE_STYLE = {
   'font-size': (v) => { const m = /^(\d{1,2})px$/.exec(v); return m && +m[1] >= 8 && +m[1] <= 72 },
@@ -356,12 +356,12 @@ export const FT_SIZES = [
 
 export const FT_COLORS = [
   { id: 'Default', css: 'var(--ink)' },
-  { id: 'Gray', css: 'var(--muted)' },
-  { id: 'Green', css: 'var(--green)' },
+  { id: 'Gray', css: 'var(--dash-text-muted)' },
+  { id: 'Green', css: 'var(--dash-success-text)' },
   { id: 'Blue', css: 'var(--primary)' },
-  { id: 'Yellow', css: 'var(--amber)' },
+  { id: 'Yellow', css: 'var(--dash-warning-text)' },
   { id: 'Orange', css: 'var(--orange)' },
-  { id: 'Red', css: 'var(--red)' },
+  { id: 'Red', css: 'var(--dash-danger-text)' },
 ]
 
 /* Each background is a WASH of its colour over the card, not the colour itself: a note
@@ -375,11 +375,11 @@ export const FT_BGS = [
   { id: 'Paper', css: 'var(--note-bg)' },
   { id: 'Transparent', css: 'transparent' },
   { id: 'Gray', css: 'var(--surface-2)' },
-  { id: 'Green', css: 'color-mix(in srgb, var(--green) 14%, var(--surface))' },
+  { id: 'Green', css: 'color-mix(in srgb, var(--dash-success-text) 14%, var(--surface))' },
   { id: 'Blue', css: 'color-mix(in srgb, var(--primary) 14%, var(--surface))' },
-  { id: 'Yellow', css: 'color-mix(in srgb, var(--amber) 16%, var(--surface))' },
+  { id: 'Yellow', css: 'color-mix(in srgb, var(--dash-warning-text) 16%, var(--surface))' },
   { id: 'Orange', css: 'color-mix(in srgb, var(--orange) 14%, var(--surface))' },
-  { id: 'Red', css: 'color-mix(in srgb, var(--red) 12%, var(--surface))' },
+  { id: 'Red', css: 'color-mix(in srgb, var(--dash-danger-text) 12%, var(--surface))' },
 ]
 
 /* The rich-text editor's HIGHLIGHT (background) colours — a wash of each colour over
@@ -387,12 +387,12 @@ export const FT_BGS = [
    the highlight; its chip is the plain surface. Text colours are FT_COLORS above. */
 export const NOTE_HL = [
   { id: 'Default', css: '', swatch: 'var(--surface)' },
-  { id: 'Gray', css: 'color-mix(in srgb, var(--muted) 22%, transparent)' },
-  { id: 'Green', css: 'color-mix(in srgb, var(--green) 24%, transparent)' },
+  { id: 'Gray', css: 'color-mix(in srgb, var(--dash-text-muted) 22%, transparent)' },
+  { id: 'Green', css: 'color-mix(in srgb, var(--dash-success-text) 24%, transparent)' },
   { id: 'Blue', css: 'color-mix(in srgb, var(--primary) 22%, transparent)' },
-  { id: 'Yellow', css: 'color-mix(in srgb, var(--amber) 30%, transparent)' },
+  { id: 'Yellow', css: 'color-mix(in srgb, var(--dash-warning-text) 30%, transparent)' },
   { id: 'Orange', css: 'color-mix(in srgb, var(--orange) 24%, transparent)' },
-  { id: 'Red', css: 'color-mix(in srgb, var(--red) 20%, transparent)' },
+  { id: 'Red', css: 'color-mix(in srgb, var(--dash-danger-text) 20%, transparent)' },
 ]
 
 export const FT_ALIGNS = ['left', 'center', 'right']

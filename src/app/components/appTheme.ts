@@ -7,9 +7,13 @@
  * attribute) — and only on screens already re-themed, so nothing else can change. */
 import { useSyncExternalStore } from 'react';
 
-export type AppPalette = 'blue' | 'black';
+/* 'black-final' = the Black theme plus the colours Zeni is finalising (3 Dec 2026). New colour changes go
+ * into ITS block in theme.css (html[data-variant='final']) — Black itself is frozen for comparison. */
+export type AppPalette = 'blue' | 'black' | 'black-final';
+/** Black and Black Final both run on the monochrome palette. */
+export const isMono = (p: AppPalette) => p === 'black' || p === 'black-final';
 export type AppTheme = 'light' | 'dark';
-export const DEFAULT_PALETTE: AppPalette = 'black';
+export const DEFAULT_PALETTE: AppPalette = 'black-final';
 /* Black + Dark is the FINAL theme (Zeni, 2 Dec 2026): a visitor who has never picked one lands on it. */
 export const DEFAULT_THEME: AppTheme = 'dark';
 const P_KEY = 'appPalette';
@@ -30,7 +34,7 @@ export const MONO_PAGES = new Set<string>([
 
 const get = (k: string) => { try { return localStorage.getItem(k); } catch { return null; } };
 const put = (k: string, v: string) => { try { localStorage.setItem(k, v); } catch { /* private mode */ } window.dispatchEvent(new Event(EVT)); };
-const readPalette = (): AppPalette => { const v = get(P_KEY); return v === 'black' || v === 'blue' ? v : DEFAULT_PALETTE; };
+const readPalette = (): AppPalette => { const v = get(P_KEY); return v === 'black' || v === 'blue' || v === 'black-final' ? v : DEFAULT_PALETTE; };
 const readTheme = (): AppTheme => { const v = get(T_KEY); return v === 'dark' || v === 'light' ? v : DEFAULT_THEME; };
 export const setAppPalette = (p: AppPalette) => put(P_KEY, p);
 export const setAppTheme = (t: AppTheme) => put(T_KEY, t);
@@ -41,18 +45,28 @@ export const useAppTheme = () => useSyncExternalStore(sub, readTheme, readTheme)
 /* Stamp <html>. Blue, or a screen not yet re-themed: both attributes are removed. */
 export function applyPalette(page: string, palette: AppPalette, theme: AppTheme) {
   const el = document.documentElement;
-  if (palette === 'black' && MONO_PAGES.has(page)) {
+  if (isMono(palette) && MONO_PAGES.has(page)) {
     el.setAttribute('data-palette', 'mono');
+    if (palette === 'black-final') el.setAttribute('data-variant', 'final'); else el.removeAttribute('data-variant');
     if (theme === 'dark') el.setAttribute('data-theme', 'dark-theme'); else el.removeAttribute('data-theme');
-  } else { el.removeAttribute('data-palette'); el.removeAttribute('data-theme'); }
+  } else { el.removeAttribute('data-palette'); el.removeAttribute('data-theme'); el.removeAttribute('data-variant'); }
 }
 
-/* An avatar painted from data. Technicians drawn in the old primary blue follow the theme's primary
- * (and its text colour); any other colour is that person's own and is left alone. */
+/* A TECHNICIAN / assignee avatar. Every one reads the ONE variable --avatar-technician-bg (text:
+ * --avatar-technician-text); the person's own colour is only the Blue theme's fallback.
+ * A REQUESTER avatar reads --avatar-requester-bg / --avatar-requester-text (see requesterFill). */
 export function avatarFill(color?: string): Record<string, string> {
   if (!color) return {};
-  if (!color.toLowerCase().includes('#3d8bd0')) return { backgroundColor: color };
-  return { backgroundColor: 'var(--primary-button-bg,#3D8BD0)', '--on-fill': 'var(--primary-button-text,#fff)' };
+  if (color.includes('--neutral-light')) return { backgroundColor: color };   // nobody assigned: stays grey
+  const fallback = color.startsWith('var(') ? '#3D8BD0' : color;
+  return { backgroundColor: `var(--avatar-technician-bg,${fallback})`, '--on-fill': 'var(--avatar-technician-text,#fff)' };
+}
+
+/** A REQUESTER avatar (also the person an asset is used by). One variable for all of them. */
+export function requesterFill(color?: string): Record<string, string> {
+  if (!color) return {};
+  const fallback = color.startsWith('var(') ? '#E67E22' : color;
+  return { backgroundColor: `var(--avatar-requester-bg,${fallback})`, '--on-fill': 'var(--avatar-requester-text,#fff)' };
 }
 
 /* A colour for code that cannot read CSS variables (chart libraries, canvas): "var(--name, #fallback)"

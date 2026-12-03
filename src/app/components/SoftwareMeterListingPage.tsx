@@ -175,7 +175,7 @@ const buildDashboard = (tickets: Ticket[]): DashConfig => {
   });
   return {
     tiles: [
-      { icon: Gauge, color: 'var(--blue-50,#3D8BD0)', label: 'Metered applications', value: t.length, sub: 'under metering' },
+      { icon: Gauge, color: 'var(--chart-blue,#3D8BD0)', label: 'Metered applications', value: t.length, sub: 'under metering' },
       {
         icon: CirclePlay, color: 'var(--green-50,#22C55E)', label: 'In use', value: n((x) => x.status === 'In Use'),
         sub: 'deployed on endpoints', filter: ruleIs('status', 'In Use'), hint: 'Show applications in use',

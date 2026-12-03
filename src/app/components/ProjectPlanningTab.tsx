@@ -457,7 +457,7 @@ export function ProjectPlanningTab({ project, drawerWidth }: { project: Project 
     i.kind === 'milestone' ? (
       <Diamond size={12} className="flex-shrink-0 fill-[color:var(--yellow-60,#F59E0B)] text-[color:var(--yellow-60,#F59E0B)]" />
     ) : i.kind === 'summary' ? null : (
-      <span className="size-2 flex-shrink-0 rounded-full bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)]" />
+      <span className="size-2 flex-shrink-0 rounded-full bg-[color:var(--avatar-technician-bg,#3D8BD0)]" />
     );
 
   const overdueOf = (i: PlanItem, progress: number) =>
@@ -899,7 +899,7 @@ export function ProjectPlanningTab({ project, drawerWidth }: { project: Project 
           {/* Tasks AND milestones share the same meter, so the column reads uniformly. */}
           <span className="flex w-[92px] items-center gap-2">
             <span className="block h-[4px] flex-1 overflow-hidden rounded-full bg-[color:var(--detail-segment-active-bg,#EEF1F4)]">
-              <span className="block h-full rounded-full" style={{ width: `${i.progress}%`, backgroundColor: i.progress === 100 ? 'var(--green-60-fill,#16A34A)' : 'var(--blue-50-fill,#3D8BD0)' }} />
+              <span className="block h-full rounded-full" style={{ width: `${i.progress}%`, backgroundColor: i.progress === 100 ? 'var(--green-60-fill,#16A34A)' : 'var(--chart-blue,#3D8BD0)' }} />
             </span>
             <span className="w-8 text-right text-[11px] tabular-nums text-[color:var(--detail-text-secondary,#64748B)]">{i.progress}%</span>
           </span>
@@ -987,7 +987,7 @@ export function ProjectPlanningTab({ project, drawerWidth }: { project: Project 
                   </span>
                   <span className="flex w-[92px] items-center gap-2">
                     <span className="block h-[4px] flex-1 overflow-hidden rounded-full bg-[color:var(--detail-segment-active-bg,#EEF1F4)]">
-                      <span className="block h-full rounded-full" style={{ width: `${meta.progress}%`, backgroundColor: meta.progress === 100 ? 'var(--green-60-fill,#16A34A)' : 'var(--blue-50-fill,#3D8BD0)' }} />
+                      <span className="block h-full rounded-full" style={{ width: `${meta.progress}%`, backgroundColor: meta.progress === 100 ? 'var(--green-60-fill,#16A34A)' : 'var(--chart-blue,#3D8BD0)' }} />
                     </span>
                     <span className="w-8 text-right text-[11px] tabular-nums text-[color:var(--detail-text-secondary,#64748B)]">{meta.progress}%</span>
                   </span>

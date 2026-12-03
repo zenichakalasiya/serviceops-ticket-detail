@@ -1,6 +1,7 @@
 /* FROZEN COPY for the V1 Request detail page (TicketDrawer.tsx), taken 27 Nov 2026 before the
    shared panel moved to ronak-patel's design. V1 is final: do not edit, and do not import this from
    any other page. */
+import { requesterFill } from '../appTheme';
 import { avatarFill } from '../appTheme';
 import { Search, Filter, X, ChevronDown, ChevronRight, ChevronUp, Clock, CalendarDays, FileText, User, Tag, Folder, Activity, Sparkles, Pin as PinIcon, PinOff, Plus, Check, Play, Pause, Square, Paperclip, Download, Trash2, Edit, Link, Ticket as TicketIcon, Lightbulb, MoreVertical, Copy, CornerUpRight, Mail, StickyNote, Users, Forward, RefreshCw, Search as SearchIcon, Zap, MessageSquare, Brain, Loader2, Library, BookOpen, Settings, Pencil, GripVertical, ChevronUp as ArrowUp, ChevronDown as ArrowDown, Blocks, Keyboard, Layers, Monitor, AppWindow, Files } from 'lucide-react';
 import { Tooltip, TooltipTrigger, TooltipContent } from '../ui/tooltip';
@@ -351,7 +352,8 @@ export function deriveRequester(name?: string) {
   const email = `${logonName}@motadata.com`;
   const initials = clean.split(/\s+/).filter(Boolean).map((p) => p[0]).join('').slice(0, 2).toUpperCase();
   const color = REQUESTER_COLORS[clean.length % REQUESTER_COLORS.length];
-  return { name: clean, email, logonName, initials, color };
+  /* Every requester avatar reads ONE variable; the per-person colour is only the Blue theme's fallback. */
+  return { name: clean, email, logonName, initials, color: `var(--avatar-requester-bg,${color})` };
 }
 
 export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
@@ -1430,22 +1432,22 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
               </button>
             )}
             {activeGroup === 'users' && (
-              <button title="Add User" onClick={openAddUser} className="size-7 flex-shrink-0 rounded bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] text-[color:var(--on-fill,#fff)] flex items-center justify-center hover:bg-[color:var(--primary-button-hover-bg,#2F7AB8)] hover:[--on-fill:var(--primary-button-text,#fff)] transition-colors">
+              <button title="Add User" onClick={openAddUser} className="size-7 flex-shrink-0 rounded bg-[color:var(--avatar-technician-bg,#3D8BD0)] text-[color:var(--on-fill,#fff)] flex items-center justify-center hover:bg-[color:var(--primary-button-hover-bg,#2F7AB8)] hover:[--on-fill:var(--primary-button-text,#fff)] transition-colors">
                 <Plus size={15} />
               </button>
             )}
             {activeGroup === 'notifications' && emailNotifications.length > 0 && (
-              <button title="Send Email" onClick={() => setShowSendEmail(true)} className="size-7 flex-shrink-0 rounded bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] text-[color:var(--on-fill,#fff)] flex items-center justify-center hover:bg-[color:var(--primary-button-hover-bg,#2F7AB8)] hover:[--on-fill:var(--primary-button-text,#fff)] transition-colors">
+              <button title="Send Email" onClick={() => setShowSendEmail(true)} className="size-7 flex-shrink-0 rounded bg-[color:var(--avatar-technician-bg,#3D8BD0)] text-[color:var(--on-fill,#fff)] flex items-center justify-center hover:bg-[color:var(--primary-button-hover-bg,#2F7AB8)] hover:[--on-fill:var(--primary-button-text,#fff)] transition-colors">
                 <Plus size={15} />
               </button>
             )}
             {activeGroup === 'notes' && (
-              <button title="Add Note" onClick={openAddNote} className="size-7 flex-shrink-0 rounded bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] text-[color:var(--on-fill,#fff)] flex items-center justify-center hover:bg-[color:var(--primary-button-hover-bg,#2F7AB8)] hover:[--on-fill:var(--primary-button-text,#fff)] transition-colors">
+              <button title="Add Note" onClick={openAddNote} className="size-7 flex-shrink-0 rounded bg-[color:var(--avatar-technician-bg,#3D8BD0)] text-[color:var(--on-fill,#fff)] flex items-center justify-center hover:bg-[color:var(--primary-button-hover-bg,#2F7AB8)] hover:[--on-fill:var(--primary-button-text,#fff)] transition-colors">
                 <Plus size={15} />
               </button>
             )}
             {activeGroup === 'file-details' && patchFiles.length > 0 && (
-              <button title="Upload File" onClick={() => fileInputRef.current?.click()} className="size-7 flex-shrink-0 rounded bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] text-[color:var(--on-fill,#fff)] flex items-center justify-center hover:bg-[color:var(--primary-button-hover-bg,#2F7AB8)] hover:[--on-fill:var(--primary-button-text,#fff)] transition-colors">
+              <button title="Upload File" onClick={() => fileInputRef.current?.click()} className="size-7 flex-shrink-0 rounded bg-[color:var(--avatar-technician-bg,#3D8BD0)] text-[color:var(--on-fill,#fff)] flex items-center justify-center hover:bg-[color:var(--primary-button-hover-bg,#2F7AB8)] hover:[--on-fill:var(--primary-button-text,#fff)] transition-colors">
                 <Plus size={15} />
               </button>
             )}
@@ -1551,7 +1553,7 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
             ? { bg: 'var(--detail-tag-danger-bg,#FEF2F2)', border: 'var(--red-20,#FECACA)', text: 'var(--detail-tag-danger-text,#DC2626)', Icon: ShieldX }
             : soon
               ? { bg: 'var(--detail-tag-warning-bg,#FFF7ED)', border: 'var(--orange-20,#FDE4C8)', text: 'var(--detail-tag-warning-text,#D97706)', Icon: ShieldAlert }
-              : { bg: 'var(--detail-tag-success-bg,#ECFDF5)', border: 'var(--green-10,#C7EBD9)', text: 'var(--detail-tag-success-text,#22A06B)', Icon: ShieldCheck };
+              : { bg: 'var(--detail-tag-success-bg,#ECFDF5)', border: 'var(--green-05,#C7EBD9)', text: 'var(--detail-tag-success-text,#22A06B)', Icon: ShieldCheck };
           const label = expired
             ? `Warranty expired ${Math.abs(warranty.daysLeft)} days ago`
             : warranty.daysLeft === 0
@@ -1577,7 +1579,7 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
             ? { bg: 'var(--detail-tag-danger-bg,#FEF2F2)', border: 'var(--red-20,#FECACA)', text: 'var(--detail-tag-danger-text,#DC2626)', Icon: KeyRound }
             : soon
               ? { bg: 'var(--detail-tag-warning-bg,#FFF7ED)', border: 'var(--orange-20,#FDE4C8)', text: 'var(--detail-tag-warning-text,#D97706)', Icon: KeyRound }
-              : { bg: 'var(--detail-tag-success-bg,#ECFDF5)', border: 'var(--green-10,#C7EBD9)', text: 'var(--detail-tag-success-text,#22A06B)', Icon: BadgeCheck };
+              : { bg: 'var(--detail-tag-success-bg,#ECFDF5)', border: 'var(--green-05,#C7EBD9)', text: 'var(--detail-tag-success-text,#22A06B)', Icon: BadgeCheck };
           const label = expired
             ? `License expired ${Math.abs(licenseExpiry.daysLeft)} days ago`
             : licenseExpiry.daysLeft === 0
@@ -2220,7 +2222,7 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
                 <span className="text-[22px] font-medium text-[color:var(--detail-text,#364658)] tabular-nums">{formatTime(0)}</span>
                 <button
                   onClick={() => { setNewTaskDesc(''); setTrackerTechnician(TRACKER_TECHNICIANS[0]); setTrackerTechOpen(false); setShowTrackerPopup(true); }}
-                  className="size-8 rounded-full bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] hover:bg-[color:var(--primary-button-hover-bg,#2563EB)] hover:[--on-fill:var(--primary-button-text,#fff)] flex items-center justify-center transition-colors"
+                  className="size-8 rounded-full bg-[color:var(--avatar-technician-bg,#3D8BD0)] hover:bg-[color:var(--primary-button-hover-bg,#2563EB)] hover:[--on-fill:var(--primary-button-text,#fff)] flex items-center justify-center transition-colors"
                   title="Start a task"
                 >
                   <Play size={14} className="text-[color:var(--on-fill,#fff)] fill-[color:var(--on-fill,#fff)] ml-0.5" />
@@ -2237,11 +2239,11 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
                       <span className="text-[18px] font-medium text-[color:var(--detail-text,#364658)] tabular-nums">{formatTime(t.elapsed)}</span>
                       <div className="flex items-center gap-2">
                         {t.isRunning ? (
-                          <button onClick={() => pauseTrackerTask(t.id)} className="size-7 rounded-full bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] hover:bg-[color:var(--primary-button-hover-bg,#2563EB)] hover:[--on-fill:var(--primary-button-text,#fff)] flex items-center justify-center transition-colors" title="Pause">
+                          <button onClick={() => pauseTrackerTask(t.id)} className="size-7 rounded-full bg-[color:var(--avatar-technician-bg,#3D8BD0)] hover:bg-[color:var(--primary-button-hover-bg,#2563EB)] hover:[--on-fill:var(--primary-button-text,#fff)] flex items-center justify-center transition-colors" title="Pause">
                             <Pause size={13} className="text-[color:var(--on-fill,#fff)] fill-[color:var(--on-fill,#fff)]" />
                           </button>
                         ) : (
-                          <button onClick={() => playTrackerTask(t.id)} className="size-7 rounded-full bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] hover:bg-[color:var(--primary-button-hover-bg,#2563EB)] hover:[--on-fill:var(--primary-button-text,#fff)] flex items-center justify-center transition-colors" title="Play">
+                          <button onClick={() => playTrackerTask(t.id)} className="size-7 rounded-full bg-[color:var(--avatar-technician-bg,#3D8BD0)] hover:bg-[color:var(--primary-button-hover-bg,#2563EB)] hover:[--on-fill:var(--primary-button-text,#fff)] flex items-center justify-center transition-colors" title="Play">
                             <Play size={13} className="text-[color:var(--on-fill,#fff)] fill-[color:var(--on-fill,#fff)] ml-0.5" />
                           </button>
                         )}
@@ -2266,7 +2268,7 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
                       </div>
                     </div>
                     <div className="mt-2 flex items-center gap-2">
-                      <div className="size-6 rounded-[4px] flex items-center justify-center text-[color:var(--on-fill,#fff)] text-[10px] font-semibold flex-shrink-0" style={{ backgroundColor: t.technician?.color ?? 'var(--blue-40,#3D8BD0)' }}>{t.technician?.initials ?? 'AD'}</div>
+                      <div className="size-6 rounded-[4px] flex items-center justify-center text-[color:var(--on-fill,#fff)] text-[10px] font-semibold flex-shrink-0" style={{ ...avatarFill(t.technician?.color ?? 'var(--blue-40,#3D8BD0)')}}>{t.technician?.initials ?? 'AD'}</div>
                       <div className="flex flex-col min-w-0">
                         <span className="text-[13px] font-medium text-[color:var(--detail-text,#364658)]">{t.technician?.name ?? 'Arnav Desai'}</span>
                         <span className={`text-[11px] ${t.isRunning ? 'text-[color:var(--green-60,#22A06B)]' : 'text-[color:var(--detail-text-muted,#7B8FA5)]'}`}>{t.isRunning ? 'Running' : 'Paused'}</span>
@@ -2576,7 +2578,7 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
                     onClick={() => setExpandedUsers((prev) => { const n = new Set(prev); n.has(u.name) ? n.delete(u.name) : n.add(u.name); return n; })}
                     className="w-full text-left px-3 py-2.5 flex items-center gap-3 cursor-pointer"
                   >
-                    <span className="flex size-6 items-center justify-center rounded-sm text-[10px] font-semibold text-[color:var(--on-fill,#fff)] flex-shrink-0" style={{ backgroundColor: u.color }}>{u.initials}</span>
+                    <span className="flex size-6 items-center justify-center rounded-sm text-[10px] font-semibold text-[color:var(--on-fill,#fff)] flex-shrink-0" style={{ ...requesterFill(u.color)}}>{u.initials}</span>
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center gap-2">
                         <span className="text-[13px] font-medium text-[color:var(--detail-text,#364658)] truncate">{u.name}</span>
@@ -2698,7 +2700,7 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
             {assetNotes.map((n) => (
               <div key={n.id} className="group relative bg-[color:var(--detail-tag-warning-bg,#FFFBEB)] rounded-[10px] p-3">
                 <div className="flex items-center gap-2 mb-1.5">
-                  <span className="flex size-6 items-center justify-center rounded-sm text-[10px] font-semibold text-[color:var(--on-fill,#fff)] flex-shrink-0" style={{ backgroundColor: n.color }}>{n.initials}</span>
+                  <span className="flex size-6 items-center justify-center rounded-sm text-[10px] font-semibold text-[color:var(--on-fill,#fff)] flex-shrink-0" style={{ ...avatarFill(n.color)}}>{n.initials}</span>
                   <span className="text-[12px] font-medium text-[color:var(--detail-text,#364658)]">{n.author}</span>
                   <span className="text-[11px] text-[color:var(--detail-text-faint,#9CA3AF)] ml-auto group-hover:mr-14 transition-[margin] duration-150">{n.time}</span>
                 </div>
@@ -2946,7 +2948,7 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
                   </span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <div className="size-5 rounded-[4px] bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] flex items-center justify-center text-[color:var(--on-fill,#fff)] text-[9px] font-semibold">
+                  <div className="size-5 rounded-[4px] bg-[color:var(--avatar-technician-bg,#3D8BD0)] flex items-center justify-center text-[color:var(--on-fill,#fff)] text-[9px] font-semibold">
                     SJ
                   </div>
                   <span className="text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">Sarah Johnson</span>
@@ -2967,7 +2969,7 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
                   </span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <div className="size-5 rounded-[4px] bg-[color:var(--purple-60-fill,#8B5CF6)] flex items-center justify-center text-[color:var(--on-fill,#fff)] text-[9px] font-semibold">
+                  <div className="size-5 rounded-[4px] bg-[color:var(--avatar-technician-bg,#8B5CF6)] flex items-center justify-center text-[color:var(--on-fill,#fff)] text-[9px] font-semibold">
                     MC
                   </div>
                   <span className="text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">Michael Chen</span>
@@ -2988,7 +2990,7 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
                   </span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <div className="size-5 rounded-[4px] bg-[color:var(--yellow-60-fill,#F59E0B)] flex items-center justify-center text-[color:var(--on-fill,#fff)] text-[9px] font-semibold">
+                  <div className="size-5 rounded-[4px] bg-[color:var(--avatar-technician-bg,#F59E0B)] flex items-center justify-center text-[color:var(--on-fill,#fff)] text-[9px] font-semibold">
                     AD
                   </div>
                   <span className="text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">Arnav Desai</span>
@@ -3916,7 +3918,7 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
               <Lightbulb size={16} className={activeGroup === 'suggestions' ? 'text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text,#364658)]'} />
               {/* Notification dot for AI suggestions */}
               {(hasSimilarTickets() || hasSuggestedKnowledgeMatch()) && activeGroup !== 'suggestions' && (
-                <span className="absolute -top-0.5 -right-0.5 size-2 rounded-full bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)]"></span>
+                <span className="absolute -top-0.5 -right-0.5 size-2 rounded-full bg-[color:var(--avatar-technician-bg,#3D8BD0)]"></span>
               )}
             </button>
           </TooltipTrigger>
@@ -3958,7 +3960,7 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
                 <path d="m19 16 3 3-3 3" />
               </svg>
               {emailNotifications.length > 0 && activeGroup !== 'notifications' && (
-                <span className="absolute -top-0.5 -right-0.5 size-2 rounded-full bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)]"></span>
+                <span className="absolute -top-0.5 -right-0.5 size-2 rounded-full bg-[color:var(--avatar-technician-bg,#3D8BD0)]"></span>
               )}
             </button>
           </TooltipTrigger>

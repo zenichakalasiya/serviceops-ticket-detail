@@ -521,7 +521,7 @@ export function TicketGridToolbar({
                   className="inline-flex items-center gap-2"
                 >
                   <span className={`flex size-4 items-center justify-center rounded-full border-2 transition-colors ${saveVis === o ? 'border-[color:var(--detail-accent,#3D8BD0)]' : 'border-[color:var(--detail-border,#CBD5E1)]'}`}>
-                    {saveVis === o && <span className="size-2 rounded-full bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)]" />}
+                    {saveVis === o && <span className="size-2 rounded-full bg-[color:var(--avatar-technician-bg,#3D8BD0)]" />}
                   </span>
                   <span className="text-[13px] text-[color:var(--detail-text,#364658)]">{o}</span>
                 </button>

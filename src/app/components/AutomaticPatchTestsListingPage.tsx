@@ -148,7 +148,7 @@ const buildDashboard = (rows: Ticket[]): DashConfig => {
 
   const ownerRows = [...new Set(rows.map((t) => String((t as any).x_createdBy)))]
     .map((label) => ({
-      label, value: by((t) => (t as any).x_createdBy === label), color: 'var(--blue-50,#3D8BD0)',
+      label, value: by((t) => (t as any).x_createdBy === label), color: 'var(--chart-blue,#3D8BD0)',
       filter: [{ field: 'x_createdBy', condition: 'is' as const, values: [label] }],
     }))
     .sort((a, b) => b.value - a.value);
@@ -167,7 +167,7 @@ const buildDashboard = (rows: Ticket[]): DashConfig => {
       { icon: PowerOff, color: '#94A3B8', label: 'Disabled', value: rows.length - by(enabledOf), sub: 'will not run again', filter: [{ field: 'x_enabled', condition: 'is', values: ['Disabled'] }] },
       { icon: ListChecks, color: 'var(--yellow-60,#F59E0B)', label: 'Tests pending', value: rows.reduce((a, t) => a + pendingOf(t), 0), sub: 'cases still to run' },
       { icon: Timer, color: 'var(--red-60,#DC2626)', label: 'Never run', value: by((t) => (t as any).x_progress === 'Never run'), sub: 'scheduled but never executed', filter: [{ field: 'x_progress', condition: 'is', values: ['Never run'] }] },
-      { icon: CheckCircle, color: 'var(--blue-50,#3D8BD0)', label: 'Cases completed', value: doneCases, sub: `of ${totalCases} across all schedules` },
+      { icon: CheckCircle, color: 'var(--chart-blue,#3D8BD0)', label: 'Cases completed', value: doneCases, sub: `of ${totalCases} across all schedules` },
     ],
     sections: [
       { kind: 'donut', title: 'By test progress', sub: 'Where each schedule stands', centerLabel: 'Schedules', segs: progressSegs },

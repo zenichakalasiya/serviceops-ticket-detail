@@ -1,3 +1,4 @@
+import { avatarFill } from './appTheme';
 import { useState } from 'react';
 import { X, Clock, ArrowRight } from 'lucide-react';
 import { Tooltip, TooltipTrigger, TooltipContent } from './ui/tooltip';
@@ -192,7 +193,7 @@ function Timeline({ rows, segments }: { rows: Row[]; segments: Seg[] }) {
                 </span>
               </div>
               <div className="mt-1.5 flex items-center gap-1.5 text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">
-                <span className="size-4 rounded-[4px] text-[color:var(--on-fill,#fff)] text-[8px] font-semibold flex items-center justify-center flex-shrink-0" style={{ backgroundColor: userColor(r.user) }}>{initials(r.user)}</span>
+                <span className="size-4 rounded-[4px] text-[color:var(--on-fill,#fff)] text-[8px] font-semibold flex items-center justify-center flex-shrink-0" style={{ ...avatarFill(userColor(r.user))}}>{initials(r.user)}</span>
                 <span className="text-[color:var(--detail-text,#364658)] font-medium">{r.user}</span>
                 <span className="text-[color:var(--input-placeholder-color,#CBD5E1)]">·</span>
                 <span className="truncate">{r.date}</span>

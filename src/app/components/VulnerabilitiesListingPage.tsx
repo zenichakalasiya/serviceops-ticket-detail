@@ -130,7 +130,7 @@ const buildDashboard = (rows: Ticket[]): DashConfig => {
 
   const catRows = [...new Set(rows.map((t) => String((t as any).x_category)))]
     .map((label) => ({
-      label, value: by((t) => (t as any).x_category === label), color: 'var(--blue-50,#3D8BD0)',
+      label, value: by((t) => (t as any).x_category === label), color: 'var(--chart-blue,#3D8BD0)',
       filter: [{ field: 'x_category', condition: 'is' as const, values: [label] }],
     }))
     .sort((a, b) => b.value - a.value);
@@ -154,7 +154,7 @@ const buildDashboard = (rows: Ticket[]): DashConfig => {
       { icon: ShieldAlert, color: 'var(--red-60,#DC2626)', label: 'Critical severity', value: by((t) => sevOf(t) === 'Critical'), sub: `of ${rows.length} detected`, filter: [{ field: 'x_severity', condition: 'is', values: ['Critical'] }] },
       { icon: Bug, color: 'var(--detail-tag-danger-text,#B42318)', label: 'Exploited in the wild', value: exploited, sub: 'active exploitation known', filter: [{ field: 'x_exploited', condition: 'is', values: ['Yes'] }] },
       { icon: Gauge, color: 'var(--orange-65,#F97316)', label: 'CVSS 9.0+', value: by((t) => Number((t as any).x_cvss ?? 0) >= 9), sub: 'critical-scored', filter: [{ field: 'x_cvssBand', condition: 'is', values: ['Critical (9.0+)'] }] },
-      { icon: Monitor, color: 'var(--blue-50,#3D8BD0)', label: 'Endpoints exposed', value: rows.reduce((a, t) => a + endpointsOf(t), 0), sub: 'summed across findings' },
+      { icon: Monitor, color: 'var(--chart-blue,#3D8BD0)', label: 'Endpoints exposed', value: rows.reduce((a, t) => a + endpointsOf(t), 0), sub: 'summed across findings' },
       { icon: ShieldCheck, color: 'var(--green-50,#22C55E)', label: 'Not exploited', value: rows.length - exploited, sub: 'no known exploitation', filter: [{ field: 'x_exploited', condition: 'is', values: ['No'] }] },
     ],
     sections: [

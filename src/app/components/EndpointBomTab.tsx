@@ -54,7 +54,7 @@ function DownloadPopover({ version, type, productLabel, count, onClose }: Downlo
               }`}
             >
               <span className={`mt-0.5 flex size-4 flex-shrink-0 items-center justify-center rounded-full border-2 ${format === o.id ? 'border-[color:var(--detail-accent,#3D8BD0)]' : 'border-[color:var(--detail-border,#CBD5E1)]'}`}>
-                {format === o.id && <span className="size-2 rounded-full bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)]" />}
+                {format === o.id && <span className="size-2 rounded-full bg-[color:var(--avatar-technician-bg,#3D8BD0)]" />}
               </span>
               <span className="min-w-0">
                 <span className="block text-[13px] font-medium text-[color:var(--detail-text,#364658)]">{o.id}</span>

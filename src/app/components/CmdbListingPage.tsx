@@ -199,7 +199,7 @@ const buildDashboard = (tickets: Ticket[]): DashConfig => {
   });
   return {
     tiles: [
-      { icon: Boxes, color: 'var(--blue-50,#3D8BD0)', label: 'Configuration items', value: t.length, sub: 'in the database' },
+      { icon: Boxes, color: 'var(--chart-blue,#3D8BD0)', label: 'Configuration items', value: t.length, sub: 'in the database' },
       {
         icon: ShieldCheck, color: 'var(--green-50,#22C55E)', label: 'Operational', value: n((x) => x.status === 'Operational'),
         sub: 'running as expected', filter: ruleIs('status', 'Operational'), hint: 'Show operational CIs',

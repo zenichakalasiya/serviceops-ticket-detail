@@ -226,10 +226,10 @@ export function RemediationArt() {
       <rect x="14" y="34" width="52" height="44" rx="6" fill="#fff" stroke="var(--border-color-hover,#CBD5E1)" strokeWidth="1.5" />
       <path d="M14 48h52" stroke="var(--border-color-hover,#CBD5E1)" strokeWidth="1.5" />
       <rect x="22" y="56" width="26" height="4" rx="2" fill="var(--detail-border-soft,#DFE5ED)" /><rect x="22" y="64" width="18" height="4" rx="2" fill="var(--detail-border-soft,#EEF2F6)" />
-      <circle cx="22" cy="41" r="2" fill="var(--blue-50,#3D8BD0)" /><rect x="28" y="39.5" width="22" height="3" rx="1.5" fill="#BFDBF5" />
+      <circle cx="22" cy="41" r="2" fill="var(--chart-blue,#3D8BD0)" /><rect x="28" y="39.5" width="22" height="3" rx="1.5" fill="#BFDBF5" />
       {/* on its way */}
-      <path d="M72 56h44" stroke="var(--blue-50,#3D8BD0)" strokeWidth="1.5" strokeDasharray="4 4" strokeLinecap="round" />
-      <path d="M112 51l6 5-6 5" stroke="var(--blue-50,#3D8BD0)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M72 56h44" stroke="var(--chart-blue,#3D8BD0)" strokeWidth="1.5" strokeDasharray="4 4" strokeLinecap="round" />
+      <path d="M112 51l6 5-6 5" stroke="var(--chart-blue,#3D8BD0)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
       {/* the endpoint */}
       <rect x="124" y="28" width="68" height="46" rx="5" fill="#fff" stroke="var(--detail-text-faint,#94A3B8)" strokeWidth="1.5" />
       <path d="M146 84h24M158 74v10" stroke="var(--detail-text-faint,#94A3B8)" strokeWidth="1.5" strokeLinecap="round" />

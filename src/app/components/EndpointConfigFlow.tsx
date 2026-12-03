@@ -61,7 +61,7 @@ function ChainNode({ data }: NodeProps) {
   const Icon = k.icon;
   if (d.kind === 'internet' || d.kind === 'shareddir') {
     return (
-      <div className="relative flex w-[188px] items-center gap-2.5 rounded-lg border border-[color:var(--green-10,#D1E9D6)] bg-[color:var(--page-background-color,#fff)] px-3 py-2.5 shadow-sm">
+      <div className="relative flex w-[188px] items-center gap-2.5 rounded-lg border border-[color:var(--green-05,#D1E9D6)] bg-[color:var(--page-background-color,#fff)] px-3 py-2.5 shadow-sm">
         <Handle type="source" position={Position.Bottom} id="b" className={hiddenHandle} />
         <span className="flex size-8 flex-shrink-0 items-center justify-center rounded-lg" style={{ backgroundColor: '#22C55E1A', color: 'var(--green-60,#16A34A)' }}><Icon size={16} /></span>
         <div className="min-w-0">

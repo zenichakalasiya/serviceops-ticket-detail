@@ -42,13 +42,13 @@
 .sec-h:first-of-type, :scope:is(.sec-h:first-of-type) { margin-top: 0; }
 .grp, :scope:is(.grp) { display: flex; flex-direction: column; }
 .two, :scope:is(.two) { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-.req, :scope:is(.req) { color: var(--red); }
-.err, :scope:is(.err) { color: var(--red); font-size: 12px; margin-top: 5px; }
+.req, :scope:is(.req) { color: var(--dash-danger-text); }
+.err, :scope:is(.err) { color: var(--dash-danger-text); font-size: 12px; margin-top: 5px; }
 /* Duplicate name reads as a WARNING, not an error — amber, not red. */
-.dup-err, :scope:is(.dup-err) { display: flex; align-items: flex-start; gap: 7px; margin: 6px 0 0; padding: 8px 10px; font-size: 12px; line-height: 1.45; color: var(--amber); background: var(--amber-soft); border-radius: 4px; }
+.dup-err, :scope:is(.dup-err) { display: flex; align-items: flex-start; gap: 7px; margin: 6px 0 0; padding: 8px 10px; font-size: 12px; line-height: 1.45; color: var(--dash-warning-text); background: var(--dash-warning-bg); border-radius: 4px; }
 .dup-err .ico, :scope:is(.dup-err) .ico { flex: none; margin-top: 1px; }
-.dup-err b, :scope:is(.dup-err) b { font-weight: 600; color: var(--amber); }
-.input.bad, :scope:is(.input.bad) { border-color: var(--amber); }
+.dup-err b, :scope:is(.dup-err) b { font-weight: 600; color: var(--dash-warning-text); }
+.input.bad, :scope:is(.input.bad) { border-color: var(--dash-warning-text); }
 .sec-title, :scope:is(.sec-title) { font-size: 14px; font-weight: 600; color: var(--ink); margin-bottom: 10px; }
 /* the predefined info note is the first thing in the panel; it should not also carry
    the heading step on top of the container gap */
@@ -66,13 +66,13 @@
 }
 /* the access one-liner sits in its own soft box, not as loose grey text under the control */
 .oneliner, :scope:is(.oneliner) { display: flex; align-items: center; gap: 8px; margin: 10px 0 0; padding: 9px 11px; background: var(--surface-2); border-radius: 4px; font-size: 13px; color: var(--ink-2); }
-.oneliner .ico, :scope:is(.oneliner) .ico { color: var(--muted); flex: none; }
+.oneliner .ico, :scope:is(.oneliner) .ico { color: var(--dash-text-muted); flex: none; }
 /* predefined-dashboard note — same treatment as the predefined-widget line in the builder */
 .pd-note, :scope:is(.pd-note) { display: flex; align-items: flex-start; gap: 8px; margin: 0; font-size: 13px; line-height: 1.5; color: var(--primary-700); background: var(--primary-softer); border: 1px solid var(--primary-soft); border-radius: 4px; padding: 10px 12px; }
 .pd-note .ico, :scope:is(.pd-note) .ico { flex: none; margin-top: 1px; }
 /* `.plain` is the toggle's own description — loose grey text, no box, since it explains a
    switch rather than reporting the consequence of a choice */
-.oneliner.plain, :scope:is(.oneliner.plain) { display: block; margin: 3px 0 0; padding: 0; background: none; border-radius: 0; font-size: 12px; line-height: 1.5; color: var(--muted); }
+.oneliner.plain, :scope:is(.oneliner.plain) { display: block; margin: 3px 0 0; padding: 0; background: none; border-radius: 0; font-size: 12px; line-height: 1.5; color: var(--dash-text-muted); }
 /* category + add new */
 .cat-row, :scope:is(.cat-row) { position: relative; display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: start; }
 .cat-new, :scope:is(.cat-new) { height: 36px; white-space: nowrap; color: var(--primary-700); border-color: var(--border-strong); }
@@ -90,10 +90,10 @@
    other people see. The word removes the guess. */
 .sw, :scope:is(.sw) { width: 58px; height: 24px; border-radius: 999px; border: 1px solid var(--border-strong); background: var(--surface-2); position: relative; transition: background .15s, border-color .15s; flex: none; }
 .sw i, :scope:is(.sw) i { position: absolute; top: 2px; left: 2px; width: 18px; height: 18px; border-radius: 50%; background: var(--muted-2); transition: left .15s, background .15s; box-shadow: var(--sh-sm); }
-.sw b, :scope:is(.sw) b { position: absolute; top: 0; right: 8px; line-height: 22px; font-size: 10px; font-weight: 700; letter-spacing: .4px; color: var(--muted); transition: color .15s; }
-.sw.on, :scope:is(.sw.on) { background: var(--green-soft); border-color: color-mix(in srgb, var(--green) 40%, transparent); }
-.sw.on i, :scope:is(.sw.on) i { left: 38px; background: var(--green); }
-.sw.on b, :scope:is(.sw.on) b { right: auto; left: 9px; color: var(--green); }
+.sw b, :scope:is(.sw) b { position: absolute; top: 0; right: 8px; line-height: 22px; font-size: 10px; font-weight: 700; letter-spacing: .4px; color: var(--dash-text-muted); transition: color .15s; }
+.sw.on, :scope:is(.sw.on) { background: var(--dash-success-bg); border-color: color-mix(in srgb, var(--dash-success-text) 40%, transparent); }
+.sw.on i, :scope:is(.sw.on) i { left: 38px; background: var(--dash-success-text); }
+.sw.on b, :scope:is(.sw.on) b { right: auto; left: 9px; color: var(--dash-success-text); }
 /* layout controls */
 /* live preview */
 /* ---- Default landing scope: who does this become the home screen for? ---- */

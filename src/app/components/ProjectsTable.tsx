@@ -216,7 +216,7 @@ export function ProjectsTable({
                     <span className="block h-[4px] w-16 overflow-hidden rounded-full bg-[color:var(--detail-segment-active-bg,#EEF1F4)]">
                       <span
                         className="block h-full rounded-full"
-                        style={{ width: `${p.completion}%`, backgroundColor: p.completion === 100 ? 'var(--green-60-fill,#16A34A)' : 'var(--blue-50-fill,#3D8BD0)' }}
+                        style={{ width: `${p.completion}%`, backgroundColor: p.completion === 100 ? 'var(--green-60-fill,#16A34A)' : 'var(--chart-blue,#3D8BD0)' }}
                       />
                     </span>
                     <span className="text-[12px] tabular-nums text-[color:var(--detail-text,#364658)]">{p.completion}%</span>

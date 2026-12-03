@@ -102,7 +102,7 @@ export function ConfirmDialog({
       <div onClick={(e) => e.target === e.currentTarget && onCancel()} style={{ position: 'fixed', inset: 0, zIndex: 10040, background: 'rgba(27,28,46,.38)', display: 'grid', placeItems: 'center', padding: 20 }}>
         <div role="alertdialog" aria-modal="true" className="w-[340px] max-w-full rounded-lg border border-[var(--border)] bg-[var(--surface)] px-[18px] py-4 shadow-[var(--sh-lg)]">
           <div className="mb-2 flex items-center gap-2.5">
-            <span className={`grid size-[30px] flex-none place-items-center rounded ${danger ? 'bg-[var(--red-soft)] text-[var(--red)]' : 'bg-[var(--surface-2)] text-[var(--muted)]'}`}>
+            <span className={`grid size-[30px] flex-none place-items-center rounded ${danger ? 'bg-[var(--dash-danger-bg)] text-[var(--dash-danger-text)]' : 'bg-[var(--surface-2)] text-[var(--dash-text-muted)]'}`}>
               <Icon name={danger ? 'alert' : 'info'} size={18} />
             </span>
             <b className="text-[14px] text-[var(--ink)]">{title}</b>
@@ -115,7 +115,7 @@ export function ConfirmDialog({
             <button
               ref={btn}
               className={`btn btn-sm ${danger ? '' : 'btn-primary'}`}
-              style={danger ? { background: 'var(--red)', borderColor: 'var(--red)', color: '#fff', fontWeight: 600 } : undefined}
+              style={danger ? { background: 'var(--dash-danger-text)', borderColor: 'var(--dash-danger-text)', color: '#fff', fontWeight: 600 } : undefined}
               onClick={onConfirm}
             >
               {confirmLabel}
@@ -143,7 +143,7 @@ export function Hint({ text }: { text: string }) {
     <>
       <span
         ref={el} tabIndex={0} onMouseEnter={show} onMouseLeave={() => setPos(null)} onFocus={show} onBlur={() => setPos(null)}
-        style={{ display: 'inline-grid', placeItems: 'center', marginLeft: 5, color: 'var(--muted)', cursor: 'help', verticalAlign: -2 }}
+        style={{ display: 'inline-grid', placeItems: 'center', marginLeft: 5, color: 'var(--dash-text-muted)', cursor: 'help', verticalAlign: -2 }}
       >
         <Icon name="info" size={13} />
       </span>

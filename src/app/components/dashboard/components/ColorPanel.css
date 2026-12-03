@@ -33,7 +33,7 @@
 .cpx-f-hex, :scope:is(.cpx-f-hex) { flex: 2.6; }
 .cpx-f input, :scope:is(.cpx-f) input { width: 100%; min-width: 0; height: 28px; padding: 0 4px; text-align: center; border: 1px solid var(--border-control); border-radius: var(--r); background: var(--surface-2); color: var(--ink); font-size: 12px; outline: none; }
 .cpx-f input:focus, :scope:is(.cpx-f) input:focus { border-color: var(--primary); background: var(--surface); }
-.cpx-f span, :scope:is(.cpx-f) span { font-size: 11px; color: var(--muted); }
+.cpx-f span, :scope:is(.cpx-f) span { font-size: 11px; color: var(--dash-text-muted); }
 .cpx-foot, :scope:is(.cpx-foot) { margin-top: auto; display: flex; justify-content: flex-end; gap: 8px; }
 }
 

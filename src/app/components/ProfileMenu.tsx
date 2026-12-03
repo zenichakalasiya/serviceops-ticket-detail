@@ -48,7 +48,7 @@ export function ProfileMenu() {
   /* Screens on the new palette have the product's own light / dark theme (appTheme); the Dashboard keeps its own. */
   const rethemed = MONO_PAGES.has(hash.slice(2).split('/')[0].split('?')[0]);
   const palette = useAppPalette();
-  const onMono = rethemed && palette === 'black';
+  const onMono = rethemed && palette !== 'blue';
   const appTheme = useAppTheme();
   const theme = onMono ? appTheme : store.ui.theme === 'dark' ? 'dark' : 'light';
   /* On the Black theme one Mode switch drives everything, the Dashboard's own tokens included. */
@@ -64,7 +64,7 @@ export function ProfileMenu() {
         title={CURRENT_USER}
         aria-haspopup="dialog"
         aria-expanded={!!pos}
-        className="flex h-[32px] w-[32px] items-center justify-center rounded bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] text-[11px] font-semibold text-[color:var(--on-fill,#fff)] hover:bg-[color:var(--primary-button-hover-bg,#2d6ca0)] hover:[--on-fill:var(--primary-button-text,#fff)]"
+        className="flex h-[32px] w-[32px] items-center justify-center rounded bg-[color:var(--avatar-technician-bg,#3D8BD0)] text-[11px] font-semibold text-[color:var(--on-fill,#fff)] hover:brightness-95"
       >
         {CURRENT_USER_INITIALS}
       </button>
@@ -77,7 +77,7 @@ export function ProfileMenu() {
           className="fixed z-[10060] w-[280px] overflow-hidden rounded-lg border border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)] shadow-[0_12px_32px_rgba(16,24,40,0.14)]"
         >
           <div className="flex items-start gap-3 px-4 py-3.5">
-            <span className="flex size-10 flex-none items-center justify-center rounded bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] text-[13px] font-semibold text-[color:var(--on-fill,#fff)]">{CURRENT_USER_INITIALS}</span>
+            <span className="flex size-10 flex-none items-center justify-center rounded bg-[color:var(--avatar-technician-bg,#3D8BD0)] text-[13px] font-semibold text-[color:var(--on-fill,#fff)]">{CURRENT_USER_INITIALS}</span>
             <div className="min-w-0">
               <div className="truncate text-[14px] font-semibold text-[color:var(--detail-text,#364658)]">{CURRENT_USER}</div>
               <div className="truncate text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">{EMAIL}</div>
@@ -91,6 +91,7 @@ export function ProfileMenu() {
               <div className="pill-track w-full" role="radiogroup" aria-label="Colour theme">
                 <button type="button" aria-pressed={palette === 'blue'} onClick={() => setAppPalette('blue')}>Blue</button>
                 <button type="button" aria-pressed={palette === 'black'} onClick={() => setAppPalette('black')}>Black</button>
+                <button type="button" aria-pressed={palette === 'black-final'} onClick={() => setAppPalette('black-final')}>Black Final</button>
               </div>
             </div>
           )}

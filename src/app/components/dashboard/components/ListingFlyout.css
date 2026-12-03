@@ -6,7 +6,7 @@
 :scope { width: 300px; background: var(--surface); border-right: 1px solid var(--border); display: flex; flex-direction: column; height: 100%; }
 .fhead, :scope:is(.fhead) { display: flex; align-items: center; justify-content: space-between; padding: 12px 12px 8px; }
 .ftitle, :scope:is(.ftitle) { font-weight: 600; font-size: 15px; }
-.ic, :scope:is(.ic) { width: 30px; height: 30px; border: none; background: transparent; color: var(--muted); border-radius: 4px; display: grid; place-items: center; }
+.ic, :scope:is(.ic) { width: 30px; height: 30px; border: none; background: transparent; color: var(--dash-text-muted); border-radius: 4px; display: grid; place-items: center; }
 .ic:hover, :scope:is(.ic:hover) { background: var(--surface-2); color: var(--ink); }
 /* the primary create action — same filled treatment as the topbar's +, sized to this
    header so it sits level with the 30px ghost chevron opposite it */
@@ -15,18 +15,18 @@
 .row, :scope:is(.row) { display: flex; align-items: center; } .gap-6, :scope:is(.gap-6) { gap: 6px; }
 /* footer: Manage all dashboards, on its own */
 .ffoot, :scope:is(.ffoot) { border-top: 1px solid var(--border); padding: 10px; display: flex; align-items: center; gap: 4px; }
-.appearance-link, :scope:is(.appearance-link) { flex: none; width: 34px; height: 34px; display: grid; place-items: center; border: none; background: transparent; color: var(--muted); border-radius: var(--r); }
+.appearance-link, :scope:is(.appearance-link) { flex: none; width: 34px; height: 34px; display: grid; place-items: center; border: none; background: transparent; color: var(--dash-text-muted); border-radius: var(--r); }
 .appearance-link:hover, :scope:is(.appearance-link:hover) { background: var(--surface-2); color: var(--ink); }
 .appearance-link.on, :scope:is(.appearance-link.on) { background: var(--primary-soft); color: var(--primary); }
 .manage-link, :scope:is(.manage-link) { flex: 1; min-width: 0; display: flex; align-items: center; gap: 9px; padding: 9px 12px; border: none; background: transparent; color: var(--ink-2); font-weight: 600; font-size: 13px; border-radius: 4px; }
 .manage-link:hover, :scope:is(.manage-link:hover) { background: var(--surface-2); color: var(--ink); }
-.manage-link .ml-arrow, :scope:is(.manage-link) .ml-arrow { margin-left: auto; color: var(--muted); }
+.manage-link .ml-arrow, :scope:is(.manage-link) .ml-arrow { margin-left: auto; color: var(--dash-text-muted); }
 /* inline underline tabs (matches the Add-Widget side popup). Four labels are wider than
    300px, so the strip scrolls sideways instead of clipping "Predefined". The scrollbar is
    hidden — a visible one under a 1px rule reads as a broken border. */
 .tabs2, :scope:is(.tabs2) { display: flex; gap: 0; padding: 0 12px; border-bottom: 1px solid var(--border); margin-bottom: 8px; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; -ms-overflow-style: none; }
 .tabs2::-webkit-scrollbar, :scope:is(.tabs2)::-webkit-scrollbar { display: none; }
-.t2, :scope:is(.t2) { border: none; background: transparent; padding: 9px 2px; margin-right: 14px; color: var(--muted); font-weight: 500; font-size: 13px; border-bottom: 2px solid transparent; white-space: nowrap; flex: none; }
+.t2, :scope:is(.t2) { border: none; background: transparent; padding: 9px 2px; margin-right: 14px; color: var(--dash-text-muted); font-weight: 500; font-size: 13px; border-bottom: 2px solid transparent; white-space: nowrap; flex: none; }
 .t2:last-child, :scope:is(.t2:last-child) { margin-right: 0; }
 .t2:hover, :scope:is(.t2:hover) { color: var(--ink); }
 .t2.on, :scope:is(.t2.on) { color: var(--primary-700); border-bottom-color: var(--primary); }
@@ -45,10 +45,10 @@
    a category from the boards inside it. */
 .grp-head, :scope:is(.grp-head) { display: flex; align-items: center; gap: 8px; width: 100%; height: 34px; border: none; background: transparent; padding: 0 10px; border-radius: 4px; color: var(--ink); font-weight: 600; font-size: 12px; text-align: left; }
 .grp-head:hover, :scope:is(.grp-head:hover) { background: var(--surface-2); }
-.grp-head > .ico, :scope:is(.grp-head) > .ico { flex: none; color: var(--muted); }
+.grp-head > .ico, :scope:is(.grp-head) > .ico { flex: none; color: var(--dash-text-muted); }
 .gname, :scope:is(.gname) { flex: 1; }
 /* §7.4 count badge — rounded-sm, not a pill; a pill reads as something you can press */
-.gcount, :scope:is(.gcount) { font-size: 11px; color: var(--muted); background: var(--surface-2); border-radius: var(--r-sm); padding: 1px 6px; font-weight: 600; }
+.gcount, :scope:is(.gcount) { font-size: 11px; color: var(--dash-text-muted); background: var(--surface-2); border-radius: var(--r-sm); padding: 1px 6px; font-weight: 600; }
 .items, :scope:is(.items) { display: flex; flex-direction: column; gap: 1px; padding: 1px 0 4px; }
 /* A DASHBOARD row = admin's sub-module row: same 34px height and 12px label as its
    parent, indented, with a 16px muted glyph left saying WHICH KIND of board it is. */
@@ -67,9 +67,9 @@
    line up) rather than from a drawn box, and the glyph is quiet enough that the name
    stays the thing you read first. Colour still carries state: muted at rest, ink on
    hover, primary on the current board — matching the name beside it. */
-/* the kind glyph. 16px and --muted, exactly as the admin sidebar paints its sub-module
+/* the kind glyph. 16px and --dash-text-muted, exactly as the admin sidebar paints its sub-module
    icons — one grey down the whole list, so the column reads as structure, not status. */
-.ibox, :scope:is(.ibox) { flex: none; width: 16px; height: 16px; display: grid; place-items: center; color: var(--muted); }
+.ibox, :scope:is(.ibox) { flex: none; width: 16px; height: 16px; display: grid; place-items: center; color: var(--dash-text-muted); }
 /* deliberately NOT recoloured when active — see .ibox */
 .lk, :scope:is(.lk) { color: var(--muted-2); flex: none; }
 .iname, :scope:is(.iname) { flex: 0 1 auto; min-width: 0; font-size: 12px; }
@@ -81,7 +81,7 @@
 .def-lead, :scope:is(.def-lead) { color: var(--primary); flex: none; }
 /* the home icon beside the default's name in the category/Favourite/Recently rows */
 .def-mark, :scope:is(.def-mark) { flex: none; color: var(--primary); }
-.lk.arch, :scope:is(.lk.arch) { color: var(--muted); }
+.lk.arch, :scope:is(.lk.arch) { color: var(--dash-text-muted); }
 /* THE ACTION SLOTS. At rest the star is the RIGHTMOST thing in the row. On hover the
    three-dots takes that rightmost place and the star steps one slot to its left.
 
@@ -96,9 +96,9 @@
 .hov, :scope:is(.hov) { display: none; align-items: center; gap: 2px; }
 .item:hover .hov, .item.menu-open .hov, :scope:is(.item:hover) .hov, :scope:is(.item.menu-open) .hov { display: flex; }
 .item.menu-open, :scope:is(.item.menu-open) { background: var(--surface-2); }
-.hb, :scope:is(.hb) { width: 24px; height: 24px; border: none; background: transparent; color: var(--muted); border-radius: 4px; display: grid; place-items: center; }
+.hb, :scope:is(.hb) { width: 24px; height: 24px; border: none; background: transparent; color: var(--dash-text-muted); border-radius: 4px; display: grid; place-items: center; }
 .hb:hover, :scope:is(.hb:hover) { background: var(--surface); }
-.hb.del:hover, :scope:is(.hb.del:hover) { color: var(--red); background: var(--red-soft); }
+.hb.del:hover, :scope:is(.hb.del:hover) { color: var(--dash-danger-text); background: var(--dash-danger-bg); }
 /* The star is on EVERY row, always — rightmost at rest, immediately left of the
    three-dots on hover. Grey says "you can favourite this"; gold says "you did". It used
    to appear only on hover, which meant the control people use most had to be found by
@@ -111,6 +111,6 @@
 /* teleported per-row menu — fixed to viewport so it isn't clipped by the scroll area */
 .row-menu, :scope:is(.row-menu) { position: fixed; z-index: 61; }
 .row-backdrop, :scope:is(.row-backdrop) { position: fixed; inset: 0; z-index: 59; }
-.none, :scope:is(.none) { padding: 24px 12px; text-align: center; color: var(--muted); font-size: 13px; }
+.none, :scope:is(.none) { padding: 24px 12px; text-align: center; color: var(--dash-text-muted); font-size: 13px; }
 .ellip, :scope:is(.ellip) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 }

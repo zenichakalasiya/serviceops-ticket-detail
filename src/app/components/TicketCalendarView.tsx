@@ -248,7 +248,7 @@ export const EventTip = ({
               tip={t.assignedTo.name && t.assignedTo.name !== 'Unassigned' ? `Assigned to ${t.assignedTo.name}` : 'Unassigned'}
             >
               {t.assignedTo.name && t.assignedTo.name !== 'Unassigned' ? (
-                <span className="flex size-5 flex-shrink-0 items-center justify-center rounded bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] text-[9px] font-semibold text-[color:var(--on-fill,#fff)]">
+                <span className="flex size-5 flex-shrink-0 items-center justify-center rounded bg-[color:var(--avatar-technician-bg,#3D8BD0)] text-[9px] font-semibold text-[color:var(--on-fill,#fff)]">
                   {t.assignedTo.initials}
                 </span>
               ) : (

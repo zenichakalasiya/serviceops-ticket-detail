@@ -134,7 +134,7 @@ export function AddWorkLogModal({ isOpen, onClose, onAdd, editingLog, onUpdate }
                       >
                         <span
                           className="size-6 rounded flex items-center justify-center text-[10px] font-semibold text-[color:var(--on-fill,#fff)] flex-shrink-0"
-                          style={{ backgroundColor: t.color }}
+                          style={{ ...avatarFill(t.color) }}
                         >
                           {t.initials}
                         </span>

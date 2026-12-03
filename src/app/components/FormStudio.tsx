@@ -263,12 +263,12 @@ function SectionGlyph() {
       <rect x="10" y="12" width="47" height="9" rx="3" fill="#fff" stroke="#E2E8F0" />
       <rect x="63" y="12" width="47" height="9" rx="3" fill="#fff" stroke="#E2E8F0" />
       {/* the new section */}
-      <rect x="1" y="28" width="118" height="35" rx="7" fill="#F5FAFF" stroke="var(--blue-50,#3D8BD0)" strokeDasharray="4 3" />
-      <rect x="10" y="35" width="30" height="5" rx="2.5" fill="var(--blue-50,#3D8BD0)" />
+      <rect x="1" y="28" width="118" height="35" rx="7" fill="#F5FAFF" stroke="var(--chart-blue,#3D8BD0)" strokeDasharray="4 3" />
+      <rect x="10" y="35" width="30" height="5" rx="2.5" fill="var(--chart-blue,#3D8BD0)" />
       <path d="M46 37.5h46" stroke="#BFDBF3" strokeWidth="1.5" strokeLinecap="round" />
       <rect x="10" y="46" width="38" height="9" rx="3" fill="#fff" stroke="#BFDBF3" />
       <rect x="54" y="46" width="38" height="9" rx="3" fill="#fff" stroke="#BFDBF3" />
-      <circle cx="106" cy="45.5" r="8" fill="var(--blue-50,#3D8BD0)" />
+      <circle cx="106" cy="45.5" r="8" fill="var(--chart-blue,#3D8BD0)" />
       <path d="M106 41.5v8M102 45.5h8" stroke="#fff" strokeWidth="1.8" strokeLinecap="round" />
     </svg>
   );
@@ -681,7 +681,7 @@ export function FormStudio({ title, noun, fields, onFields, rulesUsing, toolbarS
   /* Help (Zeni, 16 Nov 2026): a small button at the form's bottom right opens a compact card of SHORT POINTS —
      about the selected field first, then how to build a form. The right panel stays for fields and settings. */
   const points = (items: string[]) => (
-    <ul className="mt-1.5 flex flex-col gap-1">{items.map((t) => <li key={t} className="flex gap-2 text-[12px] leading-[1.5] text-[color:var(--detail-text-secondary,#475569)]"><span className="mt-[7px] size-1 flex-shrink-0 rounded-full bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)]" />{t}</li>)}</ul>
+    <ul className="mt-1.5 flex flex-col gap-1">{items.map((t) => <li key={t} className="flex gap-2 text-[12px] leading-[1.5] text-[color:var(--detail-text-secondary,#475569)]"><span className="mt-[7px] size-1 flex-shrink-0 rounded-full bg-[color:var(--avatar-technician-bg,#3D8BD0)]" />{t}</li>)}</ul>
   );
   const sentences = (t: string) => t.split(/(?<=\.)\s+/).map((x) => x.trim()).filter(Boolean);
   const helpFloat = (

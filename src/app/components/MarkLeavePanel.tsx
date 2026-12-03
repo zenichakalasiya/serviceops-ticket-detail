@@ -308,7 +308,7 @@ export function MarkLeavePanel({
             <div>
               <label className={LABEL}>Technician{REQ}</label>
               <div className="flex items-center gap-3 rounded border border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--detail-surface,#F8FAFC)] px-3 py-2.5">
-                <span className="flex size-8 flex-shrink-0 items-center justify-center rounded bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] text-[11px] font-semibold text-[color:var(--on-fill,#fff)]">
+                <span className="flex size-8 flex-shrink-0 items-center justify-center rounded bg-[color:var(--avatar-technician-bg,#3D8BD0)] text-[11px] font-semibold text-[color:var(--on-fill,#fff)]">
                   {member.initials}
                 </span>
                 <span className="min-w-0">
@@ -416,7 +416,7 @@ export function MarkLeavePanel({
                           const c = byName.get(name);
                           return (
                             <span className="flex min-w-0 items-center gap-2">
-                              <span className="flex size-5 flex-shrink-0 items-center justify-center rounded bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] text-[9px] font-medium text-[color:var(--on-fill,#fff)]">
+                              <span className="flex size-5 flex-shrink-0 items-center justify-center rounded bg-[color:var(--avatar-technician-bg,#3D8BD0)] text-[9px] font-medium text-[color:var(--on-fill,#fff)]">
                                 {c?.initials ?? ''}
                               </span>
                               <span className="truncate text-[13px] text-[color:var(--detail-text,#364658)]">{name}</span>

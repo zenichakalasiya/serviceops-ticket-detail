@@ -203,7 +203,7 @@ export function KnowledgeHome({ rows }: { rows: Ticket[] }) {
                       {/* The product's own people avatar — the same blue initials chip the
                           grid's Author column uses, so one person looks like one person. */}
                       <span className="flex min-w-0 items-center gap-2">
-                        <span className="flex h-5 w-5 flex-shrink-0 items-center justify-center rounded bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] text-[9px] font-medium text-[color:var(--on-fill,#fff)]">
+                        <span className="flex h-5 w-5 flex-shrink-0 items-center justify-center rounded bg-[color:var(--avatar-technician-bg,#3D8BD0)] text-[9px] font-medium text-[color:var(--on-fill,#fff)]">
                           {row.assignedTo.initials}
                         </span>
                         <span className="truncate text-[12px] text-[color:var(--detail-text,#364658)]">{row.assignedTo.name}</span>

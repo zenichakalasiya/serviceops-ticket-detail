@@ -138,7 +138,7 @@ const buildDashboard = (tickets: Ticket[]): DashConfig => {
   const units = t.reduce((s, x) => s + (x.x_availableQty ?? 0), 0);
   return {
     tiles: [
-      { icon: Package, color: 'var(--blue-50,#3D8BD0)', label: 'Item types', value: t.length, sub: 'in the store' },
+      { icon: Package, color: 'var(--chart-blue,#3D8BD0)', label: 'Item types', value: t.length, sub: 'in the store' },
       { icon: Boxes, color: 'var(--green-50,#22C55E)', label: 'Units in stock', value: units.toLocaleString('en-IN'), sub: 'available to allocate' },
       {
         icon: AlertTriangle, color: 'var(--red-60,#DC2626)', label: 'Out of stock', value: n((x) => x.x_stockBand === 'Out of stock'),

@@ -175,7 +175,7 @@ const buildDashboard = (tickets: Ticket[]): DashConfig => {
   });
   return {
     tiles: [
-      { icon: ShoppingCart, color: 'var(--blue-50,#3D8BD0)', label: 'Purchase orders', value: t.length, sub: 'in the pipeline' },
+      { icon: ShoppingCart, color: 'var(--chart-blue,#3D8BD0)', label: 'Purchase orders', value: t.length, sub: 'in the pipeline' },
       {
         icon: PackageOpen, color: 'var(--purple-60,#8B5CF6)', label: 'Open orders', value: n((x) => OPEN_STATUSES.includes(x.status)),
         sub: 'not yet fully received', filter: [{ field: 'status', condition: 'is', values: OPEN_STATUSES }], hint: 'Show open orders',

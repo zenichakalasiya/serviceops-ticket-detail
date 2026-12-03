@@ -281,7 +281,7 @@ export function KnowledgeArticleContent({ articleId, title, centered = false, ma
                   used to crowd onto this row too, which made three unrelated things compete for
                   the same line. */}
               <div className="mt-4 flex min-w-0 items-center gap-2">
-                <span className="flex size-6 flex-shrink-0 items-center justify-center rounded bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] text-[10px] font-semibold text-[color:var(--on-fill,#fff)]">
+                <span className="flex size-6 flex-shrink-0 items-center justify-center rounded bg-[color:var(--avatar-technician-bg,#3D8BD0)] text-[10px] font-semibold text-[color:var(--on-fill,#fff)]">
                   {initials}
                 </span>
                 <span className="min-w-0">

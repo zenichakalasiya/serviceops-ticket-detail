@@ -1,6 +1,6 @@
 @scope (.dc-FilterMenu) {
   .fm, :scope:is(.fm) { position: relative; display: inline-flex; }
-  .fm-btn, :scope:is(.fm-btn) { position: relative; width: 34px; height: 32px; border: 1px solid var(--border-strong); background: var(--surface); color: var(--muted); border-radius: 4px; display: grid; place-items: center; }
+  .fm-btn, :scope:is(.fm-btn) { position: relative; width: 34px; height: 32px; border: 1px solid var(--border-strong); background: var(--surface); color: var(--dash-text-muted); border-radius: 4px; display: grid; place-items: center; }
   .fm-btn:hover, :scope:is(.fm-btn:hover) { color: var(--ink); background: var(--surface-2); }
   .fm-btn.on, :scope:is(.fm-btn.on) { border-color: var(--primary); color: var(--primary-700); background: var(--primary-soft); }
   .fm-dot, :scope:is(.fm-dot) { position: absolute; top: -5px; right: -5px; min-width: 15px; height: 15px; padding: 0 3px; display: grid; place-items: center; background: var(--primary); color: #fff; border-radius: 999px; font-size: 10px; font-weight: 700; line-height: 1; }
@@ -8,7 +8,7 @@
   .fm-back, :scope:is(.fm-back) { position: fixed; inset: 0; z-index: 149; }
   .fm-pop, :scope:is(.fm-pop) { position: fixed; z-index: 150; width: 210px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-lg); box-shadow: var(--sh-pop); padding: 6px; }
 
-  .fm-head, :scope:is(.fm-head) { display: flex; align-items: center; justify-content: space-between; padding: 4px 7px 6px; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .4px; color: var(--muted); }
+  .fm-head, :scope:is(.fm-head) { display: flex; align-items: center; justify-content: space-between; padding: 4px 7px 6px; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .4px; color: var(--dash-text-muted); }
   .fm-clr, :scope:is(.fm-clr) { border: none; background: transparent; color: var(--primary-700); font-size: 11px; font-weight: 700; text-transform: none; letter-spacing: 0; }
   .fm-clr:hover, :scope:is(.fm-clr:hover) { text-decoration: underline; }
 

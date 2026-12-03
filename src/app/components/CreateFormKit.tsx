@@ -276,8 +276,8 @@ function Art({ children }: { children: React.ReactNode }) {
 /** The blue "+" badge the add-something pictures share. */
 const PlusBadge = ({ x, y }: { x: number; y: number }) => (
   <>
-    <circle cx={x} cy={y} r="11" fill="#FFFFFF" stroke="var(--blue-50,#3D8BD0)" strokeWidth="2.25" />
-    <path d={`M${x} ${y - 5} V${y + 5} M${x - 5} ${y} H${x + 5}`} stroke="var(--blue-50,#3D8BD0)" strokeWidth="2.25" strokeLinecap="round" />
+    <circle cx={x} cy={y} r="11" fill="#FFFFFF" stroke="var(--chart-blue,#3D8BD0)" strokeWidth="2.25" />
+    <path d={`M${x} ${y - 5} V${y + 5} M${x - 5} ${y} H${x + 5}`} stroke="var(--chart-blue,#3D8BD0)" strokeWidth="2.25" strokeLinecap="round" />
   </>
 );
 
@@ -292,8 +292,8 @@ export function EmptyEndpointsArt() {
       <path d="M66 81 H84 M75 74 V81" stroke="#CBD5E1" strokeWidth="1.75" strokeLinecap="round" />
       <rect x="56" y="44" width="20" height="2.4" rx="1.2" fill="#E2E8F0" />
       <rect x="56" y="50" width="30" height="2.4" rx="1.2" fill="#EEF2F6" />
-      <circle cx="108" cy="62" r="13" fill="#FFFFFF" stroke="var(--blue-50,#3D8BD0)" strokeWidth="2.25" />
-      <path d="M117.5 71.5 L126 80" stroke="var(--blue-50,#3D8BD0)" strokeWidth="3" strokeLinecap="round" />
+      <circle cx="108" cy="62" r="13" fill="#FFFFFF" stroke="var(--chart-blue,#3D8BD0)" strokeWidth="2.25" />
+      <path d="M117.5 71.5 L126 80" stroke="var(--chart-blue,#3D8BD0)" strokeWidth="3" strokeLinecap="round" />
       <path d="M103.5 57.5 L112.5 66.5 M112.5 57.5 L103.5 66.5" stroke="var(--blue-20,#9DC3E8)" strokeWidth="2" strokeLinecap="round" />
     </Art>
   );
@@ -421,7 +421,7 @@ export function EmptyConditionsArt() {
         <rect x="84" y="34" width="15" height="12" rx="2.5" fill="#F8FAFC" stroke="#CBD5E1" strokeWidth="1" />
         <text x="88.5" y="42.5" fill="#364658">is</text>
         <rect x="102" y="34" width="26" height="12" rx="2.5" fill="#EBF5FF" stroke="var(--blue-20,#9DC3E8)" strokeWidth="1" />
-        <text x="106" y="42.5" fill="var(--blue-50,#3D8BD0)">High</text>
+        <text x="106" y="42.5" fill="var(--chart-blue,#3D8BD0)">High</text>
         <text x="21" y="66" fill="#B6C2D1">And</text>
       </g>
       <rect x="47" y="58" width="34" height="12" rx="2.5" fill="#FFFFFF" stroke="#CBD5E1" strokeWidth="1" strokeDasharray="3 2.5" />

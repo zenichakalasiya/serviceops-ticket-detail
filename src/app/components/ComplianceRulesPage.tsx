@@ -49,8 +49,8 @@ function RuleNotRunArt() {
         </g>
       ))}
       {/* the clock: waiting for its first scan */}
-      <circle cx="70" cy="82" r="12" fill="#FFFFFF" stroke="var(--blue-50,#3D8BD0)" strokeWidth="2" />
-      <path d="M70 76 V82 L74 85" stroke="var(--blue-50,#3D8BD0)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+      <circle cx="70" cy="82" r="12" fill="#FFFFFF" stroke="var(--chart-blue,#3D8BD0)" strokeWidth="2" />
+      <path d="M70 76 V82 L74 85" stroke="var(--chart-blue,#3D8BD0)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );
 }

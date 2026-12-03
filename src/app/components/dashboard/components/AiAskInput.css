@@ -24,7 +24,7 @@ input, :scope:is(input) {
 input::placeholder, :scope:is(input)::placeholder { color: var(--ai-ink); opacity: .6; }
 .aa-send, :scope:is(.aa-send) {
   flex: none; width: 30px; height: 30px; border: none; border-radius: 50%;
-  display: grid; place-items: center; color: var(--muted); background: transparent;
+  display: grid; place-items: center; color: var(--dash-text-muted); background: transparent;
   transition: all .14s;
 }
 :scope.lg .aa-send { width: 36px; height: 36px; }
