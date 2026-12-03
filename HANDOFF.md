@@ -17,12 +17,15 @@ default. Details: CLAUDE.md › "Black Final theme + palette audit".
 - Admin page background white; form-builder fields visible on hover.
 - Palette audit of ServiceOps (screens and code) and of the OneOps product, with filters by result, mode and area.
 
+## Later the same day
+- Left icon rail redesigned for Black Final (neutral icons, black selected icon on a darker pill). Values in CLAUDE.md.
+- Focus ring on the palette (#2474ff Light); Dark purple tile = Indigo/100. Button hover approved by Zeni.
+- All logged in the artifact's Change log (31 product rows).
+
 ## Open questions for Zeni
-1. Focus ring colour (`--focus-color`): Light is `#0262de`, off the palette. Which colour?
-2. Dark green and purple tiles: nearest shade is Teal/100 and Indigo/100. Keep, or use Green/100 and Purple/100?
-3. About 40 avatars are still on other colours (list in CLAUDE.md). Finish them?
-4. Neutral tag: which elements count as one? It shares a variable with the ID pill and tab track.
-5. Primary button hover is my choice (`#243147` Light). OK?
+1. About 40 avatars are still on other colours (modules listed in CLAUDE.md). Move them to technician blue?
+2. Neutral tag: explained to Zeni (grey pills like "Met", tag chips, "Closed"). Change it, or leave as is?
+3. Dark selected rail icon is near-white (#f7fafc), not black, so it stays visible. OK?
 
 ## Not verified
 - After the last changes I checked Requests (listing, detail) and the Dashboards. Other modules share the code but

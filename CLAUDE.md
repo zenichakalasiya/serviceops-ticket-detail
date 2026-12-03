@@ -4135,6 +4135,14 @@ Continues "Colour themes — matched to the OneOps product". **Three themes now:
 - **Hover fills use `--dropdown-hover-background`**, never `--detail-surface` — the surface equals the pill colour
   in Dark, so pills vanished on hover. Selected / keyboard-focused grid rows use `--grid-row-selected`.
 - Admin page background is the page colour; form-builder field mocks are white with `--field-border-color`.
-- **Open:** focus ring `--focus-color` (Light `#0262de` is off-palette, nearest Blue/55); Dark green and purple
-  tiles (nearest shade is in another family); neutral tag variable; 20 fixed colours in `vm/`; the 743 fixed
-  colours listed in the artifact's ServiceOps code tab.
+- **Left icon rail (Black Final only, 3 Dec 2026):** same 54px width; no full-row fill or side stripe — a pill behind
+  the selected icon. `Sidebar.tsx NavItem` carries `.nav-rail-item[data-active]`, `.nav-rail-stripe`, `.nav-rail-pill`,
+  `.nav-rail-icon`; theme.css paints them only under `[data-variant='final']`. Vars (Light / Dark): `--nav-icon-color`
+  #516281 / #8fa0bd, `--nav-icon-selected` #0b1628 / #f7fafc, `--nav-pill-selected` #e3e8f2 / #243147,
+  `--nav-pill-hover` #ecf1f9 / #172336, `--nav-icon-hover` #1d2b3e / #e3e8f2. Blue and Black keep the old rail.
+- **Focus ring** `--focus-color` Black Final: #2474ff (Blue/55) Light, #7186a8 Dark. **Dark purple tile** `--purple-05`:
+  #1a1e42 (Indigo/100, Zeni chose nearest shade); Dark green tile stays #154742 (Teal/100).
+- **Open:** ~40 avatars on other colours (Project owner/members, Task comment authors, Patch / Patch Deployment /
+  Knowledge "RR", Hardware/Software "Managed By" in the header, Admin › Workflow "Modified by") — asked Zeni whether
+  to move them to technician blue; neutral tag (shares `--detail-pill-bg` with ID pills and tab tracks; OneOps draws it
+  #f7fafc / #2a3546); 20 fixed colours in `vm/`; the 743 fixed colours in the artifact's ServiceOps code tab.

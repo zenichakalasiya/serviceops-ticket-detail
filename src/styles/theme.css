@@ -1627,3 +1627,30 @@ html[data-palette='mono'][data-variant='final'] .dash-root[data-theme='dark'] { 
 /* BLACK FINAL (Zeni, 3 Dec 2026, later): the primary BUTTON in Light is the primary colour itself, #1d2b3e. */
 html[data-palette='mono'][data-variant='final']:not([data-theme='dark-theme']) { --primary-button-bg: #1d2b3e; --primary-button-hover-bg: #243147; }
 html[data-palette='mono'][data-variant='final'] .dash-root:not([data-theme='dark']) { --dash-primary-button-bg: #1d2b3e; --dash-primary-button-hover-bg: #243147; }
+
+/* BLACK FINAL — left icon rail (Zeni, 3 Dec 2026). Same width. Icons are a quiet neutral; the selected module's
+   icon is near-black (near-white in Dark) on a slightly darker pill. No full-row fill, no side stripe. */
+html[data-palette='mono'][data-variant='final'] {
+  --nav-icon-color: #516281;        /* Neutral/90  */
+  --nav-icon-hover: #1d2b3e;        /* Neutral/130 */
+  --nav-pill-hover: #ecf1f9;        /* Neutral/20  */
+  --nav-pill-selected: #e3e8f2;     /* Neutral/30  */
+  --nav-icon-selected: #0b1628;     /* Neutral/160 */
+}
+html[data-palette='mono'][data-variant='final'][data-theme='dark-theme'] {
+  --nav-icon-color: #8fa0bd;        /* Neutral/50  */
+  --nav-icon-hover: #e3e8f2;        /* Neutral/30  */
+  --nav-pill-hover: #172336;        /* Neutral/140 */
+  --nav-pill-selected: #243147;     /* Neutral/120 */
+  --nav-icon-selected: #f7fafc;     /* Neutral/10  */
+}
+html[data-palette='mono'][data-variant='final'] .nav-rail-item { background: transparent !important; }
+html[data-palette='mono'][data-variant='final'] .nav-rail-stripe { display: none; }
+html[data-palette='mono'][data-variant='final'] .nav-rail-item[data-active='true'] .nav-rail-pill { background: var(--nav-pill-selected); }
+html[data-palette='mono'][data-variant='final'] .nav-rail-item[data-active='true'] .nav-rail-icon { color: var(--nav-icon-selected); }
+html[data-palette='mono'][data-variant='final'] .nav-rail-item[data-active='false']:hover .nav-rail-pill { background: var(--nav-pill-hover); }
+html[data-palette='mono'][data-variant='final'] .nav-rail-item[data-active='false']:hover .nav-rail-icon { color: var(--nav-icon-hover); }
+
+/* BLACK FINAL — Zeni's answers of 3 Dec 2026 (later): focus ring on the palette; Dark purple tile = nearest shade. */
+html[data-palette='mono'][data-variant='final'] { --focus-color: #2474ff; }                      /* Blue/55 */
+html[data-palette='mono'][data-variant='final'][data-theme='dark-theme'] { --focus-color: #7186a8; --purple-05: #1a1e42; }  /* Neutral/60, Indigo/100 */

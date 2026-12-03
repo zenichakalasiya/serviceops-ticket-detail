@@ -297,16 +297,20 @@ function NavItem({ icon, active, onClick, title, disableTooltip }: NavItemProps)
   const button = (
     <button
       onClick={onClick}
-      className={`flex h-[40px] w-full items-center justify-center transition-colors relative ${
+      data-active={active ? 'true' : 'false'}
+      className={`nav-rail-item flex h-[40px] w-full items-center justify-center transition-colors relative ${
         active
           ? 'bg-[color:var(--nav-selected-bg,#3D8BD0)] [--on-fill:var(--nav-selected-text,#fff)]'
           : 'bg-transparent hover:bg-[color:var(--detail-segment-active-bg,#e9ebef)]'
       }`}
     >
-      {active && <div className="absolute left-0 top-0 bottom-0 w-[3px] bg-[color:var(--primary-button-bg,#2d6ca0)] [--on-fill:var(--primary-button-text,#fff)]" />}
-      <div className={`flex items-center justify-center size-[20px] ${active ? 'text-[color:var(--on-fill,#fff)]' : 'text-[color:var(--detail-text,#364658)]'}`}>
-        {icon}
-      </div>
+      {active && <div className="nav-rail-stripe absolute left-0 top-0 bottom-0 w-[3px] bg-[color:var(--primary-button-bg,#2d6ca0)] [--on-fill:var(--primary-button-text,#fff)]" />}
+      {/* The pill behind the icon: only the Black Final theme paints it (theme.css, .nav-rail-pill). */}
+      <span className="nav-rail-pill flex h-8 w-9 items-center justify-center rounded-md transition-colors">
+        <div className={`nav-rail-icon flex items-center justify-center size-[20px] ${active ? 'text-[color:var(--on-fill,#fff)]' : 'text-[color:var(--nav-icon-color,var(--detail-text,#364658))]'}`}>
+          {icon}
+        </div>
+      </span>
     </button>
   );
 
