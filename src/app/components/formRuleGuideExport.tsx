@@ -37,9 +37,18 @@ interface Slide { ch: number; total: number; defs: string; layers: Layer[]; move
 const stripSvg = (m: string) => m.replace(/^<svg[^>]*>/, '').replace(/<\/svg>$/, '');
 /** The scene paints through the product's colour variables; a file has none. Each var() is resolved against the
  *  theme that is ON now (Zeni, 2 Dec 2026: the slides follow the theme, like the video), falling back to its hex. */
+const VAR_RE = /var\((--[\w-]+),\s*((?:[^()]|\([^()]*\))*)\)/g;
 const plainHex = (m: string) => {
-  const css = getComputedStyle(document.documentElement);
-  return m.replace(/var\((--[\w-]+),\s*((?:[^()]|\([^()]*\))*)\)/g, (_, name: string, fb: string) => css.getPropertyValue(name).trim() || fb);
+  /* The files are ALWAYS the LIGHT look of the current palette (Zeni, 4 Dec 2026): the dark-mode attribute is
+     lifted while the values are read and put straight back — no paint happens in between. */
+  const html = document.documentElement;
+  const dark = html.getAttribute('data-theme');
+  if (dark) html.removeAttribute('data-theme');
+  const css = getComputedStyle(html);
+  const vals = new Map<string, string>();
+  for (const [, name] of m.matchAll(VAR_RE)) if (!vals.has(name)) vals.set(name, css.getPropertyValue(name).trim());
+  if (dark) html.setAttribute('data-theme', dark);
+  return m.replace(VAR_RE, (_, name: string, fb: string) => vals.get(name) || fb);
 };
 
 function slideModel(ch: number): Slide {

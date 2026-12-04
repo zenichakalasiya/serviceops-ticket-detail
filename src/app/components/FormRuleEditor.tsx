@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { AlertTriangle, ArrowLeft, ArrowUpRight, Check, ChevronRight, ChevronsLeft, Copy, X as XIcon, ExternalLink, History, Images, Plus, RefreshCcw, Split, Trash2, Users, Workflow, FileText } from 'lucide-react';
+import { AlertTriangle, ArrowLeft, ArrowUpRight, Check, ChevronLeft, ChevronRight, Filter, LayoutList, ListChecks, Settings, ChevronsLeft, Copy, X as XIcon, ExternalLink, History, Images, Plus, RefreshCcw, Split, Trash2, Users, Workflow, FileText } from 'lucide-react';
 import { toast } from 'sonner';
 import {
   ACTION_TYPES, APPLIES_OPTIONS, EVENT_OPTIONS, EXECUTION_OPTIONS, NO_VALUE, PEOPLE,
@@ -177,12 +177,13 @@ function GhostAdd({ children, onClick }: { children: React.ReactNode; onClick: (
   );
 }
 
-function EmptyBlock({ title, text, cta, onClick }: { title: string; text: string; cta: string; onClick: () => void }) {
+function EmptyBlock({ title, text, cta, onClick, icon }: { title: string; text: string; cta: string; onClick: () => void; icon?: React.ReactNode }) {
   return (
     <div className="flex flex-col items-center gap-3.5 pt-1 text-center">
       <div className="flex flex-col items-center gap-0.5">
-        <div className="text-[12px] font-medium leading-[18px] text-[color:var(--detail-text,#364658)]">{title}</div>
-        <p className="max-w-[320px] text-[11px] leading-[18px] text-[color:var(--detail-text-muted,#7B8FA5)]">{text}</p>
+        {icon && <span className="mb-2.5 flex size-10 items-center justify-center rounded-full bg-[color:var(--detail-pill-bg,#EEF2F6)] text-[color:var(--detail-text-muted,#7B8FA5)]">{icon}</span>}
+        <div className="text-[13px] font-semibold leading-[20px] text-[color:var(--detail-text,#364658)]">{title}</div>
+        <p className="max-w-[240px] text-[12px] leading-[18px] text-[color:var(--detail-text-muted,#7B8FA5)]">{text}</p>
       </div>
       <OutlineAdd onClick={onClick}>{cta}</OutlineAdd>
     </div>
@@ -605,7 +606,7 @@ export function FormRuleEditor({ rule, rules, fields, onCancel, onSave, onOpenRu
             <div className="grid grid-cols-2 gap-4">
               <div>
                 <FieldLabel required>Name</FieldLabel>
-                <input value={draft.name} onChange={(e) => set({ name: e.target.value })} placeholder="Rule name" className={`${inputCls} ${err('name') ? '!border-[var(--red-50,#F25C4E)]' : ''}`} />
+                <input value={draft.name} onChange={(e) => set({ name: e.target.value })} placeholder="Name" className={`${inputCls} ${err('name') ? '!border-[var(--red-50,#F25C4E)]' : ''}`} />
                 <ErrorText>{err('name')}</ErrorText>
               </div>
               <div>
@@ -616,12 +617,12 @@ export function FormRuleEditor({ rule, rules, fields, onCancel, onSave, onOpenRu
             </div>
             <div>
               <FieldLabel>Description</FieldLabel>
-              <textarea value={draft.description} onChange={(e) => set({ description: e.target.value })} placeholder="Description" className={`${inputCls} h-16 resize-y py-1.5 leading-[1.36]`} />
+              <textarea value={draft.description} onChange={(e) => set({ description: e.target.value })} placeholder="Description..." className={`${inputCls} h-16 resize-y py-1.5 leading-[1.36]`} />
             </div>
             <div className="flex items-start gap-3">
               <span className="flex h-6 items-center text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">Add tag</span>
               <div className="flex-1">
-                <TagEditor tags={draft.tags} onChange={(tags) => set({ tags })} invalid={!!err('tags')} />
+                <TagEditor tags={draft.tags} onChange={(tags) => set({ tags })} invalid={!!err('tags')} addLabel="Add Tag" />
                 <ErrorText>{err('tags')}</ErrorText>
               </div>
             </div>
@@ -637,18 +638,18 @@ export function FormRuleEditor({ rule, rules, fields, onCancel, onSave, onOpenRu
               <Panel>
                 <div className={appliesInWhen ? 'grid grid-cols-3 gap-4' : 'grid grid-cols-2 gap-4'}>
                   <div>
-                    <label className="mb-0.5 block text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">Rule Event <span className="text-[color:var(--red-50,#F25C4E)]">*</span></label>
+                    <label className="mb-0.5 block text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">Rule Event<sup className="ml-px text-[color:var(--red-50,#F25C4E)]">*</sup></label>
                     <RuleSelect value={draft.event ? [draft.event] : []} onChange={([v]) => set({ event: v as FormRule['event'] })} options={EVENT_OPTIONS} placeholder="Choose an event" invalid={!!err('event')} />
                     <ErrorText>{err('event')}</ErrorText>
                   </div>
                   <div>
-                    <label className="mb-0.5 block text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">Rule Execution On <span className="text-[color:var(--red-50,#F25C4E)]">*</span></label>
+                    <label className="mb-0.5 block text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">Rule Execution On<sup className="ml-px text-[color:var(--red-50,#F25C4E)]">*</sup></label>
                     <RuleSelect value={draft.execution ? [draft.execution] : []} onChange={([v]) => set({ execution: v as FormRule['execution'] })} options={EXECUTION_OPTIONS} placeholder="Create, edit or both" invalid={!!err('execution')} />
                     <ErrorText>{err('execution')}</ErrorText>
                   </div>
                   {appliesInWhen && (
                     <div>
-                      <label className="mb-0.5 block text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">Rule Applicable For <span className="text-[color:var(--red-50,#F25C4E)]">*</span></label>
+                      <label className="mb-0.5 block text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">Rule Applicable For<sup className="ml-px text-[color:var(--red-50,#F25C4E)]">*</sup></label>
                       <RuleSelect value={draft.applies ? [draft.applies] : []} onChange={([v]) => set({ applies: v as FormRule['applies'] })} options={APPLIES_OPTIONS} placeholder="Choose people" invalid={!!err('applies')} />
                       <ErrorText>{err('applies')}</ErrorText>
                     </div>
@@ -667,7 +668,7 @@ export function FormRuleEditor({ rule, rules, fields, onCancel, onSave, onOpenRu
       <Panel>
         <div className="grid grid-cols-2 gap-4">
           <div>
-            <label className="mb-0.5 block text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">Rule Applicable For <span className="text-[color:var(--red-50,#F25C4E)]">*</span></label>
+            <label className="mb-0.5 block text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">Rule Applicable For<sup className="ml-px text-[color:var(--red-50,#F25C4E)]">*</sup></label>
             <RuleSelect value={draft.applies ? [draft.applies] : []} onChange={([v]) => set({ applies: v as FormRule['applies'] })} options={APPLIES_OPTIONS} placeholder="Choose people" invalid={!!err('applies')} />
             <ErrorText>{err('applies')}</ErrorText>
           </div>
@@ -678,25 +679,25 @@ export function FormRuleEditor({ rule, rules, fields, onCancel, onSave, onOpenRu
   /** The rule's identity as a step: heading on the icon rail, fields in a grey panel. Without
    *  "applies to" when the layout gives that its own Who step. */
   const detailsStep = (withApplies: boolean, after?: React.ReactNode) => (
-    <Step icon={<FileText size={12} />} tone="#64748B" badge="#EEF2F6" lead="Rule details" rest={withApplies ? '— its name, who it is for and its tags' : '— its name, description and tags'}>
+    <Step icon={<LayoutList size={12} />} tone="#64748B" badge="#EEF2F6" lead="Rule details" rest={withApplies ? '— its name, who it is for and its tags' : '— its name, description and tags'}>
       <Panel>
         <div className="flex flex-col gap-4">
           <div className={withApplies ? 'grid grid-cols-2 gap-4' : 'grid grid-cols-2 gap-4'}>
             <div>
-              <label className="mb-0.5 block text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">Name <span className="text-[color:var(--red-50,#F25C4E)]">*</span></label>
-              <input value={draft.name} onChange={(e) => set({ name: e.target.value })} placeholder="Rule name" className={`${inputCls} ${err('name') ? '!border-[var(--red-50,#F25C4E)]' : ''}`} />
+              <label className="mb-0.5 block text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">Name<sup className="ml-px text-[color:var(--red-50,#F25C4E)]">*</sup></label>
+              <input value={draft.name} onChange={(e) => set({ name: e.target.value })} placeholder="Name" className={`${inputCls} ${err('name') ? '!border-[var(--red-50,#F25C4E)]' : ''}`} />
               <ErrorText>{err('name')}</ErrorText>
             </div>
             {!withApplies && (
               <div>
                 <label className="mb-0.5 block text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">Tags</label>
-                <div className="flex min-h-8 items-center"><TagEditor tags={draft.tags} onChange={(tags) => set({ tags })} invalid={!!err('tags')} /></div>
+                <div className="flex min-h-8 items-center"><TagEditor tags={draft.tags} onChange={(tags) => set({ tags })} invalid={!!err('tags')} addLabel="Add Tag" /></div>
                 <ErrorText>{err('tags')}</ErrorText>
               </div>
             )}
             {withApplies && (
               <div>
-                <label className="mb-0.5 block text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">Rule Applicable For <span className="text-[color:var(--red-50,#F25C4E)]">*</span></label>
+                <label className="mb-0.5 block text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">Rule Applicable For<sup className="ml-px text-[color:var(--red-50,#F25C4E)]">*</sup></label>
                 <RuleSelect value={draft.applies ? [draft.applies] : []} onChange={([v]) => set({ applies: v as FormRule['applies'] })} options={APPLIES_OPTIONS} placeholder="Choose people" invalid={!!err('applies')} />
                 <ErrorText>{err('applies')}</ErrorText>
               </div>
@@ -704,11 +705,11 @@ export function FormRuleEditor({ rule, rules, fields, onCancel, onSave, onOpenRu
           </div>
           <div>
             <label className="mb-0.5 block text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">Description</label>
-            <textarea value={draft.description} onChange={(e) => set({ description: e.target.value })} placeholder="Description" className={`${inputCls} h-16 resize-y bg-[color:var(--page-background-color,#fff)] py-1.5 leading-[1.36]`} />
+            <textarea value={draft.description} onChange={(e) => set({ description: e.target.value })} placeholder="Description..." className={`${inputCls} h-16 resize-y bg-[color:var(--page-background-color,#fff)] py-1.5 leading-[1.36]`} />
           </div>
           {withApplies && <div>
             <label className="mb-0.5 block text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">Tags</label>
-            <TagEditor tags={draft.tags} onChange={(tags) => set({ tags })} invalid={!!err('tags')} />
+            <TagEditor tags={draft.tags} onChange={(tags) => set({ tags })} invalid={!!err('tags')} addLabel="Add Tag" />
             <ErrorText>{err('tags')}</ErrorText>
           </div>}
         </div>
@@ -718,10 +719,10 @@ export function FormRuleEditor({ rule, rules, fields, onCancel, onSave, onOpenRu
   );
   const checkEl = (<>
                 {/* CHECK IF */}
-                <Step icon={<Split size={14} className="rotate-180" />} tone="var(--orange-50,#F58518)" badge="rgba(245,133,24,0.1)" lead="Check if" rest="these conditions match">
+                <Step icon={<Filter size={12} />} tone="var(--orange-50,#F58518)" badge="rgba(245,133,24,0.1)" lead="Check if" rest="these conditions match">
                   <Panel invalid={!!err('conditions')}>
                     {draft.groups.length === 0 ? (
-                      <EmptyBlock title="No conditions yet" cta="Add Condition"
+                      <EmptyBlock icon={<Filter size={16} />} title="No conditions yet" cta="Add Condition"
                         text="Add a condition to control when this rule applies. Without one, it runs on every matching event."
                         onClick={() => setGroups(() => [blankGroup()])} />
                     ) : (
@@ -802,10 +803,10 @@ export function FormRuleEditor({ rule, rules, fields, onCancel, onSave, onOpenRu
   </>);
   const thenEl = (<>
                 {/* THEN */}
-                <Step icon={<Workflow size={14} />} tone="var(--lime-50,#89C540)" badge="var(--detail-tag-success-bg,#F3F9EC)" lead="Then" rest="choose what the rule should do">
+                <Step icon={<Settings size={12} />} tone="var(--lime-50,#89C540)" badge="var(--detail-tag-success-bg,#F3F9EC)" lead="Then" rest="choose what the rule should do">
                   <Panel invalid={!!err('actions')}>
                     {draft.actions.length === 0 ? (
-                      <EmptyBlock title="No actions yet" cta="Add Action" text="Add an action to define what this rule does when it runs."
+                      <EmptyBlock icon={<ListChecks size={16} />} title="No actions yet" cta="Add Action" text="Add an action to define what this rule does when it runs."
                         onClick={() => setActions(() => [blankAction()])} />
                     ) : (
                       <div className="flex flex-col items-start gap-3 rounded-lg bg-[color:var(--page-background-color,#fff)] pb-2 pl-3 pr-2 pt-3">
@@ -1146,7 +1147,7 @@ export function FormRuleEditor({ rule, rules, fields, onCancel, onSave, onOpenRu
           <div className="flex flex-col gap-3.5 px-4 pb-4 pt-1">
             <div>
               <FieldLabel required>Name</FieldLabel>
-              <input value={draft.name} onChange={(e) => set({ name: e.target.value })} placeholder="Rule name" className={`${inputCls} ${err('name') ? '!border-[var(--red-50,#F25C4E)]' : ''}`} />
+              <input value={draft.name} onChange={(e) => set({ name: e.target.value })} placeholder="Name" className={`${inputCls} ${err('name') ? '!border-[var(--red-50,#F25C4E)]' : ''}`} />
               <ErrorText>{err('name')}</ErrorText>
             </div>
             <div>
@@ -1156,11 +1157,11 @@ export function FormRuleEditor({ rule, rules, fields, onCancel, onSave, onOpenRu
             </div>
             <div>
               <FieldLabel>Description</FieldLabel>
-              <textarea value={draft.description} onChange={(e) => set({ description: e.target.value })} placeholder="Description" className={`${inputCls} h-16 resize-y py-1.5 leading-[1.36]`} />
+              <textarea value={draft.description} onChange={(e) => set({ description: e.target.value })} placeholder="Description..." className={`${inputCls} h-16 resize-y py-1.5 leading-[1.36]`} />
             </div>
             <div>
               <FieldLabel>Tags</FieldLabel>
-              <TagEditor tags={draft.tags} onChange={(tags) => set({ tags })} invalid={!!err('tags')} />
+              <TagEditor tags={draft.tags} onChange={(tags) => set({ tags })} invalid={!!err('tags')} addLabel="Add Tag" />
               <ErrorText>{err('tags')}</ErrorText>
             </div>
           </div>
@@ -1171,16 +1172,16 @@ export function FormRuleEditor({ rule, rules, fields, onCancel, onSave, onOpenRu
     <div className="flex flex-col gap-3.5 px-4 pb-4 pt-1">
       <div>
         <FieldLabel required>Name</FieldLabel>
-        <input value={draft.name} onChange={(e) => set({ name: e.target.value })} placeholder="Rule name" className={`${inputCls} ${err('name') ? '!border-[var(--red-50,#F25C4E)]' : ''}`} />
+        <input value={draft.name} onChange={(e) => set({ name: e.target.value })} placeholder="Name" className={`${inputCls} ${err('name') ? '!border-[var(--red-50,#F25C4E)]' : ''}`} />
         <ErrorText>{err('name')}</ErrorText>
       </div>
       <div>
         <FieldLabel>Description</FieldLabel>
-        <textarea value={draft.description} onChange={(e) => set({ description: e.target.value })} placeholder="Description" className={`${inputCls} h-16 resize-y py-1.5 leading-[1.36]`} />
+        <textarea value={draft.description} onChange={(e) => set({ description: e.target.value })} placeholder="Description..." className={`${inputCls} h-16 resize-y py-1.5 leading-[1.36]`} />
       </div>
       <div>
         <FieldLabel>Tags</FieldLabel>
-        <TagEditor tags={draft.tags} onChange={(tags) => set({ tags })} invalid={!!err('tags')} />
+        <TagEditor tags={draft.tags} onChange={(tags) => set({ tags })} invalid={!!err('tags')} addLabel="Add Tag" />
         <ErrorText>{err('tags')}</ErrorText>
       </div>
     </div>
@@ -1465,7 +1466,7 @@ export function FormRuleEditor({ rule, rules, fields, onCancel, onSave, onOpenRu
             className={`-mx-1.5 mt-1 rounded-md border border-transparent bg-transparent px-1.5 py-1 text-[17px] font-semibold text-[color:var(--page-text-color,#1D2A3E)] placeholder:text-[color:var(--input-placeholder-color,#C3CCD8)] hover:border-[color:var(--field-border-color,#E2E8F0)] focus:border-[color:var(--focus-color,#3D8BD0)] focus:bg-[color:var(--page-background-color,#fff)] focus:outline-none ${err('name') ? '!border-[var(--red-50,#F25C4E)]' : ''}`} />
           <textarea value={draft.description} onChange={(e) => set({ description: e.target.value })} placeholder="Add a description" rows={2}
             className="-mx-1.5 resize-none rounded-md border border-transparent bg-transparent px-1.5 py-1 text-[12px] leading-[1.55] text-[color:var(--detail-text-secondary,#64748B)] placeholder:text-[color:var(--input-placeholder-color,#C3CCD8)] hover:border-[color:var(--field-border-color,#E2E8F0)] focus:border-[color:var(--focus-color,#3D8BD0)] focus:bg-[color:var(--page-background-color,#fff)] focus:outline-none" />
-          <div className="mt-1"><TagEditor tags={draft.tags} onChange={(tags) => set({ tags })} invalid={!!err('tags')} /></div>
+          <div className="mt-1"><TagEditor tags={draft.tags} onChange={(tags) => set({ tags })} invalid={!!err('tags')} addLabel="Add Tag" /></div>
           {(err('name') || err('tags')) && <p className="text-[12px] text-[color:var(--red-50,#F25C4E)]">{err('name') || err('tags')}</p>}
         </div>
         <div className="border-t border-[color:var(--detail-border-soft,#E8EDF3)] px-5 py-4">{sentence}</div>
@@ -1482,7 +1483,7 @@ export function FormRuleEditor({ rule, rules, fields, onCancel, onSave, onOpenRu
   const [rcOpenKey, setRcOpenKey] = [rcOpen, setRcOpen];
   const rcRows: { key: string; label: string; done: boolean; warn?: boolean; value: React.ReactNode; edit?: React.ReactNode; onGo?: () => void; action?: string }[] = [
     { key: 'name', label: 'Name', done: !!draft.name.trim(), value: draft.name || 'Not set',
-      edit: <input autoFocus value={draft.name} onChange={(e) => set({ name: e.target.value })} placeholder="Rule name" className={inputCls} /> },
+      edit: <input autoFocus value={draft.name} onChange={(e) => set({ name: e.target.value })} placeholder="Name" className={inputCls} /> },
     { key: 'who', label: 'Who it applies to', done: !!draft.applies, value: draft.applies || 'Not set',
       edit: <RuleSelect value={draft.applies ? [draft.applies] : []} onChange={([v]) => set({ applies: v as FormRule['applies'] })} options={APPLIES_OPTIONS} placeholder="Choose people" /> },
     { key: 'tags', label: 'Tags', done: draft.tags.length > 0, value: draft.tags.length ? draft.tags.join(', ') : 'None yet',
@@ -1592,9 +1593,9 @@ export function FormRuleEditor({ rule, rules, fields, onCancel, onSave, onOpenRu
   const hfBody = (
     <div className="flex min-h-0 flex-1 flex-col gap-3 bg-[color:var(--detail-surface,#F6F8FB)] p-4">
       <div className="flex flex-shrink-0 flex-wrap items-center gap-3 rounded-lg border border-[color:var(--detail-border-soft,#E8EDF3)] bg-[color:var(--page-background-color,#fff)] px-4 py-3">
-        <input value={draft.name} onChange={(e) => set({ name: e.target.value })} placeholder="Rule name"
+        <input value={draft.name} onChange={(e) => set({ name: e.target.value })} placeholder="Name"
           className={`h-8 min-w-[220px] flex-1 rounded-md border border-transparent bg-transparent px-2 text-[15px] font-semibold text-[color:var(--page-text-color,#1D2A3E)] placeholder:text-[color:var(--input-placeholder-color,#C3CCD8)] hover:border-[color:var(--field-border-color,#E2E8F0)] focus:border-[color:var(--focus-color,#3D8BD0)] focus:outline-none ${err('name') ? '!border-[var(--red-50,#F25C4E)]' : ''}`} />
-        <TagEditor tags={draft.tags} onChange={(tags) => set({ tags })} invalid={!!err('tags')} />
+        <TagEditor tags={draft.tags} onChange={(tags) => set({ tags })} invalid={!!err('tags')} addLabel="Add Tag" />
         {ready && conflicts.length > 0 && (
           <button type="button" onClick={() => setRelOpen('conflicts')} className="inline-flex h-7 items-center gap-1.5 rounded-md border border-[color:var(--red-20,#FECACA)] bg-[color:var(--detail-tag-danger-bg,#FEF6F6)] px-2.5 text-[12px] font-medium text-[color:var(--detail-tag-danger-text,#DC2626)]"><span className="size-1.5 rounded-full bg-[color:var(--red-60-fill,#DC2626)]" />{conflicts.length} conflicts</button>
         )}
@@ -1662,16 +1663,16 @@ export function FormRuleEditor({ rule, rules, fields, onCancel, onSave, onOpenRu
     <div className="flex flex-col gap-3.5 px-4 pb-4 pt-1">
       <div>
         <FieldLabel required>Name</FieldLabel>
-        <input value={draft.name} onChange={(e) => set({ name: e.target.value })} placeholder="Rule name" className={`${inputCls} ${err('name') ? '!border-[var(--red-50,#F25C4E)]' : ''}`} />
+        <input value={draft.name} onChange={(e) => set({ name: e.target.value })} placeholder="Name" className={`${inputCls} ${err('name') ? '!border-[var(--red-50,#F25C4E)]' : ''}`} />
         <ErrorText>{err('name')}</ErrorText>
       </div>
       <div>
         <FieldLabel>Description</FieldLabel>
-        <textarea value={draft.description} onChange={(e) => set({ description: e.target.value })} placeholder="Description" className={`${inputCls} h-16 resize-y py-1.5 leading-[1.36]`} />
+        <textarea value={draft.description} onChange={(e) => set({ description: e.target.value })} placeholder="Description..." className={`${inputCls} h-16 resize-y py-1.5 leading-[1.36]`} />
       </div>
       <div>
         <FieldLabel>Tags</FieldLabel>
-        <TagEditor tags={draft.tags} onChange={(tags) => set({ tags })} invalid={!!err('tags')} />
+        <TagEditor tags={draft.tags} onChange={(tags) => set({ tags })} invalid={!!err('tags')} addLabel="Add Tag" />
         <ErrorText>{err('tags')}</ErrorText>
       </div>
     </div>
@@ -1714,12 +1715,12 @@ export function FormRuleEditor({ rule, rules, fields, onCancel, onSave, onOpenRu
         <div className="flex flex-col gap-4 px-5 py-4">
           <div>
             <FieldLabel required>Name</FieldLabel>
-            <input autoFocus value={draft.name} onChange={(e) => set({ name: e.target.value })} placeholder="Rule name" className={`${inputCls} ${introTried && !draft.name.trim() ? '!border-[var(--red-50,#F25C4E)]' : ''}`} />
+            <input autoFocus value={draft.name} onChange={(e) => set({ name: e.target.value })} placeholder="Name" className={`${inputCls} ${introTried && !draft.name.trim() ? '!border-[var(--red-50,#F25C4E)]' : ''}`} />
             <ErrorText>{introTried && !draft.name.trim() ? 'Give the rule a name' : ''}</ErrorText>
           </div>
           <div>
             <FieldLabel>Description</FieldLabel>
-            <textarea value={draft.description} onChange={(e) => set({ description: e.target.value })} placeholder="Description" className={`${inputCls} h-20 resize-y py-1.5 leading-[1.36]`} />
+            <textarea value={draft.description} onChange={(e) => set({ description: e.target.value })} placeholder="Description..." className={`${inputCls} h-20 resize-y py-1.5 leading-[1.36]`} />
           </div>
           <div>
             <FieldLabel>Tags</FieldLabel>
@@ -1843,11 +1844,11 @@ export function FormRuleEditor({ rule, rules, fields, onCancel, onSave, onOpenRu
     <div className="flex h-full min-h-0 flex-col bg-[color:var(--page-background-color,#fff)]">
       {/* Head — back, what this is, and the one line of help. */}
       <div className="flex flex-shrink-0 items-center gap-2 border-b border-[color:var(--detail-border,#DFE5ED)] px-4 py-3">
-        <button type="button" onClick={leave} title="Back to form rules" className="-ml-1.5 -mt-[3px] flex size-[30px] flex-shrink-0 self-start items-center justify-center rounded-lg text-[color:var(--detail-text-muted,#7B8FA5)] transition-colors hover:bg-[color:var(--detail-segment-active-bg,#EEF2F6)] hover:text-[color:var(--detail-text,#364658)]">
-          <ArrowLeft size={16} />
+        <button type="button" onClick={leave} title="Back to form rules" className="flex size-5 flex-shrink-0 items-center justify-center rounded border border-[color:var(--default-button-border,#DFE5ED)] text-[color:var(--detail-text-muted,#7B8FA5)] transition-colors hover:bg-[color:var(--detail-segment-active-bg,#EEF2F6)] hover:text-[color:var(--detail-text,#364658)]">
+          <ChevronLeft size={13} />
         </button>
         <div className="flex min-w-0 flex-col gap-0.5">
-          <h1 className="truncate text-[16px] font-medium text-[color:var(--detail-text,#364658)]">{version === 'P' && draft.name.trim() && introDone ? draft.name : rule ? 'Edit Rule' : 'Add Rule'}</h1>
+          <h1 className="truncate text-[16px] font-medium text-[color:var(--detail-text,#364658)]">{version === 'P' && draft.name.trim() && introDone ? draft.name : rule ? 'Edit Request Form Rule' : 'Create Request Form Rule'}</h1>
         </div>
         {/* The page's actions live with its title — no footer bar. The status chip rides with them. */}
         <div className="ml-auto flex flex-shrink-0 items-center gap-2.5">
@@ -1870,8 +1871,8 @@ export function FormRuleEditor({ rule, rules, fields, onCancel, onSave, onOpenRu
               <TooltipContent side="bottom">Illustrations — download SVG / PNG</TooltipContent>
             </Tooltip>
           )}
+          <button type="button" onClick={() => save()} className="rounded-md bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] px-3 py-1.5 text-[12px] font-medium text-[color:var(--on-fill,#fff)] transition-colors hover:bg-[color:var(--primary-button-hover-bg,#3478B5)] hover:[--on-fill:var(--primary-button-text,#fff)]">{rule ? 'Update' : 'Create'}</button>
           <button type="button" onClick={leave} className="rounded-md border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-3 py-1.5 text-[12px] font-medium text-[color:var(--detail-text-muted,#7B8FA5)] transition-colors hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] hover:text-[color:var(--detail-text,#364658)]">Cancel</button>
-          <button type="button" onClick={() => save()} className="rounded-md bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] px-3 py-1.5 text-[12px] font-medium text-[color:var(--on-fill,#fff)] transition-colors hover:bg-[color:var(--primary-button-hover-bg,#3478B5)] hover:[--on-fill:var(--primary-button-text,#fff)]">Save Rule</button>
         </div>
       </div>
 

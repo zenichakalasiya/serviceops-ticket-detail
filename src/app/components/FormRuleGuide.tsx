@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import {
-  AlertTriangle, ArrowUpRight, BookOpen, ChevronDown, ChevronLeft, ChevronRight, CirclePlay, Copy, History, Plus,
+  AlertTriangle, ArrowUpRight, BookOpen, ChevronDown, ChevronLeft, ChevronRight, CirclePlay, Copy, History, Filter, ListChecks, Settings, Plus,
   RotateCcw, Save, Split, Trash2, Workflow, X,
 } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
@@ -131,20 +131,20 @@ export const FRAMES: GFrame[] = [
   { ch: 0, ms: 600, cur: REST },
   { ch: 0, ms: 800, cur: mid(EV) },
   { ch: 0, ms: 500, cur: mid(EV), press: true, when: 1 },
-  { ch: 0, ms: 750, cur: fm([46, 65]), when: 1 },
-  { ch: 0, ms: 600, cur: fm([46, 65]), press: true, when: 2 },
+  { ch: 0, ms: 750, cur: fm([46, 74.4]), when: 1 },
+  { ch: 0, ms: 600, cur: fm([46, 74.4]), press: true, when: 2 },
   { ch: 0, ms: 750, cur: mid(EX), when: 2 },
   { ch: 0, ms: 500, cur: mid(EX), press: true, when: 3 },
   { ch: 0, ms: 750, cur: mid(AP), when: 3 },
   { ch: 0, ms: 1600, cur: mid(AP), press: true, when: 4 },
   /* Check if — the first condition completes the trigger + condition, so Similar rules arrives */
-  { ch: 1, ms: 850, cur: fm([103, 92.5]), when: 4 },
-  { ch: 1, ms: 1300, cur: fm([103, 92.5]), press: true, when: 4, cond: 1 },
+  { ch: 1, ms: 850, cur: fm([103, 95.7]), when: 4 },
+  { ch: 1, ms: 1300, cur: fm([103, 95.7]), press: true, when: 4, cond: 1 },
   { ch: 1, ms: 750, cur: fm([40, R2 + 5]), when: 4, cond: 1 },
   { ch: 1, ms: 1600, cur: fm([40, R2 + 5]), press: true, when: 4, cond: 2 },
   /* Then — the second action clashes with another rule, so Conflicts arrives */
-  { ch: 2, ms: 850, cur: fm([36, A1 + 4.5]), when: 4, cond: 2 },
-  { ch: 2, ms: 900, cur: fm([36, A1 + 4.5]), press: true, when: 4, cond: 2, act: 1 },
+  { ch: 2, ms: 850, cur: fm([103, 140.7]), when: 4, cond: 2 },
+  { ch: 2, ms: 900, cur: fm([103, 140.7]), press: true, when: 4, cond: 2, act: 1 },
   { ch: 2, ms: 750, cur: fm([40, A2 + 5]), when: 4, cond: 2, act: 1 },
   { ch: 2, ms: 1900, cur: fm([40, A2 + 5]), press: true, ...DONE },
   /* Similar — the card is ringed, and so is what it shares */
@@ -156,9 +156,9 @@ export const FRAMES: GFrame[] = [
   { ch: 4, ms: 900, cur: CON_C, ...DONE, hl: 'conflicts' },
   { ch: 4, ms: 2200, cur: CON_C, ...DONE, hl: 'conflicts' },
   /* Save */
-  { ch: 5, ms: 900, cur: [285, 15], ...DONE },
-  { ch: 5, ms: 500, cur: [285, 15], press: true, ...DONE, save: 'press' },
-  { ch: 5, ms: 2200, cur: [285, 15], ...DONE, save: 'done' },
+  { ch: 5, ms: 900, cur: [261, 14], ...DONE },
+  { ch: 5, ms: 500, cur: [261, 14], press: true, ...DONE, save: 'press' },
+  { ch: 5, ms: 2200, cur: [261, 14], ...DONE, save: 'done' },
 ];
 
 const chStart = (ch: number) => FRAMES.findIndex((f) => f.ch === ch);
@@ -222,7 +222,7 @@ const PANEL = 'var(--detail-surface,#F4F6FA)';
 
 /** A field label, as the editor prints it: grey words and a red asterisk (every When field is required). */
 const Label = ({ x, y, children }: { x: number; y: number; children: React.ReactNode }) =>
-  <Txt x={x} y={y} s={3.5} c={MUTED}>{children}<tspan fill={RED}> *</tspan></Txt>;
+  <Txt x={x} y={y} s={3.5} c={MUTED}>{children}<tspan fill={RED} fontSize={2.8} dy={-1}>*</tspan></Txt>;
 
 /** A row's copy and delete icons, at the right end of the row — the editor's own pair. */
 const RowTools = ({ y }: { y: number }) => (
@@ -243,9 +243,8 @@ function SummaryCard({ x, w, kind, ring }: { x: number; w: number; kind: 'simila
   const b = { x, y: CARD_Y, w, h: CARD_H };
   return (
     <g className="pt-pop">
-      <rect x={b.x} y={b.y} width={b.w} height={b.h} rx="3" fill={sim ? 'var(--detail-tag-warning-bg,#FFFBEB)' : 'var(--detail-tag-danger-bg,#FEF2F2)'} stroke={sim ? '#E9A23B' : '#F87171'} strokeWidth={ring ? 1 : 0.6} style={{ transition: T }} />
-      {ring && <rect x={b.x - 2} y={b.y - 2} width={b.w + 4} height={b.h + 4} rx="4.5" fill="none" stroke={sim ? AMBER : RED} strokeWidth="0.8" opacity="0.5" />}
-      <rect rx="4" fill="none" stroke={sim ? AMBER : RED} strokeWidth="0.7" className="fg-ping"
+      <rect x={b.x} y={b.y} width={b.w} height={b.h} rx="3" fill={sim ? 'var(--detail-tag-warning-bg,#FFFBEB)' : 'var(--detail-tag-danger-bg,#FEF2F2)'} stroke={ring ? (sim ? 'var(--orange-30,#FAD3A6)' : 'var(--red-20,#FCCFCF)') : 'transparent'} strokeWidth="0.5" style={{ transition: T }} />
+      <rect rx="4" fill="none" stroke={sim ? 'var(--orange-30,#FAD3A6)' : 'var(--red-20,#FCCFCF)'} strokeWidth="0.5" className="fg-ping"
         style={{ '--x0': `${b.x}px`, '--y0': `${b.y}px`, '--w0': `${b.w}px`, '--h0': `${b.h}px`, '--x1': `${b.x - 4}px`, '--y1': `${b.y - 4}px`, '--w1': `${b.w + 8}px`, '--h1': `${b.h + 8}px` } as React.CSSProperties} />
       <Txt x={b.x + 3.5} y={b.y + 9.6} s={7.4} w={700} c={tone}>2</Txt>
       <Txt x={b.x + 9} y={b.y + 9} s={3.9} w={600} c={tone}>{sim ? 'Similar rules' : 'Conflicts'}</Txt>
@@ -263,16 +262,18 @@ function GuideSkeleton({ top }: { top: number }) {
   return (
     <g style={{ transform: `translateY(${top}px)`, transition: 'transform 420ms cubic-bezier(0.4,0,0.2,1)' }}>
       {/* the Watch video card */}
-      <rect x={x} y="0" width={w} height="15" rx="2.5" fill="var(--detail-surface,#F3F8FD)" stroke={LINE} strokeWidth="0.5" />
+      <rect x={x} y="0" width={w} height="15" rx="2.5" fill={PANEL} stroke={LINE} strokeWidth="0.5" />
       <circle cx={x + 7} cy="7.5" r="4" fill={PAPER} />
       <Ico I={CirclePlay} cx={x + 7} cy={7.5} s={4.4} c={BLUE} />
       <Bar x={x + 13} y={4.4} w={30} c="var(--border-color-hover,#9FB3C8)" />
-      <Bar x={x + 13} y={8.8} w={40} c="var(--border-color-hover,#CBD5E1)" />
-      <rect x={x + w - 19} y="4" width="16" height="7" rx="1.5" fill={PAPER} stroke={BLUE} strokeWidth="0.45" />
-      <Txt x={x + w - 11} y={8.6} s={3.1} w={600} c={BLUE} anchor="middle">Watch</Txt>
+      <Bar x={x + 13} y={8.8} w={34} c="var(--border-color-hover,#CBD5E1)" />
+      <rect x={x + w - 26} y="3.8" width="23" height="7.4" rx="1.5" fill={PAPER} stroke={BLUE} strokeWidth="0.45" />
+      <Ico I={CirclePlay} cx={x + w - 22.6} cy={7.5} s={2.8} c={BLUE} />
+      <Txt x={x + w - 20.4} y={8.5} s={2.7} w={500} c={BLUE}>Watch video</Txt>
       {/* Form Rules Guide */}
       <rect x={x} y="20.5" width="1.2" height="6" rx="0.6" fill={INK} />
       <Txt x={x + 3.5} y={25.6} s={4.6} w={600} c={INK}>Form Rules Guide</Txt>
+      <Bar x={x + 3.5} y={27.9} w={52} h={1.5} c="var(--border-color-hover,#CBD5E1)" />
       {/* How Form Rules Work */}
       <rect x={x} y="31" width="6" height="6" rx="1.2" fill={INK} />
       <Ico I={BookOpen} cx={x + 3} cy={34} s={3.6} c={PAPER} />
@@ -301,7 +302,7 @@ export function GuideScene({ f, n, noCursor = false }: { f: GFrame; n: number; n
   const when = f.when ?? 0;
   const cond = f.cond ?? 0;
   const act = f.act ?? 0;
-  const amber = f.sim ? AMBER : undefined;
+  const amber = f.sim ? 'var(--orange-30,#FAD3A6)' : undefined;
   /* The real editor's order: a trigger and one complete condition → Similar rules; the clashing action → Conflicts. */
   const showSim = when >= 4 && cond >= 1;
   const showCon = act >= 2;
@@ -323,14 +324,16 @@ export function GuideScene({ f, n, noCursor = false }: { f: GFrame; n: number; n
       <circle cx="296" cy="6" r="60" fill={`var(--nav-panel-bg,${c.blob})`} style={{ transition: T }} />
       <circle cx="14" cy="178" r="42" fill={`var(--nav-panel-bg,${c.blob})`} style={{ transition: T }} />
 
-      {/* the editor's header: title, Cancel, Save Rule */}
+      {/* the editor's header, as the product draws it: back, title, Create, Cancel (4 Dec 2026) */}
       <g filter="url(#fg-card)">
         <rect x="8" y="4" width="304" height="16" rx="4.5" fill={PAPER} />
-        <Txt x={15} y={14.6} s={6} w={600}>Add Rule</Txt>
-        <rect x="230" y="7" width="28" height="10" rx="2.2" fill={PAPER} stroke={LINE} strokeWidth="0.6" />
-        <Txt x={244} y={13.6} s={4.6} w={500} c={MUTED} anchor="middle">Cancel</Txt>
-        <rect x="262" y="7" width="46" height="10" rx="2.2" fill={f.save === 'press' ? 'var(--primary-button-hover-bg,#2D6CA0)' : 'var(--primary-button-bg,#3D8BD0)'} style={{ transition: T }} />
-        <Txt x={285} y={13.6} s={4.6} w={600} c="var(--primary-button-text,#FFFFFF)" anchor="middle">Save Rule</Txt>
+        <rect x="13.5" y="8.5" width="7" height="7" rx="1.4" fill={PAPER} stroke={LINE} strokeWidth="0.5" />
+        <Ico I={ChevronLeft} cx={17} cy={12} s={4.2} c={MUTED} />
+        <Txt x={24} y={14.2} s={5.6} w={500}>Create Request Form Rule</Txt>
+        <rect x="246" y="7" width="30" height="10" rx="2.2" fill={f.save === 'press' ? 'var(--primary-button-hover-bg,#2D6CA0)' : 'var(--primary-button-bg,#3D8BD0)'} style={{ transition: T }} />
+        <Txt x={261} y={13.6} s={4.6} w={600} c="var(--primary-button-text,#FFFFFF)" anchor="middle">Create</Txt>
+        <rect x="280" y="7" width="28" height="10" rx="2.2" fill={PAPER} stroke={LINE} strokeWidth="0.6" />
+        <Txt x={294} y={13.6} s={4.6} w={500} c={MUTED} anchor="middle">Cancel</Txt>
       </g>
 
       {/* ── the form, drawn at its old size and scaled up ──────────────────────────────────────── */}
@@ -341,27 +344,29 @@ export function GuideScene({ f, n, noCursor = false }: { f: GFrame; n: number; n
         <rect x={F.x} y={F.top} width={F.w} height={F.h} rx="5" fill={PAPER} filter="url(#fg-card)" />
 
         {/* When */}
-        <rect x="12" y="29.5" width="182" height="31" rx="3.5" fill="none" stroke={amber ?? 'transparent'} strokeWidth="0.9" style={{ transition: T }} />
+        <rect x="12" y="29.5" width="182" height="31" rx="3.5" fill="none" stroke={amber ?? 'transparent'} strokeWidth="0.5" style={{ transition: T }} />
         <Head y={34} I={History} tone={BLUE} badge="var(--blue-10,#E2EDF5)" lead="When" rest="this rule should run and when it should execute" />
         <rect x="14" y="39" width="178" height="20" rx="3" fill={PANEL} />
         <Label x={EV.x + 2} y={44.6}>Rule Event</Label>
         <Label x={EX.x} y={44.6}>Rule Execution On</Label>
         <Label x={AP.x} y={44.6}>Rule Applicable For</Label>
-        <Sel x={EV.x + 2} y={SEL_Y} w={EV.w - 2} v={when >= 2 ? 'On Field Change' : undefined} ph="Choose an event" lit={when === 1} />
-        <Sel x={EX.x} y={SEL_Y} w={EX.w} v={when >= 3 ? 'On Create' : undefined} ph="Create, edit or both" />
+        <Sel x={EV.x + 2} y={SEL_Y} w={EV.w - 2} v={when >= 2 ? 'On Form Load' : undefined} ph="Choose an event" lit={when === 1} />
+        <Sel x={EX.x} y={SEL_Y} w={EX.w} v={when >= 3 ? 'On Create and Edit' : undefined} ph="Create, edit or both" />
         <Sel x={AP.x} y={SEL_Y} w={AP.w - 2} v={when >= 4 ? 'All Users' : undefined} ph="Choose people" />
 
         {/* Check if */}
-        <rect x="12" y="61.5" width="182" height="46.5" rx="3.5" fill="none" stroke={amber ?? 'transparent'} strokeWidth="0.9" style={{ transition: T }} />
-        <Head y={66} I={Split} tone={ORANGE} badge="var(--orange-10,rgba(245,133,24,0.1))" lead="Check if" rest="these conditions match" rotate />
+        <rect x="12" y="61.5" width="182" height="46.5" rx="3.5" fill="none" stroke={amber ?? 'transparent'} strokeWidth="0.5" style={{ transition: T }} />
+        <Head y={66} I={Filter} tone={ORANGE} badge="var(--orange-10,rgba(245,133,24,0.1))" lead="Check if" rest="these conditions match" />
         <rect x="14" y="70" width="178" height="36" rx="3" fill={PANEL} />
         {cond === 0 ? (
           <g className="pt-fade">
-            <rect x="16" y="73" width="174" height="31" rx="2.5" fill={PAPER} />
-            <Txt x={103} y={83.5} s={3.8} w={600} c={INK} anchor="middle">No conditions yet</Txt>
-            <rect x="85" y="88" width="36" height="9" rx="2" fill={PAPER} stroke="var(--field-border-color,#D5DEE8)" strokeWidth="0.6" />
-            <Ico I={Plus} cx={89.5} cy={92.5} s={3.8} c={INK} />
-            <Txt x={92.5} y={93.9} s={3.6} w={500} c={INK}>Add Condition</Txt>
+            <circle cx={103} cy={76.8} r={3.4} fill="var(--detail-pill-bg,#EEF2F6)" />
+            <Ico I={Filter} cx={103} cy={76.8} s={3.2} c={MUTED} />
+            <Txt x={103} y={84.4} s={3.6} w={600} c={INK} anchor="middle">No conditions yet</Txt>
+            <Txt x={103} y={88.6} s={2.7} c={MUTED} anchor="middle">Add a condition to control when this rule applies.</Txt>
+            <rect x="85" y="91.4" width="36" height="8.6" rx="2" fill={PAPER} stroke="var(--field-border-color,#D5DEE8)" strokeWidth="0.6" />
+            <Ico I={Plus} cx={89.5} cy={95.7} s={3.6} c={INK} />
+            <Txt x={92.5} y={97} s={3.5} w={500} c={INK}>Add Condition</Txt>
           </g>
         ) : (
           <g className="pt-fade">
@@ -388,10 +393,20 @@ export function GuideScene({ f, n, noCursor = false }: { f: GFrame; n: number; n
         )}
 
         {/* Then */}
-        <Head y={113} I={Workflow} tone="var(--lime-50,#89C540)" badge="var(--detail-tag-success-bg,#F3F9EC)" lead="Then" rest="choose what the rule should do" />
+        <Head y={113} I={Settings} tone="var(--lime-50,#89C540)" badge="var(--detail-tag-success-bg,#F3F9EC)" lead="Then" rest="choose what the rule should do" />
         <rect x="14" y="117" width="178" height="31" rx="3" fill={PANEL} />
-        <rect x="16" y="119" width="174" height="27" rx="2.5" fill={PAPER} />
-        {act === 0 ? <g className="pt-fade"><Ico I={Plus} cx={21} cy={A1 + 4.5} s={4} c={INK} /><Txt x={24.5} y={A1 + 6} s={4} w={500} c={INK}>Add Action</Txt></g> : (
+        {act > 0 && <rect x="16" y="119" width="174" height="27" rx="2.5" fill={PAPER} />}
+        {act === 0 ? (
+          <g className="pt-fade">
+            <circle cx={103} cy={122.6} r={3.2} fill="var(--detail-pill-bg,#EEF2F6)" />
+            <Ico I={ListChecks} cx={103} cy={122.6} s={3} c={MUTED} />
+            <Txt x={103} y={129.8} s={3.6} w={600} c={INK} anchor="middle">No actions yet</Txt>
+            <Txt x={103} y={133.8} s={2.7} c={MUTED} anchor="middle">Add an action to define what this rule does when it runs.</Txt>
+            <rect x="86.5" y="136.4" width="33" height="8.6" rx="2" fill={PAPER} stroke="var(--field-border-color,#D5DEE8)" strokeWidth="0.6" />
+            <Ico I={Plus} cx={91} cy={140.7} s={3.6} c={INK} />
+            <Txt x={94} y={142} s={3.5} w={500} c={INK}>Add Action</Txt>
+          </g>
+        ) : (
           <g className="pt-fade">
             <Sel x={19} y={A1} w={42} v="Mandate" />
             <Sel x={64} y={A1} w={100} v="Urgency" />
@@ -415,8 +430,8 @@ export function GuideScene({ f, n, noCursor = false }: { f: GFrame; n: number; n
             <rect x={EV.x + 2} y="57" width="64" height="31" rx="3" fill={PAPER} />
             {['On Field Change', 'On Form Load', 'On Form Submit'].map((t, i) => (
               <g key={t}>
-                {i === 0 && <rect x={EV.x + 4} y={59.5 + i * 9.4} width="60" height="8.4" rx="2" fill="var(--dropdown-hover-background,#EAF3FB)" />}
-                <Txt x={EV.x + 7} y={65 + i * 9.4} s={4.3} w={i === 0 ? 600 : 400} c={i === 0 ? BLUE : INK}>{t}</Txt>
+                {i === 1 && <rect x={EV.x + 4} y={59.5 + i * 9.4} width="60" height="8.4" rx="2" fill="var(--dropdown-hover-background,#EAF3FB)" />}
+                <Txt x={EV.x + 7} y={65 + i * 9.4} s={4.3} w={i === 1 ? 600 : 400} c={INK}>{t}</Txt>
               </g>
             ))}
           </g>
@@ -440,7 +455,7 @@ export function GuideScene({ f, n, noCursor = false }: { f: GFrame; n: number; n
           <path d="M54.8 160 l1.6 1.6 l3 -3.2" stroke={PAPER} strokeWidth="1.1" fill="none" strokeLinecap="round" strokeLinejoin="round" />
           <Txt x={67} y={162.2} s={6} w={600} c={PAPER}>Rule saved</Txt>
           {[[-8, -6], [6, -9], [16, -2], [-14, 3]].map(([dx, dy], i) => (
-            <circle key={i} cx={285 + dx} cy={12 + dy} r="1.5" fill={['#F59E0B', '#10B981', YOU, BLUE][i]} className="pt-burst" style={{ animationDelay: `${i * 70}ms` }} />
+            <circle key={i} cx={261 + dx} cy={12 + dy} r="1.5" fill={['#F59E0B', '#10B981', YOU, BLUE][i]} className="pt-burst" style={{ animationDelay: `${i * 70}ms` }} />
           ))}
         </g>
       )}

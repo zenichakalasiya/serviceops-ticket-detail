@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { AlertTriangle, ArrowRight, BookOpen, ChevronDown, CirclePlay, Copy, History, Lightbulb, ShieldAlert, Split, Undo2, Workflow } from 'lucide-react';
+import { AlertTriangle, ArrowRight, BookOpen, ChevronDown, CirclePlay, Copy, Filter, History, Lightbulb, ShieldAlert, Split, Undo2, Workflow, Zap } from 'lucide-react';
 import { ConflictArt } from './FormRuleRelatedView';
 import { ReverseActionArt, SimilarRuleArt, PlayIcon } from './FormRuleArt';
 
@@ -49,9 +49,9 @@ const GROUPS: TopicGroup[] = [
     topics: [
       { id: 'when', icon: <History size={13} />, title: 'When to Run & Execution',
         text: 'Choose when the rule is triggered, such as while the form is being filled or when it is submitted. Select whether it applies during record creation, editing, or both, and choose who the rule applies to, such as requesters, technicians, or everyone.' },
-      { id: 'conditions', icon: <Split size={13} className="rotate-180" />, title: 'Conditions',
+      { id: 'conditions', icon: <Filter size={13} />, title: 'Conditions',
         text: 'Define the criteria that determine when the rule should run. Add multiple conditions or condition groups when your rule needs to check more than one criterion.' },
-      { id: 'actions', icon: <Workflow size={13} />, title: 'Actions',
+      { id: 'actions', icon: <Zap size={13} />, title: 'Actions',
         text: "Define what the rule should do when its conditions are met. Add one or more actions to control the form's behavior according to your requirement." },
       { id: 'reverse', icon: <Undo2 size={13} />, title: 'Reverse Action',
         text: "If reverse actions are enabled for a configured action, check how the form should behave when the rule's conditions are no longer met.",
@@ -247,6 +247,7 @@ export function FormRuleHelpCard({ ruleCheck, onWatch, look = 'grouped', watchOn
           <span className="h-[18px] w-[3px] flex-shrink-0 rounded-full bg-[color:var(--tooltip-background-color,#1D2A3E)]" />
           <h2 className="min-w-0 flex-1 text-[16px] font-medium text-[color:var(--page-text-color,#1D2A3E)]">Form Rules Guide</h2>
         </div>
+        <p className="mt-0.5 pl-[11px] text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">Learn how to configure rules and identify potential conflicts.</p>
       </div>
 
       <div className="min-h-0 flex-1 overflow-y-auto px-4 pb-5"

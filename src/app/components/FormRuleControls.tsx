@@ -17,10 +17,10 @@ export const rowInputCls =
   'h-[30px] w-full rounded-md border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-2 text-[12px] font-medium text-[color:var(--detail-text,#364658)] placeholder:font-normal placeholder:text-[color:var(--detail-text,#364658)]/60 focus:border-[color:var(--focus-color,#3D8BD0)] focus:outline-none focus:ring-1 focus:ring-[color:var(--focus-color,#3D8BD0)]';
 export const labelCls = 'mb-1.5 block text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]';
 
-export const Required = () => <span className="text-[color:var(--red-50,#F25C4E)]">*</span>;
+export const Required = () => <sup className="ml-px text-[color:var(--red-50,#F25C4E)]">*</sup>;
 
 export function FieldLabel({ children, required }: { children: React.ReactNode; required?: boolean }) {
-  return <label className={labelCls}>{children}{required && <> <Required /></>}</label>;
+  return <label className={labelCls}>{children}{required && <Required />}</label>;
 }
 
 export function ErrorText({ children }: { children?: React.ReactNode }) {

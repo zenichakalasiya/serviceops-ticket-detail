@@ -51,8 +51,14 @@ Details: CLAUDE.md › "Request Form — old builder back, Show Rules everywhere
   Copy path; gallery icon at the right of the Request Form Management header.
 - Rule editor one-liner removed; guide video and its gallery slides follow the colour theme; video headings match the
   editor; full-screen button removed.
+- 4 Dec: editor + video copy Zeni's product screenshot (title "Create Request Form Rule", Create before Cancel,
+  superscript stars, funnel / gear / list step icons, empty states with icons, guide subtitle back). Watch video card
+  kept as Zeni's outlined design. Slide 4 outlines thin + light; Similar / Conflicts cards borderless. Slide files
+  always light.
 
 ## Awaiting Zeni
+- Chapter 6 copy says "click Save Rule" but the button is now Create — change the copy?
+- Add a Rule details section to the video? (it starts at When; everything would shrink)
 - Muted text as Neutral-50: it LOWERS contrast (Light 2.68:1, Dark 4.67:1 vs 3.56 / 5.15 today). Not changed.
 - Rules sidebar: add a Trigger tab like the product screenshot?
 - Should the video's dark outer frame follow the theme too?
