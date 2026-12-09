@@ -60,9 +60,10 @@ Details: CLAUDE.md › "Request Form — old builder back, Show Rules everywhere
   readable option tooltip in Black Final, tertiary Add Condition / Add Action, one editable And/Or per level (later joins plain
   / grey pill), group actions on hover, Similar rules sidebar: trigger & conditions folded INSIDE each rule (C1 | C2 looks),
   +N hover chips, match tags, every similar rule shares at least one action. Details: CLAUDE.md item (11).
+- 9 Dec, later: C1 final, actions show matches only (+ "N not matching" tooltip), Open rule, form builder rules drawer in
+  the same look. CLAUDE.md item (12).
 
 ## Awaiting Zeni
-- Similar rules conditions: keep C1 (one per line) or C2 (one sentence per group)? Then remove the pill.
 - Match tag wording: "1 of 2 actions match" or shorter?
 - Chapter 6 copy says "click Save Rule" but the button is now Create — change the copy?
 - Add a Rule details section to the video? (it starts at When; everything would shrink)

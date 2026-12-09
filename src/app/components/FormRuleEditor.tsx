@@ -162,18 +162,18 @@ const Panel = ({ children, invalid }: { children: React.ReactNode; invalid?: boo
 /** The white bordered button with a plus — the empty-state CTA and "Add Condition Group". */
 function OutlineAdd({ children, onClick }: { children: React.ReactNode; onClick: () => void }) {
   return (
-    <button type="button" onClick={onClick} className="inline-flex h-8 items-center gap-1.5 rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] pl-2 pr-3 text-[12px] font-medium text-[color:var(--default-button-text,#364658)] transition-colors hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)]">
+    <button type="button" onClick={onClick} className="inline-flex h-8 items-center gap-1.5 rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] pl-2 pr-3 text-[12px] font-medium text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)]">
       <Plus size={16} strokeWidth={1.75} /> {children}
     </button>
   );
 }
 
-/** "(+) Add Condition" / "(+) Add Action" inside a card: a TERTIARY button — no border, the link colour, a soft
+/** "(+) Add Condition" / "(+) Add Action" inside a card: a NEUTRAL tertiary button — no border, grey text (not link blue, Zeni 9 Dec 2026), a soft
  *  tint on hover (Zeni, 9 Dec 2026). An outlined one stacked a box under every box in the card; the space above
  *  it (16px from the last row, 12px to the card's foot) is what sets it apart. Its text lines up with the rows. */
 function GhostAdd({ children, onClick }: { children: React.ReactNode; onClick: () => void }) {
   return (
-    <button type="button" onClick={onClick} className="-ml-2 inline-flex h-7 items-center gap-1 rounded px-2 text-[12px] font-medium text-[color:var(--page-link-color,#3D8BD0)] transition-colors hover:bg-[color:var(--dropdown-hover-background,#F3F6FA)]">
+    <button type="button" onClick={onClick} className="-ml-2 inline-flex h-7 items-center gap-1 rounded px-2 text-[12px] font-medium text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--dropdown-hover-background,#F3F6FA)] hover:text-[color:var(--page-text-color,#1D2A3E)]">
       <Plus size={14} strokeWidth={1.75} /> {children}
     </button>
   );

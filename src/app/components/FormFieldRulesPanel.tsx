@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { ArrowUpRight, ChevronDown, ChevronLeft, Clock, ExternalLink, Filter as FilterIcon, Plus, Search, X } from 'lucide-react';
+import { ArrowUpRight, ChevronDown, ChevronLeft, Clock, ExternalLink, Filter as FilterIcon, History, Plus, Search, Settings, X } from 'lucide-react';
 import { toast } from 'sonner';
 import { Tooltip, TooltipContent, TooltipTrigger } from './ui/tooltip';
 import { APPLIES_OPTIONS, EVENT_OPTIONS, NO_VALUE } from './formRuleData';
@@ -58,7 +58,7 @@ function Sheet({ title, sub, onClose, children, wide }: { title: string; sub: Re
           </div>
           <button type="button" onClick={onClose} title="Close" className="flex size-8 flex-shrink-0 items-center justify-center rounded text-[color:var(--detail-text-secondary,#64748B)] transition-colors hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)]"><X size={18} /></button>
         </div>
-        <div className="min-h-0 flex-1 overflow-y-auto px-6 pb-8 pt-6">{children}</div>
+        <div className="min-h-0 flex-1 overflow-y-auto px-6 pb-8 pt-4">{children}</div>
       </div>
     </div>
   );
@@ -215,7 +215,7 @@ function Clipped({ items, max, title }: { items: string[]; max: number; title: s
       {rest.length > 0 && (
         <Tooltip delayDuration={0}>
           <TooltipTrigger asChild>
-            <button type="button" className="ml-1.5 rounded-sm bg-[color:var(--detail-segment-active-bg,#EEF2F6)] px-1.5 align-[1px] text-[11px] font-medium leading-[18px] text-[color:var(--detail-text,#364658)] hover:bg-[color:var(--neutral-lighter,#E2E8F0)]">+{rest.length} more</button>
+            <button type="button" className="ml-1.5 rounded-sm bg-[color:var(--detail-segment-active-bg,#EEF2F6)] px-1.5 align-[1px] text-[11px] font-medium leading-[18px] text-[color:var(--detail-text,#364658)] hover:bg-[color:var(--neutral-lighter,#E2E8F0)]">+{rest.length}</button>
           </TooltipTrigger>
           <TooltipContent side="right" className="max-w-[240px] p-0">
             <div className="px-3 pb-1 pt-2 text-[11px] font-medium text-[color:var(--on-fill,#fff)]/60">{title}</div>
@@ -240,19 +240,29 @@ function RuleBody({ rule, field, fields }: { rule: FormRule; field: FormField; f
   const actions = rule.actions.filter((a) => a.type);
   const applies = APPLIES_OPTIONS.find((o) => o.value === rule.applies)?.label ?? rule.applies;
   const event = EVENT_OPTIONS.find((o) => o.value === rule.event)?.label ?? rule.event;
-  const Head = ({ children }: { children: React.ReactNode }) => <div className="mb-2 text-[12px] font-medium uppercase tracking-wide text-[color:var(--detail-text-faint,#98A2B3)]">{children}</div>;
+  /* The Similar rules sidebar's look (Zeni, 9 Dec 2026): a bare 16px step icon in its colour beside a title in a
+     slightly dark neutral; the condition rail and the action dots sit on the TITLE's left edge (22px) and the words
+     start 12px after them (Zeni, 9 Dec 2026). No "Group N" labels; groups are split by an orange pill. */
+  const Head = ({ icon, tone, children }: { icon: React.ReactNode; tone: string; children: React.ReactNode }) => (
+    <div className="mb-2 flex items-center gap-2">
+      <span className="flex size-[14px] flex-shrink-0 items-center justify-center" style={{ color: tone }}>{icon}</span>
+      <span className="text-[13px] font-semibold" style={{ color: 'color-mix(in srgb, var(--detail-text,#364658) 72%, var(--detail-text-secondary,#64748B))' }}>{children}</span>
+    </div>
+  );
 
   return (
-    <div className="border-t border-[color:var(--detail-border-soft,#EEF2F6)] px-5 pb-5 pt-4">
-      <div className="flex items-center gap-1.5 text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]"><Clock size={13} /> {applies} · {event} · {rule.execution}</div>
+    <div className="border-t border-[color:var(--detail-border-soft,#EEF2F6)] px-4 pb-4 pt-3">
+      <div className="flex items-center gap-2 text-[13px] text-[color:var(--detail-text,#364658)]">
+        <span className="flex size-[14px] flex-shrink-0 items-center justify-center text-[color:var(--detail-text-secondary,#5A6D84)]"><History size={13} /></span>
+        <span>{applies} <span className="text-[color:var(--detail-text-faint,#98A2B3)]">·</span> {event} <span className="text-[color:var(--detail-text-faint,#98A2B3)]">·</span> {rule.execution}</span>
+      </div>
 
       <div className="mt-5">
-        <Head>Condition</Head>
-        {groups.length === 0 ? <p className="text-[13px] text-[color:var(--detail-text-muted,#7B8FA5)]">None — runs every time</p> : groups.map((g, gi) => (
+        <Head icon={<FilterIcon size={13} />} tone="var(--orange-50,#F58518)">Conditions</Head>
+        {groups.length === 0 ? <p className="pl-[22px] text-[13px] text-[color:var(--detail-text-muted,#7B8FA5)]">None — runs every time</p> : groups.map((g, gi) => (
           <div key={g.id}>
-            {gi > 0 && <div className="my-2 text-[12px] font-medium text-[color:var(--orange-70,#C2620E)]">{g.join}</div>}
-            <div className="border-l-2 border-[color:var(--detail-border,#E5E9F0)] pl-3">
-              {groups.length > 1 && <div className="mb-1 text-[12px] text-[color:var(--detail-text-faint,#98A2B3)]">Group {gi + 1}</div>}
+            {gi > 0 && <div className="my-2 flex pl-[22px]"><span className="rounded bg-[color:var(--detail-tag-warning-bg,#FFF3DB)] px-1.5 py-px text-[11px] font-semibold uppercase tracking-wide text-[color:var(--detail-tag-warning-text,#9F6404)]">{g.join}</span></div>}
+            <div className="ml-[22px] border-l-2 border-[color:var(--orange-30,#FBC58F)] pl-3">
               <ul className="space-y-1.5">
                 {g.conditions.map((c, ci) => (
                   <li key={c.id} className="text-[13px] leading-[1.6] text-[color:var(--detail-text,#364658)]">
@@ -265,15 +275,15 @@ function RuleBody({ rule, field, fields }: { rule: FormRule; field: FormField; f
         ))}
       </div>
 
-      <div className="mt-5">
-        <Head>Action</Head>
+      <div className="mt-7">
+        <Head icon={<Settings size={13} />} tone="var(--lime-50,#89C540)">Actions</Head>
         <ul className="space-y-1.5">
           {actions.map((a) => {
             /* The field this panel is about leads, so it is never the one hidden behind +N. */
             const ids = [...a.fieldIds.filter((x) => x === field.id), ...a.fieldIds.filter((x) => x !== field.id)];
             return (
-              <li key={a.id} className="flex items-start gap-2 text-[13px] leading-[1.6] text-[color:var(--detail-text,#364658)]">
-                <span className="mt-[9px] size-1 flex-shrink-0 rounded-full bg-[color:var(--border-color-hover,#CBD5E1)]" />
+              <li key={a.id} className="flex items-center text-[13px] leading-[1.6] text-[color:var(--detail-text,#364658)]">
+                <span className="ml-[22px] mr-3 size-1 flex-shrink-0 rounded-full bg-[color:var(--neutral-light,#98A2B3)]" />
                 <span>
                   <span className="text-[color:var(--detail-text-muted,#7B8FA5)]">{VERB[a.type as ActionType]}</span>{' '}
                   {ids.slice(0, 2).map((id, i) => <span key={id}>{i > 0 && ', '}{name(id)}</span>)}
@@ -284,7 +294,7 @@ function RuleBody({ rule, field, fields }: { rule: FormRule; field: FormField; f
             );
           })}
         </ul>
-        {rule.reverse && <p className="mt-3 text-[12px] text-[color:var(--detail-text-faint,#98A2B3)]">Reverses its actions when the conditions stop matching.</p>}
+        {rule.reverse && <p className="mt-3 pl-[22px] text-[12px] text-[color:var(--detail-text-faint,#98A2B3)]">Reverses its actions when the conditions stop matching.</p>}
       </div>
     </div>
   );
@@ -340,7 +350,7 @@ export function FieldRulesPanel({ field, fields, rules, onClose, onCreate, onReu
         const list = shown.filter((x) => x.use === s.use);
         if (!list.length) return null;
         return (
-          <section key={s.use} className="mt-8">
+          <section key={s.use} className="mt-5 [&~section]:mt-8">
             <div className="mb-3 flex items-center gap-3">
               <span className="text-[14px] font-medium text-[color:var(--detail-text-secondary,#64748B)]">{s.title}</span>
               <span className="h-px flex-1 bg-[color:var(--neutral-lighter,#E5E9F0)]" />
@@ -351,13 +361,13 @@ export function FieldRulesPanel({ field, fields, rules, onClose, onCreate, onReu
                 const isOpen = open.has(r.id);
                 return (
                   <div key={r.id} className="rounded-lg border border-[color:var(--detail-border,#E5E9F0)] bg-[color:var(--page-background-color,#fff)]">
-                    <div className="flex items-center gap-3 px-5 py-4">
+                    <div className="flex items-center gap-3 px-4 py-3">
                       <button type="button" onClick={() => toggle(r.id)} aria-expanded={isOpen} className="min-w-0 flex-1 text-left">
                         <span className="flex items-center gap-2">
                           <span className="truncate text-[14px] font-semibold text-[color:var(--page-text-color,#1D2A3E)]">{r.name}</span>
                           {!r.enabled && <span className="flex-shrink-0 rounded-sm bg-[color:var(--detail-segment-active-bg,#F1F5F9)] px-1.5 text-[11px] font-medium text-[color:var(--detail-text-secondary,#64748B)]">Disabled</span>}
                         </span>
-                        <span className="mt-1 block text-[13px] text-[color:var(--detail-text-muted,#7B8FA5)]">{s.line}</span>
+                        <span className="mt-1 block text-[12px] font-normal text-[color:var(--detail-text-muted,#7B8FA5)]">{s.line}</span>
                       </button>
                       {onReuse && <ReuseBtn onClick={() => onReuse(r.id)} field={field.label} />}
                       <button type="button" onClick={() => toggle(r.id)} aria-label={isOpen ? 'Collapse' : 'Expand'} className="flex size-7 flex-shrink-0 items-center justify-center rounded text-[color:var(--detail-text-muted,#7B8FA5)] transition-colors hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)]">

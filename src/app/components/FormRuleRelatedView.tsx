@@ -344,33 +344,72 @@ export type { CondGroupView };
 /** How a similar rule's actions compare with yours, as a count you can read at a glance (Zeni, 9 Dec 2026).
  *  Some match → a green tag "2 of 3 match"; none match → a neutral tag "1 action" (a 0 sent the eye the wrong way). */
 function MatchBadge({ matched, total }: { matched: number; total: number }) {
-  if (matched > 0) {
-    return (
-      <span className="inline-flex items-center gap-1 rounded bg-[color:var(--detail-tag-success-bg,#ECFDF3)] px-1.5 py-0.5 text-[12px] text-[color:var(--detail-tag-success-text,#027A48)]">
-        <Check size={12} strokeWidth={2.5} className="flex-shrink-0" />
-        <span><b className="font-semibold">{matched}</b> of {total} action{total === 1 ? '' : 's'} match</span>
-      </span>
-    );
-  }
+  /* Plain text, no tile (Zeni, 9 Dec 2026). */
   return (
-    <span className="inline-flex items-center gap-1 rounded bg-[color:var(--detail-pill-bg,#EEF2F6)] px-1.5 py-0.5 text-[12px] text-[color:var(--detail-text-secondary,#5A6D84)]">
-      <span><b className="font-semibold">{total}</b> other action{total === 1 ? '' : 's'}</span>
+    <span className="text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">
+      {matched > 0 ? `${matched} of ${total} action${total === 1 ? '' : 's'} match` : `${total} other action${total === 1 ? '' : 's'}`}
     </span>
   );
 }
 
 /** The rule's trigger & conditions, folded above its actions. They are the same as yours — that is what makes
  *  the rule similar — so the header says so and the detail is one click away.
- *  Trigger = the editor's three fields, label over value (Zeni, 9 Dec 2026). Conditions have TWO looks on a
- *  C1 | C2 pill (awaiting Zeni's pick; localStorage formRuleSimCondUi2):
- *  C1 Rail — each group on a thin orange rail, one condition per line;
- *  C2 Statement — each group as ONE sentence on its rail, its and / or as small grey pills, and the join between
- *     groups as an orange pill. */
-type CondLook = 'c1' | 'c2';
-const COND_LOOKS: { id: CondLook; tip: string }[] = [
-  { id: 'c1', tip: 'Rail — one condition per line' },
-  { id: 'c2', tip: 'Statement — each group as one sentence, its and / or as small pills' },
+ *  Trigger = the editor's three fields, label over value. Conditions = C1, FINAL (Zeni, 9 Dec 2026): each group
+ *  on a thin orange rail, one condition per line, the join between groups as an orange pill. */
+/* ── Actions, one line per action TYPE (Zeni, 9 Dec 2026) ──────────────────────────────────────────────
+   A multi-field action ("Hide Priority, Status, Impact") is compared FIELD BY FIELD — each field is its own
+   effect in the engine — so a rule that hides Status and Impact shares 2 of those 3. One line per type:
+   the verb, then the fields as chips, MATCHED ones first in green with a tick, two upfront and the rest in a
+   "+N" whose tooltip marks which of them match too; "2 of 4 match" on the right of the line. */
+interface ActField { name: string; match: boolean }
+interface ActLine { verb: string; fields: ActField[] }
+const ACT_PATTERNS: [RegExp, string][] = [
+  [/^Makes (.+) mandatory$/, 'Make mandatory'], [/^Makes (.+) optional$/, 'Make optional'],
+  [/^Hides (.+)$/, 'Hide'], [/^Shows (.+)$/, 'Show'],
+  [/^Makes (.+) read-only$/, 'Make read-only'], [/^Makes (.+) editable$/, 'Make editable'],
+  [/^Sets (.+)$/, 'Set value'], [/^Clears (.+)$/, 'Clear value'],
 ];
+function groupActions(all: { t: string; match: boolean }[]): ActLine[] {
+  const out: ActLine[] = [];
+  for (const { t, match } of all) {
+    const hit = ACT_PATTERNS.find(([re]) => re.test(t));
+    const verb = hit ? hit[1] : 'Other';
+    const name = hit ? (hit[0].exec(t)![1]) : t;
+    let line = out.find((l) => l.verb === verb);
+    if (!line) out.push(line = { verb, fields: [] });
+    if (!line.fields.some((f) => f.name === name)) line.fields.push({ name, match });
+  }
+  for (const l of out) l.fields.sort((a, b) => Number(b.match) - Number(a.match));
+  return out.sort((a, b) => Number(b.fields.some((f) => f.match)) - Number(a.fields.some((f) => f.match)));
+}
+function ActChip({ f }: { f: ActField }) {
+  return f.match
+    ? <span className="inline-flex items-center gap-1 rounded bg-[color:var(--detail-tag-success-bg,#ECFDF3)] px-1.5 py-px text-[12px] font-medium text-[color:var(--detail-tag-success-text,#027A48)]"><Check size={11} strokeWidth={3} />{f.name}</span>
+    : <span className="inline-flex items-center rounded bg-[color:var(--detail-pill-bg,#EEF2F6)] px-1.5 py-px text-[12px] text-[color:var(--detail-text,#364658)]">{f.name}</span>;
+}
+function ActionLine({ line }: { line: ActLine }) {
+  const shown = line.fields.slice(0, 2);
+  const rest = line.fields.slice(2);
+  return (
+    <li className="flex items-center gap-2 text-[13px] leading-5">
+      <span className="w-[112px] flex-shrink-0 text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">{line.verb}</span>
+      <span className="flex min-w-0 flex-1 flex-wrap items-center gap-1">
+        {shown.map((f) => <ActChip key={f.name} f={f} />)}
+        {rest.length > 0 && (
+          <Tooltip delayDuration={0}>
+            <TooltipTrigger asChild>
+              <span tabIndex={0} className="cursor-default rounded px-1 text-[12px] font-medium text-[color:var(--detail-text-secondary,#5A6D84)] underline decoration-dotted underline-offset-2">+{rest.length}</span>
+            </TooltipTrigger>
+            <TooltipContent side="top" className="z-[10200] max-w-[260px] text-wrap">
+              <div className="flex flex-col gap-0.5 text-[12px]">{rest.map((f) => <span key={f.name} className="flex items-center gap-1">{f.match ? <Check size={11} strokeWidth={3} /> : <span className="w-[11px]" />}{f.name}{f.match ? ' — matches yours' : ''}</span>)}</div>
+            </TooltipContent>
+          </Tooltip>
+        )}
+      </span>
+    </li>
+  );
+}
+
 /** A condition's words, with its "+N" as a hover target listing the values it stands for (Zeni, 9 Dec 2026). */
 function CondText({ text, more }: { text: string; more?: string[] }) {
   const m = more?.length ? / \+(\d+)$/.exec(text) : null;
@@ -390,17 +429,13 @@ function CondText({ text, more }: { text: string; more?: string[] }) {
 }
 
 function TriggerPanel({ eventText, execution, applies, groups }: { eventText: string; execution: string; applies: string; groups: CondGroupView[] }) {
-  const [open, setOpen] = useState(false);
-  const [look, setLookState] = useState<CondLook>(() => {
-    const v = typeof localStorage !== 'undefined' ? localStorage.getItem('formRuleSimCondUi2') : null;
-    return v === 'c1' ? 'c1' : 'c2';
-  });
-  const setLook = (v: CondLook) => { setLookState(v); try { localStorage.setItem('formRuleSimCondUi2', v); } catch { /* ignore */ } };
+  /* Open by default (Zeni, 9 Dec 2026). */
+  const [open, setOpen] = useState(true);
   const muted = 'text-[color:var(--detail-text-muted,#7B8FA5)]';
   const ink = 'text-[color:var(--detail-text,#364658)]';
   const heading = (icon: React.ReactNode, tone: string, badge: string, label: string) => (
     <div className="mb-2 flex items-center gap-2">
-      <span className="flex flex-shrink-0 items-center rounded p-1" style={{ backgroundColor: badge, color: tone }}>{icon}</span>
+      <span className="flex size-[14px] flex-shrink-0 items-center justify-center" style={{ color: tone }} data-badge={badge}>{icon}</span>
       <span className="text-[12px] font-semibold text-[color:var(--page-text-color,#1D2A3E)]">{label}</span>
     </div>
   );
@@ -413,8 +448,8 @@ function TriggerPanel({ eventText, execution, applies, groups }: { eventText: st
   const joinTxt = (j: 'And' | 'Or') => (j === 'Or' ? 'Or' : 'And');
   /* The rail runs down the CENTRE of the 20px Conditions icon (2px line at 9–11px) and the words start at 28px,
      on the title's edge (Zeni, 9 Dec 2026). */
-  const rail = 'ml-[9px] border-l-2 border-[color:var(--orange-30,#FBC58F)] pl-[17px]';
-  const pillRow = 'my-2 flex pl-7';
+  const rail = 'ml-[22px] border-l-2 border-[color:var(--orange-30,#FBC58F)] pl-3';
+  const pillRow = 'my-2 flex pl-[22px]';
 
   const c1 = (
     <div className="flex flex-col">
@@ -422,7 +457,7 @@ function TriggerPanel({ eventText, execution, applies, groups }: { eventText: st
         <div key={gi}>
           {gi > 0 && (
             <div className={pillRow}>
-              <span className={'rounded border border-[color:var(--detail-border,#E3E8F2)] px-1.5 py-px text-[11px] font-medium ' + muted}>{joinTxt(g.join)}</span>
+<span className="rounded bg-[color:var(--detail-tag-warning-bg,#FFF3DB)] px-1.5 py-px text-[11px] font-semibold uppercase tracking-wide text-[color:var(--detail-tag-warning-text,#9F6404)]">{joinTxt(g.join)}</span>
             </div>
           )}
           <div className={'flex flex-col gap-1.5 ' + rail}>
@@ -436,37 +471,6 @@ function TriggerPanel({ eventText, execution, applies, groups }: { eventText: st
       ))}
     </div>
   );
-  /* The join words INSIDE a group are small neutral pills, so the sentence breaks into its conditions at a glance;
-     the join BETWEEN groups is the orange pill (Zeni, 9 Dec 2026). */
-  const innerPill = (j: 'And' | 'Or') => (
-    <span className="mx-1 inline-flex h-[18px] items-center rounded bg-[color:var(--detail-pill-bg,#EEF2F6)] px-1.5 align-[1px] text-[10px] font-semibold uppercase tracking-wide text-[color:var(--detail-text-secondary,#5A6D84)]">{joinTxt(j)}</span>
-  );
-  const c2 = (
-    <div className="flex flex-col">
-      {groups.map((g, gi) => (
-        <div key={gi}>
-          {gi > 0 && (
-            <div className={pillRow}>
-              <span className="rounded bg-[color:var(--detail-tag-warning-bg,#FFF3DB)] px-1.5 py-px text-[11px] font-semibold uppercase tracking-wide text-[color:var(--detail-tag-warning-text,#9F6404)]">{joinTxt(g.join)}</span>
-            </div>
-          )}
-          <p className={'text-[13px] leading-[22px] ' + rail}>
-            {g.conds.map((x, ci) => (
-              <span key={ci}>{ci > 0 && innerPill(x.join)}<span className={ink}><CondText text={x.text} more={x.more} /></span></span>
-            ))}
-          </p>
-        </div>
-      ))}
-    </div>
-  );
-  const lookSwitch = (
-    <div className="pill-track !h-6 !p-[2px]">
-      {COND_LOOKS.map((l) => (
-        <button key={l.id} type="button" aria-pressed={look === l.id} title={l.tip} onClick={() => setLook(l.id)} className="!h-5 !px-1.5 !text-[11px]">{l.id.toUpperCase()}</button>
-      ))}
-    </div>
-  );
-
   return (
     <div className="rounded-xl bg-[color:var(--detail-surface,#F4F6FA)] p-3">
       <div className="flex items-center gap-2 px-0.5">
@@ -474,7 +478,6 @@ function TriggerPanel({ eventText, execution, applies, groups }: { eventText: st
           <span className="text-[13px] font-semibold text-[color:var(--page-text-color,#1D2A3E)]">Trigger &amp; conditions</span>
           <span className={'inline-flex items-center gap-1 text-[12px] ' + muted}><Check size={12} strokeWidth={2.5} /> Same as your rule</span>
         </button>
-        {open && lookSwitch}
         <button type="button" onClick={() => setOpen((o) => !o)} aria-label={open ? 'Fold' : 'Open'} className="flex-shrink-0">
           <ChevronDown size={15} className={'transition-transform ' + muted + (open ? ' rotate-180' : '')} />
         </button>
@@ -482,18 +485,17 @@ function TriggerPanel({ eventText, execution, applies, groups }: { eventText: st
       {open && (
         <div className="mt-2.5 flex flex-col gap-4 rounded-lg bg-[color:var(--page-background-color,#fff)] px-3.5 py-3">
           <div>
-            {heading(<History size={12} />, 'var(--detail-accent,#3D8BD0)', 'var(--detail-pill-bg,#E2EDF5)', 'Trigger')}
-            <div className="grid grid-cols-3 gap-4 pl-7">
+            {heading(<History size={13} />, 'var(--detail-accent,#3D8BD0)', 'var(--detail-pill-bg,#E2EDF5)', 'Trigger')}
+            <div className="grid grid-cols-3 gap-4 pl-[22px]">
               {field('Rule Event', eventText)}
               {field('Rule Execution On', execution)}
               {field('Rule Applicable For', applies || 'All Users')}
             </div>
           </div>
-          <div className="h-px bg-[color:var(--detail-border-soft,#EEF2F6)]" />
           <div>
-            {heading(<Filter size={12} />, 'var(--orange-50,#F58518)', 'var(--orange-05,rgba(245,133,24,0.1))', 'Conditions')}
+            {heading(<Filter size={13} />, 'var(--orange-50,#F58518)', 'var(--orange-05,rgba(245,133,24,0.1))', 'Conditions')}
             <div>
-              {groups.length === 0 ? <span className={'pl-7 text-[13px] ' + muted}>Every matching event</span> : look === 'c1' ? c1 : c2}
+              {groups.length === 0 ? <span className={'pl-[22px] text-[13px] ' + muted}>Every matching event</span> : c1}
             </div>
           </div>
         </div>
@@ -556,27 +558,37 @@ export function SimilarRulesView({ similar, fields, draft, conditionLines, condi
      the same panel and card the conflict pairs use, so the two sidebars read as one.
      What the panel holds: the actions that MATCH yours, if there are any; otherwise the rule's own
      actions, for reference; otherwise no panel at all. Never both — "matches" is the answer when it
-     exists, and the rest of the rule is one click away on Update this rule. */
+     exists, and the rest of the rule is one click away on Open rule. */
   /* ONE white box of points (Zeni, 23 Oct 2026 — two-up cards took too much room for real rule
      counts): every action of the selected rule, 13px, matching ones FIRST with a green check and
      a quiet "Matches yours" tag, the rest with a grey dot. */
   const all = cur ? [...cur.common.map((t) => ({ t, match: true })), ...cur.others.map((t) => ({ t, match: false }))] : [];
+  const lines = groupActions(all.filter((x) => x.match));
+  const unmatched = groupActions(all.filter((x) => !x.match));
+  const nOther = all.filter((x) => !x.match).length;
   const panel = !cur || all.length === 0 ? null : (
     <div className="rounded-xl bg-[color:var(--detail-surface,#F4F6FA)] p-3">
       <div className="mb-2.5 flex items-center gap-2 px-0.5">
         <span className="text-[13px] font-semibold text-[color:var(--page-text-color,#1D2A3E)]">Actions</span>
         <MatchBadge matched={cur.common.length} total={all.length} />
       </div>
-      <ul className="flex flex-col gap-2 rounded-lg bg-[color:var(--page-background-color,#fff)] px-3.5 py-3">
-        {all.map(({ t, match }) => (
-          <li key={t} className="flex items-center gap-2 text-[13px] leading-5 text-[color:var(--detail-text,#364658)]">
-            {match
-              ? <Check size={13} strokeWidth={2.5} className="flex-shrink-0 text-[color:var(--green-50,#12B76A)]" />
-              : <span className="mx-[4px] size-1.5 flex-shrink-0 rounded-full bg-[color:var(--neutral-light,#98A2B3)]" />}
-            <span className="min-w-0">{t}</span>
-            {match && <span className="ml-auto flex-shrink-0 rounded bg-[color:var(--detail-tag-success-bg,#ECFDF3)] px-1.5 py-px text-[11px] font-medium text-[color:var(--detail-tag-success-text,#027A48)]">Matches yours</span>}
+      <ul className="flex flex-col gap-2.5 rounded-lg bg-[color:var(--page-background-color,#fff)] px-3.5 py-3">
+        {lines.map((l) => <ActionLine key={l.verb} line={l} />)}
+        {lines.length === 0 && <li className="text-[13px] text-[color:var(--detail-text-muted,#7B8FA5)]">None of its actions match yours.</li>}
+        {nOther > 0 && (
+          <li className="flex">
+            <Tooltip delayDuration={0}>
+              <TooltipTrigger asChild>
+                <span tabIndex={0} className="cursor-default text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)] underline decoration-dotted underline-offset-2">{nOther} action{nOther === 1 ? '' : 's'} not matching</span>
+              </TooltipTrigger>
+              <TooltipContent side="top" align="start" className="z-[10200] max-w-[320px] text-wrap">
+                <div className="flex flex-col gap-1 text-[12px]">
+                  {unmatched.map((l) => <span key={l.verb}><span className="opacity-70">{l.verb}:</span> {l.fields.map((f) => f.name).join(', ')}</span>)}
+                </div>
+              </TooltipContent>
+            </Tooltip>
           </li>
-        ))}
+        )}
       </ul>
     </div>
   );
@@ -586,7 +598,7 @@ export function SimilarRulesView({ similar, fields, draft, conditionLines, condi
       <div className="sticky top-0 z-20 flex items-center gap-3 bg-[color:var(--page-background-color,#fff)] pb-2">
         <h3 className="min-w-0 flex-1 truncate text-[15px] font-semibold leading-5 text-[color:var(--page-text-color,#1D2A3E)]">{cur.rule.name}</h3>
         <button type="button" onClick={() => onOpenRule(cur.rule.id)} className={RULE_CTA}>
-          Update this rule <ArrowUpRight size={13} />
+          Open rule <ArrowUpRight size={13} />
         </button>
       </div>
       <div className="flex flex-col gap-3">
@@ -618,7 +630,10 @@ export function SimilarRulesView({ similar, fields, draft, conditionLines, condi
               <button key={s.rule.id} type="button" onClick={() => setSel(s.rule.id)}
                 className={'block w-full rounded-md px-3 py-2.5 text-left transition-colors ' + (sel === s.rule.id ? 'bg-[color:var(--page-background-color,#fff)] shadow-[0_1px_2px_rgba(15,23,42,0.06)]' : 'hover:bg-[color:var(--page-background-color,#fff)]/60')}>
                 <span className="block truncate text-[13px] font-semibold text-[color:var(--page-text-color,#1D2A3E)]">{s.rule.name}</span>
-                <span className="mt-1.5 flex"><MatchBadge matched={s.common.length} total={s.common.length + s.others.length} /></span>
+                <span className="mt-1 flex items-center gap-1.5 text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">
+                  <span className={'size-1.5 flex-shrink-0 rounded-full ' + (s.common.length ? 'bg-[color:var(--green-50,#12B76A)]' : 'bg-[color:var(--neutral-light,#98A2B3)]')} />
+                  {s.common.length ? `${s.common.length} of ${s.common.length + s.others.length} actions match` : `${s.others.length} other action${s.others.length === 1 ? '' : 's'}`}
+                </span>
               </button>
             ))}
           </div>
