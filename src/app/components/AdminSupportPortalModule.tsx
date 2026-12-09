@@ -2,17 +2,20 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import {
-  ChevronDown, Copy, ExternalLink, LayoutTemplate, MonitorSmartphone, Pencil, PenLine, Plus,
+  BookmarkPlus, ChevronDown, Copy, ExternalLink, LayoutTemplate, MonitorSmartphone, Pencil, PenLine, Plus,
   Eye, Settings, SlidersHorizontal, Trash2, X,
 } from 'lucide-react';
 import { toast } from 'sonner';
 import { portalSlug } from '../routes';
-import { CreateSupportPortalModal, EditPortalDetailsModal, PortalThumb } from './CreateSupportPortalModal';
+import { CreateSupportPortalModal, EditPortalDetailsModal, StartThumb } from './CreateSupportPortalModal';
+import { SaveTemplateDialog } from './PortalTemplatesPanel';
+import type { TemplatePick } from './PortalTemplatesPanel';
+import { addSavedTemplate, isSavedTemplate } from './portalSavedTemplates';
 import { AdminSupportPortalSettings } from './AdminSupportPortalSettings';
 import type { PortalDetails } from './CreateSupportPortalModal';
 import { Pagination } from './Pagination';
 import { SupportPortalBuilder } from './SupportPortalBuilder';
-import { SupportPortalTemplateGallery, TemplateArt } from './SupportPortalTemplateGallery';
+import { SupportPortalTemplateGallery } from './SupportPortalTemplateGallery';
 import {
   DEFAULT_PORTAL_PAGE, SECOND_PORTAL_PAGE, PORTAL_TEMPLATES, VISIBLE_TEMPLATES, formatPortalStamp, nextPageId, relPortalStamp, uniquePageName,
 } from './supportPortalData';
@@ -44,24 +47,6 @@ import type { PortalPage, PortalTemplate } from './supportPortalData';
  * ⚠️ The switch is the STATUS (27 Sep 2026) — on = Published and live, off = Draft — so it sits after
  * a hairline at the end of the cluster: a state you read, fenced from the actions you take.
  * ⚠️ Disabled controls carry their REASON: the default portal cannot be deleted. */
-
-type PortalThumbKind = { kind: 'default' } | { kind: 'template'; template: PortalTemplate } | { kind: 'blank' };
-
-function thumbFor(p: PortalPage): PortalThumbKind {
-  if (p.start === 'blank') return { kind: 'blank' };
-  const t = p.start === 'template' ? PORTAL_TEMPLATES.find((x) => x.name === p.source) : undefined;
-  return t ? { kind: 'template', template: t } : { kind: 'default' };
-}
-
-/** A from-scratch portal: a white page with the empty-state invitation the editor opens on. */
-function BlankThumb() {
-  return (
-    <span className="flex size-full flex-col items-center justify-center gap-1.5 bg-[color:var(--page-background-color,#fff)]">
-      <span className="flex size-7 items-center justify-center rounded-md border border-dashed border-[color:var(--detail-border,#CBD5E1)] text-[color:var(--detail-text-faint,#94A3B8)]"><Plus size={13} /></span>
-      <span className="text-[10.5px] text-[color:var(--detail-text-faint,#94A3B8)]">Blank page</span>
-    </span>
-  );
-}
 
 /* The Edit menu: its own component because it owns a portalled, measured popover. */
 function EditMenu({ onDetails, onCustomize }: { onDetails: () => void; onCustomize: () => void }) {
@@ -142,14 +127,13 @@ function EditMenu({ onDetails, onCustomize }: { onDetails: () => void; onCustomi
   );
 }
 
-function PortalCard({ p, url, href, isDefault, on, onToggle, onCustomize, onEditDetails, onPreview, onSettings, onCopy, onDelete }: {
+function PortalCard({ p, url, href, isDefault, on, onToggle, onCustomize, onEditDetails, onPreview, onSettings, onCopy, onSaveTemplate, onDelete }: {
   p: PortalPage; url: string; href: string; isDefault: boolean; on: boolean;
   onToggle: () => void; onCustomize: () => void; onEditDetails: () => void; onPreview: () => void;
-  onSettings: () => void; onCopy: () => void; onDelete: () => void;
+  onSettings: () => void; onCopy: () => void; onSaveTemplate: () => void; onDelete: () => void;
 }) {
   const icon = 'flex size-8 items-center justify-center rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text-secondary,#64748B)] transition-colors hover:border-[color:var(--border-color-hover,#C3CBD6)] hover:text-[color:var(--detail-accent,#3D8BD0)] disabled:cursor-not-allowed disabled:text-[color:var(--input-placeholder-color,#D7DDE5)] disabled:hover:border-[color:var(--detail-border,#DFE5ED)]';
   const published = p.status === 'Published';
-  const thumb = thumbFor(p);
   /* How requesters sign in, in words — the provider's name, or the product's own login. */
   const signOn = !p.idp || p.idp.startsWith('None') ? 'ServiceOps login' : p.idp;
   return (
@@ -160,9 +144,7 @@ function PortalCard({ p, url, href, isDefault, on, onToggle, onCustomize, onEdit
         title={`Edit ${p.name}`}
         className="relative h-[124px] w-[220px] flex-shrink-0 overflow-hidden rounded-lg border border-[color:var(--default-button-border,#E5E7EB)] bg-[color:var(--detail-surface,#F4F6FA)] transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)]"
       >
-        {thumb.kind === 'default' && <PortalThumb />}
-        {thumb.kind === 'template' && <TemplateArt layout={thumb.template.layout} accent={thumb.template.accent} />}
-        {thumb.kind === 'blank' && <BlankThumb />}
+        <StartThumb start={p.start} source={p.source} />
       </button>
 
       <div className="flex min-w-0 flex-1 flex-col py-1">
@@ -189,6 +171,9 @@ function PortalCard({ p, url, href, isDefault, on, onToggle, onCustomize, onEdit
             <button onClick={onPreview} title="Preview" aria-label="Preview" className={icon}><Eye size={14} /></button>
             <button onClick={onSettings} title="Settings" aria-label="Settings" className={icon}><Settings size={14} /></button>
             <button onClick={onCopy} title="Copy" aria-label="Copy" className={icon}><Copy size={14} /></button>
+            {/* Save this portal's design as a template (9 Dec 2026, Zeni) — it then shows under Saved
+                templates in Create support portal and in the editor's Templates panel. */}
+            <button onClick={onSaveTemplate} title="Save as template" aria-label="Save as template" className={icon}><BookmarkPlus size={14} /></button>
             {/* ⚠️ No "Set as default" (Zeni, 22 Oct 2026): the default portal never changes. */}
             <button
               onClick={onDelete}
@@ -199,7 +184,9 @@ function PortalCard({ p, url, href, isDefault, on, onToggle, onCustomize, onEdit
             ><Trash2 size={14} /></button>
             {/* ⚠️ The DEFAULT portal has no switch (Zeni, 26 Oct 2026): it cannot be unpublished from the
                 listing — requesters always land on it. Every other portal keeps its switch. */}
-            {!isDefault && <>
+            {/* ⚠️ The status switch is REMOVED from every card (Zeni, 9 Dec 2026). A portal is published or
+                saved as a draft from the editor's Publish button. `false` → `!isDefault` brings it back. */}
+            {false && <>
             <span className="mx-1 h-5 w-px bg-[color:var(--neutral-lighter,#E5E7EB)]" aria-hidden />
             <button
               role="switch"
@@ -386,6 +373,17 @@ export function AdminSupportPortalModule({ onBuilder, openPortal, onOpenPortalCh
      panel instead of the widget library. Cleared as soon as it has been handed over, so returning
      to the same portal later opens where a portal normally opens. */
   const [openSettings, setOpenSettings] = useState(false);
+  /* ── Designs (9 Dec 2026) ──
+     The editor reports its snapshot after every change; the latest one per portal is kept here. It
+     is what "Save as template" saves, and what the portal reopens on. A ref, not state: it changes
+     on every edit and nothing on the listing draws it. */
+  const designs = useRef<Record<string, string>>({});
+  /* Bumped to REMOUNT the editor when a template is applied from its Templates panel — every layout
+     decision in there is taken once at mount. */
+  const [designRev, setDesignRev] = useState(0);
+  const [reopenOn, setReopenOn] = useState<'templates' | null>(null);
+  /* Which portal is being saved as a template. */
+  const [templateFrom, setTemplateFrom] = useState<string | null>(null);
   /* Which portals are switched on. Absent means ON — a portal you have never touched is live. */
 
   /* Which portal requesters land on. FIXED (Zeni, 22 Oct 2026): the default portal never changes,
@@ -473,9 +471,10 @@ export function AdminSupportPortalModule({ onBuilder, openPortal, onOpenPortalCh
   };
 
   /** Step 2 → what the new portal starts with, then open it. */
-  const startWith = (start: 'blank' | 'template', source: string) => {
+  const startWith = (start: 'blank' | 'template' | undefined, source: string, extra: Partial<PortalPage> = {}) => {
     if (!draftId) return;
-    setPages((prev) => prev.map((p) => (p.id === draftId ? { ...p, start, source } : p)));
+    delete designs.current[draftId];
+    setPages((prev) => prev.map((p) => (p.id === draftId ? { ...p, layout: undefined, design: undefined, start, source, ...extra } : p)));
     setCreating(false);
     setEditingId(draftId);
     setDraftId(null);
@@ -491,7 +490,12 @@ export function AdminSupportPortalModule({ onBuilder, openPortal, onOpenPortalCh
      seven designed templates still record their own name in `source`, so the listing can say where
      a page came from even while they share one starting layout. */
   const startBlank = () => startWith('blank', 'Blank layout');
-  const useTemplate = (t: PortalTemplate | null) => startWith('template', t ? t.name : 'Default portal');
+  /* A SAVED template opens the page the way its portal was started, then restores its design. */
+  const startOf = (t: TemplatePick): { start: 'blank' | 'template' | undefined; source: string; extra: Partial<PortalPage> } =>
+    isSavedTemplate(t)
+      ? { start: t.start, source: t.source, extra: { layout: t.layout, design: t.design } }
+      : { start: 'template', source: t ? t.name : 'Default portal', extra: {} };
+  const useTemplate = (t: TemplatePick) => { const x = startOf(t); startWith(x.start, x.source, x.extra); };
 
   /* ── Template PREVIEW ──
      ⚠️ The preview IS the builder, opened in its full-page preview. "Use template" then only flips that
@@ -501,9 +505,11 @@ export function AdminSupportPortalModule({ onBuilder, openPortal, onOpenPortalCh
   const [previewing, setPreviewing] = useState(false);
   /* The gallery’s industry filter, held here so Back from a template preview lands on the same one. */
   const [templateIndustry, setTemplateIndustry] = useState<string[]>([]);
-  const previewTemplate = (t: PortalTemplate | null) => {
+  const previewTemplate = (t: TemplatePick) => {
     if (!draftId) return;
-    setPages((prev) => prev.map((p) => (p.id === draftId ? { ...p, start: 'template', source: t ? t.name : 'Default portal' } : p)));
+    const x = startOf(t);
+    delete designs.current[draftId];
+    setPages((prev) => prev.map((p) => (p.id === draftId ? { ...p, layout: undefined, design: undefined, start: x.start, source: x.source, ...x.extra } : p)));
     setPreviewing(true);
     setEditingId(draftId);
   };
@@ -523,6 +529,7 @@ export function AdminSupportPortalModule({ onBuilder, openPortal, onOpenPortalCh
       modifiedAt: now,
       modifiedBy: CURRENT_USER,
     };
+    if (designs.current[src.id]) designs.current[copy.id] = designs.current[src.id];
     setPages((prev) => [copy, ...prev]);
     return copy;
   };
@@ -546,6 +553,30 @@ export function AdminSupportPortalModule({ onBuilder, openPortal, onOpenPortalCh
     toast.success(`“${src.name}” copied — give the copy its own name and address`);
   };
 
+  /* Save as template — asked from a portal's card AND from the editor's Publish menu, so the dialog
+     is built once and drawn in both places. */
+  const templateTarget = templateFrom ? pages.find((p) => p.id === templateFrom) : undefined;
+  const templateDialog = templateTarget ? (
+    <SaveTemplateDialog
+      portalName={templateTarget.name}
+      onCancel={() => setTemplateFrom(null)}
+      onSave={(name) => {
+        const saved = addSavedTemplate({
+          name,
+          savedBy: CURRENT_USER,
+          savedAt: formatPortalStamp(new Date()),
+          fromPortal: templateTarget.name,
+          start: templateTarget.start,
+          source: templateTarget.source,
+          layout: templateTarget.layout,
+          design: designs.current[templateTarget.id] ?? templateTarget.design,
+        });
+        setTemplateFrom(null);
+        toast.success(`“${saved.name}” saved. Find it under Saved Templates when you create a portal.`);
+      }}
+    />
+  ) : null;
+
   // ── builder ───────────────────────────────────────────────────────────────
   if (editing) {
     /* ⚠️ KEYED BY PAGE ID, so opening a different portal REMOUNTS the builder.
@@ -563,10 +594,23 @@ export function AdminSupportPortalModule({ onBuilder, openPortal, onOpenPortalCh
     return (
       <>
       <SupportPortalBuilder
-          key={editing.id}
+          key={`${editing.id}:${designRev}`}
+          design={designs.current[editing.id] ?? editing.design}
+          onDesign={(snap) => { designs.current[editing.id] = snap; }}
+          onSaveTemplate={() => setTemplateFrom(editing.id)}
+          onApplyTemplate={(t) => {
+            /* The template replaces the whole design: the page record takes the template's start,
+               the kept snapshot is dropped, and the editor remounts on it — back on Templates. */
+            const x = startOf(t);
+            delete designs.current[editing.id];
+            patch(editing.id, { layout: undefined, design: undefined, start: x.start, source: x.source, ...x.extra, dirty: true });
+            setReopenOn('templates');
+            setDesignRev((n) => n + 1);
+            toast.success(`“${t ? t.name : 'Support Portal'}” applied to ${editing.name}`);
+          }}
           templatePreview={previewing ? { name: editing.source ?? '', onBack: backToTemplates, onUse: useFromPreview } : undefined}
-          openOn={openSettings ? 'settings' : undefined}
-          onOpenConsumed={() => setOpenSettings(false)}
+          openOn={openSettings ? 'settings' : reopenOn ?? undefined}
+          onOpenConsumed={() => { setOpenSettings(false); setReopenOn(null); }}
         page={editing}
         accent={accentFor(editing)}
         onRename={(name) => patch(editing.id, { name: uniquePageName(pages.filter((p) => p.id !== editing.id), name) })}
@@ -601,6 +645,7 @@ export function AdminSupportPortalModule({ onBuilder, openPortal, onOpenPortalCh
         }}
         onExit={() => setEditingId(null)}
       />
+      {templateDialog}
       </>
     );
   }
@@ -713,6 +758,7 @@ export function AdminSupportPortalModule({ onBuilder, openPortal, onOpenPortalCh
           />
         );
       })()}
+      {templateDialog}
       {confirmId && (() => {
         const target = pages.find((p) => p.id === confirmId);
         if (!target) return null;
@@ -839,6 +885,7 @@ export function AdminSupportPortalModule({ onBuilder, openPortal, onOpenPortalCh
               onPreview={() => toast.success(`Opening ${p.name} in preview`)}
               onSettings={() => setSettingsId(p.id)}
               onCopy={() => copyPortal(p)}
+              onSaveTemplate={() => setTemplateFrom(p.id)}
               onDelete={() => setConfirmId(p.id)}
             />
           ))}

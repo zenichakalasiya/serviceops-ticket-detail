@@ -4192,3 +4192,37 @@ Continues "Colour themes — matched to the OneOps product". **Three themes now:
   Knowledge "RR", Hardware/Software "Managed By" in the header, Admin › Workflow "Modified by") — asked Zeni whether
   to move them to technician blue; neutral tag (shares `--detail-pill-bg` with ID pills and tab tracks; OneOps draws it
   #f7fafc / #2a3546); 20 fixed colours in `vm/`; the 743 fixed colours in the artifact's ServiceOps code tab.
+
+## Support Portal templates — save, side drawer, editor panel (9 Dec 2026, Zeni)
+Supersedes, in the older Support Portal bullets above: the centred two-step create dialog (1240px, three cards per row),
+the 560px stacked Edit details panel, the status switch on portal cards, and "custom templates: save-as-template does not exist".
+- **Save as template:** a `BookmarkPlus` icon on every portal card (after Copy) opens `SaveTemplateDialog` (name only). Saved
+  templates live in `portalSavedTemplates.ts` (globalThis + localStorage `portalSavedTemplates`; `useSavedTemplates`,
+  `addSavedTemplate`, `removeSavedTemplate`, `isSavedTemplate`). A saved template = the portal's start
+  (`start` / `source` / `layout`) + `design`, the editor's own undo snapshot string. `TemplatePick` =
+  built-in | saved | `null` (Default).
+- **Designs are kept per portal:** the builder reports its snapshot through `onDesign`; the module keeps the latest in a
+  `designs` ref and passes it back as `design`, so a portal REOPENS on its edits (it used to reopen unedited). The builder
+  restores `design` once at mount, makes it the first undo step, and moves its `sec-N` / `el-N` counters past the ids in
+  it. `PortalPage.design` = the design a portal created from a saved template opens on. Copy carries the design.
+  ⚠️ Anything that changes a portal's start (`startWith`, `previewTemplate`, editor apply) must `delete designs.current[id]`.
+- **Create support portal is a RIGHT SIDE DRAWER** (840px = two template cards per row at their old size; closes from X
+  only). Same two steps. Step 2: Start from scratch, then "Start from a template" with a pill All · Saved N · Motadata N
+  and two headed lists, **Saved templates** (delete on hover; dashed hint when empty) and **Motadata templates**
+  (Default tile first). `StartThumb` / `BlankThumb` (exported from CreateSupportPortalModal) draw a start's picture for
+  the listing card, saved tiles and the editor panel. ⚠️ A saved template's picture is its START's picture, not a
+  render of its edited design.
+- **Editor rail: Templates** (after Branding; `PortalTemplatesPanel.tsx`): search + both lists, two layouts on a V1 | V2
+  pill awaiting Zeni's pick (localStorage `portalTemplatesPanelUi`): V1 two per row (thumbnail + name), V2 one per row
+  (large thumbnail, name, description, industries). Use template → `ApplyTemplateDialog` → `onApplyTemplate`: the module
+  patches the page's start, bumps `designRev` (the builder key) so the editor REMOUNTS on the template, and reopens
+  on Templates. It replaces the whole design and clears undo.
+- **Save as template in the editor** = a third row in the Publish split button's menu (`onSaveTemplate`), after a hairline;
+  same dialog as the card's icon. Headings read **Saved Templates** / **Motadata Templates** (Zeni). Thumbnails of saved
+  templates stay the start's picture for now (Zeni). **V1 (2 per row) is FINAL** (`FINAL_UI` in PortalTemplatesPanel; the V1 | V2 pill is hidden, V2 stays built).
+- Not done: `docs/editor-handoff/` not updated.
+- **Edit details is the same 840px drawer** as Create support portal, fields two per row like its step 1 (Zeni, 9 Dec 2026;
+  supersedes the 560px stacked panel). The per-portal Settings drawer is still 560px.
+- **No status switch on portal cards** (Zeni, 9 Dec 2026; `{false && …}` in `PortalCard`). Publish / Save as draft happen in
+  the editor only; the Published / Draft pill still shows the status. Section titles: 13px in the editor panel, 14px in
+  the create drawer; gap between Saved and Motadata Templates 32px / 40px.

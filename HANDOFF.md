@@ -1,4 +1,50 @@
-# Handoff — 3 Dec 2026
+# Handoff — 2026-12-09
+
+## Read first
+CLAUDE.md › "Support Portal templates — save, side drawer, editor panel (9 Dec 2026, Zeni)". It is the last section of
+the file and replaces several older Support Portal notes (listed in its first lines).
+
+## What we worked on this session
+Support Portal templates: saving a portal's design as a template, showing saved and Motadata templates in two lists,
+moving Create and Edit details into one wide side drawer, and a Templates panel in the editor.
+
+## Completed
+- **Save as template**: bookmark icon on each portal card (after Copy) and a third row in the editor's Publish menu.
+  One name dialog. Saved templates are kept in the browser (localStorage `portalSavedTemplates`).
+- **Create support portal** is an 840px right side drawer, same two steps. Two template cards per row.
+- **Step 2 lists**: pill All · Saved · Motadata, then **Saved Templates** and **Motadata Templates** with counts
+  (titles 14px, 40px apart). Saved cards show "Saved by …" and a delete icon on hover.
+- **Edit details** opens in the same 840px drawer, fields two per row.
+- **Editor rail › Templates** (after Branding): search plus both lists, two per row (V1, final). Use template asks for
+  confirmation, then replaces the whole page design.
+- A portal now **reopens with its edits** (it used to reopen unedited).
+- **Status switch removed** from portal cards.
+
+## In progress
+Nothing mid-flight.
+
+## Next steps
+- Zeni to answer: should the per-portal Settings drawer (gear icon) also be 840px? It is still 560px.
+- Update `docs/editor-handoff/` (developer handoff) for all of the above and republish it.
+- Later, if wanted: draw a saved template's thumbnail from its real edited design.
+
+## Decisions made (Zeni)
+- Editor Templates panel: V1 (two per row) is final. V2 (one per row) stays built, hidden (`FINAL_UI`).
+- Names: "Saved Templates" and "Motadata Templates".
+- Save as template in the editor lives in the Publish dropdown, so the top bar gets no new button.
+- Saved template thumbnails stay as the picture of what the portal was started from, for now.
+
+## Gotchas & notes
+- Verified in a headless browser: save from card and from the editor, create from a saved template (an edited
+  4-section design came back with 4 sections, undo stops at it), apply a template in the editor, drawer widths.
+- **Not re-checked in the browser**: the last two changes (bigger section titles and gap; switch removed from cards).
+- Using a template in the editor remounts the editor, so undo history is cleared.
+- With the switch gone, a non-default portal can only be unpublished from the editor (Publish menu › Save as draft).
+- The default portal's "Default" template in the editor gives the older v1 arrangement, the same as Create does today.
+
+---
+
+# Colour themes — Black Final (3 Dec 2026, separate session)
 
 ## What this session did
 Added a third theme, **Black Final**, moved its colours onto the NextGen Storybook palette, and made it the

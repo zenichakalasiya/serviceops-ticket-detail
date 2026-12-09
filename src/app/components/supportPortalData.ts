@@ -45,6 +45,9 @@ export interface PortalPage {
    *       cards, and My Assets / My CIs as full-width rows of tiles
    *   v1  the arrangement this builder shipped with, kept intact on "Support Portal - 2" */
   layout?: 'v1' | 'v2';
+  /* The editor's snapshot this portal OPENS on, restored on top of its start — set when the portal
+     was created from a saved template (see portalSavedTemplates.ts). */
+  design?: string;
 }
 
 /* ⚠️ `portal` is not a template layout like the others — it is a PICTURE OF THIS PORTAL. The

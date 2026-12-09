@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import {
   ArrowLeft, ArrowRight, Check, ChevronDown, ChevronLeft, Eye, HelpCircle, Keyboard, RotateCcw,
-  Palette, PanelRight, Paintbrush, Pencil, Plus, Redo2, Undo2, X, LayoutPanelTop,
+  Palette, PanelRight, Paintbrush, Pencil, Plus, Redo2, Undo2, X, LayoutPanelTop, LayoutTemplate, BookmarkPlus,
 } from 'lucide-react';
 import { PortalBannersPanel } from './PortalBannersPanel';
 import { SCRATCH_BANNER_ID, TEMPLATE_HERO_KEYS, TEMPLATE_PAGE_KEYS, TEMPLATE_STYLE_IDS, bannerTemplate, instantiateBanner, scratchBanner } from './portalBannerTemplates';
@@ -16,6 +16,8 @@ import { SupportPortalPreview } from './SupportPortalPreview';
 import { AdminSupportPortalSettings } from './AdminSupportPortalSettings';
 import { SupportPortalAddPanel } from './SupportPortalAddPanel';
 import { PortalBrandingPanel } from './PortalBrandingPanel';
+import { PortalTemplatesPanel } from './PortalTemplatesPanel';
+import type { TemplatePick } from './PortalTemplatesPanel';
 import { PRESETS, isRowAxis, presetOf } from './PortalSectionLayout';
 import type { PresetId } from './PortalSectionLayout';
 import { PortalThemePanel, DEFAULT_THEME, buttonOf, packOf, paletteOf, swatchesOf, faceOf, ThemeModeToggle } from './PortalThemePanel';
@@ -77,7 +79,7 @@ interface SupportPortalBuilderProps {
   onExit: () => void;
 }
 
-type RailKey = 'add' | 'theme' | 'branding' | 'banners' | 'settings' | 'ai';
+type RailKey = 'add' | 'theme' | 'branding' | 'templates' | 'banners' | 'settings' | 'ai';
 
 const RAIL: { key: RailKey; label: string; icon: (on: boolean) => ReactNode }[] = [
   /* ⚠️ "Widgets", not "Add". The rail names PLACES, not verbs — Theme, Branding, Templates are all
@@ -85,6 +87,8 @@ const RAIL: { key: RailKey; label: string; icon: (on: boolean) => ReactNode }[] 
   { key: 'add', label: 'Widgets', icon: () => <Plus size={18} /> },
   { key: 'theme', label: 'Theme', icon: () => <Paintbrush size={18} /> },
   { key: 'branding', label: 'Branding', icon: () => <Palette size={18} /> },
+  /* Templates (9 Dec 2026, Zeni): every saved and Motadata template, to put on this portal. */
+  { key: 'templates', label: 'Templates', icon: () => <LayoutTemplate size={18} /> },
   /* Every banner from the layout gallery, built with this editor — horizontal and vertical. */
   /* ⚠️ Banners is HIDDEN from the rail (Zeni, 29 Sep 2026). The panel and its code stay — a banner's
      layout is still changed from the banner's own Banner layout field — so restoring it is this line:
@@ -121,6 +125,10 @@ const PANEL_COPY: Record<RailKey, { title: string; body: string }> = {
     title: 'Branding',
     body: 'Manage your organization’s branding across the Support Portal.',
   },
+  templates: {
+    title: 'Templates',
+    body: 'Replace this portal’s design with a template.',
+  },
   banners: {
     title: 'Banners',
     body: 'Pick a banner for the top of this portal. Only the banner changes — every section below stays as it is.',
@@ -141,7 +149,7 @@ const PANEL_COPY: Record<RailKey, { title: string; body: string }> = {
 function SelectElementArt() {
   return (
     <svg viewBox="0 0 140 106" className="h-[106px] w-[140px]" aria-hidden>
-      <g fill="none" stroke="#A3AFBF" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+      <g fill="none" stroke="var(--dual-neutral-70-50,#A3AFBF)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
         <rect x="24" y="12" width="84" height="64" rx="6" />
         <rect x="9" y="30" width="14" height="38" rx="4" fill="#FFFFFF" />
         <path d="M13 38h6M13 45h6M13 52h6" />
@@ -150,8 +158,8 @@ function SelectElementArt() {
         <path d="M96 88l22-22 7 7-22 22-9.5 2.5z" />
         <path d="M111 73l7 7" />
       </g>
-      <rect x="34" y="34" width="34" height="11" rx="3" fill="#C3E059" />
-      <path d="M114 20l2.2 4.8 4.8 2.2-4.8 2.2-2.2 4.8-2.2-4.8-4.8-2.2 4.8-2.2z" fill="#DCE3EC" />
+      <rect x="34" y="34" width="34" height="11" rx="3" fill="var(--pal-lime-40,#C3E059)" />
+      <path d="M114 20l2.2 4.8 4.8 2.2-4.8 2.2-2.2 4.8-2.2-4.8-4.8-2.2 4.8-2.2z" fill="var(--pal-neutral-30,#DCE3EC)" />
     </svg>
   );
 }
@@ -243,7 +251,7 @@ const HERO_LAYOUT_KEYS = [
   'height', 'heroArt', 'searchPlacement', 'fullBleed', 'bgWholePage',
 ];
 
-export function SupportPortalBuilder({ page, accent, onRename, onPublish, onSaveDraft, onExit, openOn, onOpenConsumed, templatePreview }: SupportPortalBuilderProps & {
+export function SupportPortalBuilder({ page, accent, onRename, onPublish, onSaveDraft, onExit, openOn, onOpenConsumed, templatePreview, design, onDesign, onApplyTemplate, onSaveTemplate }: SupportPortalBuilderProps & {
   /* Opened from the create popup's Preview: land in full-page preview with Back + Use template.
      "Use template" leaves preview in THIS instance, so the editor opens on exactly what was shown. */
   templatePreview?: { name: string; onBack: () => void; onUse: () => void };
@@ -252,6 +260,15 @@ export function SupportPortalBuilder({ page, accent, onRename, onPublish, onSave
      is the builder answering a different question from the one you pressed. */
   openOn?: RailKey;
   onOpenConsumed?: () => void;
+  /* The snapshot this portal opens on (a saved template's design, or this portal's own last edits),
+     restored once on top of its start. */
+  design?: string;
+  /* Reports the page's snapshot after every change, so the listing can save it as a template. */
+  onDesign?: (snapshot: string) => void;
+  /* The Templates panel: replace this portal's design with a template (the builder is remounted). */
+  onApplyTemplate?: (t: TemplatePick) => void;
+  /* Publish menu › Save as template: the listing asks for the name and saves this page's design. */
+  onSaveTemplate?: () => void;
 }) {
   /* ⚠️ ONE layout decision, taken at mount and held in state — never re-read from the prop on each
      render. `blockOrder` and `rowOrder` are `useState` INITIALISERS, so they answer the question
@@ -1471,6 +1488,11 @@ export function SupportPortalBuilder({ page, accent, onRename, onPublish, onSave
     setHistTick((n) => n + 1);
   }, [snapshot]);
 
+  /* The listing keeps the latest snapshot, which is what "Save as template" saves. */
+  const onDesignRef = useRef(onDesign);
+  onDesignRef.current = onDesign;
+  useEffect(() => { onDesignRef.current?.(snapshot); }, [snapshot]);
+
   const restore = useCallback((raw: string) => {
     const v = JSON.parse(raw);
     applying.current = true;
@@ -1480,6 +1502,24 @@ export function SupportPortalBuilder({ page, accent, onRename, onPublish, onSave
     setSections(v.sections); setPlacedText(v.placedText); setRowExtras(v.rowExtras);
     setIcons(v.icons); setBlockOrder(v.blockOrder); setRowOrder(v.rowOrder);
     setRemoved(v.removed); setTheme(v.theme);
+  }, []);
+
+  /* ── A portal that OPENS on a saved design (9 Dec 2026) ──
+     Restored ONCE, at mount, on top of the page's own start. It becomes the first undo step — undo
+     must not be able to go back past the design the page opened with.
+     ⚠️ The id counters move PAST every id in the design: sections and elements are keyed by id, so a
+     new `sec-3` beside a restored `sec-3` would share its config and style. */
+  useEffect(() => {
+    if (!design) return;
+    try { JSON.parse(design); } catch { return; }
+    const top = (re: RegExp) => { let m = 0; for (const x of design.matchAll(re)) m = Math.max(m, Number(x[1])); return m; };
+    nextSectionId.current = Math.max(nextSectionId.current, top(/sec-(\d+)/g) + 1);
+    nextElementId.current = Math.max(nextElementId.current, top(/el-(\d+)/g) + 1);
+    past.current = [design];
+    future.current = [];
+    restore(design);
+    setHistTick((n) => n + 1);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   /* ⚠️ The stack holds states, not diffs, so the CURRENT state is its last entry — undo pops that,
@@ -3276,7 +3316,7 @@ export function SupportPortalBuilder({ page, accent, onRename, onPublish, onSave
             </button>
           )}
           <span className={`flex-shrink-0 rounded-sm px-1.5 py-0.5 text-[11px] font-medium ${
-            page.status === 'Published' ? 'bg-[color:var(--detail-tag-success-bg,#ECFDF3)] text-[#22A06B]' : 'bg-[color:var(--detail-segment-active-bg,#F1F5F9)] text-[color:var(--detail-text-secondary,#64748B)]'
+            page.status === 'Published' ? 'bg-[color:var(--detail-tag-success-bg,#ECFDF3)] text-[color:var(--dual-green-80-40,#22A06B)]' : 'bg-[color:var(--detail-segment-active-bg,#F1F5F9)] text-[color:var(--detail-text-secondary,#64748B)]'
           }`}>{page.status}</span>
         </div>
 
@@ -3345,7 +3385,7 @@ export function SupportPortalBuilder({ page, accent, onRename, onPublish, onSave
                 <p className="px-5 pb-5 text-[13px] leading-[1.6] text-[color:var(--detail-text-secondary,#64748B)]">Every block, style and setting you changed on this page goes back to the default. You can undo it with Ctrl+Z.</p>
                 <div className="flex justify-end gap-2 border-t border-[color:var(--detail-border,#e5e7eb)] px-5 py-3">
                   <button onClick={() => setResetAsk(false)} className="inline-flex h-8 items-center rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-3.5 text-[13px] font-medium text-[color:var(--default-button-text,#364658)] transition-colors hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)]">Cancel</button>
-                  <button onClick={() => { setResetAsk(false); resetPage(); }} className="inline-flex h-8 items-center rounded bg-[#DC2626] px-3.5 text-[13px] font-medium text-[color:var(--on-fill,#fff)] transition-colors hover:bg-[#B91C1C]">Reset to default</button>
+                  <button onClick={() => { setResetAsk(false); resetPage(); }} className="inline-flex h-8 items-center rounded bg-[color:var(--pal-red-60,#DC2626)] px-3.5 text-[13px] font-medium text-[color:var(--on-fill,#fff)] transition-colors hover:bg-[#B91C1C]">Reset to default</button>
                 </div>
               </div>
             </div>
@@ -3430,6 +3470,20 @@ export function SupportPortalBuilder({ page, accent, onRename, onPublish, onSave
                       {label}
                     </button>
                   ))}
+                  {/* Save as template (9 Dec 2026, Zeni): a third way to save, so it lives with the other two
+                      rather than as one more button on the bar. It never changes the portal's status. */}
+                  {onSaveTemplate && (
+                    <>
+                      <div className="my-1 h-px bg-[color:var(--detail-border-soft,#F0F2F5)]" />
+                      <button
+                        onClick={() => { setPubMenu(false); onSaveTemplate(); }}
+                        className="flex w-full items-center gap-2 rounded px-2.5 py-2 text-left text-[13px] font-medium text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)]"
+                      >
+                        <BookmarkPlus size={14} className="flex-shrink-0 text-[color:var(--detail-text-secondary,#64748B)]" />
+                        Save as template
+                      </button>
+                    </>
+                  )}
                 </div>
               </>
             )}
@@ -3575,6 +3629,13 @@ export function SupportPortalBuilder({ page, accent, onRename, onPublish, onSave
               <div className="flex min-h-0 flex-1 flex-col"><PortalThemePanel theme={theme} onChange={(patch) => setTheme((t) => ({ ...t, ...patch }))} /></div>
             ) : active === 'branding' ? (
               <div className="min-h-0 flex-1"><PortalBrandingPanel /></div>
+            ) : active === 'templates' ? (
+              <div className="min-h-0 flex-1">
+                <PortalTemplatesPanel
+                  current={{ start: page.start, source: page.source }}
+                  onApply={(t) => onApplyTemplate?.(t)}
+                />
+              </div>
             ) : active === 'banners' ? (
               <div className="min-h-0 flex-1"><PortalBannersPanel activeId={bannerTemplate(String(widgetCfg.hero?.bannerTemplate ?? '')) ? String(widgetCfg.hero?.bannerTemplate) : null} onApply={applyBannerTemplate} onDefault={restoreDefaultBanner} /></div>
             ) : active === 'settings' ? (
@@ -3667,8 +3728,8 @@ export function SupportPortalBuilder({ page, accent, onRename, onPublish, onSave
                 } ${
                   ai
                     ? on
-                      ? 'border-[#C4B5FD] bg-gradient-to-b from-[color:var(--detail-segment-active-bg,#EDE9FE)] to-[#FCE7F3] text-[#6D28D9] shadow-[0_0_0_3px_rgba(124,58,237,0.10)]'
-                      : 'border-[color:var(--default-button-border,#EDE9FE)] bg-gradient-to-b from-[color:var(--detail-pill-bg,#F5F3FF)] to-[#FDF2F8] text-[#7C3AED] hover:border-[#C4B5FD] hover:shadow-[0_0_0_3px_rgba(124,58,237,0.08)]'
+                      ? 'border-[color:var(--dual-purple-80-30,#C4B5FD)] bg-gradient-to-b from-[color:var(--detail-segment-active-bg,#EDE9FE)] to-[#FCE7F3] text-[color:var(--dual-purple-80-60,#6D28D9)] shadow-[0_0_0_3px_rgba(124,58,237,0.10)]'
+                      : 'border-[color:var(--default-button-border,#EDE9FE)] bg-gradient-to-b from-[color:var(--detail-pill-bg,#F5F3FF)] to-[#FDF2F8] text-[color:var(--pal-purple-80,#7C3AED)] hover:border-[color:var(--dual-purple-80-30,#C4B5FD)] hover:shadow-[0_0_0_3px_rgba(124,58,237,0.08)]'
                     : on
                       ? 'bg-[color:var(--detail-pill-bg,#EBF5FF)] text-[color:var(--detail-accent,#3D8BD0)]'
                       : 'text-[color:var(--detail-text-secondary,#64748B)] hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)] hover:text-[color:var(--detail-text,#364658)]'

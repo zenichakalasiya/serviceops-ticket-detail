@@ -1,8 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import { createPortal } from 'react-dom';
-import { ArrowLeft, ChevronRight, Eye, PenLine, X } from 'lucide-react';
-import { VISIBLE_TEMPLATES, industriesOf, industryChip, industryName } from './supportPortalData';
+import { ArrowLeft, ChevronRight, Eye, PenLine, Plus, Trash2, X } from 'lucide-react';
+import { toast } from 'sonner';
+import { PORTAL_TEMPLATES, VISIBLE_TEMPLATES, industriesOf, industryChip, industryName } from './supportPortalData';
+import { removeSavedTemplate, useSavedTemplates } from './portalSavedTemplates';
+import type { SavedPortalTemplate } from './portalSavedTemplates';
 import { Tooltip, TooltipContent, TooltipTrigger } from './ui/tooltip';
 import type { PortalTemplate } from './supportPortalData';
 import { TemplateArt } from './SupportPortalTemplateGallery';
@@ -65,7 +68,29 @@ export function PortalThumb() {
   );
 }
 
-/* Create Support Portal — two steps, one dialog.
+/** A from-scratch page: a white sheet with the editor's own empty-state invitation. */
+export function BlankThumb() {
+  return (
+    <span className="flex size-full flex-col items-center justify-center gap-1.5 bg-[color:var(--page-background-color,#fff)]">
+      <span className="flex size-7 items-center justify-center rounded-md border border-dashed border-[color:var(--detail-border,#CBD5E1)] text-[color:var(--detail-text-faint,#94A3B8)]"><Plus size={13} /></span>
+      <span className="text-[10.5px] text-[color:var(--detail-text-faint,#94A3B8)]">Blank page</span>
+    </span>
+  );
+}
+
+/* The picture for "a page that was started like THIS": blank, a built-in template's drawing, or the
+   default portal rendered small. One function, so a portal's card, a saved template's tile and the
+   editor's Templates list cannot show three different pictures of one start. */
+export function StartThumb({ start, source }: { start?: 'blank' | 'template'; source: string }) {
+  if (start === 'blank') return <BlankThumb />;
+  const t = start === 'template' ? PORTAL_TEMPLATES.find((x) => x.name === source) : undefined;
+  return t ? <TemplateArt layout={t.layout} accent={t.accent} /> : <PortalThumb />;
+}
+
+/* Create Support Portal — two steps, one SIDE DRAWER (9 Dec 2026, Zeni; it was a centred dialog).
+ *
+ * ⚠️ The drawer is sized by its template grid: two cards to a row at the size the old three-up
+ * dialog drew them (about 386px each), plus the gap and the padding = 840px.
  *
  * ⚠️ The steps are ORDERED because the second genuinely depends on the first. You cannot choose a
  * layout for a portal that does not exist yet: step 1 creates the record — name, address, who signs
@@ -183,9 +208,11 @@ export function EditPortalDetailsModal({ title, subtitle, initial, onClose, onSa
        ⚠️ It no longer shares the create dialog's width. That rule held while both were centred
        dialogs asking the same five questions; a side panel is a different container, and the
        questions — `PortalDetailsFields`, one component — are still the same in both. */
+    /* ⚠️ 9 Dec 2026 (Zeni): the SAME 840px drawer as Create support portal, with the fields two to a
+       row exactly as its step 1 shows them — it was a narrower 560px panel with stacked fields. */
     <div className="fixed inset-0 z-[10000] flex justify-end bg-[color:var(--tooltip-background-color,#0F172A)]/40" onMouseDown={onClose}>
       <div
-        className="flex h-full w-[560px] max-w-[92vw] flex-col bg-[color:var(--page-background-color,#fff)] shadow-[0_0_40px_rgba(16,24,40,0.18)]"
+        className="flex h-full w-[840px] max-w-[96vw] flex-col bg-[color:var(--page-background-color,#fff)] shadow-[0_0_40px_rgba(16,24,40,0.18)]"
         onMouseDown={(e) => e.stopPropagation()}
       >
         <div className="flex flex-shrink-0 items-start gap-3 border-b border-[color:var(--detail-border,#E5E7EB)] px-5 py-3.5">
@@ -195,7 +222,7 @@ export function EditPortalDetailsModal({ title, subtitle, initial, onClose, onSa
           </div>
           <button onClick={onClose} aria-label="Close" className="flex size-8 items-center justify-center rounded text-[color:var(--detail-text-secondary,#64748B)] transition-colors hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)]"><X size={16} /></button>
         </div>
-        <div className="min-h-0 flex-1 overflow-y-auto px-5 py-5"><PortalDetailsFields value={d} onChange={setD} stacked /></div>
+        <div className="min-h-0 flex-1 overflow-y-auto px-5 py-5"><PortalDetailsFields value={d} onChange={setD} /></div>
         <div className="flex flex-shrink-0 justify-end gap-2 border-t border-[color:var(--detail-border,#E5E7EB)] px-5 py-3">
           <button onClick={onClose} className="inline-flex h-9 items-center rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-4 text-[13px] font-medium text-[color:var(--default-button-text,#364658)] transition-colors hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)]">Cancel</button>
           <button
@@ -322,8 +349,12 @@ function IndustryTags({ ids }: { ids: string[] }) {
    dimmed scrim over the thumbnail carrying the two things you can do with it. ⚠️ No click-anywhere
    action on the card: "look first" and "use it" are different intentions, and a whole-card click
    would have to pick one of them for you. */
-function TemplateCard({ art, name, meta, badge, industries = [], onPreview, onUse }: {
+function TemplateCard({ art, name, meta, badge, industries = [], note, onDelete, onPreview, onUse }: {
   art: ReactNode; name: string; meta: string; badge?: string; industries?: string[];
+  /** A saved template's "by whom" line, where a built-in one shows its industries. */
+  note?: string;
+  /** Saved templates only: remove it from the list. */
+  onDelete?: () => void;
   onPreview: () => void; onUse: () => void;
 }) {
   /* Hover is QUIET: the border darkens one step and a light scrim carries the two actions — no lift, no shadow, no zoom. */
@@ -348,10 +379,20 @@ function TemplateCard({ art, name, meta, badge, industries = [], onPreview, onUs
             className="inline-flex h-9 items-center rounded-lg bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] px-3.5 text-[13px] font-medium text-[color:var(--on-fill,#fff)] transition-colors hover:bg-[color:var(--primary-button-hover-bg,#2F77B8)] hover:[--on-fill:var(--primary-button-text,#fff)]"
           >Use template</button>
         </div>
+        {onDelete && (
+          <button
+            onClick={onDelete}
+            title="Delete this saved template"
+            aria-label="Delete this saved template"
+            className="absolute right-3 top-3 flex size-7 items-center justify-center rounded-md bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-tag-danger-text,#DC2626)] opacity-0 shadow-[0_1px_2px_rgba(16,24,40,0.12)] transition-opacity group-hover/tpl:opacity-100 group-focus-within/tpl:opacity-100"
+          ><Trash2 size={14} /></button>
+        )}
       </div>
       <div className="flex items-center gap-2 border-t border-[color:var(--detail-border-soft,#F0F2F5)] px-4 py-3">
         <span className="min-w-0 flex-1 truncate text-[14px] font-semibold text-[color:var(--page-text-color,#1E293B)]">{name}</span>
-        <IndustryTags ids={industries} />
+        {note
+          ? <span title={note} className="max-w-[55%] flex-shrink-0 truncate text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">{note}</span>
+          : <IndustryTags ids={industries} />}
       </div>
     </div>
   );
@@ -360,7 +401,7 @@ function TemplateCard({ art, name, meta, badge, industries = [], onPreview, onUs
 export function CreateSupportPortalModal({ onClose, onSaveDetails, onScratch, onTemplate, onPreview, initialStep = 1, hidden }: {
   onClose: () => void;
   /** Step 2 → look at this template full-page before choosing it. `null` = the Default portal. */
-  onPreview?: (t: PortalTemplate | null) => void;
+  onPreview?: (t: PortalTemplate | SavedPortalTemplate | null) => void;
   /** Reopen on step 2 — coming BACK from a template preview, the portal already exists. */
   initialStep?: 1 | 2;
   /** Kept mounted but out of sight while a preview covers the screen. */
@@ -373,7 +414,7 @@ export function CreateSupportPortalModal({ onClose, onSaveDetails, onScratch, on
   /** Step 2 → a blank canvas. */
   onScratch: () => void;
   /** Step 2 → this template. `null` means the Default, which IS the standard portal page. */
-  onTemplate: (t: PortalTemplate | null) => void;
+  onTemplate: (t: PortalTemplate | SavedPortalTemplate | null) => void;
 }) {
   const [step, setStep] = useState<1 | 2>(initialStep);
   const [saved, setSaved] = useState(initialStep === 2);
@@ -396,12 +437,16 @@ export function CreateSupportPortalModal({ onClose, onSaveDetails, onScratch, on
   /* Every visible template, always. The industry filter that sat beside "Start from a template" was
      removed (Zeni, 7 Oct 2026); each card still names its industries. */
   const templates = VISIBLE_TEMPLATES();
+  /* Templates saved from a portal here, and which of the two lists step 2 is showing. */
+  const mine = useSavedTemplates();
+  const [show, setShow] = useState<'all' | 'saved' | 'product'>('all');
 
   return createPortal(
-    <div hidden={hidden} className="fixed inset-0 z-[10000] flex items-center justify-center bg-[color:var(--tooltip-background-color,#0F172A)]/40 p-6">
-      {/* ⚠️ ONE size for both steps: 1240×980 (height reduced 60px), shrinking to fit a smaller screen,
-          so the dialog never changes size between step 1 and step 2. */}
-      <div className={`flex h-[min(980px,calc(100vh-108px))] w-[min(1240px,calc(100vw-48px))] flex-col overflow-hidden rounded-xl bg-[color:var(--page-background-color,#fff)] shadow-[0_24px_48px_-12px_rgba(16,24,40,0.25)]`}>
+    <div hidden={hidden} className="fixed inset-0 z-[10000] flex justify-end bg-[color:var(--tooltip-background-color,#0F172A)]/40">
+      {/* ⚠️ ONE width for both steps — 840px, what two template cards to a row need — so the drawer
+          never changes size between step 1 and step 2. It closes from its X only: a click on the
+          dimmed page must not throw away a form somebody is half way through. */}
+      <div className="flex h-full w-[840px] max-w-[96vw] flex-col overflow-hidden bg-[color:var(--page-background-color,#fff)] shadow-[0_0_40px_rgba(16,24,40,0.18)]">
         <div className="flex flex-shrink-0 items-center gap-3 border-b border-[color:var(--detail-border,#E5E7EB)] px-5 py-3.5">
           <h2 className="flex-1 text-[16px] font-semibold text-[color:var(--detail-text,#364658)]">Create Support Portal</h2>
           <button onClick={onClose} className="flex size-8 items-center justify-center rounded text-[color:var(--detail-text-secondary,#64748B)] transition-colors hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)]"><X size={18} /></button>
@@ -458,40 +503,78 @@ export function CreateSupportPortalModal({ onClose, onSaveDetails, onScratch, on
                 <ChevronRight size={18} className="flex-shrink-0 text-[color:var(--input-placeholder-color,#C3CBD6)]" />
               </button>
 
+              {/* ── Templates, in TWO lists (9 Dec 2026, Zeni): the ones saved from a portal here, and the
+                  ones the product ships. A pill strip shows All or one list; each list has its own
+                  heading and count, so a saved template is never mistaken for a product one. */}
               <div className="mt-6 flex items-center gap-3">
-                <h3 className="text-[15px] font-semibold text-[color:var(--detail-text,#364658)]">Start from a template</h3>
-                              </div>
-
-              <div className="mt-4 grid grid-cols-2 gap-4 min-[1000px]:grid-cols-3">
-                {/* ⚠️ The DEFAULT is the grid's FIRST TILE, in every category. It used to sit in a
-                    band of its own above the templates, on the reasoning that a tile eighth in a row
-                    of eight cannot say "this is the one your requesters see today". The badge says
-                    it instead — and pinning it first means the one starting point that always
-                    applies is always in the same place.
-                    ⚠️ It ignores the category chips, because it HAS no category: it is not an IT or
-                    an HR layout, it is the portal that already exists.
-                    ⚠️ The art needs a BOX of its own — without one it was `height: 100%` of the tile,
-                    took the whole button, and pushed the caption out through `overflow-hidden`. */}
-                <TemplateCard
-                  art={<PortalThumb />}
-                  badge="DEFAULT"
-                  name="Support Portal"
-                  meta="Default"
-                  onPreview={() => (onPreview ? onPreview(null) : onTemplate(null))}
-                  onUse={() => onTemplate(null)}
-                />
-                {templates.map((t) => (
-                  <TemplateCard
-                    key={t.id}
-                    art={<TemplateArt layout={t.layout} accent={t.accent} />}
-                    name={t.name}
-                    meta={t.category}
-                    industries={industriesOf(t)}
-                    onPreview={() => (onPreview ? onPreview(t) : onTemplate(t))}
-                    onUse={() => onTemplate(t)}
-                  />
-                ))}
+                <h3 className="flex-1 text-[15px] font-semibold text-[color:var(--detail-text,#364658)]">Start from a template</h3>
+                <span className="pill-track flex-shrink-0">
+                  <button aria-pressed={show === 'all'} onClick={() => setShow('all')}>All</button>
+                  <button aria-pressed={show === 'saved'} onClick={() => setShow('saved')}>Saved · {mine.length}</button>
+                  <button aria-pressed={show === 'product'} onClick={() => setShow('product')}>Motadata · {templates.length + 1}</button>
+                </span>
               </div>
+
+              {show !== 'product' && (
+                <section className="mt-4">
+                  <h4 className="flex items-center gap-1.5 text-[14px] font-semibold text-[color:var(--detail-text,#364658)]">
+                    Saved Templates
+                    <span className="font-normal text-[color:var(--detail-text-faint,#9CA3AF)]">{mine.length}</span>
+                  </h4>
+                  {mine.length === 0 ? (
+                    <p className="mt-2.5 rounded-lg border border-dashed border-[color:var(--detail-border,#D9E0EA)] bg-[color:var(--detail-surface,#FCFDFE)] px-4 py-3.5 text-[12.5px] leading-[1.5] text-[color:var(--detail-text-muted,#7B8FA5)]">
+                      No saved templates yet. Save any portal as a template from its card on the Support Portal page, and it will be listed here.
+                    </p>
+                  ) : (
+                    <div className="mt-2.5 grid grid-cols-2 gap-4">
+                      {mine.map((t) => (
+                        <TemplateCard
+                          key={t.id}
+                          art={<StartThumb start={t.start} source={t.source} />}
+                          name={t.name}
+                          meta="Saved"
+                          note={`Saved by ${t.savedBy}`}
+                          onDelete={() => { removeSavedTemplate(t.id); toast.success(`“${t.name}” deleted`); }}
+                          onPreview={() => (onPreview ? onPreview(t) : onTemplate(t))}
+                          onUse={() => onTemplate(t)}
+                        />
+                      ))}
+                    </div>
+                  )}
+                </section>
+              )}
+
+              {show !== 'saved' && (
+                <section className={show === 'all' ? 'mt-10' : 'mt-4'}>
+                  <h4 className="flex items-center gap-1.5 text-[14px] font-semibold text-[color:var(--detail-text,#364658)]">
+                    Motadata Templates
+                    <span className="font-normal text-[color:var(--detail-text-faint,#9CA3AF)]">{templates.length + 1}</span>
+                  </h4>
+                  {/* ⚠️ The DEFAULT is this list's FIRST TILE, badged: it is the portal that already
+                      exists, so it is always in the same place. Its art needs a box of its own. */}
+                  <div className="mt-2.5 grid grid-cols-2 gap-4">
+                    <TemplateCard
+                      art={<PortalThumb />}
+                      badge="DEFAULT"
+                      name="Support Portal"
+                      meta="Default"
+                      onPreview={() => (onPreview ? onPreview(null) : onTemplate(null))}
+                      onUse={() => onTemplate(null)}
+                    />
+                    {templates.map((t) => (
+                      <TemplateCard
+                        key={t.id}
+                        art={<TemplateArt layout={t.layout} accent={t.accent} />}
+                        name={t.name}
+                        meta={t.category}
+                        industries={industriesOf(t)}
+                        onPreview={() => (onPreview ? onPreview(t) : onTemplate(t))}
+                        onUse={() => onTemplate(t)}
+                      />
+                    ))}
+                  </div>
+                </section>
+              )}
             </div>
 
             {/* ⚠️ BACK is a footer of its own, on the left. Step 2 has no primary action to sit
