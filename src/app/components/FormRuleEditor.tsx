@@ -173,7 +173,7 @@ function OutlineAdd({ children, onClick }: { children: React.ReactNode; onClick:
  *  it (16px from the last row, 12px to the card's foot) is what sets it apart. Its text lines up with the rows. */
 function GhostAdd({ children, onClick }: { children: React.ReactNode; onClick: () => void }) {
   return (
-    <button type="button" onClick={onClick} className="-ml-2 inline-flex h-7 items-center gap-1 rounded px-2 text-[12px] font-medium text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--dropdown-hover-background,#F3F6FA)] hover:text-[color:var(--page-text-color,#1D2A3E)]">
+    <button type="button" onClick={onClick} className="-ml-2 inline-flex h-7 items-center gap-1 rounded px-2 text-[12px] font-medium text-[color:var(--page-link-color,#2474FF)] transition-colors hover:bg-[color:var(--dropdown-hover-background,#F3F6FA)]">
       <Plus size={14} strokeWidth={1.75} /> {children}
     </button>
   );
@@ -1045,6 +1045,7 @@ export function FormRuleEditor({ rule, rules, fields, onCancel, onSave, onOpenRu
   const relDrawer = SUMMARY.includes(version) && relOpen && (
     relOpen === 'conflicts' ? (
       <RelatedDrawer title="Resolve conflicts"
+        sub="Other rules change the same fields the opposite way to yours. Fix them so the form behaves as you expect."
         onClose={() => { setRelOpen(null); setRelHelp(false); setRelField(null); }} hideHead={relHelp}>
         <FormRuleConflictReview key={relField ?? 'all'} sidebar helpProminent={version === 'V3'} /* V3 dropped the top "How to resolve" card (Zeni, 9 Oct 2026): the bar at the foot opens the steps as a page with a back arrow, as in V1/V2. */ initialMode={relField ? 'field' : 'rule'} initialSel={relField ?? undefined}
           onHelpChange={setRelHelp} onClose={() => { setRelOpen(null); setRelHelp(false); setRelField(null); }} conflicts={conflicts} rules={rules} currentExecution={draft.execution} fieldLabel={(id) => fieldById(id)?.label ?? id}
@@ -1052,6 +1053,7 @@ export function FormRuleEditor({ rule, rules, fields, onCancel, onSave, onOpenRu
       </RelatedDrawer>
     ) : (
       <RelatedDrawer title="Similar rules"
+        sub="These rules already run in the same situation as yours. Add your actions to one of them instead of a new rule."
         onClose={() => setRelOpen(null)}>
         <SimilarRulesView similar={similar} fields={fields} conditionLines={conditionLines}
           conditionGroups={draft.groups.map((g) => ({ join: g.join, conds: g.conditions.filter((x) => x.fieldId && x.op).map((x) => ({ join: x.join, text: conditionText(x, fields), more: x.value.filter(Boolean).length > 2 ? x.value.filter(Boolean).slice(2) : undefined })) })).filter((g) => g.conds.length)}

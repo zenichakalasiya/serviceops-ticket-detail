@@ -107,7 +107,7 @@ Details: CLAUDE.md › "Request Form — old builder back, Show Rules everywhere
   / grey pill), group actions on hover, Similar rules sidebar: trigger & conditions folded INSIDE each rule (C1 | C2 looks),
   +N hover chips, match tags, every similar rule shares at least one action. Details: CLAUDE.md item (11).
 - 9 Dec, later: C1 final, actions show matches only (+ "N not matching" tooltip), Open rule, form builder rules drawer in
-  the same look. CLAUDE.md item (12). Then: rule name 14px, more room under the banner.
+  the same look. CLAUDE.md item (12). Then: rule name 14px, more room under the banner. Then: drawer one-liners, blue Add Condition / Add Action, white Next in the video.
 
 ## Awaiting Zeni
 - Match tag wording: "1 of 2 actions match" or shorter?

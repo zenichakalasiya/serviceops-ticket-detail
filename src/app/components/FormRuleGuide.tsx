@@ -379,7 +379,7 @@ export function GuideScene({ f, n, noCursor = false }: { f: GFrame; n: number; n
             <RowTools y={R1} />
           </g>
         )}
-        {cond === 1 && <g className="pt-fade"><Ico I={Plus} cx={21} cy={R2 + 4.5} s={4} c={INK} /><Txt x={24.5} y={R2 + 6} s={4} w={500} c={INK}>Add Condition</Txt></g>}
+        {cond === 1 && <g className="pt-fade"><Ico I={Plus} cx={21} cy={R2 + 4.5} s={4} c={'var(--page-link-color,#2474FF)'} /><Txt x={24.5} y={R2 + 6} s={4} w={500} c={'var(--page-link-color,#2474FF)'}>Add Condition</Txt></g>}
         {cond === 2 && (
           <g className="pt-fade">
             <rect x="17" y={R2} width="16" height="9" rx="2" fill={PAPER} stroke="var(--field-border-color,#D5DEE8)" strokeWidth="0.6" />
@@ -412,7 +412,7 @@ export function GuideScene({ f, n, noCursor = false }: { f: GFrame; n: number; n
             <RowTools y={A1} />
           </g>
         )}
-        {act === 1 && <g className="pt-fade"><Ico I={Plus} cx={21} cy={A2 + 4.5} s={4} c={INK} /><Txt x={24.5} y={A2 + 6} s={4} w={500} c={INK}>Add Action</Txt></g>}
+        {act === 1 && <g className="pt-fade"><Ico I={Plus} cx={21} cy={A2 + 4.5} s={4} c={'var(--page-link-color,#2474FF)'} /><Txt x={24.5} y={A2 + 6} s={4} w={500} c={'var(--page-link-color,#2474FF)'}>Add Action</Txt></g>}
         {act === 2 && (
           <g className="pt-fade">
             <rect x="17" y={A2 - 1.5} width="172" height="12" rx="2" fill={clash ? 'var(--detail-tag-danger-bg,#FEF3F2)' : 'transparent'} style={{ transition: T }} />
@@ -561,12 +561,12 @@ export function FormRuleGuideDock({ onClose, right = 20, startBig = false }: { o
         </button>
         {ch < last ? (
           <button type="button" onClick={() => go(ch + 1)}
-            className="inline-flex h-8 items-center gap-1 rounded bg-[#3D8BD0] px-3.5 text-[12.5px] font-semibold text-white transition-colors hover:bg-[#2D6CA0]">
+            className="inline-flex h-8 items-center gap-1 rounded bg-white px-3.5 text-[12.5px] font-semibold text-[#1D2A3E] transition-colors hover:bg-white/90">
             Next: {GUIDE_CHAPTERS[ch + 1].name} <ChevronRight size={14} />
           </button>
         ) : (
           <button type="button" onClick={() => go(0)}
-            className="inline-flex h-8 items-center gap-1.5 rounded bg-[#3D8BD0] px-3.5 text-[12.5px] font-semibold text-white transition-colors hover:bg-[#2D6CA0]">
+            className="inline-flex h-8 items-center gap-1.5 rounded bg-white px-3.5 text-[12.5px] font-semibold text-[#1D2A3E] transition-colors hover:bg-white/90">
             <RotateCcw size={13} /> Watch again
           </button>
         )}
