@@ -56,7 +56,14 @@ Details: CLAUDE.md › "Request Form — old builder back, Show Rules everywhere
   kept as Zeni's outlined design. Slide 4 outlines thin + light; Similar / Conflicts cards borderless. Slide files
   always light.
 
+- 9 Dec: square icons, 4px corners on every editor control and pill, Similar rules card on light yellow with a centred head,
+  readable option tooltip in Black Final, tertiary Add Condition / Add Action, one editable And/Or per level (later joins plain
+  / grey pill), group actions on hover, Similar rules sidebar: trigger & conditions folded INSIDE each rule (C1 | C2 looks),
+  +N hover chips, match tags, every similar rule shares at least one action. Details: CLAUDE.md item (11).
+
 ## Awaiting Zeni
+- Similar rules conditions: keep C1 (one per line) or C2 (one sentence per group)? Then remove the pill.
+- Match tag wording: "1 of 2 actions match" or shorter?
 - Chapter 6 copy says "click Save Rule" but the button is now Create — change the copy?
 - Add a Rule details section to the video? (it starts at When; everything would shrink)
 - Muted text as Neutral-50: it LOWERS contrast (Light 2.68:1, Dark 4.67:1 vs 3.56 / 5.15 today). Not changed.

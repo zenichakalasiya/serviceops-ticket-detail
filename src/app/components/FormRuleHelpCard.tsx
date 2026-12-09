@@ -242,12 +242,10 @@ export function FormRuleHelpCard({ ruleCheck, onWatch, look = 'grouped', watchOn
       )}
       <div className="flex min-h-0 flex-1 flex-col">
       <div className="flex-shrink-0 px-4 pb-3 pt-3.5">
-        {/* The reference's title: a dark accent bar before the words. */}
         <div className="flex items-center gap-2">
-          <span className="h-[18px] w-[3px] flex-shrink-0 rounded-full bg-[color:var(--tooltip-background-color,#1D2A3E)]" />
           <h2 className="min-w-0 flex-1 text-[16px] font-medium text-[color:var(--page-text-color,#1D2A3E)]">Form Rules Guide</h2>
         </div>
-        <p className="mt-0.5 pl-[11px] text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">Learn how to configure rules and identify potential conflicts.</p>
+        <p className="mt-0.5 text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">Learn how to configure rules and identify potential conflicts.</p>
       </div>
 
       <div className="min-h-0 flex-1 overflow-y-auto px-4 pb-5"

@@ -32,13 +32,13 @@ export const FORM_RULE_GUIDE_SEEN = 'formRuleGuideSeen';
 const BLUE = 'var(--detail-accent,#3D8BD0)';
 const ORANGE = 'var(--orange-50,#F58518)';
 const GREEN = '#5E9E1E';
-const AMBER = '#D97706';
+const AMBER = 'var(--dual-orange-80-65,#D97706)';
 const RED = 'var(--red-60,#DC2626)';
 const INK = 'var(--detail-text,#1E293B)';
 const MUTED = 'var(--detail-text-muted,#64748B)';
 const LINE = 'var(--detail-border,#DFE5ED)';
 const PAPER = 'var(--page-background-color,#FFFFFF)';
-const YOU = '#7C3AED';
+const YOU = 'var(--pal-purple-80,#7C3AED)';
 const FONT = 'Inter, system-ui, -apple-system, sans-serif';
 
 export interface GuideChapter { name: string; title: string; desc: string; ground: string; blob: string }
@@ -47,22 +47,22 @@ export const GUIDE_CHAPTERS: GuideChapter[] = [
   /* Zeni's final copy (26 Oct 2026) — do not rewrite. The chapter's name IS its title (it also labels Next). */
   { name: 'Set Up the Rule', title: 'Set Up the Rule',
     desc: 'Choose when the rule should run, whether it applies during record creation or editing, and who it applies to.',
-    ground: '#EFF6FF', blob: '#DBEAFE' },
+    ground: '#EFF6FF', blob: 'var(--pal-cyan-10,#DBEAFE)' },
   { name: 'Add Conditions', title: 'Add Conditions',
     desc: 'Define the conditions that must be met for the rule to run. Add conditions or groups to match your requirements.',
-    ground: '#FFF7ED', blob: '#FFEDD5' },
+    ground: '#FFF7ED', blob: 'var(--dual-yellow-10-100,#FFEDD5)' },
   { name: 'Choose Actions', title: 'Choose Actions',
     desc: 'Specify what should happen when the conditions are met by adding the required actions.',
-    ground: '#F0FDF4', blob: '#DCFCE7' },
+    ground: '#F0FDF4', blob: 'var(--dual-green-10-100,#DCFCE7)' },
   { name: 'Review Similar Rules', title: 'Review Similar Rules',
     desc: 'Similar rules use the same event and conditions. Review existing rules and consider adding your actions to one of them instead.',
-    ground: '#FEFCE8', blob: '#FEF3C7' },
+    ground: 'var(--dual-yellow-05-100,#FEFCE8)', blob: 'var(--pal-orange-20,#FEF3C7)' },
   { name: 'Resolve Conflicts', title: 'Resolve Conflicts',
     desc: 'Conflicts occur when rules produce opposite results. Review the highlighted actions and check the rule events, execution settings, reverse actions, and conditions. Adjust the configuration as needed.',
-    ground: '#FEF2F2', blob: '#FEE2E2' },
+    ground: '#FEF2F2', blob: 'var(--dual-magenta-10-100,#FEE2E2)' },
   { name: 'Save the Rule', title: 'Save the Rule',
     desc: 'Review your configuration and click Save Rule to save and activate the rule.',
-    ground: '#EEF2FF', blob: '#E0E7FF' },
+    ground: '#EEF2FF', blob: 'var(--dual-neutral-30-140,#E0E7FF)' },
 ];
 
 /**
@@ -210,7 +210,7 @@ function Head({ y, I, tone, badge, lead, rest, rotate }: { y: number; I: LucideI
      than the fields under it. */
   return (
     <g>
-      <circle cx={18} cy={y} r="3.3" fill={badge} />
+      <rect x={14.7} y={y - 3.3} width="6.6" height="6.6" rx="0.9" fill={badge} />
       <g style={rotate ? { transform: 'rotate(180deg)', transformOrigin: `18px ${y}px` } : undefined}><Ico I={I} cx={18} cy={y} s={3.6} c={tone} w={2} /></g>
       <Txt x={23.6} y={y + 1.35} s={3.9} w={500} c={tone}>{lead}<tspan fill={MUTED}> {rest}</tspan></Txt>
     </g>
@@ -243,8 +243,8 @@ function SummaryCard({ x, w, kind, ring }: { x: number; w: number; kind: 'simila
   const b = { x, y: CARD_Y, w, h: CARD_H };
   return (
     <g className="pt-pop">
-      <rect x={b.x} y={b.y} width={b.w} height={b.h} rx="3" fill={sim ? 'var(--detail-tag-warning-bg,#FFFBEB)' : 'var(--detail-tag-danger-bg,#FEF2F2)'} stroke={ring ? (sim ? 'var(--orange-30,#FAD3A6)' : 'var(--red-20,#FCCFCF)') : 'transparent'} strokeWidth="0.5" style={{ transition: T }} />
-      <rect rx="4" fill="none" stroke={sim ? 'var(--orange-30,#FAD3A6)' : 'var(--red-20,#FCCFCF)'} strokeWidth="0.5" className="fg-ping"
+      <rect x={b.x} y={b.y} width={b.w} height={b.h} rx="3" fill={sim ? 'var(--form-rule-warning-tag-bg,var(--detail-tag-warning-bg,#FFFBEB))' : 'var(--detail-tag-danger-bg,#FEF2F2)'} stroke={ring ? (sim ? 'var(--form-rule-orange-border-strong,var(--orange-30,#FAD3A6))' : 'var(--form-rule-red-border,var(--red-20,#FCCFCF))') : 'transparent'} strokeWidth="0.5" style={{ transition: T }} />
+      <rect rx="4" fill="none" stroke={sim ? 'var(--form-rule-orange-border-strong,var(--orange-30,#FAD3A6))' : 'var(--form-rule-red-border,var(--red-20,#FCCFCF))'} strokeWidth="0.5" className="fg-ping"
         style={{ '--x0': `${b.x}px`, '--y0': `${b.y}px`, '--w0': `${b.w}px`, '--h0': `${b.h}px`, '--x1': `${b.x - 4}px`, '--y1': `${b.y - 4}px`, '--w1': `${b.w + 8}px`, '--h1': `${b.h + 8}px` } as React.CSSProperties} />
       <Txt x={b.x + 3.5} y={b.y + 9.6} s={7.4} w={700} c={tone}>2</Txt>
       <Txt x={b.x + 9} y={b.y + 9} s={3.9} w={600} c={tone}>{sim ? 'Similar rules' : 'Conflicts'}</Txt>
@@ -271,9 +271,8 @@ function GuideSkeleton({ top }: { top: number }) {
       <Ico I={CirclePlay} cx={x + w - 22.6} cy={7.5} s={2.8} c={BLUE} />
       <Txt x={x + w - 20.4} y={8.5} s={2.7} w={500} c={BLUE}>Watch video</Txt>
       {/* Form Rules Guide */}
-      <rect x={x} y="20.5" width="1.2" height="6" rx="0.6" fill={INK} />
-      <Txt x={x + 3.5} y={25.6} s={4.6} w={600} c={INK}>Form Rules Guide</Txt>
-      <Bar x={x + 3.5} y={27.9} w={52} h={1.5} c="var(--border-color-hover,#CBD5E1)" />
+      <Txt x={x} y={25.6} s={4.6} w={600} c={INK}>Form Rules Guide</Txt>
+      <Bar x={x} y={27.9} w={52} h={1.5} c="var(--border-color-hover,#CBD5E1)" />
       {/* How Form Rules Work */}
       <rect x={x} y="31" width="6" height="6" rx="1.2" fill={INK} />
       <Ico I={BookOpen} cx={x + 3} cy={34} s={3.6} c={PAPER} />
@@ -302,7 +301,7 @@ export function GuideScene({ f, n, noCursor = false }: { f: GFrame; n: number; n
   const when = f.when ?? 0;
   const cond = f.cond ?? 0;
   const act = f.act ?? 0;
-  const amber = f.sim ? 'var(--orange-30,#FAD3A6)' : undefined;
+  const amber = f.sim ? 'var(--form-rule-orange-border-strong,var(--orange-30,#FAD3A6))' : undefined;
   /* The real editor's order: a trigger and one complete condition → Similar rules; the clashing action → Conflicts. */
   const showSim = when >= 4 && cond >= 1;
   const showCon = act >= 2;
@@ -345,7 +344,7 @@ export function GuideScene({ f, n, noCursor = false }: { f: GFrame; n: number; n
 
         {/* When */}
         <rect x="12" y="29.5" width="182" height="31" rx="3.5" fill="none" stroke={amber ?? 'transparent'} strokeWidth="0.5" style={{ transition: T }} />
-        <Head y={34} I={History} tone={BLUE} badge="var(--blue-10,#E2EDF5)" lead="When" rest="this rule should run and when it should execute" />
+        <Head y={34} I={History} tone={BLUE} badge="var(--form-rule-blue-bg,var(--blue-10,#E2EDF5))" lead="When" rest="this rule should run and when it should execute" />
         <rect x="14" y="39" width="178" height="20" rx="3" fill={PANEL} />
         <Label x={EV.x + 2} y={44.6}>Rule Event</Label>
         <Label x={EX.x} y={44.6}>Rule Execution On</Label>
@@ -356,11 +355,11 @@ export function GuideScene({ f, n, noCursor = false }: { f: GFrame; n: number; n
 
         {/* Check if */}
         <rect x="12" y="61.5" width="182" height="46.5" rx="3.5" fill="none" stroke={amber ?? 'transparent'} strokeWidth="0.5" style={{ transition: T }} />
-        <Head y={66} I={Filter} tone={ORANGE} badge="var(--orange-10,rgba(245,133,24,0.1))" lead="Check if" rest="these conditions match" />
+        <Head y={66} I={Filter} tone={ORANGE} badge="var(--form-rule-orange-bg,var(--orange-10,rgba(245,133,24,0.1)))" lead="Check if" rest="these conditions match" />
         <rect x="14" y="70" width="178" height="36" rx="3" fill={PANEL} />
         {cond === 0 ? (
           <g className="pt-fade">
-            <circle cx={103} cy={76.8} r={3.4} fill="var(--detail-pill-bg,#EEF2F6)" />
+            <rect x={99.6} y={73.4} width="6.8" height="6.8" rx="0.9" fill="var(--detail-pill-bg,#EEF2F6)" />
             <Ico I={Filter} cx={103} cy={76.8} s={3.2} c={MUTED} />
             <Txt x={103} y={84.4} s={3.6} w={600} c={INK} anchor="middle">No conditions yet</Txt>
             <Txt x={103} y={88.6} s={2.7} c={MUTED} anchor="middle">Add a condition to control when this rule applies.</Txt>
@@ -398,7 +397,7 @@ export function GuideScene({ f, n, noCursor = false }: { f: GFrame; n: number; n
         {act > 0 && <rect x="16" y="119" width="174" height="27" rx="2.5" fill={PAPER} />}
         {act === 0 ? (
           <g className="pt-fade">
-            <circle cx={103} cy={122.6} r={3.2} fill="var(--detail-pill-bg,#EEF2F6)" />
+            <rect x={99.8} y={119.4} width="6.4" height="6.4" rx="0.9" fill="var(--detail-pill-bg,#EEF2F6)" />
             <Ico I={ListChecks} cx={103} cy={122.6} s={3} c={MUTED} />
             <Txt x={103} y={129.8} s={3.6} w={600} c={INK} anchor="middle">No actions yet</Txt>
             <Txt x={103} y={133.8} s={2.7} c={MUTED} anchor="middle">Add an action to define what this rule does when it runs.</Txt>
@@ -451,11 +450,11 @@ export function GuideScene({ f, n, noCursor = false }: { f: GFrame; n: number; n
       {f.save === 'done' && (
         <g className="pt-pop">
           <rect x="44" y="150" width="112" height="20" rx="6" fill={INK} filter="url(#fg-lift)" />
-          <circle cx="57" cy="160" r="5" fill="#16A34A" />
+          <circle cx="57" cy="160" r="5" fill="var(--dual-green-80-60,#16A34A)" />
           <path d="M54.8 160 l1.6 1.6 l3 -3.2" stroke={PAPER} strokeWidth="1.1" fill="none" strokeLinecap="round" strokeLinejoin="round" />
           <Txt x={67} y={162.2} s={6} w={600} c={PAPER}>Rule saved</Txt>
           {[[-8, -6], [6, -9], [16, -2], [-14, 3]].map(([dx, dy], i) => (
-            <circle key={i} cx={261 + dx} cy={12 + dy} r="1.5" fill={['#F59E0B', '#10B981', YOU, BLUE][i]} className="pt-burst" style={{ animationDelay: `${i * 70}ms` }} />
+            <circle key={i} cx={261 + dx} cy={12 + dy} r="1.5" fill={['#F59E0B', 'var(--dual-green-80-60,#10B981)', YOU, BLUE][i]} className="pt-burst" style={{ animationDelay: `${i * 70}ms` }} />
           ))}
         </g>
       )}
@@ -521,7 +520,7 @@ export function FormRuleGuideDock({ onClose, right = 20, startBig = false }: { o
       data-form-rule-guide
       onClick={(e) => e.stopPropagation()}
       style={big ? undefined : { right }}
-      className={`overflow-hidden rounded-2xl bg-[#1F2937] shadow-[0_24px_48px_-12px_rgba(0,0,0,0.55)] ${big ? 'w-[min(960px,calc(100vw-64px))]' : 'fixed bottom-5 z-[9000] w-[360px]'}`}
+      className={`overflow-hidden rounded-2xl bg-[color:var(--pal-neutral-130,#1F2937)] shadow-[0_24px_48px_-12px_rgba(0,0,0,0.55)] ${big ? 'w-[min(960px,calc(100vw-64px))]' : 'fixed bottom-5 z-[9000] w-[360px]'}`}
     >
       <div className="flex items-center gap-2 px-4 pb-2 pt-3">
         <span className="flex flex-1 items-center gap-1.5 text-[12px] font-medium text-white/55"><CirclePlay size={14} />Rule builder basics</span>
@@ -611,7 +610,7 @@ const STEPS: GuideStep[] = [
     example: <>When the form is being filled, <b>if</b> Priority is High, <b>then</b> make Urgency mandatory.</>,
   },
   {
-    I: Copy, tone: AMBER, tint: '#FFF4E5', title: 'Similar rules — reuse before you add',
+    I: Copy, tone: AMBER, tint: 'var(--dual-orange-10-100,#FFF4E5)', title: 'Similar rules — reuse before you add',
     points: [
       <>A rule is <b>similar</b> when it already uses the same event and the same conditions as yours.</>,
       <>Instead of creating another rule, open it and add your actions there — fewer rules are easier to look after.</>,
@@ -642,7 +641,7 @@ export function FormRuleHelpGuide({ onWatch }: { onWatch: () => void }) {
   return (
     <div className="flex flex-col gap-4 p-4">
       {/* Watch first — the video says in one minute what the steps below say in words. */}
-      <div className="flex items-center gap-3 rounded-lg border border-[#D6E6F5] bg-[#F3F8FD] p-3">
+      <div className="flex items-center gap-3 rounded-lg border border-[color:var(--dual-indigo-20-90,#D6E6F5)] bg-[#F3F8FD] p-3">
         <span className="flex size-9 flex-shrink-0 items-center justify-center rounded-full bg-white text-[#3D8BD0] shadow-sm"><CirclePlay size={18} /></span>
         <div className="min-w-0 flex-1">
           <div className="text-[13px] font-semibold text-[#1D2A3E]">New to form rules?</div>
@@ -656,7 +655,7 @@ export function FormRuleHelpGuide({ onWatch }: { onWatch: () => void }) {
 
       <div>
         <div className="text-[14px] font-semibold text-[#1D2A3E]">How to build a form rule</div>
-        <p className="mt-0.5 text-[12px] text-[#64748B]">A rule changes the request form on its own: <b className="font-medium text-[#364658]">when</b> something happens, <b className="font-medium text-[#364658]">check if</b> it matches, <b className="font-medium text-[#364658]">then</b> do something to a field.</p>
+        <p className="mt-0.5 text-[12px] text-[#64748B]">A rule changes the request form on its own: <b className="font-medium text-[color:var(--dual-neutral-110-80,#364658)]">when</b> something happens, <b className="font-medium text-[color:var(--dual-neutral-110-80,#364658)]">check if</b> it matches, <b className="font-medium text-[color:var(--dual-neutral-110-80,#364658)]">then</b> do something to a field.</p>
       </div>
 
       <ol className="flex flex-col">
@@ -667,27 +666,27 @@ export function FormRuleHelpGuide({ onWatch }: { onWatch: () => void }) {
             <li key={s.title} className="relative flex gap-3">
               {/* the rail between the step badges */}
               {!lastStep && <span className="absolute bottom-0 left-[13px] top-8 w-px bg-[#E2E8F0]" />}
-              <span className="relative z-[1] mt-0.5 flex size-[27px] flex-shrink-0 items-center justify-center rounded-full border border-[#DFE5ED] bg-white text-[#364658]">
+              <span className="relative z-[1] mt-0.5 flex size-[27px] flex-shrink-0 items-center justify-center rounded-full border border-[#DFE5ED] bg-white text-[color:var(--dual-neutral-110-80,#364658)]">
                 <span className="text-[12px] font-semibold">{i + 1}</span>
               </span>
               <div className={'min-w-0 flex-1 ' + (lastStep ? '' : 'pb-4')}>
                 <button type="button" onClick={() => toggle(i)} aria-expanded={on}
                   className="flex w-full items-center gap-2 rounded py-1 text-left">
                   <span className="min-w-0 flex-1 text-[13px] font-semibold text-[#1D2A3E]">{s.title}</span>
-                  <ChevronDown size={15} className={'flex-shrink-0 text-[#98A2B3] transition-transform ' + (on ? 'rotate-180' : '')} />
+                  <ChevronDown size={15} className={'flex-shrink-0 text-[color:var(--dual-neutral-70-50,#98A2B3)] transition-transform ' + (on ? 'rotate-180' : '')} />
                 </button>
                 {on && (
                   <div className="mt-1.5">
                     <ul className="space-y-1.5">
                       {s.points.map((p, k) => (
-                        <li key={k} className="flex gap-2 text-[12.5px] leading-[1.55] text-[#475569] [&_b]:font-semibold [&_b]:text-[#1D2A3E]">
-                          <span className="mt-[7px] size-1.5 flex-shrink-0 rounded-full" style={{ backgroundColor: "#98A2B3" }} />
+                        <li key={k} className="flex gap-2 text-[12.5px] leading-[1.55] text-[color:var(--pal-neutral-100,#475569)] [&_b]:font-semibold [&_b]:text-[#1D2A3E]">
+                          <span className="mt-[7px] size-1.5 flex-shrink-0 rounded-full" style={{ backgroundColor: "var(--dual-neutral-70-50,#98A2B3)" }} />
                           <span className="min-w-0">{p}</span>
                         </li>
                       ))}
                     </ul>
                     {s.example && (
-                      <div className="mt-2.5 rounded-md bg-[#F8FAFC] px-3 py-2 text-[12px] leading-[1.55] text-[#475569] [&_b]:font-semibold [&_b]:text-[#1D2A3E]">
+                      <div className="mt-2.5 rounded-md bg-[#F8FAFC] px-3 py-2 text-[12px] leading-[1.55] text-[color:var(--pal-neutral-100,#475569)] [&_b]:font-semibold [&_b]:text-[#1D2A3E]">
                         <div className="mb-0.5 text-[10.5px] font-semibold uppercase tracking-wide text-[#7B8FA5]">Example</div>
                         {s.example}
                       </div>

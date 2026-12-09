@@ -33,7 +33,7 @@ const BIG_W = 600;
 const BIG_H = 500;
 const CHIPS = 5;
 
-const ROW = 'flex h-8 w-full flex-shrink-0 items-center rounded-md px-1.5 text-left text-[12px] text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--dropdown-hover-background,#F4F6FA)]';
+const ROW = 'flex h-8 w-full flex-shrink-0 items-center rounded px-1.5 text-left text-[12px] text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--dropdown-hover-background,#F4F6FA)]';
 const ICON_BTN = 'flex size-7 flex-shrink-0 items-center justify-center rounded-[5px] border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text-secondary,#64748B)] transition-colors hover:bg-[color:var(--dropdown-hover-background,#F4F6FA)] disabled:cursor-not-allowed disabled:opacity-50';
 const COUNT = 'text-[11px] font-medium text-[color:var(--detail-text-muted,#7D95AF)]';
 
@@ -108,7 +108,7 @@ export function FieldPicker({ value, options, onChange, placeholder = 'Fields', 
   /* ── the trigger: the rule row's own field (first choice + "+N") ── */
   const trigger = (
     <button ref={btn} type="button" onClick={() => setView((v) => (v === 'closed' ? 'menu' : 'closed'))}
-      className={`flex h-[30px] w-full min-w-0 items-center gap-1 rounded-md border bg-[color:var(--page-background-color,#fff)] px-2 text-left text-[12px] font-medium transition-colors ${invalid ? 'border-[color:var(--red-50,#F25C4E)]' : open ? 'border-[color:var(--detail-accent,#3D8BD0)] ring-1 ring-[color:var(--detail-accent,#3D8BD0)]' : 'border-[color:var(--default-button-border,#DFE5ED)] hover:border-[color:var(--default-button-border,#CBD5E1)]'}`}>
+      className={`flex h-[30px] w-full min-w-0 items-center gap-1 rounded border bg-[color:var(--page-background-color,#fff)] px-2 text-left text-[12px] font-medium transition-colors ${invalid ? 'border-[color:var(--red-50,#F25C4E)]' : open ? 'border-[color:var(--detail-accent,#3D8BD0)] ring-1 ring-[color:var(--detail-accent,#3D8BD0)]' : 'border-[color:var(--default-button-border,#DFE5ED)] hover:border-[color:var(--default-button-border,#CBD5E1)]'}`}>
       {chosen[0] ? (
         <span className="flex min-w-0 flex-1 items-center gap-2">
           <span className="truncate text-[color:var(--detail-text,#364658)]">{chosen[0].label}</span>
@@ -138,7 +138,7 @@ export function FieldPicker({ value, options, onChange, placeholder = 'Fields', 
       {chosen.length > 0 && (
         <div className="flex flex-shrink-0 flex-wrap items-center gap-1.5 border-y border-[color:var(--detail-border,#DFE5ED)] px-2 py-1.5">
           {chosen.slice(0, CHIPS).map((o) => (
-            <span key={o.value} className="inline-flex max-w-full items-center gap-0.5 rounded-md border-[0.5px] border-[color:var(--detail-border,#DFE5ED)] bg-[rgba(211,211,211,0.12)] py-0.5 pl-1.5 pr-1 text-[11px] text-[color:var(--page-text-color,#202A35)]">
+            <span key={o.value} className="inline-flex max-w-full items-center gap-0.5 rounded border-[0.5px] border-[color:var(--detail-border,#DFE5ED)] bg-[rgba(211,211,211,0.12)] py-0.5 pl-1.5 pr-1 text-[11px] text-[color:var(--page-text-color,#202A35)]">
               <span className="truncate">{o.label}</span>
               <button type="button" onClick={() => onChange(value.filter((v) => v !== o.value))} aria-label={`Remove ${o.label}`}
                 className="flex size-3 flex-shrink-0 items-center justify-center text-[color:var(--detail-text-muted,#7B8FA5)] hover:text-[color:var(--detail-text,#364658)]"><X size={11} /></button>
@@ -146,7 +146,7 @@ export function FieldPicker({ value, options, onChange, placeholder = 'Fields', 
           ))}
           {chosen.length > CHIPS && (
             <button type="button" onClick={expand} title="See every selected field"
-              className="rounded-md border-[0.5px] border-[color:var(--default-button-border,#E2E5ED)] bg-[color:var(--neutral-lighter,#E2E5ED)] px-1 py-0.5 text-[11px] text-[color:var(--page-text-color,#202A35)] hover:bg-[color:var(--border-color-hover,#D5DAE4)]">+{chosen.length - CHIPS}</button>
+              className="rounded border-[0.5px] border-[color:var(--default-button-border,#E2E5ED)] bg-[color:var(--neutral-lighter,#E2E5ED)] px-1 py-0.5 text-[11px] text-[color:var(--page-text-color,#202A35)] hover:bg-[color:var(--border-color-hover,#D5DAE4)]">+{chosen.length - CHIPS}</button>
           )}
         </div>
       )}
@@ -201,7 +201,7 @@ export function FieldPicker({ value, options, onChange, placeholder = 'Fields', 
               <div className="absolute left-0 top-[32px] z-10 flex w-[104px] flex-col gap-0.5 rounded-lg border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--dropdown-background,#fff)] p-1 shadow-[0_4px_12px_rgba(0,0,0,0.1)]">
                 {MATCHES.map(([v, l]) => (
                   <button key={v} type="button" onClick={() => { setMode(v); setModeOpen(false); }}
-                    className={`rounded-md px-2 py-1.5 text-left text-[11px] text-[color:var(--page-text-color,#18181B)] hover:bg-[color:var(--dropdown-hover-background,#F4F6FA)] ${v === mode ? 'bg-[color:var(--detail-surface,#F4F6FA)]' : ''}`}>{l}</button>
+                    className={`rounded px-2 py-1.5 text-left text-[11px] text-[color:var(--page-text-color,#18181B)] hover:bg-[color:var(--dropdown-hover-background,#F4F6FA)] ${v === mode ? 'bg-[color:var(--detail-surface,#F4F6FA)]' : ''}`}>{l}</button>
                 ))}
               </div>
             )}
@@ -253,9 +253,9 @@ export function FieldPicker({ value, options, onChange, placeholder = 'Fields', 
 
       <div className="flex flex-shrink-0 items-center justify-end gap-2 border-t border-[color:var(--detail-border,#DFE5ED)] px-3 py-3">
         <button type="button" onClick={() => setView('closed')}
-          className="h-[30px] rounded-md border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-3 text-[12px] font-medium text-[color:var(--detail-text-muted,#7B8FA5)] transition-colors hover:bg-[color:var(--dropdown-hover-background,#F8FAFC)] hover:text-[color:var(--detail-text,#364658)]">Cancel</button>
+          className="h-[30px] rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-3 text-[12px] font-medium text-[color:var(--detail-text-muted,#7B8FA5)] transition-colors hover:bg-[color:var(--dropdown-hover-background,#F8FAFC)] hover:text-[color:var(--detail-text,#364658)]">Cancel</button>
         <button type="button" disabled={!changed} onClick={() => { onChange(draft); setView('closed'); }}
-          className="h-[30px] rounded-md bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] px-3 text-[12px] font-medium text-[color:var(--on-fill,#fff)] transition-colors hover:bg-[color:var(--primary-button-hover-bg,#3378B8)] hover:[--on-fill:var(--primary-button-text,#fff)] disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-[color:var(--primary-button-hover-bg,#3D8BD0)] disabled:hover:[--on-fill:var(--primary-button-text,#fff)]">Apply Fields</button>
+          className="h-[30px] rounded bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] px-3 text-[12px] font-medium text-[color:var(--on-fill,#fff)] transition-colors hover:bg-[color:var(--primary-button-hover-bg,#3378B8)] hover:[--on-fill:var(--primary-button-text,#fff)] disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-[color:var(--primary-button-hover-bg,#3D8BD0)] disabled:hover:[--on-fill:var(--primary-button-text,#fff)]">Apply Fields</button>
       </div>
     </div>
   );

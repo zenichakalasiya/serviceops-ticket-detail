@@ -11,10 +11,10 @@ import { Check, ChevronDown, List, Plus, Search, X } from 'lucide-react';
 /* Sizes and colours from the Form-rule Figma (node 1663:17995): 32px form fields at 12px on a
    #DFE5ED border with a 6px radius, grey #7B8FA5 labels, a var(--red-50,#F25C4E) required star. */
 export const inputCls =
-  'h-8 w-full rounded-md border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-3 text-[12px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text,#364658)]/60 focus:border-[color:var(--focus-color,#3D8BD0)] focus:outline-none focus:ring-1 focus:ring-[color:var(--focus-color,#3D8BD0)]';
+  'h-8 w-full rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-3 text-[12px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text,#364658)]/60 focus:border-[color:var(--focus-color,#3D8BD0)] focus:outline-none focus:ring-1 focus:ring-[color:var(--focus-color,#3D8BD0)]';
 /** The 30px controls inside a condition or action row. */
 export const rowInputCls =
-  'h-[30px] w-full rounded-md border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-2 text-[12px] font-medium text-[color:var(--detail-text,#364658)] placeholder:font-normal placeholder:text-[color:var(--detail-text,#364658)]/60 focus:border-[color:var(--focus-color,#3D8BD0)] focus:outline-none focus:ring-1 focus:ring-[color:var(--focus-color,#3D8BD0)]';
+  'h-[30px] w-full rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-2 text-[12px] font-medium text-[color:var(--detail-text,#364658)] placeholder:font-normal placeholder:text-[color:var(--detail-text,#364658)]/60 focus:border-[color:var(--focus-color,#3D8BD0)] focus:outline-none focus:ring-1 focus:ring-[color:var(--focus-color,#3D8BD0)]';
 export const labelCls = 'mb-1.5 block text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]';
 
 export const Required = () => <sup className="ml-px text-[color:var(--red-50,#F25C4E)]">*</sup>;
@@ -146,7 +146,7 @@ export function RuleSelect({
         type="button"
         disabled={disabled}
         onClick={() => setOpen((o) => !o)}
-        className={`flex w-full min-w-0 items-center gap-1 rounded-md border bg-[color:var(--page-background-color,#fff)] text-left text-[12px] transition-colors disabled:cursor-not-allowed disabled:bg-[color:var(--detail-surface,#F9FAFB)] disabled:opacity-60 ${compact ? 'h-[30px] px-2 font-medium' : 'h-8 pl-3 pr-2.5'} ${invalid ? 'border-[color:var(--red-50,#F25C4E)]' : open ? 'border-[color:var(--detail-accent,#3D8BD0)] ring-1 ring-[color:var(--detail-accent,#3D8BD0)]' : 'border-[color:var(--default-button-border,#DFE5ED)] hover:border-[color:var(--default-button-border,#CBD5E1)]'} ${className}`}
+        className={`flex w-full min-w-0 items-center gap-1 rounded border bg-[color:var(--page-background-color,#fff)] text-left text-[12px] transition-colors disabled:cursor-not-allowed disabled:bg-[color:var(--detail-surface,#F9FAFB)] disabled:opacity-60 ${compact ? 'h-[30px] px-2 font-medium' : 'h-8 pl-3 pr-2.5'} ${invalid ? 'border-[color:var(--red-50,#F25C4E)]' : open ? 'border-[color:var(--detail-accent,#3D8BD0)] ring-1 ring-[color:var(--detail-accent,#3D8BD0)]' : 'border-[color:var(--default-button-border,#DFE5ED)] hover:border-[color:var(--default-button-border,#CBD5E1)]'} ${className}`}
       >
         {first ? (
           <span className="flex min-w-0 flex-1 items-center gap-2">
@@ -235,20 +235,25 @@ export function RuleSelect({
 
 /** The hovered option's tip: a dark card beside the menu — the option's name, what it means in bold
  *  white, and an Example set off by a rule. Left of the menu when there is room, otherwise right. */
+/* Secondary words on the dark tooltip are a TINT OF ITS OWN TEXT colour, not the input placeholder grey:
+   in Black Final that grey is a dark slate and vanished into the dark card (Zeni, 9 Dec 2026). */
+const TIP_SOFT = 'color-mix(in srgb, var(--tooltip-text-color,#fff) 72%, transparent)';
+const TIP_RULE = 'color-mix(in srgb, var(--tooltip-text-color,#fff) 35%, transparent)';
+
 function OptionTipCard({ o, y, menuLeft, menuWidth }: { o: SelectOption; y: number; menuLeft: number; menuWidth: number }) {
   const W = 340;
   const left = menuLeft - W - 10 >= 8;
   const x = left ? menuLeft - W - 10 : menuLeft + menuWidth + 10;
   return (
     <div style={{ left: x, top: Math.max(8, y - 6), width: W }}
-      className="pointer-events-none fixed z-[10070] rounded-lg bg-[color:var(--tooltip-background-color,#364658)] px-3.5 py-3 text-[color:var(--on-fill,#fff)] shadow-[0_8px_24px_rgba(15,23,42,0.22)]">
+      className="pointer-events-none fixed z-[10070] rounded-lg bg-[color:var(--tooltip-background-color,#364658)] px-3.5 py-3 text-[color:var(--tooltip-text-color,#fff)] shadow-[0_8px_24px_rgba(15,23,42,0.22)]">
       <span className={'absolute top-[18px] size-2.5 rotate-45 bg-[color:var(--tooltip-background-color,#364658)] ' + (left ? '-right-[5px]' : '-left-[5px]')} />
-      <div className="text-[12px] text-[color:var(--input-placeholder-color,#C3CEDB)]">{o.label}</div>
+      <div className="text-[12px]" style={{ color: TIP_SOFT }}>{o.label}</div>
       <div className="mt-0.5 text-[13px] font-semibold leading-[1.45]">{o.tip!.desc}</div>
       {o.tip!.example && (
-        <div className="mt-2.5 border-l border-white/25 pl-2.5">
-          <div className="text-[12px] text-[color:var(--input-placeholder-color,#C3CEDB)]">Example</div>
-          <div className="mt-0.5 text-[12px] leading-[1.45] text-[color:var(--on-fill,#fff)]/90">{o.tip!.example}</div>
+        <div className="mt-2.5 border-l pl-2.5" style={{ borderColor: TIP_RULE }}>
+          <div className="text-[12px]" style={{ color: TIP_SOFT }}>Example</div>
+          <div className="mt-0.5 text-[12px] leading-[1.45]">{o.tip!.example}</div>
         </div>
       )}
     </div>
@@ -286,7 +291,7 @@ export function TagEditor({ tags, onChange, invalid, addLabel = 'Add tag', place
   return (
     <div className="flex flex-wrap items-center gap-2">
       {tags.map((t) => (
-        <span key={t} className="inline-flex items-center gap-1 rounded-md bg-[color:var(--detail-segment-active-bg,#F3F4F6)] px-2 py-0.5 text-[12px] text-[color:var(--detail-text,#364658)]">
+        <span key={t} className="inline-flex items-center gap-1 rounded bg-[color:var(--detail-segment-active-bg,#F3F4F6)] px-2 py-0.5 text-[12px] text-[color:var(--detail-text,#364658)]">
           {t}
           <button type="button" onClick={() => onChange(tags.filter((x) => x !== t))} className="text-[color:var(--detail-text-muted,#7B8FA5)] hover:text-[color:var(--detail-accent,#2563EB)]"><X size={12} /></button>
         </span>
@@ -308,7 +313,7 @@ export function TagEditor({ tags, onChange, invalid, addLabel = 'Add tag', place
         <button
           type="button"
           onClick={() => setAdding(true)}
-          className={`inline-flex h-6 items-center gap-1 rounded-md bg-[color:var(--detail-segment-active-bg,#E9EDF3)] pl-1.5 pr-2 text-[12px] font-medium transition-colors hover:bg-[color:var(--neutral-lighter,#DFE5ED)] ${invalid ? 'text-[color:var(--red-50,#F25C4E)] ring-1 ring-[color:var(--red-50,#F25C4E)]' : 'text-[color:var(--page-text-color,#18181B)]'}`}
+          className={`inline-flex h-6 items-center gap-1 rounded bg-[color:var(--detail-segment-active-bg,#E9EDF3)] pl-1.5 pr-2 text-[12px] font-medium transition-colors hover:bg-[color:var(--neutral-lighter,#DFE5ED)] ${invalid ? 'text-[color:var(--red-50,#F25C4E)] ring-1 ring-[color:var(--red-50,#F25C4E)]' : 'text-[color:var(--page-text-color,#18181B)]'}`}
         >
           <Plus size={14} /> {addLabel}
         </button>

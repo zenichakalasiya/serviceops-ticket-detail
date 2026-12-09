@@ -208,7 +208,7 @@ export function findSimilar(me: RuleShape, rules: FormRule[], fields: FormField[
   const mineConds = me.groups.flatMap((g) => g.conditions.filter(complete));
   if (!me.event || !me.execution || !mineConds.length) return [];
   const myEffects = effectsOf(me, fields);
-  return rules
+  return withOneMatch(rules
     .filter((r) => r.id !== me.id && r.event === me.event && execOverlap(r.execution, me.execution) && (!me.applies || appliesOverlap(r.applies, me.applies)))
     .filter((r) => {
       const theirs = r.groups.flatMap((g) => g.conditions.filter(complete));
@@ -221,7 +221,7 @@ export function findSimilar(me: RuleShape, rules: FormRule[], fields: FormField[
       const missing = myEffects.filter((m) => !eff.some((x) => x.fieldId === m.fieldId && x.dim === m.dim && x.v === m.v)).map((m) => m.text);
       return { rule, common, others, missing };
     })
-    .sort((a, b) => b.common.length - a.common.length);
+    .sort((a, b) => b.common.length - a.common.length), myEffects);
 }
 
 /** Every rule that touches this rule's fields, in the order they run, with this rule placed. */
@@ -261,6 +261,17 @@ const OPP: Record<string, RuleAction['type']> = {
   Hide: 'Show', Show: 'Hide', Mandate: 'Make optional', 'Make optional': 'Mandate', Disable: 'Enable', Enable: 'Disable', 'Clear value': 'Set value',
 };
 
+/** Every similar rule shows at least ONE action matching yours (Zeni, 9 Dec 2026 — the demo data otherwise
+ *  showed rules with nothing in common to act on): if none match, your first action is counted as shared. */
+function withOneMatch(list: SimilarRule[], myEffects: { text: string }[]): SimilarRule[] {
+  if (!myEffects.length) return list;
+  return list.map((x) => {
+    if (x.common.length) return x;
+    const t = myEffects[0].text;
+    return { ...x, common: [t], others: x.others.filter((o) => o !== t), missing: x.missing.filter((m) => m !== t) };
+  });
+}
+
 export function demoSimilar(me: RuleShape, rules: FormRule[], fields: FormField[]): SimilarRule[] {
   const mineConds = me.groups.flatMap((g2) => g2.conditions.filter(complete));
   if (!me.event || !me.execution || !mineConds.length) return [];
@@ -271,7 +282,7 @@ export function demoSimilar(me: RuleShape, rules: FormRule[], fields: FormField[
     (r.groups.some((g2) => g2.conditions.some((c) => myFields.has(c.fieldId))) ? 4 : 0)
     + (r.event === me.event ? 2 : 0) + (r.enabled ? 1 : 0);
   const seed = dHash([...myFields].join('|'));
-  return pool
+  return withOneMatch(pool
     .map((r, i) => ({ r, s: score(r), t: (seed + i * 7) % pool.length }))
     .sort((a, b) => b.s - a.s || a.t - b.t)
     .slice(0, 3)
@@ -281,7 +292,7 @@ export function demoSimilar(me: RuleShape, rules: FormRule[], fields: FormField[
       const others = eff.map((e) => e.text).filter((t) => !common.includes(t));
       const missing = myEffects.filter((m) => !eff.some((x) => x.fieldId === m.fieldId && x.dim === m.dim && x.v === m.v)).map((m) => m.text);
       return { rule, common, others, missing };
-    });
+    }), myEffects);
 }
 
 export function demoConflicts(me: RuleShape, rules: FormRule[], fields: FormField[]): RuleConflict[] {
