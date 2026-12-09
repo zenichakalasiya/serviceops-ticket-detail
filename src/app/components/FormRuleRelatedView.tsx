@@ -596,7 +596,7 @@ export function SimilarRulesView({ similar, fields, draft, conditionLines, condi
   const detail = cur && (
     <div className="@container flex flex-col gap-1">
       <div className="sticky top-0 z-20 flex items-center gap-3 bg-[color:var(--page-background-color,#fff)] pb-2">
-        <h3 className="min-w-0 flex-1 truncate text-[15px] font-semibold leading-5 text-[color:var(--page-text-color,#1D2A3E)]">{cur.rule.name}</h3>
+        <h3 className="min-w-0 flex-1 truncate text-[14px] font-semibold leading-5 text-[color:var(--page-text-color,#1D2A3E)]">{cur.rule.name}</h3>
         <button type="button" onClick={() => onOpenRule(cur.rule.id)} className={RULE_CTA}>
           Open rule <ArrowUpRight size={13} />
         </button>
@@ -610,7 +610,7 @@ export function SimilarRulesView({ similar, fields, draft, conditionLines, condi
 
   return (
     <div className="flex min-h-0 flex-1 flex-col">
-      <div className="mx-3 mb-3 flex flex-shrink-0 items-start gap-3 rounded-lg border border-[color:var(--form-rule-yellow-border,var(--yellow-20,#F7E3AE))] bg-[color:var(--form-rule-warning-tag-bg,var(--detail-tag-warning-bg,#FFFAEB))] px-4 py-3">
+      <div className="mx-3 mb-5 flex flex-shrink-0 items-start gap-3 rounded-lg border border-[color:var(--form-rule-yellow-border,var(--yellow-20,#F7E3AE))] bg-[color:var(--form-rule-warning-tag-bg,var(--detail-tag-warning-bg,#FFFAEB))] px-4 py-3">
         <AlertTriangle size={16} className="mt-0.5 flex-shrink-0 text-[color:var(--detail-tag-warning-text,#B45309)]" />
         <div className="min-w-0">
           <div className="text-[14px] font-semibold text-[color:var(--detail-tag-warning-text,#93370D)]">{similar.length} similar rule{similar.length === 1 ? '' : 's'} found</div>
