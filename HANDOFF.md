@@ -1,3 +1,29 @@
+# Handoff — 2026-12-10 (Compliance session)
+
+## Read first
+CLAUDE.md › Key context › **"Compliance, 10 Dec 2026 (Zeni)"** (at the END of CLAUDE.md). The Form Rules
+handoff from the other session today is kept below.
+
+## Done this session (Compliance)
+- **Compliance dashboard = a VIEW of the Compliance Audit listing** (layout menu: List + KPI · List · Dashboard · Tiles).
+  New opt-in `AssetRegisterPage renderDashboard(drillDown)`; body = `ComplianceDashboardBody`. Audit drills stay on
+  the listing, filtered, with the Dashboard trail back. Flyout Dashboard row removed; `#/compliance-dashboard` →
+  `#/compliance-policies`.
+- **Endpoint page tabs = Overview · Compliance · Notes · Audit Trail** (Vulnerabilities / Patches / Installation removed),
+  opens on Overview — `ComplianceEndpointOverview.tsx`, built to Zeni's AC4–AC11.
+- `findingResult()` gives disjoint Passed / Failed / Error / Manual; the View rule results sidebar uses it too.
+- Bar-list KPI card tracks aligned (shared grid).
+- Verified headlessly: dashboard view, Non-Compliant drill → 289 audits, Overview totals add up (158 = 94+24+5+11+24),
+  rule row opens its result; no page errors.
+
+## Open with Zeni
+- Error results are SAMPLE (~1 in 25 automated checks).
+- Rule counts are rule × audit (Overview Failed 24 vs header Failed Rules 9 distinct).
+- Listing opens on List + KPI, not Dashboard — confirm.
+- Compliance v2 or a new version on the versions page? (published into the live build; versions.json not touched)
+
+---
+
 # Handoff — 2026-12-10 16:45
 
 ## Read first

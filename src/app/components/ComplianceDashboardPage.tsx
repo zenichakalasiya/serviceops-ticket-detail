@@ -29,7 +29,12 @@ import { useDrawerStack } from './DrawerStack';
 
 type RulesDrill = Extract<ComplianceDrill, { to: 'rules' }>;
 
-export function ComplianceDashboardPage({ onNavigate }: { onNavigate?: (page: string) => void }) {
+/** The dashboard's body and its overlays — drawn as the DASHBOARD VIEW of the Compliance Audit
+ *  listing (Zeni, 10 Dec 2026). onDrillPolicies lands on that listing, filtered. */
+export function ComplianceDashboardBody({ onNavigate, onDrillPolicies }: {
+  onNavigate?: (page: string) => void;
+  onDrillPolicies?: (rules: { field: string; condition: string; values: string[] }[], label: string) => void;
+}) {
   const policies = usePolicies();
   const v = useMemo(() => vizSnapshot(policies), [policies]);
   const { open } = useDrawerStack();
@@ -45,6 +50,7 @@ export function ComplianceDashboardPage({ onNavigate }: { onNavigate?: (page: st
   const onDrill = (d: ComplianceDrill) => {
     if (d.to === 'rule') return setRuleId(d.ruleId);
     if (d.to === 'rules') return setRulesDrill(d);
+    if (d.to === 'policies' && onDrillPolicies) return onDrillPolicies(d.rules ?? [], 'Dashboard');
     const page = d.to === 'policies' ? 'compliance-policies' : 'compliance-endpoints';
     if (d.rules?.length) setComplianceDrill(page, d.rules);
     onNavigate?.(page);
@@ -55,24 +61,10 @@ export function ComplianceDashboardPage({ onNavigate }: { onNavigate?: (page: st
   const openRule = ruleId ? ruleById(ruleId) : undefined;
 
   return (
-    <div className="flex h-screen bg-[color:var(--detail-surface,#f9fafb)]">
-      <Sidebar activePage="compliance-dashboard" onNavigate={onNavigate} />
-      <div className="flex min-w-0 flex-1 flex-col overflow-hidden">
-        <Header selectedCount={0} />
-        <div className="flex flex-shrink-0 items-center justify-between border-b border-[color:var(--detail-border,#e5e7eb)] bg-[color:var(--page-background-color,#fff)] px-6 py-3">
-          <h1 className="text-[17px] font-semibold text-[color:var(--page-text-color,#1E293B)]">Compliance Dashboard</h1>
-          <div className="flex items-center gap-3">
-            <span className="text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">
-              {v.stats.filter((s) => s.score !== null).length} of {v.stats.length} audits scanned · latest results
-            </span>
-            <ComplianceVersionMenu />
-          </div>
-        </div>
-        <div className="min-h-0 flex-1 overflow-y-auto bg-[color:var(--page-background-color,#fff)]">
-          <ComplianceVizOverview onOpenPolicy={openPolicy} onOpenEndpoint={(id) => openEndpoint(id)} onDrill={onDrill} />
-        </div>
+    <>
+      <div className="bg-[color:var(--page-background-color,#fff)]">
+        <ComplianceVizOverview onOpenPolicy={openPolicy} onOpenEndpoint={(id) => openEndpoint(id)} onDrill={onDrill} />
       </div>
-
       {rulesDrill && (
         <div className="fixed inset-0 z-[10000] flex justify-end bg-black/50" onClick={() => setRulesDrill(null)}>
           <div className="flex h-full w-[1180px] max-w-[96vw] flex-col bg-[color:var(--page-background-color,#fff)] shadow-xl" onClick={(e) => e.stopPropagation()}>
@@ -114,6 +106,32 @@ export function ComplianceDashboardPage({ onNavigate }: { onNavigate?: (page: st
           onClose={() => setRuleId(null)}
         />
       )}
+    </>
+  );
+}
+
+export function ComplianceDashboardPage({ onNavigate }: { onNavigate?: (page: string) => void }) {
+  const policies = usePolicies();
+  const v = useMemo(() => vizSnapshot(policies), [policies]);
+  return (
+    <div className="flex h-screen bg-[color:var(--detail-surface,#f9fafb)]">
+      <Sidebar activePage="compliance-dashboard" onNavigate={onNavigate} />
+      <div className="flex min-w-0 flex-1 flex-col overflow-hidden">
+        <Header selectedCount={0} />
+        <div className="flex flex-shrink-0 items-center justify-between border-b border-[color:var(--detail-border,#e5e7eb)] bg-[color:var(--page-background-color,#fff)] px-6 py-3">
+          <h1 className="text-[17px] font-semibold text-[color:var(--page-text-color,#1E293B)]">Compliance Dashboard</h1>
+          <div className="flex items-center gap-3">
+            <span className="text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">
+              {v.stats.filter((s) => s.score !== null).length} of {v.stats.length} audits scanned · latest results
+            </span>
+            <ComplianceVersionMenu />
+          </div>
+        </div>
+        <div className="min-h-0 flex-1 overflow-y-auto bg-[color:var(--page-background-color,#fff)]">
+          <ComplianceDashboardBody onNavigate={onNavigate} />
+        </div>
+      </div>
     </div>
   );
 }
+

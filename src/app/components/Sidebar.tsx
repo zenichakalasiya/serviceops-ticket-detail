@@ -244,7 +244,7 @@ function PackageNavItem({ activePage, onNavigate }: { activePage?: string; onNav
 // The three read-only pages were the old Compliance Visualization page's tabs (23 Oct 2026).
 const COMPLIANCE_ITEMS: { icon: React.ReactNode; label: string; page: string; disabled?: boolean }[] = [
   /* Dashboard first (switched back on and moved to the top, 2 Dec 2026 — Zeni). */
-  { icon: <LayoutDashboard size={16} />, label: 'Dashboard', page: 'compliance-dashboard' },
+  /* The Dashboard became a VIEW of the Compliance Audit listing (Zeni, 10 Dec 2026) — no page of its own. */
   { icon: <ScrollText size={16} />, label: 'Rules', page: 'compliance-rules' },
   /* Benchmark is HIDDEN on the technician side for now (Zeni, 28 Oct 2026): benchmarks are made by
      admins and only picked in the Create Policy form. The page still works at #/compliance-benchmarks. */

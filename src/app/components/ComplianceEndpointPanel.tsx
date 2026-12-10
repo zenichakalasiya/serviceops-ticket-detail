@@ -25,7 +25,7 @@ import { HeaderKpiRow } from './HeaderKpiRow';
 import { benchmarksUsingRule, BENCHMARKS_SEED, numberedGroups, ruleById, ruleNumbers, SEVERITIES, SEVERITY_PILL, ruleCode } from './complianceData';
 import type { Benchmark, ComplianceRule, NumberedRule, Severity } from './complianceData';
 import {
-  benchmarkOf, complianceEndpoint, endpointResults, EXCEPTION_REASONS, exceptionFor, exceptionStore, findingsOf, fmtStamp, getPolicy, resolvedEndpoints, runHistory, useExceptions, usePolicies,
+  benchmarkOf, complianceEndpoint, endpointResults, EXCEPTION_REASONS, exceptionFor, exceptionStore, findingResult, findingsOf, fmtStamp, getPolicy, resolvedEndpoints, runHistory, useExceptions, usePolicies,
 } from './compliancePolicyData';
 import type { ComplianceEndpoint, ComplianceException, CompliancePolicy, ExceptionReason, Finding } from './compliancePolicyData';
 import { ErrorText, FieldLabel, RuleSelect, inputCls as formInputCls } from './FormRuleControls';
@@ -194,11 +194,11 @@ export function exportTable({ format, name, title, head, columns, rows }: {
   }
   const w = window.open('', '_blank');
   if (!w) { toast.error('Allow pop-ups for this site to export a PDF'); return; }
-  const tone = (v: string) => (/^(Pass|Compliant)$/.test(v) ? 'color:var(--green-70,#15803D);font-weight:600' : /^(Fail|Non-Compliant)$/.test(v) ? 'color:var(--red-70,#B42318);font-weight:600' : /^Not Scanned$/.test(v) ? 'color:#64748B' : '');
+  const tone = (v: string) => (/^(Pass|Compliant)$/.test(v) ? 'color:var(--green-70,#15803D);font-weight:600' : /^(Fail|Non-Compliant)$/.test(v) ? 'color:var(--red-70,#B42318);font-weight:600' : /^Not Scanned$/.test(v) ? 'color:var(--pal-neutral-80,#64748B)' : '');
   w.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>${esc(title)}</title>
-<style>body{font:13px Inter,Arial,sans-serif;color:#364658;margin:32px}h1{font-size:18px;margin:0 0 12px}
+<style>body{font:13px Inter,Arial,sans-serif;color:var(--dual-neutral-110-80,#364658);margin:32px}h1{font-size:18px;margin:0 0 12px}
 dl{display:grid;grid-template-columns:140px 1fr;gap:4px 12px;margin:0 0 20px}dt{color:#7B8FA5}dd{margin:0}
-table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:7px 8px;border-bottom:1px solid #E5E7EB}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--dual-neutral-30-140,#E5E7EB)}
 th{font-size:12px;background:#F7F9FC}</style></head><body>
 <h1>${esc(title)}</h1><dl>${head.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>
 <table><thead><tr>${columns.map((h) => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>
@@ -430,8 +430,11 @@ export function ComplianceEndpointPanel({ endpointId, ruleId, policyId, onClose,
           const mine = findings.filter((f) => f.endpointId === ep.id);
           const ok = mine.filter((f) => f.passed).length;
           const got = mine.length > 0;
-          const fresh = mine.filter((f) => f.prevPassed === true && !f.passed).length;
-          const manual = mine.filter((f) => ruleById(f.ruleId)?.assessment === 'Manual').length;
+          /* Passed · Failed · Manual · Error never overlap (findingResult), so the four add up — the
+             same counts the endpoint page's Overview shows. */
+          const kind = (k: string) => mine.filter((f) => findingResult(f) === k).length;
+          const manual = kind('Manual');
+          const errors = kind('Error');
           return (
             <div className="flex-1 overflow-y-auto pb-5">
               <div className="-ml-1 mr-1 pt-4">
@@ -442,11 +445,11 @@ export function ComplianceEndpointPanel({ endpointId, ruleId, policyId, onClose,
                   cards={[
                     // The endpoint's score on this policy: the share of its checked rules that pass.
                     { label: 'Compliance', value: got ? `${Math.round((ok / mine.length) * 100)}%` : '—', sub: got ? `${ok} of ${mine.length} rules pass` : 'not scanned', valueColor: got ? scoreColor(Math.round((ok / mine.length) * 100)) : DIM, static: true },
-                    { label: 'Passed', value: got ? ok : '—', sub: 'rules', valueColor: got ? 'var(--green-70,#15803D)' : DIM },
-                    { label: 'Failed', value: got ? mine.length - ok : '—', sub: 'rules', valueColor: got && mine.length - ok ? 'var(--red-60,#DC2626)' : DIM },
+                    { label: 'Passed', value: got ? kind('Passed') : '—', sub: 'rules', valueColor: got ? 'var(--green-70,#15803D)' : DIM },
+                    { label: 'Failed', value: got ? kind('Failed') : '—', sub: 'rules', valueColor: got && kind('Failed') ? 'var(--red-60,#DC2626)' : DIM },
                     /* Manual rules — checked by a person, not the agent (Zeni, 23 Nov 2026). */
                     { label: 'Manual', value: got ? manual : '—', sub: 'rules', valueColor: got && manual ? 'var(--detail-text,#364658)' : DIM },
-                    { label: 'Error', value: got ? fresh : '—', sub: 'rules', valueColor: got && fresh ? 'var(--orange-80,#B45309)' : DIM },
+                    { label: 'Error', value: got ? errors : '—', sub: 'rules', valueColor: got && errors ? 'var(--orange-80,#B45309)' : DIM },
                   ]}
                 />
               </div>
@@ -918,7 +921,7 @@ function RuleView({ rule, endpoints, findings, scanned, onEndpoint }: {
               cards={[
                 { label: 'Passed On', value: scanned ? passedOn : '—', sub: ends(passedOn), valueColor: scanned ? 'var(--green-70,#15803D)' : DIM },
                 { label: 'Failed On', value: scanned ? failedOn : '—', sub: ends(failedOn), valueColor: scanned && failedOn ? 'var(--red-60,#DC2626)' : DIM },
-                { label: 'Not Scanned', value: notScanned, sub: ends(notScanned), valueColor: notScanned ? '#64748B' : DIM },
+                { label: 'Not Scanned', value: notScanned, sub: ends(notScanned), valueColor: notScanned ? 'var(--pal-neutral-80,#64748B)' : DIM },
               ]}
             />
           </div>

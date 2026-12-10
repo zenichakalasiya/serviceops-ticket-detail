@@ -20,6 +20,7 @@ import {
 } from './compliancePolicyData';
 import type { CompliancePolicy } from './compliancePolicyData';
 import { PolicyScheduleDrawer } from './CompliancePolicyEditor';
+import { ComplianceDashboardBody } from './ComplianceDashboardPage';
 import type { StatCard } from './AssetStatsRow';
 import type { Ticket } from './TicketListPage';
 
@@ -93,7 +94,7 @@ const buildCards = (rows: Ticket[]): StatCard[] => {
     },
     {
       label: 'Draft Audits', value: never.length, sub: 'saved as draft or never scanned',
-      valueColor: never.length ? '#64748B' : undefined,
+      valueColor: never.length ? 'var(--pal-neutral-80,#64748B)' : undefined,
       filter: [{ field: 'status', condition: 'is', values: ['Draft'] }],
     },
   ];
@@ -198,7 +199,10 @@ export function CompliancePoliciesListingPage({ onNavigate }: { onNavigate?: (pa
         recordOf={(id) => getPolicy(id)}
         filterAttrs={POLICY_FILTER_ATTRS}
         quickFilters={POLICY_QUICK_FILTERS}
-        layouts={['list-kpi', 'list']}
+        /* The Compliance dashboard is a VIEW of this listing, not a page of its own (Zeni, 10 Dec 2026).
+           A card or chart that points at audits lands on this list, filtered, with the trail back. */
+        layouts={['list-kpi', 'list', 'dashboard']}
+        renderDashboard={(drillDown) => <ComplianceDashboardBody onNavigate={onNavigate} onDrillPolicies={drillDown} />}
         buildCards={buildCards}
         /* Tiles sits beside List and KPI in the layout switch; List & KPI stays the default. */
         renderTiles={(tiles, openRow) => (

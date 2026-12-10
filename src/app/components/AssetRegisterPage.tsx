@@ -96,6 +96,7 @@ export function AssetRegisterPage({
   showFilterBuilder = true,
   showGantt = false,
   renderTiles,
+  renderDashboard,
   embedded = false,
   viewsOpen: viewsOpenProp,
   onViewsOpenChange,
@@ -141,6 +142,9 @@ export function AssetRegisterPage({
   buildCards?: (tickets: Ticket[]) => StatCard[];
   /** Module dashboard config builder — providing it turns the Dashboard layout on. */
   buildDashboard?: (tickets: Ticket[]) => DashConfig;
+  /** A module's OWN dashboard, drawn in the Dashboard layout instead of the config-built one
+      (Compliance Audit). drillDown lands on the list filtered, with the trail back. Opt-in. */
+  renderDashboard?: (drillDown: (rules: { field: string; condition: string; values: string[] }[], label: string) => void) => React.ReactNode;
   /** The module's own filter attributes / quick filters / ⋮ items (see the toolbar). */
   filterAttrs?: React.ComponentProps<typeof TicketGridToolbar>['filterAttrs'];
   quickFilters?: React.ComponentProps<typeof TicketGridToolbar>['quickFilters'];
@@ -577,7 +581,14 @@ export function AssetRegisterPage({
                     permissions. It sits under the toolbar and scrolls with the rows, so it
                     informs the list without standing between the reader and it. */}
                 {banner && !drillFrom && (view === 'list' || view === 'list-kpi') && banner}
-                {view === 'dashboard' && buildDashboard ? (
+                {view === 'dashboard' && renderDashboard ? (
+                  renderDashboard((r, label) => {
+                    setDrillFrom({ label, rules: filterRules });
+                    setFilterRules(r.map((x, i) => ({ ...x, id: `dash-${x.field}-${i}` })) as FilterRule[]);
+                    setCurrentPage(1);
+                    setView('list');
+                  })
+                ) : view === 'dashboard' && buildDashboard ? (
                   (() => {
                     /* Deliberately the UNFILTERED set: the dashboard narrows itself
                        with the Overall/Mine switch, not with list filters. */

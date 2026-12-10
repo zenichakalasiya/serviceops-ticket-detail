@@ -2,10 +2,7 @@ import { avatarFill } from './appTheme';
 import { useEffect, useMemo, useState } from 'react';
 import { toast } from 'sonner';
 import { Edit, Loader2, Play, Plus, Trash2, X } from 'lucide-react';
-import { PatchVulnerabilitiesTab } from './PatchVulnerabilitiesTab';
-import { EndpointPatchesTab, INITIAL_ENDPOINT_PATCHES } from './EndpointPatchesTab';
-import type { EndpointPatch } from './EndpointPatchesTab';
-import { EndpointDeploymentTab } from './EndpointDeploymentTab';
+import { ComplianceEndpointOverview } from './ComplianceEndpointOverview';
 import { DrawerTabStrip } from './DrawerTabStrip';
 import { MinimizedDrawerRail } from './MinimizedDrawerRail';
 import { HeaderIdPill } from './HeaderIdPill';
@@ -49,10 +46,10 @@ import type { FilterValue } from './ComplianceTabFilter';
 /* Tabs follow the Patch module's Endpoint page (Vulnerabilities · Patches · Installation · Notes ·
    Audit Trail), with Compliance Audit after Patches (Zeni, 28 Oct 2026). The patch tabs reuse that
    page's own components. It opens on Compliance Audit — this is the Compliance module. */
-type Tab = 'vulnerabilities' | 'patches' | 'policies' | 'installation' | 'notes' | 'audit';
+/* Overview · Compliance · Notes · Audit Trail (Zeni, 10 Dec 2026) — the patch tabs left; it opens on Overview. */
+type Tab = 'overview' | 'policies' | 'notes' | 'audit';
 const TABS: [Tab, string][] = [
-  ['vulnerabilities', 'Vulnerabilities'], ['patches', 'Patches'], ['policies', 'Compliance'],
-  ['installation', 'Installation'], ['notes', 'Notes'], ['audit', 'Audit Trail'],
+  ['overview', 'Overview'], ['policies', 'Compliance'], ['notes', 'Notes'], ['audit', 'Audit Trail'],
 ];
 
 interface EpNote { id: number; name: string; author: string; initials: string; color: string; time: string; text: string }
@@ -166,7 +163,7 @@ export function ComplianceEndpointDrawer({
   const { open: openInStack } = useDrawerStack();
   const tabList = TABS;
 
-  const [tabLocal, setTabLocal] = useState<Tab>('policies');
+  const [tabLocal, setTabLocal] = useState<Tab>('overview');
   const tab = ((stackActiveTab as Tab) && tabList.some(([t]) => t === stackActiveTab) ? stackActiveTab : tabLocal) as Tab;
   const setTab = (t: Tab) => { setTabLocal(t); onStackActiveTabChange?.(t); };
   const [widthLocal, setWidthLocal] = useState(stackWidth ?? 99999);
@@ -174,8 +171,6 @@ export function ComplianceEndpointDrawer({
   const toggleFull = () => { const w = full ? 1080 : 99999; setWidthLocal(w); onStackWidthChange?.(w); };
   /** The rule whose result is open in the side panel, and the policy it is read against. */
   const [openRule, setOpenRule] = useState<{ ruleId: string; policyId: string } | null>(null);
-  /** The Patches tab's buckets — lifted here like the Patch Endpoint page does, so installs stick. */
-  const [epPatches, setEpPatches] = useState<EndpointPatch[]>(INITIAL_ENDPOINT_PATCHES);
   /** The policy whose rule groups (with this endpoint's Pass/Fail) are open in the side drawer. */
   const [policyDrawer, setPolicyDrawer] = useState<string | null>(null);
   /** Search + Filter on the Policies tab (ComplianceTabFilter). */
@@ -244,7 +239,7 @@ export function ComplianceEndpointDrawer({
       action: 'Exception Requested', details: `${ruleById(x.ruleId)?.name ?? x.ruleId} — ${x.reason}, expires ${x.expiresOn}`, changes: [],
     })),
     ...mine.filter((m) => m.policy.lastScan).map((m, i) => ({
-      id: `s${i}`, timestamp: m.policy.lastScan!.at.replace('T', ' ') + ':00', user: 'System', userInitials: 'SY', userColor: '#64748B',
+      id: `s${i}`, timestamp: m.policy.lastScan!.at.replace('T', ' ') + ':00', user: 'System', userInitials: 'SY', userColor: 'var(--pal-neutral-80,#64748B)',
       action: 'Scan Completed', details: `${m.policy.name}: ${m.result.outcome}`,
       changes: [],
     })),
@@ -260,13 +255,13 @@ export function ComplianceEndpointDrawer({
         <div className="flex items-center border-b border-[color:var(--detail-border,#e5e7eb)] bg-[color:var(--detail-surface,#f9fafb)]">
           <DrawerTabStrip items={tabs} activeId={activeAssetId} onSelect={(id) => onTabChange?.(id)} onClose={(id) => onCloseTab?.(id)} />
           <button onClick={() => onStackMinimizedChange?.(true)} className="border-l border-[color:var(--default-button-border,#e5e7eb)] p-2 hover:bg-[color:var(--neutral-lighter,#e5e7eb)]" title="Minimize">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 12h14" stroke="#364658" strokeWidth="2" strokeLinecap="round" /></svg>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 12h14" stroke="var(--detail-text,#364658)" strokeWidth="2" strokeLinecap="round" /></svg>
           </button>
           <button onClick={toggleFull} className="p-2 hover:bg-[color:var(--neutral-lighter,#e5e7eb)]" title={full ? 'Switch to small view' : 'Switch to full view'}>
             {full ? (
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><rect x="4" y="8" width="12" height="12" rx="1.5" stroke="#364658" strokeWidth="2" /><path d="M8 8V6.5A1.5 1.5 0 0 1 9.5 5H18A1.5 1.5 0 0 1 19.5 6.5V15A1.5 1.5 0 0 1 18 16.5H16" stroke="#364658" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><rect x="4" y="8" width="12" height="12" rx="1.5" stroke="var(--detail-text,#364658)" strokeWidth="2" /><path d="M8 8V6.5A1.5 1.5 0 0 1 9.5 5H18A1.5 1.5 0 0 1 19.5 6.5V15A1.5 1.5 0 0 1 18 16.5H16" stroke="var(--detail-text,#364658)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
             ) : (
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><rect x="5" y="5" width="14" height="14" rx="1.5" stroke="#364658" strokeWidth="2" /></svg>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><rect x="5" y="5" width="14" height="14" rx="1.5" stroke="var(--detail-text,#364658)" strokeWidth="2" /></svg>
             )}
           </button>
           <button onClick={onClose} className="p-2 hover:bg-[color:var(--neutral-lighter,#e5e7eb)]" title="Close"><X size={18} className="text-[color:var(--detail-text,#364658)]" /></button>
@@ -354,9 +349,14 @@ export function ComplianceEndpointDrawer({
                 </div>
               )}
 
-              {tab === 'vulnerabilities' && <PatchVulnerabilitiesTab />}
-              {tab === 'patches' && <EndpointPatchesTab patches={epPatches} setPatches={setEpPatches} />}
-              {tab === 'installation' && <EndpointDeploymentTab />}
+              {tab === 'overview' && (
+                <ComplianceEndpointOverview
+                  endpointId={ep.id}
+                  mine={mine}
+                  onOpenCompliance={() => setTab('policies')}
+                  onOpenRule={(ruleId, policyId) => setOpenRule({ ruleId, policyId })}
+                />
+              )}
               {tab === 'notes' && <NotesTab />}
               {tab === 'audit' && <AuditTrailsTabContent entries={audit} />}
             </div>

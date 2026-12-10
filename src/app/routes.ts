@@ -133,7 +133,9 @@ export function parseHash(hash: string): Route {
   /* The old Compliance Visualization page (removed 23 Oct 2026) became the Compliance Dashboard
      plus the Benchmark and Endpoints pages; a saved link to it lands on the dashboard, and the
      canonicalising effect rewrites the bar. */
-  if (parts[0] === 'compliance-visualization') return { page: 'compliance-dashboard' };
+  /* The Compliance Dashboard is now a view of the Compliance Audit listing (10 Dec 2026): both old
+     links land on that listing. */
+  if (parts[0] === 'compliance-visualization' || parts[0] === 'compliance-dashboard') return { page: 'compliance-policies' };
   const page = parts[0] as Page | undefined;
   if (!page || !PAGES.includes(page)) return { page: DEFAULT_PAGE };
   if (page === 'dashboard') return { page, dashboard: parts[1] };

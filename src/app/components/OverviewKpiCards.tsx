@@ -52,9 +52,10 @@ export function BarListKpiCard({ label, icon, color, total, segments, onClick, t
         <span className="text-[22px] font-semibold leading-none tabular-nums text-[color:var(--detail-text,#364658)]">{total}</span>
         <span className="text-[11px] text-[color:var(--detail-text-muted,#7B8FA5)]">{totalLabel}</span>
       </div>
-      <div className="mt-3 flex flex-1 flex-col justify-center gap-2.5">
+      {/* One grid for all rows, so every track starts and ends at the same x whatever the label length. */}
+      <div className="mt-3 grid flex-1 grid-cols-[auto_auto_minmax(0,1fr)_auto] content-center items-center gap-x-2 gap-y-2.5">
         {segs.map((s) => (
-          <div key={s.label} className="flex items-center gap-2">
+          <div key={s.label} className="contents">
             <span className="size-2 rounded-full flex-shrink-0" style={{ backgroundColor: s.color }} />
             <span className="min-w-[68px] truncate text-[12px] text-[color:var(--detail-text-secondary,#64748B)]">{s.label}</span>
             <div className="h-2 min-w-0 flex-1 overflow-hidden rounded-full bg-[color:var(--detail-segment-active-bg,#F1F5F9)]">
@@ -93,7 +94,7 @@ export function ColumnKpiCard({ label, icon, color, total, segments, onClick, he
       <div className="mt-1 flex-1" style={{ minHeight: height }}>
         <ResponsiveContainer width="100%" height={height}>
           <BarChart data={data} margin={{ top: 14, right: 4, bottom: 0, left: -26 }} barCategoryGap="30%">
-            <CartesianGrid vertical={false} stroke="#F0F2F5" />
+            <CartesianGrid vertical={false} stroke="var(--dual-indigo-20-90,#F0F2F5)" />
             <YAxis allowDecimals={false} tick={{ fontSize: 10, fill: '#9CA3AF' }} axisLine={false} tickLine={false} />
             <XAxis dataKey="name" interval={0} tick={{ fontSize: 10, fill: '#7B8FA5' }} axisLine={{ stroke: '#EEF1F4' }} tickLine={false} />
             <Bar dataKey="value" radius={[4, 4, 0, 0]} maxBarSize={32} isAnimationActive={false}>

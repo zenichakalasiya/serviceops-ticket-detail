@@ -283,6 +283,17 @@ export function endpointResults(p: CompliancePolicy): EndpointResult[] {
  *  rule's failing endpoints always add up to the endpoints' failed checks. */
 export interface Finding { policyId: string; endpointId: string; ruleId: string; passed: boolean; prevPassed: boolean | null }
 
+/** A finding's result, four values that never overlap — so counts of them add up to the total.
+ *  Manual = a rule a person checks (its assessment says so). Error = the agent could not evaluate
+ *  the check — SAMPLE: about 1 in 25 automated checks, fixed by the seed (the scan data has no
+ *  error state). Otherwise Passed / Failed. */
+export type FindingResult = 'Passed' | 'Failed' | 'Error' | 'Manual';
+export function findingResult(f: Finding): FindingResult {
+  if (ruleById(f.ruleId)?.assessment === 'Manual') return 'Manual';
+  if (hash(`err|${f.policyId}|${f.endpointId}|${f.ruleId}`) % 25 === 0) return 'Error';
+  return f.passed ? 'Passed' : 'Failed';
+}
+
 const findingCache = new Map<string, Finding[]>();
 /** Picks n of the rules, in an order fixed by the seed — which rules an endpoint fails. */
 const pick = (ids: string[], n: number, seed: string) =>
