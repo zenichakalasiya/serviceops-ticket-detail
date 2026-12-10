@@ -2986,6 +2986,28 @@ A high-fidelity UI prototype of the Motadata ServiceOps ITSM product — list pa
   that module draws it (`variant` overrides the CVEs' E1–E4 look). Columns live in `MODULE_COL_DEFS.gallery`; sample rows are
   MOCK_TICKETS + x_ fields in ColumnGalleryPage; views store `gallery`. A new column look elsewhere should get a row here.
 
+- **Request Form matched to the DEV BUILD (10 Dec 2026, Zeni) — supersedes older notes on these points.** The dev server
+  `http://10.20.41.113:3001` (Admin › Request Form; needs a login Zeni does) is the reference; where it differed, OUR
+  design was changed to match it. **Form Builder:** every field `width: 'full'` in `DEFAULT_FORM_FIELDS`; NO opening
+  sections (`AdminRequestFormModule` no longer injects `REQUEST_SECTIONS`); new system fields Fill From Template ·
+  Transition Model, and Cc Emails moved after Requester (dev order); a form-settings gear on the form card (toast only);
+  Show Rules panel title "Rules applying on field - <field>" with a helping one-liner (no count). **Edit field panel
+  (custom fields only):** Default Value, Min / Max Characters Required (text kinds), System Managed Field, AI Accessible
+  on its own row, a Validation section with an Add Validation switch revealing a regex input. **Operators:** `opLabel(op,
+  kind)` in formRuleData prints "In / Not In" for option fields (stored values stay 'is' / 'is not'), used by the editor,
+  `conditionText`, the Show Rules panel. **Actions:** dev's twelve in dev's order — `ACTION_TYPES` gained `label` (Make
+  optional → "Non-Mandate", Set Value, Clear Value) and four types: Show / Hide Options (one option field + its options),
+  Run Custom Script (`value[0]` = script, no field), Filter Data (field + value); `SINGLE_FIELD_ACTIONS`; the conflict
+  engine ignores the four (`effectsOf` returns []). **Listing:** checkbox column (no bulk action yet), V2 All / Enabled /
+  Disabled filter (`StatusMenu`), columns Name · Rule Execution On · Rule Applicable For · Rule Event, search placeholder
+  "Select field to search...", names WRAP with leading-6 and the conflict tag flows after the last word (the name is a
+  `span role="button"` — a `<button>` cannot be inline), Check conflicts TAGS rows in place (no shortlist; chip ✕ hides
+  the tags). **Editor:** When step blue (`--blue-60`), "Checking rules..." for 600 ms whenever the rule changes (V3),
+  join = dev's "And ↻" box that switches on one click (`JoinToggle`), Duplicate / Remove group hover = light bg (no
+  underline), empty-state icon tiles round, similar rule with no match reads "No actions are matching", Watch video play
+  tile is a 4px square, guide-video select chevrons smaller. Review page of what is LEFT for dev (4 bugs):
+  https://claude.ai/artifact/FREQ8WuH8ESYGR6MUyRE8V (private).
+
 ## Parked features
 Support Portal features that are BUILT-OR-PART-BUILT (incl. §6, the toolbar move arrows) AND SWITCHED OFF, with their full context in
 [future-tasks.md](future-tasks.md): **AI** (rail item commented out in `SupportPortalBuilder`; the
@@ -4230,3 +4252,6 @@ the 560px stacked Edit details panel, the status switch on portal cards, and "cu
 - **No status switch on portal cards** (Zeni, 9 Dec 2026; `{false && …}` in `PortalCard`). Publish / Save as draft happen in
   the editor only; the Published / Draft pill still shows the status. Section titles: 13px in the editor panel, 14px in
   the create drawer; gap between Saved and Motadata Templates 32px / 40px.
+
+## Work log
+Zeni's proof-and-process record is [WORK-LOG.md](WORK-LOG.md) (started 10 Dec 2026): per challenge, the problem, process, feedback, approvals and links, used for OKR answers. Add a dated line there in every session where a challenge moves.

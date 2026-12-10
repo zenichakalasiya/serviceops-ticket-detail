@@ -5,7 +5,7 @@ import * as CheckboxPrimitive from '@radix-ui/react-checkbox';
 import { Tooltip, TooltipContent, TooltipTrigger } from './ui/tooltip';
 import { kindLabel, uid } from './formRuleData';
 import type { FormField, OptionNode } from './formRuleData';
-import { ErrorText, FieldLabel, inputCls } from './FormRuleControls';
+import { ErrorText, FieldLabel, ToggleSwitch, inputCls } from './FormRuleControls';
 
 /* Edit Field — the side panel the pencil on a Form Builder field opens (Zeni, 21 Oct 2026, from the
  * product's "Edit Dependent Field" screen). It edits a DRAFT: Update commits, Cancel / ✕ / Esc / a
@@ -106,6 +106,7 @@ export function FormFieldEditPanel({ field, onClose, onUpdate }: {
   const nested = d.kind === 'dependent';
   const withOptions = hasOptionList(d.kind);
   const decorative = d.kind === 'section' || d.kind === 'label';
+  const isText = d.kind === 'text' || d.kind === 'textarea' || d.kind === 'richtext';
 
   useEffect(() => {
     const k = (e: KeyboardEvent) => { if (e.key === 'Escape' && !editingOpt) onClose(); };
@@ -248,6 +249,30 @@ export function FormFieldEditPanel({ field, onClose, onUpdate }: {
             </div>
           </div>
 
+          {/* Dev's custom-field settings (Zeni, 10 Dec 2026, from the dev build): a default value on every custom
+              field, and character limits on a text field. Product fields get neither, as in dev. */}
+          {!decorative && !d.system && (
+            <div className="mt-4 grid grid-cols-2 gap-x-5 gap-y-4">
+              <div>
+                <FieldLabel>Default Value</FieldLabel>
+                <input value={d.defaultValue ?? ''} onChange={(e) => set({ defaultValue: e.target.value })} placeholder="Default Value" className={inputCls} />
+              </div>
+              <div />
+              {isText && (
+                <>
+                  <div>
+                    <FieldLabel>Minimum Characters Required</FieldLabel>
+                    <input type="number" min={0} value={d.min ?? '0'} onChange={(e) => set({ min: e.target.value })} className={inputCls} />
+                  </div>
+                  <div>
+                    <FieldLabel>Maximum Characters Required</FieldLabel>
+                    <input type="number" min={0} value={d.max ?? '0'} onChange={(e) => set({ max: e.target.value })} className={inputCls} />
+                  </div>
+                </>
+              )}
+            </div>
+          )}
+
           {!decorative && (
             <div className="mt-4">
               <FieldLabel required>Type</FieldLabel>
@@ -307,19 +332,47 @@ export function FormFieldEditPanel({ field, onClose, onUpdate }: {
                   <Check checked={!!d.requesterView} onChange={(v) => set(v ? { requesterView: true } : { requesterView: false, requesterEdit: false, requesterRequired: false })}>View</Check>
                   <Check checked={!!d.requesterEdit} onChange={(v) => set(v ? { requesterView: true, requesterEdit: true } : { requesterEdit: false, requesterRequired: false })}>Edit</Check>
                   <Check checked={!!d.requesterRequired} onChange={(v) => set(v ? { requesterView: true, requesterEdit: true, requesterRequired: true } : { requesterRequired: false })}>Required</Check>
-                  <span className="flex items-center gap-1.5">
-                    <Check checked={!!d.aiAccessible} onChange={(v) => set({ aiAccessible: v })}>AI Accessible</Check>
-                    <Tooltip delayDuration={0}>
-                      <TooltipTrigger asChild><span className="cursor-help text-[color:var(--detail-text-faint,#98A2B3)]"><Info size={14} /></span></TooltipTrigger>
-                      <TooltipContent side="right" className="max-w-[260px] text-wrap">Lets ServiceOps AI read this field's value when it answers the requester or summarises the request.</TooltipContent>
-                    </Tooltip>
-                  </span>
                 </div>
               </div>
               <div>
                 <h3 className="mb-3 text-[14px] font-semibold text-[color:var(--page-text-color,#1D2A3E)]">Technician</h3>
                 <Check checked={!!d.required} onChange={(v) => set({ required: v })}>Required</Check>
               </div>
+            </section>
+          )}
+
+          {/* As in dev: System Managed Field (custom fields only) and AI Accessible on their own row, then
+              Validation (custom text fields) as a switch that reveals the pattern. */}
+          {!decorative && (
+            <section className="mt-6 space-y-2.5 border-t border-[color:var(--detail-border,#E5E7EB)] pt-5">
+              {!d.system && <Check checked={!!d.systemManaged} onChange={(v) => set({ systemManaged: v })}>System Managed Field</Check>}
+              <span className="flex items-center gap-1.5">
+                <Check checked={!!d.aiAccessible} onChange={(v) => set({ aiAccessible: v })}>AI Accessible</Check>
+                <Tooltip delayDuration={0}>
+                  <TooltipTrigger asChild><span className="cursor-help text-[color:var(--detail-text-faint,#98A2B3)]"><Info size={14} /></span></TooltipTrigger>
+                  <TooltipContent side="right" className="max-w-[260px] text-wrap">Lets ServiceOps AI read this field's value when it answers the requester or summarises the request.</TooltipContent>
+                </Tooltip>
+              </span>
+            </section>
+          )}
+          {!decorative && !d.system && isText && (
+            <section className="mt-6 border-t border-[color:var(--detail-border,#E5E7EB)] pt-5">
+              <div className="flex items-start gap-4">
+                <div className="min-w-0 flex-1">
+                  <h3 className="text-[14px] font-semibold text-[color:var(--page-text-color,#1D2A3E)]">Validation</h3>
+                  <p className="mt-1 text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">Turn on validation to restrict the values users can enter to a regex pattern.</p>
+                </div>
+                <span className="flex flex-shrink-0 items-center gap-2 text-[13px] text-[color:var(--detail-text,#364658)]">
+                  Add Validation
+                  <ToggleSwitch on={d.validation !== undefined} onChange={(v) => set({ validation: v ? '' : undefined })} />
+                </span>
+              </div>
+              {d.validation !== undefined && (
+                <div className="mt-3">
+                  <FieldLabel>Regex pattern</FieldLabel>
+                  <input value={d.validation} onChange={(e) => set({ validation: e.target.value })} placeholder="^[A-Z]{3}-[0-9]{4}$" className={inputCls + ' font-mono'} />
+                </div>
+              )}
             </section>
           )}
         </div>

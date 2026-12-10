@@ -18,8 +18,12 @@ const WORD: Record<ActionType, { text: string; tone: string }> = {
   Show: { text: 'Show', tone: 'var(--lime-70,#4D8A1A)' },
   Disable: { text: 'Read-only', tone: 'var(--purple-60,#8B5CF6)' },
   Enable: { text: 'Editable', tone: 'var(--teal-70,#0E9384)' },
-  'Set value': { text: 'Set', tone: 'var(--orange-70,#C2410C)' },
-  'Clear value': { text: 'Clear', tone: 'var(--orange-70,#C2410C)' },
+  'Set value': { text: 'Set', tone: 'var(--form-rule-orange-text,var(--orange-70,#C2410C))' },
+  'Clear value': { text: 'Clear', tone: 'var(--form-rule-orange-text,var(--orange-70,#C2410C))' },
+  'Show options': { text: 'Options', tone: '#64748B' },
+  'Hide options': { text: 'Options', tone: '#64748B' },
+  'Run custom script': { text: 'Script', tone: '#64748B' },
+  'Filter data': { text: 'Filter', tone: '#64748B' },
 };
 
 export function AdminFormRuleMatrix({ rules, fields, onEditRule }: {

@@ -199,7 +199,7 @@ function Sel({ x, y, w, v, ph, tone, fill = PAPER, lit }: { x: number; y: number
     <g>
       <rect x={x} y={y} width={w} height="9" rx="2" fill={fill} stroke={lit ? BLUE : 'var(--field-border-color,#D5DEE8)'} strokeWidth={lit ? 0.9 : 0.6} style={{ transition: T }} />
       <Txt x={x + 3.5} y={y + 6.2} s={4.2} w={v ? 500 : 400} c={v ? (tone ?? INK) : 'var(--detail-text-faint,#98A2B3)'}>{v ?? ph}</Txt>
-      <path d={`M${x + w - 6} ${y + 3.7} l1.6 1.6 l1.6 -1.6`} fill="none" stroke="var(--detail-text-faint,#98A2B3)" strokeWidth="0.6" strokeLinecap="round" />
+      <path d={`M${x + w - 5} ${y + 4} l1 1 l1 -1`} fill="none" stroke="var(--detail-text-faint,#98A2B3)" strokeWidth="0.5" strokeLinecap="round" strokeLinejoin="round" />
     </g>
   );
 }
@@ -344,7 +344,7 @@ export function GuideScene({ f, n, noCursor = false }: { f: GFrame; n: number; n
 
         {/* When */}
         <rect x="12" y="29.5" width="182" height="31" rx="3.5" fill="none" stroke={amber ?? 'transparent'} strokeWidth="0.5" style={{ transition: T }} />
-        <Head y={34} I={History} tone={BLUE} badge="var(--form-rule-blue-bg,var(--blue-10,#E2EDF5))" lead="When" rest="this rule should run and when it should execute" />
+        <Head y={34} I={History} tone="var(--blue-60,#3D8BD0)" badge="var(--blue-05,#E2EDF5)" lead="When" rest="this rule should run and when it should execute" />
         <rect x="14" y="39" width="178" height="20" rx="3" fill={PANEL} />
         <Label x={EV.x + 2} y={44.6}>Rule Event</Label>
         <Label x={EX.x} y={44.6}>Rule Execution On</Label>

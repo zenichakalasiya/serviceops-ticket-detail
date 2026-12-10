@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { ArrowUpRight, ChevronDown, ChevronLeft, Clock, ExternalLink, Filter as FilterIcon, History, Plus, Search, Settings, X } from 'lucide-react';
 import { toast } from 'sonner';
 import { Tooltip, TooltipContent, TooltipTrigger } from './ui/tooltip';
-import { APPLIES_OPTIONS, EVENT_OPTIONS, NO_VALUE } from './formRuleData';
+import { APPLIES_OPTIONS, EVENT_OPTIONS, NO_VALUE, opLabel } from './formRuleData';
 import type { ActionType, Condition, FormField, FormRule } from './formRuleData';
 import { NoFieldRulesArt } from './FormRuleArt';
 
@@ -31,6 +31,7 @@ const FILTERS: { id: Filter; label: string }[] = [
 const VERB: Record<ActionType, string> = {
   Mandate: 'Make mandatory', 'Make optional': 'Make optional', Hide: 'Hide', Show: 'Show',
   Disable: 'Make read-only', Enable: 'Make editable', 'Set value': 'Set', 'Clear value': 'Clear',
+  'Show options': 'Show options in', 'Hide options': 'Hide options in', 'Run custom script': 'Run a custom script', 'Filter data': 'Filter',
 };
 
 function useRulesFor(field: FormField, rules: FormRule[]) {
@@ -234,7 +235,8 @@ function RuleBody({ rule, field, fields }: { rule: FormRule; field: FormField; f
   const name = (id: string) => <span className={id === field.id ? 'font-medium text-[color:var(--detail-accent,#2C6CA8)]' : 'font-medium text-[color:var(--page-text-color,#1D2A3E)]'}>{label(id)}</span>;
   const cond = (c: Condition) => {
     const v = c.value.filter(Boolean);
-    return <>{name(c.fieldId)} <span className="text-[color:var(--detail-text-muted,#7B8FA5)]">{c.op}</span>{c.op && !NO_VALUE.includes(c.op as never) && v.length > 0 && <> <Clipped items={v} max={2} title={`${label(c.fieldId)} ${c.op}`} /></>}</>;
+    const op = opLabel(c.op, fields.find((f) => f.id === c.fieldId)?.kind);
+    return <>{name(c.fieldId)} <span className="text-[color:var(--detail-text-muted,#7B8FA5)]">{op}</span>{c.op && !NO_VALUE.includes(c.op as never) && v.length > 0 && <> <Clipped items={v} max={2} title={`${label(c.fieldId)} ${op}`} /></>}</>;
   };
   const groups = rule.groups.map((g) => ({ ...g, conditions: g.conditions.filter((c) => c.fieldId) })).filter((g) => g.conditions.length);
   const actions = rule.actions.filter((a) => a.type);
@@ -324,7 +326,7 @@ export function FieldRulesPanel({ field, fields, rules, onClose, onCreate, onReu
   ];
 
   return (
-    <Sheet title={`Rules on ${field.label}`} onClose={onClose} sub={`${using.length} rule${using.length === 1 ? '' : 's'} check or change this field.`}>
+    <Sheet title={`Rules applying on field - ${field.label}`} onClose={onClose} sub="Rules that use this field in a condition, or change it with an action.">
       {onCreate && <CreateCta onCreate={onCreate} />}
       <div className={onCreate ? 'mt-6' : ''}><Toolbar q={q} setQ={setQ} filter={filter} setFilter={setFilter} count={count} placeholder="Search rules" /></div>
       <label className="mt-3 inline-flex cursor-pointer select-none items-center gap-2 text-[13px] text-[color:var(--detail-text,#364658)]">

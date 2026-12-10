@@ -174,7 +174,7 @@ export function FormRuleHelpSections({ onWatch, look = 'grouped', watchOnTop = t
     <>
     {/* The video is the FIRST thing in the guide, as a card (Zeni, 26 Oct 2026) — it was a link at the foot. */}
     {watchOnTop && <div className="mb-4 flex items-center gap-3 rounded-lg border border-[color:var(--detail-border,#D6E6F5)] bg-[color:var(--detail-surface,#F3F8FD)] p-3">
-      <span className="flex size-9 flex-shrink-0 items-center justify-center rounded-full bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-accent,#3D8BD0)] shadow-sm"><PlayIcon size={18} /></span>
+      <span className="flex size-9 flex-shrink-0 items-center justify-center rounded bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-accent,#3D8BD0)] shadow-sm"><PlayIcon size={18} /></span>
       <div className="min-w-0 flex-1">
         <div className="text-[13px] font-semibold text-[color:var(--page-text-color,#1D2A3E)]">New to form rules?</div>
         <div className="truncate text-[12px] text-[color:var(--detail-text-secondary,#64748B)]">See how a rule is built in 1 min.</div>

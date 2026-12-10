@@ -2,7 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { AlertTriangle, ArrowUpRight, ChevronDown, ChevronRight, Copy, Diamond, EyeOff, Pencil, Play, Plus, Search, X } from 'lucide-react';
 import {
-  ACTION_TYPES, APPLIES_OPTIONS, EVENT_OPTIONS, EXECUTION_OPTIONS, NO_VALUE, PEOPLE, operatorsFor,
+  ACTION_TYPES, APPLIES_OPTIONS, EVENT_OPTIONS, EXECUTION_OPTIONS, NO_VALUE, PEOPLE, operatorsFor, opLabel,
 } from './formRuleData';
 import type { ActionType, Condition, ConditionGroup, FormField, FormRule, RuleAction } from './formRuleData';
 import type { RuleConflict } from './formRuleEngine';
@@ -35,7 +35,7 @@ type Kind = 'when' | 'if' | 'then';
 const TINT: Record<Kind, { row: string; badge: string }> = {
   /* Written out whole: Tailwind only generates classes it can read literally in the source. */
   when: { row: 'group-hover/block:bg-[color:var(--dropdown-hover-background,#F2F8FD)]', badge: 'bg-[color:var(--detail-segment-active-bg,#E2EDF5)] text-[color:var(--detail-accent,#2F74B5)]' },
-  if: { row: 'group-hover/block:bg-[color:var(--detail-tag-warning-bg,#FFFAF2)]', badge: 'bg-[color:var(--detail-tag-warning-bg,#FDEFD9)] text-[color:var(--detail-tag-warning-text,#B45309)]' },
+  if: { row: 'group-hover/block:bg-[color:var(--form-rule-warning-tag-bg,var(--detail-tag-warning-bg,#FFFAF2))]', badge: 'bg-[color:var(--form-rule-warning-tag-bg,var(--detail-tag-warning-bg,#FDEFD9))] text-[color:var(--detail-tag-warning-text,#B45309)]' },
   then: { row: 'group-hover/block:bg-[color:var(--detail-tag-success-bg,#F6FBF1)]', badge: 'bg-[color:var(--detail-tag-success-bg,#E7F4D9)] text-[color:var(--lime-70,#4D8A1A)]' },
 };
 
@@ -139,7 +139,7 @@ function StepMenu({ anchor, onPick, onClose }: { anchor: DOMRect; onPick: (p: Pi
         {items.map((m) => {
           const head = m.section !== last ? m.section : null;
           last = m.section;
-          const tone = m.pick.what === 'condition' ? 'bg-[color:var(--detail-tag-warning-bg,#FDEFD9)] text-[color:var(--detail-tag-warning-text,#D97706)]' : 'bg-[color:var(--detail-tag-success-bg,#E7F4D9)] text-[color:var(--lime-70,#4D8A1A)]';
+          const tone = m.pick.what === 'condition' ? 'bg-[color:var(--form-rule-warning-tag-bg,var(--detail-tag-warning-bg,#FDEFD9))] text-[color:var(--detail-tag-warning-text,#D97706)]' : 'bg-[color:var(--detail-tag-success-bg,#E7F4D9)] text-[color:var(--lime-70,#4D8A1A)]';
           return (
             <div key={m.key}>
               {head && <div className="px-1.5 pb-1 pt-2 text-[11px] font-medium text-[color:var(--detail-text-faint,#98A2B3)]">{head}</div>}
@@ -262,7 +262,7 @@ export function FormRuleLinearView({ api, side }: { api: LinearApi; side: React.
           onChange={([v]) => patchCond(grp.id, cnd.id, { fieldId: v, op: operatorsFor(fieldById(v)!.kind)[0], value: [] })} />
         {f && (
           <RuleSelect token={TONE.ifc} value={cnd.op ? [cnd.op] : []} placeholder="operator" invalid={bad && !cnd.op}
-            options={operatorsFor(f.kind).map((o) => ({ value: o, label: o }))}
+            options={operatorsFor(f.kind).map((o) => ({ value: o, label: opLabel(o, f.kind) }))}
             onChange={([v]) => patchCond(grp.id, cnd.id, { op: v as Condition['op'], value: NO_VALUE.includes(v as never) ? [] : cnd.value })} />
         )}
         {needsValue && valueOf(f, cnd.value, (value) => patchCond(grp.id, cnd.id, { value }), bad && cnd.value.filter(Boolean).length === 0)}

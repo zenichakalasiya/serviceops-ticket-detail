@@ -96,34 +96,36 @@ export const PALETTE_GROUPS: { title: string; kinds: FieldKind[] }[] = [
 export const kindLabel = (k: FieldKind) => FIELD_KINDS.find((f) => f.kind === k)?.label ?? k;
 
 export const PEOPLE = [
-  { name: 'Alex Rivera', initials: 'AR', color: '#3D8BD0' },
-  { name: 'Priya Shah', initials: 'PS', color: '#8B5CF6' },
-  { name: 'Marcus Chen', initials: 'MC', color: '#10B981' },
-  { name: 'Sara Lindqvist', initials: 'SL', color: '#F58518' },
-  { name: 'Daniel Okafor', initials: 'DO', color: '#EF4444' },
-  { name: 'Hannah Weber', initials: 'HW', color: '#0EA5E9' },
+  { name: 'Alex Rivera', initials: 'AR', color: 'var(--dual-blue-50-40,#3D8BD0)' },
+  { name: 'Priya Shah', initials: 'PS', color: 'var(--pal-purple-60,#8B5CF6)' },
+  { name: 'Marcus Chen', initials: 'MC', color: 'var(--dual-green-80-60,#10B981)' },
+  { name: 'Sara Lindqvist', initials: 'SL', color: 'var(--dual-orange-70-50,#F58518)' },
+  { name: 'Daniel Okafor', initials: 'DO', color: 'var(--pal-red-50,#EF4444)' },
+  { name: 'Hannah Weber', initials: 'HW', color: 'var(--dual-cyan-80-50,#0EA5E9)' },
 ];
 
 export const personOf = (name: string) => PEOPLE.find((p) => p.name === name);
 
 export const DEFAULT_FORM_FIELDS: FormField[] = [
-  { id: 'requester', label: 'Requester', kind: 'user', system: true, required: true, width: 'half' },
+  { id: 'fill-template', label: 'Fill From Template', kind: 'dropdown', system: true, width: 'full', options: ['Laptop Request', 'New Joiner Onboarding', 'Password Reset', 'VPN Access', 'Software Install'] },
+  { id: 'transition-model', label: 'Transition Model', kind: 'dropdown', system: true, width: 'full', options: ['Default Model', 'Incident Model', 'Service Request Model', 'Major Incident Model'] },
+  { id: 'requester', label: 'Requester', kind: 'user', system: true, required: true, width: 'full' },
+  { id: 'cc-emails', label: 'Cc Emails', kind: 'text', width: 'full', placeholder: 'name@company.com' },
   { id: 'subject', label: 'Subject', kind: 'text', system: true, required: true, width: 'full', placeholder: 'Briefly describe the issue' },
   { id: 'description', label: 'Description', kind: 'textarea', system: true, width: 'full', placeholder: 'Add the details a technician needs' },
-  { id: 'status', label: 'Status', kind: 'dropdown', system: true, width: 'half', options: ['Open', 'In Progress', 'Pending', 'Resolved', 'Closed'] },
-  { id: 'priority', label: 'Priority', kind: 'dropdown', system: true, width: 'half', options: ['Low', 'Medium', 'High', 'Urgent'] },
-  { id: 'urgency', label: 'Urgency', kind: 'dropdown', system: true, width: 'half', options: ['Low', 'Medium', 'High', 'Urgent'] },
-  { id: 'impact', label: 'Impact', kind: 'dropdown', system: true, width: 'half', options: ['Low', 'On Users', 'On Department', 'On Business'] },
-  { id: 'category', label: 'Category', kind: 'dropdown', system: true, width: 'half', options: ['Hardware', 'Software', 'Network', 'Access', 'Email', 'Facilities'] },
-  { id: 'technician-group', label: 'Technician Group', kind: 'dropdown', system: true, width: 'half', options: ['Service Desk', 'Network Team', 'Infrastructure', 'Applications', 'Security'] },
-  { id: 'assignee', label: 'Assignee', kind: 'user', system: true, width: 'half' },
-  { id: 'tags', label: 'Tags', kind: 'multiselect', system: true, width: 'half', options: ['Internal', 'VIP', 'Outage', 'Onboarding', 'Hardware', 'Compliance'] },
-  { id: 'department', label: 'Department', kind: 'dropdown', system: true, width: 'half', options: ['Finance', 'HR', 'IT', 'Sales', 'Operations', 'Legal'] },
-  { id: 'location', label: 'Location', kind: 'dropdown', system: true, width: 'half', options: ['Ahmedabad HQ', 'Pune', 'Bengaluru', 'London', 'Remote'] },
-  { id: 'cc-emails', label: 'CC Emails', kind: 'text', width: 'half', placeholder: 'name@company.com' },
-  { id: 'vendor', label: 'Vendor', kind: 'dropdown', width: 'half', options: ['Dell', 'Microsoft', 'Cisco', 'Lenovo', 'Zoho'] },
-  { id: 'due-by', label: 'Due By', kind: 'date', width: 'half' },
-  { id: 'affected-users', label: 'Affected Users', kind: 'number', width: 'half' },
+  { id: 'status', label: 'Status', kind: 'dropdown', system: true, width: 'full', options: ['Open', 'In Progress', 'Pending', 'Resolved', 'Closed'] },
+  { id: 'priority', label: 'Priority', kind: 'dropdown', system: true, width: 'full', options: ['Low', 'Medium', 'High', 'Urgent'] },
+  { id: 'urgency', label: 'Urgency', kind: 'dropdown', system: true, width: 'full', options: ['Low', 'Medium', 'High', 'Urgent'] },
+  { id: 'impact', label: 'Impact', kind: 'dropdown', system: true, width: 'full', options: ['Low', 'On Users', 'On Department', 'On Business'] },
+  { id: 'category', label: 'Category', kind: 'dropdown', system: true, width: 'full', options: ['Hardware', 'Software', 'Network', 'Access', 'Email', 'Facilities'] },
+  { id: 'technician-group', label: 'Technician Group', kind: 'dropdown', system: true, width: 'full', options: ['Service Desk', 'Network Team', 'Infrastructure', 'Applications', 'Security'] },
+  { id: 'assignee', label: 'Assignee', kind: 'user', system: true, width: 'full' },
+  { id: 'tags', label: 'Tags', kind: 'multiselect', system: true, width: 'full', options: ['Internal', 'VIP', 'Outage', 'Onboarding', 'Hardware', 'Compliance'] },
+  { id: 'department', label: 'Department', kind: 'dropdown', system: true, width: 'full', options: ['Finance', 'HR', 'IT', 'Sales', 'Operations', 'Legal'] },
+  { id: 'location', label: 'Location', kind: 'dropdown', system: true, width: 'full', options: ['Ahmedabad HQ', 'Pune', 'Bengaluru', 'London', 'Remote'] },
+  { id: 'vendor', label: 'Vendor', kind: 'dropdown', width: 'full', options: ['Dell', 'Microsoft', 'Cisco', 'Lenovo', 'Zoho'] },
+  { id: 'due-by', label: 'Due By', kind: 'date', width: 'full' },
+  { id: 'affected-users', label: 'Affected Users', kind: 'number', width: 'full' },
   { id: 'attachments', label: 'Attachments', kind: 'attachment', width: 'full' },
 ];
 
@@ -168,6 +170,13 @@ export const operatorsFor = (k: FieldKind): Operator[] => {
   }
 };
 
+/** The product's words for an operator (Zeni, 10 Dec 2026, from the dev build): on a field you pick
+ *  options from, "is" / "is not" read "In" / "Not In". The stored value stays 'is' / 'is not', so
+ *  nothing that compares operators changes; only what is printed. */
+const CHOICE_KINDS: FieldKind[] = ['dropdown', 'multiselect', 'user', 'radio', 'dependent', 'api', 'dynamic'];
+export const opLabel = (op: string, kind?: FieldKind) =>
+  kind && CHOICE_KINDS.includes(kind) ? (op === 'is' ? 'In' : op === 'is not' ? 'Not In' : op) : op;
+
 /** Operators that stand on their own — no value to compare against. */
 export const NO_VALUE: Operator[] = ['is empty', 'is not empty', 'is checked', 'is not checked'];
 
@@ -188,18 +197,30 @@ export interface ConditionGroup {
   conditions: Condition[];
 }
 
-export type ActionType = 'Mandate' | 'Make optional' | 'Hide' | 'Show' | 'Disable' | 'Enable' | 'Set value' | 'Clear value';
+export type ActionType = 'Mandate' | 'Make optional' | 'Hide' | 'Show' | 'Disable' | 'Enable' | 'Set value' | 'Clear value'
+  /* The rest of the dev build's action list (Zeni, 10 Dec 2026). */
+  | 'Show options' | 'Hide options' | 'Run custom script' | 'Filter data';
 
-export const ACTION_TYPES: { value: ActionType; hint: string }[] = [
-  { value: 'Mandate', hint: 'The field must be filled before saving' },
-  { value: 'Make optional', hint: 'Lift a required rule' },
-  { value: 'Hide', hint: 'Remove the field from the form' },
-  { value: 'Show', hint: 'Bring a hidden field back' },
-  { value: 'Disable', hint: 'Show the field read-only' },
-  { value: 'Enable', hint: 'Make a read-only field editable' },
-  { value: 'Set value', hint: 'Fill the field with a value' },
-  { value: 'Clear value', hint: 'Empty the field' },
+/* The dev build's twelve actions, in its order and with its words (Zeni, 10 Dec 2026). `label` is what is
+   printed; `value` stays the stored word, so the seeds and the conflict engine are untouched. */
+export const ACTION_TYPES: { value: ActionType; label: string; hint: string }[] = [
+  { value: 'Show', label: 'Show', hint: 'Bring a hidden field back' },
+  { value: 'Hide', label: 'Hide', hint: 'Remove the field from the form' },
+  { value: 'Mandate', label: 'Mandate', hint: 'The field must be filled before saving' },
+  { value: 'Make optional', label: 'Non-Mandate', hint: 'Lift a required rule' },
+  { value: 'Enable', label: 'Enable', hint: 'Make a read-only field editable' },
+  { value: 'Disable', label: 'Disable', hint: 'Show the field read-only' },
+  { value: 'Set value', label: 'Set Value', hint: 'Fill the field with a value' },
+  { value: 'Clear value', label: 'Clear Value', hint: 'Empty the field' },
+  { value: 'Show options', label: 'Show Options', hint: 'Offer only these options in a dropdown' },
+  { value: 'Hide options', label: 'Hide Options', hint: 'Take these options out of a dropdown' },
+  { value: 'Run custom script', label: 'Run Custom Script', hint: 'Run your own script on the form' },
+  { value: 'Filter data', label: 'Filter Data', hint: 'Narrow the records a lookup field offers' },
 ];
+/** The word printed for an action type. */
+export const actionLabel = (t: string) => ACTION_TYPES.find((x) => x.value === t)?.label ?? t;
+/** Actions that act on ONE field and need a value: Set Value, Show / Hide Options, Filter Data. */
+export const SINGLE_FIELD_ACTIONS: string[] = ['Set value', 'Show options', 'Hide options', 'Filter data'];
 
 export interface RuleAction {
   id: string;

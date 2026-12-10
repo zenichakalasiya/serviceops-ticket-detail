@@ -347,7 +347,7 @@ function MatchBadge({ matched, total }: { matched: number; total: number }) {
   /* Plain text, no tile (Zeni, 9 Dec 2026). */
   return (
     <span className="text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">
-      {matched > 0 ? `${matched} of ${total} action${total === 1 ? '' : 's'} match` : `${total} other action${total === 1 ? '' : 's'}`}
+      {matched > 0 ? `${matched} of ${total} action${total === 1 ? '' : 's'} match` : 'No actions are matching'}
     </span>
   );
 }
@@ -632,7 +632,7 @@ export function SimilarRulesView({ similar, fields, draft, conditionLines, condi
                 <span className="block truncate text-[13px] font-semibold text-[color:var(--page-text-color,#1D2A3E)]">{s.rule.name}</span>
                 <span className="mt-1 flex items-center gap-1.5 text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">
                   <span className={'size-1.5 flex-shrink-0 rounded-full ' + (s.common.length ? 'bg-[color:var(--green-50,#12B76A)]' : 'bg-[color:var(--neutral-light,#98A2B3)]')} />
-                  {s.common.length ? `${s.common.length} of ${s.common.length + s.others.length} actions match` : `${s.others.length} other action${s.others.length === 1 ? '' : 's'}`}
+                  {s.common.length ? `${s.common.length} of ${s.common.length + s.others.length} actions match` : 'No actions are matching'}
                 </span>
               </button>
             ))}

@@ -1,9 +1,9 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { AlertTriangle, ArrowLeft, ArrowUpRight, Check, ChevronLeft, ChevronRight, Filter, LayoutList, ListChecks, Settings, ChevronsLeft, Copy, X as XIcon, ExternalLink, History, Images, Plus, RefreshCcw, Split, Trash2, Users, Workflow, FileText } from 'lucide-react';
+import { AlertTriangle, ArrowLeft, Loader2, ArrowUpRight, Check, ChevronLeft, ChevronRight, Filter, LayoutList, ListChecks, Settings, ChevronsLeft, Copy, X as XIcon, ExternalLink, History, Images, Plus, RefreshCcw, Split, Trash2, Users, Workflow, FileText } from 'lucide-react';
 import { toast } from 'sonner';
 import {
-  ACTION_TYPES, APPLIES_OPTIONS, EVENT_OPTIONS, EXECUTION_OPTIONS, NO_VALUE, PEOPLE,
-  blankAction, blankCondition, blankGroup, operatorsFor, uid,
+  ACTION_TYPES, SINGLE_FIELD_ACTIONS, APPLIES_OPTIONS, EVENT_OPTIONS, EXECUTION_OPTIONS, NO_VALUE, PEOPLE,
+  blankAction, blankCondition, blankGroup, operatorsFor, opLabel, uid,
 } from './formRuleData';
 import type { Condition, ConditionGroup, FormField, FormRule, RuleAction } from './formRuleData';
 import { ErrorText, FieldLabel, RuleSelect, StatusToggle, TagEditor, inputCls, rowInputCls } from './FormRuleControls';
@@ -183,7 +183,7 @@ function EmptyBlock({ title, text, cta, onClick, icon }: { title: string; text: 
   return (
     <div className="flex flex-col items-center gap-3.5 pt-1 text-center">
       <div className="flex flex-col items-center gap-0.5">
-        {icon && <span className="mb-2.5 flex size-10 items-center justify-center rounded bg-[color:var(--detail-pill-bg,#EEF2F6)] text-[color:var(--detail-text-muted,#7B8FA5)]">{icon}</span>}
+        {icon && <span className="mb-2.5 flex size-10 items-center justify-center rounded-full bg-[color:var(--detail-pill-bg,#EEF2F6)] text-[color:var(--detail-text-muted,#7B8FA5)]">{icon}</span>}
         <div className="text-[13px] font-semibold leading-[20px] text-[color:var(--detail-text,#364658)]">{title}</div>
         <p className="max-w-[240px] text-[12px] leading-[18px] text-[color:var(--detail-text-muted,#7B8FA5)]">{text}</p>
       </div>
@@ -203,14 +203,16 @@ function RowTools({ onCopy, onDelete, copyTitle, deleteTitle }: { onCopy: () => 
   );
 }
 
-/** "And ⌄" — the ONE place the join can be changed: a small bordered dropdown (And / Or), the product's
- *  field look. The rows under it only repeat the word as plain muted text (Zeni, 9 Dec 2026). */
-const JOIN_OPTIONS = [{ value: 'And', label: 'And' }, { value: 'Or', label: 'Or' }];
+/** "And ↻" — the ONE place the join can be changed, as the dev build draws it (Zeni, 10 Dec 2026): a small
+ *  bordered box with a refresh icon that switches And ⇄ Or on one click, no menu. The rows under it only
+ *  repeat the word as plain muted text. */
 function JoinToggle({ value, onChange }: { value: 'And' | 'Or'; onChange: (v: 'And' | 'Or') => void }) {
+  const next = value === 'And' ? 'Or' : 'And';
   return (
-    <div className="w-[68px]" title={`Joined with ${value}`}>
-      <RuleSelect compact value={[value]} options={JOIN_OPTIONS} menuWidth={96} onChange={([v]) => v && onChange(v as 'And' | 'Or')} />
-    </div>
+    <button type="button" onClick={() => onChange(next)} title={`Switch to ${next}`}
+      className="flex h-[30px] w-[68px] items-center justify-between rounded border border-[color:var(--field-border-color,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-2.5 text-[13px] text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)]">
+      {value}<RefreshCcw size={13} className="text-[color:var(--detail-text-muted,#7B8FA5)]" />
+    </button>
   );
 }
 
@@ -391,7 +393,9 @@ export function FormRuleEditor({ rule, rules, fields, onCancel, onSave, onOpenRu
 
   // ── validation ────────────────────────────────────────────────────────────
   const condIncomplete = (c: Condition) => !c.fieldId || !c.op || (!NO_VALUE.includes(c.op as never) && c.value.filter(Boolean).length === 0);
-  const actionIncomplete = (a: RuleAction) => !a.type || a.fieldIds.length === 0 || (a.type === 'Set value' && a.value.filter(Boolean).length === 0);
+  const actionIncomplete = (a: RuleAction) => !a.type
+    || (a.type === 'Run custom script' ? !a.value[0]?.trim() : a.fieldIds.length === 0)
+    || (SINGLE_FIELD_ACTIONS.includes(a.type) && a.value.filter(Boolean).length === 0);
   const errors = {
     name: !draft.name.trim() ? 'Give the rule a name' : '',
     applies: !draft.applies ? 'Choose who this rule applies to' : '',
@@ -433,6 +437,16 @@ export function FormRuleEditor({ rule, rules, fields, onCancel, onSave, onOpenRu
      complete action shows Conflicts, so the prototype can be walked through with any input. */
   const conflicts = useMemo(() => { const real = findConflicts(shape, rules, fields, selfIndex); return real.length ? real : demoConflicts(shape, rules, fields); }, [draft, rules, fields]); // eslint-disable-line react-hooks/exhaustive-deps
   const similar = useMemo(() => { const real = findSimilar(shape, rules, fields); return real.length ? real : demoSimilar(shape, rules, fields); }, [draft, rules, fields]); // eslint-disable-line react-hooks/exhaustive-deps
+  /* "Checking rules..." (dev build, Zeni 10 Dec 2026): each time what the rule check reads changes, the cards
+     area says it is checking for a moment before it shows what it found, so a result reads as freshly worked out. */
+  const checkKey = ready ? JSON.stringify([draft.event, draft.execution, draft.applies, draft.groups, draft.actions]) : '';
+  const [checking, setChecking] = useState(false);
+  useEffect(() => {
+    if (!checkKey) return;
+    setChecking(true);
+    const t = window.setTimeout(() => setChecking(false), 600);
+    return () => window.clearTimeout(t);
+  }, [checkKey]);
   useEffect(() => {
     if (!ready || relOpen) return;
     const fresh = conflicts.length && !introSeen.conflicts ? 'conflicts' : similar.length && !introSeen.similar ? 'similar' : null;
@@ -643,7 +657,7 @@ export function FormRuleEditor({ rule, rules, fields, onCancel, onSave, onOpenRu
   const appliesInWhen = ['A', 'V3', 'V4', 'B3', 'H1', 'H2', 'H3'].includes(version);
   const whenEl = (<>
             {/* WHEN */}
-            <Step icon={<History size={12} />} tone="var(--detail-accent,#3D8BD0)" badge="#E2EDF5" lead="When" rest="this rule should run and when it should execute">
+            <Step icon={<History size={12} />} tone="var(--blue-60,#3D8BD0)" badge="var(--blue-05,#E2EDF5)" lead="When" rest="this rule should run and when it should execute">
               <Panel>
                 <div className={appliesInWhen ? 'grid grid-cols-3 gap-4' : 'grid grid-cols-2 gap-4'}>
                   <div>
@@ -779,7 +793,7 @@ export function FormRuleEditor({ rule, rules, fields, onCancel, onSave, onOpenRu
                                             </div>
                                             <div className="w-[110px] flex-shrink-0">
                                               <RuleSelect compact value={c.op ? [c.op] : []} disabled={!f} placeholder="Operator" invalid={bad && !!f && !c.op}
-                                                options={(f ? operatorsFor(f.kind) : []).map((o) => ({ value: o, label: o }))}
+                                                options={(f ? operatorsFor(f.kind) : []).map((o) => ({ value: o, label: opLabel(o, f.kind) }))}
                                                 onChange={([v]) => patchCond(grp.id, c.id, { op: v as Condition['op'], value: NO_VALUE.includes(v as never) ? [] : c.value })} />
                                             </div>
                                             <div className="min-w-0 flex-1">
@@ -795,8 +809,8 @@ export function FormRuleEditor({ rule, rules, fields, onCancel, onSave, onOpenRu
                                     <div className="mt-0.5 flex items-center justify-between">
                                       <GhostAdd onClick={() => addCond(grp.id)}>Add Condition</GhostAdd>
                                       <div className="flex items-center gap-3 pr-1 text-[12px] opacity-0 transition-opacity focus-within:opacity-100 group-hover/cg:opacity-100">
-                                        <button type="button" onClick={() => duplicateGroup(grp.id)} className="text-[12px] text-[color:var(--detail-text-secondary,#5A6D84)] hover:text-[color:var(--detail-text,#364658)] hover:underline">Duplicate group</button>
-                                        <button type="button" onClick={() => setGroups((gs) => gs.filter((g) => g.id !== grp.id))} className="text-[12px] text-[color:var(--red-50,#F25C4E)] hover:underline">Remove group</button>
+                                        <button type="button" onClick={() => duplicateGroup(grp.id)} className="rounded px-1.5 py-0.5 text-[12px] text-[color:var(--detail-text-secondary,#5A6D84)] transition-colors hover:bg-[color:var(--dropdown-hover-background,#F1F4F8)]">Duplicate group</button>
+                                        <button type="button" onClick={() => setGroups((gs) => gs.filter((g) => g.id !== grp.id))} className="rounded px-1.5 py-0.5 text-[12px] text-[color:var(--red-50,#F25C4E)] transition-colors hover:bg-[color:var(--detail-tag-danger-bg,#FEF2F2)]">Remove group</button>
                                       </div>
                                     </div>
                                   </div>
@@ -825,7 +839,9 @@ export function FormRuleEditor({ rule, rules, fields, onCancel, onSave, onOpenRu
                       <div className="flex flex-col items-start gap-3 rounded-lg bg-[color:var(--page-background-color,#fff)] px-3 pb-1.5 pt-3">
                         {draft.actions.map((act) => {
                           const bad = tried && actionIncomplete(act);
-                          const single = act.type === 'Set value';
+                          const single = SINGLE_FIELD_ACTIONS.includes(act.type);
+                          const script = act.type === 'Run custom script';
+                          const optionAct = act.type === 'Show options' || act.type === 'Hide options';
                           const target = single ? fieldById(act.fieldIds[0]) : undefined;
                           const clashes = conflicts.filter((x) => x.actionId === act.id);
                           const lit = hoverAction === act.id || flashAction === act.id;
@@ -839,14 +855,19 @@ export function FormRuleEditor({ rule, rules, fields, onCancel, onSave, onOpenRu
                               <div className="flex min-w-0 flex-1 items-center gap-2">
                                 <div className="w-[120px] flex-shrink-0">
                                   <RuleSelect compact value={act.type ? [act.type] : []} placeholder="Action" invalid={bad && !act.type}
-                                    options={ACTION_TYPES.map((t) => ({ value: t.value, label: t.value, hint: t.hint }))} menuWidth={260}
-                                    onChange={([v]) => patchAction(act.id, { type: v as RuleAction['type'], fieldIds: v === 'Set value' ? act.fieldIds.slice(0, 1) : act.fieldIds, value: [] })} />
+                                    options={ACTION_TYPES.map((t) => ({ value: t.value, label: t.label, hint: t.hint }))} menuWidth={260}
+                                    onChange={([v]) => patchAction(act.id, { type: v as RuleAction['type'], fieldIds: v === 'Run custom script' ? [] : SINGLE_FIELD_ACTIONS.includes(v) ? act.fieldIds.slice(0, 1) : act.fieldIds, value: [] })} />
                                 </div>
+                                {script ? (
+                                  /* Run Custom Script acts on no field: the row is the script itself. */
+                                  <input value={act.value[0] ?? ''} onChange={(e) => patchAction(act.id, { value: [e.target.value] })} placeholder="Script name or code to run"
+                                    className={inputCls + ' h-8 min-w-0 flex-1 font-mono text-[12px]' + (bad && !act.value[0]?.trim() ? ' !border-[var(--red-50,#F25C4E)]' : '')} />
+                                ) : (
                                 <div className={(single ? 'w-[200px] flex-shrink-0' : 'min-w-0 flex-1')}>
                                   {single ? (
                                   <RuleSelect compact value={act.fieldIds} searchable invalid={bad && act.fieldIds.length === 0}
-                                    placeholder="Field to set"
-                                    options={fields.filter((f) => f.kind !== 'attachment').map((f) => ({ value: f.id, label: f.label, group: f.system ? 'System fields' : 'Custom fields' }))}
+                                    placeholder={act.type === 'Set value' ? 'Field to set' : 'Field'}
+                                    options={fields.filter((f) => (optionAct ? !!f.options?.length : act.type === 'Filter data' ? (f.kind === 'user' || !!f.options?.length) : f.kind !== 'attachment')).map((f) => ({ value: f.id, label: f.label, group: f.system ? 'System fields' : 'Custom fields' }))}
                                     onChange={(v) => patchAction(act.id, { fieldIds: v, value: [] })} />
                                   ) : (
                                   /* Several fields: the dropdown that expands into "Select fields" (Zeni, 12 Oct 2026). */
@@ -855,9 +876,10 @@ export function FormRuleEditor({ rule, rules, fields, onCancel, onSave, onOpenRu
                                     onChange={(v) => patchAction(act.id, { fieldIds: v })} />
                                   )}
                                 </div>
+                                )}
                                 {single && (
                                   <div className="min-w-0 flex-1">
-                                    {valueControl(target, act.value, (value) => patchAction(act.id, { value }), bad && act.value.filter(Boolean).length === 0, 'Value to set')}
+                                    {valueControl(optionAct && target ? { ...target, kind: 'multiselect' } : target, act.value, (value) => patchAction(act.id, { value }), bad && act.value.filter(Boolean).length === 0, optionAct ? 'Options' : act.type === 'Filter data' ? 'Filter value' : 'Value to set')}
                                   </div>
                                 )}
                               </div>
@@ -1072,7 +1094,9 @@ export function FormRuleEditor({ rule, rules, fields, onCancel, onSave, onOpenRu
       <div className="min-h-0 flex-1 overflow-y-auto">{builder}</div>
       <div className="flex-shrink-0" style={{ width: v3W }}>
         <FormRuleHelpCard look={FINAL_HELP_LOOK ?? helpLook} onWatch={watchGuide} watchOnTop={release === 'v2'}
-          ruleCheck={(compact) => ready && (conflicts.length > 0 || similar.length > 0)
+          ruleCheck={(compact) => checking && ready
+            ? <div className="flex items-center gap-2 py-3 text-[13px] text-[color:var(--detail-text-muted,#7B8FA5)]"><Loader2 size={15} className="animate-spin" /> Checking rules...</div>
+            : ready && (conflicts.length > 0 || similar.length > 0)
             ? <RelatedSummaryCards onlyFound arrowAlways attention compact={compact} intro={intro} onInfo={setIntro} onCloseIntro={closeIntro} introSide="below" ready={ready} conflicts={conflicts} similar={similar} onOpenConflicts={() => setRelOpen('conflicts')} onOpenSimilar={() => setRelOpen('similar')} />
             : release === 'v2' ? null : <RuleCheckEmpty compact={compact} />} />
       </div>

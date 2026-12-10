@@ -13,7 +13,7 @@
  * A SIMILAR rule already uses this rule's trigger and conditions — its actions may differ. It is
  * where the admin should add an action instead of creating a near-duplicate rule. */
 
-import { NO_VALUE } from './formRuleData';
+import { NO_VALUE, opLabel } from './formRuleData';
 import type { Condition, ConditionGroup, FormField, FormRule, RuleAction, RuleApplies, RuleEvent, RuleExecution } from './formRuleData';
 
 export type ConflictKind = 'Opposite' | 'Override' | 'Blocking';
@@ -77,6 +77,10 @@ export const actionText = (type: RuleAction['type'], field: string, value?: stri
     case 'Enable': return `Makes ${field} editable`;
     case 'Set value': return `Sets ${field} → ${value || '…'}`;
     case 'Clear value': return `Clears ${field}`;
+    case 'Show options': return `Shows only ${value || '…'} in ${field}`;
+    case 'Hide options': return `Hides ${value || '…'} in ${field}`;
+    case 'Run custom script': return 'Runs a custom script';
+    case 'Filter data': return `Filters ${field} by ${value || '…'}`;
     default: return field;
   }
 };
@@ -84,10 +88,11 @@ export const actionText = (type: RuleAction['type'], field: string, value?: stri
 export const conditionText = (c: Condition, fields: FormField[]) => {
   const f = label(fields, c.fieldId);
   if (!c.op) return f;
-  if (NO_VALUE.includes(c.op as never)) return `${f} ${c.op}`;
+  const op = opLabel(c.op, fields.find((x) => x.id === c.fieldId)?.kind);
+  if (NO_VALUE.includes(c.op as never)) return `${f} ${op}`;
   const v = c.value.filter(Boolean);
   const list = v.length > 2 ? `${v.slice(0, 2).join(', ')} +${v.length - 2}` : v.join(' or ');
-  return `${f} ${c.op} ${list}`;
+  return `${f} ${op} ${list}`;
 };
 
 // ── scope ───────────────────────────────────────────────────────────────────
@@ -145,6 +150,7 @@ export const effectsOf = (r: RuleShape, fields: FormField[]): Effect[] =>
       Mandate: ['req', true], 'Make optional': ['req', false], Hide: ['vis', false], Show: ['vis', true],
       Disable: ['edit', false], Enable: ['edit', true], 'Set value': ['val', a.value.filter(Boolean).join(', ')], 'Clear value': ['val', ''],
     };
+    if (!map[a.type]) return []; // option, script and filter actions change no field's state the engine compares
     const [dim, v] = map[a.type];
     return a.fieldIds.map((fieldId) => ({ fieldId, dim, v, action: a, text: actionText(a.type, label(fields, fieldId), a.value.filter(Boolean).join(', ')) }));
   });

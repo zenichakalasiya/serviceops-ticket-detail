@@ -206,6 +206,16 @@ export function AdminFormBuilder({ fields, onFields, rules = NO_RULES, onCreateR
         <div className="mb-3 flex items-baseline gap-2">
           <h2 className="text-[15px] font-semibold text-[color:var(--page-text-color,#1D2A3E)]">{title}</h2>
           <span className="text-[12px] text-[color:var(--detail-text-faint,#98A2B3)]">{fields.length} fields</span>
+          {/* Form settings, as the dev build has it (Zeni, 10 Dec 2026). No settings screen is drawn yet. */}
+          <Tooltip>
+            <TooltipTrigger asChild>
+              <button type="button" aria-label="Form settings" onClick={() => toast('Form settings are not designed yet')}
+                className="ml-auto flex size-8 items-center justify-center rounded border border-[color:var(--default-button-border,#DFE5ED)] text-[color:var(--detail-text-muted,#7B8FA5)] transition-colors hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)] hover:text-[color:var(--detail-text,#364658)]">
+                <Settings size={15} />
+              </button>
+            </TooltipTrigger>
+            <TooltipContent>Form settings</TooltipContent>
+          </Tooltip>
         </div>
 
         {fields.length === 0 ? (

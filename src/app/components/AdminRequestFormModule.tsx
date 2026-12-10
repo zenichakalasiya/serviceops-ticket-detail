@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { AlertTriangle, Copy, ExternalLink, Filter, GripVertical, Images, Loader2, Pencil, Plus, Search, Trash2, X } from 'lucide-react';
+import { AlertTriangle, Check, Copy, ExternalLink, Filter, GripVertical, Images, Loader2, Pencil, Plus, Search, Trash2, X } from 'lucide-react';
 import { toast } from 'sonner';
 import { Tooltip, TooltipContent, TooltipTrigger } from './ui/tooltip';
 import { DEFAULT_FORM_FIELDS, EVENT_OPTIONS, SEED_RULES, holdsValue, uid } from './formRuleData';
@@ -9,7 +9,6 @@ import { ToggleSwitch } from './FormRuleControls';
 import { FormRuleEditor } from './FormRuleEditor';
 import { AdminFormBuilder } from './AdminFormBuilder';
 import { FormStudio } from './FormStudio';
-import { REQUEST_SECTIONS } from './formStudioData';
 import { conflictCount } from './formRuleEngine';
 import { AdminFormRuleMatrix } from './AdminFormRuleMatrix';
 import { FormRuleIllustrations } from './FormRuleIllustrations';
@@ -97,6 +96,27 @@ function FilterPopover({ anchor, filters, onChange, onClose }: {
   );
 }
 
+/** The V2 listing's All / Enabled / Disabled menu (dev build, Zeni 10 Dec 2026). */
+function StatusMenu({ anchor, value, onPick, onClose }: { anchor: HTMLElement; value: string; onPick: (v: 'All' | 'Enabled' | 'Disabled') => void; onClose: () => void }) {
+  const r = anchor.getBoundingClientRect();
+  useEffect(() => {
+    const down = (e: MouseEvent) => { if (!(e.target as HTMLElement).closest('[data-status-menu]') && !anchor.contains(e.target as Node)) onClose(); };
+    const key = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose(); };
+    document.addEventListener('mousedown', down); document.addEventListener('keydown', key);
+    return () => { document.removeEventListener('mousedown', down); document.removeEventListener('keydown', key); };
+  }, [anchor, onClose]);
+  return createPortal(
+    <div data-status-menu style={{ position: 'fixed', top: r.bottom + 4, left: r.left }} className="z-[10060] w-[160px] rounded-lg border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--dropdown-background,#fff)] py-1 shadow-lg">
+      {(['All', 'Enabled', 'Disabled'] as const).map((o) => (
+        <button key={o} type="button" onClick={() => onPick(o)} className="flex h-8 w-full items-center justify-between px-3 text-left text-[13px] text-[color:var(--detail-text,#364658)] hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)]">
+          {o}{value === o && <Check size={14} className="text-[color:var(--detail-accent,#3D8BD0)]" />}
+        </button>
+      ))}
+    </div>,
+    document.body,
+  );
+}
+
 export function AdminRequestFormModule({ tab, onTab, onEditor, openRuleId }: {
   /** Open this rule's editor on arrival, on the Build step — a deep link from another tab. */
   openRuleId?: string;
@@ -105,9 +125,10 @@ export function AdminRequestFormModule({ tab, onTab, onEditor, openRuleId }: {
   /** The editor takes the whole pane, so the admin sidebar stands down while it is open. */
   onEditor?: (open: boolean) => void;
 }) {
-  /* The request form opens with its sections (Form Studio, 2 Nov 2026). Sections hold no value, so the
-     rule editor and the matrix only ever see fields.filter(holdsValue). */
-  const [fields, setFields] = useState<FormField[]>(() => DEFAULT_FORM_FIELDS.flatMap((f) => [...REQUEST_SECTIONS.filter((x) => x.before === f.id).map((x) => x.field), f]));
+  /* The request form opens as the product ships it (Zeni, 10 Dec 2026, matched to the dev build): every
+     field full width, one per row, and NO opening sections; REQUEST_SECTIONS is no longer injected. Sections
+     an admin adds still hold no value, so the rule editor and the matrix only ever see fields.filter(holdsValue). */
+  const [fields, setFields] = useState<FormField[]>(() => DEFAULT_FORM_FIELDS);
   const [rules, setRules] = useState<FormRule[]>(SEED_RULES);
   const builderUi = useFormStudioUi();
   /** Builder V2 puts its Build / Preview / Save draft / Publish here, beside the page heading. */
@@ -174,8 +195,15 @@ export function AdminRequestFormModule({ tab, onTab, onEditor, openRuleId }: {
       setConflictCheck('done'); setPage(1);
     }, 700);
   };
-  const shortlist = release === 'v2' && conflictCheck === 'done';
-  const showTags = release === 'v1' || shortlist;
+  /* Check conflicts TAGS the rules in place, in the full list (Zeni, 10 Dec 2026, from the dev build); it no
+     longer shortlists them. The chip keeps the count and its X takes the tags away again. */
+  const checked = release === 'v2' && conflictCheck === 'done';
+  const shortlist = false;
+  const showTags = release === 'v1' || checked;
+  /** Rows ticked in the checkbox column (the dev build has one). No bulk action is drawn yet. */
+  const [picked, setPicked] = useState<Set<string>>(new Set());
+  const [statusOpen, setStatusOpen] = useState(false);
+  const statusBtn = useRef<HTMLButtonElement>(null);
 
   const filterCount = Object.values(filters).reduce((n, v) => n + v.length, 0);
   const q = search.trim().toLowerCase();
@@ -187,6 +215,7 @@ export function AdminRequestFormModule({ tab, onTab, onEditor, openRuleId }: {
     && (!filters.status.length || filters.status.includes(r.enabled ? 'Enabled' : 'Disabled'))
     && (!shortlist || conflictCount(r, rules, fields) > 0));
   const narrowed = !!q || filterCount > 0 || shortlist;
+  const nWithConflicts = checked ? rules.filter((r) => conflictCount(r, rules, fields) > 0).length : 0;
   const totalPages = Math.ceil(rows.length / perPage) || 1;
   /* No pagination on the Form Rules listing (Zeni, 2 Dec 2026): order IS run order, so every rule shows. */
   const pageRows = rows;
@@ -307,12 +336,20 @@ export function AdminRequestFormModule({ tab, onTab, onEditor, openRuleId }: {
           <div className="mb-3 flex flex-wrap items-center gap-3">
             <div className="relative w-[280px]">
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-[color:var(--detail-text-faint,#9ca3af)]" size={15} />
-              <input value={search} onChange={(e) => { setSearch(e.target.value); setPage(1); }} placeholder="Search" className={inputCls} />
+              <input value={search} onChange={(e) => { setSearch(e.target.value); setPage(1); }} placeholder="Select field to search..." className={inputCls} />
               {search && (
                 <button type="button" onClick={() => { setSearch(''); setPage(1); }} className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[color:var(--detail-text-faint,#9ca3af)] hover:text-[color:var(--detail-text,#364658)]"><X size={15} /></button>
               )}
             </div>
-            {/* V2 has no All / filter button (Zeni, 26 Oct 2026). */}
+            {/* V2: an All / Enabled / Disabled filter, as the dev build has it (Zeni, 10 Dec 2026). */}
+            {release === 'v2' && <button ref={statusBtn} type="button" onClick={() => setStatusOpen((o) => !o)}
+              className={`inline-flex h-9 items-center gap-1.5 rounded border px-3 text-[13px] transition-colors ${filters.status.length ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--detail-pill-bg,#EBF5FF)] font-medium text-[color:var(--detail-accent,#3D8BD0)]' : 'border-[color:var(--default-button-border,#d1d5db)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--default-button-text,#364658)] hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)]'}`}>
+              {filters.status[0] ?? 'All'} <Filter size={13} />
+            </button>}
+            {statusOpen && statusBtn.current && (
+              <StatusMenu anchor={statusBtn.current} value={filters.status[0] ?? 'All'} onClose={() => setStatusOpen(false)}
+                onPick={(v) => { setFilters({ ...NO_FILTERS, status: v === 'All' ? [] : [v] }); setStatusOpen(false); }} />
+            )}
             {release === 'v1' && <button
               ref={filterBtn}
               type="button"
@@ -325,17 +362,17 @@ export function AdminRequestFormModule({ tab, onTab, onEditor, openRuleId }: {
               <button type="button" onClick={() => setFilters(NO_FILTERS)} className="text-[13px] font-medium text-[color:var(--detail-text-secondary,#64748B)] hover:text-[color:var(--detail-text,#364658)]">Clear</button>
             )}
             {/* V2: the conflicts control sits on the RIGHT, beside Create (Zeni, 27 Oct 2026). */}
-            {release === 'v2' && <div className="ml-auto">{shortlist ? (
-              <span className="inline-flex h-9 items-center gap-2 rounded border border-[color:var(--red-20,#FECACA)] bg-[color:var(--detail-tag-danger-bg,#FEF2F2)] pl-3 pr-1.5 text-[13px] font-medium text-[color:var(--detail-tag-danger-text,#DC2626)]">
-                <AlertTriangle size={14} /> {rows.length} rule{rows.length === 1 ? '' : 's'} with conflicts
-                <button type="button" onClick={() => { setConflictCheck('idle'); setPage(1); }} title="Show all rules" aria-label="Show all rules"
+            {release === 'v2' && <div className="ml-auto">{checked ? (
+              <span className="inline-flex h-9 items-center gap-2 rounded border border-[color:var(--request-form-red-border,var(--red-20,#FECACA))] bg-[color:var(--detail-tag-danger-bg,#FEF2F2)] pl-3 pr-1.5 text-[13px] font-medium text-[color:var(--detail-tag-danger-text,#DC2626)]">
+                <AlertTriangle size={14} /> {nWithConflicts} rule{nWithConflicts === 1 ? '' : 's'} with conflicts
+                <button type="button" onClick={() => { setConflictCheck('idle'); setPage(1); }} title="Hide the conflict tags" aria-label="Hide the conflict tags"
                   className="flex size-6 items-center justify-center rounded text-[color:var(--detail-tag-danger-text,#DC2626)] transition-colors hover:bg-[color:var(--detail-tag-danger-bg,#FEE2E2)]"><X size={14} /></button>
               </span>
             ) : (
               /* Noticeable but calm (Zeni, 26 Oct 2026 — the filled badge + pulsing dot read as critical): a white
                  button with a soft red border, a bare red warning icon and red text; a faint red tint on hover. */
               <button type="button" onClick={runConflictCheck} disabled={conflictCheck === 'loading'}
-                className="inline-flex h-9 items-center gap-1.5 rounded border border-[color:var(--red-20,#F5C2C2)] bg-[color:var(--page-background-color,#fff)] px-3 text-[13px] font-medium transition-colors hover:border-[color:var(--red-30,#EFA3A3)] hover:bg-[color:var(--detail-tag-danger-bg,#FEF6F6)] disabled:cursor-wait disabled:opacity-80">
+                className="inline-flex h-9 items-center gap-1.5 rounded border border-[color:var(--request-form-red-border,var(--red-20,#F5C2C2))] bg-[color:var(--page-background-color,#fff)] px-3 text-[13px] font-medium transition-colors hover:border-[color:var(--request-form-red-border-strong,var(--red-30,#EFA3A3))] hover:bg-[color:var(--detail-tag-danger-bg,#FEF6F6)] disabled:cursor-wait disabled:opacity-80">
                 {conflictCheck === 'loading' ? <Loader2 size={14} className="animate-spin text-[color:var(--detail-tag-danger-text,#DC2626)]" /> : <AlertTriangle size={14} className="text-[color:var(--detail-tag-danger-text,#DC2626)]" />}
                 <span className="text-[color:var(--detail-tag-danger-text,#B42318)]">{conflictCheck === 'loading' ? 'Checking conflicts…' : 'Check conflicts'}</span>
               </button>
@@ -351,14 +388,17 @@ export function AdminRequestFormModule({ tab, onTab, onEditor, openRuleId }: {
             <table className="w-full min-w-[1040px] leading-5">
               <thead className="border-b border-[color:var(--detail-border,#e5e7eb)]">
                 <tr>
-                  {['Rule Name', 'Execution', 'Applies to', 'Event', 'Created Date', 'Enabled', 'Actions'].map((h) => (
+                  <th className="w-10 py-2.5 pl-4 pr-0"><input type="checkbox" aria-label="Select all rules" className="size-[14px] align-middle"
+                    checked={pageRows.length > 0 && pageRows.every((r) => picked.has(r.id))}
+                    onChange={(e) => setPicked(e.target.checked ? new Set(pageRows.map((r) => r.id)) : new Set())} /></th>
+                  {['Name', 'Rule Execution On', 'Rule Applicable For', 'Rule Event', 'Created Date', 'Enabled', 'Actions'].map((h) => (
                     <th key={h} className="whitespace-nowrap px-4 py-2.5 text-left text-[12px] font-semibold tracking-wider text-[color:var(--detail-text,#364658)]">{h}</th>
                   ))}
                 </tr>
               </thead>
               <tbody className="divide-y divide-[color:var(--detail-border,#e5e7eb)] bg-[color:var(--page-background-color,#fff)]">
                 {pageRows.length === 0 ? (
-                  <tr><td colSpan={8} className="px-4 py-12 text-center text-[13px] text-[color:var(--detail-text-faint,#9CA3AF)]">
+                  <tr><td colSpan={9} className="px-4 py-12 text-center text-[13px] text-[color:var(--detail-text-faint,#9CA3AF)]">
                     {rules.length === 0 ? 'No form rules yet — create one to start shaping the request form.' : shortlist ? 'No rules with conflicts match your search or filters.' : 'No rules match your search or filters.'}
                   </td></tr>
                 ) : pageRows.map((r) => {
@@ -375,7 +415,9 @@ export function AdminRequestFormModule({ tab, onTab, onEditor, openRuleId }: {
                       onDragEnd={() => { setDragId(null); setOverId(null); }}
                       className={`group transition-colors hover:bg-[color:var(--dropdown-hover-background,#f9fafb)] ${dragId === r.id ? 'opacity-40' : ''} ${overId === r.id && dragId !== r.id ? 'shadow-[inset_0_2px_0_var(--detail-accent,#3D8BD0)]' : ''}`}
                     >
-                      <td className="relative px-4 py-4">
+                      <td className="py-4 pl-4 pr-0 align-top"><input type="checkbox" aria-label={`Select ${r.name}`} className="mt-[5px] size-[14px]"
+                        checked={picked.has(r.id)} onChange={(e) => setPicked((p) => { const n = new Set(p); if (e.target.checked) n.add(r.id); else n.delete(r.id); return n; })} /></td>
+                      <td className="relative w-[340px] px-4 py-4">
                         <Tooltip>
                           <TooltipTrigger asChild>
                             <span className="absolute left-0 top-1/2 flex -translate-y-1/2">
@@ -390,14 +432,16 @@ export function AdminRequestFormModule({ tab, onTab, onEditor, openRuleId }: {
                           </TooltipTrigger>
                           <TooltipContent>{narrowed ? (shortlist ? 'Show all rules to change the execution order' : 'Clear the search and filters to change the execution order') : 'Drag to change the execution order'}</TooltipContent>
                         </Tooltip>
-                        <div className="flex items-center gap-2">
-                          <button type="button" onClick={() => setEditing(r.id)} className="max-w-[220px] truncate text-left text-[13px] font-medium text-[color:var(--detail-text,#364658)] hover:text-[color:var(--detail-accent,#3D8BD0)]" title={r.name}>
+                        {/* The name WRAPS (dev build, Zeni 10 Dec 2026) on a roomier line so two lines breathe, and the conflict
+                            tag follows the last word rather than holding a slot of its own. */}
+                        <div className="text-[13px] leading-6">
+                          <span role="button" tabIndex={0} onClick={() => setEditing(r.id)} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setEditing(r.id); } }} className="cursor-pointer text-left text-[13px] leading-6 font-medium text-[color:var(--detail-text,#364658)] hover:text-[color:var(--detail-accent,#3D8BD0)]">
                             <span className="mr-1 tabular-nums text-[color:var(--detail-text-muted,#7B8FA5)]">{order}.</span>{r.name}
-                          </button>
+                          </span>
                           {showTags && nConflicts > 0 && (
                             <Tooltip>
                               <TooltipTrigger asChild>
-                                <span className="flex-shrink-0 cursor-help rounded-sm bg-[color:var(--detail-tag-danger-bg,#FEF2F2)] px-1.5 py-px text-[11px] leading-4 font-medium text-[color:var(--detail-tag-danger-text,#DC2626)]">{nConflicts} conflict{nConflicts > 1 ? 's' : ''}</span>
+                                <span className="ml-2 inline-block cursor-help whitespace-nowrap rounded-sm bg-[color:var(--detail-tag-danger-bg,#FEF2F2)] px-1.5 py-px text-[11px] leading-4 font-medium text-[color:var(--detail-tag-danger-text,#DC2626)]">{nConflicts} conflict{nConflicts > 1 ? 's' : ''}</span>
                               </TooltipTrigger>
                               <TooltipContent>Acts on the same fields as other rules in a different way</TooltipContent>
                             </Tooltip>

@@ -20,9 +20,11 @@ const DIMS: { dim: Dim; label: string; opts: { type: ActionType | null; text: st
 ];
 const DIM_OF: Record<ActionType, Dim> = {
   Mandate: 'req', 'Make optional': 'req', Hide: 'vis', Show: 'vis', Disable: 'edit', Enable: 'edit', 'Set value': 'val', 'Clear value': 'val',
+  'Show options': 'val', 'Hide options': 'val', 'Run custom script': 'val', 'Filter data': 'val',
 };
 const CHIP: Record<ActionType, string> = {
   Mandate: 'Mandatory', 'Make optional': 'Optional', Hide: 'Hidden', Show: 'Shown', Disable: 'Read-only', Enable: 'Editable', 'Set value': 'Set', 'Clear value': 'Cleared',
+  'Show options': 'Options', 'Hide options': 'Options', 'Run custom script': 'Script', 'Filter data': 'Filtered',
 };
 
 export function FormRuleFieldView({
@@ -84,7 +86,7 @@ export function FormRuleFieldView({
             <span className="flex flex-shrink-0 items-center rounded-full bg-[color:var(--detail-tag-success-bg,#F3F9EC)] p-1 text-[color:var(--lime-50,#89C540)]"><MousePointerClick size={14} /></span>
             <div className="flex min-w-0 flex-1 flex-col gap-2.5 py-0.5">
               <h2 className="text-[13px] font-medium text-[color:var(--detail-text-muted,#7B8FA5)]"><span className="text-[color:var(--lime-50,#89C540)]">Then</span> click a field on the form to choose what this rule does to it</h2>
-              <div className={`relative rounded-lg bg-[color:var(--detail-surface,#F9FAFB)] p-4 ${actionsError ? 'ring-1 ring-[color:var(--red-30,#FCA5A5)]' : ''}`}>
+              <div className={`relative rounded-lg bg-[color:var(--detail-surface,#F9FAFB)] p-4 ${actionsError ? 'ring-1 ring-[color:var(--form-rule-red-border-strong,var(--red-30,#FCA5A5))]' : ''}`}>
                 {!ready && (
                   <div className="absolute inset-0 z-10 flex items-center justify-center rounded-lg bg-[color:var(--page-background-color,#fff)]/70 text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)] backdrop-blur-[1px]">
                     Choose when the rule runs first — then pick fields here.
@@ -103,7 +105,7 @@ export function FormRuleFieldView({
                         key={f.id}
                         type="button"
                         onClick={() => setSelected(on ? null : f.id)}
-                        className={`group flex flex-col gap-1.5 rounded-lg border bg-[color:var(--page-background-color,#fff)] p-2.5 text-left transition-all ${f.width === 'full' ? 'col-span-2' : ''} ${on ? 'border-[color:var(--detail-accent,#3D8BD0)] ring-1 ring-[color:var(--detail-accent,#3D8BD0)]' : clashes.length ? 'border-[color:var(--red-30,#FCA5A5)]' : 'border-[color:var(--default-button-border,#E5E7EB)] hover:border-[color:var(--default-button-border,#CBD5E1)]'}`}
+                        className={`group flex flex-col gap-1.5 rounded-lg border bg-[color:var(--page-background-color,#fff)] p-2.5 text-left transition-all ${f.width === 'full' ? 'col-span-2' : ''} ${on ? 'border-[color:var(--detail-accent,#3D8BD0)] ring-1 ring-[color:var(--detail-accent,#3D8BD0)]' : clashes.length ? 'border-[color:var(--form-rule-red-border-strong,var(--red-30,#FCA5A5))]' : 'border-[color:var(--default-button-border,#E5E7EB)] hover:border-[color:var(--default-button-border,#CBD5E1)]'}`}
                       >
                         <div className="flex items-center gap-1.5">
                           <span className={`truncate text-[12px] font-medium ${hidden ? 'text-[color:var(--detail-text-faint,#98A2B3)] line-through' : 'text-[color:var(--detail-text,#364658)]'}`}>{f.label}</span>
