@@ -33,7 +33,6 @@ review page listing only the bugs still left on dev.
   - And ↻ one-click join toggle
   - light-bg hover on Duplicate / Remove group
   - round empty-state icon tiles
-  - "No actions are matching"
   - square play tile on the Watch video card
   - smaller chevrons in the guide video
 - **Similar rules, no-match case:** every list keeps one rule whose actions match none of yours (last rule with actions, when there are 2+). Copy: list line "Same trigger, different actions"; Actions header "None match yours"; box "It runs at the same moment as your rule but does something else. Add your actions here if both should happen together."
