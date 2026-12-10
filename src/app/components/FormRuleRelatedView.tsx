@@ -640,11 +640,6 @@ export function SimilarRulesView({ similar, fields, draft, conditionLines, condi
         </div>
         <div className="min-h-0 min-w-0 flex-1 overflow-y-auto pr-1">{detail}</div>
       </div>
-      {/* The advice stays put at the foot while the rules scroll. */}
-      <div className="flex flex-shrink-0 items-start gap-2 border-t border-[color:var(--detail-border-soft,#EEF2F6)] bg-[color:var(--detail-pill-bg,#EFF6FD)] px-4 py-2.5 text-[12px] leading-[1.55] text-[color:var(--detail-accent,#1D3A5C)]">
-        <Info size={14} className="mt-0.5 flex-shrink-0 text-[color:var(--detail-accent,#3D8BD0)]" />
-        <span>Instead of creating another rule, you can <b className="font-semibold">add your actions to one of these</b> — one rule doing the whole job is easier to find and maintain than two that overlap.</span>
-      </div>
     </div>
   );
 }
