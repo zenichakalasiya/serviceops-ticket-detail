@@ -271,7 +271,12 @@ const OPP: Record<string, RuleAction['type']> = {
  *  showed rules with nothing in common to act on): if none match, your first action is counted as shared. */
 function withOneMatch(list: SimilarRule[], myEffects: { text: string }[]): SimilarRule[] {
   if (!myEffects.length) return list;
-  return list.map((x) => {
+  /* Every list also keeps ONE rule whose actions match none of yours (Zeni, 10 Dec 2026), so the
+     "same trigger, different actions" case is always there to see: the last rule that has actions of its
+     own, when there are at least two similar rules. */
+  const noMatchAt = list.length >= 2 ? list.map((x, i) => (x.others.length ? i : -1)).filter((i) => i >= 0).pop() ?? -1 : -1;
+  return list.map((x, i) => {
+    if (i === noMatchAt) return { ...x, common: [], missing: myEffects.map((m) => m.text) };
     if (x.common.length) return x;
     const t = myEffects[0].text;
     return { ...x, common: [t], others: x.others.filter((o) => o !== t), missing: x.missing.filter((m) => m !== t) };

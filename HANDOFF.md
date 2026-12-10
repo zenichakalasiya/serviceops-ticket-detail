@@ -1,4 +1,4 @@
-# Handoff — 2026-12-10 16:20
+# Handoff — 2026-12-10 16:45
 
 ## Read first
 `CLAUDE.md` › Key context › **"Request Form matched to the DEV BUILD (10 Dec 2026)"** (just above "Parked features") —
@@ -36,6 +36,7 @@ review page listing only the bugs still left on dev.
   - "No actions are matching"
   - square play tile on the Watch video card
   - smaller chevrons in the guide video
+- **Similar rules, no-match case:** every list keeps one rule whose actions match none of yours (last rule with actions, when there are 2+). Copy: list line "Same trigger, different actions"; Actions header "None match yours"; box "It runs at the same moment as your rule but does something else. Add your actions here if both should happen together."
 - **Review page** (private): https://claude.ai/artifact/FREQ8WuH8ESYGR6MUyRE8V. It lists only dev's 4 remaining bugs:
   - field menu opens upward and is clipped
   - Cancel loses unsaved changes without asking

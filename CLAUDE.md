@@ -3004,7 +3004,7 @@ A high-fidelity UI prototype of the Motadata ServiceOps ITSM product — list pa
   `span role="button"` — a `<button>` cannot be inline), Check conflicts TAGS rows in place (no shortlist; chip ✕ hides
   the tags). **Editor:** When step blue (`--blue-60`), "Checking rules..." for 600 ms whenever the rule changes (V3),
   join = dev's "And ↻" box that switches on one click (`JoinToggle`), Duplicate / Remove group hover = light bg (no
-  underline), empty-state icon tiles round, similar rule with no match reads "No actions are matching", Watch video play
+  underline), empty-state icon tiles round, every Similar rules list keeps ONE rule with no matching action (`withOneMatch` in formRuleEngine: the last rule that has actions of its own, when there are 2+), worded "Same trigger, different actions" in the list, "None match yours" beside Actions, and a one-line why + what to do in the box, Watch video play
   tile is a 4px square, guide-video select chevrons smaller. Review page of what is LEFT for dev (4 bugs):
   https://claude.ai/artifact/FREQ8WuH8ESYGR6MUyRE8V (private).
 
