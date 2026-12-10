@@ -632,7 +632,7 @@ export function SimilarRulesView({ similar, fields, draft, conditionLines, condi
                 <span className="block truncate text-[13px] font-semibold text-[color:var(--page-text-color,#1D2A3E)]">{s.rule.name}</span>
                 <span className="mt-1 flex items-center gap-1.5 text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">
                   <span className={'size-1.5 flex-shrink-0 rounded-full ' + (s.common.length ? 'bg-[color:var(--green-50,#12B76A)]' : 'bg-[color:var(--neutral-light,#98A2B3)]')} />
-                  {s.common.length ? `${s.common.length} of ${s.common.length + s.others.length} actions match` : 'Same trigger, different actions'}
+                  {s.common.length ? `${s.common.length} action${s.common.length === 1 ? ' matches' : 's match'}` : 'Same trigger, different actions'}
                 </span>
               </button>
             ))}
