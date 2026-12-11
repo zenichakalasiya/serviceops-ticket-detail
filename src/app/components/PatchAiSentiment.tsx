@@ -1,5 +1,5 @@
 import { useLayoutEffect, useRef, useState } from 'react';
-import { ChevronDown, ChevronUp, RotateCw} from 'lucide-react';
+import { ChevronDown, ChevronUp, ExternalLink, RotateCw} from 'lucide-react';
 import { toast } from 'sonner';
 
 /* AI Sentiment Analysis — Patch Overview. What admins across the web are saying about this patch:
@@ -103,9 +103,16 @@ export function PatchAiSentiment() {
             Admins report broad VPN breakage after installing this cumulative update, and several threads describe an unresponsive Start menu after the first restart. Most recommend holding the rollout until the out-of-band fix is approved.
           </p>
 
-          <h4 className="mb-2 text-[11px] font-semibold text-[color:var(--detail-text-muted,#7B8FA5)]">
-            KNOWN ISSUES ({ISSUES.length}) <span className="font-normal">· sorted by mentions · {withWorkaround} with workaround</span>
-          </h4>
+          {/* Microsoft's own known-issues page: dotted underline in the heading's colour at rest; blue text, icon and solid underline on hover. */}
+          <a
+            href="https://learn.microsoft.com/en-us/windows/release-health/status-windows-11-23h2"
+            target="_blank"
+            rel="noreferrer"
+            className="group mb-2 inline-flex items-center gap-1 text-[11px] font-semibold text-[color:var(--detail-text-muted,#7B8FA5)] underline decoration-dotted underline-offset-[3px] hover:text-[color:var(--page-link-color,#3D8BD0)] hover:decoration-solid"
+          >
+            KNOWN ISSUES BY MICROSOFT
+            <ExternalLink size={11} className="shrink-0" />
+          </a>
 
           <div className="relative overflow-hidden rounded-lg border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)]">
             <div
@@ -116,7 +123,6 @@ export function PatchAiSentiment() {
             >
               {shown.map((i) => (
                 <div key={i.title} className="flex gap-3 border-b border-[color:var(--detail-border-soft,#F1F3F5)] px-4 py-3 last:border-b-0">
-                  <span className={`mt-[6px] size-2 shrink-0 rounded-full ${SEV_DOT[i.sev]}`} />
                   <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap items-baseline gap-x-3 gap-y-0.5">
                       <span className="text-[13px] font-medium text-[color:var(--detail-text,#364658)]">{i.title}</span>
@@ -124,11 +130,6 @@ export function PatchAiSentiment() {
                         {i.scope} · {i.mentions} mentions{i.vendor && <> · <span className={NEUTRAL}>Vendor acknowledged</span></>}
                       </span>
                     </div>
-                    {i.workaround && (
-                      <p className="mt-0.5 text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">
-                        <span className="font-semibold text-[color:var(--detail-text,#364658)]">Workaround:</span> {i.workaround}
-                      </p>
-                    )}
                   </div>
                 </div>
               ))}
