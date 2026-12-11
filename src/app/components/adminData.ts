@@ -32,7 +32,7 @@ export interface AdminCard {
  * scrolls the Overview, exactly as before. Expansion is opt-in per section rather than automatic
  * for all 24, because a section only earns its own nav branch once its modules are real screens.
  */
-export const SIDEBAR_TREE: string[] = ['Automation', 'Request Management', 'BOM Management', 'Patch Management', 'Organization', 'Support Channels', 'User Survey', 'Compliance Management',
+export const SIDEBAR_TREE: string[] = ['Automation', 'Discovery And Agents', 'Request Management', 'BOM Management', 'Patch Management', 'Organization', 'Support Channels', 'User Survey', 'Compliance Management',
   /* Opted in for their form submodules (Form Studio, 2 Nov 2026). */
   'Users', 'Problem Management', 'Change Management', 'Release Management', 'Task Management', 'Project Management', 'Asset Management', 'Supplier Management', 'Contract Management', 'Purchase Management'];
 
@@ -304,7 +304,18 @@ export const ADMIN_SECTIONS: AdminSection[] = [
     icon: 'Radar',
     cards: [
     { title: 'Discovery', desc: 'Configure network scans to discover assets and CIs.', icon: 'Radar', href: '/admin/asset-management/discovery?tab=discovery_service' },
-    { title: 'Agent', desc: 'Configure settings for installed discovery agents.', icon: 'Bot', href: '/admin/asset-management/agent?tab=agent_installation' },
+    { title: 'Agent', desc: 'Configure settings for installed discovery agents.', icon: 'Bot', href: '/admin/asset-management/agent?tab=agent_installation',
+      children: [
+        { title: 'Agent Installation', href: '/admin/asset-management/agent?tab=agent_installation' },
+        { title: 'Agent Build', href: '/admin/asset-management/agent?tab=agent_build' },
+        { title: 'Agent Installation History', href: '/admin/asset-management/agent?tab=agent_installation_history' },
+        { title: 'Agent Uninstallation Settings', href: '/admin/asset-management/agent?tab=agent_uninstallation' },
+        { title: 'Agents', href: '/admin/asset-management/agent?tab=agents' },
+        { title: 'Mobile Agents', href: '/admin/asset-management/agent?tab=mobile_agents' },
+        { title: 'Discovery Poller', href: '/admin/asset-management/agent?tab=discovery_poller' },
+        { title: 'Agent Credential Profile', href: '/admin/asset-management/agent?tab=agent_credential_profile' },
+        { title: 'Agent Audit', href: '/admin/asset-management/agent?tab=agent_audit' },
+      ] },
     { title: 'Endpoint Management', desc: 'Manage and monitor endpoint devices.', icon: 'MonitorSmartphone', href: '/admin/asset-management/endpoint-management?tab=endpoint_scopes' },
     { title: 'Credentials', desc: 'Store and manage credentials used for network scanning.', icon: 'KeyRound', href: '/admin/asset-management/credentials' },
     { title: 'Discovery Pattern', desc: 'Define patterns to identify and classify network devices.', icon: 'Radar', href: '/admin/workflow-definition' },

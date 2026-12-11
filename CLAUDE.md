@@ -4259,3 +4259,14 @@ Zeni's proof-and-process record is the Work Journal at `D:\Motadata\Work-Journal
 **11 Dec 2026 (Zeni):** no severity dots and no Workaround lines on the issue rows; the list heading is a link
 "KNOWN ISSUES BY MICROSOFT ↗" (Microsoft's Windows 11 23H2 release-health page, new tab) — grey with a dotted
 underline at rest, blue text + icon + solid underline on hover. The `workaround` / `sev` data stays in `ISSUES`, unread.
+
+## Agent Uninstallation Settings (Admin › Discovery And Agents › Agent, 11 Dec 2026, Zeni)
+`AdminAgentUninstallModule.tsx`, route `#/admin/agent-uninstallation`. 'Discovery And Agents' is now in `SIDEBAR_TREE`;
+the Agent card has 9 level-3 `children` (screenshot order + the new row after Agent Installation History) — only the
+new one has a screen (`CARD_MODULES` 'Discovery And Agents/Agent Uninstallation Settings'). Source = PMG's
+agent-protection-settings.html. Screen: grey panel with the protection switch; once ON, plain sections (title only, no
+panel): Authorization mode = two radio cards (icon in a light tile; blue on the chosen card) Time-based passcode /
+Static password; Current passcode = 6 digit boxes + copy + the **T4 "Expires in HH:MM:SS" chip** (16px bold mono, amber
+in the last 10 min; no Refresh button — it renews itself every 2 h); Static = password + confirm (12 chars, upper,
+lower, number, special). Save / Cancel in the head, disabled until a change. T1 ring / T2 big clock / T3 8×15-min
+steps stay built in `PasscodeTimer` (`const timerUi = 't4'`). Copy on the cards is OUR wording.

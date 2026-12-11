@@ -81,6 +81,7 @@ export const ADMIN_ROUTES: readonly AdminRoute[] = [
   { slug: 'product-fields', section: 'Supplier Management', card: 'Product Custom Fields' },
   { slug: 'vendor-fields', section: 'Supplier Management', card: 'Vendor Custom Fields' },
   { slug: 'lifecycle-sync', section: 'Supplier Management', card: 'Lifecycle Sync' },
+  { slug: 'agent-uninstallation', section: 'Discovery And Agents', card: 'Agent Uninstallation Settings' },
   { slug: 'contract-fields', section: 'Contract Management', card: 'Contract Custom Fields' },
   { slug: 'purchase-fields', section: 'Purchase Management', card: 'Purchase Custom Fields' },
   { slug: 'purchase-price-fields', section: 'Purchase Management', card: 'Purchase Price Fields' },

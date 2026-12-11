@@ -15,6 +15,7 @@ import { AdminSupportPortalModule } from './AdminSupportPortalModule';
 import { AdminRequestFormModule } from './AdminRequestFormModule';
 import { AdminUserSurveyModule } from './AdminUserSurveyModule';
 import { AdminLifecycleSyncModule } from './AdminLifecycleSyncModule';
+import { AdminAgentUninstallModule } from './AdminAgentUninstallModule';
 import { AdminWorkflowModule } from './workflow/AdminWorkflowModule';
 import { AdminComplianceRulesModule } from './AdminComplianceRulesModule';
 import { AdminComplianceBenchmarkModule } from './AdminComplianceBenchmarkModule';
@@ -65,6 +66,8 @@ const CARD_MODULES: Record<string, string> = {
   'Supplier Management/Product Custom Fields': 'Form Studio',
   'Supplier Management/Vendor Custom Fields': 'Form Studio',
   'Supplier Management/Lifecycle Sync': 'Lifecycle Sync',
+  /* A level-3 row under Agent (Zeni, 11 Dec 2026). */
+  'Discovery And Agents/Agent Uninstallation Settings': 'Agent Uninstallation',
   'Contract Management/Contract Custom Fields': 'Form Studio',
   'Purchase Management/Purchase Custom Fields': 'Form Studio',
   'Purchase Management/Purchase Price Fields': 'Form Studio',
@@ -266,6 +269,10 @@ export function AdminPage({ onNavigate, moduleSlug, onModuleChange, portalSlug, 
           ) : module === 'Workflow' ? (
             <div className="min-h-0 flex-1 overflow-y-auto bg-[color:var(--page-background-color,#fff)]">
               <AdminWorkflowModule openId={workflowId} onOpenChange={onWorkflowChange} onEditor={setBuilderOpen} />
+            </div>
+          ) : module === 'Agent Uninstallation' ? (
+            <div className="min-h-0 flex-1 overflow-y-auto bg-[color:var(--page-background-color,#fff)]">
+              <AdminAgentUninstallModule />
             </div>
           ) : module === 'Lifecycle Sync' ? (
             <div className="min-h-0 flex-1 overflow-y-auto bg-[color:var(--page-background-color,#fff)]">
