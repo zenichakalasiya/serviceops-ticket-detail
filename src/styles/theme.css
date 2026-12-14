@@ -1654,3 +1654,12 @@ html[data-palette='mono'][data-variant='final'] .nav-rail-item[data-active='fals
 /* BLACK FINAL — Zeni's answers of 3 Dec 2026 (later): focus ring on the palette; Dark purple tile = nearest shade. */
 html[data-palette='mono'][data-variant='final'] { --focus-color: #2474ff; }                      /* Blue/55 */
 html[data-palette='mono'][data-variant='final'][data-theme='dark-theme'] { --focus-color: #7186a8; --purple-05: #1a1e42; }  /* Neutral/60, Indigo/100 */
+
+/* Form Rules guide video (Zeni, 14 Dec 2026) — Black Final DARK only: the scene's ground is the darkest layer
+   (the page) and its three cards — header, form, Help guide — sit one step lighter (no outline), as the real
+   dark editor reads. Without these the cards were DARKER than the ground, so the depth read inside-out. */
+html[data-palette='mono'][data-variant='final'][data-theme='dark-theme'] {
+  --guide-ground: #07101f;   /* Neutral/150 — the page */
+  --guide-card: #0b1627;     /* the nav / panel step */
+  --guide-card-line: #1d2a3e;
+}

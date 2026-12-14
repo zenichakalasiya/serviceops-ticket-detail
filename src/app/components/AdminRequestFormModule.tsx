@@ -280,7 +280,7 @@ export function AdminRequestFormModule({ tab, onTab, onEditor, openRuleId }: {
         <h1 className="flex items-center gap-2 text-[16px] font-semibold text-[color:var(--detail-text,#364658)]">Request Form Management<span ref={setStatusSlot} className="inline-flex font-normal" /></h1>
         <p className="mt-1 text-[13px] leading-[1.6] text-[color:var(--detail-text-muted,#7B8FA5)]">
           Build the request form and the rule-based flows that route and act on requests.{' '}
-          <button type="button" onClick={() => toast.success('Opening the setup guide')} className="inline-flex items-center gap-1 text-[13px] font-medium text-[color:var(--page-link-color,#3D8BD0)] hover:underline">
+          <button type="button" onClick={() => toast.success('Opening the setup guide')} className="inline-flex items-center gap-1 text-[13px] font-medium text-[color:var(--detail-accent,#3D8BD0)] hover:underline">
             View setup guide <ExternalLink size={12} />
           </button>
         </p>

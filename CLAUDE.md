@@ -3009,6 +3009,24 @@ A high-fidelity UI prototype of the Motadata ServiceOps ITSM product — list pa
   tile is a 4px square, guide-video select chevrons smaller. Review page of what is LEFT for dev (4 bugs):
   https://claude.ai/artifact/FREQ8WuH8ESYGR6MUyRE8V (private).
 
+- **Request Form polish (14 Dec 2026, Zeni).** (1) Drawer titles/subtitles match dev: Show Rules = "Rules for <field>" /
+  "See all form rules that use this field."; Edit = "Edit <Kind> Field : <name>" ("Edit Field : <name>" on system fields);
+  Similar rules / Resolve conflicts subs + banner lines are dev's; the steps page is "How to Resolve Conflicts".
+  (2) Watch video in the Help guide is a SECONDARY button (Cancel's look). (3) By rule / By field tabs have no icons.
+  (4) Text links in Form Rules + Form Builder (Open rule, View setup guide, docs link…) use `--detail-accent` = the
+  theme's PRIMARY, not link blue; Add Condition / Add Action stay blue. (5) Similar rules drawer shows ONLY matching
+  actions ("Matching actions"); the "N actions not matching" tooltip is gone; no match → an empty state. (6) Show Rules
+  drawer: tabs All · Conditions · **Trigger** · Actions — Trigger = the rule runs On Field Change AND checks this field
+  in a condition (OUR reading; dev does not say — confirm); each rule shows a three-column Trigger block (Rule Event /
+  Execution On / Applicable For) like the Similar rules drawer, the field's name is `--blue-60` everywhere (HL), and
+  the Trigger icon is blue (`--blue-60`) here and in the Similar rules drawer, matching the create page's When step.
+  (7) Guide video (`GuideScene`): fields 1px border / 4px corners, panels and cards 8px, buttons 4px — the real
+  editor's measures; each section's panel starts at its TITLE's edge, icon alone on the left (contents scaled evenly by
+  `SEC_S` about x 192; `fm()` applies the same map so the cursor still lands); the three main cards have NO border;
+  Black Final DARK sets `--guide-ground` #07101f + `--guide-card` #0b1627 (theme.css foot) so cards sit above the ground.
+  (8) Slide files on the illustrations page now FOLLOW the theme (dark slides in dark) — supersedes "always light"
+  (4 Dec); `plainHex` also resolves nested var() fallbacks, so light slides use the plain light ground, not chapter tints.
+
 ## Parked features
 Support Portal features that are BUILT-OR-PART-BUILT (incl. §6, the toolbar move arrows) AND SWITCHED OFF, with their full context in
 [future-tasks.md](future-tasks.md): **AI** (rail item commented out in `SupportPortalBuilder`; the

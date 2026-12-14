@@ -8,7 +8,7 @@ import { RuleCheckIntro } from './FormRuleRelatedView';
 
 /** The one "go to that rule" button, used by BOTH sidebars (Open rule here, Update this rule in
     similar rules) so the two read as the same kind of action. */
-export const RULE_CTA = 'inline-flex flex-shrink-0 items-center gap-1 text-[12px] font-medium text-[color:var(--page-link-color,#3D8BD0)] transition-colors hover:text-[color:var(--page-link-color,#2C6CA8)] hover:underline';
+export const RULE_CTA = 'inline-flex flex-shrink-0 items-center gap-1 text-[12px] font-medium text-[color:var(--detail-accent,#3D8BD0)] transition-colors hover:text-[color:var(--detail-accent,#2C6CA8)] hover:underline';
 
 /* G · Conflict review. A conflict is a LINK: this rule's action → a field → another rule → a kind.
  * Those links form many-to-many shapes — one rule clashing on several fields, one field fought
@@ -173,7 +173,7 @@ export function FormRuleConflictReview({ conflicts, rules, fieldLabel, onJump, o
           <span className="text-[color:var(--input-placeholder-color,#CBD5E1)]">·</span>
           <span className={'min-w-0 flex-1 truncate ' + (blocked ? 'text-[color:var(--detail-tag-danger-text,#9F1239)]' : 'text-[color:var(--detail-text-secondary,#64748B)]')} title={c.outcome}>{c.outcome}</span>
           <span className="flex-shrink-0 text-[11px] text-[color:var(--detail-text-faint,#98A2B3)]">{c.scope}</span>
-          <button type="button" onClick={() => onJump(c.actionId)} className="inline-flex flex-shrink-0 items-center gap-1 text-[12px] font-medium text-[color:var(--page-link-color,#3D8BD0)] hover:underline">
+          <button type="button" onClick={() => onJump(c.actionId)} className="inline-flex flex-shrink-0 items-center gap-1 text-[12px] font-medium text-[color:var(--detail-accent,#3D8BD0)] hover:underline">
             <CornerDownRight size={12} /> Jump to row
           </button>
         </div>
@@ -310,7 +310,7 @@ export function FormRuleConflictReview({ conflicts, rules, fieldLabel, onJump, o
               body = rulesOf(it.items).sort((a, b) => order(a) - order(b)).map((rid) => {
                 const here = it.items.filter((x) => x.other.id === rid);
                 return subGroup(rid, here[0].other.name,
-                  <button type="button" onClick={() => onOpenRule(rid)} className="ml-auto inline-flex flex-shrink-0 items-center gap-0.5 text-[12px] font-medium text-[color:var(--page-link-color,#3D8BD0)] opacity-0 transition-opacity hover:underline focus:opacity-100 group-hover/sg:opacity-100">Open rule <ArrowUpRight size={12} /></button>,
+                  <button type="button" onClick={() => onOpenRule(rid)} className="ml-auto inline-flex flex-shrink-0 items-center gap-0.5 text-[12px] font-medium text-[color:var(--detail-accent,#3D8BD0)] opacity-0 transition-opacity hover:underline focus:opacity-100 group-hover/sg:opacity-100">Open rule <ArrowUpRight size={12} /></button>,
                   here.map((x) => pair(x, it.id)));
               });
             }
@@ -330,7 +330,7 @@ export function FormRuleConflictReview({ conflicts, rules, fieldLabel, onJump, o
                   <span className="min-w-0 flex-1 truncate text-[13px] font-semibold text-[color:var(--page-text-color,#1D2A3E)]">{it.title}</span>
                   {mode === 'rule' && (
                     <button type="button" onClick={(e) => { e.stopPropagation(); onOpenRule(it.id); }}
-                      className="ml-2 inline-flex flex-shrink-0 items-center gap-0.5 text-[12px] font-medium text-[color:var(--page-link-color,#3D8BD0)] opacity-0 transition-opacity hover:underline focus:opacity-100 group-hover/acc:opacity-100">
+                      className="ml-2 inline-flex flex-shrink-0 items-center gap-0.5 text-[12px] font-medium text-[color:var(--detail-accent,#3D8BD0)] opacity-0 transition-opacity hover:underline focus:opacity-100 group-hover/acc:opacity-100">
                       Open rule <ArrowUpRight size={12} />
                     </button>
                   )}
@@ -356,7 +356,7 @@ export function FormRuleConflictReview({ conflicts, rules, fieldLabel, onJump, o
             <ChevronLeft size={16} className="text-[color:var(--detail-text-secondary,#64748B)]" />
           </button>
           <div className="min-w-0 flex-1">
-            <h3 className="text-[15px] font-semibold text-[color:var(--page-text-color,#1D2A3E)]">Resolving conflicts</h3>
+            <h3 className="text-[15px] font-semibold text-[color:var(--page-text-color,#1D2A3E)]">How to Resolve Conflicts</h3>
             <p className="mt-0.5 text-[12px] text-[color:var(--detail-text-secondary,#64748B)]">Pick one of these fixes to stop the rules clashing.</p>
           </div>
           {onClose && (
@@ -365,7 +365,7 @@ export function FormRuleConflictReview({ conflicts, rules, fieldLabel, onJump, o
         </div>
         <div className="min-h-0 flex-1 overflow-y-auto px-3 pb-4 pt-3">
           <p className="max-w-[720px] text-[13px] leading-[1.6] text-[color:var(--detail-text-secondary,#64748B)]">
-            A conflict happens when two rules act on the same field in opposite ways and both run at the same time.
+            A conflict occurs when two rules perform opposite actions and both apply at the same time. Here are some ways to resolve it:
           </p>
           <ol className="mt-4 flex flex-col gap-3">
             {RESOLVE_STEPS.map((s, i) => (
@@ -397,15 +397,15 @@ export function FormRuleConflictReview({ conflicts, rules, fieldLabel, onJump, o
           <AlertTriangle size={16} className="mt-0.5 flex-shrink-0 text-[color:var(--detail-tag-danger-text,#D92D20)]" />
           <div className="min-w-0">
             <div className="text-[14px] font-semibold text-[color:var(--detail-tag-danger-text,#B42318)]">{conflicts.length} conflict{conflicts.length === 1 ? '' : 's'} found</div>
-            <p className="mt-0.5 text-[12px] leading-[1.5] text-[color:var(--detail-tag-danger-text,#C2413A)]">A field can only end up in one state. Resolve these to avoid unexpected behaviour in the form.</p>
+            <p className="mt-0.5 text-[12px] leading-[1.5] text-[color:var(--detail-tag-danger-text,#C2413A)]">Review the conflicting rules and update their actions to avoid unexpected results in the form.</p>
           </div>
         </div>
       )}
       {resolveCard && <ResolveCard onReadMore={() => setHelpOpen(true)} />}
       <div className={'mx-3 mb-3 flex flex-shrink-0 flex-wrap items-center ' + (accordion ? 'gap-2' : 'gap-3')}>
         <div className="pill-track">
-          <button type="button" aria-pressed={mode === 'rule'} onClick={() => setMode('rule')}><span className="inline-flex items-center gap-1.5"><FileText size={12} />By rule</span></button>
-          <button type="button" aria-pressed={mode === 'field'} onClick={() => setMode('field')}><span className="inline-flex items-center gap-1.5"><Layers size={12} />By field</span></button>
+          <button type="button" aria-pressed={mode === 'rule'} onClick={() => setMode('rule')}>By rule</button>
+          <button type="button" aria-pressed={mode === 'field'} onClick={() => setMode('field')}>By field</button>
         </div>
         {/* In the rail the search sits on the tabs' row — one line, not two. */}
         {accordion && (
@@ -520,7 +520,7 @@ function ResolveCard({ onReadMore }: { onReadMore: () => void }) {
           <div className="truncate text-[12px] text-[color:var(--detail-text-secondary,#64748B)]">{folded ? RESOLVE_STEPS.length + ' ways to fix a conflict — most need only one.' : 'Pick the way that fits — most conflicts need only one of these.'}</div>
         </div>
         {!folded && (
-          <button type="button" onClick={onReadMore} className="flex-shrink-0 text-[12px] font-medium text-[color:var(--page-link-color,#3D8BD0)] hover:underline">Read the full guide</button>
+          <button type="button" onClick={onReadMore} className="flex-shrink-0 text-[12px] font-medium text-[color:var(--detail-accent,#3D8BD0)] hover:underline">Read the full guide</button>
         )}
         <button type="button" onClick={() => setFolded(!folded)} aria-expanded={!folded} title={folded ? 'Show the steps' : 'Hide the steps'}
           className="flex size-8 flex-shrink-0 items-center justify-center rounded text-[color:var(--detail-text-secondary,#64748B)] transition-colors hover:bg-[color:var(--page-background-color,#fff)]">

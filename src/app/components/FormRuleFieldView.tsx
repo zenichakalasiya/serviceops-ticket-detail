@@ -154,7 +154,7 @@ export function FormRuleFieldView({
                 <div className="truncate text-[13px] font-medium text-[color:var(--detail-text,#364658)]">{field.label}</div>
                 <div className="text-[11px] text-[color:var(--detail-text-muted,#7B8FA5)]">What this rule does to it</div>
               </div>
-              <button type="button" onClick={() => setSelected(null)} className="ml-auto rounded-md px-2 py-1 text-[12px] font-medium text-[color:var(--page-link-color,#3D8BD0)] hover:bg-[color:var(--detail-pill-bg,#EBF5FF)]">Done</button>
+              <button type="button" onClick={() => setSelected(null)} className="ml-auto rounded-md px-2 py-1 text-[12px] font-medium text-[color:var(--detail-accent,#3D8BD0)] hover:bg-[color:var(--detail-pill-bg,#EBF5FF)]">Done</button>
             </div>
             <div className="min-h-0 flex-1 overflow-y-auto p-4">
               <div className="flex flex-col gap-4">
@@ -189,7 +189,7 @@ export function FormRuleFieldView({
                           <div className="flex items-center gap-1.5">
                             <span className="truncate text-[12px] font-medium text-[color:var(--detail-text,#364658)]">{o.rule.name}</span>
                             {clash && <span className="rounded-sm px-1 text-[10px] font-medium leading-4" style={{ color: KIND_TONE[clash.kind].fg, backgroundColor: KIND_TONE[clash.kind].bg }}>{clash.kind}</span>}
-                            <button type="button" onClick={() => onOpenRule(o.rule.id)} className="ml-auto flex-shrink-0 text-[color:var(--page-link-color,#3D8BD0)]" title="Open rule"><ArrowUpRight size={12} /></button>
+                            <button type="button" onClick={() => onOpenRule(o.rule.id)} className="ml-auto flex-shrink-0 text-[color:var(--detail-accent,#3D8BD0)]" title="Open rule"><ArrowUpRight size={12} /></button>
                           </div>
                           <div className="text-[12px] text-[color:var(--detail-text-secondary,#64748B)]">{o.text}</div>
                           {clash && <div className="mt-1 text-[11px] text-[color:var(--detail-text-muted,#7B8FA5)]">{clash.outcome}</div>}

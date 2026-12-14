@@ -485,7 +485,7 @@ function TriggerPanel({ eventText, execution, applies, groups }: { eventText: st
       {open && (
         <div className="mt-2.5 flex flex-col gap-4 rounded-lg bg-[color:var(--page-background-color,#fff)] px-3.5 py-3">
           <div>
-            {heading(<History size={13} />, 'var(--detail-accent,#3D8BD0)', 'var(--detail-pill-bg,#E2EDF5)', 'Trigger')}
+            {heading(<History size={13} />, 'var(--blue-60,#3D8BD0)', 'var(--detail-pill-bg,#E2EDF5)', 'Trigger')}
             <div className="grid grid-cols-3 gap-4 pl-[22px]">
               {field('Rule Event', eventText)}
               {field('Rule Execution On', execution)}
@@ -564,32 +564,25 @@ export function SimilarRulesView({ similar, fields, draft, conditionLines, condi
      a quiet "Matches yours" tag, the rest with a grey dot. */
   const all = cur ? [...cur.common.map((t) => ({ t, match: true })), ...cur.others.map((t) => ({ t, match: false }))] : [];
   const lines = groupActions(all.filter((x) => x.match));
-  const unmatched = groupActions(all.filter((x) => !x.match));
-  const nOther = all.filter((x) => !x.match).length;
-  const panel = !cur || all.length === 0 ? null : (
+  /* ONLY the matching actions are shown (Zeni, 14 Dec 2026): the rule's other actions cannot be shown here,
+     so there is no "N actions not matching" line. No match → an empty state that says what that means. */
+  const panel = !cur ? null : (
     <div className="rounded-xl bg-[color:var(--detail-surface,#F4F6FA)] p-3">
       <div className="mb-2.5 flex items-center gap-2 px-0.5">
-        <span className="text-[13px] font-semibold text-[color:var(--page-text-color,#1D2A3E)]">Actions</span>
-        <MatchBadge matched={cur.common.length} total={all.length} />
+        <span className="text-[13px] font-semibold text-[color:var(--page-text-color,#1D2A3E)]">Matching actions</span>
+        {lines.length > 0 && <span className="text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">{cur.common.length}</span>}
       </div>
-      <ul className="flex flex-col gap-2.5 rounded-lg bg-[color:var(--page-background-color,#fff)] px-3.5 py-3">
-        {lines.map((l) => <ActionLine key={l.verb} line={l} />)}
-        {lines.length === 0 && <li className="text-[13px] text-[color:var(--detail-text-muted,#7B8FA5)]">It runs at the same moment as your rule but does something else. Add your actions here if both should happen together.</li>}
-        {nOther > 0 && (
-          <li className="flex">
-            <Tooltip delayDuration={0}>
-              <TooltipTrigger asChild>
-                <span tabIndex={0} className="cursor-default text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)] underline decoration-dotted underline-offset-2">{nOther} action{nOther === 1 ? '' : 's'} not matching</span>
-              </TooltipTrigger>
-              <TooltipContent side="top" align="start" className="z-[10200] max-w-[320px] text-wrap">
-                <div className="flex flex-col gap-1 text-[12px]">
-                  {unmatched.map((l) => <span key={l.verb}><span className="opacity-70">{l.verb}:</span> {l.fields.map((f) => f.name).join(', ')}</span>)}
-                </div>
-              </TooltipContent>
-            </Tooltip>
-          </li>
-        )}
-      </ul>
+      {lines.length > 0 ? (
+        <ul className="flex flex-col gap-2.5 rounded-lg bg-[color:var(--page-background-color,#fff)] px-3.5 py-3">
+          {lines.map((l) => <ActionLine key={l.verb} line={l} />)}
+        </ul>
+      ) : (
+        <div className="flex flex-col items-center rounded-lg bg-[color:var(--page-background-color,#fff)] px-6 py-6 text-center">
+          <span className="flex size-9 items-center justify-center rounded-full bg-[color:var(--detail-surface,#F4F6FA)] text-[color:var(--detail-text-muted,#7B8FA5)]"><Workflow size={16} /></span>
+          <div className="mt-2.5 text-[13px] font-semibold text-[color:var(--page-text-color,#1D2A3E)]">No actions match your rule</div>
+          <p className="mt-1 max-w-[340px] text-[12px] leading-[1.55] text-[color:var(--detail-text-muted,#7B8FA5)]">This rule runs at the same moment as yours but does something else. If both should happen together, add your actions to this rule.</p>
+        </div>
+      )}
     </div>
   );
 
@@ -614,7 +607,7 @@ export function SimilarRulesView({ similar, fields, draft, conditionLines, condi
         <AlertTriangle size={16} className="mt-0.5 flex-shrink-0 text-[color:var(--detail-tag-warning-text,#B45309)]" />
         <div className="min-w-0">
           <div className="text-[14px] font-semibold text-[color:var(--detail-tag-warning-text,#93370D)]">{similar.length} similar rule{similar.length === 1 ? '' : 's'} found</div>
-          <p className="mt-0.5 text-[12px] leading-[1.5] text-[color:var(--detail-tag-warning-text,#B54708)]">These rules already do what your rule does. Merging one keeps the same behaviour without running it twice.</p>
+          <p className="mt-0.5 text-[12px] leading-[1.5] text-[color:var(--detail-tag-warning-text,#B54708)]">You can select an existing rule and add your actions to it instead of creating a new rule.</p>
         </div>
       </div>
       <div className="flex min-h-0 flex-1 gap-4 px-3 pb-3">

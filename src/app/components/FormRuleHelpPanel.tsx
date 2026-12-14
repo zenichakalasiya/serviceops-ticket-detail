@@ -161,7 +161,7 @@ function SearchResults({ q, results, onOpen }: { q: string; results: { a: HelpAr
               <div className="text-[11px] text-[color:var(--detail-text-muted,#7B8FA5)]">{a.group}</div>
               <div className="text-[13px] font-semibold text-[color:var(--page-text-color,#1D2A3E)]">{a.title}</div>
               <p className="mt-1 text-[12px] leading-[1.5] text-[color:var(--detail-text-secondary,#475569)]">
-                {snip.slice(0, at)}<mark className="rounded-sm bg-[color:var(--detail-tag-warning-bg,#FEF3C7)] px-0.5 text-[color:var(--page-text-color,#1D2A3E)]">{snip.slice(at, at + n)}</mark>{snip.slice(at + n)}
+                {snip.slice(0, at)}<mark className="rounded-sm bg-[color:var(--form-rule-warning-tag-bg,var(--detail-tag-warning-bg,#FEF3C7))] px-0.5 text-[color:var(--page-text-color,#1D2A3E)]">{snip.slice(at, at + n)}</mark>{snip.slice(at + n)}
               </p>
             </button>
           </li>
@@ -187,7 +187,7 @@ function ArticleView({ a, onBack, onOpen, scroller }: { a: HelpArticle; onBack: 
   const I = ICONS[a.icon] ?? HelpCircle;
   return (
     <article className="px-4 pb-6 pt-3">
-      <button type="button" onClick={onBack} className="-ml-1 inline-flex h-7 items-center gap-1 rounded px-1 text-[12.5px] font-medium text-[color:var(--page-link-color,#3D8BD0)] hover:bg-[color:var(--detail-pill-bg,#EBF5FF)]">
+      <button type="button" onClick={onBack} className="-ml-1 inline-flex h-7 items-center gap-1 rounded px-1 text-[12.5px] font-medium text-[color:var(--detail-accent,#3D8BD0)] hover:bg-[color:var(--detail-pill-bg,#EBF5FF)]">
         <ArrowLeft size={14} /> All topics
       </button>
       <div className="mt-3 flex items-start gap-3">
@@ -313,7 +313,7 @@ function RuleReadout({ b }: { b: Extract<Block, { t: 'rule' }> }) {
         {row('If', 'var(--orange-50,#F58518)', b.ifs?.length
           ? <div className="flex flex-wrap items-center gap-1.5">{b.ifs.map((c, i) => (
             <span key={c} className="inline-flex items-center gap-1.5">
-              {i > 0 && <span className="rounded-sm bg-[color:var(--detail-tag-warning-bg,#FFF4E5)] px-1 text-[10px] font-semibold text-[color:var(--detail-tag-warning-text,#B45309)]">{b.join ?? 'AND'}</span>}
+              {i > 0 && <span className="rounded-sm bg-[color:var(--form-rule-warning-tag-bg,var(--detail-tag-warning-bg,#FFF4E5))] px-1 text-[10px] font-semibold text-[color:var(--detail-tag-warning-text,#B45309)]">{b.join ?? 'AND'}</span>}
               <span className="rounded border border-[color:var(--detail-border,#E2E8F0)] bg-[color:var(--detail-surface,#F8FAFC)] px-1.5 py-px">{c}</span>
             </span>
           ))}</div>
@@ -362,7 +362,7 @@ function MiniForm({ label, fields, live }: { label: string; fields: MockField[];
               <div className="mb-0.5 text-[10.5px] leading-none text-[color:var(--detail-text-secondary,#64748B)]">{f.l}{f.s === 'req' && <span className="text-[color:var(--detail-tag-danger-text,#DC2626)]"> *</span>}</div>
               <div className={'flex h-[24px] items-center gap-1 rounded border px-1.5 text-[11px] '
                 + (f.s === 'ro' ? 'bg-[color:var(--detail-segment-active-bg,#F1F5F9)] text-[color:var(--detail-text-secondary,#64748B)] ' : 'bg-[color:var(--page-background-color,#fff)] text-[color:var(--page-text-color,#1D2A3E)] ')
-                + (f.hl ? 'border-[color:var(--detail-accent,#3D8BD0)] ring-2 ring-[color:var(--detail-accent,#3D8BD0)]/15 ' : f.s === 'req' ? 'border-[color:var(--red-30,#F5A9A9)] ' : 'border-[color:var(--detail-border,#E2E8F0)] ')}>
+                + (f.hl ? 'border-[color:var(--detail-accent,#3D8BD0)] ring-2 ring-[color:var(--detail-accent,#3D8BD0)]/15 ' : f.s === 'req' ? 'border-[color:var(--form-rule-red-border-strong,var(--red-30,#F5A9A9))] ' : 'border-[color:var(--detail-border,#E2E8F0)] ')}>
                 <span className="min-w-0 flex-1 truncate">{f.v || (f.s === 'req' ? <span className="text-[color:var(--detail-tag-danger-text,#DC2626)]">Required</span> : <span className="text-[color:var(--input-placeholder-color,#B0BCCB)]">Empty</span>)}</span>
                 {f.s === 'ro' && <Lock size={10} className="flex-shrink-0" />}
               </div>
@@ -377,7 +377,7 @@ function MiniForm({ label, fields, live }: { label: string; fields: MockField[];
 function Callout({ tone, text }: { tone: 'tip' | 'warn'; text: string }) {
   const tip = tone === 'tip';
   return (
-    <div className={'flex gap-2.5 rounded-lg border px-3 py-2.5 ' + (tip ? 'border-[color:var(--detail-border,#D6E6F5)] bg-[color:var(--detail-surface,#F3F8FD)]' : 'border-[color:var(--yellow-20,#FCE3B0)] bg-[color:var(--detail-tag-warning-bg,#FFF8EB)]')}>
+    <div className={'flex gap-2.5 rounded-lg border px-3 py-2.5 ' + (tip ? 'border-[color:var(--detail-border,#D6E6F5)] bg-[color:var(--detail-surface,#F3F8FD)]' : 'border-[color:var(--form-rule-yellow-border,var(--yellow-20,#FCE3B0))] bg-[color:var(--form-rule-warning-tag-bg,var(--detail-tag-warning-bg,#FFF8EB))]')}>
       {tip ? <Lightbulb size={15} className="mt-0.5 flex-shrink-0 text-[color:var(--yellow-60,#F59E0B)]" /> : <AlertTriangle size={15} className="mt-0.5 flex-shrink-0 text-[color:var(--orange-50,#D97706)]" />}
       <div className="min-w-0">
         <div className={'text-[11px] font-semibold uppercase tracking-wide ' + (tip ? 'text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-tag-warning-text,#B45309)]')}>{tip ? 'Tip' : 'Watch out'}</div>
@@ -476,7 +476,7 @@ export function FindingCard({ tone, n, label, tip, onClick }: { tone: 'red' | 'a
   return (
     <button type="button" onClick={onClick} title={tip}
       className={'group inline-flex h-7 flex-shrink-0 items-center gap-1.5 rounded-md border px-2.5 text-[12.5px] font-semibold transition-colors '
-        + (red ? 'border-[color:var(--red-20,#FBD5D5)] bg-[color:var(--detail-tag-danger-bg,#FEF4F4)] text-[color:var(--detail-tag-danger-text,#B42318)] hover:border-[color:var(--red-30,#F5A9A9)] hover:bg-[color:var(--detail-tag-danger-bg,#FDECEC)]' : 'border-[color:var(--yellow-20,#FCE3B0)] bg-[color:var(--detail-tag-warning-bg,#FFF8EB)] text-[color:var(--detail-tag-warning-text,#B45309)] hover:border-[color:var(--yellow-30,#F5C770)] hover:bg-[color:var(--detail-tag-warning-bg,#FFF1D6)]')}>
+        + (red ? 'border-[color:var(--form-rule-red-border,var(--red-20,#FBD5D5))] bg-[color:var(--detail-tag-danger-bg,#FEF4F4)] text-[color:var(--detail-tag-danger-text,#B42318)] hover:border-[color:var(--form-rule-red-border-strong,var(--red-30,#F5A9A9))] hover:bg-[color:var(--detail-tag-danger-bg,#FDECEC)]' : 'border-[color:var(--form-rule-yellow-border,var(--yellow-20,#FCE3B0))] bg-[color:var(--form-rule-warning-tag-bg,var(--detail-tag-warning-bg,#FFF8EB))] text-[color:var(--detail-tag-warning-text,#B45309)] hover:border-[color:var(--form-rule-yellow-border-strong,var(--yellow-30,#F5C770))] hover:bg-[color:var(--form-rule-warning-tag-bg,var(--detail-tag-warning-bg,#FFF1D6))]')}>
       <span className="tabular-nums">{n}</span>
       <span>{label}</span>
       <ArrowRight size={14} className={'transition-transform group-hover:translate-x-0.5 ' + (red ? 'text-[color:var(--detail-tag-danger-text,#D92D20)]' : 'text-[color:var(--orange-50,#D97706)]')} />

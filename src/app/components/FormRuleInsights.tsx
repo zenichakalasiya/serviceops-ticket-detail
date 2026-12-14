@@ -17,7 +17,7 @@ export type InsightTab = 'guide' | 'conflicts' | 'similar' | 'order';
 
 export const KIND_TONE: Record<ConflictKind, { fg: string; bg: string; hint: string }> = {
   Opposite: { fg: 'var(--detail-tag-danger-text,#DC2626)', bg: 'var(--detail-tag-danger-bg,#FEF2F2)', hint: 'The two rules do the reverse to this field' },
-  Override: { fg: 'var(--detail-tag-warning-text,#C2410C)', bg: 'var(--detail-tag-warning-bg,#FFF4E5)', hint: 'Both set this field — whichever runs last wins' },
+  Override: { fg: 'var(--detail-tag-warning-text,#C2410C)', bg: 'var(--form-rule-warning-tag-bg,var(--detail-tag-warning-bg,#FFF4E5))', hint: 'Both set this field — whichever runs last wins' },
   Blocking: { fg: 'var(--detail-tag-danger-text,#9F1239)', bg: 'var(--detail-tag-danger-bg,#FFE4E6)', hint: 'Mandatory but hidden or read-only — the form can’t be submitted' },
 };
 
@@ -40,8 +40,8 @@ export function NoConflictsArt() {
       <rect x="80" y="37" width="30" height="5" rx="2.5" fill="#CBD5E1" />
       <rect x="80" y="48" width="44" height="4" rx="2" fill="#EEF2F6" />
       <rect x="80" y="57" width="36" height="4" rx="2" fill="#EEF2F6" />
-      <rect x="80" y="66" width="18" height="6" rx="3" fill="var(--lime-10,#F3F9EC)" />
-      <circle cx="74" cy="46" r="13" fill="var(--lime-10,#F3F9EC)" stroke="#fff" strokeWidth="3" />
+      <rect x="80" y="66" width="18" height="6" rx="3" fill="var(--form-rule-lime-bg,var(--lime-10,#F3F9EC))" />
+      <circle cx="74" cy="46" r="13" fill="var(--form-rule-lime-bg,var(--lime-10,#F3F9EC))" stroke="#fff" strokeWidth="3" />
       <path d="M68 46.5l4 4 8-8.5" stroke="var(--lime-50,#89C540)" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
       <circle cx="126" cy="14" r="2.5" fill="var(--lime-50,#89C540)" opacity=".5" />
       <circle cx="10" cy="72" r="2" fill="var(--chart-blue,#3D8BD0)" opacity=".35" />
@@ -63,8 +63,8 @@ export function SimilarRulesArt() {
       <rect x="38" y="33" width="30" height="5" rx="2.5" fill="#CBD5E1" />
       <rect x="38" y="44" width="44" height="4" rx="2" fill="#EEF2F6" />
       <rect x="38" y="53" width="36" height="4" rx="2" fill="#EEF2F6" />
-      <rect x="38" y="62" width="18" height="6" rx="3" fill="var(--orange-10,#FFF4E5)" />
-      <circle cx="100" cy="54" r="14" fill="var(--yellow-05,#FFFBEB)" stroke="var(--yellow-60,#F59E0B)" strokeWidth="2.4" />
+      <rect x="38" y="62" width="18" height="6" rx="3" fill="var(--form-rule-orange-bg,var(--orange-10,#FFF4E5))" />
+      <circle cx="100" cy="54" r="14" fill="var(--form-rule-yellow-bg,var(--yellow-05,#FFFBEB))" stroke="var(--yellow-60,#F59E0B)" strokeWidth="2.4" />
       <path d="M94 54h12M100 48v12" stroke="var(--yellow-60,#FBBF24)" strokeWidth="1.6" strokeLinecap="round" opacity=".55" />
       <path d="M110 64l9 9" stroke="var(--yellow-60,#F59E0B)" strokeWidth="3.2" strokeLinecap="round" />
       <circle cx="122" cy="16" r="2.5" fill="var(--yellow-60,#F59E0B)" opacity=".45" />
@@ -80,9 +80,9 @@ function RunOrderArt() {
   const row = (y: number, n: number, self: boolean) => (
     <g key={n}>
       <circle cx="34" cy={y + 9} r="8" fill={self ? 'var(--chart-blue,#3D8BD0)' : '#EEF2F6'} stroke="#fff" strokeWidth="2" />
-      <text x="34" y={y + 12.5} textAnchor="middle" fontSize="9" fontWeight="600" fill={self ? '#fff' : '#64748B'} fontFamily="Inter, sans-serif">{n}</text>
-      <rect x="48" y={y} width="72" height="18" rx="5" fill={self ? '#F5F9FD' : '#fff'} stroke={self ? '#CFE3F5' : '#DFE5ED'} />
-      <rect x="56" y={y + 7} width={self ? 34 : 28} height="4" rx="2" fill={self ? 'var(--blue-20,#9CC4E8)' : '#CBD5E1'} />
+      <text x="34" y={y + 12.5} textAnchor="middle" fontSize="9" fontWeight="600" fill={self ? '#fff' : 'var(--pal-neutral-80,#64748B)'} fontFamily="Inter, sans-serif">{n}</text>
+      <rect x="48" y={y} width="72" height="18" rx="5" fill={self ? '#F5F9FD' : '#fff'} stroke={self ? 'var(--pal-cyan-20,#CFE3F5)' : '#DFE5ED'} />
+      <rect x="56" y={y + 7} width={self ? 34 : 28} height="4" rx="2" fill={self ? 'var(--form-rule-blue-border,var(--blue-20,#9CC4E8))' : '#CBD5E1'} />
       <rect x={self ? 94 : 88} y={y + 7} width="18" height="4" rx="2" fill={self ? '#E2EDF5' : '#EEF2F6'} />
     </g>
   );
@@ -204,7 +204,7 @@ export function FormRuleInsights({
                   <span className="truncate text-[12px] font-medium text-[color:var(--detail-text,#364658)]">{t.isSelf ? (t.rule.name || 'This rule') : t.rule.name}</span>
                   {t.isSelf && <span className="flex-shrink-0 rounded-sm bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] px-1.5 text-[10px] font-medium leading-4 text-[color:var(--on-fill,#fff)]">This rule</span>}
                   {!t.isSelf && t.rule.id && (
-                    <button type="button" onClick={() => onOpenRule(t.rule.id!)} className="ml-auto flex-shrink-0 text-[color:var(--page-link-color,#3D8BD0)]" title="Open rule"><ArrowUpRight size={12} /></button>
+                    <button type="button" onClick={() => onOpenRule(t.rule.id!)} className="ml-auto flex-shrink-0 text-[color:var(--detail-accent,#3D8BD0)]" title="Open rule"><ArrowUpRight size={12} /></button>
                   )}
                 </div>
                 <ul className="mt-1 space-y-0.5">
@@ -253,7 +253,7 @@ export function FormRuleInsights({
           >
             {text}
             {n !== null && ready && (
-              <span className={`rounded-sm px-1.5 text-[11px] font-semibold ${n > 0 ? (id === 'conflicts' ? 'bg-[color:var(--detail-tag-danger-bg,#FEF2F2)] text-[color:var(--detail-tag-danger-text,#DC2626)]' : 'bg-[color:var(--detail-tag-warning-bg,#FFF4E5)] text-[color:var(--detail-tag-warning-text,#B45309)]') : 'bg-[color:var(--detail-segment-active-bg,#F1F5F9)] text-[color:var(--detail-text-secondary,#64748B)]'}`}>{n}</span>
+              <span className={`rounded-sm px-1.5 text-[11px] font-semibold ${n > 0 ? (id === 'conflicts' ? 'bg-[color:var(--detail-tag-danger-bg,#FEF2F2)] text-[color:var(--detail-tag-danger-text,#DC2626)]' : 'bg-[color:var(--form-rule-warning-tag-bg,var(--detail-tag-warning-bg,#FFF4E5))] text-[color:var(--detail-tag-warning-text,#B45309)]') : 'bg-[color:var(--detail-segment-active-bg,#F1F5F9)] text-[color:var(--detail-text-secondary,#64748B)]'}`}>{n}</span>
             )}
           </button>
         ))}
@@ -316,7 +316,7 @@ function SimilarList({ similar, onOpenRule }: { similar: SimilarRule[]; onOpenRu
                 <Tooltip>
                   <TooltipTrigger asChild>
                     <button type="button" onClick={() => setExpanded((x) => (all ? x.filter((k) => k !== s.rule.id + key) : [...x, s.rule.id + key]))}
-                      className="mt-1 text-[12px] font-medium text-[color:var(--page-link-color,#3D8BD0)] hover:underline">
+                      className="mt-1 text-[12px] font-medium text-[color:var(--detail-accent,#3D8BD0)] hover:underline">
                       {all ? 'Show less' : '+' + rest.length + ' more'}
                     </button>
                   </TooltipTrigger>
@@ -340,7 +340,7 @@ function SimilarList({ similar, onOpenRule }: { similar: SimilarRule[]; onOpenRu
                 {s.rule.name}
               </span>
               <button type="button" onClick={(e) => { e.stopPropagation(); onOpenRule(s.rule.id); }}
-                className="inline-flex flex-shrink-0 items-center gap-0.5 text-[12px] font-medium text-[color:var(--page-link-color,#3D8BD0)] opacity-0 transition-opacity hover:underline focus:opacity-100 group-hover/sim:opacity-100">
+                className="inline-flex flex-shrink-0 items-center gap-0.5 text-[12px] font-medium text-[color:var(--detail-accent,#3D8BD0)] opacity-0 transition-opacity hover:underline focus:opacity-100 group-hover/sim:opacity-100">
                 Open rule <ArrowUpRight size={12} />
               </button>
             </div>

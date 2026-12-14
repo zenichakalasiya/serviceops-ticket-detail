@@ -28,10 +28,10 @@ const norm = (s: string) => s.toLowerCase();
 function Hl({ text, q }: { text: string; q: string }) {
   const i = q ? norm(text).indexOf(norm(q)) : -1;
   if (i < 0) return <>{text}</>;
-  return <>{text.slice(0, i)}<mark className="rounded-sm bg-[color:var(--detail-tag-warning-bg,#FEF3C7)] px-px text-inherit">{text.slice(i, i + q.length)}</mark>{text.slice(i + q.length)}</>;
+  return <>{text.slice(0, i)}<mark className="rounded-sm bg-[color:var(--form-rule-warning-tag-bg,var(--detail-tag-warning-bg,#FEF3C7))] px-px text-inherit">{text.slice(i, i + q.length)}</mark>{text.slice(i + q.length)}</>;
 }
 
-const CTA = 'inline-flex flex-shrink-0 items-center gap-1 text-[12px] font-medium text-[color:var(--page-link-color,#3D8BD0)] hover:underline';
+const CTA = 'inline-flex flex-shrink-0 items-center gap-1 text-[12px] font-medium text-[color:var(--detail-accent,#3D8BD0)] hover:underline';
 
 function KindTag({ kind }: { kind: ConflictKind }) {
   const t = KIND_TONE[kind];
@@ -195,7 +195,7 @@ export function FormRuleCheckPanel({ tab, onTab, ready, conflicts, similar, fiel
               className={'flex items-center gap-1.5 border-b-2 px-2 py-3 text-[13px] transition-colors ' + (on ? 'border-[color:var(--tab-active-color,#3D8BD0)] font-medium text-[color:var(--tab-active-color,#3D8BD0)]' : 'border-transparent text-[color:var(--tab-inactive-color,#6b7280)] hover:border-[color:var(--default-button-border,#CBD5E1)] hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)]')}>
               {t.label}
               {t.n !== undefined && (
-                <span className={'rounded-full px-1.5 text-[11px] font-semibold tabular-nums ' + (t.n === 0 ? 'bg-[color:var(--detail-segment-active-bg,#F1F5F9)] text-[color:var(--detail-text-faint,#98A2B3)]' : t.tone === 'red' ? 'bg-[color:var(--detail-tag-danger-bg,#FEF2F2)] text-[color:var(--detail-tag-danger-text,#DC2626)]' : 'bg-[color:var(--detail-tag-warning-bg,#FFF7E6)] text-[color:var(--detail-tag-warning-text,#B45309)]')}>{t.n}</span>
+                <span className={'rounded-full px-1.5 text-[11px] font-semibold tabular-nums ' + (t.n === 0 ? 'bg-[color:var(--detail-segment-active-bg,#F1F5F9)] text-[color:var(--detail-text-faint,#98A2B3)]' : t.tone === 'red' ? 'bg-[color:var(--detail-tag-danger-bg,#FEF2F2)] text-[color:var(--detail-tag-danger-text,#DC2626)]' : 'bg-[color:var(--form-rule-warning-tag-bg,var(--detail-tag-warning-bg,#FFF7E6))] text-[color:var(--detail-tag-warning-text,#B45309)]')}>{t.n}</span>
               )}
             </button>
           );
@@ -334,7 +334,7 @@ export function FormRuleCheckPanel({ tab, onTab, ready, conflicts, similar, fiel
               <>
                 <div className="flex items-start gap-3">
                   <h3 className="min-w-0 flex-1 text-[15px] font-semibold leading-snug text-[color:var(--page-text-color,#1D2A3E)]"><Hl text={curSim.rule.name} q={sq} /></h3>
-                  <button type="button" onClick={() => onOpenRule(curSim.rule.id)} className={CTA + ' mt-0.5'}>Update this rule <ArrowUpRight size={13} /></button>
+                  <button type="button" onClick={() => onOpenRule(curSim.rule.id)} className={CTA + ' mt-0.5'}>Open rule <ArrowUpRight size={13} /></button>
                 </div>
                 <p className="mt-1 text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">{ruleMeta(curSim.rule)}</p>
                 {([

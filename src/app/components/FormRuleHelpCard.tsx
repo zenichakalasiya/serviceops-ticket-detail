@@ -180,7 +180,7 @@ export function FormRuleHelpSections({ onWatch, look = 'grouped', watchOnTop = t
         <div className="truncate text-[12px] text-[color:var(--detail-text-secondary,#64748B)]">See how a rule is built in 1 min.</div>
       </div>
       <button type="button" onClick={onWatch}
-        className="inline-flex h-8 flex-shrink-0 items-center gap-1.5 rounded border border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--page-background-color,#fff)] px-3 text-[12px] font-medium text-[color:var(--detail-accent,#3D8BD0)] transition-colors hover:bg-[color:var(--detail-pill-bg,#EBF5FF)]">
+        className="inline-flex h-8 flex-shrink-0 items-center gap-1.5 rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-3 text-[12px] font-medium text-[color:var(--default-button-text,#364658)] transition-colors hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)]">
         <PlayIcon size={14} /> Watch video
       </button>
     </div>}
@@ -207,7 +207,7 @@ export function FormRuleHelpSections({ onWatch, look = 'grouped', watchOnTop = t
     {/* V1 keeps the link at the foot. */}
     {!watchOnTop && (
       <div className="mt-5 flex items-center gap-4 text-[12.5px]">
-        <button type="button" onClick={onWatch} className="inline-flex items-center gap-1 text-[12.5px] font-medium text-[color:var(--page-link-color,#3D8BD0)] hover:underline">
+        <button type="button" onClick={onWatch} className="inline-flex items-center gap-1 text-[12.5px] font-medium text-[color:var(--detail-accent,#3D8BD0)] hover:underline">
           <CirclePlay size={13} /> Watch the 1-min video
         </button>
       </div>

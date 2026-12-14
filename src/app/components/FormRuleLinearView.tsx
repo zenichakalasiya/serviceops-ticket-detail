@@ -378,7 +378,7 @@ export function FormRuleLinearView({ api, side }: { api: LinearApi; side: React.
                                 <div className="flex items-center gap-1.5">
                                   <span className="text-[11px] font-medium" style={{ color: KIND_TONE[x.kind].fg }}>{x.kind}</span>
                                   <span className="truncate text-[11px] text-[color:var(--detail-text-secondary,#64748B)]">· {x.other.name}</span>
-                                  <button type="button" onClick={() => openOther(x.other.id)} className="ml-auto flex-shrink-0 text-[color:var(--page-link-color,#3D8BD0)]" title="Open rule"><ArrowUpRight size={12} /></button>
+                                  <button type="button" onClick={() => openOther(x.other.id)} className="ml-auto flex-shrink-0 text-[color:var(--detail-accent,#3D8BD0)]" title="Open rule"><ArrowUpRight size={12} /></button>
                                 </div>
                                 <div className="mt-1.5 text-[12px] leading-[1.5] text-[color:var(--detail-text,#364658)]">This rule: {x.mine.charAt(0).toLowerCase() + x.mine.slice(1)}. They: {x.theirs.charAt(0).toLowerCase() + x.theirs.slice(1)}.</div>
                                 <div className="mt-1 text-[11px] leading-[1.5] text-[color:var(--detail-text-muted,#7B8FA5)]">{x.outcome}</div>

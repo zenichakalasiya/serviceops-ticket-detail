@@ -39,16 +39,15 @@ const stripSvg = (m: string) => m.replace(/^<svg[^>]*>/, '').replace(/<\/svg>$/,
  *  theme that is ON now (Zeni, 2 Dec 2026: the slides follow the theme, like the video), falling back to its hex. */
 const VAR_RE = /var\((--[\w-]+),\s*((?:[^()]|\([^()]*\))*)\)/g;
 const plainHex = (m: string) => {
-  /* The files are ALWAYS the LIGHT look of the current palette (Zeni, 4 Dec 2026): the dark-mode attribute is
-     lifted while the values are read and put straight back — no paint happens in between. */
-  const html = document.documentElement;
-  const dark = html.getAttribute('data-theme');
-  if (dark) html.removeAttribute('data-theme');
-  const css = getComputedStyle(html);
+  /* The files follow the theme that is ON (Zeni, 14 Dec 2026 — supersedes "always light", 4 Dec): dark mode gets
+     dark slides, as the video does. Nested var() fallbacks are resolved too, innermost last. */
+  const css = getComputedStyle(document.documentElement);
   const vals = new Map<string, string>();
-  for (const [, name] of m.matchAll(VAR_RE)) if (!vals.has(name)) vals.set(name, css.getPropertyValue(name).trim());
-  if (dark) html.setAttribute('data-theme', dark);
-  return m.replace(VAR_RE, (_, name: string, fb: string) => vals.get(name) || fb);
+  const val = (n: string) => { if (!vals.has(n)) vals.set(n, css.getPropertyValue(n).trim()); return vals.get(n)!; };
+  let out = m;
+  for (let i = 0; i < 4 && VAR_RE.test(out); i++) { VAR_RE.lastIndex = 0; out = out.replace(VAR_RE, (_, name: string, fb: string) => val(name) || fb); }
+  VAR_RE.lastIndex = 0;
+  return out;
 };
 
 function slideModel(ch: number): Slide {

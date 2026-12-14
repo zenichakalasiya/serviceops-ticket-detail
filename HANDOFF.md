@@ -1,4 +1,37 @@
-# Handoff — 2026-12-11 (later)
+# Handoff — 2026-12-14 (Request Form session)
+
+## Read first
+CLAUDE.md › "Request Form polish (14 Dec 2026, Zeni)" (just above "## Parked features").
+
+## What we worked on this session
+Matched Form Rules / Form Builder drawers to the dev build (10.20.41.113:3001) and polished the rule-builder guide video.
+
+## Completed
+- Drawer titles/subtitles copied from dev; Watch video secondary; no icons on By rule / By field; links = theme primary.
+- Similar rules: matching actions only + empty state. Show Rules: Trigger tab, Trigger block, field name in blue, blue Trigger icon.
+- Guide video + slides: real borders/corners, panels aligned to titles, no card borders, dark ground fixed, slides follow the theme.
+
+## In progress
+Nothing mid-flight.
+
+## Next steps
+- Zeni to confirm what "Trigger" means in dev's Show Rules tab (we use: On Field Change + field in a condition).
+- Ask Zeni: build dev's "User Fields Mapping" drawer (form gear)? Ours only toasts.
+- Dev bug seen: empty Show Rules drawer prints the raw key `field_rules_empty_all` — could go in the review artifact.
+
+## Decisions made
+- Add Condition / Add Action stay blue (earlier Zeni decision); every other text link uses the primary.
+- Dark slides: ground darkest, cards one step lighter, no outline (Zeni rejected the outline).
+
+## Gotchas & notes
+- theme.css has a large UNCOMMITTED change from another session — only the guide block at its foot was committed here.
+- Slides are built from GuideScene; change the scene and the SVG/GIF follow.
+
+---
+
+# Earlier handoff (other session) — kept below
+
+## Handoff — 2026-12-11 (later)
 
 ## Read first
 CLAUDE.md › "Patch Overview — AI Sentiment Analysis" (new, bottom of the file).

@@ -16,16 +16,18 @@ import { NoFieldRulesArt } from './FormRuleArt';
  * Both hand the field to the rule editor as a CONDITION (Create New Rule / Reuse Rule). */
 
 type Use = 'condition' | 'action' | 'both';
-type Filter = 'all' | Use;
+type Filter = 'all' | Use | 'trigger';
 
 const useOf = (r: FormRule, id: string): Use | null => {
   const c = r.groups.some((g) => g.conditions.some((x) => x.fieldId === id));
   const a = r.actions.some((x) => x.fieldIds.includes(id));
   return c && a ? 'both' : c ? 'condition' : a ? 'action' : null;
 };
+/** A TRIGGER rule runs the moment this field changes: On Field Change, with the field among its conditions. */
+const triggersOn = (r: FormRule, id: string) => r.event === 'On Field Change' && r.groups.some((g) => g.conditions.some((x) => x.fieldId === id));
 const BEHAVIOUR: Record<Use, string> = { condition: 'Condition', action: 'Action', both: 'Condition & Action' };
 const FILTERS: { id: Filter; label: string }[] = [
-  { id: 'all', label: 'All' }, { id: 'condition', label: 'Conditions' }, { id: 'action', label: 'Actions' },
+  { id: 'all', label: 'All' }, { id: 'condition', label: 'Conditions' }, { id: 'trigger', label: 'Trigger' }, { id: 'action', label: 'Actions' },
 ];
 
 const VERB: Record<ActionType, string> = {
@@ -66,7 +68,7 @@ function Sheet({ title, sub, onClose, children, wide }: { title: string; sub: Re
 }
 
 const DocLink = () => (
-  <button type="button" onClick={() => toast.success('Opening the Form Rules docs')} className="inline-flex items-center gap-1 text-[13px] font-medium text-[color:var(--page-link-color,#3D8BD0)] hover:underline">
+  <button type="button" onClick={() => toast.success('Opening the Form Rules docs')} className="inline-flex items-center gap-1 text-[13px] font-medium text-[color:var(--detail-accent,#3D8BD0)] hover:underline">
     Doc <ExternalLink size={12} />
   </button>
 );
@@ -230,9 +232,12 @@ function Clipped({ items, max, title }: { items: string[]; max: number; title: s
   );
 }
 
+/** The field this panel is about, wherever it appears: ACTIVE blue (Zeni, 14 Dec 2026). */
+const HL = 'font-medium text-[color:var(--blue-60,#2474FF)]';
+
 function RuleBody({ rule, field, fields }: { rule: FormRule; field: FormField; fields: FormField[] }) {
   const label = (id: string) => fields.find((f) => f.id === id)?.label ?? id;
-  const name = (id: string) => <span className={id === field.id ? 'font-medium text-[color:var(--detail-accent,#2C6CA8)]' : 'font-medium text-[color:var(--page-text-color,#1D2A3E)]'}>{label(id)}</span>;
+  const name = (id: string) => <span className={id === field.id ? HL : 'font-medium text-[color:var(--page-text-color,#1D2A3E)]'}>{label(id)}</span>;
   const cond = (c: Condition) => {
     const v = c.value.filter(Boolean);
     const op = opLabel(c.op, fields.find((f) => f.id === c.fieldId)?.kind);
@@ -254,12 +259,23 @@ function RuleBody({ rule, field, fields }: { rule: FormRule; field: FormField; f
 
   return (
     <div className="border-t border-[color:var(--detail-border-soft,#EEF2F6)] px-4 pb-4 pt-3">
-      <div className="flex items-center gap-2 text-[13px] text-[color:var(--detail-text,#364658)]">
-        <span className="flex size-[14px] flex-shrink-0 items-center justify-center text-[color:var(--detail-text-secondary,#5A6D84)]"><History size={13} /></span>
-        <span>{applies} <span className="text-[color:var(--detail-text-faint,#98A2B3)]">·</span> {event} <span className="text-[color:var(--detail-text-faint,#98A2B3)]">·</span> {rule.execution}</span>
+      {/* The Similar rules sidebar's Trigger block (Zeni, 14 Dec 2026): the three fields, label over value. */}
+      <div>
+        <Head icon={<History size={13} />} tone="var(--blue-60,#3D8BD0)">Trigger</Head>
+        <div className="grid grid-cols-3 gap-4 pl-[22px]">
+          {([['Rule Event', event], ['Rule Execution On', rule.execution], ['Rule Applicable For', applies || 'All Users']] as const).map(([l, v]) => (
+            <div key={l} className="flex min-w-0 flex-col gap-0.5">
+              <span className="text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">{l}</span>
+              <span className="truncate text-[13px] font-medium text-[color:var(--detail-text,#364658)]">{v}</span>
+            </div>
+          ))}
+        </div>
+        {triggersOn(rule, field.id) && (
+          <p className="mt-2 pl-[22px] text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">Runs every time <span className={HL}>{field.label}</span> changes.</p>
+        )}
       </div>
 
-      <div className="mt-5">
+      <div className="mt-6">
         <Head icon={<FilterIcon size={13} />} tone="var(--orange-50,#F58518)">Conditions</Head>
         {groups.length === 0 ? <p className="pl-[22px] text-[13px] text-[color:var(--detail-text-muted,#7B8FA5)]">None — runs every time</p> : groups.map((g, gi) => (
           <div key={g.id}>
@@ -316,9 +332,10 @@ export function FieldRulesPanel({ field, fields, rules, onClose, onCreate, onReu
   const [filter, setFilter] = useState<Filter>('all');
   const [open, setOpen] = useState<Set<string>>(() => new Set(allUsing[0] ? [allUsing[0].r.id] : []));
   const toggle = (id: string) => setOpen((s) => { const n = new Set(s); if (n.has(id)) n.delete(id); else n.add(id); return n; });
-  const count = (f: Filter) => (f === 'all' ? using.length : using.filter((x) => x.use === f).length);
+  const inFilter = (x: { r: FormRule; use: Use }, f: Filter) => f === 'all' || (f === 'trigger' ? triggersOn(x.r, field.id) : x.use === f);
+  const count = (f: Filter) => using.filter((x) => inFilter(x, f)).length;
   const term = q.trim().toLowerCase();
-  const shown = using.filter((x) => (filter === 'all' || x.use === filter) && (!term || x.r.name.toLowerCase().includes(term)));
+  const shown = using.filter((x) => inFilter(x, filter) && (!term || x.r.name.toLowerCase().includes(term)));
   const SECTIONS: { use: Use; title: string; line: string }[] = [
     { use: 'condition', title: 'Used as condition', line: `Uses ${field.label} as a condition` },
     { use: 'action', title: 'Used as action', line: `Uses ${field.label} as an action` },
@@ -326,7 +343,7 @@ export function FieldRulesPanel({ field, fields, rules, onClose, onCreate, onReu
   ];
 
   return (
-    <Sheet title={`Rules applying on field - ${field.label}`} onClose={onClose} sub="Rules that use this field in a condition, or change it with an action.">
+    <Sheet title={`Rules for ${field.label}`} onClose={onClose} sub="See all form rules that use this field.">
       {onCreate && <CreateCta onCreate={onCreate} />}
       <div className={onCreate ? 'mt-6' : ''}><Toolbar q={q} setQ={setQ} filter={filter} setFilter={setFilter} count={count} placeholder="Search rules" /></div>
       <label className="mt-3 inline-flex cursor-pointer select-none items-center gap-2 text-[13px] text-[color:var(--detail-text,#364658)]">

@@ -919,7 +919,7 @@ export function FormRuleEditor({ rule, rules, fields, onCancel, onSave, onOpenRu
                                     <span className="size-1.5 flex-shrink-0 rounded-full" style={{ backgroundColor: KIND_TONE[x.kind].fg }} />
                                     <span className="font-medium" style={{ color: KIND_TONE[x.kind].fg }}>{x.kind}</span>
                                     <span className="min-w-0 truncate text-[color:var(--detail-text-secondary,#64748B)]">— {x.other.name}: {x.theirs.charAt(0).toLowerCase() + x.theirs.slice(1)}</span>
-                                    <button type="button" onClick={() => showCheck('conflicts')} className="flex-shrink-0 text-[11px] font-medium text-[color:var(--page-link-color,#3D8BD0)] hover:underline">Details</button>
+                                    <button type="button" onClick={() => showCheck('conflicts')} className="flex-shrink-0 text-[11px] font-medium text-[color:var(--detail-accent,#3D8BD0)] hover:underline">Details</button>
                                   </div>
                                 ))}
                               </div>
@@ -1067,7 +1067,7 @@ export function FormRuleEditor({ rule, rules, fields, onCancel, onSave, onOpenRu
   const relDrawer = SUMMARY.includes(version) && relOpen && (
     relOpen === 'conflicts' ? (
       <RelatedDrawer title="Resolve conflicts"
-        sub="Other rules change the same fields the opposite way to yours. Fix them so the form behaves as you expect."
+        sub="Rules with actions that conflict with the actions in your new rule."
         onClose={() => { setRelOpen(null); setRelHelp(false); setRelField(null); }} hideHead={relHelp}>
         <FormRuleConflictReview key={relField ?? 'all'} sidebar helpProminent={version === 'V3'} /* V3 dropped the top "How to resolve" card (Zeni, 9 Oct 2026): the bar at the foot opens the steps as a page with a back arrow, as in V1/V2. */ initialMode={relField ? 'field' : 'rule'} initialSel={relField ?? undefined}
           onHelpChange={setRelHelp} onClose={() => { setRelOpen(null); setRelHelp(false); setRelField(null); }} conflicts={conflicts} rules={rules} currentExecution={draft.execution} fieldLabel={(id) => fieldById(id)?.label ?? id}
@@ -1075,7 +1075,7 @@ export function FormRuleEditor({ rule, rules, fields, onCancel, onSave, onOpenRu
       </RelatedDrawer>
     ) : (
       <RelatedDrawer title="Similar rules"
-        sub="These rules already run in the same situation as yours. Add your actions to one of them instead of a new rule."
+        sub="Rules with similar triggers and conditions to your new rule."
         onClose={() => setRelOpen(null)}>
         <SimilarRulesView similar={similar} fields={fields} conditionLines={conditionLines}
           conditionGroups={draft.groups.map((g) => ({ join: g.join, conds: g.conditions.filter((x) => x.fieldId && x.op).map((x) => ({ join: x.join, text: conditionText(x, fields), more: x.value.filter(Boolean).length > 2 ? x.value.filter(Boolean).slice(2) : undefined })) })).filter((g) => g.conds.length)}
@@ -1159,7 +1159,7 @@ export function FormRuleEditor({ rule, rules, fields, onCancel, onSave, onOpenRu
                     <ul className="mt-2 space-y-0.5">
                       {[...s.common, ...s.others].slice(0, 4).map((t) => <li key={t} className="text-[12px] text-[color:var(--detail-text-secondary,#64748B)]">• {t}</li>)}
                     </ul>
-                    <button type="button" onClick={() => openOther(s.rule.id)} className="mt-2.5 inline-flex h-7 items-center gap-1 rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-2.5 text-[12px] font-medium text-[color:var(--page-link-color,#3D8BD0)] transition-colors hover:bg-[color:var(--detail-pill-bg,#EBF5FF)]">
+                    <button type="button" onClick={() => openOther(s.rule.id)} className="mt-2.5 inline-flex h-7 items-center gap-1 rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-2.5 text-[12px] font-medium text-[color:var(--detail-accent,#3D8BD0)] transition-colors hover:bg-[color:var(--detail-pill-bg,#EBF5FF)]">
                       Add to this rule <ArrowUpRight size={12} />
                     </button>
                   </div>

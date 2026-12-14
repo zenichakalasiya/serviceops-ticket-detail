@@ -225,7 +225,7 @@ export function FormFieldEditPanel({ field, onClose, onUpdate }: {
       <div className="flex h-full w-[720px] max-w-full flex-col bg-[color:var(--page-background-color,#fff)] shadow-xl" onMouseDown={(e) => e.stopPropagation()}>
         <div className="flex items-center gap-3 border-b border-[color:var(--detail-border,#E5E7EB)] px-5 py-4">
           <h2 className="min-w-0 flex-1 truncate text-[16px] font-semibold text-[color:var(--page-text-color,#1D2A3E)]">
-            Edit {kindLabel(field.kind)} Field <span className="font-normal text-[color:var(--detail-text-faint,#98A2B3)]">:</span> {d.label || field.label}
+            Edit {field.system ? '' : kindLabel(field.kind) + ' '}Field <span className="font-normal text-[color:var(--detail-text-faint,#98A2B3)]">:</span> {d.label || field.label}
           </h2>
           <button type="button" onClick={onClose} title="Close" className="flex size-8 items-center justify-center rounded text-[color:var(--detail-text-secondary,#64748B)] transition-colors hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)]"><X size={18} /></button>
         </div>
