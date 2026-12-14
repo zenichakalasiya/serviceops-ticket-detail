@@ -18,6 +18,7 @@ import { setVmCveUi, setVmEpColUi, setVmEpUi, setVmFunnelUi, setVmKpiUi, setVmKp
 import { BUILDERS, setFormStudioUi, useFormStudioUi } from './formStudioUi';
 import { formModuleBySlug } from './formStudioData';
 import { DEPLOY_POLICY_UI_TIPS, setDeployPolicyUi, useDeployPolicyUi } from './deploymentPolicyUi';
+import { setWorkflowUi, useWorkflowUi } from './workflow/workflowUi';
 
 /** Exported so the Support Portal preview renders the same mark the product header does. */
 export function MotadataLogo() {
@@ -161,6 +162,25 @@ function FormRuleUiSwitch() {
 }
 
 /** V1 / V2 of the Request Form screens (Zeni, 26 Oct 2026) — see formRuleRelease.ts. */
+/* Admin › Workflow: V1 = the first port (Linear only) · V2 = the whole Linear + Node builder (10 Dec 2026). */
+function WorkflowUiSwitch() {
+  const [hash, setHash] = useState(() => location.hash);
+  const v = useWorkflowUi();
+  useEffect(() => {
+    const on = () => setHash(location.hash);
+    window.addEventListener('hashchange', on);
+    const t = window.setInterval(on, 500);
+    return () => { window.removeEventListener('hashchange', on); window.clearInterval(t); };
+  }, []);
+  if (!hash.startsWith('#/admin/workflow')) return null;
+  return (
+    <div className="pill-track" title="Workflow builder version">
+      <button type="button" aria-pressed={v === 'v1'} onClick={() => setWorkflowUi('v1')}>V1</button>
+      <button type="button" aria-pressed={v === 'v2'} onClick={() => setWorkflowUi('v2')}>V2</button>
+    </div>
+  );
+}
+
 function FormRuleReleaseSwitch() {
   const [hash, setHash] = useState(() => location.hash);
   const v = useFormRuleRelease();
@@ -384,6 +404,7 @@ export function Header({ selectedCount, onOpenAdmin }: HeaderProps) {
             Restoring it is this line plus FINAL_UI in FormRuleEditor. */}
         {false && <FormRuleUiSwitch />}
         <FormRuleReleaseSwitch />
+        <WorkflowUiSwitch />
         <CreateFormUiSwitch />
         <FormStudioUiSwitch />
         {/* Hidden: V2 is the only rule-group builder (29 Oct 2026). */}

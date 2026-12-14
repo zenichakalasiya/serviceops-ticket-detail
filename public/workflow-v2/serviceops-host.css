@@ -1,0 +1,376 @@
+/* ServiceOps host layer for the Workflow V2 builder — font, theme colours and control styling.
+ *
+ * The builder (public/workflow-v2/, copied unchanged from D:\Motadata\Workflow_Sidebar_scroll by
+ * scripts/sync-workflow-v2.mjs) is styled through its own CSS variables. This file points those
+ * variables at this product's (copied into the page by serviceops-host.js) and restyles the few
+ * controls our design system draws differently. It changes how things LOOK, never what they do.
+ * Every var() keeps the builder's original colour as its fallback, so the Blue theme — which
+ * defines almost none of these variables — looks as the builder always did.
+ * Everything hangs off `html.so-host`, so the source files render untouched without this layer. */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+/* ================================================================ font */
+html.so-host body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif !important; }
+html.so-host .wf-tip,
+html.so-host.embed [data-nf="bar"] { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important; }
+html.so-host button, html.so-host input, html.so-host textarea, html.so-host select { font-family: inherit; }
+
+/* ================================================================ canvas page: colour variables */
+html.so-host:not(.embed) {
+  --page-text: var(--detail-text, #364658);
+  --ink: var(--detail-text, #101828);
+  --gray-label: var(--detail-text-muted, #7b8fa5);
+  --light-gray-text: var(--input-placeholder-color, #a5bad0);
+  --border: var(--field-border-color, #dfe5ed);
+  --chrome-border: var(--detail-border, #e8ecf1);
+  --chrome-hover: var(--dropdown-hover-background, #f2f5f9);
+  --switch-bg: var(--detail-pill-bg, #eef2f6);
+  --primary: var(--detail-accent, #3d8bd0);
+  --critical: var(--red-60, #f25c4e);
+  --major: var(--orange-50, #f58518);
+  --white: var(--page-background-color, #fff);
+  --neutral-darker: var(--tooltip-background-color, #14212d);
+  --chrome-top: 46px;   /* the product row is hidden — only the workflow bar sits above the canvas */
+}
+
+/* ================================================================ canvas page: our chrome replaces theirs */
+/* The product header, left navigation and its hover edge belong to ServiceOps itself. */
+html.so-host .appbar,
+html.so-host .navflyout,
+html.so-host .nav-hot,
+html.so-host #edgeHandle { display: none !important; }
+/* Design-review switches, fixed at their defaults (Detach 3 · Trigger 1 · Skeleton 2 · Loop 1). */
+html.so-host #dtRailVer,
+html.so-host #loopVer,
+html.so-host #trigVer,
+html.so-host #skelVer,
+html.so-host #skelBtn,
+html.so-host #popVer { display: none !important; }
+
+/* Back to workflows — added by serviceops-host.js */
+html.so-host .so-back {
+  width: 32px; height: 32px; flex-shrink: 0; margin-right: 4px; padding: 0;
+  display: inline-flex; align-items: center; justify-content: center;
+  border: 0; border-radius: 4px; background: none; cursor: pointer;
+  color: var(--detail-text-secondary, #64748b); transition: background .15s, color .15s;
+}
+html.so-host .so-back:hover { background: var(--dropdown-hover-background, #f3f4f6); color: var(--detail-text, #364658); }
+
+/* Workflow bar */
+html.so-host .page-title { font-size: 16px; font-weight: 600; color: var(--detail-text, #364658); }
+html.so-host .state-pill { height: 22px; padding: 0 8px; border-radius: 2px; font-size: 12px; font-weight: 500; }
+html.so-host .state-pill.draft { background: var(--detail-tag-warning-bg, #fdf3d8); color: var(--detail-tag-warning-text, #9a6700); }
+html.so-host .state-pill.live { background: var(--detail-tag-success-bg, #e7f6ed); color: var(--detail-tag-success-text, #15803d); }
+
+/* Linear | Node = the product's pill track */
+html.so-host .viewswitch { padding: 3px; gap: 2px; border-radius: 8px; background: #eef2f6; }
+html.so-host .vs-btn { height: 26px; padding: 0 10px; border-radius: 6px; font-size: 12px; color: var(--detail-text, #364658); }
+html.so-host .vs-btn:hover { background: rgba(255, 255, 255, .55); }
+html.so-host .vs-btn.active { background: #fff; color: var(--detail-text, #364658); font-weight: 500; box-shadow: 0 1px 3px rgba(16, 24, 40, .10), 0 1px 2px rgba(16, 24, 40, .06); }
+
+/* Primary button = the product's primary */
+html.so-host .btn-blue,
+html.so-host .split-caret {
+  background: var(--primary-button-bg, #3d8bd0); color: var(--primary-button-text, #fff);
+}
+html.so-host .btn-blue:hover,
+html.so-host .split-caret:hover { filter: none; background: var(--primary-button-hover-bg, #3478b5); }
+html.so-host .btn-blue { border-radius: 4px; }
+html.so-host .split .btn-blue { border-radius: 4px 0 0 4px; }
+html.so-host .split-caret { border-radius: 0 4px 4px 0; }
+
+/* Secondary / icon buttons: 4px corners and the product's button border */
+html.so-host .btn-outline,
+html.so-host .cbtn.bordered { border-color: var(--default-button-border, #dfe5ed); border-radius: 4px; }
+html.so-host .btn-outline { color: var(--detail-text, #364658); }
+html.so-host .cbtn { border-radius: 4px; color: var(--detail-text-secondary, #64748b); }
+html.so-host .cbtn:hover { background: var(--dropdown-hover-background, #f3f4f6); color: var(--detail-text, #364658); }
+
+/* Enabled: the product's toggle (filled track, white knob) — the ON / OFF word is kept, inside it */
+html.so-host .enable-row { color: var(--detail-text, #364658); }
+html.so-host .switch { border-color: transparent; background: var(--border-color-hover, #cbd5e1); }
+html.so-host .switch.on { background: var(--primary-button-bg, #3d8bd0); }
+html.so-host .switch i, html.so-host .switch.on i { background: #fff; box-shadow: 0 1px 2px rgba(16, 24, 40, .2); }
+html.so-host .switch span { color: #fff; }
+
+/* Tooltips: the product's tooltip colour and 4px corners */
+html.so-host .wf-tip { border-radius: 4px; color: var(--tooltip-text-color, #fff); }
+
+/* ================================================================ Linear page (embedded builder) */
+html.so-host.embed[data-theme="light"] {
+  --accent: var(--detail-accent, #3d8bd0);
+  --accent2: var(--primary-button-hover-bg, #3279ba);
+  --c-when: var(--detail-accent, #3d8bd0);
+  --c-when-bg: color-mix(in srgb, var(--detail-accent, #3d8bd0) 13%, #fff);
+  --c-when-h: color-mix(in srgb, var(--detail-accent, #3d8bd0) 5%, #fff);
+  --border2: var(--field-border-color, #dfe5ed);
+}
+html.so-host.embed [data-pop-root],
+html.so-host.embed [data-pop-help],
+html.so-host.embed [data-nf="side"] {
+  --text: var(--detail-text, #364658);
+  --ink-mid: var(--detail-text, #364658);
+  --muted: var(--detail-text-muted, #7b8fa5);
+  --faint: var(--input-placeholder-color, #a5bad0);
+  --border2: var(--field-border-color, #dfe5ed);
+}
+
+/* ================================================================ Linear page: the welcome card and the
+   interactive walkthrough, drawn like the product's own popups — white surface, 8px corners, the product
+   border and shadow, 4px controls, the primary button without glow or lift. The step colours (WHEN blue,
+   IF amber, THEN green) stay: they name the part of the sentence each step builds. The source gives these
+   no hook attributes, so they are reached by their own class lists. */
+html.so-host.embed {
+  --so-pop-shadow: 0 10px 15px -3px rgba(16, 24, 40, .10), 0 4px 6px -4px rgba(16, 24, 40, .10);
+}
+/* welcome card ("Build automations in plain English") */
+html.so-host.embed .guidein.rounded-\[20px\] { border-radius: 8px !important; border-color: var(--detail-border, #dfe5ed) !important; box-shadow: var(--so-pop-shadow) !important; }
+html.so-host.embed .guidein.rounded-\[20px\] .rounded-2xl { border-radius: 8px !important; }
+html.so-host.embed .guidein.rounded-\[20px\] .text-\[length\:var\(--fs-20\)\] { font-size: 18px !important; font-weight: 600 !important; color: var(--detail-text, #1d2a3e) !important; }
+html.so-host.embed .guidein.rounded-\[20px\] span.rounded-full.uppercase { border-radius: 2px !important; }
+html.so-host.embed .guidein.rounded-\[20px\] button.rounded-xl {
+  height: 32px !important; padding: 0 14px !important; border-radius: 4px !important; font-size: 13px !important; font-weight: 500 !important;
+  background: var(--primary-button-bg, #3d8bd0) !important; color: var(--primary-button-text, #fff) !important;
+  box-shadow: none !important; transform: none !important;
+}
+html.so-host.embed .guidein.rounded-\[20px\] button.rounded-xl:hover { background: var(--primary-button-hover-bg, #3478b5) !important; }
+html.so-host.embed .guidein.rounded-\[20px\] .justify-between > button:first-child {
+  height: 32px; padding: 0 12px; margin-left: -12px; border-radius: 4px;
+  color: var(--detail-text-secondary, #64748b) !important; font-weight: 500;
+}
+html.so-host.embed .guidein.rounded-\[20px\] .justify-between > button:first-child:hover { background: var(--dropdown-hover-background, #f3f4f6); color: var(--detail-text, #364658) !important; }
+
+/* walkthrough: the "You're building" goal bar and the step card */
+html.so-host.embed div.top-\[68px\].z-\[59\],
+html.so-host.embed div.rounded-2xl.px-4.py-3\.5 {
+  border-radius: 8px !important; border: 1px solid var(--detail-border, #dfe5ed) !important;
+  box-shadow: var(--so-pop-shadow) !important; background: var(--page-background-color, #fff) !important;
+}
+html.so-host.embed div.rounded-2xl.px-4.py-3\.5 button.rounded-lg {
+  height: 32px; border-radius: 4px !important; font-size: 13px !important; font-weight: 500 !important;
+  background: var(--primary-button-bg, #3d8bd0) !important; color: var(--primary-button-text, #fff) !important;
+  box-shadow: none !important; transform: none !important;
+}
+html.so-host.embed div.rounded-2xl.px-4.py-3\.5 button.rounded-lg:hover { background: var(--primary-button-hover-bg, #3478b5) !important; }
+html.so-host.embed div.rounded-2xl.px-4.py-3\.5 button:not(.rounded-lg) { color: var(--detail-text-secondary, #64748b) !important; }
+html.so-host.embed div.rounded-2xl.px-4.py-3\.5 button:not(.rounded-lg):hover { color: var(--detail-text, #364658) !important; text-decoration: underline; }
+/* the dim around the spotlight — the product's overlay tint, not black */
+html.so-host.embed div.absolute.rounded-xl[style*="9999px"] { box-shadow: 0 0 0 9999px rgba(16, 24, 40, .45) !important; border-radius: 8px !important; }
+
+/* ================================================================ Linear page: flow containers at 8px
+   The value cards under a step ("the service desk · Person", "Choose fields · Set up", "Go to this merge"),
+   the "Add step in this branch" / "Add split path" hover bars and the step help card used 10–12px corners;
+   the product's containers are 8px. */
+html.so-host.embed [data-canvas] .rounded-xl,
+html.so-host.embed [data-canvas] [data-iz-card],
+html.so-host.embed [data-canvas] .group\/end > .relative.inline-flex { border-radius: 8px !important; }
+
+/* ================================================================ fonts everywhere (both pages)
+   The source sets Poppins on its popovers, menus and a few labels as well as on <body>; every text
+   element takes Inter. Monospace (cron, code) keeps its own face. */
+html.so-host body *:not(code):not(kbd):not(pre):not(.font-mono):not(svg):not(svg *) { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif !important; }
+
+/* ================================================================ corners: containers 8px, controls 4px
+   The product draws every surface (card, sidebar, popup, dialog, toolbar) at 8px and every control
+   (field, button, search) at 4px. Round pills and chips keep their full rounding. */
+/* — Node view surfaces — */
+html.so-host .sidebar,
+html.so-host .wfpop,
+html.so-host .wfpop-help-card,
+html.so-host .wf-modal,
+html.so-host .bottombar,
+html.so-host .minimap,
+html.so-host .nd .card,
+html.so-host .br-body,
+html.so-host .cond-card,
+html.so-host .email-popup,
+html.so-host .par-slot,
+html.so-host .sticky,
+html.so-host .em-card,
+html.so-host .em-to-pop,
+html.so-host .em-to-refcard,
+html.so-host .ns-card, html.so-host .ls-card, html.so-host .ls-bar,
+html.so-host .rs-n .rs-step, html.so-host .rs-l .rs-card { border-radius: 8px !important; }
+/* — Node view controls — */
+html.so-host .wfpop-search,
+html.so-host .wf-modal-ico,
+html.so-host .edge-ctl,
+html.so-host .fc-walkthrough,
+html.so-host .btn-ghost,
+html.so-host .add-cond,
+html.so-host .add-cond-group { border-radius: 4px !important; }
+html.so-host:not(.embed) input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+html.so-host:not(.embed) textarea,
+html.so-host:not(.embed) select { border-radius: 4px; }
+html.so-host .viewswitch { border-radius: 8px !important; }
+
+/* — Linear view surfaces — */
+html.so-host.embed [data-nf="side"] > *,
+html.so-host.embed [data-pop-root],
+html.so-host.embed [data-pop-help],
+html.so-host.embed [data-nf="bar"],
+html.so-host.embed .loop-frame,
+html.so-host.embed .pop-enter.rounded-2xl,
+html.so-host.embed [data-nf="dt-nc"] .dt-card,
+html.so-host.embed [data-nf="dt-nc"] .dt-ndcard,
+html.so-host.embed [data-nf="dt-menu"],
+html.so-host.embed [data-nf="dt-modal-bg"] .dt-modal,
+html.so-host.embed [data-nf="dt-ghost"],
+html.so-host.embed [data-nf="dt-fly"],
+html.so-host.embed [data-nf="dt-hl"],
+html.so-host.embed [data-nf="side"] .absolute.z-50.rounded-xl,
+html.so-host.embed [data-nf="side"] .rounded-xl,
+html.so-host.embed [data-nf="side"] .rounded-2xl { border-radius: 8px !important; }
+/* — Linear view controls — */
+html.so-host.embed [data-searchbox],
+html.so-host.embed .dt-btnp,
+html.so-host.embed .dt-btnd { border-radius: 4px !important; }
+html.so-host.embed [data-nf="side"] input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+html.so-host.embed [data-nf="side"] textarea { border-radius: 4px; }
+
+/* ================================================================ the source's hard-coded accent blue
+   scripts/sync-workflow-v2.mjs rewrites #3d8bd0 / #3279ba / rgba(61,139,208,a) in the copied stylesheets
+   to these two variables (fallback = the same blue). Here they take the product's accent. */
+html.so-host {
+  --so-accent: var(--detail-accent, #3d8bd0);
+  --so-accent-2: var(--primary-button-hover-bg, #3279ba);
+}
+
+/* ================================================================ Linear view: the "Which record?" popup, the Loop popups
+   ("Loop over", "Which records?", "Which field?") and every other list popup whose rows are a name over a description
+   (numbered record sources). Drawn as the product's RuleSelect dropdown: white 8px surface, 13px semibold
+   title, full-width 13px rows, grey hover, the chosen row on a pale grey with a blue tick (not blue text).
+   Its width is set by the helper line: wide enough that the one-liner takes at most two lines, and the two
+   lines are balanced so neither ends on a single word. */
+html.so-host.embed [data-pop-root]:is(:has([data-nf="rec-help"]), :has(> .overflow-y-auto > button span.flex-col):not(:has(span.w-8))) {
+  width: 336px !important;
+  background: var(--dropdown-background, #fff) !important;
+  border: 1px solid var(--field-border-color, #dfe5ed) !important;
+  box-shadow: var(--so-pop-shadow) !important;
+}
+html.so-host.embed [data-pop-root]:is(:has([data-nf="rec-help"]), :has(> .overflow-y-auto > button span.flex-col):not(:has(span.w-8))) > div:first-child { padding: 12px 16px 2px !important; }
+html.so-host.embed [data-pop-root]:is(:has([data-nf="rec-help"]), :has(> .overflow-y-auto > button span.flex-col):not(:has(span.w-8))) > div:first-child > span {
+  font-size: 13px !important; font-weight: 600 !important; color: var(--detail-text, #1d2a3e) !important;
+}
+html.so-host.embed [data-nf="rec-help"] {
+  padding: 0 16px 12px !important;
+  font-size: 12px !important; line-height: 18px !important;
+  color: var(--detail-text-muted, #7b8fa5) !important;
+  text-wrap: balance;
+}
+html.so-host.embed [data-pop-root]:is(:has([data-nf="rec-help"]), :has(> .overflow-y-auto > button span.flex-col):not(:has(span.w-8))) > div.overflow-y-auto {
+  padding: 4px 0 !important;
+  border-top: 1px solid var(--detail-border-soft, #ecf1f9);
+}
+html.so-host.embed [data-pop-root]:is(:has([data-nf="rec-help"]), :has(> .overflow-y-auto > button span.flex-col):not(:has(span.w-8))) .overflow-y-auto > button {
+  border-radius: 0 !important;
+  padding: 8px 16px !important;
+  color: var(--detail-text, #364658) !important;
+  font-weight: 400 !important;
+  background: transparent !important;
+}
+html.so-host.embed [data-pop-root]:is(:has([data-nf="rec-help"]), :has(> .overflow-y-auto > button span.flex-col):not(:has(span.w-8))) .overflow-y-auto > button:hover,
+html.so-host.embed [data-pop-root]:is(:has([data-nf="rec-help"]), :has(> .overflow-y-auto > button span.flex-col):not(:has(span.w-8))) .overflow-y-auto > button[data-pop-active] {
+  background: var(--dropdown-hover-background, #f9fafb) !important;
+}
+html.so-host.embed [data-pop-root]:is(:has([data-nf="rec-help"]), :has(> .overflow-y-auto > button span.flex-col):not(:has(span.w-8))) .overflow-y-auto > button span.flex-col > span:first-child {
+  font-size: 13px !important; font-weight: 500 !important; line-height: 18px !important; color: var(--detail-text, #1d2a3e) !important;
+}
+html.so-host.embed [data-pop-root]:is(:has([data-nf="rec-help"]), :has(> .overflow-y-auto > button span.flex-col):not(:has(span.w-8))) .overflow-y-auto > button span.flex-col > span:last-child {
+  font-size: 12px !important; line-height: 16px !important; color: var(--detail-text-muted, #7b8fa5) !important; margin-top: 2px;
+  white-space: normal !important; display: -webkit-box !important; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden;
+}
+/* the chosen source: pale grey row + the product's blue tick (the source tints it and colours the words) */
+html.so-host.embed [data-pop-root]:is(:has([data-nf="rec-help"]), :has(> .overflow-y-auto > button span.flex-col):not(:has(span.w-8))) .overflow-y-auto > button[style*="--accent2"] {
+  background: var(--grid-row-selected, #f8fafc) !important;
+}
+html.so-host.embed [data-pop-root]:is(:has([data-nf="rec-help"]), :has(> .overflow-y-auto > button span.flex-col):not(:has(span.w-8))) .overflow-y-auto > button[style*="--accent2"]::after {
+  content: ""; flex: none; width: 16px; height: 16px; margin-left: 8px;
+  background: var(--detail-accent, #3d8bd0);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center / contain no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+/* the [n] after a record in the sentence: the link blue, like an ID */
+html.so-host.embed [data-nf="rec-n"] { color: var(--page-link-color, #3d8bd0) !important; }
+
+/* Instant hover tips (data-tip): the product's dark tooltip — tooltip colour, white 12px words, 4px corners.
+   The record word's tip carries two lines (the step, then the helper); it wraps at the same width as the
+   popup's helper so that line also takes at most two lines. */
+html.so-host.embed [data-tip]:hover::after,
+html.so-host.embed [data-tip-below]:hover::after {
+  background: var(--tooltip-background-color, #364658) !important;
+  color: var(--tooltip-text-color, #fff) !important;
+  border: 0 !important;
+  border-radius: 4px !important;
+  font-family: Inter, sans-serif !important;
+  font-size: 12px !important; font-weight: 400 !important;
+  line-height: 16px !important;
+  padding: 6px 10px !important;
+  box-shadow: 0 4px 12px rgba(16, 24, 40, .16) !important;
+}
+html.so-host.embed .slot:has([data-nf="rec-n"])[data-tip]:hover::after {
+  white-space: pre-line !important;
+  width: 304px !important;
+  text-align: left !important;
+  line-height: 18px !important;
+  padding: 8px 12px !important;
+  text-wrap: balance;
+}
+
+/* ================================================================ Linear view: the WAIT step
+   The source paints the WAIT tag in the canvas grey (--panel2), so on the canvas it disappeared. It takes its
+   own tint from the step-colour family (WHEN blue, IF amber, THEN green, SPLIT red, LOOP cyan): purple, for time. */
+html.so-host.embed span.uppercase.rounded-md[style*="color: var(--text)"][style*="background: var(--panel2)"] {
+  color: var(--purple-70, #6d28d9) !important;
+  background: var(--purple-05, #f3effe) !important;
+}
+/* The sentence starts on the tag's line and wraps under it at the edge, like the other steps. The source put
+   the words in one inline-flex box, which moved to the next line as a whole once it no longer fit beside the tag. */
+html.so-host.embed [data-nf="st"]:has(span.uppercase.rounded-md[style*="background: var(--panel2)"]) span.inline.align-top > span.inline-flex.flex-wrap {
+  display: inline !important;
+}
+html.so-host.embed [data-nf="st"]:has(span.uppercase.rounded-md[style*="background: var(--panel2)"]) span.inline.align-top > span.inline-flex.flex-wrap > * {
+  margin-right: 6px;
+}
+
+/* ================================================================ Linear view: "Add step" / "Add if/else branch" (both, by their own icons)
+   The product's outlined add button (Form Rules' "Add Condition Group"): 32px, 4px corners, the button border on
+   the page colour, a 16px plus, 12px medium words in the text colour, a soft grey on hover. */
+html.so-host.embed button[data-slotctl].h-\[30px\].rounded-lg.border:is(:has(> svg path[d="M12 5v14M5 12h14"]), :has(> svg path[d^="M6 4v5"])) {
+  height: 32px !important;
+  border-radius: 4px !important;
+  border: 1px solid var(--default-button-border, #dfe5ed) !important;
+  background: var(--page-background-color, #fff) !important;
+  padding: 0 12px 0 8px !important;
+  gap: 6px !important;
+  font-size: 12px !important; font-weight: 500 !important;
+  color: var(--detail-text, #364658) !important;
+}
+html.so-host.embed button[data-slotctl].h-\[30px\].rounded-lg.border:is(:has(> svg path[d="M12 5v14M5 12h14"]), :has(> svg path[d^="M6 4v5"])):hover {
+  background: var(--dropdown-hover-background, #f9fafb) !important;
+}
+html.so-host.embed button[data-slotctl] > svg:has(path[d="M12 5v14M5 12h14"]),
+html.so-host.embed button[data-slotctl] > svg:has(path[d^="M6 4v5"]) { width: 16px; height: 16px; }
+html.so-host.embed button[data-slotctl] > svg path[d^="M6 4v5"], html.so-host.embed button[data-slotctl] > svg path[d^="M6 4v5"] + path { stroke-width: 1.75; }
+html.so-host.embed button[data-slotctl] > svg path[d="M12 5v14M5 12h14"] { stroke-width: 1.75; }
+/* a group heading inside those lists ("Values in a field · 1. Incident (trigger)"): the product's list group head —
+   11px uppercase grey, on the rows' 16px edge */
+html.so-host.embed [data-pop-root]:is(:has([data-nf="rec-help"]), :has(> .overflow-y-auto > button span.flex-col):not(:has(span.w-8))) > .overflow-y-auto > div {
+  padding: 8px 16px 4px !important;
+  font-size: 11px !important; font-weight: 600 !important; line-height: 16px !important;
+  text-transform: uppercase; letter-spacing: .04em;
+  color: var(--detail-text-muted, #7b8fa5) !important;
+}
+html.so-host.embed [data-pop-root]:is(:has([data-nf="rec-help"]), :has(> .overflow-y-auto > button span.flex-col):not(:has(span.w-8))) > .overflow-y-auto > div * { padding-left: 0 !important; padding-right: 0 !important; margin-left: 0 !important; }
+
+/* ================================================================ Linear view: the dotted canvas stays put
+   The source draws the dots on a layer INSIDE the scrolling column, so the canvas scrolled with the flow. The dots
+   now sit on the scrolling column itself — an element's own background does not move with its content — so only
+   the workflow scrolls. Same dot, same 22px grid as the embed skin. */
+html.so-host.embed [data-canvas] {
+  background-image: radial-gradient(#d8e0ea 1.3px, transparent 1.3px);
+  background-size: 22px 22px;
+  background-attachment: scroll;
+}
+html.so-host.embed [data-canvas] > .canvas-layer { display: none !important; }

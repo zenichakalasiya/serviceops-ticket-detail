@@ -7,6 +7,7 @@ import { Tooltip, TooltipContent, TooltipTrigger } from '../ui/tooltip';
 import { loadWorkflows, stepCount, triggerLabel, useWorkflows, workflowModule, workflowStore } from './workflowStore';
 import type { WorkflowRecord } from './workflowStore';
 import { onWflHost, wflToFrame } from './wflBridge';
+import { useWorkflowUi } from './workflowUi';
 
 /* Admin › Automation › Workflow.
  *
@@ -32,6 +33,8 @@ const initials = (n: string) => n.split(/\s+/).filter(Boolean).slice(0, 2).map((
 const TONES = ['var(--detail-accent,#3D8BD0)', 'var(--purple-60,#8B5CF6)', 'var(--teal-70,#0EA5A4)', 'var(--orange-50,#F58518)', 'var(--magenta-50,#E25C8A)'];
 const toneFor = (n: string) => TONES[[...n].reduce((h, c) => h + c.charCodeAt(0), 0) % TONES.length];
 
+const NEW_ID = 'new';
+
 interface Props {
   /** The workflow open in the editor, from the URL. */
   openId?: string;
@@ -42,26 +45,32 @@ interface Props {
 
 export function AdminWorkflowModule({ openId, onOpenChange, onEditor }: Props) {
   const { rows, loaded } = useWorkflows();
+  const ui = useWorkflowUi();
   useEffect(() => { loadWorkflows(); }, []);
 
-  const open = openId ? rows.find((r) => r.id === openId) : undefined;
-  useEffect(() => { onEditor?.(!!open); return () => onEditor?.(false); }, [!!open]); // eslint-disable-line react-hooks/exhaustive-deps
+  /* V2's Create opens the builder on #/admin/workflow/new; the record is made on its first save. */
+  const isNew = openId === NEW_ID && ui === 'v2';
+  const open = openId && !isNew ? rows.find((r) => r.id === openId) : undefined;
+  useEffect(() => { onEditor?.(!!open || isNew); return () => onEditor?.(false); }, [!!open || isNew]); // eslint-disable-line react-hooks/exhaustive-deps
 
   /* A link to a workflow that does not exist (deleted, or a stale id) lands on the listing and says so. */
   useEffect(() => {
-    if (loaded && openId && !open) {
+    if (loaded && openId && !open && !isNew) {
       toast.error(`Workflow ${openId} was not found`);
       onOpenChange?.(undefined);
     }
   }, [loaded, openId, open]); // eslint-disable-line react-hooks/exhaustive-deps
 
+  /* One key for the whole V2 visit: the first save moves the URL from /new to the new id, and the builder
+     must not reload when it does. */
+  if ((open || isNew) && ui === 'v2') return <WorkflowEditorV2 key="v2" recordId={open?.id} onClose={() => onOpenChange?.(undefined)} onCreated={(id) => onOpenChange?.(id)} />;
   if (open) return <WorkflowEditor key={open.id} record={open} onClose={() => onOpenChange?.(undefined)} onOpen={(id) => onOpenChange?.(id)} />;
-  return <WorkflowListing rows={rows} loaded={loaded} onOpen={(id) => onOpenChange?.(id)} />;
+  return <WorkflowListing rows={rows} loaded={loaded} onOpen={(id) => onOpenChange?.(id)} onCreate={ui === 'v2' ? () => onOpenChange?.(NEW_ID) : undefined} />;
 }
 
 /* ================================================================ listing */
 
-function WorkflowListing({ rows, loaded, onOpen }: { rows: WorkflowRecord[]; loaded: boolean; onOpen: (id: string) => void }) {
+function WorkflowListing({ rows, loaded, onOpen, onCreate }: { rows: WorkflowRecord[]; loaded: boolean; onOpen: (id: string) => void; onCreate?: () => void }) {
   const [search, setSearch] = useState('');
   const [page, setPage] = useState(1);
   const [perPage, setPerPage] = useState(10);
@@ -74,7 +83,7 @@ function WorkflowListing({ rows, loaded, onOpen }: { rows: WorkflowRecord[]; loa
   const totalPages = Math.max(1, Math.ceil(filtered.length / perPage));
   const pageRows = filtered.slice((page - 1) * perPage, page * perPage);
 
-  const create = () => onOpen(workflowStore.create().id);
+  const create = onCreate ?? (() => onOpen(workflowStore.create().id));
   const COLS = ['ID', 'Name', 'Module', 'Trigger', 'Steps', 'Status', 'Enabled', 'Last Modified', 'Modified By', 'Actions'];
 
   return (
@@ -133,7 +142,7 @@ function WorkflowListing({ rows, loaded, onOpen }: { rows: WorkflowRecord[]; loa
                   <td className="px-4 py-3">
                     <button type="button" onClick={() => onOpen(r.id)} title={r.name} className="block max-w-[320px] truncate text-left text-[13px] font-medium text-[color:var(--detail-text,#364658)] hover:text-[color:var(--detail-accent,#3D8BD0)]">{r.name}</button>
                   </td>
-                  <td className="whitespace-nowrap px-4 py-3 text-[13px] text-[color:var(--detail-text,#364658)]">{mod ?? <span className="text-[color:var(--detail-text-faint,#9CA3AF)]">Time based</span>}</td>
+                  <td className="whitespace-nowrap px-4 py-3 text-[13px] text-[color:var(--detail-text,#364658)]">{mod ?? <span className="text-[color:var(--detail-text-faint,#9CA3AF)]">{r.doc?.triggers?.length ? 'Time based' : '—'}</span>}</td>
                   <td className="whitespace-nowrap px-4 py-3 text-[13px] text-[color:var(--detail-text,#364658)]">{triggerLabel(r.doc)}</td>
                   <td className="whitespace-nowrap px-4 py-3 text-[13px] text-[color:var(--detail-text,#364658)]">{stepCount(r.doc)}</td>
                   <td className="whitespace-nowrap px-4 py-3">
@@ -187,6 +196,47 @@ function RowIcon({ label, onClick, danger, children }: { label: string; onClick:
       </TooltipTrigger>
       <TooltipContent>{label}</TooltipContent>
     </Tooltip>
+  );
+}
+
+/* ================================================================ editor V2 */
+
+/* V2 = the whole Linear + Node builder (D:\Motadata\Workflow_Sidebar_scroll), run UNCHANGED from
+   public/workflow-v2/ in a frame. Its workflow bar (name, Linear | Node, Enabled, Run history, Publish,
+   Version history, More) is its own; serviceops-host.css/js give it our font and theme colours, hide the
+   product header and left navigation it carried (ours replace them) and add the back button, which posts
+   { wf2: 'back' } here. The builder has no backend and does not load a saved workflow, so every row opens
+   its demo workflow — exactly as the source does. */
+function WorkflowEditorV2({ recordId, onClose, onCreated }: { recordId?: string; onClose: () => void; onCreated: (id: string) => void }) {
+  /* The record this visit saves into: the row that was opened, or — from Create — the one made on the
+     first Publish / Save as draft (serviceops-host.js reports both as { wf2: 'saved' }). */
+  const idRef = useRef(recordId);
+  const cb = useRef({ onClose, onCreated });
+  cb.current = { onClose, onCreated };
+  useEffect(() => {
+    const on = (e: MessageEvent) => {
+      const m = e.data;
+      if (!m || typeof m !== 'object') return;
+      if (m.wf2 === 'back') { cb.current.onClose(); return; }
+      if (m.wf2 !== 'saved') return;
+      const patch = { name: String(m.name || '').trim() || 'Untitled rule', description: String(m.desc || ''), status: (m.published ? 'Published' : 'Draft') as WorkflowRecord['status'] };
+      if (!idRef.current) {
+        const rec = workflowStore.create();
+        idRef.current = rec.id;
+        workflowStore.update(rec.id, patch);
+        toast.success(`“${patch.name}” added to the workflow list`);
+        cb.current.onCreated(rec.id);
+      } else workflowStore.update(idRef.current, patch);
+    };
+    window.addEventListener('message', on);
+    return () => window.removeEventListener('message', on);
+  }, []);
+  return (
+    <iframe
+      title="Workflow builder"
+      src={`${import.meta.env.BASE_URL}workflow-v2/workflow-canvas.html`}
+      className="block h-full w-full border-0"
+    />
   );
 }
 

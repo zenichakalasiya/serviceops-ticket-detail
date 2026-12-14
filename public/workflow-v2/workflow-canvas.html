@@ -1,0 +1,1029 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Workflow — Node Canvas + Picker Popover</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&family=Inter:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="workflow-nodes.css">
+<link rel="stylesheet" href="workflow-popover.css">
+<link rel="stylesheet" href="workflow-chrome.css">
+<link rel="stylesheet" href="workflow-skeleton.css">
+<script>/* ?skeleton=hold keeps the loading skeletons on screen for design review */
+if(/[?&]skeleton=hold\b/.test(location.search)) document.documentElement.classList.add('skel-hold');
+/* the loading skeleton is FINAL on version 2 · step by step (user 2026-11-12) — from the very first paint */
+document.documentElement.classList.add('skel-v2');</script>
+<style>
+  :root{
+    --page-text:#364658;
+    --gray-label:#7b8fa5;
+    --border:#dfe5ed;
+    --light-border:rgba(223,229,237,.4);
+    --grid-hover:rgba(223,229,237,.2);
+    --primary:#3d8bd0;
+    --light-gray-text:#a5bad0;
+    --critical:#f25c4e;
+    --major:#f58518;
+    --major-bg:rgba(245,133,24,.12);
+    --switch-bg:#eef2f6;
+    --neutral-darker:#14212d;
+    --white:#fff;
+    --ease:cubic-bezier(.4,0,.2,1);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html,body{height:100%;}
+  body{font-family:'Poppins',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;}
+
+  /* ============ Stage / canvas ============ */
+  .stage{position:fixed;inset:0;display:flex;background:#f7f9fb;}
+  .canvas{
+    flex:1;position:relative;overflow:hidden;   /* free-panning surface, not a scroller */
+    background-color:#f7f9fb;
+    background-image:radial-gradient(#d8e0ea 1.3px, transparent 1.3px);
+    background-size:22px 22px;
+  }
+
+  /* ============ Dock (slide-away drawer) ============
+     The drawer closes whenever a picker popover opens, so the canvas gets the
+     full width while you choose the next node. */
+  .dock{
+    /* the ServiceOps panel: opens at 400px and can be dragged between 400 and 650
+       (--side-w, set by the resizer in workflow-app.js); +10px for the inset */
+    width:calc(var(--side-w, 400px) + 10px);height:100%;flex-shrink:0;overflow:hidden;position:relative;
+    padding:10px 10px 10px 0;
+    transition:width .3s var(--ease),padding .3s var(--ease);
+  }
+  .dock.closed{width:0;padding:0;}
+  /* a floating panel, not a flush wall: rounded on all four corners with a
+     margin from the window edges so the canvas reads as continuing behind it */
+  .sidebar{
+    width:var(--side-w, 400px);height:100%;background:var(--white);
+    border:1px solid var(--border);border-radius:14px;
+    box-shadow:0 10px 30px -14px rgba(54,70,88,.3),0 2px 6px rgba(54,70,88,.05);
+    display:flex;flex-direction:column;overflow:hidden;
+    transition:transform .3s var(--ease),opacity .22s var(--ease);
+  }
+  .dock.closed .sidebar{transform:translateX(24px);opacity:0;}
+  /* drag handle on the panel's left edge — invisible strip, a small grip on hover */
+  .dock-resizer{
+    position:absolute;left:0;top:10px;bottom:10px;width:10px;z-index:6;cursor:col-resize;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .dock-resizer span{width:4px;height:30px;border-radius:2px;background:var(--light-gray-text);opacity:0;transition:opacity .15s;}
+  .dock-resizer:hover span,body.side-drag .dock-resizer span{opacity:1;}
+  .dock.closed .dock-resizer{display:none;}
+  body.side-drag .dock{transition:none;}
+  body.side-drag{cursor:col-resize;user-select:none;}
+
+  /* shared square icon button */
+  .hover-box{
+    width:24px;height:24px;border:.8px solid var(--border);border-radius:6.4px;
+    display:flex;align-items:center;justify-content:center;
+    background:none;cursor:pointer;flex-shrink:0;transition:background .15s;
+  }
+  .hover-box:hover{background:var(--grid-hover);}
+  .hover-box img{width:12.8px;height:12.8px;display:block;}
+
+  /* ============================================================
+     Configuration sidebars (Trigger / IF-Else / Branch)
+     ============================================================ */
+  .cfg-container{flex:1 1 0;min-height:0;display:flex;flex-direction:column;padding:12px;}
+  .cfg-inner{flex:1 1 0;min-height:0;display:flex;flex-direction:column;}
+
+  /* ---- Collapsing header ---- */
+  /* --dur: main collapse duration (slow), --dur-fade: opacity fade */
+  .cfg-head{
+    display:flex;flex-direction:column;flex-shrink:0;padding-bottom:0;
+    transition:box-shadow .45s var(--ease),padding-bottom .6s var(--ease);
+    --dur:.6s;--dur-fade:.45s;
+    /* expanding: the title clears out fast, then the pill re-opens */
+    --dur-pill:.18s;--delay-pill:.12s;--dur-title-out:.14s;
+  }
+  .head-top{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:24px;}
+  .head-left{position:relative;display:flex;align-items:center;gap:8px;min-width:0;}
+  /* "Go to <previous node>" — a labelled pill while the header is open. On
+     scroll its label slides left and folds away, leaving just the arrow. */
+  .goto-pill{
+    position:relative;flex-shrink:0;display:flex;align-items:center;gap:4px;
+    border:1px solid var(--border);border-radius:6px;padding:4px 8px;
+    background:none;cursor:pointer;
+    transition:padding var(--dur-pill) var(--ease) var(--delay-pill);
+  }
+  .goto-pill:hover{background:var(--grid-hover);}
+  .goto-pill img{width:14px;height:14px;display:block;transform:rotate(90deg);flex-shrink:0;}
+  .pill-text{
+    font-size:10px;font-weight:500;color:var(--gray-label);white-space:nowrap;overflow:hidden;
+    max-width:140px;opacity:1;margin-left:0;
+    transition:max-width var(--dur-pill) var(--ease) var(--delay-pill),
+               opacity var(--dur-pill) var(--ease) var(--delay-pill),
+               margin-left var(--dur-pill) var(--ease) var(--delay-pill);
+  }
+  /* The title's twin in the top bar. Absolutely positioned so it RISES from
+     below into place rather than sliding in from the side. */
+  .title-inline{
+    position:absolute;left:36px;top:50%;
+    display:flex;align-items:center;gap:8px;
+    opacity:0;pointer-events:none;
+    transform:translateY(calc(-50% + 18px));
+    transition:opacity var(--dur-title-out) var(--ease),transform var(--dur-title-out) var(--ease);
+  }
+  /* the trigger has no pill, so its twin starts at the edge */
+  .head-left > .title-inline:first-child{left:0;}
+  .head-right{display:flex;align-items:center;gap:8px;flex-shrink:0;}
+  .cfg-actions{display:flex;align-items:center;gap:8px;}
+
+  .cfg-node-badge{width:24px;height:24px;border-radius:6px;background:var(--major-bg);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+  .cfg-node-badge img{width:16px;height:16px;display:block;}
+  .cfg-node-name{font-size:14px;font-weight:500;color:var(--page-text);white-space:nowrap;}
+  /* the header name is click-to-rename */
+  span.cfg-node-name{cursor:text;border-radius:5px;padding:2px 5px;margin:0 -5px;transition:background .15s;}
+  span.cfg-node-name:hover{background:#f2f5f9;}
+  span.cfg-node-name.ph{color:var(--gray-label);font-weight:400;}
+  .cfg-name-input{
+    font-family:inherit;font-size:14px;font-weight:500;color:var(--page-text);
+    border:1px solid var(--primary);border-radius:6px;padding:2px 6px;outline:none;
+    width:190px;background:var(--white);
+  }
+
+  /* expanded block: title + description (collapses on scroll) */
+  .head-expanded{
+    display:flex;flex-direction:column;gap:6px;overflow:hidden;
+    max-height:240px;opacity:1;margin-top:12px;
+    transition:max-height var(--dur) var(--ease),opacity var(--dur-fade) var(--ease),margin-top var(--dur) var(--ease);
+  }
+  .cfg-node-title{display:flex;align-items:center;gap:10px;}
+  .cfg-desc{font-size:11px;font-weight:400;color:var(--gray-label);line-height:normal;padding:0 8px;}
+  .cfg-desc a{color:var(--primary);text-decoration:underline;cursor:pointer;}
+  .cfg-doc{display:inline-flex;align-items:center;gap:4px;white-space:nowrap;}
+  .cfg-doc img{width:12px;height:12px;display:inline-block;vertical-align:middle;}
+  /* full-bleed divider: extends past the 12px container padding so it touches
+     both sidebar edges with no horizontal inset */
+  .head-divider{
+    height:1px;background:var(--light-border);transform-origin:center;
+    width:calc(100% + 24px);margin-left:-12px;margin-top:12px;opacity:1;
+    transition:opacity var(--dur-fade) var(--ease),margin-top var(--dur) var(--ease),transform var(--dur) var(--ease);
+  }
+
+  /* collapsed state */
+  /* collapsing: the pill folds away immediately, the title follows it in */
+  .cfg-head.collapsed{--dur-pill:.16s;--delay-pill:0s;}
+  .cfg-head.collapsed .pill-text{max-width:0;opacity:0;margin-left:-4px;}
+  .cfg-head.collapsed .goto-pill{padding:4px 5px;}
+  .cfg-head.collapsed .title-inline{
+    opacity:1;pointer-events:auto;transform:translateY(-50%);
+    transition:opacity .26s var(--ease) .18s,transform .4s var(--ease) .14s;
+  }
+  .cfg-head.collapsed .head-expanded{max-height:0;opacity:0;margin-top:0;}
+  .cfg-head.collapsed .head-divider{opacity:0;margin-top:0;transform:scaleY(0);}
+  .cfg-head.collapsed{box-shadow:0 4px 10px -8px rgba(54,70,88,.35);padding-bottom:12px;}
+
+  /* ---- Scroll region ---- */
+  .cfg-scroll{
+    flex:1 1 0;min-height:0;overflow-y:auto;overflow-x:hidden;
+    display:flex;flex-direction:column;gap:24px;
+    /* reach 10px into the container padding, then push the content back off
+       the scrollbar by the same amount — leaves a clear gutter beside it */
+    width:calc(100% + 10px);margin-right:-10px;padding-right:10px;
+    padding-top:18px;padding-bottom:16px;
+  }
+  .cfg-scroll::-webkit-scrollbar{width:6px;}
+  .cfg-scroll::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px;}
+
+  /* ---- Error summary (shown on a node that was left incomplete) ---- */
+  .cfg-alert{
+    display:flex;gap:8px;align-items:flex-start;width:100%;
+    padding:8px 10px;border-radius:8px;
+    background:rgba(242,92,78,.07);border:1px solid rgba(242,92,78,.25);
+  }
+  .cfg-alert img{width:14px;height:14px;display:block;flex-shrink:0;margin-top:1px;}
+  .cfg-alert-text{font-size:11px;line-height:1.45;color:var(--critical);}
+  .cfg-alert-text b{font-weight:500;}
+
+  /* ---- Form fields ---- */
+  .cfg-form{display:flex;flex-direction:column;gap:16px;width:100%;}
+  .field{display:flex;flex-direction:column;gap:6px;width:100%;}
+  .field-label{font-size:12px;font-weight:400;color:var(--gray-label);}
+  .field-label .req{color:var(--critical);}
+  .field-help{font-size:10px;font-weight:400;color:var(--gray-label);padding:0 4px;line-height:1.36;}
+  .input-box{background:var(--white);border:1px solid var(--border);border-radius:6px;padding:4px 12px;display:flex;align-items:center;gap:4px;width:100%;min-height:30px;}
+  .input-box .ph{font-size:12px;color:var(--page-text);opacity:.6;padding:3px 0;}
+  .input-box.textarea{height:64px;align-items:flex-start;}
+  .input-box img{width:18px;height:18px;display:block;flex-shrink:0;}
+  .input-box .grow{flex:1 1 0;min-width:0;}
+  .input-box.select{cursor:pointer;}
+  .switch-tabs{display:flex;gap:8px;align-items:center;padding:4px;width:100%;background:var(--switch-bg);border-radius:6px;}
+  .switch-tab{flex:1 1 0;min-width:0;display:flex;align-items:center;justify-content:center;gap:4px;padding:6px 12px;border-radius:6px;border:none;background:none;cursor:pointer;font-family:inherit;font-size:12px;color:var(--page-text);font-weight:400;}
+  .switch-tab.active{background:var(--white);font-weight:500;filter:drop-shadow(0 0 4px rgba(54,70,88,.08));}
+
+  /* ---- Inline description, straight under the node's one-liner.
+     Reads as plain text, tints on hover, becomes a real field on focus. ---- */
+  .desc-inline{
+    width:100%;margin-top:2px;display:block;resize:none;overflow:hidden;
+    font-family:inherit;font-size:12px;line-height:1.45;color:var(--page-text);
+    background:none;border:1px solid transparent;border-radius:8px;
+    padding:6px 8px;outline:none;
+    transition:background .15s,border-color .15s;
+  }
+  .desc-inline::placeholder{color:var(--gray-label);opacity:1;}
+  .desc-inline:hover{background:#f4f6f9;}
+  /* focused = the caret and nothing else */
+  .desc-inline:focus{background:transparent;border-color:transparent;}
+
+  /* ---- Picked-type row (what the popover chose, with a Change affordance) ---- */
+  .picked{
+    display:flex;align-items:center;gap:8px;width:100%;
+    border:1px solid var(--border);border-radius:6px;padding:6px 8px 6px 8px;
+    background:linear-gradient(90deg,rgba(223,229,237,.2),rgba(223,229,237,.2)),#fff;
+  }
+  .picked-ico{width:22px;height:22px;border-radius:5px;background:rgba(61,139,208,.12);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+  .picked-ico img{width:12px;height:12px;display:block;}
+  .picked-text{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:1px;}
+  .picked-name{font-size:12px;font-weight:500;color:var(--page-text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .picked-kind{font-size:10px;color:var(--gray-label);}
+  .picked-change{
+    flex-shrink:0;border:1px solid var(--border);border-radius:6px;background:var(--white);cursor:pointer;
+    font-family:inherit;font-size:11px;font-weight:500;color:var(--primary);padding:4px 10px;
+  }
+  .picked-change:hover{background:var(--grid-hover);}
+
+  /* ---- Condition builder ---- */
+  .cond-builder{display:flex;flex-direction:column;gap:12px;width:100%;}
+  .cond-group{display:flex;flex-direction:column;gap:6px;width:100%;}
+  .check-if-chip{align-self:flex-start;border:1px solid var(--border);border-radius:12px;padding:4px 8px;background:linear-gradient(90deg,rgba(223,229,237,.4),rgba(223,229,237,.4)),#fff;}
+  .check-if-chip span{font-size:10px;font-weight:500;color:var(--page-text);}
+  .cond-card{display:flex;flex-direction:column;gap:8px;padding:6px 8px;border-radius:9px;background:linear-gradient(90deg,rgba(223,229,237,.2),rgba(223,229,237,.2)),#fff;}
+  .cond-card-title{font-size:12px;font-weight:400;color:var(--gray-label);}
+  .cond-card-title .req{color:var(--critical);}
+  .cond-grid{display:flex;flex-direction:column;width:360px;max-width:100%;}
+  .cond-row{display:flex;width:100%;}
+  .cell{background:var(--white);border:1px solid var(--border);height:35px;display:flex;align-items:center;padding:4px 12px;font-size:11px;color:var(--page-text);}
+  .cell .ph{opacity:.6;font-weight:400;white-space:nowrap;}
+  .cell .val{font-weight:500;white-space:nowrap;}
+  .cell img{width:12px;height:12px;display:block;flex-shrink:0;}
+  .cell-condition{flex:1 1 0;min-width:0;border-radius:8px 0 0 0;border-right:none;justify-content:space-between;gap:6px;}
+  .cell-operator{border-radius:0 8px 0 0;justify-content:space-between;gap:6px;width:140px;}
+  .cell-direct{border-radius:0 0 0 8px;border-top:none;border-right:none;gap:6px;padding-left:8px;cursor:pointer;}
+  .cell-value{flex:1 1 0;min-width:0;border-radius:0 0 8px 0;border-top:none;}
+  .add-cond{align-self:flex-start;background:none;border:none;cursor:pointer;padding:6px 8px;border-radius:6px;font-family:inherit;font-size:12px;font-weight:500;color:var(--page-text);}
+  .add-cond:hover{background:var(--grid-hover);}
+  .add-cond-group{align-self:flex-start;border:1px solid var(--border);border-radius:6px;background:none;cursor:pointer;padding:6px 12px 6px 8px;font-family:inherit;font-size:12px;font-weight:500;color:var(--page-text);}
+  .add-cond-group:hover{background:var(--grid-hover);}
+
+  /* ---- Next Node Selection ---- */
+  .next-node{display:flex;flex-direction:column;gap:12px;padding-top:18px;width:100%;border-top:1px solid var(--light-border);}
+  .next-node-head{
+    display:flex;align-items:flex-start;justify-content:space-between;gap:12px;width:100%;
+    border:none;background:none;padding:0;cursor:pointer;text-align:left;font-family:inherit;
+  }
+  .nn-text{display:flex;flex-direction:column;gap:4px;min-width:0;}
+  .next-node-head h3{font-size:13px;font-weight:500;color:var(--neutral-darker);}
+  .next-node-head p{font-size:11px;font-weight:400;color:var(--gray-label);}
+  .nn-chev{
+    width:24px;height:24px;flex-shrink:0;border-radius:6px;background:var(--chrome-hover);
+    display:flex;align-items:center;justify-content:center;transition:background .15s;
+  }
+  .next-node-head:hover .nn-chev{background:var(--border);}
+  .nn-chev img{width:13px;height:13px;display:block;transition:transform .25s var(--ease);}
+  .nn-body{display:flex;flex-direction:column;gap:10px;overflow:hidden;}
+  .next-node.collapsed .nn-body{display:none;}
+  .next-node.collapsed .nn-chev img{transform:rotate(-90deg);}
+  .nns-tree{position:relative;width:100%;height:180px;}
+  .nns-marker{position:absolute;left:0;top:0;border:1px solid var(--border);border-radius:6px;padding:6px;background:var(--white);}
+  .nns-marker-badge{width:20px;height:20px;border-radius:4px;background:var(--major-bg);display:flex;align-items:center;justify-content:center;}
+  .nns-marker-badge img{width:10.667px;height:10.667px;display:block;transform:scaleY(-1) rotate(180deg);}
+  .nns-connector{position:absolute;left:15px;top:20px;width:24.254px;height:89.652px;}
+  .nns-connector img{width:100%;height:100%;display:block;}
+  .nns-branch{position:absolute;left:56px;width:320px;max-width:calc(100% - 56px);background:var(--grid-hover);border-radius:8px;padding:8px;display:flex;flex-direction:column;gap:6px;}
+  .nns-branch.if{top:4px;}
+  .nns-branch.els{top:96px;}
+  .nns-branch-label{font-size:11.5px;font-weight:400;color:var(--page-text);}
+  .nns-add{display:flex;align-items:center;gap:4px;width:100%;background:var(--white);border:1px dashed var(--border);border-radius:6px;padding:4px 12px 4px 8px;cursor:pointer;text-decoration:none;transition:border-color .15s,background .15s;}
+  .nns-add:hover{border-color:var(--primary);background:#f4f9fd;}
+  .nns-add img{width:18px;height:18px;display:block;flex-shrink:0;}
+  .nns-add span{font-size:12px;color:var(--page-text);opacity:.6;}
+  .nns-add.filled{border-style:solid;cursor:default;}
+  .nns-add.filled span{opacity:1;}
+
+  /* auto-save hint that replaces the old Save footer */
+  .autosave{
+    display:flex;align-items:center;gap:6px;flex-shrink:0;width:100%;
+    padding:8px 12px;border-top:1px solid var(--light-border);
+    font-size:10px;color:var(--light-gray-text);
+  }
+  .autosave i{width:5px;height:5px;border-radius:50%;background:#7fbf5a;flex-shrink:0;}
+
+  .hidden{display:none !important;}
+</style>
+<link rel="stylesheet" href="serviceops-host.css"><script src="serviceops-host.js"></script>
+</head>
+<body>
+  <!-- Linear view: the textual builder (linear/index.html), loaded into this
+       frame the first time the Linear tab is picked — see workflow-chrome.js -->
+  <div class="linear-view" id="linearView" hidden>
+    <!-- loading skeleton (Linear view): vertical, read top to bottom -->
+    <div class="lskel" role="status" aria-live="polite">
+      <span class="sk-sr">Loading workflow</span>
+      <div class="ls-col" aria-hidden="true">
+        <div class="ls-seg">
+          <div class="ls-row" style="--d:0s"><div class="ls-mk"><i class="ring"></i></div><div class="ls-body"><div class="ls-line"><span class="sk ls-bdg when"></span><span class="sk ls-w soft" style="width:16px"></span><span class="sk ls-w deep u" style="width:80px"></span><span class="sk ls-w soft" style="width:20px"></span><span class="sk ls-w deep u" style="width:66px"></span></div><span class="sk soft ls-sub" style="width:250px"></span></div></div>
+          <div class="ls-gap"></div>
+          <div class="ls-row" style="--d:0.06s"><div class="ls-mk"><i class="dia"></i></div><div class="ls-body"><div class="ls-line"><span class="sk ls-bdg if"></span><span class="sk ls-w deep u" style="width:72px"></span><span class="sk ls-w soft" style="width:18px"></span><span class="sk ls-w deep u" style="width:84px"></span></div></div></div>
+          <div class="ls-gap s"></div>
+          <div class="ls-row" style="--d:0.1s;margin-left:42px"><div class="ls-mk"></div><div class="ls-body"><div class="ls-line"><span class="sk ls-bdg join"></span><span class="sk ls-w deep u" style="width:66px"></span><span class="sk ls-w soft" style="width:52px"></span><span class="sk ls-w deep u" style="width:62px"></span></div></div></div>
+          <div class="ls-gap"></div>
+          <div class="ls-row" style="--d:0.16s"><div class="ls-mk"><i class="dot"></i></div><div class="ls-body"><div class="ls-line"><span class="sk ls-bdg then"></span><span class="sk ls-w soft" style="width:48px"></span><span class="sk ls-w deep u" style="width:32px"></span><span class="sk ls-w deep u" style="width:120px"></span></div></div></div>
+          <div class="ls-card" style="--d:0.2s"><span class="sk ico"></span><div class="tx"><span class="sk deep" style="width:120px;height:11px"></span><span class="sk soft" style="width:186px;height:8px"></span></div><span class="ls-cta"><span class="sk" style="width:34px"></span><i class="chv"></i></span></div>
+          <div class="ls-gap"></div>
+        </div>
+        <div class="ls-br">
+          <div class="ls-lane"><span class="ls-rail"></span>
+            <div class="ls-row" style="--d:0.28s"><div class="ls-mk"><i class="chev"></i></div><div class="ls-body" style="flex-direction:row;align-items:center;padding-top:0;height:34px;gap:10px"><span class="sk ls-lname"></span><span class="sk soft ls-count"></span></div></div>
+            <div class="ls-row" style="--d:0.32s"><div class="ls-mk"><i class="dia"></i></div><div class="ls-body"><div class="ls-line"><span class="sk ls-bdg if"></span><span class="sk ls-w deep u" style="width:60px"></span><span class="sk ls-w soft" style="width:16px"></span><span class="sk ls-w deep u" style="width:46px"></span></div></div></div>
+            <div class="ls-gap s"></div>
+            <div class="ls-row" style="--d:0.36s"><div class="ls-mk"><i class="dot"></i></div><div class="ls-body"><div class="ls-line"><span class="sk ls-bdg then"></span><span class="sk ls-w soft" style="width:44px"></span><span class="sk ls-w deep u" style="width:30px"></span><span class="sk ls-w deep u" style="width:104px"></span></div></div></div>
+            <div class="ls-add" style="--d:0.4s"><span class="pl"></span><span class="sk soft"></span></div>
+          </div>
+          <div class="ls-lane"><span class="ls-rail"></span>
+            <div class="ls-row" style="--d:0.46s"><div class="ls-mk"><i class="chev"></i></div><div class="ls-body" style="flex-direction:row;align-items:center;padding-top:0;height:34px;gap:10px"><span class="sk ls-lname"></span><span class="sk soft ls-count"></span></div></div>
+            <div class="ls-row" style="--d:0.5s"><div class="ls-mk"><i class="dia"></i></div><div class="ls-body"><div class="ls-line"><span class="sk ls-bdg other"></span><span class="sk ls-w soft" style="width:116px"></span></div></div></div>
+            <div class="ls-gap s"></div>
+            <div class="ls-row" style="--d:0.54s"><div class="ls-mk"><i class="dot"></i></div><div class="ls-body"><div class="ls-line"><span class="sk ls-bdg then"></span><span class="sk ls-w soft" style="width:32px"></span><span class="sk ls-w deep u" style="width:56px"></span><span class="sk ls-w soft" style="width:20px"></span><span class="sk ls-w deep u" style="width:84px"></span></div></div></div>
+            <div class="ls-add" style="--d:0.58s"><span class="pl"></span><span class="sk soft"></span></div>
+          </div>
+        </div>
+      </div>
+      <!-- Skeleton 3 · New workflow (user 2026-11-05): only the trigger sentence, and Add step under it -->
+      <div class="ls-col ls-one" aria-hidden="true">
+        <div class="ls-seg">
+          <div class="ls-row" style="--d:0s"><div class="ls-mk"><i class="ring"></i></div><div class="ls-body"><div class="ls-line"><span class="sk ls-bdg when"></span><span class="sk ls-w soft" style="width:16px"></span><span class="sk ls-w deep u" style="width:80px"></span><span class="sk ls-w soft" style="width:20px"></span><span class="sk ls-w deep u" style="width:66px"></span></div><span class="sk soft ls-sub" style="width:250px"></span></div></div>
+          <div class="ls-gap"></div>
+        </div>
+        <div class="ls-add" style="--d:0.08s;margin-left:-8px"><span class="pl"></span><span class="sk soft"></span></div>
+      </div>
+      <!-- Skeleton 4 · Loader (user 2026-11-05): the rail runs top to bottom and each step lights up as the blue line reaches it -->
+      <div class="ls-load" aria-hidden="true">
+        <svg class="ldo ldo4" viewBox="0 0 96 78" width="104" height="84">
+          <path class="ld-ln" d="M9 15 V31"/><path class="ld-ln" d="M9 46 V63"/>
+          <path class="ld-run r1" pathLength="100" d="M9 15 V31"/>
+          <path class="ld-run r2" pathLength="100" d="M9 46 V63"/>
+          <g class="ld-nd n1"><circle class="bx" cx="9" cy="9" r="6"/><rect class="b" x="24" y="5.5" width="58" height="7" rx="3.5"/></g>
+          <g class="ld-nd n2"><path class="bx" d="M9 31.5 L15.5 38.5 L9 45.5 L2.5 38.5 Z" stroke-linejoin="round"/><rect class="b" x="24" y="35" width="44" height="7" rx="3.5"/></g>
+          <g class="ld-nd n3"><circle class="bx" cx="9" cy="69" r="5.5"/><rect class="b" x="24" y="65.5" width="66" height="7" rx="3.5"/></g>
+        </svg>
+        <!-- Loader 5 · Packet (user 2026-11-18): a blue dot travels down the rail; each step lights as it passes -->
+        <svg class="ldo ldo5" viewBox="0 0 96 78" width="104" height="84">
+          <path class="ld-ln" d="M9 15 V31"/><path class="ld-ln" d="M9 46 V63"/>
+          <g class="ld-nd p1"><circle class="bx" cx="9" cy="9" r="6"/><rect class="b" x="24" y="5.5" width="58" height="7" rx="3.5"/></g>
+          <g class="ld-nd p2"><path class="bx" d="M9 31.5 L15.5 38.5 L9 45.5 L2.5 38.5 Z" stroke-linejoin="round"/><rect class="b" x="24" y="35" width="44" height="7" rx="3.5"/></g>
+          <g class="ld-nd p3"><circle class="bx" cx="9" cy="69" r="5.5"/><rect class="b" x="24" y="65.5" width="66" height="7" rx="3.5"/></g>
+          <circle class="ld-pk" r="3"><animateMotion dur="2.4s" repeatCount="indefinite" path="M9 9 L9 69" keyPoints="0;1;1" keyTimes="0;0.8;1" calcMode="linear"/><animate attributeName="opacity" dur="2.4s" repeatCount="indefinite" values="0;1;1;0;0" keyTimes="0;0.05;0.78;0.84;1"/></circle>
+        </svg>
+        <!-- Loader 6 · Build: the steps appear one by one and the rail joins them, then the whole flow turns blue -->
+        <svg class="ldo ldo6" viewBox="0 0 96 78" width="104" height="84">
+          <path class="ld-run b1" pathLength="100" d="M9 15 V31"/><path class="ld-run b2" pathLength="100" d="M9 46 V63"/>
+          <g class="ld-nd ldb q1"><circle class="bx" cx="9" cy="9" r="6"/><rect class="b" x="24" y="5.5" width="58" height="7" rx="3.5"/></g>
+          <g class="ld-nd ldb q2"><path class="bx" d="M9 31.5 L15.5 38.5 L9 45.5 L2.5 38.5 Z" stroke-linejoin="round"/><rect class="b" x="24" y="35" width="44" height="7" rx="3.5"/></g>
+          <g class="ld-nd ldb q3"><circle class="bx" cx="9" cy="69" r="5.5"/><rect class="b" x="24" y="65.5" width="66" height="7" rx="3.5"/></g>
+        </svg>
+        <!-- Loader 7 · Ring: a ring turns around a tiny rail whose steps light in turn -->
+        <svg class="ldo ldo7" viewBox="0 0 64 64" width="72" height="72">
+          <circle class="ld-trk" cx="32" cy="32" r="27"/><circle class="ld-arc" cx="32" cy="32" r="27" pathLength="100"/>
+          <path class="ld-ln" d="M25 26 V29.5 M25 34.5 V38"/>
+          <g class="ld-nd g1"><circle class="bx" cx="25" cy="23" r="2.6"/><rect class="b" x="30" y="21.5" width="13" height="3" rx="1.5"/></g>
+          <g class="ld-nd g2"><circle class="bx" cx="25" cy="32" r="2.6"/><rect class="b" x="30" y="30.5" width="9" height="3" rx="1.5"/></g>
+          <g class="ld-nd g3"><circle class="bx" cx="25" cy="41" r="2.6"/><rect class="b" x="30" y="39.5" width="15" height="3" rx="1.5"/></g>
+        </svg>
+      </div>
+      <div class="ls-bar" aria-hidden="true"><span class="sk" style="width:56px"></span><span class="sk" style="width:20px"></span><span class="sk" style="width:20px"></span><span class="sk" style="width:20px"></span><span class="sk" style="width:20px"></span><span class="sk" style="width:20px"></span><span class="sk" style="width:46px"></span></div>
+    </div>
+  </div>
+  <div class="app">
+  <div class="stage">
+
+    <!-- ===================== CANVAS ===================== -->
+    <div class="canvas" id="canvas">
+      <div class="world" id="world">
+        <svg id="edges" width="100" height="100"></svg>
+      </div>
+      <!-- loading skeleton (Node view): horizontal, read left to right -->
+      <div class="nskel" id="nodeSkel" role="status" aria-live="polite">
+        <span class="sk-sr">Loading workflow</span>
+        <div class="ns-flow" aria-hidden="true">
+          <svg class="ns-lines" width="1400" height="420">
+            <path class="base" d="M250 204 H350"/>
+            <path class="base" d="M600 202 H700"/>
+            <path class="base" d="M600 249 H660 Q672 249 672 261 V348 Q672 360 684 360 H700"/>
+            <path class="base" d="M950 202 H1050"/>
+            <path class="base" d="M1300 202 H1322"/>
+            <path class="base" d="M950 360 H972"/>
+            <path class="pulse" d="M250 204 H350"/>
+            <path class="pulse d2" d="M600 202 H700"/>
+            <path class="pulse d2" d="M600 249 H660 Q672 249 672 261 V348 Q672 360 684 360 H700"/>
+            <path class="pulse d3" d="M950 202 H1050"/>
+            <circle class="dot" cx="250" cy="204" r="4"/><circle class="dot" cx="350" cy="204" r="4"/>
+            <circle class="dot" cx="600" cy="202" r="4"/><circle class="dot" cx="600" cy="249" r="4"/>
+            <circle class="dot" cx="700" cy="202" r="4"/><circle class="dot" cx="700" cy="360" r="4"/>
+            <circle class="dot" cx="950" cy="202" r="4"/><circle class="dot" cx="950" cy="360" r="4"/>
+            <circle class="dot" cx="1050" cy="202" r="4"/><circle class="dot" cx="1300" cy="202" r="4"/>
+          </svg>
+          <div class="ns-node" style="left:0px;top:137px;--d:0s"><span class="sk ns-pill" style="--w:56px"></span><div class="ns-card" style="height:76px">
+            <div class="ns-top"><span class="sk ns-ico"></span><span class="sk deep" style="width:118px;height:10px"></span></div>
+            <span class="sk soft" style="width:150px;height:8px;margin-left:32px"></span>
+          </div></div>
+          <span class="ns-plus" style="left:290px;top:194px"></span>
+          <div class="ns-node" style="left:350px;top:107px;--d:0.08s"><span class="sk ns-pill" style="--w:62px"></span><div class="ns-card" style="height:136px;justify-content:space-between;padding:8px 8px 14px">
+            <div class="ns-top"><span class="sk ns-ico"></span><span class="sk deep" style="width:96px;height:10px"></span></div>
+            <div class="ns-row"><span class="sk ns-chip" style="width:24px"></span><span class="sk soft ns-bar"></span></div>
+            <div class="ns-row"><span class="sk ns-chip" style="width:36px"></span></div>
+          </div></div>
+          <span class="sk ns-tag" style="left:612px;top:193px"></span>
+          <span class="sk ns-tag" style="left:612px;top:240px"></span>
+          <div class="ns-node" style="left:700px;top:139px;--d:0.16s"><span class="sk ns-pill" style="--w:52px"></span><div class="ns-card" style="height:68px">
+            <div class="ns-top"><span class="sk ns-ico"></span><span class="sk deep" style="width:132px;height:10px"></span></div>
+            <span class="sk soft" style="width:110px;height:8px;margin-left:32px"></span>
+          </div></div>
+          <div class="ns-node" style="left:700px;top:297px;--d:0.22s"><span class="sk ns-pill" style="--w:52px"></span><div class="ns-card" style="height:68px">
+            <div class="ns-top"><span class="sk ns-ico"></span><span class="sk deep" style="width:104px;height:10px"></span></div>
+            <span class="sk soft" style="width:140px;height:8px;margin-left:32px"></span>
+          </div></div>
+          <span class="ns-plus" style="left:990px;top:192px"></span>
+          <span class="ns-plus" style="left:972px;top:350px"></span>
+          <div class="ns-node" style="left:1050px;top:139px;--d:0.3s"><span class="sk ns-pill" style="--w:52px"></span><div class="ns-card" style="height:68px">
+            <div class="ns-top"><span class="sk ns-ico"></span><span class="sk deep" style="width:120px;height:10px"></span></div>
+            <span class="sk soft" style="width:96px;height:8px;margin-left:32px"></span>
+          </div></div>
+          <span class="ns-plus" style="left:1322px;top:192px"></span>
+        </div>
+        <!-- Skeleton 3 · New workflow (user 2026-11-05): only the trigger, and the empty spot for the first step -->
+        <div class="ns-one" aria-hidden="true">
+          <svg class="ns-lines" width="400" height="140">
+            <path class="base" d="M250 67 H322"/><path class="pulse" d="M250 67 H322"/>
+            <circle class="dot" cx="250" cy="67" r="4"/>
+          </svg>
+          <div class="ns-node" style="left:0;top:0;--d:0s"><span class="sk ns-pill" style="--w:56px"></span><div class="ns-card" style="height:76px">
+            <div class="ns-top"><span class="sk ns-ico"></span><span class="sk deep" style="width:118px;height:10px"></span></div>
+            <span class="sk soft" style="width:150px;height:8px;margin-left:32px"></span>
+          </div></div>
+          <span class="ns-next"><i></i></span>
+        </div>
+        <!-- Skeleton 4 · Loader (user 2026-11-05): a small workflow that runs — the nodes light up as a blue line flows through -->
+        <div class="ns-load" aria-hidden="true">
+          <svg class="ldo ldo4" viewBox="0 0 108 56" width="124" height="64">
+            <path class="ld-ln" d="M22 28 H44"/>
+            <path class="ld-ln" d="M62 28 H67 Q74 28 74 21 V16 Q74 9 81 9 H88"/>
+            <path class="ld-ln" d="M62 28 H67 Q74 28 74 35 V40 Q74 47 81 47 H88"/>
+            <path class="ld-run r1" pathLength="100" d="M22 28 H44"/>
+            <path class="ld-run r2" pathLength="100" d="M62 28 H67 Q74 28 74 21 V16 Q74 9 81 9 H88"/>
+            <path class="ld-run r2" pathLength="100" d="M62 28 H67 Q74 28 74 35 V40 Q74 47 81 47 H88"/>
+            <g class="ld-nd n1"><rect class="bx" x="4" y="19" width="18" height="18" rx="5"/></g>
+            <g class="ld-nd n2"><path class="bx" d="M53 18.5 L62 28 L53 37.5 L44 28 Z" stroke-linejoin="round"/></g>
+            <g class="ld-nd n3"><rect class="bx" x="88" y="1.5" width="15" height="15" rx="4.5"/><rect class="bx" x="88" y="39.5" width="15" height="15" rx="4.5"/></g>
+          </svg>
+          <!-- Loader 5 · Packet (user 2026-11-18): a blue dot runs through the flow and splits at the IF; each node lights as it passes -->
+          <svg class="ldo ldo5" viewBox="0 0 108 56" width="124" height="64">
+            <path class="ld-ln" d="M22 28 H44"/>
+            <path class="ld-ln" d="M62 28 H67 Q74 28 74 21 V16 Q74 9 81 9 H88"/>
+            <path class="ld-ln" d="M62 28 H67 Q74 28 74 35 V40 Q74 47 81 47 H88"/>
+            <g class="ld-nd p1"><rect class="bx" x="4" y="19" width="18" height="18" rx="5"/></g>
+            <g class="ld-nd p2"><path class="bx" d="M53 18.5 L62 28 L53 37.5 L44 28 Z" stroke-linejoin="round"/></g>
+            <g class="ld-nd p3"><rect class="bx" x="88" y="1.5" width="15" height="15" rx="4.5"/><rect class="bx" x="88" y="39.5" width="15" height="15" rx="4.5"/></g>
+            <circle class="ld-pk" r="3"><animateMotion dur="2.4s" repeatCount="indefinite" path="M13 28 H67 Q74 28 74 21 V16 Q74 9 81 9 H95.5" keyPoints="0;1;1" keyTimes="0;0.8;1" calcMode="linear"/><animate attributeName="opacity" dur="2.4s" repeatCount="indefinite" values="0;1;1;0;0" keyTimes="0;0.05;0.78;0.84;1"/></circle>
+            <circle class="ld-pk" r="3"><animateMotion dur="2.4s" repeatCount="indefinite" path="M13 28 H67 Q74 28 74 35 V40 Q74 47 81 47 H95.5" keyPoints="0;1;1" keyTimes="0;0.8;1" calcMode="linear"/><animate attributeName="opacity" dur="2.4s" repeatCount="indefinite" values="0;1;1;0;0" keyTimes="0;0.05;0.78;0.84;1"/></circle>
+          </svg>
+          <!-- Loader 6 · Build: the nodes appear one by one and the line joins them, then the whole flow turns blue -->
+          <svg class="ldo ldo6" viewBox="0 0 108 56" width="124" height="64">
+            <path class="ld-run b1" pathLength="100" d="M22 28 H44"/>
+            <path class="ld-run b2" pathLength="100" d="M62 28 H67 Q74 28 74 21 V16 Q74 9 81 9 H88"/>
+            <path class="ld-run b2" pathLength="100" d="M62 28 H67 Q74 28 74 35 V40 Q74 47 81 47 H88"/>
+            <g class="ld-nd ldb q1"><rect class="bx" x="4" y="19" width="18" height="18" rx="5"/></g>
+            <g class="ld-nd ldb q2"><path class="bx" d="M53 18.5 L62 28 L53 37.5 L44 28 Z" stroke-linejoin="round"/></g>
+            <g class="ld-nd ldb q3"><rect class="bx" x="88" y="1.5" width="15" height="15" rx="4.5"/><rect class="bx" x="88" y="39.5" width="15" height="15" rx="4.5"/></g>
+          </svg>
+          <!-- Loader 7 · Ring: a ring turns around a tiny flow whose nodes light in turn -->
+          <svg class="ldo ldo7" viewBox="0 0 64 64" width="72" height="72">
+            <circle class="ld-trk" cx="32" cy="32" r="27"/><circle class="ld-arc" cx="32" cy="32" r="27" pathLength="100"/>
+            <path class="ld-ln" d="M25 32 H29 M35.5 32 H37.5 Q39 32 39 30 V27.5 Q39 26 40.5 26 H41 M37.5 32 Q39 32 39 34 V36.5 Q39 38 40.5 38 H41"/>
+            <g class="ld-nd g1"><rect class="bx" x="18.5" y="28.5" width="7" height="7" rx="2"/></g>
+            <g class="ld-nd g2"><path class="bx" d="M32.2 28.3 L35.9 32 L32.2 35.7 L28.5 32 Z" stroke-linejoin="round"/></g>
+            <g class="ld-nd g3"><rect class="bx" x="41" y="23.2" width="5.6" height="5.6" rx="1.6"/><rect class="bx" x="41" y="35.2" width="5.6" height="5.6" rx="1.6"/></g>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================== DOCK ===================== -->
+    <div class="dock closed" id="dock">
+      <div class="dock-resizer" id="dockResizer" title="Drag to resize"><span></span></div>
+
+      <!-- --------- Trigger configuration --------- -->
+      <aside class="sidebar hidden" id="triggerCfg">
+        <div class="cfg-container">
+          <div class="cfg-inner">
+            <div class="cfg-head" id="trHead">
+              <div class="head-top">
+                <div class="head-left">
+                  <span class="goto-pill start" id="trStart" data-tip="Workflow starts here">
+                    <img src="assets/play.svg" alt="" style="transform:none">
+                    <span class="pill-text">Workflow starts here</span>
+                  </span>
+                  <div class="title-inline">
+                    <div class="cfg-node-badge" style="background:rgba(61,139,208,.12)"><img src="assets/n-trig-blue.svg" alt="" style="width:14px;height:14px"></div>
+                    <span class="cfg-node-name" data-name="tr" title="Click to rename">Trigger</span>
+                  </div>
+                </div>
+                <div class="head-right">
+                  <div class="cfg-actions">
+                    <button class="hover-box" id="trClear" data-tip="Clear" aria-label="Clear"><img src="assets/delete.svg" alt=""></button>
+                    <button class="hover-box" id="trMore" data-tip="More" aria-label="More"><img src="assets/more-vertical.svg" alt=""></button>
+                  </div>
+                  <button class="hover-box" id="trClose" data-tip="Close" aria-label="Close"><img src="assets/close2.svg" alt=""></button>
+                </div>
+              </div>
+              <div class="head-expanded">
+                <div class="cfg-node-title">
+                  <div class="cfg-node-badge" style="background:rgba(61,139,208,.12)"><img src="assets/n-trig-blue.svg" alt="" style="width:14px;height:14px"></div>
+                  <span class="cfg-node-name" data-name="tr" title="Click to rename">Trigger</span>
+                </div>
+                <p class="cfg-desc">Pick the event that fires this workflow — everything else runs after it. <a href="#" class="cfg-doc" data-doc>Doc<img src="assets/open-link.svg" alt=""></a></p>
+                <textarea class="desc-inline" id="trDesc" rows="1" placeholder="Add a description..."></textarea>
+              </div>
+              <div class="head-divider"></div>
+            </div>
+            <div class="cfg-scroll" id="trScroll">
+              <div class="cfg-alert hidden" id="trAlert"></div>
+              <div class="cfg-form">
+                <div class="field">
+                  <div class="field-label">Trigger Type <span class="req">*</span></div>
+                  <div class="picked" id="trPicked"></div>
+                </div>
+                <div class="field">
+                  <div class="field-label">Trigger Name <span class="req">*</span></div>
+                  <div class="input-box" id="trTitleBox"><input id="trTitle" type="text" placeholder="Add title..."></div>
+                </div>
+                <!-- module / attributes / schedule are swapped in per trigger type -->
+                <div class="field" id="trModuleField">
+                  <div class="field-label">Select Module <span class="req">*</span></div>
+                  <div class="input-box select" id="trModuleBox"><select id="trModule"></select><img src="assets/chevron-down2.svg" alt=""></div>
+                  <div class="field-help">The record type this workflow watches — e.g. Incident, Request, or Change.</div>
+                </div>
+                <div class="field" id="trAttrField">
+                  <div class="field-label">Select Attribute <span class="req">*</span></div>
+                  <div id="trAttrs" style="display:flex;flex-direction:column;gap:8px"></div>
+                  <div class="field-help">Choose what change should start this workflow — e.g. priority updated, status changed, or assignee added.</div>
+                </div>
+                <div class="field" id="trAddField" style="gap:8px">
+                  <button class="btn-ghost" id="trAdd"><img src="assets/n-plus.svg" alt="">Add Trigger</button>
+                  <div class="field-help">You can add multiple triggers to this workflow. If any one of them occurs, the workflow will run.</div>
+                </div>
+                <div class="field" id="trSchedField">
+                  <div class="field-label" id="trSchedLabel">Schedule <span class="req">*</span></div>
+                  <div id="trSched" style="display:flex;flex-direction:column;gap:8px"></div>
+                </div>
+              </div>
+              <div class="next-node" id="trNextWrap">
+                <button class="next-node-head" type="button" data-nn-toggle>
+                  <span class="nn-text"><h3>Next step</h3><p>Define what happens after this block</p></span>
+                  <span class="nn-chev"><img src="assets/chevron-down.svg" alt=""></span>
+                </button>
+                <div class="nn-body" id="trNext"></div>
+              </div>
+            </div>
+            <div class="autosave"><i></i>All changes are saved automatically</div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- --------- IF/Else configuration --------- -->
+
+      <!-- --------- Branch configuration --------- -->
+      <aside class="sidebar hidden" id="branchCfg">
+        <div class="cfg-container">
+          <div class="cfg-inner">
+            <div class="cfg-head" id="brHead">
+              <div class="head-top">
+                <div class="head-left">
+                  <button class="goto-pill" id="brGoto" aria-label="Go to previous node">
+                    <img src="assets/chevron-down.svg" alt="">
+                    <span class="pill-text">Go to IF/Else Node</span>
+                  </button>
+                  <div class="title-inline">
+                    <div class="cfg-node-badge"><img src="assets/split2.svg" alt=""></div>
+                    <span class="cfg-node-name" data-name="br" title="Click to rename">Branch</span>
+                  </div>
+                </div>
+                <div class="head-right">
+                  <div class="cfg-actions">
+                    <button class="hover-box" id="brDelete" data-tip="Delete" aria-label="Delete"><img src="assets/delete.svg" alt=""></button>
+                    <button class="hover-box" id="brMore" data-tip="More" aria-label="More"><img src="assets/more-vertical.svg" alt=""></button>
+                  </div>
+                  <button class="hover-box" id="brClose" data-tip="Close" aria-label="Close"><img src="assets/close2.svg" alt=""></button>
+                </div>
+              </div>
+              <div class="head-expanded">
+                <div class="cfg-node-title">
+                  <div class="cfg-node-badge"><img src="assets/split2.svg" alt=""></div>
+                  <span class="cfg-node-name" data-name="br" title="Click to rename">Branch</span>
+                </div>
+                <p class="cfg-desc" id="brDescStatic">Send the workflow down different paths depending on what the value is — like sorting tickets into the right team. <a href="#" class="cfg-doc" data-doc>Doc<img src="assets/open-link.svg" alt=""></a></p>
+                <textarea class="desc-inline" id="brDesc" rows="1" placeholder="Add a description..."></textarea>
+              </div>
+              <div class="head-divider"></div>
+            </div>
+            <div class="cfg-scroll" id="brScroll">
+              <div class="cfg-alert hidden" id="brAlert"></div>
+              <div class="cfg-form">
+                <div class="field">
+                  <div class="field-label">Title <span class="req">*</span></div>
+                  <div class="input-box" id="brTitleBox"><input id="brTitle" type="text" placeholder="Add title..."></div>
+                </div>
+                <div class="field">
+                  <div class="field-label">Select Source Node <span class="req">*</span></div>
+                  <div class="input-box select" id="brSourceBox">
+                    <select id="brSource"></select>
+                    <img src="assets/chevron-down2.svg" alt="">
+                  </div>
+                  <div class="field-help">The previous step/node whose data you want to use in this node</div>
+                </div>
+              </div>
+              <div class="br-section">
+                <div class="br-section-head"><h3 id="brSecTitle">Branches</h3><p id="brSecSub">Pick a branch to set up its conditions and what runs next</p></div>
+                <div class="br-rows" id="brRows"></div>
+              </div>
+            </div>
+            <div class="autosave"><i></i>All changes are saved automatically</div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- --------- Branch path (one branch's own configuration) --------- -->
+      <aside class="sidebar hidden" id="laneCfg">
+        <div class="cfg-container">
+          <div class="cfg-inner">
+            <div class="cfg-head" id="lnHead">
+              <div class="head-top">
+                <div class="head-left">
+                  <button class="goto-pill" id="lnGoto" aria-label="Go to Branch node">
+                    <img src="assets/chevron-down.svg" alt="">
+                    <span class="pill-text">Go to Branch Node</span>
+                  </button>
+                  <div class="title-inline">
+                    <div class="cfg-node-badge"><img src="assets/split2.svg" alt=""></div>
+                    <span class="cfg-node-name" data-name="ln" title="Click to rename">Branch</span>
+                  </div>
+                </div>
+                <div class="head-right">
+                  <div class="cfg-actions">
+                    <!-- step through the sibling branches: ‹ 1 of 3 › -->
+                    <div class="lane-step" role="group" aria-label="Branches">
+                      <button class="ls-btn" id="lnPrev" type="button" data-tip="Previous branch" aria-label="Previous branch"><img src="assets/chevron-down.svg" alt="" style="transform:rotate(90deg)"></button>
+                      <button class="lane-pos" id="lnPos" type="button" data-tip="Jump to a branch" aria-label="Jump to a branch"></button>
+                      <button class="ls-btn" id="lnNextBtn" type="button" data-tip="Next branch" aria-label="Next branch"><img src="assets/chevron-down.svg" alt="" style="transform:rotate(-90deg)"></button>
+                    </div>
+                    <button class="hover-box" id="lnDelete" data-tip="Delete branch" aria-label="Delete branch"><img src="assets/delete.svg" alt=""></button>
+                  </div>
+                  <button class="hover-box" id="lnClose" data-tip="Close" aria-label="Close"><img src="assets/close2.svg" alt=""></button>
+                </div>
+              </div>
+              <div class="head-expanded">
+                <div class="cfg-node-title">
+                  <div class="cfg-node-badge"><img src="assets/split2.svg" alt=""></div>
+                  <span class="cfg-node-name" data-name="ln" title="Click to rename">Branch</span>
+                </div>
+                <p class="cfg-desc" id="lnDesc"></p>
+              </div>
+              <div class="head-divider"></div>
+            </div>
+            <div class="cfg-scroll" id="lnScroll">
+              <div class="cfg-alert hidden" id="lnAlert"></div>
+              <div id="lnIfOnly" style="display:flex;flex-direction:column;gap:16px;width:100%">
+                <div class="cfg-form">
+                  <div class="field">
+                    <div class="field-label">Name <span class="req">*</span></div>
+                    <div class="input-box" id="lnNameBox"><input id="lnName" type="text" placeholder="Add name..."></div>
+                  </div>
+                  <div class="field">
+                    <div class="field-label">Select Type <span class="req">*</span></div>
+                    <div class="input-box select"><span class="ph grow" style="opacity:1">Condition</span><img src="assets/chevron-down2.svg" alt=""></div>
+                  </div>
+                </div>
+                <div class="cond-group">
+                  <div class="cg-wrap" id="lnCondCard">
+                    <div id="lnCond" class="cg-list"></div>
+                    <div class="cg-err hidden" id="lnCondErr"></div>
+                    <div class="cg-foot">
+                      <button class="btn-ghost dark" id="lnAddGroup" type="button"><img src="assets/n-plus.svg" alt="">Add Condition Group</button>
+                      <button class="btn-clear" id="lnClearAll" type="button"><img src="assets/close2.svg" alt="">Remove All Condition</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="next-node" id="lnNextWrap">
+                <button class="next-node-head" type="button" data-nn-toggle>
+                  <span class="nn-text"><h3>Next step</h3><p>Define what happens after this branch</p></span>
+                  <span class="nn-chev"><img src="assets/chevron-down.svg" alt=""></span>
+                </button>
+                <div class="nn-body" id="lnNext"></div>
+              </div>
+            </div>
+            <div class="autosave"><i></i>All changes are saved automatically</div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- --------- Condition (Inline) configuration --------- -->
+      <aside class="sidebar hidden" id="conditionCfg">
+        <div class="cfg-container">
+          <div class="cfg-inner">
+            <div class="cfg-head" id="cdHead">
+              <div class="head-top">
+                <div class="head-left">
+                  <button class="goto-pill" id="cdGoto" aria-label="Go to previous node">
+                    <img src="assets/chevron-down.svg" alt="">
+                    <span class="pill-text">Go to Trigger Node</span>
+                  </button>
+                  <div class="title-inline">
+                    <div class="cfg-node-badge"><img src="assets/split2.svg" alt=""></div>
+                    <span class="cfg-node-name" data-name="cd" title="Click to rename">IF / Else</span>
+                  </div>
+                </div>
+                <div class="head-right">
+                  <div class="cfg-actions">
+                    <button class="hover-box" id="cdDelete" data-tip="Delete" aria-label="Delete"><img src="assets/delete.svg" alt=""></button>
+                    <button class="hover-box" id="cdMore" data-tip="More" aria-label="More"><img src="assets/more-vertical.svg" alt=""></button>
+                  </div>
+                  <button class="hover-box" id="cdClose" data-tip="Close" aria-label="Close"><img src="assets/close2.svg" alt=""></button>
+                </div>
+              </div>
+              <div class="head-expanded">
+                <div class="cfg-node-title">
+                  <div class="cfg-node-badge"><img src="assets/split2.svg" alt=""></div>
+                  <span class="cfg-node-name" data-name="cd" title="Click to rename">IF / Else</span>
+                </div>
+                <p class="cfg-desc">Define a condition to split this workflow into two paths — one for when it's true, one for when it's not. <a href="#" class="cfg-doc" data-doc>Doc<img src="assets/open-link.svg" alt=""></a></p>
+                <textarea class="desc-inline" id="cdDesc" rows="1" placeholder="Add a description..."></textarea>
+              </div>
+              <div class="head-divider"></div>
+            </div>
+            <div class="cfg-scroll" id="cdScroll">
+              <div class="cfg-alert hidden" id="cdAlert"></div>
+              <div class="cfg-form">
+                <div class="field">
+                  <div class="field-label">Title <span class="req">*</span></div>
+                  <div class="input-box" id="cdTitleBox"><input id="cdTitle" type="text" placeholder="Add title..."></div>
+                </div>
+                <div class="field">
+                  <div class="field-label">Select Source Node <span class="req">*</span></div>
+                  <div class="input-box select" id="cdSourceBox">
+                    <select id="cdSource"></select>
+                    <img src="assets/chevron-down2.svg" alt="">
+                  </div>
+                  <div class="field-help">The previous step/node whose data you want to use in this node</div>
+                </div>
+              </div>
+              <div class="cond-group">
+                <div class="cg-wrap" id="cdCondCard">
+                  <div id="cdCond" class="cg-list"></div>
+                  <div class="cg-err hidden" id="cdCondErr"></div>
+                  <div class="cg-foot">
+                    <button class="btn-ghost dark" id="cdAddGroup" type="button"><img src="assets/n-plus.svg" alt="">Add Condition Group</button>
+                    <button class="btn-clear" id="cdClearAll" type="button"><img src="assets/close2.svg" alt="">Remove All Condition</button>
+                  </div>
+                </div>
+              </div>
+              <div class="next-node" id="cdNextWrap">
+                <button class="next-node-head" type="button" data-nn-toggle>
+                  <span class="nn-text"><h3>Next step</h3><p>Define what happens after this block</p></span>
+                  <span class="nn-chev"><img src="assets/chevron-down.svg" alt=""></span>
+                </button>
+                <div class="nn-body" id="cdNext"></div>
+              </div>
+            </div>
+            <div class="autosave"><i></i>All changes are saved automatically</div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- --------- Send an Email configuration --------- -->
+      <aside class="sidebar hidden" id="emailCfg">
+        <div class="cfg-container">
+          <div class="cfg-inner">
+            <div class="cfg-head" id="emHead">
+              <div class="head-top">
+                <div class="head-left">
+                  <button class="goto-pill" id="emGoto" aria-label="Go to previous node">
+                    <img src="assets/chevron-down.svg" alt="">
+                    <span class="pill-text">Go to Trigger Node</span>
+                  </button>
+                  <div class="title-inline">
+                    <div class="cfg-node-badge em-badge"><img src="assets/mail.svg" alt=""></div>
+                    <span class="cfg-node-name" data-name="em" title="Click to rename">Send an Email</span>
+                  </div>
+                </div>
+                <div class="head-right">
+                  <div class="cfg-actions">
+                    <button class="hover-box" id="emDelete" data-tip="Delete" aria-label="Delete"><img src="assets/delete.svg" alt=""></button>
+                    <button class="hover-box" id="emMore" data-tip="More" aria-label="More"><img src="assets/more-vertical.svg" alt=""></button>
+                  </div>
+                  <button class="hover-box" id="emClose" data-tip="Close" aria-label="Close"><img src="assets/close2.svg" alt=""></button>
+                </div>
+              </div>
+              <div class="head-expanded">
+                <div class="cfg-node-title">
+                  <div class="cfg-node-badge em-badge"><img src="assets/mail.svg" alt=""></div>
+                  <span class="cfg-node-name" data-name="em" title="Click to rename">Send an Email</span>
+                </div>
+                <p class="cfg-desc">Send an email when the workflow reaches this step — write it here or start from a template. <a href="#" class="cfg-doc" data-doc>Doc<img src="assets/open-link.svg" alt=""></a></p>
+                <textarea class="desc-inline" id="emDesc" rows="1" placeholder="Add a description..."></textarea>
+              </div>
+              <div class="head-divider"></div>
+            </div>
+            <div class="cfg-scroll" id="emScroll">
+              <div class="cfg-alert hidden" id="emAlert"></div>
+              <div class="cfg-form">
+                <div class="field">
+                  <div class="field-label">Title <span class="req">*</span></div>
+                  <div class="input-box" id="emTitleBox"><input id="emTitle" type="text" placeholder="Add title..."></div>
+                </div>
+                <!-- "Message" + "Use template" sit ABOVE the filled card, outside it (user 2026-10-21 — like the product's
+                     "Insert From Template"); the card is #F9FAFB with no stroke -->
+                <div class="em-card-head">
+                  <span class="em-card-title">Message</span>
+                  <span class="em-tpl-wrap" id="emTplWrap"></span>
+                </div>
+                <div class="em-card" id="emCard">
+                  <!-- To: search people or type an email (+ Reference); Cc / Bcc removed for now (user 2026-10-21) -->
+                  <div class="field em-field" data-k="to">
+                    <div class="field-label">To <span class="req">*</span></div>
+                    <div class="em-to" id="emTo"></div>
+                  </div>
+                  <!-- Technician group: its own multi-select, no longer folded into To (user 2026-10-21) -->
+                  <div class="field em-field" data-k="tg">
+                    <div class="field-label">Technician group</div>
+                    <button type="button" class="em-tg" id="emTg"></button>
+                  </div>
+                  <div class="field">
+                    <div class="field-label">Subject <span class="req">*</span></div>
+                    <div class="input-box" id="emSubjectBox"><input id="emSubject" type="text" placeholder="Add a subject..."></div>
+                  </div>
+                  <div class="field">
+                    <div class="field-label">Content <span class="req">*</span></div>
+                    <div class="input-box textarea em-body" id="emBodyBox"><textarea id="emBody" rows="6" placeholder="Write the email..."></textarea></div>
+                  </div>
+                </div>
+                <button type="button" class="em-attach" id="emAttach"><img src="assets/plus-square.svg" alt="">Attachments</button>
+              </div>
+              <div class="next-node" id="emNextWrap">
+                <button class="next-node-head" type="button" data-nn-toggle>
+                  <span class="nn-text"><h3>Next step</h3><p>Define what happens after this block</p></span>
+                  <span class="nn-chev"><img src="assets/chevron-down.svg" alt=""></span>
+                </button>
+                <div class="nn-body" id="emNext"></div>
+              </div>
+            </div>
+            <div class="autosave"><i></i>All changes are saved automatically</div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- --------- Run History (replaces the drawer, read-only while open) --------- -->
+      <aside class="sidebar hidden" id="runHistoryCfg">
+        <div class="cfg-container">
+          <div class="cfg-inner">
+            <div class="cfg-head">
+              <div class="head-top">
+                <div class="head-left"><span class="cfg-node-name">Run History</span></div>
+                <div class="head-right">
+                  <button class="hover-box" id="rhClose" data-tip="Close" aria-label="Close"><img src="assets/close2.svg" alt=""></button>
+                </div>
+              </div>
+              <div class="head-divider"></div>
+            </div>
+            <div class="cfg-scroll" id="rhScroll">
+              <div class="rh-lock-note">Read-only — pan and click around freely, but the workflow can't be edited until you close this.</div>
+              <div id="rhList"></div>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- --------- Version History (replaces the drawer, read-only while open) --------- -->
+      <aside class="sidebar hidden" id="versionHistoryCfg">
+        <div class="cfg-container">
+          <div class="cfg-inner">
+            <div class="cfg-head">
+              <div class="head-top">
+                <div class="head-left"><span class="cfg-node-name">Version History</span></div>
+                <div class="head-right">
+                  <button class="hover-box" id="vhClose" data-tip="Close" aria-label="Close"><img src="assets/close2.svg" alt=""></button>
+                </div>
+              </div>
+              <div class="head-divider"></div>
+            </div>
+            <div class="cfg-scroll" id="vhScroll">
+              <div class="rh-lock-note">Read-only — pan and click around freely, but the workflow can't be edited until you close this.</div>
+              <div id="vhList"></div>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- --------- Flow Details (workflow name + description, gates Publish) --------- -->
+      <aside class="sidebar hidden" id="flowDetailsCfg">
+        <div class="cfg-container">
+          <div class="cfg-inner">
+            <div class="cfg-head">
+              <div class="head-top">
+                <div class="head-left"><span class="cfg-node-name">Flow Details</span></div>
+                <div class="head-right">
+                  <button class="hover-box" id="fdClose" data-tip="Close" aria-label="Close"><img src="assets/close2.svg" alt=""></button>
+                </div>
+              </div>
+              <div class="head-divider"></div>
+            </div>
+            <div class="cfg-scroll" id="fdScroll">
+              <div class="cfg-alert hidden" id="fdAlert"></div>
+              <div class="cfg-form">
+                <div class="field">
+                  <div class="field-label">Workflow Name <span class="req">*</span></div>
+                  <div class="input-box" id="fdNameBox"><input id="fdName" type="text" placeholder="Untitled rule"></div>
+                </div>
+                <div class="field">
+                  <div class="field-label">Description <span class="req">*</span></div>
+                  <div class="input-box textarea" id="fdDescBox"><textarea id="fdDesc" placeholder="What does this workflow do?"></textarea></div>
+                </div>
+              </div>
+            </div>
+            <div class="autosave"><i></i>All changes are saved automatically</div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- --------- Guide (Node reference) --------- -->
+      <aside class="sidebar hidden" id="guideCfg">
+        <div class="cfg-container">
+          <div class="cfg-inner">
+            <div class="cfg-head">
+              <div class="head-top">
+                <div class="head-left"><span class="cfg-node-name">Node reference</span></div>
+                <div class="head-right">
+                  <button class="hover-box" id="guideClose" data-tip="Close" aria-label="Close"><img src="assets/close2.svg" alt=""></button>
+                </div>
+              </div>
+              <div class="head-divider"></div>
+            </div>
+            <div class="cfg-scroll" id="guideScroll">
+              <div id="guideBody"></div>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- --------- Shortcuts --------- -->
+      <aside class="sidebar hidden" id="shortcutsCfg">
+        <div class="cfg-container">
+          <div class="cfg-inner">
+            <div class="cfg-head">
+              <div class="head-top">
+                <div class="head-left"><span class="cfg-node-name">Keyboard shortcuts</span></div>
+                <div class="head-right">
+                  <button class="hover-box" id="shortcutsClose" data-tip="Close" aria-label="Close"><img src="assets/close2.svg" alt=""></button>
+                </div>
+              </div>
+              <div class="head-divider"></div>
+            </div>
+            <div class="cfg-scroll" id="shortcutsScroll">
+              <div id="shortcutsBody"></div>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+    </div>
+  </div>
+  </div>
+
+  <script src="workflow-skeleton.js"></script>
+  <script src="workflow-reshape.js"></script>
+  <script src="workflow-popover.js"></script>
+  <script src="workflow-chrome.js"></script>
+  <script src="workflow-app.js"></script>
+  <script>
+  /* Node view loading skeleton: shown from first paint, cross-faded away once the
+     page has loaded (held at least ~0.9s so it never just flickers). The real
+     product would end it when the workflow's data arrives. */
+  (function(){
+    var sk = document.getElementById('nodeSkel');
+    if(!sk) return;
+    function done(){
+      setTimeout(function(){
+        sk.style.opacity = '0';
+        setTimeout(function(){ sk.hidden = true; }, 380);   // kept (hidden) so the Skeleton button can show it again
+      }, Math.max(0, 900 - performance.now()));
+    }
+    if(document.readyState === 'complete') done(); else window.addEventListener('load', done);
+  })();
+  </script>
+</body>
+</html>

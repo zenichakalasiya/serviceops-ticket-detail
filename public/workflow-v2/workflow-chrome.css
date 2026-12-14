@@ -1,0 +1,393 @@
+/* ============================================================
+   App chrome — the product frame around the workflow canvas:
+   the two-row top bar, the hover-out left navigation, and the
+   floating zoom / history bar at the bottom left.
+   ============================================================ */
+:root{
+  --ink:#101828;
+  --chrome-border:#e8ecf1;
+  --chrome-hover:#f2f5f9;
+  --shadow-card:0 2px 10px rgba(54,70,88,.12),0 1px 2px rgba(54,70,88,.06);
+  --shadow-flyout:12px 0 32px -12px rgba(54,70,88,.28);
+  --chrome-top:98px;            /* app bar + page bar */
+}
+
+/* the `hidden` attribute alone loses to any class that sets `display`
+   unconditionally (e.g. .btn-outline) — no [hidden] rule existed anywhere
+   in this codebase before, so every `hidden` toggle depended on the
+   element's own class never setting display. This guarantees it always
+   wins, for every current and future use of the attribute. */
+[hidden]{display:none!important;}
+
+.app{position:fixed;inset:0;display:flex;flex-direction:column;background:#f7f9fb;}
+.app .stage{position:static;flex:1 1 0;min-height:0;}
+
+/* Linear view — the textual builder in an iframe, laid over the whole stage
+   (canvas, drawer and bottom toolbar all stay mounted underneath, so Node
+   view comes back exactly as it was left). A direct child of <body>, not of
+   .app — .app is its own stacking context, and the bottom toolbar lives
+   outside it. `top` is set from the stage's own top edge in
+   workflow-chrome.js. Sits above the bottom toolbar (140) and
+   below the hover-out nav (150) and every popover (200). */
+.linear-view{position:fixed;left:0;right:0;bottom:0;z-index:145;background:#fff;}
+.linear-view iframe{position:absolute;inset:0;width:100%;height:100%;border:0;opacity:0;transition:opacity .2s;}
+.linear-view.ready iframe{opacity:1;}
+body.view-linear .toast{z-index:160;left:50%;}
+
+/* shared icon button */
+.cbtn{
+  width:32px;height:32px;flex-shrink:0;border:none;background:none;border-radius:8px;
+  display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;
+  color:var(--page-text);transition:background .15s,color .15s;
+}
+.cbtn:hover{background:var(--chrome-hover);}
+.cbtn svg{width:18px;height:18px;display:block;}
+.cbtn.bordered{border:1px solid var(--chrome-border);border-radius:8px;}
+
+/* ---------------- row 1: application bar ---------------- */
+.appbar{
+  height:52px;flex-shrink:0;display:flex;align-items:center;gap:12px;
+  padding:0 16px;background:var(--white);border-bottom:1px solid var(--chrome-border);
+}
+.appbar-logo{display:flex;align-items:center;gap:12px;flex-shrink:0;}
+.logo{display:block;height:32px;width:auto;}
+.appbar-spacer{flex:1 1 0;}
+.appbar-right{display:flex;align-items:center;gap:4px;flex-shrink:0;}
+
+.ask-ai{
+  display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;margin-right:6px;
+  border:1px solid #c9d8f6;border-radius:8px;background:var(--white);cursor:pointer;
+  font-family:inherit;font-size:13px;font-weight:500;color:var(--ink);
+  transition:border-color .15s,background .15s;
+}
+.ask-ai:hover{background:#f6f9ff;border-color:#9dbcf0;}
+.ask-ai svg{width:15px;height:15px;display:block;color:#6d5ae0;}
+
+.btn-dark-sq{
+  width:32px;height:32px;flex-shrink:0;border:none;border-radius:8px;background:var(--ink);
+  display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;margin-right:6px;
+  color:#fff;transition:opacity .15s;
+}
+.btn-dark-sq:hover{opacity:.85;}
+.btn-dark-sq svg{width:17px;height:17px;display:block;}
+
+.avatar{
+  width:32px;height:32px;flex-shrink:0;margin-left:6px;border:none;border-radius:6px;
+  background:#2f6fd0;color:#fff;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  font-family:inherit;font-size:12px;font-weight:500;letter-spacing:.02em;
+}
+
+/* ---------------- row 2: page bar ---------------- */
+.pagebar{
+  position:relative;height:46px;flex-shrink:0;display:flex;align-items:center;gap:10px;
+  padding:0 16px;background:var(--white);border-bottom:1px solid var(--chrome-border);
+}
+.pagebar-left{display:flex;align-items:center;gap:8px;min-width:0;}
+.page-title{
+  font-size:14.5px;font-weight:500;color:var(--ink);cursor:text;flex-shrink:0;
+  border-radius:4px;padding:2px 4px;margin:0 -4px;transition:background .15s;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:260px;
+}
+.page-title:hover{background:var(--chrome-hover);}
+.page-title-input{
+  font-family:inherit;font-size:14.5px;font-weight:500;color:var(--ink);
+  border:1px solid var(--primary);border-radius:6px;padding:3px 8px;outline:none;width:220px;background:var(--white);
+}
+
+/* draft / published state pill */
+.state-pill{
+  flex-shrink:0;height:22px;display:inline-flex;align-items:center;padding:0 10px;border-radius:11px;
+  font-size:11.5px;font-weight:500;letter-spacing:.01em;
+}
+.state-pill.draft{background:rgba(245,133,24,.14);color:#b26a12;}
+.state-pill.live{background:rgba(139,195,74,.2);color:#4a7a1e;}
+
+/* "Working ▾" version selector */
+.pill-select{
+  flex-shrink:0;height:30px;display:inline-flex;align-items:center;gap:6px;padding:0 8px 0 12px;
+  border:1px solid var(--chrome-border);border-radius:8px;background:var(--white);cursor:pointer;
+  font-family:inherit;font-size:13px;font-weight:400;color:var(--ink);transition:background .15s;
+}
+.pill-select:hover{background:var(--chrome-hover);}
+.pill-select svg{width:14px;height:14px;display:block;color:var(--gray-label);}
+
+/* Simple | Node view switch — centred, but its `left` is a real px value set
+   by positionViewSwitch() in workflow-chrome.js, computed from the left/right
+   zones' actual widths so it can never be covered by either as the header
+   grows. left:50% here is only the pre-JS fallback for the first paint. */
+.viewswitch{
+  position:absolute;left:50%;top:50%;transform:translateY(-50%);
+  flex-shrink:0;display:flex;align-items:center;gap:2px;padding:3px;
+  background:var(--chrome-hover);border-radius:9px;
+}
+.vs-btn{
+  display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;
+  border:none;border-radius:6px;background:none;cursor:pointer;
+  font-family:inherit;font-size:12.5px;font-weight:400;color:var(--page-text);
+  white-space:nowrap;transition:background .15s,color .15s;
+}
+.vs-btn svg{width:14px;height:14px;display:block;}
+.vs-btn:hover{color:var(--ink);}
+.vs-btn.active{background:var(--white);color:var(--primary);font-weight:500;box-shadow:0 1px 3px rgba(54,70,88,.14);}
+
+.pagebar-right{margin-left:auto;display:flex;align-items:center;gap:8px;flex-shrink:0;}
+
+/* Enabled + ON/OFF switch */
+.enable-row{display:flex;align-items:center;gap:8px;flex-shrink:0;font-size:13px;color:var(--ink);}
+/* Email recipients design-version switch — Linear view only */
+.email-ver{display:flex;align-items:center;gap:6px;flex-shrink:0;font-size:12px;color:#7b8fa5;margin-right:8px;}
+body:not(.view-linear) .email-ver{display:none;}
+body:not(.view-linear) .email-ver.skel-ver{display:flex;}   /* the Skeleton switch works in both views */
+.email-ver select{height:30px;padding:0 26px 0 10px;border:1px solid #dfe5ed;border-radius:6px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 24 24' fill='none' stroke='%237b8fa5' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 9px center;
+  appearance:none;-webkit-appearance:none;font:inherit;font-size:12px;font-weight:500;color:#364658;cursor:pointer;}
+.email-ver select:hover{border-color:#cbd5e1;}
+.email-ver select:focus-visible{outline:2px solid var(--so-accent,#3d8bd0);outline-offset:1px;}
+.switch{
+  position:relative;width:48px;height:24px;flex-shrink:0;padding:0;cursor:pointer;
+  border:1px solid var(--chrome-border);border-radius:12px;background:var(--white);
+  display:flex;align-items:center;justify-content:flex-start;
+}
+.switch span{
+  font-family:inherit;font-size:9px;font-weight:500;letter-spacing:.04em;color:var(--gray-label);
+  margin-left:7px;transition:margin .2s var(--ease),color .2s;
+}
+.switch i{
+  position:absolute;right:3px;width:16px;height:16px;border-radius:50%;
+  background:#b6c4d4;transition:right .2s var(--ease),background .2s;
+}
+.switch.on i{background:#37c15f;}
+.switch:not(.on) span{margin-left:22px;}
+.switch:not(.on) i{right:29px;}
+
+.btn-blue{
+  height:32px;padding:0 18px;border:none;border-radius:8px;background:var(--primary);color:#fff;
+  font-family:inherit;font-size:13px;font-weight:500;cursor:pointer;transition:filter .15s;
+}
+.btn-blue:hover{filter:brightness(1.07);}
+
+/* split button: the primary action plus a caret for the other save options */
+.split{display:inline-flex;align-items:stretch;flex-shrink:0;}
+.split .btn-blue{border-radius:8px 0 0 8px;padding:0 15px;}
+.split-caret{
+  width:28px;border:none;border-left:1px solid rgba(255,255,255,.28);border-radius:0 8px 8px 0;
+  background:var(--primary);color:#fff;cursor:pointer;padding:0;
+  display:flex;align-items:center;justify-content:center;transition:filter .15s;
+}
+.split-caret:hover{filter:brightness(1.07);}
+.split-caret svg{width:14px;height:14px;display:block;}
+.btn-outline{
+  display:inline-flex;align-items:center;gap:6px;flex-shrink:0;
+  height:32px;padding:0 16px;border:1px solid var(--chrome-border);border-radius:8px;
+  background:var(--white);color:var(--ink);
+  font-family:inherit;font-size:13px;font-weight:500;cursor:pointer;transition:background .15s;
+}
+.btn-outline:hover{background:var(--chrome-hover);}
+.btn-outline svg{width:15px;height:15px;display:block;}
+.pagebar-sep{width:1px;height:20px;background:var(--chrome-border);}
+
+/* Run History icon's health badge — a dot only, no separate element */
+#runHistBtn{position:relative;}
+.run-badge{
+  position:absolute;top:5px;right:5px;width:7px;height:7px;border-radius:50%;
+  border:1.5px solid var(--white);
+}
+.run-badge.warn{background:var(--major);}
+.run-badge.err{background:var(--critical);}
+
+/* ---------------- left navigation flyout ---------------- */
+/* invisible strip along the left edge that reveals the nav on hover */
+/* only along the CANVAS edge: running the pointer up to the app-bar toggle
+   must not trigger the peek, or the flyout covers the button being aimed at */
+.nav-hot{position:fixed;left:0;top:var(--chrome-top);bottom:0;width:10px;z-index:150;}
+
+.navflyout{
+  position:fixed;left:0;top:0;bottom:0;width:310px;z-index:170;
+  background:var(--white);border-right:1px solid var(--chrome-border);box-shadow:var(--shadow-flyout);
+  display:flex;flex-direction:column;
+  transform:translateX(-100%);opacity:0;pointer-events:none;
+  transition:transform .26s var(--ease),opacity .2s var(--ease);
+}
+.navflyout.open{transform:none;opacity:1;pointer-events:auto;}
+
+.nav-logo{height:52px;flex-shrink:0;display:flex;align-items:center;gap:12px;padding:0 16px;border-bottom:1px solid var(--chrome-border);}
+.nav-back{
+  display:flex;align-items:center;gap:8px;width:100%;flex-shrink:0;
+  padding:12px 16px;border:none;background:none;cursor:pointer;
+  font-family:inherit;font-size:13px;font-weight:400;color:var(--page-text);
+}
+.nav-back:hover{color:var(--primary);}
+.nav-back svg{width:15px;height:15px;display:block;color:var(--gray-label);}
+
+.nav-search{
+  flex-shrink:0;margin:0 16px 8px;padding:8px 10px;
+  display:flex;align-items:center;gap:8px;
+  background:var(--chrome-hover);border:1px solid transparent;border-radius:8px;
+  transition:border-color .15s,background .15s;
+}
+.nav-search:focus-within{background:var(--white);border-color:var(--primary);}
+.nav-search svg{width:15px;height:15px;display:block;flex-shrink:0;color:var(--gray-label);}
+.nav-search input{
+  flex:1 1 0;min-width:0;border:none;outline:none;background:none;
+  font-family:inherit;font-size:13px;color:var(--page-text);
+}
+.nav-search input::placeholder{color:var(--gray-label);opacity:1;}
+
+.nav-list{flex:1 1 0;min-height:0;overflow-y:auto;padding:4px 10px 16px;}
+.nav-list::-webkit-scrollbar{width:6px;}
+.nav-list::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px;}
+.nav-section{padding:16px 8px 4px;font-size:12px;font-weight:500;color:#8aa0b8;}
+.nav-item{
+  width:100%;display:flex;align-items:center;gap:12px;
+  padding:9px 8px;border:none;background:none;border-radius:8px;cursor:pointer;
+  font-family:inherit;font-size:13.5px;color:var(--ink);text-align:left;
+  transition:background .12s,color .12s;
+}
+.nav-item:hover{background:var(--chrome-hover);}
+.nav-item.active{background:color-mix(in srgb,var(--so-accent,#3d8bd0) 10%,transparent);color:var(--primary);font-weight:500;}
+.nav-item > svg:first-child{width:17px;height:17px;display:block;flex-shrink:0;color:var(--gray-label);}
+.nav-item.active > svg:first-child{color:var(--primary);}
+.nav-item span{flex:1 1 0;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.nav-chev{width:15px;height:15px;display:block;flex-shrink:0;color:#b6c4d4;}
+.nav-empty{padding:16px 8px;font-size:12.5px;color:var(--light-gray-text);}
+
+/* left-edge handle that opens the nav (matches the collapsed rail affordance) */
+.edge-handle{
+  position:fixed;left:0;bottom:104px;z-index:150;
+  width:26px;height:40px;border:1px solid var(--chrome-border);border-left:none;
+  border-radius:0 10px 10px 0;background:var(--white);box-shadow:var(--shadow-card);
+  display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;
+  color:var(--gray-label);transition:color .15s,background .15s;
+}
+.edge-handle:hover{color:var(--primary);background:var(--chrome-hover);}
+.edge-handle svg{width:15px;height:15px;display:block;}
+
+/* ---------------- floating toolbars ----------------
+   Two cards, each one boundary — a group's siblings are told apart by a
+   divider only, never by being separate floating pills. */
+.bottombar{
+  position:fixed;bottom:18px;left:50%;transform:translateX(-50%);z-index:140;
+  display:flex;align-items:center;gap:2px;height:44px;padding:0 8px;
+  background:var(--white);border:1px solid var(--chrome-border);border-radius:12px;box-shadow:var(--shadow-card);
+  transition:left .3s var(--ease);
+}
+/* the config drawer takes its width off the right, so re-centre over what is left */
+body.dock-open .bottombar{left:calc(50% - (var(--side-w, 400px) + 10px) / 2);}
+body.side-drag .bottombar{transition:none;}
+.bbar{display:flex;align-items:center;gap:2px;}
+.bbar .cbtn{width:30px;height:30px;border-radius:7px;color:var(--page-text);}
+.bbar .cbtn svg{width:16px;height:16px;}
+.bbar .cbtn:disabled{opacity:.32;cursor:default;}
+.bbar .cbtn:disabled:hover{background:none;}
+.bbar-sep{width:1px;height:20px;background:var(--chrome-border);margin:0 6px;flex-shrink:0;}
+.bbar-text{
+  display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 10px;
+  border:none;border-radius:7px;background:none;cursor:pointer;
+  font-family:inherit;font-size:12.5px;font-weight:500;color:var(--page-text);
+  transition:background .15s;
+}
+.bbar-text:hover{background:var(--chrome-hover);}
+.bbar-text svg{width:16px;height:16px;display:block;}
+/* view group: − / % / + / fit / direction — a single row, the percentage a
+   plain clickable label (still opens the preset menu), no chevron */
+.view-bbar{position:relative;}                         /* anchors the minimap above it */
+.zoom-label{
+  display:inline-flex;align-items:center;justify-content:center;height:30px;min-width:44px;padding:0 4px;
+  border:none;border-radius:7px;background:none;cursor:pointer;
+  font-family:inherit;font-size:12.5px;font-weight:500;color:var(--page-text);
+  transition:background .15s;
+}
+.zoom-label:hover{background:var(--chrome-hover);}
+
+/* hand / select / note tools */
+.cbtn.tool.active{background:color-mix(in srgb,var(--so-accent,#3d8bd0) 14%,transparent);color:var(--primary);}
+.cbtn.tool.active:hover{background:color-mix(in srgb,var(--so-accent,#3d8bd0) 20%,transparent);}
+
+/* ---- minimap: floats above the view group, only while it's needed ----
+   Same width as the zoom/fit group itself (100% of .view-bbar, its
+   position:relative anchor) and left-aligned to it — it used to be a fixed
+   120px, centred. Height stays fixed; only width was asked to match. */
+.minimap{
+  position:absolute;left:0;bottom:calc(100% + 10px);
+  width:100%;height:78px;padding:0;cursor:pointer;
+  background:var(--white);border:1px solid var(--chrome-border);border-radius:10px;
+  box-shadow:var(--shadow-card);overflow:hidden;
+  animation:mmIn .16s var(--ease);
+}
+@keyframes mmIn{from{opacity:0;transform:translateY(4px);}to{opacity:1;transform:none;}}
+.minimap svg{display:block;width:100%;height:100%;}
+.minimap .mm-view{fill:color-mix(in srgb,var(--so-accent,#3d8bd0) 12%,transparent);stroke:var(--primary);stroke-width:1.4;cursor:grab;}
+.minimap.dragging{cursor:grabbing;}
+.minimap.dragging .mm-view{cursor:grabbing;}
+
+/* ---------------- tooltips ----------------
+   One fixed element on <body> rather than a pseudo-element per button: a
+   pseudo-element is clipped by any ancestor with overflow:hidden — which the
+   drawer and the dock both need — so drawer tooltips were being sliced off. */
+.wf-tip{
+  position:fixed;left:0;top:0;z-index:500;pointer-events:none;
+  background:var(--neutral-darker);color:#fff;
+  font-family:'Poppins',sans-serif;font-size:11px;font-weight:400;line-height:1;
+  padding:6px 9px;border-radius:6px;white-space:nowrap;
+  opacity:0;visibility:hidden;transition:opacity .1s var(--ease),visibility .1s var(--ease);
+}
+.wf-tip.show{opacity:1;visibility:visible;}
+.wf-tip::after{content:"";position:absolute;left:50%;transform:translateX(-50%);border:5px solid transparent;}
+.wf-tip:not(.below)::after{top:100%;border-top-color:var(--neutral-darker);}
+.wf-tip.below::after{bottom:100%;border-bottom-color:var(--neutral-darker);}
+/* a shortcut riding along in the same tooltip — its own small badge(s)
+   rather than plain text, so it reads as a key, not a description */
+.wf-tip kbd{
+  display:inline-block;margin-left:5px;padding:1px 5px;font-family:inherit;font-size:9.5px;font-weight:500;
+  background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.22);border-radius:4px;vertical-align:1px;
+}
+.wf-tip kbd + kbd{margin-left:3px;}
+
+/* ---------------- Guide / Shortcuts content ----------------
+   Lives inside the right-hand sidebar now (#guideCfg/#shortcutsCfg in
+   workflow-canvas.html use the same .cfg-* header/scroll shell every other
+   drawer does) — only the content-level classes below are still needed;
+   the old floatcard wrapper/header (.floatcard/.fc-head/.fc-title/
+   .fc-close) and the never-used .fc-list are gone. */
+.fc-keys{display:grid;grid-template-columns:1fr auto;gap:7px 10px;margin:0;align-items:center;}
+.fc-keys dt{margin:0;font-size:11.5px;color:var(--gray-label);}
+.fc-keys dd{margin:0;justify-self:end;}
+.fc-keys kbd{
+  display:inline-block;font-family:'Inter',monospace;font-size:10.5px;color:var(--page-text);
+  background:var(--chrome-hover);border:1px solid var(--chrome-border);border-radius:5px;padding:2px 6px;white-space:nowrap;
+}
+.fc-keys kbd + kbd{margin-left:4px;}
+
+/* node reference — one tinted-icon row per node concept, grouped exactly
+   like the node picker groups its own catalogue */
+.fc-noderef{display:flex;flex-direction:column;gap:1px;margin:0 -4px;}
+.fc-nr-group{
+  font-size:10px;font-weight:500;color:var(--light-gray-text);text-transform:uppercase;letter-spacing:.03em;
+  padding:10px 4px 3px;
+}
+.fc-nr-group:first-child{padding-top:0;}
+.fc-nr-row{display:flex;align-items:center;gap:10px;padding:5px 4px;border-radius:8px;transition:background .12s;}
+.fc-nr-row:hover{background:var(--chrome-hover);}
+.fc-nr-ico{
+  width:30px;height:30px;flex-shrink:0;border-radius:8px;
+  display:flex;align-items:center;justify-content:center;
+}
+.fc-nr-ico svg{width:16px;height:16px;display:block;}
+.fc-nr-ico.tone-if{background:var(--major-bg);color:var(--major);}
+.fc-nr-ico.tone-split{background:var(--major-bg);color:var(--major);}
+.fc-nr-ico.tone-do{background:rgba(139,195,74,.16);color:#6a9a2a;}
+.fc-nr-ico.tone-util{background:color-mix(in srgb,var(--so-accent,#3d8bd0) 12%,transparent);color:var(--primary);}
+.fc-nr-text{flex:1 1 auto;display:flex;flex-direction:column;gap:1px;min-width:0;}
+.fc-nr-text b{font-size:12.5px;font-weight:500;color:var(--page-text);}
+.fc-nr-text span{font-size:11px;line-height:1.35;color:var(--gray-label);}
+.fc-nr-chev{flex-shrink:0;display:flex;color:var(--light-gray-text);}
+.fc-nr-chev svg{width:14px;height:14px;display:block;}
+.fc-walkthrough{
+  display:block;width:100%;margin-top:12px;padding:9px;border:none;border-radius:9px;cursor:pointer;
+  background:color-mix(in srgb,var(--so-accent,#3d8bd0) 12%,transparent);color:var(--primary);font-family:inherit;font-size:12.5px;font-weight:500;
+  text-align:center;transition:background .15s;
+}
+.fc-walkthrough:hover{background:color-mix(in srgb,var(--so-accent,#3d8bd0) 18%,transparent);}
+
+/* Linear view is placing a detached piece (user 2026-11-12): the page bar — view switch, Publish, menus, switches — is disabled */
+body.wf-lock .pagebar .page-title, body.wf-lock .pagebar .viewswitch, body.wf-lock .pagebar .pagebar-right > *{ pointer-events:none; opacity:.4; transition:opacity .2s ease; }

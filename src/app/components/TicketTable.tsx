@@ -1,4 +1,5 @@
 import { PrioBars } from './vm/PrioBars';
+import { ImpactScope, PriorityBars, SeverityShield, StatusPill, UrgencyWord } from './columnLooks';
 import { CveIdsCell } from './vm/CveIdsCell';
 import { Fragment, cloneElement, isValidElement, useEffect, useLayoutEffect, useRef, useState, type ReactElement } from 'react';
 import { createPortal } from 'react-dom';
@@ -3620,10 +3621,17 @@ export function TicketTable({
       return (
         <td className="overflow-hidden px-4 py-3 whitespace-nowrap">
           {v ? (
-            <span className="flex min-w-0 items-center gap-2">
-              <span className="size-2 flex-shrink-0 rounded-full" style={{ backgroundColor: (String(moduleCols ?? '').startsWith('vm-') ? ({ Critical: '#D92D20', High: '#EA580C', Medium: '#EAB308', Low: '#16A34A' } as Record<string, string>)[v] : undefined) ?? SEVERITY_DOT[v] ?? 'var(--neutral-light,#94A3B8)' }} />
-              <span className="truncate text-[12px] text-[color:var(--detail-text-secondary,#4A5568)]">{v}</span>
-            </span>
+            (() => {
+              const sevColor = (String(moduleCols ?? '').startsWith('vm-') ? ({ Critical: '#D92D20', High: '#EA580C', Medium: '#EAB308', Low: '#16A34A' } as Record<string, string>)[v] : undefined) ?? SEVERITY_DOT[v] ?? 'var(--neutral-light,#94A3B8)';
+              /* Compliance keeps its dot (its graded columns are out of this change). */
+              if (/^(compliance|cviz)/.test(String(moduleCols ?? ''))) return (
+                <span className="flex min-w-0 items-center gap-2">
+                  <span className="size-2 flex-shrink-0 rounded-full" style={{ backgroundColor: sevColor }} />
+                  <span className="truncate text-[12px] text-[color:var(--detail-text-secondary,#4A5568)]">{v}</span>
+                </span>
+              );
+              return <SeverityShield label={v} color={sevColor} />;
+            })()
           ) : (
             <span className="text-[12px] text-[color:var(--input-placeholder-color,#B6C0CC)]">—</span>
           )}
@@ -3850,6 +3858,15 @@ export function TicketTable({
         </td>
       );
     }
+    /* Asset Impact (On Users / On Department / On Organization) — the same grey scope glyph as Impact. */
+    if (key === 'x_impact') {
+      const v = String((ticket as any).x_impact ?? '');
+      return (
+        <td className="overflow-hidden px-4 py-3 whitespace-nowrap">
+          {v ? <ImpactScope label={v} /> : <span className="text-[12px] text-[color:var(--input-placeholder-color,#B6C0CC)]">—</span>}
+        </td>
+      );
+    }
     /* Module-declared editable columns (see MODULE_EDITABLE_COLS) — Asset Type carries
        its icons, the rest are plain value pickers. */
     if (key.startsWith('x_') && MODULE_EDITABLE_COLS[moduleCols ?? '']?.includes(key)) {
@@ -4065,8 +4082,7 @@ export function TicketTable({
           return (
               <td className="overflow-hidden px-4 py-3 whitespace-nowrap">
                 <span className="flex min-w-0 items-center gap-2">
-                  <span className="size-2 flex-shrink-0 rounded-full" style={{ backgroundColor: sDot }} />
-                  <span className="truncate text-[12px] text-[color:var(--detail-text-secondary,#4A5568)]">{ticket.status}</span>
+                  <StatusPill label={String(ticket.status)} color={sDot} />
                   {/* Opt-in tag after the status word (e.g. the NEW mark on a paused deployment). */}
                   {(ticket as any).x_statusTag && (
                     <span className="flex-shrink-0 rounded bg-[color:var(--detail-tag-warning-bg,#FEF3C7)] px-1.5 py-px text-[10px] font-semibold text-[color:var(--detail-tag-warning-text,#B45309)]">{(ticket as any).x_statusTag}</span>
@@ -4077,10 +4093,7 @@ export function TicketTable({
         return (
               <td className="px-2 py-0 whitespace-nowrap">
                 <InlineSelect options={sOpts} value={ticket.status} onPick={(label) => onUpdateTicket?.(ticket.id, { status: label as Ticket['status'] })}>
-                  <span className="flex min-w-0 items-center gap-2">
-                    <span className="size-2 flex-shrink-0 rounded-full" style={{ backgroundColor: sDot }} />
-                    <span className="truncate text-[12px] text-[color:var(--detail-text-secondary,#4A5568)]">{ticket.status}</span>
-                  </span>
+                  <StatusPill label={String(ticket.status)} color={sDot} />
                 </InlineSelect>
               </td>
         );
@@ -4089,10 +4102,7 @@ export function TicketTable({
         return (
               <td className="px-2 py-0">
                 <InlineSelect options={PRIORITY_OPTIONS} value={ticket.priority} onPick={(label) => onUpdateTicket?.(ticket.id, { priority: label as Ticket['priority'] })}>
-                  <span className="flex min-w-0 items-center gap-2">
-                    <span className="size-2 flex-shrink-0 rounded-full" style={{ backgroundColor: priorityColor(ticket.priority) }} />
-                    <span className="truncate text-[12px] text-[color:var(--detail-text-secondary,#4A5568)]">{ticket.priority}</span>
-                  </span>
+                  <PriorityBars label={String(ticket.priority)} color={priorityColor(ticket.priority)} />
                 </InlineSelect>
               </td>
         );
@@ -4293,12 +4303,17 @@ export function TicketTable({
         return (
               <td className="px-2 py-0">
                 <InlineSelect options={IMPACT_OPTIONS} value={iv} onPick={(label) => onUpdateTicket?.(ticket.id, { impact: label } as Partial<Ticket>)}>
-                  <span className="flex min-w-0 items-center gap-2">
-                    <span className="size-2 flex-shrink-0 rounded-full" style={{ backgroundColor: impactColor(iv) }} />
-                    <span className="truncate text-[12px] text-[color:var(--detail-text-secondary,#4A5568)]">{iv}</span>
-                  </span>
+                  <ImpactScope label={iv} />
                 </InlineSelect>
               </td>
+        );
+      }
+      case 'urgency': {
+        const uv = extraValue('urgency', ticket);
+        return (
+          <td className="overflow-hidden whitespace-nowrap px-4 py-3">
+            {uv && uv !== '---' ? <UrgencyWord label={uv} /> : <span className="text-[12px] text-[color:var(--input-placeholder-color,#B6C2D1)]">---</span>}
+          </td>
         );
       }
       case 'tags': {
@@ -4410,13 +4425,14 @@ export function TicketTable({
     const label = value === '---' ? 'No value' : value;
     const text = 'text-[12px] font-semibold text-[color:var(--detail-text,#364658)]';
     if (colKey === 'status') {
-      return <span className={`inline-flex items-center gap-1.5 ${text}`}><span className="size-2 rounded-full" style={{ backgroundColor: statusColor(value) }} />{label}</span>;
+      return <StatusPill label={label} color={statusColor(value)} />;
     }
     if (colKey === 'impact') {
-      return <span className={`inline-flex items-center gap-1.5 ${text}`}><span className="size-2 rounded-full" style={{ backgroundColor: impactColor(value) }} />{label}</span>;
+      return <span className={`inline-flex items-center gap-1.5 ${text}`}><ImpactScope label={label} /></span>;
     }
-    if (colKey === 'priority' || colKey === 'urgency') {
-      return <span className={`inline-flex items-center gap-1.5 ${text}`}><span className="size-2 rounded-full" style={{ backgroundColor: priorityColor(value) }} />{label}</span>;
+    if (colKey === 'urgency') return <UrgencyWord label={label} />;
+    if (colKey === 'priority') {
+      return <span className={`inline-flex items-center gap-1.5 ${text}`}><PriorityBars label={label} color={priorityColor(value)} /></span>;
     }
     if (colKey === 'assignee' || colKey === 'requester' || colKey === 'closedBy' || colKey === 'resolvedBy' || colKey === 'lastUpdatedBy' || colKey === 'createdByUser') {
       const accent = colKey === 'requester' ? 'var(--avatar-requester-bg,#E67E22)' : 'var(--avatar-technician-bg,#3D8BD0)';

@@ -1,0 +1,397 @@
+/* ============================================================================
+   Loading skeletons — one per view, because the two views read differently.
+
+   Node view  = horizontal: node cards left → right with connectors, the shine
+                sweeps sideways and a soft pulse travels along the lines.
+   Linear view = vertical: the sentence rail top → bottom, the shine sweeps
+                downward and a pulse runs down the rail.
+
+   No loading text anywhere (a screen-reader-only label only). Each skeleton
+   sits exactly where the real content lands, so the hand-over is a cross-fade,
+   not a jump. Add ?skeleton=hold to the URL to keep both on screen for review.
+   ========================================================================== */
+:root{
+  --sk-base:#e9eef4;            /* neutral bone */
+  --sk-deep:#dfe6ee;            /* "filled blank" bone — a word the admin picked */
+  --sk-soft:#f0f3f7;            /* filler-word bone */
+  --sk-line:#e1e7ee;            /* connectors / rail */
+  --sk-card:#ffffff;
+  --sk-border:#e7ebf1;
+  --sk-shine:rgba(255,255,255,.85);
+  --sk-pulse:color-mix(in srgb,var(--so-accent,#3d8bd0) 28%,transparent);
+}
+.sk-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;}
+
+/* every bone shares ONE shine: the highlight layer is fixed to the viewport, so
+   a single wave crosses all bones together instead of each blinking alone */
+.sk{
+  display:block;border-radius:6px;background-color:var(--sk-base);
+  background-repeat:no-repeat;background-attachment:fixed;
+}
+.sk.deep{background-color:var(--sk-deep);}
+.sk.soft{background-color:var(--sk-soft);}
+
+/* ------------------------------------------------------------ Node view */
+.nskel{
+  position:absolute;inset:0;z-index:30;overflow:hidden;
+  background-color:#f7f9fb;
+  background-image:radial-gradient(#d8e0ea 1.3px, transparent 1.3px);
+  background-size:22px 22px;
+  transition:opacity .35s cubic-bezier(.4,0,.2,1);
+}
+.nskel .sk{
+  background-image:linear-gradient(100deg,transparent 0,var(--sk-shine) 50%,transparent 100%);
+  background-size:38vw 100%;background-position:-40vw 0;
+  animation:skSweepX 1.7s cubic-bezier(.45,.05,.55,.95) infinite;
+}
+@keyframes skSweepX{to{background-position:140vw 0;}}
+/* the flow is centred in the canvas (its drawing spans 1342 x 290, from y 107) */
+.ns-flow{position:absolute;left:max(24px,calc(50% - 671px));top:calc(50% - 252px);width:1342px;height:420px;}
+.ns-lines{position:absolute;left:0;top:0;overflow:visible;}
+.ns-lines .base{fill:none;stroke:var(--sk-line);stroke-width:1.5;}
+.ns-lines .pulse{fill:none;stroke:var(--sk-pulse);stroke-width:2;stroke-linecap:round;
+  stroke-dasharray:26 900;stroke-dashoffset:26;animation:skFlow 2.4s cubic-bezier(.4,0,.2,1) infinite;}
+.ns-lines .pulse.d2{animation-delay:.45s;}
+.ns-lines .pulse.d3{animation-delay:.9s;}
+@keyframes skFlow{to{stroke-dashoffset:-420;}}
+.ns-lines .dot{fill:#fff;stroke:var(--sk-line);stroke-width:1.5;}
+.ns-node{position:absolute;width:250px;animation:skInX .5s cubic-bezier(.2,.7,.2,1) both;animation-delay:var(--d,0s);}
+@keyframes skInX{from{opacity:0;transform:translateX(-10px);}}
+.ns-pill{width:var(--w,58px);height:23px;border-radius:12px;margin-bottom:6px;}
+.ns-card{background:var(--sk-card);border:1px solid var(--sk-border);border-radius:10px;padding:8px;display:flex;flex-direction:column;gap:10px;}
+.ns-top{display:flex;align-items:center;gap:8px;}
+.ns-ico{width:24px;height:24px;border-radius:6px;flex-shrink:0;}
+.ns-row{display:flex;align-items:center;gap:8px;}
+.ns-chip{height:18px;border-radius:9px;flex-shrink:0;}
+.ns-bar{height:28px;border-radius:6px;flex:1;}
+.ns-plus{position:absolute;width:20px;height:20px;border-radius:4px;background:#fff;border:1.25px solid var(--sk-line);}
+.ns-tag{position:absolute;width:44px;height:18px;border-radius:8px;}
+
+/* ------------------------------------------------------------ Linear view
+   Darker bones, a 2px rail and real shapes (text lines, L-shaped branch lines,
+   step cards with their Set up button, Add step pills) so it reads clearly on
+   the light canvas instead of blending into it. */
+.lskel{
+  --sk-base:#e9eef4; --sk-deep:#dfe6ee; --sk-soft:#f0f3f7; --sk-line:#dbe2ea;
+  /* the wave DARKENS bones a touch instead of washing them white, so they never vanish into the canvas */
+  --sk-shine:rgba(110,140,175,.2); --sk-pulse:color-mix(in srgb,var(--so-accent,#3d8bd0) 40%,transparent);
+  position:absolute;inset:0;overflow:hidden;
+  display:flex;align-items:safe center;justify-content:center;padding:20px 24px 66px;
+  background-color:#f7f9fb;
+  background-image:radial-gradient(#dde3ea 1px, transparent 1.2px);
+  background-size:18px 18px;
+  transition:opacity .35s cubic-bezier(.4,0,.2,1);
+}
+.lskel .sk{
+  background-image:linear-gradient(180deg,transparent 0,var(--sk-shine) 50%,transparent 100%);
+  background-size:100% 22vh;background-position:0 -24vh;
+  animation:skSweepY 1.8s cubic-bezier(.45,.05,.55,.95) infinite;
+}
+@keyframes skSweepY{to{background-position:0 132vh;}}
+/* centred in the view, both ways */
+.ls-col{position:relative;width:min(480px,100%);flex-shrink:0;}
+/* the main rail, with a soft pulse running down it */
+.ls-seg{position:relative;}
+.ls-seg::before{content:'';position:absolute;left:9px;top:18px;bottom:0;width:2px;border-radius:1px;background:var(--sk-line);}
+.ls-col::after{content:'';position:absolute;left:8px;top:18px;width:4px;height:80px;border-radius:2px;
+  background:linear-gradient(180deg,transparent,var(--sk-pulse),transparent);animation:skRail 2.6s cubic-bezier(.4,0,.2,1) infinite;}
+@keyframes skRail{from{transform:translateY(0);opacity:0;}15%{opacity:1;}85%{opacity:1;}to{transform:translateY(400px);opacity:0;}}
+
+.ls-row{position:relative;display:flex;align-items:flex-start;animation:skInY .5s cubic-bezier(.2,.7,.2,1) both;animation-delay:var(--d,0s);}
+@keyframes skInY{from{opacity:0;transform:translateY(-8px);}}
+.ls-mk{position:relative;z-index:1;width:20px;height:34px;flex-shrink:0;display:flex;align-items:center;justify-content:center;}
+.ls-mk i{display:block;box-shadow:0 0 0 4px #f7f9fb;}
+.ls-mk .ring{width:13px;height:13px;border-radius:50%;border:2.5px solid #d3dbe4;background:#fff;}
+.ls-mk .dia{width:10px;height:10px;border-radius:2px;transform:rotate(45deg);background:#d5dde6;}
+.ls-mk .dot{width:10px;height:10px;border-radius:50%;background:#d5dde6;}
+.ls-mk .chev{width:12px;height:12px;border-radius:3px;background:var(--sk-deep);}
+.ls-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:7px;margin-left:16px;padding-top:6px;}
+.ls-line{display:flex;align-items:center;gap:7px;flex-wrap:wrap;}
+/* badges are plain grey pills (user 2026-11-05: no green / yellow) — their widths still hint at the step type */
+.ls-bdg{height:22px;border-radius:5px;flex-shrink:0;}
+.ls-bdg.when{width:48px;}
+.ls-bdg.if{width:68px;}
+.ls-bdg.then{width:48px;}
+.ls-bdg.and{width:42px;}
+.ls-bdg.join{width:38px;}
+.ls-bdg.other{width:86px;}
+.ls-w{height:14px;border-radius:7px;}
+.ls-sub{height:9px;border-radius:5px;}
+.ls-gap{height:30px;}
+.ls-gap.s{height:14px;}
+/* a step card: icon, two text lines and its "Set up ›" button */
+.ls-card{margin:12px 0 0 36px;width:min(430px,calc(100% - 36px));height:58px;background:#fff;border:1px solid #e7ebf1;border-radius:10px;
+  display:flex;align-items:center;gap:12px;padding:0 12px 0 14px;
+  animation:skInY .5s cubic-bezier(.2,.7,.2,1) both;animation-delay:var(--d,0s);}
+.ls-card .ico{width:30px;height:30px;border-radius:8px;flex-shrink:0;}
+.ls-card .tx{flex:1;display:flex;flex-direction:column;gap:7px;}
+.ls-cta{display:flex;align-items:center;gap:5px;height:28px;padding:0 9px;border-radius:7px;background:#eef2f6;flex-shrink:0;}
+.ls-cta .sk{height:10px;border-radius:5px;background-color:#dfe6ee;}
+.ls-cta .chv{width:6px;height:6px;border-right:2px solid #cfd8e2;border-top:2px solid #cfd8e2;transform:rotate(45deg);margin-left:1px;}
+/* "Add step" pill at the end of a path */
+.ls-add{display:flex;align-items:center;gap:8px;height:30px;margin:14px 0 0 30px;padding:0 12px 0 8px;width:max-content;
+  border:1.5px dashed #dbe2ea;border-radius:8px;background:rgba(255,255,255,.7);animation:skInY .5s cubic-bezier(.2,.7,.2,1) both;animation-delay:var(--d,0s);}
+.ls-add .pl{width:16px;height:16px;border-radius:50%;border:1.5px solid #cfd8e2;position:relative;}
+.ls-add .pl::before,.ls-add .pl::after{content:'';position:absolute;left:50%;top:50%;width:8px;height:1.5px;background:#cfd8e2;transform:translate(-50%,-50%);}
+.ls-add .pl::after{transform:translate(-50%,-50%) rotate(90deg);}
+.ls-add .sk{height:10px;width:62px;}
+.ls-lname{width:66px;height:10px;border-radius:5px;}
+.ls-count{width:44px;height:16px;border-radius:8px;}
+/* IF / Else: each branch hangs off the rail on an L-shaped line */
+.ls-br{position:relative;padding-left:52px;}
+.ls-lane{position:relative;}
+.ls-lane::before{content:'';position:absolute;left:-43px;top:-14px;width:47px;height:31px;border-left:2px solid var(--sk-line);border-bottom:2px solid var(--sk-line);border-bottom-left-radius:10px;}
+.ls-lane:not(:last-child)::after{content:'';position:absolute;left:-43px;top:-14px;bottom:-22px;border-left:2px solid var(--sk-line);}
+.ls-lane .ls-rail{position:absolute;left:9px;top:17px;bottom:15px;width:2px;border-radius:1px;background:var(--sk-line);}
+.ls-lane+.ls-lane{margin-top:22px;}
+.ls-bar{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);height:42px;width:min(410px,calc(100% - 32px));
+  background:#fff;border:1px solid #e7ebf1;border-radius:12px;
+  display:flex;align-items:center;gap:12px;padding:0 14px;}
+.ls-bar .sk{height:14px;border-radius:4px;}
+
+/* hand-over: the Linear frame fades in over its skeleton */
+.linear-view.ready .lskel{opacity:0;pointer-events:none;}
+/* review mode — the top bar's Skeleton button, or ?skeleton=hold — keeps the skeleton on screen */
+.skel-hold .nskel,.skel-hold .nskel[hidden]{display:block !important;opacity:1 !important;}
+.skel-btn[aria-pressed="true"]{border-color:color-mix(in srgb,var(--so-accent,#3d8bd0) 45%,transparent);background:#eef5fc;color:var(--so-accent,#3d8bd0);}
+.skel-hold .linear-view iframe{opacity:0 !important;pointer-events:none;}
+.skel-hold .linear-view .lskel{opacity:1 !important;}
+
+@media (prefers-reduced-motion:reduce){
+  .nskel .sk,.lskel .sk,.ns-lines .pulse,.ls-col::after,.ns-node,.ls-row,.ls-card,.ls-add{animation:none !important;}
+  .ns-lines .pulse,.ls-col::after{display:none;}
+}
+
+/* ============================================================================
+   Version 2 — step by step (user 2026-11-05; top bar Skeleton switch, html.skel-v2).
+   Version 1 above is untouched. Here the workflow builds itself one node at a
+   time: the connector draws in blue up to the next node, that node fades in, the
+   line settles to grey, then the next one follows. When it's complete it holds,
+   fades and starts again. Driven by workflow-skeleton.js (adds .is-on / .is-live).
+   ========================================================================== */
+.sk-reset,.sk-reset *,.sk-reset::after{transition:none !important;}
+.skel-v2 .ns-flow,.skel-v2 .ls-col{transition:opacity .3s ease;}
+.skel-v2 .ns-flow.skel-fade,.skel-v2 .ls-col.skel-fade{opacity:0;}
+/* Node view: nodes / + / tags wait their turn; lines draw from start to end */
+.skel-v2 .ns-node{animation:none;opacity:0;transform:translateX(-8px);transition:opacity .22s ease-out,transform .3s cubic-bezier(.2,.7,.2,1);}
+.skel-v2 .ns-plus,.skel-v2 .ns-tag{opacity:0;transform:scale(.85);transition:opacity .22s ease-out,transform .26s cubic-bezier(.2,.7,.2,1);}
+.skel-v2 .ns-lines .pulse{display:none;}
+.skel-v2 .ns-lines .base{stroke-dasharray:var(--len,600px) var(--len,600px);stroke-dashoffset:var(--len,600px);
+  transition:stroke-dashoffset var(--dur,300ms) cubic-bezier(.45,.05,.4,1),stroke .7s ease,stroke-width .7s ease;}   /* --dur: set per line, so every line draws at the same speed */
+.skel-v2 .ns-lines .base.is-on{stroke-dashoffset:0;}
+.skel-v2 .ns-lines .base.is-live{stroke:var(--so-accent,#3d8bd0);stroke-width:2;}
+.skel-v2 .ns-lines .dot{opacity:0;transition:opacity .18s ease;}
+/* Linear view: the column is revealed top → bottom, so rails and branch lines grow with it */
+.skel-v2 .ls-col{clip-path:inset(-20px -60px calc(100% - var(--rv,0px)) -60px);transition:clip-path .2s cubic-bezier(.4,0,.2,1),opacity .3s ease;}
+.skel-v2 .ls-row,.skel-v2 .ls-card,.skel-v2 .ls-add{animation:none;opacity:0;transform:translateY(-6px);transition:opacity .2s ease-out,transform .24s cubic-bezier(.2,.7,.2,1);}
+/* the blue line: the rail's growing tip, ending at the step being added */
+.skel-v2 .ls-col::after{animation:none;opacity:0;width:2px;height:58px;border-radius:1px;transform:none;
+  left:calc(var(--tx,10px) - 1px);top:calc(var(--ty,0px) - 58px);background:linear-gradient(180deg,color-mix(in srgb,var(--so-accent,#3d8bd0) 0%,transparent),var(--so-accent,#3d8bd0));
+  transition:top .2s cubic-bezier(.4,0,.2,1),left .2s cubic-bezier(.4,0,.2,1),opacity .2s ease;}
+.skel-v2 .ls-col.is-drawing::after{opacity:1;}
+/* shown */
+.skel-v2 .is-on{opacity:1 !important;transform:none !important;}
+@media (prefers-reduced-motion:reduce){
+  .skel-v2 .ls-col{clip-path:none;}
+  .skel-v2 .ns-node,.skel-v2 .ns-plus,.skel-v2 .ns-tag,.skel-v2 .ns-lines .dot,.skel-v2 .ls-row,.skel-v2 .ls-card,.skel-v2 .ls-add{opacity:1;transform:none;}
+  .skel-v2 .ns-lines .base{stroke-dashoffset:0;}
+}
+
+/* ============================================================================
+   Skeleton 3 · New workflow and 4 · Loader (user 2026-11-05; html.skel-v3 / .skel-v4).
+   3: a brand-new workflow has only its trigger, so the skeleton is just that
+      one step plus the empty spot for the first step.
+   4: not a skeleton — a small workflow that "runs": each node's outline turns
+      blue as the blue line reaches it, then it all settles and starts again.
+   Grey everywhere; blue only for the line and what it has reached.
+   ========================================================================== */
+.ns-one,.ns-load,.ls-one,.ls-load{display:none;}
+.skel-v3 .nskel .ns-flow,.skel-v4 .nskel .ns-flow{display:none;}
+.skel-v3 .nskel .ns-one{display:block;}
+.skel-v4 .nskel .ns-load{display:flex;}
+.skel-v3 .lskel .ls-col:not(.ls-one),.skel-v4 .lskel .ls-col,.skel-v4 .lskel .ls-bar{display:none;}
+.skel-v3 .lskel .ls-one{display:block;}
+.skel-v4 .lskel .ls-load{display:block;}
+
+/* 3 · New workflow */
+.ns-one{position:absolute;left:calc(50% - 200px);top:calc(50% - 70px);width:400px;height:140px;}
+.ns-one .ns-lines .pulse{stroke-dasharray:26 300;animation-duration:1.8s;}
+.ns-next{position:absolute;left:322px;top:56px;width:22px;height:22px;border-radius:6px;border:1.5px dashed #cfd8e2;background:#fff;
+  animation:skInX .5s cubic-bezier(.2,.7,.2,1) .12s both;}
+.ns-next i::before,.ns-next i::after{content:'';position:absolute;left:50%;top:50%;width:9px;height:1.5px;border-radius:1px;background:#c3cdd8;transform:translate(-50%,-50%);}
+.ns-next i::after{transform:translate(-50%,-50%) rotate(90deg);}
+.ls-one::after{display:none;}
+.ls-one .ls-seg::before{bottom:-14px;}
+
+/* 4 · Loader */
+.ns-load{position:absolute;inset:0;align-items:center;justify-content:center;}
+.ld-ln{fill:none;stroke:#dfe6ee;stroke-width:1.5;}
+.ld-run{fill:none;stroke:var(--so-accent,#3d8bd0);stroke-width:2;stroke-linecap:round;stroke-dasharray:100 100;stroke-dashoffset:100;}
+.ld-nd{color:#dfe6ee;}
+.ld-nd .bx{fill:#fff;stroke:currentColor;stroke-width:1.5;}
+.ld-nd .b{fill:#e9eef4;}
+/* Node view: trigger → IF / Else → its two paths (2.6s a round) */
+.ns-load .n1{animation:ldNa 2.6s ease-in-out infinite;}
+.ns-load .n2{animation:ldNb 2.6s ease-in-out infinite;}
+.ns-load .n3{animation:ldNc 2.6s ease-in-out infinite;}
+.ns-load .r1{animation:ldRa 2.6s cubic-bezier(.45,.05,.4,1) infinite;}
+.ns-load .r2{animation:ldRb 2.6s cubic-bezier(.45,.05,.4,1) infinite;}
+@keyframes ldNa{0%{color:#dfe6ee}6%,78%{color:var(--so-accent,#3d8bd0)}90%,100%{color:#dfe6ee}}
+@keyframes ldNb{0%,24%{color:#dfe6ee}30%,78%{color:var(--so-accent,#3d8bd0)}90%,100%{color:#dfe6ee}}
+@keyframes ldNc{0%,50%{color:#dfe6ee}56%,78%{color:var(--so-accent,#3d8bd0)}90%,100%{color:#dfe6ee}}
+@keyframes ldRa{0%,8%{stroke-dashoffset:100;opacity:1}26%,78%{stroke-dashoffset:0;opacity:1}90%{stroke-dashoffset:0;opacity:0}100%{stroke-dashoffset:100;opacity:0}}
+@keyframes ldRb{0%,32%{stroke-dashoffset:100;opacity:1}52%,78%{stroke-dashoffset:0;opacity:1}90%{stroke-dashoffset:0;opacity:0}100%{stroke-dashoffset:100;opacity:0}}
+/* Linear view: down the rail — trigger → condition → action (2.4s a round) */
+.ls-load{position:relative;flex-shrink:0;}
+.ls-load .n1{animation:ldLa 2.4s ease-in-out infinite;}
+.ls-load .n2{animation:ldLb 2.4s ease-in-out infinite;}
+.ls-load .n3{animation:ldLc 2.4s ease-in-out infinite;}
+.ls-load .r1{animation:ldLr1 2.4s cubic-bezier(.45,.05,.4,1) infinite;}
+.ls-load .r2{animation:ldLr2 2.4s cubic-bezier(.45,.05,.4,1) infinite;}
+@keyframes ldLa{0%{color:#dfe6ee}6%,80%{color:var(--so-accent,#3d8bd0)}92%,100%{color:#dfe6ee}}
+@keyframes ldLb{0%,28%{color:#dfe6ee}34%,80%{color:var(--so-accent,#3d8bd0)}92%,100%{color:#dfe6ee}}
+@keyframes ldLc{0%,54%{color:#dfe6ee}60%,80%{color:var(--so-accent,#3d8bd0)}92%,100%{color:#dfe6ee}}
+@keyframes ldLr1{0%,8%{stroke-dashoffset:100;opacity:1}30%,80%{stroke-dashoffset:0;opacity:1}92%{stroke-dashoffset:0;opacity:0}100%{stroke-dashoffset:100;opacity:0}}
+@keyframes ldLr2{0%,34%{stroke-dashoffset:100;opacity:1}56%,80%{stroke-dashoffset:0;opacity:1}92%{stroke-dashoffset:0;opacity:0}100%{stroke-dashoffset:100;opacity:0}}
+/* compact loaders: a lit step gets a soft blue fill as well as its outline */
+.ld-nd .bx{fill:color-mix(in srgb,currentColor 12%,#fff);stroke-width:1.75;}
+.ld-run{stroke-width:1.75;}
+.ld-ln{stroke-width:1.75;}
+/* ── Loader options 5 · Packet, 6 · Build, 7 · Ring (user 2026-11-18). html.ld4…ld7 picks one; .skel-v4 shows the loader area. */
+.ldo{display:none;}
+.ld4 .ldo4,.ld5 .ldo5,.ld6 .ldo6,.ld7 .ldo7{display:block;}
+.ls-load .ldo{margin:0 auto;}
+/* 5 · Packet — the dot (SVG motion) reaches step 1 at 0%, the IF / condition at ~34%, the ends at 80% */
+.ld-pk{fill:var(--so-accent,#3d8bd0);filter:drop-shadow(0 0 3px color-mix(in srgb,var(--so-accent,#3d8bd0) 55%,transparent));}
+.ldo5 .p1{animation:ldP1 2.4s ease-in-out infinite;} .ldo5 .p2{animation:ldP2 2.4s ease-in-out infinite;} .ldo5 .p3{animation:ldP3 2.4s ease-in-out infinite;}
+.ls-load .ldo5 .p2{animation-name:ldP2L;}
+@keyframes ldP1{0%,2%{color:var(--so-accent,#3d8bd0)}16%,100%{color:#dfe6ee}}
+@keyframes ldP2{0%,28%{color:#dfe6ee}34%,40%{color:var(--so-accent,#3d8bd0)}56%,100%{color:#dfe6ee}}
+@keyframes ldP2L{0%,33%{color:#dfe6ee}39%,45%{color:var(--so-accent,#3d8bd0)}60%,100%{color:#dfe6ee}}
+@keyframes ldP3{0%,74%{color:#dfe6ee}80%,86%{color:var(--so-accent,#3d8bd0)}98%,100%{color:#dfe6ee}}
+/* 6 · Build — pop in, join, all blue, fade (3s a round) */
+.ldb{transform-box:fill-box;transform-origin:center;}
+.ldo6 .q1{animation:ldQ1 3s cubic-bezier(.2,.7,.2,1) infinite;} .ldo6 .q2{animation:ldQ2 3s cubic-bezier(.2,.7,.2,1) infinite;} .ldo6 .q3{animation:ldQ3 3s cubic-bezier(.2,.7,.2,1) infinite;}
+.ldo6 .b1{animation:ldB1 3s ease-in-out infinite;} .ldo6 .b2{animation:ldB2 3s ease-in-out infinite;}
+@keyframes ldQ1{0%{opacity:0;transform:scale(.4);color:#dfe6ee}8%{opacity:1;transform:scale(1)}62%{color:#dfe6ee}66%,82%{opacity:1;transform:scale(1);color:var(--so-accent,#3d8bd0)}94%,100%{opacity:0;transform:scale(1);color:var(--so-accent,#3d8bd0)}}
+@keyframes ldQ2{0%,24%{opacity:0;transform:scale(.4);color:#dfe6ee}32%{opacity:1;transform:scale(1)}62%{color:#dfe6ee}66%,82%{opacity:1;transform:scale(1);color:var(--so-accent,#3d8bd0)}94%,100%{opacity:0;transform:scale(1);color:var(--so-accent,#3d8bd0)}}
+@keyframes ldQ3{0%,48%{opacity:0;transform:scale(.4);color:#dfe6ee}56%{opacity:1;transform:scale(1)}62%{color:#dfe6ee}66%,82%{opacity:1;transform:scale(1);color:var(--so-accent,#3d8bd0)}94%,100%{opacity:0;transform:scale(1);color:var(--so-accent,#3d8bd0)}}
+@keyframes ldB1{0%,7.9%{stroke-dashoffset:100;opacity:0}8%{stroke-dashoffset:100;opacity:1}22%,82%{stroke-dashoffset:0;opacity:1}94%,100%{stroke-dashoffset:0;opacity:0}}
+@keyframes ldB2{0%,31.9%{stroke-dashoffset:100;opacity:0}32%{stroke-dashoffset:100;opacity:1}46%,82%{stroke-dashoffset:0;opacity:1}94%,100%{stroke-dashoffset:0;opacity:0}}
+/* 7 · Ring — a turning arc + the tiny flow's steps light in turn */
+.ld-trk{fill:none;stroke:#e6ebf1;stroke-width:3;}
+.ld-arc{fill:none;stroke:var(--so-accent,#3d8bd0);stroke-width:3;stroke-linecap:round;stroke-dasharray:22 78;transform-box:fill-box;transform-origin:center;animation:ldSpin 1.1s linear infinite, ldArc 2.2s ease-in-out infinite;}
+@keyframes ldSpin{to{transform:rotate(360deg)}}
+@keyframes ldArc{0%,100%{stroke-dasharray:14 86}50%{stroke-dasharray:38 62}}
+.ldo7 .g1{animation:ldG1 1.8s ease-in-out infinite;} .ldo7 .g2{animation:ldG2 1.8s ease-in-out infinite;} .ldo7 .g3{animation:ldG3 1.8s ease-in-out infinite;}
+@keyframes ldG1{0%,4%{color:var(--so-accent,#3d8bd0)}30%,100%{color:#dfe6ee}}
+@keyframes ldG2{0%,26%{color:#dfe6ee}34%{color:var(--so-accent,#3d8bd0)}60%,100%{color:#dfe6ee}}
+@keyframes ldG3{0%,56%{color:#dfe6ee}64%{color:var(--so-accent,#3d8bd0)}92%,100%{color:#dfe6ee}}
+@media (prefers-reduced-motion:reduce){
+  .ld-nd,.ld-run,.ns-next,.ld-arc{animation:none !important;}
+  .ld-run{stroke-dashoffset:0;}
+  .ld-pk{display:none;}
+  .ldb{opacity:1;}
+}
+
+/* ── Reshape skeletons 8 · 9 · 10 (user 2026-11-21; workflow-reshape.js). Inspired by opendashboards.com: the same few
+   skeleton steps keep re-forming workflow shapes — they slide, swap, resize; connectors bend with them (CSS `d`).
+   html.skel-re hides every other skeleton / loader; .rs is built by the JS inside .nskel and .lskel. */
+.skel-re .nskel .ns-flow,.skel-re .nskel .ns-load{display:none !important;}   /* Node view only — Linear keeps step by step */
+.rs{--rs-ease:cubic-bezier(.7,0,.2,1);--rs-t:.52s;position:relative;transition:width var(--rs-t) var(--rs-ease),height var(--rs-t) var(--rs-ease);}
+.rs.rs-still,.rs.rs-still *{transition:none !important;}
+.rs-n{position:absolute;left:50%;top:50%;transform:translate(-50%,-56%);}
+.rs-l{margin:0 auto;}
+.rs-lines{position:absolute;left:0;top:0;overflow:visible;pointer-events:none;}
+.rs-edge{fill:none;stroke:var(--sk-line,#dbe2ea);stroke-width:1.6;stroke-linecap:round;
+  transition:d var(--rs-t) var(--rs-ease),opacity .35s ease;}
+.rs-l .rs-edge{stroke-width:2;}
+.rs-edge.off{opacity:0;}
+.rs-step{position:absolute;box-sizing:border-box;
+  transition:left var(--rs-t) var(--rs-ease),top var(--rs-t) var(--rs-ease),width var(--rs-t) var(--rs-ease),height var(--rs-t) var(--rs-ease),opacity .45s ease,transform var(--rs-t) var(--rs-ease);}
+.rs-step.off{opacity:0;transform:scale(.92);}
+.rs-step .sk{display:block;}
+/* Node view card */
+.rs-n .rs-step{background:var(--sk-card,#fff);border:1px solid var(--sk-border,#e3e9f0);border-radius:10px;padding:9px;display:flex;flex-direction:column;gap:9px;overflow:visible;}
+.rs-n .rs-tag{position:absolute;left:0;top:-24px;width:64px;height:18px;border-radius:9px;transition:width var(--rs-t) var(--rs-ease);}
+.rs-n .rs-step[data-k="trig"] .rs-tag{width:52px;} .rs-n .rs-step[data-k="cond"] .rs-tag{width:58px;} .rs-n .rs-step[data-k="wait"] .rs-tag{width:44px;} .rs-n .rs-step[data-k="br"] .rs-tag{width:56px;}
+.rs-n .rs-top{display:flex;align-items:center;gap:8px;}
+.rs-n .rs-ic{width:24px;height:24px;border-radius:6px;flex-shrink:0;}
+.rs-n .rs-t1{height:10px;border-radius:5px;width:58%;transition:width var(--rs-t) var(--rs-ease);}
+.rs-n .rs-step[data-k="wait"] .rs-t1{width:46%;} .rs-n .rs-step[data-k="merge"] .rs-t1{width:40%;}
+.rs-n .rs-row{display:flex;align-items:center;gap:8px;overflow:hidden;max-height:0;opacity:0;
+  transition:max-height var(--rs-t) var(--rs-ease),opacity .4s ease;}
+.rs-n .rs-chip{height:16px;width:30px;border-radius:8px;flex-shrink:0;} .rs-n .rs-bar{height:22px;border-radius:6px;flex:1;}
+.rs-n .rs-box{height:0;border-radius:6px;opacity:0;transition:height var(--rs-t) var(--rs-ease),opacity .4s ease;}
+.rs-n .rs-step[data-k="cond"] .rs-row,.rs-n .rs-step[data-k="br"] .rs-row.r1{max-height:24px;opacity:1;}
+.rs-n .rs-step[data-k="act"] .rs-box{height:22px;opacity:1;} .rs-n .rs-step[data-k="trig"] .rs-box{height:10px;opacity:1;width:44%;}
+/* Linear view row */
+.rs-l .rs-step{display:flex;flex-direction:column;gap:10px;}
+.rs-l .rs-mk{position:absolute;left:-23px;top:12px;width:10px;height:10px;border-radius:50%;background:#fff;border:2px solid var(--sk-line,#dbe2ea);}
+.rs-l .rs-step[data-k="trig"] .rs-mk{border-color:#c5d6e8;} .rs-l .rs-step[data-k="cond"] .rs-mk,.rs-l .rs-step[data-k="br"] .rs-mk{border-radius:2px;transform:rotate(45deg);}
+.rs-l .rs-line{display:flex;align-items:center;gap:8px;height:34px;}
+.rs-l .rs-pill{width:46px;height:22px;border-radius:6px;flex-shrink:0;transition:width var(--rs-t) var(--rs-ease);}
+.rs-l .rs-step[data-k="cond"] .rs-pill,.rs-l .rs-step[data-k="br"] .rs-pill{width:30px;}
+.rs-l .rs-w1,.rs-l .rs-w2,.rs-l .rs-w3{height:12px;border-radius:6px;transition:width var(--rs-t) var(--rs-ease);}
+.rs-l .rs-w1{width:22%;} .rs-l .rs-w2{width:14%;} .rs-l .rs-w3{width:26%;}
+.rs-l .rs-step[data-k="trig"] .rs-w3{width:12%;} .rs-l .rs-step[data-k="cond"] .rs-w1{width:16%;} .rs-l .rs-step[data-k="cond"] .rs-w3{width:20%;}
+.rs-l .rs-step[data-k="wait"] .rs-w2{width:8%;} .rs-l .rs-step[data-k="wait"] .rs-w3{width:16%;}
+.rs-l .rs-card{display:flex;align-items:center;gap:10px;max-width:390px;height:0;opacity:0;overflow:hidden;box-sizing:border-box;
+  background:var(--sk-card,#fff);border:1px solid var(--sk-border,#e3e9f0);border-radius:10px;padding:0 12px;
+  transition:height var(--rs-t) var(--rs-ease),opacity .4s ease;}
+.rs-l .rs-step[data-k="act"] .rs-card,.rs-l .rs-step[data-k="merge"] .rs-card{height:52px;opacity:1;}
+.rs-l .rs-step[data-k="merge"] .rs-card{height:22px;border-style:dashed;margin-top:-6px;}
+.rs-l .rs-cic{width:28px;height:28px;border-radius:7px;flex-shrink:0;} .rs-l .rs-cl{height:10px;width:40%;border-radius:5px;} .rs-l .rs-cb{height:10px;width:16%;border-radius:5px;margin-left:auto;}
+/* the quiet status pill (their "Crunching the numbers") */
+.rs-status{position:absolute;left:50%;bottom:-46px;transform:translateX(-50%);display:inline-flex;align-items:center;gap:7px;white-space:nowrap;
+  font:500 12px/1 Inter,Poppins,system-ui,sans-serif;color:#7b8fa5;background:#fff;border:1px solid #e3e9f0;border-radius:999px;padding:7px 12px;box-shadow:0 4px 14px -8px rgba(29,42,62,.25);}
+.rs-status i{width:11px;height:11px;border-radius:50%;border:2px solid #d5e3f1;border-top-color:var(--so-accent,#3d8bd0);animation:rsSpin .8s linear infinite;}
+@keyframes rsSpin{to{transform:rotate(360deg);}}
+.rs-l .rs-status{bottom:auto;top:calc(100% + 6px);}
+@media (prefers-reduced-motion: reduce){ .rs *,.rs{transition:none !important;} .rs-status i{animation:none;} }
+/* Node view reshape: same bone contrast as the Linear skeleton, so the moving steps read clearly on the dotted canvas */
+.rs-n{--sk-base:#e9eef4;--sk-deep:#dfe6ee;--sk-soft:#f0f3f7;--sk-border:#e1e8f0;}
+.rs-n .sk{background-color:var(--sk-base);} .rs-n .sk.deep{background-color:var(--sk-deep);} .rs-n .sk.soft{background-color:var(--sk-soft);}
+.rs-n .rs-step{box-shadow:0 1px 2px rgba(29,42,62,.04);} .rs-n .rs-edge{stroke:#cfd9e4;}
+/* Node view reshape cards = the real skeleton cards (user 2026-11-21): pill 6px above; icon + title, then a faint
+   description line for a plain step; IF / Else and Branch carry their two chip + bar rows instead (spread like .ns-card) */
+.rs-n .rs-step{padding:8px;gap:10px;}
+.rs-n .rs-tag{top:-29px;height:23px;border-radius:12px;width:52px;}
+.rs-n .rs-step[data-k="trig"] .rs-tag{width:56px;} .rs-n .rs-step[data-k="cond"] .rs-tag,.rs-n .rs-step[data-k="br"] .rs-tag{width:62px;}
+.rs-n .rs-t1{height:10px;width:118px;} .rs-n .rs-step[data-k="cond"] .rs-t1,.rs-n .rs-step[data-k="br"] .rs-t1{width:96px;}
+.rs-n .rs-step[data-k="wait"] .rs-t1{width:90px;} .rs-n .rs-step[data-k="merge"] .rs-t1{width:80px;}
+.rs-n .rs-desc{height:8px;width:150px;margin-left:32px;border-radius:4px;opacity:1;transition:opacity .35s ease,height var(--rs-t) var(--rs-ease);}
+.rs-n .rs-step[data-k="cond"] .rs-desc,.rs-n .rs-step[data-k="br"] .rs-desc{height:0;opacity:0;}
+.rs-n .rs-box{display:none !important;}
+.rs-n .rs-step[data-k="cond"],.rs-n .rs-step[data-k="br"]{justify-content:space-between;padding-bottom:14px;}
+.rs-n .rs-step[data-k="cond"] .rs-row,.rs-n .rs-step[data-k="br"] .rs-row{max-height:28px;opacity:1;}
+.rs-n .rs-bar{height:28px;}
+/* IF / Else = the real node card (user 2026-11-21): an IF row (chip + condition bar) and an Else row (chip only), each with
+   its own port dot on the right edge; its connectors leave from those rows and carry an Is True / Is False pill.
+   Fixed row positions (IF centre 70px, Else 108px) so the JS can start each connector at its row. */
+.rs-n .rs-step[data-k="cond"]{justify-content:flex-start;}
+.rs-n .rs-step[data-k="cond"] .rs-row.r1{margin-top:14px;}
+.rs-n .rs-step[data-k="cond"] .rs-row.r2 .rs-bar{display:none;}
+.rs-n .rs-step[data-k="cond"] .rs-desc{display:none;}
+.rs-n .rs-step[data-k="cond"] .rs-row.r1 .rs-chip{width:24px;}
+.rs-n .rs-step[data-k="cond"] .rs-row.r2 .rs-chip{width:40px;}
+.rs-n .rs-row{position:relative;overflow:visible;}
+.rs-n .rs-step[data-k="cond"] .rs-row::after{content:"";position:absolute;right:-14px;top:50%;width:9px;height:9px;margin-top:-5px;border-radius:50%;background:#fff;border:1.6px solid #cfd9e4;}
+.rs-etag{position:absolute;width:52px;height:20px;border-radius:10px;opacity:0;pointer-events:none;box-sizing:border-box;
+  transition:left var(--rs-t) var(--rs-ease),top var(--rs-t) var(--rs-ease),opacity .3s ease;}
+.rs-etag.on{opacity:1;} .rs-etag.t,.rs-etag.f{background:#f0f3f7;border:1px solid #e1e8f0;} .rs-etag.f{width:56px;}   /* gray, like every other bone (user 2026-11-21) */
+.rs-l .rs-etag{display:none;}
+/* plain steps: the folded IF rows take no room (they'd add their flex gap), so the description line sits under the title */
+.rs-n .rs-step:not([data-k="cond"]):not([data-k="br"]) .rs-row{display:none;}
+.rs-n .rs-step[data-k="trig"]{justify-content:flex-start;}
+
+/* Branch in the Node view reshape (user 2026-11-21) = the real Branch node: a plain card (pill, icon, title, description);
+   its lanes are separate LANE cards — no pill tag, icon + "Branch N" title, then a filled condition box — fanning out of it */
+.rs-n .rs-lbox{display:none;height:22px;border-radius:6px;}
+.rs-n .rs-step[data-k="br"] .rs-row{display:none !important;}
+.rs-n .rs-step[data-k="br"] .rs-desc{height:8px;opacity:1;}
+.rs-n .rs-step[data-k="br"]{justify-content:flex-start;padding-bottom:8px;}
+.rs-n .rs-step[data-k="lane"] .rs-tag{opacity:0;}
+.rs-n .rs-step[data-k="lane"] .rs-desc{display:none;}
+.rs-n .rs-step[data-k="lane"] .rs-lbox{display:block;}
+.rs-n .rs-step[data-k="lane"] .rs-t1{width:84px;}

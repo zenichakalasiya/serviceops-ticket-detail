@@ -1,4 +1,51 @@
-# Handoff — 2026-12-14 (Request Form session)
+# Handoff — 2026-12-14 17:00
+
+## Read first
+Two sessions worked in this folder today. This top part is the **Workflow V2 / column looks / guide layouts** session; the
+**Request Form** session's handoff follows below, unchanged. For this part read CLAUDE.md › "Workflow V2 (10 Dec 2026, Zeni)"
+(incl. its "Host-CSS additions (14 Dec 2026)") and "Listing column looks (11 Dec 2026)".
+
+## What we worked on this session
+Workflow V2 (the source Linear + Node builder embedded from `public/workflow-v2/`) kept in sync with Zeni's source and
+restyled to our components; the listing column looks finalised; and a guide-panel layout comparison artifact.
+
+## Completed
+- **Column looks** on every listing (`columnLooks.tsx` + `TicketTable.tsx`): status pill, priority bars, severity shield,
+  urgency word, impact scope icon. Playground: claude.ai/artifact/MWtM4t2Jep8C7bHWVTdvav#playground.
+- **Workflow V2**: synced twice from `D:/Motadata/Workflow_Sidebar_scroll` (numbered record sources, then "LOOP for each item
+  in …"). In `serviceops-host.css`: "Which record?" + Loop popups as our dropdown (title 2px over helper, 12px + hairline
+  to list, helper ≤ 2 lines, wrapping descriptions, tick on the chosen row, group heads), dark product tooltips, WAIT tag
+  purple with its sentence flowing after the tag, Add step / Add if/else = OutlineAdd, Loop switch hidden (Loop 1),
+  dotted canvas pinned (only the workflow scrolls).
+- **Guide layouts artifact** (claude.ai/artifact/QrygfXK1iQScb3oATqa1v5): soft-card guide only; layouts 1, 2, 4, 5, A, B at
+  1366/1920; full-width page title bar; guide closes to a "Help guide" button and the form keeps its width; a Rules
+  section (page, guide header, icons, cards, open/close). Source in the session scratchpad only.
+
+## In progress
+Nothing mid-flight.
+
+## Next steps
+- Zeni to decide: layouts 4 and 5 still show the "Before you start" section heading with only one section, which breaks
+  the heading rule — add a second section there, or drop the heading.
+- Zeni to decide: Node view and V1's Linear builder do NOT have the new 185 IF operators (source changed Linear only).
+- Zeni to decide: Compliance severity column → shield or keep dot; detail-page fields / dropdowns → new column looks?
+- WAIT tag colour is our pick (purple) — a neutral white tag with a grey border is the alternative.
+- Versions: ask Zeni "new version or update current?" for Workflow and the listings before touching versions.json.
+
+## Decisions made
+- V2 stays the source app embedded as-is; every visual change lives in `serviceops-host.css` / `.js` only (Zeni).
+- Column looks picked in the playground: Status tinted pill, Priority B bars, Severity C shield, Urgency 4 word, Impact 5 grey scope icon (Zeni).
+- Help guide: soft-card design final; accordion dropped; section heading only with 2+ sections; form does not grow when the guide closes (Zeni).
+
+## Gotchas & notes
+- Several sessions share this working tree. Header.tsx and TicketTable.tsx also carry other sessions' uncommitted edits
+  (palette variables, COUNT_CHIP, EDGE_HAIR); this session committed only its own hunks.
+- `src/app/components/workflow/linear/LinearBuilder.tsx` and `linear.css` show uncommitted changes that are NOT from this session.
+- Host-CSS selectors depend on the source's class lists / inline styles — re-check after every `node scripts/sync-workflow-v2.mjs`.
+
+---
+
+## Earlier today: Handoff — 2026-12-14 (Request Form session)
 
 ## Read first
 CLAUDE.md › "Request Form polish (14 Dec 2026, Zeni)" (just above "## Parked features").
@@ -15,8 +62,8 @@ Matched Form Rules / Form Builder drawers to the dev build (10.20.41.113:3001) a
 Nothing mid-flight.
 
 ## Next steps
-- Zeni to confirm what "Trigger" means in dev's Show Rules tab (we use: On Field Change + field in a condition).
-- Ask Zeni: build dev's "User Fields Mapping" drawer (form gear)? Ours only toasts.
+- Trigger tab meaning CONFIRMED by Zeni (On Field Change + field in a condition).
+- User Fields Mapping drawer: NOT to be built (Zeni, 14 Dec 2026).
 - Dev bug seen: empty Show Rules drawer prints the raw key `field_rules_empty_all` — could go in the review artifact.
 
 ## Decisions made
