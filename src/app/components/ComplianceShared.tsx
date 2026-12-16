@@ -1,12 +1,13 @@
-import { useEffect, useState } from 'react';
-import { Check, Copy, Lock, X } from 'lucide-react';
+import { useEffect, useMemo, useState } from 'react';
+import type { ReactNode } from 'react';
+import { ArrowDown, ArrowUp, ArrowUpDown, Check, Copy, GripVertical, Lock, X } from 'lucide-react';
 import { toast } from 'sonner';
 import { useComplianceRuleUi } from './complianceRuleUi';
 import type { Attr, FilterRule } from './TicketFilterBar';
 import { Tooltip, TooltipContent, TooltipTrigger } from './ui/tooltip';
 import { HeaderKpiRow } from './HeaderKpiRow';
 import type { HeaderKpiItem } from './HeaderKpiRow';
-import { SEVERITY_PILL, ruleCode } from './complianceData';
+import { SEVERITY_PILL, ruleBenchmarkNames, ruleCode, ruleOsNames } from './complianceData';
 import type { ComplianceRule, Severity } from './complianceData';
 
 /* Pieces the Compliance Rules and Benchmark screens share. None of them is a new design:
@@ -213,15 +214,14 @@ const readBox = 'mt-1 flex min-h-8 items-center rounded bg-[color:var(--detail-s
 /** The facts under a rule's title — one row, used by every rule view (admin and technician). Type
  *  and Version are the OPERATING SYSTEM the rule is written for, not the rule's own, so they say so. */
 export function RuleFactsRow({ rule }: { rule: ComplianceRule }) {
+  /* PMG, 16 Dec 2026: only the OS and the benchmarks the rule is in, on both sides. Assessment,
+     Profile, OS Platform, OS Version and Severity left this line. */
+  const os = ruleOsNames(rule.id);
+  const bms = ruleBenchmarkNames(rule.id);
   return (
     <HeaderKpiRow gap="mt-[3px]" wrap items={[
-      ckpi('assessment', 'Assessment', rule.assessment, { color: rule.assessment === 'Automated' ? 'var(--green-70,#15803D)' : 'var(--detail-tag-warning-text,#B54708)', tip: rule.assessment === 'Automated' ? 'Automated: the agent checks this rule' : 'Manual: a person has to review this rule' }),
-      ckpi('profile', 'Profile', rule.profile, { chip: rule.profile === 'L1' ? 'blue' : 'violet', tip: rule.profile === 'L1' ? 'Profile: Level 1 — must have' : 'Profile: Level 2 — good to have' }),
-      /* Zeni, 12 Nov 2026 (order changed 19 Nov 2026 — Assessment leads, so the Profile chip does not sit right under the blue RUL id pill): Assessment · Profile · OS Platform · OS Version · Severity. The facts follow the listing columns — no OS Type, and Platform
-         reads "OS Platform" as the technician column does. */
-      ckpi('platform', 'OS Platform', rule.platform),
-      ckpi('version', 'OS Version', rule.version),
-      severityKpi(rule.severity),
+      ckpi('os', 'OS', <MoreCell items={os} max={260} />),
+      ckpi('benchmarks', bms.length > 1 ? 'Benchmarks' : 'Benchmark', <MoreCell items={bms} max={380} />),
     ]} />
   );
 }
@@ -501,4 +501,96 @@ export function RuleDetailBody({ rule, usedIn, lead, firstTab }: {
         </div>
     </>
   );
+}
+
+/** First value as text, the rest behind a "+N" whose instant tooltip lists them — a rule's OS names
+ *  and benchmarks (PMG, 16 Dec 2026: a rule can be in several). A dash when there is none. */
+export function MoreCell({ items, max = 220 }: { items: string[]; max?: number }) {
+  if (!items.length) return <span className="text-[13px] text-[color:var(--detail-text-faint,#9CA3AF)]">—</span>;
+  return (
+    <span className="inline-flex min-w-0 max-w-full items-center gap-1.5 align-middle" style={{ maxWidth: max }}>
+      <span className="min-w-0 truncate text-[13px] text-[color:var(--detail-text,#364658)]" title={items[0]}>{items[0]}</span>
+      {items.length > 1 && (
+        <Tooltip delayDuration={0}>
+          <TooltipTrigger asChild>
+            <span onClick={(e) => e.stopPropagation()} className="flex-shrink-0 cursor-help rounded bg-[color:var(--detail-pill-bg,#F1F5F9)] px-1.5 py-0.5 text-[11px] font-medium text-[color:var(--detail-text-secondary,#64748B)]">+{items.length - 1}</span>
+          </TooltipTrigger>
+          <TooltipContent className="max-w-[320px] text-wrap">{items.slice(1).join(', ')}</TooltipContent>
+        </Tooltip>
+      )}
+    </span>
+  );
+}
+
+/* Column sorting + drag-to-reorder for the admin Compliance listings (PMG, 16 Dec 2026: "as the
+ * technician listing has"). Same header recipe as TicketTable: a grip on hover, drag a header onto
+ * another to move it, and a sort arrow — unsorted (shows on hover) → ascending → descending → off. */
+export type SortCol<T> = {
+  key: string; label: string; width?: string; tdClass?: string;
+  sortValue?: (row: T) => string | number;
+  cell: (row: T) => ReactNode;
+  fixed?: boolean;
+};
+export function useSortDragColumns<T>(cols: SortCol<T>[]) {
+  const [order, setOrder] = useState<string[]>(() => cols.map((c) => c.key));
+  const [sort, setSort] = useState<{ key: string; dir: 'asc' | 'desc' } | null>(null);
+  const [drag, setDrag] = useState<string | null>(null);
+  const [over, setOver] = useState<{ key: string; after: boolean } | null>(null);
+  const byKey = useMemo(() => new Map(cols.map((c) => [c.key, c])), [cols]);
+  const shown = order.map((k) => byKey.get(k)).filter(Boolean) as SortCol<T>[];
+  const toggle = (key: string) => setSort((s) => (!s || s.key !== key ? { key, dir: 'asc' } : s.dir === 'asc' ? { key, dir: 'desc' } : null));
+  const apply = (rows: T[]) => {
+    const c = sort && byKey.get(sort.key);
+    if (!c?.sortValue) return rows;
+    const m = sort!.dir === 'asc' ? 1 : -1;
+    return [...rows].sort((a, b) => {
+      const x = c.sortValue!(a), y = c.sortValue!(b);
+      return (typeof x === 'number' && typeof y === 'number' ? x - y : String(x).localeCompare(String(y), undefined, { numeric: true, sensitivity: 'base' })) * m;
+    });
+  };
+  const drop = () => {
+    if (!drag || !over || drag === over.key) return;
+    setOrder((o) => {
+      const rest = o.filter((k) => k !== drag);
+      const i = rest.indexOf(over.key) + (over.after ? 1 : 0);
+      return [...rest.slice(0, i), drag, ...rest.slice(i)];
+    });
+  };
+  const header = (c: SortCol<T>) => {
+    const on = sort?.key === c.key ? sort.dir : null;
+    const movable = !c.fixed;
+    return (
+      <th
+        key={c.key}
+        draggable={movable}
+        onDragStart={movable ? (e) => { e.dataTransfer.effectAllowed = 'move'; setDrag(c.key); } : undefined}
+        onDragOver={(e) => {
+          if (!drag || !movable) return;
+          e.preventDefault();
+          const r = e.currentTarget.getBoundingClientRect();
+          const after = e.clientX > r.left + r.width / 2;
+          if (!over || over.key !== c.key || over.after !== after) setOver({ key: c.key, after });
+        }}
+        onDrop={(e) => { e.preventDefault(); drop(); setDrag(null); setOver(null); }}
+        onDragEnd={() => { setDrag(null); setOver(null); }}
+        className={`group/sh relative whitespace-nowrap px-4 py-2.5 text-left text-[12px] font-semibold tracking-wider text-[color:var(--detail-text,#364658)] ${movable ? 'cursor-grab select-none' : ''} ${drag === c.key ? 'opacity-40' : ''} ${drag && drag !== c.key && over?.key === c.key ? 'bg-[color:var(--detail-pill-bg,#EBF5FF)]' : ''}`}
+      >
+        {movable && <GripVertical size={12} className="pointer-events-none absolute left-[3px] top-1/2 -translate-y-1/2 text-[color:var(--detail-text-faint,#9CA3AF)] opacity-0 transition-opacity group-hover/sh:opacity-100" />}
+        <span className="flex items-center gap-0.5 overflow-hidden">
+          <span className="truncate">{c.label}</span>
+          {c.sortValue && (
+            <button
+              type="button"
+              onClick={(e) => { e.stopPropagation(); toggle(c.key); }}
+              title={on ? `Sorted ${on === 'asc' ? 'ascending' : 'descending'} — click to ${on === 'asc' ? 'reverse' : 'remove'}` : 'Sort'}
+              className={`flex h-5 flex-shrink-0 items-center justify-center rounded px-0.5 transition-all hover:bg-[color:var(--detail-segment-active-bg,#E8ECF1)] ${on ? '' : 'opacity-0 group-hover/sh:opacity-100'}`}
+            >
+              {on === 'asc' ? <ArrowUp size={12} className="text-[color:var(--detail-accent,#3D8BD0)]" /> : on === 'desc' ? <ArrowDown size={12} className="text-[color:var(--detail-accent,#3D8BD0)]" /> : <ArrowUpDown size={12} className="text-[color:var(--detail-text-faint,#9CA3AF)]" />}
+            </button>
+          )}
+        </span>
+      </th>
+    );
+  };
+  return { shown, apply, header };
 }

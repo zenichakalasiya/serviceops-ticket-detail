@@ -315,8 +315,11 @@ export function applyFilters(tickets: Ticket[], rules: FilterRule[]): Ticket[] {
         case 'contains':
           return r.values.some((v) => val.toLowerCase().includes(v.toLowerCase()));
         case 'is not':
+          if (val.includes('|')) { const items = val.toLowerCase().split('|'); return !r.values.some((v) => items.includes(v.toLowerCase())); }
           return !r.values.some((v) => val.toLowerCase() === v.toLowerCase());
         default:
+          /* A '|'-joined value is a list of whole values (a compliance rule's OS names, its benchmarks). */
+          if (val.includes('|')) { const items = val.toLowerCase().split('|'); return r.values.some((v) => items.includes(v.toLowerCase())); }
           if (LIST_FIELDS.has(r.field)) { const items = val.toLowerCase().split(/\s+/); return r.values.some((v) => items.includes(v.toLowerCase())); }
           return r.values.some((v) => val.toLowerCase() === v.toLowerCase());
       }

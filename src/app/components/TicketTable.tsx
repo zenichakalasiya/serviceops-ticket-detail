@@ -28,6 +28,7 @@ import { ApprovalPill } from './ApprovalPill';
 import { VM_CVE_FILTER_ATTRS, VM_ENDPOINT_FILTER_ATTRS, VM_FIX_FILTER_ATTRS, VM_EXC_FILTER_ATTRS, VM_PRIO_OPTIONS } from './vm/vmFilterAttrs';
 import { useVmEpColUi } from './vm/vmCveUi';
 import { POLICY_FILTER_ATTRS, POLICY_RESULT_OPTIONS, POLICY_STATUS_OPTIONS, POSTURE_OPTIONS, SCAN_STATUS_OPTIONS, VIZ_BENCHMARK_FILTER_ATTRS, VIZ_RESOURCE_FILTER_ATTRS, VIZ_RULE_FILTER_ATTRS } from './complianceFilterAttrs';
+import { MoreCell } from './ComplianceShared';
 import { APT_FILTER_ATTRS } from './automaticPatchTests';
 import { fmtGridDate, fmtGridDateTime } from './dateFormat';
 import {
@@ -2141,9 +2142,10 @@ export function TicketTable({
         /* Zeni, 17 Nov 2026: ID · Name · OS Platform · OS Version · Severity · Endpoints · Rule Score.
            Profile and Assessment are in column selection. */
         { key: 'x_ruleCode', label: 'ID', w: 96 },
-        { key: 'subject', label: 'Name', flex: true, w: 300, maxW: 460 },
-        { key: 'x_platform', label: 'OS Platform', w: 170 },
-        { key: 'x_version', label: 'OS Version', w: 110 },
+        /* PMG, 16 Dec 2026: "Rule Title" (was Name); OS Name + Benchmark replace OS Platform + OS Version. */
+        { key: 'subject', label: 'Rule Title', flex: true, w: 300, maxW: 460 },
+        { key: 'x_osNames', label: 'OS Name', w: 200 },
+        { key: 'x_benchmarks', label: 'Benchmark', w: 260 },
         { key: 'x_severity', label: 'Severity', w: 110 },
         { key: 'x_endpoints', label: 'Endpoints', w: 100 },
         { key: 'x_cpScore', label: 'Rule Score', w: 150 },
@@ -2529,7 +2531,7 @@ export function TicketTable({
   // The stored value is the ordered VISIBLE set — removing a column persists too.
   /* A listing whose DEFAULT columns changed bumps its key here, or a browser holding the old saved
      set never shows the new columns (Compliance Policy, 15 Nov 2026: Enable + Compliance Result). */
-  const COL_KEY_VERSION: Record<string, string> = { 'compliance-policy': 'V6', 'cviz-rule': 'V3', 'cviz-resource': 'V4', 'vm-endpoint': 'V4', 'vm-cve': 'V9', 'vm-fix': 'V6', 'vm-fix2': 'V1', 'vm-manual': 'V2', gallery: 'V5' };
+  const COL_KEY_VERSION: Record<string, string> = { 'compliance-policy': 'V6', 'cviz-rule': 'V4', 'cviz-resource': 'V4', 'vm-endpoint': 'V4', 'vm-cve': 'V9', 'vm-fix': 'V6', 'vm-fix2': 'V1', 'vm-manual': 'V2', gallery: 'V5' };
   const COL_ORDER_KEY = moduleCols ? `${moduleCols}ListColumns${COL_KEY_VERSION[moduleCols] ?? 'V2'}` : 'ticketListColumnsV2';
   const [colOrder, setColOrder] = useState<string[]>(() => {
     try {
@@ -3157,6 +3159,11 @@ export function TicketTable({
        tooltip; a click opens the record (the same handler as its ID), on the tab that lists
        them (audit → Endpoints, rule → Endpoints, endpoint → Compliance). */
     if ((key === 'x_endpoints' && (moduleCols === 'compliance-policy' || moduleCols === 'cviz-rule')) || (key === 'x_policies' && moduleCols === 'cviz-resource')) {
+    /* A '|'-joined list (a rule's OS names / benchmarks): the first value, the rest behind "+N". */
+    if ((key === 'x_osNames' || key === 'x_benchmarks') && moduleCols === 'cviz-rule') {
+      const items = String((ticket as any)[key] ?? '').split('|').filter(Boolean);
+      return <MoreCell items={items} max={key === 'x_osNames' ? 180 : 240} />;
+    }
       const n = Number((ticket as any)[key] ?? 0);
       const names = String((ticket as any).x_policyNames ?? '').split(', ').filter(Boolean);
       const tip = key === 'x_policies'

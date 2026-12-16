@@ -1,4 +1,33 @@
-# Handoff — 2026-12-14 17:00
+# Handoff — 2026-12-16 12:32
+
+## Compliance session (16 Dec 2026) — read CLAUDE.md › "PMG Compliance pass (16 Dec 2026)"
+
+### What we worked on
+PMG's Compliance UI change list (admin Rules / Benchmark, technician Rules, endpoint page, audit listing + details,
+dashboard). An earlier pass on 15 Dec misread it and removed too much; it was undone (only our hunks — other sessions'
+colour edits were kept), then redone with Zeni answering each question.
+
+### Completed
+- Everything in the CLAUDE.md bullet. Checked headless in the browser on every screen, no page errors; typecheck clean.
+
+### Next steps
+- Zeni to answer: save into Compliance v2 on the versions page, or a new version? (versions/versions.json not touched.)
+- Zeni to confirm two additions: admin Rules Filters button = Severity · OS Name; technician Rules Filters gained
+  OS Name and Benchmark (one filter per column, that listing's pattern).
+
+### Decisions made
+- Zeni: Profile + OS Platform columns removed, Severity / Assessment / OS Version kept (admin Rules).
+- "Predefine" exactly as written, details page only. History removed outright (no empty slot).
+- Column filter = column-wise sort + drag, as the technician listing; the existing Filters button stays.
+
+### Gotchas
+- Several files are CRLF: string patches must normalise line endings first, or a search for "\n}\n" lands in the wrong place
+  (that deleted half of ComplianceShared once; restored from git).
+- The rules listing's sticky header blocks Playwright row clicks — click a cell via page.evaluate.
+
+---
+
+## Earlier sessions (14 Dec 2026)
 
 ## Read first
 Two sessions worked in this folder today. This top part is the **Workflow V2 / column looks / guide layouts** session; the

@@ -876,3 +876,15 @@ export function fmtDate(iso: string) {
   const h = d.getHours();
   return `${String(d.getDate()).padStart(2, '0')} ${MONTHS[d.getMonth()]} ${d.getFullYear()}, ${String(((h + 11) % 12) + 1).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')} ${h < 12 ? 'AM' : 'PM'}`;
 }
+
+/* Zeni / PMG, 16 Dec 2026: a rule is shown by WHERE it is used — the OS names and the benchmarks.
+ * A rule can sit in several benchmarks, so both are lists. The OS name is the OS each of those
+ * benchmarks targets; a rule no benchmark uses yet falls back to its own OS. */
+export const ruleBenchmarkNames = (ruleId: string, benchmarks: Benchmark[] = BENCHMARKS_SEED) =>
+  benchmarksUsingRule(benchmarks, ruleId).map((b) => b.name);
+export function ruleOsNames(ruleId: string, benchmarks: Benchmark[] = BENCHMARKS_SEED): string[] {
+  const names = [...new Set(benchmarksUsingRule(benchmarks, ruleId).map((b) => b.osVersion).filter(Boolean))];
+  if (names.length) return names;
+  const r = ruleById(ruleId);
+  return r ? [osVersionOf(r)] : [];
+}

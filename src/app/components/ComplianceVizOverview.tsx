@@ -176,16 +176,14 @@ export function ComplianceVizOverview({ onOpenEndpoint, onDrill }: {
     <div className="dash-root" data-theme={dashTheme} style={{ background: 'transparent' }}>
       <div className="grid grid-cols-12 gap-3 px-6 pb-8 pt-4">
         {/* ── KPIs ─────────────────────────────────────────────────────────── */}
-        <Widget title="Overall Compliance Score" span={3} info="The average compliance % of every completed compliance audit.">
-          <Kpi value={overall ?? '—'} unit={overall === null ? undefined : '%'} color={scoreColor(overall)} sub={`across ${done.length} completed audit${done.length === 1 ? '' : 's'}`} />
-        </Widget>
-        <Widget title="Active Audits" span={3} onClick={drill({ to: 'policies', rules: [onFilter] })} hint="Open the enabled audits" info="Compliance audits that are enabled.">
+        {/* PMG, 16 Dec 2026: no Overall Compliance Score KPI — three KPIs, a third of the row each. */}
+        <Widget title="Active Audits" span={4} onClick={drill({ to: 'policies', rules: [onFilter] })} hint="Open the enabled audits" info="Compliance audits that are enabled.">
           <Kpi value={active.length} sub={`of ${policies.filter((p) => !p.archived).length} audits`} />
         </Widget>
-        <Widget title="Compliant Audits" span={3} onClick={drill({ to: 'policies', rules: [onFilter, { field: 'x_cpResult', condition: 'is', values: ['Compliant'] }] })} hint="Open the compliant audits" info="Active audits whose last scan is Compliant.">
+        <Widget title="Compliant Audits" span={4} onClick={drill({ to: 'policies', rules: [onFilter, { field: 'x_cpResult', condition: 'is', values: ['Compliant'] }] })} hint="Open the compliant audits" info="Active audits whose last scan is Compliant.">
           <Kpi value={compliant} color={compliant ? 'var(--green-70,#15803D)' : undefined} sub="active audits" />
         </Widget>
-        <Widget title="Non-Compliant Audits" span={3} onClick={drill({ to: 'policies', rules: [onFilter, { field: 'x_cpResult', condition: 'is', values: ['Non-Compliant'] }] })} hint="Open the non-compliant audits" info="Active audits whose last scan is Non-Compliant.">
+        <Widget title="Non-Compliant Audits" span={4} onClick={drill({ to: 'policies', rules: [onFilter, { field: 'x_cpResult', condition: 'is', values: ['Non-Compliant'] }] })} hint="Open the non-compliant audits" info="Active audits whose last scan is Non-Compliant.">
           <Kpi value={nonCompliant} color={nonCompliant ? 'var(--red-60,#DC2626)' : undefined} sub="active audits" />
         </Widget>
 

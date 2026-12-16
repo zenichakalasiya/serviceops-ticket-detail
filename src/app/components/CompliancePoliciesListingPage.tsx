@@ -201,7 +201,8 @@ export function CompliancePoliciesListingPage({ onNavigate }: { onNavigate?: (pa
         quickFilters={POLICY_QUICK_FILTERS}
         /* The Compliance dashboard is a VIEW of this listing, not a page of its own (Zeni, 10 Dec 2026).
            A card or chart that points at audits lands on this list, filtered, with the trail back. */
-        layouts={['list-kpi', 'list', 'dashboard']}
+        /* PMG, 16 Dec 2026: no KPI cards on the audit listing — it opens on the plain List. */
+        layouts={['list', 'dashboard']}
         renderDashboard={(drillDown) => <ComplianceDashboardBody onNavigate={onNavigate} onDrillPolicies={drillDown} />}
         buildCards={buildCards}
         /* Tiles sits beside List and KPI in the layout switch; List & KPI stays the default. */

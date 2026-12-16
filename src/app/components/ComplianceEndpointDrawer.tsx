@@ -49,7 +49,7 @@ import type { FilterValue } from './ComplianceTabFilter';
 /* Overview · Compliance · Notes · Audit Trail (Zeni, 10 Dec 2026) — the patch tabs left; it opens on Overview. */
 type Tab = 'overview' | 'policies' | 'notes' | 'audit';
 const TABS: [Tab, string][] = [
-  ['overview', 'Overview'], ['policies', 'Compliance'], ['notes', 'Notes'], ['audit', 'Audit Trail'],
+  ['overview', 'Overview'], ['policies', 'Compliance Audit'], ['notes', 'Notes'], ['audit', 'Audit Trail'],
 ];
 
 interface EpNote { id: number; name: string; author: string; initials: string; color: string; time: string; text: string }

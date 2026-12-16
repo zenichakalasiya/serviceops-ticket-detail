@@ -84,12 +84,12 @@ export function ComplianceEndpointOverview({ endpointId, mine, onOpenCompliance,
     <div className="space-y-4 px-6 py-4">
       <div className="grid grid-cols-3 gap-4">
         <BarListKpiCard
-          label="Compliance Audits" icon={ShieldCheck} color={BLUE} total={mine.length} totalLabel="audits"
+          label="Audits By Compliance Result" icon={ShieldCheck} color={BLUE} total={mine.length} totalLabel="audits"
           onClick={onOpenCompliance}
           segments={[
             { label: 'Compliant', value: d.outcome.Compliant, color: GREEN },
             { label: 'Non-Compliant', value: d.outcome['Non-Compliant'], color: RED },
-            { label: 'Not Scanned', value: d.outcome['Not Scanned'], color: GREY },
+            { label: 'Not Assessed', value: d.outcome['Not Scanned'], color: GREY },
           ]}
         />
         <ColumnKpiCard
@@ -99,7 +99,7 @@ export function ComplianceEndpointOverview({ endpointId, mine, onOpenCompliance,
             { label: 'Failed', value: d.results.Failed, color: RED },
             { label: 'Error', value: d.results.Error, color: ORANGE },
             { label: 'Manual', value: d.results.Manual, color: GREY },
-            ...(d.results['Not Scanned'] ? [{ label: 'Not Scanned', value: d.results['Not Scanned'], color: 'var(--pal-neutral-30,#CBD5E1)' }] : []),
+            ...(d.results['Not Scanned'] ? [{ label: 'Not Assessed', value: d.results['Not Scanned'], color: 'var(--pal-neutral-30,#CBD5E1)' }] : []),
           ]}
         />
         <BarListKpiCard
@@ -109,7 +109,7 @@ export function ComplianceEndpointOverview({ endpointId, mine, onOpenCompliance,
             { label: '90–100%', value: d.bands['90–100%'], color: GREEN },
             { label: '70–89%', value: d.bands['70–89%'], color: AMBER },
             { label: 'Below 70%', value: d.bands['Below 70%'], color: RED },
-            { label: 'Not Scanned', value: d.bands['Not Scanned'], color: GREY },
+            { label: 'Not Assessed', value: d.bands['Not Scanned'], color: GREY },
           ]}
         />
       </div>

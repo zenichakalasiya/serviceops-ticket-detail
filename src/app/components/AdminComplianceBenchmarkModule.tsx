@@ -11,12 +11,12 @@ import { Pagination } from './Pagination';
 import { HeaderKpiRow } from './HeaderKpiRow';
 import type { HeaderKpiItem } from './HeaderKpiRow';
 import { HeaderIdPill } from './HeaderIdPill';
-import { HeaderCopyButton } from './HeaderCopyButton';
 import { DrawerTabStrip } from './DrawerTabStrip';
 import { PickerDrawer } from './CreatePatchDeployment';
 import type { PickerColumn } from './CreatePatchDeployment';
 import { ErrorText, FieldLabel, RuleSelect, inputCls as formInputCls } from './FormRuleControls';
-import { ckpi, matchRules, MetaChip, optionsOf, RuleDetailPanel, selectAttr, SeverityPill } from './ComplianceShared';
+import { ckpi, matchRules, MetaChip, optionsOf, RuleDetailPanel, selectAttr, SeverityPill, useSortDragColumns } from './ComplianceShared';
+import type { SortCol } from './ComplianceShared';
 import { usePolicies } from './compliancePolicyData';
 import { ExportButton, exportTable, fileSafe } from './ComplianceEndpointPanel';
 import { TicketFilterBar } from './TicketFilterBar';
@@ -245,8 +245,20 @@ function BenchmarkList({ benchmarks, onOpen, onCreate, onEdit, onClone, onDelete
       !q || [b.id, b.name, b.description, b.osVersion].some((x) => x.toLowerCase().includes(q)));
   }, [benchmarks, search, rules]);
 
+  /* Column sort + drag (PMG, 16 Dec 2026), as on the technician listing. Action stays last and fixed. */
+  const cols = useMemo<SortCol<Benchmark>[]>(() => [
+    { key: 'id', label: 'Benchmark ID', width: 'w-[110px]', tdClass: 'whitespace-nowrap px-4 py-3', sortValue: (b) => b.id, cell: (b) => <span className="rounded bg-[color:var(--detail-pill-bg,#e8f4fd)] px-1.5 py-px text-[12px] font-medium text-[color:var(--detail-accent,#3D8BD0)]">{b.id}</span> },
+    { key: 'name', label: 'Name', sortValue: (b) => b.name, cell: (b) => <span className="line-clamp-2 break-words text-[13px] font-medium text-[color:var(--detail-text,#364658)] hover:text-[color:var(--detail-accent,#3D8BD0)]" title={b.name}>{b.name}</span> },
+    { key: 'platform', label: 'Platform', width: 'w-[190px]', sortValue: (b) => platformOf(b.osVersion).platform, cell: (b) => <span className="block truncate text-[13px] text-[color:var(--detail-text,#364658)]" title={platformOf(b.osVersion).platform}>{platformOf(b.osVersion).platform || '—'}</span> },
+    { key: 'version', label: 'OS Version', width: 'w-[100px]', tdClass: 'whitespace-nowrap px-4 py-3 text-[13px] text-[color:var(--detail-text,#364658)]', sortValue: (b) => platformOf(b.osVersion).version, cell: (b) => platformOf(b.osVersion).version || '—' },
+    { key: 'rules', label: 'Total Rules', width: 'w-[100px]', tdClass: 'whitespace-nowrap px-4 py-3 text-[13px] text-[color:var(--detail-text,#364658)]', sortValue: (b) => benchmarkRuleIds(b).length, cell: (b) => benchmarkRuleIds(b).length },
+    { key: 'source', label: 'Source', width: 'w-[96px]', tdClass: 'whitespace-nowrap px-4 py-3', sortValue: (b) => originLabel(b.origin), cell: (b) => <OriginTag origin={b.origin} /> },
+    { key: 'action', label: 'Action', width: 'w-[164px]', fixed: true, cell: () => null },
+  ], []);
+  const grid = useSortDragColumns(cols);
+  const sorted = grid.apply(rows);
   const totalPages = Math.max(1, Math.ceil(rows.length / perPage));
-  const pageRows = rows.slice((page - 1) * perPage, page * perPage);
+  const pageRows = sorted.slice((page - 1) * perPage, page * perPage);
 
   return (
     <div className="px-4 py-6">
@@ -290,15 +302,10 @@ function BenchmarkList({ benchmarks, onOpen, onCreate, onEdit, onClone, onDelete
         {/* Zeni, 16 Nov 2026: an Action column (Duplicate · History · Edit · Delete). Created / Updated
             By and Date left the listing — they are read in the History panel. */}
         <table className="w-full min-w-[1000px] table-fixed leading-5">
-          <colgroup>
-            <col className="w-[110px]" /><col /><col className="w-[190px]" /><col className="w-[100px]" /><col className="w-[100px]" />
-            <col className="w-[96px]" /><col className="w-[164px]" />
-          </colgroup>
+          <colgroup>{grid.shown.map((c) => <col key={c.key} className={c.width} />)}</colgroup>
           <thead className="border-b border-[color:var(--detail-border,#e5e7eb)]">
             <tr>
-              {['Benchmark ID', 'Name', 'Platform', 'OS Version', 'Total Rules', 'Source', 'Action'].map((h) => (
-                <th key={h} className="whitespace-nowrap px-4 py-2.5 text-left text-[12px] font-semibold tracking-wider text-[color:var(--detail-text,#364658)]">{h}</th>
-              ))}
+              {grid.shown.map((c) => grid.header(c))}
             </tr>
           </thead>
           <tbody className="divide-y divide-[color:var(--detail-border,#e5e7eb)] bg-[color:var(--page-background-color,#fff)]">
@@ -306,22 +313,17 @@ function BenchmarkList({ benchmarks, onOpen, onCreate, onEdit, onClone, onDelete
               <tr><td colSpan={7} className="px-4 py-12 text-center text-[13px] text-[color:var(--detail-text-faint,#9CA3AF)]">No benchmark matches these filters.</td></tr>
             ) : pageRows.map((b) => (
               <tr key={b.id} onClick={() => onOpen(b.id)} className="cursor-pointer transition-colors hover:bg-[color:var(--dropdown-hover-background,#f9fafb)]">
-                <td className="whitespace-nowrap px-4 py-3"><span className="rounded bg-[color:var(--detail-pill-bg,#e8f4fd)] px-1.5 py-px text-[12px] font-medium text-[color:var(--detail-accent,#3D8BD0)]">{b.id}</span></td>
-                <td className="px-4 py-3">
-                  <span className="line-clamp-2 break-words text-[13px] font-medium text-[color:var(--detail-text,#364658)] hover:text-[color:var(--detail-accent,#3D8BD0)]" title={b.name}>{b.name}</span>
-                </td>
-                <td className="px-4 py-3"><span className="block truncate text-[13px] text-[color:var(--detail-text,#364658)]" title={platformOf(b.osVersion).platform}>{platformOf(b.osVersion).platform || '—'}</span></td>
-                <td className="whitespace-nowrap px-4 py-3 text-[13px] text-[color:var(--detail-text,#364658)]">{platformOf(b.osVersion).version || '—'}</td>
-                <td className="whitespace-nowrap px-4 py-3 text-[13px] text-[color:var(--detail-text,#364658)]">{benchmarkRuleIds(b).length}</td>
-                <td className="whitespace-nowrap px-4 py-3"><OriginTag origin={b.origin} /></td>
+                {grid.shown.map((c) => c.key === 'action' ? <Fragment key="action">
                 <td className="whitespace-nowrap px-4 py-2" onClick={(e) => e.stopPropagation()}>
                   <div className="flex items-center gap-0.5">
                     <ActionIcon label="Duplicate" onClick={() => onClone(b.id)}><Copy size={15} /></ActionIcon>
-                    <ActionIcon label="History" onClick={() => setHistoryFor(b)}><History size={15} /></ActionIcon>
+                    {/* No History on a predefined benchmark (PMG, 16 Dec 2026). */}
+                    {b.origin !== 'Default' && <ActionIcon label="History" onClick={() => setHistoryFor(b)}><History size={15} /></ActionIcon>}
                     <ActionIcon label="Edit" reason={b.origin === 'Default' ? DEFAULT_READ_ONLY : undefined} onClick={() => onEdit(b.id)}><Pencil size={15} /></ActionIcon>
                     <ActionIcon label="Delete" danger reason={deleteReason(b, usedBy(b.id))} onClick={() => onDelete(b)}><Trash2 size={15} /></ActionIcon>
                   </div>
                 </td>
+                </Fragment> : <td key={c.key} className={c.tdClass ?? 'px-4 py-3'}>{c.cell(b)}</td>)}
               </tr>
             ))}
           </tbody>
@@ -1140,7 +1142,7 @@ function BenchmarkDrawer({ benchmark, benchmarks, onClose, onEdit, onClone, onDe
             </h1>
             {/* Its facts as chips under the title — tinted where the value means something. */}
             <HeaderKpiRow gap="mt-[3px]" wrap items={[
-              ckpi('origin', 'Source', benchmark.origin, { chip: isDefault ? 'neutral' : 'green', icon: isDefault ? <Lock size={11} /> : undefined, tip: isDefault ? 'Default: ships with the product — read only' : 'Custom: built in this workspace' }),
+              ckpi('origin', 'Source', isDefault ? 'Predefine' : benchmark.origin, { chip: isDefault ? 'neutral' : 'green', icon: isDefault ? <Lock size={11} /> : undefined, tip: isDefault ? 'Predefine: ships with the product — read only' : 'Custom: built in this workspace' }),
               ckpi('type', 'OS Platform', platformOf(benchmark.osVersion).platform || '—'),
               ckpi('version', 'OS Version', platformOf(benchmark.osVersion).version || '—'),
               ckpi('rules', 'Rules', total, { color: 'var(--detail-accent,#3D8BD0)' }),
@@ -1150,7 +1152,6 @@ function BenchmarkDrawer({ benchmark, benchmarks, onClose, onEdit, onClone, onDe
             ]} />
           </div>
           <div className="-my-[2.5px] flex flex-shrink-0 items-center gap-2">
-            <HeaderCopyButton linkIcon variant="link" value="/admin/compliance-benchmarks" label="Copy Benchmark URL" />
             <Tooltip>
               <TooltipTrigger asChild>
                 <span className="inline-flex">

@@ -4,7 +4,7 @@
 import { AlignLeft, CalendarDays, CircleDot, Gauge, Hash, Layers, Power, ShieldCheck, Tag, User } from 'lucide-react';
 import type { Attr, FilterRule, QuickFilterDef } from './TicketFilterBar';
 import type { TicketView } from './TicketViewsPanel';
-import { BENCHMARKS_SEED, platformOf, RULES } from './complianceData';
+import { BENCHMARKS_SEED, platformOf, ruleBenchmarkNames, ruleOsNames, RULES } from './complianceData';
 
 /* Dashboard → list hand-off. A click on the Compliance Dashboard leaves the filter its target
    page should open with, then navigates; the page TAKES it once on mount (so a later visit
@@ -48,8 +48,8 @@ const ENABLED_OPTIONS = [{ label: 'Enabled', color: 'var(--green-50,#22C55E)' },
    on these listings, so it became OS Platform — the platforms the catalogue actually holds.
    (complianceData has no imports, so reading it here cannot create a cycle.) */
 const uniq = (xs: string[]) => [...new Set(xs.filter(Boolean))].sort((a, b) => a.localeCompare(b)).map((label) => ({ label }));
-const RULE_PLATFORM_OPTIONS = uniq(RULES.map((r) => r.platform));
-const RULE_VERSION_OPTIONS = uniq(RULES.map((r) => r.version));
+const RULE_OS_NAME_OPTIONS = uniq(RULES.flatMap((r) => ruleOsNames(r.id)));
+const RULE_BENCHMARK_OPTIONS = uniq(RULES.flatMap((r) => ruleBenchmarkNames(r.id)));
 const BENCHMARK_PLATFORM_OPTIONS = uniq(BENCHMARKS_SEED.map((b) => platformOf(b.osVersion).platform));
 const OS_FILTER_OPTIONS = ['Linux', 'Windows'].map((label) => ({ label }));
 
@@ -142,12 +142,13 @@ export const VIZ_BENCHMARK_VIEWS: TicketView[] = [
 
 export const VIZ_RULE_FILTER_ATTRS: Attr[] = [
   { key: 'x_ruleCode', label: 'ID', icon: Hash, type: 'text' },
-  { key: 'subject', label: 'Name', icon: AlignLeft, type: 'text' },
+  { key: 'subject', label: 'Rule Title', icon: AlignLeft, type: 'text' },
   { key: 'x_severity', label: 'Severity', icon: CircleDot, type: 'select', options: SEVERITY_OPTIONS },
   { key: 'x_profile', label: 'Profile', icon: ShieldCheck, type: 'select', options: RULE_PROFILE_OPTIONS },
   { key: 'x_assessment', label: 'Assessment', icon: CircleDot, type: 'select', options: [{ label: 'Automated' }, { label: 'Manual' }] },
-  { key: 'x_platform', label: 'OS Platform', icon: Layers, type: 'select', options: RULE_PLATFORM_OPTIONS },
-  { key: 'x_version', label: 'OS Version', icon: Layers, type: 'select', options: RULE_VERSION_OPTIONS },
+  /* PMG, 16 Dec 2026: OS Name and Benchmark replace OS Platform and OS Version (columns and filters). */
+  { key: 'x_osNames', label: 'OS Name', icon: Layers, type: 'select', options: RULE_OS_NAME_OPTIONS },
+  { key: 'x_benchmarks', label: 'Benchmark', icon: Layers, type: 'select', options: RULE_BENCHMARK_OPTIONS },
   /* No column — kept hidden only so the Failing / Not Checked cards and dashboard links draw a readable chip. */
   { key: 'x_result', label: 'Result', icon: CircleDot, type: 'select', options: RESULT_OPTIONS, hidden: true },
   { key: 'x_scoreBand', label: 'Rule Score', icon: Gauge, type: 'select', options: RULE_SCORE_OPTIONS, hidden: true },
@@ -155,7 +156,7 @@ export const VIZ_RULE_FILTER_ATTRS: Attr[] = [
 ];
 export const VIZ_RULE_QUICK_FILTERS: QuickFilterDef[] = [
   { field: 'x_severity', icon: CircleDot, tip: 'Filter by severity', title: 'Severity is', width: 190, row: 'dot', options: SEVERITY_OPTIONS },
-  { field: 'x_platform', icon: Layers, tip: 'Filter by OS platform', title: 'OS Platform is', width: 240, row: 'plain', options: RULE_PLATFORM_OPTIONS },
+  { field: 'x_osNames', icon: Layers, tip: 'Filter by OS name', title: 'OS Name is', width: 260, row: 'plain', options: RULE_OS_NAME_OPTIONS },
 ];
 export const VIZ_RULE_VIEWS: TicketView[] = [
   { name: 'All Rules', rules: [] },

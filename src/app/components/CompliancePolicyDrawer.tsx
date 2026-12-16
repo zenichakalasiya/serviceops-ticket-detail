@@ -166,7 +166,7 @@ export function CompliancePolicyDrawer({
     ckpi('status', 'Status', p.archived ? 'Archived' : status, { chip: p.archived ? 'neutral' : status === 'Compliant' ? 'green' : status === 'Non-Compliant' ? 'red' : status === 'Scanning' ? 'blue' : 'neutral', tip: p.archived ? 'Archived — it does not run' : `Status: ${status}` }),
     ckpi('score', 'Compliance Score', score === null ? '—' : `${score}%`, { color: score === null ? '#94A3B8' : scoreColor(score), tip: 'Checks passed of checks run, on the last scan' }),
     ckpi('platform', 'OS Platform', platform, { tip: benchmark?.osVersion ?? '' }),
-    ckpi('created', 'Created', fmtStamp(p.createdAt)),
+    ckpi('created', 'Created Date', fmtStamp(p.createdAt)),
     ckpi('createdBy', 'Created By', p.createdBy),
   ];
 
@@ -176,9 +176,9 @@ export function CompliancePolicyDrawer({
     ['OS Platform', platform],
     ['Notify To', p.notify.length ? p.notify.join(', ') : '—'],
     ['Created By', p.createdBy],
-    ['Created On', fmtStamp(p.createdAt)],
+    ['Created Date', fmtStamp(p.createdAt)],
     ['Updated By', p.updatedBy ?? p.createdBy],
-    ['Updated On', fmtStamp(p.updatedAt)],
+    ['Updated Date', fmtStamp(p.updatedAt)],
   ];
   /* The two scan fields sit in their own container ABOVE the properties (Zeni, 17 Nov 2026). */
   const scanFields: [string, React.ReactNode][] = [

@@ -89,7 +89,6 @@ const RULE_EP_FIELDS: ColumnField<RuleEndpointResult>[] = [
   { label: 'OS Type', get: (r) => r.endpoint.type },
   { label: 'IP Address', get: (r) => r.endpoint.ip },
   { label: 'Remote Office', get: (r) => r.endpoint.office },
-  { label: 'Audits', get: (r) => r.policies.map((p) => p.name) },
   { label: 'Result', get: (r) => r.result },
 ];
 
@@ -124,8 +123,8 @@ function RuleEndpointsTab({ results, onOpened }: { results: RuleEndpointResult[]
         <ColumnFilterSearch className="min-w-0 flex-1" rows={results} fields={RULE_EP_FIELDS} query={f.query} onQuery={f.setQuery} conditions={f.conditions} onConditions={f.setConditions} />
       </div>
       <div className="overflow-x-auto"><table className="w-full min-w-[860px] table-fixed">
-        <colgroup><col className="w-[30%]" /><col className="w-[11%]" /><col className="w-[14%]" /><col className="w-[18%]" /><col /><col className="w-[110px]" /></colgroup>
-        <thead><tr className="border-b border-[color:var(--detail-border,#e5e7eb)]">{['Endpoint', 'OS Type', 'IP Address', 'Remote Office', 'Audits', 'Result'].map((h) => <th key={h} className={th}>{h}</th>)}</tr></thead>
+        <colgroup><col className="w-[34%]" /><col className="w-[13%]" /><col className="w-[16%]" /><col /><col className="w-[110px]" /></colgroup>
+        <thead><tr className="border-b border-[color:var(--detail-border,#e5e7eb)]">{['Endpoint', 'OS Type', 'IP Address', 'Remote Office', 'Result'].map((h) => <th key={h} className={th}>{h}</th>)}</tr></thead>
         <tbody className="divide-y divide-[color:var(--detail-border,#e5e7eb)]">
           {shown.map((r) => (
             <tr key={r.endpoint.id} onClick={() => openEndpoint(r.endpoint.id)} className="group/row cursor-pointer transition-colors hover:bg-[color:var(--dropdown-hover-background,#f9fafb)]">
@@ -135,7 +134,6 @@ function RuleEndpointsTab({ results, onOpened }: { results: RuleEndpointResult[]
               <td className="px-4 py-3 text-[13px] text-[color:var(--detail-text-secondary,#64748B)]">{r.endpoint.type}</td>
               <td className="px-4 py-3 text-[13px] tabular-nums text-[color:var(--detail-text-secondary,#64748B)]">{r.endpoint.ip}</td>
               <td className="px-4 py-3"><span className="block truncate text-[13px] text-[color:var(--detail-text-secondary,#64748B)]">{r.endpoint.office}</span></td>
-              <td className="px-4 py-3"><span className="block text-[13px] tabular-nums text-[color:var(--detail-text-secondary,#64748B)]" title={r.policies.map((p) => p.name).join(', ')}>{r.policies.length}</span></td>
               <td className="px-4 py-3"><ResultPill passed={r.result === 'Not Scanned' ? null : r.result === 'Pass'} /></td>
             </tr>
           ))}
@@ -183,7 +181,7 @@ export function ComplianceRulesPage({ onNavigate }: { onNavigate?: (page: string
         quickFilters={VIZ_RULE_QUICK_FILTERS}
         layouts={['list-kpi', 'list']}
         buildCards={buildCards}
-        searchFields={['x_ruleCode', 'x_desc', 'x_platform']}
+        searchFields={['x_ruleCode', 'x_desc']}
         hideSelection
         moreActions={[]}
         onOpenRow={(t) => setOpenId(t.id)}

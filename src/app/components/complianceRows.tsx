@@ -5,7 +5,7 @@
 import { complianceEndpoint, endpointResults, findingsOf } from './compliancePolicyData';
 import type { CompliancePolicy } from './compliancePolicyData';
 import type { ComplianceRule } from './complianceData';
-import { profileLabel, ruleCode } from './complianceData';
+import { profileLabel, ruleBenchmarkNames, ruleCode, ruleOsNames } from './complianceData';
 import type { BenchmarkStat, EndpointStat, RuleEndpointResult, RuleStat } from './complianceVizData';
 import { ruleScore } from './complianceVizData';
 import { scoreBand } from './complianceFilterAttrs';
@@ -85,6 +85,9 @@ export const ruleRow = (rule: ComplianceRule, stat?: RuleStat, eps?: RuleEndpoin
   x_type: rule.type,
   x_platform: rule.platform,
   x_version: rule.version,
+  /* PMG, 16 Dec 2026: a rule's OS names and benchmarks, '|'-joined (a rule can be in several). */
+  x_osNames: ruleOsNames(rule.id).join('|'),
+  x_benchmarks: ruleBenchmarkNames(rule.id).join('|'),
   x_assessment: rule.assessment,
   x_osVersion: `${rule.platform} ${rule.version}`,
   // Endpoint-level: one endpoint counts once, Fail when any policy fails it there.
