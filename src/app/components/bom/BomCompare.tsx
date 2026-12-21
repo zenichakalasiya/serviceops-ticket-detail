@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { X, Search, ChevronDown, Check, ShieldAlert, CirclePlus, CircleMinus, RefreshCw, CircleDashed, List as ListIcon, Columns2 } from 'lucide-react';
+import { X, Search, ChevronDown, Check, ShieldAlert, CirclePlus, CircleMinus, RefreshCw, CircleEqual, List as ListIcon, Columns2 } from 'lucide-react';
 import { BomCompareList, FILTER_FIELDS } from './BomCompareList';
 import { useBomLinks, useEscape } from './BomUi';
 import { matchesFilter, matchesSearch, optionsFrom, TabListToolbar } from '../ComplianceTabFilter';
@@ -17,7 +17,7 @@ const KIND_META: Record<BomDiffEntry['kind'], { color: string; bg: string; text:
   Added: { color: 'var(--detail-tag-success-text,#22C55E)', bg: 'var(--detail-tag-success-bg,#ECFDF3)', text: 'var(--detail-tag-success-text,#22A06B)', Icon: CirclePlus },
   Updated: { color: 'var(--detail-tag-warning-text,#F59E0B)', bg: 'var(--detail-tag-warning-bg,#FEF7E6)', text: 'var(--detail-tag-warning-text,#D97706)', Icon: RefreshCw },
   Removed: { color: 'var(--detail-tag-danger-text,#EF4444)', bg: 'var(--detail-tag-danger-bg,#FEF3F2)', text: 'var(--detail-tag-danger-text,#DC2626)', Icon: CircleMinus },
-  Unchanged: { color: '#94A3B8', bg: 'var(--detail-segment-active-bg,#F1F5F9)', text: 'var(--detail-text-secondary,#64748B)', Icon: CircleDashed },
+  Unchanged: { color: '#94A3B8', bg: 'var(--detail-segment-active-bg,#F1F5F9)', text: 'var(--detail-text-secondary,#64748B)', Icon: CircleEqual } /* the Plus / Minus family, not the dashed circle the product uses for 'pending' (Zeni, 21 Dec 2026) */,
 };
 
 type TabKey = 'CVEs' | 'Added' | 'Updated' | 'Removed' | 'Unchanged';
@@ -172,7 +172,7 @@ export function BomCompareVersionsPanel({
   const SectionHeader = ({ k, n }: { k: BomDiffEntry['kind']; n: number }) => {
     const m = KIND_META[k];
     return (
-      <div className="mb-2 flex items-center gap-2">
+      <div className="mb-2 flex items-center gap-2 px-5">
         <m.Icon size={15} style={{ color: m.color }} />
         <span className="text-[13px] font-semibold text-[color:var(--detail-text,#364658)]">{k}</span>
         <span className="inline-flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-[color:var(--detail-segment-active-bg,#EEF2F6)] px-1 text-[11px] font-semibold text-[color:var(--detail-text-secondary,#64748B)]">{n}</span>
@@ -263,7 +263,7 @@ export function BomCompareVersionsPanel({
         )}
 
         {/* Body */}
-        <div className={`min-h-0 flex-1 overflow-y-auto px-5 py-4 ${view === 'diff' ? 'hidden' : ''}`}>
+        <div className={`min-h-0 flex-1 overflow-y-auto py-4 ${view === 'diff' ? 'hidden' : ''}`}>
           {lo === hi ? (
             <div className="py-14 text-center text-[13px] text-[color:var(--detail-text-faint,#9CA3AF)]">Pick two different versions to compare.</div>
           ) : visibleCount === 0 ? (

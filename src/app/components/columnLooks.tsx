@@ -21,11 +21,15 @@ export const levelOf = (v: string) => LEVEL[String(v || '').trim().toLowerCase()
 const TEXT = 'truncate text-[12px] text-[color:var(--detail-text-secondary,#4A5568)]';
 
 /** Status — a 6px dot on the lightest tone of the same colour. */
-export function StatusPill({ label, color }: { label: string; color: string }) {
+/* `colorText` (BOM, Zeni 21 Dec 2026): the word in its dot's colour — the Theme Final readable shade when there is one. */
+const STATUS_FAM = (c: string) => (/green/.test(c) ? 'green' : /red/.test(c) ? 'red' : /info-color|blue/.test(c) ? 'blue' : /orange/.test(c) ? 'orange' : null);
+export function StatusPill({ label, color, colorText }: { label: string; color: string; colorText?: boolean }) {
+  const f = colorText ? STATUS_FAM(color) : null;
+  const own = `color-mix(in srgb, ${color} 68%, var(--detail-text,#364658))`;
   return (
     <span
       className="inline-flex h-[22px] min-w-0 max-w-full items-center gap-1.5 rounded px-2 text-[12px] font-medium text-[color:var(--detail-text,#364658)]"
-      style={{ backgroundColor: `color-mix(in srgb, ${color} 12%, var(--page-background-color,#fff))` }}
+      style={{ backgroundColor: `color-mix(in srgb, ${color} 12%, var(--page-background-color,#fff))`, ...(colorText ? { color: f ? `var(--tf-ink-${f}, ${own})` : own } : {}) }}
     >
       <span className="size-1.5 flex-shrink-0 rounded-full" style={{ backgroundColor: color }} />
       <span className="truncate">{label}</span>
@@ -52,6 +56,8 @@ export function PriorityBars({ label, color }: { label: string; color: string })
 /** Severity — a shield; the two serious levels carry an exclamation mark. */
 export function SeverityShield({ label, color }: { label: string; color: string }) {
   const Icon = levelOf(label) >= 3 ? ShieldAlert : Shield;
+  /* The Vulnerability (New) colours (--vm-p*): icon and word in ONE colour (Zeni, 21 Dec 2026 — BOM uses them too). */
+  if (color.startsWith('var(--vm-p')) return <span className="flex min-w-0 items-center gap-1.5" style={{ color }}><Icon size={14} strokeWidth={2} className="flex-shrink-0" /><span className="truncate text-[12px] font-medium">{label}</span></span>;
   return (
     <span className="flex min-w-0 items-center gap-2">
       <Icon size={14} strokeWidth={2} className="flex-shrink-0" style={{ color }} />

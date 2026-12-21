@@ -5,8 +5,9 @@
  *   V3 Act first one list of what needs attention, licences as a single line */
 import { useMemo, useState } from 'react';
 import type { ReactNode } from 'react';
-import { CheckCircle2, ChevronRight, ScanLine } from 'lucide-react';
-import { Card, ViewPills } from '../vm/VmShared';
+import { Boxes, CheckCircle2, ChevronRight, FileBadge, FileText, KeyRound, Package, Scale, ScanLine, ShieldAlert, Sparkles } from 'lucide-react';
+import type { LucideIcon } from 'lucide-react';
+import { ViewPills } from '../vm/VmShared';
 import { aiComponents, aiModels, bomTypesOf, bomVersions, cryptoRows, endpointCode, inventoryAt, licenseNeedsReview, sbomRows, scopeKey, severityOf, versionStats } from './bomStore';
 import type { BomApp, BomType } from './bomStore';
 import { body, linkBtn, muted, ToneTag } from './BomUi';
@@ -48,7 +49,7 @@ function factsOf(app: BomApp) {
 }
 type Facts = NonNullable<ReturnType<typeof factsOf>>;
 
-export function OverviewSwitch() { return null; } // the V1 | V2 | V3 review switch lives with the Theme Final looks
+export function OverviewSwitch() { return null; }
 
 /* ── one row: a name, a quiet second part, and what to know about it ──────── */
 interface Line { key: string; name: string; sub?: string; right: ReactNode }
@@ -93,7 +94,7 @@ function Lines({ lines, inset }: { lines: Line[]; inset: boolean }) {
   );
 }
 const Clean = ({ children, inset }: { children: string; inset: boolean }) => <p className={`flex items-center gap-2 py-4 text-[13px] ${inset ? 'px-4' : ''} ${muted}`}><CheckCircle2 size={15} className="flex-shrink-0 text-[color:var(--detail-tag-success-text,#22A06B)]" />{children}</p>;
-const OpenLink = ({ label, onClick }: { label: string; onClick: () => void }) => <button type="button" onClick={onClick} className={`inline-flex flex-shrink-0 items-center gap-0.5 ${linkBtn}`}>{label}<ChevronRight size={13} /></button>;
+const OpenLink = ({ label, onClick, className = '' }: { label: string; onClick: () => void; className?: string }) => <button type="button" onClick={onClick} className={`inline-flex flex-shrink-0 items-center gap-0.5 ${linkBtn} ${className}`}>{label}<ChevronRight size={13} /></button>;
 
 interface Figure { label: string; /** null = not ingested */ value: number | null; color?: string; tab: string }
 const Num = ({ f }: { f: Figure }) => (f.value === null
@@ -111,7 +112,7 @@ function Description({ text }: { text: string }) {
 }
 
 export function BomOverview({ app, onGo }: { app: BomApp; onGo: (t: string) => void }) {
-  const ui: string = 'even'; // V1; V2 'open' and V3 'act' stay built
+  const ui: string = 'even'; // V1 is FINAL (Zeni, 18 Dec 2026)
   const facts = useMemo(() => factsOf(app), [app]);
   const boxed = (
     app.description && <section className="rounded-lg border border-[color:var(--detail-border,#e5e7eb)] p-4"><h3 className={`mb-1.5 text-[14px] font-semibold ${body}`}>Description</h3><Description text={app.description} /></section>
@@ -161,24 +162,62 @@ export function BomOverview({ app, onGo }: { app: BomApp; onGo: (t: string) => v
     </div>
   );
 
+  /* V1 (Zeni, 21 Dec 2026): the other detail pages' Overview — KPI cards lead with a tinted icon tile, and the four
+     lists are preview cards (icon tile · title · "+N more ›" top right · the first rows as grey cards), the Patch
+     page's Affected Products card. */
+  const KPI_ICON: Record<string, { Icon: LucideIcon; color: string }> = {
+    'Software components': { Icon: Boxes, color: 'var(--blue-50,#3B82F6)' }, Vulnerabilities: { Icon: ShieldAlert, color: 'var(--red-60,#DC2626)' },
+    'Crypto assets': { Icon: KeyRound, color: 'var(--orange-50,#F97316)' }, 'AI components': { Icon: Sparkles, color: 'var(--purple-50,#8B5CF6)' },
+  };
   return (
     <div className="space-y-4 px-6 py-5">
       {boxed}
       <div className="grid grid-cols-2 gap-4 @3xl:grid-cols-4">
-        {figures.map((f) => (
-          <button key={f.label} type="button" data-kpi="" disabled={f.value === null} onClick={() => onGo(f.tab)} className="rounded-lg border border-[color:var(--widget-border-color,#E5E7EB)] px-4 py-3 text-left transition-colors enabled:hover:border-[color:var(--border-color-hover,#CBD5E1)]">
-            <span className={`block text-[13px] ${muted}`}>{f.label}</span><Num f={f} />
+        {figures.map((f) => { const k = KPI_ICON[f.label]; return (
+          <button key={f.label} type="button" data-kpi="" disabled={f.value === null} onClick={() => onGo(f.tab)} className="rounded-lg border border-[color:var(--widget-border-color,#E5E7EB)] p-4 text-left transition-colors enabled:hover:border-[color:var(--border-color-hover,#CBD5E1)]">
+            <span className="flex items-center gap-2"><IconTile Icon={k.Icon} color={k.color} /><span className={`text-[13px] ${muted}`}>{f.label}</span></span><Num f={f} />
           </button>
-        ))}
+        ); })}
       </div>
       <div className="grid grid-cols-1 gap-4 @4xl:grid-cols-2">
-        {sections.map((s) => (
-          <Card key={s.id} title={s.title} count={s.total || undefined} right={s.link ? <OpenLink label={s.link} onClick={() => onGo(s.tab)} /> : undefined} flush fill>
-            {s.total ? <Lines inset lines={s.lines.slice(0, ROWS)} /> : <Clean inset>{s.clean}</Clean>}
-          </Card>
-        ))}
+        {sections.map((s) => <PreviewCard key={s.id} s={s} onGo={onGo} />)}
       </div>
     </div>
+  );
+}
+
+const IconTile = ({ Icon, color, small }: { Icon: LucideIcon; color: string; small?: boolean }) => (
+  <span className={`flex flex-shrink-0 items-center justify-center ${small ? 'size-6 rounded-sm' : 'size-7 rounded'}`} style={{ backgroundColor: `color-mix(in srgb, ${color} 10%, transparent)`, color }}><Icon size={small ? 14 : 15} /></span>
+);
+const SECTION_ICON: Record<string, { Icon: LucideIcon; item: LucideIcon; color: string }> = {
+  vuln: { Icon: ShieldAlert, item: Package, color: 'var(--red-60,#DC2626)' }, lic: { Icon: Scale, item: FileText, color: 'var(--blue-50,#3B82F6)' },
+  crypto: { Icon: KeyRound, item: FileBadge, color: 'var(--orange-50,#F97316)' }, ai: { Icon: Sparkles, item: Sparkles, color: 'var(--purple-50,#8B5CF6)' },
+};
+const PREVIEW = 3;
+function PreviewCard({ s, onGo }: { s: Section; onGo: (t: string) => void }) {
+  const ic = SECTION_ICON[s.id], rest = s.total - Math.min(s.total, PREVIEW);
+  return (
+    <section data-tf-cards925="" className="flex min-w-0 flex-col rounded-lg border border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)] p-4">
+      <div className="flex items-center gap-2">
+        <IconTile Icon={ic.Icon} color={ic.color} />
+        <span className={`text-[13px] ${muted}`}>{s.title}</span>
+        {s.total > 0 && <OpenLink label={rest > 0 ? `+${rest} more` : 'View more'} onClick={() => onGo(s.tab)} className="ml-auto text-[13px]" />}
+      </div>
+      {s.total ? (
+        <div className="mt-3 space-y-2">
+          {s.lines.slice(0, PREVIEW).map((l) => (
+            <div key={l.key} className="flex min-w-0 items-center gap-2.5 rounded-lg bg-[color:var(--detail-surface,#F9FAFB)] px-2.5 py-2">
+              <span className="flex size-6 flex-shrink-0 items-center justify-center rounded-sm bg-[color:var(--detail-pill-bg,#EAF3FB)] text-[color:var(--detail-accent,#3D8BD0)]"><ic.item size={14} /></span>
+              <div className="min-w-0 flex-1">
+                <div className={`truncate text-[12px] font-medium ${body}`} title={l.name}>{l.name}</div>
+                {l.sub && <div className={`truncate text-[11px] ${muted}`}>{l.sub}</div>}
+              </div>
+              <span className="flex flex-shrink-0 items-center gap-2 text-[12px]">{l.right}</span>
+            </div>
+          ))}
+        </div>
+      ) : <Clean inset={false}>{s.clean}</Clean>}
+    </section>
   );
 }
 

@@ -7,7 +7,7 @@ import type { TicketView } from '../TicketViewsPanel';
 export const BOM_SOURCE_OPTIONS = [{ label: 'Endpoint' }, { label: 'Ingest' }];
 export const BOM_STATUS_OPTIONS = [
   { label: 'Success', color: 'var(--green-50,#22C55E)' },
-  { label: 'In Progress', color: 'var(--status-progress,var(--yellow-60,#F59E0B))' },
+  { label: 'In Progress', color: 'var(--info-color,#3B82F6)' }, /* the Request listing's In Progress (Zeni, 21 Dec 2026) */
   { label: 'Failed', color: 'var(--red-60,#DC2626)' },
 ];
 export const BOM_APP_FILTER_ATTRS: Attr[] = [
@@ -35,8 +35,9 @@ export const BOM_APP_VIEWS: TicketView[] = [
 /* ── Software Components · AI Components · Vulnerabilities ─────────────────── */
 const YN = [{ label: 'Yes' }, { label: 'No' }];
 export const BOM_SEVERITY_OPTIONS = [
-  { label: 'Critical', color: 'var(--lvl-4,var(--sev-critical,#DC2626))' }, { label: 'High', color: 'var(--lvl-3,var(--sev-high,#EA580C))' },
-  { label: 'Medium', color: 'var(--lvl-2,var(--sev-medium,#CA8A04))' }, { label: 'Low', color: 'var(--lvl-1,var(--sev-low,#64748B))' },
+  /* The Vulnerability (New) severity colours: shield and word in ONE colour (Zeni, 21 Dec 2026). */
+  { label: 'Critical', color: 'var(--vm-p0,var(--sev-critical,#D92D20))' }, { label: 'High', color: 'var(--vm-p2,var(--sev-high,#EA580C))' },
+  { label: 'Medium', color: 'var(--vm-p3,var(--sev-medium,#EAB308))' }, { label: 'Low', color: 'var(--vm-p4,var(--sev-low,#16A34A))' },
 ];
 const CRIT = [...BOM_SEVERITY_OPTIONS.slice(0, 3), { label: 'No known vulnerabilities', color: 'var(--green-50,#22C55E)' }];
 const hidden = (key: string, label: string): Attr => ({ key, label, icon: ShieldAlert, type: 'select', options: YN, hidden: true });

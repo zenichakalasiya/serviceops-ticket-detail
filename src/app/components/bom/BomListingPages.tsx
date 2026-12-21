@@ -8,6 +8,8 @@ import type { Ticket } from '../TicketListPage';
 import { BOM_AI_FILTER_ATTRS, BOM_AI_QUICK_FILTERS, BOM_SOFT_FILTER_ATTRS, BOM_SOFT_QUICK_FILTERS, BOM_VULN_FILTER_ATTRS, BOM_VULN_QUICK_FILTERS, takeBomDrill } from './bomFilterAttrs';
 import { aiCatalog, AI_KIND_LABEL, bomVulnerabilities, hasModelOrVersion, hasProvider, isDeprecated, isRetired, modelOrVersion, softwareComponents, useBom, whereComponent } from './bomStore';
 import type { AiComponent, BomVuln, SoftComponent } from './bomStore';
+import { Affected } from './BomComponentPages';
+import { SideDrawer } from './BomUi';
 
 type Nav = { onNavigate?: (page: string) => void };
 const yes = (b: boolean) => (b ? 'Yes' : 'No');
@@ -50,6 +52,9 @@ const aiRow = (c: AiComponent): Ticket => {
   const n = c.cves.length + c.risks.length;
   return {
     ...baseRow(c.id, c.name),
+    /* A red Deprecated tag beside the name (Zeni, 21 Dec 2026). */
+    x_nameTag: isRetired(c) || isDeprecated(c) ? 'Deprecated' : undefined,
+    x_nameTagTip: isRetired(c) ? 'The provider has shut this model down' : isDeprecated(c) ? 'The provider has announced a shutdown date' : undefined,
     x_aiKind: AI_KIND_LABEL[c.kind], x_aiModel: hasModelOrVersion(c) ? modelOrVersion(c) ?? 'Not reported' : '', x_aiProvider: hasProvider(c) ? c.provider || 'Not reported' : '',
     x_bomApps: c.apps, x_bomEps: c.endpoints, x_bomFindings: n, x_bomWorst: c.worst ? cap(c.worst) : '', x_bomRef: c.ref,
     x_aiDeprecated: yes(isRetired(c) || isDeprecated(c)), x_aiExternal: yes(c.hosted), x_bomVulnerable: yes(n > 0),
@@ -74,18 +79,27 @@ export function BomAiPage({ onNavigate }: Nav) {
 
 /* ── Vulnerabilities ──────────────────────────────────────────────────────── */
 const when = (s?: string) => { const d = new Date(s ?? ''); return Number.isNaN(d.getTime()) ? null : d; };
-const vulnRow = (v: BomVuln): Ticket => ({
+const vulnRow = (v: BomVuln, openEps: (id: string) => void): Ticket => ({
   ...baseRow(v.id, v.adv?.title ?? 'No description reported'),
   x_severity: v.severity ?? '', x_cwe: v.adv?.cwe ?? '', x_bomComps: v.components.map((c) => `${c.name}${c.version === '—' ? '' : ` ${c.version}`}`).join('|'),
-  x_bomApps: v.apps.length, x_bomEps: v.endpoints.length, x_bomPatch: yes(v.fixAvailable), x_bomCvss: v.adv?.cvss ?? null, x_bomExploit: yes(!!v.adv?.kev),
+  x_bomApps: v.apps.length, x_bomEps: v.endpoints.length, x_openEps: () => openEps(v.id), x_bomPatch: yes(v.fixAvailable), x_bomCvss: v.adv?.cvss ?? null, x_bomExploit: yes(!!v.adv?.kev),
   x_vulnTypes: v.vulnTypes.join(', '), x_bomPublished: when(v.adv?.published), x_bomPrio: yes(v.severity === 'Critical' || v.severity === 'High'),
 } as unknown as Ticket);
 export function BomVulnerabilitiesPage({ onNavigate }: Nav) {
   const tick = useBom();
   const [initial] = useState(() => takeBomDrill('bom-vulnerabilities'));
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  const rows = useMemo(() => bomVulnerabilities().map(vulnRow), [tick]);
-  return (
+  const [eps, setEps] = useState<string | null>(null);
+  const rows = useMemo(() => bomVulnerabilities().map((v) => vulnRow(v, setEps)), [tick]);
+  const open = eps ? bomVulnerabilities().find((v) => v.id === eps) ?? null : null;
+  /* one row per application that carries it, so the Endpoints view lists each machine once */
+  const where = open ? [...new Map(open.affected.map((a) => [a.product.id, { product: a.product, foundIn: a.foundIn }])).values()] : [];
+  return (<>
+    {open && (
+      <SideDrawer title={<>Impacted Endpoints<span className="text-[13px] font-normal text-[color:var(--detail-text-muted,#7B8FA5)]">{open.id}</span></>} width={1000} flush onClose={() => setEps(null)}>
+        <Affected rows={where} start="eps" pathLabel="Found at" pathOf={(w) => (w.product.source === 'Ingest' ? null : w.foundIn)} />
+      </SideDrawer>
+    )}
     <AssetRegisterPage activePage="bom-vulnerabilities" stackModule="bom-vulnerabilities" viewsStore="bom-vuln" noun="vulnerability" moduleCols="bom-vuln" defaultViewName="All Vulnerabilities" footerNoun="vulnerabilities"
       rows={rows} recordOf={(id) => bomVulnerabilities().find((v) => v.id === id) ?? null} filterAttrs={BOM_VULN_FILTER_ATTRS} quickFilters={BOM_VULN_QUICK_FILTERS} initialFilters={initial}
       layouts={['list-kpi']} searchFields={['x_cwe', 'x_bomComps']} hideSelection moreActions={[]} onNavigate={onNavigate}
@@ -96,5 +110,5 @@ export function BomVulnerabilitiesPage({ onNavigate }: Nav) {
         card(r, 'Fixable CVEs', 'every affected component has a fix', 'x_bomPatch', 'Yes', GREEN),
         card(r, 'No Fix Available', 'at least one component has no fix', 'x_bomPatch', 'No', ORANGE),
       ]} />
-  );
+  </>);
 }

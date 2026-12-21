@@ -17,7 +17,8 @@ import { AI_KIND_LABEL, AI_SCAN, advisoryUrl, aiCatalog, bomVulnerability, compo
 import type { AiComponent, BomAgent, BomVuln, Where } from './bomStore';
 import { body, CiPill, Dash, EndpointPill, iconBtn, idPill, linkBtn, muted, SourceTag, ToneTag, useBomLinks, sub } from './BomUi';
 
-const SEV_COLOR: Record<string, string> = { Critical: 'var(--lvl-4,var(--sev-critical,#DC2626))', High: 'var(--lvl-3,var(--sev-high,#EA580C))', Medium: 'var(--lvl-2,var(--sev-medium,#CA8A04))', Low: 'var(--lvl-1,var(--sev-low,#64748B))' };
+/* Shield and word in one colour, as on the Vulnerability (New) and Patch severity columns (Zeni, 21 Dec 2026). */
+const SEV_COLOR: Record<string, string> = { Critical: 'var(--vm-p0,var(--sev-critical,#D92D20))', High: 'var(--vm-p2,var(--sev-high,#EA580C))', Medium: 'var(--vm-p3,var(--sev-medium,#EAB308))', Low: 'var(--vm-p4,var(--sev-low,#16A34A))' };
 const ORDER = ['Critical', 'High', 'Medium', 'Low'];
 const cap = (s: string) => s[0].toUpperCase() + s.slice(1);
 const Sev = ({ s }: { s?: string | null }) => (s && SEV_COLOR[s] ? <SeverityShield label={s} color={SEV_COLOR[s]} /> : <span className={muted}>Not rated</span>);
@@ -51,9 +52,9 @@ const OpenId = ({ id, onClick }: { id?: string | null; onClick: () => void }) =>
 /* ── Affected: the applications and endpoints that carry it ───────────────── */
 const endpointsOf = (rows: Where[]): BomAgent[] => [...new Map(rows.filter((r) => r.product.agent).map((r) => [r.product.agent!.id, r.product.agent!])).values()];
 
-function Affected({ rows, pathOf, pathLabel }: { rows: Where[]; pathLabel: string; pathOf: (w: Where) => string | null }) {
+export function Affected({ rows, pathOf, pathLabel, start = 'apps' }: { rows: Where[]; pathLabel: string; pathOf: (w: Where) => string | null; /** the view it opens on */ start?: 'apps' | 'eps' }) {
   const links = useBomLinks();
-  const [view, setView] = useState<'apps' | 'eps'>('apps');
+  const [view, setView] = useState<'apps' | 'eps'>(start);
   const [q, setQ] = useState('');
   const [f, setF] = useState<FilterValue>({});
   const eps = endpointsOf(rows);

@@ -6,6 +6,7 @@ import { ArrowRight, ChevronDown, ExternalLink } from 'lucide-react';
 import { AI_KIND_LABEL, cryptoLocation } from './bomStore';
 import type { BomType, DiffEntry } from './bomStore';
 import { body, Dash, muted } from './BomUi';
+import { th as TH } from '../vm/VmShared';
 import { CountTile } from './RefId';
 
 type Col = { label: string; w?: string; cell: (e: DiffEntry) => ReactNode };
@@ -86,8 +87,9 @@ export function BomCompareList({ type, rows, onOpenCve }: { type: BomType; rows:
   return (
     <table className="w-full table-fixed">
       <colgroup>{cols.map((c) => <col key={c.label} className={c.w} />)}<col className="w-[44px]" /></colgroup>
-      <thead className="border-b border-[color:var(--detail-border,#e5e7eb)]">
-        <tr>{cols.map((c) => <th key={c.label} className={`whitespace-nowrap px-3 py-2 text-left text-[12px] font-semibold tracking-wider ${body}`}>{c.label}</th>)}<th /></tr>
+      {/* The listing grid (Zeni, 21 Dec 2026): end to end, the listing header and row colours; the first column sits on the 20px page edge. */}
+      <thead data-grid-head="" className="border-b border-[color:var(--detail-border-soft,#E5E7EB)]">
+        <tr>{cols.map((c, ci) => <th key={c.label} className={`${TH} uppercase ${ci === 0 ? 'pl-5' : ''}`}>{c.label}</th>)}<th /></tr>
       </thead>
       <tbody>
         {rows.map((e, i) => {
@@ -95,12 +97,12 @@ export function BomCompareList({ type, rows, onOpenCve }: { type: BomType; rows:
           const opens = facts.length > 0 || cves.length > 0, on = open.has(i);
           return (
             <Fragment key={`${e.name}@${e.version}#${i}`}>
-              <tr onClick={opens ? () => toggle(i) : undefined} className={`text-[13px] ${body} ${on ? '' : 'border-b border-[color:var(--detail-border-soft,#EEF2F6)]'} ${opens ? 'cursor-pointer transition-colors hover:bg-[color:var(--grid-row-hover,#FBFCFD)]' : ''}`}>
-                {cols.map((c) => <td key={c.label} className="px-3 py-2.5">{c.cell(e)}</td>)}
-                <td className="pr-3 text-right">{opens && <button type="button" aria-expanded={on} aria-label={`${on ? 'Hide' : 'Show'} details of ${e.name}`} onClick={(ev) => { ev.stopPropagation(); toggle(i); }} className={`inline-flex size-6 items-center justify-center rounded hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)] ${muted}`}><ChevronDown size={14} className={`transition-transform ${on ? 'rotate-180' : ''}`} /></button>}</td>
+              <tr onClick={opens ? () => toggle(i) : undefined} className={`text-[13px] ${body} ${on ? '' : 'border-b border-[color:var(--detail-border-soft,#E5E7EB)]'} ${opens ? 'cursor-pointer transition-colors hover:bg-[color:var(--grid-row-hover,#FBFCFD)]' : 'hover:bg-[color:var(--grid-row-hover,#FBFCFD)]'}`}>
+                {cols.map((c, ci) => <td key={c.label} className={`px-4 py-3 ${ci === 0 ? 'pl-5' : ''}`}>{c.cell(e)}</td>)}
+                <td className="pr-5 text-right">{opens && <button type="button" aria-expanded={on} aria-label={`${on ? 'Hide' : 'Show'} details of ${e.name}`} onClick={(ev) => { ev.stopPropagation(); toggle(i); }} className={`inline-flex size-6 items-center justify-center rounded hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)] ${muted}`}><ChevronDown size={14} className={`transition-transform ${on ? 'rotate-180' : ''}`} /></button>}</td>
               </tr>
               {on && (
-                <tr className="border-b border-[color:var(--detail-border-soft,#EEF2F6)]"><td colSpan={cols.length + 1} className="px-3 pb-3.5">
+                <tr className="border-b border-[color:var(--detail-border-soft,#E5E7EB)]"><td colSpan={cols.length + 1} className="px-5 pb-3.5">
                   <dl className="flex flex-wrap gap-x-8 gap-y-2 text-[13px]">
                     {facts.map(([k, v]) => <div key={k} className="flex min-w-0 gap-2"><dt className={`flex-shrink-0 ${muted}`}>{k}</dt><dd className={`break-all ${body}`}>{v}</dd></div>)}
                   </dl>

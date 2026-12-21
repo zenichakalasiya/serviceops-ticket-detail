@@ -1663,3 +1663,12 @@ html[data-palette='mono'][data-variant='final'][data-theme='dark-theme'] {
   --guide-card: #0b1627;     /* the nav / panel step */
   --guide-card-line: #1d2a3e;
 }
+
+/* BOM › Applications, the Ingest source chip (Zeni, 21 Dec 2026): one step darker in Light (purple-100, was purple-50),
+   one step lighter in Dark (purple-500 at 20%, was 12%). */
+html[data-skin='shad'] { --bom-ingest-bg: var(--tw-purple-100, #f3e8ff); }
+html[data-skin='shad'][data-theme='dark-theme'] { --bom-ingest-bg: #ad46ff33; }
+/* BOM versions, R2: the current version's slight tint (Zeni, 21 Dec 2026). Dark needs its own — the shared surface
+   colour there is the page colour, so the tint vanished. */
+html[data-skin='shad'] { --bom-current-bg: var(--tw-slate-50, #f8fafc); }
+html[data-skin='shad'][data-theme='dark-theme'] { --bom-current-bg: var(--tw-zinc-900, #18181b); }
