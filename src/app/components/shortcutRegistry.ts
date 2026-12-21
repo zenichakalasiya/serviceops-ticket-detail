@@ -101,7 +101,7 @@ const MODULES: ShortcutModule[] = [
   { id: 'contracts', name: 'Contracts', area: 'Assets', groups: [] },
   { id: 'purchases', name: 'Purchases', area: 'Assets', groups: [] },
   { id: 'cmdb', name: 'CMDB', area: 'Configuration', groups: [] },
-  { id: 'bom', name: 'BOM Inventory', area: 'Configuration', groups: [] },
+  { id: 'bom-applications', name: 'BOM Applications', area: 'Configuration', groups: [] },
   { id: 'patches', name: 'Patches', area: 'Patch & vulnerability', groups: [] },
   { id: 'patch-deployments', name: 'Patch Deployments', area: 'Patch & vulnerability', groups: [] },
   { id: 'endpoints', name: 'Endpoints', area: 'Patch & vulnerability', groups: [] },

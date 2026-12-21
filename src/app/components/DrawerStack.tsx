@@ -36,7 +36,7 @@ import { ProjectStackDrawer } from './lazyDrawers';
 import { mockProjects } from './ProjectsListPage';
 import { CompliancePolicyDrawer } from './lazyDrawers';
 import { ComplianceEndpointDrawer } from './lazyDrawers';
-import { VmCveDrawer, VmEndpointDrawer } from './lazyDrawers';
+import { VmCveDrawer, BomAiDrawer, BomApplicationDrawer, BomSoftwareDrawer, BomVulnerabilityDrawer, VmEndpointDrawer } from './lazyDrawers';
 import { ComplianceBenchmarkDrawer } from './lazyDrawers';
 
 export type StackModule =
@@ -45,6 +45,7 @@ export type StackModule =
   | 'software-licenses' | 'contracts' | 'purchases' | 'cmdb' | 'patches' | 'patch-deployments' | 'endpoints' | 'vulnerabilities' | 'detected-cves' | 'package-deployments' | 'registry-deployments' | 'knowledge' | 'tasks' | 'report' | 'projects' | 'compliance-policies' | 'compliance-endpoints' | 'compliance-benchmarks'
   /* Vulnerability (New) — its three detail pages. */
   | 'vm-endpoints' | 'vm-cves' | 'vm-vulnerabilities'
+  | 'bom-applications' | 'bom-software' | 'bom-ai' | 'bom-vulnerabilities'
   /* Not a module of its own — an approval opens the record it points at, through
      the approvals' own detail page (`ApprovalDrawer`) so it can diverge. */
   | 'approval';
@@ -191,11 +192,8 @@ export function DrawerStackProvider({ children, activePage }: { children: ReactN
   };
   const stackTabs = stack.map((s) => ({
     id: s.id,
-    // A record opened from BOM is addressed by its CI id, so the tab agrees with the header and
-    // with the listing it was opened from. Selection and closing still key off the real id.
-    displayId: s.data?.bomMode ? s.id.replace(/^EP-/, 'CI-')
-      // An endpoint opened within a policy ("EP-512@CA-101") reads as the pair.
-      : s.module === 'compliance-endpoints' && s.id.includes('@') ? s.id.replace('@', ' · ') : undefined,
+    // An endpoint opened within a policy ("EP-512@CA-101") reads as the pair.
+    displayId: s.module === 'compliance-endpoints' && s.id.includes('@') ? s.id.replace('@', ' · ') : undefined,
     subject: s.subject,
     // Reports have no user-facing id, so the tab chrome hides the internal one (ronak-patel's design).
     noIdPill: s.module === 'report' || undefined,
@@ -252,6 +250,10 @@ export function DrawerStackProvider({ children, activePage }: { children: ReactN
       // Vulnerability (New): each page reads its record from the module's data by id.
       case 'vm-endpoints': drawer = <VmEndpointDrawer activeAssetId={active.id} {...shared} />; break;
       case 'vm-cves': drawer = <VmCveDrawer activeAssetId={active.id} {...shared} />; break;
+      case 'bom-applications': drawer = <BomApplicationDrawer activeAssetId={active.id} {...shared} />; break;
+      case 'bom-software': drawer = <BomSoftwareDrawer activeAssetId={active.id} {...shared} />; break;
+      case 'bom-ai': drawer = <BomAiDrawer activeAssetId={active.id} {...shared} />; break;
+      case 'bom-vulnerabilities': drawer = <BomVulnerabilityDrawer activeAssetId={active.id} {...shared} />; break;
       /* The new module's patches open the product's own Vulnerability page (record = fixToPatchShape). */
       case 'vm-vulnerabilities': drawer = <VulnerabilityDrawer openAssets={[active.data]} activeAssetId={active.id} {...shared} />; break;
       case 'compliance-endpoints': drawer = <ComplianceEndpointDrawer activeAssetId={active.id} data={active.data} {...shared} />; break;

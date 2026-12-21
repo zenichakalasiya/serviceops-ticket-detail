@@ -28,6 +28,8 @@ import { ApprovalPill } from './ApprovalPill';
 import { VM_CVE_FILTER_ATTRS, VM_ENDPOINT_FILTER_ATTRS, VM_FIX_FILTER_ATTRS, VM_EXC_FILTER_ATTRS, VM_PRIO_OPTIONS } from './vm/vmFilterAttrs';
 import { useVmEpColUi } from './vm/vmCveUi';
 import { POLICY_FILTER_ATTRS, POLICY_RESULT_OPTIONS, POLICY_STATUS_OPTIONS, POSTURE_OPTIONS, SCAN_STATUS_OPTIONS, VIZ_BENCHMARK_FILTER_ATTRS, VIZ_RESOURCE_FILTER_ATTRS, VIZ_RULE_FILTER_ATTRS } from './complianceFilterAttrs';
+import { BOM_AI_FILTER_ATTRS, BOM_APP_FILTER_ATTRS, BOM_SEVERITY_OPTIONS, BOM_SOFT_FILTER_ATTRS, BOM_STATUS_OPTIONS, BOM_VULN_FILTER_ATTRS } from './bom/bomFilterAttrs';
+import { CountTile, RefId } from './bom/RefId';
 import { MoreCell } from './ComplianceShared';
 import { APT_FILTER_ATTRS } from './automaticPatchTests';
 import { fmtGridDate, fmtGridDateTime } from './dateFormat';
@@ -1661,7 +1663,7 @@ interface TicketTableProps {
       'asset' renders the Hardware Assets columns (Asset Type · Status · Host Name ·
       IP · Used By · Managed By Group · Managed By · Serial). Each module gets its
       own storage key, so request column prefs stay intact. */
-  moduleCols?: 'change' | 'release' | 'asset' | 'software' | 'meter' | 'cmdb' | 'knowledge' | 'report' | 'task' | 'team' | 'project' | 'vuln' | 'cve' | 'endpoint' | 'patch' | 'patch-deployment' | 'package-deployment' | 'registry-deployment' | 'compliance-policy' | 'cviz-benchmark' | 'cviz-rule' | 'cviz-resource' | 'vm-endpoint' | 'vm-cve' | 'vm-fix' | 'vm-fix2' | 'vm-manual' | 'vm-exception' | 'apt' | 'apd' | 'nonit' | 'consumable' | 'license' | 'contract' | 'purchase' | 'approval' | 'gallery';
+  moduleCols?: 'bom-app' | 'bom-soft' | 'bom-ai' | 'bom-vuln' | 'change' | 'release' | 'asset' | 'software' | 'meter' | 'cmdb' | 'knowledge' | 'report' | 'task' | 'team' | 'project' | 'vuln' | 'cve' | 'endpoint' | 'patch' | 'patch-deployment' | 'package-deployment' | 'registry-deployment' | 'compliance-policy' | 'cviz-benchmark' | 'cviz-rule' | 'cviz-resource' | 'vm-endpoint' | 'vm-cve' | 'vm-fix' | 'vm-fix2' | 'vm-manual' | 'vm-exception' | 'apt' | 'apd' | 'nonit' | 'consumable' | 'license' | 'contract' | 'purchase' | 'approval' | 'gallery';
   /** Per-row actions — the Approvals grid's decisions, and the Reports grid's Action
       column. The module decides what each one does. */
   onRowAction?: (ticket: Ticket, action: RowAction) => void;
@@ -2163,6 +2165,38 @@ export function TicketTable({
         { key: 'x_cpResult', label: 'Compliance Result', w: 170 },
         { key: 'x_office', label: 'Remote Office', w: 160 },
     ],
+    /* BOM › Software Components · AI Components · Vulnerabilities. */
+    'bom-soft': [
+        { key: 'id', label: 'ID', w: 130 }, { key: 'subject', label: 'Component', flex: true, w: 230, maxW: 320 }, { key: 'x_bomVersion', label: 'Version', w: 120 }, { key: 'x_ecosystem', label: 'Ecosystem', w: 120 },
+        { key: 'x_purl', label: 'PURL', w: 280 }, { key: 'x_bomApps', label: 'Applications', w: 130 }, { key: 'x_bomVulns', label: 'Vulnerabilities', w: 150 }, { key: 'x_bomCrit', label: 'Criticality', w: 130 },
+        { key: 'x_fixVersion', label: 'Fix Version', w: 130 }, { key: 'x_license', label: 'License', w: 200 },
+    ],
+    'bom-ai': [
+        { key: 'id', label: 'ID', w: 120 }, { key: 'subject', label: 'Component', flex: true, w: 280, maxW: 380 }, { key: 'x_aiKind', label: 'Component Type', w: 160 }, { key: 'x_aiModel', label: 'Model ID / Version', w: 250 },
+        { key: 'x_aiProvider', label: 'Provider', w: 170 }, { key: 'x_bomApps', label: 'Applications', w: 130 }, { key: 'x_bomEps', label: 'Endpoints', w: 120 }, { key: 'x_bomFindings', label: 'Vulnerabilities', w: 160 },
+    ],
+    'bom-vuln': [
+        { key: 'id', label: 'ID', w: 180 }, { key: 'subject', label: 'Description', flex: true, w: 340, maxW: 460 }, { key: 'x_severity', label: 'Severity', w: 120 }, { key: 'x_cwe', label: 'CWE ID', w: 110 },
+        { key: 'x_bomComps', label: 'Components', w: 220 }, { key: 'x_bomApps', label: 'Applications', w: 130 }, { key: 'x_bomEps', label: 'Impacted Endpoints', w: 180 }, { key: 'x_bomPatch', label: 'Patch Availability', w: 170 },
+        { key: 'x_bomCvss', label: 'CVSS 3.1 Score', w: 150 }, { key: 'x_bomExploit', label: 'Exploit Status', w: 140 }, { key: 'x_bomPublished', label: 'Published Date', w: 150 },
+    ],
+    /* BOM › Applications. */
+    'bom-app': [
+        { key: 'id', label: 'ID', w: 100 },
+        { key: 'subject', label: 'Application', flex: true, w: 230, maxW: 320 },
+        { key: 'x_bomSource', label: 'BOM Source', w: 130 },
+        { key: 'x_scanPath', label: 'Scan Path', w: 230 },
+        { key: 'x_bomEndpoint', label: 'Endpoint', w: 140 },
+        { key: 'x_bomCi', label: 'CI', w: 130 },
+        { key: 'x_manufacturer', label: 'Manufacturer', w: 170 },
+        { key: 'x_bomStatus', label: 'BOM Status', w: 130 },
+        { key: 'x_bomComponents', label: 'Software Components', w: 180 },
+        { key: 'x_bomVulns', label: 'Vulnerable Components', w: 190 },
+        { key: 'x_bomCrypto', label: 'Crypto Assets', w: 130 },
+        { key: 'x_bomAi', label: 'AI Components', w: 140 },
+        { key: 'x_createdAt', label: 'Created Date', w: 180 },
+        { key: 'x_updatedAt', label: 'Last Updated Date', w: 180 },
+    ],
     /* Vulnerability (New) — the reference build's three lists, column for column. */
     'vm-endpoint': [
         { key: 'id', label: 'ID', w: 90 },
@@ -2464,7 +2498,7 @@ export function TicketTable({
      the request extras. */
   /* Vulnerability (New) › Detected CVEs: the Impacted Endpoints look (E1 | E2 | E3) re-renders the grid when picked. */
   const vmEpColUi = useVmEpColUi();
-  const MODULE_ATTRS = moduleCols === 'asset' ? HARDWARE_FILTER_ATTRS : moduleCols === 'software' ? SOFTWARE_FILTER_ATTRS : moduleCols === 'nonit' ? NONIT_FILTER_ATTRS : moduleCols === 'consumable' ? CONSUMABLE_FILTER_ATTRS : moduleCols === 'license' ? LICENSE_FILTER_ATTRS : moduleCols === 'contract' ? CONTRACT_FILTER_ATTRS : moduleCols === 'purchase' ? PURCHASE_FILTER_ATTRS : moduleCols === 'meter' ? METER_FILTER_ATTRS : moduleCols === 'cmdb' ? CMDB_FILTER_ATTRS : moduleCols === 'knowledge' ? KNOWLEDGE_FILTER_ATTRS : moduleCols === 'report' ? REPORT_FILTER_ATTRS : moduleCols === 'task' ? TASK_FILTER_ATTRS : moduleCols === 'team' ? TEAM_FILTER_ATTRS : moduleCols === 'project' ? PROJECT_FILTER_ATTRS : moduleCols === 'vuln' ? VULN_FILTER_ATTRS : moduleCols === 'cve' ? CVE_FILTER_ATTRS : moduleCols === 'endpoint' ? ENDPOINT_FILTER_ATTRS : moduleCols === 'patch' ? PATCH_FILTER_ATTRS : moduleCols === 'patch-deployment' ? PATCH_DEPLOY_FILTER_ATTRS : moduleCols === 'package-deployment' ? PACKAGE_DEPLOY_FILTER_ATTRS : moduleCols === 'registry-deployment' ? REGISTRY_DEPLOY_FILTER_ATTRS : moduleCols === 'compliance-policy' ? POLICY_FILTER_ATTRS : moduleCols === 'cviz-benchmark' ? VIZ_BENCHMARK_FILTER_ATTRS : moduleCols === 'cviz-rule' ? VIZ_RULE_FILTER_ATTRS : moduleCols === 'cviz-resource' ? VIZ_RESOURCE_FILTER_ATTRS : moduleCols === 'apt' ? APT_FILTER_ATTRS : moduleCols === 'vm-endpoint' ? VM_ENDPOINT_FILTER_ATTRS : moduleCols === 'vm-cve' ? VM_CVE_FILTER_ATTRS : (moduleCols === 'vm-fix' || moduleCols === 'vm-fix2' || moduleCols === 'vm-manual') ? VM_FIX_FILTER_ATTRS : moduleCols === 'vm-exception' ? VM_EXC_FILTER_ATTRS : null;
+  const MODULE_ATTRS = moduleCols === 'asset' ? HARDWARE_FILTER_ATTRS : moduleCols === 'software' ? SOFTWARE_FILTER_ATTRS : moduleCols === 'nonit' ? NONIT_FILTER_ATTRS : moduleCols === 'consumable' ? CONSUMABLE_FILTER_ATTRS : moduleCols === 'license' ? LICENSE_FILTER_ATTRS : moduleCols === 'contract' ? CONTRACT_FILTER_ATTRS : moduleCols === 'purchase' ? PURCHASE_FILTER_ATTRS : moduleCols === 'meter' ? METER_FILTER_ATTRS : moduleCols === 'cmdb' ? CMDB_FILTER_ATTRS : moduleCols === 'knowledge' ? KNOWLEDGE_FILTER_ATTRS : moduleCols === 'report' ? REPORT_FILTER_ATTRS : moduleCols === 'task' ? TASK_FILTER_ATTRS : moduleCols === 'team' ? TEAM_FILTER_ATTRS : moduleCols === 'project' ? PROJECT_FILTER_ATTRS : moduleCols === 'vuln' ? VULN_FILTER_ATTRS : moduleCols === 'cve' ? CVE_FILTER_ATTRS : moduleCols === 'endpoint' ? ENDPOINT_FILTER_ATTRS : moduleCols === 'patch' ? PATCH_FILTER_ATTRS : moduleCols === 'patch-deployment' ? PATCH_DEPLOY_FILTER_ATTRS : moduleCols === 'package-deployment' ? PACKAGE_DEPLOY_FILTER_ATTRS : moduleCols === 'registry-deployment' ? REGISTRY_DEPLOY_FILTER_ATTRS : moduleCols === 'compliance-policy' ? POLICY_FILTER_ATTRS : moduleCols === 'cviz-benchmark' ? VIZ_BENCHMARK_FILTER_ATTRS : moduleCols === 'cviz-rule' ? VIZ_RULE_FILTER_ATTRS : moduleCols === 'bom-app' ? BOM_APP_FILTER_ATTRS : moduleCols === 'bom-soft' ? BOM_SOFT_FILTER_ATTRS : moduleCols === 'bom-ai' ? BOM_AI_FILTER_ATTRS : moduleCols === 'bom-vuln' ? BOM_VULN_FILTER_ATTRS : moduleCols === 'cviz-resource' ? VIZ_RESOURCE_FILTER_ATTRS : moduleCols === 'apt' ? APT_FILTER_ATTRS : moduleCols === 'vm-endpoint' ? VM_ENDPOINT_FILTER_ATTRS : moduleCols === 'vm-cve' ? VM_CVE_FILTER_ATTRS : (moduleCols === 'vm-fix' || moduleCols === 'vm-fix2' || moduleCols === 'vm-manual') ? VM_FIX_FILTER_ATTRS : moduleCols === 'vm-exception' ? VM_EXC_FILTER_ATTRS : null;
   /* Managed By Group's menu, where the module's catalogue names its own teams. */
   const moduleGroupOptions: CellOption[] | null =
     MODULE_ATTRS?.find((a) => a.key === 'managedByGroup')?.options?.map((o) => ({ label: o.label })) ?? null;
@@ -3154,6 +3188,27 @@ export function TicketTable({
         );
       }
       return <td className="overflow-hidden px-4 py-3 whitespace-nowrap">{cell}</td>;
+    }
+    if (String(moduleCols ?? '').startsWith('bom-') && key.startsWith('x_') && !DATE_TIME_COLS.has(key)) {
+      const t = ticket as any, v = t[key];
+      const td = (c: React.ReactNode) => <td className="overflow-hidden px-4 py-3 whitespace-nowrap">{c}</td>;
+      if (v === null || v === undefined || v === '' || (v === 0 && key !== 'x_bomVulns' && key !== 'x_bomEps')) return td(<span className="text-[12px] text-[color:var(--input-placeholder-color,#B6C0CC)]">—</span>);
+      if (key === 'x_bomEndpoint' || key === 'x_bomCi') {
+        const ep = key === 'x_bomEndpoint';
+        return td(
+          <RefId id={v} name={ep ? t.x_bomHost : t.x_bomCiName} online={ep ? t.x_bomOnline : undefined} onOpen={() => (ep ? t.x_openEndpoint : t.x_openCi)?.()} />);
+      }
+      if (key === 'x_bomStatus') return td(<StatusPill label={v} color={BOM_STATUS_OPTIONS.find((o) => o.label === v)?.color ?? '#94A3B8'} />);
+      if (key === 'x_bomVulns') return td(<CountTile n={v} />);
+      if (key === 'x_bomCrit' || key === 'x_severity') return td(<SeverityShield label={v} color={BOM_SEVERITY_OPTIONS.find((o) => o.label === v)?.color ?? '#94A3B8'} />);
+      if (key === 'x_bomFindings') return td(<span className="inline-flex items-center gap-2"><CountTile n={v} /><span className="text-[12px] text-[color:var(--detail-text-secondary,#4A5568)]">{t.x_bomWorst}</span></span>);
+      if (key === 'x_bomCvss') return td(<span className="text-[12px] font-semibold tabular-nums" style={{ color: v >= 9 ? 'var(--sev-critical,#DC2626)' : v >= 7 ? 'var(--sev-high,#EA580C)' : v >= 4 ? 'var(--sev-medium,#CA8A04)' : 'var(--sev-low,#64748B)' }}>{Number(v).toFixed(1)}</span>);
+      if (key === 'x_bomPublished') return td(<span className="text-[12px] text-[color:var(--detail-text,#364658)]">{(v as Date).toLocaleDateString('en-US', { month: 'short', day: '2-digit', year: 'numeric' })}</span>);
+      if (key === 'x_bomExploit' && v === 'Yes') return td(<span className="rounded-sm bg-[color:var(--detail-tag-danger-bg,#FEF3F2)] px-1.5 py-0.5 text-[12px] font-medium text-[color:var(--detail-tag-danger-text,#B42318)]">Yes</span>);
+      if (key === 'x_license' && t.x_licFlag === 'Yes') return td(<span title="Copyleft or dual-licensed: worth a legal review" className="inline-block max-w-full truncate rounded-sm bg-[color:var(--detail-tag-warning-bg,#FEF7E6)] px-1.5 py-0.5 align-middle text-[12px] font-medium text-[color:var(--detail-tag-warning-text,#B54708)]">{v}</span>);
+      if (key === 'x_bomComps') { const l = String(v).split('|'); return td(<span className="flex min-w-0 items-center gap-1.5 text-[12px] text-[color:var(--detail-text,#364658)]"><span className="truncate" title={l[0]}>{l[0]}</span>{l.length > 1 && <span title={l.slice(1).join('\n')} className="flex-shrink-0 rounded bg-[color:var(--detail-segment-active-bg,#EEF2F6)] px-1 text-[11px] font-medium text-[color:var(--detail-text-secondary,#64748B)]">+{l.length - 1}</span>}</span>); }
+      const s = typeof v === 'number' ? v.toLocaleString() : String(v);
+      return td(<span className="block truncate text-[12px] tabular-nums text-[color:var(--detail-text,#364658)]" title={s}>{s}</span>);
     }
     /* Compliance counts that open the record (Zeni, 18 Nov 2026): a link look on hover and an INSTANT
        tooltip; a click opens the record (the same handler as its ID), on the tab that lists

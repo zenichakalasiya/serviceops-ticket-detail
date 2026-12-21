@@ -52,7 +52,11 @@ const VmVulnerabilitiesPage = page(() => import('./components/vm/VmListingPages'
 const VmExceptionsPage = page(() => import('./components/vm/VmExceptionsPage'), 'VmExceptionsPage');
 const VulnerabilitiesListingPage = page(() => import('./components/VulnerabilitiesListingPage'), 'VulnerabilitiesListingPage');
 const DetectedCvesListingPage = page(() => import('./components/DetectedCvesListingPage'), 'DetectedCvesListingPage');
-const BomInventoryListPage = page(() => import('./components/BomInventoryListPage'), 'BomInventoryListPage');
+const BomDashboardPage = page(() => import('./components/bom/BomDashboardPage'), 'BomDashboardPage');
+const BomSoftwarePage = page(() => import('./components/bom/BomListingPages'), 'BomSoftwarePage');
+const BomAiPage = page(() => import('./components/bom/BomListingPages'), 'BomAiPage');
+const BomVulnerabilitiesPage = page(() => import('./components/bom/BomListingPages'), 'BomVulnerabilitiesPage');
+const BomApplicationsPage = page(() => import('./components/bom/BomApplicationsPage'), 'BomApplicationsPage');
 const AdminPage = page(() => import('./components/AdminPage'), 'AdminPage');
 const RequesterPortalPage = page(() => import('./components/RequesterPortalPage'), 'RequesterPortalPage');
 const DashboardPage = page(() => import('./components/dashboard/DashboardPage'), 'DashboardPage');
@@ -180,7 +184,11 @@ export default function App() {
       {activePage === 'vm-exceptions' && <VmExceptionsPage onNavigate={navigate} />}
       {activePage === 'detected-cves' && <DetectedCvesListingPage onNavigate={navigate} />}
       {activePage === 'portal' && <RequesterPortalPage onBack={() => window.history.length > 1 ? window.history.back() : navigate('request')} />}
-      {activePage === 'bom' && <BomInventoryListPage onNavigate={navigate} />}
+      {activePage === 'bom-dashboard' && <BomDashboardPage onNavigate={navigate} />}
+      {activePage === 'bom-software' && <BomSoftwarePage onNavigate={navigate} />}
+      {activePage === 'bom-ai' && <BomAiPage onNavigate={navigate} />}
+      {activePage === 'bom-vulnerabilities' && <BomVulnerabilitiesPage onNavigate={navigate} />}
+      {activePage === 'bom-applications' && <BomApplicationsPage onNavigate={navigate} />}
       {activePage === 'dashboard' && <DashboardPage onNavigate={navigate} dashboardId={route.dashboard} />}
       {activePage === 'dashboards' && <ManageDashboardsPage onNavigate={navigate} />}
       {activePage === 'admin' && (

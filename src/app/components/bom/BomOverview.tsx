@@ -1,0 +1,255 @@
+/* BOM — an application's Overview tab. Three layouts are up for review (tfTweaks `bomov`, the V1 | V2 | V3 switch at the
+ * right of the tab row). Same facts in each; what changes is how much of them is on screen at once:
+ *   V1 Even      KPI cards without icons, then four cards of the same width and the same number of rows
+ *   V2 Open      one KPI strip, then the same four lists with no boxes round them
+ *   V3 Act first one list of what needs attention, licences as a single line */
+import { useMemo, useState } from 'react';
+import type { ReactNode } from 'react';
+import { CheckCircle2, ChevronRight, ScanLine } from 'lucide-react';
+import { Card, ViewPills } from '../vm/VmShared';
+import { aiComponents, aiModels, bomTypesOf, bomVersions, cryptoRows, endpointCode, inventoryAt, licenseNeedsReview, sbomRows, scopeKey, severityOf, versionStats } from './bomStore';
+import type { BomApp, BomType } from './bomStore';
+import { body, linkBtn, muted, ToneTag } from './BomUi';
+import type { Tone } from './BomUi';
+import { CountTile } from './RefId';
+
+const ROWS = 5;
+const RANK: Record<string, number> = { Critical: 0, High: 1, Medium: 2, Low: 3 };
+const SEV_TONE: Record<string, Tone> = { Critical: 'danger', High: 'danger', Medium: 'warning', Low: 'neutral' };
+const RED = 'var(--detail-tag-danger-text,#DC2626)';
+const daysTo = (d: string) => Math.round((Date.parse(d) - Date.now()) / 864e5);
+
+/** What the Overview shows, from the application's current versions. null = nothing scanned yet. */
+function factsOf(app: BomApp) {
+  if (app.scanState === 'Queued') return null;
+  const key = scopeKey(app);
+  const types = bomTypesOf(app);
+  const has = (t: BomType) => types.includes(t);
+  const versions = has('SBOM') ? bomVersions(app.id, key, 'SBOM') : [];
+  const current = versions.find((v) => v.state === 'Current') ?? versions[0];
+  const present = current ? inventoryAt(app.id, key, 'SBOM', current.v) : [];
+  const detail = has('SBOM') ? sbomRows(app.id, key) : [];
+  const byBuild = new Map(detail.map((r) => [`${r.name}@${r.version}`, r]));
+  const byName = new Map(detail.map((r) => [r.name, r]));
+  const vulnerable = present.map((p) => ({ name: p.name, version: p.version, cves: byBuild.get(`${p.name}@${p.version}`)?.cves ?? [] })).filter((p) => p.cves.length)
+    .map((p) => ({ ...p, worst: p.cves.map(severityOf).filter(Boolean).sort((x, y) => RANK[x!] - RANK[y!])[0] ?? null }))
+    .sort((x, y) => (x.worst ? RANK[x.worst] : 9) - (y.worst ? RANK[y.worst] : 9) || y.cves.length - x.cves.length || x.name.localeCompare(y.name));
+  const tally = new Map<string, number>();
+  present.forEach((p) => { const l = p.license ?? byName.get(p.name)?.license ?? 'Unknown'; tally.set(l, (tally.get(l) ?? 0) + 1); });
+  const licences = [...tally].map(([name, n]) => ({ name, n, review: licenseNeedsReview(name) })).sort((x, y) => y.n - x.n);
+  const assets = has('CBOM') ? cryptoRows(app.id, key) : [];
+  /* Exposed secrets first, then certificates by how soon they expire. */
+  const crypto = [
+    ...assets.filter((c) => ['Secret', 'Token', 'Private key'].includes(c.primitive)).map((c) => ({ name: c.name, type: c.primitive, rank: -1e9, status: 'Secret found', tone: 'danger' as Tone })),
+    ...[...new Map(assets.filter((c) => c.expiry).map((c) => [c.name, c])).values()].map((c) => { const d = daysTo(c.expiry!); return { name: c.name, type: 'Certificate', rank: d, status: d < 0 ? `Expired ${-d}d ago` : `${d}d left`, tone: (d < 0 ? 'danger' : d <= 30 ? 'warning' : 'neutral') as Tone }; }),
+  ].sort((x, y) => x.rank - y.rank);
+  const models = (has('AI BOM') ? aiModels(app.id, key) : []).map((m) => ({ ...m, shutdown: m.eol, eol: m.eol ? daysTo(m.eol) : null })).sort((x, y) => (x.eol ?? Infinity) - (y.eol ?? Infinity));
+  return { has, stats: current ? versionStats(app.id, key, 'SBOM', current.v) : null, vulnerable, licences, crypto, cryptoCount: assets.length, models, aiCount: has('AI BOM') ? aiComponents(app.id, key).length : 0 };
+}
+type Facts = NonNullable<ReturnType<typeof factsOf>>;
+
+export function OverviewSwitch() { return null; } // the V1 | V2 | V3 review switch lives with the Theme Final looks
+
+/* ── one row: a name, a quiet second part, and what to know about it ──────── */
+interface Line { key: string; name: string; sub?: string; right: ReactNode }
+interface Section { id: string; title: string; tab: string; link?: string; total: number; lines: Line[]; clean: string }
+
+const lifecycle = (m: Facts['models'][number]) => (m.eol === null ? null : m.eol < 0 ? `Shut down ${-m.eol}d ago` : `Shuts down in ${m.eol}d`);
+
+function sectionsOf(app: BomApp, f: Facts): Section[] {
+  const out: Section[] = [];
+  if (f.stats) {
+    const noLicences = f.licences.every((l) => l.name === 'Unknown' || l.name === 'Not declared');
+    out.push({
+      id: 'vuln', title: 'Vulnerable components', tab: 'sbom', link: 'Open SBOM', total: f.vulnerable.length, clean: 'No component in the current SBOM carries a known CVE.',
+      lines: f.vulnerable.map((c) => ({ key: `${c.name}@${c.version}`, name: c.name, sub: c.version, right: <>{c.worst ? <ToneTag tone={SEV_TONE[c.worst]}>{c.worst}</ToneTag> : <span className={muted}>Not rated</span>}<span className={`w-[52px] whitespace-nowrap text-right tabular-nums ${muted}`} title={c.cves.join(', ')}>{c.cves.length} CVE{c.cves.length === 1 ? '' : 's'}</span></> })),
+    });
+    out.push({
+      id: 'lic', title: 'Licences', tab: 'sbom', total: noLicences ? 0 : f.licences.length, clean: 'No licence data in this SBOM.',
+      lines: noLicences ? [] : f.licences.map((l) => ({ key: l.name, name: l.name, right: <>{l.review && <ToneTag tone="warning">Needs review</ToneTag>}<span className={`w-[40px] text-right tabular-nums ${body}`}>{l.n}</span></> })),
+    });
+  }
+  if (app.agent || f.has('CBOM')) out.push({
+    id: 'crypto', title: 'Crypto assets', tab: 'cbom', link: 'Open CBOM', total: f.crypto.length, clean: f.cryptoCount ? 'No certificates or secrets in this CBOM.' : 'The scan found no cryptographic assets.',
+    lines: f.crypto.map((c, i) => ({ key: `${c.name}${i}`, name: c.name, sub: c.type, right: <ToneTag tone={c.tone}>{c.status}</ToneTag> })),
+  });
+  if (app.agent || f.has('AI BOM')) out.push({
+    id: 'ai', title: 'AI models', tab: 'aibom', link: f.models.length ? 'Open AI BOM' : undefined, total: f.models.length, clean: 'No AI models found in this scan.',
+    lines: f.models.map((m) => ({ key: m.name, name: m.name, sub: `${m.provider} · ${m.source === 'Hosted API' ? 'Hosted API' : 'Local'}`, right: m.eol === null ? null : <span title={`Shutdown date ${m.shutdown}`}><ToneTag tone={m.eol < 0 ? 'danger' : 'warning'}>{lifecycle(m)}</ToneTag></span> })),
+  });
+  return out;
+}
+
+function Lines({ lines, inset }: { lines: Line[]; inset: boolean }) {
+  return (
+    <ul data-bom-lines="" className="divide-y divide-[color:var(--detail-border-soft,#EEF2F6)]">
+      {lines.map((l) => (
+        <li key={l.key} className={`flex h-[41px] items-center gap-3 text-[13px] ${inset ? 'px-4' : ''}`}>
+          <span className="flex min-w-0 flex-1 items-baseline gap-2"><span className={`truncate ${body}`} title={l.name}>{l.name}</span>{l.sub && <span className={`flex-shrink-0 text-[12px] ${muted}`}>{l.sub}</span>}</span>
+          <span className="flex flex-shrink-0 items-center gap-2">{l.right}</span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+const Clean = ({ children, inset }: { children: string; inset: boolean }) => <p className={`flex items-center gap-2 py-4 text-[13px] ${inset ? 'px-4' : ''} ${muted}`}><CheckCircle2 size={15} className="flex-shrink-0 text-[color:var(--detail-tag-success-text,#22A06B)]" />{children}</p>;
+const OpenLink = ({ label, onClick }: { label: string; onClick: () => void }) => <button type="button" onClick={onClick} className={`inline-flex flex-shrink-0 items-center gap-0.5 ${linkBtn}`}>{label}<ChevronRight size={13} /></button>;
+
+interface Figure { label: string; /** null = not ingested */ value: number | null; color?: string; tab: string }
+const Num = ({ f }: { f: Figure }) => (f.value === null
+  ? <span className={`mt-1 block text-[13px] leading-7 ${muted}`}>Not ingested</span>
+  : <span className={`mt-1 block text-[20px] font-semibold leading-7 tabular-nums ${body}`} style={f.color ? { color: f.color } : undefined}>{f.value.toLocaleString()}</span>);
+
+function Description({ text }: { text: string }) {
+  const [full, setFull] = useState(false);
+  return (
+    <div>
+      <p className={`text-[13px] leading-[1.6] ${body} ${full ? '' : 'line-clamp-2'}`}>{text}</p>
+      {text.length > 220 && <button type="button" onClick={() => setFull((v) => !v)} className={`mt-1 ${linkBtn}`}>{full ? 'View less' : 'View more'}</button>}
+    </div>
+  );
+}
+
+export function BomOverview({ app, onGo }: { app: BomApp; onGo: (t: string) => void }) {
+  const ui: string = 'even'; // V1; V2 'open' and V3 'act' stay built
+  const facts = useMemo(() => factsOf(app), [app]);
+  const boxed = (
+    app.description && <section className="rounded-lg border border-[color:var(--detail-border,#e5e7eb)] p-4"><h3 className={`mb-1.5 text-[14px] font-semibold ${body}`}>Description</h3><Description text={app.description} /></section>
+  );
+  if (!facts) return (
+    <div className="space-y-4 px-6 py-5">
+      {boxed}
+      <section className="flex gap-3 rounded-lg border border-[color:var(--detail-border,#e5e7eb)] p-4">
+        <ScanLine size={18} className={`mt-0.5 flex-shrink-0 ${muted}`} />
+        <div><p className={`text-[14px] font-semibold ${body}`}>First scan queued</p><p className={`mt-1 text-[13px] leading-[1.6] ${muted}`}>Endpoint {app.agent ? endpointCode(app.agent) : ''} ({app.agent?.hostName}) is scanned at {app.scanPath} on its next check-in. Findings, components, crypto assets and models appear here once it reports.</p></div>
+      </section>
+    </div>
+  );
+  const ingest = app.source === 'Ingest';
+  const figures: Figure[] = [
+    { label: 'Software components', value: facts.stats?.totalPackages ?? null, tab: 'sbom' },
+    { label: 'Vulnerabilities', value: facts.stats?.cves ?? null, color: facts.stats?.cves ? RED : undefined, tab: 'sbom' },
+    { label: 'Crypto assets', value: ingest && !facts.has('CBOM') ? null : facts.cryptoCount, tab: 'cbom' },
+    { label: 'AI components', value: ingest && !facts.has('AI BOM') ? null : facts.aiCount, tab: 'aibom' },
+  ];
+  const sections = sectionsOf(app, facts);
+
+  if (ui === 'open') return (
+    <div className="space-y-6 px-6 py-5">
+      {app.description && <Description text={app.description} />}
+      <Strip figures={figures} onGo={onGo} />
+      <div className="grid grid-cols-1 gap-x-10 gap-y-8 @4xl:grid-cols-2">
+        {sections.map((s) => (
+          <section key={s.id} className="min-w-0">
+            <div className="flex items-center justify-between gap-3 border-b border-[color:var(--detail-border,#e5e7eb)] pb-2">
+              <h3 className={`text-[14px] font-semibold ${body}`}>{s.title}{s.total > 0 && <span className={`ml-1.5 font-normal ${muted}`}>{s.total}</span>}</h3>
+              {s.link && <OpenLink label={s.link} onClick={() => onGo(s.tab)} />}
+            </div>
+            {s.total ? <Lines inset={false} lines={s.lines.slice(0, ROWS)} /> : <Clean inset={false}>{s.clean}</Clean>}
+          </section>
+        ))}
+      </div>
+    </div>
+  );
+
+  if (ui === 'act') return (
+    <div className="space-y-5 px-6 py-5">
+      {app.description && <Description text={app.description} />}
+      <Strip figures={figures} onGo={onGo} />
+      <Attention app={app} f={facts} onGo={onGo} />
+      <LicenceLine f={facts} />
+    </div>
+  );
+
+  return (
+    <div className="space-y-4 px-6 py-5">
+      {boxed}
+      <div className="grid grid-cols-2 gap-4 @3xl:grid-cols-4">
+        {figures.map((f) => (
+          <button key={f.label} type="button" data-kpi="" disabled={f.value === null} onClick={() => onGo(f.tab)} className="rounded-lg border border-[color:var(--widget-border-color,#E5E7EB)] px-4 py-3 text-left transition-colors enabled:hover:border-[color:var(--border-color-hover,#CBD5E1)]">
+            <span className={`block text-[13px] ${muted}`}>{f.label}</span><Num f={f} />
+          </button>
+        ))}
+      </div>
+      <div className="grid grid-cols-1 gap-4 @4xl:grid-cols-2">
+        {sections.map((s) => (
+          <Card key={s.id} title={s.title} count={s.total || undefined} right={s.link ? <OpenLink label={s.link} onClick={() => onGo(s.tab)} /> : undefined} flush fill>
+            {s.total ? <Lines inset lines={s.lines.slice(0, ROWS)} /> : <Clean inset>{s.clean}</Clean>}
+          </Card>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/** The four figures in one box, split by hairlines. */
+function Strip({ figures, onGo }: { figures: Figure[]; onGo: (t: string) => void }) {
+  return (
+    <div data-kpi="" className="grid grid-cols-2 overflow-hidden rounded-lg border border-[color:var(--widget-border-color,#E5E7EB)] @3xl:grid-cols-4">
+      {figures.map((f, i) => (
+        <button key={f.label} type="button" disabled={f.value === null} onClick={() => onGo(f.tab)} className={`px-4 py-3 text-left transition-colors enabled:hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)] ${i ? 'border-l border-[color:var(--detail-border-soft,#EEF2F6)]' : ''}`}>
+          <span className={`block text-[13px] ${muted}`}>{f.label}</span><Num f={f} />
+        </button>
+      ))}
+    </div>
+  );
+}
+
+/* ── V3: one list, worst first ────────────────────────────────────────────── */
+type Kind = 'all' | 'vuln' | 'crypto' | 'ai' | 'lic';
+interface Issue { kind: Exclude<Kind, 'all'>; rank: number; name: string; what: string; tag: string; tone: Tone; tab: string }
+const KIND_LABEL: Record<Kind, string> = { all: 'All', vuln: 'Components', crypto: 'Crypto assets', ai: 'AI models', lic: 'Licences' };
+
+function issuesOf(f: Facts): Issue[] {
+  return [
+    ...f.vulnerable.map((c): Issue => ({ kind: 'vuln', rank: c.worst ? [0, 2, 4, 6][RANK[c.worst]] : 7, name: `${c.name} ${c.version}`, what: c.cves.length > 2 ? `${c.cves.slice(0, 2).join(', ')} +${c.cves.length - 2}` : c.cves.join(', '), tag: c.worst ?? 'Not rated', tone: c.worst ? SEV_TONE[c.worst] : 'neutral', tab: 'sbom' })),
+    ...f.crypto.filter((c) => c.tone !== 'neutral').map((c): Issue => ({ kind: 'crypto', rank: c.status === 'Secret found' ? 1 : c.tone === 'danger' ? 2 : 4, name: c.name, what: c.type, tag: c.status, tone: c.tone, tab: 'cbom' })),
+    ...f.models.filter((m) => m.eol !== null).map((m): Issue => ({ kind: 'ai', rank: m.eol! < 0 ? 2 : 4, name: m.name, what: `${m.provider} model`, tag: lifecycle(m)!, tone: m.eol! < 0 ? 'danger' : 'warning', tab: 'aibom' })),
+    ...f.licences.filter((l) => l.review).map((l): Issue => ({ kind: 'lic', rank: 5, name: l.name, what: `Licence on ${l.n} component${l.n === 1 ? '' : 's'}`, tag: 'Needs review', tone: 'warning', tab: 'sbom' })),
+  ].sort((a, b) => a.rank - b.rank);
+}
+
+function Attention({ app, f, onGo }: { app: BomApp; f: Facts; onGo: (t: string) => void }) {
+  const [kind, setKind] = useState<Kind>('all');
+  const [more, setMore] = useState(false);
+  const all = useMemo(() => issuesOf(f), [f]);
+  const n = (k: Kind) => (k === 'all' ? all.length : all.filter((x) => x.kind === k).length);
+  const list = kind === 'all' ? all : all.filter((x) => x.kind === kind);
+  const shown = more ? list : list.slice(0, 8);
+  return (
+    <section>
+      <div className="mb-2 flex flex-wrap items-center justify-between gap-3">
+        <h3 className={`flex items-center gap-2 text-[14px] font-semibold ${body}`}>Needs attention <CountTile n={all.length} /></h3>
+        {all.length > 0 && <ViewPills value={kind} onChange={(k) => { setKind(k); setMore(false); }} options={(Object.keys(KIND_LABEL) as Kind[]).filter((k) => n(k) > 0).map((k) => ({ value: k, label: KIND_LABEL[k], n: n(k) }))} />}
+      </div>
+      {all.length === 0 ? <Clean inset={false}>{`Nothing in ${app.name} needs attention right now.`}</Clean> : (
+        <ul className="divide-y divide-[color:var(--detail-border-soft,#EEF2F6)] border-y border-[color:var(--detail-border-soft,#EEF2F6)]">
+          {shown.map((x) => (
+            <li key={`${x.kind}${x.name}${x.tag}`}>
+              <button type="button" onClick={() => onGo(x.tab)} className="grid w-full grid-cols-[minmax(0,1fr)_minmax(0,1fr)_128px_16px] items-center gap-4 px-2 py-2.5 text-left text-[13px] transition-colors hover:bg-[color:var(--grid-row-hover,#FBFCFD)]">
+                <span className={`truncate font-medium ${body}`} title={x.name}>{x.name}</span>
+                <span className={`truncate ${muted}`} title={x.what}>{x.what}</span>
+                <span className="text-right"><ToneTag tone={x.tone}>{x.tag}</ToneTag></span>
+                <ChevronRight size={14} className={muted} />
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
+      {list.length > 8 && <button type="button" onClick={() => setMore((v) => !v)} className={`mt-2 ${linkBtn}`}>{more ? 'Show fewer' : `Show all ${list.length}`}</button>}
+    </section>
+  );
+}
+function LicenceLine({ f }: { f: Facts }) {
+  if (!f.stats || f.licences.every((l) => l.name === 'Unknown' || l.name === 'Not declared')) return null;
+  const top = f.licences.slice(0, 5), rest = f.licences.length - top.length;
+  return (
+    <section>
+      <h3 className={`mb-1.5 text-[14px] font-semibold ${body}`}>Licences</h3>
+      <p className={`flex flex-wrap gap-x-4 gap-y-1 text-[13px] ${body}`}>
+        {top.map((l) => <span key={l.name} className="inline-flex items-baseline gap-1.5">{l.name}<span className={`tabular-nums ${muted}`}>{l.n}</span></span>)}
+        {rest > 0 && <span className={muted} title={f.licences.slice(5).map((l) => `${l.name} ${l.n}`).join('\n')}>+{rest} more</span>}
+      </p>
+    </section>
+  );
+}

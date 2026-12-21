@@ -59,8 +59,7 @@ import { RelationsTabContent } from './RelationsTabContent';
 import { INITIAL_COMPUTERS, INITIAL_INSTALLATIONS, type PatchComputer, type PatchInstallation } from './PatchComputersTab';
 import { EndpointPatchesTab, INITIAL_ENDPOINT_PATCHES, type EndpointPatch } from './EndpointPatchesTab';
 import { EndpointDeploymentTab } from './EndpointDeploymentTab';
-import { EndpointBomTab } from './EndpointBomTab';
-import { bomCiId } from './bomData';
+import { BomLinkedApps } from './bom/BomLinkedApps';
 import { PatchInstallationTab } from './PatchInstallationTab';
 import { OsBadge, osLabelOf } from './OsBadge';
 import { BarListKpiCard, ColumnKpiCard } from './OverviewKpiCards';
@@ -1334,9 +1333,7 @@ onStackMinimizedChange,
 
   // Asset detail page opens on the Overview tab by default.
   useEffect(() => {
-    // OURS — opened from the BOM module it lands straight on the BOM tab. Read the RAW patch
-    // record: patchToAssetShape() does not carry bomMode through.
-    if (activeAsset) setActiveMainTab(activePatchRecord?.bomMode ? 'bom' : 'properties');
+    if (activeAsset) setActiveMainTab('properties');
   }, [activeAssetId]);
 
   // Update ticket fields when active ticket changes
@@ -2110,8 +2107,7 @@ onStackMinimizedChange,
                   </Tooltip>
                 );
               })()}
-              {/* OURS — opened from BOM the record is addressed by its CI id. */}
-              <HeaderIdPill id={activePatchRecord?.bomMode ? bomCiId(activeTicket.id) : activeTicket.id} />
+              <HeaderIdPill id={activeTicket.id} />
               <span className="truncate">{activeTicket.subject}</span>
               {/* Reboot Pending — only when there IS one. A pending restart means patches
                   are installed but not yet in force, so the machine is still exposed; that
@@ -6610,9 +6606,9 @@ onStackMinimizedChange,
 
             {/* Vulnerabilities Tab Content — Approved / Declined CVE buckets */}
             {activeMainTab === 'vulnerabilities' && <PatchVulnerabilitiesTab endpoints={patchComputers} />}
-            {/* OURS — BOM Tab Content: this endpoint's SBOM / CBOM / AI BOM per product scope */}
+            {/* OURS — BOM: the applications scanned on this endpoint */}
             {activeMainTab === 'bom' && (
-              <EndpointBomTab endpointId={activeAsset?.id ?? ''} hostName={activeAsset?.name ?? ''} />
+              <BomLinkedApps endpointId={activeAsset?.id ?? ''} />
             )}
 
             {/* Patches Tab Content — this endpoint's Missing / Installed / Ignored patches */}

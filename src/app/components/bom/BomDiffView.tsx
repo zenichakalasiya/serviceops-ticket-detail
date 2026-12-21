@@ -1,7 +1,7 @@
 import { useState, useMemo, useRef, useEffect } from 'react';
 import { Search, X, ChevronUp, ChevronDown } from 'lucide-react';
-import { bomDocument } from './bomData';
-import type { BomType } from './bomData';
+import { BOM_FORMATS, bomDocument } from './bomStore';
+import type { BomType } from './bomStore';
 
 /* Side-by-side diff of the two CycloneDX documents — the literal artefact a download produces,
  * compared line by line the way a config diff is.
@@ -135,7 +135,7 @@ export function BomDiffView({ endpointId, productKey, type, older, newer, spotli
     <div className="flex min-w-0 flex-1 flex-col">
       <div className="flex items-center gap-2 border-b border-[color:var(--detail-border,#E5E7EB)] px-3 py-2">
         <span className="text-[13px] font-medium text-[color:var(--detail-text,#364658)]">v{side === 'left' ? older : newer}</span>
-        <span className="text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">CycloneDX 1.6</span>
+        <span className="text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">{BOM_FORMATS[type]}</span>
         <div className="relative ml-auto w-[180px]">
           <input
             type="text"

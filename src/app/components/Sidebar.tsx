@@ -17,7 +17,7 @@ import {
   IconMyTeam,
   IconBom,
 } from './SidebarIcons';
-import { Shapes, ShieldCheck, LayoutTemplate, Cpu, AppWindow, Boxes, Recycle, KeyRound, Gauge, FileText, ShoppingCart, Rocket, Monitor, ClipboardCheck, Settings, LayoutDashboard, ListChecks, ScrollText, ShieldOff } from 'lucide-react';
+import { Shapes, ShieldCheck, LayoutTemplate, Cpu, AppWindow, Boxes, Recycle, KeyRound, Gauge, FileText, ShoppingCart, Rocket, Monitor, ClipboardCheck, Settings, LayoutDashboard, ListChecks, ScrollText, ShieldOff, ShieldAlert, Sparkles } from 'lucide-react';
 import { Tooltip, TooltipTrigger, TooltipContent } from './ui/tooltip';
 
 // Asset sub-modules surfaced in the hover flyout (grouped with dividers).
@@ -284,6 +284,46 @@ function ComplianceNavItem({ activePage, onNavigate }: { activePage?: string; on
   );
 }
 
+/* BOM — the per-application module (Dec 2026). */
+const BOM_ITEMS: { icon: React.ReactNode; label: string; page: string; disabled?: boolean }[] = [
+  { icon: <LayoutDashboard size={16} />, label: 'Dashboard', page: 'bom-dashboard' },
+  { icon: <Boxes size={16} />, label: 'Software Components', page: 'bom-software' },
+  { icon: <Sparkles size={16} />, label: 'AI Components', page: 'bom-ai' },
+  { icon: <ShieldAlert size={16} />, label: 'Vulnerabilities', page: 'bom-vulnerabilities' },
+  { icon: <AppWindow size={16} />, label: 'Applications', page: 'bom-applications' },
+];
+
+/** BOM nav item with the same hover flyout. */
+function BomNavItem({ activePage, onNavigate }: { activePage?: string; onNavigate?: (page: string) => void }) {
+  const sectionActive = BOM_ITEMS.some((i) => i.page === activePage);
+  return (
+    <div className="relative group">
+      <NavItem icon={<IconBom size={20} />} active={sectionActive} title="BOM" disableTooltip />
+      <div className="absolute left-full top-0 z-[9999] hidden group-hover:block pl-2">
+        <div className="app-menu w-[250px] bg-[color:var(--page-background-color,#fff)] rounded-lg shadow-lg border border-[color:var(--detail-border,#DFE5ED)] py-1">
+          {BOM_ITEMS.map((item) => {
+            const isActive = item.page === activePage;
+            return (
+              <button
+                key={item.label}
+                disabled={item.disabled}
+                title={item.disabled ? 'Not available yet' : undefined}
+                onClick={() => !item.disabled && onNavigate?.(item.page)}
+                className={`w-full px-3 py-2 text-[13px] text-left transition-colors flex items-center gap-2.5 whitespace-nowrap ${
+                  item.disabled ? 'cursor-not-allowed text-[color:var(--detail-text-faint,#A0AEC0)] opacity-60' : isActive ? 'bg-[color:var(--nav-selected-bg,#3D8BD0)] [--on-fill:var(--nav-selected-text,#fff)] text-[color:var(--on-fill,#fff)]' : 'hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)] text-[color:var(--detail-text,#364658)]'
+                }`}
+              >
+                <span className={`flex-shrink-0 ${isActive ? 'text-[color:var(--on-fill,#fff)]' : 'text-[color:var(--detail-text-secondary,#6B7280)]'}`}>{item.icon}</span>
+                <span>{item.label}</span>
+              </button>
+            );
+          })}
+        </div>
+      </div>
+    </div>
+  );
+}
+
 interface NavItemProps {
   icon: React.ReactNode;
   active?: boolean;
@@ -372,13 +412,8 @@ export function Sidebar({ activePage, onNavigate }: SidebarProps) {
         />
         <VulnerabilityNavItem activePage={activePage} onNavigate={onNavigate} />
         <VulnerabilityNewNavItem activePage={activePage} onNavigate={onNavigate} />
-        {/* BOM — sits directly under Vulnerability; opens the BOM Inventory listing of the fleet. */}
-        <NavItem
-          icon={<IconBom size={20} />}
-          active={activePage === 'bom'}
-          title="BOM"
-          onClick={() => onNavigate?.('bom')}
-        />
+        {/* BOM — sits directly under Vulnerability; its flyout lists the BOM pages. */}
+        <BomNavItem activePage={activePage} onNavigate={onNavigate} />
         <PatchNavItem activePage={activePage} onNavigate={onNavigate} />
         <PackageNavItem activePage={activePage} onNavigate={onNavigate} />
         {/* Compliance — sits directly below Package: Dashboard · Benchmark · Compliance Policy · Endpoints. */}

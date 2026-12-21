@@ -7,8 +7,10 @@ import { formModuleByCard } from './formStudioData';
 import { AdminSidebar } from './AdminSidebar';
 import { AdminOverview } from './AdminOverview';
 import { ADMIN_SECTIONS, sectionByTitle } from './adminData';
-import { AdminBomModule } from './AdminBomModule';
-import type { BomAdminScreen } from './AdminBomModule';
+import { AdminBomScope } from './bom/AdminBomScope';
+import { AdminBomScheduler } from './bom/AdminBomScheduler';
+import { AdminBomAudit, AdminBomRetention } from './bom/AdminBomRetention';
+import { watchScope } from './bom/bomAdminStore';
 import { AdminOsUpgradeModule } from './AdminOsUpgradeModule';
 import { AdminDeploymentPoliciesModule } from './AdminDeploymentPoliciesModule';
 import { AdminSupportPortalModule } from './AdminSupportPortalModule';
@@ -22,22 +24,14 @@ import { AdminComplianceBenchmarkModule } from './AdminComplianceBenchmarkModule
 import { BENCHMARKS_SEED } from './complianceData';
 import type { Benchmark } from './complianceData';
 
-/** Sections that have a real module behind them rather than only a card grid. Selecting one in
- *  the sidebar opens that module; everything else still scrolls the Overview. */
-const MODULE_TITLES = ['BOM Management'];
-
-/** Which screen each level-2 nav item opens. The nav, the Overview cards and the module's own
- *  landing all route through this one map, so they can never disagree about where a card goes. */
-const BOM_SCREEN_FOR: Record<string, BomAdminScreen> = {
-  'BOM Licensing': 'licensing',
-  'BOM Scheduler': 'scheduler',
-  'BOM Retention': 'retention',
-};
-
 /** Level-2 cards that own a module even though their SECTION doesn't, keyed "<section>/<card>".
  *  Patch Management is still a card grid — OS Upgrade is the one entry with a real screen behind
  *  it, so only that row swaps the pane. */
 const CARD_MODULES: Record<string, string> = {
+  'BOM Management/BOM Scope': 'BOM Scope',
+  'BOM Management/BOM Scheduler': 'BOM Scheduler',
+  'BOM Management/BOM Retention': 'BOM Retention',
+  'BOM Management/BOM Audit': 'BOM Audit',
   'Automation/Workflow': 'Workflow',
   'Patch Management/OS Upgrade': 'OS Upgrade',
   /* A level-3 row under Deployment Management (Zeni, 18 Nov 2026). */
@@ -103,7 +97,8 @@ export function AdminPage({ onNavigate, moduleSlug, onModuleChange, portalSlug, 
   const sectionRefs = useRef<Record<string, HTMLDivElement | null>>({});
   /** Title of the module currently open, or null for the Overview. */
   const [module, setModule] = useState<string | null>(null);
-  const [bomScreen, setBomScreen] = useState<BomAdminScreen>('landing');
+  /* BOM Scope changes are written to the BOM Audit log from the first visit to Admin. */
+  useEffect(watchScope, []);
   /** The portal builder is a canvas — it takes the whole screen, so the admin shell stands down. */
   const [builderOpen, setBuilderOpen] = useState(false);
   const [navPinnedFor, setNavPinnedFor] = useState<string | null>(null);
@@ -129,7 +124,7 @@ export function AdminPage({ onNavigate, moduleSlug, onModuleChange, portalSlug, 
   const applySelect = (title: string, card?: string) => {
     const cardModule = card ? CARD_MODULES[`${title}/${card}`] : undefined;
     // A nav row that opens nothing must not stay highlighted while the Overview shows behind it.
-    const opensSomething = !!cardModule || (!!card && MODULE_TITLES.includes(title));
+    const opensSomething = !!cardModule;
     setActive(title);
     setActiveCard(opensSomething ? card! : null);
 
@@ -138,18 +133,6 @@ export function AdminPage({ onNavigate, moduleSlug, onModuleChange, portalSlug, 
       return;
     }
 
-    // A level-2 module opens its listing on the right. Level 1 only expands the branch, which
-    // the sidebar handles on its own — it never reaches here for a tree section.
-    if (card && MODULE_TITLES.includes(title)) {
-      setModule(title);
-      setBomScreen(BOM_SCREEN_FOR[card] ?? 'landing');
-      return;
-    }
-    if (MODULE_TITLES.includes(title)) {
-      setModule(title);
-      setBomScreen('landing');
-      return;
-    }
     setModule(null);
     if (title === 'Overview') {
       sectionRefs.current[ADMIN_SECTIONS[0].key]?.parentElement?.scrollTo({ top: 0, behavior: 'smooth' });
@@ -226,23 +209,10 @@ export function AdminPage({ onNavigate, moduleSlug, onModuleChange, portalSlug, 
           </div>
         ) : sidebarEl)}
         <div data-admin-scroll className="flex min-h-0 flex-1 flex-col overflow-hidden">
-          {module === 'BOM Management' ? (
-            <div className="min-h-0 flex-1 overflow-y-auto bg-[color:var(--page-background-color,#F7F9FC)]">
-              {/* The module's own navigation (its landing cards, its breadcrumb) reports back so
-                  the nav highlight follows — the sidebar must never say you are somewhere you
-                  have already navigated away from. */}
-              <AdminBomModule
-                screen={bomScreen}
-                onScreen={(s) => {
-                  setBomScreen(s);
-                  const card = Object.keys(BOM_SCREEN_FOR).find((k) => BOM_SCREEN_FOR[k] === s);
-                  setActiveCard(card ?? null);
-                  const slug = adminSlugFor('BOM Management', card);
-                  pushedRef.current = slug;
-                  onModuleChange?.(slug);
-                }}
-              />
-            </div>
+          {module === 'BOM Scope' ? (
+            <div className="min-h-0 flex-1 overflow-y-auto bg-[color:var(--page-background-color,#fff)]"><AdminBomScope /></div>
+          ) : module === 'BOM Scheduler' || module === 'BOM Retention' || module === 'BOM Audit' ? (
+            <div className="min-h-0 flex-1 overflow-y-auto bg-[color:var(--page-background-color,#fff)]">{module === 'BOM Scheduler' ? <AdminBomScheduler /> : module === 'BOM Retention' ? <AdminBomRetention /> : <AdminBomAudit />}</div>
           ) : module === 'OS Upgrade' ? (
             /* White, not the hub's grey: an admin LISTING is the same surface as a technician
                portal list page — head, search, then a full-bleed table with no card around it. */
@@ -311,11 +281,7 @@ export function AdminPage({ onNavigate, moduleSlug, onModuleChange, portalSlug, 
                   select(sectionTitle, cardTitle);
                   return true;
                 }
-                // A BOM card on the Overview jumps straight into that screen, rather than
-                // making the admin land on the module and click again.
-                if (sectionTitle !== 'BOM Management') return false;
-                select('BOM Management', cardTitle);
-                return true;
+                return false;
               }}
             />
           )}

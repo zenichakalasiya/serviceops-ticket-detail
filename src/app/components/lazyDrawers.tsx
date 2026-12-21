@@ -48,6 +48,10 @@ export const TaskDrawer = lazyNamed<any>(() => import('./TaskDrawer'), 'TaskDraw
 export const CompliancePolicyDrawer = lazyNamed<any>(() => import('./CompliancePolicyDrawer'), 'CompliancePolicyDrawer');
 export const VmEndpointDrawer = lazyNamed<any>(() => import('./vm/VmEndpointDrawer'), 'VmEndpointDrawer');
 export const VmCveDrawer = lazyNamed<any>(() => import('./vm/VmCveDrawer'), 'VmCveDrawer');
+export const BomSoftwareDrawer = lazyNamed<any>(() => import('./bom/BomComponentPages'), 'BomSoftwareDrawer');
+export const BomAiDrawer = lazyNamed<any>(() => import('./bom/BomComponentPages'), 'BomAiDrawer');
+export const BomVulnerabilityDrawer = lazyNamed<any>(() => import('./bom/BomComponentPages'), 'BomVulnerabilityDrawer');
+export const BomApplicationDrawer = lazyNamed<any>(() => import('./bom/BomApplicationDrawer'), 'BomApplicationDrawer');
 export const ComplianceEndpointDrawer = lazyNamed<any>(() => import('./ComplianceEndpointDrawer'), 'ComplianceEndpointDrawer');
 export const ComplianceBenchmarkDrawer = lazyNamed<any>(() => import('./ComplianceBenchmarkDrawer'), 'ComplianceBenchmarkDrawer');
 

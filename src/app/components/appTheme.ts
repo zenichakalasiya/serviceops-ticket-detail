@@ -25,7 +25,7 @@ export const MONO_PAGES = new Set<string>([
   'hardware-assets', 'software-assets', 'non-it-assets', 'consumable-assets',
   'software-licenses', 'contracts', 'purchases', 'cmdb',
   'patches', 'patch-deployments', 'endpoints', 'vulnerabilities', 'detected-cves',
-  'vm-dashboard', 'vm-endpoints', 'vm-cves', 'vm-vulnerabilities', 'bom',
+  'vm-dashboard', 'vm-endpoints', 'vm-cves', 'vm-vulnerabilities', 'bom-dashboard', 'bom-software', 'bom-ai', 'bom-vulnerabilities', 'bom-applications', 'field-states',
   'software-meter', 'projects', 'my-approvals', 'automatic-patch-tests', 'automatic-patch-deployments',
   'package-deployments', 'registry-deployments', 'knowledge', 'tasks', 'reports', 'my-team', 'views-lab',
   'compliance-dashboard', 'compliance-rules', 'compliance-benchmarks', 'compliance-policies', 'compliance-endpoints',

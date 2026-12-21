@@ -5,6 +5,7 @@ import { toast } from 'sonner';
 import { Tooltip, TooltipTrigger, TooltipContent } from './ui/tooltip';
 import type { FilterRule } from './TicketFilterBar';
 import { VM_CVE_VIEWS, VM_ENDPOINT_VIEWS, VM_FIX_VIEWS } from './vm/vmFilterAttrs';
+import { BOM_AI_VIEWS, BOM_APP_VIEWS, BOM_SOFT_VIEWS, BOM_VULN_VIEWS } from './bom/bomFilterAttrs';
 import { POLICY_VIEWS, VIZ_BENCHMARK_VIEWS, VIZ_RESOURCE_VIEWS, VIZ_RULE_VIEWS } from './complianceFilterAttrs';
 
 /* ─── Request listing views ──────────────────────────────────────────────────
@@ -342,7 +343,8 @@ const ownedByMe = (v: TicketView) => !!v.custom && (v.owner ?? CURRENT_USER) ===
    and the default view never leak between the Request and Change listings. */
 export type ViewStore =
   | 'ticket' | 'change' | 'release' | 'problem' | 'hwasset'
-  | 'swasset' | 'meter' | 'cmdb' | 'knowledge' | 'report' | 'task' | 'team' | 'project' | 'vuln' | 'cve' | 'endpoint' | 'patch' | 'patchdeploy' | 'pkgdeploy' | 'regdeploy' | 'apt' | 'apd' | 'nonit' | 'consumable' | 'license' | 'contract' | 'purchase' | 'approval' | 'compliance' | 'cviz-benchmark' | 'cviz-rule' | 'cviz-resource' | 'vm-endpoint' | 'vm-cve' | 'vm-fix' | 'gallery';
+  | 'bom-soft' | 'bom-ai' | 'bom-vuln'
+  | 'swasset' | 'meter' | 'cmdb' | 'knowledge' | 'report' | 'task' | 'team' | 'project' | 'vuln' | 'cve' | 'endpoint' | 'patch' | 'patchdeploy' | 'pkgdeploy' | 'regdeploy' | 'apt' | 'apd' | 'nonit' | 'consumable' | 'license' | 'contract' | 'purchase' | 'approval' | 'compliance' | 'cviz-benchmark' | 'cviz-rule' | 'cviz-resource' | 'vm-endpoint' | 'vm-cve' | 'vm-fix' | 'bom-app' | 'gallery';
 const MODULE_BUILTINS: Partial<Record<ViewStore, TicketView[]>> = {
   swasset: SWASSET_VIEWS,
   meter: METER_VIEWS,
@@ -372,6 +374,10 @@ const MODULE_BUILTINS: Partial<Record<ViewStore, TicketView[]>> = {
   'cviz-resource': VIZ_RESOURCE_VIEWS,
   'vm-endpoint': VM_ENDPOINT_VIEWS,
   'vm-cve': VM_CVE_VIEWS,
+  'bom-app': BOM_APP_VIEWS,
+  'bom-soft': BOM_SOFT_VIEWS,
+  'bom-ai': BOM_AI_VIEWS,
+  'bom-vuln': BOM_VULN_VIEWS,
   gallery: [{ name: 'Every Column Look', rules: [] }],
   'vm-fix': VM_FIX_VIEWS,
 };

@@ -1227,7 +1227,7 @@ const PAGE_SCOPE: Record<string, string> = {
   'software-licenses': 'Software Licenses', contracts: 'Contracts', purchases: 'Purchases',
   cmdb: 'CMDB', patches: 'Patches', 'patch-deployments': 'Patch Deployment',
   endpoints: 'Endpoint', vulnerabilities: 'Vulnerabilities', 'detected-cves': 'Detected CVEs',
-  bom: 'BOM Inventory', admin: 'Admin',
+  'bom-applications': 'BOM Applications', admin: 'Admin',
 };
 
 /** Which result group the scope chip narrows to when the user opts into it. */
@@ -1236,7 +1236,7 @@ const PAGE_GROUP: Record<string, SearchGroup> = {
   'hardware-assets': 'Assets', 'software-assets': 'Assets', 'non-it-assets': 'Assets',
   'consumable-assets': 'Assets', 'software-licenses': 'Assets', contracts: 'Assets',
   purchases: 'Assets', cmdb: 'Configuration Items', endpoints: 'Configuration Items',
-  bom: 'Configuration Items', patches: 'Patches', 'patch-deployments': 'Patches',
+  'bom-applications': 'Configuration Items', patches: 'Patches', 'patch-deployments': 'Patches',
   vulnerabilities: 'Vulnerabilities', 'detected-cves': 'Vulnerabilities',
   admin: 'Admin Settings',
 };

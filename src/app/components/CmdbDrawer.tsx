@@ -50,6 +50,8 @@ import { TaskFormPanel } from './TaskFormPanel';
 import { TasksTabContent } from './TasksTabContent';
 import { AuditTrailsTabContent } from './AuditTrailsTabContent';
 import { RelationsTabContent } from './RelationsTabContent';
+import { BomLinkedApps } from './bom/BomLinkedApps';
+import { applicationsOfCi } from './bom/bomStore';
 import { Paginated } from './Paginated';
 import { ResolutionTabContent } from './ResolutionTabContent';
 import { ConversationTabContent } from './ConversationTabContent';
@@ -283,7 +285,7 @@ onStackMinimizedChange,
   const [showForwardedMessage, setShowForwardedMessage] = useState(false);
   const [editingNote, setEditingNote] = useState<string | null>(null);
   const [activeConversationTab, setActiveConversationTab] = useState<'all' | 'technician'>('all');
-  const [activeMainTab, setActiveMainTab] = useState<'overview' | 'properties' | 'hardware' | 'software' | 'running-process' | 'baseline' | 'relationship' | 'conversation' | 'tasks' | 'approvals' | 'relations' | 'audit' | 'resolution' | 'service-request'>('overview');
+  const [activeMainTab, setActiveMainTab] = useState<'overview' | 'properties' | 'hardware' | 'software' | 'bom' | 'running-process' | 'baseline' | 'relationship' | 'conversation' | 'tasks' | 'approvals' | 'relations' | 'audit' | 'resolution' | 'service-request'>('overview');
   // Running Process tab search (CMDB only)
   const [runningProcSearch, setRunningProcSearch] = useState('');
   // CMDB landing layout: 'map' = Dependency Map hero view (header + full-bleed topology, no
@@ -1217,7 +1219,8 @@ onStackMinimizedChange,
       // Determine which tabs should be shown based on ticket type and state
       // CMDB has no Baseline / Financials tabs (their clone render blocks below are dead code),
       // and no Relationship tab — the Dependency Map layout view IS the relationship view.
-      const baseTabsForOthers = ['overview', 'properties', 'hardware', 'software', 'running-process', 'audit'];
+      /* BOM shows only on a CI an application in BOM scope is linked to. */
+      const baseTabsForOthers = ['overview', 'properties', 'hardware', 'software', ...(applicationsOfCi(activeTicket?.id ?? '').length ? ['bom'] : []), 'running-process', 'audit'];
       const baseTabsForINC35 = ['overview', 'properties', 'hardware', 'software', 'running-process', 'service-request', 'audit'];
       
       // Build tabs list dynamically based on conditions
@@ -1261,6 +1264,7 @@ onStackMinimizedChange,
         'properties': 85,
         'hardware': 85,
         'software': 80,
+        'bom': 60,
         'running-process': 135,
         'baseline': 80,
         'relationship': 95,
@@ -3230,6 +3234,7 @@ onStackMinimizedChange,
                     { id: 'properties', label: 'Properties' },
                     { id: 'hardware', label: 'Hardware' },
                     { id: 'software', label: 'Software' },
+                    { id: 'bom', label: 'BOM' },
                     { id: 'running-process', label: 'Running Process' },
                     { id: 'baseline', label: 'Baseline' },
                     { id: 'financials', label: 'Financials' },
@@ -3248,6 +3253,7 @@ onStackMinimizedChange,
                     'properties': 'Properties',
                     'hardware': 'Hardware',
                     'software': 'Software',
+                    'bom': 'BOM',
                     'running-process': 'Running Process',
                     'baseline': 'Baseline',
                     'relationship': 'Relationship',
@@ -4414,6 +4420,7 @@ onStackMinimizedChange,
             )}
 
             {/* Running Process tab (CMDB only): searchable process table */}
+            {activeMainTab === 'bom' && <div className="@container"><BomLinkedApps ciId={activeTicket?.id ?? ''} /></div>}
             {activeMainTab === 'running-process' && (() => {
               const q = runningProcSearch.toLowerCase();
               const rows = RUNNING_PROCESSES.filter((p) => !q || p.name.toLowerCase().includes(q) || p.cmd.toLowerCase().includes(q) || String(p.pid).includes(q));

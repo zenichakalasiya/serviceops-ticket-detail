@@ -21,7 +21,7 @@ export type Page =
   | 'vulnerabilities' | 'detected-cves'
   // Vulnerability (New): the reworked module, kept beside the current one (Nov 2026).
   | 'vm-dashboard' | 'vm-endpoints' | 'vm-cves' | 'vm-vulnerabilities' | 'vm-exceptions' | 'column-gallery'
-  | 'bom'
+  | 'bom-dashboard' | 'bom-software' | 'bom-ai' | 'bom-vulnerabilities' | 'bom-applications'
   // Brought in from the upstream prototype (Oct 2026 sync).
   | 'software-meter' | 'projects' | 'my-approvals' | 'automatic-patch-tests' | 'automatic-patch-deployments' | 'package-deployments' | 'registry-deployments' | 'knowledge' | 'tasks' | 'reports' | 'my-team' | 'icons' | 'views-lab'
   // Compliance, technician side: the four pages of the sidebar's Compliance flyout.
@@ -45,7 +45,7 @@ const PAGES: readonly Page[] = [
   'patches', 'patch-deployments', 'endpoints',
   'vulnerabilities', 'detected-cves',
   'vm-dashboard', 'vm-endpoints', 'vm-cves', 'vm-vulnerabilities', 'vm-exceptions', 'column-gallery',
-  'bom',
+  'bom-dashboard', 'bom-software', 'bom-ai', 'bom-vulnerabilities', 'bom-applications',
   'software-meter', 'projects', 'my-approvals', 'automatic-patch-tests', 'automatic-patch-deployments', 'package-deployments', 'registry-deployments', 'knowledge', 'tasks', 'reports', 'my-team', 'icons', 'views-lab',
   'compliance-dashboard', 'compliance-rules', 'compliance-benchmarks', 'compliance-policies', 'compliance-endpoints',
   'dashboard', 'dashboards',
@@ -91,10 +91,10 @@ export const ADMIN_ROUTES: readonly AdminRoute[] = [
   { slug: 'user-surveys', section: 'User Survey', card: 'User Surveys' },
   { slug: 'compliance-rules', section: 'Compliance Management', card: 'Rules' },
   { slug: 'compliance-benchmarks', section: 'Compliance Management', card: 'Benchmark' },
-  { slug: 'bom-management', section: 'BOM Management' },
-  { slug: 'bom-licensing', section: 'BOM Management', card: 'BOM Licensing' },
+  { slug: 'bom-scope', section: 'BOM Management', card: 'BOM Scope' },
   { slug: 'bom-scheduler', section: 'BOM Management', card: 'BOM Scheduler' },
   { slug: 'bom-retention', section: 'BOM Management', card: 'BOM Retention' },
+  { slug: 'bom-audit', section: 'BOM Management', card: 'BOM Audit' },
 ];
 
 export const adminRouteBySlug = (slug: string): AdminRoute | undefined =>
@@ -136,6 +136,7 @@ export function parseHash(hash: string): Route {
      canonicalising effect rewrites the bar. */
   /* The Compliance Dashboard is now a view of the Compliance Audit listing (10 Dec 2026): both old
      links land on that listing. */
+  if (parts[0] === 'bom') return { page: 'bom-applications' }; // the per-endpoint BOM it replaced
   if (parts[0] === 'compliance-visualization' || parts[0] === 'compliance-dashboard') return { page: 'compliance-policies' };
   const page = parts[0] as Page | undefined;
   if (!page || !PAGES.includes(page)) return { page: DEFAULT_PAGE };
@@ -189,7 +190,11 @@ const PAGE_TITLES: Record<Page, string> = {
   'column-gallery': 'Column Gallery',
   'vm-vulnerabilities': 'Remediation (New)',
   'vm-exceptions': 'Exceptions (New)',
-  bom: 'BOM Inventory',
+  'bom-dashboard': 'BOM Dashboard',
+  'bom-software': 'Software Components',
+  'bom-ai': 'AI Components',
+  'bom-vulnerabilities': 'BOM Vulnerabilities',
+  'bom-applications': 'BOM Applications',
   'software-meter': 'Software Meter',
   'projects': 'Projects',
   'my-approvals': 'My Approvals',

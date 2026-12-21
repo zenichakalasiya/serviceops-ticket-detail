@@ -277,12 +277,13 @@ export const ADMIN_SECTIONS: AdminSection[] = [
   {
     key: 'bom-management',
     title: 'BOM Management',
-    desc: 'Schedule automatic BOM generation and manage BOM policies for connected devices.',
+    desc: 'Choose which applications get a BOM, when it is rebuilt and how many versions are kept.',
     icon: 'Boxes',
     cards: [
-    { title: 'BOM Licensing', desc: 'Enrol CIs for BOM generation — start here; decide participation by usage.', icon: 'Lock', href: '/admin/bom-licensing' },
-    { title: 'BOM Scheduler', desc: 'Auto-generate SBOMs for enrolled CIs on a schedule.', icon: 'CalendarClock', href: '/admin/bom-scheduler' },
-    { title: 'BOM Retention', desc: 'How many living-SBOM versions to keep per CI, and for how long.', icon: 'SlidersHorizontal', href: '/admin/bom-retention' },
+    { title: 'BOM Scope', desc: 'Add the applications that get a BOM — by Endpoint or Ingest. Start here.', icon: 'Boxes', href: '/admin/bom-scope' },
+    { title: 'BOM Scheduler', desc: 'Rebuild the BOMs of endpoint applications on a schedule.', icon: 'CalendarClock', href: '/admin/bom-scheduler' },
+    { title: 'BOM Retention', desc: 'How many versions of each BOM are kept.', icon: 'SlidersHorizontal', href: '/admin/bom-retention' },
+    { title: 'BOM Audit', desc: 'Who changed what in BOM Scope, Scheduler and Retention.', icon: 'History', href: '/admin/bom-audit' },
     ],
   },
   {
