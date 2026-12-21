@@ -3,7 +3,7 @@ import { DrawerStackProvider } from './components/DrawerStack';
 import { Toaster } from 'sonner';
 import { formatHash, parseHash, titleFor } from './routes';
 import type { Page, Route } from './routes';
-import { applyPalette, useAppPalette, useAppTheme } from './components/appTheme';
+import { applyPalette, isBomRoute, useAppPalette, useAppTheme } from './components/appTheme';
 
 /* Every screen is its own file, fetched only when its link is opened — so a shared link to one
    module downloads that module, not the whole product. Named exports go through this helper. */
@@ -119,7 +119,7 @@ export default function App() {
   /* The new palette (and its dark theme) applies only on the screens already re-themed. */
   const appPalette = useAppPalette();
   const appTheme = useAppTheme();
-  useEffect(() => { applyPalette(route.page, appPalette, appTheme); }, [route.page, appPalette, appTheme]);
+  useEffect(() => { applyPalette(route.page, appPalette, appTheme, isBomRoute(route)); }, [route.page, route.admin, appPalette, appTheme]);
 
   const go = (next: Route) => {
     const hash = formatHash(next);

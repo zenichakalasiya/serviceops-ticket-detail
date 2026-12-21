@@ -1,7 +1,9 @@
 import { useState, useEffect } from 'react';
-import { X, Search, ChevronDown, Check, ShieldAlert, SlidersHorizontal, CirclePlus, CircleMinus, RefreshCw, CircleDashed, List as ListIcon, Columns2 } from 'lucide-react';
-import { BomCompareList } from './BomCompareList';
+import { X, Search, ChevronDown, Check, ShieldAlert, CirclePlus, CircleMinus, RefreshCw, CircleDashed, List as ListIcon, Columns2 } from 'lucide-react';
+import { BomCompareList, FILTER_FIELDS } from './BomCompareList';
 import { useBomLinks, useEscape } from './BomUi';
+import { matchesFilter, matchesSearch, optionsFrom, TabListToolbar } from '../ComplianceTabFilter';
+import type { FilterGroup, FilterValue } from '../ComplianceTabFilter';
 import { BomDiffView } from './BomDiffView';
 import type { DiffKind } from './BomDiffView';
 import { bomVersions, inventoryAt, versionDiff } from './bomStore';
@@ -100,11 +102,8 @@ export function BomCompareVersionsPanel({
   const [tab, setTab] = useState<TabKey>('CVEs');
   const [view, setView] = useState<'list' | 'diff'>('list');
   const [search, setSearch] = useState('');
-  // One filter popup holds every dimension, so the toolbar stays a search box and an icon.
-  const [showFilter, setShowFilter] = useState(false);
-  const [kindFilter, setKindFilter] = useState<string[]>([]);
-  const [ecoFilter, setEcoFilter] = useState<string[]>([]);
-  const [cveOnly, setCveOnly] = useState(false);
+  /* The Package Deployment tab's filter: one button, a tab per field, chips of what is picked, Clear all / Done. */
+  const [filter, setFilter] = useState<FilterValue>({});
 
   const links = useBomLinks();
   const openCve = (id: string) => { onClose(); links.openVuln(id); };
@@ -115,7 +114,7 @@ export function BomCompareVersionsPanel({
   useEffect(() => {
     if (!isOpen) return;
     setTab(initialTab ?? 'CVEs'); setView('list'); setSearch('');
-    setKindFilter([]); setEcoFilter([]); setCveOnly(false); setShowFilter(false);
+    setFilter({});
   }, [isOpen, productKey, type, initialTab]);
 
   useEffect(() => {
@@ -151,22 +150,20 @@ export function BomCompareVersionsPanel({
     ...KINDS.map((k) => ({ key: k as TabKey, n: byKind[k].length })),
   ];
 
-  const ecosystems = Array.from(new Set(everything.map((e) => e.ecosystem).filter(Boolean))).sort();
-  const activeFilters = kindFilter.length + ecoFilter.length + (cveOnly ? 1 : 0);
-
-  const q = search.trim().toLowerCase();
+  const fields = FILTER_FIELDS[type];
+  /* Change is a filter only on the CVEs tab: every other tab IS one change kind already. */
+  const groups: FilterGroup[] = [
+    ...(tab === 'CVEs' ? [{ key: 'kind', label: 'Change', options: KINDS.filter((k) => cveCarriers.some((e) => e.kind === k)).map((k) => ({ value: k, dot: KIND_META[k].color })) }] : []),
+    ...fields.map((f) => ({ key: f.key, label: f.label, options: optionsFrom(everything.map(f.get)) })),
+  ];
   const passes = (e: BomDiffEntry) =>
-    (!q || e.name.toLowerCase().includes(q)) &&
-    (kindFilter.length === 0 || kindFilter.includes(e.kind)) &&
-    (ecoFilter.length === 0 || ecoFilter.includes(e.ecosystem)) &&
-    (!cveOnly || (e.cves?.length ?? 0) > 0);
+    matchesSearch(search, [e.name, e.version, e.fromVersion, e.ecosystem, e.license, e.purl, e.componentType, e.origin, e.crypto?.algorithm]) &&
+    matchesFilter(filter, (k) => (k === 'kind' ? e.kind : fields.find((f) => f.key === k)?.get(e)));
 
   // CVEs tab keeps the same four-way split, but only the packages that carry vulnerabilities.
   const cveRows = (k: BomDiffEntry['kind']) => byKind[k].filter((e) => (e.cves?.length ?? 0) > 0).filter(passes);
   const sectionRows = (k: BomDiffEntry['kind']) => byKind[k].filter(passes);
 
-  const toggle = (list: string[], set: (v: string[]) => void, v: string) =>
-    set(list.includes(v) ? list.filter((x) => x !== v) : [...list, v]);
 
   const visibleCount = tab === 'CVEs'
     ? KINDS.reduce((n, k) => n + cveRows(k).length, 0)
@@ -243,98 +240,9 @@ export function BomCompareVersionsPanel({
           ))}
         </div>
 
-        {/* Search + one filter icon — list view only; the diff has its own per-pane search */}
-        <div className={`flex items-center gap-2 px-5 pt-3 ${view === 'diff' ? 'hidden' : ''}`}>
-          <div className="relative flex-1">
-            <input
-              type="text"
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              placeholder="Search components..."
-              className="h-8 w-full rounded border border-[color:var(--field-border-color,#d1d5db)] bg-[color:var(--page-background-color,#fff)] pl-3 pr-10 text-[13px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9ca3af)] focus:border-[color:var(--focus-color,#3D8BD0)] focus:outline-none focus:ring-1 focus:ring-[color:var(--focus-color,#3D8BD0)]"
-            />
-            {search ? (
-              <button onClick={() => setSearch('')} className="absolute right-3 top-1/2 -translate-y-1/2 text-[color:var(--detail-text-faint,#9ca3af)] hover:text-[color:var(--detail-text,#364658)]"><X size={16} /></button>
-            ) : (
-              <Search className="absolute right-3 top-1/2 -translate-y-1/2 text-[color:var(--detail-text-faint,#9ca3af)]" size={16} />
-            )}
-          </div>
-          <div className="relative flex-shrink-0">
-            <button
-              onClick={() => setShowFilter((v) => !v)}
-              title="Filter"
-              className={`flex h-8 items-center gap-1.5 rounded border px-2.5 transition-colors ${
-                activeFilters > 0 || showFilter
-                  ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--detail-pill-bg,#EBF5FF)] text-[color:var(--detail-accent,#3D8BD0)]'
-                  : 'border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text-muted,#7B8FA5)] hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)] hover:text-[color:var(--detail-text,#364658)]'
-              }`}
-            >
-              <SlidersHorizontal size={16} />
-              {activeFilters > 0 && (
-                <span className="inline-flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] px-1 text-[11px] font-semibold text-[color:var(--on-fill,#fff)]">{activeFilters}</span>
-              )}
-            </button>
-            {showFilter && (
-              <>
-                <div className="fixed inset-0 z-40" onClick={() => setShowFilter(false)} />
-                <div className="absolute right-0 top-full z-50 mt-1 w-[280px] rounded-lg border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--dropdown-background,#fff)] py-1 shadow-lg">
-                  <div className="px-3 pb-1 pt-2 text-[11px] font-semibold uppercase tracking-wide text-[color:var(--detail-text-muted,#7B8FA5)]">Change</div>
-                  {KINDS.map((k) => (
-                    <button
-                      key={k}
-                      onClick={() => toggle(kindFilter, setKindFilter, k)}
-                      className="flex w-full items-center justify-between gap-2 px-3 py-2 text-left text-[13px] text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)]"
-                    >
-                      <span className="inline-flex items-center gap-2">
-                        <span className="size-2 rounded-full" style={{ backgroundColor: KIND_META[k].color }} />
-                        {k}
-                      </span>
-                      {kindFilter.includes(k) && <Check size={15} className="text-[color:var(--detail-accent,#3D8BD0)]" />}
-                    </button>
-                  ))}
-
-                  <div className="my-1 border-t border-[color:var(--detail-border-soft,#F0F2F5)]" />
-                  <button
-                    onClick={() => setCveOnly((v) => !v)}
-                    className="flex w-full items-center justify-between gap-2 px-3 py-2 text-left text-[13px] text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)]"
-                  >
-                    <span className="inline-flex items-center gap-2"><ShieldAlert size={14} className="text-[color:var(--detail-tag-danger-text,#DC2626)]" />With vulnerabilities</span>
-                    {cveOnly && <Check size={15} className="text-[color:var(--detail-accent,#3D8BD0)]" />}
-                  </button>
-
-                  {ecosystems.length > 0 && (
-                    <>
-                      <div className="my-1 border-t border-[color:var(--detail-border-soft,#F0F2F5)]" />
-                      <div className="px-3 pb-1 pt-1 text-[11px] font-semibold uppercase tracking-wide text-[color:var(--detail-text-muted,#7B8FA5)]">Ecosystem</div>
-                      <div className="max-h-[160px] overflow-y-auto">
-                        {ecosystems.map((eco) => (
-                          <button
-                            key={eco}
-                            onClick={() => toggle(ecoFilter, setEcoFilter, eco)}
-                            className="flex w-full items-center justify-between gap-2 px-3 py-2 text-left text-[13px] text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)]"
-                          >
-                            <span className="truncate">{eco}</span>
-                            {ecoFilter.includes(eco) && <Check size={15} className="flex-shrink-0 text-[color:var(--detail-accent,#3D8BD0)]" />}
-                          </button>
-                        ))}
-                      </div>
-                    </>
-                  )}
-
-                  <div className="mt-1 flex items-center justify-between border-t border-[color:var(--detail-border-soft,#F0F2F5)] px-3 py-2">
-                    <button
-                      onClick={() => { setKindFilter([]); setEcoFilter([]); setCveOnly(false); }}
-                      className="text-[12px] font-medium text-[color:var(--page-link-color,#3D8BD0)] hover:underline"
-                    >Clear all</button>
-                    <button
-                      onClick={() => setShowFilter(false)}
-                      className="inline-flex h-7 items-center rounded bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] px-2.5 text-[12px] font-medium text-[color:var(--on-fill,#fff)] transition-colors hover:bg-[color:var(--primary-button-hover-bg,#3479b5)] hover:[--on-fill:var(--primary-button-text,#fff)]"
-                    >Done</button>
-                  </div>
-                </div>
-              </>
-            )}
-          </div>
+        {/* Search + the tabbed filter — list view only; the diff has its own per-pane search */}
+        <div className={`px-5 pt-3 ${view === 'diff' ? 'hidden' : ''}`}>
+          <TabListToolbar className="" search={search} onSearch={setSearch} groups={groups} value={filter} onChange={setFilter} placeholder="Search components..." />
         </div>
 
         {/* Diff view — the two CycloneDX documents, line by line. The active tab spotlights its

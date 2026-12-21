@@ -209,6 +209,9 @@ export function ChartTile({
     themeSeen.current = store.ui.theme;
     setThemeTick((n) => n + 1);
   }, [store.ui.theme]);
+  /* The page's theme is applied by App AFTER this tile mounts (a parent's effect runs last), and again on every Light / Dark
+   * switch, so a chart read on mount keeps the old colours (a dark-grey total in a Dark donut). Re-read on the next frame. */
+  useEffect(() => { let id = 0; const on = () => { cancelAnimationFrame(id); id = requestAnimationFrame(() => setThemeTick((n) => n + 1)); }; window.addEventListener('app-palette-applied', on); return () => { cancelAnimationFrame(id); window.removeEventListener('app-palette-applied', on); }; }, []);
   const cssVar = (n: string, f: string) => getComputedStyle(tokenHost(rootEl.current)).getPropertyValue(n).trim() || f;
   const pal = useMemo(() => PAL_FALLBACK.map((f, i) => cssVar(`--chart-${i + 1}`, f)), [themeTick]);
   const otherColor = useMemo(() => cssVar('--chart-other', '#7d8ea3'), [themeTick]);
@@ -320,6 +323,10 @@ export function ChartTile({
     surface: cssVar('--surface', '#ffffff'), font: cssVar('--font', 'Poppins, sans-serif'),
     primary: cssVar('--chart-1', '#3d8bd0'),   /* a chart's own blue, never the theme's dark primary */
   }), [themeTick]);
+  /* A chart whose page mounts with its .dash-root in the same commit (the BOM, Vulnerability and Compliance dashboards)
+   * reads its tokens before that root exists and falls back to the light values (a white ring round every donut
+   * slice in Dark). Re-read once after mount when they turn out to differ. */
+  useEffect(() => { if (cssVar('--surface', '#ffffff') !== tokens.surface || cssVar('--ink', '#364658') !== tokens.ink) setThemeTick((n) => n + 1); }, []);
   /* Token bundle the CHART_OPT builders expect: the theme tokens plus the categorical
    * palette + Other stop, so an additional kind paints from the same --chart-* stops
    * (and repaints on a theme switch via themeTick, which `tokens` already reads). */

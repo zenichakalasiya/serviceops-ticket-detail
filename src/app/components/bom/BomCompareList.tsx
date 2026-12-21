@@ -47,6 +47,27 @@ const COLS: Record<BomType, Col[]> = {
   ],
 };
 
+/** The filter tabs of each BOM type: its own columns that hold a few repeating values, plus vulnerabilities where the
+ *  type carries them. One list per type, so the filter never offers a tab whose values the table does not show. */
+const vulnWord = (e: DiffEntry) => (e.cves?.length ? 'With vulnerabilities' : 'No vulnerabilities');
+export const FILTER_FIELDS: Record<BomType, { key: string; label: string; get: (e: DiffEntry) => string | null }[]> = {
+  SBOM: [
+    { key: 'eco', label: 'Ecosystem', get: (e) => known(e.ecosystem) },
+    { key: 'lic', label: 'License', get: (e) => known(e.license) },
+    { key: 'vuln', label: 'Vulnerabilities', get: vulnWord },
+  ],
+  CBOM: [
+    { key: 'type', label: 'Type', get: (e) => known(e.componentType) },
+    { key: 'alg', label: 'Algorithm', get: (e) => known(e.crypto?.algorithm ?? e.ecosystem) },
+  ],
+  'AI BOM': [
+    { key: 'type', label: 'Type', get: (e) => known(AI_KIND_LABEL[e.componentType ?? ''] ?? e.componentType) },
+    { key: 'prov', label: 'Provider', get: (e) => known(e.ecosystem) },
+    { key: 'runs', label: 'Runs as', get: (e) => known(e.origin) },
+    { key: 'vuln', label: 'Vulnerabilities', get: vulnWord },
+  ],
+};
+
 /** What a row has beyond its columns. Nothing = the row does not open. */
 const factsOf = (e: DiffEntry): [string, string][] => {
   const c = e.crypto;

@@ -17,7 +17,7 @@ import {
   IconMyTeam,
   IconBom,
 } from './SidebarIcons';
-import { Shapes, ShieldCheck, LayoutTemplate, Cpu, AppWindow, Boxes, Recycle, KeyRound, Gauge, FileText, ShoppingCart, Rocket, Monitor, ClipboardCheck, Settings, LayoutDashboard, ListChecks, ScrollText, ShieldOff, ShieldAlert, Sparkles } from 'lucide-react';
+import { Shapes, ShieldCheck, LayoutTemplate, Cpu, AppWindow, Boxes, Recycle, KeyRound, Gauge, FileText, ShoppingCart, Rocket, Monitor, ClipboardCheck, Settings, LayoutDashboard, ListChecks, ScrollText, ShieldOff, ShieldAlert, Sparkles, Layers } from 'lucide-react';
 import { Tooltip, TooltipTrigger, TooltipContent } from './ui/tooltip';
 
 // Asset sub-modules surfaced in the hover flyout (grouped with dividers).
@@ -284,35 +284,60 @@ function ComplianceNavItem({ activePage, onNavigate }: { activePage?: string; on
   );
 }
 
-/* BOM — the per-application module (Dec 2026). */
-const BOM_ITEMS: { icon: React.ReactNode; label: string; page: string; disabled?: boolean }[] = [
+/* BOM — the per-application module (Dec 2026). The menu follows the BOM project's own: BOM Inventory is a HEADING
+ * (no page of its own) over its three catalogues, drawn as a branch. Crypto & Quantum Assets is the reference's newest
+ * page and is not built yet, so it shows but cannot be opened. */
+type BomNav = { icon?: React.ReactNode; label: string; page?: string; child?: boolean; disabled?: boolean };
+const BOM_ITEMS: BomNav[] = [
   { icon: <LayoutDashboard size={16} />, label: 'Dashboard', page: 'bom-dashboard' },
-  { icon: <Boxes size={16} />, label: 'Software Components', page: 'bom-software' },
-  { icon: <Sparkles size={16} />, label: 'AI Components', page: 'bom-ai' },
+  { icon: <Boxes size={16} />, label: 'BOM Inventory' },
+  { label: 'Software components', page: 'bom-software', child: true },
+  { label: 'AI Components', page: 'bom-ai', child: true },
+  { label: 'Crypto & Quantum Assets', child: true, disabled: true },
   { icon: <ShieldAlert size={16} />, label: 'Vulnerabilities', page: 'bom-vulnerabilities' },
-  { icon: <AppWindow size={16} />, label: 'Applications', page: 'bom-applications' },
+  { icon: <Layers size={16} />, label: 'Applications', page: 'bom-applications' },
 ];
 
 /** BOM nav item with the same hover flyout. */
 function BomNavItem({ activePage, onNavigate }: { activePage?: string; onNavigate?: (page: string) => void }) {
-  const sectionActive = BOM_ITEMS.some((i) => i.page === activePage);
+  const sectionActive = BOM_ITEMS.some((i) => i.page && i.page === activePage);
+  const row = 'w-full px-3 py-2 text-[13px] text-left transition-colors flex items-center gap-2.5 whitespace-nowrap';
+  const on = 'bg-[color:var(--nav-selected-bg,#3D8BD0)] [--on-fill:var(--nav-selected-text,#fff)] text-[color:var(--on-fill,#fff)]';
+  const idle = 'hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)] text-[color:var(--detail-text,#364658)]';
+  const off = 'cursor-not-allowed text-[color:var(--detail-text-faint,#A0AEC0)]';
+  const children = BOM_ITEMS.filter((i) => i.child);
   return (
     <div className="relative group">
       <NavItem icon={<IconBom size={20} />} active={sectionActive} title="BOM" disableTooltip />
       <div className="absolute left-full top-0 z-[9999] hidden group-hover:block pl-2">
         <div className="app-menu w-[250px] bg-[color:var(--page-background-color,#fff)] rounded-lg shadow-lg border border-[color:var(--detail-border,#DFE5ED)] py-1">
-          {BOM_ITEMS.map((item) => {
-            const isActive = item.page === activePage;
+          {BOM_ITEMS.filter((i) => !i.child).map((item) => {
+            const isActive = !!item.page && item.page === activePage;
+            if (!item.page) return (
+              <div key={item.label}>
+                {/* A heading: not a link. */}
+                <div className={`${row} cursor-default text-[color:var(--detail-text,#364658)]`}>
+                  <span className="flex-shrink-0 text-[color:var(--detail-text-secondary,#6B7280)]">{item.icon}</span><span>{item.label}</span>
+                </div>
+                {/* Its pages hang off a line that drops from the middle of the heading's icon. */}
+                <div className="relative ml-[19px] pb-1">
+                  {children.map((c, i) => {
+                    const act = c.page === activePage, last = i === children.length - 1;
+                    return (
+                      <div key={c.label} className="relative pl-[13px] pr-1.5">
+                        <span aria-hidden className={`absolute left-0 top-0 w-px bg-[color:var(--border-color-hover,#CBD5E1)] ${last ? 'h-1/2' : 'h-full'}`} />
+                        <span aria-hidden className="absolute left-0 top-1/2 h-px w-[9px] bg-[color:var(--border-color-hover,#CBD5E1)]" />
+                        <button type="button" disabled={c.disabled} title={c.disabled ? 'Not available yet' : undefined}
+                          onClick={() => !c.disabled && c.page && onNavigate?.(c.page)}
+                          className={`w-full rounded px-2 py-1.5 text-left text-[13px] whitespace-nowrap transition-colors ${c.disabled ? off : act ? on : idle}`}>{c.label}</button>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            );
             return (
-              <button
-                key={item.label}
-                disabled={item.disabled}
-                title={item.disabled ? 'Not available yet' : undefined}
-                onClick={() => !item.disabled && onNavigate?.(item.page)}
-                className={`w-full px-3 py-2 text-[13px] text-left transition-colors flex items-center gap-2.5 whitespace-nowrap ${
-                  item.disabled ? 'cursor-not-allowed text-[color:var(--detail-text-faint,#A0AEC0)] opacity-60' : isActive ? 'bg-[color:var(--nav-selected-bg,#3D8BD0)] [--on-fill:var(--nav-selected-text,#fff)] text-[color:var(--on-fill,#fff)]' : 'hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)] text-[color:var(--detail-text,#364658)]'
-                }`}
-              >
+              <button key={item.label} type="button" onClick={() => onNavigate?.(item.page!)} className={`${row} ${isActive ? on : idle}`}>
                 <span className={`flex-shrink-0 ${isActive ? 'text-[color:var(--on-fill,#fff)]' : 'text-[color:var(--detail-text-secondary,#6B7280)]'}`}>{item.icon}</span>
                 <span>{item.label}</span>
               </button>

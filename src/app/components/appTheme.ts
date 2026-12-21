@@ -9,9 +9,14 @@ import { useSyncExternalStore } from 'react';
 
 /* 'black-final' = the Black theme plus the colours Zeni is finalising (3 Dec 2026). New colour changes go
  * into ITS block in theme.css (html[data-variant='final']) — Black itself is frozen for comparison. */
-export type AppPalette = 'blue' | 'black' | 'black-final';
+/* 'theme-final' = the shadcn palette: slate in Light, zinc in Dark. It rides on Black Final's structure (data-variant='final')
+ * and adds data-skin='shad'; every colour comes from the GENERATED src/styles/theme-final.css, whose rules all need that skin.
+ * Live, ONLY the BOM module wears it (Zeni, 21 Dec 2026): see isBomRoute and applyPalette's 4th argument. */
+export type AppPalette = 'blue' | 'black' | 'black-final' | 'theme-final';
 /** Black and Black Final both run on the monochrome palette. */
-export const isMono = (p: AppPalette) => p === 'black' || p === 'black-final';
+export const isMono = (p: AppPalette) => p === 'black' || p === 'black-final' || p === 'theme-final';
+/** The BOM module: its five pages and its four Admin screens. They always show Theme Final, Light or Dark per Mode. */
+export const isBomRoute = (r: { page: string; admin?: string }) => r.page.startsWith('bom-') || (r.page === 'admin' && !!r.admin?.startsWith('bom-'));
 export type AppTheme = 'light' | 'dark';
 export const DEFAULT_PALETTE: AppPalette = 'black-final';
 /* Black + Dark is the FINAL theme (Zeni, 2 Dec 2026): a visitor who has never picked one lands on it. */
@@ -43,13 +48,25 @@ export const useAppPalette = () => useSyncExternalStore(sub, readPalette, readPa
 export const useAppTheme = () => useSyncExternalStore(sub, readTheme, readTheme);
 
 /* Stamp <html>. Blue, or a screen not yet re-themed: both attributes are removed. */
-export function applyPalette(page: string, palette: AppPalette, theme: AppTheme) {
+export function applyPalette(page: string, chosen: AppPalette, theme: AppTheme, bom = false) {
+  const palette: AppPalette = bom ? 'theme-final' : chosen;
   const el = document.documentElement;
   if (isMono(palette) && MONO_PAGES.has(page)) {
     el.setAttribute('data-palette', 'mono');
-    if (palette === 'black-final') el.setAttribute('data-variant', 'final'); else el.removeAttribute('data-variant');
+    if (palette === 'black-final' || palette === 'theme-final') el.setAttribute('data-variant', 'final'); else el.removeAttribute('data-variant');
+    if (palette === 'theme-final') {
+      el.setAttribute('data-skin', 'shad');
+      /* The approved Theme Final looks, stamped with the theme (the colour file answers these attributes). */
+      const first: Record<string, string> = { ptrack: 'line', seg: 'pill', segl: 'pill', akpi: 'calm', noteact: 'neutral', noteactl: 'neutral', canvasd: 'z900', canvasl: 's75', cnode: 'calm', dswitch: 'deep', lscore: 'soft', pbar: 'mix', switchbg: 'dim', lwhead: 'final', ddim: 'd30', veil: 'v90', lvlhover: 'h100', aibtn: 'g18', lfield: 'firm', lghead: 't16', lightpill: 's50', lightav: 'tile', base: 'black', accent: 't12', avatar: 'soft', rail: 'step', sla: 'small', head: 'clean', row: 'step', idpill: 'fill', pages: 'fill', adminov: 'fill', ctrl: 'mono', tip: 'now', layer: 'deep', toast: 'soft', nbpop: 'z800', topbar: 'page', props: 'filled', aicard: 'glow', aibanner: 'lin2', ghead: 'tint', wcard: 'page', toolbar: 'filled', tabcard: 'lower' };
+      for (const k of Object.keys(first)) el.setAttribute('data-tf-' + k, first[k]);
+    } else {
+      el.removeAttribute('data-skin');
+      for (const a of [...el.getAttributeNames()]) if (a.startsWith('data-tf-')) el.removeAttribute(a);
+    }
     if (theme === 'dark') el.setAttribute('data-theme', 'dark-theme'); else el.removeAttribute('data-theme');
-  } else { el.removeAttribute('data-palette'); el.removeAttribute('data-theme'); el.removeAttribute('data-variant'); }
+  } else { el.removeAttribute('data-palette'); el.removeAttribute('data-theme'); el.removeAttribute('data-variant'); el.removeAttribute('data-skin'); }
+  /* Charts read their colours once; this tells them the page's colours just changed. */
+  window.dispatchEvent(new Event('app-palette-applied'));
 }
 
 /* A TECHNICIAN / assignee avatar. Every one reads the ONE variable --avatar-technician-bg (text:
