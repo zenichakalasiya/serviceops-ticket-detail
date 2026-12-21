@@ -93,7 +93,9 @@ export const Dash = () => <span className="text-[12px] text-[color:var(--input-p
 
 export function SourceTag({ source }: { source: BomSource }) {
   const Icon = source === 'Agent' ? Monitor : Upload;
-  return <span className={`inline-flex items-center gap-1.5 whitespace-nowrap text-[12px] ${body}`}><Icon size={13} className={muted} />{sourceLabel(source)}</span>;
+  /* The listing's BOM Source chip (Zeni, 21 Dec 2026): Endpoint on blue, Ingest on purple, so the panel, the Affected
+     lists and Admin › BOM Scope read the same as the column. */
+  return <span className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-sm px-2 py-0.5 text-[12px] ${body}`} style={{ backgroundColor: source === 'Agent' ? 'var(--blue-05,#EFF6FC)' : 'var(--bom-ingest-bg,var(--purple-05,#F3ECFB))' }}><Icon size={12} className={muted} />{sourceLabel(source)}</span>;
 }
 
 const STATUS = {

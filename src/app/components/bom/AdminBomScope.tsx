@@ -31,6 +31,9 @@ export function AdminBomScope() {
   const [menu, setMenu] = useState(false);
   const [form, setForm] = useState<{ mode: BomSource; editing?: BomApp } | null>(null);
   const [removing, setRemoving] = useState<BomApp | null>(null);
+  /* Row checkboxes (Zeni, 21 Dec 2026): pick several applications, then Download or Remove them together. */
+  const [picked, setPicked] = useState<Set<string>>(new Set());
+  const [removingMany, setRemovingMany] = useState(false);
   const setRules = (r: FilterRule[]) => { setRulesRaw(r); setPage(1); };
 
   const attrs = useMemo(() => [
@@ -65,11 +68,17 @@ export function AdminBomScope() {
   ];
   const grid = useSortDragColumns(cols);
   const pageRows = grid.apply(rows).slice((page - 1) * perPage, page * perPage);
+  const pickedRows = apps.filter((a) => picked.has(a.id));
+  const allOnPage = pageRows.length > 0 && pageRows.every((a) => picked.has(a.id));
+  const someOnPage = pageRows.some((a) => picked.has(a.id));
+  const togglePage = () => setPicked((s0) => { const n = new Set(s0); pageRows.forEach((a) => (allOnPage ? n.delete(a.id) : n.add(a.id))); return n; });
+  const toggle = (id: string) => setPicked((s0) => { const n = new Set(s0); n.has(id) ? n.delete(id) : n.add(id); return n; });
+  const box = 'size-3.5 cursor-pointer rounded border-[color:var(--field-border-color,#d1d5db)] accent-[color:var(--detail-accent,#3D8BD0)]';
   const add = (mode: BomSource) => { setMenu(false); setForm({ mode }); };
-  const download = () => exportTable({
+  const download = (only?: BomApp[]) => exportTable({
     format: 'CSV', name: 'bom-scope', title: 'BOM Scope', head: [],
     columns: ['ID', 'Application', 'Version', 'BOM Source', 'Scan Path', 'Endpoint', 'CI', 'Manufacturer', 'Created Date', 'Created By', 'Last Updated Date'],
-    rows: rows.map((a) => [a.id, a.name, a.version, sourceLabel(a.source), a.scanPath ?? '—', a.agent ? `${endpointCode(a.agent)} · ${a.agent.hostName}` : '—', a.linkedCi?.id ?? '—', a.publisher, a.createdAt ?? a.addedOn, a.addedBy, a.updatedAt ?? '—']),
+    rows: (only ?? rows).map((a) => [a.id, a.name, a.version, sourceLabel(a.source), a.scanPath ?? '—', a.agent ? `${endpointCode(a.agent)} · ${a.agent.hostName}` : '—', a.linkedCi?.id ?? '—', a.publisher, a.createdAt ?? a.addedOn, a.addedBy, a.updatedAt ?? '—']),
   });
 
   return (
@@ -89,7 +98,7 @@ export function AdminBomScope() {
         </div>
         <TicketFilterBar rules={rules} setRules={setRules} noun="application" attrs={attrs} quickFilters={quick} />
         <div className="ml-auto flex items-center gap-2">
-          <button type="button" aria-label="Download" title="Download" className={`${iconBtn} !size-9`} onClick={download}><Download size={16} /></button>
+          <button type="button" aria-label="Download" title="Download" className={`${iconBtn} !size-9`} onClick={() => download()}><Download size={16} /></button>
           <button type="button" aria-label="Refresh" title="Refresh" className={`${iconBtn} !size-9`} onClick={() => toast.success('BOM scope refreshed')}><RefreshCw size={16} /></button>
           <div className="relative flex-shrink-0">
             <button type="button" aria-haspopup="menu" aria-expanded={menu} onClick={() => setMenu((v) => !v)} className={`${btnPrimary} h-9`}><Plus size={15} />Add Application<ChevronDown size={14} /></button>
@@ -108,12 +117,29 @@ export function AdminBomScope() {
         </div>
       </div>
 
+      {picked.size > 0 && (
+        <div className="mb-3 flex flex-wrap items-center gap-3 rounded-md border border-[color:var(--detail-border,#E3E8EF)] bg-[color:var(--page-background-color,#fff)] px-3.5 py-2 shadow-[0_1px_2px_rgba(16,24,40,0.04),0_2px_6px_rgba(16,24,40,0.06)]">
+          <span className="inline-flex h-[22px] min-w-[22px] items-center justify-center rounded-md bg-[color:var(--detail-pill-bg,#EAF2FB)] px-1.5 text-[12px] font-semibold tabular-nums text-[color:var(--detail-accent,#3D8BD0)]">{picked.size}</span>
+          <span className={`text-[13px] ${muted}`}>{picked.size === 1 ? 'application' : 'applications'} selected</span>
+          <span className="h-4 w-px bg-[color:var(--neutral-lighter,#E3E8EF)]" />
+          <button type="button" onClick={() => setPicked(new Set())} className={linkBtn}>Unselect all</button>
+          <div className="ml-auto flex items-center gap-2">
+            <button type="button" onClick={() => download(pickedRows)} className={`${btnSecondary} h-8`}><Download size={14} />Download</button>
+            <button type="button" onClick={() => setRemovingMany(true)} className={`${btnSecondary} h-8 text-[color:var(--detail-tag-danger-text,#B42318)]`}><Trash2 size={14} />Remove from scope</button>
+          </div>
+        </div>
+      )}
       <div className="-mx-4 overflow-x-auto">
-        <table className="w-full min-w-[1580px] table-fixed leading-5">
-          <colgroup>{grid.shown.map((c) => <col key={c.key} className={c.width} />)}</colgroup>
-          <thead data-grid-head="" className="border-b border-[color:var(--detail-border,#e5e7eb)]"><tr>{grid.shown.map((c) => grid.header(c))}</tr></thead>
+        <table className="w-full min-w-[1620px] table-fixed leading-5">
+          <colgroup><col className="w-[44px]" />{grid.shown.map((c) => <col key={c.key} className={c.width} />)}</colgroup>
+          <thead data-grid-head="" className="border-b border-[color:var(--detail-border,#e5e7eb)]"><tr>
+            <th className="pl-4 pr-0 text-left"><input type="checkbox" aria-label="Select all applications on this page" className={box} checked={allOnPage} ref={(el) => { if (el) el.indeterminate = someOnPage && !allOnPage; }} onChange={togglePage} /></th>
+            {grid.shown.map((c) => grid.header(c))}
+          </tr></thead>
           <tbody className="divide-y divide-[color:var(--detail-border-soft,#e5e7eb)] bg-[color:var(--page-background-color,#fff)]">
-            {pageRows.map((a) => <tr key={a.id} className="group transition-colors hover:bg-[color:var(--grid-row-hover,#FBFCFD)]">{grid.shown.map((c) => <td key={c.key} className="px-4 py-3">{c.cell(a)}</td>)}</tr>)}
+            {pageRows.map((a) => <tr key={a.id} data-row-on={picked.has(a.id) ? '' : undefined} className={`group transition-colors hover:bg-[color:var(--grid-row-hover,#FBFCFD)] ${picked.has(a.id) ? 'bg-[color:var(--grid-row-selected,#F5F9FF)]' : ''}`}>
+              <td className="pl-4 pr-0"><input type="checkbox" aria-label={`Select ${a.name}`} className={box} checked={picked.has(a.id)} onChange={() => toggle(a.id)} /></td>
+              {grid.shown.map((c) => <td key={c.key} className="px-4 py-3">{c.cell(a)}</td>)}</tr>)}
           </tbody>
         </table>
       </div>
@@ -129,6 +155,8 @@ export function AdminBomScope() {
       <Pagination currentPage={page} totalPages={Math.max(1, Math.ceil(rows.length / perPage))} itemsPerPage={perPage} totalItems={rows.length} onPageChange={setPage} onItemsPerPageChange={(n) => { setPerPage(n); setPage(1); }} />
 
       {form && <BomApplicationForm key={form.editing?.id ?? form.mode} {...form} onClose={() => setForm(null)} />}
+      {removingMany && <ConfirmBox title={`Remove ${pickedRows.length} application${pickedRows.length === 1 ? '' : 's'} from BOM scope?`} text="All of their BOM data (SBOM, CBOM and AI BOM, every version) will be permanently deleted from the server." action="Remove" onCancel={() => setRemovingMany(false)}
+        onConfirm={() => { pickedRows.forEach((a) => removeApplication(a.id)); toast.success(`${pickedRows.length} application${pickedRows.length === 1 ? '' : 's'} removed`); setPicked(new Set()); setRemovingMany(false); }} />}
       {removing && <ConfirmBox title={`Remove ${removing.name} from BOM scope?`} text="All of its BOM data (SBOM, CBOM and AI BOM, every version) will be permanently deleted from the server." action="Remove" onCancel={() => setRemoving(null)}
         onConfirm={() => { removeApplication(removing.id); toast.success(`${removing.name} removed`); setRemoving(null); }} />}
     </div>
