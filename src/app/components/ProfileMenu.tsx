@@ -88,10 +88,11 @@ export function ProfileMenu() {
           {rethemed && (
             <div className="border-t border-[color:var(--detail-border-soft,#EEF2F6)] px-4 py-3">
               <div className="mb-1.5 text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">Colour theme</div>
-              <div className="pill-track w-full" role="radiogroup" aria-label="Colour theme">
+              <div className="pill-track w-full" role="radiogroup" aria-label="Colour theme" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', height: 'auto', gap: 2 }}>
                 <button type="button" aria-pressed={palette === 'blue'} onClick={() => setAppPalette('blue')}>Blue</button>
                 <button type="button" aria-pressed={palette === 'black'} onClick={() => setAppPalette('black')}>Black</button>
                 <button type="button" aria-pressed={palette === 'black-final'} onClick={() => setAppPalette('black-final')}>Black Final</button>
+                <button type="button" aria-pressed={palette === 'theme-final'} onClick={() => setAppPalette('theme-final')}>Theme Final</button>
               </div>
             </div>
           )}

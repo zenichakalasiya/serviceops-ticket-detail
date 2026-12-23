@@ -29,7 +29,7 @@ const faint = 'text-[color:var(--detail-text-faint,#9CA3AF)]';
 type RailUi = 'r2' | 'r3' | 'r5';
 const RAIL_KEY = 'bomVersionRailUi';
 const RAIL_LABEL: Record<RailUi, string> = { r2: 'R2 · Current tinted, older quieter', r3: 'R3 · Version circles with a line', r5: 'R5 · Version circles, no line' };
-function useRailUi(): [RailUi, (v: RailUi) => void] {
+export function useRailUi(): [RailUi, (v: RailUi) => void] {
   const [v, setV] = useState<RailUi>(() => { try { const x = localStorage.getItem(RAIL_KEY); return (x && x in RAIL_LABEL ? x : 'r2') as RailUi; } catch { return 'r2'; } });
   return [v, (n) => { setV(n); try { localStorage.setItem(RAIL_KEY, n); } catch { /* private mode */ } }];
 }
@@ -46,8 +46,8 @@ function Count({ n, color, tip, onClick, children }: { n: number; color: string;
     </Tooltip>
   );
 }
-const Block = ({ title, children }: { title: string; children: React.ReactNode }) => (
-  <div className="min-w-0"><p className={`mb-1.5 text-[12px] ${muted}`}>{title}</p><div className="flex min-h-6 flex-wrap items-center gap-x-4 gap-y-1">{children}</div></div>
+const Block = ({ title, children, split }: { title: string; children: React.ReactNode; /** a divider before it (Zeni, 23 Dec 2026) */ split?: boolean }) => (
+  <div className={`min-w-0 ${split ? '@3xl:border-l @3xl:border-[color:var(--detail-border,#E5E7EB)] @3xl:pl-10' : ''}`}><p className={`mb-1.5 text-[12px] ${muted}`}>{title}</p><div className="flex min-h-6 flex-wrap items-center gap-x-4 gap-y-1">{children}</div></div>
 );
 
 export function BomVersionsTab({ app, type, onIngest }: { app: BomApp; type: BomType; onIngest: () => void }) {
@@ -58,7 +58,8 @@ export function BomVersionsTab({ app, type, onIngest }: { app: BomApp; type: Bom
   const [runs, setRuns] = useState<{ title: string; sub: string; runs: BomRun[] } | null>(null);
   const [download, setDownload] = useState<number | null>(null);
   const Icon = TYPE_ICON[type];
-  const [rail, setRail] = useRailUi();
+  /* R3 is FINAL (Zeni, 23 Dec 2026): version circles joined by a line. R2 / R5 stay built; the switch is gone. */
+  const rail: RailUi = 'r3';
 
   if (app.scanState === 'Queued') return (
     <EmptyBom icon={<ScanLine size={22} />} title="First scan queued" text={<>The agent on {app.agent?.hostName} scans {app.scanPath} on its next check-in. The first SBOM, CBOM and AI BOM appear here as version 1.</>} />
@@ -83,11 +84,11 @@ export function BomVersionsTab({ app, type, onIngest }: { app: BomApp; type: Bom
           <TooltipContent side="right" className="max-w-[320px] text-wrap">A version appears only when a scan finds a change. Newest first; the current version is outlined.</TooltipContent>
         </Tooltip>
         <div className="ml-auto flex items-center gap-2">
-          <div className="pill-track" role="group" aria-label="Version rail layout">
+          {false && <div className="pill-track" role="group" aria-label="Version rail layout">
             {(Object.keys(RAIL_LABEL) as RailUi[]).map((r) => (
-              <Tooltip key={r} delayDuration={0}><TooltipTrigger asChild><button type="button" aria-pressed={rail === r} onClick={() => setRail(r)}>{r.toUpperCase()}</button></TooltipTrigger><TooltipContent side="bottom">{RAIL_LABEL[r]}</TooltipContent></Tooltip>
+              <Tooltip key={r} delayDuration={0}><TooltipTrigger asChild><button type="button" aria-pressed={rail === r}>{r.toUpperCase()}</button></TooltipTrigger><TooltipContent side="bottom">{RAIL_LABEL[r]}</TooltipContent></Tooltip>
             ))}
-          </div>
+          </div>}
           <VersionDateSearch value={dates} onChange={setDates} />
           <Tooltip>
             <TooltipTrigger asChild><span className="inline-flex"><button type="button" disabled={versions.length < 2} onClick={() => setCompare({})} className={`${btnSecondary} h-8 disabled:pointer-events-none`}><Columns3 size={15} />Compare versions</button></span></TooltipTrigger>
@@ -106,27 +107,34 @@ export function BomVersionsTab({ app, type, onIngest }: { app: BomApp; type: Bom
             tip={v[field] > 0 ? `View the ${v[field]} ${itemNoun(type, v[field])} ${field}` : `No ${itemNoun(type, 2)} ${field}`}><CIcon size={15} />{v[field]}</Count>
         ));
         const last = i === shown.length - 1;
-        const card = (
-          <div className={`rounded-lg border px-4 py-3 ${current
-            /* R2: the current version on a slight tint; older ones on the page colour with a softer line, their contents quieter */
-            ? `border-[color:var(--detail-accent,#3D8BD0)] ${rail === 'r2' ? 'bg-[color:var(--bom-current-bg,var(--detail-surface,#F9FAFB))]' : 'bg-[color:var(--page-background-color,#fff)]'}`
-            : rail === 'r2' ? 'border-[color:var(--detail-border-soft,#EEF2F6)] bg-[color:var(--page-background-color,#fff)] opacity-70 transition-opacity hover:opacity-100' : 'border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)]'}`}>
-            <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-              {rail !== 'r3' && rail !== 'r5' && <span className={`text-[15px] font-semibold ${body}`}>v{v.v}</span>}
-              <span className={`text-[13px] ${body}`}>{v.generatedAt}</span>
-              {current && <ToneTag tone="info">Current</ToneTag>}
-              {!current && <div className="ml-3 flex items-center gap-5"><VersionCves v={v} onOpen={() => setItems({ v: v.v, cves: true })} />{changes}</div>}
-              <div className="ml-auto flex items-center gap-2">
+        const actions = (
+              <div className="ml-auto flex flex-shrink-0 items-center gap-2">
                 <div className="relative">
                   <button type="button" title={`Download v${v.v}`} aria-label={`Download v${v.v}`} onClick={() => setDownload(download === v.v ? null : v.v)} className={iconBtn}><Download size={15} /></button>
                   {download === v.v && <DownloadPopover version={v} type={type} productLabel={label} count={count} onClose={() => setDownload(null)} />}
                 </div>
                 <button type="button" onClick={() => setItems({ v: v.v })} className="inline-flex h-8 items-center gap-1 rounded px-2 text-[13px] font-medium text-[color:var(--page-link-color,#3D8BD0)] hover:underline">{VIEW[type]} · {count}<ChevronRight size={14} /></button>
               </div>
+        );
+        const card = (
+          <div className={`rounded-lg border px-4 py-3 ${current
+            /* R2: the current version on a slight tint; older ones on the page colour with a softer line, their contents quieter */
+            ? `border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--bom-current-bg,var(--detail-surface,#F9FAFB))]`
+            : rail === 'r2' ? 'border-[color:var(--detail-border-soft,#EEF2F6)] bg-[color:var(--page-background-color,#fff)] opacity-70 transition-opacity hover:opacity-100' : 'border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)]'}`}>
+            {/* Current version (Zeni, 23 Dec 2026): download and View components sit centred on the WHOLE card, not on its top line. */}
+            <div className={current ? 'flex items-center gap-4' : ''}><div className={current ? 'min-w-0 flex-1' : 'contents'}>
+            <div className="flex min-h-8 flex-wrap items-center gap-x-3 gap-y-2">
+              {rail !== 'r3' && rail !== 'r5' && <span className={`text-[15px] font-semibold ${body}`}>v{v.v}</span>}
+              <span className={`text-[13px] ${body}`}>{v.generatedAt}</span>
+              {current && <ToneTag tone="info">Current</ToneTag>}
+              {!current && <div className="ml-3 flex items-center gap-5"><VersionCves v={v} onOpen={() => setItems({ v: v.v, cves: true })} />{changes}</div>}
+              {!current && actions}
             </div>
             {current && <CurrentFacts app={app} type={type} v={v} changes={changes} onCves={() => setItems({ v: v.v, cves: true })} />}
+            </div>{current && actions}</div>
           </div>
         );
+
         /* R3 (Zeni, 21 Dec 2026): a small, crisp 26px circle centred on the card's FIRST line (card border 1 + padding 12 +
            half the 32px row = 29px → circle top 16px). The joining line is 1px in the panel line colour — light in Light,
            dark in Dark — and runs through the gap to the next circle. */
@@ -167,13 +175,13 @@ function VersionCves({ v, onOpen }: { v: BomVersion; onOpen: () => void }) {
 function CurrentFacts({ app, type, v, changes, onCves }: { app: BomApp; type: BomType; v: BomVersion; changes: React.ReactNode; onCves: () => void }) {
   const s = versionStats(app.id, scopeKey(app), type, v.v);
   return (
-    <div className="mt-[25px] grid grid-cols-1 gap-x-10 gap-y-4 @3xl:grid-cols-[auto_1fr_auto]">
+    <div className="mt-[25px] grid grid-cols-1 gap-x-10 gap-y-4 @3xl:grid-cols-[auto_auto_auto] @3xl:justify-start">
       <Block title="Component changes">{changes}</Block>
-      <Block title="Vulnerabilities">
+      <Block title="Vulnerabilities" split>
         <Count n={s.cves} color="var(--detail-tag-danger-text,#DC2626)" onClick={onCves} tip={s.cves > 0 ? `View the ${s.cves} finding${plural(s.cves)}` : 'No findings in this version'}><span className="text-[18px] leading-6">{s.cves}</span><span className={`font-normal ${muted}`}>findings</span></Count>
         {SEVERITIES.map((k) => <Count key={k} n={s.bySeverity[k]} color={SEV_COLOR[k]} onClick={onCves} tip={s.bySeverity[k] > 0 ? `View the ${s.bySeverity[k]} ${k} CVE${plural(s.bySeverity[k])}` : `No ${k} CVEs in this version`}>{s.bySeverity[k]}<span className={`font-normal ${muted}`}>{k}</span></Count>)}
       </Block>
-      <Block title="Packages with findings"><span className={`text-[18px] font-semibold leading-6 ${body}`}>{s.vulnerablePackages}</span><span className={`-ml-2.5 text-[13px] ${muted}`}>/ {s.totalPackages} packages</span></Block>
+      <Block title="Packages with findings" split><span className={`text-[18px] font-semibold leading-6 ${body}`}>{s.vulnerablePackages}</span><span className={`-ml-2.5 text-[13px] ${muted}`}>/ {s.totalPackages} packages</span></Block>
     </div>
   );
 }

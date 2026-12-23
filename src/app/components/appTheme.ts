@@ -39,7 +39,7 @@ export const MONO_PAGES = new Set<string>([
 
 const get = (k: string) => { try { return localStorage.getItem(k); } catch { return null; } };
 const put = (k: string, v: string) => { try { localStorage.setItem(k, v); } catch { /* private mode */ } window.dispatchEvent(new Event(EVT)); };
-const readPalette = (): AppPalette => { const v = get(P_KEY); return v === 'black' || v === 'blue' || v === 'black-final' ? v : DEFAULT_PALETTE; };
+const readPalette = (): AppPalette => { const v = get(P_KEY); return v === 'black' || v === 'blue' || v === 'black-final' || v === 'theme-final' ? v : DEFAULT_PALETTE; };
 const readTheme = (): AppTheme => { const v = get(T_KEY); return v === 'dark' || v === 'light' ? v : DEFAULT_THEME; };
 export const setAppPalette = (p: AppPalette) => put(P_KEY, p);
 export const setAppTheme = (t: AppTheme) => put(T_KEY, t);
@@ -49,7 +49,10 @@ export const useAppTheme = () => useSyncExternalStore(sub, readTheme, readTheme)
 
 /* Stamp <html>. Blue, or a screen not yet re-themed: both attributes are removed. */
 export function applyPalette(page: string, chosen: AppPalette, theme: AppTheme, bom = false) {
-  const palette: AppPalette = bom ? 'theme-final' : chosen;
+  /* BOM follows the chosen theme like every module (Zeni, 23 Dec 2026): Black Final shows Black Final, Theme Final shows
+     Theme Final. `bom` is kept for callers but no longer forces Theme Final. */
+  /* Live (Zeni, 23 Dec 2026): Theme Final is published for the BOM module only, so on any other page it shows Black Final. */
+  const palette: AppPalette = chosen === 'theme-final' && !bom ? 'black-final' : chosen;
   const el = document.documentElement;
   if (isMono(palette) && MONO_PAGES.has(page)) {
     el.setAttribute('data-palette', 'mono');
