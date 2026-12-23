@@ -29,7 +29,7 @@ import { ApprovalPill } from './ApprovalPill';
 import { VM_CVE_FILTER_ATTRS, VM_ENDPOINT_FILTER_ATTRS, VM_FIX_FILTER_ATTRS, VM_EXC_FILTER_ATTRS, VM_PRIO_OPTIONS } from './vm/vmFilterAttrs';
 import { useVmEpColUi } from './vm/vmCveUi';
 import { POLICY_FILTER_ATTRS, POLICY_RESULT_OPTIONS, POLICY_STATUS_OPTIONS, POSTURE_OPTIONS, SCAN_STATUS_OPTIONS, VIZ_BENCHMARK_FILTER_ATTRS, VIZ_RESOURCE_FILTER_ATTRS, VIZ_RULE_FILTER_ATTRS } from './complianceFilterAttrs';
-import { BOM_AI_FILTER_ATTRS, BOM_APP_FILTER_ATTRS, BOM_SEVERITY_OPTIONS, BOM_SOFT_FILTER_ATTRS, BOM_STATUS_OPTIONS, BOM_VULN_FILTER_ATTRS } from './bom/bomFilterAttrs';
+import { BOM_AI_FILTER_ATTRS, BOM_APP_FILTER_ATTRS, BOM_SEVERITY_OPTIONS, BOM_SOFT_FILTER_ATTRS, BOM_STATUS_OPTIONS, BOM_VULN_FILTER_ATTRS, LICENCE_GROUPS, licenceGroup, licencePillStyle } from './bom/bomFilterAttrs';
 import { CountTile, RefId } from './bom/RefId';
 import { MoreCell } from './ComplianceShared';
 import { APT_FILTER_ATTRS } from './automaticPatchTests';
@@ -2168,34 +2168,40 @@ export function TicketTable({
     ],
     /* BOM › Software Components · AI Components · Vulnerabilities. */
     'bom-soft': [
-        { key: 'id', label: 'ID', w: 130 }, { key: 'subject', label: 'Component', flex: true, w: 230, maxW: 320 }, { key: 'x_bomVersion', label: 'Version', w: 120 }, { key: 'x_ecosystem', label: 'Ecosystem', w: 120 },
-        { key: 'x_purl', label: 'PURL', w: 280 }, { key: 'x_bomApps', label: 'Applications', w: 130 }, { key: 'x_bomVulns', label: 'Vulnerabilities', w: 150 }, { key: 'x_bomCrit', label: 'Criticality', w: 130 },
-        { key: 'x_fixVersion', label: 'Fix Version', w: 130 }, { key: 'x_license', label: 'License', w: 200 },
+        /* BOM KPI & Columns decision (23 Dec 2026, 4.4): who · how bad · what fixes it · where · technical. */
+        { key: 'id', label: 'ID', w: 130 }, { key: 'subject', label: 'Component', flex: true, w: 230, maxW: 320 }, { key: 'x_bomVersion', label: 'Version', w: 120 },
+        { key: 'x_bomCrit', label: 'Severity', w: 130 }, { key: 'x_bomVulns', label: 'CVEs', w: 100 }, { key: 'x_fixVersion', label: 'Fix Version', w: 130 },
+        { key: 'x_bomApps', label: 'Applications', w: 130 }, { key: 'x_bomEps', label: 'Endpoints', w: 120 }, { key: 'x_ecosystem', label: 'Ecosystem', w: 120 },
+        { key: 'x_license', label: 'Licence', w: 200 }, { key: 'x_purl', label: 'PURL', w: 280 },
     ],
     'bom-ai': [
-        { key: 'id', label: 'ID', w: 120 }, { key: 'subject', label: 'Component', flex: true, w: 280, maxW: 380 }, { key: 'x_aiKind', label: 'Component Type', w: 160 }, { key: 'x_aiModel', label: 'Model ID / Version', w: 250 },
-        { key: 'x_aiProvider', label: 'Provider', w: 170 }, { key: 'x_bomApps', label: 'Applications', w: 130 }, { key: 'x_bomEps', label: 'Endpoints', w: 120 }, /* no Vulnerabilities column (Zeni, 21 Dec 2026) */
+        /* Decision md 4.6: Type · Version · Provider · End of Life · CVEs; Model ID, Criticality, Priority removed. */
+        { key: 'id', label: 'ID', w: 120 }, { key: 'subject', label: 'Component', flex: true, w: 280, maxW: 380 }, { key: 'x_aiKind', label: 'Type', w: 160 }, { key: 'x_aiModel', label: 'Version', w: 130 },
+        { key: 'x_aiProvider', label: 'Provider', w: 160 }, { key: 'x_aiEol', label: 'End of Life', w: 140 }, { key: 'x_aiCves', label: 'CVEs', w: 120 },
+        { key: 'x_bomApps', label: 'Applications', w: 130 }, { key: 'x_bomEps', label: 'Endpoints', w: 120 },
     ],
     'bom-vuln': [
-        { key: 'id', label: 'ID', w: 180 }, { key: 'subject', label: 'Description', flex: true, w: 340, maxW: 460 }, { key: 'x_severity', label: 'Severity', w: 120 }, { key: 'x_cwe', label: 'CWE ID', w: 110 },
-        { key: 'x_bomComps', label: 'Components', w: 220 }, { key: 'x_bomApps', label: 'Applications', w: 130 }, { key: 'x_bomEps', label: 'Impacted Endpoints', w: 180 }, { key: 'x_bomPatch', label: 'Patch Availability', w: 170 },
-        { key: 'x_bomCvss', label: 'CVSS 3.1 Score', w: 150 }, { key: 'x_bomExploit', label: 'Exploit Status', w: 140 }, { key: 'x_bomPublished', label: 'Published Date', w: 150 },
+        /* Decision md 4.5: Exploit Status removed (KEV is Phase 2). */
+        { key: 'id', label: 'ID', w: 180 }, { key: 'x_severity', label: 'Severity', w: 120 }, { key: 'x_bomCvss', label: 'CVSS Score', w: 120 },
+        { key: 'subject', label: 'Description', flex: true, w: 340, maxW: 460 }, { key: 'x_bomPatch', label: 'Fix Available', w: 130 },
+        { key: 'x_bomComps', label: 'Components', w: 220 }, { key: 'x_bomApps', label: 'Applications', w: 130 }, { key: 'x_bomEps', label: 'Impacted Endpoints', w: 180 },
+        { key: 'x_cwe', label: 'CWE ID', w: 110 }, { key: 'x_bomPublished', label: 'Published Date', w: 150 },
     ],
     /* BOM › Applications. */
     'bom-app': [
+        /* Decision md 4.1: CVEs added; Crypto Assets and Created Date removed; CI kept after Endpoint (Zeni, 23 Dec 2026). */
         { key: 'id', label: 'ID', w: 100 },
         { key: 'subject', label: 'Application', flex: true, w: 230, maxW: 320 },
+        { key: 'x_bomStatus', label: 'BOM Status', w: 130 },
+        { key: 'x_bomCves', label: 'CVEs', w: 150 },
+        { key: 'x_bomVulns', label: 'Vulnerable Components', w: 190 },
+        { key: 'x_bomComponents', label: 'Software Components', w: 180 },
+        { key: 'x_bomAi', label: 'AI Components', w: 140 },
         { key: 'x_bomSource', label: 'BOM Source', w: 130 },
-        { key: 'x_scanPath', label: 'Scan Path', w: 230 },
         { key: 'x_bomEndpoint', label: 'Endpoint', w: 140 },
         { key: 'x_bomCi', label: 'CI', w: 130 },
+        { key: 'x_scanPath', label: 'Scan Path', w: 230 },
         { key: 'x_manufacturer', label: 'Manufacturer', w: 170 },
-        { key: 'x_bomStatus', label: 'BOM Status', w: 130 },
-        { key: 'x_bomComponents', label: 'Software Components', w: 180 },
-        { key: 'x_bomVulns', label: 'Vulnerable Components', w: 190 },
-        { key: 'x_bomCrypto', label: 'Crypto Assets', w: 130 },
-        { key: 'x_bomAi', label: 'AI Components', w: 140 },
-        { key: 'x_createdAt', label: 'Created Date', w: 180 },
         { key: 'x_updatedAt', label: 'Last Updated Date', w: 180 },
     ],
     /* Vulnerability (New) — the reference build's three lists, column for column. */
@@ -2566,7 +2572,7 @@ export function TicketTable({
   // The stored value is the ordered VISIBLE set — removing a column persists too.
   /* A listing whose DEFAULT columns changed bumps its key here, or a browser holding the old saved
      set never shows the new columns (Compliance Policy, 15 Nov 2026: Enable + Compliance Result). */
-  const COL_KEY_VERSION: Record<string, string> = { 'bom-ai': 'V2', 'compliance-policy': 'V6', 'cviz-rule': 'V4', 'cviz-resource': 'V4', 'vm-endpoint': 'V4', 'vm-cve': 'V9', 'vm-fix': 'V6', 'vm-fix2': 'V1', 'vm-manual': 'V2', gallery: 'V5' };
+  const COL_KEY_VERSION: Record<string, string> = { 'bom-ai': 'V3', 'bom-soft': 'V2', 'bom-vuln': 'V2', 'bom-app': 'V2', 'compliance-policy': 'V6', 'cviz-rule': 'V4', 'cviz-resource': 'V4', 'vm-endpoint': 'V4', 'vm-cve': 'V9', 'vm-fix': 'V6', 'vm-fix2': 'V1', 'vm-manual': 'V2', gallery: 'V5' };
   const COL_ORDER_KEY = moduleCols ? `${moduleCols}ListColumns${COL_KEY_VERSION[moduleCols] ?? 'V2'}` : 'ticketListColumnsV2';
   const [colOrder, setColOrder] = useState<string[]>(() => {
     try {
@@ -3193,7 +3199,7 @@ export function TicketTable({
     if (String(moduleCols ?? '').startsWith('bom-') && key.startsWith('x_') && !DATE_TIME_COLS.has(key)) {
       const t = ticket as any, v = t[key];
       const td = (c: React.ReactNode) => <td className="overflow-hidden px-4 py-3 whitespace-nowrap">{c}</td>;
-      if (v === null || v === undefined || v === '' || (v === 0 && key !== 'x_bomVulns' && key !== 'x_bomEps')) return td(<span className="text-[12px] text-[color:var(--input-placeholder-color,#B6C0CC)]">—</span>);
+      if (v === null || v === undefined || v === '' || (v === 0 && key !== 'x_bomVulns' && key !== 'x_bomEps' && key !== 'x_bomCves' && key !== 'x_aiCves')) return td(<span className="text-[12px] text-[color:var(--input-placeholder-color,#B6C0CC)]">—</span>);
       if (key === 'x_bomEndpoint' || key === 'x_bomCi') {
         const ep = key === 'x_bomEndpoint';
         return td(
@@ -3215,12 +3221,19 @@ export function TicketTable({
       if (key === 'x_bomExploit' || key === 'x_bomPatch') return td(<span className="text-[12px] text-[color:var(--detail-text-secondary,#64748B)]">{v}</span>);
       if (key === 'x_bomStatus') return td(<StatusPill colorText label={v} color={BOM_STATUS_OPTIONS.find((o) => o.label === v)?.color ?? '#94A3B8'} />);
       if (key === 'x_bomVulns') return td(<CountTile n={v} />);
+      /* Application CVEs: the count, with a small "N critical" tag when it has any (decision md 4.1). */
+      if (key === 'x_bomCves') return td(<span className="inline-flex items-center gap-2"><CountTile n={v} />{t.x_bomCvesCrit > 0 && <span className="whitespace-nowrap rounded-sm bg-[color:var(--detail-tag-danger-bg,#FEF3F2)] px-1.5 py-0.5 text-[11px] font-medium text-[color:var(--detail-tag-danger-text,#B42318)]">{t.x_bomCvesCrit} critical</span>}</span>);
+      /* AI End of Life: the shutdown date, red once passed (decision md 5.2). */
+      if (key === 'x_aiEol') return td(<span className="text-[12px] tabular-nums" style={{ color: t.x_aiEolPast ? 'var(--detail-tag-danger-text,#B42318)' : 'var(--detail-text,#364658)' }}>{v}</span>);
+      /* AI CVEs: "2 · high" — the count and the worst severity. */
+      if (key === 'x_aiCves') return td(<span className="inline-flex items-center gap-1.5 text-[12px] text-[color:var(--detail-text,#364658)]"><span className="tabular-nums">{v}</span>{t.x_bomWorst && <><span className="text-[color:var(--detail-text-muted,#7B8FA5)]">·</span><span style={{ color: BOM_SEVERITY_OPTIONS.find((o) => o.label === t.x_bomWorst)?.color }}>{String(t.x_bomWorst).toLowerCase()}</span></>}</span>);
       if (key === 'x_bomCrit' || key === 'x_severity') return td(<SeverityShield label={v} color={BOM_SEVERITY_OPTIONS.find((o) => o.label === v)?.color ?? '#94A3B8'} />);
       if (key === 'x_bomFindings') return td(<span className="inline-flex items-center gap-2"><CountTile n={v} /><span className="text-[12px] text-[color:var(--detail-text-secondary,#4A5568)]">{t.x_bomWorst}</span></span>);
       if (key === 'x_bomCvss') return td(<span className="text-[12px] font-semibold tabular-nums" style={{ color: v >= 9 ? 'var(--vm-p0,var(--sev-critical,#D92D20))' : v >= 7 ? 'var(--vm-p2,var(--sev-high,#EA580C))' : v >= 4 ? 'var(--vm-p3,var(--sev-medium,#CA8A04))' : 'var(--vm-p4,var(--sev-low,#16A34A))' }}>{Number(v).toFixed(1)}</span>);
       if (key === 'x_bomPublished') return td(<span className="text-[12px] text-[color:var(--detail-text,#364658)]">{(v as Date).toLocaleDateString('en-US', { month: 'short', day: '2-digit', year: 'numeric' })}</span>);
       if (key === 'x_bomExploit' && v === 'Yes') return td(<span className="rounded-sm bg-[color:var(--detail-tag-danger-bg,#FEF3F2)] px-1.5 py-0.5 text-[12px] font-medium text-[color:var(--detail-tag-danger-text,#B42318)]">Yes</span>);
-      if (key === 'x_license' && t.x_licFlag === 'Yes') return td(<span title="Copyleft or dual-licensed: worth a legal review" className="inline-block max-w-full truncate rounded-sm bg-[color:var(--detail-tag-warning-bg,#FEF7E6)] px-1.5 py-0.5 align-middle text-[12px] font-medium text-[color:var(--detail-tag-warning-text,#B54708)]">{v}</span>);
+      /* Licence pill coloured by its risk group (Zeni, 23 Dec 2026). */
+      if (key === 'x_license') { const g = licenceGroup(v); const def = LICENCE_GROUPS.find((x) => x.id === g)!; return td(<span title={`${def.label}: ${def.hint}`} className="inline-block max-w-full truncate rounded-sm px-1.5 py-0.5 align-middle text-[12px] font-medium" style={licencePillStyle(g)}>{v}</span>); }
       if (key === 'x_bomComps') { const l = String(v).split('|'); return td(<span className="flex min-w-0 items-center gap-1.5 text-[12px] text-[color:var(--detail-text,#364658)]"><span className="truncate" title={l[0]}>{l[0]}</span>{l.length > 1 && <span title={l.slice(1).join('\n')} className="flex-shrink-0 rounded bg-[color:var(--detail-segment-active-bg,#EEF2F6)] px-1 text-[11px] font-medium text-[color:var(--detail-text-secondary,#64748B)]">+{l.length - 1}</span>}</span>); }
       const s = typeof v === 'number' ? v.toLocaleString() : String(v);
       return td(<span className="block truncate text-[12px] tabular-nums text-[color:var(--detail-text,#364658)]" title={s}>{s}</span>);

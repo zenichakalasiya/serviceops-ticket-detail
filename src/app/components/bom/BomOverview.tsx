@@ -5,14 +5,21 @@
  *   V3 Act first one list of what needs attention, licences as a single line */
 import { useMemo, useState } from 'react';
 import type { ReactNode } from 'react';
-import { Boxes, CheckCircle2, ChevronRight, FileBadge, FileText, KeyRound, Package, Scale, ScanLine, ShieldAlert, Sparkles } from 'lucide-react';
+import { Boxes, Wrench, CheckCircle2, ChevronRight, FileBadge, FileText, KeyRound, Package, Scale, ScanLine, ShieldAlert, Sparkles } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { ViewPills } from '../vm/VmShared';
-import { aiComponents, aiModels, bomTypesOf, bomVersions, cryptoRows, endpointCode, inventoryAt, licenseNeedsReview, sbomRows, scopeKey, severityOf, versionStats } from './bomStore';
+import { aiComponents, aiModels, AI_KIND_LABEL, bomTypesOf, bomVersions, cryptoRows, endpointCode, inventoryAt, licenseNeedsReview, sbomRows, scopeKey, severityOf, softwareComponents, versionStats } from './bomStore';
+import { appCves, providerName } from './bomKpis';
+import { LICENCE_GROUPS, licenceGroup, licencePillStyle } from './bomFilterAttrs';
+import type { LicenceGroup } from './bomFilterAttrs';
 import type { BomApp, BomType } from './bomStore';
 import { body, linkBtn, muted, ToneTag } from './BomUi';
 import type { Tone } from './BomUi';
 import { CountTile } from './RefId';
+import { SeverityShield } from '../columnLooks';
+import { BOM_SEVERITY_OPTIONS } from './bomFilterAttrs';
+/* Live columnLooks has no SeverityCell: the same shield + one colour the BOM lists use. */
+const SeverityCell = ({ label }: { label: string }) => <SeverityShield label={label} color={BOM_SEVERITY_OPTIONS.find((o) => o.label === label)?.color ?? '#94A3B8'} />;
 
 const ROWS = 5;
 const RANK: Record<string, number> = { Critical: 0, High: 1, Medium: 2, Low: 3 };
@@ -32,12 +39,16 @@ function factsOf(app: BomApp) {
   const detail = has('SBOM') ? sbomRows(app.id, key) : [];
   const byBuild = new Map(detail.map((r) => [`${r.name}@${r.version}`, r]));
   const byName = new Map(detail.map((r) => [r.name, r]));
-  const vulnerable = present.map((p) => ({ name: p.name, version: p.version, cves: byBuild.get(`${p.name}@${p.version}`)?.cves ?? [] })).filter((p) => p.cves.length)
+  const fixOf = new Map(softwareComponents().map((c) => [`${c.name}@${c.version}`, c.fixVersion]));
+  const vulnerable = present.map((p) => ({ name: p.name, version: p.version, cves: byBuild.get(`${p.name}@${p.version}`)?.cves ?? [], fix: fixOf.get(`${p.name}@${p.version}`) ?? null })).filter((p) => p.cves.length)
     .map((p) => ({ ...p, worst: p.cves.map(severityOf).filter(Boolean).sort((x, y) => RANK[x!] - RANK[y!])[0] ?? null }))
     .sort((x, y) => (x.worst ? RANK[x.worst] : 9) - (y.worst ? RANK[y.worst] : 9) || y.cves.length - x.cves.length || x.name.localeCompare(y.name));
   const tally = new Map<string, number>();
   present.forEach((p) => { const l = p.license ?? byName.get(p.name)?.license ?? 'Unknown'; tally.set(l, (tally.get(l) ?? 0) + 1); });
   const licences = [...tally].map(([name, n]) => ({ name, n, review: licenseNeedsReview(name) })).sort((x, y) => y.n - x.n);
+  /* Licences in Zeni's five risk groups (23 Dec 2026), a count each. */
+  const licGroups: Record<LicenceGroup, number> = { strong: 0, weak: 0, commercial: 0, unknown: 0, permissive: 0 };
+  present.forEach((p) => { licGroups[licenceGroup(p.license ?? byName.get(p.name)?.license ?? '')] += 1; });
   const assets = has('CBOM') ? cryptoRows(app.id, key) : [];
   /* Exposed secrets first, then certificates by how soon they expire. */
   const crypto = [
@@ -45,15 +56,17 @@ function factsOf(app: BomApp) {
     ...[...new Map(assets.filter((c) => c.expiry).map((c) => [c.name, c])).values()].map((c) => { const d = daysTo(c.expiry!); return { name: c.name, type: 'Certificate', rank: d, status: d < 0 ? `Expired ${-d}d ago` : `${d}d left`, tone: (d < 0 ? 'danger' : d <= 30 ? 'warning' : 'neutral') as Tone }; }),
   ].sort((x, y) => x.rank - y.rank);
   const models = (has('AI BOM') ? aiModels(app.id, key) : []).map((m) => ({ ...m, shutdown: m.eol, eol: m.eol ? daysTo(m.eol) : null })).sort((x, y) => (x.eol ?? Infinity) - (y.eol ?? Infinity));
-  return { has, stats: current ? versionStats(app.id, key, 'SBOM', current.v) : null, vulnerable, licences, crypto, cryptoCount: assets.length, models, aiCount: has('AI BOM') ? aiComponents(app.id, key).length : 0 };
+  const ai = has('AI BOM') ? aiComponents(app.id, key) : [];
+  return { has, stats: current ? versionStats(app.id, key, 'SBOM', current.v) : null, vulnerable, licences, licGroups, crypto, cryptoCount: assets.length, models, aiCount: ai.length,
+    aiDeprecated: ai.filter((m) => !!m.eol).length, aiHosted: ai.filter((m) => m.source === 'Hosted API').length, cves: appCves(app) };
 }
 type Facts = NonNullable<ReturnType<typeof factsOf>>;
 
 export function OverviewSwitch() { return null; }
 
 /* ── one row: a name, a quiet second part, and what to know about it ──────── */
-interface Line { key: string; name: string; sub?: string; right: ReactNode }
-interface Section { id: string; title: string; tab: string; link?: string; total: number; lines: Line[]; clean: string }
+interface Line { key: string; name: string; sub?: string; right: ReactNode; /** draw the name as a licence-group pill */ pill?: LicenceGroup }
+interface Section { id: string; title: string; tab: string; link?: string; total: number; lines: Line[]; clean: string; /** show every line (the five licence groups) */ all?: boolean }
 
 const lifecycle = (m: Facts['models'][number]) => (m.eol === null ? null : m.eol < 0 ? `Shut down ${-m.eol}d ago` : `Shuts down in ${m.eol}d`);
 
@@ -63,20 +76,23 @@ function sectionsOf(app: BomApp, f: Facts): Section[] {
     const noLicences = f.licences.every((l) => l.name === 'Unknown' || l.name === 'Not declared');
     out.push({
       id: 'vuln', title: 'Vulnerable components', tab: 'sbom', link: 'Open SBOM', total: f.vulnerable.length, clean: 'No component in the current SBOM carries a known CVE.',
-      lines: f.vulnerable.map((c) => ({ key: `${c.name}@${c.version}`, name: c.name, sub: c.version, right: <>{c.worst ? <ToneTag tone={SEV_TONE[c.worst]}>{c.worst}</ToneTag> : <span className={muted}>Not rated</span>}<span className={`w-[52px] whitespace-nowrap text-right tabular-nums ${muted}`} title={c.cves.join(', ')}>{c.cves.length} CVE{c.cves.length === 1 ? '' : 's'}</span></> })),
+      /* Component · Version · Severity · CVEs · Fix Version (decision md 4.2). */
+      lines: f.vulnerable.map((c) => ({ key: `${c.name}@${c.version}`, name: c.name, sub: c.version, right: <>{c.worst ? <span className="inline-flex"><SeverityCell label={c.worst} /></span> : <span className={muted}>Not rated</span>}<span className={`w-[52px] whitespace-nowrap text-right tabular-nums ${muted}`} title={c.cves.join(', ')}>{c.cves.length} CVE{c.cves.length === 1 ? '' : 's'}</span><span className={`w-[84px] truncate whitespace-nowrap text-right tabular-nums ${c.fix ? body : muted}`} title={c.fix ? `Fix version ${c.fix}` : 'No fix version'}>{c.fix ? `Fix ${c.fix}` : '—'}</span></> })),
     });
     out.push({
-      id: 'lic', title: 'Licences', tab: 'sbom', total: noLicences ? 0 : f.licences.length, clean: 'No licence data in this SBOM.',
-      lines: noLicences ? [] : f.licences.map((l) => ({ key: l.name, name: l.name, right: <>{l.review && <ToneTag tone="warning">Needs review</ToneTag>}<span className={`w-[40px] text-right tabular-nums ${body}`}>{l.n}</span></> })),
+      id: 'lic', title: 'Licences', tab: 'sbom', all: true, total: noLicences ? 0 : LICENCE_GROUPS.length, clean: 'No licence data in this SBOM.',
+      lines: noLicences ? [] : LICENCE_GROUPS.map((g) => ({ key: g.id, name: g.label, pill: g.id, right: <span className={`w-[40px] text-right tabular-nums ${body}`}>{f.licGroups[g.id].toLocaleString('en-US')}</span> })),
     });
   }
-  if (app.agent || f.has('CBOM')) out.push({
+  /* Crypto assets panel hidden in this release (decision md 4.2: CBOM / QBOM out of scope). */
+  if (false && (app.agent || f.has('CBOM'))) out.push({
     id: 'crypto', title: 'Crypto assets', tab: 'cbom', link: 'Open CBOM', total: f.crypto.length, clean: f.cryptoCount ? 'No certificates or secrets in this CBOM.' : 'The scan found no cryptographic assets.',
     lines: f.crypto.map((c, i) => ({ key: `${c.name}${i}`, name: c.name, sub: c.type, right: <ToneTag tone={c.tone}>{c.status}</ToneTag> })),
   });
   if (app.agent || f.has('AI BOM')) out.push({
     id: 'ai', title: 'AI models', tab: 'aibom', link: f.models.length ? 'Open AI BOM' : undefined, total: f.models.length, clean: 'No AI models found in this scan.',
-    lines: f.models.map((m) => ({ key: m.name, name: m.name, sub: `${m.provider} · ${m.source === 'Hosted API' ? 'Hosted API' : 'Local'}`, right: m.eol === null ? null : <span title={`Shutdown date ${m.shutdown}`}><ToneTag tone={m.eol < 0 ? 'danger' : 'warning'}>{lifecycle(m)}</ToneTag></span> })),
+    /* Model · Provider · Type · Lifecycle (decision md 4.2); "Hosted AI model", never "Hosted API". */
+    lines: f.models.map((m) => ({ key: m.name, name: m.name, sub: `${providerName(m.provider) || '—'} · ${m.kind ? AI_KIND_LABEL[m.kind] ?? m.kind : m.source === 'Hosted API' ? 'Hosted AI model' : 'Local model'}`, right: m.eol === null ? null : <span title={`Shutdown date ${m.shutdown}`}><ToneTag tone={m.eol < 0 ? 'danger' : 'warning'}>{lifecycle(m)}</ToneTag></span> })),
   });
   return out;
 }
@@ -96,10 +112,13 @@ function Lines({ lines, inset }: { lines: Line[]; inset: boolean }) {
 const Clean = ({ children, inset }: { children: string; inset: boolean }) => <p className={`flex items-center gap-2 py-4 text-[13px] ${inset ? 'px-4' : ''} ${muted}`}><CheckCircle2 size={15} className="flex-shrink-0 text-[color:var(--detail-tag-success-text,#22A06B)]" />{children}</p>;
 const OpenLink = ({ label, onClick, className = '' }: { label: string; onClick: () => void; className?: string }) => <button type="button" onClick={onClick} className={`inline-flex flex-shrink-0 items-center gap-0.5 ${linkBtn} ${className}`}>{label}<ChevronRight size={13} /></button>;
 
-interface Figure { label: string; /** null = not ingested */ value: number | null; color?: string; tab: string }
-const Num = ({ f }: { f: Figure }) => (f.value === null
-  ? <span className={`mt-1 block text-[13px] leading-7 ${muted}`}>Not ingested</span>
-  : <span className={`mt-1 block text-[20px] font-semibold leading-7 tabular-nums ${body}`} style={f.color ? { color: f.color } : undefined}>{f.value.toLocaleString()}</span>);
+interface Figure { label: string; /** null = not ingested */ value: number | null; color?: string; tab: string; sub?: string; /** what to print when value is null */ empty?: string }
+const Num = ({ f }: { f: Figure }) => (<>
+  {f.value === null
+    ? (f.empty ? <span className={`mt-1 block text-[20px] font-semibold leading-7 ${muted}`}>{f.empty}</span> : <span className={`mt-1 block text-[13px] leading-7 ${muted}`}>Not ingested</span>)
+    : <span className={`mt-1 block text-[20px] font-semibold leading-7 tabular-nums ${body}`} style={f.color ? { color: f.color } : undefined}>{f.value.toLocaleString('en-US')}</span>}
+  {f.sub && <span className={`mt-0.5 block text-[12px] ${muted}`}>{f.sub}</span>}
+</>);
 
 function Description({ text }: { text: string }) {
   const [full, setFull] = useState(false);
@@ -127,11 +146,15 @@ export function BomOverview({ app, onGo }: { app: BomApp; onGo: (t: string) => v
     </div>
   );
   const ingest = app.source === 'Ingest';
+  /* Decision md 3.3: four cards with a helper line; Crypto assets and PQC readiness removed. "CVEs" = distinct CVEs. */
+  const fmt = (n: number) => n.toLocaleString('en-US');
+  const cv = facts.cves, fixable = facts.vulnerable.filter((c) => c.fix).length, noAi = !facts.has('AI BOM');
+  void ingest;
   const figures: Figure[] = [
-    { label: 'Software components', value: facts.stats?.totalPackages ?? null, tab: 'sbom' },
-    { label: 'Vulnerabilities', value: facts.stats?.cves ?? null, color: facts.stats?.cves ? RED : undefined, tab: 'sbom' },
-    { label: 'Crypto assets', value: ingest && !facts.has('CBOM') ? null : facts.cryptoCount, tab: 'cbom' },
-    { label: 'AI components', value: ingest && !facts.has('AI BOM') ? null : facts.aiCount, tab: 'aibom' },
+    { label: 'Software components', value: facts.stats?.totalPackages ?? null, tab: 'sbom', sub: facts.stats ? `${fmt(facts.stats.vulnerablePackages)} have a CVE` : undefined },
+    { label: 'CVEs', value: cv ? cv.ids.length : null, color: cv?.ids.length ? RED : undefined, tab: 'sbom', sub: cv ? `${fmt(cv.critical)} critical · ${fmt(cv.high)} high` : undefined },
+    { label: 'Fix available', value: facts.stats ? fixable : null, tab: 'sbom', sub: facts.stats ? 'components fixed by an upgrade' : undefined },
+    { label: 'AI components', value: noAi ? null : facts.aiCount, empty: '—', tab: 'aibom', sub: noAi ? 'no AI BOM for this application' : `${fmt(facts.aiDeprecated)} deprecated · ${fmt(facts.aiHosted)} hosted models` },
   ];
   const sections = sectionsOf(app, facts);
 
@@ -166,8 +189,8 @@ export function BomOverview({ app, onGo }: { app: BomApp; onGo: (t: string) => v
      lists are preview cards (icon tile · title · "+N more ›" top right · the first rows as grey cards), the Patch
      page's Affected Products card. */
   const KPI_ICON: Record<string, { Icon: LucideIcon; color: string }> = {
-    'Software components': { Icon: Boxes, color: 'var(--blue-50,#3B82F6)' }, Vulnerabilities: { Icon: ShieldAlert, color: 'var(--red-60,#DC2626)' },
-    'Crypto assets': { Icon: KeyRound, color: 'var(--orange-50,#F97316)' }, 'AI components': { Icon: Sparkles, color: 'var(--purple-50,#8B5CF6)' },
+    'Software components': { Icon: Boxes, color: 'var(--blue-50,#3B82F6)' }, CVEs: { Icon: ShieldAlert, color: 'var(--red-60,#DC2626)' },
+    'Fix available': { Icon: Wrench, color: 'var(--green-60,#16A34A)' }, 'AI components': { Icon: Sparkles, color: 'var(--purple-50,#8B5CF6)' },
   };
   return (
     <div className="space-y-4 px-6 py-5">
@@ -195,7 +218,7 @@ const SECTION_ICON: Record<string, { Icon: LucideIcon; item: LucideIcon; color: 
 };
 const PREVIEW = 3;
 function PreviewCard({ s, onGo }: { s: Section; onGo: (t: string) => void }) {
-  const ic = SECTION_ICON[s.id], rest = s.total - Math.min(s.total, PREVIEW);
+  const shown = s.all ? s.lines.length : PREVIEW, ic = SECTION_ICON[s.id], rest = s.total - Math.min(s.total, shown);
   return (
     <section data-tf-cards925="" className="flex min-w-0 flex-col rounded-lg border border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)] p-4">
       <div className="flex items-center gap-2">
@@ -205,11 +228,11 @@ function PreviewCard({ s, onGo }: { s: Section; onGo: (t: string) => void }) {
       </div>
       {s.total ? (
         <div className="mt-3 space-y-2">
-          {s.lines.slice(0, PREVIEW).map((l) => (
+          {s.lines.slice(0, shown).map((l) => (
             <div key={l.key} className="flex min-w-0 items-center gap-2.5 rounded-lg bg-[color:var(--detail-surface,#F9FAFB)] px-2.5 py-2">
               <span className="flex size-6 flex-shrink-0 items-center justify-center rounded-sm bg-[color:var(--detail-pill-bg,#EAF3FB)] text-[color:var(--detail-accent,#3D8BD0)]"><ic.item size={14} /></span>
               <div className="min-w-0 flex-1">
-                <div className={`truncate text-[12px] font-medium ${body}`} title={l.name}>{l.name}</div>
+                {l.pill ? <span className="inline-block max-w-full truncate rounded-sm px-1.5 py-0.5 text-[12px] font-medium" style={licencePillStyle(l.pill)} title={LICENCE_GROUPS.find((x) => x.id === l.pill)?.hint}>{l.name}</span> : <div className={`truncate text-[12px] font-medium ${body}`} title={l.name}>{l.name}</div>}
                 {l.sub && <div className={`truncate text-[11px] ${muted}`}>{l.sub}</div>}
               </div>
               <span className="flex flex-shrink-0 items-center gap-2 text-[12px]">{l.right}</span>
@@ -268,7 +291,7 @@ function Attention({ app, f, onGo }: { app: BomApp; f: Facts; onGo: (t: string) 
               <button type="button" onClick={() => onGo(x.tab)} className="grid w-full grid-cols-[minmax(0,1fr)_minmax(0,1fr)_128px_16px] items-center gap-4 px-2 py-2.5 text-left text-[13px] transition-colors hover:bg-[color:var(--grid-row-hover,#FBFCFD)]">
                 <span className={`truncate font-medium ${body}`} title={x.name}>{x.name}</span>
                 <span className={`truncate ${muted}`} title={x.what}>{x.what}</span>
-                <span className="text-right"><ToneTag tone={x.tone}>{x.tag}</ToneTag></span>
+                <span className="flex justify-end text-right">{/* One severity look (SeverityCell), Zeni 22 Dec 2026 */}{x.kind === 'vuln' && x.tag !== 'Not rated' ? <SeverityCell label={x.tag} /> : <ToneTag tone={x.tone}>{x.tag}</ToneTag>}</span>
                 <ChevronRight size={14} className={muted} />
               </button>
             </li>

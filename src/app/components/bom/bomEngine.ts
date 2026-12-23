@@ -725,7 +725,7 @@ const SBOM_CATALOG = [{
   type: "Library",
   ecosystem: "Maven",
   purl: "pkg:maven/org.springframework/spring-core@5.3.18",
-  license: "Apache-2.0",
+  license: "EPL-2.0",
   cves: ["CVE-2022-22968", "CVE-2022-22970"]
 }, {
   name: "jackson-databind",
@@ -733,7 +733,7 @@ const SBOM_CATALOG = [{
   type: "Library",
   ecosystem: "Maven",
   purl: "pkg:maven/com.fasterxml.jackson.core/jackson-databind@2.12.3",
-  license: "Apache-2.0",
+  license: "AGPL-3.0",
   cves: ["CVE-2022-42003", "CVE-2022-42004", "CVE-2020-36518"]
 }, {
   name: "commons-text",
@@ -741,7 +741,7 @@ const SBOM_CATALOG = [{
   type: "Library",
   ecosystem: "Maven",
   purl: "pkg:maven/org.apache.commons/commons-text@1.9",
-  license: "Apache-2.0",
+  license: "GPL-3.0",
   cves: ["CVE-2022-42889"]
 }, {
   name: "commons-collections",
@@ -757,7 +757,7 @@ const SBOM_CATALOG = [{
   type: "Library",
   ecosystem: "Npm",
   purl: "pkg:npm/lodash@4.17.20",
-  license: "MIT",
+  license: "Commercial",
   cves: ["CVE-2021-23337", "CVE-2020-28500"]
 }, {
   name: "node-forge",
@@ -773,14 +773,14 @@ const SBOM_CATALOG = [{
   type: "Library",
   ecosystem: "Npm",
   purl: "pkg:npm/axios@1.6.2",
-  license: "MIT"
+  license: "Proprietary"
 }, {
   name: "react",
   version: "18.3.1",
   type: "Library",
   ecosystem: "Npm",
   purl: "pkg:npm/react@18.3.1",
-  license: "MIT"
+  license: "NOASSERTION"
 }, {
   name: "pycryptodome",
   version: "3.9.8",
@@ -801,7 +801,7 @@ const SBOM_CATALOG = [{
   type: "Library",
   ecosystem: "PyPI",
   purl: "pkg:pypi/urllib3@1.26.5",
-  license: "MIT",
+  license: "MPL-2.0",
   cves: ["CVE-2023-43804", "CVE-2023-45803"]
 }, {
   name: "golang.org/x/crypto",
@@ -809,7 +809,7 @@ const SBOM_CATALOG = [{
   type: "Library",
   ecosystem: "Golang",
   purl: "pkg:golang/golang.org/x/crypto@0.16.0",
-  license: "BSD-3-Clause",
+  license: "NOASSERTION",
   cves: ["CVE-2023-48795"]
 }, {
   name: "golang.org/x/net",
@@ -3614,7 +3614,7 @@ const COMPONENT_SEED = [{
   products: 58,
   cves: ["CVE-2022-42003", "CVE-2022-42004", "CVE-2020-36518"],
   internetFacing: false,
-  license: "Apache-2.0",
+  license: "AGPL-3.0",
   licenseFlag: false,
   sources: ["vendor"]
 }, {
@@ -3627,7 +3627,7 @@ const COMPONENT_SEED = [{
   products: 44,
   cves: ["CVE-2022-22968", "CVE-2022-22970"],
   internetFacing: true,
-  license: "Apache-2.0",
+  license: "EPL-2.0",
   licenseFlag: false,
   sources: ["vendor"]
 }, {
@@ -3640,7 +3640,7 @@ const COMPONENT_SEED = [{
   products: 91,
   cves: ["CVE-2021-23337", "CVE-2020-28500"],
   internetFacing: true,
-  license: "MIT",
+  license: "Commercial",
   licenseFlag: false,
   sources: ["agent", "vendor"]
 }, {
@@ -3666,7 +3666,7 @@ const COMPONENT_SEED = [{
   products: 23,
   cves: ["CVE-2022-42889"],
   internetFacing: false,
-  license: "Apache-2.0",
+  license: "GPL-3.0",
   licenseFlag: false,
   sources: ["agent", "vendor"]
 }, {
@@ -3679,7 +3679,7 @@ const COMPONENT_SEED = [{
   products: 34,
   cves: ["CVE-2023-48795"],
   internetFacing: false,
-  license: "BSD-3-Clause",
+  license: "NOASSERTION",
   licenseFlag: false,
   sources: ["vendor"]
 }, {

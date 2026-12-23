@@ -5,7 +5,7 @@ import type { ReactNode } from 'react';
 import { ArrowRight, ChevronDown, ExternalLink } from 'lucide-react';
 import { AI_KIND_LABEL, cryptoLocation } from './bomStore';
 import type { BomType, DiffEntry } from './bomStore';
-import { body, Dash, muted } from './BomUi';
+import { body, Dash, LicenceTag, muted } from './BomUi';
 import { th as TH } from '../vm/VmShared';
 import { CountTile } from './RefId';
 
@@ -28,7 +28,7 @@ const COLS: Record<BomType, Col[]> = {
     Name,
     { label: 'Version', w: 'w-[230px]', cell: (e) => <Moved from={e.fromVersion} to={e.version} /> },
     { label: 'Ecosystem', w: 'w-[130px]', cell: (e) => <Text v={e.ecosystem} /> },
-    { label: 'License', w: 'w-[190px]', cell: (e) => <Text v={e.license} /> },
+    { label: 'Licence', w: 'w-[190px]', cell: (e) => (e.license && e.license !== '—' ? <LicenceTag licence={e.license} /> : <Text v={e.license} />) },
     { label: 'CVEs', w: 'w-[90px]', cell: (e) => (e.cves?.length ? <CountTile n={e.cves.length} title={e.cves.join(', ')} /> : <Dash />) },
   ],
   CBOM: [
@@ -54,7 +54,7 @@ const vulnWord = (e: DiffEntry) => (e.cves?.length ? 'With vulnerabilities' : 'N
 export const FILTER_FIELDS: Record<BomType, { key: string; label: string; get: (e: DiffEntry) => string | null }[]> = {
   SBOM: [
     { key: 'eco', label: 'Ecosystem', get: (e) => known(e.ecosystem) },
-    { key: 'lic', label: 'License', get: (e) => known(e.license) },
+    { key: 'lic', label: 'Licence', get: (e) => known(e.license) },
     { key: 'vuln', label: 'Vulnerabilities', get: vulnWord },
   ],
   CBOM: [

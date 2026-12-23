@@ -2,21 +2,28 @@
  * dependency tree for an SBOM. */
 import { useEffect, useMemo, useState } from 'react';
 import type { ReactNode } from 'react';
-import { ShieldAlert } from 'lucide-react';
+
 import { ColumnFilterSearch, useColumnFilter } from '../ColumnFilterSearch';
 import { GridExport } from '../vm/VmShared';
 import { Pagination } from '../Pagination';
-import { AI_KIND_LABEL, aiByName, aiByRef, aiCatalog, aiComponents, cryptoLocation, cryptoRows, dependencyGraph, hasModelOrVersion, hasProvider, inventoryAt, modelOrVersion, plural, sbomRows, scopeKey, softwareComponent, softwareComponents } from './bomStore';
+import { AI_KIND_LABEL, aiByName, aiByRef, aiCatalog, aiComponents, cryptoLocation, cryptoRows, dependencyGraph, hasProvider, inventoryAt, plural, sbomRows, scopeKey, severityOf, softwareComponent, softwareComponents } from './bomStore';
+import { providerName } from './bomKpis';
+import { SeverityShield } from '../columnLooks';
+import { BOM_SEVERITY_OPTIONS } from './bomFilterAttrs';
 import type { BomApp, BomType } from './bomStore';
 import { BomDependencyTree } from './BomDependencyTree';
-import { body, Dash, idPill, muted, POSTURE_TONE, SideDrawer, ToneTag, useBomLinks } from './BomUi';
+import { body, Dash, idPill, LicenceTag, muted, POSTURE_TONE, SideDrawer, ToneTag, useBomLinks } from './BomUi';
 
-interface Row { id: string; v: Record<string, string>; cves: string[]; findings?: number }
+interface Row { id: string; v: Record<string, string>; cves: string[]; findings?: number; worst?: string | null; eolPast?: boolean }
 const COLS: Record<BomType, { label: string; w: string }[]> = {
-  SBOM: [{ label: 'Component ID', w: 'w-[130px]' }, { label: 'Component', w: 'w-[210px]' }, { label: 'Version', w: 'w-[110px]' }, { label: 'Vulnerabilities', w: 'w-[125px]' }, { label: 'Type', w: 'w-[100px]' }, { label: 'Ecosystem', w: 'w-[105px]' }, { label: 'PURL', w: 'w-[290px]' }, { label: 'License', w: 'w-[150px]' }],
+  /* Decision md 4.3: the Software Components list's order minus the "used where" columns; header "ID". */
+  SBOM: [{ label: 'ID', w: 'w-[120px]' }, { label: 'Component', w: 'w-[190px]' }, { label: 'Version', w: 'w-[100px]' }, { label: 'Severity', w: 'w-[110px]' }, { label: 'CVEs', w: 'w-[90px]' }, { label: 'Fix Version', w: 'w-[110px]' }, { label: 'Type', w: 'w-[100px]' }, { label: 'Ecosystem', w: 'w-[100px]' }, { label: 'Licence', w: 'w-[140px]' }, { label: 'PURL', w: 'w-[260px]' }],
   CBOM: [{ label: 'Asset', w: 'w-[190px]' }, { label: 'Type', w: 'w-[110px]' }, { label: 'Algorithm', w: 'w-[110px]' }, { label: 'Key Length', w: 'w-[100px]' }, { label: 'Signature', w: 'w-[140px]' }, { label: 'Issuer', w: 'w-[190px]' }, { label: 'Location', w: 'w-[220px]' }, { label: 'Expiry', w: 'w-[120px]' }, { label: 'Posture', w: 'w-[160px]' }],
-  'AI BOM': [{ label: 'Component ID', w: 'w-[130px]' }, { label: 'Component', w: 'w-[260px]' }, { label: 'Component type', w: 'w-[170px]' }, { label: 'Model ID / Version', w: 'w-[240px]' }, { label: 'Provider', w: 'w-[150px]' }, { label: 'Vulnerabilities', w: 'w-[140px]' }],
+  /* Decision md 4.7: the AI Components list's order minus the "used where" columns. */
+  'AI BOM': [{ label: 'ID', w: 'w-[120px]' }, { label: 'Component', w: 'w-[280px]' }, { label: 'Type', w: 'w-[160px]' }, { label: 'Version', w: 'w-[130px]' }, { label: 'Provider', w: 'w-[160px]' }, { label: 'End of Life', w: 'w-[140px]' }, { label: 'CVEs', w: 'w-[120px]' }],
 };
+const RANK: Record<string, number> = { Critical: 0, High: 1, Medium: 2, Low: 3 };
+const cap = (x: string) => (x ? x[0].toUpperCase() + x.slice(1).toLowerCase() : x);
 const TITLE = { SBOM: 'Software components', CBOM: 'Cryptographic assets', 'AI BOM': 'AI components' };
 const NAME = { SBOM: 'Component', CBOM: 'Asset', 'AI BOM': 'Component' };
 
@@ -26,10 +33,14 @@ function rowsOf(app: BomApp, type: BomType, version: number): Row[] {
   const key = scopeKey(app);
   const cat = type === 'AI BOM' ? aiCatalog() : [];
   let all: Row[];
-  if (type === 'SBOM') all = sbomRows(app.id, key).map((r, i) => ({
-    id: `${r.name}@${r.version}#${i}`, cves: r.cves ?? [],
-    v: { 'Component ID': softwareComponent(r.name, r.version)?.id ?? '—', Component: r.name, Version: r.version, Vulnerabilities: r.cves?.length ? 'Yes' : 'No', Type: r.type, Ecosystem: r.ecosystem, PURL: r.purl, License: r.license },
-  }));
+  if (type === 'SBOM') all = sbomRows(app.id, key).map((r, i) => {
+    const cves = r.cves ?? [], sc = softwareComponent(r.name, r.version);
+    const worst = cves.map(severityOf).filter(Boolean).sort((a, b) => RANK[a!] - RANK[b!])[0] ?? null;
+    return {
+      id: `${r.name}@${r.version}#${i}`, cves, worst,
+      v: { ID: sc?.id ?? '—', Component: r.name, Version: r.version, Severity: worst ?? '—', CVEs: cves.length ? String(cves.length) : '—', 'Fix Version': cves.length ? sc?.fixVersion ?? '—' : '—', Type: r.type, Ecosystem: r.ecosystem, Licence: r.license, PURL: r.purl },
+    };
+  });
   else if (type === 'CBOM') all = cryptoRows(app.id, key).map((r, i) => ({
     id: `${r.name}#${i}`, cves: [],
     v: { Asset: r.name, Type: r.primitive, Algorithm: r.algorithm, 'Key Length': r.keyLength, Signature: r.signature ?? '—', Issuer: r.issuer ?? '—', Location: cryptoLocation(r), Expiry: r.expiry ?? '—', Posture: r.posture },
@@ -38,12 +49,19 @@ function rowsOf(app: BomApp, type: BomType, version: number): Row[] {
     const c = r.ref ? aiByRef(r.ref) : aiByName(r.name);
     const n = c?.findings?.length ?? 0;
     const listed = cat.find((x) => (r.ref ? x.ref === r.ref : x.name === r.name));
+    const kind = c?.kind ?? r.kind;
+    const worst = (c?.findings ?? []).map((x: any) => cap(String(x.severity ?? ''))).filter((x: string) => x in RANK).sort((a: string, b: string) => RANK[a] - RANK[b])[0] ?? null;
+    const iso: string | undefined = c?.eol?.shutdown;
+    const eol = iso ? new Date(`${iso}T00:00:00`) : null;
     return {
-      id: `${r.name}#${i}`, cves: [], findings: n,
+      id: `${r.name}#${i}`, cves: [], findings: n, worst, eolPast: !!eol && eol.getTime() < Date.now(),
       v: {
-        'Component ID': listed?.id ?? '—', Component: r.name, 'Component type': c ? AI_KIND_LABEL[c.kind] : r.kind ?? 'model',
-        'Model ID / Version': c ? (hasModelOrVersion(c) ? modelOrVersion(c) ?? 'Not reported' : '—') : r.version,
-        Provider: c ? (hasProvider(c) ? c.provider || 'Not reported' : '—') : r.provider, Vulnerabilities: n ? `${n} finding${plural(n)}` : '—',
+        ID: listed?.id ?? '—', Component: r.name, Type: kind ? AI_KIND_LABEL[kind] ?? kind : 'Model',
+        /* Version: libraries and frameworks only; hosted and embedding models show — (decision 5.2). */
+        Version: kind === 'hosted-llm' || kind === 'embedding-model' ? '—' : (c?.version ?? r.version) || '—',
+        Provider: c ? (hasProvider(c) ? providerName(c.provider) || '—' : '—') : providerName(r.provider) || '—',
+        'End of Life': eol && !Number.isNaN(eol.getTime()) ? eol.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : '—',
+        CVEs: n ? String(n) : '—',
       },
     };
   });
@@ -56,7 +74,7 @@ function rowsOf(app: BomApp, type: BomType, version: number): Row[] {
     if (have.has(sig(x.name, x.version))) return;
     const v = Object.fromEntries(COLS[type].map((c) => [c.label, '—']));
     v[NAME[type]] = x.name;
-    if (type === 'SBOM') { v.Version = x.version; v.License = x.license ?? '—'; v.PURL = x.purl ?? '—'; v['Component ID'] = softwareComponent(x.name, x.version)?.id ?? '—'; }
+    if (type === 'SBOM') { v.Version = x.version; v.Licence = x.license ?? '—'; v.PURL = x.purl ?? '—'; v.ID = softwareComponent(x.name, x.version)?.id ?? '—'; }
     rows.push({ id: `v${version}:${x.name}#${i}`, cves: [], v });
   });
   return rows;
@@ -65,11 +83,17 @@ function rowsOf(app: BomApp, type: BomType, version: number): Row[] {
 function cellOf(r: Row, label: string, onOpen: (id: string) => void): ReactNode {
   const v = r.v[label];
   if (!v || v === '—') return <Dash />;
-  if (label === 'Component ID') return <button type="button" onClick={() => onOpen(v)} className={`${idPill} hover:bg-[color:var(--neutral-lighter,#d0e8f9)]`}>{v}</button>;
-  if (label === 'Vulnerabilities') {
-    if (r.findings) return <ToneTag tone="danger">{v}</ToneTag>;
-    return r.cves.length ? <ToneTag tone="danger" title={r.cves.join(', ')}><ShieldAlert size={12} />{r.cves.length} CVE</ToneTag> : <Dash />;
-  }
+  if (label === 'ID') return <button type="button" onClick={() => onOpen(v)} className={`${idPill} hover:bg-[color:var(--neutral-lighter,#d0e8f9)]`}>{v}</button>;
+  if (label === 'Severity') return <SeverityShield label={v} color={BOM_SEVERITY_OPTIONS.find((o) => o.label === v)?.color ?? '#94A3B8'} />;
+  /* SBOM: the CVE count (ids on hover). AI: "2 · high" — the count and the worst severity (decision 5.2). */
+  if (label === 'CVEs') return (
+    <span className="inline-flex items-center gap-1.5 tabular-nums" title={r.cves.length ? r.cves.join(', ') : undefined}>
+      {v}{r.findings && r.worst ? <><span className={muted}>·</span><span style={{ color: BOM_SEVERITY_OPTIONS.find((o) => o.label === r.worst)?.color }}>{r.worst.toLowerCase()}</span></> : null}
+    </span>
+  );
+  if (label === 'End of Life') return <span className="tabular-nums" style={r.eolPast ? { color: 'var(--detail-tag-danger-text,#B42318)' } : undefined}>{v}</span>;
+  /* A copyleft licence wears the amber chip (decision 5.1, Licence flagged). */
+  if (label === 'Licence') return <LicenceTag licence={v} />;
   if (label === 'Posture') return <ToneTag tone={POSTURE_TONE[v] ?? 'neutral'}>{v}</ToneTag>;
   return <span className="block truncate" title={v}>{v}</span>;
 }
@@ -114,7 +138,7 @@ export function BomComponentsDrawer({ app, type, version, cveFirst, onClose }: {
             </div>
           )}
           <ColumnFilterSearch rows={base} fields={fields} query={f.query} onQuery={f.setQuery} conditions={f.conditions} onConditions={f.setConditions} placeholder="Search, or filter by a column" className="min-w-0 flex-1" />
-          <GridExport name={`${app.id}-${type}-v${version}`} title={`${name} · ${TITLE[type]} · v${version}`} columns={cols.map((c) => c.label)} rows={() => f.filtered.map((r) => cols.map((c) => (c.label === 'Vulnerabilities' && r.cves.length ? r.cves.join(', ') : r.v[c.label])))} />
+          <GridExport name={`${app.id}-${type}-v${version}`} title={`${name} · ${TITLE[type]} · v${version}`} columns={cols.map((c) => c.label)} rows={() => f.filtered.map((r) => cols.map((c) => (c.label === 'CVEs' && r.cves.length ? r.cves.join(', ') : r.v[c.label])))} />
         </div>
         <div className="min-h-0 flex-1 overflow-auto px-1">
           <table className="w-full table-fixed" style={{ minWidth: 1160 }}>

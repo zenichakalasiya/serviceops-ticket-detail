@@ -119,7 +119,7 @@ export function BomVersionsTab({ app, type, onIngest }: { app: BomApp; type: Bom
         const card = (
           <div className={`rounded-lg border px-4 py-3 ${current
             /* R2: the current version on a slight tint; older ones on the page colour with a softer line, their contents quieter */
-            ? `border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--bom-current-bg,var(--detail-surface,#F9FAFB))]`
+            ? `border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--page-background-color,#fff)]`
             : rail === 'r2' ? 'border-[color:var(--detail-border-soft,#EEF2F6)] bg-[color:var(--page-background-color,#fff)] opacity-70 transition-opacity hover:opacity-100' : 'border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)]'}`}>
             {/* Current version (Zeni, 23 Dec 2026): download and View components sit centred on the WHOLE card, not on its top line. */}
             <div className={current ? 'flex items-center gap-4' : ''}><div className={current ? 'min-w-0 flex-1' : 'contents'}>

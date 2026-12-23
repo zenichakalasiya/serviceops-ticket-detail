@@ -293,7 +293,8 @@ const BOM_ITEMS: BomNav[] = [
   { icon: <Boxes size={16} />, label: 'BOM Inventory' },
   { label: 'Software components', page: 'bom-software', child: true },
   { label: 'AI Components', page: 'bom-ai', child: true },
-  { label: 'Crypto & Quantum Assets', child: true, disabled: true },
+  /* Hidden in this release (BOM KPI & Columns decision, 23 Dec 2026: CBOM / QBOM out of scope). */
+  // { label: 'Crypto & Quantum Assets', child: true, disabled: true },
   { icon: <ShieldAlert size={16} />, label: 'Vulnerabilities', page: 'bom-vulnerabilities' },
   { icon: <Layers size={16} />, label: 'Applications', page: 'bom-applications' },
 ];

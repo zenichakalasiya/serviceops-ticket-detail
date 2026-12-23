@@ -35,6 +35,10 @@ export function PageWidget({ title, info, right, span, height, flush, onClick, h
   );
 }
 
-export const PageKpi = ({ value, color }: { value: ReactNode; color?: string }) => (
-  <div className="kpi" style={{ padding: '6px 12px 10px' }}><div className="kpinum" style={{ color, fontSize: 32 }}>{value}</div></div>
+/* `of` and `sub` are opt-in (BOM KPI decision, 23 Dec 2026): "721 of 1,631" over a muted helper line. */
+export const PageKpi = ({ value, color, of, sub }: { value: ReactNode; color?: string; of?: ReactNode; sub?: ReactNode }) => (
+  <div className="kpi" style={{ padding: '6px 12px 10px' }}>
+    <div className="kpinum" style={{ color, fontSize: 32 }}>{value}{of != null && <span style={{ marginLeft: 6, fontSize: 14, fontWeight: 400, color: 'var(--detail-text-muted,#7B8FA5)' }}>of {of}</span>}</div>
+    {sub && <div style={{ marginTop: 2, fontSize: 12, color: 'var(--detail-text-muted,#7B8FA5)' }}>{sub}</div>}
+  </div>
 );

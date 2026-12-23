@@ -45,6 +45,8 @@ export type StatCard = {
   /** Pin the content to the card's top instead of centring it: a row of breakdown cards then lines up
    *  title with title, number with number (Vulnerability (New) › Detected CVEs). */
   top?: boolean;
+  /** A quiet part after the number, e.g. "of 49" (BOM KPI decision, 23 Dec 2026). Opt-in. */
+  valueSuffix?: string;
 };
 
 /* The strip renderer, extracted so every module's listing builds its OWN card set
@@ -139,6 +141,7 @@ export function StatsCardsRow({
                   <>
                     <div className={valueCls} style={c.valueColor ? { color: c.valueColor } : undefined}>
                       {c.value}
+                      {c.valueSuffix && <span className="ml-1.5 text-[13px] font-normal text-[color:var(--detail-text-muted,#7B8FA5)]">{c.valueSuffix}</span>}
                     </div>
                     <div className={subCls}>{c.sub}</div>
                   </>

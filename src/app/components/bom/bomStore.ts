@@ -66,6 +66,7 @@ export const cryptoLocation: (c: CryptoRow) => string = X.cryptoLocation;
 export const severityOf: (cve: string) => 'Critical' | 'High' | 'Medium' | 'Low' | null = X.severityOf;
 export const ratingOf: (cve: string) => any = X.ratingOf;
 export const licenseNeedsReview: (l: string) => boolean = X.licenseNeedsReview;
+export const licenceClass: (l: string | null | undefined) => 'undeclared' | 'denied' | 'restricted' | 'allowed' = X.licenceClass;
 
 /* ── the catalogues behind the component IDs ─────────────────────────────── */
 export const softwareComponent: (name: string, version: string) => SoftComponent | null = X.softwareComponent;

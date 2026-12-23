@@ -15,15 +15,16 @@ import type { StackProps } from '../vm/VmShared';
 import { Pagination } from '../Pagination';
 import { AI_KIND_LABEL, AI_SCAN, advisoryUrl, aiCatalog, bomVulnerability, componentCves, ECOSYSTEM_LANG, hasProvider, isAiComponent, isRetired, latestFix, osFamily, softwareComponents, sourceLabel, useBom, whereAiComponent, whereComponent } from './bomStore';
 import type { AiComponent, BomAgent, BomVuln, Where } from './bomStore';
-import { body, CiPill, Dash, EndpointPill, iconBtn, idPill, linkBtn, muted, SourceTag, ToneTag, useBomLinks, sub } from './BomUi';
+import { body, CiPill, Dash, EndpointPill, iconBtn, idPill, LicenceTag, linkBtn, muted, SourceTag, ToneTag, useBomLinks, sub } from './BomUi';
+import { aiShutdown, providerName } from './bomKpis';
 
 /* Shield and word in one colour, as on the Vulnerability (New) and Patch severity columns (Zeni, 21 Dec 2026). */
-const SEV_COLOR: Record<string, string> = { Critical: 'var(--vm-p0,var(--sev-critical,#D92D20))', High: 'var(--vm-p2,var(--sev-high,#EA580C))', Medium: 'var(--vm-p3,var(--sev-medium,#EAB308))', Low: 'var(--vm-p4,var(--sev-low,#16A34A))' };
+const SEV_COLOR: Record<string, string> = { Critical: 'var(--vm-p0,var(--sev-critical,#D92D20))', High: 'var(--vm-p1,var(--sev-high,#EA580C))', Medium: 'var(--vm-p2,var(--sev-medium,#EAB308))', Low: 'var(--vm-p3,var(--sev-low,#16A34A))' };
 const ORDER = ['Critical', 'High', 'Medium', 'Low'];
 const cap = (s: string) => s[0].toUpperCase() + s.slice(1);
 const Sev = ({ s }: { s?: string | null }) => (s && SEV_COLOR[s] ? <SeverityShield label={s} color={SEV_COLOR[s]} /> : <span className={muted}>Not rated</span>);
 const none = (t = 'Not reported') => <span className={muted}>{t}</span>;
-const Exploited = () => <ToneTag tone="danger">Yes · CISA KEV</ToneTag>;
+/* KEV / exploited is Phase 2 (BOM KPI decision, 23 Dec 2026): nothing on these pages shows it. */
 const Wrap = ({ children }: { children: ReactNode }) => <span className="break-all">{children}</span>;
 
 /* ── one table look for every list on these pages ─────────────────────────── */
@@ -111,14 +112,14 @@ export function BomSoftwareDrawer(stack: StackProps) {
   return (
     <VmDetailShell key={c.id} stack={stack} idLabel={c.id} title={c.name} tabs={C_TABS.map((t) => (t.id === 'vulns' ? { ...t, count: c.vulnerabilities } : { ...t, count: where.length }))} tab={tab} onTab={setTab} panelTitle="Component Properties"
       kpis={[
-        kpi('v', 'Version', c.version), kpi('s', 'Criticality', c.topSeverity === 'None' ? 'None' : <Sev s={c.topSeverity} />, `Criticality: ${c.topSeverity}`),
-        kpi('f', 'Fix Version', c.fixVersion ?? '—'), kpi('e', 'Exploited', c.kev ? <Exploited /> : 'No', c.kev ? "On CISA's Known Exploited Vulnerabilities list" : 'Not on the CISA list'),
+        kpi('v', 'Version', c.version), kpi('s', 'Severity', c.topSeverity === 'None' ? 'None' : <Sev s={c.topSeverity} />, `Severity: ${c.topSeverity}`),
+        kpi('f', 'Fix Version', c.fixVersion ?? '—'), /* Exploited (KEV) hidden: Phase 2 (decision md) */
       ]}
       actions={<><HeaderCopyButton variant="id" value={c.purl} label="Copy package URL" /><Refresh say="Component reconciled from the latest scans" /></>}
       panel={<PropCard title="Component Fields" rows={[
         ['Component ID', c.id], ['Name', c.name], ['Version', c.version], ['Ecosystem', `${c.ecosystem} · ${ECOSYSTEM_LANG[c.ecosystem] ?? 'Native'}`], ['PURL', <Wrap key="p">{c.purl}</Wrap>],
-        ['License', c.licenseFlag ? <ToneTag key="l" tone="warning">{c.license}</ToneTag> : c.license], ['License Flagged', c.licenseFlag ? 'Yes' : 'No'], ['Fix Version', c.fixVersion ?? none('—')],
-        ['Applications', String(where.length)], ['Endpoints', String(endpointsOf(where).length)], ['Exploit Status', c.kev ? <Exploited key="k" /> : 'No'],
+        ['Licence', <LicenceTag key="l" licence={c.license} />], ['Fix Version', c.fixVersion ?? none('—')],
+        ['Applications', String(where.length)], ['Endpoints', String(endpointsOf(where).length)],
       ]} />}
     >
       {tab === 'affected' && <Affected rows={where} pathLabel="Path" pathOf={(w) => (w.product.source === 'Ingest' ? null : w.foundIn)} />}
@@ -126,15 +127,14 @@ export function BomSoftwareDrawer(stack: StackProps) {
         <div className="px-6 py-5">
           <TabListToolbar search={q} onSearch={setQ} value={f} onChange={setF} placeholder="Search vulnerabilities" groups={[
             { key: 'sev', label: 'Severity', options: ORDER.filter((s) => cves.some((v) => v.severity === s)).map((s) => ({ value: s, dot: SEV_COLOR[s] })) },
-            { key: 'type', label: 'Vulnerability Type', options: optionsFrom(cves.map((v) => v.vulnType)) }, { key: 'patch', label: 'Patch Availability', options: optionsFrom(cves.map((v) => (v.fixedIn ? 'Yes' : 'No'))) },
+            { key: 'type', label: 'Vulnerability Type', options: optionsFrom(cves.map((v) => v.vulnType)) }, { key: 'patch', label: 'Fix Available', options: optionsFrom(cves.map((v) => (v.fixedIn ? 'Yes' : 'No'))) },
           ]} />
           <BomTable rows={shown} rowKey={(v) => v.id} minW={900} empty="No vulnerabilities match." cols={[
             { label: 'CVE ID', w: 'w-[160px]', cell: (v) => <OpenId id={v.id} onClick={() => links.openVuln(v.id)} /> },
             { label: 'Description', cell: (v) => <><span className="line-clamp-2" title={v.description}>{v.title}</span><span className={`mt-0.5 block text-[12px] ${sub}`}>{[v.cvss != null ? `CVSS ${v.cvss.toFixed(1)}` : null, v.cwe, v.published ? `Published ${v.published}` : null].filter(Boolean).join(' · ') || 'Not reported'}</span></> },
             { label: 'Severity', w: 'w-[110px]', cell: (v) => <Sev s={v.severity} /> },
-            { label: 'Exploit Status', w: 'w-[140px]', cell: (v) => (v.exploited ? <Exploited /> : 'No') },
             { label: 'Vulnerability Type', w: 'w-[160px]', cell: (v) => v.vulnType },
-            { label: 'Patch Availability', w: 'w-[150px]', cell: (v) => (v.fixedIn ? `Yes · ${v.fixedIn}` : 'No') },
+            { label: 'Fix Available', w: 'w-[150px]', cell: (v) => (v.fixedIn ? `Yes · ${v.fixedIn}` : 'No') },
           ]} />
         </div>
       ))}
@@ -146,10 +146,11 @@ export function BomSoftwareDrawer(stack: StackProps) {
 const A_TABS = [{ id: 'vulns', label: 'Vulnerabilities' }, { id: 'affected', label: 'Affected' }];
 const bytes = (n: any) => (typeof n === 'number' ? (n >= 1048576 ? `${(n / 1048576).toFixed(1)} MB` : `${(n / 1024).toFixed(1)} KB`) : String(n));
 function kindRows(c: AiComponent): [string, ReactNode][] {
-  const provider: [string, ReactNode] = ['Provider', c.provider || none()], version: [string, ReactNode] = ['Version', c.version ?? none()];
-  const purl: [string, ReactNode] = ['PURL', c.purl ? <Wrap key="p">{c.purl}</Wrap> : none()], model: [string, ReactNode] = ['Model ID', c.modelId ? <Wrap key="m">{c.modelId}</Wrap> : none()];
+  const provider: [string, ReactNode] = ['Provider', providerName(c.provider) || none()], version: [string, ReactNode] = ['Version', c.version ?? none()];
+  const purl: [string, ReactNode] = ['PURL', c.purl ? <Wrap key="p">{c.purl}</Wrap> : none()];
   switch (c.kind) {
-    case 'hosted-llm': case 'embedding-model': return [provider, model];
+    /* No Model ID field: it repeats the name for every model (decision md 5.3). */
+    case 'hosted-llm': case 'embedding-model': return [provider];
     case 'local-model-file': return [provider, ['Model format', c.file?.format ?? none()], ['SHA-256', c.file ? <Wrap key="s">{c.file.sha256}</Wrap> : none()], purl];
     case 'framework': case 'library': return [provider, version, purl];
     case 'dataset': return [['Data type', c.dataset?.type ?? none()], ['Size', c.dataset ? bytes(c.dataset.size) : none()]];
@@ -181,14 +182,21 @@ export function BomAiDrawer(stack: StackProps) {
       kpis={[
         kpi('k', 'Type', AI_KIND_LABEL[c.kind]), kpi('s', 'Severity', c.worst ? <Sev s={cap(c.worst)} /> : 'None', `Severity: ${c.worst ?? 'None'}`),
         ...(ended ? [kpi('l', 'Lifecycle', <span className="inline-flex items-center gap-2"><ToneTag tone={isRetired(c) ? 'danger' : 'warning'}>{c.lifecycleLabel}</ToneTag>{c.eol?.replacement && <span>move to {c.eol.replacement}</span>}</span>, `Lifecycle: ${c.lifecycleLabel}`)] : []),
-        ...(c.hosted ? [kpi('x', 'External AI model', c.provider, `Run by ${c.provider}. App data is sent to them over the internet.`)] : []),
+        ...(c.hosted ? [kpi('x', 'Hosted AI model', providerName(c.provider), `Run by ${providerName(c.provider)}. App data is sent to them over the internet.`)] : []),
       ]}
       actions={<Refresh say={`Re-scan queued for ${c.name}`} />}
       panel={<>
         <PropCard title="Component Fields" rows={[
-          ['Component ID', c.id], ['Name', <Wrap key="n">{c.name}</Wrap>], ['Component type', AI_KIND_LABEL[c.kind]], ['CycloneDX type', c.type || none()], ['Applications', String(where.length)], ['Endpoints', String(endpointsOf(where).length)],
-          ['bom-ref', <Wrap key="r">{c.ref}</Wrap>], ['Detected by', AI_SCAN.tool], ['Format', AI_SCAN.format],
+          /* CycloneDX type, bom-ref and the BOM Format are backend-only (decision md 5.3). */
+          ['Component ID', c.id], ['Name', <Wrap key="n">{c.name}</Wrap>], ['Component type', AI_KIND_LABEL[c.kind]], ['Applications', String(where.length)], ['Endpoints', String(endpointsOf(where).length)],
+          ['Detected by', AI_SCAN.tool],
         ]} />
+        {/* End of life (decision md 5.2): shutdown date, the model to move to, and where it was announced. */}
+        {(c as any).eol?.shutdown || c.eol?.replacement ? <PropCard title="End of Life" rows={[
+          ['Shutdown date', aiShutdown(c) ? <span key="d" style={aiShutdown(c)!.past ? { color: 'var(--detail-tag-danger-text,#B42318)' } : undefined}>{aiShutdown(c)!.date}</span> : none()],
+          ['Replacement', c.eol?.replacement ?? none()],
+          ['Source', (c as any).eol?.sourceUrl ? <a key="s" href={(c as any).eol.sourceUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-[color:var(--page-link-color,#3D8BD0)] hover:underline">Deprecation notice<ExternalLink size={12} /></a> : none()],
+        ]} /> : null}
         {kindRows(c).length > 0 && <PropCard title={`${AI_KIND_LABEL[c.kind]} Fields`} rows={kindRows(c)} />}
       </>}
     >
@@ -234,13 +242,13 @@ export function BomVulnerabilityDrawer(stack: StackProps) {
     <VmDetailShell key={v.id} stack={stack} idLabel={v.id} title={a?.title ?? 'No description reported'} tabs={V_TABS} tab={tab} onTab={setTab} panelTitle="Vulnerability Properties"
       kpis={[
         kpi('s', 'Severity', <Sev s={v.severity} />, `Severity: ${v.severity ?? 'Not rated'}`), kpi('c', 'CVSS 3.1', a?.cvss != null ? <Cvss n={a.cvss} /> : '—', `CVSS 3.1: ${a?.cvss ?? 'Not reported'}`),
-        kpi('x', 'Exploit', a?.kev ? <ToneTag tone="danger">Exploited</ToneTag> : 'Not exploited', a?.kev ? "On CISA's Known Exploited Vulnerabilities list" : 'Not exploited'), kpi('p', 'Patch', v.fixAvailable ? 'Available' : 'Not available'),
+        kpi('p', 'Fix Available', v.fixAvailable ? 'Yes' : 'No'),
         kpi('a', 'Applications', String(v.apps.length)), kpi('e', 'Impacted Endpoints', String(v.endpoints.length)), kpi('d', 'Published', a?.published || '—'),
       ]}
       actions={<><HeaderCopyButton variant="id" value={v.id} label="Copy CVE ID" /><Refresh say="Vulnerability re-matched against the latest SBOMs" /></>}
       panel={<PropCard title="Vulnerability Fields" rows={[
         ['CVE ID', v.id], ['CWE ID', a?.cwe ?? none('—')], ['Severity', <Sev key="s" s={v.severity} />], ['CVSS 3.1 Score', a?.cvss != null ? a.cvss.toFixed(1) : none('—')], ['Source', a?.ratedBy ?? none('—')],
-        ['Exploit Status', a?.kev ? <Exploited key="k" /> : 'No'], ['Patch Availability', v.fixAvailable ? 'Yes' : 'No'], ['Remediation', a?.recommendation ?? none('—')], ['Vulnerability Type', v.vulnTypes.join(', ')],
+        ['Fix Available', v.fixAvailable ? 'Yes' : 'No'], ['Remediation', a?.recommendation ?? none('—')], ['Vulnerability Type', v.vulnTypes.join(', ')],
         ['Components', String(v.components.length)], ['Applications', String(v.apps.length)], ['Impacted Endpoints', String(v.endpoints.length)], ['Published Date', a?.published || none('—')], ['Reference URL', link],
       ]} />}
     >
@@ -266,7 +274,7 @@ export function BomVulnerabilityDrawer(stack: StackProps) {
             </Card>
           </div>
           <Card title="References">
-            <div className="flex flex-wrap items-center justify-between gap-3 text-[13px]"><a href={advisoryUrl(v.id)} target="_blank" rel="noreferrer" className="inline-flex min-w-0 items-center gap-1 text-[color:var(--page-link-color,#3D8BD0)] hover:underline"><span className="truncate">{advisoryUrl(v.id)}</span><ExternalLink size={12} className="flex-shrink-0" /></a><span className="flex items-center gap-2"><ToneTag tone="neutral">Advisory</ToneTag>{a?.kev && <ToneTag tone="danger">CISA KEV</ToneTag>}</span></div>
+            <div className="flex flex-wrap items-center justify-between gap-3 text-[13px]"><a href={advisoryUrl(v.id)} target="_blank" rel="noreferrer" className="inline-flex min-w-0 items-center gap-1 text-[color:var(--page-link-color,#3D8BD0)] hover:underline"><span className="truncate">{advisoryUrl(v.id)}</span><ExternalLink size={12} className="flex-shrink-0" /></a><span className="flex items-center gap-2"><ToneTag tone="neutral">Advisory</ToneTag></span></div>
           </Card>
         </div>
       )}

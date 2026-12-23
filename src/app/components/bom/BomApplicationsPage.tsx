@@ -9,12 +9,14 @@ import { BOM_APP_FILTER_ATTRS, BOM_APP_QUICK_FILTERS, takeBomDrill } from './bom
 import { applicationById, bomSummary, endpointCode, listApplications, sourceLabel, useBom } from './bomStore';
 import type { BomApp } from './bomStore';
 import { useBomLinks } from './BomUi';
+import { appCves, appsUsingAi } from './bomKpis';
 
 const when = (s?: string) => { const d = new Date(s ?? ''); return Number.isNaN(d.getTime()) ? null : d; };
 
 /** One listing row. `x_open*` are the two cells that open another record (TicketTable's bom-app cells call them). */
-function appRow(a: BomApp, links: ReturnType<typeof useBomLinks>): Ticket {
+function appRow(a: BomApp, links: ReturnType<typeof useBomLinks>, aiIds: Set<string>): Ticket {
   const s = bomSummary(a);
+  const cves = appCves(a);
   const queued = a.scanState === 'Queued';
   return {
     ...baseRow(a.id, a.name),
@@ -32,21 +34,29 @@ function appRow(a: BomApp, links: ReturnType<typeof useBomLinks>): Ticket {
     x_bomComponents: s.components,
     /* Not known until the first scan reports, so a dash rather than a clean 0. */
     x_bomVulns: queued ? null : s.vulnerabilities,
-    x_bomCrypto: s.cryptoAssets,
+    /* Distinct CVEs in the current SBOM, with its critical ones (decision md 4.1). Crypto Assets and Created Date left the list. */
+    x_bomCves: queued ? null : cves?.ids.length ?? null,
+    x_bomCvesCrit: cves?.critical ?? 0,
     x_bomAi: s.aiComponents,
     x_bomVulnerable: s.vulnerabilities > 0 ? 'Yes' : 'No',
-    x_createdAt: when(a.createdAt ?? a.addedOn),
+    x_bomCritApp: cves && cves.critical > 0 ? 'Yes' : 'No',
+    x_bomUsesAi: aiIds.has(a.id) ? 'Yes' : 'No',
     x_updatedAt: when(a.updatedAt ?? a.createdAt ?? a.addedOn),
   } as unknown as Ticket;
 }
 
+/* Decision md 3.2: four cards. "Scanned by agent" and "Uploaded BOMs" became card 1's helper; "Scan failed" is gone (a failed
+   scan shows in the BOM Status column). */
 const buildCards = (rows: Ticket[]): StatCard[] => {
   const n = (f: string, v: string) => rows.filter((r) => (r as any)[f] === v).length;
-  const vulnerable = n('x_bomVulnerable', 'Yes');
+  const fmt = (x: number) => x.toLocaleString('en-US');
+  const RED = 'var(--red-60,#DC2626)';
+  const card = (label: string, sub: string, field: string, red: boolean): StatCard => { const v = n(field, 'Yes'); return { label, value: fmt(v), sub, valueColor: red && v ? RED : undefined, filter: [{ field, condition: 'is', values: ['Yes'] }] }; };
   return [
-    { label: 'Endpoint-scanned applications', value: n('x_bomSource', 'Endpoint'), sub: 'scanned by an agent on their endpoint', filter: [{ field: 'x_bomSource', condition: 'is', values: ['Endpoint'] }] },
-    { label: 'Ingested applications', value: n('x_bomSource', 'Ingest'), sub: 'their BOM files were uploaded', filter: [{ field: 'x_bomSource', condition: 'is', values: ['Ingest'] }] },
-    { label: 'Vulnerable applications', value: vulnerable, sub: 'at least one component carries a CVE', valueColor: vulnerable ? 'var(--red-60,#DC2626)' : undefined, filter: [{ field: 'x_bomVulnerable', condition: 'is', values: ['Yes'] }] },
+    { label: 'Applications', value: fmt(rows.length), sub: `${fmt(n('x_bomSource', 'Endpoint'))} scanned by agent · ${fmt(n('x_bomSource', 'Ingest'))} uploaded`, static: true },
+    card('Vulnerable applications', 'have at least one CVE', 'x_bomVulnerable', true),
+    card('Applications with critical CVEs', 'worst CVE is Critical', 'x_bomCritApp', true),
+    card('Applications using AI', 'at least one AI component found', 'x_bomUsesAi', false),
   ];
 };
 
@@ -55,7 +65,7 @@ export function BomApplicationsPage({ onNavigate }: { onNavigate?: (page: string
   const links = useBomLinks();
   const [initial] = useState(() => takeBomDrill('bom-applications'));
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  const rows = useMemo(() => listApplications().map((a) => appRow(a, links)), [tick]);
+  const rows = useMemo(() => { const ai = new Set(appsUsingAi().map((a) => a.id)); return listApplications().map((a) => appRow(a, links, ai)); }, [tick]);
   return (
     <AssetRegisterPage
       activePage="bom-applications"

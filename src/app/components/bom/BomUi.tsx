@@ -12,6 +12,12 @@ import { openOnTab } from '../vm/VmShared';
 import { bomVulnerability, endpointCode, endpointOffice, sourceLabel } from './bomStore';
 import type { AiComponent, BomAgent, BomApp, BomSource, BomSummary, CiRef, SoftComponent } from './bomStore';
 import { FILLED_ID, RefId } from './RefId';
+import { LICENCE_GROUPS, licenceGroup, licencePillStyle } from './bomFilterAttrs';
+/** A licence as a pill in its risk group's colour (Zeni, 23 Dec 2026). */
+export function LicenceTag({ licence, label }: { licence?: string | null; label?: string }) {
+  const g = licenceGroup(licence); const def = LICENCE_GROUPS.find((x) => x.id === g)!;
+  return <span title={`${def.label}: ${def.hint}`} className="inline-block max-w-full truncate rounded-sm px-1.5 py-0.5 align-middle text-[12px] font-medium" style={licencePillStyle(g)}>{label ?? (licence || 'Unknown')}</span>;
+}
 
 /* ── buttons ──────────────────────────────────────────────────────────────── */
 export const btnPrimary = 'inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] px-3 text-[13px] font-medium text-[color:var(--on-fill,#fff)] transition-colors hover:bg-[color:var(--primary-button-hover-bg,#3479b5)] disabled:cursor-not-allowed disabled:opacity-50';

@@ -7,7 +7,8 @@ import { PageKpi, PageWidget } from '../dashboard/PageWidget';
 import { ChartTile } from '../dashboard/components/ChartTile';
 import { useAppPalette, useAppTheme } from '../appTheme';
 import { TabSearch } from '../vm/VmShared';
-import { applicationById, bomDashboard, plural, useBom } from './bomStore';
+import { applicationById, bomDashboard, bomSummary, bomVulnerabilities, listApplications, plural, useBom, whereAiComponent } from './bomStore';
+import { commas, isDeprecatedAi, isFixable, listedAi, listedComponents } from './bomKpis';
 import type { SoftComponent } from './bomStore';
 import { setBomDrill } from './bomFilterAttrs';
 import { body, idPill, linkBtn, muted, SideDrawer, ToneTag, useBomLinks, sub } from './BomUi';
@@ -25,6 +26,18 @@ export function BomDashboardPage({ onNavigate }: { onNavigate?: (page: string) =
   const links = useBomLinks();
   // eslint-disable-next-line react-hooks/exhaustive-deps
   const d = useMemo(() => bomDashboard(), [tick]);
+  /* The four KPI cards (decision md 3.1) read the SAME lists the pages they open use, so each number equals that page's
+     filtered row count (rule 6). */
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  const k = useMemo(() => {
+    const apps = listApplications(), vulns = bomVulnerabilities(), dep = listedAi().filter(isDeprecatedAi);
+    return {
+      apps: apps.length, vulnerableApps: apps.filter((a) => bomSummary(a).vulnerabilities > 0).length,
+      cves: vulns.length, crit: vulns.filter((v) => v.severity === 'Critical').length, high: vulns.filter((v) => v.severity === 'High').length,
+      fixable: listedComponents().filter(isFixable).length,
+      deprecated: dep.length, depApps: new Set(dep.flatMap((c) => whereAiComponent(c.ref, c.name).map((w) => w.product.id))).size,
+    };
+  }, [tick]);
   const [list, setList] = useState<{ title: string; sub: string; rows: SoftComponent[] } | null>(null);
   const palette = useAppPalette(), theme = useAppTheme();
   const go = (page: string, field?: string, value?: string) => { if (field) setBomDrill(page, [{ field, condition: 'is', values: [value!] }]); onNavigate?.(page); };
@@ -49,10 +62,10 @@ export function BomDashboardPage({ onNavigate }: { onNavigate?: (page: string) =
         <div className="min-h-0 flex-1 overflow-y-auto">
           <div className="dash-root" data-theme={palette !== 'blue' && theme === 'dark' ? 'dark' : 'light'} style={{ background: 'transparent' }}>
             <div className={`grid grid-cols-12 gap-3 px-6 pb-24 pt-4 ${span4}`}>
-              <PageWidget title="Applications in BOM scope" span={3} hint="Open Applications" onClick={() => go('bom-applications')}><PageKpi value={d.productTotal} /></PageWidget>
-              <PageWidget title="Software components" span={3} hint="Open Software Components" onClick={() => go('bom-software')}><PageKpi value={d.unique.toLocaleString()} /></PageWidget>
-              <PageWidget title="Vulnerabilities identified" span={3} hint="Open Vulnerabilities" onClick={() => go('bom-vulnerabilities')} info="Different CVEs found in the software components. The Vulnerabilities page also lists those found in AI components."><PageKpi value={d.cveIds.length} color={d.cveIds.length ? RED : undefined} /></PageWidget>
-              <PageWidget title="Deprecated AI models" span={3} hint="Open the deprecated models" onClick={() => go('bom-ai', 'x_aiDeprecated', 'Yes')}><PageKpi value={d.modelsPastEol} color={d.eolChip.urgent ? RED : undefined} /></PageWidget>
+              <PageWidget title="Vulnerable applications" span={3} hint="Open the vulnerable applications" onClick={() => go('bom-applications', 'x_bomVulnerable', 'Yes')}><PageKpi value={commas(k.vulnerableApps)} of={commas(k.apps)} sub="have at least one CVE" color={k.vulnerableApps ? RED : undefined} /></PageWidget>
+              <PageWidget title="Critical & high CVEs" span={3} hint="Open the critical and high CVEs" onClick={() => go('bom-vulnerabilities', 'x_bomPrio', 'Yes')}><PageKpi value={commas(k.crit + k.high)} of={commas(k.cves)} sub={`${commas(k.crit)} critical · ${commas(k.high)} high`} color={k.crit + k.high ? RED : undefined} /></PageWidget>
+              <PageWidget title="Fix available" span={3} hint="Open the components with a fix" onClick={() => go('bom-software', 'x_bomFixable', 'Yes')}><PageKpi value={commas(k.fixable)} sub="components fixed by an upgrade" /></PageWidget>
+              <PageWidget title="Deprecated AI models" span={3} hint="Open the deprecated models" onClick={() => go('bom-ai', 'x_aiDeprecated', 'Yes')}><PageKpi value={commas(k.deprecated)} sub={`still used in ${commas(k.depApps)} application${plural(k.depApps)}`} color={k.deprecated ? RED : undefined} /></PageWidget>
 
               <PageWidget title="Vulnerable software components" span={4} height={360} flush right={all('bom-software')} info="The vulnerable components that reach the most applications.">
                 <ul className={lines}>

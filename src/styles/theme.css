@@ -1672,3 +1672,25 @@ html[data-skin='shad'][data-theme='dark-theme'] { --bom-ingest-bg: #ad46ff33; }
    colour there is the page colour, so the tint vanished. */
 html[data-skin='shad'] { --bom-current-bg: var(--tw-slate-50, #f8fafc); }
 html[data-skin='shad'][data-theme='dark-theme'] { --bom-current-bg: var(--tw-zinc-900, #18181b); }
+
+/* Dashboard widget title band, Black Final (Zeni, 23 Dec 2026, from ServiceOps_Dashboard_v2): the title sits on a band one
+   step off the card — the palette's #F6F9FC in Light, #0B1627 in Dark — on the Dashboard module AND the BOM dashboard.
+   Theme Final keeps its own approved header (theme-final.css), so this skips data-skin='shad'. */
+html[data-palette='mono'][data-variant='final']:not([data-skin='shad']) .dc-WidgetCard > .thead { background: var(--bf-widget-head, #f6f9fc); }
+html[data-palette='mono'][data-variant='final']:not([data-skin='shad'])[data-theme='dark-theme'] .dc-WidgetCard > .thead { background: var(--bf-widget-head-dark, #0b1627); }
+
+/* BOM licence groups (Zeni, 23 Dec 2026): pill tint + text per risk group. Light = her hex; Dark = the tag tints. */
+:root {
+  --lic-strong-bg: #FEF3F2; --lic-strong-text: #B42318;
+  --lic-weak-bg: #FFFAEB; --lic-weak-text: #B54708;
+  --lic-commercial-bg: #F4F3FF; --lic-commercial-text: #5925DC;
+  --lic-unknown-bg: #F2F4F7; --lic-unknown-text: #475467;
+  --lic-permissive-bg: #ECFDF3; --lic-permissive-text: #067647;
+}
+html[data-theme='dark-theme'] {
+  --lic-strong-bg: var(--detail-tag-danger-bg, #310c0c); --lic-strong-text: var(--detail-tag-danger-text, #f58a8a);
+  --lic-weak-bg: var(--detail-tag-warning-bg, #40352c); --lic-weak-text: var(--detail-tag-warning-text, #ffb67a);
+  --lic-commercial-bg: var(--purple-05, #1a1e42); --lic-commercial-text: var(--purple-90, #c4b5fd);
+  --lic-unknown-bg: var(--detail-pill-bg, #1d2a3e); --lic-unknown-text: var(--detail-text-secondary, #a3b1c6);
+  --lic-permissive-bg: var(--detail-tag-success-bg, #154742); --lic-permissive-text: var(--detail-tag-success-text, #79d8a8);
+}
