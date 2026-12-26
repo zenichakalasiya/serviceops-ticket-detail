@@ -44,7 +44,7 @@ export function BomSoftwarePage({ onNavigate }: Nav) {
   const rows = useMemo(() => listedComponents().map(softRow).sort((a: any, b: any) => rank(a.x_bomCrit) - rank(b.x_bomCrit) || b.x_bomVulns - a.x_bomVulns || b.x_bomApps - a.x_bomApps), [tick]);
   return (
     <AssetRegisterPage activePage="bom-software" stackModule="bom-software" viewsStore="bom-soft" noun="component" moduleCols="bom-soft" defaultViewName="All Software Components" footerNoun="components"
-      rows={rows} recordOf={(id) => softwareComponents().find((c) => c.id === id) ?? null} filterAttrs={BOM_SOFT_FILTER_ATTRS} quickFilters={BOM_SOFT_QUICK_FILTERS} initialFilters={initial}
+      rows={rows} recordOf={(id) => softwareComponents().find((c) => c.id === id) ?? null} filterAttrs={BOM_SOFT_FILTER_ATTRS} quickFilters={BOM_SOFT_QUICK_FILTERS} quickFirst initialFilters={initial}
       layouts={['list-kpi']} searchFields={['x_bomVersion', 'x_purl', 'x_ecosystem', 'x_license']} hideSelection moreActions={[]} onNavigate={onNavigate}
       buildCards={(r) => [
         card(r, 'Vulnerable components', 'have at least one CVE', 'x_bomVulnerable', 'Yes', RED),
@@ -81,7 +81,7 @@ export function BomAiPage({ onNavigate }: Nav) {
   const allApps = useMemo(() => listApplications().length, [tick]);
   return (
     <AssetRegisterPage activePage="bom-ai" stackModule="bom-ai" viewsStore="bom-ai" noun="AI component" moduleCols="bom-ai" defaultViewName="All AI Components" footerNoun="AI components"
-      rows={rows} recordOf={(id) => aiCatalog().find((c) => c.id === id) ?? null} filterAttrs={BOM_AI_FILTER_ATTRS} quickFilters={BOM_AI_QUICK_FILTERS} initialFilters={initial}
+      rows={rows} recordOf={(id) => aiCatalog().find((c) => c.id === id) ?? null} filterAttrs={BOM_AI_FILTER_ATTRS} quickFilters={BOM_AI_QUICK_FILTERS} quickFirst initialFilters={initial}
       layouts={['list-kpi']} searchFields={['x_aiKind', 'x_aiModel', 'x_aiProvider', 'x_bomRef']} hideSelection moreActions={[]} onNavigate={onNavigate}
       buildCards={(r) => [
         card(r, 'Deprecated AI models', 'deprecated or already shut down', 'x_aiDeprecated', 'Yes', RED),
@@ -118,7 +118,7 @@ export function BomVulnerabilitiesPage({ onNavigate }: Nav) {
       </SideDrawer>
     )}
     <AssetRegisterPage activePage="bom-vulnerabilities" stackModule="bom-vulnerabilities" viewsStore="bom-vuln" noun="vulnerability" moduleCols="bom-vuln" defaultViewName="All Vulnerabilities" footerNoun="vulnerabilities"
-      rows={rows} recordOf={(id) => bomVulnerabilities().find((v) => v.id === id) ?? null} filterAttrs={BOM_VULN_FILTER_ATTRS} quickFilters={BOM_VULN_QUICK_FILTERS} initialFilters={initial}
+      rows={rows} recordOf={(id) => bomVulnerabilities().find((v) => v.id === id) ?? null} filterAttrs={BOM_VULN_FILTER_ATTRS} quickFilters={BOM_VULN_QUICK_FILTERS} quickFirst initialFilters={initial}
       layouts={['list-kpi']} searchFields={['x_cwe', 'x_bomComps']} hideSelection moreActions={[]} onNavigate={onNavigate}
       buildCards={(r) => [
         { label: 'All CVEs', value: commas(r.length), sub: 'across all applications' },

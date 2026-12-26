@@ -978,6 +978,7 @@ function ThresholdPopup({ def, rule, onApply }: {
 
 export function TicketFilterBar({
   filterExtra,
+  quickFirst,
   rules,
   setRules,
   noun = 'request',
@@ -987,6 +988,8 @@ export function TicketFilterBar({
   attrs,
 }: {
   filterExtra?: React.ReactNode;
+  /** Quick-filter icons BEFORE the Filters pill (opt-in, BOM pages — Zeni, 26 Dec 2026). */
+  quickFirst?: boolean;
   rules: FilterRule[];
   setRules: (r: FilterRule[]) => void;
   /** What one record is called — the Change listing renders this bar as "changes". */
@@ -1036,6 +1039,7 @@ export function TicketFilterBar({
 
   return (
     <>
+      {quickFirst && showQuickFilters && <QuickFilters rules={rules} setRules={setRules} filters={quickFilters} />}
       {rules.map((r) => (
         <Chip
           key={autoOpenId === r.id ? `${r.id}-open` : r.id}
@@ -1073,7 +1077,7 @@ export function TicketFilterBar({
 
       {/* a module's own control beside the Filters pill (Vulnerabilities: the CVE lookup) */}
       {filterExtra}
-      {showQuickFilters && <QuickFilters rules={rules} setRules={setRules} filters={quickFilters} />}
+      {!quickFirst && showQuickFilters && <QuickFilters rules={rules} setRules={setRules} filters={quickFilters} />}
 
       {rules.length > 0 && (
         <button

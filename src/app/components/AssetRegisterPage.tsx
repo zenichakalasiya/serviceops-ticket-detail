@@ -89,6 +89,7 @@ export function AssetRegisterPage({
   titleExtra,
   subTabs,
   filterExtra,
+  quickFirst,
   layouts,
   defaultCardFields,
   showBarcodeTools = false,
@@ -159,6 +160,8 @@ export function AssetRegisterPage({
   subTabs?: React.ReactNode;
   /** A control drawn right after the Filters pill (Vulnerabilities: the CVE lookup). Opt-in. */
   filterExtra?: React.ReactNode;
+  /** Quick-filter icons BEFORE the Filters pill (opt-in, BOM pages — Zeni, 26 Dec 2026). */
+  quickFirst?: boolean;
   /** The layouts this module offers, in the picker's order. Defaults to List (+ Dashboard
       where the module builds one) — a register with no work-in-flight axis has no board. */
   layouts?: React.ComponentProps<typeof TicketGridToolbar>['layouts'];
@@ -536,7 +539,7 @@ export function AssetRegisterPage({
                     allowColumnEdit={allowColumnEdit}
                     filterAttrs={filterAttrs}
                     quickFilters={quickFilters}
-                    filterExtra={filterExtra}
+                    quickFirst={quickFirst} filterExtra={filterExtra}
                     moreActions={moreActions}
                     primaryAction={primaryActionInTitle ? undefined : primaryAction}
                     layouts={layouts ?? (buildDashboard ? ['list', 'dashboard'] : ['list'])}

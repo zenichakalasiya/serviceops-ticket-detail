@@ -79,6 +79,7 @@ export function BomApplicationsPage({ onNavigate }: { onNavigate?: (page: string
       recordOf={(id) => applicationById(id) ?? null}
       filterAttrs={BOM_APP_FILTER_ATTRS}
       quickFilters={BOM_APP_QUICK_FILTERS}
+      quickFirst
       layouts={['list-kpi']}
       buildCards={buildCards}
       searchFields={['x_scanPath', 'x_bomEndpoint', 'x_bomHost', 'x_bomCi', 'x_manufacturer']}

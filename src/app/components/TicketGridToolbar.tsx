@@ -106,6 +106,7 @@ export function TicketGridToolbar({
   allowColumnEdit = true,
   quickFilters,
   filterExtra,
+  quickFirst,
   filterAttrs,
   setDashScope,
   showCalendar = false,
@@ -156,6 +157,8 @@ export function TicketGridToolbar({
   allowColumnEdit?: boolean;
   /** A module's own control drawn right after the Filters pill. */
   filterExtra?: React.ReactNode;
+  /** Quick-filter icons BEFORE the Filters pill (opt-in, BOM pages — Zeni, 26 Dec 2026). */
+  quickFirst?: boolean;
   /** The module's own quick filters — see QuickFilterDef in TicketFilterBar. */
   quickFilters?: React.ComponentProps<typeof TicketFilterBar>['quickFilters'];
   /** The module's filter attribute catalog (defaults to the request set). */
@@ -488,7 +491,7 @@ export function TicketGridToolbar({
           })}
         </div>
       ) : (
-        <TicketFilterBar filterExtra={filterExtra} rules={rules} setRules={setRules} noun={noun} showQuickFilters={showQuickFilters} showFilterBuilder={showFilterBuilder} quickFilters={quickFilters} attrs={filterAttrs} />
+        <TicketFilterBar quickFirst={quickFirst} filterExtra={filterExtra} rules={rules} setRules={setRules} noun={noun} showQuickFilters={showQuickFilters} showFilterBuilder={showFilterBuilder} quickFilters={quickFilters} attrs={filterAttrs} />
       )}
 
       {saveOpen &&
