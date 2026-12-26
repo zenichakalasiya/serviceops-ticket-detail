@@ -91,7 +91,7 @@ export function BomVersionsTab({ app, type, onIngest }: { app: BomApp; type: Bom
           </div>}
           <VersionDateSearch value={dates} onChange={setDates} />
           <Tooltip>
-            <TooltipTrigger asChild><span className="inline-flex"><button type="button" disabled={versions.length < 2} onClick={() => setCompare({})} className={`${btnSecondary} h-8 disabled:pointer-events-none`}><Columns3 size={15} />Compare versions</button></span></TooltipTrigger>
+            <TooltipTrigger asChild><span className="inline-flex"><button type="button" disabled={versions.length < 2} onClick={() => setCompare({})} className={`${btnSecondary} h-8 !text-[color:var(--primary-button-bg,#1D2B3E)] disabled:pointer-events-none`}><Columns3 size={15} />Compare versions</button></span></TooltipTrigger>
             {versions.length < 2 && <TooltipContent>Needs at least two versions to compare</TooltipContent>}
           </Tooltip>
         </div>
