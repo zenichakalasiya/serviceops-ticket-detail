@@ -43,6 +43,6 @@ export function PageWidget({ title, icon, info, right, span, height, flush, onCl
 export const PageKpi = ({ value, color, of, sub, left }: { value: ReactNode; color?: string; of?: ReactNode; sub?: ReactNode; left?: boolean }) => (
   <div className="kpi" style={left ? { padding: '6px 0 10px', alignItems: 'flex-start', textAlign: 'left' } : { padding: '6px 12px 10px' }}>
     <div className="kpinum" style={{ color, fontSize: 32 }}>{value}{of != null && <span style={{ marginLeft: 6, fontSize: 14, fontWeight: 400, color: 'var(--detail-text-muted,#7B8FA5)' }}>of {of}</span>}</div>
-    {sub && <div style={{ marginTop: left ? 4 : 2, fontSize: 12, color: 'var(--detail-text-muted,#7B8FA5)' }}>{sub}</div>}
+    {sub && <div style={{ marginTop: left ? 8 : 2, fontSize: 12, color: 'var(--detail-text-muted,#7B8FA5)' }}>{sub}</div>}
   </div>
 );
