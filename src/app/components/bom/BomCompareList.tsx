@@ -84,7 +84,8 @@ export function BomCompareList({ type, rows, onOpenCve }: { type: BomType; rows:
   const cve: Col = { label: 'CVE ID', w: 'w-[220px]', cell: (e) => (e.cves?.length
     ? <span className="flex flex-wrap gap-x-2 gap-y-0.5">{e.cves.map((c) => <button key={c} type="button" title="Open this vulnerability" onClick={() => onOpenCve(c)} className="whitespace-nowrap text-[13px] text-[color:var(--page-link-color,#3D8BD0)] hover:underline">{c}</button>)}</span>
     : <Dash />) };
-  const cols = type === 'CBOM' ? COLS[type] : [...COLS[type], cve];
+  /* CVE ID is the 3rd column (Zeni, 26 Dec 2026). */
+  const cols = type === 'CBOM' ? COLS[type] : [...COLS[type].slice(0, 2), cve, ...COLS[type].slice(2)];
   const minW = cols.reduce((n, c) => n + (Number(/w-\[(\d+)px\]/.exec(c.w ?? '')?.[1]) || 200), 0);
   return (
     <div className="overflow-x-auto">
