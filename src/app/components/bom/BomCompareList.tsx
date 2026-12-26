@@ -1,13 +1,11 @@
 /* BOM — the list view of "Compare versions". One plain table per BOM type with ONLY the columns that type has, so a
  * certificate never shows an empty PURL or licence, and a value is written once. A row opens for what has no column. */
-import { Fragment, useState } from 'react';
 import type { ReactNode } from 'react';
-import { ArrowRight, ChevronDown, ExternalLink } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { AI_KIND_LABEL, cryptoLocation } from './bomStore';
 import type { BomType, DiffEntry } from './bomStore';
 import { body, Dash, LicenceTag, muted } from './BomUi';
 import { th as TH } from '../vm/VmShared';
-import { CountTile } from './RefId';
 
 type Col = { label: string; w?: string; cell: (e: DiffEntry) => ReactNode };
 const known = (v?: string | null) => (v && v !== '—' && v !== 'Not reported' ? v : null);
@@ -22,14 +20,17 @@ function Moved({ from, to }: { from?: string; to?: string }) {
     </span>
   );
 }
-const Name: Col = { label: 'Component', cell: (e) => <span className="block truncate font-medium" title={e.name}>{e.name}</span> };
+const Name: Col = { label: 'Component', w: 'w-[220px]', cell: (e) => <span className="block truncate font-medium" title={e.name}>{e.name}</span> };
+const CHANGE: Col = { label: 'Change', w: 'w-[130px]', cell: (e) => <Text v={e.bump ? `${e.bump[0].toUpperCase()}${e.bump.slice(1)} update` : null} /> };
 const COLS: Record<BomType, Col[]> = {
   SBOM: [
     Name,
     { label: 'Version', w: 'w-[230px]', cell: (e) => <Moved from={e.fromVersion} to={e.version} /> },
     { label: 'Ecosystem', w: 'w-[130px]', cell: (e) => <Text v={e.ecosystem} /> },
     { label: 'Licence', w: 'w-[190px]', cell: (e) => (e.license && e.license !== '—' ? <LicenceTag licence={e.license} /> : <Text v={e.license} />) },
-    { label: 'CVEs', w: 'w-[90px]', cell: (e) => (e.cves?.length ? <CountTile n={e.cves.length} title={e.cves.join(', ')} /> : <Dash />) },
+    { label: 'PURL', w: 'w-[300px]', cell: (e) => <Text v={e.purl?.startsWith('pkg:') ? e.purl : null} /> },
+    { label: 'Type', w: 'w-[120px]', cell: (e) => <Text v={e.componentType} /> },
+    CHANGE,
   ],
   CBOM: [
     { ...Name, label: 'Asset' },
@@ -37,6 +38,12 @@ const COLS: Record<BomType, Col[]> = {
     { label: 'Algorithm', w: 'w-[170px]', cell: (e) => { const c = e.crypto; return <Text v={c ? [known(c.algorithm), known(c.keyLength)].filter(Boolean).join(' · ') : e.ecosystem} />; } },
     { label: 'Expires', w: 'w-[230px]', cell: (e) => (e.crypto?.expiry ? <Moved from={e.fromVersion} to={e.version} /> : <Dash />) },
     { label: 'Found in', w: 'w-[270px]', cell: (e) => <Text v={e.crypto ? cryptoLocation(e.crypto) : undefined} /> },
+    { label: 'Issuer', w: 'w-[200px]', cell: (e) => <Text v={e.crypto?.issuer} /> },
+    { label: 'Signature', w: 'w-[160px]', cell: (e) => <Text v={e.crypto?.signature} /> },
+    { label: 'Valid From', w: 'w-[150px]', cell: (e) => <Text v={e.crypto?.validFrom} /> },
+    { label: 'Posture', w: 'w-[150px]', cell: (e) => <Text v={e.crypto?.posture} /> },
+    { label: 'PURL', w: 'w-[260px]', cell: (e) => <Text v={e.purl?.startsWith('pkg:') ? e.purl : null} /> },
+    CHANGE,
   ],
   'AI BOM': [
     Name,
@@ -45,6 +52,8 @@ const COLS: Record<BomType, Col[]> = {
     { label: 'Runs as', w: 'w-[140px]', cell: (e) => <Text v={e.origin} /> },
     /* A model's version IS its name in the file, so it is not written twice. */
     { label: 'Version', w: 'w-[200px]', cell: (e) => (e.version === e.name ? <Dash /> : <Moved from={e.fromVersion} to={e.version} />) },
+    { label: 'PURL', w: 'w-[300px]', cell: (e) => <Text v={e.purl?.startsWith('pkg:') ? e.purl : null} /> },
+    CHANGE,
   ],
 };
 
@@ -69,54 +78,30 @@ export const FILTER_FIELDS: Record<BomType, { key: string; label: string; get: (
   ],
 };
 
-/** What a row has beyond its columns. Nothing = the row does not open. */
-const factsOf = (e: DiffEntry): [string, string][] => {
-  const c = e.crypto;
-  return ([
-    ['PURL', e.purl?.startsWith('pkg:') ? e.purl : null],
-    ['Type', c || AI_KIND_LABEL[e.componentType ?? ''] ? null : e.componentType],
-    ['Change', e.bump ? `${e.bump[0].toUpperCase()}${e.bump.slice(1)} update` : null],
-    ['Issuer', c?.issuer], ['Signature', c?.signature], ['Valid from', c?.validFrom], ['Posture', c?.posture],
-  ] as [string, string | null | undefined][]).filter((x): x is [string, string] => !!known(x[1]));
-};
-
+/* No row opens any more (Zeni, 26 Dec 2026): every field that used to sit under a row is a column, and the CVE IDs
+   are blue links at the grid's own 13px. Wider than the drawer, so the grid scrolls sideways. */
 export function BomCompareList({ type, rows, onOpenCve }: { type: BomType; rows: DiffEntry[]; onOpenCve: (id: string) => void }) {
-  const [open, setOpen] = useState<Set<number>>(new Set());
-  const cols = COLS[type];
-  const toggle = (i: number) => setOpen((s) => { const n = new Set(s); n.has(i) ? n.delete(i) : n.add(i); return n; });
+  const cve: Col = { label: 'CVE ID', w: 'w-[220px]', cell: (e) => (e.cves?.length
+    ? <span className="flex flex-wrap gap-x-2 gap-y-0.5">{e.cves.map((c) => <button key={c} type="button" title="Open this vulnerability" onClick={() => onOpenCve(c)} className="whitespace-nowrap text-[13px] text-[color:var(--page-link-color,#3D8BD0)] hover:underline">{c}</button>)}</span>
+    : <Dash />) };
+  const cols = type === 'CBOM' ? COLS[type] : [...COLS[type], cve];
+  const minW = cols.reduce((n, c) => n + (Number(/w-\[(\d+)px\]/.exec(c.w ?? '')?.[1]) || 200), 0);
   return (
-    <table className="w-full table-fixed">
-      <colgroup>{cols.map((c) => <col key={c.label} className={c.w} />)}<col className="w-[44px]" /></colgroup>
-      {/* The listing grid (Zeni, 21 Dec 2026): end to end, the listing header and row colours; the first column sits on the 20px page edge. */}
-      <thead data-grid-head="" className="border-b border-[color:var(--detail-border-soft,#E5E7EB)]">
-        <tr>{cols.map((c, ci) => <th key={c.label} className={`${TH} uppercase ${ci === 0 ? 'pl-5' : ''}`}>{c.label}</th>)}<th /></tr>
-      </thead>
-      <tbody>
-        {rows.map((e, i) => {
-          const facts = factsOf(e), cves = e.cves ?? [];
-          const opens = facts.length > 0 || cves.length > 0, on = open.has(i);
-          return (
-            <Fragment key={`${e.name}@${e.version}#${i}`}>
-              <tr onClick={opens ? () => toggle(i) : undefined} className={`text-[13px] ${body} ${on ? '' : 'border-b border-[color:var(--detail-border-soft,#E5E7EB)]'} ${opens ? 'cursor-pointer transition-colors hover:bg-[color:var(--grid-row-hover,#FBFCFD)]' : 'hover:bg-[color:var(--grid-row-hover,#FBFCFD)]'}`}>
-                {cols.map((c, ci) => <td key={c.label} className={`px-4 py-3 ${ci === 0 ? 'pl-5' : ''}`}>{c.cell(e)}</td>)}
-                <td className="pr-5 text-right">{opens && <button type="button" aria-expanded={on} aria-label={`${on ? 'Hide' : 'Show'} details of ${e.name}`} onClick={(ev) => { ev.stopPropagation(); toggle(i); }} className={`inline-flex size-6 items-center justify-center rounded hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)] ${muted}`}><ChevronDown size={14} className={`transition-transform ${on ? 'rotate-180' : ''}`} /></button>}</td>
-              </tr>
-              {on && (
-                <tr className="border-b border-[color:var(--detail-border-soft,#E5E7EB)]"><td colSpan={cols.length + 1} className="px-5 pb-3.5">
-                  <dl className="flex flex-wrap gap-x-8 gap-y-2 text-[13px]">
-                    {facts.map(([k, v]) => <div key={k} className="flex min-w-0 gap-2"><dt className={`flex-shrink-0 ${muted}`}>{k}</dt><dd className={`break-all ${body}`}>{v}</dd></div>)}
-                  </dl>
-                  {cves.length > 0 && (
-                    <div className={`flex flex-wrap items-center gap-x-4 gap-y-1 text-[13px] ${facts.length ? 'mt-2' : ''}`}><span className={muted}>CVEs</span>
-                      {cves.map((c) => <button key={c} type="button" title="Open this vulnerability" onClick={() => onOpenCve(c)} className="inline-flex items-center gap-1 font-medium text-[color:var(--page-link-color,#3D8BD0)] hover:underline">{c}<ExternalLink size={12} /></button>)}
-                    </div>
-                  )}
-                </td></tr>
-              )}
-            </Fragment>
-          );
-        })}
-      </tbody>
-    </table>
+    <div className="overflow-x-auto">
+      <table className="w-full table-fixed" style={{ minWidth: minW }}>
+        <colgroup>{cols.map((c) => <col key={c.label} className={c.w} />)}</colgroup>
+        {/* The listing grid (Zeni, 21 Dec 2026): end to end, the listing header and row colours; the first column sits on the 20px page edge. */}
+        <thead data-grid-head="" className="border-b border-[color:var(--detail-border-soft,#E5E7EB)]">
+          <tr>{cols.map((c, ci) => <th key={c.label} className={`${TH} uppercase ${ci === 0 ? 'pl-5' : ''}`}>{c.label}</th>)}</tr>
+        </thead>
+        <tbody>
+          {rows.map((e, i) => (
+            <tr key={`${e.name}@${e.version}#${i}`} className={`border-b border-[color:var(--detail-border-soft,#E5E7EB)] text-[13px] ${body} transition-colors hover:bg-[color:var(--grid-row-hover,#FBFCFD)]`}>
+              {cols.map((c, ci) => <td key={c.label} className={`px-4 py-3 align-top ${ci === 0 ? 'pl-5' : ''}`}>{c.cell(e)}</td>)}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
   );
 }
