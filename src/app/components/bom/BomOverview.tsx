@@ -242,7 +242,7 @@ function PreviewCard({ s, onGo, look = 'filled' }: { s: Section; onGo: (t: strin
       {s.total ? (
         <div className="space-y-2">
           {s.lines.slice(0, shown).map((l) => (
-            <div key={l.key} className={`flex min-w-0 items-center gap-2.5 rounded-lg px-2.5 py-2 ${ROW_LOOK[look]}`}>
+            <div key={l.key} className={`flex min-w-0 items-center gap-2.5 rounded-[8px] px-2.5 py-2 ${ROW_LOOK[look]}`}>
               <span className="flex size-6 flex-shrink-0 items-center justify-center rounded-sm bg-[color:var(--detail-pill-bg,#EAF3FB)] text-[color:var(--detail-accent,#3D8BD0)]"><ic.item size={14} /></span>
               <div className="min-w-0 flex-1">
                 {l.pill ? <span className="inline-block max-w-full truncate rounded-sm px-1.5 py-0.5 text-[12px] font-medium" style={licencePillStyle(l.pill)} title={LICENCE_GROUPS.find((x) => x.id === l.pill)?.hint}>{l.name}</span> : <div className={`truncate text-[12px] font-medium ${body}`} title={l.name}>{l.name}</div>}
