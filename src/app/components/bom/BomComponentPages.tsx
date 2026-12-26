@@ -4,6 +4,7 @@ import { useMemo, useState } from 'react';
 import type { ReactNode } from 'react';
 import { ExternalLink, RefreshCw, ShieldCheck } from 'lucide-react';
 import { toast } from 'sonner';
+import { Tooltip, TooltipContent, TooltipTrigger } from '../ui/tooltip';
 import { AuditTrailsTabContent } from '../AuditTrailsTabContent';
 import type { AuditEntry } from '../AuditTrailsTabContent';
 import { matchesFilter, matchesSearch, optionsFrom, TabListToolbar } from '../ComplianceTabFilter';
@@ -131,10 +132,13 @@ export function BomSoftwareDrawer(stack: StackProps) {
           ]} />
           <BomTable rows={shown} rowKey={(v) => v.id} minW={900} empty="No vulnerabilities match." cols={[
             { label: 'CVE ID', w: 'w-[160px]', cell: (v) => <OpenId id={v.id} onClick={() => links.openVuln(v.id)} /> },
-            { label: 'Description', cell: (v) => <><span className="line-clamp-2" title={v.description}>{v.title}</span><span className={`mt-0.5 block text-[12px] ${sub}`}>{[v.cvss != null ? `CVSS ${v.cvss.toFixed(1)}` : null, v.cwe, v.published ? `Published ${v.published}` : null].filter(Boolean).join(' · ') || 'Not reported'}</span></> },
+            { label: 'Description', cell: (v) => <><Tooltip delayDuration={0}><TooltipTrigger asChild><span className="block truncate">{v.title}</span></TooltipTrigger><TooltipContent side="top" className="max-w-[420px] text-wrap">{v.description || v.title}</TooltipContent></Tooltip><span className={`mt-0.5 block text-[12px] ${sub}`}>{[v.cvss != null ? `CVSS ${v.cvss.toFixed(1)}` : null, v.cwe, v.published ? `Published ${v.published}` : null].filter(Boolean).join(' · ') || 'Not reported'}</span></> },
             { label: 'Severity', w: 'w-[110px]', cell: (v) => <Sev s={v.severity} /> },
             { label: 'Vulnerability Type', w: 'w-[160px]', cell: (v) => v.vulnType },
-            { label: 'Fix Available', w: 'w-[150px]', cell: (v) => (v.fixedIn ? `Yes · ${v.fixedIn}` : 'No') },
+            { label: 'Fix Available', w: 'w-[150px]', cell: (v) => (v.fixedIn
+              /* Zeni, 26 Dec 2026: Yes green, No red; the version keeps the plain text colour. */
+              ? <><span className="text-[color:var(--detail-tag-success-text,#067647)]">Yes</span> · {v.fixedIn}</>
+              : <span className="text-[color:var(--detail-tag-danger-text,#B42318)]">No</span>) },
           ]} />
         </div>
       ))}
@@ -205,12 +209,10 @@ export function BomAiDrawer(stack: StackProps) {
         <NoVulns title="No vulnerabilities reported" text={isPackage ? `${AI_SCAN.tool} looked up ${c.purl} on osv.dev and found no CVE.` : c.file ? `No load-time risk was found in this ${c.file.format} file. A model file has no package to look up, so CVEs don't apply.` : null} />
       ) : (
         <div className="px-6 py-5">
-          <div className={`mb-4 space-y-2 rounded-lg bg-[color:var(--detail-surface,#F7F9FC)] px-4 py-3 text-[13px] leading-[1.6] ${body}`}>
+          {(c.cves.length > 0 || (c.risks.length > 0 && !c.file)) && <div className={`mb-4 space-y-2 rounded-lg bg-[color:var(--detail-surface,#F7F9FC)] px-4 py-3 text-[13px] leading-[1.6] ${body}`}>
             {c.cves.length > 0 && <p><b className="font-semibold">Upgrade {c.name}{fix ? ` to ${fix} or later` : ''}.</b> {fix ? `Clears every CVE below that has a published fix (${fixable} of ${c.cves.length}).` : 'No fixed version is published yet.'}</p>}
-            {c.risks.length > 0 && (c.file
-              ? <p><b className="font-semibold">Load it in isolation, or re-export it in a safe format (safetensors / ONNX).</b> Loading this file can run code before any model is produced.</p>
-              : <p><b className="font-semibold">Change the flagged call{unsafe?.evidence ? ` (${unsafe.evidence})` : ''} to a safe loader{unsafe && c.name === 'torch' ? ': torch.load(…, weights_only=True)' : ''}.</b> The call opens a model in an unsafe way; a malicious file would run code on load.</p>)}
-          </div>
+            {c.risks.length > 0 && !c.file && (<p><b className="font-semibold">Change the flagged call{unsafe?.evidence ? ` (${unsafe.evidence})` : ''} to a safe loader{unsafe && c.name === 'torch' ? ': torch.load(…, weights_only=True)' : ''}.</b> The call opens a model in an unsafe way; a malicious file would run code on load.</p>)}
+          </div>}
           <BomTable rows={found} rowKey={(v) => v.id} minW={860} empty="" cols={[
             { label: 'ID', w: 'w-[220px]', cell: (v) => (bomVulnerability(v.id) ? <OpenId id={v.id} onClick={() => links.openVuln(v.id)} /> : <Cut v={v.id} />) },
             { label: 'Type', w: 'w-[130px]', cell: (v) => (c.cves.includes(v) ? 'CVE · osv.dev' : 'AIROM risk') },
