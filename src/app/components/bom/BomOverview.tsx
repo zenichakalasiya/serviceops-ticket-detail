@@ -136,12 +136,17 @@ function Description({ text }: { text: string }) {
 type CardLook = 'filled' | 'outlined' | 'lighter';
 const ROW_LOOK: Record<CardLook, string> = {
   filled: 'bg-[color:var(--detail-surface,#F9FAFB)]',
-  outlined: 'border border-[color:var(--detail-border,#E5E7EB)]',
+  outlined: 'ov-inner border border-[color:var(--detail-border,#E5E7EB)]',
   lighter: 'bg-[color:color-mix(in_srgb,var(--detail-surface,#F9FAFB)_50%,var(--page-background-color,#fff))]',
 };
 export function BomOverview({ app, onGo }: { app: BomApp; onGo: (t: string) => void }) {
   /* Outlined is FINAL (Zeni, 26 Dec 2026); Filled and Lighter stay in ROW_LOOK, unused. */
-  const cardLook: CardLook = 'outlined';
+  /* V2 (Zeni, 26 Dec 2026, local only, to compare): the header shows icon + title with no band colour and no line,
+     and the inner cards are filled. V1 = today's final. */
+  const [ver, setVerState] = useState<'v1' | 'v2'>(() => (localStorage.getItem('bomOverviewVer') === 'v2' ? 'v2' : 'v1'));
+  const setVer = (v: 'v1' | 'v2') => { setVerState(v); localStorage.setItem('bomOverviewVer', v); };
+  const cardLook: CardLook = ver === 'v2' ? 'filled' : 'outlined';
+  const plainHead = ver === 'v2';
   const palette = useAppPalette(), theme = useAppTheme();
   const ui: string = 'even'; // V1 is FINAL (Zeni, 18 Dec 2026)
   const facts = useMemo(() => factsOf(app), [app]);
@@ -206,21 +211,22 @@ export function BomOverview({ app, onGo }: { app: BomApp; onGo: (t: string) => v
   };
   return (
     <div className="space-y-4 px-6 py-5">
+      <div className="flex justify-end"><div className="pill-track" role="group" aria-label="Overview version">{(['v1', 'v2'] as const).map((v) => <button key={v} type="button" aria-pressed={ver === v} onClick={() => setVer(v)}>{v.toUpperCase()}</button>)}</div></div>
       {boxed}
       {/* Zeni, 26 Dec 2026: the dashboard's KPI and widget cards (header band, no hover actions — view only); the
           icons stay in the header, bare, with no tile. */}
       <div className="dash-root" data-theme={palette !== 'blue' && theme === 'dark' ? 'dark' : 'light'} style={{ background: 'transparent', minHeight: 0 }}>
       <div className="grid grid-cols-2 gap-3 @3xl:grid-cols-4">
         {figures.map((f) => { const k = KPI_ICON[f.label]; return (
-          <PageWidget key={f.label} softHover title={f.label} icon={<k.Icon size={15} style={{ color: k.color }} />} hint={f.value === null ? undefined : `Open ${f.label.toLowerCase()}`} onClick={f.value === null ? undefined : () => onGo(f.tab)}>
+          <PageWidget key={f.label} softHover plainHead={plainHead} bodyPad="0 12px 8px 12px" title={f.label} icon={<k.Icon size={15} style={{ color: k.color }} />} hint={f.value === null ? undefined : `Open ${f.label.toLowerCase()}`} onClick={f.value === null ? undefined : () => onGo(f.tab)}>
             {f.value === null
-              ? <PageKpi left value={f.empty ?? <span style={{ fontSize: 13, fontWeight: 400 }}>Not ingested</span>} color="var(--detail-text-muted,#7B8FA5)" sub={f.sub} />
-              : <PageKpi left value={f.value.toLocaleString('en-US')} color={f.color} sub={f.sub} />}
+              ? <PageKpi left pad={plainHead ? '6px 0 6px' : undefined} value={f.empty ?? <span style={{ fontSize: 13, fontWeight: 400 }}>Not ingested</span>} color="var(--detail-text-muted,#7B8FA5)" sub={f.sub} />
+              : <PageKpi left pad={plainHead ? '6px 0 6px' : undefined} value={f.value.toLocaleString('en-US')} color={f.color} sub={f.sub} />}
           </PageWidget>
         ); })}
       </div>
       <div className="mt-3 grid grid-cols-1 gap-3 @4xl:grid-cols-2">
-        {sections.map((s) => <PreviewCard key={s.id} s={s} onGo={onGo} look={cardLook} />)}
+        {sections.map((s) => <PreviewCard key={s.id} s={s} onGo={onGo} look={cardLook} plainHead={plainHead} />)}
       </div>
       </div>
     </div>
@@ -235,10 +241,10 @@ const SECTION_ICON: Record<string, { Icon: LucideIcon; item: LucideIcon; color: 
   crypto: { Icon: KeyRound, item: FileBadge, color: 'var(--orange-50,#F97316)' }, ai: { Icon: Sparkles, item: Sparkles, color: 'var(--purple-50,#8B5CF6)' },
 };
 const PREVIEW = 3;
-function PreviewCard({ s, onGo, look = 'filled' }: { s: Section; onGo: (t: string) => void; look?: CardLook }) {
+function PreviewCard({ s, onGo, look = 'filled', plainHead }: { s: Section; onGo: (t: string) => void; look?: CardLook; plainHead?: boolean }) {
   const shown = s.all ? s.lines.length : PREVIEW, ic = SECTION_ICON[s.id], rest = s.total - Math.min(s.total, shown);
   return (
-    <PageWidget title={s.title} icon={<ic.Icon size={15} style={{ color: ic.color }} />} right={s.total > 0 ? <OpenLink label={rest > 0 ? `+${rest} more` : 'View more'} onClick={() => onGo(s.tab)} className="text-[13px]" /> : undefined}>
+    <PageWidget plainHead={plainHead} bodyPad="8px 12px 12px 12px" title={s.title} icon={<ic.Icon size={15} style={{ color: ic.color }} />} right={s.total > 0 ? <OpenLink label={rest > 0 ? `+${rest} more` : 'View more'} onClick={() => onGo(s.tab)} className="text-[13px]" /> : undefined}>
       {s.total ? (
         <div className="space-y-2">
           {s.lines.slice(0, shown).map((l) => (
