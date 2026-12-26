@@ -6,20 +6,22 @@ import './dashboard.css';
 import './components/WidgetCard.css';
 import { Tooltip, TooltipContent, TooltipTrigger } from '../ui/tooltip';
 
-export function PageWidget({ title, info, right, span, height, flush, onClick, hint, children }: {
-  title: string; info?: string; right?: ReactNode; span: number; height?: number; flush?: boolean;
+export function PageWidget({ title, icon, info, right, span, height, flush, onClick, hint, softHover, children }: {
+  /** Optional glyph before the title, bare (no tile) — opt-in, BOM application Overview (Zeni, 26 Dec 2026). */
+  title: string; icon?: ReactNode; info?: string; right?: ReactNode; /** omit = the parent grid places it */ span?: number; height?: number; flush?: boolean;
   /** Makes the whole card a click-through (the KPI cards). */
-  onClick?: () => void; hint?: string; children: ReactNode;
+  onClick?: () => void; hint?: string; /** a lighter hover shadow (opt-in, BOM application Overview — Zeni, 26 Dec 2026) */ softHover?: boolean; children: ReactNode;
 }) {
   return (
     <div
-      className={`dc-WidgetCard tile card ${onClick ? 'cursor-pointer transition-shadow hover:shadow-md' : ''}`}
-      style={{ gridColumn: `span ${span}`, minHeight: height }}
+      className={`dc-WidgetCard tile card ${onClick ? `cursor-pointer transition-shadow ${softHover ? 'hover:shadow-[0_2px_4px_rgba(0,0,0,0.06)]' : 'hover:shadow-md'}` : ''}`}
+      style={{ gridColumn: span ? `span ${span}` : undefined, minHeight: height }}
       role={onClick ? 'button' : undefined} tabIndex={onClick ? 0 : undefined} title={hint} onClick={onClick}
       onKeyDown={onClick ? (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onClick(); } } : undefined}
     >
-      <div className="thead" style={{ cursor: 'default', minHeight: 34 }}>
+      <div className="thead" style={{ cursor: 'default', minHeight: 36 }}>
         <div className="left min-w-0">
+          {icon && <span className="inline-flex flex-shrink-0 items-center">{icon}</span>}
           <span className="title ellip">{title}</span>
           {info && (
             <Tooltip delayDuration={200}>
@@ -36,9 +38,11 @@ export function PageWidget({ title, info, right, span, height, flush, onClick, h
 }
 
 /* `of` and `sub` are opt-in (BOM KPI decision, 23 Dec 2026): "721 of 1,631" over a muted helper line. */
-export const PageKpi = ({ value, color, of, sub }: { value: ReactNode; color?: string; of?: ReactNode; sub?: ReactNode }) => (
-  <div className="kpi" style={{ padding: '6px 12px 10px' }}>
+/* `left` (opt-in, BOM application Overview — Zeni, 26 Dec 2026): number and line LEFT-aligned, still centred top to
+   bottom, with 2px more room between them. */
+export const PageKpi = ({ value, color, of, sub, left }: { value: ReactNode; color?: string; of?: ReactNode; sub?: ReactNode; left?: boolean }) => (
+  <div className="kpi" style={left ? { padding: '6px 0 10px', alignItems: 'flex-start', textAlign: 'left' } : { padding: '6px 12px 10px' }}>
     <div className="kpinum" style={{ color, fontSize: 32 }}>{value}{of != null && <span style={{ marginLeft: 6, fontSize: 14, fontWeight: 400, color: 'var(--detail-text-muted,#7B8FA5)' }}>of {of}</span>}</div>
-    {sub && <div style={{ marginTop: 2, fontSize: 12, color: 'var(--detail-text-muted,#7B8FA5)' }}>{sub}</div>}
+    {sub && <div style={{ marginTop: left ? 4 : 2, fontSize: 12, color: 'var(--detail-text-muted,#7B8FA5)' }}>{sub}</div>}
   </div>
 );

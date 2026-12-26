@@ -98,13 +98,14 @@ export function AdminBomAudit() {
     { key: 'event', label: 'Event', width: 'w-[200px]', sortValue: (r) => r.event, cell: text((r) => r.event) },
     { key: 'at', label: 'Event Time', width: 'w-[220px]', sortValue: (r) => r.at, cell: (r) => <span className={`whitespace-nowrap text-[13px] ${body}`}>{stampOf(r.at)}</span> },
     { key: 'user', label: 'User', width: 'w-[150px]', sortValue: (r) => r.user, cell: text((r) => r.user) },
-    { key: 'summary', label: 'Change Summary', width: '', sortValue: (r) => r.summary, cell: text((r) => r.summary) },
+    { key: 'summary', label: 'Change Summary', width: '', sortValue: (r) => r.summary, /* Zeni, 26 Dec 2026: one line, the full summary in an instant tooltip. */
+      cell: (r) => <Tooltip delayDuration={0}><TooltipTrigger asChild><span className={`block truncate text-[13px] ${body}`}>{r.summary}</span></TooltipTrigger><TooltipContent side="top" className="max-w-[460px] text-wrap">{r.summary}</TooltipContent></Tooltip> },
     { key: 'ip', label: 'IP Address', width: 'w-[140px]', sortValue: (r) => r.ip, cell: text((r) => r.ip) },
   ];
   return (
     <AdminList title="BOM Audit" sub="Who changed what in BOM Scope, Scheduler and Retention." noun="entry" rows={rows} cols={cols} minW={1080} valueOf={(r, f) => (f === 'event' ? r.event : r.user)} search={(r) => [r.event, r.user, r.summary, r.ip]}
       attrs={[selectAttr('event', 'Event', ListFilter, events), selectAttr('user', 'User', User, users)]} quick={[{ field: 'event', icon: ListFilter, tip: 'Filter by event', title: 'Event is', width: 240, row: 'plain', options: events }]}
-      left={<div className="relative"><CalendarDays size={14} className={`pointer-events-none absolute left-2.5 top-1/2 -translate-y-1/2 ${muted}`} /><select aria-label="Period" value={range} onChange={(e) => setRange(e.target.value as typeof range)} className={`app-select h-9 rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] pl-8 text-[13px] ${body}`}>{RANGES.map(([v, l]) => <option key={v} value={v}>{l}</option>)}</select></div>}
+      left={<div className="relative"><CalendarDays size={14} className={`pointer-events-none absolute left-2.5 top-1/2 -translate-y-1/2 ${muted}`} />{/* the product's dropdown, not a native select (Zeni, 26 Dec 2026) */}<RuleSelect className="!h-9 w-[170px] !rounded !pl-8" value={[range]} options={RANGES.map(([v, l]) => ({ value: v, label: l }))} onChange={(v) => v[0] && setRange(v[0] as typeof range)} /></div>}
       download={{ name: 'bom-audit', columns: ['Event', 'Event Time', 'User', 'Change Summary', 'IP Address'], row: (r) => [r.event, stampOf(r.at), r.user, r.summary, r.ip] }}
       empty={<p className={`py-14 text-center text-[13px] ${muted}`}>No audit entries in this period.</p>} />
   );

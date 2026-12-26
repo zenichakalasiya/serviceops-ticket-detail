@@ -1,6 +1,6 @@
 /* BOM › Applications listing — filter catalogue, quick filters, views. ⚠️ No imports from bomStore or bomEngine:
    TicketTable and TicketViewsPanel read this file, and the BOM data must not ride in the main bundle. */
-import { AlignLeft, Boxes, CalendarDays, Factory, Folder, Gauge, Hash, KeyRound, Layers, LoaderCircle, Monitor, Package, ShieldAlert, ShieldCheck, Sparkles, Tag } from 'lucide-react';
+import { AlignLeft, Boxes, CalendarDays, Factory, Folder, Gauge, Hash, KeyRound, Layers, Monitor, ScanLine, Package, ShieldAlert, ShieldCheck, Sparkles, Tag } from 'lucide-react';
 import type { Attr, QuickFilterDef } from '../TicketFilterBar';
 import type { TicketView } from '../TicketViewsPanel';
 
@@ -18,7 +18,7 @@ export const BOM_APP_FILTER_ATTRS: Attr[] = [
   { key: 'x_bomEndpoint', label: 'Endpoint', icon: Monitor, type: 'text' },
   { key: 'x_bomCi', label: 'CI', icon: Hash, type: 'text' },
   { key: 'x_manufacturer', label: 'Manufacturer', icon: Factory, type: 'text' },
-  { key: 'x_bomStatus', label: 'BOM Status', icon: LoaderCircle, type: 'select', options: BOM_STATUS_OPTIONS },
+  { key: 'x_bomStatus', label: 'BOM Status', icon: ScanLine, type: 'select', options: BOM_STATUS_OPTIONS },
   /* No column of its own: the Vulnerable applications card filters on it. */
   { key: 'x_bomVulnerable', label: 'Vulnerable', icon: ShieldAlert, type: 'select', options: [{ label: 'Yes' }, { label: 'No' }], hidden: true },
   { key: 'x_bomCritApp', label: 'Has critical CVEs', icon: ShieldAlert, type: 'select', options: [{ label: 'Yes' }, { label: 'No' }], hidden: true },
@@ -26,7 +26,7 @@ export const BOM_APP_FILTER_ATTRS: Attr[] = [
 ];
 export const BOM_APP_QUICK_FILTERS: QuickFilterDef[] = [
   { field: 'x_bomSource', icon: Layers, tip: 'Filter by BOM source', title: 'BOM Source is', width: 200, row: 'plain', options: BOM_SOURCE_OPTIONS },
-  { field: 'x_bomStatus', icon: LoaderCircle, tip: 'Filter by BOM status', title: 'BOM Status is', width: 200, row: 'dot', options: BOM_STATUS_OPTIONS },
+  { field: 'x_bomStatus', icon: ScanLine, tip: 'Filter by BOM status', title: 'BOM Status is', width: 200, row: 'dot', options: BOM_STATUS_OPTIONS },
 ];
 export const BOM_APP_VIEWS: TicketView[] = [
   { name: 'All Applications', rules: [] },

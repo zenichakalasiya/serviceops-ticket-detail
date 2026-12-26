@@ -16,10 +16,12 @@ import type { BomApp, BomType } from './bomStore';
 import { body, linkBtn, muted, ToneTag } from './BomUi';
 import type { Tone } from './BomUi';
 import { CountTile } from './RefId';
+import { PageKpi, PageWidget } from '../dashboard/PageWidget';
+import { useAppPalette, useAppTheme } from '../appTheme';
 import { SeverityShield } from '../columnLooks';
 import { BOM_SEVERITY_OPTIONS } from './bomFilterAttrs';
-/* Live columnLooks has no SeverityCell: the same shield + one colour the BOM lists use. */
-const SeverityCell = ({ label }: { label: string }) => <SeverityShield label={label} color={BOM_SEVERITY_OPTIONS.find((o) => o.label === label)?.color ?? '#94A3B8'} />;
+/* Zeni, 26 Dec 2026: icon and word in ONE colour, the same as the BOM grids' Severity column. */
+const SeverityCell = ({ label }: { label: string }) => <SeverityShield label={label} color={BOM_SEVERITY_OPTIONS.find((o) => o.label === label)?.color ?? 'var(--neutral-light,#94A3B8)'} />;
 
 const ROWS = 5;
 const RANK: Record<string, number> = { Critical: 0, High: 1, Medium: 2, Low: 3 };
@@ -77,7 +79,7 @@ function sectionsOf(app: BomApp, f: Facts): Section[] {
     out.push({
       id: 'vuln', title: 'Vulnerable components', tab: 'sbom', link: 'Open SBOM', total: f.vulnerable.length, clean: 'No component in the current SBOM carries a known CVE.',
       /* Component · Version · Severity · CVEs · Fix Version (decision md 4.2). */
-      lines: f.vulnerable.map((c) => ({ key: `${c.name}@${c.version}`, name: c.name, sub: c.version, right: <>{c.worst ? <span className="inline-flex"><SeverityCell label={c.worst} /></span> : <span className={muted}>Not rated</span>}<span className={`w-[52px] whitespace-nowrap text-right tabular-nums ${muted}`} title={c.cves.join(', ')}>{c.cves.length} CVE{c.cves.length === 1 ? '' : 's'}</span><span className={`w-[84px] truncate whitespace-nowrap text-right tabular-nums ${c.fix ? body : muted}`} title={c.fix ? `Fix version ${c.fix}` : 'No fix version'}>{c.fix ? `Fix ${c.fix}` : '—'}</span></> })),
+      lines: f.vulnerable.map((c) => ({ key: `${c.name}@${c.version}`, name: c.name, sub: c.version, right: <>{c.worst ? <span className="inline-flex"><SeverityCell label={c.worst} /></span> : <span className={muted}>Not rated</span>}<span className="flex w-[64px] justify-end"><span className="whitespace-nowrap rounded-sm bg-[color:var(--detail-tag-danger-bg,#FEF3F2)] px-1.5 py-0.5 text-[12px] font-medium tabular-nums text-[color:var(--detail-tag-danger-text,#B42318)]" title={c.cves.join(', ')}>{c.cves.length} CVE{c.cves.length === 1 ? '' : 's'}</span></span><span className={`w-[84px] truncate whitespace-nowrap text-right tabular-nums ${c.fix ? body : muted}`} title={c.fix ? `Fix version ${c.fix}` : 'No fix version'}>{c.fix ? `Fix ${c.fix}` : '—'}</span></> })),
     });
     out.push({
       id: 'lic', title: 'Licences', tab: 'sbom', all: true, total: noLicences ? 0 : LICENCE_GROUPS.length, clean: 'No licence data in this SBOM.',
@@ -130,7 +132,17 @@ function Description({ text }: { text: string }) {
   );
 }
 
+/* Inner row cards in the list widgets — three looks to compare (Zeni, 26 Dec 2026): Filled (today) · Outlined · Lighter. */
+type CardLook = 'filled' | 'outlined' | 'lighter';
+const ROW_LOOK: Record<CardLook, string> = {
+  filled: 'bg-[color:var(--detail-surface,#F9FAFB)]',
+  outlined: 'border border-[color:var(--detail-border,#E5E7EB)]',
+  lighter: 'bg-[color:color-mix(in_srgb,var(--detail-surface,#F9FAFB)_50%,var(--page-background-color,#fff))]',
+};
 export function BomOverview({ app, onGo }: { app: BomApp; onGo: (t: string) => void }) {
+  /* Outlined is FINAL (Zeni, 26 Dec 2026); Filled and Lighter stay in ROW_LOOK, unused. */
+  const cardLook: CardLook = 'outlined';
+  const palette = useAppPalette(), theme = useAppTheme();
   const ui: string = 'even'; // V1 is FINAL (Zeni, 18 Dec 2026)
   const facts = useMemo(() => factsOf(app), [app]);
   const boxed = (
@@ -195,15 +207,21 @@ export function BomOverview({ app, onGo }: { app: BomApp; onGo: (t: string) => v
   return (
     <div className="space-y-4 px-6 py-5">
       {boxed}
-      <div className="grid grid-cols-2 gap-4 @3xl:grid-cols-4">
+      {/* Zeni, 26 Dec 2026: the dashboard's KPI and widget cards (header band, no hover actions — view only); the
+          icons stay in the header, bare, with no tile. */}
+      <div className="dash-root" data-theme={palette !== 'blue' && theme === 'dark' ? 'dark' : 'light'} style={{ background: 'transparent', minHeight: 0 }}>
+      <div className="grid grid-cols-2 gap-3 @3xl:grid-cols-4">
         {figures.map((f) => { const k = KPI_ICON[f.label]; return (
-          <button key={f.label} type="button" data-kpi="" disabled={f.value === null} onClick={() => onGo(f.tab)} className="rounded-lg border border-[color:var(--widget-border-color,#E5E7EB)] p-4 text-left transition-colors enabled:hover:border-[color:var(--border-color-hover,#CBD5E1)]">
-            <span className="flex items-center gap-2"><IconTile Icon={k.Icon} color={k.color} /><span className={`text-[13px] ${muted}`}>{f.label}</span></span><Num f={f} />
-          </button>
+          <PageWidget key={f.label} softHover title={f.label} icon={<k.Icon size={15} style={{ color: k.color }} />} hint={f.value === null ? undefined : `Open ${f.label.toLowerCase()}`} onClick={f.value === null ? undefined : () => onGo(f.tab)}>
+            {f.value === null
+              ? <PageKpi left value={f.empty ?? <span style={{ fontSize: 13, fontWeight: 400 }}>Not ingested</span>} color="var(--detail-text-muted,#7B8FA5)" sub={f.sub} />
+              : <PageKpi left value={f.value.toLocaleString('en-US')} color={f.color} sub={f.sub} />}
+          </PageWidget>
         ); })}
       </div>
-      <div className="grid grid-cols-1 gap-4 @4xl:grid-cols-2">
-        {sections.map((s) => <PreviewCard key={s.id} s={s} onGo={onGo} />)}
+      <div className="mt-3 grid grid-cols-1 gap-3 @4xl:grid-cols-2">
+        {sections.map((s) => <PreviewCard key={s.id} s={s} onGo={onGo} look={cardLook} />)}
+      </div>
       </div>
     </div>
   );
@@ -217,19 +235,14 @@ const SECTION_ICON: Record<string, { Icon: LucideIcon; item: LucideIcon; color: 
   crypto: { Icon: KeyRound, item: FileBadge, color: 'var(--orange-50,#F97316)' }, ai: { Icon: Sparkles, item: Sparkles, color: 'var(--purple-50,#8B5CF6)' },
 };
 const PREVIEW = 3;
-function PreviewCard({ s, onGo }: { s: Section; onGo: (t: string) => void }) {
+function PreviewCard({ s, onGo, look = 'filled' }: { s: Section; onGo: (t: string) => void; look?: CardLook }) {
   const shown = s.all ? s.lines.length : PREVIEW, ic = SECTION_ICON[s.id], rest = s.total - Math.min(s.total, shown);
   return (
-    <section data-tf-cards925="" className="flex min-w-0 flex-col rounded-lg border border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)] p-4">
-      <div className="flex items-center gap-2">
-        <IconTile Icon={ic.Icon} color={ic.color} />
-        <span className={`text-[13px] ${muted}`}>{s.title}</span>
-        {s.total > 0 && <OpenLink label={rest > 0 ? `+${rest} more` : 'View more'} onClick={() => onGo(s.tab)} className="ml-auto text-[13px]" />}
-      </div>
+    <PageWidget title={s.title} icon={<ic.Icon size={15} style={{ color: ic.color }} />} right={s.total > 0 ? <OpenLink label={rest > 0 ? `+${rest} more` : 'View more'} onClick={() => onGo(s.tab)} className="text-[13px]" /> : undefined}>
       {s.total ? (
-        <div className="mt-3 space-y-2">
+        <div className="space-y-2">
           {s.lines.slice(0, shown).map((l) => (
-            <div key={l.key} className="flex min-w-0 items-center gap-2.5 rounded-lg bg-[color:var(--detail-surface,#F9FAFB)] px-2.5 py-2">
+            <div key={l.key} className={`flex min-w-0 items-center gap-2.5 rounded-lg px-2.5 py-2 ${ROW_LOOK[look]}`}>
               <span className="flex size-6 flex-shrink-0 items-center justify-center rounded-sm bg-[color:var(--detail-pill-bg,#EAF3FB)] text-[color:var(--detail-accent,#3D8BD0)]"><ic.item size={14} /></span>
               <div className="min-w-0 flex-1">
                 {l.pill ? <span className="inline-block max-w-full truncate rounded-sm px-1.5 py-0.5 text-[12px] font-medium" style={licencePillStyle(l.pill)} title={LICENCE_GROUPS.find((x) => x.id === l.pill)?.hint}>{l.name}</span> : <div className={`truncate text-[12px] font-medium ${body}`} title={l.name}>{l.name}</div>}
@@ -240,7 +253,7 @@ function PreviewCard({ s, onGo }: { s: Section; onGo: (t: string) => void }) {
           ))}
         </div>
       ) : <Clean inset={false}>{s.clean}</Clean>}
-    </section>
+    </PageWidget>
   );
 }
 

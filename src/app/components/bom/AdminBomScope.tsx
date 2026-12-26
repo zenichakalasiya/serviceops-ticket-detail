@@ -96,7 +96,7 @@ export function AdminBomScope() {
           <input value={search} onChange={(e) => { setSearch(e.target.value); setPage(1); }} placeholder="Search" className={`h-9 w-full rounded border border-[color:var(--field-border-color,#d1d5db)] bg-[color:var(--page-background-color,#fff)] pl-9 pr-8 text-[13px] placeholder:text-[color:var(--detail-text-faint,#9ca3af)] focus:border-[color:var(--focus-color,#3D8BD0)] focus:outline-none ${body}`} />
           {search && <button type="button" aria-label="Clear search" onClick={() => setSearch('')} className={`absolute right-2.5 top-1/2 -translate-y-1/2 ${muted}`}><X size={15} /></button>}
         </div>
-        <TicketFilterBar rules={rules} setRules={setRules} noun="application" attrs={attrs} quickFilters={quick} />
+        <TicketFilterBar quickFirst rules={rules} setRules={setRules} noun="application" attrs={attrs} quickFilters={quick} />
         <div className="ml-auto flex items-center gap-2">
           <button type="button" aria-label="Download" title="Download" className={`${iconBtn} !size-9`} onClick={() => download()}><Download size={16} /></button>
           <button type="button" aria-label="Refresh" title="Refresh" className={`${iconBtn} !size-9`} onClick={() => toast.success('BOM scope refreshed')}><RefreshCw size={16} /></button>
@@ -137,9 +137,9 @@ export function AdminBomScope() {
             {grid.shown.map((c) => grid.header(c))}
           </tr></thead>
           <tbody className="divide-y divide-[color:var(--detail-border-soft,#e5e7eb)] bg-[color:var(--page-background-color,#fff)]">
-            {pageRows.map((a) => <tr key={a.id} data-row-on={picked.has(a.id) ? '' : undefined} className={`group transition-colors hover:bg-[color:var(--grid-row-hover,#FBFCFD)] ${picked.has(a.id) ? 'bg-[color:var(--grid-row-selected,#F5F9FF)]' : ''}`}>
+            {pageRows.map((a) => <tr key={a.id} data-row-on={picked.has(a.id) ? '' : undefined} className={`group h-[50px] transition-colors hover:bg-[color:var(--grid-row-hover,#FBFCFD)] ${picked.has(a.id) ? 'bg-[color:var(--grid-row-selected,#F5F9FF)]' : ''}`}>
               <td className="pl-4 pr-0"><input type="checkbox" aria-label={`Select ${a.name}`} className={box} checked={picked.has(a.id)} onChange={() => toggle(a.id)} /></td>
-              {grid.shown.map((c) => <td key={c.key} className="px-4 py-3">{c.cell(a)}</td>)}</tr>)}
+              {grid.shown.map((c) => <td key={c.key} className={c.key === 'actions' ? 'px-4 py-3 [&>*]:-my-[3.25px]' : 'px-4 py-3'}>{c.cell(a)}</td>)}</tr>)}
           </tbody>
         </table>
       </div>

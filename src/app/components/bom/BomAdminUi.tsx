@@ -42,7 +42,7 @@ export function AdminList<T extends { id: string }>({ title, sub, docs = true, r
           <input value={q} onChange={(e) => { setQ(e.target.value); setPage(1); }} placeholder="Search" className={`h-9 w-full rounded border border-[color:var(--field-border-color,#d1d5db)] bg-[color:var(--page-background-color,#fff)] pl-9 pr-8 text-[13px] placeholder:text-[color:var(--detail-text-faint,#9ca3af)] focus:border-[color:var(--focus-color,#3D8BD0)] focus:outline-none ${body}`} />
           {q && <button type="button" aria-label="Clear search" onClick={() => setQ('')} className={`absolute right-2.5 top-1/2 -translate-y-1/2 ${muted}`}><X size={15} /></button>}
         </div>
-        <TicketFilterBar rules={rules} setRules={(r) => { setRules(r); setPage(1); }} noun={noun} attrs={attrs} quickFilters={quick} />
+        <TicketFilterBar quickFirst rules={rules} setRules={(r) => { setRules(r); setPage(1); }} noun={noun} attrs={attrs} quickFilters={quick} />
         {left}
         <div className="ml-auto flex items-center gap-2">
           <button type="button" aria-label="Download" title="Download" className={`${iconBtn} !size-9`} onClick={() => exportTable({ format: 'CSV', name: download.name, title, head: [], columns: download.columns, rows: shown.map((r) => download.row(r).map(String)) })}><Download size={16} /></button>
@@ -55,7 +55,7 @@ export function AdminList<T extends { id: string }>({ title, sub, docs = true, r
           <colgroup>{grid.shown.map((c) => <col key={c.key} className={c.width} />)}</colgroup>
           <thead data-grid-head="" className="border-b border-[color:var(--detail-border,#e5e7eb)]"><tr>{grid.shown.map((c) => grid.header(c))}</tr></thead>
           <tbody className="divide-y divide-[color:var(--detail-border-soft,#e5e7eb)] bg-[color:var(--page-background-color,#fff)]">
-            {grid.apply(shown).slice((p - 1) * per, p * per).map((r) => <tr key={r.id} onClick={onRow && (() => onRow(r))} className={`group transition-colors hover:bg-[color:var(--grid-row-hover,#FBFCFD)] ${onRow ? 'cursor-pointer' : ''}`}>{grid.shown.map((c) => <td key={c.key} className="px-4 py-3">{c.cell(r)}</td>)}</tr>)}
+            {grid.apply(shown).slice((p - 1) * per, p * per).map((r) => <tr key={r.id} onClick={onRow && (() => onRow(r))} className={`group h-[50px] transition-colors hover:bg-[color:var(--grid-row-hover,#FBFCFD)] ${onRow ? 'cursor-pointer' : ''}`}>{grid.shown.map((c) => <td key={c.key} className={c.key === 'actions' ? 'px-4 py-3 [&>*]:-my-[3.25px]' : 'px-4 py-3'}>{c.cell(r)}</td>)}</tr>)}
           </tbody>
         </table>
       </div>
