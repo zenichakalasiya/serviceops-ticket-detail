@@ -3225,8 +3225,20 @@ export function TicketTable({
       if (key === 'x_bomCves') return td(<span className="inline-flex items-center gap-2"><CountTile n={v} />{t.x_bomCvesCrit > 0 && <span className="whitespace-nowrap rounded-sm bg-[color:var(--detail-tag-danger-bg,#FEF3F2)] px-1.5 py-0.5 text-[11px] font-medium text-[color:var(--detail-tag-danger-text,#B42318)]">{t.x_bomCvesCrit} critical</span>}</span>);
       /* AI End of Life: the shutdown date, red once passed (decision md 5.2). */
       if (key === 'x_aiEol') return td(<span className="text-[12px] tabular-nums" style={{ color: t.x_aiEolPast ? 'var(--detail-tag-danger-text,#B42318)' : 'var(--detail-text,#364658)' }}>{v}</span>);
-      /* AI CVEs: "2 · high" — the count and the worst severity. */
-      if (key === 'x_aiCves') return td(<span className="inline-flex items-center gap-1.5 text-[12px] text-[color:var(--detail-text,#364658)]"><span className="tabular-nums">{v}</span>{t.x_bomWorst && <><span className="text-[color:var(--detail-text-muted,#7B8FA5)]">·</span><span style={{ color: BOM_SEVERITY_OPTIONS.find((o) => o.label === t.x_bomWorst)?.color }}>{String(t.x_bomWorst).toLowerCase()}</span></>}</span>);
+      /* AI CVEs: the count on a tile coloured by the worst severity. */
+      if (key === 'x_aiCves') {
+        /* Zeni, 24 Dec 2026: the count alone, on a tile in its worst severity's colour (no "· high" word). */
+        const AI_CVE_TILE: Record<string, [string, string]> = {
+          Critical: ['var(--tf-tile-red,var(--detail-tag-danger-bg,#FEF3F2))', 'var(--tf-ink-red,var(--detail-tag-danger-text,#B42318))'],
+          High: ['var(--tf-tile-orange,var(--orange-05,#FFF4ED))', 'var(--tf-ink-orange,var(--orange-70,#C4320A))'],
+          Medium: ['var(--tf-tile-yellow,var(--yellow-05,#FEFBE8))', 'var(--tf-ink-yellow,var(--yellow-80,#A15C07))'],
+          Low: ['var(--tf-tile-green,var(--detail-tag-success-bg,#ECFDF3))', 'var(--tf-ink-green,var(--detail-tag-success-text,#067647))'],
+        };
+        const tone = v > 0 ? AI_CVE_TILE[String(t.x_bomWorst)] : undefined;
+        return td(tone
+          ? <span title={`Worst: ${String(t.x_bomWorst).toLowerCase()}`} className="inline-flex min-w-[24px] items-center justify-center rounded px-1.5 py-0.5 text-[12px] font-medium tabular-nums" style={{ backgroundColor: tone[0], color: tone[1] }}>{v}</span>
+          : <span className="text-[12px] tabular-nums text-[color:var(--detail-text,#364658)]">{v}</span>);
+      }
       if (key === 'x_bomCrit' || key === 'x_severity') return td(<SeverityShield label={v} color={BOM_SEVERITY_OPTIONS.find((o) => o.label === v)?.color ?? '#94A3B8'} />);
       if (key === 'x_bomFindings') return td(<span className="inline-flex items-center gap-2"><CountTile n={v} /><span className="text-[12px] text-[color:var(--detail-text-secondary,#4A5568)]">{t.x_bomWorst}</span></span>);
       if (key === 'x_bomCvss') return td(<span className="text-[12px] font-semibold tabular-nums" style={{ color: v >= 9 ? 'var(--vm-p0,var(--sev-critical,#D92D20))' : v >= 7 ? 'var(--vm-p2,var(--sev-high,#EA580C))' : v >= 4 ? 'var(--vm-p3,var(--sev-medium,#CA8A04))' : 'var(--vm-p4,var(--sev-low,#16A34A))' }}>{Number(v).toFixed(1)}</span>);
