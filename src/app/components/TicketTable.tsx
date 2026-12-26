@@ -3222,7 +3222,8 @@ export function TicketTable({
       if (key === 'x_bomStatus') return td(<StatusPill colorText label={v} color={BOM_STATUS_OPTIONS.find((o) => o.label === v)?.color ?? '#94A3B8'} />);
       if (key === 'x_bomVulns') return td(<CountTile n={v} />);
       /* Application CVEs: the count, with a small "N critical" tag when it has any (decision md 4.1). */
-      if (key === 'x_bomCves') return td(<span className="inline-flex items-center gap-2"><CountTile n={v} />{t.x_bomCvesCrit > 0 && <span className="whitespace-nowrap rounded-sm bg-[color:var(--detail-tag-danger-bg,#FEF3F2)] px-1.5 py-0.5 text-[11px] font-medium text-[color:var(--detail-tag-danger-text,#B42318)]">{t.x_bomCvesCrit} critical</span>}</span>);
+      /* Zeni, 26 Dec 2026: the coloured total only, no "N critical" tag. */
+      if (key === 'x_bomCves') return td(<CountTile n={v} />);
       /* AI End of Life: the shutdown date, red once passed (decision md 5.2). */
       if (key === 'x_aiEol') return td(<span className="text-[12px] tabular-nums" style={{ color: t.x_aiEolPast ? 'var(--detail-tag-danger-text,#B42318)' : 'var(--detail-text,#364658)' }}>{v}</span>);
       /* AI CVEs: the count on a tile coloured by the worst severity. */
