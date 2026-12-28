@@ -143,8 +143,8 @@ export function BomOverview({ app, onGo }: { app: BomApp; onGo: (t: string) => v
   /* Outlined is FINAL (Zeni, 26 Dec 2026); Filled and Lighter stay in ROW_LOOK, unused. */
   /* V2 (Zeni, 26 Dec 2026, local only, to compare): the header shows icon + title with no band colour and no line,
      and the inner cards are filled. V1 = today's final. */
-  const [ver, setVerState] = useState<'v1' | 'v2'>(() => (localStorage.getItem('bomOverviewVer') === 'v2' ? 'v2' : 'v1'));
-  const setVer = (v: 'v1' | 'v2') => { setVerState(v); localStorage.setItem('bomOverviewVer', v); };
+  /* V1 is FINAL (Zeni, 28 Dec 2026): the V1 | V2 switch is gone; V2 (plain header, filled cards) stays built, unreached. */
+  const ver = 'v1' as 'v1' | 'v2';
   const cardLook: CardLook = ver === 'v2' ? 'filled' : 'outlined';
   const plainHead = ver === 'v2';
   const palette = useAppPalette(), theme = useAppTheme();
@@ -211,7 +211,6 @@ export function BomOverview({ app, onGo }: { app: BomApp; onGo: (t: string) => v
   };
   return (
     <div className="space-y-4 px-6 py-5">
-      <div className="flex justify-end"><div className="pill-track" role="group" aria-label="Overview version">{(['v1', 'v2'] as const).map((v) => <button key={v} type="button" aria-pressed={ver === v} onClick={() => setVer(v)}>{v.toUpperCase()}</button>)}</div></div>
       {boxed}
       {/* Zeni, 26 Dec 2026: the dashboard's KPI and widget cards (header band, no hover actions — view only); the
           icons stay in the header, bare, with no tile. */}

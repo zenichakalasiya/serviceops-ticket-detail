@@ -1,11 +1,50 @@
 /* BOM — the list view of "Compare versions". One plain table per BOM type with ONLY the columns that type has, so a
  * certificate never shows an empty PURL or licence, and a value is written once. A row opens for what has no column. */
+import { useState } from 'react';
 import type { ReactNode } from 'react';
 import { ArrowRight } from 'lucide-react';
 import { AI_KIND_LABEL, cryptoLocation } from './bomStore';
 import type { BomType, DiffEntry } from './bomStore';
 import { body, Dash, LicenceTag, muted } from './BomUi';
 import { th as TH } from '../vm/VmShared';
+import { Tooltip, TooltipContent, TooltipTrigger } from '../ui/tooltip';
+
+/* DEMO (Zeni, 28 Dec 2026): one row carrying many CVE IDs, so "1 ID + N" and the popup's "+N more" can be seen.
+   zlib 1.2.11 keeps its real CVE first; the rest are sample ids. */
+const DEMO_CVES: Record<string, string[]> = {
+  'zlib@1.2.11': ['CVE-2022-37434', 'CVE-2023-45853', 'CVE-2016-9840', 'CVE-2016-9841', 'CVE-2016-9842', 'CVE-2016-9843',
+    'CVE-2005-2096', 'CVE-2005-1849', 'CVE-2004-0797', 'CVE-2003-0107', 'CVE-2002-0059', 'CVE-2018-1000654', 'CVE-2019-12900',
+    'CVE-2020-14155', 'CVE-2021-22946', 'CVE-2021-3520', 'CVE-2022-0391', 'CVE-2022-1271', 'CVE-2022-23852', 'CVE-2022-43680',
+    'CVE-2023-0466', 'CVE-2023-2650', 'CVE-2023-38545'],
+};
+const cvesOf = (e: DiffEntry) => [...(e.cves ?? []), ...(e.cves?.length ? DEMO_CVES[`${e.name}@${e.version}`] ?? [] : [])];
+const POPUP_MAX = 15;
+
+/** One CVE ID up front, the rest behind "+N"; hovering it lists up to 15 more as plain text, then "+N more". */
+function CveIds({ ids, onOpen }: { ids: string[]; onOpen: (id: string) => void }) {
+  if (!ids.length) return <Dash />;
+  const [open, setOpen] = useState(false), [all, setAll] = useState(false);
+  const rest = ids.slice(1), shown = all ? rest : rest.slice(0, POPUP_MAX), more = rest.length - shown.length;
+  return (
+    <span className="flex min-w-0 items-center gap-1.5">
+      <button type="button" title="Open this vulnerability" onClick={() => onOpen(ids[0])} className="truncate whitespace-nowrap text-[13px] text-[color:var(--page-link-color,#3D8BD0)] hover:underline">{ids[0]}</button>
+      {rest.length > 0 && (
+        <Tooltip delayDuration={0} open={open} onOpenChange={(o) => { setOpen(o); if (!o) setAll(false); }}>
+          <TooltipTrigger asChild>
+            <span className="inline-flex h-5 flex-shrink-0 cursor-default items-center rounded bg-[color:var(--detail-pill-bg,#EEF2F6)] px-1.5 text-[12px] font-medium tabular-nums text-[color:var(--detail-text,#364658)]">+{rest.length}</span>
+          </TooltipTrigger>
+          <TooltipContent side="bottom" align="start" className="max-w-[260px] text-wrap">
+            <span className="block pb-1 text-[11px] opacity-70">{rest.length} more CVE ID{rest.length === 1 ? '' : 's'}</span>
+            <span className={`grid grid-cols-1 gap-0.5 text-[12px] tabular-nums ${all ? 'max-h-[320px] overflow-y-auto pr-1' : ''}`}>{shown.map((c) => <span key={c}>{c}</span>)}</span>
+            {/* "+N more" expands the list in place; "Show less" folds it back (Zeni, 28 Dec 2026). */}
+            {more > 0 && <button type="button" onClick={(ev) => { ev.preventDefault(); setAll(true); }} className="mt-1 block text-[12px] underline-offset-2 opacity-80 hover:underline hover:opacity-100">+{more} more</button>}
+            {all && rest.length > POPUP_MAX && <button type="button" onClick={(ev) => { ev.preventDefault(); setAll(false); }} className="mt-1 block text-[12px] underline-offset-2 opacity-80 hover:underline hover:opacity-100">Show less</button>}
+          </TooltipContent>
+        </Tooltip>
+      )}
+    </span>
+  );
+}
 
 type Col = { label: string; w?: string; cell: (e: DiffEntry) => ReactNode };
 const known = (v?: string | null) => (v && v !== '—' && v !== 'Not reported' ? v : null);
@@ -81,9 +120,7 @@ export const FILTER_FIELDS: Record<BomType, { key: string; label: string; get: (
 /* No row opens any more (Zeni, 26 Dec 2026): every field that used to sit under a row is a column, and the CVE IDs
    are blue links at the grid's own 13px. Wider than the drawer, so the grid scrolls sideways. */
 export function BomCompareList({ type, rows, onOpenCve }: { type: BomType; rows: DiffEntry[]; onOpenCve: (id: string) => void }) {
-  const cve: Col = { label: 'CVE ID', w: 'w-[220px]', cell: (e) => (e.cves?.length
-    ? <span className="flex flex-wrap gap-x-2 gap-y-0.5">{e.cves.map((c) => <button key={c} type="button" title="Open this vulnerability" onClick={() => onOpenCve(c)} className="whitespace-nowrap text-[13px] text-[color:var(--page-link-color,#3D8BD0)] hover:underline">{c}</button>)}</span>
-    : <Dash />) };
+  const cve: Col = { label: 'CVE ID', w: 'w-[220px]', cell: (e) => <CveIds ids={cvesOf(e)} onOpen={onOpenCve} /> };
   /* CVE ID is the 3rd column (Zeni, 26 Dec 2026). */
   const cols = type === 'CBOM' ? COLS[type] : [...COLS[type].slice(0, 2), cve, ...COLS[type].slice(2)];
   const minW = cols.reduce((n, c) => n + (Number(/w-\[(\d+)px\]/.exec(c.w ?? '')?.[1]) || 200), 0);

@@ -44,7 +44,7 @@ export function NoMatch({ what, onClear }: { what: string; onClear: () => void }
   );
 }
 
-export function TabListToolbar({ search, onSearch, groups, value, onChange, placeholder = 'Select field to search...', className = 'mb-3' }: {
+export function TabListToolbar({ search, onSearch, groups, value, onChange, placeholder = 'Select field to search...', className = 'mb-3', insetItems = false }: {
   search: string;
   onSearch: (s: string) => void;
   groups: FilterGroup[];
@@ -52,6 +52,8 @@ export function TabListToolbar({ search, onSearch, groups, value, onChange, plac
   onChange: (v: FilterValue) => void;
   placeholder?: string;
   className?: string;
+  /** BOM Compare versions (Zeni, 28 Dec 2026): pill tabs, rows inset to the tab track with rounded hover/selected, 8px under the tabs. Opt-in. */
+  insetItems?: boolean;
 }) {
   const shown = groups.filter((g) => g.options.length);
   const [open, setOpen] = useState(false);
@@ -110,7 +112,17 @@ export function TabListToolbar({ search, onSearch, groups, value, onChange, plac
                     ))}
                   </div>
                 )}
-                {shown.length > 1 && (
+                {shown.length > 1 && insetItems && (
+                  <div className="pill-track mx-2 mt-2 flex">
+                    {shown.map((g) => (
+                      <button key={g.key} type="button" onClick={() => setTab(g.key)} aria-pressed={current.key === g.key} className="flex flex-1 items-center justify-center gap-1.5 whitespace-nowrap">
+                        {g.label}
+                        {sel(g.key).length > 0 && <span className="size-1.5 rounded-full bg-[color:var(--primary-button-bg,#3D8BD0)]" />}
+                      </button>
+                    ))}
+                  </div>
+                )}
+                {shown.length > 1 && !insetItems && (
                   <div className="flex border-b border-[color:var(--detail-border-soft,#EEF1F4)]">
                     {shown.map((g) => (
                       <button
@@ -125,11 +137,11 @@ export function TabListToolbar({ search, onSearch, groups, value, onChange, plac
                     ))}
                   </div>
                 )}
-                <div className="max-h-[340px] overflow-y-auto py-1">
+                <div className={`max-h-[340px] overflow-y-auto ${insetItems ? `px-2 pb-1 ${shown.length > 1 ? 'pt-2' : 'pt-1'}` : 'py-1'}`}>
                   <button
                     type="button"
                     onClick={() => onChange({ ...value, [current.key]: [] })}
-                    className={`flex w-full items-center justify-between px-3 py-2 text-left text-[13px] transition-colors ${sel(current.key).length === 0 ? 'bg-[color:var(--detail-segment-active-bg,#F1F5F9)]' : 'hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)]'}`}
+                    className={`flex w-full items-center justify-between ${insetItems ? 'rounded' : ''} px-3 py-2 text-left text-[13px] transition-colors ${sel(current.key).length === 0 ? 'bg-[color:var(--detail-segment-active-bg,#F1F5F9)]' : 'hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)]'}`}
                   >
                     <span className="text-[color:var(--detail-text,#364658)]">All</span>
                     {sel(current.key).length === 0 && <Check size={15} className="flex-shrink-0 text-[color:var(--detail-accent,#3D8BD0)]" />}
@@ -141,7 +153,7 @@ export function TabListToolbar({ search, onSearch, groups, value, onChange, plac
                         key={o.value}
                         type="button"
                         onClick={() => toggle(current.key, o.value)}
-                        className={`flex w-full items-center gap-2 px-3 py-2 text-left text-[13px] transition-colors ${on ? 'bg-[color:var(--detail-segment-active-bg,#F1F5F9)]' : 'hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)]'}`}
+                        className={`flex w-full items-center gap-2 ${insetItems ? 'rounded' : ''} px-3 py-2 text-left text-[13px] transition-colors ${on ? 'bg-[color:var(--detail-segment-active-bg,#F1F5F9)]' : 'hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)]'}`}
                       >
                         {o.dot && <span className="size-2 flex-shrink-0 rounded-full" style={{ backgroundColor: o.dot }} />}
                         <span className="min-w-0 flex-1 truncate text-[color:var(--detail-text,#364658)]" title={o.label ?? o.value}>{o.label ?? o.value}</span>

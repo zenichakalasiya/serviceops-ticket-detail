@@ -242,7 +242,7 @@ export function BomCompareVersionsPanel({
 
         {/* Search + the tabbed filter — list view only; the diff has its own per-pane search */}
         <div className={`px-5 pt-3 ${view === 'diff' ? 'hidden' : ''}`}>
-          <TabListToolbar className="" search={search} onSearch={setSearch} groups={groups} value={filter} onChange={setFilter} placeholder="Search components..." />
+          <TabListToolbar insetItems className="" search={search} onSearch={setSearch} groups={groups} value={filter} onChange={setFilter} placeholder="Search components..." />
         </div>
 
         {/* Diff view — the two CycloneDX documents, line by line. The active tab spotlights its
