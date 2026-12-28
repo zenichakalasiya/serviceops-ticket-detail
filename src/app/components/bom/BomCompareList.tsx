@@ -35,7 +35,7 @@ function CveIds({ ids, onOpen }: { ids: string[]; onOpen: (id: string) => void }
           </TooltipTrigger>
           <TooltipContent side="bottom" align="start" className="max-w-[260px] text-wrap">
             <span className="block pb-1 text-[11px] opacity-70">{rest.length} more CVE ID{rest.length === 1 ? '' : 's'}</span>
-            <span className={`grid grid-cols-1 gap-0.5 text-[12px] tabular-nums ${all ? 'max-h-[320px] overflow-y-auto pr-1' : ''}`}>{shown.map((c) => <span key={c}>{c}</span>)}</span>
+            <span className={`grid grid-cols-1 gap-0.5 text-[12px] tabular-nums`}>{shown.map((c) => <span key={c}>{c}</span>)}</span>
             {/* "+N more" expands the list in place; "Show less" folds it back (Zeni, 28 Dec 2026). */}
             {more > 0 && <button type="button" onClick={(ev) => { ev.preventDefault(); setAll(true); }} className="mt-1 block text-[12px] underline-offset-2 opacity-80 hover:underline hover:opacity-100">+{more} more</button>}
             {all && rest.length > POPUP_MAX && <button type="button" onClick={(ev) => { ev.preventDefault(); setAll(false); }} className="mt-1 block text-[12px] underline-offset-2 opacity-80 hover:underline hover:opacity-100">Show less</button>}
@@ -119,7 +119,9 @@ export const FILTER_FIELDS: Record<BomType, { key: string; label: string; get: (
 
 /* No row opens any more (Zeni, 26 Dec 2026): every field that used to sit under a row is a column, and the CVE IDs
    are blue links at the grid's own 13px. Wider than the drawer, so the grid scrolls sideways. */
-export function BomCompareList({ type, rows, onOpenCve }: { type: BomType; rows: DiffEntry[]; onOpenCve: (id: string) => void }) {
+/** `indent`: the first column starts under a group header's NAME (20px edge + 24px icon tile + 8px gap), CVEs tab groups (Zeni, 28 Dec 2026). */
+export function BomCompareList({ type, rows, onOpenCve, indent }: { type: BomType; rows: DiffEntry[]; onOpenCve: (id: string) => void; indent?: boolean }) {
+  const first = indent ? 'pl-[52px]' : 'pl-5';
   const cve: Col = { label: 'CVE ID', w: 'w-[220px]', cell: (e) => <CveIds ids={cvesOf(e)} onOpen={onOpenCve} /> };
   /* CVE ID is the 3rd column (Zeni, 26 Dec 2026). */
   const cols = type === 'CBOM' ? COLS[type] : [...COLS[type].slice(0, 2), cve, ...COLS[type].slice(2)];
@@ -130,12 +132,12 @@ export function BomCompareList({ type, rows, onOpenCve }: { type: BomType; rows:
         <colgroup>{cols.map((c) => <col key={c.label} className={c.w} />)}</colgroup>
         {/* The listing grid (Zeni, 21 Dec 2026): end to end, the listing header and row colours; the first column sits on the 20px page edge. */}
         <thead data-grid-head="" className="border-b border-[color:var(--detail-border-soft,#E5E7EB)]">
-          <tr>{cols.map((c, ci) => <th key={c.label} className={`${TH} uppercase ${ci === 0 ? 'pl-5' : ''}`}>{c.label}</th>)}</tr>
+          <tr>{cols.map((c, ci) => <th key={c.label} className={`${TH} uppercase ${ci === 0 ? first : ''}`}>{c.label}</th>)}</tr>
         </thead>
         <tbody>
           {rows.map((e, i) => (
             <tr key={`${e.name}@${e.version}#${i}`} className={`border-b border-[color:var(--detail-border-soft,#E5E7EB)] text-[13px] ${body} transition-colors hover:bg-[color:var(--grid-row-hover,#FBFCFD)]`}>
-              {cols.map((c, ci) => <td key={c.label} className={`px-4 py-3 align-top ${ci === 0 ? 'pl-5' : ''}`}>{c.cell(e)}</td>)}
+              {cols.map((c, ci) => <td key={c.label} className={`px-4 py-3 align-top ${ci === 0 ? first : ''}`}>{c.cell(e)}</td>)}
             </tr>
           ))}
         </tbody>

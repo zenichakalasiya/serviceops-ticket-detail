@@ -1,6 +1,25 @@
 import { useState, useEffect } from 'react';
 import { X, Search, ChevronDown, Check, ShieldAlert, CirclePlus, CircleMinus, RefreshCw, CircleEqual, List as ListIcon, Columns2 } from 'lucide-react';
 import { BomCompareList, FILTER_FIELDS } from './BomCompareList';
+
+/* DEMO (Zeni, 28 Dec 2026): sample CVEs so every group (Added, Updated, Removed, Unchanged) shows on the CVEs tab, and
+   Unchanged has enough rows to need "Show all". Rows that already carry real CVEs keep them. */
+const DEMO_CVE_ROWS: Record<string, number> = { Added: 99, Updated: 99, Removed: 99, Unchanged: 9 };
+const demoCveIds = (seed: number) => {
+  const n = 1 + (seed % 3), out: string[] = [];
+  for (let i = 0; i < n; i++) out.push(`CVE-${2021 + ((seed + i) % 4)}-${String(10000 + ((seed * 7919 + i * 104729) % 89999)).padStart(5, '0')}`);
+  return out;
+};
+function withDemoCves<T extends { cves?: string[] }>(kind: string, rows: T[]): T[] {
+  let left = DEMO_CVE_ROWS[kind] ?? 0;
+  return rows.map((e, i) => {
+    if ((e.cves?.length ?? 0) > 0) return e;
+    if (left <= 0) return e;
+    left--;
+    return { ...e, cves: demoCveIds(i + kind.length * 13) };
+  });
+}
+const PREVIEW_ROWS = 5;
 import { useBomLinks, useEscape } from './BomUi';
 import { matchesFilter, matchesSearch, optionsFrom, TabListToolbar } from '../ComplianceTabFilter';
 import type { FilterGroup, FilterValue } from '../ComplianceTabFilter';
@@ -15,7 +34,8 @@ import type { BomType, DiffEntry as BomDiffEntry } from './bomStore';
 
 const KIND_META: Record<BomDiffEntry['kind'], { color: string; bg: string; text: string; Icon: typeof CirclePlus }> = {
   Added: { color: 'var(--detail-tag-success-text,#22C55E)', bg: 'var(--detail-tag-success-bg,#ECFDF3)', text: 'var(--detail-tag-success-text,#22A06B)', Icon: CirclePlus },
-  Updated: { color: 'var(--detail-tag-warning-text,#F59E0B)', bg: 'var(--detail-tag-warning-bg,#FEF7E6)', text: 'var(--detail-tag-warning-text,#D97706)', Icon: RefreshCw },
+  /* Updated reads ORANGE (Zeni, 28 Dec 2026): the warning brown was too close to Removed's red. */
+  Updated: { color: 'var(--orange-50,#F97316)', bg: 'var(--orange-05,#FFF4ED)', text: 'var(--orange-70,#C2410C)', Icon: RefreshCw },
   Removed: { color: 'var(--detail-tag-danger-text,#EF4444)', bg: 'var(--detail-tag-danger-bg,#FEF3F2)', text: 'var(--detail-tag-danger-text,#DC2626)', Icon: CircleMinus },
   Unchanged: { color: '#94A3B8', bg: 'var(--detail-segment-active-bg,#F1F5F9)', text: 'var(--detail-text-secondary,#64748B)', Icon: CircleEqual } /* the Plus / Minus family, not the dashed circle the product uses for 'pending' (Zeni, 21 Dec 2026) */,
 };
@@ -104,6 +124,10 @@ export function BomCompareVersionsPanel({
   const [search, setSearch] = useState('');
   /* The Package Deployment tab's filter: one button, a tab per field, chips of what is picked, Clear all / Done. */
   const [filter, setFilter] = useState<FilterValue>({});
+  /* CVEs tab groups (Zeni, 28 Dec 2026): each group folds; Unchanged starts folded; a group shows 5 rows until "Show all". */
+  const [folded, setFolded] = useState<Set<string>>(() => new Set(['Unchanged']));
+  const [showAll, setShowAll] = useState<Set<string>>(() => new Set());
+  const flip = (set: Set<string>, k: string) => { const n = new Set(set); n.has(k) ? n.delete(k) : n.add(k); return n; };
 
   const links = useBomLinks();
   const openCve = (id: string) => { onClose(); links.openVuln(id); };
@@ -114,7 +138,7 @@ export function BomCompareVersionsPanel({
   useEffect(() => {
     if (!isOpen) return;
     setTab(initialTab ?? 'CVEs'); setView('list'); setSearch('');
-    setFilter({});
+    setFilter({}); setFolded(new Set(['Unchanged'])); setShowAll(new Set());
   }, [isOpen, productKey, type, initialTab]);
 
   useEffect(() => {
@@ -144,7 +168,8 @@ export function BomCompareVersionsPanel({
 
   // CVEs leads — the vulnerable packages are why anyone opens a diff. "All" is gone: it
   // duplicated the four category tabs underneath it.
-  const cveCarriers = everything.filter((e) => (e.cves?.length ?? 0) > 0);
+  const cveKind = (k: BomDiffEntry['kind']) => (type === 'CBOM' ? byKind[k] : withDemoCves(k, byKind[k])).filter((e) => (e.cves?.length ?? 0) > 0);
+  const cveCarriers = KINDS.flatMap((k) => cveKind(k));
   const TABS: { key: TabKey; n: number }[] = [
     { key: 'CVEs', n: cveCarriers.reduce((n, e) => n + (e.cves?.length ?? 0), 0) },
     ...KINDS.map((k) => ({ key: k as TabKey, n: byKind[k].length })),
@@ -161,7 +186,7 @@ export function BomCompareVersionsPanel({
     matchesFilter(filter, (k) => (k === 'kind' ? e.kind : fields.find((f) => f.key === k)?.get(e)));
 
   // CVEs tab keeps the same four-way split, but only the packages that carry vulnerabilities.
-  const cveRows = (k: BomDiffEntry['kind']) => byKind[k].filter((e) => (e.cves?.length ?? 0) > 0).filter(passes);
+  const cveRows = (k: BomDiffEntry['kind']) => cveKind(k).filter(passes);
   const sectionRows = (k: BomDiffEntry['kind']) => byKind[k].filter(passes);
 
 
@@ -276,11 +301,30 @@ export function BomCompareVersionsPanel({
               {KINDS.map((k) => {
                 const rows = cveRows(k);
                 if (!rows.length) return null;
+                const m = KIND_META[k], shut = folded.has(k), all = showAll.has(k) || !!search;
+                const shown = all ? rows : rows.slice(0, PREVIEW_ROWS);
                 return (
-                  <div key={k} className="mb-8">
-                    <SectionHeader k={k} n={rows.length} />
-                    <BomCompareList type={type} rows={rows} onOpenCve={openCve} />
-                  </div>
+                  <section key={k} className="mb-2">
+                    {/* The group header sticks while its rows scroll, so the four groups stay findable. */}
+                    <button type="button" onClick={() => setFolded((f) => flip(f, k))} aria-expanded={!shut}
+                      className="sticky top-0 z-10 flex w-full items-center gap-2 border-b border-[color:var(--detail-border-soft,#EEF2F6)] bg-[color:var(--page-background-color,#fff)] px-5 py-2.5 text-left">
+                      {/* Icon on a tinted tile, its left edge on the Component column's 20px edge; the fold chevron sits at the far right. */}
+                      <span className="flex size-6 flex-shrink-0 items-center justify-center rounded" style={{ backgroundColor: m.bg }}><m.Icon size={14} style={{ color: m.color }} /></span>
+                      <span className="text-[13px] font-semibold text-[color:var(--detail-text,#364658)]">{k}</span>
+                      <span className="inline-flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-[color:var(--detail-segment-active-bg,#EEF2F6)] px-1 text-[11px] font-semibold text-[color:var(--detail-text-secondary,#64748B)]">{rows.length}</span>
+                      <ChevronDown size={15} className={`ml-auto flex-shrink-0 text-[color:var(--detail-text-muted,#7B8FA5)] transition-transform ${shut ? '-rotate-90' : ''}`} />
+                    </button>
+                    {!shut && (
+                      <div className="pb-3">
+                        <BomCompareList indent type={type} rows={shown} onOpenCve={openCve} />
+                        {rows.length > PREVIEW_ROWS && !search && (
+                          <button type="button" onClick={() => setShowAll((s) => flip(s, k))} className="ml-5 mt-2 text-[13px] font-medium text-[color:var(--page-link-color,#3D8BD0)] hover:underline">
+                            {showAll.has(k) ? 'Show fewer' : `Show all ${rows.length}`}
+                          </button>
+                        )}
+                      </div>
+                    )}
+                  </section>
                 );
               })}
             </>

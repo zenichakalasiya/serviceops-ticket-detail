@@ -112,8 +112,20 @@ export function TabListToolbar({ search, onSearch, groups, value, onChange, plac
                     ))}
                   </div>
                 )}
-                {shown.length > 1 && insetItems && (
-                  <div className="pill-track mx-2 mt-2 flex">
+                {/* Popup tabs rule (Zeni, 28 Dec 2026): exactly 2 choices = pill tabs; 3 or more = inline (underline) tabs. */}
+                {shown.length > 2 && insetItems && (
+                  <div className="flex border-b border-[color:var(--detail-border-soft,#EEF1F4)] px-2">
+                    {shown.map((g) => (
+                      <button key={g.key} type="button" onClick={() => setTab(g.key)}
+                        className={`-mb-px flex flex-1 items-center justify-center gap-1.5 whitespace-nowrap border-b-2 px-1 py-2.5 text-[13px] font-medium transition-colors ${current.key === g.key ? 'border-[color:var(--tab-active-color,#3D8BD0)] text-[color:var(--tab-active-color,#3D8BD0)]' : 'border-transparent text-[color:var(--tab-inactive-color,#64748B)] hover:text-[color:var(--detail-text,#364658)]'}`}>
+                        {g.label}
+                        {sel(g.key).length > 0 && <span className="size-1.5 rounded-full bg-[color:var(--primary-button-bg,#3D8BD0)]" />}
+                      </button>
+                    ))}
+                  </div>
+                )}
+                {shown.length === 2 && insetItems && (
+                  <div className="pill-track mx-2 mt-2 flex" style={{ padding: 4 }}>
                     {shown.map((g) => (
                       <button key={g.key} type="button" onClick={() => setTab(g.key)} aria-pressed={current.key === g.key} className="flex flex-1 items-center justify-center gap-1.5 whitespace-nowrap">
                         {g.label}
