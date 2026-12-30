@@ -54,7 +54,14 @@ function useScreenState() {
   const [s, setS] = useState(read);
   useEffect(() => {
     let q = 0;
-    const soon = () => { cancelAnimationFrame(q); q = requestAnimationFrame(() => setS(read())); };
+    /* Save only a REAL change. This watches the whole page, and a save on every DOM change kept restarting a page's
+     * first draw: the Vulnerability dashboard adds and removes a hidden colour probe while drawing, so opening its
+     * link directly looped on the loading spinner for ever (30 Dec 2026). */
+    let last = '';
+    const soon = () => {
+      cancelAnimationFrame(q);
+      q = requestAnimationFrame(() => { const next = read(), key = JSON.stringify(next); if (key !== last) { last = key; setS(next); } });
+    };
     const mo = new MutationObserver(soon);
     mo.observe(document.body, { attributes: true, attributeFilter: ['class'], childList: true, subtree: true });
     mo.observe(document.documentElement, { attributes: true });
