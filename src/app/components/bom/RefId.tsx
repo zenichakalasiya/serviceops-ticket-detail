@@ -6,6 +6,9 @@ import { useTweaks } from '../tfTweaks';
 
 export const FILLED_ID = 'tf-idpill inline-block whitespace-nowrap rounded bg-[color:var(--detail-pill-bg,#e8f4fd)] px-2 py-0.5 text-[12px] font-semibold text-[color:var(--id-pill-text,var(--detail-accent,#3D8BD0))]';
 
+/** The dashed pill on its own, with no arrow: dashed at rest, solid on hover (of the pill, or of a `group` row). */
+export const REF_PILL = 'inline-flex h-[22px] items-center gap-0.5 whitespace-nowrap rounded border border-dashed border-[color:var(--border-color-hover,#CBD5E1)] px-2 text-[12px] font-medium text-[color:var(--detail-text,#364658)] transition-colors group-hover:border-solid group-hover:border-[color:var(--detail-text-muted,#7B8FA5)] hover:border-solid hover:border-[color:var(--detail-text-muted,#7B8FA5)]';
+
 /** Agent up = green, down = yellow. */
 export const AgentDot = ({ online }: { online: boolean }) => (
   <span title={online ? 'Agent online' : 'Agent offline'} className="size-2 flex-shrink-0 rounded-full" style={{ backgroundColor: online ? 'var(--green-50,#22C55E)' : 'var(--yellow-60-fill,#EAB308)' }} />

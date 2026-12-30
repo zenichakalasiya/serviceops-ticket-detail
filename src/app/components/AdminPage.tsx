@@ -19,6 +19,7 @@ import { AdminUserSurveyModule } from './AdminUserSurveyModule';
 import { AdminWorkspacesModule } from './AdminWorkspacesModule';
 import { AdminLifecycleSyncModule } from './AdminLifecycleSyncModule';
 import { AdminAgentUninstallModule } from './AdminAgentUninstallModule';
+import { AdminEdgeServersModule } from './edge/AdminEdgeServersModule';
 import { AdminWorkflowModule } from './workflow/AdminWorkflowModule';
 import { AdminComplianceRulesModule } from './AdminComplianceRulesModule';
 import { AdminComplianceBenchmarkModule } from './AdminComplianceBenchmarkModule';
@@ -65,6 +66,7 @@ const CARD_MODULES: Record<string, string> = {
   'Supplier Management/Lifecycle Sync': 'Lifecycle Sync',
   /* A level-3 row under Agent (Zeni, 11 Dec 2026). */
   'Discovery And Agents/Agent Uninstallation Settings': 'Agent Uninstallation',
+  'Discovery And Agents/Edge Servers': 'Edge Servers',
   'Contract Management/Contract Custom Fields': 'Form Studio',
   'Purchase Management/Purchase Custom Fields': 'Form Studio',
   'Purchase Management/Purchase Price Fields': 'Form Studio',
@@ -106,6 +108,7 @@ export function AdminPage({ onNavigate, moduleSlug, onModuleChange, portalSlug, 
   const [builderOpen, setBuilderOpen] = useState(false);
   const [navPinnedFor, setNavPinnedFor] = useState<string | null>(null);
   const [navPeek, setNavPeek] = useState(false);
+  const [edgeVisit, setEdgeVisit] = useState(0);
   const peekTimer = useRef<number | undefined>(undefined);
   /* Lifted here, not in the Benchmark module: the Rules panel's Used In reads the same list. */
   const [benchmarks, setBenchmarks] = useState<Benchmark[]>(BENCHMARKS_SEED);
@@ -157,6 +160,7 @@ export function AdminPage({ onNavigate, moduleSlug, onModuleChange, portalSlug, 
 
   /** Everything the user clicks goes through here, so the URL can never lag behind the pane. */
   const select = (title: string, card?: string) => {
+    if (card === 'Edge Servers') setEdgeVisit((v) => v + 1); // from a server's page, its own menu row goes back to the list
     applySelect(title, card);
     const slug = adminSlugFor(title, card);
     pushedRef.current = slug;
@@ -249,6 +253,10 @@ export function AdminPage({ onNavigate, moduleSlug, onModuleChange, portalSlug, 
           ) : module === 'Agent Uninstallation' ? (
             <div className="min-h-0 flex-1 overflow-y-auto bg-[color:var(--page-background-color,#fff)]">
               <AdminAgentUninstallModule />
+            </div>
+          ) : module === 'Edge Servers' ? (
+            <div className="min-h-0 flex-1 overflow-y-auto bg-[color:var(--page-background-color,#fff)]">
+              <AdminEdgeServersModule key={edgeVisit} />
             </div>
           ) : module === 'Lifecycle Sync' ? (
             <div className="min-h-0 flex-1 overflow-y-auto bg-[color:var(--page-background-color,#fff)]">

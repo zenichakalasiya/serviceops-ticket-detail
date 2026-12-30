@@ -4255,7 +4255,7 @@ Continues "Colour themes — matched to the OneOps product". **Three themes now:
   `.nav-rail-icon`; theme.css paints them only under `[data-variant='final']`. Vars (Light / Dark): `--nav-icon-color`
   #516281 / #8fa0bd, `--nav-icon-selected` #0b1628 / #f7fafc, `--nav-pill-selected` #e3e8f2 / #243147,
   `--nav-pill-hover` #ecf1f9 / #172336, `--nav-icon-hover` #1d2b3e / #e3e8f2. Blue and Black keep the old rail.
-- **Focus ring** `--focus-color` Black Final: #2474ff (Blue/55) Light, #7186a8 Dark. **Dark purple tile** `--purple-05`:
+- **Focus is MONOCHROME (Zeni, 30 Dec 2026): no field ever gets a blue border.** 1px neutral line + 3px soft ring (`--field-ring`). Black Final: `--focus-color` #516281 Light, #8fa0bd Dark; Theme Final slate-400 / zinc-400. Rules at the foot of `theme.css` also catch fields with a hard-coded `focus:border-[#3D8BD0]`. The Ask AI box keeps its AI glow. **Dark purple tile** `--purple-05`:
   #1a1e42 (Indigo/100, Zeni chose nearest shade); Dark green tile stays #154742 (Teal/100).
 - **Open:** ~40 avatars on other colours (Project owner/members, Task comment authors, Patch / Patch Deployment /
   Knowledge "RR", Hardware/Software "Managed By" in the header, Admin › Workflow "Modified by") — asked Zeni whether
@@ -4486,3 +4486,24 @@ Dark = **zinc**, accents from the same palette (ui.shadcn.com/colors). The defau
 - **View less = blue text link (17 Dec 2026, Zeni):** the description's View less button on every ticket-style detail page (Request, Problem, Change, Release, Project, V2, and the upstream copies) uses the View more link classes, not an outlined button. `LEVEL` in columnLooks also maps p0–p4 so Change/Release P1 gets its priority colour.
 - **Date picker placement (17 Dec 2026):** `DateTimePickerPopup` opens 4px under its field, or 4px above pinned by its BOTTOM edge (`bottom: vh - top + 4`) — never a guessed top. Rollout sub-headings in Change/Release carry `data-item-title` (zinc-200 in Dark).
 - **Dark field labels = zinc-500 (17 Dec 2026, Zeni):** gen.cjs rule after the placeholder rule — `label` without a control inside, or div/span/p directly before `[data-field]`/input/textarea/select. Light unchanged.
+
+## Edge Servers (Admin › Discovery And Agents, 30 Dec 2026, Zeni)
+`src/app/components/edge/`, route `#/admin/edge-servers`. Source = PMG's `edge-servers.html` (Zeni's Downloads); `edgeData.json` is
+GENERATED from it by `scripts/build-edge-data.mjs`, so counts match. Scope so far = Servers only; Configuration and Audit wait for her OK.
+- **Licence rule:** ITSM = no KPI cards · ITSM + Asset = Poller + Integration Connector · + Patch = File Server too. A component outside the
+  licence is hidden EVERYWHERE (cards, icons, File Server / Office columns, tabs, Test Connection, Edit). Demo pill beside the logo
+  (`edgeLicence.ts`, localStorage `edgeLicence`); the header imports only that file, never the data.
+- **KPI cards:** icon tile · name · info icon beside the name (about drawer) · installed count · status tags (hover = helper, click =
+  the drawer on that tab). The drawer has inline tabs (NO counts on any inline tab: the backend cannot supply them), search and Filter, NO subtitle, NO row icon, NO chevron; ID and name open the server.
+- **Details page:** tabs = installed components + Audit Trail. Each tab = banners → a folding one-row **Details** strip → KPIs (File Server
+  only, PMG has none for the others) → outlined sub-tabs (Downloading | Downloaded) → list. No "File Server" / "File Server Activity" headings.
+  A component on an old build (ES-1006, ES-1007) shows `NeedsUpgrade` in place of the tab.
+- **Component icon colours:** in the Components COLUMN the icon takes its STATUS colour (Active green · Processing blue · Inactive red) on a 12% tile;
+  everywhere else (KPI cards, Edit panel, details page) it is grey on grey (`compTile`). Per-component colours were tried and dropped. Every pill is 4px (`rounded`; `rounded-sm` is 6px here).
+- **Deployment ID is a reference ID** (`DeploymentIds`): the dashed pill (`REF_PILL` from bom/RefId), solid on hover; +N lists ALL the IDs with names on hover; a click opens the file panel.
+- **A server's page sits BESIDE the admin menu** (full width was tried and dropped). Under its name: the components (icon · name · status pill, no boxes), then the facts, wrapping.
+  Its header copies the ticket detail pages: 11px label / 12px value, warning tag at the end, 32px icon buttons in the secondary text colour, then the text button with its arrow in its own cell.
+- **Status tints are one step lighter than the product's pills** (`.edge-tint`, theme.css; Black Final Light only): Green/05 · Blue/10 · Red/05 · Orange/05, behind pills and the Components icons alike.
+- **File Server off** = `OffBox`, an outlined box with a red power icon and the way back on as a button. The other warnings keep the filled `Banner`.
+- **Icons are Tabler's**, copied as paths into `edge/tablerIcons.tsx` (the package is not installed). Test Connection = plug-connected,
+  Integration Connector = puzzle.

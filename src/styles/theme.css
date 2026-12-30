@@ -2092,3 +2092,20 @@ html[data-theme='dark-theme'] .ov-tint-tile { background-color: color-mix(in srg
 :is([data-drawer], [role='dialog'], .fixed) .px-4 > div:not([class]) > :is(div[class*='overflow-x-auto'], div[class*='overflow-auto']):not([class*='rounded'][class~='border']):has(> table) { --bleed: 16px; }
 :is([data-drawer], [role='dialog'], .fixed) :is(.px-6, .px-5, .px-4) > div:not([class]) > :is(div[class*='overflow-x-auto'], div[class*='overflow-auto']):not([class*='rounded'][class~='border']):not(:is([data-ov], [data-ov-plain], [data-onboarding='ticket-properties'], [data-props-panel], [class*='rounded'][class*='border']) *) > table tr > :first-child { padding-left: calc(var(--bleed, 24px) + 16px) !important; }
 :is([data-drawer], [role='dialog'], .fixed) :is(.px-6, .px-5, .px-4) > div:not([class]) > :is(div[class*='overflow-x-auto'], div[class*='overflow-auto']):not([class*='rounded'][class~='border']):not(:is([data-ov], [data-ov-plain], [data-onboarding='ticket-properties'], [data-props-panel], [class*='rounded'][class*='border']) *) > table tr > :last-child { padding-right: calc(var(--bleed, 24px) + 16px) !important; }
+
+/* FOCUS IS MONOCHROME (Zeni, 30 Dec 2026): no field — input, search, select, date, open dropdown — ever turns blue.
+   One look: a 1px neutral line + a soft 3px neutral ring. Black Final values here; Theme Final keeps its own slate / zinc
+   pair (theme-final.css, more specific). Dark is restated, or the Light value leaks into it. */
+html[data-palette='mono'][data-variant='final'] { --focus-color: #516281; --field-ring: #51628126; }
+html[data-palette='mono'][data-variant='final'][data-theme='dark-theme'] { --focus-color: #8fa0bd; --field-ring: #8fa0bd33; }
+html[data-palette='mono'][data-variant='final'] :is(input, textarea, select, button, [role='combobox'], [contenteditable])[class*='focus:border-']:not([class*='focus:border-[color:var(--red']):focus,
+html[data-palette='mono'][data-variant='final'] [class*='focus-within:border-']:focus-within,
+html[data-palette='mono'][data-variant='final'] .dash-root .input:focus { border-color: var(--focus-color) !important; box-shadow: 0 0 0 3px var(--field-ring); outline: none; }
+html[data-palette='mono'][data-variant='final'] :is([data-field][data-field-open], [data-field]:focus) { border-color: var(--focus-color) !important; box-shadow: 0 0 0 3px var(--field-ring); outline: none; }
+html[data-palette='mono'][data-variant='final'] :is(.pill-track, .chip-tabs) > button:focus-visible { outline-color: var(--focus-color); }
+
+/* EDGE SERVERS — status tints one palette step lighter (Zeni, 30 Dec 2026): Black Final Light only, behind the status pills and
+   the Components column's icons. They were a 12% mix, about step 10. Dark is already the faintest step and stays. */
+html[data-palette='mono'][data-variant='final']:not([data-theme='dark-theme']):not([data-skin]) .edge-tint {
+  --tf-tile-green: #ebf9f2; --tf-tile-blue: #f0f6fe; --tf-tile-red: #fef6f6; --tf-tile-orange: #fcf6f3;  /* Green/05 · Blue/10 · Red/05 · Orange/05 */
+}

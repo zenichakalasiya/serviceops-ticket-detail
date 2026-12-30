@@ -318,6 +318,7 @@ export const ADMIN_SECTIONS: AdminSection[] = [
         { title: 'Agent Credential Profile', href: '/admin/asset-management/agent?tab=agent_credential_profile' },
         { title: 'Agent Audit', href: '/admin/asset-management/agent?tab=agent_audit' },
       ] },
+    { title: 'Edge Servers', desc: 'Manage edge servers and their File Server, Poller and Integration Connector.', icon: 'Server', href: '/admin/asset-management/edge-servers' },
     { title: 'Endpoint Management', desc: 'Manage and monitor endpoint devices.', icon: 'MonitorSmartphone', href: '/admin/asset-management/endpoint-management?tab=endpoint_scopes' },
     { title: 'Credentials', desc: 'Store and manage credentials used for network scanning.', icon: 'KeyRound', href: '/admin/asset-management/credentials' },
     { title: 'Discovery Pattern', desc: 'Define patterns to identify and classify network devices.', icon: 'Radar', href: '/admin/workflow-definition' },

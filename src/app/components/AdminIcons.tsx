@@ -4,7 +4,7 @@ import {
   FolderKanban, FolderTree, GitBranch, GitCompare, Globe, Inbox, KeyRound, Layers, LayoutTemplate,
   Lightbulb, ListChecks, Lock, Mail, MapPin, Megaphone, MessageSquareQuote, MessagesSquare,
   MonitorDown, MonitorSmartphone, MonitorUp, Network, Package, Palette, Plug, Radar, Radio, RefreshCcw,
-  Rocket, Router, Scale, ScanLine, Settings2, Shapes, ShieldAlert, ShieldCheck, ShoppingCart,
+  Rocket, Router, Scale, ScanLine, Server, Settings2, Shapes, ShieldAlert, ShieldCheck, ShoppingCart,
   SlidersHorizontal, Sparkles, Ticket, Timer, TriangleAlert, Truck, UserCheck, Users, UsersRound,
   Workflow, Zap,
 } from 'lucide-react';
@@ -20,7 +20,7 @@ const ICONS: Record<string, LucideIcon> = {
   FolderKanban, FolderTree, GitBranch, GitCompare, Globe, Inbox, KeyRound, Layers, LayoutTemplate,
   Lightbulb, ListChecks, Lock, Mail, MapPin, Megaphone, MessageSquareQuote, MessagesSquare,
   MonitorDown, MonitorSmartphone, MonitorUp, Network, Package, Palette, Plug, Radar, Radio, RefreshCcw,
-  Rocket, Router, Scale, ScanLine, Settings2, Shapes, ShieldAlert, ShieldCheck, ShoppingCart,
+  Rocket, Router, Scale, ScanLine, Server, Settings2, Shapes, ShieldAlert, ShieldCheck, ShoppingCart,
   SlidersHorizontal, Sparkles, Ticket, Timer, TriangleAlert, Truck, UserCheck, Users, UsersRound,
   Workflow, Zap,
 };

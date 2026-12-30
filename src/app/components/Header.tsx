@@ -13,6 +13,7 @@ import { CreateMenuButton } from './CreateMenuButton';
 import { setRelease, useFormRuleRelease } from './formRuleRelease';
 import { setComplianceRuleUi, useComplianceRuleUi } from './complianceRuleUi';
 import { setLifecycleSyncUi, useLifecycleSyncUi } from './lifecycleSyncUi';
+import { LICENCES, setLicence, useLicence } from './edge/edgeLicence';
 import { setUncheckedRuleUi, useUncheckedRuleUi } from './complianceUncheckedRuleUi';
 import { setVmCveUi, setVmEpColUi, setVmEpUi, setVmFunnelUi, setVmKpiUi, setVmKpiSet, useVmKpiSet, useVmCveUi, useVmEpColUi, useVmEpUi, useVmFunnelUi, useVmKpiUi, VM_CVE_UIS, VM_EPCOL_UIS, VM_EP_UIS, VM_FUNNEL_UIS, VM_KPI_UIS, FINAL_KPI } from './vm/vmCveUi';
 import { BUILDERS, setFormStudioUi, useFormStudioUi } from './formStudioUi';
@@ -360,6 +361,24 @@ function FormStudioUiSwitch() {
   );
 }
 
+/** Which licence the client has, on #/admin/edge-servers (Zeni, 30 Dec 2026): a demo control to show the three cases. */
+function EdgeLicenceSwitch() {
+  const [hash, setHash] = useState(() => location.hash);
+  const v = useLicence();
+  useEffect(() => {
+    const on = () => setHash(location.hash);
+    window.addEventListener('hashchange', on);
+    const t = window.setInterval(on, 500);
+    return () => { window.removeEventListener('hashchange', on); window.clearInterval(t); };
+  }, []);
+  if (!hash.startsWith('#/admin/edge-servers')) return null;
+  return (
+    <div className="pill-track" role="group" aria-label="Client licence">
+      {LICENCES.map((l) => <button key={l.id} type="button" title={l.tip} aria-pressed={v === l.id} onClick={() => setLicence(l.id)}>{l.label}</button>)}
+    </div>
+  );
+}
+
 /** V1 / V2 of the Lifecycle Sync vendor cards (Zeni, 19 Nov 2026) — see lifecycleSyncUi.ts. */
 function LifecycleSyncUiSwitch() {
   const [hash, setHash] = useState(() => location.hash);
@@ -551,6 +570,7 @@ export function Header({ selectedCount, onOpenAdmin }: HeaderProps) {
         <VmEpUiSwitch />
         <DeployPolicyUiSwitch />
         <LifecycleSyncUiSwitch />
+        <EdgeLicenceSwitch />
       </div>
       
       <div className="flex items-center gap-2">

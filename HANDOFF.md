@@ -1,4 +1,28 @@
-# Handoff — 2026-12-28 (later)
+# Handoff — 2026-12-30 19:00
+
+## Edge Servers (30 Dec 2026): read CLAUDE.md › "Edge Servers"
+**What we worked on:** one new Admin module, Edge Servers (Admin › Discovery And Agents), redesigned from PMG's page in our design system.
+
+**Completed**
+- Listing: licence cases (ITSM | + Asset | + Patch, demo pill beside the logo), KPI cards, component drawers, bulk Upgrade / Archive, Archived list.
+- A server's page: beside the admin menu, components in the subtitle, Details row, five KPIs, Downloading | Downloaded, upgrade empty state, outlined "File Server is off" box.
+- Whole product: a focused field is never blue (Black Final slate line + soft ring).
+- Checked headless in Black Final and Theme Final; typecheck and build pass.
+
+**In progress:** nothing mid-flight.
+
+**Next steps**
+- Zeni's OK on this look, then the Configuration and Audit pages (not built).
+- Open questions for Zeni: drop the "Upgrade Pending" tag on ES-1007 (pills already say it) · put the three orange warnings in the outlined box too ·
+  recolour the "About" panel's flow picture · use the lighter status tints across the product · same header on OS Upgrade / Benchmark ·
+  link sample DEP- IDs to our PDR- records · keep or drop the "N via Internet · N via Main file server" text in the drawer.
+
+**Gotchas**
+- ⚠️ This folder's node_modules was emptied at 11:57 on 30 Dec (vite, react are empty folders), so it cannot run or build here. Port 5200
+  serves the OTHER checkout (`D:\Motadata\ServiceOps-Ticket-Detail--main`, commit c714c3d). Needs a fresh `pnpm install` (ask Zeni first).
+- ⚠️ Two sessions edited `edge/EdgeServerDetail.tsx` on 30 Dec. Keep Edge Servers work in one session.
+- `CmdbListingPage`, `PortalConditionBuilder`, `PortalPlacedElement` show as modified but differ only in line endings; the `t68` / `t75` pictures are another
+  session's leftovers. None were committed.
 
 ## BOM Compare versions, later 28 Dec 2026
 - Live: CVE popup full length; popup tab rule (3+ inline, 2 pills; saved as a global rule in the Work Journal); CVEs tab groups all four kinds, folding, 5 rows + Show all, tinted icon tiles, chevron right, first column under the group name; Updated orange.
