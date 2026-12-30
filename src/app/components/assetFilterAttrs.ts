@@ -53,7 +53,7 @@ export const HARDWARE_FILTER_ATTRS: Attr[] = [
   { key: 'osName', label: 'Computer - OS Name', icon: Monitor, type: 'select', options: o(['Windows 11 Pro', 'Windows 10 Pro', 'Windows Server 2022', 'macOS Sonoma', 'Ubuntu 22.04 LTS', 'Red Hat Enterprise Linux 9']) },
   { key: 'status', label: 'Status', icon: CircleDot, type: 'select', options: [
     { label: 'In Use', color: 'var(--green-50,#22c55e)' },
-    { label: 'In Stock', color: '#6b7280' },
+    { label: 'In Stock', color: 'var(--pal-neutral-80,#6b7280)' },
     { label: 'In Repair', color: 'var(--detail-accent,#3D8BD0)' },
     { label: 'Faulty', color: 'var(--red-60,#ef4444)' },
     { label: 'Missing', color: 'var(--red-60,#ef4444)' },

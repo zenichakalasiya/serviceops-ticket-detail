@@ -21,7 +21,8 @@ import { bannerGradientOf, bannerLayerCss, gradientCss } from './PortalBannerToo
 import type { BannerDecor } from './portalBannerTemplates';
 import { ImagePlus } from 'lucide-react';
 import { PAGE_ID, chosen, iconBoxCss, roleStyle } from './portalStyleResolver';
-import { bannerLayout, isPredefinedType } from './supportPortalData';
+import { bannerLayout, isPredefinedType, statusFam } from './supportPortalData';
+import { avHue } from './appTheme';
 import { shadowCss } from './PortalBoxControls';
 import { PlacedBlockRenderers, PortalPlacedElement } from './PortalPlacedElement';
 import { TONE } from './portalTone';
@@ -493,7 +494,7 @@ function ColumnBody({ id, item, band, live, dir, icons, placedText, cfg }: { id:
           <button
             onClick={(e) => { e.stopPropagation(); addInside(id); }}
             title="Add an element here"
-            className="flex size-6 items-center justify-center rounded-full bg-[#C3CBD6] text-white transition-colors hover:bg-[#3D8BD0]"
+            className="flex size-6 items-center justify-center rounded-full bg-[#C3CBD6] text-white transition-colors hover:bg-[color:var(--primary-button-hover-bg,#3D8BD0)]"
           ><Plus size={14} /></button>
         )
       )}
@@ -891,7 +892,7 @@ function HeroSearch({ cfg, fallback, style }: {
               key={s.title}
               onMouseDown={(e) => e.preventDefault()}
               onClick={() => { setQ(s.title); setOpen(false); }}
-              className="flex w-full items-center gap-2 px-3 py-2 text-left transition-colors hover:bg-[#F5F7FA]"
+              className="flex w-full items-center gap-2 px-3 py-2 text-left transition-colors hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)]"
             >
               <Search size={13} className="flex-shrink-0 text-[#9CA3AF]" />
               <span className="min-w-0 flex-1 truncate text-[13px] text-[#364658]">{s.title}</span>
@@ -965,7 +966,7 @@ function PortalRail({ cfg = EMPTY_CFG, onOrder }: {
   };
 
   return (
-    <Sel id="rail" className="flex flex-shrink-0 flex-col items-center border-r border-[#e5e7eb] bg-white py-3" style={{ width }}>
+    <Sel id="rail" className="pp-rail flex flex-shrink-0 flex-col items-center border-r border-[#e5e7eb] bg-white py-3" style={{ width }}>
       <div className="flex flex-1 flex-col items-center" style={{ gap: spacing }}>
         {order.map(({ key, label, Icon }) => (
           /* ⚠️ Same gesture, same MIME and same visual language as the top bar's icons — one drag to
@@ -1009,7 +1010,7 @@ function PortalRail({ cfg = EMPTY_CFG, onOrder }: {
         <svg viewBox="0 0 24 24" className="size-6">
           <circle cx="12" cy="12" r="10" fill="#F1F5F9" />
           <path d="M12 2a10 10 0 0 1 10 10h-10z" fill="#E11D48" />
-          <path d="M12 12v10A10 10 0 0 1 2 12z" fill="#1F2937" />
+          <path d="M12 12v10A10 10 0 0 1 2 12z" fill="var(--pal-neutral-130,#1F2937)" />
         </svg>
       </span>
     </Sel>
@@ -1122,8 +1123,8 @@ function PortalHeader({ cfg = EMPTY_CFG, actionsCfg = EMPTY_CFG, onLogoPos, onAc
 
   const actions = (
     <Sel id="header-actions" className="flex flex-shrink-0 items-center gap-1.5">
-      <span className="inline-flex h-8 items-center gap-1.5 rounded border border-[#3D8BD0] px-2.5 text-[13px] font-medium text-[#364658]"><AiSparkle size={14} /> Ask AI</span>
-      <span className="flex size-8 items-center justify-center rounded bg-[#1E293B] text-white"><Plus size={17} /></span>
+      <span className="pp-ai inline-flex h-8 items-center gap-1.5 rounded border border-[#3D8BD0] px-2.5 text-[13px] font-medium text-[#364658]"><AiSparkle size={14} /> Ask AI</span>
+      <span className="pp-plus flex size-8 items-center justify-center rounded bg-[#1E293B] text-white"><Plus size={17} /></span>
       {ordered.map((ic) => (
         <span
           key={ic.key}
@@ -1156,7 +1157,7 @@ function PortalHeader({ cfg = EMPTY_CFG, actionsCfg = EMPTY_CFG, onLogoPos, onAc
           } ${overKey === ic.key && dragKey !== ic.key ? 'ring-1 ring-[#3D8BD0]' : ''}`}
         >{ic.el}</span>
       ))}
-      <span className="flex size-8 items-center justify-center rounded bg-[#3D8BD0] text-[11px] font-semibold text-white">YG</span>
+      <span data-av-role="requester" className="pp-avatar flex size-8 items-center justify-center rounded bg-[#3D8BD0] text-[11px] font-semibold text-white">YG</span>
     </Sel>
   );
 
@@ -1184,7 +1185,7 @@ function PortalHeader({ cfg = EMPTY_CFG, actionsCfg = EMPTY_CFG, onLogoPos, onAc
         }),
         ...styleOf(styles, 'header'),
       }}
-      className="flex flex-shrink-0 items-center border-b border-[#e5e7eb] px-4"
+      className="pp-header flex flex-shrink-0 items-center border-b border-[#e5e7eb] px-4"
     >
       {/* ⚠️ The clip lives on this INNER row, not on the Sel itself. On the Sel it also clipped the
           selection toolbar, which now hangs below the bar — the bar's contents still have to be
@@ -1517,7 +1518,7 @@ function CardShell({ nodeId, titleNodeId, title, count, cfg = EMPTY_CFG, hideHea
 const IdPill = ({ children }: { children: ReactNode }) => (
   <span
     style={{ backgroundColor: TONE.wash, color: TONE.ink }}
-    className="max-w-full flex-shrink truncate whitespace-nowrap rounded-sm px-1.5 py-0.5 text-[12px] font-medium"
+    className="tf-idpill max-w-full flex-shrink truncate whitespace-nowrap rounded-sm px-1.5 py-0.5 text-[12px] font-medium"
   >{children}</span>
 );
 
@@ -2320,11 +2321,12 @@ export function SupportPortalPreview({ accent = '#0F172A', content = DEFAULT_CON
                     </span>
                     {statusOn && (dotStatus ? (
                       <span className="flex flex-shrink-0 items-center gap-1.5 whitespace-nowrap text-[12px] text-[#64748B]">
-                        <span className="size-1.5 rounded-full" style={{ background: neutral ? '#94A3B8' : tone.fg }} />
+                        <span data-pp-status-dot={neutral ? 'grey' : statusFam(r.status)} className="size-1.5 rounded-full" style={{ background: neutral ? '#94A3B8' : tone.fg }} />
                         {r.status}
                       </span>
                     ) : (
                       <span
+                        data-pp-status={neutral ? 'grey' : statusFam(r.status)}
                         className="flex-shrink-0 whitespace-nowrap rounded-sm px-2 py-0.5 text-[12px] font-medium"
                         style={neutral ? { color: '#64748B', background: '#F1F5F9' } : { color: tone.fg, background: tone.bg }}
                       >{r.status}</span>
@@ -2336,6 +2338,7 @@ export function SupportPortalPreview({ accent = '#0F172A', content = DEFAULT_CON
                   <span style={roleStyle(styles, id, 'body')} className={`min-w-0 ${stacked ? 'block' : 'flex-1 truncate'} text-[13px] text-[#364658]`}>{r.subject}</span>
                   {statusOn && (
                     <span
+                      data-pp-status={neutral ? 'grey' : statusFam(r.status)}
                       className={`${stacked ? 'mt-1 inline-block' : 'flex-shrink-0'} whitespace-nowrap rounded-sm px-2 py-0.5 text-[12px] font-medium`}
                       style={neutral ? { color: '#64748B', background: '#F1F5F9' } : { color: tone.fg, background: tone.bg }}
                     >{r.status}</span>
@@ -2368,7 +2371,7 @@ export function SupportPortalPreview({ accent = '#0F172A', content = DEFAULT_CON
             {wc(id).rowLayout === 'meta' ? (
               <div className="flex min-w-0 items-center gap-2.5">
                 {wc(id).showRequester !== false && (
-                  <span className="flex size-8 flex-shrink-0 items-center justify-center rounded-full text-[11px] font-semibold text-white" style={{ backgroundColor: a.color }}>{a.initials}</span>
+                  <span className="flex size-8 flex-shrink-0 items-center justify-center rounded-full text-[11px] font-semibold text-white" data-av-hue={avHue(a.color)} style={{ backgroundColor: a.color }}>{a.initials}</span>
                 )}
                 <span className="min-w-0 flex-1">
                   <span style={roleStyle(styles, id, 'body')} className="block truncate text-[13px] font-medium text-[#364658]">{a.subject}</span>
@@ -2399,7 +2402,7 @@ export function SupportPortalPreview({ accent = '#0F172A', content = DEFAULT_CON
               <div className="mt-2 flex min-w-0 items-center gap-1.5">
                 {wc(id).showRequester !== false && (
                   <>
-                    <span className="flex size-5 flex-shrink-0 items-center justify-center rounded text-[10px] font-semibold text-white" style={{ backgroundColor: a.color }}>{a.initials}</span>
+                    <span className="flex size-5 flex-shrink-0 items-center justify-center rounded text-[10px] font-semibold text-white" data-av-hue={avHue(a.color)} style={{ backgroundColor: a.color }}>{a.initials}</span>
                     <span style={roleStyle(styles, id, 'body')} className="flex-shrink-0 truncate text-[13px] text-[#364658]">{a.by}</span>
                   </>
                 )}
@@ -3448,6 +3451,7 @@ export function SupportPortalPreview({ accent = '#0F172A', content = DEFAULT_CON
     }}>
     <div
       /* ⚠️ NO `bg-white` class here — see `--portal-page-bg` below. */
+      data-portal-preview=""
       className="flex min-h-full flex-col"
       /* §7.22 — the PAGE layer. The typeface cascades normally; the text scale uses `zoom` because
          this page is built from px sizes, so a root font-size would move nothing. The spec's own
@@ -3569,7 +3573,7 @@ export function SupportPortalPreview({ accent = '#0F172A', content = DEFAULT_CON
                 {enabled && (
                   <button
                     onClick={() => addSection('hero', [[1]])}
-                    className="mt-6 inline-flex h-9 items-center gap-1.5 rounded bg-[#3D8BD0] px-4 text-[13px] font-medium text-white shadow-sm transition-colors hover:bg-[#2d6ca0]"
+                    className="mt-6 inline-flex h-9 items-center gap-1.5 rounded bg-[#3D8BD0] px-4 text-[13px] font-medium text-white shadow-sm transition-colors hover:bg-[color:var(--primary-button-hover-bg,#2d6ca0)]"
                   >
                     <Plus size={15} strokeWidth={2.4} />Add section
                   </button>
@@ -3591,7 +3595,7 @@ export function SupportPortalPreview({ accent = '#0F172A', content = DEFAULT_CON
                   </p>
                   <button
                     onClick={() => addSection('hero', [[1]])}
-                    className="mt-5 inline-flex h-9 items-center gap-1.5 rounded bg-[#3D8BD0] px-4 text-[13px] font-medium text-white shadow-sm transition-colors hover:bg-[#2d6ca0]"
+                    className="mt-5 inline-flex h-9 items-center gap-1.5 rounded bg-[#3D8BD0] px-4 text-[13px] font-medium text-white shadow-sm transition-colors hover:bg-[color:var(--primary-button-hover-bg,#2d6ca0)]"
                   >
                     <Plus size={15} strokeWidth={2.4} />Add section
                   </button>

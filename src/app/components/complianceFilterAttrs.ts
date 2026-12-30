@@ -38,7 +38,7 @@ export const POLICY_RESULT_OPTIONS = [
    temporal-dead-zone crash esbuild does not see). */
 export const POSTURE_OPTIONS = [
   { label: 'Secure', color: 'var(--green-50,#22C55E)' },
-  { label: 'Moderate', color: 'var(--yellow-60,#F59E0B)' },
+  { label: 'Moderate', color: 'var(--lvl-2,var(--yellow-60,#F59E0B))' },
   { label: 'Poor', color: 'var(--orange-65,#F97316)' },
   { label: 'Vulnerable', color: 'var(--red-60,#DC2626)' },
   { label: 'Not assessed', color: '#94A3B8' },
@@ -116,8 +116,8 @@ export const POLICY_VIEWS: TicketView[] = [
 
 export const SCAN_STATUS_OPTIONS = [{ label: 'Success', color: 'var(--green-50,#22C55E)' }, { label: 'Not reached', color: 'var(--yellow-60,#F59E0B)' }, { label: 'Not scanned', color: '#94A3B8' }];
 const SEVERITY_OPTIONS = [
-  { label: 'Critical', color: 'var(--red-60,#DC2626)' }, { label: 'High', color: 'var(--orange-65,#F97316)' }, { label: 'Medium', color: 'var(--yellow-60,#F59E0B)' },
-  { label: 'Low', color: 'var(--green-50,#22C55E)' }, { label: 'Info', color: 'var(--detail-accent,#3D8BD0)' },
+  { label: 'Critical', color: 'var(--lvl-4,var(--red-60,#DC2626))' }, { label: 'High', color: 'var(--lvl-3,var(--orange-65,#F97316))' }, { label: 'Medium', color: 'var(--lvl-2,var(--yellow-60,#F59E0B))' },
+  { label: 'Low', color: 'var(--lvl-1,var(--green-50,#22C55E))' }, { label: 'Info', color: 'var(--detail-accent,#3D8BD0)' },
 ];
 const RULE_PROFILE_OPTIONS = [{ label: 'L1' }, { label: 'L2' }];
 const RESULT_OPTIONS = [{ label: 'Failing', color: 'var(--red-60,#DC2626)' }, { label: 'All passing', color: 'var(--green-50,#22C55E)' }, { label: 'Not checked', color: '#94A3B8' }];

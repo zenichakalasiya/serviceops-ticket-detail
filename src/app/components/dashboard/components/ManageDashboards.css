@@ -86,7 +86,7 @@
 .nm-ic.def, :scope:is(.nm-ic.def) { color: var(--primary); }
 .nm-ic.fav, :scope:is(.nm-ic.fav) { border: none; background: transparent; color: var(--muted-2); border-radius: 4px; opacity: 0; transition: opacity .12s; padding: 2px; }
 .nm:hover .nm-ic.fav, .nm-ic.fav.on, :scope:is(.nm:hover) .nm-ic.fav, :scope:is(.nm-ic.fav.on) { opacity: 1; }
-.nm-ic.fav.on, :scope:is(.nm-ic.fav.on) { color: #f5a623; }
+.nm-ic.fav.on, :scope:is(.nm-ic.fav.on) { color: var(--dual-yellow-80-60,#f5a623); }
 .nm-ic.fav:hover, :scope:is(.nm-ic.fav:hover) { background: var(--surface); }
 /* plain text + a small "+N" that opens the rest */
 .techcell, :scope:is(.techcell) { position: relative; white-space: nowrap; }
@@ -99,8 +99,8 @@
 /* The Figma's ON/OFF switch — an outlined 44×20 pill with the state written inside and a
    16px knob: green (#89c540) on the right when ON, grey on the left when OFF. */
 .sw, :scope:is(.sw) { position: relative; width: 44px; height: 20px; padding: 0; border: 1px solid #dee5ed; border-radius: 50px; background: var(--surface); flex: none; display: block; }
-.sw-t, :scope:is(.sw-t) { position: absolute; top: 50%; transform: translateY(-50%); font-size: 10px; line-height: 1; color: #a5bad0; }
-.sw i, :scope:is(.sw) i { position: absolute; top: 1px; width: 16px; height: 16px; border-radius: 50%; background: #a5bad0; box-shadow: 0 2px 2px rgba(0,0,0,.1); transition: left .15s, background .15s; }
+.sw-t, :scope:is(.sw-t) { position: absolute; top: 50%; transform: translateY(-50%); font-size: 10px; line-height: 1; color: var(--dual-indigo-60-40,#a5bad0); }
+.sw i, :scope:is(.sw) i { position: absolute; top: 1px; width: 16px; height: 16px; border-radius: 50%; background: var(--dual-indigo-60-40,#a5bad0); box-shadow: 0 2px 2px rgba(0,0,0,.1); transition: left .15s, background .15s; }
 .sw.on i, :scope:is(.sw.on) i { left: 24px; background: #89c540; }
 .sw.on .sw-t, :scope:is(.sw.on) .sw-t { left: 6px; }
 .sw:not(.on), :scope:is(.sw:not(.on)) { width: 47px; }
@@ -124,12 +124,12 @@
 .ellip, :scope:is(.ellip) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 }
 /* ── Port: the product's admin-listing look (Workflow / TicketTable) where it differs ──
-   pill-track tabs sized to their labels; header cells px-4 py-2.5 12px semibold #364658;
+   pill-track tabs sized to their labels; header cells px-4 py-2.5 12px semibold var(--dual-neutral-110-80,#364658);
    body cells px-4 py-3; rows hover #f9fafb. */
 @scope (.dc-ManageDashboards) {
 .mtabs, :scope:is(.mtabs) { width: fit-content; }
-.mtbl thead th, :scope:is(.mtbl) thead th { padding: 10px 16px; font-size: 12px; font-weight: 600; color: #364658; border-bottom-color: #e5e7eb; }
-.mtbl td, :scope:is(.mtbl) td { height: auto; padding: 12px 16px; border-bottom-color: #e5e7eb; }
+.mtbl thead th, :scope:is(.mtbl) thead th { padding: 10px 16px; font-size: 12px; font-weight: 600; color: var(--dual-neutral-110-80,#364658); border-bottom-color: var(--dual-neutral-30-140,#e5e7eb); }
+.mtbl td, :scope:is(.mtbl) td { height: auto; padding: 12px 16px; border-bottom-color: var(--dual-neutral-30-140,#e5e7eb); }
 .mtbl tbody tr:hover, :scope:is(.mtbl) tbody tr:hover { background: #f9fafb; }
 .mtbl .c-chk, :scope:is(.mtbl) .c-chk { width: 34px; padding-right: 0; }
 }

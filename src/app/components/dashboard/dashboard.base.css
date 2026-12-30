@@ -11,22 +11,22 @@
  */
 .dash-root {
   /* Brand — §1.2 */
-  --primary: #3d8bd0;          /* Primary */
-  --primary-600: #2f7ab8;      /* Primary hover (filled) */
-  --primary-700: #2e6ba4;      /* Primary pressed; also primary-on-white text */
+  --primary: var(--dual-blue-50-40,#3d8bd0);          /* Primary */
+  --primary-600: var(--pal-cyan-60,#2f7ab8);      /* Primary hover (filled) */
+  --primary-700: var(--pal-cyan-70,#2e6ba4);      /* Primary pressed; also primary-on-white text */
   --primary-soft: #ebf5ff;     /* Primary tint — selected row, active pill */
   --primary-tint: #e8f4fd;     /* Primary tint (soft) — ID pills */
   --primary-softer: #f0f8ff;   /* Primary tint (softest) — icon-button hover on white */
-  --accent: #3279be;           /* Primary Alt / Gauge Text */
+  --accent: var(--pal-indigo-60,#3279be);           /* Primary Alt / Gauge Text */
 
   /* Status — §1.3. Each has a TEXT hex, a DOT hex (one step brighter, because a 8px
      dot needs more saturation than a word to read at the same weight) and a TINT. */
-  --dash-success-text: #22a06b;  --dash-success-dot: #22c55e;  --dash-success-bg: #f0fdf4;
-  --dash-warning-text: #d97706;  --dash-warning-dot: #f59e0b;  --dash-warning-bg: #fff7ed;
-  --dash-danger-text: #dc2626;    --dash-danger-dot: #ef4444;    --dash-danger-bg: #fef3f2;
-  --orange: #ea580c;                        /* Important / high severity */
-  --neutral: #64748b; --neutral-dot: #94a3b8; --neutral-soft: #f1f5f9;
-  --dash-info-text: #3d8bd0;   --dash-info-bg: #ebf5ff;
+  --dash-success-text: var(--dual-green-80-40,#22a06b);  --dash-success-dot: var(--dual-green-80-50,#22c55e);  --dash-success-bg: #f0fdf4;
+  --dash-warning-text: var(--dual-orange-80-65,#d97706);  --dash-warning-dot: var(--dual-yellow-80-60,#f59e0b);  --dash-warning-bg: #fff7ed;
+  --dash-danger-text: var(--pal-red-60,#dc2626);    --dash-danger-dot: var(--pal-red-50,#ef4444);    --dash-danger-bg: #fef3f2;
+  --orange: var(--dual-orange-80-65,#ea580c);                        /* Important / high severity */
+  --neutral: var(--pal-neutral-80,#64748b); --neutral-dot: #94a3b8; --neutral-soft: #f1f5f9;
+  --dash-info-text: var(--dual-blue-50-40,#3d8bd0);   --dash-info-bg: #ebf5ff;
 
   /* ── Chart palette ──────────────────────────────────────────────────────────
      Theme-aware on purpose. The same hex that reads well on white blooms on the
@@ -35,45 +35,45 @@
      bar is 3:1 against their own surface; every stop clears it, and adjacent
      stops stay >40 ΔE apart so they separate at a 9px legend swatch.
      Read at runtime by ChartTile.vue — never hardcode a chart hex in a component. */
-  --chart-1: #3d8bd0;  --chart-2: #1f9d63;  --chart-3: #b7740a;  --chart-4: #e0483d;
-  --chart-5: #7c4ddb;  --chart-6: #0e8fa0;  --chart-7: #c93b7d;  --chart-8: #5d7189;
-  --chart-9: #6b8600;  --chart-10: #b8560f;
+  --chart-1: var(--dual-blue-50-40,#3d8bd0);  --chart-2: var(--pal-green-60,#1f9d63);  --chart-3: var(--pal-yellow-80,#b7740a);  --chart-4: var(--pal-red-50,#e0483d);
+  --chart-5: var(--pal-purple-80,#7c4ddb);  --chart-6: var(--pal-cyan-70,#0e8fa0);  --chart-7: var(--pal-magenta-60,#c93b7d);  --chart-8: #5d7189;
+  --chart-9: var(--pal-lime-70,#6b8600);  --chart-10: var(--pal-orange-70,#b8560f);
   /* the "+N more" remainder arc. Kept quiet, but it is the largest area on a
      truncated donut, so it still has to clear 3:1. On light it can only get
      ~12 ΔE from --chart-8 before it drops under that bar; the remainder is
      always named in the legend, so colour is not carrying it alone. */
-  --chart-other: #7d8ea3;
+  --chart-other: var(--pal-neutral-60,#7d8ea3);
 
   /* Note surface — a Free Text tile is a NOTE, so it is the one tile that isn't a white
      panel. A warm paper tint separates "someone wrote this" from "the system computed
      this" at a glance, without a header having to say so. Kept desaturated: a real
      sticky-note yellow would out-shout every chart on the board. */
   --note-bg: #fffdf4;
-  --note-line: #efe6c9;
-  --note-mark: #fdf0a8;
+  --note-line: var(--dual-orange-20-100,#efe6c9);
+  --note-mark: var(--dual-yellow-20-100,#fdf0a8);
 
   /* Date-scope accent — a "time" hue reserved for per-widget date overrides.
      Indigo: distinct from primary sky-blue, from status red/amber/green, and from
      the AI purple/pink gradient, so an override reads as its own kind of thing. */
-  --df: #5b61d6;  --df-ink: #4348b8;  --df-soft: #ecedfb;  --df-line: #c9cbf3;
+  --df: var(--pal-indigo-60,#5b61d6);  --df-ink: var(--dual-indigo-70-50,#4348b8);  --df-soft: #ecedfb;  --df-line: var(--dual-indigo-30-90,#c9cbf3);
 
   /* AI accent — the sparkle/summary branding (violet → magenta), kept distinct
      from the product blue so "this is AI" reads at a glance. */
-  --ai: #8b5cf6;
-  --ai-2: #d9488f;
-  --ai-ink: #6d28d9;           /* AI text on light */
-  --ai-soft: #f2ecfe;          /* lavender surface */
+  --ai: var(--pal-purple-60,#8b5cf6);
+  --ai-2: var(--dual-magenta-50-70,#d9488f);
+  --ai-ink: var(--dual-purple-80-60,#6d28d9);           /* AI text on light */
+  --ai-soft: var(--dual-purple-10-100,#f2ecfe);          /* lavender surface */
   --ai-softer: #f9f6ff;
-  --ai-border: #e7dcfb;
+  --ai-border: var(--dual-indigo-20-90,#e7dcfb);
   /* AI gradient (blue → purple → pink). --ai-grad: solid fills (orbs, badges).
      --ai-grad-line: the 0.8-alpha border for PRIMARY CTAs. --ai-grad-soft: the
      light 0.12 tint for SECONDARY CTAs. Interfaces stay white; only CTAs carry it. */
   /* the AI identity gradient — used for icons/glyphs */
-  --ai-grad: linear-gradient(90deg, #4cb1fe 0%, #731efb 24.52%, #f911e3 100%);
+  --ai-grad: linear-gradient(90deg, var(--pal-blue-30,#4cb1fe) 0%, var(--pal-purple-70,#731efb) 24.52%, var(--pal-purple-70,#f911e3) 100%);
   --ai-grad-line: linear-gradient(90deg, rgba(76,177,254,.8) 0%, rgba(115,30,251,.8) 41.49%, rgba(249,17,227,.8) 100%);
   /* the 8% wash over white — secondary CTAs, suggested items, AI summary surfaces */
-  --ai-grad-soft: linear-gradient(90deg, #f1f9ff 0%, #f4edff 41.49%, #feecfd 100%);
-  --ai-grad-card: linear-gradient(90deg, #f1f9ff 0%, #f4edff 41.49%, #feecfd 100%);
+  --ai-grad-soft: linear-gradient(90deg, #f1f9ff 0%, var(--dual-indigo-10-100,#f4edff) 41.49%, var(--dual-purple-05-100,#feecfd) 100%);
+  --ai-grad-card: linear-gradient(90deg, #f1f9ff 0%, var(--dual-indigo-10-100,#f4edff) 41.49%, var(--dual-purple-05-100,#feecfd) 100%);
   /* Measured off the ticket detail page's AI Summary card. The shell carries the identity
      as a 3% wash rather than a filled surface, and its CTAs a 12% tint over white — which
      is why those buttons need no border to read as a group. */
@@ -109,22 +109,22 @@
                                   group reads as a region without becoming a second card */
   /* Sidebar tint — the two left sidebars use this to read as a distinct region against
      the near-white main canvas (ClickUp-style). */
-  --sidebar: #eef1f6; --sidebar-hover: #e3e8f1; --sidebar-border: #dce2ec;
+  --sidebar: #eef1f6; --sidebar-hover: #e3e8f1; --sidebar-border: var(--dual-neutral-30-130,#dce2ec);
 
   /* Borders — §1.4. The split is load-bearing and is NOT interchangeable:
      --border         separates CONTENT (card edges, table rules, dividers)
      --border-control outlines CONTROLS (buttons, dropdowns, segmented tracks)
      --border-strong  is the INPUT border, one step darker so a field reads as editable */
-  --border: #e5e7eb;
+  --border: var(--dual-neutral-30-140,#e5e7eb);
   --border-control: #dfe5ed;
-  --border-strong: #d1d5db;
-  --border-hairline: #f0f2f5;  /* hairline inside a card */
+  --border-strong: var(--dual-neutral-40-120,#d1d5db);
+  --border-hairline: var(--dual-indigo-20-90,#f0f2f5);  /* hairline inside a card */
   --rule: #eef2f6;             /* light divider / tab strip underline */
 
   /* Text — §1.1 */
-  --ink: #364658;              /* Primary text — the default for everything */
-  --ink-2: #64748b;            /* Secondary grey — toolbar text, meta rows, footers */
-  --ink-3: #6b7280;            /* Tertiary grey — inactive tab labels, icon rail */
+  --ink: var(--dual-neutral-110-80,#364658);              /* Primary text — the default for everything */
+  --ink-2: var(--pal-neutral-80,#64748b);            /* Secondary grey — toolbar text, meta rows, footers */
+  --ink-3: var(--pal-neutral-80,#6b7280);            /* Tertiary grey — inactive tab labels, icon rail */
   --strong: #111827;           /* Large stat numbers only. Rare. */
   --dash-text-muted: #7b8fa5;            /* Muted — field labels, captions, inactive icons */
   --placeholder: #9ca3af;      /* Placeholder / disabled / empty values */
@@ -189,80 +189,80 @@
  * counterpart added for every token the light palette gained or split. If the guide ever
  * grows a dark section, this block is what it replaces. */
 .dash-root[data-theme="dark"] {
-  --primary-soft: #0e3346;
-  --primary-tint: #10293a;
-  --primary-softer: #0c2937;
+  --primary-soft: var(--pal-cyan-100,#0e3346);
+  --primary-tint: var(--pal-neutral-140,#10293a);
+  --primary-softer: var(--pal-neutral-140,#0c2937);
 
-  --dash-success-bg: #133227; --dash-warning-bg: #332811; --dash-danger-bg: #3a1f1d; --dash-info-bg: #122844;
+  --dash-success-bg: var(--pal-green-90,#133227); --dash-warning-bg: var(--pal-yellow-100,#332811); --dash-danger-bg: var(--pal-red-90,#3a1f1d); --dash-info-bg: var(--pal-neutral-130,#122844);
   /* dots stay bright on dark — a status dot is the one mark that must not recede */
-  --dash-success-dot: #34d399; --dash-warning-dot: #fbbf24; --dash-danger-dot: #f87171;
-  --orange: #fb923c;
-  --neutral: #8e90a6; --neutral-dot: #6b7280; --neutral-soft: #25252f;
+  --dash-success-dot: var(--dual-green-70-40,#34d399); --dash-warning-dot: var(--dual-yellow-80-60,#fbbf24); --dash-danger-dot: var(--dual-red-50-50,#f87171);
+  --orange: var(--dual-orange-70-50,#fb923c);
+  --neutral: var(--pal-neutral-60,#8e90a6); --neutral-dot: var(--pal-neutral-80,#6b7280); --neutral-soft: var(--pal-neutral-140,#25252f);
 
   /* Chart palette — dark: every stop lifted/desaturated so it clears 3:1 on
-     --surface (#1d1d27) without blooming. --chart-5 lands on the same #a78bfa
+     --surface (var(--pal-neutral-150,#1d1d27)) without blooming. --chart-5 lands on the same var(--dual-purple-40-90,#a78bfa)
      as --ai, which is the value this file already proved right for dark. */
-  --chart-1: #5aa3e0;  --chart-2: #35b87a;  --chart-3: #e0a020;  --chart-4: #ef6a5f;
-  --chart-5: #a78bfa;  --chart-6: #2cc7d9;  --chart-7: #ef6ba6;  --chart-8: #94a7bd;
-  --chart-9: #9bbd1a;  --chart-10: #d9701f;
+  --chart-1: var(--dual-blue-50-40,#5aa3e0);  --chart-2: var(--dual-green-70-50,#35b87a);  --chart-3: var(--dual-yellow-80-60,#e0a020);  --chart-4: var(--pal-red-50,#ef6a5f);
+  --chart-5: var(--dual-purple-40-90,#a78bfa);  --chart-6: var(--dual-cyan-60-50,#2cc7d9);  --chart-7: var(--dual-magenta-60-50,#ef6ba6);  --chart-8: var(--dual-neutral-70-50,#94a7bd);
+  --chart-9: var(--dual-lime-70-50,#9bbd1a);  --chart-10: var(--dual-orange-80-65,#d9701f);
   /* darker than the slate stop, not lighter — on dark the quiet colour is the
-     recessive one, and #9aa8b8 sat only 3.7 ΔE from --chart-8 (indistinguishable) */
-  --chart-other: #6d7a8a;
+     recessive one, and var(--dual-neutral-70-50,#9aa8b8) sat only 3.7 ΔE from --chart-8 (indistinguishable) */
+  --chart-other: var(--pal-neutral-80,#6d7a8a);
 
   /* Note surface — dark. The warmth has to survive the dark theme or the note stops
      reading as a different KIND of tile, so this is a warm-shifted surface rather than
      the neutral --surface, and the highlight goes to a translucent amber. */
-  --note-bg: #24211a;
-  --note-line: #3a3527;
-  --note-mark: #6b5a16;
+  --note-bg: var(--pal-green-100,#24211a);
+  --note-line: var(--dual-lime-100-70,#3a3527);
+  --note-mark: var(--dual-yellow-90-80,#6b5a16);
 
   /* Date-scope accent — dark */
-  --df: #8b90ee;  --df-ink: #b6b9f4;  --df-soft: #1e2040;  --df-line: #363a6b;
+  --df: var(--dual-indigo-50-40,#8b90ee);  --df-ink: var(--dual-indigo-60-30,#b6b9f4);  --df-soft: #1e2040;  --df-line: var(--dual-indigo-90-60,#363a6b);
 
   /* AI accent — dark: lift the ink so violet reads on the dark surface */
-  --ai: #a78bfa;
-  --ai-2: #f472b6;
-  --ai-ink: #c4b5fd;
-  --ai-soft: #241f39;
-  --ai-softer: #1f1b2e;
-  --ai-border: #3a3358;
-  --ai-grad: linear-gradient(90deg, #4cb1fe 0%, #8b5cf6 24.52%, #f472b6 100%);
+  --ai: var(--dual-purple-40-90,#a78bfa);
+  --ai-2: var(--dual-magenta-50-70,#f472b6);
+  --ai-ink: var(--dual-purple-80-30,#c4b5fd);
+  --ai-soft: var(--pal-indigo-100,#241f39);
+  --ai-softer: var(--pal-neutral-150,#1f1b2e);
+  --ai-border: var(--dual-neutral-40-110,#3a3358);
+  --ai-grad: linear-gradient(90deg, var(--pal-blue-30,#4cb1fe) 0%, var(--pal-purple-60,#8b5cf6) 24.52%, var(--dual-magenta-50-70,#f472b6) 100%);
   --ai-grad-line: linear-gradient(90deg, rgba(76,177,254,.85) 0%, rgba(139,92,246,.85) 41.49%, rgba(244,114,182,.85) 100%);
-  --ai-grad-soft: linear-gradient(90deg, #1e2733 0%, #221c31 41.49%, #2b1a30 100%);
+  --ai-grad-soft: linear-gradient(90deg, #1e2733 0%, var(--pal-neutral-140,#221c31) 41.49%, var(--pal-neutral-140,#2b1a30) 100%);
   /* lifted for dark: 3% and 12% of a bright gradient vanish against a near-black surface */
   --ai-wash: linear-gradient(90deg, rgba(76,177,254,.07) 0%, rgba(139,92,246,.07) 24.52%, rgba(244,114,182,.07) 100%);
   --ai-cta:  linear-gradient(90deg, rgba(76,177,254,.20) 0%, rgba(139,92,246,.20) 41.49%, rgba(244,114,182,.20) 100%);
-  --ai-grad-card: linear-gradient(90deg, #1e2733 0%, #221c31 41.49%, #2b1a30 100%);
+  --ai-grad-card: linear-gradient(90deg, #1e2733 0%, var(--pal-neutral-140,#221c31) 41.49%, var(--pal-neutral-140,#2b1a30) 100%);
 
-  --bg: #14141c;
-  --surface: #1d1d27;
-  --sidebar: #0f111a; --sidebar-hover: #1b1f2b; --sidebar-border: #282c3a;
-  --surface-2: #25252f;
-  --picker-bg: #17171f;        /* below --surface: the ground */
-  --picker-tile-fill: #25252f; /* ABOVE --surface — see the light-theme note */
+  --bg: var(--pal-neutral-160,#14141c);
+  --surface: var(--pal-neutral-150,#1d1d27);
+  --sidebar: var(--pal-neutral-160,#0f111a); --sidebar-hover: var(--pal-neutral-150,#1b1f2b); --sidebar-border: var(--dual-neutral-40-130,#282c3a);
+  --surface-2: var(--pal-neutral-140,#25252f);
+  --picker-bg: var(--pal-neutral-160,#17171f);        /* below --surface: the ground */
+  --picker-tile-fill: var(--pal-neutral-140,#25252f); /* ABOVE --surface — see the light-theme note */
   /* Lifted for dark, not reused. #7186a8 clears the dark card at 4.5:1 on its own, but
-     the ramp does not: the 0.3 step would composite to within a hair of #1d1d27 and the
+     the ramp does not: the 0.3 step would composite to within a hair of var(--pal-neutral-150,#1d1d27) and the
      lightest third of every glyph would vanish. Lifting the base carries all three steps.
      The border follows --border-control rather than staying #e3e8f2, which would be a
      near-white hairline around a near-black card. */
-  --picker-ico: #8fa4c6;
-  --picker-tile-border: #343441;
-  --row-hover: #22222d;
-  --icon-hover: #2a2a35;
-  --inset: #212129;
-  --group-bg: #1a1a24;         /* same job as the light #fafbfd: just off the canvas */
-  --border: #2f2f3b;
-  --border-control: #343441;
-  --border-strong: #3a3a48;
-  --border-hairline: #26262f;
-  --rule: #2a2a34;
+  --picker-ico: var(--pal-neutral-50,#8fa4c6);
+  --picker-tile-border: var(--dual-neutral-40-120,#343441);
+  --row-hover: var(--pal-neutral-140,#22222d);
+  --icon-hover: var(--pal-neutral-130,#2a2a35);
+  --inset: var(--pal-neutral-140,#212129);
+  --group-bg: var(--pal-neutral-150,#1a1a24);         /* same job as the light #fafbfd: just off the canvas */
+  --border: var(--pal-neutral-120,#2f2f3b);
+  --border-control: var(--dual-neutral-40-120,#343441);
+  --border-strong: var(--dual-neutral-40-110,#3a3a48);
+  --border-hairline: var(--dual-neutral-30-140,#26262f);
+  --rule: var(--pal-neutral-130,#2a2a34);
   --ink: #ececf3;
-  --ink-2: #c4c5d4;
-  --ink-3: #a8aabb;
+  --ink-2: var(--dual-neutral-70-40,#c4c5d4);
+  --ink-3: var(--dual-neutral-70-50,#a8aabb);
   --strong: #ffffff;
-  --dash-text-muted: #8e90a6;
-  --muted-2: #6a6c80;
-  --placeholder: #8a8ca2;
+  --dash-text-muted: var(--pal-neutral-60,#8e90a6);
+  --muted-2: var(--pal-neutral-80,#6a6c80);
+  --placeholder: var(--pal-neutral-60,#8a8ca2);
 
   --dash-primary-button-bg: #e3e8f2;
   --cfg-title: var(--ink);
@@ -270,9 +270,9 @@
   --cfg-sub: var(--dash-text-muted);
   --dash-primary-button-hover-bg: #cad3e2;
   --dash-primary-button-text: #07101f;
-  --seg-track: #25252f;
-  --label: #8e90a6;
-  --tile-border: #34343f;
+  --seg-track: var(--pal-neutral-140,#25252f);
+  --label: var(--pal-neutral-60,#8e90a6);
+  --tile-border: var(--dual-neutral-40-120,#34343f);
   --grp-head: #232a38;
 
   --sh-sm: 0 1px 2px rgba(0,0,0,.4);
@@ -281,8 +281,8 @@
   --sh-pop: 0 8px 28px rgba(0,0,0,.6);
 }
 .dash-root[data-theme="dark"] .badge-pre { color: #fff; }
-.dash-root[data-theme="dark"] .toast { background: #2a2a38; }
-.dash-root[data-theme="dark"] .tt { background: #0e0e16; }
+.dash-root[data-theme="dark"] .toast { background: var(--pal-neutral-130,#2a2a38); }
+.dash-root[data-theme="dark"] .tt { background: var(--pal-neutral-160,#0e0e16); }
 
 .dash-root, .dash-root * { box-sizing: border-box; }
 /* §2: 13px is the workhorse — body text, table cells, buttons, inputs, field values.
@@ -422,7 +422,7 @@
 .dash-root .modal { background: var(--surface); border-radius: var(--r-lg); box-shadow: var(--sh-lg); width: 100%; max-height: 90vh; display: flex; flex-direction: column; overflow: hidden; }
 
 /* §12 Tooltip — near-black surface. `--primary` in the guide's tooltip section means its
-   own `--primary` design token (#030213), not the brand blue. */
+   own `--primary` design token (var(--pal-neutral-160,#030213)), not the brand blue. */
 /* THE tooltip. One surface for the whole product: #030213 and 12px/8px padding, what the
    ticket detail pages render. Everything that used to roll its own — the tile library row
    tip, the module rail tip, the undo/redo tips — now wears this class.
@@ -434,12 +434,12 @@
 .dash-root [data-itip] { position: relative; }
 .dash-root [data-itip]::after {
   content: attr(data-itip); position: absolute; top: calc(100% + 6px); right: 0; z-index: 90;
-  white-space: nowrap; background: #030213; color: #fff; font-size: 12px; font-weight: 400; line-height: 1.4;
+  white-space: nowrap; background: var(--pal-neutral-160,#030213); color: #fff; font-size: 12px; font-weight: 400; line-height: 1.4;
   padding: 5px 9px; border-radius: var(--r); box-shadow: var(--sh-pop); pointer-events: none;
   opacity: 0; visibility: hidden;
 }
 .dash-root [data-itip]:hover::after, .dash-root [data-itip]:focus-visible::after { opacity: 1; visibility: visible; }
-.dash-root .tt { position: absolute; z-index: 80; background: #030213; color:#fff; font-size:12px; font-weight:400; padding:8px 12px; border-radius:var(--r); box-shadow: var(--sh-pop); max-width: 280px; line-height:1.45; text-wrap: wrap; }
+.dash-root .tt { position: absolute; z-index: 80; background: var(--pal-neutral-160,#030213); color:#fff; font-size:12px; font-weight:400; padding:8px 12px; border-radius:var(--r); box-shadow: var(--sh-pop); max-width: 280px; line-height:1.45; text-wrap: wrap; }
 .dash-root .tt-stack { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
 
 /* A TAG inside a tooltip — Predefined, Default, User-defined.
@@ -447,14 +447,14 @@
    badge from a control, and a pill on a dark surface read as something clickable. 4px per
    the brief; 2/8 padding and 11px/500 are the detail page badge dimensions. The tints are
    the product palette lifted for a dark ground — the light-background versions vanish
-   against #030213. */
+   against var(--pal-neutral-160,#030213). */
 .dash-root .tt-tag { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: var(--r);
   font-size: 11px; font-weight: 500; letter-spacing: .2px;
   background: rgba(255,255,255,.14); color: #fff; border: none; }
-.dash-root .tt-tag.predefined { background: rgba(139,92,246,.28); color: #ded3ff; }
-.dash-root .tt-tag.user       { background: rgba(76,177,254,.24); color: #cfe8ff; }
-.dash-root .tt-tag.shared     { background: rgba(34,197,94,.24);  color: #bbf7d0; }
-.dash-root .tt-tag.def        { background: rgba(76,177,254,.24); color: #cfe8ff; }
+.dash-root .tt-tag.predefined { background: rgba(139,92,246,.28); color: var(--dual-purple-80-20,#ded3ff); }
+.dash-root .tt-tag.user       { background: rgba(76,177,254,.24); color: var(--dual-cyan-80-20,#cfe8ff); }
+.dash-root .tt-tag.shared     { background: rgba(34,197,94,.24);  color: var(--dual-teal-80-30,#bbf7d0); }
+.dash-root .tt-tag.def        { background: rgba(76,177,254,.24); color: var(--dual-cyan-80-20,#cfe8ff); }
 
 /* The rest of a tooltip’s insides, in ONE place. These used to exist three times over
    under three names — .tt-desc / .dinfo-desc / .lib-tip-desc for the same paragraph,
@@ -466,7 +466,7 @@
 .dash-root .tt-acc { display: flex; flex-direction: column; gap: 3px; width: 100%; padding-top: 8px; border-top: 1px solid rgba(255,255,255,.16); }
 .dash-root .tt-acc-h { display: flex; align-items: center; gap: 6px; font-weight: 600; color: #fff; }
 .dash-root .tt-acc-row { color: rgba(255,255,255,.82); line-height: 1.45; }
-.dash-root .tt b { color:#cfc6ff; }
+.dash-root .tt b { color:var(--dual-purple-80-30,#cfc6ff); }
 
 /* utility */
 .dash-root .row { display: flex; align-items: center; }

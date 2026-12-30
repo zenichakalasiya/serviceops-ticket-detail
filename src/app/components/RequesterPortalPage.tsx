@@ -19,7 +19,7 @@ export function RequesterPortalPage({ onBack }: { onBack: () => void }) {
       <SupportPortalPreview accent={ACCENT} />
       <button
         onClick={onBack}
-        className="fixed bottom-5 left-5 z-50 inline-flex h-9 items-center gap-2 rounded bg-[#3D8BD0] px-4 text-[13px] font-medium text-white shadow-[0_6px_18px_rgba(16,24,40,0.18)] transition-colors hover:bg-[#2F7AB8]"
+        className="fixed bottom-5 left-5 z-50 inline-flex h-9 items-center gap-2 rounded bg-[#3D8BD0] px-4 text-[13px] font-medium text-white shadow-[0_6px_18px_rgba(16,24,40,0.18)] transition-colors hover:bg-[color:var(--pal-cyan-60,#2F7AB8)]"
       >
         <ArrowLeftRight size={15} /> Switch to Technician Portal
       </button>

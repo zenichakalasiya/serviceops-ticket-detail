@@ -164,7 +164,7 @@ export function PortalDetailsFields({ value, onChange, stacked }: {
             role="switch"
             aria-checked={value.ssoOnly}
             onClick={() => set('ssoOnly', !value.ssoOnly)}
-            className={`relative mt-1 inline-flex h-[18px] w-[34px] items-center rounded-full transition-colors ${value.ssoOnly ? 'bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)]' : 'bg-[color:var(--border-color-hover,#CBD5E1)]'}`}
+            className={`relative mt-1 inline-flex h-[18px] w-[34px] items-center rounded-full transition-colors ${value.ssoOnly ? 'bg-[color:var(--switch-on,var(--primary-button-bg,#3D8BD0))] [--on-fill:var(--primary-button-text,#fff)]' : 'bg-[color:var(--border-color-hover,#CBD5E1)]'}`}
           >
             <span className={`inline-block size-[14px] rounded-full bg-[color:var(--page-background-color,#fff)] transition-transform ${value.ssoOnly ? 'translate-x-[18px]' : 'translate-x-[2px]'}`} />
           </button>
@@ -369,12 +369,12 @@ function TemplateCard({ art, name, meta, badge, industries = [], note, onDelete,
             label that never varies is not information, it is a word you learn to stop reading — and
             with the filter above the grid now asking about INDUSTRY, a category stamped on the
             picture answers a question nobody is being asked. The value is still on the record. */}
-        <div className="absolute inset-0 flex items-center justify-center gap-2 bg-[color:var(--tooltip-background-color,#0F172A)]/[0.12] opacity-0 transition-opacity duration-150 group-hover/tpl:opacity-100 group-focus-within/tpl:opacity-100">
+        <div data-tpl-hover="" className="absolute inset-0 flex items-center justify-center gap-2 bg-[color:var(--tooltip-background-color,#0F172A)]/[0.12] opacity-0 transition-opacity duration-150 group-hover/tpl:opacity-100 group-focus-within/tpl:opacity-100">
           <button
             onClick={onPreview}
             className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-3.5 text-[13px] font-medium text-[color:var(--page-text-color,#1E293B)] transition-colors hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)]"
           ><Eye size={15} /> Preview</button>
-          <button
+          <button data-tpl-use=""
             onClick={onUse}
             className="inline-flex h-9 items-center rounded-lg bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] px-3.5 text-[13px] font-medium text-[color:var(--on-fill,#fff)] transition-colors hover:bg-[color:var(--primary-button-hover-bg,#2F77B8)] hover:[--on-fill:var(--primary-button-text,#fff)]"
           >Use template</button>

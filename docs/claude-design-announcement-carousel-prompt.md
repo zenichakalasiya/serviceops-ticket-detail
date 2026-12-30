@@ -1,3 +1,4 @@
+
 # Prompt — Announcement carousel behaviour + responsiveness (for Claude Design)
 
 Paste everything below the line into Claude Design on the Support Portal Layout System canvas.

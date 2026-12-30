@@ -24,7 +24,7 @@ import type { Patch } from './PatchesListPage';
 /* Local copies of the plan palettes/format — a runtime import back into
    ProjectPlanningTab would be circular. */
 const DEP_STATUS_DOT: Record<string, string> = { Open: 'var(--blue-40,#3D8BD0)', 'In Progress': 'var(--blue-65,#6366F1)', Pending: 'var(--orange-50,#fb923c)', Closed: 'var(--green-60,#22A06B)' };
-const DEP_PRIORITY_DOT: Record<string, string> = { Low: 'var(--green-50,#22C55E)', Medium: 'var(--yellow-60,#F59E0B)', High: 'var(--orange-65,#F97316)', Urgent: 'var(--red-60,#DC2626)' };
+const DEP_PRIORITY_DOT: Record<string, string> = { Low: 'var(--lvl-1,var(--green-50,#22C55E))', Medium: 'var(--lvl-2,var(--yellow-60,#F59E0B))', High: 'var(--lvl-3,var(--orange-65,#F97316))', Urgent: 'var(--lvl-4,var(--red-60,#DC2626))' };
 const depFmtD = (d: Date) => d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
 const DEP_AVATAR_COLORS = ['var(--detail-accent,#3D8BD0)', 'var(--purple-70,#7C3AED)', 'var(--cyan-50,#0EA5E9)', 'var(--green-60,#16A34A)', 'var(--orange-50,#D97706)', 'var(--red-60,#DC2626)', 'var(--teal-70,#0D9488)'];
 const depAvatarColor = (name: string) => DEP_AVATAR_COLORS[[...name].reduce((a, c) => a + c.charCodeAt(0), 0) % DEP_AVATAR_COLORS.length];
@@ -489,8 +489,8 @@ export function DepGraphModal({
           }
         : {
             ...e,
-            style: { stroke: '#D9E1EA', strokeWidth: 1.5 },
-            markerEnd: { type: MarkerType.ArrowClosed, color: '#D9E1EA', width: 16, height: 16 },
+            style: { stroke: 'var(--pal-indigo-20,#D9E1EA)', strokeWidth: 1.5 },
+            markerEnd: { type: MarkerType.ArrowClosed, color: 'var(--pal-indigo-20,#D9E1EA)', width: 16, height: 16 },
           },
     );
   }, [edges, litId]);
@@ -526,9 +526,9 @@ export function DepGraphModal({
                  non-selectable nodes get pointer-events:none — hover never fires. */
               onNodeClick={() => {}}
               proOptions={{ hideAttribution: true }}
-              style={{ background: 'var(--detail-surface,#FAFBFC)' }}
+              style={{ background: 'var(--canvas-bg,var(--detail-surface,#FAFBFC))' }}
             >
-              <Background variant={BackgroundVariant.Dots} gap={18} size={1} color="#E2E8F0" />
+              <Background variant={BackgroundVariant.Dots} gap={18} size={1} color="var(--canvas-dot,#E2E8F0)" />
             </ReactFlow>
             {/* Esc closes the hover card first, then the modal. */}
             <DepCanvasControls

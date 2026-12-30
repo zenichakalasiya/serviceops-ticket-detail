@@ -211,16 +211,17 @@ function Dropdown({ label, value, children, open, onToggle }: {
 }) {
   return (
     <div className="mb-3">
-      <p className="mb-1 text-[12px] text-[#7B8FA5]">{label}</p>
+      <p className="mb-1 text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">{label}</p>
       <div className="relative">
         <button
           onClick={onToggle}
-          className={`flex h-9 w-full items-center gap-2 rounded border bg-white px-2.5 text-left transition-colors ${
-            open ? 'border-[#3D8BD0] ring-1 ring-[#3D8BD0]' : 'border-[#d1d5db] hover:border-[#3D8BD0]'
+          data-field="" data-field-open={open ? '' : undefined}
+          className={`flex h-9 w-full items-center gap-2 rounded border bg-[color:var(--page-background-color,#fff)] px-2.5 text-left transition-colors ${
+            open ? 'border-[color:var(--detail-accent,#3D8BD0)] ring-1 ring-[color:var(--detail-accent,#3D8BD0)]' : 'border-[color:var(--field-border-color,#d1d5db)] hover:border-[color:var(--detail-accent,#3D8BD0)]'
           }`}
         >
-          <span className="min-w-0 flex-1 truncate text-[13px] text-[#364658]">{value}</span>
-          <ChevronDown size={14} className={`flex-shrink-0 text-[#9CA3AF] transition-transform ${open ? 'rotate-180' : ''}`} />
+          <span data-field-value="" className="min-w-0 flex-1 truncate text-[13px] text-[color:var(--detail-text,#364658)]">{value}</span>
+          <ChevronDown size={14} className={`flex-shrink-0 text-[color:var(--detail-text-faint,#9CA3AF)] transition-transform ${open ? 'rotate-180' : ''}`} />
         </button>
         {open && (
           <>
@@ -230,7 +231,7 @@ function Dropdown({ label, value, children, open, onToggle }: {
             {/* ⚠️ As tall as the panel allows. At 330px the list showed two and a half cards, so
                 comparing eight styles meant scrolling a window smaller than the thing being
                 compared — and the card you were judging against had already scrolled away. */}
-            <div className="absolute left-0 right-0 top-[calc(100%+4px)] z-[71] max-h-[calc(100vh-220px)] overflow-y-auto rounded-lg border border-[#E5E7EB] bg-white p-2 shadow-[0_12px_24px_-6px_rgba(16,24,40,0.18)]">
+            <div data-popup="" className="absolute left-0 right-0 top-[calc(100%+4px)] z-[71] max-h-[calc(100vh-220px)] overflow-y-auto rounded-lg border border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--dropdown-background,#fff)] p-2 shadow-[0_12px_24px_-6px_rgba(16,24,40,0.18)]">
               {children}
             </div>
           </>
@@ -262,8 +263,8 @@ function RowName({ label, dot, on }: { label: string; dot?: string; on: boolean 
   return (
     <span className="flex max-w-[45%] flex-shrink-0 items-center gap-1 pt-0.5">
       {dot && <span className="size-1.5 flex-shrink-0 rounded-full" style={{ background: dot }} />}
-      <span className="truncate text-[10.5px] font-medium leading-4 text-[#64748B]">{label}</span>
-      {on && <Check size={11} className="flex-shrink-0 text-[#3D8BD0]" />}
+      <span className="truncate text-[10.5px] font-medium leading-4 text-[color:var(--detail-text-secondary,#64748B)]">{label}</span>
+      {on && <Check size={11} data-row-tick="" className="flex-shrink-0 text-[color:var(--detail-accent,#3D8BD0)]" />}
     </span>
   );
 }
@@ -273,10 +274,10 @@ function ThemeRow({ name, packId, accent, on, onClick }: {
 }) {
   const f = FONT_PACKS.find((x) => x.id === packId)!;
   return (
-    <button onClick={onClick} className={ROW} style={{ background: `${accent}${on ? '33' : '14'}` }}>
+    <button onClick={onClick} data-theme-row={on ? 'on' : ''} className={ROW} style={{ background: `${accent}${on ? '33' : '14'}`, ['--row-accent' as string]: accent }}>
       <span className="min-w-0 flex-1">
-        <span style={{ fontFamily: f.heading }} className="block truncate text-[13px] font-bold leading-tight text-[#0F172A]">Heading</span>
-        <span style={{ fontFamily: f.body }} className="mt-0.5 block truncate text-[11px] leading-tight text-[#64748B]">Paragraph text</span>
+        <span style={{ fontFamily: f.heading }} className="block truncate text-[13px] font-bold leading-tight text-[color:var(--detail-text,#0F172A)]">Heading</span>
+        <span style={{ fontFamily: f.body }} className="mt-0.5 block truncate text-[11px] leading-tight text-[color:var(--detail-text-secondary,#64748B)]">Paragraph text</span>
       </span>
       <RowName label={name} dot={accent} on={on} />
     </button>
@@ -288,10 +289,10 @@ function FontRow({ face, on, onClick }: {
   face: { name: string; css: string; note: string }; on: boolean; onClick: () => void;
 }) {
   return (
-    <button onClick={onClick} className={`${ROW} ${on ? 'bg-[#EBF5FF]' : 'bg-[#F5F7FA] hover:bg-[#EEF2F6]'}`}>
+    <button onClick={onClick} data-font-row={on ? 'on' : ''} className={`${ROW} ${on ? 'bg-[color:var(--detail-segment-active-bg,#EBF5FF)]' : 'bg-[color:var(--detail-surface,#F5F7FA)] hover:bg-[color:var(--dropdown-hover-background,#EEF2F6)]'}`}>
       <span className="min-w-0 flex-1">
-        <span style={{ fontFamily: face.css }} className="block truncate text-[14px] font-semibold leading-tight text-[#0F172A]">Heading</span>
-        <span style={{ fontFamily: face.css }} className="mt-0.5 block truncate text-[11px] leading-tight text-[#64748B]">{face.note}</span>
+        <span style={{ fontFamily: face.css }} className="block truncate text-[14px] font-semibold leading-tight text-[color:var(--detail-text,#0F172A)]">Heading</span>
+        <span style={{ fontFamily: face.css }} className="mt-0.5 block truncate text-[11px] leading-tight text-[color:var(--detail-text-secondary,#64748B)]">{face.note}</span>
       </span>
       <RowName label={face.name} on={on} />
     </button>
@@ -326,8 +327,8 @@ export function ThemeModeToggle({ mode, onChange }: { mode: 'light' | 'dark'; on
           aria-pressed={mode === m}
           className={`flex h-7 w-9 items-center justify-center rounded transition-colors ${
             mode === m
-              ? 'bg-[#3D8BD0] text-white shadow-[0_1px_2px_rgba(16,24,40,0.10)]'
-              : 'text-[#7B8FA5] hover:text-[#364658]'
+              ? 'bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] text-[color:var(--on-fill,#fff)] shadow-[0_1px_2px_rgba(16,24,40,0.10)]'
+              : 'text-[color:var(--detail-text-muted,#7B8FA5)] hover:text-[#364658]'
           }`}
         ><Ic size={16} /></button>
       ))}
@@ -457,7 +458,7 @@ export function PortalThemePanel({ theme, onChange }: { theme: PortalTheme; onCh
 
       {/* ── Colours ── */}
       <div className="mt-5 flex items-center gap-2">
-        <span className="text-[11px] font-semibold uppercase tracking-wider text-[#7B8FA5]">Colours</span>
+        <span className="text-[11px] font-semibold uppercase tracking-wider text-[color:var(--detail-text-muted,#7B8FA5)]">Colours</span>
       </div>
 
       {/* ⚠️ mt-3.5, not mt-2. The tabs sat almost on the heading, so the two read as one control and
@@ -469,7 +470,7 @@ export function PortalThemePanel({ theme, onChange }: { theme: PortalTheme; onCh
             aria-pressed={tab === t}
             onClick={() => setTab(t)}
             className={`flex-1 rounded py-1 text-[12px] font-medium capitalize transition-colors ${
-              tab === t ? 'bg-white text-[#364658] shadow-[0_1px_2px_rgba(16,24,40,0.06)]' : 'text-[#7B8FA5] hover:text-[#364658]'
+              tab === t ? 'bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text,#364658)] shadow-[0_1px_2px_rgba(16,24,40,0.06)]' : 'text-[color:var(--detail-text-muted,#7B8FA5)] hover:text-[#364658]'
             }`}
           >{t}</button>
         ))}
@@ -484,8 +485,8 @@ export function PortalThemePanel({ theme, onChange }: { theme: PortalTheme; onCh
         {swatches[tab].map((sw) => (
           /* ⚠️ A name and a circle, no hex. The value is what the picker is for; printing it beside
              every row turns a palette into a spreadsheet, and nobody recognises a colour by its code. */
-          <div key={sw.key} className="flex items-center gap-3 border-b border-dashed border-[#E5E7EB] py-2 last:border-b-0">
-            <span className="flex-1 truncate text-[13px] text-[#364658]">{sw.label}</span>
+          <div key={sw.key} className="flex items-center gap-3 border-b border-dashed border-[color:var(--detail-border,#E5E7EB)] py-2 last:border-b-0">
+            <span className="flex-1 truncate text-[13px] text-[color:var(--detail-text,#364658)]">{sw.label}</span>
             <ColorDot
               value={colorOf(theme, sw)}
               onChange={(v) => setCustom(sw.key, v)}
@@ -508,8 +509,8 @@ export function PortalThemePanel({ theme, onChange }: { theme: PortalTheme; onCh
           is the heading", and the one you were not looking at won. Heading and body text belong to
           the palette; the page's own backdrop is the one of the three that is genuinely a decision
           about THIS page, so it is what stays, and it gets a picture as well as a colour. */}
-      <p className="mt-6 text-[11px] font-semibold uppercase tracking-wider text-[#7B8FA5]">Home page background</p>
-      <p className="mt-1.5 text-[11px] leading-[1.5] text-[#9CA3AF]">
+      <p className="mt-6 text-[11px] font-semibold uppercase tracking-wider text-[color:var(--detail-text-muted,#7B8FA5)]">Home page background</p>
+      <p className="mt-1.5 text-[11px] leading-[1.5] text-[color:var(--detail-text-faint,#9CA3AF)]">
         A colour or an image behind the whole page.
       </p>
       <div className="mt-2.5">
@@ -521,7 +522,7 @@ export function PortalThemePanel({ theme, onChange }: { theme: PortalTheme; onCh
       </div>
       {String(theme.custom?.pageBgKind ?? 'color') === 'color' ? (
         <div className="mt-2 flex items-center gap-3 py-2">
-          <span className="flex-1 truncate text-[13px] text-[#364658]">Page background</span>
+          <span className="flex-1 truncate text-[13px] text-[color:var(--detail-text,#364658)]">Page background</span>
           {/* The colour DOES carry a light/dark pair, so it keeps the mode tabs every other swatch
               in this panel has — the page's backdrop is the one most worth checking in both. */}
           {(() => {

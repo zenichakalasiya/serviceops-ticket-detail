@@ -1,4 +1,6 @@
 import { Plus, Link2, X, ChevronDown, Search, MoreVertical, Filter, Check } from 'lucide-react';
+import { switchBtn, switchCount } from './switcherLook';
+import { StatusPill, PriorityBars, statusTone, TECH_AVATAR, levelColor, levelOf } from './columnLooks';
 import { useState, useRef, useEffect } from 'react';
 
 interface Relation {
@@ -334,10 +336,10 @@ export function RelationsTabContent({ ticketId, externalRelations = [], initialT
                   key={type}
                   // Sub-tab behaviour: selecting switches, it never deselects to an empty state.
                   onClick={() => setTypeFilter(type)}
-                  className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded border text-[13px] font-medium transition-colors ${typeFilter === type ? 'bg-[color:var(--detail-pill-bg,#EBF5FF)] border-[color:var(--detail-accent,#3D8BD0)] text-[color:var(--detail-accent,#3D8BD0)]' : 'bg-[color:var(--page-background-color,#fff)] border-[color:var(--default-button-border,#DFE5ED)] text-[color:var(--default-button-text,#364658)] hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)] hover:border-[color:var(--detail-accent,#3D8BD0)]'}`}
+                  data-switch="" aria-pressed={typeFilter === type} className={switchBtn(typeFilter === type)}
                 >
                   {type}
-                  <span className={`inline-flex items-center justify-center min-w-[18px] h-[18px] px-1 rounded-full text-[11px] font-semibold ${typeFilter === type ? 'bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] text-[color:var(--on-fill,#fff)]' : 'bg-[color:var(--detail-segment-active-bg,#EEF2F6)] text-[color:var(--detail-text-secondary,#64748B)]'}`}>
+                  <span className={switchCount(typeFilter === type)}>
                     {typeCounts[type]}
                   </span>
                 </button>
@@ -350,7 +352,7 @@ export function RelationsTabContent({ ticketId, externalRelations = [], initialT
                 className="inline-flex items-center gap-1 px-2.5 py-1.5 bg-[color:var(--page-background-color,#fff)] border border-[color:var(--default-button-border,#DFE5ED)] text-[color:var(--default-button-text,#364658)] text-[13px] font-medium rounded hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)] hover:border-[color:var(--detail-accent,#3D8BD0)] transition-colors whitespace-nowrap"
               >
                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
-                  <path d="M10.8619 1.52925C11.1223 1.2689 11.5444 1.2689 11.8047 1.52925L14.4714 4.19591C14.7318 4.45626 14.7318 4.87837 14.4714 5.13872L5.80474 13.8054C5.67971 13.9304 5.51014 14.0007 5.33333 14.0007H2.66667C2.29848 14.0007 2 13.7022 2 13.334V10.6673C2 10.4905 2.07024 10.3209 2.19526 10.1959L8.86179 3.52939L10.8619 1.52925ZM9.33333 4.94346L3.33333 10.9435V12.6673H5.05719L11.0572 6.66732L9.33333 4.94346ZM12 5.72451L13.0572 4.66732L11.3333 2.94346L10.2761 4.00065L12 5.72451Z" fill="#7B8FA5"/>
+                  <path d="M10.8619 1.52925C11.1223 1.2689 11.5444 1.2689 11.8047 1.52925L14.4714 4.19591C14.7318 4.45626 14.7318 4.87837 14.4714 5.13872L5.80474 13.8054C5.67971 13.9304 5.51014 14.0007 5.33333 14.0007H2.66667C2.29848 14.0007 2 13.7022 2 13.334V10.6673C2 10.4905 2.07024 10.3209 2.19526 10.1959L8.86179 3.52939L10.8619 1.52925ZM9.33333 4.94346L3.33333 10.9435V12.6673H5.05719L11.0572 6.66732L9.33333 4.94346ZM12 5.72451L13.0572 4.66732L11.3333 2.94346L10.2761 4.00065L12 5.72451Z" fill="var(--neutral-60,#7B8FA5)"/>
                 </svg>
                 Create And Relate
               </button>
@@ -480,7 +482,7 @@ export function RelationsTabContent({ ticketId, externalRelations = [], initialT
                 className="inline-flex items-center gap-1 px-2.5 py-1.5 bg-[color:var(--page-background-color,#fff)] border border-[color:var(--default-button-border,#DFE5ED)] text-[color:var(--default-button-text,#364658)] text-[13px] font-medium rounded hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)] hover:border-[color:var(--detail-accent,#3D8BD0)] transition-colors whitespace-nowrap"
               >
                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
-                  <path d="M10.8619 1.52925C11.1223 1.2689 11.5444 1.2689 11.8047 1.52925L14.4714 4.19591C14.7318 4.45626 14.7318 4.87837 14.4714 5.13872L5.80474 13.8054C5.67971 13.9304 5.51014 14.0007 5.33333 14.0007H2.66667C2.29848 14.0007 2 13.7022 2 13.334V10.6673C2 10.4905 2.07024 10.3209 2.19526 10.1959L8.86179 3.52939L10.8619 1.52925ZM9.33333 4.94346L3.33333 10.9435V12.6673H5.05719L11.0572 6.66732L9.33333 4.94346ZM12 5.72451L13.0572 4.66732L11.3333 2.94346L10.2761 4.00065L12 5.72451Z" fill="#7B8FA5"/>
+                  <path d="M10.8619 1.52925C11.1223 1.2689 11.5444 1.2689 11.8047 1.52925L14.4714 4.19591C14.7318 4.45626 14.7318 4.87837 14.4714 5.13872L5.80474 13.8054C5.67971 13.9304 5.51014 14.0007 5.33333 14.0007H2.66667C2.29848 14.0007 2 13.7022 2 13.334V10.6673C2 10.4905 2.07024 10.3209 2.19526 10.1959L8.86179 3.52939L10.8619 1.52925ZM9.33333 4.94346L3.33333 10.9435V12.6673H5.05719L11.0572 6.66732L9.33333 4.94346ZM12 5.72451L13.0572 4.66732L11.3333 2.94346L10.2761 4.00065L12 5.72451Z" fill="var(--neutral-60,#7B8FA5)"/>
                 </svg>
                 Create And Relate
               </button>
@@ -519,7 +521,7 @@ export function RelationsTabContent({ ticketId, externalRelations = [], initialT
           {relations.filter((relation) => !typeFilter || relation.type === typeFilter).map((relation) => (
             <div
               key={relation.id}
-              className="p-3 bg-[color:var(--page-background-color,#fff)] border border-[color:var(--detail-border,#E5E7EB)] rounded-lg hover:border-[color:var(--detail-accent,#3D8BD0)] transition-colors group"
+              data-relation-card="" className="p-3 bg-[color:var(--page-background-color,#fff)] border border-[color:var(--detail-border,#E5E7EB)] rounded-lg hover:border-[color:var(--detail-accent,#3D8BD0)] transition-colors group"
             >
               <div className="space-y-2">
                 {/* First Row: ID & Name (left) and Delete Icon (right) */}
@@ -553,7 +555,7 @@ export function RelationsTabContent({ ticketId, externalRelations = [], initialT
                   <div className="flex items-center gap-1.5 min-w-0">
                     <span className="text-[color:var(--detail-text-muted,#7B8FA5)] font-medium text-[12px] flex-shrink-0">Assignee:</span>
                     <div className="flex items-center gap-1.5 min-w-0">
-                      <div className="flex-shrink-0 w-[18px] h-[18px] rounded bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] flex items-center justify-center text-[color:var(--on-fill,#fff)] text-[8px] font-medium">
+                      <div style={TECH_AVATAR} className="flex-shrink-0 w-[18px] h-[18px] rounded flex items-center justify-center text-[8px] font-medium">
                         {relation.assignedTo.name.split(' ').map(n => n[0]).join('')}
                       </div>
                       <span className="text-[13px] font-medium text-[color:var(--detail-text,#364658)] truncate">
@@ -565,19 +567,13 @@ export function RelationsTabContent({ ticketId, externalRelations = [], initialT
                   {/* Status */}
                   <div className="flex items-center gap-1.5">
                     <span className="text-[color:var(--detail-text-muted,#7B8FA5)] font-medium text-[12px] flex-shrink-0">Status:</span>
-                    <span className="inline-flex items-center gap-1.5 text-[13px] font-medium text-[color:var(--detail-text,#364658)]">
-                      <span className={`size-2 rounded-full ${getStatusDotColor(relation.status)}`}></span>
-                      {relation.status}
-                    </span>
+                    <StatusPill label={relation.status} color={statusTone(relation.status)} />
                   </div>
 
                   {/* Priority */}
                   <div className="flex items-center gap-1.5">
                     <span className="text-[color:var(--detail-text-muted,#7B8FA5)] font-medium text-[12px] flex-shrink-0">Priority:</span>
-                    <span className="inline-flex items-center gap-1.5 text-[13px] font-medium text-[color:var(--detail-text,#364658)]">
-                      <span className={`size-2 rounded-full ${getPriorityDotColor(relation.priority)}`}></span>
-                      {relation.priority}
-                    </span>
+                    <PriorityBars label={relation.priority} color={levelColor(levelOf(relation.priority))} />
                   </div>
                 </div>
               </div>

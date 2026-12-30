@@ -1,4 +1,87 @@
-# Handoff — 2026-12-16 12:32
+# Handoff — 2026-12-28 (later)
+
+## BOM Compare versions, later 28 Dec 2026
+- Live: CVE popup full length; popup tab rule (3+ inline, 2 pills; saved as a global rule in the Work Journal); CVEs tab groups all four kinds, folding, 5 rows + Show all, tinted icon tiles, chevron right, first column under the group name; Updated orange.
+- Demo CVE IDs on rows in every group (`withDemoCves`, BomCompare) and 24 IDs on zlib 1.2.11 (`DEMO_CVES`, BomCompareList).
+- Next: Zeni pastes the 72 review rows into the Excel (Ctrl+V on A2); write today's Work Journal entry.
+
+
+## BOM session (26–28 Dec 2026) — read CLAUDE.md › "BOM, 26–28 Dec 2026" bullet in the BOM section
+
+### What we worked on
+BOM polish published one change at a time, plus the dev-vs-design review points written up for the team's Excel sheet.
+
+### Completed (all live on main, BOM-only commits)
+- Overview widgets: dashboard widget card, outlined rows (8px radius), KPI left-aligned, 8px number→line gap, soft hover shadow;
+  V1 | V2 switch removed, V1 final.
+- Compare versions drawer: rows → columns, no chevrons, CVE ID 3rd; one ID + "+N" chip, tooltip lists 15, "+N more" expands
+  in place, "Show less" folds (demo zlib 1.2.11, 24 IDs); filter popup rows inset + rounded, 8px under tabs.
+- "Compare versions" button in the primary colour. Applications CVEs column = coloured total only. AI CVEs = count on a
+  severity tile. Component Vulnerabilities tab: one-line description + instant tooltip, Yes green / No red, no model-file advice.
+- BOM listings: quick filters before Filters; BOM Status icon = scan. Admin: same order, 50px rows (Scope/Scheduler stay 65px for
+  two-line cells), Audit summary tooltip, green schedule switch, product date dropdown.
+- Excel review: 72 rows prepared for "New Detail Page UI Changes.xlsx" › BOM UI review (Decide points left out; global points
+  #1–#16 first; column points updated to the 23 Dec prototype). Screenshots live at /review/bom/.
+
+### In progress
+- The 72 rows are NOT in the Excel yet: Excel Online blocked tool-driven paste and typing. Zeni pastes them herself (Ctrl+V on A2),
+  or uses the Copy page in the session scratchpad (bom-review-rows.html; lost on reboot — rebuild from the review artifact).
+
+### Next steps
+- Check the Excel after Zeni pastes (links open the images, column G untouched).
+- Open questions still waiting: Vulnerabilities list scope (SBOM only?), AI detail Announced date, BOM reference re-sync.
+
+### Decisions made
+- Overview V1 final (Zeni). "+N more" expands the popup, popup IDs are plain text (Zeni). Inset filter rows only in BOM (scope).
+
+### Gotchas & notes
+- Publish BOM-only through a git worktree from origin/main (tree holds other sessions' work); delete the node_modules junction
+  before `git worktree remove`.
+- Radix tooltips render their content twice (visible + hidden copy) — counts in tests read double.
+
+
+## BOM session (23 Dec 2026) — read CLAUDE.md › "BOM rebuilt per application" and the "BOM KPI cards + column order" bullet
+
+### What we worked on
+BOM polish for dev/PMG: theme behaviour, the locked KPI & column decision (`BOM-KPI-and-Columns-Decision.md` in Zeni's Downloads),
+licence group colours, and the dev-vs-design review page.
+
+### Completed
+- **BOM follows the chosen colour theme** (live in b2c8f86): Black Final shows Black Final like every module; Theme Final shows the
+  approved palette. On the LIVE site Theme Final applies to BOM pages only (`applyPalette`: theme-final && !bom → black-final); the
+  profile menu has the Theme Final option. Locally Theme Final still colours every page for review.
+- **KPI & column decision applied** on Dashboard, Applications, App Overview, SBOM / AI BOM drawers, Software Components,
+  Vulnerabilities, AI Components and the AI component detail. Shared facts in `bom/bomKpis.ts`; numbers match across pages.
+- **Licence group pills** (5 groups: strong copyleft red, weak copyleft amber, commercial purple, unknown grey, permissive green) on the
+  Software list, SBOM drawer, component detail, Compare list; Overview Licences card shows all five groups. `--lic-*` vars in theme.css.
+  Dummy licences put on 8 components in `bomEngine.ts` so every colour shows (commons-text GPL-3.0, jackson-databind AGPL-3.0,
+  spring-core EPL-2.0, urllib3 MPL-2.0, lodash Commercial, axios Proprietary, react / golang.org/x/crypto NOASSERTION).
+- **Dashboard widget title band** back on Black Final (Dashboard module + BOM Dashboard): #F6F9FC Light, #0B1627 Dark (theme.css foot).
+- **Current version card**: no background fill (outline + filled circle mark it). R3 rail final, dividers, centred actions.
+- Review page (public): https://claude.ai/artifact/CKMyQJ6QtwPWGNF4T99SCa — dev build vs our prototype.
+
+### In progress
+Nothing mid-flight.
+
+### Next steps
+- Open questions to Zeni: should Vulnerabilities list only SBOM CVEs (today 38 incl. AI-component CVEs)? Show a sample "Announced date"
+  on the AI detail, or leave it out (no data)?
+- Reference re-sync: the BOM source link was updated (QBOM / Crypto & Quantum Assets page) — waiting on Zeni.
+
+### Decisions made
+- Zeni: hide only the sidebar "Crypto & Quantum Assets" item (CBOM tab + Certificate lifecycle widget stay); keep CI after Endpoint;
+  keep product capital grid headers; permissive licences green; Overview uses the 5 groups; Licence risk counts strong + weak copyleft.
+- "BSD-3-Clause OR GPL-2.0" is grouped Permissive (OR lets you pick BSD).
+
+### Gotchas
+- Publish BOM from a git worktree with only BOM files (the tree holds other sessions' work). Delete the node_modules junction BEFORE
+  `git worktree remove`.
+- `gh run list` needs `--repo zenichakalasiya/serviceops-ticket-detail`.
+
+---
+
+## Compliance session heading below was written 2026-12-16 12:32
+
 
 ## Compliance session (16 Dec 2026) — read CLAUDE.md › "PMG Compliance pass (16 Dec 2026)"
 

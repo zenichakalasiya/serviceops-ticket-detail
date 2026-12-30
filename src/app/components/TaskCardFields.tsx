@@ -1,4 +1,6 @@
+import { MarqueeText } from './MarqueeText';
 import { Calendar, User, ChevronDown, Search, Check, Tag, Users } from 'lucide-react';
+import { StatusPill, PriorityBars, statusTone, TECH_AVATAR } from './columnLooks';
 import { DateField } from './DateField';
 import { useState, useRef, useEffect } from 'react';
 
@@ -47,14 +49,14 @@ export function TaskCardFields({ task, statusColors, priorityColors, onUpdateTas
     { label: 'Pending', color: 'var(--yellow-60,#F59E0B)' },
     { label: 'Rejected', color: 'var(--red-60,#EF4444)' },
     { label: 'Resolved', color: 'var(--green-50,#10B981)' },
-    { label: 'Closed', color: '#9CA3AF' },
+    { label: 'Closed', color: 'var(--neutral-50,#9CA3AF)' },
   ];
 
   const priorityOptions = [
-    { label: 'Low', color: 'var(--green-50,#10B981)' },
+    { label: 'Low', color: 'var(--lvl-1,var(--green-50,#10B981))' },
     { label: 'Normal', color: 'var(--detail-accent,#3D8BD0)' },
-    { label: 'High', color: 'var(--yellow-60,#F59E0B)' },
-    { label: 'Critical', color: 'var(--red-60,#EF4444)' },
+    { label: 'High', color: 'var(--lvl-3,var(--yellow-60,#F59E0B))' },
+    { label: 'Critical', color: 'var(--lvl-4,var(--red-60,#EF4444))' },
   ];
 
   const assigneeOptions = [
@@ -103,7 +105,7 @@ export function TaskCardFields({ task, statusColors, priorityColors, onUpdateTas
   return (
     <div>
       {/* Meta — fixed-width columns so fields align across cards; wraps to the next line on narrow screens */}
-      <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+      <div data-task-meta="" className="flex flex-wrap items-center gap-x-4 gap-y-2">
         {/* Status */}
         <div className="relative group/f w-[110px]" ref={statusRef}>
           <button
@@ -114,11 +116,7 @@ export function TaskCardFields({ task, statusColors, priorityColors, onUpdateTas
             title="Status"
             className="inline-flex items-center gap-1.5 -ml-1.5 px-1.5 py-0.5 rounded hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)] transition-colors"
           >
-            <div
-              className="w-2 h-2 rounded-full flex-shrink-0"
-              style={{ backgroundColor: statusOptions.find(opt => opt.label === task.status)?.color || 'var(--neutral-light,#7B8FA5)' }}
-            />
-            <span className="text-[13px] font-medium text-[color:var(--detail-text,#364658)]">{task.status}</span>
+            <StatusPill label={task.status} color={statusTone(task.status)} />
             <ChevronDown size={11} className="text-[color:var(--detail-text-faint,#9CA3AF)] opacity-0 group-hover/f:opacity-100 transition-opacity flex-shrink-0" />
           </button>
 
@@ -159,11 +157,7 @@ export function TaskCardFields({ task, statusColors, priorityColors, onUpdateTas
             title="Priority"
             className="inline-flex items-center gap-1.5 -ml-1.5 px-1.5 py-0.5 rounded hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)] transition-colors"
           >
-            <div
-              className="w-2 h-2 rounded-full flex-shrink-0"
-              style={{ backgroundColor: priorityColors[task.priority] || 'var(--neutral-light,#7B8FA5)' }}
-            />
-            <span className="text-[13px] font-medium text-[color:var(--detail-text,#364658)]">{task.priority}</span>
+            <PriorityBars label={task.priority} color={priorityColors[task.priority] || 'var(--neutral-light,#7B8FA5)'} />
             <ChevronDown size={11} className="text-[color:var(--detail-text-faint,#9CA3AF)] opacity-0 group-hover/f:opacity-100 transition-opacity flex-shrink-0" />
           </button>
 
@@ -198,7 +192,7 @@ export function TaskCardFields({ task, statusColors, priorityColors, onUpdateTas
             className="flex w-full items-center gap-1.5 -ml-1.5 px-1.5 py-0.5 rounded-md hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)] transition-colors"
           >
             <Tag size={13} className="text-[color:var(--detail-text-muted,#7B8FA5)] flex-shrink-0" />
-            <span className="text-[13px] font-medium text-[color:var(--detail-text,#364658)] truncate flex-1 text-left">{task.taskType || '—'}</span>
+            <span className="text-[13px] text-[color:var(--detail-text-secondary,#4A5568)] truncate flex-1 text-left">{task.taskType || '—'}</span>
             <ChevronDown size={11} className="text-[color:var(--detail-text-faint,#9CA3AF)] opacity-0 group-hover/f:opacity-100 transition-opacity flex-shrink-0" />
           </button>
           {showTaskTypeDropdown && (
@@ -226,7 +220,7 @@ export function TaskCardFields({ task, statusColors, priorityColors, onUpdateTas
             className="flex w-full items-center gap-1.5 -ml-1.5 px-1.5 py-0.5 rounded-md hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)] transition-colors"
           >
             <Users size={13} className="text-[color:var(--detail-text-muted,#7B8FA5)] flex-shrink-0" />
-            <span className={`text-[13px] font-medium truncate flex-1 text-left ${task.userGroup && task.userGroup !== 'Unassigned' ? 'text-[color:var(--detail-text,#364658)]' : 'text-[color:var(--detail-text-faint,#9CA3AF)]'}`}>{task.userGroup || 'Unassigned'}</span>
+            <span className={`text-[13px] truncate flex-1 text-left ${task.userGroup && task.userGroup !== 'Unassigned' ? 'text-[color:var(--detail-text-secondary,#4A5568)]' : 'text-[color:var(--detail-text-faint,#9CA3AF)]'}`}>{task.userGroup || 'Unassigned'}</span>
             <ChevronDown size={11} className="text-[color:var(--detail-text-faint,#9CA3AF)] opacity-0 group-hover/f:opacity-100 transition-opacity flex-shrink-0" />
           </button>
           {showUserGroupDropdown && (
@@ -261,12 +255,12 @@ export function TaskCardFields({ task, statusColors, priorityColors, onUpdateTas
             ) : (
               <div
                 className="size-[18px] rounded flex items-center justify-center text-[8px] font-semibold text-[color:var(--on-fill,#fff)] flex-shrink-0"
-                style={{ backgroundColor: assigneeOptions.find(opt => opt.label === task.assignee)?.color || 'var(--primary-button-bg,#3D8BD0)' }}
+                style={TECH_AVATAR}
               >
                 {assigneeOptions.find(opt => opt.label === task.assignee)?.initials || task.assignee.split(' ').map(n => n[0]).join('').slice(0, 2)}
               </div>
             )}
-            <span className={`text-[13px] font-medium truncate ${task.assignee === 'Unassigned' ? 'text-[color:var(--detail-text-faint,#9CA3AF)]' : 'text-[color:var(--detail-text,#364658)]'}`}>{task.assignee}</span>
+            <span className={`text-[13px] truncate ${task.assignee === 'Unassigned' ? 'text-[color:var(--detail-text-faint,#9CA3AF)]' : 'text-[color:var(--detail-text-secondary,#4A5568)]'}`}>{task.assignee}</span>
             <ChevronDown size={11} className="text-[color:var(--detail-text-faint,#9CA3AF)] opacity-0 group-hover/f:opacity-100 transition-opacity flex-shrink-0" />
           </button>
 
@@ -345,18 +339,16 @@ export function TaskCardFields({ task, statusColors, priorityColors, onUpdateTas
         </div>
 
         {/* Start Date and End Date — flexes to fill the remaining card width so the range stays on one line */}
-        <div className="relative group/f flex-1 min-w-[200px]" ref={dateRef}>
+        <div className="relative group/f flex-1 min-w-[200px] max-w-full" ref={dateRef}>
           <button
             onClick={(e) => {
               e.stopPropagation();
               setShowDateDropdown(!showDateDropdown);
             }}
-            title="Start Date – Due Date"
-            className="inline-flex items-center gap-1.5 -ml-1.5 px-1.5 py-0.5 rounded hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)] transition-colors"
+            className="inline-flex max-w-full min-w-0 items-center gap-1.5 -ml-1.5 px-1.5 py-0.5 rounded hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)] transition-colors"
           >
             <Calendar size={13} className="text-[color:var(--detail-text-muted,#7B8FA5)] flex-shrink-0" />
-            <span className={`text-[13px] font-medium whitespace-nowrap ${task.startDate || task.endDate ? 'text-[color:var(--detail-text,#364658)]' : 'text-[color:var(--detail-text-faint,#9CA3AF)]'}`}>
-              {(() => {
+            <MarqueeText className={`flex-1 text-[13px] ${task.startDate || task.endDate ? 'text-[color:var(--detail-text-secondary,#4A5568)]' : 'text-[color:var(--detail-text-faint,#9CA3AF)]'}`} text={(() => {
                 const fmt = (d: string) => `${formatDate(d)} ${new Date(d).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', hour12: true })}`;
                 if (task.startDate && task.endDate) {
                   return task.startDate === task.endDate ? fmt(task.endDate) : `${fmt(task.startDate)} → ${fmt(task.endDate)}`;
@@ -364,8 +356,7 @@ export function TaskCardFields({ task, statusColors, priorityColors, onUpdateTas
                 if (task.endDate) return fmt(task.endDate);
                 if (task.startDate) return fmt(task.startDate);
                 return 'Set Due Date';
-              })()}
-            </span>
+              })()} />
             <ChevronDown size={11} className="text-[color:var(--detail-text-faint,#9CA3AF)] opacity-0 group-hover/f:opacity-100 transition-opacity flex-shrink-0" />
           </button>
 

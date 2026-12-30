@@ -125,7 +125,7 @@ export function TourArt({ beat }: { beat: TourBeat }) {
         {lit(beat, 'canvas') && (
           <g className="pt-fade">
             <rect x="16" y="38" width="184" height="40" rx="3" fill="none" stroke={ACCENT} strokeWidth="1.5" />
-            <rect x="56" y="30" width="104" height="14" rx="3" fill={PAPER} stroke="#E5E7EB" strokeWidth="0.75" />
+            <rect x="56" y="30" width="104" height="14" rx="3" fill={PAPER} stroke="var(--dual-neutral-30-140,#E5E7EB)" strokeWidth="0.75" />
             {[63, 76, 89, 102, 115, 128, 141].map((cx, i) => (
               <circle key={cx} cx={cx} cy="37" r="2.4" fill={i === 3 ? ACCENT : MUTE} className={i === 3 ? 'pt-pulse' : undefined} />
             ))}

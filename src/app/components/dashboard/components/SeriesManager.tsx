@@ -74,10 +74,10 @@ export function SeriesManager({
   const [pickFor, setPickFor] = useState<any>(null);          // entity key whose picker is open
   const [pickPos, setPickPos] = useState({ top: 0, left: 0 });
   const palette = [
-    ...Array.from({ length: 10 }, (_, i) => cssVar('--chart-' + (i + 1), '#3d8bd0', rootEl.current)),
-    cssVar('--chart-other', '#7d8ea3', rootEl.current),
+    ...Array.from({ length: 10 }, (_, i) => cssVar('--viz-series-' + (i + 1), cssVar('--chart-' + (i + 1), 'var(--dual-blue-50-40,#3d8bd0)', rootEl.current), rootEl.current)),
+    cssVar('--viz-series-other', cssVar('--chart-other', 'var(--pal-neutral-60,#7d8ea3)', rootEl.current), rootEl.current),
   ];
-  const colorOf = (key: any) => entities.find((e: any) => e.key === key)?.color || '#3d8bd0';
+  const colorOf = (key: any) => entities.find((e: any) => e.key === key)?.color || 'var(--dual-blue-50-40,#3d8bd0)';
 
   function openPick(key: any, ev: React.MouseEvent) {
     if (pickFor === key) { setPickFor(null); return; }

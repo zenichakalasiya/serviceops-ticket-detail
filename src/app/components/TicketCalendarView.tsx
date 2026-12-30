@@ -34,7 +34,7 @@ export const TONE: Record<string, { dot: string; bg: string; fg: string }> = {
 
 /** Status and priority dots, same values the grid and board use. */
 export const STATUS_DOT: Record<string, string> = {
-  Open: 'var(--blue-40,#3D8BD0)',
+  Open: 'var(--status-open,var(--blue-40,#3D8BD0))',
   'In Progress': 'var(--blue-65,#6366F1)',
   Pending: 'var(--orange-50,#fb923c)',
   Completed: 'var(--green-50,#22c55e)',
@@ -46,7 +46,7 @@ export const STATUS_DOT: Record<string, string> = {
   Implementation: 'var(--green-50,#22C55E)',
   'On Hold': 'var(--orange-50,#D97706)',
 };
-const PRIORITY_DOT: Record<string, string> = { Urgent: 'var(--red-60,#dc2626)', High: 'var(--red-60,#ef4444)', Medium: 'var(--orange-50,#fb923c)', Low: 'var(--green-50,#22c55e)' };
+const PRIORITY_DOT: Record<string, string> = { Urgent: 'var(--lvl-4,var(--red-60,#dc2626))', High: 'var(--lvl-3,var(--red-60,#ef4444))', Medium: 'var(--lvl-2,var(--orange-50,#fb923c))', Low: 'var(--lvl-1,var(--green-50,#22c55e))' };
 
 /** The SLA target window in hours per priority — mirrors the listing's SLA_TARGET. */
 const TARGET_HOURS: Record<string, number> = { Urgent: 4, High: 8, Medium: 72, Low: 120 };

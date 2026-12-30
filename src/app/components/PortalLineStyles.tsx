@@ -75,14 +75,14 @@ export function LineStylePicker({ value, color, thickness, onChange }: {
     <div ref={ref} className="relative">
       <button
         onClick={() => setOpen((o) => !o)}
-        className="flex h-9 w-full items-center gap-3 rounded border border-[#d1d5db] bg-white px-3 text-left transition-colors hover:border-[#3D8BD0]"
+        className="flex h-9 w-full items-center gap-3 rounded border border-[color:var(--dual-neutral-40-120,#d1d5db)] bg-white px-3 text-left transition-colors hover:border-[#3D8BD0]"
       >
         <span className="flex min-w-0 flex-1 items-center"><LineMark style={value} color={color} thickness={thickness} /></span>
         <span className="flex-shrink-0 text-[12px] text-[#7B8FA5]">{LINE_LABEL[value]}</span>
         <ChevronDown size={14} className="flex-shrink-0 text-[#9CA3AF]" />
       </button>
       {open && (
-        <div className="absolute left-0 right-0 top-full z-50 mt-1 rounded-lg border border-[#E5E7EB] bg-white p-2 shadow-[0_12px_24px_-6px_rgba(16,24,40,0.18)]">
+        <div className="absolute left-0 right-0 top-full z-50 mt-1 rounded-lg border border-[color:var(--dual-neutral-30-140,#E5E7EB)] bg-white p-2 shadow-[0_12px_24px_-6px_rgba(16,24,40,0.18)]">
           <div className="mb-1.5 px-1 text-[11px] font-semibold uppercase tracking-wider text-[#7B8FA5]">Select layout</div>
           {LINE_STYLES.map((s) => (
             <button
@@ -90,7 +90,7 @@ export function LineStylePicker({ value, color, thickness, onChange }: {
               onClick={() => { onChange(s); setOpen(false); }}
               title={LINE_LABEL[s]}
               className={`flex h-11 w-full items-center rounded px-2 transition-colors ${
-                value === s ? 'bg-[#EBF5FF] ring-1 ring-[#3D8BD0]' : 'hover:bg-[#F5F7FA]'
+                value === s ? 'bg-[#EBF5FF] ring-1 ring-[#3D8BD0]' : 'hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)]'
               }`}
             ><LineMark style={s} color={color} thickness={thickness} /></button>
           ))}

@@ -8,6 +8,7 @@ import type { ReactNode } from 'react';
 import { Boxes, Wrench, CheckCircle2, ChevronRight, FileBadge, FileText, KeyRound, Package, Scale, ScanLine, ShieldAlert, Sparkles } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { ViewPills } from '../vm/VmShared';
+import { setTweak, useTweaks } from '../tfTweaks';
 import { aiComponents, aiModels, AI_KIND_LABEL, bomTypesOf, bomVersions, cryptoRows, endpointCode, inventoryAt, licenseNeedsReview, sbomRows, scopeKey, severityOf, softwareComponents, versionStats } from './bomStore';
 import { appCves, providerName } from './bomKpis';
 import { LICENCE_GROUPS, licenceGroup, licencePillStyle } from './bomFilterAttrs';
@@ -64,7 +65,15 @@ function factsOf(app: BomApp) {
 }
 type Facts = NonNullable<ReturnType<typeof factsOf>>;
 
-export function OverviewSwitch() { return null; }
+export function OverviewSwitch() {
+  const ui = useTweaks().bomov;
+  if (ui === 'even') return null; // V1 is FINAL (Zeni, 18 Dec 2026): no switch. V2/V3 stay built.
+  return (
+    <div className="pill-track" role="group" aria-label="Overview layout">
+      {([['even', 'V1'], ['open', 'V2'], ['act', 'V3']] as const).map(([v, l]) => <button key={v} type="button" aria-pressed={ui === v} onClick={() => setTweak('bomov', v)}>{l}</button>)}
+    </div>
+  );
+}
 
 /* ── one row: a name, a quiet second part, and what to know about it ──────── */
 interface Line { key: string; name: string; sub?: string; right: ReactNode; /** draw the name as a licence-group pill */ pill?: LicenceGroup }
@@ -148,10 +157,10 @@ export function BomOverview({ app, onGo }: { app: BomApp; onGo: (t: string) => v
   const cardLook: CardLook = ver === 'v2' ? 'filled' : 'outlined';
   const plainHead = ver === 'v2';
   const palette = useAppPalette(), theme = useAppTheme();
-  const ui: string = 'even'; // V1 is FINAL (Zeni, 18 Dec 2026)
+  const ui = useTweaks().bomov;
   const facts = useMemo(() => factsOf(app), [app]);
   const boxed = (
-    app.description && <section className="rounded-lg border border-[color:var(--detail-border,#e5e7eb)] p-4"><h3 className={`mb-1.5 text-[14px] font-semibold ${body}`}>Description</h3><Description text={app.description} /></section>
+    app.description && <section data-bom-desc="" className="rounded-lg border border-[color:var(--detail-border,#e5e7eb)] p-4"><h3 className={`mb-1.5 text-[14px] font-semibold ${body}`}>Description</h3><Description text={app.description} /></section>
   );
   if (!facts) return (
     <div className="space-y-4 px-6 py-5">
@@ -243,11 +252,11 @@ const PREVIEW = 3;
 function PreviewCard({ s, onGo, look = 'filled', plainHead }: { s: Section; onGo: (t: string) => void; look?: CardLook; plainHead?: boolean }) {
   const shown = s.all ? s.lines.length : PREVIEW, ic = SECTION_ICON[s.id], rest = s.total - Math.min(s.total, shown);
   return (
-    <PageWidget plainHead={plainHead} bodyPad="8px 12px 12px 12px" title={s.title} icon={<ic.Icon size={15} style={{ color: ic.color }} />} right={s.total > 0 ? <OpenLink label={rest > 0 ? `+${rest} more` : 'View more'} onClick={() => onGo(s.tab)} className="text-[13px]" /> : undefined}>
+    <PageWidget plainHead={plainHead} bodyPad="8px 12px 12px 12px" title={s.title} icon={<ic.Icon size={15} style={{ color: ic.color }} />} right={s.total > 0 ? <OpenLink label={rest > 0 ? `+${rest} more` : 'View more'} onClick={() => onGo(s.tab)} className="ov-more text-[13px]" /> : undefined}>
       {s.total ? (
         <div className="space-y-2">
           {s.lines.slice(0, shown).map((l) => (
-            <div key={l.key} className={`flex min-w-0 items-center gap-2.5 rounded-[8px] px-2.5 py-2 ${ROW_LOOK[look]}`}>
+            <div key={l.key} className={`flex min-w-0 items-center gap-2.5 rounded-[6px] px-2.5 py-2 ${ROW_LOOK[look]}`}>
               <span className="flex size-6 flex-shrink-0 items-center justify-center rounded-sm bg-[color:var(--detail-pill-bg,#EAF3FB)] text-[color:var(--detail-accent,#3D8BD0)]"><ic.item size={14} /></span>
               <div className="min-w-0 flex-1">
                 {l.pill ? <span className="inline-block max-w-full truncate rounded-sm px-1.5 py-0.5 text-[12px] font-medium" style={licencePillStyle(l.pill)} title={LICENCE_GROUPS.find((x) => x.id === l.pill)?.hint}>{l.name}</span> : <div className={`truncate text-[12px] font-medium ${body}`} title={l.name}>{l.name}</div>}

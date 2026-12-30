@@ -15,7 +15,7 @@ export function ReleaseStatusBadge({ status }: ReleaseStatusBadgeProps) {
   const config: Record<string, { dot: string; text: string }> = {
     'Planning: In Progress':    { dot: 'var(--yellow-60,#EAB308)', text: 'var(--yellow-70,#CA8A04)' },
     'Submitted: Requested':     { dot: 'var(--blue-40,#3D8BD0)', text: 'var(--detail-accent,#2E6BA4)' },
-    'Planning: Cancelled':      { dot: '#6B7280', text: 'var(--detail-text-secondary,#4B5563)' },
+    'Planning: Cancelled':      { dot: 'var(--pal-neutral-80,#6B7280)', text: 'var(--detail-text-secondary,#4B5563)' },
     'Review: Failed':           { dot: 'var(--red-60,#EF4444)', text: 'var(--detail-tag-danger-text,#DC2626)' },
     'Approval: Pending':        { dot: 'var(--yellow-60,#F59E0B)', text: 'var(--orange-50,#D97706)' },
     'Deployment: In Progress':  { dot: 'var(--orange-65,#F97316)', text: 'var(--orange-65,#EA580C)' },

@@ -105,13 +105,14 @@ export function StatsCardsRow({
   const subCls = 'mt-0.5 text-[11px] text-[color:var(--detail-text-faint,#94A3B8)]';
 
   return (
-    <div className="relative">
+    <div data-tf-chart="" className="relative">
       <div ref={scrollRef} onScroll={updateFades} className={'no-scrollbar-ever flex gap-3 pb-3 pl-6 pr-4 ' + (wrap ? 'flex-wrap' : 'overflow-x-auto')}>
         {cards.map((c) => {
           const on = isApplied(c.label);
           return (
             <div
               key={c.label}
+          data-kpi={on ? 'on' : ''}
               role={clickable(c) ? 'button' : undefined}
               tabIndex={clickable(c) ? 0 : undefined}
               title={

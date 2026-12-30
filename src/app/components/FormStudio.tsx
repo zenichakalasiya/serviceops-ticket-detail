@@ -47,7 +47,7 @@ const KIND_ICON: Record<FieldKind, React.ReactNode> = {
 
 /* ── V4's field tiles: one small drawing per field type — the control it adds, as a wireframe. 72 × 44, drawn 1:1:
  * every outline is a 1-unit stroke on a half-unit edge (so it lands on whole pixels), every drawing is centred on (36, 22). ── */
-const A = { line: '#A3AFBF', soft: '#D5DCE6', fill: '#F1F5F9', blue: 'var(--detail-accent,#3D8BD0)', tint: '#DCEBFA' };
+const A = { line: 'var(--dual-neutral-70-50,#A3AFBF)', soft: 'var(--dual-neutral-40-130,#D5DCE6)', fill: '#F1F5F9', blue: 'var(--detail-accent,#3D8BD0)', tint: 'var(--dual-neutral-30-140,#DCEBFA)' };
 const box = (x: number, y: number, w: number, h: number, extra: React.SVGProps<SVGRectElement> = {}) => <rect x={x} y={y} width={w} height={h} rx={3} fill="#fff" stroke={A.line} strokeWidth={1} {...extra} />;
 const bar = (x: number, y: number, w: number, c = A.soft, h = 2) => <rect x={x} y={y} width={w} height={h} rx={h / 2} fill={c} />;
 const ln = (d: string, c: string = A.line, extra: React.SVGProps<SVGPathElement> = {}) => <path d={d} fill="none" stroke={c} strokeWidth={1} strokeLinecap="round" strokeLinejoin="round" {...extra} />;
@@ -138,7 +138,7 @@ function Pills<T extends string>({ value, options, onChange, label }: { value: T
   );
 }
 const Chip = ({ children, tone = 'grey' }: { children: React.ReactNode; tone?: 'grey' | 'amber' | 'blue' }) => (
-  <span className={'whitespace-nowrap rounded-full px-2 py-px text-[11px] font-medium ' + (tone === 'amber' ? 'bg-[color:var(--detail-tag-warning-bg,#FFF7E6)] text-[color:var(--detail-tag-warning-text,#B45309)]' : tone === 'blue' ? 'bg-[color:var(--detail-pill-bg,#EBF5FF)] text-[color:var(--detail-accent,#2F6FAE)]' : 'bg-[color:var(--detail-segment-active-bg,#EEF2F6)] text-[color:var(--detail-text-secondary,#475569)]')}>{children}</span>
+  <span className={'whitespace-nowrap rounded-full px-2 py-px text-[11px] font-medium ' + (tone === 'amber' ? 'bg-[color:var(--form-builder-warning-tag-bg,var(--detail-tag-warning-bg,#FFF7E6))] text-[color:var(--detail-tag-warning-text,#B45309)]' : tone === 'blue' ? 'bg-[color:var(--detail-pill-bg,#EBF5FF)] text-[color:var(--detail-accent,#2F6FAE)]' : 'bg-[color:var(--detail-segment-active-bg,#EEF2F6)] text-[color:var(--detail-text-secondary,#475569)]')}>{children}</span>
 );
 
 /** One labelled CHECKBOX (Zeni, 16 Nov 2026 — they were switches): the box on the left, its name and one line beside it. */
@@ -239,7 +239,7 @@ function OptionsEditor({ tree, nested, onChange, fileName }: { tree: OptionNode[
 /** An empty section, drawn SMALL and grey (the blue, centred picture is "Add a section" — the two must not look alike):
  *  one field being dropped into an open slot. `big` is the whole-form empty state. */
 function EmptySectionArt({ lit, big }: { lit?: boolean; big?: boolean }) {
-  const c = lit ? 'var(--detail-accent,#3D8BD0)' : '#B8C4D2';
+  const c = lit ? 'var(--detail-accent,#3D8BD0)' : 'var(--dual-indigo-30-80,#B8C4D2)';
   return (
     <svg width={big ? 96 : 56} height={big ? 62 : 36} viewBox="0 0 56 36" fill="none" aria-hidden="true" className="flex-shrink-0">
       {/* the slot waiting for it */}
@@ -265,9 +265,9 @@ function SectionGlyph() {
       {/* the new section */}
       <rect x="1" y="28" width="118" height="35" rx="7" fill="#F5FAFF" stroke="var(--chart-blue,#3D8BD0)" strokeDasharray="4 3" />
       <rect x="10" y="35" width="30" height="5" rx="2.5" fill="var(--chart-blue,#3D8BD0)" />
-      <path d="M46 37.5h46" stroke="#BFDBF3" strokeWidth="1.5" strokeLinecap="round" />
-      <rect x="10" y="46" width="38" height="9" rx="3" fill="#fff" stroke="#BFDBF3" />
-      <rect x="54" y="46" width="38" height="9" rx="3" fill="#fff" stroke="#BFDBF3" />
+      <path d="M46 37.5h46" stroke="var(--pal-cyan-20,#BFDBF3)" strokeWidth="1.5" strokeLinecap="round" />
+      <rect x="10" y="46" width="38" height="9" rx="3" fill="#fff" stroke="var(--pal-cyan-20,#BFDBF3)" />
+      <rect x="54" y="46" width="38" height="9" rx="3" fill="#fff" stroke="var(--pal-cyan-20,#BFDBF3)" />
       <circle cx="106" cy="45.5" r="8" fill="var(--chart-blue,#3D8BD0)" />
       <path d="M106 41.5v8M102 45.5h8" stroke="#fff" strokeWidth="1.8" strokeLinecap="round" />
     </svg>

@@ -36,7 +36,7 @@
 .tb, :scope:is(.tb) { height: 32px; padding: 0 15px; border-radius: 4px; font-size: 13px; font-weight: 600; border: 1px solid var(--border); background: var(--surface); color: var(--ink-2); }
 .tb.ghost:hover, :scope:is(.tb.ghost:hover) { background: var(--surface-2); color: var(--ink); }
 .tb.primary, :scope:is(.tb.primary) {
-  border: 1.5px solid transparent; color: #fff; background: var(--ai-grad, linear-gradient(90deg, #2563eb, #7c3aed 45%, #db2777));
+  border: 1.5px solid transparent; color: #fff; background: var(--ai-grad, linear-gradient(90deg, var(--pal-blue-55,#2563eb), var(--pal-purple-80,#7c3aed) 45%, var(--pal-magenta-60,#db2777)));
 }
 .tb.primary:hover, :scope:is(.tb.primary:hover) { filter: brightness(1.05); }
 

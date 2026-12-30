@@ -66,9 +66,10 @@ export function DateField({
       <button
         type="button"
         onClick={(e) => { setRect(e.currentTarget.getBoundingClientRect()); setOpen((o) => !o); }}
+        data-field="" data-field-open={open ? '' : undefined}
         className={className ? `${base} ${className}` : base}
       >
-        <span className={parsed ? 'text-[color:var(--detail-text,#364658)] truncate' : 'text-[color:var(--detail-text-faint,#9CA3AF)] truncate'}>
+        <span data-field-placeholder={parsed ? undefined : ''} data-field-value={parsed ? '' : undefined} className={parsed ? 'text-[color:var(--detail-text,#364658)] truncate' : 'text-[color:var(--detail-text-faint,#9CA3AF)] truncate'}>
           {parsed ? display(parsed, withTime) : placeholder}
         </span>
         {withTime

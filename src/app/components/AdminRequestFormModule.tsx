@@ -67,7 +67,7 @@ function FilterPopover({ anchor, filters, onChange, onClose }: {
     onChange({ ...filters, [k]: cur.includes(v) ? cur.filter((x) => x !== v) : [...cur, v] });
   };
   return createPortal(
-    <div ref={ref} style={{ left: r.left, top: r.bottom + 6 }} className="fixed z-[10060] w-[320px] rounded-lg border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] shadow-lg">
+    <div ref={ref} style={{ left: r.left, top: r.bottom + 6 }} data-popup="" className="fixed z-[10060] w-[320px] rounded-lg border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] shadow-lg">
       <div className="max-h-[400px] space-y-4 overflow-y-auto p-4">
         {FILTER_GROUPS.map((g) => (
           <div key={g.key}>

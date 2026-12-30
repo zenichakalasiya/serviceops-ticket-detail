@@ -517,7 +517,7 @@ function BorderControl({ style, onChange }: { style: NodeStyle; onChange: (p: Pa
         />
         {/* No Border style (7 Oct 2026, Zeni). */}
         <span className="min-w-0 flex-1">
-          <ColorField value={style.borderColor ?? '#E5E7EB'} onChange={(v) => onChange({ borderColor: v })} />
+          <ColorField value={style.borderColor ?? 'var(--dual-neutral-30-140,#E5E7EB)'} onChange={(v) => onChange({ borderColor: v })} />
         </span>
       </div>
       {w === 0 && <p className="mt-1.5 text-[11px] text-[color:var(--detail-text-faint,#9CA3AF)]">Width 0 — no border is drawn.</p>}

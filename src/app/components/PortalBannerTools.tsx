@@ -28,9 +28,9 @@ export function GapField({ value, onChange, dir = 'column' }: { value: number; o
   const set = (n: number) => onChange(Math.max(0, Math.min(200, Math.round(Number.isFinite(n) ? n : 0))));
   return (
     <div className="flex items-center gap-3">
-      <label className="flex h-8 w-[92px] flex-shrink-0 items-center gap-1.5 rounded border border-[#DFE5ED] bg-white px-2 focus-within:border-[#3D8BD0]">
+      <label className="flex h-8 w-[92px] flex-shrink-0 items-center gap-1.5 rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-2 focus-within:border-[#3D8BD0]">
         {/* The glyph turns with the direction, so the field says which way the gap runs. */}
-        <svg width="14" height="14" viewBox="0 0 14 14" className="flex-shrink-0 text-[#64748B]" style={{ transform: dir === 'row' ? 'rotate(90deg)' : undefined }} aria-hidden>
+        <svg width="14" height="14" viewBox="0 0 14 14" className="flex-shrink-0 text-[color:var(--detail-text-secondary,#64748B)]" style={{ transform: dir === 'row' ? 'rotate(90deg)' : undefined }} aria-hidden>
           <rect x="2" y="1" width="10" height="3" rx="1" fill="currentColor" />
           <rect x="2" y="10" width="10" height="3" rx="1" fill="currentColor" />
           <path d="M7 5.5v3" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
@@ -41,7 +41,7 @@ export function GapField({ value, onChange, dir = 'column' }: { value: number; o
           max={200}
           value={value}
           onChange={(e) => set(Number(e.target.value))}
-          className="w-full min-w-0 bg-transparent text-[13px] text-[#364658] outline-none"
+          className="w-full min-w-0 bg-transparent text-[13px] text-[color:var(--detail-text,#364658)] outline-none"
           aria-label="Gap"
         />
       </label>
@@ -88,7 +88,7 @@ export function SideGrid({ value, onChange, from = '#0F172A', to = 'rgba(15,23,4
             aria-pressed={on}
             onMouseDown={(e) => e.stopPropagation()}
             onClick={(e) => { e.stopPropagation(); onChange(s); }}
-            className={`h-9 rounded border-2 transition-colors ${on ? 'border-[#3D8BD0]' : 'border-[#E5E7EB] hover:border-[#C3CBD6]'}`}
+            className={`h-9 rounded border-2 transition-colors ${on ? 'border-[color:var(--detail-accent,#3D8BD0)]' : 'border-[color:var(--detail-border,#E5E7EB)] hover:border-[#C3CBD6]'}`}
             style={{ backgroundImage: sideGradient(s, from, to), backgroundColor: '#FFFFFF' }}
           />
         );
@@ -125,7 +125,7 @@ export function BannerFillEditor({ cfg, setCfg, dense }: {
   const grad = bannerGradientOf(cfg);
   /* Picking a colour here MEANS "a coloured banner", so it switches the background to Colour too. */
   const put = (patch: Record<string, unknown>) => setCfg({ bgKind: 'color', ...patch });
-  const label = `${dense ? 'mb-1 text-[11.5px]' : 'mb-1.5 text-[12px]'} block font-medium text-[#364658]`;
+  const label = `${dense ? 'mb-1 text-[11.5px]' : 'mb-1.5 text-[12px]'} block font-medium text-[color:var(--detail-text,#364658)]`;
   return (
     <div className={`flex flex-col ${dense ? 'gap-2' : 'gap-3'}`}>
       <div className="chip-tabs">
@@ -135,7 +135,7 @@ export function BannerFillEditor({ cfg, setCfg, dense }: {
             type="button"
             aria-pressed={mode === m}
             onClick={() => put({ colorMode: m })}
-            className={`${dense ? 'h-6 text-[11.5px]' : 'h-7 text-[12px]'} flex-1 rounded font-medium transition-colors ${mode === m ? 'bg-[#3D8BD0] text-white' : 'text-[#64748B] hover:bg-[#F5F7FA]'}`}
+            className={`${dense ? 'h-6 text-[11.5px]' : 'h-7 text-[12px]'} flex-1 rounded font-medium transition-colors ${mode === m ? 'bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] text-[color:var(--on-fill,#fff)]' : 'text-[color:var(--detail-text-secondary,#64748B)] hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)]'}`}
           >{m === 'solid' ? 'Solid' : 'Gradient'}{mode === m && <span className="chip-check"><Check size={9} strokeWidth={3.5} /></span>}</button>
         ))}
       </div>
@@ -184,10 +184,10 @@ const INK_ON = 'bg-[#3D8BD0]/45';
 const INK_OFF = 'bg-[#C3CDD9]';
 const FAINT = 'bg-[#E2E8F0]';
 const EDGE_ON = 'border-[#3D8BD0]/50';
-const EDGE_OFF = 'border-[#C3CDD9]';
+const EDGE_OFF = 'border-[color:var(--field-border-color,#C3CDD9)]';
 /* The GROUND the Text & Search section is drawn on. */
 const CELL_ON = 'bg-[#3D8BD0]/10';
-const CELL_OFF = 'bg-[#F1F5F9]';
+const CELL_OFF = 'bg-[color:var(--detail-pill-bg,#F1F5F9)]';
 /* ⚠️ EVERY OTHER SECTION IS A PLAIN GREY BOX. A tile answers ONE question — how the banner's sections
    are arranged — and drawing each widget's own insides answered a second one nobody asked at a size that
    could not hold it: four action cards in a 38px band leaves 10px a card, and a badge with a title line
@@ -215,7 +215,7 @@ function ItemSkeleton({ id, on }: { id: string; on: boolean }) {
       <span className="flex min-w-0 flex-1 flex-col justify-center gap-[2px]">
         <span className={`h-[3px] w-[80%] rounded-full ${ink}`} />
         <span className={`h-[3px] w-[55%] rounded-full ${FAINT}`} />
-        <span className={`flex h-[7px] w-full items-center justify-end rounded-[3px] border bg-white pr-[2px] ${edge}`}>
+        <span className={`flex h-[7px] w-full items-center justify-end rounded-[3px] border bg-[color:var(--page-background-color,#fff)] pr-[2px] ${edge}`}>
           <span className={`size-[3px] rounded-full ${ink}`} />
         </span>
       </span>
@@ -224,7 +224,7 @@ function ItemSkeleton({ id, on }: { id: string; on: boolean }) {
   if (id === 'hero-search') {
     return (
       <span className="flex min-w-0 flex-1 items-center">
-        <span className={`flex h-[9px] w-full items-center justify-end rounded-[3px] border bg-white pr-[2px] ${edge}`}>
+        <span className={`flex h-[9px] w-full items-center justify-end rounded-[3px] border bg-[color:var(--page-background-color,#fff)] pr-[2px] ${edge}`}>
           <span className={`size-[3px] rounded-full ${ink}`} />
         </span>
       </span>
@@ -292,7 +292,7 @@ function SkeletonTile({ on, label, onPick, children, tall = false }: {
       aria-pressed={on}
       onMouseDown={(e) => e.stopPropagation()}
       onClick={(e) => { e.stopPropagation(); onPick(); }}
-      className={`flex ${tall ? 'h-[62px]' : 'h-[56px]'} min-w-0 flex-1 overflow-hidden rounded-lg border-2 bg-white p-1.5 transition-colors ${on ? 'border-[#3D8BD0]' : 'border-[#E5E7EB] hover:border-[#C3CBD6]'}`}
+      className={`flex ${tall ? 'h-[62px]' : 'h-[56px]'} min-w-0 flex-1 overflow-hidden rounded-lg border-2 bg-[color:var(--page-background-color,#fff)] p-1.5 transition-colors ${on ? 'border-[color:var(--detail-accent,#3D8BD0)]' : 'border-[color:var(--detail-border,#E5E7EB)] hover:border-[#C3CBD6]'}`}
     >{children}</button>
   );
 }
@@ -301,7 +301,7 @@ export function BannerPresetPicker({ tree, onPick }: { tree: BannerNode | null; 
   const presets = presetsFor(tree);
   const on = activePreset(tree);
   if (presets.length < 2) {
-    return <p className="text-[12px] leading-[18px] text-[#7B8FA5]">Add a widget to the banner to choose how its items are arranged.</p>;
+    return <p className="text-[12px] leading-[18px] text-[color:var(--detail-text-muted,#7B8FA5)]">Add a widget to the banner to choose how its items are arranged.</p>;
   }
   return (
     <div className="grid grid-cols-4 gap-1.5">
@@ -410,11 +410,11 @@ export function BannerLayoutPanel({ tree, onCount, onPick, nameOf, onClose, keys
             type="button"
             title="Back"
             onClick={(e) => { e.stopPropagation(); setAsking(null); }}
-            className="flex size-6 flex-shrink-0 items-center justify-center rounded text-[#9CA3AF] transition-colors hover:bg-[#F1F5F9] hover:text-[#364658]"
+            className="flex size-6 flex-shrink-0 items-center justify-center rounded text-[color:var(--detail-text-faint,#9CA3AF)] transition-colors hover:bg-[color:var(--dropdown-hover-background,#F1F5F9)] hover:text-[#364658]"
           ><ChevronLeft size={15} /></button>
-          <span className="text-[12px] font-medium text-[#364658]">Remove {choose === 1 ? 'a section' : `${choose} sections`}</span>
+          <span className="text-[12px] font-medium text-[color:var(--detail-text,#364658)]">Remove {choose === 1 ? 'a section' : `${choose} sections`}</span>
         </div>
-        <p className="mb-2 ml-[30px] text-[11px] leading-[16px] text-[#9CA3AF]">
+        <p className="mb-2 ml-[30px] text-[11px] leading-[16px] text-[color:var(--detail-text-faint,#9CA3AF)]">
           {empties > 0
             ? `Going to ${asking} takes ${cur - asking} off the banner. ${empties === 1 ? 'An empty cell goes' : `${empties} empty cells go`} on ${empties === 1 ? 'its' : 'their'} own — pick what else to remove.`
             : `Going to ${asking} takes ${cur - asking} off the banner. Pick what to remove.`}
@@ -433,22 +433,22 @@ export function BannerLayoutPanel({ tree, onCount, onPick, nameOf, onClose, keys
                 disabled={full}
                 onClick={(e) => { e.stopPropagation(); setPicked((p) => (lit ? p.filter((x) => x !== id) : [...p, id])); }}
                 className={`mb-1 flex w-full items-center gap-2 rounded px-2 py-1.5 text-left transition-colors last:mb-0 ${
-                  lit ? 'bg-[#FEF3F2]' : full ? 'opacity-45' : 'hover:bg-[#F5F7FA]'
+                  lit ? 'bg-[#FEF3F2]' : full ? 'opacity-45' : 'hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)]'
                 }`}
               >
-                <span className={`flex size-4 flex-shrink-0 items-center justify-center rounded-[3px] border ${lit ? 'border-[#EF4444] bg-[#EF4444] text-white' : 'border-[#CBD5E1]'}`}>
+                <span className={`flex size-4 flex-shrink-0 items-center justify-center rounded-[3px] border ${lit ? 'border-[#EF4444] bg-[#EF4444] text-white' : 'border-[color:var(--field-border-color,#CBD5E1)]'}`}>
                   {lit && <Check size={11} />}
                 </span>
-                <span className="min-w-0 flex-1 truncate text-[12px] text-[#364658]">{nameOf(id)}</span>
+                <span className="min-w-0 flex-1 truncate text-[12px] text-[color:var(--detail-text,#364658)]">{nameOf(id)}</span>
               </button>
             );
           })}
         </div>
-        <div className="mt-2.5 flex justify-end gap-2 border-t border-[#EEF1F5] pt-2.5">
+        <div className="mt-2.5 flex justify-end gap-2 border-t border-[color:var(--detail-border,#EEF1F5)] pt-2.5">
           <button
             type="button"
             onClick={(e) => { e.stopPropagation(); setAsking(null); }}
-            className="h-7 rounded px-2.5 text-[12px] font-medium text-[#64748B] transition-colors hover:bg-[#F1F5F9]"
+            className="h-7 rounded px-2.5 text-[12px] font-medium text-[color:var(--detail-text-secondary,#64748B)] transition-colors hover:bg-[color:var(--dropdown-hover-background,#F1F5F9)]"
           >Cancel</button>
           <button
             type="button"
@@ -478,9 +478,9 @@ export function BannerLayoutPanel({ tree, onCount, onPick, nameOf, onClose, keys
           title alone and the hint hung below them as a third thing. */}
       <div className="flex items-center justify-between gap-3">
         <span className="min-w-0">
-          <span className="block text-[12px] font-medium text-[#364658]">Sections</span>
+          <span className="block text-[12px] font-medium text-[color:var(--detail-text,#364658)]">Sections</span>
           {/* ONE line, and the actionable half of it — the tiles below already draw what a section is. */}
-          <span className="mt-0.5 block text-[11px] leading-[16px] text-[#9CA3AF]">Click an empty cell on the banner to fill it.</span>
+          <span className="mt-0.5 block text-[11px] leading-[16px] text-[color:var(--detail-text-faint,#9CA3AF)]">Click an empty cell on the banner to fill it.</span>
         </span>
         <span className="pill-track flex-shrink-0">
           {([[1, 'Default'], [2, '2'], [3, '3'], [4, '4']] as const).map(([n, label]) => {
@@ -494,8 +494,8 @@ export function BannerLayoutPanel({ tree, onCount, onPick, nameOf, onClose, keys
                 aria-pressed={lit}
                 onClick={(e) => { e.stopPropagation(); want(n); }}
                 className={`h-6 rounded px-2 text-[11px] font-medium tabular-nums transition-colors ${
-                  lit ? 'bg-white text-[#364658] shadow-[0_1px_2px_rgba(16,24,40,0.06)]'
-                    : 'text-[#7B8FA5] hover:text-[#364658]'
+                  lit ? 'bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text,#364658)] shadow-[0_1px_2px_rgba(16,24,40,0.06)]'
+                    : 'text-[color:var(--detail-text-muted,#7B8FA5)] hover:text-[#364658]'
                 }`}
               >{label}</button>
             );
@@ -512,7 +512,7 @@ export function BannerLayoutPanel({ tree, onCount, onPick, nameOf, onClose, keys
       {/* ⚠️ NO divider — space alone separates Sections from Arrangement (Zeni, 29 Sep 2026). The gap is
           16px, the same step one field sits off the next everywhere in the panel. */}
       <div className="mt-4">
-          <p className="mb-2 text-[12px] font-medium text-[#364658]">Arrangement</p>
+          <p className="mb-2 text-[12px] font-medium text-[color:var(--detail-text,#364658)]">Arrangement</p>
           <div className="grid grid-cols-4 gap-1.5">
             {presets.length >= 2
               ? presets.map((p) => (
@@ -626,8 +626,8 @@ export function GapPair({ x, y, mixedX = false, mixedY = false, onX, onY, showX 
   showX?: boolean; showY?: boolean;
 }) {
   const cell = (v: number, mixed: boolean, onChange: (n: number) => void, glyph: ReactNode, label: string) => (
-    <label title={label} className="flex h-8 min-w-0 flex-1 items-center gap-2 rounded border border-[#DFE5ED] bg-white px-2 focus-within:border-[#3D8BD0]">
-      <span className="flex-shrink-0 text-[#64748B]">{glyph}</span>
+    <label title={label} className="flex h-8 min-w-0 flex-1 items-center gap-2 rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-2 focus-within:border-[#3D8BD0]">
+      <span className="flex-shrink-0 text-[color:var(--detail-text-secondary,#64748B)]">{glyph}</span>
       <input
         type="number"
         min={0}
@@ -636,7 +636,7 @@ export function GapPair({ x, y, mixedX = false, mixedY = false, onX, onY, showX 
         placeholder={mixed ? 'Mixed' : undefined}
         onChange={(e) => { if (e.target.value === '') return; onChange(Math.max(0, Math.min(200, Math.round(Number(e.target.value) || 0)))); }}
         aria-label={label}
-        className="w-full min-w-0 bg-transparent text-[13px] text-[#364658] outline-none placeholder:text-[#364658]"
+        className="w-full min-w-0 bg-transparent text-[13px] text-[color:var(--detail-text,#364658)] outline-none placeholder:text-[#364658]"
       />
     </label>
   );
@@ -746,7 +746,7 @@ export function GradientEditor({ value: g, onChange, linearOnly, dense }: {
   const put = onChange;
   const setStop = (i: number, patch: Partial<LayerStop>) => put({ ...g, stops: g.stops.map((s, j) => (j === i ? { ...s, ...patch } : s)) });
   const sel = Math.min(active, g.stops.length - 1);
-  const iconBtn = `flex ${dense ? 'size-7' : 'size-8'} flex-shrink-0 items-center justify-center rounded border border-[#DFE5ED] bg-white text-[#64748B] transition-colors hover:border-[#C3CBD6] hover:text-[#364658]`;
+  const iconBtn = `flex ${dense ? 'size-7' : 'size-8'} flex-shrink-0 items-center justify-center rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text-secondary,#64748B)] transition-colors hover:border-[#C3CBD6] hover:text-[#364658]`;
   const ctl = dense ? 'h-7 text-[12px]' : 'h-8 text-[13px]';
 
   /* A stop is dragged along the bar; clicking the bar adds one there, in the nearest stop's colour. */
@@ -780,7 +780,7 @@ export function GradientEditor({ value: g, onChange, linearOnly, dense }: {
           <select
             value={g.type}
             onChange={(e) => put({ ...g, type: e.target.value as LayerGradient['type'] })}
-            className={`app-select ${ctl} min-w-0 flex-1 rounded border border-[#DFE5ED] bg-white px-2 text-[#364658] outline-none focus:border-[#3D8BD0]`}
+            className={`app-select ${ctl} min-w-0 flex-1 rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-2 text-[color:var(--detail-text,#364658)] outline-none focus:border-[#3D8BD0]`}
             aria-label="Gradient type"
           >
             <option value="linear">Linear</option>
@@ -788,15 +788,15 @@ export function GradientEditor({ value: g, onChange, linearOnly, dense }: {
           </select>
         )}
         {(linearOnly || g.type === 'linear') && (
-          <label className={`flex ${dense ? 'h-7 px-1.5' : 'h-8 px-2'} items-center gap-1 rounded border border-[#DFE5ED] bg-white focus-within:border-[#3D8BD0] ${linearOnly ? 'min-w-0 flex-1' : dense ? 'w-[52px] flex-shrink-0' : 'w-[72px]'}`} title="Angle">
+          <label className={`flex ${dense ? 'h-7 px-1.5' : 'h-8 px-2'} items-center gap-1 rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] focus-within:border-[#3D8BD0] ${linearOnly ? 'min-w-0 flex-1' : dense ? 'w-[52px] flex-shrink-0' : 'w-[72px]'}`} title="Angle">
             <input
               type="number"
               value={g.angle}
               onChange={(e) => put({ ...g, angle: ((Math.round(Number(e.target.value) || 0) % 360) + 360) % 360 })}
-              className={`w-full min-w-0 bg-transparent ${dense ? 'text-[12px]' : 'text-[13px]'} text-[#364658] outline-none [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none`}
+              className={`w-full min-w-0 bg-transparent ${dense ? 'text-[12px]' : 'text-[13px]'} text-[color:var(--detail-text,#364658)] outline-none [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none`}
               aria-label="Angle"
             />
-            <span className="text-[12px] text-[#7B8FA5]">°</span>
+            <span className="text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">°</span>
           </label>
         )}
         <button type="button" title="Reverse" className={iconBtn} onClick={() => put({ ...g, stops: g.stops.map((s) => ({ ...s, pos: 100 - s.pos })) })}><ArrowLeftRight size={dense ? 13 : 14} /></button>
@@ -813,7 +813,7 @@ export function GradientEditor({ value: g, onChange, linearOnly, dense }: {
             type="button"
             title={`${s.pos}%`}
             onMouseDown={(e) => dragStop(e, i)}
-            className={`absolute top-0 flex ${dense ? 'size-[14px]' : 'size-[18px]'} -translate-x-1/2 cursor-ew-resize items-center justify-center rounded-[4px] border-2 bg-white shadow-sm ${i === sel ? 'border-[#3D8BD0]' : 'border-white ring-1 ring-[#C3CBD6]'}`}
+            className={`absolute top-0 flex ${dense ? 'size-[14px]' : 'size-[18px]'} -translate-x-1/2 cursor-ew-resize items-center justify-center rounded-[4px] border-2 bg-[color:var(--page-background-color,#fff)] shadow-sm ${i === sel ? 'border-[color:var(--detail-accent,#3D8BD0)]' : 'border-white ring-1 ring-[#C3CBD6]'}`}
             style={{ left: `calc(9px + (100% - 18px) * ${s.pos / 100})` }}
           >
             <span className="size-full rounded-[2px]" style={{ ...CHECKER, backgroundSize: '6px 6px' }}>
@@ -825,7 +825,7 @@ export function GradientEditor({ value: g, onChange, linearOnly, dense }: {
           ref={barRef}
           title="Click to add a stop"
           onMouseDown={(e) => addAt(posAt(e.clientX))}
-          className={`${dense ? 'h-5' : 'h-7'} w-full cursor-copy overflow-hidden rounded border border-[#DFE5ED]`}
+          className={`${dense ? 'h-5' : 'h-7'} w-full cursor-copy overflow-hidden rounded border border-[color:var(--detail-border,#DFE5ED)]`}
           style={CHECKER}
         >
           <div className="size-full" style={{ backgroundImage: `linear-gradient(90deg, ${stopsCss(g.stops)})` }} />
@@ -834,29 +834,29 @@ export function GradientEditor({ value: g, onChange, linearOnly, dense }: {
 
       <div>
         <div className={`${dense ? 'mb-1' : 'mb-1.5'} flex items-center justify-between`}>
-          <span className={`${dense ? 'text-[11.5px]' : 'text-[12px]'} font-medium text-[#364658]`}>Stops</span>
+          <span className={`${dense ? 'text-[11.5px]' : 'text-[12px]'} font-medium text-[color:var(--detail-text,#364658)]`}>Stops</span>
           <button
             type="button"
             title={g.stops.length >= 6 ? 'Up to six stops' : 'Add a stop'}
             disabled={g.stops.length >= 6}
             onClick={() => addAt(50)}
-            className="flex size-6 items-center justify-center rounded text-[#64748B] transition-colors hover:bg-[#F3F4F6] hover:text-[#364658] disabled:opacity-40"
+            className="flex size-6 items-center justify-center rounded text-[color:var(--detail-text-secondary,#64748B)] transition-colors hover:bg-[color:var(--dropdown-hover-background,#F3F4F6)] hover:text-[#364658] disabled:opacity-40"
           ><Plus size={14} /></button>
         </div>
         <div className={`flex flex-col ${dense ? 'gap-1' : 'gap-1.5'}`}>
           {g.stops.map((s, i) => (
-            <div key={i} onMouseDown={() => setActive(i)} className={`flex items-center ${dense ? 'gap-1 p-0.5' : 'gap-2 p-1'} rounded ${i === sel ? 'bg-[#F5F9FE]' : ''}`}>
-              <label className={`flex ${dense ? 'h-7 w-[54px] px-1.5' : 'h-8 w-[70px] px-2'} flex-shrink-0 items-center gap-0.5 rounded border border-[#DFE5ED] bg-white focus-within:border-[#3D8BD0]`}>
+            <div key={i} onMouseDown={() => setActive(i)} className={`flex items-center ${dense ? 'gap-1 p-0.5' : 'gap-2 p-1'} rounded ${i === sel ? 'bg-[color:var(--detail-surface,#F5F9FE)]' : ''}`}>
+              <label className={`flex ${dense ? 'h-7 w-[54px] px-1.5' : 'h-8 w-[70px] px-2'} flex-shrink-0 items-center gap-0.5 rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] focus-within:border-[#3D8BD0]`}>
                 <input
                   type="number"
                   min={0}
                   max={100}
                   value={s.pos}
                   onChange={(e) => setStop(i, { pos: Math.max(0, Math.min(100, Math.round(Number(e.target.value) || 0))) })}
-                  className={`w-full min-w-0 bg-transparent ${dense ? 'text-[12px]' : 'text-[13px]'} text-[#364658] outline-none [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none`}
+                  className={`w-full min-w-0 bg-transparent ${dense ? 'text-[12px]' : 'text-[13px]'} text-[color:var(--detail-text,#364658)] outline-none [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none`}
                   aria-label="Stop position"
                 />
-                <span className="text-[12px] text-[#7B8FA5]">%</span>
+                <span className="text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">%</span>
               </label>
               <div className="min-w-0 flex-1"><ColorField dense={dense} value={s.color} onChange={(v) => setStop(i, { color: v })} /></div>
               <button
@@ -864,7 +864,7 @@ export function GradientEditor({ value: g, onChange, linearOnly, dense }: {
                 title={g.stops.length <= 2 ? 'A gradient needs two stops' : 'Remove stop'}
                 disabled={g.stops.length <= 2}
                 onClick={() => { put({ ...g, stops: g.stops.filter((_, j) => j !== i) }); setActive(0); }}
-                className={`flex ${dense ? 'size-6' : 'size-7'} flex-shrink-0 items-center justify-center rounded text-[#64748B] transition-colors hover:bg-[#F3F4F6] hover:text-[#EF4444] disabled:opacity-30`}
+                className={`flex ${dense ? 'size-6' : 'size-7'} flex-shrink-0 items-center justify-center rounded text-[color:var(--detail-text-secondary,#64748B)] transition-colors hover:bg-[color:var(--dropdown-hover-background,#F3F4F6)] hover:text-[#EF4444] disabled:opacity-30`}
               ><Minus size={dense ? 13 : 14} /></button>
             </div>
           ))}
@@ -877,7 +877,7 @@ export function GradientEditor({ value: g, onChange, linearOnly, dense }: {
 export function OverlayLayerEditor({ cfg, setCfg, dense }: { cfg: Record<string, unknown>; setCfg: (patch: Record<string, unknown>) => void; dense?: boolean }) {
   const mode = cfg.overlayMode === 'solid' ? 'solid' : 'gradient';
   const g = layerGradientOf(cfg);
-  const label = `${dense ? 'mb-1 text-[11.5px]' : 'mb-1.5 text-[12px]'} block font-medium text-[#364658]`;
+  const label = `${dense ? 'mb-1 text-[11.5px]' : 'mb-1.5 text-[12px]'} block font-medium text-[color:var(--detail-text,#364658)]`;
 
   return (
     <div className={`flex flex-col ${dense ? 'gap-2' : 'gap-3'}`}>
@@ -888,7 +888,7 @@ export function OverlayLayerEditor({ cfg, setCfg, dense }: { cfg: Record<string,
             type="button"
             aria-pressed={mode === m}
             onClick={() => (m === 'solid' ? setCfg({ overlayMode: 'solid' }) : setCfg({ overlayMode: 'gradient', overlayGradient: g }))}
-            className={`${dense ? 'h-6 text-[11.5px]' : 'h-7 text-[12px]'} flex-1 rounded font-medium transition-colors ${mode === m ? 'bg-[#3D8BD0] text-white' : 'text-[#64748B] hover:bg-[#F5F7FA]'}`}
+            className={`${dense ? 'h-6 text-[11.5px]' : 'h-7 text-[12px]'} flex-1 rounded font-medium transition-colors ${mode === m ? 'bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] text-[color:var(--on-fill,#fff)]' : 'text-[color:var(--detail-text-secondary,#64748B)] hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)]'}`}
           >{m === 'solid' ? 'Solid' : 'Gradient'}{mode === m && <span className="chip-check"><Check size={9} strokeWidth={3.5} /></span>}</button>
         ))}
       </div>
@@ -902,7 +902,7 @@ export function OverlayLayerEditor({ cfg, setCfg, dense }: { cfg: Record<string,
             onChange={(v) => setCfg({ overlayMode: 'solid', overlayColor: v })}
             modes={cfgPair(cfg, 'overlayColor', 'rgba(15, 23, 42, 0.5)', (patch) => setCfg({ ...patch, overlayMode: 'solid' }))}
           />
-          <span className="mt-1.5 block text-[11px] leading-[16px] text-[#7B8FA5]">Lower the opacity in the picker to let more of the image show through.</span>
+          <span className="mt-1.5 block text-[11px] leading-[16px] text-[color:var(--detail-text-muted,#7B8FA5)]">Lower the opacity in the picker to let more of the image show through.</span>
         </div>
       ) : (
         <GradientEditor linearOnly dense={dense} value={g} onChange={(next) => setCfg({ overlayMode: 'gradient', overlayGradient: { ...next, type: 'linear' } })} />

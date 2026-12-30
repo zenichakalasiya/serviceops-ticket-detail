@@ -67,8 +67,8 @@ function downloadSample(_type: FileType) {
 /* ── Notices — one component, three tones, so info / warning / error read as one family. ── */
 const TONES = {
   info: { box: 'border-[color:var(--border-color-hover,#BFDBFE)] bg-[color:var(--detail-pill-bg,#EFF6FF)] text-[color:var(--detail-accent,#1E3A8A)]', icon: 'text-[color:var(--detail-accent,#3D8BD0)]', Icon: Info },
-  warning: { box: 'border-[color:var(--yellow-30,#FDE68A)] bg-[color:var(--detail-tag-warning-bg,#FFFBEB)] text-[color:var(--detail-tag-warning-text,#92400E)]', icon: 'text-[color:var(--detail-tag-warning-text,#F59E0B)]', Icon: AlertTriangle },
-  error: { box: 'border-[color:var(--red-20,#FECACA)] bg-[color:var(--detail-tag-danger-bg,#FEF2F2)] text-[color:var(--detail-tag-danger-text,#991B1B)]', icon: 'text-[color:var(--detail-tag-danger-text,#DC2626)]', Icon: AlertCircle },
+  warning: { box: 'border-[color:var(--user-survey-yellow-border-strong,var(--yellow-30,#FDE68A))] bg-[color:var(--user-survey-warning-tag-bg,var(--detail-tag-warning-bg,#FFFBEB))] text-[color:var(--detail-tag-warning-text,#92400E)]', icon: 'text-[color:var(--detail-tag-warning-text,#F59E0B)]', Icon: AlertTriangle },
+  error: { box: 'border-[color:var(--user-survey-red-border,var(--red-20,#FECACA))] bg-[color:var(--detail-tag-danger-bg,#FEF2F2)] text-[color:var(--detail-tag-danger-text,#991B1B)]', icon: 'text-[color:var(--detail-tag-danger-text,#DC2626)]', Icon: AlertCircle },
 } as const;
 
 function Notice({ tone, plain, children }: { tone: keyof typeof TONES; plain?: boolean; children: React.ReactNode }) {

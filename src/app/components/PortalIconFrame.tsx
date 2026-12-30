@@ -90,14 +90,14 @@ export function IconFramePicker({ value, onChange }: { value: IconFrame; onChang
     <div ref={ref} className="relative">
       <button
         onClick={() => setOpen((o) => !o)}
-        className="flex h-9 w-full items-center gap-3 rounded border border-[#d1d5db] bg-white px-3 text-left transition-colors hover:border-[#3D8BD0]"
+        className="flex h-9 w-full items-center gap-3 rounded border border-[color:var(--dual-neutral-40-120,#d1d5db)] bg-white px-3 text-left transition-colors hover:border-[#3D8BD0]"
       >
         <span className="flex flex-shrink-0 items-center">{swatch(value, 14)}</span>
-        <span className="min-w-0 flex-1 truncate text-[13px] text-[#364658]">{FRAME_LABEL[value]}</span>
+        <span className="min-w-0 flex-1 truncate text-[13px] text-[color:var(--dual-neutral-110-80,#364658)]">{FRAME_LABEL[value]}</span>
         <ChevronDown size={14} className="flex-shrink-0 text-[#9CA3AF]" />
       </button>
       {open && (
-        <div className="absolute left-0 right-0 top-full z-50 mt-1 rounded-lg border border-[#E5E7EB] bg-white p-2 shadow-[0_12px_24px_-6px_rgba(16,24,40,0.18)]">
+        <div className="absolute left-0 right-0 top-full z-50 mt-1 rounded-lg border border-[color:var(--dual-neutral-30-140,#E5E7EB)] bg-white p-2 shadow-[0_12px_24px_-6px_rgba(16,24,40,0.18)]">
           <div className="mb-1.5 px-1 text-[11px] font-semibold uppercase tracking-wider text-[#7B8FA5]">Select layout</div>
           {ICON_FRAMES.map((f) => (
             <button
@@ -105,11 +105,11 @@ export function IconFramePicker({ value, onChange }: { value: IconFrame; onChang
               onClick={() => { onChange(f); setOpen(false); }}
               title={FRAME_LABEL[f]}
               className={`flex w-full items-center gap-3 rounded px-2 py-2 transition-colors ${
-                value === f ? 'bg-[#EBF5FF] ring-1 ring-[#3D8BD0]' : 'hover:bg-[#F5F7FA]'
+                value === f ? 'bg-[#EBF5FF] ring-1 ring-[#3D8BD0]' : 'hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)]'
               }`}
             >
               <span className="flex w-8 flex-shrink-0 justify-center">{swatch(f, 16)}</span>
-              <span className="text-[13px] text-[#364658]">{FRAME_LABEL[f]}</span>
+              <span className="text-[13px] text-[color:var(--dual-neutral-110-80,#364658)]">{FRAME_LABEL[f]}</span>
             </button>
           ))}
         </div>

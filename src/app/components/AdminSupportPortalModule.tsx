@@ -166,7 +166,8 @@ function PortalCard({ p, url, href, isDefault, on, onToggle, onCustomize, onEdit
             {isDefault && <span className="flex-shrink-0 rounded-sm bg-[color:var(--detail-pill-bg,#e8f4fd)] px-1.5 py-0.5 text-[11px] font-semibold text-[color:var(--detail-accent,#3D8BD0)]">Default</span>}
           </div>
 
-          <div className="-my-[5px] flex flex-shrink-0 items-center gap-1.5">
+          {/* data-card-actions: filled in Dark like the listing filter buttons (Zeni, 22 Dec 2026; theme gen.cjs). */}
+          <div data-card-actions="" className="-my-[5px] flex flex-shrink-0 items-center gap-1.5">
             <EditMenu onDetails={onEditDetails} onCustomize={onCustomize} />
             <button onClick={onPreview} title="Preview" aria-label="Preview" className={icon}><Eye size={14} /></button>
             <button onClick={onSettings} title="Settings" aria-label="Settings" className={icon}><Settings size={14} /></button>
@@ -194,7 +195,7 @@ function PortalCard({ p, url, href, isDefault, on, onToggle, onCustomize, onEdit
               /* ⚠️ The switch IS the status (27 Sep 2026): on = Published and live, off = Draft. */
               title={on ? 'Live — switch off to unpublish (it moves to Draft)' : 'Not live — switch on to publish it'}
               onClick={onToggle}
-              className={`relative inline-flex h-[18px] w-[34px] flex-shrink-0 items-center rounded-full transition-colors ${on ? 'bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)]' : 'bg-[color:var(--border-color-hover,#CBD5E1)]'}`}
+              className={`relative inline-flex h-[18px] w-[34px] flex-shrink-0 items-center rounded-full transition-colors ${on ? 'bg-[color:var(--switch-on,var(--primary-button-bg,#3D8BD0))] [--on-fill:var(--primary-button-text,#fff)]' : 'bg-[color:var(--border-color-hover,#CBD5E1)]'}`}
             >
               <span className={`inline-block size-[14px] rounded-full bg-[color:var(--page-background-color,#fff)] transition-transform ${on ? 'translate-x-[18px]' : 'translate-x-[2px]'}`} />
             </button>

@@ -1,5 +1,6 @@
 import { lazy, memo, Suspense, useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowLeft, ChevronDown, Copy, ExternalLink, List, Loader2, MoreVertical, Network, Pencil, Plus, Search, Trash2, X } from 'lucide-react';
+import { avHue } from '../appTheme';
+import { ArrowLeft, ChevronDown, Copy, ExternalLink, History, List, Loader2, MoreVertical, Network, Pencil, Plus, Search, Trash2, X } from 'lucide-react';
 import { toast } from 'sonner';
 import { Pagination } from '../Pagination';
 import { ToggleSwitch } from '../FormRuleControls';
@@ -7,7 +8,8 @@ import { Tooltip, TooltipContent, TooltipTrigger } from '../ui/tooltip';
 import { loadWorkflows, stepCount, triggerLabel, useWorkflows, workflowModule, workflowStore } from './workflowStore';
 import type { WorkflowRecord } from './workflowStore';
 import { onWflHost, wflToFrame } from './wflBridge';
-import { useWorkflowUi } from './workflowUi';
+import { useWorkflowHistoryUi, useWorkflowUi } from './workflowUi';
+import { WorkflowVersionDrawer, WorkflowVersionHistory } from './WorkflowVersionHistory';
 
 /* Admin › Automation › Workflow.
  *
@@ -158,7 +160,7 @@ function WorkflowListing({ rows, loaded, onOpen, onCreate }: { rows: WorkflowRec
                   <td className="whitespace-nowrap px-4 py-3 text-[13px] text-[color:var(--detail-text,#364658)]">{fmt(r.modifiedAt)}</td>
                   <td className="whitespace-nowrap px-4 py-3">
                     <span className="inline-flex items-center gap-2 text-[13px] text-[color:var(--detail-text,#364658)]">
-                      <span className="flex size-6 flex-shrink-0 items-center justify-center rounded-full text-[10px] font-semibold text-[color:var(--on-fill,#fff)]" style={{ backgroundColor: toneFor(r.modifiedBy) }}>{initials(r.modifiedBy)}</span>
+                      <span className="flex h-5 w-5 flex-shrink-0 items-center justify-center rounded text-[9px] font-medium text-[color:var(--on-fill,#fff)]" data-av-hue={avHue(toneFor(r.modifiedBy))} style={{ backgroundColor: toneFor(r.modifiedBy) }}>{initials(r.modifiedBy)}</span>
                       {r.modifiedBy}
                     </span>
                   </td>
@@ -211,6 +213,15 @@ function WorkflowEditorV2({ recordId, onClose, onCreated }: { recordId?: string;
   /* The record this visit saves into: the row that was opened, or — from Create — the one made on the
      first Publish / Save as draft (serviceops-host.js reports both as { wf2: 'saved' }). */
   const idRef = useRef(recordId);
+  const frameRef = useRef<HTMLIFrameElement>(null);
+  /* The ⋮ menu: the frame reports where its button is (serviceops-host.js); the menu and the delete
+     confirm are drawn here, in the product's own look. */
+  const [more, setMore] = useState<{ left: number; top: number } | null>(null);
+  const [confirmDel, setConfirmDel] = useState(false);
+  /* Version history: a full page over the builder (WorkflowVersionHistory), opened from the builder's
+     own history button or from the ⋮ menu. Holds the name the builder shows. */
+  const [history, setHistory] = useState<string | null>(null);
+  const historyUi = useWorkflowHistoryUi();
   const cb = useRef({ onClose, onCreated });
   cb.current = { onClose, onCreated };
   useEffect(() => {
@@ -218,6 +229,14 @@ function WorkflowEditorV2({ recordId, onClose, onCreated }: { recordId?: string;
       const m = e.data;
       if (!m || typeof m !== 'object') return;
       if (m.wf2 === 'back') { cb.current.onClose(); return; }
+      if (m.wf2 === 'dismiss') { setMore(null); return; }
+      if (m.wf2 === 'history') { setMore(null); setHistory(String(m.name || '') || 'Untitled workflow'); return; }
+      if (m.wf2 === 'more' && m.rect) {
+        const f = frameRef.current?.getBoundingClientRect();
+        if (!f) return;
+        setMore((cur) => (cur ? null : { left: f.left + m.rect.right, top: f.top + m.rect.bottom + 4 }));
+        return;
+      }
       if (m.wf2 !== 'saved') return;
       const patch = { name: String(m.name || '').trim() || 'Untitled rule', description: String(m.desc || ''), status: (m.published ? 'Published' : 'Draft') as WorkflowRecord['status'] };
       if (!idRef.current) {
@@ -231,12 +250,77 @@ function WorkflowEditorV2({ recordId, onClose, onCreated }: { recordId?: string;
     window.addEventListener('message', on);
     return () => window.removeEventListener('message', on);
   }, []);
+  useEffect(() => {
+    if (!more) return;
+    const esc = (e: KeyboardEvent) => { if (e.key === 'Escape') setMore(null); };
+    const off = (e: MouseEvent) => { if (!(e.target as HTMLElement).closest?.('[data-wf-more]')) setMore(null); };
+    document.addEventListener('keydown', esc);
+    document.addEventListener('mousedown', off);
+    return () => { document.removeEventListener('keydown', esc); document.removeEventListener('mousedown', off); };
+  }, [more]);
+  const rec = idRef.current ? workflowStore.get(idRef.current) : undefined;
+  const duplicate = () => {
+    setMore(null);
+    if (!idRef.current) return;
+    const c = workflowStore.duplicate(idRef.current);
+    if (!c) return;
+    idRef.current = c.id;
+    toast.success(`Duplicated as “${c.name}” — a draft`);
+    cb.current.onCreated(c.id);
+  };
+  const remove = () => {
+    setConfirmDel(false);
+    if (idRef.current) { const name = rec?.name; workflowStore.remove(idRef.current); toast.success(`“${name}” deleted`); }
+    else toast.success('Workflow discarded');
+    cb.current.onClose();
+  };
   return (
-    <iframe
-      title="Workflow builder"
-      src={`${import.meta.env.BASE_URL}workflow-v2/workflow-canvas.html`}
-      className="block h-full w-full border-0"
-    />
+    <div className="relative h-full w-full">
+      <iframe
+        ref={frameRef}
+        title="Workflow builder"
+        src={`${import.meta.env.BASE_URL}workflow-v2/workflow-canvas.html`}
+        className="block h-full w-full border-0"
+      />
+      {history !== null && (historyUi === 'v1'
+        ? <WorkflowVersionDrawer onClose={() => setHistory(null)} />
+        : <WorkflowVersionHistory workflowName={rec?.name || history} onClose={() => setHistory(null)} />)}
+      {more && (
+        <div data-wf-more role="menu" style={{ left: more.left, top: more.top }} className="fixed z-[9999] w-[220px] -translate-x-full rounded-md border border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--dropdown-background,#fff)] p-1 shadow-lg">
+          {idRef.current ? (
+            <MenuItem icon={<Copy size={15} />} title="Duplicate Workflow" onClick={duplicate} />
+          ) : (
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <span className="block cursor-not-allowed opacity-50"><span className="pointer-events-none block"><MenuItem icon={<Copy size={15} />} title="Duplicate Workflow" onClick={() => {}} /></span></span>
+              </TooltipTrigger>
+              <TooltipContent side="left">Save the workflow first, then duplicate it.</TooltipContent>
+            </Tooltip>
+          )}
+          <MenuItem icon={<History size={15} />} title="Version history" onClick={() => { setMore(null); setHistory(rec?.name || 'Untitled workflow'); }} />
+          <MenuItem icon={<Trash2 size={15} />} danger title="Delete Workflow" onClick={() => { setMore(null); setConfirmDel(true); }} />
+        </div>
+      )}
+      {confirmDel && (
+        <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/40 p-6" onMouseDown={(e) => { if (e.target === e.currentTarget) setConfirmDel(false); }}>
+          <div role="alertdialog" aria-labelledby="wf-del-title" className="w-[440px] max-w-full rounded-lg bg-[color:var(--page-background-color,#fff)] shadow-2xl">
+            <div className="flex items-start justify-between gap-4 px-5 pb-2 pt-4">
+              <h2 id="wf-del-title" className="text-[16px] font-semibold text-[color:var(--detail-text,#364658)]">Delete “{rec?.name ?? 'Untitled rule'}”?</h2>
+              <button type="button" aria-label="Close" onClick={() => setConfirmDel(false)} className="flex size-8 flex-shrink-0 items-center justify-center rounded text-[color:var(--detail-text-secondary,#64748B)] transition-colors hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)]"><X size={18} /></button>
+            </div>
+            <p className="px-5 pb-5 text-[13px] leading-[1.6] text-[color:var(--detail-text-secondary,#64748B)]">
+              {rec?.status === 'Published'
+                ? 'This workflow is live. It stops running on new records the moment it is deleted.'
+                : 'This workflow has never been published, so nothing stops running.'}
+            </p>
+            <div className="flex justify-end gap-2 border-t border-[color:var(--detail-border,#e5e7eb)] px-5 py-3">
+              <button type="button" onClick={() => setConfirmDel(false)} className="inline-flex h-8 items-center rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-3.5 text-[13px] font-medium text-[color:var(--default-button-text,#364658)] transition-colors hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)]">Cancel</button>
+              <button type="button" onClick={remove} className="inline-flex h-8 items-center rounded bg-[color:var(--red-60-fill,#DC2626)] px-3.5 text-[13px] font-medium text-[color:var(--on-fill,#fff)] transition-colors hover:bg-[color:var(--red-70-fill,#B91C1C)]">Delete workflow</button>
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
   );
 }
 

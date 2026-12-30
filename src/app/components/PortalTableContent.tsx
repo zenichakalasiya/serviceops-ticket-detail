@@ -76,7 +76,7 @@ export function PortalTableContent({ value, onApply, onClose }: {
               onClick={() => { setGrid(fit([])); toast.success('Cleared — nothing is saved until you Apply'); }}
               className="text-[13px] font-medium text-[#3D8BD0] hover:underline"
             >Clear All</button>
-            <button onClick={onClose} className="flex size-8 items-center justify-center rounded text-[#64748B] transition-colors hover:bg-[#F3F4F6]"><X size={18} /></button>
+            <button onClick={onClose} className="flex size-8 items-center justify-center rounded text-[#64748B] transition-colors hover:bg-[color:var(--dropdown-hover-background,#F3F4F6)]"><X size={18} /></button>
           </div>
         </div>
 
@@ -104,10 +104,10 @@ export function PortalTableContent({ value, onApply, onClose }: {
         </div>
 
         <div className="flex justify-end gap-2 px-5 py-3">
-          <button onClick={onClose} className="inline-flex h-8 items-center rounded border border-[#DFE5ED] bg-white px-3.5 text-[13px] font-medium text-[#364658] transition-colors hover:bg-[#F5F7FA]">Cancel</button>
+          <button onClick={onClose} className="inline-flex h-8 items-center rounded border border-[#DFE5ED] bg-white px-3.5 text-[13px] font-medium text-[#364658] transition-colors hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)]">Cancel</button>
           <button
             onClick={() => { onApply(trimGrid(grid)); onClose(); toast.success('Table content updated'); }}
-            className="inline-flex h-8 items-center rounded bg-[#3D8BD0] px-3.5 text-[13px] font-medium text-white transition-colors hover:bg-[#2d6ca0]"
+            className="inline-flex h-8 items-center rounded bg-[#3D8BD0] px-3.5 text-[13px] font-medium text-white transition-colors hover:bg-[color:var(--primary-button-hover-bg,#2d6ca0)]"
           >Apply</button>
         </div>
       </div>

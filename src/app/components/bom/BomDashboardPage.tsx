@@ -124,8 +124,8 @@ function ComponentList({ title, sub, rows, onClose, onOpen }: { title: string; s
   return (
     <SideDrawer title={title} sub={`${sub} · ${rows.length}`} width={820} flush onClose={onClose}>
       <div className="px-5 py-3"><TabSearch compact value={q} onChange={setQ} placeholder="Search components" /></div>
-      <div className="min-h-0 flex-1 overflow-auto px-1">
-        <table className="w-full table-fixed">
+      <div className="min-h-0 flex-1 overflow-auto">
+        <table className="w-full table-fixed [&_tr>:first-child]:!pl-5 [&_tr>:last-child]:!pr-5">
           <colgroup><col className="w-[130px]" /><col /><col className="w-[130px]" /><col className="w-[190px]" /><col className="w-[110px]" /></colgroup>
           <thead className="sticky top-0 border-b border-[color:var(--detail-border,#e5e7eb)] bg-[color:var(--page-background-color,#fff)]"><tr>{['ID', 'Component', 'Version', 'License', 'CVEs'].map((h) => <th key={h} className={th}>{h}</th>)}</tr></thead>
           <tbody className={lines}>

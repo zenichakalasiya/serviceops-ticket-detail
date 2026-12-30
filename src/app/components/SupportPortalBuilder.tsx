@@ -3710,7 +3710,7 @@ export function SupportPortalBuilder({ page, accent, onRename, onPublish, onSave
             AI sits apart at the BOTTOM and carries a standing gradient tint: it is not a fifth
             panel of the same kind, it is the shortcut past all four, so it reads as its own thing
             rather than the last item of a list. */}
-        <div data-tour="rail" className="flex w-[72px] flex-shrink-0 flex-col items-center gap-3 border-l border-[color:var(--detail-border,#e5e7eb)] bg-[color:var(--page-background-color,#fff)] py-4">
+        <div data-tour="rail" data-sp-rail="" className="flex w-[72px] flex-shrink-0 flex-col items-center gap-3 border-l border-[color:var(--detail-border,#e5e7eb)] bg-[color:var(--page-background-color,#fff)] py-4">
           {RAIL.map((r) => {
             const on = active === r.key && !collapsed;
             const ai = r.key === 'ai';
@@ -3722,7 +3722,7 @@ export function SupportPortalBuilder({ page, accent, onRename, onPublish, onSave
             return (
               <Tooltip key={r.key} delayDuration={0}><TooltipTrigger asChild>
               <button
-                onClick={() => openPanel(r.key)}
+                aria-pressed={on} onClick={() => openPanel(r.key)}
                 className={`flex w-[60px] flex-col items-center gap-1.5 rounded py-2 transition-all ${
                   ai ? 'mt-auto border' : ''
                 } ${

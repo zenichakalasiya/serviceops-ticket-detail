@@ -281,7 +281,7 @@ export function VmCveDrawer(stack: StackProps) {
   const tSub = 'mt-0.5 text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]';
   const kpis = [
     kpi('prio', 'Priority', <PrioPill p={c.priority} />, prioLabel(c.priority)),
-    kpi('sev', 'Severity', sevLabel(c.severity) || '—', undefined, ({ Critical: 'var(--red-60,#D92D20)', High: 'var(--orange-65,#EA580C)', Medium: 'var(--yellow-70,#CA8A04)', Low: 'var(--green-60,#16A34A)' } as Record<string, string>)[sevLabel(c.severity)]),
+    kpi('sev', 'Severity', sevLabel(c.severity) || '—', undefined, ({ Critical: 'var(--lvl-4,var(--red-60,#D92D20))', High: 'var(--lvl-3,var(--orange-65,#EA580C))', Medium: 'var(--lvl-2,var(--yellow-70,#CA8A04))', Low: 'var(--lvl-1,var(--green-60,#16A34A))' } as Record<string, string>)[sevLabel(c.severity)]),
     kpi('fix', 'Fix Available', fixWord, 'Yes: every endpoint it is on has a fix · Partly: only some do · No: none does', fixWord === 'Yes' ? 'var(--green-70,#15803D)' : fixWord === 'Partly' ? 'var(--orange-80,#B45309)' : 'var(--detail-tag-danger-text,#B42318)'),
     kpi('type', 'Vulnerability Type', c.type),
     /* Exploited (KEV) reads as an ALERT TAG at the end of the row, like the request page's SLA Overdue (Zeni, 30 Nov 2026) — shown only when it is */
@@ -325,7 +325,7 @@ export function VmCveDrawer(stack: StackProps) {
   ] as { key: string; n: number; unit: string; line: string; go: () => void; wide?: boolean }[];
   const zeroDay = isZeroDay(c) || c.priority === 'P0';
   const sevOf = (n: number) => fixSeverity(n);
-  const SEV_C: Record<string, string> = { Critical: 'var(--red-60,#EF4444)', Important: 'var(--yellow-60,#F59E0B)', Moderate: 'var(--yellow-60,#EAB308)', Low: 'var(--green-50,#22C55E)', Unspecified: 'var(--detail-text-faint,#94A3B8)' };
+  const SEV_C: Record<string, string> = { Critical: 'var(--lvl-4,var(--red-60,#EF4444))', Important: 'var(--lvl-3,var(--yellow-60,#F59E0B))', Moderate: 'var(--lvl-2,var(--yellow-60,#EAB308))', Low: 'var(--lvl-1,var(--green-50,#22C55E))', Unspecified: 'var(--detail-text-faint,#94A3B8)' };
   const patchSev = ['Critical', 'Important', 'Moderate', 'Low', 'Unspecified'].map((s) => ({ label: s, value: patches.filter((p) => sevOf(p.fix.maxCvss) === s).length, color: SEV_C[s] })).filter((s) => s.value);
   const epList = [...new Map(c.hits.map((h) => [h.endpointId, h])).values()];
   const descText = c.desc || `${c.title ? `${c.title}. ` : ''}No description available.`;
@@ -536,20 +536,20 @@ export function VmCveDrawer(stack: StackProps) {
       </>}
     >
       {tab === 'overview' && (
-        <div className="relative space-y-8 px-6 pb-6 pt-4">
+        <div data-tf-cards925="" className="relative space-y-8 px-6 pb-6 pt-4">
           {/* ⚠️ Zero-day (P0) ONLY: ONE thin banner above the Description that says it is a zero-day (Zeni, 26 Nov 2026).
                  No heading, no "Act now", and the four tiles (Impacted Endpoints, Patch Available On, No Patch Yet On,
                  Exposed For) are gone. */}
           {zeroDay && (
-            <div className="!mb-3 flex flex-wrap items-center gap-x-3 gap-y-1 rounded-lg border border-[color:var(--red-20,#FECDCA)] bg-[color:var(--detail-tag-danger-bg,#FEF3F2)] px-4 py-2">
+            <div data-tf-tone="red" className="!mb-3 flex flex-wrap items-center gap-x-3 gap-y-1 rounded-lg border border-[color:var(--red-20,#FECDCA)] bg-[color:var(--detail-tag-danger-bg,#FEF3F2)] px-4 py-2">
               <PrioPill p={c.priority} />
-              <span className="text-[13px] font-semibold text-[color:var(--detail-tag-danger-text,#B42318)]">Zero-day:</span>
-              <span className="min-w-0 flex-1 text-[13px] text-[color:var(--detail-text-secondary,#64748B)]">{VERDICT[c.priority][1]}</span>
+              <span className="text-[13px] font-semibold text-[color:var(--tone-ink,var(--detail-tag-danger-text,#B42318))]">Zero-day:</span>
+              <span className="min-w-0 flex-1 text-[13px] text-[color:var(--detail-text-secondary,#64748B)] [:root[data-theme=dark-theme]_&]:text-[color:var(--tw-zinc-300,var(--detail-text,#d4d4d8))]">{VERDICT[c.priority][1]}</span>
             </div>
           )}
 
           {/* Description: one plain outlined box, as on the ticket details page (Zeni, 26 Nov 2026) */}
-          <div className="rounded-lg border border-[color:var(--detail-border,#e5e7eb)] bg-[color:var(--page-background-color,#fff)] px-5 py-4">
+          <div className="rounded-lg border border-[color:var(--detail-border,#e5e7eb)] bg-[color:var(--page-background-color,#fff)] p-4">
             <h3 className={`${secH} mb-2`}>Description</h3>
             <p className={`whitespace-pre-line text-[13px] leading-[1.6] ${c.desc ? 'text-[color:var(--detail-text,#364658)]' : 'text-[color:var(--detail-text-muted,#7B8FA5)]'} ${descOpen ? '' : 'line-clamp-2'}`}>{descText}</p>
             {descText.length > 220 && <button type="button" onClick={() => setDescOpen((o) => !o)} className="mt-1.5 inline-flex items-center gap-1 text-[13px] font-medium text-[color:var(--page-link-color,#3D8BD0)] hover:underline">{descOpen ? 'View less' : 'View more'}<ChevronDown size={14} className={descOpen ? 'rotate-180' : ''} /></button>}

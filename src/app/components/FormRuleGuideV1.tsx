@@ -33,13 +33,13 @@ export const FORM_RULE_GUIDE_SEEN = 'formRuleGuideSeen';
 const BLUE = '#3D8BD0';
 const ORANGE = '#F58518';
 const GREEN = '#5E9E1E';
-const AMBER = '#D97706';
-const RED = '#DC2626';
+const AMBER = 'var(--dual-orange-80-65,#D97706)';
+const RED = 'var(--pal-red-60,#DC2626)';
 const INK = '#1E293B';
 const MUTED = '#64748B';
 const LINE = '#DFE5ED';
 const PAPER = '#FFFFFF';
-const YOU = '#7C3AED';
+const YOU = 'var(--pal-purple-80,#7C3AED)';
 const FONT = 'Inter, system-ui, -apple-system, sans-serif';
 
 export interface GuideChapter { name: string; title: string; desc: string; ground: string; blob: string }
@@ -47,22 +47,22 @@ export interface GuideChapter { name: string; title: string; desc: string; groun
 export const GUIDE_CHAPTERS: GuideChapter[] = [
   { name: 'When', title: 'When — pick when the rule runs',
     desc: 'Choose the event, new or existing requests, and who it’s for. It shows up in the flow as WHEN.',
-    ground: '#EFF6FF', blob: '#DBEAFE' },
+    ground: '#EFF6FF', blob: 'var(--pal-cyan-10,#DBEAFE)' },
   { name: 'Check if', title: 'Check if — add conditions',
     desc: 'Add checks like “Priority is High”, joined with AND or OR. Each one joins the CHECK IF step.',
-    ground: '#FFF7ED', blob: '#FFEDD5' },
+    ground: '#FFF7ED', blob: 'var(--dual-yellow-10-100,#FFEDD5)' },
   { name: 'Then', title: 'Then — choose what happens',
     desc: 'Pick an action and the field it changes. Every action becomes a step after THEN.',
-    ground: '#F0FDF4', blob: '#DCFCE7' },
+    ground: '#F0FDF4', blob: 'var(--dual-green-10-100,#DCFCE7)' },
   { name: 'Similar', title: 'Similar rules',
     desc: 'Another rule with the same trigger and conditions shows in Similar rules — add your actions there.',
-    ground: '#FEFCE8', blob: '#FEF3C7' },
+    ground: 'var(--dual-yellow-05-100,#FEFCE8)', blob: 'var(--pal-orange-20,#FEF3C7)' },
   { name: 'Conflicts', title: 'Conflicts',
     desc: 'If another rule changes the same field the opposite way, the row turns red. Click ⚠ to see which.',
-    ground: '#FEF2F2', blob: '#FEE2E2' },
+    ground: '#FEF2F2', blob: 'var(--dual-magenta-10-100,#FEE2E2)' },
   { name: 'Save', title: 'Save the rule',
     desc: 'Check the rule reads the way you want, then click Save Rule. It starts working right away.',
-    ground: '#EEF2FF', blob: '#E0E7FF' },
+    ground: '#EEF2FF', blob: 'var(--dual-neutral-30-140,#E0E7FF)' },
 ];
 
 /**
@@ -184,9 +184,9 @@ function Cursor({ at, press, n }: { at: [number, number]; press?: boolean; n: nu
 function Sel({ x, y, w, v, ph, tone, fill = PAPER, lit }: { x: number; y: number; w: number; v?: string; ph?: string; tone?: string; fill?: string; lit?: boolean }) {
   return (
     <g>
-      <rect x={x} y={y} width={w} height="10" rx="2" fill={fill} stroke={lit ? BLUE : '#D5DEE8'} strokeWidth={lit ? 0.9 : 0.6} style={{ transition: T }} />
-      <Txt x={x + 3.5} y={y + 6.7} s={4.4} w={v ? 500 : 400} c={v ? (tone ?? INK) : '#98A2B3'}>{v ?? ph}</Txt>
-      <path d={`M${x + w - 6} ${y + 4.2} l1.6 1.6 l1.6 -1.6`} fill="none" stroke="#98A2B3" strokeWidth="0.6" strokeLinecap="round" />
+      <rect x={x} y={y} width={w} height="10" rx="2" fill={fill} stroke={lit ? BLUE : 'var(--pal-indigo-20,#D5DEE8)'} strokeWidth={lit ? 0.9 : 0.6} style={{ transition: T }} />
+      <Txt x={x + 3.5} y={y + 6.7} s={4.4} w={v ? 500 : 400} c={v ? (tone ?? INK) : 'var(--dual-neutral-70-50,#98A2B3)'}>{v ?? ph}</Txt>
+      <path d={`M${x + w - 6} ${y + 4.2} l1.6 1.6 l1.6 -1.6`} fill="none" stroke="var(--dual-neutral-70-50,#98A2B3)" strokeWidth="0.6" strokeLinecap="round" />
     </g>
   );
 }
@@ -206,7 +206,7 @@ function Head({ y, I, tone, lead, rest, rotate }: { y: number; I: LucideIcon; to
 function AddRow({ y, text }: { y: number; text: string }) {
   return (
     <g className="pt-fade">
-      <rect x="18" y={y} width="170" height="10" rx="2" fill={PAPER} fillOpacity="0.6" stroke="#B6C3D1" strokeWidth="0.6" strokeDasharray="2.6 2" />
+      <rect x="18" y={y} width="170" height="10" rx="2" fill={PAPER} fillOpacity="0.6" stroke="var(--pal-indigo-30,#B6C3D1)" strokeWidth="0.6" strokeDasharray="2.6 2" />
       <Ico I={Plus} cx={86} cy={y + 5} s={4.4} c={MUTED} />
       <Txt x={90} y={y + 6.7} s={4.4} w={500} c={MUTED}>{text}</Txt>
     </g>
@@ -251,7 +251,7 @@ const Slot = ({ b, tone }: { b: { x: number; y: number; w: number; h: number }; 
 );
 
 /** A connector that DRAWS ITSELF in when it first appears, then carries a slow running dash. */
-function Wire({ d, tone = '#A5BAD0' }: { d: string; tone?: string }) {
+function Wire({ d, tone = 'var(--dual-indigo-60-40,#A5BAD0)' }: { d: string; tone?: string }) {
   return (
     <g>
       <path d={d} fill="none" stroke={tone} strokeWidth="0.9" pathLength={1} strokeDasharray="1" className="fg-draw" />
@@ -279,7 +279,7 @@ function GuideScene({ f, n }: { f: GFrame; n: number }) {
         <filter id="fg-lift" x="-20%" y="-20%" width="140%" height="170%">
           <feDropShadow dx="0" dy="4" stdDeviation="4.5" floodColor="#101828" floodOpacity="0.2" />
         </filter>
-        <pattern id="fg-dots" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="0.5" fill="#D5DEE8" /></pattern>
+        <pattern id="fg-dots" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="0.5" fill="var(--pal-indigo-20,#D5DEE8)" /></pattern>
       </defs>
       <rect x="0" y="0" width="320" height="180" fill={c.ground} style={{ transition: T }} />
       <circle cx="296" cy="6" r="60" fill={c.blob} style={{ transition: T }} />
@@ -344,7 +344,7 @@ function GuideScene({ f, n }: { f: GFrame; n: number }) {
           <Sel x={67} y={A2} w={f.clash ? 108 : 121} v="Description" fill={f.clash ? '#FFF8F7' : PAPER} />
           {f.clash && (
             <g className="pt-pop">
-              <circle cx={184} cy={A2 + 5} r="4.4" fill="#FEE2E2" />
+              <circle cx={184} cy={A2 + 5} r="4.4" fill="var(--dual-magenta-10-100,#FEE2E2)" />
               <Ico I={AlertTriangle} cx={184} cy={A2 + 4.8} s={5} c={RED} />
             </g>
           )}
@@ -390,7 +390,7 @@ function GuideScene({ f, n }: { f: GFrame; n: number }) {
             : <Slot b={IN} tone={focus === 'if' ? ORANGE : undefined} />}
           <g style={{ opacity: act > 0 ? 1 : 0.5, transition: T }}>
             <circle cx={HUB.cx} cy={HUB.cy} r={HUB.r} fill={PAPER} stroke={act > 0 ? '#C5E1A5' : '#C5D0DC'} strokeWidth="0.6" strokeDasharray={act > 0 ? undefined : '2 1.6'} />
-            <Txt x={HUB.cx} y={HUB.cy + 1.4} s={3.4} w={700} c={act > 0 ? GREEN : '#98A2B3'} anchor="middle">THEN</Txt>
+            <Txt x={HUB.cx} y={HUB.cy + 1.4} s={3.4} w={700} c={act > 0 ? GREEN : 'var(--dual-neutral-70-50,#98A2B3)'} anchor="middle">THEN</Txt>
           </g>
           {act > 0
             ? <FNode key="a1" b={AN1} tone="#89C540" I={Workflow} label="ACTION" ping={f.flash === 'a1'} active={focus === 'a1'} lines={[<Txt key="l" x={AN1.x + 4} y={AN1.y + 15.6} s={4.2}><tspan fontWeight={600}>Mandate</tspan> Urgency</Txt>]} />
@@ -409,8 +409,8 @@ function GuideScene({ f, n }: { f: GFrame; n: number }) {
             return (
               <g key={t}>
                 <Txt x={x} y={F.top + 9} s={4.6} w={on ? 600 : 500} c={on ? BLUE : MUTED}>{t}</Txt>
-                <rect x={x + (i ? 29 : 23)} y={F.top + 4.6} width="7" height="5.6" rx="1.2" fill={i ? '#FFF4E5' : '#FEF2F2'} />
-                <Txt x={x + (i ? 32.5 : 26.5)} y={F.top + 8.8} s={3.8} w={700} c={i ? '#B45309' : RED} anchor="middle">1</Txt>
+                <rect x={x + (i ? 29 : 23)} y={F.top + 4.6} width="7" height="5.6" rx="1.2" fill={i ? 'var(--dual-orange-10-100,#FFF4E5)' : '#FEF2F2'} />
+                <Txt x={x + (i ? 32.5 : 26.5)} y={F.top + 8.8} s={3.8} w={700} c={i ? 'var(--pal-orange-70,#B45309)' : RED} anchor="middle">1</Txt>
                 {on && <rect x={x} y={F.top + 12} width={i ? 37 : 31} height="1.2" fill={BLUE} />}
               </g>
             );
@@ -425,7 +425,7 @@ function GuideScene({ f, n }: { f: GFrame; n: number }) {
               <rect x={RX + 5} y="43" width={RW - 10} height="16" rx="3" fill={PAPER} stroke="#E8EDF3" strokeWidth="0.6" />
               <Ico I={ChevronRight} cx={RX + 10} cy={48} s={4} c="#7B8FA5" />
               <Txt x={RX + 14} y={49.4} s={4} w={600}>Common trigger, conditions &amp; actions</Txt>
-              <Txt x={RX + 14} y={55.4} s={3.5} c="#98A2B3">shared by your rule and 1 similar rule</Txt>
+              <Txt x={RX + 14} y={55.4} s={3.5} c="var(--dual-neutral-70-50,#98A2B3)">shared by your rule and 1 similar rule</Txt>
               {/* the similar rule's own card */}
               <rect x={RX + 5} y="63" width={RW - 10} height="52" rx="3" fill={PAPER} stroke="#E8EDF3" strokeWidth="0.6" />
               <path d={`M${RX + 8} 63 h${RW - 16} a3 3 0 0 1 3 3 v10 h-${RW - 10} v-10 a3 3 0 0 1 3 -3 z`} fill="#F6F9FC" />
@@ -434,15 +434,15 @@ function GuideScene({ f, n }: { f: GFrame; n: number }) {
               <Txt x={RX + 14} y={71.2} s={4.4} w={600}>Major Incident Rule</Txt>
               <Txt x={RX + RW - 8} y={71.2} s={3.8} w={500} c={BLUE} anchor="end">Open rule ↗</Txt>
               <Txt x={RX + 9} y={84} s={3.5} c="#7B8FA5">Matches your rule</Txt>
-              <path d={`M${RX + 9.5} 88.6 l1.2 1.2 l2.2 -2.4`} fill="none" stroke="#16A34A" strokeWidth="0.8" strokeLinecap="round" />
+              <path d={`M${RX + 9.5} 88.6 l1.2 1.2 l2.2 -2.4`} fill="none" stroke="var(--dual-green-80-60,#16A34A)" strokeWidth="0.8" strokeLinecap="round" />
               <Txt x={RX + 15} y={90.4} s={4.1}>Mandates Urgency</Txt>
               <Txt x={RX + 9} y={99} s={3.5} c="#7B8FA5">Its other actions</Txt>
-              <circle cx={RX + 11} cy={104} r="0.9" fill="#98A2B3" />
+              <circle cx={RX + 11} cy={104} r="0.9" fill="var(--dual-neutral-70-50,#98A2B3)" />
               <Txt x={RX + 15} y={105.4} s={4.1}>Shows Category</Txt>
               {/* the advice, one line, pinned at the foot */}
               <rect x={RX} y="157" width={RW} height="17" fill="#EFF6FD" />
               <Ico I={Info} cx={RX + 7} cy={165.5} s={4} c={BLUE} />
-              <Txt x={RX + 12} y={166.9} s={3.6} c="#1D3A5C">Add your actions to one of these rules…</Txt>
+              <Txt x={RX + 12} y={166.9} s={3.6} c="var(--dual-neutral-110-80,#1D3A5C)">Add your actions to one of these rules…</Txt>
               <Ico I={Info} cx={RX + RW - 6} cy={165.5} s={4} c="#7B8FA5" />
             </g>
           ) : (
@@ -453,8 +453,8 @@ function GuideScene({ f, n }: { f: GFrame; n: number }) {
               <rect x={RX + 30.5} y="43" width="23.5" height="8" rx="1.6" fill={PAPER} />
               <Txt x={RX + 42.2} y={48.6} s={3.8} w={600} anchor="middle">By field</Txt>
               <rect x={RX + 60} y="42" width={RW - 65} height="10" rx="2" fill={PAPER} stroke="#DFE5ED" strokeWidth="0.5" />
-              <Ico I={Search} cx={RX + 64.5} cy={47} s={3.6} c="#98A2B3" />
-              <Txt x={RX + 68} y={48.4} s={3.6} c="#98A2B3">Search fields…</Txt>
+              <Ico I={Search} cx={RX + 64.5} cy={47} s={3.6} c="var(--dual-neutral-70-50,#98A2B3)" />
+              <Txt x={RX + 68} y={48.4} s={3.6} c="var(--dual-neutral-70-50,#98A2B3)">Search fields…</Txt>
               {/* the open field, tinted red, with its pair of cards */}
               <rect x={RX + 5} y="56" width={RW - 10} height="66" rx="3" fill={PAPER} stroke="#FCA5A5" strokeWidth="0.6" />
               <path d={`M${RX + 8} 56 h${RW - 16} a3 3 0 0 1 3 3 v10 h-${RW - 10} v-10 a3 3 0 0 1 3 -3 z`} fill="#FEF3F2" />
@@ -470,7 +470,7 @@ function GuideScene({ f, n }: { f: GFrame; n: number }) {
                     <Txt x={x + 3.5} y={87.6} s={3.6} c={tone}>{k}</Txt>
                     <Txt x={x + 3.5} y={95} s={4.4}>{verb}</Txt>
                     <Txt x={x + 3.5} y={100.6} s={4.4}>description</Txt>
-                    <Txt x={x + 3.5} y={111.6} s={3.4} c="#98A2B3">{ex}</Txt>
+                    <Txt x={x + 3.5} y={111.6} s={3.4} c="var(--dual-neutral-70-50,#98A2B3)">{ex}</Txt>
                   </g>
                 );
               })}
@@ -481,7 +481,7 @@ function GuideScene({ f, n }: { f: GFrame; n: number }) {
               {/* the help bar */}
               <line x1={RX} x2={RX + RW} y1="157" y2="157" stroke="#EEF2F6" strokeWidth="0.6" />
               <Ico I={Lightbulb} cx={RX + 7} cy={165.5} s={4} c="#F59E0B" />
-              <Txt x={RX + 12} y={166.9} s={3.8} w={500} c="#364658">How do I resolve these conflicts? ›</Txt>
+              <Txt x={RX + 12} y={166.9} s={3.8} w={500} c="var(--dual-neutral-110-80,#364658)">How do I resolve these conflicts? ›</Txt>
               <Ico I={Info} cx={RX + RW - 6} cy={165.5} s={4} c="#7B8FA5" />
             </g>
           )}
@@ -492,11 +492,11 @@ function GuideScene({ f, n }: { f: GFrame; n: number }) {
       {f.save === 'done' && (
         <g className="pt-pop">
           <rect x="44" y="150" width="112" height="20" rx="6" fill={INK} filter="url(#fg-lift)" />
-          <circle cx="57" cy="160" r="5" fill="#16A34A" />
+          <circle cx="57" cy="160" r="5" fill="var(--dual-green-80-60,#16A34A)" />
           <path d="M54.8 160 l1.6 1.6 l3 -3.2" stroke={PAPER} strokeWidth="1.1" fill="none" strokeLinecap="round" strokeLinejoin="round" />
           <Txt x={67} y={162.2} s={6} w={600} c={PAPER}>Rule saved</Txt>
           {[[-8, -6], [6, -9], [16, -2], [-14, 3]].map(([dx, dy], i) => (
-            <circle key={i} cx={285 + dx} cy={13 + dy} r="1.5" fill={['#F59E0B', '#10B981', YOU, BLUE][i]} className="pt-burst" style={{ animationDelay: `${i * 70}ms` }} />
+            <circle key={i} cx={285 + dx} cy={13 + dy} r="1.5" fill={['#F59E0B', 'var(--dual-green-80-60,#10B981)', YOU, BLUE][i]} className="pt-burst" style={{ animationDelay: `${i * 70}ms` }} />
           ))}
         </g>
       )}
@@ -560,7 +560,7 @@ export function FormRuleGuideDockV1({ onClose, right = 20 }: { onClose: () => vo
       data-form-rule-guide
       onClick={(e) => e.stopPropagation()}
       style={big ? undefined : { right }}
-      className={`overflow-hidden rounded-2xl bg-[#1F2937] shadow-[0_24px_48px_-12px_rgba(0,0,0,0.55)] ${big ? 'w-[min(960px,calc(100vw-64px))]' : 'fixed bottom-5 z-[9000] w-[360px]'}`}
+      className={`overflow-hidden rounded-2xl bg-[color:var(--pal-neutral-130,#1F2937)] shadow-[0_24px_48px_-12px_rgba(0,0,0,0.55)] ${big ? 'w-[min(960px,calc(100vw-64px))]' : 'fixed bottom-5 z-[9000] w-[360px]'}`}
     >
       <div className="flex items-center gap-2 px-4 pb-2 pt-3">
         <span className="flex flex-1 items-center gap-1.5 text-[12px] font-medium text-white/55"><CirclePlay size={14} />Rule builder basics</span>
@@ -647,7 +647,7 @@ const STEPS: GuideStep[] = [
     example: <>When the form is being filled, <b>if</b> Priority is High, <b>then</b> make Urgency mandatory.</>,
   },
   {
-    I: Copy, tone: AMBER, tint: '#FFF4E5', title: 'Similar rules — reuse before you add',
+    I: Copy, tone: AMBER, tint: 'var(--dual-orange-10-100,#FFF4E5)', title: 'Similar rules — reuse before you add',
     points: [
       <>A rule is <b>similar</b> when it already uses the same event and the same conditions as yours.</>,
       <>Instead of creating another rule, open it and add your actions there — fewer rules are easier to look after.</>,
@@ -678,7 +678,7 @@ export function FormRuleHelpGuide({ onWatch }: { onWatch: () => void }) {
   return (
     <div className="flex flex-col gap-4 p-4">
       {/* Watch first — the video says in one minute what the steps below say in words. */}
-      <div className="flex items-center gap-3 rounded-lg border border-[#D6E6F5] bg-[#F3F8FD] p-3">
+      <div className="flex items-center gap-3 rounded-lg border border-[color:var(--dual-indigo-20-90,#D6E6F5)] bg-[#F3F8FD] p-3">
         <span className="flex size-9 flex-shrink-0 items-center justify-center rounded-full bg-white text-[#3D8BD0] shadow-sm"><CirclePlay size={18} /></span>
         <div className="min-w-0 flex-1">
           <div className="text-[13px] font-semibold text-[#1D2A3E]">New to form rules?</div>
@@ -692,7 +692,7 @@ export function FormRuleHelpGuide({ onWatch }: { onWatch: () => void }) {
 
       <div>
         <div className="text-[14px] font-semibold text-[#1D2A3E]">How to build a form rule</div>
-        <p className="mt-0.5 text-[12px] text-[#64748B]">A rule changes the request form on its own: <b className="font-medium text-[#364658]">when</b> something happens, <b className="font-medium text-[#364658]">check if</b> it matches, <b className="font-medium text-[#364658]">then</b> do something to a field.</p>
+        <p className="mt-0.5 text-[12px] text-[#64748B]">A rule changes the request form on its own: <b className="font-medium text-[color:var(--dual-neutral-110-80,#364658)]">when</b> something happens, <b className="font-medium text-[color:var(--dual-neutral-110-80,#364658)]">check if</b> it matches, <b className="font-medium text-[color:var(--dual-neutral-110-80,#364658)]">then</b> do something to a field.</p>
       </div>
 
       <ol className="flex flex-col">
@@ -703,27 +703,27 @@ export function FormRuleHelpGuide({ onWatch }: { onWatch: () => void }) {
             <li key={s.title} className="relative flex gap-3">
               {/* the rail between the step badges */}
               {!lastStep && <span className="absolute bottom-0 left-[13px] top-8 w-px bg-[#E2E8F0]" />}
-              <span className="relative z-[1] mt-0.5 flex size-[27px] flex-shrink-0 items-center justify-center rounded-full border border-[#DFE5ED] bg-white text-[#364658]">
+              <span className="relative z-[1] mt-0.5 flex size-[27px] flex-shrink-0 items-center justify-center rounded-full border border-[#DFE5ED] bg-white text-[color:var(--dual-neutral-110-80,#364658)]">
                 <span className="text-[12px] font-semibold">{i + 1}</span>
               </span>
               <div className={'min-w-0 flex-1 ' + (lastStep ? '' : 'pb-4')}>
                 <button type="button" onClick={() => toggle(i)} aria-expanded={on}
                   className="flex w-full items-center gap-2 rounded py-1 text-left">
                   <span className="min-w-0 flex-1 text-[13px] font-semibold text-[#1D2A3E]">{s.title}</span>
-                  <ChevronDown size={15} className={'flex-shrink-0 text-[#98A2B3] transition-transform ' + (on ? 'rotate-180' : '')} />
+                  <ChevronDown size={15} className={'flex-shrink-0 text-[color:var(--dual-neutral-70-50,#98A2B3)] transition-transform ' + (on ? 'rotate-180' : '')} />
                 </button>
                 {on && (
                   <div className="mt-1.5">
                     <ul className="space-y-1.5">
                       {s.points.map((p, k) => (
-                        <li key={k} className="flex gap-2 text-[12.5px] leading-[1.55] text-[#475569] [&_b]:font-semibold [&_b]:text-[#1D2A3E]">
-                          <span className="mt-[7px] size-1.5 flex-shrink-0 rounded-full" style={{ backgroundColor: "#98A2B3" }} />
+                        <li key={k} className="flex gap-2 text-[12.5px] leading-[1.55] text-[color:var(--pal-neutral-100,#475569)] [&_b]:font-semibold [&_b]:text-[#1D2A3E]">
+                          <span className="mt-[7px] size-1.5 flex-shrink-0 rounded-full" style={{ backgroundColor: "var(--dual-neutral-70-50,#98A2B3)" }} />
                           <span className="min-w-0">{p}</span>
                         </li>
                       ))}
                     </ul>
                     {s.example && (
-                      <div className="mt-2.5 rounded-md bg-[#F8FAFC] px-3 py-2 text-[12px] leading-[1.55] text-[#475569] [&_b]:font-semibold [&_b]:text-[#1D2A3E]">
+                      <div className="mt-2.5 rounded-md bg-[#F8FAFC] px-3 py-2 text-[12px] leading-[1.55] text-[color:var(--pal-neutral-100,#475569)] [&_b]:font-semibold [&_b]:text-[#1D2A3E]">
                         <div className="mb-0.5 text-[10.5px] font-semibold uppercase tracking-wide text-[#7B8FA5]">Example</div>
                         {s.example}
                       </div>

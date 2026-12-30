@@ -18,14 +18,14 @@ export const VM_PRIO_OPTIONS = [
   { label: 'P4', color: 'var(--detail-text-faint,#94A3B8)', hint: 'Other: lower severity or not applicable here' },
 ];
 export const VM_SEVERITY_OPTIONS = [
-  { label: 'Critical', color: 'var(--red-60,#D92D20)' }, { label: 'High', color: 'var(--orange-65,#EA580C)' }, { label: 'Medium', color: 'var(--yellow-60,#EAB308)' }, { label: 'Low', color: 'var(--green-60,#16A34A)' },
+  { label: 'Critical', color: 'var(--lvl-4,var(--red-60,#D92D20))' }, { label: 'High', color: 'var(--lvl-3,var(--orange-65,#EA580C))' }, { label: 'Medium', color: 'var(--lvl-2,var(--yellow-60,#EAB308))' }, { label: 'Low', color: 'var(--lvl-1,var(--green-60,#16A34A))' },
 ];
 export const VM_PATCH_SEVERITY_OPTIONS = [
-  { label: 'Critical', color: 'var(--red-60,#DC2626)' }, { label: 'Important', color: 'var(--orange-65,#F97316)' }, { label: 'Moderate', color: 'var(--yellow-60,#F59E0B)' }, { label: 'Low', color: 'var(--green-50,#22C55E)' }, { label: 'Unspecified', color: 'var(--detail-text-faint,#94A3B8)' },
+  { label: 'Critical', color: 'var(--lvl-4,var(--red-60,#DC2626))' }, { label: 'Important', color: 'var(--lvl-3,var(--orange-65,#F97316))' }, { label: 'Moderate', color: 'var(--lvl-2,var(--yellow-60,#F59E0B))' }, { label: 'Low', color: 'var(--lvl-1,var(--green-50,#22C55E))' }, { label: 'Unspecified', color: 'var(--detail-text-faint,#94A3B8)' },
 ];
 /* The same words vmData's EPSS_BANDS use (this file must not import vmData). */
 export const VM_EPSS_OPTIONS = [
-  { label: 'Very high (50% or more)', color: 'var(--detail-tag-danger-text,#B42318)' }, { label: 'High (10% to 50%)', color: 'var(--red-60,#DC2626)' }, { label: 'Elevated (1% to 10%)', color: 'var(--orange-65,#F97316)' },
+  { label: 'Very high (50% or more)', color: 'var(--detail-tag-danger-text,#B42318)' }, { label: 'High (10% to 50%)', color: 'var(--lvl-3,var(--red-60,#DC2626))' }, { label: 'Elevated (1% to 10%)', color: 'var(--orange-65,#F97316)' },
   { label: 'Low (under 1%)', color: 'var(--detail-text-faint,#94A3B8)' }, { label: 'Not scored', color: 'var(--border-color-hover,#CBD5E1)' },
 ];
 const YES_BAD = [{ label: 'Yes', color: 'var(--red-60,#DC2626)' }, { label: 'No', color: 'var(--detail-text-faint,#94A3B8)' }];
@@ -149,8 +149,8 @@ export const setVmDrill = (page: string, rules: Rule[]) => { pending = { page, r
 export const takeVmDrill = (page: string) => { if (pending?.page !== page) return undefined; const r = pending.rules; pending = null; return r; };
 
 /* Exceptions (Zeni, 1 Dec 2026) */
-export const VM_EXC_TYPE_OPTIONS = [{ label: 'False positive', color: 'var(--purple-80,#7C3AED)' }, { label: 'Accepted risk', color: '#D97706' }];
-export const VM_EXC_VALIDITY_OPTIONS = [{ label: 'Permanent', color: 'var(--detail-text-muted,#64748B)' }, { label: 'Temporary', color: 'var(--info-color,#3D8BD0)' }, { label: 'Expired', color: '#B6C0CC' }];
+export const VM_EXC_TYPE_OPTIONS = [{ label: 'False positive', color: 'var(--purple-80,#7C3AED)' }, { label: 'Accepted risk', color: 'var(--dual-orange-80-65,#D97706)' }];
+export const VM_EXC_VALIDITY_OPTIONS = [{ label: 'Permanent', color: 'var(--detail-text-muted,#64748B)' }, { label: 'Temporary', color: 'var(--info-color,#3D8BD0)' }, { label: 'Expired', color: 'var(--dual-indigo-60-30,#B6C0CC)' }];
 export const VM_EXC_FILTER_ATTRS: Attr[] = [
   { key: 'subject', label: 'Exception', icon: Bug, type: 'text' },
   { key: 'x_excType', label: 'Type', icon: ShieldCheck, type: 'select', options: VM_EXC_TYPE_OPTIONS },

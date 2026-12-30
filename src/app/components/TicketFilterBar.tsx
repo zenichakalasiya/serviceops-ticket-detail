@@ -74,7 +74,7 @@ export interface Attr {
 }
 
 const STATUS_OPTS = [
-  { label: 'Open', color: 'var(--blue-40,#3D8BD0)' },
+  { label: 'Open', color: 'var(--status-open,var(--blue-40,#3D8BD0))' },
   { label: 'In Progress', color: 'var(--blue-40,#3D8BD0)' },
   { label: 'Pending', color: 'var(--orange-50,#fb923c)' },
   { label: 'Completed', color: 'var(--green-50,#22c55e)' },
@@ -82,10 +82,10 @@ const STATUS_OPTS = [
   { label: 'Cancelled', color: 'var(--red-60,#ef4444)' },
 ];
 const PRIORITY_OPTS = [
-  { label: 'Low', color: 'var(--green-50,#22c55e)' },
-  { label: 'Medium', color: 'var(--orange-50,#fb923c)' },
-  { label: 'High', color: 'var(--red-60,#ef4444)' },
-  { label: 'Urgent', color: 'var(--red-60,#dc2626)' },
+  { label: 'Low', color: 'var(--lvl-1,var(--green-50,#22c55e))' },
+  { label: 'Medium', color: 'var(--lvl-2,var(--orange-50,#fb923c))' },
+  { label: 'High', color: 'var(--lvl-3,var(--red-60,#ef4444))' },
+  { label: 'Urgent', color: 'var(--lvl-4,var(--red-60,#dc2626))' },
 ];
 const SLA_OPTS = [
   { label: 'Breached', color: 'var(--red-60,#ef4444)' },

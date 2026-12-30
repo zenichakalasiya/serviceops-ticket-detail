@@ -60,13 +60,13 @@ export function BlankTicketConversationView({
       <div className="sticky top-[48px] z-10 bg-[color:var(--page-background-color,#fff)] flex items-center justify-between mb-6 py-3 px-6 -mx-6">
         <div className="flex gap-2 flex-shrink-0 whitespace-nowrap">
           <button 
-            className={`text-[14px] font-medium px-3 py-1.5 rounded ${activeConversationTab === 'all' ? 'bg-[color:var(--detail-segment-active-bg,#f1f5f9)] text-[color:var(--detail-text,#334155)]' : 'text-[color:var(--detail-text-secondary,#6b7280)] hover:text-[color:var(--detail-text,#364658)]'}`}
+            data-switch="" aria-pressed={activeConversationTab === 'all'} className={`text-[13px] font-medium px-2.5 py-1.5 rounded transition-colors ${activeConversationTab === 'all' ? 'border border-[color:var(--switch-active-border,var(--detail-accent,#3D8BD0))] bg-[color:var(--switch-active-bg,var(--detail-pill-bg,#EBF5FF))] text-[color:var(--switch-active-text,var(--detail-accent,#3D8BD0))]' : 'border border-[color:var(--switch-border,var(--default-button-border,#DFE5ED))] bg-[color:var(--switch-bg,var(--page-background-color,#fff))] text-[color:var(--switch-text,var(--default-button-text,#364658))] hover:bg-[color:var(--switch-hover-bg,var(--dropdown-hover-background,#F5F7FA))] hover:border-[color:var(--switch-hover-border,var(--detail-accent,#3D8BD0))]'}`}
             onClick={() => setActiveConversationTab('all')}
           >
             All Activities
           </button>
           <button 
-            className={`text-[14px] font-medium px-3 py-1.5 rounded ${activeConversationTab === 'technician' ? 'bg-[color:var(--detail-segment-active-bg,#f1f5f9)] text-[color:var(--detail-text,#334155)]' : 'text-[color:var(--detail-text-secondary,#6b7280)] hover:text-[color:var(--detail-text,#364658)]'}`}
+            data-switch="" aria-pressed={activeConversationTab === 'technician'} className={`text-[13px] font-medium px-2.5 py-1.5 rounded transition-colors ${activeConversationTab === 'technician' ? 'border border-[color:var(--switch-active-border,var(--detail-accent,#3D8BD0))] bg-[color:var(--switch-active-bg,var(--detail-pill-bg,#EBF5FF))] text-[color:var(--switch-active-text,var(--detail-accent,#3D8BD0))]' : 'border border-[color:var(--switch-border,var(--default-button-border,#DFE5ED))] bg-[color:var(--switch-bg,var(--page-background-color,#fff))] text-[color:var(--switch-text,var(--default-button-text,#364658))] hover:bg-[color:var(--switch-hover-bg,var(--dropdown-hover-background,#F5F7FA))] hover:border-[color:var(--switch-hover-border,var(--detail-accent,#3D8BD0))]'}`}
             onClick={() => setActiveConversationTab('technician')}
           >
             Technician
@@ -195,7 +195,7 @@ export function BlankTicketConversationView({
               <div className={`rounded-lg p-4 mt-2 ${
                 conversation.type === 'note' || conversation.type === 'collaborate'
                   ? 'bg-[rgba(245,133,24,0.10)] border-l-2 border-[color:var(--orange-50,#F58518)]'
-                  : 'bg-[rgba(223,229,237,0.20)]'
+                  : 'bg-[color:var(--conv-bubble-bg,rgba(223,229,237,0.20))]'
               }`}>
                 <div className="text-sm text-[color:var(--detail-text,#364658)] leading-relaxed whitespace-pre-wrap">
                   {conversation.content}

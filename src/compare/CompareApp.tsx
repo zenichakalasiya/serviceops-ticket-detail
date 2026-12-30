@@ -46,7 +46,7 @@ export function CompareApp() {
   const mod = MODULES.find((m) => m.id === active)!;
   const pane = (side: 'old' | 'new') => (
     <section className="flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden rounded-lg border border-[#DFE5ED] bg-white">
-      <div className={`flex flex-shrink-0 items-center gap-2 border-b px-3 py-1.5 text-[11px] font-semibold uppercase tracking-wider ${side === 'old' ? 'border-[#E5E7EB] bg-[#F3F4F6] text-[#4B5563]' : 'border-[#D6E6F5] bg-[#EBF5FF] text-[#2F6FAE]'}`}>
+      <div className={`flex flex-shrink-0 items-center gap-2 border-b px-3 py-1.5 text-[11px] font-semibold uppercase tracking-wider ${side === 'old' ? 'border-[color:var(--dual-neutral-30-140,#E5E7EB)] bg-[#F3F4F6] text-[color:var(--dual-neutral-100-60,#4B5563)]' : 'border-[color:var(--dual-indigo-20-90,#D6E6F5)] bg-[#EBF5FF] text-[#2F6FAE]'}`}>
         <span className={`size-1.5 rounded-full ${side === 'old' ? 'bg-[#6B7280]' : 'bg-[#3D8BD0]'}`} />
         {side === 'old' ? 'Old · 172.16.15.185' : 'New · redesign'}
       </div>
@@ -68,7 +68,7 @@ export function CompareApp() {
         <div className="pill-track ml-auto !inline-flex w-fit [&>button]:!flex-none [&>button]:!px-3">
           {(['both', 'old', 'new'] as View[]).map((v) => <button key={v} type="button" aria-pressed={view === v} onClick={() => setView(v)}>{v === 'both' ? 'Side by side' : v === 'old' ? 'Old only' : 'New only'}</button>)}
         </div>
-        <button type="button" onClick={() => setResetKey((k) => k + 1)} className="h-8 rounded border border-[#DFE5ED] bg-white px-3 text-[12px] font-medium text-[#364658] hover:bg-[#F5F7FA]">Reset both</button>
+        <button type="button" onClick={() => setResetKey((k) => k + 1)} className="h-8 rounded border border-[#DFE5ED] bg-white px-3 text-[12px] font-medium text-[color:var(--dual-neutral-110-80,#364658)] hover:bg-[#F5F7FA]">Reset both</button>
       </header>
       <nav aria-label="Modules" className="flex flex-shrink-0 items-end gap-1 overflow-x-auto border-b border-[#DFE5ED] bg-white px-4">
         {MODULES.map((m) => {

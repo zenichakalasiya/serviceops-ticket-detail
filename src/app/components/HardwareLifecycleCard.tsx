@@ -10,10 +10,11 @@
    ⚠️ Shown ONLY on the first five hardware assets (AST-001…AST-005), which show them IN PLACE of
    the KPI cards. AST-004 carries the reference image's exact dates; the other four are varied so
    every state shows. All dates are mock — a real build reads them from Lifecycle Sync. */
-import type { ReactNode } from 'react';
+import type { ComponentType, CSSProperties } from 'react';
 import { HardDrive, ShieldCheck } from 'lucide-react';
 import { Tooltip, TooltipContent, TooltipTrigger } from './ui/tooltip';
 import { relativeDay } from './osLifecycle';
+import { OvPlainCard } from './OverviewWidget';
 
 export interface HardwareLifecycle {
   warrantyStart: Date;
@@ -57,9 +58,9 @@ const span = (a: Date, b: Date) => {
   return [y && `${y} year${y === 1 ? '' : 's'}`, m && `${m} month${m === 1 ? '' : 's'}`].filter(Boolean).join(' ');
 };
 
-const GREEN = 'var(--green-50,#22C55E)', AMBER = 'var(--yellow-60,#F59E0B)', RED = 'var(--red-60,#DC2626)', BLUE = 'var(--chart-blue,#3D8BD0)', GREY = '#94A3B8';
+const GREEN = 'var(--lc-bar-green,var(--green-50,#22C55E))', AMBER = 'var(--lc-bar-amber,var(--yellow-60,#F59E0B))', RED = 'var(--red-60,#DC2626)', BLUE = 'var(--chart-blue,#3D8BD0)', GREY = '#94A3B8';
 /** Time spent past an end date — soft red, as the reference image draws it. */
-const RED_TAIL = 'var(--red-30,#F0A59D)';
+const RED_TAIL = 'var(--lc-bar-tail,var(--red-30,#F0A59D))';
 const TEXT = { green: 'var(--green-70,#15803D)', amber: 'var(--orange-80,#B45309)', red: 'var(--detail-tag-danger-text,#B42318)', slate: '#475569' };
 
 interface Segment { from: Date; to: Date; color: string }
@@ -67,7 +68,7 @@ interface Milestone { label: string; date: Date | null; color: string }
 
 /** The shared body: verdict, sentence, timeline with Today, milestones. */
 function LifecycleCard({ title, subtitle, icon, tone, head, date, body, start, end, segments, milestones, wide, open }: {
-  title: string; subtitle: string; icon: ReactNode; tone: string; head: string; date: Date | null; body: string;
+  title: string; subtitle: string; icon: ComponentType<{ size?: number; style?: CSSProperties }>; tone: string; head: string; date: Date | null; body: string;
   start: Date | null; end: Date | null; segments: Segment[]; milestones: Milestone[]; wide: boolean; open?: boolean;
 }) {
   const now = new Date();
@@ -77,14 +78,7 @@ function LifecycleCard({ title, subtitle, icon, tone, head, date, body, start, e
   const pos = (dt: Date) => Math.max(0, Math.min(100, ((dt.getTime() - t0) / total) * 100));
   const todayPct = open ? 78 : pos(now);
   return (
-    <div className="rounded-lg border border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)] p-5">
-      <div className="mb-4 flex min-w-0 items-center gap-2.5">
-        <span className="flex size-7 flex-shrink-0 items-center justify-center rounded" style={{ backgroundColor: `color-mix(in srgb, ${tone} 10%, transparent)`, color: tone }}>{icon}</span>
-        <div className="min-w-0">
-          <h3 className="text-[14px] font-semibold text-[color:var(--detail-text,#364658)]">{title}</h3>
-          <div className="truncate text-[12px] text-[color:var(--detail-text-secondary,#64748B)]">{subtitle}</div>
-        </div>
-      </div>
+    <OvPlainCard title={title} sub={subtitle} icon={icon} color={tone} className="h-full">
 
       <div className="flex flex-wrap items-baseline gap-x-1.5">
         <span className="text-[15px] font-semibold" style={{ color: tone === GREEN ? TEXT.green : tone === AMBER ? TEXT.amber : tone === RED ? TEXT.red : TEXT.slate }}>{head}</span>
@@ -120,7 +114,7 @@ function LifecycleCard({ title, subtitle, icon, tone, head, date, body, start, e
         </div>
       </div>
 
-      <div className={`mt-5 grid ${wide ? (milestones.length === 4 ? 'grid-cols-4' : 'grid-cols-3') : 'grid-cols-2'} gap-x-6 gap-y-4 border-t border-[color:var(--detail-border-soft,#F0F2F5)] pt-4`}>
+      <div data-dim-line="" className={`mt-5 grid ${wide ? (milestones.length === 4 ? 'grid-cols-4' : 'grid-cols-3') : 'grid-cols-2'} gap-x-6 gap-y-4 border-t border-[color:var(--detail-border-soft,#F0F2F5)] pt-4`}>
         {milestones.map((m) => (
           <div key={m.label} className="flex min-w-0 gap-1.5">
             <span className="mt-[5px] size-1.5 flex-shrink-0 rounded-full" style={{ backgroundColor: m.date ? m.color : 'var(--border-color-hover,#CBD5E1)' }} />
@@ -143,7 +137,7 @@ function LifecycleCard({ title, subtitle, icon, tone, head, date, body, start, e
           </div>
         ))}
       </div>
-    </div>
+    </OvPlainCard>
   );
 }
 
@@ -163,7 +157,7 @@ export function WarrantyLifecycleCard({ assetId, assetName, wide }: { assetId?: 
     : `Covered until ${fmt(l.warrantyEnd)}.`;
   const end = expired ? now : l.warrantyEnd;
   return (
-    <LifecycleCard title="Warranty" subtitle={assetName} icon={<ShieldCheck size={16} />} tone={tone} head={head} date={l.warrantyEnd} body={body}
+    <LifecycleCard title="Warranty" subtitle={assetName} icon={ShieldCheck} tone={tone} head={head} date={l.warrantyEnd} body={body}
       start={l.warrantyStart} end={end}
       segments={expired ? [{ from: l.warrantyStart, to: l.warrantyEnd, color: GREEN }, { from: l.warrantyEnd, to: now, color: RED_TAIL }]
         : [{ from: l.warrantyStart, to: l.warrantyEnd, color: soon ? AMBER : GREEN }]}
@@ -187,7 +181,7 @@ export function EoslLifecycleCard({ assetId, assetName, wide }: { assetId?: stri
     { label: 'End Of Life', date: life, color: RED },
     { label: 'EOSL Last Sync Date', date: l.eoslSync, color: GREY },
   ];
-  const common = { title: 'End of Service Lifecycle', subtitle: assetName, icon: <HardDrive size={16} />, milestones, wide };
+  const common = { title: 'End of Service Lifecycle', subtitle: assetName, icon: HardDrive, milestones, wide };
 
   if (!sale || !support || !life) {
     return <LifecycleCard {...common} tone={GREY} head="No end-of-service dates published" date={null} open

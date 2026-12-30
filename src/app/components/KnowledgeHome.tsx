@@ -180,7 +180,7 @@ export function KnowledgeHome({ rows }: { rows: Ticket[] }) {
                   <tr
                     key={row.id}
                     onClick={() => openArticle(row)}
-                    className="group cursor-pointer border-b border-[color:var(--detail-border-soft,#F1F5F9)] transition-colors last:border-b-0 hover:bg-[color:var(--dropdown-hover-background,#f9fafb)]"
+                    className="group cursor-pointer border-b border-[color:var(--detail-border-soft,#F1F5F9)] transition-colors last:border-b-0 hover:bg-[color:var(--grid-row-hover,#FBFCFD)]"
                   >
                     <td className={`${TD} overflow-visible`}>
                       <span className="inline-block whitespace-nowrap rounded bg-[color:var(--detail-pill-bg,#e8f4fd)] px-2 py-0.5 text-[12px] font-semibold text-[color:var(--detail-accent,#3D8BD0)]">

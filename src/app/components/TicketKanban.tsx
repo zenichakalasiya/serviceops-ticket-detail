@@ -94,7 +94,7 @@ const PRIORITY_ORDER = ['Urgent', 'High', 'Medium', 'Low'];
 const SLA_ORDER = ['Breached', 'Due soon', 'On track', 'Met'];
 
 const DOT: Record<string, string> = {
-  Open: 'var(--blue-40,#3D8BD0)',
+  Open: 'var(--status-open,var(--blue-40,#3D8BD0))',
   'In Progress': 'var(--blue-40,#3D8BD0)',
   Pending: 'var(--orange-50,#fb923c)',
   Rejected: 'var(--red-60,#ef4444)',
@@ -102,10 +102,10 @@ const DOT: Record<string, string> = {
   Completed: 'var(--green-50,#22c55e)',
   Closed: '#6b7280',
   Cancelled: 'var(--red-60,#ef4444)',
-  Low: 'var(--green-50,#22c55e)',
-  Medium: 'var(--orange-50,#fb923c)',
-  High: 'var(--red-60,#ef4444)',
-  Urgent: 'var(--red-60,#dc2626)',
+  Low: 'var(--lvl-1,var(--green-50,#22c55e))',
+  Medium: 'var(--lvl-2,var(--orange-50,#fb923c))',
+  High: 'var(--lvl-3,var(--red-60,#ef4444))',
+  Urgent: 'var(--lvl-4,var(--red-60,#dc2626))',
   Breached: 'var(--red-60,#ef4444)',
   'Due soon': 'var(--yellow-60,#f59e0b)',
   'On track': 'var(--green-50,#22c55e)',
@@ -564,7 +564,7 @@ export function TicketKanban({
                 ghost.style.cssText =
                   'position:fixed;top:-1000px;left:-1000px;padding:6px 12px;border-radius:6px;' +
                   'background:#fff;border:1px solid #DFE5ED;border-left:3px solid var(--detail-accent,#3D8BD0);' +
-                  'font:600 12px system-ui;color:#364658;box-shadow:0 4px 12px rgba(16,24,40,.12)';
+                  'font:600 12px system-ui;color:var(--dual-neutral-110-80,#364658);box-shadow:0 4px 12px rgba(16,24,40,.12)';
                 document.body.appendChild(ghost);
                 e.dataTransfer.setDragImage(ghost, 12, 16);
                 setTimeout(() => ghost.remove(), 0);

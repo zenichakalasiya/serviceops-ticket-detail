@@ -140,26 +140,26 @@ export const getPriorityDotColor = (priority: string) => {
 
 // Dropdown Options Data
 export const statusOptions = [
-  { label: 'Open', color: 'var(--info-color,#3B82F6)' },
-  { label: 'In Progress', color: 'var(--yellow-60,#F59E0B)' },
-  { label: 'Pending', color: 'var(--purple-60,#8B5CF6)' },
-  { label: 'On Hold', color: 'var(--orange-65,#F97316)' },
+  { label: 'Open', color: 'var(--status-open,var(--info-color,#3B82F6))' },
+  { label: 'In Progress', color: 'var(--status-progress,var(--yellow-60,#F59E0B))' },
+  { label: 'Pending', color: 'var(--status-pending,var(--purple-60,#8B5CF6))' },
+  { label: 'On Hold', color: 'var(--status-hold,var(--orange-65,#F97316))' },
   { label: 'Resolved', color: 'var(--green-50,#10B981)' },
-  { label: 'Closed', color: '#6B7280' },
+  { label: 'Closed', color: 'var(--pal-neutral-80,#6B7280)' },
 ];
 
 export const priorityOptions = [
-  { label: 'Urgent', bars: 4, color: 'var(--red-65,#E74C3C)' },
-  { label: 'High', bars: 3, color: 'var(--yellow-60,#F59E0B)' },
-  { label: 'Medium', bars: 2, color: 'var(--blue-40,#3D8BD0)' },
-  { label: 'Low', bars: 1, color: 'var(--green-50,#10B981)' },
+  { label: 'Urgent', bars: 4, color: 'var(--lvl-4,var(--red-65,#E74C3C))' },
+  { label: 'High', bars: 3, color: 'var(--lvl-3,var(--yellow-60,#F59E0B))' },
+  { label: 'Medium', bars: 2, color: 'var(--lvl-2,var(--blue-40,#3D8BD0))' },
+  { label: 'Low', bars: 1, color: 'var(--lvl-1,var(--green-50,#10B981))' },
 ];
 
 export const assigneeOptions = [
   { label: 'Sarah Johnson', initials: 'SJ', color: 'var(--blue-40,#3D8BD0)', statusColor: 'var(--green-50,#10B981)' },
   { label: 'Michael Chen', initials: 'MC', color: 'var(--purple-60,#8B5CF6)', statusColor: 'var(--green-50,#10B981)' },
   { label: 'Emma Wilson', initials: 'EW', color: 'var(--magenta-50,#EC4899)', statusColor: 'var(--yellow-60,#F59E0B)' },
-  { label: 'David Kim', initials: 'DK', color: 'var(--yellow-60,#F59E0B)', statusColor: '#6B7280' },
+  { label: 'David Kim', initials: 'DK', color: 'var(--yellow-60,#F59E0B)', statusColor: 'var(--pal-neutral-80,#6B7280)' },
   { label: 'Lisa Anderson', initials: 'LA', color: 'var(--green-50,#10B981)', statusColor: 'var(--green-50,#10B981)' },
 ];
 
@@ -171,17 +171,17 @@ export const techGroupOptions = [
 ];
 
 export const urgencyOptions = [
-  { label: 'Critical', color: 'var(--red-65,#E74C3C)' },
-  { label: 'High', color: 'var(--yellow-60,#F59E0B)' },
-  { label: 'Medium', color: 'var(--blue-40,#3D8BD0)' },
-  { label: 'Low', color: 'var(--green-50,#10B981)' },
+  { label: 'Critical', color: 'var(--lvl-4,var(--red-65,#E74C3C))' },
+  { label: 'High', color: 'var(--lvl-3,var(--yellow-60,#F59E0B))' },
+  { label: 'Medium', color: 'var(--lvl-2,var(--blue-40,#3D8BD0))' },
+  { label: 'Low', color: 'var(--lvl-1,var(--green-50,#10B981))' },
 ];
 
 export const impactOptions = [
-  { label: 'Affects Multiple Users', color: 'var(--red-65,#E74C3C)' },
-  { label: 'Affects Department', color: 'var(--yellow-60,#F59E0B)' },
-  { label: 'Affects Single User', color: 'var(--detail-accent,#3D8BD0)' },
-  { label: 'Minimal Impact', color: 'var(--green-50,#10B981)' },
+  { label: 'Affects Multiple Users', color: 'var(--lvl-4,var(--red-65,#E74C3C))' },
+  { label: 'Affects Department', color: 'var(--lvl-3,var(--yellow-60,#F59E0B))' },
+  { label: 'Affects Single User', color: 'var(--lvl-2,var(--detail-accent,#3D8BD0))' },
+  { label: 'Minimal Impact', color: 'var(--lvl-1,var(--green-50,#10B981))' },
 ];
 
 export const categoryOptions = [

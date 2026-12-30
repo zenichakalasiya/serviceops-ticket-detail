@@ -13,6 +13,7 @@
  * to help reduce the file size where possible.
  */
 import { avatarFill } from './appTheme';
+import { valueInk } from './columnLooks';
 import { ChevronsUpDown, ChevronsDownUp, Users, Orbit, X, ChevronLeft, ChevronRight, Star, Share2, Eye, EyeOff, MoreHorizontal, MoreVertical, Paperclip, Clock, Search, Filter, ArrowUpDown, Reply, Forward, Sparkles, MessageSquare, StickyNote, ChevronDown, ChevronUp, CheckCircle, Mail, XCircle, Maximize2, RefreshCw, TextCursorInput, Minimize2, Wand2, Briefcase, Heart, Zap, SmilePlus, Image, Link2, Smile, Type, Bold, Italic, Underline, List, ListOrdered, Heading1, Heading2, Heading3, AlignLeft, AlignCenter, AlignRight, AlignJustify, Code, Video, User, FileText, Download, Trash2, Tag, Folder, Activity, Lightbulb, Pin as PinIcon, PinOff, Plus, Minus, Check, Play, Pause, Square, Link, Ticket as TicketIcon, Lock, Stethoscope, Edit, CheckSquare, Info, HardDrive, Monitor, Cpu, MemoryStick, Network, CircuitBoard, Keyboard, Mouse, Usb, Disc, Columns3, Package, MapPin, Settings2, Barcode, QrCode, Printer, Copy, LayoutGrid, List as ListIcon, Unlink, Laptop, Gauge, AppWindow, ShieldCheck, Layers, Files } from 'lucide-react';
 import { RelationshipGraph, DEFAULT_REL_GRAPH_CONFIG, type RelGraphConfig, type ExtraRelChild, type RelGraphSnapshotApi } from './RelationshipGraph';
 import { FileTypeBadge } from './DescriptionAttachments';
@@ -59,7 +60,8 @@ import { RelationsTabContent } from './RelationsTabContent';
 import { PatchComputersTab, INITIAL_COMPUTERS, type PatchComputer, type PatchInstallation } from './PatchComputersTab';
 import { PatchDeploymentPatchesTab, DEPLOYED_PATCHES, buildDeploymentMatrix } from './PatchDeploymentPatchesTab';
 import { PatchInstallationTab } from './PatchInstallationTab';
-import { CountPreviewKpiCard, ColumnKpiCard } from './OverviewKpiCards';
+import { CountPreviewKpiCard, ColumnKpiCard, barTone } from './OverviewKpiCards';
+import { OvCard, OvLink, OV_INNER } from './OverviewWidget';
 import { PatchVulnerabilitiesTab, VULNERABILITIES } from './PatchVulnerabilitiesTab';
 import { PatchSupersededTab } from './PatchSupersededTab';
 import { PATCH_AFFECTED_PRODUCTS, PATCH_FILES } from './PatchPanelData';
@@ -135,7 +137,7 @@ type StatusSplit = { success: number; failed: number; inProgress: number; other:
 const BREAKDOWN_STATUSES: { key: keyof StatusSplit; label: string; color: string }[] = [
   { key: 'success', label: 'Success', color: 'var(--green-50,#12B76A)' },
   { key: 'failed', label: 'Failed', color: 'var(--red-60,#F04438)' },
-  { key: 'inProgress', label: 'In Progress', color: 'var(--orange-50,#F79009)' },
+  { key: 'inProgress', label: 'In Progress', color: 'var(--status-progress,var(--orange-50,#F79009))' },
   { key: 'other', label: 'Other', color: '#94A3B8' },
 ];
 
@@ -178,23 +180,12 @@ function DonutKpiCard({
   const segs = segments.filter((s) => s.value > 0);
   // These cards span a full half-row now, so the gauge is sized up to fill the extra width
   // (which also grows the card height proportionally).
-  const dia = wide ? 148 : 116;
+  const dia = wide ? 120 : 116;
   const C = 2 * Math.PI * 40;
   let acc = 0;
   return (
-    <div className="flex flex-col rounded-lg border border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)] p-4">
-      <div className="flex items-center gap-2">
-        <span className="flex size-7 flex-shrink-0 items-center justify-center rounded" style={{ backgroundColor: `color-mix(in srgb, ${color} 10%, transparent)`, color }}>
-          <Icon size={15} />
-        </span>
-        <span className="text-[13px] text-[color:var(--detail-text-secondary,#64748B)]">{label}</span>
-        {onClick && (
-          <button onClick={onClick} className="ml-auto flex flex-shrink-0 items-center gap-1 text-[13px] font-medium text-[color:var(--page-link-color,#3D8BD0)] hover:underline">
-            View more<ChevronRight size={14} />
-          </button>
-        )}
-      </div>
-      <div className="mt-3 flex items-center gap-4">
+    <OvCard title={label} icon={Icon} color={color} className="h-full" right={onClick ? <OvLink onClick={onClick} /> : undefined}>
+      <div className="flex flex-1 items-center gap-4">
         <div className="relative flex-shrink-0" style={{ width: dia, height: dia }}>
           <svg viewBox="0 0 100 100" className="-rotate-90" style={{ width: dia, height: dia }}>
             <circle cx="50" cy="50" r="40" fill="none" stroke="#F1F5F9" strokeWidth="16" />
@@ -203,7 +194,7 @@ function DonutKpiCard({
               const off = -(acc / Math.max(total, 1)) * C;
               acc += s.value;
               return (
-                <circle key={s.label} cx="50" cy="50" r="40" fill="none" stroke={s.color} strokeWidth="16" strokeDasharray={`${len} ${C - len}`} strokeDashoffset={off} />
+                <circle key={s.label} cx="50" cy="50" r="40" fill="none" stroke={barTone(s.color)} strokeWidth="16" strokeDasharray={`${len} ${C - len}`} strokeDashoffset={off} />
               );
             })}
           </svg>
@@ -215,15 +206,15 @@ function DonutKpiCard({
         <div className="min-w-0 flex-1 space-y-2">
           {segs.map((s) => (
             <div key={s.label} className="flex items-center gap-2">
-              <span className="size-2.5 rounded-full flex-shrink-0" style={{ backgroundColor: s.color }} />
+              <span className="size-2.5 rounded-full flex-shrink-0" style={{ backgroundColor: barTone(s.color) }} />
               {/* min-width keeps the values aligned in a column, right after the label (no big gap) */}
-              <span className="min-w-[84px] truncate text-[12px] text-[color:var(--detail-text-secondary,#64748B)]">{s.label}</span>
+              <span className="min-w-[64px] truncate text-[12px] text-[color:var(--detail-text-secondary,#64748B)]">{s.label}</span>
               <span className="text-[13px] font-semibold tabular-nums text-[color:var(--detail-text,#364658)]">{s.value}</span>
             </div>
           ))}
         </div>
       </div>
-    </div>
+    </OvCard>
   );
 }
 
@@ -255,12 +246,10 @@ function StatusBreakdownCard({
   const total = d.success + d.failed + d.inProgress + d.other;
 
   return (
-    <div className="flex flex-col rounded-lg border border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)] p-4">
-      {/* Header */}
-      <div className="mb-3 flex items-center gap-2.5">
-        <span className="flex size-7 flex-shrink-0 items-center justify-center rounded" style={{ backgroundColor: '#3D8BD01A', color: 'var(--detail-accent,#3D8BD0)' }}>
-          <Icon size={15} />
-        </span>
+    <div className={`flex flex-col p-3 ${OV_INNER}`}>
+      {/* Header — an inner card of the Deployment widget: outlined, bare icon (no tinted tile) */}
+      <div className="mb-3 flex items-center gap-2">
+        <Icon size={15} style={{ color: 'var(--detail-accent,#3D8BD0)' }} />
         <h3 className="text-[14px] font-semibold text-[color:var(--detail-text,#364658)]">{title}</h3>
       </div>
 
@@ -298,7 +287,7 @@ function StatusBreakdownCard({
           <span className="flex-1 bg-[color:var(--detail-segment-active-bg,#EEF2F6)]" />
         ) : (
           BREAKDOWN_STATUSES.filter((s) => d[s.key] > 0).map((s) => (
-            <span key={s.key} style={{ flexGrow: d[s.key], backgroundColor: s.color }} />
+            <span key={s.key} style={{ flexGrow: d[s.key], backgroundColor: barTone(s.color) }} />
           ))
         )}
       </div>
@@ -306,9 +295,9 @@ function StatusBreakdownCard({
       {/* Status rows */}
       <div className="space-y-1.5">
         {BREAKDOWN_STATUSES.map((s) => (
-          <div key={s.key} className="flex items-center justify-between rounded bg-[color:var(--detail-surface,#F8FAFC)] px-3 py-2">
+          <div key={s.key} className={`flex items-center justify-between px-3 py-2 ${OV_INNER}`}>
             <span className="inline-flex items-center gap-2 text-[13px] text-[color:var(--detail-text-secondary,#64748B)]">
-              <span className="size-2 rounded-full flex-shrink-0" style={{ backgroundColor: s.color }} />
+              <span className="size-2 rounded-full flex-shrink-0" style={{ backgroundColor: barTone(s.color) }} />
               {s.label}
             </span>
             <span className="text-[13px] font-semibold tabular-nums" style={{ color: d[s.key] > 0 ? s.color : 'var(--detail-text-faint,#94A3B8)' }}>{d[s.key]}</span>
@@ -350,8 +339,8 @@ const CatTick = ({ x, y, payload }: any) => {
   const l2 = words.slice(1).join(' ');
   return (
     <g>
-      <text x={x} y={y + 12} textAnchor="middle" fontSize={10} fill="#7B8FA5">{l1}</text>
-      {l2 && <text x={x} y={y + 23} textAnchor="middle" fontSize={10} fill="#7B8FA5">{l2}</text>}
+      <text x={x} y={y + 12} textAnchor="middle" fontSize={10} fill="var(--neutral-60,#7B8FA5)">{l1}</text>
+      {l2 && <text x={x} y={y + 23} textAnchor="middle" fontSize={10} fill="var(--neutral-60,#7B8FA5)">{l2}</text>}
     </g>
   );
 };
@@ -365,7 +354,7 @@ const CatTooltip = ({ active, payload }: any) => {
       <div className="mb-1.5 text-[12px] font-semibold">{d.name}</div>
       {BREAKDOWN_STATUSES.map((s) => (
         <div key={s.key} className="flex items-center gap-2 py-0.5 text-[11px]">
-          <span className="size-2 rounded-full flex-shrink-0" style={{ backgroundColor: s.color }} />
+          <span className="size-2 rounded-full flex-shrink-0" style={{ backgroundColor: barTone(s.color) }} />
           <span className="flex-1 text-[color:var(--on-fill,#fff)]/85">{s.label}</span>
           <span className="font-semibold tabular-nums">{d[s.key]}</span>
         </div>
@@ -407,12 +396,10 @@ function CategoryStatusBarsCard({
   }, []);
   const horizontal = cardW > 0 && cardW < 540;
   return (
-    <div ref={rootRef} className="flex flex-col rounded-lg border border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)] p-4">
-      {/* Header */}
-      <div className="mb-5 flex items-center gap-2.5">
-        <span className="flex size-7 flex-shrink-0 items-center justify-center rounded" style={{ backgroundColor: '#3D8BD01A', color: 'var(--detail-accent,#3D8BD0)' }}>
-          <Icon size={15} />
-        </span>
+    <div ref={rootRef} className={`flex flex-col p-3 ${OV_INNER}`}>
+      {/* Header — an inner card of the Deployment widget: outlined, bare icon (no tinted tile) */}
+      <div className="mb-5 flex items-center gap-2">
+        <Icon size={15} style={{ color: 'var(--detail-accent,#3D8BD0)' }} />
         <h3 className="text-[14px] font-semibold text-[color:var(--detail-text,#364658)]">{title}</h3>
       </div>
 
@@ -421,12 +408,12 @@ function CategoryStatusBarsCard({
         <div className="flex-1" style={{ minHeight: 290 }}>
           <ResponsiveContainer width="100%" height={290}>
             <BarChart data={chartData} layout="vertical" margin={{ top: 4, right: 12, bottom: 0, left: 0 }} barCategoryGap="26%">
-              <CartesianGrid horizontal={false} stroke="#F0F2F5" />
+              <CartesianGrid horizontal={false} stroke="var(--tf-grid-line,var(--dual-indigo-20-90,#F0F2F5))" />
               <XAxis type="number" allowDecimals={false} tick={{ fontSize: 10, fill: '#9CA3AF' }} axisLine={false} tickLine={false} />
               <YAxis type="category" dataKey="name" width={106} interval={0} tick={{ fontSize: 10, fill: '#7B8FA5' }} axisLine={{ stroke: '#EEF1F4' }} tickLine={false} />
               <RechartsTooltip content={<CatTooltip />} cursor={{ fill: 'rgba(61, 139, 208, 0.06)' }} />
               {BREAKDOWN_STATUSES.map((s) => (
-                <Bar key={s.key} dataKey={s.key} stackId="status" fill={s.color} maxBarSize={14} isAnimationActive={false} />
+                <Bar key={s.key} dataKey={s.key} stackId="status" fill={barTone(s.color)} maxBarSize={14} isAnimationActive={false} />
               ))}
             </BarChart>
           </ResponsiveContainer>
@@ -435,12 +422,12 @@ function CategoryStatusBarsCard({
         <div className="flex-1" style={{ minHeight: 230 }}>
           <ResponsiveContainer width="100%" height={230}>
             <BarChart data={chartData} margin={{ top: 12, right: 4, bottom: 0, left: -22 }} barCategoryGap="28%">
-              <CartesianGrid vertical={false} stroke="#F0F2F5" />
+              <CartesianGrid vertical={false} stroke="var(--tf-grid-line,var(--dual-indigo-20-90,#F0F2F5))" />
               <YAxis allowDecimals={false} tick={{ fontSize: 10, fill: '#9CA3AF' }} axisLine={false} tickLine={false} />
               <XAxis dataKey="name" interval={0} tick={<CatTick />} axisLine={{ stroke: '#EEF1F4' }} tickLine={false} height={34} />
               <RechartsTooltip content={<CatTooltip />} cursor={{ fill: 'rgba(61, 139, 208, 0.06)' }} />
               {BREAKDOWN_STATUSES.map((s) => (
-                <Bar key={s.key} dataKey={s.key} stackId="status" fill={s.color} maxBarSize={30} shape={CatBarShape(s.key)} isAnimationActive={false} />
+                <Bar key={s.key} dataKey={s.key} stackId="status" fill={barTone(s.color)} maxBarSize={30} shape={CatBarShape(s.key)} isAnimationActive={false} />
               ))}
             </BarChart>
           </ResponsiveContainer>
@@ -451,7 +438,7 @@ function CategoryStatusBarsCard({
       <div className="mt-2 flex flex-wrap gap-x-3 gap-y-1">
         {BREAKDOWN_STATUSES.map((s) => (
           <span key={s.key} className="inline-flex items-center gap-1.5 text-[11px] text-[color:var(--detail-text-secondary,#64748B)]">
-            <span className="size-2 rounded-full flex-shrink-0" style={{ backgroundColor: s.color }} />
+            <span className="size-2 rounded-full flex-shrink-0" style={{ backgroundColor: barTone(s.color) }} />
             {s.label}
           </span>
         ))}
@@ -1237,7 +1224,7 @@ onStackMinimizedChange,
       'Pending': { bg: 'var(--detail-pill-bg,#F5F3FF)', border: 'var(--indigo-20,#DDD6FE)', dot: 'var(--purple-60,#8B5CF6)', text: 'var(--purple-70,#7C3AED)' },
       'On Hold': { bg: 'var(--detail-tag-warning-bg,#FFF7ED)', border: 'var(--orange-30,#FED7AA)', dot: 'var(--detail-tag-warning-text,#F97316)', text: 'var(--detail-tag-warning-text,#EA580C)' },
       'Resolved': { bg: 'var(--detail-tag-success-bg,#ECFDF5)', border: 'var(--green-20,#A7F3D0)', dot: 'var(--detail-tag-success-text,#10B981)', text: 'var(--detail-tag-success-text,#059669)' },
-      'Closed': { bg: 'var(--detail-surface,#F9FAFB)', border: '#E5E7EB', dot: '#6B7280', text: 'var(--detail-text-secondary,#4B5563)' },
+      'Closed': { bg: 'var(--detail-surface,#F9FAFB)', border: 'var(--dual-neutral-30-140,#E5E7EB)', dot: '#6B7280', text: 'var(--detail-text-secondary,#4B5563)' },
     };
     return statusColorMap[selectedStatus] || statusColorMap['Open'];
   };
@@ -2418,7 +2405,7 @@ onStackMinimizedChange,
           onClose={onCloseTab}
           maxVisible={drawerWidth > 1080 ? 8 : 3}
         />
-        <button onClick={() => setMinimized(true)} title="Minimize panel" className="flex-shrink-0 p-2 hover:bg-[color:var(--neutral-lighter,#e5e7eb)] border-l border-[color:var(--default-button-border,#e5e7eb)]"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 12h14" stroke="#6b7280" strokeWidth="2" strokeLinecap="round"/></svg></button>
+        <button onClick={() => setMinimized(true)} title="Minimize panel" className="flex-shrink-0 p-2 hover:bg-[color:var(--neutral-lighter,#e5e7eb)] border-l border-[color:var(--default-button-border,#e5e7eb)]"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 12h14" stroke="var(--detail-text,#6b7280)" strokeWidth="2" strokeLinecap="round"/></svg></button>
         <button
           onClick={toggleDrawerView}
           className="p-2 hover:bg-[color:var(--neutral-lighter,#e5e7eb)]"
@@ -2427,13 +2414,13 @@ onStackMinimizedChange,
           {drawerWidth > 1080 ? (
             // Restore icon (overlapping squares) when full -> click shrinks to small
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <rect x="4" y="8" width="12" height="12" rx="1.5" stroke="#364658" strokeWidth="2"/>
-              <path d="M8 8V6.5A1.5 1.5 0 0 1 9.5 5H18A1.5 1.5 0 0 1 19.5 6.5V15A1.5 1.5 0 0 1 18 16.5H16" stroke="#364658" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+              <rect x="4" y="8" width="12" height="12" rx="1.5" stroke="var(--detail-text,#364658)" strokeWidth="2"/>
+              <path d="M8 8V6.5A1.5 1.5 0 0 1 9.5 5H18A1.5 1.5 0 0 1 19.5 6.5V15A1.5 1.5 0 0 1 18 16.5H16" stroke="var(--detail-text,#364658)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
             </svg>
           ) : (
             // Maximize icon (single square) when small -> click expands to full
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <rect x="5" y="5" width="14" height="14" rx="1.5" stroke="#364658" strokeWidth="2"/>
+              <rect x="5" y="5" width="14" height="14" rx="1.5" stroke="var(--detail-text,#364658)" strokeWidth="2"/>
             </svg>
           )}
         </button>
@@ -2462,7 +2449,7 @@ onStackMinimizedChange,
 
               // Lifecycle status — same dot colors as the Patch Deployments list.
               const status = pauseInfo ? 'Paused' : (dep?.status ?? 'Ready to Deploy');
-              const statusColor = ({ 'Ready to Deploy': 'var(--blue-40,#3D8BD0)', 'In Progress': 'var(--yellow-60,#F59E0B)', 'Completed': 'var(--green-60,#22A06B)', 'Expired': 'var(--red-60,#EF4444)', 'Draft': '#94A3B8', 'Cancelled': '#6B7280' } as Record<string, string>)[status] ?? '#6B7280';
+              const statusColor = ({ 'Ready to Deploy': 'var(--blue-40,#3D8BD0)', 'In Progress': 'var(--status-progress,var(--yellow-60,#F59E0B))', 'Completed': 'var(--green-60,#22A06B)', 'Expired': 'var(--red-60,#EF4444)', 'Draft': '#94A3B8', 'Cancelled': '#6B7280' } as Record<string, string>)[status] ?? '#6B7280';
               items.push({ key: 'status', tip: pauseInfo ? `Status: Paused by ${pauseInfo.by} on ${pauseInfo.at}` : `Status: ${status}`, node: pauseInfo ? (
                 /* OURS — Paused reads as a pause icon in an amber pill rather than a dot, so it is seen, not just read. */
                 <span className="inline-flex items-center gap-1.5">
@@ -3073,7 +3060,7 @@ onStackMinimizedChange,
                       ['Software Type', 'Managed'],
                     ].map(([l, v]) => (
                       <div key={l} className="min-w-0">
-                        <div className="text-[12px] text-[color:var(--detail-text-secondary,#64748B)] mb-0.5">{l}</div>
+                        <div data-dim-label="" className="text-[12px] text-[color:var(--detail-text-secondary,#64748B)] mb-0.5">{l}</div>
                         <div className="text-[13px] font-medium text-[color:var(--detail-text,#364658)] break-words">{v}</div>
                       </div>
                     ))}
@@ -3262,10 +3249,10 @@ onStackMinimizedChange,
                     key: 'patches', label: 'Patches', icon: Package, color: 'var(--detail-accent,#3D8BD0)',
                     chart: 'donut', total: DEPLOYED_PATCHES.length,
                     segments: [
-                      { label: 'Critical', value: patchCritical, color: 'var(--red-60,#EF4444)' },
-                      { label: 'Important', value: patchImportant, color: 'var(--yellow-60,#F59E0B)' },
-                      { label: 'Moderate', value: patchModerate, color: 'var(--yellow-60,#EAB308)' },
-                      { label: 'Low', value: patchLow, color: '#94A3B8' },
+                      { label: 'Critical', value: patchCritical, color: 'var(--lvl-4,var(--red-60,#EF4444))' },
+                      { label: 'Important', value: patchImportant, color: 'var(--lvl-3,var(--yellow-60,#F59E0B))' },
+                      { label: 'Moderate', value: patchModerate, color: 'var(--lvl-2,var(--yellow-60,#EAB308))' },
+                      { label: 'Low', value: patchLow, color: 'var(--lvl-1,#94A3B8)' },
                     ],
                     onClick: () => setActiveMainTab('patches-list'),
                   },
@@ -3285,7 +3272,7 @@ onStackMinimizedChange,
                     segments: [
                       { label: 'Success', value: depSuccess, color: 'var(--green-50,#22C55E)' },
                       { label: 'Failed', value: depFailed, color: 'var(--red-60,#EF4444)' },
-                      { label: 'In Progress', value: depProgress, color: 'var(--yellow-60,#F59E0B)' },
+                      { label: 'In Progress', value: depProgress, color: 'var(--status-progress,var(--yellow-60,#F59E0B))' },
                       { label: 'Others', value: depOther, color: '#94A3B8' },
                     ],
                     onClick: () => setActiveMainTab('installation'),
@@ -3304,7 +3291,7 @@ onStackMinimizedChange,
                   <>
                     {/* Row 1 — Vulnerabilities + Patches + Endpoints, each in a DIFFERENT form
                         (donut · columns · bar list) so the trio doesn't repeat the same chart. */}
-                    <div className={`grid gap-4 ${wide ? 'grid-cols-3' : 'grid-cols-1'}`}>
+                    <div data-tf-cards925="" className={`grid gap-4 ${wide ? 'grid-cols-3' : 'grid-cols-1'}`}>
                       <DonutKpiCard
                         label="Vulnerabilities" icon={ShieldCheck} color="var(--red-60,#DC2626)" total={VULNERABILITIES.length}
                         segments={[
@@ -3320,25 +3307,17 @@ onStackMinimizedChange,
                     {/* Deployment group — ONE bordered section holding the overall status (4 stat
                         cards) plus both drill-downs (by category, by remote office), so all the
                         deployment context reads as one block. */}
-                    <div className="mt-5 rounded-xl border border-[color:var(--detail-border,#E5E7EB)] p-4" data-onboarding="deployment-group">
-                      <div className="mb-4 flex items-center gap-2">
-                        <span className="flex size-7 flex-shrink-0 items-center justify-center rounded" style={{ backgroundColor: '#8B5CF61A', color: 'var(--purple-60,#8B5CF6)' }}>
-                          <Download size={15} />
-                        </span>
-                        <h3 className="text-[15px] font-semibold text-[color:var(--detail-text,#364658)]">Deployment</h3>
-                        <button onClick={() => setActiveMainTab('installation')} className="ml-auto flex items-center gap-1 text-[13px] font-medium text-[color:var(--page-link-color,#3D8BD0)] hover:underline">
-                          View more<ChevronRight size={14} />
-                        </button>
-                      </div>
+                    <OvCard title="Deployment" icon={Download} color="var(--purple-60,#8B5CF6)" right={<OvLink onClick={() => setActiveMainTab('installation')} />} className="mt-5">
+                    <div data-onboarding="deployment-group">
 
                       {/* Overall deployment status — one stat card per status */}
-                      <div className={`grid gap-3 ${wide ? 'grid-cols-4' : 'grid-cols-2'}`}>
+                      <div data-tf-cards925="" className={`grid gap-3 ${wide ? 'grid-cols-4' : 'grid-cols-2'}`}>
                         {BREAKDOWN_STATUSES.map((s) => {
                           const val = s.key === 'success' ? depSuccess : s.key === 'failed' ? depFailed : s.key === 'inProgress' ? depProgress : depOther;
                           return (
-                            <div key={s.key} className="rounded-lg border border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)] px-4 py-3 text-center">
+                            <div key={s.key} className={`px-4 py-3 text-center ${OV_INNER}`}>
                               <div className="inline-flex items-center gap-1.5 text-[13px] text-[color:var(--detail-text-secondary,#64748B)]">
-                                <span className="size-2 rounded-full flex-shrink-0" style={{ backgroundColor: s.color }} />
+                                <span className="size-2 rounded-full flex-shrink-0" style={{ backgroundColor: barTone(s.color) }} />
                                 {s.label}
                               </div>
                               <div className="mt-1.5 text-[22px] font-bold leading-none tabular-nums" style={{ color: val > 0 ? s.color : 'var(--detail-text-faint,#94A3B8)' }}>{val}</div>
@@ -3353,6 +3332,7 @@ onStackMinimizedChange,
                         <StatusBreakdownCard title="Status by Remote Office" icon={MapPin} data={STATUS_BY_REMOTE_OFFICE} totalLabel="Total Installations" allLabel="All Remote Offices" />
                       </div>
                     </div>
+                    </OvCard>
                   </>
                 );
               })()}
@@ -3714,7 +3694,7 @@ onStackMinimizedChange,
                             {section.addable && (
                               <button
                                 title={`Add ${section.label}`}
-                                className="size-8 rounded bg-[color:var(--avatar-technician-bg,#3D8BD0)] text-[color:var(--on-fill,#fff)] flex items-center justify-center hover:bg-[color:var(--primary-button-hover-bg,#2F7AB8)] hover:[--on-fill:var(--primary-button-text,#fff)] transition-colors"
+                                className="size-8 rounded bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] text-[color:var(--on-fill,#fff)] flex items-center justify-center hover:bg-[color:var(--primary-button-hover-bg,#2F7AB8)] hover:[--on-fill:var(--primary-button-text,#fff)] transition-colors"
                               >
                                 <Plus size={16} />
                               </button>
@@ -4102,7 +4082,7 @@ onStackMinimizedChange,
 
                       <button
                         title="Add Software"
-                        className="size-8 flex-shrink-0 rounded bg-[color:var(--avatar-technician-bg,#3D8BD0)] text-[color:var(--on-fill,#fff)] flex items-center justify-center hover:bg-[color:var(--primary-button-hover-bg,#2F7AB8)] hover:[--on-fill:var(--primary-button-text,#fff)] transition-colors"
+                        className="size-8 flex-shrink-0 rounded bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] text-[color:var(--on-fill,#fff)] flex items-center justify-center hover:bg-[color:var(--primary-button-hover-bg,#2F7AB8)] hover:[--on-fill:var(--primary-button-text,#fff)] transition-colors"
                       >
                         <Plus size={16} />
                       </button>
@@ -4161,7 +4141,7 @@ onStackMinimizedChange,
                           </div>
 
                           {/* Details */}
-                          <div className="mt-3 pt-3 border-t border-[color:var(--detail-border-soft,#F0F2F5)] grid grid-cols-2 gap-x-3 gap-y-2">
+                          <div data-rec-grid="" className="mt-3 pt-3 border-t border-[color:var(--detail-border-soft,#F0F2F5)] grid grid-cols-2 gap-x-3 gap-y-2">
                             <div className="min-w-0">
                               <div className="text-[11px] text-[color:var(--detail-text-faint,#9CA3AF)]">Version</div>
                               <div className="text-[12px] text-[color:var(--detail-text,#364658)] truncate" title={s.version}>{s.version || '---'}</div>
@@ -4200,7 +4180,7 @@ onStackMinimizedChange,
                       title="Add Baseline"
                       disabled={baselines.length >= 1}
                       onClick={() => { setSelectedBaselineId(null); setBaselineSearch(''); setShowAddBaseline(true); }}
-                      className="size-8 flex-shrink-0 rounded bg-[color:var(--avatar-technician-bg,#3D8BD0)] text-[color:var(--on-fill,#fff)] flex items-center justify-center hover:bg-[color:var(--primary-button-hover-bg,#2F7AB8)] hover:[--on-fill:var(--primary-button-text,#fff)] transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                      className="size-8 flex-shrink-0 rounded bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] text-[color:var(--on-fill,#fff)] flex items-center justify-center hover:bg-[color:var(--primary-button-hover-bg,#2F7AB8)] hover:[--on-fill:var(--primary-button-text,#fff)] transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                     >
                       <Plus size={16} />
                     </button>
@@ -4293,7 +4273,7 @@ onStackMinimizedChange,
                 const m = typeMeta[n.type];
                 return (
                   <div className="flex items-center gap-2 px-3 py-2 rounded-lg bg-[color:var(--page-background-color,#fff)] border border-[color:var(--detail-border,#E5E7EB)] shadow-sm max-w-[180px]">
-                    <span className="flex size-6 items-center justify-center rounded-md text-[color:var(--on-fill,#fff)] flex-shrink-0" style={{ ...avatarFill(m.color) }}>{m.icon}</span>
+                    <span className="flex size-6 items-center justify-center rounded text-[color:var(--on-fill,#fff)] flex-shrink-0" style={{ ...avatarFill(m.color) }}>{m.icon}</span>
                     <span className="text-[12px] font-medium text-[color:var(--detail-text,#364658)] truncate">{n.label}</span>
                   </div>
                 );
@@ -4354,18 +4334,20 @@ onStackMinimizedChange,
                               ))}
                             </div>
                           )}
-                          {/* Tabs */}
-                          <div className="flex border-b border-[color:var(--detail-border-soft,#EEF1F4)]">
+                          {/* Tabs — pill track (Zeni, 27 Dec 2026) */}
+                          <div className="pill-track mx-2 mt-2 flex">
                             <button
                               onClick={() => setRelFilterTab('type')}
-                              className={`flex-1 flex items-center justify-center gap-1.5 py-2.5 text-[13px] font-medium border-b-2 -mb-px transition-colors ${relFilterTab === 'type' ? 'border-[color:var(--tab-active-color,#3D8BD0)] text-[color:var(--tab-active-color,#3D8BD0)]' : 'border-transparent text-[color:var(--tab-inactive-color,#64748B)] hover:text-[color:var(--detail-text,#364658)]'}`}
+                              aria-pressed={relFilterTab === 'type'}
+                              className="flex flex-1 items-center justify-center gap-1.5"
                             >
                               Node Type
                               {relFilter.length > 0 && <span className="size-1.5 rounded-full bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)]" />}
                             </button>
                             <button
                               onClick={() => setRelFilterTab('connection')}
-                              className={`flex-1 flex items-center justify-center gap-1.5 py-2.5 text-[13px] font-medium border-b-2 -mb-px transition-colors ${relFilterTab === 'connection' ? 'border-[color:var(--tab-active-color,#3D8BD0)] text-[color:var(--tab-active-color,#3D8BD0)]' : 'border-transparent text-[color:var(--tab-inactive-color,#64748B)] hover:text-[color:var(--detail-text,#364658)]'}`}
+                              aria-pressed={relFilterTab === 'connection'}
+                              className="flex flex-1 items-center justify-center gap-1.5"
                             >
                               Connection
                               {relConnFilter.length > 0 && <span className="size-1.5 rounded-full bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)]" />}
@@ -4533,7 +4515,7 @@ onStackMinimizedChange,
                           {/* Password Protected toggle */}
                           <div className="mb-3">
                             <label className="text-[13px] text-[color:var(--detail-text-muted,#7B8FA5)] mb-1.5 block">Password Protected</label>
-                            <button onClick={() => setRelDlPwProtected((v) => !v)} role="switch" aria-checked={relDlPwProtected} className={`relative inline-flex h-[22px] w-10 flex-shrink-0 items-center rounded-full transition-colors duration-200 ease-in-out focus:outline-none ${relDlPwProtected ? 'bg-[color:var(--green-50,#22C55E)]' : 'bg-[color:var(--border-color-hover,#D1D5DB)] hover:bg-[color:var(--border-color-hover,#C4C9D0)]'}`}>
+                            <button onClick={() => setRelDlPwProtected((v) => !v)} role="switch" aria-checked={relDlPwProtected} className={`relative inline-flex h-[22px] w-10 flex-shrink-0 items-center rounded-full transition-colors duration-200 ease-in-out focus:outline-none ${relDlPwProtected ? 'bg-[color:var(--switch-on,var(--green-50,#22C55E))]' : 'bg-[color:var(--border-color-hover,#D1D5DB)] hover:bg-[color:var(--border-color-hover,#C4C9D0)]'}`}>
                               <span className={`inline-block size-[18px] rounded-full bg-[color:var(--page-background-color,#fff)] shadow-sm ring-1 ring-black/[0.04] transition-transform duration-200 ease-in-out ${relDlPwProtected ? 'translate-x-[20px]' : 'translate-x-[2px]'}`} />
                             </button>
                           </div>
@@ -4586,7 +4568,7 @@ onStackMinimizedChange,
                               <span className="w-6 text-right text-[13px] text-[color:var(--detail-text-secondary,#64748B)] flex-shrink-0">{i + 1}.</span>
                               {/* Source (this CI) */}
                               <div className="flex-1 basis-0 min-w-0 flex items-center gap-2 px-3 py-2.5 rounded-lg bg-[color:var(--page-background-color,#fff)] border border-[color:var(--detail-border,#E5E7EB)] shadow-sm">
-                                <span className="flex size-6 items-center justify-center rounded-md bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] text-[color:var(--on-fill,#fff)] flex-shrink-0"><HardDrive size={14} /></span>
+                                <span className="flex size-6 items-center justify-center rounded bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] text-[color:var(--on-fill,#fff)] flex-shrink-0"><HardDrive size={14} /></span>
                                 <span className="text-[13px] font-medium text-[color:var(--detail-text,#364658)] truncate">{activeAsset?.id ? `${activeAsset.id}: ${centerName}` : centerName}</span>
                               </div>
                               <div className="h-px w-5 bg-[color:var(--border-color-hover,#CBD5E1)] flex-shrink-0" />
@@ -4595,7 +4577,7 @@ onStackMinimizedChange,
                               <div className="h-px w-5 bg-[color:var(--border-color-hover,#CBD5E1)] flex-shrink-0" />
                               {/* Target */}
                               <div className="flex-1 basis-0 min-w-0 flex items-center gap-2 px-3 py-2.5 rounded-lg bg-[color:var(--page-background-color,#fff)] border border-[color:var(--detail-border,#E5E7EB)] shadow-sm">
-                                <span className="flex size-6 items-center justify-center rounded-md text-[color:var(--on-fill,#fff)] flex-shrink-0" style={{ ...avatarFill(m.color) }}>{m.icon}</span>
+                                <span className="flex size-6 items-center justify-center rounded text-[color:var(--on-fill,#fff)] flex-shrink-0" style={{ ...avatarFill(m.color) }}>{m.icon}</span>
                                 <span className="text-[13px] font-medium text-[color:var(--detail-text,#364658)] truncate">{n.label}</span>
                               </div>
                               {/* Remove */}
@@ -4784,12 +4766,12 @@ onStackMinimizedChange,
               const xTicks = [0, 3, 6, 9, 12].map((i) => ({ x: px(i), label: `${Math.round((i / 12) * lifeMonths)}` }));
 
               const factors = [
-                { f: 'Purchase', c: 'var(--detail-accent,#3D8BD0)' },
-                { f: 'Operation', c: 'var(--green-50,#10B981)' },
-                { f: 'Repair', c: 'var(--yellow-60,#F59E0B)' },
-                { f: 'Upgrade', c: 'var(--purple-60,#8B5CF6)' },
-                { f: 'Disposal', c: 'var(--red-60,#EF4444)' },
-                { f: 'Other', c: '#64748B' },
+                { f: 'Purchase', c: 'var(--viz-series-1,var(--detail-accent,#3D8BD0))' },
+                { f: 'Operation', c: 'var(--viz-series-2,var(--green-50,#10B981))' },
+                { f: 'Repair', c: 'var(--viz-series-3,var(--yellow-60,#F59E0B))' },
+                { f: 'Upgrade', c: 'var(--viz-series-4,var(--purple-60,#8B5CF6))' },
+                { f: 'Disposal', c: 'var(--viz-series-5,var(--red-60,#EF4444))' },
+                { f: 'Other', c: 'var(--viz-series-other,#64748B)' },
               ];
               const maxFactor = Math.max(...factors.map((x) => byFactor(x.f)), 1);
 
@@ -4819,12 +4801,12 @@ onStackMinimizedChange,
                   {/* Hero metrics */}
                   <div className={`grid ${drawerWidth > 1380 ? 'grid-cols-4' : drawerWidth > 1080 ? 'grid-cols-3' : 'grid-cols-2'} gap-3`}>
                     {[
-                      { label: 'Total Cost', value: `${num(totalCost)} ATS`, accent: '#364658' },
-                      { label: 'Purchase Cost', value: `${num(purchaseCost)} ATS`, accent: '#364658' },
+                      { label: 'Total Cost', value: `${num(totalCost)} ATS`, accent: 'var(--sem-text-strong,var(--dual-neutral-110-80,#364658))' },
+                      { label: 'Purchase Cost', value: `${num(purchaseCost)} ATS`, accent: 'var(--sem-text-strong,var(--dual-neutral-110-80,#364658))' },
                       { label: 'Current Book Value', value: configured ? `${num(currentBV)} ATS` : '—', accent: 'var(--detail-accent,#3D8BD0)' },
                       { label: 'Depreciation', value: configured ? `${deprPct}%` : '—', accent: 'var(--orange-50,#D97706)' },
                     ].map((m) => (
-                      <div key={m.label} className="rounded-lg border border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)] p-4">
+                      <div key={m.label} data-kpi="" className="rounded-lg border border-[color:var(--widget-border-color,var(--detail-border,#E5E7EB))] bg-[color:var(--page-background-color,#fff)] p-4">
                         <div className="text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)] mb-1.5">{m.label}</div>
                         <div className="text-[20px] font-semibold leading-none" style={{ color: m.accent }}>{m.value}</div>
                       </div>
@@ -4855,23 +4837,23 @@ onStackMinimizedChange,
                           {/* Y gridlines + labels */}
                           {yTicks.map((t) => (
                             <g key={t.y}>
-                              <line x1={padL} y1={t.y} x2={W - padR} y2={t.y} stroke="#F0F2F5" strokeWidth={1} />
-                              <text x={padL - 8} y={t.y + 3} textAnchor="end" fontSize="10" fill="#9CA3AF">{t.label}</text>
+                              <line x1={padL} y1={t.y} x2={W - padR} y2={t.y} stroke="var(--tf-grid-line,var(--dual-indigo-20-90,#F0F2F5))" strokeWidth={1} />
+                              <text x={padL - 8} y={t.y + 3} textAnchor="end" fontSize="10" fill="var(--neutral-50,#9CA3AF)">{t.label}</text>
                             </g>
                           ))}
                           {/* Axes */}
-                          <line x1={padL} y1={padT} x2={padL} y2={py(0)} stroke="#E5E7EB" strokeWidth={1} />
-                          <line x1={padL} y1={py(0)} x2={W - padR} y2={py(0)} stroke="#E5E7EB" strokeWidth={1} />
+                          <line x1={padL} y1={padT} x2={padL} y2={py(0)} stroke="var(--dual-neutral-30-140,#E5E7EB)" strokeWidth={1} />
+                          <line x1={padL} y1={py(0)} x2={W - padR} y2={py(0)} stroke="var(--dual-neutral-30-140,#E5E7EB)" strokeWidth={1} />
                           {/* X ticks + labels */}
                           {xTicks.map((t) => (
                             <g key={t.x}>
                               <line x1={t.x} y1={py(0)} x2={t.x} y2={py(0) + 4} stroke="#CBD5E1" strokeWidth={1} />
-                              <text x={t.x} y={py(0) + 16} textAnchor="middle" fontSize="10" fill="#9CA3AF">{t.label}</text>
+                              <text x={t.x} y={py(0) + 16} textAnchor="middle" fontSize="10" fill="var(--neutral-50,#9CA3AF)">{t.label}</text>
                             </g>
                           ))}
                           {/* Axis titles */}
-                          <text x={padL + plotW / 2} y={H - 6} textAnchor="middle" fontSize="10" fill="#7B8FA5">Months in service</text>
-                          <text x={16} y={padT + plotH / 2} textAnchor="middle" fontSize="10" fill="#7B8FA5" transform={`rotate(-90 16 ${padT + plotH / 2})`}>Book Value (ATS)</text>
+                          <text x={padL + plotW / 2} y={H - 6} textAnchor="middle" fontSize="10" fill="var(--neutral-60,#7B8FA5)">Months in service</text>
+                          <text x={16} y={padT + plotH / 2} textAnchor="middle" fontSize="10" fill="var(--neutral-60,#7B8FA5)" transform={`rotate(-90 16 ${padT + plotH / 2})`}>Book Value (ATS)</text>
                           {/* Series */}
                           <polygon points={areaPts} fill="var(--chart-blue,#3D8BD0)" opacity={0.08} />
                           <polyline points={linePts} fill="none" stroke="var(--chart-blue,#3D8BD0)" strokeWidth={2} />
@@ -5243,13 +5225,13 @@ onStackMinimizedChange,
                 <div className="sticky top-[48px] z-10 -mx-6 mb-6 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 bg-[color:var(--page-background-color,#fff)] px-6 py-3">
                   <div className="flex gap-2 flex-shrink-0 whitespace-nowrap">
                     <button 
-                      className={`text-[14px] font-medium px-3 py-1.5 rounded ${activeConversationTab === 'all' ? 'bg-[color:var(--detail-segment-active-bg,#f1f5f9)] text-[color:var(--detail-text,#334155)]' : 'text-[color:var(--detail-text-secondary,#6b7280)] hover:text-[color:var(--detail-text,#364658)]'}`}
+                      data-switch="" aria-pressed={activeConversationTab === 'all'} className={`text-[13px] font-medium px-2.5 py-1.5 rounded transition-colors ${activeConversationTab === 'all' ? 'border border-[color:var(--switch-active-border,var(--detail-accent,#3D8BD0))] bg-[color:var(--switch-active-bg,var(--detail-pill-bg,#EBF5FF))] text-[color:var(--switch-active-text,var(--detail-accent,#3D8BD0))]' : 'border border-[color:var(--switch-border,var(--default-button-border,#DFE5ED))] bg-[color:var(--switch-bg,var(--page-background-color,#fff))] text-[color:var(--switch-text,var(--default-button-text,#364658))] hover:bg-[color:var(--switch-hover-bg,var(--dropdown-hover-background,#F5F7FA))] hover:border-[color:var(--switch-hover-border,var(--detail-accent,#3D8BD0))]'}`}
                       onClick={() => setActiveConversationTab('all')}
                     >
                       All Activities
                     </button>
                     <button 
-                      className={`text-[14px] font-medium px-3 py-1.5 rounded ${activeConversationTab === 'technician' ? 'bg-[color:var(--detail-segment-active-bg,#f1f5f9)] text-[color:var(--detail-text,#334155)]' : 'text-[color:var(--detail-text-secondary,#6b7280)] hover:text-[color:var(--detail-text,#364658)]'}`}
+                      data-switch="" aria-pressed={activeConversationTab === 'technician'} className={`text-[13px] font-medium px-2.5 py-1.5 rounded transition-colors ${activeConversationTab === 'technician' ? 'border border-[color:var(--switch-active-border,var(--detail-accent,#3D8BD0))] bg-[color:var(--switch-active-bg,var(--detail-pill-bg,#EBF5FF))] text-[color:var(--switch-active-text,var(--detail-accent,#3D8BD0))]' : 'border border-[color:var(--switch-border,var(--default-button-border,#DFE5ED))] bg-[color:var(--switch-bg,var(--page-background-color,#fff))] text-[color:var(--switch-text,var(--default-button-text,#364658))] hover:bg-[color:var(--switch-hover-bg,var(--dropdown-hover-background,#F5F7FA))] hover:border-[color:var(--switch-hover-border,var(--detail-accent,#3D8BD0))]'}`}
                       onClick={() => setActiveConversationTab('technician')}
                     >
                       Technician
@@ -5428,7 +5410,7 @@ onStackMinimizedChange,
                       </TooltipContent>
                     </Tooltip>
                     
-                    <div className="bg-[rgba(223,229,237,0.20)] rounded-lg p-4 mt-2">
+                    <div className="bg-[color:var(--conv-bubble-bg,rgba(223,229,237,0.20))] rounded-lg p-4 mt-2">
                       <p className="text-sm text-[color:var(--detail-text,#364658)] leading-relaxed">
                         {showFullForwardText ? (
                           <>
@@ -5605,7 +5587,7 @@ onStackMinimizedChange,
                           </div>
                         </TooltipContent>
                       </Tooltip>
-                      <div className="bg-[rgba(223,229,237,0.20)] rounded-lg p-4 mt-2">
+                      <div className="bg-[color:var(--conv-bubble-bg,rgba(223,229,237,0.20))] rounded-lg p-4 mt-2">
                         <p className="text-sm text-[color:var(--detail-text,#364658)] leading-relaxed">
                           Thanks for reaching out! I've reviewed your requirements and prepared a migration plan. 
                           The attached documents outline the implementation steps and timeline.
@@ -5726,7 +5708,7 @@ onStackMinimizedChange,
                   <div className="absolute top-0 right-0 opacity-0 group-hover:opacity-100 transition-opacity flex items-center gap-2">
                     <button className="p-1.5 hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)] rounded" title="Edit" onClick={() => setEditingNote('note-1')}>
                       <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
-                        <path d="M10.8619 1.52925C11.1223 1.2689 11.5444 1.2689 11.8047 1.52925L14.4714 4.19591C14.7318 4.45626 14.7318 4.87837 14.4714 5.13872L5.80474 13.8054C5.67971 13.9304 5.51014 14.0007 5.33333 14.0007H2.66667C2.29848 14.0007 2 13.7022 2 13.334V10.6673C2 10.4905 2.07024 10.3209 2.19526 10.1959L8.86179 3.52939L10.8619 1.52925ZM9.33333 4.94346L3.33333 10.9435V12.6673H5.05719L11.0572 6.66732L9.33333 4.94346ZM12 5.72451L13.0572 4.66732L11.3333 2.94346L10.2761 4.00065L12 5.72451Z" fill="#7B8FA5"/>
+                        <path d="M10.8619 1.52925C11.1223 1.2689 11.5444 1.2689 11.8047 1.52925L14.4714 4.19591C14.7318 4.45626 14.7318 4.87837 14.4714 5.13872L5.80474 13.8054C5.67971 13.9304 5.51014 14.0007 5.33333 14.0007H2.66667C2.29848 14.0007 2 13.7022 2 13.334V10.6673C2 10.4905 2.07024 10.3209 2.19526 10.1959L8.86179 3.52939L10.8619 1.52925ZM9.33333 4.94346L3.33333 10.9435V12.6673H5.05719L11.0572 6.66732L9.33333 4.94346ZM12 5.72451L13.0572 4.66732L11.3333 2.94346L10.2761 4.00065L12 5.72451Z" fill="var(--neutral-60,#7B8FA5)"/>
                       </svg>
                     </button>
                     <button className="p-1.5 hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)] rounded" title="Delete">
@@ -5796,7 +5778,7 @@ onStackMinimizedChange,
                         </div>
                       </TooltipContent>
                     </Tooltip>
-                    <div className="bg-[rgba(223,229,237,0.20)] rounded-lg p-4 mt-2">
+                    <div className="bg-[color:var(--conv-bubble-bg,rgba(223,229,237,0.20))] rounded-lg p-4 mt-2">
                       <p className="text-sm text-[color:var(--detail-text,#364658)] leading-relaxed">
                         Initial deployment completed successfully. I've attached the post-deployment report and 
                         monitoring dashboard access credentials. Please review and let me know if you need any adjustments.
@@ -5905,7 +5887,7 @@ onStackMinimizedChange,
                       <div className={`rounded-lg p-4 mt-2 ${
                         conversation.type === 'note' || conversation.type === 'collaborate'
                           ? 'bg-[rgba(245,133,24,0.10)] border-l-2 border-[color:var(--orange-50,#F58518)]'
-                          : 'bg-[rgba(223,229,237,0.20)]'
+                          : 'bg-[color:var(--conv-bubble-bg,rgba(223,229,237,0.20))]'
                       }`}>
                         <div className="text-sm text-[color:var(--detail-text,#364658)] leading-relaxed whitespace-pre-wrap">
                           {conversation.content}
@@ -6947,7 +6929,7 @@ onStackMinimizedChange,
                             <div className="app-menu absolute right-0 top-full mt-2 w-[300px] bg-[color:var(--dropdown-background,#fff)] border border-[color:var(--detail-border,#E5E7EB)] rounded-lg shadow-lg p-4 z-50 text-left">
                               <h4 className="text-[15px] font-semibold text-[color:var(--detail-accent,#3D8BD0)] mb-3">Download</h4>
                               <div className="mb-4"><label className="text-[13px] text-[color:var(--detail-text-muted,#7B8FA5)] mb-1.5 block">Format</label><div className="inline-flex rounded border border-[color:var(--detail-border,#DFE5ED)] overflow-hidden">{['PDF', 'Excel', 'CSV'].map((ff) => (<button key={ff} onClick={() => setHistDlFormat(ff)} className={`px-4 py-1.5 text-[13px] font-medium transition-colors ${histDlFormat === ff ? 'bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] text-[color:var(--on-fill,#fff)]' : 'bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text,#364658)] hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)]'}`}>{ff}</button>))}</div></div>
-                              <div className="mb-3"><label className="text-[13px] text-[color:var(--detail-text-muted,#7B8FA5)] mb-1.5 block">Password Protected</label><button onClick={() => setHistDlPw((v) => !v)} role="switch" aria-checked={histDlPw} className={`relative inline-flex h-[22px] w-10 flex-shrink-0 items-center rounded-full transition-colors duration-200 ease-in-out ${histDlPw ? 'bg-[color:var(--green-50,#22C55E)]' : 'bg-[color:var(--border-color-hover,#D1D5DB)] hover:bg-[color:var(--border-color-hover,#C4C9D0)]'}`}><span className={`inline-block size-[18px] rounded-full bg-[color:var(--page-background-color,#fff)] shadow-sm ring-1 ring-black/[0.04] transition-transform duration-200 ease-in-out ${histDlPw ? 'translate-x-[20px]' : 'translate-x-[2px]'}`} /></button></div>
+                              <div className="mb-3"><label className="text-[13px] text-[color:var(--detail-text-muted,#7B8FA5)] mb-1.5 block">Password Protected</label><button onClick={() => setHistDlPw((v) => !v)} role="switch" aria-checked={histDlPw} className={`relative inline-flex h-[22px] w-10 flex-shrink-0 items-center rounded-full transition-colors duration-200 ease-in-out ${histDlPw ? 'bg-[color:var(--switch-on,var(--green-50,#22C55E))]' : 'bg-[color:var(--border-color-hover,#D1D5DB)] hover:bg-[color:var(--border-color-hover,#C4C9D0)]'}`}><span className={`inline-block size-[18px] rounded-full bg-[color:var(--page-background-color,#fff)] shadow-sm ring-1 ring-black/[0.04] transition-transform duration-200 ease-in-out ${histDlPw ? 'translate-x-[20px]' : 'translate-x-[2px]'}`} /></button></div>
                               {histDlPw && (<div className="mb-1"><label className="text-[13px] text-[color:var(--detail-text-muted,#7B8FA5)] mb-1.5 block">Attachment Password <span className="text-[color:var(--red-60,#EF4444)]">*</span></label><div className="relative"><Lock size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-[color:var(--detail-text-faint,#9CA3AF)]" /><input type={histShowPw ? 'text' : 'password'} value={histDlPassword} onChange={(e) => setHistDlPassword(e.target.value)} placeholder="Attachment Password" className="w-full pl-9 pr-9 py-2 border border-[color:var(--field-border-color,#DFE5ED)] rounded text-[13px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] outline-none focus:border-[color:var(--focus-color,#3D8BD0)] focus:ring-1 focus:ring-[color:var(--focus-color,#3D8BD0)]" /><button onClick={() => setHistShowPw((v) => !v)} className="absolute right-3 top-1/2 -translate-y-1/2 text-[color:var(--detail-text-faint,#9CA3AF)] hover:text-[color:var(--detail-text,#364658)]">{histShowPw ? <EyeOff size={14} /> : <Eye size={14} />}</button></div></div>)}
                               <div className="flex items-center justify-end gap-2 mt-4 pt-3 border-t border-[color:var(--detail-border-soft,#F0F1F3)]"><button onClick={() => setHistDownloadOpen(false)} className="px-3 py-1.5 text-[13px] font-medium text-[color:var(--on-fill,#fff)] bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] rounded hover:bg-[color:var(--primary-button-hover-bg,#2F7AB8)] hover:[--on-fill:var(--primary-button-text,#fff)] transition-colors">Download</button><button onClick={() => setHistDownloadOpen(false)} className="px-3 py-1.5 text-[13px] font-medium text-[color:var(--default-button-text,#364658)] border border-[color:var(--default-button-border,#DFE5ED)] rounded hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)] transition-colors">Cancel</button></div>
                             </div>
@@ -6993,7 +6975,7 @@ onStackMinimizedChange,
                                             <span className="text-[color:var(--detail-text-muted,#7B8FA5)]">{e.field}</span>
                                             <span className="text-[color:var(--detail-text-faint,#94A3B8)] line-through">{e.from}</span>
                                             <span className="text-[color:var(--input-placeholder-color,#CBD5E1)]">→</span>
-                                            <span className="text-[color:var(--green-70,#059669)] font-medium">{e.to}</span>
+                                            <span className="font-medium" style={{ color: valueInk(e.field, e.to) }}>{e.to}</span>
                                           </span>
                                         </div>
                                       )}
@@ -8002,9 +7984,9 @@ onStackMinimizedChange,
                       <svg width="16" height="16" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg" style={{ flexShrink: 0 }}>
                         <defs>
                           <linearGradient id="sparkle-gradient-icon" x1="0%" y1="0%" x2="100%" y2="0%">
-                            <stop offset="0%" stopColor="#4CB1FE" />
-                            <stop offset="20.44%" stopColor="#731EFB" />
-                            <stop offset="99.68%" stopColor="#F911E3" />
+                            <stop offset="0%" stopColor="var(--pal-blue-30,#4CB1FE)" />
+                            <stop offset="20.44%" stopColor="var(--pal-purple-70,#731EFB)" />
+                            <stop offset="99.68%" stopColor="var(--pal-purple-70,#F911E3)" />
                           </linearGradient>
                         </defs>
                         <path fill="url(#sparkle-gradient-icon)" d="M15,5h.83v.83c0,.46.37.83.83.83.46,0,.83-.37.83-.83v-.83h.83c.46,0,.83-.37.83-.83,0-.46-.37-.83-.83-.83h-.83v-.83c0-.46-.37-.83-.83-.83-.46,0-.83.37-.83.83v.83h-.83c-.46,0-.83.37-.83.83,0,.46.37.83.83.83ZM18.97,9.33l-.06-.08-.07-.08c-.16-.18-.37-.3-.6-.37h-.01s-5.11-1.32-5.11-1.32c-.14-.04-.28-.11-.38-.22-.11-.11-.18-.24-.22-.38l-1.32-5.11v-.02s-.04-.1-.04-.1c-.08-.22-.23-.42-.42-.56-.22-.16-.48-.25-.76-.25-.24,0-.47.07-.67.2l-.08.06c-.22.16-.37.4-.45.66v.02s-1.32,5.11-1.32,5.11c-.04.14-.11.28-.22.38-.08.08-.17.14-.28.18l-.11.04-5.11,1.32s-.01,0-.02,0c-.23.06-.43.19-.59.37l-.07.08c-.14.19-.23.42-.25.65v.1s0,.1,0,.1c.02.24.1.46.25.65.16.22.39.37.66.45,0,0,.01,0,.02,0l5.11,1.32c.14.04.28.11.38.22.11.11.18.24.22.38l1.32,5.11s0,.01,0,.02c.07.26.23.49.45.66.22.16.48.25.76.25.27,0,.54-.09.75-.25.22-.16.37-.4.45-.66,0,0,0-.01,0-.02l1.32-5.11c.04-.14.11-.28.22-.38.11-.11.24-.18.38-.22l5.11-1.32h.01c.26-.08.5-.23.66-.45.17-.22.25-.48.25-.76,0-.24-.07-.47-.2-.67ZM12.71,10.91c-.43.11-.83.34-1.14.65-.32.32-.54.71-.65,1.14l-.91,3.54-.91-3.54c-.11-.43-.34-.83-.65-1.14-.32-.32-.71-.54-1.14-.65l-3.54-.91,3.54-.91c.43-.11.83-.34,1.14-.65.32-.32.54-.71.65-1.14l.91-3.54.91,3.54.05.16c.12.37.33.71.61.98.32.32.71.54,1.14.65l3.54.91-3.54.91ZM4.25,14.17h-.09c0-.46-.37-.84-.83-.84-.46,0-.83.37-.83.83h-.08c-.42.05-.75.4-.75.83s.33.79.75.83h.08s0,.09,0,.09c.04.42.4.75.83.75.43,0,.79-.33.83-.75v-.08s.09,0,.09,0c.42-.04.75-.4.75-.83s-.33-.79-.75-.83Z"/>

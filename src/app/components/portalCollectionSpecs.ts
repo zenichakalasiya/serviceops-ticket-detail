@@ -236,15 +236,15 @@ export const TABLE_SPEC: WidgetSpec = {
      worse of the two. */
   defaults: {
     title: '', headerRow: true, firstColumn: true,
-    styleTab: 'header', headBg: '#F9FAFB', headFont: 'Inherit from theme', headWeight: 'Semibold', headSize: 13, headColor: '#364658', headFormat: [],
-    evenBg: '#FFFFFF', oddBg: '#FFFFFF', rowFont: 'Inherit from theme', rowWeight: 'Normal', rowSize: 13, rowColor: '#364658', rowFormat: [],
+    styleTab: 'header', headBg: '#F9FAFB', headFont: 'Inherit from theme', headWeight: 'Semibold', headSize: 13, headColor: 'var(--dual-neutral-110-80,#364658)', headFormat: [],
+    evenBg: '#FFFFFF', oddBg: '#FFFFFF', rowFont: 'Inherit from theme', rowWeight: 'Normal', rowSize: 13, rowColor: 'var(--dual-neutral-110-80,#364658)', rowFormat: [],
     /* ⚠️ Even widths are the DEFAULT. Off, the table falls back to the per-column widths from the
        columns editor, which is a deliberate choice rather than the resting state — a fresh table
        whose columns each sized to their own longest cell is the ragged thing this fixes. */
     /* ⚠️ `firstColumn` is seeded TRUE beside `headerRow` above; this line used to set it back to
        false further down the same object, so the later one won and the toggle shipped off. */
     cellAlign: 'left',
-    frameBorderWidth: 1, frameBorderColor: '#E5E7EB', shadowOn: false,
+    frameBorderWidth: 1, frameBorderColor: 'var(--dual-neutral-30-140,#E5E7EB)', shadowOn: false,
     cellPad: 8,
     rows: TABLE_SEED.map((cells, i) => ({ id: `r${i}`, cells })),
     cols: 3,
@@ -467,7 +467,7 @@ export const FEEDBACK_SPEC: WidgetSpec = {
   defaults: {
     title: 'How are we doing?', sub: 'Rate your last resolved request',
     scale: 'stars', askFollowUp: false, askWhen: 'always',
-    markSize: 20, markFilled: '#F59E0B', markEmpty: '#E5E7EB', ratingAlign: 'left',
+    markSize: 20, markFilled: '#F59E0B', markEmpty: 'var(--dual-neutral-30-140,#E5E7EB)', ratingAlign: 'left',
     questions: [{ id: 'q0', q: 'What could we have done better?', type: 'choice', options: ['Speed', 'Clarity', 'The fix itself', 'Communication'], required: false }],
   },
 };
@@ -543,9 +543,9 @@ export const LIST_SPEC: WidgetSpec = {
   defaults: {
     title: '',
     marker: 'disc',
-    titleFont: 'Inherit from theme', titleWeight: 'Medium', titleSize: 15, titleColor: '#364658', titleFormat: [], titleAlign: 'left',
+    titleFont: 'Inherit from theme', titleWeight: 'Medium', titleSize: 15, titleColor: 'var(--dual-neutral-110-80,#364658)', titleFormat: [], titleAlign: 'left',
     descFont: 'Inherit from theme', descWeight: 'Normal', descSize: 13, descColor: '#7B8FA5', descFormat: [], descAlign: 'left',
-    dividerOn: false, dividerStyle: 'solid', dividerColor: '#E5E7EB', dividerWidth: 1, dividerGap: 12,
+    dividerOn: false, dividerStyle: 'solid', dividerColor: 'var(--dual-neutral-30-140,#E5E7EB)', dividerWidth: 1, dividerGap: 12,
     items: LIST_NEW.map((it) => ({ ...it })),
   },
 };
@@ -609,11 +609,11 @@ export const ACCORDION_SPEC: WidgetSpec = {
   },
   defaults: {
     oneAtATime: true, firstOpen: false,
-    titleType: 'h4', titleFont: 'Inherit from theme', titleSize: 16, titleColor: '#364658', titleFormat: ['Bold'], titleAlign: 'left',
-    headBg: '#FFFFFF', headBorderWidth: 0, headBorderColor: '#E5E7EB',
+    titleType: 'h4', titleFont: 'Inherit from theme', titleSize: 16, titleColor: 'var(--dual-neutral-110-80,#364658)', titleFormat: ['Bold'], titleAlign: 'left',
+    headBg: '#FFFFFF', headBorderWidth: 0, headBorderColor: 'var(--dual-neutral-30-140,#E5E7EB)',
     iconColor: '#7B8FA5', iconSize: 18, iconBg: 'transparent', iconPad: 4, iconRadius: 50,
     bodyFont: 'Inherit from theme', bodySize: 13, bodyColor: '#7B8FA5', bodyFormat: [], bodyAlign: 'left',
-    bodyBg: 'transparent', bodyBorderWidth: 0, bodyBorderColor: '#E5E7EB',
+    bodyBg: 'transparent', bodyBorderWidth: 0, bodyBorderColor: 'var(--dual-neutral-30-140,#E5E7EB)',
     contentAlign: 'left',
     items: ACC_SEEDS.map((s, i) => ({ id: `acc${i}`, ...s })),
   },
@@ -664,8 +664,8 @@ export const TEXT_IMAGE_SPEC: WidgetSpec = {
     image: '',
     alt: '',
     body: 'Pair a picture with the words that explain it. The text wraps around the image, so a long paragraph keeps its shape whichever side the image sits on.',
-    imageWidth: 40, imageRadius: 8, imageBorderWidth: 0, imageBorderColor: '#E5E7EB',
-    font: 'Inherit from theme', weight: 'Normal', size: 15, color: '#364658', format: [], textAlign: 'left',
+    imageWidth: 40, imageRadius: 8, imageBorderWidth: 0, imageBorderColor: 'var(--dual-neutral-30-140,#E5E7EB)',
+    font: 'Inherit from theme', weight: 'Normal', size: 15, color: 'var(--dual-neutral-110-80,#364658)', format: [], textAlign: 'left',
     contentAlign: 'left',
   },
 };

@@ -261,7 +261,7 @@ function CenterNode({ id, data }: NodeProps) {
     <div className="relative group">
       <div
         className="flex items-center justify-center bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] text-[color:var(--on-fill,#fff)] shadow-lg"
-        style={{ width: s, height: s, borderRadius: s / 4, boxShadow: `0 0 0 ${Math.round(s / 12)}px rgba(61,139,208,0.15), 0 10px 15px -3px rgba(0,0,0,0.1)` }}
+        style={{ width: s, height: s, borderRadius: s / 4, boxShadow: `0 0 0 ${Math.round(s / 12)}px var(--canvas-halo,rgba(61,139,208,0.15)), 0 10px 15px -3px rgba(0,0,0,0.1)` }}
       >
         <Monitor size={Math.round(s * 0.42)} />
       </div>
@@ -285,6 +285,13 @@ function CenterNode({ id, data }: NodeProps) {
   );
 }
 
+/* A theme can give a node family its own ring and fill (`--cn-yellow-line`, `--cn-yellow-bg`);
+   with none set, the node keeps its type colour on the page background. */
+const nodePart = (color: string, part: 'bg' | 'line', fallback: string) => {
+  const fam = /^var\(--([a-z]+)-\d+/.exec(color)?.[1];
+  return fam ? `var(--cn-${fam}-${part},${fallback})` : fallback;
+};
+
 function ItemNode({ id, data }: NodeProps) {
   const d = data as { label: string; color: string; icon: React.ReactNode; childCount?: number; expanded?: boolean; labelWidth?: number; hasIssues?: boolean; onToggle?: (id: string) => void; onAddRel?: (id: string) => void };
   const hasChildren = (d.childCount ?? 0) > 0;
@@ -295,10 +302,10 @@ function ItemNode({ id, data }: NodeProps) {
   const compact = useStore((s) => s.transform[2] < 0.45);
   // Assets with OPEN linked Request/Problem/Change records fill SOLID RED (any zoom).
   const nodeStyle = d.hasIssues
-    ? { backgroundColor: 'var(--red-60-fill,#EF4444)', borderColor: 'var(--red-60,#DC2626)', color: '#FFFFFF', boxShadow: '0 0 0 4px rgba(239,68,68,0.15)' }
+    ? { backgroundColor: 'var(--cn-issue-bg,var(--red-60-fill,#EF4444))', borderColor: 'var(--cn-issue-line,var(--red-60,#DC2626))', color: 'var(--cn-issue-ink,#FFFFFF)', boxShadow: '0 0 0 4px var(--cn-issue-halo,rgba(239,68,68,0.15))' }
     : compact
       ? { backgroundColor: d.color, borderColor: d.color, color: '#FFFFFF' }
-      : { backgroundColor: 'var(--page-background-color,#FFFFFF)', borderColor: d.color, color: d.color };
+      : { backgroundColor: nodePart(d.color, 'bg', 'var(--page-background-color,#FFFFFF)'), borderColor: nodePart(d.color, 'line', d.color), color: d.color };
   return (
     <div className="relative group cursor-pointer">
       <div
@@ -375,7 +382,7 @@ function FloatingEdge({ id, source, target, style, data }: EdgeProps) {
         strokeDasharray: '7 5',
         animation: `${d.outward ? 'rel-dash-fwd' : 'rel-dash-rev'} 0.5s linear infinite`,
       }
-    : { stroke: '#CBD5E1', strokeWidth: 1.5, opacity: d?.dim ? 0.12 : 1, transition: 'opacity 0.2s' };
+    : { stroke: 'var(--canvas-edge,#CBD5E1)', strokeWidth: 1.5, opacity: d?.dim ? 0.12 : 1, transition: 'opacity 0.2s' };
   // Relation label (Depends On / Users / …) rides along the line, upright, ONLY while
   // the edge is highlighted by a hover/click on one of its nodes.
   let labelEl: React.ReactNode = null;
@@ -624,7 +631,7 @@ function CanvasControls({ panBy, showMap, setShowMap, legend, showLegend, setSho
               pannable
               zoomable
               maskColor="rgba(148,163,184,0.12)"
-              nodeColor={(n) => (n.type === 'center' ? 'var(--detail-accent,#3D8BD0)' : (n.data as { hasIssues?: boolean })?.hasIssues ? 'var(--red-60,#EF4444)' : ((n.data as { color?: string })?.color ?? '#CBD5E1'))}
+              nodeColor={(n) => (n.type === 'center' ? 'var(--detail-accent,#3D8BD0)' : (n.data as { hasIssues?: boolean })?.hasIssues ? 'var(--red-60,#EF4444)' : ((n.data as { color?: string })?.color ?? 'var(--canvas-edge,#CBD5E1)'))}
               nodeStrokeWidth={2}
               nodeBorderRadius={999}
             />
@@ -738,7 +745,7 @@ function RelationshipGraphInner({ mode, nodes: data, typeMeta, centerName, cente
       id: det.id,
       name,
       type: isCenter ? 'center' : (d.nodeType ?? 'asset'),
-      color: isCenter ? 'var(--detail-accent,#3D8BD0)' : (d.color ?? '#64748B'),
+      color: isCenter ? 'var(--detail-accent,#3D8BD0)' : (d.color ?? 'var(--canvas-node-grey,#64748B)'),
       icon: isCenter ? <Monitor size={14} /> : d.icon,
       rows: det.rows,
       issues,
@@ -1457,7 +1464,7 @@ function RelationshipGraphInner({ mode, nodes: data, typeMeta, centerName, cente
         proOptions={{ hideAttribution: true }}
       >
         {/* Very light gray canvas backdrop behind the dotted grid */}
-        <Background variant={BackgroundVariant.Dots} gap={18} size={1.2} color="#DCE3EC" bgColor="var(--detail-surface,#FAFBFC)" />
+        <Background variant={BackgroundVariant.Dots} gap={18} size={1.2} color="var(--canvas-dot,var(--pal-neutral-30,#DCE3EC))" bgColor="var(--canvas-bg,var(--detail-surface,#FAFBFC))" />
         {!(hideControls || previewMode) && <CanvasControls panBy={panBy} showMap={showMap} setShowMap={setShowMap} legend={legendGroups} showLegend={showLegend} setShowLegend={setShowLegend} />}
       </ReactFlow>
       {/* Rich node hover card — screen-space so it stays crisp at any zoom */}

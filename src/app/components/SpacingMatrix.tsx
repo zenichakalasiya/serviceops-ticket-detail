@@ -125,7 +125,7 @@ function SpacingHint({ nodeId, ring, side }: { nodeId: string; ring: Ring; side:
   return createPortal(
     <span
       style={{ left: box.left, top: box.top, width: box.width, height: box.height }}
-      className="pointer-events-none fixed z-[9999] bg-[#FF24BD]/25 outline outline-1 outline-[#FF24BD]"
+      className="pointer-events-none fixed z-[9999] bg-[color:var(--pal-magenta-60,#FF24BD)]/25 outline outline-1 outline-[color:var(--pal-magenta-60,#FF24BD)]"
     />,
     document.body,
   );

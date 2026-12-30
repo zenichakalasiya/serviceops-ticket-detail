@@ -267,7 +267,7 @@ export function RemoveBtn({ onClick }: { onClick: () => void }) {
 
 function Art({ children }: { children: React.ReactNode }) {
   return (
-    <svg width="148" height="104" viewBox="0 0 148 104" fill="none" aria-hidden="true" focusable="false">
+    <svg data-empty-art="" width="148" height="104" viewBox="0 0 148 104" fill="none" aria-hidden="true" focusable="false">
       <ellipse cx="74" cy="56" rx="64" ry="42" fill="#F3F7FC" />
       {children}
     </svg>
@@ -415,14 +415,14 @@ export function EmptyConditionsArt() {
           and the next one still dashed — the same row the Add Condition button produces. */}
       <rect x="14" y="24" width="120" height="58" rx="5" fill="#FFFFFF" stroke="#CBD5E1" strokeWidth="1.25" />
       <g fontFamily="Inter, system-ui, sans-serif" fontSize="7" fontWeight="500">
-        <text x="21" y="42" fill="#7B8FA5">Where</text>
+        <text x="21" y="42" fill="var(--neutral-60,#7B8FA5)">Where</text>
         <rect x="47" y="34" width="34" height="12" rx="2.5" fill="#F8FAFC" stroke="#CBD5E1" strokeWidth="1" />
-        <text x="51" y="42.5" fill="#364658">Priority</text>
+        <text x="51" y="42.5" fill="var(--dual-neutral-110-80,#364658)">Priority</text>
         <rect x="84" y="34" width="15" height="12" rx="2.5" fill="#F8FAFC" stroke="#CBD5E1" strokeWidth="1" />
-        <text x="88.5" y="42.5" fill="#364658">is</text>
+        <text x="88.5" y="42.5" fill="var(--dual-neutral-110-80,#364658)">is</text>
         <rect x="102" y="34" width="26" height="12" rx="2.5" fill="#EBF5FF" stroke="var(--blue-20,#9DC3E8)" strokeWidth="1" />
         <text x="106" y="42.5" fill="var(--chart-blue,#3D8BD0)">High</text>
-        <text x="21" y="66" fill="#B6C2D1">And</text>
+        <text x="21" y="66" fill="var(--dual-indigo-50-30,#B6C2D1)">And</text>
       </g>
       <rect x="47" y="58" width="34" height="12" rx="2.5" fill="#FFFFFF" stroke="#CBD5E1" strokeWidth="1" strokeDasharray="3 2.5" />
       <rect x="84" y="58" width="15" height="12" rx="2.5" fill="#FFFFFF" stroke="#CBD5E1" strokeWidth="1" strokeDasharray="3 2.5" />

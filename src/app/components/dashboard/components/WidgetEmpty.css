@@ -11,7 +11,7 @@
   width: 42px; height: 42px; flex: none; border-radius: 50%; display: grid; place-items: center;
   margin-bottom: 5px;
   /* --icon-hover is the one neutral that steps far enough off the card in BOTH themes
-     (#f3f4f6 on white, #2a2a35 on the dark card). Do NOT swap it for --inset or
+     (#f3f4f6 on white, var(--pal-neutral-130,#2a2a35) on the dark card). Do NOT swap it for --inset or
      --surface-2 without checking dark: --inset sits 4 units off the dark card and the
      disc disappears there while looking correct in light. */
   background: var(--icon-hover);

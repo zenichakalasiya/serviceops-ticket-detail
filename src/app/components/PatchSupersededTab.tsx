@@ -20,6 +20,7 @@ import {
 import '@xyflow/react/dist/style.css';
 import { Search, X, Package, Layers, Plus, Minus, Maximize, ArrowUp, ArrowDown, ArrowLeft, ArrowRight, ChevronsUpDown, ChevronsDownUp, Maximize2, Minimize2, Keyboard, Info } from 'lucide-react';
 import { Tooltip, TooltipTrigger, TooltipContent } from './ui/tooltip';
+import { SeverityCell } from './columnLooks';
 
 interface ChainPatch {
   kb: string;
@@ -52,13 +53,10 @@ const SUPERSEDED_BY: ChainPatch[] = [
   { kb: 'KB5085602', title: '2026-04 Cumulative Update for Windows 11, version 25H2 for x64-based Systems', build: '26200.8890', releaseDate: 'Tue, Apr 14, 2026', severity: 'Important' },
 ];
 
-const severityColor = (s: ChainPatch['severity']) =>
-  s === 'Critical' ? 'var(--red-60,#EF4444)' : s === 'Important' ? 'var(--yellow-60,#F59E0B)' : s === 'Moderate' ? 'var(--yellow-60,#EAB308)' : '#64748B';
-
 // Nodes are colored by DIRECTION, not severity: one color for the newer patches that replace this
 // one (Superseded By), one for the older patches it replaces (Superseded).
 const NEWER_COLOR = 'var(--green-50,#22C55E)';  // Superseded By — newer / current
-const OLDER_COLOR = '#94A3B8';  // Superseded — older / deprecated
+const OLDER_COLOR = 'var(--canvas-muted,#94A3B8)';  // Superseded — older / deprecated
 
 /* The real patch title is long and repetitive ("2025-10 Cumulative Update for Windows 11, version
  * 25H2 for x64-based Systems"). For the node label we keep only the meaningful prefix — the release
@@ -317,7 +315,7 @@ function ElbowEdge({ id, source, target, data }: EdgeProps) {
     const tY = t.internals.positionAbsolute.y;
     [path] = getSmoothStepPath({ sourceX: scx, sourceY: sY, sourcePosition: Position.Bottom, targetX: tcx, targetY: tY, targetPosition: Position.Top, borderRadius: 16 });
   }
-  return <BaseEdge id={id} path={path} style={{ stroke: '#CBD5E1', strokeWidth: 1.5, opacity: d?.dim ? 0.15 : 1, transition: 'opacity 0.2s' }} />;
+  return <BaseEdge id={id} path={path} style={{ stroke: 'var(--canvas-edge,#CBD5E1)', strokeWidth: 1.5, opacity: d?.dim ? 0.15 : 1, transition: 'opacity 0.2s' }} />;
 }
 
 const edgeTypes = { elbow: ElbowEdge };
@@ -669,7 +667,7 @@ function SupersededGraph({ patchId, patchName, q, expandAllSignal, collapseAllSi
       zoomOnPinch
       proOptions={{ hideAttribution: true }}
     >
-      <Background variant={BackgroundVariant.Dots} gap={18} size={1.2} color="#DCE3EC" bgColor="var(--detail-surface,#FAFBFC)" />
+      <Background variant={BackgroundVariant.Dots} gap={18} size={1.2} color="var(--canvas-dot,var(--pal-neutral-30,#DCE3EC))" bgColor="var(--canvas-bg,var(--detail-surface,#FAFBFC))" />
       <CanvasControls isFull={isFull} onToggleFull={onToggleFull} />
     </ReactFlow>
     {/* Rich node hover card — screen-space so it stays crisp at any zoom (CMDB map design) */}
@@ -698,14 +696,14 @@ function SupersededGraph({ patchId, patchName, q, expandAllSignal, collapseAllSi
           <div className="mt-2 space-y-1.5 border-t border-[color:var(--detail-border-soft,#F0F1F3)] pt-2">
             {[
               { label: 'Build', value: hoverCard.patch.build },
-              { label: 'Severity', value: hoverCard.patch.severity, dot: severityColor(hoverCard.patch.severity) },
+              /* One severity look (SeverityCell), Zeni 22 Dec 2026 */
+              { label: 'Severity', value: hoverCard.patch.severity, node: <SeverityCell label={hoverCard.patch.severity} /> },
               { label: 'Released', value: hoverCard.patch.releaseDate },
             ].map((r) => (
               <div key={r.label} className="flex items-center justify-between gap-3 text-[11.5px]">
                 <span className="flex-shrink-0 text-[color:var(--detail-text-muted,#7B8FA5)]">{r.label}</span>
                 <span className="flex min-w-0 items-center gap-1.5 font-medium text-[color:var(--detail-text,#364658)]">
-                  {r.dot && <span className="size-1.5 flex-shrink-0 rounded-full" style={{ backgroundColor: r.dot }} />}
-                  <span className="truncate">{r.value}</span>
+                  {'node' in r && r.node ? r.node : <span className="truncate">{r.value}</span>}
                 </span>
               </div>
             ))}

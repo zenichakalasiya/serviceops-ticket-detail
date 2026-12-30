@@ -30,7 +30,7 @@ import { iconNode } from './PortalIconPicker';
 import type { IconChoice } from './PortalIconPicker';
 import type { IconFrame } from './PortalIconFrame';
 import type { Cfg } from './portalWidgetSpec';
-import { PORTAL_APPROVALS, PORTAL_ARTICLES, PORTAL_OPEN_REQUESTS, recordModule, statusTone } from './supportPortalData';
+import { PORTAL_APPROVALS, PORTAL_ARTICLES, PORTAL_OPEN_REQUESTS, recordModule, statusFam, statusTone } from './supportPortalData';
 import { activeTree, matchesTree } from './portalRecordFilters';
 import type { RecordFilter } from './portalRecordFilters';
 
@@ -259,7 +259,7 @@ function ChildBlock({ item, nodeId }: { item: Item; nodeId?: string }) {
             key={t}
             type="button"
             onClick={(e) => { e.stopPropagation(); if (nodeId) fillChildBlock?.(nodeId, t); }}
-            className="inline-flex h-7 items-center gap-1 rounded px-2 text-[12px] font-medium text-[#3D8BD0] transition-colors hover:bg-[#EBF5FF]"
+            className="inline-flex h-7 items-center gap-1 rounded px-2 text-[12px] font-medium text-[#3D8BD0] transition-colors hover:bg-[color:var(--dropdown-hover-background,#EBF5FF)]"
           ><Plus size={12} />{l}</button>
         ))}
       </span>
@@ -1876,7 +1876,7 @@ const liveRow = '-mx-4 border-t border-[#F0F2F5] px-4 py-2.5 first:border-t-0';
 /* ⚠️ The colour moved to an inline style so it can be a TONE of the theme (see portalTone); the
    class string keeps everything that is not colour. A Record List is a card an admin built, and a
    card they built should be themed exactly like the ones the product ships. */
-const livePill = 'max-w-full flex-shrink truncate whitespace-nowrap rounded-sm px-1.5 py-0.5 text-[12px] font-medium';
+const livePill = 'tf-idpill max-w-full flex-shrink truncate whitespace-nowrap rounded-sm px-1.5 py-0.5 text-[12px] font-medium';
 const livePillCss = { backgroundColor: TONE.wash, color: TONE.ink };
 
 /* ⚠️ THE FIVE LIVE CARDS ARE DRAWN BY THE PAGE, not here — see `PlacedBlockRenderers` in
@@ -1975,6 +1975,7 @@ function RecordListRender({ nodeId, cfg, glyph }: { nodeId: string; cfg: Cfg; gl
               <span style={livePillCss} className={livePill}>{x.id}</span>
               <span className="min-w-0 flex-1 truncate text-[13px] text-[#364658]">{x.title}</span>
               <span
+                data-pp-status={statusFam(x.status)}
                 className="flex-shrink-0 whitespace-nowrap rounded-sm px-2 py-0.5 text-[12px] font-medium"
                 style={{ color: tone.fg, background: tone.bg }}
               >{x.status}</span>

@@ -31,7 +31,7 @@
                     <TooltipTrigger asChild>
                       <button
                         style={{ background: 'linear-gradient(125deg, rgba(61, 139, 208, 0.08) 9.82%, rgba(108, 229, 232, 0.08) 73.33%, rgba(28, 229, 177, 0.08) 136.84%)' }}
-                        className="group flex items-center gap-1.5 px-3 py-2 rounded-lg text-[#364658] text-xs font-medium whitespace-nowrap hover:text-[#3D8BD0] hover:shadow-sm transition-all duration-200"
+                        className="group flex items-center gap-1.5 px-3 py-2 rounded-lg text-[color:var(--dual-neutral-110-80,#364658)] text-xs font-medium whitespace-nowrap hover:text-[#3D8BD0] hover:shadow-sm transition-all duration-200"
                         onClick={() => {
                           if (activeGroup !== 'chatbot') {
                             setPreviousGroup(activeGroup as 'properties' | 'activity' | 'suggestions');
@@ -53,7 +53,7 @@
                     <TooltipTrigger asChild>
                       <button
                         style={{ background: 'linear-gradient(125deg, rgba(61, 139, 208, 0.08) 9.82%, rgba(108, 229, 232, 0.08) 73.33%, rgba(28, 229, 177, 0.08) 136.84%)' }}
-                        className="group flex items-center gap-1.5 px-3 py-2 rounded-lg text-[#364658] text-xs font-medium whitespace-nowrap hover:text-[#3D8BD0] hover:shadow-sm transition-all duration-200"
+                        className="group flex items-center gap-1.5 px-3 py-2 rounded-lg text-[color:var(--dual-neutral-110-80,#364658)] text-xs font-medium whitespace-nowrap hover:text-[#3D8BD0] hover:shadow-sm transition-all duration-200"
                         onClick={() => {
                           if (activeGroup !== 'chatbot') {
                             setPreviousGroup(activeGroup as 'properties' | 'activity' | 'suggestions');
@@ -75,7 +75,7 @@
                     <TooltipTrigger asChild>
                       <button
                         style={{ background: 'linear-gradient(125deg, rgba(61, 139, 208, 0.08) 9.82%, rgba(108, 229, 232, 0.08) 73.33%, rgba(28, 229, 177, 0.08) 136.84%)' }}
-                        className="group flex items-center gap-1.5 px-3 py-2 rounded-lg text-[#364658] text-xs font-medium whitespace-nowrap hover:text-[#3D8BD0] hover:shadow-sm transition-all duration-200"
+                        className="group flex items-center gap-1.5 px-3 py-2 rounded-lg text-[color:var(--dual-neutral-110-80,#364658)] text-xs font-medium whitespace-nowrap hover:text-[#3D8BD0] hover:shadow-sm transition-all duration-200"
                         onClick={() => {
                           if (activeGroup !== 'chatbot') {
                             setPreviousGroup(activeGroup as 'properties' | 'activity' | 'suggestions');
@@ -97,7 +97,7 @@
                     <TooltipTrigger asChild>
                       <button
                         style={{ background: 'linear-gradient(125deg, rgba(61, 139, 208, 0.08) 9.82%, rgba(108, 229, 232, 0.08) 73.33%, rgba(28, 229, 177, 0.08) 136.84%)' }}
-                        className="group flex items-center gap-1.5 px-3 py-2 rounded-lg text-[#364658] text-xs font-medium whitespace-nowrap hover:text-[#3D8BD0] hover:shadow-sm transition-all duration-200"
+                        className="group flex items-center gap-1.5 px-3 py-2 rounded-lg text-[color:var(--dual-neutral-110-80,#364658)] text-xs font-medium whitespace-nowrap hover:text-[#3D8BD0] hover:shadow-sm transition-all duration-200"
                         onClick={() => {
                           if (activeGroup !== 'chatbot') {
                             setPreviousGroup(activeGroup as 'properties' | 'activity' | 'suggestions');
@@ -119,7 +119,7 @@
                     <TooltipTrigger asChild>
                       <button
                         style={{ background: 'linear-gradient(125deg, rgba(61, 139, 208, 0.08) 9.82%, rgba(108, 229, 232, 0.08) 73.33%, rgba(28, 229, 177, 0.08) 136.84%)' }}
-                        className="group flex items-center gap-1.5 px-3 py-2 rounded-lg text-[#364658] text-xs font-medium whitespace-nowrap hover:text-[#3D8BD0] hover:shadow-sm transition-all duration-200"
+                        className="group flex items-center gap-1.5 px-3 py-2 rounded-lg text-[color:var(--dual-neutral-110-80,#364658)] text-xs font-medium whitespace-nowrap hover:text-[#3D8BD0] hover:shadow-sm transition-all duration-200"
                         onClick={() => {
                           if (activeGroup !== 'chatbot') {
                             setPreviousGroup(activeGroup as 'properties' | 'activity' | 'suggestions');
@@ -141,7 +141,7 @@
                     <TooltipTrigger asChild>
                       <button
                         style={{ background: 'linear-gradient(125deg, rgba(61, 139, 208, 0.08) 9.82%, rgba(108, 229, 232, 0.08) 73.33%, rgba(28, 229, 177, 0.08) 136.84%)' }}
-                        className="group flex items-center gap-1.5 px-3 py-2 rounded-lg text-[#364658] text-xs font-medium whitespace-nowrap hover:text-[#3D8BD0] hover:shadow-sm transition-all duration-200"
+                        className="group flex items-center gap-1.5 px-3 py-2 rounded-lg text-[color:var(--dual-neutral-110-80,#364658)] text-xs font-medium whitespace-nowrap hover:text-[#3D8BD0] hover:shadow-sm transition-all duration-200"
                         onClick={() => {
                           if (activeGroup !== 'chatbot') {
                             setPreviousGroup(activeGroup as 'properties' | 'activity' | 'suggestions');
@@ -180,7 +180,7 @@
             <input
               type="text"
               placeholder="Ask AI for insights, summaries, and actions..."
-              className="flex-1 text-sm text-[#364658] placeholder:text-[#7B8FA5] bg-transparent border-none outline-none cursor-pointer"
+              className="flex-1 text-sm text-[color:var(--dual-neutral-110-80,#364658)] placeholder:text-[#7B8FA5] bg-transparent border-none outline-none cursor-pointer"
               readOnly
             />
           </div>

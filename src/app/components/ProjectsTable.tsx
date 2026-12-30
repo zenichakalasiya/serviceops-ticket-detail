@@ -14,15 +14,15 @@ interface ProjectsTableProps {
 }
 
 const statusColor = (s: ProjectStatus) =>
-  s === 'Implementation' ? 'var(--green-50,#22C55E)'
-    : s === 'Planning' ? 'var(--purple-60,#8B5CF6)'
-      : s === 'On Hold' ? 'var(--orange-50,#D97706)'
-        : s === 'Completed' ? '#94A3B8'
+  s === 'Implementation' ? 'var(--status-progress,var(--green-50,#22C55E))'
+    : s === 'Planning' ? 'var(--status-pending,var(--purple-60,#8B5CF6))'
+      : s === 'On Hold' ? 'var(--status-hold,var(--orange-50,#D97706))'
+        : s === 'Completed' ? 'var(--status-done,#94A3B8)'
           : s === 'Cancelled' ? 'var(--red-60,#EF4444)'
-            : 'var(--blue-40,#3D8BD0)'; // Open
+            : 'var(--status-open,var(--blue-40,#3D8BD0))'; // Open
 
 const priorityColor = (p: ProjectPriority) =>
-  p === 'Critical' ? 'var(--red-60,#DC2626)' : p === 'High' ? 'var(--orange-65,#F97316)' : p === 'Medium' ? '#94A3B8' : 'var(--green-50,#22C55E)';
+  p === 'Critical' ? 'var(--lvl-4,var(--red-60,#DC2626))' : p === 'High' ? 'var(--lvl-3,var(--orange-65,#F97316))' : p === 'Medium' ? 'var(--lvl-2,#94A3B8)' : 'var(--lvl-1,var(--green-50,#22C55E))';
 
 const Dash = () => <span className="text-[12px] text-[color:var(--detail-text-faint,#9ca3af)]">---</span>;
 

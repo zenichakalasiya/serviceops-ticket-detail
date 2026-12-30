@@ -15,11 +15,11 @@ const Dash = () => <span className="text-[12px] text-[color:var(--detail-text-fa
 // Deployment lifecycle status → colored dot (same palette as the Patch Deployments list).
 const statusDot = (s: PackageDeployment['status']) =>
   s === 'Ready to Deploy' ? 'var(--detail-accent,#3D8BD0)'
-    : s === 'In Progress' ? 'var(--yellow-60,#F59E0B)'
+    : s === 'In Progress' ? 'var(--status-progress,var(--yellow-60,#F59E0B))'
       : s === 'Completed' ? 'var(--green-60,#22A06B)'
         : s === 'Expired' ? 'var(--red-60,#EF4444)'
           : s === 'Draft' ? '#94A3B8'
-            : '#6B7280'; // Cancelled
+            : 'var(--pal-neutral-80,#6B7280)'; // Cancelled
 
 export function PackageDeploymentsTable({
   deployments,

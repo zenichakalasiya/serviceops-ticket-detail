@@ -33,7 +33,7 @@ const STAGES: Stage[] = [
     icon: (s) => <ClipboardList style={{ width: s, height: s }} />,
     options: [
       { label: 'In Progress', color: 'var(--yellow-60,#F59E0B)' },
-      { label: 'Pre Approved', color: '#9CA3AF' },
+      { label: 'Pre Approved', color: 'var(--neutral-50,#9CA3AF)' },
       { label: 'Cancelled', color: 'var(--red-50,#E5484D)' },
       { label: 'Completed', color: 'var(--green-60,#22A06B)' },
     ],
@@ -79,7 +79,7 @@ const STAGES: Stage[] = [
     label: 'Closed',
     icon: (s) => <CheckCheck style={{ width: s, height: s }} />,
     options: [
-      { label: 'Closed', color: '#6B7280' },
+      { label: 'Closed', color: 'var(--pal-neutral-80,#6B7280)' },
       { label: 'Cancelled', color: 'var(--red-50,#E5484D)' },
     ],
     completedLabel: 'Closed',

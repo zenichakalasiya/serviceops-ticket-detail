@@ -55,7 +55,7 @@ export const PURCHASE_STATUS_OPTIONS = [
   { label: 'Sent For Approval', color: 'var(--orange-50,#D97706)' },
   { label: 'Approved', color: 'var(--green-50,#22C55E)' },
   { label: 'Ordered', color: 'var(--purple-60,#8B5CF6)' },
-  { label: 'Partially Received', color: '#9CA3AF' },
+  { label: 'Partially Received', color: 'var(--neutral-50,#9CA3AF)' },
   { label: 'Received', color: 'var(--green-60,#16A34A)' },
 ];
 
@@ -66,7 +66,7 @@ const OWNER_OPTIONS: { name: string; initials: string; color: string; status: st
   { name: 'Sarah Johnson', initials: 'SJ', color: 'var(--blue-40,#3D8BD0)', status: 'var(--green-50,#22C55E)' },
   { name: 'Michael Chen', initials: 'MC', color: 'var(--purple-60,#8B5CF6)', status: 'var(--green-50,#22C55E)' },
   { name: 'Emma Wilson', initials: 'EW', color: 'var(--magenta-50,#EC4899)', status: 'var(--yellow-60,#F59E0B)' },
-  { name: 'David Kim', initials: 'DK', color: '#64748B', status: '#9CA3AF' },
+  { name: 'David Kim', initials: 'DK', color: 'var(--pal-neutral-80,#64748B)', status: 'var(--neutral-50,#9CA3AF)' },
   { name: 'Lisa Anderson', initials: 'LA', color: 'var(--green-50,#22C55E)', status: 'var(--green-50,#22C55E)' },
 ];
 
@@ -179,14 +179,14 @@ export interface AgentInfo {
 export const AGENT_FIELD_LABELS = ['ID', 'Host Name', 'IP Address', 'Poller', 'OS', 'Version', 'Domain Name', 'Agent Last Sync Date'];
 
 export const STATUS_OPTIONS = [
-  { label: 'In Stock', color: '#9CA3AF' },
+  { label: 'In Stock', color: 'var(--neutral-50,#9CA3AF)' },
   { label: 'In Use', color: 'var(--green-50,#22C55E)' },
   { label: 'Missing', color: 'var(--red-60,#EF4444)' },
   { label: 'Retired', color: 'var(--yellow-60,#EAB308)' },
 ];
 
 export const IMPACT_OPTIONS = [
-  { label: 'Low', color: 'var(--green-50,#22C55E)' },
+  { label: 'Low', color: 'var(--lvl-1,var(--green-50,#22C55E))' },
   { label: 'On Users', color: 'var(--yellow-60,#EAB308)' },
   { label: 'On Department', color: 'var(--yellow-60,#F59E0B)' },
   { label: 'On Business', color: 'var(--red-60,#EF4444)' },
@@ -214,7 +214,7 @@ const MANAGER_OPTIONS: ManagerOption[] = [
   { name: 'Rosy',              email: 'rosy.cordeiro@motadata.com',     initials: 'RO', color: 'var(--magenta-50,#EC4899)' },
   { name: 'Hardik',            email: 'hardik.prajapati@motadata.com',  initials: 'HA', color: 'var(--red-60,#EF4444)' },
   { name: 'Navin Gadhvi',      email: 'navin.gadhvi@smgsuzuki.co.in',   initials: 'NG', color: 'var(--teal-60,#14B8A6)' },
-  { name: 'dhaval',            email: 'dhaval.zala@motadata.com',       initials: 'DH', color: '#64748B' },
+  { name: 'dhaval',            email: 'dhaval.zala@motadata.com',       initials: 'DH', color: 'var(--pal-neutral-80,#64748B)' },
   { name: 'naitik',            email: 'naitik.piparia@motadata.com',    initials: 'NA', color: 'var(--purple-40,#A78BFA)' },
   { name: 'Sridhar',           email: 'sridhar@techfruitspl.com',       initials: 'SR', color: 'var(--cyan-50,#0EA5E9)' },
   { name: 'Abhishek Tiwari',   email: 'abhishek.tiwari@motadata.com',   initials: 'AT', color: 'var(--yellow-60,#F59E0B)' },
@@ -264,7 +264,7 @@ export function AssetValueDisplay({ field, state }: { field: string; state: Asse
         </div>
       );
     case 'Status': {
-      const color = STATUS_OPTIONS.find((o) => o.label === state.status)?.color || '#9CA3AF';
+      const color = STATUS_OPTIONS.find((o) => o.label === state.status)?.color || 'var(--neutral-50,#9CA3AF)';
       return (
         <div className="flex items-center gap-2">
           <span className="size-2 rounded-full" style={{ backgroundColor: color }} />
@@ -273,7 +273,7 @@ export function AssetValueDisplay({ field, state }: { field: string; state: Asse
       );
     }
     case 'Impact': {
-      const color = IMPACT_OPTIONS.find((o) => o.label === state.impact)?.color || '#9CA3AF';
+      const color = IMPACT_OPTIONS.find((o) => o.label === state.impact)?.color || 'var(--neutral-50,#9CA3AF)';
       return (
         <div className="flex items-center gap-2">
           <span className="size-2 rounded-full" style={{ backgroundColor: color }} />
@@ -430,8 +430,8 @@ export function AssetFields({ patchFieldValues, state, pinnedFields, togglePinFi
   const q = propertiesSearchQuery.trim().toLowerCase();
   const show = (label: string) => !pinnedFields.includes(label) && (!q || label.toLowerCase().includes(q));
 
-  const statusColor = STATUS_OPTIONS.find((o) => o.label === status)?.color || '#9CA3AF';
-  const impactColor = IMPACT_OPTIONS.find((o) => o.label === impact)?.color || '#9CA3AF';
+  const statusColor = STATUS_OPTIONS.find((o) => o.label === status)?.color || 'var(--neutral-50,#9CA3AF)';
+  const impactColor = IMPACT_OPTIONS.find((o) => o.label === impact)?.color || 'var(--neutral-50,#9CA3AF)';
 
   const filteredStatus = STATUS_OPTIONS.filter((o) => o.label.toLowerCase().includes(statusSearch.toLowerCase()));
   const filteredGroups = GROUP_OPTIONS.filter((o) => o.toLowerCase().includes(groupSearch.toLowerCase()));
@@ -577,8 +577,8 @@ export function AssetFields({ patchFieldValues, state, pinnedFields, togglePinFi
 
   // Patch variant: ALL patch fields are READ-ONLY (nothing here is user-editable).
   if (patchMode) {
-    const severityColor = (v: string) => (({ 'Critical': 'var(--red-60,#EF4444)', 'Important': 'var(--yellow-60,#F59E0B)', 'Moderate': 'var(--yellow-60,#EAB308)', 'Low': '#111827', 'Unspecified': '#6B7280' } as Record<string, string>)[v] ?? '#6B7280');
-    const approvalColor = (v: string) => (({ 'Approved': 'var(--green-50,#22C55E)', 'Not Approved': 'var(--yellow-60,#F59E0B)', 'Declined': 'var(--red-60,#DC2626)' } as Record<string, string>)[v] ?? '#9CA3AF');
+    const severityColor = (v: string) => (({ 'Critical': 'var(--lvl-4,var(--red-60,#EF4444))', 'Important': 'var(--lvl-3,var(--yellow-60,#F59E0B))', 'Moderate': 'var(--lvl-2,var(--yellow-60,#EAB308))', 'Low': 'var(--lvl-1,#111827)', 'Unspecified': 'var(--pal-neutral-80,#6B7280)' } as Record<string, string>)[v] ?? 'var(--pal-neutral-80,#6B7280)');
+    const approvalColor = (v: string) => (({ 'Approved': 'var(--green-50,#22C55E)', 'Not Approved': 'var(--yellow-60,#F59E0B)', 'Declined': 'var(--red-60,#DC2626)' } as Record<string, string>)[v] ?? 'var(--neutral-50,#9CA3AF)');
 
     // kind: undefined = plain text · 'severity'/'approval' = colored dot + text · 'url' = clickable
     // link · 'user' = blue name text · 'link' = blue record ref. `dot` = explicit dot color
@@ -620,7 +620,7 @@ export function AssetFields({ patchFieldValues, state, pinnedFields, togglePinFi
          it means. Passed in rather than hard-coded — a Patch run must not claim OS Upgrade. */
       { label: 'Deployment Category', value: deploymentType ?? 'Patch' },
       /* The run's REAL status (Paused while paused), coloured like the header and the listing. */
-      { label: 'Status', value: deploymentStatus ?? 'Ready to Deploy', dot: ({ 'Ready to Deploy': 'var(--blue-40,#3D8BD0)', 'In Progress': 'var(--yellow-60,#F59E0B)', Paused: 'var(--yellow-60,#EAB308)', Completed: 'var(--green-50,#22C55E)', Expired: 'var(--red-60,#DC2626)', Draft: '#94A3B8', Cancelled: '#64748B' } as Record<string, string>)[deploymentStatus ?? 'Ready to Deploy'] ?? '#94A3B8' },
+      { label: 'Status', value: deploymentStatus ?? 'Ready to Deploy', dot: ({ 'Ready to Deploy': 'var(--blue-40,#3D8BD0)', 'In Progress': 'var(--status-progress,var(--yellow-60,#F59E0B))', Paused: 'var(--yellow-60,#EAB308)', Completed: 'var(--green-50,#22C55E)', Expired: 'var(--red-60,#DC2626)', Draft: '#94A3B8', Cancelled: 'var(--pal-neutral-80,#64748B)' } as Record<string, string>)[deploymentStatus ?? 'Ready to Deploy'] ?? '#94A3B8' },
       { label: 'Task Type', value: 'Auto Patch Deploy Task' },
       { label: 'Deployment Policy', value: 'Production Servers — Staged Rollout' },
       { label: 'Install After', value: 'Sun, Jun 07, 2026 03:30 PM' },
@@ -1005,7 +1005,7 @@ export function AssetFields({ patchFieldValues, state, pinnedFields, togglePinFi
 
   // Purchase variant: status / order number / cost / cost center / required & order dates.
   if (purchaseMode) {
-    const purchaseStatusColor = PURCHASE_STATUS_OPTIONS.find((o) => o.label === status)?.color || '#9CA3AF';
+    const purchaseStatusColor = PURCHASE_STATUS_OPTIONS.find((o) => o.label === status)?.color || 'var(--neutral-50,#9CA3AF)';
     const textRow = (label: string) => (
       <div className="flex items-center justify-between gap-3">
         <div className="text-[12px] flex-shrink-0 w-[120px] text-[color:var(--detail-text-secondary,#4A5568)]">{label}</div>

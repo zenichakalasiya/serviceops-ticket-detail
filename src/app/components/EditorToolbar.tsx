@@ -5,6 +5,7 @@ import {
   Save, SendHorizontal, Smile, Table as TableIcon, Type, Underline, Undo2,
 } from 'lucide-react';
 import { Tooltip, TooltipContent, TooltipTrigger } from './ui/tooltip';
+import { resolveCssColor } from './appTheme';
 
 /* Shared reply-editor toolbar pieces (Gmail/Outlook-style, decluttered):
  * - EditorQuickActions: the always-visible icon strip — Insert from Template · Insert Knowledge ·
@@ -124,7 +125,7 @@ const ALIGNS = [
 
 /* Gmail-style color matrix: a grayscale row, a brights row, then tint/shade rows per hue. */
 const COLOR_MATRIX = [
-  ['#000000', '#444444', '#666666', '#999999', '#cccccc', '#efefef', '#f3f3f3', '#ffffff'],
+  ['var(--pal-neutral-160,#000000)', '#444444', '#666666', '#999999', '#cccccc', '#efefef', '#f3f3f3', '#ffffff'],
   ['#ff0000', '#ff9900', '#ffff00', '#00ff00', '#00ffff', '#0000ff', '#9900ff', '#ff00ff'],
   ['#f4cccc', '#fce5cd', '#fff2cc', '#d9ead3', '#d0e0e3', '#cfe2f3', '#d9d2e9', '#ead1dc'],
   ['#ea9999', '#f9cb9c', '#ffe599', '#b6d7a8', '#a2c4c9', '#9fc5e8', '#b4a7d6', '#d5a6bd'],
@@ -147,12 +148,12 @@ function ColorGrid({ title, selected, onPick }: { title: string; selected: strin
           <button
             key={c}
             onMouseDown={(e) => e.preventDefault()}
-            onClick={() => onPick(c)}
+            onClick={() => onPick(String(resolveCssColor(c)))}
             className="relative size-5 rounded-[3px] border border-black/10 transition-shadow hover:ring-2 hover:ring-[color:var(--detail-accent,#3D8BD0)] hover:ring-offset-1"
             style={{ backgroundColor: c }}
-            title={c}
+            title={String(resolveCssColor(c))}
           >
-            {selected === c && (
+            {selected === resolveCssColor(c) && (
               <Check size={13} className={`absolute inset-0 m-auto ${['#ffffff', '#f3f3f3', '#efefef', '#cccccc', '#ffff00', '#00ff00', '#00ffff', '#fff2cc', '#d9ead3', '#fce5cd', '#d0e0e3', '#cfe2f3', '#d9d2e9', '#ead1dc', '#ffe599'].includes(c) ? 'text-[color:var(--detail-text,#364658)]' : 'text-[color:var(--on-fill,#fff)]'}`} />
             )}
           </button>

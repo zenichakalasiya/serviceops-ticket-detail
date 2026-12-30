@@ -16,7 +16,7 @@ export function CveIdsCell({ ids, kev, onOpen }: { ids: string[]; kev: Set<strin
     <button key={id} type="button" onClick={(e) => { e.stopPropagation(); onOpen(id); }} title="Open this CVE"
       className={onDark
         ? 'inline-flex items-center gap-1.5 rounded px-1.5 py-0.5 text-left text-[12px] tabular-nums text-white/90 hover:bg-white/10 hover:text-white'
-        : 'inline-flex items-center rounded bg-[color:var(--detail-pill-bg,#EBF5FF)] px-1.5 py-0.5 text-[12px] font-medium tabular-nums text-[color:var(--detail-accent,#3D8BD0)] hover:underline'}>
+        : 'tf-idpill inline-flex items-center rounded bg-[color:var(--detail-pill-bg,#EBF5FF)] px-1.5 py-0.5 text-[12px] font-semibold tabular-nums text-[color:var(--id-pill-text,var(--detail-accent,#3D8BD0))] hover:underline'}>
       {onDark && <span className={`size-1.5 flex-shrink-0 rounded-full ${kev.has(id) ? 'bg-[color:var(--red-40,#F97066)]' : 'bg-white/30'}`} />}{id}
     </button>
   );

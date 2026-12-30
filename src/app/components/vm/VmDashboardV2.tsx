@@ -51,7 +51,7 @@ type Rule = { field: string; condition: 'is' | 'is not' | 'contains'; values: st
 const is = (field: string, ...values: string[]): Rule => ({ field, condition: 'is', values });
 const RED = 'var(--red-60,#DC2626)', DARK_RED = 'var(--detail-tag-danger-text,#912018)', ORANGE = 'var(--orange-65,#EA580C)', AMBER = 'var(--orange-80,#B45309)', GREEN = 'var(--green-60,#16A34A)';
 const SEVS = ['Critical', 'High', 'Medium', 'Low', 'Not rated'] as const;
-const SEV_COLOR: Record<string, string> = { Critical: 'var(--red-60,#D92D20)', High: 'var(--orange-65,#EA580C)', Medium: 'var(--yellow-60,#EAB308)', Low: 'var(--green-60,#16A34A)', 'Not rated': 'var(--detail-text-faint,#94A3B8)' };
+const SEV_COLOR: Record<string, string> = { Critical: 'var(--lvl-4,var(--red-60,#D92D20))', High: 'var(--lvl-3,var(--orange-65,#EA580C))', Medium: 'var(--lvl-2,var(--yellow-60,#EAB308))', Low: 'var(--lvl-1,var(--green-60,#16A34A))', 'Not rated': 'var(--detail-text-faint,#94A3B8)' };
 const EPSS_SHORT = ['50%+', '10–50%', '1–10%', '<1%', 'Not scored'];
 const PRIO_HINT_SHORT: Record<string, string> = { P0: 'Zero-day', P1: 'Exploited', P2: 'Likely exploited', P3: 'Serious', P4: 'Other' };
 const sevOf = (s: string) => { const l = sevLabel(s); return (SEVS as readonly string[]).includes(l) ? l : 'Not rated'; };
@@ -108,7 +108,32 @@ const tip = (t: ReturnType<typeof useTokens>) => ({
   backgroundColor: t.surface, borderColor: t.border, borderWidth: 1, padding: [6, 10],
   extraCssText: 'box-shadow: 0 8px 28px rgba(27,28,46,.18); border-radius: 4px;', textStyle: { color: t.ink2, fontSize: 12, fontFamily: t.font },
 });
-const col = (c: string) => resolveCssColor(c) || c;
+/* Theme Final (16 Dec 2026, Zeni): chart colours are SOFTENED in Light and Dark — each colour keeps its meaning (red
+ * stays red) but is mixed 25% into the card it sits on, so nothing glares. Other themes keep the full colours. */
+const softOn = () => document.documentElement.getAttribute('data-skin') === 'shad';
+const cardHex = () => { const h = document.documentElement; if (h.getAttribute('data-theme') !== 'dark-theme') return [255, 255, 255];
+  return h.getAttribute('data-tf-base') === 'black' ? [9, 9, 11] : [24, 24, 27]; };
+const toRgb = (c: string): number[] | null => { const m = /^#([0-9a-f]{6})$/i.exec(c.trim()); if (m) { const n = parseInt(m[1], 16); return [n >> 16, (n >> 8) & 255, n & 255]; }
+  const r = /^rgba?\(([^)]+)\)/.exec(c.trim()); if (r) { const v = r[1].split(/[,\s/]+/).filter(Boolean).map(Number); return v.slice(0, 3); } return null; };
+const soft = (c: string) => { if (!softOn()) return c; const v = toRgb(c); if (!v) return c; const b = cardHex();
+  const k = document.documentElement.getAttribute('data-theme') === 'dark-theme' ? 0.6 : 0.75;
+  return '#' + v.map((x, i) => Math.round(x * k + b[i] * (1 - k)).toString(16).padStart(2, '0')).join(''); };
+const col = (c: string) => soft(resolveCssColor(c) || c);
+/* The same softening for the colour maps handed to ChartTile. */
+/* Donuts take the APPROVED chart palette (the same --chart-1..10 the Dashboard module uses), picked by each slice's
+ * colour family so meaning holds (blue = OS, red = urgent…). A second slice of the same family in one donut keeps its
+ * own softened colour instead, so two slices never share a colour. */
+const SLOT: Record<string, number> = { blue: 1, green: 2, amber: 3, red: 4, purple: 5, cyan: 6, pink: 7, grey: 8, lime: 9, orange: 10 };
+const famOf = (c: string) => { const v = toRgb(c); if (!v) return null; const [r, g, b] = v.map((x) => x / 255); const mx = Math.max(r, g, b), mn = Math.min(r, g, b), d = mx - mn;
+  if (d < 0.12) return 'grey'; let h = mx === r ? ((g - b) / d) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4; h = (h * 60 + 360) % 360;
+  return h < 15 || h >= 345 ? 'red' : h < 38 ? 'orange' : h < 65 ? 'amber' : h < 95 ? 'lime' : h < 170 ? 'green' : h < 200 ? 'cyan' : h < 250 ? 'blue' : h < 300 ? 'purple' : 'pink'; };
+const chartPal = () => { const p = document.createElement('div'); p.className = 'dash-root'; p.style.display = 'none';
+  p.setAttribute('data-theme', document.documentElement.getAttribute('data-theme') === 'dark-theme' ? 'dark' : 'light'); document.body.appendChild(p);
+  const s = getComputedStyle(p); const out = Array.from({ length: 10 }, (_, i) => s.getPropertyValue('--chart-' + (i + 1)).trim()); p.remove(); return out; };
+const softMap = (m?: Record<string, string>) => { if (!m) return m; if (!softOn()) return Object.fromEntries(Object.entries(m).map(([k, v]) => [k, col(v)]));
+  const pal = chartPal(); const used = new Set<string>();
+  return Object.fromEntries(Object.entries(m).map(([k, v]) => { const raw = resolveCssColor(v) || v; const fam = famOf(raw);
+    if (fam && !used.has(fam) && pal[SLOT[fam] - 1]) { used.add(fam); return [k, pal[SLOT[fam] - 1]]; } return [k, soft(raw)]; })); };
 /* axis dates and counts: the secondary text colour, so they read on the card (they were blending in — Zeni, 1 Dec 2026) */
 const AXIS = resolveCssColor('var(--detail-text-secondary,#64748B)') || 'var(--detail-text-muted,#64748B)';
 function EChart({ option, height, onClick, onReady }: { option: any; height: number; onClick?: (p: any) => void; onReady?: (i: any) => void }) {
@@ -381,7 +406,7 @@ export function VmDashboardV2({ onNavigate }: { onNavigate?: (page: string) => v
   const cell = ({ value }: { value: any }) => {
     if (typeof value === 'string' && /^(CVE-|PCH-|EP-)/.test(value)) {
       const act = value.startsWith('CVE-') ? () => open.cve(value) : value.startsWith('PCH-') ? () => open.fix(value) : () => open.endpoint(value);
-      return <button type="button" onClick={act} className="whitespace-nowrap rounded bg-[color:var(--detail-pill-bg,#e8f4fd)] px-2 py-0.5 text-[12px] font-semibold text-[color:var(--page-link-color,#3D8BD0)] hover:underline">{value}</button>;
+      return <button type="button" onClick={act} className="tf-idpill whitespace-nowrap rounded bg-[color:var(--detail-pill-bg,#e8f4fd)] px-2 py-0.5 text-[12px] font-semibold text-[color:var(--id-pill-text,var(--page-link-color,#3D8BD0))] hover:underline tf-idpill">{value}</button>;
     }
     if (typeof value === 'string' && /^P[0-4]$/.test(value)) return <PrioBars p={value} />;
     return value;
@@ -393,7 +418,7 @@ export function VmDashboardV2({ onNavigate }: { onNavigate?: (page: string) => v
     </div>
   );
 
-  const donut = (chart: any, onPick: (l: string) => void) => <ChartTile chart={chart} height={230} onPick={onPick} />;
+  const donut = (chart: any, onPick: (l: string) => void) => <ChartTile chart={{ ...chart, colors: softMap(chart.colors) }} height={230} onPick={onPick} />;
   const H_DONUT = 300, H_WIDE = 330;
 
   return (
@@ -455,7 +480,7 @@ export function VmDashboardV2({ onNavigate }: { onNavigate?: (page: string) => v
           <EChart option={epRisk.option} height={280} onClick={(p) => { const e = epRisk.eps[p.dataIndex]; if (e) open.endpoint(e.id); }} />
         </Widget>
         <Widget title="Endpoints by OS" span={4} height={H_WIDE} info="Scanned endpoints by OS platform, and how fresh their last scan is.">
-          <ChartTile chart={osDonut} height={226} onPick={(l: string) => go('vm-endpoints', [is('x_os', l)])} />
+          <ChartTile chart={{ ...osDonut, colors: softMap(osDonut.colors) }} height={226} onPick={(l: string) => go('vm-endpoints', [is('x_os', l)])} />
           <button type="button" onClick={() => go('vm-endpoints', [is('x_stale', 'Yes')])} className="mt-2 flex w-full items-center justify-between gap-3 rounded-md bg-[color:var(--detail-surface,#F5F7FA)] px-3 py-2 text-left text-[12px] hover:bg-[color:var(--detail-segment-active-bg,#EEF2F6)]">
             <span className="text-[color:var(--detail-text-secondary,#64748B)]">Not scanned in the last 7 days</span>
             <b className="font-semibold tabular-nums" style={{ color: d.stale.length ? AMBER : GREEN }}>{d.stale.length} of {d.E.length}</b>
@@ -555,13 +580,13 @@ function FixArrivedWidget({ go, t }: { go: (page: string, rules?: Rule[]) => voi
       ...(withLine ? [{ type: 'value', minInterval: 1, position: 'right', axisLine: { show: false }, axisTick: { show: false }, axisLabel: { color: AXIS, fontSize: 11 }, splitLine: { show: false } }] : []),
     ],
     series: [
-      { name: 'Zero-days (P0 → P1)', type: 'bar', stack: 'f', barMaxWidth: 16, data: d.per.map((p) => p.zd), itemStyle: { color: resolveCssColor(FA_RED) } },
-      { name: 'Other CVEs', type: 'bar', stack: 'f', barMaxWidth: 16, data: d.per.map((p) => p.all - p.zd), itemStyle: { color: resolveCssColor(FA_GREY), borderRadius: [2, 2, 0, 0] } },
-      ...(withLine ? [{ name: 'Endpoints', type: 'line', yAxisIndex: 1, smooth: 0.25, symbol: 'circle', symbolSize: 5, data: d.per.map((p) => p.eps.size), lineStyle: { width: 2, color: resolveCssColor(FA_BLUE) }, itemStyle: { color: resolveCssColor(FA_BLUE) } }] : []),
+      { name: 'Zero-days (P0 → P1)', type: 'bar', stack: 'f', barMaxWidth: 16, data: d.per.map((p) => p.zd), itemStyle: { color: col(FA_RED) } },
+      { name: 'Other CVEs', type: 'bar', stack: 'f', barMaxWidth: 16, data: d.per.map((p) => p.all - p.zd), itemStyle: { color: col(FA_GREY), borderRadius: [2, 2, 0, 0] } },
+      ...(withLine ? [{ name: 'Endpoints', type: 'line', yAxisIndex: 1, smooth: 0.25, symbol: 'circle', symbolSize: 5, data: d.per.map((p) => p.eps.size), lineStyle: { width: 2, color: col(FA_BLUE) }, itemStyle: { color: col(FA_BLUE) } }] : []),
     ],
   });
   /* E–J (Zeni, 3 Dec 2026): more chart types to compare, Highcharts-gallery style */
-  const C = (v: string) => resolveCssColor(v);
+  const C = (v: string) => col(v);
   const paths = ['Deployable update', 'Manual patch'] as const;
   const cnt = (zd: boolean, p?: string) => d.list.filter((x) => x.zd === zd && (!p || x.path === p)).length;
   const sankey = {
@@ -664,14 +689,14 @@ function FixArrivedWidget({ go, t }: { go: (page: string, rules?: Rule[]) => voi
         <EChart option={bars(false)} height={190} onClick={drill} />
       </div>}
       {look === 'b' && <div className="flex flex-col justify-center gap-1 py-4">
-        <Step label="No fix → Fix available" n={d.all} c={resolveCssColor(FA_GREEN)} unit="CVEs" />
-        <Step label="of which zero-days (P0 → P1)" n={d.zd} c={resolveCssColor(FA_RED)} unit="CVEs" />
-        <Step label="Endpoints carrying them" n={d.endpoints} c={resolveCssColor(FA_BLUE)} unit="endpoints" />
+        <Step label="No fix → Fix available" n={d.all} c={col(FA_GREEN)} unit="CVEs" />
+        <Step label="of which zero-days (P0 → P1)" n={d.zd} c={col(FA_RED)} unit="CVEs" />
+        <Step label="Endpoints carrying them" n={d.endpoints} c={col(FA_BLUE)} unit="endpoints" />
         <p className="mt-3 px-1 text-[12px]" style={{ color: muted }}>Bars share one scale, so CVEs and endpoints compare by length only.</p>
       </div>}
       {look === 'c' && <div className="flex h-full items-center gap-6 py-6">
         <div className="flex flex-1 items-center justify-center gap-4">
-          <button type="button" onClick={drill} className="rounded-xl border-2 px-6 py-4 text-center" style={{ borderColor: resolveCssColor(FA_RED) }}>
+          <button type="button" onClick={drill} className="rounded-xl border-2 px-6 py-4 text-center" style={{ borderColor: col(FA_RED) }}>
             <div className="text-[12px]" style={{ color: muted }}>Before · no fix</div>
             <div className="mt-1 text-[13px] font-semibold" style={{ color: FA_RED }}>P0 Zero-day</div>
             <div className="mt-1 text-[30px] font-semibold tabular-nums" style={{ color: ink }}>{d.zd}</div>

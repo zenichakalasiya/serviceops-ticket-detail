@@ -159,7 +159,7 @@ export function VmExceptionPanel({ cveIds, preselect = [], onClose, onDone }: { 
                           {epF.filtered.map((r) => { const done = !r.open.length, viaGroup = !eps.includes(r.id) && covered.includes(r.id); return (
                             <tr key={r.id} className={done ? 'opacity-60' : 'hover:bg-[color:var(--grid-row-hover,#FBFCFD)]'}>
                               <td className="px-4 py-2.5"><input type="checkbox" aria-label={`Select ${r.id}`} className={box} disabled={done} title={done ? 'These CVEs already have an exception on this endpoint' : undefined} checked={eps.includes(r.id) || viaGroup} onChange={() => !viaGroup && toggle(setEps, r.id)} /></td>
-                              <td className="px-4 py-2.5"><span className="inline-flex rounded bg-[color:var(--detail-pill-bg,#EBF5FF)] px-1.5 py-0.5 text-[12px] font-medium text-[color:var(--detail-accent,#3D8BD0)]">{r.id}</span></td>
+                              <td className="px-4 py-2.5"><span className="tf-idpill inline-flex rounded bg-[color:var(--detail-pill-bg,#EBF5FF)] px-1.5 py-0.5 text-[12px] font-semibold text-[color:var(--id-pill-text,var(--detail-accent,#3D8BD0))]">{r.id}</span></td>
                               <td className={tdc}>{r.name}{viaGroup && <span className="ml-1.5 text-[11.5px] text-[color:var(--detail-text-muted,#7B8FA5)]">via a group</span>}</td>
                               <td className={`${tdc} text-[color:var(--detail-text-secondary,#64748B)]`}>{r.os || '—'}</td>
                               <td className={`${tdc} tabular-nums text-[color:var(--detail-text-secondary,#64748B)]`}>{r.ip || '—'}</td>

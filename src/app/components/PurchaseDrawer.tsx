@@ -12,7 +12,10 @@
  * to help reduce the file size where possible.
  */
 import { avatarFill } from './appTheme';
+import { valueInk } from './columnLooks';
 import { X, ChevronLeft, ChevronRight, Star, Share2, Eye, EyeOff, MoreHorizontal, MoreVertical, Paperclip, Clock, Search, Filter, ArrowUpDown, Reply, Forward, Sparkles, MessageSquare, StickyNote, ChevronDown, ChevronUp, CheckCircle, Mail, XCircle, Maximize2, RefreshCw, TextCursorInput, Minimize2, Wand2, Briefcase, Heart, Zap, SmilePlus, Image, Link2, Smile, Type, Bold, Italic, Underline, List, ListOrdered, Heading1, Heading2, Heading3, AlignLeft, AlignCenter, AlignRight, AlignJustify, Code, Video, User, FileText, Download, Trash2, Tag, Folder, Activity, Lightbulb, Pin as PinIcon, PinOff, Plus, Minus, Check, Play, Pause, Square, Link, Ticket as TicketIcon, Lock, Stethoscope, Edit, CheckSquare, Info, HardDrive, Monitor, Cpu, MemoryStick, Network, CircuitBoard, Keyboard, Mouse, Usb, Disc, Columns3, Package, MapPin, Settings2, Barcode, QrCode, Printer, Copy, LayoutGrid, List as ListIcon, Unlink, Laptop, Gauge, AppWindow, ShieldCheck, Truck, ReceiptText, ShoppingCart, CircleDollarSign } from 'lucide-react';
+import { kpiIcon, kpiInk, kpiTile } from './accentTile';
+import { OvCard, OvKpi, OvLink, OV_INNER, kpiValue } from './OverviewWidget';
 import { AiSparkle } from './AiSparkle';
 import { EditorToolbarActions, EditorSendActions, RichComposerArea } from './EditorToolbar';
 import { DateField } from './DateField';
@@ -826,7 +829,7 @@ onStackMinimizedChange,
       'Pending': { bg: 'var(--detail-pill-bg,#F5F3FF)', border: 'var(--indigo-20,#DDD6FE)', dot: 'var(--purple-60,#8B5CF6)', text: 'var(--purple-70,#7C3AED)' },
       'On Hold': { bg: 'var(--detail-tag-warning-bg,#FFF7ED)', border: 'var(--orange-30,#FED7AA)', dot: 'var(--detail-tag-warning-text,#F97316)', text: 'var(--detail-tag-warning-text,#EA580C)' },
       'Resolved': { bg: 'var(--detail-tag-success-bg,#ECFDF5)', border: 'var(--green-20,#A7F3D0)', dot: 'var(--detail-tag-success-text,#10B981)', text: 'var(--detail-tag-success-text,#059669)' },
-      'Closed': { bg: 'var(--detail-surface,#F9FAFB)', border: '#E5E7EB', dot: '#6B7280', text: 'var(--detail-text-secondary,#4B5563)' },
+      'Closed': { bg: 'var(--detail-surface,#F9FAFB)', border: 'var(--dual-neutral-30-140,#E5E7EB)', dot: '#6B7280', text: 'var(--detail-text-secondary,#4B5563)' },
     };
     return statusColorMap[selectedStatus] || statusColorMap['Open'];
   };
@@ -2018,7 +2021,7 @@ onStackMinimizedChange,
           onClose={onCloseTab}
           maxVisible={drawerWidth > 1080 ? 8 : 3}
         />
-        <button onClick={() => setMinimized(true)} title="Minimize panel" className="flex-shrink-0 p-2 hover:bg-[color:var(--neutral-lighter,#e5e7eb)] border-l border-[color:var(--default-button-border,#e5e7eb)]"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 12h14" stroke="#6b7280" strokeWidth="2" strokeLinecap="round"/></svg></button>
+        <button onClick={() => setMinimized(true)} title="Minimize panel" className="flex-shrink-0 p-2 hover:bg-[color:var(--neutral-lighter,#e5e7eb)] border-l border-[color:var(--default-button-border,#e5e7eb)]"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 12h14" stroke="var(--detail-text,#6b7280)" strokeWidth="2" strokeLinecap="round"/></svg></button>
         <button
           onClick={toggleDrawerView}
           className="p-2 hover:bg-[color:var(--neutral-lighter,#e5e7eb)]"
@@ -2027,13 +2030,13 @@ onStackMinimizedChange,
           {drawerWidth > 1080 ? (
             // Restore icon (overlapping squares) when full -> click shrinks to small
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <rect x="4" y="8" width="12" height="12" rx="1.5" stroke="#364658" strokeWidth="2"/>
-              <path d="M8 8V6.5A1.5 1.5 0 0 1 9.5 5H18A1.5 1.5 0 0 1 19.5 6.5V15A1.5 1.5 0 0 1 18 16.5H16" stroke="#364658" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+              <rect x="4" y="8" width="12" height="12" rx="1.5" stroke="var(--detail-text,#364658)" strokeWidth="2"/>
+              <path d="M8 8V6.5A1.5 1.5 0 0 1 9.5 5H18A1.5 1.5 0 0 1 19.5 6.5V15A1.5 1.5 0 0 1 18 16.5H16" stroke="var(--detail-text,#364658)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
             </svg>
           ) : (
             // Maximize icon (single square) when small -> click expands to full
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <rect x="5" y="5" width="14" height="14" rx="1.5" stroke="#364658" strokeWidth="2"/>
+              <rect x="5" y="5" width="14" height="14" rx="1.5" stroke="var(--detail-text,#364658)" strokeWidth="2"/>
             </svg>
           )}
         </button>
@@ -2649,7 +2652,7 @@ onStackMinimizedChange,
                         {c.dot && <span className="size-1.5 rounded-full flex-shrink-0" style={{ backgroundColor: c.color }} />}
                         {c.label}
                       </div>
-                      <div className="text-[13px] font-semibold" style={{ color: c.color }}>{c.value}</div>
+                      <div className="text-[13px] font-semibold" style={{ color: kpiInk(c.color) }}>{c.value}</div>
                     </div>
                   ))}
                 </div>
@@ -2748,7 +2751,7 @@ onStackMinimizedChange,
                       ['Software Type', 'Managed'],
                     ].map(([l, v]) => (
                       <div key={l} className="min-w-0">
-                        <div className="text-[12px] text-[color:var(--detail-text-secondary,#64748B)] mb-0.5">{l}</div>
+                        <div data-dim-label="" className="text-[12px] text-[color:var(--detail-text-secondary,#64748B)] mb-0.5">{l}</div>
                         <div className="text-[13px] font-medium text-[color:var(--detail-text,#364658)] break-words">{v}</div>
                       </div>
                     ))}
@@ -2901,8 +2904,8 @@ onStackMinimizedChange,
                   ];
                   const impactVisibleCount = impactCounts.filter(([, n]) => n > 0).length;
                   return [
-                    { label: 'Purchased Items', value: String(itemsCount), sub: 'Items in this order', color: 'var(--chart-blue,#3D8BD0)', icon: ShoppingCart },
-                    { label: 'Total Cost', value: money(totalCost), unit: 'INR', sub: 'Order total', color: 'var(--chart-blue,#3D8BD0)', icon: CircleDollarSign },
+                    { label: 'Purchased Items', value: String(itemsCount), sub: 'Items in this order', color: 'var(--blue-60,#3D8BD0)', icon: ShoppingCart },
+                    { label: 'Total Cost', value: money(totalCost), unit: 'INR', sub: 'Order total', color: 'var(--blue-60,#3D8BD0)', icon: CircleDollarSign },
                     { label: 'Invoiced', value: money(invoicedCost), unit: 'INR', sub: `${PURCHASE_INVOICES.length} invoices billed`, color: 'var(--purple-60,#8B5CF6)', icon: ReceiptText },
                     { label: 'Paid', value: money(paidCost), unit: 'INR', sub: `${PURCHASE_PAYMENTS.length} payments made`, color: 'var(--green-60,#22A06B)', icon: CheckCircle },
                     { label: 'Outstanding', value: money(Math.abs(remaining)), unit: 'INR', sub: isExtra ? 'Overpaid' : 'Yet to pay', color: isExtra ? 'var(--purple-60,#8B5CF6)' : 'var(--orange-50,#D97706)', icon: Clock },
@@ -2915,11 +2918,8 @@ onStackMinimizedChange,
                   if (c.counts) {
                     const visible = c.counts.filter(([, n]) => n > 0);
                     return (
-                      <div key={c.label} className={`${visible.length >= 3 ? 'col-span-2' : ''} bg-[color:var(--page-background-color,#fff)] rounded-xl p-4 border border-[color:var(--detail-border,#E5E7EB)]`}>
-                        <div className="flex items-center gap-2.5 mb-3">
-                          <span className="flex size-7 items-center justify-center rounded-lg flex-shrink-0" style={{ backgroundColor: `color-mix(in srgb, ${c.color} 10%, transparent)`, color: c.color }}><Icon size={14} /></span>
-                          <div className="text-[13px] font-medium text-[color:var(--detail-text-muted,#7B8FA5)]">Open related records for this purchase</div>
-                        </div>
+                      <OvCard key={c.label} title={c.label} icon={Icon} color={kpiIcon(c.color)} className={`${visible.length >= 3 ? 'col-span-2' : ''} h-full`}>
+                        <div className="text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)] mb-2">Open related records for this purchase</div>
                         <div className="flex flex-wrap gap-1.5">
                           {visible.map(([l, n]) => {
                             const m = ({
@@ -2937,10 +2937,10 @@ onStackMinimizedChange,
                                     onClick={() => { setRelationsInitialFilter(l === 'Incident' ? 'Request' : String(l)); setActiveMainTab('relations'); }}
                                     className="group/imp flex items-center gap-1.5 rounded bg-[color:var(--detail-surface,#F9FAFB)] border border-[color:var(--detail-border-soft,#EEF1F4)] pl-2 pr-3 py-2.5 hover:bg-[color:var(--page-background-color,#fff)] hover:shadow-sm transition-all"
                                     onMouseEnter={(e) => (e.currentTarget.style.borderColor = m.color)}
-                                    onMouseLeave={(e) => (e.currentTarget.style.borderColor = '#EEF1F4')}
+                                    onMouseLeave={(e) => (e.currentTarget.style.borderColor = '')}
                                   >
-                                    <span className="flex size-5 items-center justify-center rounded-md flex-shrink-0" style={{ backgroundColor: `color-mix(in srgb, ${m.color} 10%, transparent)`, color: m.color }}><Ic size={12} /></span>
-                                    <span className="text-[14px] font-bold leading-none" style={{ color: m.color }}>{n}</span>
+                                    <span className="flex size-5 items-center justify-center rounded-md flex-shrink-0" style={{ backgroundColor: kpiTile(m.color), color: kpiIcon(m.color) }}><Ic size={12} /></span>
+                                    <span className="text-[14px] font-bold leading-none" style={{ color: kpiInk(m.color) }}>{n}</span>
                                     <span className="text-[11px] text-[color:var(--detail-text-secondary,#64748B)] group-hover/imp:text-[color:var(--detail-text,#364658)] transition-colors">{l}</span>
                                   </button>
                                 </TooltipTrigger>
@@ -2956,7 +2956,7 @@ onStackMinimizedChange,
                                         <div className="flex items-center gap-3 mt-1.5 text-[11px] text-[color:var(--detail-text-muted,#7B8FA5)]">
                                           <span className="inline-flex items-center gap-1"><User size={11} />{r.assignee}</span>
                                           <span className="inline-flex items-center gap-1"><span className="size-1.5 rounded-full" style={{ backgroundColor: r.statusColor }} />{r.status}</span>
-                                          <span className="inline-flex items-center gap-1"><span className="size-1.5 rounded-full" style={{ backgroundColor: r.priority === 'High' ? 'var(--red-60,#DC2626)' : r.priority === 'Medium' ? 'var(--orange-50,#D97706)' : 'var(--green-60,#22A06B)' }} />{r.priority}</span>
+                                          <span className="inline-flex items-center gap-1"><span className="size-1.5 rounded-full" style={{ backgroundColor: r.priority === 'High' ? 'var(--lvl-3,var(--red-60,#DC2626))' : r.priority === 'Medium' ? 'var(--lvl-2,var(--orange-50,#D97706))' : 'var(--lvl-1,var(--green-60,#22A06B))' }} />{r.priority}</span>
                                         </div>
                                       </button>
                                     ))}
@@ -2969,22 +2969,20 @@ onStackMinimizedChange,
                             );
                           })}
                         </div>
-                      </div>
+                      </OvCard>
                     );
                   }
                   return (
-                    <div key={c.label} className="bg-[color:var(--page-background-color,#fff)] rounded-xl p-4 border border-[color:var(--detail-border,#E5E7EB)]">
-                      <div className="flex items-center gap-2.5 mb-3">
-                        <span className="flex size-7 items-center justify-center rounded-lg flex-shrink-0" style={{ backgroundColor: `color-mix(in srgb, ${c.color} 10%, transparent)`, color: c.color }}><Icon size={14} /></span>
-                        <span className="text-[13px] font-medium text-[color:var(--detail-text-muted,#7B8FA5)]">{c.label}</span>
-                      </div>
-                      {c.isText ? (
-                        <div className="text-[15px] font-semibold leading-snug break-words" style={{ color: c.color }} title={c.value}>{c.value}</div>
-                      ) : (
-                        <div className={`${drawerWidth > 1080 ? 'text-[20px]' : 'text-[18px]'} font-bold leading-none`} style={{ color: c.color }}>{c.value}{c.unit && <span className="text-[14px] font-semibold ml-1">{c.unit}</span>}</div>
-                      )}
-                      {c.sub && <div className="text-[12px] text-[color:var(--detail-text-faint,#9CA3AF)] mt-2">{c.sub}</div>}
-                    </div>
+                    <OvKpi
+                      key={c.label}
+                      title={c.label}
+                      icon={Icon}
+                      color={kpiIcon(c.color)}
+                      className="h-full"
+                      value={c.isText ? kpiValue(String(c.value)) : <>{kpiValue(c.value)}{c.unit && <span className="text-[14px] font-semibold ml-1">{c.unit}</span>}</>}
+                      valueColor={kpiInk(c.color)}
+                      sub={c.sub}
+                    />
                   );
                 })}
               </div>
@@ -3034,32 +3032,21 @@ onStackMinimizedChange,
               ];
               const toneFor = (label: string) => label.trim().startsWith('−') ? 'var(--red-60,#DC2626)' : label.trim().startsWith('+') ? 'var(--green-60,#22A06B)' : 'var(--detail-text,#364658)';
               const AddressCard = ({ title, icon: Icon }: { title: string; icon: typeof Truck }) => (
-                <div className="rounded-xl border border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)] overflow-hidden">
-                  <div className="flex items-center gap-2.5 px-5 py-3.5 bg-gradient-to-r from-[color:var(--detail-surface,#F5F9FD)] to-[color:var(--page-background-color,#fff)] border-b border-[color:var(--detail-border-soft,#F0F2F5)]">
-                    <span className="flex size-7 items-center justify-center rounded-lg bg-[color:var(--primary-button-bg,#3D8BD0)]/10 text-[color:var(--detail-accent,#3D8BD0)] flex-shrink-0"><Icon size={14} /></span>
-                    <h3 className="text-[14px] font-semibold text-[color:var(--detail-text,#364658)]">{title}</h3>
-                  </div>
-                  <div className="p-5 grid grid-cols-2 gap-x-6 gap-y-4">
+                <OvCard title={title} icon={Icon} color="var(--blue-60,#3D8BD0)" className="h-full">
+                  <div className="grid grid-cols-2 gap-x-6 gap-y-4">
                     {addrFields.map(([l, v]) => (
                       <div key={l} className={l === 'Street' || l === 'Landmark' ? 'col-span-2' : ''}>
-                        <div className="text-[12px] text-[color:var(--detail-text-secondary,#64748B)] mb-1">{l}</div>
+                        <div className="text-[12px] text-[color:var(--detail-text-muted,#64748B)] mb-1">{l}</div>
                         <div className={`text-[13px] font-medium break-words ${v === '---' ? 'text-[color:var(--detail-text-faint,#9CA3AF)]' : 'text-[color:var(--detail-text,#364658)]'}`}>{v}</div>
                       </div>
                     ))}
                   </div>
-                </div>
+                </OvCard>
               );
               return (
                 <div className="px-6 py-6 space-y-5">
                   {/* Purchase Items + totals */}
-                  <div className="rounded-xl border border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)] overflow-hidden">
-                    <div className="flex items-center justify-between px-5 py-3.5 bg-gradient-to-r from-[color:var(--detail-surface,#F5F9FD)] to-[color:var(--page-background-color,#fff)] border-b border-[color:var(--detail-border-soft,#F0F2F5)]">
-                      <div className="flex items-center gap-2.5">
-                        <span className="flex size-7 items-center justify-center rounded-lg bg-[color:var(--primary-button-bg,#3D8BD0)]/10 text-[color:var(--detail-accent,#3D8BD0)]"><Package size={14} /></span>
-                        <h3 className="text-[14px] font-semibold text-[color:var(--detail-text,#364658)]">Purchase Items</h3>
-                      </div>
-                      <span className="inline-flex items-center rounded-sm bg-[color:var(--detail-pill-bg,#EAF2FB)] px-2.5 py-1 text-[12px] font-medium text-[color:var(--detail-accent,#3D8BD0)]">{items.length} products</span>
-                    </div>
+                  <OvCard title="Purchase Items" icon={Package} color="var(--blue-60,#3D8BD0)" right={<span className="inline-flex items-center rounded-sm bg-[color:var(--detail-pill-bg,#EAF2FB)] px-2.5 py-1 text-[12px] font-medium text-[color:var(--detail-accent,#3D8BD0)]">{items.length} products</span>}>
                     <div className="overflow-x-auto">
                       <table className="w-full min-w-[820px]">
                         <thead>
@@ -3103,7 +3090,7 @@ onStackMinimizedChange,
                         <div className="space-y-2">
                           {summary.map((r) => (
                             <div key={r.label} className="flex items-center justify-between text-[13px]">
-                              <span className={r.strong ? 'font-semibold text-[color:var(--detail-text,#364658)]' : 'text-[color:var(--detail-text-secondary,#5B6B7C)]'}>{r.label}</span>
+                              <span className={r.strong ? 'font-semibold text-[color:var(--detail-text,#364658)]' : 'text-[color:var(--detail-text-muted,#64748B)]'}>{r.label}</span>
                               <span className="tabular-nums" style={{ color: r.strong ? 'var(--detail-text,#364658)' : toneFor(r.label), fontWeight: r.strong ? 600 : 400 }}>{r.value}</span>
                             </div>
                           ))}
@@ -3114,7 +3101,7 @@ onStackMinimizedChange,
                         </div>
                       </div>
                     </div>
-                  </div>
+                  </OvCard>
 
                   {/* Addresses */}
                   <div className={`grid ${drawerWidth > 1080 ? 'grid-cols-2' : 'grid-cols-1'} gap-4`}>
@@ -3123,26 +3110,22 @@ onStackMinimizedChange,
                   </div>
 
                   {/* Terms & signing authority */}
-                  <div className="rounded-xl border border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)] overflow-hidden">
-                    <div className="flex items-center gap-2.5 px-5 py-3.5 bg-gradient-to-r from-[color:var(--detail-surface,#F5F9FD)] to-[color:var(--page-background-color,#fff)] border-b border-[color:var(--detail-border-soft,#F0F2F5)]">
-                      <span className="flex size-7 items-center justify-center rounded-lg bg-[color:var(--primary-button-bg,#3D8BD0)]/10 text-[color:var(--detail-accent,#3D8BD0)]"><FileText size={14} /></span>
-                      <h3 className="text-[14px] font-semibold text-[color:var(--detail-text,#364658)]">Terms &amp; Conditions</h3>
-                    </div>
-                    <div className="p-5 space-y-5">
+                  <OvCard title="Terms & Conditions" icon={FileText} color="var(--blue-60,#3D8BD0)">
+                    <div className="space-y-5">
                       <div className="flex flex-wrap gap-2">
                         {['Payment: Net 30 days', 'Delivery: Within 7 working days', 'Warranty: Minimum 1 year', 'Payment Mode: Bank Transfer'].map((t) => (
                           <span key={t} className="inline-flex items-center gap-1.5 rounded-full bg-[color:var(--detail-segment-active-bg,#F1F5F9)] px-3 py-1 text-[12px] text-[color:var(--detail-text,#364658)]"><Check size={12} className="text-[color:var(--green-60,#22A06B)]" />{t}</span>
                         ))}
                       </div>
                       <div className="border-t border-[color:var(--detail-border-soft,#F0F2F5)] pt-4">
-                        <div className="text-[12px] text-[color:var(--detail-text-secondary,#64748B)] mb-1.5">Signing Authority</div>
+                        <div className="text-[12px] text-[color:var(--detail-text-muted,#64748B)] mb-1.5">Signing Authority</div>
                         <span className="inline-flex items-center gap-2">
                           <span className="flex size-7 items-center justify-center rounded-sm bg-[color:var(--avatar-technician-bg,#8B5CF6)] text-[color:var(--on-fill,#fff)] text-[11px] font-semibold">DP</span>
                           <span className="text-[13px] font-medium text-[color:var(--detail-text,#364658)]">Dharti Patel</span>
                         </span>
                       </div>
                     </div>
-                  </div>
+                  </OvCard>
                 </div>
               );
             })()}
@@ -3157,14 +3140,14 @@ onStackMinimizedChange,
               const paidTotal = PURCHASE_PAID_TOTAL;
               const outstanding = totalPayable - paidTotal;
               const settlementKpis = [
-                { label: 'Total Cost', value: money(totalPayable), unit: 'INR', sub: 'Order total', color: 'var(--chart-blue,#3D8BD0)', icon: CircleDollarSign },
+                { label: 'Total Cost', value: money(totalPayable), unit: 'INR', sub: 'Order total', color: 'var(--blue-60,#3D8BD0)', icon: CircleDollarSign },
                 { label: 'Invoiced', value: money(invoicedTotal), unit: 'INR', sub: `${invoices.length} invoices billed`, color: 'var(--purple-60,#8B5CF6)', icon: ReceiptText },
                 { label: 'Paid', value: money(paidTotal), unit: 'INR', sub: `${payments.length} payments made`, color: 'var(--green-60,#22A06B)', icon: CheckCircle },
                 { label: 'Outstanding', value: money(outstanding), unit: 'INR', sub: outstanding > 0 ? 'Yet to pay' : 'Fully settled', color: outstanding > 0 ? 'var(--orange-50,#D97706)' : 'var(--green-60,#22A06B)', icon: Clock },
               ];
               const seg = (id: 'invoices' | 'payments', label: string) => (
                 <button
-                  onClick={() => setSettlementView(id)}
+                  aria-pressed={settlementView === id} onClick={() => setSettlementView(id)}
                   className={`px-4 py-1.5 text-[13px] font-medium rounded transition-colors ${settlementView === id ? 'bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-accent,#3D8BD0)] shadow-sm' : 'text-[color:var(--detail-text-secondary,#64748B)] hover:text-[color:var(--detail-text,#364658)]'}`}
                 >
                   {label}
@@ -3183,12 +3166,12 @@ onStackMinimizedChange,
                   {/* Payment KPI strip */}
                   <div className={`grid ${drawerWidth > 1380 ? 'grid-cols-4' : drawerWidth > 1080 ? 'grid-cols-3' : 'grid-cols-2'} gap-3 mb-5`}>
                     {settlementKpis.map((k) => { const I = k.icon; return (
-                      <div key={k.label} className="bg-[color:var(--page-background-color,#fff)] rounded-xl p-4 border border-[color:var(--detail-border,#E5E7EB)]">
+                      <div key={k.label} data-kpi-fill="" className="bg-[color:var(--page-background-color,#fff)] rounded-xl p-3 border border-[color:var(--detail-border,#E5E7EB)]">
                         <div className="flex items-center gap-2.5 mb-3">
-                          <span className="flex size-7 items-center justify-center rounded-lg flex-shrink-0" style={{ backgroundColor: `color-mix(in srgb, ${k.color} 10%, transparent)`, color: k.color }}><I size={14} /></span>
+                          <span className="flex size-7 items-center justify-center rounded flex-shrink-0" style={{ backgroundColor: kpiTile(k.color), color: kpiIcon(k.color) }}><I size={14} /></span>
                           <span className="text-[13px] font-medium text-[color:var(--detail-text-muted,#7B8FA5)]">{k.label}</span>
                         </div>
-                        <div className="text-[20px] font-bold leading-none" style={{ color: k.color }}>{k.value}<span className="text-[13px] font-semibold ml-1">{k.unit}</span></div>
+                        <div className="text-[20px] font-bold leading-none" style={{ color: kpiInk(k.color) }}>{k.value}<span className="text-[13px] font-semibold ml-1">{k.unit}</span></div>
                         <div className="text-[12px] text-[color:var(--detail-text-faint,#9CA3AF)] mt-2">{k.sub}</div>
                       </div>
                     ); })}
@@ -3196,7 +3179,7 @@ onStackMinimizedChange,
 
                   {/* Toolbar: segmented toggle (left) + Add button (right) */}
                   <div className="flex items-center justify-between gap-3 mb-4 flex-wrap">
-                    <div className="inline-flex items-center gap-0.5 rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--detail-segment-active-bg,#F1F5F9)] p-0.5">
+                    <div data-seg="" className="inline-flex items-center gap-0.5 rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--detail-segment-active-bg,#F1F5F9)] p-0.5">
                       {seg('invoices', 'Invoices')}
                       {seg('payments', 'Payments')}
                     </div>
@@ -3635,7 +3618,7 @@ onStackMinimizedChange,
                             {section.addable && (
                               <button
                                 title={`Add ${section.label}`}
-                                className="size-8 rounded bg-[color:var(--avatar-technician-bg,#3D8BD0)] text-[color:var(--on-fill,#fff)] flex items-center justify-center hover:bg-[color:var(--primary-button-hover-bg,#2F7AB8)] hover:[--on-fill:var(--primary-button-text,#fff)] transition-colors"
+                                className="size-8 rounded bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] text-[color:var(--on-fill,#fff)] flex items-center justify-center hover:bg-[color:var(--primary-button-hover-bg,#2F7AB8)] hover:[--on-fill:var(--primary-button-text,#fff)] transition-colors"
                               >
                                 <Plus size={16} />
                               </button>
@@ -4022,7 +4005,7 @@ onStackMinimizedChange,
 
                       <button
                         title="Add Software"
-                        className="size-8 flex-shrink-0 rounded bg-[color:var(--avatar-technician-bg,#3D8BD0)] text-[color:var(--on-fill,#fff)] flex items-center justify-center hover:bg-[color:var(--primary-button-hover-bg,#2F7AB8)] hover:[--on-fill:var(--primary-button-text,#fff)] transition-colors"
+                        className="size-8 flex-shrink-0 rounded bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] text-[color:var(--on-fill,#fff)] flex items-center justify-center hover:bg-[color:var(--primary-button-hover-bg,#2F7AB8)] hover:[--on-fill:var(--primary-button-text,#fff)] transition-colors"
                       >
                         <Plus size={16} />
                       </button>
@@ -4081,7 +4064,7 @@ onStackMinimizedChange,
                           </div>
 
                           {/* Details */}
-                          <div className="mt-3 pt-3 border-t border-[color:var(--detail-border-soft,#F0F2F5)] grid grid-cols-2 gap-x-3 gap-y-2">
+                          <div data-rec-grid="" className="mt-3 pt-3 border-t border-[color:var(--detail-border-soft,#F0F2F5)] grid grid-cols-2 gap-x-3 gap-y-2">
                             <div className="min-w-0">
                               <div className="text-[11px] text-[color:var(--detail-text-faint,#9CA3AF)]">Version</div>
                               <div className="text-[12px] text-[color:var(--detail-text,#364658)] truncate" title={s.version}>{s.version || '---'}</div>
@@ -4120,7 +4103,7 @@ onStackMinimizedChange,
                       title="Add Baseline"
                       disabled={baselines.length >= 1}
                       onClick={() => { setSelectedBaselineId(null); setBaselineSearch(''); setShowAddBaseline(true); }}
-                      className="size-8 flex-shrink-0 rounded bg-[color:var(--avatar-technician-bg,#3D8BD0)] text-[color:var(--on-fill,#fff)] flex items-center justify-center hover:bg-[color:var(--primary-button-hover-bg,#2F7AB8)] hover:[--on-fill:var(--primary-button-text,#fff)] transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                      className="size-8 flex-shrink-0 rounded bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] text-[color:var(--on-fill,#fff)] flex items-center justify-center hover:bg-[color:var(--primary-button-hover-bg,#2F7AB8)] hover:[--on-fill:var(--primary-button-text,#fff)] transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                     >
                       <Plus size={16} />
                     </button>
@@ -4270,12 +4253,12 @@ onStackMinimizedChange,
               const xTicks = [0, 3, 6, 9, 12].map((i) => ({ x: px(i), label: `${Math.round((i / 12) * lifeMonths)}` }));
 
               const factors = [
-                { f: 'Purchase', c: 'var(--detail-accent,#3D8BD0)' },
-                { f: 'Operation', c: 'var(--green-50,#10B981)' },
-                { f: 'Repair', c: 'var(--yellow-60,#F59E0B)' },
-                { f: 'Upgrade', c: 'var(--purple-60,#8B5CF6)' },
-                { f: 'Disposal', c: 'var(--red-60,#EF4444)' },
-                { f: 'Other', c: '#64748B' },
+                { f: 'Purchase', c: 'var(--viz-series-1,var(--detail-accent,#3D8BD0))' },
+                { f: 'Operation', c: 'var(--viz-series-2,var(--green-50,#10B981))' },
+                { f: 'Repair', c: 'var(--viz-series-3,var(--yellow-60,#F59E0B))' },
+                { f: 'Upgrade', c: 'var(--viz-series-4,var(--purple-60,#8B5CF6))' },
+                { f: 'Disposal', c: 'var(--viz-series-5,var(--red-60,#EF4444))' },
+                { f: 'Other', c: 'var(--viz-series-other,#64748B)' },
               ];
               const maxFactor = Math.max(...factors.map((x) => byFactor(x.f)), 1);
 
@@ -4305,12 +4288,12 @@ onStackMinimizedChange,
                   {/* Hero metrics */}
                   <div className={`grid ${drawerWidth > 1380 ? 'grid-cols-4' : drawerWidth > 1080 ? 'grid-cols-3' : 'grid-cols-2'} gap-3`}>
                     {[
-                      { label: 'Total Cost', value: `${num(totalCost)} ATS`, accent: '#364658' },
-                      { label: 'Purchase Cost', value: `${num(purchaseCost)} ATS`, accent: '#364658' },
+                      { label: 'Total Cost', value: `${num(totalCost)} ATS`, accent: 'var(--sem-text-strong,var(--dual-neutral-110-80,#364658))' },
+                      { label: 'Purchase Cost', value: `${num(purchaseCost)} ATS`, accent: 'var(--sem-text-strong,var(--dual-neutral-110-80,#364658))' },
                       { label: 'Current Book Value', value: configured ? `${num(currentBV)} ATS` : '—', accent: 'var(--detail-accent,#3D8BD0)' },
                       { label: 'Depreciation', value: configured ? `${deprPct}%` : '—', accent: 'var(--orange-50,#D97706)' },
                     ].map((m) => (
-                      <div key={m.label} className="rounded-lg border border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)] p-4">
+                      <div key={m.label} data-kpi="" className="rounded-lg border border-[color:var(--widget-border-color,var(--detail-border,#E5E7EB))] bg-[color:var(--page-background-color,#fff)] p-4">
                         <div className="text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)] mb-1.5">{m.label}</div>
                         <div className="text-[20px] font-semibold leading-none" style={{ color: m.accent }}>{m.value}</div>
                       </div>
@@ -4341,23 +4324,23 @@ onStackMinimizedChange,
                           {/* Y gridlines + labels */}
                           {yTicks.map((t) => (
                             <g key={t.y}>
-                              <line x1={padL} y1={t.y} x2={W - padR} y2={t.y} stroke="#F0F2F5" strokeWidth={1} />
-                              <text x={padL - 8} y={t.y + 3} textAnchor="end" fontSize="10" fill="#9CA3AF">{t.label}</text>
+                              <line x1={padL} y1={t.y} x2={W - padR} y2={t.y} stroke="var(--tf-grid-line,var(--dual-indigo-20-90,#F0F2F5))" strokeWidth={1} />
+                              <text x={padL - 8} y={t.y + 3} textAnchor="end" fontSize="10" fill="var(--neutral-50,#9CA3AF)">{t.label}</text>
                             </g>
                           ))}
                           {/* Axes */}
-                          <line x1={padL} y1={padT} x2={padL} y2={py(0)} stroke="#E5E7EB" strokeWidth={1} />
-                          <line x1={padL} y1={py(0)} x2={W - padR} y2={py(0)} stroke="#E5E7EB" strokeWidth={1} />
+                          <line x1={padL} y1={padT} x2={padL} y2={py(0)} stroke="var(--dual-neutral-30-140,#E5E7EB)" strokeWidth={1} />
+                          <line x1={padL} y1={py(0)} x2={W - padR} y2={py(0)} stroke="var(--dual-neutral-30-140,#E5E7EB)" strokeWidth={1} />
                           {/* X ticks + labels */}
                           {xTicks.map((t) => (
                             <g key={t.x}>
                               <line x1={t.x} y1={py(0)} x2={t.x} y2={py(0) + 4} stroke="#CBD5E1" strokeWidth={1} />
-                              <text x={t.x} y={py(0) + 16} textAnchor="middle" fontSize="10" fill="#9CA3AF">{t.label}</text>
+                              <text x={t.x} y={py(0) + 16} textAnchor="middle" fontSize="10" fill="var(--neutral-50,#9CA3AF)">{t.label}</text>
                             </g>
                           ))}
                           {/* Axis titles */}
-                          <text x={padL + plotW / 2} y={H - 6} textAnchor="middle" fontSize="10" fill="#7B8FA5">Months in service</text>
-                          <text x={16} y={padT + plotH / 2} textAnchor="middle" fontSize="10" fill="#7B8FA5" transform={`rotate(-90 16 ${padT + plotH / 2})`}>Book Value (ATS)</text>
+                          <text x={padL + plotW / 2} y={H - 6} textAnchor="middle" fontSize="10" fill="var(--neutral-60,#7B8FA5)">Months in service</text>
+                          <text x={16} y={padT + plotH / 2} textAnchor="middle" fontSize="10" fill="var(--neutral-60,#7B8FA5)" transform={`rotate(-90 16 ${padT + plotH / 2})`}>Book Value (ATS)</text>
                           {/* Series */}
                           <polygon points={areaPts} fill="var(--chart-blue,#3D8BD0)" opacity={0.08} />
                           <polyline points={linePts} fill="none" stroke="var(--chart-blue,#3D8BD0)" strokeWidth={2} />
@@ -5876,7 +5859,7 @@ onStackMinimizedChange,
                             <div className="app-menu absolute right-0 top-full mt-2 w-[300px] bg-[color:var(--dropdown-background,#fff)] border border-[color:var(--detail-border,#E5E7EB)] rounded-lg shadow-lg p-4 z-50 text-left">
                               <h4 className="text-[15px] font-semibold text-[color:var(--detail-accent,#3D8BD0)] mb-3">Download</h4>
                               <div className="mb-4"><label className="text-[13px] text-[color:var(--detail-text-muted,#7B8FA5)] mb-1.5 block">Format</label><div className="inline-flex rounded border border-[color:var(--detail-border,#DFE5ED)] overflow-hidden">{['PDF', 'Excel', 'CSV'].map((ff) => (<button key={ff} onClick={() => setHistDlFormat(ff)} className={`px-4 py-1.5 text-[13px] font-medium transition-colors ${histDlFormat === ff ? 'bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] text-[color:var(--on-fill,#fff)]' : 'bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text,#364658)] hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)]'}`}>{ff}</button>))}</div></div>
-                              <div className="mb-3"><label className="text-[13px] text-[color:var(--detail-text-muted,#7B8FA5)] mb-1.5 block">Password Protected</label><button onClick={() => setHistDlPw((v) => !v)} role="switch" aria-checked={histDlPw} className={`relative inline-flex h-[22px] w-10 flex-shrink-0 items-center rounded-full transition-colors duration-200 ease-in-out ${histDlPw ? 'bg-[color:var(--green-50,#22C55E)]' : 'bg-[color:var(--border-color-hover,#D1D5DB)] hover:bg-[color:var(--border-color-hover,#C4C9D0)]'}`}><span className={`inline-block size-[18px] rounded-full bg-[color:var(--page-background-color,#fff)] shadow-sm ring-1 ring-black/[0.04] transition-transform duration-200 ease-in-out ${histDlPw ? 'translate-x-[20px]' : 'translate-x-[2px]'}`} /></button></div>
+                              <div className="mb-3"><label className="text-[13px] text-[color:var(--detail-text-muted,#7B8FA5)] mb-1.5 block">Password Protected</label><button onClick={() => setHistDlPw((v) => !v)} role="switch" aria-checked={histDlPw} className={`relative inline-flex h-[22px] w-10 flex-shrink-0 items-center rounded-full transition-colors duration-200 ease-in-out ${histDlPw ? 'bg-[color:var(--switch-on,var(--green-50,#22C55E))]' : 'bg-[color:var(--border-color-hover,#D1D5DB)] hover:bg-[color:var(--border-color-hover,#C4C9D0)]'}`}><span className={`inline-block size-[18px] rounded-full bg-[color:var(--page-background-color,#fff)] shadow-sm ring-1 ring-black/[0.04] transition-transform duration-200 ease-in-out ${histDlPw ? 'translate-x-[20px]' : 'translate-x-[2px]'}`} /></button></div>
                               {histDlPw && (<div className="mb-1"><label className="text-[13px] text-[color:var(--detail-text-muted,#7B8FA5)] mb-1.5 block">Attachment Password <span className="text-[color:var(--red-60,#EF4444)]">*</span></label><div className="relative"><Lock size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-[color:var(--detail-text-faint,#9CA3AF)]" /><input type={histShowPw ? 'text' : 'password'} value={histDlPassword} onChange={(e) => setHistDlPassword(e.target.value)} placeholder="Attachment Password" className="w-full pl-9 pr-9 py-2 border border-[color:var(--field-border-color,#DFE5ED)] rounded text-[13px] text-[color:var(--detail-text,#364658)] placeholder:text-[color:var(--detail-text-faint,#9CA3AF)] outline-none focus:border-[color:var(--focus-color,#3D8BD0)] focus:ring-1 focus:ring-[color:var(--focus-color,#3D8BD0)]" /><button onClick={() => setHistShowPw((v) => !v)} className="absolute right-3 top-1/2 -translate-y-1/2 text-[color:var(--detail-text-faint,#9CA3AF)] hover:text-[color:var(--detail-text,#364658)]">{histShowPw ? <EyeOff size={14} /> : <Eye size={14} />}</button></div></div>)}
                               <div className="flex items-center justify-end gap-2 mt-4 pt-3 border-t border-[color:var(--detail-border-soft,#F0F1F3)]"><button onClick={() => setHistDownloadOpen(false)} className="px-3 py-1.5 text-[13px] font-medium text-[color:var(--on-fill,#fff)] bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] rounded hover:bg-[color:var(--primary-button-hover-bg,#2F7AB8)] hover:[--on-fill:var(--primary-button-text,#fff)] transition-colors">Download</button><button onClick={() => setHistDownloadOpen(false)} className="px-3 py-1.5 text-[13px] font-medium text-[color:var(--default-button-text,#364658)] border border-[color:var(--default-button-border,#DFE5ED)] rounded hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)] transition-colors">Cancel</button></div>
                             </div>
@@ -5922,7 +5905,7 @@ onStackMinimizedChange,
                                             <span className="text-[color:var(--detail-text-muted,#7B8FA5)]">{e.field}</span>
                                             <span className="text-[color:var(--detail-text-faint,#94A3B8)] line-through">{e.from}</span>
                                             <span className="text-[color:var(--input-placeholder-color,#CBD5E1)]">→</span>
-                                            <span className="text-[color:var(--green-70,#059669)] font-medium">{e.to}</span>
+                                            <span className="font-medium" style={{ color: valueInk(e.field, e.to) }}>{e.to}</span>
                                           </span>
                                         </div>
                                       )}

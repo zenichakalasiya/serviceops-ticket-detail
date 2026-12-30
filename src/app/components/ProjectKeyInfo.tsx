@@ -9,23 +9,23 @@ import type { Project } from './ProjectsListPage';
    Source, the planning dates and the created/updated by lines. */
 
 const STATUS_OPTS = [
-  { label: 'Open', color: 'var(--blue-40,#3D8BD0)' },
-  { label: 'Planning', color: 'var(--purple-60,#8B5CF6)' },
-  { label: 'Implementation', color: 'var(--green-50,#22C55E)' },
-  { label: 'On Hold', color: 'var(--orange-50,#D97706)' },
-  { label: 'Completed', color: '#94A3B8' },
+  { label: 'Open', color: 'var(--status-open,var(--blue-40,#3D8BD0))' },
+  { label: 'Planning', color: 'var(--status-pending,var(--purple-60,#8B5CF6))' },
+  { label: 'Implementation', color: 'var(--status-progress,var(--green-50,#22C55E))' },
+  { label: 'On Hold', color: 'var(--status-hold,var(--orange-50,#D97706))' },
+  { label: 'Completed', color: 'var(--status-done,#94A3B8)' },
   { label: 'Cancelled', color: 'var(--red-60,#EF4444)' },
 ];
 const PRIORITY_OPTS = [
-  { label: 'Critical', color: 'var(--red-60,#DC2626)' },
-  { label: 'High', color: 'var(--orange-65,#F97316)' },
-  { label: 'Medium', color: '#94A3B8' },
-  { label: 'Low', color: 'var(--green-50,#22C55E)' },
+  { label: 'Critical', color: 'var(--lvl-4,var(--red-60,#DC2626))' },
+  { label: 'High', color: 'var(--lvl-3,var(--orange-65,#F97316))' },
+  { label: 'Medium', color: 'var(--lvl-2,#94A3B8)' },
+  { label: 'Low', color: 'var(--lvl-1,var(--green-50,#22C55E))' },
 ];
 const RISK_OPTS = [
-  { label: 'Low', color: 'var(--green-50,#22C55E)' },
-  { label: 'Medium', color: 'var(--orange-50,#D97706)' },
-  { label: 'High', color: 'var(--red-60,#DC2626)' },
+  { label: 'Low', color: 'var(--lvl-1,var(--green-50,#22C55E))' },
+  { label: 'Medium', color: 'var(--lvl-2,var(--orange-50,#D97706))' },
+  { label: 'High', color: 'var(--lvl-3,var(--red-60,#DC2626))' },
 ];
 const TYPE_OPTS = ['None', 'Business Initiative', 'Infrastructure Upgrade', 'Software Rollout', 'Compliance & Audit'];
 const LOCATION_OPTS = ['Ahmedabad HQ', 'Pune Office', 'Chennai DC', 'Bengaluru Office', 'Remote'];

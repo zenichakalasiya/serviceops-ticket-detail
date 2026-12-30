@@ -68,11 +68,11 @@ function ShapeCard({ orientation, title, blurb, onPick }: {
     <button
       type="button"
       onClick={onPick}
-      className="group flex flex-col gap-3 rounded-lg border-2 border-[#E5E7EB] bg-white p-3 text-left transition-colors hover:border-[#3D8BD0]"
+      className="group flex flex-col gap-3 rounded-lg border-2 border-[color:var(--dual-neutral-30-140,#E5E7EB)] bg-white p-3 text-left transition-colors hover:border-[#3D8BD0]"
     >
       <ShapeArt orientation={orientation} />
       <span>
-        <span className="block text-[14px] font-semibold text-[#364658] group-hover:text-[#3D8BD0]">{title}</span>
+        <span className="block text-[14px] font-semibold text-[color:var(--dual-neutral-110-80,#364658)] group-hover:text-[#3D8BD0]">{title}</span>
         <span className="mt-1 block text-[12.5px] leading-[1.6] text-[#7B8FA5]">{blurb}</span>
       </span>
     </button>
@@ -98,18 +98,18 @@ export function BannerStartDialog({ onPick, onClose, lockTo, activeId }: {
   return (
     <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/40 p-6">
       <div className="flex max-h-full w-[880px] max-w-full flex-col overflow-hidden rounded-lg bg-white shadow-2xl">
-        <div className="flex flex-none items-start gap-3 border-b border-[#E5E7EB] px-5 py-4">
+        <div className="flex flex-none items-start gap-3 border-b border-[color:var(--dual-neutral-30-140,#E5E7EB)] px-5 py-4">
           {/* ⚠️ Back, not a stepper. There are two steps and the first is one click — a numbered
               rail above two tiles is more chrome than the flow it describes. */}
           {orientation && !lockTo && (
             <button
               onClick={() => setOrientation(null)}
               title="Back to shape"
-              className="-ml-1 flex size-8 flex-shrink-0 items-center justify-center rounded text-[#64748B] transition-colors hover:bg-[#F3F4F6] hover:text-[#364658]"
+              className="-ml-1 flex size-8 flex-shrink-0 items-center justify-center rounded text-[#64748B] transition-colors hover:bg-[color:var(--dropdown-hover-background,#F3F4F6)] hover:text-[color:var(--dual-neutral-110-80,#364658)]"
             ><ArrowLeft size={17} /></button>
           )}
           <div className="min-w-0 flex-1">
-            <h2 className="text-[16px] font-semibold text-[#364658]">
+            <h2 className="text-[16px] font-semibold text-[color:var(--dual-neutral-110-80,#364658)]">
               {orientation === null
                 ? 'Add a banner'
                 : orientation === 'vertical' ? 'Vertical banners' : 'Horizontal banners'}
@@ -140,7 +140,7 @@ export function BannerStartDialog({ onPick, onClose, lockTo, activeId }: {
           </div>
           <button
             onClick={onClose}
-            className="flex size-8 flex-shrink-0 items-center justify-center rounded text-[#64748B] transition-colors hover:bg-[#F3F4F6]"
+            className="flex size-8 flex-shrink-0 items-center justify-center rounded text-[#64748B] transition-colors hover:bg-[color:var(--dropdown-hover-background,#F3F4F6)]"
           ><X size={18} /></button>
         </div>
 

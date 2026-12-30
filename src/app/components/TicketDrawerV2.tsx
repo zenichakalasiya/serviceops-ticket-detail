@@ -10,6 +10,7 @@
  * but it does not affect functionality. Utilities have been extracted to TicketDrawerUtils.tsx
  * to help reduce the file size where possible.
  */
+import { statusTone , PriorityIcon } from './columnLooks';
 import { avatarFill } from './appTheme';
 import { X, ChevronLeft, ChevronRight, Star, Share2, Eye, EyeOff, MoreHorizontal, MoreVertical, Paperclip, Clock, Search, Filter, ArrowUpDown, Reply, Forward, MessageSquare, StickyNote, ChevronDown, ChevronUp, CheckCircle, Mail, XCircle, Maximize2, RefreshCw, TextCursorInput, Minimize2, Wand2, Briefcase, Heart, Zap, SmilePlus, Image, Link2, Smile, Type, Bold, Italic, Underline, List, ListOrdered, Heading1, Heading2, Heading3, AlignLeft, AlignCenter, AlignRight, AlignJustify, Code, Video, User, FileText, Download, Trash2, Tag, Folder, Activity, Lightbulb, Pin as PinIcon, PinOff, Plus, Minus, Check, Play, Pause, Square, Link, Ticket as TicketIcon, Lock, Stethoscope, Edit, CheckSquare, Info, ArrowRightLeft } from 'lucide-react';
 import { AiSparkle } from './AiSparkle';
@@ -826,14 +827,14 @@ onStackActiveGroupChange,
   // Get badge colors based on selected status
   const getStatusBadgeColors = () => {
     const statusColorMap: Record<string, { bg: string; border: string; dot: string; text: string }> = {
-      'Open': { bg: 'var(--detail-pill-bg,#EFF8FF)', border: 'var(--cyan-30,#B2DDFF)', dot: 'var(--blue-40,#3D8BD0)', text: 'var(--detail-accent,#175CD3)' },
+      'Open': { bg: 'var(--detail-pill-bg,#EFF8FF)', border: 'var(--cyan-30,#B2DDFF)', dot: 'var(--status-open,var(--blue-40,#3D8BD0))', text: 'var(--detail-accent,#175CD3)' },
       'In Progress': { bg: 'var(--detail-tag-warning-bg,#FFFBEB)', border: 'var(--orange-30,#FED7AA)', dot: 'var(--detail-tag-warning-text,#F59E0B)', text: 'var(--detail-tag-warning-text,#D97706)' },
       'Pending': { bg: 'var(--detail-pill-bg,#F5F3FF)', border: 'var(--indigo-20,#DDD6FE)', dot: 'var(--purple-60,#8B5CF6)', text: 'var(--purple-70,#7C3AED)' },
       'On Hold': { bg: 'var(--detail-tag-warning-bg,#FFF7ED)', border: 'var(--orange-30,#FED7AA)', dot: 'var(--detail-tag-warning-text,#F97316)', text: 'var(--detail-tag-warning-text,#EA580C)' },
       'Resolved': { bg: 'var(--detail-tag-success-bg,#ECFDF5)', border: 'var(--green-20,#A7F3D0)', dot: 'var(--detail-tag-success-text,#10B981)', text: 'var(--detail-tag-success-text,#059669)' },
-      'Closed': { bg: 'var(--detail-surface,#F9FAFB)', border: '#E5E7EB', dot: '#6B7280', text: 'var(--detail-text-secondary,#4B5563)' },
+      'Closed': { bg: 'var(--detail-surface,#F9FAFB)', border: 'var(--dual-neutral-30-140,#E5E7EB)', dot: 'var(--pal-neutral-80,#6B7280)', text: 'var(--detail-text-secondary,#4B5563)' },
     };
-    return statusColorMap[selectedStatus] || statusColorMap['Open'];
+    const base = statusColorMap[selectedStatus] || statusColorMap['Open']; return { ...base, dot: statusTone(selectedStatus || 'Open') };
   };
 
   // Get badge colors based on selected priority
@@ -2151,7 +2152,7 @@ onStackActiveGroupChange,
           onClose={onCloseTab}
           maxVisible={drawerWidth > 1080 ? 8 : 3}
         />
-        <button onClick={() => setMinimized(true)} title="Minimize panel" className="flex-shrink-0 p-2 hover:bg-[color:var(--neutral-lighter,#e5e7eb)] border-l border-[color:var(--default-button-border,#e5e7eb)]"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 12h14" stroke="#6b7280" strokeWidth="2" strokeLinecap="round"/></svg></button>
+        <button onClick={() => setMinimized(true)} title="Minimize panel" className="flex-shrink-0 p-2 hover:bg-[color:var(--neutral-lighter,#e5e7eb)] border-l border-[color:var(--default-button-border,#e5e7eb)]"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 12h14" stroke="var(--detail-text,#6b7280)" strokeWidth="2" strokeLinecap="round"/></svg></button>
         <button
           onClick={toggleDrawerView}
           className="p-2 hover:bg-[color:var(--neutral-lighter,#e5e7eb)]"
@@ -2160,13 +2161,13 @@ onStackActiveGroupChange,
           {drawerWidth > 1080 ? (
             // Restore icon (overlapping squares) when full -> click shrinks to small
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <rect x="4" y="8" width="12" height="12" rx="1.5" stroke="#364658" strokeWidth="2"/>
-              <path d="M8 8V6.5A1.5 1.5 0 0 1 9.5 5H18A1.5 1.5 0 0 1 19.5 6.5V15A1.5 1.5 0 0 1 18 16.5H16" stroke="#364658" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+              <rect x="4" y="8" width="12" height="12" rx="1.5" stroke="var(--detail-text,#364658)" strokeWidth="2"/>
+              <path d="M8 8V6.5A1.5 1.5 0 0 1 9.5 5H18A1.5 1.5 0 0 1 19.5 6.5V15A1.5 1.5 0 0 1 18 16.5H16" stroke="var(--detail-text,#364658)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
             </svg>
           ) : (
             // Maximize icon (single square) when small -> click expands to full
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <rect x="5" y="5" width="14" height="14" rx="1.5" stroke="#364658" strokeWidth="2"/>
+              <rect x="5" y="5" width="14" height="14" rx="1.5" stroke="var(--detail-text,#364658)" strokeWidth="2"/>
             </svg>
           )}
         </button>
@@ -2208,7 +2209,7 @@ onStackActiveGroupChange,
                 { key: 'priority', tip: `Priority: ${selectedPriority}`, node: (
                   <span className="inline-flex items-center gap-1.5">
                     <span className="text-[11px] text-[color:var(--detail-text-muted,#7B8FA5)]">Priority</span>
-                    <span className="size-2 rounded-full flex-shrink-0" style={{ backgroundColor: getCurrentPriorityColorWrapper() }} />
+                    <span data-tf-hide="" className="size-2 rounded-full flex-shrink-0" style={{ backgroundColor: getCurrentPriorityColorWrapper() }} /><span data-tf-only="" className="items-center"><PriorityIcon label={selectedPriority} /></span>
                     <span className="text-[12px] font-medium text-[color:var(--detail-text,#364658)]">{selectedPriority}</span>
                   </span>
                 ) },
@@ -2574,7 +2575,7 @@ onStackActiveGroupChange,
                           <>
                             <div 
                               className="flex h-4 w-4 items-center justify-center rounded text-[9px] font-medium text-[color:var(--on-fill,#fff)]"
-                              style={{ ...avatarFill(assigneeOptions.find(o => o.label === selectedAssignee)?.color || '#3D8BD0') }}
+                              style={{ ...avatarFill(assigneeOptions.find(o => o.label === selectedAssignee)?.color || 'var(--dual-blue-50-40,#3D8BD0)') }}
                             >
                               {assigneeOptions.find(o => o.label === selectedAssignee)?.initials || 'NA'}
                             </div>
@@ -2689,7 +2690,7 @@ onStackActiveGroupChange,
                 </div>
                 <div className="flex-1">
                   <div className="flex items-center gap-2 mb-2">
-                    <button onClick={() => setShowRequesterProfile(true)} className="text-[14px] font-semibold text-[color:var(--detail-text,#364658)] hover:text-[color:var(--page-link-color,#3D8BD0)] hover:underline transition-colors">{activeTicket?.id === 'INC-35' ? 'Arnav Desai' : activeTicket.requester}</button>
+                    <button data-person-name="" onClick={() => setShowRequesterProfile(true)} className="text-[14px] font-semibold text-[color:var(--detail-text,#364658)] hover:text-[color:var(--page-link-color,#3D8BD0)] hover:underline transition-colors">{activeTicket?.id === 'INC-35' ? 'Arnav Desai' : activeTicket.requester}</button>
                     <span className="text-[12px] text-[color:var(--detail-text-secondary,#6b7280)]">
                       Created at 26/02/2025 15:02 (6 days ago)
                       {selectedSource && <> via <span className="font-medium text-[color:var(--detail-text,#364658)]">{selectedSource}</span></>}
@@ -2818,7 +2819,7 @@ onStackActiveGroupChange,
                   {isDescriptionExpanded && (
                     <button
                       onClick={() => setIsDescriptionExpanded(false)}
-                      className="mt-3 inline-flex items-center gap-1 px-2.5 py-1 rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--detail-surface,#F5F9FD)] text-[13px] font-semibold text-[color:var(--detail-accent,#3D8BD0)] hover:bg-[color:var(--detail-pill-bg,#EBF3FB)] hover:border-[color:var(--detail-accent,#3D8BD0)] transition-colors"
+                      className="mt-2 text-[14px] text-[color:var(--page-link-color,#3D8BD0)] hover:text-[color:var(--page-link-color,#2E6BA4)] font-medium inline-flex items-center gap-1"
                     >
                       View less
                       <ChevronUp size={14} />
@@ -2835,9 +2836,9 @@ onStackActiveGroupChange,
             />
 
             {/* AI Summary Accordion */}
-            <div className="border border-[color:var(--detail-border,#DFE5ED)] rounded-lg relative mx-[24px] mt-[0px] mb-[12px]" style={{ position: 'relative' }}>
+            <div data-ai-card="" className="border border-[color:var(--detail-border,#DFE5ED)] rounded-lg relative mx-[24px] mt-[0px] mb-[12px]" style={{ position: 'relative' }}>
               {/* Gradient Background Layer */}
-              <div
+              <div data-ai-glow=""
                 style={{
                   position: 'absolute',
                   top: 0,
@@ -2845,7 +2846,7 @@ onStackActiveGroupChange,
                   right: 0,
                   bottom: 0,
                   opacity: 0.03,
-                  background: 'linear-gradient(90deg, #4CB1FE 0%, #731EFB 24.52%, #F911E3 100%)',
+                  background: 'linear-gradient(90deg, var(--pal-blue-30,#4CB1FE) 0%, var(--pal-purple-70,#731EFB) 24.52%, var(--pal-purple-70,#F911E3) 100%)',
                   borderRadius: '0.5rem',
                   pointerEvents: 'none',
                   zIndex: 0
@@ -2856,9 +2857,9 @@ onStackActiveGroupChange,
                   <svg width="18" height="18" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg" style={{ flexShrink: 0 }}>
                         <defs>
                           <linearGradient id="sparkle-gradient-icon" x1="0%" y1="0%" x2="100%" y2="0%">
-                            <stop offset="0%" stopColor="#4CB1FE" />
-                            <stop offset="20.44%" stopColor="#731EFB" />
-                            <stop offset="99.68%" stopColor="#F911E3" />
+                            <stop offset="0%" stopColor="var(--pal-blue-30,#4CB1FE)" />
+                            <stop offset="20.44%" stopColor="var(--pal-purple-70,#731EFB)" />
+                            <stop offset="99.68%" stopColor="var(--pal-purple-70,#F911E3)" />
                           </linearGradient>
                         </defs>
                         <path fill="url(#sparkle-gradient-icon)" d="M15,5h.83v.83c0,.46.37.83.83.83.46,0,.83-.37.83-.83v-.83h.83c.46,0,.83-.37.83-.83,0-.46-.37-.83-.83-.83h-.83v-.83c0-.46-.37-.83-.83-.83-.46,0-.83.37-.83.83v.83h-.83c-.46,0-.83.37-.83.83,0,.46.37.83.83.83ZM18.97,9.33l-.06-.08-.07-.08c-.16-.18-.37-.3-.6-.37h-.01s-5.11-1.32-5.11-1.32c-.14-.04-.28-.11-.38-.22-.11-.11-.18-.24-.22-.38l-1.32-5.11v-.02s-.04-.1-.04-.1c-.08-.22-.23-.42-.42-.56-.22-.16-.48-.25-.76-.25-.24,0-.47.07-.67.2l-.08.06c-.22.16-.37.4-.45.66v.02s-1.32,5.11-1.32,5.11c-.04.14-.11.28-.22.38-.08.08-.17.14-.28.18l-.11.04-5.11,1.32s-.01,0-.02,0c-.23.06-.43.19-.59.37l-.07.08c-.14.19-.23.42-.25.65v.1s0,.1,0,.1c.02.24.1.46.25.65.16.22.39.37.66.45,0,0,.01,0,.02,0l5.11,1.32c.14.04.28.11.38.22.11.11.18.24.22.38l1.32,5.11s0,.01,0,.02c.07.26.23.49.45.66.22.16.48.25.76.25.27,0,.54-.09.75-.25.22-.16.37-.4.45-.66,0,0,0-.01,0-.02l1.32-5.11c.04-.14.11-.28.22-.38.11-.11.24-.18.38-.22l5.11-1.32h.01c.26-.08.5-.23.66-.45.17-.22.25-.48.25-.76,0-.24-.07-.47-.2-.67ZM12.71,10.91c-.43.11-.83.34-1.14.65-.32.32-.54.71-.65,1.14l-.91,3.54-.91-3.54c-.11-.43-.34-.83-.65-1.14-.32-.32-.71-.54-1.14-.65l-3.54-.91,3.54-.91c.43-.11.83-.34,1.14-.65.32-.32.54-.71.65-1.14l.91-3.54.91,3.54.05.16c.12.37.33.71.61.98.32.32.71.54,1.14.65l3.54.91-3.54.91ZM4.25,14.17h-.09c0-.46-.37-.84-.83-.84-.46,0-.83.37-.83.83h-.08c-.42.05-.75.4-.75.83s.33.79.75.83h.08s0,.09,0,.09c.04.42.4.75.83.75.43,0,.79-.33.83-.75v-.08s.09,0,.09,0c.42-.04.75-.4.75-.83s-.33-.79-.75-.83Z"/>
@@ -2988,7 +2989,7 @@ onStackActiveGroupChange,
                         <div
                           style={{
                             height: '100%',
-                            background: 'linear-gradient(90deg, #4CB1FE 0%, #731EFB 24.52%, #F911E3 100%)',
+                            background: 'linear-gradient(90deg, var(--pal-blue-30,#4CB1FE) 0%, var(--pal-purple-70,#731EFB) 24.52%, var(--pal-purple-70,#F911E3) 100%)',
                             backgroundSize: '200% 100%',
                             animation: 'gradientSlide 2s linear infinite'
                           }}
@@ -3004,7 +3005,7 @@ onStackActiveGroupChange,
                         <div
                           style={{
                             height: '100%',
-                            background: 'linear-gradient(90deg, #4CB1FE 0%, #731EFB 24.52%, #F911E3 100%)',
+                            background: 'linear-gradient(90deg, var(--pal-blue-30,#4CB1FE) 0%, var(--pal-purple-70,#731EFB) 24.52%, var(--pal-purple-70,#F911E3) 100%)',
                             backgroundSize: '200% 100%',
                             animation: 'gradientSlide 2s linear infinite'
                           }}
@@ -3270,19 +3271,19 @@ onStackActiveGroupChange,
                 <div className="sticky top-[48px] z-10 -mx-6 mb-6 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 bg-[color:var(--page-background-color,#fff)] px-6 py-3">
                   <div className="flex gap-2 flex-shrink-0 whitespace-nowrap">
                     <button 
-                      className={`text-[14px] font-medium px-3 py-1.5 rounded ${activeConversationTab === 'all' ? 'bg-[color:var(--detail-segment-active-bg,#f1f5f9)] text-[color:var(--detail-text,#334155)]' : 'text-[color:var(--detail-text-secondary,#6b7280)] hover:text-[color:var(--detail-text,#364658)]'}`}
+                      data-switch="" aria-pressed={activeConversationTab === 'all'} className={`text-[13px] font-medium px-2.5 py-1.5 rounded transition-colors ${activeConversationTab === 'all' ? 'border border-[color:var(--switch-active-border,var(--detail-accent,#3D8BD0))] bg-[color:var(--switch-active-bg,var(--detail-pill-bg,#EBF5FF))] text-[color:var(--switch-active-text,var(--detail-accent,#3D8BD0))]' : 'border border-[color:var(--switch-border,var(--default-button-border,#DFE5ED))] bg-[color:var(--switch-bg,var(--page-background-color,#fff))] text-[color:var(--switch-text,var(--default-button-text,#364658))] hover:bg-[color:var(--switch-hover-bg,var(--dropdown-hover-background,#F5F7FA))] hover:border-[color:var(--switch-hover-border,var(--detail-accent,#3D8BD0))]'}`}
                       onClick={() => setActiveConversationTab('all')}
                     >
                       All Activities
                     </button>
                     <button
-                      className={`text-[14px] font-medium px-3 py-1.5 rounded ${activeConversationTab === 'technician' ? 'bg-[color:var(--detail-segment-active-bg,#f1f5f9)] text-[color:var(--detail-text,#334155)]' : 'text-[color:var(--detail-text-secondary,#6b7280)] hover:text-[color:var(--detail-text,#364658)]'}`}
+                      data-switch="" aria-pressed={activeConversationTab === 'technician'} className={`text-[13px] font-medium px-2.5 py-1.5 rounded transition-colors ${activeConversationTab === 'technician' ? 'border border-[color:var(--switch-active-border,var(--detail-accent,#3D8BD0))] bg-[color:var(--switch-active-bg,var(--detail-pill-bg,#EBF5FF))] text-[color:var(--switch-active-text,var(--detail-accent,#3D8BD0))]' : 'border border-[color:var(--switch-border,var(--default-button-border,#DFE5ED))] bg-[color:var(--switch-bg,var(--page-background-color,#fff))] text-[color:var(--switch-text,var(--default-button-text,#364658))] hover:bg-[color:var(--switch-hover-bg,var(--dropdown-hover-background,#F5F7FA))] hover:border-[color:var(--switch-hover-border,var(--detail-accent,#3D8BD0))]'}`}
                       onClick={() => setActiveConversationTab('technician')}
                     >
                       Technician
                     </button>
                     <button
-                      className={`text-[14px] font-medium px-3 py-1.5 rounded ${activeConversationTab === 'requester' ? 'bg-[color:var(--detail-segment-active-bg,#f1f5f9)] text-[color:var(--detail-text,#334155)]' : 'text-[color:var(--detail-text-secondary,#6b7280)] hover:text-[color:var(--detail-text,#364658)]'}`}
+                      data-switch="" aria-pressed={activeConversationTab === 'requester'} className={`text-[13px] font-medium px-2.5 py-1.5 rounded transition-colors ${activeConversationTab === 'requester' ? 'border border-[color:var(--switch-active-border,var(--detail-accent,#3D8BD0))] bg-[color:var(--switch-active-bg,var(--detail-pill-bg,#EBF5FF))] text-[color:var(--switch-active-text,var(--detail-accent,#3D8BD0))]' : 'border border-[color:var(--switch-border,var(--default-button-border,#DFE5ED))] bg-[color:var(--switch-bg,var(--page-background-color,#fff))] text-[color:var(--switch-text,var(--default-button-text,#364658))] hover:bg-[color:var(--switch-hover-bg,var(--dropdown-hover-background,#F5F7FA))] hover:border-[color:var(--switch-hover-border,var(--detail-accent,#3D8BD0))]'}`}
                       onClick={() => setActiveConversationTab('requester')}
                     >
                       Requester
@@ -3463,7 +3464,7 @@ onStackActiveGroupChange,
                       </TooltipContent>
                     </Tooltip>
                     
-                    <div className="bg-[rgba(223,229,237,0.20)] rounded-lg p-4 mt-2">
+                    <div className="bg-[color:var(--conv-bubble-bg,rgba(223,229,237,0.20))] rounded-lg p-4 mt-2">
                       <p className="text-sm text-[color:var(--detail-text,#364658)] leading-relaxed">
                         {showFullForwardText ? (
                           <>
@@ -3640,7 +3641,7 @@ onStackActiveGroupChange,
                           </div>
                         </TooltipContent>
                       </Tooltip>
-                      <div className="bg-[rgba(223,229,237,0.20)] rounded-lg p-4 mt-2">
+                      <div className="bg-[color:var(--conv-bubble-bg,rgba(223,229,237,0.20))] rounded-lg p-4 mt-2">
                         <p className="text-sm text-[color:var(--detail-text,#364658)] leading-relaxed">
                           Thanks for reaching out! I've reviewed your requirements and prepared a migration plan. 
                           The attached documents outline the implementation steps and timeline.
@@ -3762,7 +3763,7 @@ onStackActiveGroupChange,
                   <div className="absolute top-0 right-0 opacity-0 group-hover:opacity-100 transition-opacity flex items-center gap-2">
                     <button className="p-1.5 hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)] rounded" title="Edit" onClick={() => setEditingNote('note-1')}>
                       <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
-                        <path d="M10.8619 1.52925C11.1223 1.2689 11.5444 1.2689 11.8047 1.52925L14.4714 4.19591C14.7318 4.45626 14.7318 4.87837 14.4714 5.13872L5.80474 13.8054C5.67971 13.9304 5.51014 14.0007 5.33333 14.0007H2.66667C2.29848 14.0007 2 13.7022 2 13.334V10.6673C2 10.4905 2.07024 10.3209 2.19526 10.1959L8.86179 3.52939L10.8619 1.52925ZM9.33333 4.94346L3.33333 10.9435V12.6673H5.05719L11.0572 6.66732L9.33333 4.94346ZM12 5.72451L13.0572 4.66732L11.3333 2.94346L10.2761 4.00065L12 5.72451Z" fill="#7B8FA5"/>
+                        <path d="M10.8619 1.52925C11.1223 1.2689 11.5444 1.2689 11.8047 1.52925L14.4714 4.19591C14.7318 4.45626 14.7318 4.87837 14.4714 5.13872L5.80474 13.8054C5.67971 13.9304 5.51014 14.0007 5.33333 14.0007H2.66667C2.29848 14.0007 2 13.7022 2 13.334V10.6673C2 10.4905 2.07024 10.3209 2.19526 10.1959L8.86179 3.52939L10.8619 1.52925ZM9.33333 4.94346L3.33333 10.9435V12.6673H5.05719L11.0572 6.66732L9.33333 4.94346ZM12 5.72451L13.0572 4.66732L11.3333 2.94346L10.2761 4.00065L12 5.72451Z" fill="var(--neutral-60,#7B8FA5)"/>
                       </svg>
                     </button>
                     <button className="p-1.5 hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)] rounded" title="Delete">
@@ -3833,7 +3834,7 @@ onStackActiveGroupChange,
                         </div>
                       </TooltipContent>
                     </Tooltip>
-                    <div className="bg-[rgba(223,229,237,0.20)] rounded-lg p-4 mt-2">
+                    <div className="bg-[color:var(--conv-bubble-bg,rgba(223,229,237,0.20))] rounded-lg p-4 mt-2">
                       <p className="text-sm text-[color:var(--detail-text,#364658)] leading-relaxed">
                         Initial deployment completed successfully. I've attached the post-deployment report and 
                         monitoring dashboard access credentials. Please review and let me know if you need any adjustments.
@@ -3958,10 +3959,10 @@ onStackActiveGroupChange,
                               // internal draft → keep the orange background, dashed orange border
                               ? 'bg-[rgba(245,133,24,0.10)] border border-dashed border-[color:var(--orange-50,#F58518)]'
                               // reply/forward draft → keep the gray background, dashed gray border
-                              : 'bg-[rgba(223,229,237,0.20)] border border-dashed border-[color:var(--detail-border,#CBD5E1)]')
+                              : 'bg-[color:var(--conv-bubble-bg,rgba(223,229,237,0.20))] border border-dashed border-[color:var(--detail-border,#CBD5E1)]')
                           : conversation.type === 'note' || conversation.type === 'collaborate'
                           ? 'bg-[rgba(245,133,24,0.10)] border-l-2 border-[color:var(--orange-50,#F58518)]'
-                          : 'bg-[rgba(223,229,237,0.20)]'
+                          : 'bg-[color:var(--conv-bubble-bg,rgba(223,229,237,0.20))]'
                       }`}>
                         <div className="text-sm text-[color:var(--detail-text,#364658)] leading-relaxed whitespace-pre-wrap">
                           {conversation.content}
@@ -5565,9 +5566,9 @@ onStackActiveGroupChange,
                     <>
                       {/* Render all service request items */}
                       {serviceRequestItems.map((item, index) => (
-                    <div key={item.id} className="bg-[color:var(--page-background-color,#fff)] border border-[color:var(--detail-border,#E5E7EB)] rounded-lg hover:border-[color:var(--detail-border,#D1D5DB)] transition-colors">
+                    <div key={item.id} data-item-card="" className="bg-[color:var(--page-background-color,#fff)] border border-[color:var(--detail-border,#E5E7EB)] rounded-lg hover:border-[color:var(--detail-border,#D1D5DB)] transition-colors">
                     {/* Accordion Header */}
-                    <div 
+                    <div data-item-head=""
                       className="p-4 flex items-center gap-4 cursor-pointer"
                       onClick={() => {
                         if (expandedItemIds.includes(item.id)) {
@@ -5702,10 +5703,10 @@ onStackActiveGroupChange,
 
                     {/* Accordion Content */}
                     {expandedItemIds.includes(item.id) && (
-                      <div className="border-t border-[color:var(--detail-border,#E5E7EB)] p-4 bg-[color:var(--detail-surface,#FAFBFC)]">
+                      <div data-item-body="" className="border-t border-[color:var(--detail-border,#E5E7EB)] p-4 bg-[color:var(--detail-surface,#FAFBFC)]">
                         {/* Description */}
                         <div className="mb-4">
-                          <h5 className="text-[13px] font-semibold text-[color:var(--detail-text,#364658)] mb-2">Description</h5>
+                          <h5 data-item-title="" className="text-[13px] font-semibold text-[color:var(--detail-text,#364658)] mb-2">Description</h5>
                           <p className="text-[13px] text-[color:var(--detail-text-muted,#7B8FA5)] leading-relaxed">
                             High-performance laptop designed for professionals. Features the latest Apple M-series chip, 
                             stunning Retina display, and all-day battery life. Perfect for development, design, and creative work.
@@ -5714,7 +5715,7 @@ onStackActiveGroupChange,
 
                         {/* Configuration */}
                         <div>
-                          <h5 className="text-[13px] font-semibold text-[color:var(--detail-text,#364658)] mb-3">Laptop Configuration</h5>
+                          <h5 data-item-title="" className="text-[13px] font-semibold text-[color:var(--detail-text,#364658)] mb-3">Laptop Configuration</h5>
                           <div className="grid grid-cols-2 gap-3">
                             <div>
                               <div className="text-[11px] text-[color:var(--detail-text-muted,#7B8FA5)] mb-1">Processor</div>
@@ -5804,9 +5805,9 @@ onStackActiveGroupChange,
                       <svg width="16" height="16" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg" style={{ flexShrink: 0 }}>
                         <defs>
                           <linearGradient id="sparkle-gradient-icon" x1="0%" y1="0%" x2="100%" y2="0%">
-                            <stop offset="0%" stopColor="#4CB1FE" />
-                            <stop offset="20.44%" stopColor="#731EFB" />
-                            <stop offset="99.68%" stopColor="#F911E3" />
+                            <stop offset="0%" stopColor="var(--pal-blue-30,#4CB1FE)" />
+                            <stop offset="20.44%" stopColor="var(--pal-purple-70,#731EFB)" />
+                            <stop offset="99.68%" stopColor="var(--pal-purple-70,#F911E3)" />
                           </linearGradient>
                         </defs>
                         <path fill="url(#sparkle-gradient-icon)" d="M15,5h.83v.83c0,.46.37.83.83.83.46,0,.83-.37.83-.83v-.83h.83c.46,0,.83-.37.83-.83,0-.46-.37-.83-.83-.83h-.83v-.83c0-.46-.37-.83-.83-.83-.46,0-.83.37-.83.83v.83h-.83c-.46,0-.83.37-.83.83,0,.46.37.83.83.83ZM18.97,9.33l-.06-.08-.07-.08c-.16-.18-.37-.3-.6-.37h-.01s-5.11-1.32-5.11-1.32c-.14-.04-.28-.11-.38-.22-.11-.11-.18-.24-.22-.38l-1.32-5.11v-.02s-.04-.1-.04-.1c-.08-.22-.23-.42-.42-.56-.22-.16-.48-.25-.76-.25-.24,0-.47.07-.67.2l-.08.06c-.22.16-.37.4-.45.66v.02s-1.32,5.11-1.32,5.11c-.04.14-.11.28-.22.38-.08.08-.17.14-.28.18l-.11.04-5.11,1.32s-.01,0-.02,0c-.23.06-.43.19-.59.37l-.07.08c-.14.19-.23.42-.25.65v.1s0,.1,0,.1c.02.24.1.46.25.65.16.22.39.37.66.45,0,0,.01,0,.02,0l5.11,1.32c.14.04.28.11.38.22.11.11.18.24.22.38l1.32,5.11s0,.01,0,.02c.07.26.23.49.45.66.22.16.48.25.76.25.27,0,.54-.09.75-.25.22-.16.37-.4.45-.66,0,0,0-.01,0-.02l1.32-5.11c.04-.14.11-.28.22-.38.11-.11.24-.18.38-.22l5.11-1.32h.01c.26-.08.5-.23.66-.45.17-.22.25-.48.25-.76,0-.24-.07-.47-.2-.67ZM12.71,10.91c-.43.11-.83.34-1.14.65-.32.32-.54.71-.65,1.14l-.91,3.54-.91-3.54c-.11-.43-.34-.83-.65-1.14-.32-.32-.71-.54-1.14-.65l-3.54-.91,3.54-.91c.43-.11.83-.34,1.14-.65.32-.32.54-.71.65-1.14l.91-3.54.91,3.54.05.16c.12.37.33.71.61.98.32.32.71.54,1.14.65l3.54.91-3.54.91ZM4.25,14.17h-.09c0-.46-.37-.84-.83-.84-.46,0-.83.37-.83.83h-.08c-.42.05-.75.4-.75.83s.33.79.75.83h.08s0,.09,0,.09c.04.42.4.75.83.75.43,0,.79-.33.83-.75v-.08s.09,0,.09,0c.42-.04.75-.4.75-.83s-.33-.79-.75-.83Z"/>

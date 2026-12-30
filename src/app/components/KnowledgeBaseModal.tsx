@@ -18,7 +18,7 @@ interface KbArticle {
 }
 
 const AUTHOR_COLORS: Record<string, string> = {
-  Ashish: 'var(--detail-accent,#3D8BD0)', 'Zoilo Orit': '#9CA3AF', Rosy: 'var(--blue-55,#2563EB)', 'Sarah Johnson': 'var(--purple-60,#8B5CF6)', 'Michael Chen': 'var(--yellow-60,#F59E0B)',
+  Ashish: 'var(--detail-accent,#3D8BD0)', 'Zoilo Orit': 'var(--neutral-50,#9CA3AF)', Rosy: 'var(--blue-55,#2563EB)', 'Sarah Johnson': 'var(--purple-60,#8B5CF6)', 'Michael Chen': 'var(--yellow-60,#F59E0B)',
 };
 
 const KB_ARTICLES: KbArticle[] = [
@@ -43,7 +43,7 @@ const KB_ARTICLES: KbArticle[] = [
 
 const statusStyle = (s: string) =>
   s === 'Published' ? { text: 'var(--green-60,#16A34A)', dot: 'var(--green-60,#16A34A)' }
-  : s === 'Draft' ? { text: 'var(--detail-text-secondary,#6B7280)', dot: '#9CA3AF' }
+  : s === 'Draft' ? { text: 'var(--detail-text-secondary,#6B7280)', dot: 'var(--neutral-50,#9CA3AF)' }
   : { text: 'var(--orange-50,#D97706)', dot: 'var(--yellow-60,#F59E0B)' };
 
 const initials = (name: string) => name.split(' ').map((n) => n[0]).join('').slice(0, 2).toUpperCase();

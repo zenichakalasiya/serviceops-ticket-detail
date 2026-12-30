@@ -381,9 +381,9 @@ function EmptyEmails() {
         <g transform="translate(36 38) rotate(6)">
           <rect width="54" height="38" rx="6" fill="#fff" stroke="#8E9FBC" strokeWidth="1.8" />
           <path d="M3 5l24 18L51 5" stroke="#8E9FBC" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-          <path d="M10 30h14" stroke="#DCE3EC" strokeWidth="2.4" strokeLinecap="round" />
+          <path d="M10 30h14" stroke="var(--pal-neutral-30,#DCE3EC)" strokeWidth="2.4" strokeLinecap="round" />
         </g>
-        <circle cx="89" cy="68" r="11" fill="#7B8FA5" />
+        <circle cx="89" cy="68" r="11" fill="var(--neutral-60,#7B8FA5)" />
         <circle cx="89" cy="68" r="3.2" stroke="#fff" strokeWidth="1.8" />
         <path d="M92.2 68v1.6a1.8 1.8 0 0 0 3.6 0V68a6.8 6.8 0 1 0-2.7 5.4" stroke="#fff" strokeWidth="1.8" strokeLinecap="round" />
       </EmptyArt>
@@ -400,9 +400,9 @@ function EmptyTags() {
         <g transform="translate(36 38) rotate(8)">
           <path d="M0 7a7 7 0 0 1 7-7h30l16 18-16 18H7a7 7 0 0 1-7-7z" fill="#fff" stroke="#8E9FBC" strokeWidth="1.8" strokeLinejoin="round" />
           <circle cx="38" cy="18" r="3.4" fill="#fff" stroke="#8E9FBC" strokeWidth="1.8" />
-          <path d="M9 13h16M9 20h11" stroke="#DCE3EC" strokeWidth="2.4" strokeLinecap="round" />
+          <path d="M9 13h16M9 20h11" stroke="var(--pal-neutral-30,#DCE3EC)" strokeWidth="2.4" strokeLinecap="round" />
         </g>
-        <circle cx="88" cy="68" r="11" fill="#7B8FA5" />
+        <circle cx="88" cy="68" r="11" fill="var(--neutral-60,#7B8FA5)" />
         <path d="M88 63v10M83 68h10" stroke="#fff" strokeWidth="2.2" strokeLinecap="round" />
       </EmptyArt>
       <div className="mt-2 text-[13px] font-semibold text-[color:var(--page-text-color,#1D2A3E)]">No tags added yet</div>

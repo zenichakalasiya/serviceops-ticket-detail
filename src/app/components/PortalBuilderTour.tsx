@@ -344,7 +344,7 @@ export function PortalBuilderTour({
       <div
         ref={cardRef}
         data-portal-tour-card
-        className="pointer-events-auto absolute w-[320px] rounded-2xl bg-[#1F2937] shadow-[0_24px_48px_-12px_rgba(0,0,0,0.55)] transition-all duration-300"
+        className="pointer-events-auto absolute w-[320px] rounded-2xl bg-[color:var(--pal-neutral-130,#1F2937)] shadow-[0_24px_48px_-12px_rgba(0,0,0,0.55)] transition-all duration-300"
         style={{
           top: box.top, left: box.left, zIndex: 3,
           opacity: fading ? 0 : 1,
@@ -355,16 +355,16 @@ export function PortalBuilderTour({
             edges at -10px, so clipping the card silently removes every one of them — the card still
             looks right, it just stops pointing at anything. The media panel does its own clipping. */}
         {box.pos === 'right' && (
-          <div className="absolute -left-2.5 w-0" style={{ top: arrowTop - 10, borderTop: '10px solid transparent', borderBottom: '10px solid transparent', borderRight: '10px solid #1F2937' }} />
+          <div className="absolute -left-2.5 w-0" style={{ top: arrowTop - 10, borderTop: '10px solid transparent', borderBottom: '10px solid transparent', borderRight: '10px solid var(--pal-neutral-130,#1F2937)' }} />
         )}
         {box.pos === 'left' && (
-          <div className="absolute -right-2.5 w-0" style={{ top: arrowTop - 10, borderTop: '10px solid transparent', borderBottom: '10px solid transparent', borderLeft: '10px solid #1F2937' }} />
+          <div className="absolute -right-2.5 w-0" style={{ top: arrowTop - 10, borderTop: '10px solid transparent', borderBottom: '10px solid transparent', borderLeft: '10px solid var(--pal-neutral-130,#1F2937)' }} />
         )}
         {box.pos === 'bottom' && (
-          <div className="absolute -top-2.5 h-0" style={{ left: arrowLeft - 10, borderLeft: '10px solid transparent', borderRight: '10px solid transparent', borderBottom: '10px solid #1F2937' }} />
+          <div className="absolute -top-2.5 h-0" style={{ left: arrowLeft - 10, borderLeft: '10px solid transparent', borderRight: '10px solid transparent', borderBottom: '10px solid var(--pal-neutral-130,#1F2937)' }} />
         )}
         {box.pos === 'top' && (
-          <div className="absolute -bottom-2.5 h-0" style={{ left: arrowLeft - 10, borderLeft: '10px solid transparent', borderRight: '10px solid transparent', borderTop: '10px solid #1F2937' }} />
+          <div className="absolute -bottom-2.5 h-0" style={{ left: arrowLeft - 10, borderLeft: '10px solid transparent', borderRight: '10px solid transparent', borderTop: '10px solid var(--pal-neutral-130,#1F2937)' }} />
         )}
 
         {/* ⚠️ The picture is INSET, not full-bleed. Flush to the card's edges it reads as the card's
@@ -400,7 +400,7 @@ export function PortalBuilderTour({
             )}
             <button
               onClick={() => go(1)}
-              className="rounded bg-white px-4 py-1.5 text-[12.5px] font-semibold text-[#1F2937] transition-colors hover:bg-white/90"
+              className="rounded bg-white px-4 py-1.5 text-[12.5px] font-semibold text-[color:var(--pal-neutral-130,#1F2937)] transition-colors hover:bg-white/90"
             >{last ? 'Done' : 'Next'}</button>
           </div>
         </div>

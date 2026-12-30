@@ -17,7 +17,7 @@ export const METER_FILTER_ATTRS: Attr[] = [
   { key: 'status', label: 'Status', icon: CircleDot, type: 'select', options: [
     { label: 'In Use', color: 'var(--green-50,#22C55E)' },
     { label: 'In Stock', color: 'var(--detail-accent,#3D8BD0)' },
-    { label: 'Retired', color: '#4B5563' },
+    { label: 'Retired', color: 'var(--dual-neutral-100-60,#4B5563)' },
   ] },
   { key: 'x_version', label: 'Version', icon: Layers, type: 'text' },
   /* The product's classification tree — the same catalogue the Software register's own

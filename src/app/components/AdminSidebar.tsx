@@ -51,7 +51,7 @@ export function AdminSidebar({ active, activeCard, onSelect, onBackToApp }: Admi
   const overviewVisible = !q || 'overview'.includes(q);
 
   return (
-    <aside className="flex h-full w-[268px] flex-shrink-0 flex-col border-r border-[color:var(--detail-border,#e5e7eb)] bg-[color:var(--nav-panel-bg,#fff)]">
+    <aside data-admin-nav-panel="" className="flex h-full w-[268px] flex-shrink-0 flex-col border-r border-[color:var(--detail-border,#e5e7eb)] bg-[color:var(--nav-panel-bg,#fff)]">
       {/* Back to app */}
       <button
         onClick={onBackToApp}
@@ -62,7 +62,7 @@ export function AdminSidebar({ active, activeCard, onSelect, onBackToApp }: Admi
       </button>
 
       {/* Search */}
-      <div className="px-4 pb-3 pt-3">
+      <div className="px-3 pb-3 pt-3">
         <div className="relative">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-[color:var(--detail-text-faint,#9ca3af)]" size={15} />
           <input

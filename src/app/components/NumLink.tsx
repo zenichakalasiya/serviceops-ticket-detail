@@ -17,7 +17,7 @@ export function NumLink({ n, onClick, title, zero, tone }: { n: number; onClick:
     : 'text-[color:var(--detail-accent,#3D8BD0)] group-hover:bg-[color:var(--detail-pill-bg,#E8F4FD)] hover:bg-[color:var(--detail-pill-bg,#E8F4FD)]';
   if (!n) return <span className="text-[12px] tabular-nums text-[color:var(--input-placeholder-color,#B6C0CC)]">{zero ? '0' : '—'}</span>;
   return (
-    <button type="button" title={title} onClick={(ev) => { ev.stopPropagation(); onClick(); }}
+    <button type="button" title={title} data-num-pill={tone || "accent"} onClick={(ev) => { ev.stopPropagation(); onClick(); }}
       className={`-ml-1.5 inline-flex h-6 items-center gap-0.5 rounded pl-1.5 pr-1 text-[12px] font-medium tabular-nums transition-colors ${look} [&:hover>svg]:opacity-100`}>
       <span className="underline decoration-dotted underline-offset-2">{n.toLocaleString()}</span>
       <ChevronRight size={14} className="opacity-0 transition-opacity duration-150 group-hover:opacity-100" />

@@ -36,7 +36,7 @@ export function AdminList<T extends { id: string }>({ title, sub, docs = true, r
         <h1 className={`text-[16px] font-semibold ${body}`}>{title}</h1>
         <p className={`mt-1 text-[13px] leading-[1.6] ${muted}`}>{sub}{' '}{docs && <button type="button" onClick={() => toast.success('Opening the docs')} className="inline-flex items-center gap-1 text-[13px] font-medium text-[color:var(--page-link-color,#3D8BD0)] hover:underline">View Docs <ExternalLink size={12} /></button>}</p>
       </div>
-      <div className="mb-3 flex flex-wrap items-center gap-2">
+      <div data-grid-toolbar="" className="mb-3 flex flex-wrap items-center gap-2">
         <div className="relative w-[280px]">
           <Search size={15} className={`absolute left-3 top-1/2 -translate-y-1/2 ${muted}`} />
           <input value={q} onChange={(e) => { setQ(e.target.value); setPage(1); }} placeholder="Search" className={`h-9 w-full rounded border border-[color:var(--field-border-color,#d1d5db)] bg-[color:var(--page-background-color,#fff)] pl-9 pr-8 text-[13px] placeholder:text-[color:var(--detail-text-faint,#9ca3af)] focus:border-[color:var(--focus-color,#3D8BD0)] focus:outline-none ${body}`} />
@@ -123,8 +123,8 @@ function AppPicker({ kind, owner, pool, value, locked = [], onClose, onPick }: {
       <button type="button" onClick={() => onPick(pool.filter((a) => sel.has(a.id)).map((a) => a.id))} className={`${btnPrimary} h-9 px-4`}>Select {sel.size} application{plural(sel.size)}</button>
     </>}>
       <div className="px-5 pb-3 pt-4"><ColumnFilterSearch rows={pool} fields={fields} query={f.query} onQuery={f.setQuery} conditions={f.conditions} onConditions={f.setConditions} placeholder="Search, or filter by a column" /></div>
-      <div className="min-h-0 flex-1 overflow-auto px-2">
-        <table className="w-full table-fixed">
+      <div className="min-h-0 flex-1 overflow-auto">
+        <table className="w-full table-fixed [&_tr>:first-child]:!pl-5 [&_tr>:last-child]:!pr-5">
           <colgroup><col className="w-[44px]" />{cols.map((c) => <col key={c.label} className={c.w} />)}</colgroup>
           <thead className="sticky top-0 z-[1] border-b border-[color:var(--detail-border,#e5e7eb)] bg-[color:var(--page-background-color,#fff)]"><tr><th className="pl-3 text-left"><input type="checkbox" aria-label="Select all" checked={all} disabled={!free.length} onChange={(e) => put(free.map((a) => a.id), e.target.checked)} className="align-middle" /></th>{cols.map((c) => <th key={c.label} className={th}>{c.label}</th>)}</tr></thead>
           <tbody className="divide-y divide-[color:var(--detail-border-soft,#EEF2F6)]">

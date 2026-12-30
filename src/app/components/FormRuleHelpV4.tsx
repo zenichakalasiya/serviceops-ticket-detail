@@ -115,9 +115,9 @@ export function FormRuleHelpV4({ onWatch }: { onWatch: () => void }) {
           </div>
         </div>
 
-        <div className="rounded-xl border border-[color:var(--orange-20,#F5E3BD)] bg-[color:var(--detail-tag-warning-bg,#FFFDF7)] p-3.5">
+        <div className="rounded-xl border border-[color:var(--form-rule-orange-border,var(--orange-20,#F5E3BD))] bg-[color:var(--form-rule-warning-tag-bg,var(--detail-tag-warning-bg,#FFFDF7))] p-3.5">
           <div className="flex items-center gap-2.5">
-            <span className="flex size-7 items-center justify-center rounded-md bg-[color:var(--detail-tag-warning-bg,#FEF3C7)] text-[color:var(--detail-tag-warning-text,#B45309)]"><Copy size={14} /></span>
+            <span className="flex size-7 items-center justify-center rounded-md bg-[color:var(--form-rule-warning-tag-bg,var(--detail-tag-warning-bg,#FEF3C7))] text-[color:var(--detail-tag-warning-text,#B45309)]"><Copy size={14} /></span>
             <span className="text-[13px] font-semibold text-[color:var(--page-text-color,#1D2A3E)]">Similar Rule</span>
           </div>
           <p className="mt-2 text-[12.5px] leading-[1.55] text-[color:var(--detail-text-secondary,#475569)]">Another rule already uses the same event and conditions. Consider adding your actions to the existing rule instead.</p>

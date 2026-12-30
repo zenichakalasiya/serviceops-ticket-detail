@@ -44,7 +44,7 @@ export function Pagination({
   return (
     <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[color:var(--detail-border,#e5e7eb)] bg-[color:var(--page-background-color,#fff)] px-6 py-2.5">
       {/* Result range */}
-      <span className="text-[12px] text-[color:var(--detail-text-secondary,#64748B)] tabular-nums">
+      <span data-page-info="" className="text-[12px] text-[color:var(--detail-text-secondary,#64748B)] tabular-nums">
         {totalItems === 0 ? (
           'No results'
         ) : (
@@ -58,7 +58,7 @@ export function Pagination({
       <div className="flex items-center gap-4">
         {/* Rows per page */}
         <div className="flex items-center gap-2">
-          <span className="text-[12px] text-[color:var(--detail-text-secondary,#64748B)] whitespace-nowrap">Rows per page</span>
+          <span data-page-info="" className="text-[12px] text-[color:var(--detail-text-secondary,#64748B)] whitespace-nowrap">Rows per page</span>
           <select
             value={itemsPerPage}
             onChange={(e) => onItemsPerPageChange(Number(e.target.value))}

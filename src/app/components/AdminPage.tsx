@@ -16,6 +16,7 @@ import { AdminDeploymentPoliciesModule } from './AdminDeploymentPoliciesModule';
 import { AdminSupportPortalModule } from './AdminSupportPortalModule';
 import { AdminRequestFormModule } from './AdminRequestFormModule';
 import { AdminUserSurveyModule } from './AdminUserSurveyModule';
+import { AdminWorkspacesModule } from './AdminWorkspacesModule';
 import { AdminLifecycleSyncModule } from './AdminLifecycleSyncModule';
 import { AdminAgentUninstallModule } from './AdminAgentUninstallModule';
 import { AdminWorkflowModule } from './workflow/AdminWorkflowModule';
@@ -45,6 +46,8 @@ const CARD_MODULES: Record<string, string> = {
      from Organization is gone rather than left as a second door. */
   'Support Channels/Support Portal': 'Support Portal',
   'User Survey/User Surveys': 'User Surveys',
+  /* ESM: department workspaces (Zeni, 24 Dec 2026). */
+  'Organization/Workspaces': 'Workspaces',
   'Compliance Management/Rules': 'Compliance Rules',
   'Compliance Management/Benchmark': 'Compliance Benchmark',
   /* Every admin form page opens Form Studio on its own form. */
@@ -179,7 +182,10 @@ export function AdminPage({ onNavigate, moduleSlug, onModuleChange, portalSlug, 
      closes when the pointer leaves); the pill pins it open, and the pinned nav carries a pill to close it
      again. The pin is remembered per form (`navPinnedFor` holds that form's key), so opening another form's
      builder starts closed. */
-  const formKey = module === 'Request Form' && activeCard === 'Request Form' ? 'Request Form'
+  /* The workflow builder takes the whole page too, but keeps the same closed nav strip so the admin menu is
+     one hover away (Zeni, 22 Dec 2026 — dev has a » handle there). */
+  const wfEditor = module === 'Workflow' && !!workflowId;
+  const formKey = wfEditor ? 'Workflow' : module === 'Request Form' && activeCard === 'Request Form' ? 'Request Form'
     : module === 'Form Studio' && activeCard ? activeCard : null;
   const navClosed = !!formKey && navPinnedFor !== formKey;
   const peekOpen = () => { window.clearTimeout(peekTimer.current); setNavPeek(true); };
@@ -195,7 +201,7 @@ export function AdminPage({ onNavigate, moduleSlug, onModuleChange, portalSlug, 
           second navigation has nowhere to be. */}
       <Header selectedCount={0} />
       <div className="relative flex min-h-0 flex-1 overflow-hidden">
-        {!builderOpen && (navClosed ? (
+        {(!builderOpen || wfEditor) && (navClosed ? (
           <div data-admin-nav="closed" className={'absolute inset-y-0 left-0 z-40 ' + (navPeek ? 'w-[268px]' : 'w-2')} onMouseEnter={peekOpen} onMouseLeave={peekClose}>
             {navPeek && <div className="absolute inset-y-0 left-0 z-40 shadow-[4px_0_24px_rgba(15,23,42,0.14)]">{sidebarEl}</div>}
             <button type="button" aria-label="Keep the settings menu open" title="Keep the settings menu open" onClick={() => { setNavPinnedFor(formKey); setNavPeek(false); }}
@@ -247,6 +253,10 @@ export function AdminPage({ onNavigate, moduleSlug, onModuleChange, portalSlug, 
           ) : module === 'Lifecycle Sync' ? (
             <div className="min-h-0 flex-1 overflow-y-auto bg-[color:var(--page-background-color,#fff)]">
               <AdminLifecycleSyncModule />
+            </div>
+          ) : module === 'Workspaces' ? (
+            <div className="min-h-0 flex-1 overflow-y-auto bg-[color:var(--page-background-color,#fff)]">
+              <AdminWorkspacesModule />
             </div>
           ) : module === 'User Surveys' ? (
             <div className="min-h-0 flex-1 overflow-y-auto bg-[color:var(--page-background-color,#fff)]">

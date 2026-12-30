@@ -1,0 +1,387 @@
+{
+ "intro": "Three things for you to look at. Each item shows the place, a picture in Light and Dark, and one question. Nothing here has been changed in the product yet. Cards are not in this list: they stay exactly as they are on localhost (they differ by theme, as decided) and are recorded as approved. Dev variable names are left for later, as you asked.",
+ "sections": [
+  {
+   "title": "1 · Light field states, for approval",
+   "lead": "Dark field states are already approved. This is the Light set, as it shows on the Field states page today (#/field-states).",
+   "items": [
+    {
+     "n": "1.1",
+     "title": "Light field states, every state",
+     "state": "open",
+     "stateLabel": "Approve?",
+     "where": "Field states page (#/field-states), and every create page, side panel and form that uses these fields.",
+     "what": "Line, hover, focus ring, placeholder, disabled, error, warning and success, in Light.",
+     "imgs": [
+      {
+       "from": "C:/Users/Zeni Chakalasiya/AppData/Local/Temp/claude/s/906640611328/scratchpad/blue/fs/fs-light.png",
+       "f": "fs-light.png",
+       "label": "Light · all states"
+      },
+      {
+       "from": "C:/Users/Zeni Chakalasiya/AppData/Local/Temp/claude/s/906640611328/scratchpad/blue/fs/fs-dark.png",
+       "f": "fs-dark.png",
+       "label": "Dark · already approved, for comparison"
+      }
+     ],
+     "facts": [
+      [
+       "Field line (rest)",
+       "slate-300",
+       "#cbd5e1"
+      ],
+      [
+       "Hover line",
+       "slate-400",
+       "#94a3b8"
+      ],
+      [
+       "Focus line",
+       "slate-500",
+       "#64748b"
+      ],
+      [
+       "Focus ring (3px)",
+       "slate-200",
+       "#e2e8f0"
+      ],
+      [
+       "Placeholder",
+       "slate-400",
+       "#94a3b8"
+      ],
+      [
+       "Disabled",
+       "slate-50 fill · slate-400 text",
+       "#f8fafc · #94a3b8"
+      ],
+      [
+       "Error",
+       "red-500 line · red-600 message",
+       "#fb2c36 · #e7000b"
+      ],
+      [
+       "Warning",
+       "amber-500 line · amber-700 message",
+       "#fe9a00 · #bb4d00"
+      ],
+      [
+       "Success",
+       "emerald-500 line · emerald-700 message",
+       "#00bc7d · #007a55"
+      ]
+     ],
+     "ask": "Approve the Light field states as shown?"
+    },
+    {
+     "n": "1.2",
+     "title": "Two different resting lines in Light",
+     "state": "open",
+     "stateLabel": "Pick one",
+     "where": "Create pages draw the field line in slate-300. Some other fields (the \"Try it — the real fields\" row on the Field states page, and a few panels) still draw slate-200 with no fill.",
+     "what": "The same field, two line colours. Approving 1.1 makes slate-300 the rule.",
+     "facts": [
+      [
+       "Create page fields",
+       "slate-300",
+       "#cbd5e1"
+      ],
+      [
+       "Some other fields",
+       "slate-200",
+       "#e2e8f0"
+      ]
+     ],
+     "ask": "Move every Light field to slate-300 (the create page line)?"
+    }
+   ]
+  },
+  {
+   "title": "2 · Old blue still showing",
+   "lead": "I scanned every listing, detail page (all tabs), create page, dashboard and admin page in Theme Final, Light and Dark, for the old blue (#3d8bd0 and its tints). Almost everything is clean. What is left is below. The Support Portal preview is left out on purpose (it is the customer's own design).",
+   "items": [
+    {
+     "n": "2.1",
+     "title": "Selected KPI card: faint blue glow",
+     "state": "open",
+     "stateLabel": "Your call",
+     "where": "Every KPI card when it is selected (clicked to filter). Seen on My Approvals, the Vulnerability endpoint page, and every listing KPI row. Code: TicketStatsRow and AssetStatsRow.",
+     "what": "The approved card is unchanged. Only its soft shadow is tinted with the old blue.",
+     "imgs": [
+      {
+       "from": "C:/Users/Zeni Chakalasiya/AppData/Local/Temp/claude/s/906640611328/scratchpad/blue/img/my-approvals-light-0-main.jpg",
+       "f": "my-approvals-light-0-main.jpg",
+       "label": "My approvals listing · Light"
+      },
+      {
+       "from": "C:/Users/Zeni Chakalasiya/AppData/Local/Temp/claude/s/906640611328/scratchpad/blue/img/my-approvals-dark-0-main.jpg",
+       "f": "my-approvals-dark-0-main.jpg",
+       "label": "My approvals listing · Dark"
+      },
+      {
+       "from": "C:/Users/Zeni Chakalasiya/AppData/Local/Temp/claude/s/906640611328/scratchpad/blue/img/vm-endpoints-detail-light-0-Vulnerabilities6138.jpg",
+       "f": "vm-endpoints-detail-light-0-Vulnerabilities6138.jpg",
+       "label": "Vulnerability endpoints detail › Vulnerabilities6,138 · Light"
+      },
+      {
+       "from": "C:/Users/Zeni Chakalasiya/AppData/Local/Temp/claude/s/906640611328/scratchpad/blue/img/vm-endpoints-detail-dark-0-Vulnerabilities6138.jpg",
+       "f": "vm-endpoints-detail-dark-0-Vulnerabilities6138.jpg",
+       "label": "Vulnerability endpoints detail › Vulnerabilities6,138 · Dark"
+      }
+     ],
+     "ask": "Make the selected card's shadow neutral (no blue), keeping everything else as approved?"
+    },
+    {
+     "n": "2.2",
+     "title": "Superseded map: centre card glow",
+     "state": "open",
+     "stateLabel": "Your call",
+     "where": "Superseded tab on the Patch page, Vulnerabilities (current) page and Remediation (New) page. Code: PatchSupersededTab.",
+     "what": "The highlighted centre patch card has an old-blue glow around it.",
+     "imgs": [
+      {
+       "from": "C:/Users/Zeni Chakalasiya/AppData/Local/Temp/claude/s/906640611328/scratchpad/blue/img/patches-detail-light-0-Superseded.jpg",
+       "f": "patches-detail-light-0-Superseded.jpg",
+       "label": "Patches detail › Superseded · Light"
+      },
+      {
+       "from": "C:/Users/Zeni Chakalasiya/AppData/Local/Temp/claude/s/906640611328/scratchpad/blue/img/patches-detail-dark-0-Superseded.jpg",
+       "f": "patches-detail-dark-0-Superseded.jpg",
+       "label": "Patches detail › Superseded · Dark"
+      },
+      {
+       "from": "C:/Users/Zeni Chakalasiya/AppData/Local/Temp/claude/s/906640611328/scratchpad/blue/img/vulnerabilities-detail-light-0-Superseded.jpg",
+       "f": "vulnerabilities-detail-light-0-Superseded.jpg",
+       "label": "Vulnerabilities (current) detail › Superseded · Light"
+      },
+      {
+       "from": "C:/Users/Zeni Chakalasiya/AppData/Local/Temp/claude/s/906640611328/scratchpad/blue/img/vulnerabilities-detail-dark-0-Superseded.jpg",
+       "f": "vulnerabilities-detail-dark-0-Superseded.jpg",
+       "label": "Vulnerabilities (current) detail › Superseded · Dark"
+      }
+     ],
+     "ask": "Make the glow neutral, like other raised cards?"
+    },
+    {
+     "n": "2.3",
+     "title": "First-visit tour: blue ring",
+     "state": "open",
+     "stateLabel": "Your call",
+     "where": "Request detail page, the first time it opens (the 4-step tour). Code: TicketDetailsOnboarding.",
+     "what": "The ring around the area the tour is pointing at is the old blue, with a blue glow.",
+     "imgs": [
+      {
+       "from": "C:/Users/Zeni Chakalasiya/AppData/Local/Temp/claude/s/906640611328/scratchpad/blue/cap/tour-light.png",
+       "f": "tour-light.png",
+       "label": "Request detail · tour · Light"
+      },
+      {
+       "from": "C:/Users/Zeni Chakalasiya/AppData/Local/Temp/claude/s/906640611328/scratchpad/blue/cap/tour-dark.png",
+       "f": "tour-dark.png",
+       "label": "Request detail · tour · Dark"
+      }
+     ],
+     "ask": "Change the tour ring to the main colour (dark in Light, light in Dark)?"
+    },
+    {
+     "n": "2.4",
+     "title": "Form rule guide video: pale blue tile",
+     "state": "open",
+     "stateLabel": "Your call",
+     "where": "Admin › Request Form Rules › rule editor › Watch video.",
+     "what": "One icon tile in the video picture is pale old blue (#ebf5ff).",
+     "imgs": [
+      {
+       "from": "C:/Users/Zeni Chakalasiya/AppData/Local/Temp/claude/s/906640611328/scratchpad/blue/img/x-guide-light-0-Guidevideo.jpg",
+       "f": "x-guide-light-0-Guidevideo.jpg",
+       "label": "Guide video · Light"
+      },
+      {
+       "from": "C:/Users/Zeni Chakalasiya/AppData/Local/Temp/claude/s/906640611328/scratchpad/blue/img/x-guide-dark-0-Guidevideo.jpg",
+       "f": "x-guide-dark-0-Guidevideo.jpg",
+       "label": "Guide video · Dark"
+      }
+     ],
+     "ask": "Fix it, or leave the guide video for later?"
+    },
+    {
+     "n": "2.5",
+     "title": "Support Portal editor: theme swatches and template pictures",
+     "state": "kept",
+     "stateLabel": "Likely keep",
+     "where": "Admin › Support Portal › editor › Theme panel (Primary, Primary alt swatches) and Templates panel thumbnails.",
+     "what": "These show the PORTAL's own colours (Clarity theme), not the product's. They are content, like the portal preview.",
+     "imgs": [
+      {
+       "from": "C:/Users/Zeni Chakalasiya/AppData/Local/Temp/claude/s/906640611328/scratchpad/blue/img/x-portal-editor-light-0-Theme.jpg",
+       "f": "x-portal-editor-light-0-Theme.jpg",
+       "label": "Portal editor · Theme · Light"
+      },
+      {
+       "from": "C:/Users/Zeni Chakalasiya/AppData/Local/Temp/claude/s/906640611328/scratchpad/blue/img/x-portal-editor-dark-0-Theme.jpg",
+       "f": "x-portal-editor-dark-0-Theme.jpg",
+       "label": "Portal editor · Theme · Dark"
+      },
+      {
+       "from": "C:/Users/Zeni Chakalasiya/AppData/Local/Temp/claude/s/906640611328/scratchpad/blue/img/x-portal-editor-light-0-Templates.jpg",
+       "f": "x-portal-editor-light-0-Templates.jpg",
+       "label": "Portal editor · Templates · Light"
+      },
+      {
+       "from": "C:/Users/Zeni Chakalasiya/AppData/Local/Temp/claude/s/906640611328/scratchpad/blue/img/x-portal-editor-dark-0-Templates.jpg",
+       "f": "x-portal-editor-dark-0-Templates.jpg",
+       "label": "Portal editor · Templates · Dark"
+      }
+     ],
+     "ask": "Keep as they are (they are the portal's colours)?"
+    },
+    {
+     "n": "2.6",
+     "title": "Only in a moment, no picture",
+     "state": "open",
+     "stateLabel": "Your call",
+     "where": "These show only while something happens, so the scan cannot photograph them.",
+     "what": "All use the old blue as a fixed colour.",
+     "facts": [
+      [
+       "AI summary loading shimmer",
+       "Request, Problem, Change, Release detail",
+       "AISummary, TicketPropertiesPanel"
+      ],
+      [
+       "Drag a task over another task",
+       "Tasks tab",
+       "TasksTabContent"
+      ],
+      [
+       "Drag a column header",
+       "Every listing grid",
+       "TicketTable"
+      ],
+      [
+       "Dependency card selected / hover",
+       "Project › Planning › dependencies",
+       "PlanDependencies"
+      ],
+      [
+       "Slider knob glow",
+       "Relationship map › Settings",
+       "RelSliderRow"
+      ],
+      [
+       "Gantt bar for an Open item",
+       "Project › Planning › Gantt",
+       "ProjectGanttView"
+      ],
+      [
+       "Workflow builder canvas",
+       "Admin › Workflow (V1 builder)",
+       "Not themed by design"
+      ]
+     ],
+     "ask": "Move all of these to the main colour (or neutral for glows), except the Workflow canvas?"
+    }
+   ]
+  },
+  {
+   "title": "3 · Small items to fix",
+   "items": [
+    {
+     "n": "3.1",
+     "title": "Dark: chosen pill text is zinc-100",
+     "state": "open",
+     "stateLabel": "Your call",
+     "where": "Every pill switch in Dark (view pills, tab tracks, theme toggles).",
+     "what": "The chosen pill's text is zinc-100. Our rule is that Dark text starts at zinc-200. The other pills are zinc-400.",
+     "imgs": [
+      {
+       "from": "C:/Users/Zeni Chakalasiya/AppData/Local/Temp/claude/s/906640611328/scratchpad/blue/small/pill-dark.png",
+       "f": "pill-dark.png",
+       "label": "Pill switch · Dark"
+      },
+      {
+       "from": "C:/Users/Zeni Chakalasiya/AppData/Local/Temp/claude/s/906640611328/scratchpad/blue/small/pill-light.png",
+       "f": "pill-light.png",
+       "label": "Pill switch · Light (chosen slate-800 on white)"
+      }
+     ],
+     "facts": [
+      [
+       "Chosen pill text, Dark",
+       "zinc-100 today",
+       "zinc-200 by the rule"
+      ],
+      [
+       "Chosen pill fill, Dark",
+       "zinc-700",
+       "unchanged"
+      ]
+     ],
+     "ask": "Change the chosen pill text in Dark to zinc-200?"
+    },
+    {
+     "n": "3.2",
+     "title": "OS tiles are all the same grey",
+     "state": "open",
+     "stateLabel": "Your call",
+     "where": "Patch › Endpoint tab cards, Endpoints listing, Vulnerability endpoint cards.",
+     "what": "Windows, Linux and macOS tiles share one neutral look. Light: slate-100 tile, slate-800 glyph. Dark: zinc-900 tile, zinc-400 glyph.",
+     "imgs": [
+      {
+       "from": "C:/Users/Zeni Chakalasiya/AppData/Local/Temp/claude/s/906640611328/scratchpad/blue/small/os-windows-light.png",
+       "f": "os-windows-light.png",
+       "label": "windows · Light"
+      },
+      {
+       "from": "C:/Users/Zeni Chakalasiya/AppData/Local/Temp/claude/s/906640611328/scratchpad/blue/small/os-windows-dark.png",
+       "f": "os-windows-dark.png",
+       "label": "windows · Dark"
+      },
+      {
+       "from": "C:/Users/Zeni Chakalasiya/AppData/Local/Temp/claude/s/906640611328/scratchpad/blue/small/os-linux-light.png",
+       "f": "os-linux-light.png",
+       "label": "linux · Light"
+      },
+      {
+       "from": "C:/Users/Zeni Chakalasiya/AppData/Local/Temp/claude/s/906640611328/scratchpad/blue/small/os-linux-dark.png",
+       "f": "os-linux-dark.png",
+       "label": "linux · Dark"
+      },
+      {
+       "from": "C:/Users/Zeni Chakalasiya/AppData/Local/Temp/claude/s/906640611328/scratchpad/blue/small/os-mac-light.png",
+       "f": "os-mac-light.png",
+       "label": "mac · Light"
+      },
+      {
+       "from": "C:/Users/Zeni Chakalasiya/AppData/Local/Temp/claude/s/906640611328/scratchpad/blue/small/os-mac-dark.png",
+       "f": "os-mac-dark.png",
+       "label": "mac · Dark"
+      }
+     ],
+     "ask": "Keep them neutral (my suggestion), or give each OS its own colour?"
+    },
+    {
+     "n": "3.3",
+     "title": "Light: Similar rules card has no hover",
+     "state": "open",
+     "stateLabel": "Your call",
+     "where": "Admin › Request Form Rules › rule editor › Similar rules card (right panel).",
+     "what": "In Light the card looks the same at rest and on hover (yellow-50 fill, yellow-200 line). Dark has a hover.",
+     "imgs": [
+      {
+       "from": "C:/Users/Zeni Chakalasiya/AppData/Local/Temp/claude/s/906640611328/scratchpad/blue/small/sim-light-rest.png",
+       "f": "sim-light-rest.png",
+       "label": "Light · rest"
+      },
+      {
+       "from": "C:/Users/Zeni Chakalasiya/AppData/Local/Temp/claude/s/906640611328/scratchpad/blue/small/sim-light-hover.png",
+       "f": "sim-light-hover.png",
+       "label": "Light · hover (no change)"
+      }
+     ],
+     "ask": "Add a hover in Light: yellow-100 fill?"
+    }
+   ]
+  }
+ ]
+}

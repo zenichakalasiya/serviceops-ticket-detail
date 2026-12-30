@@ -2,6 +2,7 @@ import { ApprovalPill } from './ApprovalPill';
 import { useEffect, useMemo, useState } from 'react';
 import { ChevronLeft, CirclePlus, Trash2, X, Search, Check } from 'lucide-react';
 import { toast } from 'sonner';
+import { SeverityCell } from './columnLooks';
 import { DEPLOYED_PATCHES } from './PatchDeploymentPatchesTab';
 import type { DeployedPatch } from './PatchDeploymentPatchesTab';
 import { INITIAL_COMPUTERS, REMOTE_OFFICES } from './PatchComputersTab';
@@ -192,8 +193,6 @@ export function PickerDrawer<T extends { id: string }>({ isOpen, title, subtitle
   );
 }
 
-const severityDot = (s: DeployedPatch['severity']) =>
-  s === 'Critical' ? 'var(--red-60,#EF4444)' : s === 'Important' ? 'var(--yellow-60,#F59E0B)' : s === 'Moderate' ? 'var(--yellow-60,#EAB308)' : '#111827';
 
 interface CreatePatchDeploymentProps {
   onCancel: () => void;
@@ -369,9 +368,8 @@ export function CreatePatchDeployment({ onCancel, onCreate }: CreatePatchDeploym
                         <td className="px-4 py-3 text-[12px] text-[color:var(--detail-text,#364658)]"><span className="block max-w-[280px] truncate" title={p.name}>{p.name}</span></td>
                         <td className="whitespace-nowrap px-4 py-3 text-[12px] text-[color:var(--detail-text,#364658)]">{p.category}</td>
                         <td className="whitespace-nowrap px-4 py-3 text-[12px]">
-                          <span className="inline-flex items-center gap-1.5 text-[color:var(--detail-text,#364658)]">
-                            <span className="size-2 flex-shrink-0 rounded-full" style={{ backgroundColor: severityDot(p.severity) }} />{p.severity}
-                          </span>
+                          {/* One severity look (SeverityCell), Zeni 22 Dec 2026 */}
+                          <span className="inline-flex"><SeverityCell label={p.severity} /></span>
                         </td>
                         <td className="whitespace-nowrap px-4 py-3 text-[12px]">
                           <ApprovalPill value={p.approvalStatus} />
@@ -498,7 +496,7 @@ export function CreatePatchDeployment({ onCancel, onCreate }: CreatePatchDeploym
         columns={[
           { header: 'ID', cell: (p) => <span className="rounded bg-[color:var(--detail-segment-active-bg,#EEF2F6)] px-2 py-0.5 text-[12px] font-semibold text-[color:var(--detail-text,#364658)]">{p.id}</span> },
           { header: 'Name', cell: (p) => <span className="block max-w-[380px] truncate" title={p.name}>{p.name}</span> },
-          { header: 'Severity', cell: (p) => <span className="inline-flex items-center gap-1.5"><span className="size-2 rounded-full" style={{ backgroundColor: severityDot(p.severity) }} />{p.severity}</span> },
+          { header: 'Severity', cell: (p) => <span className="inline-flex">{/* One severity look (SeverityCell), Zeni 22 Dec 2026 */}<SeverityCell label={p.severity} /></span> },
           { header: 'KB Number', cell: (p) => p.kbNumber },
         ]}
         onClose={() => setPicker(null)}

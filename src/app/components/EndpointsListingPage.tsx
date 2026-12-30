@@ -20,7 +20,7 @@ import type { StatCard } from './AssetStatsRow';
 import type { Ticket } from './TicketListPage';
 
 const HEALTH_COLOR: Record<string, string> = {
-  Healthy: 'var(--green-50,#22C55E)', Warning: 'var(--yellow-60,#F59E0B)', Critical: 'var(--red-60,#DC2626)', 'Not reported': '#94A3B8',
+  Healthy: 'var(--green-50,#22C55E)', Warning: 'var(--yellow-60,#F59E0B)', Critical: 'var(--lvl-4,var(--red-60,#DC2626))', 'Not reported': '#94A3B8',
 };
 
 /* The OS family rather than the full build string — "Microsoft Windows 11 Pro" and

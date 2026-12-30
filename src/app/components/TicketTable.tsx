@@ -1,5 +1,6 @@
 import { PrioBars } from './vm/PrioBars';
-import { ImpactScope, PriorityBars, SeverityShield, StatusPill, UrgencyWord } from './columnLooks';
+import { ImpactScope, PriorityBars, RiskLook, SeverityShield, StatusPill, UrgencyWord } from './columnLooks';
+import { RELEASE_TYPE_OPTIONS, CHANGE_TYPE_OPTIONS } from './columnLooks';
 import { CveIdsCell } from './vm/CveIdsCell';
 import { Fragment, cloneElement, isValidElement, useEffect, useLayoutEffect, useRef, useState, type ReactElement } from 'react';
 import { createPortal } from 'react-dom';
@@ -515,7 +516,7 @@ function MultiUserSelect({
 }
 
 const STATUS_OPTIONS: CellOption[] = [
-  { label: 'Open', color: 'var(--blue-40,#3D8BD0)' },
+  { label: 'Open', color: 'var(--status-open,var(--blue-40,#3D8BD0))' },
   { label: 'In Progress', color: 'var(--blue-40,#3D8BD0)' },
   { label: 'Pending', color: 'var(--orange-50,#fb923c)' },
   { label: 'Completed', color: 'var(--green-50,#22c55e)' },
@@ -523,15 +524,10 @@ const STATUS_OPTIONS: CellOption[] = [
   { label: 'Cancelled', color: 'var(--red-60,#ef4444)' },
 ];
 const PRIORITY_OPTIONS: CellOption[] = [
-  { label: 'Low', color: 'var(--green-50,#22c55e)' },
-  { label: 'Medium', color: 'var(--orange-50,#fb923c)' },
-  { label: 'High', color: 'var(--red-60,#ef4444)' },
-  { label: 'Urgent', color: 'var(--red-60,#dc2626)' },
-];
-const CHANGE_TYPE_OPTIONS: CellOption[] = [
-  { label: 'Normal', color: 'var(--detail-accent,#3D8BD0)' },
-  { label: 'Standard', color: 'var(--green-50,#22c55e)' },
-  { label: 'Emergency', color: 'var(--red-60,#ef4444)' },
+  { label: 'Low', color: 'var(--lvl-1,var(--green-50,#22c55e))' },
+  { label: 'Medium', color: 'var(--lvl-2,var(--orange-50,#fb923c))' },
+  { label: 'High', color: 'var(--lvl-3,var(--red-60,#ef4444))' },
+  { label: 'Urgent', color: 'var(--lvl-4,var(--red-60,#dc2626))' },
 ];
 /* The DETAIL page's own status catalog (In Stock … Expired) — one list, both surfaces. */
 const ASSET_STATUS_OPTIONS: CellOption[] = ASSET_STATUS_CATALOG;
@@ -693,12 +689,12 @@ export const TEXT_CHIP = 'inline-flex max-w-full items-center rounded bg-[color:
    as Status and Priority do everywhere else — a column of tinted pills shouted louder than
    the row it described, and a listing should have one visual grammar for "graded value". */
 const SEVERITY_DOT: Record<string, string> = {
-  Critical: 'var(--red-60,#DC2626)',
-  High: 'var(--red-60,#EF4444)',
-  Important: 'var(--orange-65,#F97316)',
-  Medium: 'var(--yellow-60,#F59E0B)',
-  Moderate: 'var(--yellow-60,#F59E0B)',
-  Low: 'var(--green-50,#22C55E)',
+  Critical: 'var(--lvl-4,var(--red-60,#DC2626))',
+  High: 'var(--lvl-3,var(--red-60,#EF4444))',
+  Important: 'var(--lvl-3,var(--orange-65,#F97316))',
+  Medium: 'var(--lvl-2,var(--yellow-60,#F59E0B))',
+  Moderate: 'var(--lvl-2,var(--yellow-60,#F59E0B))',
+  Low: 'var(--lvl-1,var(--green-50,#22C55E))',
   Unspecified: '#94A3B8',
 };
 /* x_ columns whose row value is a real Date rather than a formatted string — so the grid
@@ -724,7 +720,8 @@ const fmtDayOnly = fmtGridDate;
 /* The chip itself — one class for every figure in the grid (counts AND money), so the
    treatment cannot drift between columns. Exported because the Knowledge landing paints
    its own table and must use the SAME chip, not a copy of it. */
-export const COUNT_CHIP ='inline-flex min-w-[46px] cursor-default items-center justify-center rounded bg-[color:var(--detail-segment-active-bg,#F1F5F9)] px-2 py-0.5 text-[12px] font-medium tabular-nums text-[color:var(--detail-text,#364658)]';
+/* A count is a PLAIN number, no grey tile behind it (Zeni, 9 Dec 2026). The name is kept so every call site follows. */
+export const COUNT_CHIP = 'inline-block cursor-default text-[12px] tabular-nums text-[color:var(--detail-text-secondary,#4A5568)]';
 
 /* Money columns. What a contract COSTS is the number the portfolio is judged on, so it is
    given the treatment money gets in every grid that takes it seriously: right-aligned so
@@ -783,20 +780,15 @@ const MODULE_EDITABLE_COLS: Partial<Record<string, string[]>> = {
   license: ['x_licenseType'],
   contract: ['x_contractType'],
 };
-const RELEASE_TYPE_OPTIONS: CellOption[] = [
-  { label: 'Minor', color: '#94A3B8' },
-  { label: 'Major', color: 'var(--orange-50,#fb923c)' },
-  { label: 'Standard', color: 'var(--red-60,#ef4444)' },
-  { label: 'Significant', color: 'var(--lime-50,#84CC16)' },
-];
 /* One risk palette serves both modules — Low green, Medium amber, High red. */
+/* Theme Final: risk takes the level colours, like priority and urgency (Zeni, 18 Dec 2026): Low green, Medium yellow, High orange. */
 const CHANGE_RISK_OPTIONS: CellOption[] = [
-  { label: 'Low', color: 'var(--green-50,#22c55e)' },
-  { label: 'Medium', color: 'var(--orange-50,#fb923c)' },
-  { label: 'High', color: 'var(--red-60,#ef4444)' },
+  { label: 'Low', color: 'var(--lvl-1,var(--green-50,#22c55e))' },
+  { label: 'Medium', color: 'var(--lvl-2,var(--orange-50,#fb923c))' },
+  { label: 'High', color: 'var(--lvl-3,var(--red-60,#ef4444))' },
 ];
 const IMPACT_OPTIONS: CellOption[] = [
-  { label: 'Low', color: 'var(--green-50,#22c55e)' },
+  { label: 'Low', color: 'var(--lvl-1,var(--green-50,#22c55e))' },
   { label: 'On Users', color: 'var(--orange-50,#fb923c)' },
   { label: 'On Department', color: 'var(--red-60,#ef4444)' },
   { label: 'On Business', color: 'var(--red-60,#dc2626)' },
@@ -1515,7 +1507,7 @@ const SLA_TONE: Record<SlaTone, { bg: string; fg: string; flip?: boolean }> = {
   breached: { bg: 'var(--detail-tag-danger-bg,#FFEBEE)', fg: 'var(--detail-tag-danger-text,#E74C3C)', flip: true },
   due: { bg: 'var(--detail-tag-warning-bg,#FFF3E0)', fg: 'var(--detail-tag-warning-text,#F39C12)' },
   ok: { bg: 'var(--detail-tag-success-bg,#E8F5E9)', fg: 'var(--detail-tag-success-text,#27AE60)' },
-  done: { bg: 'var(--detail-segment-active-bg,#F1F5F9)', fg: 'var(--detail-text-muted,#64748B)' },
+  done: { bg: 'var(--detail-segment-active-bg,#F1F5F9)', fg: 'var(--sla-met-text,var(--detail-text-muted,#64748B))' },
 };
 /** The grid's SLA pill (flipped hourglass when breached) — also used by the Kanban cards. */
 export function DueByPill({
@@ -1532,7 +1524,7 @@ export function DueByPill({
 }) {
   const t = SLA_TONE[tone];
   return (
-    <span className={`inline-flex items-center gap-1.5 rounded px-2 py-0.5 ${className}`} style={{ backgroundColor: t.bg }}>
+    <span data-sla-pill="" className={`inline-flex items-center gap-1.5 rounded px-2 py-0.5 ${className}`} style={{ backgroundColor: t.bg }}>
       <svg
         xmlns="http://www.w3.org/2000/svg"
         width={compact ? 8 : 10}
@@ -1826,7 +1818,7 @@ export function TicketTable({
     return () => el.removeEventListener('scroll', onScroll);
   }, []);
   // Shared frozen-edge shadow pieces.
-  const EDGE_HAIR = 'inset -1px 0 0 #E5E7EB';
+  const EDGE_HAIR = 'inset -1px 0 0 var(--dual-neutral-30-140,#E5E7EB)';
   const EDGE_SHADE = '10px 0 16px -6px rgba(16,24,40,0.22)';
   const frozenEdgeShadow = hScrolled ? EDGE_HAIR + ', ' + EDGE_SHADE : EDGE_HAIR;
   // "Jump to group": the pinned footer dispatches a group key — expand it if
@@ -2486,9 +2478,9 @@ export function TicketTable({
         { key: 'assignee', label: 'Assigned to', flex: true, w: 170 },
         { key: 'dueStatus', label: 'SLA Status', w: 142 },
         { key: 'status', label: 'Status', w: 152 },
-        { key: 'priority', label: 'Priority', w: 132 },
-        { key: 'changeType', label: `${Mod} Type`, w: 150 },
         { key: 'changeRisk', label: `${Mod} Risk`, w: 140 },
+        { key: 'changeType', label: `${Mod} Type`, w: 150 },
+        { key: 'priority', label: 'Priority', w: 132 },
         { key: 'created', label: 'Created Date', flex: true, w: 190 },
       ]
     : [
@@ -2572,7 +2564,7 @@ export function TicketTable({
   // The stored value is the ordered VISIBLE set — removing a column persists too.
   /* A listing whose DEFAULT columns changed bumps its key here, or a browser holding the old saved
      set never shows the new columns (Compliance Policy, 15 Nov 2026: Enable + Compliance Result). */
-  const COL_KEY_VERSION: Record<string, string> = { 'bom-ai': 'V3', 'bom-soft': 'V2', 'bom-vuln': 'V2', 'bom-app': 'V2', 'compliance-policy': 'V6', 'cviz-rule': 'V4', 'cviz-resource': 'V4', 'vm-endpoint': 'V4', 'vm-cve': 'V9', 'vm-fix': 'V6', 'vm-fix2': 'V1', 'vm-manual': 'V2', gallery: 'V5' };
+  const COL_KEY_VERSION: Record<string, string> = { 'bom-ai': 'V3', 'bom-soft': 'V2', 'bom-vuln': 'V2', 'bom-app': 'V2', 'compliance-policy': 'V6', 'cviz-rule': 'V4', 'cviz-resource': 'V4', 'vm-endpoint': 'V4', 'vm-cve': 'V9', 'vm-fix': 'V6', 'vm-fix2': 'V1', 'vm-manual': 'V2', gallery: 'V5', change: 'V3', release: 'V3' };
   const COL_ORDER_KEY = moduleCols ? `${moduleCols}ListColumns${COL_KEY_VERSION[moduleCols] ?? 'V2'}` : 'ticketListColumnsV2';
   const [colOrder, setColOrder] = useState<string[]>(() => {
     try {
@@ -3045,7 +3037,7 @@ export function TicketTable({
               <TooltipTrigger asChild>
                 <button
                   onClick={(e) => { e.stopPropagation(); onRowAction?.(ticket, 'open-reference'); }}
-                  className="inline-block max-w-full truncate whitespace-nowrap rounded bg-[color:var(--detail-pill-bg,#e8f4fd)] px-2 py-0.5 text-[12px] font-semibold text-[color:var(--detail-accent,#3D8BD0)] transition-colors hover:bg-[color:var(--neutral-lighter,#d0e8f9)]"
+                  className="inline-block max-w-full truncate whitespace-nowrap tf-idpill rounded bg-[color:var(--detail-pill-bg,#e8f4fd)] px-2 py-0.5 text-[12px] font-semibold text-[color:var(--id-pill-text,var(--detail-accent,#3D8BD0))] transition-colors hover:bg-[color:var(--neutral-lighter,#d0e8f9)]"
                 >
                   {ref}
                 </button>
@@ -3157,8 +3149,8 @@ export function TicketTable({
       return (
         <td className="overflow-hidden px-4 py-3 whitespace-nowrap">
           <span className="flex min-w-0 items-center gap-2">
-            {busy ? <Loader2 size={12} className="flex-shrink-0 animate-spin text-[color:var(--detail-accent,#3D8BD0)]" /> : <span className="size-2 flex-shrink-0 rounded-full" style={{ backgroundColor: dot }} />}
-            <span className="truncate text-[12px] text-[color:var(--detail-text-secondary,#4A5568)]">{ticket.status}</span>
+            {busy && <Loader2 size={12} className="flex-shrink-0 animate-spin text-[color:var(--detail-accent,#3D8BD0)]" />}
+            <StatusPill label={String(ticket.status)} color={dot} />
           </span>
         </td>
       );
@@ -3219,7 +3211,7 @@ export function TicketTable({
          Impacted Endpoints is THE clickable number, Exploit Status and Patch Availability are plain grey words. */
       if (key === 'x_bomEps' && moduleCols === 'bom-vuln') return td(<NumLink n={Number(v)} title={`View the ${v} impacted endpoint${v === 1 ? '' : 's'}`} onClick={() => t.x_openEps?.()} />);
       if (key === 'x_bomExploit' || key === 'x_bomPatch') return td(<span className="text-[12px] text-[color:var(--detail-text-secondary,#64748B)]">{v}</span>);
-      if (key === 'x_bomStatus') return td(<StatusPill colorText label={v} color={BOM_STATUS_OPTIONS.find((o) => o.label === v)?.color ?? '#94A3B8'} />);
+      if (key === 'x_bomStatus') return td(<StatusPill label={v} color={BOM_STATUS_OPTIONS.find((o) => o.label === v)?.color ?? '#94A3B8'} />);
       if (key === 'x_bomVulns') return td(<CountTile n={v} />);
       /* Application CVEs: the count, with a small "N critical" tag when it has any (decision md 4.1). */
       /* Zeni, 26 Dec 2026: the coloured total only, no "N critical" tag. */
@@ -3242,7 +3234,7 @@ export function TicketTable({
       }
       if (key === 'x_bomCrit' || key === 'x_severity') return td(<SeverityShield label={v} color={BOM_SEVERITY_OPTIONS.find((o) => o.label === v)?.color ?? '#94A3B8'} />);
       if (key === 'x_bomFindings') return td(<span className="inline-flex items-center gap-2"><CountTile n={v} /><span className="text-[12px] text-[color:var(--detail-text-secondary,#4A5568)]">{t.x_bomWorst}</span></span>);
-      if (key === 'x_bomCvss') return td(<span className="text-[12px] font-semibold tabular-nums" style={{ color: v >= 9 ? 'var(--vm-p0,var(--sev-critical,#D92D20))' : v >= 7 ? 'var(--vm-p2,var(--sev-high,#EA580C))' : v >= 4 ? 'var(--vm-p3,var(--sev-medium,#CA8A04))' : 'var(--vm-p4,var(--sev-low,#16A34A))' }}>{Number(v).toFixed(1)}</span>);
+      if (key === 'x_bomCvss') return td(<span className="text-[12px] font-semibold tabular-nums" style={{ color: v >= 9 ? 'var(--vm-p0,var(--sev-critical,#D92D20))' : v >= 7 ? 'var(--vm-p1,var(--sev-high,#EA580C))' : v >= 4 ? 'var(--vm-p2,var(--sev-medium,#CA8A04))' : 'var(--vm-p3,var(--sev-low,#16A34A))' }}>{Number(v).toFixed(1)}</span>);
       if (key === 'x_bomPublished') return td(<span className="text-[12px] text-[color:var(--detail-text,#364658)]">{(v as Date).toLocaleDateString('en-US', { month: 'short', day: '2-digit', year: 'numeric' })}</span>);
       if (key === 'x_bomExploit' && v === 'Yes') return td(<span className="rounded-sm bg-[color:var(--detail-tag-danger-bg,#FEF3F2)] px-1.5 py-0.5 text-[12px] font-medium text-[color:var(--detail-tag-danger-text,#B42318)]">Yes</span>);
       /* Licence pill coloured by its risk group (Zeni, 23 Dec 2026). */
@@ -3254,12 +3246,12 @@ export function TicketTable({
     /* Compliance counts that open the record (Zeni, 18 Nov 2026): a link look on hover and an INSTANT
        tooltip; a click opens the record (the same handler as its ID), on the tab that lists
        them (audit → Endpoints, rule → Endpoints, endpoint → Compliance). */
-    if ((key === 'x_endpoints' && (moduleCols === 'compliance-policy' || moduleCols === 'cviz-rule')) || (key === 'x_policies' && moduleCols === 'cviz-resource')) {
     /* A '|'-joined list (a rule's OS names / benchmarks): the first value, the rest behind "+N". */
     if ((key === 'x_osNames' || key === 'x_benchmarks') && moduleCols === 'cviz-rule') {
       const items = String((ticket as any)[key] ?? '').split('|').filter(Boolean);
-      return <MoreCell items={items} max={key === 'x_osNames' ? 180 : 240} />;
+      return <td className="overflow-hidden px-4 py-3 whitespace-nowrap"><MoreCell items={items} max={key === 'x_osNames' ? 180 : 240} /></td>;
     }
+    if ((key === 'x_endpoints' && (moduleCols === 'compliance-policy' || moduleCols === 'cviz-rule')) || (key === 'x_policies' && moduleCols === 'cviz-resource')) {
       const n = Number((ticket as any)[key] ?? 0);
       const names = String((ticket as any).x_policyNames ?? '').split(', ').filter(Boolean);
       const tip = key === 'x_policies'
@@ -3293,11 +3285,11 @@ export function TicketTable({
         return <td className="px-4 py-3 whitespace-nowrap"><span className="text-[12px] text-[color:var(--input-placeholder-color,#B6C0CC)]">—</span></td>;
       }
       const pct = Math.max(0, Math.min(100, Number(raw)));
-      const color = pct >= 90 ? 'var(--green-50,#22C55E)' : pct >= 70 ? 'var(--yellow-60,#F59E0B)' : 'var(--red-60,#DC2626)';
+      const color = pct >= 90 ? 'var(--score-good, var(--green-50,#22C55E))' : pct >= 70 ? 'var(--score-mid, var(--yellow-60,#F59E0B))' : 'var(--score-low, var(--red-60,#DC2626))';
       return (
         <td className="overflow-hidden px-4 py-3 whitespace-nowrap">
           <span className="flex items-center gap-2">
-            <span className="h-1.5 w-full max-w-[88px] flex-shrink overflow-hidden rounded-full bg-[color:var(--detail-segment-active-bg,#EEF2F6)]">
+            <span className="h-1 w-full max-w-[88px] flex-shrink overflow-hidden rounded-full bg-[color:var(--detail-segment-active-bg,#EEF2F6)]">
               <span className="block h-full rounded-full" style={{ width: `${pct}%`, backgroundColor: color }} />
             </span>
             <span className="flex-shrink-0 text-[12px] font-medium tabular-nums text-[color:var(--detail-text,#364658)]">{pct}%</span>
@@ -3311,7 +3303,7 @@ export function TicketTable({
       return (
         <td className="overflow-hidden px-4 py-3 whitespace-nowrap">
           <span className="flex items-center gap-2">
-            <span className="h-1.5 w-full max-w-[104px] flex-shrink overflow-hidden rounded-full bg-[color:var(--detail-segment-active-bg,#EEF2F6)]">
+            <span className="h-1 w-full max-w-[104px] flex-shrink overflow-hidden rounded-full bg-[color:var(--detail-segment-active-bg,#EEF2F6)]">
               <span
                 className="block h-full rounded-full"
                 style={{ width: `${pct}%`, backgroundColor: done ? 'var(--green-50,#22C55E)' : 'var(--chart-blue,#3D8BD0)' }}
@@ -3523,9 +3515,10 @@ export function TicketTable({
             <TooltipTrigger asChild>
               <button
                 role="switch"
+                data-grid-switch=""
                 aria-checked={on}
                 onClick={() => onUpdateTicket?.(ticket.id, { x_enabled: on ? 'Disabled' : 'Enabled' } as Partial<Ticket>)}
-                className={`relative inline-flex h-5 w-9 flex-shrink-0 items-center rounded-full transition-colors ${on ? 'bg-[color:var(--green-50,#22C55E)]' : 'bg-[color:var(--border-color-hover,#CBD5E1)]'}`}
+                className={`relative inline-flex h-5 w-9 flex-shrink-0 items-center rounded-full transition-colors ${on ? 'bg-[color:var(--switch-on,var(--green-50,#22C55E))]' : 'bg-[color:var(--border-color-hover,#CBD5E1)]'}`}
               >
                 <span className={`inline-block size-4 rounded-full bg-[color:var(--page-background-color,#fff)] shadow transition-transform ${on ? 'translate-x-[18px]' : 'translate-x-0.5'}`} />
               </button>
@@ -3725,14 +3718,8 @@ export function TicketTable({
         <td className="overflow-hidden px-4 py-3 whitespace-nowrap">
           {v ? (
             (() => {
-              const sevColor = (String(moduleCols ?? '').startsWith('vm-') ? ({ Critical: '#D92D20', High: '#EA580C', Medium: '#EAB308', Low: '#16A34A' } as Record<string, string>)[v] : undefined) ?? SEVERITY_DOT[v] ?? 'var(--neutral-light,#94A3B8)';
-              /* Compliance keeps its dot (its graded columns are out of this change). */
-              if (/^(compliance|cviz)/.test(String(moduleCols ?? ''))) return (
-                <span className="flex min-w-0 items-center gap-2">
-                  <span className="size-2 flex-shrink-0 rounded-full" style={{ backgroundColor: sevColor }} />
-                  <span className="truncate text-[12px] text-[color:var(--detail-text-secondary,#4A5568)]">{v}</span>
-                </span>
-              );
+              const sevColor = (String(moduleCols ?? '').startsWith('vm-') ? ({ Critical: 'var(--vm-p0,var(--sev-critical,#D92D20))', High: 'var(--vm-p1,var(--sev-high,#EA580C))', Medium: 'var(--vm-p2,var(--sev-medium,#EAB308))', Low: 'var(--vm-p3,var(--sev-low,#16A34A))' } as Record<string, string>)[v] : undefined) ?? SEVERITY_DOT[v] ?? 'var(--neutral-light,#94A3B8)';
+              /* Compliance too (Zeni, 22 Dec 2026): ONE severity look everywhere — see SeverityCell in columnLooks. */
               return <SeverityShield label={v} color={sevColor} />;
             })()
           ) : (
@@ -3747,7 +3734,7 @@ export function TicketTable({
       const n = Number((ticket as any).x_cvss ?? 0);
       /* Vulnerability (New): the detail page's four tones — Critical red, High orange, Medium yellow, Low green. */
       const col = String(moduleCols ?? '').startsWith('vm-')
-        ? (n >= 9 ? '#D92D20' : n >= 7 ? '#EA580C' : n >= 4 ? '#CA8A04' : n > 0 ? '#16A34A' : '#94A3B8')
+        ? (n >= 9 ? 'var(--vm-p0,var(--sev-critical,#D92D20))' : n >= 7 ? 'var(--vm-p1,var(--sev-high,#EA580C))' : n >= 4 ? 'var(--vm-p2,var(--sev-medium,#CA8A04))' : n > 0 ? 'var(--vm-p3,var(--sev-low,#16A34A))' : '#94A3B8')
         : n >= 9 ? 'var(--detail-tag-danger-text,#B42318)' : n >= 7 ? 'var(--red-60,#DC2626)' : n >= 4 ? 'var(--orange-80,#B45309)' : n > 0 ? 'var(--green-70,#15803D)' : '#94A3B8';
       return (
         <td className="overflow-hidden px-4 py-3 whitespace-nowrap">
@@ -3953,7 +3940,7 @@ export function TicketTable({
       return (
         <td data-col="id" className="overflow-hidden px-4 py-3">
           <span
-            className="whitespace-nowrap inline-block rounded bg-[color:var(--detail-pill-bg,#e8f4fd)] px-2 py-0.5 text-[12px] font-semibold text-[color:var(--detail-accent,#3D8BD0)] cursor-pointer hover:bg-[color:var(--neutral-lighter,#d0e8f9)] transition-colors"
+            className="whitespace-nowrap inline-block tf-idpill rounded bg-[color:var(--detail-pill-bg,#e8f4fd)] px-2 py-0.5 text-[12px] font-semibold text-[color:var(--id-pill-text,var(--detail-accent,#3D8BD0))] cursor-pointer hover:bg-[color:var(--neutral-lighter,#d0e8f9)] transition-colors"
             onClick={(e) => { e.stopPropagation(); openTicket(ticket); }}
           >
             {(ticket as any).x_ruleCode}
@@ -4037,7 +4024,7 @@ export function TicketTable({
                   </Tooltip>
                 )}
                 <span
-                  className="whitespace-nowrap inline-block rounded bg-[color:var(--detail-pill-bg,#e8f4fd)] px-2 py-0.5 text-[12px] font-semibold text-[color:var(--detail-accent,#3D8BD0)] cursor-pointer hover:bg-[color:var(--neutral-lighter,#d0e8f9)] transition-colors"
+                  className="whitespace-nowrap inline-block tf-idpill rounded bg-[color:var(--detail-pill-bg,#e8f4fd)] px-2 py-0.5 text-[12px] font-semibold text-[color:var(--id-pill-text,var(--detail-accent,#3D8BD0))] cursor-pointer hover:bg-[color:var(--neutral-lighter,#d0e8f9)] transition-colors"
                   onMouseEnter={() => hoverPeekStart(ticket.id)}
                   onMouseLeave={hoverPeekEnd}
                   onClick={(e) => {
@@ -4368,7 +4355,7 @@ export function TicketTable({
                 <InlineSelect options={TYPE_OPTS} value={v ?? undefined} onPick={(label) => onUpdateTicket?.(ticket.id, { changeType: label } as Partial<Ticket>)}>
                   {v ? (
                     <span className="flex min-w-0 items-center gap-2">
-                      <span className="size-2 flex-shrink-0 rounded-full" style={{ backgroundColor: TYPE_OPTS.find((o) => o.label === v)?.color ?? 'var(--neutral-light,#94A3B8)' }} />
+                      <span className="tf-dot size-2 flex-shrink-0 rounded-full" style={{ backgroundColor: TYPE_OPTS.find((o) => o.label === v)?.color ?? 'var(--neutral-light,#94A3B8)' }} />
                       <span className="truncate text-[12px] text-[color:var(--detail-text-secondary,#4A5568)]">{v}</span>
                     </span>
                   ) : (
@@ -4384,10 +4371,7 @@ export function TicketTable({
               <td className="px-2 py-0 whitespace-nowrap">
                 <InlineSelect options={CHANGE_RISK_OPTIONS} value={v ?? undefined} onPick={(label) => onUpdateTicket?.(ticket.id, { changeRisk: label } as Partial<Ticket>)}>
                   {v ? (
-                    <span className="flex min-w-0 items-center gap-2">
-                      <span className="size-2 flex-shrink-0 rounded-full" style={{ backgroundColor: CHANGE_RISK_OPTIONS.find((o) => o.label === v)?.color ?? 'var(--neutral-light,#94A3B8)' }} />
-                      <span className="truncate text-[12px] text-[color:var(--detail-text-secondary,#4A5568)]">{v}</span>
-                    </span>
+                    <RiskLook label={v} color={CHANGE_RISK_OPTIONS.find((o) => o.label === v)?.color ?? 'var(--neutral-light,#94A3B8)'} />
                   ) : (
                     <span className="text-[12px] text-[color:var(--input-placeholder-color,#B6C2D1)]">---</span>
                   )}
@@ -4771,6 +4755,7 @@ export function TicketTable({
             <tr
               key={ticket.id}
               data-row-id={ticket.id}
+              data-row-on={kbFocus || picked ? '' : undefined}
               style={unreadColor ? ({ ['--row-tint' as string]: `color-mix(in srgb, ${unreadColor} 5%, transparent)` } as React.CSSProperties) : undefined}
               className={`group scroll-mt-11 scroll-mb-1 border-b border-[color:var(--detail-border-soft,#F1F5F9)] transition-colors ${kbFocus ? 'bg-[color:var(--grid-row-selected,#F5FAFF)] [outline:1px_solid_var(--detail-accent,#3D8BD0)] [outline-offset:-1px]' : picked ? 'bg-[color:var(--grid-row-selected,#f9fafb)]' : `${tinted ? 'bg-[var(--row-tint)]' : ''} hover:bg-[color:var(--grid-row-hover,#FBFCFD)]`}`}
             >
@@ -4871,7 +4856,7 @@ export function TicketTable({
         {colGroupJSX}
         {/* Grouped view: each group repeats the headings, so the common header hides. */}
         {!groupBy && (
-        <thead>
+        <thead data-grid-head="">
           <tr className="bg-[color:var(--page-background-color,#fff)]">
             <th className={`sticky top-[var(--tb,0px)] z-30 shadow-[inset_0_-1px_0_var(--detail-border-soft,#E5E7EB),0_2px_4px_rgba(16,24,40,0.06)] bg-[color:var(--page-background-color,#fff)] py-2.5 ${GUTTER_PAD} text-left ${frozenIdx >= 0 ? 'left-0 z-[35]' : ''}`}>
               {!hideSelection && (
@@ -4923,7 +4908,7 @@ export function TicketTable({
                     ? {
                         left: leftOf(ci),
                         ...(ci === frozenIdx
-                          ? { boxShadow: frozenEdgeShadow + ', inset 0 -1px 0 #E5E7EB, 0 2px 3px rgba(16,24,40,0.04)' }
+                          ? { boxShadow: frozenEdgeShadow + ', inset 0 -1px 0 var(--dual-neutral-30-140,#E5E7EB), 0 2px 3px rgba(16,24,40,0.04)' }
                           : {}),
                       }
                     : undefined
@@ -5069,7 +5054,7 @@ export function TicketTable({
                 <table className="w-full table-fixed" style={{ minWidth: baseTotal + (insertAt ? PH_W : 0) }}>
                   {colGroupJSX}
                   {/* The group header sticks just under the title (h-12 = 48px). */}
-                  <thead>
+                  <thead data-grid-head="">
                     <tr>
                       <th className={`sticky top-[calc(var(--tb,0px)+48px)] shadow-[inset_0_-1px_0_var(--detail-border-soft,#E5E7EB),0_2px_4px_rgba(16,24,40,0.06)] bg-[color:var(--page-background-color,#fff)] py-1.5 ${GUTTER_PAD} text-left ${frozenIdx >= 0 ? 'left-0 z-30' : 'z-20'}`}>
                         {!hideSelection && (
@@ -5107,7 +5092,7 @@ export function TicketTable({
                                 ? {
                                     left: leftOf(m.ri),
                                     ...(m.ri === frozenIdx
-                                      ? { boxShadow: frozenEdgeShadow + ', inset 0 -1px 0 #E5E7EB, 0 2px 4px rgba(16,24,40,0.06)' }
+                                      ? { boxShadow: frozenEdgeShadow + ', inset 0 -1px 0 var(--dual-neutral-30-140,#E5E7EB), 0 2px 4px rgba(16,24,40,0.06)' }
                                       : {}),
                                   }
                                 : undefined
@@ -5322,7 +5307,7 @@ export function TicketTable({
           <div
             style={{ top: confirmDel.top, left: confirmDel.left }}
             onMouseDown={(e) => e.stopPropagation()}
-            className="fixed z-[9999] w-[300px] rounded-lg border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] p-4 shadow-xl"
+            data-popup="" className="fixed z-[9999] w-[300px] rounded-lg border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] p-4 shadow-xl"
           >
             <div className="flex gap-2.5">
               <TriangleAlert size={17} className="mt-px flex-shrink-0 text-[color:var(--orange-50,#F58518)]" />
@@ -5352,7 +5337,7 @@ export function TicketTable({
           <div
             style={{ top: rowMenu.top, left: Math.max(8, rowMenu.left) }}
             onMouseDown={(e) => e.stopPropagation()}
-            className="app-menu fixed z-[9999] w-[190px] rounded-lg border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] py-1 shadow-xl"
+            data-popup="" className="app-menu fixed z-[9999] w-[190px] rounded-lg border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] py-1 shadow-xl"
           >
             {(((rowMenu.ticket as any).x_cpPolicy
               ? [['Clone', <Copy size={15} />, 'duplicate']]
@@ -5429,7 +5414,7 @@ export function TicketPeekCard({
       ref={cardRef}
       onMouseEnter={onHold}
       onMouseLeave={onEnd}
-      className="app-menu fixed z-[9990] w-[520px] overflow-hidden rounded-lg border border-[color:var(--detail-border,#CBD5E1)] bg-[color:var(--page-background-color,#fff)] shadow-xl"
+      data-popup="" className="app-menu fixed z-[9990] w-[520px] overflow-hidden rounded-lg border border-[color:var(--detail-border,#CBD5E1)] bg-[color:var(--page-background-color,#fff)] shadow-xl"
       style={{ top: pos?.top ?? -9999, left: pos?.left ?? -9999 }}
     >
       <div className="px-4 pb-3.5 pt-3.5">

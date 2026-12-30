@@ -103,7 +103,7 @@ export function PortalBrandingPanel() {
 
             {helpKind === 'url' ? (
               <div className="mt-4">
-                <p className="mb-1 text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">URL <span className="text-[#EF4444]">*</span></p>
+                <p className="mb-1 text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">URL <span className="text-[color:var(--pal-red-50,#EF4444)]">*</span></p>
                 <TextField
                   value={helpUrl}
                   onChange={setHelpUrl}
@@ -118,7 +118,7 @@ export function PortalBrandingPanel() {
               </div>
             ) : (
               <div className="mt-4">
-                <p className="mb-1 text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">Attachment <span className="text-[#EF4444]">*</span></p>
+                <p className="mb-1 text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">Attachment <span className="text-[color:var(--pal-red-50,#EF4444)]">*</span></p>
                 <button
                   onClick={() => docRef.current?.click()}
                   className="inline-flex h-9 w-full items-center justify-center gap-2 rounded border border-dashed border-[color:var(--default-button-border,#D9E0EA)] bg-[color:var(--page-background-color,#fff)] px-3 text-[13px] font-medium text-[color:var(--default-button-text,#364658)] transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)] hover:text-[color:var(--detail-accent,#3D8BD0)]"

@@ -227,6 +227,11 @@ export function measurement(m) {
 
 // Gauge bands — thresholds → coloured arcs, clamped to Max, order flips with direction. §4.8.
 const BAND_COLORS = { green: '#1f9d63', amber: '#d98a0b', red: '#e0483d' }
+/* Chart colour foundation (--viz-status-*) when the theme defines it; the old fixed bands otherwise. */
+const BAND_TOKENS = { green: '--viz-status-healthy', amber: '--viz-status-warning', red: '--viz-status-critical' }
+function bandColor(k) {
+  try { const el = document.querySelector('.dash-root') || document.documentElement; return getComputedStyle(el).getPropertyValue(BAND_TOKENS[k]).trim() || BAND_COLORS[k] } catch { return BAND_COLORS[k] }
+}
 export function gaugeBands(max, amberFrom, badFrom, higherIsBetter) {
   const clamp = (v) => Math.max(0, Math.min(v, max))
   const a = clamp(amberFrom), b = clamp(badFrom)
@@ -234,9 +239,9 @@ export function gaugeBands(max, amberFrom, badFrom, higherIsBetter) {
   const last = higherIsBetter ? 'green' : 'red'
   // [0→amberFrom]=first, [amberFrom→second]=amber, [second→max]=last
   return [
-    { to: a / max, color: BAND_COLORS[first] },
-    { to: b / max, color: BAND_COLORS.amber },
-    { to: 1, color: BAND_COLORS[last] },
+    { to: a / max, color: bandColor(first) },
+    { to: b / max, color: bandColor('amber') },
+    { to: 1, color: bandColor(last) },
   ]
 }
 

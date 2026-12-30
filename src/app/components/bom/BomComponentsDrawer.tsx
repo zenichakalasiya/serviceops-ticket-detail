@@ -12,6 +12,7 @@ import { SeverityShield } from '../columnLooks';
 import { BOM_SEVERITY_OPTIONS } from './bomFilterAttrs';
 import type { BomApp, BomType } from './bomStore';
 import { BomDependencyTree } from './BomDependencyTree';
+import { CountTile } from './RefId';
 import { body, Dash, idPill, LicenceTag, muted, POSTURE_TONE, SideDrawer, ToneTag, useBomLinks } from './BomUi';
 
 interface Row { id: string; v: Record<string, string>; cves: string[]; findings?: number; worst?: string | null; eolPast?: boolean }
@@ -80,17 +81,27 @@ function rowsOf(app: BomApp, type: BomType, version: number): Row[] {
   return rows;
 }
 
+/* Same tiles as the AI Components listing's CVEs column (TicketTable x_aiCves). */
+const AI_CVE_TILE: Record<string, [string, string]> = {
+  Critical: ['var(--tf-tile-red,var(--detail-tag-danger-bg,#FEF3F2))', 'var(--tf-ink-red,var(--detail-tag-danger-text,#B42318))'],
+  High: ['var(--tf-tile-orange,var(--orange-05,#FFF4ED))', 'var(--tf-ink-orange,var(--orange-70,#C4320A))'],
+  Medium: ['var(--tf-tile-yellow,var(--yellow-05,#FEFBE8))', 'var(--tf-ink-yellow,var(--yellow-80,#A15C07))'],
+  Low: ['var(--tf-tile-green,var(--detail-tag-success-bg,#ECFDF3))', 'var(--tf-ink-green,var(--detail-tag-success-text,#067647))'],
+};
+
 function cellOf(r: Row, label: string, onOpen: (id: string) => void): ReactNode {
   const v = r.v[label];
   if (!v || v === '—') return <Dash />;
   if (label === 'ID') return <button type="button" onClick={() => onOpen(v)} className={`${idPill} hover:bg-[color:var(--neutral-lighter,#d0e8f9)]`}>{v}</button>;
   if (label === 'Severity') return <SeverityShield label={v} color={BOM_SEVERITY_OPTIONS.find((o) => o.label === v)?.color ?? '#94A3B8'} />;
-  /* SBOM: the CVE count (ids on hover). AI: "2 · high" — the count and the worst severity (decision 5.2). */
-  if (label === 'CVEs') return (
-    <span className="inline-flex items-center gap-1.5 tabular-nums" title={r.cves.length ? r.cves.join(', ') : undefined}>
-      {v}{r.findings && r.worst ? <><span className={muted}>·</span><span style={{ color: BOM_SEVERITY_OPTIONS.find((o) => o.label === r.worst)?.color }}>{r.worst.toLowerCase()}</span></> : null}
-    </span>
-  );
+  /* The CVE count as the listings draw it (Zeni, 27 Dec 2026): SBOM = the red count tile of Software › CVEs (ids on
+     hover); AI = the count on a tile in its worst severity's colour, as AI Components › CVEs. */
+  if (label === 'CVEs') {
+    const n = Number(v);
+    const tone = r.findings && r.worst ? AI_CVE_TILE[r.worst] : undefined;
+    if (!tone) return <CountTile n={n} title={r.cves.length ? r.cves.join(', ') : undefined} />;
+    return <span title={`Worst: ${r.worst!.toLowerCase()}`} className="inline-flex min-w-[24px] items-center justify-center rounded px-1.5 py-0.5 text-[12px] font-medium tabular-nums" style={{ backgroundColor: tone[0], color: tone[1] }}>{n}</span>;
+  }
   if (label === 'End of Life') return <span className="tabular-nums" style={r.eolPast ? { color: 'var(--detail-tag-danger-text,#B42318)' } : undefined}>{v}</span>;
   /* A copyleft licence wears the amber chip (decision 5.1, Licence flagged). */
   if (label === 'Licence') return <LicenceTag licence={v} />;
@@ -140,8 +151,9 @@ export function BomComponentsDrawer({ app, type, version, cveFirst, onClose }: {
           <ColumnFilterSearch rows={base} fields={fields} query={f.query} onQuery={f.setQuery} conditions={f.conditions} onConditions={f.setConditions} placeholder="Search, or filter by a column" className="min-w-0 flex-1" />
           <GridExport name={`${app.id}-${type}-v${version}`} title={`${name} · ${TITLE[type]} · v${version}`} columns={cols.map((c) => c.label)} rows={() => f.filtered.map((r) => cols.map((c) => (c.label === 'CVEs' && r.cves.length ? r.cves.join(', ') : r.v[c.label])))} />
         </div>
-        <div className="min-h-0 flex-1 overflow-auto px-1">
-          <table className="w-full table-fixed" style={{ minWidth: 1160 }}>
+        {/* End to end (Zeni, 27 Dec 2026): no side inset on the scroll box; the first / last cells take the toolbar's 20px. */}
+        <div className="min-h-0 flex-1 overflow-auto">
+          <table className="w-full table-fixed [&_tr>:first-child]:!pl-5 [&_tr>:last-child]:!pr-5" style={{ minWidth: 1160 }}>
             <colgroup>{cols.map((c) => <col key={c.label} className={c.w} />)}</colgroup>
             <thead className="sticky top-0 z-[1] border-b border-[color:var(--detail-border,#e5e7eb)] bg-[color:var(--page-background-color,#fff)]"><tr>{cols.map((c) => <th key={c.label} className={`whitespace-nowrap px-4 py-2.5 text-left text-[12px] font-semibold tracking-wider ${body}`}>{c.label}</th>)}</tr></thead>
             <tbody className="divide-y divide-[color:var(--detail-border-soft,#e5e7eb)]">

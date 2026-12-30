@@ -24,7 +24,7 @@ interface AssetAiSummaryProps {
 export function AssetAiSummary({ summary, points = [], actions = [], onAction }: AssetAiSummaryProps) {
   return (
     <div
-      className="rounded-xl border border-[color:var(--ai-summary-border,#E7E1F7)] p-4"
+      data-ai-card="" className="rounded-xl border border-[color:var(--ai-summary-border,#E7E1F7)] p-4"
       style={{ background: 'var(--ai-summary-bg, linear-gradient(118deg, #FCFBFF 0%, var(--purple-05,#F6F3FE) 55%, var(--magenta-05,#FCF3FA) 100%))' }}
     >
       <div className="flex items-start gap-2.5">

@@ -30,9 +30,9 @@ const statusDot = (st: string) =>
   st === 'Open' ? 'var(--orange-50,#D97706)'
     : st === 'In Progress' ? 'var(--blue-40,#3D8BD0)'
       : (st === 'In Use' || st === 'Resolved' || st === 'Closed' || st === 'Operational') ? 'var(--green-60,#22A06B)'
-        : '#9CA3AF';
+        : 'var(--neutral-50,#9CA3AF)';
 
-const prioDot = (pr: string) => (pr === 'High' || pr === 'P1') ? 'var(--red-60,#DC2626)' : pr === 'Medium' ? 'var(--orange-50,#D97706)' : 'var(--green-60,#22A06B)';
+const prioDot = (pr: string) => (pr === 'High' || pr === 'P1') ? 'var(--lvl-3,var(--red-60,#DC2626))' : pr === 'Medium' ? 'var(--lvl-2,var(--orange-50,#D97706))' : 'var(--lvl-1,var(--green-60,#22A06B))';
 
 /** Build a deterministic set of affected records — realistic ids/subjects per type. */
 export function makeAffectedItems(

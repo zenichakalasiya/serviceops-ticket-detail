@@ -18,12 +18,12 @@ const SW_STATUS_COLOR: Record<SoftwareStatus, string> = {
   'In Stock': 'var(--detail-accent,#3D8BD0)',
   'In Use': 'var(--green-50,#22C55E)',
   Missing: 'var(--red-60,#EF4444)',
-  Retired: '#4B5563',
+  Retired: 'var(--dual-neutral-100-60,#4B5563)',
   'In Repair': 'var(--orange-65,#F97316)',
-  Disposed: '#374151',
+  Disposed: 'var(--dual-neutral-110-60,#374151)',
   Expired: 'var(--yellow-60,#EAB308)',
   Decommission: '#94A3B8',
-  Allocated: '#A3B2C2',
+  Allocated: 'var(--dual-neutral-90-50,#A3B2C2)',
 };
 const statusColor = (s: SoftwareStatus) => SW_STATUS_COLOR[s] ?? '#94A3B8';
 
@@ -32,7 +32,7 @@ const impactColor = (impact: string) => {
     case 'On Organization': return 'var(--red-60,#DC2626)';
     case 'On Department': return 'var(--orange-50,#D97706)';
     case 'On Users': return 'var(--orange-80,#A16207)';
-    default: return '#9CA3AF';
+    default: return 'var(--neutral-50,#9CA3AF)';
   }
 };
 

@@ -17,7 +17,7 @@ export function ChangeStatusBadge({ status }: ChangeStatusBadgeProps) {
     'Planning: Pre Approval':     { dot: '#94A3B8', text: 'var(--detail-text-secondary,#64748B)' },
     'Implementation: In Progress':{ dot: 'var(--orange-65,#F97316)', text: 'var(--orange-65,#EA580C)' },
     'Submitted: Rejected':        { dot: 'var(--red-60,#EF4444)', text: 'var(--detail-tag-danger-text,#DC2626)' },
-    'Completed: Closed':          { dot: '#6B7280', text: 'var(--detail-text-secondary,#4B5563)' },
+    'Completed: Closed':          { dot: 'var(--pal-neutral-80,#6B7280)', text: 'var(--detail-text-secondary,#4B5563)' },
   };
 
   const { dot, text } = config[status] ?? config['Submitted: Requested'];

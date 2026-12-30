@@ -2,6 +2,7 @@
    Used ONLY by the detail pages and listings brought in from upstream — this project's own detail
    pages keep their own version in ../. Do not edit to change our pages; edit ../ instead. */
 import { Plus, Link2, X, ChevronDown, Search, MoreVertical, Filter, Check } from 'lucide-react';
+import { switchBtn, switchCount } from '../switcherLook';
 import { useState, useRef, useEffect } from 'react';
 
 interface Relation {
@@ -337,10 +338,10 @@ export function RelationsTabContent({ ticketId, externalRelations = [], initialT
                   key={type}
                   // Sub-tab behaviour: selecting switches, it never deselects to an empty state.
                   onClick={() => setTypeFilter(type)}
-                  className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded border text-[13px] font-medium transition-colors ${typeFilter === type ? 'bg-[color:var(--detail-pill-bg,#EBF5FF)] border-[color:var(--detail-accent,#3D8BD0)] text-[color:var(--detail-accent,#3D8BD0)]' : 'bg-[color:var(--page-background-color,#fff)] border-[color:var(--detail-border,#DFE5ED)] text-[color:var(--detail-text,#364658)] hover:bg-[color:var(--detail-surface,#F5F7FA)] hover:border-[color:var(--detail-accent,#3D8BD0)]'}`}
+                  data-switch="" aria-pressed={typeFilter === type} className={switchBtn(typeFilter === type)}
                 >
                   {type}
-                  <span className={`inline-flex items-center justify-center min-w-[18px] h-[18px] px-1 rounded-full text-[11px] font-semibold ${typeFilter === type ? 'bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] text-[color:var(--on-fill,#fff)]' : 'bg-[color:var(--detail-segment-active-bg,#EEF2F6)] text-[color:var(--detail-text-secondary,#64748B)]'}`}>
+                  <span className={switchCount(typeFilter === type)}>
                     {typeCounts[type]}
                   </span>
                 </button>
@@ -522,7 +523,7 @@ export function RelationsTabContent({ ticketId, externalRelations = [], initialT
           {relations.filter((relation) => !typeFilter || relation.type === typeFilter).map((relation) => (
             <div
               key={relation.id}
-              className="p-3 bg-[color:var(--page-background-color,#fff)] border border-[color:var(--detail-border,#E5E7EB)] rounded-lg hover:border-[color:var(--detail-accent,#3D8BD0)] transition-colors group"
+              data-relation-card="" className="p-3 bg-[color:var(--page-background-color,#fff)] border border-[color:var(--detail-border,#E5E7EB)] rounded-lg hover:border-[color:var(--detail-accent,#3D8BD0)] transition-colors group"
             >
               <div className="space-y-2">
                 {/* First Row: ID & Name (left) and Delete Icon (right) */}

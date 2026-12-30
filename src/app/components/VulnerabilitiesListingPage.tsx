@@ -30,7 +30,7 @@ const parsePublished = (s: string): Date | null => {
 };
 
 const SEV_COLOR: Record<string, string> = {
-  Critical: 'var(--red-60,#DC2626)', Important: 'var(--orange-65,#F97316)', Moderate: 'var(--yellow-60,#F59E0B)', Low: 'var(--green-50,#22C55E)', Unspecified: '#94A3B8',
+  Critical: 'var(--lvl-4,var(--red-60,#DC2626))', Important: 'var(--lvl-3,var(--orange-65,#F97316))', Moderate: 'var(--lvl-2,var(--yellow-60,#F59E0B))', Low: 'var(--lvl-1,var(--green-50,#22C55E))', Unspecified: '#94A3B8',
 };
 
 const VULNS: { rows: Ticket[]; byId: Map<string, Vulnerability> } = (() => {
@@ -138,7 +138,7 @@ const buildDashboard = (rows: Ticket[]): DashConfig => {
   const bandRows = ['Critical (9.0+)', 'High (7.0–8.9)', 'Medium (4.0–6.9)', 'Low (0.1–3.9)', 'Not scored']
     .map((label) => ({
       label, value: by((t) => (t as any).x_cvssBand === label),
-      color: label.startsWith('Critical') ? 'var(--red-60,#DC2626)' : label.startsWith('High') ? 'var(--red-60,#EF4444)' : label.startsWith('Medium') ? 'var(--yellow-60,#F59E0B)' : label.startsWith('Low') ? 'var(--green-50,#22C55E)' : '#94A3B8',
+      color: label.startsWith('Critical') ? 'var(--lvl-4,var(--red-60,#DC2626))' : label.startsWith('High') ? 'var(--lvl-3,var(--red-60,#EF4444))' : label.startsWith('Medium') ? 'var(--lvl-2,var(--yellow-60,#F59E0B))' : label.startsWith('Low') ? 'var(--lvl-1,var(--green-50,#22C55E))' : '#94A3B8',
       filter: [{ field: 'x_cvssBand', condition: 'is' as const, values: [label] }],
     }))
     .filter((r) => r.value > 0);

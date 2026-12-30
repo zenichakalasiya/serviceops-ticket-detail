@@ -36,7 +36,7 @@ export const TASK_PRIORITY_OPTIONS = [
   { label: 'P1', color: 'var(--red-60,#DC2626)' },
   { label: 'P2', color: 'var(--yellow-60,#F59E0B)' },
   { label: 'P3', color: 'var(--detail-accent,#3D8BD0)' },
-  { label: 'P4', color: '#64748B' },
+  { label: 'P4', color: 'var(--pal-neutral-80,#64748B)' },
 ];
 
 export const TASK_TYPE_OPTIONS = [

@@ -795,6 +795,18 @@ export const REQUEST_STATUS_TONE_DARK: Record<string, { fg: string; bg: string }
 };
 
 /** The tone for a status in the mode that is on. One lookup, so no call site can pick the wrong set. */
+/** The product's status colour FAMILY for a status word (Theme Final only reads it, through
+ *  `data-pp-status`; Blue and Black keep the tones below). Same mapping as the listing grid. */
+export const statusFam = (status: string) => {
+  const s = String(status || '').toLowerCase();
+  return /reopen|reject|fail|overdue|breach/.test(s) ? 'red'
+    : /progress/.test(s) ? 'blue'
+    : /pending|hold|wait/.test(s) ? 'orange'
+    : /resolved|approved|complete|done|success|active/.test(s) ? 'green'
+    : /^open|new/.test(s) ? 'purple'
+    : 'grey';
+};
+
 export const statusTone = (status: string, dark = false) =>
   (dark ? REQUEST_STATUS_TONE_DARK : REQUEST_STATUS_TONE)[status]
   ?? (dark ? { fg: '#9FB3C8', bg: '#22334F' } : { fg: '#64748B', bg: '#F1F5F9' });

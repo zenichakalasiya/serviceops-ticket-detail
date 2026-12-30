@@ -2,6 +2,7 @@ import { ApprovalPill } from './ApprovalPill';
 import { useState } from 'react';
 import { Search, X } from 'lucide-react';
 import type { PatchInstallation, InstallationStatus } from './PatchComputersTab';
+import { SeverityCell } from './columnLooks';
 
 /* Patch DEPLOYMENT detail page — "Patches" tab: the patches this deployment rolls out.
  * Standard borderless grid + search, columns mirroring the patch catalog
@@ -28,8 +29,6 @@ export const DEPLOYED_PATCHES: DeployedPatch[] = [
   { id: 'PCH-3121', name: '2025-07 Security Update for Microsoft .NET Framework 4.8.1 for Windows 11 for x64', category: 'Security Updates', severity: 'Important', approvalStatus: 'Approved', application: '.NET Framework 4.8.1', releaseDate: 'Tue, Jul 08, 2025 05:00 PM', kbNumber: '5056579', downloadSize: '68.42 MB', uuid: '9C31A7E4-0D52-48F1-B6A9-51E20C87D3B4' },
 ];
 
-const severityDot = (s: DeployedPatch['severity']) =>
-  s === 'Critical' ? 'var(--red-60,#EF4444)' : s === 'Important' ? 'var(--yellow-60,#F59E0B)' : s === 'Moderate' ? 'var(--yellow-60,#EAB308)' : '#111827';
 
 /* The endpoints this deployment targets. The Deployment tab shows the FULL patch × endpoint
  * matrix (every patch on every endpoint), so `patches.length × endpoints.length` rows. */
@@ -127,10 +126,7 @@ export function PatchDeploymentPatchesTab() {
                 <td className="px-4 py-3 text-[12px] text-[color:var(--detail-text,#364658)]"><span className="block max-w-[260px] truncate" title={p.name}>{p.name}</span></td>
                 <td className="px-4 py-3 whitespace-nowrap text-[12px] text-[color:var(--detail-text,#364658)]">{p.category}</td>
                 <td className="px-4 py-3 whitespace-nowrap text-[12px]">
-                  <span className="inline-flex items-center gap-1.5 text-[color:var(--detail-text,#364658)]">
-                    <span className="size-2 flex-shrink-0 rounded-full" style={{ backgroundColor: severityDot(p.severity) }} />
-                    {p.severity}
-                  </span>
+                  <span className="inline-flex">{/* One severity look (SeverityCell), Zeni 22 Dec 2026 */}<SeverityCell label={p.severity} /></span>
                 </td>
                 <td className="px-4 py-3 whitespace-nowrap text-[12px]">
                   <ApprovalPill value={p.approvalStatus} />

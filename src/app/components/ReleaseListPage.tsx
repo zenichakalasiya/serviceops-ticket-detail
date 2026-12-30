@@ -28,7 +28,7 @@ export interface Release {
   releaseRisk: 'Low' | 'Medium' | 'High' | null;
 }
 
-const UN = { name: 'Unassigned', initials: 'UN', color: '#9CA3AF' };
+const UN = { name: 'Unassigned', initials: 'UN', color: 'var(--neutral-50,#9CA3AF)' };
 
 /* ── Planned go-live window ──────────────────────────────────────────────────
    One deterministic schedule per release, shared by the listing's calendar, rail,
@@ -153,7 +153,7 @@ export const mockReleases: Release[] = [
   { id: 'REL-40', subject: 'ESG module latest version deployment',                        requester: 'Shailendra Verma',       createdDate: new Date(2025,9,12,22,44),  assignee: { name: 'Vaibhav Prajapati', initials: 'VP', color: 'var(--purple-40,#A78BFA)' }, status: 'Deployment: In Progress', priority: 'P2',     releaseType: 'Minor',       releaseRisk: 'Medium'   },
   { id: 'REL-39', subject: 'ESG reporting engine version upgrade',                        requester: 'Sharad Patil',           createdDate: new Date(2025,9,12,22,40),  assignee: UN,                                                              status: 'Approval: Pending',       priority: 'P2',     releaseType: 'Standard',    releaseRisk: 'Low'   },
   { id: 'REL-37', subject: 'Critical patch release for application servers - Sep 2025',   requester: 'Rahul Dev',              createdDate: new Date(2025,8,30,16,4),   assignee: { name: 'Hemal Joshi',        initials: 'HJ', color: 'var(--lime-50,#84CC16)' }, status: 'Build: In Progress',      priority: 'P1',     releaseType: 'Major',       releaseRisk: 'Low'   },
-  { id: 'REL-36', subject: 'API gateway rate limiting configuration update',              requester: 'Saahil Joshi',           createdDate: new Date(2025,8,1,14,12),   assignee: { name: 'Tabrez Khan',        initials: 'TK', color: '#64748B' }, status: 'Approval: Pending',       priority: 'P2',     releaseType: 'Significant',          releaseRisk: 'High'   },
+  { id: 'REL-36', subject: 'API gateway rate limiting configuration update',              requester: 'Saahil Joshi',           createdDate: new Date(2025,8,1,14,12),   assignee: { name: 'Tabrez Khan',        initials: 'TK', color: 'var(--pal-neutral-80,#64748B)' }, status: 'Approval: Pending',       priority: 'P2',     releaseType: 'Significant',          releaseRisk: 'High'   },
   { id: 'REL-35', subject: 'Frontend dashboard performance optimization release',         requester: 'Saahil Joshi',           createdDate: new Date(2025,8,1,14,12),   assignee: { name: 'Hemal Joshi',        initials: 'HJ', color: 'var(--lime-50,#84CC16)' }, status: 'Planning: In Progress',   priority: 'P2',     releaseType: 'Standard',          releaseRisk: 'Low'   },
   { id: 'REL-33', subject: 'QA-validated regression fix release - Q3 2025',               requester: 'Sanat Patel',            createdDate: new Date(2025,7,6,17,8),    assignee: { name: 'Hetal Mori',         initials: 'HM', color: 'var(--magenta-50,#EC4899)' }, status: 'Testing: In Progress',    priority: 'P2',     releaseType: 'Minor',          releaseRisk: 'Low'   },
   { id: 'REL-32', subject: 'CI/CD pipeline integration release build 123',                requester: 'Dewmi Ranathunga',       createdDate: new Date(2025,6,9,11,22),   assignee: { name: 'Jerry Varghese',     initials: 'JV', color: 'var(--teal-60,#14B8A6)' }, status: 'Planning: In Progress',   priority: 'P2',     releaseType: 'Minor',       releaseRisk: 'Medium'   },
@@ -166,7 +166,7 @@ export const mockReleases: Release[] = [
   { id: 'REL-23', subject: 'Network configuration release for new office branch',         requester: 'Urja Patel',             createdDate: new Date(2024,10,5,17,21),  assignee: UN,                                                              status: 'Submitted: Requested',    priority: 'P2',     releaseType: 'Standard',    releaseRisk: 'Low'   },
   { id: 'REL-22', subject: 'Smoke test release for staging pipeline validation',          requester: 'Demo User',              createdDate: new Date(2024,9,23,15,3),   assignee: UN,                                                              status: 'Submitted: Requested',    priority: 'P2',     releaseType: 'Standard',    releaseRisk: 'Low'   },
   { id: 'REL-21', subject: 'Load testing framework upgrade to k6',                        requester: 'Nandini Patel',          createdDate: new Date(2024,9,10,10,30),  assignee: UN,                                                              status: 'Planning: In Progress',   priority: 'P2',     releaseType: 'Minor',       releaseRisk: 'Medium'   },
-  { id: 'REL-20', subject: 'Database backup and recovery validation release',             requester: 'Jay Vegda',              createdDate: new Date(2024,9,1,9,15),    assignee: { name: 'Marco Logan',        initials: 'ML', color: '#64748B' }, status: 'Completed: Closed',       priority: 'P2',     releaseType: 'Standard',    releaseRisk: 'Low'   },
+  { id: 'REL-20', subject: 'Database backup and recovery validation release',             requester: 'Jay Vegda',              createdDate: new Date(2024,9,1,9,15),    assignee: { name: 'Marco Logan',        initials: 'ML', color: 'var(--pal-neutral-80,#64748B)' }, status: 'Completed: Closed',       priority: 'P2',     releaseType: 'Standard',    releaseRisk: 'Low'   },
 ];
 
 export function ReleaseListPage({ onNavigate }: { onNavigate: (page: string) => void }) {

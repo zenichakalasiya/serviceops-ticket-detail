@@ -21,9 +21,11 @@ import { MinimizedDrawerRail } from '../MinimizedDrawerRail';
 import { HeaderIdPill } from '../HeaderIdPill';
 import { HeaderKpiRow } from '../HeaderKpiRow';
 import type { HeaderKpiItem } from '../HeaderKpiRow';
-import { PRIO_COLOR, PRIO_NAME, PRIO_TONE, SEVERITY_COLOR, sevLabel } from './vmData';
+import { PRIO_COLOR, PRIO_NAME, PRIO_TONE, sevLabel } from './vmConst';
+import { SeverityCell } from '../columnLooks';
 import { ExportButton, exportTable } from '../ComplianceEndpointPanel';
-import type { Prio } from './vmData';
+import { OvRoot } from '../OverviewWidget';
+import type { Prio } from './vmConst';
 
 /* ── marks ─────────────────────────────────────────────────────────────────── */
 export function PrioPill({ p, short }: { p: Prio; short?: boolean }) {
@@ -41,16 +43,12 @@ export function PrioDot({ p }: { p: Prio }) {
 export function SevDot({ s }: { s: string }) {
   const l = sevLabel(s);
   if (!l) return <span className="text-[13px] text-[color:var(--input-placeholder-color,#B6C0CC)]">—</span>;
-  return (
-    <span className="inline-flex items-center gap-2">
-      <span className="size-2 flex-shrink-0 rounded-full" style={{ backgroundColor: SEVERITY_COLOR[l] ?? 'var(--neutral-light,#94A3B8)' }} />
-      <span className="text-[13px] text-[color:var(--detail-text-secondary,#4A5568)]">{l}</span>
-    </span>
-  );
+  /* One severity look (SeverityCell), Zeni 22 Dec 2026 */
+  return <span className="inline-flex"><SeverityCell label={l} /></span>;
 }
 /* The CVSS card's four tones: Critical red · High orange · Medium yellow · Low green. */
 /* Critical red · High orange · Medium yellow · Low green (Zeni) — plain hex: a theme token for 'danger' turned High red too */
-export const cvssColor = (n: number) => (n >= 9 ? 'var(--red-60,#D92D20)' : n >= 7 ? 'var(--orange-65,#EA580C)' : n >= 4 ? 'var(--yellow-70,#CA8A04)' : n > 0 ? 'var(--green-60,#16A34A)' : 'var(--detail-text-faint,#94A3B8)');
+export const cvssColor = (n: number) => (n >= 9 ? 'var(--vm-p0,var(--red-60,#D92D20))' : n >= 7 ? 'var(--vm-p1,var(--orange-65,#EA580C))' : n >= 4 ? 'var(--vm-p2,var(--yellow-70,#CA8A04))' : n > 0 ? 'var(--vm-p3,var(--green-60,#16A34A))' : 'var(--detail-text-faint,#94A3B8)');
 export function Cvss({ n }: { n: number }) {
   return <span className="text-[13px] font-semibold tabular-nums" style={{ color: cvssColor(n) }}>{n > 0 ? n.toFixed(1) : '—'}</span>;
 }
@@ -61,7 +59,7 @@ export function Tag({ children, tone = 'red', title }: { children: React.ReactNo
 }
 /** The blue ID pill. With `onClick` it is a link to that record's own page. */
 export function IdLink({ id, onClick, title }: { id: string; onClick?: () => void; title?: string }) {
-  const cls = 'flex-shrink-0 whitespace-nowrap rounded bg-[color:var(--detail-pill-bg,#e8f4fd)] px-1.5 py-0.5 text-[12px] font-medium text-[color:var(--detail-accent,#3D8BD0)]';
+  const cls = 'flex-shrink-0 whitespace-nowrap tf-idpill rounded bg-[color:var(--detail-pill-bg,#e8f4fd)] px-1.5 py-0.5 text-[12px] font-semibold text-[color:var(--id-pill-text,var(--detail-accent,#3D8BD0))]';
   if (!onClick) return <span className={cls}>{id}</span>;
   return <button type="button" title={title ?? `Open ${id}`} onClick={(e) => { e.stopPropagation(); onClick(); }} className={`${cls} transition-colors hover:bg-[color:var(--neutral-lighter,#d0e8f9)] hover:underline`}>{id}</button>;
 }
@@ -230,7 +228,7 @@ const PanelQuery = createContext('');
 function PanelBody({ title, extra, children }: { title: string; extra?: React.ReactNode; children: React.ReactNode }) {
   const [q, setQ] = useState('');
   return (
-    <div className="min-h-0 flex-1 overflow-y-auto px-4 pb-8">
+    <div data-props-panel="" className="min-h-0 flex-1 overflow-y-auto px-4 pb-8">
       <div className="sticky top-0 z-[5] bg-[color:var(--page-background-color,#fff)] pb-3 pt-3">
         <div className="mb-1.5 flex items-center justify-between gap-3"><h2 className="text-[15px] font-semibold text-[color:var(--detail-text,#364658)]">{title}</h2>{extra}</div>
         <div className="flex items-center gap-2 rounded border border-[color:var(--detail-border,#DFE5ED)] px-2 py-1.5 focus-within:border-[color:var(--focus-color,#3D8BD0)]">
@@ -254,7 +252,7 @@ export function PropCard({ title, rows, children, icon = true, defaultOpen = tru
   if (q && !titleHit && !shown.length) return null;
   const isOpen = open || !!q;
   return (
-    <div className={`rounded-lg border ${accent ? 'border-[color:var(--detail-accent-border,#BFDBF5)] bg-[color-mix(in_srgb,var(--blue-05,#F3F8FE)_50%,var(--page-background-color,#fff))]' : 'border-[color:var(--detail-border,#DFE5ED)]'}`}>
+    <div data-prop-accent={accent ? '' : undefined} className={`rounded-lg border ${accent ? 'border-[color:var(--detail-accent-border,#BFDBF5)] bg-[color-mix(in_srgb,var(--blue-05,#F3F8FE)_50%,var(--page-background-color,#fff))]' : 'border-[color:var(--detail-border,#DFE5ED)]'}`}>
       <button type="button" onClick={() => setOpen((o) => !o)} className="flex w-full items-center justify-between rounded-lg p-4 text-left transition-colors hover:bg-[color:var(--dropdown-hover-background,#f9fafb)]/50">
         <span className="flex items-center gap-2 text-[13px] font-semibold text-[color:var(--detail-text,#364658)]">{/* the icon is plain on every card, the highlighted one too (Zeni, 1 Dec 2026) */}{titleIcon ?? (icon && <FileText size={16} className="text-[color:var(--detail-text,#364658)]" />)}{title}</span>
         <ChevronDown size={16} className={`text-[color:var(--detail-text-muted,#7B8FA5)] transition-transform ${isOpen ? 'rotate-180' : ''}`} />
@@ -280,7 +278,19 @@ export function PropCard({ title, rows, children, icon = true, defaultOpen = tru
 
 
 /** A titled card in a tab's body. */
-export function Card({ title, sub, count, right, children, flush, titleExtra, fill }: { title: string; sub?: string; /** Shown right beside the title. */ count?: number; right?: React.ReactNode; children: React.ReactNode; flush?: boolean; /** A tag beside the title. */ titleExtra?: React.ReactNode; /** Stretch to the row's height (two cards side by side). */ fill?: boolean }) {
+export function Card({ title, sub, count, right, children, flush, titleExtra, fill, widget }: { title: string; sub?: string; /** Shown right beside the title. */ count?: number; right?: React.ReactNode; children: React.ReactNode; flush?: boolean; /** A tag beside the title. */ titleExtra?: React.ReactNode; /** Stretch to the row's height (two cards side by side). */ fill?: boolean; /** Draw as the dashboard widget (OvCard look: filled header band, plain body, widget outline) — CVE Overview cards (Zeni, 27 Dec 2026). */ widget?: boolean }) {
+  const countPill = count !== undefined && <span className="rounded-full bg-[color:var(--detail-pill-bg,#EBF5FF)] px-1.5 text-[11px] font-semibold leading-[18px] text-[color:var(--detail-accent,#3D8BD0)]">{count.toLocaleString()}</span>;
+  if (widget) return (
+    <OvRoot className={fill ? 'h-full' : ''}>
+      <div className="dc-WidgetCard tile card">
+        <div className="thead" style={{ cursor: 'default', minHeight: 36 }}>
+          <div className="left min-w-0"><span className="title ellip">{title}</span>{countPill}{titleExtra}{sub && <span className="text-[12px] font-normal text-[color:var(--detail-text-muted,#7B8FA5)]">{sub}</span>}</div>
+          {right && <div className="ml-auto flex flex-shrink-0 items-center gap-2 pr-1 text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">{right}</div>}
+        </div>
+        <div className="tbody" style={flush ? { padding: 0 } : undefined}>{children}</div>
+      </div>
+    </OvRoot>
+  );
   return (
     <section className={`overflow-hidden rounded-lg border border-[color:var(--detail-border,#e5e7eb)] bg-[color:var(--page-background-color,#fff)] ${fill ? 'flex h-full flex-col' : ''}`}>
       <div className="flex items-center justify-between gap-3 border-b border-[color:var(--detail-border,#e5e7eb)] px-4 py-3">
@@ -351,9 +361,9 @@ export function SubTabChips({ label, value, onChange, options }: { label?: strin
         const on = value === o.value;
         return (
           <button key={o.value || 'all'} type="button" aria-pressed={on} onClick={() => onChange(o.value)}
-            className={`inline-flex h-8 items-center gap-1.5 whitespace-nowrap rounded border px-3 text-[13px] font-medium transition-colors ${on ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--detail-pill-bg,#EBF5FF)] text-[color:var(--detail-accent,#3D8BD0)]' : 'border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--default-button-text,#364658)] hover:border-[color:var(--detail-accent,#3D8BD0)] hover:text-[color:var(--detail-accent,#3D8BD0)]'}`}>
+            data-switch="" className={`inline-flex h-8 items-center gap-1.5 whitespace-nowrap rounded px-2.5 text-[13px] font-medium transition-colors ${on ? 'border border-[color:var(--switch-active-border,var(--detail-accent,#3D8BD0))] bg-[color:var(--switch-active-bg,var(--detail-pill-bg,#EBF5FF))] text-[color:var(--switch-active-text,var(--detail-accent,#3D8BD0))]' : 'border border-[color:var(--switch-border,var(--default-button-border,#DFE5ED))] bg-[color:var(--switch-bg,var(--page-background-color,#fff))] text-[color:var(--switch-text,var(--default-button-text,#364658))] hover:bg-[color:var(--switch-hover-bg,var(--dropdown-hover-background,#F5F7FA))] hover:border-[color:var(--switch-hover-border,var(--detail-accent,#3D8BD0))]'}`}>
             {o.dot && <span className="size-2 flex-shrink-0 rounded-full" style={{ backgroundColor: o.dot }} />}
-            <span className="leading-none">{o.label}</span><span className={`text-[13px] font-normal leading-none tabular-nums ${on ? 'text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text-muted,#7B8FA5)]'}`}>{o.n.toLocaleString()}</span>
+            <span className="leading-none">{o.label}</span><span className={`inline-flex items-center justify-center min-w-[18px] h-[18px] px-1 rounded-full text-[11px] font-semibold tabular-nums ${on ? 'bg-[color:var(--switch-count-on-bg,var(--primary-button-bg,#3D8BD0))] text-[color:var(--switch-count-on-text,var(--primary-button-text,#fff))]' : 'bg-[color:var(--switch-count-bg,var(--detail-segment-active-bg,#EEF2F6))] text-[color:var(--switch-count-text,var(--detail-text-secondary,#64748B))]'}`}>{o.n.toLocaleString()}</span>
           </button>
         );
       })}
@@ -464,17 +474,17 @@ export function EndpointCard({ id, name, osName, onOpen, fields, action, top, na
   return (
     <div className="flex flex-col rounded-xl border border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)] p-4 transition-all hover:border-[color:var(--detail-accent,#3D8BD0)] hover:shadow-sm">
       <div className="flex items-start gap-3">
-        <OsBadge osName={osName} dotColor="var(--yellow-60,#EAB308)" size="lg" />
+        <span className="flex flex-shrink-0 [&>span]:!text-[color:var(--primary-button-bg,#0f172a)]"><OsBadge osName={osName} dotColor="var(--yellow-60,#EAB308)" size="lg" /></span>
         <div className="min-w-0 flex-1">
-          <span className="inline-block whitespace-nowrap rounded bg-[color:var(--detail-pill-bg,#e8f4fd)] px-1.5 py-0.5 text-[11px] font-semibold text-[color:var(--detail-accent,#3D8BD0)]">{id}</span>
+          <span className="tf-idpill inline-block whitespace-nowrap rounded bg-[color:var(--detail-pill-bg,#e8f4fd)] px-1.5 py-0.5 text-[11px] font-semibold text-[color:var(--id-pill-text,var(--detail-accent,#3D8BD0))]">{id}</span>
           <div className="mt-1 flex min-w-0 items-center gap-2">
-            <button type="button" onClick={onOpen} title="Open endpoint details" className="min-w-0 truncate text-left text-[13px] font-semibold text-[color:var(--page-link-color,#3D8BD0)] hover:underline">{name}</button>
+            <button type="button" onClick={onOpen} title="Open endpoint details" className="min-w-0 truncate text-left text-[13px] font-semibold text-[color:var(--detail-text,#364658)] hover:underline">{name}</button>
             {nameExtra && <span className="flex-shrink-0">{nameExtra}</span>}
           </div>
         </div>
         {top && <div className="flex-shrink-0">{top}</div>}
       </div>
-      <div className="mt-3 grid flex-1 grid-cols-2 content-start gap-x-3 gap-y-2 border-t border-[color:var(--detail-border-soft,#F0F2F5)] pt-3">
+      <div data-rec-grid="" className="mt-3 grid flex-1 grid-cols-2 content-start gap-x-3 gap-y-2 border-t border-[color:var(--detail-border-soft,#F0F2F5)] pt-3">
         {fields.map(([k, v]) => (
           <div key={k} className={`min-w-0 ${wide?.includes(k) ? 'col-span-2' : ''}`}><div className="text-[11px] text-[color:var(--detail-text-faint,#9CA3AF)]">{k}</div><div className={`text-[12px] text-[color:var(--detail-text,#364658)] ${wide?.includes(k) ? 'mt-0.5' : 'truncate'}`}>{v}</div></div>
         ))}
@@ -493,9 +503,9 @@ export function ViewPills<T extends string>({ value, onChange, options }: { valu
         const on = value === o.value;
         return (
           <button key={o.value} type="button" aria-pressed={on} onClick={() => onChange(o.value)}
-            className={`inline-flex h-8 items-center gap-1.5 whitespace-nowrap rounded border px-3 text-[13px] font-medium transition-colors ${on ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--detail-pill-bg,#EBF5FF)] text-[color:var(--detail-accent,#3D8BD0)]' : 'border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--default-button-text,#364658)] hover:border-[color:var(--detail-accent,#3D8BD0)] hover:text-[color:var(--detail-accent,#3D8BD0)]'}`}>
+            data-switch="" className={`inline-flex h-8 items-center gap-1.5 whitespace-nowrap rounded px-2.5 text-[13px] font-medium transition-colors ${on ? 'border border-[color:var(--switch-active-border,var(--detail-accent,#3D8BD0))] bg-[color:var(--switch-active-bg,var(--detail-pill-bg,#EBF5FF))] text-[color:var(--switch-active-text,var(--detail-accent,#3D8BD0))]' : 'border border-[color:var(--switch-border,var(--default-button-border,#DFE5ED))] bg-[color:var(--switch-bg,var(--page-background-color,#fff))] text-[color:var(--switch-text,var(--default-button-text,#364658))] hover:bg-[color:var(--switch-hover-bg,var(--dropdown-hover-background,#F5F7FA))] hover:border-[color:var(--switch-hover-border,var(--detail-accent,#3D8BD0))]'}`}>
             <span className="leading-none">{o.label}</span>
-            <span className={`inline-flex h-[18px] min-w-[18px] items-center justify-center rounded-full px-1 text-[11px] font-semibold leading-none tabular-nums ${on ? 'bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] text-[color:var(--on-fill,#fff)]' : 'bg-[color:var(--detail-segment-active-bg,#EEF2F6)] text-[color:var(--detail-text-secondary,#64748B)]'} ${o.n === undefined ? '!hidden' : ''}`}>{(o.n ?? 0).toLocaleString()}</span>
+            <span className={`inline-flex items-center justify-center min-w-[18px] h-[18px] px-1 rounded-full text-[11px] font-semibold tabular-nums ${on ? 'bg-[color:var(--switch-count-on-bg,var(--primary-button-bg,#3D8BD0))] text-[color:var(--switch-count-on-text,var(--primary-button-text,#fff))]' : 'bg-[color:var(--switch-count-bg,var(--detail-segment-active-bg,#EEF2F6))] text-[color:var(--switch-count-text,var(--detail-text-secondary,#64748B))]'} ${o.n === undefined ? '!hidden' : ''}`}>{(o.n ?? 0).toLocaleString()}</span>
           </button>
         );
       })}

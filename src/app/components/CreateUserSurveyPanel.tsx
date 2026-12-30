@@ -136,7 +136,7 @@ function EmailsPopup({ anchor, emails, onChange, onClose }: {
   const marked = (e: string) => {
     const at = oneToken ? e.toLowerCase().indexOf(oneToken) : -1;
     if (at < 0) return e;
-    return <>{e.slice(0, at)}<mark className="rounded-sm bg-[color:var(--detail-tag-warning-bg,#FDE68A)] text-[color:var(--detail-text,#364658)]">{e.slice(at, at + oneToken.length)}</mark>{e.slice(at + oneToken.length)}</>;
+    return <>{e.slice(0, at)}<mark className="rounded-sm bg-[color:var(--user-survey-warning-tag-bg,var(--detail-tag-warning-bg,#FDE68A))] text-[color:var(--detail-text,#364658)]">{e.slice(at, at + oneToken.length)}</mark>{e.slice(at + oneToken.length)}</>;
   };
   const exists = !!oneToken && emails.some((e) => e.toLowerCase() === oneToken);
   const parts = typed.split(/[\s,;]+/).filter(Boolean);
@@ -154,7 +154,7 @@ function EmailsPopup({ anchor, emails, onChange, onClose }: {
       ref={root}
       data-emails-popup
       style={{ left: pos.left, top: pos.top, bottom: pos.bottom, width: pos.width }}
-      className="fixed z-[10050] flex flex-col rounded-lg border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] shadow-lg"
+      data-popup="" className="fixed z-[10050] flex flex-col rounded-lg border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] shadow-lg"
     >
       <div className={emails.length && shown.length ? 'p-3 pb-2' : 'p-3'}>
         <div className="relative">

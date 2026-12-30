@@ -477,6 +477,7 @@ export function ProblemListingPage({ onNavigate }: { onNavigate?: (page: string)
               top-right pill instead of losing it. Hidden on board/dashboard and drills. */}
           {!drillFrom && (view === 'list' || view === 'list-kpi') && aiStrip === 'open' && (
             <div
+              data-ai-banner=""
               role="button"
               tabIndex={0}
               onClick={openSuggestedGroup}
@@ -500,7 +501,7 @@ export function ProblemListingPage({ onNavigate }: { onNavigate?: (page: string)
                 </span>
                 <span className="hidden h-3 w-px flex-shrink-0 bg-[color:var(--neutral-lighter,#E5E7EB)] sm:block" />
                 <span className="hidden flex-shrink-0 items-center gap-1.5 text-[12px] font-medium text-[color:var(--purple-90,#731EFB)] sm:inline-flex">
-                  <span className="size-2 rounded-full bg-[#731EFB]" />
+                  <span className="size-2 rounded-full bg-[color:var(--pal-purple-70,#731EFB)]" />
                   Suggested
                 </span>
                 <span className="hidden flex-shrink-0 text-[12px] text-[color:var(--detail-text-secondary,#64748B)] md:block">5h ago</span>

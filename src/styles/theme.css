@@ -8,14 +8,14 @@
   --card-foreground: oklch(0.145 0 0);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.145 0 0);
-  --primary: #030213;
+  --primary: var(--pal-neutral-160,#030213);
   --primary-foreground: oklch(1 0 0);
   --secondary: oklch(0.95 0.0058 264.53);
-  --secondary-foreground: #030213;
+  --secondary-foreground: var(--pal-neutral-160,#030213);
   --muted: #ececf0;
   --muted-foreground: #717182;
   --accent: #e9ebef;
-  --accent-foreground: #030213;
+  --accent-foreground: var(--pal-neutral-160,#030213);
   --destructive: #d4183d;
   --destructive-foreground: #ffffff;
   --border: rgba(0, 0, 0, 0.1);
@@ -33,7 +33,7 @@
   --radius: 0.625rem;
   --sidebar: oklch(0.985 0 0);
   --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: #030213;
+  --sidebar-primary: var(--pal-neutral-160,#030213);
   --sidebar-primary-foreground: oklch(0.985 0 0);
   --sidebar-accent: oklch(0.97 0 0);
   --sidebar-accent-foreground: oklch(0.205 0 0);
@@ -243,7 +243,7 @@
 }
 
 .custom-scrollbar::-webkit-scrollbar-thumb {
-  background-color: #3D8BD0;
+  background-color: var(--dual-blue-50-40,#3D8BD0);
   border-radius: 3px;
 }
 
@@ -254,7 +254,7 @@
 /* Firefox scrollbar */
 .custom-scrollbar {
   scrollbar-width: thin;
-  scrollbar-color: #3D8BD0 transparent;
+  scrollbar-color: var(--dual-blue-50-40,#3D8BD0) transparent;
 }
 
 
@@ -415,7 +415,7 @@ button:not(:disabled):not([aria-disabled='true']),
 [data-sonner-toast][data-type='success'] [data-title],
 [data-sonner-toast][data-type='success'] [data-icon],
 [data-sonner-toast][data-type='success'] [data-icon] svg {
-  color: #16a34a;
+  color: var(--dual-green-80-60,#16a34a);
 }
 
 /* Error toasts (sonner) render in red — text + icon — matching the Decline button,
@@ -424,7 +424,7 @@ button:not(:disabled):not([aria-disabled='true']),
 [data-sonner-toast][data-type='error'] [data-title],
 [data-sonner-toast][data-type='error'] [data-icon],
 [data-sonner-toast][data-type='error'] [data-icon] svg {
-  color: #dc2626;
+  color: var(--pal-red-60,#dc2626);
 }
 
 /* The pairing's HEADING face applies to real headings only — a pairing is two faces with two jobs,
@@ -501,14 +501,14 @@ button:not(:disabled):not([aria-disabled='true']),
 .portal-dark .bg-\[\#FFFAEB\] { background-color: #3A2A0A; }
 .portal-dark .text-\[\#B54708\],
 .portal-dark .text-\[\#B45309\],
-.portal-dark .text-\[\#92400E\] { color: #FBBF24; }
+.portal-dark .text-\[\#92400E\] { color: var(--dual-yellow-80-60,#FBBF24); }
 .portal-dark .bg-\[\#FEF3F2\],
 .portal-dark .bg-\[\#FEE2E2\] { background-color: #3A1717; }
 .portal-dark .text-\[\#EF4444\],
-.portal-dark .text-\[\#B91C1C\] { color: #F87171; }
+.portal-dark .text-\[\#B91C1C\] { color: var(--dual-red-50-50,#F87171); }
 .portal-dark .bg-\[\#EDE9FE\] { background-color: #2B2350; }
 .portal-dark .text-\[\#6D28D9\],
-.portal-dark .text-\[\#7C3AED\] { color: #C4B5FD; }
+.portal-dark .text-\[\#7C3AED\] { color: var(--dual-purple-80-30,#C4B5FD); }
 .portal-dark .bg-\[\#DBEAFE\] { background-color: #12325A; }
 .portal-dark .text-\[\#1D4ED8\],
 .portal-dark .text-\[\#2563EB\] { color: #93C5FD; }
@@ -539,7 +539,7 @@ button:not(:disabled):not([aria-disabled='true']),
    bulleted list would otherwise render as three unmarked lines. */
 .portal-caption ul { list-style: disc; padding-left: 1.25rem; }
 .portal-caption ol { list-style: decimal; padding-left: 1.25rem; }
-.portal-caption a { color: #3D8BD0; text-decoration: underline; }
+.portal-caption a { color: var(--dual-blue-50-40,#3D8BD0); text-decoration: underline; }
 .portal-caption p { margin: 0; }
 .portal-caption p + p { margin-top: 0.35rem; }
 
@@ -603,11 +603,11 @@ body[data-portal-dragging] [data-portal-toolbar] { pointer-events: none; opacity
 .portal-range:focus { outline: none; }
 .portal-range::-webkit-slider-runnable-track {
   height: 3px; border-radius: 999px;
-  background: linear-gradient(to right, #3D8BD0 var(--fill, 0%), #E2E8F0 var(--fill, 0%));
+  background: linear-gradient(to right, var(--dual-blue-50-40,#3D8BD0) var(--fill, 0%), #E2E8F0 var(--fill, 0%));
 }
 .portal-range::-moz-range-track {
   height: 3px; border-radius: 999px;
-  background: linear-gradient(to right, #3D8BD0 var(--fill, 0%), #E2E8F0 var(--fill, 0%));
+  background: linear-gradient(to right, var(--dual-blue-50-40,#3D8BD0) var(--fill, 0%), #E2E8F0 var(--fill, 0%));
 }
 .portal-range::-webkit-slider-thumb {
   -webkit-appearance: none; appearance: none;
@@ -658,7 +658,7 @@ body[data-portal-dragging] [data-portal-toolbar] { pointer-events: none; opacity
   flex: 1 1 auto; min-width: max-content; white-space: nowrap; height: 26px; padding: 0 10px;
   display: inline-flex; align-items: center; justify-content: center; gap: 6px;
   border: 0; border-radius: 6px; background: transparent; box-shadow: none;
-  font-size: 12px; font-weight: 400; line-height: 16px; color: #364658;
+  font-size: 12px; font-weight: 400; line-height: 16px; color: var(--dual-neutral-110-80,#364658);
   transition: background-color 120ms ease, box-shadow 120ms ease;
 }
 .pill-track > button:hover { background: rgba(255, 255, 255, 0.55); }
@@ -678,15 +678,15 @@ body[data-portal-dragging] [data-portal-toolbar] { pointer-events: none; opacity
   flex: 1 1 0; min-width: 0; height: 30px; padding: 0 10px;
   display: inline-flex; align-items: center; justify-content: center; gap: 6px;
   border: 1px solid #E2E8F0; border-radius: 8px; background: #FFFFFF; box-shadow: none;
-  font-size: 12px; font-weight: 500; line-height: 16px; color: #64748B;
+  font-size: 12px; font-weight: 500; line-height: 16px; color: var(--pal-neutral-80,#64748B);
   transition: border-color 120ms ease, color 120ms ease;
 }
-.chip-tabs > button:hover { border-color: #CBD5E1; color: #364658; }
-.chip-tabs > button[aria-pressed="true"] { border: 1.5px solid #3D8BD0; color: #3D8BD0; }
+.chip-tabs > button:hover { border-color: #CBD5E1; color: var(--dual-neutral-110-80,#364658); }
+.chip-tabs > button[aria-pressed="true"] { border: 1.5px solid var(--dual-blue-50-40,#3D8BD0); color: var(--dual-blue-50-40,#3D8BD0); }
 .chip-tabs > button:focus-visible { outline: 2px solid rgba(61, 139, 208, 0.45); outline-offset: 1px; }
 .chip-check {
   display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
-  width: 14px; height: 14px; border-radius: 999px; background: #3D8BD0; color: #FFFFFF;
+  width: 14px; height: 14px; border-radius: 999px; background: var(--dual-blue-50-40,#3D8BD0); color: #FFFFFF;
 }
 /* A glyph inside a pill never gives up its size to the button's padding — an icon-only option in a
    narrow button was being squeezed to half its width (a 16px sun drawn 8px wide). Icon-only options
@@ -730,7 +730,7 @@ body[data-portal-dragging] [data-portal-toolbar] { pointer-events: none; opacity
    opposite of what the step is about. */
 @keyframes pt-flip {
   0%, 45%  { fill: #E2E8F0; }
-  55%, 100%{ fill: #3D8BD0; }
+  55%, 100%{ fill: var(--dual-blue-50-40,#3D8BD0); }
 }
 .pt-flip { animation: pt-flip 3.6s ease-in-out infinite; }
 
@@ -888,7 +888,7 @@ body[data-portal-dragging] [data-portal-toolbar] { pointer-events: none; opacity
   border: 1px solid transparent;
   background:
     linear-gradient(var(--page-background-color, #fff), var(--page-background-color, #fff)) padding-box,
-    conic-gradient(from var(--ai-border-angle), #4CB1FE, #731EFB, #F911E3, #4CB1FE) border-box;
+    conic-gradient(from var(--ai-border-angle), var(--pal-blue-30,#4CB1FE), var(--pal-purple-70,#731EFB), var(--pal-purple-70,#F911E3), var(--pal-blue-30,#4CB1FE)) border-box;
   animation: ai-border-spin 4s linear infinite;
 }
 @media (prefers-reduced-motion: reduce) {
@@ -1035,7 +1035,7 @@ html[data-palette='mono'] { --Core-White: var(--page-background-color); }
 /* The wordmark is drawn in a fixed dark ink; on the dark theme it takes the text colour. */
 html[data-palette='mono'][data-theme='dark-theme'] g[id='motadata logo'] path[fill*='363E50'] { fill: #e3e8f2; }
 /* Native checkboxes and radios take the theme's primary, the same as the listing's own boxes. */
-html[data-palette='mono'] :is(input[type='checkbox'], input[type='radio']) { accent-color: var(--primary); }
+html[data-palette='mono'] :is(input[type='checkbox'], input[type='radio']) { accent-color: var(--control-on, var(--primary)); }
 /* Plain toasts (success / error keep their own colours). */
 html[data-palette='mono'] [data-sonner-toast]:not([data-type='success']):not([data-type='error']) { background: var(--dropdown-background); color: var(--page-text-color); border-color: var(--detail-border); }
 html[data-palette='mono'] { --Color-Variable-Custom-ToolTip-BG: var(--detail-surface); }
@@ -1523,7 +1523,7 @@ html[data-palette='mono'] input[type='checkbox'] {
   background: transparent center / 100% 100% no-repeat;
 }
 html[data-palette='mono'] input[type='checkbox']:checked, html[data-palette='mono'] input[type='checkbox']:indeterminate {
-  background-color: var(--primary-button-bg, #07101f); border-color: var(--primary-button-bg, #07101f);
+  background-color: var(--control-on, var(--primary-button-bg, #07101f)); border-color: var(--control-on, var(--primary-button-bg, #07101f));
 }
 html[data-palette='mono'] input[type='checkbox']:checked { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23ffffff' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 8.4l2.6 2.6L12 5.4'/%3E%3C/svg%3E"); }
 html[data-palette='mono'] input[type='checkbox']:indeterminate { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23ffffff' stroke-width='1.9' stroke-linecap='round'%3E%3Cpath d='M4.5 8h7'/%3E%3C/svg%3E"); }
@@ -1655,6 +1655,348 @@ html[data-palette='mono'][data-variant='final'] .nav-rail-item[data-active='fals
 html[data-palette='mono'][data-variant='final'] { --focus-color: #2474ff; }                      /* Blue/55 */
 html[data-palette='mono'][data-variant='final'][data-theme='dark-theme'] { --focus-color: #7186a8; --purple-05: #1a1e42; }  /* Neutral/60, Indigo/100 */
 
+/* BLACK FINAL — muted text (Zeni, 3 Dec 2026): Neutral/50 #8fa0bd in Light. Dark keeps Neutral/60 #7186a8. */
+html[data-palette='mono'][data-variant='final'] { --detail-text-muted: #8fa0bd; }
+html[data-palette='mono'][data-variant='final'][data-theme='dark-theme'] { --detail-text-muted: #7186a8; }
+
+/* BLACK FINAL — outlined buttons (Zeni, 4 Dec 2026): every outlined icon / text button, and a group of them
+   (e.g. Refresh + "5m"), takes the BUTTON border #e3e8f2, not the panel border #ecf1f9. 177 buttons were drawn
+   with --detail-border; this points them at --default-button-border without touching their hover border.
+   LIGHT ONLY: Zeni said the Dark border was already right, so Dark keeps --detail-border #1d2a3e. */
+html[data-palette='mono'][data-variant='final']:not([data-theme='dark-theme']) :is(button, [role='button'], a)[class*='border-[color:var(--detail-border,']:not(:hover),
+html[data-palette='mono'][data-variant='final']:not([data-theme='dark-theme']) :is(div, span)[class*='border-[color:var(--detail-border,']:is([class*='h-7'], [class*='h-8'], [class*='h-9'], [class*='size-7'], [class*='size-8'], [class*='size-9']):has(> button) {
+  border-color: var(--default-button-border, #e3e8f2);
+}
+
+/* BLACK FINAL — Zeni's colour list, 4 Dec 2026 */
+html[data-palette='mono'][data-variant='final'] {
+  --detail-text-secondary: #677fa2;   /* column titles + secondary text: Neutral/70 */
+  --detail-text-faint: #8fa0bd;       /* Neutral/50 */
+  --nav-icon-color: #7186a8;          /* left rail icons: Neutral/60 */
+  --neutral-50: #8fa0bd;              /* replaces fixed #9ca3af */
+  --neutral-60: #7186a8;              /* replaces fixed #7b8fa5 */
+}
+html[data-palette='mono'][data-variant='final'][data-theme='dark-theme'] {
+  --detail-text-secondary: #8e9fbc;   /* Dark kept */
+  --detail-text-faint: #8e9fbc;       /* Dark kept */
+  --nav-icon-color: #8fa0bd;          /* Dark kept */
+  --detail-tag-warning-bg: #331600;   /* Orange/100 */
+  --green-70: #79d8a8;                /* Green/30 */
+  --orange-80: #ffb67a;               /* Orange/40 */
+  --red-20: #730c0c;                  /* Zeni */
+  --green-20: #1b645d;                /* Teal/90 */
+}
+/* Every listing's column titles use the same colour (Technician, Admin, Manage dashboards). */
+html[data-palette='mono'][data-variant='final'] thead th,
+html[data-palette='mono'][data-variant='final'] thead th :not(svg, svg *, input, button[role='checkbox']) {
+  color: var(--detail-text-secondary);
+}
+/* BLACK FINAL — Dashboard board header (Zeni, 4 Dec 2026): Groups, the time range, Export and ⋮ look exactly like
+   Refresh + Off — same outline (--border-strong), same icon and text colour (--ink-2). The AI button keeps its own. */
+html[data-palette='mono'][data-variant='final'] .dash-root .bhead :is(.gnav-btn, .btn.trigger, .btn.ico-only:not(.ai-ico):not(.on), .btn-icon.tb) {
+  border-color: var(--border-strong);
+  color: var(--ink-2);
+}
+html[data-palette='mono'][data-variant='final'] .dash-root .bhead :is(.gnav-btn, .btn.trigger, .btn.ico-only:not(.ai-ico):not(.on), .btn-icon.tb) :is(*, .ico) {
+  color: inherit;
+}
+
+/* Black Final: fixed colours that were off the palette now read --pal-* (fallback = old colour, so
+   Blue and Black are unchanged). Nearest NextGen palette shade, Zeni 4 Dec 2026 (artifact rows 11-36, not 22). */
+html[data-palette='mono'][data-variant='final'] {
+  --pal-purple-70: #a64dff; --pal-blue-40: #61a3ff; --pal-indigo-05: #f6f7fd; --pal-yellow-60: #f2bc1c;
+  --pal-green-50: #37c37f; --pal-orange-65: #e66300; --pal-neutral-160: #0b1628; --pal-neutral-80: #5a6d8c; --pal-blue-30: #85baff;
+  --pal-purple-60: #b366ff; --pal-purple-80: #8033cc; --pal-purple-40: #cc99ff; --pal-red-65: #c72323;
+  --pal-magenta-50: #e354a7; --pal-orange-50: #ff8629; --pal-yellow-70: #ccaa00; --pal-neutral-40: #cad3e2;
+  --pal-neutral-150: #111c2c; --pal-neutral-50: #8fa0bd;
+}
+html[data-palette='mono'][data-variant='final'][data-theme='dark-theme'] {
+  --yellow-20: #332b00; --yellow-30: #332b00;
+}
+
+/* Black Final: admin pages read MODULE-named variables (module + colour + role). Light = the same palette step as before;
+   Dark = nearest palette shade (Zeni, 4 Dec 2026). Blue and Black never define these, so they fall back to the old step. */
+html[data-palette='mono'][data-variant='final'] {
+  --compliance-benchmark-blue-border: var(--blue-20);
+  --compliance-benchmark-red-border-strong: var(--red-30);
+  --compliance-benchmark-warning-tag-bg: var(--detail-tag-warning-bg);
+  --form-rule-orange-text: var(--orange-70);
+  --lifecycle-sync-yellow-border-strong: var(--yellow-30);
+  --lifecycle-sync-warning-tag-bg: var(--detail-tag-warning-bg);
+  --request-form-red-border: var(--red-20);
+  --request-form-red-border-strong: var(--red-30);
+  --user-survey-warning-tag-bg: var(--detail-tag-warning-bg);
+  --deployment-policy-red-border: var(--red-20);
+  --deployment-policy-yellow-border: var(--yellow-20);
+  --deployment-policy-warning-tag-bg: var(--detail-tag-warning-bg);
+  --form-rule-warning-tag-bg: var(--detail-tag-warning-bg);
+  --form-rule-red-border: var(--red-20);
+  --form-rule-orange-border-strong: var(--orange-30);
+  --form-rule-green-text: var(--green-70);
+  --form-rule-red-border-strong: var(--red-30);
+  --form-rule-yellow-border-strong: var(--yellow-30);
+  --form-rule-blue-bg: var(--blue-10);
+  --form-rule-orange-bg: var(--orange-10);
+  --form-rule-yellow-border: var(--yellow-20);
+  --form-rule-orange-border: var(--orange-20);
+  --form-rule-lime-bg: var(--lime-10);
+  --form-rule-yellow-bg: var(--yellow-05);
+  --form-rule-blue-border: var(--blue-20);
+  --form-rule-orange-text-strong: var(--orange-80);
+  --form-builder-warning-tag-bg: var(--detail-tag-warning-bg);
+  --user-survey-yellow-border-strong: var(--yellow-30);
+  --user-survey-red-border: var(--red-20);
+}
+html[data-palette='mono'][data-variant='final'][data-theme='dark-theme'] {
+  --compliance-benchmark-blue-border: #2b3950; /* Neutral/110 */
+  --compliance-benchmark-red-border-strong: #310c0c; /* Red/100 */
+  --compliance-benchmark-warning-tag-bg: #331600; /* Orange/100 */
+  --form-rule-orange-text: #ffb67a; /* Orange/40 */
+  --lifecycle-sync-yellow-border-strong: #332b00; /* Yellow/100 */
+  --lifecycle-sync-warning-tag-bg: #331600; /* Orange/100 */
+  --request-form-red-border: #730c0c; /* Red/90 (Zeni) */
+  --request-form-red-border-strong: #310c0c; /* Red/100 */
+  --user-survey-warning-tag-bg: #331600; /* Orange/100 */
+  --deployment-policy-red-border: #730c0c; /* Red/90 (Zeni) */
+  --deployment-policy-yellow-border: #332b00; /* Yellow/100 */
+  --deployment-policy-warning-tag-bg: #331600; /* Orange/100 */
+  --form-rule-warning-tag-bg: #331600; /* Orange/100 */
+  --form-rule-red-border: #730c0c; /* Red/90 (Zeni) */
+  --form-rule-orange-border-strong: #331600; /* Orange/100 */
+  --form-rule-green-text: #79d8a8; /* Green/30 */
+  --form-rule-red-border-strong: #310c0c; /* Red/100 */
+  --form-rule-yellow-border-strong: #332b00; /* Yellow/100 */
+  --form-rule-blue-bg: #2b3950; /* Neutral/110 */
+  --form-rule-orange-bg: #331600; /* Orange/100 */
+  --form-rule-yellow-border: #332b00; /* Yellow/100 */
+  --form-rule-orange-border: #2b3950; /* Neutral/110 */
+  --form-rule-lime-bg: #154742; /* Teal/100 */
+  --form-rule-yellow-bg: #332b00; /* Yellow/100 */
+  --form-rule-blue-border: #2b3950; /* Neutral/110 */
+  --form-rule-orange-text-strong: #ffb67a; /* Orange/40 */
+  --form-builder-warning-tag-bg: #331600; /* Orange/100 */
+  --user-survey-yellow-border-strong: #332b00; /* Yellow/100 */
+  --user-survey-red-border: #730c0c; /* Red/90 (Zeni) */
+}
+/* Black Final: Support Portal condition-builder avatars and the Compliance Benchmark empty-state drawing (fixed colours -> palette). */
+html[data-palette='mono'][data-variant='final'] {
+  --support-portal-avatar-green: #228756; /* Green/70 */
+  --support-portal-avatar-teal: #238b80;  /* Teal/70 */
+  --compliance-benchmark-art-border: #e3e8f2; /* Neutral/30 */
+}
+
+/* Black Final: colours that read well in BOTH themes, moved to the nearest palette shade that passes contrast in Light and Dark (4 Dec 2026). */
+html[data-palette='mono'][data-variant='final'] {
+  --pal-red-60: #db132a;
+  --pal-neutral-100: #485875;
+  --pal-cyan-10: #e4f5fb;
+  --pal-green-60: #2ba66b;
+  --pal-red-50: #ec5b5b;
+  --pal-cyan-70: #0d7ca0;
+  --pal-neutral-60: #7186a8;
+  --pal-orange-20: #ffe3cc;
+  --pal-yellow-80: #998000;
+  --pal-magenta-60: #e02495;
+  --pal-lime-70: #588820;
+  --pal-orange-70: #cc5800;
+  --pal-indigo-50: #7a83d1;
+  --pal-green-70: #228756;
+  --pal-blue-55: #2474ff;
+  --pal-indigo-60: #4f5bc4;
+  --pal-green-90: #12452b;
+  --pal-yellow-100: #332b00;
+  --pal-red-90: #4b0b0b;
+  --pal-neutral-130: #1d2b3e;
+  --pal-green-100: #0a2417;
+  --pal-blue-50: #337eff;
+  --pal-neutral-90: #516281;
+}
+
+/* Black Final: colours that were the SAME in Light and Dark but read well in only one theme now have a palette PAIR
+   (--dual-<light family>-<light step>-<dark step>), and the rest that work in both took one palette shade (4 Dec 2026).
+   The failing theme keeps the contrast the colour has where it works. Blue and Black fall back to the old colour. */
+html[data-palette='mono'][data-variant='final'] {
+  --dual-neutral-110-80: #2b3950; /* Neutral/110 */
+  --dual-neutral-30-140: #e3e8f2; /* Neutral/30 */
+  --dual-blue-50-40: #337eff; /* Blue/50 */
+  --dual-indigo-20-90: #dadcf7; /* Indigo/20 */
+  --dual-yellow-80-60: #998000; /* Yellow/80 */
+  --dual-green-80-50: #1b6540; /* Green/80 */
+  --dual-cyan-60-50: #0f91bd; /* Cyan/60 */
+  --dual-orange-80-65: #994200; /* Orange/80 */
+  --dual-purple-40-90: #cc99ff; /* Purple/40 */
+  --dual-magenta-50-70: #e354a7; /* Magenta/50 */
+  --dual-orange-70-50: #cc5800; /* Orange/70 */
+  --dual-yellow-90-70: #665500; /* Yellow/90 */
+  --dual-neutral-40-120: #cad3e2; /* Neutral/40 */
+  --dual-neutral-100-60: #485875; /* Neutral/100 */
+  --dual-neutral-110-60: #2b3950; /* Neutral/110 */
+  --dual-neutral-90-50: #516281; /* Neutral/90 */
+  --dual-magenta-10-100: #fde2ef; /* Magenta/10 */
+  --dual-cyan-80-50: #0d6887; /* Cyan/80 */
+  --dual-green-80-60: #1b6540; /* Green/80 */
+  --dual-green-80-40: #1b6540; /* Green/80 */
+  --dual-green-10-100: #d4f2e3; /* Green/10 */
+  --dual-orange-80-70: #994200; /* Orange/80 */
+  --dual-red-70-60: #ac1111; /* Red/70 */
+  --dual-purple-80-70: #8033cc; /* Purple/80 */
+  --dual-indigo-60-20: #4f5bc4; /* Indigo/60 */
+  --dual-indigo-60-40: #4f5bc4; /* Indigo/60 */
+  --dual-neutral-100-80: #485875; /* Neutral/100 */
+  --dual-indigo-10-100: #f2f3fd; /* Indigo/10 */
+  --dual-purple-05-100: #faf5ff; /* Purple/05 */
+  --dual-cyan-80-20: #0d6887; /* Cyan/80 */
+  --dual-red-10-90: #fdecec; /* Red/10 */
+  --dual-yellow-10-100: #fff8db; /* Yellow/10 */
+  --dual-yellow-20-100: #ffedb3; /* Yellow/20 */
+  --dual-green-60-80: #2ba66b; /* Green/60 */
+  --dual-purple-90-70: #6626a6; /* Purple/90 */
+  --dual-indigo-70-60: #3945ac; /* Indigo/70 */
+  --dual-neutral-70-50: #677fa2; /* Neutral/70 */
+  --dual-indigo-60-30: #4f5bc4; /* Indigo/60 */
+  --dual-cyan-20-100: #c6eaf6; /* Cyan/20 */
+  --dual-purple-10-100: #f2e5ff; /* Purple/10 */
+  --dual-indigo-50-30: #7a83d1; /* Indigo/50 */
+  --dual-indigo-50-40: #7a83d1; /* Indigo/50 */
+  --dual-yellow-80-70: #998000; /* Yellow/80 */
+  --dual-purple-80-60: #8033cc; /* Purple/80 */
+  --dual-orange-20-100: #ffe3cc; /* Orange/20 */
+  --dual-indigo-70-50: #3945ac; /* Indigo/70 */
+  --dual-indigo-30-90: #bfc4ed; /* Indigo/30 */
+  --dual-neutral-30-130: #e3e8f2; /* Neutral/30 */
+  --dual-green-70-40: #228756; /* Green/70 */
+  --dual-red-50-50: #ec5b5b; /* Red/50 */
+  --dual-green-70-50: #228756; /* Green/70 */
+  --dual-magenta-60-50: #e02495; /* Magenta/60 */
+  --dual-lime-70-50: #588820; /* Lime/70 */
+  --dual-lime-100-70: #304715; /* Lime/100 */
+  --dual-yellow-90-80: #665500; /* Yellow/90 */
+  --dual-indigo-90-60: #272e68; /* Indigo/90 */
+  --dual-purple-80-30: #8033cc; /* Purple/80 */
+  --dual-neutral-40-110: #cad3e2; /* Neutral/40 */
+  --dual-neutral-40-130: #cad3e2; /* Neutral/40 */
+  --dual-neutral-70-40: #677fa2; /* Neutral/70 */
+  --dual-purple-80-20: #8033cc; /* Purple/80 */
+  --dual-teal-80-30: #1f7a71; /* Teal/80 */
+  --dual-cyan-60-40: #0f91bd; /* Cyan/60 */
+  --dual-indigo-30-80: #bfc4ed; /* Indigo/30 */
+  --dual-yellow-05-100: #fffbf0; /* Yellow/05 */
+  --dual-orange-10-100: #fdf4ec; /* Orange/10 */
+  --dual-red-65-50: #c72323; /* Red/65 */
+  --dual-red-50-40: #ec5b5b; /* Red/50 */
+  --dual-red-50-30: #ec5b5b; /* Red/50 */
+  --dual-green-20-90: #a4e5c4; /* Green/20 */
+  --dual-neutral-90-40: #516281; /* Neutral/90 */
+  --dual-orange-80-50: #994200; /* Orange/80 */
+  --dual-orange-20-90: #ffe3cc; /* Orange/20 */
+  --dual-orange-30-10: #ffcda3; /* Orange/30 */
+  --pal-neutral-30: #e3e8f2;
+  --pal-cyan-60: #0f91bd;
+  --pal-neutral-140: #172336;
+  --pal-indigo-20: #dadcf7;
+  --pal-neutral-120: #243147;
+  --pal-cyan-100: #0b3f50;
+  --pal-indigo-100: #1a1e42;
+  --pal-cyan-20: #c6eaf6;
+  --pal-indigo-30: #bfc4ed;
+  --pal-yellow-30: #ffe48a;
+  --pal-lime-40: #a9d378;
+}
+html[data-palette='mono'][data-variant='final'][data-theme='dark-theme'] {
+  --dual-neutral-110-80: #5a6d8c; /* Neutral/80 */
+  --dual-neutral-30-140: #172336; /* Neutral/140 */
+  --dual-blue-50-40: #61a3ff; /* Blue/40 */
+  --dual-indigo-20-90: #272e68; /* Indigo/90 */
+  --dual-yellow-80-60: #f2bc1c; /* Yellow/60 */
+  --dual-green-80-50: #37c37f; /* Green/50 */
+  --dual-cyan-60-50: #2bb5e3; /* Cyan/50 */
+  --dual-orange-80-65: #e66300; /* Orange/65 */
+  --dual-purple-40-90: #6626a6; /* Purple/90 */
+  --dual-magenta-50-70: #ae1e79; /* Magenta/70 */
+  --dual-orange-70-50: #ff8629; /* Orange/50 */
+  --dual-yellow-90-70: #ccaa00; /* Yellow/70 */
+  --dual-neutral-40-120: #243147; /* Neutral/120 */
+  --dual-neutral-100-60: #7186a8; /* Neutral/60 */
+  --dual-neutral-110-60: #7186a8; /* Neutral/60 */
+  --dual-neutral-90-50: #8fa0bd; /* Neutral/50 */
+  --dual-magenta-10-100: #4b1136; /* Magenta/100 */
+  --dual-cyan-80-50: #2bb5e3; /* Cyan/50 */
+  --dual-green-80-60: #2ba66b; /* Green/60 */
+  --dual-green-80-40: #4ccd8e; /* Green/40 */
+  --dual-green-10-100: #0a2417; /* Green/100 */
+  --dual-orange-80-70: #cc5800; /* Orange/70 */
+  --dual-red-70-60: #db132a; /* Red/60 */
+  --dual-purple-80-70: #a64dff; /* Purple/70 */
+  --dual-indigo-60-20: #dadcf7; /* Indigo/20 */
+  --dual-indigo-60-40: #9fa6df; /* Indigo/40 */
+  --dual-neutral-100-80: #5a6d8c; /* Neutral/80 */
+  --dual-indigo-10-100: #1a1e42; /* Indigo/100 */
+  --dual-purple-05-100: #402060; /* Purple/100 */
+  --dual-cyan-80-20: #c6eaf6; /* Cyan/20 */
+  --dual-red-10-90: #4b0b0b; /* Red/90 */
+  --dual-yellow-10-100: #332b00; /* Yellow/100 */
+  --dual-yellow-20-100: #332b00; /* Yellow/100 */
+  --dual-green-60-80: #1b6540; /* Green/80 */
+  --dual-purple-90-70: #a64dff; /* Purple/70 */
+  --dual-indigo-70-60: #4f5bc4; /* Indigo/60 */
+  --dual-neutral-70-50: #8fa0bd; /* Neutral/50 */
+  --dual-indigo-60-30: #bfc4ed; /* Indigo/30 */
+  --dual-cyan-20-100: #0b3f50; /* Cyan/100 */
+  --dual-purple-10-100: #402060; /* Purple/100 */
+  --dual-indigo-50-30: #bfc4ed; /* Indigo/30 */
+  --dual-indigo-50-40: #9fa6df; /* Indigo/40 */
+  --dual-yellow-80-70: #ccaa00; /* Yellow/70 */
+  --dual-purple-80-60: #b366ff; /* Purple/60 */
+  --dual-orange-20-100: #331600; /* Orange/100 */
+  --dual-indigo-70-50: #7a83d1; /* Indigo/50 */
+  --dual-indigo-30-90: #272e68; /* Indigo/90 */
+  --dual-neutral-30-130: #1d2b3e; /* Neutral/130 */
+  --dual-green-70-40: #4ccd8e; /* Green/40 */
+  --dual-red-50-50: #ec5b5b; /* Red/50 */
+  --dual-green-70-50: #37c37f; /* Green/50 */
+  --dual-magenta-60-50: #e354a7; /* Magenta/50 */
+  --dual-lime-70-50: #87c83c; /* Lime/50 */
+  --dual-lime-100-70: #588820; /* Lime/70 */
+  --dual-yellow-90-80: #998000; /* Yellow/80 */
+  --dual-indigo-90-60: #4f5bc4; /* Indigo/60 */
+  --dual-purple-80-30: #d9b3ff; /* Purple/30 */
+  --dual-neutral-40-110: #2b3950; /* Neutral/110 */
+  --dual-neutral-40-130: #1d2b3e; /* Neutral/130 */
+  --dual-neutral-70-40: #cad3e2; /* Neutral/40 */
+  --dual-purple-80-20: #e6ccff; /* Purple/20 */
+  --dual-teal-80-30: #c8eae7; /* Teal/30 */
+  --dual-cyan-60-40: #6cc7e5; /* Cyan/40 */
+  --dual-indigo-30-80: #303988; /* Indigo/80 */
+  --dual-yellow-05-100: #332b00; /* Yellow/100 */
+  --dual-orange-10-100: #331600; /* Orange/100 */
+  --dual-red-65-50: #ec5b5b; /* Red/50 */
+  --dual-red-50-40: #f58a8a; /* Red/40 */
+  --dual-red-50-30: #f6b1b1; /* Red/30 */
+  --dual-green-20-90: #12452b; /* Green/90 */
+  --dual-neutral-90-40: #cad3e2; /* Neutral/40 */
+  --dual-orange-80-50: #ff8629; /* Orange/50 */
+  --dual-orange-20-90: #662c00; /* Orange/90 */
+  --dual-orange-30-10: #fdf4ec; /* Orange/10 */
+}
+
+/* Black Final: Motadata logo dots, light end of their gradient. One shade in both themes keeps the gradient (Zeni, 7 Dec 2026). */
+html[data-palette='mono'][data-variant='final'] { --pal-cyan-50: #2bb5e3; }
+
+/* Black Final Dark: the 11 accent steps that were off the palette in Dark, set to the nearest palette shade (Zeni, 7 Dec 2026). */
+html[data-palette='mono'][data-variant='final'][data-theme='dark-theme'] {
+  --red-30: #310c0c;      /* Red/100 */
+  --magenta-05: #1a1e42;  /* Indigo/100 */
+  --orange-30: #331600;   /* Orange/100 */
+  --cyan-30: #0d556d;     /* Cyan/90 */
+  --indigo-20: #485875;   /* Neutral/100 */
+  --orange-20: #2b3950;   /* Neutral/110 */
+  --green-30: #154742;    /* Teal/100 */
+  --blue-20: #2b3950;     /* Neutral/110 */
+  --blue-05: #2b3950;     /* Neutral/110 */
+  --magenta-30: #4b1136;  /* Magenta/100 */
+  --lime-30: #12452b;     /* Green/90 */
+}
+
 /* Form Rules guide video (Zeni, 14 Dec 2026) — Black Final DARK only: the scene's ground is the darkest layer
    (the page) and its three cards — header, form, Help guide — sit one step lighter (no outline), as the real
    dark editor reads. Without these the cards were DARKER than the ground, so the depth read inside-out. */
@@ -1663,6 +2005,23 @@ html[data-palette='mono'][data-variant='final'][data-theme='dark-theme'] {
   --guide-card: #0b1627;     /* the nav / panel step */
   --guide-card-line: #1d2a3e;
 }
+
+/* The toast close cross is on (App Toaster closeButton) but shown only by Theme Final's soft toast. */
+[data-sonner-toast] [data-close-button] { display: none; }
+[data-tf-only] { display: none; }
+
+/* MarqueeText: a cut line scrolls left in a loop while hovered (17 Dec 2026). */
+@keyframes mq-run { from { transform: translateX(0); } to { transform: translateX(var(--mq-shift)); } }
+.mq-run { animation: mq-run linear infinite; animation-delay: 300ms; will-change: transform; }
+@media (prefers-reduced-motion: reduce) { .mq-run { animation: none; } }
+
+/* V1 AI pill docked into the left menu (Zeni, 21 Dec 2026): the tile, and 2px shorter rows so the menu still fits. */
+[data-nav-rail][data-ai-docked] .nav-rail-item { height: 38px; }
+.ai-rail-tile { border: 1.5px solid transparent; cursor: pointer;
+  background: linear-gradient(var(--nav-panel-bg,#f9fafb), var(--nav-panel-bg,#f9fafb)) padding-box,
+    linear-gradient(135deg, rgba(76,177,254,.75), rgba(115,30,251,.7) 55%, rgba(249,17,227,.6)) border-box; }
+.ai-rail-tile:hover { background: linear-gradient(var(--nav-pill-hover, var(--dropdown-hover-background,#f1f5f9)), var(--nav-pill-hover, var(--dropdown-hover-background,#f1f5f9))) padding-box,
+    linear-gradient(135deg, rgba(76,177,254,.9), rgba(115,30,251,.85) 55%, rgba(249,17,227,.75)) border-box; }
 
 /* BOM › Applications, the Ingest source chip (Zeni, 21 Dec 2026): one step darker in Light (purple-100, was purple-50),
    one step lighter in Dark (purple-500 at 20%, was 12%). */
@@ -1694,3 +2053,42 @@ html[data-theme='dark-theme'] {
   --lic-unknown-bg: var(--detail-pill-bg, #1d2a3e); --lic-unknown-text: var(--detail-text-secondary, #a3b1c6);
   --lic-permissive-bg: var(--detail-tag-success-bg, #154742); --lic-permissive-text: var(--detail-tag-success-text, #79d8a8);
 }
+
+/* Detail-page Overview widgets (Zeni, 26 Dec 2026): inner cards are OUTLINED in Light and Dark (OV_INNER); filled tiles only where a widget asks for one. */
+/* Light: nothing inside a widget body is filled — inner cards, Impact pills and software chips keep only their line
+   (Zeni, 26 Dec 2026). Hover fills are left as they are (:not(:hover)). */
+html:not([data-theme="dark-theme"]) [data-drawer] :is([data-ov] .tbody, [data-ov-plain]) :is(.ov-inner, .group\/imp, .group\/sw):not(:hover) { background-color: transparent !important; }
+/* Detail-page content tabs fill the tab row's height (Zeni, 27 Dec 2026). The row centres its tabs, and a tab with a
+   count badge is 48px tall while a plain one is 47px, so the plain tabs floated half a pixel above the line and their
+   hover band stopped short of it. Every theme. */
+[data-drawer] .overflow-x-clip > button.border-b-2 { align-self: stretch; }
+/* A panel card's header hover band must not touch the first row under it: 2px between them wherever the body has no
+   top padding of its own (Requester Information and its siblings; Zeni, 27 Dec 2026). Every theme. */
+[data-drawer] button.w-full.p-4[class*='hover:bg-'] + div:not([class*='pt-']):not([class*='py-']):not([class~='p-4']):not([class~='p-3']) { margin-top: 2px; }
+/* Overview cards (Zeni, 27 Dec 2026): the tinted-icon card's tile is its icon colour at 10% (Light) / 12% (Dark);
+   "View more" / "+N more" links appear only while the card is hovered. */
+.ov-tint-tile { background-color: color-mix(in srgb, var(--ov-tint) 10%, transparent); }
+html[data-theme='dark-theme'] .ov-tint-tile { background-color: color-mix(in srgb, var(--ov-tint) 12%, transparent); }
+[data-ov] .ov-more { opacity: 0; transition: opacity .15s; }
+[data-ov]:hover .ov-more, [data-ov] .ov-more:focus-visible { opacity: 1; }
+/* Detail pages (Zeni, 27 Dec 2026): every search box is exactly 32px, in any tab and in the properties panel, and it
+   shows the focus line while you type in it. Every theme. */
+[data-drawer] input:is([placeholder^="Search" i], [placeholder^="Select field" i])[class*="border"] { height: 32px !important; padding-top: 0 !important; padding-bottom: 0 !important; }
+[data-drawer] :is(div, label)[class*="border"]:has(> input:is([placeholder^="Search" i], [placeholder^="Select field" i])) { height: 32px !important; padding-top: 0 !important; padding-bottom: 0 !important; box-sizing: border-box; }
+[data-drawer] input:is([placeholder^="Search" i], [placeholder^="Select field" i])[class*="border"]:focus,
+[data-drawer] :is(div, label)[class*="border"]:has(> input:is([placeholder^="Search" i], [placeholder^="Select field" i]):focus) { border-color: var(--focus-color, #3D8BD0) !important; }
+/* Detail pages and side drawers (Zeni, 27 Dec 2026): a grid runs end to end like the inline tab line — its scroll box
+   ignores the tab pane's side padding, and the first / last cells take that padding back so the text stays in place.
+   Grids inside a card, a widget or the properties panel are left alone. Every theme. */
+:is([data-drawer], [role='dialog'], .fixed) :is(.px-6, .px-5, .px-4) > :is(div[class*='overflow-x-auto'], div[class*='overflow-auto']):not([class*='rounded'][class~='border']):has(> table):not(:is([data-ov], [data-ov-plain], [data-onboarding='ticket-properties'], [data-props-panel], [class*='rounded'][class*='border']) *) { margin-inline: calc(-1 * var(--bleed, 24px)); }
+:is([data-drawer], [role='dialog'], .fixed) .px-6 > :is(div[class*='overflow-x-auto'], div[class*='overflow-auto']):not([class*='rounded'][class~='border']):has(> table) { --bleed: 24px; }
+:is([data-drawer], [role='dialog'], .fixed) .px-5 > :is(div[class*='overflow-x-auto'], div[class*='overflow-auto']):not([class*='rounded'][class~='border']):has(> table) { --bleed: 20px; }
+:is([data-drawer], [role='dialog'], .fixed) .px-4 > :is(div[class*='overflow-x-auto'], div[class*='overflow-auto']):not([class*='rounded'][class~='border']):has(> table) { --bleed: 16px; }
+:is([data-drawer], [role='dialog'], .fixed) :is(.px-6, .px-5, .px-4) > :is(div[class*='overflow-x-auto'], div[class*='overflow-auto']):not([class*='rounded'][class~='border']):not(:is([data-ov], [data-ov-plain], [data-onboarding='ticket-properties'], [data-props-panel], [class*='rounded'][class*='border']) *) > table tr > :first-child { padding-left: calc(var(--bleed, 24px) + 16px) !important; }
+:is([data-drawer], [role='dialog'], .fixed) :is(.px-6, .px-5, .px-4) > :is(div[class*='overflow-x-auto'], div[class*='overflow-auto']):not([class*='rounded'][class~='border']):not(:is([data-ov], [data-ov-plain], [data-onboarding='ticket-properties'], [data-props-panel], [class*='rounded'][class*='border']) *) > table tr > :last-child { padding-right: calc(var(--bleed, 24px) + 16px) !important; }
+:is([data-drawer], [role='dialog'], .fixed) :is(.px-6, .px-5, .px-4) > div:not([class]) > :is(div[class*='overflow-x-auto'], div[class*='overflow-auto']):not([class*='rounded'][class~='border']):has(> table):not(:is([data-ov], [data-ov-plain], [data-onboarding='ticket-properties'], [data-props-panel], [class*='rounded'][class*='border']) *) { margin-inline: calc(-1 * var(--bleed, 24px)); }
+:is([data-drawer], [role='dialog'], .fixed) .px-6 > div:not([class]) > :is(div[class*='overflow-x-auto'], div[class*='overflow-auto']):not([class*='rounded'][class~='border']):has(> table) { --bleed: 24px; }
+:is([data-drawer], [role='dialog'], .fixed) .px-5 > div:not([class]) > :is(div[class*='overflow-x-auto'], div[class*='overflow-auto']):not([class*='rounded'][class~='border']):has(> table) { --bleed: 20px; }
+:is([data-drawer], [role='dialog'], .fixed) .px-4 > div:not([class]) > :is(div[class*='overflow-x-auto'], div[class*='overflow-auto']):not([class*='rounded'][class~='border']):has(> table) { --bleed: 16px; }
+:is([data-drawer], [role='dialog'], .fixed) :is(.px-6, .px-5, .px-4) > div:not([class]) > :is(div[class*='overflow-x-auto'], div[class*='overflow-auto']):not([class*='rounded'][class~='border']):not(:is([data-ov], [data-ov-plain], [data-onboarding='ticket-properties'], [data-props-panel], [class*='rounded'][class*='border']) *) > table tr > :first-child { padding-left: calc(var(--bleed, 24px) + 16px) !important; }
+:is([data-drawer], [role='dialog'], .fixed) :is(.px-6, .px-5, .px-4) > div:not([class]) > :is(div[class*='overflow-x-auto'], div[class*='overflow-auto']):not([class*='rounded'][class~='border']):not(:is([data-ov], [data-ov-plain], [data-onboarding='ticket-properties'], [data-props-panel], [class*='rounded'][class*='border']) *) > table tr > :last-child { padding-right: calc(var(--bleed, 24px) + 16px) !important; }

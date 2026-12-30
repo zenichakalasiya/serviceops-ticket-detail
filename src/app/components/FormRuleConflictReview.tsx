@@ -233,8 +233,8 @@ export function FormRuleConflictReview({ conflicts, rules, fieldLabel, onJump, o
             const here = entry.items.filter((x) => x.fieldId === fid);
             const alsoRules = rulesOf(byField.find((f) => f.fieldId === fid)?.items ?? []).filter((id) => id !== entry.rule.id);
             return (
-              <div key={fid} className={'rounded-xl bg-[color:var(--detail-surface,#F4F6FA)] p-3 transition-shadow ' + (focusField === fid ? 'ring-2 ring-[color:var(--detail-accent,#3D8BD0)]/30' : '')}>
-                <div className="sticky top-[28px] z-10 -mx-3 -mt-3 mb-0 flex items-center gap-2 rounded-t-xl bg-[color:var(--detail-surface,#F4F6FA)] px-3.5 pb-2.5 pt-3">
+              <div key={fid} data-fr-l2="" className={'rounded-xl bg-[color:var(--detail-surface,#F4F6FA)] p-3 transition-shadow ' + (focusField === fid ? 'ring-2 ring-[color:var(--detail-accent,#3D8BD0)]/30' : '')}>
+                <div data-fr-l2="" className="sticky top-[28px] z-10 -mx-3 -mt-3 mb-0 flex items-center gap-2 rounded-t-xl bg-[color:var(--detail-surface,#F4F6FA)] px-3.5 pb-2.5 pt-3">
                   <span className="text-[14px] font-semibold text-[color:var(--page-text-color,#1D2A3E)]">{fieldLabel(fid)}</span>
 
                 </div>
@@ -256,8 +256,8 @@ export function FormRuleConflictReview({ conflicts, rules, fieldLabel, onJump, o
             const here = entry.items.filter((x) => x.other.id === rid);
             const rule = here[0].other;
             return (
-              <div key={rid} className="group/rc rounded-xl bg-[color:var(--detail-surface,#F4F6FA)] p-3">
-                <div className="sticky top-[28px] z-10 -mx-3 -mt-3 mb-0 flex items-center gap-2 rounded-t-xl bg-[color:var(--detail-surface,#F4F6FA)] px-3.5 pb-2.5 pt-3">
+              <div key={rid} data-fr-l2="" className="group/rc rounded-xl bg-[color:var(--detail-surface,#F4F6FA)] p-3">
+                <div data-fr-l2="" className="sticky top-[28px] z-10 -mx-3 -mt-3 mb-0 flex items-center gap-2 rounded-t-xl bg-[color:var(--detail-surface,#F4F6FA)] px-3.5 pb-2.5 pt-3">
                   <span className="truncate text-[14px] font-semibold text-[color:var(--page-text-color,#1D2A3E)]">{rule.name}</span>
                   {/* Shown on hover of the card, top-right, so a list of rules stays quiet until you reach for one. */}
                   <button type="button" onClick={() => onOpenRule(rid)} className={RULE_CTA + ' ml-auto -my-1 opacity-0 focus:opacity-100 group-hover/rc:opacity-100'}>Open rule <ArrowUpRight size={13} /></button>
@@ -437,7 +437,7 @@ export function FormRuleConflictReview({ conflicts, rules, fieldLabel, onJump, o
       {accordion ? accordionView : (
         /* No divider lines: the list is its own soft grey panel, the detail sits beside it on white. */
         <div className="flex min-h-0 flex-1 gap-4 px-3 pb-4">
-          <div className="flex w-[280px] flex-shrink-0 flex-col rounded-md bg-[color:var(--detail-surface,#F4F6FA)] p-2">
+          <div data-fr-l2="" className="flex w-[280px] flex-shrink-0 flex-col rounded-md bg-[color:var(--detail-surface,#F4F6FA)] p-2">
             <div className="relative mb-2 flex-shrink-0">
               <Search size={13} className="absolute left-2.5 top-1/2 -translate-y-1/2 text-[color:var(--detail-text-faint,#98A2B3)]" />
               <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={mode === 'rule' ? 'Search rules...' : 'Search fields...'}

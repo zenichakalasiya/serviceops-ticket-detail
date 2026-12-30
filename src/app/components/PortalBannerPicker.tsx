@@ -54,12 +54,12 @@ export function PortalBannerPicker({ value, onPick, onUpload, onClose, anchor }:
     <div
       ref={ref}
       style={{ position: 'fixed', top, left, width: W, maxHeight: H }}
-      className="z-[10000] flex flex-col overflow-hidden rounded-lg border border-[#E5E7EB] bg-white shadow-[0_12px_32px_rgba(16,24,40,0.18)]"
+      className="z-[10000] flex flex-col overflow-hidden rounded-lg border border-[color:var(--dual-neutral-30-140,#E5E7EB)] bg-white shadow-[0_12px_32px_rgba(16,24,40,0.18)]"
     >
-      <div className="flex items-center gap-2 border-b border-[#E5E7EB] px-3 py-2.5">
+      <div className="flex items-center gap-2 border-b border-[color:var(--dual-neutral-30-140,#E5E7EB)] px-3 py-2.5">
         <Images size={15} className="flex-shrink-0 text-[#64748B]" />
-        <span className="flex-1 text-[13px] font-semibold text-[#364658]">Choose a banner</span>
-        <button onClick={onClose} className="flex size-7 items-center justify-center rounded text-[#64748B] transition-colors hover:bg-[#F3F4F6]"><X size={15} /></button>
+        <span className="flex-1 text-[13px] font-semibold text-[color:var(--dual-neutral-110-80,#364658)]">Choose a banner</span>
+        <button onClick={onClose} className="flex size-7 items-center justify-center rounded text-[#64748B] transition-colors hover:bg-[color:var(--dropdown-hover-background,#F3F4F6)]"><X size={15} /></button>
       </div>
 
       <div className="min-h-0 flex-1 overflow-y-auto px-3 py-3">
@@ -75,7 +75,7 @@ export function PortalBannerPicker({ value, onPick, onUpload, onClose, anchor }:
                     onClick={() => { onPick(b); onClose(); }}
                     title={b.name}
                     className={`group overflow-hidden rounded border text-left transition-all ${
-                      on ? 'border-[#3D8BD0] ring-2 ring-[#3D8BD0]/25' : 'border-[#E5E7EB] hover:border-[#3D8BD0]'
+                      on ? 'border-[#3D8BD0] ring-2 ring-[#3D8BD0]/25' : 'border-[color:var(--dual-neutral-30-140,#E5E7EB)] hover:border-[#3D8BD0]'
                     }`}
                   >
                     {/* ⚠️ The ARTWORK, and nothing under it. The name and the note said less about a
@@ -106,10 +106,10 @@ export function PortalBannerPicker({ value, onPick, onUpload, onClose, anchor }:
 
       {/* ⚠️ Upload stays reachable FROM here. Someone who opened the gallery and found nothing they
           liked should not have to close it and hunt for the other button. */}
-      <div className="border-t border-[#E5E7EB] px-3 py-2.5">
+      <div className="border-t border-[color:var(--dual-neutral-30-140,#E5E7EB)] px-3 py-2.5">
         <button
           onClick={() => { onUpload(); onClose(); }}
-          className="inline-flex h-8 w-full items-center justify-center gap-1.5 rounded border border-[#DFE5ED] bg-white text-[12px] font-medium text-[#364658] transition-colors hover:border-[#3D8BD0] hover:text-[#3D8BD0]"
+          className="inline-flex h-8 w-full items-center justify-center gap-1.5 rounded border border-[#DFE5ED] bg-white text-[12px] font-medium text-[color:var(--dual-neutral-110-80,#364658)] transition-colors hover:border-[#3D8BD0] hover:text-[#3D8BD0]"
         ><Upload size={13} /> Upload my own image</button>
       </div>
     </div>,

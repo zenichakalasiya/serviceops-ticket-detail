@@ -18,19 +18,19 @@ const o = (labels: string[]) => labels.map((label) => ({ label }));
 
 /** The patch-severity ladder Microsoft and the module's own table use. */
 export const VULN_SEVERITY_OPTIONS = [
-  { label: 'Critical', color: 'var(--red-60,#DC2626)' },
-  { label: 'Important', color: 'var(--orange-65,#F97316)' },
-  { label: 'Moderate', color: 'var(--yellow-60,#F59E0B)' },
-  { label: 'Low', color: 'var(--green-50,#22C55E)' },
+  { label: 'Critical', color: 'var(--lvl-4,var(--red-60,#DC2626))' },
+  { label: 'Important', color: 'var(--lvl-3,var(--orange-65,#F97316))' },
+  { label: 'Moderate', color: 'var(--lvl-2,var(--yellow-60,#F59E0B))' },
+  { label: 'Low', color: 'var(--lvl-1,var(--green-50,#22C55E))' },
   { label: 'Unspecified', color: '#94A3B8' },
 ];
 
 /** The CVSS severity ladder — a CVE is rated on this, not on the patch ladder above. */
 export const CVE_SEVERITY_OPTIONS = [
-  { label: 'Critical', color: 'var(--red-60,#DC2626)' },
-  { label: 'High', color: 'var(--red-60,#EF4444)' },
-  { label: 'Medium', color: 'var(--yellow-60,#F59E0B)' },
-  { label: 'Low', color: 'var(--green-50,#22C55E)' },
+  { label: 'Critical', color: 'var(--lvl-4,var(--red-60,#DC2626))' },
+  { label: 'High', color: 'var(--lvl-3,var(--red-60,#EF4444))' },
+  { label: 'Medium', color: 'var(--lvl-2,var(--yellow-60,#F59E0B))' },
+  { label: 'Low', color: 'var(--lvl-1,var(--green-50,#22C55E))' },
 ];
 
 /** Where a CVE sits in NVD's own workflow. */
@@ -43,10 +43,10 @@ export const CVE_STATUS_OPTIONS = [
 /* CVSS banded rather than offered as 0.0-10.0: "which of these are critical-scored" is a
    cut somebody makes, "which scored exactly 7.8" is not. */
 export const CVSS_BAND_OPTIONS = [
-  { label: 'Critical (9.0+)', color: 'var(--red-60,#DC2626)' },
-  { label: 'High (7.0–8.9)', color: 'var(--red-60,#EF4444)' },
-  { label: 'Medium (4.0–6.9)', color: 'var(--yellow-60,#F59E0B)' },
-  { label: 'Low (0.1–3.9)', color: 'var(--green-50,#22C55E)' },
+  { label: 'Critical (9.0+)', color: 'var(--lvl-4,var(--red-60,#DC2626))' },
+  { label: 'High (7.0–8.9)', color: 'var(--lvl-3,var(--red-60,#EF4444))' },
+  { label: 'Medium (4.0–6.9)', color: 'var(--lvl-2,var(--yellow-60,#F59E0B))' },
+  { label: 'Low (0.1–3.9)', color: 'var(--lvl-1,var(--green-50,#22C55E))' },
   { label: 'Not scored', color: '#94A3B8' },
 ];
 export const cvssBand = (n: number) =>
@@ -165,7 +165,7 @@ export const CVE_QUICK_FILTERS: QuickFilterDef[] = [
 export const ENDPOINT_HEALTH_OPTIONS = [
   { label: 'Healthy', color: 'var(--green-50,#22C55E)' },
   { label: 'Warning', color: 'var(--yellow-60,#F59E0B)' },
-  { label: 'Critical', color: 'var(--red-60,#DC2626)' },
+  { label: 'Critical', color: 'var(--lvl-4,var(--red-60,#DC2626))' },
   { label: 'Not reported', color: '#94A3B8' },
 ];
 export const ENDPOINT_AGENT_OPTIONS = [

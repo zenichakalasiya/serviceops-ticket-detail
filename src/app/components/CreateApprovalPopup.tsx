@@ -146,7 +146,7 @@ export function CreateApprovalPopup({ isOpen, onClose, approval }: CreateApprova
                 <div key={stage} className="group relative">
                   <button
                     onClick={() => setSelectedStage(stage)}
-                    className={`w-full px-3 py-2 rounded-lg text-left transition-colors ${
+                    className={`w-full px-3 py-2 rounded-[6px] text-left transition-colors ${
                       selectedStage === stage
                         ? 'bg-[color:var(--primary-button-bg,#3D8BD0)]/10 text-[color:var(--default-button-text,#364658)] border border-[color:var(--detail-accent,#3D8BD0)]'
                         : 'bg-[color:var(--page-background-color,#fff)] text-[color:var(--default-button-text,#364658)] border border-[color:var(--default-button-border,#DFE5ED)] hover:border-[color:var(--detail-accent,#3D8BD0)]'
@@ -175,7 +175,7 @@ export function CreateApprovalPopup({ isOpen, onClose, approval }: CreateApprova
               ))}
               <button
                 onClick={addStage}
-                className="w-full px-3 py-2 rounded-lg border border-dashed border-[color:var(--detail-accent,#3D8BD0)] text-[color:var(--detail-accent,#3D8BD0)] hover:bg-[color:var(--detail-pill-bg,#EFF6FF)] transition-colors flex items-center justify-center gap-1.5 text-[12px] font-medium"
+                className="w-full px-3 py-2 rounded border border-dashed border-[color:var(--detail-accent,#3D8BD0)] text-[color:var(--detail-accent,#3D8BD0)] hover:bg-[color:var(--detail-pill-bg,#EFF6FF)] transition-colors flex items-center justify-center gap-1.5 text-[12px] font-medium"
               >
                 <Plus size={14} />
                 Add Stage

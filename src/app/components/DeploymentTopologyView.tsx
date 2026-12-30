@@ -25,6 +25,7 @@ import {
   MoveHorizontal, MoveVertical, FolderOpen, Package, Maximize2, Minimize2,
 } from 'lucide-react';
 import { Tooltip, TooltipTrigger, TooltipContent } from './ui/tooltip';
+import { SeverityCell } from './columnLooks';
 
 /* Deployment Topology View — the THIRD view of the Deployment tab (next to card/list).
  * A horizontal left→right React Flow canvas (Superseded-map recipe, transposed) showing how
@@ -82,7 +83,7 @@ const KIND_META: Record<NodeKind, { label: string; color: string; icon: typeof S
   ds: { label: 'Distributed Server', color: 'var(--purple-60,#8B5CF6)', icon: Server },
   // Endpoints are never shown individually — the GROUP (Local Office / Remote Office N) is
   // always the last node of a branch.
-  group: { label: 'Endpoint Group', color: '#64748B', icon: Monitor },
+  group: { label: 'Endpoint Group', color: 'var(--canvas-node-grey,#64748B)', icon: Monitor },
   internet: { label: 'Internet', color: 'var(--green-50,#22C55E)', icon: Globe },
   // Package scenarios: the external source is a network share, not the vendor CDN.
   shareddir: { label: 'External Package Source', color: 'var(--green-50,#22C55E)', icon: FolderOpen },
@@ -91,20 +92,20 @@ const KIND_META: Record<NodeKind, { label: string; color: string; icon: typeof S
 const STATUS_META: Record<DeployStatus, { color: string; icon: typeof Clock; spin?: boolean }> = {
   Success: { color: 'var(--green-50,#12B76A)', icon: CheckCircle2 },
   Failed: { color: 'var(--red-60,#F04438)', icon: XCircle },
-  'In Progress': { color: 'var(--orange-50,#F79009)', icon: Loader2, spin: true },
-  Pending: { color: '#94A3B8', icon: Clock },
-  Waiting: { color: '#94A3B8', icon: Clock },
+  'In Progress': { color: 'var(--status-progress,var(--orange-50,#F79009))', icon: Loader2, spin: true },
+  Pending: { color: 'var(--canvas-muted,#94A3B8)', icon: Clock },
+  Waiting: { color: 'var(--canvas-muted,#94A3B8)', icon: Clock },
 };
 
 type EdgeKind = 'trigger' | 'distribution' | 'fileserver' | 'dsdownload' | 'internet' | 'shareddir' | 'fallback';
 const EDGE_META: Record<EdgeKind, { color: string; label: string; flow: string; dashed?: boolean }> = {
-  trigger: { color: '#94A3B8', label: 'Deployment Trigger', flow: 'Patch Deployment Flow' },
+  trigger: { color: 'var(--canvas-muted,#94A3B8)', label: 'Deployment Trigger', flow: 'Patch Deployment Flow' },
   distribution: { color: 'var(--detail-accent,#3D8BD0)', label: 'Patch Distribution', flow: 'Patch Distribution Flow' },
   fileserver: { color: 'var(--detail-accent,#3D8BD0)', label: 'File Server Download', flow: 'Patch Download Flow' },
   dsdownload: { color: 'var(--purple-60,#8B5CF6)', label: 'Distributed Server Download', flow: 'Patch Download Flow' },
   internet: { color: 'var(--green-50,#22C55E)', label: 'Internet Download', flow: 'Patch Download Flow' },
   shareddir: { color: 'var(--green-50,#22C55E)', label: 'Shared Directory Sync', flow: 'Package Source Flow' },
-  fallback: { color: '#CBD5E1', label: 'Fallback — Main File Server cache', flow: 'Patch Distribution Flow', dashed: true },
+  fallback: { color: 'var(--canvas-edge,#CBD5E1)', label: 'Fallback — Main File Server cache', flow: 'Patch Distribution Flow', dashed: true },
 };
 
 /* ------------------------------- scenarios ------------------------------- */
@@ -426,7 +427,7 @@ function buildFlow(sc: Scenario, collapsed: Set<string>, isDim: (n: TopoNode) =>
   // Connector color = the RECEIVING node's deployment status (4 colors only, per request):
   // Success green · Failed red · In Progress orange · everything queued gray.
   const statusColor = (s?: DeployStatus) =>
-    s === 'Success' ? 'var(--green-50,#12B76A)' : s === 'Failed' ? 'var(--red-60,#F04438)' : s === 'In Progress' ? 'var(--orange-50,#F79009)' : '#94A3B8';
+    s === 'Success' ? 'var(--green-50,#12B76A)' : s === 'Failed' ? 'var(--red-60,#F04438)' : s === 'In Progress' ? 'var(--status-progress,var(--orange-50,#F79009))' : 'var(--canvas-muted,#94A3B8)';
   // Evidence that patches actually FLOWED through a node's subtree (any endpoint success /
   // any active transfer downstream).
   const subtreeFlow = (k: TopoNode): { success: boolean; inProgress: boolean } => {
@@ -455,7 +456,7 @@ function buildFlow(sc: Scenario, collapsed: Set<string>, isDim: (n: TopoNode) =>
       if (s.inProgress > 0) return 'var(--orange-50,#F79009)';
       if (s.success > 0) return 'var(--green-50,#12B76A)';
       if (s.failed > 0) return 'var(--red-60,#F04438)';
-      return '#94A3B8';
+      return 'var(--canvas-muted,#94A3B8)';
     }
     if (k.status === 'Failed') return 'var(--red-60,#F04438)';
     if (k.status === 'Success') return 'var(--green-50,#12B76A)';
@@ -463,7 +464,7 @@ function buildFlow(sc: Scenario, collapsed: Set<string>, isDim: (n: TopoNode) =>
     const e = subtreeFlow(k);
     if (e.inProgress) return 'var(--orange-50,#F79009)';
     if (e.success) return 'var(--green-50,#12B76A)';
-    return '#94A3B8';
+    return 'var(--canvas-muted,#94A3B8)';
   };
 
   const place = (n: TopoNode, depth: number): number => {
@@ -545,7 +546,7 @@ function buildFlow(sc: Scenario, collapsed: Set<string>, isDim: (n: TopoNode) =>
   const placedIds = new Set(nodes.map((n) => n.id));
   sc.internetLinks.filter((t) => placedIds.has(t)).forEach((t, i) => {
     const target = byId.get(t);
-    const color = target ? edgeColor(target) : '#94A3B8';
+    const color = target ? edgeColor(target) : 'var(--canvas-muted,#94A3B8)';
     // Main FS gets a dedicated straight drop; every other Internet link takes the custom LANE
     // edge (routes through free corridors so it never crosses a card). Handles/lane geometry
     // flip with orientation.
@@ -607,7 +608,7 @@ function TopoNodeCard({ data }: NodeProps) {
         {/* Internet source: Bottom (horizontal layout) or Right (vertical layout) */}
         <Handle type="source" position={Position.Bottom} id="nd" className={hiddenHandle} />
         <Handle type="source" position={Position.Right} id="nr" className={hiddenHandle} />
-        <span className="flex size-8 flex-shrink-0 items-center justify-center rounded-lg" style={{ backgroundColor: '#22C55E1A', color: 'var(--green-60,#16A34A)' }}><Icon size={16} /></span>
+        <span className="flex size-8 flex-shrink-0 items-center justify-center rounded-lg" style={{ backgroundColor: 'color-mix(in srgb, var(--green-60,#22C55E) 10%, transparent)', color: 'var(--green-60,#16A34A)' }}><Icon size={16} /></span>
         <div className="min-w-0">
           <div className="truncate text-[12px] font-semibold text-[color:var(--detail-text,#364658)]">{d.name}</div>
           <div className="truncate text-[10px] text-[color:var(--detail-text-muted,#7B8FA5)]">{d.sub}</div>
@@ -658,7 +659,7 @@ function TopoNodeCard({ data }: NodeProps) {
           { v: s.success, c: 'var(--green-50,#12B76A)' },
           { v: s.failed, c: 'var(--red-60,#F04438)' },
           { v: s.inProgress, c: 'var(--orange-50,#F79009)' },
-          { v: s.other, c: '#94A3B8' },
+          { v: s.other, c: 'var(--canvas-muted,#94A3B8)' },
         ].filter((x) => x.v > 0);
         return (
           <>
@@ -801,7 +802,7 @@ function endpointsForGroup(g: TopoNode): PanelEndpoint[] {
 }
 
 const PANEL_STATUS_COLOR: Record<PanelStatus, string> = {
-  Success: 'var(--green-50,#12B76A)', Failed: 'var(--red-60,#F04438)', 'In Progress': 'var(--orange-50,#F79009)', Pending: '#94A3B8', Waiting: '#94A3B8',
+  Success: 'var(--green-50,#12B76A)', Failed: 'var(--red-60,#F04438)', 'In Progress': 'var(--status-progress,var(--orange-50,#F79009))', Pending: 'var(--canvas-muted,#94A3B8)', Waiting: 'var(--canvas-muted,#94A3B8)',
 };
 
 /** Side popup listing a group's endpoints — ActiveIssuesPanel pattern (status pills with
@@ -871,10 +872,7 @@ function StoreItemsPanel({ flavor, source, items, onClose }: { flavor: 'packages
                   {isPatch ? (
                     <>
                       <td className="px-3 py-3 whitespace-nowrap text-[12px]">
-                        <span className="inline-flex items-center gap-1.5 text-[color:var(--detail-text,#364658)]">
-                          <span className="size-2 flex-shrink-0 rounded-full" style={{ backgroundColor: it.severity === 'Critical' ? 'var(--red-60,#EF4444)' : it.severity === 'Important' ? 'var(--yellow-60,#F59E0B)' : it.severity === 'Moderate' ? 'var(--yellow-60,#EAB308)' : 'var(--neutral-light,#64748B)' }} />
-                          {it.severity}
-                        </span>
+                        <span className="inline-flex">{/* One severity look (SeverityCell), Zeni 22 Dec 2026 */}{it.severity ? <SeverityCell label={it.severity} /> : null}</span>
                       </td>
                       <td className="px-3 py-3 whitespace-nowrap text-[12px] text-[color:var(--detail-text,#364658)]">{it.size}</td>
                     </>
@@ -1410,7 +1408,7 @@ export function DeploymentTopologyView({ search = '', statusFilter = [], patchFi
             onEdgeMouseEnter={(e, edge) => setEdgeTip({ ...rel(e), kind: ((edge.data as any)?.kind ?? 'fileserver') as EdgeKind })}
             onEdgeMouseLeave={() => setEdgeTip(null)}
           >
-            <Background variant={BackgroundVariant.Dots} gap={22} size={1.4} color="#D9DEE7" />
+            <Background variant={BackgroundVariant.Dots} gap={22} size={1.4} color="var(--canvas-dot,var(--dual-indigo-60-20,#D9DEE7))" />
           </ReactFlow>
 
           <CanvasControls onReset={resetView} orient={orient} onOrientChange={setOrient} fullscreen={fullscreen} onToggleFullscreen={onToggleFullscreen} />
@@ -1430,8 +1428,8 @@ export function DeploymentTopologyView({ search = '', statusFilter = [], patchFi
                 {([
                   ['Success', 'var(--green-50,#12B76A)'],
                   ['Failed', 'var(--red-60,#F04438)'],
-                  ['In Progress', 'var(--orange-50,#F79009)'],
-                  ['Pending', '#94A3B8'],
+                  ['In Progress', 'var(--status-progress,var(--orange-50,#F79009))'],
+                  ['Pending', 'var(--canvas-muted,#94A3B8)'],
                 ] as [string, string][]).map(([label, color]) => (
                   <div key={label} className="flex items-center gap-2 py-0.5">
                     <span className="h-0.5 w-5 flex-shrink-0 rounded-full" style={{ backgroundColor: color }} />
@@ -1551,7 +1549,7 @@ export function DeploymentTopologyView({ search = '', statusFilter = [], patchFi
                         ['Success', n.endpointStats.success, 'var(--green-50,#12B76A)'],
                         ['Failed', n.endpointStats.failed, 'var(--red-60,#F04438)'],
                         ['In Progress', n.endpointStats.inProgress, 'var(--orange-50,#F79009)'],
-                        ['Other', n.endpointStats.other, '#94A3B8'],
+                        ['Other', n.endpointStats.other, 'var(--canvas-muted,#94A3B8)'],
                       ] as [string, number, string][]).map(([l, c, color]) => (
                         <div key={l} className="flex items-center gap-1.5">
                           <span className="size-1.5 flex-shrink-0 rounded-full" style={{ backgroundColor: color }} />

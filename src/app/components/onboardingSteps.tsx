@@ -40,7 +40,7 @@ const WORKSPACE = (title: string, text: string) => step(1, title, text, 'main-wo
 const RAIL = (noun: string, groups: string, bullets: OnboardingBullet[]) =>
   step(2, 'Quick access sidebar', `Use this sidebar to switch between supporting views like ${groups} without leaving the ${noun}.`, 'right-sidebar', 'left', bullets);
 const PROPS = (title: string, text: string, bullets: OnboardingBullet[]) => step(3, title, text, 'ticket-properties', 'left', bullets);
-const AI = (text: string): OnboardingStep => step(4, 'AI help, built in', text, 'ai-prompt-box', 'top');
+const AI = (text: string): OnboardingStep => step(4, 'AI help, built in', text, 'ai-launcher', 'top');
 
 /* ── Rail groups, as the rail shows them ──────────────────────────────────── */
 const RAIL_PROPS = (what: string) => b(FileText, 'Properties', what);

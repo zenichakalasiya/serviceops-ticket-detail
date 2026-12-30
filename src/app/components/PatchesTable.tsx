@@ -1,5 +1,6 @@
 import { ApprovalPill } from './ApprovalPill';
 import type { Patch } from './PatchesListPage';
+import { SeverityCell } from './columnLooks';
 
 interface PatchesTableProps {
   patches: Patch[];
@@ -15,13 +16,6 @@ interface PatchesTableProps {
 
 const Dash = () => <span className="text-[12px] text-[color:var(--detail-text-faint,#9ca3af)]">---</span>;
 
-// Severity → colored dot. Critical red, Important orange, Moderate amber, Low/Unspecified neutral.
-const severityDot = (s: Patch['severity']) =>
-  s === 'Critical' ? 'var(--red-60,#EF4444)'
-    : s === 'Important' ? 'var(--yellow-60,#F59E0B)'
-      : s === 'Moderate' ? 'var(--yellow-60,#EAB308)'
-        : s === 'Low' ? '#111827'
-          : '#6B7280'; // Unspecified
 
 export function PatchesTable({
   patches,
@@ -90,10 +84,7 @@ export function PatchesTable({
 
               {/* Severity */}
               <td className="px-4 py-3 whitespace-nowrap">
-                <span className="inline-flex items-center gap-1.5 text-[12px] text-[color:var(--detail-text,#364658)]">
-                  <span className="size-2 rounded-full flex-shrink-0" style={{ backgroundColor: severityDot(p.severity) }} />
-                  {p.severity}
-                </span>
+                <span className="inline-flex">{/* One severity look (SeverityCell), Zeni 22 Dec 2026 */}<SeverityCell label={p.severity} /></span>
               </td>
 
               {/* Release Date */}

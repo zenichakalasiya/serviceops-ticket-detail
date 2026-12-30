@@ -89,8 +89,8 @@ function Swatch({ color, on, onPick, none }: { color: string; on?: boolean; onPi
       onClick={onPick}
       title={none ? 'No colour' : color}
       className={`relative size-[18px] flex-shrink-0 rounded-full border transition-transform hover:scale-110 ${
-        on ? 'ring-2 ring-[#3D8BD0] ring-offset-1' : ''
-      } ${color.toUpperCase() === '#FFFFFF' || none ? 'border-[#DFE5ED]' : 'border-black/10'}`}
+        on ? 'ring-2 ring-[color:var(--detail-accent,#3D8BD0)] ring-offset-1' : ''
+      } ${color.toUpperCase() === '#FFFFFF' || none ? 'border-[color:var(--detail-border,#DFE5ED)]' : 'border-black/10'}`}
       style={{ background: none ? '#fff' : color }}
     >
       {none && <Ban size={11} className="absolute inset-0 m-auto text-[#DC2626]" />}
@@ -285,7 +285,7 @@ function PickerBody({ value, onChange, onClose, anchor, modeTab, onCancel }: Pic
       ref={ref}
       data-portal-popover=""
       style={{ top, left, width: W }}
-      className="fixed z-[10000] rounded-lg border border-[#E5E7EB] bg-white p-2.5 shadow-[0_12px_24px_-6px_rgba(16,24,40,0.18)]"
+      data-popup="" className="fixed z-[10000] rounded-lg border border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)] p-2.5 shadow-[0_12px_24px_-6px_rgba(16,24,40,0.18)]"
     >
       {/* ⚠️ ABOVE the spectrum, because it says which of two values everything below it is editing.
           Underneath, you would have picked a colour before being told where it was going. */}
@@ -299,8 +299,8 @@ function PickerBody({ value, onChange, onClose, anchor, modeTab, onCancel }: Pic
               onClick={() => modeTab.onChange(m)}
               className={`flex-1 rounded py-0.5 text-[12px] font-medium capitalize transition-colors ${
                 modeTab.value === m
-                  ? 'bg-white text-[#364658] shadow-[0_1px_2px_rgba(16,24,40,0.06)]'
-                  : 'text-[#9CA3AF] hover:text-[#364658]'
+                  ? 'bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text,#364658)] shadow-[0_1px_2px_rgba(16,24,40,0.06)]'
+                  : 'text-[color:var(--detail-text-faint,#9CA3AF)] hover:text-[#364658]'
               }`}
             >{m}</button>
           ))}
@@ -329,7 +329,7 @@ function PickerBody({ value, onChange, onClose, anchor, modeTab, onCancel }: Pic
             style={{ background: 'linear-gradient(to right, #f00, #ff0, #0f0, #0ff, #00f, #f0f, #f00)' }}
           >
             <span
-              className="pointer-events-none absolute top-1/2 h-[14px] w-[6px] -translate-x-1/2 -translate-y-1/2 rounded-[2px] border border-[#CBD5E1] bg-white shadow"
+              className="pointer-events-none absolute top-1/2 h-[14px] w-[6px] -translate-x-1/2 -translate-y-1/2 rounded-[2px] border border-[color:var(--field-border-color,#CBD5E1)] bg-[color:var(--page-background-color,#fff)] shadow"
               style={{ left: `${(hsv.h / 360) * 100}%` }}
             />
           </div>
@@ -343,7 +343,7 @@ function PickerBody({ value, onChange, onClose, anchor, modeTab, onCancel }: Pic
             }}
           >
             <span
-              className="pointer-events-none absolute top-1/2 h-[14px] w-[6px] -translate-x-1/2 -translate-y-1/2 rounded-[2px] border border-[#CBD5E1] bg-white shadow"
+              className="pointer-events-none absolute top-1/2 h-[14px] w-[6px] -translate-x-1/2 -translate-y-1/2 rounded-[2px] border border-[color:var(--field-border-color,#CBD5E1)] bg-[color:var(--page-background-color,#fff)] shadow"
               style={{ left: `${opacity}%` }}
             />
           </div>
@@ -360,7 +360,7 @@ function PickerBody({ value, onChange, onClose, anchor, modeTab, onCancel }: Pic
               <button
                 onClick={eyedropper}
                 aria-label="Pick from screen"
-                className="flex size-[26px] flex-shrink-0 items-center justify-center rounded border border-[#DFE5ED] text-[#64748B] transition-colors hover:bg-[#F3F4F6] hover:text-[#364658]"
+                className="flex size-[26px] flex-shrink-0 items-center justify-center rounded border border-[color:var(--detail-border,#DFE5ED)] text-[color:var(--detail-text-secondary,#64748B)] transition-colors hover:bg-[color:var(--dropdown-hover-background,#F3F4F6)] hover:text-[#364658]"
               ><Pipette size={13} /></button>
             </TooltipTrigger>
             <TooltipContent side="top">Pick from screen</TooltipContent>
@@ -392,9 +392,9 @@ function PickerBody({ value, onChange, onClose, anchor, modeTab, onCancel }: Pic
             <input
               value={val}
               onChange={(e) => on(e.target.value)}
-              className="h-6 w-full rounded border border-[#d1d5db] px-0.5 text-center text-[11px] text-[#364658] focus:border-[#3D8BD0] focus:outline-none focus:ring-1 focus:ring-[#3D8BD0]"
+              className="h-6 w-full rounded border border-[color:var(--field-border-color,#d1d5db)] px-0.5 text-center text-[11px] text-[color:var(--detail-text,#364658)] focus:border-[#3D8BD0] focus:outline-none focus:ring-1 focus:ring-[#3D8BD0]"
             />
-            <span className="mt-px block text-center text-[10px] leading-3 text-[#9CA3AF]">{label}</span>
+            <span className="mt-px block text-center text-[10px] leading-3 text-[color:var(--detail-text-faint,#9CA3AF)]">{label}</span>
           </span>
         ))}
       </div>
@@ -416,7 +416,7 @@ function PickerBody({ value, onChange, onClose, anchor, modeTab, onCancel }: Pic
         >Done</button>
         <button
           onClick={() => { if (onCancel) onCancel(); else onChange(opened.current); onClose(); }}
-          className="inline-flex h-7 flex-1 items-center justify-center rounded border border-[#DFE5ED] bg-white px-3 text-[12px] font-medium text-[#364658] transition-colors hover:bg-[#F5F7FA]"
+          className="inline-flex h-7 flex-1 items-center justify-center rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-3 text-[12px] font-medium text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)]"
         >Cancel</button>
       </div>
 
@@ -501,12 +501,12 @@ export function ColorField({ value, onChange, modes, compact, dense }: {
       <button
         ref={btnRef}
         onClick={() => setAnchor(anchor ? null : btnRef.current!.getBoundingClientRect())}
-        className={`flex w-full items-center rounded border border-[#d1d5db] bg-white text-left transition-colors hover:border-[#3D8BD0] ${dense ? 'h-7 gap-1.5' : 'h-9 gap-2'} ${compact ? 'justify-center' : dense ? 'px-1.5' : 'px-2'}`}
+        data-field="" className={`flex w-full items-center rounded border border-[color:var(--field-border-color,#d1d5db)] bg-[color:var(--page-background-color,#fff)] text-left transition-colors hover:border-[#3D8BD0] ${dense ? 'h-7 gap-1.5' : 'h-9 gap-2'} ${compact ? 'justify-center' : dense ? 'px-1.5' : 'px-2'}`}
       >
         <span className={`${dense ? 'size-4' : 'size-5'} flex-shrink-0 rounded border border-black/10`} style={{ background: value }} />
         {/* A colour with opacity reads as its hex and a percentage, the two things the picker edits — not as a raw rgba() string. */}
-        {!compact && <span className={`min-w-0 flex-1 truncate ${dense ? 'text-[12px]' : 'text-[13px]'} text-[#364658]`}>{(() => { const p = parseColor(value); return p.opacity < 100 ? `${p.hex} · ${p.opacity}%` : (value || '').toUpperCase(); })()}</span>}
-        {!compact && !dense && <ChevronDown size={14} className="flex-shrink-0 text-[#9CA3AF]" />}
+        {!compact && <span data-field-value="" className={`min-w-0 flex-1 truncate ${dense ? 'text-[12px]' : 'text-[13px]'} text-[color:var(--detail-text,#364658)]`}>{(() => { const p = parseColor(value); return p.opacity < 100 ? `${p.hex} · ${p.opacity}%` : (value || '').toUpperCase(); })()}</span>}
+        {!compact && !dense && <ChevronDown size={14} className="flex-shrink-0 text-[color:var(--detail-text-faint,#9CA3AF)]" />}
       </button>
       {anchor && (
         <PortalColorPicker value={value} onChange={onChange} pair={modes} anchor={anchor} onClose={() => setAnchor(null)} />

@@ -220,7 +220,7 @@ export function PortalItemList({
                     {/* Product-owned lists have nothing to duplicate or delete — the destinations are
                         not the admin's to invent. */}
                     {!noAdd && <button onClick={(e) => { e.stopPropagation(); duplicateAt(i); }} title="Duplicate" className={iconBtn}><Copy size={13} /></button>}
-                    {!noAdd && <button onClick={(e) => { e.stopPropagation(); removeAt(i); }} title="Delete" className={`${iconBtn} hover:bg-[color:var(--detail-tag-danger-bg,#FEF3F2)] hover:text-[#EF4444]`}><Trash2 size={13} /></button>}
+                    {!noAdd && <button onClick={(e) => { e.stopPropagation(); removeAt(i); }} title="Delete" className={`${iconBtn} hover:bg-[color:var(--detail-tag-danger-bg,#FEF3F2)] hover:text-[color:var(--pal-red-50,#EF4444)]`}><Trash2 size={13} /></button>}
                     {/* ⚠️ Hidden when the item has no settings of its own. A chevron that opens an
                         empty drawer is a promise of depth that is not there — the rail's
                         destinations are the product's, so reorder and hide is all there is. */}
@@ -318,7 +318,7 @@ export function PortalItemList({
                                 values kept would bring back a URL nobody remembered writing. */}
                             <button
                               onClick={() => patch(Object.fromEntries([[inlineCta.flag, false], ...inlineCta.clears.map((k) => [k, ''])]))}
-                              className="mt-2.5 text-[12px] font-medium text-[#EF4444] hover:underline"
+                              className="mt-2.5 text-[12px] font-medium text-[color:var(--pal-red-50,#EF4444)] hover:underline"
                             >{inlineCta.removeLabel}</button>
                           </div>
                         ) : (

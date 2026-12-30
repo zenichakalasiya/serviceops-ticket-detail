@@ -56,12 +56,12 @@ const SUPERSEDED_BY: ChainPatch[] = [
 ];
 
 const severityColor = (s: ChainPatch['severity']) =>
-  s === 'Critical' ? 'var(--red-60,#EF4444)' : s === 'Important' ? 'var(--yellow-60,#F59E0B)' : s === 'Moderate' ? 'var(--yellow-60,#EAB308)' : '#64748B';
+  s === 'Critical' ? 'var(--red-60,#EF4444)' : s === 'Important' ? 'var(--yellow-60,#F59E0B)' : s === 'Moderate' ? 'var(--yellow-60,#EAB308)' : 'var(--canvas-node-grey,#64748B)';
 
 // Nodes are colored by DIRECTION, not severity: one color for the newer patches that replace this
 // one (Superseded By), one for the older patches it replaces (Superseded).
 const NEWER_COLOR = 'var(--green-50,#22C55E)';  // Superseded By — newer / current
-const OLDER_COLOR = '#94A3B8';  // Superseded — older / deprecated
+const OLDER_COLOR = 'var(--canvas-muted,#94A3B8)';  // Superseded — older / deprecated
 
 /* The real patch title is long and repetitive ("2025-10 Cumulative Update for Windows 11, version
  * 25H2 for x64-based Systems"). For the node label we keep only the meaningful prefix — the release
@@ -320,7 +320,7 @@ function ElbowEdge({ id, source, target, data }: EdgeProps) {
     const tY = t.internals.positionAbsolute.y;
     [path] = getSmoothStepPath({ sourceX: scx, sourceY: sY, sourcePosition: Position.Bottom, targetX: tcx, targetY: tY, targetPosition: Position.Top, borderRadius: 16 });
   }
-  return <BaseEdge id={id} path={path} style={{ stroke: '#CBD5E1', strokeWidth: 1.5, opacity: d?.dim ? 0.15 : 1, transition: 'opacity 0.2s' }} />;
+  return <BaseEdge id={id} path={path} style={{ stroke: 'var(--canvas-edge,#CBD5E1)', strokeWidth: 1.5, opacity: d?.dim ? 0.15 : 1, transition: 'opacity 0.2s' }} />;
 }
 
 const edgeTypes = { elbow: ElbowEdge };
@@ -672,7 +672,7 @@ function SupersededGraph({ patchId, patchName, q, expandAllSignal, collapseAllSi
       zoomOnPinch
       proOptions={{ hideAttribution: true }}
     >
-      <Background variant={BackgroundVariant.Dots} gap={18} size={1.2} color="#DCE3EC" bgColor="var(--detail-surface,#FAFBFC)" />
+      <Background variant={BackgroundVariant.Dots} gap={18} size={1.2} color="var(--canvas-dot,#DCE3EC)" bgColor="var(--canvas-bg,var(--detail-surface,#FAFBFC))" />
       <CanvasControls isFull={isFull} onToggleFull={onToggleFull} />
     </ReactFlow>
     {/* Rich node hover card — screen-space so it stays crisp at any zoom (CMDB map design) */}

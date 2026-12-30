@@ -164,7 +164,7 @@ function AnalysisField({ label, value, placeholder, onSave }: AnalysisFieldProps
   return (
     <div className="border border-[color:var(--detail-border,#DFE5ED)] rounded-lg overflow-hidden bg-[color:var(--page-background-color,#fff)]">
       <div className="flex items-center justify-between px-4 py-2.5 bg-[color:var(--detail-surface,#F9FAFB)] border-b border-[color:var(--detail-border,#DFE5ED)]">
-        <span className="text-[13px] font-semibold text-[color:var(--detail-text,#364658)]">{label}</span>
+        <span data-item-title="" className="text-[13px] font-semibold text-[color:var(--detail-text,#364658)]">{label}</span>
         {!editing ? (
           <button
             onClick={() => { setDraft(value); setEditing(true); }}
@@ -716,7 +716,7 @@ onStackActiveGroupChange,
       'Pending': { bg: 'var(--detail-pill-bg,#F5F3FF)', border: 'var(--indigo-20,#DDD6FE)', dot: 'var(--purple-60,#8B5CF6)', text: 'var(--purple-70,#7C3AED)' },
       'On Hold': { bg: 'var(--detail-tag-warning-bg,#FFF7ED)', border: 'var(--orange-30,#FED7AA)', dot: 'var(--detail-tag-warning-text,#F97316)', text: 'var(--detail-tag-warning-text,#EA580C)' },
       'Resolved': { bg: 'var(--detail-tag-success-bg,#ECFDF5)', border: 'var(--green-20,#A7F3D0)', dot: 'var(--detail-tag-success-text,#10B981)', text: 'var(--detail-tag-success-text,#059669)' },
-      'Closed': { bg: 'var(--detail-surface,#F9FAFB)', border: '#E5E7EB', dot: '#6B7280', text: 'var(--detail-text-secondary,#4B5563)' },
+      'Closed': { bg: 'var(--detail-surface,#F9FAFB)', border: 'var(--dual-neutral-30-140,#E5E7EB)', dot: 'var(--pal-neutral-80,#6B7280)', text: 'var(--detail-text-secondary,#4B5563)' },
     };
     return statusColorMap[selectedStatus] || statusColorMap['Open'];
   };
@@ -2439,7 +2439,7 @@ onStackActiveGroupChange,
           onClose={onCloseTab}
           maxVisible={drawerWidth > 1080 ? 8 : 3}
         />
-        <button onClick={() => setMinimized(true)} title="Minimize panel" className="flex-shrink-0 p-2 hover:bg-[color:var(--neutral-lighter,#e5e7eb)] border-l border-[color:var(--default-button-border,#e5e7eb)]"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 12h14" stroke="#6b7280" strokeWidth="2" strokeLinecap="round"/></svg></button>
+        <button onClick={() => setMinimized(true)} title="Minimize panel" className="flex-shrink-0 p-2 hover:bg-[color:var(--neutral-lighter,#e5e7eb)] border-l border-[color:var(--default-button-border,#e5e7eb)]"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 12h14" stroke="var(--detail-text,#6b7280)" strokeWidth="2" strokeLinecap="round"/></svg></button>
         <button
           onClick={toggleDrawerView}
           className="p-2 hover:bg-[color:var(--neutral-lighter,#e5e7eb)]"
@@ -2448,13 +2448,13 @@ onStackActiveGroupChange,
           {drawerWidth > 1080 ? (
             // Restore icon (overlapping squares) when full -> click shrinks to small
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <rect x="4" y="8" width="12" height="12" rx="1.5" stroke="#364658" strokeWidth="2"/>
-              <path d="M8 8V6.5A1.5 1.5 0 0 1 9.5 5H18A1.5 1.5 0 0 1 19.5 6.5V15A1.5 1.5 0 0 1 18 16.5H16" stroke="#364658" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+              <rect x="4" y="8" width="12" height="12" rx="1.5" stroke="var(--detail-text,#364658)" strokeWidth="2"/>
+              <path d="M8 8V6.5A1.5 1.5 0 0 1 9.5 5H18A1.5 1.5 0 0 1 19.5 6.5V15A1.5 1.5 0 0 1 18 16.5H16" stroke="var(--detail-text,#364658)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
             </svg>
           ) : (
             // Maximize icon (single square) when small -> click expands to full
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <rect x="5" y="5" width="14" height="14" rx="1.5" stroke="#364658" strokeWidth="2"/>
+              <rect x="5" y="5" width="14" height="14" rx="1.5" stroke="var(--detail-text,#364658)" strokeWidth="2"/>
             </svg>
           )}
         </button>
@@ -2480,8 +2480,8 @@ onStackActiveGroupChange,
               const proj = (activeProblem as any)?.project as Project | undefined;
               /* The plan's own totals — see the Tasks / Milestones chips below. */
               const planKpi = planSummaryOf(proj ?? null);
-              const PS: Record<string, string> = { Open: 'var(--blue-40,#3D8BD0)', Planning: 'var(--purple-60,#8B5CF6)', Implementation: 'var(--green-50,#22C55E)', 'On Hold': 'var(--orange-50,#D97706)', Completed: '#94A3B8', Cancelled: 'var(--red-60,#EF4444)' };
-              const PP: Record<string, string> = { Critical: 'var(--red-60,#DC2626)', High: 'var(--orange-65,#F97316)', Medium: '#94A3B8', Low: 'var(--green-50,#22C55E)' };
+              const PS: Record<string, string> = { Open: 'var(--status-open,var(--blue-40,#3D8BD0))', Planning: 'var(--status-pending,var(--purple-60,#8B5CF6))', Implementation: 'var(--status-progress,var(--green-50,#22C55E))', 'On Hold': 'var(--status-hold,var(--orange-50,#D97706))', Completed: 'var(--status-done,#94A3B8)', Cancelled: 'var(--red-60,#EF4444)' };
+              const PP: Record<string, string> = { Critical: 'var(--lvl-4,var(--red-60,#DC2626))', High: 'var(--lvl-3,var(--orange-65,#F97316))', Medium: 'var(--lvl-2,#94A3B8)', Low: 'var(--lvl-1,var(--green-50,#22C55E))' };
               const AV = ['var(--detail-accent,#3D8BD0)', 'var(--purple-70,#7C3AED)', 'var(--cyan-50,#0EA5E9)', 'var(--green-60,#16A34A)', 'var(--orange-50,#D97706)', 'var(--red-60,#DC2626)', 'var(--teal-70,#0D9488)'];
               const chip = (label: string, node: React.ReactNode) => (
                 <span className="inline-flex items-center gap-1.5">
@@ -2525,8 +2525,8 @@ onStackActiveGroupChange,
                    record's own summary fields — the header used to claim "40/64" over a
                    tab showing fifteen rows, and the listing's hover card now prints the
                    same figures, so all three have to come from one place. */
-                { key: 'milestones', tip: `Milestones: ${planKpi.milestonesDone} of ${planKpi.milestones} complete`, node: chip('Milestones', val(`${planKpi.milestonesDone}/${planKpi.milestones}`, planKpi.milestones > 0 && planKpi.milestonesDone === planKpi.milestones ? 'var(--green-60,#16A34A)' : '#364658')) },
-                { key: 'tasks', tip: `Tasks: ${planKpi.completed} of ${planKpi.tasks} complete`, node: chip('Tasks', val(`${planKpi.completed}/${planKpi.tasks}`, planKpi.tasks > 0 && planKpi.completed === planKpi.tasks ? 'var(--green-60,#16A34A)' : '#364658')) },
+                { key: 'milestones', tip: `Milestones: ${planKpi.milestonesDone} of ${planKpi.milestones} complete`, node: chip('Milestones', val(`${planKpi.milestonesDone}/${planKpi.milestones}`, planKpi.milestones > 0 && planKpi.milestonesDone === planKpi.milestones ? 'var(--green-60,#16A34A)' : 'var(--dual-neutral-110-80,#364658)')) },
+                { key: 'tasks', tip: `Tasks: ${planKpi.completed} of ${planKpi.tasks} complete`, node: chip('Tasks', val(`${planKpi.completed}/${planKpi.tasks}`, planKpi.tasks > 0 && planKpi.completed === planKpi.tasks ? 'var(--green-60,#16A34A)' : 'var(--dual-neutral-110-80,#364658)')) },
               ];
               return <HeaderKpiRow items={items} />;
             })()}
@@ -2828,7 +2828,7 @@ onStackActiveGroupChange,
                           <>
                             <div 
                               className="flex h-4 w-4 items-center justify-center rounded text-[9px] font-medium text-[color:var(--on-fill,#fff)]"
-                              style={{ ...avatarFill(assigneeOptions.find(o => o.label === selectedAssignee)?.color || '#3D8BD0') }}
+                              style={{ ...avatarFill(assigneeOptions.find(o => o.label === selectedAssignee)?.color || 'var(--dual-blue-50-40,#3D8BD0)') }}
                             >
                               {assigneeOptions.find(o => o.label === selectedAssignee)?.initials || 'NA'}
                             </div>
@@ -2943,7 +2943,7 @@ onStackActiveGroupChange,
                 </div>
                 <div className="flex-1">
                   <div className="flex items-center gap-2 mb-2">
-                    <button onClick={() => setShowRequesterProfile(true)} className="text-[14px] font-semibold text-[color:var(--detail-text,#364658)] hover:text-[color:var(--page-link-color,#3D8BD0)] hover:underline transition-colors">{activeProblem?.id === 'PBM-608' ? 'Arnav Desai' : activeProblem.requester}</button>
+                    <button data-person-name="" onClick={() => setShowRequesterProfile(true)} className="text-[14px] font-semibold text-[color:var(--detail-text,#364658)] hover:text-[color:var(--page-link-color,#3D8BD0)] hover:underline transition-colors">{activeProblem?.id === 'PBM-608' ? 'Arnav Desai' : activeProblem.requester}</button>
                     <span className="text-[12px] text-[color:var(--detail-text-secondary,#6b7280)]">Created at 26/02/2025 15:02 (6 days ago)</span>
                     <div
                       onClick={() => {
@@ -3052,7 +3052,7 @@ onStackActiveGroupChange,
                   {isDescriptionExpanded && (
                     <button 
                       onClick={() => setIsDescriptionExpanded(false)}
-                      className="mt-3 inline-flex items-center gap-1 px-2.5 py-1 rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--detail-surface,#F5F9FD)] text-[13px] font-semibold text-[color:var(--detail-accent,#3D8BD0)] hover:bg-[color:var(--detail-pill-bg,#EBF3FB)] hover:border-[color:var(--detail-accent,#3D8BD0)] transition-colors"
+                      className="mt-2 text-[14px] text-[color:var(--page-link-color,#3D8BD0)] hover:text-[color:var(--page-link-color,#2E6BA4)] font-medium inline-flex items-center gap-1"
                     >
                       View less
                       <ChevronUp size={14} />
@@ -3121,8 +3121,8 @@ onStackActiveGroupChange,
                   : t.type === 'Problem' ? IconProblem
                   : IconRequest;
                 const recs = problemImpact.filter((r) => r.type === t.type);
-                const statusDot = (st: string) => st === 'Open' ? 'var(--orange-50,#D97706)' : st === 'In Progress' ? 'var(--blue-40,#3D8BD0)' : (st === 'In Use' || st === 'Resolved' || st === 'Closed') ? 'var(--green-60,#22A06B)' : '#9CA3AF';
-                const prioDot = (pr: string) => (pr === 'High' || pr === 'P1') ? 'var(--red-60,#DC2626)' : pr === 'Medium' ? 'var(--orange-50,#D97706)' : 'var(--green-60,#22A06B)';
+                const statusDot = (st: string) => st === 'Open' ? 'var(--orange-50,#D97706)' : st === 'In Progress' ? 'var(--blue-40,#3D8BD0)' : (st === 'In Use' || st === 'Resolved' || st === 'Closed') ? 'var(--green-60,#22A06B)' : 'var(--neutral-50,#9CA3AF)';
+                const prioDot = (pr: string) => (pr === 'High' || pr === 'P1') ? 'var(--lvl-3,var(--red-60,#DC2626))' : pr === 'Medium' ? 'var(--lvl-2,var(--orange-50,#D97706))' : 'var(--lvl-1,var(--green-60,#22A06B))';
                 return (
                   <Tooltip key={t.type}>
                     <TooltipTrigger asChild>
@@ -3166,9 +3166,9 @@ onStackActiveGroupChange,
             )}
 
             {/* AI Summary Accordion */}
-            <div className="border border-[color:var(--detail-border,#DFE5ED)] rounded-lg relative mx-[24px] mt-[0px] mb-[12px]" style={{ position: 'relative' }}>
+            <div data-ai-card="" className="border border-[color:var(--detail-border,#DFE5ED)] rounded-lg relative mx-[24px] mt-[0px] mb-[12px]" style={{ position: 'relative' }}>
               {/* Gradient Background Layer */}
-              <div
+              <div data-ai-glow=""
                 style={{
                   position: 'absolute',
                   top: 0,
@@ -3176,7 +3176,7 @@ onStackActiveGroupChange,
                   right: 0,
                   bottom: 0,
                   opacity: 0.03,
-                  background: 'linear-gradient(90deg, #4CB1FE 0%, #731EFB 24.52%, #F911E3 100%)',
+                  background: 'linear-gradient(90deg, var(--pal-blue-30,#4CB1FE) 0%, var(--pal-purple-70,#731EFB) 24.52%, var(--pal-purple-70,#F911E3) 100%)',
                   borderRadius: '0.5rem',
                   pointerEvents: 'none',
                   zIndex: 0
@@ -3187,9 +3187,9 @@ onStackActiveGroupChange,
                   <svg width="18" height="18" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg" style={{ flexShrink: 0 }}>
                         <defs>
                           <linearGradient id="sparkle-gradient-icon" x1="0%" y1="0%" x2="100%" y2="0%">
-                            <stop offset="0%" stopColor="#4CB1FE" />
-                            <stop offset="20.44%" stopColor="#731EFB" />
-                            <stop offset="99.68%" stopColor="#F911E3" />
+                            <stop offset="0%" stopColor="var(--pal-blue-30,#4CB1FE)" />
+                            <stop offset="20.44%" stopColor="var(--pal-purple-70,#731EFB)" />
+                            <stop offset="99.68%" stopColor="var(--pal-purple-70,#F911E3)" />
                           </linearGradient>
                         </defs>
                         <path fill="url(#sparkle-gradient-icon)" d="M15,5h.83v.83c0,.46.37.83.83.83.46,0,.83-.37.83-.83v-.83h.83c.46,0,.83-.37.83-.83,0-.46-.37-.83-.83-.83h-.83v-.83c0-.46-.37-.83-.83-.83-.46,0-.83.37-.83.83v.83h-.83c-.46,0-.83.37-.83.83,0,.46.37.83.83.83ZM18.97,9.33l-.06-.08-.07-.08c-.16-.18-.37-.3-.6-.37h-.01s-5.11-1.32-5.11-1.32c-.14-.04-.28-.11-.38-.22-.11-.11-.18-.24-.22-.38l-1.32-5.11v-.02s-.04-.1-.04-.1c-.08-.22-.23-.42-.42-.56-.22-.16-.48-.25-.76-.25-.24,0-.47.07-.67.2l-.08.06c-.22.16-.37.4-.45.66v.02s-1.32,5.11-1.32,5.11c-.04.14-.11.28-.22.38-.08.08-.17.14-.28.18l-.11.04-5.11,1.32s-.01,0-.02,0c-.23.06-.43.19-.59.37l-.07.08c-.14.19-.23.42-.25.65v.1s0,.1,0,.1c.02.24.1.46.25.65.16.22.39.37.66.45,0,0,.01,0,.02,0l5.11,1.32c.14.04.28.11.38.22.11.11.18.24.22.38l1.32,5.11s0,.01,0,.02c.07.26.23.49.45.66.22.16.48.25.76.25.27,0,.54-.09.75-.25.22-.16.37-.4.45-.66,0,0,0-.01,0-.02l1.32-5.11c.04-.14.11-.28.22-.38.11-.11.24-.18.38-.22l5.11-1.32h.01c.26-.08.5-.23.66-.45.17-.22.25-.48.25-.76,0-.24-.07-.47-.2-.67ZM12.71,10.91c-.43.11-.83.34-1.14.65-.32.32-.54.71-.65,1.14l-.91,3.54-.91-3.54c-.11-.43-.34-.83-.65-1.14-.32-.32-.71-.54-1.14-.65l-3.54-.91,3.54-.91c.43-.11.83-.34,1.14-.65.32-.32.54-.71.65-1.14l.91-3.54.91,3.54.05.16c.12.37.33.71.61.98.32.32.71.54,1.14.65l3.54.91-3.54.91ZM4.25,14.17h-.09c0-.46-.37-.84-.83-.84-.46,0-.83.37-.83.83h-.08c-.42.05-.75.4-.75.83s.33.79.75.83h.08s0,.09,0,.09c.04.42.4.75.83.75.43,0,.79-.33.83-.75v-.08s.09,0,.09,0c.42-.04.75-.4.75-.83s-.33-.79-.75-.83Z"/>
@@ -3319,7 +3319,7 @@ onStackActiveGroupChange,
                         <div
                           style={{
                             height: '100%',
-                            background: 'linear-gradient(90deg, #4CB1FE 0%, #731EFB 24.52%, #F911E3 100%)',
+                            background: 'linear-gradient(90deg, var(--pal-blue-30,#4CB1FE) 0%, var(--pal-purple-70,#731EFB) 24.52%, var(--pal-purple-70,#F911E3) 100%)',
                             backgroundSize: '200% 100%',
                             animation: 'gradientSlide 2s linear infinite'
                           }}
@@ -3335,7 +3335,7 @@ onStackActiveGroupChange,
                         <div
                           style={{
                             height: '100%',
-                            background: 'linear-gradient(90deg, #4CB1FE 0%, #731EFB 24.52%, #F911E3 100%)',
+                            background: 'linear-gradient(90deg, var(--pal-blue-30,#4CB1FE) 0%, var(--pal-purple-70,#731EFB) 24.52%, var(--pal-purple-70,#F911E3) 100%)',
                             backgroundSize: '200% 100%',
                             animation: 'gradientSlide 2s linear infinite'
                           }}
@@ -3746,7 +3746,7 @@ To bring it back on track:
                       </TooltipContent>
                     </Tooltip>
                     
-                    <div className="bg-[rgba(223,229,237,0.20)] rounded-lg p-4 mt-2">
+                    <div className="bg-[color:var(--conv-bubble-bg,rgba(223,229,237,0.20))] rounded-lg p-4 mt-2">
                       <p className="text-sm text-[color:var(--detail-text,#364658)] leading-relaxed">
                         {showFullForwardText ? (
                           <>
@@ -3905,7 +3905,7 @@ To bring it back on track:
                           </div>
                         </TooltipContent>
                       </Tooltip>
-                      <div className="bg-[rgba(223,229,237,0.20)] rounded-lg p-4 mt-2">
+                      <div className="bg-[color:var(--conv-bubble-bg,rgba(223,229,237,0.20))] rounded-lg p-4 mt-2">
                         <p className="text-sm text-[color:var(--detail-text,#364658)] leading-relaxed">
                           {thread.reply}
                         </p>
@@ -4024,7 +4024,7 @@ To bring it back on track:
                   <div className="absolute top-0 right-0 opacity-0 group-hover:opacity-100 transition-opacity flex items-center gap-2">
                     <button className="p-1.5 hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)] rounded" title="Edit" onClick={() => setEditingNote('note-1')}>
                       <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
-                        <path d="M10.8619 1.52925C11.1223 1.2689 11.5444 1.2689 11.8047 1.52925L14.4714 4.19591C14.7318 4.45626 14.7318 4.87837 14.4714 5.13872L5.80474 13.8054C5.67971 13.9304 5.51014 14.0007 5.33333 14.0007H2.66667C2.29848 14.0007 2 13.7022 2 13.334V10.6673C2 10.4905 2.07024 10.3209 2.19526 10.1959L8.86179 3.52939L10.8619 1.52925ZM9.33333 4.94346L3.33333 10.9435V12.6673H5.05719L11.0572 6.66732L9.33333 4.94346ZM12 5.72451L13.0572 4.66732L11.3333 2.94346L10.2761 4.00065L12 5.72451Z" fill="#7B8FA5"/>
+                        <path d="M10.8619 1.52925C11.1223 1.2689 11.5444 1.2689 11.8047 1.52925L14.4714 4.19591C14.7318 4.45626 14.7318 4.87837 14.4714 5.13872L5.80474 13.8054C5.67971 13.9304 5.51014 14.0007 5.33333 14.0007H2.66667C2.29848 14.0007 2 13.7022 2 13.334V10.6673C2 10.4905 2.07024 10.3209 2.19526 10.1959L8.86179 3.52939L10.8619 1.52925ZM9.33333 4.94346L3.33333 10.9435V12.6673H5.05719L11.0572 6.66732L9.33333 4.94346ZM12 5.72451L13.0572 4.66732L11.3333 2.94346L10.2761 4.00065L12 5.72451Z" fill="var(--neutral-60,#7B8FA5)"/>
                       </svg>
                     </button>
                     <button className="p-1.5 hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)] rounded" title="Delete">
@@ -4093,7 +4093,7 @@ To bring it back on track:
                         </div>
                       </TooltipContent>
                     </Tooltip>
-                    <div className="bg-[rgba(223,229,237,0.20)] rounded-lg p-4 mt-2">
+                    <div className="bg-[color:var(--conv-bubble-bg,rgba(223,229,237,0.20))] rounded-lg p-4 mt-2">
                       <p className="text-sm text-[color:var(--detail-text,#364658)] leading-relaxed">
                         {thread.today}
                       </p>
@@ -4201,7 +4201,7 @@ To bring it back on track:
                       <div className={`rounded-lg p-4 mt-2 ${
                         conversation.type === 'note' || conversation.type === 'collaborate'
                           ? 'bg-[rgba(245,133,24,0.10)] border-l-2 border-[color:var(--orange-50,#F58518)]'
-                          : 'bg-[rgba(223,229,237,0.20)]'
+                          : 'bg-[color:var(--conv-bubble-bg,rgba(223,229,237,0.20))]'
                       }`}>
                         <div className="text-sm text-[color:var(--detail-text,#364658)] leading-relaxed whitespace-pre-wrap">
                           {conversation.content}

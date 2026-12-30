@@ -32,7 +32,7 @@ import type { LucideIcon } from 'lucide-react';
 const BLUE = '#3D8BD0';
 const INK = '#1E293B';
 const MUTED = '#64748B';
-const LINE = '#E5E7EB';
+const LINE = 'var(--dual-neutral-30-140,#E5E7EB)';
 const PAPER = '#FFFFFF';
 const YOU = '#7C3AED';
 const FONT = 'Inter, system-ui, -apple-system, sans-serif';
@@ -43,7 +43,7 @@ export interface TourChapter { name: string; title: string; desc: string; ground
 export const TOUR_CHAPTERS: TourChapter[] = [
   { name: 'Add', title: 'Add a widget',
     desc: 'Drag a widget from the sidebar to add it to your portal.',
-    ground: '#EEF2FF', blob: '#E0E7FF' },
+    ground: '#EEF2FF', blob: 'var(--dual-neutral-30-140,#E0E7FF)' },
   { name: 'Section', title: 'Select the section',
     desc: 'Select a section to change its layout and appearance.',
     ground: '#ECFDF5', blob: '#D1FAE5' },
@@ -52,10 +52,10 @@ export const TOUR_CHAPTERS: TourChapter[] = [
     ground: '#FDF2F8', blob: '#FCE7F3' },
   { name: 'Card', title: 'Customize a card',
     desc: 'Select a card to change its layout, alignment, or position.',
-    ground: '#FFF7ED', blob: '#FFEDD5' },
+    ground: '#FFF7ED', blob: 'var(--dual-yellow-10-100,#FFEDD5)' },
   { name: 'Stretch', title: 'Resize the section',
     desc: 'Drag the side handle to resize the section.',
-    ground: '#FEFCE8', blob: '#FEF9C3' },
+    ground: 'var(--dual-yellow-05-100,#FEFCE8)', blob: 'var(--dual-yellow-20-100,#FEF9C3)' },
   { name: 'Publish', title: 'Preview and publish',
     desc: 'Preview your portal, then publish it when you’re ready.',
     ground: '#EFF6FF', blob: '#DBEAFE' },
@@ -194,8 +194,8 @@ function Defs() {
         <stop offset="0" stopColor="#2F6FB0" /><stop offset="1" stopColor="#0B2545" />
       </linearGradient>
       <linearGradient id="ts-spectrum" x1="0" x2="1">
-        <stop offset="0" stopColor="#EF4444" /><stop offset="0.35" stopColor="#F59E0B" />
-        <stop offset="0.65" stopColor="#10B981" /><stop offset="1" stopColor={BLUE} />
+        <stop offset="0" stopColor="var(--pal-red-50,#EF4444)" /><stop offset="0.35" stopColor="#F59E0B" />
+        <stop offset="0.65" stopColor="var(--dual-green-80-60,#10B981)" /><stop offset="1" stopColor={BLUE} />
       </linearGradient>
     </defs>
   );
@@ -255,10 +255,10 @@ function Ico({ I, cx, cy, s = 5, c = '#64748B', w = 1.7 }: { I: LucideIcon; cx: 
 }
 
 const CARDS: { name: string; sub: string; c: string; I: LucideIcon }[] = [
-  { name: 'New Incident', sub: 'Report an issue', c: '#EF4444', I: Ticket },
+  { name: 'New Incident', sub: 'Report an issue', c: 'var(--pal-red-50,#EF4444)', I: Ticket },
   { name: 'Request Service', sub: 'Browse services', c: BLUE, I: ShoppingCart },
   { name: 'AD Self Service', sub: 'Reset password', c: '#F59E0B', I: KeyRound },
-  { name: 'Knowledge', sub: 'Browse articles', c: '#10B981', I: Lightbulb },
+  { name: 'Knowledge', sub: 'Browse articles', c: 'var(--dual-green-80-60,#10B981)', I: Lightbulb },
 ];
 
 /** One action card — icon LEFT, or icon TOP aligned left / centre / right, as the card's template says. */
@@ -304,7 +304,7 @@ const GLYPH: Record<Glyph, LucideIcon> = {
   align: AlignStartVertical, alignC: AlignCenterVertical, alignR: AlignEndVertical, bucket: PaintBucket, trash: Trash2,
 };
 function glyph(k: Glyph, cx: number, cy: number, c: string) {
-  return <Ico I={GLYPH[k]} cx={cx} cy={cy} s={5} c={k === 'trash' ? '#EF4444' : c} />;
+  return <Ico I={GLYPH[k]} cx={cx} cy={cy} s={5} c={k === 'trash' ? 'var(--pal-red-50,#EF4444)' : c} />;
 }
 
 function Bar({ x, kind, lit, align }: { x: number; kind: 'section' | 'card'; lit?: Glyph; align?: 'left' | 'center' | 'right' }) {
@@ -345,7 +345,7 @@ function Folded({ y, label }: { y: number; label: string }) {
 
 function Sidebar({ f }: { f: SceneFrame }) {
   const panel = f.panel ?? 'widgets';
-  const lib: [string, string, LucideIcon][] = [['Action Card', '#EF4444', SquareMousePointer], ['My Open Requests', BLUE, Ticket], ['Announcements', '#F59E0B', Megaphone], ['Knowledge', '#10B981', Lightbulb], ['Contact Us', '#8B5CF6', Headset]];
+  const lib: [string, string, LucideIcon][] = [['Action Card', 'var(--pal-red-50,#EF4444)', SquareMousePointer], ['My Open Requests', BLUE, Ticket], ['Announcements', '#F59E0B', Megaphone], ['Knowledge', 'var(--dual-green-80-60,#10B981)', Lightbulb], ['Contact Us', '#8B5CF6', Headset]];
   return (
     <g filter="url(#ts-card)">
       <rect x={SIDE_X} y="22" width="90" height="138" rx="8" fill={PAPER} />
@@ -440,7 +440,7 @@ function EditorScene({ f }: { f: SceneFrame }) {
   const order = f.swapped ? [1, 0, 2, 3] : [0, 1, 2, 3];
   const selSlot = f.swapped ? 1 : 0;
   const [selX, selY] = slot(selSlot, sw);
-  const swatches = ['#EEF4FF', '#FEF3C7', '#DCFCE7', '#FCE7F3', '#F1F5F9'];
+  const swatches = ['#EEF4FF', '#FEF3C7', 'var(--dual-green-10-100,#DCFCE7)', '#FCE7F3', '#F1F5F9'];
   return (
     <>
       <Page />
@@ -539,8 +539,8 @@ function EditorScene({ f }: { f: SceneFrame }) {
       {(f.ghost === 'lift' || f.ghost === 'fly') && (
         <g filter="url(#ts-lift)" style={{ transform: `translate(${f.ghost === 'fly' ? -154 : 0}px, ${f.ghost === 'fly' ? 30 : 0}px)`, transition: GLIDE }}>
           <rect x={SIDE_X + 5} y="44" width="80" height="16" rx="4" fill={PAPER} stroke={BLUE} strokeWidth="1" />
-          <rect x={SIDE_X + 9} y="48" width="8" height="8" rx="2" fill="#EF4444" opacity="0.12" />
-          <Ico I={SquareMousePointer} cx={SIDE_X + 13} cy={52} s={5} c="#EF4444" />
+          <rect x={SIDE_X + 9} y="48" width="8" height="8" rx="2" fill="var(--pal-red-50,#EF4444)" opacity="0.12" />
+          <Ico I={SquareMousePointer} cx={SIDE_X + 13} cy={52} s={5} c="var(--pal-red-50,#EF4444)" />
           <Txt x={SIDE_X + 21} y={54} s={5.2} w={600}>Action Card</Txt>
         </g>
       )}
@@ -556,7 +556,7 @@ function PublishScene({ f }: { f: SceneFrame }) {
         <rect x="14" y="18" width="292" height="26" rx="6" fill={PAPER} />
         <Txt x={24} y={34.2} s={7} w={600}>Support Portal</Txt>
         <rect x="80" y="26" width={f.published ? 36 : 26} height="10" rx="3" fill={f.published ? '#ECFDF3' : '#F1F5F9'} style={{ transition: T }} />
-        <Txt x={f.published ? 98 : 93} y={32.8} s={5.2} w={600} c={f.published ? '#16A34A' : MUTED} anchor="middle">{f.published ? 'Published' : 'Draft'}</Txt>
+        <Txt x={f.published ? 98 : 93} y={32.8} s={5.2} w={600} c={f.published ? 'var(--dual-green-80-60,#16A34A)' : MUTED} anchor="middle">{f.published ? 'Published' : 'Draft'}</Txt>
         {/* light / dark */}
         <rect x="196" y="25" width="26" height="12" rx="6" fill="#F1F5F9" />
         <circle cx="203" cy="31" r="4" fill={PAPER} />
@@ -586,12 +586,12 @@ function PublishScene({ f }: { f: SceneFrame }) {
       {f.published && (
         <g className="pt-pop">
           <rect x="96" y="140" width="128" height="22" rx="6" fill={INK} filter="url(#ts-lift)" />
-          <circle cx="110" cy="151" r="5.5" fill="#16A34A" />
+          <circle cx="110" cy="151" r="5.5" fill="var(--dual-green-80-60,#16A34A)" />
           <path d="M107.6 151 l1.7 1.7 l3.2 -3.4" stroke={PAPER} strokeWidth="1.2" fill="none" strokeLinecap="round" strokeLinejoin="round" />
           <Txt x={121} y={153.4} s={6.6} w={600} c={PAPER}>Portal published</Txt>
           {/* a little burst — the one moment in the tour that is a celebration */}
           {[[-6, -8], [6, -10], [14, -4], [-12, 2]].map(([dx, dy], i) => (
-            <circle key={i} cx={280 + dx} cy={31 + dy} r="1.6" fill={['#F59E0B', '#10B981', YOU, BLUE][i]} className="pt-burst" style={{ animationDelay: `${i * 70}ms` }} />
+            <circle key={i} cx={280 + dx} cy={31 + dy} r="1.6" fill={['#F59E0B', 'var(--dual-green-80-60,#10B981)', YOU, BLUE][i]} className="pt-burst" style={{ animationDelay: `${i * 70}ms` }} />
           ))}
         </g>
       )}

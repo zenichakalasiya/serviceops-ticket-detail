@@ -118,7 +118,7 @@ function MessageRow({ label, title, message, vars, onSave }: { label: string; ti
   const empty = !title.trim() || !message.trim();
   return (
     <>
-      <div className={'flex items-center gap-3 rounded border px-3 py-2 ' + (empty ? 'border-[color:var(--red-20,#F5C2C2)] bg-[color:var(--detail-tag-danger-bg,#FEF3F2)]' : 'border-[color:var(--detail-border-soft,#EEF2F6)] bg-[color:var(--detail-surface,#F9FAFB)]')}>
+      <div className={'flex items-center gap-3 rounded border px-3 py-2 ' + (empty ? 'border-[color:var(--deployment-policy-red-border,var(--red-20,#F5C2C2))] bg-[color:var(--detail-tag-danger-bg,#FEF3F2)]' : 'border-[color:var(--detail-border-soft,#EEF2F6)] bg-[color:var(--detail-surface,#F9FAFB)]')}>
         <MessageSquareText size={15} className="flex-shrink-0 text-[color:var(--detail-text-muted,#7B8FA5)]" />
         <div className="min-w-0 flex-1">
           <div className="text-[11px] text-[color:var(--detail-text-muted,#7B8FA5)]">{label}</div>
@@ -237,7 +237,7 @@ function PtCalendarPopover({ offsets, onChange }: { offsets: number[]; onChange:
     <>
       <button ref={btn} type="button" onClick={() => setOpen((o) => !o)} className={linkBtn}><CalendarDays size={13} />View on calendar</button>
       {open && createPortal(
-        <div ref={box} style={pos} className="fixed z-[10050] w-[470px] rounded-lg border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] p-4 shadow-lg">
+        <div ref={box} style={pos} data-popup="" className="fixed z-[10050] w-[470px] rounded-lg border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] p-4 shadow-lg">
           <div className="mb-3 flex items-center justify-between">
             <span className="text-[13px] font-semibold text-[color:var(--page-text-color,#1D2A3E)]">Days after Patch Tuesday</span>
             <span className="text-[11px] text-[color:var(--detail-text-muted,#7B8FA5)]">Dates shown for this month's cycle</span>
@@ -543,7 +543,7 @@ function LiveSummary({ p, onJump }: { p: P; onJump?: (section: string) => void }
       <div className="min-h-0 flex-1 overflow-y-auto px-4 pb-6">
         <p className="text-[12.5px] leading-[1.6] text-[color:var(--detail-text-secondary,#64748B)]">What this policy will do, in plain words. It updates as you fill the form.</p>
         {warns.length > 0 && (
-          <div className="mt-3 space-y-1.5 rounded-lg border border-[color:var(--yellow-20,#FDE3B5)] bg-[color:var(--detail-tag-warning-bg,#FFF8EB)] px-3 py-2.5">
+          <div className="mt-3 space-y-1.5 rounded-lg border border-[color:var(--deployment-policy-yellow-border,var(--yellow-20,#FDE3B5))] bg-[color:var(--deployment-policy-warning-tag-bg,var(--detail-tag-warning-bg,#FFF8EB))] px-3 py-2.5">
             {warns.map((w) => <div key={w} className="flex gap-2 text-[12.5px] leading-[1.5] text-[color:var(--detail-tag-warning-text,#8A5300)]"><AlertTriangle size={13} className="mt-[3px] flex-shrink-0" />{w}</div>)}
           </div>
         )}

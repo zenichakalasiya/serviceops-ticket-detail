@@ -84,7 +84,7 @@ export function Group({ title, open, onToggle, badge, children, bodyClass = '' }
   bodyClass?: string;
 }) {
   /* ⚠️ The HEADER is the detail-page properties-panel recipe, byte for byte: `px-4 py-2.5`, the
-     `#F9FAFB` hover, an `#E5E7EB` rule between rows. Those panels' components themselves cannot be
+     `#F9FAFB` hover, an `var(--dual-neutral-30-140,#E5E7EB)` rule between rows. Those panels' components themselves cannot be
      imported — `TicketFieldsAccordion` takes fourteen mode flags and renders a FIXED field set
      rather than children, so it is a ticket-fields component, not a container — but the chrome is
      the part that has to match, and matching it is what makes the builder read as the same product
@@ -148,7 +148,7 @@ export function useFirstAccordionOpen(root: RefObject<HTMLElement | null>, key: 
 /* ── Badge (spec §3) ─────────────────────────────────────────────────────── */
 
 const BADGE_TONE: Record<string, string> = {
-  Placed: 'bg-[color:var(--detail-tag-success-bg,#ECFDF3)] text-[#22A06B]',
+  Placed: 'bg-[color:var(--detail-tag-success-bg,#ECFDF3)] text-[color:var(--dual-green-80-40,#22A06B)]',
   Locked: 'bg-[color:var(--detail-tag-danger-bg,#FEF3F2)] text-[color:var(--detail-tag-danger-text,#D92D20)]',
   Hidden: 'bg-[color:var(--detail-segment-active-bg,#F1F5F9)] text-[color:var(--detail-text-secondary,#64748B)]',
   Inherited: 'bg-[color:var(--detail-segment-active-bg,#F1F5F9)] text-[color:var(--detail-text-secondary,#64748B)]',
@@ -666,7 +666,7 @@ export function ToggleRow({ label, on, onChange, help, locked, lockNote }: {
           disabled={locked}
           onClick={() => !locked && onChange(!on)}
           className={`relative h-[18px] w-[32px] flex-shrink-0 rounded-full transition-colors ${
-            on ? 'bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)]' : 'bg-[color:var(--border-color-hover,#D1D5DB)]'
+            on ? 'bg-[color:var(--switch-on,var(--primary-button-bg,#3D8BD0))] [--on-fill:var(--primary-button-text,#fff)]' : 'bg-[color:var(--border-color-hover,#D1D5DB)]'
           } ${locked ? 'cursor-not-allowed opacity-60' : ''}`}
         >
           <span className={`absolute top-[2px] size-[14px] rounded-full bg-[color:var(--page-background-color,#fff)] transition-all ${on ? 'left-[16px]' : 'left-[2px]'}`} />
@@ -781,7 +781,7 @@ export function ChipEditor({ value, onChange, placeholder = 'Add an option' }: {
       {value.map((c) => (
         <span key={c} className="flex items-center gap-1 rounded-sm bg-[color:var(--detail-segment-active-bg,#F1F5F9)] px-1.5 py-0.5 text-[12px] text-[color:var(--detail-text,#364658)]">
           {c}
-          <button onClick={() => onChange(value.filter((x) => x !== c))} className="text-[color:var(--detail-text-faint,#9CA3AF)] hover:text-[#EF4444]">
+          <button onClick={() => onChange(value.filter((x) => x !== c))} className="text-[color:var(--detail-text-faint,#9CA3AF)] hover:text-[color:var(--pal-red-50,#EF4444)]">
             <X size={11} />
           </button>
         </span>
@@ -1026,7 +1026,7 @@ export function ImageUploadZone({
         className={`flex w-full flex-col items-center justify-center rounded-[8px] border border-dashed transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--focus-color,#3D8BD0)] focus-visible:ring-offset-1 ${z.pad} ${z.min} ${
           disabled ? 'cursor-not-allowed border-[color:var(--default-button-border,#D9E0EA)] bg-[color:var(--page-background-color,#fff)] opacity-50'
             : over ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--detail-pill-bg,#EBF5FF)]'
-              : err ? 'border-[#EF4444] bg-[color:var(--page-background-color,#fff)]'
+              : err ? 'border-[color:var(--pal-red-50,#EF4444)] bg-[color:var(--page-background-color,#fff)]'
                 : 'group border-[color:var(--default-button-border,#D9E0EA)] bg-[color:var(--page-background-color,#fff)] hover:border-[color:var(--detail-accent,#3D8BD0)]'
         }`}
       >
@@ -1138,12 +1138,12 @@ export function InlineImageField({ value, onChange, label, accept = 'image/*', m
             type="button"
             title="Remove this image"
             onClick={() => onChange(undefined)}
-            className="flex size-6 flex-shrink-0 items-center justify-center rounded text-[color:var(--detail-text-faint,#9CA3AF)] transition-colors hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)] hover:text-[#EF4444]"
+            className="flex size-6 flex-shrink-0 items-center justify-center rounded text-[color:var(--detail-text-faint,#9CA3AF)] transition-colors hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)] hover:text-[color:var(--pal-red-50,#EF4444)]"
           ><X size={13} /></button>
         )}
       </div>
       <input ref={ref} type="file" accept={accept} className="hidden" onChange={(e) => { take(e.target.files?.[0]); e.currentTarget.value = ''; }} />
-      {err && <p className="mt-1 text-[11px] leading-[15px] text-[#EF4444]">{err}</p>}
+      {err && <p className="mt-1 text-[11px] leading-[15px] text-[color:var(--pal-red-50,#EF4444)]">{err}</p>}
     </>
   );
 }

@@ -13,14 +13,14 @@ const statusDotColor = (st?: string) => {
   if (s === 'open' || s === 'pending' || s === 'sent for approval' || s === 'generated') return 'var(--orange-50,#D97706)';
   if (s === 'in progress' || s === 'ordered' || s === 'partially received') return 'var(--detail-accent,#3D8BD0)';
   if (s.includes('resolv') || s.includes('close') || s === 'in use' || s === 'completed' || s === 'operational' || s === 'approved' || s === 'received' || s === 'active') return 'var(--green-60,#22A06B)';
-  return '#9CA3AF';
+  return 'var(--neutral-50,#9CA3AF)';
 };
 const priorityDotColor = (pr?: string) => {
   const p = (pr || '').toLowerCase();
   if (p === 'high' || p === 'p1' || p === 'urgent') return 'var(--red-60,#DC2626)';
   if (p === 'medium' || p === 'p2') return 'var(--orange-50,#D97706)';
   if (p === 'low' || p === 'p3' || p === 'p4') return 'var(--green-60,#22A06B)';
-  return '#9CA3AF';
+  return 'var(--neutral-50,#9CA3AF)';
 };
 
 /**

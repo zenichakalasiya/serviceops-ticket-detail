@@ -52,9 +52,9 @@ export function ReportsTable({ reports, onReportClick }: { reports: ReportRow[];
                 {/* Row actions appear on hover, as on the other listings. */}
                 <span className="flex items-center gap-1 opacity-0 transition-opacity group-hover:opacity-100">
                   {([
-                    ['Edit', <Edit size={15} />, '#7B8FA5'],
-                    ['Schedule', <CalendarClock size={15} />, '#7B8FA5'],
-                    ['Duplicate', <Copy size={15} />, '#7B8FA5'],
+                    ['Edit', <Edit size={15} />, 'var(--neutral-60,#7B8FA5)'],
+                    ['Schedule', <CalendarClock size={15} />, 'var(--neutral-60,#7B8FA5)'],
+                    ['Duplicate', <Copy size={15} />, 'var(--neutral-60,#7B8FA5)'],
                     ['Delete', <Trash2 size={15} />, 'var(--red-60,#EF4444)'],
                   ] as const).map(([label, icon, color]) => (
                     <Tooltip key={label}>

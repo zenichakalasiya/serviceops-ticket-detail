@@ -44,6 +44,15 @@
         ],
         "createdAt": "2026-12-03T09:39:07.430Z",
         "reason": "Claude: flagged lines are comments mentioning <img>; the one real <img> has a runtime blob src and renders only when set"
+      },
+      {
+        "rule": "dark-glow",
+        "value": "*",
+        "files": [
+          "docs/ai-buddy/index.html"
+        ],
+        "createdAt": "2026-12-18T07:59:24.836Z",
+        "reason": "Zeni chose the G5 soft halo around the chat bar (18 Dec 2026); the mock bar reproduces it"
       }
     ]
   }

@@ -104,10 +104,10 @@
    to appear only on hover, which meant the control people use most had to be found by
    sweeping the list. */
 .hb.fav, :scope:is(.hb.fav) { margin-left: auto; }
-.hb.fav.show, :scope:is(.hb.fav.show) { color: #f5a623; }
-.hb.fav:hover, :scope:is(.hb.fav:hover) { color: #f5a623; }
+.hb.fav.show, :scope:is(.hb.fav.show) { color: var(--dual-yellow-80-60,#f5a623); }
+.hb.fav:hover, :scope:is(.hb.fav:hover) { color: var(--dual-yellow-80-60,#f5a623); }
 /* the star keeps its colour inside the menu, so "on" reads at a glance */
-.menu-item .favon, :scope:is(.menu-item) .favon { color: #f5a623; }
+.menu-item .favon, :scope:is(.menu-item) .favon { color: var(--dual-yellow-80-60,#f5a623); }
 /* teleported per-row menu — fixed to viewport so it isn't clipped by the scroll area */
 .row-menu, :scope:is(.row-menu) { position: fixed; z-index: 61; }
 .row-backdrop, :scope:is(.row-backdrop) { position: fixed; inset: 0; z-index: 59; }

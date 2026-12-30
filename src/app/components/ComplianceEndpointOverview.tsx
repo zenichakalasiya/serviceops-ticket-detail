@@ -11,7 +11,9 @@
  *                              that rule's result on this endpoint for the first audit shown.
  * Rule counts are rule × audit results: the same rule in two audits is two results. */
 import { useMemo } from 'react';
-import { Gauge, ListChecks, ShieldCheck } from 'lucide-react';
+import { Gauge, ListChecks, ListX, ShieldAlert, ShieldCheck } from 'lucide-react';
+import { OvCard, OV_INNER } from './OverviewWidget';
+import { inkOf } from './columnLooks';
 import { BarListKpiCard, ColumnKpiCard } from './OverviewKpiCards';
 import { SeverityPill } from './ComplianceShared';
 import { Tooltip, TooltipContent, TooltipTrigger } from './ui/tooltip';
@@ -75,7 +77,6 @@ export function ComplianceEndpointOverview({ endpointId, mine, onOpenCompliance,
     const b = benchmarkOf(policyOf(policyId)?.benchmarkId ?? '');
     return b ? ruleNumbers(b).get(ruleId) : undefined;
   };
-  const card = 'rounded-lg border border-[color:var(--widget-border-color,#E5E7EB)] bg-[color:var(--page-background-color,#fff)] p-4';
   const th = 'px-4 py-2.5 text-left text-[12px] font-semibold tracking-wider text-[color:var(--detail-text,#364658)]';
 
   if (!mine.length) return <p className="py-16 text-center text-[13px] text-[color:var(--detail-text-faint,#9CA3AF)]">No audit checks this endpoint yet.</p>;
@@ -114,32 +115,28 @@ export function ComplianceEndpointOverview({ endpointId, mine, onOpenCompliance,
         />
       </div>
 
-      <div className={card}>
-        <div className="text-[13px] font-semibold text-[color:var(--detail-text,#364658)]">Failed Rules by Severity</div>
-        <div className="mt-3 grid grid-cols-5 gap-3">
+      <OvCard title="Failed Rules by Severity" icon={ShieldAlert} color={RED}>
+        <div className="grid grid-cols-5 gap-3">
           {SEVERITIES.map((s) => {
             const v = d.sev[s];
             return (
-              <div key={s} className="rounded-lg bg-[color:var(--detail-surface,#F8FAFC)] px-3 py-2.5">
+              <div key={s} className={`${OV_INNER} px-3 py-2.5`}>
                 <div className="flex items-center gap-1.5 text-[12px] text-[color:var(--detail-text-secondary,#64748B)]">
                   <span className="size-2 rounded-full" style={{ backgroundColor: SEVERITY_COLOR[s] }} />{s}
                 </div>
                 <div className="mt-1 flex items-baseline gap-1 tabular-nums">
-                  <span className="text-[20px] font-semibold" style={{ color: v.failed ? SEVERITY_COLOR[s] : 'var(--detail-text-faint,#94A3B8)' }}>{v.failed}</span>
+                  <span className="text-[20px] font-semibold" style={{ color: v.failed ? inkOf(SEVERITY_COLOR[s]) : 'var(--detail-text-faint,#94A3B8)' }}>{v.failed}</span>
                   <span className="text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">/ {v.checked} checked</span>
                 </div>
               </div>
             );
           })}
         </div>
-      </div>
+      </OvCard>
 
-      <div className={`${card} !px-0 !pb-1`}>
-        <div className="px-4 text-[13px] font-semibold text-[color:var(--detail-text,#364658)]">
-          Top 10 Failing Rules <span className="font-normal text-[color:var(--detail-text-muted,#7B8FA5)]">(from the last scan)</span>
-        </div>
+      <OvCard title="Top 10 Failing Rules" icon={ListX} color={RED} info="From the last scan" flush>
         {d.top.length ? (
-          <table className="mt-2 w-full table-fixed">
+          <table className="w-full table-fixed">
             <colgroup><col /><col className="w-[110px]" /><col className="w-[320px]" /></colgroup>
             <thead><tr className="border-b border-[color:var(--detail-border,#e5e7eb)]">{['Rule', 'Severity', 'Audit'].map((h) => <th key={h} className={th}>{h}</th>)}</tr></thead>
             <tbody className="divide-y divide-[color:var(--detail-border,#e5e7eb)]">
@@ -180,7 +177,7 @@ export function ComplianceEndpointOverview({ endpointId, mine, onOpenCompliance,
         ) : (
           <p className="py-8 text-center text-[13px] text-[color:var(--detail-text-faint,#9CA3AF)]">No rule failed on this endpoint in the last scan.</p>
         )}
-      </div>
+      </OvCard>
     </div>
   );
 }

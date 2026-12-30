@@ -2091,6 +2091,36 @@ const ACTION_GROUPS = [
   { id:"user",    label:"User management",   section:"Users", leaves:[ {a:"block_user", label:"Block user", kw:"block user disable"}, {a:"unblock_user", label:"Unblock user", kw:"unblock user enable"}, {a:"convert_requester", label:"Convert to Requester", kw:"convert requester"}, {a:"convert_technician", label:"Convert to Technician", kw:"convert technician"} ] },
 ];
 
+// ServiceOps (Zeni, 22 Dec 2026): the Action picker's "Records" group, copied from dev — one row per module,
+// each opening that module's own actions in dev's words. Every item maps onto a step this builder already has.
+const RECORDS_MENU = [{"id":"request","label":"Request","sub":"Create, update, or fetch service requests and incidents.","icon":"ticket","items":["Create Incident","Create Service Request","Update Request","Archive Request","Get Request","Get Requests","Get Service Request","Get Service Requests","Add Tasks","Set Priority as per Priority Matrix","Set Auto Assignment","Set Suggested Field by Smart Suggestion","Add Relation","Execute App Integration","Request Signature","Send an Email to Technician","Send an Email to Technician group","Send an Email to Requester","Send an SMS to Technician","Send an SMS to Technician group","Send an SMS to Requester","Send an Email to Technician's Manager","Send an Email to Requester's Manager","Send an Email to Department Head","Send an SMS to Technician's Manager","Send an SMS to Requester's Manager","Send an SMS to Department Head"]},{"id":"problem","label":"Problem","sub":"Create or update problem records linked to incidents.","icon":"flag","items":["Create Problem","Update Problem","Archive Problem","Get Problem","Get Problems","Closed All Related Requests","Add Tasks","Set Auto Assignment","Add Relation","Execute App Integration","Send an Email to Technician","Send an Email to Technician group","Send an Email to Requester","Send an SMS to Technician","Send an SMS to Technician group","Send an SMS to Requester","Send an Email to Technician's Manager","Send an Email to Requester's Manager","Send an Email to Department Head","Send an SMS to Technician's Manager","Send an SMS to Requester's Manager","Send an SMS to Department Head"]},{"id":"change","label":"Change","sub":"Create or manage change requests and their approvals.","icon":"repeat","items":["Create Change","Update Change","Archive Change","Get Change","Get Changes","Closed All Related Requests","Closed All Related Problems","Add Tasks","Set Auto Assignment","Add Relation","Execute App Integration","Request Signature","Send an Email to Technician","Send an Email to Technician group","Send an Email to Requester","Send an SMS to Technician","Send an SMS to Technician group","Send an SMS to Requester","Send an Email to Technician's Manager","Send an Email to Requester's Manager","Send an Email to Department Head","Send an SMS to Technician's Manager","Send an SMS to Requester's Manager","Send an SMS to Department Head"]},{"id":"release","label":"Release","sub":"Create or update release records for deployments.","icon":"up","items":["Create Release","Update Release","Archive Release","Get Release","Get Releases","Add Tasks","Set Auto Assignment","Add Relation","Execute App Integration","Send an Email to Technician","Send an Email to Technician group","Send an Email to Requester","Send an Email to Release Engineer","Send an Email to Release Manager","Send an Email to QA Manager","Send an Email to Release Reviewer","Send an SMS to Technician","Send an SMS to Technician group","Send an SMS to Requester","Send an SMS to Release Engineer","Send an SMS to Release Manager","Send an SMS to QA Manager","Send an SMS to Release Reviewer","Send an Email to Technician's Manager","Send an Email to Requester's Manager","Send an Email to Department Head","Send an SMS to Technician's Manager","Send an SMS to Requester's Manager","Send an SMS to Department Head"]},{"id":"task","label":"Task","sub":"Create, update, or fetch task records.","icon":"task","items":["Create Task","Update Task","Archive Task","Get Task","Get Tasks","Send an Email to Task Assignee","Send an SMS to Task Assignee","Send an Email to Task Assignee Manager"]},{"id":"user","label":"User","sub":"Update or fetch user records.","icon":"user","items":["Create User","Update User","Get User","Get Users","Execute App Integration","Block User","Unblock User","Archive User","Convert to Requester","Convert to Technician","Send an Email to User","Send an SMS to User","Send an Email to User's Manager"]},{"id":"hardware_asset","label":"Hardware Asset","sub":"Create, update, or fetch hardware asset records.","icon":"box","items":["Create Hardware Asset","Update Hardware Asset","Archive Hardware Asset","Get Hardware Asset","Get Hardware Assets","Add Tasks","Execute Sync Rule Action","Add Barcode","Execute App Integration","Execute Warranty Sync","Send an Email to Managed By","Send an Email to Managed By Group","Send an Email to Used By","Send an SMS to Managed By","Send an SMS to Managed By Group","Send an SMS to Used By","Send an Email to ManagedBy's Manager","Send an Email to UsedBy's Manager","Send an SMS to ManagedBy's Manager","Send an SMS to UsedBy's Manager","Send an Email to Asset Department Head","Send an SMS to Asset Department Head"]},{"id":"software_asset","label":"Software Asset","sub":"Create, update, or fetch software asset records.","icon":"grid","items":["Create Software Asset","Update Software Asset","Archive Software Asset","Get Software Asset","Get Software Assets","Add Barcode","Execute App Integration","Send an Email to Managed By","Send an Email to Managed By Group","Send an SMS to Managed By","Send an SMS to Managed By Group","Send an Email to ManagedBy's Manager","Send an SMS to ManagedBy's Manager","Send an Email to Asset Department Head","Send an SMS to Asset Department Head"]},{"id":"non_it_asset","label":"Non-IT Asset","sub":"Create, update, or fetch non-IT asset records.","icon":"tag","items":["Create Non-IT Asset","Update Non-IT Asset","Archive Non-IT Asset","Get Non-IT Asset","Get Non-IT Assets","Add Tasks","Add Barcode","Execute App Integration","Send an Email to Managed By","Send an Email to Managed By Group","Send an Email to Used By","Send an SMS to Managed By","Send an SMS to Managed By Group","Send an SMS to Used By","Send an Email to ManagedBy's Manager","Send an Email to UsedBy's Manager","Send an SMS to ManagedBy's Manager","Send an SMS to UsedBy's Manager","Send an Email to Asset Department Head","Send an SMS to Asset Department Head"]},{"id":"cmdb","label":"CMDB","sub":"Create, update, or fetch configuration items in the CMDB.","icon":"kanban","items":["Create CI","Update CI","Archive CI","Get CI","Get CIs","Add Tasks","Execute Sync Rule Action","Execute App Integration","Execute Warranty Sync","Send an Email to Managed By","Send an Email to Managed By Group","Send an Email to Used By","Send an SMS to Managed By","Send an SMS to Managed By Group","Send an SMS to Used By","Send an Email to ManagedBy's Manager","Send an Email to UsedBy's Manager","Send an SMS to ManagedBy's Manager","Send an SMS to UsedBy's Manager","Send an Email to CI Department Head","Send an SMS to CI Department Head"]},{"id":"asset_movement","label":"Asset Movement","sub":"Update or fetch asset movement records.","icon":"link","items":["Update Asset Movement","Get Asset Movement","Get Asset Movements","Send an Email to Requester","Send an Email to Requester's Manager"]}];
+const recordLeaf = (label) => {
+  const L = label, k = L.toLowerCase(), lf = (a, extra) => ({ a, label: L, kw: k, ...(extra||{}) });
+  if (/^get /.test(k)) { const noun = L.slice(4).replace(/s$/, ''); return { _get: noun, a: 'get', label: L, kw: k }; }
+  if (/^create /.test(k)) return lf('create', { _arg: L.slice(7) });
+  if (/^update /.test(k)) return lf('update');
+  if (/^archive /.test(k)) return lf('archive');
+  if (/related requests/.test(k)) return lf('close_related_requests');
+  if (/related problems/.test(k)) return lf('close_related_problems');
+  if (/^add tasks?/.test(k)) return lf('add_task');
+  if (/^add relation/.test(k)) return lf('add_relation');
+  if (/^add barcode/.test(k)) return lf('add_barcode');
+  if (/priority matrix/.test(k)) return lf('priority_matrix');
+  if (/auto assignment/.test(k)) return lf('set_auto_assignment');
+  if (/smart suggestion/.test(k)) return lf('smart_suggestion');
+  if (/app integration/.test(k)) return lf('execute_integration');
+  if (/sync rule/.test(k)) return lf('sync_rule');
+  if (/warranty sync/.test(k)) return lf('warranty_sync');
+  if (/signature/.test(k)) return lf('request_signature');
+  if (/^unblock/.test(k)) return lf('unblock_user');
+  if (/^block/.test(k)) return lf('block_user');
+  if (/to requester$/.test(k) && /^convert/.test(k)) return lf('convert_requester');
+  if (/^convert to technician/.test(k)) return lf('convert_technician');
+  if (/^send an email/.test(k)) return lf('send_email');
+  if (/^send an sms/.test(k)) return lf('send_sms');
+  return lf('update');
+};
+
 // Channels for the on-canvas "Send a notification…" picker (node-first flow). Rows are gated by
 // availActionIds at open time; the approval reminder sits under its own header (it's email-only).
 const NOTIF_CHANNELS = [
@@ -9653,7 +9683,7 @@ function App() {
           }
           if (i.id==="action"){ // keep the THEN preview while choosing the action
             setOpenSlot(null);
-            setPop(actionMenuConfig(targetPath, el, back, undefined, { onLeaf:(leaf)=>{ commitDrop(); addActionLeaf(targetPath, leaf, index); }, selected:null }));
+            setPop(actionMenuConfig(targetPath, el, back, undefined, { onLeaf:(leaf)=>{ commitDrop(); addActionLeaf(targetPath, leaf, index); }, onGet:()=>{ commitDrop(); addGetAndPick(targetPath, el, index); }, selected:null }));
             return true;
           }
           // direct commits (Quick chip / wait / get / merge) → drop then add (no sub-chooser)
@@ -10954,6 +10984,19 @@ function App() {
   // Leaves grouped by `sub` (e.g. Manual / Automatic) if any are set; available first, disabled last.
   // opts.onLeaf overrides what a leaf does (used by ADD mode = create the row on pick); opts.selected
   // overrides the "current value" highlight (null in add mode, since no node exists yet).
+  // ServiceOps: one Records module's actions, in dev's words and order.
+  const recordsGroupConfig = (path, anchor, m, back, opts={}) => ({
+    anchor, back, wide:true, title:m.label, help:{ ...NODE_HELP.action, title:m.label, body:m.sub },
+    items: m.items.map((label, k)=>({ id:"r:"+m.id+":"+k, label, keywords:label.toLowerCase(), _leaf:recordLeaf(label) })),
+    onPick:(i)=>{ const lf=i._leaf;
+      if (lf._get) {
+        if (opts.onGet) { opts.onGet(lf._get); return; }
+        update(path, { kind:"get", action:undefined, arg:null, module:lf._get, qty:null, sort:null, sortBy:null, clauses:[{ field:null, op:"is", value:null }] });
+        requestAnimationFrame(()=>pickGetQty(path, nodeAt(flow, path), null));
+        return;
+      }
+      (opts.onLeaf || ((x)=>pickLeaf(path, x)))(lf); },
+  });
   const actionGroupConfig = (path, anchor, g, back, anchorKey, opts={}) => ({
     anchor, anchorKey, back, wide:true, title:g.label, help: ACTION_HELP["grp_"+g.id] || ACTION_HELP[g.id] || { ...NODE_HELP.action, title:g.label },
     items: (()=>{ const avail=availActionIds(path); const ls=g.leaves.map(lf=>({...lf, avail:leafAvail(lf, avail)}));
@@ -10981,16 +11024,19 @@ function App() {
         if (total.length===1) { const lf=total[0]; return leafAvail(lf, avail) ? { id:"leaf:"+lf.a, label:lf.label, _leaf:lf, _sec:g.section, help:ACTION_HELP[lf.a]||ACTION_HELP[g.id] } : { id:"gx:"+g.id, label:lf.label, disabled:true, tag:"unavailable", hint:availHint([lf.a]), _sec:g.section, help:ACTION_HELP[lf.a]||ACTION_HELP[g.id] }; }
         const ghelp = ACTION_HELP["grp_"+g.id] || ACTION_HELP[g.id];
         return anyAvail ? { id:"grp:"+g.id, label:g.label, cat:true, _g:g, rightIcon:ACT_CHEV, _sec:g.section, help:ghelp } : { id:"gx:"+g.id, label:g.label, disabled:true, tag:"unavailable", hint:availHint(total.map(l=>l.a)), _sec:g.section, help:ghelp }; };
-      const rows = ACTION_GROUPS.map(row);
-      const enabled = rows.filter(r=>!r.disabled), disabled = rows.filter(r=>r.disabled);
+      const DEV_HIDDEN = { auto_set:1, close:1, user:1 };   // ServiceOps: not in dev's Action picker
+      const rows = ACTION_GROUPS.filter(g=>!DEV_HIDDEN[g.id]).map(row);
+      const enabled = rows.filter(r=>!r.disabled), disabled = [];
       const sections = [...new Set(ACTION_GROUPS.map(g=>g.section))]; const out=[];
       sections.forEach(sec=>{ const inSec=enabled.filter(r=>r._sec===sec); if(!inSec.length) return; out.push({header:sec}); inSec.forEach(r=>out.push(r)); });
       if (disabled.length){ out.push({header:"Unavailable here"}); disabled.forEach(r=>out.push(r)); }
+      out.push({header:"Records"});
+      RECORDS_MENU.forEach(m=>out.push({ id:"rec:"+m.id, label:m.label, sub:m.sub, icon:I[m.icon], tone:"util", cat:true, _rec:m, rightIcon:ACT_CHEV, help:{ ...NODE_HELP.action, title:m.label, body:m.sub } }));
       return out;
     })(),
     flat: flatItems(availActionIds(path)),
     selected: opts.selected!==undefined ? opts.selected : (()=>{ const a=nodeAt(flow,path)?.action; if(!a) return null; const grp={priority_matrix:"auto_set", smart_suggestion:"auto_set"}; return "leaf:"+(String(a).startsWith("send_") ? "send_notification" : (grp[a]||a)); })(),
-    onPick:(i, idx)=>{ if (i.cat) { setPop(actionGroupConfig(path, anchor, i._g, ()=>setPop({ ...actionMenuConfig(path, anchor, back, anchorKey, opts), initActive: idx }), undefined, opts)); return true; } (opts.onLeaf || ((lf)=>pickLeaf(path, lf)))(i._leaf); },
+    onPick:(i, idx)=>{ if (i._rec) { setPop(recordsGroupConfig(path, anchor, i._rec, ()=>setPop({ ...actionMenuConfig(path, anchor, back, anchorKey, opts), initActive: idx }), opts)); return true; } if (i.cat) { setPop(actionGroupConfig(path, anchor, i._g, ()=>setPop({ ...actionMenuConfig(path, anchor, back, anchorKey, opts), initActive: idx }), undefined, opts)); return true; } (opts.onLeaf || ((lf)=>pickLeaf(path, lf)))(i._leaf); },
   });
   // the action verb slot's picker carries a BACK chevron → "Change this step" (swap the whole node kind)
   const pickActionChain = (path, el) => { setOpenSlot(`${pathKey(path)}:action`); setPop(actionMenuConfig(path, el, ()=>openChangeNodeMenu(path, el))); };
@@ -11014,7 +11060,7 @@ function App() {
   };
   const openAddActionMenu = (parentPath, anchor, back, index) => {
     setOpenSlot(null);
-    setPop(actionMenuConfig(parentPath, anchor, back, undefined, { onLeaf:(leaf)=>addActionLeaf(parentPath, leaf, index), selected:null }));
+    setPop(actionMenuConfig(parentPath, anchor, back, undefined, { onLeaf:(leaf)=>addActionLeaf(parentPath, leaf, index), onGet:()=>addGetAndPick(parentPath, anchor, index), selected:null }));
   };
   const pickArg = (path, node, e) => openArg(path, node.action, e.currentTarget);
   // RECORD CONTEXT ("where"): records in scope at `path` = the trigger record + any create/get on the

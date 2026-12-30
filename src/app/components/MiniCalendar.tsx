@@ -101,23 +101,23 @@ export function MiniCalendar({ events = [], title = 'Change Calendar' }: MiniCal
       </div>
 
       {expanded && (
-        <div className="px-4 pb-4">
+        <div data-dp="" className="px-4 pb-4">
           {/* Month navigation */}
           <div className="flex items-center justify-between mb-3">
-            <div className="text-[13px] font-semibold text-[color:var(--detail-text,#364658)]">
+            <div data-dp-title="" className="text-[13px] font-semibold text-[color:var(--detail-text,#364658)]">
               {MONTHS[viewMonth]} {viewYear}
             </div>
             <div className="flex items-center gap-1">
               <button
                 onClick={() => goMonth(-1)}
-                className="size-7 flex items-center justify-center rounded text-[color:var(--detail-text-muted,#7B8FA5)] hover:bg-[color:var(--detail-segment-active-bg,#F1F5F9)] hover:text-[color:var(--detail-text,#364658)] transition-colors"
+                data-dp-nav="" className="size-7 flex items-center justify-center rounded text-[color:var(--detail-text-muted,#7B8FA5)] hover:bg-[color:var(--detail-segment-active-bg,#F1F5F9)] hover:text-[color:var(--detail-text,#364658)] transition-colors"
                 title="Previous month"
               >
                 <ChevronLeft size={16} />
               </button>
               <button
                 onClick={() => goMonth(1)}
-                className="size-7 flex items-center justify-center rounded text-[color:var(--detail-text-muted,#7B8FA5)] hover:bg-[color:var(--detail-segment-active-bg,#F1F5F9)] hover:text-[color:var(--detail-text,#364658)] transition-colors"
+                data-dp-nav="" className="size-7 flex items-center justify-center rounded text-[color:var(--detail-text-muted,#7B8FA5)] hover:bg-[color:var(--detail-segment-active-bg,#F1F5F9)] hover:text-[color:var(--detail-text,#364658)] transition-colors"
                 title="Next month"
               >
                 <ChevronRight size={16} />
@@ -128,7 +128,7 @@ export function MiniCalendar({ events = [], title = 'Change Calendar' }: MiniCal
           {/* Weekday header */}
           <div className="grid grid-cols-7 mb-1">
             {WEEKDAYS.map((w) => (
-              <div key={w} className="text-center text-[11px] font-medium text-[color:var(--detail-text-muted,#8E8E93)] py-1">
+              <div key={w} data-dp-weekday="" className="text-center text-[12px] font-medium text-[color:var(--detail-text-muted,#7B8FA5)] py-1">
                 {w}
               </div>
             ))}
@@ -144,14 +144,15 @@ export function MiniCalendar({ events = [], title = 'Change Calendar' }: MiniCal
               const dayEvents = byDate[k];
               const hasEvents = !!dayEvents;
 
-              let circle = 'flex items-center justify-center size-8 rounded-full text-[13px] transition-colors ';
+              // Same day cell as the product date picker (DateTimePickerPopup): a square-cornered box, not a circle.
+              let circle = 'flex items-center justify-center h-8 w-full rounded text-[13px] transition-colors ';
               if (isSelected) {
-                circle += 'bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] text-[color:var(--on-fill,#fff)] font-semibold ';
+                circle += 'bg-[color:var(--control-on,var(--primary-button-bg,#3D8BD0))] [--on-fill:var(--control-on-ink,var(--primary-button-text,#fff))] text-[color:var(--on-fill,#fff)] font-semibold ';
               } else if (hasEvents) {
                 // Scheduled day — soft blue highlight + dot below
                 circle += 'bg-[color:var(--detail-pill-bg,#EBF5FF)] text-[color:var(--detail-accent,#3D8BD0)] font-semibold hover:bg-[color:var(--neutral-lighter,#DCEAFB)] ';
               } else if (isToday) {
-                circle += 'text-[color:var(--detail-accent,#3D8BD0)] font-semibold group-hover:bg-[color:var(--detail-pill-bg,#EBF5FF)] ';
+                circle += 'border border-[color:var(--detail-accent,#3D8BD0)] text-[color:var(--detail-text,#364658)] font-semibold group-hover:bg-[color:var(--detail-segment-active-bg,#F1F5F9)] ';
               } else if (!inMonth) {
                 circle += 'text-[color:var(--input-placeholder-color,#C5CDD8)] group-hover:bg-[color:var(--detail-segment-active-bg,#F2F2F7)] ';
               } else {
@@ -162,12 +163,12 @@ export function MiniCalendar({ events = [], title = 'Change Calendar' }: MiniCal
                 <button
                   key={k}
                   onClick={() => selectDay(k)}
-                  className="group flex flex-col items-center gap-0.5 cursor-pointer"
+                  className="group flex flex-col items-stretch gap-0.5 cursor-pointer"
                   title={hasEvents ? `${dayEvents.length} schedule entr${dayEvents.length > 1 ? 'ies' : 'y'}` : undefined}
                 >
-                  <span className={circle}>{d.getDate()}</span>
+                  <span data-dp-day={isSelected ? 'selected' : !inMonth ? 'other' : isToday && !hasEvents ? 'today' : 'day'} className={circle}>{d.getDate()}</span>
                   <span
-                    className="size-1.5 rounded-full"
+                    className="size-1.5 self-center rounded-full"
                     style={{ backgroundColor: hasEvents ? (dayEvents[0].color || 'var(--primary-button-bg,#3D8BD0)') : 'transparent' }}
                   />
                 </button>
@@ -176,7 +177,7 @@ export function MiniCalendar({ events = [], title = 'Change Calendar' }: MiniCal
           </div>
 
           {/* Selected day detail */}
-          <div className="mt-3 pt-3 border-t border-[color:var(--detail-border-soft,#EEF1F5)]">
+          <div data-dp-divider="" className="mt-3 pt-3 border-t border-[color:var(--detail-border-soft,#EEF1F5)]">
             <div className="text-[13px] font-semibold text-[color:var(--detail-text,#364658)] mb-2">{selectedLabel}</div>
             {selectedEvents.length === 0 ? (
               <div className="text-[12px] text-[color:var(--detail-text-faint,#9CA3AF)] py-1">No changes scheduled</div>

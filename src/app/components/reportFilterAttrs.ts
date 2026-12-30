@@ -13,7 +13,7 @@ const o = (labels: string[]) => labels.map((label) => ({ label }));
 
 /* Shipped with the product, or built here — the cut the quick filter makes. */
 export const REPORT_ORIGIN_OPTIONS = [
-  { label: 'Predefined Report', color: '#64748B' },
+  { label: 'Predefined Report', color: 'var(--pal-neutral-80,#64748B)' },
   { label: 'Custom Report', color: 'var(--detail-accent,#3D8BD0)' },
 ];
 
@@ -24,7 +24,7 @@ export const REPORT_TYPE_OPTIONS = [
   { label: 'Matrix Report', color: 'var(--purple-60,#8B5CF6)' },
   { label: 'Summary Report', color: 'var(--teal-70,#0D9488)' },
   { label: 'Plugin Report', color: 'var(--yellow-60,#F59E0B)' },
-  { label: 'Query Report', color: '#64748B' },
+  { label: 'Query Report', color: 'var(--pal-neutral-80,#64748B)' },
 ];
 
 export const REPORT_FILTER_ATTRS: Attr[] = [

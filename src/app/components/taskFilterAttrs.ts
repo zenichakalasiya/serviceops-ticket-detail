@@ -20,7 +20,7 @@ export const TASK_STATUS_OPTIONS = [
   { label: 'Pending', color: 'var(--orange-50,#FB923C)' },
   { label: 'Rejected', color: 'var(--red-60,#EF4444)' },
   { label: 'Resolved', color: 'var(--green-50,#22C55E)' },
-  { label: 'Closed', color: '#6B7280' },
+  { label: 'Closed', color: 'var(--pal-neutral-80,#6B7280)' },
 ];
 
 /* The nine types the product offers, in its own order — and its own spelling of
@@ -41,10 +41,10 @@ export const TASK_FILTER_ATTRS: Attr[] = [
   { key: 'subject', label: 'Subject', icon: AlignLeft, type: 'text' },
   { key: 'status', label: 'Status', icon: CircleDot, type: 'select', options: TASK_STATUS_OPTIONS },
   { key: 'priority', label: 'Priority', icon: Flag, type: 'select', options: [
-    { label: 'Low', color: 'var(--detail-accent,#3D8BD0)' },
-    { label: 'Medium', color: 'var(--yellow-60,#F59E0B)' },
-    { label: 'High', color: 'var(--red-60,#EF4444)' },
-    { label: 'Urgent', color: 'var(--red-60,#DC2626)' },
+    { label: 'Low', color: 'var(--lvl-1,var(--detail-accent,#3D8BD0))' },
+    { label: 'Medium', color: 'var(--lvl-2,var(--yellow-60,#F59E0B))' },
+    { label: 'High', color: 'var(--lvl-3,var(--red-60,#EF4444))' },
+    { label: 'Urgent', color: 'var(--lvl-4,var(--red-60,#DC2626))' },
   ] },
   /* The window the task is scheduled into — separate keys, because "starts this week" and
      "due this week" are different questions. */

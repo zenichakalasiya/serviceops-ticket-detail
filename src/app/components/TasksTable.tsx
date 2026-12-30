@@ -24,7 +24,7 @@ const statusDot = (s: TaskRow['status']) =>
           : '#94A3B8'; // Not Started
 
 const prioDot = (p: TaskRow['priority']) =>
-  p === 'Urgent' ? 'var(--red-60,#DC2626)' : p === 'High' ? 'var(--red-60,#EF4444)' : p === 'Medium' ? 'var(--yellow-60,#F59E0B)' : p === 'Low' ? 'var(--blue-40,#3D8BD0)' : '#64748B';
+  p === 'Urgent' ? 'var(--lvl-4,var(--red-60,#DC2626))' : p === 'High' ? 'var(--lvl-3,var(--red-60,#EF4444))' : p === 'Medium' ? 'var(--lvl-2,var(--yellow-60,#F59E0B))' : p === 'Low' ? 'var(--lvl-1,var(--blue-40,#3D8BD0))' : 'var(--pal-neutral-80,#64748B)';
 
 const Dash = () => <span className="text-[color:var(--detail-text-faint,#9CA3AF)]">---</span>;
 
@@ -116,8 +116,8 @@ export function TasksTable({ tasks, selected, allSelected, onSelectAll, onSelect
                 {/* Row actions appear on hover, as on the other listings. */}
                 <span className="flex items-center gap-1 opacity-0 transition-opacity group-hover:opacity-100">
                   {([
-                    ['Edit', <Edit size={15} />, '#7B8FA5'],
-                    ['View', <Eye size={15} />, '#7B8FA5'],
+                    ['Edit', <Edit size={15} />, 'var(--neutral-60,#7B8FA5)'],
+                    ['View', <Eye size={15} />, 'var(--neutral-60,#7B8FA5)'],
                     ['Delete', <Trash2 size={15} />, 'var(--red-60,#EF4444)'],
                   ] as const).map(([label, icon, color]) => (
                     <Tooltip key={label}>

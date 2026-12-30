@@ -1,4 +1,5 @@
 import type { DetectedCve } from './DetectedCvesListPage';
+import { SeverityCell } from './columnLooks';
 
 interface DetectedCvesTableProps {
   cves: DetectedCve[];
@@ -10,14 +11,6 @@ interface DetectedCvesTableProps {
   onCveClick?: (cve: DetectedCve) => void;
 }
 
-// Severity → tinted pill (per the reference design; matches the tint-pill treatment used for
-// installation statuses elsewhere).
-const SEVERITY_PILL: Record<DetectedCve['severity'], { bg: string; text: string }> = {
-  Critical: { bg: 'var(--detail-tag-danger-bg,#FEF3F2)', text: 'var(--detail-tag-danger-text,#B42318)' },
-  High: { bg: 'var(--detail-tag-warning-bg,#FFF4ED)', text: 'var(--detail-tag-danger-text,#C4320A)' },
-  Medium: { bg: 'var(--detail-tag-warning-bg,#FFFAEB)', text: 'var(--detail-tag-warning-text,#B54708)' },
-  Low: { bg: 'var(--detail-segment-active-bg,#F2F4F7)', text: 'var(--detail-text-secondary,#475467)' },
-};
 
 export function DetectedCvesTable({
   cves,
@@ -80,14 +73,9 @@ export function DetectedCvesTable({
                 <span className="block max-w-[320px] truncate" title={c.description}>{c.description}</span>
               </td>
 
-              {/* Severity — tinted pill */}
+              {/* Severity — One severity look (SeverityCell), Zeni 22 Dec 2026 */}
               <td className="px-4 py-3 whitespace-nowrap">
-                <span
-                  className="inline-block rounded-sm px-2 py-0.5 text-[12px] font-medium"
-                  style={{ backgroundColor: SEVERITY_PILL[c.severity].bg, color: SEVERITY_PILL[c.severity].text }}
-                >
-                  {c.severity}
-                </span>
+                <span className="inline-flex"><SeverityCell label={c.severity} /></span>
               </td>
 
               {/* CWE ID */}

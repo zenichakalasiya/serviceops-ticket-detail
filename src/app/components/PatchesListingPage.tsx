@@ -31,7 +31,7 @@ const parseReleased = (s: string): Date | null => {
 };
 
 const SEV_COLOR: Record<string, string> = {
-  Critical: 'var(--red-60,#DC2626)', Important: 'var(--orange-65,#F97316)', Moderate: 'var(--yellow-60,#F59E0B)', Low: 'var(--green-50,#22C55E)', Unspecified: '#94A3B8',
+  Critical: 'var(--lvl-4,var(--red-60,#DC2626))', Important: 'var(--lvl-3,var(--orange-65,#F97316))', Moderate: 'var(--lvl-2,var(--yellow-60,#F59E0B))', Low: 'var(--lvl-1,var(--green-50,#22C55E))', Unspecified: '#94A3B8',
 };
 
 /** One patch as a listing row — the mock catalogue and patches created this session alike. */

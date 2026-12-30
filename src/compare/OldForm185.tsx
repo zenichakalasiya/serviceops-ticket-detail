@@ -51,7 +51,7 @@ const linkBlue = 'inline-flex items-center gap-1 text-[13px] text-[#2563EB] hove
 
 function Label({ text, required }: { text: string; required?: boolean }) {
   if (!text) return null;
-  return <div className="mb-1 text-[13px] text-[#6B7280]">{text}{required && <sup className="ml-0.5 text-[#EF4444]">*</sup>}</div>;
+  return <div className="mb-1 text-[13px] text-[#6B7280]">{text}{required && <sup className="ml-0.5 text-[color:var(--pal-red-50,#EF4444)]">*</sup>}</div>;
 }
 
 /** 185's single-value dropdown: a read-only box with a chevron, a plain list under it. */
@@ -63,15 +63,15 @@ function OldSelect({ value, options, onChange, invalid }: { value: string; optio
   const shown = options.filter((o) => o.toLowerCase().includes(q.toLowerCase()));
   return (
     <div ref={ref} className="relative">
-      <button type="button" onClick={() => setOpen((o) => !o)} className={`${inputCls} flex items-center justify-between text-left ${invalid ? '!border-[#EF4444]' : ''}`}>
+      <button type="button" onClick={() => setOpen((o) => !o)} className={`${inputCls} flex items-center justify-between text-left ${invalid ? '!border-[color:var(--pal-red-50,#EF4444)]' : ''}`}>
         <span className={`truncate ${value ? '' : 'text-[#9CA3AF]'}`}>{value || 'Select'}</span><ChevronDown size={14} className="flex-shrink-0 text-[#9CA3AF]" />
       </button>
       {open && (
-        <div className="absolute left-0 top-full z-50 mt-1 w-full min-w-[220px] rounded-md border border-[#E5E7EB] bg-white p-1 shadow-lg">
+        <div className="absolute left-0 top-full z-50 mt-1 w-full min-w-[220px] rounded-md border border-[color:var(--dual-neutral-30-140,#E5E7EB)] bg-white p-1 shadow-lg">
           {options.length > 8 && <input autoFocus value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search" className={`${inputCls} mb-1`} />}
           <div className="max-h-[240px] overflow-y-auto">
             {shown.map((o) => (
-              <button key={o} type="button" onClick={() => { onChange(o); setOpen(false); setQ(''); }} className={`flex w-full items-center rounded px-2.5 py-1.5 text-left text-[13px] hover:bg-[#F3F4F6] ${o === value ? 'bg-[#EEF2FF] text-[#1E40AF]' : 'text-[#1F2937]'}`}>{o}</button>
+              <button key={o} type="button" onClick={() => { onChange(o); setOpen(false); setQ(''); }} className={`flex w-full items-center rounded px-2.5 py-1.5 text-left text-[13px] hover:bg-[#F3F4F6] ${o === value ? 'bg-[#EEF2FF] text-[color:var(--dual-indigo-70-60,#1E40AF)]' : 'text-[#1F2937]'}`}>{o}</button>
             ))}
             {!shown.length && <div className="px-2.5 py-2 text-[12px] text-[#9CA3AF]">No options</div>}
           </div>
@@ -101,14 +101,14 @@ function OldMulti({ value, options, onChange, people }: { value: string[]; optio
         <ChevronDown size={14} className="flex-shrink-0 text-[#9CA3AF]" />
       </button>
       {open && (
-        <div className="absolute left-0 top-full z-50 mt-1 w-full min-w-[320px] rounded-lg border border-[#E5E7EB] bg-white p-2 shadow-lg">
+        <div className="absolute left-0 top-full z-50 mt-1 w-full min-w-[320px] rounded-lg border border-[color:var(--dual-neutral-30-140,#E5E7EB)] bg-white p-2 shadow-lg">
           <div className="flex rounded-md border border-[#DFE5ED]">
             <input autoFocus value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search" className="h-8 min-w-0 flex-1 rounded-l-md px-3 text-[13px] focus:outline-none" />
             <span className="flex w-8 items-center justify-center text-[#9CA3AF]"><Search size={14} /></span>
             <span className="flex w-9 items-center justify-center border-l border-[#DFE5ED] text-[#2563EB]"><Filter size={14} /></span>
           </div>
           {value.length > 0 && (
-            <div className="mt-2 border-b border-[#E5E7EB] pb-2">
+            <div className="mt-2 border-b border-[color:var(--dual-neutral-30-140,#E5E7EB)] pb-2">
               <div className="mb-1.5 text-[13px] text-[#1F2937]">Selected Items</div>
               <div className="flex flex-wrap gap-1.5">
                 {value.map((v) => <span key={v} className="inline-flex items-center gap-1.5 rounded-md bg-[#EEF2F6] px-2 py-1 text-[12px] text-[#1F2937]">{v}<button type="button" onClick={() => toggle(v)}><X size={12} /></button></span>)}
@@ -132,7 +132,7 @@ function OldMulti({ value, options, onChange, people }: { value: string[]; optio
 function OldSwitch({ on, onChange }: { on: boolean; onChange: (v: boolean) => void }) {
   return (
     <button type="button" onClick={() => onChange(!on)} className="flex h-8 items-center">
-      <span className={`flex h-5 w-9 items-center rounded-full border px-0.5 transition-colors ${on ? 'border-[#22C55E] bg-white' : 'border-[#E5E7EB] bg-white'}`}>
+      <span className={`flex h-5 w-9 items-center rounded-full border px-0.5 transition-colors ${on ? 'border-[#22C55E] bg-white' : 'border-[color:var(--dual-neutral-30-140,#E5E7EB)] bg-white'}`}>
         <span className={`size-3.5 rounded-full transition-transform ${on ? 'translate-x-4 bg-[#22C55E]' : 'bg-[#64748B]'}`} />
       </span>
     </button>
@@ -142,7 +142,7 @@ function OldSwitch({ on, onChange }: { on: boolean; onChange: (v: boolean) => vo
 function OldChoice({ value, choices, onChange }: { value: string; choices: string[]; onChange: (v: string) => void }) {
   return (
     <div className="inline-flex rounded-md bg-[#E2E8F0] p-0.5">
-      {choices.map((c) => <button key={c} type="button" onClick={() => onChange(c)} className={`rounded px-3 py-1 text-[13px] ${c === value ? 'bg-[#374151] text-white' : 'text-[#64748B]'}`}>{c}</button>)}
+      {choices.map((c) => <button key={c} type="button" onClick={() => onChange(c)} className={`rounded px-3 py-1 text-[13px] ${c === value ? 'bg-[color:var(--dual-neutral-110-60,#374151)] text-white' : 'text-[#64748B]'}`}>{c}</button>)}
     </div>
   );
 }
@@ -178,26 +178,26 @@ function OldSidebar({ def, onClose, onAdd, picked }: { def: SidebarDef; onClose:
   return createPortal(
     <div className="fixed inset-0 z-[10000] flex justify-end bg-black/30" onMouseDown={(e) => { if (e.target === e.currentTarget) onClose(); }}>
       <div className="flex h-full w-[900px] max-w-[95vw] flex-col bg-white shadow-xl">
-        <div className="flex items-center justify-between border-b border-[#E5E7EB] px-5 py-4"><h3 className="text-[17px] text-[#1F2937]">{def.title}</h3><button type="button" onClick={onClose} className="text-[#64748B]"><X size={18} /></button></div>
+        <div className="flex items-center justify-between border-b border-[color:var(--dual-neutral-30-140,#E5E7EB)] px-5 py-4"><h3 className="text-[17px] text-[#1F2937]">{def.title}</h3><button type="button" onClick={onClose} className="text-[#64748B]"><X size={18} /></button></div>
         <div className="min-h-0 flex-1 overflow-auto px-5 py-4">
           {def.topSelect && <div className="mb-4 w-[360px]"><Label text="Asset Type" /><OldSelect value={def.topSelect[0]} options={def.topSelect} onChange={() => {}} /></div>}
           {def.addProduct && <div className="mb-3 text-right"><button type="button" className={linkBlue}><PlusCircle size={14} /> Add Product</button></div>}
           {def.search && <div className="relative mb-3 w-[360px]"><Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-[#9CA3AF]" /><input value={q} onChange={(e) => setQ(e.target.value)} placeholder={def.search} className={`${inputCls} pl-8`} /></div>}
           <table className="w-full text-[13px]">
-            <thead><tr className="border-b border-[#E5E7EB]"><th className="w-8 py-2" />{def.heads.map((h) => <th key={h} className="whitespace-nowrap px-2 py-2 text-left font-medium text-[#1F2937]">{h}</th>)}</tr></thead>
+            <thead><tr className="border-b border-[color:var(--dual-neutral-30-140,#E5E7EB)]"><th className="w-8 py-2" />{def.heads.map((h) => <th key={h} className="whitespace-nowrap px-2 py-2 text-left font-medium text-[#1F2937]">{h}</th>)}</tr></thead>
             <tbody>
               {rows.map((r) => (
                 <tr key={r[0]} className="border-b border-[#F1F5F9] hover:bg-[#F9FAFB]">
                   <td className="py-2"><input type="checkbox" checked={sel.includes(r[0])} onChange={() => toggle(r[0])} /></td>
-                  {r.map((c, i) => <td key={i} className="max-w-[260px] truncate px-2 py-2 text-[#374151]" title={c}>{c}</td>)}
+                  {r.map((c, i) => <td key={i} className="max-w-[260px] truncate px-2 py-2 text-[color:var(--dual-neutral-110-60,#374151)]" title={c}>{c}</td>)}
                 </tr>
               ))}
               {!rows.length && <tr><td colSpan={def.heads.length + 1} className="py-10 text-center text-[#9CA3AF]">{def.empty ?? 'No Data Found'}</td></tr>}
             </tbody>
           </table>
         </div>
-        <div className="border-t border-[#E5E7EB] px-5 py-2 text-right text-[12px] text-[#64748B]">Showing 1-{rows.length} of {rows.length} items</div>
-        <div className="flex justify-end gap-2 border-t border-[#E5E7EB] px-5 py-3">
+        <div className="border-t border-[color:var(--dual-neutral-30-140,#E5E7EB)] px-5 py-2 text-right text-[12px] text-[#64748B]">Showing 1-{rows.length} of {rows.length} items</div>
+        <div className="flex justify-end gap-2 border-t border-[color:var(--dual-neutral-30-140,#E5E7EB)] px-5 py-3">
           <button type="button" disabled={!sel.length} onClick={() => onAdd(def.rows.filter((r) => sel.includes(r[0])))} className={btnDark}>{def.title.startsWith('Link') ? 'Link' : 'Add'}</button>
           <button type="button" onClick={onClose} className={btnLight}>Cancel</button>
         </div>
@@ -215,11 +215,11 @@ function OldFilters({ onClose, onSave }: { onClose: () => void; onSave: (n: numb
   const Groups = ({ groups, set }: { groups: typeof inc; set: (g: typeof inc) => void }) => (
     <div className="space-y-3">
       {groups.map((g, gi) => (
-        <div key={gi} className="space-y-2 rounded-md border border-[#E5E7EB] bg-[#F9FAFB] p-3">
+        <div key={gi} className="space-y-2 rounded-md border border-[color:var(--dual-neutral-30-140,#E5E7EB)] bg-[#F9FAFB] p-3">
           {g.conds.map((c, ci) => (
             <div key={ci}>
               {ci > 0 && <div className="mb-2"><OldChoice value={g.join} choices={['And', 'Or']} onChange={(j) => set(groups.map((x, i) => (i === gi ? { ...x, join: j as 'And' | 'Or' } : x)))} /></div>}
-              <div className="flex items-center gap-2 rounded-md border border-[#E5E7EB] bg-white p-2">
+              <div className="flex items-center gap-2 rounded-md border border-[color:var(--dual-neutral-30-140,#E5E7EB)] bg-white p-2">
                 <div className="w-[200px]"><OldSelect value={c.field} options={FILTER_FIELDS} onChange={(f) => set(groups.map((x, i) => (i === gi ? { ...x, conds: x.conds.map((y, j) => (j === ci ? { ...y, field: f } : y)) } : x)))} /></div>
                 {c.field && <input value={c.value} onChange={(e) => set(groups.map((x, i) => (i === gi ? { ...x, conds: x.conds.map((y, j) => (j === ci ? { ...y, value: e.target.value } : y)) } : x)))} placeholder="Value" className={`${inputCls} flex-1`} />}
                 <button type="button" className="ml-auto text-[#64748B]" onClick={() => set(groups.map((x, i) => (i === gi ? { ...x, conds: x.conds.filter((_, j) => j !== ci) } : x)).filter((x) => x.conds.length))}><X size={15} /></button>
@@ -238,12 +238,12 @@ function OldFilters({ onClose, onSave }: { onClose: () => void; onSave: (n: numb
   return createPortal(
     <div className="fixed inset-0 z-[10000] flex justify-end bg-black/30" onMouseDown={(e) => { if (e.target === e.currentTarget) onClose(); }}>
       <div className="flex h-full w-[960px] max-w-[95vw] flex-col bg-white shadow-xl">
-        <div className="flex items-center justify-between border-b border-[#E5E7EB] px-5 py-4"><h3 className="text-[17px] text-[#1F2937]">Filters</h3><button type="button" onClick={onClose} className="text-[#64748B]"><X size={18} /></button></div>
+        <div className="flex items-center justify-between border-b border-[color:var(--dual-neutral-30-140,#E5E7EB)] px-5 py-4"><h3 className="text-[17px] text-[#1F2937]">Filters</h3><button type="button" onClick={onClose} className="text-[#64748B]"><X size={18} /></button></div>
         <div className="min-h-0 flex-1 space-y-5 overflow-auto px-5 py-4">
           <div><Label text="Include Rules" /><Groups groups={inc} set={setInc} /></div>
-          <div className="border-t border-[#E5E7EB] pt-4"><Label text="Exclude Rules" /><Groups groups={exc} set={setExc} /></div>
+          <div className="border-t border-[color:var(--dual-neutral-30-140,#E5E7EB)] pt-4"><Label text="Exclude Rules" /><Groups groups={exc} set={setExc} /></div>
         </div>
-        <div className="flex justify-end gap-2 border-t border-[#E5E7EB] px-5 py-3">
+        <div className="flex justify-end gap-2 border-t border-[color:var(--dual-neutral-30-140,#E5E7EB)] px-5 py-3">
           <button type="button" className={btnDark} onClick={() => onSave([...inc, ...exc].reduce((s, g) => s + g.conds.filter((c) => c.field).length, 0))}>Save</button>
           <button type="button" className={btnLight} onClick={onClose}>Cancel</button>
         </div>
@@ -258,11 +258,11 @@ function OldVendor({ onClose }: { onClose: () => void }) {
   return createPortal(
     <div className="fixed inset-0 z-[10000] flex justify-end bg-black/30" onMouseDown={(e) => { if (e.target === e.currentTarget) onClose(); }}>
       <div className="flex h-full w-[760px] max-w-[95vw] flex-col bg-white shadow-xl">
-        <div className="flex items-center justify-between border-b border-[#E5E7EB] px-5 py-4"><h3 className="text-[17px] text-[#1F2937]">Add Vendor</h3><button type="button" onClick={onClose} className="text-[#64748B]"><X size={18} /></button></div>
+        <div className="flex items-center justify-between border-b border-[color:var(--dual-neutral-30-140,#E5E7EB)] px-5 py-4"><h3 className="text-[17px] text-[#1F2937]">Add Vendor</h3><button type="button" onClick={onClose} className="text-[#64748B]"><X size={18} /></button></div>
         <div className="grid min-h-0 flex-1 grid-cols-2 content-start gap-x-6 gap-y-3 overflow-auto px-5 py-4">
           {VENDOR_FIELDS.map((f) => <div key={f} className={f === 'Description' ? 'col-span-2' : ''}><Label text={f} required={f === 'Name'} />{f === 'Description' ? <textarea className={`${inputCls} h-20 py-2`} /> : <input className={inputCls} />}</div>)}
         </div>
-        <div className="flex justify-end gap-2 border-t border-[#E5E7EB] px-5 py-3"><button type="button" className={btnDark} onClick={() => { toast('Vendor saved (old form)'); onClose(); }}>Save</button><button type="button" className={btnLight} onClick={onClose}>Cancel</button></div>
+        <div className="flex justify-end gap-2 border-t border-[color:var(--dual-neutral-30-140,#E5E7EB)] px-5 py-3"><button type="button" className={btnDark} onClick={() => { toast('Vendor saved (old form)'); onClose(); }}>Save</button><button type="button" className={btnLight} onClick={onClose}>Cancel</button></div>
       </div>
     </div>,
     document.body,
@@ -313,11 +313,11 @@ export function OldForm185({ id }: { id: keyof typeof OLD_FORMS_185 }) {
     switch (it.kind) {
       case 'dropdown': return <OldSelect value={v ?? ''} options={listOf(it.options)} onChange={(x) => set(it.key, x, it)} invalid={bad} />;
       case 'multi': return <OldMulti value={v ?? []} options={listOf(it.options)} onChange={(x) => set(it.key, x)} people={it.options === 'PEOPLE'} />;
-      case 'date': return <div className="relative"><input type="datetime-local" value={v ?? ''} onChange={(e) => set(it.key, e.target.value)} className={`${inputCls} ${bad ? '!border-[#EF4444]' : ''}`} /><Clock size={14} className="pointer-events-none absolute right-3 top-1/2 hidden -translate-y-1/2 text-[#6B7280]" /></div>;
+      case 'date': return <div className="relative"><input type="datetime-local" value={v ?? ''} onChange={(e) => set(it.key, e.target.value)} className={`${inputCls} ${bad ? '!border-[color:var(--pal-red-50,#EF4444)]' : ''}`} /><Clock size={14} className="pointer-events-none absolute right-3 top-1/2 hidden -translate-y-1/2 text-[#6B7280]" /></div>;
       case 'time': return <input type="time" value={v ?? ''} onChange={(e) => set(it.key, e.target.value)} className={inputCls} />;
       case 'number': return it.unit
         ? <div className="flex"><input type="number" value={v ?? ''} onChange={(e) => set(it.key, e.target.value)} className={`${inputCls} rounded-r-none`} /><div className="w-[110px]"><OldSelect value={vals[it.key + '_unit'] ?? it.unit[0]} options={it.unit} onChange={(x) => set(it.key + '_unit', x)} /></div></div>
-        : <input type="number" value={v ?? ''} onChange={(e) => set(it.key, e.target.value)} className={`${inputCls} ${bad ? '!border-[#EF4444]' : ''}`} />;
+        : <input type="number" value={v ?? ''} onChange={(e) => set(it.key, e.target.value)} className={`${inputCls} ${bad ? '!border-[color:var(--pal-red-50,#EF4444)]' : ''}`} />;
       case 'textarea': return <textarea value={v ?? ''} onChange={(e) => set(it.key, e.target.value)} className={`${inputCls} h-[52px] py-2`} />;
       case 'rich text': return <RichOld />;
       case 'switch': return <OldSwitch on={!!v} onChange={(x) => set(it.key, x)} />;
@@ -328,7 +328,7 @@ export function OldForm185({ id }: { id: keyof typeof OLD_FORMS_185 }) {
         const ks: string[] = v ?? [];
         return (
           <div className="space-y-1.5">
-            {ks.map((k, i) => <div key={i} className="flex items-center gap-2"><input value={k} onChange={(e) => set(it.key, ks.map((x, j) => (j === i ? e.target.value : x)))} className={inputCls} /><button type="button" onClick={() => set(it.key, ks.filter((_, j) => j !== i))} className="text-[#EF4444]"><Trash2 size={15} /></button></div>)}
+            {ks.map((k, i) => <div key={i} className="flex items-center gap-2"><input value={k} onChange={(e) => set(it.key, ks.map((x, j) => (j === i ? e.target.value : x)))} className={inputCls} /><button type="button" onClick={() => set(it.key, ks.filter((_, j) => j !== i))} className="text-[color:var(--pal-red-50,#EF4444)]"><Trash2 size={15} /></button></div>)}
             <button type="button" onClick={() => set(it.key, [...ks, ''])} className="inline-flex size-[26px] items-center justify-center rounded bg-[#111827] text-[16px] leading-none text-white">+</button>
           </div>
         );
@@ -338,13 +338,13 @@ export function OldForm185({ id }: { id: keyof typeof OLD_FORMS_185 }) {
       case 'link': return (
         <div className="space-y-1.5">
           <button type="button" onClick={() => setSide({ key: it.key, def: it.sidebar })} className={btnDark}><Link2 size={14} /> {it.add}</button>
-          {(rows[it.key] ?? []).map((r) => <div key={r[0]} className="flex items-center gap-2 text-[13px] text-[#374151]">{r[0]}<button type="button" onClick={() => setRows((s) => ({ ...s, [it.key]: s[it.key].filter((x) => x[0] !== r[0]) }))} className="text-[#EF4444]"><Trash2 size={13} /></button></div>)}
+          {(rows[it.key] ?? []).map((r) => <div key={r[0]} className="flex items-center gap-2 text-[13px] text-[color:var(--dual-neutral-110-60,#374151)]">{r[0]}<button type="button" onClick={() => setRows((s) => ({ ...s, [it.key]: s[it.key].filter((x) => x[0] !== r[0]) }))} className="text-[color:var(--pal-red-50,#EF4444)]"><Trash2 size={13} /></button></div>)}
         </div>
       );
       case 'button': return <button type="button" onClick={() => setSide({ key: it.key, def: it.sidebar })} className={btnLight}>{it.add}</button>;
       case 'conditions': return (
         <div className="space-y-2">
-          {(rows[it.key] ?? []).map((_, gi) => <div key={gi} className="flex items-center gap-2 rounded-md border border-[#E5E7EB] bg-[#F9FAFB] p-2"><div className="w-[200px]"><OldSelect value="" options={REPORT_COLUMNS.default} onChange={() => {}} /></div><button type="button" className={btnLight}><PlusCircle size={14} className="mr-1.5" />Add Condition</button></div>)}
+          {(rows[it.key] ?? []).map((_, gi) => <div key={gi} className="flex items-center gap-2 rounded-md border border-[color:var(--dual-neutral-30-140,#E5E7EB)] bg-[#F9FAFB] p-2"><div className="w-[200px]"><OldSelect value="" options={REPORT_COLUMNS.default} onChange={() => {}} /></div><button type="button" className={btnLight}><PlusCircle size={14} className="mr-1.5" />Add Condition</button></div>)}
           <button type="button" onClick={() => setRows((s) => ({ ...s, [it.key]: [...(s[it.key] ?? []), ['g']] }))} className={btnLight}><PlusCircle size={14} className="mr-1.5" /> {it.add}</button>
         </div>
       );
@@ -359,13 +359,13 @@ export function OldForm185({ id }: { id: keyof typeof OLD_FORMS_185 }) {
             </div>
             <div className="overflow-x-auto">
               <table className="w-full min-w-[640px] text-[13px]">
-                <thead><tr className="border-b border-[#E5E7EB]">{it.heads.map((h: string) => <th key={h} className="whitespace-nowrap px-2 py-2 text-left font-medium text-[#1F2937]">{h}</th>)}</tr></thead>
+                <thead><tr className="border-b border-[color:var(--dual-neutral-30-140,#E5E7EB)]">{it.heads.map((h: string) => <th key={h} className="whitespace-nowrap px-2 py-2 text-left font-medium text-[#1F2937]">{h}</th>)}</tr></thead>
                 <tbody>
                   {rs.map((r) => (
                     <tr key={r[0]} className="border-b border-[#F1F5F9]">
-                      {it.heads.slice(0, -1).map((h: string, i: number) => <td key={h} className="max-w-[240px] truncate px-2 py-2 text-[#374151]" title={r[i]}>{h === 'Filter Applied' ? (filters[r[0]] ? 'Yes' : 'No') : h === 'User Type' ? 'System' : r[i] ?? '---'}</td>)}
+                      {it.heads.slice(0, -1).map((h: string, i: number) => <td key={h} className="max-w-[240px] truncate px-2 py-2 text-[color:var(--dual-neutral-110-60,#374151)]" title={r[i]}>{h === 'Filter Applied' ? (filters[r[0]] ? 'Yes' : 'No') : h === 'User Type' ? 'System' : r[i] ?? '---'}</td>)}
                       <td className="px-2 py-2"><span className="flex items-center gap-2">
-                        <button type="button" onClick={() => setRows((s) => ({ ...s, [it.key]: s[it.key].filter((x) => x[0] !== r[0]) }))} className="text-[#EF4444]"><Trash2 size={15} /></button>
+                        <button type="button" onClick={() => setRows((s) => ({ ...s, [it.key]: s[it.key].filter((x) => x[0] !== r[0]) }))} className="text-[color:var(--pal-red-50,#EF4444)]"><Trash2 size={15} /></button>
                         {it.filterIcon && <button type="button" onClick={() => setFilterFor(r[0])} className="text-[#1F2937]"><Filter size={15} /></button>}
                       </span></td>
                     </tr>
@@ -377,7 +377,7 @@ export function OldForm185({ id }: { id: keyof typeof OLD_FORMS_185 }) {
           </div>
         );
       }
-      default: return <input value={v ?? ''} onChange={(e) => set(it.key, e.target.value)} placeholder={it.placeholder || it.label} className={`${inputCls} ${bad ? '!border-[#EF4444]' : ''}`} />;
+      default: return <input value={v ?? ''} onChange={(e) => set(it.key, e.target.value)} placeholder={it.placeholder || it.label} className={`${inputCls} ${bad ? '!border-[color:var(--pal-red-50,#EF4444)]' : ''}`} />;
     }
   };
 
@@ -386,9 +386,9 @@ export function OldForm185({ id }: { id: keyof typeof OLD_FORMS_185 }) {
       {items.map((it, i) => {
         if (!shown(it.when)) return null;
         if (it.t === 'section') return (
-          <div key={i} className="col-span-6 mt-3 border-b border-[#E5E7EB] pb-2">
+          <div key={i} className="col-span-6 mt-3 border-b border-[color:var(--dual-neutral-30-140,#E5E7EB)] pb-2">
             <div className="flex items-center gap-3"><h3 className="text-[16px] text-[#1F2937]">{it.label}</h3>
-              {it.check && <label className="flex items-center gap-1.5 text-[13px] text-[#374151]"><input type="checkbox" checked={!!vals.billSame} onChange={(e) => set('billSame', e.target.checked)} /> {it.check.label}</label>}
+              {it.check && <label className="flex items-center gap-1.5 text-[13px] text-[color:var(--dual-neutral-110-60,#374151)]"><input type="checkbox" checked={!!vals.billSame} onChange={(e) => set('billSame', e.target.checked)} /> {it.check.label}</label>}
             </div>
           </div>
         );
@@ -398,7 +398,7 @@ export function OldForm185({ id }: { id: keyof typeof OLD_FORMS_185 }) {
             {it.kind !== 'table' && it.label && <div className="flex items-end justify-between"><Label text={it.label} required={it.required} />{it.extra && <button type="button" onClick={() => setVendor(true)} className={`${linkBlue} mb-1`}><PlusCircle size={13} /> {it.extra}</button>}</div>}
             {field(it)}
             {it.fills && vals[it.key] && <button type="button" onClick={() => setVals(initial)} className={`${linkBlue} mt-1`}>↺ Reset to Default</button>}
-            {tried && missing.includes(it) && <div className="mt-0.5 text-[12px] text-[#EF4444]">{it.label} is required</div>}
+            {tried && missing.includes(it) && <div className="mt-0.5 text-[12px] text-[color:var(--pal-red-50,#EF4444)]">{it.label} is required</div>}
           </div>
         );
       })}
@@ -415,15 +415,15 @@ export function OldForm185({ id }: { id: keyof typeof OLD_FORMS_185 }) {
 
   if (form.mode === 'drawer') return (
     <div className="flex h-full flex-col bg-white font-[Inter,system-ui,sans-serif]">
-      <div className="flex items-center justify-between border-b border-[#E5E7EB] px-5 py-4"><h2 className="text-[17px] text-[#1F2937]">{form.title}</h2><X size={18} className="text-[#64748B]" /></div>
+      <div className="flex items-center justify-between border-b border-[color:var(--dual-neutral-30-140,#E5E7EB)] px-5 py-4"><h2 className="text-[17px] text-[#1F2937]">{form.title}</h2><X size={18} className="text-[#64748B]" /></div>
       <div className="min-h-0 flex-1 overflow-y-auto px-5 py-4">{body}</div>
-      <div className="flex justify-end gap-2 border-t border-[#E5E7EB] px-5 py-3">{form.buttons.map((b) => <button key={b} type="button" onClick={save} className={btnDark}>{b}</button>)}<button type="button" className={btnLight}>Cancel</button></div>
+      <div className="flex justify-end gap-2 border-t border-[color:var(--dual-neutral-30-140,#E5E7EB)] px-5 py-3">{form.buttons.map((b) => <button key={b} type="button" onClick={save} className={btnDark}>{b}</button>)}<button type="button" className={btnLight}>Cancel</button></div>
       {overlays}
     </div>
   );
   return (
     <div className="flex h-full flex-col bg-white font-[Inter,system-ui,sans-serif]">
-      <div className="flex items-center gap-3 border-b border-[#E5E7EB] px-4 py-3">
+      <div className="flex items-center gap-3 border-b border-[color:var(--dual-neutral-30-140,#E5E7EB)] px-4 py-3">
         <span className="flex size-6 items-center justify-center rounded border border-[#DFE5ED] text-[#64748B]"><ChevronLeft size={14} /></span>
         <h2 className="text-[16px] text-[#1F2937]">{form.title}</h2>
         <div className="ml-auto flex gap-2">{form.buttons.map((b) => <button key={b} type="button" onClick={save} className={btnDark}>{b}</button>)}<button type="button" className={btnLight}>Cancel</button></div>

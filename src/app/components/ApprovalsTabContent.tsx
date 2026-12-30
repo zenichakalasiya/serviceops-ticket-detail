@@ -1,4 +1,5 @@
 import { ChevronDown, ChevronRight, Mail, X, Clock, MoreVertical, Edit2, Plus, MessageSquare, Check, Lock } from 'lucide-react';
+import { TECH_AVATAR } from './columnLooks';
 import { useState } from 'react';
 import { CreateApprovalPopup } from './CreateApprovalPopup';
 import { ApprovalCommentPopup, ApprovalComment } from './ApprovalCommentPopup';
@@ -289,7 +290,7 @@ export function ApprovalsTabContent({
           return (
             <div
               key={approval.id}
-              className="bg-[color:var(--page-background-color,#fff)] border border-[color:var(--detail-border,#E5E7EB)] rounded-lg hover:border-[color:var(--detail-accent,#3D8BD0)] transition-colors"
+              data-approval-card="" className="bg-[color:var(--page-background-color,#fff)] border border-[color:var(--detail-border,#E5E7EB)] rounded-lg hover:border-[color:var(--detail-accent,#3D8BD0)] transition-colors"
             >
               {/* Collapsed Header */}
               <div 
@@ -319,7 +320,7 @@ export function ApprovalsTabContent({
                       title="Edit Approval"
                     >
                       <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 16 16" fill="none">
-                        <path d="M10.8619 1.52925C11.1223 1.2689 11.5444 1.2689 11.8047 1.52925L14.4714 4.19591C14.7318 4.45626 14.7318 4.87837 14.4714 5.13872L5.80474 13.8054C5.67971 13.9304 5.51014 14.0007 5.33333 14.0007H2.66667C2.29848 14.0007 2 13.7022 2 13.334V10.6673C2 10.4905 2.07024 10.3209 2.19526 10.1959L8.86179 3.52939L10.8619 1.52925ZM9.33333 4.94346L3.33333 10.9435V12.6673H5.05719L11.0572 6.66732L9.33333 4.94346ZM12 5.72451L13.0572 4.66732L11.3333 2.94346L10.2761 4.00065L12 5.72451Z" fill="#7B8FA5" />
+                        <path d="M10.8619 1.52925C11.1223 1.2689 11.5444 1.2689 11.8047 1.52925L14.4714 4.19591C14.7318 4.45626 14.7318 4.87837 14.4714 5.13872L5.80474 13.8054C5.67971 13.9304 5.51014 14.0007 5.33333 14.0007H2.66667C2.29848 14.0007 2 13.7022 2 13.334V10.6673C2 10.4905 2.07024 10.3209 2.19526 10.1959L8.86179 3.52939L10.8619 1.52925ZM9.33333 4.94346L3.33333 10.9435V12.6673H5.05719L11.0572 6.66732L9.33333 4.94346ZM12 5.72451L13.0572 4.66732L11.3333 2.94346L10.2761 4.00065L12 5.72451Z" fill="var(--neutral-60,#7B8FA5)" />
                       </svg>
                     </button>
                     <button
@@ -390,7 +391,7 @@ export function ApprovalsTabContent({
                               onClick={() => { if (!locked) setSelectedLevels((p) => ({ ...p, [approval.id]: level.level })); }}
                               disabled={locked}
                               title={locked ? 'Complete the previous level to unlock this level' : undefined}
-                              className={`relative inline-flex items-center gap-2 px-3.5 pt-2 pb-2.5 -mb-px rounded-t-lg text-[12px] font-medium border border-b-0 transition-colors flex-shrink-0 ${locked ? 'border-transparent opacity-50 cursor-not-allowed' : active ? 'bg-[color:var(--page-background-color,#fff)] border-[color:var(--default-button-border,#E5E7EB)] shadow-[0_-2px_6px_rgba(31,42,61,0.05)] z-10' : 'border-transparent hover:bg-[color:var(--page-background-color,#fff)]/60'}`}
+                              className={`relative inline-flex items-center gap-2 px-3.5 pt-2 pb-2.5 -mb-px rounded-t-lg text-[12px] font-medium border border-b-0 transition-colors flex-shrink-0 ${locked ? 'border-transparent opacity-50 cursor-not-allowed' : active ? 'bg-[color:var(--page-background-color,#fff)] border-[color:var(--detail-border,#E5E7EB)] shadow-[0_-2px_6px_rgba(31,42,61,0.05)] z-10' : 'border-transparent hover:bg-[color:var(--page-background-color,#fff)]/60'}`}
                             >
                               <span className={`size-5 rounded-md flex items-center justify-center text-[10px] font-bold ${complete ? 'bg-[color:var(--green-60-fill,#16A34A)] text-[color:var(--on-fill,#fff)]' : active && !locked ? 'bg-gradient-to-br from-[color:var(--primary-button-bg,#4F93FF)] [--on-fill:var(--primary-button-text,#fff)] to-[color:var(--primary-button-bg,#2F6FED)] [--on-fill:var(--primary-button-text,#fff)] text-[color:var(--on-fill,#fff)]' : 'bg-[color:var(--page-background-color,#fff)] border border-[color:var(--detail-border,#CBD5E1)] text-[color:var(--detail-text-secondary,#475569)]'}`}>
                                 {complete ? <Check size={11} /> : level.level}
@@ -428,7 +429,7 @@ export function ApprovalsTabContent({
                             <tr key={approver.id} className="border-b border-[color:var(--detail-border,#E5E7EB)] last:border-0">
                               <td className="py-3">
                                 <div className="flex items-center gap-2">
-                                  <div className="w-[24px] h-[24px] rounded bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] flex items-center justify-center text-[color:var(--on-fill,#fff)] text-[10px] font-medium">
+                                  <div className="w-[24px] h-[24px] rounded flex items-center justify-center text-[10px] font-medium" style={TECH_AVATAR}>
                                     {approver.name.split(' ').map(n => n[0]).join('')}
                                   </div>
                                   <div className="flex flex-col">

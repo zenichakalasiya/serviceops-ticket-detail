@@ -13,7 +13,7 @@
 .listing-toggle, :scope:is(.listing-toggle) { width: 34px; height: 32px; border: 1px solid var(--border); background: var(--surface); color: var(--ink-2); border-radius: 4px; display: grid; place-items: center; flex: none; }
 .listing-toggle:hover, :scope:is(.listing-toggle:hover) { background: var(--surface-2); color: var(--ink); border-color: var(--border-strong); }
 .star, :scope:is(.star) { width: 34px; height: 32px; border-radius: 4px; border: none; background: transparent; color: var(--dash-text-muted); display: grid; place-items: center; }
-.star:hover, .star.on, :scope:is(.star:hover), :scope:is(.star.on) { color: #f5a623; }
+.star:hover, .star.on, :scope:is(.star:hover), :scope:is(.star.on) { color: var(--dual-yellow-80-60,#f5a623); }
 .titles, :scope:is(.titles) { min-width: 0; }
 .t-row, :scope:is(.t-row) { display: flex; align-items: center; gap: 9px; }
 .t-row h1, :scope:is(.t-row) h1 { margin: 0; font-size: 19px; letter-spacing: -.3px; }
@@ -64,7 +64,7 @@
    The trigger matches the toolbar's other bordered 32px controls and just says "Groups";
    where you are is marked inside the list (scroll-spy), not on the button. */
 .gnav-wrap, :scope:is(.gnav-wrap) { margin-right: 4px; }
-.gnav-btn, :scope:is(.gnav-btn) { display: inline-flex; align-items: center; gap: 6px; height: 32px; max-width: 240px; padding: 0 8px 0 10px; border: 1px solid var(--border); border-radius: var(--r); background: var(--surface); color: var(--ink); font-size: 13px; font-weight: 500; }
+.gnav-btn, :scope:is(.gnav-btn) { display: inline-flex; align-items: center; gap: 6px; height: 36px; max-width: 240px; padding: 0 8px 0 10px; border: 1px solid var(--border); border-radius: var(--r); background: var(--surface); color: var(--ink); font-size: 13px; font-weight: 500; }
 .gnav-btn:hover, .gnav-btn.on, :scope:is(.gnav-btn:hover), :scope:is(.gnav-btn.on) { background: var(--surface-2); border-color: var(--border-strong); }
 .gnav-btn .ico, :scope:is(.gnav-btn) .ico { color: var(--ink-2); }
 .gnav-cur, :scope:is(.gnav-cur) { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -366,7 +366,7 @@
 .fab-opt, :scope:is(.fab-opt) { display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 14px 0 11px; border: 1px solid var(--dash-primary-button-bg); background: var(--surface); color: var(--dash-primary-button-bg); border-radius: 8px; font-weight: 500; font-size: 13px; white-space: nowrap; box-shadow: var(--sh-sm); }
 .fab-opt:hover, :scope:is(.fab-opt:hover) { background: var(--surface-2); }
 /* Generate With AI — the gradient edge (blue→purple→pink) and the violet label */
-.fab-opt.ai, :scope:is(.fab-opt.ai) { padding-left: 10px; border: 1px solid transparent; background: linear-gradient(var(--surface), var(--surface)) padding-box, var(--ai-grad-line) border-box; color: #7d1dfa; }
+.fab-opt.ai, :scope:is(.fab-opt.ai) { padding-left: 10px; border: 1px solid transparent; background: linear-gradient(var(--surface), var(--surface)) padding-box, var(--ai-grad-line) border-box; color: var(--dual-purple-80-60,#7d1dfa); }
 .fab-opt.ai .ico, :scope:is(.fab-opt.ai) .ico { color: var(--ai); opacity: .8; }
 .fab-opt.ai:hover, :scope:is(.fab-opt.ai:hover) { background: linear-gradient(var(--ai-softer), var(--ai-softer)) padding-box, var(--ai-grad-line) border-box; }
 [data-theme="dark"] :scope .fab-opt.ai { color: var(--ai-ink); }

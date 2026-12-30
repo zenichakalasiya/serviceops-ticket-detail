@@ -226,7 +226,7 @@ export function RemediationArt() {
       <rect x="14" y="34" width="52" height="44" rx="6" fill="#fff" stroke="var(--border-color-hover,#CBD5E1)" strokeWidth="1.5" />
       <path d="M14 48h52" stroke="var(--border-color-hover,#CBD5E1)" strokeWidth="1.5" />
       <rect x="22" y="56" width="26" height="4" rx="2" fill="var(--detail-border-soft,#DFE5ED)" /><rect x="22" y="64" width="18" height="4" rx="2" fill="var(--detail-border-soft,#EEF2F6)" />
-      <circle cx="22" cy="41" r="2" fill="var(--chart-blue,#3D8BD0)" /><rect x="28" y="39.5" width="22" height="3" rx="1.5" fill="#BFDBF5" />
+      <circle cx="22" cy="41" r="2" fill="var(--chart-blue,#3D8BD0)" /><rect x="28" y="39.5" width="22" height="3" rx="1.5" fill="var(--dual-neutral-40-120,#BFDBF5)" />
       {/* on its way */}
       <path d="M72 56h44" stroke="var(--chart-blue,#3D8BD0)" strokeWidth="1.5" strokeDasharray="4 4" strokeLinecap="round" />
       <path d="M112 51l6 5-6 5" stroke="var(--chart-blue,#3D8BD0)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />

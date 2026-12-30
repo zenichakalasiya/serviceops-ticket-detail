@@ -37,7 +37,7 @@ export function ColorPicker({ modelValue = '', options = [], resolve = null, onU
   /* ── the custom pane's own state ────────────────────────────────────────────────── */
   const [hsv, setHsv] = useState<any>({ h: 210, s: 0.5, v: 0.9 });
   const [alpha, setAlpha] = useState(1);
-  const [hexIn, setHexIn] = useState('#7fa8d9');
+  const [hexIn, setHexIn] = useState('var(--dual-indigo-50-40,#7fa8d9)');
 
   const rgb: any = hsvToRgb(hsv.h, hsv.s, hsv.v);
   const hex: string = rgbToHex(rgb);

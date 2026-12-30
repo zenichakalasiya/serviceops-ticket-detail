@@ -134,10 +134,10 @@ export function PatchVulnerabilitiesTab({ endpoints = INITIAL_COMPUTERS }: Patch
           <button
             key={b}
             onClick={() => setBucket(b)}
-            className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded border text-[13px] font-medium transition-colors ${bucket === b ? 'bg-[color:var(--detail-pill-bg,#EBF5FF)] border-[color:var(--detail-accent,#3D8BD0)] text-[color:var(--detail-accent,#3D8BD0)]' : 'bg-[color:var(--page-background-color,#fff)] border-[color:var(--detail-border,#DFE5ED)] text-[color:var(--detail-text,#364658)] hover:bg-[color:var(--detail-surface,#F5F7FA)] hover:border-[color:var(--detail-accent,#3D8BD0)]'}`}
+            data-switch="" aria-pressed={bucket === b} className={`inline-flex items-center gap-1.5 whitespace-nowrap px-2.5 py-1.5 rounded text-[13px] font-medium transition-colors ${bucket === b ? 'border border-[color:var(--switch-active-border,var(--detail-accent,#3D8BD0))] bg-[color:var(--switch-active-bg,var(--detail-pill-bg,#EBF5FF))] text-[color:var(--switch-active-text,var(--detail-accent,#3D8BD0))]' : 'border border-[color:var(--switch-border,var(--default-button-border,#DFE5ED))] bg-[color:var(--switch-bg,var(--page-background-color,#fff))] text-[color:var(--switch-text,var(--default-button-text,#364658))] hover:bg-[color:var(--switch-hover-bg,var(--dropdown-hover-background,#F5F7FA))] hover:border-[color:var(--switch-hover-border,var(--detail-accent,#3D8BD0))]'}`}
           >
             {b}
-            <span className={`inline-flex items-center justify-center min-w-[18px] h-[18px] px-1 rounded-full text-[11px] font-semibold ${bucket === b ? 'bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] text-[color:var(--on-fill,#fff)]' : 'bg-[color:var(--detail-segment-active-bg,#EEF2F6)] text-[color:var(--detail-text-secondary,#64748B)]'}`}>
+            <span className={`inline-flex items-center justify-center min-w-[18px] h-[18px] px-1 rounded-full text-[11px] font-semibold tabular-nums ${bucket === b ? 'bg-[color:var(--switch-count-on-bg,var(--primary-button-bg,#3D8BD0))] text-[color:var(--switch-count-on-text,var(--primary-button-text,#fff))]' : 'bg-[color:var(--switch-count-bg,var(--detail-segment-active-bg,#EEF2F6))] text-[color:var(--switch-count-text,var(--detail-text-secondary,#64748B))]'}`}>
               {counts[b]}
             </span>
           </button>

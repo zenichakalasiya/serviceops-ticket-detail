@@ -1242,7 +1242,7 @@ function YesNoSeg({ value, label, onPick }) {
 const YesNoPill = ({ v }) => v==="Yes"
   ? <span data-nf="yn-pill" data-v="yes" className="inline-flex items-center gap-1 h-6 px-2 rounded-md text-[length:var(--fs-12)] font-medium" style={{background:"#EAF8EE", color:"#1F7A3A", border:"1px solid #CDEFD8"}}>
       <svg width="11" height="11" viewBox="0 0 24 24" fill="none"><path d="M5 12l5 5 9-11" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round"/></svg>Yes</span>
-  : <span data-nf="yn-pill" data-v="no" className="inline-flex items-center h-6 px-2 rounded-md text-[length:var(--fs-12)] font-medium" style={{background:"#ECF1F9", color:"#364658", border:"1px solid #DFE5ED"}}>No</span>;
+  : <span data-nf="yn-pill" data-v="no" className="inline-flex items-center h-6 px-2 rounded-md text-[length:var(--fs-12)] font-medium" style={{background:"#ECF1F9", color:"var(--dual-neutral-110-80,#364658)", border:"1px solid #DFE5ED"}}>No</span>;
 const fieldRowsOf = (node) => !node ? [] : node.action==="add_task" ? ensureTaskRows(node.fields) : node.action==="create" ? ensureCreateRows(node) : (node.fields || []);
 // the field catalog an action's field rows use: Add task → the task fields; Create/Update → the record's module
 const actionFieldsFor = (action, mod) => action==="add_task" ? ADD_TASK_FIELDS : recordFieldsFor(mod);
@@ -1659,8 +1659,8 @@ const rcEmptyArt = (kind, more)=>{ const sms = kind==="phone";
       <path d="M101 30l2.6.9-2.6.9-.9 2.6-.9-2.6-2.6-.9 2.6-.9.9-2.6z" fill="#CBD5E1"/>
       {sms ? (<>
         <g transform="translate(30 20) rotate(-8)"><rect width="34" height="58" rx="7" fill="#E2E8F0"/></g>
-        <g transform="translate(42 24)"><rect width="34" height="58" rx="7" fill="#fff" stroke="#8E9FBC" strokeWidth="1.8"/><path d="M13 7h8" stroke="#DCE3EC" strokeWidth="2.4" strokeLinecap="round"/>
-          <rect x="6" y="16" width="18" height="9" rx="4.5" fill="#E2E8F0"/><rect x="10" y="29" width="18" height="9" rx="4.5" fill="#DCE3EC"/></g>
+        <g transform="translate(42 24)"><rect width="34" height="58" rx="7" fill="#fff" stroke="#8E9FBC" strokeWidth="1.8"/><path d="M13 7h8" stroke="var(--pal-neutral-30,#DCE3EC)" strokeWidth="2.4" strokeLinecap="round"/>
+          <rect x="6" y="16" width="18" height="9" rx="4.5" fill="#E2E8F0"/><rect x="10" y="29" width="18" height="9" rx="4.5" fill="var(--pal-neutral-30,#DCE3EC)"/></g>
         {/* the SMS badge (user 2026-10-22: bigger, so it reads as "text message") — a chat bubble with typing dots */}
         <circle cx="90" cy="66" r="16" fill="#7B8FA5" stroke="#fff" strokeWidth="2.5"/>
         <path d="M82.5 58h15a2.5 2.5 0 0 1 2.5 2.5v8a2.5 2.5 0 0 1-2.5 2.5H88.5l-4.5 3.8V71h-1.5a2.5 2.5 0 0 1-2.5-2.5v-8a2.5 2.5 0 0 1 2.5-2.5z" fill="#fff"/>
@@ -1668,7 +1668,7 @@ const rcEmptyArt = (kind, more)=>{ const sms = kind==="phone";
       </>) : (<>
         <g transform="translate(24 30) rotate(-10)"><rect width="52" height="36" rx="6" fill="#E2E8F0"/></g>
         <g transform="translate(36 38) rotate(6)"><rect width="54" height="38" rx="6" fill="#fff" stroke="#8E9FBC" strokeWidth="1.8"/>
-          <path d="M3 5l24 18L51 5" stroke="#8E9FBC" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/><path d="M10 30h14" stroke="#DCE3EC" strokeWidth="2.4" strokeLinecap="round"/></g>
+          <path d="M3 5l24 18L51 5" stroke="#8E9FBC" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/><path d="M10 30h14" stroke="var(--pal-neutral-30,#DCE3EC)" strokeWidth="2.4" strokeLinecap="round"/></g>
         <circle cx="89" cy="68" r="11" fill="#7B8FA5"/><circle cx="89" cy="68" r="3.2" stroke="#fff" strokeWidth="1.8"/>
         <path d="M92.2 68v1.6a1.8 1.8 0 0 0 3.6 0V68a6.8 6.8 0 1 0-2.7 5.4" stroke="#fff" strokeWidth="1.8" strokeLinecap="round"/>
       </>)}
@@ -1688,7 +1688,7 @@ VL_KIND.email.emptyArt = (
       <g transform="translate(36 38) rotate(6)">
         <rect width="54" height="38" rx="6" fill="#fff" stroke="#8E9FBC" strokeWidth="1.8"/>
         <path d="M3 5l24 18L51 5" stroke="#8E9FBC" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/>
-        <path d="M10 30h14" stroke="#DCE3EC" strokeWidth="2.4" strokeLinecap="round"/>
+        <path d="M10 30h14" stroke="var(--pal-neutral-30,#DCE3EC)" strokeWidth="2.4" strokeLinecap="round"/>
       </g>
       <circle cx="89" cy="68" r="11" fill="#7B8FA5"/>
       <circle cx="89" cy="68" r="3.2" stroke="#fff" strokeWidth="1.8"/>
@@ -1712,7 +1712,7 @@ VL_KIND.tag.empty = (
       <g transform="translate(36 38) rotate(8)">
         <path d="M0 7a7 7 0 0 1 7-7h30l16 18-16 18H7a7 7 0 0 1-7-7z" fill="#fff" stroke="#8E9FBC" strokeWidth="1.8" strokeLinejoin="round"/>
         <circle cx="38" cy="18" r="3.4" fill="#fff" stroke="#8E9FBC" strokeWidth="1.8"/>
-        <path d="M9 13h16M9 20h11" stroke="#DCE3EC" strokeWidth="2.4" strokeLinecap="round"/>
+        <path d="M9 13h16M9 20h11" stroke="var(--pal-neutral-30,#DCE3EC)" strokeWidth="2.4" strokeLinecap="round"/>
       </g>
       <circle cx="88" cy="68" r="11" fill="#7B8FA5"/>
       <path d="M88 63v10M83 68h10" stroke="#fff" strokeWidth="2.2" strokeLinecap="round"/>
@@ -2386,7 +2386,7 @@ function RcptField({ variant, values, onChange, title, kind, sections, refSource
   const allView = (asPanel)=>(<div data-nf={asPanel ? "rc-side" : "rc-all"} className="flex flex-col min-h-0 flex-1 min-w-0">
     <div className="shrink-0 flex items-center gap-1.5 px-3 pt-3 h-9">
       {!asPanel && <button type="button" data-nf="rc-back" aria-label="Back" onClick={()=>{ setOpen("spec"); setMq(""); setConfirm(null); }} className="w-6 h-6 -ml-1 rounded-md flex items-center justify-center transition-colors hover:bg-[var(--pop-hover)]" style={{color:"var(--muted)"}}>{RC_CHEV_L}</button>}
-      <span className="flex-1 min-w-0 truncate text-[length:var(--fs-13)] font-semibold" style={{color:"#364658"}}>{asPanel ? "Selected" : "All added"} <span className="font-normal tabular-nums" style={{color:"var(--muted)"}}>{asPanel ? "· "+D.length : "("+D.length+")"}</span></span>
+      <span className="flex-1 min-w-0 truncate text-[length:var(--fs-13)] font-semibold" style={{color:"var(--dual-neutral-110-80,#364658)"}}>{asPanel ? "Selected" : "All added"} <span className="font-normal tabular-nums" style={{color:"var(--muted)"}}>{asPanel ? "· "+D.length : "("+D.length+")"}</span></span>
       {asPanel && bulk}
       {/* COLLAPSE (same icon as the Category picker's side panel) — the panel sits LEFT of the popup, so » points at it */}
       {asPanel && <Tooltip label="Collapse list"><button type="button" data-nf="rc-side-collapse" aria-label="Collapse list" onClick={()=>{ setSide(false); setMq(""); setConfirm(null); }} className="w-6 h-6 -mr-1 rounded-md flex items-center justify-center transition-colors hover:bg-[var(--pop-hover)]" style={{color:"var(--muted)"}}>
@@ -2454,7 +2454,7 @@ function RcptField({ variant, values, onChange, title, kind, sections, refSource
       className="pop-enter fixed z-[60] rounded-xl flex overflow-hidden"
       style={{ left:pos.left, top:pos.top, bottom:pos.bottom, width:pos.width, height: fixedH ? Math.min(fixedH, pos.maxH) : undefined, maxHeight:pos.maxH, background:"var(--pop-bg)", border:"1px solid var(--border2)", boxShadow:"var(--shadow-pop)" }}>
       {children}</div>, wflHost());
-  const titleBar = (<div className="shrink-0 px-3 pt-3 h-9 flex items-center text-[length:var(--fs-13)] font-semibold" style={{color:"#364658"}}>{title}</div>);
+  const titleBar = (<div className="shrink-0 px-3 pt-3 h-9 flex items-center text-[length:var(--fs-13)] font-semibold" style={{color:"var(--dual-neutral-110-80,#364658)"}}>{title}</div>);
   let popup = null;
   // the Apply bar spans the WHOLE popup when the All-added panel is expanded on the left (user 2026-10-19); without the
   // panel the Reference view keeps its breadcrumb + Apply in one row
@@ -3518,7 +3518,7 @@ function SearchBox({ value, onChange, placeholder="Search", autoFocus, onKeyDown
     <div data-searchbox className="relative">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[#9CA3AF]"><circle cx="11" cy="11" r="7" stroke="currentColor" strokeWidth="2"/><path d="M21 21l-4-4" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/></svg>
       <input ref={inputRef} autoFocus={autoFocus} value={value} onChange={onChange} onKeyDown={onKeyDown} placeholder={placeholder}
-        className="w-full rounded border border-[#E5E7EB] bg-[#F9FAFB] py-2 pl-9 pr-3 text-[13px] text-[#364658] placeholder:text-[#9CA3AF] focus:border-transparent focus:outline-none focus:ring-2 focus:ring-[#3D8BD0]" />
+        className="w-full rounded border border-[color:var(--dual-neutral-30-140,#E5E7EB)] bg-[#F9FAFB] py-2 pl-9 pr-3 text-[13px] text-[color:var(--dual-neutral-110-80,#364658)] placeholder:text-[#9CA3AF] focus:border-transparent focus:outline-none focus:ring-2 focus:ring-[#3D8BD0]" />
     </div>
   );
 }
@@ -5032,7 +5032,7 @@ function VPicker({ choices, tree, sel, setSel, allowAdd, searchRef, popRef, onDo
         style={{ left:sp.left, top:sp.top, width:sp.w, height:sp.h, background:"var(--pop-bg)", border:"1px solid var(--border2)", [sp.onLeft ? "borderRight" : "borderLeft"]:"none",
           boxShadow:"var(--shadow-pop)", clipPath: sp.onLeft ? "inset(-40px 0 -40px -40px)" : "inset(-40px -40px -40px 0)" }}>
         <div className="shrink-0 flex items-center gap-1.5 px-3 pt-3">
-          <span className="flex-1 min-w-0 truncate text-[length:var(--fs-13)] font-semibold" style={{color:"#364658"}}>Selected <span className="font-normal tabular-nums" style={{color:"var(--muted)"}}>· {sel.length}</span></span>
+          <span className="flex-1 min-w-0 truncate text-[length:var(--fs-13)] font-semibold" style={{color:"var(--dual-neutral-110-80,#364658)"}}>Selected <span className="font-normal tabular-nums" style={{color:"var(--muted)"}}>· {sel.length}</span></span>
           {sList.length>0 && clearAll("side", sList, ()=>setSq(""))}
           {/* COLLAPSE, not ×: it folds the list back into the popup (the × read as "clear") — the chevrons point at the popup */}
           <Tooltip label="Collapse list"><button type="button" data-nf="vp-side-collapse" aria-label="Collapse list" onClick={()=>{ setSide(false); setConfirm(null); }} className="w-6 h-6 -mr-1 rounded-md flex items-center justify-center transition-colors hover:bg-[var(--pop-hover)]" style={{color:"var(--muted)"}}>
@@ -5081,7 +5081,7 @@ function VPicker({ choices, tree, sel, setSel, allowAdd, searchRef, popRef, onDo
 const SOURCE_KIND = {
   trigger: { Icon: Zap,       tag: "Trigger",      tone: "bg-[#EBF5FF] text-[#3D8BD0]" },
   get:     { Icon: Database,  tag: "Get records",  tone: "bg-[#ECFDF5] text-[#059669]" },
-  create:  { Icon: SquarePlus, tag: "Created",     tone: "bg-[#F5F3FF] text-[#7C3AED]" },
+  create:  { Icon: SquarePlus, tag: "Created",     tone: "bg-[#F5F3FF] text-[color:var(--pal-purple-80,#7C3AED)]" },
 };
 function SourceSelect({ label = "From", value, kind, sources, currentId, onPick }) {
   const [open, setOpen] = useState(false);
@@ -5109,12 +5109,12 @@ function SourceSelect({ label = "From", value, kind, sources, currentId, onPick 
       <Field role={canPick ? undefined : "group"} type={canPick ? "button" : undefined} onClick={canPick ? () => setOpen(o => !o) : undefined}
         title={(k.tag + " · " + value) + (canPick ? " — change which record this value comes from" : " — the only record available at this step")}
         className={"flex h-8 min-w-0 flex-1 items-center gap-2 rounded border pl-1.5 pr-2 text-left transition-colors "
-          + (!canPick ? "border-[#E5E7EB] bg-[#F9FAFB]"
-            : open ? "border-[#3D8BD0] bg-white ring-1 ring-[#3D8BD0]" : "border-[#DFE5ED] bg-white hover:border-[#A5BAD0]")}>
+          + (!canPick ? "border-[color:var(--dual-neutral-30-140,#E5E7EB)] bg-[#F9FAFB]"
+            : open ? "border-[#3D8BD0] bg-white ring-1 ring-[#3D8BD0]" : "border-[#DFE5ED] bg-white hover:border-[color:var(--dual-indigo-60-40,#A5BAD0)]")}>
         {glyph(kind)}
         {/* the coloured glyph says what KIND of record this is (its name is on the tooltip and in the list) —
             a kind tag here cut the record name short in a 304px popover */}
-        <span className="min-w-0 flex-1 truncate text-[13px] font-medium text-[#364658]">{value}</span>
+        <span className="min-w-0 flex-1 truncate text-[13px] font-medium text-[color:var(--dual-neutral-110-80,#364658)]">{value}</span>
         {canPick && <ChevronDown size={15} strokeWidth={1.75} className={"shrink-0 text-[#7B8FA5] transition-transform " + (open ? "rotate-180" : "")} />}
       </Field>
       {open && (
@@ -5127,7 +5127,7 @@ function SourceSelect({ label = "From", value, kind, sources, currentId, onPick 
                 className={"flex w-full items-center gap-2.5 px-3 py-2 text-left transition-colors hover:bg-[#F9FAFB] " + (on ? "bg-[#F8FAFC]" : "")}>
                 {glyph(s.kind, 14)}
                 <span className="min-w-0 flex-1">
-                  <span className="block truncate text-[13px] text-[#364658]">{s.label}</span>
+                  <span className="block truncate text-[13px] text-[color:var(--dual-neutral-110-80,#364658)]">{s.label}</span>
                   {s.sub && <span className="block text-[11px] leading-[1.4] text-[#7B8FA5]">{s.sub}</span>}
                 </span>
                 {on && <Check size={14} className="shrink-0 text-[#3D8BD0]" />}
@@ -5455,7 +5455,7 @@ function Popover({ anchor, anchorKey, items, flat, onPick, onActive, onClose, on
     </div>
   ) : null;
   const backBtn = back ? (
-    <button onClick={back} title="Back" className="flex size-6 shrink-0 items-center justify-center rounded text-[#7B8FA5] transition-colors hover:bg-[#F3F4F6] hover:text-[#364658]">
+    <button onClick={back} title="Back" className="flex size-6 shrink-0 items-center justify-center rounded text-[#7B8FA5] transition-colors hover:bg-[#F3F4F6] hover:text-[color:var(--dual-neutral-110-80,#364658)]">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M15 6l-6 6 6 6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg>
     </button>
   ) : null;
@@ -5470,7 +5470,7 @@ function Popover({ anchor, anchorKey, items, flat, onPick, onActive, onClose, on
   const smartCrumb = (smart && smartTabNow==="ref" && smart.crumb) ? (
     // where you are inside the record's fields — the product's breadcrumb grey, under the source field
     <div className="flex items-center gap-1 px-3 pb-2 pl-[56px] text-[12px] text-[#7B8FA5]">
-      <span className="truncate">{smart.crumb}</span><span className="shrink-0 text-[#A5BAD0]">›</span>
+      <span className="truncate">{smart.crumb}</span><span className="shrink-0 text-[color:var(--dual-indigo-60-40,#A5BAD0)]">›</span>
     </div>
   ) : null;
   // persistent "From: <source>" header (Dynamic tab only, user 2026-07-08) — names the source record the
@@ -5529,7 +5529,7 @@ function Popover({ anchor, anchorKey, items, flat, onPick, onActive, onClose, on
       {smartHeader}
       <div className="p-2.5 pb-3.5">
         {/* the "{field} · pick one or more" label is redundant under the "Specific value" smart header — only show it when there's NO smart header (user 2026-07-05, image #37) */}
-        {title && !smart && <div data-nf="vp-title" className="mb-2.5 px-1 flex items-center gap-1.5 text-[length:var(--fs-13)] font-semibold" style={{color:"#364658"}}>{backBtn}<span>{title}</span></div>}
+        {title && !smart && <div data-nf="vp-title" className="mb-2.5 px-1 flex items-center gap-1.5 text-[length:var(--fs-13)] font-semibold" style={{color:"var(--dual-neutral-110-80,#364658)"}}>{backBtn}<span>{title}</span></div>}
         {vp
           ? <VPicker choices={choices} tree={vp.tree} sel={multiVal} setSel={setMultiVal} allowAdd={inputType==="tokens" || !!vp.allowAdd} searchRef={searchRef} popRef={ref} onDone={done} flushRef={tokenFlushRef} ver={pickVer}
               emptyUntilSearch={!!vp.emptyUntilSearch} emptyState={vp.emptyState} searchPh={vp.searchPh} />
@@ -5603,21 +5603,21 @@ function Popover({ anchor, anchorKey, items, flat, onPick, onActive, onClose, on
         <div className="flex flex-col">
           {(duration.units||[]).map((u)=>{ const isSel = durUnit===u; // selected row matches the STANDARD dropdown row (accent2 text + weight + accent-tint bg + accent2 ✓)
             return <button key={u} onClick={()=>{ setDurUnit(u); if (durInputRef.current) durInputRef.current.focus(); }}
-              className={"flex w-full items-center justify-between gap-2 rounded px-3 py-2 text-left text-[13px] text-[#364658] transition-colors " + (noHover ? "" : (isSel ? "bg-[#F8FAFC]" : "hover:bg-[#F9FAFB]"))}>
+              className={"flex w-full items-center justify-between gap-2 rounded px-3 py-2 text-left text-[13px] text-[color:var(--dual-neutral-110-80,#364658)] transition-colors " + (noHover ? "" : (isSel ? "bg-[#F8FAFC]" : "hover:bg-[#F9FAFB]"))}>
               <span className="capitalize">{u}</span>
               {isSel && <svg className="ml-auto shrink-0 text-[#3D8BD0]" width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M5 12l5 5 9-11" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"/></svg>}
             </button>; })}
         </div>
-        <div className="mx-1.5 my-2 border-t border-[#E5E7EB]" />
+        <div className="mx-1.5 my-2 border-t border-[color:var(--dual-neutral-30-140,#E5E7EB)]" />
         <div className="flex items-center gap-2 px-1.5">
           <span className="shrink-0 text-[12px] capitalize text-[#7B8FA5]">{durUnit}</span>{/* the UNIT word (Minutes/Hours/Days) — never "Amount" (user 2026-07-05) */}
           <input ref={durInputRef} type="number" min="1" autoFocus value={durAmt}
             onChange={e=>setDurAmt(e.target.value)}
             onKeyDown={e=>{ if(e.key==="Enter"){ e.preventDefault(); e.stopPropagation(); commitDur(); } }}
-            placeholder="0" className="h-8 min-w-0 flex-1 rounded border border-[#d1d5db] bg-white px-3 text-[13px] text-[#364658] placeholder:text-[#9ca3af] focus:border-[#3D8BD0] focus:outline-none focus:ring-1 focus:ring-[#3D8BD0]" />
+            placeholder="0" className="h-8 min-w-0 flex-1 rounded border border-[color:var(--dual-neutral-40-120,#d1d5db)] bg-white px-3 text-[13px] text-[color:var(--dual-neutral-110-80,#364658)] placeholder:text-[#9ca3af] focus:border-[#3D8BD0] focus:outline-none focus:ring-1 focus:ring-[#3D8BD0]" />
         </div>
         {/* Apply, bottom right — the canvas popups' commit button (user 2026-10-22; was a full-width "Set") */}
-        <div className="mt-2.5 flex justify-end"><button type="button" data-nf="spec-apply" onClick={commitDur} className="h-8 rounded bg-[#3D8BD0] px-3.5 text-[13px] font-medium text-white transition-colors hover:bg-[#3478B5]">Apply</button></div>
+        <div className="mt-2.5 flex justify-end"><button type="button" data-nf="spec-apply" onClick={commitDur} className="h-8 rounded bg-[#3D8BD0] px-3.5 text-[13px] font-medium text-white transition-colors hover:bg-[color:var(--pal-indigo-60,#3478B5)]">Apply</button></div>
       </div>
       {smartExprFooter}
     </>, smart ? SMART_W : "w-52");
@@ -5630,13 +5630,13 @@ function Popover({ anchor, anchorKey, items, flat, onPick, onActive, onClose, on
     return wrap(<>
       {smartHeader}
       <div className="p-3">
-        {title && <div className="mb-2 flex items-center gap-1.5 text-[13px] font-semibold text-[#364658]">{!smart && backBtn}<span className="first-letter:uppercase">{title}</span></div>}
+        {title && <div className="mb-2 flex items-center gap-1.5 text-[13px] font-semibold text-[color:var(--dual-neutral-110-80,#364658)]">{!smart && backBtn}<span className="first-letter:uppercase">{title}</span></div>}
         <div className="relative">
         {inputType==="textarea"
           ? <textarea data-nf="spec-input" autoFocus rows={5} value={val} onChange={e=>setVal(e.target.value)}
-              className="w-full resize-y rounded border border-[#d1d5db] bg-white px-3 py-2 text-[13px] text-[#364658] placeholder:text-[#9ca3af] focus:border-[#3D8BD0] focus:outline-none focus:ring-1 focus:ring-[#3D8BD0]" />
+              className="w-full resize-y rounded border border-[color:var(--dual-neutral-40-120,#d1d5db)] bg-white px-3 py-2 text-[13px] text-[color:var(--dual-neutral-110-80,#364658)] placeholder:text-[#9ca3af] focus:border-[#3D8BD0] focus:outline-none focus:ring-1 focus:ring-[#3D8BD0]" />
           : <input data-nf="spec-input" type={inputType} autoFocus value={val} onChange={e=>setVal(e.target.value)}
-              className="h-8 w-full rounded border border-[#d1d5db] bg-white px-3 text-[13px] text-[#364658] placeholder:text-[#9ca3af] focus:border-[#3D8BD0] focus:outline-none focus:ring-1 focus:ring-[#3D8BD0]" />}
+              className="h-8 w-full rounded border border-[color:var(--dual-neutral-40-120,#d1d5db)] bg-white px-3 text-[13px] text-[color:var(--dual-neutral-110-80,#364658)] placeholder:text-[#9ca3af] focus:border-[#3D8BD0] focus:outline-none focus:ring-1 focus:ring-[#3D8BD0]" />}
         {/* SIDEBAR popups: the key hint sits INSIDE the input, bottom right — no button (user 2026-10-21) */}
         </div>
         {/* the key hint sits OUTSIDE the field, under its bottom-right corner (user 2026-10-21) */}
@@ -5645,7 +5645,7 @@ function Popover({ anchor, anchorKey, items, flat, onPick, onActive, onClose, on
       {/* CANVAS popups: Apply bottom right, no hint text (user 2026-10-21) */}
       {cMode==="apply" && <div className="px-3 pb-3 flex items-center justify-end">
         <button type="button" data-nf="spec-apply" disabled={!val} onClick={()=>{ if(val){ onPick({id:val,label:val}); onClose(); } }}
-          className="h-8 rounded bg-[#3D8BD0] px-3.5 text-[13px] font-medium text-white transition-colors hover:bg-[#3478B5] disabled:cursor-not-allowed disabled:opacity-50">Apply</button>
+          className="h-8 rounded bg-[#3D8BD0] px-3.5 text-[13px] font-medium text-white transition-colors hover:bg-[color:var(--pal-indigo-60,#3478B5)] disabled:cursor-not-allowed disabled:opacity-50">Apply</button>
       </div>}
       {smartExprFooter}
     </>, smart ? SMART_W : "w-56");
@@ -5720,11 +5720,11 @@ function Popover({ anchor, anchorKey, items, flat, onPick, onActive, onClose, on
     {smart
       ? smartHeader /* stacked: dynamic heading + full-width Specific|Dynamic tabs (user 2026-07-05) */
       : ((help||title||back) && <div className="flex items-center gap-1.5 px-3 pb-2 pt-3">
-          {back && <button onClick={back} title="Back" className="flex size-6 items-center justify-center rounded text-[#7B8FA5] transition-colors hover:bg-[#F3F4F6] hover:text-[#364658]">
+          {back && <button onClick={back} title="Back" className="flex size-6 items-center justify-center rounded text-[#7B8FA5] transition-colors hover:bg-[#F3F4F6] hover:text-[color:var(--dual-neutral-110-80,#364658)]">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M15 6l-6 6 6 6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg>
           </button>}
           {/* sentence case, as every product title — the slot names it comes from are lowercase ("record") */}
-          <span className={`truncate text-[13px] font-semibold text-[#364658] first-letter:uppercase ${back ? '' : 'pl-1'}`}>{(help && help.title) || title}</span>
+          <span className={`truncate text-[13px] font-semibold text-[color:var(--dual-neutral-110-80,#364658)] first-letter:uppercase ${back ? '' : 'pl-1'}`}>{(help && help.title) || title}</span>
         </div>)}
     {smartSource}
     {sourceCard}
@@ -5760,19 +5760,19 @@ function Popover({ anchor, anchorKey, items, flat, onPick, onActive, onClose, on
                 {c.label}
               </button>))}
           </div>);
-        if (i.divider) return <div key={"d"+k} className="my-1.5 border-t border-[#E5E7EB]" />;
+        if (i.divider) return <div key={"d"+k} className="my-1.5 border-t border-[color:var(--dual-neutral-30-140,#E5E7EB)]" />;
         // header extras (deep-search sections): `strong` = brighter/bolder (WhatsApp "Chats"/"Messages"
         // weight); `rule` = a full divider line above the header (skipped when the header is first).
         if (i.header) return (
           <div key={"h"+k}>
-            {i.rule && k>0 && <div className="mt-2 border-t border-[#E5E7EB]" />}
+            {i.rule && k>0 && <div className="mt-2 border-t border-[color:var(--dual-neutral-30-140,#E5E7EB)]" />}
             {/* The product's group head (RuleSelect): 11px, uppercase, #7B8FA5. A header that names a module
                 (`hColor` / `strong`, the deep-search sections) keeps its own colour and weight. */}
-            <div className="px-4 pb-1 pt-2 text-[11px] font-medium uppercase tracking-wide text-[#7B8FA5]" style={i.hColor || i.strong ? { color: i.hColor || "#364658", fontWeight: i.strong ? 600 : undefined } : undefined}>{i.headerNode || i.header}</div>
+            <div className="px-4 pb-1 pt-2 text-[11px] font-medium uppercase tracking-wide text-[#7B8FA5]" style={i.hColor || i.strong ? { color: i.hColor || "var(--dual-neutral-110-80,#364658)", fontWeight: i.strong ? 600 : undefined } : undefined}>{i.headerNode || i.header}</div>
           </div>);
         if (i.disabled) return (
           <button key={i.id} onMouseEnter={()=>setHovItem(i)} onMouseLeave={()=>setHovItem(null)}
-            className="relative group/dis flex w-full cursor-default items-center justify-between gap-2 px-4 py-2 text-left text-[13px] text-[#364658]">
+            className="relative group/dis flex w-full cursor-default items-center justify-between gap-2 px-4 py-2 text-left text-[13px] text-[color:var(--dual-neutral-110-80,#364658)]">
             <span className="flex items-center justify-between gap-2 flex-1 min-w-0 opacity-50">{itemBody(i)}
             {i.tag && <span className="text-[length:var(--fs-10)] px-1.5 py-0.5 rounded shrink-0" style={{background:"var(--border)",color:"var(--muted)"}}>{i.tag}</span>}</span>
             {i.hint && <span className="pointer-events-none absolute right-2 bottom-full mb-1 px-2 py-1 rounded-md text-[length:var(--fs-11)] font-medium whitespace-nowrap opacity-0 group-hover/dis:opacity-100 transition-opacity z-50" style={{background:"var(--pop-bg)", color:"var(--text)", border:"1px solid var(--border2)", boxShadow:"var(--shadow-pop)"}}>{i.hint}</span>}
@@ -5786,7 +5786,7 @@ function Popover({ anchor, anchorKey, items, flat, onPick, onActive, onClose, on
             onMouseEnter={(e)=>{ if(settleHover && openPosRef.current && Math.abs(e.clientX-openPosRef.current.x)<=3 && Math.abs(e.clientY-openPosRef.current.y)<=3) return; setHovItem(i); if(!noHover){ navByMouseRef.current = true; setActive(myi); } if(onActive) onActive(i); }}
             // The product's option row (RuleSelect): full-width, 13px slate text, #F9FAFB on hover / keyboard
             // highlight, the chosen row a shade lighter with a blue check — no blue text, no bold.
-            className={"flex w-full items-center justify-between gap-2 px-4 py-2 text-left text-[13px] text-[#364658] transition-colors "
+            className={"flex w-full items-center justify-between gap-2 px-4 py-2 text-left text-[13px] text-[color:var(--dual-neutral-110-80,#364658)] transition-colors "
               + (noHover ? "" : (isActive ? "bg-[#F3F6F9]" : isSel ? "bg-[#F8FAFC] hover:bg-[#F3F6F9]" : "hover:bg-[#F9FAFB]"))}>
             {itemBody(i)}
             {isSel && <svg className="ml-auto shrink-0 text-[#3D8BD0]" width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M5 12l5 5 9-11" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"/></svg>}
@@ -5796,7 +5796,7 @@ function Popover({ anchor, anchorKey, items, flat, onPick, onActive, onClose, on
           </button>);
       })}
     </div>
-    {footer && <div className="border-t border-[#E5E7EB] p-1.5">{footer}</div>}
+    {footer && <div className="border-t border-[color:var(--dual-neutral-30-140,#E5E7EB)] p-1.5">{footer}</div>}
     {smartExprFooter}
     </>)}
     {/* contextual help — a CARET TOOLTIP that points at the highlighted row (user 2026-07-07: the old side
@@ -5820,9 +5820,9 @@ function Popover({ anchor, anchorKey, items, flat, onPick, onActive, onClose, on
         <div className="fixed z-50" style={{ top: cy, left: hl, transform:"translateY(-50%)", pointerEvents:"none" }}>
           <div className="relative pop-enter">
             {/* caret pointing back at the highlighted row */}
-            <span className={"absolute top-1/2 size-2.5 -translate-y-1/2 rotate-45 bg-[#364658] " + (flip ? "-right-[5px]" : "-left-[5px]")} />
-            <div data-pop-help className="rounded-lg bg-[#364658] px-3.5 py-3 text-white shadow-[0_8px_24px_rgba(15,23,42,0.22)]" style={{ width:CW, maxHeight:"56vh", overflowY:"auto" }}>
-              {eyebrow && <div className="text-[12px] text-[#C3CEDB]">{eyebrow}</div>}
+            <span className={"absolute top-1/2 size-2.5 -translate-y-1/2 rotate-45 bg-[color:var(--dual-neutral-110-80,#364658)] " + (flip ? "-right-[5px]" : "-left-[5px]")} />
+            <div data-pop-help className="rounded-lg bg-[color:var(--dual-neutral-110-80,#364658)] px-3.5 py-3 text-white shadow-[0_8px_24px_rgba(15,23,42,0.22)]" style={{ width:CW, maxHeight:"56vh", overflowY:"auto" }}>
+              {eyebrow && <div className="text-[12px] text-[color:var(--dual-neutral-90-40,#C3CEDB)]">{eyebrow}</div>}
               <div className="mt-0.5 text-[13px] font-semibold leading-[1.45]">{primary.title}</div>
               {primary.body && <div className="mt-1 text-[12px] leading-[1.45] text-white/90">{primary.body}</div>}
               {refDoc && (
@@ -5885,7 +5885,7 @@ function Slot({ value, placeholder, onClick, onClear, innerRef, open, dataAnchor
     return (
       <span ref={innerRef} data-anchor={dataAnchor} role="button" tabIndex={0} onClick={onClick}
         onKeyDown={(e)=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); onClick && onClick(e); } }}
-        className={"slot " + (filled ? "font-medium text-[#1D2A3E]" : "slot-empty font-normal text-[#98A2B3]") + (beckon ? " slot-beckon" : "") + (tourCue ? " slot-tourcue" : "")}
+        className={"slot " + (filled ? "font-medium text-[#1D2A3E]" : "slot-empty font-normal text-[color:var(--dual-neutral-70-50,#98A2B3)]") + (beckon ? " slot-beckon" : "") + (tourCue ? " slot-tourcue" : "")}
         style={{ whiteSpace:"normal", overflowWrap:"anywhere", wordBreak:"normal", cursor:"pointer",
                  ...(open ? { textDecorationStyle:"solid", textDecorationColor:"#3D8BD0" } : {}) }}>
         {filled ? value : placeholder}
@@ -5895,7 +5895,7 @@ function Slot({ value, placeholder, onClick, onClear, innerRef, open, dataAnchor
   return (
     // The product's RuleSelect token: dark slate when filled, light grey placeholder when empty; the
     // dashed rule turns solid blue while its picker is open.
-    <button ref={innerRef} data-anchor={dataAnchor} onClick={onClick} className={"slot " + (filled ? "font-medium text-[#1D2A3E]" : "slot-empty font-normal text-[#98A2B3]") + (beckon ? " slot-beckon" : "") + (tourCue ? " slot-tourcue" : "")}
+    <button ref={innerRef} data-anchor={dataAnchor} onClick={onClick} className={"slot " + (filled ? "font-medium text-[#1D2A3E]" : "slot-empty font-normal text-[color:var(--dual-neutral-70-50,#98A2B3)]") + (beckon ? " slot-beckon" : "") + (tourCue ? " slot-tourcue" : "")}
       style={open ? { textDecorationStyle:"solid", textDecorationColor:"#3D8BD0" } : undefined}>
       {filled ? value : placeholder}
     </button>
@@ -11661,7 +11661,7 @@ export default function LinearBuilder({ initialDoc = null, initialName = "", ini
                       <button onClick={(e)=>{ e.stopPropagation(); owBeginRename(); }} title="Rename" className={owIconBtn}>
                         <svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M4 20h4L18.5 9.5l-4-4L4 16v4z" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round"/><path d="M13.5 6.5l4 4" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"/></svg>
                       </button>
-                      <button onClick={(e)=>{ e.stopPropagation(); removeOtherwise(path); }} title="Remove otherwise" className="w-6 h-6 rounded-md flex items-center justify-center text-[var(--faint)] hover:text-[#ff6b6b] transition-colors">
+                      <button onClick={(e)=>{ e.stopPropagation(); removeOtherwise(path); }} title="Remove otherwise" className="w-6 h-6 rounded-md flex items-center justify-center text-[var(--faint)] hover:text-[color:var(--dual-red-65-50,#ff6b6b)] transition-colors">
                         <svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M4 7h16M9 7V5a1 1 0 011-1h4a1 1 0 011 1v2m2 0v12a1 1 0 01-1 1H8a1 1 0 01-1-1V7" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/></svg>
                       </button>
                     </span>
@@ -13059,7 +13059,7 @@ export default function LinearBuilder({ initialDoc = null, initialName = "", ini
         const lbl = (s, req)=> <label className="text-[length:var(--fs-12)]" style={{color:"#7b8fa5"}}>{s}{req && <span className="ml-0.5" style={{color:"var(--red)"}}>*</span>}</label>;
         const ctrlByKey = {};
         const card = (key, title, where, ctrl, wide)=> (ctrlByKey[key] = ctrl, <section key={key} data-nf="g-card" className={"rounded-xl p-4 flex flex-col gap-2.5 min-w-0 " + (wide ? "lg:col-span-2" : "")} style={{background:"#fff", border:"1px solid #E8EEF5"}}>
-          <div className="flex items-baseline justify-between gap-3"><h3 className="text-[length:var(--fs-13)] font-semibold" style={{color:"#364658"}}>{title}</h3><span className="text-[length:var(--fs-11)] text-right" style={{color:"#a5bad0"}}>{where}</span></div>
+          <div className="flex items-baseline justify-between gap-3"><h3 className="text-[length:var(--fs-13)] font-semibold" style={{color:"var(--dual-neutral-110-80,#364658)"}}>{title}</h3><span className="text-[length:var(--fs-11)] text-right" style={{color:"#a5bad0"}}>{where}</span></div>
           {ctrl}</section>);
         const boxSty = {background:"#fff", border:"1px solid #dfe5ed"};
         // the sidebar's OPTIONAL field row: "Field 1" + trash, a fixed attribute cell, then the value control

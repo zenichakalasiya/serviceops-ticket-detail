@@ -187,7 +187,7 @@ export function IconPopover({ value, onPick, onClose, anchor, lead, iconsOnly }:
   const left = Math.max(8, Math.min(anchor.left, window.innerWidth - W - 8));
 
   return createPortal(
-    <div ref={ref} style={{ ...pos, left, maxHeight }} className="fixed z-[10000] flex w-[300px] flex-col rounded-lg border border-[#E5E7EB] bg-white shadow-[0_12px_24px_-6px_rgba(16,24,40,0.18)]">
+    <div ref={ref} style={{ ...pos, left, maxHeight }} className="fixed z-[10000] flex w-[300px] flex-col rounded-lg border border-[color:var(--dual-neutral-30-140,#E5E7EB)] bg-white shadow-[0_12px_24px_-6px_rgba(16,24,40,0.18)]">
       {/* ⚠️ No rule under the tabs. A tab strip and the panel it switches ARE one block — a line
           between them cuts the control from the thing it controls, which is the same reason the
           Branding panel's section heads lost theirs. */}
@@ -200,7 +200,7 @@ export function IconPopover({ value, onPick, onClose, anchor, lead, iconsOnly }:
               aria-pressed={mode === m}
               onClick={() => setMode(m)}
               className={`flex-1 rounded py-1 text-[12px] font-medium capitalize transition-colors ${
-                mode === m ? 'bg-white text-[#364658] shadow-[0_1px_2px_rgba(16,24,40,0.06)]' : 'text-[#7B8FA5] hover:text-[#364658]'
+                mode === m ? 'bg-white text-[color:var(--dual-neutral-110-80,#364658)] shadow-[0_1px_2px_rgba(16,24,40,0.06)]' : 'text-[#7B8FA5] hover:text-[color:var(--dual-neutral-110-80,#364658)]'
               }`}
             >{m}</button>
           ))}
@@ -209,7 +209,7 @@ export function IconPopover({ value, onPick, onClose, anchor, lead, iconsOnly }:
           <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 text-[#9ca3af]" size={14} />
           <input
             autoFocus value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search icons"
-            className="h-8 w-full rounded border border-[#d1d5db] bg-white pl-8 pr-2 text-[13px] text-[#364658] placeholder:text-[#9ca3af] focus:border-[#3D8BD0] focus:outline-none focus:ring-1 focus:ring-[#3D8BD0]"
+            className="h-8 w-full rounded border border-[color:var(--dual-neutral-40-120,#d1d5db)] bg-white pl-8 pr-2 text-[13px] text-[color:var(--dual-neutral-110-80,#364658)] placeholder:text-[#9ca3af] focus:border-[#3D8BD0] focus:outline-none focus:ring-1 focus:ring-[#3D8BD0]"
           />
         </div>
       </div>
@@ -227,12 +227,12 @@ export function IconPopover({ value, onPick, onClose, anchor, lead, iconsOnly }:
               {/* Shown CROPPED the way the card will crop it, not letterboxed — a preview that
                   fits the whole picture in tells you nothing about what the card will show. */}
               <span
-                className="block h-[92px] w-full rounded border border-[#E5E7EB] bg-cover bg-center"
+                className="block h-[92px] w-full rounded border border-[color:var(--dual-neutral-30-140,#E5E7EB)] bg-cover bg-center"
                 style={{ backgroundImage: `url(${value!.src})` }}
               />
               <button
                 onClick={() => imgRef.current?.click()}
-                className="mt-2 inline-flex h-8 w-full items-center justify-center gap-1.5 rounded border border-[#DFE5ED] bg-white text-[12px] font-medium text-[#364658] transition-colors hover:border-[#3D8BD0] hover:text-[#3D8BD0]"
+                className="mt-2 inline-flex h-8 w-full items-center justify-center gap-1.5 rounded border border-[#DFE5ED] bg-white text-[12px] font-medium text-[color:var(--dual-neutral-110-80,#364658)] transition-colors hover:border-[#3D8BD0] hover:text-[#3D8BD0]"
               ><Upload size={13} /> Replace image</button>
             </>
           ) : (
@@ -267,7 +267,7 @@ export function IconPopover({ value, onPick, onClose, anchor, lead, iconsOnly }:
                   onClick={() => { onPick({ key }); onClose(); }}
                   title={key}
                   className={`flex aspect-square items-center justify-center rounded border transition-colors ${
-                    value?.key === key ? 'border-[#3D8BD0] bg-[#EBF5FF] text-[#3D8BD0]' : 'border-transparent text-[#64748B] hover:border-[#DFE5ED] hover:bg-[#F5F7FA]'
+                    value?.key === key ? 'border-[#3D8BD0] bg-[#EBF5FF] text-[#3D8BD0]' : 'border-transparent text-[#64748B] hover:border-[#DFE5ED] hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)]'
                   }`}
                 >
                   <span className="[&>svg]:size-[18px]">{node}</span>
@@ -289,7 +289,7 @@ export function IconPopover({ value, onPick, onClose, anchor, lead, iconsOnly }:
             rejected which of your files counted as "image". */}
         <button
           onClick={() => fileRef.current?.click()}
-          className="flex h-9 w-full items-center justify-center gap-1.5 rounded bg-[#3D8BD0] text-[13px] font-medium text-white transition-colors hover:bg-[#2d6ca0]"
+          className="flex h-9 w-full items-center justify-center gap-1.5 rounded bg-[#3D8BD0] text-[13px] font-medium text-white transition-colors hover:bg-[color:var(--primary-button-hover-bg,#2d6ca0)]"
         ><Upload size={14} /> Upload SVG or PNG</button>
         <input
           ref={fileRef} type="file" accept=".svg,image/svg+xml,image/png,image/jpeg,image/webp"
@@ -316,7 +316,7 @@ export function IconField({ value, onChange }: { value?: IconChoice; onChange: (
       aria-pressed={tab === id}
       onClick={() => setTab(id)}
       className={`h-7 flex-1 rounded text-[12px] font-medium transition-colors ${
-        tab === id ? 'bg-white text-[#364658] shadow-[0_1px_2px_rgba(16,24,40,0.06)]' : 'text-[#64748B] hover:text-[#364658]'
+        tab === id ? 'bg-white text-[color:var(--dual-neutral-110-80,#364658)] shadow-[0_1px_2px_rgba(16,24,40,0.06)]' : 'text-[#64748B] hover:text-[color:var(--dual-neutral-110-80,#364658)]'
       }`}
     >{label}</button>
   );
@@ -360,13 +360,13 @@ export function IconGlyphField({ value, onChange, lead, iconsOnly, clearable = t
 
   return (
     <div className="flex items-center gap-2">
-      <span className="flex size-9 flex-shrink-0 items-center justify-center rounded border border-[#DFE5ED] bg-[#F7F9FC] text-[#364658] [&>span>svg]:size-[18px]">
+      <span className="flex size-9 flex-shrink-0 items-center justify-center rounded border border-[#DFE5ED] bg-[#F7F9FC] text-[color:var(--dual-neutral-110-80,#364658)] [&>span>svg]:size-[18px]">
         {iconNode(value) ?? <span className="text-[11px] text-[#9CA3AF]">None</span>}
       </span>
       <button
         ref={btnRef}
         onClick={() => setAnchor(anchor ? null : btnRef.current!.getBoundingClientRect())}
-        className="flex h-9 min-w-0 flex-1 items-center justify-between gap-2 rounded border border-[#d1d5db] bg-white px-2.5 text-left text-[13px] text-[#364658] transition-colors hover:border-[#3D8BD0]"
+        className="flex h-9 min-w-0 flex-1 items-center justify-between gap-2 rounded border border-[color:var(--dual-neutral-40-120,#d1d5db)] bg-white px-2.5 text-left text-[13px] text-[color:var(--dual-neutral-110-80,#364658)] transition-colors hover:border-[#3D8BD0]"
       >
         <span className="truncate">{value ? (value.key === 'upload' ? 'Custom icon' : value.key) : 'Choose an icon'}</span>
         <ChevronDown size={14} className="flex-shrink-0 text-[#9CA3AF]" />
@@ -375,7 +375,7 @@ export function IconGlyphField({ value, onChange, lead, iconsOnly, clearable = t
         <button
           onClick={() => onChange(undefined)}
           title="Remove icon"
-          className="flex size-9 flex-shrink-0 items-center justify-center rounded text-[#64748B] transition-colors hover:bg-[#F3F4F6] hover:text-[#364658]"
+          className="flex size-9 flex-shrink-0 items-center justify-center rounded text-[#64748B] transition-colors hover:bg-[color:var(--dropdown-hover-background,#F3F4F6)] hover:text-[color:var(--dual-neutral-110-80,#364658)]"
         ><X size={15} /></button>
       )}
       {anchor && <IconPopover value={value} anchor={anchor} lead={lead} iconsOnly={iconsOnly} onPick={onChange} onClose={() => setAnchor(null)} />}

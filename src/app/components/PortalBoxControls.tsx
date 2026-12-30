@@ -213,7 +213,7 @@ export function ShadowBlock({ value, onChange, label = 'Shadow' }: { value: Shad
           role="switch"
           aria-checked={value.on}
           onClick={() => set({ on: !value.on })}
-          className={`relative h-[18px] w-[32px] flex-shrink-0 rounded-full transition-colors ${value.on ? 'bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)]' : 'bg-[color:var(--border-color-hover,#D1D5DB)]'}`}
+          className={`relative h-[18px] w-[32px] flex-shrink-0 rounded-full transition-colors ${value.on ? 'bg-[color:var(--switch-on,var(--primary-button-bg,#3D8BD0))] [--on-fill:var(--primary-button-text,#fff)]' : 'bg-[color:var(--border-color-hover,#D1D5DB)]'}`}
         >
           <span className={`absolute top-[2px] size-[14px] rounded-full bg-[color:var(--page-background-color,#fff)] transition-all ${value.on ? 'left-[16px]' : 'left-[2px]'}`} />
         </button>
@@ -278,7 +278,7 @@ export function SizeRow({ width, height, keep, onChange }: {
           role="switch"
           aria-checked={keep}
           onClick={() => onChange({ keep: !keep })}
-          className={`relative h-[18px] w-[32px] flex-shrink-0 rounded-full transition-colors ${keep ? 'bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)]' : 'bg-[color:var(--border-color-hover,#D1D5DB)]'}`}
+          className={`relative h-[18px] w-[32px] flex-shrink-0 rounded-full transition-colors ${keep ? 'bg-[color:var(--switch-on,var(--primary-button-bg,#3D8BD0))] [--on-fill:var(--primary-button-text,#fff)]' : 'bg-[color:var(--border-color-hover,#D1D5DB)]'}`}
         >
           <span className={`absolute top-[2px] size-[14px] rounded-full bg-[color:var(--page-background-color,#fff)] transition-all ${keep ? 'left-[16px]' : 'left-[2px]'}`} />
         </button>

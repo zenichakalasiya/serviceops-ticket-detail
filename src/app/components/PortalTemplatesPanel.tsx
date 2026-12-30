@@ -158,8 +158,8 @@ export function PortalTemplatesPanel({ current, onApply }: {
           {on && (
             <span title="This portal is on this template" className="absolute right-1.5 top-1.5 flex size-5 items-center justify-center rounded-full bg-[color:var(--primary-button-bg,#3D8BD0)] text-[color:var(--primary-button-text,#fff)]"><Check size={12} /></span>
           )}
-          <div className="absolute inset-0 flex items-center justify-center bg-[color:var(--tooltip-background-color,#0F172A)]/[0.12] opacity-0 transition-opacity duration-150 group-hover/tpl:opacity-100 group-focus-within/tpl:opacity-100">
-            <button onClick={() => setAsking(e)} className={`${primary} ${ui === 'v1' ? '!h-7 !px-2.5 !text-[12px]' : ''}`}>Use template</button>
+          <div data-tpl-hover="" className="absolute inset-0 flex items-center justify-center bg-[color:var(--tooltip-background-color,#0F172A)]/[0.12] opacity-0 transition-opacity duration-150 group-hover/tpl:opacity-100 group-focus-within/tpl:opacity-100">
+            <button data-tpl-use="" onClick={() => setAsking(e)} className={`${primary} ${ui === 'v1' ? '!h-7 !px-2.5 !text-[12px]' : ''}`}>Use template</button>
           </div>
         </div>
         {ui === 'v1' ? (

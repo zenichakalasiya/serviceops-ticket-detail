@@ -84,7 +84,7 @@ function ScreenshotArt({ variant = 'client', dim = false }: { variant?: 'client'
       <rect x="70" y="52" width="660" height="346" rx="10" fill="#FFFFFF" stroke="#DFE5ED" strokeWidth="1.5" />
       {/* Title bar */}
       <path d="M70 62a10 10 0 0 1 10-10h640a10 10 0 0 1 10 10v28H70z" fill="#F8FAFC" />
-      <line x1="70" y1="90" x2="730" y2="90" stroke="#E5E7EB" strokeWidth="1.5" />
+      <line x1="70" y1="90" x2="730" y2="90" stroke="var(--dual-neutral-30-140,#E5E7EB)" strokeWidth="1.5" />
       <circle cx="94" cy="71" r="5" fill="var(--red-60,#F04438)" /><circle cx="112" cy="71" r="5" fill="var(--orange-50,#F79009)" /><circle cx="130" cy="71" r="5" fill="var(--green-50,#12B76A)" />
       <rect x="152" y="65" width="150" height="12" rx="6" fill="#E2E8F0" />
       {variant === 'client' ? (
@@ -108,7 +108,7 @@ function ScreenshotArt({ variant = 'client', dim = false }: { variant?: 'client'
         <>
           {/* Portal: left nav + list rows */}
           <rect x="70" y="90" width="150" height="308" fill="#F8FAFC" />
-          <line x1="220" y1="90" x2="220" y2="398" stroke="#E5E7EB" strokeWidth="1.5" />
+          <line x1="220" y1="90" x2="220" y2="398" stroke="var(--dual-neutral-30-140,#E5E7EB)" strokeWidth="1.5" />
           {[120, 152, 184, 216, 248].map((y, i) => (
             <g key={y}>
               <rect x="90" y={y} width="16" height="12" rx="3" fill={i === 1 ? 'var(--detail-accent,#3D8BD0)' : '#CBD5E1'} />
@@ -122,7 +122,7 @@ function ScreenshotArt({ variant = 'client', dim = false }: { variant?: 'client'
               <rect x="318" y={y + 4} width="210" height="10" rx="5" fill="#CBD5E1" />
               <circle cx="566" cy={y + 9} r="5" fill="var(--green-50,#12B76A)" />
               <rect x="580" y={y + 4} width="60" height="10" rx="5" fill="#E2E8F0" />
-              <line x1="244" y1={y + 32} x2="706" y2={y + 32} stroke="#F0F2F5" strokeWidth="1.5" />
+              <line x1="244" y1={y + 32} x2="706" y2={y + 32} stroke="var(--tf-grid-line,var(--dual-indigo-20-90,#F0F2F5))" strokeWidth="1.5" />
             </g>
           ))}
         </>
@@ -305,7 +305,7 @@ export function KnowledgeArticleContent({ articleId, title, centered = false, ma
                   {(() => {
                     const { totalRead, helpful, notHelpful } = masthead;
                     const stats: { key: string; icon: typeof BookOpen; value: number; label: string; color: string; tip: string; onClick?: () => void }[] = [];
-                    if (totalRead != null) stats.push({ key: 'read', icon: BookOpen, value: totalRead, label: 'reads', color: '#64748B', tip: `Opened ${totalRead.toLocaleString()} times` });
+                    if (totalRead != null) stats.push({ key: 'read', icon: BookOpen, value: totalRead, label: 'reads', color: 'var(--pal-neutral-80,#64748B)', tip: `Opened ${totalRead.toLocaleString()} times` });
                     /* Comments sit with readership rather than with the actions: how much discussion
                        an article has drawn is a reading statistic. Unlike the rest it is a way IN to
                        the thread, so it is a button. */
@@ -314,7 +314,7 @@ export function KnowledgeArticleContent({ articleId, title, centered = false, ma
                       icon: MessageSquare,
                       value: comments.length,
                       label: comments.length === 1 ? 'comment' : 'comments',
-                      color: '#64748B',
+                      color: 'var(--pal-neutral-80,#64748B)',
                       tip: comments.length ? 'Read the discussion' : 'No comments yet — be the first',
                       onClick: () => onCommentsOpenChange?.(true),
                     });

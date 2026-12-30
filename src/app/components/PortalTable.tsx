@@ -63,7 +63,7 @@ export function TableGridPicker({ onPick, onCancel }: { onPick: (rows: number, c
               onMouseEnter={() => setOver({ r, c })}
               onClick={() => onPick(r, c)}
               className={`h-[18px] border-b border-r border-[#E8ECF1] transition-colors last:border-r-0 ${
-                on ? 'bg-[#3D8BD0]' : 'bg-white hover:bg-[#EBF5FF]'
+                on ? 'bg-[#3D8BD0]' : 'bg-white hover:bg-[color:var(--dropdown-hover-background,#EBF5FF)]'
               } ${c === MAX_DIM ? 'border-r-0' : ''} ${r === MAX_DIM ? 'border-b-0' : ''}`}
             />
           );
@@ -126,7 +126,7 @@ function ColorFlyout({ onText, onBg }: { onText: (c: string) => void; onBg: (c: 
           key={`t${name}`}
           type="button"
           onClick={() => onText(hex)}
-          className="flex w-full items-center gap-2.5 px-3 py-1.5 text-left text-[13px] text-[#364658] hover:bg-[#F5F7FA]"
+          className="flex w-full items-center gap-2.5 px-3 py-1.5 text-left text-[13px] text-[#364658] hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)]"
         >
           <span className="flex size-4 items-center justify-center text-[13px] font-semibold" style={{ color: hex || '#364658' }}>A</span>
           {name} text
@@ -139,7 +139,7 @@ function ColorFlyout({ onText, onBg }: { onText: (c: string) => void; onBg: (c: 
           key={`b${name}`}
           type="button"
           onClick={() => onBg(hex)}
-          className="flex w-full items-center gap-2.5 px-3 py-1.5 text-left text-[13px] text-[#364658] hover:bg-[#F5F7FA]"
+          className="flex w-full items-center gap-2.5 px-3 py-1.5 text-left text-[13px] text-[#364658] hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)]"
         >
           <span
             className="size-4 flex-shrink-0 rounded-[3px] border border-[#E5E7EB]"
@@ -153,7 +153,7 @@ function ColorFlyout({ onText, onBg }: { onText: (c: string) => void; onBg: (c: 
 }
 
 function AlignFlyout({ onH, onV }: { onH: (v: CellAlign) => void; onV: (v: VertAlign) => void }) {
-  const row = 'flex w-full items-center gap-2.5 px-3 py-1.5 text-left text-[13px] text-[#364658] hover:bg-[#F5F7FA]';
+  const row = 'flex w-full items-center gap-2.5 px-3 py-1.5 text-left text-[13px] text-[#364658] hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)]';
   return (
     <div className="w-[168px] py-1">
       <button type="button" className={row} onClick={() => onH('left')}><AlignLeft size={14} /> Align left</button>
@@ -280,7 +280,7 @@ function HandleMenu({ items, avoid, axis, onClose }: {
               onClose();
             }}
             className={`flex w-full items-center gap-2.5 px-3 py-1.5 text-left text-[13px] ${
-              it.blocked ? 'cursor-not-allowed text-[#C3CBD6]' : 'text-[#364658] hover:bg-[#F5F7FA]'
+              it.blocked ? 'cursor-not-allowed text-[#C3CBD6]' : 'text-[#364658] hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)]'
             }`}
           >
             <span className="flex size-4 flex-shrink-0 items-center justify-center text-current">{it.icon}</span>
@@ -845,7 +845,7 @@ export function PortalTable({ nodeId, cfg }: { nodeId: string; cfg: Cfg }) {
                  `transition-property`, so the second silently won and the grip's fade-in never ran. */
               className={`absolute z-[50] flex items-center justify-center rounded transition ${
                 colLit(i) ? 'opacity-100' : 'pointer-events-none opacity-0'
-              } ${colOn(i) ? 'bg-[#EBF5FF] text-[#3D8BD0]' : 'bg-transparent text-[#B6C2D5] hover:bg-[#F1F5F9] hover:text-[#7B8FA5]'}`}
+              } ${colOn(i) ? 'bg-[#EBF5FF] text-[#3D8BD0]' : 'bg-transparent text-[#B6C2D5] hover:bg-[color:var(--dropdown-hover-background,#F1F5F9)] hover:text-[#7B8FA5]'}`}
             ><GripHorizontal size={12} /></button>
           ))}
           {/* row rail */}
@@ -871,7 +871,7 @@ export function PortalTable({ nodeId, cfg }: { nodeId: string; cfg: Cfg }) {
               style={{ top: y + RAIL + 4, height: geo.h[i] - 2, left: 0, width: RAIL, cursor: drag?.kind === 'row' ? 'grabbing' : 'grab' }}
               className={`absolute z-[50] flex items-center justify-center rounded transition ${
                 rowLit(i) ? 'opacity-100' : 'pointer-events-none opacity-0'
-              } ${rowOn(i) ? 'bg-[#EBF5FF] text-[#3D8BD0]' : 'bg-transparent text-[#B6C2D5] hover:bg-[#F1F5F9] hover:text-[#7B8FA5]'}`}
+              } ${rowOn(i) ? 'bg-[#EBF5FF] text-[#3D8BD0]' : 'bg-transparent text-[#B6C2D5] hover:bg-[color:var(--dropdown-hover-background,#F1F5F9)] hover:text-[#7B8FA5]'}`}
             ><GripVertical size={12} /></button>
           ))}
 
@@ -885,7 +885,7 @@ export function PortalTable({ nodeId, cfg }: { nodeId: string; cfg: Cfg }) {
                fourth kind of control in the same 14px rail. */
             className={`absolute left-0 top-0 z-[50] rounded transition ${
               overTable || drag ? 'opacity-100' : 'opacity-0'
-            } ${allSelected ? 'bg-[#EBF5FF]' : 'bg-[#F1F5F9] hover:bg-[#E4EAF1]'}`}
+            } ${allSelected ? 'bg-[#EBF5FF]' : 'bg-[#F1F5F9] hover:bg-[color:var(--dropdown-hover-background,#E4EAF1)]'}`}
           />
 
           {/* live drop indicator while reordering */}
@@ -901,7 +901,7 @@ export function PortalTable({ nodeId, cfg }: { nodeId: string; cfg: Cfg }) {
               key={`rz${i}`}
               onMouseDown={startResize(i)}
               style={{ left: x + geo.w[i] + RAIL + 4 - 3, top: RAIL + 4, height: geo.height }}
-              className="absolute z-[55] w-[6px] cursor-col-resize hover:bg-[#3D8BD0]/30"
+              className="absolute z-[55] w-[6px] cursor-col-resize hover:bg-[color:var(--primary-button-hover-bg,#3D8BD0)]/30"
             />
           ))}
 
@@ -942,7 +942,7 @@ export function PortalTable({ nodeId, cfg }: { nodeId: string; cfg: Cfg }) {
             }}
             title="Drag to change cell padding"
             style={{ left: RAIL + 4, top: RAIL + 4 + geo.height - 3, width: geo.width }}
-            className="absolute z-[45] h-[6px] cursor-row-resize hover:bg-[#3D8BD0]/30"
+            className="absolute z-[45] h-[6px] cursor-row-resize hover:bg-[color:var(--primary-button-hover-bg,#3D8BD0)]/30"
           />
 
           {/* ⚠️ A GHOST under the cursor, so a drag looks like carrying something rather than like

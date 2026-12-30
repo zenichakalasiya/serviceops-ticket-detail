@@ -63,16 +63,16 @@ export function TaskFormPanel({ task, onClose, onSave }: TaskFormPanelProps) {
   const taskTypeOptions = ['General', 'Development', 'Bug Fix', 'Documentation', 'Testing'];
   const statusOptions = [
     { label: 'Open', color: 'var(--blue-40,#3D8BD0)' },
-    { label: 'In Progress', color: 'var(--yellow-60,#F59E0B)' },
-    { label: 'On Hold', color: '#9CA3AF' },
+    { label: 'In Progress', color: 'var(--status-progress,var(--yellow-60,#F59E0B))' },
+    { label: 'On Hold', color: 'var(--neutral-50,#9CA3AF)' },
     { label: 'Completed', color: 'var(--green-50,#10B981)' },
     { label: 'Cancelled', color: 'var(--red-60,#EF4444)' },
   ];
   const priorityOptions = [
-    { label: 'Low', color: 'var(--green-50,#10B981)' },
+    { label: 'Low', color: 'var(--lvl-1,var(--green-50,#10B981))' },
     { label: 'Normal', color: 'var(--detail-accent,#3D8BD0)' },
-    { label: 'High', color: 'var(--yellow-60,#F59E0B)' },
-    { label: 'Critical', color: 'var(--red-60,#EF4444)' },
+    { label: 'High', color: 'var(--lvl-3,var(--yellow-60,#F59E0B))' },
+    { label: 'Critical', color: 'var(--lvl-4,var(--red-60,#EF4444))' },
   ];
 
   // Click outside handlers
@@ -402,7 +402,7 @@ export function TaskFormPanel({ task, onClose, onSave }: TaskFormPanelProps) {
           </button>
           <button
             onClick={handleSave}
-            className="px-4 py-2 text-sm bg-[#00A9E0] text-[color:var(--on-fill,#fff)] rounded hover:bg-[color:var(--primary-button-hover-bg,#0091C2)] hover:[--on-fill:var(--primary-button-text,#fff)] transition-colors"
+            className="px-4 py-2 text-sm bg-[color:var(--dual-cyan-80-50,#00A9E0)] text-[color:var(--on-fill,#fff)] rounded hover:bg-[color:var(--primary-button-hover-bg,#0091C2)] hover:[--on-fill:var(--primary-button-text,#fff)] transition-colors"
           >
             {task ? 'Update' : 'Add Task'}
           </button>

@@ -22,8 +22,8 @@ import { CURRENT_USER } from './technicianRoster';
 import { openCreatePage, stampOf, str, useCreatedRecords, type CreatedRecord } from './createFormStore';
 
 const STATUS_COLOR: Record<string, string> = {
-  Draft: '#94A3B8', 'Ready to Deploy': 'var(--blue-40,#3D8BD0)', 'In Progress': 'var(--yellow-60,#F59E0B)',
-  Completed: 'var(--green-50,#22C55E)', Cancelled: '#64748B', Expired: 'var(--red-60,#DC2626)',
+  Draft: '#94A3B8', 'Ready to Deploy': 'var(--blue-40,#3D8BD0)', 'In Progress': 'var(--status-progress,var(--yellow-60,#F59E0B))',
+  Completed: 'var(--green-50,#22C55E)', Cancelled: 'var(--pal-neutral-80,#64748B)', Expired: 'var(--red-60,#DC2626)',
 };
 const WINDOW_COLOR: Record<string, string> = {
   'Live now': 'var(--yellow-60,#F59E0B)', Scheduled: 'var(--detail-accent,#3D8BD0)', 'Window closed': 'var(--red-60,#DC2626)', 'No window': '#94A3B8',

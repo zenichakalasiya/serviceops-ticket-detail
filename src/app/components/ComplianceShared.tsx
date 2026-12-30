@@ -6,6 +6,7 @@ import { useComplianceRuleUi } from './complianceRuleUi';
 import type { Attr, FilterRule } from './TicketFilterBar';
 import { Tooltip, TooltipContent, TooltipTrigger } from './ui/tooltip';
 import { HeaderKpiRow } from './HeaderKpiRow';
+import { SeverityCell } from './columnLooks';
 import type { HeaderKpiItem } from './HeaderKpiRow';
 import { SEVERITY_PILL, ruleBenchmarkNames, ruleCode, ruleOsNames } from './complianceData';
 import type { ComplianceRule, Severity } from './complianceData';
@@ -64,11 +65,9 @@ export function optionsOf<T>(rows: T[], get: (r: T) => string | string[], order?
 
 /* ── Cells ───────────────────────────────────────────────────────────────────────────────── */
 
+/* One severity look everywhere (Zeni, 22 Dec 2026): the shield + word in the level colour — was a tinted pill. */
 export function SeverityPill({ severity }: { severity: Severity }) {
-  const t = SEVERITY_PILL[severity];
-  return (
-    <span className="inline-block rounded-sm px-2 py-0.5 text-[12px] font-medium" style={{ backgroundColor: t.bg, color: t.text }}>{severity}</span>
-  );
+  return <SeverityCell label={severity} />;
 }
 
 /** First tag as a chip, the rest behind "+N" with every tag in a dark tooltip. */

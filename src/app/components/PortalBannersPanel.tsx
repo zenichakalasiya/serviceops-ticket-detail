@@ -377,11 +377,11 @@ function Tile({ active, label, sub, onPick, children }: { active: boolean; label
       onClick={onPick}
       aria-pressed={active}
       title={`${label}${sub ? ` — ${sub}` : ''}`}
-      className={`group relative flex min-w-0 flex-col gap-1.5 rounded-lg border-2 bg-white p-1.5 text-left transition-colors ${active ? 'border-[#3D8BD0]' : 'border-[#E5E7EB] hover:border-[#C3CBD6]'}`}
+      className={`group relative flex min-w-0 flex-col gap-1.5 rounded-lg border-2 bg-white p-1.5 text-left transition-colors ${active ? 'border-[#3D8BD0]' : 'border-[color:var(--dual-neutral-30-140,#E5E7EB)] hover:border-[#C3CBD6]'}`}
     >
       {children}
       <span className="min-w-0 px-0.5 pb-0.5">
-        <span className={`block truncate text-[12px] font-medium ${active ? 'text-[#3D8BD0]' : 'text-[#364658]'}`}>{label}</span>
+        <span className={`block truncate text-[12px] font-medium ${active ? 'text-[#3D8BD0]' : 'text-[color:var(--dual-neutral-110-80,#364658)]'}`}>{label}</span>
       </span>
       {active && (
         <span className="absolute right-2.5 top-2.5 flex size-4 items-center justify-center rounded-full bg-[#3D8BD0] text-white"><Check size={10} strokeWidth={3} /></span>
@@ -407,14 +407,14 @@ export function PortalBannersPanel({ activeId, onApply, onDefault }: {
 
   return (
     <div className="flex h-full min-h-0 flex-col">
-      <div className="flex flex-none gap-2.5 border-b border-[#E5E7EB] px-4">
+      <div className="flex flex-none gap-2.5 border-b border-[color:var(--dual-neutral-30-140,#E5E7EB)] px-4">
         {(['horizontal', 'vertical'] as Orientation[]).map((o) => (
           <button
             key={o}
             type="button"
             data-banner-tab={o}
             onClick={() => setTab(o)}
-            className={`-mb-px border-b-2 px-2 py-2.5 text-[13px] transition-colors ${tab === o ? 'border-[#3D8BD0] font-medium text-[#3D8BD0]' : 'border-transparent text-[#6b7280] hover:border-[#CBD5E1] hover:bg-[#F5F7FA]'}`}
+            className={`-mb-px border-b-2 px-2 py-2.5 text-[13px] transition-colors ${tab === o ? 'border-[#3D8BD0] font-medium text-[#3D8BD0]' : 'border-transparent text-[#6b7280] hover:border-[#CBD5E1] hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)]'}`}
           >
             {o === 'horizontal' ? 'Horizontal' : 'Vertical'}
             <span className="ml-1.5 text-[11px] text-[#9AA5B4]">{count(o) + (o === 'horizontal' ? 1 : 0)}</span>
@@ -467,7 +467,7 @@ export function BannerMiniPreview({ id, vertical }: { id: string; vertical: bool
   const BOX_W = 84;
   const scale = BOX_W / W;
   return (
-    <span className="block flex-shrink-0 overflow-hidden rounded border border-[#E5E7EB]" style={{ width: BOX_W, height: Math.round(H * scale) }}>
+    <span className="block flex-shrink-0 overflow-hidden rounded border border-[color:var(--dual-neutral-30-140,#E5E7EB)]" style={{ width: BOX_W, height: Math.round(H * scale) }}>
       <span className="block origin-top-left" style={{ width: W, transform: `scale(${scale})` }}>
         {id === 'scratch' || (!t && vertical)
           ? <BannerScratchThumb orientation={vertical ? 'vertical' : 'horizontal'} />

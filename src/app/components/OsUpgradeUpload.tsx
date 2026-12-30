@@ -1,3 +1,4 @@
+import { StatusPill } from './columnLooks';
 import { useRef, useState } from 'react';
 import type { DragEvent } from 'react';
 import {
@@ -45,12 +46,21 @@ export const UPLOAD_TONE: Record<OsUploadStatus, { fg: string; bg: string; dot: 
   'Not Uploaded': { fg: 'var(--detail-text-secondary,#64748B)', bg: 'var(--detail-segment-active-bg,#F1F5F9)', dot: '#CBD5E1' },
 };
 
+const PILL_TONE: Record<OsUploadStatus, string> = {
+  'Uploaded': 'var(--green-50,#10B981)', 'In Progress': 'var(--status-progress,var(--blue-50,#3D8BD0))', 'Paused': 'var(--orange-50,#F97316)',
+  'Failed': 'var(--red-60,#EF4444)', 'Cancelled': 'var(--pal-neutral-80,#6B7280)', 'Not Uploaded': 'var(--pal-neutral-80,#6B7280)',
+};
+
 export function UploadStatusPill({ status }: { status: OsUploadStatus }) {
   const t = UPLOAD_TONE[status];
   return (
-    <span className="inline-block whitespace-nowrap rounded-sm px-2 py-0.5 text-[12px] font-medium" style={{ color: t.fg, backgroundColor: t.bg }}>
-      {status}
-    </span>
+    <>
+      <span data-tf-hide="" className="inline-block whitespace-nowrap rounded-sm px-2 py-0.5 text-[12px] font-medium" style={{ color: t.fg, backgroundColor: t.bg }}>
+        {status}
+      </span>
+      {/* Theme Final: the approved status pill, tinted tile + dot (Zeni, 28 Dec 2026). */}
+      <span data-tf-only=""><StatusPill label={status} color={PILL_TONE[status]} /></span>
+    </>
   );
 }
 

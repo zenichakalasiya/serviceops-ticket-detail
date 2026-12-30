@@ -398,6 +398,7 @@ export function SupportPortalAddPanel({ onAdd, placed }: Props) {
                     title={added
                       ? `“${e.name}” is already on this page. Remove it from the page to add it again.`
                       : `Drag “${e.name}” onto the page, or press + to add it`}
+                    data-el-added={added ? "" : undefined}
                     className={`group/el flex w-full items-center gap-3 rounded border px-3 py-2.5 text-left transition-all ${
                       added
                         ? 'cursor-not-allowed border-[color:var(--detail-border-soft,#EDF0F4)] bg-[color:var(--detail-surface,#FAFBFC)]'
@@ -428,7 +429,7 @@ export function SupportPortalAddPanel({ onAdd, placed }: Props) {
                         already carries the reason on hover; a second label would be a third way of
                         saying one thing, in the narrowest column of the panel. */}
                     {added && (
-                      <span className="flex size-4 flex-shrink-0 items-center justify-center rounded-full bg-[#22C55E] text-[color:var(--on-fill,#fff)]" aria-label="Already on this page">
+                      <span data-added-tick="" className="flex size-4 flex-shrink-0 items-center justify-center rounded-full bg-[#22C55E] text-[color:var(--on-fill,#fff)]" aria-label="Already on this page">
                         <Check size={11} strokeWidth={3} />
                       </span>
                     )}

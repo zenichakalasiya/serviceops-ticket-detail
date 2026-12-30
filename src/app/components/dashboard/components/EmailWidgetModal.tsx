@@ -17,7 +17,7 @@ import { useRefState } from '../reactivity.js';
 import './EmailWidgetModal.css';
 
 /* ---------------- annotation ---------------- */
-const COLORS = ['#e0483d', '#d98a0b', '#1f9d63', '#3d8bd0', '#8b5cf6', '#364658'];
+const COLORS = ['var(--pal-red-50,#e0483d)', 'var(--dual-yellow-80-70,#d98a0b)', 'var(--pal-green-60,#1f9d63)', 'var(--dual-blue-50-40,#3d8bd0)', 'var(--pal-purple-60,#8b5cf6)', 'var(--dual-neutral-110-80,#364658)'];
 const SHAPES = [
   { id: 'rect', icon: 'shape-rect', label: 'Rectangle' },
   { id: 'ellipse', icon: 'shape-ellipse', label: 'Ellipse' },

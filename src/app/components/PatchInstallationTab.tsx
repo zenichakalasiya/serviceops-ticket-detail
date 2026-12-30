@@ -8,6 +8,7 @@ import { INITIAL_COMPUTERS } from './PatchComputersTab';
 import { OsBadge } from './OsBadge';
 import { DeploymentTopologyView, PACKAGE_DEPLOY_SCENARIOS, REGISTRY_DEPLOY_SCENARIOS } from './DeploymentTopologyView';
 import { EndpointConfigFlow } from './EndpointConfigFlow';
+import { SeverityCell } from './columnLooks';
 
 // Full set of installation-status values the filter can pick from (superset of what's in the data).
 const STATUS_FILTER_OPTIONS = [
@@ -17,8 +18,8 @@ const STATUS_FILTER_OPTIONS = [
 
 // Clean status-badge palette (soft tint bg + strong text + dot) per installation status.
 const STATUS_META: Record<InstallationStatus, { bg: string; text: string; dot: string }> = {
-  'Yet to Receive': { bg: 'var(--detail-segment-active-bg,#F2F4F7)', text: 'var(--detail-text-secondary,#475467)', dot: '#667085' },
-  'In Progress': { bg: 'var(--detail-tag-warning-bg,#FFF8EB)', text: 'var(--detail-tag-warning-text,#B54708)', dot: 'var(--detail-tag-warning-text,#F79009)' },
+  'Yet to Receive': { bg: 'var(--detail-segment-active-bg,#F2F4F7)', text: 'var(--detail-text-secondary,#475467)', dot: 'var(--pal-neutral-80,#667085)' },
+  'In Progress': { bg: 'var(--tf-tile-blue,var(--detail-tag-warning-bg,#FFF8EB))', text: 'var(--tf-ink-blue,var(--detail-tag-warning-text,#B54708))', dot: 'var(--tf-ink-blue,var(--detail-tag-warning-text,#F79009))' },
   'Success': { bg: 'var(--detail-tag-success-bg,#ECFDF3)', text: 'var(--detail-tag-success-text,#067647)', dot: 'var(--detail-tag-success-text,#12B76A)' },
   'Failed': { bg: 'var(--detail-tag-danger-bg,#FEF3F2)', text: 'var(--detail-tag-danger-text,#B42318)', dot: 'var(--detail-tag-danger-text,#F04438)' },
 };
@@ -38,10 +39,10 @@ function StatusPill({ status }: { status: InstallationStatus }) {
   );
 }
 
-const downloadDot = (s: string) => (s === 'Success' ? 'var(--green-50,#22C55E)' : s === 'Failed' ? 'var(--red-60,#EF4444)' : '#64748B');
+const downloadDot = (s: string) => (s === 'Success' ? 'var(--green-50,#22C55E)' : s === 'Failed' ? 'var(--red-60,#EF4444)' : 'var(--pal-neutral-80,#64748B)');
 
 const sevDot = (s?: string) =>
-  s === 'Critical' ? 'var(--red-60,#EF4444)' : s === 'Important' ? 'var(--yellow-60,#F59E0B)' : s === 'Moderate' ? 'var(--yellow-60,#EAB308)' : '#64748B';
+  s === 'Critical' ? 'var(--lvl-4,var(--red-60,#EF4444))' : s === 'Important' ? 'var(--lvl-3,var(--yellow-60,#F59E0B))' : s === 'Moderate' ? 'var(--lvl-2,var(--yellow-60,#EAB308))' : 'var(--pal-neutral-80,#64748B)';
 
 const Dash = () => <span className="text-[12px] text-[color:var(--detail-text-faint,#9ca3af)]">---</span>;
 
@@ -213,17 +214,19 @@ export function PatchInstallationTab({ installations, showTopology = false, pack
                     a tab label marks an active filter hidden behind the other tab. The plain
                     Patch page has no patch options, so it keeps the single flat status list. */}
                 {hasPatchCols && (
-                  <div className="flex border-b border-[color:var(--detail-border-soft,#EEF1F4)]">
+                  <div className="pill-track mx-2 mt-2 flex">
                     <button
                       onClick={() => setFilterTab('status')}
-                      className={`flex-1 flex items-center justify-center gap-1.5 py-2.5 text-[13px] font-medium border-b-2 -mb-px transition-colors ${filterTab === 'status' ? 'border-[color:var(--tab-active-color,#3D8BD0)] text-[color:var(--tab-active-color,#3D8BD0)]' : 'border-transparent text-[color:var(--tab-inactive-color,#64748B)] hover:text-[color:var(--detail-text,#364658)]'}`}
+                      aria-pressed={filterTab === 'status'}
+                      className="flex flex-1 items-center justify-center gap-1.5"
                     >
                       Status
                       {statusFilter.length > 0 && <span className="size-1.5 rounded-full bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)]" />}
                     </button>
                     <button
                       onClick={() => setFilterTab('patch')}
-                      className={`flex-1 flex items-center justify-center gap-1.5 py-2.5 text-[13px] font-medium border-b-2 -mb-px transition-colors ${filterTab === 'patch' ? 'border-[color:var(--tab-active-color,#3D8BD0)] text-[color:var(--tab-active-color,#3D8BD0)]' : 'border-transparent text-[color:var(--tab-inactive-color,#64748B)] hover:text-[color:var(--detail-text,#364658)]'}`}
+                      aria-pressed={filterTab === 'patch'}
+                      className="flex flex-1 items-center justify-center gap-1.5"
                     >
                       {registryMode ? 'Registry Template' : packageMode ? 'Package' : 'Patch'}
                       {patchFilter.length > 0 && <span className="size-1.5 rounded-full bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)]" />}
@@ -376,7 +379,7 @@ export function PatchInstallationTab({ installations, showTopology = false, pack
                   <td className="px-4 py-3 whitespace-nowrap">
                     <span className="inline-flex items-center gap-2">
                       <OsBadge osName={osFor(r.agentId)} dotColor="var(--yellow-60,#EAB308)" size="sm" />
-                      <button className="inline-block rounded bg-[color:var(--detail-pill-bg,#e8f4fd)] px-2 py-0.5 text-[12px] font-semibold text-[color:var(--page-link-color,#3D8BD0)] hover:bg-[color:var(--neutral-lighter,#d0e8f9)] transition-colors">{r.agentId}</button>
+                      <button className="inline-block rounded bg-[color:var(--detail-pill-bg,#e8f4fd)] px-2 py-0.5 text-[12px] font-semibold text-[color:var(--id-pill-text,var(--page-link-color,#3D8BD0))] hover:bg-[color:var(--neutral-lighter,#d0e8f9)] transition-colors tf-idpill">{r.agentId}</button>
                     </span>
                   </td>
                   <td className="px-4 py-3 whitespace-nowrap text-[12px] text-[color:var(--detail-text,#364658)]"><span className="block max-w-[140px] truncate">{r.hostName}</span></td>
@@ -393,10 +396,7 @@ export function PatchInstallationTab({ installations, showTopology = false, pack
                       {/* Severity is patch-only — packages and registry templates have none. */}
                       {!packageMode && !registryMode && (
                         <td className="px-4 py-3 whitespace-nowrap text-[12px]">
-                          <span className="inline-flex items-center gap-1.5 text-[color:var(--detail-text,#364658)]">
-                            <span className="size-2 rounded-full flex-shrink-0" style={{ backgroundColor: sevDot(r.patchSeverity) }} />
-                            {r.patchSeverity}
-                          </span>
+                          <span className="inline-flex">{/* One severity look (SeverityCell), Zeni 22 Dec 2026 */}<SeverityCell label={r.patchSeverity} /></span>
                         </td>
                       )}
                     </>
@@ -449,7 +449,7 @@ export function PatchInstallationTab({ installations, showTopology = false, pack
                 <OsBadge osName={osFor(r.agentId)} dotColor="var(--yellow-60,#EAB308)" size="lg" />
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center gap-2">
-                    <span className="inline-block whitespace-nowrap rounded bg-[color:var(--detail-pill-bg,#e8f4fd)] px-1.5 py-0.5 text-[11px] font-semibold text-[color:var(--detail-accent,#3D8BD0)]">{r.agentId}</span>
+                    <span className="tf-idpill inline-block whitespace-nowrap rounded bg-[color:var(--detail-pill-bg,#e8f4fd)] px-1.5 py-0.5 text-[11px] font-semibold text-[color:var(--id-pill-text,var(--detail-accent,#3D8BD0))]">{r.agentId}</span>
                   </div>
                   <button className="block mt-1 max-w-full truncate text-left text-[13px] font-semibold text-[color:var(--page-text-color,#1E293B)] decoration-dotted underline-offset-[3px] hover:underline" title={r.hostName}>{r.hostName}</button>
                 </div>
@@ -473,7 +473,7 @@ export function PatchInstallationTab({ installations, showTopology = false, pack
               ))}
 
               {/* Details */}
-              <div className="mt-3 pt-3 border-t border-[color:var(--detail-border-soft,#F0F2F5)] grid grid-cols-2 gap-x-3 gap-y-2">
+              <div data-rec-grid="" className="mt-3 pt-3 border-t border-[color:var(--detail-border-soft,#F0F2F5)] grid grid-cols-2 gap-x-3 gap-y-2">
                 <div className="min-w-0"><div className="text-[11px] text-[color:var(--detail-text-faint,#9CA3AF)]">IP Address</div><div className="text-[12px] text-[color:var(--detail-text,#364658)] truncate">{r.ipAddress}</div></div>
                 {!registryMode && <div className="min-w-0"><div className="text-[11px] text-[color:var(--detail-text-faint,#9CA3AF)]">Configuration Type</div><div className="text-[12px] text-[color:var(--detail-text,#364658)] truncate">{r.configType}</div></div>}
                 <div className="min-w-0"><div className="text-[11px] text-[color:var(--detail-text-faint,#9CA3AF)]">Deployment Date</div><div className="text-[12px] truncate" style={{ color: r.deploymentDate === '---' ? 'var(--detail-text-faint,#9ca3af)' : 'var(--detail-text,#364658)' }}>{r.deploymentDate}</div></div>

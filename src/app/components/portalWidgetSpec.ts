@@ -933,7 +933,7 @@ export const WIDGET_SPECS: WidgetSpec[] = [
       /* the swatch must state the colour the card would actually paint. Without a bg default the
          ColorField fell back to its own #3D8BD0 while fillCss fell back to white, so the control
          showed blue on a white card and the first click appeared to change nothing. */
-      fill: 'none', bg: '#FFFFFF', borderWidth: 0, borderColor: '#E5E7EB', radius: 8,
+      fill: 'none', bg: '#FFFFFF', borderWidth: 0, borderColor: 'var(--dual-neutral-30-140,#E5E7EB)', radius: 8,
     },
   })),
 
@@ -1067,7 +1067,7 @@ export const WIDGET_SPECS: WidgetSpec[] = [
     }],
     defaults: {
       label: 'Open requests', source: 'My requests', statuses: [], layout: 'left',
-      numberSize: 180, numberColor: '#364658', labelColor: '#7B8FA5',
+      numberSize: 180, numberColor: 'var(--dual-neutral-110-80,#364658)', labelColor: '#7B8FA5',
     },
   },
 
@@ -1094,7 +1094,7 @@ export const WIDGET_SPECS: WidgetSpec[] = [
     packs: ['P2'], roles: ['body'],
     defaults: {
       html: 'Double-click to edit this text.', textAlign: 'left', textCols: '1',
-      font: 'Inherit from theme', weight: 'Normal', size: 15, color: '#364658',
+      font: 'Inherit from theme', weight: 'Normal', size: 15, color: 'var(--dual-neutral-110-80,#364658)',
       lineHeight: 160, letterSpacing: 0,
     },
   },
@@ -1244,7 +1244,7 @@ export const WIDGET_SPECS: WidgetSpec[] = [
     packs: ['P2'], roles: ['meta'],
     defaults: {
       src: '', alt: '', caption: '', link: '', newTab: true, template: 'top',
-      borderWidth: 0, borderColor: '#E5E7EB', radius: 8,
+      borderWidth: 0, borderColor: 'var(--dual-neutral-30-140,#E5E7EB)', radius: 8,
     },
   },
 ];

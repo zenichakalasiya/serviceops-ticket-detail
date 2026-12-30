@@ -25,7 +25,7 @@ const parsePublished = (s: string): Date | null => {
   return Number.isNaN(d.getTime()) ? null : d;
 };
 
-const SEV_COLOR: Record<string, string> = { Critical: 'var(--red-60,#DC2626)', High: 'var(--red-60,#EF4444)', Medium: 'var(--yellow-60,#F59E0B)', Low: 'var(--green-50,#22C55E)' };
+const SEV_COLOR: Record<string, string> = { Critical: 'var(--lvl-4,var(--red-60,#DC2626))', High: 'var(--lvl-3,var(--red-60,#EF4444))', Medium: 'var(--lvl-2,var(--yellow-60,#F59E0B))', Low: 'var(--lvl-1,var(--green-50,#22C55E))' };
 const STATUS_COLOR: Record<string, string> = { Analyzed: 'var(--green-50,#22C55E)', Modified: 'var(--blue-40,#3D8BD0)', 'Awaiting Analysis': 'var(--yellow-60,#F59E0B)' };
 
 const CVES: { rows: Ticket[]; byId: Map<string, DetectedCve> } = (() => {
@@ -142,7 +142,7 @@ const buildDashboard = (rows: Ticket[]): DashConfig => {
   const bandRows = ['Critical (9.0+)', 'High (7.0–8.9)', 'Medium (4.0–6.9)', 'Low (0.1–3.9)']
     .map((label) => ({
       label, value: by((t) => (t as any).x_cvssBand === label),
-      color: label.startsWith('Critical') ? 'var(--red-60,#DC2626)' : label.startsWith('High') ? 'var(--red-60,#EF4444)' : label.startsWith('Medium') ? 'var(--yellow-60,#F59E0B)' : 'var(--green-50,#22C55E)',
+      color: label.startsWith('Critical') ? 'var(--lvl-4,var(--red-60,#DC2626))' : label.startsWith('High') ? 'var(--lvl-3,var(--red-60,#EF4444))' : label.startsWith('Medium') ? 'var(--lvl-2,var(--yellow-60,#F59E0B))' : 'var(--lvl-1,var(--green-50,#22C55E))',
       filter: [{ field: 'x_cvssBand', condition: 'is' as const, values: [label] }],
     }))
     .filter((r) => r.value > 0);

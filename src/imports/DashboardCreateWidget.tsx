@@ -383,7 +383,7 @@ function SidebarAcionSmallNormal7() {
 function Color() {
   return (
     <div className="absolute inset-0 mask-alpha mask-intersect mask-no-clip mask-no-repeat mask-position-[1.666px_1.666px] mask-size-[16.666px_16.666px]" data-name="🎨 Color" style={{ maskImage: `url('${imgColor}')` }}>
-      <div className="absolute bg-[#364658] inset-0" data-name="Base" />
+      <div className="absolute bg-[color:var(--dual-neutral-110-80,#364658)] inset-0" data-name="Base" />
     </div>
   );
 }
@@ -627,7 +627,7 @@ function MotadataLogo() {
           <path d={svgPaths.p2e79a972} fill="url(#paint6_linear_1_3107)" id="Ellipse 2" />
           <g id="Final">
             <path d={svgPaths.p3d83bd80} fill="var(--fill-0, #0F4F81)" id="Path 13" />
-            <path d={svgPaths.pa18dc00} fill="var(--fill-0, #31BADA)" id="Path 14" />
+            <path d={svgPaths.pa18dc00} fill="var(--fill-0, var(--pal-cyan-50,#31BADA))" id="Path 14" />
             <path d={svgPaths.p69ff70} fill="var(--fill-0, #5FBD6C)" id="Path 15" />
           </g>
           <g id="Final-2">
@@ -648,7 +648,7 @@ function MotadataLogo() {
             <stop offset="0.35" stopColor="#1885C6" />
             <stop offset="0.56" stopColor="#1F92CB" />
             <stop offset="0.79" stopColor="#29A9D4" />
-            <stop offset="0.92" stopColor="#31BADA" />
+            <stop offset="0.92" stopColor="var(--pal-cyan-50,#31BADA)" />
           </linearGradient>
           <linearGradient gradientUnits="userSpaceOnUse" id="paint1_linear_1_3107" x1="34.8391" x2="88.3674" y1="25.0435" y2="26.3329">
             <stop stopColor="#10122A" />
@@ -657,7 +657,7 @@ function MotadataLogo() {
             <stop offset="0.35" stopColor="#1680C4" />
             <stop offset="0.46" stopColor="#1C8DC9" />
             <stop offset="0.65" stopColor="#2CB0D6" />
-            <stop offset="0.7" stopColor="#31BADA" />
+            <stop offset="0.7" stopColor="var(--pal-cyan-50,#31BADA)" />
             <stop offset="0.84" stopColor="#43BBAA" />
             <stop offset="1" stopColor="#59BC6E" />
           </linearGradient>
@@ -668,7 +668,7 @@ function MotadataLogo() {
             <stop offset="0.35" stopColor="#1680C4" />
             <stop offset="0.46" stopColor="#1C8DC9" />
             <stop offset="0.65" stopColor="#2CB0D6" />
-            <stop offset="0.7" stopColor="#31BADA" />
+            <stop offset="0.7" stopColor="var(--pal-cyan-50,#31BADA)" />
             <stop offset="0.84" stopColor="#43BBAA" />
             <stop offset="1" stopColor="#59BC6E" />
           </linearGradient>
@@ -679,7 +679,7 @@ function MotadataLogo() {
             <stop offset="0.35" stopColor="#1680C4" />
             <stop offset="0.46" stopColor="#1C8DC9" />
             <stop offset="0.65" stopColor="#2CB0D6" />
-            <stop offset="0.7" stopColor="#31BADA" />
+            <stop offset="0.7" stopColor="var(--pal-cyan-50,#31BADA)" />
             <stop offset="0.84" stopColor="#43BBAA" />
             <stop offset="1" stopColor="#59BC6E" />
           </linearGradient>
@@ -690,7 +690,7 @@ function MotadataLogo() {
             <stop offset="0.35" stopColor="#1680C4" />
             <stop offset="0.46" stopColor="#1C8DC9" />
             <stop offset="0.65" stopColor="#2CB0D6" />
-            <stop offset="0.7" stopColor="#31BADA" />
+            <stop offset="0.7" stopColor="var(--pal-cyan-50,#31BADA)" />
             <stop offset="0.84" stopColor="#43BBAA" />
             <stop offset="1" stopColor="#59BC6E" />
           </linearGradient>
@@ -701,7 +701,7 @@ function MotadataLogo() {
             <stop offset="0.83" stopColor="#1B8AC8" />
             <stop offset="0.88" stopColor="#2197CD" />
             <stop offset="0.92" stopColor="#29AAD4" />
-            <stop offset="0.95" stopColor="#31BADA" />
+            <stop offset="0.95" stopColor="var(--pal-cyan-50,#31BADA)" />
           </linearGradient>
           <linearGradient gradientUnits="userSpaceOnUse" id="paint6_linear_1_3107" x1="-16.1904" x2="105.383" y1="14.6839" y2="32.3007">
             <stop stopColor="#10122A" />
@@ -712,7 +712,7 @@ function MotadataLogo() {
             <stop offset="0.64" stopColor="#1885C6" />
             <stop offset="0.75" stopColor="#1F92CB" />
             <stop offset="0.86" stopColor="#29A9D4" />
-            <stop offset="0.92" stopColor="#31BADA" />
+            <stop offset="0.92" stopColor="var(--pal-cyan-50,#31BADA)" />
           </linearGradient>
         </defs>
       </svg>
@@ -953,7 +953,7 @@ function Frame72() {
 function Group66() {
   return (
     <div className="grid-cols-[max-content] grid-rows-[max-content] inline-grid leading-[0] place-items-start relative shrink-0">
-      <p className="col-1 font-['Poppins:Regular',sans-serif] leading-[20px] ml-0 mt-0 not-italic relative row-1 text-[#364658] text-[12px]">All Open Requests</p>
+      <p className="col-1 font-['Poppins:Regular',sans-serif] leading-[20px] ml-0 mt-0 not-italic relative row-1 text-[color:var(--dual-neutral-110-80,#364658)] text-[12px]">All Open Requests</p>
     </div>
   );
 }
@@ -990,7 +990,7 @@ function DropdownHover() {
 function Frame70() {
   return (
     <div className="content-stretch flex gap-[8px] items-center relative shrink-0">
-      <p className="font-['Poppins:Medium',sans-serif] leading-[normal] not-italic relative shrink-0 text-[#364658] text-[16px] text-justify">Requests</p>
+      <p className="font-['Poppins:Medium',sans-serif] leading-[normal] not-italic relative shrink-0 text-[color:var(--dual-neutral-110-80,#364658)] text-[16px] text-justify">Requests</p>
       <DropdownHover />
     </div>
   );
@@ -1730,7 +1730,7 @@ function Group21() {
 function Frame26() {
   return (
     <div className="col-1 content-stretch flex gap-[4px] items-center ml-0 mt-0 relative row-1">
-      <p className="font-['Poppins:SemiBold',sans-serif] leading-[normal] not-italic relative shrink-0 text-[#364658] text-[12px]">ID</p>
+      <p className="font-['Poppins:SemiBold',sans-serif] leading-[normal] not-italic relative shrink-0 text-[color:var(--dual-neutral-110-80,#364658)] text-[12px]">ID</p>
       <div className="h-[8px] relative shrink-0 w-[10.126px]" data-name="Vector">
         <svg className="block size-full" fill="none" preserveAspectRatio="none" viewBox="0 0 32 32">
           <path d={svgPaths.p35b74300} fill="var(--fill-0, #364658)" id="Vector" opacity="0" />
@@ -2107,7 +2107,7 @@ function Group20() {
 function Frame27() {
   return (
     <div className="col-1 content-stretch flex gap-[4px] items-center ml-0 mt-0 relative row-1">
-      <p className="font-['Poppins:SemiBold',sans-serif] leading-[normal] not-italic relative shrink-0 text-[#364658] text-[12px]">Subject</p>
+      <p className="font-['Poppins:SemiBold',sans-serif] leading-[normal] not-italic relative shrink-0 text-[color:var(--dual-neutral-110-80,#364658)] text-[12px]">Subject</p>
       <div className="h-[8px] relative shrink-0 w-[10.126px]" data-name="Vector">
         <svg className="block size-full" fill="none" preserveAspectRatio="none" viewBox="0 0 10.1259 8">
           <path d={svgPaths.p33558000} fill="var(--fill-0, #364658)" id="Vector" />
@@ -2158,7 +2158,7 @@ function Group29() {
 function Frame28() {
   return (
     <div className="col-1 content-stretch flex gap-[4px] items-center ml-0 mt-0 relative row-1">
-      <p className="font-['Poppins:SemiBold',sans-serif] leading-[normal] not-italic relative shrink-0 text-[#364658] text-[12px]">Requester</p>
+      <p className="font-['Poppins:SemiBold',sans-serif] leading-[normal] not-italic relative shrink-0 text-[color:var(--dual-neutral-110-80,#364658)] text-[12px]">Requester</p>
       <div className="h-[8px] relative shrink-0 w-[10.126px]" data-name="Vector">
         <svg className="block size-full" fill="none" preserveAspectRatio="none" viewBox="0 0 32 32">
           <path d={svgPaths.p35b74300} fill="var(--fill-0, #364658)" id="Vector" opacity="0" />
@@ -2172,7 +2172,7 @@ function Group22() {
   return (
     <div className="grid-cols-[max-content] grid-rows-[max-content] inline-grid place-items-start relative shrink-0">
       <Frame28 />
-      <div className="col-1 font-['Poppins:Regular',sans-serif] leading-[41px] ml-0 mt-[24px] not-italic relative row-1 text-[#364658] text-[12px] whitespace-nowrap">
+      <div className="col-1 font-['Poppins:Regular',sans-serif] leading-[41px] ml-0 mt-[24px] not-italic relative row-1 text-[color:var(--dual-neutral-110-80,#364658)] text-[12px] whitespace-nowrap">
         <p className="mb-0">Manuel</p>
         <p className="mb-0">Manuel</p>
         <p className="mb-0">Prashant Pawshe</p>
@@ -2201,7 +2201,7 @@ function Group22() {
 function Frame29() {
   return (
     <div className="col-1 content-stretch flex gap-[4px] items-center ml-0 mt-0 relative row-1">
-      <p className="font-['Poppins:SemiBold',sans-serif] leading-[normal] not-italic relative shrink-0 text-[#364658] text-[12px]">Due By Status</p>
+      <p className="font-['Poppins:SemiBold',sans-serif] leading-[normal] not-italic relative shrink-0 text-[color:var(--dual-neutral-110-80,#364658)] text-[12px]">Due By Status</p>
       <div className="h-[8px] relative shrink-0 w-[10.126px]" data-name="Vector">
         <svg className="block size-full" fill="none" preserveAspectRatio="none" viewBox="0 0 32 32">
           <path d={svgPaths.p35b74300} fill="var(--fill-0, #364658)" id="Vector" opacity="0" />
@@ -2240,7 +2240,7 @@ function Frame82() {
   return (
     <div className="content-stretch flex gap-[8px] items-center relative shrink-0">
       <HourglassStartLight />
-      <p className="font-['Poppins:Medium',sans-serif] leading-[normal] not-italic relative shrink-0 text-[#364658] text-[12px] text-center">{`3h 5m `}</p>
+      <p className="font-['Poppins:Medium',sans-serif] leading-[normal] not-italic relative shrink-0 text-[color:var(--dual-neutral-110-80,#364658)] text-[12px] text-center">{`3h 5m `}</p>
     </div>
   );
 }
@@ -2266,7 +2266,7 @@ function Frame83() {
   return (
     <div className="content-stretch flex gap-[8px] items-center relative shrink-0">
       <HourglassStartLight1 />
-      <p className="font-['Poppins:Medium',sans-serif] leading-[normal] not-italic relative shrink-0 text-[#364658] text-[12px] text-center">{`14h 8m `}</p>
+      <p className="font-['Poppins:Medium',sans-serif] leading-[normal] not-italic relative shrink-0 text-[color:var(--dual-neutral-110-80,#364658)] text-[12px] text-center">{`14h 8m `}</p>
     </div>
   );
 }
@@ -2292,7 +2292,7 @@ function Frame84() {
   return (
     <div className="content-stretch flex gap-[8px] items-center relative shrink-0">
       <HourglassStartLight2 />
-      <p className="font-['Poppins:Medium',sans-serif] leading-[normal] not-italic relative shrink-0 text-[#364658] text-[12px] text-center">{`12h 15m `}</p>
+      <p className="font-['Poppins:Medium',sans-serif] leading-[normal] not-italic relative shrink-0 text-[color:var(--dual-neutral-110-80,#364658)] text-[12px] text-center">{`12h 15m `}</p>
     </div>
   );
 }
@@ -2352,7 +2352,7 @@ function Frame86() {
           <HourglassStartLight4 />
         </div>
       </div>
-      <p className="font-['Poppins:Medium',sans-serif] leading-[normal] not-italic relative shrink-0 text-[#a5bad0] text-[12px] text-center">{`14h 15m `}</p>
+      <p className="font-['Poppins:Medium',sans-serif] leading-[normal] not-italic relative shrink-0 text-[color:var(--dual-indigo-60-40,#a5bad0)] text-[12px] text-center">{`14h 15m `}</p>
     </div>
   );
 }
@@ -2412,7 +2412,7 @@ function Frame88() {
           <HourglassStartLight6 />
         </div>
       </div>
-      <p className="font-['Poppins:Medium',sans-serif] leading-[normal] not-italic relative shrink-0 text-[#a5bad0] text-[12px] text-center">{`12h 15m `}</p>
+      <p className="font-['Poppins:Medium',sans-serif] leading-[normal] not-italic relative shrink-0 text-[color:var(--dual-indigo-60-40,#a5bad0)] text-[12px] text-center">{`12h 15m `}</p>
     </div>
   );
 }
@@ -2442,7 +2442,7 @@ function Frame89() {
           <HourglassStartLight7 />
         </div>
       </div>
-      <p className="font-['Poppins:Medium',sans-serif] leading-[normal] not-italic relative shrink-0 text-[#a5bad0] text-[12px] text-center">{`16h 15m `}</p>
+      <p className="font-['Poppins:Medium',sans-serif] leading-[normal] not-italic relative shrink-0 text-[color:var(--dual-indigo-60-40,#a5bad0)] text-[12px] text-center">{`16h 15m `}</p>
     </div>
   );
 }
@@ -2502,7 +2502,7 @@ function Frame91() {
           <HourglassStartLight9 />
         </div>
       </div>
-      <p className="font-['Poppins:Medium',sans-serif] leading-[normal] not-italic relative shrink-0 text-[#a5bad0] text-[12px] text-center">{`16h 15m `}</p>
+      <p className="font-['Poppins:Medium',sans-serif] leading-[normal] not-italic relative shrink-0 text-[color:var(--dual-indigo-60-40,#a5bad0)] text-[12px] text-center">{`16h 15m `}</p>
     </div>
   );
 }
@@ -2532,7 +2532,7 @@ function Frame92() {
           <HourglassStartLight10 />
         </div>
       </div>
-      <p className="font-['Poppins:Medium',sans-serif] leading-[normal] not-italic relative shrink-0 text-[#364658] text-[12px] text-center">{`14h 5m `}</p>
+      <p className="font-['Poppins:Medium',sans-serif] leading-[normal] not-italic relative shrink-0 text-[color:var(--dual-neutral-110-80,#364658)] text-[12px] text-center">{`14h 5m `}</p>
     </div>
   );
 }
@@ -2562,7 +2562,7 @@ function Frame93() {
           <HourglassStartLight11 />
         </div>
       </div>
-      <p className="font-['Poppins:Medium',sans-serif] leading-[normal] not-italic relative shrink-0 text-[#364658] text-[12px] text-center">{`22h 5m `}</p>
+      <p className="font-['Poppins:Medium',sans-serif] leading-[normal] not-italic relative shrink-0 text-[color:var(--dual-neutral-110-80,#364658)] text-[12px] text-center">{`22h 5m `}</p>
     </div>
   );
 }
@@ -2592,7 +2592,7 @@ function Frame94() {
           <HourglassStartLight12 />
         </div>
       </div>
-      <p className="font-['Poppins:Medium',sans-serif] leading-[normal] not-italic relative shrink-0 text-[#364658] text-[12px] text-center">{`2d 13h 5m `}</p>
+      <p className="font-['Poppins:Medium',sans-serif] leading-[normal] not-italic relative shrink-0 text-[color:var(--dual-neutral-110-80,#364658)] text-[12px] text-center">{`2d 13h 5m `}</p>
     </div>
   );
 }
@@ -2622,7 +2622,7 @@ function Frame95() {
           <HourglassStartLight13 />
         </div>
       </div>
-      <p className="font-['Poppins:Medium',sans-serif] leading-[normal] not-italic relative shrink-0 text-[#364658] text-[12px] text-center">{`1d 3h 5m `}</p>
+      <p className="font-['Poppins:Medium',sans-serif] leading-[normal] not-italic relative shrink-0 text-[color:var(--dual-neutral-110-80,#364658)] text-[12px] text-center">{`1d 3h 5m `}</p>
     </div>
   );
 }
@@ -2682,7 +2682,7 @@ function Frame97() {
           <HourglassStartLight15 />
         </div>
       </div>
-      <p className="font-['Poppins:Medium',sans-serif] leading-[normal] not-italic relative shrink-0 text-[#a5bad0] text-[12px] text-center">{`16h 15m `}</p>
+      <p className="font-['Poppins:Medium',sans-serif] leading-[normal] not-italic relative shrink-0 text-[color:var(--dual-indigo-60-40,#a5bad0)] text-[12px] text-center">{`16h 15m `}</p>
     </div>
   );
 }
@@ -2712,7 +2712,7 @@ function Frame98() {
           <HourglassStartLight16 />
         </div>
       </div>
-      <p className="font-['Poppins:Medium',sans-serif] leading-[normal] not-italic relative shrink-0 text-[#364658] text-[12px] text-center">{`14h 5m `}</p>
+      <p className="font-['Poppins:Medium',sans-serif] leading-[normal] not-italic relative shrink-0 text-[color:var(--dual-neutral-110-80,#364658)] text-[12px] text-center">{`14h 5m `}</p>
     </div>
   );
 }
@@ -2742,7 +2742,7 @@ function Frame99() {
           <HourglassStartLight17 />
         </div>
       </div>
-      <p className="font-['Poppins:Medium',sans-serif] leading-[normal] not-italic relative shrink-0 text-[#364658] text-[12px] text-center">{`22h 5m `}</p>
+      <p className="font-['Poppins:Medium',sans-serif] leading-[normal] not-italic relative shrink-0 text-[color:var(--dual-neutral-110-80,#364658)] text-[12px] text-center">{`22h 5m `}</p>
     </div>
   );
 }
@@ -2772,7 +2772,7 @@ function Frame100() {
           <HourglassStartLight18 />
         </div>
       </div>
-      <p className="font-['Poppins:Medium',sans-serif] leading-[normal] not-italic relative shrink-0 text-[#364658] text-[12px] text-center">{`2d 13h 5m `}</p>
+      <p className="font-['Poppins:Medium',sans-serif] leading-[normal] not-italic relative shrink-0 text-[color:var(--dual-neutral-110-80,#364658)] text-[12px] text-center">{`2d 13h 5m `}</p>
     </div>
   );
 }
@@ -2802,7 +2802,7 @@ function Frame101() {
           <HourglassStartLight19 />
         </div>
       </div>
-      <p className="font-['Poppins:Medium',sans-serif] leading-[normal] not-italic relative shrink-0 text-[#364658] text-[12px] text-center">{`1d 3h 5m `}</p>
+      <p className="font-['Poppins:Medium',sans-serif] leading-[normal] not-italic relative shrink-0 text-[color:var(--dual-neutral-110-80,#364658)] text-[12px] text-center">{`1d 3h 5m `}</p>
     </div>
   );
 }
@@ -2846,7 +2846,7 @@ function Group23() {
 function Frame30() {
   return (
     <div className="col-1 content-stretch flex gap-[4px] items-center ml-0 mt-0 relative row-1">
-      <p className="font-['Poppins:SemiBold',sans-serif] leading-[normal] not-italic relative shrink-0 text-[#364658] text-[12px]">Due By</p>
+      <p className="font-['Poppins:SemiBold',sans-serif] leading-[normal] not-italic relative shrink-0 text-[color:var(--dual-neutral-110-80,#364658)] text-[12px]">Due By</p>
       <div className="h-[8px] relative shrink-0 w-[10.126px]" data-name="Vector">
         <svg className="block size-full" fill="none" preserveAspectRatio="none" viewBox="0 0 32 32">
           <path d={svgPaths.p35b74300} fill="var(--fill-0, #364658)" id="Vector" opacity="0" />
@@ -2860,7 +2860,7 @@ function Group28() {
   return (
     <div className="grid-cols-[max-content] grid-rows-[max-content] inline-grid place-items-start relative shrink-0">
       <Frame30 />
-      <div className="col-1 font-['Poppins:Regular',sans-serif] leading-[41px] ml-0 mt-[24px] not-italic relative row-1 text-[#364658] text-[12px] whitespace-nowrap">
+      <div className="col-1 font-['Poppins:Regular',sans-serif] leading-[41px] ml-0 mt-[24px] not-italic relative row-1 text-[color:var(--dual-neutral-110-80,#364658)] text-[12px] whitespace-nowrap">
         <p className="mb-0">Wed, 22/12/2022 03:36 PM</p>
         <p className="mb-0">Tue, 22/12/2022 04:16 PM</p>
         <p className="mb-0">Tue, 22/12/2022 04:12 PM</p>
@@ -2901,7 +2901,7 @@ function Frame32() {
 function Frame31() {
   return (
     <div className="col-1 content-stretch flex gap-[4px] items-center ml-0 mt-0 relative row-1">
-      <p className="font-['Poppins:SemiBold',sans-serif] leading-[normal] not-italic relative shrink-0 text-[#364658] text-[12px]">Created Date</p>
+      <p className="font-['Poppins:SemiBold',sans-serif] leading-[normal] not-italic relative shrink-0 text-[color:var(--dual-neutral-110-80,#364658)] text-[12px]">Created Date</p>
       <Frame32 />
     </div>
   );
@@ -2911,7 +2911,7 @@ function Group27() {
   return (
     <div className="grid-cols-[max-content] grid-rows-[max-content] inline-grid place-items-start relative shrink-0">
       <Frame31 />
-      <div className="col-1 font-['Poppins:Regular',sans-serif] leading-[41px] ml-0 mt-[24px] not-italic relative row-1 text-[#364658] text-[12px] whitespace-nowrap">
+      <div className="col-1 font-['Poppins:Regular',sans-serif] leading-[41px] ml-0 mt-[24px] not-italic relative row-1 text-[color:var(--dual-neutral-110-80,#364658)] text-[12px] whitespace-nowrap">
         <p className="mb-0">Wed, 20/12/2022 03:36 PM</p>
         <p className="mb-0">Tue, 20/12/2022 04:16 PM</p>
         <p className="mb-0">Tue, 20/12/2022 04:12 PM</p>
@@ -2940,7 +2940,7 @@ function Group27() {
 function Frame33() {
   return (
     <div className="col-1 content-stretch flex gap-[4px] items-center ml-[6px] mt-0 relative row-1">
-      <p className="font-['Poppins:SemiBold',sans-serif] leading-[normal] not-italic relative shrink-0 text-[#364658] text-[12px]">Assigned to</p>
+      <p className="font-['Poppins:SemiBold',sans-serif] leading-[normal] not-italic relative shrink-0 text-[color:var(--dual-neutral-110-80,#364658)] text-[12px]">Assigned to</p>
       <div className="h-[8px] relative shrink-0 w-[10.126px]" data-name="Vector">
         <svg className="block size-full" fill="none" preserveAspectRatio="none" viewBox="0 0 32 32">
           <path d={svgPaths.p35b74300} fill="var(--fill-0, #364658)" id="Vector" opacity="0" />
@@ -2974,7 +2974,7 @@ function ChevronDown1() {
 function Frame148() {
   return (
     <div className="content-stretch flex gap-[4px] items-center relative shrink-0">
-      <p className="font-['Poppins:Regular',sans-serif] leading-[1.5] not-italic relative shrink-0 text-[#364658] text-[12px] text-center">Arnav Desai</p>
+      <p className="font-['Poppins:Regular',sans-serif] leading-[1.5] not-italic relative shrink-0 text-[color:var(--dual-neutral-110-80,#364658)] text-[12px] text-center">Arnav Desai</p>
       <ChevronDown1 />
     </div>
   );
@@ -3018,7 +3018,7 @@ function ChevronDown2() {
 function Frame149() {
   return (
     <div className="content-stretch flex gap-[4px] items-center relative shrink-0">
-      <p className="font-['Poppins:Regular',sans-serif] leading-[1.5] not-italic relative shrink-0 text-[#364658] text-[12px] text-center">Keertan Zala</p>
+      <p className="font-['Poppins:Regular',sans-serif] leading-[1.5] not-italic relative shrink-0 text-[color:var(--dual-neutral-110-80,#364658)] text-[12px] text-center">Keertan Zala</p>
       <ChevronDown2 />
     </div>
   );
@@ -3062,7 +3062,7 @@ function ChevronDown3() {
 function Frame147() {
   return (
     <div className="content-stretch flex gap-[4px] items-center relative shrink-0">
-      <p className="font-['Poppins:Regular',sans-serif] leading-[1.5] not-italic relative shrink-0 text-[#364658] text-[12px] text-center">Shrenik Dalal</p>
+      <p className="font-['Poppins:Regular',sans-serif] leading-[1.5] not-italic relative shrink-0 text-[color:var(--dual-neutral-110-80,#364658)] text-[12px] text-center">Shrenik Dalal</p>
       <ChevronDown3 />
     </div>
   );
@@ -3106,7 +3106,7 @@ function ChevronDown4() {
 function Frame150() {
   return (
     <div className="content-stretch flex gap-[4px] items-center relative shrink-0">
-      <p className="font-['Poppins:Regular',sans-serif] leading-[1.5] not-italic relative shrink-0 text-[#364658] text-[12px] text-center">Kishan Patel</p>
+      <p className="font-['Poppins:Regular',sans-serif] leading-[1.5] not-italic relative shrink-0 text-[color:var(--dual-neutral-110-80,#364658)] text-[12px] text-center">Kishan Patel</p>
       <ChevronDown4 />
     </div>
   );
@@ -3150,7 +3150,7 @@ function ChevronDown5() {
 function Frame151() {
   return (
     <div className="content-stretch flex gap-[4px] items-center relative shrink-0">
-      <p className="font-['Poppins:Regular',sans-serif] leading-[1.5] not-italic relative shrink-0 text-[#364658] text-[12px] text-center">Arnav Desai</p>
+      <p className="font-['Poppins:Regular',sans-serif] leading-[1.5] not-italic relative shrink-0 text-[color:var(--dual-neutral-110-80,#364658)] text-[12px] text-center">Arnav Desai</p>
       <ChevronDown5 />
     </div>
   );
@@ -3194,7 +3194,7 @@ function ChevronDown6() {
 function Frame152() {
   return (
     <div className="content-stretch flex gap-[4px] items-center relative shrink-0">
-      <p className="font-['Poppins:Regular',sans-serif] leading-[1.5] not-italic relative shrink-0 text-[#364658] text-[12px] text-center">Keertan Zala</p>
+      <p className="font-['Poppins:Regular',sans-serif] leading-[1.5] not-italic relative shrink-0 text-[color:var(--dual-neutral-110-80,#364658)] text-[12px] text-center">Keertan Zala</p>
       <ChevronDown6 />
     </div>
   );
@@ -3238,7 +3238,7 @@ function ChevronDown7() {
 function Frame153() {
   return (
     <div className="content-stretch flex gap-[4px] items-center relative shrink-0">
-      <p className="font-['Poppins:Regular',sans-serif] leading-[1.5] not-italic relative shrink-0 text-[#364658] text-[12px] text-center">Ronak Patel</p>
+      <p className="font-['Poppins:Regular',sans-serif] leading-[1.5] not-italic relative shrink-0 text-[color:var(--dual-neutral-110-80,#364658)] text-[12px] text-center">Ronak Patel</p>
       <ChevronDown7 />
     </div>
   );
@@ -3282,7 +3282,7 @@ function ChevronDown8() {
 function Frame154() {
   return (
     <div className="content-stretch flex gap-[4px] items-center relative shrink-0">
-      <p className="font-['Poppins:Regular',sans-serif] leading-[1.5] not-italic relative shrink-0 text-[#364658] text-[12px] text-center">Arnav Desai</p>
+      <p className="font-['Poppins:Regular',sans-serif] leading-[1.5] not-italic relative shrink-0 text-[color:var(--dual-neutral-110-80,#364658)] text-[12px] text-center">Arnav Desai</p>
       <ChevronDown8 />
     </div>
   );
@@ -3326,7 +3326,7 @@ function ChevronDown9() {
 function Frame155() {
   return (
     <div className="content-stretch flex gap-[4px] items-center relative shrink-0">
-      <p className="font-['Poppins:Regular',sans-serif] leading-[1.5] not-italic relative shrink-0 text-[#364658] text-[12px] text-center">Kishan Patel</p>
+      <p className="font-['Poppins:Regular',sans-serif] leading-[1.5] not-italic relative shrink-0 text-[color:var(--dual-neutral-110-80,#364658)] text-[12px] text-center">Kishan Patel</p>
       <ChevronDown9 />
     </div>
   );
@@ -3370,7 +3370,7 @@ function ChevronDown10() {
 function Frame156() {
   return (
     <div className="content-stretch flex gap-[4px] items-center relative shrink-0">
-      <p className="font-['Poppins:Regular',sans-serif] leading-[1.5] not-italic relative shrink-0 text-[#364658] text-[12px] text-center">Pratik Patel</p>
+      <p className="font-['Poppins:Regular',sans-serif] leading-[1.5] not-italic relative shrink-0 text-[color:var(--dual-neutral-110-80,#364658)] text-[12px] text-center">Pratik Patel</p>
       <ChevronDown10 />
     </div>
   );
@@ -3414,7 +3414,7 @@ function ChevronDown11() {
 function Frame157() {
   return (
     <div className="content-stretch flex gap-[4px] items-center relative shrink-0">
-      <p className="font-['Poppins:Regular',sans-serif] leading-[1.5] not-italic relative shrink-0 text-[#364658] text-[12px] text-center">Arnav Desai</p>
+      <p className="font-['Poppins:Regular',sans-serif] leading-[1.5] not-italic relative shrink-0 text-[color:var(--dual-neutral-110-80,#364658)] text-[12px] text-center">Arnav Desai</p>
       <ChevronDown11 />
     </div>
   );
@@ -3458,7 +3458,7 @@ function ChevronDown12() {
 function Frame158() {
   return (
     <div className="content-stretch flex gap-[4px] items-center relative shrink-0">
-      <p className="font-['Poppins:Regular',sans-serif] leading-[1.5] not-italic relative shrink-0 text-[#364658] text-[12px] text-center">Shrenik Dalal</p>
+      <p className="font-['Poppins:Regular',sans-serif] leading-[1.5] not-italic relative shrink-0 text-[color:var(--dual-neutral-110-80,#364658)] text-[12px] text-center">Shrenik Dalal</p>
       <ChevronDown12 />
     </div>
   );
@@ -3502,7 +3502,7 @@ function ChevronDown13() {
 function Frame159() {
   return (
     <div className="content-stretch flex gap-[4px] items-center relative shrink-0">
-      <p className="font-['Poppins:Regular',sans-serif] leading-[1.5] not-italic relative shrink-0 text-[#364658] text-[12px] text-center">Rahul Shukla</p>
+      <p className="font-['Poppins:Regular',sans-serif] leading-[1.5] not-italic relative shrink-0 text-[color:var(--dual-neutral-110-80,#364658)] text-[12px] text-center">Rahul Shukla</p>
       <ChevronDown13 />
     </div>
   );
@@ -3546,7 +3546,7 @@ function ChevronDown14() {
 function Frame160() {
   return (
     <div className="content-stretch flex gap-[4px] items-center relative shrink-0">
-      <p className="font-['Poppins:Regular',sans-serif] leading-[1.5] not-italic relative shrink-0 text-[#364658] text-[12px] text-center">Keertan Zala</p>
+      <p className="font-['Poppins:Regular',sans-serif] leading-[1.5] not-italic relative shrink-0 text-[color:var(--dual-neutral-110-80,#364658)] text-[12px] text-center">Keertan Zala</p>
       <ChevronDown14 />
     </div>
   );
@@ -3590,7 +3590,7 @@ function ChevronDown15() {
 function Frame161() {
   return (
     <div className="content-stretch flex gap-[4px] items-center relative shrink-0">
-      <p className="font-['Poppins:Regular',sans-serif] leading-[1.5] not-italic relative shrink-0 text-[#364658] text-[12px] text-center">Arnav Desai</p>
+      <p className="font-['Poppins:Regular',sans-serif] leading-[1.5] not-italic relative shrink-0 text-[color:var(--dual-neutral-110-80,#364658)] text-[12px] text-center">Arnav Desai</p>
       <ChevronDown15 />
     </div>
   );
@@ -3634,7 +3634,7 @@ function ChevronDown16() {
 function Frame162() {
   return (
     <div className="content-stretch flex gap-[4px] items-center relative shrink-0">
-      <p className="font-['Poppins:Regular',sans-serif] leading-[1.5] not-italic relative shrink-0 text-[#364658] text-[12px] text-center">Shrenik Dalal</p>
+      <p className="font-['Poppins:Regular',sans-serif] leading-[1.5] not-italic relative shrink-0 text-[color:var(--dual-neutral-110-80,#364658)] text-[12px] text-center">Shrenik Dalal</p>
       <ChevronDown16 />
     </div>
   );
@@ -3678,7 +3678,7 @@ function ChevronDown17() {
 function Frame163() {
   return (
     <div className="content-stretch flex gap-[4px] items-center relative shrink-0">
-      <p className="font-['Poppins:Regular',sans-serif] leading-[1.5] not-italic relative shrink-0 text-[#364658] text-[12px] text-center">Arnav Desai</p>
+      <p className="font-['Poppins:Regular',sans-serif] leading-[1.5] not-italic relative shrink-0 text-[color:var(--dual-neutral-110-80,#364658)] text-[12px] text-center">Arnav Desai</p>
       <ChevronDown17 />
     </div>
   );
@@ -3722,7 +3722,7 @@ function ChevronDown18() {
 function Frame164() {
   return (
     <div className="content-stretch flex gap-[4px] items-center relative shrink-0">
-      <p className="font-['Poppins:Regular',sans-serif] leading-[1.5] not-italic relative shrink-0 text-[#364658] text-[12px] text-center">Ronak Patel</p>
+      <p className="font-['Poppins:Regular',sans-serif] leading-[1.5] not-italic relative shrink-0 text-[color:var(--dual-neutral-110-80,#364658)] text-[12px] text-center">Ronak Patel</p>
       <ChevronDown18 />
     </div>
   );
@@ -3766,7 +3766,7 @@ function ChevronDown19() {
 function Frame165() {
   return (
     <div className="content-stretch flex gap-[4px] items-center relative shrink-0">
-      <p className="font-['Poppins:Regular',sans-serif] leading-[1.5] not-italic relative shrink-0 text-[#364658] text-[12px] text-center">Keertan Zala</p>
+      <p className="font-['Poppins:Regular',sans-serif] leading-[1.5] not-italic relative shrink-0 text-[color:var(--dual-neutral-110-80,#364658)] text-[12px] text-center">Keertan Zala</p>
       <ChevronDown19 />
     </div>
   );
@@ -3810,7 +3810,7 @@ function ChevronDown20() {
 function Frame166() {
   return (
     <div className="content-stretch flex gap-[4px] items-center relative shrink-0">
-      <p className="font-['Poppins:Regular',sans-serif] leading-[1.5] not-italic relative shrink-0 text-[#364658] text-[12px] text-center">Arnav Desai</p>
+      <p className="font-['Poppins:Regular',sans-serif] leading-[1.5] not-italic relative shrink-0 text-[color:var(--dual-neutral-110-80,#364658)] text-[12px] text-center">Arnav Desai</p>
       <ChevronDown20 />
     </div>
   );
@@ -3869,7 +3869,7 @@ function Group30() {
 function Frame35() {
   return (
     <div className="col-1 content-stretch flex gap-[4px] items-center ml-[7px] mt-0 relative row-1">
-      <p className="font-['Poppins:SemiBold',sans-serif] leading-[normal] not-italic relative shrink-0 text-[#364658] text-[12px]">Status</p>
+      <p className="font-['Poppins:SemiBold',sans-serif] leading-[normal] not-italic relative shrink-0 text-[color:var(--dual-neutral-110-80,#364658)] text-[12px]">Status</p>
       <div className="h-[8px] relative shrink-0 w-[10.126px]" data-name="Vector">
         <svg className="block size-full" fill="none" preserveAspectRatio="none" viewBox="0 0 32 32">
           <path d={svgPaths.p35b74300} fill="var(--fill-0, #364658)" id="Vector" opacity="0" />
@@ -3895,7 +3895,7 @@ function Frame105() {
   return (
     <div className="content-stretch flex gap-[6px] items-center relative shrink-0">
       <OpenStatus />
-      <p className="font-['Poppins:Regular',sans-serif] leading-[20px] not-italic relative shrink-0 text-[#364658] text-[12px]">Open</p>
+      <p className="font-['Poppins:Regular',sans-serif] leading-[20px] not-italic relative shrink-0 text-[color:var(--dual-neutral-110-80,#364658)] text-[12px]">Open</p>
     </div>
   );
 }
@@ -3945,7 +3945,7 @@ function Frame106() {
   return (
     <div className="content-stretch flex gap-[6px] items-center relative shrink-0">
       <OpenStatus1 />
-      <p className="font-['Poppins:Regular',sans-serif] leading-[20px] not-italic relative shrink-0 text-[#364658] text-[12px]">In Progress</p>
+      <p className="font-['Poppins:Regular',sans-serif] leading-[20px] not-italic relative shrink-0 text-[color:var(--dual-neutral-110-80,#364658)] text-[12px]">In Progress</p>
     </div>
   );
 }
@@ -3995,7 +3995,7 @@ function Frame107() {
   return (
     <div className="content-stretch flex gap-[6px] items-center relative shrink-0">
       <OpenStatus2 />
-      <p className="font-['Poppins:Regular',sans-serif] leading-[20px] not-italic relative shrink-0 text-[#364658] text-[12px]">Pending</p>
+      <p className="font-['Poppins:Regular',sans-serif] leading-[20px] not-italic relative shrink-0 text-[color:var(--dual-neutral-110-80,#364658)] text-[12px]">Pending</p>
     </div>
   );
 }
@@ -4045,7 +4045,7 @@ function Frame108() {
   return (
     <div className="content-stretch flex gap-[6px] items-center relative shrink-0">
       <OpenStatus3 />
-      <p className="font-['Poppins:Regular',sans-serif] leading-[20px] not-italic relative shrink-0 text-[#364658] text-[12px]">In Progress</p>
+      <p className="font-['Poppins:Regular',sans-serif] leading-[20px] not-italic relative shrink-0 text-[color:var(--dual-neutral-110-80,#364658)] text-[12px]">In Progress</p>
     </div>
   );
 }
@@ -4095,7 +4095,7 @@ function Frame109() {
   return (
     <div className="content-stretch flex gap-[6px] items-center relative shrink-0">
       <OpenStatus4 />
-      <p className="font-['Poppins:Regular',sans-serif] leading-[20px] not-italic relative shrink-0 text-[#364658] text-[12px]">Completed</p>
+      <p className="font-['Poppins:Regular',sans-serif] leading-[20px] not-italic relative shrink-0 text-[color:var(--dual-neutral-110-80,#364658)] text-[12px]">Completed</p>
     </div>
   );
 }
@@ -4145,7 +4145,7 @@ function Frame110() {
   return (
     <div className="content-stretch flex gap-[6px] items-center relative shrink-0">
       <OpenStatus5 />
-      <p className="font-['Poppins:Regular',sans-serif] leading-[20px] not-italic relative shrink-0 text-[#364658] text-[12px]">In Progress</p>
+      <p className="font-['Poppins:Regular',sans-serif] leading-[20px] not-italic relative shrink-0 text-[color:var(--dual-neutral-110-80,#364658)] text-[12px]">In Progress</p>
     </div>
   );
 }
@@ -4195,7 +4195,7 @@ function Frame111() {
   return (
     <div className="content-stretch flex gap-[6px] items-center relative shrink-0">
       <OpenStatus6 />
-      <p className="font-['Poppins:Regular',sans-serif] leading-[20px] not-italic relative shrink-0 text-[#364658] text-[12px]">Completed</p>
+      <p className="font-['Poppins:Regular',sans-serif] leading-[20px] not-italic relative shrink-0 text-[color:var(--dual-neutral-110-80,#364658)] text-[12px]">Completed</p>
     </div>
   );
 }
@@ -4245,7 +4245,7 @@ function Frame112() {
   return (
     <div className="content-stretch flex gap-[6px] items-center relative shrink-0">
       <OpenStatus7 />
-      <p className="font-['Poppins:Regular',sans-serif] leading-[20px] not-italic relative shrink-0 text-[#364658] text-[12px]">Completed</p>
+      <p className="font-['Poppins:Regular',sans-serif] leading-[20px] not-italic relative shrink-0 text-[color:var(--dual-neutral-110-80,#364658)] text-[12px]">Completed</p>
     </div>
   );
 }
@@ -4295,7 +4295,7 @@ function Frame113() {
   return (
     <div className="content-stretch flex gap-[6px] items-center relative shrink-0">
       <OpenStatus8 />
-      <p className="font-['Poppins:Regular',sans-serif] leading-[20px] not-italic relative shrink-0 text-[#364658] text-[12px]">In Progress</p>
+      <p className="font-['Poppins:Regular',sans-serif] leading-[20px] not-italic relative shrink-0 text-[color:var(--dual-neutral-110-80,#364658)] text-[12px]">In Progress</p>
     </div>
   );
 }
@@ -4345,7 +4345,7 @@ function Frame114() {
   return (
     <div className="content-stretch flex gap-[6px] items-center relative shrink-0">
       <ClosedStatus />
-      <p className="font-['Poppins:Regular',sans-serif] leading-[20px] not-italic relative shrink-0 text-[#364658] text-[12px]">Closed</p>
+      <p className="font-['Poppins:Regular',sans-serif] leading-[20px] not-italic relative shrink-0 text-[color:var(--dual-neutral-110-80,#364658)] text-[12px]">Closed</p>
     </div>
   );
 }
@@ -4395,7 +4395,7 @@ function Frame115() {
   return (
     <div className="content-stretch flex gap-[6px] items-center relative shrink-0">
       <OpenStatus9 />
-      <p className="font-['Poppins:Regular',sans-serif] leading-[20px] not-italic relative shrink-0 text-[#364658] text-[12px]">Cancelled</p>
+      <p className="font-['Poppins:Regular',sans-serif] leading-[20px] not-italic relative shrink-0 text-[color:var(--dual-neutral-110-80,#364658)] text-[12px]">Cancelled</p>
     </div>
   );
 }
@@ -4445,7 +4445,7 @@ function Frame116() {
   return (
     <div className="content-stretch flex gap-[6px] items-center relative shrink-0">
       <OpenStatus10 />
-      <p className="font-['Poppins:Regular',sans-serif] leading-[20px] not-italic relative shrink-0 text-[#364658] text-[12px]">Pending</p>
+      <p className="font-['Poppins:Regular',sans-serif] leading-[20px] not-italic relative shrink-0 text-[color:var(--dual-neutral-110-80,#364658)] text-[12px]">Pending</p>
     </div>
   );
 }
@@ -4495,7 +4495,7 @@ function Frame117() {
   return (
     <div className="content-stretch flex gap-[6px] items-center relative shrink-0">
       <OpenStatus11 />
-      <p className="font-['Poppins:Regular',sans-serif] leading-[20px] not-italic relative shrink-0 text-[#364658] text-[12px]">In Progress</p>
+      <p className="font-['Poppins:Regular',sans-serif] leading-[20px] not-italic relative shrink-0 text-[color:var(--dual-neutral-110-80,#364658)] text-[12px]">In Progress</p>
     </div>
   );
 }
@@ -4545,7 +4545,7 @@ function Frame118() {
   return (
     <div className="content-stretch flex gap-[6px] items-center relative shrink-0">
       <OpenStatus12 />
-      <p className="font-['Poppins:Regular',sans-serif] leading-[20px] not-italic relative shrink-0 text-[#364658] text-[12px]">In Progress</p>
+      <p className="font-['Poppins:Regular',sans-serif] leading-[20px] not-italic relative shrink-0 text-[color:var(--dual-neutral-110-80,#364658)] text-[12px]">In Progress</p>
     </div>
   );
 }
@@ -4595,7 +4595,7 @@ function Frame119() {
   return (
     <div className="content-stretch flex gap-[6px] items-center relative shrink-0">
       <OpenStatus13 />
-      <p className="font-['Poppins:Regular',sans-serif] leading-[20px] not-italic relative shrink-0 text-[#364658] text-[12px]">Pending</p>
+      <p className="font-['Poppins:Regular',sans-serif] leading-[20px] not-italic relative shrink-0 text-[color:var(--dual-neutral-110-80,#364658)] text-[12px]">Pending</p>
     </div>
   );
 }
@@ -4645,7 +4645,7 @@ function Frame120() {
   return (
     <div className="content-stretch flex gap-[6px] items-center relative shrink-0">
       <OpenStatus14 />
-      <p className="font-['Poppins:Regular',sans-serif] leading-[20px] not-italic relative shrink-0 text-[#364658] text-[12px]">Completed</p>
+      <p className="font-['Poppins:Regular',sans-serif] leading-[20px] not-italic relative shrink-0 text-[color:var(--dual-neutral-110-80,#364658)] text-[12px]">Completed</p>
     </div>
   );
 }
@@ -4695,7 +4695,7 @@ function Frame121() {
   return (
     <div className="content-stretch flex gap-[6px] items-center relative shrink-0">
       <OpenStatus15 />
-      <p className="font-['Poppins:Regular',sans-serif] leading-[20px] not-italic relative shrink-0 text-[#364658] text-[12px]">Cancelled</p>
+      <p className="font-['Poppins:Regular',sans-serif] leading-[20px] not-italic relative shrink-0 text-[color:var(--dual-neutral-110-80,#364658)] text-[12px]">Cancelled</p>
     </div>
   );
 }
@@ -4745,7 +4745,7 @@ function Frame122() {
   return (
     <div className="content-stretch flex gap-[6px] items-center relative shrink-0">
       <OpenStatus16 />
-      <p className="font-['Poppins:Regular',sans-serif] leading-[20px] not-italic relative shrink-0 text-[#364658] text-[12px]">In Progress</p>
+      <p className="font-['Poppins:Regular',sans-serif] leading-[20px] not-italic relative shrink-0 text-[color:var(--dual-neutral-110-80,#364658)] text-[12px]">In Progress</p>
     </div>
   );
 }
@@ -4795,7 +4795,7 @@ function Frame123() {
   return (
     <div className="content-stretch flex gap-[6px] items-center relative shrink-0">
       <OpenStatus17 />
-      <p className="font-['Poppins:Regular',sans-serif] leading-[20px] not-italic relative shrink-0 text-[#364658] text-[12px]">In Progress</p>
+      <p className="font-['Poppins:Regular',sans-serif] leading-[20px] not-italic relative shrink-0 text-[color:var(--dual-neutral-110-80,#364658)] text-[12px]">In Progress</p>
     </div>
   );
 }
@@ -4845,7 +4845,7 @@ function Frame124() {
   return (
     <div className="content-stretch flex gap-[6px] items-center relative shrink-0">
       <OpenStatus18 />
-      <p className="font-['Poppins:Regular',sans-serif] leading-[20px] not-italic relative shrink-0 text-[#364658] text-[12px]">Open</p>
+      <p className="font-['Poppins:Regular',sans-serif] leading-[20px] not-italic relative shrink-0 text-[color:var(--dual-neutral-110-80,#364658)] text-[12px]">Open</p>
     </div>
   );
 }
@@ -4926,7 +4926,7 @@ function Group31() {
 function Frame36() {
   return (
     <div className="col-1 content-stretch flex gap-[4px] items-center ml-[7px] mt-0 relative row-1">
-      <p className="font-['Poppins:SemiBold',sans-serif] leading-[normal] not-italic relative shrink-0 text-[#364658] text-[12px]">Priority</p>
+      <p className="font-['Poppins:SemiBold',sans-serif] leading-[normal] not-italic relative shrink-0 text-[color:var(--dual-neutral-110-80,#364658)] text-[12px]">Priority</p>
       <div className="h-[8px] relative shrink-0 w-[10.126px]" data-name="Vector">
         <svg className="block size-full" fill="none" preserveAspectRatio="none" viewBox="0 0 32 32">
           <path d={svgPaths.p35b74300} fill="var(--fill-0, #364658)" id="Vector" opacity="0" />
@@ -4940,9 +4940,9 @@ function Group63() {
   return (
     <div className="absolute contents inset-[7.14%_0]">
       <div className="absolute bg-[#89c540] inset-[71.43%_85.71%_7.14%_0] rounded-[1px]" />
-      <div className="absolute bg-[#a5bad0] bottom-[7.14%] left-[28.57%] right-[57.14%] rounded-[1px] top-1/2" />
-      <div className="absolute bg-[#a5bad0] inset-[28.57%_28.57%_7.14%_57.14%] rounded-[1px]" />
-      <div className="absolute bg-[#a5bad0] inset-[7.14%_0_7.14%_85.71%] rounded-[1px]" />
+      <div className="absolute bg-[color:var(--dual-indigo-60-40,#a5bad0)] bottom-[7.14%] left-[28.57%] right-[57.14%] rounded-[1px] top-1/2" />
+      <div className="absolute bg-[color:var(--dual-indigo-60-40,#a5bad0)] inset-[28.57%_28.57%_7.14%_57.14%] rounded-[1px]" />
+      <div className="absolute bg-[color:var(--dual-indigo-60-40,#a5bad0)] inset-[7.14%_0_7.14%_85.71%] rounded-[1px]" />
     </div>
   );
 }
@@ -4967,7 +4967,7 @@ function Frame125() {
   return (
     <div className="content-stretch flex gap-[6px] items-center relative shrink-0">
       <Low />
-      <p className="font-['Poppins:Regular',sans-serif] leading-[20px] not-italic relative shrink-0 text-[#364658] text-[12px]">Low</p>
+      <p className="font-['Poppins:Regular',sans-serif] leading-[20px] not-italic relative shrink-0 text-[color:var(--dual-neutral-110-80,#364658)] text-[12px]">Low</p>
     </div>
   );
 }
@@ -5005,9 +5005,9 @@ function Group64() {
   return (
     <div className="absolute contents inset-[7.14%_0]">
       <div className="absolute bg-[#89c540] inset-[71.43%_85.71%_7.14%_0] rounded-[1px]" />
-      <div className="absolute bg-[#a5bad0] bottom-[7.14%] left-[28.57%] right-[57.14%] rounded-[1px] top-1/2" />
-      <div className="absolute bg-[#a5bad0] inset-[28.57%_28.57%_7.14%_57.14%] rounded-[1px]" />
-      <div className="absolute bg-[#a5bad0] inset-[7.14%_0_7.14%_85.71%] rounded-[1px]" />
+      <div className="absolute bg-[color:var(--dual-indigo-60-40,#a5bad0)] bottom-[7.14%] left-[28.57%] right-[57.14%] rounded-[1px] top-1/2" />
+      <div className="absolute bg-[color:var(--dual-indigo-60-40,#a5bad0)] inset-[28.57%_28.57%_7.14%_57.14%] rounded-[1px]" />
+      <div className="absolute bg-[color:var(--dual-indigo-60-40,#a5bad0)] inset-[7.14%_0_7.14%_85.71%] rounded-[1px]" />
     </div>
   );
 }
@@ -5032,7 +5032,7 @@ function Frame126() {
   return (
     <div className="content-stretch flex gap-[6px] items-center relative shrink-0">
       <Low1 />
-      <p className="font-['Poppins:Regular',sans-serif] leading-[20px] not-italic relative shrink-0 text-[#364658] text-[12px]">Low</p>
+      <p className="font-['Poppins:Regular',sans-serif] leading-[20px] not-italic relative shrink-0 text-[color:var(--dual-neutral-110-80,#364658)] text-[12px]">Low</p>
     </div>
   );
 }
@@ -5070,9 +5070,9 @@ function Group65() {
   return (
     <div className="absolute contents inset-[7.14%_0]">
       <div className="absolute bg-[#89c540] inset-[71.43%_85.71%_7.14%_0] rounded-[1px]" />
-      <div className="absolute bg-[#a5bad0] bottom-[7.14%] left-[28.57%] right-[57.14%] rounded-[1px] top-1/2" />
-      <div className="absolute bg-[#a5bad0] inset-[28.57%_28.57%_7.14%_57.14%] rounded-[1px]" />
-      <div className="absolute bg-[#a5bad0] inset-[7.14%_0_7.14%_85.71%] rounded-[1px]" />
+      <div className="absolute bg-[color:var(--dual-indigo-60-40,#a5bad0)] bottom-[7.14%] left-[28.57%] right-[57.14%] rounded-[1px] top-1/2" />
+      <div className="absolute bg-[color:var(--dual-indigo-60-40,#a5bad0)] inset-[28.57%_28.57%_7.14%_57.14%] rounded-[1px]" />
+      <div className="absolute bg-[color:var(--dual-indigo-60-40,#a5bad0)] inset-[7.14%_0_7.14%_85.71%] rounded-[1px]" />
     </div>
   );
 }
@@ -5097,7 +5097,7 @@ function Frame127() {
   return (
     <div className="content-stretch flex gap-[6px] items-center relative shrink-0">
       <Low2 />
-      <p className="font-['Poppins:Regular',sans-serif] leading-[20px] not-italic relative shrink-0 text-[#364658] text-[12px]">Low</p>
+      <p className="font-['Poppins:Regular',sans-serif] leading-[20px] not-italic relative shrink-0 text-[color:var(--dual-neutral-110-80,#364658)] text-[12px]">Low</p>
     </div>
   );
 }
@@ -5137,7 +5137,7 @@ function Group67() {
       <div className="absolute bg-[#f58518] inset-[71.43%_85.71%_7.14%_0] rounded-[1px]" />
       <div className="absolute bg-[#f58518] bottom-[7.14%] left-[28.57%] right-[57.14%] rounded-[1px] top-1/2" />
       <div className="absolute bg-[#f58518] inset-[28.57%_28.57%_7.14%_57.14%] rounded-[1px]" />
-      <div className="absolute bg-[#a5bad0] inset-[7.14%_0_7.14%_85.71%] rounded-[1px]" />
+      <div className="absolute bg-[color:var(--dual-indigo-60-40,#a5bad0)] inset-[7.14%_0_7.14%_85.71%] rounded-[1px]" />
     </div>
   );
 }
@@ -5162,7 +5162,7 @@ function Frame128() {
   return (
     <div className="content-stretch flex gap-[6px] items-center relative shrink-0">
       <High />
-      <p className="font-['Poppins:Regular',sans-serif] leading-[20px] not-italic relative shrink-0 text-[#364658] text-[12px]">High</p>
+      <p className="font-['Poppins:Regular',sans-serif] leading-[20px] not-italic relative shrink-0 text-[color:var(--dual-neutral-110-80,#364658)] text-[12px]">High</p>
     </div>
   );
 }
@@ -5227,7 +5227,7 @@ function Frame129() {
   return (
     <div className="content-stretch flex gap-[6px] items-center relative shrink-0">
       <Urgent />
-      <p className="font-['Poppins:Regular',sans-serif] leading-[20px] not-italic relative shrink-0 text-[#364658] text-[12px]">Urgent</p>
+      <p className="font-['Poppins:Regular',sans-serif] leading-[20px] not-italic relative shrink-0 text-[color:var(--dual-neutral-110-80,#364658)] text-[12px]">Urgent</p>
     </div>
   );
 }
@@ -5266,8 +5266,8 @@ function Group69() {
     <div className="absolute contents inset-[7.14%_0]">
       <div className="absolute bg-[#f5bc18] inset-[71.43%_85.71%_7.14%_0] rounded-[1px]" />
       <div className="absolute bg-[#f5bc18] bottom-[7.14%] left-[28.57%] right-[57.14%] rounded-[1px] top-1/2" />
-      <div className="absolute bg-[#a5bad0] inset-[28.57%_28.57%_7.14%_57.14%] rounded-[1px]" />
-      <div className="absolute bg-[#a5bad0] inset-[7.14%_0_7.14%_85.71%] rounded-[1px]" />
+      <div className="absolute bg-[color:var(--dual-indigo-60-40,#a5bad0)] inset-[28.57%_28.57%_7.14%_57.14%] rounded-[1px]" />
+      <div className="absolute bg-[color:var(--dual-indigo-60-40,#a5bad0)] inset-[7.14%_0_7.14%_85.71%] rounded-[1px]" />
     </div>
   );
 }
@@ -5292,7 +5292,7 @@ function Frame130() {
   return (
     <div className="content-stretch flex gap-[6px] items-center relative shrink-0">
       <Medium />
-      <p className="font-['Poppins:Regular',sans-serif] leading-[20px] not-italic relative shrink-0 text-[#364658] text-[12px]">Medium</p>
+      <p className="font-['Poppins:Regular',sans-serif] leading-[20px] not-italic relative shrink-0 text-[color:var(--dual-neutral-110-80,#364658)] text-[12px]">Medium</p>
     </div>
   );
 }
@@ -5332,7 +5332,7 @@ function Group70() {
       <div className="absolute bg-[#f58518] inset-[71.43%_85.71%_7.14%_0] rounded-[1px]" />
       <div className="absolute bg-[#f58518] bottom-[7.14%] left-[28.57%] right-[57.14%] rounded-[1px] top-1/2" />
       <div className="absolute bg-[#f58518] inset-[28.57%_28.57%_7.14%_57.14%] rounded-[1px]" />
-      <div className="absolute bg-[#a5bad0] inset-[7.14%_0_7.14%_85.71%] rounded-[1px]" />
+      <div className="absolute bg-[color:var(--dual-indigo-60-40,#a5bad0)] inset-[7.14%_0_7.14%_85.71%] rounded-[1px]" />
     </div>
   );
 }
@@ -5357,7 +5357,7 @@ function Frame131() {
   return (
     <div className="content-stretch flex gap-[6px] items-center relative shrink-0">
       <High1 />
-      <p className="font-['Poppins:Regular',sans-serif] leading-[20px] not-italic relative shrink-0 text-[#364658] text-[12px]">High</p>
+      <p className="font-['Poppins:Regular',sans-serif] leading-[20px] not-italic relative shrink-0 text-[color:var(--dual-neutral-110-80,#364658)] text-[12px]">High</p>
     </div>
   );
 }
@@ -5422,7 +5422,7 @@ function Frame132() {
   return (
     <div className="content-stretch flex gap-[6px] items-center relative shrink-0">
       <Urgent1 />
-      <p className="font-['Poppins:Regular',sans-serif] leading-[20px] not-italic relative shrink-0 text-[#364658] text-[12px]">Urgent</p>
+      <p className="font-['Poppins:Regular',sans-serif] leading-[20px] not-italic relative shrink-0 text-[color:var(--dual-neutral-110-80,#364658)] text-[12px]">Urgent</p>
     </div>
   );
 }
@@ -5460,9 +5460,9 @@ function Group72() {
   return (
     <div className="absolute contents inset-[7.14%_0]">
       <div className="absolute bg-[#89c540] inset-[71.43%_85.71%_7.14%_0] rounded-[1px]" />
-      <div className="absolute bg-[#a5bad0] bottom-[7.14%] left-[28.57%] right-[57.14%] rounded-[1px] top-1/2" />
-      <div className="absolute bg-[#a5bad0] inset-[28.57%_28.57%_7.14%_57.14%] rounded-[1px]" />
-      <div className="absolute bg-[#a5bad0] inset-[7.14%_0_7.14%_85.71%] rounded-[1px]" />
+      <div className="absolute bg-[color:var(--dual-indigo-60-40,#a5bad0)] bottom-[7.14%] left-[28.57%] right-[57.14%] rounded-[1px] top-1/2" />
+      <div className="absolute bg-[color:var(--dual-indigo-60-40,#a5bad0)] inset-[28.57%_28.57%_7.14%_57.14%] rounded-[1px]" />
+      <div className="absolute bg-[color:var(--dual-indigo-60-40,#a5bad0)] inset-[7.14%_0_7.14%_85.71%] rounded-[1px]" />
     </div>
   );
 }
@@ -5487,7 +5487,7 @@ function Frame133() {
   return (
     <div className="content-stretch flex gap-[6px] items-center relative shrink-0">
       <Low3 />
-      <p className="font-['Poppins:Regular',sans-serif] leading-[20px] not-italic relative shrink-0 text-[#364658] text-[12px]">Low</p>
+      <p className="font-['Poppins:Regular',sans-serif] leading-[20px] not-italic relative shrink-0 text-[color:var(--dual-neutral-110-80,#364658)] text-[12px]">Low</p>
     </div>
   );
 }
@@ -5525,9 +5525,9 @@ function Group73() {
   return (
     <div className="absolute contents inset-[7.14%_0]">
       <div className="absolute bg-[#89c540] inset-[71.43%_85.71%_7.14%_0] rounded-[1px]" />
-      <div className="absolute bg-[#a5bad0] bottom-[7.14%] left-[28.57%] right-[57.14%] rounded-[1px] top-1/2" />
-      <div className="absolute bg-[#a5bad0] inset-[28.57%_28.57%_7.14%_57.14%] rounded-[1px]" />
-      <div className="absolute bg-[#a5bad0] inset-[7.14%_0_7.14%_85.71%] rounded-[1px]" />
+      <div className="absolute bg-[color:var(--dual-indigo-60-40,#a5bad0)] bottom-[7.14%] left-[28.57%] right-[57.14%] rounded-[1px] top-1/2" />
+      <div className="absolute bg-[color:var(--dual-indigo-60-40,#a5bad0)] inset-[28.57%_28.57%_7.14%_57.14%] rounded-[1px]" />
+      <div className="absolute bg-[color:var(--dual-indigo-60-40,#a5bad0)] inset-[7.14%_0_7.14%_85.71%] rounded-[1px]" />
     </div>
   );
 }
@@ -5552,7 +5552,7 @@ function Frame134() {
   return (
     <div className="content-stretch flex gap-[6px] items-center relative shrink-0">
       <Low4 />
-      <p className="font-['Poppins:Regular',sans-serif] leading-[20px] not-italic relative shrink-0 text-[#364658] text-[12px]">Low</p>
+      <p className="font-['Poppins:Regular',sans-serif] leading-[20px] not-italic relative shrink-0 text-[color:var(--dual-neutral-110-80,#364658)] text-[12px]">Low</p>
     </div>
   );
 }
@@ -5592,7 +5592,7 @@ function Group74() {
       <div className="absolute bg-[#f58518] inset-[71.43%_85.71%_7.14%_0] rounded-[1px]" />
       <div className="absolute bg-[#f58518] bottom-[7.14%] left-[28.57%] right-[57.14%] rounded-[1px] top-1/2" />
       <div className="absolute bg-[#f58518] inset-[28.57%_28.57%_7.14%_57.14%] rounded-[1px]" />
-      <div className="absolute bg-[#a5bad0] inset-[7.14%_0_7.14%_85.71%] rounded-[1px]" />
+      <div className="absolute bg-[color:var(--dual-indigo-60-40,#a5bad0)] inset-[7.14%_0_7.14%_85.71%] rounded-[1px]" />
     </div>
   );
 }
@@ -5617,7 +5617,7 @@ function Frame135() {
   return (
     <div className="content-stretch flex gap-[6px] items-center relative shrink-0">
       <High2 />
-      <p className="font-['Poppins:Regular',sans-serif] leading-[20px] not-italic relative shrink-0 text-[#364658] text-[12px]">High</p>
+      <p className="font-['Poppins:Regular',sans-serif] leading-[20px] not-italic relative shrink-0 text-[color:var(--dual-neutral-110-80,#364658)] text-[12px]">High</p>
     </div>
   );
 }
@@ -5682,7 +5682,7 @@ function Frame136() {
   return (
     <div className="content-stretch flex gap-[6px] items-center relative shrink-0">
       <Urgent2 />
-      <p className="font-['Poppins:Regular',sans-serif] leading-[20px] not-italic relative shrink-0 text-[#364658] text-[12px]">Urgent</p>
+      <p className="font-['Poppins:Regular',sans-serif] leading-[20px] not-italic relative shrink-0 text-[color:var(--dual-neutral-110-80,#364658)] text-[12px]">Urgent</p>
     </div>
   );
 }
@@ -5721,8 +5721,8 @@ function Group76() {
     <div className="absolute contents inset-[7.14%_0]">
       <div className="absolute bg-[#f5bc18] inset-[71.43%_85.71%_7.14%_0] rounded-[1px]" />
       <div className="absolute bg-[#f5bc18] bottom-[7.14%] left-[28.57%] right-[57.14%] rounded-[1px] top-1/2" />
-      <div className="absolute bg-[#a5bad0] inset-[28.57%_28.57%_7.14%_57.14%] rounded-[1px]" />
-      <div className="absolute bg-[#a5bad0] inset-[7.14%_0_7.14%_85.71%] rounded-[1px]" />
+      <div className="absolute bg-[color:var(--dual-indigo-60-40,#a5bad0)] inset-[28.57%_28.57%_7.14%_57.14%] rounded-[1px]" />
+      <div className="absolute bg-[color:var(--dual-indigo-60-40,#a5bad0)] inset-[7.14%_0_7.14%_85.71%] rounded-[1px]" />
     </div>
   );
 }
@@ -5747,7 +5747,7 @@ function Frame137() {
   return (
     <div className="content-stretch flex gap-[6px] items-center relative shrink-0">
       <Medium1 />
-      <p className="font-['Poppins:Regular',sans-serif] leading-[20px] not-italic relative shrink-0 text-[#364658] text-[12px]">Medium</p>
+      <p className="font-['Poppins:Regular',sans-serif] leading-[20px] not-italic relative shrink-0 text-[color:var(--dual-neutral-110-80,#364658)] text-[12px]">Medium</p>
     </div>
   );
 }
@@ -5787,7 +5787,7 @@ function Group77() {
       <div className="absolute bg-[#f58518] inset-[71.43%_85.71%_7.14%_0] rounded-[1px]" />
       <div className="absolute bg-[#f58518] bottom-[7.14%] left-[28.57%] right-[57.14%] rounded-[1px] top-1/2" />
       <div className="absolute bg-[#f58518] inset-[28.57%_28.57%_7.14%_57.14%] rounded-[1px]" />
-      <div className="absolute bg-[#a5bad0] inset-[7.14%_0_7.14%_85.71%] rounded-[1px]" />
+      <div className="absolute bg-[color:var(--dual-indigo-60-40,#a5bad0)] inset-[7.14%_0_7.14%_85.71%] rounded-[1px]" />
     </div>
   );
 }
@@ -5812,7 +5812,7 @@ function Frame138() {
   return (
     <div className="content-stretch flex gap-[6px] items-center relative shrink-0">
       <High3 />
-      <p className="font-['Poppins:Regular',sans-serif] leading-[20px] not-italic relative shrink-0 text-[#364658] text-[12px]">High</p>
+      <p className="font-['Poppins:Regular',sans-serif] leading-[20px] not-italic relative shrink-0 text-[color:var(--dual-neutral-110-80,#364658)] text-[12px]">High</p>
     </div>
   );
 }
@@ -5850,9 +5850,9 @@ function Group78() {
   return (
     <div className="absolute contents inset-[7.14%_0]">
       <div className="absolute bg-[#89c540] inset-[71.43%_85.71%_7.14%_0] rounded-[1px]" />
-      <div className="absolute bg-[#a5bad0] bottom-[7.14%] left-[28.57%] right-[57.14%] rounded-[1px] top-1/2" />
-      <div className="absolute bg-[#a5bad0] inset-[28.57%_28.57%_7.14%_57.14%] rounded-[1px]" />
-      <div className="absolute bg-[#a5bad0] inset-[7.14%_0_7.14%_85.71%] rounded-[1px]" />
+      <div className="absolute bg-[color:var(--dual-indigo-60-40,#a5bad0)] bottom-[7.14%] left-[28.57%] right-[57.14%] rounded-[1px] top-1/2" />
+      <div className="absolute bg-[color:var(--dual-indigo-60-40,#a5bad0)] inset-[28.57%_28.57%_7.14%_57.14%] rounded-[1px]" />
+      <div className="absolute bg-[color:var(--dual-indigo-60-40,#a5bad0)] inset-[7.14%_0_7.14%_85.71%] rounded-[1px]" />
     </div>
   );
 }
@@ -5877,7 +5877,7 @@ function Frame139() {
   return (
     <div className="content-stretch flex gap-[6px] items-center relative shrink-0">
       <Low5 />
-      <p className="font-['Poppins:Regular',sans-serif] leading-[20px] not-italic relative shrink-0 text-[#364658] text-[12px]">Low</p>
+      <p className="font-['Poppins:Regular',sans-serif] leading-[20px] not-italic relative shrink-0 text-[color:var(--dual-neutral-110-80,#364658)] text-[12px]">Low</p>
     </div>
   );
 }
@@ -5915,9 +5915,9 @@ function Group79() {
   return (
     <div className="absolute contents inset-[7.14%_0]">
       <div className="absolute bg-[#89c540] inset-[71.43%_85.71%_7.14%_0] rounded-[1px]" />
-      <div className="absolute bg-[#a5bad0] bottom-[7.14%] left-[28.57%] right-[57.14%] rounded-[1px] top-1/2" />
-      <div className="absolute bg-[#a5bad0] inset-[28.57%_28.57%_7.14%_57.14%] rounded-[1px]" />
-      <div className="absolute bg-[#a5bad0] inset-[7.14%_0_7.14%_85.71%] rounded-[1px]" />
+      <div className="absolute bg-[color:var(--dual-indigo-60-40,#a5bad0)] bottom-[7.14%] left-[28.57%] right-[57.14%] rounded-[1px] top-1/2" />
+      <div className="absolute bg-[color:var(--dual-indigo-60-40,#a5bad0)] inset-[28.57%_28.57%_7.14%_57.14%] rounded-[1px]" />
+      <div className="absolute bg-[color:var(--dual-indigo-60-40,#a5bad0)] inset-[7.14%_0_7.14%_85.71%] rounded-[1px]" />
     </div>
   );
 }
@@ -5942,7 +5942,7 @@ function Frame140() {
   return (
     <div className="content-stretch flex gap-[6px] items-center relative shrink-0">
       <Low6 />
-      <p className="font-['Poppins:Regular',sans-serif] leading-[20px] not-italic relative shrink-0 text-[#364658] text-[12px]">Low</p>
+      <p className="font-['Poppins:Regular',sans-serif] leading-[20px] not-italic relative shrink-0 text-[color:var(--dual-neutral-110-80,#364658)] text-[12px]">Low</p>
     </div>
   );
 }
@@ -5982,7 +5982,7 @@ function Group80() {
       <div className="absolute bg-[#f58518] inset-[71.43%_85.71%_7.14%_0] rounded-[1px]" />
       <div className="absolute bg-[#f58518] bottom-[7.14%] left-[28.57%] right-[57.14%] rounded-[1px] top-1/2" />
       <div className="absolute bg-[#f58518] inset-[28.57%_28.57%_7.14%_57.14%] rounded-[1px]" />
-      <div className="absolute bg-[#a5bad0] inset-[7.14%_0_7.14%_85.71%] rounded-[1px]" />
+      <div className="absolute bg-[color:var(--dual-indigo-60-40,#a5bad0)] inset-[7.14%_0_7.14%_85.71%] rounded-[1px]" />
     </div>
   );
 }
@@ -6007,7 +6007,7 @@ function Frame141() {
   return (
     <div className="content-stretch flex gap-[6px] items-center relative shrink-0">
       <High4 />
-      <p className="font-['Poppins:Regular',sans-serif] leading-[20px] not-italic relative shrink-0 text-[#364658] text-[12px]">High</p>
+      <p className="font-['Poppins:Regular',sans-serif] leading-[20px] not-italic relative shrink-0 text-[color:var(--dual-neutral-110-80,#364658)] text-[12px]">High</p>
     </div>
   );
 }
@@ -6072,7 +6072,7 @@ function Frame142() {
   return (
     <div className="content-stretch flex gap-[6px] items-center relative shrink-0">
       <Urgent3 />
-      <p className="font-['Poppins:Regular',sans-serif] leading-[20px] not-italic relative shrink-0 text-[#364658] text-[12px]">Urgent</p>
+      <p className="font-['Poppins:Regular',sans-serif] leading-[20px] not-italic relative shrink-0 text-[color:var(--dual-neutral-110-80,#364658)] text-[12px]">Urgent</p>
     </div>
   );
 }
@@ -6111,8 +6111,8 @@ function Group82() {
     <div className="absolute contents inset-[7.14%_0]">
       <div className="absolute bg-[#f5bc18] inset-[71.43%_85.71%_7.14%_0] rounded-[1px]" />
       <div className="absolute bg-[#f5bc18] bottom-[7.14%] left-[28.57%] right-[57.14%] rounded-[1px] top-1/2" />
-      <div className="absolute bg-[#a5bad0] inset-[28.57%_28.57%_7.14%_57.14%] rounded-[1px]" />
-      <div className="absolute bg-[#a5bad0] inset-[7.14%_0_7.14%_85.71%] rounded-[1px]" />
+      <div className="absolute bg-[color:var(--dual-indigo-60-40,#a5bad0)] inset-[28.57%_28.57%_7.14%_57.14%] rounded-[1px]" />
+      <div className="absolute bg-[color:var(--dual-indigo-60-40,#a5bad0)] inset-[7.14%_0_7.14%_85.71%] rounded-[1px]" />
     </div>
   );
 }
@@ -6137,7 +6137,7 @@ function Frame143() {
   return (
     <div className="content-stretch flex gap-[6px] items-center relative shrink-0">
       <Medium2 />
-      <p className="font-['Poppins:Regular',sans-serif] leading-[20px] not-italic relative shrink-0 text-[#364658] text-[12px]">Medium</p>
+      <p className="font-['Poppins:Regular',sans-serif] leading-[20px] not-italic relative shrink-0 text-[color:var(--dual-neutral-110-80,#364658)] text-[12px]">Medium</p>
     </div>
   );
 }
@@ -6177,7 +6177,7 @@ function Group83() {
       <div className="absolute bg-[#f58518] inset-[71.43%_85.71%_7.14%_0] rounded-[1px]" />
       <div className="absolute bg-[#f58518] bottom-[7.14%] left-[28.57%] right-[57.14%] rounded-[1px] top-1/2" />
       <div className="absolute bg-[#f58518] inset-[28.57%_28.57%_7.14%_57.14%] rounded-[1px]" />
-      <div className="absolute bg-[#a5bad0] inset-[7.14%_0_7.14%_85.71%] rounded-[1px]" />
+      <div className="absolute bg-[color:var(--dual-indigo-60-40,#a5bad0)] inset-[7.14%_0_7.14%_85.71%] rounded-[1px]" />
     </div>
   );
 }
@@ -6202,7 +6202,7 @@ function Frame144() {
   return (
     <div className="content-stretch flex gap-[6px] items-center relative shrink-0">
       <High5 />
-      <p className="font-['Poppins:Regular',sans-serif] leading-[20px] not-italic relative shrink-0 text-[#364658] text-[12px]">High</p>
+      <p className="font-['Poppins:Regular',sans-serif] leading-[20px] not-italic relative shrink-0 text-[color:var(--dual-neutral-110-80,#364658)] text-[12px]">High</p>
     </div>
   );
 }
@@ -6351,7 +6351,7 @@ function Close() {
 function Frame145() {
   return (
     <div className="bg-[#dfe5ed] col-1 content-stretch flex gap-[4px] items-center ml-0 mt-0 px-[8px] relative rounded-[4px] row-1">
-      <p className="font-['Poppins:Regular',sans-serif] leading-[22px] not-italic relative shrink-0 text-[#364658] text-[12px]">Status Not in Closed</p>
+      <p className="font-['Poppins:Regular',sans-serif] leading-[22px] not-italic relative shrink-0 text-[color:var(--dual-neutral-110-80,#364658)] text-[12px]">Status Not in Closed</p>
       <Close />
     </div>
   );
@@ -6380,7 +6380,7 @@ function Close1() {
 function Frame146() {
   return (
     <div className="bg-[#dfe5ed] col-1 content-stretch flex gap-[4px] items-center ml-0 mt-0 px-[8px] relative rounded-[4px] row-1">
-      <p className="font-['Poppins:Regular',sans-serif] leading-[22px] not-italic relative shrink-0 text-[#364658] text-[12px]">Status Not in Closed</p>
+      <p className="font-['Poppins:Regular',sans-serif] leading-[22px] not-italic relative shrink-0 text-[color:var(--dual-neutral-110-80,#364658)] text-[12px]">Status Not in Closed</p>
       <Close1 />
     </div>
   );
@@ -6452,7 +6452,7 @@ function Group5() {
   return (
     <div className="grid-cols-[max-content] grid-rows-[max-content] inline-grid place-items-start relative shrink-0">
       <div className="bg-[#eef2f6] col-1 ml-0 mt-0 rounded-[4px] row-1 size-[32px]" />
-      <p className="col-1 font-['Poppins:Regular',sans-serif] leading-[normal] ml-[14px] mt-[7px] not-italic relative row-1 text-[#364658] text-[12px]">1</p>
+      <p className="col-1 font-['Poppins:Regular',sans-serif] leading-[normal] ml-[14px] mt-[7px] not-italic relative row-1 text-[color:var(--dual-neutral-110-80,#364658)] text-[12px]">1</p>
     </div>
   );
 }
@@ -6460,8 +6460,8 @@ function Group5() {
 function Group4() {
   return (
     <div className="grid-cols-[max-content] grid-rows-[max-content] inline-grid place-items-start relative shrink-0">
-      <div className="bg-[#a5bad0] col-1 ml-0 mt-0 opacity-0 rounded-[4px] row-1 size-[32px]" />
-      <p className="col-1 font-['Poppins:Regular',sans-serif] leading-[normal] ml-[12px] mt-[7px] not-italic relative row-1 text-[#364658] text-[12px]">2</p>
+      <div className="bg-[color:var(--dual-indigo-60-40,#a5bad0)] col-1 ml-0 mt-0 opacity-0 rounded-[4px] row-1 size-[32px]" />
+      <p className="col-1 font-['Poppins:Regular',sans-serif] leading-[normal] ml-[12px] mt-[7px] not-italic relative row-1 text-[color:var(--dual-neutral-110-80,#364658)] text-[12px]">2</p>
     </div>
   );
 }
@@ -6469,8 +6469,8 @@ function Group4() {
 function Group6() {
   return (
     <div className="grid-cols-[max-content] grid-rows-[max-content] inline-grid place-items-start relative shrink-0">
-      <div className="bg-[#a5bad0] col-1 ml-0 mt-0 opacity-0 rounded-[4px] row-1 size-[32px]" />
-      <p className="col-1 font-['Poppins:Regular',sans-serif] leading-[normal] ml-[12px] mt-[7px] not-italic relative row-1 text-[#364658] text-[12px]">3</p>
+      <div className="bg-[color:var(--dual-indigo-60-40,#a5bad0)] col-1 ml-0 mt-0 opacity-0 rounded-[4px] row-1 size-[32px]" />
+      <p className="col-1 font-['Poppins:Regular',sans-serif] leading-[normal] ml-[12px] mt-[7px] not-italic relative row-1 text-[color:var(--dual-neutral-110-80,#364658)] text-[12px]">3</p>
     </div>
   );
 }
@@ -6546,7 +6546,7 @@ function CaretDown() {
 function Frame102() {
   return (
     <div className="bg-[#eef2f6] content-stretch flex gap-[16px] items-center justify-center p-[7px] relative rounded-[4px] shrink-0">
-      <p className="font-['Poppins:Regular',sans-serif] leading-[normal] not-italic opacity-80 relative shrink-0 text-[#364658] text-[12px]">50</p>
+      <p className="font-['Poppins:Regular',sans-serif] leading-[normal] not-italic opacity-80 relative shrink-0 text-[color:var(--dual-neutral-110-80,#364658)] text-[12px]">50</p>
       <CaretDown />
     </div>
   );

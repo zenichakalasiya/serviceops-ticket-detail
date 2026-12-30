@@ -352,7 +352,7 @@ const btn = 'flex size-7 items-center justify-center rounded text-[var(--bar-ink
 
 /* Every floating bar's shell. ⚠️ The INK lives here rather than on the buttons, which is what lets one
    bar differ from the rest. */
-const BAR = 'relative flex items-center gap-0.5 rounded border border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)] px-1 py-1 shadow-[0_4px_6px_-2px_rgba(16,24,40,0.06),0_12px_16px_-4px_rgba(16,24,40,0.10)] [--bar-ink:#64748B] [--bar-ink-on:#364658] [--bar-hover:#F3F4F6] [--bar-on-bg:#EBF5FF] [--bar-on-ink:#3D8BD0] [--bar-rule:#E5E7EB] [--bar-surface:#FFFFFF] [--bar-shadow:#64748B]';
+const BAR = 'pp-bar relative flex items-center gap-0.5 rounded border border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--dropdown-background,#fff)] px-1 py-1 shadow-[0_4px_6px_-2px_rgba(16,24,40,0.06),0_12px_16px_-4px_rgba(16,24,40,0.10)] [--bar-ink:#64748B] [--bar-ink-on:#364658] [--bar-hover:#F3F4F6] [--bar-on-bg:#EBF5FF] [--bar-on-ink:#3D8BD0] [--bar-rule:#E5E7EB] [--bar-surface:#FFFFFF] [--bar-shadow:#64748B]';
 
 /* ⚠️ EVERY floating toolbar is WHITE, and so is every popup that opens off one. `BAR_INK` — the dark
    `#364658` surface the action cards carried — is DELETED, and the answer it was part of is worth
@@ -581,7 +581,7 @@ function ElementPicker({ mode, onPick, onClose, only, allow, anchorRef, targetId
              height, and a list rendered at 0,0 for one frame is a flash in the corner. */
           visibility: pos ? 'visible' : 'hidden',
         }}
-        className={`fixed z-[9999] overflow-y-auto rounded-lg border border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)] shadow-[0_12px_16px_-4px_rgba(16,24,40,0.10),0_4px_6px_-2px_rgba(16,24,40,0.06)] ${only?.length ? 'p-1.5' : 'py-1'}`}
+        data-popup="" className={`fixed z-[9999] overflow-y-auto rounded-lg border border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)] shadow-[0_12px_16px_-4px_rgba(16,24,40,0.10),0_4px_6px_-2px_rgba(16,24,40,0.06)] ${only?.length ? 'p-1.5' : 'py-1'}`}
       >
         {only?.length ? (
           <>
@@ -3047,7 +3047,7 @@ function AnchoredPopover({ anchor, width, height, children }: {
   const top = fitsBelow ? below : Math.max(8, anchor.top - height - 8);
   const left = Math.max(8, Math.min(anchor.left, window.innerWidth - width - 8));
   return createPortal(
-    <div style={{ top, left, width }} className="fixed z-[10001] rounded-lg border border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)] shadow-[0_12px_24px_-6px_rgba(16,24,40,0.18)]">
+    <div data-popup="" style={{ top, left, width }} className="fixed z-[10001] rounded-lg border border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)] shadow-[0_12px_24px_-6px_rgba(16,24,40,0.18)]">
       {children}
     </div>,
     document.body,

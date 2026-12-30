@@ -209,12 +209,14 @@ export function ChartTile({
     themeSeen.current = store.ui.theme;
     setThemeTick((n) => n + 1);
   }, [store.ui.theme]);
+  /* Theme Final looks (chart palette) change CSS only; re-read the colours when one changes. */
+  useEffect(() => { const on = () => setThemeTick((n) => n + 1); window.addEventListener('tf-tweaks', on); return () => window.removeEventListener('tf-tweaks', on); }, []);
   /* The page's theme is applied by App AFTER this tile mounts (a parent's effect runs last), and again on every Light / Dark
    * switch, so a chart read on mount keeps the old colours (a dark-grey total in a Dark donut). Re-read on the next frame. */
   useEffect(() => { let id = 0; const on = () => { cancelAnimationFrame(id); id = requestAnimationFrame(() => setThemeTick((n) => n + 1)); }; window.addEventListener('app-palette-applied', on); return () => { cancelAnimationFrame(id); window.removeEventListener('app-palette-applied', on); }; }, []);
   const cssVar = (n: string, f: string) => getComputedStyle(tokenHost(rootEl.current)).getPropertyValue(n).trim() || f;
-  const pal = useMemo(() => PAL_FALLBACK.map((f, i) => cssVar(`--chart-${i + 1}`, f)), [themeTick]);
-  const otherColor = useMemo(() => cssVar('--chart-other', '#7d8ea3'), [themeTick]);
+  const pal = useMemo(() => PAL_FALLBACK.map((f, i) => cssVar(`--viz-series-${i + 1}`, cssVar(`--chart-${i + 1}`, f))), [themeTick]);
+  const otherColor = useMemo(() => cssVar('--viz-series-other', cssVar('--chart-other', '#7d8ea3')), [themeTick]);
 
   const kind: string = chart?.kind || 'bar';
   /* The additional PMG-ACT-01 kinds render from a stored `chartSpec` through the
@@ -321,12 +323,12 @@ export function ChartTile({
     ink: cssVar('--ink', '#364658'), ink2: cssVar('--ink-2', '#4f6075'),
     muted: cssVar('--dash-text-muted', '#7b8fa5'), border: cssVar('--border', '#dfe5ed'),
     surface: cssVar('--surface', '#ffffff'), font: cssVar('--font', 'Poppins, sans-serif'),
-    primary: cssVar('--chart-1', '#3d8bd0'),   /* a chart's own blue, never the theme's dark primary */
+    primary: cssVar('--viz-seq-7', cssVar('--chart-1', '#3d8bd0')), heatLow: cssVar('--viz-seq-1', cssVar('--chart-heat-low', '#eef4fb')),   /* a chart's own blue, never the theme's dark primary */
   }), [themeTick]);
-  /* A chart whose page mounts with its .dash-root in the same commit (the BOM, Vulnerability and Compliance dashboards)
+  /* A chart whose page mounts with its .dash-root in the same commit (the Vulnerability and Compliance dashboards)
    * reads its tokens before that root exists and falls back to the light values (a white ring round every donut
    * slice in Dark). Re-read once after mount when they turn out to differ. */
-  useEffect(() => { if (cssVar('--surface', '#ffffff') !== tokens.surface || cssVar('--ink', '#364658') !== tokens.ink) setThemeTick((n) => n + 1); }, []);
+  useEffect(() => { if (cssVar('--surface', '#ffffff') !== tokens.surface || cssVar('--viz-series-1', cssVar('--chart-1', '#3d8bd0')) !== pal[0]) setThemeTick((n) => n + 1); }, []);
   /* Token bundle the CHART_OPT builders expect: the theme tokens plus the categorical
    * palette + Other stop, so an additional kind paints from the same --chart-* stops
    * (and repaints on a theme switch via themeTick, which `tokens` already reads). */

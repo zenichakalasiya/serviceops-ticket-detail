@@ -26,7 +26,7 @@ const STAGES: Stage[] = [
   { key: 'submitted', label: 'Submitted', icon: (s) => <LogIn style={{ width: s, height: s }} />, date: 'Wed, Feb 26, 2025 03:02 PM',
     options: [{ label: 'Requested', color: 'var(--blue-40,#3D8BD0)' }, { label: 'Accepted', color: 'var(--green-60,#22A06B)' }, { label: 'Rejected', color: 'var(--red-50,#E5484D)' }], completedLabel: 'Accepted' },
   { key: 'planning', label: 'Planning', icon: (s) => <ClipboardList style={{ width: s, height: s }} />, date: 'Thu, Feb 27, 2025 11:30 AM',
-    options: [{ label: 'In Progress', color: 'var(--yellow-60,#F59E0B)' }, { label: 'Pre Approved', color: '#9CA3AF' }, { label: 'Cancelled', color: 'var(--red-50,#E5484D)' }, { label: 'Completed', color: 'var(--green-60,#22A06B)' }], completedLabel: 'Completed' },
+    options: [{ label: 'In Progress', color: 'var(--yellow-60,#F59E0B)' }, { label: 'Pre Approved', color: 'var(--neutral-50,#9CA3AF)' }, { label: 'Cancelled', color: 'var(--red-50,#E5484D)' }, { label: 'Completed', color: 'var(--green-60,#22A06B)' }], completedLabel: 'Completed' },
   { key: 'approval', label: 'Approval', icon: (s) => <FileCheck style={{ width: s, height: s }} />, date: 'Fri, Feb 28, 2025 02:15 PM',
     options: [{ label: 'Pending', color: 'var(--yellow-60,#F59E0B)' }, { label: 'Approved', color: 'var(--green-60,#22A06B)' }, { label: 'Rejected', color: 'var(--red-50,#E5484D)' }], completedLabel: 'Approved' },
   { key: 'implementation', label: 'Implementation', icon: (s) => <Wrench style={{ width: s, height: s }} />, date: 'Mon, Mar 03, 2025 10:00 AM',
@@ -34,7 +34,7 @@ const STAGES: Stage[] = [
   { key: 'review', label: 'In Review', icon: (s) => <ScanSearch style={{ width: s, height: s }} />, date: 'Tue, Mar 04, 2025 04:45 PM',
     options: [{ label: 'In Progress', color: 'var(--yellow-60,#F59E0B)' }, { label: 'Testing', color: 'var(--green-60,#22A06B)' }, { label: 'Failed', color: 'var(--red-50,#E5484D)' }, { label: 'Passed', color: 'var(--green-60,#22A06B)' }], completedLabel: 'Passed' },
   { key: 'closed', label: 'Closed', icon: (s) => <CheckCheck style={{ width: s, height: s }} />, date: 'Wed, Mar 05, 2025 01:20 PM',
-    options: [{ label: 'Closed', color: '#6B7280' }, { label: 'Cancelled', color: 'var(--red-50,#E5484D)' }], completedLabel: 'Closed' },
+    options: [{ label: 'Closed', color: 'var(--pal-neutral-80,#6B7280)' }, { label: 'Cancelled', color: 'var(--red-50,#E5484D)' }], completedLabel: 'Closed' },
 ];
 
 function resolveStatus(status?: string): { index: number; sub: string } {

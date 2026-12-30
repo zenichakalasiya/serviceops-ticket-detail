@@ -259,7 +259,7 @@ export function AuditTrailsTabContent({ ticketId, entries }: AuditTrailsTabConte
                         onClick={() => setDlPwProtected((v) => !v)}
                         role="switch"
                         aria-checked={dlPwProtected}
-                        className={`relative inline-flex h-[22px] w-10 flex-shrink-0 items-center rounded-full transition-colors duration-200 ease-in-out focus:outline-none ${dlPwProtected ? 'bg-[color:var(--green-50,#22C55E)]' : 'bg-[color:var(--border-color-hover,#D1D5DB)] hover:bg-[color:var(--border-color-hover,#C4C9D0)]'}`}
+                        className={`relative inline-flex h-[22px] w-10 flex-shrink-0 items-center rounded-full transition-colors duration-200 ease-in-out focus:outline-none ${dlPwProtected ? 'bg-[color:var(--switch-on,var(--green-50,#22C55E))]' : 'bg-[color:var(--border-color-hover,#D1D5DB)] hover:bg-[color:var(--border-color-hover,#C4C9D0)]'}`}
                       >
                         <span className={`inline-block size-[18px] rounded-full bg-[color:var(--page-background-color,#fff)] shadow-sm ring-1 ring-black/[0.04] transition-transform duration-200 ease-in-out ${dlPwProtected ? 'translate-x-[20px]' : 'translate-x-[2px]'}`} />
                       </button>

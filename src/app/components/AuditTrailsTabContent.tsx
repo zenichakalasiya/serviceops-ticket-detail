@@ -1,4 +1,5 @@
 import { avatarFill } from './appTheme';
+import { valueInk } from './columnLooks';
 import { Clock, ArrowRight, Filter, Download, Lock, Eye, EyeOff, Calendar, X } from 'lucide-react';
 import { DateField } from './DateField';
 import { useState } from 'react';
@@ -82,7 +83,7 @@ export function AuditTrailsTabContent({ ticketId, entries }: AuditTrailsTabConte
       timestamp: '2024-03-10 11:05:13',
       user: 'System',
       userInitials: 'SYS',
-      userColor: '#6B7280',
+      userColor: 'var(--pal-neutral-80,#6B7280)',
       action: 'Comment Added',
       details: 'Added a new comment to the request',
       changes: []
@@ -124,7 +125,7 @@ export function AuditTrailsTabContent({ ticketId, entries }: AuditTrailsTabConte
       timestamp: '2024-03-09 15:12:18',
       user: 'System',
       userInitials: 'SYS',
-      userColor: '#6B7280',
+      userColor: 'var(--pal-neutral-80,#6B7280)',
       action: 'Ticket Created',
       details: 'Ticket was created by Alex Johnson',
       changes: []
@@ -212,7 +213,7 @@ export function AuditTrailsTabContent({ ticketId, entries }: AuditTrailsTabConte
                         onClick={() => setDlPwProtected((v) => !v)}
                         role="switch"
                         aria-checked={dlPwProtected}
-                        className={`relative inline-flex h-[22px] w-10 flex-shrink-0 items-center rounded-full transition-colors duration-200 ease-in-out focus:outline-none ${dlPwProtected ? 'bg-[color:var(--green-50,#22C55E)]' : 'bg-[color:var(--border-color-hover,#D1D5DB)] hover:bg-[color:var(--border-color-hover,#C4C9D0)]'}`}
+                        className={`relative inline-flex h-[22px] w-10 flex-shrink-0 items-center rounded-full transition-colors duration-200 ease-in-out focus:outline-none ${dlPwProtected ? 'bg-[color:var(--switch-on,var(--green-50,#22C55E))]' : 'bg-[color:var(--border-color-hover,#D1D5DB)] hover:bg-[color:var(--border-color-hover,#C4C9D0)]'}`}
                       >
                         <span className={`inline-block size-[18px] rounded-full bg-[color:var(--page-background-color,#fff)] shadow-sm ring-1 ring-black/[0.04] transition-transform duration-200 ease-in-out ${dlPwProtected ? 'translate-x-[20px]' : 'translate-x-[2px]'}`} />
                       </button>
@@ -320,7 +321,7 @@ export function AuditTrailsTabContent({ ticketId, entries }: AuditTrailsTabConte
                               <span className="text-[color:var(--detail-text-muted,#7B8FA5)]">{change.field}</span>
                               <span className="text-[color:var(--detail-text-faint,#94A3B8)] line-through">{change.oldValue}</span>
                               <ArrowRight size={11} className="text-[color:var(--input-placeholder-color,#CBD5E1)] flex-shrink-0" />
-                              <span className="text-[color:var(--green-70,#059669)] font-medium">{change.newValue}</span>
+                              <span className="font-medium" style={{ color: valueInk(change.field, change.newValue) }}>{change.newValue}</span>
                             </span>
                           ))}
                         </div>

@@ -99,16 +99,16 @@ export function dateRange(value: string, now = new Date()): { from: Date; to: Da
 // ── Shared option sets ─────────────────────────────────────────────────────
 
 const PRIORITY_DOTS: Record<string, string> = {
-  Urgent: 'var(--red-60,#EF4444)', High: 'var(--red-60,#EF4444)', P1: 'var(--red-60,#EF4444)',
-  Medium: 'var(--yellow-60,#F59E0B)', P2: 'var(--yellow-60,#F59E0B)',
-  Low: 'var(--green-50,#22C55E)', P3: 'var(--detail-accent,#3D8BD0)', P4: 'var(--green-50,#22C55E)',
+  Urgent: 'var(--lvl-4,var(--red-60,#EF4444))', High: 'var(--lvl-3,var(--red-60,#EF4444))', P1: 'var(--red-60,#EF4444)',
+  Medium: 'var(--lvl-2,var(--yellow-60,#F59E0B))', P2: 'var(--yellow-60,#F59E0B)',
+  Low: 'var(--lvl-1,var(--green-50,#22C55E))', P3: 'var(--detail-accent,#3D8BD0)', P4: 'var(--green-50,#22C55E)',
 };
 const SEVERITY_DOTS: Record<string, string> = {
-  Critical: 'var(--red-60,#DC2626)', Important: 'var(--orange-65,#EA580C)', High: 'var(--orange-65,#EA580C)',
-  Moderate: 'var(--yellow-60,#F59E0B)', Medium: 'var(--yellow-60,#F59E0B)', Low: 'var(--green-50,#22C55E)', Unspecified: '#94A3B8',
+  Critical: 'var(--lvl-4,var(--red-60,#DC2626))', Important: 'var(--lvl-3,var(--orange-65,#EA580C))', High: 'var(--lvl-3,var(--orange-65,#EA580C))',
+  Moderate: 'var(--lvl-2,var(--yellow-60,#F59E0B))', Medium: 'var(--lvl-2,var(--yellow-60,#F59E0B))', Low: 'var(--lvl-1,var(--green-50,#22C55E))', Unspecified: '#94A3B8',
 };
 const REQ_STATUS_DOTS: Record<string, string> = {
-  Open: 'var(--blue-40,#3D8BD0)', 'In Progress': 'var(--yellow-60,#F59E0B)', Pending: 'var(--yellow-60,#F59E0B)',
+  Open: 'var(--status-open,var(--blue-40,#3D8BD0))', 'In Progress': 'var(--status-progress,var(--yellow-60,#F59E0B))', Pending: 'var(--yellow-60,#F59E0B)',
   Completed: 'var(--green-50,#22C55E)', Resolved: 'var(--green-50,#22C55E)', Closed: '#94A3B8', Cancelled: '#94A3B8',
 };
 
@@ -247,7 +247,7 @@ export const FILTER_SETS: Partial<Record<SearchGroup, GroupFilterSet>> = {
       { id: 'usedBy', label: 'Used By', kind: 'person', section: 'common', get: (h) => person(h.data?.usedBy) },
       { id: 'managedBy', label: 'Managed By', kind: 'person', section: 'common', get: (h) => person(h.data?.managedBy) },
       { id: 'managedByGroup', label: 'Managed By Group', kind: 'select', section: 'module', get: (h) => str(h.data?.managedByGroup) },
-      { id: 'health', label: 'System Health', kind: 'select', section: 'module', options: ['Healthy', 'Warning', 'Critical'], dots: { Healthy: 'var(--green-50,#22C55E)', Warning: 'var(--yellow-60,#F59E0B)', Critical: 'var(--red-60,#EF4444)' }, get: (h) => str(h.data?.systemHealth) },
+      { id: 'health', label: 'System Health', kind: 'select', section: 'module', options: ['Healthy', 'Warning', 'Critical'], dots: { Healthy: 'var(--green-50,#22C55E)', Warning: 'var(--yellow-60,#F59E0B)', Critical: 'var(--lvl-4,var(--red-60,#EF4444))' }, get: (h) => str(h.data?.systemHealth) },
       { id: 'remoteOffice', label: 'Remote Office', kind: 'select', section: 'module', get: (h) => str(h.data?.remoteOffice) },
     ],
   },

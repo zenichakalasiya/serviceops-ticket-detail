@@ -134,7 +134,7 @@ export function PatchVulnEndpointsPanel({ isOpen, onClose, cveId, endpoints }: P
                       <td className="px-4 py-3 whitespace-nowrap">
                         <span className="inline-flex items-center gap-2">
                           <span className="size-2 flex-shrink-0 rounded-full bg-[color:var(--yellow-60-fill,#EAB308)]" />
-                          <button className="inline-block rounded bg-[color:var(--detail-pill-bg,#e8f4fd)] px-2 py-0.5 text-[12px] font-semibold text-[color:var(--page-link-color,#3D8BD0)] transition-colors hover:bg-[color:var(--neutral-lighter,#d0e8f9)]">{c.id}</button>
+                          <button className="inline-block rounded bg-[color:var(--detail-pill-bg,#e8f4fd)] px-2 py-0.5 text-[12px] font-semibold text-[color:var(--id-pill-text,var(--page-link-color,#3D8BD0))] transition-colors hover:bg-[color:var(--neutral-lighter,#d0e8f9)] tf-idpill">{c.id}</button>
                         </span>
                       </td>
                       <td className="px-4 py-3 whitespace-nowrap text-[12px] text-[color:var(--detail-text,#364658)]">{c.hostName}</td>

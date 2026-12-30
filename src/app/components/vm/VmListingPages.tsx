@@ -608,7 +608,7 @@ const cveGroups = (rows: Ticket[], set: VmKpiSet): Group[] => {
   const urgentNoFix = noFix.filter((t) => has(t, 'x_urgentYN')).length;
   const pl = (n: number, one: string, many: string) => `${n.toLocaleString()} ${n === 1 ? one : many}`;
   /* Number colours = the Endpoints listing's KPIs (Zeni, 30 Nov 2026): red #DC2626 = exploited / zero-day,
-     orange #EA580C = high risk, amber #B45309 = needs attention, green = fixed. */
+     orange var(--dual-orange-80-65,#EA580C) = high risk, amber var(--pal-orange-70,#B45309) = needs attention, green = fixed. */
   const priorityCard: Group = { label: 'Total CVEs by Priority', value: rows.length, hint: 'Show every detected CVE',
     crit: (['P0', 'P1'] as const).map((p) => ({ label: p, n: of((t) => has(t, 'x_prio', p)), rules: [r1('x_prio', p)], bg: PRIO_TONE[p].bg, fg: PRIO_TONE[p].text, dot: PRIO_COLOR[p] })),
     blocks: PRIOS.map((p) => ({ label: p, n: of((t) => has(t, 'x_prio', p)), bg: PRIO_TONE[p].bg, fg: PRIO_TONE[p].text, c: PRIO_COLOR[p], rules: [r1('x_prio', p)], hot: p === 'P0' || p === 'P1' })) };
@@ -643,7 +643,7 @@ const cveGroups = (rows: Ticket[], set: VmKpiSet): Group[] => {
       ] },
     { label: 'Likely Exploited (EPSS 10%+)', value: likely, hint: 'Show the CVEs with an EPSS score of 10% or more', filter: [r1('x_epssBand', EPSS_BANDS[0].label, EPSS_BANDS[1].label)],
       crit: [{ label: 'EPSS 50%+', n: band(EPSS_BANDS[0].label), rules: [r1('x_epssBand', EPSS_BANDS[0].label)], tip: 'EPSS score of 50% or more', bg: 'var(--detail-tag-danger-bg,#FEE4E2)', fg: 'var(--detail-tag-danger-text,#912018)', dot: 'var(--detail-tag-danger-text,#B42318)' }],
-      blocks: EPSS_BANDS.map((b, i) => ({ label: ['50%+', '10–50%', '1–10%', '<1%'][i], n: band(b.label), bg: ['var(--red-20,#F8C4BF)', 'var(--red-20,#FBDAD7)', 'var(--detail-tag-warning-bg,#FFEAD5)', '#F2F4F7'][i], fg: ['var(--detail-tag-danger-text,#912018)', 'var(--detail-tag-danger-text,#B42318)', 'var(--detail-tag-danger-text,#C4320A)', '#475467'][i], c: ['var(--detail-tag-danger-text,#B42318)', 'var(--detail-tag-warning-text,#EF6820)', 'var(--detail-tag-warning-text,#F5B041)', 'var(--border-color-hover,#CBD5E1)'][i], rules: [r1('x_epssBand', b.label)], tip: `EPSS: ${b.label.toLowerCase()}`, hot: i === 0 })) },
+      blocks: EPSS_BANDS.map((b, i) => ({ label: ['50%+', '10–50%', '1–10%', '<1%'][i], n: band(b.label), bg: ['var(--red-20,#F8C4BF)', 'var(--red-20,#FBDAD7)', 'var(--detail-tag-warning-bg,#FFEAD5)', '#F2F4F7'][i], fg: ['var(--detail-tag-danger-text,#912018)', 'var(--detail-tag-danger-text,#B42318)', 'var(--detail-tag-danger-text,#C4320A)', 'var(--pal-neutral-100,#475467)'][i], c: ['var(--detail-tag-danger-text,#B42318)', 'var(--detail-tag-warning-text,#EF6820)', 'var(--detail-tag-warning-text,#F5B041)', 'var(--border-color-hover,#CBD5E1)'][i], rules: [r1('x_epssBand', b.label)], tip: `EPSS: ${b.label.toLowerCase()}`, hot: i === 0 })) },
   ];
 };
 /* Split KPI cards: each card is a TOTAL plus the slices it divides into, and both are doors — the

@@ -37,7 +37,7 @@ export function SummaryStaleNotice({
           </span>
           <span
             className="whitespace-nowrap bg-clip-text text-transparent"
-            style={{ backgroundImage: 'linear-gradient(90deg, #4CB1FE 0%, #731EFB 55%, #F911E3 100%)' }}
+            style={{ backgroundImage: 'linear-gradient(90deg, var(--pal-blue-30,#4CB1FE) 0%, var(--pal-purple-70,#731EFB) 55%, var(--pal-purple-70,#F911E3) 100%)' }}
           >
             New conversations added — Regenerate
           </span>

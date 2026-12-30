@@ -1,16 +1,16 @@
 <div className="mt-6 border-2 border-[#3D8BD0] rounded-lg overflow-hidden bg-white shadow-sm" ref={collaborateFormRef}>
               {/* Collaborate Header */}
               <div className="bg-[#F9FAFB] px-4 py-3 border-b border-[#DFE5ED] flex items-center justify-between">
-                <h3 className="text-sm font-semibold text-[#364658]">Collaborate</h3>
+                <h3 className="text-sm font-semibold text-[color:var(--dual-neutral-110-80,#364658)]">Collaborate</h3>
                 <div className="flex items-center gap-2">
                   <div className="flex items-center gap-1.5 px-2 py-1 bg-white border border-[#DFE5ED] rounded text-[#7B8FA5]">
                     <Lock size={12} />
                     <span className="text-xs">Not visible to requester</span>
                   </div>
-                  <button className="text-[#7B8FA5] hover:text-[#364658]">
+                  <button className="text-[#7B8FA5] hover:text-[color:var(--dual-neutral-110-80,#364658)]">
                     <Maximize2 size={16} />
                   </button>
-                  <button className="text-[#7B8FA5] hover:text-[#364658]" onClick={() => setShowCollaborateEditor(false)}>
+                  <button className="text-[#7B8FA5] hover:text-[color:var(--dual-neutral-110-80,#364658)]" onClick={() => setShowCollaborateEditor(false)}>
                     <X size={16} />
                   </button>
                 </div>
@@ -26,7 +26,7 @@
                       contentEditable
                       dangerouslySetInnerHTML={{ __html: collaborateContent }}
                       onInput={(e) => setCollaborateContent(e.currentTarget.innerHTML)}
-                      className="w-full min-h-[192px] text-sm text-[#364658] focus:outline-none bg-transparent"
+                      className="w-full min-h-[192px] text-sm text-[color:var(--dual-neutral-110-80,#364658)] focus:outline-none bg-transparent"
                       style={{
                         wordBreak: 'break-word',
                         whiteSpace: 'pre-wrap'
@@ -53,7 +53,7 @@
                   <div className="flex items-center gap-1">
                   <div className="relative" ref={aiAssistMenuCollaborateRef}>
                     <button 
-                      className="flex items-center gap-1.5 px-3 py-1.5 rounded hover:bg-[#F0F8FF] text-xs font-medium text-[#364658]"
+                      className="flex items-center gap-1.5 px-3 py-1.5 rounded hover:bg-[#F0F8FF] text-xs font-medium text-[color:var(--dual-neutral-110-80,#364658)]"
                       style={{ background: 'linear-gradient(125deg, rgba(61, 139, 208, 0.12) 9.82%, rgba(108, 229, 232, 0.12) 73.33%, rgba(28, 229, 177, 0.12) 136.84%)' }}
                       onClick={() => setShowAIAssistMenuCollaborate(!showAIAssistMenuCollaborate)}
                     >
@@ -79,8 +79,8 @@
                               // Handle rephrase action
                             }}
                           >
-                            <RefreshCw size={14} className="text-[#364658]" />
-                            <span className="text-xs text-[#364658]">Rephrase</span>
+                            <RefreshCw size={14} className="text-[color:var(--dual-neutral-110-80,#364658)]" />
+                            <span className="text-xs text-[color:var(--dual-neutral-110-80,#364658)]">Rephrase</span>
                           </button>
                           
                           {/* Make longer */}
@@ -91,8 +91,8 @@
                               // Handle make longer action
                             }}
                           >
-                            <TextCursorInput size={14} className="text-[#364658]" />
-                            <span className="text-xs text-[#364658]">Make longer</span>
+                            <TextCursorInput size={14} className="text-[color:var(--dual-neutral-110-80,#364658)]" />
+                            <span className="text-xs text-[color:var(--dual-neutral-110-80,#364658)]">Make longer</span>
                           </button>
                           
                           {/* Make shorter */}
@@ -103,8 +103,8 @@
                               // Handle make shorter action
                             }}
                           >
-                            <Minimize2 size={14} className="text-[#364658]" />
-                            <span className="text-xs text-[#364658]">Make shorter</span>
+                            <Minimize2 size={14} className="text-[color:var(--dual-neutral-110-80,#364658)]" />
+                            <span className="text-xs text-[color:var(--dual-neutral-110-80,#364658)]">Make shorter</span>
                           </button>
                           
                           {/* Change tone */}
@@ -117,8 +117,8 @@
                               }}
                             >
                               <div className="flex items-center gap-2">
-                                <Wand2 size={14} className="text-[#364658]" />
-                                <span className="text-xs text-[#364658]">Change tone</span>
+                                <Wand2 size={14} className="text-[color:var(--dual-neutral-110-80,#364658)]" />
+                                <span className="text-xs text-[color:var(--dual-neutral-110-80,#364658)]">Change tone</span>
                               </div>
                               <ChevronRight size={14} className="text-[#7B8FA5]" />
                             </button>
@@ -135,8 +135,8 @@
                                       // Handle professional tone action
                                     }}
                                   >
-                                    <Briefcase size={14} className="text-[#364658]" />
-                                    <span className="text-xs text-[#364658]">Professional</span>
+                                    <Briefcase size={14} className="text-[color:var(--dual-neutral-110-80,#364658)]" />
+                                    <span className="text-xs text-[color:var(--dual-neutral-110-80,#364658)]">Professional</span>
                                   </button>
                                   
                                   <button 
@@ -147,8 +147,8 @@
                                       // Handle empathetic tone action
                                     }}
                                   >
-                                    <Heart size={14} className="text-[#364658]" />
-                                    <span className="text-xs text-[#364658]">Empathetic</span>
+                                    <Heart size={14} className="text-[color:var(--dual-neutral-110-80,#364658)]" />
+                                    <span className="text-xs text-[color:var(--dual-neutral-110-80,#364658)]">Empathetic</span>
                                   </button>
                                   
                                   <button 
@@ -159,8 +159,8 @@
                                       // Handle concise tone action
                                     }}
                                   >
-                                    <Zap size={14} className="text-[#364658]" />
-                                    <span className="text-xs text-[#364658]">Concise</span>
+                                    <Zap size={14} className="text-[color:var(--dual-neutral-110-80,#364658)]" />
+                                    <span className="text-xs text-[color:var(--dual-neutral-110-80,#364658)]">Concise</span>
                                   </button>
                                   
                                   <button 
@@ -171,8 +171,8 @@
                                       // Handle formal tone action
                                     }}
                                   >
-                                    <FileText size={14} className="text-[#364658]" />
-                                    <span className="text-xs text-[#364658]">Formal</span>
+                                    <FileText size={14} className="text-[color:var(--dual-neutral-110-80,#364658)]" />
+                                    <span className="text-xs text-[color:var(--dual-neutral-110-80,#364658)]">Formal</span>
                                   </button>
                                   
                                   <button 
@@ -183,8 +183,8 @@
                                       // Handle friendly tone action
                                     }}
                                   >
-                                    <SmilePlus size={14} className="text-[#364658]" />
-                                    <span className="text-xs text-[#364658]">Friendly</span>
+                                    <SmilePlus size={14} className="text-[color:var(--dual-neutral-110-80,#364658)]" />
+                                    <span className="text-xs text-[color:var(--dual-neutral-110-80,#364658)]">Friendly</span>
                                   </button>
                                 </div>
                               </div>
@@ -282,7 +282,7 @@
                   </div>
 
                   {/* Right Side - Send Button */}
-                  <button className="px-4 py-1.5 bg-[#3D8BD0] text-white rounded-lg hover:bg-[#2F7AB8] text-xs font-medium">
+                  <button className="px-4 py-1.5 bg-[#3D8BD0] text-white rounded-lg hover:bg-[color:var(--pal-cyan-60,#2F7AB8)] text-xs font-medium">
                     Send
                   </button>
                 </div>

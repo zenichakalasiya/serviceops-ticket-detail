@@ -31,7 +31,7 @@ const WD3 = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'];
 /* Local palette copies — runtime imports back into ProjectPlanningTab would be
    a direct two-file cycle (it renders this component). */
 const STATUS_DOT: Record<string, string> = { Open: '#3D8BD0', 'In Progress': '#6366F1', Pending: '#fb923c', Closed: '#22A06B' };
-const PRIORITY_DOT: Record<string, string> = { Low: '#22C55E', Medium: '#F59E0B', High: '#F97316', Urgent: '#DC2626' };
+const PRIORITY_DOT: Record<string, string> = { Low: 'var(--lvl-1,#22C55E)', Medium: 'var(--lvl-2,#F59E0B)', High: 'var(--lvl-3,#F97316)', Urgent: 'var(--lvl-4,#DC2626)' };
 
 const sameDay = (a: Date, b: Date) =>
   a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate();
@@ -124,7 +124,7 @@ function PlanTip({ row, children }: { row: Row; children: React.ReactElement }) 
               {summary ? (
                 <Layers size={14} className="text-[color:var(--detail-text-secondary,#64748B)]" />
               ) : milestone ? (
-                <Diamond size={13} className="fill-[#F59E0B] text-[#F59E0B]" />
+                <Diamond size={13} className="fill-[color:var(--dual-yellow-80-60,#F59E0B)] text-[color:var(--dual-yellow-80-60,#F59E0B)]" />
               ) : (
                 <ListChecks size={14} className="text-[color:var(--detail-accent,#3D8BD0)]" />
               )}
@@ -665,7 +665,7 @@ export function ProjectGanttView({ items }: { items: PlanItem[] }) {
                         className={`flex-shrink-0 text-[color:var(--detail-text-muted,#7B8FA5)] transition-transform ${isCollapsed ? '-rotate-90' : ''}`}
                       />
                       <span className="min-w-0 flex-1 truncate text-[12.5px] font-semibold text-[color:var(--page-text-color,#1E293B)]">{it.name}</span>
-                      {row.overdue && <span className="size-1.5 flex-shrink-0 rounded-full bg-[#DC2626]" />}
+                      {row.overdue && <span className="size-1.5 flex-shrink-0 rounded-full bg-[color:var(--pal-red-60,#DC2626)]" />}
                       <span className="flex-shrink-0 text-[10.5px] font-medium tabular-nums text-[color:var(--detail-text-faint,#94A3B8)]">
                         {count} {count === 1 ? 'item' : 'items'}
                       </span>
@@ -701,7 +701,7 @@ export function ProjectGanttView({ items }: { items: PlanItem[] }) {
                   >
                     <span className="flex w-full items-center gap-2">
                       {milestone ? (
-                        <span className="block size-[9px] flex-shrink-0 rotate-45 rounded-[2px] bg-[#F59E0B]" />
+                        <span className="block size-[9px] flex-shrink-0 rotate-45 rounded-[2px] bg-[color:var(--dual-yellow-80-60,#F59E0B)]" />
                       ) : (
                         <span className="size-1.5 flex-shrink-0 rounded-full" style={{ backgroundColor: tone }} />
                       )}
@@ -740,7 +740,7 @@ export function ProjectGanttView({ items }: { items: PlanItem[] }) {
                           className="absolute top-1/2 -translate-x-1/2 -translate-y-1/2 cursor-default"
                           style={{ left: `${pct(row.startMs + DAY_MS / 2)}%` }}
                         >
-                          <span className="block size-[13px] rotate-45 rounded-[2px] bg-[#F59E0B] ring-2 ring-[color:var(--page-background-color,#fff)] shadow-[0_1px_2px_rgba(16,24,40,0.15)]" />
+                          <span className="block size-[13px] rotate-45 rounded-[2px] bg-[color:var(--dual-yellow-80-60,#F59E0B)] ring-2 ring-[color:var(--page-background-color,#fff)] shadow-[0_1px_2px_rgba(16,24,40,0.15)]" />
                         </span>
                       </PlanTip>
                     ) : (

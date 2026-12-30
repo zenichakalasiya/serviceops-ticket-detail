@@ -112,7 +112,7 @@ const notifyTo = (): SelectOption[] => [
   ...GROUPS_185.map((g) => ({ value: g, label: g, group: 'Technician groups' })),
 ];
 export const requesterNames = () => PEOPLE_185.map(personLabel);
-const requesters = (): SelectOption[] => PEOPLE_185.map((p) => ({ value: personLabel(p), label: p.name, hint: p.email.includes('@') ? p.email : undefined, avatar: { initials: p.initials, color: '#7B8FA5' } }));
+const requesters = (): SelectOption[] => PEOPLE_185.map((p) => ({ value: personLabel(p), label: p.name, hint: p.email.includes('@') ? p.email : undefined, avatar: { initials: p.initials, color: 'var(--neutral-60,#7B8FA5)' } }));
 const departments = () => opts(DEPARTMENTS_185);
 const locations = () => opts(LOCATIONS_185);
 const vendors = () => opts(VENDORS_185);

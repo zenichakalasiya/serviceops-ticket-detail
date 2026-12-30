@@ -34,8 +34,8 @@ function PickOne<T extends { id: string }>({ title, rows, cols, fields, selected
         <ColumnFilterSearch rows={rows} fields={fields} query={f.query} onQuery={f.setQuery} conditions={f.conditions} onConditions={f.setConditions} placeholder="Search, or filter by a column" className="min-w-0 flex-1" />
         {extra}
       </div>
-      <div className="min-h-0 flex-1 overflow-auto px-2">
-        <table className="w-full">
+      <div className="min-h-0 flex-1 overflow-auto">
+        <table className="w-full [&_tr>:first-child]:!pl-5 [&_tr>:last-child]:!pr-5">
           <thead className="sticky top-0 z-[1] border-b border-[color:var(--detail-border,#e5e7eb)] bg-[color:var(--page-background-color,#fff)]">
             <tr><th className="w-10" />{cols.map((c) => <th key={c.label} className={th}>{c.label}</th>)}</tr>
           </thead>

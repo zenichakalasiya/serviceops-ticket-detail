@@ -294,7 +294,7 @@ export function PatchComputersTab({ computers, setComputers, onInstall, hideBuck
         <div className="relative flex-shrink-0">
           <button
             onClick={() => setShowOffice((v) => !v)}
-            className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded border text-[13px] font-medium transition-colors ${office !== ALL_ENDPOINTS ? 'bg-[color:var(--detail-pill-bg,#EBF5FF)] border-[color:var(--detail-accent,#3D8BD0)] text-[color:var(--detail-accent,#3D8BD0)]' : 'bg-[color:var(--page-background-color,#fff)] border-[color:var(--detail-border,#DFE5ED)] text-[color:var(--detail-text,#364658)] hover:bg-[color:var(--detail-surface,#F5F7FA)] hover:border-[color:var(--detail-accent,#3D8BD0)]'}`}
+            data-switch="" aria-pressed={office !== ALL_ENDPOINTS} className={`inline-flex items-center gap-1.5 whitespace-nowrap px-2.5 py-1.5 rounded text-[13px] font-medium transition-colors ${office !== ALL_ENDPOINTS ? 'border border-[color:var(--switch-active-border,var(--detail-accent,#3D8BD0))] bg-[color:var(--switch-active-bg,var(--detail-pill-bg,#EBF5FF))] text-[color:var(--switch-active-text,var(--detail-accent,#3D8BD0))]' : 'border border-[color:var(--switch-border,var(--default-button-border,#DFE5ED))] bg-[color:var(--switch-bg,var(--page-background-color,#fff))] text-[color:var(--switch-text,var(--default-button-text,#364658))] hover:bg-[color:var(--switch-hover-bg,var(--dropdown-hover-background,#F5F7FA))] hover:border-[color:var(--switch-hover-border,var(--detail-accent,#3D8BD0))]'}`}
           >
             <Building2 size={14} className={office !== ALL_ENDPOINTS ? 'text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text-muted,#7B8FA5)]'} />
             {office}
@@ -351,10 +351,10 @@ export function PatchComputersTab({ computers, setComputers, onInstall, hideBuck
             <button
               key={b}
               onClick={() => setBucket(b)}
-              className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded border text-[13px] font-medium transition-colors ${bucket === b ? 'bg-[color:var(--detail-pill-bg,#EBF5FF)] border-[color:var(--detail-accent,#3D8BD0)] text-[color:var(--detail-accent,#3D8BD0)]' : 'bg-[color:var(--page-background-color,#fff)] border-[color:var(--detail-border,#DFE5ED)] text-[color:var(--detail-text,#364658)] hover:bg-[color:var(--detail-surface,#F5F7FA)] hover:border-[color:var(--detail-accent,#3D8BD0)]'}`}
+              data-switch="" aria-pressed={bucket === b} className={`inline-flex items-center gap-1.5 whitespace-nowrap px-2.5 py-1.5 rounded text-[13px] font-medium transition-colors ${bucket === b ? 'border border-[color:var(--switch-active-border,var(--detail-accent,#3D8BD0))] bg-[color:var(--switch-active-bg,var(--detail-pill-bg,#EBF5FF))] text-[color:var(--switch-active-text,var(--detail-accent,#3D8BD0))]' : 'border border-[color:var(--switch-border,var(--default-button-border,#DFE5ED))] bg-[color:var(--switch-bg,var(--page-background-color,#fff))] text-[color:var(--switch-text,var(--default-button-text,#364658))] hover:bg-[color:var(--switch-hover-bg,var(--dropdown-hover-background,#F5F7FA))] hover:border-[color:var(--switch-hover-border,var(--detail-accent,#3D8BD0))]'}`}
             >
               {b}
-              <span className={`inline-flex items-center justify-center min-w-[18px] h-[18px] px-1 rounded-full text-[11px] font-semibold ${bucket === b ? 'bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] text-[color:var(--on-fill,#fff)]' : 'bg-[color:var(--detail-segment-active-bg,#EEF2F6)] text-[color:var(--detail-text-secondary,#64748B)]'}`}>
+              <span className={`inline-flex items-center justify-center min-w-[18px] h-[18px] px-1 rounded-full text-[11px] font-semibold tabular-nums ${bucket === b ? 'bg-[color:var(--switch-count-on-bg,var(--primary-button-bg,#3D8BD0))] text-[color:var(--switch-count-on-text,var(--primary-button-text,#fff))]' : 'bg-[color:var(--switch-count-bg,var(--detail-segment-active-bg,#EEF2F6))] text-[color:var(--switch-count-text,var(--detail-text-secondary,#64748B))]'}`}>
                 {counts[b]}
               </span>
             </button>
@@ -475,9 +475,9 @@ export function PatchComputersTab({ computers, setComputers, onInstall, hideBuck
                 <OsBadge osName={c.osName} dotColor="var(--yellow-60,#EAB308)" size="lg" />
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center gap-2">
-                    <span className="inline-block whitespace-nowrap rounded bg-[color:var(--detail-pill-bg,#e8f4fd)] px-1.5 py-0.5 text-[11px] font-semibold text-[color:var(--detail-accent,#3D8BD0)]">{c.id}</span>
+                    <span className="tf-idpill inline-block whitespace-nowrap rounded bg-[color:var(--detail-pill-bg,#e8f4fd)] px-1.5 py-0.5 text-[11px] font-semibold text-[color:var(--id-pill-text,var(--detail-accent,#3D8BD0))]">{c.id}</span>
                   </div>
-                  <button className="block mt-1 text-[13px] font-semibold text-[color:var(--page-link-color,#3D8BD0)] hover:underline truncate text-left max-w-full" title={c.hostName}>{c.hostName}</button>
+                  <button className="block mt-1 text-[13px] font-semibold text-[color:var(--detail-text,#364658)] hover:underline truncate text-left max-w-full" title={c.hostName}>{c.hostName}</button>
                 </div>
                 {!hideActions && (
                   <button
@@ -491,7 +491,7 @@ export function PatchComputersTab({ computers, setComputers, onInstall, hideBuck
               </div>
 
               {/* Details */}
-              <div className="mt-3 pt-3 border-t border-[color:var(--detail-border-soft,#F0F2F5)] grid grid-cols-2 gap-x-3 gap-y-2">
+              <div data-rec-grid="" className="mt-3 pt-3 border-t border-[color:var(--detail-border-soft,#F0F2F5)] grid grid-cols-2 gap-x-3 gap-y-2">
                 <div className="min-w-0"><div className="text-[11px] text-[color:var(--detail-text-faint,#9CA3AF)]">IP Address</div><div className="text-[12px] text-[color:var(--detail-text,#364658)] truncate">{c.ipAddress}</div></div>
                 {/* Package Deployment cards mirror that page's column set (Poller + Agent
                     Credential Profile + Service Pack, no System Health). */}
@@ -571,7 +571,7 @@ export function PatchComputersTab({ computers, setComputers, onInstall, hideBuck
                 <td className="px-4 py-3 whitespace-nowrap">
                   <span className="inline-flex items-center gap-2">
                     <OsBadge osName={c.osName} dotColor="var(--yellow-60,#EAB308)" size="sm" />
-                    <button className="inline-block rounded bg-[color:var(--detail-pill-bg,#e8f4fd)] px-2 py-0.5 text-[12px] font-semibold text-[color:var(--page-link-color,#3D8BD0)] hover:bg-[color:var(--neutral-lighter,#d0e8f9)] transition-colors">{c.id}</button>
+                    <button className="inline-block rounded bg-[color:var(--detail-pill-bg,#e8f4fd)] px-2 py-0.5 text-[12px] font-semibold text-[color:var(--id-pill-text,var(--page-link-color,#3D8BD0))] hover:bg-[color:var(--neutral-lighter,#d0e8f9)] transition-colors">{c.id}</button>
                   </span>
                 </td>
                 <td className="px-4 py-3 whitespace-nowrap text-[12px] text-[color:var(--detail-text,#364658)]"><span className="block max-w-[130px] truncate">{c.hostName}</span></td>

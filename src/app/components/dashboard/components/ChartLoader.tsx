@@ -141,7 +141,7 @@ export function ChartLoader({
 }: any) {
   const C = (i: number) => (mono
     ? `color-mix(in srgb, var(--picker-ico) ${MONO[(i - 1) % MONO.length]}%, var(--surface))`
-    : `var(--chart-${i})`);
+    : `var(--viz-series-${i}, var(--chart-${i}))`);
 
   const [lineIdx, setLineIdx] = useState(0);
   const [phase, setPhase] = useState(0);

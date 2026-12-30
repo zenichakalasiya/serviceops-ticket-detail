@@ -140,7 +140,7 @@ export function TasksTabContent({ tasks, onAddTask, onEditTask, onUpdateTask, on
       onDragLeave={() => { if (dragOverId === task.id) setDragOverId(null); }}
       onDrop={(e) => { e.preventDefault(); reorderTasks(draggingId, task.id); setDraggingId(null); setDragOverId(null); }}
       onDragEnd={() => { setDraggingId(null); setDragOverId(null); }}
-      className={`relative bg-[color:var(--page-background-color,#fff)] border rounded-lg pl-2 pr-3.5 py-3 transition-all group ${draggingId === task.id ? 'opacity-40' : ''} ${dragOverId === task.id && draggingId && draggingId !== task.id ? 'border-[color:var(--detail-accent,#3D8BD0)] shadow-[0_0_0_2px_rgba(61,139,208,0.15)]' : 'border-[color:var(--detail-border-soft,#EEF1F5)] hover:border-[color:var(--detail-border,#DDE3EC)] hover:shadow-[0_1px_3px_rgba(16,24,40,0.06)]'}`}
+      data-task-card="" className={`relative bg-[color:var(--page-background-color,#fff)] border rounded-lg pl-2 pr-3.5 py-3 transition-all group ${draggingId === task.id ? 'opacity-40' : ''} ${dragOverId === task.id && draggingId && draggingId !== task.id ? 'border-[color:var(--detail-accent,#3D8BD0)] shadow-[0_0_0_2px_rgba(61,139,208,0.15)]' : 'border-[color:var(--detail-border-soft,#EEF1F5)] hover:border-[color:var(--detail-border,#DDE3EC)] hover:shadow-[0_1px_3px_rgba(16,24,40,0.06)]'}`}
     >
       <div className="flex items-start gap-2">
         <div className="mt-0.5 cursor-grab active:cursor-grabbing text-[color:var(--input-placeholder-color,#CBD5E1)] group-hover:text-[color:var(--detail-text-faint,#94A3B8)] transition-colors flex-shrink-0" title="Drag to reorder">

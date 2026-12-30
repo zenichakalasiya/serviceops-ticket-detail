@@ -68,7 +68,7 @@ export function VmFixCvesTab({ id }: { id: string }) {
                   <td className="px-4 py-3"><SevDot s={c.severity} /></td>
                   <td className="px-4 py-3"><Cvss n={c.cvss} /></td>
                   <td className={`${tdMuted} tabular-nums`}>{fmtPct(c.epss)}</td>
-                  <td className="px-4 py-3 text-[13px]">{kev.has(c.id) ? <span className="inline-flex items-center gap-2 text-[color:var(--detail-tag-danger-text,#B42318)]"><span className="size-2 rounded-full bg-[color:var(--red-60-fill,#DC2626)]" />Yes</span> : <span className="text-[color:var(--detail-text-muted,#7B8FA5)]">No</span>}</td>
+                  <td className="px-4 py-3 text-[13px]">{kev.has(c.id) ? <span className="inline-flex items-center gap-2 text-[color:var(--detail-tag-danger-text,#B42318)]"><span className="size-2 rounded-full bg-current" />Yes</span> : <span className="text-[color:var(--detail-text-muted,#7B8FA5)]">No</span>}</td>
                   <td className={`${c.exploitCount ? td : tdMuted} tabular-nums`}>{c.exploitCount}</td>
                   {ownUpdate && <td className={`${tdMuted} ${mono}`} title={f.cveKbs?.[c.id] ? `The update Microsoft lists for this CVE, included in ${f.key}` : undefined}>{f.cveKbs?.[c.id] ?? '—'}</td>}
                   <td className={`${tdMuted} whitespace-nowrap`}>{fmtDay(c.published)}</td>

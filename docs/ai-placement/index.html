@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI chat placement</title>
+<meta name="claude:search" content="A proposal page comparing five ways to open the global AI chat in the ServiceOps product: a bottom pill, a top bar button, a right-edge tab, a floating button and a left rail tile. It shows screenshots of each option, how the docked chat narrows the page and record drawers, and a list of challenges and edge cases with their status. Also called an AI assistant placement study or copilot entry point review.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1726);--ink:light-dark(#10223a,#e6edf6);--soft:light-dark(#53627a,#9fb0c6);--line:light-dark(#dbe3ee,#233349);--band:light-dark(#4fb3e8,#13456b);--onband:light-dark(#0b2236,#eaf6ff);--acc:light-dark(#ff7a1a,#ff8f3d);--card:light-dark(#f4f8fc,#102036);--ok:light-dark(#0b7a4b,#4fd69a);--open:light-dark(#b45309,#f5b04a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Outfit,Inter,sans-serif;line-height:1.08;margin:0}
+h1{font-size:clamp(32px,4.4vw,50px)}h2{font-size:clamp(24px,2.8vw,32px);margin-bottom:12px}h3{font-size:19px}
+p{margin:0 0 12px;max-width:70ch}
+img{max-width:100%;display:block;border-radius:10px;border:1px solid var(--line)}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.top{background:var(--band);color:var(--onband)}
+.top p{color:var(--onband);opacity:.92;font-size:17px}
+.wrap{max-width:1240px;margin:0 auto}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:32px;align-items:center}
+.hero img{border:0;box-shadow:0 18px 50px rgba(5,20,40,.35)}
+.pick{display:inline-block;margin-top:6px;padding:8px 14px;border-radius:8px;background:var(--acc);color:#1b0d00;font-weight:600}
+.scroll{display:flex;gap:18px;overflow-x:auto;padding:14px max(5vw,16px);border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:2}
+.scroll a{color:var(--soft);text-decoration:none;font-weight:500;font-size:14px;white-space:nowrap}
+.scroll a:hover{color:var(--ink)}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.opt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:28px;padding:28px 0;border-top:1px solid var(--line)}
+.opt .meta{display:grid;gap:10px}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:2px 10px;border-radius:999px;background:var(--card);border:1px solid var(--line)}
+.tag.rec{background:var(--acc);color:#1b0d00;border-color:transparent}
+dl{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:6px 14px;margin:6px 0 0;font-size:15px}
+dt{color:var(--soft)}dd{margin:0}
+.shots{display:grid;gap:12px}
+.cap{font-size:13px;color:var(--soft);margin-top:6px}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:16px}
+.step{background:var(--card);border-radius:10px;padding:14px}
+.step b{display:block;margin-bottom:4px}
+.step span{font-size:14px;color:var(--soft)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:10px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--soft);font-weight:600}
+.st{font-weight:600;white-space:nowrap}.st.ok{color:var(--ok)}.st.op{color:var(--open)}
+.cmp td:not(:first-child){text-align:center}.cmp td:first-child{font-weight:500}
+.y{color:var(--ok);font-weight:700}.n{color:#d64545;font-weight:700}.m{color:var(--open);font-weight:700}
+footer{font-size:13px;color:var(--soft)}
+@media(max-width:860px){.hero,.opt,.grid2{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<section class="band top">
+  <div class="wrap hero">
+    <div>
+      <h1>Open AI from a bottom pill on every page, and dock it so the page makes room</h1>
+      <p style="margin-top:16px">We compared five ways into one global AI chat across listings, record drawers, dashboards, admin and create pages. The bottom pill (V1, Monday.com's pattern) is the only one that is visible everywhere, sits next to the work, and never fights the top bar or the left rail.</p>
+      <p>Whichever way in wins, the chat behaves the same once open: it floats, or docks on the right and the whole screen, record drawers included, narrows to make room. Ctrl+J opens it from anywhere.</p>
+      <span class="pick">Recommended: V1 bottom pill + docked chat + Ctrl+J</span>
+    </div>
+    <img src="shots/ap-4-drawer-docked.png" alt="A request record open with the AI chat docked on the right; the record drawer has narrowed to sit beside the chat with nothing overlapping">
+  </div>
+</section>
+
+<nav class="scroll">
+  <a href="#dock">How docking works</a><a href="#options">The five options</a><a href="#compare">Side by side</a><a href="#edges">Challenges and edge cases</a><a href="#decide">Decisions needed</a>
+</nav>
+
+<section class="band" id="dock">
+  <div class="wrap">
+    <h2>Docked, the page makes room instead of being covered</h2>
+    <p>The overlap you saw (the chat card sitting on top of a record's header and fields) came from the chat floating over everything. Now, when the chat is docked on the right, the product shrinks to the space left of it.</p>
+    <div class="steps">
+      <div class="step"><b>Page</b><span>Listings, dashboards and admin narrow by the chat's width. Grids and cards reflow; wide tables scroll.</span></div>
+      <div class="step"><b>Record drawer</b><span>Goes to its small view, exactly like the restore button, and sits beside the chat. Undocking puts it back to full.</span></div>
+      <div class="step"><b>Full-screen pages</b><span>Create forms and other full-screen shells narrow too, so their footer buttons stay reachable.</span></div>
+      <div class="step"><b>Laptop screens</b><span>Below 1600px wide, the dashboard's list panel folds so the widgets keep their size.</span></div>
+    </div>
+    <div class="grid2" style="margin-top:24px">
+      <div><img src="shots/ae-2-create.png" alt="Create Patch Deployment page narrowed beside the docked chat"><div class="cap">Create page, 1366px laptop: form, guide and footer all fit beside the chat.</div></div>
+      <div><img src="shots/ae-3-dash1366.png" alt="Dashboard at 1366px with the list panel folded and the chat docked"><div class="cap">Dashboard, 1366px: the list panel folds so widgets keep readable titles.</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="options" style="background:var(--card)">
+  <div class="wrap">
+    <h2>Five ways in, all live in the product</h2>
+    <p>Switch between them with the V1 to V5 pill beside the Motadata logo. The chat itself is the same in all five; only the entry point and the first open change.</p>
+
+    <div class="opt">
+      <div class="meta"><div><span class="tag rec">V1 · Recommended</span></div><h3>Bottom pill</h3>
+        <p>A small "Ask, create, analyze" pill at the bottom centre of every page. Click it and it widens into a box with a suggestion for the page you are on (Tab accepts it). Sending opens the answer docked on the right.</p>
+        <dl><dt>First open</dt><dd>Docked, page narrows</dd><dt>Over a record</dt><dd>Centres on the drawer, above its reply bar</dd><dt>Watch out for</dt><dd>Bottom bars: pagination and the reply bar are handled; the bulk-selection bar is not yet</dd></dl></div>
+      <div class="shots"><img src="shots/ap-2-pill-wide.png" alt="Bottom pill widened into an input on the requests listing, above the pagination bar"><img src="shots/ap-3-v1-docked.png" alt="Requests listing narrowed beside the docked chat after sending a question"></div>
+    </div>
+
+    <div class="opt">
+      <div class="meta"><div><span class="tag">V2</span></div><h3>Top bar button</h3>
+        <p>An "Ask AI" button beside global search. The chat first opens as a floating card under the top bar. Drag it to the right edge to dock.</p>
+        <dl><dt>First open</dt><dd>Floating card</dd><dt>Over a record</dt><dd>The drawer covers the top bar, so an edge tab stands in for the button</dd><dt>Watch out for</dt><dd>Needs that stand-in on every full-screen surface; two ways in to learn</dd></dl></div>
+      <div class="shots"><img src="shots/ap-8-v2-floating.png" alt="Dashboard with the Ask AI button in the top bar and the chat floating under it"><img src="shots/ap-7-v2-drawer-edge.png" alt="Record drawer covering the top bar, with the Ask AI edge tab on the right edge as the stand-in"></div>
+    </div>
+
+    <div class="opt">
+      <div class="meta"><div><span class="tag">V3</span></div><h3>Right edge tab</h3>
+        <p>A slim "Ask AI" tab on the right edge, on every page and over every drawer. It opens the chat docked.</p>
+        <dl><dt>First open</dt><dd>Docked, page narrows</dd><dt>Over a record</dt><dd>Always reachable</dd><dt>Watch out for</dt><dd>Easy to miss; sits near the drawer's right icon rail</dd></dl></div>
+      <div class="shots"><img src="shots/ap-9-v3-docked.png" alt="Dashboard narrowed beside the chat opened from the edge tab"></div>
+    </div>
+
+    <div class="opt">
+      <div class="meta"><div><span class="tag">V4</span></div><h3>Floating button</h3>
+        <p>A round AI button in the bottom-right corner. The chat opens as a card above it.</p>
+        <dl><dt>First open</dt><dd>Floating card</dd><dt>Over a record</dt><dd>Reachable</dd><dt>Watch out for</dt><dd>That corner is busy (the dashboard's own + button; it sits above it there). Reads as a support chat.</dd></dl></div>
+      <div class="shots"><img src="shots/ap-10-v4-fab.png" alt="Dashboard with the round AI button lifted above the dashboard's add button in the bottom-right corner"></div>
+    </div>
+
+    <div class="opt">
+      <div class="meta"><div><span class="tag">V5 · Last option</span></div><h3>Left rail tile</h3>
+        <p>The prototype's placement: a tile at the top of the left rail. The chat opens as a card beside the rail.</p>
+        <dl><dt>First open</dt><dd>Floating card by the rail</dd><dt>Over a record</dt><dd>The drawer leaves the rail visible</dd><dt>Watch out for</dt><dd>The rail is already 20 modules long; AI reads as one more module, not a helper for every page</dd></dl></div>
+      <div class="shots"><img src="shots/ap-12-v5-open.png" alt="Chat floating beside the left rail on the dashboard"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="compare">
+  <div class="wrap">
+    <h2>V1 is the only one that passes every page without a stand-in</h2>
+    <div class="scroll" style="position:static;border:0;padding:0">
+    <table class="cmp">
+      <thead><tr><th></th><th>V1 Pill</th><th>V2 Top bar</th><th>V3 Edge tab</th><th>V4 Button</th><th>V5 Rail</th></tr></thead>
+      <tbody>
+        <tr><td>Visible on listings</td><td class="y">Yes</td><td class="y">Yes</td><td class="y">Yes</td><td class="y">Yes</td><td class="y">Yes</td></tr>
+        <tr><td>Visible over a record drawer</td><td class="y">Yes</td><td class="m">Stand-in</td><td class="y">Yes</td><td class="y">Yes</td><td class="y">Yes</td></tr>
+        <tr><td>Visible on full-screen create pages</td><td class="y">Yes</td><td class="m">Stand-in</td><td class="y">Yes</td><td class="y">Yes</td><td class="n">No</td></tr>
+        <tr><td>Easy to discover</td><td class="y">High</td><td class="y">High</td><td class="n">Low</td><td class="m">Medium</td><td class="m">Medium</td></tr>
+        <tr><td>Type without opening the panel first</td><td class="y">Yes</td><td class="n">No</td><td class="n">No</td><td class="n">No</td><td class="n">No</td></tr>
+        <tr><td>Adds clutter to existing chrome</td><td class="y">No</td><td class="m">Top bar</td><td class="y">No</td><td class="m">Busy corner</td><td class="n">Rail</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="edges" style="background:var(--card)">
+  <div class="wrap">
+    <h2>Most edge cases are handled; six still need work</h2>
+    <table class="stack">
+      <thead><tr><th>Case</th><th>What happens</th><th>Status</th></tr></thead>
+      <tbody id="edgeRows"></tbody>
+    </table>
+  </div>
+</section>
+
+<section class="band" id="decide">
+  <div class="wrap">
+    <h2>Three decisions before this moves to development</h2>
+    <div class="steps" style="grid-template-columns:repeat(3,minmax(0,1fr))">
+      <div class="step"><b>Which way in</b><span>V1 recommended. V3 is the fallback if the team wants zero visual weight on the page.</span></div>
+      <div class="step"><b>First open: docked or floating</b><span>Monday docks on first send; floating suits people who only want a quick answer. We open V1 docked.</span></div>
+      <div class="step"><b>Reply with AI</b><span>It now opens the chat instead of drafting in the reply box. Keep that, or leave drafting in the composer?</span></div>
+    </div>
+    <footer style="margin-top:28px">Screenshots from the ServiceOps prototype (dark theme, 1440px and 1366px). The chat answers from sample dashboard data.</footer>
+  </div>
+</section>
+
+<script>
+{
+const rows=[
+['The top bar is hidden by a record drawer or full-screen page','The docked chat runs full height and pushes the drawer; V2 shows an edge tab in place of its top-bar button','ok'],
+['Chat card covered the record header (the overlap seen earlier)','Docking narrows the drawer to its small view beside the chat; floating cards now start under the top bar','ok'],
+['A record opens while the chat is docked','It arrives in its small view next to the chat, not behind it','ok'],
+['Existing AI buttons on a record (Investigate, Find similar, Suggest KB, Reply with AI, the right panel Ask AI box)','All open this one chat, docked, with the request already asked','ok'],
+['Bottom bars: listing pagination, record reply bar','The pill lifts above them','ok'],
+['Dashboard on a 1366px laptop','List panel folds while docked; returns on undock','ok'],
+['Requester portal','No AI launcher there; it is the customer\u2019s page','ok'],
+['The chat\u2019s context still says the dashboard on a request','The chat only knows dashboards today; it needs page and record context (listing filters, record id)','op'],
+['Bulk-selection bar on listings','Pill and bulk bar share the bottom centre; pill should step aside while rows are selected','op'],
+['First-visit tour on a record','The tour overlay sits above the chat; the chat should close or wait while a tour runs','op'],
+['Screens below 1100px','Docking leaves too little room; the chat should switch to floating over the page','op'],
+['Workflow builder and Support Portal builder','Full-screen editors are pushed by the same rule but not yet checked by eye','op'],
+['Remembering floating or docked','Kept while you move between pages; lost on reload','op']
+];
+document.getElementById('edgeRows').innerHTML=rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td class="st ${r[2]}">${r[2]==='ok'?'Handled':'Open'}</td></tr>`).join('');
+}
+</script>
+</body>
+</html>

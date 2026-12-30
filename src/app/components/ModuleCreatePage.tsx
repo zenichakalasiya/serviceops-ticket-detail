@@ -1,4 +1,5 @@
 import { ApprovalPill } from './ApprovalPill';
+import { DateField } from './DateField';
 import { CreateFormHelp, hasFormHelp } from './CreateFormHelp';
 import { SteppedDrawerShell, SteppedPageShell } from './CreateFormStepped';
 import { SummaryAside } from './CreateFormOneScreen';
@@ -17,6 +18,7 @@ import type { PickerColumn } from './CreatePatchDeployment';
 import { Paginated } from './Paginated';
 import { MultiPickField } from './MultiPickField';
 import { Tooltip, TooltipContent, TooltipTrigger } from './ui/tooltip';
+import { SeverityCell } from './columnLooks';
 import {
   AgentSplit, CreatePageShell, EmptyAssetsArt, EmptyCisArt, EmptyColumnsArt, EmptyConditionsArt, EmptyEndpointsArt, EmptyItemsArt,
   EmptyOfficesArt, EmptyPackagesArt, EmptyPatchesArt, EmptyRegistryArt, FilesField, FormField, Pills, RemoveBtn, RichTextField,
@@ -90,7 +92,6 @@ const money = (n: number) => n.toLocaleString('en-IN', { maximumFractionDigits: 
 
 const pill = (id: string) => <span className="flex-shrink-0 whitespace-nowrap rounded bg-[color:var(--detail-pill-bg,#e8f4fd)] px-1.5 py-0.5 text-[11px] font-medium text-[color:var(--detail-accent,#3D8BD0)]">{id}</span>;
 const greyPill = (id: string) => <span className="flex-shrink-0 whitespace-nowrap rounded bg-[color:var(--detail-segment-active-bg,#EEF2F6)] px-1.5 py-0.5 text-[11px] font-medium text-[color:var(--detail-text,#364658)]">{id}</span>;
-const sevDot = (s: string) => ({ Critical: 'var(--red-60,#DC2626)', Important: 'var(--orange-65,#F97316)', Moderate: 'var(--yellow-60,#EAB308)', Low: 'var(--green-50,#22C55E)' } as Record<string, string>)[s] ?? '#94A3B8';
 const agentDot = () => <span className="size-2 flex-shrink-0 rounded-full bg-[color:var(--yellow-60-fill,#F5C518)]" />;
 
 /** A borderless table inside a TargetBox. */
@@ -167,7 +168,7 @@ const PATCH_COLS: Col<PatchRow>[] = [
   { h: 'ID', w: '96px', c: (p) => greyPill(p.id) },
   { h: 'Name', w: '300px', c: (p) => <span className="text-[13px] text-[color:var(--detail-text,#364658)]">{clip(p.name, 290)}</span> },
   { h: 'Patch Category', w: '140px', c: (p) => nowrap(p.category) },
-  { h: 'Severity', w: '110px', c: (p) => <span className="inline-flex items-center gap-1.5 whitespace-nowrap"><span className="size-2 rounded-full" style={{ backgroundColor: sevDot(p.severity) }} />{p.severity}</span> },
+  { h: 'Severity', w: '110px', c: (p) => <span className="inline-flex whitespace-nowrap">{/* One severity look (SeverityCell), Zeni 22 Dec 2026 */}<SeverityCell label={p.severity} /></span> },
   { h: 'Approval Status', w: '130px', c: (p) => <ApprovalPill value={p.approval} /> },
   { h: 'Application', w: '190px', c: (p) => clip(p.application, 180) },
   { h: 'Release Date', w: '190px', c: (p) => nowrap(p.releaseDate) },
@@ -467,6 +468,9 @@ export function ModuleCreatePage({ spec, target, onClose, embedded }: { spec: Mo
         break;
       case 'date':
       case 'datetime':
+        // The product date field (calendar popup), not the browser's own date box (Zeni, 17 Dec 2026).
+        control = <DateField mode={f.kind === 'date' ? 'date' : 'datetime'} value={(val as string) ?? ''} onChange={(v) => set(f.key, v)} placeholder={f.kind === 'date' ? 'Select date' : 'Select date and time'} className={`!h-8 !py-0 !rounded !text-[12px] !border-[color:var(--form-field-border,var(--detail-border,#DFE5ED))] !bg-[color:var(--form-field-bg,var(--page-background-color,#fff))] ${bad ? '!border-[var(--red-50,#F25C4E)]' : ''}`} />;
+        break;
       case 'time':
         control = <input type={f.kind === 'date' ? 'date' : f.kind === 'time' ? 'time' : 'datetime-local'} value={(val as string) ?? ''} onChange={(e) => set(f.key, e.target.value)} className={`${inputCls} ${bad ? '!border-[var(--red-50,#F25C4E)]' : ''}`} />;
         break;

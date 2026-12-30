@@ -153,7 +153,7 @@ function PolicyTile({ row, onOpen }: { row: Ticket; onOpen: () => void }) {
           <div className="truncate text-[11px] text-[color:var(--detail-text-muted,#7B8FA5)]">Compliance Score</div>
           <div className={metric} style={{ color: scanned ? scoreColor(score) : 'var(--detail-text-faint,#94A3B8)' }}>{scanned ? `${score}%` : '—'}</div>
           <span className="mt-1 block h-1 overflow-hidden rounded-full bg-[color:var(--detail-segment-active-bg,#EEF2F6)]">
-            <span className="block h-full rounded-full" style={{ width: `${scanned ? score : 0}%`, backgroundColor: scoreColor(score) }} />
+            <span className="block h-full rounded-full" style={{ width: `${scanned ? score : 0}%`, backgroundColor: score >= 90 ? `var(--score-good, ${scoreColor(score)})` : score >= 70 ? `var(--score-mid, ${scoreColor(score)})` : `var(--score-low, ${scoreColor(score)})` }} />
           </span>
         </div>
         <div className="min-w-0">

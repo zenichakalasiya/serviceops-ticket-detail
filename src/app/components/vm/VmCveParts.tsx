@@ -7,6 +7,7 @@ import { AlertTriangle, Bug, CalendarClock, ChevronDown, ChevronLeft, ChevronRig
 import { Tooltip, TooltipContent, TooltipTrigger } from '../ui/tooltip';
 import { Popover, PopoverContent, PopoverTrigger } from '../ui/popover';
 import { Card, Empty, extLink, FoldBox, PropCard } from './VmShared';
+import { SeverityCell } from '../columnLooks';
 import { cveStatus, fmtDay, fmtPct, sevLabel, toDate, VM_DATA_UPDATED } from './vmData';
 import type { VmCve, VmExploit } from './vmData';
 import { useDrawerStack } from '../DrawerStack';
@@ -47,19 +48,19 @@ export function RiskIndicators({ c, panel }: { c: VmCve; /** the right panel's s
   const exploited = c.kev || c.vendorExploited || c.zeroDay === 'exploited_before_patch' || c.zeroDay === 'active_no_fix';
   const xs = c.exploits ?? [];
   const xpN = Math.max(xs.length, c.exploitCount ?? 0);
-  if (!exploited && !c.ransom && !xpN) return panel ? <Card fill title="Risk indicators"><span className="text-[13px] text-[color:var(--detail-text-muted,#7B8FA5)]">No sign of exploitation: it is not in CISA KEV and has no known public exploit.</span></Card> : null;
+  if (!exploited && !c.ransom && !xpN) return panel ? <Card widget fill title="Risk indicators"><span className="text-[13px] text-[color:var(--detail-text-muted,#7B8FA5)]">No sign of exploitation: it is not in CISA KEV and has no known public exploit.</span></Card> : null;
   type Item = { key: string; icon: React.ReactNode; title: string; sub: string; n?: number; bd: string; bg: string; chip: string; fg: string; expand?: boolean };
   const items: Item[] = [
     ...(exploited ? [{ key: 'ex', icon: <AlertTriangle size={15} />, title: 'Actively exploited', sub: c.kev ? `CISA KEV${c.kevAdded ? ` · listed ${fmtDay(c.kevAdded)}` : ''}` : 'Reported by Microsoft', bd: 'var(--red-20,#FECDCA)', bg: 'var(--detail-tag-danger-bg,#FEF3F2)', chip: 'var(--red-05,#FEE4E2)', fg: 'var(--detail-tag-danger-text,#D92D20)' }] : []),
     ...(c.ransom ? [{ key: 'rw', icon: <Skull size={15} />, title: 'Used in ransomware campaigns', sub: 'CISA KEV', bd: 'var(--yellow-30,#FEDF89)', bg: 'var(--detail-tag-warning-bg,#FFFAEB)', chip: 'var(--detail-tag-warning-bg,#FEF0C7)', fg: 'var(--detail-tag-warning-text,#DC6803)' }] : []),
-    ...(xpN ? [{ key: 'xp', icon: <Bug size={15} />, title: 'Known exploits', n: xpN, sub: 'Metasploit, Exploit-DB', bd: 'var(--indigo-20,#D9D6FE)', bg: 'var(--detail-pill-bg,#F4F3FF)', chip: '#EBE9FE', fg: 'var(--purple-70,#6938EF)', expand: xs.length > 0 }] : []),
+    ...(xpN ? [{ key: 'xp', icon: <Bug size={15} />, title: 'Known exploits', n: xpN, sub: 'Metasploit, Exploit-DB', bd: 'var(--indigo-20,#D9D6FE)', bg: 'var(--detail-pill-bg,#F4F3FF)', chip: 'var(--dual-purple-10-100,#EBE9FE)', fg: 'var(--purple-70,#6938EF)', expand: xs.length > 0 }] : []),
   ];
   const list = open && xs.length > 0 && <div className="mt-2 rounded-lg border border-[color:var(--border-color-hover,#D9D6FE)] bg-[color:var(--detail-pill-bg,#F4F3FF)] px-4 py-3"><ExploitList xs={xs} /></div>;
   const chev = <ChevronDown size={15} className={`flex-shrink-0 text-[color:var(--detail-text-muted,#7B8FA5)] transition-transform ${open ? 'rotate-180' : ''}`} />;
   const ic = 'flex size-7 flex-shrink-0 items-center justify-center rounded';
   /* The Overview's card (Zeni, 27 Nov 2026): one indicator per row; Known exploits opens its links underneath. */
   if (panel) return (
-    <Card fill title="Risk indicators" count={items.length}>
+    <Card widget fill title="Risk indicators" count={items.length}>
       <div className="space-y-2">
         {items.map((it) => {
           const body = (
@@ -211,7 +212,7 @@ const pc = (x: number) => `${(x * 100).toFixed(x < 0.0001 ? 3 : x < 0.1 ? 2 : 1)
 const shortDay = (s: string) => { const d = toDate(s); return d ? `${['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][d.getMonth()]} ${d.getDate()}` : s; };
 const EPSS_INFO = 'EPSS estimates the chance of exploitation attempts being observed in the next 30 days. It is published daily by FIRST.';
 /* The score's colour (Zeni, 26 Nov 2026): above 90% red, above 50% orange, above 10% yellow, else green. */
-const epssTone = (x: number) => (x > 0.9 ? { bg: 'var(--detail-tag-danger-bg,#FEF3F2)', fg: 'var(--detail-tag-danger-text,#B42318)' } : x > 0.5 ? { bg: 'var(--detail-tag-warning-bg,#FFF4ED)', fg: 'var(--detail-tag-danger-text,#C4320A)' } : x > 0.1 ? { bg: 'var(--detail-tag-warning-bg,#FEFBE8)', fg: 'var(--detail-tag-warning-text,#A15C07)' } : { bg: 'var(--detail-tag-success-bg,#ECFDF3)', fg: 'var(--detail-tag-success-text,#15803D)' });
+const epssTone = (x: number) => (x > 0.9 ? { fam: 'red', bg: 'var(--detail-tag-danger-bg,#FEF3F2)', fg: 'var(--detail-tag-danger-text,#B42318)' } : x > 0.5 ? { fam: 'orange', bg: 'var(--detail-tag-warning-bg,#FFF4ED)', fg: 'var(--detail-tag-danger-text,#C4320A)' } : x > 0.1 ? { fam: 'yellow', bg: 'var(--detail-tag-warning-bg,#FEFBE8)', fg: 'var(--detail-tag-warning-text,#A15C07)' } : { fam: 'green', bg: 'var(--detail-tag-success-bg,#ECFDF3)', fg: 'var(--detail-tag-success-text,#15803D)' });
 const SCORE_TILE = 'flex min-h-[88px] flex-col justify-center rounded-lg px-4 py-3';
 /* The score to two decimals ("99.93%"), and its likelihood word (Zeni, 1 Dec 2026). */
 const pc2 = (x: number) => (x >= 0.0001 ? `${(x * 100).toFixed(2)}%` : pc(x));
@@ -222,7 +223,7 @@ export function EpssCard({ c, noInfo }: { c: VmCve; /** no ⓘ beside the title 
   const last = series[series.length - 1];
   const score = last ? last[1] : c.epss;
   const [hover, setHover] = useState<number | null>(null);
-  if (!score && !series.length) return <Card fill title="EPSS Score"><Empty>FIRST has not scored this CVE yet.</Empty></Card>;
+  if (!score && !series.length) return <Card widget fill title="EPSS Score"><Empty>FIRST has not scored this CVE yet.</Empty></Card>;
   const peak = series.length ? series.reduce((a, p) => (p[1] > a[1] ? p : a)) : null;
   const W = 600, H = 140;
   let chart: React.ReactNode = null;
@@ -253,7 +254,7 @@ export function EpssCard({ c, noInfo }: { c: VmCve; /** no ⓘ beside the title 
           {peak && (() => { const pk = series.indexOf(peak), lx = (pk / (series.length - 1)) * 100, ly = (y(peak[1]) / H) * 100, tone = epssTone(peak[1]); return (
             <>
               <span className="pointer-events-none absolute z-[1] size-3 -translate-x-1/2 -translate-y-1/2 rounded-full ring-2 ring-[color:var(--page-background-color,#fff)]" style={{ left: `${lx}%`, top: `${ly}%`, backgroundColor: tone.fg }} />
-              {hover === null && <span className={`pointer-events-none absolute z-[1] whitespace-nowrap rounded-sm px-1.5 py-0.5 text-[11px] font-medium ${lx > 80 ? '-translate-x-full' : lx < 20 ? '' : '-translate-x-1/2'}`} style={{ left: `calc(${lx}% + ${lx > 80 ? 8 : lx < 20 ? -8 : 0}px)`, top: `calc(${ly}% - 28px)`, backgroundColor: tone.bg, color: tone.fg }}>Highest {pc(peak[1])} · {shortDay(peak[0])}</span>}
+              {hover === null && <span className={`pointer-events-none absolute z-[1] whitespace-nowrap rounded-sm px-1.5 py-0.5 text-[11px] font-medium ${lx > 80 ? '-translate-x-full' : lx < 20 ? '' : '-translate-x-1/2'}`} data-tf-tone={tone.fam} style={{ left: `calc(${lx}% + ${lx > 80 ? 8 : lx < 20 ? -8 : 0}px)`, top: `calc(${ly}% - 28px)`, backgroundColor: tone.bg, color: `var(--tone-ink, ${tone.fg})` }}>Highest {pc(peak[1])} · {shortDay(peak[0])}</span>}
             </>
           ); })()}
           {hover !== null && (
@@ -270,13 +271,13 @@ export function EpssCard({ c, noInfo }: { c: VmCve; /** no ⓘ beside the title 
     );
   }
   return (
-    <Card fill title="EPSS Score"
+    <Card widget fill title="EPSS Score"
       /* The likelihood tag is gone and the footnote moved into this info icon (Zeni, 26 Nov 2026). */
       titleExtra={noInfo ? undefined : <Tooltip delayDuration={0}><TooltipTrigger asChild><button type="button" aria-label="What EPSS is" className="inline-flex text-[color:var(--detail-text-faint,#94A3B8)] hover:text-[color:var(--detail-accent,#3D8BD0)]"><Info size={14} /></button></TooltipTrigger><TooltipContent side="top" className="max-w-[300px] text-wrap">{EPSS_INFO}</TooltipContent></Tooltip>}>
       <div className="flex items-stretch gap-3">
-        <div className={`${SCORE_TILE} min-w-0 flex-1`} style={{ backgroundColor: epssTone(score).bg }}>
+        <div className={`${SCORE_TILE} min-w-0 flex-1`} data-tf-tone={epssTone(score).fam} style={{ backgroundColor: epssTone(score).bg }}>
           <div className="text-[12px] text-[color:var(--detail-text-secondary,#64748B)]">Next 30 days</div>
-          <div className="flex items-center gap-2"><span className="text-[34px] font-semibold leading-10 tabular-nums" style={{ color: epssTone(score).fg }}>{pc2(score)}</span><span className="inline-flex rounded-sm bg-[color:var(--page-background-color,#fff)] px-2 py-0.5 text-[12px] font-semibold" style={{ color: epssTone(score).fg }}>{epssWord(score)}</span></div>
+          <div className="flex items-center gap-2"><span className="text-[34px] font-semibold leading-10 tabular-nums" style={{ color: `var(--tone-ink, ${epssTone(score).fg})` }}>{pc2(score)}</span><span className="inline-flex rounded-sm bg-[color:var(--page-background-color,#fff)] px-2 py-0.5 text-[12px] font-semibold" style={{ color: `var(--tone-ink, ${epssTone(score).fg})` }}>{epssWord(score)}</span></div>
           <div className="text-[12px] text-[color:var(--detail-text-secondary,#64748B)]">chance of exploitation</div>
         </div>
       </div>
@@ -333,7 +334,7 @@ export function CvssCard({ c, noInfo }: { c: VmCve; /** no ⓘ beside the title 
   const v = parseVec(cur.vector);
   const sev = !cur.score ? '' : cur.score >= 9 && cur.ver !== '2.0' ? 'Critical' : cur.score >= 7 ? 'High' : cur.score >= 4 ? 'Medium' : 'Low';
   /* Critical red · High orange · Medium yellow · Low green (Zeni, 26 Nov 2026) — the EPSS tiles' four tones. */
-  const tone = sev === 'Critical' ? { bg: 'var(--detail-tag-danger-bg,#FEF3F2)', fg: 'var(--detail-tag-danger-text,#B42318)' } : sev === 'High' ? { bg: 'var(--detail-tag-warning-bg,#FFF4ED)', fg: 'var(--detail-tag-danger-text,#C4320A)' } : sev === 'Medium' ? { bg: 'var(--detail-tag-warning-bg,#FEFBE8)', fg: 'var(--detail-tag-warning-text,#A15C07)' } : { bg: 'var(--detail-tag-success-bg,#ECFDF3)', fg: 'var(--detail-tag-success-text,#15803D)' };
+  const tone = sev === 'Critical' ? { fam: 'red', bg: 'var(--detail-tag-danger-bg,#FEF3F2)', fg: 'var(--detail-tag-danger-text,#B42318)' } : sev === 'High' ? { fam: 'orange', bg: 'var(--detail-tag-warning-bg,#FFF4ED)', fg: 'var(--detail-tag-danger-text,#C4320A)' } : sev === 'Medium' ? { fam: 'yellow', bg: 'var(--detail-tag-warning-bg,#FEFBE8)', fg: 'var(--detail-tag-warning-text,#A15C07)' } : { fam: 'green', bg: 'var(--detail-tag-success-bg,#ECFDF3)', fg: 'var(--detail-tag-success-text,#15803D)' };
   const arrow = 'flex size-7 items-center justify-center rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text-secondary,#64748B)] transition-colors hover:border-[color:var(--detail-accent,#3D8BD0)] hover:text-[color:var(--detail-accent,#3D8BD0)]';
   /* Title "CVSS Score" with an ⓘ like EPSS; the VERSION is a dropdown on the card's RIGHT (Zeni, 30 Nov 2026).
      With one version it is plain text — there is nothing to change to. */
@@ -354,13 +355,14 @@ export function CvssCard({ c, noInfo }: { c: VmCve; /** no ⓘ beside the title 
     </Popover>
   );
   return (
-    <Card fill title="CVSS Score" right={picker}
+    <Card widget fill title="CVSS Score" right={picker}
       titleExtra={noInfo ? undefined : <Tooltip delayDuration={0}><TooltipTrigger asChild><button type="button" aria-label="What CVSS is" className="inline-flex text-[color:var(--detail-text-faint,#94A3B8)] hover:text-[color:var(--detail-accent,#3D8BD0)]"><Info size={14} /></button></TooltipTrigger><TooltipContent side="top" className="max-w-[300px] text-wrap">{CVSS_INFO}</TooltipContent></Tooltip>}>
       <div className="flex h-full flex-col">
-      <div className={`${SCORE_TILE} !flex-row !justify-start items-center gap-4`} style={{ backgroundColor: cur.score ? tone.bg : 'var(--detail-surface,#F9FAFB)' }}>
-        <div className="text-[34px] font-semibold leading-10 tabular-nums" style={{ color: cur.score ? tone.fg : 'var(--detail-text-muted,#7B8FA5)' }}>{cur.score ? cur.score.toFixed(1) : '—'}</div>
+      <div className={`${SCORE_TILE} !flex-row !justify-start items-center gap-4`} data-tf-tone={cur.score ? tone.fam : undefined} style={{ backgroundColor: cur.score ? tone.bg : 'var(--detail-surface,#F9FAFB)' }}>
+        <div className="text-[34px] font-semibold leading-10 tabular-nums" style={{ color: cur.score ? `var(--tone-ink, ${tone.fg})` : 'var(--detail-text-muted,#7B8FA5)' }}>{cur.score ? cur.score.toFixed(1) : '—'}</div>
         <div className="min-w-0">
-          {cur.score ? <span className="inline-flex rounded-sm bg-[color:var(--page-background-color,#fff)] px-2 py-0.5 text-[12px] font-semibold" style={{ color: tone.fg }}>{sev}</span> : <span className="text-[13px] text-[color:var(--detail-text-muted,#7B8FA5)]">Not scored</span>}
+          {/* One severity look (SeverityCell), Zeni 22 Dec 2026 */}
+          {cur.score ? <span className="inline-flex"><SeverityCell label={sev} /></span> :<span className="text-[13px] text-[color:var(--detail-text-muted,#7B8FA5)]">Not scored</span>}
           {cur.vector && <div className="mt-1 break-all text-[11px] text-[color:var(--detail-text-secondary,#64748B)]">{cur.vector}</div>}
         </div>
       </div>
@@ -398,7 +400,7 @@ export function CweCard({ c, fill = false, inPanel }: { c: VmCve; /** Stretch to
       {!c.cwes?.length ? <span className="text-[13px] text-[color:var(--detail-text-muted,#7B8FA5)]">No weakness (CWE) is assigned to this CVE.</span> : (
         <div className="grid grid-cols-1 gap-3">
           {c.cwes.map((w) => (
-            <div key={w.id} className="rounded bg-[color:var(--detail-surface,#F9FAFB)] px-3 py-2.5">
+            <div key={w.id} className="rounded bg-[color:var(--detail-surface,#F9FAFB)] px-3 py-2.5 [:root[data-theme=dark-theme]_&]:border [:root[data-theme=dark-theme]_&]:border-[color:var(--detail-border,#e5e7eb)] [:root[data-theme=dark-theme]_&]:bg-transparent">
               <div className="flex items-center justify-between gap-2">
                 <span className="text-[13px] font-semibold text-[color:var(--detail-text,#364658)]">{w.id}</span>
                 <a className={`flex flex-shrink-0 items-center gap-1 text-[12px] ${extLink}`} href={`https://cwe.mitre.org/data/definitions/${w.id.replace('CWE-', '')}.html`} target="_blank" rel="noopener noreferrer">Reference<ExternalLink size={11} /></a>
@@ -422,7 +424,7 @@ export function AdvisoryCards({ c }: { c: VmCve }) {
   cards.push({ name: 'NVD', url: `https://nvd.nist.gov/vuln/detail/${c.id}`, kv: [['Published', fmtDay(c.published)], ['Status', cveStatus(c)]] });
   cards.push({ name: 'CVE.org', url: `https://www.cve.org/CVERecord?id=${c.id}`, kv: [['Published', fmtDay(c.published)]] });
   return (
-    <Card fill title="Advisory details" count={cards.length}>
+    <Card widget fill title="Advisory details" count={cards.length}>
       <div className="grid grid-cols-2 gap-3">
         {cards.map((a) => (
           <div key={a.name} className="rounded bg-[color:var(--detail-surface,#F9FAFB)] px-3 py-2.5">

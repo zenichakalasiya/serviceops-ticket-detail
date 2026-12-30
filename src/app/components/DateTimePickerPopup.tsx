@@ -78,36 +78,43 @@ export function DateTimePickerPopup({
     ? Math.max(8, vw - W - 94)
     : Math.min(Math.max(8, anchorRect ? anchorRect.left : 80), vw - W - 8);
   const estH = withTime ? 470 : 430;
-  const top = anchorRect
-    ? (anchorRect.bottom + estH + 8 > vh ? Math.max(8, anchorRect.top - estH - 8) : anchorRect.bottom + 6)
-    : 80;
+  // Open below the field, 4px clear like a dropdown. With no room below, open ABOVE it pinned by its
+  // BOTTOM edge (the real height varies, so a guessed top left a wide gap over the field).
+  const above = !!anchorRect && anchorRect.bottom + estH + 8 > vh && anchorRect.top > vh - anchorRect.bottom;
+  const pos: { top?: number; bottom?: number } = !anchorRect ? { top: 80 } : above ? { bottom: vh - anchorRect.top + 4 } : { top: anchorRect.bottom + 4 };
 
   return createPortal(
     <>
-      <div className="fixed inset-0 z-[70]" onClick={onClose} />
-      <div className="fixed z-[71] w-[300px] bg-[color:var(--page-background-color,#fff)] rounded-lg shadow-xl border border-[color:var(--detail-border,#E5E7EB)] p-3" style={{ top, left }}>
+      <div className="fixed inset-0 z-[10070]" onClick={onClose} />
+      <div data-popup="" data-dp="" className="fixed z-[10071] w-[300px] bg-[color:var(--page-background-color,#fff)] rounded-lg shadow-xl border border-[color:var(--detail-border,#E5E7EB)] p-3" style={{ ...pos, left }}>
       {/* Current value */}
-      <div className="flex items-center justify-between border border-[color:var(--detail-border,#DFE5ED)] rounded-md px-3 py-2 mb-3">
-        <span className="text-[13px] text-[color:var(--detail-text,#364658)]">{formatTop(sel, withTime)}</span>
+      <button
+        type="button"
+        data-field="" data-field-open={showTime ? '' : undefined}
+        onClick={() => { if (withTime) setShowTime((s) => !s); }}
+        title={withTime ? 'Set the time' : undefined}
+        className={`w-full flex items-center justify-between border border-[color:var(--detail-border,#DFE5ED)] rounded-md px-3 py-2 mb-3 text-left focus:outline-none focus:border-[color:var(--focus-color,#3D8BD0)] transition-colors ${withTime ? 'cursor-pointer' : 'cursor-default'}`}
+      >
+        <span data-field-value="" className="text-[13px] text-[color:var(--detail-text,#364658)]">{formatTop(sel, withTime)}</span>
         <Clock size={16} className="text-[color:var(--detail-text-muted,#7B8FA5)]" />
-      </div>
+      </button>
 
       {/* Month navigation */}
       <div className="flex items-center justify-between mb-2 px-1">
         <div className="flex items-center gap-0.5">
-          <button onClick={() => setViewY(viewY - 1)} title="Previous year" className="p-1 text-[color:var(--detail-text-muted,#7B8FA5)] hover:text-[color:var(--detail-text,#364658)]"><ChevronsLeft size={16} /></button>
-          <button onClick={prevMonth} title="Previous month" className="p-1 text-[color:var(--detail-text-muted,#7B8FA5)] hover:text-[color:var(--detail-text,#364658)]"><ChevronLeft size={16} /></button>
+          <button onClick={() => setViewY(viewY - 1)} title="Previous year" data-dp-nav="" className="p-1 text-[color:var(--detail-text-muted,#7B8FA5)] hover:text-[color:var(--detail-text,#364658)]"><ChevronsLeft size={16} /></button>
+          <button onClick={prevMonth} title="Previous month" data-dp-nav="" className="p-1 text-[color:var(--detail-text-muted,#7B8FA5)] hover:text-[color:var(--detail-text,#364658)]"><ChevronLeft size={16} /></button>
         </div>
-        <span className="text-[14px] font-semibold text-[color:var(--detail-text,#364658)]">{MONTHS[viewM]} {viewY}</span>
+        <span data-dp-title="" className="text-[14px] font-semibold text-[color:var(--detail-text,#364658)]">{MONTHS[viewM]} {viewY}</span>
         <div className="flex items-center gap-0.5">
-          <button onClick={nextMonth} title="Next month" className="p-1 text-[color:var(--detail-text-muted,#7B8FA5)] hover:text-[color:var(--detail-text,#364658)]"><ChevronRight size={16} /></button>
-          <button onClick={() => setViewY(viewY + 1)} title="Next year" className="p-1 text-[color:var(--detail-text-muted,#7B8FA5)] hover:text-[color:var(--detail-text,#364658)]"><ChevronsRight size={16} /></button>
+          <button onClick={nextMonth} title="Next month" data-dp-nav="" className="p-1 text-[color:var(--detail-text-muted,#7B8FA5)] hover:text-[color:var(--detail-text,#364658)]"><ChevronRight size={16} /></button>
+          <button onClick={() => setViewY(viewY + 1)} title="Next year" data-dp-nav="" className="p-1 text-[color:var(--detail-text-muted,#7B8FA5)] hover:text-[color:var(--detail-text,#364658)]"><ChevronsRight size={16} /></button>
         </div>
       </div>
 
       {/* Weekday row */}
       <div className="grid grid-cols-7">
-        {WEEKDAYS.map((w) => <div key={w} className="text-center text-[12px] font-medium text-[color:var(--detail-text-muted,#7B8FA5)] py-1">{w}</div>)}
+        {WEEKDAYS.map((w) => <div key={w} data-dp-weekday="" className="text-center text-[12px] font-medium text-[color:var(--detail-text-muted,#7B8FA5)] py-1">{w}</div>)}
       </div>
 
       {/* Days */}
@@ -116,11 +123,12 @@ export function DateTimePickerPopup({
           <button
             key={i}
             onClick={() => pickDay(c.day, c.m)}
+            data-dp-day={c.m !== 0 ? 'other' : isSel(c.day, c.m) ? 'selected' : isToday(c.day, c.m) ? 'today' : 'day'}
             className={`h-8 text-[13px] rounded flex items-center justify-center transition-colors ${
               c.m !== 0
                 ? 'text-[color:var(--input-placeholder-color,#CBD5E1)] hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)]'
                 : isSel(c.day, c.m)
-                ? 'bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] text-[color:var(--on-fill,#fff)] font-semibold'
+                ? 'bg-[color:var(--control-on,var(--primary-button-bg,#3D8BD0))] [--on-fill:var(--control-on-ink,var(--primary-button-text,#fff))] text-[color:var(--on-fill,#fff)] font-semibold'
                 : isToday(c.day, c.m)
                 ? 'border border-[color:var(--detail-accent,#3D8BD0)] text-[color:var(--detail-text,#364658)] font-semibold'
                 : 'text-[color:var(--detail-text,#364658)] hover:bg-[color:var(--detail-segment-active-bg,#F1F5F9)]'
@@ -138,16 +146,16 @@ export function DateTimePickerPopup({
             type="time"
             value={`${pad(sel.getHours())}:${pad(sel.getMinutes())}`}
             onChange={(e) => { const [h, m] = e.target.value.split(':').map(Number); const d = new Date(sel); d.setHours(h || 0, m || 0); setSel(d); }}
-            className="border border-[color:var(--field-border-color,#DFE5ED)] rounded px-3 py-1.5 text-[13px] text-[color:var(--detail-text,#364658)] outline-none focus:border-[color:var(--focus-color,#3D8BD0)]"
+            autoFocus data-field="" className="border border-[color:var(--field-border-color,#DFE5ED)] rounded px-3 py-1.5 text-[13px] text-[color:var(--detail-text,#364658)] bg-transparent outline-none focus:border-[color:var(--focus-color,#3D8BD0)]"
           />
         </div>
       )}
 
       {/* Footer */}
-      <div className="flex items-center justify-between mt-3 pt-3 border-t border-[color:var(--detail-border-soft,#F0F1F3)]">
+      <div data-dp-divider="" className="flex items-center justify-between mt-3 pt-3 border-t border-[color:var(--detail-border-soft,#F0F1F3)]">
         <button onClick={() => { const n = new Date(); setSel(n); setViewM(n.getMonth()); setViewY(n.getFullYear()); }} className="text-[13px] font-medium text-[color:var(--detail-text,#364658)] hover:text-[color:var(--detail-accent,#3D8BD0)] transition-colors">Now</button>
         {withTime && <button onClick={() => setShowTime((s) => !s)} className={`text-[13px] font-medium transition-colors ${showTime ? 'text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text,#364658)] hover:text-[color:var(--detail-accent,#3D8BD0)]'}`}>Select Time</button>}
-        <button onClick={() => { onApply(sel); onClose(); }} className="px-4 py-1.5 bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] text-[color:var(--on-fill,#fff)] text-[13px] font-medium rounded hover:bg-[color:var(--primary-button-hover-bg,#2F7AB8)] hover:[--on-fill:var(--primary-button-text,#fff)] transition-colors">OK</button>
+        <button data-dp-ok="" onClick={() => { onApply(sel); onClose(); }} className="px-4 py-1.5 bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] text-[color:var(--on-fill,#fff)] text-[13px] font-medium rounded hover:bg-[color:var(--primary-button-hover-bg,#2F7AB8)] hover:[--on-fill:var(--primary-button-text,#fff)] transition-colors">OK</button>
       </div>
       </div>
     </>,

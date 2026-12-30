@@ -85,7 +85,7 @@ export function PortalTourDock({ onClose }: { onReplay?: () => void; onClose: ()
     <div
       data-portal-dock
       onClick={(e) => e.stopPropagation()}
-      className={`overflow-hidden rounded-2xl bg-[#1F2937] shadow-[0_24px_48px_-12px_rgba(0,0,0,0.55)] ${
+      className={`overflow-hidden rounded-2xl bg-[color:var(--pal-neutral-130,#1F2937)] shadow-[0_24px_48px_-12px_rgba(0,0,0,0.55)] ${
         /* ⚠️ `right-[92px]`, clear of the 72px right rail: the rail's Basics button lives at its foot,
            and a card over it could not be closed by pressing the button that opened it. */
         big ? 'w-[min(960px,calc(100vw-64px))]' : 'fixed bottom-5 right-[92px] z-[9000] w-[360px]'
@@ -143,12 +143,12 @@ export function PortalTourDock({ onClose }: { onReplay?: () => void; onClose: ()
         {ch < last ? (
           <button
             onClick={() => go(ch + 1)}
-            className="inline-flex h-8 items-center gap-1 rounded bg-[#3D8BD0] px-3.5 text-[12.5px] font-semibold text-white transition-colors hover:bg-[#2D6CA0]"
+            className="inline-flex h-8 items-center gap-1 rounded bg-[#3D8BD0] px-3.5 text-[12.5px] font-semibold text-white transition-colors hover:bg-[color:var(--primary-button-hover-bg,#2D6CA0)]"
           >Next: {TOUR_CHAPTERS[ch + 1].name} <ChevronRight size={14} /></button>
         ) : (
           <button
             onClick={() => go(0)}
-            className="inline-flex h-8 items-center gap-1.5 rounded bg-[#3D8BD0] px-3.5 text-[12.5px] font-semibold text-white transition-colors hover:bg-[#2D6CA0]"
+            className="inline-flex h-8 items-center gap-1.5 rounded bg-[#3D8BD0] px-3.5 text-[12.5px] font-semibold text-white transition-colors hover:bg-[color:var(--primary-button-hover-bg,#2D6CA0)]"
           ><RotateCcw size={13} /> Watch again</button>
         )}
       </div>

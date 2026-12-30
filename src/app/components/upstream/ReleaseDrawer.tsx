@@ -3527,7 +3527,7 @@ onStackActiveGroupChange,
                   {isDescriptionExpanded && (
                     <button 
                       onClick={() => setIsDescriptionExpanded(false)}
-                      className="mt-3 inline-flex items-center gap-1 px-2.5 py-1 rounded border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--detail-surface,#F5F9FD)] text-[13px] font-semibold text-[color:var(--detail-accent,#3D8BD0)] hover:bg-[color:var(--detail-pill-bg,#EBF3FB)] hover:border-[color:var(--detail-accent,#3D8BD0)] transition-colors"
+                      className="mt-2 text-[14px] text-[color:var(--page-link-color,#3D8BD0)] hover:text-[color:var(--page-link-color,#2E6BA4)] font-medium inline-flex items-center gap-1"
                     >
                       View less
                       <ChevronUp size={14} />
@@ -3590,9 +3590,9 @@ onStackActiveGroupChange,
             />
 
             {/* AI Summary Accordion */}
-            <div className="border border-[color:var(--detail-border,#DFE5ED)] rounded-lg relative mx-[24px] mt-[0px] mb-[12px]" style={{ position: 'relative' }}>
+            <div data-ai-card="" className="border border-[color:var(--detail-border,#DFE5ED)] rounded-lg relative mx-[24px] mt-[0px] mb-[12px]" style={{ position: 'relative' }}>
               {/* Gradient Background Layer */}
-              <div
+              <div data-ai-glow=""
                 style={{
                   position: 'absolute',
                   top: 0,

@@ -49,7 +49,7 @@
   function syncAttrs() {
     if (!top) return;
     var th = top.document.documentElement;
-    ['data-palette', 'data-variant'].forEach(function (a) {
+    ['data-palette', 'data-variant', 'data-skin', 'data-tf-canvasl'].forEach(function (a) {
       var v = th.getAttribute(a);
       if (v == null) html.removeAttribute(a); else html.setAttribute(a, v);
     });
@@ -62,7 +62,39 @@
     document.head.insertBefore(style, document.head.firstChild);
     syncAttrs();
     // The admin can switch the colour theme from the profile popup while the builder is open.
-    new top.MutationObserver(syncAttrs).observe(top.document.documentElement, { attributes: true, attributeFilter: ['data-palette', 'data-variant'] });
+    new top.MutationObserver(syncAttrs).observe(top.document.documentElement, { attributes: true, attributeFilter: ['data-palette', 'data-variant', 'data-skin', 'data-tf-canvasl'] });
+  }
+
+  /* ---- 2b. condition sentences name the record (Linear page only) ------------------------------ *
+   * Dev reads "IF the Incident's VIP request is Yes"; the builder wrote "IF category is Hardware" (Zeni,
+   * 22 Dec 2026: add the record name before the field). The record is the trigger's own word, so the
+   * prefix changes with it; a time-based trigger has no record and gets no prefix. The words are a quiet
+   * read-out, not a control: clicking the field still opens the field picker. */
+  if (/\/linear\//.test(location.pathname)) {
+    var paintRecord = function () {
+      var t = document.querySelector('[data-anchor^="trig:"][data-anchor$=":module"]');
+      var rec = t ? t.textContent.trim() : '';
+      var fields = document.querySelectorAll('[data-anchor*="cond:"]');
+      for (var i = 0; i < fields.length; i++) {
+        var b = fields[i];
+        if (!/^[a-z]*cond:/.test(b.dataset.anchor)) continue;
+        var prev = b.previousElementSibling;
+        var has = prev && prev.classList.contains('so-rec');
+        var text = rec ? 'the ' + rec + '\u2019s' : '';
+        if (!rec) { if (has) prev.remove(); continue; }
+        if (has) { if (prev.textContent !== text) prev.textContent = text; continue; }
+        var sp = document.createElement('span');
+        sp.className = 'so-rec';
+        sp.textContent = text;
+        b.parentNode.insertBefore(sp, b);
+      }
+    };
+    var queued = false;
+    var mo2 = new MutationObserver(function () {
+      if (queued) return; queued = true;
+      requestAnimationFrame(function () { queued = false; mo2.disconnect(); paintRecord(); mo2.observe(document.body, { childList: true, subtree: true, characterData: true }); });
+    });
+    document.addEventListener('DOMContentLoaded', function () { paintRecord(); mo2.observe(document.body, { childList: true, subtree: true, characterData: true }); });
   }
 
   /* ---- 3. back button (canvas page only) ----------------------------------------------------- */
@@ -97,6 +129,31 @@
     var mo = new MutationObserver(function () { if (ready()) mo.disconnect(); });
     mo.observe(document.body, { childList: true, subtree: true });
   });
+
+  /* ---- 3b. the More (⋮) menu is the PRODUCT's ---------------------------------------------- *
+   * Dev opens Duplicate Workflow / Delete Workflow there (Zeni, 22 Dec 2026). The builder's own menu is
+   * stopped before it opens; the ServiceOps page draws ours beside the button (it owns the record, so it
+   * can really duplicate or delete it) and closes it on any press inside this frame. */
+  document.addEventListener('click', function (e) {
+    var b = e.target && e.target.closest && e.target.closest('#moreMenu');
+    if (!b) return;
+    e.stopImmediatePropagation(); e.preventDefault();
+    var r = b.getBoundingClientRect();
+    (window.parent || window).postMessage({ wf2: 'more', rect: { left: r.left, top: r.top, right: r.right, bottom: r.bottom } }, '*');
+  }, true);
+  /* Version history is the PRODUCT's too (Zeni, 22 Dec 2026): a full page drawn by the ServiceOps
+   * page over the builder. The builder's own history button is stopped and asks for it. */
+  document.addEventListener('click', function (e) {
+    var b = e.target && e.target.closest && e.target.closest('#versionHistBtn');
+    if (!b) return;
+    e.stopImmediatePropagation(); e.preventDefault();
+    var t = document.getElementById('pageTitle');
+    (window.parent || window).postMessage({ wf2: 'history', name: t ? t.textContent.trim() : '' }, '*');
+  }, true);
+  document.addEventListener('pointerdown', function (e) {
+    if (e.target && e.target.closest && e.target.closest('#moreMenu')) return;
+    (window.parent || window).postMessage({ wf2: 'dismiss' }, '*');
+  }, true);
 
   /* ---- 4. report saves to the workflow listing ------------------------------------------------ *
    * The builder has no backend; it says a save happened only on screen. Read those signals, never

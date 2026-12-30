@@ -15,10 +15,10 @@ import type { Benchmark, ComplianceRule, Severity } from './complianceData';
 
 export type Posture = 'Secure' | 'Moderate' | 'Poor' | 'Vulnerable';
 export const POSTURES: { label: Posture; min: number; color: string; range: string }[] = [
-  { label: 'Secure', min: 90, color: '#22C55E', range: '90–100%' },
-  { label: 'Moderate', min: 70, color: '#F59E0B', range: '70–89%' },
-  { label: 'Poor', min: 50, color: '#F97316', range: '50–69%' },
-  { label: 'Vulnerable', min: 0, color: '#DC2626', range: 'under 50%' },
+  { label: 'Secure', min: 90, color: 'var(--dual-green-80-50,#22C55E)', range: '90–100%' },
+  { label: 'Moderate', min: 70, color: 'var(--dual-yellow-80-60,#F59E0B)', range: '70–89%' },
+  { label: 'Poor', min: 50, color: 'var(--dual-orange-80-65,#F97316)', range: '50–69%' },
+  { label: 'Vulnerable', min: 0, color: 'var(--pal-red-60,#DC2626)', range: 'under 50%' },
 ];
 export const postureOf = (score: number | null): Posture | null =>
   score === null ? null : POSTURES.find((p) => score >= p.min)!.label;
@@ -27,7 +27,7 @@ export const postureColor = (p: Posture | null | string) => POSTURES.find((x) =>
 export const scoreColor = (s: number | null) => (s === null ? '#94A3B8' : postureColor(postureOf(s)));
 
 export const SEVERITY_COLOR: Record<Severity, string> = {
-  Critical: '#DC2626', High: '#F97316', Medium: '#F59E0B', Low: '#22C55E', Info: '#3D8BD0',
+  Critical: 'var(--lvl-4,var(--pal-red-60,#DC2626))', High: 'var(--lvl-3,var(--dual-orange-80-65,#F97316))', Medium: 'var(--lvl-2,var(--dual-yellow-80-60,#F59E0B))', Low: 'var(--lvl-1,var(--dual-green-80-50,#22C55E))', Info: 'var(--dual-blue-50-40,#3D8BD0)',
 };
 
 /** The score the estate is held to — drawn as the dashed line on the trend. */

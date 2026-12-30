@@ -168,7 +168,7 @@
 .think-main, :scope:is(.think-main) { flex: 1; min-width: 0; padding-top: 2px; }
 /* the label shimmers left→right in the AI gradient while it's thinking */
 .think-t, :scope:is(.think-t) { font-size: 13px; font-weight: 600; display: inline-flex; align-items: baseline;
-  background: linear-gradient(90deg, var(--dash-text-muted) 0%, var(--dash-text-muted) 20%, #731efb 42%, #f911e3 52%, var(--dash-text-muted) 74%, var(--dash-text-muted) 100%);
+  background: linear-gradient(90deg, var(--dash-text-muted) 0%, var(--dash-text-muted) 20%, var(--pal-purple-70,#731efb) 42%, var(--pal-purple-70,#f911e3) 52%, var(--dash-text-muted) 74%, var(--dash-text-muted) 100%);
   background-size: 220% 100%; -webkit-background-clip: text; background-clip: text; color: transparent;
   animation: dc-AiAssistant-shimmer 2.1s linear infinite; }
 

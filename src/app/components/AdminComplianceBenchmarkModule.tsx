@@ -275,7 +275,7 @@ function BenchmarkList({ benchmarks, onOpen, onCreate, onEdit, onClone, onDelete
         </p>
       </div>
 
-      <div className="mb-3 flex flex-wrap items-center gap-2">
+      <div data-grid-toolbar="" className="mb-3 flex flex-wrap items-center gap-2">
         <div className="relative w-[280px]">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-[color:var(--detail-text-faint,#9ca3af)]" size={15} />
           <input
@@ -459,27 +459,27 @@ function EmptyRulesArt() {
     <svg width="148" height="104" viewBox="0 0 148 104" fill="none" aria-hidden="true" focusable="false">
       <ellipse cx="78" cy="56" rx="66" ry="42" fill="#F3F7FC" />
       {/* OS badge — a monitor, with a version chip under it */}
-      <rect x="10" y="30" width="42" height="42" rx="10" fill="#FFFFFF" stroke="#D6E2EF" strokeWidth="1.25" />
+      <rect x="10" y="30" width="42" height="42" rx="10" fill="#FFFFFF" stroke="var(--compliance-benchmark-art-border,#D6E2EF)" strokeWidth="1.25" />
       <rect x="19" y="39" width="24" height="16" rx="2.5" fill="#EBF5FF" stroke="var(--chart-blue,#3D8BD0)" strokeWidth="1.5" />
       <path d="M27 61 H35 M31 55 V61" stroke="var(--chart-blue,#3D8BD0)" strokeWidth="1.5" strokeLinecap="round" />
       <rect x="23.5" y="44" width="9" height="1.8" rx=".9" fill="var(--chart-blue,#3D8BD0)" />
-      <rect x="23.5" y="48" width="14" height="1.8" rx=".9" fill="var(--blue-20,#9DC3E8)" />
+      <rect x="23.5" y="48" width="14" height="1.8" rx=".9" fill="var(--compliance-benchmark-blue-border,var(--blue-20,#9DC3E8))" />
       <rect x="14" y="77" width="34" height="11" rx="5.5" fill="#EBF5FF" />
       <rect x="19" y="81.2" width="10" height="2.6" rx="1.3" fill="var(--chart-blue,#3D8BD0)" />
-      <rect x="31" y="81.2" width="12" height="2.6" rx="1.3" fill="var(--blue-20,#9DC3E8)" />
+      <rect x="31" y="81.2" width="12" height="2.6" rx="1.3" fill="var(--compliance-benchmark-blue-border,var(--blue-20,#9DC3E8))" />
       {/* the flow from the OS into the group */}
-      <path d="M53 51 H66" stroke="var(--blue-20,#9DC3E8)" strokeWidth="1.5" strokeDasharray="3 2.5" strokeLinecap="round" />
-      <path d="M63 47.5 L67 51 L63 54.5" stroke="var(--blue-20,#9DC3E8)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M53 51 H66" stroke="var(--compliance-benchmark-blue-border,var(--blue-20,#9DC3E8))" strokeWidth="1.5" strokeDasharray="3 2.5" strokeLinecap="round" />
+      <path d="M63 47.5 L67 51 L63 54.5" stroke="var(--compliance-benchmark-blue-border,var(--blue-20,#9DC3E8))" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
       {/* rule cards: one behind, one attached (1.1, passing), the next one still empty */}
       <rect x="78" y="10" width="58" height="18" rx="4" fill="#F8FAFC" stroke="#E2E8F0" strokeWidth="1.25" />
       <rect x="72" y="22" width="64" height="26" rx="5" fill="#FFFFFF" stroke="#CBD5E1" strokeWidth="1.25" />
       <rect x="78" y="30" width="15" height="10" rx="2.5" fill="#EEF2F6" />
-      <text x="85.5" y="37.4" textAnchor="middle" fontSize="6.5" fontWeight="600" fill="#64748B" fontFamily="Inter, system-ui, sans-serif">1.1</text>
+      <text x="85.5" y="37.4" textAnchor="middle" fontSize="6.5" fontWeight="600" fill="var(--pal-neutral-80,#64748B)" fontFamily="Inter, system-ui, sans-serif">1.1</text>
       <rect x="97" y="30.5" width="22" height="2.4" rx="1.2" fill="#94A3B8" />
       <rect x="97" y="35.6" width="14" height="2.2" rx="1.1" fill="#CBD5E1" />
       <circle cx="127" cy="35" r="4.5" fill="var(--green-05,#DCFCE7)" />
       <path d="M125 35.1 L126.5 36.6 L129.2 33.6" stroke="var(--green-60,#16A34A)" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" />
-      <rect x="72" y="54" width="64" height="26" rx="5" fill="#FFFFFF" stroke="var(--blue-20,#8DB7E0)" strokeWidth="1.25" strokeDasharray="3.5 2.5" />
+      <rect x="72" y="54" width="64" height="26" rx="5" fill="#FFFFFF" stroke="var(--compliance-benchmark-blue-border,var(--blue-20,#8DB7E0))" strokeWidth="1.25" strokeDasharray="3.5 2.5" />
       <rect x="78" y="62" width="15" height="10" rx="2.5" fill="#F1F5F9" stroke="#CBD5E1" strokeWidth="1" strokeDasharray="2 1.5" />
       <rect x="97" y="62.5" width="22" height="2.4" rx="1.2" fill="#E2E8F0" />
       <rect x="97" y="67.6" width="14" height="2.2" rx="1.1" fill="#EEF2F6" />
@@ -631,7 +631,7 @@ function GroupNode({ g, number, depth, ops, siblingNext }: { g: RuleGroup; numbe
       {menu && createPortal(
         <>
           <div className="fixed inset-0 z-[10040]" onClick={(e) => { e.stopPropagation(); closeMenu(); }} />
-          <div style={{ top: menu.top, right: menu.right }} className="fixed z-[10041] w-[220px] rounded-lg border border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)] py-1 shadow-lg" onClick={(e) => e.stopPropagation()}>
+          <div style={{ top: menu.top, right: menu.right }} data-popup="" className="fixed z-[10041] w-[220px] rounded-lg border border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)] py-1 shadow-lg" onClick={(e) => e.stopPropagation()}>
             {([
               ['inside', <CornerDownRight size={15} />, 'Add sub-group inside', insideReason, () => ops.onAddChild?.(g.id)],
               ['below', <ArrowDown size={15} />, 'Add group below', undefined, () => ops.onAddBelow?.(g.id)],
@@ -971,7 +971,7 @@ function GroupExplorer({ groups, setGroups, rootName, naming, setNaming, expande
       {ctx && createPortal(
         <>
           <div className="fixed inset-0 z-[10040]" onClick={() => setCtx(null)} onContextMenu={(e) => { e.preventDefault(); setCtx(null); }} />
-          <div style={{ top: Math.min(ctx.y, window.innerHeight - 200), left: Math.min(ctx.x, window.innerWidth - 230) }} className="fixed z-[10041] w-[210px] rounded-lg border border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)] py-1 shadow-lg">
+          <div style={{ top: Math.min(ctx.y, window.innerHeight - 200), left: Math.min(ctx.x, window.innerWidth - 230) }} data-popup="" className="fixed z-[10041] w-[210px] rounded-lg border border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)] py-1 shadow-lg">
             {ctxItems.map(([label, icon, reason, fn]) => (
               <button
                 key={label}
@@ -1184,7 +1184,7 @@ function BenchmarkDrawer({ benchmark, benchmarks, onClose, onEdit, onClone, onDe
               <TooltipTrigger asChild>
                 <span className="inline-flex">
                   <button type="button" disabled={!!deleteReason(benchmark, usedBy)} onClick={onDelete} aria-label="Delete benchmark"
-                    className={`${boxedBtn} !text-[color:var(--detail-tag-danger-text,#DC2626)] hover:!border-[var(--red-30,#FCA5A5)] hover:!bg-[color:var(--detail-tag-danger-bg,#FEF2F2)] disabled:pointer-events-none disabled:!text-[color:var(--detail-text-faint,#94A3B8)]`}><Trash2 size={16} /></button>
+                    className={`${boxedBtn} !text-[color:var(--detail-tag-danger-text,#DC2626)] hover:!border-[var(--compliance-benchmark-red-border-strong,var(--red-30,#FCA5A5))] hover:!bg-[color:var(--detail-tag-danger-bg,#FEF2F2)] disabled:pointer-events-none disabled:!text-[color:var(--detail-text-faint,#94A3B8)]`}><Trash2 size={16} /></button>
                 </span>
               </TooltipTrigger>
               <TooltipContent side="bottom" className="text-wrap max-w-[260px]">{deleteReason(benchmark, usedBy) || 'Delete'}</TooltipContent>
@@ -1367,7 +1367,7 @@ function BenchmarkForm({ editing, source, names, onCancel, onSave }: {
         return (
           <span className="flex min-w-0 items-center gap-2">
             <span className="line-clamp-2 break-words text-[13px] font-medium" title={r.name}>{r.name}</span>
-            {other && !here && <span className="max-w-[220px] flex-shrink-0 truncate rounded bg-[color:var(--detail-tag-warning-bg,#FFFAEB)] px-1.5 py-0.5 text-[11px] text-[color:var(--detail-tag-warning-text,#B54708)]" title={`In ${targetLabel(other.g)}`}>In {targetLabel(other.g)}</span>}
+            {other && !here && <span className="max-w-[220px] flex-shrink-0 truncate rounded bg-[color:var(--compliance-benchmark-warning-tag-bg,var(--detail-tag-warning-bg,#FFFAEB))] px-1.5 py-0.5 text-[11px] text-[color:var(--detail-tag-warning-text,#B54708)]" title={`In ${targetLabel(other.g)}`}>In {targetLabel(other.g)}</span>}
           </span>
         );
       },

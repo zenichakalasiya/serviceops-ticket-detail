@@ -12,6 +12,7 @@ import {
   PHASE_TONE, hasExtendedPhase, lifecyclePhaseOf, osLifecycleOf, relativeDay,
 } from './osLifecycle';
 import { fmtGridDate } from './dateFormat';
+import { OvPlainCard } from './OverviewWidget';
 
 /** Where `now` sits between two dates, as a 0-1 fraction, clamped. */
 const frac = (now: number, from: number, to: number) => Math.max(0, Math.min(1, (now - from) / (to - from)));
@@ -71,24 +72,14 @@ export function OsLifecycleCard({ osName, osVersion, wide }: { osName?: string |
      duplicate — the same date twice would read as two separate deadlines. An unannounced
      date still gets its row, saying so: "not published" is an answer, a missing row is not. */
   const milestones: { label: string; date: Date | null; color: string }[] = [
-    { label: 'Released', date: life.released, color: 'var(--green-50,#22C55E)' },
-    { label: extended ? 'End of active support' : 'End of servicing', date: life.activeEnd, color: 'var(--yellow-60,#F59E0B)' },
+    { label: 'Released', date: life.released, color: 'var(--lc-bar-green,var(--green-50,#22C55E))' },
+    { label: extended ? 'End of active support' : 'End of servicing', date: life.activeEnd, color: 'var(--lc-bar-amber,var(--yellow-60,#F59E0B))' },
     ...(extended ? [{ label: life.extendedLabel, date: life.securityEnd, color: 'var(--red-60,#DC2626)' }] : []),
   ];
 
   return (
-    <div className="mt-4 rounded-lg border border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)] p-5">
-      {/* Header — the house icon-badge + title. No phase pill: the headline below already
-          states the phase, in the phase's own colour, so a pill repeated it. */}
-      <div className="mb-4 flex min-w-0 items-center gap-2.5">
-        <span className="flex size-7 flex-shrink-0 items-center justify-center rounded" style={{ backgroundColor: `color-mix(in srgb, ${tone.bar} 10%, transparent)` }}>
-          <CalendarClock size={16} style={{ color: tone.bar }} />
-        </span>
-        <div className="min-w-0">
-          <h3 className="text-[14px] font-semibold text-[color:var(--detail-text,#364658)]">OS Lifecycle</h3>
-          <div className="truncate text-[12px] text-[color:var(--detail-text-secondary,#64748B)]">{life.family} · {life.release}</div>
-        </div>
-      </div>
+    /* Plain card, no header band (Zeni, 26 Dec 2026): a lifecycle card tells one story, it is not a widget. */
+    <OvPlainCard title="OS Lifecycle" sub={<>{life.family}&nbsp;&middot;&nbsp;{life.release}</>} icon={CalendarClock} color={tone.bar} className="mt-4">
 
       {/* The verdict, in the phase's own colour, with the exact date trailing it in a
           quieter weight — baseline-aligned so the two read as one line, and wrapping as a
@@ -130,7 +121,7 @@ export function OsLifecycleCard({ osName, osVersion, wide }: { osName?: string |
                 {/* Served time, then an OPEN tail: dashes rather than a solid block,
                     because a filled bar would imply a known length the vendor has not
                     given. It simply runs off the end. */}
-                <span style={{ width: `${todayPct * 0.78}%`, backgroundColor: 'var(--green-50,#22C55E)' }} />
+                <span style={{ width: `${todayPct * 0.78}%`, backgroundColor: 'var(--lc-bar-green,var(--green-50,#22C55E))' }} />
                 <span
                   className="flex-1"
                   style={{ background: 'repeating-linear-gradient(90deg, #CBD5E1 0 4px, transparent 4px 9px)' }}
@@ -139,7 +130,7 @@ export function OsLifecycleCard({ osName, osVersion, wide }: { osName?: string |
             ) : (
               <>
                 {/* Active phase. */}
-                <span style={{ width: `${activePct}%`, backgroundColor: 'var(--green-50,#22C55E)' }} />
+                <span style={{ width: `${activePct}%`, backgroundColor: 'var(--lc-bar-green,var(--green-50,#22C55E))' }} />
                 {/* Security-only tail, tinted rather than solid where it has not been
                     reached yet — the part of the life still ahead should not read as time
                     served. */}
@@ -149,7 +140,7 @@ export function OsLifecycleCard({ osName, osVersion, wide }: { osName?: string |
                     style={{
                       background: phase === 'active'
                         ? '#F59E0B33'
-                        : `linear-gradient(to right, var(--yellow-60,#F59E0B) 0%, var(--yellow-60,#F59E0B) ${frac(now.getTime(), life.activeEnd.getTime(), tEnd) * 100}%, #F59E0B33 ${frac(now.getTime(), life.activeEnd.getTime(), tEnd) * 100}%)`,
+                        : `linear-gradient(to right, var(--lc-bar-amber,var(--yellow-60,#F59E0B)) 0%, var(--lc-bar-amber,var(--yellow-60,#F59E0B)) ${frac(now.getTime(), life.activeEnd.getTime(), tEnd) * 100}%, #F59E0B33 ${frac(now.getTime(), life.activeEnd.getTime(), tEnd) * 100}%)`,
                     }}
                   />
                 )}
@@ -172,7 +163,7 @@ export function OsLifecycleCard({ osName, osVersion, wide }: { osName?: string |
 
       {/* Milestones. Each date carries its distance from today, because "Oct 2028" only
           means something once you know it is two years out. */}
-      <div className={`mt-5 grid ${wide ? 'grid-cols-3' : 'grid-cols-2'} gap-x-6 gap-y-4 border-t border-[color:var(--detail-border-soft,#F0F2F5)] pt-4`}>
+      <div data-dim-line="" className={`mt-5 grid ${wide ? 'grid-cols-3' : 'grid-cols-2'} gap-x-6 gap-y-4 border-t border-[color:var(--detail-border-soft,#F0F2F5)] pt-4`}>
         {milestones.map((m) => (
           /* The dot sits OUTSIDE the text block rather than inline with the label, so the
              date and its distance line up with the label's first letter instead of with
@@ -212,6 +203,6 @@ export function OsLifecycleCard({ osName, osVersion, wide }: { osName?: string |
           </div>
         ))}
       </div>
-    </div>
+    </OvPlainCard>
   );
 }

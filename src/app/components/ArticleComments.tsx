@@ -97,7 +97,7 @@ function CommentItem({ c, onDelete }: { c: ArticleComment; onDelete?: (id: strin
           block is the same treatment the ticket Conversation tab gives a public reply, so a
           comment reads as the same kind of thing across the product. */}
       <div className="mt-1.5 pl-8">
-        <div className="rounded-lg bg-[rgba(223,229,237,0.20)] px-3.5 py-3 text-[13px] leading-relaxed text-[color:var(--detail-text,#364658)]">
+        <div className="rounded-lg bg-[color:var(--conv-bubble-bg,rgba(223,229,237,0.20))] px-3.5 py-3 text-[13px] leading-relaxed text-[color:var(--detail-text,#364658)]">
           {c.text}
         </div>
       </div>

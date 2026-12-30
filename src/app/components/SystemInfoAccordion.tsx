@@ -41,8 +41,8 @@ export function SystemInfoAccordion({
           onClick={() => setExpanded(!expanded)}
           className="flex w-full items-center gap-2 rounded-lg p-4 text-left transition-colors hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)]"
         >
-          <Info size={16} className="flex-shrink-0 text-[color:var(--detail-text-secondary,#4A5568)]" />
-          <span className="text-[13px] font-semibold text-[color:var(--detail-text,#364658)]">System Information</span>
+          <Info size={16} className="flex-shrink-0 text-[color:var(--detail-text,#364658)]" />
+          <h3 className="text-[13px] font-semibold text-[color:var(--detail-text,#364658)]">System Information</h3>
           <span className="ml-auto flex-shrink-0">
             {open ? <ChevronUp size={16} className="text-[color:var(--detail-text-muted,#7B8FA5)]" /> : <ChevronDown size={16} className="text-[color:var(--detail-text-muted,#7B8FA5)]" />}
           </span>

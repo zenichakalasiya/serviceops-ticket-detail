@@ -5,6 +5,7 @@ import { Search, X, Trash2, Download, RotateCcw, EyeOff, FileDown, ChevronDown, 
 import { toast } from 'sonner';
 import { Pagination } from './Pagination';
 import type { LucideIcon } from 'lucide-react';
+import { SeverityCell } from './columnLooks';
 
 /* Patches tab of the ENDPOINT detail page (EndpointDrawer) — the inverse of the Patch page's
  * Endpoint tab: instead of "which computers miss this patch", this lists "which patches this
@@ -66,9 +67,6 @@ const BUCKETS: PatchBucket[] = ['Missing', 'Installed', 'Ignored'];
 /** Patch category filter — "All Categories" = no filter (same slot as the Patch page's group filter). */
 const ALL_CATEGORIES = 'All Categories';
 
-const SEVERITY_COLORS: Record<EndpointPatch['severity'], string> = {
-  Critical: 'var(--red-60,#EF4444)', Important: 'var(--yellow-60,#F59E0B)', Moderate: 'var(--yellow-60,#EAB308)', Low: '#111827', Unspecified: '#6B7280',
-};
 const APPROVAL_COLORS: Record<EndpointPatch['approvalStatus'], { dot: string; text: string }> = {
   Approved: { dot: 'var(--green-50,#22C55E)', text: 'var(--green-60,#22A06B)' },
   'Not Approved': { dot: 'var(--yellow-60,#F59E0B)', text: 'var(--orange-50,#D97706)' },
@@ -165,7 +163,7 @@ export function EndpointPatchesTab({ patches, setPatches }: EndpointPatchesTabPr
         <div className="relative flex-shrink-0">
           <button
             onClick={() => setShowCategory((v) => !v)}
-            className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded border text-[13px] font-medium transition-colors ${category !== ALL_CATEGORIES ? 'bg-[color:var(--detail-pill-bg,#EBF5FF)] border-[color:var(--detail-accent,#3D8BD0)] text-[color:var(--detail-accent,#3D8BD0)]' : 'bg-[color:var(--page-background-color,#fff)] border-[color:var(--default-button-border,#DFE5ED)] text-[color:var(--default-button-text,#364658)] hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)] hover:border-[color:var(--detail-accent,#3D8BD0)]'}`}
+            data-switch="" aria-pressed={category !== ALL_CATEGORIES} className={`inline-flex items-center gap-1.5 whitespace-nowrap px-2.5 py-1.5 rounded text-[13px] font-medium transition-colors ${category !== ALL_CATEGORIES ? 'border border-[color:var(--switch-active-border,var(--detail-accent,#3D8BD0))] bg-[color:var(--switch-active-bg,var(--detail-pill-bg,#EBF5FF))] text-[color:var(--switch-active-text,var(--detail-accent,#3D8BD0))]' : 'border border-[color:var(--switch-border,var(--default-button-border,#DFE5ED))] bg-[color:var(--switch-bg,var(--page-background-color,#fff))] text-[color:var(--switch-text,var(--default-button-text,#364658))] hover:bg-[color:var(--switch-hover-bg,var(--dropdown-hover-background,#F5F7FA))] hover:border-[color:var(--switch-hover-border,var(--detail-accent,#3D8BD0))]'}`}
           >
             <Layers size={14} className={category !== ALL_CATEGORIES ? 'text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text-muted,#7B8FA5)]'} />
             {category}
@@ -212,10 +210,10 @@ export function EndpointPatchesTab({ patches, setPatches }: EndpointPatchesTabPr
           <button
             key={b}
             onClick={() => setBucket(b)}
-            className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded border text-[13px] font-medium transition-colors ${bucket === b ? 'bg-[color:var(--detail-pill-bg,#EBF5FF)] border-[color:var(--detail-accent,#3D8BD0)] text-[color:var(--detail-accent,#3D8BD0)]' : 'bg-[color:var(--page-background-color,#fff)] border-[color:var(--default-button-border,#DFE5ED)] text-[color:var(--default-button-text,#364658)] hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)] hover:border-[color:var(--detail-accent,#3D8BD0)]'}`}
+            data-switch="" aria-pressed={bucket === b} className={`inline-flex items-center gap-1.5 whitespace-nowrap px-2.5 py-1.5 rounded text-[13px] font-medium transition-colors ${bucket === b ? 'border border-[color:var(--switch-active-border,var(--detail-accent,#3D8BD0))] bg-[color:var(--switch-active-bg,var(--detail-pill-bg,#EBF5FF))] text-[color:var(--switch-active-text,var(--detail-accent,#3D8BD0))]' : 'border border-[color:var(--switch-border,var(--default-button-border,#DFE5ED))] bg-[color:var(--switch-bg,var(--page-background-color,#fff))] text-[color:var(--switch-text,var(--default-button-text,#364658))] hover:bg-[color:var(--switch-hover-bg,var(--dropdown-hover-background,#F5F7FA))] hover:border-[color:var(--switch-hover-border,var(--detail-accent,#3D8BD0))]'}`}
           >
             {b}
-            <span className={`inline-flex items-center justify-center min-w-[18px] h-[18px] px-1 rounded-full text-[11px] font-semibold ${bucket === b ? 'bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] text-[color:var(--on-fill,#fff)]' : 'bg-[color:var(--detail-segment-active-bg,#EEF2F6)] text-[color:var(--detail-text-secondary,#64748B)]'}`}>
+            <span className={`inline-flex items-center justify-center min-w-[18px] h-[18px] px-1 rounded-full text-[11px] font-semibold tabular-nums ${bucket === b ? 'bg-[color:var(--switch-count-on-bg,var(--primary-button-bg,#3D8BD0))] text-[color:var(--switch-count-on-text,var(--primary-button-text,#fff))]' : 'bg-[color:var(--switch-count-bg,var(--detail-segment-active-bg,#EEF2F6))] text-[color:var(--switch-count-text,var(--detail-text-secondary,#64748B))]'}`}>
               {counts[b]}
             </span>
           </button>
@@ -313,15 +311,12 @@ export function EndpointPatchesTab({ patches, setPatches }: EndpointPatchesTabPr
                   />
                 </td>
                 <td className="px-4 py-3 whitespace-nowrap">
-                  <button className="inline-block rounded bg-[color:var(--detail-pill-bg,#e8f4fd)] px-2 py-0.5 text-[12px] font-semibold text-[color:var(--page-link-color,#3D8BD0)] hover:bg-[color:var(--neutral-lighter,#d0e8f9)] transition-colors">{p.id}</button>
+                  <button className="inline-block rounded bg-[color:var(--detail-pill-bg,#e8f4fd)] px-2 py-0.5 text-[12px] font-semibold text-[color:var(--id-pill-text,var(--page-link-color,#3D8BD0))] hover:bg-[color:var(--neutral-lighter,#d0e8f9)] transition-colors tf-idpill">{p.id}</button>
                 </td>
                 <td className="px-4 py-3 whitespace-nowrap text-[12px] text-[color:var(--detail-text,#364658)]"><span className="block max-w-[340px] truncate" title={p.name}>{p.name}</span></td>
                 <td className="px-4 py-3 whitespace-nowrap text-[12px] text-[color:var(--detail-text,#364658)]">{p.category}</td>
                 <td className="px-4 py-3 whitespace-nowrap text-[12px]">
-                  <span className="inline-flex items-center gap-1.5 text-[color:var(--detail-text,#364658)]">
-                    <span className="size-2 rounded-full flex-shrink-0" style={{ backgroundColor: SEVERITY_COLORS[p.severity] }} />
-                    {p.severity}
-                  </span>
+                  <span className="inline-flex">{/* One severity look (SeverityCell), Zeni 22 Dec 2026 */}<SeverityCell label={p.severity} /></span>
                 </td>
                 <td className="px-4 py-3 whitespace-nowrap text-[12px]">
                   <ApprovalPill value={p.approvalStatus} />

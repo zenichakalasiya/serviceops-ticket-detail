@@ -1,6 +1,7 @@
 /* FROZEN COPY for the V1 Request detail page (TicketDrawer.tsx), taken 27 Nov 2026 before the
    shared panel moved to ronak-patel's design. V1 is final: do not edit, and do not import this from
    any other page. */
+import { PriorityIcon, inkOf } from '../columnLooks';
 import { avatarFill } from '../appTheme';
 import { ChevronDown, ChevronRight, ChevronUp, FileText, Pin as PinIcon, Plus, X, Check, Search, ArrowLeft, CornerUpLeft } from 'lucide-react';
 import { AssetFields } from './AssetFields';
@@ -633,7 +634,7 @@ export function TicketFieldsAccordion(props: TicketFieldsAccordionProps) {
               )}
             </div>
             <div className="group relative flex-1" ref={priorityDropdownRef}>
-              <div className="absolute left-3 top-1/2 -translate-y-1/2 flex gap-0.5 pointer-events-none z-10">
+              <div className="absolute left-3 top-1/2 -translate-y-1/2 flex gap-0.5 pointer-events-none z-10" data-tf-hide="">
                 {Array.from({ length: priorityOptions.find(p => p.label === selectedPriority)?.bars || 0 }).map((_, i) => (
                   <div
                     key={i}
@@ -642,6 +643,7 @@ export function TicketFieldsAccordion(props: TicketFieldsAccordionProps) {
                   />
                 ))}
               </div>
+              <span data-tf-only="" className="absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none z-10 items-center"><PriorityIcon label={selectedPriority} /></span>
               <button
                 className="w-full pl-8 pr-8 py-2 text-[13px] text-[color:var(--detail-text,#364658)] bg-transparent border-none rounded-md cursor-pointer hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)] focus:outline-none focus:bg-[color:var(--detail-segment-active-bg,#F3F4F6)] transition-colors text-left"
                 onClick={() => setShowPriorityDropdown(!showPriorityDropdown)}
@@ -869,11 +871,12 @@ export function TicketFieldsAccordion(props: TicketFieldsAccordionProps) {
               )}
                 </div>
                 <div className="group relative flex-1" ref={urgencyDropdownRef}>
-                  <div 
+                  <div data-urg-dot="" data-lvl-dot=""
                     className="absolute left-3 top-1/2 -translate-y-1/2 size-2 rounded-full pointer-events-none z-10"
                     style={{ backgroundColor: getCurrentUrgencyColor() }}
                   ></div>
                   <button
+                    data-urg-word="" style={{ ['--urg-ink' as any]: inkOf(getCurrentUrgencyColor()) }}
                     className="w-full pl-6 pr-8 py-2 text-[13px] text-[color:var(--detail-text,#364658)] bg-transparent border-none rounded-md cursor-pointer hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)] focus:outline-none focus:bg-[color:var(--detail-segment-active-bg,#F3F4F6)] transition-colors text-left"
                     onClick={() => setShowUrgencyDropdown(!showUrgencyDropdown)}
                   >
@@ -932,7 +935,7 @@ export function TicketFieldsAccordion(props: TicketFieldsAccordionProps) {
                 </div>
                 <div className="group relative flex-1" ref={impactDropdownRef}>
                   <div 
-                    className="absolute left-3 top-1/2 -translate-y-1/2 size-2 rounded-full pointer-events-none z-10"
+                    data-lvl-dot="" className="absolute left-3 top-1/2 -translate-y-1/2 size-2 rounded-full pointer-events-none z-10"
                     style={{ backgroundColor: getCurrentImpactColor() }}
                   ></div>
                   <button

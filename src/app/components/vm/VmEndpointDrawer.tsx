@@ -11,13 +11,14 @@
  * CVE's own page from this list. */
 import { useEffect, useMemo, useState } from 'react';
 import { toast } from 'sonner';
-import { ArrowLeft, Bug, CalendarDays, Check, ChevronDown, ChevronLeft, ChevronRight, Download, Eye, Flag, Info, Layers, Package, Play, Puzzle, ShieldCheck, ShieldOff, Trash2, Wrench } from 'lucide-react';
+import { ArrowLeft, Bug, CalendarDays, Monitor, TrendingUp, Check, ChevronDown, ChevronLeft, ChevronRight, Download, Eye, Flag, Info, Layers, Package, Play, Puzzle, ShieldCheck, ShieldOff, Trash2, Wrench } from 'lucide-react';
 /* the Dashboard module's quick ranges and range maths; From / To use the product's own DateField */
 import { QUICK, windowFor } from '../dashboard/data/timeRanges.js';
 import { DateField } from '../DateField';
 import { ColumnFilterSearch, useColumnFilter } from '../ColumnFilterSearch';
 import type { ColumnField } from '../ColumnFilterSearch';
-import { BarListKpiCard, ColumnKpiCard } from '../OverviewKpiCards';
+import { BarListKpiCard, ColumnKpiCard, barTone } from '../OverviewKpiCards';
+import { OvCard, OvLink, OvPlainCard } from '../OverviewWidget';
 import { Tooltip, TooltipContent, TooltipTrigger } from '../ui/tooltip';
 import { deployPatches, FixAction, fixActionOf, RemediationList, VmFixHost } from './VmRemediation';
 import { openVmFix, useVmDeployments, vmDepBuckets } from './vmDeployStore';
@@ -78,7 +79,7 @@ function Gauge({ icon, color, label, segs, onMore }: { icon: React.ReactNode; co
         <div className="relative size-[116px] flex-shrink-0">
           <svg viewBox="0 0 100 100" className="size-[116px] -rotate-90">
             <circle cx="50" cy="50" r="40" fill="none" stroke="var(--detail-border-soft,#F1F5F9)" strokeWidth="16" />
-            {segs.map((s) => { const len = (s.value / Math.max(total, 1)) * R, off = -(acc / Math.max(total, 1)) * R; acc += s.value; return <circle key={s.label} cx="50" cy="50" r="40" fill="none" stroke={s.color} strokeWidth="16" strokeDasharray={`${len} ${R - len}`} strokeDashoffset={off} />; })}
+            {segs.map((s) => { const len = (s.value / Math.max(total, 1)) * R, off = -(acc / Math.max(total, 1)) * R; acc += s.value; return <circle key={s.label} cx="50" cy="50" r="40" fill="none" stroke={barTone(s.color)} strokeWidth="16" strokeDasharray={`${len} ${R - len}`} strokeDashoffset={off} />; })}
           </svg>
           <div className="absolute inset-0 flex flex-col items-center justify-center">
             <span className="text-[18px] font-semibold leading-none tabular-nums text-[color:var(--detail-text,#364658)]">{total.toLocaleString()}</span>
@@ -88,7 +89,7 @@ function Gauge({ icon, color, label, segs, onMore }: { icon: React.ReactNode; co
         <div className="min-w-0 flex-1 space-y-2">
           {segs.map((s) => (
             <div key={s.label} className="flex items-center gap-2">
-              <span className="size-2.5 flex-shrink-0 rounded-full" style={{ backgroundColor: s.color }} />
+              <span className="size-2.5 flex-shrink-0 rounded-full" style={{ backgroundColor: barTone(s.color) }} />
               <span className="min-w-0 flex-1 truncate text-[12px] text-[color:var(--detail-text-secondary,#64748B)]">{s.label}</span>
               <span className="flex-shrink-0 text-[13px] font-semibold tabular-nums text-[color:var(--detail-text,#364658)]">{s.value.toLocaleString()}</span>
             </div>
@@ -325,17 +326,10 @@ function VulnTrend({ ep }: { ep: VmEndpoint }) {
   const none = <div className="flex h-[220px] items-center justify-center text-[13px] text-[color:var(--detail-text-muted,#7B8FA5)]">Tick a type on the right to draw it.</div>;
 
   return (
-    <div className="mt-4 rounded-lg border border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)]">
-      <div className="flex flex-wrap items-center gap-x-3 gap-y-2 border-b border-[color:var(--detail-border,#E5E7EB)] px-5 py-3">
-        <h3 className="flex items-center gap-1.5 text-[14px] font-semibold text-[color:var(--detail-text,#364658)]">Vulnerabilities Over Time
-          <Tooltip delayDuration={0}>
-            <TooltipTrigger asChild><button type="button" aria-label="About this chart" className="inline-flex text-[color:var(--detail-text-faint,#94A3B8)] hover:text-[color:var(--detail-accent,#3D8BD0)]"><Info size={14} /></button></TooltipTrigger>
-            <TooltipContent side="top" className="max-w-[300px] text-wrap">{daily ? 'First found on each day' : ui === 'g5' ? 'Each line on its own scale: 100% is its total today' : 'Found so far, by the day each was first found'}</TooltipContent>
-          </Tooltip>
-        </h3>
-        <TrendRange value={range} onPick={(v) => { setRange(v); setHover(null); }} />
-      </div>
-      <div className="flex flex-col gap-6 p-5 @3xl:flex-row">
+    <OvCard title="Vulnerabilities Over Time" icon={TrendingUp} color="var(--detail-accent,#3D8BD0)" className="mt-4"
+      info={daily ? 'First found on each day' : ui === 'g5' ? 'Each line on its own scale: 100% is its total today' : 'Found so far, by the day each was first found'}
+      right={<TrendRange value={range} onPick={(v) => { setRange(v); setHover(null); }} />}>
+      <div className="flex flex-col gap-6 @3xl:flex-row">
         <div className="min-w-0 flex-1">
           {/* ── every option but G9: ONE plot holding all the ticked values ── */}
           {ui !== 'g9' && (shown.length === 0 ? none : (
@@ -429,7 +423,7 @@ function VulnTrend({ ep }: { ep: VmEndpoint }) {
             return (
               <label key={sr.key} className="flex cursor-pointer items-center gap-2 rounded px-2 py-[5px] text-[12.5px] text-[color:var(--detail-text,#364658)] hover:bg-[color:var(--dropdown-hover-background,#F7F9FB)]">
                 <input type="checkbox" checked={checked} onChange={() => setOn((v) => (checked ? v.filter((k) => k !== sr.key) : [...v, sr.key]))} className="sr-only" />
-                <span className="flex size-3.5 flex-shrink-0 items-center justify-center rounded-[3px] border" style={{ borderColor: checked ? sr.color : 'var(--detail-border,#CBD5E1)', backgroundColor: checked ? sr.color : '#fff' }}>{checked && <svg viewBox="0 0 12 12" className="size-2.5"><path d="M2.5 6.2l2.3 2.3 4.7-5" fill="none" stroke="#fff" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>}</span>
+                <span className="flex size-3.5 flex-shrink-0 items-center justify-center rounded-[3px] border" style={{ borderColor: checked ? sr.color : 'var(--checkbox-line,#CBD5E1)', backgroundColor: checked ? sr.color : 'var(--page-background-color,#fff)' }}>{checked && <svg viewBox="0 0 12 12" className="size-2.5"><path d="M2.5 6.2l2.3 2.3 4.7-5" fill="none" stroke="var(--series-tick,#fff)" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>}</span>
                 <span className={`min-w-0 flex-1 truncate ${checked ? '' : 'text-[color:var(--detail-text-muted,#7B8FA5)]'}`}>{sr.label}</span>
                 <span className="flex-shrink-0 text-[12px] tabular-nums text-[color:var(--detail-text-muted,#7B8FA5)]">{total.toLocaleString()}</span>
               </label>
@@ -437,7 +431,7 @@ function VulnTrend({ ep }: { ep: VmEndpoint }) {
           })}
         </div>
       </div>
-    </div>
+    </OvCard>
   );
 }
 
@@ -603,7 +597,7 @@ function SoftwareVulns({ rows: raw, onCve, onDetails, sort }: { rows: VmFinding[
    The total opens the Vulnerabilities view, "N software" the Affected Software view, a part that software. */
 type VulnWUi = 'w1' | 'w2' | 'w3';
 const VULN_W_UIS: { id: VulnWUi; name: string }[] = [{ id: 'w1', name: 'Donut by software' }, { id: 'w2', name: 'Bars by software' }, { id: 'w3', name: 'Treemap by software' }];
-const SW_COLORS = ['var(--info-color,#3D8BD0)', 'var(--purple-60,#8B5CF6)', 'var(--yellow-60,#F59E0B)', 'var(--teal-60,#14B8A6)', 'var(--magenta-50,#EC4899)', 'var(--lime-50,#84CC16)', 'var(--orange-65,#F97316)', 'var(--blue-65,#6366F1)'];
+const SW_COLORS = ['var(--bar-info,var(--info-color,#3D8BD0))', 'var(--purple-60,#8B5CF6)', 'var(--bar-warn,var(--yellow-60,#F59E0B))', 'var(--teal-60,#14B8A6)', 'var(--magenta-50,#EC4899)', 'var(--lime-50,#84CC16)', 'var(--orange-65,#F97316)', 'var(--blue-65,#6366F1)'];
 const OTHER_COLOR = 'var(--border-color-hover,#CBD5E1)';
 /* a treemap: split the list where the two halves are closest in weight, along the longer side */
 function treemap(items: { n: number }[], x: number, y: number, w: number, h: number): { x: number; y: number; w: number; h: number }[] {
@@ -653,11 +647,11 @@ function VulnWidget({ ep, onOpen, onSoftware }: { ep: VmEndpoint; onOpen: (view:
       ))}
     </ul>
   );
-  let body: React.ReactNode = <p className="mt-3 text-[13px] text-[color:var(--detail-text-muted,#7B8FA5)]">No vulnerabilities found on this endpoint.</p>;
+  let body: React.ReactNode = <p className="text-[13px] text-[color:var(--detail-text-muted,#7B8FA5)]">No vulnerabilities found on this endpoint.</p>;
   if (total && ui === 'w1') {
     const C = 2 * Math.PI * 38; let off = 0;
     body = (
-      <div className="mt-3 flex flex-1 items-center gap-4">
+      <div className="flex flex-1 items-center gap-4">
         <div className="relative size-[124px] flex-shrink-0">
           <svg viewBox="0 0 100 100" className="size-[124px] -rotate-90" aria-hidden="true">
             {parts.map((p) => { const len = (p.n / total) * C; const gap = parts.length > 1 ? Math.min(1.2, len * 0.3) : 0; const el = (
@@ -713,14 +707,9 @@ function VulnWidget({ ep, onOpen, onSoftware }: { ep: VmEndpoint; onOpen: (view:
     );
   }
   return (
-    <div className="flex h-full flex-col rounded-lg border border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)] p-4">
-      <div className="flex items-center gap-2">
-        <span className="flex size-7 flex-shrink-0 items-center justify-center rounded bg-[color:var(--detail-pill-bg,#EBF5FF)] text-[color:var(--detail-accent,#3D8BD0)]"><Bug size={15} /></span>
-        <span className="text-[13px] text-[color:var(--detail-text-secondary,#64748B)]">Vulnerabilities</span>
-        <button type="button" onClick={() => onOpen('vulns')} className="ml-auto flex flex-shrink-0 items-center gap-1 text-[13px] font-medium text-[color:var(--page-link-color,#3D8BD0)] hover:underline">View more<ChevronRight size={14} /></button>
-      </div>
+    <OvCard title="Vulnerabilities" icon={Bug} color="var(--detail-accent,#3D8BD0)" right={<OvLink onClick={() => onOpen('vulns')} />} className="h-full">
       {body}
-    </div>
+    </OvCard>
   );
 }
 
@@ -729,21 +718,16 @@ function VulnWidget({ ep, onOpen, onSoftware }: { ep: VmEndpoint; onOpen: (view:
    Accent colours only (charts never use the dark primary). */
 function PatchesWidget({ deployable, manual, onOpen }: { deployable: number; manual: number; onOpen: () => void }) {
   const parts = [
-    { name: 'Deployable', n: deployable, color: 'var(--green-50,#22C55E)', hint: 'In the Patches list: deploy from here' },
-    { name: 'Manual', n: manual, color: 'var(--info-color,#3D8BD0)', hint: 'Applied by hand: open a patch for its steps' },
+    { name: 'Deployable', n: deployable, color: 'var(--bar-good,var(--green-50,#22C55E))', hint: 'In the Patches list: deploy from here' },
+    { name: 'Manual', n: manual, color: 'var(--bar-info,var(--info-color,#3D8BD0))', hint: 'Applied by hand: open a patch for its steps' },
   ];
   const total = deployable + manual;
   const [hot, setHot] = useState<string | null>(null);
   const C = 2 * Math.PI * 38; let off = 0;
   return (
-    <div className="flex h-full flex-col rounded-lg border border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)] p-4">
-      <div className="flex items-center gap-2">
-        <span className="flex size-7 flex-shrink-0 items-center justify-center rounded bg-[color:var(--detail-pill-bg,#EBF5FF)] text-[color:var(--detail-accent,#3D8BD0)]"><Package size={15} /></span>
-        <span className="text-[13px] text-[color:var(--detail-text-secondary,#64748B)]">Patches</span>
-        <button type="button" onClick={onOpen} className="ml-auto flex flex-shrink-0 items-center gap-1 text-[13px] font-medium text-[color:var(--page-link-color,#3D8BD0)] hover:underline">View more<ChevronRight size={14} /></button>
-      </div>
-      {!total ? <p className="mt-3 text-[13px] text-[color:var(--detail-text-muted,#7B8FA5)]">No patch or upgrade fixes this endpoint yet.</p> : (
-        <div className="mt-3 flex flex-1 items-center gap-4">
+    <OvCard title="Patches" icon={Package} color="var(--detail-accent,#3D8BD0)" right={<OvLink onClick={onOpen} />} className="h-full">
+      {!total ? <p className="text-[13px] text-[color:var(--detail-text-muted,#7B8FA5)]">No patch or upgrade fixes this endpoint yet.</p> : (
+        <div className="flex flex-1 items-center gap-4">
           <div className="relative size-[124px] flex-shrink-0">
             <svg viewBox="0 0 100 100" className="size-[124px] -rotate-90" aria-hidden="true">
               <circle cx="50" cy="50" r="38" fill="none" stroke="var(--detail-segment-active-bg,#F1F4F8)" strokeWidth="14" />
@@ -771,7 +755,7 @@ function PatchesWidget({ deployable, manual, onOpen }: { deployable: number; man
           </ul>
         </div>
       )}
-    </div>
+    </OvCard>
   );
 }
 
@@ -1393,7 +1377,7 @@ export function VmEndpointDrawer(stack: StackProps) {
       {/* ── Overview: the Patch module's endpoint Overview, on this endpoint's own numbers ── */}
       {tab === 'overview' && (
         <div className="px-6 pb-6 pt-4">
-          <div className="grid grid-cols-1 gap-3 @4xl:grid-cols-3">
+          <div data-tf-cards925="" className="grid grid-cols-1 gap-3 @4xl:grid-cols-3">
             <VulnWidget ep={ep} onOpen={(v) => { setSub(v); if (v === 'vulns') setFlt({}); setTab('findings'); }} onSoftware={(id) => setPanel({ kind: 'software', id })} />
             {/* Patches and Deployments: the OLD module's Endpoint Overview widgets (shared OverviewKpiCards),
                 on this endpoint's own numbers (Zeni, 27 Nov 2026). Patches = the two kinds the Patches tab lists. */}
@@ -1404,15 +1388,14 @@ export function VmEndpointDrawer(stack: StackProps) {
                 <>
                   <PatchesWidget deployable={pk('fix')} manual={pk('manual')} onOpen={() => setTab('fixes')} />
                   <ColumnKpiCard label="Deployments" icon={Download} color="var(--purple-60,#8B5CF6)" total={b.success + b.failed + b.progress + b.others} onClick={() => setTab('deployment')}
-                    segments={[{ label: 'Success', value: b.success, color: 'var(--green-50,#22C55E)' }, { label: 'Failed', value: b.failed, color: 'var(--orange-50,#F79009)' }, { label: 'In Progress', value: b.progress, color: 'var(--yellow-60,#F59E0B)' }, { label: 'Others', value: b.others, color: 'var(--detail-text-faint,#94A3B8)' }]} />
+                    segments={[{ label: 'Success', value: b.success, color: 'var(--green-50,#22C55E)' }, { label: 'Failed', value: b.failed, color: 'var(--orange-50,#F79009)' }, { label: 'In Progress', value: b.progress, color: 'var(--status-progress,var(--yellow-60,#F59E0B))' }, { label: 'Others', value: b.others, color: 'var(--detail-text-faint,#94A3B8)' }]} />
                 </>
               );
             })()}
           </div>
           {/* OS Lifecycle was removed from this Overview (Zeni, 27 Nov 2026). */}
           <VulnTrend ep={ep} />
-          <div className="mt-4 rounded-lg border border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)] p-5">
-            <div className="mb-4 flex items-center justify-between"><h3 className="text-[14px] font-semibold text-[color:var(--detail-text,#364658)]">System Overview</h3></div>
+          <OvPlainCard title="System Overview" icon={Monitor} color="var(--blue-60,#3D8BD0)" className="mt-4">
             <div className="grid grid-cols-2 gap-x-6 gap-y-3 @4xl:grid-cols-4">
               {([
                 ['Host Name', ep.name], ['Operating System', ep.osName], ['OS Version', ep.osVersion], ['OS Architecture', ep.arch],
@@ -1420,12 +1403,12 @@ export function VmEndpointDrawer(stack: StackProps) {
                 ['Source', ep.source], ['Scan Privilege', ep.privilege ? sevLabel(ep.privilege) : ''], ['Software Found', ep.softwareFound.toLocaleString()], ['Last Scan', fmtStamp(ep.scannedAt)],
               ] as [string, string][]).map(([l, v]) => (
                 <div key={l} className="min-w-0">
-                  <div className="mb-0.5 text-[12px] text-[color:var(--detail-text-secondary,#64748B)]">{l}</div>
+                  <div data-dim-label="" className="mb-0.5 text-[12px] text-[color:var(--detail-text-secondary,#64748B)]">{l}</div>
                   <div className="break-words text-[13px] font-medium text-[color:var(--detail-text,#364658)]">{v || '—'}</div>
                 </div>
               ))}
             </div>
-          </div>
+          </OvPlainCard>
         </div>
       )}
 

@@ -149,7 +149,7 @@ export const PEOPLE: { name: string; email: string }[] = [
   { name: 'Priya Menon', email: 'priya.menon@motadata.com' },
 ];
 
-const AVATAR_BG = ['#3D8BD0', '#0EA5A5', '#F58518', '#8B5CF6', '#DC2626', '#059669', '#D97706'];
+const AVATAR_BG = ['#3D8BD0', 'var(--support-portal-avatar-teal,#0EA5A5)', '#F58518', '#8B5CF6', '#DC2626', 'var(--support-portal-avatar-green,#059669)', 'var(--dual-orange-80-65,#D97706)'];
 
 /** Deterministic, so a person is the same colour every time the list is drawn. */
 export function personAvatar(name: string): { initials: string; bg: string } {

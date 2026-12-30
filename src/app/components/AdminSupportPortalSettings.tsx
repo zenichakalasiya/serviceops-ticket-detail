@@ -124,7 +124,7 @@ function Toggle({ on, onChange }: { on: boolean; onChange: (v: boolean) => void 
       aria-checked={on}
       onClick={() => onChange(!on)}
       className={`relative inline-flex h-[18px] w-[34px] flex-shrink-0 items-center rounded-full transition-colors ${
-        on ? 'bg-[color:var(--green-60-fill,#16A34A)]' : 'bg-[color:var(--border-color-hover,#CBD5E1)]'
+        on ? 'bg-[color:var(--switch-on,var(--green-60-fill,#16A34A))]' : 'bg-[color:var(--border-color-hover,#CBD5E1)]'
       }`}
     >
       <span className={`inline-block size-[14px] rounded-full bg-[color:var(--page-background-color,#fff)] transition-transform ${on ? 'translate-x-[18px]' : 'translate-x-[2px]'}`} />

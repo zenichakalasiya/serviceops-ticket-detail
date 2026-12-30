@@ -126,7 +126,7 @@ function ReportSettingsPanel({
     <div
       style={{ top: anchor.bottom + 6, left: Math.min(Math.max(anchor.right - W, 8), window.innerWidth - W - 8) }}
       onMouseDown={(e) => e.stopPropagation()}
-      className="fixed z-[9999] w-[380px] rounded-lg border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] shadow-xl"
+      data-popup="" className="fixed z-[9999] w-[380px] rounded-lg border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] shadow-xl"
     >
       <div className="flex items-center gap-2 px-4 py-3">
         <h3 className="min-w-0 flex-1 truncate text-[14px] font-semibold text-[color:var(--page-text-color,#1E293B)]">Report Settings</h3>
@@ -143,7 +143,7 @@ function ReportSettingsPanel({
             role="switch"
             aria-checked={on}
             className={`relative mt-px inline-flex h-[22px] w-10 flex-shrink-0 items-center rounded-full transition-colors duration-200 ${
-              on ? 'bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)]' : 'bg-[color:var(--border-color-hover,#D1D5DB)] group-hover/st:bg-[color:var(--border-color-hover,#C4C9D0)]'
+              on ? 'bg-[color:var(--switch-on,var(--primary-button-bg,#3D8BD0))] [--on-fill:var(--primary-button-text,#fff)]' : 'bg-[color:var(--border-color-hover,#D1D5DB)] group-hover/st:bg-[color:var(--border-color-hover,#C4C9D0)]'
             }`}
           >
             <span className={`inline-block size-[18px] rounded-full bg-[color:var(--page-background-color,#fff)] shadow-sm ring-1 ring-black/[0.04] transition-transform duration-200 ${on ? 'translate-x-[20px]' : 'translate-x-[2px]'}`} />

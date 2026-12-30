@@ -52,7 +52,7 @@ const STATUS_COLORS: Record<string, string> = {
   Closed: '#6b7280',
   Cancelled: 'var(--red-60,#ef4444)',
 };
-const PRIORITY_COLORS: Record<string, string> = { Urgent: 'var(--red-60,#dc2626)', High: 'var(--red-60,#ef4444)', Medium: 'var(--orange-50,#fb923c)', Low: 'var(--green-50,#22c55e)' };
+const PRIORITY_COLORS: Record<string, string> = { Urgent: 'var(--lvl-4,var(--red-60,#dc2626))', High: 'var(--lvl-3,var(--red-60,#ef4444))', Medium: 'var(--lvl-2,var(--orange-50,#fb923c))', Low: 'var(--lvl-1,var(--green-50,#22c55e))' };
 const SLA_META = [
   { tone: 'breached' as const, label: 'Breached', color: 'var(--red-60,#ef4444)' },
   { tone: 'due' as const, label: 'Due soon', color: 'var(--yellow-60,#f59e0b)' },
@@ -807,7 +807,7 @@ export function TicketDashboardView({
           <div className="h-[148px] w-full">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={prioSegs} layout="vertical" margin={{ top: 4, right: 28, bottom: 0, left: 0 }} barSize={16}>
-                <CartesianGrid horizontal={false} stroke="#F0F2F5" />
+                <CartesianGrid horizontal={false} stroke="var(--tf-grid-line,var(--dual-indigo-20-90,#F0F2F5))" />
                 <XAxis type="number" hide />
                 <YAxis
                   type="category"
@@ -901,7 +901,7 @@ export function TicketDashboardView({
           <div className="h-[152px] w-full">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={agingRows} margin={{ top: 14, right: 4, bottom: 0, left: -22 }} barSize={38}>
-                <CartesianGrid vertical={false} stroke="#F0F2F5" />
+                <CartesianGrid vertical={false} stroke="var(--tf-grid-line,var(--dual-indigo-20-90,#F0F2F5))" />
                 <YAxis allowDecimals={false} tick={{ fontSize: 10, fill: '#9CA3AF' }} axisLine={false} tickLine={false} />
                 <XAxis
                   dataKey="label"
@@ -1070,7 +1070,7 @@ export function TicketDashboardView({
                   <stop offset="100%" stopColor="var(--green-50,#22C55E)" stopOpacity={0.02} />
                 </linearGradient>
               </defs>
-              <CartesianGrid vertical={false} stroke="#F0F2F5" />
+              <CartesianGrid vertical={false} stroke="var(--tf-grid-line,var(--dual-indigo-20-90,#F0F2F5))" />
               <YAxis allowDecimals={false} tick={{ fontSize: 10, fill: '#9CA3AF' }} axisLine={false} tickLine={false} />
               <XAxis
                 dataKey="label"
@@ -1213,7 +1213,7 @@ export function TicketDashboardView({
             <div className="h-[204px] w-full">
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={deptChart} layout="vertical" margin={{ top: 4, right: 26, bottom: 0, left: 0 }} barSize={14}>
-                  <CartesianGrid horizontal={false} stroke="#F0F2F5" />
+                  <CartesianGrid horizontal={false} stroke="var(--tf-grid-line,var(--dual-indigo-20-90,#F0F2F5))" />
                   <XAxis type="number" allowDecimals={false} tick={{ fontSize: 10, fill: '#9CA3AF' }} axisLine={false} tickLine={false} />
                   <YAxis
                     type="category"

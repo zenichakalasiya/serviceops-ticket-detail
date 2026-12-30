@@ -179,7 +179,7 @@ const SOLUTION_FALLBACK =
   'The evidence points to one underlying fault. Raise a Problem to own the fix and link these requests \u2014 resolving it closes them together.';
 
 const STATUS_DOT: Record<string, string> = {
-  Open: 'var(--blue-40,#3D8BD0)',
+  Open: 'var(--status-open,var(--blue-40,#3D8BD0))',
   'In Progress': 'var(--info-color,#3B82F6)',
   Pending: 'var(--yellow-60,#F59E0B)',
   Completed: 'var(--green-50,#22C55E)',
@@ -190,10 +190,10 @@ const STATUS_DOT: Record<string, string> = {
 };
 
 const PRIORITY_DOT: Record<string, string> = {
-  Low: 'var(--green-50,#22C55E)',
-  Medium: 'var(--yellow-60,#F59E0B)',
-  High: 'var(--red-60,#EF4444)',
-  Urgent: 'var(--red-60,#DC2626)',
+  Low: 'var(--lvl-1,var(--green-50,#22C55E))',
+  Medium: 'var(--lvl-2,var(--yellow-60,#F59E0B))',
+  High: 'var(--lvl-3,var(--red-60,#EF4444))',
+  Urgent: 'var(--lvl-4,var(--red-60,#DC2626))',
 };
 
 /** CMDB-style type icons for the Affected Items rows. */
@@ -1079,7 +1079,7 @@ export function TicketGroupSuggestions({
   return (
     <div className="pb-3 pl-6 pr-4">
       {/* Banner — bare gradient sparkle + title row; description, triage stat and actions share row 2. */}
-      <div
+      <div data-ai-banner=""
         className="rounded-lg border border-[color:var(--detail-border,#DFE5ED)] px-4 py-3"
         style={{ background: 'linear-gradient(90deg, rgba(76, 177, 254, 0.04) 0%, rgba(115, 30, 251, 0.04) 41.49%, rgba(249, 17, 227, 0.04) 100%), var(--page-background-color,#fff)' }}
       >
@@ -1116,7 +1116,7 @@ export function TicketGroupSuggestions({
                 <div className="mt-2.5 grid grid-cols-2 gap-x-4 gap-y-1.5">
                   {['Symptom text', 'Site', 'Workflow step', 'Affected asset', 'Time window'].map((sig) => (
                     <span key={sig} className="inline-flex items-center gap-2 text-[12px] font-medium text-[color:var(--detail-text,#364658)]">
-                      <span className="size-1.5 flex-shrink-0 rounded-full bg-[#731EFB]" />
+                      <span className="size-1.5 flex-shrink-0 rounded-full bg-[color:var(--pal-purple-70,#731EFB)]" />
                       {sig}
                     </span>
                   ))}

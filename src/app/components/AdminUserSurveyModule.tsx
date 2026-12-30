@@ -322,12 +322,12 @@ export function AdminUserSurveyModule() {
                 <td className="whitespace-nowrap px-4 py-3">
                   {s.owner ? (
                     <span className="inline-flex max-w-[180px] items-center gap-2 text-[13px] text-[color:var(--detail-text,#364658)]">
-                      <span className="flex size-6 flex-shrink-0 items-center justify-center rounded-full text-[10px] font-semibold text-[color:var(--on-fill,#fff)]" style={{ ...avatarFill(toneFor(s.owner))}}>{initials(s.owner)}</span>
+                      <span className="flex h-5 w-5 flex-shrink-0 items-center justify-center rounded text-[9px] font-medium text-[color:var(--on-fill,#fff)]" style={{ ...avatarFill(toneFor(s.owner))}}>{initials(s.owner)}</span>
                       <span className="truncate">{s.owner}</span>
                     </span>
                   ) : (
                     <span className="inline-flex items-center gap-2 text-[13px] text-[color:var(--detail-text-faint,#9CA3AF)]">
-                      <span className="flex size-6 items-center justify-center rounded-full bg-[color:var(--detail-segment-active-bg,#F1F5F9)] text-[color:var(--detail-text-faint,#94A3B8)]"><User size={13} /></span>
+                      <span className="flex h-5 w-5 items-center justify-center rounded bg-[color:var(--detail-segment-active-bg,#F1F5F9)] text-[color:var(--detail-text-faint,#94A3B8)]"><User size={11} /></span>
                       Unassigned
                     </span>
                   )}

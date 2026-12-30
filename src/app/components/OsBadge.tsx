@@ -1,4 +1,5 @@
 import AppleOsIcon from '@mui/icons-material/Apple';
+import { kpiTile, kpiIcon } from './accentTile';
 
 /* OS-type icon badge for endpoints — Windows / Linux / Mac glyph in a neutral gray square with
  * the agent-health dot on the top-right corner. Shared by the Endpoint detail header and the
@@ -24,7 +25,9 @@ const SIZES = {
   lg: { box: 'size-10 rounded-lg', glyph: 18, dot: 'size-2.5' },
 } as const;
 
-export function OsBadge({ osName, dotColor, size = 'md' }: {
+export function OsBadge({ osName, dotColor, size = 'md', tint }: {
+  /** Accent colour (e.g. 'var(--blue-60,#3D8BD0)'): tints the tile and glyph like the Overview icon tiles. */
+  tint?: string;
   osName?: string | null;
   /** Agent-health dot color (e.g. '#22C55E' online, '#EAB308' offline/unknown). */
   dotColor: string;
@@ -33,7 +36,7 @@ export function OsBadge({ osName, dotColor, size = 'md' }: {
   const os = osTypeOf(osName);
   const s = SIZES[size];
   return (
-    <span className={`relative flex ${s.box} flex-shrink-0 items-center justify-center bg-[color:var(--detail-segment-active-bg,#F1F5F9)] text-[color:var(--detail-text,#364658)]`}>
+    <span className={`relative flex ${s.box} flex-shrink-0 items-center justify-center ${tint ? '' : 'bg-[color:var(--detail-segment-active-bg,#F1F5F9)] text-[color:var(--detail-text,#364658)]'}`} data-os-tint={tint ? '' : undefined} style={tint ? { backgroundColor: kpiTile(tint), color: kpiIcon(tint) } : undefined}>
       {os === 'windows' && (
         /* Classic four-pane Windows flag */
         <svg width={s.glyph} height={s.glyph} viewBox="0 0 24 24" fill="currentColor"><path d="M3 5.55 10.6 4.5v7H3zM11.6 4.36 21 3.05v8.45h-9.4zM3 12.55h7.6v7L3 18.5zM11.6 12.55H21v8.4l-9.4-1.31z" /></svg>
@@ -43,7 +46,7 @@ export function OsBadge({ osName, dotColor, size = 'md' }: {
         <svg width={s.glyph + 2} height={s.glyph + 2} viewBox="0 0 48 48" fill="currentColor"><path d={TUX_PATH} /></svg>
       )}
       {/* Agent-health badge — top-right corner */}
-      <span className={`absolute -right-0.5 -top-0.5 ${s.dot} rounded-full ring-2 ring-[color:var(--page-background-color,#fff)]`} style={{ backgroundColor: dotColor }} />
+      <span className={`absolute -right-0.5 -top-0.5 ${s.dot} rounded-full ring-2 ring-[color:var(--page-background-color,#fff)]`} style={{ backgroundColor: /--green-/.test(dotColor) ? `var(--bar-dot-good, ${dotColor})` : /--yellow-/.test(dotColor) ? `var(--bar-dot-warn, ${dotColor})` : dotColor }} />
     </span>
   );
 }

@@ -369,8 +369,17 @@ html.so-host.embed [data-pop-root]:is(:has([data-nf="rec-help"]), :has(> .overfl
    now sit on the scrolling column itself — an element's own background does not move with its content — so only
    the workflow scrolls. Same dot, same 22px grid as the embed skin. */
 html.so-host.embed [data-canvas] {
-  background-image: radial-gradient(#d8e0ea 1.3px, transparent 1.3px);
+  background-image: radial-gradient(var(--canvas-wf-dot, #d8e0ea) 1.3px, transparent 1.3px);
   background-size: 22px 22px;
   background-attachment: scroll;
 }
 html.so-host.embed [data-canvas] > .canvas-layer { display: none !important; }
+
+/* ================================================================ canvas ground = the product's Light node canvas
+   (`--canvas-wf-*`, Theme Final); every other theme keeps the source's own grey through the fallback. */
+html.so-host .app, html.so-host .stage { background-color: var(--canvas-wf-bg, #f7f9fb); }
+html.so-host.embed [data-canvas] { background-color: var(--canvas-wf-bg, #f7f9fb) !important; }
+html.so-host .stage > .canvas, html.so-host .canvas { background-color: var(--canvas-wf-bg, #f7f9fb); background-image: radial-gradient(var(--canvas-wf-dot, #d8e0ea) 1.3px, transparent 1.3px); }
+
+/* "the Incident's" before a condition field (serviceops-host.js 2b) — grey, like dev's read-only record words. */
+html.so-host .so-rec { color: var(--muted, #6A7FA0); margin-right: .3em; pointer-events: none; }

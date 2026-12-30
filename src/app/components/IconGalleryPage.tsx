@@ -210,11 +210,11 @@ function IconTile({ name, sub, size, children }: { name: string; sub?: string; s
     <button
       onClick={copySvg}
       title="Click to copy SVG code"
-      className="group flex flex-col items-center justify-start gap-2 rounded-lg border border-[#E5E7EB] bg-white px-2 py-3.5 transition-all hover:border-[#3D8BD0] hover:shadow-sm"
+      className="group flex flex-col items-center justify-start gap-2 rounded-lg border border-[color:var(--dual-neutral-30-140,#E5E7EB)] bg-white px-2 py-3.5 transition-all hover:border-[color:var(--dual-blue-50-40,#3D8BD0)] hover:shadow-sm"
     >
-      <span className="flex items-center justify-center text-[#364658] transition-colors group-hover:text-[#3D8BD0]" style={{ height: Math.max(32, size) }} dangerouslySetInnerHTML={{ __html: singleHtml }} />
-      <span className="w-full truncate px-1 text-center text-[11px] text-[#64748B] transition-colors group-hover:text-[#3D8BD0]" title={name}>{name}</span>
-      {sub && <span className="w-full truncate px-1 text-center text-[10px] text-[#9CA3AF]">{sub}</span>}
+      <span className="flex items-center justify-center text-[color:var(--dual-neutral-110-80,#364658)] transition-colors group-hover:text-[color:var(--dual-blue-50-40,#3D8BD0)]" style={{ height: Math.max(32, size) }} dangerouslySetInnerHTML={{ __html: singleHtml }} />
+      <span className="w-full truncate px-1 text-center text-[11px] text-[color:var(--pal-neutral-80,#64748B)] transition-colors group-hover:text-[color:var(--dual-blue-50-40,#3D8BD0)]" title={name}>{name}</span>
+      {sub && <span className="w-full truncate px-1 text-center text-[10px] text-[color:var(--neutral-50,#9CA3AF)]">{sub}</span>}
     </button>
   );
 }
@@ -241,10 +241,10 @@ export function IconGalleryPage({ onNavigate }: { onNavigate: (page: string) => 
         <div className="flex-shrink-0 bg-white">
           <div className="flex flex-wrap items-center justify-between gap-3 px-6 py-3">
             <div className="min-w-0">
-              <h1 className="text-[16px] font-semibold text-[#364658]">Icon Library</h1>
-              <p className="mt-0.5 text-[12px] text-[#7B8FA5]">
-                Every icon used across the product · <span className="font-medium text-[#364658]">{total}</span> total
-                {q && <> · showing <span className="font-medium text-[#364658]">{shown}</span></>}
+              <h1 className="text-[16px] font-semibold text-[color:var(--dual-neutral-110-80,#364658)]">Icon Library</h1>
+              <p className="mt-0.5 text-[12px] text-[color:var(--neutral-60,#7B8FA5)]">
+                Every icon used across the product · <span className="font-medium text-[color:var(--dual-neutral-110-80,#364658)]">{total}</span> total
+                {q && <> · showing <span className="font-medium text-[color:var(--dual-neutral-110-80,#364658)]">{shown}</span></>}
               </p>
             </div>
             <div className="flex flex-shrink-0 items-center gap-2">
@@ -253,7 +253,7 @@ export function IconGalleryPage({ onNavigate }: { onNavigate: (page: string) => 
                   <button
                     key={s}
                     onClick={() => setSize(s)}
-                    className={`h-8 px-2.5 text-[12px] font-medium transition-colors ${i > 0 ? 'border-l border-[#DFE5ED]' : ''} ${size === s ? 'bg-[#EBF5FF] text-[#3D8BD0]' : 'bg-white text-[#364658] hover:bg-[#F3F4F6]'}`}
+                    className={`h-8 px-2.5 text-[12px] font-medium transition-colors ${i > 0 ? 'border-l border-[#DFE5ED]' : ''} ${size === s ? 'bg-[#EBF5FF] text-[color:var(--dual-blue-50-40,#3D8BD0)]' : 'bg-white text-[color:var(--dual-neutral-110-80,#364658)] hover:bg-[#F3F4F6]'}`}
                   >{s}px</button>
                 ))}
               </div>
@@ -266,12 +266,12 @@ export function IconGalleryPage({ onNavigate }: { onNavigate: (page: string) => 
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Search icons by name or category..."
-                className="h-[36px] w-full rounded border border-[#d1d5db] bg-white pl-3 pr-10 text-[13px] text-[#364658] placeholder:text-[#9ca3af] focus:border-[#3D8BD0] focus:outline-none focus:ring-1 focus:ring-[#3D8BD0]"
+                className="h-[36px] w-full rounded border border-[color:var(--dual-neutral-40-120,#d1d5db)] bg-white pl-3 pr-10 text-[13px] text-[color:var(--dual-neutral-110-80,#364658)] placeholder:text-[color:var(--neutral-50,#9ca3af)] focus:border-[color:var(--dual-blue-50-40,#3D8BD0)] focus:outline-none focus:ring-1 focus:ring-[color:var(--dual-blue-50-40,#3D8BD0)]"
               />
               {search ? (
-                <button onClick={() => setSearch('')} className="absolute right-3 top-1/2 -translate-y-1/2 text-[#9ca3af] hover:text-[#364658]"><X size={16} /></button>
+                <button onClick={() => setSearch('')} className="absolute right-3 top-1/2 -translate-y-1/2 text-[color:var(--neutral-50,#9ca3af)] hover:text-[color:var(--dual-neutral-110-80,#364658)]"><X size={16} /></button>
               ) : (
-                <Search className="absolute right-3 top-1/2 -translate-y-1/2 text-[#9ca3af]" size={16} />
+                <Search className="absolute right-3 top-1/2 -translate-y-1/2 text-[color:var(--neutral-50,#9ca3af)]" size={16} />
               )}
             </div>
           </div>
@@ -281,11 +281,11 @@ export function IconGalleryPage({ onNavigate }: { onNavigate: (page: string) => 
         <main className="min-h-0 flex-1 overflow-y-auto bg-white px-6 pb-10">
           {/* How to use — the handoff note for the dev team */}
           {!q && (
-            <div className="mb-5 rounded-lg border border-[#E5E7EB] bg-[#F8FAFC] px-4 py-3">
-              <div className="text-[13px] font-semibold text-[#364658]">How to use</div>
-              <p className="mt-1 text-[12px] leading-relaxed text-[#64748B]">
-                All icons below come from <span className="font-mono text-[#364658]">lucide-react</span>, except the
-                Product Navigation set, which are custom SVGs in <span className="font-mono text-[#364658]">SidebarIcons.tsx</span>.
+            <div className="mb-5 rounded-lg border border-[color:var(--dual-neutral-30-140,#E5E7EB)] bg-[#F8FAFC] px-4 py-3">
+              <div className="text-[13px] font-semibold text-[color:var(--dual-neutral-110-80,#364658)]">How to use</div>
+              <p className="mt-1 text-[12px] leading-relaxed text-[color:var(--pal-neutral-80,#64748B)]">
+                All icons below come from <span className="font-mono text-[color:var(--dual-neutral-110-80,#364658)]">lucide-react</span>, except the
+                Product Navigation set, which are custom SVGs in <span className="font-mono text-[color:var(--dual-neutral-110-80,#364658)]">SidebarIcons.tsx</span>.
                 Click any tile to copy its full SVG markup at the selected size. Standard sizes in this product: <strong>14px</strong> inside chips and table cells,
                 <strong> 15-16px</strong> for buttons and toolbars, <strong>20px</strong> for sidebar navigation.
               </p>
@@ -295,8 +295,8 @@ export function IconGalleryPage({ onNavigate }: { onNavigate: (page: string) => 
           {/* Custom product icons */}
           {customMatches.length > 0 && (
             <section className="mb-8">
-              <h2 className="mb-1 text-[13px] font-semibold uppercase tracking-wide text-[#364658]">Product Navigation <span className="font-normal normal-case text-[#9CA3AF]">— custom SVG, SidebarIcons.tsx</span></h2>
-              <div className="mb-3 h-px bg-[#E5E7EB]" />
+              <h2 className="mb-1 text-[13px] font-semibold uppercase tracking-wide text-[color:var(--dual-neutral-110-80,#364658)]">Product Navigation <span className="font-normal normal-case text-[color:var(--neutral-50,#9CA3AF)]">— custom SVG, SidebarIcons.tsx</span></h2>
+              <div className="mb-3 h-px bg-[color:var(--dual-neutral-30-140,#E5E7EB)]" />
               <div className="grid gap-2.5" style={{ gridTemplateColumns: `repeat(auto-fill, minmax(${Math.max(112, size + 68)}px, 1fr))` }}>
                 {customMatches.map(({ name, use, Comp }) => (
                   <IconTile key={name} name={name} sub={use} size={size}>
@@ -310,10 +310,10 @@ export function IconGalleryPage({ onNavigate }: { onNavigate: (page: string) => 
           {/* Lucide icons by purpose */}
           {groupMatches.map((g) => (
             <section key={g.label} className="mb-8">
-              <h2 className="mb-1 text-[13px] font-semibold uppercase tracking-wide text-[#364658]">
-                {g.label} <span className="font-normal normal-case text-[#9CA3AF]">— {g.icons.length}</span>
+              <h2 className="mb-1 text-[13px] font-semibold uppercase tracking-wide text-[color:var(--dual-neutral-110-80,#364658)]">
+                {g.label} <span className="font-normal normal-case text-[color:var(--neutral-50,#9CA3AF)]">— {g.icons.length}</span>
               </h2>
-              <div className="mb-3 h-px bg-[#E5E7EB]" />
+              <div className="mb-3 h-px bg-[color:var(--dual-neutral-30-140,#E5E7EB)]" />
               <div className="grid gap-2.5" style={{ gridTemplateColumns: `repeat(auto-fill, minmax(${Math.max(112, size + 68)}px, 1fr))` }}>
                 {g.icons.map(([name, Comp]) => (
                   <IconTile key={name} name={name} size={size}>
@@ -325,7 +325,7 @@ export function IconGalleryPage({ onNavigate }: { onNavigate: (page: string) => 
           ))}
 
           {shown === 0 && (
-            <div className="py-20 text-center text-[13px] text-[#9CA3AF]">No icons match "{search}".</div>
+            <div className="py-20 text-center text-[13px] text-[color:var(--neutral-50,#9CA3AF)]">No icons match "{search}".</div>
           )}
         </main>
       </div>

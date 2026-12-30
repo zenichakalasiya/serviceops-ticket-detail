@@ -247,20 +247,20 @@ const DESTINATIONS: DestRec[] = [
 const norm = (s: unknown) => (typeof s === 'string' ? s : s == null ? '' : String(s));
 
 const STATUS_DOT: Record<string, string> = {
-  open: '#3D8BD0', 'in progress': '#F59E0B', pending: '#F59E0B', 'pending qa': '#F59E0B',
-  completed: '#22C55E', closed: '#94A3B8', cancelled: '#94A3B8', resolved: '#22C55E',
-  'in use': '#22C55E', available: '#3D8BD0', 'in stock': '#3D8BD0', expired: '#EF4444',
-  active: '#22C55E', inactive: '#94A3B8', disabled: '#94A3B8', 'not started': '#94A3B8',
-  operational: '#94A3B8', healthy: '#22C55E', warning: '#F59E0B', critical: '#EF4444',
+  open: 'var(--dual-blue-50-40,#3D8BD0)', 'in progress': 'var(--dual-yellow-80-60,#F59E0B)', pending: 'var(--dual-yellow-80-60,#F59E0B)', 'pending qa': 'var(--dual-yellow-80-60,#F59E0B)',
+  completed: 'var(--dual-green-80-50,#22C55E)', closed: '#94A3B8', cancelled: '#94A3B8', resolved: 'var(--dual-green-80-50,#22C55E)',
+  'in use': 'var(--dual-green-80-50,#22C55E)', available: 'var(--dual-blue-50-40,#3D8BD0)', 'in stock': 'var(--dual-blue-50-40,#3D8BD0)', expired: 'var(--pal-red-50,#EF4444)',
+  active: 'var(--dual-green-80-50,#22C55E)', inactive: '#94A3B8', disabled: '#94A3B8', 'not started': '#94A3B8',
+  operational: '#94A3B8', healthy: 'var(--dual-green-80-50,#22C55E)', warning: 'var(--dual-yellow-80-60,#F59E0B)', critical: 'var(--pal-red-50,#EF4444)',
 };
 const PRIORITY_DOT: Record<string, string> = {
-  urgent: '#EF4444', p1: '#EF4444', high: '#EF4444',
-  p2: '#F59E0B', medium: '#F59E0B',
-  p3: '#3D8BD0', low: '#22C55E', p4: '#22C55E',
+  urgent: 'var(--pal-red-50,#EF4444)', p1: 'var(--pal-red-50,#EF4444)', high: 'var(--pal-red-50,#EF4444)',
+  p2: 'var(--dual-yellow-80-60,#F59E0B)', medium: 'var(--dual-yellow-80-60,#F59E0B)',
+  p3: 'var(--dual-blue-50-40,#3D8BD0)', low: 'var(--dual-green-80-50,#22C55E)', p4: 'var(--dual-green-80-50,#22C55E)',
 };
 const SEVERITY_DOT: Record<string, string> = {
-  critical: '#DC2626', important: '#EA580C', high: '#EA580C',
-  moderate: '#F59E0B', medium: '#F59E0B', low: '#22C55E', unspecified: '#94A3B8',
+  critical: 'var(--pal-red-60,#DC2626)', important: 'var(--dual-orange-80-65,#EA580C)', high: 'var(--dual-orange-80-65,#EA580C)',
+  moderate: 'var(--dual-yellow-80-60,#F59E0B)', medium: 'var(--dual-yellow-80-60,#F59E0B)', low: 'var(--dual-green-80-50,#22C55E)', unspecified: '#94A3B8',
 };
 
 const dotFor = (map: Record<string, string>, v: string) => map[v.toLowerCase()] ?? '#94A3B8';

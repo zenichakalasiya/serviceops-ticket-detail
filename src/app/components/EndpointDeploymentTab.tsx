@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { Search, X, LayoutGrid, List as ListIcon, Package, Box, FileCog } from 'lucide-react';
 import { Pagination } from './Pagination';
 import { Tooltip, TooltipTrigger, TooltipContent } from './ui/tooltip';
+import { SeverityCell } from './columnLooks';
 
 /* Deployment tab of the ENDPOINT detail page (EndpointDrawer) — what has been pushed TO this
  * computer, split into three sub-tabs: Patch (patch deployments), Package (software packages),
@@ -73,19 +74,16 @@ const REGISTRY_DEPLOYS: RegistryDeployRow[] = [
 
 const SECTIONS: DeploySection[] = ['Patch', 'Package', 'Registry'];
 
-const SEVERITY_COLORS: Record<PatchDeployRow['severity'], string> = {
-  Critical: 'var(--red-60,#EF4444)', Important: 'var(--yellow-60,#F59E0B)', Moderate: 'var(--yellow-60,#EAB308)', Low: '#111827', Unspecified: '#6B7280',
-};
 
 // Clean status-badge palette (soft tint bg + strong text + dot) — same treatment as the Patch
 // page's Deployment tab.
 const STATUS_META: Record<InstallationStatus, { bg: string; text: string; dot: string }> = {
-  'Yet to Receive': { bg: 'var(--detail-segment-active-bg,#F2F4F7)', text: 'var(--detail-text-secondary,#475467)', dot: '#667085' },
+  'Yet to Receive': { bg: 'var(--detail-segment-active-bg,#F2F4F7)', text: 'var(--detail-text-secondary,#475467)', dot: 'var(--pal-neutral-80,#667085)' },
   Received: { bg: 'var(--detail-pill-bg,#EFF8FF)', text: 'var(--detail-accent,#175CD3)', dot: 'var(--blue-40,#2E90FA)' },
-  'In Progress': { bg: 'var(--detail-tag-warning-bg,#FFF8EB)', text: 'var(--detail-tag-warning-text,#B54708)', dot: 'var(--detail-tag-warning-text,#F79009)' },
+  'In Progress': { bg: 'var(--tf-tile-blue,var(--detail-tag-warning-bg,#FFF8EB))', text: 'var(--tf-ink-blue,var(--detail-tag-warning-text,#B54708))', dot: 'var(--tf-ink-blue,var(--detail-tag-warning-text,#F79009))' },
   Success: { bg: 'var(--detail-tag-success-bg,#ECFDF3)', text: 'var(--detail-tag-success-text,#067647)', dot: 'var(--detail-tag-success-text,#12B76A)' },
   Failed: { bg: 'var(--detail-tag-danger-bg,#FEF3F2)', text: 'var(--detail-tag-danger-text,#B42318)', dot: 'var(--detail-tag-danger-text,#F04438)' },
-  Cancelled: { bg: 'var(--detail-segment-active-bg,#F2F4F7)', text: 'var(--detail-text-secondary,#475467)', dot: '#667085' },
+  Cancelled: { bg: 'var(--detail-segment-active-bg,#F2F4F7)', text: 'var(--detail-text-secondary,#475467)', dot: 'var(--pal-neutral-80,#667085)' },
 };
 
 function StatusPill({ status }: { status: InstallationStatus }) {
@@ -103,12 +101,12 @@ function StatusPill({ status }: { status: InstallationStatus }) {
   );
 }
 
-const downloadDot = (s: string) => (s === 'Success' ? 'var(--green-50,#22C55E)' : s === 'Failed' ? 'var(--red-60,#EF4444)' : '#64748B');
+const downloadDot = (s: string) => (s === 'Success' ? 'var(--green-50,#22C55E)' : s === 'Failed' ? 'var(--red-60,#EF4444)' : 'var(--pal-neutral-80,#64748B)');
 
 const Dash = () => <span className="text-[12px] text-[color:var(--detail-text-faint,#9ca3af)]">---</span>;
 
 const ViewConfigButton = ({ full = false }: { full?: boolean }) => (
-  <button className={`${full ? 'w-full' : 'inline-block whitespace-nowrap'} rounded bg-[color:var(--detail-pill-bg,#e8f4fd)] px-3 py-1.5 text-[12px] font-medium text-[color:var(--detail-accent,#3D8BD0)] hover:bg-[color:var(--neutral-lighter,#d0e8f9)] transition-colors`}>View Configuration</button>
+  <button data-view-config="" className={`${full ? 'w-full' : 'inline-block whitespace-nowrap'} rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-3 py-1.5 text-[12px] font-medium text-[color:var(--default-button-text,#364658)] transition-colors hover:border-[color:var(--border-color-hover,#C9D4E0)] hover:bg-[color:var(--dropdown-hover-background,#F6F9FC)]`}>View Configuration</button>
 );
 
 /** Card field cell — label over value, matching the Patch page's deployment cards. */
@@ -154,10 +152,10 @@ export function EndpointDeploymentTab() {
           <button
             key={s}
             onClick={() => setSection(s)}
-            className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded border text-[13px] font-medium transition-colors ${section === s ? 'bg-[color:var(--detail-pill-bg,#EBF5FF)] border-[color:var(--detail-accent,#3D8BD0)] text-[color:var(--detail-accent,#3D8BD0)]' : 'bg-[color:var(--page-background-color,#fff)] border-[color:var(--default-button-border,#DFE5ED)] text-[color:var(--default-button-text,#364658)] hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)] hover:border-[color:var(--detail-accent,#3D8BD0)]'}`}
+            data-switch="" aria-pressed={section === s} className={`inline-flex items-center gap-1.5 whitespace-nowrap px-2.5 py-1.5 rounded text-[13px] font-medium transition-colors ${section === s ? 'border border-[color:var(--switch-active-border,var(--detail-accent,#3D8BD0))] bg-[color:var(--switch-active-bg,var(--detail-pill-bg,#EBF5FF))] text-[color:var(--switch-active-text,var(--detail-accent,#3D8BD0))]' : 'border border-[color:var(--switch-border,var(--default-button-border,#DFE5ED))] bg-[color:var(--switch-bg,var(--page-background-color,#fff))] text-[color:var(--switch-text,var(--default-button-text,#364658))] hover:bg-[color:var(--switch-hover-bg,var(--dropdown-hover-background,#F5F7FA))] hover:border-[color:var(--switch-hover-border,var(--detail-accent,#3D8BD0))]'}`}
           >
             {s}
-            <span className={`inline-flex items-center justify-center min-w-[18px] h-[18px] px-1 rounded-full text-[11px] font-semibold ${section === s ? 'bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] text-[color:var(--on-fill,#fff)]' : 'bg-[color:var(--detail-segment-active-bg,#EEF2F6)] text-[color:var(--detail-text-secondary,#64748B)]'}`}>
+            <span className={`inline-flex items-center justify-center min-w-[18px] h-[18px] px-1 rounded-full text-[11px] font-semibold tabular-nums ${section === s ? 'bg-[color:var(--switch-count-on-bg,var(--primary-button-bg,#3D8BD0))] text-[color:var(--switch-count-on-text,var(--primary-button-text,#fff))]' : 'bg-[color:var(--switch-count-bg,var(--detail-segment-active-bg,#EEF2F6))] text-[color:var(--switch-count-text,var(--detail-text-secondary,#64748B))]'}`}>
               {counts[s]}
             </span>
           </button>
@@ -218,14 +216,12 @@ export function EndpointDeploymentTab() {
               ) : slice(patchRows).map((r) => (
                 <tr key={r.id} className="hover:bg-[color:var(--dropdown-hover-background,#f9fafb)] transition-colors">
                   <td className="px-4 py-3 whitespace-nowrap">
-                    <button className="inline-block rounded bg-[color:var(--detail-pill-bg,#e8f4fd)] px-2 py-0.5 text-[12px] font-semibold text-[color:var(--page-link-color,#3D8BD0)] hover:bg-[color:var(--neutral-lighter,#d0e8f9)] transition-colors">{r.id}</button>
+                    <button className="inline-block rounded bg-[color:var(--detail-pill-bg,#e8f4fd)] px-2 py-0.5 text-[12px] font-semibold text-[color:var(--id-pill-text,var(--page-link-color,#3D8BD0))] hover:bg-[color:var(--neutral-lighter,#d0e8f9)] transition-colors tf-idpill">{r.id}</button>
                   </td>
                   <td className={tdCls}><span className="block max-w-[280px] truncate" title={r.name}>{r.name}</span></td>
                   <td className="px-4 py-3 whitespace-nowrap text-[12px]">
-                    <span className="inline-flex items-center gap-1.5 text-[color:var(--detail-text,#364658)]">
-                      <span className="size-2 rounded-full flex-shrink-0" style={{ backgroundColor: SEVERITY_COLORS[r.severity] }} />
-                      {r.severity}
-                    </span>
+                    {/* One severity look (SeverityCell), Zeni 22 Dec 2026 */}
+                    <span className="inline-flex"><SeverityCell label={r.severity} /></span>
                   </td>
                   <td className={tdCls}>{r.configType}</td>
                   <td className={tdCls}>{r.deploymentDate ?? <Dash />}</td>
@@ -251,15 +247,15 @@ export function EndpointDeploymentTab() {
           {slice(patchRows).map((r) => (
             <div key={r.id} className={cardCls}>
               <div className="flex items-start gap-3 flex-wrap">
-                <span className="flex size-10 flex-shrink-0 items-center justify-center rounded-lg bg-[color:var(--detail-pill-bg,#EAF3FB)] text-[color:var(--detail-accent,#3D8BD0)]"><Package size={18} /></span>
+                <span className="flex size-10 flex-shrink-0 items-center justify-center rounded-lg bg-[color:var(--detail-segment-active-bg,#F1F5F9)] text-[color:var(--detail-text,#364658)]"><Package size={18} /></span>
                 <div className="min-w-0 flex-1">
-                  <span className="inline-block whitespace-nowrap rounded bg-[color:var(--detail-pill-bg,#e8f4fd)] px-1.5 py-0.5 text-[11px] font-semibold text-[color:var(--detail-accent,#3D8BD0)]">{r.id}</span>
-                  <button className="block mt-1 text-[13px] font-semibold text-[color:var(--page-link-color,#3D8BD0)] hover:underline truncate text-left max-w-full" title={r.name}>{r.name}</button>
+                  <span className="tf-idpill inline-block whitespace-nowrap rounded bg-[color:var(--detail-pill-bg,#e8f4fd)] px-1.5 py-0.5 text-[11px] font-semibold text-[color:var(--id-pill-text,var(--detail-accent,#3D8BD0))]">{r.id}</span>
+                  <button className="block mt-1 text-[13px] font-semibold text-[color:var(--detail-text,#364658)] hover:underline truncate text-left max-w-full" title={r.name}>{r.name}</button>
                 </div>
                 <span className="flex-shrink-0"><StatusPill status={r.installationStatus} /></span>
               </div>
-              <div className="mt-3 pt-3 border-t border-[color:var(--detail-border-soft,#F0F2F5)] grid grid-cols-2 gap-x-3 gap-y-2">
-                <CardField label="Severity"><span className="inline-flex items-center gap-1.5"><span className="size-2 rounded-full flex-shrink-0" style={{ backgroundColor: SEVERITY_COLORS[r.severity] }} />{r.severity}</span></CardField>
+              <div data-rec-grid="" className="mt-3 pt-3 border-t border-[color:var(--detail-border-soft,#F0F2F5)] grid grid-cols-2 gap-x-3 gap-y-2">
+                <CardField label="Severity">{/* One severity look (SeverityCell), Zeni 22 Dec 2026 */}<span className="inline-flex"><SeverityCell label={r.severity} /></span></CardField>
                 <CardField label="Configuration Type">{r.configType}</CardField>
                 <CardField label="Deployment Date">{r.deploymentDate ?? <Dash />}</CardField>
                 <CardField label="Retry Status">{r.retryStatus}</CardField>
@@ -289,7 +285,7 @@ export function EndpointDeploymentTab() {
               ) : slice(packageRows).map((r) => (
                 <tr key={r.id} className="hover:bg-[color:var(--dropdown-hover-background,#f9fafb)] transition-colors">
                   <td className="px-4 py-3 whitespace-nowrap">
-                    <button className="inline-block rounded bg-[color:var(--detail-pill-bg,#e8f4fd)] px-2 py-0.5 text-[12px] font-semibold text-[color:var(--page-link-color,#3D8BD0)] hover:bg-[color:var(--neutral-lighter,#d0e8f9)] transition-colors">{r.id}</button>
+                    <button className="inline-block rounded bg-[color:var(--detail-pill-bg,#e8f4fd)] px-2 py-0.5 text-[12px] font-semibold text-[color:var(--id-pill-text,var(--page-link-color,#3D8BD0))] hover:bg-[color:var(--neutral-lighter,#d0e8f9)] transition-colors tf-idpill">{r.id}</button>
                   </td>
                   <td className={tdCls}>{r.name}</td>
                   <td className={tdCls}>{r.configType}</td>
@@ -318,14 +314,14 @@ export function EndpointDeploymentTab() {
           {slice(packageRows).map((r) => (
             <div key={r.id} className={cardCls}>
               <div className="flex items-start gap-3 flex-wrap">
-                <span className="flex size-10 flex-shrink-0 items-center justify-center rounded-lg bg-[color:var(--detail-pill-bg,#EAF3FB)] text-[color:var(--detail-accent,#3D8BD0)]"><Box size={18} /></span>
+                <span className="flex size-10 flex-shrink-0 items-center justify-center rounded-lg bg-[color:var(--detail-segment-active-bg,#F1F5F9)] text-[color:var(--detail-text,#364658)]"><Box size={18} /></span>
                 <div className="min-w-0 flex-1">
-                  <span className="inline-block whitespace-nowrap rounded bg-[color:var(--detail-pill-bg,#e8f4fd)] px-1.5 py-0.5 text-[11px] font-semibold text-[color:var(--detail-accent,#3D8BD0)]">{r.id}</span>
-                  <button className="block mt-1 text-[13px] font-semibold text-[color:var(--page-link-color,#3D8BD0)] hover:underline truncate text-left max-w-full" title={r.name}>{r.name}</button>
+                  <span className="tf-idpill inline-block whitespace-nowrap rounded bg-[color:var(--detail-pill-bg,#e8f4fd)] px-1.5 py-0.5 text-[11px] font-semibold text-[color:var(--id-pill-text,var(--detail-accent,#3D8BD0))]">{r.id}</span>
+                  <button className="block mt-1 text-[13px] font-semibold text-[color:var(--detail-text,#364658)] hover:underline truncate text-left max-w-full" title={r.name}>{r.name}</button>
                 </div>
                 <span className="flex-shrink-0"><StatusPill status={r.installationStatus} /></span>
               </div>
-              <div className="mt-3 pt-3 border-t border-[color:var(--detail-border-soft,#F0F2F5)] grid grid-cols-2 gap-x-3 gap-y-2">
+              <div data-rec-grid="" className="mt-3 pt-3 border-t border-[color:var(--detail-border-soft,#F0F2F5)] grid grid-cols-2 gap-x-3 gap-y-2">
                 <CardField label="Configuration Type">{r.configType}</CardField>
                 <CardField label="Deployment Date">{r.deploymentDate ?? <Dash />}</CardField>
                 <CardField label="Retry Status">{r.retryStatus}</CardField>
@@ -377,13 +373,13 @@ export function EndpointDeploymentTab() {
               {/* items-center (not -start): no ID-pill line above the name here, so the single-line
                   title centers against the icon badge. */}
               <div className="flex items-center gap-3 flex-wrap">
-                <span className="flex size-10 flex-shrink-0 items-center justify-center rounded-lg bg-[color:var(--detail-pill-bg,#EAF3FB)] text-[color:var(--detail-accent,#3D8BD0)]"><FileCog size={18} /></span>
+                <span className="flex size-10 flex-shrink-0 items-center justify-center rounded-lg bg-[color:var(--detail-segment-active-bg,#F1F5F9)] text-[color:var(--detail-text,#364658)]"><FileCog size={18} /></span>
                 <div className="min-w-0 flex-1">
-                  <button className="block text-[13px] font-semibold text-[color:var(--page-link-color,#3D8BD0)] hover:underline truncate text-left max-w-full" title={r.name}>{r.name}</button>
+                  <button className="block text-[13px] font-semibold text-[color:var(--detail-text,#364658)] hover:underline truncate text-left max-w-full" title={r.name}>{r.name}</button>
                 </div>
                 <span className="flex-shrink-0"><StatusPill status={r.installedStatus} /></span>
               </div>
-              <div className="mt-3 pt-3 border-t border-[color:var(--detail-border-soft,#F0F2F5)] grid grid-cols-2 gap-x-3 gap-y-2">
+              <div data-rec-grid="" className="mt-3 pt-3 border-t border-[color:var(--detail-border-soft,#F0F2F5)] grid grid-cols-2 gap-x-3 gap-y-2">
                 <CardField label="Configuration Type">{r.configType ?? <Dash />}</CardField>
                 <CardField label="Deployment Date">{r.deploymentDate ?? <Dash />}</CardField>
                 <CardField label="Retry Status">{r.retryStatus}</CardField>

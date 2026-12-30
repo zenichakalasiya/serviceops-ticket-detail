@@ -1,9 +1,15 @@
 import { lazy, Suspense, useEffect, useState, type ComponentType } from 'react';
 import { DrawerStackProvider } from './components/DrawerStack';
 import { Toaster } from 'sonner';
+import { CircleCheck, CircleAlert, TriangleAlert, Info as InfoIcon, LoaderCircle } from 'lucide-react';
+
+/* Theme Final draws toast icons as thin OUTLINES (Zeni's reference, 16 Dec 2026); other themes keep sonner's own. */
+const OUTLINE_TOAST_ICONS = { success: <CircleCheck size={18} strokeWidth={1.75} />, error: <CircleAlert size={18} strokeWidth={1.75} />, warning: <TriangleAlert size={18} strokeWidth={1.75} />, info: <InfoIcon size={18} strokeWidth={1.75} />, loading: <LoaderCircle size={18} strokeWidth={1.75} className="animate-spin" /> };
 import { formatHash, parseHash, titleFor } from './routes';
 import type { Page, Route } from './routes';
 import { applyPalette, isBomRoute, useAppPalette, useAppTheme } from './components/appTheme';
+import { ThemeFinalTweaks } from './components/ThemeFinalTweaks';
+import { useAvatarTint } from './components/avatarTint';
 
 /* Every screen is its own file, fetched only when its link is opened — so a shared link to one
    module downloads that module, not the whole product. Named exports go through this helper. */
@@ -48,6 +54,7 @@ const VmDashboardPage = page(() => import('./components/vm/VmDashboardPage'), 'V
 const VmEndpointsPage = page(() => import('./components/vm/VmListingPages'), 'VmEndpointsPage');
 const VmCvesPage = page(() => import('./components/vm/VmListingPages'), 'VmCvesPage');
 const ColumnGalleryPage = page(() => import('./components/ColumnGalleryPage'), 'ColumnGalleryPage');
+const FieldStatesPage = page(() => import('./components/FieldStatesPage'), 'FieldStatesPage');
 const VmVulnerabilitiesPage = page(() => import('./components/vm/VmListingPages'), 'VmVulnerabilitiesPage');
 const VmExceptionsPage = page(() => import('./components/vm/VmExceptionsPage'), 'VmExceptionsPage');
 const VulnerabilitiesListingPage = page(() => import('./components/VulnerabilitiesListingPage'), 'VulnerabilitiesListingPage');
@@ -63,13 +70,14 @@ const DashboardPage = page(() => import('./components/dashboard/DashboardPage'),
 const ManageDashboardsPage = page(() => import('./components/dashboard/ManageDashboardsPage'), 'ManageDashboardsPage');
 const GlobalSearch = page(() => import('./components/GlobalSearch'), 'GlobalSearch');
 const GlobalShortcutsPanel = page(() => import('./components/GlobalShortcutsPanel'), 'GlobalShortcutsPanel');
+const AiLauncher = lazy(() => import('./components/iris/AiLauncher'));
 const GlobalHelpGuide = page(() => import('./components/GlobalHelpGuide'), 'GlobalHelpGuide');
 
 /* Shown only for the moment a screen's file is arriving. */
 function PageLoading() {
   return (
     <div className="fixed inset-0 flex items-center justify-center bg-white">
-      <div className="size-6 animate-spin rounded-full border-2 border-[#DFE5ED] border-t-[#3D8BD0]" aria-label="Loading" />
+      <div className="size-6 animate-spin rounded-full border-2 border-[#DFE5ED] border-t-[color:var(--dual-blue-50-40,#3D8BD0)]" aria-label="Loading" />
     </div>
   );
 }
@@ -82,6 +90,7 @@ function Shown({ onShown }: { onShown: () => void }) {
 }
 
 export default function App() {
+  useAvatarTint();
   /* The URL is the source of truth for which screen is open — see routes.ts for why it lives in
      the hash. State is seeded from it so a shared link lands on the right screen with no flash of
      the default page. */
@@ -115,6 +124,13 @@ export default function App() {
      fragment is never sent to the server — so a crawler only ever sees index.html's static
      <title>. That one is now the product name, which at least reads correctly for every link. */
   useEffect(() => { document.title = titleFor(route); }, [route]);
+
+  /* Iris, the AI chat (components/iris): loaded once the first screen is up, in its own file,
+     so the sidebar's Ask AI star is painted and the first click opens at once. */
+  useEffect(() => {
+    const t = window.setTimeout(() => { import('./components/iris/host.js').then((m) => m.mountIris()); }, 1200);
+    return () => window.clearTimeout(t);
+  }, []);
 
   /* The new palette (and its dark theme) applies only on the screens already re-themed. */
   const appPalette = useAppPalette();
@@ -180,6 +196,7 @@ export default function App() {
       {activePage === 'vm-endpoints' && <VmEndpointsPage onNavigate={navigate} />}
       {activePage === 'vm-cves' && <VmCvesPage onNavigate={navigate} />}
       {activePage === 'column-gallery' && <ColumnGalleryPage onNavigate={navigate} />}
+      {activePage === 'field-states' && <FieldStatesPage />}
       {activePage === 'vm-vulnerabilities' && <VmVulnerabilitiesPage onNavigate={navigate} />}
       {activePage === 'vm-exceptions' && <VmExceptionsPage onNavigate={navigate} />}
       {activePage === 'detected-cves' && <DetectedCvesListingPage onNavigate={navigate} />}
@@ -214,8 +231,11 @@ export default function App() {
       {/* ONE Keyboard shortcuts panel for the whole product — header icon, `?`, and the builder's rail. */}
       <GlobalShortcutsPanel page={activePage} />
       <GlobalHelpGuide />
+      <ThemeFinalTweaks />
       </Suspense>}
-      <Toaster position="top-right" />
+      {/* The global AI chat's ways in for the placement option on the V1…V5 pill (components/iris). */}
+      <Suspense fallback={null}><AiLauncher /></Suspense>
+      <Toaster position="top-right" closeButton icons={appPalette === 'theme-final' ? OUTLINE_TOAST_ICONS : undefined} />
     </DrawerStackProvider>
   );
 }

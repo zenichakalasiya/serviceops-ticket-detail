@@ -187,16 +187,16 @@ export function SupportPortalTemplateGallery({ onClose, onUse, onStartBlank }: G
 
   return (
     <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/40 p-6">
-      <div className="flex h-[660px] max-h-full w-[1080px] max-w-full flex-col overflow-hidden rounded-lg bg-white shadow-2xl">
+      <div className="flex h-[660px] max-h-full w-[1080px] max-w-full flex-col overflow-hidden rounded-lg bg-[color:var(--page-background-color,#fff)] shadow-2xl">
         {/* Head */}
-        <div className="flex items-start justify-between gap-4 border-b border-[#e5e7eb] px-5 py-4">
+        <div className="flex items-start justify-between gap-4 border-b border-[color:var(--detail-border,#e5e7eb)] px-5 py-4">
           <div>
-            <h2 className="text-[16px] font-semibold text-[#364658]">Choose a template</h2>
-            <p className="mt-0.5 text-[13px] text-[#7B8FA5]">Start from a ready-made portal layout. You can change anything after.</p>
+            <h2 className="text-[16px] font-semibold text-[color:var(--detail-text,#364658)]">Choose a template</h2>
+            <p className="mt-0.5 text-[13px] text-[color:var(--detail-text-muted,#7B8FA5)]">Start from a ready-made portal layout. You can change anything after.</p>
           </div>
           <button
             onClick={onClose}
-            className="flex size-8 flex-shrink-0 items-center justify-center rounded text-[#64748B] transition-colors hover:bg-[#F3F4F6]"
+            className="flex size-8 flex-shrink-0 items-center justify-center rounded text-[color:var(--detail-text-secondary,#64748B)] transition-colors hover:bg-[color:var(--dropdown-hover-background,#F3F4F6)]"
           ><X size={18} /></button>
         </div>
 
@@ -205,15 +205,15 @@ export function SupportPortalTemplateGallery({ onClose, onUse, onStartBlank }: G
           <div className="flex min-w-0 flex-1 flex-col">
             <div className="flex flex-wrap items-center gap-2 px-5 py-3">
               <div className="relative w-[240px]">
-                <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-[#9ca3af]" size={15} />
+                <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-[color:var(--detail-text-faint,#9ca3af)]" size={15} />
                 <input
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
                   placeholder="Search templates"
-                  className="h-8 w-full rounded border border-[#d1d5db] bg-white pl-9 pr-8 text-[13px] text-[#364658] placeholder:text-[#9ca3af] focus:border-[#3D8BD0] focus:outline-none focus:ring-1 focus:ring-[#3D8BD0]"
+                  className="h-8 w-full rounded border border-[color:var(--field-border-color,#d1d5db)] bg-[color:var(--page-background-color,#fff)] pl-9 pr-8 text-[13px] text-[color:var(--detail-text,#364658)] placeholder:text-[#9ca3af] focus:border-[#3D8BD0] focus:outline-none focus:ring-1 focus:ring-[#3D8BD0]"
                 />
                 {query && (
-                  <button onClick={() => setQuery('')} className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#9ca3af] hover:text-[#364658]"><X size={14} /></button>
+                  <button onClick={() => setQuery('')} className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[color:var(--detail-text-faint,#9ca3af)] hover:text-[#364658]"><X size={14} /></button>
                 )}
               </div>
               <div className="flex flex-wrap items-center gap-1.5">
@@ -222,7 +222,7 @@ export function SupportPortalTemplateGallery({ onClose, onUse, onStartBlank }: G
                     key={c}
                     onClick={() => setCategory(c)}
                     className={`h-8 rounded px-3 text-[13px] font-medium transition-colors ${
-                      category === c ? 'bg-[#3D8BD0] text-white' : 'border border-[#DFE5ED] bg-white text-[#364658] hover:bg-[#F5F7FA]'
+                      category === c ? 'bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] text-[color:var(--on-fill,#fff)]' : 'border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text,#364658)] hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)]'
                     }`}
                   >{c}</button>
                 ))}
@@ -232,9 +232,9 @@ export function SupportPortalTemplateGallery({ onClose, onUse, onStartBlank }: G
             <div className="min-h-0 flex-1 overflow-y-auto px-5 pb-5">
               {templates.length === 0 ? (
                 <div className="flex flex-col items-center justify-center py-24 text-center">
-                  <span className="mb-3 flex size-14 items-center justify-center rounded-full bg-[#F5F7FA]"><Search className="size-6 text-[#9CA3AF]" /></span>
-                  <p className="text-[14px] font-medium text-[#364658]">No templates found</p>
-                  <p className="mt-1 max-w-[320px] text-[13px] text-[#7B8FA5]">Nothing matches this filter. Clear it, or start from a blank page instead.</p>
+                  <span className="mb-3 flex size-14 items-center justify-center rounded-full bg-[color:var(--detail-surface,#F5F7FA)]"><Search className="size-6 text-[color:var(--detail-text-faint,#9CA3AF)]" /></span>
+                  <p className="text-[14px] font-medium text-[color:var(--detail-text,#364658)]">No templates found</p>
+                  <p className="mt-1 max-w-[320px] text-[13px] text-[color:var(--detail-text-muted,#7B8FA5)]">Nothing matches this filter. Clear it, or start from a blank page instead.</p>
                 </div>
               ) : (
                 <div className="grid grid-cols-2 gap-4">
@@ -246,21 +246,21 @@ export function SupportPortalTemplateGallery({ onClose, onUse, onStartBlank }: G
                         onClick={() => setSelectedId(t.id)}
                         onDoubleClick={() => onUse(t)}
                         className={`group flex flex-col overflow-hidden rounded-lg border text-left transition-all ${
-                          on ? 'border-[#3D8BD0] shadow-[0_0_0_1px_var(--detail-accent,#3D8BD0)]' : 'border-[#E5E7EB] hover:border-[#3D8BD0]'
+                          on ? 'border-[color:var(--detail-accent,#3D8BD0)] shadow-[0_0_0_1px_var(--detail-accent,#3D8BD0)]' : 'border-[color:var(--detail-border,#E5E7EB)] hover:border-[#3D8BD0]'
                         }`}
                       >
-                        <span className="relative block h-[150px] w-full overflow-hidden border-b border-[#E5E7EB] bg-[#F7F9FC]">
+                        <span className="relative block h-[150px] w-full overflow-hidden border-b border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--detail-surface,#F7F9FC)]">
                           <TemplateArt layout={t.layout} accent={t.accent} />
                           {on && (
-                            <span className="absolute right-2 top-2 flex size-5 items-center justify-center rounded-full bg-[#3D8BD0] text-white"><Check size={13} /></span>
+                            <span className="absolute right-2 top-2 flex size-5 items-center justify-center rounded-full bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] text-[color:var(--on-fill,#fff)]"><Check size={13} /></span>
                           )}
                           {t.badge && (
-                            <span className="absolute left-2 top-2 rounded-sm bg-white/95 px-1.5 py-0.5 text-[11px] font-semibold text-[#3D8BD0]">{t.badge}</span>
+                            <span className="absolute left-2 top-2 rounded-sm bg-white/95 px-1.5 py-0.5 text-[11px] font-semibold text-[color:var(--detail-accent,#3D8BD0)]">{t.badge}</span>
                           )}
                         </span>
-                        <span className="block bg-white px-3.5 py-2.5">
-                          <span className="block text-[14px] font-medium text-[#364658]">{t.name}</span>
-                          <span className="mt-0.5 block text-[12px] leading-[1.5] text-[#7B8FA5]">{t.category}</span>
+                        <span className="block bg-[color:var(--page-background-color,#fff)] px-3.5 py-2.5">
+                          <span className="block text-[14px] font-medium text-[color:var(--detail-text,#364658)]">{t.name}</span>
+                          <span className="mt-0.5 block text-[12px] leading-[1.5] text-[color:var(--detail-text-muted,#7B8FA5)]">{t.category}</span>
                         </span>
                       </button>
                     );
@@ -272,27 +272,27 @@ export function SupportPortalTemplateGallery({ onClose, onUse, onStartBlank }: G
 
           {/* Detail rail — what lands on the canvas if this one is used. */}
           {selected && (
-            <aside className="flex w-[300px] flex-shrink-0 flex-col border-l border-[#e5e7eb] bg-[#FCFDFE]">
+            <aside className="flex w-[300px] flex-shrink-0 flex-col border-l border-[color:var(--detail-border,#e5e7eb)] bg-[color:var(--detail-surface,#FCFDFE)]">
               <div className="min-h-0 flex-1 overflow-y-auto p-5">
-                <div className="h-[124px] w-full overflow-hidden rounded border border-[#E5E7EB]">
+                <div className="h-[124px] w-full overflow-hidden rounded border border-[color:var(--detail-border,#E5E7EB)]">
                   <TemplateArt layout={selected.layout} accent={selected.accent} />
                 </div>
-                <h3 className="mt-3.5 text-[15px] font-semibold text-[#364658]">{selected.name}</h3>
-                <p className="mt-1.5 text-[13px] leading-[1.6] text-[#64748B]">{selected.desc}</p>
+                <h3 className="mt-3.5 text-[15px] font-semibold text-[color:var(--detail-text,#364658)]">{selected.name}</h3>
+                <p className="mt-1.5 text-[13px] leading-[1.6] text-[color:var(--detail-text-secondary,#64748B)]">{selected.desc}</p>
 
-                <div className="mt-5 text-[12px] font-semibold uppercase tracking-wider text-[#7B8FA5]">What’s included</div>
+                <div className="mt-5 text-[12px] font-semibold uppercase tracking-wider text-[color:var(--detail-text-muted,#7B8FA5)]">What’s included</div>
                 <ul className="mt-2 space-y-1.5">
                   {selected.blocks.map((b) => (
-                    <li key={b} className="flex items-start gap-2 text-[13px] text-[#364658]">
+                    <li key={b} className="flex items-start gap-2 text-[13px] text-[color:var(--detail-text,#364658)]">
                       <Check size={14} className="mt-[3px] flex-shrink-0 text-[#22A06B]" />
                       {b}
                     </li>
                   ))}
                 </ul>
 
-                <div className="mt-5 flex items-start gap-2 rounded border border-[#E5E7EB] bg-white px-3 py-2.5">
+                <div className="mt-5 flex items-start gap-2 rounded border border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)] px-3 py-2.5">
                   <Sparkles size={14} className="mt-[2px] flex-shrink-0 text-[#7C3AED]" />
-                  <p className="text-[12px] leading-[1.55] text-[#64748B]">
+                  <p className="text-[12px] leading-[1.55] text-[color:var(--detail-text-secondary,#64748B)]">
                     A template only decides what the page starts with — every block stays editable.
                   </p>
                 </div>
@@ -302,20 +302,20 @@ export function SupportPortalTemplateGallery({ onClose, onUse, onStartBlank }: G
         </div>
 
         {/* Footer */}
-        <div className="flex items-center justify-between gap-3 border-t border-[#e5e7eb] px-5 py-3">
+        <div className="flex items-center justify-between gap-3 border-t border-[color:var(--detail-border,#e5e7eb)] px-5 py-3">
           <button
             onClick={onStartBlank}
-            className="inline-flex items-center gap-1.5 text-[13px] font-medium text-[#3D8BD0] hover:underline"
+            className="inline-flex items-center gap-1.5 text-[13px] font-medium text-[color:var(--page-link-color,#3D8BD0)] hover:underline"
           ><LayoutTemplate size={14} /> Start from a blank page instead</button>
           <div className="flex items-center gap-2">
             <button
               onClick={onClose}
-              className="inline-flex h-8 items-center rounded border border-[#DFE5ED] bg-white px-3.5 text-[13px] font-medium text-[#364658] transition-colors hover:bg-[#F5F7FA]"
+              className="inline-flex h-8 items-center rounded border border-[color:var(--default-button-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] px-3.5 text-[13px] font-medium text-[color:var(--detail-text,#364658)] transition-colors hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)]"
             >Cancel</button>
             <button
               onClick={() => selected && onUse(selected)}
               disabled={!selected}
-              className="inline-flex h-8 items-center rounded bg-[#3D8BD0] px-3.5 text-[13px] font-medium text-white transition-colors hover:bg-[#2d6ca0] disabled:cursor-not-allowed disabled:opacity-50"
+              className="inline-flex h-8 items-center rounded bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] px-3.5 text-[13px] font-medium text-[color:var(--on-fill,#fff)] transition-colors hover:bg-[color:var(--primary-button-hover-bg,#2d6ca0)] disabled:cursor-not-allowed disabled:opacity-50"
             >Use template</button>
           </div>
         </div>

@@ -221,7 +221,7 @@ function ColumnsChart({ rows, onPick }: { rows: DashSeg[]; onPick: (s: DashSeg) 
             dataKey="name"
             interval={0}
             tickLine={false}
-            axisLine={{ stroke: '#E5E7EB' }}
+            axisLine={{ stroke: 'var(--dual-neutral-30-140,#E5E7EB)' }}
             tick={{ fontSize: 10, fill: '#64748B' }}
             tickFormatter={(v: string) => (v.length > 11 ? `${v.slice(0, 10)}…` : v)}
           />
@@ -255,7 +255,7 @@ function AreaTrend({ points, color = 'var(--chart-blue,#3D8BD0)', id }: { points
             </linearGradient>
           </defs>
           <CartesianGrid vertical={false} stroke="#F1F5F9" />
-          <XAxis dataKey="name" tickLine={false} axisLine={{ stroke: '#E5E7EB' }} tick={{ fontSize: 10, fill: '#64748B' }} />
+          <XAxis dataKey="name" tickLine={false} axisLine={{ stroke: 'var(--dual-neutral-30-140,#E5E7EB)' }} tick={{ fontSize: 10, fill: '#64748B' }} />
           <YAxis allowDecimals={false} tickLine={false} axisLine={false} tick={{ fontSize: 10, fill: '#94A3B8' }} />
           <RTooltip content={<ChartTip />} cursor={{ stroke: '#CBD5E1', strokeDasharray: '3 3' }} />
           <Area type="monotone" dataKey="value" stroke={color} strokeWidth={2} fill={`url(#dashfade-${id})`} dot={{ r: 2.5, fill: color, strokeWidth: 0 }} activeDot={{ r: 4 }} />

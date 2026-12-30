@@ -12,8 +12,8 @@
 .dash-root {
   /* --dash-primary-button-bg was the prototype's near-black "selected / primary". Here it is the product blue, which
      also makes a selected tile edge and a chosen chart type read in the product's colour. */
-  --dash-primary-button-bg: #3d8bd0;
-  --dash-primary-button-hover-bg: #2f7ab8;
+  --dash-primary-button-bg: var(--dual-blue-50-40,#3d8bd0);
+  --dash-primary-button-hover-bg: var(--pal-cyan-60,#2f7ab8);
   --dash-primary-button-text: #ffffff;
   font-family: var(--font);
   background: var(--bg);
@@ -39,8 +39,8 @@
  *   Text/Heading #E3E8F2 · Text/Para #CAD3E2 · Text/Subdued #8E9FBC
  * Light mode is untouched — it stays the product's own colours (Zeni: dark only). */
 .dash-root[data-theme='dark'] {
-  --dash-primary-button-bg: #3d8bd0;
-  --dash-primary-button-hover-bg: #5a9fdc;
+  --dash-primary-button-bg: var(--dual-blue-50-40,#3d8bd0);
+  --dash-primary-button-hover-bg: var(--dual-blue-50-40,#5a9fdc);
   --dash-primary-button-text: #ffffff;
 
   --surface: #07101f;
@@ -83,24 +83,24 @@
 .dash-root[data-theme='dark'] .pill-track > button[aria-pressed='true'] { background: #2b394f; color: #e3e8f2; box-shadow: none; }
 
 /* ── Primary CTA = the product's blue button ─────────────────────────────── */
-.dash-root .btn-primary { background: #3d8bd0; border-color: #3d8bd0; color: #fff; }
-.dash-root .btn-primary:hover { background: #2f7ab8; border-color: #2f7ab8; }
-.dash-root .btn-primary:active { background: #2e6ba4; border-color: #2e6ba4; }
+.dash-root .btn-primary { background: var(--dual-blue-50-40,#3d8bd0); border-color: var(--dual-blue-50-40,#3d8bd0); color: #fff; }
+.dash-root .btn-primary:hover { background: var(--pal-cyan-60,#2f7ab8); border-color: var(--pal-cyan-60,#2f7ab8); }
+.dash-root .btn-primary:active { background: var(--pal-cyan-70,#2e6ba4); border-color: var(--pal-cyan-70,#2e6ba4); }
 .dash-root .btn-primary:disabled { background: #cbd5e1; border-color: #cbd5e1; color: #fff; }
 
 /* ── Tabs / segmented = the product's pill-track ─────────────────────────── */
 .dash-root .tabs { background: #eef2f6; padding: 3px; border-radius: 8px; gap: 2px; }
-.dash-root .tab { height: 26px; border-radius: 6px; font-size: 12px; color: #364658; }
+.dash-root .tab { height: 26px; border-radius: 6px; font-size: 12px; color: var(--dual-neutral-110-80,#364658); }
 .dash-root .tab.active {
-  background: #fff; color: #364658; font-weight: 500;
+  background: #fff; color: var(--dual-neutral-110-80,#364658); font-weight: 500;
   box-shadow: 0 1px 2px rgba(16, 24, 40, 0.1), 0 1px 1px rgba(16, 24, 40, 0.06);
 }
-.dash-root[data-theme='dark'] .tab.active { background: #2f2f3b; color: #ececf3; }
+.dash-root[data-theme='dark'] .tab.active { background: var(--pal-neutral-120,#2f2f3b); color: #ececf3; }
 
 /* ── Form fields = the product's 4px, light-border inputs ────────────────── */
 .dash-root .input { border-radius: 4px; border-color: #dfe5ed; height: 32px; }
 .dash-root textarea.input { height: auto; }
-.dash-root .input:focus { border-color: #3d8bd0; box-shadow: 0 0 0 1px #3d8bd0; }
+.dash-root .input:focus { border-color: var(--dual-blue-50-40,#3d8bd0); box-shadow: 0 0 0 1px var(--dual-blue-50-40,#3d8bd0); }
 
 /* The AI insights popup floats under its button. `.dash-root .aic` (the shared AI card shell) sets
    position: relative with more weight than the popup's own rule, which put the popup back in the

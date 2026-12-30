@@ -21,12 +21,12 @@ type ChainStatus = 'Success' | 'Failed' | 'In Progress' | 'Received' | 'Yet to R
 const STATUS_META: Record<ChainStatus, { color: string; icon: typeof Clock; spin?: boolean; label: string }> = {
   Success: { color: 'var(--green-50,#12B76A)', icon: CheckCircle2, label: 'Success' },
   Failed: { color: 'var(--red-60,#F04438)', icon: XCircle, label: 'Failed' },
-  'In Progress': { color: 'var(--orange-50,#F79009)', icon: Loader2, spin: true, label: 'In Progress' },
+  'In Progress': { color: 'var(--status-progress,var(--orange-50,#F79009))', icon: Loader2, spin: true, label: 'In Progress' },
   Received: { color: 'var(--blue-40,#2E90FA)', icon: Download, label: 'Received' },
-  'Yet to Receive': { color: '#94A3B8', icon: Clock, label: 'Yet to Receive' },
-  Pending: { color: '#94A3B8', icon: Clock, label: 'Pending' },
-  Waiting: { color: '#94A3B8', icon: Clock, label: 'Waiting' },
-  Cancelled: { color: '#94A3B8', icon: XCircle, label: 'Cancelled' },
+  'Yet to Receive': { color: 'var(--canvas-muted,#94A3B8)', icon: Clock, label: 'Yet to Receive' },
+  Pending: { color: 'var(--canvas-muted,#94A3B8)', icon: Clock, label: 'Pending' },
+  Waiting: { color: 'var(--canvas-muted,#94A3B8)', icon: Clock, label: 'Waiting' },
+  Cancelled: { color: 'var(--canvas-muted,#94A3B8)', icon: XCircle, label: 'Cancelled' },
 };
 
 const KIND = {
@@ -34,7 +34,7 @@ const KIND = {
   mainfs: { icon: Database, color: 'var(--detail-accent,#3D8BD0)', label: 'Main File Server' },
   ds: { icon: Server, color: 'var(--purple-60,#8B5CF6)', label: 'Distributed Server' },
   office: { icon: Building2, color: 'var(--cyan-50,#0EA5E9)', label: 'Remote Office' },
-  endpoint: { icon: Monitor, color: '#64748B', label: 'Endpoint' },
+  endpoint: { icon: Monitor, color: 'var(--canvas-node-grey,#64748B)', label: 'Endpoint' },
   internet: { icon: Globe, color: 'var(--green-50,#22C55E)', label: 'Internet' },
   // Package flows: the external source is a network share, not the vendor CDN.
   shareddir: { icon: FolderOpen, color: 'var(--green-50,#22C55E)', label: 'External Package Source' },
@@ -63,7 +63,7 @@ function ChainNode({ data }: NodeProps) {
     return (
       <div className="relative flex w-[188px] items-center gap-2.5 rounded-lg border border-[color:var(--green-05,#D1E9D6)] bg-[color:var(--page-background-color,#fff)] px-3 py-2.5 shadow-sm">
         <Handle type="source" position={Position.Bottom} id="b" className={hiddenHandle} />
-        <span className="flex size-8 flex-shrink-0 items-center justify-center rounded-lg" style={{ backgroundColor: '#22C55E1A', color: 'var(--green-60,#16A34A)' }}><Icon size={16} /></span>
+        <span className="flex size-8 flex-shrink-0 items-center justify-center rounded-lg" style={{ backgroundColor: 'color-mix(in srgb, var(--green-60,#22C55E) 10%, transparent)', color: 'var(--green-60,#16A34A)' }}><Icon size={16} /></span>
         <div className="min-w-0">
           <div className="truncate text-[12px] font-semibold text-[color:var(--detail-text,#364658)]">{d.name}</div>
           {d.sub && <div className="truncate text-[10px] text-[color:var(--detail-text-muted,#7B8FA5)]">{d.sub}</div>}
@@ -309,7 +309,7 @@ export function EndpointConfigFlow({ record, onClose, sharedDirSource = false, n
               }}
               onNodeMouseLeave={() => { if (hoverTimer.current) clearTimeout(hoverTimer.current); setTip(null); setHoverNodeId(null); }}
             >
-              <Background variant={BackgroundVariant.Dots} gap={22} size={1.4} color="#D9DEE7" />
+              <Background variant={BackgroundVariant.Dots} gap={22} size={1.4} color="var(--canvas-dot,var(--dual-indigo-60-20,#D9DEE7))" />
             </ReactFlow>
             <ChainControls />
           </ReactFlowProvider>
@@ -392,7 +392,7 @@ export function EndpointConfigFlow({ record, onClose, sharedDirSource = false, n
           {/* Status legend */}
           <div className="absolute bottom-3 right-3 rounded-lg border border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)] px-3 py-2 shadow-sm">
             <div className="mb-1 text-[10px] font-semibold uppercase tracking-wide text-[color:var(--detail-text-muted,#7B8FA5)]">Connection Status</div>
-            {([['Success', 'var(--green-50,#12B76A)'], ['Failed', 'var(--red-60,#F04438)'], ['In Progress', 'var(--orange-50,#F79009)'], ['Yet to Receive', '#94A3B8']] as [string, string][]).map(([l, c]) => (
+            {([['Success', 'var(--green-50,#12B76A)'], ['Failed', 'var(--red-60,#F04438)'], ['In Progress', 'var(--status-progress,var(--orange-50,#F79009))'], ['Yet to Receive', 'var(--canvas-muted,#94A3B8)']] as [string, string][]).map(([l, c]) => (
               <div key={l} className="flex items-center gap-2 py-0.5">
                 <span className="h-0.5 w-5 flex-shrink-0 rounded-full" style={{ backgroundColor: c }} />
                 <span className="text-[10.5px] text-[color:var(--detail-text-secondary,#475467)]">{l}</span>

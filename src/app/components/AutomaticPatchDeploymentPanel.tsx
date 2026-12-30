@@ -15,6 +15,7 @@
    (their grids already carry different columns and their tiles answer different questions).
    Everything else is the house chrome: the side-popup shell, the drawer's underline tabs,
    the dashboards' donut + legend, and the listing grid's resizable sortable headings. */
+import { StatusPill } from './columnLooks';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip as RTooltip, XAxis, YAxis } from 'recharts';
 import { ArrowDown, ArrowUp, ArrowUpDown, ChevronDown, Check, Funnel, GripVertical, Search } from 'lucide-react';
@@ -52,11 +53,11 @@ export interface DeploymentRun {
 export const totalInstallationOf = (r: DeploymentRun) => r.installed + r.failed + r.pending + r.expired;
 
 const RUN_STATUS_COLOR: Record<RunStatus, string> = {
-  Draft: '#94A3B8', 'Ready to Deploy': 'var(--blue-40,#3D8BD0)', 'In Progress': 'var(--yellow-60,#F59E0B)',
+  Draft: '#94A3B8', 'Ready to Deploy': 'var(--blue-40,#3D8BD0)', 'In Progress': 'var(--status-progress,var(--yellow-60,#F59E0B))',
   Completed: 'var(--green-50,#22C55E)', 'Partial Completed': 'var(--yellow-60,#EAB308)', Expired: 'var(--red-60,#DC2626)', Cancelled: '#64748B',
 };
 const SEVERITY_COLOR: Record<Severity, string> = {
-  Critical: 'var(--red-60,#DC2626)', Important: 'var(--orange-65,#F97316)', Moderate: 'var(--yellow-60,#F59E0B)', Low: 'var(--green-50,#22C55E)', Unspecified: '#94A3B8',
+  Critical: 'var(--lvl-4,var(--red-60,#DC2626))', Important: 'var(--lvl-3,var(--orange-65,#F97316))', Moderate: 'var(--lvl-2,var(--yellow-60,#F59E0B))', Low: 'var(--lvl-1,var(--green-50,#22C55E))', Unspecified: '#94A3B8',
 };
 
 const PATCH_NAMES = [
@@ -277,8 +278,8 @@ function OfficeCard({ trend }: { trend: TrendRow[] }) {
         <div className="h-[260px] w-full">
           <ResponsiveContainer width="100%" height="100%">
             <BarChart data={trend} margin={{ top: 8, right: 8, left: 0, bottom: 14 }}>
-              <CartesianGrid vertical={false} stroke="#F0F2F5" />
-              <XAxis dataKey="label" tick={<OfficeTick />} tickLine={false} axisLine={{ stroke: '#E5E7EB' }} interval={0} />
+              <CartesianGrid vertical={false} stroke="var(--tf-grid-line,var(--dual-indigo-20-90,#F0F2F5))" />
+              <XAxis dataKey="label" tick={<OfficeTick />} tickLine={false} axisLine={{ stroke: 'var(--dual-neutral-30-140,#E5E7EB)' }} interval={0} />
               <YAxis allowDecimals={false} tick={{ fontSize: 11, fill: '#94A3B8' }} tickLine={false} axisLine={false} width={34} />
               <RTooltip cursor={{ fill: '#F9FAFB' }} content={<TrendTooltip />} />
               {TREND_SERIES.map((s, i) => (
@@ -554,7 +555,7 @@ export function AutomaticPatchDeploymentPanel({
             </div>
 
             {/* Grid */}
-            <div className="min-h-0 flex-1 overflow-auto px-5 pb-5">
+            <div className="min-h-0 flex-1 overflow-auto pb-5 [&_tr>*:first-child]:pl-5 [&_tr>*:last-child]:pr-5">
               {/* `table-fixed` + an explicit <colgroup> is what makes the widths draggable —
                   without it the browser re-flows every column from its content and a drag
                   does nothing. */}
@@ -616,10 +617,7 @@ export function AutomaticPatchDeploymentPanel({
                           row taller than every other — a status that reflows is a status you
                           cannot scan down the column. */}
                       <td className={td}>
-                        <span className="flex items-center gap-2">
-                          <Dot color={RUN_STATUS_COLOR[r.status]} />
-                          <span className="truncate whitespace-nowrap">{r.status}</span>
-                        </span>
+                        <StatusPill label={r.status} color={RUN_STATUS_COLOR[r.status]} />
                       </td>
                       <td className={td}><span className="block truncate" title={r.deploymentPolicy}>{r.deploymentPolicy}</span></td>
                       {/* A count reads right-aligned and tabular so the column compares down

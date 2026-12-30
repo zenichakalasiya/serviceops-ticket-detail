@@ -30,7 +30,7 @@ export function SLAHistoryModal({ isOpen, onClose, penaltyAmount = 0 }: SLAHisto
     status === 'Breached' ? { bg: 'var(--detail-tag-danger-bg,#FEE2E2)', text: 'var(--detail-tag-danger-text,#DC2626)', dot: 'var(--detail-tag-danger-text,#DC2626)' }
     : status === 'Running' ? { bg: 'var(--detail-tag-warning-bg,#FEF3C7)', text: 'var(--detail-tag-warning-text,#B45309)', dot: 'var(--detail-tag-warning-text,#F59E0B)' }
     : status === 'Met' || status === 'Completed' ? { bg: 'var(--detail-tag-success-bg,#DCFCE7)', text: 'var(--detail-tag-success-text,#16A34A)', dot: 'var(--detail-tag-success-text,#16A34A)' }
-    : { bg: 'var(--detail-segment-active-bg,#F3F4F6)', text: 'var(--detail-text-secondary,#6B7280)', dot: '#9CA3AF' };
+    : { bg: 'var(--detail-segment-active-bg,#F3F4F6)', text: 'var(--detail-text-secondary,#6B7280)', dot: 'var(--neutral-50,#9CA3AF)' };
 
   const barColor = (item: { status: string; slaPercentage: number }) =>
     item.status === 'Breached' || item.slaPercentage >= 100 ? 'var(--red-60,#DC2626)' : item.slaPercentage >= 75 ? 'var(--yellow-60,#F59E0B)' : 'var(--green-60,#22A06B)';

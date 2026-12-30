@@ -40,7 +40,7 @@ export function AttachmentPreviewModal({ attachment, onClose }: AttachmentPrevie
             <svg viewBox="0 0 640 420" className="w-full h-auto max-w-[560px] rounded-lg border border-[color:var(--detail-border,#E2E8F0)] shadow-sm">
               <defs>
                 <linearGradient id="attModalSky" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stopColor="#DBEAFE" />
+                  <stop offset="0%" stopColor="var(--pal-cyan-10,#DBEAFE)" />
                   <stop offset="100%" stopColor="#EFF6FF" />
                 </linearGradient>
               </defs>

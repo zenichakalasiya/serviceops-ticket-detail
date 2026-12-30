@@ -14,7 +14,7 @@ interface ContractsTableProps {
 }
 
 const statusColor = (s: ContractStatus) =>
-  s === 'Active' ? 'var(--green-50,#22C55E)' : s === 'Not Started' ? 'var(--orange-50,#D97706)' : '#9CA3AF';
+  s === 'Active' ? 'var(--green-50,#22C55E)' : s === 'Not Started' ? 'var(--orange-50,#D97706)' : 'var(--neutral-50,#9CA3AF)';
 
 const Dash = () => <span className="text-[12px] text-[color:var(--detail-text-faint,#9ca3af)]">---</span>;
 

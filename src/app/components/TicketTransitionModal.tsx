@@ -314,13 +314,13 @@ export function TicketTransitionModal({ isOpen, onClose, ticketId, penaltyAmount
                   <div className="flex flex-wrap gap-3 [&>*]:flex-1 [&>*]:basis-0 [&>*]:min-w-[150px]">
                     {closed ? (
                       <>
-                        <SlaCard label="First response" value="2 hours" valueColor="#364658" sub="Target: 5 hours" when="Responded Thursday, February 20, 2026 at 12:30 AM" badge={{ text: 'Met', color: 'var(--green-60,#16A34A)' }} />
+                        <SlaCard label="First response" value="2 hours" valueColor="var(--dual-neutral-110-80,#364658)" sub="Target: 5 hours" when="Responded Thursday, February 20, 2026 at 12:30 AM" badge={{ text: 'Met', color: 'var(--green-60,#16A34A)' }} />
                         {penaltyAmount > 0 ? (
-                          <SlaCard label="Resolution" value="4 days 6 hours" valueColor="#364658" sub="Target: 3 days" when="Resolved Friday, February 27, 2026 at 03:15 PM" badge={{ text: 'Breached', color: 'var(--red-60,#DC2626)' }} />
+                          <SlaCard label="Resolution" value="4 days 6 hours" valueColor="var(--dual-neutral-110-80,#364658)" sub="Target: 3 days" when="Resolved Friday, February 27, 2026 at 03:15 PM" badge={{ text: 'Breached', color: 'var(--red-60,#DC2626)' }} />
                         ) : (
-                          <SlaCard label="Resolution" value="2 days 4 hours" valueColor="#364658" sub="Target: 3 days" when="Resolved Tuesday, February 24, 2026 at 05:30 PM" badge={{ text: 'Met', color: 'var(--green-60,#16A34A)' }} />
+                          <SlaCard label="Resolution" value="2 days 4 hours" valueColor="var(--dual-neutral-110-80,#364658)" sub="Target: 3 days" when="Resolved Tuesday, February 24, 2026 at 05:30 PM" badge={{ text: 'Met', color: 'var(--green-60,#16A34A)' }} />
                         )}
-                        <SlaCard label="OLA" value="5 hours" valueColor="#364658" sub="Target: 1 week" when="Met Thursday, February 20, 2026 at 04:00 PM" badge={{ text: 'Met', color: 'var(--green-60,#16A34A)' }} />
+                        <SlaCard label="OLA" value="5 hours" valueColor="var(--dual-neutral-110-80,#364658)" sub="Target: 1 week" when="Met Thursday, February 20, 2026 at 04:00 PM" badge={{ text: 'Met', color: 'var(--green-60,#16A34A)' }} />
                       </>
                     ) : (
                       <>

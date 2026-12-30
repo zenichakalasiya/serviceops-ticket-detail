@@ -12,7 +12,7 @@ const TONE_OF: Record<string, Tone> = {
 
 const CLS: Record<Tone, string> = {
   success: 'bg-[color:var(--detail-tag-success-bg,#E8F7F1)] text-[color:var(--detail-tag-success-text,#15803D)]',
-  warning: 'bg-[color:var(--detail-tag-warning-bg,#FEF6E7)] text-[color:var(--detail-tag-warning-text,#B45309)]',
+  warning: 'bg-[color:var(--approval-pending-bg,var(--detail-tag-warning-bg,#FEF6E7))] text-[color:var(--approval-pending-text,var(--detail-tag-warning-text,#B45309))]',
   danger: 'bg-[color:var(--detail-tag-danger-bg,#FEF3F2)] text-[color:var(--detail-tag-danger-text,#B42318)]',
   purple: 'bg-[color:var(--purple-05,#EDE9FE)] text-[color:var(--purple-90,#5B21B6)]',
   neutral: 'bg-[color:var(--detail-pill-bg,#EEF2F8)] text-[color:var(--detail-text,#364658)]',

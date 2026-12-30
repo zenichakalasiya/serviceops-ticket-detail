@@ -156,7 +156,7 @@ function Step({ icon, tone, badge, lead, rest, children }: {
 
 /** The grey panel every step's body sits on — no border, 16px inside. */
 const Panel = ({ children, invalid }: { children: React.ReactNode; invalid?: boolean }) => (
-  <div className={`rounded-lg bg-[color:var(--detail-surface,#F9FAFB)] p-4 ${invalid ? 'ring-1 ring-[color:var(--form-rule-red-border-strong,var(--red-30,#FCA5A5))]' : ''}`}>{children}</div>
+  <div data-fr-panel="" className={`rounded-lg bg-[color:var(--detail-surface,#F9FAFB)] p-4 ${invalid ? 'ring-1 ring-[color:var(--form-rule-red-border-strong,var(--red-30,#FCA5A5))]' : ''}`}>{children}</div>
 );
 
 /** The white bordered button with a plus — the empty-state CTA and "Add Condition Group". */
@@ -886,7 +886,7 @@ export function FormRuleEditor({ rule, rules, fields, onCancel, onSave, onOpenRu
                               {rowWarn && (
                                 <HoverCard openDelay={120} closeDelay={150}>
                                   <HoverCardTrigger asChild>
-                                    <button type="button" onClick={() => focusConflict(clashFields[0])} aria-label="Conflicts on this action"
+                                    <button type="button" data-fr-warn="" onClick={() => focusConflict(clashFields[0])} aria-label="Conflicts on this action"
                                       className="flex size-7 flex-shrink-0 items-center justify-center rounded text-[color:var(--detail-tag-danger-text,#D92D20)] transition-colors hover:bg-[color:var(--detail-tag-danger-bg,#FEF2F2)]">
                                       <AlertTriangle size={16} />
                                     </button>
@@ -941,7 +941,7 @@ export function FormRuleEditor({ rule, rules, fields, onCancel, onSave, onOpenRu
                   <span className="w-6 flex-shrink-0" />
                   <div className="flex min-w-0 flex-1 flex-col gap-1.5">
                     <div className="text-[10px] font-medium text-[color:var(--detail-text-muted,#7B8FA5)]">Advanced behavior for this block</div>
-                    <div className="flex items-start gap-1 rounded-lg bg-[color:var(--detail-surface,#F9FAFB)] p-3">
+                    <div data-fr-panel="" className="flex items-start gap-1 rounded-lg bg-[color:var(--detail-surface,#F9FAFB)] p-3">
                       <div className="flex min-w-0 flex-1 flex-col gap-1 leading-[1.36] text-[color:var(--detail-text,#364658)]">
                         <p className="text-[13px] font-medium">Reverse when the condition is no longer true</p>
                         <p className="text-[11px] opacity-60">

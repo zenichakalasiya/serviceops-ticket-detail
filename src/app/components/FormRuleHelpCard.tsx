@@ -125,7 +125,7 @@ function TopicRow({ topic, open, onToggle, look }: { topic: Topic; open: boolean
   const soft = look === 'soft';
   const badge = 'rounded text-[color:var(--detail-text-secondary,#64748B)] ' + (soft ? 'size-4' : look === 'lines' ? 'size-6' : 'size-6 bg-[color:var(--detail-segment-active-bg,#F1F5F9)]');
   return (
-    <div className={shell}>
+    <div className={shell} data-fr-topic={look === 'soft' ? '' : undefined}>
       <button type="button" onClick={onToggle} aria-expanded={open}
         className={'group flex w-full items-center py-2.5 text-left ' + (soft ? 'gap-2 ' : 'gap-2.5 ') + pad}>
         {/* grey for every topic (Zeni): the guide stays quiet beside the coloured builder */}
@@ -150,7 +150,7 @@ function TopicRow({ topic, open, onToggle, look }: { topic: Topic; open: boolean
             )}
             {topic.closing && <p className="mt-2">{topic.closing}</p>}
             {topic.example && (
-              <div className={'mt-2.5 rounded-md px-3 py-2 ' + (look === 'soft' ? 'bg-[color:var(--page-background-color,#fff)]' : 'bg-[color:var(--detail-surface,#F7F9FC)]')}>
+              <div data-fr-example="" className={'mt-2.5 rounded-md px-3 py-2 ' + (look === 'soft' ? 'bg-[color:var(--page-background-color,#fff)]' : 'bg-[color:var(--detail-surface,#F7F9FC)]')}>
                 <div className="text-[10.5px] font-semibold uppercase tracking-wider text-[color:var(--detail-text-faint,#94A3B8)]">Example</div>
                 {topic.art && <div className="mb-2 mt-1.5">{topic.art}</div>}
                 <p className="mt-0.5 text-[color:var(--detail-text-secondary,#475569)]">{topic.example}</p>
@@ -233,7 +233,7 @@ export function FormRuleHelpCard({ ruleCheck, onWatch, look = 'grouped', watchOn
   const check = ruleCheck(compact);
 
   return (
-    <div className="flex h-full min-h-0 flex-col border-l border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)]">
+    <div data-fr-help="" className="flex h-full min-h-0 flex-col border-l border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)]">
       {/* Rule check first (Zeni, 9 Oct 2026): what the editor found about THIS rule outranks how-to help. */}
       {check && (
         <div className="flex-shrink-0 border-b border-[color:var(--detail-border-soft,#EEF2F6)] p-4">

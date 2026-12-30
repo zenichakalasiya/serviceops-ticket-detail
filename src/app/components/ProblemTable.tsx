@@ -74,7 +74,7 @@ export function ProblemTable({
       <td className="px-4 py-3" />
       <td className="px-4 py-3 whitespace-nowrap">
         <span className="inline-flex items-center gap-1.5 text-[12px] font-medium text-[color:var(--purple-90,#731EFB)]">
-          <span className="size-2 rounded-full bg-[#731EFB]" />
+          <span className="size-2 rounded-full bg-[color:var(--pal-purple-70,#731EFB)]" />
           Suggested
         </span>
       </td>

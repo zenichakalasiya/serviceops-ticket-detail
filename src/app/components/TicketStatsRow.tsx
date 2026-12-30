@@ -163,13 +163,14 @@ export function TicketStatsRow({
   ];
 
   return (
-    <div className="relative">
+    <div data-tf-chart="" className="relative">
       <div ref={scrollRef} onScroll={updateFades} className="no-scrollbar-ever flex gap-3 overflow-x-auto pb-3 pl-6 pr-4">
       {cards.map((c) => {
         const on = isApplied(rules, c.label, c.filter);
         return (
         <div
           key={c.label}
+          data-kpi={on ? 'on' : ''}
           role={c.filter ? 'button' : undefined}
           tabIndex={c.filter ? 0 : undefined}
           title={c.filter ? (on ? 'Showing this view — click to clear' : c.hint) : undefined}

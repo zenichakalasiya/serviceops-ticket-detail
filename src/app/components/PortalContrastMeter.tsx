@@ -49,11 +49,11 @@ export function ContrastMeter({ textColor, backdrop, overlay, onFix }: {
   return (
     <div className={`mt-3 rounded p-2.5 ${c.passes ? 'bg-[#F6FEF9]' : 'bg-[#FFFBEB]'}`}>
       <div className="flex items-center gap-2">
-        <span className={`flex-shrink-0 ${c.passes ? 'text-[#22A06B]' : 'text-[#B54708]'}`}>
+        <span className={`flex-shrink-0 ${c.passes ? 'text-[color:var(--dual-green-80-40,#22A06B)]' : 'text-[color:var(--pal-orange-70,#B54708)]'}`}>
           {c.passes ? <Check size={14} /> : <TriangleAlert size={14} />}
         </span>
         <span className="min-w-0 flex-1">
-          <span className="block text-[12px] font-medium text-[#364658]">
+          <span className="block text-[12px] font-medium text-[color:var(--dual-neutral-110-80,#364658)]">
             Contrast {c.ratio.toFixed(2)}:1 — {c.verdict}
           </span>
           <span className="block text-[11px] leading-[1.5] text-[#7B8FA5]">
@@ -65,7 +65,7 @@ export function ContrastMeter({ textColor, backdrop, overlay, onFix }: {
         {!c.passes && (
           <button
             onClick={() => onFix(fixContrast(backdrop, overlay))}
-            className="flex flex-shrink-0 items-center gap-1 rounded bg-white px-2 py-1 text-[11px] font-medium text-[#3D8BD0] shadow-sm transition-colors hover:bg-[#EBF5FF]"
+            className="flex flex-shrink-0 items-center gap-1 rounded bg-white px-2 py-1 text-[11px] font-medium text-[#3D8BD0] shadow-sm transition-colors hover:bg-[color:var(--dropdown-hover-background,#EBF5FF)]"
           ><Wand2 size={11} /> Fix it</button>
         )}
       </div>

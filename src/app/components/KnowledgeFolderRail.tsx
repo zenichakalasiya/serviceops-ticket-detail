@@ -246,7 +246,7 @@ export function KnowledgeFolderRail({
           <div
             style={{ top: confirm.top, left: confirm.left }}
             onMouseDown={(e) => e.stopPropagation()}
-            className="fixed z-[9999] w-[360px] rounded-lg border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] p-4 shadow-xl"
+            data-popup="" className="fixed z-[9999] w-[360px] rounded-lg border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] p-4 shadow-xl"
           >
             <div className="flex gap-3">
               <AlertCircle size={18} className="mt-px flex-shrink-0 text-[color:var(--orange-50,#F58518)]" />

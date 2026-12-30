@@ -178,7 +178,7 @@ export const PHASE_TONE: Record<LifecyclePhase, { label: string; dot: string; te
   eol: { label: 'End of life', dot: 'var(--detail-tag-danger-text,#DC2626)', text: 'var(--detail-tag-danger-text,#B42318)', bg: 'var(--detail-tag-danger-bg,#FEF2F2)', bar: 'var(--detail-tag-danger-text,#DC2626)' },
   /* Slate, not amber: an unannounced date is an unknown, not a warning. Colouring it as
      risk would tell the reader to act on something no vendor has said. */
-  unpublished: { label: 'Dates not published', dot: '#94A3B8', text: 'var(--detail-text-secondary,#475569)', bg: 'var(--detail-surface,#F8FAFC)', bar: '#64748B' },
+  unpublished: { label: 'Dates not published', dot: '#94A3B8', text: 'var(--detail-text-secondary,#475569)', bg: 'var(--detail-surface,#F8FAFC)', bar: 'var(--pal-neutral-80,#64748B)' },
   unknown: { label: 'Not reported', dot: '#94A3B8', text: 'var(--detail-text-secondary,#64748B)', bg: 'var(--detail-surface,#F8FAFC)', bar: '#94A3B8' },
 };
 

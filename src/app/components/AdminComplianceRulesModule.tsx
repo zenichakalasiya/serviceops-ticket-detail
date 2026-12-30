@@ -3,6 +3,7 @@ import { useMemo, useState } from 'react';
 import { toast } from 'sonner';
 import { ExternalLink, GitBranch, ListChecks, Monitor, Search, ShieldAlert, X } from 'lucide-react';
 import { Pagination } from './Pagination';
+import { SeverityCell } from './columnLooks';
 import { matchRules, MoreCell, optionsOf, RuleDetailPanel, selectAttr, useSortDragColumns } from './ComplianceShared';
 import type { SortCol } from './ComplianceShared';
 import { TicketFilterBar } from './TicketFilterBar';
@@ -57,8 +58,8 @@ export function AdminComplianceRulesModule({ benchmarks = BENCHMARKS_SEED }: { b
   const cols = useMemo<SortCol<ComplianceRule>[]>(() => [
     { key: 'id', label: 'Rule ID', width: 'w-[110px]', sortValue: (r) => ruleCode(r.id), cell: (r) => <span className="inline-block whitespace-nowrap rounded bg-[color:var(--detail-pill-bg,#e8f4fd)] px-2 py-0.5 text-[12px] font-semibold text-[color:var(--detail-accent,#3D8BD0)]">{ruleCode(r.id)}</span> },
     { key: 'title', label: 'Title', sortValue: (r) => r.name, cell: (r) => <span className="line-clamp-2 break-words text-[13px] text-[color:var(--detail-text,#364658)]" title={r.name}>{r.name}</span> },
-    /* Severity kept (Zeni, 16 Dec 2026: remove only what was asked) — the technician listing's dot and word. */
-    { key: 'severity', label: 'Severity', width: 'w-[120px]', sortValue: (r) => SEVERITIES.indexOf(r.severity), cell: (r) => <span className="flex items-center gap-2 whitespace-nowrap text-[12px] text-[color:var(--detail-text-secondary,#4A5568)]"><span className="size-2 flex-shrink-0 rounded-full" style={{ backgroundColor: ({ Critical: 'var(--red-60,#DC2626)', High: 'var(--red-60,#EF4444)', Medium: 'var(--yellow-60,#F59E0B)', Low: 'var(--green-50,#22C55E)', Info: 'var(--blue-40,#3D8BD0)' } as Record<string, string>)[r.severity] ?? '#94A3B8' }} />{r.severity}</span> },
+    /* Severity kept (Zeni, 16 Dec 2026: remove only what was asked) — the technician listing's shield and word (SeverityCell, Zeni 22 Dec 2026). */
+    { key: 'severity', label: 'Severity', width: 'w-[120px]', sortValue: (r) => SEVERITIES.indexOf(r.severity), cell: (r) => <SeverityCell label={r.severity} /> },
     /* Assessment and OS Version kept (Zeni, 16 Dec 2026). */
     { key: 'assessment', label: 'Assessment', width: 'w-[130px]', sortValue: (r) => r.assessment, cell: (r) => <span className="whitespace-nowrap text-[13px] text-[color:var(--detail-text,#364658)]">{r.assessment}</span> },
     { key: 'version', label: 'OS Version', width: 'w-[120px]', sortValue: (r) => r.version, cell: (r) => <span className="whitespace-nowrap text-[13px] text-[color:var(--detail-text,#364658)]">{r.version}</span> },
@@ -86,7 +87,7 @@ export function AdminComplianceRulesModule({ benchmarks = BENCHMARKS_SEED }: { b
         </p>
       </div>
 
-      <div className="mb-3 flex flex-wrap items-center gap-2">
+      <div data-grid-toolbar="" className="mb-3 flex flex-wrap items-center gap-2">
         <div className="relative w-[280px]">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-[color:var(--detail-text-faint,#9ca3af)]" size={15} />
           <input

@@ -119,7 +119,7 @@ function VendorCardV1({ v, connected, onCredentials }: { v: Vendor; connected: b
   const waiting = !connected;
   const share = pct(v.found, v.devices);
   return (
-    <div className={'flex flex-col rounded-lg border bg-[color:var(--page-background-color,#fff)] p-3.5 transition-colors ' + (waiting ? 'border-[color:var(--yellow-30,#F5D08A)]' : 'border-[color:var(--detail-border,#E5E7EB)] hover:border-[color:var(--detail-border,#CBD5E1)]')}>
+    <div className={'flex flex-col rounded-lg border bg-[color:var(--page-background-color,#fff)] p-3.5 transition-colors ' + (waiting ? 'border-[color:var(--lifecycle-sync-yellow-border-strong,var(--yellow-30,#F5D08A))]' : 'border-[color:var(--detail-border,#E5E7EB)] hover:border-[color:var(--detail-border,#CBD5E1)]')}>
       <div className="flex items-center gap-2.5">
         <VendorMark id={v.id} size={32} />
         <div className="min-w-0 flex-1">
@@ -167,7 +167,7 @@ function VendorCard({ v, connected, onCredentials }: { v: Vendor; connected: boo
   /* One row per vendor (Zeni, 19 Nov 2026): no coverage bar, no "No setup needed". Dell's credential
      action sits at the row's right, so all four cards stay the same height. */
   return (
-    <div className={'flex items-center gap-2.5 rounded-lg border bg-[color:var(--page-background-color,#fff)] p-3.5 transition-colors ' + (waiting ? 'border-[color:var(--yellow-30,#F5D08A)]' : 'border-[color:var(--detail-border,#E5E7EB)] hover:border-[color:var(--detail-border,#CBD5E1)]')}>
+    <div className={'flex items-center gap-2.5 rounded-lg border bg-[color:var(--page-background-color,#fff)] p-3.5 transition-colors ' + (waiting ? 'border-[color:var(--lifecycle-sync-yellow-border-strong,var(--yellow-30,#F5D08A))]' : 'border-[color:var(--detail-border,#E5E7EB)] hover:border-[color:var(--detail-border,#CBD5E1)]')}>
       <VendorMark id={v.id} size={32} />
       <div className="min-w-0 flex-1">
         <div className="flex items-center gap-2">
@@ -189,7 +189,7 @@ function VendorCard({ v, connected, onCredentials }: { v: Vendor; connected: boo
 }
 
 function Pill({ tone, children }: { tone: 'green' | 'amber' | 'grey'; children: ReactNode }) {
-  const c = tone === 'green' ? 'bg-[color:var(--detail-tag-success-bg,#DCFCE7)] text-[color:var(--detail-tag-success-text,#15803D)]' : tone === 'amber' ? 'bg-[color:var(--detail-tag-warning-bg,#FEF3C7)] text-[color:var(--detail-tag-warning-text,#B45309)]' : 'bg-[color:var(--detail-segment-active-bg,#F1F5F9)] text-[color:var(--detail-text-secondary,#64748B)]';
+  const c = tone === 'green' ? 'bg-[color:var(--detail-tag-success-bg,#DCFCE7)] text-[color:var(--detail-tag-success-text,#15803D)]' : tone === 'amber' ? 'bg-[color:var(--lifecycle-sync-warning-tag-bg,var(--detail-tag-warning-bg,#FEF3C7))] text-[color:var(--detail-tag-warning-text,#B45309)]' : 'bg-[color:var(--detail-segment-active-bg,#F1F5F9)] text-[color:var(--detail-text-secondary,#64748B)]';
   return <span className={'whitespace-nowrap rounded-sm px-1.5 py-0.5 text-[11px] font-medium ' + c}>{children}</span>;
 }
 

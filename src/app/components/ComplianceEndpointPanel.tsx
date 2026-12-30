@@ -18,6 +18,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { toast } from 'sonner';
 import { AlertCircle, ArrowLeft, ArrowRight, Search, CheckCircle2, ChevronRight, ChevronsDownUp, ChevronsUpDown, Circle, Download, ExternalLink, Eye, EyeOff, Lock, MinusCircle, Monitor, X, XCircle } from 'lucide-react';
+import { inkOf } from './columnLooks';
 import { Tooltip, TooltipContent, TooltipTrigger } from './ui/tooltip';
 import { StatsCardsRow } from './AssetStatsRow';
 import { ckpi, RuleDetailBody, RuleFactsRow, SeverityPill } from './ComplianceShared';
@@ -112,7 +113,7 @@ export function FailedBySeverity({ title = 'Failed Rules by Severity', counts }:
               <span className="flex items-center gap-1.5 text-[12px] text-[color:var(--detail-text-secondary,#64748B)]">
                 <span className="size-2 rounded-full" style={{ backgroundColor: SEVERITY_COLOR[s] }} />{s}
               </span>
-              <div className="mt-1 text-[18px] font-semibold tabular-nums" style={{ color: failed ? SEVERITY_COLOR[s] : 'var(--detail-text,#364658)' }}>{failed}<span className="text-[12px] font-normal text-[color:var(--detail-text-faint,#94A3B8)]"> / {total}</span></div>
+              <div className="mt-1 text-[18px] font-semibold tabular-nums" style={{ color: failed ? inkOf(SEVERITY_COLOR[s]) : 'var(--detail-text,#364658)' }}>{failed}<span className="text-[12px] font-normal text-[color:var(--detail-text-faint,#94A3B8)]"> / {total}</span></div>
             </div>
           );
         })}
@@ -251,7 +252,7 @@ export function ExportButton({ title = 'Export', onExport, className = '', forma
             </div>
             <div className="mb-3">
               <label className="mb-1.5 block text-[13px] text-[color:var(--detail-text-muted,#7B8FA5)]">Password Protected</label>
-              <button type="button" onClick={() => setPw((v) => !v)} role="switch" aria-checked={pw} className={`relative inline-flex h-[22px] w-10 flex-shrink-0 items-center rounded-full transition-colors duration-200 ease-in-out focus:outline-none ${pw ? 'bg-[color:var(--green-50,#22C55E)]' : 'bg-[color:var(--border-color-hover,#D1D5DB)] hover:bg-[color:var(--border-color-hover,#C4C9D0)]'}`}>
+              <button type="button" onClick={() => setPw((v) => !v)} role="switch" aria-checked={pw} className={`relative inline-flex h-[22px] w-10 flex-shrink-0 items-center rounded-full transition-colors duration-200 ease-in-out focus:outline-none ${pw ? 'bg-[color:var(--switch-on,var(--green-50,#22C55E))]' : 'bg-[color:var(--border-color-hover,#D1D5DB)] hover:bg-[color:var(--border-color-hover,#C4C9D0)]'}`}>
                 <span className={`inline-block size-[18px] rounded-full bg-[color:var(--page-background-color,#fff)] shadow-sm ring-1 ring-black/[0.04] transition-transform duration-200 ease-in-out ${pw ? 'translate-x-[20px]' : 'translate-x-[2px]'}`} />
               </button>
             </div>
@@ -371,7 +372,7 @@ export function ComplianceEndpointPanel({ endpointId, ruleId, policyId, onClose,
                 <>
                   <h3 className="flex min-w-0 items-center gap-2 text-[16px] font-semibold leading-6 text-[color:var(--detail-text,#364658)]">
                     {onOpenPolicy ? (
-                      <button type="button" onClick={() => { onClose(); onOpenPolicy(policy.id); }} title="Open audit" className="rounded bg-[color:var(--detail-pill-bg,#e8f4fd)] px-2 py-0.5 text-[12px] font-semibold text-[color:var(--page-link-color,#3D8BD0)] hover:underline">{policy.id}</button>
+                      <button type="button" onClick={() => { onClose(); onOpenPolicy(policy.id); }} title="Open audit" className="rounded bg-[color:var(--detail-pill-bg,#e8f4fd)] px-2 py-0.5 text-[12px] font-semibold text-[color:var(--id-pill-text,var(--page-link-color,#3D8BD0))] hover:underline tf-idpill">{policy.id}</button>
                     ) : (
                       <span className="rounded bg-[color:var(--detail-pill-bg,#e8f4fd)] px-2 py-0.5 text-[12px] font-semibold text-[color:var(--detail-accent,#3D8BD0)]">{policy.id}</span>
                     )}
@@ -384,7 +385,7 @@ export function ComplianceEndpointPanel({ endpointId, ruleId, policyId, onClose,
                   <h3 className="flex min-w-0 items-center gap-2 text-[16px] font-semibold leading-6 text-[color:var(--detail-text,#364658)]">
                     {ep.real && <span className="size-2.5 flex-shrink-0 rounded-full" style={{ backgroundColor: ep.agentOnline ? 'var(--green-50,#22C55E)' : 'var(--yellow-60,#F59E0B)' }} title={ep.agentOnline ? 'Agent online' : 'Agent offline'} />}
                     {onOpenEndpoint ? (
-                      <button type="button" onClick={() => { onClose(); onOpenEndpoint(ep.id); }} title="Open endpoint details" className="rounded bg-[color:var(--detail-pill-bg,#e8f4fd)] px-2 py-0.5 text-[12px] font-semibold text-[color:var(--page-link-color,#3D8BD0)] hover:underline">{ep.id}</button>
+                      <button type="button" onClick={() => { onClose(); onOpenEndpoint(ep.id); }} title="Open endpoint details" className="rounded bg-[color:var(--detail-pill-bg,#e8f4fd)] px-2 py-0.5 text-[12px] font-semibold text-[color:var(--id-pill-text,var(--page-link-color,#3D8BD0))] hover:underline tf-idpill">{ep.id}</button>
                     ) : (
                       <span className="rounded bg-[color:var(--detail-pill-bg,#e8f4fd)] px-2 py-0.5 text-[12px] font-semibold text-[color:var(--detail-accent,#3D8BD0)]">{ep.id}</span>
                     )}

@@ -1662,7 +1662,7 @@ export function fillCss(c: Record<string, unknown>): CSSProperties {
        and a 1px rule around a transparent band is a box drawn round nothing. */
     borderWidth: fill !== 'none' && width ? width : undefined,
     borderStyle: fill !== 'none' && width ? 'solid' : undefined,
-    borderColor: fill !== 'none' && width ? String(c.borderColor ?? '#E5E7EB') : undefined,
+    borderColor: fill !== 'none' && width ? String(c.borderColor ?? 'var(--dual-neutral-30-140,#E5E7EB)') : undefined,
     borderRadius: fill !== 'none' ? Number(c.radius ?? 0) || undefined : undefined,
   };
   /* ⚠️ UNSET keys are dropped, not returned as undefined. Spread over a base object, an explicit

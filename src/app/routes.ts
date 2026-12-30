@@ -20,7 +20,7 @@ export type Page =
   | 'patches' | 'patch-deployments' | 'endpoints'
   | 'vulnerabilities' | 'detected-cves'
   // Vulnerability (New): the reworked module, kept beside the current one (Nov 2026).
-  | 'vm-dashboard' | 'vm-endpoints' | 'vm-cves' | 'vm-vulnerabilities' | 'vm-exceptions' | 'column-gallery'
+  | 'vm-dashboard' | 'vm-endpoints' | 'vm-cves' | 'vm-vulnerabilities' | 'vm-exceptions' | 'column-gallery' | 'field-states'
   | 'bom-dashboard' | 'bom-software' | 'bom-ai' | 'bom-vulnerabilities' | 'bom-applications'
   // Brought in from the upstream prototype (Oct 2026 sync).
   | 'software-meter' | 'projects' | 'my-approvals' | 'automatic-patch-tests' | 'automatic-patch-deployments' | 'package-deployments' | 'registry-deployments' | 'knowledge' | 'tasks' | 'reports' | 'my-team' | 'icons' | 'views-lab'
@@ -44,7 +44,7 @@ const PAGES: readonly Page[] = [
   'cmdb',
   'patches', 'patch-deployments', 'endpoints',
   'vulnerabilities', 'detected-cves',
-  'vm-dashboard', 'vm-endpoints', 'vm-cves', 'vm-vulnerabilities', 'vm-exceptions', 'column-gallery',
+  'vm-dashboard', 'vm-endpoints', 'vm-cves', 'vm-vulnerabilities', 'vm-exceptions', 'column-gallery', 'field-states',
   'bom-dashboard', 'bom-software', 'bom-ai', 'bom-vulnerabilities', 'bom-applications',
   'software-meter', 'projects', 'my-approvals', 'automatic-patch-tests', 'automatic-patch-deployments', 'package-deployments', 'registry-deployments', 'knowledge', 'tasks', 'reports', 'my-team', 'icons', 'views-lab',
   'compliance-dashboard', 'compliance-rules', 'compliance-benchmarks', 'compliance-policies', 'compliance-endpoints',
@@ -88,6 +88,7 @@ export const ADMIN_ROUTES: readonly AdminRoute[] = [
   { slug: 'os-upgrade', section: 'Patch Management', card: 'OS Upgrade' },
   { slug: 'deployment-policies', section: 'Patch Management', card: 'Deployment Policies' },
   { slug: 'support-portal', section: 'Support Channels', card: 'Support Portal' },
+  { slug: 'workspaces', section: 'Organization', card: 'Workspaces' },
   { slug: 'user-surveys', section: 'User Survey', card: 'User Surveys' },
   { slug: 'compliance-rules', section: 'Compliance Management', card: 'Rules' },
   { slug: 'compliance-benchmarks', section: 'Compliance Management', card: 'Benchmark' },
@@ -188,6 +189,7 @@ const PAGE_TITLES: Record<Page, string> = {
   'vm-endpoints': 'Vulnerability Endpoints',
   'vm-cves': 'Vulnerabilities (New)',
   'column-gallery': 'Column Gallery',
+  'field-states': 'Field States',
   'vm-vulnerabilities': 'Remediation (New)',
   'vm-exceptions': 'Exceptions (New)',
   'bom-dashboard': 'BOM Dashboard',

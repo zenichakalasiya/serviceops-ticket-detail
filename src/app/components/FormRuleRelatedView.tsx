@@ -106,7 +106,7 @@ export function RelatedSummaryCards({ ready, conflicts, similar, onOpenConflicts
       {!(onlyFound && similar.length === 0) && (
         <div className={wrap + (intro === 'similar' ? ' z-50' : '')}>
           <button type="button" onClick={onOpenSimilar} disabled={similar.length === 0}
-            style={{ ['--rc' as string]: '242, 188, 28' }}
+            style={{ ['--rc' as string]: '242, 188, 28' }} data-fr-card={similar.length ? 'similar' : undefined}
             className={card('border-[color:var(--yellow-30,#FFE48A)] bg-[color:var(--yellow-05,#FFFBF0)]', 'hover:bg-[color:var(--yellow-10,#FFF8DB)]', similar.length === 0) + halo('similar')}>
             {head(similar.length, similar.length === 1 ? 'Similar rule' : similar.length ? 'Similar rules' : 'No similar rules', similar.length ? SIM_TEXT : 'var(--dual-neutral-70-50,#98A2B3)', similar.length > 0 && info('similar', SIM_TEXT), similar.length > 0 && corner('similar', SIM_TEXT))}
             {summary(similar.length
@@ -119,7 +119,7 @@ export function RelatedSummaryCards({ ready, conflicts, similar, onOpenConflicts
       {!(onlyFound && conflicts.length === 0) && (
         <div className={wrap + (intro === 'conflicts' ? ' z-50' : '')}>
           <button type="button" onClick={onOpenConflicts} disabled={conflicts.length === 0}
-            style={{ ['--rc' as string]: '220, 38, 38' }}
+            style={{ ['--rc' as string]: '220, 38, 38' }} data-fr-card={conflicts.length ? 'conflicts' : undefined}
             className={card('border-[color:var(--red-60,#DC2626)] bg-[color:var(--detail-tag-danger-bg,#FEF4F4)]', 'hover:bg-[color:var(--detail-tag-danger-bg,#FDEBEB)]', conflicts.length === 0) + halo('conflicts')}>
             {head(conflicts.length, conflicts.length === 1 ? 'Conflict' : conflicts.length ? 'Conflicts' : 'No conflicts', conflicts.length ? 'var(--red-60,#DC2626)' : 'var(--dual-neutral-70-50,#98A2B3)', conflicts.length > 0 && info('conflicts', 'var(--red-60,#DC2626)'), conflicts.length > 0 && corner('conflicts', 'var(--red-60,#DC2626)'))}
             {summary(conflicts.length
@@ -187,7 +187,7 @@ export function RuleCheckIntro({ kind, onClose, side = 'right', align = 'bottom'
   /* DARK popup (Zeni, 13 Oct 2026): the product's tooltip colour, so it stands out from the white panel
      with no veil behind it. The picture keeps its light ground as a rounded box INSIDE the dark card. */
   return (
-    <div role="dialog" aria-label={m.title}
+    <div role="dialog" aria-label={m.title} data-fr-intro=""
       className={'z-50 w-[320px] rounded-xl bg-[color:var(--tooltip-background-color,#364658)] shadow-[0_16px_40px_rgba(15,23,42,0.28)] transition-[opacity,transform] duration-300 ease-out ' + (shown ? '' : 'pointer-events-none ')
         + (inset ? (shown ? 'translate-y-0 opacity-100' : 'translate-y-2 opacity-0')
           : side === 'below' ? 'absolute top-[calc(100%+12px)] ' + (edge === 'right' ? 'right-0 ' : 'left-0 ') + (shown ? 'translate-y-0 opacity-100' : '-translate-y-2 opacity-0')
@@ -195,25 +195,25 @@ export function RuleCheckIntro({ kind, onClose, side = 'right', align = 'bottom'
             + (side === 'left' ? 'right-[calc(100%+12px)] ' + (shown ? 'translate-x-0 opacity-100' : 'translate-x-2 opacity-0')
               : 'left-[calc(100%+12px)] ' + (shown ? 'translate-x-0 opacity-100' : '-translate-x-2 opacity-0')))}>
       {/* caret pointing back at its card */}
-      {!inset && side === 'below' && <span className={'absolute -top-[6px] size-3 rotate-45 bg-[color:var(--tooltip-background-color,#364658)] ' + (edge === 'right' ? 'right-8' : 'left-8')} />}
-      {!inset && side !== 'below' && <span className={'absolute size-3 rotate-45 bg-[color:var(--tooltip-background-color,#364658)] ' + (side === 'left' ? '-right-[6px] ' : '-left-[6px] ') + (align === 'top' ? 'top-[52px]' : 'bottom-[52px]')} />}
+      {!inset && side === 'below' && <span data-fr-intro-caret="" className={'absolute -top-[6px] size-3 rotate-45 bg-[color:var(--tooltip-background-color,#364658)] ' + (edge === 'right' ? 'right-8' : 'left-8')} />}
+      {!inset && side !== 'below' && <span data-fr-intro-caret="" className={'absolute size-3 rotate-45 bg-[color:var(--tooltip-background-color,#364658)] ' + (side === 'left' ? '-right-[6px] ' : '-left-[6px] ') + (align === 'top' ? 'top-[52px]' : 'bottom-[52px]')} />}
       <button type="button" onClick={onClose} aria-label="Close" className="absolute right-4 top-4 z-10 flex size-7 items-center justify-center rounded text-[color:var(--detail-text-secondary,#64748B)] transition-colors hover:bg-[color:var(--page-background-color,#fff)]"><X size={15} /></button>
-      <div className="p-2.5 pb-0"><div className="overflow-hidden rounded-lg bg-[color:var(--detail-surface,#F4F6FA)]">{kind === 'conflicts' ? <ConflictArt /> : <RuleCheckArt conflicts={false} similar />}</div></div>
+      <div className="p-2.5 pb-0"><div data-fr-intro-art="" className="overflow-hidden rounded-lg bg-[color:var(--detail-surface,#F4F6FA)]">{kind === 'conflicts' ? <ConflictArt /> : <RuleCheckArt conflicts={false} similar />}</div></div>
       <div className="flex flex-col gap-3 p-4">
         <div>
-          <div className="text-[15px] font-semibold text-[color:var(--on-fill,#fff)]">{m.title}</div>
+          <div data-fr-intro-title="" className="text-[15px] font-semibold text-[color:var(--on-fill,#fff)]">{m.title}</div>
           {/* Two plain points — what it is, then what to do — in the same secondary text; no tinted box. */}
           <ul className="mt-1.5 flex flex-col gap-1.5">
             {[m.text, m.todo].map((t) => (
-              <li key={t} className="flex gap-2 text-[12.5px] leading-[1.5] text-[color:var(--on-fill,#fff)]/80">
-                <span className="mt-[7px] size-1 flex-shrink-0 rounded-full bg-[color:var(--page-background-color,#fff)]/50" />
+              <li key={t} data-fr-intro-text="" className="flex gap-2 text-[12.5px] leading-[1.5] text-[color:var(--on-fill,#fff)]/80">
+                <span data-fr-intro-dot="" className="mt-[7px] size-1 flex-shrink-0 rounded-full bg-[color:var(--page-background-color,#fff)]/50" />
                 <span>{t}</span>
               </li>
             ))}
           </ul>
         </div>
         <div className="flex justify-end">
-          <button type="button" onClick={onClose} className="inline-flex h-8 items-center rounded bg-[color:var(--page-background-color,#fff)] px-3 text-[12px] font-semibold text-[color:var(--page-text-color,#1D2A3E)] transition-colors hover:bg-[color:var(--detail-segment-active-bg,#E8EDF3)]">Got it</button>
+          <button type="button" onClick={onClose} data-fr-intro-ok="" className="inline-flex h-8 items-center rounded bg-[color:var(--page-background-color,#fff)] px-3 text-[12px] font-semibold text-[color:var(--page-text-color,#1D2A3E)] transition-colors hover:bg-[color:var(--detail-segment-active-bg,#E8EDF3)]">Got it</button>
         </div>
       </div>
     </div>
@@ -472,7 +472,7 @@ function TriggerPanel({ eventText, execution, applies, groups }: { eventText: st
     </div>
   );
   return (
-    <div className="rounded-xl bg-[color:var(--detail-surface,#F4F6FA)] p-3">
+    <div data-fr-l2="" className="rounded-xl bg-[color:var(--detail-surface,#F4F6FA)] p-3">
       <div className="flex items-center gap-2 px-0.5">
         <button type="button" onClick={() => setOpen((o) => !o)} aria-expanded={open} className="flex min-w-0 flex-1 items-center gap-2 text-left">
           <span className="text-[13px] font-semibold text-[color:var(--page-text-color,#1D2A3E)]">Trigger &amp; conditions</span>
@@ -567,7 +567,7 @@ export function SimilarRulesView({ similar, fields, draft, conditionLines, condi
   /* ONLY the matching actions are shown (Zeni, 14 Dec 2026): the rule's other actions cannot be shown here,
      so there is no "N actions not matching" line. No match → an empty state that says what that means. */
   const panel = !cur ? null : (
-    <div className="rounded-xl bg-[color:var(--detail-surface,#F4F6FA)] p-3">
+    <div data-fr-l2="" className="rounded-xl bg-[color:var(--detail-surface,#F4F6FA)] p-3">
       <div className="mb-2.5 flex items-center gap-2 px-0.5">
         <span className="text-[13px] font-semibold text-[color:var(--page-text-color,#1D2A3E)]">Matching actions</span>
         {lines.length > 0 && <span className="text-[12px] text-[color:var(--detail-text-muted,#7B8FA5)]">{cur.common.length}</span>}
@@ -603,7 +603,7 @@ export function SimilarRulesView({ similar, fields, draft, conditionLines, condi
 
   return (
     <div className="flex min-h-0 flex-1 flex-col">
-      <div className="mx-3 mb-5 flex flex-shrink-0 items-start gap-3 rounded-lg border border-[color:var(--form-rule-yellow-border,var(--yellow-20,#F7E3AE))] bg-[color:var(--form-rule-warning-tag-bg,var(--detail-tag-warning-bg,#FFFAEB))] px-4 py-3">
+      <div data-fr-simbanner="" className="mx-3 mb-5 flex flex-shrink-0 items-start gap-3 rounded-lg border border-[color:var(--form-rule-yellow-border,var(--yellow-20,#F7E3AE))] bg-[color:var(--form-rule-warning-tag-bg,var(--detail-tag-warning-bg,#FFFAEB))] px-4 py-3">
         <AlertTriangle size={16} className="mt-0.5 flex-shrink-0 text-[color:var(--detail-tag-warning-text,#B45309)]" />
         <div className="min-w-0">
           <div className="text-[14px] font-semibold text-[color:var(--detail-tag-warning-text,#93370D)]">{similar.length} similar rule{similar.length === 1 ? '' : 's'} found</div>
@@ -611,7 +611,7 @@ export function SimilarRulesView({ similar, fields, draft, conditionLines, condi
         </div>
       </div>
       <div className="flex min-h-0 flex-1 gap-4 px-3 pb-3">
-        <div className="flex w-[260px] flex-shrink-0 flex-col rounded-md bg-[color:var(--detail-surface,#F4F6FA)] p-2">
+        <div data-fr-l2="" className="flex w-[260px] flex-shrink-0 flex-col rounded-md bg-[color:var(--detail-surface,#F4F6FA)] p-2">
           <div className="relative mb-2 flex-shrink-0">
             <Search size={13} className="absolute left-2.5 top-1/2 -translate-y-1/2 text-[color:var(--detail-text-faint,#98A2B3)]" />
             <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search rules..."
@@ -646,7 +646,7 @@ export function RelatedDrawer({ title, sub, onClose, children, hideHead = false 
   }, [onClose]);
   return (
     <div className="fixed inset-0 z-[10040] flex justify-end bg-[color:var(--tooltip-background-color,#0F172A)]/25" onMouseDown={onClose}>
-      <aside className="flex h-full w-[min(960px,96vw)] flex-col bg-[color:var(--page-background-color,#fff)] shadow-[-12px_0_32px_rgba(15,23,42,0.16)]" onMouseDown={(e) => e.stopPropagation()}>
+      <aside data-fr-drawer="" className="flex h-full w-[min(960px,96vw)] flex-col bg-[color:var(--page-background-color,#fff)] shadow-[-12px_0_32px_rgba(15,23,42,0.16)]" onMouseDown={(e) => e.stopPropagation()}>
         {!hideHead && <div className="flex flex-shrink-0 items-start gap-3 px-3 pb-3 pt-4">
           <div className="min-w-0 flex-1">
             <h3 className="text-[15px] font-semibold text-[color:var(--detail-text,#364658)]">{title}</h3>

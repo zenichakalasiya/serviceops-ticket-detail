@@ -261,7 +261,7 @@ export function optHeatmap(out, spec, t) {
       axisLine: { show: false }, axisTick: { show: false },
       axisLabel: { color: t.muted, fontSize: 11, fontFamily: t.font },
     },
-    visualMap: { show: false, min: 0, max: maxVal, calculable: false, dimension: 2, inRange: { color: ['#eef4fb', t.primary] } },
+    visualMap: { show: false, min: 0, max: maxVal, calculable: false, dimension: 2, inRange: { color: [t.heatLow || '#eef4fb', t.primary] } },
     series: [{
       type: 'heatmap', data: out.data,
       label: { show: true, fontSize: 10, fontFamily: t.font, color: t.ink2, formatter: (p) => `${p.value[2]}` },
@@ -326,7 +326,7 @@ export function optMapBubble(out, spec, t) {
     },
     geo: {
       map: 'india', roam: false, layoutCenter: ['50%', '52%'], layoutSize: '122%',
-      itemStyle: { areaColor: '#eef4fb', borderColor: t.border, borderWidth: 0.5 },
+      itemStyle: { areaColor: t.heatLow || '#eef4fb', borderColor: t.border, borderWidth: 0.5 },
       emphasis: { itemStyle: { areaColor: '#e3edf7' }, label: { show: false } },
     },
     series: [{

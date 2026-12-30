@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Colour variables: dev vs prototype</title>
+<meta name="claude:search" content="A comparison of the colour variables used by the live ServiceOps product and by the ServiceOps prototype, with every product token listed in a searchable table beside its current and proposed Theme Final value, a list of recommended new design variables, a list of opacity colours to replace with solid palette shades, and a step-by-step plan so one file can change the whole palette. Reads like an audit report with a summary bar at the top.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#101418);--ink:light-dark(#101418,#e8ecf1);--mut:light-dark(#5b6675,#9aa6b5);--line:light-dark(#e3e7ec,#262d36);--soft:light-dark(#f5f7f9,#171c22);--y:light-dark(#ffd84a,#6b5a10);--ok:light-dark(#1d7a4c,#5fd39a);--bad:light-dark(#b42318,#f58a8a);--mid:light-dark(#9a5b00,#f3b65a);--dev:light-dark(#101418,#e8ecf1);--our:light-dark(#8a96a6,#56616f);--hex:light-dark(#d9a400,#a98400)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,52px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(30px,4.4vw,48px);line-height:1.05;margin:0 0 14px;font-weight:800;letter-spacing:-.01em}
+h2{font-size:26px;line-height:1.15;margin:0 0 8px;font-weight:800}
+h3{font-size:18px;margin:22px 0 6px}
+p{margin:0 0 12px;max-width:72ch}.lead{font-size:18px;color:var(--mut);max-width:76ch}
+.nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:6px;overflow-x:auto;padding:8px max(5vw,16px)}
+.nav a{flex:none;color:var(--ink);text-decoration:none;font-size:14px;font-weight:600;padding:8px 12px;border-radius:6px}.nav a:hover{background:var(--soft)}
+@media(max-width:900px){.nav{position:static}}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:26px 0}
+.fig{padding:18px 16px 16px;border-right:1px solid var(--line)}.fig:last-child{border-right:0}
+.fig b{display:block;font-size:34px;line-height:1;font-weight:800}.fig span{display:block;font-size:14px;color:var(--mut);margin-top:6px}
+.fig.key{background:var(--y)}
+.bar{display:flex;height:34px;border-radius:6px;overflow:hidden;margin:10px 0 6px}
+.bar i{display:block;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:14px;color:var(--mut)}.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.alt{background:var(--soft)}
+.steps{counter-reset:s;display:grid;gap:14px;margin-top:18px}
+.step{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;padding:16px 0;border-top:1px solid var(--line)}
+.step:before{counter-increment:s;content:counter(s);width:36px;height:36px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-weight:800}
+.step h3{margin:4px 0 6px}.step p{margin:0 0 8px}
+.who{font-size:13px;font-weight:700;color:var(--mut)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th{text-align:left;font-size:13px;color:var(--mut);font-weight:700;padding:10px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+code{font:13px/1.4 ui-monospace,Menlo,Consolas,monospace;background:var(--soft);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+.sw{display:inline-block;width:14px;height:14px;border-radius:3px;border:1px solid var(--line);vertical-align:-2px;margin-right:6px}
+.ok{color:var(--ok);font-weight:700}.bad{color:var(--bad);font-weight:700}.mid{color:var(--mid);font-weight:700}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:99px;background:var(--soft);white-space:nowrap}
+.tag.keep{color:var(--ok)}.tag.ren{color:var(--mid)}.tag.new{color:var(--bad)}
+.note{font-size:14px;color:var(--mut)}
+pre{background:var(--soft);padding:14px;border-radius:8px;overflow-x:auto;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace}
+.ctl{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:12px 0 14px}.ctl label{font-size:14px;font-weight:700}.ctl input,.ctl select{font:16px Manrope,sans-serif;min-height:44px;padding:6px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}.ctl input{flex:1 1 220px}.ctl input:focus-visible,.ctl select:focus-visible{outline:2px solid var(--ink);outline-offset:1px}
+.sub{display:block;font-size:12px;color:var(--mut);margin-top:2px}
+.copy{font:600 14px Manrope,sans-serif;padding:8px 14px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);cursor:pointer;min-height:40px}
+.copy:focus-visible,a:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut);font-weight:700}.stack td:empty{display:none}.fig{border-right:0;border-bottom:1px solid var(--line)}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="band"><div class="wrap">
+<h1>The live product can be recoloured from one file. Our prototype cannot, yet.</h1>
+<p class="lead">The dev build at 172.16.12.118 reads almost every colour from about 630 named variables. Our prototype reads 980 variables, and only 49 of those names exist in the dev product. To hand dev a palette they can drop in, our screens must read <b>their</b> names, and every Theme Final decision must become a value for one of those names.</p>
+<div class="figs">
+<div class="fig key"><b>55 of 633</b><span>dev colour tokens that Theme Final gives a value today. 519 more are proposed below, 59 need a hand-made value</span></div>
+<div class="fig"><b>49 of 980</b><span>our variable names that also exist in the dev product</span></div>
+<div class="fig"><b>931</b><span>names only we use (accent ramps, dashboard, Theme Final, one-off component names)</span></div>
+<div class="fig"><b>732 of 903</b><span>Theme Final rules that style elements directly instead of setting a variable, so they do not travel</span></div>
+<div class="fig"><b>4,060</b><span>fixed colour codes still written in our .tsx files</span></div>
+</div>
+<h2 style="font-size:18px;margin-top:4px">Where our 96,100 colour reads go today</h2>
+<div class="bar" aria-label="Colour reads: 76,774 dev names, 19,326 our-only names, 4,060 fixed codes">
+<i style="width:76.6%;background:var(--dev)"></i><i style="width:19.3%;background:var(--our)"></i><i style="width:4.1%;background:var(--hex)"></i></div>
+<div class="legend"><span><i style="background:var(--dev)"></i>Dev variable names · 76,774</span><span><i style="background:var(--our)"></i>Our own names · 19,326</span><span><i style="background:var(--hex)"></i>Fixed colour codes · 4,060</span></div>
+<p class="note" style="margin-top:14px">Most reads already use dev names (mainly <code>--detail-text</code>, <code>--detail-border</code>, <code>--page-background-color</code>). The work is the long tail: 931 names, the selector-based Theme Final rules, and the fixed codes.</p>
+</div></header>
+
+<nav class="nav" aria-label="Sections"><a href="#approach">Approach</a><a href="#questions">Questions</a><a href="#sources">Dev sources</a><a href="#catalogue">All dev tokens</a><a href="#recommended">New variables</a><a href="#opacity">Opacity → solid</a><a href="#components">Component map</a><a href="#clashes">Name clashes</a><a href="#values">Value differences</a><a href="#ours">Our own names</a><a href="#dev-issues">Dev-side issues</a><a href="#pages">Page check</a><a href="#method">How this was measured</a></nav>
+
+<section class="band" id="approach"><div class="wrap">
+<h2>Approach: make dev's names the only contract</h2>
+<p>Goal: dev changes values in two blocks of their theme file, <code>:root</code> (light) and <code>[data-theme=dark-theme]</code> (dark), and every page and component in their product takes the new palette. Our prototype becomes the place where those values are chosen and checked.</p>
+<div class="steps">
+<div class="step"><div><h3>Freeze the contract: dev's token list</h3><p>The master list is <code>variable 3.less</code> (the newer file, 546 light / 498 dark) plus the 102 tokens the live build adds from its other files (workflow, deployment status, colour picker, icon sizes). 655 names in all, every one listed in <a href="#catalogue">All dev tokens</a>. Save it in the repo as <code>scripts/theme-final/dev-tokens.json</code>, generated from dev's files, and re-pull it whenever dev ships. Every name we use must be in this list or in the agreed <a href="#recommended">new variables</a>.</p><span class="who">Us · half a day</span></div></div>
+<div class="step"><div><h3>Give every dev token a Theme Final value</h3><p>Today Theme Final sets only 55 of dev's 633 colour tokens; the rest would keep dev's current colours, so pages we never reviewed would come out half old, half new. The catalogue proposes a value for 519 more, made with the same nearest-shade rule <code>gen.cjs</code> used to build Theme Final (slate in light, zinc in dark, accent shades by name). The last 59 are gradients, shadows, opacities, colour mixes and "none" values that need a hand-made value. You review the proposals batch by batch, like the component review.</p><span class="who">Us · generate 1 day, review with Zeni</span></div></div>
+<div class="step"><div><h3>Add the recommended new variables to the design system</h3><p>72 variables that dev does not have yet, written in dev's naming style, each with a light and dark value and the component it serves (see <a href="#recommended">New variables</a>). Once agreed, they go into dev's <code>variable.less</code> and our Storybook as the official tokens for those components, so any new screen reuses them instead of inventing a colour.</p><span class="who">Us → Zeni approves → dev adds</span></div></div>
+<div class="step"><div><h3>Rename our clashing names first</h3><p>Six names mean different things on each side (see Name clashes). Dev's <code>--green-50</code> is the palest green tint; ours is a solid green used for dots and lines. Rename ours (for example <code>--green-50</code> to <code>--green-solid</code>) before anything else, or a dev value will turn our dots nearly white.</p><span class="who">Us · codemod, 1 day</span></div></div>
+<div class="step"><div><h3>Map our 931 names to dev names</h3><p>For each of our names, pick the dev name with the same role: our <code>--tab-active-color</code> becomes dev's tab colour, <code>--conv-bubble-bg</code> becomes <code>--conversation-bubble-internal-bg</code>, <code>--grid-row-hover</code> becomes <code>--table-active-row-bg</code> or <code>--grid-header-hover-bg</code>, and so on. Write the map once as a table, then run it as a codemod over <code>src/</code>. Names with no dev partner go on the "new tokens" list, written in dev's style (<code>--field-border-hover</code>, <code>--avatar-technician-bg</code>).</p><span class="who">Us · map 2 days, codemod 1 day, review with dev</span></div></div>
+<div class="step"><div><h3>Turn every Theme Final selector rule into a token</h3><p>732 Theme Final rules paint elements through our own markers (<code>data-grid-head</code>, <code>data-popup</code>, <code>data-kpi</code>, <code>data-drawer</code>…). Dev does not have these markers, so the approved looks would be lost. For each rule: name the token it really sets (for example "KPI card fill in dark" becomes <code>--widget-background</code>), make the component read that token, and delete the rule. When this step ends, <code>theme-final.css</code> holds only two blocks of values.</p><span class="who">Us · largest step, about 1–2 weeks, batch by batch like the review</span></div></div>
+<div class="step"><div><h3>Replace the 4,060 fixed colours</h3><p>Fixed codes in <code>.tsx</code> files never follow a theme. Replace each with the token for its role. Start with the 20 files that hold most of them; the list is in the repo scan.</p><span class="who">Us · 3–4 days</span></div></div>
+<div class="step"><div><h3>Hand over one file and one component sheet</h3><p>Deliver <code>serviceops-theme-final.less</code>: the light and dark blocks, using only dev names plus the agreed new ones, with no selector rules. Add a component sheet that says which token each component must read (the Component map below), so dev can fix the places where their own components read the wrong token.</p><span class="who">Us → dev</span></div></div>
+<div class="step"><div><h3>Check every page against the live product</h3><p>An automated run opens each of our 133 pages and the matching dev page, reads the computed colour of each component (page, text, line, field, menu, button, tab, pill, tooltip), and lists every place where they differ. Run it after each batch, then once more after dev applies the file.</p><span class="who">Us · needs a dev login (see Page check)</span></div></div>
+</div>
+</div></section>
+
+<section class="band alt" id="questions"><div class="wrap">
+<h2>Questions and answers</h2>
+<p>Zeni answered on 21 Dec 2026. Pending items wait on dev or on a decision.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Question</th><th>Answer</th><th>Status</th></tr></thead><tbody id="qs"></tbody></table></div>
+</div></section>
+
+<section class="band" id="sources"><div class="wrap">
+<h2>Dev sources: three files, one list</h2>
+<p><code>variable 3.less</code> is the newer of the two files you sent: it keeps everything in <code>variable 2.less</code>, adds 70 names, and drops 2. The live build carries 102 more names from dev's other style files. Nothing from any of the three is left out of the catalogue.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Source</th><th>Light</th><th>Dark</th><th>What changed</th></tr></thead><tbody>
+<tr><td><b>variable 2.less</b></td><td>478</td><td>440</td><td>Older base.</td></tr>
+<tr><td><b>variable 3.less</b></td><td>546</td><td>498</td><td>Adds 70: the <code>--detail-*</code> set taken from our prototype, conversation bubbles, <code>--modal-backdrop-dim</code>, <code>--widget-header-bg</code>, <code>--border-color-hover</code>, toolbar-button and segmented-tag sets, type scale (<code>--text-hero</code> … <code>--text-micro</code>), relationship map colours, AI gradient stops. Drops <code>--ai-summary-divider</code> and <code>--ai-summary-border-opacity</code>. Three AI border values now mix from the gradient stops.</td></tr>
+<tr><td><b>Live build (21 Dec)</b></td><td>635</td><td>526</td><td>Has v3 except 14 names not shipped yet (toolbar-button, segmented-tag, <code>--table-bulk-action-bg</code>), plus 102 from other files: workflow builder (40), deployment execution status (15), colour picker library, icon sizes, AI extras.</td></tr>
+</tbody></table></div>
+<h3>How dev organises tokens</h3>
+<p>Four bands in <code>variable 3.less</code>: <b>Typography</b>, <b>Brand tokens</b> (shared with the NMS product; 50 groups such as Navigation Bar Panel, Table Grid, Form Element, buttons, dropdown, tooltip, modal, drawer, charts), <b>ITSM-only extensions</b> (primary derivatives, scrollbar, steps, AI palette, accordion and cards) and <b>Component tokens</b> (migrated from hard-coded colours). New ITSM variables we recommend belong in the ITSM-only band, so the shared NMS brand tokens stay untouched. Dev also has a custom-theme hook: <code>_base-theme-component.vue</code> rebinds some tokens to <code>--primary</code> when a customer theme is applied.</p>
+</div></section>
+
+<section class="band alt" id="catalogue"><div class="wrap">
+<h2>All dev tokens, with our value beside dev's</h2>
+<p>Every one of the 655 names. Under each Theme Final colour is its palette name: <b>slate</b> shades in Light, <b>zinc</b> in Dark, accent families by name, <code>/12</code> for 12% strength, "12% on zinc-950" for a colour blended into the page, and "chart palette" for the separate chart colours. <b>Theme Final</b> is what we set today; <b>Proposed</b> is the nearest Theme Final shade, made by the same rule as the rest of Theme Final, for tokens we don't set yet (needs your review). A green value means ours equals dev's.</p>
+<div class="ctl">
+<label for="q">Search</label><input id="q" type="search" placeholder="Name, group or comment">
+<label for="fg">Group</label><select id="fg"><option value="">All groups</option></select>
+<label for="fs">Status</label><select id="fs"><option value="">All</option><option value="set">Theme Final sets it</option><option value="prop">Value proposed</option><option value="manual">Needs a hand-made value</option><option value="used">Our code reads it</option><option value="notlive">In v3, not live yet</option><option value="liveonly">Live build only</option><option value="noncolour">Not a colour</option></select>
+<span id="cnt" class="note"></span>
+</div>
+<div class="scroll"><table class="stack" id="cat"><thead><tr><th>Token</th><th>Group</th><th>Dev light</th><th>Dev dark</th><th>Theme Final light</th><th>Theme Final dark</th><th>Our reads</th></tr></thead><tbody></tbody></table></div>
+<p class="note" id="more"></p>
+</div></section>
+
+<section class="band" id="recommended"><div class="wrap">
+<h2>Recommended new variables for the real product</h2>
+<p>These are colour decisions the prototype makes that dev has no variable for. Each is written in dev's naming style, carries its Theme Final light and dark value (read from the rendered screens or from our current variable), and names what it replaces in our code. Once approved, they become design-system tokens: any new screen uses them instead of a fixed colour. They belong in the <b>ITSM-only extensions</b> band of <code>variable.less</code>.</p>
+<div class="legend" style="margin-bottom:10px"><span><span class="tag new">New</span> dev has nothing for it</span><span><span class="tag ren">Value</span> dev has the name, but no value for one theme</span><span><span class="tag ren">Confirm</span> a dev name may already mean this</span><span><span class="tag ren">Rule</span> a strength, not a colour</span></div>
+<div class="scroll"><table class="stack"><thead><tr><th>Variable</th><th>Used for</th><th>Light</th><th>Dark</th><th>Replaces in our code</th></tr></thead><tbody id="rec"></tbody></table></div>
+<p class="note">Already in dev, so NOT on this list: toolbar buttons (<code>--toolbar-button-*</code>, v3), segmented search chips (<code>--tag-segmented-*</code>, v3), conversation bubbles, dialog dim (<code>--modal-backdrop-dim</code>), widget header and border, ID pill (<code>--detail-pill-*</code>), status tags (<code>--detail-tag-*</code>), tooltip, dropdown, links. Those only need our code to switch to the dev name.</p>
+</div></section>
+
+<section class="band" id="opacity"><div class="wrap">
+<h2>Opacity colours → solid palette shades</h2>
+<p>A colour made by lowering a shade's opacity (zinc-300/75) is <b>off the palette</b>: it shows a different colour on every background. Theme Final had 96 of them, 91 in Dark. Zeni's decisions, 23 Dec 2026:</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Kind</th><th>How many</th><th>Decision</th></tr></thead><tbody>
+<tr><td><b>Coloured tiles</b> (status pills, tags, toasts, avatar tiles; "500 at 12%")</td><td>66</td><td><span class="tag keep">Keep</span> The one decided exception, in Light and Dark. No solid shade gives that tint.</td></tr>
+<tr><td><b>Effects</b> (shadows, the dim behind dialogs and drawers, AI glows)</td><td>40</td><td><span class="tag keep">Keep</span> See-through by nature; not colours you pick.</td></tr>
+<tr><td><b>Greys on grey</b> (text, lines, hover fills, outlines)</td><td>34</td><td><span class="tag ren">Replace</span> with the nearest solid shade. List below, <b>waiting for approval</b>. Nothing on screen changes yet.</td></tr>
+</tbody></table></div>
+<h3>⚠ Decide first: the three text levels</h3>
+<p>Grid values (<code>--detail-text</code>, zinc-300/75, looks #a1a1a5), labels (<code>--detail-text-muted</code>) and secondary text (<code>--detail-text-secondary</code>), both zinc-400/90, looks #90909a, all land nearest to <b>zinc-400</b>. Swapped blindly, values and labels become the same colour. Options:</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Option</th><th>Titles</th><th>Values</th><th>Labels / secondary</th><th>Effect</th></tr></thead><tbody>
+<tr><td><b>A</b></td><td>zinc-300</td><td>zinc-400</td><td>zinc-500</td><td>Values look the same as today; labels a step darker than today.</td></tr>
+<tr><td><b>B</b></td><td>zinc-200</td><td>zinc-300</td><td>zinc-400</td><td>Labels look the same as today; values a step brighter, titles brighter too.</td></tr>
+<tr><td><b>C</b></td><td>zinc-300</td><td>zinc-300</td><td>zinc-400</td><td>Values match titles; labels the same as today. Hierarchy comes from weight and size only.</td></tr>
+</tbody></table></div>
+<h3>The 34 greys, proposed solid shade</h3>
+<p class="note">"Looks like" is the real colour you see today, on the page and on a card. "Change" is how far the solid shade is from it on the worse of the two: invisible &lt; 2, slight &lt; 5, noticeable &lt; 10. ⚠ marks a line or fill whose nearest shade equals its background, so it would disappear; the next step is proposed instead.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Variable</th><th>Theme</th><th>Reads</th><th>Today</th><th>Looks like (page · card)</th><th>Proposed</th><th>Change</th></tr></thead><tbody id="greys"></tbody></table></div>
+<h3>Dark --primary → zinc-300 (decided)</h3>
+<p>Moves with it: <code>--primary</code>, <code>--detail-accent</code> (accent links such as SLA History and Suggest KB, current page number, selected chips), <code>--detail-pill-text</code> and the KB ID pills. <b>Stays zinc-200</b> because Zeni approved it separately: field value (16 Dec), tooltip text, left-menu selected icon and text.</p>
+</div></section>
+
+<section class="band alt" id="components"><div class="wrap">
+<h2>Component map: which variable each side reads</h2>
+<p>Dev column: what the live product's stylesheet actually reads for that component, most used first. Ours: what the prototype reads today. Action: what to do so both read the same name.</p>
+<div class="legend" style="margin-bottom:10px"><span><span class="tag keep">Same name</span> already shared</span><span><span class="tag ren">Rename</span> ours to dev's</span><span><span class="tag new">New token</span> dev has none, propose one</span></div>
+<div class="scroll"><table class="stack"><thead><tr><th>Component</th><th>Dev reads</th><th>Ours today</th><th>Action</th></tr></thead><tbody id="comp"></tbody></table></div>
+</div></section>
+
+<section class="band" id="clashes"><div class="wrap">
+<h2>Same name, different meaning</h2>
+<p>These must be fixed before any value file is shared. Dev uses Tailwind's numbering (50 = palest tint). We used 50 for a mid, solid colour.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Name</th><th>Dev light</th><th>Our Black Final light</th><th>Our reads</th><th>What breaks</th></tr></thead><tbody id="clash"></tbody></table></div>
+<h3>Dev already copied our old names, with old values</h3>
+<p>Dev defines <code>--detail-text</code>, <code>--detail-accent</code>, <code>--detail-pill-bg</code> and the <code>--detail-tag-*</code> set, but with our first Blue theme values (<code>#364658</code>, <code>#3d8bd0</code>, <code>#e8f4fd</code>). This is good news: those names are already agreed. Only their values need updating, from our Theme Final.</p>
+</div></section>
+
+<section class="band alt" id="values"><div class="wrap">
+<h2>Names we share, values that differ</h2>
+<p>All 52 dev names that our Black Final also defines. 33 differ in light, 34 in dark. Sorted by how often our code reads them.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Variable</th><th>Our reads</th><th>Dev light</th><th>Ours light</th><th>Dev dark</th><th>Ours dark</th></tr></thead><tbody id="vals"></tbody></table></div>
+</div></section>
+
+<section class="band" id="ours"><div class="wrap">
+<h2>Our own 931 names, by family</h2>
+<div class="scroll"><table class="stack"><thead><tr><th>Family</th><th>Names</th><th>Reads</th><th>Plan</th></tr></thead><tbody id="fam"></tbody></table></div>
+</div></section>
+
+<section class="band alt" id="dev-issues"><div class="wrap">
+<h2>Things to raise with dev</h2>
+<p>A one-file palette change only works if dev's own components read the right token. The stylesheet shows these gaps.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Issue</th><th>Evidence</th><th>Ask</th></tr></thead><tbody id="issues"></tbody></table></div>
+</div></section>
+
+<section class="band" id="pages"><div class="wrap">
+<h2>Page check: what is done and what is waiting</h2>
+<p><b>Done:</b> the whole dev stylesheet (3.3 MB) and our whole <code>src/</code> were scanned, and the 133 pages and 77 approved components in our Theme Final review were used as the list of what must match.</p>
+<p><b>Waiting:</b> a screen-by-screen check on the live product. The dev build needs a login, so no dev screen was opened. With a login, the run will open each page on both sides and compare the colour each component actually shows, not only the variable names. Those results will add one column per page to this report.</p>
+</div></section>
+
+<section class="band alt" id="method"><div class="wrap">
+<h2>How this was measured</h2>
+<p class="note">Dev source files: <code>variable 2.less</code> and <code>variable 3.less</code> (sent by Zeni, 21 Dec 2026), parsed with their section and group headings and dev's own comments. Proposed values use <code>scripts/theme-final/gen.cjs</code>'s mapping rule with the approved t12 accent tone. Theme Final values were read from the running prototype (Theme Final, Near-black dark, all approved tweaks), not from the CSS file. Dev live build: <code>index-BLRaW-w7.css</code> from 172.16.12.118, read on 21 Dec 2026. Every rule was parsed; variable definitions were taken from <code>:root</code> and <code>[data-theme=dark-theme]</code>; component use was found by Ant Design (<code>.ant-*</code>) and Kendo grid (<code>.k-grid</code>) class names. Ours: every <code>var(--…)</code> in <code>src/</code> counted; values from our Black Final dump (<code>scripts/theme-final/dump.json</code>). Counts are reads in source, not on-screen pixels.</p>
+</div></section>
+
+<script>
+{
+const DIFFS = [{"n":"--detail-text","uses":14430,"dl":"#364658","ol":"#1d2a3e","dd":"#cad3e2","od":"#cad3e2","sameL":false,"sameD":true},{"n":"--detail-text-muted","uses":8768,"dl":"#7b8fa5","ol":"#8fa0bd","dd":"#7b8fa5","od":"#7186a8","sameL":false,"sameD":false},{"n":"--detail-border","uses":6117,"dl":"#dfe5ed","ol":"#ecf1f9","dd":"#1e1e30","od":"#1d2a3e","sameL":false,"sameD":false},{"n":"--detail-accent","uses":5702,"dl":"#3d8bd0","ol":"#1d2b3e","dd":"#3d8bd0","od":"#ecf1f9","sameL":false,"sameD":false},{"n":"--page-background-color","uses":5101,"dl":"#fff","ol":"#fff","dd":"#07101f","od":"#07101f","sameL":true,"sameD":true},{"n":"--dropdown-hover-background","uses":4787,"dl":"#ecf1f9","ol":"#f6f9fc","dd":"#2b394f","od":"#172336","sameL":false,"sameD":false},{"n":"--detail-text-secondary","uses":3286,"dl":"#6b7280","ol":"#677fa2","dd":"#8e9fbc","od":"#8e9fbc","sameL":false,"sameD":true},{"n":"--detail-text-faint","uses":3248,"dl":"#9ca3af","ol":"#8fa0bd","dd":"#8e9fbc","od":"#8e9fbc","sameL":false,"sameD":true},{"n":"--detail-surface","uses":3025,"dl":"#f9fafb","ol":"#f6f9fc","dd":"#172336","od":"#1d2a3e","sameL":false,"sameD":false},{"n":"--detail-segment-active-bg","uses":2908,"dl":"#f1f5f9","ol":"#ecf1f9","dd":"#ffffff14","od":"#1d2a3e","sameL":false,"sameD":false},{"n":"--primary-button-text","uses":1831,"dl":"#fff","ol":"#fff","dd":"#07101f","od":"#0b1628","sameL":true,"sameD":false},{"n":"--default-button-border","uses":1700,"dl":"#e3e8f2","ol":"#e3e8f2","dd":"#fffc","od":"#172336","sameL":true,"sameD":false},{"n":"--dropdown-background","uses":1381,"dl":"#fff","ol":"#fff","dd":"#1d2a3e","od":"#111c2c","sameL":true,"sameD":false},{"n":"--detail-pill-bg","uses":1224,"dl":"#e8f4fd","ol":"#ecf1f9","dd":"#3d8bd033","od":"#1d2a3e","sameL":false,"sameD":false},{"n":"--primary-button-bg","uses":1175,"dl":"#07101f","ol":"#1d2b3e","dd":"#fff","od":"#ecf1f9","sameL":false,"sameD":false},{"n":"--default-button-text","uses":1029,"dl":"#1d2a3e","ol":"#516381","dd":"#cad3e2","od":"#8e9fbc","sameL":false,"sameD":false},{"n":"--page-link-color","uses":1023,"dl":"#006dfa","ol":"#2474ff","dd":"#008cff","od":"#337eff","sameL":false,"sameD":false},{"n":"--field-border-color","uses":881,"dl":"#e3e8f2","ol":"#e3e8f2","dd":"#2b394f","od":"#172336","sameL":true,"sameD":false},{"n":"--detail-border-soft","uses":868,"dl":"#f0f2f5","ol":"#ecf1f9","dd":"#1e1e30","od":"#1d2a3e","sameL":false,"sameD":false},{"n":"--detail-tag-danger-text","uses":812,"dl":"#c0392b","ol":"#ac1111","dd":"#f17a73","od":"#f58a8a","sameL":false,"sameD":false},{"n":"--page-text-color","uses":738,"dl":"#1d2a3e","ol":"#1d2a3e","dd":"#cad3e2","od":"#cad3e2","sameL":true,"sameD":true},{"n":"--green-50","uses":717,"dl":"#f0fdf4","ol":"#2ba66b","dd":"#f0fdf4","od":"#37c37f","sameL":false,"sameD":false},{"n":"--primary-button-hover-bg","uses":709,"dl":"#07101fb3","ol":"#243147","dd":"#ffffffb3","od":"#f7fafc","sameL":false,"sameD":false},{"n":"--orange-50","uses":656,"dl":"#fff7ed","ol":"#ff8629","dd":"#fff7ed","od":"#ff8629","sameL":false,"sameD":false},{"n":"--neutral-lighter","uses":543,"dl":"#e3e8f2","ol":"#e3e8f2","dd":"#1d2a3e","od":"#1d2a3e","sameL":true,"sameD":true},{"n":"--border-color-hover","uses":433,"dl":"#c3cddf","ol":"#cad3e2","dd":"#35455e","od":"#485975","sameL":false,"sameD":false},{"n":"--detail-tag-danger-bg","uses":361,"dl":"#fdecea","ol":"#fef6f6","dd":"#c0392b3d","od":"#310c0c","sameL":false,"sameD":false},{"n":"--detail-tag-warning-text","uses":309,"dl":"#b4690e","ol":"#994200","dd":"#e3a44a","od":"#ffb67a","sameL":false,"sameD":false},{"n":"--detail-tag-warning-bg","uses":268,"dl":"#fef6e7","ol":"#fcf6f3","dd":"#b4690e42","od":"#331600","sameL":false,"sameD":false},{"n":"--detail-tag-success-text","uses":233,"dl":"#0e8a63","ol":"#228756","dd":"#5ed6a8","od":"#79d8a8","sameL":false,"sameD":false},{"n":"--detail-tag-success-bg","uses":231,"dl":"#e8f7f1","ol":"#ebf9f2","dd":"#10b9813d","od":"#154742","sameL":false,"sameD":false},{"n":"--neutral-light","uses":225,"dl":"#6a7fa0","ol":"#6a7fa0","dd":"#8e9fbc","od":"#8e9fbc","sameL":true,"sameD":true},{"n":"--input-placeholder-color","uses":212,"dl":"#2b394f80","ol":"rgba(43, 57, 79, 0.5)","dd":"#cad3e280","od":"rgba(202, 211, 226, 0.5)","sameL":false,"sameD":false},{"n":"--tooltip-background-color","uses":191,"dl":"#172336","ol":"#1d2a3e","dd":"#2b394fe6","od":"#2b394f","sameL":false,"sameD":false},{"n":"--red-50","uses":169,"dl":"#fef2f2","ol":"#ec5b5b","dd":"#fef2f2","od":"#ec5b5b","sameL":false,"sameD":false},{"n":"--primary","uses":88,"dl":"#07101f","ol":"#1d2b3e","dd":"#e3e8f2","od":"#ecf1f9","sameL":false,"sameD":false},{"n":"--widget-border-color","uses":26,"dl":"#e3e8f2","ol":"#e3e8f2","dd":"#172336","od":"#172336","sameL":true,"sameD":true},{"n":"--blue-50","uses":23,"dl":"#eff6ff","ol":"#337eff","dd":"#eff6ff","od":"#337eff","sameL":false,"sameD":false},{"n":"--nav-panel-bg","uses":5,"dl":"#f6f9fc","ol":"#f6f9fc","dd":"#172336","od":"#0b1627","sameL":true,"sameD":false},{"n":"--tooltip-text-color","uses":4,"dl":"#fff","ol":"#fff","dd":"#cad3e2","od":"#cad3e2","sameL":true,"sameD":true},{"n":"--detail-pill-text","uses":3,"dl":"#3d8bd0","ol":"#1d2b3e","dd":"#3d8bd0","od":"#ecf1f9","sameL":false,"sameD":false},{"n":"--ai-summary-border","uses":3,"dl":"#dfe5ed","ol":"","dd":"#1d2a3e","od":"#1d2a3e","sameL":false,"sameD":true},{"n":"--indigo-50","uses":2,"dl":"#eef2ff","ol":"#7a83d1","dd":"#eef2ff","od":"#7a83d1","sameL":false,"sameD":false},{"n":"--secondary-red-light","uses":1,"dl":"#f17a73","ol":"#f17a73","dd":"#f17a73","od":"#f17a73","sameL":true,"sameD":true},{"n":"--primary-alt","uses":0,"dl":"#1d2a3e","ol":"#1d2a3e","dd":"#cad3e2","od":"#cad3e2","sameL":true,"sameD":true},{"n":"--border-color","uses":0,"dl":"#e3e8f2","ol":"#e3e8f2","dd":"#1d2a3e","od":"#1d2a3e","sameL":true,"sameD":true},{"n":"--neutral-lightest","uses":0,"dl":"#ecf1f9","ol":"#ecf1f9","dd":"#172336","od":"#172336","sameL":true,"sameD":true},{"n":"--neutral-regular","uses":0,"dl":"#7186a8","ol":"#7186a8","dd":"#6a7fa0","od":"#6a7fa0","sameL":true,"sameD":true},{"n":"--purple-50","uses":0,"dl":"#faf5ff","ol":"#bf80ff","dd":"#faf5ff","od":"#bf80ff","sameL":false,"sameD":false},{"n":"--neutral-darker","uses":0,"dl":"#172336","ol":"#172336","dd":"#172336","od":"#172336","sameL":true,"sameD":true},{"n":"--neutral-dark","uses":0,"dl":"#2b394f","ol":"#2b394f","dd":"#172336","od":"#172336","sameL":true,"sameD":true},{"n":"--secondary-text-color","uses":0,"dl":"#7b8fa5","ol":"#7b8fa5","dd":"#7b8fa5","od":"#7b8fa5","sameL":true,"sameD":true}];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const c = s => s ? s.split(' + ').map(x => `<code>${esc(x)}</code>`).join(' ') : '—';
+const T = {keep:'Same name', ren:'Rename', new:'New token'};
+const COMP = [
+ ['Page background','--page-background-color','--page-background-color (5,101)','keep','Same name; value differs only in Theme Final.'],
+ ['Main text','--page-text-color + --detail-text','--detail-text (14,430)','keep','Both exist in dev. Set --detail-text from Theme Final; dev light still #364658.'],
+ ['Secondary / faint text','--neutral-regular + --secondary-text-color + --detail-text-secondary','--detail-text-muted (8,768) + --detail-text-secondary + --detail-text-faint','keep','Agree one name per level with dev: secondary, muted, faint.'],
+ ['Lines and dividers','--border-color (712) + --neutral-lighter + --detail-border','--detail-border (6,117) + --detail-border-soft (868)','keep','Dev uses --border-color most. Make --detail-border = var(--border-color) in the file.'],
+ ['Left menu','--nav-panel-bg + --nav-hover-bg + --nav-text-color + --nav-selected-text-color','--nav-selected-bg + --nav-icon-* + --nav-pill-* + selector rules','ren','Use dev nav-* names; add --nav-selected-bg (dev has none).'],
+ ['Top bar','--page-background-color + --header-title-text-color + --user-dropdown-button-*','header[data-topbar] selector rules','ren','Read --header-title-text-color and --user-dropdown-button-*.'],
+ ['Grid header','--grid-header-bg + --grid-header-hover-bg + --grid-header-solid-bg','data-grid-head selector rules','ren','Read --grid-header-bg.'],
+ ['Grid rows','--grid-row-border-color + --table-active-row-bg','--grid-row-hover (17) + --grid-row-selected (10) + tr[data-row-on]','ren','Hover → new --grid-row-hover-bg; selected → --table-active-row-bg.'],
+ ['Pagination','--pagination-active-bg + --pagination-active-text + --pagination-select-*','[data-page-info] selector rules','ren','Read dev pagination-* names.'],
+ ['Primary button','--primary-button-bg + --primary-button-text + --primary-button-hover-bg','--primary-button-bg (1,175) + --primary-button-text (1,831)','keep','Same names. Our --on-fill (1,885) should become --primary-button-text.'],
+ ['Secondary button','--default-button-bg / -text / -border / -hover-*','--default-button-border (1,700) + --default-button-text (1,029)','keep','Same names; add the hover ones we skip.'],
+ ['Text field','--page-background-color + --border-color + --field-border-color + --input-text-color','--field-border-color (881) + --form-field-border + --field-value + --field-ring + --field-border-hover','new','Dev is mixed (24 reads of --border-color, 2 of --field-border-color). Agree --field-border-color, add --field-border-hover and --field-focus-ring.'],
+ ['Placeholder','--input-placeholder-color','--input-placeholder-color (212) + --field-placeholder','keep','Drop our --field-placeholder alias.'],
+ ['Dropdown field (trigger)','--dropdown-trigger-bg-color + --dropdown-trigger-*-text-color','RuleSelect [data-field] selector rules','ren','Read dev --dropdown-trigger-*.'],
+ ['Menu / popup','--dropdown-background + --dropdown-hover-bg + --dropdown-text + --dropdown-selected-text + --action-dropdown-*','--dropdown-background (1,381) + --dropdown-hover-background (4,787) + [data-popup] rules','keep','Same core names; move [data-popup] layer rules into these tokens.'],
+ ['Date picker','--vc-* (library defaults, no dark values) + --action-dropdown-hover-bg','[data-dp-*] selector rules','new','Dev picker has no dark tokens. Propose --datepicker-* set.'],
+ ['Checkbox','--checkbox-bg + --checkbox-checked-color + --checkbox-checked-border-color','--control-on + --control-on-ink (drawn in theme.css)','ren','Read dev checkbox-* names.'],
+ ['Radio','--radio-btn-box-border-color + --radio-btn-box-selected-bg','--control-on','ren','Read dev radio-* names.'],
+ ['Switch','--switch-bg + --switch-border + --color-success (undefined)','--switch-on (55) + --switch-bg / --switch-border (104)','new','Add --switch-on-bg in dev; their ON colour reads an undefined variable.'],
+ ['Tabs','--tabs-text-color + --primary (active) + --detail-border','--tab-active-color (188) + --tab-inactive-color (72)','ren','Use --tabs-text-color; add --tabs-active-color.'],
+ ['Status tag','--detail-tag-{danger,success,warning,info,neutral}-{bg,text} + --tag-neutral-ligher-*','--detail-tag-* + --tf-tile-* / --tf-ink-* + --status-open','keep','Same base set; add per-status tokens (--status-open-bg …) to dev.'],
+ ['Severity / priority','--severity-{critical,major,warning,clear,…} + -lighter + -dot-box','--sev-* + --lvl-1..4 + --flag-* + PRIO_BOX hex','ren','Map ours onto dev --severity-* family; priority flags read it too.'],
+ ['ID pill','--detail-pill-bg + --detail-pill-text','--detail-pill-bg (1,224) + --id-pill-text (16)','keep','Drop --id-pill-text; use --detail-pill-text.'],
+ ['Link','--page-link-color + --text-color-common-link','--page-link-color (1,023)','keep','Same.'],
+ ['Focus ring','--focus-color (dark only)','--focus-color (1,115)','new','Dev has no light value. Add one.'],
+ ['Tooltip','--tooltip-background-color + --tooltip-text-color + --tooltip-box-shadow','--tooltip-background-color (191) + --tooltip-text-color','keep','Same. Dev also reads undefined --Color-Variable-Custom-ToolTip-BG 53 times.'],
+ ['Dialog','--page-background-color + --modal-backdrop-dim (v3)','scrim selector rules + --tf-veil','ren','Read --modal-backdrop-dim (added in variable 3).'],
+ ['Listing toolbar buttons','--toolbar-button-bg / -border / -text / -hover-* / -active-* (v3, not live yet)','[data-grid-toolbar] selector rules','ren','Read dev toolbar-button-* once shipped.'],
+ ['Segmented switch (pill tabs)','--tag-segmented-* (v3, search filter chips only)','--switch-active-* / --switch-text (104 each)','new','Dev set is for search chips. Add --segmented-* for pill tabs (see New variables).'],
+ ['Side panel / drawer','--drawer-background-color','[data-drawer] rules + --tf-ddim','ren','Read --drawer-background-color; add --drawer-backdrop-dim.'],
+ ['Toast','--toast-background-color + --mesasge-success / --mesasge-error','sonner [data-type] selector rules','ren','Read dev toast tokens (note dev spelling "mesasge").'],
+ ['Widget / KPI card','--widget-background + --widget-header-bg + --widget-border-color + --common-widget-bg','--widget-border-color (26) + [data-kpi] + .dc-WidgetCard rules','ren','Read dev widget-* names for KPI and dashboard cards.'],
+ ['Accordion / panel card','--detail-surface + --accordion-bg-hover + --widget-background','[data-props-panel] selector rules','ren','Read --detail-surface and --accordion-bg-hover.'],
+ ['Conversation bubble','--conversation-bubble-public-bg + --conversation-bubble-internal-bg + --conversation-internal-badge-* (v3)','--conv-bubble-bg (98)','ren','Rename to the dev names (public reply vs internal note).'],
+ ['Avatars','none','--avatar-technician-bg (178) + --avatar-requester-bg (112)','new','Propose both to dev.'],
+ ['Charts','--chart-{colour name} (19 named colours)','--viz-series-1..10 + --chart-1..10','new','Dev names colours, not series. Propose --chart-series-1..10 that point at their named colours.'],
+ ['AI surfaces','--ai-gradient-start / -mid / -end + --ai-color-primary','--ai-summary-bg + [data-ai-card] rules','ren','Read dev --ai-* names.'],
+ ['Scrollbar','--scrollbar-thumb-bg + --scrollbar-track-bg','fixed #CBD5E1 in theme.css','ren','Read dev scrollbar-* names.'],
+];
+document.getElementById('comp').innerHTML = COMP.map(([n,d,o,a,t]) => `<tr><td><b>${esc(n)}</b></td><td>${c(d)}</td><td>${c(o)}</td><td><span class="tag ${a}">${T[a]}</span><br>${esc(t)}</td></tr>`).join('');
+
+const sw = v => /^#|^rgb/.test(String(v)) ? `<span class="sw" style="background:${esc(v)}"></span>` : '';
+const CL = [
+ ['--green-50','#f0fdf4','#2ba66b','717','Success dots and lines turn almost white'],
+ ['--orange-50','#fff7ed','#ff8629','656','Warning dots, requester avatar fills turn almost white'],
+ ['--red-50','#fef2f2','#ec5b5b','169','Danger dots turn almost white'],
+ ['--blue-50','#eff6ff','#337eff','23','Chart and info colours turn almost white'],
+ ['--purple-50','#faf5ff','#bf80ff','0 (defined, unused)','AI purple disappears'],
+ ['--indigo-50','#eef2ff','#7a83d1','2','Chart series disappears'],
+];
+document.getElementById('clash').innerHTML = CL.map(([n,d,o,u,w]) => `<tr><td><code>${n}</code></td><td>${sw(d)}${d}</td><td>${sw(o)}${o}</td><td>${u}</td><td class="bad">${esc(w)}</td></tr>`).join('');
+
+const cell = (v, same) => `<span class="${same ? 'ok' : ''}">${sw(v)}${esc(v)}</span>`;
+document.getElementById('vals').innerHTML = DIFFS.map(d => `<tr><td><code>${esc(d.n)}</code></td><td>${d.uses.toLocaleString()}</td><td>${cell(d.dl, d.sameL)}</td><td>${cell(d.ol, d.sameL)}</td><td>${cell(d.dd, d.sameD)}</td><td>${cell(d.od, d.sameD)}</td></tr>`).join('');
+
+const FAM = [
+ ['Accent ramps in our numbering (--red-60, --green-50, --pal-*, --dual-*)',197,'5,753','Rename to dev-style ramps or to role tokens (status, severity). Clashes first.'],
+ ['Component names we invented (--on-fill, --tab-*, --switch-*, --field-*, --avatar-*, --lvl-*)',149,'4,553','Map each to a dev name; the rest go on the new-token list.'],
+ ['Dashboard module internal (.dash-root: --text, --muted, --border, --ink …)',99,'4,349','Keep inside the dashboard, but set each from a dev name in one block.'],
+ ['Theme Final primitives (--tw-zinc-800 …)',179,'2,751','Stay in our generator only. Components must never read them directly.'],
+ ['Theme Final semantic and chart (--sem-*, --viz-*)',42,'267','Become the values of dev names; the --viz set goes to dev as --chart-series-*.'],
+ ['Other one-off names',265,'1,653','Review one by one; most are layout or local, a few are colours.'],
+];
+document.getElementById('fam').innerHTML = FAM.map(([f,n,r,p]) => `<tr><td>${esc(f)}</td><td>${n}</td><td>${r}</td><td>${esc(p)}</td></tr>`).join('');
+
+const ISS = [
+ ['Variables read but never defined','74 names, e.g. --Color-Variable-Custom-ToolTip-BG (53 reads), --primary-contrast-text (29), --color-success, --error-color','Define them, or point the components at an existing token.'],
+ ['Same component, different tokens','Text fields read --border-color 24 times and --field-border-color twice; input backgrounds read --page-background-color and --neutral-lightest','One token per role, written in the component sheet.'],
+ ['Two dark layers','[data-theme=dark-theme] (526 tokens) and [data-theme=dark] (95 tokens: --bg-body, --bg-surface, --text-primary …)','Confirm which one is live; the file we hand over targets only that.'],
+ ['No light focus colour','--focus-color has a dark value (#204ca2) only','Add a light value.'],
+ ['Date picker not themed','--vc-* tokens are library defaults with no dark values','Give the picker real tokens.'],
+ ['Raw colours left in dev rules','About 520 fixed codes outside the token blocks (70 in app components, 116 in Ant/Kendo overrides, 333 global)','Small list; worth replacing so nothing escapes a palette change.'],
+];
+document.getElementById('issues').innerHTML = ISS.map(([a,b,c2]) => `<tr><td><b>${esc(a)}</b></td><td>${esc(b)}</td><td>${esc(c2)}</td></tr>`).join('');
+const QS = [
+ ['Is variable 3.less the latest dev file, and where do the 102 live-only tokens come from?','Zeni may get the full styles folder later. Until then: where we have an approved Theme Final value, we use it; where we don\'t, the token is written as an EMPTY token, ready to take the new theme\'s colour later.','Pending (folder from dev)'],
+ ['Login to 172.16.12.118 for the screen-by-screen check','Yes. Zeni will arrange it.','Pending (login)'],
+ ['Vulnerability and patch severity: reuse dev\'s --severity-* names?','Zeni: reuse ONLY if dev uses those colours for the Patch Severity column and the BOM Criticality column. Checked dev\'s code: Patch severity uses fixed codes in JavaScript (Critical #ff3636, Important #ef7422, Moderate #bc9b84, Low #14212D, Unspecified #242527), not --severity-*; CVE severity options carry no colour; this dev build has no BOM module. So severity gets its OWN new tokens.','Done'],
+ ['Does dev\'s --table-active-row-bg mean "selected row"?','Zeni will ask dev.','Pending (dev)'],
+ ['Which dark block is live: [data-theme=dark-theme] or [data-theme=dark]?','Maybe both. Zeni will ask dev and confirm.','Pending (dev)'],
+ ['Review the 519 proposed values batch by batch?','Yes, by dev\'s own groups, most used first.','Done'],
+ ['Naming for new variables in dev\'s style (component, part, state)?','Yes.','Done'],
+ ['Who owns the token list: Storybook or variable.less?','Storybook is the source. variable.less follows it; a script checks they match.','Done'],
+ ['Dark --primary: zinc-200 (today) or zinc-300 (the main button approved on 15 Dec)?','Zeni, 23 Dec: zinc-300. --primary and what is built on it move; separately approved zinc-200 items (field value, tooltip text, left-menu selected) stay.','Done'],
+];
+document.getElementById('qs').innerHTML = QS.map(([a,b,c2]) => `<tr><td><b>${esc(a)}</b></td><td>${esc(b)}</td><td><span class="tag ${c2 === 'Done' ? 'keep' : 'ren'}">${esc(c2)}</span></td></tr>`).join('');
+const v = (val, tag) => val ? `${sw(val)}<code>${esc(val)}</code>${tag ? `<span class="sub">${esc(tag)}</span>` : ''}` : '—';
+fetch('greys.json').then(r => r.json()).then(G => {
+  const CH = { invisible: 'ok', slight: 'ok', noticeable: 'mid', 'clear change': 'bad' };
+  document.getElementById('greys').innerHTML = G.map(g => `<tr><td><code>${esc(g.k)}</code>${g.note ? `<span class="sub">⚠ ${esc(g.note)}</span>` : ''}</td><td>${g.th === 'dark' ? 'Dark' : 'Light'}</td><td>${g.uses ? g.uses.toLocaleString() : '—'}</td><td><code>${esc(g.now)}</code> <span class="mid sub">off-palette</span></td>
+    <td>${sw(g.seenPage)}<code>${esc(g.seenPage)}</code>${g.seenCard ? ' · ' + sw(g.seenCard) + '<code>' + esc(g.seenCard) + '</code>' : ''}</td><td>${sw(g.solidHex)}<code>${esc(g.solidHex)}</code><span class="sub">${esc(g.solid)}</span></td><td><span class="${CH[g.change] || ''}">${esc(g.change)}</span></td></tr>`).join('');
+});
+fetch('data.json').then(r => r.json()).then(D => {
+  const KT = { gap: ['new','New'], value: ['ren','Value'], confirm: ['ren','Confirm'], rule: ['ren','Rule'] };
+  let last = '';
+  document.getElementById('rec').innerHTML = D.rec.map(r => { const head = r.group !== last ? `<tr><td colspan="5" style="background:var(--soft)"><b>${esc(r.group)}</b></td></tr>` : ''; last = r.group;
+    const kt = KT[r.kind] || KT.gap;
+    const cellv = (x, N) => String(x||'').split(' / ').map((p, i) => { p = p.trim(); return p === '—' || !p ? '—' : v(p, (N || [])[i] || ''); }).join(' ');
+    return head + `<tr><td><code>${esc(r.name)}</code> <span class="tag ${kt[0]}">${kt[1]}</span></td><td>${esc(r.purpose)}</td><td>${cellv(r.l, r.lN)}</td><td>${cellv(r.d, r.dN)}</td><td><code>${esc(r.replaces)}</code></td></tr>`; }).join('');
+  const cat = D.cat; const groups = [...new Set(cat.map(r => r.sec + (r.grp ? ' › ' + r.grp : '')))];
+  const fg = document.getElementById('fg'); fg.innerHTML += groups.map(g => `<option>${esc(g)}</option>`).join('');
+  const st = r => !r.colour ? 'noncolour' : r.tfl || r.tfd ? 'set' : r.pl || r.pd ? 'prop' : 'manual';
+  const LIMIT = 250;
+  const draw = () => {
+    const q = document.getElementById('q').value.trim().toLowerCase(), g = fg.value, f = document.getElementById('fs').value;
+    const rows = cat.filter(r => (!q || (r.n + ' ' + r.sec + ' ' + r.grp + ' ' + r.c).toLowerCase().includes(q)) && (!g || (r.sec + (r.grp ? ' › ' + r.grp : '')) === g)
+      && (!f || (f === 'used' ? r.uses > 0 : f === 'notlive' ? r.src.startsWith('v3 only') : f === 'liveonly' ? r.src.startsWith('live only') : st(r) === f)));
+    document.getElementById('cnt').textContent = rows.length + ' of ' + cat.length + ' tokens';
+    const eq = (val, same, nm) => same ? `<span class="ok">${v(val, nm)}</span>` : v(val, nm);
+    let prevC = ''; document.querySelector('#cat tbody').innerHTML = rows.slice(0, LIMIT).map(r => { const showC = r.c && r.c !== prevC; prevC = r.c; return `<tr><td><code>${esc(r.n)}</code>${showC ? `<span class="sub">${esc(r.c.slice(0,160))}</span>` : ''}${r.src !== 'v3 + live' ? `<span class="sub">${esc(r.src)}</span>` : ''}</td><td>${esc(r.grp || r.sec)}</td><td>${v(r.dl)}</td><td>${v(r.dd)}</td>
+      <td>${r.tfl ? eq(r.tfl, r.eqL, r.tflN) : r.pl ? v(r.plh, 'proposed · ' + r.pl) : (r.colour ? '<span class="mid">hand-made</span>' : '—')}</td>
+      <td>${r.tfd ? eq(r.tfd, r.eqD, r.tfdN) : r.pd ? v(r.pdh, 'proposed · ' + r.pd) : (r.colour ? '<span class="mid">hand-made</span>' : '—')}</td><td>${r.uses ? r.uses.toLocaleString() : '—'}</td></tr>`; }).join('');
+    document.getElementById('more').textContent = rows.length > LIMIT ? 'Showing the first ' + LIMIT + '. Search or pick a group to see the rest.' : '';
+  };
+  ['q','fg','fs'].forEach(id => document.getElementById(id).addEventListener('input', draw)); draw();
+  addEventListener('claude:export', e => e.detail.setRows('#cat', cat.map(r => ({ Token: r.n, Group: r.sec + (r.grp ? ' › ' + r.grp : ''), Source: r.src, 'Dev comment': r.c, 'Dev light': r.dl, 'Dev dark': r.dd, 'Theme Final light': r.tfl ? r.tfl + ' ' + (r.tflN || '') : '', 'Theme Final dark': r.tfd ? r.tfd + ' ' + (r.tfdN || '') : '', 'Proposed light': r.pl ? r.pl + ' ' + r.plh : '', 'Proposed dark': r.pd ? r.pd + ' ' + r.pdh : '', 'Our reads': r.uses }))));
+}).catch(() => { document.getElementById('cnt').textContent = 'Could not load the token data.'; });
+}
+</script>
+</body>
+</html>

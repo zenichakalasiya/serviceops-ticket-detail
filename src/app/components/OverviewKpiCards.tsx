@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { ChevronRight } from 'lucide-react';
+import { OvCard, OvLink, OV_INNER } from './OverviewWidget';
 import type { LucideIcon } from 'lucide-react';
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, ResponsiveContainer, LabelList, Cell } from 'recharts';
 
@@ -10,32 +10,25 @@ import { BarChart, Bar, XAxis, YAxis, CartesianGrid, ResponsiveContainer, LabelL
 
 export interface KpiSegment { label: string; value: number; color: string }
 
-function CardShell({ label, icon: Icon, color, onClick, children }: {
+function CardShell({ label, icon, color, onClick, children }: {
   label: string;
   icon: LucideIcon;
   color: string;
   onClick?: () => void;
   children: ReactNode;
 }) {
+  /* Dashboard widget look (Zeni, 26 Dec 2026): filled header band, bare icon, View more on the right. */
   return (
-    <div className="flex h-full flex-col rounded-lg border border-[color:var(--widget-border-color,#E5E7EB)] bg-[color:var(--page-background-color,#fff)] p-4">
-      <div className="flex items-center gap-2">
-        <span className="flex size-7 flex-shrink-0 items-center justify-center rounded" style={{ backgroundColor: `color-mix(in srgb, ${color} 10%, transparent)`, color }}>
-          <Icon size={15} />
-        </span>
-        <span className="text-[13px] text-[color:var(--detail-text-secondary,#64748B)]">{label}</span>
-        {onClick && (
-          <button onClick={onClick} className="ml-auto flex flex-shrink-0 items-center gap-1 text-[13px] font-medium text-[color:var(--page-link-color,#3D8BD0)] hover:underline">
-            View more<ChevronRight size={14} />
-          </button>
-        )}
-      </div>
-      {children}
-    </div>
+    <OvCard title={label} icon={icon} color={color} className="h-full" right={onClick ? <OvLink onClick={onClick} /> : undefined}>
+      <div data-tf-chart="" className="flex flex-1 flex-col">{children}</div>
+    </OvCard>
   );
 }
 
 /** Horizontal bar list — a bold total headline, then one proportional track bar per status. */
+/* Progress bars (Zeni, 20 Dec 2026): green / yellow / red bar segments read --bar-good / --bar-warn / --bar-bad (set only in Theme Final Dark, chosen in Review); elsewhere the colour is unchanged. */
+export const barTone = (c: string) => /--lvl-[1-4]/.test(c) ? `var(--bar-l${/--lvl-([1-4])/.exec(c)![1]}, ${c})` : /--status-progress/.test(c) ? `var(--bar-info, ${c})` : /--green-/.test(c) ? `var(--bar-good, ${c})` : /--yellow-|--orange-/.test(c) ? `var(--bar-warn, ${c})` : /--red-/.test(c) ? `var(--bar-bad, ${c})` : /#94A3B8/i.test(c) ? `var(--bar-none, ${c})` : c;
+
 export function BarListKpiCard({ label, icon, color, total, segments, onClick, totalLabel = 'Total' }: {
   label: string;
   icon: LucideIcon;
@@ -45,23 +38,25 @@ export function BarListKpiCard({ label, icon, color, total, segments, onClick, t
   onClick?: () => void;
   totalLabel?: string;
 }) {
-  const segs = segments.filter((s) => s.value > 0);
+  /* Every status keeps its row, a 0 included: with only the non-zero rows a card holding one
+     value showed a single bar floating mid-card (Zeni, 27 Dec 2026). Rows start at the top. */
+  const segs = segments;
   return (
     <CardShell label={label} icon={icon} color={color} onClick={onClick}>
-      <div className="mt-2.5 flex items-baseline gap-1.5">
+      <div className="flex items-baseline gap-1.5">
         <span className="text-[22px] font-semibold leading-none tabular-nums text-[color:var(--detail-text,#364658)]">{total}</span>
         <span className="text-[11px] text-[color:var(--detail-text-muted,#7B8FA5)]">{totalLabel}</span>
       </div>
       {/* One grid for all rows, so every track starts and ends at the same x whatever the label length. */}
-      <div className="mt-3 grid flex-1 grid-cols-[auto_auto_minmax(0,1fr)_auto] content-center items-center gap-x-2 gap-y-2.5">
+      <div className="mt-4 grid grid-cols-[auto_auto_minmax(0,1fr)_auto] content-start items-center gap-x-2 gap-y-3">
         {segs.map((s) => (
           <div key={s.label} className="contents">
-            <span className="size-2 rounded-full flex-shrink-0" style={{ backgroundColor: s.color }} />
+            <span className="size-2 rounded-full flex-shrink-0" style={{ backgroundColor: barTone(s.color) }} />
             <span className="min-w-[68px] truncate text-[12px] text-[color:var(--detail-text-secondary,#64748B)]">{s.label}</span>
             <div className="h-2 min-w-0 flex-1 overflow-hidden rounded-full bg-[color:var(--detail-segment-active-bg,#F1F5F9)]">
-              <div className="h-full rounded-full" style={{ width: `${(s.value / Math.max(total, 1)) * 100}%`, backgroundColor: s.color }} />
+              <div className="h-full rounded-full" style={{ width: `${(s.value / Math.max(total, 1)) * 100}%`, backgroundColor: barTone(s.color) }} />
             </div>
-            <span className="w-9 flex-shrink-0 text-right text-[13px] font-semibold tabular-nums text-[color:var(--detail-text,#364658)]">{s.value}</span>
+            <span className={`w-9 flex-shrink-0 text-right text-[13px] font-semibold tabular-nums ${s.value ? 'text-[color:var(--detail-text,#364658)]' : 'text-[color:var(--detail-text-faint,#94A3B8)]'}`}>{s.value}</span>
           </div>
         ))}
       </div>
@@ -86,7 +81,7 @@ export function ColumnKpiCard({ label, icon, color, total, segments, onClick, he
   return (
     <CardShell label={label} icon={icon} color={color} onClick={onClick}>
       {total !== undefined && (
-        <div className="mt-2.5 flex items-baseline gap-1.5">
+        <div className="flex items-baseline gap-1.5">
           <span className="text-[22px] font-semibold leading-none tabular-nums text-[color:var(--detail-text,#364658)]">{total}</span>
           <span className="text-[11px] text-[color:var(--detail-text-muted,#7B8FA5)]">{totalLabel}</span>
         </div>
@@ -94,13 +89,13 @@ export function ColumnKpiCard({ label, icon, color, total, segments, onClick, he
       <div className="mt-1 flex-1" style={{ minHeight: height }}>
         <ResponsiveContainer width="100%" height={height}>
           <BarChart data={data} margin={{ top: 14, right: 4, bottom: 0, left: -26 }} barCategoryGap="30%">
-            <CartesianGrid vertical={false} stroke="var(--dual-indigo-20-90,#F0F2F5)" />
+            <CartesianGrid vertical={false} stroke="var(--tf-grid-line,var(--dual-indigo-20-90,#F0F2F5))" />
             <YAxis allowDecimals={false} tick={{ fontSize: 10, fill: '#9CA3AF' }} axisLine={false} tickLine={false} />
-            <XAxis dataKey="name" interval={0} tick={{ fontSize: 10, fill: '#7B8FA5' }} axisLine={{ stroke: '#EEF1F4' }} tickLine={false} />
+            <XAxis dataKey="name" interval={0} tick={{ fontSize: 10, fill: '#7B8FA5' }} axisLine={{ stroke: 'var(--tf-grid-line,#EEF1F4)' }} tickLine={false} />
             <Bar dataKey="value" radius={[4, 4, 0, 0]} maxBarSize={32} isAnimationActive={false}>
               <LabelList dataKey="value" position="top" style={{ fontSize: 11, fontWeight: 600, fill: 'var(--detail-text,#364658)' }} />
               {data.map((d) => (
-                <Cell key={d.name} fill={d.color} />
+                <Cell key={d.name} fill={barTone(d.color)} />
               ))}
             </Bar>
           </BarChart>
@@ -129,16 +124,16 @@ export function CountPreviewKpiCard({ label, icon, color, total, unit, items, on
   const rest = items.length - preview.length;
   return (
     <CardShell label={label} icon={icon} color={color} onClick={onClick}>
-      <div className="mt-3 flex flex-1 items-center gap-4">
+      <div className="flex flex-1 items-center gap-4">
         {/* Big total */}
-        <div className="flex w-[104px] flex-shrink-0 flex-col items-center justify-center self-stretch rounded-lg py-3" style={{ backgroundColor: `color-mix(in srgb, ${color} 5%, transparent)` }}>
+        <div className={`flex w-[104px] flex-shrink-0 flex-col items-center justify-center self-stretch py-3 ${OV_INNER}`}>
           <span className="text-[34px] font-bold leading-none tabular-nums" style={{ color }}>{total}</span>
           <span className="mt-1.5 max-w-[92px] text-center text-[10.5px] leading-snug text-[color:var(--detail-text-muted,#7B8FA5)]">{unit}</span>
         </div>
         {/* The actual records */}
         <div className="flex min-w-0 flex-1 flex-col justify-center gap-1.5">
           {preview.map((it) => (
-            <div key={it.title} className="flex min-w-0 items-baseline gap-2 rounded bg-[color:var(--detail-surface,#F8FAFC)] px-2.5 py-1.5">
+            <div key={it.title} className={`flex min-w-0 items-baseline gap-2 px-2.5 py-1.5 ${OV_INNER}`}>
               <span className="size-1.5 flex-shrink-0 self-center rounded-full" style={{ backgroundColor: color }} />
               <span className="truncate text-[12px] font-medium text-[color:var(--detail-text,#364658)]" title={it.title}>{it.title}</span>
               {it.sub && <span className="ml-auto flex-shrink-0 text-[11px] text-[color:var(--detail-text-faint,#94A3B8)]">{it.sub}</span>}

@@ -102,7 +102,7 @@ function NotesTab() {
             </div>
             <div className="mb-0.5 pr-12 text-[13px] font-semibold text-[color:var(--detail-text,#364658)]">{n.name}</div>
             <p className="whitespace-pre-wrap break-words text-[13px] leading-relaxed text-[color:var(--detail-text,#364658)]">{n.text}</p>
-            <div className="absolute right-2 top-2 hidden items-center gap-0.5 rounded bg-[color:var(--detail-tag-warning-bg,#FFFBEB)] group-hover:flex">
+            <div data-note-actions="" className="absolute right-2 top-2 hidden items-center gap-0.5 rounded bg-[color:var(--detail-tag-warning-bg,#FFFBEB)] group-hover:flex">
               <button type="button" onClick={() => setForm({ id: n.id, name: n.name, text: n.text })} title="Edit" className="flex size-6 items-center justify-center rounded text-[color:var(--detail-text-muted,#7B8FA5)] transition-colors hover:bg-[color:var(--detail-tag-warning-bg,#FBEFC8)] hover:text-[color:var(--detail-accent,#3D8BD0)]"><Edit size={13} /></button>
               <button type="button" onClick={() => setNotes((prev) => prev.filter((x) => x.id !== n.id))} title="Delete" className="flex size-6 items-center justify-center rounded text-[color:var(--detail-text-muted,#7B8FA5)] transition-colors hover:bg-[color:var(--detail-tag-danger-bg,#FDECEC)] hover:text-[color:var(--detail-tag-danger-text,#DC2626)]"><Trash2 size={13} /></button>
             </div>
@@ -362,7 +362,7 @@ export function ComplianceEndpointDrawer({
             </div>
           </div>
 
-          <aside className="flex w-[380px] flex-shrink-0 flex-col border-l border-[color:var(--detail-border,#e5e7eb)] bg-[color:var(--page-background-color,#fff)]">
+          <aside data-props-panel="" className="flex w-[380px] flex-shrink-0 flex-col border-l border-[color:var(--detail-border,#e5e7eb)] bg-[color:var(--page-background-color,#fff)]">
             <div className="flex-shrink-0 border-b border-[color:var(--detail-border,#e5e7eb)] px-4 py-3 text-[16px] font-semibold text-[color:var(--detail-text,#364658)]">Endpoint Properties</div>
             <div className="min-h-0 flex-1 overflow-y-auto p-4">
               <div className="overflow-hidden rounded-lg border border-[color:var(--detail-border,#e5e7eb)]">

@@ -238,7 +238,7 @@ export function InlineReplyEditor({
 
             {/* Old Conversation Text */}
             {isQuotedContentExpanded && (
-              <div className="bg-[rgba(223,229,237,0.20)] rounded-lg p-3 mb-4">
+              <div className="bg-[color:var(--conv-bubble-bg,rgba(223,229,237,0.20))] rounded-lg p-3 mb-4">
                 <div className="mb-2 flex items-center justify-between">
                   <div>
                     <div className="text-xs text-[color:var(--detail-text-muted,#7B8FA5)]">

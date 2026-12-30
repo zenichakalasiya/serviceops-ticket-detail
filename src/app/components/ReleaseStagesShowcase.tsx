@@ -39,7 +39,7 @@ const STAGES: Stage[] = [
   { key: 'review', label: 'In Review', icon: (s) => <ScanSearch style={{ width: s, height: s }} />, date: 'Thu, Mar 06, 2025 04:45 PM',
     options: [{ label: 'In Progress', color: 'var(--yellow-60,#F59E0B)' }, { label: 'Passed', color: 'var(--green-60,#22A06B)' }, { label: 'Failed', color: 'var(--red-50,#E5484D)' }], completedLabel: 'Passed' },
   { key: 'closed', label: 'Closed', icon: (s) => <CheckCheck style={{ width: s, height: s }} />, date: 'Fri, Mar 07, 2025 01:20 PM',
-    options: [{ label: 'Closed', color: '#6B7280' }, { label: 'Cancelled', color: 'var(--red-50,#E5484D)' }], completedLabel: 'Closed' },
+    options: [{ label: 'Closed', color: 'var(--pal-neutral-80,#6B7280)' }, { label: 'Cancelled', color: 'var(--red-50,#E5484D)' }], completedLabel: 'Closed' },
 ];
 
 function resolveStatus(status?: string): { index: number; sub: string } {

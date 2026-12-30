@@ -152,7 +152,7 @@ export function ColumnFilterSearch<T>({ rows, fields, query, onQuery, conditions
       </div>
 
       {step && pos && createPortal(
-        <div ref={menuRef} style={{ left: pos.left, top: pos.top }} className="fixed z-[10070] w-[300px] rounded-lg border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] py-1 shadow-lg">
+        <div ref={menuRef} style={{ left: pos.left, top: pos.top }} data-popup="" className="fixed z-[10070] w-[300px] rounded-lg border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] py-1 shadow-lg">
           {!step.field && (
             <>
               <div className={head}>Filter by field</div>

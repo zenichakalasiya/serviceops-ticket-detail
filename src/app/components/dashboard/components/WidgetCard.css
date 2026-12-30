@@ -64,7 +64,7 @@
   :scope.tt.df-tt { position: fixed; z-index: 200; width: 260px; display: flex; flex-direction: column; gap: 4px; }
   .dft-name, :scope:is(.dft-name) { color: #fff; font-weight: 600; }
   .dft-stamps, :scope:is(.dft-stamps) { color: rgba(255,255,255,.9); font-variant-numeric: tabular-nums; }
-  .dft-from, :scope:is(.dft-from) { color: #b9bcd6; font-size: 11px; }
+  .dft-from, :scope:is(.dft-from) { color: var(--dual-indigo-60-30,#b9bcd6); font-size: 11px; }
 
   @media (prefers-reduced-motion: reduce) {
     .right, .lrev, :scope:is(.right), :scope:is(.lrev) { transition: none; }

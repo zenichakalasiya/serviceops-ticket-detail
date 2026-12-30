@@ -68,9 +68,9 @@ export function PatchAiSentiment() {
   };
 
   return (
-    <div className="relative mb-6 rounded-lg border border-[color:var(--detail-border,#DFE5ED)]">
+    <div data-ai-card="" className="relative mb-6 rounded-lg border border-[color:var(--detail-border,#DFE5ED)]">
       {/* Same 3% gradient layer as the Request page's AI Summary */}
-      <div className="pointer-events-none absolute inset-0 rounded-lg" style={{ opacity: 0.03, background: 'linear-gradient(90deg, var(--pal-blue-30,#4CB1FE) 0%, var(--pal-purple-70,#731EFB) 24.52%, var(--pal-purple-70,#F911E3) 100%)' }} />
+      <div data-ai-glow="" className="pointer-events-none absolute inset-0 rounded-lg" style={{ opacity: 0.03, background: 'linear-gradient(90deg, var(--pal-blue-30,#4CB1FE) 0%, var(--pal-purple-70,#731EFB) 24.52%, var(--pal-purple-70,#F911E3) 100%)' }} />
       <div className="relative flex w-full items-center justify-between px-6 py-3">
         <div className="flex cursor-pointer items-center gap-2" onClick={() => setOpen((v) => !v)}>
           <svg width="18" height="18" viewBox="0 0 20 20" style={{ flexShrink: 0 }}>
@@ -114,7 +114,7 @@ export function PatchAiSentiment() {
             <ExternalLink size={11} className="shrink-0" />
           </a>
 
-          <div className="relative overflow-hidden rounded-lg border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)]">
+          <div data-sentiment-issues="" className="relative overflow-hidden rounded-lg border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)]">
             <div
               ref={boxRef}
               className={all ? 'scrollbar-hide overflow-y-auto' : ''}

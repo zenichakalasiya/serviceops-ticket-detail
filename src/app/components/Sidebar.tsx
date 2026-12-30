@@ -1,3 +1,5 @@
+import { useRef } from 'react';
+import { AiSparkle } from './AiSparkle';
 import {
   IconDashboard,
   IconRequest,
@@ -19,6 +21,7 @@ import {
 } from './SidebarIcons';
 import { Shapes, ShieldCheck, LayoutTemplate, Cpu, AppWindow, Boxes, Recycle, KeyRound, Gauge, FileText, ShoppingCart, Rocket, Monitor, ClipboardCheck, Settings, LayoutDashboard, ListChecks, ScrollText, ShieldOff, ShieldAlert, Sparkles, Layers } from 'lucide-react';
 import { Tooltip, TooltipTrigger, TooltipContent } from './ui/tooltip';
+import { useAiPlacement, useAiRailDock } from './iris/aiPlacementUi';
 
 // Asset sub-modules surfaced in the hover flyout (grouped with dividers).
 const ASSET_GROUPS: { icon: React.ReactNode; label: string }[][] = [
@@ -396,8 +399,26 @@ interface SidebarProps {
 }
 
 export function Sidebar({ activePage, onNavigate }: SidebarProps) {
+  const railMoved = useRef(false);
+  const aiPlace = useAiPlacement();
+  const railDock = useAiRailDock() && aiPlace === 'v1';
   return (
-    <aside className="flex h-full w-[54px] flex-col border-r border-[color:var(--detail-border,#e5e7eb)] bg-[color:var(--nav-panel-bg,#f9fafb)]">
+    <aside data-nav-rail="" data-ai-docked={railDock ? '' : undefined} className="flex h-full w-[54px] flex-col border-r border-[color:var(--detail-border,#e5e7eb)] bg-[color:var(--nav-panel-bg,#f9fafb)]">
+      {/* Ask AI — the Iris AI chat from the Dashboard v2 prototype (components/iris). Its star is
+          painted into the empty svg by Iris once its script loads (data-aispark). */}
+      {aiPlace === 'v5' && <Tooltip>
+        <TooltipTrigger asChild>
+          <button
+            id="sbAI"
+            className="iris-rail"
+            aria-label="Ask AI"
+            onClick={() => import('./iris/AiLauncher').then((m) => m.openForPlacement('v5'))}
+          >
+            <svg className="ic aisprk" data-aispark="" viewBox="0 0 48 48" aria-hidden="true" />
+          </button>
+        </TooltipTrigger>
+        <TooltipContent side="right">Ask AI</TooltipContent>
+      </Tooltip>}
       <div className="flex flex-col">
         <NavItem
           icon={<IconDashboard size={20} />}
@@ -455,6 +476,34 @@ export function Sidebar({ activePage, onNavigate }: SidebarProps) {
       {/* Pinned to the BOTTOM — the team's two reference pages: the listing-view bench
           and the icon library. Neither is a product module, hence the divider. */}
       <div className="mt-auto flex flex-col border-t border-[color:var(--detail-border,#e5e7eb)] py-1">
+        {/* V1's AI pill docked into the menu (Zeni, 21 Dec 2026): a tile at the top of the bottom group. While it is
+            here every menu row is 2px shorter (theme.css), so the menu still fits a short screen. */}
+        {railDock && <Tooltip>
+          <TooltipTrigger asChild>
+            <div className="flex h-[40px] w-full items-center justify-center">
+              <button
+                type="button"
+                data-ai-rail-tile=""
+                aria-label="Ask AI"
+                className="ai-rail-tile flex size-9 items-center justify-center rounded-[10px]"
+                onClick={() => { if (railMoved.current) return; import('./iris/AiLauncher').then((m) => m.openForPlacement('v1')); }}
+                onPointerDown={railDock ? (e) => { // V1 docked here: drag it out of the menu to undock it
+                  const sx = e.clientX, sy = e.clientY; railMoved.current = false;
+                  const move = (ev: PointerEvent) => { if (Math.hypot(ev.clientX - sx, ev.clientY - sy) > 6) railMoved.current = true; };
+                  const up = (ev: PointerEvent) => {
+                    window.removeEventListener('pointermove', move); window.removeEventListener('pointerup', up);
+                    if (railMoved.current && ev.clientX > 60) window.dispatchEvent(new CustomEvent('ai-pill-undock', { detail: { x: ev.clientX, y: ev.clientY } }));
+                    window.setTimeout(() => { railMoved.current = false; }, 0);
+                  };
+                  window.addEventListener('pointermove', move); window.addEventListener('pointerup', up);
+                } : undefined}
+              >
+                <AiSparkle size={17} />
+              </button>
+            </div>
+          </TooltipTrigger>
+          <TooltipContent side="right">Ask AI · drag out of the menu to undock</TooltipContent>
+        </Tooltip>}
         <NavItem
           icon={<LayoutTemplate size={20} />}
           title="Views Lab"

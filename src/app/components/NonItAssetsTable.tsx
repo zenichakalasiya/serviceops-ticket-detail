@@ -36,7 +36,7 @@ const statusColor = (s: NonItStatus) => {
     case 'In Use': return 'var(--green-50,#22C55E)';
     case 'Not Working': return 'var(--detail-accent,#3D8BD0)';
     case 'In Store': return 'var(--detail-accent,#3D8BD0)';
-    default: return '#9CA3AF'; // In Stock
+    default: return 'var(--neutral-50,#9CA3AF)'; // In Stock
   }
 };
 

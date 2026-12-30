@@ -40,9 +40,9 @@ export function DashFrame({ activePage, onNavigate, children }: { activePage: st
           <svg width="0" height="0" aria-hidden="true" focusable="false" style={{ position: 'absolute' }}>
             <defs>
               <linearGradient id="ai-grad" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0%" stopColor="#4cb1fe" />
-                <stop offset="45%" stopColor="#731efb" />
-                <stop offset="100%" stopColor="#f911e3" />
+                <stop offset="0%" stopColor="var(--pal-blue-30,#4cb1fe)" />
+                <stop offset="45%" stopColor="var(--pal-purple-70,#731efb)" />
+                <stop offset="100%" stopColor="var(--pal-purple-70,#f911e3)" />
               </linearGradient>
             </defs>
           </svg>

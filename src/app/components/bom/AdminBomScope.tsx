@@ -90,7 +90,7 @@ export function AdminBomScope() {
         </p>
       </div>
 
-      <div className="mb-3 flex flex-wrap items-center gap-2">
+      <div data-grid-toolbar="" className="mb-3 flex flex-wrap items-center gap-2">
         <div className="relative w-[280px]">
           <Search size={15} className={`absolute left-3 top-1/2 -translate-y-1/2 ${muted}`} />
           <input value={search} onChange={(e) => { setSearch(e.target.value); setPage(1); }} placeholder="Search" className={`h-9 w-full rounded border border-[color:var(--field-border-color,#d1d5db)] bg-[color:var(--page-background-color,#fff)] pl-9 pr-8 text-[13px] placeholder:text-[color:var(--detail-text-faint,#9ca3af)] focus:border-[color:var(--focus-color,#3D8BD0)] focus:outline-none ${body}`} />

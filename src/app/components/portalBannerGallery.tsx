@@ -145,7 +145,7 @@ const ONBOARDING = svg(`
     <stop offset="0%" stop-color="#1E1B4B"/><stop offset="100%" stop-color="#6D5BD0"/>
   </linearGradient></defs>
   <rect width="1440" height="420" fill="url(#o)"/>
-  ${glow(1250, 140, 280, '#C4B5FD')}
+  ${glow(1250, 140, 280, 'var(--dual-purple-80-30,#C4B5FD)')}
   <g opacity="0.55" fill="none" stroke="#DDD6FE" stroke-width="2">
     ${[0, 1, 2].map((i) => `<rect x="${1060 + i * 110}" y="${150 + i * 26}" width="86" height="112" rx="10"/>`).join('')}
   </g>

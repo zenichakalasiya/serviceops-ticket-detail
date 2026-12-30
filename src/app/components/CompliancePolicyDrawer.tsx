@@ -72,7 +72,7 @@ const initials = (n: string) => n.split(' ').map((s) => s[0]).join('').slice(0, 
  *  left; an offline agent fails; a deterministic few finish only part of their checks. */
 type ExecStatus = 'Queued' | 'In Progress' | 'Completed' | 'Partially Completed' | 'Failed' | 'Cancelled';
 const EXEC_TONE: Record<ExecStatus, string> = {
-  Queued: '#94A3B8', 'In Progress': 'var(--blue-40,#3D8BD0)', Completed: 'var(--green-50,#22C55E)', 'Partially Completed': 'var(--yellow-60,#F59E0B)', Failed: 'var(--red-60,#DC2626)', Cancelled: '#7B8FA5',
+  Queued: '#94A3B8', 'In Progress': 'var(--blue-40,#3D8BD0)', Completed: 'var(--green-50,#22C55E)', 'Partially Completed': 'var(--yellow-60,#F59E0B)', Failed: 'var(--red-60,#DC2626)', Cancelled: 'var(--neutral-60,#7B8FA5)',
 };
 const hashOf = (s: string) => [...s].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7);
 function execStatusOf(p: CompliancePolicy, epId: string, agentOnline: boolean, i: number): ExecStatus | null {
@@ -221,7 +221,7 @@ export function CompliancePolicyDrawer({
       action: 'Exception Requested', details: `${x.endpointId} · ${ruleById(x.ruleId)?.name ?? x.ruleId} — ${x.reason}, expires ${x.expiresOn}`, changes: [],
     })),
     ...(p.lastScan ? [{
-      id: 'scan', timestamp: p.lastScan.at.replace('T', ' ') + ':00', user: 'System', userInitials: 'SY', userColor: '#64748B',
+      id: 'scan', timestamp: p.lastScan.at.replace('T', ' ') + ':00', user: 'System', userInitials: 'SY', userColor: 'var(--pal-neutral-80,#64748B)',
       action: 'Scan Completed', details: `${results.length} endpoints assessed — ${score ?? 0}% compliant`,
       changes: [{ field: 'Compliance', oldValue: '—', newValue: `${score ?? 0}%` }],
     }] : []),
@@ -241,13 +241,13 @@ export function CompliancePolicyDrawer({
         <div className="flex items-center border-b border-[color:var(--detail-border,#e5e7eb)] bg-[color:var(--detail-surface,#f9fafb)]">
           <DrawerTabStrip items={tabs} activeId={p.id} onSelect={(id) => onTabChange?.(id)} onClose={(id) => onCloseTab?.(id)} />
           <button onClick={() => onStackMinimizedChange?.(true)} className="border-l border-[color:var(--default-button-border,#e5e7eb)] p-2 hover:bg-[color:var(--neutral-lighter,#e5e7eb)]" title="Minimize">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 12h14" stroke="#364658" strokeWidth="2" strokeLinecap="round" /></svg>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 12h14" stroke="var(--detail-text,#364658)" strokeWidth="2" strokeLinecap="round" /></svg>
           </button>
           <button onClick={toggleFull} className="p-2 hover:bg-[color:var(--neutral-lighter,#e5e7eb)]" title={full ? 'Switch to small view' : 'Switch to full view'}>
             {full ? (
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><rect x="4" y="8" width="12" height="12" rx="1.5" stroke="#364658" strokeWidth="2" /><path d="M8 8V6.5A1.5 1.5 0 0 1 9.5 5H18A1.5 1.5 0 0 1 19.5 6.5V15A1.5 1.5 0 0 1 18 16.5H16" stroke="#364658" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><rect x="4" y="8" width="12" height="12" rx="1.5" stroke="var(--detail-text,#364658)" strokeWidth="2" /><path d="M8 8V6.5A1.5 1.5 0 0 1 9.5 5H18A1.5 1.5 0 0 1 19.5 6.5V15A1.5 1.5 0 0 1 18 16.5H16" stroke="var(--detail-text,#364658)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
             ) : (
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><rect x="5" y="5" width="14" height="14" rx="1.5" stroke="#364658" strokeWidth="2" /></svg>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><rect x="5" y="5" width="14" height="14" rx="1.5" stroke="var(--detail-text,#364658)" strokeWidth="2" /></svg>
             )}
           </button>
           <button onClick={onClose} className="p-2 hover:bg-[color:var(--neutral-lighter,#e5e7eb)]" title="Close"><X size={18} className="text-[color:var(--detail-text,#364658)]" /></button>
@@ -362,7 +362,7 @@ export function CompliancePolicyDrawer({
                               <span className="flex min-w-0 items-center gap-2">
                                 <span className={`size-2 flex-shrink-0 rounded-full ${r.endpoint.agentOnline ? 'bg-[color:var(--green-50,#22C55E)]' : 'bg-[color:var(--yellow-60-fill,#F59E0B)]'}`} title={r.endpoint.agentOnline ? 'Agent online' : 'Agent offline'} />
                                 {/* The EP ID opens the endpoint's own detail page; the rest of the row opens its rule results. */}
-                                <button type="button" onClick={(e) => { e.stopPropagation(); openEndpoint(r.endpoint.id); }} title="Open endpoint details" className="flex-shrink-0 rounded bg-[color:var(--detail-pill-bg,#e8f4fd)] px-1.5 py-0.5 text-[11px] font-medium text-[color:var(--page-link-color,#3D8BD0)] hover:underline">{r.endpoint.id}</button>
+                                <button type="button" onClick={(e) => { e.stopPropagation(); openEndpoint(r.endpoint.id); }} title="Open endpoint details" className="flex-shrink-0 rounded bg-[color:var(--detail-pill-bg,#e8f4fd)] px-1.5 py-0.5 text-[11px] font-medium text-[color:var(--id-pill-text,var(--page-link-color,#3D8BD0))] hover:underline tf-idpill">{r.endpoint.id}</button>
                                 <span className="truncate text-[13px] text-[color:var(--detail-text,#364658)]" title={r.endpoint.osName}>{r.endpoint.hostName}</span>
                               </span>
                             </td>
@@ -437,7 +437,7 @@ export function CompliancePolicyDrawer({
             </div>
           </div>
 
-          <aside className="flex w-[380px] flex-shrink-0 flex-col border-l border-[color:var(--detail-border,#e5e7eb)] bg-[color:var(--page-background-color,#fff)]">
+          <aside data-props-panel="" className="flex w-[380px] flex-shrink-0 flex-col border-l border-[color:var(--detail-border,#e5e7eb)] bg-[color:var(--page-background-color,#fff)]">
             <div className="flex-shrink-0 border-b border-[color:var(--detail-border,#e5e7eb)] px-4 py-3 text-[16px] font-semibold text-[color:var(--detail-text,#364658)]">Audit Properties</div>
             <div className="min-h-0 flex-1 space-y-4 overflow-y-auto p-4">
               <div className="overflow-hidden rounded-lg border border-[color:var(--detail-border,#e5e7eb)]">

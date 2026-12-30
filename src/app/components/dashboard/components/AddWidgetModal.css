@@ -197,7 +197,7 @@
 .cf p, :scope:is(.cf) p { margin: 0 0 18px; font-size: 13px; color: var(--dash-text-muted); line-height: 1.5; }
 .cf-btns, :scope:is(.cf-btns) { display: flex; justify-content: center; gap: 10px; }
 .cf-del, :scope:is(.cf-del) { background: var(--dash-danger-text); border-color: var(--dash-danger-text); color: #fff; }
-.cf-del:hover, :scope:is(.cf-del:hover) { background: #c73f34; border-color: #c73f34; }
+.cf-del:hover, :scope:is(.cf-del:hover) { background: var(--pal-red-65,#c73f34); border-color: var(--pal-red-65,#c73f34); }
 .fbtns, :scope:is(.fbtns) { display: flex; gap: 10px; }
 .none, :scope:is(.none) { display: flex; flex-direction: column; align-items: center; gap: 6px; color: var(--muted-2); padding: 54px 20px; text-align: center; }
 .none-t, :scope:is(.none-t) { margin: 4px 0 0; font-size: 14px; font-weight: 600; color: var(--ink-2); }

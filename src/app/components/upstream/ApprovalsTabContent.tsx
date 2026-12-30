@@ -316,7 +316,7 @@ export function ApprovalsTabContent({
           return (
             <div
               key={approval.id}
-              className="bg-[color:var(--page-background-color,#fff)] border border-[color:var(--detail-border,#E5E7EB)] rounded-lg hover:border-[color:var(--detail-accent,#3D8BD0)] transition-colors"
+              data-approval-card="" className="bg-[color:var(--page-background-color,#fff)] border border-[color:var(--detail-border,#E5E7EB)] rounded-lg hover:border-[color:var(--detail-accent,#3D8BD0)] transition-colors"
             >
               {/* Collapsed Header */}
               <div 

@@ -17,7 +17,7 @@ const statusColor = (s: PurchaseStatus) =>
   s === 'Approved' ? 'var(--green-50,#22C55E)'
     : s === 'Received' ? 'var(--green-60,#16A34A)'
       : s === 'Sent For Approval' ? 'var(--orange-50,#D97706)'
-        : s === 'Partially Received' ? '#9CA3AF'
+        : s === 'Partially Received' ? 'var(--neutral-50,#9CA3AF)'
           : s === 'Ordered' ? 'var(--purple-60,#8B5CF6)'
             : 'var(--detail-accent,#3D8BD0)'; // Generated
 

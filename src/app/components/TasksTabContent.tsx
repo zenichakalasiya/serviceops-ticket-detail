@@ -1,4 +1,4 @@
-import { CheckSquare, Plus, Search, Filter, X, Check, ChevronDown, ChevronRight, GripVertical, ArrowUpDown } from 'lucide-react';
+import { CheckSquare, Plus, Search, Filter, X, Check, ChevronDown, ChevronRight, GripVertical, ArrowUpDown, Pencil, Trash2 } from 'lucide-react';
 import { TaskCardFields } from './TaskCardFields';
 import { useState, useRef, useEffect } from 'react';
 
@@ -87,18 +87,18 @@ export function TasksTabContent({ tasks, onAddTask, onEditTask, onUpdateTask, on
 
   const statusColors: Record<string, string> = {
     'Open': 'var(--blue-40,#3D8BD0)',
-    'In Progress': 'var(--yellow-60,#F59E0B)',
-    'On Hold': '#9CA3AF',
+    'In Progress': 'var(--status-progress,var(--yellow-60,#F59E0B))',
+    'On Hold': 'var(--neutral-50,#9CA3AF)',
     'Completed': 'var(--green-50,#10B981)',
     'Cancelled': 'var(--red-60,#EF4444)',
     'Closed': 'var(--green-50,#10B981)',
   };
 
   const priorityColors: Record<string, string> = {
-    'Low': 'var(--green-50,#10B981)',
+    'Low': 'var(--lvl-1,var(--green-50,#10B981))',
     'Normal': 'var(--detail-accent,#3D8BD0)',
-    'High': 'var(--yellow-60,#F59E0B)',
-    'Critical': 'var(--red-60,#EF4444)',
+    'High': 'var(--lvl-3,var(--yellow-60,#F59E0B))',
+    'Critical': 'var(--lvl-4,var(--red-60,#EF4444))',
   };
 
   // Click outside handler for sort menu
@@ -137,10 +137,10 @@ export function TasksTabContent({ tasks, onAddTask, onEditTask, onUpdateTask, on
       onDragLeave={() => { if (dragOverId === task.id) setDragOverId(null); }}
       onDrop={(e) => { e.preventDefault(); reorderTasks(draggingId, task.id); setDraggingId(null); setDragOverId(null); }}
       onDragEnd={() => { setDraggingId(null); setDragOverId(null); }}
-      className={`relative bg-[color:var(--page-background-color,#fff)] border rounded-lg pl-2 pr-3.5 py-3 transition-all group ${draggingId === task.id ? 'opacity-40' : ''} ${dragOverId === task.id && draggingId && draggingId !== task.id ? 'border-[color:var(--detail-accent,#3D8BD0)] shadow-[0_0_0_2px_rgba(61,139,208,0.15)]' : 'border-[color:var(--detail-border-soft,#EEF1F5)] hover:border-[color:var(--detail-border,#DDE3EC)] hover:shadow-[0_1px_3px_rgba(16,24,40,0.06)]'}`}
+      data-task-card="" className={`relative bg-[color:var(--page-background-color,#fff)] border rounded-lg pl-2 pr-3.5 py-3 transition-all group ${draggingId === task.id ? 'opacity-40' : ''} ${dragOverId === task.id && draggingId && draggingId !== task.id ? 'border-[color:var(--detail-accent,#3D8BD0)] shadow-[0_0_0_2px_rgba(61,139,208,0.15)]' : 'border-[color:var(--detail-border-soft,#EEF1F5)] hover:border-[color:var(--detail-border,#DDE3EC)] hover:shadow-[0_1px_3px_rgba(16,24,40,0.06)]'}`}
     >
       <div className="flex items-start gap-2">
-        <div className="mt-0.5 cursor-grab active:cursor-grabbing text-[color:var(--input-placeholder-color,#CBD5E1)] group-hover:text-[color:var(--detail-text-faint,#94A3B8)] transition-colors flex-shrink-0" title="Drag to reorder">
+        <div data-grip="" className="mt-0.5 cursor-grab active:cursor-grabbing text-[color:var(--input-placeholder-color,#CBD5E1)] group-hover:text-[color:var(--detail-text-faint,#94A3B8)] transition-colors flex-shrink-0" title="Drag to reorder">
           <GripVertical size={15} />
         </div>
         <input
@@ -149,7 +149,7 @@ export function TasksTabContent({ tasks, onAddTask, onEditTask, onUpdateTask, on
           onChange={(e) => {
             onUpdateTask({ ...task, completed: e.target.checked, status: e.target.checked ? 'Closed' : 'Open' });
           }}
-          className="mt-0.5 w-4 h-4 text-[#00A9E0] border-[color:var(--field-border-color,#DFE5ED)] rounded focus:ring-[#00A9E0] focus:ring-2 cursor-pointer flex-shrink-0"
+          className="mt-0.5 w-4 h-4 text-[color:var(--dual-cyan-80-50,#00A9E0)] border-[color:var(--field-border-color,#DFE5ED)] rounded focus:ring-[color:var(--dual-cyan-80-50,#00A9E0)] focus:ring-2 cursor-pointer flex-shrink-0"
         />
         <div className="flex-1 min-w-0">
           <div className="flex items-center gap-2">
@@ -162,9 +162,7 @@ export function TasksTabContent({ tasks, onAddTask, onEditTask, onUpdateTask, on
         </div>
         <div className={`flex items-center gap-0.5 transition-opacity flex-shrink-0 ${confirmDeleteId === task.id ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'}`}>
           <button onClick={() => onEditTask(task)} className="p-1 text-[color:var(--detail-text-muted,#7B8FA5)] hover:text-[color:var(--detail-accent,#3D8BD0)] hover:bg-[color:var(--detail-segment-active-bg,#F3F4F6)] rounded transition-colors" title="Edit task">
-            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 16 16" fill="none">
-              <path d="M10.8619 1.52925C11.1223 1.2689 11.5444 1.2689 11.8047 1.52925L14.4714 4.19591C14.7318 4.45626 14.7318 4.87837 14.4714 5.13872L5.80474 13.8054C5.67971 13.9304 5.51014 14.0007 5.33333 14.0007H2.66667C2.29848 14.0007 2 13.7022 2 13.334V10.6673C2 10.4905 2.07024 10.3209 2.19526 10.1959L8.86179 3.52939L10.8619 1.52925ZM9.33333 4.94346L3.33333 10.9435V12.6673H5.05719L11.0572 6.66732L9.33333 4.94346ZM12 5.72451L13.0572 4.66732L11.3333 2.94346L10.2761 4.00065L12 5.72451Z" fill="currentColor" />
-            </svg>
+            <Pencil size={14} />
           </button>
           <div className="relative">
             <button
@@ -172,9 +170,7 @@ export function TasksTabContent({ tasks, onAddTask, onEditTask, onUpdateTask, on
               className="p-1 text-[color:var(--detail-tag-danger-text,#E74C3C)] hover:bg-[color:var(--detail-tag-danger-bg,#FEE2E2)] rounded transition-colors"
               title="Delete task"
             >
-              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 16 16" fill="none">
-                <path d="M6.66667 2.66667V2H9.33333V2.66667H6.66667ZM5.33333 2.66667V2C5.33333 1.26362 5.93029 0.666667 6.66667 0.666667H9.33333C10.0697 0.666667 10.6667 1.26362 10.6667 2V2.66667H13.3333H14.6667V4H13.3333V13.3333C13.3333 14.0697 12.7364 14.6667 12 14.6667H4C3.26362 14.6667 2.66667 14.0697 2.66667 13.3333V4H1.33333V2.66667H2.66667H5.33333ZM4 4V13.3333H12V4H4ZM6 6H7.33333V11.3333H6V6ZM9.33333 6H8V11.3333H9.33333V6Z" fill="currentColor" />
-              </svg>
+              <Trash2 size={14} />
             </button>
             {confirmDeleteId === task.id && (
               <>
@@ -371,9 +367,9 @@ export function TasksTabContent({ tasks, onAddTask, onEditTask, onUpdateTask, on
                           <button
                             key={st.index}
                             onClick={() => setActiveStage(st.index)}
-                            className={`relative inline-flex items-center gap-2 px-3.5 pt-2 pb-2.5 -mb-px rounded-t-lg text-[12px] font-medium border border-b-0 transition-colors flex-shrink-0 ${active ? 'bg-[color:var(--page-background-color,#fff)] border-[color:var(--default-button-border,#E5E7EB)] shadow-[0_-2px_6px_rgba(31,42,61,0.05)] z-10' : 'border-transparent hover:bg-[color:var(--page-background-color,#fff)]/60'}`}
+                            data-switch="" aria-pressed={active} data-level-tab={active ? 'on' : ''} className={`relative inline-flex items-center gap-2 px-3 py-1.5 my-1.5 rounded text-[13px] font-medium transition-colors flex-shrink-0 ${active ? 'border border-[color:var(--switch-active-border,var(--detail-accent,#3D8BD0))] bg-[color:var(--switch-active-bg,var(--detail-pill-bg,#EBF5FF))] text-[color:var(--switch-active-text,var(--detail-accent,#3D8BD0))]' : 'border border-[color:var(--switch-border,var(--default-button-border,#DFE5ED))] bg-[color:var(--switch-bg,var(--page-background-color,#fff))] text-[color:var(--switch-text,var(--default-button-text,#364658))] hover:bg-[color:var(--switch-hover-bg,var(--dropdown-hover-background,#F5F7FA))] hover:border-[color:var(--switch-hover-border,var(--detail-accent,#3D8BD0))]'}`}
                           >
-                            <span className={`size-5 rounded-md flex items-center justify-center text-[10px] font-bold ${complete ? 'bg-[color:var(--green-60-fill,#16A34A)] text-[color:var(--on-fill,#fff)]' : active ? 'bg-gradient-to-br from-[color:var(--primary-button-bg,#4F93FF)] [--on-fill:var(--primary-button-text,#fff)] to-[color:var(--primary-button-bg,#2F6FED)] [--on-fill:var(--primary-button-text,#fff)] text-[color:var(--on-fill,#fff)]' : 'bg-[color:var(--page-background-color,#fff)] border border-[color:var(--detail-border,#CBD5E1)] text-[color:var(--detail-text-secondary,#475569)]'}`}>
+                            <span data-stage-badge={active ? 'on' : ''} className={`size-5 rounded-md flex items-center justify-center text-[10px] font-bold ${complete ? 'bg-[color:var(--green-60-fill,#16A34A)] text-[color:var(--on-fill,#fff)]' : active ? 'bg-gradient-to-br from-[color:var(--primary-button-bg,#4F93FF)] [--on-fill:var(--primary-button-text,#fff)] to-[color:var(--primary-button-bg,#2F6FED)] [--on-fill:var(--primary-button-text,#fff)] text-[color:var(--on-fill,#fff)]' : 'bg-[color:var(--page-background-color,#fff)] border border-[color:var(--detail-border,#CBD5E1)] text-[color:var(--detail-text-secondary,#475569)]'}`}>
                               {complete ? <Check size={11} /> : st.index + 1}
                             </span>
                             <span className={`tabular-nums font-semibold ${complete ? 'text-[color:var(--green-60,#16A34A)]' : active ? 'text-[color:var(--detail-accent,#2F6FED)]' : 'text-[color:var(--detail-text-secondary,#5A6A82)]'}`}>{st.done}/{st.total}</span>

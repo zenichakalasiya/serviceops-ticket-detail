@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chart colours for ServiceOps and ObserveOps</title>
+<meta name="claude:search" content="A data visualisation colour foundation for charts in two products, separate from the brand palette. It defines 10 series colours with a preferred top 5, an Other grey, 6 status colours kept apart from the series colours, a sequential and a diverging ramp, each in light and dark, with sample charts in both themes, clash checks, theme rules and copyable CSS tokens.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f8fafc,#09090b);--ink:light-dark(#0f172a,#e4e4e7);--mute:light-dark(#475569,#a1a1aa);--line:light-dark(#e2e8f0,#27272a);--card:light-dark(#fff,#18181b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
+main{max-width:1240px;margin:0 auto;padding:32px 20px 64px}
+h1{font-size:clamp(30px,4vw,44px);line-height:1.08;margin:0 0 12px;font-weight:700;letter-spacing:-.01em}
+h2{font-size:24px;line-height:1.2;margin:56px 0 6px}
+h3{font-size:16px;margin:22px 0 6px}
+p{margin:0 0 12px;max-width:74ch}
+.lead{font-size:18px;color:var(--mute)}
+.count{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px;margin:24px 0 8px}
+.count div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px}
+.count b{display:block;font-size:34px;line-height:1.1}
+.count span{color:var(--mute);font-size:14px}
+.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:16px;margin-top:16px}
+.panel{border-radius:12px;padding:18px;border:1px solid}
+.panel.l{background:#fff;color:#0f172a;border-color:#e2e8f0}
+.panel.d{background:#09090b;color:#e4e4e7;border-color:#27272a}
+.panel .tag{font-size:12px;font-weight:600;margin-bottom:12px;opacity:.7}
+.charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px}
+.chart{border-radius:8px;padding:12px}
+.l .chart{border:1px solid #eef2f6}.d .chart{border:1px solid #1c1c1f}
+.chart h4{font-size:12px;font-weight:600;margin:0 0 8px}
+.chart.wide{grid-column:1/-1}
+svg{display:block;width:100%;height:auto}
+.sw{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.sw div{font-size:12px;line-height:1.3}
+.sw i{display:block;height:40px;border-radius:6px;margin-bottom:6px}
+.sw small{opacity:.65;font-family:ui-monospace,monospace}
+.sw .top i{box-shadow:0 0 0 2px currentColor}
+.sub{font-size:11px;font-weight:600;opacity:.65;margin:14px 0 6px}
+.ramp{display:flex;gap:4px;margin:6px 0 14px}.ramp i{flex:1;height:34px;border-radius:4px}
+.lbl{display:flex;justify-content:space-between;font-size:11px;opacity:.65;margin-top:-10px;margin-bottom:12px}
+.leg{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:10px;margin-top:6px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
+th{font-size:12px;color:var(--mute);font-weight:600}
+.dot{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:6px}
+.mono{font-family:ui-monospace,monospace;font-size:13px}
+ul.rules{padding-left:20px;margin:8px 0}ul.rules li{margin:6px 0;max-width:80ch}
+.ok{color:light-dark(#15803d,#4ade80);font-weight:600}.warn{color:light-dark(#b45309,#fbbf24);font-weight:600}
+pre{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;font-size:12.5px;line-height:1.5;max-height:380px}
+button{font:inherit;font-size:14px;padding:10px 16px;min-height:44px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button:focus-visible{outline:2px solid #6d91d9;outline-offset:2px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 20px;margin-top:12px}
+.box ol,.box ul{margin:6px 0 0;padding-left:20px}.box li{margin:6px 0}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px;margin-top:12px}
+.cols .box{margin:0}
+.cols h3{margin-top:0}
+.note{font-size:13px;color:var(--mute)}
+@media(max-width:600px){.sw{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<main>
+<h1>Chart colours for ServiceOps and ObserveOps</h1>
+<p class="lead">The colour foundation for every chart in both products. It is separate from the brand palette and from the product themes, so a chart means the same thing for every user, in every theme. Light and dark versions are defined for each colour.</p>
+
+<div class="count">
+  <div><b>10</b><span>series colours. The first 5 are the preferred set</span></div>
+  <div><b>1</b><span>grey for “Other”, when there are more than 10 groups</span></div>
+  <div><b>6</b><span>status colours, kept apart from the series colours</span></div>
+  <div><b>7 + 7</b><span>steps in the sequential and diverging ramps</span></div>
+</div>
+
+<h2>Sample charts</h2>
+<p>Light on the white widget card, dark on the near-black card. The last chart mixes series and status on purpose, to show how they stay apart.</p>
+<div class="pair">
+  <div class="panel l"><div class="tag">Light</div><div class="charts" id="cl"></div></div>
+  <div class="panel d"><div class="tag">Dark</div><div class="charts" id="cd"></div></div>
+</div>
+
+<h2>1. Series colours</h2>
+<p>For groups with no order: technician groups, modules, monitors, request types. Use them in order. <b>Slots 1 to 5 are the preferred set</b>: they are the most different from one another, so most charts should only need them. Slots 6 to 10 are for charts that genuinely have 6 to 10 groups.</p>
+<div class="pair">
+  <div class="panel l"><div class="tag">Light</div><div class="sub">Preferred, slots 1 to 5</div><div class="sw" id="sl1"></div><div class="sub">Extended, slots 6 to 10, plus Other</div><div class="sw" id="sl2"></div></div>
+  <div class="panel d"><div class="tag">Dark</div><div class="sub">Preferred, slots 1 to 5</div><div class="sw" id="sd1"></div><div class="sub">Extended, slots 6 to 10, plus Other</div><div class="sw" id="sd2"></div></div>
+</div>
+
+<h2>2. Status colours</h2>
+<p>Only for health and severity: SLA, alert severity, monitor state. Status colours are the strongest, most saturated colours on a chart; series colours are calmer. Info and Unknown are neutral greys.</p>
+<div class="pair">
+  <div class="panel l"><div class="tag">Light</div><div class="sw" id="tl"></div></div>
+  <div class="panel d"><div class="tag">Dark</div><div class="sw" id="td"></div></div>
+</div>
+
+<h2>3. How series and status never clash</h2>
+<p>Series and status can share colour families: a series green beside the Healthy green, a series pink beside Critical red. They stay apart in three ways, and all three are part of the foundation.</p>
+<div class="cols">
+  <div class="box"><h3>1. Strength and lightness</h3><p>Status colours are vivid and full strength. Series colours are calmer and sit at a different lightness: the soft series green next to the deep Healthy green, the dusty series pink next to Critical red, the darker gold next to Warning amber.</p></div>
+  <div class="box"><h3>2. Measured distance</h3><p>Every series colour was checked against every status colour, in both themes. The closest pair is still clearly different side by side.</p></div>
+  <div class="box"><h3>3. Different marks</h3><p>When one chart shows both, status never uses the same shape as a series. Series are bars, lines and areas. Status is a dashed threshold line, a marker with an icon, or a label.</p></div>
+</div>
+<h3>Checks</h3>
+<div class="scroll"><table>
+  <tr><th>Check</th><th>Light (on #ffffff)</th><th>Dark (on #09090b)</th></tr>
+  <tr><td>Series vs status, closest pair (normal vision)</td><td class="ok">12.0</td><td class="ok">12.0</td></tr>
+  <tr><td>Series vs status, closest pair (colour-blind)</td><td class="warn">4.2, gold and Major; labels required</td><td class="ok">6.5</td></tr>
+  <tr><td>Series neighbours, colour-blind (aim 8+)</td><td class="ok">10.0</td><td class="ok">12.8</td></tr>
+  <tr><td>Series neighbours, normal vision (floor 15)</td><td class="ok">17.0</td><td class="ok">16.9</td></tr>
+  <tr><td>Top 5, every pair (normal / colour-blind)</td><td class="ok">16.3 / 10.0</td><td class="ok">17.0 / 8.5</td></tr>
+  <tr><td>Scatter and map, first 3 colours every pair</td><td class="ok">Pass</td><td class="ok">Pass</td></tr>
+  <tr><td>Contrast against the card (3:1)</td><td class="warn">8 of 10; green and sky need a text label</td><td class="ok">All 10</td></tr>
+</table></div>
+<p class="note" style="margin-top:8px">Numbers are OKLab ΔE ×100. 10 and above reads as clearly different side by side. Status colours are close to each other for colour-blind users (red and orange), which is why every status always shows its word or icon.</p>
+
+<h2>4. When the product theme changes</h2>
+<p><b>Chart colours do not follow the product theme.</b> Green, pink, neutral, red or yellow themes change the UI accent: buttons, links, the selected tab. They never change the colours inside a chart.</p>
+<div class="cols">
+  <div class="box"><h3>Why</h3><ul>
+    <li>A chart must mean the same for every user. If Network is blue for one person and pink for another, shared screenshots, exports and reports stop matching.</li>
+    <li>A red or green theme would collide with Critical and Healthy. Fixed chart colours keep status meaning safe.</li>
+    <li>One set to check and maintain, not one per theme.</li>
+  </ul></div>
+  <div class="box"><h3>What does change</h3><ul>
+    <li>Only light or dark mode. Both sets are defined here.</li>
+    <li>The chart card stays neutral in every theme: white in light, near-black in dark. That is the one rule a new theme must follow.</li>
+    <li>If a theme ever needs a tinted card, the chart colours are re-checked against that card before the theme ships.</li>
+  </ul></div>
+  <div class="box"><h3>Allowed theme touches</h3><ul>
+    <li>The chart's frame: title, tabs, filter buttons and links take the theme colour.</li>
+    <li>Never inside the plot area, and never as a series colour.</li>
+  </ul></div>
+</div>
+
+<h2>5. Ramps</h2>
+<h3>Sequential: one blue, low to high</h3>
+<div class="pair">
+  <div class="panel l"><div class="tag">Light</div><div class="ramp" id="ql"></div><div class="lbl"><span>Low</span><span>High</span></div></div>
+  <div class="panel d"><div class="tag">Dark</div><div class="ramp" id="qd"></div><div class="lbl"><span>Low</span><span>High</span></div></div>
+</div>
+<h3>Diverging: below, target, above</h3>
+<div class="pair">
+  <div class="panel l"><div class="tag">Light</div><div class="ramp" id="vl"></div><div class="lbl"><span>Below</span><span>Target</span><span>Above</span></div></div>
+  <div class="panel d"><div class="tag">Dark</div><div class="ramp" id="vd"></div><div class="lbl"><span>Below</span><span>Target</span><span>Above</span></div></div>
+</div>
+
+<h2>Rules</h2>
+<ul class="rules">
+  <li>Use slots in order and never skip one. Most charts use slots 1 to 5.</li>
+  <li>With more than 10 groups, show the top 9 and put the rest in Other.</li>
+  <li>Scatter, bubble and map charts use only slots 1 to 3. More groups need small multiples.</li>
+  <li>A group keeps its colour on every chart of a dashboard, and when filters remove other groups.</li>
+  <li>Status colours are for status only, always with a word or icon, and drawn as a different mark when series are on the same chart.</li>
+  <li>Text (labels, values, legends) stays in normal text colours. Green and sky need a visible label in light mode.</li>
+  <li>All colours are solid. No opacity is needed.</li>
+</ul>
+
+<h2>All values</h2>
+<div class="scroll"><table id="tbl"></table></div>
+
+<h2>Tokens</h2>
+<p>CSS variables for both modes. Replace the selectors with the product's mode attribute.</p>
+<button id="copy" type="button">Copy CSS</button>
+<pre id="css"></pre>
+</main>
+<script>
+{
+const NAMES=['Blue','Green','Violet','Pink','Gold','Teal','Sky','Brown','Indigo','Olive'];
+const S={l:['#6691cf','#7dc883','#5e4486','#b86878','#968c19','#00969a','#69bdf1','#7e4207','#6368ab','#4b5c07'],
+         d:['#7996d8','#4c6e06','#634eae','#a35062','#b6952e','#018e7f','#58a5e4','#90551a','#5f75bc','#80812c'],
+         other:{l:'#d4d4d8',d:'#3f3f46'}};
+const ST={l:{Critical:'#af3041',Major:'#e76726',Warning:'#e8b343',Healthy:'#1a8541',Info:'#64748b',Unknown:'#71717a'},
+          d:{Critical:'#e15561',Major:'#ff986c',Warning:'#e5b702',Healthy:'#43b672',Info:'#94a3b8',Unknown:'#a1a1aa'}};
+const SEQ={l:['#e6effc','#c4daf5','#a0c0eb','#7ba4d9','#5988c4','#3d6daa','#26538b'],d:['#142030','#1c314c','#28466c','#365c8c','#4a76ae','#6492cb','#87b1e6']};
+const DIV={l:['#3464a0','#668fc2','#a9c0de','#e4e4e7','#dcb2af','#c87976','#aa4849'],d:['#6795cf','#446b9c','#2c4462','#3f3f46','#5e3534','#9f4c4c','#d27271']};
+const INK={l:{t:'#334155',m:'#64748b',g:'#eef2f6',b:'#cbd5e1'},d:{t:'#d4d4d8',m:'#a1a1aa',g:'#1f1f23',b:'#3f3f46'}};
+const $=id=>document.getElementById(id);
+const chip=(c,n,sub,top)=>`<div${top?' class="top"':''}><i style="background:${c}"></i>${n}<br><small>${sub}</small></div>`;
+const leg=(items,k)=>`<div class="leg" style="color:${k.t}">${items.map(([n,c])=>`<span><span class="dot" style="width:8px;height:8px;border-radius:2px;background:${c}"></span>${n}</span>`).join('')}</div>`;
+for(const m of ['l','d']){
+  const c=S[m],k=INK[m],st=ST[m];
+  $('s'+m+'1').innerHTML=c.slice(0,5).map((x,i)=>chip(x,`${i+1} ${NAMES[i]}`,x)).join('');
+  $('s'+m+'2').innerHTML=c.slice(5).map((x,i)=>chip(x,`${i+6} ${NAMES[i+5]}`,x)).join('')+chip(S.other[m],'Other',S.other[m]);
+  $('t'+m).innerHTML=Object.entries(st).map(([n,x])=>chip(x,n,x)).join('');
+  $('q'+m).innerHTML=SEQ[m].map(x=>`<i style="background:${x}" title="${x}"></i>`).join('');
+  $('v'+m).innerHTML=DIV[m].map(x=>`<i style="background:${x}" title="${x}"></i>`).join('');
+  // 1 stacked bar, top 4
+  const data=[[12,9,7,5],[14,8,9,4],[10,11,6,6],[16,9,8,5],[13,12,7,7]];let bar='<svg viewBox="0 0 240 150">';
+  for(let i=0;i<4;i++)bar+=`<line x1="22" x2="236" y1="${18+i*28}" y2="${18+i*28}" stroke="${k.g}"/>`;
+  data.forEach((r,i)=>{let y=130;const x=30+i*42;r.forEach((v,j)=>{const h=v*2.6;y-=h;bar+=`<rect x="${x}" y="${y+1}" width="26" height="${h-2}" rx="${j===3?3:1}" fill="${c[j]}"/>`});bar+=`<text x="${x+13}" y="144" font-size="9" text-anchor="middle" fill="${k.m}">W${i+1}</text>`});
+  bar+=`<line x1="22" x2="236" y1="130" y2="130" stroke="${k.b}"/></svg>`+leg([['Service desk',c[0]],['Network',c[1]],['Apps',c[2]],['Hardware',c[3]]],k);
+  // 2 all ten
+  let ten='<svg viewBox="0 0 240 150">';const tv=[62,54,48,44,40,34,30,26,22,18];
+  tv.forEach((v,i)=>{ten+=`<rect x="${14+i*22}" y="${130-v*1.7}" width="17" height="${v*1.7}" rx="3" fill="${c[i]}"/><text x="${22+i*22}" y="144" font-size="8.5" text-anchor="middle" fill="${k.m}">${i+1}</text>`});
+  ten+=`<line x1="8" x2="236" y1="130" y2="130" stroke="${k.b}"/></svg>`;
+  // 3 status donut
+  const sv=[['Critical',8],['Major',12],['Warning',18],['Healthy',52],['Unknown',10]];let a=-Math.PI/2,dn='<svg viewBox="0 0 240 150">';const tot=100;
+  sv.forEach(([n,v])=>{const b=a+v/tot*Math.PI*2-0.03,r=52,R=36,cx=75,cy=75;const P=(rr,t)=>`${cx+rr*Math.cos(t)},${cy+rr*Math.sin(t)}`;const lg=b-a>Math.PI?1:0;dn+=`<path d="M${P(r,a)}A${r},${r} 0 ${lg} 1 ${P(r,b)}L${P(R,b)}A${R},${R} 0 ${lg} 0 ${P(R,a)}Z" fill="${st[n]}"/>`;a=b+0.03});
+  dn+=`<text x="75" y="79" font-size="15" font-weight="700" text-anchor="middle" fill="${k.t}">${tot}</text>`;
+  sv.forEach(([n,v],i)=>{dn+=`<rect x="146" y="${30+i*20}" width="9" height="9" rx="2" fill="${st[n]}"/><text x="160" y="${38+i*20}" font-size="9.5" fill="${k.t}">${n} ${v}</text>`});dn+='</svg>';
+  // 4 heatmap
+  let hm='<svg viewBox="0 0 240 150">';['Mon','Tue','Wed','Thu','Fri'].forEach((d,r)=>{hm+=`<text x="2" y="${24+r*24}" font-size="9" fill="${k.m}">${d}</text>`;for(let col=0;col<8;col++){const v=Math.abs(Math.round(3+3*Math.sin(r*1.3+col*0.8)+(col>2&&col<6?1.5:0)))%7;hm+=`<rect x="${28+col*26}" y="${12+r*24}" width="24" height="22" rx="3" fill="${SEQ[m][v]}"/>`}});hm+='</svg>';
+  // 5 mixed: series lines + status threshold + breach markers
+  const L=[[30,34,28,40,46,42,50,44],[22,20,26,24,30,28,32,36],[14,18,16,20,18,24,22,20]];let mx='<svg viewBox="0 0 520 170">';
+  for(let i=0;i<4;i++)mx+=`<line x1="30" x2="440" y1="${20+i*32}" y2="${20+i*32}" stroke="${k.g}"/>`;
+  const Y=v=>148-v*2.4;mx+=`<line x1="30" x2="440" y1="${Y(40)}" y2="${Y(40)}" stroke="${st.Critical}" stroke-width="1.5" stroke-dasharray="5 4"/><text x="34" y="${Y(40)-5}" font-size="9" fill="${k.t}">SLA limit 40</text>`;
+  L.forEach((s,j)=>{const p=s.map((v,i)=>`${30+i*58},${Y(v)}`).join(' ');mx+=`<polyline points="${p}" fill="none" stroke="${c[j]}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`;
+    s.forEach((v,i)=>{if(v>40){const x=30+i*58,y=Y(v);mx+=`<circle cx="${x}" cy="${y}" r="6" fill="${st.Critical}" stroke="${m==='l'?'#fff':'#09090b'}" stroke-width="2"/><text x="${x}" y="${y+3}" font-size="8" font-weight="700" text-anchor="middle" fill="#fff">!</text>`}});
+    mx+=`<text x="${30+7*58+6}" y="${Y(s[7])+14}" font-size="9" fill="${k.t}">${['Network','Email','Access'][j]}</text>`});
+  mx+=`<line x1="30" x2="440" y1="148" y2="148" stroke="${k.b}"/></svg>`+leg([['Network',c[0]],['Email',c[1]],['Access',c[2]],['Breached SLA (status: Critical)',st.Critical]],k);
+  $('c'+m).innerHTML=`<div class="chart"><h4>Requests by group, preferred colours</h4>${bar}</div><div class="chart"><h4>All 10 series colours</h4>${ten}</div><div class="chart"><h4>Monitors by status</h4>${dn}</div><div class="chart"><h4>Alerts by hour, sequential</h4>${hm}</div><div class="chart wide"><h4>Series and status together: lines are series, the dashed line and ! markers are status</h4>${mx}</div>`;
+}
+let rows='<tr><th>Token</th><th>Use</th><th>Light</th><th>Dark</th></tr>';
+const row=(t,u,a,b)=>`<tr><td class="mono">${t}</td><td>${u}</td><td><span class="dot" style="background:${a}"></span><span class="mono">${a}</span></td><td><span class="dot" style="background:${b}"></span><span class="mono">${b}</span></td></tr>`;
+S.l.forEach((x,i)=>rows+=row(`--viz-series-${i+1}`,`Series ${i+1}, ${NAMES[i].toLowerCase()}${i<5?' (preferred)':''}`,x,S.d[i]));
+rows+=row('--viz-series-other','Other',S.other.l,S.other.d);
+Object.keys(ST.l).forEach(n=>rows+=row(`--viz-status-${n.toLowerCase()}`,`Status: ${n}`,ST.l[n],ST.d[n]));
+SEQ.l.forEach((x,i)=>rows+=row(`--viz-seq-${i+1}`,`Sequential step ${i+1}`,x,SEQ.d[i]));
+DIV.l.forEach((x,i)=>rows+=row(`--viz-div-${i+1}`,i===3?'Diverging midpoint':`Diverging step ${i+1}`,x,DIV.d[i]));
+$('tbl').innerHTML=rows;
+const block=m=>[...S[m].map((x,i)=>`  --viz-series-${i+1}: ${x};`),`  --viz-series-other: ${S.other[m]};`,...Object.entries(ST[m]).map(([n,x])=>`  --viz-status-${n.toLowerCase()}: ${x};`),...SEQ[m].map((x,i)=>`  --viz-seq-${i+1}: ${x};`),...DIV[m].map((x,i)=>`  --viz-div-${i+1}: ${x};`)].join('\n');
+const css=`/* Data-visualisation colours. Charts only; never follow the product theme. */\n:root {\n${block('l')}\n}\n[data-theme='dark'] {\n${block('d')}\n}`;
+$('css').textContent=css;
+$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(css);$('copy').textContent='Copied'}catch(e){$('copy').textContent='Select the text below to copy'}});
+}
+</script>
+</body>
+</html>

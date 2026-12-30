@@ -14,9 +14,9 @@
                                   : t
                               ));
                             }}
-                            className="mt-0.5 w-4 h-4 text-[#00A9E0] border-[#DFE5ED] rounded focus:ring-[#00A9E0] focus:ring-2 cursor-pointer"
+                            className="mt-0.5 w-4 h-4 text-[color:var(--dual-cyan-80-50,#00A9E0)] border-[#DFE5ED] rounded focus:ring-[color:var(--dual-cyan-80-50,#00A9E0)] focus:ring-2 cursor-pointer"
                           />
-                          <h4 className={`text-sm font-semibold text-[#364658] flex-1 ${task.completed ? 'line-through' : ''}`}>TA-{task.id.slice(-3).padStart(3, '0')} - {task.subject}</h4>
+                          <h4 className={`text-sm font-semibold text-[color:var(--dual-neutral-110-80,#364658)] flex-1 ${task.completed ? 'line-through' : ''}`}>TA-{task.id.slice(-3).padStart(3, '0')} - {task.subject}</h4>
                         </div>
                         <div className="flex items-center gap-2">
                           <button

@@ -101,6 +101,7 @@ export const ADMIN_SECTIONS: AdminSection[] = [
     desc: 'Set up account details, branding, business hours, and global preferences.',
     icon: 'Building2',
     cards: [
+    { title: 'Workspaces', desc: 'Run each department in its own workspace, with its own team and settings.', icon: 'Boxes', href: '/admin/organization/workspace' },
     { title: 'Account', desc: 'Edit core account details for your ServiceOps instance.', icon: 'Settings2', href: '/admin/organization/account' },
     { title: 'Branding', desc: 'Customize portal logo, colors, and theme to match your brand.', icon: 'Palette', href: '/admin/organization/branding?tab=details' },
     { title: 'Departments', desc: 'Define departments for reporting, routing, and access control.', icon: 'Building2', href: '/admin/organization/department' },

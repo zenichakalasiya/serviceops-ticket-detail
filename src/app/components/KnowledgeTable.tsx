@@ -18,7 +18,7 @@ const statusDot = (s: KnowledgeArticle['status']) =>
 
 // Approval state → text tone; "Not Requested" stays neutral so approved/rejected stand out.
 const approvalTone = (s: KnowledgeArticle['approvalStatus']) =>
-  s === 'Approved' ? 'var(--green-60,#22A06B)' : s === 'Rejected' ? 'var(--red-60,#DC2626)' : s === 'Pending Approval' ? 'var(--orange-50,#D97706)' : '#64748B';
+  s === 'Approved' ? 'var(--green-60,#22A06B)' : s === 'Rejected' ? 'var(--red-60,#DC2626)' : s === 'Pending Approval' ? 'var(--orange-50,#D97706)' : 'var(--pal-neutral-80,#64748B)';
 
 // Deterministic avatar tint per author, so the same person keeps the same color everywhere.
 const AVATAR_COLORS = ['var(--detail-accent,#3D8BD0)', 'var(--purple-60,#8B5CF6)', 'var(--yellow-60,#F59E0B)', 'var(--green-60,#22A06B)', 'var(--magenta-50,#EC4899)', 'var(--cyan-50,#0EA5E9)'];

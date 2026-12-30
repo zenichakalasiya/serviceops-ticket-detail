@@ -122,7 +122,7 @@ export function FormRuleFlowView({
       <div ref={wrap} className="relative min-h-0 flex-1 overflow-auto bg-[color:var(--detail-surface,#FAFBFC)] bg-[radial-gradient(#E2E8F0_1px,transparent_1px)] [background-size:16px_16px]">
         <svg className="pointer-events-none absolute left-0 top-0" width={box.w} height={box.h}>
           <defs>
-            <marker id="flow-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#A5BAD0" /></marker>
+            <marker id="flow-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="var(--dual-indigo-60-40,#A5BAD0)" /></marker>
             <marker id="flow-arrow-red" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="var(--red-50,#F25C4E)" /></marker>
           </defs>
           {paths.map((p, i) => (
@@ -131,7 +131,7 @@ export function FormRuleFlowView({
                 markerEnd={`url(#${p.tone === 'clash' ? 'flow-arrow-red' : 'flow-arrow'})`} />
               {p.label && (
                 <g transform={`translate(${p.lx},${p.ly})`}>
-                  <rect x={-p.label.length * 3.4 - 6} y={-9} width={p.label.length * 6.8 + 12} height={18} rx={9} fill="#fff" stroke={p.tone === 'clash' ? 'var(--red-20,#FECACA)' : '#DFE5ED'} />
+                  <rect x={-p.label.length * 3.4 - 6} y={-9} width={p.label.length * 6.8 + 12} height={18} rx={9} fill="#fff" stroke={p.tone === 'clash' ? 'var(--form-rule-red-border,var(--red-20,#FECACA))' : '#DFE5ED'} />
                   <text textAnchor="middle" dy="4" fontSize="10.5" fontWeight={500} fill={p.tone === 'clash' ? 'var(--red-60,#DC2626)' : '#64748B'}>{p.label}</text>
                 </g>
               )}
@@ -170,7 +170,7 @@ export function FormRuleFlowView({
                   const clash = conflicts.some((c) => c.actionId === a.id);
                   return node(`a-${a.id}`, 'var(--lime-50,#89C540)', <Workflow size={11} />, a.type,
                     <ul className="space-y-0.5">{a.fieldIds.map((f) => <li key={f} className="truncate">{actionText(a.type, label(f), a.value.join(', '))}</li>)}</ul>,
-                    'then', clash ? '!border-[var(--red-30,#FCA5A5)]' : '');
+                    'then', clash ? '!border-[var(--form-rule-red-border-strong,var(--red-30,#FCA5A5))]' : '');
                 })}
                 {addNode('add-act', liveActions.length ? 'Action' : 'Add an action', 'then')}
               </div>
@@ -178,7 +178,7 @@ export function FormRuleFlowView({
               {clashNodes.length > 0 && (
                 <div className="flex flex-col gap-3">
                   {clashNodes.map(({ id, conflict: c }) => (
-                    <div key={id} data-flow={id} className="relative z-[1] w-[230px] rounded-lg border border-dashed border-[color:var(--red-30,#FCA5A5)] bg-[color:var(--page-background-color,#fff)]/80 p-3 opacity-90">
+                    <div key={id} data-flow={id} className="relative z-[1] w-[230px] rounded-lg border border-dashed border-[color:var(--form-rule-red-border-strong,var(--red-30,#FCA5A5))] bg-[color:var(--page-background-color,#fff)]/80 p-3 opacity-90">
                       <div className="mb-1 flex items-center gap-1.5">
                         <AlertTriangle size={11} className="text-[color:var(--detail-tag-danger-text,#DC2626)]" />
                         <span className="text-[10px] font-semibold uppercase tracking-wide" style={{ color: KIND_TONE[c.kind].fg }}>{c.kind}</span>

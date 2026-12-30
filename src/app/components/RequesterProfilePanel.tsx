@@ -45,7 +45,7 @@ const statusDot = (s: string) =>
   /open/i.test(s) ? 'var(--detail-accent,#3D8BD0)'
     : /progress/i.test(s) ? 'var(--orange-50,#D97706)'
       : /resolved|closed|operational|in use/i.test(s) ? 'var(--green-60,#22A06B)'
-        : '#6B7280';
+        : 'var(--pal-neutral-80,#6B7280)';
 const priorityDot = (p: string) =>
   /urgent|high/i.test(p) ? 'var(--red-60,#EF4444)' : /medium/i.test(p) ? 'var(--yellow-60,#F59E0B)' : 'var(--green-60,#22A06B)';
 

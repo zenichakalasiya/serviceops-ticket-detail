@@ -344,7 +344,7 @@ export function TicketGanttView({
               Rollout
             </span>
             <span className="flex items-center gap-1.5">
-              <span className="h-2.5 w-3 rounded-[3px] bg-[#EF4444]" />
+              <span className="h-2.5 w-3 rounded-[3px] bg-[color:var(--pal-red-50,#EF4444)]" />
               Down time
             </span>
           </span>
@@ -698,14 +698,14 @@ export function TicketGanttView({
                           <TooltipTrigger asChild>
                             <span
                               onClick={() => onTicketClick(t)}
-                              className="absolute inset-y-0 z-20 cursor-pointer bg-[#EF4444] ring-2 ring-[color:var(--page-background-color,#fff)] transition-colors hover:bg-[#DC2626]"
+                              className="absolute inset-y-0 z-20 cursor-pointer bg-[color:var(--pal-red-50,#EF4444)] ring-2 ring-[color:var(--page-background-color,#fff)] transition-colors hover:bg-[color:var(--pal-red-60,#DC2626)]"
                               style={{ left: `${el2}%`, width: `${ew}%`, minWidth: 6 }}
                             />
                           </TooltipTrigger>
                           <TooltipContent side="top" sideOffset={8} className={SEG_TIP} arrowClassName={SEG_ARROW}>
                             <div className="w-[272px] px-3 py-2.5">
                               <div className="flex items-center gap-2">
-                                <span className="size-2 flex-shrink-0 rounded-full bg-[#EF4444]" />
+                                <span className="size-2 flex-shrink-0 rounded-full bg-[color:var(--pal-red-50,#EF4444)]" />
                                 <span className="text-[12px] font-semibold text-[color:var(--page-text-color,#1E293B)]">Down Time</span>
                                 <span className="ml-auto text-[11px] font-medium text-[color:var(--detail-text-faint,#94A3B8)]">{t.id}</span>
                               </div>

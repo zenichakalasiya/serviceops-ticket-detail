@@ -520,7 +520,7 @@ function RowMenu({
           <div
             ref={popRef}
             style={{ top: pos.top, left: pos.left }}
-            className="app-menu fixed z-[9999] w-[232px] overflow-hidden rounded-lg border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] py-1 shadow-xl"
+            data-popup="" className="app-menu fixed z-[9999] w-[232px] overflow-hidden rounded-lg border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] py-1 shadow-xl"
           >
             {items.map((it) => (
               <button

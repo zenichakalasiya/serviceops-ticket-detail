@@ -106,7 +106,7 @@ export function TicketGridToolbar({
   allowColumnEdit = true,
   quickFilters,
   filterExtra,
-  quickFirst,
+  quickFirst = true, /* Search, then quick filters, then the Filters button — every technician listing (Zeni, 27 Dec 2026). */
   filterAttrs,
   setDashScope,
   showCalendar = false,
@@ -409,7 +409,7 @@ export function TicketGridToolbar({
   }, [autoRef]);
 
   return (
-    <div className="flex items-start gap-2 pb-2.5 pl-6 pr-4">
+    <div data-grid-toolbar="" className="flex items-start gap-2 pb-2.5 pl-6 pr-4">
       {/* ── Left: find and narrow. Search sits OUTSIDE the wrapping group so the second
            row of chips starts under the first chip, not under the search. ── */}
       {/* Searching rows has nothing to act on in the dashboard. */}
@@ -499,7 +499,7 @@ export function TicketGridToolbar({
           <div
             ref={savePopRef}
             style={{ top: savePos.top, left: savePos.left }}
-            className="app-menu fixed z-[9999] w-[360px] overflow-hidden rounded-lg border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] p-4 shadow-xl"
+            data-popup="" className="app-menu fixed z-[9999] w-[360px] overflow-hidden rounded-lg border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] p-4 shadow-xl"
           >
             <label className="mb-1.5 block text-[13px] text-[color:var(--detail-text-muted,#7B8FA5)]">
               Save view <span className="text-[color:var(--red-60,#EF4444)]">*</span>
@@ -650,7 +650,7 @@ export function TicketGridToolbar({
           {expOpen && createPortal(
             <div
               ref={expPopRef}
-              className="app-menu fixed z-[9999] flex w-[360px] flex-col overflow-hidden rounded-lg border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] shadow-xl"
+              data-popup="" className="app-menu fixed z-[9999] flex w-[360px] flex-col overflow-hidden rounded-lg border border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] shadow-xl"
               style={{ top: expPos.top, right: expPos.right, maxHeight: expMaxH }}
             >
               <div className="flex flex-shrink-0 items-center gap-2.5 border-b border-[color:var(--detail-border,#E5E7EB)] px-4">
@@ -750,7 +750,7 @@ export function TicketGridToolbar({
                       onClick={() => setExpPw((v) => !v)}
                       role="switch"
                       aria-checked={expPw}
-                      className={`relative inline-flex h-[22px] w-10 flex-shrink-0 items-center rounded-full transition-colors duration-200 ease-in-out focus:outline-none ${expPw ? 'bg-[color:var(--green-50,#22C55E)]' : 'bg-[color:var(--border-color-hover,#D1D5DB)] hover:bg-[color:var(--border-color-hover,#C4C9D0)]'}`}
+                      className={`relative inline-flex h-[22px] w-10 flex-shrink-0 items-center rounded-full transition-colors duration-200 ease-in-out focus:outline-none ${expPw ? 'bg-[color:var(--switch-on,var(--green-50,#22C55E))]' : 'bg-[color:var(--border-color-hover,#D1D5DB)] hover:bg-[color:var(--border-color-hover,#C4C9D0)]'}`}
                     >
                       <span className={`inline-block size-[18px] rounded-full bg-[color:var(--page-background-color,#fff)] shadow-sm ring-1 ring-black/[0.04] transition-transform duration-200 ease-in-out ${expPw ? 'translate-x-[20px]' : 'translate-x-[2px]'}`} />
                     </button>

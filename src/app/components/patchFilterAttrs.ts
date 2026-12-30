@@ -23,10 +23,10 @@ const o = (labels: string[]) => labels.map((label) => ({ label }));
 
 /** The severity ladder the patch catalogue stores (`Severity` in PatchesListPage). */
 export const PATCH_SEVERITY_OPTIONS = [
-  { label: 'Critical', color: 'var(--red-60,#DC2626)' },
-  { label: 'Important', color: 'var(--orange-65,#F97316)' },
-  { label: 'Moderate', color: 'var(--yellow-60,#F59E0B)' },
-  { label: 'Low', color: 'var(--green-50,#22C55E)' },
+  { label: 'Critical', color: 'var(--lvl-4,var(--red-60,#DC2626))' },
+  { label: 'Important', color: 'var(--lvl-3,var(--orange-65,#F97316))' },
+  { label: 'Moderate', color: 'var(--lvl-2,var(--yellow-60,#F59E0B))' },
+  { label: 'Low', color: 'var(--lvl-1,var(--green-50,#22C55E))' },
   { label: 'Unspecified', color: '#94A3B8' },
 ];
 
@@ -72,11 +72,11 @@ export const PATCH_SOURCE_OPTIONS = o(['Patch Scanning', 'Vendor Sync', 'Manual 
 export const PATCH_STATUS_OPTIONS = [
   { label: 'Published', color: 'var(--green-50,#22C55E)' },
   { label: 'Draft', color: '#94A3B8' },
-  { label: 'Archived', color: '#64748B' },
+  { label: 'Archived', color: 'var(--pal-neutral-80,#64748B)' },
 ];
 export const PATCH_UPLOAD_OPTIONS = [
   { label: 'Uploaded', color: 'var(--green-50,#22C55E)' },
-  { label: 'In Progress', color: 'var(--yellow-60,#F59E0B)' },
+  { label: 'In Progress', color: 'var(--status-progress,var(--yellow-60,#F59E0B))' },
   { label: 'Not Uploaded', color: 'var(--red-60,#DC2626)' },
 ];
 
@@ -131,11 +131,11 @@ export const PATCH_QUICK_FILTERS: QuickFilterDef[] = [
 export const DEPLOY_STATUS_OPTIONS = [
   { label: 'Draft', color: '#94A3B8' },
   { label: 'Ready to Deploy', color: 'var(--detail-accent,#3D8BD0)' },
-  { label: 'In Progress', color: 'var(--yellow-60,#F59E0B)' },
+  { label: 'In Progress', color: 'var(--status-progress,var(--yellow-60,#F59E0B))' },
   /* A run someone paused from its detail page (deploymentPauseStore). */
   { label: 'Paused', color: 'var(--yellow-60,#EAB308)' },
   { label: 'Completed', color: 'var(--green-50,#22C55E)' },
-  { label: 'Cancelled', color: '#64748B' },
+  { label: 'Cancelled', color: 'var(--pal-neutral-80,#64748B)' },
   { label: 'Expired', color: 'var(--red-60,#DC2626)' },
 ];
 

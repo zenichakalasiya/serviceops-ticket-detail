@@ -18,7 +18,118 @@ import { setVmCveUi, setVmEpColUi, setVmEpUi, setVmFunnelUi, setVmKpiUi, setVmKp
 import { BUILDERS, setFormStudioUi, useFormStudioUi } from './formStudioUi';
 import { formModuleBySlug } from './formStudioData';
 import { DEPLOY_POLICY_UI_TIPS, setDeployPolicyUi, useDeployPolicyUi } from './deploymentPolicyUi';
-import { setWorkflowUi, useWorkflowUi } from './workflow/workflowUi';
+import { setWorkflowUi, useWorkflowUi, useWorkflowHistoryUi, setWorkflowHistoryUi } from './workflow/workflowUi';
+import { AI_GLOWS, AI_PILLS, AI_THEMES, setAiPill, setAiTheme, useAiPill, useAiTheme, AI_PANELS, AI_PLACEMENTS, setAiGlow, setAiPanel, setAiPlacement, useAiGlow, useAiPanel, useAiPlacement } from './iris/aiPlacementUi';
+import { AiSparkle } from './AiSparkle';
+import { Tooltip as AiTip, TooltipTrigger as AiTipTrigger, TooltipContent as AiTipContent } from './ui/tooltip';
+
+/** Where the global AI chat opens from — V1…V5 to compare (Zeni, 17 Dec 2026). See iris/aiPlacementUi.ts. */
+function AiPlacementSwitch() {
+  const v = useAiPlacement();
+  return (
+    <div className="pill-track" title="AI chat placement">
+      {AI_PLACEMENTS.map((p) => (
+        <AiTip key={p.id}>
+          <AiTipTrigger asChild>
+            <button type="button" aria-pressed={v === p.id} onClick={() => setAiPlacement(p.id)}>{p.id.toUpperCase()}</button>
+          </AiTipTrigger>
+          <AiTipContent side="bottom">{p.id.toUpperCase()} · {p.tip}</AiTipContent>
+        </AiTip>
+      ))}
+    </div>
+  );
+}
+
+/** V1 only: the gradient around the chat panel, G1…G6 (Zeni, 17 Dec 2026). */
+function AiGlowSwitch() {
+  const v = useAiPlacement();
+  const g = useAiGlow();
+  if (v !== 'v1') return null;
+  return (
+    <div className="pill-track" title="Gradient around the AI chat">
+      {AI_GLOWS.map((o) => (
+        <AiTip key={o.id}>
+          <AiTipTrigger asChild>
+            <button type="button" aria-pressed={g === o.id} onClick={() => setAiGlow(o.id)}>{o.id.toUpperCase()}</button>
+          </AiTipTrigger>
+          <AiTipContent side="bottom">{o.id.toUpperCase()} · {o.tip}</AiTipContent>
+        </AiTip>
+      ))}
+    </div>
+  );
+}
+
+/** The chat panel's AI theme, T0…T4, V1 only (Zeni, 21 Dec 2026). */
+function AiThemeSwitch() {
+  const v = useAiPlacement();
+  const t = useAiTheme();
+  if (v !== 'v1') return null;
+  return (
+    <div className="pill-track" title="AI theme of the chat panel">
+      {AI_THEMES.map((o) => (
+        <AiTip key={o.id}>
+          <AiTipTrigger asChild>
+            <button type="button" aria-pressed={t === o.id} onClick={() => setAiTheme(o.id)}>{o.id.toUpperCase()}</button>
+          </AiTipTrigger>
+          <AiTipContent side="bottom">{o.id.toUpperCase()} · {o.tip}</AiTipContent>
+        </AiTip>
+      ))}
+    </div>
+  );
+}
+
+/** The small floating chat box's look, S1…S5, V1 only (Zeni, 21 Dec 2026). */
+function AiPillSwitch() {
+  const v = useAiPlacement();
+  const p = useAiPill();
+  if (v !== 'v1') return null;
+  return (
+    <div className="pill-track" title="Look of the small AI chat box">
+      {AI_PILLS.map((o) => (
+        <AiTip key={o.id}>
+          <AiTipTrigger asChild>
+            <button type="button" aria-pressed={p === o.id} onClick={() => setAiPill(o.id)}>{o.id.toUpperCase()}</button>
+          </AiTipTrigger>
+          <AiTipContent side="bottom">{o.id.toUpperCase()} · {o.tip}</AiTipContent>
+        </AiTip>
+      ))}
+    </div>
+  );
+}
+
+/** The chat panel's look, P1…P4, every option (Zeni, 18 Dec 2026). */
+function AiPanelSwitch() {
+  const p = useAiPanel();
+  return (
+    <div className="pill-track" title="AI chat panel look">
+      {AI_PANELS.map((o) => (
+        <AiTip key={o.id}>
+          <AiTipTrigger asChild>
+            <button type="button" aria-pressed={p === o.id} onClick={() => setAiPanel(o.id)}>{o.id.toUpperCase()}</button>
+          </AiTipTrigger>
+          <AiTipContent side="bottom">{o.id.toUpperCase()} · {o.tip}</AiTipContent>
+        </AiTip>
+      ))}
+    </div>
+  );
+}
+
+/** V2: Ask AI in the top bar. The chat first opens as a floating card under the bar. */
+function AskAiTopButton() {
+  const v = useAiPlacement();
+  if (v !== 'v2') return null;
+  return (
+    <button
+      type="button"
+      onClick={() => import('./iris/AiLauncher').then((m) => m.openForPlacement('v2'))}
+      title="Ask AI (Ctrl+J)"
+      className="flex h-8 items-center gap-1.5 rounded px-2.5 text-[13px] font-medium text-[color:var(--detail-text,#364658)]"
+      style={{ background: 'linear-gradient(var(--page-background-color,#fff), var(--page-background-color,#fff)) padding-box, linear-gradient(90deg, rgba(76,177,254,.85) 0%, rgba(115,30,251,.85) 45%, rgba(249,17,227,.85) 100%) border-box', border: '1.5px solid transparent' }}
+    >
+      <AiSparkle size={15} /> Ask AI
+    </button>
+  );
+}
 
 /** Exported so the Support Portal preview renders the same mark the product header does. */
 export function MotadataLogo() {
@@ -42,7 +153,7 @@ export function MotadataLogo() {
           <path d={svgPaths.p2e79a972} fill="url(#paint6_linear_1_3107)" id="Ellipse 2" />
           <g id="Final">
             <path d={svgPaths.p3d83bd80} fill="var(--fill-0, #0F4F81)" id="Path 13" />
-            <path d={svgPaths.pa18dc00} fill="var(--fill-0, #31BADA)" id="Path 14" />
+            <path d={svgPaths.pa18dc00} fill="var(--fill-0, var(--pal-cyan-50,#31BADA))" id="Path 14" />
             <path d={svgPaths.p69ff70} fill="var(--fill-0, #5FBD6C)" id="Path 15" />
           </g>
           <g id="Final-2">
@@ -63,7 +174,7 @@ export function MotadataLogo() {
             <stop offset="0.35" stopColor="var(--cyan-60,#1885C6)" />
             <stop offset="0.56" stopColor="var(--cyan-60,#1F92CB)" />
             <stop offset="0.79" stopColor="var(--cyan-50,#29A9D4)" />
-            <stop offset="0.92" stopColor="#31BADA" />
+            <stop offset="0.92" stopColor="var(--pal-cyan-50,#31BADA)" />
           </linearGradient>
           <linearGradient gradientUnits="userSpaceOnUse" id="paint1_linear_1_3107" x1="34.8391" x2="88.3674" y1="25.0435" y2="26.3329">
             <stop stopColor="#10122A" />
@@ -72,7 +183,7 @@ export function MotadataLogo() {
             <stop offset="0.35" stopColor="var(--cyan-60,#1680C4)" />
             <stop offset="0.46" stopColor="var(--cyan-60,#1C8DC9)" />
             <stop offset="0.65" stopColor="var(--cyan-50,#2CB0D6)" />
-            <stop offset="0.7" stopColor="#31BADA" />
+            <stop offset="0.7" stopColor="var(--pal-cyan-50,#31BADA)" />
             <stop offset="0.84" stopColor="var(--teal-60,#43BBAA)" />
             <stop offset="1" stopColor="var(--green-50,#59BC6E)" />
           </linearGradient>
@@ -83,7 +194,7 @@ export function MotadataLogo() {
             <stop offset="0.35" stopColor="var(--cyan-60,#1680C4)" />
             <stop offset="0.46" stopColor="var(--cyan-60,#1C8DC9)" />
             <stop offset="0.65" stopColor="var(--cyan-50,#2CB0D6)" />
-            <stop offset="0.7" stopColor="#31BADA" />
+            <stop offset="0.7" stopColor="var(--pal-cyan-50,#31BADA)" />
             <stop offset="0.84" stopColor="var(--teal-60,#43BBAA)" />
             <stop offset="1" stopColor="var(--green-50,#59BC6E)" />
           </linearGradient>
@@ -94,7 +205,7 @@ export function MotadataLogo() {
             <stop offset="0.35" stopColor="var(--cyan-60,#1680C4)" />
             <stop offset="0.46" stopColor="var(--cyan-60,#1C8DC9)" />
             <stop offset="0.65" stopColor="var(--cyan-50,#2CB0D6)" />
-            <stop offset="0.7" stopColor="#31BADA" />
+            <stop offset="0.7" stopColor="var(--pal-cyan-50,#31BADA)" />
             <stop offset="0.84" stopColor="var(--teal-60,#43BBAA)" />
             <stop offset="1" stopColor="var(--green-50,#59BC6E)" />
           </linearGradient>
@@ -105,7 +216,7 @@ export function MotadataLogo() {
             <stop offset="0.35" stopColor="var(--cyan-60,#1680C4)" />
             <stop offset="0.46" stopColor="var(--cyan-60,#1C8DC9)" />
             <stop offset="0.65" stopColor="var(--cyan-50,#2CB0D6)" />
-            <stop offset="0.7" stopColor="#31BADA" />
+            <stop offset="0.7" stopColor="var(--pal-cyan-50,#31BADA)" />
             <stop offset="0.84" stopColor="var(--teal-60,#43BBAA)" />
             <stop offset="1" stopColor="var(--green-50,#59BC6E)" />
           </linearGradient>
@@ -116,7 +227,7 @@ export function MotadataLogo() {
             <stop offset="0.83" stopColor="var(--cyan-60,#1B8AC8)" />
             <stop offset="0.88" stopColor="var(--cyan-60,#2197CD)" />
             <stop offset="0.92" stopColor="var(--cyan-50,#29AAD4)" />
-            <stop offset="0.95" stopColor="#31BADA" />
+            <stop offset="0.95" stopColor="var(--pal-cyan-50,#31BADA)" />
           </linearGradient>
           <linearGradient gradientUnits="userSpaceOnUse" id="paint6_linear_1_3107" x1="-16.1904" x2="105.383" y1="14.6839" y2="32.3007">
             <stop stopColor="#10122A" />
@@ -127,7 +238,7 @@ export function MotadataLogo() {
             <stop offset="0.64" stopColor="var(--cyan-60,#1885C6)" />
             <stop offset="0.75" stopColor="var(--cyan-60,#1F92CB)" />
             <stop offset="0.86" stopColor="var(--cyan-50,#29A9D4)" />
-            <stop offset="0.92" stopColor="#31BADA" />
+            <stop offset="0.92" stopColor="var(--pal-cyan-50,#31BADA)" />
           </linearGradient>
         </defs>
       </svg>
@@ -177,6 +288,25 @@ function WorkflowUiSwitch() {
     <div className="pill-track" title="Workflow builder version">
       <button type="button" aria-pressed={v === 'v1'} onClick={() => setWorkflowUi('v1')}>V1</button>
       <button type="button" aria-pressed={v === 'v2'} onClick={() => setWorkflowUi('v2')}>V2</button>
+    </div>
+  );
+}
+
+/** History V1 | V2 — the workflow's version history: side drawer (V1) or full page (V2). Only while a workflow is open. */
+function WorkflowHistoryUiSwitch() {
+  const [hash, setHash] = useState(() => location.hash);
+  const v = useWorkflowHistoryUi();
+  useEffect(() => {
+    const on = () => setHash(location.hash);
+    window.addEventListener('hashchange', on);
+    const t = window.setInterval(on, 500);
+    return () => { window.removeEventListener('hashchange', on); window.clearInterval(t); };
+  }, []);
+  if (!/^#\/admin\/workflow\/[^/?]+/.test(hash)) return null;
+  return (
+    <div className="pill-track" title="Version history design">
+      <button type="button" aria-pressed={v === 'v1'} onClick={() => setWorkflowHistoryUi('v1')}>History V1</button>
+      <button type="button" aria-pressed={v === 'v2'} onClick={() => setWorkflowHistoryUi('v2')}>V2</button>
     </div>
   );
 }
@@ -397,14 +527,21 @@ interface HeaderProps {
 
 export function Header({ selectedCount, onOpenAdmin }: HeaderProps) {
   return (
-    <header className="flex h-[56px] items-center justify-between border-b border-[color:var(--detail-border,#e5e7eb)] bg-[color:var(--page-background-color,#fff)] px-6">
+    <header data-topbar="" className="flex h-[56px] items-center justify-between border-b border-[color:var(--detail-border,#e5e7eb)] bg-[color:var(--page-background-color,#fff)] px-6">
       <div className="flex items-center gap-4">
         <MotadataLogo />
+        <AiPlacementSwitch />
+        {false && <AiGlowSwitch />}{/* G1 is final (Zeni, 21 Dec 2026); G2–G6 stay built */}
+        {false && <AiPillSwitch />}{/* S6 is final (Zeni, 21 Dec 2026); S1–S9 stay built */}
+        {false && <AiThemeSwitch />}{/* plain background + T2 cards are final (Zeni, 21 Dec 2026) */}
+        {/* P1 is FINAL (Zeni, 20 Dec 2026): FINAL_AI_PANEL in iris/aiPlacementUi.ts; the switch stays built. */}
+        {false && <AiPanelSwitch />}
         {/* V3 is FINAL (Zeni, 12 Oct 2026): the switch is hidden; V1, V2 and V4 stay built.
             Restoring it is this line plus FINAL_UI in FormRuleEditor. */}
         {false && <FormRuleUiSwitch />}
         <FormRuleReleaseSwitch />
         <WorkflowUiSwitch />
+        <WorkflowHistoryUiSwitch />
         <CreateFormUiSwitch />
         <FormStudioUiSwitch />
         {/* Hidden: V2 is the only rule-group builder (29 Oct 2026). */}
@@ -425,6 +562,7 @@ export function Header({ selectedCount, onOpenAdmin }: HeaderProps) {
         {false && <CreateMenuButton />}
 
         {/* Global Search — before Calendar. Hides itself for a role with nothing to search. */}
+        <AskAiTopButton />
         <GlobalSearchButton />
 
         <button className="flex h-[32px] w-[32px] items-center justify-center rounded text-[color:var(--detail-text-secondary,#6b7280)] hover:bg-[color:var(--detail-segment-active-bg,#f3f4f6)]">

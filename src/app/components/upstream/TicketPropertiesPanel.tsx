@@ -6,6 +6,7 @@ import { Search, Filter, X, ChevronDown, ChevronRight, ChevronUp, Clock, Calenda
 import { AiSparkle } from './AiSparkle';
 import { createPortal } from 'react-dom';
 import { Tooltip, TooltipTrigger, TooltipContent } from '../ui/tooltip';
+import { MarqueeText } from '../MarqueeText';
 import { VipPill, isVipRequester } from '../VipPill';
 import { isFirstResponseBreached } from '../HeaderAlertPills';
 import { SystemFieldsRenderer } from './SystemFieldsRenderer';
@@ -1797,7 +1798,7 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
                     <div className="app-menu absolute right-0 top-full mt-1 w-[180px] bg-[color:var(--dropdown-background,#fff)] rounded-lg shadow-lg border border-[color:var(--detail-border,#DFE5ED)] py-1 z-50">
                       <button
                         className={`w-full flex items-center justify-between px-4 py-2 text-[13px] hover:bg-[color:var(--detail-surface,#F9FAFB)] transition-colors ${
-                          selectedFilter === 'all' ? 'text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text,#364658)]'
+                          selectedFilter === 'all' ? 'text-[color:var(--detail-text,#334155)]' : 'text-[color:var(--detail-text-secondary,#6b7280)]'
                         }`}
                         onClick={() => {
                           setSelectedFilter('all');
@@ -1809,7 +1810,7 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
                       </button>
                       <button
                         className={`w-full flex items-center justify-between px-4 py-2 text-[13px] hover:bg-[color:var(--detail-surface,#F9FAFB)] transition-colors ${
-                          selectedFilter === 'empty' ? 'text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text,#364658)]'
+                          selectedFilter === 'empty' ? 'text-[color:var(--detail-text,#334155)]' : 'text-[color:var(--detail-text-secondary,#6b7280)]'
                         }`}
                         onClick={() => {
                           setSelectedFilter('empty');
@@ -1821,7 +1822,7 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
                       </button>
                       <button
                         className={`w-full flex items-center justify-between px-4 py-2 text-[13px] hover:bg-[color:var(--detail-surface,#F9FAFB)] transition-colors ${
-                          selectedFilter === 'filled' ? 'text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text,#364658)]'
+                          selectedFilter === 'filled' ? 'text-[color:var(--detail-text,#334155)]' : 'text-[color:var(--detail-text-secondary,#6b7280)]'
                         }`}
                         onClick={() => {
                           setSelectedFilter('filled');
@@ -1833,7 +1834,7 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
                       </button>
                       <button
                         className={`w-full flex items-center justify-between px-4 py-2 text-[13px] hover:bg-[color:var(--detail-surface,#F9FAFB)] transition-colors ${
-                          selectedFilter === 'required' ? 'text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text,#364658)]'
+                          selectedFilter === 'required' ? 'text-[color:var(--detail-text,#334155)]' : 'text-[color:var(--detail-text-secondary,#6b7280)]'
                         }`}
                         onClick={() => {
                           setSelectedFilter('required');
@@ -3249,28 +3250,26 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
                   >
                     <FileTypeBadge name={attachment.name} />
                     <span className="flex min-w-0 flex-1 flex-col">
-                      <span className="truncate text-xs font-medium text-[color:var(--detail-text,#364658)]" title={attachment.name}>{attachment.name}</span>
+                      <MarqueeText text={attachment.name} className="text-xs font-medium text-[color:var(--detail-text,#364658)]" />
                       <span className="truncate text-[10px] leading-tight text-[color:var(--detail-text-muted,#7B8FA5)]">{attachment.size} • {attachment.uploadedBy}</span>
                     </span>
                   </button>
                   <div
                     className="absolute inset-y-px right-px flex items-center gap-0.5 rounded-r pl-8 pr-1.5 opacity-0 transition-opacity group-hover/file:opacity-100"
-                    style={{ background: `linear-gradient(to right, ${highlightAttachments ? 'rgba(235,245,255,0)' : 'rgba(255,255,255,0)'} 0%, ${highlightAttachments ? '#EBF5FF' : '#FFFFFF'} 42%)` }}
+                    style={{ background: `linear-gradient(to right, transparent 0%, ${highlightAttachments ? 'var(--detail-pill-bg,#EBF5FF)' : 'var(--page-background-color,#FFFFFF)'} 42%)` }}
                   >
-                    <button
+                    <Tooltip><TooltipTrigger asChild><button
                       onClick={() => toast.success(`Downloading ${attachment.name}`)}
                       className="flex size-6 items-center justify-center rounded hover:bg-[color:var(--detail-segment-active-bg,#EEF2F6)]"
-                      title="Download"
                     >
                       <Download className="size-3.5 text-[color:var(--detail-text-muted,#7B8FA5)]" />
-                    </button>
-                    <button
+                    </button></TooltipTrigger><TooltipContent side="top">Download</TooltipContent></Tooltip>
+                    <Tooltip><TooltipTrigger asChild><button
                       onClick={() => handleDeleteAttachment(attachment.id)}
                       className="flex size-6 items-center justify-center rounded hover:bg-[color:var(--detail-tag-danger-bg,#FEF3F2)]"
-                      title="Delete"
                     >
                       <Trash2 className="size-3.5 text-[color:var(--red-60,#EF4444)]" />
-                    </button>
+                    </button></TooltipTrigger><TooltipContent side="top">Delete</TooltipContent></Tooltip>
                   </div>
                 </div>
               ))}
@@ -3569,7 +3568,7 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
                 {n.name && <div className="text-[13px] font-semibold text-[color:var(--detail-text,#364658)] mb-0.5 pr-12">{n.name}</div>}
                 <p className="text-[13px] text-[color:var(--detail-text,#364658)] leading-relaxed whitespace-pre-wrap break-words">{n.text}</p>
                 {/* Hover actions */}
-                <div className="absolute top-2 right-2 hidden group-hover:flex items-center gap-0.5 bg-[color:var(--detail-tag-warning-bg,#FFFBEB)] rounded">
+                <div data-note-actions="" className="absolute top-2 right-2 hidden group-hover:flex items-center gap-0.5 bg-[color:var(--detail-tag-warning-bg,#FFFBEB)] rounded">
                   <button onClick={() => openEditNote(n)} title="Edit" className="size-6 flex items-center justify-center rounded text-[color:var(--detail-text-muted,#7B8FA5)] hover:text-[color:var(--detail-accent,#3D8BD0)] hover:bg-[color:var(--detail-tag-warning-bg,#FBEFC8)] transition-colors">
                     <Edit size={13} />
                   </button>
@@ -3711,14 +3710,10 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
                   <button
                     key={f}
                     onClick={() => setSimilarFilter(f)}
-                    className={`inline-flex items-center gap-1 px-2.5 py-1 rounded text-[11px] font-medium border transition-colors ${
-                      similarFilter === f
-                        ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--detail-pill-bg,#EBF5FF)] text-[color:var(--detail-accent,#3D8BD0)]'
-                        : 'border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] text-[color:var(--detail-text-muted,#7B8FA5)] hover:bg-[color:var(--detail-surface,#F5F7FA)]'
-                    }`}
+                    data-switch="" aria-pressed={similarFilter === f} className={`inline-flex items-center gap-1 px-2.5 py-1 rounded text-[12px] font-medium transition-colors ${similarFilter === f ? 'border border-[color:var(--switch-active-border,var(--detail-accent,#3D8BD0))] bg-[color:var(--switch-active-bg,var(--detail-pill-bg,#EBF5FF))] text-[color:var(--switch-active-text,var(--detail-accent,#3D8BD0))]' : 'border border-[color:var(--switch-border,var(--default-button-border,#DFE5ED))] bg-[color:var(--switch-bg,var(--page-background-color,#fff))] text-[color:var(--switch-text,var(--default-button-text,#364658))] hover:bg-[color:var(--switch-hover-bg,var(--dropdown-hover-background,#F5F7FA))] hover:border-[color:var(--switch-hover-border,var(--detail-accent,#3D8BD0))]'}`}
                   >
                     {f}
-                    <span className={`text-[10px] ${similarFilter === f ? 'text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text-faint,#9CA3AF)]'}`}>{count}</span>
+                    <span className={`inline-flex items-center justify-center min-w-[18px] h-[18px] px-1 rounded-full text-[11px] font-semibold tabular-nums ${similarFilter === f ? 'bg-[color:var(--switch-count-on-bg,var(--primary-button-bg,#3D8BD0))] text-[color:var(--switch-count-on-text,var(--primary-button-text,#fff))]' : 'bg-[color:var(--switch-count-bg,var(--detail-segment-active-bg,#EEF2F6))] text-[color:var(--switch-count-text,var(--detail-text-secondary,#64748B))]'}`}>{count}</span>
                   </button>
                 );
               })}
@@ -3729,7 +3724,7 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
               {availableSimilarTickets.filter((t) => similarFilter === 'All' || t.type === similarFilter).map((ticket) => (
                 <div
                   key={ticket.id}
-                  className="rounded-[10px] bg-[color:var(--detail-surface,#F9FAFB)] px-3 py-2.5 hover:bg-[color:var(--detail-segment-active-bg,#F3F5F8)] transition-colors cursor-pointer relative group"
+                  data-sugg-card="" className="rounded-[10px] bg-[color:var(--detail-surface,#F9FAFB)] px-3 py-2.5 hover:bg-[color:var(--detail-segment-active-bg,#F3F5F8)] transition-colors cursor-pointer relative group"
                   onMouseEnter={() => setHoveredTicketId(ticket.id)}
                   onMouseLeave={() => setHoveredTicketId(null)}
                   onClick={() => onOpenRelation?.({ id: ticket.id, type: ticket.type ?? 'Request', ticketId: ticket.id, subject: ticket.title, status: ticket.status, priority: 'Medium', assignedTo: { name: ticket.assignee } })}
@@ -3809,7 +3804,7 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
             {/* Knowledge Cards */}
             <div className="space-y-2">
               {/* Card 1 */}
-              <div className="rounded-[10px] bg-[color:var(--detail-surface,#F9FAFB)] px-3 py-2.5 hover:bg-[color:var(--detail-segment-active-bg,#F3F5F8)] transition-colors cursor-pointer">
+              <div data-sugg-card="" className="rounded-[10px] bg-[color:var(--detail-surface,#F9FAFB)] px-3 py-2.5 hover:bg-[color:var(--detail-segment-active-bg,#F3F5F8)] transition-colors cursor-pointer">
                 <div className="flex items-start justify-between gap-2 mb-2">
                   <div className="flex-1">
                     <span className="inline-block px-2 py-0.5 rounded text-[10px] font-medium bg-[color:var(--detail-pill-bg,#EBF5FF)] text-[color:var(--detail-accent,#3D8BD0)] mb-1">
@@ -3830,7 +3825,7 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
               </div>
 
               {/* Card 2 */}
-              <div className="rounded-[10px] bg-[color:var(--detail-surface,#F9FAFB)] px-3 py-2.5 hover:bg-[color:var(--detail-segment-active-bg,#F3F5F8)] transition-colors cursor-pointer">
+              <div data-sugg-card="" className="rounded-[10px] bg-[color:var(--detail-surface,#F9FAFB)] px-3 py-2.5 hover:bg-[color:var(--detail-segment-active-bg,#F3F5F8)] transition-colors cursor-pointer">
                 <div className="flex items-start justify-between gap-2 mb-2">
                   <div className="flex-1">
                     <span className="inline-block px-2 py-0.5 rounded text-[10px] font-medium bg-[color:var(--detail-pill-bg,#EBF5FF)] text-[color:var(--detail-accent,#3D8BD0)] mb-1">
@@ -3851,7 +3846,7 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
               </div>
 
               {/* Card 3 */}
-              <div className="rounded-[10px] bg-[color:var(--detail-surface,#F9FAFB)] px-3 py-2.5 hover:bg-[color:var(--detail-segment-active-bg,#F3F5F8)] transition-colors cursor-pointer">
+              <div data-sugg-card="" className="rounded-[10px] bg-[color:var(--detail-surface,#F9FAFB)] px-3 py-2.5 hover:bg-[color:var(--detail-segment-active-bg,#F3F5F8)] transition-colors cursor-pointer">
                 <div className="flex items-start justify-between gap-2 mb-2">
                   <div className="flex-1">
                     <span className="inline-block px-2 py-0.5 rounded text-[10px] font-medium bg-[color:var(--detail-pill-bg,#EBF5FF)] text-[color:var(--detail-accent,#3D8BD0)] mb-1">
@@ -4653,10 +4648,9 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
             </>
         )}
 
-        {/* Ask AI Block - Always at Bottom */}
+        {/* Ask AI Block: removed (Zeni, 18 Dec 2026) — the floating AI box (iris/AiLauncher) replaces it and now carries the tour hook. */}
         <div
-          className={`flex-shrink-0 relative ${activeGroup === 'chatbot' ? '' : 'px-4 pb-3 pt-3 bg-[color:var(--page-background-color,#fff)]'}`}
-          data-onboarding="ai-prompt-box"
+          className={`hidden flex-shrink-0 relative ${activeGroup === 'chatbot' ? '' : 'px-4 pb-3 pt-3 bg-[color:var(--page-background-color,#fff)]'}`}
         >
           {/* Gradient Fade Overlay at Top */}
           {activeGroup !== 'chatbot' && (
@@ -4723,13 +4717,13 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
                 }
                 setActiveGroup('properties');
               }}
-              className={`size-8 flex items-center justify-center rounded border transition-all ${
+              data-switch="" aria-pressed={activeGroup === 'properties'} className={`size-8 flex items-center justify-center rounded border transition-all ${
                 activeGroup === 'properties'
-                  ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--detail-pill-bg,#EBF5FF)] text-[color:var(--detail-accent,#3D8BD0)]'
-                  : 'border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] hover:bg-[color:var(--detail-surface,#F9FAFB)] hover:border-[color:var(--detail-accent,#3D8BD0)] text-[color:var(--detail-text,#364658)]'
+                  ? 'border border-[color:var(--switch-active-border,var(--detail-accent,#3D8BD0))] bg-[color:var(--switch-active-bg,var(--detail-pill-bg,#EBF5FF))] text-[color:var(--switch-active-text,var(--detail-accent,#3D8BD0))]'
+                  : 'border border-[color:var(--switch-border,var(--default-button-border,#DFE5ED))] bg-[color:var(--switch-bg,var(--page-background-color,#fff))] text-[color:var(--switch-text,var(--default-button-text,#364658))] hover:bg-[color:var(--switch-hover-bg,var(--dropdown-hover-background,#F5F7FA))] hover:border-[color:var(--switch-hover-border,var(--detail-accent,#3D8BD0))]'
               }`}
             >
-              <FileText size={16} className={activeGroup === 'properties' ? 'text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text,#364658)]'} />
+              <FileText size={16} className={activeGroup === 'properties' ? 'text-[color:var(--detail-text,#334155)]' : 'text-[color:var(--detail-text-secondary,#6b7280)]'} />
             </button>
           </TooltipTrigger>
           <TooltipContent>{propertiesTitle ?? (assetMode ? 'Asset Properties' : 'Request Properties')}</TooltipContent>
@@ -4746,13 +4740,13 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
                   }
                   setActiveGroup('users');
                 }}
-                className={`size-8 flex items-center justify-center rounded border transition-all ${
+                data-switch="" aria-pressed={activeGroup === 'users'} className={`size-8 flex items-center justify-center rounded border transition-all ${
                   activeGroup === 'users'
-                    ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--detail-pill-bg,#EBF5FF)] text-[color:var(--detail-accent,#3D8BD0)]'
-                    : 'border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] hover:bg-[color:var(--detail-surface,#F9FAFB)] hover:border-[color:var(--detail-accent,#3D8BD0)] text-[color:var(--detail-text,#364658)]'
+                    ? 'border border-[color:var(--switch-active-border,var(--detail-accent,#3D8BD0))] bg-[color:var(--switch-active-bg,var(--detail-pill-bg,#EBF5FF))] text-[color:var(--switch-active-text,var(--detail-accent,#3D8BD0))]'
+                    : 'border border-[color:var(--switch-border,var(--default-button-border,#DFE5ED))] bg-[color:var(--switch-bg,var(--page-background-color,#fff))] text-[color:var(--switch-text,var(--default-button-text,#364658))] hover:bg-[color:var(--switch-hover-bg,var(--dropdown-hover-background,#F5F7FA))] hover:border-[color:var(--switch-hover-border,var(--detail-accent,#3D8BD0))]'
                 }`}
               >
-                <Users size={16} className={activeGroup === 'users' ? 'text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text,#364658)]'} />
+                <Users size={16} className={activeGroup === 'users' ? 'text-[color:var(--detail-text,#334155)]' : 'text-[color:var(--detail-text-secondary,#6b7280)]'} />
               </button>
             </TooltipTrigger>
             <TooltipContent>Members</TooltipContent>
@@ -4773,13 +4767,13 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
                   }
                   setActiveGroup('users');
                 }}
-                className={`size-8 flex items-center justify-center rounded border transition-all ${
+                data-switch="" aria-pressed={activeGroup === 'users'} className={`size-8 flex items-center justify-center rounded border transition-all ${
                   activeGroup === 'users'
-                    ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--detail-pill-bg,#EBF5FF)] text-[color:var(--detail-accent,#3D8BD0)]'
-                    : 'border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] hover:bg-[color:var(--detail-surface,#F9FAFB)] hover:border-[color:var(--detail-accent,#3D8BD0)] text-[color:var(--detail-text,#364658)]'
+                    ? 'border border-[color:var(--switch-active-border,var(--detail-accent,#3D8BD0))] bg-[color:var(--switch-active-bg,var(--detail-pill-bg,#EBF5FF))] text-[color:var(--switch-active-text,var(--detail-accent,#3D8BD0))]'
+                    : 'border border-[color:var(--switch-border,var(--default-button-border,#DFE5ED))] bg-[color:var(--switch-bg,var(--page-background-color,#fff))] text-[color:var(--switch-text,var(--default-button-text,#364658))] hover:bg-[color:var(--switch-hover-bg,var(--dropdown-hover-background,#F5F7FA))] hover:border-[color:var(--switch-hover-border,var(--detail-accent,#3D8BD0))]'
                 }`}
               >
-                <Users size={16} className={activeGroup === 'users' ? 'text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text,#364658)]'} />
+                <Users size={16} className={activeGroup === 'users' ? 'text-[color:var(--detail-text,#334155)]' : 'text-[color:var(--detail-text-secondary,#6b7280)]'} />
               </button>
             </TooltipTrigger>
             <TooltipContent>Users</TooltipContent>
@@ -4798,13 +4792,13 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
                   }
                   setActiveGroup('notes');
                 }}
-                className={`size-8 flex items-center justify-center rounded border transition-all ${
+                data-switch="" aria-pressed={activeGroup === 'notes'} className={`size-8 flex items-center justify-center rounded border transition-all ${
                   activeGroup === 'notes'
-                    ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--detail-pill-bg,#EBF5FF)] text-[color:var(--detail-accent,#3D8BD0)]'
-                    : 'border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] hover:bg-[color:var(--detail-surface,#F9FAFB)] hover:border-[color:var(--detail-accent,#3D8BD0)] text-[color:var(--detail-text,#364658)]'
+                    ? 'border border-[color:var(--switch-active-border,var(--detail-accent,#3D8BD0))] bg-[color:var(--switch-active-bg,var(--detail-pill-bg,#EBF5FF))] text-[color:var(--switch-active-text,var(--detail-accent,#3D8BD0))]'
+                    : 'border border-[color:var(--switch-border,var(--default-button-border,#DFE5ED))] bg-[color:var(--switch-bg,var(--page-background-color,#fff))] text-[color:var(--switch-text,var(--default-button-text,#364658))] hover:bg-[color:var(--switch-hover-bg,var(--dropdown-hover-background,#F5F7FA))] hover:border-[color:var(--switch-hover-border,var(--detail-accent,#3D8BD0))]'
                 }`}
               >
-                <StickyNote size={16} className={activeGroup === 'notes' ? 'text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text,#364658)]'} />
+                <StickyNote size={16} className={activeGroup === 'notes' ? 'text-[color:var(--detail-text,#334155)]' : 'text-[color:var(--detail-text-secondary,#6b7280)]'} />
               </button>
             </TooltipTrigger>
             <TooltipContent>Notes</TooltipContent>
@@ -4822,13 +4816,13 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
                   }
                   setActiveGroup('affected-products');
                 }}
-                className={`size-8 flex items-center justify-center rounded border transition-all ${
+                data-switch="" aria-pressed={activeGroup === 'affected-products'} className={`size-8 flex items-center justify-center rounded border transition-all ${
                   activeGroup === 'affected-products'
-                    ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--detail-pill-bg,#EBF5FF)] text-[color:var(--detail-accent,#3D8BD0)]'
-                    : 'border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] hover:bg-[color:var(--detail-surface,#F9FAFB)] hover:border-[color:var(--detail-accent,#3D8BD0)] text-[color:var(--detail-text,#364658)]'
+                    ? 'border border-[color:var(--switch-active-border,var(--detail-accent,#3D8BD0))] bg-[color:var(--switch-active-bg,var(--detail-pill-bg,#EBF5FF))] text-[color:var(--switch-active-text,var(--detail-accent,#3D8BD0))]'
+                    : 'border border-[color:var(--switch-border,var(--default-button-border,#DFE5ED))] bg-[color:var(--switch-bg,var(--page-background-color,#fff))] text-[color:var(--switch-text,var(--default-button-text,#364658))] hover:bg-[color:var(--switch-hover-bg,var(--dropdown-hover-background,#F5F7FA))] hover:border-[color:var(--switch-hover-border,var(--detail-accent,#3D8BD0))]'
                 }`}
               >
-                <Layers size={16} className={activeGroup === 'affected-products' ? 'text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text,#364658)]'} />
+                <Layers size={16} className={activeGroup === 'affected-products' ? 'text-[color:var(--detail-text,#334155)]' : 'text-[color:var(--detail-text-secondary,#6b7280)]'} />
               </button>
             </TooltipTrigger>
             <TooltipContent>Affected Products</TooltipContent>
@@ -4848,15 +4842,15 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
                 }
                 setActiveGroup('activity');
               }}
-              className={`size-8 flex items-center justify-center rounded border transition-all ${
+              data-switch="" aria-pressed={activeGroup === 'activity'} className={`size-8 flex items-center justify-center rounded border transition-all ${
                 activeGroup === 'activity'
-                  ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--detail-pill-bg,#EBF5FF)] text-[color:var(--detail-accent,#3D8BD0)]'
-                  : 'border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] hover:bg-[color:var(--detail-surface,#F9FAFB)] hover:border-[color:var(--detail-accent,#3D8BD0)] text-[color:var(--detail-text,#364658)]'
+                  ? 'border border-[color:var(--switch-active-border,var(--detail-accent,#3D8BD0))] bg-[color:var(--switch-active-bg,var(--detail-pill-bg,#EBF5FF))] text-[color:var(--switch-active-text,var(--detail-accent,#3D8BD0))]'
+                  : 'border border-[color:var(--switch-border,var(--default-button-border,#DFE5ED))] bg-[color:var(--switch-bg,var(--page-background-color,#fff))] text-[color:var(--switch-text,var(--default-button-text,#364658))] hover:bg-[color:var(--switch-hover-bg,var(--dropdown-hover-background,#F5F7FA))] hover:border-[color:var(--switch-hover-border,var(--detail-accent,#3D8BD0))]'
               }`}
             >
               {assetMode && !taskMode
-                ? <Paperclip size={16} className={activeGroup === 'activity' ? 'text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text,#364658)]'} />
-                : <Activity size={16} className={activeGroup === 'activity' ? 'text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text,#364658)]'} />}
+                ? <Paperclip size={16} className={activeGroup === 'activity' ? 'text-[color:var(--detail-text,#334155)]' : 'text-[color:var(--detail-text-secondary,#6b7280)]'} />
+                : <Activity size={16} className={activeGroup === 'activity' ? 'text-[color:var(--detail-text,#334155)]' : 'text-[color:var(--detail-text-secondary,#6b7280)]'} />}
             </button>
           </TooltipTrigger>
           <TooltipContent>{assetMode && !taskMode ? 'Attachments' : 'Activity and Resources'}</TooltipContent>
@@ -4874,13 +4868,13 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
                 }
                 setActiveGroup('file-details');
               }}
-              className={`size-8 flex items-center justify-center rounded border transition-all ${
+              data-switch="" aria-pressed={activeGroup === 'file-details'} className={`size-8 flex items-center justify-center rounded border transition-all ${
                 activeGroup === 'file-details'
-                  ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--detail-pill-bg,#EBF5FF)] text-[color:var(--detail-accent,#3D8BD0)]'
-                  : 'border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] hover:bg-[color:var(--detail-surface,#F9FAFB)] hover:border-[color:var(--detail-accent,#3D8BD0)] text-[color:var(--detail-text,#364658)]'
+                  ? 'border border-[color:var(--switch-active-border,var(--detail-accent,#3D8BD0))] bg-[color:var(--switch-active-bg,var(--detail-pill-bg,#EBF5FF))] text-[color:var(--switch-active-text,var(--detail-accent,#3D8BD0))]'
+                  : 'border border-[color:var(--switch-border,var(--default-button-border,#DFE5ED))] bg-[color:var(--switch-bg,var(--page-background-color,#fff))] text-[color:var(--switch-text,var(--default-button-text,#364658))] hover:bg-[color:var(--switch-hover-bg,var(--dropdown-hover-background,#F5F7FA))] hover:border-[color:var(--switch-hover-border,var(--detail-accent,#3D8BD0))]'
               }`}
             >
-              <Files size={16} className={activeGroup === 'file-details' ? 'text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text,#364658)]'} />
+              <Files size={16} className={activeGroup === 'file-details' ? 'text-[color:var(--detail-text,#334155)]' : 'text-[color:var(--detail-text-secondary,#6b7280)]'} />
             </button>
           </TooltipTrigger>
           <TooltipContent>File Details</TooltipContent>
@@ -4898,13 +4892,13 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
                 }
                 setActiveGroup('suggestions');
               }}
-              className={`size-8 flex items-center justify-center rounded border transition-all relative ${
+              data-switch="" aria-pressed={activeGroup === 'suggestions'} className={`size-8 flex items-center justify-center rounded border transition-all relative ${
                 activeGroup === 'suggestions'
-                  ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--detail-pill-bg,#EBF5FF)] text-[color:var(--detail-accent,#3D8BD0)]'
-                  : 'border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] hover:bg-[color:var(--detail-surface,#F9FAFB)] hover:border-[color:var(--detail-accent,#3D8BD0)] text-[color:var(--detail-text,#364658)]'
+                  ? 'border border-[color:var(--switch-active-border,var(--detail-accent,#3D8BD0))] bg-[color:var(--switch-active-bg,var(--detail-pill-bg,#EBF5FF))] text-[color:var(--switch-active-text,var(--detail-accent,#3D8BD0))]'
+                  : 'border border-[color:var(--switch-border,var(--default-button-border,#DFE5ED))] bg-[color:var(--switch-bg,var(--page-background-color,#fff))] text-[color:var(--switch-text,var(--default-button-text,#364658))] hover:bg-[color:var(--switch-hover-bg,var(--dropdown-hover-background,#F5F7FA))] hover:border-[color:var(--switch-hover-border,var(--detail-accent,#3D8BD0))]'
               }`}
             >
-              <Lightbulb size={16} className={activeGroup === 'suggestions' ? 'text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text,#364658)]'} />
+              <Lightbulb size={16} className={activeGroup === 'suggestions' ? 'text-[color:var(--detail-text,#334155)]' : 'text-[color:var(--detail-text-secondary,#6b7280)]'} />
               {/* Notification dot for AI suggestions */}
               {(hasSimilarTickets() || hasSuggestedKnowledgeMatch()) && activeGroup !== 'suggestions' && (
                 <span className="absolute -top-0.5 -right-0.5 size-2 rounded-full bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)]"></span>
@@ -4926,10 +4920,10 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
                 }
                 setActiveGroup('notifications');
               }}
-              className={`size-8 flex items-center justify-center rounded border transition-all relative ${
+              data-switch="" aria-pressed={activeGroup === 'notifications'} className={`size-8 flex items-center justify-center rounded border transition-all relative ${
                 activeGroup === 'notifications'
-                  ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--detail-pill-bg,#EBF5FF)] text-[color:var(--detail-accent,#3D8BD0)]'
-                  : 'border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] hover:bg-[color:var(--detail-surface,#F9FAFB)] hover:border-[color:var(--detail-accent,#3D8BD0)] text-[color:var(--detail-text,#364658)]'
+                  ? 'border border-[color:var(--switch-active-border,var(--detail-accent,#3D8BD0))] bg-[color:var(--switch-active-bg,var(--detail-pill-bg,#EBF5FF))] text-[color:var(--switch-active-text,var(--detail-accent,#3D8BD0))]'
+                  : 'border border-[color:var(--switch-border,var(--default-button-border,#DFE5ED))] bg-[color:var(--switch-bg,var(--page-background-color,#fff))] text-[color:var(--switch-text,var(--default-button-text,#364658))] hover:bg-[color:var(--switch-hover-bg,var(--dropdown-hover-background,#F5F7FA))] hover:border-[color:var(--switch-hover-border,var(--detail-accent,#3D8BD0))]'
               }`}
             >
               <svg
@@ -4941,7 +4935,7 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
                 strokeWidth={2}
                 strokeLinecap="round"
                 strokeLinejoin="round"
-                className={activeGroup === 'notifications' ? 'text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text,#364658)]'}
+                className={activeGroup === 'notifications' ? 'text-[color:var(--detail-text,#334155)]' : 'text-[color:var(--detail-text-secondary,#6b7280)]'}
               >
                 <path d="M21 12V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h11" />
                 <path d="m2 7 8.4 5.6a2 2 0 0 0 2.2 0L21 7" />
@@ -4966,13 +4960,13 @@ export function TicketPropertiesPanel(props: TicketPropertiesPanelProps) {
                 }
                 setActiveGroup('integration');
               }}
-              className={`size-8 flex items-center justify-center rounded border transition-all relative ${
+              data-switch="" aria-pressed={activeGroup === 'integration'} className={`size-8 flex items-center justify-center rounded border transition-all relative ${
                 activeGroup === 'integration'
-                  ? 'border-[color:var(--detail-accent,#3D8BD0)] bg-[color:var(--detail-pill-bg,#EBF5FF)] text-[color:var(--detail-accent,#3D8BD0)]'
-                  : 'border-[color:var(--detail-border,#DFE5ED)] bg-[color:var(--page-background-color,#fff)] hover:bg-[color:var(--detail-surface,#F9FAFB)] hover:border-[color:var(--detail-accent,#3D8BD0)] text-[color:var(--detail-text,#364658)]'
+                  ? 'border border-[color:var(--switch-active-border,var(--detail-accent,#3D8BD0))] bg-[color:var(--switch-active-bg,var(--detail-pill-bg,#EBF5FF))] text-[color:var(--switch-active-text,var(--detail-accent,#3D8BD0))]'
+                  : 'border border-[color:var(--switch-border,var(--default-button-border,#DFE5ED))] bg-[color:var(--switch-bg,var(--page-background-color,#fff))] text-[color:var(--switch-text,var(--default-button-text,#364658))] hover:bg-[color:var(--switch-hover-bg,var(--dropdown-hover-background,#F5F7FA))] hover:border-[color:var(--switch-hover-border,var(--detail-accent,#3D8BD0))]'
               }`}
             >
-              <Blocks size={16} className={activeGroup === 'integration' ? 'text-[color:var(--detail-accent,#3D8BD0)]' : 'text-[color:var(--detail-text,#364658)]'} />
+              <Blocks size={16} className={activeGroup === 'integration' ? 'text-[color:var(--detail-text,#334155)]' : 'text-[color:var(--detail-text-secondary,#6b7280)]'} />
             </button>
           </TooltipTrigger>
           <TooltipContent>Integration</TooltipContent>

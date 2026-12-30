@@ -51,7 +51,7 @@ export interface PlanItem {
   parentId: string | null;
 }
 
-const TASK_DOT_COLORS = ['var(--blue-40,#3D8BD0)', 'var(--blue-65,#6366F1)', 'var(--purple-60,#8B5CF6)', 'var(--magenta-50,#EC4899)', 'var(--red-60,#EF4444)', 'var(--orange-65,#F97316)', 'var(--yellow-60,#F59E0B)', 'var(--green-50,#22C55E)', 'var(--teal-70,#0D9488)', '#64748B'];
+const TASK_DOT_COLORS = ['var(--blue-40,#3D8BD0)', 'var(--blue-65,#6366F1)', 'var(--purple-60,#8B5CF6)', 'var(--magenta-50,#EC4899)', 'var(--red-60,#EF4444)', 'var(--orange-65,#F97316)', 'var(--yellow-60,#F59E0B)', 'var(--green-50,#22C55E)', 'var(--teal-70,#0D9488)', 'var(--pal-neutral-80,#64748B)'];
 
 export const PLAN_STATUS_DOT: Record<PlanItem['status'], string> = {
   Open: 'var(--blue-40,#3D8BD0)',
@@ -60,10 +60,10 @@ export const PLAN_STATUS_DOT: Record<PlanItem['status'], string> = {
   Closed: 'var(--green-60,#22A06B)',
 };
 export const PLAN_PRIORITY_DOT: Record<PlanItem['priority'], string> = {
-  Low: 'var(--green-50,#22C55E)',
-  Medium: 'var(--yellow-60,#F59E0B)',
-  High: 'var(--orange-65,#F97316)',
-  Urgent: 'var(--red-60,#DC2626)',
+  Low: 'var(--lvl-1,var(--green-50,#22C55E))',
+  Medium: 'var(--lvl-2,var(--yellow-60,#F59E0B))',
+  High: 'var(--lvl-3,var(--orange-65,#F97316))',
+  Urgent: 'var(--lvl-4,var(--red-60,#DC2626))',
 };
 
 const ASSIGNEES = ['Arjun Mehta', 'Priya Sharma', 'Rahul Deshmukh', 'Sneha Iyer', 'Vikram Singh', 'Kavita Rao', 'Rohan Mehta', 'Neha Raje'];

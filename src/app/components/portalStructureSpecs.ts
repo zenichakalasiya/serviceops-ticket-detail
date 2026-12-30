@@ -192,7 +192,7 @@ export const HERO_SPEC: WidgetSpec = {
     bannerFit: 'cover', bannerPos: 'center', bannerRepeat: false, bannerShade: 0,
     /* No overlaySide default: until one is picked the layer is strongest on the side the TEXT is on (see bannerLayerSide). */
     overlayOn: true, overlayFrom: 'rgba(15, 23, 42, 0.85)', overlayTo: 'rgba(15, 23, 42, 0)',
-    contentAlignY: 'center', bannerRadius: 0, bannerBorderWidth: 0, bannerBorderColor: '#E5E7EB', bannerBorderStyle: 'solid',
+    contentAlignY: 'center', bannerRadius: 0, bannerBorderWidth: 0, bannerBorderColor: 'var(--dual-neutral-30-140,#E5E7EB)', bannerBorderStyle: 'solid',
     headingColor: '#FFFFFF', searchWidth: 70, searchRadius: 4, bannerSplit: 'auto',
     // §7.20's search sub-element.
     searchScope: 'knowledge', searchSuggestions: true,
@@ -325,7 +325,7 @@ export const SECTION_SPEC: WidgetSpec = {
   /* ⚠️ `bg` needs a default of its own. Without one the panel's colour field fell back to its
      control default while the canvas fell back to white — so the swatch said one colour and the
      band painted another, and the fill looked broken when it was only unset. */
-  defaults: { cardTemplate: 'left', resize: 'fill', colGap: 16, fill: 'none', bg: '#FFFFFF', borderWidth: 0, borderColor: '#E5E7EB', radius: 8, minHeight: 0 },
+  defaults: { cardTemplate: 'left', resize: 'fill', colGap: 16, fill: 'none', bg: '#FFFFFF', borderWidth: 0, borderColor: 'var(--dual-neutral-30-140,#E5E7EB)', radius: 8, minHeight: 0 },
 };
 
 /** L2 — a column owns its width and the alignment of the blocks inside it. Nothing else (§7.21). */

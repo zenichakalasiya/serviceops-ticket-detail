@@ -1,3 +1,4 @@
+import { PriorityIcon, TECH_AVATAR } from './columnLooks';
 import { useEffect, useRef, useState } from 'react';
 import { X, Plus, Search, Filter, Check } from 'lucide-react';
 import {
@@ -113,10 +114,14 @@ export function IncidentDetailsTabV2({
       <div key={label}>
         <label className="mb-1.5 block text-[13px] text-[color:var(--detail-text,#364658)]">{label}</label>
         <div className="relative">
-          {hasDot && (
-            <span className="pointer-events-none absolute left-3 top-1/2 z-10 size-2 -translate-y-1/2 rounded-full" style={{ backgroundColor: current?.color || 'var(--border-color-hover,#CBD5E1)' }} />
+          {label === 'Assignee' && current && (
+            <span className="pointer-events-none absolute left-3 top-1/2 z-10 flex size-[18px] -translate-y-1/2 items-center justify-center rounded text-[8px] font-semibold" style={TECH_AVATAR}>{(current.label || '').split(' ').map((w) => w[0]).join('').slice(0, 2).toUpperCase()}</span>
           )}
-          <select value={value} onChange={(e) => onChange(e.target.value)} className={`${selectCls} ${hasDot ? 'pl-7' : ''}`}>
+          {hasDot && label !== 'Assignee' && (<>
+            <span data-tf-hide={label === 'Priority' ? '' : undefined} data-lvl-dot={label === 'Urgency' || label === 'Impact' ? '' : undefined} className="pointer-events-none absolute left-3 top-1/2 z-10 size-2 -translate-y-1/2 rounded-full" style={{ backgroundColor: current?.color || 'var(--border-color-hover,#CBD5E1)' }} />
+            {label === 'Priority' && <span data-tf-only="" className="pointer-events-none absolute left-3 top-1/2 z-10 -translate-y-1/2 items-center"><PriorityIcon label={current?.label || ''} /></span>}
+          </>)}
+          <select value={value} onChange={(e) => onChange(e.target.value)} className={`${selectCls} ${hasDot ? (label === 'Priority' ? 'pl-8' : label === 'Assignee' ? 'pl-9' : 'pl-7') : ''}`}>
             {options.map((o) => (
               <option key={o.label} value={o.label}>{o.label}</option>
             ))}
@@ -136,10 +141,14 @@ export function IncidentDetailsTabV2({
       <div key={label}>
         <label className="mb-1.5 block text-[13px] text-[color:var(--detail-text,#364658)]">{label}</label>
         <div className="relative">
-          {hasDot && (
-            <span className="pointer-events-none absolute left-3 top-1/2 z-10 size-2 -translate-y-1/2 rounded-full" style={{ backgroundColor: current?.color || 'var(--border-color-hover,#CBD5E1)' }} />
+          {label === 'Assignee' && current && (
+            <span className="pointer-events-none absolute left-3 top-1/2 z-10 flex size-[18px] -translate-y-1/2 items-center justify-center rounded text-[8px] font-semibold" style={TECH_AVATAR}>{(current.label || '').split(' ').map((w) => w[0]).join('').slice(0, 2).toUpperCase()}</span>
           )}
-          <select value={val(label)} onChange={(e) => setVal(label, e.target.value)} className={`${selectCls} ${hasDot ? 'pl-7' : ''}`}>
+          {hasDot && label !== 'Assignee' && (<>
+            <span data-tf-hide={label === 'Priority' ? '' : undefined} data-lvl-dot={label === 'Urgency' || label === 'Impact' ? '' : undefined} className="pointer-events-none absolute left-3 top-1/2 z-10 size-2 -translate-y-1/2 rounded-full" style={{ backgroundColor: current?.color || 'var(--border-color-hover,#CBD5E1)' }} />
+            {label === 'Priority' && <span data-tf-only="" className="pointer-events-none absolute left-3 top-1/2 z-10 -translate-y-1/2 items-center"><PriorityIcon label={current?.label || ''} /></span>}
+          </>)}
+          <select value={val(label)} onChange={(e) => setVal(label, e.target.value)} className={`${selectCls} ${hasDot ? (label === 'Priority' ? 'pl-8' : label === 'Assignee' ? 'pl-9' : 'pl-7') : ''}`}>
             {options.map((o) => (
               <option key={o.label} value={o.label}>{o.label}</option>
             ))}
@@ -217,7 +226,7 @@ export function IncidentDetailsTabV2({
           <button
             key={id}
             onClick={() => scrollToSection(id)}
-            className={`inline-flex items-center px-2.5 py-1.5 rounded border text-[13px] font-medium transition-colors ${activeSection === id ? 'bg-[color:var(--detail-pill-bg,#EBF5FF)] border-[color:var(--detail-accent,#3D8BD0)] text-[color:var(--detail-accent,#3D8BD0)]' : 'bg-[color:var(--page-background-color,#fff)] border-[color:var(--default-button-border,#DFE5ED)] text-[color:var(--default-button-text,#364658)] hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)] hover:border-[color:var(--detail-accent,#3D8BD0)]'}`}
+            data-switch="" aria-pressed={activeSection === id} className={`inline-flex items-center gap-1.5 whitespace-nowrap px-2.5 py-1.5 rounded text-[13px] font-medium transition-colors ${activeSection === id ? 'border border-[color:var(--switch-active-border,var(--detail-accent,#3D8BD0))] bg-[color:var(--switch-active-bg,var(--detail-pill-bg,#EBF5FF))] text-[color:var(--switch-active-text,var(--detail-accent,#3D8BD0))]' : 'border border-[color:var(--switch-border,var(--default-button-border,#DFE5ED))] bg-[color:var(--switch-bg,var(--page-background-color,#fff))] text-[color:var(--switch-text,var(--default-button-text,#364658))] hover:bg-[color:var(--switch-hover-bg,var(--dropdown-hover-background,#F5F7FA))] hover:border-[color:var(--switch-hover-border,var(--detail-accent,#3D8BD0))]'}`}
           >
             {label}
           </button>

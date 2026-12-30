@@ -20,6 +20,9 @@ interface AdminOverviewProps {
   onOpenCard?: (sectionTitle: string, cardTitle: string) => boolean;
 }
 
+/* Theme Final: each section's tiles take their own soft colour (only under data-tf-adminov='tint-*'). */
+const ADMIN_HUES = ['blue','violet','emerald','amber','cyan','rose','indigo','teal','orange','pink','sky','lime','purple','green','fuchsia','yellow'];
+
 export function AdminOverview({ openKeys, onToggle, query, onQuery, registerSection, onOpenCard }: AdminOverviewProps) {
   const q = query.trim().toLowerCase();
 
@@ -39,7 +42,7 @@ export function AdminOverview({ openKeys, onToggle, query, onQuery, registerSect
 
   return (
     <div className="min-h-0 flex-1 overflow-y-auto bg-[color:var(--page-background-color,#F7F9FC)]">
-      <div className="mx-auto max-w-[1400px] px-4 py-6">
+      <div className="p-4">
         {/* Page head */}
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div>
@@ -48,7 +51,7 @@ export function AdminOverview({ openKeys, onToggle, query, onQuery, registerSect
               Centralized hub to manage and configure all ITSM settings and modules.{' '}
               <button
                 onClick={() => toast.success('Opening the admin documentation')}
-                className="inline-flex items-center gap-1 font-medium text-[color:var(--page-link-color,#3D8BD0)] hover:underline"
+                className="inline-flex items-center gap-1 font-medium text-[color:var(--page-link-color,#3D8BD0)] hover:underline text-[13px]"
               >
                 View Docs <ExternalLink size={12} />
               </button>
@@ -81,7 +84,7 @@ export function AdminOverview({ openKeys, onToggle, query, onQuery, registerSect
 
         {/* Sections */}
         <div className="mt-5 space-y-3">
-          {sections.map((s) => {
+          {sections.map((s, si) => {
             const SectionIcon = adminIcon(s.icon);
             // A search always reveals its hits — collapsed state only applies when not searching.
             const open = q ? true : openKeys.has(s.key);
@@ -89,13 +92,13 @@ export function AdminOverview({ openKeys, onToggle, query, onQuery, registerSect
               <div
                 key={s.key}
                 ref={(el) => registerSection(s.key, el)}
-                className="scroll-mt-4 overflow-hidden rounded-xl border border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)]"
+                data-admin-section="" data-admin-hue={ADMIN_HUES[si % ADMIN_HUES.length]} className="scroll-mt-4 overflow-hidden rounded-xl border border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)]"
               >
                 <button
                   onClick={() => onToggle(s.key)}
                   className="flex w-full items-center gap-3 px-4 py-3.5 text-left transition-colors hover:bg-[color:var(--dropdown-hover-background,#F9FAFB)]"
                 >
-                  <span className="flex size-9 flex-shrink-0 items-center justify-center rounded-lg bg-[color:var(--detail-segment-active-bg,#F1F5F9)] text-[color:var(--detail-text,#364658)]">
+                  <span data-admin-card-icon="" className="flex size-9 flex-shrink-0 items-center justify-center rounded-lg bg-[color:var(--detail-segment-active-bg,#F1F5F9)] text-[color:var(--detail-text,#364658)]">
                     <SectionIcon size={18} />
                   </span>
                   <span className="min-w-0 flex-1">
@@ -114,7 +117,7 @@ export function AdminOverview({ openKeys, onToggle, query, onQuery, registerSect
                 </button>
 
                 {open && (
-                  <div className="border-t border-[color:var(--detail-border-soft,#F0F2F5)] p-4">
+                  <div data-admin-section-body="" className="border-t border-[color:var(--detail-border-soft,#F0F2F5)] p-4">
                     <div className="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-3">
                       {s.visibleCards.map((c) => {
                         const CardIcon = adminIcon(c.icon);
@@ -127,10 +130,10 @@ export function AdminOverview({ openKeys, onToggle, query, onQuery, registerSect
                             }}
                             /* flex-col so a one-line description doesn't get centred against a
                                taller neighbour — Chrome centres button content vertically. */
-                            className="group flex flex-col items-start rounded-lg border border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)] p-3.5 text-left transition-all hover:border-[color:var(--detail-accent,#3D8BD0)] hover:shadow-[0_1px_2px_rgba(16,24,40,0.04),0_2px_8px_rgba(16,24,40,0.06)]"
+                            data-admin-card="" className="group flex flex-col items-start rounded-lg border border-[color:var(--detail-border,#E5E7EB)] bg-[color:var(--page-background-color,#fff)] p-3.5 text-left transition-all hover:border-[color:var(--detail-accent,#3D8BD0)] hover:shadow-[0_1px_2px_rgba(16,24,40,0.04),0_2px_8px_rgba(16,24,40,0.06)]"
                           >
                             <span className="flex items-center gap-2.5">
-                              <span className="flex size-8 flex-shrink-0 items-center justify-center rounded bg-[color:var(--detail-segment-active-bg,#F1F5F9)] text-[color:var(--detail-text-muted,#7B8FA5)] transition-colors group-hover:bg-[color:var(--detail-pill-bg,#EBF5FF)] group-hover:text-[color:var(--detail-accent,#3D8BD0)]">
+                              <span data-admin-card-icon="" className="flex size-8 flex-shrink-0 items-center justify-center rounded bg-[color:var(--detail-segment-active-bg,#F1F5F9)] text-[color:var(--detail-text-muted,#7B8FA5)] transition-colors group-hover:bg-[color:var(--detail-pill-bg,#EBF5FF)] group-hover:text-[color:var(--detail-accent,#3D8BD0)]">
                                 <CardIcon size={16} />
                               </span>
                               <span className="truncate text-[14px] font-medium text-[color:var(--detail-text,#364658)]">{c.title}</span>

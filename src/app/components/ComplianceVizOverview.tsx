@@ -20,6 +20,7 @@ import './dashboard/components/WidgetCard.css';
 import { ChartTile } from './dashboard/components/ChartTile';
 import { DataTable } from './dashboard/components/DataTable';
 import { Tooltip, TooltipContent, TooltipTrigger } from './ui/tooltip';
+import { SeverityCell } from './columnLooks';
 import { osVersionOf, ruleById, SEVERITIES } from './complianceData';
 import type { Severity } from './complianceData';
 import { resultOf, runStatusOf, scoreOf, usePolicies } from './compliancePolicyData';
@@ -154,12 +155,8 @@ export function ComplianceVizOverview({ onOpenEndpoint, onDrill }: {
       );
     }
     if (typeof value === 'string' && (SEVERITIES as string[]).includes(value)) {
-      return (
-        <span className="inline-flex items-center gap-2">
-          <span className="size-2 rounded-full" style={{ backgroundColor: SEVERITY_COLOR[value as Severity] }} />
-          {value}
-        </span>
-      );
+      /* One severity look (SeverityCell), Zeni 22 Dec 2026 */
+      return <span className="inline-flex"><SeverityCell label={value} /></span>;
     }
     if (typeof value === 'string' && /^\d+%$/.test(value)) {
       return <span className="font-semibold tabular-nums" style={{ color: scoreColor(parseInt(value, 10)) }}>{value}</span>;

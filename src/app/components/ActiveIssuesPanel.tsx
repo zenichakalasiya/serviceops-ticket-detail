@@ -17,14 +17,14 @@ const TAB_META: Record<IssueKind | 'All', { plural: string; scope: string }> = {
 
 const STATUS_DOT: Record<string, string> = {
   Open: 'var(--red-60,#EF4444)',
-  'In Progress': 'var(--yellow-60,#F59E0B)',
+  'In Progress': 'var(--status-progress,var(--yellow-60,#F59E0B))',
   Pending: 'var(--purple-60,#8B5CF6)',
-  Closed: '#9CA3AF',
+  Closed: 'var(--neutral-50,#9CA3AF)',
 };
 const PRIORITY_DOT: Record<string, string> = {
-  High: 'var(--red-60,#EF4444)',
-  Medium: 'var(--yellow-60,#F59E0B)',
-  Low: 'var(--green-60,#22A06B)',
+  High: 'var(--lvl-3,var(--red-60,#EF4444))',
+  Medium: 'var(--lvl-2,var(--yellow-60,#F59E0B))',
+  Low: 'var(--lvl-1,var(--green-60,#22A06B))',
 };
 
 export function ActiveIssuesPanel({ assetName, onClose, onOpenIssue }: { assetName: string; onClose: () => void; onOpenIssue?: (issue: ActiveIssue, kind: IssueKind) => void }) {
@@ -59,7 +59,7 @@ export function ActiveIssuesPanel({ assetName, onClose, onOpenIssue }: { assetNa
           <div className="mb-4 flex flex-wrap items-center gap-2">
             <button
               onClick={() => setTab('All')}
-              className={`inline-flex items-center px-2.5 py-1.5 rounded border text-[13px] font-medium transition-colors ${tab === 'All' ? 'bg-[color:var(--detail-pill-bg,#EBF5FF)] border-[color:var(--detail-accent,#3D8BD0)] text-[color:var(--detail-accent,#3D8BD0)]' : 'bg-[color:var(--page-background-color,#fff)] border-[color:var(--default-button-border,#DFE5ED)] text-[color:var(--default-button-text,#364658)] hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)] hover:border-[color:var(--detail-accent,#3D8BD0)]'}`}
+              data-switch="" aria-pressed={tab === 'All'} className={`inline-flex items-center gap-1.5 whitespace-nowrap px-2.5 py-1.5 rounded text-[13px] font-medium transition-colors ${tab === 'All' ? 'border border-[color:var(--switch-active-border,var(--detail-accent,#3D8BD0))] bg-[color:var(--switch-active-bg,var(--detail-pill-bg,#EBF5FF))] text-[color:var(--switch-active-text,var(--detail-accent,#3D8BD0))]' : 'border border-[color:var(--switch-border,var(--default-button-border,#DFE5ED))] bg-[color:var(--switch-bg,var(--page-background-color,#fff))] text-[color:var(--switch-text,var(--default-button-text,#364658))] hover:bg-[color:var(--switch-hover-bg,var(--dropdown-hover-background,#F5F7FA))] hover:border-[color:var(--switch-hover-border,var(--detail-accent,#3D8BD0))]'}`}
             >
               All
             </button>
@@ -68,10 +68,10 @@ export function ActiveIssuesPanel({ assetName, onClose, onOpenIssue }: { assetNa
               <button
                 key={k}
                 onClick={() => setTab(k)}
-                className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded border text-[13px] font-medium transition-colors ${tab === k ? 'bg-[color:var(--detail-pill-bg,#EBF5FF)] border-[color:var(--detail-accent,#3D8BD0)] text-[color:var(--detail-accent,#3D8BD0)]' : 'bg-[color:var(--page-background-color,#fff)] border-[color:var(--default-button-border,#DFE5ED)] text-[color:var(--default-button-text,#364658)] hover:bg-[color:var(--dropdown-hover-background,#F5F7FA)] hover:border-[color:var(--detail-accent,#3D8BD0)]'}`}
+                data-switch="" aria-pressed={tab === k} className={`inline-flex items-center gap-1.5 whitespace-nowrap px-2.5 py-1.5 rounded text-[13px] font-medium transition-colors ${tab === k ? 'border border-[color:var(--switch-active-border,var(--detail-accent,#3D8BD0))] bg-[color:var(--switch-active-bg,var(--detail-pill-bg,#EBF5FF))] text-[color:var(--switch-active-text,var(--detail-accent,#3D8BD0))]' : 'border border-[color:var(--switch-border,var(--default-button-border,#DFE5ED))] bg-[color:var(--switch-bg,var(--page-background-color,#fff))] text-[color:var(--switch-text,var(--default-button-text,#364658))] hover:bg-[color:var(--switch-hover-bg,var(--dropdown-hover-background,#F5F7FA))] hover:border-[color:var(--switch-hover-border,var(--detail-accent,#3D8BD0))]'}`}
               >
                 {k}
-                <span className={`inline-flex items-center justify-center min-w-[18px] h-[18px] px-1 rounded-full text-[11px] font-semibold ${tab === k ? 'bg-[color:var(--primary-button-bg,#3D8BD0)] [--on-fill:var(--primary-button-text,#fff)] text-[color:var(--on-fill,#fff)]' : 'bg-[color:var(--detail-segment-active-bg,#EEF2F6)] text-[color:var(--detail-text-secondary,#64748B)]'}`}>
+                <span className={`inline-flex items-center justify-center min-w-[18px] h-[18px] px-1 rounded-full text-[11px] font-semibold tabular-nums ${tab === k ? 'bg-[color:var(--switch-count-on-bg,var(--primary-button-bg,#3D8BD0))] text-[color:var(--switch-count-on-text,var(--primary-button-text,#fff))]' : 'bg-[color:var(--switch-count-bg,var(--detail-segment-active-bg,#EEF2F6))] text-[color:var(--switch-count-text,var(--detail-text-secondary,#64748B))]'}`}>
                   {openCountOf(k)}
                 </span>
               </button>

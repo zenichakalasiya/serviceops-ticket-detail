@@ -1,4 +1,5 @@
 import type { Vulnerability } from './VulnerabilitiesListPage';
+import { SeverityCell } from './columnLooks';
 
 interface VulnerabilitiesTableProps {
   vulnerabilities: Vulnerability[];
@@ -12,13 +13,6 @@ interface VulnerabilitiesTableProps {
 
 const Dash = () => <span className="text-[12px] text-[color:var(--detail-text-faint,#9ca3af)]">---</span>;
 
-// Severity → colored dot. Critical red, Important orange, Moderate amber, Low/Unspecified neutral.
-const severityDot = (s: Vulnerability['severity']) =>
-  s === 'Critical' ? 'var(--red-60,#EF4444)'
-    : s === 'Important' ? 'var(--yellow-60,#F59E0B)'
-      : s === 'Moderate' ? 'var(--yellow-60,#EAB308)'
-        : s === 'Low' ? '#111827'
-          : '#6B7280'; // Unspecified
 
 /** Comma-joined CVE list, truncated with the full list on hover; --- when empty. */
 const CveCell = ({ cves }: { cves: string[] }) =>
@@ -96,10 +90,7 @@ export function VulnerabilitiesTable({
 
               {/* Severity */}
               <td className="px-4 py-3 whitespace-nowrap">
-                <span className="inline-flex items-center gap-1.5 text-[12px] text-[color:var(--detail-text,#364658)]">
-                  <span className="size-2 rounded-full flex-shrink-0" style={{ backgroundColor: severityDot(v.severity) }} />
-                  {v.severity}
-                </span>
+                <span className="inline-flex">{/* One severity look (SeverityCell), Zeni 22 Dec 2026 */}<SeverityCell label={v.severity} /></span>
               </td>
 
               {/* Exploited / Non Exploited CVEs */}

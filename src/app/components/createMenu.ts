@@ -53,3 +53,9 @@ export const CREATE_MENU: CreateMenuItem[] = [
   { label: 'Create Project', icon: 'project', open: () => ({ spec: 'project', target: 'projects', idOf: (n) => `PRJ-${n}`, seqStart: 200 }) },
   { label: 'Create Contract', icon: 'contract', open: () => ({ spec: 'contract', target: 'contracts' }) },
 ];
+
+/* The Theme Final review gallery (scripts/theme-final/live-app.mjs) opens a create page by its menu icon. */
+window.addEventListener('tf-open-create', (e) => {
+  const item = CREATE_MENU.find((x) => x.icon === (e as CustomEvent).detail);
+  if (item?.open) import('./createFormStore').then((m) => m.openCreatePage(item.open!(item.icon === 'asset' ? 'hardware-assets' : item.icon)));
+});

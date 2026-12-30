@@ -67,7 +67,7 @@ function rowsFor(target: TargetType): Row[] {
     const seed = hash(`${target}|${i}`);
     const inUse = seed % 3 !== 0;
     const status = inUse ? 'In Use' : 'Available';
-    const statusDot = inUse ? 'var(--green-60,#22A06B)' : '#9CA3AF';
+    const statusDot = inUse ? 'var(--green-60,#22A06B)' : 'var(--neutral-50,#9CA3AF)';
     if (target === 'Hardware Asset') {
       const kinds = [
         { k: 'Windows Laptop', p: 'LAP', icon: <Laptop size={15} /> },
