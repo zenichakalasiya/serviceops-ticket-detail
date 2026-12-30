@@ -70,3 +70,37 @@ jobs:
           # The Pages deployment API intermittently leaves a deployment queued for well over the
           # 10-minute default, which aborts an otherwise-good build. Wait 30 minutes instead.
           timeout: 1800000
+
+  # The company-only copy of the site, on Cloudflare Pages (a @motadata.com email login is set in Cloudflare Access).
+  # Its own job, so a Cloudflare problem never stops the GitHub Pages deploy. It reuses the build above.
+  cloudflare:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      CF_PROJECT: motadata-serviceops-ui
+    steps:
+      - name: Get the built site
+        uses: actions/download-artifact@v4
+        with:
+          name: github-pages
+
+      # Same /serviceops-ticket-detail/ folder as GitHub Pages, so every link, asset and frozen version works unchanged.
+      - name: Lay out the site
+        run: |
+          mkdir -p site/serviceops-ticket-detail
+          tar -xf artifact.tar -C site/serviceops-ticket-detail
+          echo '/ /serviceops-ticket-detail/ 302' > site/_redirects
+          echo '<!doctype html><title>Not found</title><p>Page not found. <a href="/serviceops-ticket-detail/">Open ServiceOps</a></p>' > site/404.html
+          test -f site/serviceops-ticket-detail/index.html
+
+      - name: Create the Cloudflare project (first run only)
+        run: |
+          npx --yes wrangler@4 pages project list > projects.txt
+          grep -q "$CF_PROJECT" projects.txt || npx --yes wrangler@4 pages project create "$CF_PROJECT" --production-branch main
+
+      - name: Deploy to Cloudflare Pages
+        run: npx --yes wrangler@4 pages deploy site --project-name "$CF_PROJECT" --branch main --commit-hash "$GITHUB_SHA" --commit-message "$GITHUB_SHA"
